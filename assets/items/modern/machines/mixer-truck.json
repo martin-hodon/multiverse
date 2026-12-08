@@ -1023,7 +1023,7 @@
    "id": "head",
    "use": "items/modern/components/lamp",
    "at": [
-    3.92,
+    3.99,
     1.0,
     0.9
    ],
@@ -1044,7 +1044,7 @@
    "at": [
     3.62,
     2.75,
-    1.17
+    1.0828
    ],
    "mirror": "z",
    "params": {
@@ -1090,6 +1090,29 @@
      0
     ]
    },
+   "mirror": "z"
+  },
+  {
+   "id": "stepSide",
+   "type": "box",
+   "material": "dark",
+   "size": [
+    0.03,
+    0.52,
+    0.25
+   ],
+   "at": [
+    [
+     1.69,
+     0.76,
+     1.15
+    ],
+    [
+     2.01,
+     0.76,
+     1.15
+    ]
+   ],
    "mirror": "z"
   },
   {
@@ -1299,6 +1322,47 @@
    ]
   },
   {
+   "id": "collector",
+   "type": "lathe",
+   "material": "paint2",
+   "profile": [
+    [
+     0.18,
+     0
+    ],
+    [
+     0.38,
+     0.4
+    ]
+   ],
+   "caps": false,
+   "double": true,
+   "sides": 12,
+   "at": [
+    -3.35,
+    2.15,
+    0
+   ]
+  },
+  {
+   "id": "collectorStay",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.04,
+   "from": [
+    -2.7,
+    1.6,
+    0.3
+   ],
+   "to": [
+    -3.35,
+    2.45,
+    0.3
+   ],
+   "sides": 6,
+   "mirror": "z"
+  },
+  {
    "id": "chute",
    "type": "sweep",
    "material": "paint2",
@@ -1405,6 +1469,22 @@
      0
     ]
    }
+  },
+  {
+   "id": "tailBracket",
+   "type": "box",
+   "material": "dark",
+   "size": [
+    0.05,
+    0.1,
+    0.64
+   ],
+   "at": [
+    -3.12,
+    1.0,
+    0.75
+   ],
+   "mirror": "z"
   },
   {
    "id": "tail",

@@ -13,7 +13,7 @@
 //   printOf(name, legLen)                                  // an animal's print: { shape, L, W, gauge } in metres
 //   prints.update(t)
 import * as THREE from "three";
-import { attribute, uniform, vec2, vec3, vec4, float, uv, smoothstep, max, mix, cameraViewMatrix, cameraProjectionMatrix } from "three/tsl";
+import { attribute, uniform, vec2, vec3,  float, uv, smoothstep, max, mix } from "three/tsl";
 
 export const FOOTPRINTS = { max: 900, fill: 150, pace: .72, gauge: .13 };
 // shape: the shader's; k: the print's length per metre of leg (within min..max metres -- max: the LARGEST that wears it,

@@ -1,0 +1,138 @@
+{
+ "kind": "item",
+ "name": "Sundial",
+ "category": "furniture",
+ "era": "-300-1900",
+ "region": "Europe, Near East, the Islamic world",
+ "_about": "THE SUNDIAL (2026-12-01): a garden or square sundial -- a square plinth, a turned stone pedestal and on it the round bronze dial with its hour lines fanning out from the gnomon's foot, the triangular gnomon standing on the noon line (its edge set to the latitude); 1.0 m to the dial (village/palaestra, a monastery's cloister, a market square)",
+ "params": {},
+ "materials": {
+  "stone": {
+   "pick": [
+    "limestone",
+    "sandstone",
+    "marble"
+   ]
+  },
+  "bronze": "bronze",
+  "lines": "#3a2e1e"
+ },
+ "parts": [
+  {
+   "id": "plinth",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.5,
+    0.12,
+    0.5
+   ],
+   "at": [
+    0,
+    0.06,
+    0
+   ]
+  },
+  {
+   "id": "pedestal",
+   "type": "lathe",
+   "material": "stone",
+   "sides": 16,
+   "profile": [
+    [
+     0.17,
+     0.12
+    ],
+    [
+     0.12,
+     0.22
+    ],
+    [
+     0.1,
+     0.6
+    ],
+    [
+     0.11,
+     0.85
+    ],
+    [
+     0.16,
+     0.94
+    ],
+    [
+     0.19,
+     0.98
+    ]
+   ]
+  },
+  {
+   "id": "dial",
+   "type": "lathe",
+   "material": "bronze",
+   "sides": 24,
+   "profile": [
+    [
+     0.2,
+     0.98
+    ],
+    [
+     0.2,
+     1.01
+    ],
+    [
+     0.0,
+     1.01
+    ]
+   ]
+  },
+  {
+   "id": "hours",
+   "type": "box",
+   "material": "lines",
+   "size": [
+    0.15,
+    0.003,
+    0.006
+   ],
+   "at": [
+    0,
+    1.012,
+    -0.14
+   ],
+   "around": {
+    "n": 13,
+    "r": 0.09,
+    "start": -171,
+    "span": 162
+   }
+  },
+  {
+   "id": "gnomon",
+   "type": "plate",
+   "material": "bronze",
+   "outline": [
+    [
+     -0.06,
+     0.0
+    ],
+    [
+     0.14,
+     0.0
+    ],
+    [
+     -0.06,
+     0.16
+    ]
+   ],
+   "thick": 0.006,
+   "at": [
+    0,
+    1.01,
+    0,
+    90,
+    0,
+    0
+   ]
+  }
+ ]
+}

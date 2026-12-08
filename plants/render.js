@@ -50,6 +50,8 @@ import { cloudShade, CLOUD } from "../cloudshadow.js";
 import { SNOW, FOLIAGE_T } from "../foliage.js";
 import { TREES, SHRUB, BUSH_FRUITS } from "./species.js";
 import { growPlant } from "./grow.js";
+import { gpuOnlyAttr, unmarkAttrs } from "../gpuonly.js";
+const NO_DROP = typeof location !== "undefined" && new URLSearchParams(location.search).has("keepplants");   // (?keepplants: the draws' arrays kept)
 import { woodMesh, leafMesh, bodyMesh, crownShape, rootCards } from "./mesh.js";
 import { bakeBark, bakeSprays, SPRAY_ASPECT, FRUIT_MARKER } from "./bake.js";
 
@@ -343,7 +345,7 @@ export function createPlantField(scene, { species = {} } = {}) {
     if (S.habit !== "palm") for (let L = 1; L < K.variants[0].geo.length; L++) {
       const part = "far" + L, P = pullBuffer(K.variants.map((V) => V.geo[L].find(([k]) => k === part)[1]));
       mats[part] = leafMat(true, pulledVertex(P, A.i1));
-      mats.pullN[part] = P.N;
+      mats.pullN[part] = P.N; (mats.pullBufs ??= []).push(P.buf);
     }
     return mats;
   }
@@ -377,9 +379,19 @@ export function createPlantField(scene, { species = {} } = {}) {
     timing.bake += performance.now() - t0;
     const box = K.atlas.userData.sprayBox;
     // (each level its wood and its leaves: cards, or a palm's fronds)
-    K.variants = sks.map((sk) => ({ sk, info: plantInfo(S, sk), r: Math.max(sk.H * .55, crownShape(sk).R * 1.2), geo: levels(S, sk, box, K.atlas.userData.cells) }));
+    // (the skeleton itself let go once meshed: its branches, cards and twigs were ~45 MB of a medieval town's live heap,
+    //  read afterwards for its height alone -- and the trunk's line, grove.html's; 2026-12-02)
+    const slim = (sk) => ({ H: sk.H, branches: sk.branches.slice(0, 1).map((b) => ({ pts: b.pts })) });
+    K.variants = sks.map((sk) => { const info = plantInfo(S, sk), r = Math.max(sk.H * .55, crownShape(sk).R * 1.2);   // (before levels: rootCards moves cards)
+      return { sk: slim(sk), info, r, geo: levels(S, sk, box, K.atlas.userData.cells) }; });
   }
 
+  // (the variants' meshes again, after gpuOnly let them go: the same skeletons from the same seeds, meshed as grow
+  //  meshed them -- the paintings kept, so nothing is baked again)
+  function regeo(K) {
+    const { S } = K, seed = KIND_SEED(K.kind), box = K.atlas.userData.sprayBox;
+    K.variants.forEach((V, v) => { V.geo = levels(S, growPlant(S, seed + v * 101), box, K.atlas.userData.cells); });
+  }
   const timing = { grow: 0, bake: 0 };   // (ms spent growing and meshing the variants, and baking the textures)
   function kindOf(key, S) {
     if (!kinds.has(key)) {
@@ -392,10 +404,13 @@ export function createPlantField(scene, { species = {} } = {}) {
   }
 
   // a draw: one part of one variant at one level, with the instance buffers of its kind's capacity
-  function makeDraw(K, arrays, mat, cap, lod) {
+  // (own: the names of its arrays made for this draw alone -- the far levels' joined ones, the near level's wind with its
+  //  variant -- let go once on the GPU (gpuOnlyAttr); the variant's own meshes (K.variants geo) are kept for a rebuild)
+  function makeDraw(K, arrays, mat, cap, lod, own = ["aWind"]) {
     const g = new THREE.InstancedBufferGeometry();
     for (const [name, size] of ATTRS) if (arrays[name]) g.setAttribute(name, new THREE.BufferAttribute(arrays[name], size));
     g.setIndex(new THREE.BufferAttribute(arrays.index, 1));
+    if (!NO_DROP) for (const name of own) gpuOnlyAttr(name === "index" ? g.index : g.attributes[name]);
     const i0 = new THREE.InstancedBufferAttribute(new Float32Array(cap * 4), 4), i1 = new THREE.InstancedBufferAttribute(new Float32Array(cap * 4), 4);
     i0.setUsage(THREE.DynamicDrawUsage); i1.setUsage(THREE.DynamicDrawUsage);
     g.setAttribute("aI0", i0); g.setAttribute("aI1", i1);
@@ -431,6 +446,18 @@ export function createPlantField(scene, { species = {} } = {}) {
       K.instances.push(it); all.push(it);
       return { kind, variant: v, info: scaledInfo(V.info, scale), position: { x, y, z }, rotY: yaw };
     },
+    // EVERY SHAPE ON THE GPU ALONE (2026-12-02): once built, the draws' vertex arrays, the far cards' pulled buffers and
+    // the variants' own meshes go as three has them up (gpuonly.js) -- ~25 MB of a town's live heap. A later build
+    // that outgrows a kind's capacity grows its meshes again (regeo). For a page that builds once: the game.
+    gpuOnly() {
+      if (NO_DROP) return;
+      for (const K of kinds.values()) {
+        if (!K.flat) continue;
+        for (const d of K.flat) { const g = d.mesh.geometry; for (const [name, a] of Object.entries(g.attributes)) if (name !== "aI0" && name !== "aI1") gpuOnlyAttr(a); gpuOnlyAttr(g.index); }
+        for (const b of K.mats?.pullBufs ?? []) gpuOnlyAttr(b);
+        for (const V of K.variants) V.geo = null;
+      }
+    },
     // the meshes, sized for the instances added so far; the instances' bounds and level distances, and the CELLS
     // they are culled by (CELL metres square: a whole cell out of view is skipped without looking at its plants)
     build() {
@@ -438,7 +465,8 @@ export function createPlantField(scene, { species = {} } = {}) {
         if (!K.mats) { const t0 = performance.now(); K.mats = materials(K); timing.bake += performance.now() - t0; }
         const cap = Math.max(1, K.instances.length) * 2;   // (x2: an instance fading between two levels is in both)
         if (K.cap >= cap) continue;
-        if (K.flat) for (const d of K.flat) { group.remove(d.mesh); d.mesh.geometry.dispose(); }
+        if (K.flat) for (const d of K.flat) { group.remove(d.mesh); unmarkAttrs(d.mesh.geometry); d.mesh.geometry.dispose(); }
+        if (!K.variants[0].geo) regeo(K);   // (let go by gpuOnly below: the variants' meshes made again, as grow made them)
         K.cap = cap;
         // K.draws[variant][level]: its parts' draws ({ d, tris: the variant's own }) -- the near level a draw for each
         // variant (they are heavy), the others one for all of them, the variants' meshes end to end (plantPoint)
@@ -446,7 +474,7 @@ export function createPlantField(scene, { species = {} } = {}) {
         K.draws = geo.map((levels) => [levels[0].map(([part, a]) => ({ d: makeDraw(K, a, K.mats[part], cap, 0), tris: a.tris }))]);
         for (let L = 1; L < geo[0].length; L++) {
           const shared = geo[0][L].map(([part], j) => makeDraw(K, K.mats.pullN[part] ? pullShape(K.mats.pullN[part]) : joined(geo.map((levels) => levels[L][j][1])),
-                                                               K.mats[part], cap, L));
+                                                               K.mats[part], cap, L, ["index", ...ATTRS.map(([name]) => name)]));
           geo.forEach((levels, v) => K.draws[v][L] = levels[L].map(([, a], j) => ({ d: shared[j], tris: a.tris })));
         }
         K.flat = [...new Set(K.draws.flat(2).map((e) => e.d))];
@@ -464,6 +492,12 @@ export function createPlantField(scene, { species = {} } = {}) {
         const n = items.length, c = new THREE.Vector3(items.reduce((a, it) => a + it.x, 0) / n, items.reduce((a, it) => a + it.sy, 0) / n, items.reduce((a, it) => a + it.z, 0) / n);
         return { sphere: new THREE.Sphere(c, Math.max(...items.map((it) => Math.hypot(it.x - c.x, it.sy - c.y, it.z - c.z) + it.R))), items };
       });
+    },
+    // the plants a test (given each one's place and crown radius: x, z, r) says go -- before build (2026-12-03: the start spot)
+    drop(test) {
+      const keep = (it) => !test(it.x, it.z, it.K.variants[it.v].r * it.scale);
+      for (const K of kinds.values()) K.instances = K.instances.filter(keep);
+      const kept = all.filter(keep); all.length = 0; all.push(...kept);
     },
     // every plant gone (the meshes stay, for the next build's plants: a season's rebuild plants the same again)
     clear() {
@@ -498,11 +532,15 @@ export function createPlantField(scene, { species = {} } = {}) {
         d.mesh.geometry.instanceCount = d.n;
         d.mesh.visible = d.n > 0;
         if (d.n) {
-          d.i0.clearUpdateRanges(); d.i0.addUpdateRange(0, d.n * 4); d.i0.needsUpdate = true;
-          d.i1.clearUpdateRanges(); d.i1.addUpdateRange(0, d.n * 4); d.i1.needsUpdate = true;
+          // (each its one range, kept: addUpdateRange made two objects a draw a frame, living into the next -- old-generation
+          //  garbage over a walk; 2026-12-02)
+          const r0 = d.r0 ??= { start: 0, count: 0 }, r1 = d.r1 ??= { start: 0, count: 0 };
+          r0.count = r1.count = d.n * 4;
+          d.i0.updateRanges.length = 0; d.i0.updateRanges.push(r0); d.i0.needsUpdate = true;
+          d.i1.updateRanges.length = 0; d.i1.updateRanges.push(r1); d.i1.needsUpdate = true;
         }
       }
-      field.stats = { trees: all.length, shown, tris };
+      const st = field.stats ??= {}; st.trees = all.length; st.shown = shown; st.tris = tris;
     },
     // everything let go: the meshes, the materials, the bakes (a field made for a while: the asset manager's)
     dispose() {
@@ -517,6 +555,8 @@ export function createPlantField(scene, { species = {} } = {}) {
     },
     // the first plant added as `kind` (the lab's camera: "bush:currant" finds a currant bush)
     first: (kind) => all.find((it) => it.name === kind),
+    // is any plant standing within r of (x, z)? (a dance floor kept clear: index.html; 2026-12-02)
+    near: (x, z, r) => all.some((it) => (it.x - x) ** 2 + (it.z - z) ** 2 < r * r),
     kinds, timing,
   };
   return field;

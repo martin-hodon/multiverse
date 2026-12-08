@@ -13,7 +13,22 @@ import * as THREE from "three";
 import { attribute, uniform, positionGeometry, normalGeometry } from "three/tsl";
 import { snowyLit, wallFrame } from "./windowframes.js";
 import { windAt } from "./grass.js";
-import { rng } from "./flora.js";
+import { rng } from "./rng.js";
+import { drop } from "./gpuonly.js";
+
+// (THE ARRAYS TYPED, 2026-12-02: the leaves and stems were plain arrays of numbers -- eight bytes each, copied on every
+//  growth and again into Float32 -- and at a town's ivy (a medieval one ~56 MB of it) that garbage lived on into the old
+//  generation. Now each is a Float32Array (indices Uint32) grown by doubling and cut to length once: the same values)
+function grower(T) {
+  let a = new T(4096), n = 0;
+  const room = (k) => { if (n + k > a.length) { let m = a.length * 2; while (n + k > m) m *= 2; const b = new T(m); b.set(a.subarray(0, n)); drop(a); a = b; } };
+  return {
+    get n() { return n; },
+    p1(x) { room(1); a[n++] = x; },
+    p3(x, y, z) { room(3); a[n++] = x; a[n++] = y; a[n++] = z; },
+    out() { const o = a.slice(0, n); drop(a); a = null; return o; },
+  };
+}
 
 // share: of the houses' plain doors, how many have ivy (arched: of the arched ones); root: how far beside the door it is planted (past the jamb);
 // reach: how far along the wall it may spread either way, top: how high at most; step: a stem's segment; leaf: their
@@ -27,7 +42,8 @@ const OUTLINE = [[0, 0], [-.35, -.08], [-.55, .28], [-.18, .42], [0, .95], [.18,
 
 export function createIvy(scene, doors, windows, { seed = 1, groundH = null } = {}) {
   const r = rng(seed * 61 + 29), lerp = (a, b, t) => a + (b - a) * t;
-  const LP = [], LN = [], LC = [], LF = [], LI = [], SP = [], SN = [], SC = [], SI = [];
+  const LP = grower(Float32Array), LN = grower(Float32Array), LC = grower(Float32Array), LF = grower(Float32Array), LI = grower(Uint32Array),
+        SP = grower(Float32Array), SN = grower(Float32Array), SC = grower(Float32Array), SI = grower(Uint32Array);
   const leafCol = new THREE.Color(), young = new THREE.Color(IVY.young), stemCol = new THREE.Color(IVY.stem);
   let plants = 0;
   const roots = [];   // (where each was planted, and its wall's way out: for the checks)
@@ -90,9 +106,9 @@ export function createIvy(scene, doors, windows, { seed = 1, groundH = null } = 
       for (let i = 0; i < pts.length - 1; i++) {
         const [ua, ya] = pts[i], [ub, yb] = pts[i + 1], L = Math.hypot(ub - ua, yb - ya) || 1;
         const wd = (depth ? .006 : .016 * (1 - i / pts.length) + .006), pu = -(yb - ya) / L * wd, py = (ub - ua) / L * wd;
-        const o = SP.length / 3;
-        for (const [uu, yy] of [[ua - pu, ya - py], [ua + pu, ya + py], [ub + pu, yb + py], [ub - pu, yb - py]]) { SP.push(...W(uu, yy, .008)); SN.push(nx, 0, nz); SC.push(stemCol.r, stemCol.g, stemCol.b); }
-        SI.push(o, o + 1, o + 2, o, o + 2, o + 3);
+        const o = SP.n / 3;
+        for (const [uu, yy] of [[ua - pu, ya - py], [ua + pu, ya + py], [ub + pu, yb + py], [ub - pu, yb - py]]) { const w = W(uu, yy, .008); SP.p3(w[0], w[1], w[2]); SN.p3(nx, 0, nz); SC.p3(stemCol.r, stemCol.g, stemCol.b); }
+        SI.p3(o, o + 1, o + 2); SI.p3(o, o + 2, o + 3);
       }
       // the leaves along it, on alternate sides, each on its stalk's end off the wall, tilted a little down and aside
       const every = Math.max(1, Math.round(IVY.leaf.every / IVY.step));
@@ -113,13 +129,13 @@ export function createIvy(scene, doors, windows, { seed = 1, groundH = null } = 
         const nl = Math.hypot(...nn) || 1, fl = nn[0] * nx + nn[2] * nz < 0 ? -1 : 1;
         const [bx, by, bz] = W(cu, cy, out);
         leafCol.set(IVY.green[(hue + Math.floor(r() * 3)) % IVY.green.length]).lerp(young, Math.max(0, tipT - .8) * 4 * (r() * .5 + .5));
-        const o = LP.length / 3, mid = [bx + e1[0] * size * .32, by + e1[1] * size * .32, bz + e1[2] * size * .32];
-        LP.push(...mid); LN.push(nn[0] / nl * fl, nn[1] / nl * fl, nn[2] / nl * fl); LC.push(leafCol.r * 1.12, leafCol.g * 1.12, leafCol.b * 1.12); LF.push(.35);
+        const o = LP.n / 3, mid = [bx + e1[0] * size * .32, by + e1[1] * size * .32, bz + e1[2] * size * .32];
+        LP.p3(mid[0], mid[1], mid[2]); LN.p3(nn[0] / nl * fl, nn[1] / nl * fl, nn[2] / nl * fl); LC.p3(leafCol.r * 1.12, leafCol.g * 1.12, leafCol.b * 1.12); LF.p1(.35);
         for (const [x, yy] of OUTLINE) {
-          LP.push(bx + (e2[0] * x + e1[0] * yy) * size, by + (e2[1] * x + e1[1] * yy) * size, bz + (e2[2] * x + e1[2] * yy) * size);
-          LN.push(nn[0] / nl * fl, nn[1] / nl * fl, nn[2] / nl * fl); LC.push(leafCol.r, leafCol.g, leafCol.b); LF.push(Math.max(0, yy));
+          LP.p3(bx + (e2[0] * x + e1[0] * yy) * size, by + (e2[1] * x + e1[1] * yy) * size, bz + (e2[2] * x + e1[2] * yy) * size);
+          LN.p3(nn[0] / nl * fl, nn[1] / nl * fl, nn[2] / nl * fl); LC.p3(leafCol.r, leafCol.g, leafCol.b); LF.p1(Math.max(0, yy));
         }
-        for (let k = 0; k < OUTLINE.length; k++) LI.push(o, o + 1 + k, o + 1 + (k + 1) % OUTLINE.length);
+        for (let k = 0; k < OUTLINE.length; k++) LI.p3(o, o + 1 + k, o + 1 + (k + 1) % OUTLINE.length);
         nLeaves++;
       }
     }
@@ -127,9 +143,12 @@ export function createIvy(scene, doors, windows, { seed = 1, groundH = null } = 
   }
   const U = { t: uniform(0) };
   if (!plants) return { count: 0, roots, update() {} };
-  const geo = (P, N, C, I) => { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(N, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(C, 3)); g.setIndex(I); g.computeBoundingSphere(); return g; };
+  const nLeafF = LP.n;
+  // (the index Uint16 while the vertices allow it, as three's setIndex picks for a plain array)
+  const index = (I, nv) => { const a = I.out(); return new THREE.BufferAttribute(nv <= 65535 ? Uint16Array.from(a) : a, 1); };
+  const geo = (P, N, C, I) => { const nv = P.n / 3, g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(P.out(), 3)); g.setAttribute("normal", new THREE.BufferAttribute(N.out(), 3)); g.setAttribute("color", new THREE.BufferAttribute(C.out(), 3)); g.setIndex(index(I, nv)); g.computeBoundingSphere(); return g; };
   const lg = geo(LP, LN, LC, LI);
-  lg.setAttribute("flex", new THREE.Float32BufferAttribute(LF, 1));
+  lg.setAttribute("flex", new THREE.BufferAttribute(LF.out(), 1));
   const lm = snowyLit(); lm.side = THREE.DoubleSide;
   // (the leaves' tips stir: along their faces, by the wind where they are -- their stalks' ends stay)
   lm.positionNode = positionGeometry.add(normalGeometry.mul(windAt({ p: positionGeometry.xz, t: U.t }).mul(.02).mul(attribute("flex", "float"))));
@@ -137,5 +156,5 @@ export function createIvy(scene, doors, windows, { seed = 1, groundH = null } = 
   const stems = new THREE.Mesh(geo(SP, SN, SC, SI), sm);
   leaves.name = "ivy"; stems.name = "ivy stems";
   for (const m of [leaves, stems]) { m.userData.noMerge = true; scene.add(m); }
-  return { count: plants, roots, leaves: LP.length / 27, update(t) { U.t.value = t; } };
+  return { count: plants, roots, leaves: nLeafF / 27, update(t) { U.t.value = t; } };
 }

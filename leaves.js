@@ -9,7 +9,7 @@
 //   leaves.update(t, { camera, autumn, spring })             // autumn 0 summer .. 1 full autumn; spring 0 / 1
 import * as THREE from "three";
 import { WIND as GUSTS } from "./grass.js";   // (its strength; WIND below is its way)
-import { attribute, uniform, vec2, vec3, vec4, float, uv, sin, cos, smoothstep, mix, max, min, step, clamp, cameraViewMatrix, cameraProjectionMatrix } from "three/tsl";
+import { attribute, uniform,  vec3, vec4, float, uv, sin, cos, smoothstep, mix, max, min, step,  cameraViewMatrix, cameraProjectionMatrix } from "three/tsl";
 
 export const LEAVES = { max: 720, summer: 60, petals: 240, near: 45, fall: 1.0, lie: 5, size: .11, petal: .075 };
 const AUTUMN = [[.85, .42, .1], [.78, .2, .08], [.92, .7, .16], [.55, .32, .14], [.7, .55, .12]], SUMMER = [[.32, .5, .16], [.42, .55, .18]], SPRING = [[.98, .9, .92], [.95, .78, .84], [1, .98, .96]];

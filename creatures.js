@@ -81,7 +81,8 @@ const gatedWord = (v, params) => (Array.isArray(v) ? v : [v]).find((g) => holds(
 function resolveDeep(v, params, colors, keep = keepKey) {
   if (Array.isArray(v)) {
     if (isColourRef(v)) return colourOf(v, colors);
-    const out = v.map((x) => resolveDeep(x, params, colors, keep)).filter((x) => x !== undefined);
+    const out = [];   // (one array, not a map's and then a filter's)
+    for (const x of v) { const r = resolveDeep(x, params, colors, keep); if (r !== undefined) out.push(r); }
     return out;
   }
   if (isPlain(v)) {

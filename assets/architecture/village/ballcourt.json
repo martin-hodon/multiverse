@@ -1,0 +1,197 @@
+{
+ "name": "Ballcourt",
+ "_about": "THE BALLCOURT (2026-12-01): a Maya town's court for the ball game -- the long playing alley between two masonry structures, each a low bench, a sloping face and a platform, a stone ring set high in each wall at the middle, three marker stones down the alley, open end zones; players on the court (periods.json town `civic`; town.js). Lies along the street (x), facing nothing: it has no door",
+ "era": "-1400-1550",
+ "region": "Mesoamerica",
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "alley": {
+   "type": "box",
+   "width": 16,
+   "length": 4,
+   "height": 0.08,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "benches": {
+   "type": "box",
+   "width": 14,
+   "length": 1.0,
+   "height": 0.6,
+   "at": [
+    [
+     0,
+     0,
+     -2.5,
+     0
+    ],
+    [
+     0,
+     0,
+     2.5,
+     0
+    ]
+   ]
+  },
+  "slopes": {
+   "type": "box",
+   "width": 14,
+   "length": 1.2,
+   "height": 1.6,
+   "at": [
+    [
+     0,
+     0,
+     -3.6,
+     0
+    ],
+    [
+     0,
+     0,
+     3.6,
+     0
+    ]
+   ]
+  },
+  "platforms": {
+   "type": "box",
+   "width": 14,
+   "length": 2.2,
+   "height": 2.6,
+   "at": [
+    [
+     0,
+     0,
+     -5.3,
+     0
+    ],
+    [
+     0,
+     0,
+     5.3,
+     0
+    ]
+   ]
+  },
+  "end zones": {
+   "type": "box",
+   "width": 3.0,
+   "length": 9.0,
+   "height": 0.08,
+   "at": [
+    [
+     -9.5,
+     0,
+     0,
+     0
+    ],
+    [
+     9.5,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "rings": {
+   "type": "item",
+   "item": "items/furniture/ballcourt-ring",
+   "seed": 1,
+   "solid": false,
+   "at": [
+    [
+     0,
+     2.0,
+     -4.17,
+     0
+    ],
+    [
+     0,
+     2.0,
+     4.17,
+     3.14159265
+    ]
+   ]
+  },
+  "markers": {
+   "type": "box",
+   "width": 0.5,
+   "length": 0.5,
+   "height": 0.05,
+   "at": [
+    [
+     -4,
+     0.08,
+     0,
+     0
+    ],
+    [
+     0,
+     0.08,
+     0,
+     0
+    ],
+    [
+     4,
+     0.08,
+     0,
+     0
+    ]
+   ]
+  },
+  "players": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -3,
+     0.08,
+     0.8,
+     1.5707963
+    ],
+    [
+     3,
+     0.08,
+     -0.8,
+     -1.5707963
+    ],
+    [
+     -6,
+     0.08,
+     -0.6,
+     1.5707963
+    ],
+    [
+     6,
+     0.08,
+     0.6,
+     -1.5707963
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  }
+ },
+ "build": [
+  "alley",
+  "benches",
+  "slopes",
+  "platforms",
+  "end zones",
+  "rings",
+  "markers",
+  "players"
+ ]
+}

@@ -1,0 +1,267 @@
+{
+ "name": "Thermopolium",
+ "_about": "THE THERMOPOLIUM (2026-12-01): a Roman street bar, the inn of a Roman town (periods.json town `inn`: village/thermopolium) -- a wide shop opening on the street, an L-shaped masonry counter beside it with three dolia sunk in its marble top (hot food, wine, nuts), stepped shelves for the cups at its end, the lararium painted on the back wall, amphorae stacked behind, the family's rooms upstairs under a hipped tile roof; its door marker at +z (a street plot's)",
+ "era": "-300-500",
+ "region": "the Roman world",
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "shop": {
+   "type": "tiered",
+   "storeys": [
+    {
+     "w": 8.0,
+     "l": 8.5,
+     "h": 3.4,
+     "roof": false
+    },
+    {
+     "w": 8.0,
+     "l": 8.5,
+     "h": 2.8
+    }
+   ],
+   "wall": {
+    "t": 0.3
+   },
+   "windows": false,
+   "top": {
+    "form": "hip",
+    "pitch": 22,
+    "overhang": 0.5
+   },
+   "floors": true,
+   "door": {
+    "side": "s",
+    "at": 0.6,
+    "width": 2.6,
+    "height": 2.7
+   },
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "counter front": {
+   "type": "box",
+   "width": 2.0,
+   "length": 0.6,
+   "height": 1.0,
+   "at": [
+    [
+     -2.5,
+     0.05,
+     3.6,
+     0
+    ]
+   ]
+  },
+  "counter side": {
+   "type": "box",
+   "width": 0.6,
+   "length": 1.6,
+   "height": 1.0,
+   "at": [
+    [
+     -1.8,
+     0.05,
+     2.5,
+     0
+    ]
+   ]
+  },
+  "counter top": {
+   "type": "box",
+   "width": 2.1,
+   "length": 0.7,
+   "height": 0.06,
+   "at": [
+    [
+     -2.5,
+     1.05,
+     3.6,
+     0
+    ]
+   ]
+  },
+  "counter top side": {
+   "type": "box",
+   "width": 0.7,
+   "length": 1.7,
+   "height": 0.06,
+   "at": [
+    [
+     -1.8,
+     1.05,
+     2.5,
+     0
+    ]
+   ]
+  },
+  "dolia": {
+   "type": "column",
+   "radius": 0.2,
+   "height": 0.02,
+   "sides": 12,
+   "at": [
+    [
+     -3.1,
+     1.11,
+     3.6,
+     0
+    ],
+    [
+     -2.4,
+     1.11,
+     3.6,
+     0
+    ],
+    [
+     -1.8,
+     1.11,
+     2.35,
+     0
+    ]
+   ]
+  },
+  "cup steps": {
+   "type": "box",
+   "width": 0.5,
+   "length": 0.6,
+   "height": 0.2,
+   "at": [
+    [
+     -1.8,
+     1.11,
+     1.35,
+     0
+    ],
+    [
+     -1.8,
+     1.31,
+     1.2,
+     0
+    ]
+   ]
+  },
+  "lararium": {
+   "type": "box",
+   "width": 1.0,
+   "length": 0.12,
+   "height": 1.2,
+   "at": [
+    [
+     1.8,
+     1.2,
+     -4.03,
+     0
+    ]
+   ]
+  },
+  "lararium pediment": {
+   "type": "box",
+   "width": 1.15,
+   "length": 0.18,
+   "height": 0.18,
+   "at": [
+    [
+     1.8,
+     2.4,
+     -4.0,
+     0
+    ]
+   ]
+  },
+  "amphorae": {
+   "type": "item",
+   "item": "items/tools/transport-amphora",
+   "solid": false,
+   "at": [
+    [
+     -3.2,
+     0.05,
+     -3.65,
+     0.3
+    ],
+    [
+     -2.6,
+     0.05,
+     -3.75,
+     0.1
+    ],
+    [
+     -2.0,
+     0.05,
+     -3.65,
+     -0.2
+    ]
+   ]
+  },
+  "bench": {
+   "type": "box",
+   "width": 2.2,
+   "length": 0.4,
+   "height": 0.45,
+   "at": [
+    [
+     1.2,
+     0.05,
+     -1.0,
+     1.5708
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0.6,
+     0,
+     4.25,
+     0
+    ]
+   ],
+   "data": {
+    "w": 2.6,
+    "h": 2.7
+   }
+  },
+  "keeper": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -2.5,
+     0.05,
+     2.85,
+     0
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  }
+ },
+ "build": [
+  "shop",
+  "counter front",
+  "counter side",
+  "counter top",
+  "counter top side",
+  "dolia",
+  "cup steps",
+  "lararium",
+  "lararium pediment",
+  "amphorae",
+  "bench",
+  "door",
+  "keeper"
+ ]
+}

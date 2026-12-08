@@ -7,7 +7,7 @@
 //   const wakes = createWakes(scene, swimmers)       // swimmers: [{ position, rotY, size }] (size: metres, its body)
 //   wakes.update(t, dt, { surface, camera })          // surface(x, z): the water's height there
 import * as THREE from "three";
-import { attribute, uniform, vec4, float, sin, abs, exp, smoothstep, max } from "three/tsl";
+import { attribute, uniform, vec4,  sin, abs, exp, smoothstep, max } from "three/tsl";
 
 export const WAKES = { len: 6, near: 90, kelvin: Math.tan(19.47 * Math.PI / 180), full: .45 };   // len: wake length per metre of body; full: m/s for the whole wake
 

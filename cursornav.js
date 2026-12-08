@@ -17,6 +17,7 @@
 // The state is the atlas's: `target`, `yaw`, `pitch` (+ looks down), `r` (eye to target). `pick(raycaster, ndc)` -- the
 // page's -- returns the world point it hits (a THREE.Vector3) or null; without one only the ground is picked.
 import * as THREE from "three";
+import { wrapPi } from "./num.js";
 
 const UP = new THREE.Vector3(0, 1, 0);
 
@@ -50,7 +51,7 @@ export function createNav(camera, dom, opts = {}) {
     fly(to) {
       const T = { target: this.target.clone(), yaw: this.yaw, pitch: this.pitch, r: this.r, ...to };
       T.target = T.target.clone();
-      let d = T.yaw - this.yaw; d = ((d + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; T.yaw = this.yaw + d;
+      let d = T.yaw - this.yaw; d = wrapPi(d); T.yaw = this.yaw + d;
       this.to = T;
     },
     orbit(dx, dy) { this.to = null; this.yaw += dx * o.rotate; this.pitch = THREE.MathUtils.clamp(this.pitch + dy * o.rotate, -1.55, 1.55); },

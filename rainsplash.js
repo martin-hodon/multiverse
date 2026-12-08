@@ -6,7 +6,7 @@
 //   const splashes = createRainSplashes(scene, { groundH, open })   // open(x, z): no roof there
 //   splashes.update(t, { camera, rain })                           // rain 0 none .. 1 a downpour
 import * as THREE from "three";
-import { attribute, uniform, vec2, vec4, float, uv, smoothstep, sin, fract, step, abs, cameraViewMatrix, cameraProjectionMatrix } from "three/tsl";
+import { attribute, uniform, vec2, vec4, float, uv, smoothstep,  step, abs, cameraViewMatrix, cameraProjectionMatrix } from "three/tsl";
 
 export const SPLASH = { pool: 220, life: .24, near: 10, size: .26 };
 

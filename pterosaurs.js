@@ -26,6 +26,8 @@
 import { createComposite } from "./composite.js";
 import { makePteranodon } from "./species.js";
 import { lcg as rng } from "./rng.js";
+import { lerp, smoothstep as ss, wrapPi, TAU } from "./num.js";
+import { segDist } from "./geom.js";
 
 export const PTERO = {
   n: { water: 3, land: 2 },
@@ -47,14 +49,7 @@ export const PTERO = {
   slot: 13, flaps: [3, 4, 0, 3, 5, 0, 4, 2, 0], beatHz: 1.35, wingSpeed: .62, climbBeats: 6,   // (wingSpeed: the rig's anim.speed)
 };
 
-const TAU = Math.PI * 2;
-const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-const lerp = (a, b, t) => a + (b - a) * t;
 const hash = (a, b) => { let h = (Math.imul(a | 0, 2654435761) ^ Math.imul((b | 0) + 0x9e37, 1597334677)) >>> 0; h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; return ((h ^ (h >>> 13)) >>> 0) / 4294967296; };
-function segDist(x, z, a, b) {
-  const ex = b[0] - a[0], ez = b[1] - a[1], l2 = ex * ex + ez * ez || 1, t = Math.max(0, Math.min(1, ((x - a[0]) * ex + (z - a[1]) * ez) / l2));
-  return Math.hypot(x - a[0] - ex * t, z - a[1] - ez * t);
-}
 
 export function createPterosaurs(scene, { SEA = null, hasLake = false, lakeSD = null, waterY, groundH, groundR = 400, seed = 1 } = {}) {
   const R = rng((seed >>> 0) * 2246822519 + 0x97e0), P = PTERO;
@@ -183,7 +178,7 @@ export function createPterosaurs(scene, { SEA = null, hasLake = false, lakeSD = 
         const a = s.an, [x, y, z, c, tau] = at(s, T), [x0, y0, z0] = at(s, T - .3), [x1, y1, z1] = at(s, T + .3);
         a.position.set(x, y, z);
         const h0 = Math.atan2(-(z - z0), x - x0), h1 = Math.atan2(-(z1 - z), x1 - x), h = Math.atan2(-(z1 - z0), x1 - x0);
-        const v = Math.hypot(x1 - x0, z1 - z0) / .6, turn = (((h1 - h0 + Math.PI) % TAU + TAU) % TAU - Math.PI) / .3;
+        const v = Math.hypot(x1 - x0, z1 - z0) / .6, turn = wrapPi(h1 - h0) / .3;
         a.rotY = h;
         a.pitch = Math.max(-.4, Math.min(.35, Math.atan2(y1 - y0, v * .6) * .8));
         a.roll = Math.max(-.6, Math.min(.6, -Math.atan(v * turn / 9.8)));

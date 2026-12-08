@@ -1,0 +1,79 @@
+{
+ "name": "Shaduf",
+ "_about": "THE BANK SHADUF (2026-12-01): an Egyptian town's water lift on its river bank (periods.json town `bank`; town.js -- where the Indian town has its ghat; the farms' shaduf over a well is village/shaduf) -- a beaten-mud platform out to the bank's edge, the sweep on it (items/tools/shaduf) turned with its bucket out over the water, a channel back toward the fields, the lifter at the pole; the river to -z, the bank line at z -3.5",
+ "era": "-2400-2030",
+ "region": "Egypt",
+ "params": {
+  "detail": 4,
+  "water": -2.21,
+  "footW": 5,
+  "footD": 7
+ },
+ "parts": {
+  "platform": {
+   "type": "box",
+   "width": 3.0,
+   "length": 4.2,
+   "height": 0.12,
+   "walked": true,
+   "at": [
+    [
+     0,
+     0,
+     -1.4,
+     0
+    ]
+   ]
+  },
+  "channel": {
+   "type": "box",
+   "width": 0.35,
+   "length": 2.4,
+   "height": 0.1,
+   "at": [
+    [
+     1.2,
+     0.12,
+     -1.6,
+     0
+    ]
+   ]
+  },
+  "sweep": {
+   "type": "item",
+   "item": "items/tools/shaduf",
+   "solid": false,
+   "seed": 1,
+   "at": [
+    [
+     0,
+     0.12,
+     -1.6,
+     3.14159265
+    ]
+   ]
+  },
+  "lifter": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     0.4,
+     0.12,
+     -3.0,
+     3.14159265
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  }
+ },
+ "build": [
+  "platform",
+  "channel",
+  "sweep",
+  "lifter"
+ ]
+}

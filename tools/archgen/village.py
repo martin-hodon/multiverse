@@ -417,14 +417,14 @@ LAYOUT_ABOUT = ("The street front is +z. A dog-leg stair climbs the -x side wall
 # ---- THE LONGHOUSE: a farmstead under one long low roof -- people at the +x end round the open hearth, beasts at the
 # -x end beyond a partition; doors in the middle of both long sides and a wide byre door; box beds along the back wall
 def longhouse():
-    params = {"detail": 4, "L": 18, "B": 7, "t": 0.4, "eaveH": 3.0, "g": 0.15, "slab": 0.2, "pitch": 50, "over": 0.7, "xP": "0 - L / 6", "pz": "B / 2 - t - 1.4",
-              "sw": 1.15, "run": 0.26, "steps": "round((eaveH - g) / 0.19)", "stairL": "steps * run", "xs": "xP + 1.0", "zs": "sw / 2",
-              "_L": "the length (x) and B the breadth (z) outside the walls; eaveH the walls, the loft floor's top; xP the partition between the living end (+x) and the byre (-x)",
-              "_xs": "the stair to the loft: its foot xs (a metre of floor before it by the partition), down the middle of the house (zs its +z side) under the ridge, climbing +x to where the roof is highest"}
+    params = {"detail": 4, "L": 18, "B": 7, "t": 0.4, "eaveH": 3.0, "g": 0.15, "pitch": 50, "over": 0.7, "xP": "0 - L / 6", "pz": "B / 2 - t - 1.4",
+              "xh": "L / 4 + 0.8", "xd": "L / 5",
+              "_L": "the length (x) and B the breadth (z) outside the walls; eaveH the walls; xP the partition between the living end (+x) and the byre (-x); pz the aisle posts' rows off the middle",
+              "_xh": "the open hearth's middle, east of the cross passage between the doors (xd, 1.2 m wide); the beds west of the passage, the table in the middle east of the hearth"}
     seg = {"profile": "segmental", "rise": 0.3}
-    doors = {"door": ("L / 5", "0", 1.2), "back door": ("L / 5", "2", 1.1)}   # (x, face, width): the openings and their panels from one list
-    faces = {"0": [{"at": "L / 5 + 2.6", "width": 0.7, "sill": 1.0, "springing": 1.7, "head": {"profile": "flat"}, "glass": False},
-                   {"at": "L / 5 - 2.6", "width": 0.7, "sill": 1.0, "springing": 1.7, "head": {"profile": "flat"}, "glass": False}],
+    doors = {"door": ("xd", "0", 1.2), "back door": ("xd", "2", 1.1)}   # (x, face, width): the openings and their panels from one list
+    faces = {"0": [{"at": "xd + 2.6", "width": 0.7, "sill": 1.0, "springing": 1.7, "head": {"profile": "flat"}, "glass": False},
+                   {"at": "xd - 2.6", "width": 0.7, "sill": 1.0, "springing": 1.7, "head": {"profile": "flat"}, "glass": False}],
              "1": [{"at": 0, "width": 0.6, "sill": 1.0, "springing": 1.6, "head": {"profile": "flat"}, "glass": False}],
              "2": [{"at": "L / 3", "width": 2.2, "sill": 0, "springing": 2.2, "head": seg, "glass": False}],
              "3": [{"at": 0, "width": 0.6, "sill": 1.0, "springing": 1.6, "head": {"profile": "flat"}, "glass": False}]}
@@ -449,24 +449,39 @@ def longhouse():
         "king posts": box(0.16, 0.16, 1.2, [[x, "eaveH", 0, 0] for x in POSTS]),
         "roof": {"type": "roof", "form": "jerkinhead", "width": "B", "length": "L", "pitch": "pitch", "clip": 0.3, "overhang": "over", "shell": 0.3,
                  "at": [[0, "eaveH", 0, PI2]]},
-        # the OPEN HEARTH in the middle of the living end: a kerb of stones round a bed of ash on the floor, no chimney
-        "hearth": {"type": "ring", "count": 8, "rOuter": 0.8, "rInner": 0.6, "height": 0.18, "y": "g", "solid": True, "place": [["L / 4", 0, 0, 0]]},
-        "ash bed": {"type": "column", "radius": 0.6, "height": 0.04, "sides": 8, "at": [["L / 4", "g", 0, 0]]},
-        "fire": marker("fire", ["L / 4", "g + 0.05", 0, 0], r=0.3, h=0.55),
-        "beds": comp("furniture/bed", ["L / 2 - t - 1.6", "g", "0 - B / 2 + t + 1.1", 0], {"look": 2}),
-        "beds 2": comp("furniture/bed", ["L / 2 - t - 3.4", "g", "0 - B / 2 + t + 1.1", 0], {"look": 3}),
-        "table": comp("furniture/table", ["L / 4 + 0.3", "g", "B / 2 - t - 1.3", 0], {"L": 1.6}),
-        "chest": comp("furniture/chest", ["L / 2 - t - 0.5", "g", "B / 2 - t - 0.5", PI2]),
-        "stalls": box(0.15, 1.8, 1.2, [["0 - L / 2 + t + 2.4", "g", "0 - B / 2 + t + 0.9", 0], ["0 - L / 2 + t + 4.4", "g", "0 - B / 2 + t + 0.9", 0]]),
-        "hay": box(2.0, 1.2, 1.1, ["0 - L / 2 + t + 1.3", "g", "B / 2 - t - 0.8", 0]),
+        # THE HALL (east of the partition): the OPEN HEARTH in the middle of it, east of the cross passage -- a kerb of
+        # stones round a bed of ash on the floor, no chimney -- the cauldron over it on its chain from a pot crane (a post
+        # behind the kerb, its arm out over the fire); the table across the middle beyond it, a bench either side
+        "hearth": {"type": "ring", "count": 8, "rOuter": 0.8, "rInner": 0.6, "height": 0.18, "y": "g", "solid": True, "place": [["xh", 0, 0, 0]]},
+        "ash bed": {"type": "column", "radius": 0.6, "height": 0.04, "sides": 8, "at": [["xh", "g", 0, 0]]},
+        "fire": marker("fire", ["xh", "g + 0.05", 0, 0], r=0.3, h=0.55),
+        "pot crane": box(0.14, 0.14, 1.75, ["xh", "g", -1.05, 0]),
+        "pot arm": box(0.08, 1.12, 0.1, ["xh", "g + 1.62", -0.52, 0]),
+        "pot chain": box(0.04, 0.04, 0.74, ["xh", "g + 0.88", 0, 0]),
+        "cauldron": item("items/tableware/cauldron", ["xh", "g + 0.38", 0, 0], solid=False),
+        "table": comp("furniture/table", ["(xh + 0.8 + L / 2 - t) / 2", "g", 0, PI2], {"L": 1.6}),
+        # west of the passage: the beds along the back wall, the chest by the partition; along the front the spinning
+        # wheel under the window, the quern and the butter churn
+        "beds": comp("furniture/bed", ["xd - 1.35", "g", "0 - B / 2 + t + 1.05", 0], {"look": 2}),
+        "beds 2": comp("furniture/bed", ["xd - 2.9", "g", "0 - B / 2 + t + 1.05", 0], {"look": 3}),
+        "chest": comp("furniture/chest", ["xP + 0.8", "g", "0 - B / 2 + t + 0.35", 0]),
+        "spinning wheel": item("items/furniture/spinning-wheel", ["xd - 2.6", "g", "B / 2 - t - 0.3", 0]),
+        "quern": item("items/tools/quern", ["xP + 1.6", "g", "B / 2 - t - 0.5", 0]),
+        "churn": item("items/tools/butter-churn", ["xP + 0.6", "g", "B / 2 - t - 0.3", 0]),
+        # THE BYRE (west of it): the stall boards off the front wall, a manger at the head of each stall -- the back wall
+        # is the beasts' wide door (at -L/3); the hay in the back corner west of that door, the fork by it
+        "stalls": box(0.15, 1.8, 1.2, [["0 - L / 2 + t + 2.4", "g", "B / 2 - t - 0.9", 0], ["0 - L / 2 + t + 4.4", "g", "B / 2 - t - 0.9", 0]]),
+        "mangers": box(1.5, 0.45, 0.6, [["0 - L / 2 + t + 1.2", "g", "B / 2 - t - 0.25", 0], ["0 - L / 2 + t + 3.4", "g", "B / 2 - t - 0.25", 0]]),
+        "hay": box("L / 6 - t - 1.25", 1.2, 1.1, ["0 - L / 2 + t + (L / 6 - t - 1.25) / 2", "g", "0 - B / 2 + t + 0.8", 0]),
+        "fork": item("items/tools/pitchfork", ["0 - L / 2 + t + 0.15", "g", "0 - B / 2 + t + 1.6", 0]),
     }
     for name, (at, face, w) in doors.items():   # the door panels: as wide as the opening, to its springing, under its head
         z = "B / 2 - t / 2" if face == "0" else "0 - B / 2 + t / 2"
         parts[name] = marker("door", [at, "g", z, 0], w=w, h="2.0 + 0.3 - g", spring="2.0 - g", head=seg)
     # the windows' shutters (the game's, at these markers): two in the front, one in each gable end
-    parts["windows"] = {"type": "marker", "role": "window", "at": [["L / 5 + 2.6", 1.0, "B / 2 - t / 2", 0], ["L / 5 - 2.6", 1.0, "B / 2 - t / 2", 0]], "data": {"w": 0.7, "h": 0.7}}
+    parts["windows"] = {"type": "marker", "role": "window", "at": [["xd + 2.6", 1.0, "B / 2 - t / 2", 0], ["xd - 2.6", 1.0, "B / 2 - t / 2", 0]], "data": {"w": 0.7, "h": 0.7}}
     parts["windows ends"] = {"type": "marker", "role": "window", "at": [["L / 2 - t / 2", 1.0, 0, "0 - " + PI2], ["0 - (L / 2 - t / 2)", 1.0, 0, "0 - " + PI2]], "data": {"w": 0.6, "h": 0.6}}
-    write("village/longhouse", {"name": "Longhouse", "_about": "A LONGHOUSE: the farmstead of the open country -- one long building under a steep half-hipped roof (thatched, as the finish says), people at the +x end round the open hearth, the beasts beyond a partition at the -x end, the roof open to its frame -- aisle posts, purlins, tie beams -- over it all, the open hearth in the middle of the living end (no chimney: the smoke goes out under the thatch); doors in the middle of both long sides, beds against the back wall.",
+    write("village/longhouse", {"name": "Longhouse", "_about": "A LONGHOUSE: the farmstead of the open country -- one long building under a steep half-hipped roof (thatched, as the finish says), people at the +x end round the open hearth, the beasts beyond a partition at the -x end, the roof open to its frame -- aisle posts, purlins, tie beams -- over it all, the open hearth in the hall east of the cross passage (no chimney: the smoke goes out under the thatch), the cauldron over it on a pot crane, the table beyond it; west of the passage the beds, the chest, the spinning wheel, quern and churn; mangers in the byre's stalls.",
                                 "params": params, "parts": parts, "build": list(parts), "walked": True})
 
 
@@ -562,7 +577,7 @@ def gatehouse():
 # tower's top by the town's style: a spire, a pyramid, a saddleback, an onion, battlements
 def church():
     params = {"detail": 4, "L": 17, "B": 9, "t": 0.7, "hN": 6.8, "g": 0.2, "chL": 6.5, "chB": 6.6, "chH": 5.6, "S": 7.2, "tH": 17, "dz": 1.8,
-              "belH": 3.4, "pitch": 50, "rows": 5, "tR": 1.8, "tn": 6,
+              "belH": 3.4, "pitch": 50, "tR": 1.8, "tn": 6,
               "_tR": "the stair turret's radius and bays (tn): a spiral a walker fits in wants 1.8m -- the tower is sized round it, and the way through its foot (dz off its middle) passes clear of it",
               "_L": "the nave, L long (x) and B broad; hN its walls; chL/chB/chH the chancel east of it; S the tower's square, tH its shaft (the belfry its last belH); dz the way through the tower's foot, off its middle clear of the stair turret"}
     rnd = {"profile": "semicircular"}

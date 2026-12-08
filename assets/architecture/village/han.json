@@ -1,0 +1,369 @@
+{
+ "name": "Han",
+ "_about": "THE HAN (2026-12-01): a town's caravanserai, the inn of the caravans and the merchants' warehouse -- a blind-walled court entered by one gate tall enough for a loaded camel (+z), the stable hall across the back, the travellers' rooms down both sides, each range behind its gallery on piers, in the court's middle the köşk mescit, the little mosque raised on four piers, the trough for the animals, the bales and jars of the goods; 11 x 10 m, in a house's plot on its street (periods.json ottoman and islamic town `civic`; town.js)",
+ "era": "1100-1900",
+ "region": "Anatolia, Iran, Syria, the Ottoman Balkans",
+ "params": {
+  "detail": 4
+ },
+ "build": [
+  "court",
+  "walls",
+  "back range",
+  "side ranges",
+  "piers",
+  "gallery roofs",
+  "back gallery roof",
+  "kiosk piers",
+  "kiosk floor",
+  "kiosk dome",
+  "trough",
+  "jars",
+  "sacks",
+  "door",
+  "hanci",
+  "travellers"
+ ],
+ "parts": {
+  "court": {
+   "type": "box",
+   "width": 10.1,
+   "length": 9.1,
+   "height": 0.1,
+   "walked": true,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "walls": {
+   "type": "enclosure",
+   "plan": {
+    "rect": [
+     11.0,
+     10.0
+    ]
+   },
+   "thickness": 0.45,
+   "height": 5.0,
+   "faces": {
+    "0": {
+     "pattern": "1",
+     "width": 2.4,
+     "sill": 0,
+     "springing": 2.6,
+     "head": {
+      "profile": "pointed"
+     },
+     "glass": false
+    }
+   },
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "_about": "the blind outer wall, face 0 (+z) the one gate tall enough for a loaded camel"
+  },
+  "back range": {
+   "type": "box",
+   "width": 10.1,
+   "length": 2.4,
+   "height": 3.6,
+   "at": [
+    [
+     0,
+     0,
+     -3.35,
+     0
+    ]
+   ],
+   "_about": "the stable hall across the back"
+  },
+  "side ranges": {
+   "type": "box",
+   "width": 2.2,
+   "length": 5.7,
+   "height": 3.6,
+   "at": [
+    [
+     -3.95,
+     0,
+     0.7,
+     0
+    ],
+    [
+     3.95,
+     0,
+     0.7,
+     0
+    ]
+   ],
+   "_about": "the travellers' rooms down both sides"
+  },
+  "piers": {
+   "type": "column",
+   "radius": 0.22,
+   "height": 3.2,
+   "sides": 8,
+   "at": [
+    [
+     -2.05,
+     0.1,
+     -1.25,
+     0
+    ],
+    [
+     -2.05,
+     0.1,
+     1.15,
+     0
+    ],
+    [
+     -2.05,
+     0.1,
+     3.05,
+     0
+    ],
+    [
+     2.05,
+     0.1,
+     -1.25,
+     0
+    ],
+    [
+     2.05,
+     0.1,
+     1.15,
+     0
+    ],
+    [
+     2.05,
+     0.1,
+     3.05,
+     0
+    ],
+    [
+     -1.1,
+     0.1,
+     -1.55,
+     0
+    ],
+    [
+     1.1,
+     0.1,
+     -1.55,
+     0
+    ]
+   ]
+  },
+  "gallery roofs": {
+   "type": "box",
+   "width": 1.1,
+   "length": 5.7,
+   "height": 0.25,
+   "at": [
+    [
+     -2.3,
+     3.3,
+     0.7,
+     0
+    ],
+    [
+     2.3,
+     3.3,
+     0.7,
+     0
+    ]
+   ]
+  },
+  "back gallery roof": {
+   "type": "box",
+   "width": 4.1,
+   "length": 0.9,
+   "height": 0.25,
+   "at": [
+    [
+     0,
+     3.3,
+     -1.7,
+     0
+    ]
+   ]
+  },
+  "kiosk piers": {
+   "type": "column",
+   "radius": 0.18,
+   "height": 2.3,
+   "sides": 8,
+   "at": [
+    [
+     -0.85,
+     0.1,
+     -0.25,
+     0
+    ],
+    [
+     -0.85,
+     0.1,
+     1.45,
+     0
+    ],
+    [
+     0.85,
+     0.1,
+     -0.25,
+     0
+    ],
+    [
+     0.85,
+     0.1,
+     1.45,
+     0
+    ]
+   ]
+  },
+  "kiosk floor": {
+   "type": "box",
+   "width": 2.2,
+   "length": 2.2,
+   "height": 0.3,
+   "at": [
+    [
+     0,
+     2.4,
+     0.6,
+     0
+    ]
+   ],
+   "_about": "the köşk mescit: the little mosque raised on four piers in the court's middle"
+  },
+  "kiosk dome": {
+   "type": "dome",
+   "sides": 12,
+   "radius": 0.95,
+   "thickness": 0,
+   "head": {
+    "profile": "semicircular"
+   },
+   "at": [
+    [
+     0,
+     2.7,
+     0.6,
+     0
+    ]
+   ]
+  },
+  "trough": {
+   "type": "item",
+   "item": "items/tableware/trough",
+   "at": [
+    [
+     1.6,
+     0.1,
+     2.65,
+     1.5707963
+    ]
+   ]
+  },
+  "jars": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
+   "solid": false,
+   "at": [
+    [
+     -0.55,
+     0.1,
+     -1.05,
+     0
+    ],
+    [
+     -0.1,
+     0.1,
+     -1.15,
+     0.7
+    ]
+   ]
+  },
+  "sacks": {
+   "type": "item",
+   "item": "items/tools/sack-standing",
+   "at": [
+    [
+     0.5,
+     0.1,
+     -1.15,
+     0
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0,
+     0,
+     5.0,
+     0
+    ]
+   ],
+   "data": {
+    "w": 2.4,
+    "h": 3.0
+   }
+  },
+  "hanci": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -1.4,
+     0.1,
+     3.35,
+     1.5707963
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   },
+   "_about": "the keeper at the gate"
+  },
+  "travellers": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     1.3,
+     0.1,
+     -0.75,
+     -1.5707963
+    ],
+    [
+     -1.5,
+     0.1,
+     1.95,
+     0.4
+    ],
+    [
+     0.8,
+     0.1,
+     3.55,
+     2.6
+    ]
+   ],
+   "data": {
+    "pose": "stand"
+   }
+  }
+ }
+}

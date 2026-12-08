@@ -1,0 +1,172 @@
+{
+ "kind": "item",
+ "name": "Tansu",
+ "category": "furniture/storage",
+ "era": "1650-1950",
+ "region": "Japan",
+ "_about": "the TANSU, the Japanese chest of drawers: two cases stacked (carried apart in a fire), of zelkova or cedar, small drawers over long ones, every corner and every pull in black iron -- ring pulls on square plates, the corners bound; it stands against a wall, its drawers to +z",
+ "params": {
+  "w": [
+   0.86,
+   1.0
+  ],
+  "d": 0.42,
+  "h": 0.98
+ },
+ "materials": {
+  "wood": {
+   "pick": [
+    "cherry",
+    "cedar",
+    "walnut"
+   ]
+  },
+  "iron": "iron"
+ },
+ "parts": [
+  {
+   "id": "lower case",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    "w",
+    "h * 0.5 - 0.01",
+    "d"
+   ],
+   "at": [
+    0,
+    "h * 0.25",
+    0
+   ]
+  },
+  {
+   "id": "upper case",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    "w",
+    "h * 0.5 - 0.01",
+    "d"
+   ],
+   "at": [
+    0,
+    "h * 0.75",
+    0
+   ]
+  },
+  {
+   "id": "long drawers",
+   "use": "items/components/drawer",
+   "params": {
+    "w": "w - 0.05",
+    "h": "h * 0.2",
+    "pull": "ring",
+    "knobs": 2
+   },
+   "at": [
+    [
+     0,
+     "h * 0.13",
+     "d / 2"
+    ],
+    [
+     0,
+     "h * 0.36",
+     "d / 2"
+    ]
+   ]
+  },
+  {
+   "id": "small drawers",
+   "use": "items/components/drawer",
+   "params": {
+    "w": "w / 2 - 0.04",
+    "h": "h * 0.19",
+    "pull": "ring",
+    "knobs": 1
+   },
+   "at": [
+    [
+     "0 - w / 4",
+     "h * 0.62",
+     "d / 2"
+    ],
+    [
+     "w / 4",
+     "h * 0.62",
+     "d / 2"
+    ],
+    [
+     "0 - w / 4",
+     "h * 0.87",
+     "d / 2"
+    ],
+    [
+     "w / 4",
+     "h * 0.87",
+     "d / 2"
+    ]
+   ]
+  },
+  {
+   "id": "corner irons",
+   "type": "box",
+   "material": "iron",
+   "size": [
+    0.06,
+    0.06,
+    "d + 0.006"
+   ],
+   "at": [
+    [
+     "w / 2 - 0.027",
+     0.027,
+     0
+    ],
+    [
+     "0 - w / 2 + 0.027",
+     0.027,
+     0
+    ],
+    [
+     "w / 2 - 0.027",
+     "h - 0.027",
+     0
+    ],
+    [
+     "0 - w / 2 + 0.027",
+     "h - 0.027",
+     0
+    ],
+    [
+     "w / 2 - 0.027",
+     "h * 0.5 + 0.027",
+     0
+    ],
+    [
+     "0 - w / 2 + 0.027",
+     "h * 0.5 + 0.027",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "carrying handles",
+   "type": "rod",
+   "material": "iron",
+   "r": 0.008,
+   "from": [
+    "w / 2 + 0.012",
+    "h * 0.75 + 0.03",
+    "-0.08"
+   ],
+   "to": [
+    "w / 2 + 0.012",
+    "h * 0.75 + 0.03",
+    "0.08"
+   ],
+   "sides": 6,
+   "mirror": "x"
+  }
+ ]
+}

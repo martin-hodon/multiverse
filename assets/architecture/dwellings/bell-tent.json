@@ -1,27 +1,50 @@
 {
  "name": "Bell tent",
- "_about": "The soldier's bell tent: a short canvas wall and a tall cone on one pole, eight or ten men to it (Europe, 1300-1900)",
- "era": "1300-1900",
- "region": "Europe",
+ "_about": "The soldier's bell tent: a short canvas wall and a tall cone on one pole, straw on the ground; the men asleep with their feet to the pole like the spokes of a wheel, their knapsacks at their heads, the muskets stood round the pole, the lantern (Europe, 1300-1900)",
  "params": {
   "detail": 4
  },
+ "era": "1300-1900",
+ "region": "Europe",
+ "build": [
+  "wall",
+  "door",
+  "floor",
+  "pole",
+  "roof",
+  "interior",
+  "door marker",
+  "pallet 1",
+  "pallet 2",
+  "pallet 3",
+  "pallet 4",
+  "pallet 5",
+  "knapsacks",
+  "musket 1",
+  "musket 2",
+  "musket 3",
+  "musket 4",
+  "musket 5",
+  "lantern 1"
+ ],
  "parts": {
   "wall": {
    "type": "ring",
    "count": 12,
-   "rOuter": 2.2,
-   "rInner": 2.17,
-   "height": 0.7,
    "y": 0,
    "place": [
     [
      0,
      0,
      0,
-     0
+     1.5708
     ]
    ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 2.2,
+   "rInner": 2.1700000000000004,
+   "height": 0.7,
    "at": [
     1,
     2,
@@ -34,25 +57,25 @@
     9,
     10,
     11
-   ],
-   "solid": true,
-   "glass": false
+   ]
   },
   "door": {
    "type": "ring",
    "count": 12,
-   "rOuter": 2.2,
-   "rInner": 2.17,
-   "height": 0.7,
    "y": 0,
    "place": [
     [
      0,
      0,
      0,
-     0
+     1.5708
     ]
    ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 2.2,
+   "rInner": 2.1700000000000004,
+   "height": 0.7,
    "at": [
     0
    ],
@@ -60,31 +83,29 @@
     "at": 0,
     "width": 0.8,
     "sill": 0,
-    "springing": 0.65,
+    "springing": 0.6499999999999999,
     "head": {
      "profile": "flat"
     }
-   },
-   "glass": false
+   }
   },
-  "roof": {
-   "type": "dome",
-   "sides": 12,
-   "radius": 2.2,
-   "thickness": 0,
-   "head": {
-    "profile": "trigonal",
-    "rise": 2.6
-   },
-   "cap": false,
-   "at": [
+  "floor": {
+   "type": "ring",
+   "count": 12,
+   "y": 0,
+   "place": [
     [
      0,
-     0.7,
      0,
-     0
+     0,
+     1.5708
     ]
-   ]
+   ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 2.1700000000000004,
+   "rInner": 0.05,
+   "height": 0.02
   },
   "pole": {
    "type": "column",
@@ -96,15 +117,308 @@
      0,
      0,
      0,
-     0
+     0.0
     ]
    ]
+  },
+  "roof": {
+   "type": "dome",
+   "sides": 12,
+   "radius": 2.2,
+   "thickness": 0.03,
+   "head": {
+    "profile": "trigonal",
+    "rise": 2.6
+   },
+   "cap": false,
+   "at": [
+    [
+     0,
+     0.7,
+     0,
+     1.5708
+    ]
+   ]
+  },
+  "interior": {
+   "type": "interior",
+   "plan": {
+    "points": [
+     [
+      0.0,
+      2.12
+     ],
+     [
+      1.06,
+      1.836
+     ],
+     [
+      1.836,
+      1.06
+     ],
+     [
+      2.12,
+      0.0
+     ],
+     [
+      1.836,
+      -1.06
+     ],
+     [
+      1.06,
+      -1.836
+     ],
+     [
+      0.0,
+      -2.12
+     ],
+     [
+      -1.06,
+      -1.836
+     ],
+     [
+      -1.836,
+      -1.06
+     ],
+     [
+      -2.12,
+      -0.0
+     ],
+     [
+      -1.836,
+      1.06
+     ],
+     [
+      -1.06,
+      1.836
+     ]
+    ]
+   },
+   "height": 0.7,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0.0
+    ]
+   ]
+  },
+  "door marker": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     2.185,
+     0,
+     0,
+     1.5708
+    ]
+   ],
+   "data": {
+    "w": 0.8,
+    "h": 0.6499999999999999
+   }
+  },
+  "pallet 1": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     0.665,
+     0.02,
+     -1.1518,
+     4.1888
+    ]
+   ],
+   "seed": 1,
+   "params": {
+    "l": 1.45,
+    "w": 0.6
+   }
+  },
+  "pallet 2": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     -0.665,
+     0.02,
+     -1.1518,
+     5.236
+    ]
+   ],
+   "seed": 2,
+   "params": {
+    "l": 1.45,
+    "w": 0.6
+   }
+  },
+  "pallet 3": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     -1.33,
+     0.02,
+     -0.0,
+     6.2832
+    ]
+   ],
+   "seed": 3,
+   "params": {
+    "l": 1.45,
+    "w": 0.6
+   }
+  },
+  "pallet 4": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     -0.665,
+     0.02,
+     1.1518,
+     7.3304
+    ]
+   ],
+   "seed": 4,
+   "params": {
+    "l": 1.45,
+    "w": 0.6
+   }
+  },
+  "pallet 5": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     0.665,
+     0.02,
+     1.1518,
+     2.0944
+    ]
+   ],
+   "seed": 5,
+   "params": {
+    "l": 1.45,
+    "w": 0.6
+   }
+  },
+  "knapsacks": {
+   "type": "box",
+   "width": 0.35,
+   "length": 0.2,
+   "height": 0.4,
+   "at": [
+    [
+     0.0,
+     0.02,
+     -1.85,
+     3.1416
+    ],
+    [
+     -1.6021,
+     0.02,
+     -0.925,
+     4.1888
+    ],
+    [
+     -1.6021,
+     0.02,
+     0.925,
+     5.236
+    ],
+    [
+     0.0,
+     0.02,
+     1.85,
+     0.0
+    ]
+   ]
+  },
+  "musket 1": {
+   "type": "item",
+   "item": "items/weapons/musket",
+   "at": [
+    [
+     0.1472,
+     0.02,
+     0.085,
+     1.0472
+    ]
+   ],
+   "seed": 1,
+   "solid": false
+  },
+  "musket 2": {
+   "type": "item",
+   "item": "items/weapons/musket",
+   "at": [
+    [
+     0.1263,
+     0.02,
+     -0.1138,
+     2.3038
+    ]
+   ],
+   "seed": 2,
+   "solid": false
+  },
+  "musket 3": {
+   "type": "item",
+   "item": "items/weapons/musket",
+   "at": [
+    [
+     -0.0691,
+     0.02,
+     -0.1553,
+     3.5605
+    ]
+   ],
+   "seed": 3,
+   "solid": false
+  },
+  "musket 4": {
+   "type": "item",
+   "item": "items/weapons/musket",
+   "at": [
+    [
+     -0.1691,
+     0.02,
+     0.0178,
+     4.8171
+    ]
+   ],
+   "seed": 4,
+   "solid": false
+  },
+  "musket 5": {
+   "type": "item",
+   "item": "items/weapons/musket",
+   "at": [
+    [
+     -0.0353,
+     0.02,
+     0.1663,
+     6.0737
+    ]
+   ],
+   "seed": 5,
+   "solid": false
+  },
+  "lantern 1": {
+   "type": "item",
+   "item": "items/tools/lantern",
+   "at": [
+    [
+     0.9063,
+     0.02,
+     -0.4226,
+     0
+    ]
+   ],
+   "seed": 1
   }
- },
- "build": [
-  "wall",
-  "door",
-  "roof",
-  "pole"
- ]
+ }
 }

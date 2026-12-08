@@ -1,11 +1,30 @@
 {
  "name": "Pit house",
- "_about": "The sunken-floored house: a pit half a metre deep lined with planks, a gable of thatch down almost to the ground over it (Anglo-Saxon England, the Slavic lands (Grubenhaus), 400-1100)",
- "era": "400-1100",
- "region": "Anglo-Saxon England, the Slavic lands (Grubenhaus)",
+ "_about": "The sunken-floored house: a pit half a metre deep lined with planks, a gable of thatch down almost to the ground over it on two ridge posts, open at the east end where the steps come down -- a weaving shed as often as a home: the loom across the west end, the straw bed, the hearth in its stones with the pot, the quern, the jar and the basket of wool (Anglo-Saxon England, the Slavic lands (Grubenhaus), 400-1100)",
  "params": {
   "detail": 4
  },
+ "era": "400-1100",
+ "region": "Anglo-Saxon England, the Slavic lands (Grubenhaus)",
+ "build": [
+  "pit floor",
+  "pit lining",
+  "roof",
+  "steps",
+  "ridge posts",
+  "interior",
+  "floor-loom 1",
+  "pallet 1",
+  "hearth stones",
+  "hearth",
+  "cooking-pot 1",
+  "stool 1",
+  "stool place",
+  "quern 1",
+  "storage-jar 1",
+  "basket 1",
+  "door"
+ ],
  "parts": {
   "pit floor": {
    "type": "box",
@@ -17,7 +36,7 @@
      0,
      -0.55,
      0,
-     0
+     0.0
     ]
    ]
   },
@@ -32,6 +51,15 @@
    "thickness": 0.2,
    "height": 0.75,
    "openings": [],
+   "at": [
+    [
+     0,
+     -0.55,
+     0,
+     0.0
+    ]
+   ],
+   "glass": false,
    "faces": {
     "1": [
      {
@@ -45,16 +73,7 @@
       "glass": false
      }
     ]
-   },
-   "at": [
-    [
-     0,
-     -0.55,
-     0,
-     0
-    ]
-   ],
-   "glass": false
+   }
   },
   "roof": {
    "type": "roof",
@@ -68,7 +87,7 @@
      0,
      0.2,
      0,
-     1.5707963
+     1.5708
     ]
    ],
    "open": "front",
@@ -102,13 +121,78 @@
      -2.0,
      -0.55,
      0,
-     0
+     0.0
     ],
     [
      2.0,
      -0.55,
      0,
+     0.0
+    ]
+   ]
+  },
+  "interior": {
+   "type": "interior",
+   "plan": {
+    "rect": [
+     4.0,
+     3.0
+    ]
+   },
+   "height": 3.6,
+   "at": [
+    [
+     0,
+     -0.55,
+     0,
+     0.0
+    ]
+   ]
+  },
+  "floor-loom 1": {
+   "type": "item",
+   "item": "items/furniture/upright-loom",
+   "at": [
+    [
+     -1.2,
+     -0.5,
+     0,
+     1.5708
+    ]
+   ],
+   "seed": 1,
+   "params": {
+    "style": "weighted"
+   }
+  },
+  "pallet 1": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     0.75,
+     -0.5,
+     -1.05,
      0
+    ]
+   ],
+   "seed": 1,
+   "params": {
+    "l": 1.8,
+    "w": 0.75
+   }
+  },
+  "hearth stones": {
+   "type": "box",
+   "width": 0.6,
+   "length": 0.6,
+   "height": 0.06,
+   "at": [
+    [
+     0.15,
+     -0.5,
+     -0.15,
+     0.0
     ]
    ]
   },
@@ -117,24 +201,115 @@
    "role": "fire",
    "at": [
     [
-     1.0,
-     -0.5,
-     0,
-     0
+     0.15,
+     -0.44,
+     -0.15,
+     0.0
     ]
    ],
    "data": {
     "r": 0.2,
     "h": 0.35
    }
+  },
+  "cooking-pot 1": {
+   "type": "item",
+   "item": "items/tableware/cooking-pot",
+   "at": [
+    [
+     0.3,
+     -0.44,
+     -0.05,
+     0
+    ]
+   ],
+   "seed": 1,
+   "solid": false
+  },
+  "stool 1": {
+   "type": "item",
+   "item": "items/furniture/stool",
+   "at": [
+    [
+     0.15,
+     -0.5,
+     0.55,
+     0
+    ]
+   ],
+   "seed": 1,
+   "markers": false
+  },
+  "stool place": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     0.15,
+     -0.12,
+     0.55,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 3.1415927
+   }
+  },
+  "quern 1": {
+   "type": "item",
+   "item": "items/tools/quern",
+   "at": [
+    [
+     0.15,
+     -0.5,
+     1.15,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "storage-jar 1": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
+   "at": [
+    [
+     -0.35,
+     -0.5,
+     1.2,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "basket 1": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "at": [
+    [
+     -0.85,
+     -0.5,
+     1.2,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     2.1,
+     -0.55,
+     0.65,
+     1.5708
+    ]
+   ],
+   "data": {
+    "w": 0.9,
+    "h": 0.75
+   }
   }
- },
- "build": [
-  "pit floor",
-  "pit lining",
-  "roof",
-  "steps",
-  "ridge posts",
-  "hearth"
- ]
+ }
 }

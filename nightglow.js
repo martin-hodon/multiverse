@@ -19,7 +19,7 @@ import * as THREE from "three";
 import { blockMesh } from "./blocks.js";
 import { attribute, uniform, vec2, vec3, vec4, float, varying, uv, fract, sin, cos, smoothstep, mix, clamp, abs, max, min, step,
          cameraViewMatrix, cameraProjectionMatrix, positionGeometry } from "three/tsl";
-import { rng } from "./flora.js";
+import { rng } from "./rng.js";
 import { LEAD } from "./archmat.js";   // (the leaded glass by day: its quarries at night too)
 
 const SPILL = .55, PULL = .4;   // metres: the light thrown round a window; how far toward the eye it is drawn (the wall's depth)
@@ -212,8 +212,13 @@ export function createNightGlow({ windows, fireflyAt, seed = 11, fog = null }) {
 
   return {
     scene, windows: lit.length, fireflies: spots.length, spots, lit,
-    // the lanterns now: [[x, y, z, groundY]...] (the lamp's middle; the ground under it)
-    setLamps(list) {
+    // the lanterns now: [[x, y, z, groundY]...] (the lamp's middle; the ground under it) -- more than LAMPS, and with
+    // `eye` (where the camera is) the nearest of them: a modern town's street lamps would else crowd out the rest
+    setLamps(list, eye = null) {
+      if (eye && list.length > LAMPS) {
+        const d = (q) => (q[0] - eye.x) ** 2 + (q[2] - eye.z) ** 2;
+        list = list.map((q) => [d(q), q]).sort((a, b) => a[0] - b[0]).slice(0, LAMPS).map((e) => e[1]);
+      }
       const n = Math.min(LAMPS, list.length);
       for (let i = 0; i < n; i++) for (let v = 0; v < 8; v++) lampAt.set(list[i], (i * 8 + v) * 4);
       lampAttr.needsUpdate = true;
@@ -237,15 +242,24 @@ export function createNightGlow({ windows, fireflyAt, seed = 11, fog = null }) {
 
 // WALL LAMPS: an iron lantern on a bracket beside a door -- the inn's, the church's, a shop's -- its horn panes pale by
 // day; at night the glow's lamps (setLamps) light it, a halo and a pool on the step. One mesh for all of them.
-//   createWallLamps(scene, doors) -> [[x, y, z, groundY], ...] (where each lamp's light is)   (and createHangingLamps, below)
+// A period's own (periods.json `lamps`): "modern" -- a flat wall light, a graphite box round a frosted lens, on the wall.
+//   createWallLamps(scene, doors, style) -> [[x, y, z, groundY], ...] (where each lamp's light is)   (and createHangingLamps, below)
 //   doors: [{ x, z, y, w, base, cx, cz, ground }] (the doorway's middle and floor, its width, its axis, its building's middle)
-export function createWallLamps(scene, doors) {
+export function createWallLamps(scene, doors, style = "lantern") {
   const blocks = [], out = [];
   const iron = [.2, .19, .18], pane = [.86, .74, .5];
   const box = (cx, cy, cz, sx, sy, sz, colour) => blocks.push({ at: [cx, cy, cz], size: [sx, sy, sz], colour });
   for (const d of doors) {
     const ax = Math.cos(d.base), az = -Math.sin(d.base);
     let nx = az, nz = -ax; if (nx * (d.x - d.cx) + nz * (d.z - d.cz) < 0) { nx = -nx; nz = -nz; }
+    if (style === "modern") {   // (beside the door at 2.1 m: 12 x 30 cm, 9 cm deep, on the face of a wall ~.3 thick -- the
+      //  door's point is the doorway's middle, in the wall, as the lantern's bracket reckons from it)
+      const along = d.w / 2 + .3, x = d.x + ax * along, z = d.z + az * along, y = d.y + 2.1, ux = Math.abs(ax), uz = Math.abs(az);
+      box(x + nx * .2, y, z + nz * .2, ux * .12 + Math.abs(nx) * .09, .3, uz * .12 + Math.abs(nz) * .09, [.17, .18, .19]);
+      box(x + nx * .25, y, z + nz * .25, ux * .09 + Math.abs(nx) * .012, .26, uz * .09 + Math.abs(nz) * .012, [.93, .9, .82]);
+      out.push([x + nx * .4, y, z + nz * .4, d.ground]);
+      continue;
+    }
     const along = d.w / 2 + .38, x = d.x + ax * along + nx * .42, z = d.z + az * along + nz * .42, y = d.y + 2.3;
     // the bracket from the wall, the lantern hanging from it: a roof, the panes, a base
     box(d.x + ax * along + nx * .2, y + .2, d.z + az * along + nz * .2, Math.abs(ax) * .04 + Math.abs(nx) * .5, .04, Math.abs(az) * .04 + Math.abs(nz) * .5, iron);
@@ -264,12 +278,17 @@ function lantern(box, x, y, z, iron, pane) {
 }
 // HANGING LAMPS: the same lantern on a short chain from what is over it -- under the market stalls' awnings (index.html)
 //   createHangingLamps(scene, points) -> [[x, y, z, groundY], ...]   // points: [{ x, y, z, ground }] (where each light is)
-export function createHangingLamps(scene, points) {
-  const blocks = [], out = [], iron = [.2, .19, .18], pane = [.86, .74, .5];
+// (paper: a CHOCHIN instead, 2026-12-03 -- the paper lantern of a Japanese or Chinese market: a round paper body between
+//  two black lacquered rings, on a cord; `paper` is its colour -- Japan's pale washi, China's red)
+export function createHangingLamps(scene, points, paper = null) {
+  const blocks = [], out = [], iron = [.2, .19, .18], pane = [.86, .74, .5], black = [.08, .07, .07];
   const box = (cx, cy, cz, sx, sy, sz, colour) => blocks.push({ at: [cx, cy, cz], size: [sx, sy, sz], colour });
   for (const q of points) {
-    box(q.x, q.y + .31, q.z, .02, .26, .02, iron);   // (the chain)
-    lantern(box, q.x, q.y, q.z, iron, pane);
+    box(q.x, q.y + .31, q.z, .02, .26, .02, paper ? black : iron);   // (the chain -- or the cord)
+    if (paper) {
+      blocks.push({ at: [q.x, q.y, q.z], size: [.27, .27, .27], colour: paper, shape: "ball" });
+      box(q.x, q.y + .13, q.z, .14, .035, .14, black); box(q.x, q.y - .13, q.z, .14, .035, .14, black);
+    } else lantern(box, q.x, q.y, q.z, iron, pane);
     out.push([q.x, q.y, q.z, q.ground]);
   }
   if (out.length) scene.add(blockMesh(blocks, "hanging lamps"));

@@ -160,7 +160,7 @@ def container_ship():
     small = {}  # (colour) -> [at]   (two 20 ft boxes in a 40 ft slot, now and then)
     names = list(BOXES)
     weights = [9, 7, 6, 6, 5, 5, 4, 3, 4, 2, 3, 2, 2]
-    hatch = {k: [] for k in ("coaming", "cover", "lash", "lashRail", "lashPost")}   # (bay by bay: `each` runs where the beam holds)
+    hatch = {k: [] for k in ("coaming", "cover", "lash", "lashRail", "lashStanchion", "lashPost")}   # (bay by bay: `each` runs where the beam holds)
     for i in range(12):
         x = bay0 + i * pitch
         hb = min(hull_half(lines, B, T(x + 6.1), D), hull_half(lines, B, T(x - 6.1), D))
@@ -174,6 +174,8 @@ def container_ship():
             xb = x - pitch / 2
             hatch["lash"].append(box(f"lash{i}", "white", [0.9, 0.18, width + 0.2], [xb, D + 2 + 2 * CH, 0]))
             hatch["lashRail"].append(box(f"lashRail{i}", "white", [0.06, 0.06, width + 0.2], [xb + 0.4, D + 3 + 2 * CH, 0]))
+            # (the rail on its stanchions, standing on the gangway)
+            hatch["lashStanchion"].append(box(f"lashStanchion{i}", "white", [0.05, 0.92, 0.05], [xb + 0.4, D + 2.54 + 2 * CH, 0], along={"n": 7, "from": [0, 0, -width / 2], "to": [0, 0, width / 2]}))
             hatch["lashPost"].append(box(f"lashPost{i}", "white", [0.3, 2 * CH + 2, 0.3], [xb, D + 1 + CH, 0], along={"n": 5, "from": [0, 0, -width / 2], "to": [0, 0, width / 2]}))
         top = 6 if i > 1 else (4 if i == 1 else 3)
         for j in range(rows):
@@ -183,7 +185,7 @@ def container_ship():
             n = max(1, n)
             for k in range(n):
                 col = rng.choices(names, weights)[0]
-                y = D + 2.0 + k * (CH + 0.01)
+                y = D + 2.0 + k * CH   # (a block is CH - 0.02 high: 2 cm between tiers, the twistlocks')
                 if k == n - 1 and rng.random() < .12:   # (two 20 ft boxes on top)
                     small.setdefault(col, []).append([x - 3.05, y, z, 0 if z >= 0 else 180, 0, 0])
                     small.setdefault(rng.choices(names, weights)[0], []).append([x + 3.05, y, z, 0 if z >= 0 else 180, 0, 0])
@@ -254,7 +256,8 @@ def container_ship():
         rod("bitt", "machine", 0.35, [0, D + 2.5, 0], [0, D + 3.7, 0], 8, at=[[L * .42, 0, 5.0], [L * .42 - 1.2, 0, 5.0], [L * .46, 0, 3.0], [L * .46 - 1.2, 0, 3.0]], mirror="z"),
         rod("sternBitt", "machine", 0.35, [0, D, 0], [0, D + 1.2, 0], 8, at=[[-107, 0, 9.5], [-105.8, 0, 9.5], [-104, 0, 3.5], [-102.8, 0, 3.5]], mirror="z"),
         lathe("sternWinch", "machine", [[0, -0.8], [0.8, -0.8], [0.8, 0.8], [0, 0.8]], [-106.5, D + 1.2, 5.5, 0, 90, 0], mirror="z", sides=12),
-        rod("foreMast", "white", 0.3, [L * .455, D + 2.6, 0], [L * .455, D + 13.0, 0], 8),
+        box("sternWinchBed", "machine", [2.0, 0.5, 2.0], [-106.5, D + 0.25, 5.5], mirror="z"),   # (the drum on its bed on the deck)
+        rod("foreMast", "white", 0.3, [L * .455, D + 2.5, 0], [L * .455, D + 13.0, 0], 8),
         sphere("foreLight", "lamp", 0.3, [L * .455, D + 13.2, 0], sides=8),
         box("rudder", "bottom", [6.5, 10.0, 0.9], [X0 + 2.2, 7.0, 0]),
         use("screw", C + "rotor", [X0 + 7.4, 4.6, 0, 0, 0, 90], {"n": 5, "R": 3.4, "c": 1.6, "t": 0.25, "pitch": 28, "hubR": 0.9, "hubH": 1.8}, {"blade": "bronze", "hub": "bronze"}),

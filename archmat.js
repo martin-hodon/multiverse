@@ -21,6 +21,9 @@ import { renderPattern, patternOf, sizeOf as patternSize } from "./patterns.js";
 import { PREGEN, pregenOn, pregenMiss, tileKey, recordFor } from "./pregen.js";
 import { ruleParams } from "./arch/finish.js";
 import { lightWGSL, LIGHT } from "./light.js";
+import { retire } from "./gpuonly.js";   // (a grown array's old texture let go for good)
+import { bc1Levels, bc1Bytes } from "./bc1.js";
+import { compress } from "./bcpool.js";   // (its workers)   // (the array compressed: an eighth of the GPU memory)
 
 // GLASS: one material for every window in the world. Its colour used to be baked into a material of its own
 // (sixty of them, one mesh each -- exactly the mistake the building materials just stopped making); now it
@@ -35,25 +38,26 @@ glassMat.colorNode = varying(attribute("aC", "vec3"), "vGlassC");
 // and a quarry is LEAD.size across; else a unit box stretched to its window (the uv: LEAD.n across, LEAD.m up)
 export const LEAD = { size: .13, n: 4, m: 6, width: .07 };
 const leadedGlassFn = wgslFn(`
-  fn leadedGlass(q: vec2<f32>, n: vec3<f32>, p: vec3<f32>, cam: vec3<f32>) -> vec4<f32> {
+  fn leadedGlass(q: vec2<f32>, n: vec3<f32>, p: vec3<f32>, cam: vec3<f32>, plate: f32) -> vec4<f32> {
     let a = abs(fract(q.x + q.y) - 0.5);
     let b = abs(fract(q.x - q.y) - 0.5);
     let w = fwidth(q.x) + fwidth(q.y);
-    let lead = smoothstep(0.5 - ${LEAD.width} - w, 0.5 - ${LEAD.width}, max(a, b)) * (1.0 - smoothstep(0.25, 0.6, w));
+    let lead = smoothstep(0.5 - ${LEAD.width} - w, 0.5 - ${LEAD.width}, max(a, b)) * (1.0 - smoothstep(0.25, 0.6, w)) * (1.0 - plate);
     // (each quarry a little askew -- old crown glass -- so the sky it catches varies pane to pane; the sky by Fresnel:
     //  little looked at square on, much at a glance along the wall)
     let cellq = floor(vec2<f32>(q.x + q.y, q.x - q.y));
-    let tilt = fract(sin(dot(cellq, vec2<f32>(12.9898, 78.233))) * 43758.5453);
+    let tilt = mix(fract(sin(dot(cellq, vec2<f32>(12.9898, 78.233))) * 43758.5453), 0.5, plate);
     let fres = pow(1.0 - abs(dot(normalize(n), normalize(cam - p))), 3.0);
     let sky = mix(vec3<f32>(0.62, 0.72, 0.8), vec3<f32>(0.86, 0.9, 0.93), tilt);
     let glass = mix(vec3<f32>(0.5, 0.62, 0.68) * (0.9 + 0.1 * sin(q.x * 7.0 + q.y * 3.0)), sky, clamp(0.25 + 0.75 * fres + 0.15 * tilt, 0.0, 1.0));
     return vec4<f32>(mix(glass, vec3<f32>(0.16, 0.16, 0.17), lead), mix(0.5 + 0.35 * fres, 0.97, lead));
   }
 `);
-export function leadedGlass(metric) {
+// (`plate`: a modern house's one clear sheet -- no lead, no quarry askew: the same glass and sky, flat)
+export function leadedGlass(metric, plate = false) {
   const m = new THREE.MeshBasicNodeMaterial({ transparent: true });
   const q = metric ? positionGeometry.xy.div(LEAD.size) : uv().mul(vec2(LEAD.n, LEAD.m));
-  const g = leadedGlassFn({ q, n: normalWorld, p: positionWorld, cam: cameraPosition });
+  const g = leadedGlassFn({ q, n: normalWorld, p: positionWorld, cam: cameraPosition, plate: float(plate ? 1 : 0) });
   m.colorNode = g.xyz; m.opacityNode = g.w;
   return m;
 }
@@ -64,6 +68,18 @@ export function leadedGlass(metric) {
 // separate planes, outdoors and indoors alike, independent of any lights
 const PAT_IDS = { ashlar: 1, brick: 2, grooves: 3, stars: 4, marble: 5, tiles: 6, scroll: 7, gothic: 8, checker: 9, ornament: 10, parquet: 11, wood: 12,
                   rye: 13, barley: 14, beans: 15, garlic: 16, berries: 17, fruit: 18, cherries: 19 };   // 13-16 are cut-outs (transparent between the plants), 17-19 dots
+// (what each id range is: a flat repeating pattern 1-11, the floors among them laid in x/z, wood, the crops' cut-outs, the
+//  fruit's dots)
+const WOOD = PAT_IDS.wood;
+const flatPat = (id) => id >= PAT_IDS.ashlar && id <= PAT_IDS.parquet;
+const isFloor = (id) => id === PAT_IDS.checker || id === PAT_IDS.parquet;
+const cropPat = (id) => id >= PAT_IDS.rye && id <= PAT_IDS.garlic;
+const dotPat = (id) => id >= PAT_IDS.berries && id <= PAT_IDS.cherries;
+// the grain's stalks (m): how tall, the ear's length and half-width
+const GRAIN = { [PAT_IDS.rye]: { H: "1.15", earL: "0.16", earW: "0.026" }, [PAT_IDS.barley]: { H: "0.85", earL: "0.12", earW: "0.034" } };
+// the fruit's dots: the cell (m), the dot's radius, the share of cells that bear one -- currants ~1 cm, apples ~8, cherries ~2.5
+const DOTS = { [PAT_IDS.berries]: { c: "0.065", rr: "0.005", show: "0.9" }, [PAT_IDS.fruit]: { c: "0.25", rr: "0.04", show: "0.75" },
+               [PAT_IDS.cherries]: { c: "0.08", rr: "0.0125", show: "0.85" } };
 
 // Patterns live in the OBJECT's own frame -- its geometry's position and
 // normal (for an instanced copy, scaled by the instance's own scale, so a
@@ -76,7 +92,7 @@ const PAT_IDS = { ashlar: 1, brick: 2, grooves: 3, stars: 4, marble: 5, tiles: 6
 // The relief the parallax walks down into, at q (metres in the pattern's plane): a tile's baked alpha, or
 // wood's grain worked out here -- q = (across the grain, along it), raised latewood with the soft wood between
 // worn down. Generated per material because the wood case has no texture to sample.
-const reliefFn = (id) => wgslFn(id === 12 ? `
+const reliefFn = (id) => wgslFn(id === WOOD ? `
   fn reliefAt(q: vec2<f32>, gx: vec2<f32>, gy: vec2<f32>, period: vec2<f32>) -> f32 {
     let g = sin(q.x * 42.0 + sin(q.y * 1.9 + q.x * 3.0) * 2.4 + sin(q.x * 8.5) * 1.1);
     return 1.0 - 0.75 * smoothstep(0.25, 0.95, g) - 0.15 * smoothstep(0.6, 1.0, sin(q.y * 23.0 + q.x * 15.0));
@@ -97,20 +113,10 @@ const SHADE_K = lightWGSL("n");   // (light.js: the world's one sun, the same te
 // (`low`: an open-air site's surfaces -- the market's paving, a yard's, the stalls' awnings -- snow at any height; a
 //  building's only well above the ground, so its floors indoors stay bare)
 const SNOW_ON = (c, low = "0.0") => `mix(${c}, vec3<f32>(0.93, 0.94, 0.97), smoothstep(-0.25, 0.25, snow * 1.4 - 0.3 - 0.5 * valueNoise2(pW.xz * 2.3) - 0.25 * valueNoise2(pW.xz * 7.1 + vec2<f32>(3.0, 1.0))) * smoothstep(0.06, 0.45, n.y) * max(${low}, smoothstep(3.2, 5.5, pW.y)))`;
-const archFragSource = ({ id, baked, pom, steps, shadow }) => {
-  const texParams = (baked || (pom && id !== 12)) ? "tex: texture_2d<f32>, samp: sampler, " : "";
-  const reliefCall = (q) => id === 12 ? `reliefAt(${q}, gx, gy, period)` : `reliefAt(tex, samp, ${q}, gx, gy, period)`;
-  const floorPat = id === 9 || id === 11;
-  return `
-  fn archFrag(nW: vec3<f32>, pW: vec3<f32>, pL: vec3<f32>, nL: vec3<f32>, Tw: vec3<f32>, Bw: vec3<f32>,
-              camPos: vec3<f32>, ${texParams}C: vec3<f32>, C2: vec3<f32>, snow: f32, t: f32, harvest: f32,
-              period: vec2<f32>, depth: f32, pomFar: f32, texelUV: f32) -> vec4<f32> {
-    let n = normalize(nW);
-    var col = C;
-    var k = ${SHADE_K};
-    let nl = normalize(nL);                                  // the face's normal in its own frame: picks the pattern plane
-    let u = select(pL.x, pL.z, abs(nl.x) > abs(nl.z));       // coordinate along the face
-${pom ? `
+// The fragment's branches, one a kind of pattern -- each returns its WGSL as the one template used to (the material
+// carries only the branch it needs; 2026-11-30: split out of archFragSource, the text it makes unchanged, byte for byte)
+// PARALLAX (a baked tile's relief, or wood's grain): q0 and the walk down into the relief -> qP, relief, k
+const pomChunk = ({ id, steps, shadow, floorPat, reliefCall }) => `
     // PARALLAX: walk the view ray down into the relief -- steps layers to depth metres, along the pattern's own
     // axes (a wall's face: along it and up; a floor's top: x and z; wood: across the grain and along it) --
     // refine between the last two layers; there the relief's slope tilts the normal (lit by the world's
@@ -119,7 +125,7 @@ ${pom ? `
     // The ray is followed in WORLD space against the world-space pattern axes, which is the same walk the GLSL
     // made in the object's frame (the two frames differ by a rotation, and nothing here is scaled).
     let upP = step(0.5, abs(nl.y));
-${id === 12 ? `
+${id === WOOD ? `
     var q0 = vec2<f32>(u, pL.y);
     if (upP > 0.5) { q0 = pL.zx; }
     let onPlane = 1.0;
@@ -175,8 +181,9 @@ ${shadow > 0 ? `
         k = k * (1.0 - 0.45 * smoothstep(0.0, 0.12, occ) * fade);
       }` : ""}
     }
-` : ""}
-${id >= 1 && id <= 11 ? `
+`;
+// the flat repeating patterns (1-11): brightness, accent and dark-figure shares from the tile, or worked out per pixel
+const flatChunk = ({ id, baked, pom, floorPat }) => `
     // flat repeating patterns: (brightness k, accent share, dark-figure share) at this point of the pattern's
     // plane -- floors (checker, parquet) in x/z
     let q = ${floorPat ? "pL.xz" : "vec2<f32>(u, pL.y)"};
@@ -190,9 +197,10 @@ ${pom ? "    kab.x = kab.x * (1.0 - 0.2 * (1.0 - relief));   // the deep parts (
     k = k * kab.x;
     col = mix(col, C2, kab.y);
     col = mix(col, vec3<f32>(0.05, 0.045, 0.04), kab.z);
-${id === 5 ? "    k = k * (1.0 - 0.035 * (0.5 + 0.5 * sin(pL.x * 0.8 + pL.y * 2.3 + pL.z * 1.1)));   // marble veining: smooth, stays per pixel" : ""}
-` : ""}
-${id === 12 ? `
+${id === PAT_IDS.marble ? "    k = k * (1.0 - 0.035 * (0.5 + 0.5 * sin(pL.x * 0.8 + pL.y * 2.3 + pL.z * 1.1)));   // marble veining: smooth, stays per pixel" : ""}
+`;
+// wood's grain (12)
+const woodChunk = ({ pom }) => `
     // wood grain, slight: streaks along the board -- lengthwise on horizontal faces, vertical on upright ones,
     // wandering a little
     let upF = step(0.5, abs(nl.y));
@@ -202,17 +210,18 @@ ${pom ? `    along = qP.y; across = qP.x;      // the grain where the ray met it
     k = k * (1.0 - 0.2 * (1.0 - relief));` : ""}
     let g = sin(across * 42.0 + sin(along * 1.9 + across * 3.0) * 2.4 + sin(across * 8.5) * 1.1);
     k = k * (1.0 - 0.075 * smoothstep(0.25, 0.95, g) - 0.03 * smoothstep(0.6, 1.0, sin(along * 23.0 + across * 15.0)));
-` : ""}
-${id >= 13 && id <= 16 ? `
+`;
+// the crops as cut-outs (13-16): grain (GRAIN: rye, barley), beans on poles, garlic's leaf fans
+const cropChunk = (id) => `
     // crops as cut-outs: a thin see-through slab carries a row of plants -- rye/barley stalks with ears, bean
     // poles with leaves, garlic leaf-fans -- and is discarded between them, so a field of thousands of plants
     // costs a few dozen boxes. Heights count from the soil top (the site stands 1cm up: .12 local is .13 world).
     let hgt = pL.y - 0.12;
-${id === 13 || id === 14 ? `
-    let H = ${id === 13 ? "1.15" : "0.85"};
+${GRAIN[id] ? `
+    let H = ${GRAIN[id]?.H};
     let cw = 0.07;
-    let earL = ${id === 13 ? "0.16" : "0.12"};
-    let earW = ${id === 13 ? "0.026" : "0.034"};
+    let earL = ${GRAIN[id]?.earL};
+    let earW = ${GRAIN[id]?.earW};
     if (harvest > 0.5) {
       // HARVESTED: stubble a hand high, and the sheaves stood up in STOOKS every 3 m across the field -- a cone each, drawn
       // where the crossing rows meet, so two silhouettes cross in it and it reads round from every side
@@ -247,7 +256,7 @@ ${id === 13 || id === 14 ? `
       k = k * (0.85 + 0.3 * hs) * (1.0 + 0.2 * gust * hgt / H);
     }
     }
-` : id === 15 ? `
+` : id === PAT_IDS.beans ? `
     let cw = 0.5;
     let id2 = floor(u / cw);
     let fu = fract(u / cw) - 0.5;
@@ -280,20 +289,39 @@ ${id === 13 || id === 14 ? `
     }
     if (keep < 0.5) { return vec4<f32>(0.0, 0.0, 0.0, -1.0); }
     k = k * (0.85 + 0.3 * hs);
-`}` : ""}
-${id >= 17 && id <= 19 ? `
+`}`;
+// the fruit as dots over a crown (17-19: DOTS)
+const dotChunk = (id) => `
     // currants (17, ~1cm), apples (18, ~8cm) and cherries (19, ~2.5cm): sharp dots of the accent colour
     // scattered over a crown
-    let c = ${id === 17 ? "0.065" : id === 18 ? "0.25" : "0.08"};
-    let rr = ${id === 17 ? "0.005" : id === 18 ? "0.04" : "0.0125"};
+    let c = ${DOTS[id].c};
+    let rr = ${DOTS[id].rr};
     let cell = floor(pL / c);
     let f = fract(pL / c);
     let jit = fract(sin(vec3<f32>(dot(cell, vec3<f32>(127.1, 311.7, 74.7)),
                                   dot(cell, vec3<f32>(269.5, 183.3, 246.1)),
                                   dot(cell, vec3<f32>(113.5, 271.9, 124.6)))) * 43758.5) * 0.5 + 0.25;
-    let show = step(fract(sin(dot(cell, vec3<f32>(12.9, 78.2, 37.7))) * 4375.5), ${id === 17 ? "0.9" : id === 18 ? "0.75" : "0.85"});   // a heavy crop
+    let show = step(fract(sin(dot(cell, vec3<f32>(12.9, 78.2, 37.7))) * 4375.5), ${DOTS[id].show});   // a heavy crop
     col = mix(col, C2, step(length((f - jit) * c), rr) * show);
-` : ""}
+`;
+const archFragSource = ({ id, baked, pom, steps, shadow }) => {
+  const texParams = (baked || (pom && id !== WOOD)) ? "tex: texture_2d<f32>, samp: sampler, " : "";
+  const reliefCall = (q) => id === WOOD ? `reliefAt(${q}, gx, gy, period)` : `reliefAt(tex, samp, ${q}, gx, gy, period)`;
+  const floorPat = isFloor(id);
+  return `
+  fn archFrag(nW: vec3<f32>, pW: vec3<f32>, pL: vec3<f32>, nL: vec3<f32>, Tw: vec3<f32>, Bw: vec3<f32>,
+              camPos: vec3<f32>, ${texParams}C: vec3<f32>, C2: vec3<f32>, snow: f32, t: f32, harvest: f32,
+              period: vec2<f32>, depth: f32, pomFar: f32, texelUV: f32) -> vec4<f32> {
+    let n = normalize(nW);
+    var col = C;
+    var k = ${SHADE_K};
+    let nl = normalize(nL);                                  // the face's normal in its own frame: picks the pattern plane
+    let u = select(pL.x, pL.z, abs(nl.x) > abs(nl.z));       // coordinate along the face
+${pom ? pomChunk({ id, steps, shadow, floorPat, reliefCall }) : ""}
+${flatPat(id) ? flatChunk({ id, baked, pom, floorPat }) : ""}
+${id === WOOD ? woodChunk({ pom }) : ""}
+${cropPat(id) ? cropChunk(id) : ""}
+${dotPat(id) ? dotChunk(id) : ""}
     var shaded = col * k;
     // snow settles on upward-facing surfaces well above the ground (roofs, cornices, the stands) -- walls and
     // columns stay bare; the ramp starts near 0 so even steep spires collect snow
@@ -345,13 +373,13 @@ export function archMaterial(side, pat, placed = false) {
   // carry their original local position in `aLocal` and the pattern reads that -- bit for bit what it read before.
   const key = `${side ?? ""}|${pat ?? ""}${placed ? "|placed" : ""}`;
   if (archCache.has(key)) return archCache.get(key);
-  const id = PAT_IDS[pat] ?? 0, tile = TEXTURES.on && id >= 1 && id <= 11 ? TILES[pat] : null;
-  const pom = PARALLAX.on && ((tile && tile.depth > 0) || id === 12);   // parallax: a tile's baked relief, or wood's grain
+  const id = PAT_IDS[pat] ?? 0, tile = TEXTURES.on && flatPat(id) ? TILES[pat] : null;
+  const pom = PARALLAX.on && ((tile && tile.depth > 0) || id === WOOD);   // parallax: a tile's baked relief, or wood's grain
   const baked = !!tile;
   const texNode = tile ? texture(tileTexture(pat)) : null;
 
   const rawPos = placed ? attribute("aLocal", "vec3") : positionGeometry, rawNormal = attribute("normal", "vec3");
-  const flat3 = id === 9 || id === 11 ? 1 : 0, wood = id === 12 ? 1 : 0;
+  const flat3 = isFloor(id) ? 1 : 0, wood = id === WOOD ? 1 : 0;
   const args = {
     nW: normalWorld, pW: positionWorld, pL: rawPos, nL: rawNormal,
     Tw: varying(patAxes({ nl0: rawNormal.normalize(), model: modelWorldMatrix, which: float(0), flat3: float(flat3), wood: float(wood) }), "vTw"),
@@ -362,19 +390,19 @@ export function archMaterial(side, pat, placed = false) {
     t: uniform(0).setGroup(renderGroup).onRenderUpdate(() => FOLIAGE_T.value),      // the one wind clock (foliage.js): the crops sway with the leaves
     harvest: uniform(0).setGroup(renderGroup).onRenderUpdate(() => HARVEST.value),  // (late autumn: the grain cut, stooks in the fields)
     period: uniform(new THREE.Vector2(...(tile ? tile.period : [1, 1]))),
-    depth: uniform(id === 12 ? .004 : tile?.depth ?? 0),
+    depth: uniform(id === WOOD ? .004 : tile?.depth ?? 0),
     pomFar: uniform(PARALLAX.far), texelUV: uniform(tile ? 1 / tile.size : 0),
   };
   if (texNode) { args.tex = texNode; args.samp = texNode; }
 
   const includes = [valueNoise];   // (SNOW_ON's patches)
   if (pom) includes.push(reliefFn(id));
-  if (id >= 1 && id <= 11 && !baked) includes.push(patternTile);
+  if (flatPat(id) && !baked) includes.push(patternTile);
   const frag = wgslFn(archFragSource({ id, baked, pom, steps: PARALLAX.steps, shadow: PARALLAX.shadowSteps }), includes)(args);
 
   const mat = new THREE.MeshBasicNodeMaterial({ side: side === "double" ? THREE.DoubleSide : THREE.FrontSide });
   mat.colorNode = frag.xyz.mul(landShade());   // (the clouds' shadows passing over, as on the ground: cloudshadow.js)
-  if (id >= 13 && id <= 16) {          // the crops are cut-outs: a node material discards through alphaTest
+  if (cropPat(id)) {          // the crops are cut-outs: a node material discards through alphaTest
     mat.opacityNode = cutOf({ v: frag.w });
     mat.alphaTest = .5;
   }
@@ -401,13 +429,17 @@ export function finishTile(r) {
     if (pk) pregenMiss("tile", r.pattern, pk);
     finishTiles.set(key, t = { size: a.size, canvas: null, px: a.px, repeat: a.repeat, across: a.across });
   }
+  if (!t && pk && TILE_ARRAY && (patternOf(r.pattern).across ?? 1) === 1) {   // (a pregen tile the array's size: its file decoded straight into the layer's form -- pregen_tiles.js, no canvas)
+    const px = PREGEN.tiles.pixels?.(pk, TILE_RES), def = patternOf(r.pattern);
+    if (px) { finishTiles.set(key, t = { size: patternSize(def, ruleParams(r)), canvas: null, px, repeat: def.repeat !== false, across: 1 }); recordFor("tiles", pk, null); }   // (a world recording notes its use)
+  }
   if (!t) {
     const cached = pk && PREGEN.tiles.get(pk), def = patternOf(r.pattern);
-    const tile = cached ? { canvas: cached, size: patternSize(def, ruleParams(r)), repeat: def.repeat !== false, across: def.across ?? 1 }
+    const tile = cached ? { canvas: cached, size: patternSize(def, ruleParams(r)), repeat: def.repeat !== false, across: def.across ?? 1, pk }
                         : renderPattern(r.pattern, { palette: r.palette, params: ruleParams(r), res: r.res });
     if (pk) recordFor("tiles", pk, tile.canvas);
     if (pk && !cached) pregenMiss("tile", r.pattern, pk);
-    finishTiles.set(key, t = { size: tile.size, canvas: tile.canvas, repeat: tile.repeat, across: tile.across });
+    finishTiles.set(key, t = { size: tile.size, canvas: tile.canvas, repeat: tile.repeat, across: tile.across, pk: tile.pk });
   }
   return t;
 }
@@ -421,14 +453,16 @@ export function finishTile(r) {
 const AHEAD = new Map(), aheadWorkers = [], aheadQueue = [];
 export function drawTilesAhead(finishes, library) {
   if (!TILE_ARRAY || PREGEN.record || typeof Worker === "undefined") return;
-  const jobs = new Map();
+  const jobs = new Map(), keys = new Set();
   for (const f of finishes) for (const r of f?.rules ?? []) {
     if (typeof r.pattern !== "string" || !patternOf(r.pattern)) continue;
     const key = finishKey(r);
+    keys.add(key);
     if (jobs.has(key) || finishTiles.has(key)) continue;
-    if (pregenOn() && PREGEN.tiles.get(tileKey(r.pattern, r.palette, ruleParams(r), r.res))) continue;
+    if (pregenOn() && PREGEN.tiles.has(tileKey(r.pattern, r.palette, ruleParams(r), r.res))) continue;
     jobs.set(key, { key, pattern: r.pattern, palette: r.palette, params: ruleParams(r), res: r.res });
   }
+  TA.planned = keys.size;   // (not enough to size the array by: the modern town plans 67 here and lays 272 layers)
   const queue = aheadQueue, t0 = performance.now();
   queue.push(...jobs.values());
   let n = Math.min(queue.length, 4, navigator.hardwareConcurrency ?? 2), got = 0, failed = 0;
@@ -451,10 +485,19 @@ export function drawTilesAhead(finishes, library) {
 }
 // (the world built: whatever was drawn for it and not asked for is let go, and any worker still drawing stopped)
 export function tilesAheadDone() {
+  if (TA.planned) console.log(`finish tiles: ${TA.n} layers in an array of ${TA.cap} (${TA.planned} finishes planned ahead)`);
   if (AHEAD.size) console.log(`tiles ahead: ${AHEAD.size} drawn and not asked for`);
   if (aheadWorkers.length) console.log(`tiles ahead: ${aheadWorkers.length} workers still drawing, ${aheadQueue.length} tiles not begun -- stopped`);
   AHEAD.clear(); aheadQueue.length = 0;
   for (const w of aheadWorkers.splice(0)) w.terminate();
+}
+// THE PREGEN TILES NOT ASKED FOR, let go once the world is built (index.html, at __ready): loadPregen decodes every tile
+// its buildings might use -- the modern town 649, ~700 MB of canvases, of which ~270 went into the array and the rest
+// were held for nothing. One asked for later (an interior first entered) is drawn from scratch, as without pregen.
+export function releasePregenTiles() {
+  if (!TILE_ARRAY || PREGEN.record || !PREGEN.tiles.size) return;
+  console.log(`pregen tiles: ${PREGEN.tiles.size} not asked for, let go`);
+  PREGEN.tiles.clear();
 }
 // (the tile as a texture of its own: ?tilearray=0 only)
 function tileTex(t) {
@@ -476,37 +519,129 @@ function tileTex(t) {
 // ?tilearray=0: a texture and a material per finish, as before.
 export const TILE_ARRAY = typeof location === "undefined" || new URLSearchParams(location.search).get("tilearray") !== "0";
 const TILE_RES = 512;
-const TA = { n: 0, cap: 0, data: null, node: null, slots: new Map(), info: null, infoData: null, infoNode: null, scratch: null };
+const TA = { n: 0, cap: 0, data: null, node: null, slots: new Map(), info: null, infoData: null, infoNode: null, scratch: null, most: 256 };
+// how many layers the GPU device lets one texture array have (index.html asks for up to 2048: renderer requiredLimits);
+// past it a finish's tile is not drawn into the array -- it borrows layer 0, a wrong pattern, but the frame is drawn
+// (an array made too big is an invalid texture, and every frame that samples it fails: a blank screen)
+export function setTileLayers(n, renderer = null) { TA.most = Math.max(16, n | 0); TA.renderer = renderer; }
+// THE ARRAY LIVES ON THE GPU ONLY (2026-11-25). three uploads an array texture's layers from one CPU copy of the whole
+// array, so that copy was held all game -- a megabyte a layer, 208-310 MB -- and every growth by 16 layers made a new
+// copy and sent all of it up again (a 600 MB spike, the GPU process's staging with it). With the renderer known
+// (setTileLayers) the texture is made with no data (three makes it on the GPU, `dataReady` false: nothing to upload),
+// each layer is written into it as it is drawn, a growth copies the layers GPU to GPU, and the mipmaps are made once
+// a batch, after the job that drew the layers (a microtask). Without the renderer -- or while build/pregen.py
+// records -- the CPU copy as before.
+const gpuOf = () => !PREGEN.record && TA.renderer?.backend?.device ? TA.renderer.backend : null;
 function tileArray(cap) {   // (grown: a new texture, the same node -- a material built once keeps working)
-  const old = TA.data;
-  TA.cap = cap; TA.data = new Uint8Array(TILE_RES * TILE_RES * 4 * cap);
-  if (old) TA.data.set(old);
-  const t = new THREE.DataArrayTexture(TA.data, TILE_RES, TILE_RES, cap);
-  t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.colorSpace = THREE.SRGBColorSpace;
+  const be = gpuOf(), old = TA.node?.value, R = TILE_RES;
+  TA.cap = cap;
+  let t;
+  TA.bc = !!be && BC_TILES && be.device.features.has("texture-compression-bc");
+  if (TA.bc) {   // (BC1: the levels made by bc1.js, none by the GPU -- a compressed texture cannot be drawn into)
+    const mips = []; for (let w = R; w >= 1; w >>= 1) mips.push({ data: null, width: w, height: w });
+    t = new THREE.CompressedArrayTexture(mips, R, R, cap, THREE.RGBA_S3TC_DXT1_Format);
+    t.source.dataReady = false;
+  } else if (be) {
+    t = new THREE.DataArrayTexture(null, R, R, cap);
+    t.source.dataReady = false;
+  } else {
+    const prev = TA.data; TA.data = new Uint8Array(R * R * 4 * cap);
+    if (prev) TA.data.set(prev);
+    t = new THREE.DataArrayTexture(TA.data, R, R, cap);
+  }
+  if (!TA.bc) t.format = THREE.RGBAFormat;   // (a compressed one keeps its BC1 format)
+  t.type = THREE.UnsignedByteType; t.colorSpace = THREE.SRGBColorSpace;
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 8;
+  t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = !TA.bc; t.anisotropy = 8;
   t.needsUpdate = true;
-  TA.up = false; t.onUpdate = () => { TA.up = true; };   // (until its first upload the whole array goes up, layers and all)
-  if (TA.node) { TA.node.value.dispose(); TA.node.value = t; } else TA.node = texture(t);
+  if (be) {
+    TA.renderer.initTexture(t);   // (made on the GPU now: the layers are written into it before its first frame)
+    if (old && TA.n && TA.data) {   // (layers drawn before the renderer was known: up from their CPU copy, which then goes)
+      if (TA.bc) for (let L = 0; L < TA.n; L++) putBC(L, bc1Levels(TA.data.subarray(L * R * R * 4, (L + 1) * R * R * 4), R), t);
+      else be.device.queue.writeTexture({ texture: be.get(t).texture }, TA.data, { bytesPerRow: R * 4, rowsPerImage: R }, { width: R, height: R, depthOrArrayLayers: TA.n });
+      TA.data = null;
+    } else if (old && TA.n) {   // (the layers so far, copied over on the GPU: every level of them when compressed)
+      const enc = be.device.createCommandEncoder();
+      for (let m = 0, w = R; m < (TA.bc ? t.mipmaps.length : 1); m++, w >>= 1) {
+        const p = TA.bc ? Math.max(4, w) : w;   // (a compressed level's copy is whole blocks)
+        enc.copyTextureToTexture({ texture: be.get(old).texture, mipLevel: m }, { texture: be.get(t).texture, mipLevel: m }, { width: p, height: p, depthOrArrayLayers: TA.n });
+      }
+      be.device.queue.submit([enc.finish()]);
+    }
+    if (TA.bc) console.log(`finish tiles: BC1, ${cap} layers ${(cap * bc1Bytes(R) / 2 ** 20).toFixed(0)} MB`);
+  } else { TA.up = false; t.onUpdate = () => { TA.up = true; }; }   // (until its first upload the whole array goes up, layers and all)
+  if (TA.node) { TA.node.value = t; retire(old); } else TA.node = texture(t);   // (gpuonly.js retire: not old.dispose() -- a stale binding made it again)
+  if (be && TA.n && !TA.bc) mipsSoon();
+}
+// THE COMPRESSED LAYERS (?tilebc=0: RGBA, the GPU's mipmaps, eight times the memory). A layer is compressed in a worker
+// (bc1_worker.js, ~35 ms a layer: ~9 s for a town's tiles were it on the main thread) and written when it comes back --
+// into whatever array is current then (one grown meanwhile has copied the layer still blank, and gets it now). Without
+// workers (node) at once.
+const BC_TILES = typeof location === "undefined" || new URLSearchParams(location.search).get("tilebc") !== "0";
+function putBC(L, levels, tex = TA.node.value) {
+  const be = gpuOf(), gt = be?.get(tex).texture;
+  if (!gt) return;
+  levels.forEach((l, m) => be.device.queue.writeTexture({ texture: gt, mipLevel: m, origin: { x: 0, y: 0, z: L } }, l.data, { bytesPerRow: l.bytesPerRow, rowsPerImage: l.rows }, { width: l.width, height: l.height }));
+}
+function compressLayer(L, px) {   // (px: the layer's RGBA, bottom row first -- a copy the worker may keep; bcpool.js)
+  if (typeof Worker === "undefined") return putBC(L, bc1Levels(px, TILE_RES));
+  compress(px, TILE_RES, TILE_RES).then((levels) => putBC(L, levels));
+}
+function mipsSoon() {   // (the array's mipmaps, made again once the job drawing layers is done: one pass for a batch of them)
+  if (TA.mips) return;
+  TA.mips = true;
+  queueMicrotask(() => { TA.mips = false; const be = gpuOf(); if (be && TA.node) be.generateMipmaps(TA.node.value); });
 }
 function tileLayer(t) {   // the tile's first layer, drawn into the array the first time a finish asks for it; a wide painting runs over `across` layers side by side
   if (t.layer !== undefined) return t.layer;
-  const n = t.across ?? 1;
-  while (TA.n + n > TA.cap) tileArray(TA.cap ? TA.cap + 16 : 64);   // (16 layers more at a time: a spare layer is a megabyte and a third)
+  const n = t.across ?? 1, be = gpuOf();
+  if (TA.n + n > TA.most) {
+    if (!TA.full) { TA.full = true; console.warn(`finish tiles: the GPU allows ${TA.most} layers in a texture array -- the tiles past them borrow layer 0`); }
+    t.px = null; return (t.layer = 0);
+  }
+  while (TA.n + n > TA.cap) tileArray(Math.min(TA.most, TA.cap ? TA.cap + (be ? 32 : 16) : 64));   // (a spare layer is a megabyte and a third of the GPU's; on the CPU path, of RAM too)
   const R = TILE_RES, row = R * 4, L = t.layer = TA.n; TA.n += n;
-  if (t.px) { TA.data.set(t.px, L * R * row); t.px = null; }   // (drawn ahead: the layers as they are made below, made in a worker)
-  else {
+  const dst = be ? (TA.scratch1 ??= new Uint8Array(R * row)) : TA.data;   // (on the GPU path a layer at a time, through one scratch layer)
+  const tex = TA.node.value, put = (k) => {   // (layer L + k, drawn into dst: up it goes)
+    if (TA.bc) compressLayer(L + k, dst.slice());
+    else if (be) be.device.queue.writeTexture({ texture: be.get(tex).texture, origin: { x: 0, y: 0, z: L + k } }, dst, { bytesPerRow: row, rowsPerImage: R }, { width: R, height: R });
+  };
+  const at = (k) => be ? 0 : (L + k) * R * row;
+  // (compressed: a layer's own pixels go to the worker as they are -- handed over, not copied -- never through dst:
+  //  the copies were a megabyte a layer, ~260 MB of ArrayBuffers a load waiting on the collector)
+  if (t.px && TA.bc && n === 1 && t.px.byteOffset === 0 && t.px.byteLength === R * row) { compressLayer(L, t.px); t.px = null; }
+  else if (t.px) {   // (drawn ahead: the layers as they are made below, made in a worker)
+    for (let k = 0; k < n; k++) { dst.set(t.px.subarray(k * R * row, (k + 1) * R * row), at(k)); put(k); }
+    t.px = null;
+  } else if (TA.bc) {   // (compressed: each layer's canvas pixels turned bottom row first where they are, and handed over)
+    const cv = TA.scratch ??= new OffscreenCanvas(R, R), cx = cv.getContext("2d", { willReadFrequently: true }), W = t.canvas.width, H = t.canvas.height;
+    const tmp = TA.rowTmp ??= new Uint8Array(row);
+    for (let k = 0; k < n; k++) {
+      cx.clearRect(0, 0, R, R); cx.drawImage(t.canvas, k * W / n, 0, W / n, H, 0, 0, R, R);
+      const px = cx.getImageData(0, 0, R, R).data;
+      for (let y = 0, z = R - 1; y < z; y++, z--) {
+        tmp.set(px.subarray(y * row, (y + 1) * row)); px.copyWithin(y * row, z * row, (z + 1) * row); px.set(tmp, z * row);
+      }
+      compressLayer(L + k, px);
+    }
+  } else {
     const cv = TA.scratch ??= new OffscreenCanvas(R, R), cx = cv.getContext("2d", { willReadFrequently: true }), W = t.canvas.width, H = t.canvas.height;
     for (let k = 0; k < n; k++) {
       cx.clearRect(0, 0, R, R); cx.drawImage(t.canvas, k * W / n, 0, W / n, H, 0, 0, R, R);
-      const px = cx.getImageData(0, 0, R, R).data, base = (L + k) * R * row;
-      for (let y = 0; y < R; y++) TA.data.set(px.subarray(y * row, (y + 1) * row), base + (R - 1 - y) * row);   // (bottom row first: as a canvas texture reads)
+      const px = cx.getImageData(0, 0, R, R).data, base = at(k);
+      for (let y = 0; y < R; y++) dst.set(px.subarray(y * row, (y + 1) * row), base + (R - 1 - y) * row);   // (bottom row first: as a canvas texture reads)
+      put(k);
     }
   }
-  const tex = TA.node.value;
-  if (TA.up) for (let k = 0; k < n; k++) tex.addLayerUpdate(L + k);   // (once it is up, only the new layers go up)
-  tex.needsUpdate = true;
-  if (!PREGEN.record) t.canvas = null;   // (in the array now; the generator still writes the tiles out)
+  if (be) { if (!TA.bc) mipsSoon(); }
+  else {
+    if (TA.up) for (let k = 0; k < n; k++) tex.addLayerUpdate(L + k);   // (once it is up, only the new layers go up)
+    tex.needsUpdate = true;
+  }
+  if (!PREGEN.record) {   // (in the array now; the generator still writes the tiles out)
+    t.canvas = null;
+    if (t.pk) PREGEN.tiles.delete(t.pk);   // (and its pregen canvas let go: a decoded tile is a megabyte, and 649 were held)
+  }
   return L;
 }
 function finishSlot(r) {
@@ -553,7 +688,11 @@ export function finishTilesOf(finish) { for (const r of finish.rules) if (r.patt
 // roofs (a slow noise over the town: one quarter mossy, another clean)
 // GRIME at a wall's foot (finishShade foot): how high the splash reaches (metres) and how dark at the ground
 const BARE_OF_MOSS = /sheet metal|gold leaf|glazed|^(lead|copper)$/;   // (a finish's pattern or palette that keeps no moss: lead, copper, gilding, glazed tile)
-export const GRIME = { h: .8, k: .4, streak: .16 };   // (streak: how dark the rain's runs down a wall get)
+export const GRIME = { h: .8, k: .4, streak: .16 };
+// HOUSE BY HOUSE (2026-12-03): the same house built once and set down along a street was the same colour every time --
+// now the outside walls and roofs drift a little in warmth and brightness over the town, a noise ~15 m across (one
+// house's walls near enough one colour, its neighbours a shade warmer or greyer, cleaner or older). ?housevary=0
+const HOUSE_VARY = typeof location === "undefined" || new URLSearchParams(location.search).get("housevary") !== "0" ? 1 : 0;   // (streak: how dark the rain's runs down a wall get)
 const finishShade = wgslFn(`
   fn finishShade(c: vec3<f32>, nW: vec3<f32>, pW: vec3<f32>, snow: f32, wet: f32, low: f32, pud: f32, sky: vec3<f32>, t: f32, rain: f32, cam: vec3<f32>, foot: f32, moss: f32) -> vec3<f32> {
     let n = normalize(nW);
@@ -572,6 +711,14 @@ const finishShade = wgslFn(`
       let along = pW.x * n.z - pW.z * n.x;
       let st = valueNoise2(vec2<f32>(along * 3.5, pW.y * 0.3)) * valueNoise2(vec2<f32>(along * 0.7 + 11.0, pW.y * 0.12));   // (the second, wide across: runs in patches, or a plain wall reads as planks)
       cm = cm * (1.0 - smoothstep(0.34, 0.56, st) * ${GRIME.streak} * (0.5 + 0.5 * smoothstep(4.0, 0.5, foot)));
+    }
+    let hv = valueNoise2(pW.xz * 0.065 + vec2<f32>(17.0, 3.0));
+    let hw = valueNoise2(pW.xz * 0.065 + vec2<f32>(-9.0, 21.0));
+    if (foot > -0.5 && abs(n.y) < 0.3) {   // (walls: warmer or cooler, a touch lighter or darker)
+      cm = cm * mix(vec3<f32>(1.0), mix(vec3<f32>(0.95, 0.96, 1.0), vec3<f32>(1.07, 1.03, 0.94), hv) * (0.94 + 0.12 * hw), ${HOUSE_VARY}.0);
+    }
+    if (n.y > 0.25 && n.y < 0.95 && moss > 0.5) {   // (roofs: newer and redder, or older and browner)
+      cm = cm * mix(vec3<f32>(1.0), mix(vec3<f32>(0.93, 0.95, 0.97), vec3<f32>(1.06, 1.0, 0.95), hw) * (0.92 + 0.14 * hv), ${HOUSE_VARY}.0);
     }
     if (n.y > 0.25 && n.y < 0.95) {
       let m = valueNoise2(pW.xz * 2.2) * 0.55 + valueNoise2(pW.xz * 7.0 + vec2<f32>(5.0, 2.0)) * 0.45 + 0.14 * n.z;

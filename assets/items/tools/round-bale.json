@@ -1,0 +1,130 @@
+{
+ "kind": "item",
+ "name": "Round bale",
+ "category": "tools",
+ "era": "1972-today",
+ "region": "everywhere",
+ "_about": "a ROUND BALE of hay or straw as the baler rolls it: 1.5 m across and 1.2 wide, its axis along z, lying on its curved side, the twine or net round it -- `wrap` (0 or 1, drawn) 1 sheathed in stretch film for silage (white, green or black), else the plain hay",
+ "params": {
+  "wrap": {
+   "pick": [
+    0,
+    1
+   ]
+  }
+ },
+ "materials": {
+  "hay": "straw",
+  "film": {
+   "pick": [
+    "plastic-white",
+    "plastic-black",
+    "#3f6b3a"
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "bale",
+   "type": "lathe",
+   "material": "hay",
+   "when": {
+    "wrap": 0
+   },
+   "sides": 20,
+   "profile": [
+    [
+     0,
+     -0.6
+    ],
+    [
+     0.67,
+     -0.6
+    ],
+    [
+     0.73,
+     -0.56
+    ],
+    [
+     0.75,
+     -0.48
+    ],
+    [
+     0.75,
+     0.48
+    ],
+    [
+     0.73,
+     0.56
+    ],
+    [
+     0.67,
+     0.6
+    ],
+    [
+     0,
+     0.6
+    ]
+   ],
+   "at": [
+    0,
+    0.75,
+    0,
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "wrapped",
+   "type": "lathe",
+   "material": "film",
+   "when": {
+    "wrap": 1
+   },
+   "sides": 20,
+   "profile": [
+    [
+     0,
+     -0.6
+    ],
+    [
+     0.65,
+     -0.6
+    ],
+    [
+     0.72,
+     -0.57
+    ],
+    [
+     0.75,
+     -0.5
+    ],
+    [
+     0.75,
+     0.5
+    ],
+    [
+     0.72,
+     0.57
+    ],
+    [
+     0.65,
+     0.6
+    ],
+    [
+     0,
+     0.6
+    ]
+   ],
+   "at": [
+    0,
+    0.75,
+    0,
+    0,
+    90,
+    0
+   ]
+  }
+ ]
+}

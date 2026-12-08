@@ -1,0 +1,148 @@
+{
+ "name": "Press yard",
+ "era": "-1500-1900",
+ "region": "the Mediterranean",
+ "_about": "THE PRESS YARD (2026-12-01): a Mediterranean farm's olive press in the open on its stone floor (items/tools/olive-press: the press bed, the baskets, the lever beam and its windlass), oil jars along the back, baskets for the crop; places to work the windlass and the press. A farm plot in place of the bean field (periods.json town `farm`: Greece, Rome, Byzantium); town.js FARM_KIN pressYard",
+ "site": {
+  "origin": true
+ },
+ "params": {
+  "detail": 4,
+  "footW": 10,
+  "footD": 7
+ },
+ "parts": {
+  "ground": {
+   "type": "box",
+   "width": 10,
+   "length": 7,
+   "height": 0.06,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "floor": {
+   "type": "box",
+   "width": 7.6,
+   "length": 3.6,
+   "height": 0.1,
+   "at": [
+    [
+     0.9,
+     0.06,
+     -0.6,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "press": {
+   "type": "item",
+   "item": "items/tools/olive-press",
+   "seed": 1,
+   "solid": true,
+   "at": [
+    [
+     -0.6,
+     0.16,
+     -0.6,
+     0
+    ]
+   ]
+  },
+  "jars": {
+   "type": "item",
+   "item": "items/tableware/amphora",
+   "seed": 2,
+   "solid": false,
+   "at": [
+    [
+     -3.9,
+     0.06,
+     2.2,
+     0
+    ],
+    [
+     -3.3,
+     0.06,
+     2.5,
+     0.6
+    ],
+    [
+     -2.7,
+     0.06,
+     2.2,
+     1.2
+    ],
+    [
+     -2.1,
+     0.06,
+     2.5,
+     2.0
+    ],
+    [
+     2.8,
+     0.06,
+     2.4,
+     0.4
+    ]
+   ]
+  },
+  "baskets": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "seed": 3,
+   "solid": false,
+   "at": [
+    [
+     1.6,
+     0.06,
+     2.3,
+     0
+    ],
+    [
+     2.1,
+     0.06,
+     1.9,
+     0.8
+    ]
+   ]
+  },
+  "workers": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     3.6,
+     0.16,
+     -0.1,
+     -1.5707963
+    ],
+    [
+     0.4,
+     0.16,
+     1.0,
+     3.14159265
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  }
+ },
+ "build": [
+  "ground",
+  "floor",
+  "press",
+  "jars",
+  "baskets",
+  "workers"
+ ]
+}

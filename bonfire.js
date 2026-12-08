@@ -12,7 +12,7 @@
 import * as THREE from "three";
 import { boundTo } from "./bounds.js";
 import { attribute, uniform, vec3, vec4, float, uv, sin, fract, smoothstep, mix, abs, pow, cameraViewMatrix, cameraProjectionMatrix } from "three/tsl";
-import { rng } from "./flora.js";
+import { rng } from "./rng.js";
 import { blockMesh } from "./blocks.js";
 
 export const BONFIRE = { flames: 7, embers: 40, pool: 13, ring: .95, seats: 5, seatR: 2.6, ear: 35 };   // ear: how far its crackle carries

@@ -1,0 +1,266 @@
+{
+ "name": "Farms",
+ "kind": "world",
+ "_about": "THE FARMS over the river (town.js planTown): `layout` -- the farmsteads, each `from` the bridge road or the landing (\"basin\"), `dx` metres off it, a row of plots per entry (one, or two side by side; a plot's key the building it is), `more`: only where the land has the room (planTown's `fits`). `kin` -- the buildings a period swaps in for a plot (periods.json town `farm`), each built only where used: `asset` (architecture/village/<asset>), `name`, `farm` (land the farmers work: a field), and `finish` -- absent, the farmyard's; { stone, wood }: a farm building's; a string: a finish asset of its own (finishes/charcoal-clamp) (the named parts in the town's rubble and its yard wood, town.js farmFinish).",
+ "layout": [
+  {
+   "from": "bridge",
+   "dx": -34,
+   "plots": [
+    [
+     "ryeField",
+     "barleyField"
+    ],
+    [
+     "windmill"
+    ],
+    [
+     "pigYard"
+    ],
+    [
+     "well"
+    ],
+    [
+     "cabbageField",
+     "beanField"
+    ],
+    [
+     "orchard"
+    ]
+   ]
+  },
+  {
+   "from": "bridge",
+   "dx": -70,
+   "plots": [
+    [
+     "stableYard"
+    ],
+    [
+     "barn"
+    ],
+    [
+     "haystacks",
+     "dovecote"
+    ],
+    [
+     "soilField",
+     "berries"
+    ]
+   ]
+  },
+  {
+   "from": "basin",
+   "dx": 32,
+   "plots": [
+    [
+     "garlicField",
+     "henYard"
+    ],
+    [
+     "apiary"
+    ]
+   ]
+  },
+  {
+   "from": "bridge",
+   "dx": -106,
+   "more": true,
+   "plots": [
+    [
+     "barleyField",
+     "ryeField"
+    ],
+    [
+     "soilField"
+    ],
+    [
+     "orchard"
+    ],
+    [
+     "limeKiln"
+    ]
+   ]
+  },
+  {
+   "from": "bridge",
+   "dx": -142,
+   "more": true,
+   "plots": [
+    [
+     "cabbageField",
+     "beanField"
+    ],
+    [
+     "berries"
+    ],
+    [
+     "charcoalClamp"
+    ],
+    [
+     "sawPit"
+    ]
+   ]
+  },
+  {
+   "from": "basin",
+   "dx": 70,
+   "more": true,
+   "plots": [
+    [
+     "ryeField"
+    ],
+    [
+     "garlicField",
+     "soilField"
+    ],
+    [
+     "threshingFloor"
+    ]
+   ]
+  }
+ ],
+ "kin": {
+  "shaduf": {
+   "asset": "shaduf",
+   "name": "Shaduf",
+   "finish": {
+    "stone": [
+     "well wall",
+     "well rim",
+     "basin",
+     "channel"
+    ],
+    "wood": []
+   },
+   "_about": "the counterweighted lift for the windlass well: Egypt, India, the Near East"
+  },
+  "milpa": {
+   "asset": "milpa",
+   "name": "Milpa",
+   "farm": true,
+   "_about": "maize, squash and beans: the Maya field"
+  },
+  "paddy": {
+   "asset": "paddy",
+   "name": "Rice paddy",
+   "farm": true,
+   "_about": "flooded basins of rice"
+  },
+  "vineyard": {
+   "asset": "vineyard",
+   "name": "Vineyard",
+   "farm": true,
+   "_about": "rows of vines on their stakes"
+  },
+  "pressYard": {
+   "asset": "press-yard",
+   "name": "Olive press",
+   "finish": {
+    "stone": [
+     "floor"
+    ],
+    "wood": []
+   },
+   "_about": "the Mediterranean farm's oil"
+  },
+  "charcoalClamp": {
+   "asset": "charcoal-clamp",
+   "name": "Charcoal clamp",
+   "finish": "finishes/charcoal-clamp",
+   "_about": "the collier's clamp and hut at the edge of the woods: the outermost western farm's, where the land has room (periods.json town `without` drops it)"
+  },
+  "sawPit": {
+   "asset": "saw-pit",
+   "name": "Sawpit",
+   "finish": "finishes/saw-pit",
+   "_about": "the sawyers' trestle and the logs from the woods, beside the collier's clamp on the outermost western farm, where the land has room (dropped by `without` where the sawmill came)"
+  },
+  "asbad": {
+   "asset": "asbad",
+   "name": "Persian windmill",
+   "finish": "finishes/asbad",
+   "_about": "the vertical-axis windmill of Khorasan: the Islamic town's, for the windmill (periods.json town `farm`)"
+  },
+  "yakhchal": {
+   "asset": "yakhchal",
+   "name": "Yakhchal",
+   "finish": "finishes/yakhchal",
+   "_about": "the Persian ice house, its shading wall and freezing pool: the Islamic town's, for the sawpit (periods.json town `farm`)"
+  },
+  "limeKiln": {
+   "asset": "lime-kiln",
+   "name": "Lime kiln",
+   "finish": "finishes/lime-kiln",
+   "_about": "the kiln that burns the town's quicklime: the second outer western farm's, where the land has room (dropped by `without`)"
+  },
+  "threshingFloor": {
+   "asset": "threshing-floor",
+   "name": "Threshing floor",
+   "finish": "finishes/threshing-floor",
+   "_about": "the round paved floor where the sheaves are threshed and the grain winnowed: the outer eastern farm's, where the land has room (dropped by `without` where the combine came)"
+  },
+  "teaGarden": {
+   "asset": "tea-garden",
+   "name": "Tea garden",
+   "farm": true,
+   "finish": "finishes/tea-garden",
+   "_about": "the clipped tea rows of China and Japan, for the currant bushes"
+  },
+  "wheatField": {
+   "asset": "field-wheat",
+   "name": "Wheat field",
+   "farm": true,
+   "_about": "the south's grain for the north's rye (its own finish: the rye field's tilled soil)",
+   "finish": "finishes/field-wheat"
+  },
+  "barn": {
+   "asset": "barn",
+   "name": "Barn",
+   "finish": {
+    "stone": [
+     "sill"
+    ],
+    "wood": [
+     "walls"
+    ]
+   },
+   "_about": "the threshing barn, its bays of corn and the floor between its great doors: the northern farm's (periods.json `without` it elsewhere)"
+  },
+  "silo": {
+   "asset": "silo",
+   "name": "Silo",
+   "_about": "the modern farm's tower silo of silage, where the dovecote stood (periods.json modern `farm`)"
+  },
+  "baleStack": {
+   "asset": "bale-stack",
+   "name": "Bale stack",
+   "_about": "the modern farm's round bales of hay and wrapped silage, where the haystacks stood (periods.json modern `farm`)"
+  },
+  "windTurbine": {
+   "asset": "wind-turbine",
+   "name": "Wind turbine",
+   "_about": "the modern farm's wind turbine, its 40 m blades over the fields, where the windmill stood (periods.json modern `farm`)"
+  },
+  "oastHouse": {
+   "asset": "oast-house",
+   "name": "Oast house",
+   "finish": {
+    "stone": [
+     "roundel"
+    ],
+    "wood": [
+     "stowage",
+     "cowl",
+     "cowl cap"
+    ]
+   },
+   "_about": "the hop kiln of the English farm, its roundel, cone and white cowl, the stowage beside it: the industrial farm's, where the dovecote stood (periods.json industrial `farm`)"
+  },
+  "waterTower": {
+   "asset": "water-tower",
+   "name": "Water tower",
+   "_about": "the industrial town's brick water tower, its tank house over the fields, where the farm's well was: the water piped now (periods.json industrial `farm`)"
+  }
+ }
+}

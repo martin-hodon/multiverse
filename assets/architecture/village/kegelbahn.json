@@ -1,0 +1,264 @@
+{
+ "name": "Skittle alley",
+ "_about": "THE SKITTLE ALLEY (2026-12-01): the Kegelbahn beside the German inn, the English alehouse's skittle alley -- a lean timber shed 10 m long, open to the street (+z) on its posts, its back wall boarded: the plank lane, the nine pins at its far end (items/games/skittles, `alley` 1), the bench and the cask for the watchers, the bowler at the near end, the pin boy by the pins. The industrial town's civic building (periods.json town `civic`; town.js)",
+ "era": "1800-1960",
+ "region": "Germany, Austria, the Low Countries, England",
+ "params": {
+  "detail": 4
+ },
+ "build": [
+  "sill",
+  "back wall",
+  "posts",
+  "roof",
+  "skittles",
+  "bench",
+  "casks",
+  "stools",
+  "door",
+  "bowler",
+  "pin boy",
+  "watchers"
+ ],
+ "parts": {
+  "sill": {
+   "type": "box",
+   "width": 10.0,
+   "length": 3.4,
+   "height": 0.15,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "back wall": {
+   "type": "box",
+   "width": 10.0,
+   "length": 0.15,
+   "height": 2.4,
+   "at": [
+    [
+     0,
+     0.15,
+     -1.625,
+     0
+    ]
+   ]
+  },
+  "posts": {
+   "type": "column",
+   "radius": 0.1,
+   "height": 2.4,
+   "sides": 8,
+   "at": [
+    [
+     -4.8,
+     0.15,
+     -1.55,
+     0
+    ],
+    [
+     -2.4,
+     0.15,
+     -1.55,
+     0
+    ],
+    [
+     0.0,
+     0.15,
+     -1.55,
+     0
+    ],
+    [
+     2.4,
+     0.15,
+     -1.55,
+     0
+    ],
+    [
+     4.8,
+     0.15,
+     -1.55,
+     0
+    ],
+    [
+     -4.8,
+     0.15,
+     1.55,
+     0
+    ],
+    [
+     -2.4,
+     0.15,
+     1.55,
+     0
+    ],
+    [
+     0.0,
+     0.15,
+     1.55,
+     0
+    ],
+    [
+     2.4,
+     0.15,
+     1.55,
+     0
+    ],
+    [
+     4.8,
+     0.15,
+     1.55,
+     0
+    ]
+   ]
+  },
+  "roof": {
+   "type": "roof",
+   "form": "gable",
+   "width": 3.6,
+   "length": 10.2,
+   "pitch": 25,
+   "overhang": 0.3,
+   "at": [
+    [
+     0,
+     2.55,
+     0,
+     1.5707963
+    ]
+   ]
+  },
+  "skittles": {
+   "type": "item",
+   "item": "items/games/skittles",
+   "at": [
+    [
+     3.6,
+     0.15,
+     0.2,
+     -1.5707963
+    ]
+   ],
+   "params": {
+    "alley": 1
+   },
+   "_about": "the nine pins at the +x end, their lane toward -x"
+  },
+  "bench": {
+   "type": "box",
+   "width": 2.4,
+   "length": 0.4,
+   "height": 0.45,
+   "at": [
+    [
+     -2.0,
+     0.15,
+     -1.25,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "casks": {
+   "type": "item",
+   "item": "items/furniture/cask",
+   "at": [
+    [
+     -4.2,
+     0.15,
+     -1.2,
+     0
+    ]
+   ],
+   "solid": false
+  },
+  "stools": {
+   "type": "item",
+   "item": "items/furniture/stool",
+   "at": [
+    [
+     -0.4,
+     0.15,
+     -0.6,
+     0
+    ]
+   ],
+   "solid": false
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0,
+     0.15,
+     1.7,
+     0
+    ]
+   ],
+   "data": {
+    "w": 2.0,
+    "h": 2.2
+   }
+  },
+  "bowler": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -4.2,
+     0.15,
+     0.6,
+     -1.5707963
+    ]
+   ],
+   "data": {
+    "pose": "stand"
+   }
+  },
+  "pin boy": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     4.6,
+     0.15,
+     -0.9,
+     1.5707963
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   },
+   "_about": "the boy who set the pins up again and rolled the ball back"
+  },
+  "watchers": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -2.6,
+     0.6,
+     -1.25,
+     0
+    ],
+    [
+     -1.4,
+     0.6,
+     -1.25,
+     0
+    ]
+   ],
+   "data": {
+    "pose": "sit"
+   }
+  }
+ }
+}

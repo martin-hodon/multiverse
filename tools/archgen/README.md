@@ -28,6 +28,109 @@ scripts write those JSON files under `assets/architecture/`:
                                             faces come from the `hathoric` order (hathor faces / wigs / features), painted here
     windmill.py   windmill.json             the tower windmill (its sail cross: items/components/windmill-sails)
     dwellings.py  dwellings/*.json          27 tents and houses of other times and peoples, each with its finish
+    modern.py     dwellings/{modern-house,townhouse,bungalow,flats,shop-flats}.json   the `modern` period's houses (2026-11-24): a
+                                            detached two-storey house with a carport, a three-storey terraced town house,
+                                            an L-plan bungalow, a walk-up block of six flats and the block over a cafe and a corner shop (2026-11-25) -- glazed windows, partitions with doorways, walkable
+                                            stairs, furnished by interior.py's rules, windows as glass casements lit at
+                                            night (House.glaze: markers from the openings); their finishes and front doors
+                                            (doors/dwellings/*); rules by part name, as the town turns the houses
+    homes.py      dwellings/{minka,indian-hut,izba,greek-house,egyptian-house,maya-house,
+                  viking-longhouse,blackhouse,iroquois-longhouse,roundhouse,yurt,tipi,
+                  pit-house,crannog,stilt-house,rondavel,siheyuan,domus,courtyard-house,haveli,pueblo,hogan,igloo,wigwam,beehive-hut,bedouin-tent,
+                  bell-tent,pavilion,marquee,wedge-tent,roman-tent}.json HOUSES OF THE PERIODS BUILT AGAIN ROOM BY ROOM (2026-11-24): dwellings.py's shells
+                                            made as they were lived in -- rooms and what divides them, the frame, the hearth,
+                                            beds, places to sit, store and work (modern.py's House words; enclosure openings
+                                            by where they are: `front(x..)`, `back`, `east(z..)`, `west`). The minka: earthen
+                                            doma with its clay range, the raised hiroma round a sunk irori with its kettle on
+                                            the pot-hook, matted guest room (tokonoma) and sleeping room behind fusuma, the
+                                            great post and beams, a veranda, a hip-and-gable thatch. The Indian village house:
+                                            living room with charpais, kitchen behind a mud partition (chulha, water pots,
+                                            the kothi grain bin, pot shelf), veranda with a charpai and the tulsi altar.
+                                            The izba: log walls, the cold seni down its side (buckets, firewood, the loft
+                                            ladder), the store behind (barrels, sacks, quern), the warm room's whitewashed
+                                            pech by the door (mouth, ledge, sleeper on top), the polati shelf, the women's
+                                            corner, the red corner (icon, lamp, table, fixed benches), carved and painted
+                                            window frames with open shutters, the ridge log. The Greek house (Olynthos):
+                                            andron on its pebble mosaic with three couches and tables, passage, store of
+                                            pithoi, shop with its counter on the street, paved court (altar, cistern),
+                                            columned pastas with the loom, oikos round its hearth, kitchen with hearth and
+                                            flue, bath, thalamos; two tiled lean-tos falling into the court. The Egyptian
+                                            house (Deir el-Medina): first room with the shrine platform (lit clos) and stela,
+                                            main room under a red palm column with the brick divan and the false door, the
+                                            bedroom, the kitchen open to the sky (oven, hearth, quern) with the stair to the
+                                            flat roof, its parapet, reed shelter and sleeping mat. The Maya na: doors facing
+                                            each other in the long sides, the kitchen end round the three hearth stones and
+                                            griddle (metate, water jar, maize baskets, the loft of maize overhead), hammocks
+                                            across the sleeping end, the house altar. (A chamfered plan's faces as built: 2
+                                            the front, 6 the back, 0 and 4 the ends' flats.) The Norse longhouse: the hall's
+                                            long fire in its kerb with the cauldron from a tie beam, the raised platforms
+                                            (bedding, chests, the high seat between carved pillars), the byre's stalls and
+                                            dung channel, the store; panelled inside (an `interior` part tells the finishes
+                                            the walls' inner faces from their outer). The blackhouse: one door for people and
+                                            cattle, the byre with stalls, dung channel and peat stack, the kitchen round the
+                                            floor fire with box bed, settle, spinning wheel, the closet; turf on the wall heads
+                                            (an enclosure's top is a `floor` surface: a rule with `above`). The Iroquois
+                                            longhouse: its vault a thin arc `sweep` (round outside, where a `barrel` is a
+                                            masonry block) with half-disc `screen` gables; four compartments a side of bunk,
+                                            bark screens and shelf, a fire to each pair across the aisle, store vestibules.
+                                            The roundhouse: the door between two posts, beds between
+                                            wattle screens from post to wall, the cauldron from a post-to-post beam; its
+                                            cone set 0.2 over its `seat` (a seat meets the wall at its faces' middles,
+                                            so a ring's corners poke through). The ger: stove and pipe through the crown,
+                                            khoimor chest and candles at the back, beds either side, the kitchen east; its
+                                            roof a 5 cm skin so the poles show inside. The tipi: the liner's ring with its
+                                            left-out bay turned to the door (a ring's `place` yaw Q puts bay 0 at +x), the
+                                            poles turned half a spacing out of the doorway, robe beds with leaning willow
+                                            backrests (`lean`), parfleches; its door a `hide` flap (doors/dwellings/tipi).
+                                            The pit-house: a weaving shed -- loom, straw bed, hearth clear of the steps'
+                                            way in, quern, jar, wool basket (a roof's inside is a `wall` surface too: put
+                                            a `side: in` rule before a `surface: wall` one). The roundhouse and the crannog
+                                            share `round_house(h, RO, RI, H, RP, roof_r, roof_rise, Y, turn, loom)`: every
+                                            place a bearing from the door, so the crannog's turns to its walkway (+x) on its
+                                            platform at Y (a `seat`'s lift is from the ground: the cone's own `at` y stays
+                                            0.2, not Y + 0.2; and it comes last of the frame, after what it bears on).
+                                            The stilt-house: one room up on posts -- the clay hearth box, sleeping mats,
+                                            chest, the low table with the mats round it; jars and rice on the veranda.
+                                            The rondavel: the clay bench (umsamo) round the back as a part `ring` over five
+                                            bays, its pots set in from its faceted edge (a ring is a polygon: its faces'
+                                            middles come nearer than its radius), the
+                                            hearth ring, mats, quern, the water pot by the door. The siheyuan: four halls
+                                            of partitions, not a `court` part (a court is one open ring
+                                            of rooms) -- their lattice fronts are `part_x`/`part_z` with
+                                            `windows=[(mid, w, sill, top)]`, `t` and `glass=True` (the
+                                            panes painted `painted/lattice`); the gate south-east, the
+                                            spirit screen, the festooned gate, kangs, a grey
+                                            `hutong-brick` palette. The domus: partitions too, the atrium and
+                                            the peristyle each under a `compluvium` roof (falls inward to its
+                                            opening; the front block's partitions kept under its slope), the
+                                            tablinum's tall openings as `windows` with sill 0. The courtyard house:
+                                            two storeys like modern.py's (`flight`, `hole_len`, `tiles` for the slab
+                                            open over the court and the flight, `ways`); the upper storey an
+                                            enclosure over the north range only, the rest flat terraces behind box
+                                            parapets; the ground floors added BEFORE the walls on them (archcheck:
+                                            support before support). The haveli: two full storeys and the roof by
+                                            the townhouse's dog-leg (two flights, each slab opened over the flight
+                                            under it, guards); the dalans' columns repeated storey over storey;
+                                            a `surface: ceiling` rule first, or the slabs' undersides take the
+                                            floor's pattern. The pueblo: one enclosure per terrace
+                                            level, each roof the next one's yard, ladders as steep
+                                            flights; vigas as boxes (a column has no `axis`: it stands up).
+                                            The hogan: an earth dome that overhangs its walls is not
+                                            "carried" (only its lowest 5 cm count) -- set it on a jutting
+                                            ring (the corbel course) instead of a `seat`.
+                                            The igloo: a `barrel` is the vault alone from its springing up
+                                            (walls under it are boxes, banked past the springing for its
+                                            thrust) and at yaw Q runs back along -x from its `at`; a dome's
+                                            `door` is centred on face 0, half a side off the axis -- turn
+                                            the dome by -PI/sides to bring it onto +x. A dome's `pointed`
+                                            head ignores `rise` (it peaks far higher): for a beehive use a
+                                            semicircular head and `stretch` [1, 1.15, 1]. A `door` marker
+                                            always hangs a leaf (doors files only restyle it): an open front
+                                            (the Bedouin tent) has none. The camp tents: round_tent() is
+                                            the bell tent's and the pavilion's body; canvas door flaps are
+                                            the `hide` style recoloured in their doors files.
+                                            dwellings.py's REBUILT
+                                            skips the keys it writes
     village.py    village/*.json            ... the houses, church, walls, yards, market, apiary, the stone bridge,
                                             the fountain, six fields, the currant rows and the orchard (with finishes)
     harbour.py    components/{quay,pier,mole,pharos,light-tower,lighthouse,stone-lantern,beacon-pagoda,horreum,speicher,kura,
@@ -36,6 +139,8 @@ scripts write those JSON files under `assets/architecture/`:
     port_sample.mjs harbour/*.json          (node) one harbour per finish, laid out by port.js on a straight shore
     riverside.py  village/fisher-hut, watermill, landing   the fisherman's hut and jetty, the water mill, the river
                                             landing (were village.js / architecture.js code)
+    civic.py      village/bakehouse, han, kalancha, kegelbahn   small civic buildings as functions of their numbers (han(W, D)
+                                            -- resized to 11 x 10 to find an Ottoman plot); --check compares, writes nothing
     caerphilly.py caerphilly.json           the concentric water castle, its moat (`site.moat`) and tower lifts
                                             (was architecture.js englishCastle)
     versailles.py versailles.json           the palace: blocks, party walls, enfilades, stairs, the Hall of Mirrors; the corps forward, wings set back,
@@ -261,6 +366,26 @@ scripts write those JSON files under `assets/architecture/`:
                                             a box or an arch), arch heads (`horseshoe`, `lobed`), `tiles`/`split` (paving cut round
                                             holes, in pieces), muqarnas (`muqarnas`, `muqarnas_box`, `muqarnas_dome`), `plant`
                                             (orange, palm, cypress) and `hedges`. Import it rather than copying a helper
+    parts.py      (a library)               the village family's part constructors over places (riverside, harbour, caerphilly):
+                                            `at(*pts)`, `box`, `col`, `item`, `marker`, `write_asset` -- one copy, not three;
+                                            and (2026-12-01, civic.py) `enclosure`, `opening`, `roof`, `dome`
+    interior.py   (a library)               INTERIOR DESIGN BY RULES (2026-11-24): `furnish(house, Room(kind, x0, z0, x1, z1, y,
+                                            doors, openings, windows, blocks, ways))` furnishes a room from what it is --
+                                            bedroom, living, kitchen, bath, wc, study -- instead of coordinates written for
+                                            it: every piece's back to a wall, nothing in a door's swing or a way through,
+                                            nothing over a window's sill before it (a desk under one), each piece's working
+                                            room kept (the bed's sides, the kitchen's strip, the sofa's knees); the bed's head
+                                            to a wall without a door, a wardrobe in a corner, the sofa facing the television
+                                            with the coffee table between, the fitted run along a blind wall, the dining
+                                            table in the clear middle. Sizes are measured from the items themselves
+                                            (bounds.mjs). What does not fit is left out and printed. modern.py's three houses
+                                            are furnished by it
+    bounds.mjs    (a tool)                  `node tools/archgen/bounds.mjs items/modern/furniture/bed ...` -> each item's box
+                                            as items.js builds it, JSON
+    deadparams.py (a lint)                `python3 tools/archgen/deadparams.py [key ...]` -> the params a definition declares
+                                            and nothing names (nor the engine reads: its ENGINE set). Pruned 2026-11-25:
+                                            florence (14, popped in florence.py), arena, basilica, village/church; left: the
+                                            acropolis/temples/harbour ones -- those generators no longer reproduce their files
     andalusi.py   components/{cordoban-arcade,cordoban-lantern,alminar,bab,nasrid-portico,qubba,torre}
                                             al-Andalus's pieces: Cordoba's two-tier arcade (horseshoe under round arches,
                                             voussoirs), its ribbed lantern dome, the square minaret (storeys, windows, blind

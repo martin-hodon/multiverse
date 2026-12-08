@@ -27,16 +27,16 @@
 //               every land piece's plot)
 //
 // Every piece shares one frame (tools/archgen/harbour.py): y 0 its quay top, +z seaward, the water at y -F.
+import { rng1 as rnd } from "./rng.js";
+import { TAU } from "./num.js";
 
-const TAU = Math.PI * 2;
-const rnd = (seed) => { let a = (seed >>> 0) || 1; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 const len = (x, z) => Math.hypot(x, z);
-const norm = ([x, z]) => { const l = len(x, z) || 1; return [x / l, z / l]; };
+export const norm = ([x, z]) => { const l = len(x, z) || 1; return [x / l, z / l]; };
 const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k];
 const yawOf = ([nx, nz]) => Math.atan2(nx, nz);
 const r3 = (v) => Math.round(v * 1000) / 1000;
 // a piece's local (x, z) in the world, its origin at o turned by yaw (the engine's: x' = x cos + z sin, z' = -x sin + z cos)
-const toWorld = (o, yaw, x, z) => [o[0] + x * Math.cos(yaw) + z * Math.sin(yaw), o[1] - x * Math.sin(yaw) + z * Math.cos(yaw)];
+export const toWorld = (o, yaw, x, z) => [o[0] + x * Math.cos(yaw) + z * Math.sin(yaw), o[1] - x * Math.sin(yaw) + z * Math.cos(yaw)];
 
 // the culture's entry: the period's, else the first dress style's, else default -- `like` resolved
 export function portCulture(table, period, dress) {

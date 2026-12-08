@@ -1,0 +1,193 @@
+{
+ "name": "Plaza fountain",
+ "_about": "THE PLAZA FOUNTAIN (2026-12-01): the modern town's square fountain (periods.json modern town `fountain`) -- items/modern/street/plaza-fountain, the low granite basin with its rim to sit on, on the same 8 x 8 paving as every fountain of the square; a jet 1.6 m high from the middle and six low ones round it falling back into the pool, a bench on its west side with someone on it, a neighbour, the bard with a guitar",
+ "era": "1950-2030",
+ "region": "everywhere",
+ "params": {
+  "detail": 4,
+  "footW": 9,
+  "footD": 9,
+  "square": 4
+ },
+ "parts": {
+  "paving": {
+   "type": "box",
+   "width": 8,
+   "length": 8,
+   "height": 0.1,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "fountain": {
+   "type": "item",
+   "item": "items/modern/street/plaza-fountain",
+   "at": [
+    [
+     0,
+     0.1,
+     0,
+     0
+    ]
+   ]
+  },
+  "bench": {
+   "type": "item",
+   "item": "items/modern/street/bench",
+   "at": [
+    [
+     -3.3,
+     0.1,
+     0,
+     0
+    ]
+   ]
+  },
+  "pool": {
+   "type": "marker",
+   "role": "flow",
+   "at": [
+    [
+     0,
+     0.46,
+     0,
+     0
+    ]
+   ],
+   "data": {
+    "r": 1.9,
+    "seg": 40
+   }
+  },
+  "jet": {
+   "type": "marker",
+   "role": "flow",
+   "at": [
+    [
+     0,
+     0.68,
+     0,
+     0
+    ]
+   ],
+   "data": {
+    "kind": "jet",
+    "r": 0.04,
+    "h": 1.6
+   }
+  },
+  "ring jets": {
+   "type": "marker",
+   "role": "flow",
+   "at": [
+    [
+     1.2,
+     0.51,
+     0.0,
+     0
+    ],
+    [
+     0.6,
+     0.51,
+     1.0392,
+     0
+    ],
+    [
+     -0.6,
+     0.51,
+     1.0392,
+     0
+    ],
+    [
+     -1.2,
+     0.51,
+     0.0,
+     0
+    ],
+    [
+     -0.6,
+     0.51,
+     -1.0392,
+     0
+    ],
+    [
+     0.6,
+     0.51,
+     -1.0392,
+     0
+    ]
+   ],
+   "data": {
+    "kind": "jet",
+    "r": 0.02,
+    "h": 0.8
+   }
+  },
+  "sitter": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -3.25,
+     0.57,
+     0.3,
+     1.5707963
+    ]
+   ],
+   "data": {
+    "pose": "sit"
+   }
+  },
+  "bard": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     3.0,
+     0.1,
+     -2.6,
+     -0.6
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1,
+    "gesture": "strum",
+    "tool": "guitar",
+    "bard": true
+   }
+  },
+  "neighbour": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -2.6,
+     0.1,
+     2.8,
+     2.4
+    ]
+   ],
+   "data": {
+    "pose": "stand"
+   }
+  }
+ },
+ "build": [
+  "paving",
+  "fountain",
+  "bench",
+  "pool",
+  "jet",
+  "ring jets",
+  "sitter",
+  "bard",
+  "neighbour"
+ ]
+}

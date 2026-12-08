@@ -1,0 +1,111 @@
+{
+ "kind": "item",
+ "name": "Parfleche",
+ "category": "tools",
+ "era": "1500-1900",
+ "region": "the Great Plains",
+ "_about": "a PARFLECHE: the Plains peoples' case of folded rawhide, painted in bold triangles and bars, laced shut with thongs -- clothes, dried meat and pemmican in it; flat, set against the tipi's lining",
+ "params": {
+  "l": 0.65,
+  "w": 0.38,
+  "h": 0.16
+ },
+ "materials": {
+  "hide": "hide",
+  "paint": {
+   "pick": [
+    "sail-red",
+    "braid-blue",
+    "velvet-green",
+    "lacquer-red"
+   ]
+  },
+  "thong": "leather-red"
+ },
+ "parts": [
+  {
+   "id": "case",
+   "type": "box",
+   "material": "hide",
+   "size": [
+    "l",
+    "h",
+    "w"
+   ],
+   "at": [
+    0,
+    "h / 2",
+    0
+   ]
+  },
+  {
+   "id": "flap",
+   "type": "box",
+   "material": "hide",
+   "size": [
+    "l * 0.98",
+    0.012,
+    "w * 0.55"
+   ],
+   "at": [
+    0,
+    "h + 0.006",
+    "w * 0.2"
+   ]
+  },
+  {
+   "id": "painted",
+   "type": "box",
+   "material": "paint",
+   "size": [
+    "l * 0.6",
+    0.008,
+    "w * 0.3"
+   ],
+   "at": [
+    0,
+    "h + 0.014",
+    "w * 0.2"
+   ]
+  },
+  {
+   "id": "bars",
+   "type": "box",
+   "material": "paint",
+   "size": [
+    0.04,
+    0.008,
+    "w * 0.5"
+   ],
+   "at": [
+    [
+     "0 - l * 0.4",
+     "h + 0.014",
+     "w * 0.2"
+    ],
+    [
+     "l * 0.4",
+     "h + 0.014",
+     "w * 0.2"
+    ]
+   ]
+  },
+  {
+   "id": "ties",
+   "type": "rod",
+   "material": "thong",
+   "from": [
+    "0 - l * 0.2",
+    "h + 0.02",
+    "w * 0.47"
+   ],
+   "to": [
+    "0 - l * 0.2",
+    "h * 0.3",
+    "w * 0.52"
+   ],
+   "r": 0.006,
+   "mirror": "x"
+  }
+ ]
+}

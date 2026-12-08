@@ -1,0 +1,161 @@
+{
+ "name": "Tea garden",
+ "era": "200-today",
+ "region": "China, Japan",
+ "_about": "THE TEA GARDEN (2026-12-01): five rows of tea bushes clipped to flat-topped hedges waist high, the paths between them, the pickers with their baskets plucking the young leaves. A farm plot in place of the currant bushes (periods.json town `farm` berries -> teaGarden: China, Japan; world/farms.json kin)",
+ "site": {
+  "origin": true
+ },
+ "params": {
+  "detail": 4,
+  "footW": 13.5,
+  "footD": 10
+ },
+ "parts": {
+  "soil": {
+   "type": "box",
+   "width": 13,
+   "length": 9.6,
+   "height": 0.1,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "tea rows": {
+   "type": "box",
+   "width": 11.6,
+   "length": 0.9,
+   "height": 0.85,
+   "at": [
+    [
+     0,
+     0.1,
+     -3.6,
+     0
+    ],
+    [
+     0,
+     0.1,
+     -1.8,
+     0
+    ],
+    [
+     0,
+     0.1,
+     0,
+     0
+    ],
+    [
+     0,
+     0.1,
+     1.8,
+     0
+    ],
+    [
+     0,
+     0.1,
+     3.6,
+     0
+    ]
+   ]
+  },
+  "tea tops": {
+   "type": "box",
+   "width": 11.4,
+   "length": 0.62,
+   "height": 0.1,
+   "at": [
+    [
+     0,
+     0.95,
+     -3.6,
+     0
+    ],
+    [
+     0,
+     0.95,
+     -1.8,
+     0
+    ],
+    [
+     0,
+     0.95,
+     0,
+     0
+    ],
+    [
+     0,
+     0.95,
+     1.8,
+     0
+    ],
+    [
+     0,
+     0.95,
+     3.6,
+     0
+    ]
+   ]
+  },
+  "baskets": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "solid": false,
+   "at": [
+    [
+     -3.2,
+     0.1,
+     -0.9,
+     0
+    ],
+    [
+     2.4,
+     0.1,
+     2.7,
+     0.5
+    ]
+   ]
+  },
+  "pickers": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -3.8,
+     0.1,
+     -0.9,
+     0
+    ],
+    [
+     1.8,
+     0.1,
+     2.7,
+     3.14159265
+    ],
+    [
+     4.6,
+     0.1,
+     -2.7,
+     0
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  }
+ },
+ "build": [
+  "soil",
+  "tea rows",
+  "tea tops",
+  "baskets",
+  "pickers"
+ ]
+}

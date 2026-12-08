@@ -12,6 +12,7 @@
 // light.js) -- in the world, so a head turned toward the sun lights up and one turned away falls into shade.
 import * as THREE from "three";
 import { batchPool } from "./batchpool.js";
+import { drop } from "./gpuonly.js";
 import { ASSETS } from "./catalogue.js";
 import { buildItem } from "./items.js";
 import { flatten } from "./defs.js";
@@ -41,9 +42,10 @@ export const faceGeometry = (built, recolor = null) => {
   const geo = paintedGeometry(built, { strands: ["hair"], wet: WET, recolor });
   let dark = cavities.get(built);
   if (!dark) cavities.set(built, dark = cavityOf(geo));
-  const sm = smoothed.get(built);
-  if (sm && sm.length === geo.attributes.normal.array.length) geo.setAttribute("normal", new THREE.Float32BufferAttribute(sm, 3));
+  const sm = smoothed.get(built), painted = geo.attributes.normal.array;
+  if (sm && sm.length === painted.length) geo.setAttribute("normal", new THREE.Float32BufferAttribute(sm, 3));
   else smoothed.set(built, smoothNormals(geo, LIVING_SMOOTH).attributes.normal.array);
+  drop(painted);   // (paintedGeometry's own, replaced: let go now)
   return cavityShade(geo, CAVITY, dark);
 };
 // A CARVED HEAD's geometry (a statue's: shell.js stoneMaterial `head`): no paint -- its hollows as an attribute of their own
@@ -60,9 +62,10 @@ export const stoneFaceGeometry = (built, { curls = false, recolor = null } = {})
   const curl = [];   // (per vertex, in paintedGeometry's order: each group's indices)
   for (const g of built.groups) { const v = g.roles?.has("beard") || (curls && g.roles?.has("hair")) ? 1 : 0; for (let i = 0; i < g.idx.length; i++) curl.push(v); }
   geo.setAttribute("curl", new THREE.Float32BufferAttribute(curl, 1));
-  const sm = carved.get(built);   // (a shape's smoothing, once: a temple's statues share their heads)
-  if (sm && sm.length === geo.attributes.normal.array.length) { geo.setAttribute("normal", new THREE.Float32BufferAttribute(sm, 3)); return geo; }
+  const sm = carved.get(built), painted = geo.attributes.normal.array;   // (a shape's smoothing, once: a temple's statues share their heads)
+  if (sm && sm.length === painted.length) { geo.setAttribute("normal", new THREE.Float32BufferAttribute(sm, 3)); drop(painted); return geo; }
   carved.set(built, smoothNormals(geo).attributes.normal.array);
+  drop(painted);
   return geo;
 };
 // SMOOTHED NORMALS: each vertex's normal the mean of those within `r` (falling off with the distance), only of points
@@ -71,7 +74,8 @@ export const stoneFaceGeometry = (built, { curls = false, recolor = null } = {})
 export const CARVED_SMOOTH = { r: .022, cos: .3 };
 export function smoothNormals(geo, C = CARVED_SMOOTH) {
   const out = smoothArrays(geo.attributes.position.array, geo.attributes.normal.array, geo.attributes.hairMask?.array, geo.attributes.wetMask?.array, C);
-  geo.setAttribute("normal", new THREE.Float32BufferAttribute(out, 3));
+  // (smoothArrays hands back a new Float32Array -- the module's copied out, or the JS one's own: taken as it is, not copied)
+  geo.setAttribute("normal", out instanceof Float32Array ? new THREE.BufferAttribute(out, 3) : new THREE.Float32BufferAttribute(out, 3));
   return geo;
 }
 // THE FACE'S HOLLOWS (2026-10-24): the sun's half-Lambert gives a head its round, not its form -- the eye sockets, the
@@ -341,7 +345,7 @@ export function headMatrix(a, b, g0, g1, rotY, hr, M = new THREE.Matrix4()) {
 // vertex `idx[i]`, and everything it carries -- position, normal (smoothed per point), colour, uv, masks, hollow -- is
 // that vertex's, so those of one group and one source vertex are one (a far shape: a fifth of the vertices). The far
 // heads' pools (FAR HEADS).
-export function indexedGeometry(geo, built) {
+export function indexedGeometry(geo, built, always = false) {   // (always: one not laid out so gets the plain index 0..n-1 -- a pool takes indexed or not, one or the other)
   const names = Object.keys(geo.attributes), A = names.map((k) => geo.attributes[k]), n = geo.attributes.position.count;
   const index = new Uint32Array(n), first = [];
   let i = 0;
@@ -351,7 +355,7 @@ export function indexedGeometry(geo, built) {
     const of = new Int32Array(top + 1).fill(-1);
     for (let j = 0; j < I.length; j++, i++) { let u = of[I[j]]; if (u < 0) { of[I[j]] = u = first.length; first.push(i); } index[i] = u; }
   }
-  if (i !== n) return geo;   // (not laid out as paintedGeometry lays out this face: as it is)
+  if (i !== n) { if (always && !geo.index) geo.setIndex(new THREE.BufferAttribute(Uint32Array.from({ length: n }, (_, k) => k), 1)); return geo; }   // (not laid out as paintedGeometry lays out this face: as it is)
   const out = new THREE.BufferGeometry();
   names.forEach((k, j) => { const a = A[j], s = a.itemSize, arr = new Float32Array(first.length * s);
     for (let u = 0; u < first.length; u++) for (let c = 0; c < s; c++) arr[u * s + c] = a.array[first[u] * s + c];
@@ -377,8 +381,12 @@ export function createHeads(scene, { cap = 48, bank = ASSETS, lib = bank.get("it
     return idx[key] ? key : fam?.length ? fam[f.seed % fam.length] : null;
   };
   const kinds = new Map();   // shape key + colours -> { mesh, n } | null
-  // THE SHAPE: from pregen/ (fetched the first time: the head is not drawn for the frames it takes), else built here --
-  // a FAR one (FAR HEADS) in the worker, a near one at once
+  // THE SHAPE: from pregen/ (fetched the first time: the head is not drawn for the frames it takes), else built in the
+  // worker (faceworker.js), near and far -- a near one at once only where there is no worker
+  //   (NEAR ONES TOO, 2026-12-02: a face built here was ~35 MB of the main heap's garbage -- the field, the hair, the
+  //   hollows and the smoothing -- 42 of them in the modern town's last seconds of loading, ~1.5 GB allocated, held till
+  //   V8's next full collection and the load's peak with it; the worker's heap is its own and goes when it closes. The
+  //   head is not drawn for the moment it takes, as a cached one while it is fetched.)
   const shapeOf = (f, far = false) => {
     const s = far ? farShape(f) : faceShape(f), key = faceKey(s, bank, SH);
     let e = shapes.get(key);
@@ -393,7 +401,7 @@ export function createHeads(scene, { cap = 48, bank = ASSETS, lib = bank.get("it
       return e;
     }
     if (pregenOn()) pregenMiss("face", faceFamily(s), key);
-    if (far) { shapes.set(key, e = { pending: true, key }); farBuild(s, e); return e; }
+    if (far || !noWorker) { shapes.set(key, e = { pending: true, key, near: !far }); farBuild(s, e); return e; }
     const t0 = performance.now();
     shapes.set(key, e = { built: buildFace(s, bank, lib, SH), key });
     HEAD_STATS.near++; HEAD_STATS.nearMs += performance.now() - t0;
@@ -405,6 +413,10 @@ export function createHeads(scene, { cap = 48, bank = ASSETS, lib = bank.get("it
   // are handed it once. Where there is no worker (or it fails, or the materials are not the bank's own) built here in
   // idle time, one a callback
   const waiting = new Map();   // job id -> [shape, entry]
+  // (the worker closed 5 s after its last face, as bodies.js closes its own: its heap -- the bank's items and the
+  //  meshing's working arrays -- held for the whole game otherwise; a far face later starts it again)
+  let idleTimer = 0;
+  const idleClose = () => { clearTimeout(idleTimer); if (worker && !waiting.size) idleTimer = setTimeout(() => { if (!waiting.size) { worker?.terminate(); worker = null; } }, 5000); };
   let worker = null, jobs = 0, noWorker = lib !== bank.get("items/materials")?.materials || typeof Worker === "undefined";
   const builtFar = (e, b) => { e.built = b; e.pending = false; if (PREGEN.record) recordFor("faces", e.key, { buf: packFace(b), family: e.family, seed: e.seed }); };
   const idleQueue = [];
@@ -430,28 +442,29 @@ export function createHeads(scene, { cap = 48, bank = ASSETS, lib = bank.get("it
         worker.onmessage = ({ data }) => {
           const job = waiting.get(data.id);
           if (!job) return;
-          waiting.delete(data.id);
+          waiting.delete(data.id); idleClose();
           const [s2, e2] = job;
           if (data.error) { console.warn("heads: far face in the worker failed, building it here --", data.error.split("\n")[0]); idleBuild(s2, e2); return; }
           const b = unpackFace(data.buf), path = "items/faces/" + s2.kind;
           for (const g of b.groups) Object.defineProperty(g, "src", { value: path });   // (architecture.js itemBudget: by the item it came from)
           cavities.set(b, data.dark); (s2.stone ? carved : smoothed).set(b, data.sm);   // (its hollows and smoothed normals, worked out there)
-          builtFar(e2, b); HEAD_STATS.far++; HEAD_STATS.farMs += data.ms; HEAD_STATS.farLast = Math.round(performance.now());
+          builtFar(e2, b);
+          if (e2.near) { HEAD_STATS.near++; HEAD_STATS.nearMs += data.ms; } else { HEAD_STATS.far++; HEAD_STATS.farMs += data.ms; HEAD_STATS.farLast = Math.round(performance.now()); }
         };
         worker.onerror = (ev) => { console.warn("heads: no far-face worker (" + (ev.message ?? "") + "), building them here"); toMain(); };
       } catch { toMain(); }
     }
     if (noWorker) { idleBuild(s, e); return; }
     const id = ++jobs, [path, opts] = faceBuild(s, bank, SH);
-    waiting.set(id, [s, e]);
+    clearTimeout(idleTimer); waiting.set(id, [s, e]);
     worker.postMessage({ id, path, opts, wet: WET, cav: CAVITY, smooth: s.stone ? CARVED_SMOOTH : LIVING_SMOOTH });
   };
   const pools = new Map();   // material -> its batched pool (the faces' one; a statue's stone)
   const poolOf = (m) => { let p = pools.get(m); if (!p) pools.set(m, p = batchPool(scene, m, { name: "heads" })); return p; };
-  // (the far heads' own pools: their geometry INDEXED -- a fifth of the vertices -- where the near pool's is not, and a
-  //  BatchedMesh takes one or the other; started with room for a town's hundreds of far kinds, so it seldom grows)
+  // (the far heads' own pools -- since 2026-11-25 the near pool's geometry is INDEXED as theirs, a fifth of the vertices; started with room for a few dozen far kinds and grown by doubling -- 2026-11-25: three
+  //  such pools held 19 MB each for one or two heads, and a growth copies from the old mesh now, not kept shapes: batchpool.js)
   const farPools = new Map();
-  const farPoolOf = (m) => { let p = farPools.get(m); if (!p) farPools.set(m, p = batchPool(scene, m, { name: "heads far", copies: 64, verts: 1 << 18, indices: 1 << 20 })); return p; };
+  const farPoolOf = (m) => { let p = farPools.get(m); if (!p) farPools.set(m, p = batchPool(scene, m, { name: "heads far", copies: 64, verts: 1 << 16, indices: 1 << 18 })); return p; };
   // (a face's kind, kept by the face: its key -- the shape's hash, a JSON of it -- was built anew for every head of every
   //  frame; a face object is replaced, never edited, so once found it stays. Not kept while its shape is still coming.)
   const kindByFace = new WeakMap(), farByFace = new WeakMap();
@@ -488,7 +501,11 @@ export function createHeads(scene, { cap = 48, bank = ASSETS, lib = bank.get("it
     const hs = bank.get("items/hair/" + f.style), curls = hs?.carve === "curls" || !!hs?.parts?.some((q) => q.carved?.carve === "curls");   // (its own, or what it is carved as: hair.js)
     const recolor = painted ? { [SKIN0]: f.skin, [HAIR0]: f.hair, [BROW0]: browOf(f.hair), [STUB0]: stubbleOf(SH.skin ?? f.skin, f.hair), [LIP0]: lipOf(SH.skin ?? f.skin) } : null;
     const geo = f.stone ? stoneFaceGeometry(sh.built, { curls, recolor }) : faceGeometry(sh.built, recolor);
-    const k = { pool, shape: pool.add(far ? indexedGeometry(geo, sh.built) : geo), n: 0, far };
+    const ig = indexedGeometry(geo, sh.built, true), k = { pool, shape: pool.add(ig), n: 0, far };   // (near and far INDEXED: 2026-11-25 -- the near pool held 1.9M vertices for 109 heads, 104 MB)
+    // (both copied into the pool: their arrays let go now, not at V8's next full collection -- but not the shape's
+    //  smoothed normals, kept for its other colourings; gpuonly.js drop, 2026-12-02)
+    const keep = new Set([smoothed.get(sh.built), carved.get(sh.built), cavities.get(sh.built)]);
+    for (const gg of new Set([geo, ig])) for (const a of [...Object.values(gg.attributes), gg.index]) if (a && !keep.has(a.array)) drop(a.array);
     kinds.set(key, k);
     return k;
   };
@@ -506,14 +523,18 @@ export function createHeads(scene, { cap = 48, bank = ASSETS, lib = bank.get("it
       for (const herd of herds) for (const an of herd.animals) {
         const f = an.face;
         if (!f || an.hidden || an._off || an._out) continue;
-        let k = kindOf(f);
-        if (!k) continue;
+        // (NEAR SHAPES ONLY FOR THE NEAR, 2026-12-02: every face's near kind was made first, whatever its distance -- the
+        //  near pool held the whole town's heads, 211 of them, 68 MB on the CPU and as much on the GPU, for the few
+        //  within FAR.out. One seen far takes its far kind; till that is made, its near one if it has one, else none yet)
         const [a, b] = herd.ends(an, f.head);
+        let far = false;
         if (eye) {
           const d2 = (a[0] - eye.x) ** 2 + (a[1] - eye.y) ** 2 + (a[2] - eye.z) ** 2;
-          an._headFar = an._headFar ? d2 > i2 : d2 > o2;
-          if (an._headFar) { const kf = farKindOf(f); if (kf) k = kf; }
+          far = an._headFar = an._headFar ? d2 > i2 : d2 > o2;
         }
+        let k = far ? farKindOf(f) : null;
+        if (!k && (!far || kindByFace.has(f) || farByFace.get(f) === null)) k = kindOf(f);
+        if (!k) continue;
         if (k.n >= cap) continue;
         const [g0, g1] = herd.ends(an, f.gaze);
         k.pool.put(k.shape, headMatrix(a, b, g0, g1, an.rotY, f.hr, M)); k.n++;

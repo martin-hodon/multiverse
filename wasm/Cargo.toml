@@ -1,0 +1,14 @@
+[package]
+name = "mvcore"
+version = "0.1.0"
+edition = "2021"
+description = "The multiverse game's hot numeric cores in WebAssembly (mvcore.wasm): the sculpted bodies' signed-distance field (sculpt.js field) and the pregen tiles' PNG decoder (pregen_tiles.js pngRGBA) -- the same bits as the JS, which stays the fallback (?wasm=0)"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

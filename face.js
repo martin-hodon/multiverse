@@ -619,10 +619,13 @@ export function faceGeometry(p, P, emitFor0, prims) {
   // which never overshoots them), so the field through the lattice takes its shape from the guides alone
   const RR = G.length, CC = G[0].length, real = G.map((row, r) => row.map((_, c) => F.isReal(r, uAbsOf(c))));
   const P0 = (r, c) => G[r][(c + CC) % CC];
+  // (each free node its own copy once, then filled in place -- the same sums in the same order; two new arrays a node a
+  //  sweep were ~10 MB of garbage a face: 2026-12-02)
+  for (let r = 1; r < RR - 1; r++) for (let c = 0; c < CC; c++) if (!real[r][c]) G[r][c] = G[r][c].slice();
   for (let it = 0; it < 120; it++) for (let r = 1; r < RR - 1; r++) for (let c = 0; c < CC; c++) {
     if (real[r][c]) continue;
-    const n4 = [P0(r - 1, c), P0(r + 1, c), P0(r, c - 1), P0(r, c + 1)];
-    G[r][c] = [0, 1, 2].map((k) => (n4[0][k] + n4[1][k] + n4[2][k] + n4[3][k]) / 4);
+    const a = P0(r - 1, c), b = P0(r + 1, c), d = P0(r, c - 1), e = P0(r, c + 1), q = G[r][c];
+    q[0] = (a[0] + b[0] + d[0] + e[0]) / 4; q[1] = (a[1] + b[1] + d[1] + e[1]) / 4; q[2] = (a[2] + b[2] + d[2] + e[2]) / 4;
   }
   for (let r = 0; r < RR; r++) G[r][0][2] = 0;   // (the midline stays on the midline)
   const field = latticeField(G);

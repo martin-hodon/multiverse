@@ -1,12 +1,55 @@
 {
  "name": "Wedge tent",
- "_about": "The ridge (wedge) tent of the line regiments: canvas over a ridge pole on two uprights, the ends laced shut (Europe, the Americas, 1600-1900)",
- "era": "1600-1900",
- "region": "Europe, the Americas",
+ "_about": "The ridge (wedge) tent of the line regiments: canvas over a ridge pole on two uprights, the ends laced shut; two men to it, their bedrolls either side, the packs at their feet, a musket by the upright (Europe, the Americas, 1600-1900)",
  "params": {
   "detail": 4
  },
+ "era": "1600-1900",
+ "region": "Europe, the Americas",
+ "build": [
+  "uprights",
+  "ridge pole",
+  "roof",
+  "pallet 1",
+  "pallet 2",
+  "packs",
+  "musket 1"
+ ],
  "parts": {
+  "uprights": {
+   "type": "column",
+   "radius": 0.035,
+   "height": 1.95,
+   "sides": 6,
+   "at": [
+    [
+     -1.25,
+     0,
+     0,
+     0.0
+    ],
+    [
+     1.25,
+     0,
+     0,
+     0.0
+    ]
+   ]
+  },
+  "ridge pole": {
+   "type": "box",
+   "width": 2.7,
+   "length": 0.06,
+   "height": 0.06,
+   "at": [
+    [
+     0,
+     1.89,
+     0,
+     0.0
+    ]
+   ]
+  },
   "roof": {
    "type": "roof",
    "form": "gable",
@@ -19,50 +62,79 @@
      0,
      0,
      0,
-     1.5707963
+     1.5708
     ]
    ],
    "open": "front",
    "shell": 0.03
   },
-  "uprights": {
-   "type": "column",
-   "radius": 0.035,
-   "height": 1.95,
-   "sides": 6,
+  "pallet 1": {
+   "type": "item",
+   "item": "items/furniture/pallet",
    "at": [
     [
-     -1.25,
-     0,
-     0,
+     -0.15,
+     0.0,
+     -0.42,
      0
+    ]
+   ],
+   "seed": 1,
+   "params": {
+    "l": 1.8,
+    "w": 0.6
+   }
+  },
+  "pallet 2": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     -0.15,
+     0.0,
+     0.42,
+     0
+    ]
+   ],
+   "seed": 2,
+   "params": {
+    "l": 1.8,
+    "w": 0.6
+   }
+  },
+  "packs": {
+   "type": "box",
+   "width": 0.22,
+   "length": 0.32,
+   "height": 0.35,
+   "at": [
+    [
+     1.0,
+     0.0,
+     -0.42,
+     0.0
     ],
     [
-     1.25,
-     0,
-     0,
-     0
+     1.0,
+     0.0,
+     0.42,
+     0.0
     ]
    ]
   },
-  "ridge pole": {
-   "type": "box",
-   "width": 2.7,
-   "length": 0.06,
-   "height": 0.06,
+  "musket 1": {
+   "type": "item",
+   "item": "items/weapons/musket",
    "at": [
     [
-     0,
-     1.9,
-     0,
+     -1.15,
+     0.0,
+     0.12,
      0
     ]
-   ]
+   ],
+   "seed": 1,
+   "solid": false
   }
- },
- "build": [
-  "roof",
-  "uprights",
-  "ridge pole"
- ]
+ }
 }

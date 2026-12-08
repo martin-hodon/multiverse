@@ -7,8 +7,8 @@
 //   bees.update(t, { out })                            // out 0 all home .. 1 all flying
 import * as THREE from "three";
 import { boundTo } from "./bounds.js";
-import { attribute, uniform, vec2, vec3, vec4, float, uv, sin, cos, fract, floor, smoothstep, mix, step, abs, max, cameraViewMatrix, cameraProjectionMatrix } from "three/tsl";
-import { rng } from "./flora.js";
+import { attribute, uniform, vec2, vec3, vec4,  uv, sin, cos, fract, floor, smoothstep, mix, step, abs, max, cameraViewMatrix, cameraProjectionMatrix } from "three/tsl";
+import { rng } from "./rng.js";
 
 export const BEES = { per: 12, size: .05, forage: [3, 9], trip: [7, 16] };   // forage: metres out a trip goes; trip: seconds it takes
 

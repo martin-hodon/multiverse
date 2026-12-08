@@ -1,0 +1,345 @@
+{
+ "name": "Bakehouse",
+ "_about": "THE BAKEHOUSE (2026-12-01): the village's common oven -- the lord's four banal, the German Backhaus -- where every household baked its bread, the oven's due paid in loaves: a small stone house under a steep roof (an `enclosure` on a rect plan: face 0 the front, +z, with its door), the oven's masonry body and low vault against the blind back wall, its flue up through the roof, the kneading table with the loaves, the peel, the flour sacks; the woodpile outside. The medieval town's third civic building (periods.json town `civic`; town.js)",
+ "era": "1100-1900",
+ "region": "Western and Central Europe",
+ "params": {
+  "detail": 4
+ },
+ "build": [
+  "sill",
+  "walls",
+  "floor",
+  "oven",
+  "oven vault",
+  "oven mouth",
+  "chimney",
+  "roof",
+  "kneading table",
+  "loaves",
+  "peel",
+  "flour sacks",
+  "bread basket",
+  "woodpile",
+  "door",
+  "baker",
+  "waiting"
+ ],
+ "parts": {
+  "sill": {
+   "type": "box",
+   "width": 7.5,
+   "length": 5.5,
+   "height": 0.3,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "walls": {
+   "type": "enclosure",
+   "plan": {
+    "rect": [
+     7.25,
+     5.25
+    ]
+   },
+   "thickness": 0.25,
+   "height": 3.0,
+   "faces": {
+    "0": {
+     "pattern": 2,
+     "width": 0.8,
+     "gap": 1.4,
+     "sill": 1.1,
+     "springing": 2.1,
+     "head": {
+      "profile": "flat"
+     },
+     "glass": true,
+     "middle": {
+      "width": 1.1,
+      "sill": 0,
+      "springing": 2.2,
+      "glass": false
+     }
+    },
+    "1": {
+     "pattern": 1,
+     "width": 0.8,
+     "gap": 1.4,
+     "sill": 1.1,
+     "springing": 2.1,
+     "head": {
+      "profile": "flat"
+     },
+     "glass": true
+    },
+    "3": {
+     "pattern": 1,
+     "width": 0.8,
+     "gap": 1.4,
+     "sill": 1.1,
+     "springing": 2.1,
+     "head": {
+      "profile": "flat"
+     },
+     "glass": true
+    }
+   },
+   "at": [
+    [
+     0,
+     0.3,
+     0,
+     0
+    ]
+   ],
+   "_about": "face 0 the front (+z) with its door, 1 +x and 3 -x a window each, 2 the back blind behind the oven"
+  },
+  "floor": {
+   "type": "box",
+   "width": 7.0,
+   "length": 5.0,
+   "height": 0.1,
+   "walked": true,
+   "at": [
+    [
+     0,
+     0.3,
+     0,
+     0
+    ]
+   ]
+  },
+  "oven": {
+   "type": "box",
+   "width": 3.0,
+   "length": 2.0,
+   "height": 1.0,
+   "at": [
+    [
+     0,
+     0.4,
+     -1.35,
+     0
+    ]
+   ],
+   "_about": "the oven's masonry body against the back wall, its hearth at 1.4 m"
+  },
+  "oven vault": {
+   "type": "dome",
+   "sides": 12,
+   "radius": 0.95,
+   "thickness": 0,
+   "head": {
+    "profile": "semicircular"
+   },
+   "at": [
+    [
+     0,
+     1.4,
+     -1.35,
+     0
+    ]
+   ],
+   "_about": "the low vault the bread bakes under, heated by a fire raked out before the loaves go in"
+  },
+  "oven mouth": {
+   "type": "box",
+   "width": 0.6,
+   "length": 0.08,
+   "height": 0.4,
+   "at": [
+    [
+     0,
+     1.45,
+     -0.38,
+     0
+    ]
+   ]
+  },
+  "chimney": {
+   "type": "box",
+   "width": 0.5,
+   "length": 0.5,
+   "height": 3.4,
+   "at": [
+    [
+     0,
+     1.4,
+     -2.0,
+     0
+    ]
+   ]
+  },
+  "roof": {
+   "type": "roof",
+   "form": "gable",
+   "width": 5.5,
+   "length": 7.5,
+   "pitch": 50,
+   "overhang": 0.4,
+   "at": [
+    [
+     0,
+     3.3,
+     0,
+     1.5707963
+    ]
+   ]
+  },
+  "kneading table": {
+   "type": "item",
+   "item": "items/furniture/trestle-table",
+   "at": [
+    [
+     1.9,
+     0.4,
+     1.2,
+     0
+    ]
+   ]
+  },
+  "loaves": {
+   "type": "item",
+   "item": "items/food/round-loaf",
+   "solid": false,
+   "at": [
+    [
+     1.5,
+     1.14,
+     1.2,
+     0
+    ],
+    [
+     1.9,
+     1.14,
+     1.25,
+     0.6
+    ],
+    [
+     2.3,
+     1.14,
+     1.15,
+     1.3
+    ]
+   ]
+  },
+  "peel": {
+   "type": "item",
+   "item": "items/tools/oven-peel",
+   "solid": false,
+   "at": [
+    [
+     -2.0,
+     0.4,
+     -0.25,
+     0
+    ]
+   ]
+  },
+  "flour sacks": {
+   "type": "item",
+   "item": "items/tools/sack-standing",
+   "at": [
+    [
+     -2.9,
+     0.4,
+     1.0,
+     0
+    ],
+    [
+     -2.9,
+     0.4,
+     1.75,
+     0
+    ]
+   ]
+  },
+  "bread basket": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "solid": false,
+   "at": [
+    [
+     -1.2,
+     0.4,
+     1.9,
+     0
+    ]
+   ]
+  },
+  "woodpile": {
+   "type": "item",
+   "item": "items/furniture/woodpile",
+   "solid": false,
+   "at": [
+    [
+     -4.6,
+     0,
+     0,
+     1.5707963
+    ]
+   ],
+   "_about": "the faggots that fire the oven, stacked along the -x wall outside"
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0,
+     0.3,
+     2.625,
+     0
+    ]
+   ],
+   "data": {
+    "w": 1.1,
+    "h": 2.2
+   }
+  },
+  "baker": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -0.7,
+     0.4,
+     0.2,
+     3.14159
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  },
+  "waiting": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -1.4,
+     0.4,
+     1.3,
+     0.4
+    ],
+    [
+     0.5,
+     0.4,
+     1.7,
+     -0.4
+    ]
+   ],
+   "data": {
+    "pose": "stand"
+   }
+  }
+ }
+}

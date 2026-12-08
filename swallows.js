@@ -9,8 +9,8 @@
 //   swallows.update(t, { amount })   // amount 0 none .. 1 all of them out
 import * as THREE from "three";
 import { boundTo } from "./bounds.js";
-import { attribute, uniform, vec2, vec3, vec4, float, uv, sin, cos, fract, smoothstep, mix, max, step, abs, cameraViewMatrix, cameraProjectionMatrix } from "three/tsl";
-import { rng } from "./flora.js";
+import { attribute, uniform, vec2, vec3, vec4, float, uv, sin, cos,  smoothstep, mix, max, step, abs, cameraViewMatrix, cameraProjectionMatrix } from "three/tsl";
+import { rng } from "./rng.js";
 import { SR, toBuffer, play } from "./dsp.js";
 
 export const SWALLOWS = { per: 7, speed: 9, size: .48, ear: 30 };

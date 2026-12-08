@@ -1,0 +1,353 @@
+{
+ "name": "Mandapa",
+ "_about": "THE MANDAPA (2026-12-01): an Indian town's open rest house for travellers -- a plinth reached by its steps, twelve pillars with their brackets under a flat roof and its deep eave (chhajja), two chhatris on the roof, water jars, travellers resting (periods.json town `civic`; town.js)",
+ "era": "500-1900",
+ "region": "India",
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "plinth": {
+   "type": "box",
+   "width": 9.0,
+   "length": 7.0,
+   "height": 0.8,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "steps": {
+   "type": "flight",
+   "width": 2.4,
+   "run": 0.3,
+   "rise": 0.2,
+   "base": 0,
+   "top": 0.8,
+   "landing": 0.3,
+   "railing": false,
+   "at": [
+    [
+     1.2,
+     0,
+     5.0,
+     1.5707963
+    ]
+   ]
+  },
+  "pillars": {
+   "type": "column",
+   "radius": 0.2,
+   "height": 3.0,
+   "sides": 8,
+   "taper": 0.9,
+   "at": [
+    [
+     -3.6,
+     0.8,
+     -2.7,
+     0
+    ],
+    [
+     -3.6,
+     0.8,
+     0,
+     0
+    ],
+    [
+     -3.6,
+     0.8,
+     2.7,
+     0
+    ],
+    [
+     -1.2,
+     0.8,
+     -2.7,
+     0
+    ],
+    [
+     -1.2,
+     0.8,
+     0,
+     0
+    ],
+    [
+     -1.2,
+     0.8,
+     2.7,
+     0
+    ],
+    [
+     1.2,
+     0.8,
+     -2.7,
+     0
+    ],
+    [
+     1.2,
+     0.8,
+     0,
+     0
+    ],
+    [
+     1.2,
+     0.8,
+     2.7,
+     0
+    ],
+    [
+     3.6,
+     0.8,
+     -2.7,
+     0
+    ],
+    [
+     3.6,
+     0.8,
+     0,
+     0
+    ],
+    [
+     3.6,
+     0.8,
+     2.7,
+     0
+    ]
+   ]
+  },
+  "brackets": {
+   "type": "box",
+   "width": 0.6,
+   "length": 0.6,
+   "height": 0.25,
+   "at": [
+    [
+     -3.6,
+     3.8,
+     -2.7,
+     0
+    ],
+    [
+     -3.6,
+     3.8,
+     0,
+     0
+    ],
+    [
+     -3.6,
+     3.8,
+     2.7,
+     0
+    ],
+    [
+     -1.2,
+     3.8,
+     -2.7,
+     0
+    ],
+    [
+     -1.2,
+     3.8,
+     0,
+     0
+    ],
+    [
+     -1.2,
+     3.8,
+     2.7,
+     0
+    ],
+    [
+     1.2,
+     3.8,
+     -2.7,
+     0
+    ],
+    [
+     1.2,
+     3.8,
+     0,
+     0
+    ],
+    [
+     1.2,
+     3.8,
+     2.7,
+     0
+    ],
+    [
+     3.6,
+     3.8,
+     -2.7,
+     0
+    ],
+    [
+     3.6,
+     3.8,
+     0,
+     0
+    ],
+    [
+     3.6,
+     3.8,
+     2.7,
+     0
+    ]
+   ]
+  },
+  "roof slab": {
+   "type": "box",
+   "width": 9.0,
+   "length": 7.0,
+   "height": 0.35,
+   "at": [
+    [
+     0,
+     4.05,
+     0,
+     0
+    ]
+   ]
+  },
+  "chhajja": {
+   "type": "box",
+   "width": 10.2,
+   "length": 8.2,
+   "height": 0.1,
+   "at": [
+    [
+     0,
+     3.95,
+     0,
+     0
+    ]
+   ]
+  },
+  "parapet": {
+   "type": "box",
+   "width": 9.0,
+   "length": 0.2,
+   "height": 0.5,
+   "at": [
+    [
+     0,
+     4.4,
+     -3.4,
+     0
+    ],
+    [
+     0,
+     4.4,
+     3.4,
+     0
+    ]
+   ]
+  },
+  "chhatris": {
+   "type": "component",
+   "use": "components/chhatri",
+   "params": {
+    "r": 0.9,
+    "floor": 0
+   },
+   "at": [
+    [
+     -3.3,
+     4.4,
+     -2.3,
+     0
+    ],
+    [
+     3.3,
+     4.4,
+     -2.3,
+     0
+    ]
+   ]
+  },
+  "water jars": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
+   "seed": 2,
+   "solid": false,
+   "at": [
+    [
+     -3.9,
+     0.8,
+     2.0,
+     0
+    ],
+    [
+     -3.5,
+     0.8,
+     2.4,
+     0
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0,
+     0.8,
+     3.5,
+     0
+    ]
+   ],
+   "data": {
+    "w": 2.4,
+    "h": 3.0,
+    "panel": 0
+   }
+  },
+  "travellers": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -1.5,
+     0.8,
+     -1.0,
+     0
+    ],
+    [
+     1.0,
+     0.8,
+     -1.6,
+     0.5
+    ],
+    [
+     2.4,
+     0.8,
+     1.0,
+     3.14159265
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "work": 0
+   }
+  }
+ },
+ "build": [
+  "plinth",
+  "steps",
+  "pillars",
+  "brackets",
+  "roof slab",
+  "chhajja",
+  "parapet",
+  "chhatris",
+  "water jars",
+  "door",
+  "travellers"
+ ]
+}

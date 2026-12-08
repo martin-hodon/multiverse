@@ -375,7 +375,8 @@ def crossing_barrier():
              box("lampBar", "postGrey", [0.06, 0.08, 0.9], [0.07, 2.05, 0]),
              use("flash", C + "lamp", [0.12, 2.05, 0.32], {"r": 0.1}, {"lens": "lamp-red", "bezel": "postGrey"}, mirror="z"),
              box("hood", "postGrey", [0.18, 0.02, 0.22], [0.16, 2.17, 0.32], mirror="z"),
-             box("counter", "postGrey", [0.3, 0.3, 0.3], [0, yp, -0.45])]
+             box("counter", "postGrey", [0.3, 0.3, 0.3], [0, yp, -0.45]),
+             bx("counterArm", "postGrey", [-0.04, 0.04], [yp - 0.04, yp + 0.04], [-0.31, -0.14])]
     # (the boom: red and white lengths, lowered across the lane or raised to stand up)
     reds = [[0, yp, 0.3 + seg * (2 * k + 0.5)] for k in range(int(Lb / seg / 2))]
     whites = [[0, yp, 0.3 + seg * (2 * k + 1.5)] for k in range(int(Lb / seg / 2))]
@@ -405,6 +406,7 @@ def level_crossing():
         parts.append(box(nm, "asphalt", [2 * xr, 0.3, ln], [0, yc, zc, 0, s * sl, 0]))
         parts.append(box(nm + "Bank", "earth", [2 * xr + 3, 0.6, ln], [0, yc - 0.25, zc, 0, s * sl, 0]))
         parts.append(bx(nm + "Flat", "asphalt", [-xr, xr], [-0.12, YA], sorted([s * z1, s * H])))
+        parts.append(bx(nm + "Verge", "earth", [xr, xr + 1.7], [-0.12, 0.0], sorted([s * z1, s * H]), mirror="x"))   # (the barriers' ground)
         parts.append(box(nm + "Line", "line", [0.12, 0.004, H - z1], [0, YA + 0.002, s * (z1 + H) / 2]))
         parts.append(box(nm + "Edge", "line", [0.12, 0.004, H - z1], [xr - 0.3, YA + 0.002, s * (z1 + H) / 2], mirror="x"))
         parts.append(box(nm + "Stop", "line", [xr, 0.004, 0.4], [s * xr / 2, YA + 0.002, s * 8.6]))
@@ -688,11 +690,11 @@ def station_hall():
               bx("counterTop", "counterTop", [-4.6, 4.6], [1.1, 1.15], [zc - 0.05, zc + 0.8]),
               box("counterGlass", "glazing", [9.0, 1.2, 0.02], [0, 1.8, zc + 0.75]),
               box("counterDiv", "canopyMetal", [0.06, 1.25, 0.1], [[-4.5 + 1.8 * k, 1.78, zc + 0.75] for k in range(6)]),
-              bx("counterSign", "nameBg", [-4.6, 4.6], [2.5, 3.0], [zc + 0.6, zc + 0.8])]
+              bx("counterSign", "nameBg", [-4.6, 4.6], [2.4, 2.9], [zc + 0.6, zc + 0.8])]   # (on the glass's posts)
     parts = [p for p in parts if p]
     parts += each("tm", [use(f"tm{k}", I + "ticket-machine", [X0 + 0.9, 0.15, 3.5 + 1.0 * k, 0, 0, 0]) for k in range(3)])
     parts += [use(f"benchH{k}", I + "bench", [0.3 + 1.0 * (k % 2) - 0.5, 0.15, 2.0 + 2.2 * (k // 2), 180 if k % 2 else 0, 0, 0]) for k in range(4)]
-    parts += [use("hallBoard", I + "departure-board", [-1.0, 5.2, Zh - 0.5, 90, 0, 0], {"w": 5.0, "h": 1.6, "double": 0, "hang": 6.0}),
+    parts += [use("hallBoard", I + "departure-board", [-1.0, 5.2, Zh - 0.5, 90, 0, 0], {"w": 5.0, "h": 1.6, "double": 0, "hang": Hh - 0.6 - 6.0 + 0.02}),   # (its rods up into the ceiling)
               use("hallClock", I + "clock", [0, 7.0, -3.0, 90, 0, 0]),
               rod("clockStem", "canopyMetal", 0.03, [0, 7.8, -3.0], [0, Hh - 0.6, -3.0], 6)]
     parts = [p for p in parts if p]
@@ -819,7 +821,7 @@ def bus_station():
               # (inside: the ticket desk, benches, a board, machines, the toilets' block)
               bx("desk", "deskMat", [HX1 - 2.6, HX1 - 1.8], [hk, hk + 1.1], [-3, 3]),
               bx("deskTop", "counterTop", [HX1 - 2.7, HX1 - 1.75], [hk + 1.1, hk + 1.15], [-3.1, 3.1]),
-              bx("deskBack", "nameBgB", [HX1 - 0.4, HX1 - 0.3], [hk + 1.5, hk + 2.3], [-3, 3]),
+              bx("deskBack", "nameBgB", [HX1 - 0.3, HX1 - 0.2], [hk + 1.5, hk + 2.3], [-3, 3]),
               bx("wc", "wcMat", [HX1 - 4.5, HX1 - 0.3], [hk, 3.2], [-HZ + 0.3, -HZ + 4.0]),
               bx("wcDoor", "nameBgB", [HX1 - 4.55, HX1 - 4.5], [hk, hk + 2.1], [-HZ + 1.0, -HZ + 1.9]),
               *each("hb", [use(f"hb{k}", I + "bench", [[HX0 + 3 + 3.2 * k, hk, z, 0, 0, 0] for z in (5.8, 3.5)]) for k in range(3)]),
@@ -943,6 +945,8 @@ def control_tower():
              lathe("roofT", "roofMat", [[7.4, yf + Hc], [7.4, yf + Hc + 0.6], [5.0, yf + Hc + 0.9], [0, yf + Hc + 0.9]], [0, 0, 0], sides=16, faceted=True),
              lathe("ceilingT", "ceilingT", [[0, yf + Hc - 0.01], [7.1, yf + Hc - 0.01]], [0, 0, 0], sides=16, faceted=True, caps=False),
              ring("roofRail", "frameT", 6.6, 0.03, [0, yf + Hc + 2.0, 0]),
+             # (its posts down to the roof's slope, 0.7 over the eaves there)
+             rod("roofRailPost", "frameT", 0.025, [6.6, yf + Hc + 0.6, 0], [6.6, yf + Hc + 2.0, 0], 6, around={"n": 16, "r": 0, "start": 11.25}),
              rod("radarMast", "frameT", 0.18, [0, yf + Hc + 0.9, 0], [0, yf + Hc + 4.5, 0], 8),
              box("radar", "radarMat", [0.6, 1.0, 5.0], [0, yf + Hc + 5.0, 0, 20, 0, 0]),
              rod("ant", "frameT", 0.04, [3.5, yf + Hc + 0.9, 0], [3.5, yf + Hc + 4.0, 0], 6, around={"n": 3, "r": 0, "start": 30}),
@@ -952,9 +956,10 @@ def control_tower():
              #  axis, so the ring of desks is placed explicitly with ring_at: a place r out at a heading, turned to face out)
              box("console", "consoleMat", [0.9, 0.9, 2.6], ring_at(8, 11.25, 5.4, yf + 0.45)),
              *[use(f"cscreen{k}", C + "screen", a, {"w": 0.55, "h": 0.35})
-               for k, a in enumerate(ring_at(8, 11.25, 5.0, yf + 1.2, side=[-0.65, 0.65], turn=180))],
-             *[use(f"chair{k}", C + "seat", a, {"h": 0.5, "w": 0.5, "headrest": 0}, {"cover": "#30343a", "frame": "#222222"})
-               for k, a in enumerate(ring_at(8, 11.25, 4.1, yf))],
+               for k, a in enumerate(ring_at(8, 11.25, 5.0, yf + 1.085, side=[-0.65, 0.65], turn=180))],   # (stood on the console's top, yf + 0.9)
+             # (the chairs need no offset swung round: one part, `around` -- each r out at its angle, turned to face out)
+             use("chair", C + "seat", [0, yf, 0], {"h": 0.5, "w": 0.5, "headrest": 0}, {"cover": "#30343a", "frame": "#222222"},
+                 around={"n": 8, "r": 4.1, "start": 11.25}),
              lathe("core", "concreteT", [[1.6, yf], [1.6, yf + Hc]], [0, 0, 0], sides=12, caps=False),
              bx("door", "doorMat", [6.05, 6.1], [0, 2.4], [-1.0, 1.0])]
     parts = [p for p in parts if p]
@@ -1042,7 +1047,7 @@ def terminal():
               rod("mezzRail", "mullT", 0.03, [xm, Hm + 1.1, -Z + 0.3], [xm, Hm + 1.1, Z - 0.3], 6),
               use("stairT", I + "stair-flight", [xm - Hm * 1.7, 0.15, -6.0], {"H": Hm - 0.15, "w": 3.0}),
               box("escalator", "escT", [math.hypot(Hm * 1.73, Hm), 0.9, 1.2], [xm - Hm * 0.865, Hm / 2 + 0.2, 6.0, 0, 0, 30]),
-              box("escSide", "glazing", [math.hypot(Hm * 1.73, Hm), 0.9, 0.04], [[xm - Hm * 0.865, Hm / 2 + 1.0, 6.65, 0, 0, 30], [xm - Hm * 0.865, Hm / 2 + 1.0, 5.35, 0, 0, 30]])]
+              box("escSide", "glazing", [math.hypot(Hm * 1.73, Hm), 0.9, 0.04], [[xm - Hm * 0.865, Hm / 2 + 1.0, 6.615, 0, 0, 30], [xm - Hm * 0.865, Hm / 2 + 1.0, 5.385, 0, 0, 30]])]   # (against its sides)
     parts = [p for p in parts if p]
     # (check-in: two islands along x, each with eight desks a side, the belt behind, a screen over each desk, a fascia)
     isl = [[bx(f"isl{k}", "panelT", [-15, -6], [0.15, 2.6], [z - 1.5, z + 1.5]),
@@ -1057,8 +1062,8 @@ def terminal():
     parts += [box("secArchL", "secT", [0.9, 2.2, 0.15], [[-1.0, 1.25, z + s * 0.5] for z in (-18, -14, 14, 18) for s in (1, -1)]),
               box("secArchT", "secT", [0.9, 0.25, 1.15], [[-1.0, 2.35, z] for z in (-18, -14, 14, 18)]),
               box("xray", "secT", [3.5, 1.1, 1.0], [[-3.0, 0.7, z + 1.4] for z in (-18, -14, 14, 18)]),
-              use("hallBoard", I + "departure-board", [-17.0, 6.0, -9.0, 0, 0, 0], {"w": 4.0, "h": 1.6, "double": 1, "hang": 11.0}),
-              use("hallBoard2", I + "departure-board", [-17.0, 6.0, 9.0, 0, 0, 0], {"w": 4.0, "h": 1.6, "double": 1, "hang": 11.0})]
+              use("hallBoard", I + "departure-board", [-17.0, 6.0, -9.0, 0, 0, 0], {"w": 4.0, "h": 1.6, "double": 1, "hang": 12.55}),   # (its rods up into the roof,
+              use("hallBoard2", I + "departure-board", [-17.0, 6.0, 9.0, 0, 0, 0], {"w": 4.0, "h": 1.6, "double": 1, "hang": 12.55})]   #  ~19.1-19.8 over x -17)
     parts = [p for p in parts if p]
     # (the gates on the mezzanine: rows of seats facing the glass, a gate desk and a board at each, shops between)
     gates = (-40, 0, 40)
@@ -1068,7 +1073,7 @@ def terminal():
     shops = (-20, 20)
     parts += [*each("shop", [bx(f"shop{k}", "shopT", [xm + 3, X1 - 3], [Hm, Hm + 3.5], [zs - 5, zs + 5]) for k, zs in enumerate(shops)]),
               *each("shopWin", [bx(f"shopWin{k}", "glazing", [xm + 2.95, xm + 3.0], [Hm + 0.3, Hm + 2.8], [zs - 4.5, zs + 4.5]) for k, zs in enumerate(shops)]),
-              *each("shopSign", [bx(f"shopSign{k}", "fasciaT", [xm + 2.9, xm + 2.95], [Hm + 2.9, Hm + 3.4], [zs - 4, zs + 4]) for k, zs in enumerate(shops)])]
+              *each("shopSign", [bx(f"shopSign{k}", "fasciaT", [xm + 2.95, xm + 3.0], [Hm + 2.9, Hm + 3.4], [zs - 4, zs + 4]) for k, zs in enumerate(shops)])]
     # (the jet bridges at the airside gates, their rotundas against the glass at the mezzanine's floor)
     parts += [*each("bridge", [use(f"bridge{g}", I + "jet-bridge", [X1 + 2.0, 0, zg, 0, 0, 0]) for g, zg in enumerate(gates)]),
               *each("gateDoor", [bx(f"gateDoor{g}", "doorGap", [X1 - 0.08, X1 + 0.08], [Hm, Hm + 2.5], [zg - 1.0, zg + 1.0]) for g, zg in enumerate(gates)]),
@@ -1101,19 +1106,70 @@ def hangar():
     parts.append(bx("doorHead", "doorH", [L / 2 - 1.5, L / 2 + 0.3], [ys - 2.5, ys + 0.5], [-S / 2, S / 2]))
     # (the doors: six leaves each side, stacked open at the ends)
     for s in (1, -1): parts += each(f"leaf{s:+d}", [bx(f"leaf{k}", "doorH", [L / 2 - 0.3 - 0.4 * k, L / 2 - 0.05 - 0.4 * k], [0.15, ys - 2.5], sorted([s * (S / 2 - 0.3), s * (S / 2 - 6.0)])) for k in range(3)])
-    parts += [box("leafWin", "rooflight", [0.05, 1.2, 4.5], [[L / 2 + 0.01, ys - 4.5, s * (S / 2 - 3.2)] for s in (1, -1)])]
+    parts += [box("leafWin", "rooflight", [0.05, 1.2, 4.5], [[L / 2 - 0.03, ys - 4.5, s * (S / 2 - 3.2)] for s in (1, -1)])]
     # (inside: workshops along the back wall, a gantry rail, floor markings)
     parts += [bx("workshop", "shopH", [-L / 2, -L / 2 + 8], [0.15, 6.5], [-S / 2 + 1, S / 2 - 1]),
               *window_wall("workshopF", "x", -L / 2 + 8, 0.2, -S / 2 + 1, S / 2 - 1, 0.15, 6.5, [(1.0, 2.6, True, None), (3.8, 5.4, True, None)], 12, frac=0.5, mat="shopH"),
               bx("gallery", "steelH", [-L / 2 + 8, -L / 2 + 10], [3.4, 3.6], [-S / 2 + 1, S / 2 - 1]),
-              rod("galleryRail", "steelH", 0.03, [-L / 2 + 10, 4.6, -S / 2 + 1], [-L / 2 + 10, 4.6, S / 2 - 1], 6),
-              bx("crane", "craneH", [-L / 2 + 2, L / 2 - 2], [ys - 1.2, ys - 0.6], [-0.4, 0.4]),
+              rod("galleryRail", "steelH", 0.03, [-L / 2 + 9.95, 4.6, -S / 2 + 0.3], [-L / 2 + 9.95, 4.6, S / 2 - 0.3], 6),
+              rod("galleryPost", "steelH", 0.03, [-L / 2 + 9.95, 3.6, 0], [-L / 2 + 9.95, 4.6, 0], 6, along={"n": 12, "from": [0, 0, -S / 2 + 1.5], "to": [0, 0, S / 2 - 1.5]}),
+              bx("crane", "craneH", [-L / 2, L / 2 - 1.5], [ys - 1.2, ys - 0.6], [-0.4, 0.4]),
+              # (the crane beam hung from the ribs at the crown)
+              rod("craneHanger", "steelH", 0.05, [0, ys - 0.62, 0], [0, yc + R - 0.4, 0], 6, at=[[x, 0, 0] for x in ribs if abs(x) < L / 2 - 2]),
               box("floorLine", "yellowH", [L + 4, 0.004, 0.25], [[2.0, 0.152, 0], [2.0, 0.152, 14], [2.0, 0.152, -14]]),
               box("toolChest", "shopH", [1.2, 1.1, 0.6], [[-L / 2 + 9.5, 0.7, z] for z in (-20, -12, 12, 20)])]
     parts = [p for p in parts if p]
     return item("Hangar", "infrastructure",
         "an aircraft hangar, 70 m wide, 60 deep, 24 m high at the crown: a steel barrel roof on plate ribs with a band of rooflights, clad walls, the whole front (+x) open with the sliding door leaves parked at the sides, workshops of two storeys along the back with a gallery, a crane beam, floor markings.",
         {"rooflight": "glass-light", "cladH": "#8b949b", "steelH": "#4a5560", "floorH": "#a7a39b", "doorH": "#6f7a83", "shopH": "#c8c3b8", "craneH": "paint-yellow", "yellowH": "paint-yellow", "glazing": "glass"}, merge(parts))
+
+
+def silo():
+    # A TOWER SILO: the farm's silage store, 4.8 m across and 14 m to the eaves -- concrete staves hooped in steel, the
+    # steel dome with its hatch, the enclosed chute (+x) the ladder climbs inside to the doors, the blower pipe up its
+    # side and over into the dome; the ground under its middle
+    R, H = 2.4, 14.0
+    parts = [lathe("staves", "staveS", [[0, 0], [R + 0.08, 0], [R + 0.08, 0.35], [R, 0.35], [R, H], [0, H]], sides=28),
+             lathe("hoops", "hoopS", [[R - 0.01, 0], [R + 0.03, 0], [R + 0.03, 0.08], [R - 0.01, 0.08]], sides=28,
+                   at=[[0, y, 0] for y in (1.5, 3.5, 5.5, 7.5, 9.5, 11.5, 13.3)]),
+             lathe("dome", "domeS", [[R + 0.1, H], [R - 0.2, H + 0.8], [R - 0.9, H + 1.5], [0.7, H + 1.9], [0, H + 2.0]], sides=28),
+             box("hatch", "domeS", [0.6, 0.2, 0.6], [0, H + 2.05, 0]),
+             box("chute", "chuteS", [0.55, H - 0.6, 0.7], [R + 0.25, (H - 0.6) / 2 + 0.3, 0]),
+             box("chuteCap", "chuteS", [0.7, 0.35, 0.85], [R + 0.25, H + 0.05, 0, 0, 0, -20]),
+             rod("blower", "hoopS", 0.11, [R + 0.2, 0.9, 1.3], [R + 0.2, H + 0.3, 1.3], 10),
+             rod("blowerTop", "hoopS", 0.11, [R + 0.2, H + 0.3, 1.3], [0.9, H + 1.8, 0.5], 10),
+             box("blowerInlet", "hoopS", [0.45, 0.4, 0.35], [R + 0.2, 0.9, 1.3])]
+    return item("Tower silo", "infrastructure",
+        "a farm's tower silo, 4.8 m across, 14 m to the eaves and 16 to the dome's hatch: concrete staves hooped in steel bands, a steel dome, the enclosed chute at +x where the ladder climbs to the filling doors, the blower pipe up its side and over into the dome -- chopped maize and grass go up it as silage; the modern farm's (village/silo, a farm kin)",
+        {"staveS": {"pick": ["#b9b4a9", "#a9a49a", "#c4bcb0"]}, "hoopS": "#5d6468", "domeS": {"pick": ["#8d9499", "#3f5f7f", "#7b2c2c"]}, "chuteS": "#9aa1a5"},
+        parts, era="1900-2030")
+
+
+def petrol_station():
+    # A PETROL STATION, 12 x 9 m, the road at +x: the concrete forecourt, the canopy on four columns over two pump islands
+    # (two pumps each, a hose hung on every pump's side), the lights under it, its fascia in the brand's colour; the shop
+    # at the back (-x) with its glazed front, the price pylon by the road, the air and water post
+    parts = [box("forecourt", "concreteP", [12.0, 0.12, 9.0], [0, 0.06, 0]),
+             box("canopy", "canopyP", [6.4, 0.5, 6.4], [1.8, 4.75, 0]),
+             box("fascia", "brandP", [6.5, 0.32, 6.5], [1.8, 4.66, 0]),
+             box("canopyLights", "lightP", [0.9, 0.02, 0.4], [[x, 4.49, z] for x in (0.6, 3.0) for z in (-1.6, 1.6)]),
+             box("columns", "steelP", [0.3, 4.4, 0.3], [[x, 2.32, z] for x in (0.2, 3.4) for z in (-2.6, 2.6)]),
+             box("islands", "concreteP", [3.2, 0.15, 0.9], [[1.8, 0.195, z] for z in (-1.6, 1.6)]),
+             box("pumps", "pumpP", [0.55, 1.7, 0.38], [[x, 1.12, z] for x in (1.0, 2.6) for z in (-1.6, 1.6)]),
+             box("pumpScreens", "screenP", [0.3, 0.22, 0.02], [[x, 1.55, z + s * 0.2] for x in (1.0, 2.6) for z in (-1.6, 1.6) for s in (-1, 1)]),
+             rod("hoses", "hoseP", 0.02, [1.0, 1.4, -1.38], [1.25, 0.6, -1.33], 5),
+             box("shop", "shopP", [3.2, 3.3, 8.2], [-4.3, 1.77, 0]),
+             box("shopGlass", "glass-light", [0.05, 2.1, 6.2], [-2.68, 1.4, 0]),
+             box("shopDoor", "glass-light", [0.06, 2.2, 1.2], [-2.66, 1.22, 2.3]),
+             box("shopSign", "brandP", [0.1, 0.5, 5.0], [-2.65, 3.1, 0]),
+             box("pylon", "brandP", [0.4, 5.8, 1.4], [5.5, 3.02, 3.9]),
+             box("prices", "screenP", [0.42, 1.8, 1.1], [5.5, 4.4, 3.9]),
+             box("airPost", "pumpP", [0.3, 1.2, 0.3], [-1.8, 0.72, -3.8])]
+    return item("Petrol station", "infrastructure",
+        "a petrol station, 12 x 9 m, the road at +x: the forecourt, a canopy on four steel columns over two pump islands with two pumps each (screens both sides, the hoses), the lights under it and the fascia in the brand's colour; the shop at the back with its glazed front and door, the price pylon by the road, the air and water post -- the modern town's (village/petrol-station, a civic building)",
+        {"concreteP": "#b7b3aa", "canopyP": "#e8e8e4", "brandP": {"pick": ["#c8202a", "#1f6f3a", "#1e4f9c", "#f2b705"]}, "lightP": "#fffbe8", "steelP": "#d9dcdf",
+         "pumpP": "#e9ebec", "screenP": "#1a2026", "hoseP": "#1c1c1c", "shopP": "#d8d2c6"},
+        parts, era="1920-2030")
 
 
 # ==================================================================================================================
@@ -1128,7 +1184,7 @@ def write_all():
                     ("platform", platform), ("train-shed", train_shed), ("footbridge", footbridge), ("station-hall", station_hall), ("railway-station", railway_station),
                     ("bus-shelter", bus_shelter), ("bus-station", bus_station),
                     ("runway", runway), ("runway-end", runway_end), ("taxiway", taxiway), ("control-tower", control_tower), ("jet-bridge", jet_bridge),
-                    ("terminal", terminal), ("hangar", hangar)]:
+                    ("terminal", terminal), ("hangar", hangar), ("silo", silo), ("petrol-station", petrol_station)]:
         write(I + name, f(), "infra")
 
 

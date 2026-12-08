@@ -445,12 +445,48 @@
    "from": [
     2.58,
     1.2,
-    1.24
+    1.219
    ],
    "to": [
     2.58,
     2.3,
-    1.24
+    1.1658
+   ],
+   "sides": 6,
+   "mirror": "z"
+  },
+  {
+   "id": "grabFoot0",
+   "type": "rod",
+   "material": "chrome",
+   "r": 0.012,
+   "from": [
+    2.58,
+    1.25,
+    1.1716
+   ],
+   "to": [
+    2.58,
+    1.25,
+    1.2166
+   ],
+   "sides": 6,
+   "mirror": "z"
+  },
+  {
+   "id": "grabFoot1",
+   "type": "rod",
+   "material": "chrome",
+   "r": 0.012,
+   "from": [
+    2.58,
+    2.25,
+    1.1232
+   ],
+   "to": [
+    2.58,
+    2.25,
+    1.1682
    ],
    "sides": 6,
    "mirror": "z"
@@ -621,12 +657,12 @@
    "material": "moquette",
    "size": [
     0.02,
-    1.1,
-    2.1
+    1.23,
+    2.0
    ],
    "at": [
     2.86,
-    2.3,
+    2.365,
     0
    ]
   },
@@ -879,6 +915,21 @@
    "mirror": "z"
   },
   {
+   "id": "lampBar",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.06,
+    0.16,
+    2.3
+   ],
+   "at": [
+    -4.17,
+    0.92,
+    0
+   ]
+  },
+  {
    "id": "tail",
    "type": "box",
    "material": "lamp-red",
@@ -953,8 +1004,8 @@
     0.52
    ],
    "at": [
-    -4.21,
-    0.68,
+    -4.205,
+    0.92,
     0
    ]
   },
@@ -998,6 +1049,28 @@
    ]
   },
   {
+   "id": "tankBracket",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.05,
+    0.2,
+    0.2
+   ],
+   "at": [
+    [
+     0.9,
+     0.95,
+     0.53
+    ],
+    [
+     1.65,
+     0.95,
+     0.53
+    ]
+   ]
+  },
+  {
    "id": "battery",
    "type": "box",
    "material": "frame",
@@ -1010,6 +1083,21 @@
     1.0,
     0.8,
     -0.98
+   ]
+  },
+  {
+   "id": "batteryBracket",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.5,
+    0.05,
+    0.3
+   ],
+   "at": [
+    1.0,
+    1.0,
+    -0.6
    ]
   },
   {
@@ -1036,6 +1124,52 @@
    "mirror": "z"
   },
   {
+   "id": "guardArm",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.05,
+    0.05,
+    0.8
+   ],
+   "at": [
+    [
+     -0.7,
+     0.8,
+     0.84
+    ],
+    [
+     0.3,
+     0.8,
+     0.84
+    ]
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "guardStay",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.05,
+    0.37,
+    0.03
+   ],
+   "at": [
+    [
+     -0.7,
+     0.64,
+     1.24
+    ],
+    [
+     0.3,
+     0.64,
+     1.24
+    ]
+   ],
+   "mirror": "z"
+  },
+  {
    "id": "mudguard",
    "type": "box",
    "material": "trim",
@@ -1046,7 +1180,7 @@
    ],
    "at": [
     -1.5,
-    1.1,
+    1.14,
     0.95
    ],
    "mirror": "z"
@@ -1057,12 +1191,12 @@
    "material": "trim",
    "size": [
     0.01,
-    0.5,
+    0.84,
     0.6
    ],
    "at": [
     -2.18,
-    0.55,
+    0.72,
     0.95
    ],
    "mirror": "z"
@@ -1372,19 +1506,37 @@
    "max": 35,
    "parts": [
     {
-     "id": "wheel0",
-     "use": "items/modern/components/wheel",
-     "at": [
+     "id": "rollwheel0",
+     "type": "hinge",
+     "pivot": [
       3.25,
       0.5,
       1.05
      ],
-     "params": {
-      "r": 0.5,
-      "w": 0.3,
-      "spokes": 0,
-      "rim": 0.58
-     }
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "max": 180,
+     "parts": [
+      {
+       "id": "wheel0",
+       "use": "items/modern/components/wheel",
+       "at": [
+        3.25,
+        0.5,
+        1.05
+       ],
+       "params": {
+        "r": 0.5,
+        "w": 0.3,
+        "spokes": 0,
+        "rim": 0.58
+       }
+      }
+     ],
+     "by": "roll"
     }
    ],
    "by": "steer"
@@ -1405,19 +1557,37 @@
    "max": -35,
    "parts": [
     {
-     "id": "wheel0",
-     "use": "items/modern/components/wheel",
-     "at": [
+     "id": "rollwheel0",
+     "type": "hinge",
+     "pivot": [
       3.25,
       0.5,
       1.05
      ],
-     "params": {
-      "r": 0.5,
-      "w": 0.3,
-      "spokes": 0,
-      "rim": 0.58
-     }
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "max": 180,
+     "parts": [
+      {
+       "id": "wheel0",
+       "use": "items/modern/components/wheel",
+       "at": [
+        3.25,
+        0.5,
+        1.05
+       ],
+       "params": {
+        "r": 0.5,
+        "w": 0.3,
+        "spokes": 0,
+        "rim": 0.58
+       }
+      }
+     ],
+     "by": "roll"
     }
    ],
    "by": "steer",
@@ -1428,36 +1598,146 @@
    ]
   },
   {
-   "id": "rearO0",
-   "use": "items/modern/components/wheel",
-   "at": [
+   "id": "rollrearO0",
+   "type": "hinge",
+   "pivot": [
     -1.5,
     0.5,
     1.11
    ],
-   "mirror": "z",
-   "params": {
-    "r": 0.5,
-    "w": 0.3,
-    "spokes": 0,
-    "rim": 0.58
-   }
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "max": 180,
+   "parts": [
+    {
+     "id": "rearO0",
+     "use": "items/modern/components/wheel",
+     "at": [
+      -1.5,
+      0.5,
+      1.11
+     ],
+     "params": {
+      "r": 0.5,
+      "w": 0.3,
+      "spokes": 0,
+      "rim": 0.58
+     }
+    }
+   ],
+   "by": "roll"
   },
   {
-   "id": "rearI0",
-   "use": "items/modern/components/wheel",
-   "at": [
+   "id": "rollrearO0L",
+   "type": "hinge",
+   "pivot": [
+    -1.5,
+    0.5,
+    1.11
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "max": 180,
+   "parts": [
+    {
+     "id": "rearO0",
+     "use": "items/modern/components/wheel",
+     "at": [
+      -1.5,
+      0.5,
+      1.11
+     ],
+     "params": {
+      "r": 0.5,
+      "w": 0.3,
+      "spokes": 0,
+      "rim": 0.58
+     }
+    }
+   ],
+   "by": "roll",
+   "stretch": [
+    1,
+    1,
+    -1
+   ]
+  },
+  {
+   "id": "rollrearI0",
+   "type": "hinge",
+   "pivot": [
     -1.5,
     0.5,
     0.79
    ],
-   "mirror": "z",
-   "params": {
-    "r": 0.5,
-    "w": 0.3,
-    "spokes": 0,
-    "rim": 0.58
-   }
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "max": 180,
+   "parts": [
+    {
+     "id": "rearI0",
+     "use": "items/modern/components/wheel",
+     "at": [
+      -1.5,
+      0.5,
+      0.79
+     ],
+     "params": {
+      "r": 0.5,
+      "w": 0.3,
+      "spokes": 0,
+      "rim": 0.58
+     }
+    }
+   ],
+   "by": "roll"
+  },
+  {
+   "id": "rollrearI0L",
+   "type": "hinge",
+   "pivot": [
+    -1.5,
+    0.5,
+    0.79
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "max": 180,
+   "parts": [
+    {
+     "id": "rearI0",
+     "use": "items/modern/components/wheel",
+     "at": [
+      -1.5,
+      0.5,
+      0.79
+     ],
+     "params": {
+      "r": 0.5,
+      "w": 0.3,
+      "spokes": 0,
+      "rim": 0.58
+     }
+    }
+   ],
+   "by": "roll",
+   "stretch": [
+    1,
+    1,
+    -1
+   ]
   }
  ],
  "markers": [

@@ -1,0 +1,194 @@
+{
+ "kind": "item",
+ "name": "Erhu",
+ "category": "tool",
+ "era": "900-2030",
+ "region": "China",
+ "_about": "the erhu: a small hexagonal drum skinned with snakeskin, a long bare rod for a neck, two pegs at the top, two strings and the bow's hair between them -- held upright on the knee",
+ "params": {},
+ "materials": {
+  "wood": "#5a2a1a",
+  "skin": "#6a5a3a",
+  "string": "#efe6cf",
+  "peg": "ebony"
+ },
+ "parts": [
+  {
+   "id": "drum",
+   "type": "lathe",
+   "material": "wood",
+   "at": [
+    0,
+    -0.3,
+    0.02,
+    0,
+    90,
+    0
+   ],
+   "profile": [
+    [
+     0.042,
+     -0.065
+    ],
+    [
+     0.045,
+     0
+    ],
+    [
+     0.042,
+     0.065
+    ]
+   ],
+   "sides": 6
+  },
+  {
+   "id": "skin",
+   "type": "lathe",
+   "material": "skin",
+   "at": [
+    0,
+    -0.3,
+    0.088,
+    0,
+    90,
+    0
+   ],
+   "profile": [
+    [
+     0.04,
+     0
+    ],
+    [
+     0.04,
+     0.002
+    ]
+   ],
+   "sides": 6
+  },
+  {
+   "id": "rod",
+   "type": "rod",
+   "material": "wood",
+   "from": [
+    0,
+    -0.34,
+    0
+   ],
+   "to": [
+    0,
+    0.5,
+    0
+   ],
+   "r": 0.011,
+   "sides": 6
+  },
+  {
+   "id": "pegs",
+   "type": "rod",
+   "material": "peg",
+   "from": [
+    0,
+    0.38,
+    0
+   ],
+   "to": [
+    0,
+    0.38,
+    -0.07
+   ],
+   "r": 0.007,
+   "sides": 6,
+   "along": {
+    "n": 2,
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     0,
+     0.06,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bow",
+   "type": "rod",
+   "material": "wood",
+   "from": [
+    -0.05,
+    -0.24,
+    0.05
+   ],
+   "to": [
+    0.5,
+    -0.2,
+    0.05
+   ],
+   "r": 0.004,
+   "sides": 4
+  },
+  {
+   "id": "strings",
+   "type": "rod",
+   "material": "string",
+   "from": [
+    0,
+    -0.3,
+    0.03
+   ],
+   "to": [
+    0,
+    0.4,
+    0.012
+   ],
+   "r": 0.0008,
+   "sides": 3,
+   "along": {
+    "n": 2,
+    "from": [
+     -0.005,
+     0,
+     0
+    ],
+    "to": [
+     0.005,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "hold": {
+  "grip": [
+   0,
+   -0.2,
+   0.05
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "face": [
+   0,
+   0,
+   1
+  ],
+  "carry": {
+   "axis": [
+    0.1,
+    0.5,
+    1
+   ],
+   "face": [
+    1,
+    0,
+    0
+   ]
+  },
+  "follow": 0,
+  "rest": "body"
+ }
+}

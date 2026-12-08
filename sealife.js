@@ -46,7 +46,9 @@
 import { createComposite } from "./composite.js";
 import { createPuffs } from "./breath.js";
 import { makeHumpback, makeOrca, makePlesiosaurus, makeNarwhal, coatDef, variantDef } from "./species.js";
-import { lcg as rng } from "./rng.js";
+import { lcg as rng, hash2u as hash } from "./rng.js";
+import { lerp, smoothstep as ss, wrapPi, TAU } from "./num.js";
+import { segDist } from "./geom.js";
 
 export const SEALIFE = {
   // loops: [semi-axis along, across] m; speed m/s; NEED: the water's least depth on the loop, m (with the fluke-up dive /
@@ -73,9 +75,6 @@ export const SEALIFE = {
   puff: { pool: 64, life: 1.9, colour: [.9, .93, .96], size: [.14, .6], out: .45, rise: .35, opacity: .36, name: "orca blow" },
 };
 
-const TAU = Math.PI * 2;
-const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-const lerp = (a, b, t) => a + (b - a) * t;
 
 // a closed smooth loop through centre c: an ellipse (a along the angle th, b across) with a gentle wobble, sampled by arc
 // length so a body swims it at an even speed. at(d) -> [x, z, heading (rotY), curvature]
@@ -114,10 +113,6 @@ function loopFits(SEA, loop, need, margin, clear) {
     }
   }
   return true;
-}
-function segDist(x, z, a, b) {
-  const ex = b[0] - a[0], ez = b[1] - a[1], l2 = ex * ex + ez * ez || 1, t = Math.max(0, Math.min(1, ((x - a[0]) * ex + (z - a[1]) * ez) / l2));
-  return Math.hypot(x - a[0] - ex * t, z - a[1] - ez * t);
 }
 // the nearest-to-the-town loop of that size that fits (centres on a 20 m grid out to the map and 300 m past it), kept
 // clear of the loops already laid; null if none does
@@ -194,7 +189,6 @@ function crabBeaches(SEA, R, ground, blocked, harbour, C) {
   }
   return out;
 }
-const hash = (a, b) => { let h = (Math.imul(a | 0, 2654435761) ^ Math.imul(b | 0, 1597334677)) >>> 0; h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; return ((h ^ (h >>> 13)) >>> 0) / 4294967296; };
 
 export function createSeaLife(scene, { SEA, ring = () => {}, seed = 1, ground = null, blocked = () => false, harbour = null, climate = null } = {}) {
   if (!SEA || (SEA.kind !== "sea" && SEA.kind !== "lake")) return null;
@@ -420,7 +414,7 @@ export function createSeaLife(scene, { SEA, ring = () => {}, seed = 1, ground = 
           const c = manta(s, T), c2 = manta(s, T + .6), [, , h2] = s.loop.at(d + 4);
           a.position.y = S + c.y;
           a.pitch = Math.max(-.3, Math.min(.3, Math.atan2(c2.y - c.y, sp * .6)));
-          let dh = h2 - h; dh = ((dh + Math.PI) % TAU + TAU) % TAU - Math.PI;
+          let dh = h2 - h; dh = wrapPi(dh);
           const rl = Math.max(.06, Math.min(.32, (-c.y - .75) * .5));   // (less bank near the top: the 1.6 m half-span's tip, on
           a.roll = Math.max(-rl, Math.min(rl, -dh * 1.6));              //  its upbeat, kept under the water)
           a.animT = T * .55;   // (the wings' slow beat)

@@ -250,9 +250,22 @@ export function startRecording() {
   PREGEN.record = { current: null, tiles: new Map(), fabrics: new Map(), groups: new Map(), walls: new Map(), wings: new Map(), faces: new Map(), maps: new Map(), buildings: {} };
   return PREGEN.record;
 }
+// A WORLD RECORDING HOLDS LITTLE (2026-11-25): the modern town's recording was killed at 4.2 GB -- every tile it drew
+// kept as a canvas (the cache's own too, though flushWorld writes only those the cache has not got) and every
+// building's packed geometry held to the end. Now a tile the cache has is noted by its key alone, and a building's
+// groups and wall field are gzipped and sent the moment they are made (flushWorld waits for them).
+const put = (path, body) => fetch(PREGEN_BASE + path, { method: "POST", body }).then((r) => { if (!r.ok) throw new Error(`${path}: ${r.status}`); });
+const gzip = (buf) => new Response(new Blob([buf]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer();
+const SENT_AS = { groups: "buildings", walls: "fields" };
 export function recordFor(kind, key, value) {
   const R = PREGEN.record;
   if (!R) return;
+  if (R.world && value && kind === "tiles" && PREGEN.manifest?.tiles?.[key]) value = null;
+  if (R.world && value && SENT_AS[kind] && !R[kind].has(key)) {
+    const f = `${SENT_AS[kind]}/${key}.bin`;
+    (R.sending ??= []).push(gzip(value).then((z) => put(f, z)));
+    value = f;   // (sent: its file's name kept in its place)
+  }
   if (value !== null || !R[kind].has(key)) R[kind].set(key, value);   // (null: only noting which building uses it)
   if (R.current && (kind === "tiles" || kind === "groups" || kind === "walls")) {
     const b = (R.buildings[R.current] ??= { groups: [], walls: [], tiles: [] });
@@ -271,9 +284,9 @@ export const RECORD_WORLD = !!HERE && new URLSearchParams(HERE.search).has("preg
 if (RECORD_WORLD) { startRecording(); PREGEN.record.world = true; PREGEN.record.current = "world"; }
 export async function flushWorld() {
   const R = PREGEN.record, m = PREGEN.manifest ?? {};
-  const put = (path, body) => fetch(PREGEN_BASE + path, { method: "POST", body }).then((r) => { if (!r.ok) throw new Error(`${path}: ${r.status}`); });
   const png = (cv) => (cv.convertToBlob ? cv.convertToBlob({ type: "image/png" }) : new Promise((ok) => cv.toBlob(ok, "image/png")));
-  const gzip = (buf) => new Response(new Blob([buf]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer();
+  const file = async (kind, k) => { const v = R[kind].get(k); if (!v) return null; if (typeof v === "string") return v; const f = `${SENT_AS[kind]}/${k}.bin`; await put(f, await gzip(v)); return f; };
+  await Promise.all(R.sending ?? []);
   const frag = { tiles: {}, wings: {}, faces: {}, maps: {}, buildings: {}, used: [] };
   for (const [k, cv] of R.tiles) { frag.used.push(k); if (cv && !m.tiles?.[k]) { const f = `tiles/${k}.png`; await put(f, await png(cv)); frag.tiles[k] = f; } }
   for (const [k, e] of R.maps) { const f = `maps/${k}.bin`; await put(f, await gzip(e.buf)); frag.maps[k] = { file: f, seed: e.seed }; }
@@ -281,8 +294,8 @@ export async function flushWorld() {
   for (const [name, b] of Object.entries(R.buildings)) {
     if (!name.startsWith("world/")) continue;
     const e = { groups: {}, walls: {}, tiles: b.tiles };
-    for (const k of b.groups) if (R.groups.get(k)) { const f = `buildings/${k}.bin`; await put(f, await gzip(R.groups.get(k))); e.groups[k] = f; }
-    for (const k of b.walls) if (R.walls.get(k)) { const f = `fields/${k}.bin`; await put(f, await gzip(R.walls.get(k))); e.walls[k] = f; }
+    for (const k of b.groups) { const f = await file("groups", k); if (f) e.groups[k] = f; }
+    for (const k of b.walls) { const f = await file("walls", k); if (f) e.walls[k] = f; }
     frag.buildings[name] = e;
   }
   for (const [k, cv] of R.wings) if (cv && !m.wings?.[k]) { const f = `wings/${k}.png`; await put(f, await png(cv)); frag.wings[k] = f; }

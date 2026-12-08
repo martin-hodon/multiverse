@@ -787,7 +787,9 @@ fin = {"name": "Schloss Moritzburg", "building": "architecture/moritzburg",
            {"surface": "wall", "side": "in", "above": LV[1], "below": LV[1] + 1.2, "pattern": "panels/wainscot", "palette": "baroque", "_about": "the wainscots"},
            {"surface": "wall", "side": "in", "pattern": "stone/plaster", "palette": "plaster-white"},
            {"surface": "wall", "below": TT + 0.05, "pattern": "stone/ashlar", "palette": "sandstone-grey"},
-           {"surface": "wall", "pattern": "stone/plaster", "palette": "plaster-ochre", "_about": "the ochre walls"}]}
+           {"surface": "wall", "pattern": "stone/plaster", "palette": "plaster-ochre", "_about": "the ochre walls"},
+           {"surface": "ceiling", "side": "in", "pattern": "stone/plaster", "palette": "plaster-white", "_about": "the ceilings (2026-12-01: no rule took them -- finishcheck --bare)"},
+           {"pattern": "stone/plaster", "palette": "plaster-ochre", "_about": "what no rule above took: the walls' tops and the towers' floor edges, the ochre's"}]}
 open(os.path.join(ROOT, "assets/finishes/moritzburg.json"), "w").write(json.dumps(fin, indent=1) + "\n")
 
 if __name__ == "__main__":

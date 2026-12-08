@@ -25,6 +25,7 @@ import { compileDef, writeAnimal, CYCLES } from "./skeleton.js";
 import { GESTURES } from "./people.js";
 import { buildFace, faceShape, headMatrix, SHADE } from "./heads.js";
 import { ASSETS } from "./catalogue.js";
+import { wrapPi } from "./num.js";
 
 const LIMB = /^(arm|fore|hand|leg|shin|foot)[LR]$/;
 const UP = new THREE.Vector3(0, 1, 0);
@@ -80,7 +81,7 @@ function against(F, p) {
   if (s < Math.max(0, pc.lo) || s > Math.min(F.L, pc.hi)) return null;
   _q.addScaledVector(F.ax, -s);
   const th = Math.atan2(_q.dot(F.l), _q.dot(F.f));
-  if (pc.wrap && Math.abs(((th - pc.wrap[0] + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI) > pc.wrap[1]) return null;
+  if (pc.wrap && Math.abs(wrapPi(th - pc.wrap[0])) > pc.wrap[1]) return null;
   return { d: _q.length(), rho: (F.r1 + (F.r2 - F.r1) * s / F.L) / Math.hypot(Math.cos(th) / pc.sq, Math.sin(th)) };
 }
 

@@ -18,6 +18,7 @@ import { evalNum } from "./expr.js";
 import { fetchAsset } from "./creatures.js";
 import { registerPatterns, PALETTES } from "./patterns.js";
 import { fabricIndex, periodOf, FOLD_TOP } from "./fabric.js";
+import { wrapPi } from "./num.js";
 
 // ---- the library ------------------------------------------------------------------------------------------------
 registerPatterns({ fabrics: await fetchAsset("patterns/fabrics"), palettes: await fetchAsset("patterns/palettes") });
@@ -214,9 +215,9 @@ export function outerSurface(form, worn) {
     torsoL.push({ y0: L.y0, y1: L.y1, thick: L.thick, wrap: L.wrap, op });
   }
   const neckThick = (worn.dress.get(form.neck.id) ?? []).reduce((s, L) => s + (L.thick ?? 0), 0);
-  const inWrap = (w, th) => !w || Math.abs(((th - w[0] + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI) <= w[1];
+  const inWrap = (w, th) => !w || Math.abs(wrapPi(th - w[0])) <= w[1];
   const reach = (op, th) => {
-    const a = Math.abs(((th + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI);
+    const a = Math.abs(wrapPi(th));
     const f = op.kind === "scoop" ? Math.sqrt(Math.max(.5 + .5 * Math.cos(a), 0)) : op.kind === "v" ? Math.max(0, 1 - a / Math.max(op.half, .05))
             : op.kind === "square" ? 1 - Math.min(1, Math.max(0, (a - (op.half - .1)) / .2)) : op.kind === "boat" ? Math.sin(a) ** 2 : .5 + .5 * Math.cos(a);
     return op.base + op.back + (op.front - op.back) * f;
@@ -247,7 +248,7 @@ function covers(O, L) {
   if (O.dags && O.s1 < 1e2) return false;
   if (O.wrap) {
     if (!L.wrap) return false;
-    const d = Math.abs(((L.wrap[0] - O.wrap[0] + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI);
+    const d = Math.abs(wrapPi(L.wrap[0] - O.wrap[0]));
     if (d + L.wrap[1] > O.wrap[1]) return false;
   }
   const op = O.opening;

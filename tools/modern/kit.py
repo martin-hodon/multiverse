@@ -120,6 +120,15 @@ def steer(id_, pivot, parts, max_=35, by="steer"):
             hinge(id_ + "L", pivot, parts, max_=-max_, by=by, stretch=[1, 1, -1])]
 
 
+def rolling(id_, pivot, parts, by="roll"):
+    """a ROLLING road wheel, both sides (items.js hinge `by`, 2026-11-24): `parts` written for the RIGHT side (+z), turned
+    about the axle (z) through `pivot` by the item's `roll` param, -1..1 a half turn either way (a driven car sets it
+    from the distance gone: driving.js). The left is the right reflected across z (`stretch` [1, 1, -1], as steer's) --
+    a turn about the axle is the same turn reflected, so both roll alike. Inside a steer hinge it steers too"""
+    return [hinge(id_, pivot, parts, axis=(0, 0, 1), max_=180, by=by),
+            hinge(id_ + "L", pivot, parts, axis=(0, 0, 1), max_=180, by=by, stretch=[1, 1, -1])]
+
+
 def region(x0, x1, y0=None, y1=None, side="right", **k):
     """a stretch of a loft's surface -- a loft's `only` (a door cut out of the body it closes) or its `holes`; no y:
     the whole height"""

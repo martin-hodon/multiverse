@@ -1,0 +1,208 @@
+{
+ "kind": "item",
+ "name": "Swing cradle",
+ "category": "furniture",
+ "era": "-500-today",
+ "region": "India, the Middle East, Central Asia",
+ "_about": "a hanging SWING CRADLE (the Indian jhula or palna, the Arab mahd): a shallow cot of wood and cloth slung by four cords from a crossbar between two A-frames, to be rocked by a push; along x, the cot's foot at +x. params l (the cot's length), w (its breadth), h (the crossbar's height)",
+ "params": {
+  "l": 0.9,
+  "w": 0.45,
+  "h": 1.05
+ },
+ "materials": {
+  "wood": {
+   "pick": [
+    "walnut",
+    "oak",
+    "cedar",
+    "lacquer-red"
+   ]
+  },
+  "cloth": {
+   "pick": [
+    "velvet-red",
+    "damask-red",
+    "linen",
+    "braid-blue"
+   ]
+  },
+  "cord": "hemp"
+ },
+ "parts": [
+  {
+   "id": "legs",
+   "type": "rod",
+   "material": "wood",
+   "from": [
+    "0 - l / 2 - 0.12",
+    "0",
+    "0 - w / 2 - 0.12"
+   ],
+   "to": [
+    "0 - l / 2 - 0.12",
+    "h",
+    "0"
+   ],
+   "r": 0.025,
+   "mirror": "z"
+  },
+  {
+   "id": "legs foot",
+   "type": "rod",
+   "material": "wood",
+   "from": [
+    "l / 2 + 0.12",
+    "0",
+    "0 - w / 2 - 0.12"
+   ],
+   "to": [
+    "l / 2 + 0.12",
+    "h",
+    "0"
+   ],
+   "r": 0.025,
+   "mirror": "z"
+  },
+  {
+   "id": "crossbar",
+   "type": "rod",
+   "material": "wood",
+   "from": [
+    "0 - l / 2 - 0.16",
+    "h",
+    "0"
+   ],
+   "to": [
+    "l / 2 + 0.16",
+    "h",
+    "0"
+   ],
+   "r": 0.022
+  },
+  {
+   "id": "cot",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    "l",
+    "0.03",
+    "w"
+   ],
+   "at": [
+    0,
+    0.32,
+    0
+   ]
+  },
+  {
+   "id": "cot sides",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    "l",
+    "0.14",
+    "0.02"
+   ],
+   "at": [
+    [
+     0,
+     0.4,
+     "w / 2"
+    ],
+    [
+     0,
+     0.4,
+     "0 - w / 2"
+    ]
+   ]
+  },
+  {
+   "id": "cot ends",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    "0.02",
+    "0.14",
+    "w"
+   ],
+   "at": [
+    [
+     "l / 2",
+     0.4,
+     0
+    ],
+    [
+     "0 - l / 2",
+     0.4,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "quilt",
+   "type": "box",
+   "material": "cloth",
+   "size": [
+    "l - 0.06",
+    "0.05",
+    "w - 0.06"
+   ],
+   "at": [
+    0,
+    0.36,
+    0
+   ]
+  },
+  {
+   "id": "pillow",
+   "type": "sphere",
+   "material": "cloth",
+   "r": 0.08,
+   "stretch": [
+    1,
+    0.45,
+    1.6
+   ],
+   "at": [
+    "0 - l / 2 + 0.12",
+    0.41,
+    0
+   ]
+  },
+  {
+   "id": "cords",
+   "type": "rod",
+   "material": "cord",
+   "from": [
+    "0 - l / 2 + 0.02",
+    "0.47",
+    "w / 2 - 0.02"
+   ],
+   "to": [
+    "0 - l / 2 + 0.25",
+    "h",
+    "0"
+   ],
+   "r": 0.006,
+   "mirror": "z"
+  },
+  {
+   "id": "cords foot",
+   "type": "rod",
+   "material": "cord",
+   "from": [
+    "l / 2 - 0.02",
+    "0.47",
+    "w / 2 - 0.02"
+   ],
+   "to": [
+    "l / 2 - 0.25",
+    "h",
+    "0"
+   ],
+   "r": 0.006,
+   "mirror": "z"
+  }
+ ]
+}

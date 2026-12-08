@@ -160,6 +160,8 @@
 import { KINDS } from "./creatures.js";
 import { sharpPoints } from "./sharp.js";
 import { sweepCurve, twinDabs, scaleDabs, sheetTris } from "./sculpt.js";
+import { vCross as cross3 } from "./geom.js";
+import { DEG as D2R } from "./num.js";
 
 const sub = (a, b) => a.map((v, i) => v - b[i]);
 // the bone a mirrored shape takes on the other side: legFLu -> legFRu, footHL -> footHR, earL -> earR, earLIn -> earRIn,
@@ -343,7 +345,6 @@ const M4 = {
     return o;
   },
 };
-const D2R = Math.PI / 180;
 const len3 = (v) => Math.hypot(v[0], v[1], v[2]);
 // (and the names the sculpted coats are drawn by, coatpat.js coatAt: 3 a tiger's stripes, 4 a zebra's, 5 a giraffe's
 //  patches in their pale net, 18 rosettes, 21 solid spots, 24 a tabby's stripes in the coat's own darker tone -- "zebra", "giraffe" and "dots" say so; the old names stay)
@@ -467,7 +468,8 @@ function convert(def) {
   const area = solid.reduce((s, q) => s + areaOf(q), 0) * .55;
   let cell = SC?.mesh?.cell ?? Math.sqrt(2 * area / CONVERT.faces);
   const thick = solid.filter((q) => q.rmax >= cell * CONVERT.thin);
-  const lo = [0, 1, 2].map((k) => Math.min(...thick.map((q) => boundsOf(q)[0][k]))), hi = [0, 1, 2].map((k) => Math.max(...thick.map((q) => boundsOf(q)[1][k])));
+  const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];   // (each shape's bounds once: six times over was ~50 MB of garbage in a load)
+  for (const q of thick) { const [a, b] = boundsOf(q); for (let k = 0; k < 3; k++) { if (a[k] < lo[k]) lo[k] = a[k]; if (b[k] > hi[k]) hi[k] = b[k]; } }
   const vol = (hi[0] - lo[0]) * (hi[1] - lo[1]) * (hi[2] - lo[2]);
   if (!SC?.mesh?.cell && vol / cell ** 3 > CONVERT.maxCells) cell = Math.cbrt(vol / CONVERT.maxCells);
   const prims = [], details = [];
@@ -593,7 +595,6 @@ function point(v, joint) {
   return v;
 }
 const nrm3 = (v) => { const l = len3(v) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
-const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 // WHISKERS (2026-11-08): one shape for a face's vibrissae, made here into thin `horn` strands (strand: true -- sharp.js
 // strandMesh: 3 sides, a few rings, an exact tip; drawn on the near mesh only), mirrored and skinned to the head. Details:
 // never in the field, so the coats and variants of a species share its shape (bodies.js keys it on the field alone).

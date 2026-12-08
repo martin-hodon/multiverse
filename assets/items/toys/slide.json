@@ -1,0 +1,173 @@
+{
+ "kind": "item",
+ "name": "Slide",
+ "category": "toys",
+ "era": "1900-today",
+ "region": "everywhere",
+ "_about": "a playground SLIDE: a steel ladder up to a little platform, the chute running down from it to +x",
+ "params": {},
+ "materials": {
+  "frame": "steel",
+  "chute": {
+   "pick": [
+    "paint-red",
+    "paint-blue",
+    "paint-green",
+    "paint-yellow",
+    "paint-orange"
+   ]
+  },
+  "step": "oak"
+ },
+ "parts": [
+  {
+   "id": "rails",
+   "type": "rod",
+   "material": "frame",
+   "from": [
+    -1.35,
+    0,
+    0.27
+   ],
+   "to": [
+    -0.9,
+    1.5,
+    0.27
+   ],
+   "r": 0.025,
+   "mirror": "z"
+  },
+  {
+   "id": "rungs",
+   "type": "rod",
+   "material": "frame",
+   "from": [
+    0,
+    0,
+    -0.27
+   ],
+   "to": [
+    0,
+    0,
+    0.27
+   ],
+   "r": 0.018,
+   "each": 5,
+   "at": [
+    "-1.35 + (i + 1) * 0.075",
+    "(i + 1) * 0.25",
+    0
+   ]
+  },
+  {
+   "id": "posts",
+   "type": "rod",
+   "material": "frame",
+   "from": [
+    -0.4,
+    0,
+    0.27
+   ],
+   "to": [
+    -0.4,
+    1.5,
+    0.27
+   ],
+   "r": 0.025,
+   "mirror": "z"
+  },
+  {
+   "id": "handrails",
+   "type": "rod",
+   "material": "frame",
+   "from": [
+    -0.9,
+    1.5,
+    0.29
+   ],
+   "to": [
+    -0.6,
+    2.1,
+    0.29
+   ],
+   "r": 0.02,
+   "mirror": "z"
+  },
+  {
+   "id": "platform",
+   "type": "box",
+   "material": "step",
+   "size": [
+    0.52,
+    0.05,
+    0.56
+   ],
+   "at": [
+    -0.65,
+    1.5,
+    0
+   ]
+  },
+  {
+   "id": "chute",
+   "type": "box",
+   "material": "chute",
+   "size": [
+    2.642,
+    0.03,
+    0.5
+   ],
+   "at": [
+    0.75,
+    0.86,
+    0,
+    0,
+    0,
+    -29.48
+   ]
+  },
+  {
+   "id": "chute sides",
+   "type": "box",
+   "material": "chute",
+   "size": [
+    2.642,
+    0.14,
+    0.03
+   ],
+   "at": [
+    [
+     0.75,
+     0.92,
+     0.26,
+     0,
+     0,
+     -29.48
+    ],
+    [
+     0.75,
+     0.92,
+     -0.26,
+     0,
+     0,
+     -29.48
+    ]
+   ]
+  },
+  {
+   "id": "run-out",
+   "type": "box",
+   "material": "chute",
+   "size": [
+    0.4,
+    0.03,
+    0.5
+   ],
+   "at": [
+    2.05,
+    0.2,
+    0
+   ]
+  }
+ ]
+}

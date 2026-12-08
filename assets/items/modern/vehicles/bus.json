@@ -3567,19 +3567,37 @@
    "max": 35,
    "parts": [
     {
-     "id": "wheel0",
-     "use": "items/modern/components/wheel",
-     "at": [
+     "id": "rollwheel0",
+     "type": "hinge",
+     "pivot": [
       3.3,
       0.48,
       1.1
      ],
-     "params": {
-      "r": 0.48,
-      "w": 0.28,
-      "spokes": 0,
-      "rim": 0.6
-     }
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "max": 180,
+     "parts": [
+      {
+       "id": "wheel0",
+       "use": "items/modern/components/wheel",
+       "at": [
+        3.3,
+        0.48,
+        1.1
+       ],
+       "params": {
+        "r": 0.48,
+        "w": 0.28,
+        "spokes": 0,
+        "rim": 0.6
+       }
+      }
+     ],
+     "by": "roll"
     }
    ],
    "by": "steer"
@@ -3600,10 +3618,66 @@
    "max": -35,
    "parts": [
     {
-     "id": "wheel0",
+     "id": "rollwheel0",
+     "type": "hinge",
+     "pivot": [
+      3.3,
+      0.48,
+      1.1
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "max": 180,
+     "parts": [
+      {
+       "id": "wheel0",
+       "use": "items/modern/components/wheel",
+       "at": [
+        3.3,
+        0.48,
+        1.1
+       ],
+       "params": {
+        "r": 0.48,
+        "w": 0.28,
+        "spokes": 0,
+        "rim": 0.6
+       }
+      }
+     ],
+     "by": "roll"
+    }
+   ],
+   "by": "steer",
+   "stretch": [
+    1,
+    1,
+    -1
+   ]
+  },
+  {
+   "id": "rollwheel1",
+   "type": "hinge",
+   "pivot": [
+    -2.6,
+    0.48,
+    1.1
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "max": 180,
+   "parts": [
+    {
+     "id": "wheel1",
      "use": "items/modern/components/wheel",
      "at": [
-      3.3,
+      -2.6,
       0.48,
       1.1
      ],
@@ -3615,7 +3689,40 @@
      }
     }
    ],
-   "by": "steer",
+   "by": "roll"
+  },
+  {
+   "id": "rollwheel1L",
+   "type": "hinge",
+   "pivot": [
+    -2.6,
+    0.48,
+    1.1
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "max": 180,
+   "parts": [
+    {
+     "id": "wheel1",
+     "use": "items/modern/components/wheel",
+     "at": [
+      -2.6,
+      0.48,
+      1.1
+     ],
+     "params": {
+      "r": 0.48,
+      "w": 0.28,
+      "spokes": 0,
+      "rim": 0.6
+     }
+    }
+   ],
+   "by": "roll",
    "stretch": [
     1,
     1,
@@ -3623,19 +3730,12 @@
    ]
   },
   {
-   "id": "wheel1",
+   "id": "twin",
    "use": "items/modern/components/wheel",
    "at": [
-    [
-     -2.6,
-     0.48,
-     1.1
-    ],
-    [
-     -2.6,
-     0.48,
-     0.8
-    ]
+    -2.6,
+    0.48,
+    0.8
    ],
    "mirror": "z",
    "params": {

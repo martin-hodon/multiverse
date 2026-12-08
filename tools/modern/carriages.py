@@ -80,6 +80,7 @@ def shafts(id_, x0, y0, z0, x1, y1, z1, mat="gear", r=0.035):
             sphere(id_ + "Tip", "iron", r * 0.9, [x1, y1, z1], sides=6, mirror="z"),
             box(id_ + "Bar", mat, [0.07, 0.07, 2 * z0], [x0 + 0.35, y0 + 0.02, 0]),
             rod(id_ + "Swingle", mat, 0.025, [x0 + 0.46, y0 + 0.02, -0.33], [x0 + 0.46, y0 + 0.02, 0.33], 6),
+            rod(id_ + "SwingleLink", "iron", 0.012, [x0 + 0.35, y0 + 0.02, 0], [x0 + 0.46, y0 + 0.02, 0], 4),   # (its clip to the bar)
             ring(id_ + "Tug", "iron", 0.05, 0.008, [xm, ym + 0.03, (z0 + z1) / 2 + 0.02, 0, 0, 90], sides=4, mirror="z")]
 
 
@@ -90,10 +91,16 @@ def pole(id_, x0, y0, x1, y1, bars=1, mat="gear"):
            box(id_ + "Yoke", mat, [0.07, 0.07, 1.0], [x1 - 0.12, y1 - 0.01, 0]),
            sphere(id_ + "Tip", "iron", 0.04, [x1, y1, 0], sides=6),
            rod(id_ + "Evener", mat, 0.035, [x0 + 0.45, y0 + 0.08, -0.6], [x0 + 0.45, y0 + 0.08, 0.6], 6),
-           rod(id_ + "Swingle", mat, 0.025, [x0 + 0.62, y0 + 0.08, -0.3], [x0 + 0.62, y0 + 0.08, 0.3], 6, at=[[0, 0, 0.5], [0, 0, -0.5]])]
+           rod(id_ + "Swingle", mat, 0.025, [x0 + 0.62, y0 + 0.08, -0.3], [x0 + 0.62, y0 + 0.08, 0.3], 6, at=[[0, 0, 0.5], [0, 0, -0.5]]),
+           # (the iron links from the evener's ends to the swingletrees; the hounds from the axle's bed clasping the pole)
+           rod(id_ + "SwingleLink", "iron", 0.012, [x0 + 0.45, y0 + 0.08, 0.5], [x0 + 0.62, y0 + 0.08, 0.5], 4, mirror="z"),
+           rod(id_ + "Hounds", mat, 0.03, [x0 - 0.12, y0, 0.15], [x0 + 0.3, y0 + 0.03, 0.04], 6, mirror="z")]
     if bars > 1:   # (a team of four: the leaders' bars at the pole's tip)
         out += [rod(id_ + "LeadEvener", mat, 0.03, [x1 + 0.1, y1, -0.6], [x1 + 0.1, y1, 0.6], 6),
-                rod(id_ + "LeadSwingle", mat, 0.022, [x1 + 0.25, y1, -0.3], [x1 + 0.25, y1, 0.3], 6, at=[[0, 0, 0.5], [0, 0, -0.5]])]
+                rod(id_ + "LeadSwingle", mat, 0.022, [x1 + 0.25, y1, -0.3], [x1 + 0.25, y1, 0.3], 6, at=[[0, 0, 0.5], [0, 0, -0.5]]),
+                # (the iron links: the tip to the evener, the evener to each swingletree)
+                rod(id_ + "LeadLink", "iron", 0.012, [x1 + 0.02, y1, 0], [x1 + 0.1, y1, 0], 4),
+                rod(id_ + "LeadLinks", "iron", 0.012, [x1 + 0.1, y1, 0.5], [x1 + 0.25, y1, 0.5], 4, mirror="z")]
     return out
 
 
@@ -148,7 +155,9 @@ def stagecoach():
         bench("rearSeat", -0.8, 1.0, 1.15, 0),
         bench("frontSeat", 0.7, 1.0, 1.15, 180),
         box("jumpSeat", "seat", [0.36, 0.08, 1.15], [0.0, 1.38, 0]),
+        box("jumpLeg", "gear", [0.04, 0.36, 0.04], [0.0, 1.17, 0.5], mirror="z"),   # (its legs on the floor)
         box("strap", "leather", [0.03, 0.12, 1.2], [-0.12, 1.75, 0]),
+        box("strapHanger", "leather", [0.03, 0.58, 0.04], [-0.12, 2.07, 0.5], mirror="z"),   # (the strap hung from the roof)
         sweep("belt", "trim", [[-0.95, 1.6, 0.665], [-0.65, 1.6, 0.685], [dX[0] - 0.01, 1.6, zs(dX[0], 1.6) + 0.005]], 0.014, seg=3, mirror="z"),
         sweep("beltF", "trim", [[dX[1] + 0.01, 1.6, zs(dX[1], 1.6) + 0.005], [0.6, 1.6, 0.685], [0.85, 1.6, 0.665]], 0.014, seg=3, mirror="z"),
         sweep("curtain", "leather", [[-0.8, 2.17, 0.67], [-0.45, 2.17, 0.67]], 0.035, seg=1, at=[[0, 0, 0], [1.25, 0, 0]], mirror="z"),
@@ -169,6 +178,7 @@ def stagecoach():
         box("toeboard", "gear", [0.3, 0.04, 1.3], [1.93, 1.82, 0, 0, 0, 55]),
         rod("footIron", "iron", 0.015, [1.48, 1.45, 0.62], [1.88, 1.72, 0.62], 6, mirror="z"),
         rod("brake", "iron", 0.018, [1.25, 1.45, 0.72], [1.4, 2.4, 0.74], 6),
+        box("brakePivot", "iron", [0.06, 0.06, 0.1], [1.25, 1.45, 0.67]),   # (its pivot off the boot's side)
         box("brakeBlock", "gear", [0.12, 0.1, 0.08], [xr + 0.62, rr + 0.18, 0.78], mirror="z"),
         rod("brakeBar", "iron", 0.02, [xr + 0.62, rr + 0.18, -0.78], [xr + 0.62, rr + 0.18, 0.78], 6),
         # (the rear boot: a platform on the irons behind, its leather apron buckled down over the bags)
@@ -362,15 +372,16 @@ def omnibus():
         # (the rear: the platform, the step, the door frame, the iron rungs up the back to the roof)
         box("platform", "gear", [0.5, 0.06, 1.3], [-2.15, y0 - 0.05, 0]),
         box("lowStep", "iron", [0.3, 0.03, 0.5], [-2.3, 0.45, 0.3]),
+        rod("stepHanger", "iron", 0.012, [-2.3, 0.45, 0.3], [-2.3, y0 - 0.07, 0.3], 4, at=[[0, 0, -0.22], [0, 0, 0.22]]),
         box("doorPost", "upper", [0.06, y1 - y0, 0.08], [-1.9, (y0 + y1) / 2, 0.45], mirror="z"),
-        rod("rung", "iron", 0.012, [-1.95, 0, 0.55], [-1.95, 0, 0.82], 4, along={"n": 6, "from": [0, 1.0, 0], "to": [0, 2.45, 0]}),
-        rod("rungRail", "iron", 0.015, [-1.98, 0.9, 0.82], [-1.98, 2.9, 0.82], 4),
+        rod("rung", "iron", 0.012, [-1.93, 0, 0.45], [-1.93, 0, 0.84], 4, along={"n": 6, "from": [0, 1.0, 0], "to": [0, 2.45, 0]}),   # (from the door post
+        rod("rungRail", "iron", 0.015, [-1.92, 0.9, 0.84], [-1.92, 2.9, 0.84], 4),                                                        #  to a rail on the side's end)
         # (the roof: the knifeboard -- the back-to-back seats down the middle -- the iron rail all round, the driver's
         #  box at the front with its footboard)
         box("roof", "upper", [2.95, 0.04, 2 * hw - 0.02], [-0.45, y1 + 0.02, 0]),
         box("knife", "gear", [2.2, 0.55, 0.05], [-0.65, y1 + 0.32, 0]),
         box("knifeSeat", "seat", [2.2, 0.06, 0.32], [-0.65, y1 + 0.42, 0.2], mirror="z"),
-        box("knifeFoot", "gear", [2.2, 0.04, 0.2], [-0.65, y1 + 0.1, 0.62], mirror="z"),
+        box("knifeFoot", "gear", [2.2, 0.04, 0.2], [-0.65, y1 + 0.06, 0.62], mirror="z"),   # (on the roof)
         box("roofRail", "iron", [2.9, 0.02, 0.02], [-0.45, y1 + 0.42, hw - 0.02], mirror="z"),
         rod("roofPost", "iron", 0.01, [0, y1, 0], [0, y1 + 0.42, 0], 4, along={"n": 7, "from": [-1.85, 0, hw - 0.02], "to": [0.95, 0, hw - 0.02]}, mirror="z"),
         box("driverBox", "gear", [0.45, 0.4, 1.2], [0.85, y1 + 0.2, 0]),
@@ -389,10 +400,42 @@ def omnibus():
         era="1829-1914", region="Europe")
 
 
+
+def steam_fire_engine():
+    # A STEAM FIRE ENGINE (2026-12-08: was a hand-written file; here so its supports can be drawn): the frame on four
+    # wheels -- on AXLE BEDS (it stood 7 and 14 cm over the axles), the brass boiler and its stack at the back, the pump
+    # and its air chamber, the driver's box sat on the frame and the seat on it, the hose reel on its axle in two
+    # stands off the frame (it hung 6.6 cm over it), the pole
+    wheel = lambda x, r: {"id": "wheel", "use": "items/modern/components/carriage-wheel", "at": [x, r, 0.72], "mirror": "z",
+                          "params": {"r": r, "n": 12, "w": 0.05, "f": 0.06, "hr": 0.09, "hl": 0.24, "sr": 0.016},
+                          "materials": {"cwood": "gear", "ciron": "iron", "ccap": "brass"}}
+    return {"kind": "item", "name": "Steam fire engine", "category": "carriage", "era": "1850-1920", "region": "Europe, North America",
+            "_about": "a horse-drawn STEAM FIRE ENGINE (a steam pumper), running along x: the frame on four wheels (on its axle beds), the tall brass boiler at the back with its smokestack, the pump and its air chamber in front of it, the driver's box and the hose reel in its stands; for the fire station (village/fire-station)",
+            "params": {}, "materials": {"red": "#a3231b", "brass": "#c39a3a", "iron": "#2d2a27", "gear": "#a3231b", "cwood": "gear", "ciron": "iron", "ccap": "brass"},
+            "parts": [
+                wheel(-0.85, 0.62), wheel(0.95, 0.55),
+                rod("axles", "iron", 0.03, [-0.85, 0.62, -0.72], [-0.85, 0.62, 0.72], 8),
+                rod("axle front", "iron", 0.03, [0.95, 0.55, -0.72], [0.95, 0.55, 0.72], 8),
+                box("axle bed", "red", [0.14, 0.1, 1.0], [-0.85, 0.675, 0]),
+                box("axle bed front", "red", [0.14, 0.2, 1.0], [0.95, 0.63, 0]),
+                box("frame", "red", [2.6, 0.12, 0.7], [0.05, 0.78, 0]),
+                lathe("boiler", "brass", [[0, 0], [0.3, 0], [0.32, 0.1], [0.32, 1.0], [0.28, 1.15], [0.1, 1.25], [0, 1.25]], [-0.85, 0.84, 0], sides=16),
+                lathe("stack", "iron", [[0, 0], [0.09, 0], [0.09, 0.55], [0.16, 0.62], [0.16, 0.7], [0, 0.7]], [-0.85, 2.06, 0], sides=12),
+                lathe("pump", "iron", [[0, 0], [0.14, 0], [0.14, 0.45], [0, 0.45]], [-0.25, 0.84, 0], sides=12),
+                lathe("air chamber", "brass", [[0, 0], [0.12, 0], [0.15, 0.15], [0.15, 0.4], [0.08, 0.55], [0, 0.6]], [-0.25, 1.29, 0], sides=14),
+                box("box", "red", [0.7, 0.45, 0.9], [0.75, 1.055, 0]),
+                box("seat", "red", [0.5, 0.08, 0.8], [0.75, 1.315, 0]),
+                box("reel stand", "red", [0.08, 0.34, 0.04], [0.25, 0.995, 0.32], mirror="z"),
+                rod("reel axle", "iron", 0.025, [0.25, 1.15, -0.36], [0.25, 1.15, 0.36], 8),
+                lathe("hose reel", "red", [[0, 0], [0.25, 0], [0.25, 0.6], [0, 0.6]], [0.25, 1.15, -0.3, 0, 90, 0], sides=14),
+                rod("pole", "red", 0.04, [1.1, 0.75, 0], [2.6, 0.85, 0], 8),
+            ]}
+
+
 def write_all():
     write("modern/components/carriage-wheel", carriage_wheel(), "components")
     write("modern/components/carriage-lamp", carriage_lamp(), "components")
-    for name, f in [("stagecoach", stagecoach), ("brougham", brougham), ("hansom", hansom), ("gig", gig), ("omnibus", omnibus)]:
+    for name, f in [("stagecoach", stagecoach), ("brougham", brougham), ("hansom", hansom), ("gig", gig), ("omnibus", omnibus), ("steam-fire-engine", steam_fire_engine)]:
         write("modern/carriages/" + name, f(), "carriages")
 
 GROUPS = {"carriages": "carriages", "components": "components"}

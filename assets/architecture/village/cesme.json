@@ -1,0 +1,234 @@
+{
+ "name": "Çeşme",
+ "_about": "THE ÇEŞME (2026-12-01): an Ottoman street fountain, the square's in an Ottoman or an Islamic town (periods.json town `fountain`: village/cesme; the sabil of Cairo and Damascus its kin) -- a block of marble standing free, a pointed niche in its face with the brass spout and the inscription panel over it, a trough at its foot, the wide eaves of a little lead roof; 8 x 8 paving as the village fountain's",
+ "era": "1400-1950",
+ "region": "the Ottoman and Islamic world",
+ "params": {
+  "detail": 4,
+  "footW": 9,
+  "footD": 9,
+  "square": 4
+ },
+ "parts": {
+  "paving": {
+   "type": "box",
+   "width": 8,
+   "length": 8,
+   "height": 0.1,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "block": {
+   "type": "box",
+   "width": 2.4,
+   "length": 0.9,
+   "height": 2.9,
+   "at": [
+    [
+     0,
+     0.1,
+     -1.2,
+     0
+    ]
+   ]
+  },
+  "niche": {
+   "type": "box",
+   "width": 1.1,
+   "length": 0.08,
+   "height": 1.6,
+   "at": [
+    [
+     0,
+     0.6,
+     -0.72,
+     0
+    ]
+   ]
+  },
+  "panel": {
+   "type": "box",
+   "width": 1.5,
+   "length": 0.06,
+   "height": 0.45,
+   "at": [
+    [
+     0,
+     2.35,
+     -0.73,
+     0
+    ]
+   ]
+  },
+  "cap": {
+   "type": "box",
+   "width": 3.0,
+   "length": 1.5,
+   "height": 0.15,
+   "at": [
+    [
+     0,
+     3.0,
+     -1.1,
+     0
+    ]
+   ]
+  },
+  "spout": {
+   "type": "box",
+   "width": 0.05,
+   "length": 0.2,
+   "height": 0.05,
+   "at": [
+    [
+     0,
+     1.05,
+     -0.6,
+     0
+    ]
+   ]
+  },
+  "trough": {
+   "type": "box",
+   "width": 1.6,
+   "length": 0.55,
+   "height": 0.5,
+   "at": [
+    [
+     0,
+     0.1,
+     -0.42,
+     0
+    ]
+   ]
+  },
+  "pool": {
+   "type": "marker",
+   "role": "flow",
+   "at": [
+    [
+     0,
+     0.62,
+     -0.42,
+     0
+    ]
+   ],
+   "data": {
+    "kind": "sheet",
+    "r": 0.74,
+    "h": 0.22
+   }
+  },
+  "jet": {
+   "type": "marker",
+   "role": "flow",
+   "at": [
+    [
+     0,
+     0.62,
+     -0.52,
+     0
+    ]
+   ],
+   "data": {
+    "kind": "jet",
+    "r": 0.025,
+    "h": 0.43
+   }
+  },
+  "bucket": {
+   "type": "marker",
+   "role": "vessel",
+   "at": [
+    [
+     0.65,
+     0.62,
+     -0.42,
+     0
+    ]
+   ],
+   "data": {
+    "kind": "bucket",
+    "fill": 0.9,
+    "drink": "water"
+   }
+  },
+  "fetching": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     0,
+     0.1,
+     0.25,
+     3.14159265
+    ],
+    [
+     1.3,
+     0.1,
+     0.2,
+     3.5
+    ]
+   ],
+   "data": {
+    "pose": "stand"
+   }
+  },
+  "bard": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -3.4,
+     0.1,
+     -1.3,
+     0
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1,
+    "gesture": "strum",
+    "tool": "lute",
+    "bard": true
+   }
+  },
+  "neighbour": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -2.9,
+     0.1,
+     -2.6,
+     -0.7853982
+    ]
+   ],
+   "data": {
+    "pose": "stand"
+   }
+  }
+ },
+ "build": [
+  "paving",
+  "block",
+  "niche",
+  "panel",
+  "cap",
+  "spout",
+  "trough",
+  "pool",
+  "jet",
+  "bucket",
+  "fetching",
+  "bard",
+  "neighbour"
+ ]
+}

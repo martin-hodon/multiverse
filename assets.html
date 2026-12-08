@@ -196,7 +196,11 @@ import { createComposite, figureDetail, figureGrids } from "./composite.js";
 import { buildCreature, loadCatalogue, fetchAsset, ASSET_BASE, dressed } from "./creatures.js";
 import { variantList, variantPanel, pickKey, pickOf, pickValid, dressArgs } from "./assetvariants.js";   // a creature's COATS and VARIANTS: one picked, shown, edited
 import { chain, merge } from "./defs.js";
-import { makePerson } from "./people.js";
+import { makePerson, setPeriodDress } from "./people.js";
+import { createDance, DANCES, DANCE_FOR, PAIRS, createClappers } from "./dances.js";   // ACTIVITIES: the village dances and the games, played on the stand as the world plays them
+import { createGame, GAMES, GAME_FOR, createWatchers } from "./sports.js";
+import { createFireworks, FIREWORK_KINDS } from "./fireworks.js";
+import { playerKind, sportKit, goalsMesh, ballMesh, propMesh, linesMesh, LEISURE, rollBall } from "./activities.js";
 import { setClothesNow } from "./clothes.js";   // CLOTHES: a garment or a component shown on the body it is cut for
 import { archAssembly, archMesh, plainStone, itemObject } from "./architecture.js";
 import { buildItem, pickKit } from "./items.js";   // ITEMS: a sword, a shield, a tool, a chair -- built from its definition, its grip shown
@@ -293,7 +297,7 @@ const glyphModes = () => ["", ...Object.keys(JSON.parse(source.get("glyphs/color
 const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem("assets." + k)) ?? d; } catch { return d; } },
                 set: (k, v) => { try { localStorage.setItem("assets." + k, JSON.stringify(v)); } catch {} } };
 const GROUPS = [["Recent", []], ["Creatures", ["creature"]], ["Buildings", ["building", "doors"]], ["People & clothes", ["body", "motion", "garment", "wardrobe"]],
-                ["Items", ["item", "item-kit", "item-materials"]], ["Surfaces", ["pattern", "finish"]], ["Hieroglyphs", glyphKinds], ["Butterflies", ["butterfly", "butterfly-shapes"]], ["Murals", ["mural"]], ["Greek paintings", ["greek"]], ["Nature", ["nature"]], ["Plants", ["plant"]], ["Sky", ["cloud", "skies"]]];
+                ["Items", ["item", "item-kit", "item-materials"]], ["Surfaces", ["pattern", "finish"]], ["Hieroglyphs", glyphKinds], ["Butterflies", ["butterfly", "butterfly-shapes"]], ["Murals", ["mural"]], ["Greek paintings", ["greek"]], ["Nature", ["nature"]], ["Plants", ["plant"]], ["Sky", ["cloud", "skies"]], ["Activities", ["activity"]]];
 const openSet = new Set(store.get("open", ["Recent"]));
 const remember = (d, key) => { d.open = openSet.has(key); d.addEventListener("toggle", () => { if ($("q").value) return; d.open ? openSet.add(key) : openSet.delete(key); store.set("open", [...openSet]); }); };
 const linkOf = (p) => { const a = document.createElement("a"); a.textContent = p.split("/").pop(); a.dataset.path = p; a.title = p; a.onclick = () => show(p); return a; };
@@ -457,7 +461,7 @@ function clearStand() {
   if (doorsOn) { stand.remove(doorsOn); doorsOn = null; }   // (its doors: their leaves are doors.js's, cached and shared -- not disposed)
   if (tools) { tools.dispose(); tools = held = null; }
   if (plantField) { plantField.dispose(); plantField = null; }
-  person = null; shownArch = null;
+  person = null; shownArch = null; activity = null; setPeriodDress(null);   // (an activity's period dressed only its people)
   manes?.place([]);   // (no figure: no mane left standing)
   heads?.place([]);   // (nor its head)
 }
@@ -545,6 +549,102 @@ function pick(path, items, fields) {
   } });
 }
 
+// ACTIVITIES (assets/activities: dances, sports): a village dance or a game picked in the list and played on the stand
+// as the world plays it (index.html villageDanceTick, sportTick) -- its people dressed as the period picked dresses
+// them (periods.json `dress`; by default the first period that dances or plays it), on a floor or a field of its
+// size: the dance's ring, the game's pitch with its goals, its ball, its pieces. Without the whole world.
+let activity = null;   // { tick(dt) }: the frame's moves
+function buildActivity(path, def) {
+  if (path.endsWith("/fireworks")) return buildFireworks(path, def);
+  const dances = path.endsWith("/dances"), FOR = dances ? DANCE_FOR : GAME_FOR, PER = bank.get("world/periods")?.periods ?? {};
+  const periodsOf = (k) => Object.keys(FOR).filter((p) => [FOR[p]].flat().includes(k));
+  const S = pick(path, (dances ? DANCES : GAMES).map((k) => [k, `${k} · ${periodsOf(k).join(", ") || "-"}`]), (k) => [
+    { key: "period", own: periodsOf(k)[0] ?? def.period, options: Object.keys(PER).map((t) => [t, t]) },
+    ...(dances ? [{ key: "dancers", own: def.dancers ?? 8 }, { key: "clappers", own: def.clappers ?? 4 }] : []),
+    ...(dances ? [] : [{ key: "onlookers", own: def.onlookers ?? 6 }]),
+    { key: "seed", own: 1 }]);
+  const name = S.key, period = asked(S, "period") ?? periodsOf(name)[0] ?? def.period ?? "medieval", seed = asked(S, "seed") ?? 1;
+  setPeriodDress(PER[period]?.dress ?? null);
+  const body = bank.get("people/body"), group = new THREE.Group(); mesh = group; stand.add(group);
+  const floor = (w, d, round, colour) => {   // (the ground it is danced or played on, a hair over the grid)
+    const g = round ? new THREE.CircleGeometry(w / 2, 48) : new THREE.PlaneGeometry(w, d), m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: colour }));
+    m.rotation.x = -Math.PI / 2; m.position.y = .002; group.add(m);
+  };
+  person = []; herd = createComposite(4000); stand.add(herd.mesh);
+  const people = (n, kindOf, outfitOf) => Array.from({ length: n }, (_, i) => {
+    const d = makePerson({ seed: seed * 1000 + 1601 + i * 23, kind: kindOf(i), adult: true, outfit: outfitOf(i), body });
+    const an = herd.add(d); an.gait = gaitBase(d); an.gesture = "hold"; an.work = 0; an.rotY = 0;
+    return { an, d };
+  });
+  if (dances) {
+    const n = Math.max(2, Math.min(24, Math.round(asked(S, "dancers") ?? def.dancers ?? 8))), dance = createDance(name, n);
+    const ps = people(n, (i) => PAIRS.has(dance.kind) ? (i & 1 ? "woman" : "man") : undefined, () => ({ dress: LEISURE }));
+    // (and those CLAPPING ALONG round it -- dances.js createClappers, all round here: no fire to keep clear of; clap.R,
+    //  how far out the dance goes, gives the floor's size)
+    const clap = createClappers(dance, Math.max(0, Math.min(12, Math.round(asked(S, "clappers") ?? def.clappers ?? 4))), seed, { skip: false });
+    const cs = Array.from({ length: clap.n }, (_, i) => { const d = makePerson({ seed: seed * 1000 + 1777 + i * 29, adult: i % 4 !== 3 ? true : undefined, outfit: { dress: LEISURE }, body });
+      const an = herd.add(d); an.gait = gaitBase(d); an.gesture = "hold"; an.work = 0; return an; });
+    floor(2 * clap.R + 3, 0, true, 0x4d5a3a);
+    activity = { tick(dt) {
+      this.t = (this.t ?? 0) + dt;
+      ps.forEach(({ an }, i) => {
+        const s = dance.at(this.t, i), moved = an._dx === undefined ? 0 : Math.hypot(s.x - an._dx, s.z - an._dz); an._dx = s.x; an._dz = s.z;
+        an.position.set(s.x, 0, s.z);
+        const d = Math.atan2(Math.sin(s.face - an.rotY), Math.cos(s.face - an.rotY)); an.rotY += d * Math.min(1, dt * 9);
+        an.gesture = s.g; an.work = s.w;
+        an.animT = (an.animT ?? 0) + (Math.min(moved, dt * 3) + s.mark * dt) / an.gait; an.ampT = .7;
+      });
+      cs.forEach((an, i) => { const s = clap.at(this.t, i); an.position.set(s.x, 0, s.z); an.rotY = s.face; an.gesture = s.g; an.work = s.w;
+        an.animT = (an.animT ?? 0) + s.mark * dt / an.gait; an.ampT = .35; });
+    } };
+    activity.tick(0); herd.update(0);
+    return { label: `${name} · a ${dance.kind} dance`, stats: `${n} dancers${clap.n ? `, ${clap.n} clapping along` : ""} · ${dance.bpm} beats a minute · dressed as ${period} · danced in ${periodsOf(name).join(", ") || "no period"}` };
+  }
+  const game = createGame(name, { seed }), W = (u, v) => [u, v];   // (the field along x: the world's frame at yaw 0)
+  const [L, Wd] = game.size;
+  floor(L + 2, Wd + 2, false, 0x4f6b38);
+  const goals = goalsMesh(game, W, () => 0, 0, period); if (goals) group.add(goals);
+  const ball = ballMesh(name, game, 0, period); if (ball) group.add(ball);
+  const props = (game.props ?? []).filter((q) => !q.fixed).map((q) => { const m = propMesh(q); group.add(m); return m; });
+  if ((game.props ?? []).some((q) => q.fixed)) group.add(linesMesh(game.props, W, 0, 0));
+  const ps = people(game.n, (i) => playerKind(name, i), (i) => sportKit(name, i, game.n, period));
+  // (and its ONLOOKERS -- sports.js createWatchers: round the field, turned to the play, cheering with the players)
+  const watch = createWatchers(game, Math.max(0, Math.min(10, Math.round(asked(S, "onlookers") ?? def.onlookers ?? 6))), seed);
+  const ws = watch.spots.map((_, i) => { const d = makePerson({ seed: seed * 1000 + 1901 + i * 31, adult: i % 3 !== 2 ? true : undefined, outfit: { dress: LEISURE }, body });
+    const an = herd.add(d); an.gesture = "hold"; an.work = 0; return an; });
+  if (name === "archery") { tools = createTools(stand, { bank, lib: bank.get("items/materials")?.materials ?? {}, cap: 16 }); held = ps.map(({ an, d }) => ({ an, tool: "bow", hand: handIndex(d, "L"), follow: 0 })); }
+  activity = { tick(dt) {
+    const st = game.step(Math.min(dt, .05) || 1e-3);
+    st.players.forEach((p, i) => {
+      const an = ps[i].an, [x, z] = W(p.x, p.z);
+      an.position.set(x, 0, z); an.rotY = p.face; an.gesture = p.g; an.work = p.w;
+      an.animT = (an.animT ?? 0) + (p.run + .15) * Math.min(dt, .05) / an.gait; an.ampT = p.run > .5 ? 1 : .35;
+    });
+    watch.step(st, Math.min(dt, .05) || 1e-3).forEach((o, i) => { const an = ws[i]; an.position.set(o.x, 0, o.z); an.rotY = o.face; an.gesture = o.g; an.work = o.w; an.ampT = 0; });
+    if (ball) { const [bx, bz] = W(st.ball.x, st.ball.z); ball.position.set(bx, st.ball.y, bz); rollBall(ball); }
+    st.props?.filter((q) => !q.fixed).forEach((q, i) => { const [x, z] = W(q.x, q.z); props[i].position.set(x, q.y, z); props[i].rotation.set(0, q.yaw, q.tilt); });
+  } };
+  activity.tick(0); herd.update(0);
+  return { label: `${name} · ${game.n} players`, stats: `${L} x ${Wd} m · dressed as ${period} · played in ${periodsOf(name).join(", ") || "no period"}` };
+}
+
+// FIREWORKS (fireworks.js): the show the town sees by night (F in the world), over a square 90 m across -- the whole show
+// in the period's colours (before the 1830s gold, silver and orange fire alone; a modern show its hearts too), or one
+// kind fired all show long; begun again when it is over
+function buildFireworks(path, def) {
+  const PER = bank.get("world/periods")?.periods ?? {};
+  const S = pick(path, [["show", "a whole show"], ...FIREWORK_KINDS.map((k) => [k, k])], () => [
+    { key: "period", own: def.period ?? "modern", options: Object.keys(PER).map((t) => [t, t]) }]);
+  const period = asked(S, "period") ?? def.period ?? "modern", group = new THREE.Group(); mesh = group; stand.add(group);
+  const sq = new THREE.Mesh(new THREE.CircleGeometry(45, 48), new THREE.MeshBasicMaterial({ color: 0x2a3326 })); sq.rotation.x = -Math.PI / 2; group.add(sq);
+  const box = new THREE.Mesh(new THREE.BoxGeometry(100, 95, 60), new THREE.MeshBasicMaterial({ visible: false })); box.position.y = 47; group.add(box);   // (the frame: as high as the bursts go)
+  const fw = createFireworks(group, { centre: [0, 0, 0], camera, only: S.key === "show" ? null : S.key, early: period !== "industrial" && period !== "modern", modern: period === "modern" });
+  person = [];   // (the frame's figure loop runs activity.tick: no figures, but it must run)
+  let t = 0, again = 0; fw.show();
+  activity = { tick(dt) { t += dt; fw.update(t); if (!fw.active() && (again += dt) > 2) { again = 0; fw.show(); } } };
+  return { label: `fireworks · ${S.key === "show" ? "a whole show" : S.key}`, stats: `${period} · ${period === "modern" || period === "industrial" ? "every colour" : "gold, silver and orange fire alone (before the 1830s)"} · a show of a dozen or so rockets over half a minute, then begun again` };
+}
+
 // the asset, built from the TEXT in the editor: what you are looking at is what you have written
 function build(path, text) {
   const def = JSON.parse(text);
@@ -555,6 +655,7 @@ function build(path, text) {
   $("pick").style.display = "none"; $("view").classList.remove("picking");
   $("motionOpts").style.display = kind === "motion" ? "inline-flex" : "none";
   flat(kind === "pattern" || glyphKinds.includes(kind) || kind === "butterfly" || kind === "butterfly-shapes" || kind === "mural" || kind === "greek");
+  if (kind === "activity") return buildActivity(path, def);
   if (kind === "greek") {
     registerGreek({ [path]: def });
     const S = pick(path, Object.entries(def.paintings).map(([k, P]) => [k, P.name ?? k]), (k) => [
@@ -657,7 +758,7 @@ function build(path, text) {
     const asm = archAssembly(bdef, { detail: archDetail });
     shownArch = { asm, def: bdef };
     let tris = 0; for (const p of asm.parts) tris += (p.geometry.index.length / 3) * p.instances.length;
-    const life = lifeOf(asm, 0, 0), dname = bpath.split("/").pop();
+    const life = lifeOf(asm, 0, 0), dname = bpath.replace(/^architecture\//, "");   // (its path under architecture/: doors/dwellings/tipi as doors/acropolis)
     life.doors.push(...doorsOf(dname, life, 0, 0, { spec: kind === "doors" ? def : editedDoc("doors/" + dname), styles: editedDoc("doors/styles") }));
     doorsOn = doorGroup(life.doors, doorMats()); stand.add(doorsOn);
     const leaves = doorsOn.children.length;
@@ -1300,6 +1401,7 @@ renderer.setAnimationLoop(() => {
         if (up) { a.wingT += dt * S.beatHz[1] / S.wingSpeed; a.ampT = 1; a.animT = (a.animT ?? 0) + dt * (S.speed[0] + S.speed[1]) / 2 * S.legs / p.base; }
         else a.wingT = Math.min(Math.ceil(a.wingT / lv - 1e-6) * lv, a.wingT + dt * S.beatHz[0] / S.wingSpeed);
       } }
+    activity?.tick(dt);   // (a dance's or a game's people where it has them this frame: buildActivity)
     herd?.update(tPose);
     manes.place(herd ? [herd] : []);
     bodies.place(herd ? [herd] : [], camera.position);
@@ -1311,6 +1413,11 @@ renderer.setAnimationLoop(() => {
   }
   // the shell adds a mesh whenever a figure first needs a coarser or finer bucket, so the wireframe is put
   // back on now and then rather than once
+  // (a list beside a 3D view -- the activities' picker -- covers its left 208 px: the picture centred in what is left,
+  //  the camera's centre moved half that way; setViewOffset keeps picking and the pointer's ray in step)
+  { const c = renderer.domElement, off = $("view").classList.contains("picking") && c.style.display !== "none" ? Math.round($("pick").offsetWidth / 2) : 0, w = c.clientWidth, h = c.clientHeight;
+    if (off && w && (camera.view?.offsetX !== -off || camera.view.fullWidth !== w || camera.view.fullHeight !== h)) camera.setViewOffset(w, h, -off, 0, w, h);
+    else if (!off && camera.view?.enabled) camera.clearViewOffset(); }
   nav.update(dt);
   plantField?.update(camera);
   if (skyLook) { const sk = skyView.update(camera, skyDark, 0, 0, { t: performance.now() / 1000 }); scene.background = sk.horizon; skyView.render(renderer, camera); }

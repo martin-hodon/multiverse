@@ -1,0 +1,265 @@
+{
+ "name": "School",
+ "_about": "THE SCHOOL (2026-12-01): a modern town's primary school -- two storeys of classrooms behind rows of wide windows under a flat roof, the canopy over the door, the flagpole, the bike stands with two bicycles leaning on them, desks and chairs inside; pupils at the door (periods.json town `civic`; town.js)",
+ "era": "1900-2030",
+ "region": "everywhere",
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "school": {
+   "type": "tiered",
+   "storeys": [
+    {
+     "w": 12.0,
+     "l": 7.0,
+     "h": 3.4,
+     "roof": false,
+     "windows": {
+      "every": 2.4,
+      "width": 1.8,
+      "end": 1.2,
+      "sill": 0.8,
+      "springing": 2.7,
+      "head": {
+       "profile": "flat"
+      }
+     }
+    },
+    {
+     "w": 12.0,
+     "l": 7.0,
+     "h": 3.4,
+     "windows": {
+      "every": 2.4,
+      "width": 1.8,
+      "end": 1.2,
+      "sill": 0.8,
+      "springing": 2.7,
+      "head": {
+       "profile": "flat"
+      }
+     }
+    }
+   ],
+   "wall": {
+    "t": 0.3
+   },
+   "top": {
+    "form": "flat",
+    "pitch": 0,
+    "overhang": 0.3
+   },
+   "floors": true,
+   "door": {
+    "side": "s",
+    "width": 1.8,
+    "height": 2.4,
+    "at": 3.6
+   },
+   "at": [
+    [
+     0,
+     0,
+     -0.8,
+     0
+    ]
+   ]
+  },
+  "canopy": {
+   "type": "box",
+   "width": 3.0,
+   "length": 1.4,
+   "height": 0.15,
+   "at": [
+    [
+     3.6,
+     2.7,
+     3.4,
+     0
+    ]
+   ]
+  },
+  "flagpole": {
+   "type": "column",
+   "radius": 0.05,
+   "height": 8.0,
+   "sides": 8,
+   "taper": 0.6,
+   "at": [
+    [
+     -1.0,
+     0,
+     3.9,
+     0
+    ]
+   ]
+  },
+  "desks": {
+   "type": "item",
+   "item": "items/modern/furniture/desk",
+   "seed": 1,
+   "solid": false,
+   "at": [
+    [
+     -4.4,
+     0,
+     -2.6,
+     3.14159265
+    ],
+    [
+     -4.4,
+     0,
+     -1.2,
+     3.14159265
+    ],
+    [
+     -2.6,
+     0,
+     -2.6,
+     3.14159265
+    ],
+    [
+     -2.6,
+     0,
+     -1.2,
+     3.14159265
+    ]
+   ]
+  },
+  "chairs": {
+   "type": "item",
+   "item": "items/modern/furniture/office-chair",
+   "seed": 1,
+   "solid": false,
+   "at": [
+    [
+     -4.4,
+     0,
+     -1.9000000000000001,
+     3.14159265
+    ],
+    [
+     -4.4,
+     0,
+     -0.5,
+     3.14159265
+    ],
+    [
+     -2.6,
+     0,
+     -1.9000000000000001,
+     3.14159265
+    ],
+    [
+     -2.6,
+     0,
+     -0.5,
+     3.14159265
+    ]
+   ]
+  },
+  "bookshelf": {
+   "type": "item",
+   "item": "items/modern/furniture/bookshelf",
+   "seed": 1,
+   "solid": false,
+   "at": [
+    [
+     -5.6,
+     0,
+     0.6,
+     1.5707963
+    ]
+   ]
+  },
+  "bike rack": {
+   "type": "item",
+   "item": "items/modern/vehicles/bicycle",
+   "seed": 1,
+   "solid": false,
+   "at": [
+    [
+     -4.4,
+     0,
+     3.55,
+     0
+    ],
+    [
+     -4.4,
+     0,
+     4.55,
+     0
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     3.6,
+     0,
+     2.7,
+     0
+    ]
+   ],
+   "data": {
+    "w": 1.8,
+    "h": 2.4
+   }
+  },
+  "pupils": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     2.6,
+     0,
+     3.6,
+     0.4
+    ],
+    [
+     4.6,
+     0,
+     3.4,
+     3.5
+    ],
+    [
+     1.0,
+     0,
+     3.8,
+     0
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 0
+   }
+  },
+  "bike stand": {
+   "type": "item",
+   "item": "items/modern/street/bike-stand",
+   "at": [
+    [
+     -4.4,
+     0,
+     4.2,
+     0
+    ]
+   ]
+  }
+ },
+ "build": [
+  "school",
+  "canopy",
+  "flagpole",
+  "desks",
+  "chairs",
+  "bookshelf",
+  "bike stand",
+  "bike rack",
+  "door",
+  "pupils"
+ ]
+}

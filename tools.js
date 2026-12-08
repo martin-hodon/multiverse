@@ -36,35 +36,40 @@ const firstHex = (pal) => {
   return Array.isArray(pal) ? pal[0] : named ? named[0] : typeof pal === "string" && pal.startsWith("#") ? pal : "#c8a080";
 };
 export function paintedGeometry(built, { flat = [], strands = null, wet = null, recolor = null } = {}) {
-  const pos = [], col = [], nor = [], uvs = [], mask = [], wets = [], c = new THREE.Color();   // (wet: { role: how wet } -- the eyes, the lips: a sharp highlight, heads.js)
+  // (typed arrays of the known size, written in place: plain arrays pushed into, then copied, were ~80 MB of a load's
+  //  garbage -- the far faces)
+  let n = 0; for (const g of built.groups) n += g.idx.length;
+  const pos = new Float32Array(n * 3), col = new Float32Array(n * 3), nor = new Float32Array(n * 3), c = new THREE.Color();   // (wet: { role: how wet } -- the eyes, the lips: a sharp highlight, heads.js)
+  const uvs = strands ? new Float32Array(n * 2) : null, mask = strands ? new Float32Array(n) : null, wets = wet ? new Float32Array(n) : null;
+  let o = 0;
   for (const g of built.groups) {
     const hex0 = firstHex(g.material.palette);
     c.set(recolor?.[hex0] ?? hex0);
     const P = g.pos, N = g.nor, I = g.idx, isFlat = flat.some((r) => g.roles?.has(r)), U = g.uv, hairy = !!strands && strands.some((r) => g.roles?.has(r));
-    const wv = wet ? Math.max(0, ...[...(g.roles ?? [])].map((r) => wet[r] ?? 0)) : 0;
-    for (let i = 0; i < I.length; i++) {
-      const a = I[i] * 3;
-      pos.push(P[a], P[a + 1], P[a + 2]);
+    let wv = 0; if (wet) for (const r of g.roles ?? []) wv = Math.max(wv, wet[r] ?? 0);
+    for (let i = 0; i < I.length; i++, o++) {
+      const a = I[i] * 3, o3 = o * 3;
+      pos[o3] = P[a]; pos[o3 + 1] = P[a + 1]; pos[o3 + 2] = P[a + 2];
       let nx = N[a], ny = N[a + 1], nz = N[a + 2];
       if (isFlat) {
         const t = i - i % 3, A = I[t] * 3, B = I[t + 1] * 3, Cc = I[t + 2] * 3;
         const ux = P[B] - P[A], uy = P[B + 1] - P[A + 1], uz = P[B + 2] - P[A + 2], vx = P[Cc] - P[A], vy = P[Cc + 1] - P[A + 1], vz = P[Cc + 2] - P[A + 2];
-        let fx = uy * vz - uz * vy, fy = uz * vx - ux * vz, fz = ux * vy - uy * vx; const l = Math.hypot(fx, fy, fz) || 1;
+        let fx = uy * vz - uz * vy, fy = uz * vx - ux * vz, fz = ux * vy - uy * vx; const l = Math.sqrt(fx * fx + fy * fy + fz * fz) || 1;
         fx /= l; fy /= l; fz /= l; if (fx * nx + fy * ny + fz * nz < 0) { fx = -fx; fy = -fy; fz = -fz; }   // (the way the vertices say)
         nx = fx; ny = fy; nz = fz;
       }
-      nor.push(nx, ny, nz);
-      col.push(c.r, c.g, c.b);
-      if (strands) { uvs.push(hairy && U ? U[I[i] * 2] : 0, hairy && U ? U[I[i] * 2 + 1] : 0); mask.push(hairy ? 1 : 0); }
-      if (wet) wets.push(wv);
+      nor[o3] = nx; nor[o3 + 1] = ny; nor[o3 + 2] = nz;
+      col[o3] = c.r; col[o3 + 1] = c.g; col[o3 + 2] = c.b;
+      if (strands) { uvs[o * 2] = hairy && U ? U[I[i] * 2] : 0; uvs[o * 2 + 1] = hairy && U ? U[I[i] * 2 + 1] : 0; mask[o] = hairy ? 1 : 0; }
+      if (wet) wets[o] = wv;
     }
   }
   const geo = new THREE.BufferGeometry();
-  geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-  geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-  geo.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
-  if (strands) { geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2)); geo.setAttribute("hairMask", new THREE.Float32BufferAttribute(mask, 1)); }
-  if (wet) geo.setAttribute("wetMask", new THREE.Float32BufferAttribute(wets, 1));
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  geo.setAttribute("normal", new THREE.BufferAttribute(nor, 3));
+  if (strands) { geo.setAttribute("uv", new THREE.BufferAttribute(uvs, 2)); geo.setAttribute("hairMask", new THREE.BufferAttribute(mask, 1)); }
+  if (wet) geo.setAttribute("wetMask", new THREE.BufferAttribute(wets, 1));
   for (const g of built.groups) if (g.src) (geo.userData.items ??= {})[g.src] = (geo.userData.items[g.src] ?? 0) + g.idx.length / 3;   // (architecture.js itemBudget)
   return geo;
 }
@@ -93,7 +98,9 @@ export const TOOL_ITEMS = {
   rod: "items/tools/fishing-rod", cleaver: "items/tools/cleaver", saw: "items/tools/saw", lute: "items/tools/lute",
   sword: "items/weapons/arming-sword", spear: "items/weapons/spear", bow: "items/weapons/longbow", shield: "items/shields/round",
   lantern: "items/tools/lantern", fiddle: "items/tools/fiddle", recorder: "items/tools/recorder", flute: "items/tools/flute",
-  harp: "items/tools/harp", lyre: "items/tools/lyre",
+  harp: "items/tools/harp", lyre: "items/tools/lyre", guitar: "items/tools/guitar", oar: "items/tools/oar",
+  oud: "items/tools/oud", pipa: "items/tools/pipa", shamisen: "items/tools/shamisen", sitar: "items/tools/sitar",   // (the world's: periods.json `music`)
+  koto: "items/tools/koto", erhu: "items/tools/erhu", ney: "items/tools/ney", aulos: "items/tools/aulos",
 };
 export function toolItem(tool) {
   const [name, s] = String(tool).split("#");

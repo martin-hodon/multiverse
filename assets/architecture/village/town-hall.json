@@ -1,0 +1,319 @@
+{
+ "name": "Town hall",
+ "_about": "THE TOWN HALL (2026-12-01): a medieval town's Rathaus -- an open market arcade on stone piers below, the council hall above under its steep gable with its pointed windows, a small bell turret on the ridge; market tables in the arcade (periods.json town `civic`; town.js)",
+ "era": "1200-1700",
+ "region": "Europe",
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "arcade floor": {
+   "type": "box",
+   "width": 8.6,
+   "length": 7.6,
+   "height": 0.1,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "piers": {
+   "type": "box",
+   "width": 0.55,
+   "length": 0.55,
+   "height": 3.2,
+   "at": [
+    [
+     -3.9,
+     0,
+     -3.5,
+     0
+    ],
+    [
+     -3.9,
+     0,
+     3.5,
+     0
+    ],
+    [
+     -1.3,
+     0,
+     -3.5,
+     0
+    ],
+    [
+     -1.3,
+     0,
+     3.5,
+     0
+    ],
+    [
+     1.3,
+     0,
+     -3.5,
+     0
+    ],
+    [
+     1.3,
+     0,
+     3.5,
+     0
+    ],
+    [
+     3.9,
+     0,
+     -3.5,
+     0
+    ],
+    [
+     3.9,
+     0,
+     3.5,
+     0
+    ],
+    [
+     -4.0,
+     0,
+     0,
+     0
+    ],
+    [
+     4.0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "beams": {
+   "type": "box",
+   "width": 8.6,
+   "length": 0.5,
+   "height": 0.2,
+   "at": [
+    [
+     0,
+     3.2,
+     -3.5,
+     0
+    ],
+    [
+     0,
+     3.2,
+     3.5,
+     0
+    ]
+   ]
+  },
+  "hall": {
+   "type": "tiered",
+   "storeys": [
+    {
+     "w": 8.6,
+     "l": 7.6,
+     "h": 3.6,
+     "windows": {
+      "every": 2.2,
+      "width": 0.9,
+      "end": 1.0,
+      "sill": 0.9,
+      "springing": 2.6,
+      "head": {
+       "profile": "pointed"
+      }
+     }
+    }
+   ],
+   "wall": {
+    "t": 0.35
+   },
+   "top": {
+    "form": "gable",
+    "pitch": 52,
+    "overhang": 0.3
+   },
+   "floors": false,
+   "at": [
+    [
+     0,
+     3.6,
+     0,
+     0
+    ]
+   ]
+  },
+  "turret spire": {
+   "type": "roof",
+   "form": "hip",
+   "width": 1.6,
+   "length": 1.6,
+   "pitch": 70,
+   "at": [
+    [
+     0,
+     13.55,
+     0,
+     0
+    ]
+   ]
+  },
+  "bell": {
+   "type": "item",
+   "item": "items/tools/bell",
+   "seed": 1,
+   "solid": false,
+   "at": [
+    [
+     0,
+     12.55,
+     0,
+     0
+    ]
+   ]
+  },
+  "market tables": {
+   "type": "box",
+   "width": 1.8,
+   "length": 0.8,
+   "height": 0.8,
+   "at": [
+    [
+     -2.4,
+     0.1,
+     0.8,
+     0
+    ],
+    [
+     0.4,
+     0.1,
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0,
+     0,
+     3.8,
+     0
+    ]
+   ],
+   "data": {
+    "w": 2.0,
+    "h": 3.0,
+    "panel": 0
+   }
+  },
+  "townsfolk": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -2.4,
+     0.1,
+     1.6,
+     3.14159265
+    ],
+    [
+     0.4,
+     0.1,
+     -0.2,
+     3.14159265
+    ],
+    [
+     2.0,
+     0.1,
+     2.4,
+     2.4
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  },
+  "turret posts": {
+   "type": "box",
+   "width": 0.18,
+   "length": 0.18,
+   "height": 1.4,
+   "at": [
+    [
+     -0.5,
+     12.15,
+     -0.5,
+     0
+    ],
+    [
+     -0.5,
+     12.15,
+     0.5,
+     0
+    ],
+    [
+     0.5,
+     12.15,
+     -0.5,
+     0
+    ],
+    [
+     0.5,
+     12.15,
+     0.5,
+     0
+    ]
+   ]
+  },
+  "turret base": {
+   "type": "box",
+   "width": 1.4,
+   "length": 1.4,
+   "height": 0.3,
+   "at": [
+    [
+     0,
+     11.85,
+     0,
+     0
+    ]
+   ]
+  },
+  "hall floor": {
+   "type": "box",
+   "width": 8.6,
+   "length": 7.6,
+   "height": 0.2,
+   "at": [
+    [
+     0,
+     3.4,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "build": [
+  "arcade floor",
+  "piers",
+  "beams",
+  "hall",
+  "turret spire",
+  "bell",
+  "market tables",
+  "door",
+  "townsfolk",
+  "turret posts",
+  "turret base",
+  "hall floor"
+ ]
+}

@@ -102,13 +102,17 @@ const seaFinish = wgslFn(`
 // hull's waterline plan -- its centre, its heading, 1 / its half length and half beam -- where the water is not drawn.
 // Two vec4 a hull, two hulls a mat4 (columns): (x, z, cos yaw, sin yaw), (1/a, 1/b, on, 0). Nothing set, nothing cut.
 const DRY_N = 8, dryM = Array.from({ length: DRY_N / 2 }, () => uniform(new THREE.Matrix4().set(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)));
-// hulls: [{ x, z, yaw, a, b }] (a along the heading (cos yaw, -sin yaw), b across it); null or [] clears them
+// hull i (0 .. DRY_N - 1) at x, z, heading yaw, a along the heading (cos yaw, -sin yaw) and b across it -- or, a or b
+// not above 0, none: written in place, nothing made (harbour.js sets them every frame)
+export function setDryHull(i, x, z, yaw, a, b) {
+  const e = dryM[i >> 1].value.elements, o = (i & 1) * 8;
+  if (a > 0 && b > 0) { e[o] = x; e[o + 1] = z; e[o + 2] = Math.cos(yaw); e[o + 3] = Math.sin(yaw); e[o + 4] = 1 / a; e[o + 5] = 1 / b; e[o + 6] = 1; e[o + 7] = 0; }
+  else e[o + 6] = 0;
+}
+export const DRY_HULLS = DRY_N;
+// hulls: [{ x, z, yaw, a, b }]; null or [] clears them
 export function setDryHulls(hulls) {
-  for (let i = 0; i < DRY_N; i++) {
-    const e = dryM[i >> 1].value.elements, o = (i & 1) * 8, h = hulls?.[i];
-    if (h && h.a > 0 && h.b > 0) e.splice(o, 8, h.x, h.z, Math.cos(h.yaw), Math.sin(h.yaw), 1 / h.a, 1 / h.b, 1, 0);
-    else e[o + 6] = 0;
-  }
+  for (let i = 0; i < DRY_N; i++) { const h = hulls?.[i]; if (h) setDryHull(i, h.x, h.z, h.yaw, h.a, h.b); else setDryHull(i, 0, 0, 0, 0, 0); }
 }
 const seaDry = wgslFn(`
   fn seaDry(c: vec4<f32>, wp: vec3<f32>, m0: mat4x4<f32>, m1: mat4x4<f32>, m2: mat4x4<f32>, m3: mat4x4<f32>) -> vec4<f32> {

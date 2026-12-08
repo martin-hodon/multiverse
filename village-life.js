@@ -32,7 +32,7 @@
 // entries, one shown -- moved on the world's fixed tick by its own seeded
 // stream (deterministic, like every wanderer) and drawn between ticks by the
 // shared tracks.
-import { rng } from "./flora.js";
+import { rng } from "./rng.js";
 import { laneFrom } from "./paths.js";
 import { handIndex } from "./tools.js";
 

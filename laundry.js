@@ -10,7 +10,7 @@ import * as THREE from "three";
 import { boundTo } from "./bounds.js";
 import { attribute, uniform, vec3, vec4, float, uv, sin, smoothstep, abs, mix, max, step, positionGeometry, cameraViewMatrix, cameraProjectionMatrix } from "three/tsl";
 import { windAt } from "./grass.js";
-import { rng } from "./flora.js";
+import { rng } from "./rng.js";
 
 export const LAUNDRY = { lines: 16, near: 4, far: 10, minY: 3, sag: .38 };
 // the wash: [kind, width, drop, colours]

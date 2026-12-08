@@ -296,6 +296,22 @@ const INST = {
   violin:      { name: "Violin", engine: renderViolin, poly: false, range: [55, 100], p: { attack: 120, harmonics: 18, rolloff: 1, bowNoise: .25, vibRate: 5.5, vibDepth: 35, vibDelay: 200, body: .8, release: 120 } },
   // a fiddle: a rougher bow, more noise, quicker attack, a folk player's lighter vibrato
   fiddle:      { name: "Fiddle", engine: renderViolin, poly: false, range: [55, 93], p: { attack: 70, harmonics: 22, rolloff: .9, bowNoise: .45, vibRate: 6, vibDepth: 18, vibDelay: 300, body: .9, release: 90 } },
+  // THE WORLD'S (2026-11-30): what a town's musicians play outside Europe -- periods.json `music` names them per period
+  // an oud: no frets, a deep bowl (all body), a slow ring; a pipa: bright, plucked near the bridge, short; a shamisen:
+  // the plectrum's slap on a skin -- very bright, very short, one line; a sitar: the jawari bridge's buzz (bright, long,
+  // wide-detuned sympathetic strings)
+  oud:         { name: "Oud", engine: renderPluck, poly: true, range: [40, 79], p: { sustain: 2, brightness: .42, pluckPos: .2, bodyMix: 1, bodyLow: 105, detune: 4, release: .2 } },
+  pipa:        { name: "Pipa", engine: renderPluck, poly: true, range: [45, 88], p: { sustain: 1.6, brightness: .8, pluckPos: .12, bodyMix: .6, bodyLow: 200, detune: 2, release: .1 } },
+  shamisen:    { name: "Shamisen", engine: renderPluck, poly: false, range: [48, 86], p: { sustain: 1, brightness: 1, pluckPos: .08, bodyMix: .5, bodyLow: 260, detune: 1, release: .08 } },
+  sitar:       { name: "Sitar", engine: renderPluck, poly: true, range: [43, 84], p: { sustain: 5, brightness: .9, pluckPos: .1, bodyMix: .7, bodyLow: 150, detune: 7, release: .5 } },
+  // a koto (and the guzheng, its Chinese kin): long silk strings over movable bridges on a long hollow board -- a
+  // bright pluck near the bridge, a long ring, the board's low body
+  koto:        { name: "Koto", engine: renderPluck, poly: true, range: [50, 91], p: { sustain: 4, brightness: .7, pluckPos: .1, bodyMix: .8, bodyLow: 140, detune: 2, release: 1.2 } },
+  // an erhu: two strings, the bow between them, a snakeskin drum -- a nasal tone, a wide singing vibrato
+  erhu:        { name: "Erhu", engine: renderViolin, poly: false, range: [62, 93], p: { attack: 90, harmonics: 16, rolloff: 1.2, bowNoise: .35, vibRate: 6, vibDepth: 45, vibDelay: 150, body: .6, release: 110 } },
+  // a ney (the reed flute: breath first, then the note) and an aulos (a double reed pipe: buzzing, strong upper partials)
+  ney:         { name: "Ney", engine: renderFlute, poly: false, range: [60, 91], p: { breath: .6, h2: .15, h3: .05, attack: 80, chiff: .2, vibRate: 5, vibDepth: 30, vibDelay: 300, release: 120 } },
+  aulos:       { name: "Aulos", engine: renderFlute, poly: false, range: [57, 86], p: { breath: .2, h2: .5, h3: .4, attack: 35, chiff: .3, vibRate: 5.5, vibDepth: 12, vibDelay: 350, release: 60 } },
 };
 export const INSTRUMENTS = Object.keys(INST);
 export const INSTRUMENT_NAMES = Object.fromEntries(INSTRUMENTS.map((k) => [k, INST[k].name]));

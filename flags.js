@@ -7,9 +7,9 @@
 //   flags.update(t)
 import * as THREE from "three";
 import { boundTo } from "./bounds.js";
-import { attribute, uniform, vec3, vec4, float, uv, sin, step, mix, smoothstep, abs, positionGeometry, cameraViewMatrix, cameraProjectionMatrix } from "three/tsl";
+import { attribute, uniform, vec3, vec4, float, uv, sin, step, mix,  abs, positionGeometry, cameraViewMatrix, cameraProjectionMatrix } from "three/tsl";
 import { windAt, WIND_DIR as WIND } from "./grass.js";   // (WIND: the gusts' way)
-import { rng } from "./flora.js";
+import { rng } from "./rng.js";
 
 export const FLAGS = { pole: 2.4, cloth: [1.6, .9], cols: 8, rows: 3 };
 

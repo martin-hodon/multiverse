@@ -11,7 +11,7 @@
 //   stones.throw()          // from the eye, where it looks; throw({ p, dir }): someone else's, from p along dir (quiet)
 //   stones.update(dt, t)    // every frame
 import * as THREE from "three";
-import { attribute, uniform, vec2, vec4, float, varying, uv, smoothstep, sin, fract, cameraViewMatrix, cameraProjectionMatrix } from "three/tsl";
+import { attribute, uniform,  vec4,  varying, uv, smoothstep,  cameraViewMatrix, cameraProjectionMatrix } from "three/tsl";
 import { litMaterial } from "./light.js";
 import { SR, toBuffer, play } from "./dsp.js";
 
@@ -56,7 +56,7 @@ export function createStones(scene, { camera, groundH, waterY, audio = () => nul
   }
   const ringMesh = new THREE.InstancedMesh(ringGeo, ringMat, N);
   ringMesh.frustumCulled = false; ringMesh.renderOrder = 3; ringMesh.name = "water rings";
-  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), P = new THREE.Vector3();
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), P = new THREE.Vector3(), E_ = new THREE.Euler();
   for (let i = 0; i < N; i++) ringMesh.setMatrixAt(i, M.makeScale(0, 0, 0));
   scene.add(ringMesh);
   let ringNext = 0, lastRing = -1e3;
@@ -174,7 +174,7 @@ export function createStones(scene, { camera, groundH, waterY, audio = () => nul
       }
       for (let i = flying.length - 1; i >= 0; i--) if (flying[i].rest < 0) flying.splice(i, 1);
       stoneMesh.count = flying.length;
-      flying.forEach((s, i) => stoneMesh.setMatrixAt(i, M.compose(s.p, Q.setFromEuler(new THREE.Euler(0, s.spin, .08)), S.set(1, 1, 1))));
+      flying.forEach((s, i) => stoneMesh.setMatrixAt(i, M.compose(s.p, Q.setFromEuler(E_.set(0, s.spin, .08)), S.set(1, 1, 1))));
       stoneMesh.instanceMatrix.needsUpdate = true;
       // the spray falls back
       for (const d of drops) { d.v.y -= 9.81 * dt; d.p.addScaledVector(d.v, dt); d.life -= dt; }

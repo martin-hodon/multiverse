@@ -22,13 +22,22 @@ import { lombardMesh } from "./lombard.js";
 const Q = 1e6;   // the weld grid: a micrometre. Two points that round to the same micrometre ARE the same point.
 
 export function mesh() {
-  const pos = [], idx = [], seen = new Map();
-  const key = (x, y, z) => `${Math.round(x * Q)},${Math.round(y * Q)},${Math.round(z * Q)}`;
+  // (the weld: the point rounded to the grid, three integers, hashed to a number -- a hit checked against the integers
+  //  kept for each vertex, a clash chained. 2026-11-30: it was a string key per call, a third of the garbage of a build)
+  const pos = [], idx = [], seen = new Map(), grid = [];
+  const same = (i, ix, iy, iz) => grid[3 * i] === ix && grid[3 * i + 1] === iy && grid[3 * i + 2] === iz;
   const api = {
     vert(x, y, z) {
-      const k = key(x, y, z);
-      let i = seen.get(k);
-      if (i === undefined) { i = pos.length / 3; pos.push(x, y, z); seen.set(k, i); }
+      const ix = Math.round(x * Q), iy = Math.round(y * Q), iz = Math.round(z * Q);
+      const h = Math.imul(ix | 0, 73856093) ^ Math.imul(iy | 0, 19349663) ^ Math.imul(iz | 0, 83492791);
+      const e = seen.get(h);
+      if (e !== undefined) {
+        if (typeof e === "number") { if (same(e, ix, iy, iz)) return e; }
+        else for (const i of e) if (same(i, ix, iy, iz)) return i;
+      }
+      const i = pos.length / 3;
+      pos.push(x, y, z); grid.push(ix, iy, iz);
+      seen.set(h, e === undefined ? i : typeof e === "number" ? [e, i] : (e.push(i), e));
       return i;
     },
     tri(a, b, c) { if (a !== b && b !== c && a !== c) idx.push(a, b, c); },
@@ -238,14 +247,9 @@ export function wallFace(w, h, openings = [], { topCuts = [], bottomCuts = [], e
 // case: it is simply a notch in the one outer loop rather than a hole of its own. Every face builder ends
 // here -- a wall, a vault's section, a flight of steps -- so they all extrude the same way.
 export function closeFace(pts, tris) {
-const use = new Map();
-for (const [a, b, c] of tris) {
-  for (const [p0, p1] of [[a, b], [b, c], [c, a]]) {
-    const k = p0 < p1 ? `${p0},${p1}` : `${p1},${p0}`;
-    const e = use.get(k);
-    if (e) e.n++; else use.set(k, { n: 1, a: p0, b: p1 });
-  }
-}
+const use = new Map(), N = 2 ** 26;   // (an edge's key: its two vertices' indices, the lower first, as one exact number)
+const edge = (p0, p1) => { const k = p0 < p1 ? p0 * N + p1 : p1 * N + p0, e = use.get(k); if (e) e.n++; else use.set(k, { n: 1, a: p0, b: p1 }); };
+for (const [a, b, c] of tris) { edge(a, b); edge(b, c); edge(c, a); }
 // from -> [to]: a vertex may carry more than one border edge (two loops pinching at a corner), so the
 // edges are CONSUMED as they are walked rather than looked up once
 const out = new Map();
@@ -1639,6 +1643,23 @@ export function roofMesh(m, levels, inner = null, open = null) {
   return m;
 }
 
+// A COMPLUVIATE ROOF (roofLevels "compluvium": its two levels, the walls' ring at y 0 and the opening's below it): a slab
+// `t` thick under the slopes, falling inward -- the slopes facing up and in (the winding roofMesh gives a rising roof's,
+// which faces up and IN when the ring below lies inside), the underside under them, the band round the outside and the
+// rim round the opening; no soffit across, no lid: the opening stays open
+export function compluviumMesh(m, [O, I], t = .25) {
+  const ring = (L, dy) => [[L.x0, L.z0], [L.x1, L.z0], [L.x1, L.z1], [L.x0, L.z1]].map(([x, z]) => m.vert(x, L.y + dy, z));
+  const o = ring(O, 0), i = ring(I, 0), o2 = ring(O, -t), i2 = ring(I, -t);
+  for (let k = 0; k < 4; k++) {
+    const k2 = (k + 1) % 4;
+    m.quad(o[k2], o[k], i[k], i[k2]);                                    // the slope, up and in
+    m.quad(i2[k2], i2[k], o2[k], o2[k2]);                                // its underside
+    m.quad(o[k], o[k2], o2[k2], o2[k]);                                  // the outer band
+    m.quad(i[k2], i[k], i2[k], i2[k2]);                                  // the rim, facing into the opening
+  }
+  return m;
+}
+
 // A ROOF'S LEVELS OVER A CHAMFERED PLAN: the chamfer `c` (along each side, in the wall plane, level 0 of `levels0` --
 // the levels before any overhang) carried up every level: a level whose sides have come in by dx and dz has its
 // corner face come in as far as the slopes beside it, so its chamfer is c - dx - dz + sqrt 2 max(dx, dz) (out at the
@@ -1764,12 +1785,15 @@ export function curvedRoof(m, levels, { lo = .35, hi = 1.2, steps = 6, upturn = 
 //   jerkinhead  a gable whose top `clip` of the height is hipped back (the clipped gable, the Krueppelwalm)
 //   gablet      a hip to `hipH` of the height with a small gable over it (the Dutch gable)
 //   saltbox     a gable with its ridge `ridge` of the way across: a short slope and a long one
+//   compluvium  the ROMAN ATRIUM'S: four slopes falling INWARD from the walls to an open rectangle, `top` [w, l] offset `at`
+//               [x, z], all down to one level (the nearest side at `pitch`, the others gentler) -- a slab `thickness`
+//               deep, rimmed round the opening (compluviumMesh): the atrium's over the impluvium, a peristyle's portico
 //   pent        a SKIRT: four slopes from the eave up to the wall of the storey above, `top` [w, l] its footprint (a Japanese
 //               keep's hisashi, a pagoda's eaves, the lean-to round a tower) -- rising at `pitch` across x, the ends as
 //               they must; curvedRoof builds it as a ring, hollow where that storey stands
 //   kara        the CUSPED GABLE (kara-hafu): a bow over the middle that flows out level at the eaves -- the section a
 //               smoothstep, `pitch` its steepest; the ends vertical, as a gable's
-export function roofLevels(form, { a, b, pitch = 35, thickness = .3, lowerPitch = 70, breakH, clip = .3, hipH = .6, ridge = .35, top, steps = 8 }) {
+export function roofLevels(form, { a, b, pitch = 35, thickness = .3, lowerPitch = 70, breakH, clip = .3, hipH = .6, ridge = .35, top, at, steps = 8 }) {
   const T = Math.tan(pitch * Math.PI / 180), R = (x0, x1, z0, z1, y) => ({ x0, x1, z0, z1, y });
   const full = R(-a, a, -b, b, 0);
   const hipTo = (L, y0) => {                            // a hip over a level: all four sides at the main pitch
@@ -1783,6 +1807,15 @@ export function roofLevels(form, { a, b, pitch = 35, thickness = .3, lowerPitch 
     case "gable": return [full, R(0, 0, -b, b, a * T)];
     case "hip": return [full, hipTo(full, 0)];
     case "pyramid": return [full, R(0, 0, 0, 0, Math.min(a, b) * T)];
+    case "compluvium": {
+      // (falling INWARD from the walls to the open rectangle `top` [w, l] -- offset by `at` [x, z] -- every side down to
+      //  one level, the steepest at `pitch`: the nearest side's)
+      const [w, l] = top ?? [], [ox, oz] = at ?? [0, 0];
+      const I = R(ox - w / 2, ox + w / 2, oz - l / 2, oz + l / 2, 0);
+      if (!(w > 0 && l > 0 && I.x0 > -a && I.x1 < a && I.z0 > -b && I.z1 < b)) throw new Error("a compluvium's opening `top` [w, l] (at `at`) lies within its plan");
+      I.y = -Math.min(I.x0 + a, a - I.x1, I.z0 + b, b - I.z1) * T;
+      return [full, I];
+    }
     case "saltbox": {
       const xr = -a + 2 * a * Math.max(.05, Math.min(.95, ridge));
       return [full, R(xr, xr, -b, b, (xr + a) * T)];

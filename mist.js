@@ -10,7 +10,7 @@
 import * as THREE from "three";
 import { boundTo } from "./bounds.js";
 import { attribute, uniform, vec2, vec3, vec4, float, uv, fract, sin, smoothstep, mix, clamp, cameraViewMatrix, cameraProjectionMatrix } from "three/tsl";
-import { rng } from "./flora.js";
+import { rng } from "./rng.js";
 
 export const MIST = { per: 3, run: 22, speed: .35, size: [[9, 16], [1.6, 2.6]], lift: .7, opacity: .27, near: [4, 14] };
 

@@ -25,7 +25,7 @@ import { fetchAsset } from "./creatures.js";
 import { attachRig, setAngles, ground, lowest, fk, mirrorAngles } from "./joints.js";
 import { createLibrary } from "./motion.js";
 import { reachPosition } from "./reach.js";
-import { rng } from "./flora.js";
+import { rng } from "./rng.js";
 
 export const STATUARY = await fetchAsset("people/statuary");
 const LIB = createLibrary({ positions: await fetchAsset("people/positions") });

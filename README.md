@@ -118,6 +118,7 @@ wardrobe.html     the people test page: every garment, hat, hairstyle and pose, 
 textures.html     the pattern tiles as baked, alone and repeated, and the leaf atlas
 menagerie.html    the animal test page: chosen species in a row (default: the ones built from curved tubes)
 grove.html        the tree test page: every species twice, autumn and re-roll keys
+shapes.html       shapes from motion: curves drawn by rigs (rods, strings, wheels), solids swept, changes that are no turn or scale -- shapes.js, docs/shapes.md
 texture/          the tiles saved as PNGs by build/textures.py -- for looking at only, the game calculates them
 docs/             architecture, engines, world, networking, items
 build/            single-file distribution build

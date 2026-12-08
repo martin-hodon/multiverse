@@ -1,0 +1,107 @@
+{
+ "kind": "item",
+ "name": "Aulos",
+ "category": "tool",
+ "era": "-800-400",
+ "region": "Greece, Rome, Egypt",
+ "_about": "the aulos: two reed pipes played together, splayed in a V from the mouth -- a bulb at each reed, a bell at each foot",
+ "params": {},
+ "materials": {
+  "pipe": {
+   "pick": [
+    "#d8b878",
+    "#d8c8a0"
+   ]
+  },
+  "band": "bronze"
+ },
+ "parts": [
+  {
+   "id": "pipe",
+   "type": "rod",
+   "material": "pipe",
+   "from": [
+    0,
+    0.2,
+    0
+   ],
+   "to": [
+    -0.07,
+    -0.25,
+    0
+   ],
+   "r": 0.01,
+   "sides": 8,
+   "mirror": "x"
+  },
+  {
+   "id": "bulb",
+   "type": "sphere",
+   "material": "band",
+   "r": 0.014,
+   "sides": 8,
+   "at": [
+    -0.004,
+    0.17,
+    0
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "bell",
+   "type": "lathe",
+   "material": "pipe",
+   "at": [
+    -0.07,
+    -0.25,
+    0,
+    0,
+    180,
+    0
+   ],
+   "profile": [
+    [
+     0.01,
+     0
+    ],
+    [
+     0.02,
+     0.04
+    ]
+   ],
+   "sides": 8,
+   "mirror": "x"
+  }
+ ],
+ "hold": {
+  "grip": [
+   0,
+   0.17,
+   0
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "face": [
+   0,
+   0,
+   1
+  ],
+  "carry": {
+   "axis": [
+    0.15,
+    0.3,
+    -1
+   ],
+   "face": [
+    0.2,
+    1,
+    0
+   ]
+  },
+  "follow": 0,
+  "rest": "body"
+ }
+}

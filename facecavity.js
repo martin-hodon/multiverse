@@ -3,9 +3,13 @@
 // too), and the arrays tools.js paintedGeometry lays a built face out in (each group's triangles' corners in order),
 // which they are worked out over.
 //   P positions, N normals (3 a vertex), hm the hair's mask, wm the wet mask (1 a vertex, or undefined)
+// (in WebAssembly where mvcore.wasm is loaded, 2026-11-25: wasm/src/cavity.rs, the same float32s -- the JS below
+//  otherwise, and `js: true` asks for it: wasmcheck.html compares the two)
+import { faceSmooth, faceCavity } from "./wasmcore.js";
 
 // SMOOTHED NORMALS (heads.js smoothNormals: what they are, and why): the new normals, 3 a vertex
-export function smoothArrays(P, N, hm, wm, C) {
+export function smoothArrays(P, N, hm, wm, C, js = false) {
+  if (!js) { const w = faceSmooth(P, N, hm, wm, C); if (w) return w; }
   const n = P.length / 3;
   // the surface's own points, once each (the geometry repeats a vertex in every triangle it is in: cavityOf's keys), each
   // with its own normal and kind -- and how many copies it stands for, its weight: the same sums as over every copy, with
@@ -47,7 +51,8 @@ export function smoothArrays(P, N, hm, wm, C) {
 }
 
 // THE HOLLOWS (heads.js cavityOf, cavityShade): how dark each vertex is, 1 a vertex
-export function cavityArrays(P, N, hm, C) {
+export function cavityArrays(P, N, hm, C, js = false) {
+  if (!js) { const w = faceCavity(P, N, hm, C); if (w) return w; }
   const n = P.length / 3;
   // the surface's own points, once each (the geometry repeats a vertex in every triangle it is in): numeric keys, a
   // twentieth of a millimetre

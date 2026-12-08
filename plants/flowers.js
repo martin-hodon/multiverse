@@ -33,6 +33,7 @@ import { lightWGSL } from "../light.js";
 import { rng } from "../rng.js";
 import { widthAt } from "../petals.js";
 import { bleed } from "./bake.js";
+import { gpuOnly } from "../gpuonly.js";
 import daisy from "../assets/plants/flowers/daisy.json" with { type: "json" };
 import poppy from "../assets/plants/flowers/poppy.json" with { type: "json" };
 import sunflower from "../assets/plants/flowers/sunflower.json" with { type: "json" };
@@ -55,6 +56,32 @@ import waterlily from "../assets/plants/flowers/waterlily.json" with { type: "js
 import lotus from "../assets/plants/flowers/lotus.json" with { type: "json" };
 import petunia from "../assets/plants/flowers/petunia.json" with { type: "json" };
 import acanthus from "../assets/plants/flowers/acanthus.json" with { type: "json" };
+import amaryllis from "../assets/plants/flowers/amaryllis.json" with { type: "json" };
+import tradescantia from "../assets/plants/flowers/tradescantia.json" with { type: "json" };
+import chlorophytum from "../assets/plants/flowers/chlorophytum.json" with { type: "json" };
+import zamioculcas from "../assets/plants/flowers/zamioculcas.json" with { type: "json" };
+import monstera from "../assets/plants/flowers/monstera.json" with { type: "json" };
+import sansevieria from "../assets/plants/flowers/sansevieria.json" with { type: "json" };
+import pothos from "../assets/plants/flowers/pothos.json" with { type: "json" };
+import spathiphyllum from "../assets/plants/flowers/spathiphyllum.json" with { type: "json" };
+import orchid from "../assets/plants/flowers/orchid.json" with { type: "json" };
+import rubberplant from "../assets/plants/flowers/rubberplant.json" with { type: "json" };
+import fern from "../assets/plants/flowers/fern.json" with { type: "json" };
+import cyclamen from "../assets/plants/flowers/cyclamen.json" with { type: "json" };
+import pelargonium from "../assets/plants/flowers/pelargonium.json" with { type: "json" };
+import dandelion from "../assets/plants/flowers/dandelion.json" with { type: "json" };
+import clover from "../assets/plants/flowers/clover.json" with { type: "json" };
+import daffodil from "../assets/plants/flowers/daffodil.json" with { type: "json" };
+import crocus from "../assets/plants/flowers/crocus.json" with { type: "json" };
+import snowdrop from "../assets/plants/flowers/snowdrop.json" with { type: "json" };
+import hyacinth from "../assets/plants/flowers/hyacinth.json" with { type: "json" };
+import hosta from "../assets/plants/flowers/hosta.json" with { type: "json" };
+import pansy from "../assets/plants/flowers/pansy.json" with { type: "json" };
+import echeveria from "../assets/plants/flowers/echeveria.json" with { type: "json" };
+import crassula from "../assets/plants/flowers/crassula.json" with { type: "json" };
+import cactus from "../assets/plants/flowers/cactus.json" with { type: "json" };
+import poinsettia from "../assets/plants/flowers/poinsettia.json" with { type: "json" };
+import saintpaulia from "../assets/plants/flowers/saintpaulia.json" with { type: "json" };
 
 const DEG = Math.PI / 180, TAU = Math.PI * 2;
 const BLOOM = 1.6;   // (the blooms are drawn larger than life -- at true size they vanish at a few metres; tools/flowergen.py BLOOM_SCALE)
@@ -318,10 +345,317 @@ const GROW = {
       P.spike(top, .42 + r() * .08, .14);
     }
   },
+  amaryllis(P, r) {   // (a fan of broad strap leaves arching low out of the bulb; one stout bare stalk, knee-high, topped by
+    // three or four great trumpets facing out every way: two whorls of three broad pointed petals, long stamens curving out)
+    for (let i = 0; i < 6; i++) P.leaf([0, .03, 0], i * 60 + r() * 25, 56 + r() * 16, -40, .3 + r() * .08, .03, { flat: true, rows: 4 });
+    const top = P.stem(.5 + r() * .12, .02, .008);
+    const trumpet = (B) => {
+      B.whorl({ n: 3, r0: .005, L: .082, W: .05, cup: 38, curl: -42, cupped: .35, cell: "petal", rows: 4, cols: 2 });
+      B.whorl({ n: 3, r0: .004, L: .075, W: .044, cup: 46, curl: -36, cupped: .35, cell: "petal", rows: 4, cols: 2, phase: 60 });
+      B.stamens(6, .066, .02);
+    };
+    const n = r() < .5 ? 3 : 4, a0 = r() * 360;
+    for (let i = 0; i < n; i++) {
+      const a = (a0 + i * 360 / n + r() * 20) * DEG;
+      P.hang(top.at(.98), [Math.cos(a) * .024, .006, Math.sin(a) * .024], 78 + r() * 12, trumpet, .95 + .1 * r());
+    }
+  },
+  tradescantia(P, r) {   // (a low trailing mat: jointed stems leaning out from the middle and lying over, pointed striped
+    // leaves clasping them in turn, a small three-petalled flower at a few tips)
+    const flower = (B) => { B.whorl({ n: 3, r0: .001, L: .011, W: .011, cup: 12, curl: -15, cupped: .2, cell: "petal", rows: 2, cols: 1 }); B.stamens(6, .007, .006); };
+    const n = 8 + Math.floor(r() * 3);
+    for (let s = 0; s < n; s++) {
+      const yaw = s * 360 / n + r() * 25, a = yaw * DEG, out = .2 + r() * .1, down = .02 + r() * .16;   // (trailing over the pot's rim and down: 2026-12-06)
+      const top = P.curve([Math.cos(a) * .02, .01, Math.sin(a) * .02], [Math.cos(a) * .14, .13 + r() * .04, Math.sin(a) * .14], [Math.cos(a) * out, -down, Math.sin(a) * out], .0025);
+      for (let i = 0; i < 6; i++) P.leaf(top.at(.12 + i * .15), yaw + (i % 2 ? 70 : -70) + r() * 20, 18 + r() * 12, -18, .05 + r() * .015, .022, { cols: 2, flat: true });
+      P.leaf(top.tip, yaw + r() * 30 - 15, 40, -20, .04, .018, { cols: 2, flat: true });
+      if (r() < .45) P.bloom(top, 25, flower, .9 + .2 * r());
+    }
+  },
+  chlorophytum(P, r) {   // (a fountain of striped strap leaves arching over; pale runners arching off, each with a tiny plant at
+    // its end -- a tuft of the same leaves -- and a white six-petalled star or two)
+    for (let i = 0; i < 22; i++) {
+      const u = i / 22;
+      P.leaf([0, .02 + u * .03, 0], i * 137.5, 72 - u * 30 + r() * 10, -75, .26 + r() * .1, .017, { flat: true, rows: 5 });
+    }
+    const star = (B) => { B.whorl({ n: 6, r0: .001, L: .009, W: .004, cup: 22, curl: -10, cupped: .1, cell: "petal", rows: 1, cols: 1 }); B.stamens(6, .006, .004); };
+    const root = { at: () => [0, .1, 0] };
+    for (let k = 0, n = 2 + Math.floor(r() * 3); k < n; k++) {   // (the runners: out and down to the ground, a plantlet at the end)
+      const a = (k * 360 / n + r() * 40) * DEG, d = .32 + r() * .14;
+      const run = P.branch(root, 0, [Math.cos(a) * d, -.1 - r() * .08, Math.sin(a) * d], .0016);   // (hanging over the pot's rim)
+      for (let j = 0; j < 7; j++) P.leaf(run.tip, j * 51 + r() * 20, 45 + r() * 15, -45, .06 + r() * .03, .009, { flat: true });
+      if (r() < .7) P.hang(run.at(.45), [Math.cos(a) * .006, .006, Math.sin(a) * .006], 30, star, .9);
+    }
+  },
+  zamioculcas(P, r) {   // (a clump of stiff upright stalks, thick at their feet, each with pairs of glossy pointed leaflets from its
+    // middle up and one at its tip; no flower)
+    const n = 6 + Math.floor(r() * 3);
+    for (let s = 0; s < n; s++) {
+      const yaw = s * 137.5 + r() * 20, u = r(), top = P.stem(.38 + u * .22, .12 + (1 - u) * .16, .007, .12, yaw);
+      for (let i = 0; i < 5; i++) {
+        const t = .4 + i * .12, at = top.at(t), k = 1.1 - Math.abs(i - 2) * .1;
+        for (const sd of [-1, 1]) P.leaf(at, yaw + sd * (80 - i * 4) + r() * 8, 34 + i * 4, -8, .085 * k, .034 * k, { cols: 2 });
+      }
+      P.leaf(top.tip, yaw, 75, -10, .065, .026, { cols: 2 });
+    }
+  },
+  // ---- THE HOUSEPLANTS (2026-12-06; habitat "potted": each grown in its pot, its look's `pot`) ----
+  monstera(P, r) {   // (the Swiss cheese plant: great heart-shaped leaves, slit and holed, each held out on a long stalk
+    // from the clump, the young ones upright, the old ones leaning out and over)
+    const n = 7 + Math.floor(r() * 3);
+    for (let i = 0; i < n; i++) {
+      const u = i / n, yaw = i * 137.5 + r() * 20, a = yaw * DEG, d = .12 + (1 - u) * .26, h = .32 + u * .38 + r() * .1;
+      const s = P.curve([Math.cos(a) * .02, 0, Math.sin(a) * .02], [Math.cos(a) * d * .25, h * .75, Math.sin(a) * d * .25], [Math.cos(a) * d, h, Math.sin(a) * d], .005);
+      P.leaf(s.tip, yaw, 18 - (1 - u) * 26, -30, .19 + (1 - u) * .05, .17 + (1 - u) * .04, { cols: 2, rows: 4, cupped: .08 });
+    }
+  },
+  sansevieria(P, r) {   // (the snake plant: stiff sword leaves standing straight up out of the soil, banded, the margins gold)
+    const n = 9 + Math.floor(r() * 4);
+    for (let i = 0; i < n; i++) {
+      const a = i * 137.5 + r() * 30, d = .015 + r() * .05;
+      P.leaf([Math.cos(a * DEG) * d, 0, Math.sin(a * DEG) * d], a, 80 + r() * 8, -6 - r() * 8, .28 + r() * .16, .034 + r() * .01, { flat: true, rows: 4, cupped: .2 });
+    }
+  },
+  pothos(P, r) {   // (devil's ivy: a few heart leaves upright in the pot, and vines trailing over the rim and down its side,
+    // leaves in turn along them, smaller toward the tips)
+    for (let i = 0; i < 5; i++) P.leaf([0, .01, 0], i * 72 + r() * 30, 35 + r() * 20, -25, .065, .05, { stalk: .03, cols: 2 });
+    const n = 4 + Math.floor(r() * 3);
+    for (let k = 0; k < n; k++) {
+      const a = (k * 360 / n + r() * 30) * DEG, out = .26 + r() * .1, down = .04 + r() * .16;
+      const v = P.curve([Math.cos(a) * .03, .02, Math.sin(a) * .03], [Math.cos(a) * .2, .13, Math.sin(a) * .2], [Math.cos(a) * out, -down, Math.sin(a) * out], .002, 6);
+      for (let i = 0; i < 7; i++) {
+        const t = .16 + i * .13, k2 = 1.15 - i * .07, yaw = Math.atan2(Math.sin(a), Math.cos(a)) / DEG + (i % 2 ? 70 : -70);
+        P.leaf(v.at(t), yaw + r() * 20, 10 + r() * 20, -20, .05 * k2, .04 * k2, { stalk: .012, cols: 2 });
+      }
+    }
+  },
+  spathiphyllum(P, r) {   // (the peace lily: a clump of glossy dark lance leaves on long stalks, arching out; white spathes on
+    // stalks above them, each wrapped half round a cream spadix)
+    for (let i = 0; i < 14; i++) {
+      const u = i / 14, yaw = i * 137.5 + r() * 20, a = yaw * DEG, h = .2 + u * .14, d = .06 + (1 - u) * .1;
+      const s = P.curve([0, 0, 0], [Math.cos(a) * d * .3, h * .8, Math.sin(a) * d * .3], [Math.cos(a) * d, h, Math.sin(a) * d], .003, 4);
+      P.leaf(s.tip, yaw, 40 + u * 20, -45, .17, .05, { cols: 2, rows: 4 });
+    }
+    for (let k = 0, n = 2 + Math.floor(r() * 3); k < n; k++) {
+      const top = P.stem(.44 + r() * .14, .04 + r() * .06, .003, .05, k * 137 + r() * 40);
+      P.bloom(top, 12, (B) => { B.whorl({ n: 1, r0: .002, L: .06, W: .04, cup: 74, curl: -12, cupped: .55, cell: "petal", rows: 3, cols: 2 }); B.rod(.026, .0035); }, .95 + .1 * r());
+    }
+  },
+  orchid(P, r) {   // (the moth orchid, Phalaenopsis: two to four broad leathery leaves lying out of the pot, and one arching
+    // spike, a row of flat round flowers along its curve facing all one way)
+    for (let i = 0; i < 4; i++) P.leaf([0, .02, 0], i * 165 + r() * 30, 10 + r() * 12, -18, .1, .045, { cols: 2, rows: 3, cupped: .3 });
+    const yaw = r() * 360, top = P.stem(.42 + r() * .12, .08, .0025, .55, yaw), a = yaw * DEG;
+    const flower = (B) => {
+      B.whorl({ n: 3, r0: .002, L: .027, W: .016, cup: 4, curl: -6, cupped: .15, cell: "petal2", rows: 2, cols: 1 });
+      B.whorl({ n: 2, r0: .002, L: .027, W: .032, cup: 2, curl: -8, cupped: .15, cell: "petal", rows: 2, cols: 2, phase: 90 });
+      B.whorl({ n: 1, r0: .001, L: .012, W: .011, cup: 40, curl: 30, cupped: .5, cell: "centre", rows: 1, cols: 1, phase: 270 });
+    };
+    for (let i = 0; i < 6; i++) {
+      const t = .58 + i * .075, at = top.at(t);
+      P.hang(at, [Math.cos(a + 1.4) * .012, -.006, Math.sin(a + 1.4) * .012], 82 + r() * 10, flower, 1 - i * .04);
+    }
+  },
+  rubberplant(P, r) {   // (the rubber plant, Ficus elastica: one or two straight stems, big glossy dark oval leaves spiralling
+    // up them, held out and down, a red sheath at the top round the next leaf)
+    for (let s = 0, n = 1 + (r() < .5 ? 1 : 0); s < n; s++) {
+      const top = P.stem(.65 + r() * .3 - s * .2, .03 + r() * .04, .007, 0, s * 160 + r() * 40);
+      for (let i = 0; i < 9; i++) {
+        const t = .18 + i * .09, k = .8 + .3 * Math.sin(t * Math.PI);
+        P.leaf(top.at(t), i * 137.5 + s * 60, 32 - (1 - t) * 30, -15, .15 * k, .075 * k, { stalk: .015, cols: 2 });
+      }
+      P.leaf(top.tip, r() * 360, 84, 0, .045, .01, { cols: 1 });
+    }
+  },
+  fern(P, r) {   // (the Boston fern, Nephrolepis: a fountain of long narrow fronds arching up and over the pot and hanging)
+    const n = 26 + Math.floor(r() * 8);
+    for (let i = 0; i < n; i++) {
+      const u = i / n;
+      P.leaf([0, .01, 0], i * 137.5, 78 - u * 34 + r() * 8, -150 - r() * 30, .26 + r() * .1, .06, { flat: true, rows: 6 });
+    }
+  },
+  cyclamen(P, r) {   // (a low mound of heart leaves marbled silver, the flowers on bare stalks above them, hanging, their five
+    // twisted petals swept straight back up like wings)
+    for (let i = 0; i < 11; i++) P.leaf([0, .005, 0], i * 137.5 + r() * 20, 14 + r() * 18, -14, .042, .042, { stalk: .03 + r() * .03, cols: 2 });
+    for (let k = 0, n = 5 + Math.floor(r() * 4); k < n; k++) {
+      const top = P.stem(.13 + r() * .07, .03 + r() * .04, .0016, .7, k * 137.5 + r() * 30);
+      P.hang(top.tip, [0, .004, 0], 175, (B) =>
+        B.whorl({ n: 5, r0: .003, L: .026, W: .011, cup: -72, curl: 12, cupped: .2, twist: 35, cell: "petal", rows: 2, cols: 1 }), .9 + .2 * r());
+    }
+  },
+  pelargonium(P, r) {   // (the geranium of every windowsill: round scalloped leaves, a dark ring on each, on stalks from a woody
+    // base; stout stems above them with a ball of five-petalled florets)
+    for (let i = 0; i < 12; i++) {
+      const a = i * 137.5 + r() * 20, d = .02 + r() * .03;
+      P.leaf([Math.cos(a * DEG) * d, .03 + r() * .1, Math.sin(a * DEG) * d], a, 10 + r() * 20, -10, .045, .055, { stalk: .045, cols: 2 });
+    }
+    const floret = (B) => B.whorl({ n: 5, r0: .001, L: .011, W: .011, cup: 14, curl: -8, cupped: .15, cell: "petal", rows: 1, cols: 1 });
+    for (let k = 0, n = 3 + Math.floor(r() * 3); k < n; k++) {
+      const top = P.stem(.26 + r() * .12, .05 + r() * .06, .0028, .05, k * 120 + r() * 40);
+      for (let j = 0; j < 11; j++) {   // (the umbel: florets on short stalks from one point, a ball)
+        const z = 1 - 2 * (j + .5) / 11 * .75, rr = Math.sqrt(1 - z * z), a = j * 2.4;
+        P.hang(top.tip, [Math.cos(a) * rr * .02, (z + .5) * .015, Math.sin(a) * rr * .02], 25 + (1 - z) * 50, floret, .85);
+      }
+    }
+  },
+  // ---- COMMON GARDEN AND MEADOW PLANTS (2026-12-06) ----
+  dandelion(P, r, v) {   // (a flat rosette of deeply toothed leaves; yellow heads of strap florets on hollow stalks -- and, in
+    // the second variant, one gone to seed: a white clock)
+    for (let i = 0; i < 11; i++) P.leaf([0, .008, 0], i * 137.5 + r() * 20, 10 + r() * 22, -18, .11 + r() * .05, .026, { cols: 2 });
+    const head = (B) => {
+      B.whorl({ n: 16, r0: .003, L: .016, W: .0032, cup: 8, curl: -10, cupped: .1, cell: "petal", rows: 1, cols: 1 });
+      B.whorl({ n: 13, r0: .002, L: .013, W: .003, cup: 34, curl: -4, cupped: .1, cell: "petal", rows: 1, cols: 1, phase: 13 });
+      B.whorl({ n: 9, r0: .001, L: .008, W: .003, cup: 62, curl: 0, cupped: .1, cell: "petal", rows: 1, cols: 1, phase: 7 });
+    };
+    for (let k = 0, n = 2 + Math.floor(r() * 2); k < n; k++) {
+      const top = P.stem(.14 + r() * .12, .03 + r() * .05, .0016, .08, k * 137 + r() * 40);
+      if (v % 2 === 1 && k === 0) P.bloom(top, 5, (B) => B.ball(.017, { cell: "seed", sides: 10, rings: 6 }), 1);
+      else P.bloom(top, 10 + r() * 25, head, .9 + .2 * r());
+    }
+  },
+  clover(P, r) {   // (white clover: a low mat of three-leaved leaves on thin stalks, round white heads tinged pink above it)
+    for (let i = 0; i < 12; i++) {
+      const a = i * 137.5 * DEG + r(), d = .03 + r() * .07, h = .04 + r() * .05, p = [Math.cos(a) * d, h, Math.sin(a) * d];
+      P.curve([Math.cos(a) * d * .4, 0, Math.sin(a) * d * .4], [Math.cos(a) * d * .8, h * .6, Math.sin(a) * d * .8], p, .0008, 2);
+      const y0 = r() * 360;
+      for (let k = 0; k < 3; k++) P.leaf(p, y0 + k * 120, 4 + r() * 8, -6, .009, .011, { cols: 1, rows: 2 });
+    }
+    for (let k = 0, n = 3 + Math.floor(r() * 3); k < n; k++) {
+      const top = P.stem(.08 + r() * .06, .02 + r() * .04, .001, .05, k * 120 + r() * 50);
+      P.bloom(top, 8, (B) => B.ball(.0075, { cell: "seed", squash: .9 }), .9 + .2 * r());
+    }
+  },
+  daffodil(P, r) {   // (strap leaves standing up; a stalk or two, each with one bloom turned out sideways: six petals spread
+    // flat round a long ruffled trumpet)
+    for (let i = 0; i < 5; i++) P.leaf([0, .005, 0], i * 72 + r() * 30, 76 + r() * 8, -22, .2 + r() * .06, .013, { flat: true, rows: 4 });
+    for (let k = 0, n = 1 + (r() < .6 ? 1 : 0); k < n; k++) {
+      const top = P.stem(.32 + r() * .08, .02, .0024, .3, k * 150 + r() * 40);
+      P.bloom(top, 62, (B) => {
+        B.whorl({ n: 6, r0: .004, L: .026, W: .016, cup: 6, curl: -6, cupped: .2, cell: "petal", rows: 2, cols: 2 });
+        B.whorl({ n: 7, r0: .006, L: .02, W: .009, cup: 84, curl: -12, cupped: .4, cell: "petal2", rows: 2, cols: 1 });
+        B.stamens(3, .012, .002);
+      }, 1.1 + .1 * r());
+    }
+  },
+  crocus(P, r) {   // (a tuft of grass-thin leaves striped white, goblets on short white tubes straight out of the ground,
+    // orange stigmas inside)
+    for (let i = 0; i < 6; i++) P.leaf([0, .003, 0], i * 60 + r() * 30, 78 + r() * 8, -16, .09, .005, { flat: true, rows: 3 });
+    for (let k = 0, n = 2 + Math.floor(r() * 2); k < n; k++) {
+      const top = P.stem(.06 + r() * .03, .012 + r() * .01, .0022, 0, k * 130 + r() * 50);
+      P.bloom(top, 6, (B) => {
+        B.whorl({ n: 3, r0: .002, L: .03, W: .014, cup: 70, curl: 8, cupped: .5, cell: "petal", rows: 2, cols: 2 });
+        B.whorl({ n: 3, r0: .0015, L: .028, W: .013, cup: 76, curl: 6, cupped: .5, cell: "petal", rows: 2, cols: 2, phase: 60 });
+        B.stamens(3, .018, .004);
+      }, .78 + .1 * r());
+    }
+  },
+  snowdrop(P, r) {   // (two or three narrow grey-green leaves; a thin stalk arching over at its top, one white bell hanging
+    // from it: three long outer petals round a short green-tipped cup)
+    for (let i = 0; i < 3; i++) P.leaf([0, .003, 0], i * 120 + r() * 40, 74 + r() * 10, -30, .1, .007, { flat: true, rows: 3 });
+    for (let k = 0, n = 1 + (r() < .4 ? 1 : 0); k < n; k++) {
+      const top = P.stem(.13 + r() * .03, .01, .0013, .5, k * 160 + r() * 40);
+      P.hang(top.tip, [.004, -.004, 0], 165, (B) => {
+        B.whorl({ n: 3, r0: .002, L: .019, W: .009, cup: 72, curl: -4, cupped: .55, cell: "petal", rows: 2, cols: 1 });
+        B.whorl({ n: 3, r0: .0015, L: .01, W: .007, cup: 84, curl: 0, cupped: .6, cell: "petal2", rows: 1, cols: 1, phase: 60 });
+      }, 1);
+    }
+  },
+  hyacinth(P, r) {   // (broad fleshy strap leaves round one stout stalk, packed from its middle up with starry bells)
+    for (let i = 0; i < 6; i++) P.leaf([0, .005, 0], i * 60 + r() * 25, 66 + r() * 12, -24, .14 + r() * .04, .02, { flat: true, rows: 3, cupped: .3 });
+    const top = P.stem(.12 + r() * .04, .01, .004);
+    P.spike(top, .09, .045);
+  },
+  hosta(P, r, v) {   // (a mound of great heart leaves on stalks, ribbed, cream-edged, overlapping like shingles; in summer
+    // a stalk or two of lilac bells above them -- the first variant in flower)
+    for (let i = 0; i < 15; i++) {
+      const u = i / 15, yaw = i * 137.5 + r() * 20;
+      P.leaf([0, .01, 0], yaw, 64 - u * 26 + r() * 10, -38, .17 - u * .03, .12 - u * .02, { stalk: .04 - u * .02, cols: 2, rows: 4, cupped: .2 });
+    }
+    if (v % 2 === 0) for (let k = 0; k < 2; k++) {
+      const top = P.stem(.5 + r() * .12, .04, .0025, .1, k * 170 + r() * 40);
+      for (let i = 0; i < 7; i++) {
+        const at = top.at(.62 + i * .055), a = r() * TAU;
+        P.hang(at, [Math.cos(a) * .01, -.004, Math.sin(a) * .01], 110 + r() * 15, (B) =>
+          B.whorl({ n: 6, r0: .002, L: .024, W: .009, cup: 80, curl: -30, cupped: .5, cell: "petal", rows: 2, cols: 1 }), 1 - i * .04);
+      }
+    }
+  },
+  pansy(P, r) {   // (a low tuft of oval toothed leaves; flowers on thin stalks turned out to the side: five broad rounded
+    // overlapping petals, the lower three with the dark face)
+    for (let i = 0; i < 10; i++) P.leaf([0, .01 + r() * .02, 0], i * 137.5 + r() * 20, 22 + r() * 20, -25, .035, .02, { stalk: .015, cols: 2 });
+    for (let k = 0, n = 3 + Math.floor(r() * 3); k < n; k++) {
+      const top = P.stem(.1 + r() * .06, .04 + r() * .04, .0012, .15, k * 137.5 + r() * 30);
+      P.bloom(top, 70 + r() * 15, (B) => {
+        B.whorl({ n: 5, r0: .002, L: .021, W: .024, cup: 8, curl: -8, cupped: .15, cell: "petal", rows: 2, cols: 2 });
+        B.dome(.003, .002, 6);
+      }, .95 + .15 * r());
+    }
+  },
+  // ---- MORE HOUSEPLANTS: the succulents, a cactus, the Christmas star, the African violet (2026-12-06) ----
+  echeveria(P, r, v) {   // (a tight rosette of thick spoon leaves, blue-grey, their tips blushed pink, the inner ones upright;
+    // the second variant with an arching stalk of coral bells)
+    const n = 24;
+    for (let i = 0; i < n; i++) {
+      const u = i / n;
+      P.leaf([0, .004 + u * .014, 0], i * 137.5, 10 + u * 60, -4, .034 - u * .016, .022 - u * .008, { cupped: .4, cols: 2, rows: 2 });
+    }
+    if (v % 2 === 1) {
+      const top = P.stem(.15 + r() * .04, .09, .0018, .55);
+      for (let i = 0; i < 5; i++) P.hang(top.at(.6 + i * .09), [.004, -.004, .004 * (i % 2 ? 1 : -1)], 160, (B) =>
+        B.whorl({ n: 5, r0: .001, L: .008, W: .004, cup: 62, curl: 6, cupped: .3, cell: "petal", rows: 1, cols: 1 }), 1);
+    }
+  },
+  crassula(P, r) {   // (the jade plant, money tree: a thick woody trunk forking into a little tree, each branch tipped with
+    // pairs of fat glossy leaves, crossed pair over pair)
+    const trunk = P.stem(.14 + r() * .04, .015, .016, 0), tips = [trunk];
+    for (let k = 0, n = 5 + Math.floor(r() * 3); k < n; k++) {
+      const t = .35 + k * .09 + r() * .05, a = (k * 137.5 + r() * 40) * DEG, out = .07 + r() * .05;
+      tips.push(P.branch(trunk, t, [Math.cos(a) * out, trunk.at(t)[1] + .03 + r() * .05, Math.sin(a) * out], .008));
+    }
+    for (const b of tips) for (let j = 0; j < 5; j++) {   // (the pairs: crossed, smaller toward the tip)
+      const p = b.at(1 - j * .12), k = 1.25 - j * .1, yaw = j * 90 + r() * 20;
+      for (const side of [0, 180]) P.leaf(p, yaw + side, 30 + j * 8, -10, .024 * k, .02 * k, { cupped: .35, cols: 2, rows: 2 });
+    }
+  },
+  cactus(P, r, v) {   // (a pot cactus: a ribbed ball crowned with a ring of small flowers (Mammillaria), or a ribbed column
+    // with one big flower at its top -- the ribs, the areoles and their spines painted on the `seed` cell)
+    const foot = { tip: [0, 0, 0], dir: [0, 1, 0] }, U = 1 / BLOOM;   // (U: a bloom frame at the plant's own scale)
+    const R = v % 2 ? .034 : .05, sq = v % 2 ? 2.6 : .95, H = 2 * R * sq;
+    P.bloom(foot, 0, (B) => B.ball(R, { cell: "seed", squash: sq, sides: 16, rings: v % 2 ? 9 : 7 }), U);
+    const flower = (B) => { B.whorl({ n: 12, r0: .001, L: .015, W: .005, cup: 55, curl: -10, cupped: .2, cell: "petal", rows: 1, cols: 1 }); B.dome(.002, .002, 5); };
+    if (v % 2) P.bloom({ tip: [0, H * .97, 0], dir: [0, 1, 0] }, 0, flower, 1.6);
+    else for (let i = 0; i < 7; i++) {   // (the crown: round the ball's shoulder, facing up and out)
+      const a = i / 7 * TAU, y = H * .86, rr = Math.sqrt(Math.max(0, R * R - (y / sq - R) ** 2)) * 1.02;
+      P.bloom({ tip: [Math.cos(a) * rr, y, Math.sin(a) * rr], dir: [Math.cos(a) * .6, 1, Math.sin(a) * .6] }, 0, flower, .55);
+    }
+  },
+  poinsettia(P, r) {   // (the Christmas star, Euphorbia pulcherrima: a few stems with green leaves, each topped by a star of
+    // bright bracts, two rings, little yellow cyathia at its heart)
+    for (let k = 0, n = 4 + Math.floor(r() * 3); k < n; k++) {
+      const top = P.stem(.12 + r() * .07, .05 + r() * .06, .0035, 0, k * 137.5 + r() * 30);
+      for (let i = 0; i < 5; i++) P.leaf(top.at(.2 + i * .14), i * 137.5 + k * 40, 22, -22, .055, .034, { stalk: .012, cols: 2 });
+      P.bloom(top, 8 + r() * 10, (B) => {
+        B.whorl({ n: 6, r0: .002, L: .05, W: .026, cup: 4, curl: -10, cupped: .15, cell: "petal", rows: 3, cols: 2 });
+        B.whorl({ n: 5, r0: .002, L: .026, W: .015, cup: 20, curl: -10, cupped: .15, cell: "petal", rows: 2, cols: 2, phase: 30 });
+        for (let j = 0; j < 4; j++) B.stamens(1, .004 + j * .0005, .002);
+        B.dome(.004, .003, 6);
+      }, 1);
+    }
+  },
+  saintpaulia(P, r) {   // (the African violet: a flat rosette of round velvety leaves on stalks, and short stalks of five-
+    // petalled flowers in the middle, violet or pink, a knot of yellow stamens at each heart)
+    for (let i = 0; i < 13; i++) { const u = i / 13; P.leaf([0, .004 + u * .01, 0], i * 137.5, 8 + u * 30, -12, .032 - u * .008, .03 - u * .006, { stalk: .02 - u * .01, cols: 2 }); }
+    const flower = (B) => { B.whorl({ n: 5, r0: .001, L: .011, W: .011, cup: 10, curl: -6, cupped: .15, cell: "petal", rows: 1, cols: 2 }); B.ball(.0022, { sides: 5, rings: 3 }); };
+    for (let k = 0, n = 3 + Math.floor(r() * 2); k < n; k++) {
+      const top = P.stem(.055 + r() * .02, .015, .0012, .2, k * 120 + r() * 40);
+      for (let j = 0; j < 3; j++) { const a = (j * 120 + r() * 30) * DEG; P.hang(top.tip, [Math.cos(a) * .008, .004, Math.sin(a) * .008], 35, flower, .9); }
+    }
+  },
 };
 // a kind as drawn: its LOOK (the asset, assets/plants/flowers/<kind>.json: edited in the asset manager) and its recipe
 const KINDS = Object.fromEntries(Object.entries({ daisy, poppy, sunflower, tulip, rose, cornflower, buttercup, bluebell, foxglove, lavender, iris, lily, peony,
-  marigold, nettle, erica, aloe, agave, waterlily, lotus, petunia, acanthus }).map(([k, d]) => [k, { ...d, grow: GROW[k] }]));
+  marigold, nettle, erica, aloe, agave, waterlily, lotus, petunia, acanthus, amaryllis, tradescantia, chlorophytum, zamioculcas,
+  monstera, sansevieria, pothos, spathiphyllum, orchid, rubberplant, fern, cyclamen, pelargonium, dandelion, clover, daffodil, crocus, snowdrop, hyacinth, hosta, pansy,
+  echeveria, crassula, cactus, poinsettia, saintpaulia }).map(([k, d]) => [k, { ...d, grow: GROW[k] }]));
 export const FLOWER_KINDS = Object.keys(KINDS);
 // where a kind grows (its asset's `habitat`): "meadow" (every world's meadow), "dry" (a warm world's dry ground --
 // the aloe, the agave -- where periods.json names it), "water" (still shallow water -- the water lily, the lotus --
@@ -329,6 +663,8 @@ export const FLOWER_KINDS = Object.keys(KINDS);
 // periods.json names it): FLOWERS_OF(habitat)
 export const flowerHabitat = (kind) => KINDS[kind]?.habitat ?? "meadow";
 export const FLOWERS_OF = (habitat) => FLOWER_KINDS.filter((k) => flowerHabitat(k) === habitat);
+// a potted kind's pot ({ r, h }: its rim's radius and its height, metres) -- null for a kind grown in the ground
+export const flowerPot = (kind) => KINDS[kind]?.pot ?? null;
 // a kind's look replaced (the asset manager: the definition being edited) -- the atlas painted again, the plants regrown
 export function setFlowerLook(kind, doc) {
   KINDS[kind] = { ...doc, grow: GROW[kind] };
@@ -339,10 +675,10 @@ export function setFlowerLook(kind, doc) {
 // ---- THE GEOMETRY ---------------------------------------------------------------------------------------------------
 // a mesh being built: points, normals, uvs, triangles -- in a frame (M: a Matrix4, the part's place in the plant)
 class Mesh {
-  constructor() { this.p = []; this.n = []; this.uv = []; this.ix = []; this.top = 0; }
+  constructor() { this.p = []; this.n = []; this.uv = []; this.ix = []; this.top = 0; this.lift = 0; this.soil = 0; }
   vert(p, n, uv, M, NM) {
     const v = _v.set(p[0], p[1], p[2]).applyMatrix4(M), w = _w.set(n[0], n[1], n[2]).applyMatrix3(NM).normalize();
-    this.p.push(v.x, v.y, v.z); this.n.push(w.x, w.y, w.z); this.uv.push(uv[0], uv[1]);
+    this.p.push(v.x, v.y + this.lift, v.z); this.n.push(w.x, w.y, w.z); this.uv.push(uv[0], uv[1]);
     return this.p.length / 3 - 1;
   }
   geometry() {
@@ -350,9 +686,10 @@ class Mesh {
     g.setAttribute("position", new THREE.Float32BufferAttribute(this.p, 3));
     g.setAttribute("normal", new THREE.Float32BufferAttribute(this.n, 3));
     g.setAttribute("uv", new THREE.Float32BufferAttribute(this.uv, 2));
-    g.setAttribute("aSway", new THREE.Float32BufferAttribute(this.p.filter((_, i) => i % 3 === 1), 1));   // (its height on the plant: how far it sways)
+    g.setAttribute("aSway", new THREE.Float32BufferAttribute(this.p.filter((_, i) => i % 3 === 1).map((y) => Math.max(0, y - this.soil)), 1));   // (its height on the plant -- over a pot's soil: the pot stands still -- how far it sways)
     g.setIndex(this.ix);
-    g.userData.top = this.top;
+    let hi = 0; for (let i = 1; i < this.p.length; i += 3) hi = Math.max(hi, this.p[i]);
+    g.userData.top = this.top > 0 ? this.top + this.soil : hi;   // (no bloom or stem -- a hosta in leaf, a snake plant: its highest leaf)
     return g;
   }
 }
@@ -417,6 +754,26 @@ function plantParts(G, r, cells) {
       }
     });
   }
+  // a LATHE in frame M round its +y: prof [[radius, y], ...] from the foot up, `sides` round, the cell wrapped round
+  // it (u round, t up the profile); a profile ending at radius 0 closes over its top
+  function lathe(M, prof, cell, sides) {
+    const C = cells[cell] ?? cells.centre;
+    put(M, (vert) => {
+      const base = G.p.length / 3;
+      prof.forEach(([rr, y], i) => {
+        const [r1, y1] = prof[Math.min(prof.length - 1, i + 1)], [r0, y0] = prof[Math.max(0, i - 1)];
+        const dr = r1 - r0, dy = y1 - y0, l = Math.hypot(dr, dy) || 1;   // (the normal: square to the profile)
+        for (let k = 0; k <= sides; k++) {
+          const a = k / sides * TAU, c = Math.cos(a), s = Math.sin(a);
+          vert([c * rr, y, s * rr], [c * dy / l, -dr / l, s * dy / l], uvIn(C, k / sides, i / (prof.length - 1)));
+        }
+      });
+      for (let i = 0; i < prof.length - 1; i++) for (let k = 0; k < sides; k++) {
+        const q = base + i * (sides + 1) + k, s = q + sides + 1;
+        G.ix.push(q, q + 1, s + 1, q, s + 1, s);
+      }
+    });
+  }
   // the bloom's parts, in its frame M (its face up +y)
   const bloomParts = (M) => ({
     whorl({ n, r0, L, W, cup, curl = 0, cupped = 0, twist = 0, rows = 2, cols = 1, cell, phase = 0 }) {
@@ -445,6 +802,16 @@ function plantParts(G, r, cells) {
         }
       });
     },
+    // a BALL on the bloom's axis, R round, `squash` its height to its width (a dandelion's clock, a clover's head): a
+    // lathe of `cell` (the kind's `seed` paint, or its centre), the cell wrapped round it foot to top
+    ball(R, { cell = "centre", squash = 1, sides = 8, rings = 5 } = {}) {
+      const prof = Array.from({ length: rings + 1 }, (_, i) => { const a = Math.PI * (i / rings - .5); return [Math.cos(a) * R, (Math.sin(a) + 1) * R * squash]; });
+      lathe(M, prof, cell, sides);
+    },
+    // a ROD up the bloom's axis, L long and R thick, rounded at its tip (a peace lily's spadix)
+    rod(L, R, { cell = "centre", sides = 6 } = {}) {
+      lathe(M, [[R * .8, 0], [R, L * .3], [R, L * .8], [R * .7, L * .95], [0, L]], cell, sides);
+    },
     // stamens standing out of a trumpet: thin blades of the centre's cell
     stamens(n, L, spread) {
       for (let i = 0; i < n; i++) {
@@ -460,7 +827,23 @@ function plantParts(G, r, cells) {
       const a = yaw * DEG, dx = Math.cos(a), dz = Math.sin(a);
       const A = [0, 0, 0], B = [dx * bend * .3, h * .6, dz * bend * .3], C = [dx * (bend + nod * h * .25), h * (1 - nod * .2), dz * (bend + nod * h * .25)];
       tube(A, B, C, rr, h > .8 ? 6 : 4, h > .8 ? 5 : 4);
+      G.top = Math.max(G.top, C[1]);   // (a leafy kind with no bloom -- the ZZ plant -- has its top too: where a butterfly sits)
       return { at: (t) => bez(A, B, C, t), tip: C, dir: bezD(A, B, C, 1), h };
+    },
+    // a stem along any curve: from A through B's pull to C (a vine trailing over a pot's rim and down its side)
+    curve(A, B, C, rr, segs = 5) {
+      tube(A, B, C, rr, segs, 4);
+      G.top = Math.max(G.top, bez(A, B, C, .5)[1], C[1]);
+      return { at: (t) => bez(A, B, C, t), tip: C, dir: bezD(A, B, C, 1) };
+    },
+    // THE POT a potted kind stands in (its look's `pot`: r its rim's radius, h its height, colour a list): a lathe of
+    // its own cell -- a foot, a wall flaring up, a thick rolled rim, the inside down to the soil -- and the soil, the
+    // plant's foot at the soil (y = 0: the plant is lifted onto it)
+    pot({ r: R = .1, h = .16 } = {}) {
+      const soil = h * .86, M0 = new THREE.Matrix4();   // (drawn before the lift: from the floor up)
+      lathe(M0, [[R * .66, 0], [R * .7, .004], [R * .92, h * .8], [R * 1.06, h * .82], [R * 1.08, h * .94], [R * 1.02, h], [R * .93, h], [R * .9, soil]], "pot", 14);
+      lathe(M0, [[R * .9, soil], [R * .5, soil + .004], [0, soil + .006]], "soil", 10);
+      return soil;
     },
     // a side stem from the main one's point at t, to `to` (relative to the foot)
     branch(stem, t, to, rr) {
@@ -526,8 +909,10 @@ export function flowerGeometry(kind, variant = 0) {
   if (!geos.has(key)) {
     const K = KINDS[kind], { cells } = atlas(), G = new Mesh();
     const own = (name) => cells.get(kind + "|" + (variant % VARIANTS) + "|" + name) ?? cells.get(kind + "|" + name);
-    const named = new Proxy({}, { get: (_, name) => name === "stem" ? cells.get("stem") : own(name) });
-    K.grow(plantParts(G, rng(KIND_SEED(kind) + variant * 7919), named), rng(KIND_SEED(kind) * 3 + variant * 31), variant);
+    const named = new Proxy({}, { get: (_, name) => name === "stem" || name === "soil" ? cells.get(name) : own(name) });
+    const P = plantParts(G, rng(KIND_SEED(kind) + variant * 7919), named);
+    if (K.pot) G.soil = G.lift = P.pot(K.pot);   // (a potted kind: its pot first, the plant grown onto the soil in it)
+    K.grow(P, rng(KIND_SEED(kind) * 3 + variant * 31), variant);
     geos.set(key, G.geometry());
   }
   return geos.get(key);
@@ -540,7 +925,7 @@ const CELL = 128, COLS = 16;
 let ATLAS = null;
 function atlas() {
   if (ATLAS) return ATLAS;
-  const jobs = [["stem", (g, r) => paintStem(g, r)]];
+  const jobs = [["stem", (g, r) => paintStem(g, r)], ["soil", (g, r) => paintSoil(g, r)]];
   for (const [kind, K] of Object.entries(KINDS)) {
     if (K.leaf) jobs.push([kind + "|leaf", (g, r) => paintLeaf(g, r, K.leaf)]);
     for (let v = 0; v < VARIANTS; v++) {
@@ -549,11 +934,13 @@ function atlas() {
       if (K.petal2) jobs.push([p("petal2"), (g, r) => paintPetal(g, r, K.petal2, v)]);
       if (K.centre) jobs.push([p("centre"), (g, r) => paintCentre(g, r, K.centre, v)]);
       if (K.spike) jobs.push([p("spike"), (g, r) => paintSpike(g, r, K.spike, v)]);
+      if (K.seed) jobs.push([p("seed"), (g, r) => paintCentre(g, r, K.seed, v)]);
+      if (K.pot) jobs.push([p("pot"), (g, r) => paintPot(g, r, K.pot, v)]);
     }
   }
   const rows = Math.ceil(jobs.length / COLS), W = COLS * CELL, H = 2 ** Math.ceil(Math.log2(rows * CELL));
   const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-  const g = cv.getContext("2d"), cells = new Map(), m = 3 / CELL;
+  const g = cv.getContext("2d", { willReadFrequently: true }), cells = new Map(), m = 3 / CELL;
   jobs.forEach(([name, paint], i) => {
     const cx = (i % COLS) * CELL, cy = Math.floor(i / COLS) * CELL;
     g.save(); g.translate(cx, cy); g.beginPath(); g.rect(0, 0, CELL, CELL); g.clip();
@@ -568,7 +955,8 @@ function atlas() {
   tex.colorSpace = THREE.SRGBColorSpace; tex.generateMipmaps = true;
   tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter; tex.anisotropy = 4;
   tex.needsUpdate = true;
-  return ATLAS = { tex, cells, canvas: cv };
+  cv.width = cv.height = 0;   // (its pixels are in the texture now: the canvas's own, ~8 MB outside the JS heap, let go -- 2026-12-02)
+  return ATLAS = { tex: gpuOnly(tex), cells };
 }
 
 // ---- THE PAINTING (each into a CELL square, its foot at the bottom: y = CELL the base of a petal or leaf) -----------
@@ -644,6 +1032,13 @@ function paintPetal(g, r, P, v) {
       g.fillStyle = css(c, .9); g.beginPath(); g.arc(x, y, rad, 0, TAU); g.fill();
     }
   }
+  if (P.blotch) {   // (a pansy's face: a dark blotch from the base, its rays running out along the veins)
+    const c = hex(P.blotch), b = g.createRadialGradient(CELL / 2, CELL, 4, CELL / 2, CELL, CELL * .55);
+    b.addColorStop(0, css(c, .95)); b.addColorStop(.6, css(c, .8)); b.addColorStop(1, css(c, 0));
+    g.fillStyle = b; g.fillRect(0, 0, CELL, CELL);
+    g.strokeStyle = css(c, .8); g.lineWidth = 1.4;
+    for (let i = 0; i < 9; i++) { const a = (i / 8 - .5) * 1.3; g.beginPath(); g.moveTo(CELL / 2, CELL - M); g.lineTo(CELL / 2 + Math.sin(a) * CELL * .5, CELL - M - Math.cos(a) * CELL * .62); g.stroke(); }
+  }
   if (P.beard) {   // (an iris's fall: a yellow beard of hairs down its middle)
     for (let i = 0; i < 60; i++) { const y = CELL - M - r() * CELL * .45; g.fillStyle = r() < .5 ? "rgba(255,210,60,.9)" : "rgba(255,240,150,.8)"; g.fillRect(CELL / 2 + (r() - .5) * 10, y, 2, 3); }
   }
@@ -664,6 +1059,7 @@ function paintPetal(g, r, P, v) {
 }
 function paintLeaf(g, r, P) {
   if (P.shape === "pad") return paintPad(g, r, P);
+  if (P.shape === "frond") return paintFrond(g, r, P);
   const c = hex(P.colour), edge = (r() * 1e9) | 0;
   outline(g, P.shape, rng(edge), { ragged: .02 });
   g.save(); g.clip();
@@ -677,10 +1073,42 @@ function paintLeaf(g, r, P) {
     g.strokeStyle = css(shade(c, .8), .35); g.lineWidth = 1;
     for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(CELL / 2 + i * 7, CELL); g.lineTo(CELL / 2 + i * 6, 0); g.stroke(); }
   }
+  if (P.stripes) for (const [x, w, col] of P.stripes) {   // (bands along it -- x their middle, w their width, shares of
+    // the half-width either side of the midrib: a spider plant's cream band, a tradescantia's two silver ones)
+    const S = CELL - 2 * M, half = S / 2, cx = CELL / 2, N = 32, L = [], R = [];
+    const bs = ["needle", "sword", "strap"].includes(P.shape) ? "strap" : ["toothed", "cut"].includes(P.shape) ? "lance" : P.shape === "lobed" ? "pointed" : P.shape;
+    for (let i = 0; i <= N; i++) { const s = i / N, ww = widthAt(bs, s) * half, y = CELL - M - s * S; L.push([cx + (x - w / 2) * ww, y]); R.push([cx + (x + w / 2) * ww, y]); }
+    g.fillStyle = col; g.beginPath(); L.forEach(([px, py], i) => i ? g.lineTo(px, py) : g.moveTo(px, py)); for (let i = N; i >= 0; i--) g.lineTo(...R[i]); g.closePath(); g.fill();
+  }
   g.strokeStyle = css(shade(c, 1.4), .7); g.lineWidth = P.shape === "needle" ? 1 : 2.2;   // (the midrib)
   g.beginPath(); g.moveTo(CELL / 2, CELL); g.lineTo(CELL / 2, M + 4); g.stroke();
   if (P.glossy) { const s = g.createLinearGradient(CELL * .3, 0, CELL * .6, 0); s.addColorStop(0, "rgba(255,255,255,0)"); s.addColorStop(.5, "rgba(255,255,255,.14)"); s.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = s; g.fillRect(0, 0, CELL, CELL); }
   for (let i = 0; i < 50; i++) { g.fillStyle = r() < .5 ? "rgba(255,255,230,.05)" : "rgba(0,20,0,.07)"; g.beginPath(); g.arc(r() * CELL, r() * CELL, 2 + r() * 5, 0, TAU); g.fill(); }
+  if (P.bands) {   // (a snake plant's: wavy dark bands across it, close together)
+    g.strokeStyle = P.bands; g.lineWidth = 2.5;
+    for (let y = CELL - M - 4; y > M; y -= 7 + r() * 4) {
+      g.beginPath(); const ph = r() * TAU, a = 2 + r() * 3;
+      for (let x = 0; x <= CELL; x += 4) g.lineTo(x, y + Math.sin(x * .12 + ph) * a);
+      g.stroke();
+    }
+  }
+  if (P.marble) {   // (a pothos's variegation: pale streaks swept out from the midrib along the side veins)
+    g.strokeStyle = P.marble;
+    for (let i = 0; i < 26; i++) {
+      const y = CELL - M - r() * (CELL - 2 * M) * .9, s = r() < .5 ? -1 : 1, L = 10 + r() * 34;
+      g.lineWidth = 1.5 + r() * 4; g.beginPath(); g.moveTo(CELL / 2 + s * r() * 6, y);
+      g.quadraticCurveTo(CELL / 2 + s * L * .5, y - L * .2, CELL / 2 + s * L, y - L * .5 + (r() - .5) * 8); g.stroke();
+    }
+  }
+  if (P.zone) {   // (a ring across the blade: a pelargonium's dark horseshoe, a cyclamen's silver marbling -- [colour, width])
+    const [col, w] = P.zone;
+    g.strokeStyle = col; g.lineWidth = w;
+    g.beginPath(); g.ellipse(CELL / 2, CELL * .5, CELL * .27, CELL * .25, 0, 0, TAU); g.stroke();
+  }
+  if (P.tip) {   // (its tip blushed: an echeveria's pink)
+    const t = g.createLinearGradient(0, CELL * .45, 0, M);
+    t.addColorStop(0, "rgba(0,0,0,0)"); t.addColorStop(1, P.tip); g.fillStyle = t; g.fillRect(0, 0, CELL, CELL);
+  }
   if (P.spots) {   // (an aloe's pale flecks, in bands across it)
     g.fillStyle = P.spots;
     for (let i = 0; i < 60; i++) { const y = M + r() * (CELL - 2 * M), x = CELL / 2 + (r() - .5) * 40; g.beginPath(); g.ellipse(x, y, 3 + r() * 2, 1.4, 0, 0, TAU); g.fill(); }
@@ -688,6 +1116,19 @@ function paintLeaf(g, r, P) {
   g.restore();
   // (its rim: darker -- or its own colour, an agave's horny margin and teeth)
   outline(g, P.shape, rng(edge), { ragged: .02 }); g.save(); g.clip(); g.strokeStyle = P.edge ?? css(shade(c, .6), .5); g.lineWidth = P.edge ? 4 : 2.5; g.stroke(); g.restore();
+  if (P.holes) {   // (a monstera's: slits in from the margin between the side veins, and a row of holes along each side
+    // of the midrib -- cut clean through: the cell's alpha)
+    g.save(); g.globalCompositeOperation = "destination-out"; g.fillStyle = "#000";
+    const S = CELL - 2 * M, half = S / 2;
+    for (let i = 1; i <= P.holes; i++) {
+      const s = i / (P.holes + 1) * .86 + .06, y = CELL - M - s * S, w = widthAt("heart", s) * half;
+      for (const sd of [-1, 1]) {
+        g.beginPath(); g.moveTo(CELL / 2 + sd * w * 1.1, y - 6); g.lineTo(CELL / 2 + sd * w * .42, y + 1); g.lineTo(CELL / 2 + sd * w * .4, y + 4); g.lineTo(CELL / 2 + sd * w * 1.1, y - 1); g.fill();
+        if (s > .2 && s < .75) { g.beginPath(); g.ellipse(CELL / 2 + sd * w * .2, y + 9, 3.2, 1.6, sd * .5, 0, TAU); g.fill(); }
+      }
+    }
+    g.restore();
+  }
   if (P.spine) { g.fillStyle = P.spine; g.beginPath(); g.moveTo(CELL / 2 - 3, M + 14); g.lineTo(CELL / 2, 0); g.lineTo(CELL / 2 + 3, M + 14); g.fill(); }   // (its tip a spine)
 }
 // a round PAD (shape "pad"): a disc filling the cell, veins raying from its middle, a slit to it (`notch`, a water
@@ -707,12 +1148,77 @@ function paintPad(g, r, P) {
   if (P.sheen) { const s = g.createRadialGradient(mid - R * .3, mid - R * .3, 0, mid - R * .3, mid - R * .3, R * .8); s.addColorStop(0, "rgba(220,235,240,.3)"); s.addColorStop(1, "rgba(220,235,240,0)"); g.fillStyle = s; g.fillRect(0, 0, CELL, CELL); }
   g.restore();
 }
+// a FROND (shape "frond": a fern's): a rachis up the cell, leaflets in pairs off it, longest a third of the way up,
+// each a little leaf of its own with a midrib; the rest of the cell clear
+function paintFrond(g, r, P) {
+  const c = hex(P.colour), S = CELL - 2 * M, half = S / 2, cx = CELL / 2, N = 22;
+  g.strokeStyle = css(shade(c, .75)); g.lineWidth = 2; g.beginPath(); g.moveTo(cx, CELL); g.lineTo(cx, M); g.stroke();
+  for (let i = 0; i < N; i++) {
+    const s = (i + .7) / (N + .5), y = CELL - M - s * S, L = Math.max(2, widthAt("lance", s) * half * .96), wd = Math.max(1.2, 4.2 * (1 - s * .6));
+    for (const sd of [-1, 1]) {
+      const yy = y + sd * 1.5, ang = -.35;   // (each leaflet swept a little toward the tip)
+      g.save(); g.translate(cx, yy); g.scale(sd, 1); g.rotate(ang);
+      g.fillStyle = css(shade(c, .85 + r() * .3)); g.beginPath(); g.ellipse(L / 2, 0, L / 2, wd, 0, 0, TAU); g.fill();
+      g.strokeStyle = css(shade(c, 1.3), .5); g.lineWidth = .7; g.beginPath(); g.moveTo(1, 0); g.lineTo(L * .9, 0); g.stroke();
+      g.restore();
+    }
+  }
+}
+// a POT's wall (its look's `pot`: colour a list, a variant's): u round it, t from its foot to its rim -- the clay mottled,
+// a pale bloom of lime, the rolled rim a band darker; a glazed one (`glaze`) glossier and even
+function paintPot(g, r, P, v) {
+  const c = hex(pick(P.colour, v)), glazed = pick(P.glaze ?? false, v);
+  const grd = g.createLinearGradient(0, CELL, 0, 0);
+  grd.addColorStop(0, css(shade(c, .72))); grd.addColorStop(.75, css(c)); grd.addColorStop(.8, css(shade(c, .82))); grd.addColorStop(.86, css(shade(c, 1.08))); grd.addColorStop(1, css(shade(c, .6)));
+  g.fillStyle = grd; g.fillRect(0, 0, CELL, CELL);
+  for (let i = 0; i < (glazed ? 10 : 70); i++) { g.fillStyle = r() < .5 ? "rgba(255,245,225,.07)" : "rgba(40,20,10,.07)"; g.beginPath(); g.arc(r() * CELL, r() * CELL, 2 + r() * 5, 0, TAU); g.fill(); }
+  if (!glazed) for (let i = 0; i < 6; i++) { g.fillStyle = "rgba(240,236,220,.12)"; g.beginPath(); g.ellipse(r() * CELL, CELL * (.35 + r() * .4), 6 + r() * 12, 3 + r() * 6, 0, 0, TAU); g.fill(); }   // (lime)
+  else { g.fillStyle = "rgba(255,255,255,.18)"; g.fillRect(CELL * .2, 0, CELL * .06, CELL); }   // (a glaze's highlight)
+}
+function paintSoil(g, r) {
+  g.fillStyle = "#3a2a1e"; g.fillRect(0, 0, CELL, CELL);
+  for (let i = 0; i < 160; i++) { g.fillStyle = r() < .5 ? "rgba(120,90,60,.35)" : "rgba(10,5,0,.35)"; g.fillRect(r() * CELL, r() * CELL, 1 + r() * 3, 1 + r() * 3); }
+}
 function paintCentre(g, r, P) {
   const c = hex(P.colour), d = hex(P.dark), mid = CELL / 2, R = CELL / 2 - M;
   if (P.paint === "stamens") {   // (a lily's stamen: a pale filament, the anther a dark rust bar at its tip)
     g.fillStyle = "rgba(220,230,180,1)"; g.fillRect(mid - 6, M + 14, 12, CELL - 2 * M - 14);
     g.fillStyle = css(c); g.beginPath(); g.ellipse(mid, M + 14, 18, 14, 0, 0, TAU); g.fill();
     g.fillStyle = css(d, .6); g.beginPath(); g.ellipse(mid + 4, M + 16, 10, 8, 0, 0, TAU); g.fill();
+    return;
+  }
+  if (P.paint === "clock") {   // (a dandelion's clock: white pappus fluff over the whole cell, the seeds' brown points under it)
+    g.fillStyle = css(c, .85); g.fillRect(0, 0, CELL, CELL);
+    for (let i = 0; i < 140; i++) {
+      const x = r() * CELL, y = r() * CELL; g.strokeStyle = `rgba(255,255,255,${.35 + r() * .5})`; g.lineWidth = .8;
+      for (let k = 0; k < 6; k++) { const a = k / 6 * TAU + r(); g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 5, y + Math.sin(a) * 5); g.stroke(); }
+      if (r() < .3) { g.fillStyle = css(d, .5); g.fillRect(x, y, 1.5, 1.5); }
+    }
+    return;
+  }
+  if (P.paint === "cactus") {   // (a cactus's skin, wrapped round its ball: ribs up it -- dark grooves, lit crests -- and on each
+    // crest the areoles, white felt dots, each with a star of spines)
+    const n = 12, w = CELL / n;
+    g.fillStyle = css(c); g.fillRect(0, 0, CELL, CELL);
+    for (let i = 0; i < n; i++) {
+      const x = i * w, grd = g.createLinearGradient(x, 0, x + w, 0);
+      grd.addColorStop(0, css(shade(c, .62))); grd.addColorStop(.5, css(shade(c, 1.18))); grd.addColorStop(1, css(shade(c, .62)));
+      g.fillStyle = grd; g.fillRect(x, 0, w, CELL);
+      for (let y = 6 + (i % 2) * 5; y < CELL - 3; y += 10) {
+        g.fillStyle = "rgba(240,236,220,.9)"; g.beginPath(); g.arc(x + w / 2, y, 1.6, 0, TAU); g.fill();
+        g.strokeStyle = css(d, .9); g.lineWidth = .7;
+        for (let k = 0; k < 5; k++) { const a = k / 5 * TAU + r(); g.beginPath(); g.moveTo(x + w / 2, y); g.lineTo(x + w / 2 + Math.cos(a) * 4.5, y + Math.sin(a) * 4.5); g.stroke(); }
+      }
+    }
+    return;
+  }
+  if (P.paint === "spadix" || P.paint === "head") {   // (a peace lily's spadix, a clover's head: the cell all over in tiny knobs)
+    g.fillStyle = css(c); g.fillRect(0, 0, CELL, CELL);
+    for (let i = 0; i < (P.paint === "head" ? 260 : 420); i++) {
+      g.fillStyle = css(shade(r() < .25 ? d : c, .8 + r() * .45)); g.beginPath();
+      if (P.paint === "head") g.ellipse(r() * CELL, r() * CELL, 3.5, 1.6, r() * 3, 0, TAU); else g.arc(r() * CELL, r() * CELL, 1.6 + r() * 1.4, 0, TAU);
+      g.fill();
+    }
     return;
   }
   const disc = g.createRadialGradient(mid, mid, 2, mid, mid, R);
@@ -809,5 +1315,5 @@ export function flowerMaterial() {
   m.colorNode = out.xyz; m.opacityNode = out.w;
   return MATERIAL = m;
 }
-// the atlas's canvas (the lab shows it)
+// the atlas: its texture and cells
 export const flowerAtlas = () => atlas();

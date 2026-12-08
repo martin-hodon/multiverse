@@ -13,7 +13,7 @@
 //   play(ctx, toBuffer(out), { dest, at, rate })   -> { src, end }
 
 export const SR = 32000;
-export const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
+import { clamp, lerp } from "./num.js"; export { clamp, lerp };   // (num.js: shared)
 export const rnd = Math.random;
 export const gauss = () => (rnd() + rnd() + rnd() - 1.5) * 1.63;   // ~unit-variance, cheap
 export const midiHz = (m) => 440 * Math.pow(2, (m - 69) / 12);

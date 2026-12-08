@@ -20,13 +20,13 @@
 // Colours come from the definition's own table: body, front (the chest and belly), head, muzzle, leg, foot, tail,
 // eye, and the dragon's own -- spike, horn, bone and mem (a bat wing's), feather and tip (a bird wing's), mane,
 // whisker, claw. What a table leaves out is worked out from the body's colour.
-import { mammal, batWing, birdWing } from "./mammals.js";
+import { mammal } from "./mammals.js";
 import { KINDS } from "./creatures.js";
-import { aim, scaleDef } from "./geom.js";
+import { aim, scaleDef, vLerp as lerp } from "./geom.js";
+import { DEG as D2R } from "./num.js";
 
 const add = (a, b) => a.map((v, i) => v + b[i]), sub = (a, b) => a.map((v, i) => v - b[i]), mul = (a, k) => a.map((v) => v * k);
 const unit = (a) => { const l = Math.hypot(...a) || 1; return a.map((v) => v / l); };
-const lerp = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 const shade = (hex, f) => {   // f < 1 darker, > 1 lighter (toward white)
   const ch = (sh) => { const v = (hex >> sh) & 255; return Math.round(f <= 1 ? v * f : v + (255 - v) * (f - 1)); };
   return (ch(16) << 16) | (ch(8) << 8) | ch(0);
@@ -102,7 +102,6 @@ PLANS.serpent = { ...PLANS.lung, wings: "feather", wingK: 1.9, wingAt: [1.0, 1.6
 
 // ---- THE WINGS (2026-11-05): their own rigs, so the sculpted body knows where every bone of them lies at rest ----------
 // A frame as skeleton.js chains them: an origin and a rotation (three's Euler XYZ, degrees: v -> Rx(Ry(Rz v)))
-const D2R = Math.PI / 180;
 const eul = ([ax, ay, az]) => (v) => {
   let [x, y, z] = v; const [ca, sa, cb, sb, cc, sc] = [Math.cos(ax * D2R), Math.sin(ax * D2R), Math.cos(ay * D2R), Math.sin(ay * D2R), Math.cos(az * D2R), Math.sin(az * D2R)];
   [x, y] = [x * cc - y * sc, x * sc + y * cc];

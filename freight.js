@@ -19,6 +19,7 @@
 import * as THREE from "three";
 import { itemGroup, itemInstanced } from "./architecture.js";   // (the casks, sacks, barge and gangplank are items: assets/items)
 import { ASSETS } from "./catalogue.js";
+import { wrapPi, DEG } from "./num.js";
 
 const GOODS_DEF = () => ASSETS.get("world/goods") ?? { vessels: {}, carry: {}, cultures: {} };
 // the culture's goods table: by the period's name, else by the first of its dress styles that has one, else `default`
@@ -27,7 +28,6 @@ export function goodsCulture(period, dress) {
   const key = C[period] ? period : Object.keys(dress ?? {}).find((k) => C[k]) ?? "default";
   return { key, ...(C[key] ?? C.default ?? { freight: { cask: 1, sack: 1 }, loads: [0, 1, 2, 3, 4] }) };
 }
-const DEG = Math.PI / 180;
 const frameOf = (o, m = new THREE.Matrix4()) => o ? m.compose(new THREE.Vector3(...(o.at ?? [0, 0, 0])),
   new THREE.Quaternion().setFromEuler(new THREE.Euler(...(o.rot ?? [0, 0, 0]).map((d) => d * DEG))), new THREE.Vector3(1, 1, 1)) : m.identity();
 
@@ -191,7 +191,7 @@ export function createFreight(world) {
     const xv = bargeSt.x + (bargeSt.phase === "in" ? bargeSt.speed * frac : bargeSt.phase === "out" ? -bargeSt.speed * frac : 0);
     const p = bargePose(xv);
     bargeSt.carry.dx += p.x - bargeGrp.position.x; bargeSt.carry.dz += p.z - bargeGrp.position.z;
-    bargeSt.carry.dyaw += ((p.yaw - bargeSt.yaw + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+    bargeSt.carry.dyaw += wrapPi(p.yaw - bargeSt.yaw);
     bargeSt.yaw = p.yaw;
     bargeGrp.position.set(p.x, waterAt(p.x, p.z), p.z); bargeGrp.rotation.y = p.yaw;
     if (bargeSt.boatman) {   // (struck down, combat.js: he lies on the deck and rides on with it -- only his height and turn are his fall's)

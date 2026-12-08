@@ -24,10 +24,9 @@
 // thinner the shorter it is. The whole tree is then scaled to its drawn height.
 import { vAdd, vSub, vSc, vDot, vCross, vNorm, vPerp, vRot } from "../geom.js";
 import { rng } from "../rng.js";
+import { clamp, lerp } from "../num.js";
 
 const D2R = Math.PI / 180, TAU = 2 * Math.PI, UP = [0, 1, 0];
-const lerp = (a, b, t) => a + (b - a) * t;
-const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 // the crown's envelope: how long a limb grows at height t through the crown (0 its base, 1 its top)
 const SHAPES = {
   conical: (t) => 1 - .86 * t,

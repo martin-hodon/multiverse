@@ -1,0 +1,194 @@
+{
+ "name": "Sento",
+ "_about": "THE SENTO (2026-12-01): a Japanese town's public bath -- a timber hall under its hipped-and-gabled tile roof, the noren curtain over the door, the deep tub, the washing stools, the boiler house behind with its tall chimney; in a house's plot on its street (periods.json town `bath`; town.js)",
+ "era": "1600-2030",
+ "region": "Japan",
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "hall": {
+   "type": "tiered",
+   "storeys": [
+    {
+     "w": 8.4,
+     "l": 6.6,
+     "h": 3.4
+    }
+   ],
+   "wall": {
+    "t": 0.2
+   },
+   "windows": false,
+   "top": {
+    "form": "gablet",
+    "pitch": 28,
+    "overhang": 0.7,
+    "upturn": 0.15
+   },
+   "floors": false,
+   "door": {
+    "side": "s",
+    "width": 1.6,
+    "height": 2.1
+   },
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "noren": {
+   "type": "box",
+   "width": 1.5,
+   "length": 0.03,
+   "height": 0.6,
+   "at": [
+    [
+     0,
+     1.5,
+     3.36,
+     0
+    ]
+   ]
+  },
+  "bath tub": {
+   "type": "box",
+   "width": 3.2,
+   "length": 2.2,
+   "height": 0.6,
+   "at": [
+    [
+     -1.8,
+     0,
+     -1.4,
+     0
+    ]
+   ]
+  },
+  "tub water": {
+   "type": "marker",
+   "role": "flow",
+   "at": [
+    [
+     -1.8,
+     0.62,
+     -1.4,
+     0
+    ]
+   ],
+   "data": {
+    "kind": "sheet",
+    "r": 1.45,
+    "h": 0.95
+   }
+  },
+  "boiler house": {
+   "type": "box",
+   "width": 1.8,
+   "length": 1.8,
+   "height": 2.2,
+   "at": [
+    [
+     5.2,
+     0,
+     -2.0,
+     0
+    ]
+   ]
+  },
+  "chimney": {
+   "type": "column",
+   "radius": 0.35,
+   "height": 9.0,
+   "sides": 10,
+   "taper": 0.75,
+   "at": [
+    [
+     5.2,
+     0,
+     -2.0,
+     0
+    ]
+   ]
+  },
+  "stools": {
+   "type": "box",
+   "width": 0.35,
+   "length": 0.35,
+   "height": 0.25,
+   "at": [
+    [
+     1.2,
+     0,
+     0.4,
+     0
+    ],
+    [
+     2.0,
+     0,
+     0.4,
+     0
+    ],
+    [
+     2.8,
+     0,
+     0.4,
+     0
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0,
+     0,
+     3.3,
+     0
+    ]
+   ],
+   "data": {
+    "w": 1.6,
+    "h": 2.1
+   }
+  },
+  "bathers": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -1.8,
+     0.6,
+     -0.5,
+     3.14159265
+    ],
+    [
+     2.0,
+     0,
+     1.4,
+     3.14159265
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  }
+ },
+ "build": [
+  "hall",
+  "noren",
+  "bath tub",
+  "tub water",
+  "boiler house",
+  "chimney",
+  "stools",
+  "door",
+  "bathers"
+ ]
+}

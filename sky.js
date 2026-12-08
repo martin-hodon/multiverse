@@ -15,7 +15,7 @@
 // a shade brighter and the band between them (Alexander's) a shade darker. In the dome's own shader: no extra draw.
 import * as THREE from "three";
 import { createClouds, compose, heapPass, bakeCloudNoise, bakeCloudVolume } from "./clouds.js";
-import { uniform, vec2, vec3, float, positionWorld, cameraPosition, smoothstep, mix, pow, max, dot, normalize, clamp, acos, fract, abs, exp, texture, wgslFn } from "three/tsl";
+import { uniform,  vec3, float, positionWorld, cameraPosition, smoothstep, mix, pow, max, dot, normalize, clamp, acos, fract, abs, exp,  wgslFn } from "three/tsl";
 
 const ridges = wgslFn(`
   fn ridges(v: vec3<f32>, up: f32, sky: vec3<f32>, hor: vec3<f32>, zen: vec3<f32>) -> vec3<f32> {

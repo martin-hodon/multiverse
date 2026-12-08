@@ -173,7 +173,7 @@ Two buildings are built by this engine now, through `architecture.js`:
   the foot to the belfry at 84.7m. A building's parts may each have their own stone (`arch.colors`, by part
   name), which is how the dome is tile between marble ribs and the tower is banded.
 - **The cathedrals** take their INTERIORS from it (`basilica.json`: arcades, clerestory, nave and aisle
-  vaults) while `gothicCathedral` keeps the massing -- walls, roofs, towers, spires, buttresses, the apse.
+  vaults) and the massing -- walls, roofs, towers, spires, buttresses, the apse (the old `gothicCathedral` generator, removed 2026-11-24).
   What the arcades replaced were square piers carrying nothing under a flat slab.
 
 `buildBuilding` bakes the parts and their instances into ONE flat-shaded mesh in the village's own stone (the
@@ -421,6 +421,12 @@ that comes in between two levels is a slope and one that does not is a gable. fl
 pyramid, mansard, gambrel, jerkinhead, gablet, saltbox -- one function, and each form is only its levels.
 `overhang` carries the eave out and down its own slope (every sloped side as far as makes one level eave) and
 the verge out over a gable. Tower roofs are dome skins: `assets/architecture/elements/roofs.json` has both.
+`compluvium` (2026-11-25) is the one that falls INWARD: from the walls' ring at the wall top down to an open
+rectangle, `top` [w, l] at `opening` [x, z] off the middle, every side down to one level (the nearest side at
+`pitch`); build.js `compluviumMesh` makes it a slab `thickness` deep -- slopes, underside, outer band, the rim round
+the opening -- with no soffit or lid, so the opening stays open. The domus has two: the atrium's over the impluvium,
+the peristyle's portico on the columns round its garden (its columns' height: the wall top less that drop and the
+thickness).
 
 **Stairs that fly.** `flightFace` is a flight's side profile with a sloped SOFFIT parallel to its pitch, cut
 into one pentagon per step so a helical map can bend it. `spiral-stair` winds it round a newel (tread measured
@@ -1081,7 +1087,11 @@ railing"), so they meet the flights' railings end to end rather than welding int
   `floor 0` or the cellar set, `floor k` + `flight k-1` + `way k` per upper storey, beds, the door, a trade):
   the definition holds every part any house may need, the plan builds the ones this house has.
 - **The longhouse**: one long low jerkinhead roof over people at one end round an open hearth and beasts at the
-  other beyond a partition; doors in the middle of both long sides.
+  other beyond a partition; doors in the middle of both long sides. Furnished as a byre-house (2026-11-25): the
+  hearth (`xh`) east of the cross passage between the doors (`xd`), the cauldron over it on a pot crane, the table
+  across the middle beyond it; west of the passage the beds on the back wall, the chest by the partition, the spinning
+  wheel under the front window, the quern and churn; in the byre the stalls off the front wall, a manger at the head of
+  each, the hay and fork in the back corner -- the back wall is the beasts' wide door, which the stalls used to stand in. Every place is written in L and B, and is clear of the aisle posts for the town's whole range (L 16-19, B 6.5-7.5).
 - **The wall**: a stretch whose top is the walk, a crenellated parapet on the field side (+z), a low one on the
   town side; each parapet's two ends stop where the town plan says (`pa`/`pb`, `ia`/`ib`: short of a tower
   astride the wall, into a corner tower, flush with a gatehouse's face); with `stair` a flight climbs the town
@@ -1308,6 +1318,22 @@ and 10 cm; a stair's approach). A set that fails is moved, as one and turned as 
 `assemble()` returns what it did as `fitted`; `check.js furnishing` asks the same test of what stands (none, once
 assembled). The beds now stand beside the chimney, the tables and benches clear of the forge, the oven, the bar and
 the doorway; Florence's seating zone was narrowed to clear the piers itself, so its pews need no moving.
+
+**In archcheck (2026-11-25).** `build/archcheck.py` now runs `furnishing` over every building it assembles and prints
+`furniture <kind> <part>#<inst> @<at> by <what>` (`archcheck.html?furn=0` leaves it out). Over all 141 buildings
+(Village, Dwellings, Architecture) it finds nothing. The other columns there are the same as at the last commit: 840
+support and stair findings in 21 large buildings (the grand palace 300, Aurea 132, Moritzburg 97, ...). A palace's
+"support before" lists the furniture on a floor among what that floor waits for, so furniture shows up in that column
+too; the faults are in the order the floors are built, not in where the furniture stands.
+
+**Rerun (2026-11-25, later).** Dwellings found one fault: the minka's pot hook (`jizai-kagi`) floated 0.91 m under
+the roof. The frame's beams run front to back at x -2.0, 0.94 and 3.1, and the irori is at x -0.5. homes.py now
+spans a `tie beam` across the hiroma over the hearth, from the screens' beam to the floor's edge beam, and the hook
+hangs from it (`python3 tools/archgen/homes.py minka`). After that fix: Village 28 and Dwellings 36 buildings with
+nothing found. Architecture, each building on its own: no furniture findings, and only the support and stair
+findings already listed. The whole Architecture category in one page now takes longer than archcheck.py's 1800 s:
+the colosseum alone takes ~230 s, the alhambra ~210 s, the grand palace 644 s and Yunding 519 s. Check those with
+`only=`; neither has a furniture finding.
 
 ## Joists under the floors (2026-10-24)
 
@@ -2805,7 +2831,7 @@ A definition says where its walls are cut, not what hangs in the cuts, and a cat
 - `{ at: [x, y, z, yaw], w, h, ... }`: a doorway the walls do not cut (Notre-Dame's west portals stand between piers; its old fixed `door leaves` parts are gone from the generator).
 - `{ markers: true, near?, ... }`: restyles the definition's own door markers (Versailles, Caerphilly).
 
-**Styles by culture** (`assets/doors/styles.json`): a look from doors.js -- `boards`, `iron` (oak under Biscornet-style scrolled straps), `trellis` (a Russian church's diamond strapping), `panel` (stiles, rails, sunk margins and raised fields; gilt beads on a pale painted leaf), `bronze` (coffers and bosses), `studded` (a Chinese gate's rows of nail heads and lion rings), `lattice` (Chinese geshan, Japanese shoji; `slide` slides; `pane` wide makes a French door's glazing bars), `carved` (lozenges and bosses: mosques, Mughal) -- with colours and leaves: gothic, gothic-great, romanesque, tower, bronze, bronze-great, greek, baroque, baroque-green, classical, palace, french, castle, russian, byzantine, islamic, ottoman, persian, mughal, gulf, chinese-gate, chinese-hall, japanese-swing, japanese-slide, japanese-castle, egyptian, plain.
+**Styles by culture** (`assets/doors/styles.json`): a look from doors.js -- `boards`, `iron` (oak under Biscornet-style scrolled straps), `trellis` (a Russian church's diamond strapping), `panel` (stiles, rails, sunk margins and raised fields; gilt beads on a pale painted leaf), `bronze` (coffers and bosses), `studded` (a Chinese gate's rows of nail heads and lion rings), `lattice` (Chinese geshan, Japanese shoji; `slide` slides; `pane` wide makes a French door's glazing bars), `carved` (lozenges and bosses: mosques, Mughal), `hide` (a flap of hide or felt, a stick across its foot: no hinge, no latch), `flush` (a present-day slab, an upright pull bar, no hinges showing), `shopfront` (an aluminium frame round one tall pane, a long pull bar) -- with colours and leaves: gothic, gothic-great, romanesque, tower, bronze, bronze-great, greek, baroque, baroque-green, classical, palace, french, castle, russian, byzantine, islamic, ottoman, persian, mughal, gulf, chinese-gate, chinese-hall, japanese-swing, japanese-slide, japanese-castle, egyptian, plain, hide, modern (the modern houses' front doors), shopfront (shop-flats' shop doors, picked by `near`).
 
 **The great portal stands shut.** `wicket: true` cuts a small door in the left leaf and makes the great leaves `fixed`: the wicket is the way in, as at most cathedrals (Notre-Dame's Last Judgment portal, Cologne, Stephansdom, Milan, Pisa, Florence, the castle gates). `leafH` caps the leaves and fills the arch above with a fixed tympanum in `fill` (a lintel, an inner arch moulding, a mandorla in relief): a 14m doorway gets 7m leaves, not 14m ones.
 

@@ -1,0 +1,171 @@
+{
+ "name": "Banya",
+ "_about": "THE BANYA (2026-12-01): a Russian town's steam bath -- a small log hut under a steep roof, the stone stove heaped with its stones and its chimney, the high bench, the wooden tub, the woodpile against the wall; in a house's plot on its street (periods.json town `bath`; town.js)",
+ "era": "900-2030",
+ "region": "Russia, the Slavic lands",
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "hut": {
+   "type": "tiered",
+   "storeys": [
+    {
+     "w": 5.0,
+     "l": 4.2,
+     "h": 2.4
+    }
+   ],
+   "wall": {
+    "t": 0.25
+   },
+   "windows": false,
+   "top": {
+    "form": "gable",
+    "pitch": 30,
+    "overhang": 0.5
+   },
+   "floors": false,
+   "door": {
+    "side": "s",
+    "width": 0.9,
+    "height": 1.7
+   },
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "stove": {
+   "type": "box",
+   "width": 1.1,
+   "length": 1.1,
+   "height": 1.1,
+   "at": [
+    [
+     -1.6,
+     0,
+     -1.1,
+     0
+    ]
+   ]
+  },
+  "stove stones": {
+   "type": "box",
+   "width": 0.9,
+   "length": 0.9,
+   "height": 0.25,
+   "at": [
+    [
+     -1.6,
+     1.1,
+     -1.1,
+     0
+    ]
+   ]
+  },
+  "chimney": {
+   "type": "box",
+   "width": 0.45,
+   "length": 0.45,
+   "height": 1.6,
+   "at": [
+    [
+     -1.6,
+     2.4,
+     -1.1,
+     0
+    ]
+   ]
+  },
+  "bench": {
+   "type": "box",
+   "width": 1.8,
+   "length": 0.6,
+   "height": 0.8,
+   "at": [
+    [
+     1.0,
+     0,
+     -1.4,
+     0
+    ]
+   ]
+  },
+  "woodpile": {
+   "type": "box",
+   "width": 1.6,
+   "length": 0.6,
+   "height": 0.9,
+   "at": [
+    [
+     3.1,
+     0,
+     0.4,
+     1.5707963
+    ]
+   ]
+  },
+  "tub": {
+   "type": "item",
+   "item": "items/tableware/bucket",
+   "seed": 1,
+   "solid": false,
+   "at": [
+    [
+     0.6,
+     0,
+     0.6,
+     0
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0,
+     0,
+     2.1,
+     0
+    ]
+   ],
+   "data": {
+    "w": 0.9,
+    "h": 1.7
+   }
+  },
+  "bathers": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     1.0,
+     0.8,
+     -1.4,
+     0
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  }
+ },
+ "build": [
+  "hut",
+  "stove",
+  "stove stones",
+  "chimney",
+  "bench",
+  "woodpile",
+  "tub",
+  "door",
+  "bathers"
+ ]
+}

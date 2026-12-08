@@ -1,7 +1,7 @@
 {
  "name": "Maya house",
  "building": "architecture/dwellings/maya-house",
- "_about": "Maya house: as it was built (Yucatan, Guatemala (the Maya na))",
+ "_about": "Maya house: as it was built (Yucatan, Guatemala)",
  "stone": {
   "color": "#c8b89a",
   "accent": "#a89878",
@@ -15,13 +15,56 @@
   },
   {
    "parts": "walls",
+   "pattern": "stone/rubble",
+   "palette": "maya",
+   "below": 0.4
+  },
+  {
+   "parts": "walls",
    "pattern": "stone/plaster",
    "palette": "plaster-white"
   },
   {
    "parts": "platform",
+   "surface": "floor",
+   "within": [
+    -2.87,
+    -1.9200000000000002,
+    2.87,
+    1.9200000000000002
+   ],
+   "pattern": "stone/plaster",
+   "palette": "earth",
+   "_about": "the floor within: beaten earth"
+  },
+  {
+   "parts": [
+    "platform",
+    "front step",
+    "back step"
+   ],
    "pattern": "stone/rubble",
    "palette": "maya"
+  },
+  {
+   "parts": "hearth stones",
+   "pattern": "stone/rubble",
+   "palette": "granite"
+  },
+  {
+   "parts": "comal",
+   "pattern": "stone/plaster",
+   "palette": "fired-clay"
+  },
+  {
+   "parts": [
+    "tie beams",
+    "tapanco",
+    "altar cross",
+    "altar crossbar"
+   ],
+   "pattern": "timber/bark",
+   "palette": "chestnut"
   }
  ]
 }

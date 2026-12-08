@@ -16,15 +16,11 @@
 //
 // Coordinates are the world's: +x east, +z south; the river runs east along z = riverZ(x).
 import { archBuilding, archAssembly, FINISHES } from "./architecture.js";
-import { rng } from "./flora.js";
+import { rng, pickWeighted as pickW } from "./rng.js";
 import { ASSETS } from "./catalogue.js";
+// the church-less periods' own places of worship (assets/world/shrines.json: name, asset, params, finish)
+const SHRINES = () => ASSETS.get("world/shrines")?.shrines ?? {};
 
-const pickW = (r, w) => {
-  const e = Object.entries(w).filter(([, v]) => v > 0), tot = e.reduce((s, [, v]) => s + v, 0);
-  let u = r() * tot;
-  for (const [k, v] of e) if ((u -= v) < 0) return k;
-  return e[e.length - 1][0];
-};
 const pickOf = (r, list) => list[Math.floor(r() * list.length) % list.length];
 const some = (r, list, n) => { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, Math.max(1, n)); };
 const between = (r, a, b, step = .1) => Math.round((a + r() * (b - a)) / step) * step;
@@ -85,6 +81,17 @@ export function townStyle(seed, name = null) {
 
 // ---- THE FINISHES the style gives each kind of building (arch/finish.js rules: the first that matches wins) ---------
 const TRADES = ["smithy", "bakery", "pottery", "weaver", "tailor", "carpenter", "cooper", "butcher", "tavern-room"];
+// (the workshops' look: periods.json town `workshop`, finishes/workshop-<look>; else finishes/workshop)
+export const workshopFinish = (period) => `finishes/workshop${period?.workshop ? "-" + period.workshop : ""}`;
+// the workshop's finish as the town dresses it: the period's (finishes/workshop-*: its walls, roof, floor) after the
+// trades' own -- each room's parts by their material word, the rest of the room in the town's wood -- and the rooms'
+// inside walls after it (2026-12-01: the asset alone named none of the rooms, and every forge, oven, kiln, loom and
+// bolt of cloth was the plain stone -- build/finishcheck.mjs --bare)
+export function workshopDress(period, S) {
+  const F = ASSETS.get(workshopFinish(period));
+  return F && { ...F, rules: [...tradeMaterials(), { parts: TRADES.map((t) => "trade " + t), pattern: "timber/wood", palette: S.wood }, ...F.rules, ...inside(S)] };
+}
+const DW_TRADES = ["smithy", "pottery", "bakery", "weaver", "carpenter"];   // (a town of dwellings' workshops: the trades of every age)
 const SHOP_NAMES = { smithy: "Smithy", bakery: "Bakery", pottery: "Pottery", weaver: "Weaver's", tailor: "Tailor's", carpenter: "Carpenter's", cooper: "Cooper's", butcher: "Butcher's" };
 const WOODWORK = ["table", "bed 1", "bed 2", "flight 0", "flight 1", "joists 1", "joists 2", "jetty 1", "jetty 2", "cellar flight", "cellar rail", "cellar rail posts", "cellar casks", "seating", "altar",
                   "beds", "chest", "stalls", "partition", ...TRADES.map((t) => "trade " + t)];
@@ -144,7 +151,8 @@ const HOWS = ["plaster", "frame", "studs", "masonry"];
 function houseLook(S, kind, r) {
   const plaster = pickOf(r, S.plasters), frame = pickOf(r, S.frames), of = (how) => lookOf(S, how, plaster, frame);
   if (kind === "stone") return { ground: of("masonry"), upper: of("masonry") };
-  const up = kind === "jettied" ? pickW(r, { frame: 3, studs: 1 }) : pickW(r, S.upper);
+  // (a jettied house shows its frame -- but in a plastered town, Byzantium's or the Ottomans', its overhang is plastered too)
+  const up = kind === "jettied" && (S.upper.frame || S.upper.studs) ? pickW(r, { frame: 3, studs: 1 }) : pickW(r, S.upper);
   return { ground: of(kind === "jettied" && r() < .4 ? up : pickW(r, S.ground)), upper: of(up) };
 }
 // the nave's plan inside its walls (the church's own numbers: a rule's `within` is in the building's frame)
@@ -154,6 +162,7 @@ function churchFinish(S) {
   return { name: "church", building: "town", rules: [
     { parts: ["spire", "pyramid", "saddleback"], surface: "roof", ...spire },
     { parts: "onion", surface: "roof", pattern: "roofs/sheet metal", palette: "copper" },
+    { parts: "byz dome", surface: "roof", pattern: "roofs/sheet metal", palette: "lead" },
     { parts: ["nave roof", "chancel roof"], surface: "roof", ...S.roof },
     { parts: WOODWORK, pattern: "timber/wood", palette: S.wood },
     { parts: ["nave roof", "chancel roof"], side: "in", pattern: "timber/boards", palette: S.wood },
@@ -168,7 +177,7 @@ function churchFinish(S) {
 // the wall, its towers and its gatehouses: all the town's stone; roofs as the town's; the walk and the floors flagged
 function fortFinish(S) {
   return { name: "town wall", building: "town", rules: [
-    { parts: ["cone", "bell", "tent", "roof"], surface: "roof", ...S.roof },
+    { parts: ["cone", "bell", "tent", "roof"], surface: "roof", ...(S.fortRoof ?? S.roof) },
     { parts: ["upper floor", "platform"], surface: "floor", pattern: "timber/boards", palette: S.wood },
     { parts: ["kind:railing", "inner parapet", "inner parapet by the stair", "inner parapet past the stair"], pattern: "timber/wood", palette: S.wood },   // (the walk's and the stairs' balustrades: timber, on stone walls)
     { surface: "floor", pattern: "floors/flagstones", palette: S.stone },
@@ -178,17 +187,30 @@ function fortFinish(S) {
 // the farmyards (village/pig-yard, hen-yard, stable-yard: fence, gate, shed as components): wood and thatch in the
 // town's style; the fence's STYLE goes with the town's -- rails or picket in a timbered town, dykes in a stone one
 const YARD_WOOD = ["fence north west", "fence north east", "fence east", "fence south", "fence west", "gate", "shed",
-                   "fence north", "fence south west", "fence south east", "bench", "bench legs", "comb frame"];   // (the apiary's too)
-function yardFinish(S) {
+                   "fence north", "fence south west", "fence south east", "bench", "bench legs", "comb frame",   // (the apiary's too)
+                   "wire posts"];   // (the vineyard's, a farm kin dressed by the yard: no rule took them, so they were the default stone)
+export function yardFinish(S) {
   return { name: "farmyard", building: "town", open: true, rules: [   // (open: under the sky -- archmat.js: snow at any height)
     { parts: "shed", surface: "roof", pattern: "roofs/thatch", palette: "thatch" },
     { parts: ["plinth", "end plinths", "dyke", "coping", "trough", "bowl"], pattern: "stone/rubble", palette: S.stone },
     { parts: ["hay", "bales", "grain"], pattern: "roofs/thatch", palette: "thatch" },
-    { parts: ["wallow", "wallow rim", "slop", "floor"], pattern: "stone/sand", palette: "earth" },
+    { parts: ["wallow", "wallow rim", "slop"], pattern: "stone/sand", palette: "wallow" },   // (the pigs' trodden mud: warmer and wetter than the fields' earth -- 2026-12-03)
+    { parts: ["floor", "soil", "ground", "bund n", "bund s", "bund w", "bund e", "bund x", "bund z"], pattern: "stone/sand", palette: "earth" },   // (and the farm kin's soil, its sides too: the floor rule takes only a top)
     { parts: ["wallow wet"], pattern: "stone/sand", palette: "mud" },   // (the wallow's wet middle)
-    { parts: ["scratched"], pattern: "stone/sand", palette: "dust" },   // (the hen yard's bare ground: dry, paler than the wallow)
+    { parts: ["scratched", "scratched fringe", "scratched crumbs"], pattern: "stone/sand", palette: "dust" },   // (the hen yard's bare ground: dry, paler than the wallow)
     { parts: "shed", pattern: "timber/boards", palette: S.wood },   // (the sheds' walls: boards, after the hay, the floors and the ground -- the first rule that matches wins, and those are the sheds' own parts too -- the posts and fences below planed wood)
     { parts: YARD_WOOD, pattern: "timber/wood", palette: S.wood },
+    { surface: "floor", pattern: "stone/sand", palette: "earth" },
+  ] };
+}
+// a FARM BUILDING in the farmyard's own pairs (2026-11-30): the named stone parts in rubble, the wooden ones in the yard's
+// wood, a thatch roof, an earth floor -- the well (village/well: drum, rim, posts, windlass) and the dovecote
+function farmFinish(S, name, stone, wood) {
+  return { name, building: "town", open: true, rules: [
+    { parts: "roof", surface: "roof", pattern: "roofs/thatch", palette: "thatch" },
+    { parts: ["hay", "bales", "grain"], pattern: "roofs/thatch", palette: "thatch" },   // (the barn's bays: as the yard's hay)
+    { parts: stone, pattern: "stone/rubble", palette: S.stone },
+    { parts: wood, pattern: "timber/wood", palette: S.wood },
     { surface: "floor", pattern: "stone/sand", palette: "earth" },
   ] };
 }
@@ -201,7 +223,8 @@ function marketFinish(S) {
   ] };
 }
 const FENCE_STYLES = { timbered: ["rails", "rails", "picket", "wattle"], stone: ["stone", "stone", "rails"], brick: ["rails", "picket", "zigzag"], plastered: ["picket", "rails", "wattle"] };
-// the longhouse: thatch over an open roof space, timber-framed walls and gables, an earth floor, a boarded loft
+// the longhouse: thatch over an open roof space, timber-framed walls and gables, an earth floor; its frame, pot crane and
+// mangers in the town's wood, the cauldron's chain iron
 function longhouseFinish(S) {
   return { name: "longhouse", building: "town", rules: [
     { parts: "roof", surface: "roof", pattern: "roofs/thatch", palette: "thatch" },
@@ -209,7 +232,8 @@ function longhouseFinish(S) {
     { parts: "hay", pattern: "roofs/thatch", palette: "thatch" },
     { parts: "hearth", pattern: "stone/rubble", palette: S.stone },
     { parts: WOODWORK, pattern: "timber/wood", palette: S.wood },
-    { parts: ["aisle posts", "purlins", "tie beams", "wall plates", "king posts"], pattern: "timber/wood", palette: S.wood },
+    { parts: ["aisle posts", "purlins", "tie beams", "wall plates", "king posts", "pot crane", "pot arm", "mangers"], pattern: "timber/wood", palette: S.wood },
+    { parts: "pot chain", pattern: "materials/paint", palette: "iron" },
     { parts: "ash bed", pattern: "stone/sand", palette: "gravel" },
     { surface: "floor", pattern: "stone/sand", palette: "earth" },
     { parts: ["walls", "roof"], pattern: "timber/frame", palette: S.frames[0], align: "part" },   // (the roof's: its gables)
@@ -242,13 +266,37 @@ function periodStyle(seed, style, period) {
   const S = townStyle(seed, style);
   if (period?.houses) { S.tower = "merlons"; S.gate = "battlements"; }   // (the walls of an older town: battlements, no spires)
   if (period?.walls) S.masonry = { pattern: period.walls[0], palette: period.walls[1] };   // (its own masonry: mud brick, ashlar)
+  if (period?.fort) {   // (periods.json town `fort`: its wall's own tops -- Japan's hipped towers and roofed gates, no merlons, grey tiles)
+    const F = period.fort;
+    if (F.tower) S.tower = F.tower;
+    if (F.gate) S.gate = F.gate;
+    if (F.parapet) S.parapet = F.parapet;
+    if (F.roof) S.fortRoof = { pattern: F.roof[0], palette: F.roof[1] };
+  }
+  if (period?.churchTop) S.church = period.churchTop;   // (its church's top: Russia's onion, Byzantium's dome)
   return S;
 }
+// A PERIOD'S OWN BUILDINGS (periods.json town `inn`, `fountain`, `bank`): "village/<name>" -- a village asset of the period's
+// own, dressed by finishes/<name> -- in the place of the village's; the name, or null (none, or an inn that is a dwelling)
+export const OWN_KEYS = ["inn", "fountain", "bank"];   // (bank: a building on the town's river bank -- the ghat)
+// a civic building's finish IN THIS PERIOD (2026-12-03): periods.json town `finishes` { asset: its variant } -- one roofed
+// well, but Japan's with a wooden kerb under cedar shingles and China's in grey brick and tiles; one well platform, but the
+// Maya's limestone and Egypt's mud brick (finishes/<variant>.json, the same parts)
+export const finishName = (period, n) => period?.finishes?.[n] ?? n;
+export const ownAsset = (period, k) => { const v = period?.[k]; return typeof v === "string" && v.startsWith("village/") ? v.slice(8) : null; };
+
 // EVERY finish THIS town may use -- the same arguments as planTown's, before it is planned (archmat.js drawTilesAhead
 // draws their tiles while the map grows; the town is planned after it): its wall, market, yards, church, longhouse,
 // and its houses in every look and roof its style can give them -- or the period's dwellings
 export function townFinishes(seed, style = null, period = null) {
   const S = periodStyle(seed, style, period), out = [fortFinish(S), marketFinish(S), yardFinish(S), ...(period?.church === false ? [] : [churchFinish(S)])];
+  // (the farm buildings' finishes are the yard's tiles over again; the shrine's -- carpets, caihua, a candi's niches -- its own)
+  if (period?.shrine && SHRINES()[period.shrine]) out.push(SHRINES()[period.shrine].finish);
+  for (const c of period?.civic ?? []) { const f = ASSETS.get(`finishes/${finishName(period, c)}`); if (f) out.push(f); }   // (its civic buildings')
+  for (const k of OWN_KEYS) { const n = ownAsset(period, k), f = n && ASSETS.get(`finishes/${finishName(period, n)}`); if (f) out.push(f); }   // (its own inn, fountain)
+  if (period?.cemetery?.length && ASSETS.get("finishes/cemetery")) out.push(ASSETS.get("finishes/cemetery"));   // (its burial ground)
+  if (period?.mill && period.mill !== "watermill" && ASSETS.get(`finishes/${period.mill}`)) out.push(ASSETS.get(`finishes/${period.mill}`));   // (its own mill: the noria)
+  if (period?.houses && period.trades !== false && ASSETS.get(workshopFinish(period))) out.push(workshopDress(period, S));   // (a town of dwellings' workshops)
   if (period?.houses) return [...out, ...Object.keys(period.houses).map((name) => FINISHES[`dwellings/${name}`])];
   out.push(longhouseFinish(S));
   for (const roof of S.roofs) for (const plaster of S.plasters) for (const frame of S.frames) for (const how of HOWS) {
@@ -283,173 +331,17 @@ function houseSpec(kind, r, { trade = null, cellar = r() < .35, big = false } = 
   return { params, build };
 }
 
-// ---- THE PLAN -----------------------------------------------------------------------------------------------------
-// world: { seed, BUILDINGS, riverZ, riverHW, quayZ, BASIN, bridgeX, groundR, style (a STYLES name, or null), fits }
-// fits(x0, z0, x1, z1): whether a house, a farm's building or one of its plots may stand on that rectangle (a
-// landscape's land, index.html: its floor no more than 2 m off the ground anywhere under it, and dry) -- where it may
-// not, it is left out: as many houses and farms as the land has room for, and more farms where it has more (null:
-// every one, as the town has always been laid out)
-// returns { style, sites, routes, flats, guards } -- sites as index.html places them ({ key, x, z, bank }), routes as
-// paths.js lays them ({ w, pts }), flats as ground.js levels them
-// period: the world's period's town (assets/world/periods.json `town`): `houses` -- its dwellings by weight
-// (assets/architecture/dwellings) stand in the rows instead of the village's houses, also for the inn and the farms;
-// `church: false` -- none, and no cross on the market; `walls`: [pattern, palette] its stone buildings are laid in
-// `furnish`: the word its village houses are furnished under (assets/architecture/furnishing.json `swaps`)
-export function planTown({ seed, BUILDINGS, riverZ, riverHW, quayZ, BASIN, bridgeX, groundR, style = null, period = null, fits = null }) {
-  const S = periodStyle(seed, style, period), r = rng(seed * 13 + 5);
-  const DW = period?.houses ?? null;
-  const FURN = period?.furnish ? { furnish: period.furnish } : {};   // (the period's own furniture in the village's houses: furnishing.json `swaps`)
-  // a dwelling of the period, turned to face its street (`yaw`), its footprint along and across it
-  const dwellings = new Map();
-  const dwelling = (name, yaw) => {
-    const k = name + "|" + yaw;
-    if (!dwellings.has(k)) dwellings.set(k, archBuilding(`dwellings/${name}`, { params: { yaw } }));
-    return dwellings.get(k);
-  };
-  const sites = [], routes = [], flats = [], guards = [], left = { houses: 0, farms: 0, plots: 0 };   // (left: what found no ground to stand on)
-  const bank = (x) => riverZ(x) + riverHW(x);                       // the south bank line
-  const room = (def, X, Z) => {   // (a definition placed so its origin is at X, Z: whether its footprint fits)
-    if (!fits) return true;
-    const [ox, oz] = def.arch?.offset ?? [0, 0], [fw, fd] = def.footprint;
-    return fits(X - ox - fw / 2, Z - oz - fd / 2, X - ox + fw / 2, Z - oz + fd / 2);
-  };
-  const BR = BUILDINGS.bridge, xB = bridgeX;
-  const footS = riverZ(xB) + BR.halfL + BR.ramp;                    // where the bridge's south ramp meets the ground
-  // THE FRAME: the main street east-west 30m south of the bridge's foot, the south street 36m beyond, the south wall
-  // 26m beyond that; the west and east walls 62m and 70m from the bridge, open to the river at their north ends
-  const zM = footS + 30, zS2 = zM + 36, ZS = zS2 + 26;
-  const XW = xB - 62, XE = xB + 70;
-  const xL = xB - 31, xE2 = xB + 44;                                // the two lanes between the streets
-  const HW = 1.75;                                                  // a street's half width (the lanes 1.25)
-  let nKey = 0;
-  const key = (base) => `${base}${++nKey}`;
-  // PLACE a building so its definition's ORIGIN lands at (X, Z): archBuilding centres a site on its bounding box, so the
-  // site's middle is the origin moved by that box's offset (already in the turned frame)
-  const place = (k, def, X, Z, extra = {}) => {
-    BUILDINGS[k] = def;
-    const [ox, oz] = def.arch?.offset ?? [0, 0];
-    const s = { key: k, x: X - ox, z: Z - oz, bank: "south", ...extra };
-    sites.push(s);
-    return s;
-  };
-  const doorOut = (s, d, reach = 1.3) => {   // the point just outside a site's door (the villagers' `out`: village-life.js)
-    const [nx, nz] = doorNormal(d);
-    return [s.x + d.x + nx * reach, s.z + d.z + nz * reach];
-  };
-
-  // ---- the houses along a street: a ROW fills the free stretches of one side of it, house after house, eaves-drip
-  // alleys between them; `axis` "x" for a street running east-west at z = at, "z" for one north-south at x = at; `side`
-  // -1 the north (or west) side, +1 the south (or east); every house faces the street
-  const houses = [];
-  const row = ({ axis, at, side, from, to, gaps = [], hw = HW }) => {
-    const yaw = axis === "x" ? (side < 0 ? 0 : 180) : (side < 0 ? 90 : -90);
-    const free = [[from, to]];
-    for (const [a, b] of gaps) for (let i = free.length - 1; i >= 0; i--) {
-      const [u, v] = free[i];
-      if (b <= u || a >= v) continue;
-      free.splice(i, 1, ...[[u, a], [b, v]].filter(([p, q]) => q - p > 1));
-    }
-    for (const [u, v] of free) {
-      const mine = [];
-      let p = u;
-      for (let tries = 0; tries < 6;) {   // (a house that will not fit: another kind or size, a few times, then the stretch is full)
-        if (DW) {   // the period's dwelling: its footprint along the street and across it
-          const name = pickW(r, DW), def = dwelling(name, yaw), [fx, fz] = def.footprint;
-          const along = axis === "x" ? fx : fz, across = axis === "x" ? fz : fx, w = along + .6;
-          if (p + w > v) { tries++; continue; }
-          mine.push({ kind: name, def, depth: across / 2, spec: { params: { W: along, D: across } }, axis, at, side, yaw, along: p + w / 2, hw });
-          p += w + between(r, .8, 2.4);
-          continue;
-        }
-        const kind = pickW(r, S.houses), spec = houseSpec(kind, r);
-        const w = spec.params.W + 2 * .4;                                 // (its roof's verge each side)
-        if (p + w > v) { tries++; continue; }
-        mine.push({ kind, spec, axis, at, side, yaw, along: p + w / 2, hw });
-        p += w + between(r, .3, 1.2) + (r() < .12 ? 2.2 : 0);           // an eaves-drip alley, now and then a passage to the yards
-      }
-      const spare = Math.max(0, v - (mine.length ? mine[mine.length - 1].along + mine[mine.length - 1].spec.params.W / 2 + .4 : u));
-      mine.forEach((h, i) => { h.along += spare * (i + .5) / mine.length; });   // (what is left over, shared out between them)
-      houses.push(...mine);
-    }
-  };
-  // the square: north of the main street at the bridge's head, east of the bridge street
-  const SQ = { x0: xB + HW + 1.5, x1: xB + 36, z0: footS + 3, z1: zM - HW - 1 };
-  // the church: south of the main street facing the square, its tower (and door) toward the bridge street
-  const CH = { x0: xB + HW + 1, x1: xB + 42, z0: zM + HW, z1: zM + 24 };
-  // THE INN on the square's east side, facing it; a house of the eaves kind at its largest
-  const INN = { W: 11, D: 9.5 };
-  const lane = (x) => [x - 3, x + 3];
-  row({ axis: "x", at: zM, side: -1, from: XW + 9, to: xB - HW - 1, gaps: [] });                                  // main street, north, west of the bridge
-  row({ axis: "x", at: zM, side: -1, from: SQ.x1 + INN.D + 3.5, to: XE - 9 });                                  // ...east of the square and the inn
-  row({ axis: "x", at: zM, side: 1, from: XW + 9, to: XE - 9, gaps: [lane(xL), [xB - HW - 1, CH.x1], lane(xE2)] });   // main street, south
-  row({ axis: "x", at: zS2, side: -1, from: XW + 9, to: XE - 9, gaps: [lane(xL), [xB - HW - 1, xB + HW + 1], lane(xE2)] });   // south street, north
-  row({ axis: "x", at: zS2, side: 1, from: XW + 9, to: XE - 9, gaps: [[xB - HW - 1, xB + HW + 1]] });                  // south street, south
-  // the bridge street's west side, between the ramp's foot and the main street's corner house
-  const corner = Math.max(...houses.filter((h) => h.at === zM && h.side < 0 && h.along < xB).map((h) => h.spec.params.D + 2 * (h.spec.params.j ?? 0)), 10);
-  row({ axis: "z", at: xB, side: -1, from: footS + 2, to: zM - HW - 1.2 - corner - 1.5 });
-  // THE TRADES: shop fronts on the main street and the bridge street, one trade a house (a house 7m across or more: the
-  // arch and the trade's furniture want the room) -- the same house, its ground storey opened to the street
-  const shops = DW ? [] : some(r, houses.filter((h) => (h.at === zM || h.axis === "z") && h.spec.params.W >= 7), TRADES.length - 1);   // (a dwelling has no shop front)
-  TRADES.filter((t) => t !== "tavern-room").forEach((t, i) => {
-    const h = shops[i]; if (!h) return;
-    h.spec.build = h.spec.build.filter((b) => b !== "windows 0 front")   // (no shutters in the shop's arch: the front windows went with the wall)
-      .map((b) => b === "walls 0" ? "walls 0 shop" : b === "door" ? "door shop" : b).concat("trade " + t, "sign " + t);
-    h.trade = t;
-  });
-  // build them: each its own definition (params, build list, turned to its street), finished in the style
-  for (const h of houses) {
-    const P = h.spec.params, depth = h.def ? h.depth : P.D / 2 + (P.j ?? 0);   // (the jetty over the street on the upper storeys)
-    const set = h.hw + 1.2 + depth;                          // front wall 1.2m back from the street's edge
-    const [X, Z] = h.axis === "x" ? [h.along, h.at + h.side * set] : [h.at + h.side * set, h.along];
-    // (QUOINS up the corners of a plastered or stone house -- not a framed one: drawn after its look)
-    const look = h.def ? null : houseLook(S, h.kind, r);
-    const quoins = look && h.kind !== "jettied" && ![look.ground, look.upper].some((l) => l.pattern.startsWith("timber/")) ? ["quoins", "quoins b"] : [];
-    const plinth = h.kind === "stone" || h.def ? [] : [h.trade ? "plinth shop" : "plinth"];   // (a plinth of rough stone at the foot: not under a stone house)
-    const def = h.def ?? archBuilding(`village/${h.kind}-house`, { name: h.trade ? SHOP_NAMES[h.trade] : "Town house",
-      params: { ...P, ...FURN, yaw: h.yaw, build: [...h.spec.build, ...quoins, ...plinth] }, finish: houseFinish(S, { ...look, roof: roofAt(S, X, Z) }) });
-    if (!room(def, X, Z)) { left.houses++; continue; }
-    const s = place(key(h.trade ?? "house"), def, X, Z, { home: true, ...(h.trade ? { trade: h.trade } : {}) });   // (a shop's trade: a lamp by its door, nightglow.js)
-    const d = def.doors?.[0];
-    if (d) {   // its door on the street
-      const o = doorOut(s, d, 1.3);
-      routes.push({ w: 1.2, pts: [h.axis === "x" ? [o[0], h.at] : [h.at, o[1]], o] });
-    }
-  }
-  {   // the inn: the eaves house at its largest, a cellar, the tavern room in front, facing the square (west)
-    const spec = houseSpec("eaves", r, { trade: "tavern-room", cellar: true, big: true });
-    Object.assign(spec.params, { W: INN.W, D: INN.D });
-    // (a town of the period's dwellings: its inn one of them -- the guests still eat there)
-    const def = DW ? dwelling(pickW(r, DW), -90) : archBuilding("village/eaves-house", { name: "The Bridge Inn", params: { ...spec.params, ...FURN, yaw: -90, build: spec.build },
-      finish: houseFinish(S, houseLook(S, "eaves", r)) });
-    const X = SQ.x1 + 1.2 + (DW ? def.footprint[0] : INN.D) / 2, Z = (SQ.z0 + SQ.z1) / 2;
-    const s = place("tavern", def, X, Z, { home: true, role: "inn" });
-    if (def.doors?.[0]) { const o = doorOut(s, def.doors[0], 1.3); routes.push({ w: 2, pts: [[o[0], zM], o] }); }   // along the square's east side from the main street
-  }
-  if (period?.church !== false) {   // the church: its west end (the tower) 3m from the bridge street, its north side (the nave's eave) 2.5m from the main street
-    const def = archBuilding("village/church", { name: "Church", params: { build: churchBuild(S.church) }, finish: churchFinish(S) });
-    BUILDINGS.church = def;
-    const s = { key: "church", x: CH.x0 + 3 + def.footprint[0] / 2, z: zM + HW + 2.5 + def.footprint[1] / 2, bank: "south", role: "church" };
-    sites.push(s);
-    const o = doorOut(s, def.doors[0], 1.3);
-    routes.push({ w: 2, pts: [[xB, o[1]], o] });
-  }
-  // the market and the fountain on the square (the village's own: stalls, the market cross, the fountain's bard)
-  // (assets/architecture/village/market: the stalls are items; no cross in a town with no church)
-  const noCross = (ASSETS.get("architecture/village/market")?.build ?? []).filter((b) => !b.startsWith("cross"));
-  BUILDINGS.market = archBuilding("village/market", { name: "Market", finish: marketFinish(S), ...(period?.church === false && noCross.length ? { params: { build: noCross } } : {}) });
-  place("market", BUILDINGS.market, SQ.x0 + 9, (SQ.z0 + SQ.z1) / 2 - 1.5, { square: true });
-  place("fountain", BUILDINGS.fountain, SQ.x1 - 7, (SQ.z0 + SQ.z1) / 2 + 2, { square: true });
-  routes.push({ w: 2, pts: [[SQ.x1 - 7, zM], [SQ.x1 - 7, (SQ.z0 + SQ.z1) / 2 + 6.3]] });   // from the main street to the fountain's paving
-  // the fisherman's hut on the bank, east of the square (its jetty over the water)
-  { const fp = BUILDINGS.fisherHut.footprint, x = xB + 53; sites.push({ key: "fisherHut", x, z: bank(x) + 1 + fp[1] / 2, bank: "south" }); }
-
-  // ---- THE WALL RING: west, south and east, open to the river; a gatehouse on each street that leaves the town, a
-  // round tower at each corner and at each river end and between, every stretch at most 34m. The walk runs along the
-  // top all the way round: behind the towers (their doors face the town) and through the gatehouses' upper storeys;
-  // a flight climbs to it beside each gate. A tower BETWEEN flanks the wall as they were built: out from its field
-  // face, its back where the field parapet's inside runs, so the walk passes it full width, the field parapet running
-  // into it and the town-side balustrade on unbroken (astride the wall it took half the walk, both parapets stopped
-  // short of it). The corner and river-end towers stay astride: they close the wall's turn and its end.
+// ---- THE WALL RING: west, south and east, open to the river; a gatehouse on each street that leaves the town, a
+// round tower at each corner and at each river end and between, every stretch at most 34m. The walk runs along the
+// top all the way round: behind the towers (their doors face the town) and through the gatehouses' upper storeys;
+// a flight climbs to it beside each gate. A tower BETWEEN flanks the wall as they were built: out from its field
+// face, its back where the field parapet's inside runs, so the walk passes it full width, the field parapet running
+// into it and the town-side balustrade on unbroken (astride the wall it took half the walk, both parapets stopped
+// short of it). The corner and river-end towers stay astride: they close the wall's turn and its end.
+// Called by planTown with its frame (XW, XE: the west and east wall lines; ZS: the south wall; zM: the main street;
+// xB: the bridge street), its place / key, its guards list (the gates' watch goes into it) and the river bank line;
+// returns { walkIn } (the frame's: the wall-walk's middle in from the wall's line -- whether or not the town is walled).
+function buildTownWall({ period, S, place, key, guards, bank, XW, XE, ZS, zM, xB }) {
   const G = { W: 7.6, D: 8.4 };
   const TP = archAssembly("village/wall-tower").params, WP = archAssembly("village/wall").params;
   const ASTRIDE = 3.3, FLANK = WP.T / 2 - WP.fp + TP.R;   // (the towers' centres out from the wall's line; fp: the field parapet's thickness)
@@ -483,11 +375,12 @@ export function planTown({ seed, BUILDINGS, riverZ, riverHW, quayZ, BASIN, bridg
       if (e0 === "corner" || e0 === "flank") e0 += "0";
       const [a, b] = flip ? [e1, e0] : [e0, e1], len = t1 - t0;
       const p = { len, pa: stop[a][0], pb: stop[b][0], ia: stop[a][1], ib: stop[b][1], ka: stop[a][2], kb: stop[b][2], yaw };
-      let build = ["body", "parapet", "inner parapet"];
+      const para = S.parapet === "plain" ? "parapet plain" : "parapet";
+      let build = ["body", para, "inner parapet"];
       if (stair) {   // the flight climbs toward the gate, its landing 1m short of it
         const Lf = Math.round(6 / .19) * .28, toB = (stair === "b") !== flip;
         p.sx = toB ? len / 2 - p.ib - Lf - 1.3 - 1.0 : -len / 2 + p.ia + 1.0;
-        build = ["body", "parapet", "inner parapet by the stair", "inner parapet past the stair", "stair"];
+        build = ["body", para, "inner parapet by the stair", "inner parapet past the stair", "stair"];
       }
       const def = archBuilding("village/wall", { name: "Town wall", params: { ...p, build }, finish: fort });
       // (a lookout on the walk's middle, looking over the low town-side parapet: the palace's paintings)
@@ -509,13 +402,307 @@ export function planTown({ seed, BUILDINGS, riverZ, riverHW, quayZ, BASIN, bridg
       run(g + G.W / 2, L, "gate", c1 ? "corner" : "tower", null);
     }
   };
-  const nW = bank(XW) + 6, nE = bank(XE) + 6;                       // the river ends: a tower 6m in from the bank
-  tower(XW, nW, -90); tower(XE, nE, 90);
-  tower(XW, ZS, -45); tower(XE, ZS, 45);                             // the corners
-  side([XW, nW], [XW, ZS], -90, false, true, zM - nW, true);           // west, the gate on the main street (watched)
-  side([XW, ZS], [XE, ZS], 0, true, true, xB - XW, true);             // south, the gate on the bridge street
-  side([XE, ZS], [XE, nE], 90, true, false, ZS - zM, true);            // east, the gate on the main street
-  gate(XW, zM, -90, true); gate(xB, ZS, 0, false); gate(XE, zM, 90, true);
+  // (a period whose towns were never walled -- the modern one: its town's `ring: false`, assets/world/periods.json --
+  //  has none: no towers, no gates, so no watch either; the streets run out into the country as before)
+  if (period?.ring !== false) {
+    const nW = bank(XW) + 6, nE = bank(XE) + 6;                     // the river ends: a tower 6m in from the bank
+    tower(XW, nW, -90); tower(XE, nE, 90);
+    tower(XW, ZS, -45); tower(XE, ZS, 45);                           // the corners
+    side([XW, nW], [XW, ZS], -90, false, true, zM - nW, true);         // west, the gate on the main street (watched)
+    side([XW, ZS], [XE, ZS], 0, true, true, xB - XW, true);           // south, the gate on the bridge street
+    side([XE, ZS], [XE, nE], 90, true, false, ZS - zM, true);          // east, the gate on the main street
+    gate(XW, zM, -90, true); gate(xB, ZS, 0, false); gate(XE, zM, 90, true);
+  }
+  return { walkIn: (WP.fp - WP.ri) / 2 };
+}
+
+// THE FARMS over the river (assets/world/farms.json): their LAYOUT -- each farmstead's anchor, offset and rows of plots --
+// and the KIN a period swaps in for a plot (periods.json town `farm`), built from the town's style and its yards' finish;
+// `farm` -- land the farmers work (a crop field's `crop`, the orchard's `plants`, say the same)
+const FARMS_DOC = () => ASSETS.get("world/farms") ?? { layout: [], kin: {} };
+// THE PLOTS a period's farms hold (2026-12-01, out of planTown): world/farms.json's layout -- the outer farms (`more`)
+// only where the land has the room (`fits`) -- each row's plots less the period's `without`, each swapped for its
+// `farm` kin, the orchard for the period's own grove ("orchardGrove": its `orchard`), the rows left empty dropped.
+// [{ dx, from, more, plots: [[key, key?], ...] }] -- what planTown lays out, and what build/periodcheck.mjs judges.
+export function farmPlots(period, fits = true) {
+  const OR = period?.orchard;
+  return farmLayout().filter((F) => fits || !F.more)
+    .map((F) => ({ ...F, plots: F.plots.map((q) => q.filter((k) => !period?.without?.includes(k)).map((k) => period?.farm?.[k] ?? (OR && k === "orchard" ? "orchardGrove" : k))).filter((q) => q.length) }));
+}
+// THE FARMS' BUILDINGS (2026-12-01, out of planTown), into BUILDINGS: the period's orchard grove (a copy of the
+// village orchard in the period's trees -- an olive grove in Greece, dates on the Nile, cacao with the Maya -- under
+// its name; a tree [species, k] grown k times the orchard's height; "orchardGrove": still an orchard to the world -- no
+// roof, no wall rects: the /orchard/ tests --, made from the cached orchard, architecture.js LAND), the hives, the
+// well, every farm kin the plots name, the dovecote, the haystacks and the three yards -- each yard's fence drawn by
+// `r` from the period's `fences` (else the town's kind's), in that order: the town's draws after it depend on it.
+export function buildFarmBuildings(BUILDINGS, period, S, r, farms) {
+  const OR = period?.orchard;
+  if (OR) {
+    const o = BUILDINGS.orchard, T = OR.trees.map((t) => (Array.isArray(t) ? t : [t, 1]));
+    BUILDINGS.orchardGrove = { ...o, name: OR.name, plants: o.plants.map((p, i) => { const [species, k] = T[i % T.length]; return { ...p, species, height: p.height * k }; }) };
+  }
+  const yf = yardFinish(S);
+  BUILDINGS.apiary = archBuilding("village/apiary", { name: "Beekeeper's garden", finish: yf });
+  BUILDINGS.well = archBuilding("village/well", { name: "Well", finish: farmFinish(S, "well", ["well wall", "well rim"], ["posts", "windlass", "crank", "rope"]) });
+  for (const k of new Set(farms.flatMap((F) => F.plots.flat()))) if (farmKin()[k]) BUILDINGS[k] = buildFarmKin(k, S, yf);
+  BUILDINGS.dovecote = archBuilding("village/dovecote", { name: "Dovecote", finish: farmFinish(S, "dovecote", ["tower wall", "ledge"], ["door", "lantern"]) });
+  BUILDINGS.haystacks = archBuilding("village/haystacks", { name: "Haystacks", finish: yf });   // (its stacks the farmyard's `hay`, thatch)
+  for (const [k, doc, name] of [["pigYard", "village/pig-yard", "Pig yard"], ["henYard", "village/hen-yard", "Hen yard"], ["stableYard", "village/stable-yard", "Stable yard"]]) {
+    const styles = period?.fences ?? FENCE_STYLES[S.kind] ?? FENCE_STYLES.timbered;   // (the period's own: periods.json town `fences`; the fence and the bench: the yards' wood)
+    BUILDINGS[k] = archBuilding(doc, { name, params: { fence: styles[Math.floor(r() * styles.length)] }, finish: yf });
+  }
+}
+export const farmLayout = () => FARMS_DOC().layout;
+export const farmKin = () => FARMS_DOC().kin;
+export function buildFarmKin(k, S, yf) {
+  const K = farmKin()[k];
+  // (its finish: none -- the yard's; a finish asset's path; or { stone, wood } -- the farm buildings' over those parts)
+  const finish = typeof K.finish === "string" ? ASSETS.get(K.finish) : K.finish ? farmFinish(S, K.asset, K.finish.stone ?? [], K.finish.wood ?? []) : yf;
+  const def = archBuilding(`village/${K.asset}`, { name: K.name, finish });
+  return K.farm ? { ...def, farm: true } : def;
+}
+// ---- THE PLAN -----------------------------------------------------------------------------------------------------
+// world: { seed, BUILDINGS, riverZ, riverHW, quayZ, BASIN, bridgeX, groundR, style (a STYLES name, or null), fits }
+// fits(x0, z0, x1, z1): whether a house, a farm's building or one of its plots may stand on that rectangle (a
+// landscape's land, index.html: its floor no more than 2 m off the ground anywhere under it, and dry) -- where it may
+// not, it is left out: as many houses and farms as the land has room for, and more farms where it has more (null:
+// every one, as the town has always been laid out)
+// returns { style, sites, routes, flats, guards } -- sites as index.html places them ({ key, x, z, bank }), routes as
+// paths.js lays them ({ w, pts }), flats as ground.js levels them
+// period: the world's period's town (assets/world/periods.json `town`): `houses` -- its dwellings by weight
+// (assets/architecture/dwellings) stand in the rows instead of the village's houses, also for the inn and the farms;
+// `church: false` -- none, and no cross on the market; `ring: false` -- no town wall, towers, gates or watch; `inn`: the dwelling the inn is; `walls`: [pattern, palette] its stone buildings are laid in
+// `furnish`: the word its village houses are furnished under (assets/architecture/furnishing.json `swaps`)
+// THE BUILDINGS OF A STREET PLOT, each turned to face its street (`yaw`) and built once for each turn (2026-12-01, out
+// of planTown): `dwelling(name, yaw)` a dwelling of the period (assets/architecture/dwellings), `civicDef(name, yaw)` a
+// civic building in its finish (village/<name>, finishes/<name>), `workshop(trade, yaw)` the open-fronted
+// village/workshop with the trade's room and sign, dressed as the period's workshops (workshopDress) -- each tried plot
+// after plot until one fits, so the same turn is asked for again and again.
+function streetBuilders(period, S) {
+  const turned = new Map(), once = (k, make) => { if (!turned.has(k)) turned.set(k, make()); return turned.get(k); };
+  return {
+    dwelling: (name, yaw) => once(`dwellings/${name}|${yaw}`, () => archBuilding(`dwellings/${name}`, { params: { yaw } })),
+    civicDef: (name, yaw) => once(`village/${name}|${yaw}`, () => archBuilding(`village/${name}`, { finish: ASSETS.get(`finishes/${finishName(period, name)}`), params: { yaw } })),
+    workshop: (t, yaw) => once(`workshop|${t}|${yaw}`, () => archBuilding("village/workshop", { name: SHOP_NAMES[t], finish: workshopDress(period, S),
+      params: { yaw, build: ["hall", "floor", "door", `trade ${t}`, `sign ${t}`] } })),
+  };
+}
+export function planTown({ seed, BUILDINGS, riverZ, riverHW, quayZ, BASIN, bridgeX, groundR, style = null, period = null, fits = null }) {
+  const S = periodStyle(seed, style, period), r = rng(seed * 13 + 5);
+  const DW = period?.houses ?? null;
+  const FURN = period?.furnish ? { furnish: period.furnish } : {};   // (the period's own furniture in the village's houses: furnishing.json `swaps`)
+  // THE CIVIC BUILDINGS (periods.json town `civic`: a bath house -- the hamam, a balneum, the banya, the sento --, a
+  // ballcourt, a granary): each in the first street plot it fits, turned to its street like a dwelling (village/<name>,
+  // its finish finishes/<name>), in the order given; `civicQ` what is still to place, `civicOf` the house each took
+  // (2026-12-01: the LARGEST FIRST, by footprint area -- each takes the first plot with the room, so a small one ahead of
+  //  a large one took the plot only the large one fitted: the 11 x 10 m han behind the hamam and the sebil found none.
+  //  The list's order no longer decides what fits; equal ones keep it)
+  const { dwelling, civicDef, workshop } = streetBuilders(period, S);
+  const area = (n) => { const [fx, fz] = civicDef(n, 0).footprint; return fx * fz; };
+  const civicQ = [...(period?.civic ?? [])].map((n, i) => [n, area(n), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(([n]) => n), civicOf = new Map();
+  // THE WORKSHOPS of a town of dwellings (a dwelling has no shop front): the period's `trades` (false: none), else
+  // DW_TRADES -- each an open-fronted village/workshop with the trade's room, in a street plot after the civic buildings
+  const tradeQ = DW && period?.trades !== false ? [...(period?.trades ?? DW_TRADES)] : [];
+
+  const sites = [], routes = [], flats = [], guards = [], left = { houses: 0, farms: 0, plots: 0 };   // (left: what found no ground to stand on)
+  const bank = (x) => riverZ(x) + riverHW(x);                       // the south bank line
+  const room = (def, X, Z) => {   // (a definition placed so its origin is at X, Z: whether its footprint fits)
+    if (!fits) return true;
+    const [ox, oz] = def.arch?.offset ?? [0, 0], [fw, fd] = def.footprint;
+    return fits(X - ox - fw / 2, Z - oz - fd / 2, X - ox + fw / 2, Z - oz + fd / 2);
+  };
+  const BR = BUILDINGS.bridge, xB = bridgeX;
+  const footS = riverZ(xB) + BR.halfL + BR.ramp;                    // where the bridge's south ramp meets the ground
+  // THE FRAME: the main street east-west 30m south of the bridge's foot, the south street 36m beyond, the south wall
+  // 26m beyond that; the west and east walls 62m and 70m from the bridge, open to the river at their north ends
+  const zM = footS + 30, zS2 = zM + 36, ZS = zS2 + 26;
+  const XW = xB - 62, XE = xB + 70;
+  const xL = xB - 31, xE2 = xB + 44;                                // the two lanes between the streets
+  const HW = 1.75;                                                  // a street's half width (the lanes 1.25)
+  let nKey = 0;
+  const key = (base) => `${base}${++nKey}`;
+  // PLACE a building so its definition's ORIGIN lands at (X, Z): archBuilding centres a site on its bounding box, so the
+  // site's middle is the origin moved by that box's offset (already in the turned frame)
+  const place = (k, def, X, Z, extra = {}) => {
+    BUILDINGS[k] = def;
+    const [ox, oz] = def.arch?.offset ?? [0, 0];
+    const s = { key: k, x: X - ox, z: Z - oz, bank: "south", ...extra };
+    sites.push(s);
+    return s;
+  };
+  // ...where its footprint has the room (room), else counted in `left.plots` and null: a plot of the open land
+  const placeIf = (k, def, X, Z, extra) => room(def, X, Z) ? place(k, def, X, Z, extra) : (left.plots++, null);
+  const doorOut = (s, d, reach = 1.3) => {   // the point just outside a site's door (the villagers' `out`: village-life.js)
+    const [nx, nz] = doorNormal(d);
+    return [s.x + d.x + nx * reach, s.z + d.z + nz * reach];
+  };
+
+  // ---- the houses along a street: a ROW fills the free stretches of one side of it, house after house, eaves-drip
+  // alleys between them; `axis` "x" for a street running east-west at z = at, "z" for one north-south at x = at; `side`
+  // -1 the north (or west) side, +1 the south (or east); every house faces the street; `deep` the most a period's
+  // dwelling may reach back from the street's edge (a row behind it, a wall) -- a deeper one is passed over for another
+  const houses = [];
+  const row = ({ axis, at, side, from, to, gaps = [], hw = HW, deep = Infinity }) => {
+    const yaw = axis === "x" ? (side < 0 ? 0 : 180) : (side < 0 ? 90 : -90);
+    const free = [[from, to]];
+    for (const [a, b] of gaps) for (let i = free.length - 1; i >= 0; i--) {
+      const [u, v] = free[i];
+      if (b <= u || a >= v) continue;
+      free.splice(i, 1, ...[[u, a], [b, v]].filter(([p, q]) => q - p > 1));
+    }
+    for (const [u, v] of free) {
+      const mine = [];
+      let p = u;
+      for (let tries = 0; tries < 6;) {   // (a house that will not fit: another kind or size, a few times, then the stretch is full)
+        if (DW) {   // the period's dwelling: its footprint along the street and across it
+          // (a civic building still to place: the FIRST of the queue with the room here, not only its head -- one that
+          //  fits nowhere on this stretch no longer keeps the others off it)
+          const fitsHere = (d) => { const [fx, fz] = d.footprint, al = axis === "x" ? fx : fz, ac = axis === "x" ? fz : fx; return p + al + .6 <= v && 1.2 + ac <= deep; };
+          const ci = civicQ.findIndex((n) => fitsHere(civicDef(n, yaw)));
+          const civic = civicQ.length ? civicQ[Math.max(ci, 0)] : undefined, trade = civic ? null : tradeQ[0] ?? null, name = civic ?? (trade ? "workshop" : pickW(r, DW));
+          const def = civic ? civicDef(civic, yaw) : trade ? workshop(trade, yaw) : dwelling(name, yaw), [fx, fz] = def.footprint;
+          const along = axis === "x" ? fx : fz, across = axis === "x" ? fz : fx, w = along + .6;
+          if (p + w > v || 1.2 + across > deep) { tries++; continue; }
+          mine.push({ kind: name, def, depth: across / 2, spec: { params: { W: along, D: across } }, axis, at, side, yaw, along: p + w / 2, hw });
+          if (civic) civicOf.set(mine[mine.length - 1], civicQ.splice(civicQ.indexOf(civic), 1)[0]);
+          else if (trade) mine[mine.length - 1].trade = tradeQ.shift();
+          p += w + between(r, .8, 2.4);
+          continue;
+        }
+        const kind = pickW(r, S.houses), spec = houseSpec(kind, r);
+        const w = spec.params.W + 2 * .4;                                 // (its roof's verge each side)
+        if (p + w > v) { tries++; continue; }
+        mine.push({ kind, spec, axis, at, side, yaw, along: p + w / 2, hw });
+        p += w + between(r, .3, 1.2) + (r() < .12 ? 2.2 : 0);           // an eaves-drip alley, now and then a passage to the yards
+      }
+      const spare = Math.max(0, v - (mine.length ? mine[mine.length - 1].along + mine[mine.length - 1].spec.params.W / 2 + .4 : u));
+      mine.forEach((h, i) => { h.along += spare * (i + .5) / mine.length; });   // (what is left over, shared out between them)
+      houses.push(...mine);
+    }
+  };
+  // the square: north of the main street at the bridge's head, east of the bridge street
+  const SQ = { x0: xB + HW + 1.5, x1: xB + 36, z0: footS + 3, z1: zM - HW - 1 };
+  // the church: south of the main street facing the square, its tower (and door) toward the bridge street
+  const CH = { x0: xB + HW + 1, x1: xB + 42, z0: zM + HW, z1: zM + 24 };
+  // THE INN on the square's east side, facing it; a house of the eaves kind at its largest
+  const INN = { W: 11, D: 9.5 };
+  const lane = (x) => [x - 3, x + 3];
+  row({ axis: "x", at: zM, side: -1, from: XW + 9, to: xB - HW - 1, gaps: [] });                                  // main street, north, west of the bridge
+  // (a period's named inn -- the modern block over the cafe -- its own depth across the square's east side; else the eaves house's)
+  // (`inn` names a dwelling, or a village asset of its own -- "village/thermopolium" -- dressed by finishes/<name>)
+  const OWN_INN = !!ownAsset(period, "inn");   // (an inn of its own stands in any town, of dwellings or not)
+  const innDef = (yaw) => OWN_INN ? civicDef(ownAsset(period, "inn"), yaw) : dwelling(period.inn, yaw);
+  const innD = (DW || OWN_INN) && period.inn ? Math.max(INN.D, innDef(-90).footprint[0]) : INN.D;
+  row({ axis: "x", at: zM, side: -1, from: SQ.x1 + innD + 3.5, to: XE - 9 });                                   // ...east of the square and the inn
+  // (the block between the two streets: two rows back to back, half its depth each -- but a period's deep house, a
+  //  domus or a siheyuan, may run through it from the main street, and the south street's row leaves a gap behind it)
+  const BLOCK = zS2 - zM - 2 * HW, half = BLOCK / 2 - .5;
+  row({ axis: "x", at: zM, side: 1, from: XW + 9, to: XE - 9, gaps: [lane(xL), [xB - HW - 1, CH.x1], lane(xE2)], deep: BLOCK - 2.4 });   // main street, south
+  const through = houses.filter((h) => h.at === zM && h.side > 0 && h.def && 1.2 + 2 * h.depth > half)
+    .map((h) => [h.along - h.spec.params.W / 2 - 1, h.along + h.spec.params.W / 2 + 1]);
+  row({ axis: "x", at: zS2, side: -1, from: XW + 9, to: XE - 9, gaps: [lane(xL), [xB - HW - 1, xB + HW + 1], lane(xE2), ...through], deep: half });   // south street, north
+  row({ axis: "x", at: zS2, side: 1, from: XW + 9, to: XE - 9, gaps: [[xB - HW - 1, xB + HW + 1]], deep: ZS - zS2 - HW - 3 });                  // south street, south (the wall behind)
+  // the bridge street's west side, between the ramp's foot and the main street's corner house
+  const corner = Math.max(...houses.filter((h) => h.at === zM && h.side < 0 && h.along < xB).map((h) => h.spec.params.D + 2 * (h.spec.params.j ?? 0)), 10);
+  row({ axis: "z", at: xB, side: -1, from: footS + 2, to: zM - HW - 1.2 - corner - 1.5 });
+  // (a town of town houses gives up a house on the main street for each civic building: the first whose plot has the room
+  //  -- between its neighbours along the street, no deeper than the house)
+  if (!DW) {
+    const row0 = houses.filter((h) => h.at === zM && h.axis === "x").sort((a, b) => a.along - b.along);
+    for (let i = 0; i < row0.length && civicQ.length; i++) {
+      const h = row0[i], same = (q) => q.side === h.side, prev = row0.slice(0, i).reverse().find(same), next = row0.slice(i + 1).find(same);
+      if (civicOf.has(prev) || civicOf.has(next)) continue;
+      const lo = prev ? prev.along + prev.spec.params.W / 2 + .4 : -Infinity, hi = next ? next.along - next.spec.params.W / 2 - .4 : Infinity;
+      const room = (d) => { const [fx, fz] = d.footprint; return h.along - fx / 2 - .3 >= lo && h.along + fx / 2 + .3 <= hi && fz <= h.spec.params.D + .5; };
+      const k = civicQ.findIndex((n) => room(civicDef(n, h.yaw)));   // (the first of the queue this house has the room for)
+      if (k < 0) continue;
+      const def = civicDef(civicQ[k], h.yaw);
+      Object.assign(h, { def, kind: civicQ[k], depth: def.footprint[1] / 2 }); civicOf.set(h, civicQ.splice(k, 1)[0]);
+    }
+  }
+
+  // THE TRADES: shop fronts on the main street and the bridge street, one trade a house (a house 7m across or more: the
+  // arch and the trade's furniture want the room) -- the same house, its ground storey opened to the street
+  const shops = DW ? [] : some(r, houses.filter((h) => !civicOf.has(h) && (h.at === zM || h.axis === "z") && h.spec.params.W >= 7), TRADES.length - 1);   // (a dwelling has no shop front)
+  TRADES.filter((t) => t !== "tavern-room").forEach((t, i) => {
+    const h = shops[i]; if (!h) return;
+    h.spec.build = h.spec.build.filter((b) => b !== "windows 0 front")   // (no shutters in the shop's arch: the front windows went with the wall)
+      .map((b) => b === "walls 0" ? "walls 0 shop" : b === "door" ? "door shop" : b).concat("trade " + t, "sign " + t);
+    h.trade = t;
+  });
+  // build them: each its own definition (params, build list, turned to its street), finished in the style
+  for (const h of houses) {
+    const P = h.spec.params, depth = h.def ? h.depth : P.D / 2 + (P.j ?? 0);   // (the jetty over the street on the upper storeys)
+    const set = h.hw + 1.2 + depth;                          // front wall 1.2m back from the street's edge
+    const [X, Z] = h.axis === "x" ? [h.along, h.at + h.side * set] : [h.at + h.side * set, h.along];
+    // (QUOINS up the corners of a plastered or stone house -- not a framed one: drawn after its look)
+    const look = h.def ? null : houseLook(S, h.kind, r);
+    const quoins = look && h.kind !== "jettied" && ![look.ground, look.upper].some((l) => l.pattern.startsWith("timber/")) ? ["quoins", "quoins b"] : [];
+    const plinth = h.kind === "stone" || h.def ? [] : [h.trade ? "plinth shop" : "plinth"];   // (a plinth of rough stone at the foot: not under a stone house)
+    const def = h.def ?? archBuilding(`village/${h.kind}-house`, { name: h.trade ? SHOP_NAMES[h.trade] : "Town house",
+      params: { ...P, ...FURN, yaw: h.yaw, build: [...h.spec.build, ...quoins, ...plinth] }, finish: houseFinish(S, { ...look, roof: roofAt(S, X, Z) }) });
+    if (!room(def, X, Z)) { left.houses++; continue; }
+    const s = civicOf.has(h) ? place(civicOf.get(h), def, X, Z, { role: "civic" })   // (no one's home: the bathers, the players come and go)
+                           : place(key(h.trade ?? "house"), def, X, Z, { home: true, ...(h.trade ? { trade: h.trade } : {}) });   // (a shop's trade: a lamp by its door, nightglow.js)
+    const d = def.doors?.[0];
+    if (d) {   // its door on the street
+      const o = doorOut(s, d, 1.3);
+      routes.push({ w: 1.2, pts: [h.axis === "x" ? [o[0], h.at] : [h.at, o[1]], o] });
+    }
+  }
+  {   // the inn: the eaves house at its largest, a cellar, the tavern room in front, facing the square (west)
+    const spec = houseSpec("eaves", r, { trade: "tavern-room", cellar: true, big: true });
+    Object.assign(spec.params, { W: INN.W, D: INN.D });
+    // (a town of the period's dwellings: its inn one of them -- the guests still eat there; `inn` names which: the
+    //  modern town's is the block over the cafe)
+    const def = OWN_INN ? innDef(-90) : DW ? (period.inn ? innDef(-90) : dwelling(pickW(r, DW), -90)) : archBuilding("village/eaves-house", { name: "The Bridge Inn", params: { ...spec.params, ...FURN, yaw: -90, build: spec.build },
+      finish: houseFinish(S, houseLook(S, "eaves", r)) });
+    const X = SQ.x1 + 1.2 + (DW || OWN_INN ? def.footprint[0] : INN.D) / 2, Z = (SQ.z0 + SQ.z1) / 2;
+    const s = place("tavern", def, X, Z, { home: true, role: "inn" });
+    if (def.doors?.[0]) { const o = doorOut(s, def.doors[0], 1.3); routes.push({ w: 2, pts: [[o[0], zM], o] }); }   // along the square's east side from the main street
+  }
+  if (period?.church !== false) {   // the church: its west end (the tower) 3m from the bridge street, its north side (the nave's eave) 2.5m from the main street
+    const def = archBuilding("village/church", { name: "Church", params: { build: churchBuild(S.church) }, finish: churchFinish(S) });
+    BUILDINGS.church = def;
+    const s = { key: "church", x: CH.x0 + 3 + def.footprint[0] / 2, z: zM + HW + 2.5 + def.footprint[1] / 2, bank: "south", role: "church" };
+    sites.push(s);
+    const o = doorOut(s, def.doors[0], 1.3);
+    routes.push({ w: 2, pts: [[xB, o[1]], o] });
+  }
+  else if (period?.shrine && SHRINES()[period.shrine]) {   // ...or the period's own (periods.json town `shrine`): in the church's place, its gate to the street
+    const sh = SHRINES()[period.shrine], def = archBuilding(`village/${sh.asset ?? period.shrine}`, { name: sh.name, finish: sh.finish, ...(sh.params ? { params: sh.params } : {}) });
+    BUILDINGS.shrine = def;
+    const s = { key: "shrine", x: CH.x0 + 3 + def.footprint[0] / 2, z: zM + HW + 2.5 + def.footprint[1] / 2, bank: "south", role: "shrine" };
+    sites.push(s);
+    if (def.doors?.[0]) { const o = doorOut(s, def.doors[0], 1.3); routes.push({ w: 2, pts: [[o[0], zM + HW], o] }); }
+  }
+  // the market and the fountain on the square (the village's own: stalls, the market cross, the fountain's bard)
+  // (assets/architecture/village/market: the stalls are items; no cross in a town with no church)
+  const noCross = (ASSETS.get("architecture/village/market")?.build ?? []).filter((b) => !b.startsWith("cross"));
+  // (the period's wares, periods.json town `market` { the stall's ware: the period's } -- spices for cheese in Delhi:
+  // village/market reads each stall's through its `sell_<ware>` word)
+  const sells = Object.fromEntries(Object.entries(period?.market ?? {}).map(([k, v]) => [`sell_${k}`, v]));
+  // (`square`: more of the square's own -- the stocks by the cross, the maypole -- village/market parts outside its
+  //  default build, added where periods.json town `square` lists them)
+  const mBase = period?.church === false && noCross.length ? noCross : null;
+  const mBuild = period?.square?.length ? [...(mBase ?? ASSETS.get("architecture/village/market")?.build ?? []), ...period.square] : mBase;
+  const mParams = { ...sells, ...(mBuild ? { build: mBuild } : {}) };
+  BUILDINGS.market = archBuilding("village/market", { name: "Market", finish: marketFinish(S), ...(Object.keys(mParams).length ? { params: mParams } : {}) });
+  place("market", BUILDINGS.market, SQ.x0 + 9, (SQ.z0 + SQ.z1) / 2 - 1.5, { square: true });
+  const ownF = ownAsset(period, "fountain");   // (the period's: the lacus, the cesme, a roofed well -- the same 8 x 8 paving)
+  // (under its own key: BUILDINGS.fountain, the village's, is shared -- a lazy entry kept for the next town planned;
+  //  index.html finds a fountain by /fountain/ in the key)
+  place(ownF ? `fountain-${ownF}` : "fountain", ownF ? civicDef(ownF, 0) : BUILDINGS.fountain, SQ.x1 - 7, (SQ.z0 + SQ.z1) / 2 + 2, { square: true });
+  routes.push({ w: 2, pts: [[SQ.x1 - 7, zM], [SQ.x1 - 7, (SQ.z0 + SQ.z1) / 2 + 6.3]] });   // from the main street to the fountain's paving
+  // the fisherman's hut on the bank, east of the square (its jetty over the water)
+  // ...and the period's own on the bank west of the bridge (`bank`: the ghat, its steps down into the river -- its
+  //  terrace's edge 1.5 m short of the bank line; the bank not levelled under it; Egypt's: village/shaduf-bank, its sweep out
+  //  over the water). A bank asset's origin stands 3.5 m inland of the bank line: its own z -3.5 is the water's edge.
+  { const ownB = ownAsset(period, "bank"); if (ownB) { const x = xB - 44; place(`bank-${ownB}`, civicDef(ownB, 0), x, bank(x) + 3.5, { level: false, role: "civic" }); } }
+  { const fp = BUILDINGS.fisherHut.footprint, x = xB + 53; sites.push({ key: "fisherHut", x, z: bank(x) + 1 + fp[1] / 2, bank: "south" }); }
+
+  // ---- THE WALL RING (buildTownWall)
+  const { walkIn } = buildTownWall({ period, S, place, key, guards, bank, XW, XE, ZS, zM, xB });
 
   // ---- THE STREETS (paths.js draws them; the villagers walk them): gate to gate, the bridge to the south gate, the
   // lanes between; the door spurs were laid with the houses
@@ -526,24 +713,37 @@ export function planTown({ seed, BUILDINGS, riverZ, riverHW, quayZ, BASIN, bridg
   // the town's ground: level from the river to past the south wall (the river keeps its bed: not `level`)
   flats.push({ x: (XW + XE) / 2, z: (Math.min(bank(XW), bank(XE)) + ZS) / 2, hx: (XE - XW) / 2 + 12, hz: (ZS - Math.min(bank(XW), bank(XE))) / 2 + 12 });
 
+  // ---- THE CEMETERY (periods.json town `cemetery`: its grave styles, items/graves/grave): a walled ground outside the
+  // south gate, east of the road out, its gate to the road (west) -- the Romans' tombs along their roads; one style
+  // fills both halves of its rows, two share them (village/cemetery `graves <style> a|b`); where the land has room
+  if (period?.cemetery?.length) {
+    const st = period.cemetery, build = ["walls", "path", "gate", "mourner", `graves ${st[0]} a`, `graves ${st[1] ?? st[0]} b`];
+    const def = archBuilding("village/cemetery", { name: "Cemetery", finish: ASSETS.get("finishes/cemetery"), params: { yaw: -90, build } });
+    const [fx, fz] = def.footprint, X = xB + HW + 2 + fx / 2, Z = ZS + 5 + fz / 2;
+    if (placeIf("cemetery", def, X, Z, { role: "civic" })) {
+      routes.push({ w: 1.6, pts: [[xB, Z], [X - fx / 2, Z]] });   // (from the road to its gate)
+      flats.push({ x: X, z: Z, hx: fx / 2 + 1, hz: fz / 2 + 1 });
+    }
+  }
+
+  // (a period's own small village asset -- its old stones, its waymark, its wayside shrine -- built once a town key)
+  const ownSmall = (k) => { const n = ownAsset(period, k); return n && (BUILDINGS[`${k}-${n}`] ??= archBuilding(`village/${n}`, { name: ASSETS.get(`architecture/village/${n}`)?.name ?? n })); };
+  // ---- THE OLD STONES (periods.json town `ancient`: a stone circle, a dolmen, a menhir -- raised by the first farmers,
+  // standing still): in the open land outside the south gate, west of the road out, as the cemetery is east of it
+  { const def = ownSmall("ancient");
+    if (def) {
+      const [fx, fz] = def.footprint, X = xB - HW - 6 - fx / 2, Z = ZS + 10 + fz / 2;
+      if (placeIf("ancient", def, X, Z, { bank: undefined, level: false })) flats.push({ x: X, z: Z, hx: fx / 2 + 1, hz: fz / 2 + 1 });   // (a ring on level turf)
+    } }
+
   // ---- THE FARMS over the river: longhouse farmsteads west of the bridge road and one east of the landing, each with
   // its fields, pens and orchard in rows behind it (one plot a row, or two side by side), a farm track along their doors
   // (the WINDMILL stands among the fields of the first farm, as the water mill stands by the river -- unless the
-  // period has none: its town's `without`, assets/world/periods.json, drops those plots)
-  const FARMS = [{ x: xB - 34, plots: [["ryeField", "barleyField"], ["windmill"], ["pigYard"], ["cabbageField", "beanField"], ["orchard"]] },
-                 { x: xB - 70, plots: [["stableYard"], ["soilField", "berries"]] },
-                 { x: BASIN.x + 32, plots: [["garlicField", "henYard"], ["apiary"]] },
-                 // (and where the land has the room -- a landscape's, fits -- more: further west, and further east past the landing)
-                 ...(fits ? [{ x: xB - 106, plots: [["barleyField", "ryeField"], ["soilField"], ["orchard"]] },
-                             { x: xB - 142, plots: [["cabbageField", "beanField"], ["berries"]] },
-                             { x: BASIN.x + 70, plots: [["ryeField"], ["garlicField", "soilField"]] }] : [])]
-    .map((F) => ({ ...F, plots: F.plots.map((q) => q.filter((k) => !period?.without?.includes(k))).filter((q) => q.length) }));
-  const lf = longhouseFinish(S), yf = yardFinish(S);
-  BUILDINGS.apiary = archBuilding("village/apiary", { name: "Beekeeper's garden", finish: yf });   // (the fence and the bench: the yards' wood)
-  for (const [k, doc, name] of [["pigYard", "village/pig-yard", "Pig yard"], ["henYard", "village/hen-yard", "Hen yard"], ["stableYard", "village/stable-yard", "Stable yard"]]) {
-    const styles = FENCE_STYLES[S.kind] ?? FENCE_STYLES.timbered;
-    BUILDINGS[k] = archBuilding(doc, { name, params: { fence: styles[Math.floor(r() * styles.length)] }, finish: yf });
-  }
+  // period has none: its town's `without`, assets/world/periods.json, drops those plots) -- the plots farmPlots, their
+  // buildings buildFarmBuildings (the period's orchard grove among them)
+  const FARMS = farmPlots(period, fits).map(({ dx, from, plots }) => ({ x: (from === "basin" ? BASIN.x : xB) + dx, plots }));
+  const lf = longhouseFinish(S);
+  buildFarmBuildings(BUILDINGS, period, S, r, FARMS);
   const siteOf = (k, X, Z, extra) => { const [ox, oz] = BUILDINGS[k].arch?.offset ?? [0, 0]; return { key: k, x: X - ox, z: Z - oz, ...extra }; };
   const footN = riverZ(xB) - BR.halfL - BR.ramp, trackZ = footN - 8;
   let trackW = xB, westEdge = Infinity, eastEdge = -Infinity;   // (westEdge: the last western farm's plots' west edge; eastEdge the last eastern's east edge)
@@ -559,15 +759,18 @@ export function planTown({ seed, BUILDINGS, riverZ, riverHW, quayZ, BASIN, bridg
     const tz = east ? quayZ(F.x) : trackZ;                            // (the east farm fronts the quay road)
     const L = between(r, 16, 19, .5), B = between(r, 6.5, 7.5, .5);
     const def = DW ? dwelling(pickW(r, DW), 0) : archBuilding("village/longhouse", { name: "Longhouse", params: { L, B, ...FURN, pitch: Math.round(between(r, 46, 54, 1)) }, finish: lf });   // (the period's farmhouse)
-    if (!room(def, F.x, tz - 2.5 - B / 2 - .7)) { left.farms++; continue; }
-    const s = place(key("longhouse"), def, F.x, tz - 2.5 - B / 2 - .7, { bank: undefined, home: true });
+    // (its south face 2.5 m short of the track: the longhouse by its breadth, a period's dwelling by its own footprint --
+    //  set back by the longhouse's it stood across the track, a domus or a siheyuan twice as deep)
+    const Zh = DW ? tz - 2.5 - def.footprint[1] / 2 + (def.arch?.offset?.[1] ?? 0) : tz - 2.5 - B / 2 - .7;
+    if (!room(def, F.x, Zh)) { left.farms++; continue; }
+    const s = place(key("longhouse"), def, F.x, Zh, { bank: undefined, home: true });
     const d = def.doors?.find((q) => q.z > 0) ?? def.doors?.[0];
     if (d) { const o = doorOut(s, d, 1.3); routes.push({ w: 1.2, pts: [[o[0], tz], o] }); }
     let z = s.z - def.footprint[1] / 2 - 3;
     for (const q of F.plots) {
       const fps = q.map((k) => BUILDINGS[k].footprint), deep = Math.max(...fps.map((f) => f[1]));
       // (`plot`: a farm's; `farm`: land the farmers work -- a field, the currants, the orchard -- not a yard or the hives)
-      const tag = (k) => ({ plot: true, ...(BUILDINGS[k].crop || BUILDINGS[k].plants ? { farm: true } : {}) });
+      const tag = (k) => ({ plot: true, ...(BUILDINGS[k].crop || BUILDINGS[k].plants || BUILDINGS[k].farm ? { farm: true } : {}) });
       const plot = (k, X, Z) => { if (room(BUILDINGS[k], X, Z)) sites.push(siteOf(k, X, Z, tag(k))); else left.plots++; };
       if (q.length === 1) plot(q[0], F.x, z - fps[0][1] / 2);
       else q.forEach((k, j) => plot(k, F.x + (j ? 1 : -1) * (fps[j][0] / 2 + 1.5), z - fps[j][1] / 2));
@@ -576,15 +779,33 @@ export function planTown({ seed, BUILDINGS, riverZ, riverHW, quayZ, BASIN, bridg
     routes.push({ w: 1.2, pts: [[F.x + eastR + 1.5, tz], [F.x + eastR + 1.5, z + 2]] });   // along the farm's side, past its plots
     if (!east) { trackW = Math.min(trackW, F.x - west); westEdge = F.x - west; } else eastEdge = F.x + eastR;
   }
-  if (trackW < xB) routes.push({ w: 2, pts: [[xB, footN + .5], [xB, trackZ], [trackW, trackZ]] });   // the farm track from the bridge's foot
+  // (a small asset's centre off a 2 m road's middle line, along axis a (0: x, 1: z): its own half width off the road's
+  //  edge -- 1 m out -- and a step, at least 1.8 m: a jizo or a fingerpost at 1.8, a stela or the qubba further)
+  const setBack = (def, a) => Math.max(1.8, 1.15 + (def?.footprint?.[a] ?? 0) / 2);
+  if (trackW < xB) {
+    routes.push({ w: 2, pts: [[xB, footN + .5], [xB, trackZ], [trackW, trackZ]] });   // the farm track from the bridge's foot
+    // the WAYMARK at its corner, off both ways (the road's and the track's half widths and a step): periods.json town
+    // `waymark`, a village asset -- the fingerpost (an arm back to the bridge, one along the track), the Roman milestone
+    const wd = ownSmall("waymark"), [wmX, wmZ] = [xB + setBack(wd, 0), trackZ - setBack(wd, 1)];
+    if (wd) placeIf(key("waymark"), wd, wmX, wmZ, { bank: undefined, level: false });
+  }
+  // the WAYSIDE: a roadside shrine east of the bridge road, between the bridge's foot and the track's corner, facing the
+  // road (periods.json town `wayside`: the herm, the Bildstock, the jizo)
+  const wsd = ownSmall("wayside"), wsX = xB + setBack(wsd, 0);
+  if (wsd) placeIf(key("wayside"), wsd, wsX, footN - 4, { bank: undefined, level: false });
 
   // (walkIn: the wall-walk's middle, in from the wall's line toward the town -- between the field parapet's inner face and
   //  the town-side rail -- where the watchman and the sentry walk, index.html)
-  return { style: S, sites, routes, flats, guards, left, frame: { xB, zM, zS2, ZS, XW, XE, footS, square: SQ, walkIn: (WP.fp - WP.ri) / 2 } };
+  if (civicQ.length) left.civic = [...civicQ];   // (a civic building no plot had the room for: named, not dropped unsaid)
+  return { style: S, sites, routes, flats, guards, left, frame: { xB, zM, zS2, ZS, XW, XE, xL, xE2, footS, square: SQ, walkIn, ring: period?.ring !== false } };
 }
+// the village church's tops (STYLES' `church` weights, periods.json town `churchTop`): the tower's parts for each
+export const CHURCH_TOPS = { spire: ["spire", "cross"], pyramid: ["pyramid", "cross pyramid"], saddleback: ["saddleback"],
+                             onion: ["onion base", "onion drum", "onion"],
+                             dome: ["onion base", "onion drum", "byz dome", "byz cross", "byz cross arm"], battlements: ["battlement roof", "battlements", "battlements x"] };
 function churchBuild(top) {
   const base = ["nave", "nave floor", "chancel north", "chancel south", "chancel east", "chancel floor", "nave roof", "chancel roof",
-                "tower", "tower courses", "tower floor", "tower stair", "seating", "altar", "door"];
-  return [...base, ...{ spire: ["spire", "cross"], pyramid: ["pyramid", "cross pyramid"], saddleback: ["saddleback"],
-                        onion: ["onion base", "onion drum", "onion"], battlements: ["battlement roof", "battlements", "battlements x"] }[top]];
+                "tower", "tower courses", "tower floor", "tower stair", "seating", "altar", "door",
+                "graves stone", "graves cross", "graves kerb"];   // (the churchyard: items/graves/grave)
+  return [...base, ...CHURCH_TOPS[top]];
 }

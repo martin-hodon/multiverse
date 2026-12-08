@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>wasm check</title>
+<script type="importmap">
+{ "imports": {
+    "three": "https://unpkg.com/three@0.185.1/build/three.webgpu.js",
+    "three/webgpu": "https://unpkg.com/three@0.185.1/build/three.webgpu.js",
+    "three/tsl": "https://unpkg.com/three@0.185.1/build/three.tsl.js",
+    "three/addons/": "https://unpkg.com/three@0.185.1/examples/jsm/"
+} }
+</script>
+<style>
+  body { margin: 0; padding: 12px 16px; background: #1b1d21; color: #d8d4cc; font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+  h1 { font-size: 14px; color: #d9a441; margin: 0 0 8px; }
+  .bad { color: #e27a6a; } .ok { color: #8fbf7a; } .dim { color: #8d8a84; }
+</style>
+</head>
+<body>
+<h1>mvcore.wasm against the JS (python3 build/wasmcheck.py)</h1>
+<pre id="log"></pre>
+<script type="module">
+// THE WASM CORES CHECKED AGAINST THE JS (2026-11-25): every n-th creature look (?every=N, default 12; ?every=1 all of
+// them) has its shape built and dressed twice -- sculpt.js's field in JS, then in WebAssembly (wasmcore.js) -- and
+// every array of both compared to the bit; and pregen tiles (?tiles=N, default 40) decoded by pregen_tiles.js and by
+// mvcore.wasm, the pixels compared. window.__check: { looks, shapeDiff, dressDiff, tiles, tileDiff, ms: {...} }.
+const out = document.getElementById("log"), log = (s, c = "") => { out.insertAdjacentHTML("beforeend", `<span class="${c}">${s}</span>\n`); console.log(s); };
+const q = new URLSearchParams(location.search), EVERY = +(q.get("every") ?? 12), NT = +(q.get("tiles") ?? 40);
+const R = { looks: 0, shapeDiff: 0, dressDiff: 0, tiles: 0, tileDiff: 0, ms: { shapeJS: 0, shapeW: 0, dressJS: 0, dressW: 0, pngJS: 0, pngW: 0 }, diffs: [] };
+try {
+  const [{ allLooks }, { sculptOf }, BM, S, C, T, { PREGEN_BASE }] = await Promise.all([import("./species.js"), import("./bodyspec.js"), import("./bodymesh.js"),
+    import("./sculpt.js"), import("./wasmcore.js"), import("./pregen_tiles.js"), import("./pregen.js")]);
+  if (!(await C.loadCore())) throw new Error("mvcore.wasm did not load");
+  // the first difference between two results (typed arrays by their bytes, numbers by Object.is; timings skipped)
+  const diff = (a, b, path = "") => {
+    if (ArrayBuffer.isView(a) || ArrayBuffer.isView(b)) {
+      if (!ArrayBuffer.isView(a) || !ArrayBuffer.isView(b) || a.constructor !== b.constructor || a.length !== b.length) return `${path}: ${a?.constructor?.name}[${a?.length}] vs ${b?.constructor?.name}[${b?.length}]`;
+      const x = new Uint8Array(a.buffer, a.byteOffset, a.byteLength), y = new Uint8Array(b.buffer, b.byteOffset, b.byteLength);
+      for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) { const e = (i / a.BYTES_PER_ELEMENT) | 0; return `${path}[${e}]: ${a[e]} vs ${b[e]}`; }
+      return null;
+    }
+    if (typeof a === "number" || typeof b === "number") return Object.is(a, b) ? null : `${path}: ${a} vs ${b}`;
+    if (!a || !b || typeof a !== "object") return a === b ? null : `${path}: ${a} vs ${b}`;
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { if (k === "ms") continue; const d = diff(a[k], b[k], `${path}.${k}`); if (d) return d; }
+    return null;
+  };
+  const bodies = [];
+  for (const d of allLooks()) { try { const s = sculptOf(d); if (s?.sculpted) bodies.push(s.sculpted); } catch {} }
+  const pick = bodies.filter((_, i) => i % EVERY === 0);
+  log(`${bodies.length} sculpted looks; checking ${pick.length}`, "dim");
+  const run = (fast, b) => {
+    S.useFastField(fast ? C.fastField : null);
+    const body = structuredClone(b);
+    // (with its family's other looks, as bodies.js builds a shared shape: their paints read with three attributes)
+    const family = bodies.filter((o) => o !== b && o.name === b.name).slice(0, 3).map((o) => BM.paintSpec(o)).filter(Boolean);
+    let t = performance.now(); const shape = BM.buildShape(body, { family }); const ts = performance.now() - t;
+    t = performance.now(); const dressed = BM.dressBody(body, shape); const td = performance.now() - t;
+    return { shape, dressed, ts, td };
+  };
+  for (const b of pick) {
+    let J, Wr;
+    try { J = run(false, b); Wr = run(true, b); } catch (e) { log(`${b.name}: FAILED ${e.message}`, "bad"); R.diffs.push(`${b.name}: ${e.message}`); R.shapeDiff++; continue; }
+    R.looks++;
+    R.ms.shapeJS += J.ts; R.ms.shapeW += Wr.ts; R.ms.dressJS += J.td; R.ms.dressW += Wr.td;
+    const ds = diff(J.shape, Wr.shape, "shape"), dd = ds ? null : diff(J.dressed, Wr.dressed, "dress");
+    if (ds) R.shapeDiff++; if (dd) R.dressDiff++;
+    if (ds || dd) R.diffs.push(`${b.name}: ${ds ?? dd}`);
+    log(`${(b.name ?? "?").padEnd(24)} shape ${J.ts.toFixed(0).padStart(5)} -> ${Wr.ts.toFixed(0).padStart(5)} ms   dress ${J.td.toFixed(0).padStart(5)} -> ${Wr.td.toFixed(0).padStart(5)} ms   ${ds || dd ? "DIFF " + (ds ?? dd) : "same"}`, ds || dd ? "bad" : "");
+  }
+  S.useFastField(null);
+  // the tiles
+  const m = await (await fetch(PREGEN_BASE + "manifest.json", { cache: "no-store" })).json();
+  const files = Object.values(m.tiles ?? {}).slice(0, NT);
+  for (const f of files) {
+    const buf = new Uint8Array(await (await fetch(PREGEN_BASE + f)).arrayBuffer());
+    let t = performance.now(); const a = T.pngRGBAjs(buf, { flip: true }); R.ms.pngJS += performance.now() - t;
+    if (!a) continue;
+    t = performance.now(); const b = new Uint8ClampedArray(a.w * a.h * 4), ok = T.pngRGBAwasm(buf, { flip: true, into: b }); R.ms.pngW += performance.now() - t;
+    R.tiles++;
+    const d = ok ? diff(a.data, ok.data, f) : `${f}: wasm could not read it`;
+    if (d) { R.tileDiff++; R.diffs.push(d); log(`tile ${d}`, "bad"); }
+  }
+  const f = (x) => x.toFixed(0);
+  log(`looks ${R.looks}: shape ${R.shapeDiff} differ, dress ${R.dressDiff} differ; shape ${f(R.ms.shapeJS)} -> ${f(R.ms.shapeW)} ms, dress ${f(R.ms.dressJS)} -> ${f(R.ms.dressW)} ms`, R.shapeDiff + R.dressDiff ? "bad" : "ok");
+  log(`tiles ${R.tiles}: ${R.tileDiff} differ; ${f(R.ms.pngJS)} -> ${f(R.ms.pngW)} ms`, R.tileDiff ? "bad" : "ok");
+} catch (e) { R.error = e.stack ?? String(e); log(R.error, "bad"); }
+window.__check = R;
+</script>
+</body>
+</html>

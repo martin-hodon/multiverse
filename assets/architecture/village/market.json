@@ -2,7 +2,15 @@
  "name": "Market",
  "_about": "THE MARKET: a paved square open to the street on its +z side, the market cross in its middle, eight stalls (items/furniture/market-stall) round the other three sides -- pottery, vegetables, fish; meat, eggs, bread; fruit and cheese -- each with its vendor, and shoppers' places on the square",
  "params": {
-  "detail": 4
+  "detail": 4,
+  "sell_pottery": "pottery",
+  "sell_vegetables": "vegetables",
+  "sell_fish": "fish",
+  "sell_meat": "meat",
+  "sell_eggs": "eggs",
+  "sell_bread": "bread",
+  "sell_fruit": "fruit",
+  "sell_cheese": "cheese"
  },
  "parts": {
   "paving": {
@@ -96,12 +104,13 @@
    "item": "items/furniture/market-stall",
    "seed": 1,
    "params": {
-    "wares": "pottery"
+    "wares": "sell_pottery"
    },
    "materials": {
     "awning": {
      "pattern": "fabrics/stripes",
-     "palette": "stripe-madder"
+     "palette": "stripe-madder",
+     "scale": 8
     }
    },
    "at": [
@@ -118,12 +127,13 @@
    "item": "items/furniture/market-stall",
    "seed": 2,
    "params": {
-    "wares": "vegetables"
+    "wares": "sell_vegetables"
    },
    "materials": {
     "awning": {
      "pattern": "fabrics/stripes",
-     "palette": "stripe-green"
+     "palette": "stripe-green",
+     "scale": 8
     }
    },
    "at": [
@@ -140,12 +150,13 @@
    "item": "items/furniture/market-stall",
    "seed": 3,
    "params": {
-    "wares": "fish"
+    "wares": "sell_fish"
    },
    "materials": {
     "awning": {
      "pattern": "fabrics/stripes",
-     "palette": "stripe-woad"
+     "palette": "stripe-woad",
+     "scale": 8
     }
    },
    "at": [
@@ -162,12 +173,13 @@
    "item": "items/furniture/market-stall",
    "seed": 4,
    "params": {
-    "wares": "meat"
+    "wares": "sell_meat"
    },
    "materials": {
     "awning": {
      "pattern": "fabrics/stripes",
-     "palette": "stripe-madder"
+     "palette": "stripe-madder",
+     "scale": 8
     }
    },
    "at": [
@@ -184,12 +196,13 @@
    "item": "items/furniture/market-stall",
    "seed": 5,
    "params": {
-    "wares": "eggs"
+    "wares": "sell_eggs"
    },
    "materials": {
     "awning": {
      "pattern": "fabrics/stripes",
-     "palette": "canvas"
+     "palette": "canvas",
+     "scale": 8
     }
    },
    "at": [
@@ -206,12 +219,13 @@
    "item": "items/furniture/market-stall",
    "seed": 6,
    "params": {
-    "wares": "bread"
+    "wares": "sell_bread"
    },
    "materials": {
     "awning": {
      "pattern": "fabrics/stripes",
-     "palette": "stripe-woad"
+     "palette": "stripe-woad",
+     "scale": 8
     }
    },
    "at": [
@@ -228,12 +242,13 @@
    "item": "items/furniture/market-stall",
    "seed": 7,
    "params": {
-    "wares": "fruit"
+    "wares": "sell_fruit"
    },
    "materials": {
     "awning": {
      "pattern": "fabrics/stripes",
-     "palette": "stripe-madder"
+     "palette": "stripe-madder",
+     "scale": 8
     }
    },
    "at": [
@@ -250,12 +265,13 @@
    "item": "items/furniture/market-stall",
    "seed": 8,
    "params": {
-    "wares": "cheese"
+    "wares": "sell_cheese"
    },
    "materials": {
     "awning": {
      "pattern": "fabrics/stripes",
-     "palette": "stripe-green"
+     "palette": "stripe-green",
+     "scale": 8
     }
    },
    "at": [
@@ -311,6 +327,173 @@
    "data": {
     "pose": "stand"
    }
+  },
+  "stocks": {
+   "type": "item",
+   "item": "items/furniture/stocks",
+   "solid": false,
+   "at": [
+    [
+     3.3,
+     0.1,
+     2.6,
+     0.0
+    ]
+   ],
+   "_about": "not in the default build: town.js adds it where periods.json town `square` lists it"
+  },
+  "maypole": {
+   "type": "item",
+   "item": "items/furniture/maypole",
+   "solid": false,
+   "at": [
+    [
+     -3.0,
+     0.1,
+     3.2,
+     0.0
+    ]
+   ],
+   "_about": "not in the default build: town.js adds it where periods.json town `square` lists it"
+  },
+  "advertising-column": {
+   "type": "item",
+   "item": "items/modern/street/advertising-column",
+   "at": [
+    [
+     0.0,
+     0.1,
+     5.0,
+     0.0
+    ]
+   ],
+   "_about": "not in the default build: town.js adds it where periods.json town `square` lists it (the industrial and the modern town: 1855-)"
+  },
+  "pump": {
+   "type": "item",
+   "item": "items/furniture/village-pump",
+   "at": [
+    [
+     2.4,
+     0.1,
+     5.0,
+     0.0
+    ]
+   ],
+   "_about": "not in the default build: town.js adds it where periods.json town `square` lists it (the industrial town: the cast-iron hand pump on the well under the square)"
+  },
+  "herm": {
+   "type": "item",
+   "item": "items/furniture/herm",
+   "at": [
+    [
+     0.0,
+     0.1,
+     0.0,
+     0.0
+    ]
+   ],
+   "_about": "not in the default build: the square's middle where a town with no church has no cross -- town.js adds it where periods.json town `square` lists it (the Greek town: a herm of Hermes, as along the Athenian agora)"
+  },
+  "stela": {
+   "type": "item",
+   "item": "items/monuments/stela",
+   "at": [
+    [
+     0.0,
+     0.1,
+     0.0,
+     0.0
+    ]
+   ],
+   "_about": "not in the default build: the square's middle where a town with no church has no cross -- town.js adds it where periods.json town `square` lists it (the Maya town: a stela raised in the plaza for a period's ending)"
+  },
+  "bixi": {
+   "type": "item",
+   "item": "items/monuments/bixi",
+   "at": [
+    [
+     0.0,
+     0.1,
+     0.0,
+     0.0
+    ]
+   ],
+   "_about": "not in the default build: the square's middle where a town with no church has no cross -- town.js adds it where periods.json town `square` lists it (the Chinese town: a memorial stele on its stone tortoise)"
+  },
+  "stone lantern": {
+   "type": "item",
+   "item": "items/furniture/stone-lantern",
+   "at": [
+    [
+     0.0,
+     0.1,
+     0.0,
+     0.0
+    ]
+   ],
+   "_about": "not in the default build: the square's middle where a town with no church has no cross -- town.js adds it where periods.json town `square` lists it (the Japanese town: a stone lantern)"
+  },
+  "honorific statue": {
+   "type": "component",
+   "use": "components/pedestal",
+   "params": {
+    "W": 1.3,
+    "L": 1.3,
+    "H": 1.9,
+    "kind": "man",
+    "style": "roman",
+    "stone": "marble",
+    "pose": "stand"
+   },
+   "at": [
+    [
+     0.0,
+     0.1,
+     0.0,
+     0.0
+    ]
+   ],
+   "_about": "not in the default build: the square's middle where a town with no church has no cross -- town.js adds it where periods.json town `square` lists it (the Roman town: a citizen honoured with a statue on the forum, as the decurions voted them)"
+  },
+  "chabutra": {
+   "type": "item",
+   "item": "items/monuments/chabutra",
+   "at": [
+    [
+     0.0,
+     0.1,
+     0.0,
+     0.0
+    ]
+   ],
+   "_about": "not in the default build: the square's middle where a town with no church has no cross -- town.js adds it where periods.json town `square` lists it (the Indian town: the bird-feeding tower, the pakshi chabutra)"
+  },
+  "paifang": {
+   "type": "component",
+   "use": "components/paifang",
+   "at": [
+    [
+     0.0,
+     0.1,
+     5.4,
+     0.0
+    ]
+   ],
+   "_about": "not in the default build: the memorial archway over the square's entry from the main street (+z) -- town.js adds it where periods.json town `square` lists it (the Chinese town)"
+  },
+  "kosatsu": {
+   "type": "item",
+   "item": "items/furniture/kosatsu",
+   "at": [
+    [
+     2.5,
+     0.1,
+     5.65,
+     0.0
+    ]
+   ],
+   "_about": "not in the default build: the edict board at the square's front, facing the main street (+z) -- town.js adds it where periods.json town `square` lists it (the Japanese town)"
   }
  },
  "build": [

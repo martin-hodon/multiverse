@@ -63,19 +63,22 @@
   <button id="btnApply">apply pasted code</button>
 </div>
 <script type="module">
+import { boatRig } from "./boatrig.js";
 import * as THREE from "three";
-import { wgslFn, uniform, texture, attribute, varying, uv, float, vec2, vec3, vec4, output, positionGeometry,
-         positionWorld, modelViewMatrix, cameraProjectionMatrix, cameraPosition, reflector, vertexColor } from "three/tsl";
+import { wgslFn, uniform, texture, attribute, varying, uv, float, vec2, vec3, vec4,  positionGeometry,
+         positionWorld, modelViewMatrix, cameraProjectionMatrix,  reflector, vertexColor, smoothstep, normalWorld } from "three/tsl";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";   // (the hearth fires, merged into one mesh)
-import { SPECIES, makeDragonfly, makeFish, makeShark, makeDolphin, makeCat, gaitBase, bodyProbe, runs, saddle, partExtent, SQUIRREL, makeYoung, A as speciesDef, coatDef, variantDef } from "./species.js";
+import { wrapPi, clamp } from "./num.js";
+import { SPECIES, makeDragonfly, makeFish,  makeCat, gaitBase, bodyProbe, runs, saddle, partExtent, SQUIRREL, makeYoung, A as speciesDef, inCatalogue, coatDef, variantDef } from "./species.js";
 import { ASSETS } from "./catalogue.js";
+import { overlaps } from "./era.js";
 import { pickKit, buildItem } from "./items.js";
 import { buildSpecies as buildBanner } from "./banner.js";
-import { OUTLINE_PX, setOutline, outlineOn, setQuads, quadsOn } from "./outline.js";
+import { OUTLINE_PX, setOutline, outlineOn, setQuads } from "./outline.js";
 import { createHerd } from "./instanced.js";
 import { legLength, CYCLES } from "./skeleton.js";
-import { createComposite, occluderScene, OCC_LAYER, PIPE, setPipe, pipeFromQuery, LOD, POSE, beginSecondaryView, endSecondaryView, herds } from "./composite.js";
+import { createComposite, occluderScene, OCC_LAYER, PIPE, setPipe, pipeFromQuery, LOD, POSE, beginSecondaryView, endSecondaryView, herds, poolStat } from "./composite.js";
 import { SHELL } from "./shell.js";   // the figures as polygons: its LOD and its switches
 import { createGrassFringe, grassWind, grassBlade, groundMottle, GRADE, GRASS_LAYER, FRINGE, markGroundProp, GROUND_HOLES, DIG_RECTS, groundHole, groundEarth, earthOver, GROUND_BARE, bareHere, WATER_LEVEL, WIND, WIND_DIR, GROUND_SNOW } from "./grass.js";
 import { terrainMeshes, gradeColor } from "./terrain.js";
@@ -88,13 +91,15 @@ import { openWaterKind, openWaterPlan, addOpenWater, seaAPI, openWaterAttributes
 import { seaWaterNodes } from "./seawater.js";
 import { GEOLOGY, CLIMATES } from "./landscape/presets.js";
 import { animateSpecies } from "./anim.js";
-import { seedFinishes, BUILDINGS, LANDMARKS, LANDMARK_NAMES, LANDMARK_HOLDS, LAND, DRESS, PATTERN_LIBRARY, finishesAhead, buildBuilding, buildInstanced, placedMaterial, waterWheelParams, archBuilding, archAssembly, woodMaterial, paintGeometry, barge as bargeDef, SNOW, doorPanel, windowPane, itemGroup, itemInstanced, itemObject } from "./architecture.js";
+import { seedFinishes, BUILDINGS, LANDMARKS, LANDMARK_NAMES, LANDMARK_HOLDS, LAND, DRESS, PATTERN_LIBRARY, finishesAhead, buildBuilding,  placedMaterial, waterWheelParams, archBuilding, archAssembly, woodMaterial, paintGeometry, barge as bargeDef, SNOW, doorPanel, windowPane, itemGroup, itemInstanced, itemObject, itemJointed } from "./architecture.js";
 import { planTown, townStyle, townFinishes, doorNormal } from "./town.js";
 import { makeCart, wheelParams, FLEET, LOAD_VARIANTS, CART_SIZES } from "./carts.js";
-import { MUSHROOMS, rng } from "./flora.js";
+import { MUSHROOMS } from "./flora.js";
+import { rng } from "./rng.js";
 import { createPlantField, SEASON as PLANT_SEASON } from "./plants/render.js";   // the trees and bushes (plants/: docs/plants.md)
+import { SPRAY_BC } from "./plants/bake.js";   // (their spray atlases compressed where the GPU reads BC)
 import { TREE_SPECIES, WARM_TREES, BUSH_FRUITS } from "./plants/species.js";
-import { FLOWER_KINDS, FLOWERS_OF, flowerGeometry, flowerMaterial } from "./plants/flowers.js";
+import { FLOWER_KINDS, FLOWERS_OF, flowerGeometry, flowerMaterial, flowerPot } from "./plants/flowers.js";
 import { makePerson, personKind, PEOPLE, SOLDIER, setPeriodDress } from "./people.js";
 import { laneFrom, buildPathNetwork, planRoads, routeGraph, wanderLoop, ROAD_WET } from "./paths.js";
 import { createVillageLife } from "./village-life.js";
@@ -116,12 +121,14 @@ import { PERCHERS, perchSites, makePercher } from "./perchers.js";
 import { sculptPart } from "./bodyspec.js";   // (a mount under its rider drawn sculpted, as it is on its own)
 import { SKYSTEEDS, makeSkysteed, tuckLegs } from "./skysteeds.js";   // the pegasus and the griffin: on the ground, and now and then up, circling, and down
 import { createMirrors, MIRRORS } from "./mirrors.js";
-import { mergeStatic, mergeAcross } from "./merge.js";
+import { mergeStatic, mergeAcross, mergedArraysSweeper } from "./merge.js";
+import { sweepGpuOnly, trackRenderObjects, uploadsByWrite, indices16 } from "./gpuonly.js";   // (baked textures' pixels let go once on the GPU)
 import { updateFarHide, FARHIDE } from "./farhide.js";
 import { createPaintings, PAINTINGS } from "./paintings.js";
 import { createWeather } from "./weather.js";
 import { createSmoke } from "./smoke.js";
 import { createNightGlow, createWallLamps, createHangingLamps, createFireGlow } from "./nightglow.js";
+import { createTraffic, streetSpots } from "./driving.js";   // the modern world's cars: traffic, parked cars, the one you drive (docs/world.md "Driving")
 import { createSky } from "./sky.js";
 import { SKIES } from "./clouds.js";
 import { createStones } from "./stones.js";
@@ -133,7 +140,7 @@ import { createIcicles } from "./icicles.js";
 import { createWindowBoxes } from "./windowbox.js";
 import { createWindowFrames, wallFrame, snowyLit, FRAME as WIN_FRAME } from "./windowframes.js";
 import { createRidgeCaps, RIDGE } from "./ridgecaps.js";
-import { leadedGlass, drawTilesAhead, tilesAheadDone, GLASS_DARK, GLASS_SUN, archMaterial } from "./archmat.js";
+import { leadedGlass, setTileLayers, releasePregenTiles, drawTilesAhead, tilesAheadDone, GLASS_DARK, GLASS_SUN, archMaterial } from "./archmat.js";
 import { doorLeaves } from "./doors.js";   // (the doors of the landmarks, as their builders made them)
 import { bakeSunShadow, SUN, sunShade } from "./sunshadow.js";
 import { createFireworks } from "./fireworks.js";
@@ -146,6 +153,7 @@ import { createTag, TAG } from "./tag.js";
 import { createMist } from "./mist.js";
 import { createSwallows } from "./swallows.js";
 import { createBees } from "./bees.js";
+import { terrainSampler } from "./burrows.js";   // (the drawn ground's height: the sport court's chalk lines)
 import { placeNature } from "./nature.js";   // (2026-11-08) the burrows, anthills and nests: burrows.js, ants.js, nests.js
 import { createFootsteps } from "./footsteps.js";
 import { createFishing } from "./fishing.js";
@@ -159,6 +167,9 @@ import { createDucklings } from "./ducklings.js";
 import { createWakes } from "./wakes.js";
 import { createJuggler } from "./juggler.js";
 import { createMaypole } from "./maypole.js";
+import { createDance, danceFor, PAIRS, createClappers } from "./dances.js";
+import { createGame, gameFor, createWatchers } from "./sports.js";
+import { LEISURE, playerKind, sportKit, goalsMesh, ballMesh as sportBall, propMesh, rollBall } from "./activities.js";   // a game's ball, goals, kit: shared with assets.html
 import { createKites } from "./kites.js";
 import { setCount } from "./bounds.js";
 import { AWAY, SLOPE, createShadows, createShadeBlobs, createWallShade } from "./shadows.js";
@@ -185,6 +196,10 @@ import { createEnvironment } from "./environment.js";
 import { playSong, INSTRUMENTS } from "./instruments.js";
 import { animalCall, CALLS, WILD as WILD_CALLS, makeSpace } from "./calls.js";
 import { loadPregen, RECORD_WORLD, flushWorld, cachedSeeds, PREGEN } from "./pregen.js";
+import { lazyPregenTiles } from "./pregen_tiles.js";
+import { loadCore, fastField } from "./wasmcore.js";   // (mvcore.wasm: the tiles' PNGs and sculpt.js's field in WebAssembly; ?wasm=0 the JS)
+import { useFastField } from "./sculpt.js";
+import { faunaCast } from "./fauna.js";
 import CONFIG from "./config.json" with { type: "json" };
 import { LIGHT, litMaterial } from "./light.js";   // the settings file: rendering and its costs (edit it, reload; dist: rebuild)
 
@@ -194,6 +209,14 @@ const mode = qp.get("mode") === "banner" ? "banner" : "instanced";   // one draw
 // BOOT MARKS: the wall clock at each step of the start (window.__boot; the first frames too) -- what a slow start is spent on
 const BOOT = window.__boot = [["modules evaluated", performance.now()]]; BOOT.frames = 0;
 const bootMark = (name) => BOOT.push([name, performance.now()]);
+// A BREATH IN THE BUILD (2026-12-02): the world is built in one long run of this module (~20 s), and V8 frees a dead
+// ArrayBuffer's memory only once a full collection has finished -- whose last step waits for the page to let it run.
+// So every array the build made and dropped stayed held to its end: ~450 MB of them at the load's peak. A pause between
+// buildings (every 4th) and after the flora and the villagers lets it run: modern total peak 2607 MB mean against 2781
+// with none (three pairs), __ready no later. (Nothing that answers input is set up yet; what runs in a pause -- the
+// terrain worker's answer, the tile workers' -- was always going to run on its own.) ?breath=0 to compare.
+const BREATH = qp.get("breath") !== "0";
+const breathe = () => (BREATH ? new Promise((r) => setTimeout(r, 0)) : null);
 const pixelDepth = qp.get("depth") !== "flat";               // ?depth=flat for the early-z A/B
 { const c = CONFIG.figures;   // the settings file first, then the URL's switches on top
   PIPE.viewSpace = c.viewSpace !== false;
@@ -224,7 +247,6 @@ const townSeed = (() => {
   try { const u = new URL(location.href); u.searchParams.set("seed", String(seed)); history.replaceState(null, "", u); } catch { /* (a sandbox without history) */ }
   return seed;
 })();
-if (RECORD_WORLD) PREGEN.record.current = "world/" + townSeed;   // (what this world makes is filed under it)
 const townRng = (() => { let a = townSeed; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();
 // THE CULTURAL PERIOD (assets/world/periods.json): one a world -- ?period=NAME, else drawn from the seed by weight (its
 // own stream: the rest of the world's draws stay as they were). The monuments, what people wear, the town's houses, the
@@ -303,7 +325,16 @@ const PERIOD_NAME = (() => {
   for (const k of ks) if ((x -= PERIODS[k].weight ?? 1) < 0) return k;
   return ks[0] ?? null;
 })();
+// (the Maya ball game is played on the town's ballcourt: its own standing players and the villagers' work there make way)
+const PLAYS_ULAMA = qp.get("game") !== "0" && (qp.get("game") ?? gameFor(PERIOD_NAME, townSeed)) === "ulama";   // (the same draw as the game's own: a Maya town plays ulama or patolli)
 const PERIOD = PERIODS[PERIOD_NAME] ?? {};
+// the period's WATCH (periods.json town `guard`: { outfit, kit }): what its guards and its sentry wear -- a wardrobe outfit --
+// and carry -- an items/kits kit; without it the medieval watch, mail and tabard, spear or sword and shield
+const GUARD_DRESS = { ...SOLDIER, named: PERIOD.town?.guard?.outfit ?? SOLDIER.named }, GUARD_KIT = ASSETS.get(PERIOD.town?.guard?.kit ?? "items/kits/guard");
+// (what a world recording makes is filed under its land AND its period -- "world/<seed>/<period>", 2026-11-25: a seed
+//  and the period a menu picks for it make another town; under the seed alone one period's recording replaced another's)
+const WORLD_KEY = `world/${townSeed}/${PERIOD_NAME}`;
+if (RECORD_WORLD) PREGEN.record.current = WORLD_KEY;
 const GOODS_CULTURE = goodsCulture(PERIOD_NAME, PERIOD.dress);   // what the period ships its goods in (assets/world/goods.json; freight.js)
 setPeriodDress(PERIOD.dress ?? null);   // (people.js: whoever is given no style of their own)
 // the period's GROUND (periods.json `grounds`): its colours into grass.js GRADE before the terrain is coloured from it;
@@ -337,21 +368,39 @@ const townKeys = bParam === "none" ? [] : bParam ? bParam.split(",").filter((k) 
 bootMark("WHAT WAS WORKED OUT ONCE (pregen.js, build");
 // WHAT WAS WORKED OUT ONCE (pregen.js, build/pregen.py): these landmarks' finished geometry, wall fields and tiles, and
 // every fabric, fetched before anything is built -- whatever pregen/ lacks (or holds for other code) is made as always
-await loadPregen([...townKeys, ...LAND, "town/" + townStyle(townSeed, TOWN_STYLE).kind, "items", "world", "world/" + townSeed]);   // ("items": the loose items' tiles -- tools, carts, the boat; "world": what the generator's recorded worlds drew)   // (the town's tiles: its style's; the village's land)
+if (await loadCore()) useFastField(fastField);
+{ const lazy = lazyPregenTiles(), keys = [...townKeys, ...LAND, "town/" + townStyle(townSeed, TOWN_STYLE).kind, "items", "world", WORLD_KEY];
+  await loadPregen(keys);
+  // (THE WALL FIELDS' CELLS SHARED, 2026-12-02: a field is a cell -> its height intervals, a list of [y0, y1] each -- and
+  //  the cells along one wall hold the same list; read only (architecture.js archWallField), so one list serves them all:
+  //  ~33 MB of a Roman town's heap held as tens of thousands of little arrays)
+  { const seen = new Map(); let n = 0, shared = 0;
+    for (const cells of PREGEN.walls.values()) for (const [k, list] of cells) {
+      let s = ""; for (const iv of list) s += iv[0] + "," + iv[1] + ";";
+      const had = seen.get(s); n++;
+      if (had) { cells.set(k, had); shared++; } else seen.set(s, list);
+    }
+    if (n) console.info(`wall fields: ${n} cells, ${n - shared} distinct lists`); }
+  if (lazy) console.info(`pregen tiles: ${await lazy.fill(keys)} files held, each decoded when first asked for (pregen_tiles.js)`); }   // ("items": the loose items' tiles -- tools, carts, the boat; "world": what the generator's recorded worlds drew)   // (the town's tiles: its style's; the village's land)
 // THE TILES DRAWN WHILE THE MAP GROWS (archmat.js drawTilesAhead): the map is grown on the GPU next, the page waiting on
 // it, so the finish tiles this world's buildings will ask for -- the landmark's, the land's, every one the town's style
 // may use -- are drawn meanwhile in workers; whatever pregen/ had is not drawn again (?tilesahead=0: all on the page, to compare)
 seedFinishes(townSeed);   // (every planned window and mosaic, the world's own)
-if (qp.get("tilesahead") !== "0") drawTilesAhead([...finishesAhead(townKeys), ...townFinishes(townSeed, TOWN_STYLE, PERIOD.town ?? null)], PATTERN_LIBRARY);
+if (qp.get("tilesahead") !== "0") drawTilesAhead([...finishesAhead(townKeys), ...townFinishes(townSeed, TOWN_STYLE, PERIOD.town ?? null)], PATTERN_LIBRARY);   // (the period's own -- inn, bank, mill -- among them)
 let town = [];
 {
   const widths = townKeys.map((k) => BUILDINGS[k].footprint[0]);
   let x = -(widths.reduce((a, w) => a + w, 0) + SITE_GAP * Math.max(0, widths.length - 1)) / 2;
   town = townKeys.map((key, i) => { const s = { key, x: x + widths[i] / 2 }; x += widths[i] + SITE_GAP; return s; });
 }
-const CAST = qp.has("species")                               // ?species=giraffe,cow shows just those (?species=none: buildings only)
-  ? SPECIES.filter((s) => qp.get("species").split(",").includes(s.name))
-  : SPECIES;
+// THE WORLD'S ANIMALS (fauna.js, assets/world/fauna.json): its period's region's farm animals, a seeded share of its
+// wild ones, a few myth beasts and a few of deep time -- not every species everywhere, which was a third of the game's
+// memory (2026-11-25). ?species=giraffe,cow shows just those (?species=none: buildings only); ?fauna=all every species.
+const FAUNA = qp.has("species") || qp.get("fauna") === "all" ? null : faunaCast(SPECIES, ASSETS.get("world/fauna"), PERIOD_NAME, townSeed, inCatalogue);
+const CAST_NAMES = qp.has("species") ? new Set(qp.get("species").split(",")) : FAUNA?.names ?? null;   // (null: every one)
+const inCast = (nm) => !CAST_NAMES || CAST_NAMES.has(nm);
+const CAST = CAST_NAMES ? [...SPECIES.filter((s) => CAST_NAMES.has(s.name)), ...(FAUNA?.lazy ?? []).map((nm) => speciesDef(nm))] : SPECIES;   // (the lazy: fauna.json's animals only the catalogue has, built now)
+if (FAUNA) console.info(`fauna: ${FAUNA.region}, ${CAST.length} species of ${SPECIES.length}${FAUNA.missing.length ? ` (not in species.js: ${FAUNA.missing.join(", ")})` : ""}`);
 const n = CAST.length ? Math.max(1, num("n", CAST.length)) : 0;   // ?n=1000 for the herd stress test
 const build = (d) => buildBanner(d, { pixelDepth });
 
@@ -398,10 +447,34 @@ if (HEADLESS) {   // nothing may fail silently in a run with no screen and nobod
   console.warn = (...a) => { post("WARN " + a.map(String).join(" ")); cw(...a); };
   post("STARTED");
 }
+// (the device asks for as many texture-array layers as the GPU has, up to 2048: the finish tiles are ONE array, a layer
+//  each (archmat.js), and a town of many finishes -- the modern one's 272 -- outgrows WebGPU's default 256: the array
+//  then failed to be made, and with it every frame drawn, a blank screen)
+const GPU_LIMITS = await (async () => {
+  const ad = await navigator.gpu?.requestAdapter?.().catch(() => null);
+  const layers = Math.min(ad?.limits?.maxTextureArrayLayers ?? 256, 2048);
+  return layers > 256 ? { maxTextureArrayLayers: layers } : undefined;
+})();
 const renderer = HEADLESS
-  ? await (await import("./wgprobe.js")).headlessRenderer({ antialias: false })
-  : new THREE.WebGPURenderer({ antialias: AA });
+  ? await (await import("./wgprobe.js")).headlessRenderer({ antialias: false, requiredLimits: GPU_LIMITS })
+  : new THREE.WebGPURenderer({ antialias: AA, requiredLimits: GPU_LIMITS,
+      // (THE FRAME IN 8 sRGB BITS, 2026-12-02: three draws into a buffer of its own before the sRGB output -- 16-bit float,
+      //  multisampled 4x: at 1920 x 1080 55 MB and its resolve 14 MB, four times that at a pixel ratio of 2. No tone
+      //  mapping, no post effect: the screen gets 8 sRGB bits whatever it holds, so it holds them (below); ?fb=half as before)
+      ...(qp.get("fb") !== "half" ? { outputBufferType: THREE.UnsignedByteType } : {}) });
 await renderer.init();
+// (STORED AS sRGB -- rgba8unorm-srgb, the hardware encoding each write and decoding each read, blending and resolving in
+//  linear light: eight bits of linear light stepped coarsely in the dark (a night sky banded), eight sRGB bits are
+//  what the screen shows. Day and night shots the same as the 16-bit buffer's.)
+if (qp.get("fb") !== "half" && renderer._getFrameBufferTarget) {
+  const fbt = renderer._getFrameBufferTarget.bind(renderer);
+  renderer._getFrameBufferTarget = () => { const t = fbt(); if (t && t.texture.colorSpace !== THREE.SRGBColorSpace) t.texture.colorSpace = THREE.SRGBColorSpace; return t; };
+}
+trackRenderObjects(renderer);   // (so a mesh taken out for good -- merge.js -- is let go by three too: gpuonly.js release)
+if (qp.get("upload") !== "map" && renderer.backend.device) uploadsByWrite(renderer.backend.device);   // (buffers filled by a write, not a mapping: gpuonly.js -- ?upload=map the old way)
+if (!qp.has("idx32") && renderer.backend.attributeUtils) indices16(renderer.backend);   // (16-bit indices kept 16-bit on the GPU: gpuonly.js)
+setTileLayers(renderer.backend?.device?.limits?.maxTextureArrayLayers ?? 256, renderer);   // (archmat.js: the finish tiles' array no bigger than the device allows)
+SPRAY_BC.on = qp.get("spraybc") !== "0" && !!renderer.backend?.device?.features?.has("texture-compression-bc");   // (plants/bake.js: the spray atlases BC3, a quarter of the memory)
 bootMark("WHY THE PAGE DIED. A WebGPU device can be");
 // WHY THE PAGE DIED. A WebGPU device can be lost (a driver reset, a shader that ran too long, memory) and a
 // validation or out-of-memory error usually comes first. Both are reported here, on the page, because a tab
@@ -489,7 +562,15 @@ const siteRects = (s, m) => {
   return [{ x0: s.x - f[0] / 2 - m, x1: s.x + f[0] / 2 + m, z0: z - f[1] / 2 - m, z1: z + f[1] / 2 + m }];
 };
 let HARBOUR = null, HARBOUR_LIFE = null;   // a sea world's port (harbour.js): its plan, then its ships and dock hands
-const inSites = (x, z, m) => sites.some((s) => siteRects(s, m).some((r) => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1)) || !!HARBOUR?.inside(x, z, m);
+// (siteRects' test without its arrays: the wanderers' routes ask it every 2 m of every leg -- ~17 MB of garbage a
+//  modern town's load; the same sums, so the same answers)
+const inSite = (s, x, z, m) => {
+  const d = BUILDINGS[s.key];
+  if (d.blocks) { for (const b of d.blocks) if (x > s.x + b.x0 - m && x < s.x + b.x1 + m && z > s.z + b.z0 - m && z < s.z + b.z1 + m) return true; return false; }
+  const f = d.footprint, sz = siteZ(s);
+  return x > s.x - f[0] / 2 - m && x < s.x + f[0] / 2 + m && z > sz - f[1] / 2 - m && z < sz + f[1] / 2 + m;
+};
+const inSites = (x, z, m) => sites.some((s) => inSite(s, x, z, m)) || !!HARBOUR?.inside(x, z, m);
 // rolling terrain: layered sines, blended flat under every building and the meadow
 const flatZones = town.map((s) => ({ x: s.x, z: siteZ(s),
   hx: BUILDINGS[s.key].footprint[0] / 2 + 3, hz: BUILDINGS[s.key].footprint[1] / 2 + 3 }));
@@ -512,11 +593,14 @@ if (hasLake) flatZones.push({ x: LAKE.x, z: LAKE.z, hx: LAKE.rc + LAKE.w + 5, hz
 // the riverside street: a 1.5m track 4m up the north bank past the mill and the landing
 const QUAY = 4;   // track center, meters north of the bank line
 const quayZ = (x) => riverZ(x) - riverHW(x) - QUAY;
-const MILL = hasRiver ? { key: "watermill", x: MAP ? MAP.bridgeX + 95 : -125 } : null;   // (95 m below the bridge, as ever)
+// the river's mill: the water mill, or the period's own (periods.json town `mill`: the noria that lifts the water)
+const MILL_KEY = PERIOD.town?.mill ?? "watermill";
+if (MILL_KEY === "noria" && hasRiver) BUILDINGS.noria = archBuilding("village/noria", { name: "Noria", finish: ASSETS.get("finishes/noria") });
+const MILL = hasRiver ? { key: MILL_KEY, x: MAP ? MAP.bridgeX + 95 : -125 } : null;   // (95 m below the bridge, as ever)
 let VILLAGE_X = null, TOWN = null;   // the bridge's x and the town's plan, once the river is laid out
 const RIVERSIDE = [];   // every site of the village: the mill, the landing, the bridge, the town and its farms
 if (MILL) {
-  const fp = BUILDINGS.watermill.footprint;
+  const fp = BUILDINGS[MILL.key].footprint;
   MILL.z = riverZ(MILL.x) - riverHW(MILL.x) - 1 - fp[1] / 2;   // south footprint edge 1m short of the bank line
   RIVERSIDE.push(MILL);
   const lfp = BUILDINGS.landing.footprint;   // the landing at the basin: its deck reaches out over the bank
@@ -591,7 +675,7 @@ if (MILL) {
     // `level`: the carve (river bank) is suppressed under the building too, so no corner hangs over a
     // falling bank -- except for what is deliberately built out over the water (jetty, landing, mill wheel)
     // and the wall, whose ends stand by the river
-    flatZones.push({ x: s.x, z: s.z, hx: f[0] / 2 + 3, hz: f[1] / 2 + 3, level: !["landing", "watermill", "fisherHut", "bridge"].includes(s.key) && s.bank !== "wall" });
+    flatZones.push({ x: s.x, z: s.z, hx: f[0] / 2 + 3, hz: f[1] / 2 + 3, level: s.level !== false && !["landing", MILL_KEY, "fisherHut", "bridge"].includes(s.key) && s.bank !== "wall" });   // (`level: false`: a site that steps down the bank -- the ghat)
   }
 }
 const sites = [...town, ...RIVERSIDE];   // every building: the facade row plus the riverside
@@ -791,16 +875,25 @@ const claim = (name, pts, r, o = {}) => { claims.push({ name, pts, r, ...o }); }
 const claimD = (pts, x, z) => {   // (from a point to the claim's line)
   let m = Math.hypot(pts[0][0] - x, pts[0][1] - z);
   for (let i = 1; i < pts.length; i++) {
-    const [ax, az] = pts[i - 1], dx = pts[i][0] - ax, dz = pts[i][1] - az, l2 = dx * dx + dz * dz || 1, u = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / l2));
+    const a = pts[i - 1], ax = a[0], az = a[1], dx = pts[i][0] - ax, dz = pts[i][1] - az, l2 = dx * dx + dz * dz || 1, u = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / l2));
     m = Math.min(m, Math.hypot(ax + dx * u - x, az + dz * u - z));
   }
   return m;
 };
-const claimedAt = (x, z, r, but = null) => claims.find((c) => c.name !== but && claimD(c.pts, x, z) < c.r + r);
+const claimedAt = (x, z, r, but = null) => {   // (a loop: asked thousands of times as the nature is placed -- clearOfStands)
+  for (let i = 0; i < claims.length; i++) { const c = claims[i]; if (c.name !== but && claimD(c.pts, x, z) < c.r + r) return c; }
+  return undefined;
+};
 // open ground for a game laid out on it (the sled run, the leapfrog line): no tree's trunk nor any prop, whatever the
 // season, within r metres -- nor anything laid out before it
-const clearOfStands = (x, z, r) => !treeCols.some((t) => Math.hypot(t.x - x, t.z - z) < t.r + r) && !propCols.some((q) => Math.hypot(q.x - x, q.z - z) < q.r + r)
-  && !claimedAt(x, z, r);
+// (loops, squared distances: it is asked thousands of times as the nature is placed -- hypot and the closures were garbage)
+const clearOf = (cols, x, z, r) => { for (let i = 0; i < cols.length; i++) { const t = cols[i], dx = t.x - x, dz = t.z - z, R = t.r + r; if (dx * dx + dz * dz < R * R) return false; } return true; };
+// (2026-12-03: where you come in -- the spot and a lane along the first look toward the town -- no bush nor tree: the
+//  start had you standing in a shrub, the first sight leaves)
+{ const sx = num("cx", 0), sz = num("cz", extent + 1), tz = num("tz", defTz), tx = num("tx", 0), L = Math.hypot(tx - sx, tz - sz) || 1, f = Math.min(1, 9 / L);
+  claim("start", [[sx, sz]], 2.6); claim("start view", [[sx, sz], [sx + (tx - sx) * f, sz + (tz - sz) * f]], 1.1); }
+const clearOfStands = (x, z, r) => clearOf(treeCols, x, z, r) && clearOf(propCols, x, z, r) && !claimedAt(x, z, r);
+let traffic = null;   // (the motor cars: driving.js, made with the carts; null in a world without them)
 function collides(x, z, feetY, duck = false) {
   // blocks whatever you can neither step over (the .5m climb limit) nor
   // pass under -- one rule for every component, walls to furniture
@@ -831,6 +924,7 @@ function collides(x, z, feetY, duck = false) {
       if (Math.abs(along) < b.w / 2 + CR && Math.abs(across) < .1 + CR) return true;
     }
   }
+  if (traffic && feetY < 1.4 && traffic.hitsCar(x, z, CR)) return true;   // (a car's body: climbable from its bonnet up, as a cart's bed)
   for (const tc of treeCols) {
     if (feetY > 8) break;   // above the trunks (crowns are soft banners)
     const dx = x - tc.x, dz = z - tc.z;
@@ -1009,8 +1103,11 @@ const groundSnow = GROUND_SNOW.onRenderUpdate(() => Math.max(SNOW.value, frostK 
 // travelling over the meadow -- so the lawn bends in waves. One extra sample per ground pixel, no overdraw, no
 // CPU per frame. What it cannot do is break a silhouette: no blade stands against the sky or a wall (that is
 // what the fringe pass is for).
+// (MEADOW, 2026-12-03: patches the size of a field, warmer -- toward straw and buttercup -- or cooler -- toward
+//  clover -- so a lawn is not one green to the horizon; only where the blades grow. ?meadow=0)
+const MEADOW = qp.get("meadow") === "0" ? 0 : 1;
 const groundOverlay = wgslFn(`
-  fn groundOverlay(lit: vec3<f32>, wp: vec3<f32>, t: f32, windK: f32, snow: f32, bare: f32,
+  fn groundOverlay(lit: vec3<f32>, wp: vec3<f32>, ny: f32, t: f32, windK: f32, snow: f32, bare: f32,
                    g0: texture_2d<f32>, s0: sampler, g1: texture_2d<f32>, s1: sampler,
                    g2: texture_2d<f32>, s2: sampler) -> vec3<f32> {
     var col = lit;
@@ -1022,11 +1119,21 @@ const groundOverlay = wgslFn(`
     var mixF = wf * 2.0 - 1.0;
     if (wf < 0.5) { gA = textureSample(g0, s0, wp.xz); gB = textureSample(g1, s1, wp.xz); mixF = wf * 2.0; }
     let gS = mix(gA, gB, mixF);
-    let gCov = gS.r * (1.0 - bare);   // (no blades on bare rock, scree, sand: grass.js GROUND_BARE)
+    // (2026-12-03: a face too steep for turf -- a quay's foot, a gorge's wall, a cut bank: the mesh's step between its
+    //  points -- is bare EARTH, not lawn: no blades, the lit colour turned to a warm soil of the same brightness. ?steep=0)
+    let steep = smoothstep(0.56, 0.36, ny) * ${qp.get("steep") === "0" ? "0.0" : "1.0"};
+    let gCov = gS.r * (1.0 - bare) * (1.0 - steep);   // (no blades on bare rock, scree, sand: grass.js GROUND_BARE)
     let gTip = gS.g / max(gCov, 1e-3);
     let gTone = gS.b / max(gCov, 1e-3);
     let gPatch = groundMottle(wp.xz);
     col = col * (0.87 + 0.23 * gPatch);
+    let soil = vec3<f32>(0.66, 0.52, 0.38) * dot(col, vec3<f32>(0.3, 0.55, 0.15)) * 1.35 * (0.9 + 0.2 * groundMottle(wp.xz * 2.7 + vec2<f32>(4.0, 9.0)));
+    col = mix(col, soil, steep);
+    let mead = groundMottle(wp.xz * 0.045 + vec2<f32>(31.0, 7.0)) / 1.3;
+    let mWarm = smoothstep(0.52, 0.82, mead);
+    let mCool = smoothstep(0.42, 0.16, mead);
+    let mTint = mix(vec3<f32>(1.0), vec3<f32>(1.1, 1.05, 0.8), mWarm) * mix(vec3<f32>(1.0), vec3<f32>(0.88, 0.99, 0.9), mCool);
+    col = col * mix(vec3<f32>(1.0), mTint, gCov * ${MEADOW.toFixed(1)});
     // the blade over the ground it grows from: darker at the root, catching the light at the tip
     col = mix(col, grassBlade(col, gTip, gTone), gCov * 0.9);
     // snow: white scaled by the shaded luminance, so elevation shading, contour bands and slope lighting stay
@@ -1073,7 +1180,7 @@ class GroundMaterial extends THREE.MeshToonNodeMaterial {
     const groundBare = bareHere({ wp: positionWorld, bt: GROUND_BARE.tex, box: GROUND_BARE.box });
     if (TEXTURES.on && GRASS === "stalks") {
       const t0 = texture(tileTexture("grassL")), t1 = texture(tileTexture("grass")), t2 = texture(tileTexture("grassR"));
-      rgb = groundOverlay({ lit: outputNode.rgb, wp: positionWorld, t: groundT, windK: WIND.strength, snow: groundSnow, bare: groundBare,
+      rgb = groundOverlay({ lit: outputNode.rgb, wp: positionWorld, ny: normalWorld.y, t: groundT, windK: WIND.strength, snow: groundSnow, bare: groundBare,
                             g0: t0, s0: t0, g1: t1, s1: t1, g2: t2, s2: t2 });
     } else {
       const tiled = TEXTURES.on && GRASS !== "bare";   // (sand: the ground's own colour and mottle, no blades)
@@ -1122,7 +1229,7 @@ HARBOUR = planHarbour({ SEA, areas: MAP?.areas, period: PERIOD_NAME, dress: PERI
                         routes: TOWN?.routes ?? [], blocked: (x, z) => inSites(x, z, 1.5) || waterSD(x, z) < 2, surface: MAP?.surface });
 if (HARBOUR && MAP?.surface && GROUND_BARE.tex.value?.image?.data === MAP.surface.bare) GROUND_BARE.tex.value.needsUpdate = true;   // (its lawn: the bare map eased off)
 const ROADPLAN = planRoads({ town, BUILDINGS, frontZ, extent, hasLake, LAKE, waterSD, riverZ, BASIN, MILL, RIVERSIDE, quayZ, VILLAGE_X, TOWN,
-                             extra: HARBOUR ? [HARBOUR.route] : [],
+                             extra: HARBOUR ? [HARBOUR.route] : [], roadW: PERIOD.roads === "asphalt" ? 9.6 : 6,
                              naturalH: GROUND.naturalH, lattice: { origin: -groundR, cell: 2 * groundR / 16 / 32 } });
 if (qp.get("roadcut") !== "0") GROUND.roads.push(...ROADPLAN.surfaces);   // (?roadcut=0: the roads laid over the ground as before, uncut)
 if (SEA) SEA.roads = ROADPLAN.surfaces;   // (sea.js harbourSite: near the roads)
@@ -1232,14 +1339,67 @@ const jetMat = new THREE.MeshBasicNodeMaterial({   // a falling jet: pale water 
   jetMat.opacityNode = out.w;
 }
 
+// THE SPLASH where a jet lands (2026-12-02): a low crown of froth flaring out of the pool, flickering -- brightest at its
+// foot, gone at its lip -- so a jet meets its water instead of stopping at it
+const splashFrag = wgslFn(`
+  fn splashFrag(uvc: vec2<f32>, t: f32) -> vec4<f32> {
+    let a = uvc.x * 6.2832;
+    let n = sin(a * 7.0 + t * 9.0) * 0.5 + sin(a * 11.0 - t * 13.0 + uvc.y * 4.0) * 0.5;
+    let lip = 0.55 + 0.35 * n;
+    let fade = 1.0 - smoothstep(lip - 0.35, lip, uvc.y);
+    let col = vec3<f32>(0.86, 0.94, 0.97) + 0.08 * n;
+    return vec4<f32>(col, 0.92 * fade);
+  }
+`);
+const splashMat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide });
+{
+  const out = splashFrag({ uvc: uv(), t: jetT });
+  splashMat.colorNode = out.xyz;
+  splashMat.opacityNode = out.w;
+}
+// A JET THROWN FROM A SPOUT falls in an arc, not as a rod: one off the middle of the pool it lands in came from the
+// column there, so it leaves that way level and curves down to where it lands (the shear of a parabola: from
+// `throw` m back toward the column at the top, falling ever steeper). One in the pool's middle (a rising or a
+// dropping jet over the centre) stays straight.
+// (the pool a jet lands in: the smallest round one round its foot, no higher than it)
+const poolUnder = (f, flows) => flows.filter((q) => q.kind !== "jet" && q.kind !== "sheet" && Math.hypot(q.x - f.x, q.z - f.z) < q.r && q.y <= f.y + .05)
+  .sort((p, q) => p.r - q.r)[0];
+// A POOL'S RINGS spread from where its water lands (2026-12-03): the shader's rings centre on the uv's middle, so the
+// uv is moved there -- the landing point of the jets falling into it (the nearest to its middle; a lacus's spout at
+// one side, not the basin's centre, landing at its very edge: 0.45 m of slack). Plane-local: the mesh is laid flat (x -pi/2) after turning `rz` in its plane.
+function poolRingsAt(g, f, flows, rz, [w, h]) {
+  const lands = flows.filter((q) => q.kind === "jet" && (f.kind === "sheet" ? Math.abs(q.x - f.x) < f.r + .45 && Math.abs(q.z - f.z) < (f.h ?? f.r) + .45 : Math.hypot(q.x - f.x, q.z - f.z) < f.r + .45) && q.y >= f.y - .05 && q.y <= f.y + .3);
+  if (!lands.length) return;
+  const j = lands.sort((a, b) => Math.hypot(a.x - f.x, a.z - f.z) - Math.hypot(b.x - f.x, b.z - f.z))[0];
+  const dx = j.x - f.x, dy = -(j.z - f.z), c = Math.cos(-rz), sn = Math.sin(-rz), lx = dx * c - dy * sn, ly = dx * sn + dy * c;
+  if (Math.hypot(lx, ly) < .05) return;
+  const U = g.attributes.uv; for (let i = 0; i < U.count; i++) U.setXY(i, U.getX(i) - lx / w, U.getY(i) - ly / h);
+}
+function jetGeometry(f, flows) {
+  const g = new THREE.CylinderGeometry(f.r * .7, f.r, f.h, 8, 10, true);
+  const pool = poolUnder(f, flows);
+  const ox = pool ? f.x - pool.x : 0, oz = pool ? f.z - pool.z : 0, d = Math.hypot(ox, oz);
+  if (d > .08) {
+    const th = Math.min(.3, f.h * .22, d * .6), ux = ox / d, uz = oz / d, P = g.attributes.position;
+    for (let i = 0; i < P.count; i++) {
+      const fell = .5 - P.getY(i) / f.h, k = -th * (1 - Math.sqrt(Math.max(0, fell)));   // (0 at the top's back, the full throw out at the foot)
+      P.setX(i, P.getX(i) + ux * k); P.setZ(i, P.getZ(i) + uz * k);
+    }
+    g.computeVertexNormals();
+  }
+  return g;
+}
 const poolT = uniform(0);
 const poolFrag = wgslFn(`
   fn poolFrag(uvc: vec2<f32>, t: f32) -> vec4<f32> {
     let q = (uvc - 0.5) * 2.0;
     let r = length(q);
-    let w = sin(r * 34.0 - t * 5.0) * (1.0 - 0.5 * r) + 0.4 * sin(q.x * 9.0 + t * 1.7) * sin(q.y * 8.0 - t * 1.3);
-    var col = vec3<f32>(0.16, 0.36, 0.46) + 0.07 * w;
-    col = col + vec3<f32>(0.25) * smoothstep(0.75, 1.0, w);
+    // (rings spreading from where the water lands -- the uv's middle, moved there per pool -- dying away outward, broken
+    //  by a little cross-chop of the wind so they are not a target's perfect circles)
+    let chop = 0.5 * sin(q.x * 11.0 + q.y * 4.0 + t * 1.9) + 0.5 * sin(q.y * 13.0 - q.x * 6.0 - t * 2.3);
+    let w = sin(r * 34.0 - t * 5.0 + chop * 0.9) * (1.0 - 0.7 * smoothstep(0.0, 1.6, r)) + 0.35 * sin(q.x * 9.0 + t * 1.7) * sin(q.y * 8.0 - t * 1.3);
+    var col = vec3<f32>(0.14, 0.34, 0.44) + 0.06 * w + 0.03 * chop;
+    col = col + vec3<f32>(0.25) * smoothstep(0.78, 1.0, w) + vec3<f32>(0.3) * smoothstep(0.93, 1.0, chop) * 0.5;
     return vec4<f32>(col, 0.72 + 0.06 * w);
   }
 `);
@@ -1290,7 +1450,9 @@ const SHUTTER = { open: 3.02, door: 1.9 };
 const openStand = (x, z, r = .35) => !hitsBuildings(x, z, supportAt(x, z, groundH(x, z) + .3)) && [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]].every(([dx, dz]) => {   // (no wall or post; a body's width round it clear overhead)
   const floor = supportAt(x + dx, z + dz, groundH(x + dx, z + dz) + .3); return supportAt(x + dx, z + dz, floor + 3) <= floor + .05; });
 const siteGroups = [];   // the buildings as placed: by translation alone, never moved, kept by nobody -- merge.js may join them across
+let breathN = 0;
 for (const site of sites) {
+  if (++breathN % 4 === 0) await breathe();   // (a breath: see `breathe`)
   const def = BUILDINGS[site.key];
   const b = buildBuilding(def);
   siteGroups.push(b);
@@ -1305,8 +1467,20 @@ for (const site of sites) {
   for (const f of def.fires ?? []) { const fire = addFire(f, site.x + f.x, .01 + f.y, siteZ(site) + f.z); if (!f.candle) fires.push(fire); }   // hearth fires (one mesh for all: below; candles burn silent)
   for (const f of def.flows ?? []) {   // running water: falling jets (a scrolling-streak shader) and rippling pools (their own ring shader)
     let m;
-    if (f.kind === "jet") { m = new THREE.Mesh(new THREE.CylinderGeometry(f.r * .7, f.r, f.h, 8, 1, true), jetMat); m.position.set(site.x + f.x, .01 + f.y + f.h / 2, siteZ(site) + f.z); }
+    if (f.kind === "jet") {
+      m = new THREE.Mesh(jetGeometry(f, def.flows), jetMat); m.position.set(site.x + f.x, .01 + f.y + f.h / 2, siteZ(site) + f.z);
+      const sr = Math.min(f.r * 3, .4), sp = new THREE.Mesh(new THREE.CylinderGeometry(sr, f.r * .9, sr * 1.1, 12, 1, true), splashMat);   // (its splash)
+      sp.position.set(site.x + f.x, f.y + sr * .5, siteZ(site) + f.z); scene.add(sp);
+    }
+    else if (f.kind === "sheet") { m = new THREE.Mesh(new THREE.PlaneGeometry(2 * f.r, 2 * (f.h ?? f.r)), poolMat); m.rotation.x = -Math.PI / 2; m.position.set(site.x + f.x, .01 + f.y, siteZ(site) + f.z); }   // (a flooded paddy's basin: `r` half its width, `h` half its depth)
     else { m = new THREE.Mesh(new THREE.CircleGeometry(f.r, f.seg ?? 24), poolMat); m.rotation.x = -Math.PI / 2; m.rotation.z = Math.PI / 8; m.position.set(site.x + f.x, .01 + f.y, siteZ(site) + f.z); }
+    if (f.kind !== "jet") poolRingsAt(m.geometry, f, def.flows, f.kind === "sheet" ? 0 : Math.PI / 8, f.kind === "sheet" ? [2 * f.r, 2 * (f.h ?? f.r)] : [2 * f.r, 2 * f.r]);
+    else if (Math.hypot(...(() => { const p = poolUnder(f, def.flows); return p ? [f.x - p.x, f.z - p.z] : [1, 0]; })()) < .08) {
+      // (a jet rising out of its pool's middle opens at the top into an umbrella of falling spray)
+      const pr = Math.min(.45, Math.max(.16, f.h * .16)), um = new THREE.Mesh(new THREE.CylinderGeometry(pr, f.r * 1.5, pr * 1.1, 12, 1, true), splashMat);
+      um.rotation.x = Math.PI;   // (the splash's bright foot at the top, fading as it falls)
+      um.position.set(site.x + f.x, .01 + f.y + f.h - pr * .5, siteZ(site) + f.z); scene.add(um);
+    }
     scene.add(m);
   }
   // the MILLWORK (`spin` markers): gears, shafts and runner stones turning in step with the building's drive -- the
@@ -1381,7 +1555,7 @@ for (const site of sites) {
     // (the pane fills its opening exactly: a box, or -- an arched window -- shaped to the head, architecture.js windowPane)
     const shaped = wn.head && wn.head.profile !== "flat";
     const local = shaped ? new THREE.Matrix4() : new THREE.Matrix4().compose(new THREE.Vector3(wn.w / 2, wn.h / 2, 0), new THREE.Quaternion(), new THREE.Vector3(wn.w, wn.h, .06));
-    doors.push({ grp, local, glazed: !!def.glazed, geo: shaped ? windowPane(wn, !def.glazed) : null, wx, wz, wy: wn.y - wn.h / 2, h: wn.h, w: wn.w, base, ax, az, open: false, ang: 0, win: true, openAng: def.glazed ? SHUTTER.door : SHUTTER.open });
+    doors.push({ grp, local, glazed: !!def.glazed, plate: !!def.plate, geo: shaped ? windowPane(wn, !def.glazed) : null, wx, wz, wy: wn.y - wn.h / 2, h: wn.h, w: wn.w, base, ax, az, open: false, ang: 0, win: true, openAng: def.glazed ? SHUTTER.door : SHUTTER.open });
     paneRecs.push(doors[doors.length - 1]);
     glowWins.push({ x: wx, y: wn.y, z: wz, w: wn.w, h: wn.h, base, glazed: !!def.glazed, arched: !!shaped, cx: site.x, cz: siteZ(site), rec: doors[doors.length - 1], outer: face.d });
   }
@@ -1511,7 +1685,7 @@ function storkMood(b, T, dt, night) {   // one bird on the nest: its state, its 
     b.st = st; b.till = T + lo + (hi - lo) * b.r() * (night && st === "sit" ? 4 : 1);
     if (st === "stand" && b.r() < .6) b.yawTo = b.yaw + (b.r() - .5) * 2.4;   // (looks round: a new heading)
   }
-  if (b.st !== "sit") { const d = b.yawTo - b.yaw; b.yaw += Math.max(-STORK.turn * dt, Math.min(STORK.turn * dt, d)); }
+  if (b.st !== "sit") { const d = b.yawTo - b.yaw; b.yaw += clamp(d, -STORK.turn * dt, STORK.turn * dt); }
   b.set.g.rotation.set(0, b.yaw, 0);
   b.set.show(b.st === "stand" ? "folded" : b.st === "clatter" ? ((T * 7 | 0) % 2 ? "clatter" : "clatter2") : b.st);
 }
@@ -1598,6 +1772,19 @@ const glow = createNightGlow({ windows: glowWins, seed: townSeed, fog: scene.fog
 // the wash on lines strung between facing upstairs windows across the lanes (laundry.js)
 const laundry = createLaundry(scene, glowWins, { seed: townSeed });
 const windowBoxes = createWindowBoxes(scene, glowWins, { seed: townSeed });   // flowers on the sills (windowbox.js)
+// POTTED PLANTS ON THE SILLS (2026-12-06): where a world's periods.json `flowers` names houseplants (habitat "potted":
+// a geranium, a spider plant, a snake plant ... each grown in its own pot, plants/flowers.js), a share of the houses'
+// ground-floor sills with no flower box get one or two pots -- drawn in the flowers' pool (buildFlora); the sill cats
+// keep off them. window -> [kind|variant, ...]
+const SILL_POTS = new Map();
+{
+  const POTTED = FLOWERS_OF("potted").filter((k) => (PERIOD.flowers ?? []).includes(k) && flowerPot(k).r <= .11),   // (a big floor pot -- a monstera, a rubber plant -- stands indoors, not on a sill)
+    boxed = new Set(windowBoxes.windows ?? []), r = rng(townSeed * 113 + 5);
+  if (POTTED.length && qp.get("pots") !== "0") for (const w of glowWins) {
+    if (w.outer === undefined || w.glazed || w.rec?.geo || w.y > 2.6 || w.w < .6 || boxed.has(w) || r() > .3) continue;
+    SILL_POTS.set(w, Array.from({ length: w.w > 1 && r() < .5 ? 2 : 1 }, () => POTTED[Math.floor(r() * POTTED.length)] + "|" + Math.floor(r() * 2)));
+  }
+}
 // (the roof edges' painted boards only where the town is built in the styles -- a period with houses of its own, a Greek
 //  or a Roman one, has none: on a Greek house's roof they crossed its corners as two broad white bands)
 const windowFrames = qp.get("frames") === "0" ? null : createWindowFrames(scene, glowWins, { seed: townSeed, doors: frameDoors, boards: PERIOD.town?.houses ? [] : roofBoards, groundH });
@@ -1713,7 +1900,7 @@ const wallLamps = createWallLamps(scene, (TOWN?.sites ?? []).filter(hasLamp).fla
   const d = BUILDINGS[s.key].doors?.[0]; if (!d) return [];
   const x = s.x + d.x, z = siteZ(s) + d.z;
   return [{ x, z, y: d.y ?? 0, w: d.w ?? 1, base: -(d.yaw ?? 0) * Math.PI / 180, cx: s.x, cz: siteZ(s), ground: groundH(x, z) }];
-}));
+}), PERIOD.lamps);   // (the period's kind: periods.json `lamps` -- the modern one's a flat wall light)
 // THE LANDING'S GRAVEL: its apron (village/landing `apron`, 20 x 12 m) had no finish and showed one flat grey; a thin
 // sheet of gravel laid on it at runtime -- its tone mottled per vertex, lit, snowed on and wet as the frames are
 // (snowyLit), under the clouds' and the buildings' shadows (landShade) -- the building itself (cached) untouched
@@ -1834,7 +2021,8 @@ if (qp.get("frames") !== "0") {
       const x = mk.x + sx + Math.cos(yaw) * STALL_LAMP[0], z = siteZ(mk) + sz - Math.sin(yaw) * STALL_LAMP[0], g = groundH(x, z);
       return { x, y: g + sy + STALL_LAMP[1], z, ground: g + sy };
     }));
-    wallLamps.push(...createHangingLamps(scene, pts));
+    const paper = { japanese: [.95, .88, .72], chinese: [.86, .22, .14] }[PERIOD_NAME] ?? null;   // (the chochin: Japan's washi, China's red)
+    wallLamps.push(...createHangingLamps(scene, pts, paper));
   }
 }
 // THE GREENGROCER'S AND THE FRUITERER'S BY THE SEASON (items/furniture/stall-season): what lies on those two stalls
@@ -1895,7 +2083,8 @@ const moths = createMoths(glow.scene);   // moths round the lanterns at night (m
 // F: fireworks over the town -- in the night's glow scene, so the sparks keep their brightness (fireworks.js)
 const fireworks = (() => {
   const S = TOWN?.sites ?? [], x = S.length ? S.reduce((a, s) => a + s.x, 0) / S.length : 0, z = S.length ? S.reduce((a, s) => a + siteZ(s), 0) / S.length : 0;
-  return createFireworks(glow.scene, { centre: [x, groundH(x, z), z], audio: () => AC, camera });
+  return createFireworks(glow.scene, { centre: [x, groundH(x, z), z], audio: () => AC, camera, glow: qp.get("fwglow") !== "0", only: qp.get("fwkind"), trails: qp.get("fwtrail") !== "0",
+    early: qp.get("fwcol") !== "all" && PERIOD_NAME !== "industrial" && PERIOD_NAME !== "modern", modern: PERIOD_NAME === "modern" });   // (before the 1830s: gold, silver and orange fire only; hearts in a modern show)
 })();
 // the starlings: a murmuration over the farms' fields (or beside the town), some thirty metres up
 const flock = (() => {
@@ -1991,7 +2180,7 @@ const fireLight = createFireGlow(glow.scene, fireSpots.map((f) => {
     let nv = 0, ni = 0;
     for (const g of geos) { nv += g.attributes.position.count; ni += g.index.count; }
     const mesh = new THREE.BatchedMesh(recs.length, nv, ni, mat), id = new Map();
-    for (const g of geos) id.set(g, mesh.addGeometry(g));
+    for (const g of geos) { g.boundingBox ?? g.computeBoundingBox(); g.boundingSphere ?? g.computeBoundingSphere(); id.set(g, mesh.addGeometry(g)); }   // (bounds first: three copies them, batchpool.js)
     recs.forEach((dr) => { dr.mesh = mesh; dr.idx = mesh.addInstance(id.get(dr.geo)); placePane(dr); });
     scene.add(mesh);
   }
@@ -2003,19 +2192,21 @@ const shutterGeometry = () => {
   const brace = new THREE.BoxGeometry(Math.hypot(.86, .56), .08, 1.6).rotateZ(a);
   return mergeGeometries([paintGeometry(new THREE.BoxGeometry(1, 1, 1), 0x6e4c2e), paintGeometry(mergeGeometries([ledge(.32), ledge(-.32), brace]), 0x553a22)]);
 };
-for (const glazed of [true, false]) {
-  const recs = paneRecs.filter((dr) => dr.glazed === glazed && !dr.geo);
+// (three kinds of pane: leaded glass, plate glass -- a modern house's, def.plate --, the wooden shutter)
+for (const [glazed, plate] of [[true, false], [true, true], [false, false]]) {
+  const kind = (dr) => dr.glazed === glazed && !!dr.plate === plate;
+  const recs = paneRecs.filter((dr) => kind(dr) && !dr.geo);
   // (the shaped panes: one instanced mesh per shape, in the same glass or wood)
-  for (const geo of new Set(paneRecs.filter((dr) => dr.glazed === glazed && dr.geo).map((dr) => dr.geo))) {
-    const rs = paneRecs.filter((dr) => dr.geo === geo);
-    const mesh = new THREE.InstancedMesh(geo, glazed ? leadedGlass(true) : woodMaterial(), rs.length);   // (glass in lead: archmat.js leadedGlass)
+  for (const geo of new Set(paneRecs.filter((dr) => kind(dr) && dr.geo).map((dr) => dr.geo))) {
+    const rs = paneRecs.filter((dr) => dr.geo === geo && kind(dr));
+    const mesh = new THREE.InstancedMesh(geo, glazed ? leadedGlass(true, plate) : woodMaterial(), rs.length);   // (glass in lead: archmat.js leadedGlass)
     mesh.frustumCulled = false;
     rs.forEach((dr, i) => { dr.mesh = mesh; dr.idx = i; placePane(dr); });
     scene.add(mesh);
   }
   if (!recs.length) continue;
   const mesh = new THREE.InstancedMesh(glazed ? new THREE.BoxGeometry(1, 1, 1) : shutterGeometry(), glazed
-    ? leadedGlass(false) : woodMaterial(), recs.length);
+    ? leadedGlass(false, plate) : woodMaterial(), recs.length);
   mesh.frustumCulled = false;
   recs.forEach((dr, i) => { dr.mesh = mesh; dr.idx = i; placePane(dr); });
   scene.add(mesh);
@@ -2153,7 +2344,7 @@ const seaCliff = () => {   // (2026-11-07) the PUFFINS' colony: the steepest dry
   return cliffMemo ? ringRange(cliffMemo[0], cliffMemo[1], 0, 12, (x, z) => { const sd = waterSD(x, z); return sd > .8 && sd < 12 && waterY(x, z) < groundH(x, z) - .2 && forestOpen(x, z, 1); }) : SHORE;
 };
 const wallRange = () => {   // (2026-11-07) a WALL LIZARD's: the foot of one building's walls -- a band from a hand's breadth to 2.5 m out, dry -- its sunny stone
-  const ss = sites.filter((s) => BUILDINGS[s.key] && !["landing", "watermill", "fisherHut", "bridge"].includes(s.key));
+  const ss = sites.filter((s) => BUILDINGS[s.key] && !["landing", MILL_KEY, "fisherHut", "bridge"].includes(s.key));
   for (let k = 0; k < 12 && ss.length; k++) {
     const s = ss[Math.floor(wrand() * ss.length)], R = siteRects(s, 2.5);
     const inside = (x, z) => R.some((r) => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1) && !inSites(x, z, .15) && waterY(x, z) < groundH(x, z) - .2 && x * x + z * z < groundR * groundR * .9;
@@ -2167,7 +2358,11 @@ const wallRange = () => {   // (2026-11-07) a WALL LIZARD's: the foot of one bui
 };
 const NEW_RANGES = { lynx: () => woodsRange(true), giantpanda: () => woodsRange(false), redpanda: () => woodsRange(false), chamois: cragRange, moose: () => woodsRange(true), ibex: cragRange,
                      puffin: seaCliff, cassowary: () => woodsRange(false), turkey: () => woodsRange(true),
-                     griffin: cragRange, "wall lizard": wallRange };   // (2026-11-07: the griffin on the crags, landing there -- skysteeds.js) (2026-11-07 birds: the puffins on the sea cliffs, the cassowary deep in the forest, the wild turkeys at its edge)
+                     griffin: cragRange, "wall lizard": wallRange,
+                     // (2026-11-30, the catalogue's animals cast from fauna.json: the otter by the water, the climbers and the burrowers of the rocks
+                     //  on the crags, the forest's own in the woods)
+                     otter: () => SHORE, mink: () => SHORE, kingfisher: () => SHORE, gecko: wallRange, chameleon: hedgeBeat, tapir: () => SHORE, marmot: cragRange, hyrax: cragRange, puma: cragRange,
+                     wolverine: () => woodsRange(true), macaque: () => woodsRange(true), sloth: () => woodsRange(false), opossum: () => woodsRange(true), raccoon: () => woodsRange(true), dormouse: hedgeBeat };   // (2026-11-07: the griffin on the crags, landing there -- skysteeds.js) (2026-11-07 birds: the puffins on the sea cliffs, the cassowary deep in the forest, the wild turkeys at its edge)
 const fenceFor = (def) => NEW_RANGES[def.name] ? NEW_RANGES[def.name]() : def.name === "weasel" ? hedgeBeat() : def.monster || def.dinosaur ? MFENCE : def.swim ? (hasLake ? LAKEF : RIVER_FLOAT ?? FENCE) : def.shore ? SHORE : def.name === "bat" ? BATS : def.fly ? SKY : FENCE;
 const spawnIn = (f) => f.spawn ? f.spawn() : [f.x0 + 5 + wrand() * (f.x1 - f.x0 - 10), f.z0 + 5 + wrand() * (f.z1 - f.z0 - 10)];
 bootMark("smooth drawing between sim ticks");
@@ -2198,7 +2393,13 @@ function tracksBegin() {   // before a run of ticks: the sim's own state back in
     if (tr.cur) tr.set(tr.cur);
   }
 }
-const tracksSnap = (key) => { for (const tr of tracks) if (!tr.live || tr.live()) tr[key] = tr.get(); };
+// (into each track's own two buffers, prev and cur: get()'s array dies at once -- kept as prev or cur, a tick's arrays
+//  lived past the young collections, ~115 MB a medieval town's two minutes of play, held till the next full one; 2026-12-02)
+const tracksSnap = (key) => { for (const tr of tracks) if (!tr.live || tr.live()) {
+  const g = tr.get(), b = key === "prev" ? (tr.pb ??= []) : (tr.cb ??= []);
+  b.length = g.length; for (let i = 0; i < g.length; i++) b[i] = g[i];
+  tr[key] = b;
+} };
 function tracksDraw(a) {   // a: 0..1 through the current tick
   for (const tr of tracks) {
     const p = tr.prev, c = tr.cur;
@@ -2300,8 +2501,8 @@ function wanderStep(t) {
     }
     if (w.moving || w.alt > 0) {   // fliers never hover in place: "standing" means gliding on
       w.target = w.lane.heading(w.s);   // the body turns toward the way ahead (round a waypoint it swings, as before)
-      let dh = ((w.target - w.heading + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
-      w.heading += Math.max(-2.2 * dt, Math.min(2.2 * dt, dh));
+      let dh = wrapPi(w.target - w.heading);
+      w.heading += clamp(dh, -2.2 * dt, 2.2 * dt);
       let step = hopStep(w, dt, w.speed * (w.hurry && weather === 1 ? RAIN_HURRY : 1));
       w.s += step;
       const [nx, nz] = w.lane.at(w.s);
@@ -2354,8 +2555,8 @@ function begStep(w, t, dt) {
   const f = w.f, v = w.speed * BEG.pace * (lured ? BEG.rush : 1), hx = dx / (d || 1), hz = dz / (d || 1);
   const ax = p.x + hx * .6, az = p.z + hz * .6, can = d > (lured ? .4 : BEG.stop + (w.probe ?? 0)) && (f.inside ? f.inside(ax, az) : ax > f.x0 && ax < f.x1 && az > f.z0 && az < f.z1);   // (within its range: a shape's, or a plain rectangle's)   // (its nose BEG.stop from you: its half-length further for its middle)
   if (lured && !can) w.lure = null;   // (there: nothing to eat after all -- off about its business)
-  const dh = ((Math.atan2(-hz, hx) - w.heading + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
-  w.heading += Math.max(-2 * dt, Math.min(2 * dt, dh));   // (turned to you, there or on the way)
+  const dh = wrapPi(Math.atan2(-hz, hx) - w.heading);
+  w.heading += clamp(dh, -2 * dt, 2 * dt);   // (turned to you, there or on the way)
   if (can) {
     p.x += Math.cos(w.heading) * v * dt; p.z -= Math.sin(w.heading) * v * dt;
     w.animT += dt * v / w.base;
@@ -2382,8 +2583,8 @@ function shyStep(w, t, dt) {
     const [mx, mz] = f.home ? f.home(p.x, p.z) : [(f.x0 + f.x1) / 2, (f.z0 + f.z1) / 2], ml = Math.hypot(mx - p.x, mz - p.z) || 1;
     hx = (mx - p.x) / ml; hz = (mz - p.z) / ml; w.fx = hx; w.fz = hz;
   }
-  const dh = ((Math.atan2(-hz, hx) - w.heading + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
-  w.heading += Math.max(-SHY.turn * dt, Math.min(SHY.turn * dt, dh));
+  const dh = wrapPi(Math.atan2(-hz, hx) - w.heading);
+  w.heading += clamp(dh, -SHY.turn * dt, SHY.turn * dt);
   const v = Math.max(w.speed * 3, Math.sqrt(SHY.froude * w.base)), cs = Math.cos(w.heading), sn = -Math.sin(w.heading);   // (a gallop by its legs' length: a deer ~4.5 m/s, a hen ~2)
   const step = hopStep(w, dt, v);   // (a frog bounds away in hops)
   p.x += cs * step; p.z += sn * step;
@@ -2452,8 +2653,8 @@ function perchStep(w, t, dt) {
   if (!w.sitting) {   // approaching: straight to the bloom, turning toward it, sinking as it closes in
     const dx = f.x - p.x, dz = f.z - p.z, d = Math.hypot(dx, dz), dy = f.y - p.y;
     const goal = Math.atan2(-dz, dx);   // (the same heading convention as the lanes: x forward, -z left)
-    let dh = ((goal - w.heading + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
-    w.heading += Math.max(-4 * dt, Math.min(4 * dt, dh));
+    let dh = wrapPi(goal - w.heading);
+    w.heading += clamp(dh, -4 * dt, 4 * dt);
     const step = Math.min(d, w.speed * dt * .7);
     if (d < .12 && Math.abs(dy) < .08) {   // landed
       p.set(f.x, f.y, f.z); w.sitting = true; w.until = t + PERCH.sit[0] + w.rng() * (PERCH.sit[1] - PERCH.sit[0]);
@@ -2568,7 +2769,7 @@ if (mode === "instanced" && n) {
                         // by the town's seed: each bear, fox, dog, leopard, cow, baboon, kangaroo, camel and bactrian in a coat of its own (a grizzly,
                         // a silver fox, a black panther, a Jersey or a polled Angus, a hamadryas, an eastern grey ...); with the boar three striped
                         // PIGLETS, with the red stag two HINDS and a fallow or a roe doe, two blackbuck DOES, a gorilla FEMALE, a hippo CALF
-    const k = {}, coated = new Set(["bear", "fox", "dog", "leopard", "cow", "baboon", "kangaroo", "camel", "bactrian"]);
+    const k = {}, coated = new Set(["bear", "fox", "dog", "leopard", "cow", "baboon", "kangaroo", "camel", "bactrian", "goat", "donkey", "water buffalo"]);
     for (const e of castList) { const nm = e[0].name; if (coated.has(nm) && e[0] === CAST.find((q) => q.name === nm)) e[0] = coatDef(nm, (k[nm] = (k[nm] ?? 0) + 1) + townSeed); }
     const kin = (nm, v, n) => { if (!CAST.some((q) => q.name === nm)) return; const d = variantDef(nm, v); if (!d) return; d.name = nm; for (let i = 0; i < n; i++) castList.push([d]); };
     kin("boar", "piglet", 3); kin("deer", "hind", 2); kin("deer", townSeed % 2 ? "fallow doe" : "roe doe", 1);
@@ -2577,6 +2778,7 @@ if (mode === "instanced" && n) {
     // reddish calf; with the bull BISON (the meadow) three cows and an orange-red calf; with the IBEX billy (on the crags,
     // as the chamois) two nannies and a kid -- each where its species ranges (fenceFor: NEW_RANGES by name)
     kin("moose", "cow", 1); kin("moose", "calf", 1); kin("bison", "cow", 3); kin("bison", "calf", 1); kin("ibex", "nanny", 2); kin("ibex", "kid", 1);
+    kin("goat", "nanny", 2); kin("goat", "kid", 2);   // (2026-11-30: the farm goats -- a billy, two nannies and two kids, in the meadow)
     // (2026-11-08) the FENNEC, the fox's `fennec` variant (small, the huge ears): a pair in an arid world (MAP.climate),
     // elsewhere now and then a stray one (a fifth of the worlds, by the town's seed)
     if (MAP?.climate === "arid") kin("fox", "fennec", 2); else if (townSeed % 5 === 0) kin("fox", "fennec", 1);
@@ -2587,7 +2789,7 @@ if (mode === "instanced" && n) {
   if (!qp.has("n")) { const hen = variantDef("peacock", "peahen"); if (hen) { hen.name = "peacock"; castList.push([hen], [hen]); } }   // (and two PEAHENS among them: the peacock's `peahen` variant -- no train, brown, the green neck; a peacock still to her calls)
   if (!qp.has("n")) {   // (2026-11-07) the new birds' company: a puffin colony on the sea cliffs (a sea world only); a pair of crowned cranes; two more spoonbills, each in a coat the town's seed picks (the Eurasian, the roseate); a turkey tom in DISPLAY (the fan raised: his `display` variant) and two HENS (smaller, duller); three great hornbills over the forest (they perch on its boughs: perchers.js)
     const sp = (nm) => CAST.find((q) => q.name === nm), more = (nm, k) => { const d = sp(nm); if (d) for (let i = 0; i < k; i++) castList.push([d]); };
-    if (SEA) more("puffin", 5);
+    if (SEA && inCast("puffin")) { const d = SPECIES.find((q) => q.name === "puffin"); if (d) for (let i = 0; i < 6; i++) castList.push([d]); }   // (a sea world's puffin colony: whatever the region -- fauna.json lists no puffin, the sea brings them)
     more("crowned crane", 1); more("hornbill", 2);
     if (sp("spoonbill")) for (let k = 0; k < 2; k++) castList.push([coatDef("spoonbill", townSeed + k)]);
     if (sp("turkey")) { const fan = variantDef("turkey", "display"), hen = variantDef("turkey", "hen");
@@ -2612,8 +2814,8 @@ if (mode === "instanced" && n) {
   if (!qp.has("n") && CAST.some((s) => s.name === "lion")) { const f = variantDef("lion", "lioness"); if (f) { f.call ??= "lion"; for (let k = 0; k < 3; k++) castList.push([f]); } }   // (2026-11-06) the lion's PRIDE: three lionesses with him (his `lioness` variant: no mane, .8 his size), roaring as he does
   if (!qp.has("n")) for (const [nm, cnt] of [["frog", 3], ["snake", 2], ["wall lizard", 4]]) { const at = castList.findIndex((e) => e[0].name === nm); if (at < 0) continue; for (let k = 0; k < cnt; k++) { const d = coatDef(nm, townSeed + k); if (k) castList.push([d]); else castList[at] = [d]; } }   // (2026-11-06) three frogs by the water and two snakes, each in a coat the town's seed picks: the frog's are the European ones (common frog olive and brown, pool frog, tree frog), the snake's the grass snake, the adder (male, female) and the smooth snake -- the exotic ones (dart frogs, bullfrog, red-eyed tree frog; corn and coral snake, green tree snake, python) are variants, for the asset manager
   if (!qp.has("n")) { let k = 0; for (const e of castList) if (e[0].dinosaur && e[0].name !== "pteranodon" && speciesDef(e[0].name)?.coats) e[0] = coatDef(e[0].name, townSeed + k++); }   // (2026-11-07) the dinosaurs each in a coat of its asset's own the town's seed picks -- the base, a forest/dark, a sand/ochre and a grey/slate scheme (their frills, crests and plates with them); their young (a triceratops calf, a parasaurolophus and a stegosaurus juvenile: `young`, YOUNG.kinds) keep the base
-  if (!qp.has("n")) for (const [k, nm] of ["uintatherium", "brontotherium", "elasmotherium"].entries()) if (!qp.has("species") || qp.get("species").split(",").includes(nm)) castList.push([coatDef(nm, townSeed + 5 + k), MFENCE]);   // (2026-11-08) the PREHISTORIC MAMMALS -- a uintatherium, a brontotherium (Megacerops) and an elasmotherium (assets/creatures/mammals, generator tools/creaturegen/prehistoric/gen.py) -- live with the dinosaurs in the monster pen (MFENCE), the world's prehistoric corner, each in a coat of its asset the town's seed picks; one of each (not in species.js SPECIES: catalogue species built by coatDef)
-  if (!qp.has("n")) for (const [k, nm] of ["dimetrodon", "desmatosuchus"].entries()) if (!qp.has("species") || qp.get("species").split(",").includes(nm)) castList.push([coatDef(nm, townSeed + 8 + k), MFENCE]);   // (2026-11-08) the PREHISTORIC REPTILES -- a dimetrodon (Permian sail-backed synapsid) and a desmatosuchus (Triassic aetosaur, plated and shoulder-spiked; assets/creatures/dinosaurs, generator tools/creaturegen/prehistoric/dimetrodon.py, desmatosuchus.py) -- in the monster pen (MFENCE) with the dinosaurs, each in a coat of its asset the town's seed picks; one of each (catalogue species built by coatDef, not in species.js SPECIES)
+  if (!qp.has("n")) for (const [k, nm] of ["uintatherium", "brontotherium", "elasmotherium"].entries()) if (inCast(nm)) castList.push([coatDef(nm, townSeed + 5 + k), MFENCE]);   // (2026-11-08) the PREHISTORIC MAMMALS -- a uintatherium, a brontotherium (Megacerops) and an elasmotherium (assets/creatures/mammals, generator tools/creaturegen/prehistoric/gen.py) -- live with the dinosaurs in the monster pen (MFENCE), the world's prehistoric corner, each in a coat of its asset the town's seed picks; one of each (not in species.js SPECIES: catalogue species built by coatDef)
+  if (!qp.has("n")) for (const [k, nm] of ["dimetrodon", "desmatosuchus"].entries()) if (inCast(nm)) castList.push([coatDef(nm, townSeed + 8 + k), MFENCE]);   // (2026-11-08) the PREHISTORIC REPTILES -- a dimetrodon (Permian sail-backed synapsid) and a desmatosuchus (Triassic aetosaur, plated and shoulder-spiked; assets/creatures/dinosaurs, generator tools/creaturegen/prehistoric/dimetrodon.py, desmatosuchus.py) -- in the monster pen (MFENCE) with the dinosaurs, each in a coat of its asset the town's seed picks; one of each (catalogue species built by coatDef, not in species.js SPECIES)
   if (!qp.has("n")) {   // (2026-11-08) the HERPS (assets/creatures/others, generators tools/creaturegen/herps/; catalogue species built by coatDef, not in species.js SPECIES), placed by the world's climate (MAP.climate) as the fennec is:
                         // AGAMAS (Agama agama) in a warm world (arid, tropical, mediterranean) a dominant male in his orange-and-indigo dress and two brown females (coats 0 and 2) on the rocks (the crags in an arid land) or at the foot of a building's sunny walls, elsewhere a stray male in a town in three;
                         // FIRE SALAMANDERS in a cool or temperate one (not arid nor tropical) two, each in a coat the town's seed picks (spotted, striped, now and then the orange-red), in the damp woods (the forest's heart) or, without woods, on the water's shore;
@@ -3037,13 +3239,26 @@ const buildFlora = (autumnNow, springNow = 0) => {
       }
     }
   }
+  for (const [w, keys] of SILL_POTS) {   // (the sills' pots: along the sill, on its top)
+    const fr = wallFrame(w), y = w.y - w.h / 2 + .005;
+    keys.forEach((key, i) => {
+      const [x, z] = fr.at(WIN_FRAME.sill.out / 2), u = keys.length > 1 ? (i - .5) * w.w * .5 : 0;
+      if (!fspots.has(key)) fspots.set(key, []);
+      fspots.get(key).push([x + fr.ax * u, y, z + fr.az * u, (townSeed + i * 2.1 + x) % (Math.PI * 2), 1]);
+    });
+  }
   flowerRoot = new THREE.Group(); flowerRoot.name = "flowers";
   // (every kind and colouring in ONE batched pool, one material -- each flower culled on its own: they were a draw a
   //  kind and colouring, twenty-odd, every frame wherever you looked)
   const fm = new THREE.Matrix4(), fq = new THREE.Quaternion(), fs = new THREE.Vector3(), fp = new THREE.Vector3(), fy = new THREE.Vector3(0, 1, 0);
-  const pool = batchPool(flowerRoot, flowerMaterial(), { name: "flowers", copies: Math.max(16, [...fspots.values()].reduce((a, l) => a + l.length, 0)) });
+  // (SIZED UP FRONT, 2026-12-02: every shape is known before the pool is made, so it is made big enough -- it started at
+  //  2048 vertices and was built again eight times over, each old one's buffers left with the GPU's allocator)
+  const roomFor = (gs) => ({ verts: Math.max(2048, 64 + gs.reduce((a, g) => a + g.attributes.position.count, 0)),   // (+ 64: batchpool.js SLACK)
+                             indices: Math.max(4096, 64 + gs.reduce((a, g) => a + (g.index ? g.index.count : g.attributes.position.count), 0)) });
+  const fgeo = new Map([...fspots.keys()].map((key) => { const [kind, variant] = key.split("|"); return [key, flowerGeometry(kind, +variant)]; }));
+  const pool = batchPool(flowerRoot, flowerMaterial(), { name: "flowers", copies: Math.max(16, [...fspots.values()].reduce((a, l) => a + l.length, 0)), ...roomFor([...fgeo.values()]) });
   for (const [key, list] of fspots) {
-    const [kind, variant] = key.split("|"), geo = flowerGeometry(kind, +variant), shape = pool.add(geo);
+    const kind = key.split("|")[0], geo = fgeo.get(key), shape = pool.add(geo);
     const top = geo.userData.top;   // (its bloom's top: where a butterfly sits)
     list.forEach(([x, y, z, yaw, sc]) => {
       const id = pool.fix(shape, fm.compose(fp.set(x, y, z), fq.setFromAxisAngle(fy, yaw), fs.setScalar(sc)));
@@ -3055,11 +3270,13 @@ const buildFlora = (autumnNow, springNow = 0) => {
   // THE MUSHROOMS (2026-11-08): items now -- assets/items/mushrooms, written by tools/mushroomgen.py: lathes -- in a pool
   // of their own (lit by vertex colour: the flowers' material is their atlas's), each kind in three growths by its
   // seed; a pick hides its copy; under the snow with the flowers. (They were figures of the tree herd in the old part vocabulary, a pill and a squashed sphere: the last of it)
-  const mgeo = new Map(), mpool = batchPool(flowerRoot, mushroomMat ??= litMaterial(), { name: "mushrooms", copies: Math.max(16, mspots.length) });
+  const mshape = new Map();
+  for (const [kind, , , seed] of mspots) { const v = seed % 3; if (!mshape.has(kind + v)) mshape.set(kind + v, paintedItemGeometry("items/mushrooms/" + kind, { seed: 1 + v * 13 })); }
+  const mgeo = new Map(), mpool = batchPool(flowerRoot, mushroomMat ??= litMaterial(), { name: "mushrooms", copies: Math.max(16, mspots.length), ...roomFor([...mshape.values()]) });
   flowerPools = [pool, mpool];
   for (const [kind, x, z, seed, yaw] of mspots) {
     const v = seed % 3, key = kind + v;
-    if (!mgeo.has(key)) mgeo.set(key, mpool.add(paintedItemGeometry("items/mushrooms/" + kind, { seed: 1 + v * 13 })));
+    if (!mgeo.has(key)) mgeo.set(key, mpool.add(mshape.get(key)));
     const id = mpool.fix(mgeo.get(key), fm.compose(fp.set(x, groundH(x, z), z), fq.setFromAxisAngle(fy, yaw), fs.setScalar(1)));
     pickables.push({ x, z, kind, hide: () => mpool.hide(id) });
   }
@@ -3069,7 +3286,9 @@ const buildFlora = (autumnNow, springNow = 0) => {
     const t = plants.add(kind, P.x, groundH(P.x, P.z) - .05, P.z, { yaw: P.rotY ?? 0, seed: P.seed ?? 1, height: P.height ?? 0 });
     if (P.kind === "tree") treeCols.push(treeCol(P.x, P.z, t));   // the trunk blocks walking
   }
+  plants.drop((x, z, r) => claims.some((c) => (c.name === "start" || c.name === "start view") && claimD(c.pts, x, z) < c.r + r * .7));   // (none on your first sight)
   plants.build();
+  plants.gpuOnly();   // (its shapes' arrays let go once on the GPU: plants/render.js)
   // the shade under each crown, as wide as it reaches (shadows.js createShadeBlobs: one draw)
   // ...and in autumn the LEAF LITTER under the broadleaf crowns, in the leaves' own autumn colour (laid after the shade: on top of it)
   const litter = autumnNow > 0 ? treeCols.filter((tc) => !tc.evergreen && tc.leafC !== undefined).map((tc) => ({ x: tc.x, y: groundH(tc.x, tc.z) + .11, z: tc.z,
@@ -3084,6 +3303,7 @@ const buildFlora = (autumnNow, springNow = 0) => {
 };
 buildFlora(autumnK(), springK());
 bootMark("flora done");
+await breathe();
 // squirrels (squirrels.js): they live in the groves -- the trunks with a neighbour close by -- running,
 // climbing up and down; the list is copied (a flora rebuild refills treeCols with the same trees)
 let squirrels = null;
@@ -3097,7 +3317,8 @@ const cloudTint = uniform(new THREE.Color(1, 1, 1));   // (the hour's colour on 
 let folk = null;
 const nFolk = Math.max(0, num("people", CONFIG.crowds.people));
 const OLD = { every: 7, stoop: -.2, pace: .62 };
-const CARRY = { every: 5, kinds: ["basket", "bucket", "sack", "rake", "pitchfork", "basket"] };   // the walkers with something in hand (the first: a child's)   // the country's old folk: one in `every`, the chest tipped (radians, - forward), how fast
+const CARRY = { every: 5, kinds: ["tools/basket", "tools/bucket", "tools/sack", "tools/rake", "tools/pitchfork", "tools/basket"],
+                child: ["tools/basket", "toys/rag-doll"] };   // the walkers with something in hand (items/<kind>), a child's its own   // the country's old folk: one in `every`, the chest tipped (radians, - forward), how fast
 const folkHold = [];   // (their staffs: tools.place)   // the countryside crowd (the village has its own people)
 bootMark("speech: every person has a language and a");
 // ---- speech: every person has a language and a voice (from their seed) and
@@ -3290,7 +3511,7 @@ if (nFolk) {
   // wanderers outside plus a static congregation inside every building
   // that exports folkSpots (the cathedrals: pews + clergy at the altar)
   // (the village's and hamlet's own buildings are left to their villagers: village-life.js)
-  const spotSites = sites.filter((s) => !RIVERSIDE.includes(s)).flatMap((s) =>
+  const spotSites = sites.filter((s) => !RIVERSIDE.includes(s) && !(PLAYS_ULAMA && s.key === "ballcourt")).flatMap((s) =>
     (BUILDINGS[s.key].folkSpots ?? []).map((sp) => ({ sp, s })));
   folk = createComposite((nFolk + spotSites.length) * 40);   // one quad per person: the human rig, dressed (people.js)
   scene.add(folk.mesh);
@@ -3311,9 +3532,9 @@ if (nFolk) {
       p.gesture = "staff"; p.work = 1;   // (its hand forward, the staff out from the body)
     }
     // ...and one in CARRY.every on its way somewhere with something in hand: a basket or a bucket hanging from it, a sack,
-    // a rake or a pitchfork upright (a child: a basket)
-    const carry = !elder && i % CARRY.every === 1 ? (pd.kind.startsWith("child") ? CARRY.kinds[0] : CARRY.kinds[(i / CARRY.every | 0) % CARRY.kinds.length]) : null;
-    if (carry) folkHold.push({ an: p, tool: "items/tools/" + carry, hand: handIndex(pd) });
+    // a rake or a pitchfork upright (a child: a basket, or a rag doll)
+    const k = i / CARRY.every | 0, carry = !elder && i % CARRY.every === 1 ? (pd.kind.startsWith("child") ? CARRY.child[k % CARRY.child.length] : CARRY.kinds[k % CARRY.kinds.length]) : null;
+    if (carry) folkHold.push({ an: p, tool: "items/" + carry, hand: handIndex(pd) });
     const [x, z] = spawnIn(COUNTRY);   // spread over the whole open country
     p.position.set(x, groundH(x, z), z);
     p.rotY = pr() * Math.PI * 2;
@@ -3339,14 +3560,14 @@ if (nFolk) {
 // catches laughs. Their own composite herd (one more draw); talkers, so they chatter and can be greeted.
 // (THE TOWNSFOLK AT PLAY -- the children at tag, the juggler and his crowd, the bonfire's sitters -- share one composite
 //  herd: one draw for them all, their heads and jewels with it)
-const extrasHerd = createComposite((Math.max(0, num("kids", 6)) + 1 + 5 + 5 + 2 + 2 + 8 + 1 + 9 + 3 + 2 + 10 + 1 + 2 + 3 + 4 + 3 + 3 + 3) * 48);   /* (+3 2026-11-08: the prehistoric mammals' calves) */   // (children, juggler, his crowd, the fire's sitters, its dancers, the watchman and the sentry, the young (lambs, foals, calves), the washerwoman, the shepherd's flock, the kite flyers and the bubble child, the swing's two, the wedding, the season's chores)
+const extrasHerd = createComposite((Math.max(0, num("kids", 6)) + 1 + 5 + 5 + 2 + 2 + 8 + 1 + 9 + 3 + 2 + 10 + 1 + 2 + 3 + 4 + 3 + 3 + 3 + 8 + 6 + 6 + 4 + 2 + 2) * 48);   /* (+3 2026-11-08: the prehistoric mammals' calves) */   // (children, juggler, his crowd, the fire's sitters, its dancers, the watchman and the sentry, the young (lambs, foals, calves), the washerwoman, the shepherd's flock, the kite flyers and the bubble child, the swing's two, the wedding, the season's chores)
 extrasHerd.ground = groundH;   // (the young, the flock: on the slope they stand on)
 // A CAT ASLEEP ON A WINDOW SILL or two: a ground-floor window with shutters and no flower box, the cat lying along
 // the sill on the outside (makeCat, its coat by the seed; lying -- an.rest -- and still)
 const SILL_CATS = { n: 2, lie: .75, at: [], ans: [] };
 if (qp.get("cats") !== "0") {
   const r = rng(townSeed * 89 + 3), boxed = new Set(windowBoxes.windows ?? []);
-  const pool = glowWins.filter((w) => w.outer !== undefined && !w.glazed && !w.rec?.geo && w.y < 2.6 && w.w >= .7 && !boxed.has(w));
+  const pool = glowWins.filter((w) => w.outer !== undefined && !w.glazed && !w.rec?.geo && w.y < 2.6 && w.w >= .7 && !boxed.has(w) && !SILL_POTS.has(w));
   for (let k = 0; k < SILL_CATS.n && pool.length; k++) {
     const w = pool.splice(Math.floor(r() * pool.length), 1)[0], fr = wallFrame(w), [sx, sz] = fr.at(WIN_FRAME.sill.out / 2);
     const an = extrasHerd.add(makeCat({ seed: 40 + k * 7 + (townSeed % 5) }));
@@ -3368,6 +3589,10 @@ if (qp.get("cats") !== "0") {
 }
 scene.add(extrasHerd.mesh);
 let tagGame = null, tagGreen = null, maypole = null, mayDancing = false;
+// (at the green's rim, items/toys: the toys lying in the grass, and -- in a period whose years the item's own `era`
+//  meets, era.js -- a playground's swings, slide and seesaw further out; `out` metres past TAG.radius, `clear` from sites)
+const GREEN_TOYS = [{ name: "hoop", out: .6, clear: .5 }, { name: "spinning-top", out: .6, clear: .5 }, { name: "pull-horse", out: .6, clear: .5 },
+  { name: "swing-set", out: 3, clear: 2 }, { name: "slide", out: 3.2, clear: 2 }, { name: "seesaw", out: 3, clear: 2 }];
 // THE YOUNG in spring (species.js makeYoung, a species' `young` in its asset -- lambs, foals, calves): at their mothers'
 // sides, `n` to a mother (twin lambs, one foal, one calf), trotting with her, now and then gambolling a quick circle
 // round her, springing up off all four feet (by the species' `hop`); lying down by her when she lies down; gone in the
@@ -3418,7 +3643,7 @@ function lambTick(t, dt) {
     if (t > L.nextHop) { L.hopAt = t; L.nextHop = t + YOUNG.spring[0] + Math.random() * (YOUNG.spring[1] - YOUNG.spring[0]); }
     const gamb = t < L.gambolTill, fx = Math.cos(e.rotY), fz = -Math.sin(e.rotY);
     // at her side, a little behind -- or, gambolling, round and round her
-    L.ang = gamb ? L.ang + dt * 2.6 : L.ang + (((L.side * Math.PI / 2 - L.ang + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI) * Math.min(1, dt * 2);
+    L.ang = gamb ? L.ang + dt * 2.6 : L.ang + wrapPi(L.side * Math.PI / 2 - L.ang) * Math.min(1, dt * 2);
     const r = gamb ? L.near * 1.8 : L.near, c = Math.cos(L.ang), sn = Math.sin(L.ang);
     const ox = (fx * c - fz * sn) * r - fx * .3, oz = (fz * c + fx * sn) * r - fz * .3;
     const x = e.position.x + ox, z = e.position.z + oz, px = an.position.x, pz = an.position.z;
@@ -3529,6 +3754,19 @@ if (TAGKIDS && tagHome.length) {
     } });
     for (const k of tagGame.kids) k.talker.kid = k;   // (idleTick: a child out of breath, hands on knees)
     maypole = createMaypole(scene, { at: [green[0], groundH(green[0], green[1]), green[1]], ribbons: TAGKIDS });
+    // TOYS left lying at the green's rim (items/toys): a hoop, a top, a pull-horse -- set down where the ground is
+    // clear, each turned at random (?toys=0 leaves them out)
+    if (qp.get("toys") !== "0") GREEN_TOYS.forEach((t, i) => {
+      if (!overlaps(ASSETS.get("items/toys/" + t.name)?.era, PERIOD.era)) return;
+      const a = townSeed * .37 + i * 2.1, r = TAG.radius + t.out, x = green[0] + Math.cos(a) * r, z = green[1] + Math.sin(a) * r;
+      if (!COUNTRY.inside(x, z) || inSites(x, z, t.clear) || (t.clear > 1 && !clearOfStands(x, z, t.clear * .75))) return;
+      const g = itemGroup("items/toys/" + t.name); g.position.set(x, groundH(x, z), z); g.rotation.y = a + Math.PI / 2;   // (broadside to the green)
+      markGroundProp(g); scene.add(g);
+      if (t.clear > 1) {   // (a playground piece: its ground claimed -- the kites, the trees keep off -- and too big to walk through)
+        claim(t.name, [[x, z]], t.clear * .75);
+        propCols.push({ x, z, r: .9, top: groundH(x, z) + (g.userData.built?.bounds?.hi?.[1] ?? 2), on: () => true, by: t.name });
+      }
+    });
   }
 }
 // KITES (kites.js): on a dry day with a breeze, two children stand on the upwind side of the green and fly kites out
@@ -3673,7 +3911,7 @@ const WATCH_CALL = { de: "Hört, ihr Leut, und lasst euch sagen: bewahrt das Feu
   fr: "Écoutez, bonnes gens : veillez au feu et à la lumière !", es: "¡Oíd, buena gente: cuidad el fuego y la luz!", it: "Udite, brava gente: badate al fuoco e alla luce!",
   ru: "Слушайте, люди добрые: берегите огонь и свет!", cs: "Slyšte, lidé: dávejte pozor na oheň a světlo!" };
 let watchman = null, sentry = null;
-if (TOWN?.frame) {
+if (TOWN?.frame?.ring) {   // (a town with no wall ring -- the modern one -- has no watch on it)
   // the route: down the west wall, along the south, up the east -- on the walk's middle, F.walkIn in from each line (it
   // was a metre in: on the town-side rail)
   const F = TOWN.frame, R = [], k = F.walkIn;
@@ -3692,7 +3930,7 @@ if (TOWN?.frame) {
   };
   { const seed = 1601, pd = makePerson({ seed, kind: "man", adult: true, work: true });
     watchman = walker(seed, pd, (an) => [{ an, tool: "lantern", hand: handIndex(pd, "L"), lamp: true }, { an, tool: "spear", hand: handIndex(pd) }], 0); }
-  { const seed = 1611, pd = makePerson({ seed, kind: "man", adult: true, outfit: SOLDIER }), kit = pickKit(ASSETS.get("items/kits/guard"), seed);
+  { const seed = 1611, pd = makePerson({ seed, kind: "man", adult: true, outfit: GUARD_DRESS }), kit = pickKit(GUARD_KIT, seed);
     sentry = walker(seed, pd, (an) => [{ an, tool: kit.main, hand: handIndex(pd, "L") }], L.at(-1) / 2);   // (the rig's "L": the figure's right)
     sentry.lookTill = 0; }
 }
@@ -4035,6 +4273,10 @@ function showTick(t, dt) {   // the show's day, and the crowd's applause
 // by day the ring of stones stands cold and the seats empty. Out in the rain. Next to the green, not on it -- the
 // children run there by day: the first level round of ground just past its edge.
 let bonfire = null, fireLit = 0, fireMusician = null, fireParty = null, danceParty = null;
+const village = { dance: null };
+const FESTIVE = qp.get("festive") !== "0" && !["greek", "roman", "byzantine", "egyptian", "maya"].includes(PERIOD_NAME), festive = { at: null, done: false };   // (a night's own fireworks: the bonfire block)   // (the village dance: dances.js, its eight, where its floor is)
+// (what the dancers and the players wear where the period's wardrobe has working clothes too: their leisure ones -- no
+//  hi-vis vest at the dance; wardrobe.json styles, a makePerson `dress`: activities.js LEISURE)
 const fireSitters = [], fireHold = [], dancers = [];   // (fireHold: the extras' instruments in hand, for tools.place -- the fire's musician, the wedding's)
 const DANCE = { r: .55, turn: .9 };   // the couple's circle round each other (m), how fast they go round (rad/s)
 if (tagGreen && qp.get("bonfire") !== "0") {
@@ -4065,6 +4307,246 @@ if (tagGreen && qp.get("bonfire") !== "0") {
     dancers.push(an);
   }
   fireParty = party(fireSitters, at, 4.5); danceParty = party(dancers, at, 4.5);
+  // ...and THE VILLAGE DANCE (dances.js): eight of them on the open ground between the fire and the green, dancing their
+  // period's own dance -- a branle, a syrtos, a khorovod, the Tankō Bushi, a country dance or a waltz, the Electric
+  // Slide -- figure after figure to its beat; facing the fire (a line dance's front wall). ?dance=<name>, ?dancenow=1 (by day too)
+  // (its floor: 7.5 m out from the fire, toward the green first, then round either way -- the first spot with no
+  //  plant within 3.6 m, open, and level enough; else toward the green all the same)
+  if (qp.get("dance") !== "0") {   // (?dance=0: none)
+  const ua = Math.atan2(gz - at[1], gx - at[0]);
+  let cx = at[0] + Math.cos(ua) * 7.5, cz = at[1] + Math.sin(ua) * 7.5;
+  for (let k = 0; k < 13; k++) {
+    const a = ua + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * Math.PI / 12, x = at[0] + Math.cos(a) * 7.5, z = at[1] + Math.sin(a) * 7.5;
+    if (!COUNTRY.inside(x, z) || plants.near(x, z, 3.6) || !openStand(x, z, 2.8) || Math.abs(groundH(x + 2.5, z) - groundH(x - 2.5, z)) + Math.abs(groundH(x, z + 2.5) - groundH(x, z - 2.5)) > 1.2) continue;
+    cx = x; cz = z; break;
+  }
+  const ux = cx - at[0], uz = cz - at[1];
+  claim("dance", [[cx, cz]], 3);
+  const dance = createDance(qp.get("dance") ?? danceFor(PERIOD_NAME, townSeed), 8);
+  village.dance = { dance, at: [cx, cz], yaw: Math.atan2(uz, -ux), ans: [], t0: null, party: null };   // (yaw: the floor's +x toward the fire)
+  for (let i = 0; i < 8; i++) {
+    const seed = 1601 + i * 23, pd = makePerson({ seed, kind: PAIRS.has(dance.kind) ? (i & 1 ? "woman" : "man") : undefined, adult: true, outfit: { dress: LEISURE } }), an = extrasHerd.add(pd);
+    an.hidden = true; an.gait = gaitBase(pd); an.gesture = "hold"; an.work = 0; an.rotY = 0;
+    village.dance.ans.push(an);
+  }
+  // ...with a few of the village round it CLAPPING ALONG (dances.js createClappers: on the side away from the fire,
+  // facing the floor, a rest of a few bars now and then; ?clappers=N, 0: none)
+  const clap = createClappers(dance, Math.max(0, Math.min(6, num("clappers", 4))), townSeed);
+  village.dance.clap = clap; village.dance.cans = [];
+  for (let i = 0; i < clap.n; i++) {
+    const pd = makePerson({ seed: 1777 + i * 29, adult: i % 4 !== 3 ? true : undefined, outfit: { dress: LEISURE } }), an = extrasHerd.add(pd);
+    an.hidden = true; an.gait = gaitBase(pd); an.gesture = "hold"; an.work = 0; an.rotY = 0;
+    village.dance.cans.push(an);
+  }
+  village.dance.party = party([...village.dance.ans, ...village.dance.cans], [cx, cz], 4 + clap.R);
+  }
+}
+// WATCHING THE SHOW: each turned (eased) toward the latest burst -- or the show's middle before the first -- standing,
+// arms hanging or folded; within a second of a burst some throw their arms up (more for the salutes), one in four points
+function watchShow(t, dt, ans) {
+  const B = fireworks.lastBurst(), fresh = B && t - B[0] < 1.6, big = fresh && B[7] > 2;
+  ans.forEach((an, i) => {
+    const [tx, tz] = B ? [B[1], B[3]] : [an.position.x + 1, an.position.z], want = Math.atan2(-(tz - an.position.z), tx - an.position.x);
+    const d = Math.atan2(Math.sin(want - an.rotY), Math.cos(want - an.rotY)); an.rotY += d * Math.min(1, dt * 3);
+    const lag = .15 + (i * .37) % .6, cheer = fresh && t - B[0] > lag && (big || i % 3 !== 2);
+    const g = cheer ? (i % 4 === 1 ? "wave" : "raise") : i % 3 === 0 ? "fold" : "hold";
+    if (an.gesture !== g) { an.gesture = g; an.work = 0; }
+    an.work = Math.min(1, an.work + dt * 4); an.ampT = 0;
+  });
+}
+// the village dance's frame: each of the eight where the dance has them, turned to face as it says (eased: a figure's
+// change of facing is a turn, not a snap), the arms in its gesture, the legs stepping as far as they go and on the spot
+function villageDanceTick(t, dt, on) {
+  const V = village.dance;
+  if (!V || !partyToPlay(V.party, on)) { if (V) V.t0 = null; return; }
+  V.t0 ??= t;
+  // (while the FIREWORKS are up the dance stops -- its clock held, to go on where it left off -- and dancers and
+  //  clappers turn to the show, arms up a moment after each burst, a few pointing; ?watchshow=0: they dance through it)
+  if (qp.get("watchshow") !== "0" && fireworks.active()) { V.t0 += dt; watchShow(t, dt, [...V.ans, ...V.cans]); return; }
+  const tt = t - V.t0, c = Math.cos(V.yaw), sn = Math.sin(V.yaw), [cx, cz] = V.at;
+  V.ans.forEach((an, i) => {
+    const s = V.dance.at(tt, i), x = cx + s.x * c + s.z * sn, z = cz - s.x * sn + s.z * c;
+    const moved = an._dx === undefined ? 0 : Math.hypot(x - an._dx, z - an._dz); an._dx = x; an._dz = z;
+    an.position.set(x, groundCached(an, x, z), z);
+    const want = s.face + V.yaw, d = Math.atan2(Math.sin(want - an.rotY), Math.cos(want - an.rotY));
+    an.rotY += d * Math.min(1, dt * 9);
+    an.gesture = s.g; an.work = s.w;
+    an.animT = (an.animT ?? 0) + (Math.min(moved, dt * 3) + s.mark * dt) / an.gait; an.ampT = .7;
+  });
+  V.cans.forEach((an, i) => {
+    const s = V.clap.at(tt, i), x = cx + s.x * c + s.z * sn, z = cz - s.x * sn + s.z * c;
+    an.position.set(x, groundCached(an, x, z), z); an.rotY = s.face + V.yaw;
+    an.gesture = s.g; an.work = s.w; an.animT = (an.animT ?? 0) + s.mark * dt / an.gait; an.ampT = .35;   // (swaying on the spot)
+  });
+}
+// A BALL GAME by day (sports.js): the period's own -- football (the village game, or association football), kemari, a
+// throwing game -- on the first open, dry, level ground big enough for it round the green (a pitch with its two goals;
+// failing room for that, a ring throwing a ball). Out in fair weather by day, as the kites are. ?game=<kind>, ?sportnow=1
+const sportHold = [];   // (the players' things in hand: the archers' bows -- tools.place)
+const sport = (() => {
+  if (!tagGreen || qp.get("game") === "0") return null;
+  const [gx, gz] = tagGreen;
+  // (2026-12-03: no tree within 2.4 m of the field's samples, 2.5 m apart -- at 1 m a pine's trunk stood between them
+  //  in the middle of the skittle lane)
+  const fits = (game, cx, cz, yaw) => {
+    const [L, W] = game.size, c = Math.cos(yaw), sn = Math.sin(yaw), pts = [];
+    for (let u = -L / 2; u <= L / 2 + .01; u += L / Math.ceil(L / 2.5)) for (let v = -W / 2; v <= W / 2 + .01; v += W / Math.ceil(W / 2.5)) pts.push([cx + u * c + v * sn, cz - u * sn + v * c]);
+    if (!pts.every(([x, z]) => COUNTRY.inside(x, z) && Math.hypot(x - gx, z - gz) > TAG.radius + 1 && clearOfStands(x, z, .6) && !plants.near(x, z, 2.4) && !(waterY(x, z) > groundH(x, z) - .3))) return false;
+    let lo = 1e9, hi = -1e9; for (const [x, z] of pts) { const h = groundH(x, z); lo = Math.min(lo, h); hi = Math.max(hi, h); }
+    return hi - lo < Math.max(1.5, L * .08) && pts.every(([x, z]) => openStand(x, z, .4));
+  };
+  const seek = (game) => {
+    for (let d = Math.max(TAG.radius + game.size[1] / 2 + 2, 12); d < 90; d += 4) for (let k = 0; k < 24; k++) {
+      const a = k / 24 * Math.PI * 2 + d * .37, cx = gx + Math.cos(a) * d, cz = gz + Math.sin(a) * d;
+      for (const yaw of [a, a + Math.PI / 2]) if (fits(game, cx, cz, yaw)) return { cx, cz, yaw };
+    }
+    return null;
+  };
+  // (the Maya ball game: on the town's own BALLCOURT -- its alley along the footprint's long side -- not on the green)
+  const court = () => { const s = (TOWN?.sites ?? []).find((q) => q.key === "ballcourt"), fp = s && BUILDINGS[s.key]?.footprint; return fp ? { cx: s.x, cz: siteZ(s), yaw: fp[0] >= fp[1] ? 0 : Math.PI / 2, court: true } : null; };
+  let kind = qp.get("game") ?? gameFor(PERIOD_NAME, townSeed), game = createGame(kind, { seed: townSeed }), at = kind === "ulama" ? court() : seek(game);
+  if (!at && kind === "discus") { kind = "trigon"; game = createGame(kind, { seed: townSeed }); at = seek(game); }   // (no 32 m of level ground: a throwing ring)
+  if (!at && kind !== "catch" && kind !== "trigon") { kind = "catch"; game = createGame(kind, { seed: townSeed }); at = seek(game); }
+  if (!at) return null;
+  const { cx, cz, yaw } = at, c = Math.cos(yaw), sn = Math.sin(yaw), W = (u, v) => [cx + u * c + v * sn, cz - u * sn + v * c];
+  if (!at.court) claim("sport", [W(-game.size[0] / 2, 0), W(game.size[0] / 2, 0)], game.size[1] / 2);
+  const goals = goalsMesh(game, W, groundH, yaw, PERIOD_NAME); if (goals) scene.add(goals);   // (activities.js)
+  const ball = sportBall(kind, game, yaw, PERIOD_NAME) ?? new THREE.Group();   // (activities.js: the rope, the ring, the disc -- or nothing, its pieces `props`)
+  ball.visible = false; scene.add(ball);
+  // (a game's small moving pieces besides the ball -- gorodki's pins and bats: sports.js `props`, a log each, turned and
+  //  tilted by the game every frame)
+  // (a prop's shape: "log" unless it says -- "box", "ball": patolli's painted board and pebbles)
+  // (`fixed` props -- kabaddi's chalk lines -- never move: laid once, each on the ground under it, all one mesh)
+  const fixedP = (game.props ?? []).filter((q) => q.fixed);
+  // (each piece at the highest of the DRAWN ground under its middle and its two ends, 1.5 cm over: the terrain's mesh
+  //  may stand up to 15 cm off the true ground -- terrain_data.js `tol` -- and over a levelled plot's edge it did, the
+  //  chalk at groundH sinking under it; laid at groundH at first, again on the drawn ground once it is in: burrows.js
+  //  terrainSampler, the triangles round the court)
+  const lines = { m: null };
+  const layLines = (hAt) => {
+    if (lines.m) { scene.remove(lines.m); lines.m.geometry.dispose(); }
+    // (every piece laid long along x and TILTED to the ground's slope between its ends -- level pieces stepped; one along
+    //  z turned a quarter, its +x end then at -z in the field's frame)
+    const vis = lines.m?.visible ?? false;
+    lines.m = blockMesh(fixedP.map((q) => {
+      const lx = q.size[0] > q.size[2], len = lx ? q.size[0] : q.size[2], wd = lx ? q.size[2] : q.size[0], e = len / 2;
+      const [ax, az] = W(q.x - (lx ? e : 0), q.z + (lx ? 0 : e)), [bx, bz] = W(q.x + (lx ? e : 0), q.z - (lx ? 0 : e)), [x, z] = W(q.x, q.z);
+      const ha = hAt(ax, az), hb = hAt(bx, bz), hm = hAt(x, z);
+      return { at: [x, Math.max(hm, (ha + hb) / 2) + .015 - q.size[1] / 2 + q.y, z], size: [len, q.size[1], wd], yaw: q.yaw + yaw + (lx ? 0 : Math.PI / 2), tilt: Math.atan2(hb - ha, len), colour: q.colour, ends: q.ends };
+    }), "lines");
+    lines.m.visible = vis; scene.add(lines.m);
+  };
+  if (fixedP.length) {
+    layLines(groundH);
+    terrainReady.then(() => { const T = terrainSampler(ground, [{ x: cx, z: cz, r: Math.hypot(...game.size) / 2 + 1 }], groundH); layLines((x, z) => T.at(x, z)); });
+  }
+  const props = (game.props ?? []).filter((q) => !q.fixed).map((q) => { const m = propMesh(q); m.visible = false; scene.add(m); return m; });
+  const kit = (i) => sportKit(kind, i, game.n, PERIOD_NAME);   // (activities.js: the sides' colours, the wrestlers' and ballplayers' wear)
+  const ans = [];
+  for (let i = 0; i < game.n; i++) {
+    const seed = 1701 + i * 29, pd = makePerson({ seed, kind: playerKind(kind, i), adult: true, outfit: kit(i) }), an = extrasHerd.add(pd);
+    an.hidden = true; an.gait = gaitBase(pd); an.gesture = "hold"; an.work = 0;
+    if (kind === "archery") sportHold.push({ an, tool: "bow", hand: handIndex(pd, "L"), follow: 0 });   // (the longbow in the bow hand: upright however the arm is raised)
+    ans.push(an);
+  }
+  // THE ONLOOKERS (sports.js createWatchers): a few of the village round the field, where the ground lets them stand --
+  //  none on the Maya court (its walls); ?watchers=N (0: none). A third of them may be children.
+  const watch = createWatchers(game, at.court ? 0 : Math.max(0, Math.min(10, num("watchers", 6))), townSeed), wans = [];
+  watch.spots.forEach(([u, v], i) => {
+    const [x, z] = W(u, v);
+    if (!COUNTRY.inside(x, z) || !clearOfStands(x, z, .4) || plants.near(x, z, .9) || !openStand(x, z) || waterY(x, z) > groundH(x, z) - .3) { wans.push(null); return; }
+    const pd = makePerson({ seed: 1901 + i * 31, adult: i % 3 !== 2 ? true : undefined, outfit: { dress: LEISURE } }), an = extrasHerd.add(pd);
+    an.hidden = true; an.gait = gaitBase(pd); an.gesture = "hold"; an.work = 0; wans.push(an);
+  });
+  // ...and A BENCH by the field (items/furniture/bench, 1.7 m), set back behind the standing ones at the middle of a long
+  //  side where the ground is clear, with TWO OF THE OLD sitting on it to watch -- turned to the play, an arm raised when
+  //  the players cheer. It stays when the game is over (the bench is the green's); you can sit on its middle. ?bench=0
+  const sitters = [], risers = [];   // (risers: each sitter's standing self, for going home: sportTick's break-off)
+  if (!at.court && qp.get("bench") !== "0") {
+    const [, Wd] = game.size, BL = 1.7, h = .45;
+    const side = [-1, 1].find((sd) => [-BL / 2 - .3, 0, BL / 2 + .3].every((u) => { const [x, z] = W(u, sd * (Wd / 2 + 3)); return COUNTRY.inside(x, z) && clearOfStands(x, z, .5) && !plants.near(x, z, 1) && openStand(x, z) && waterY(x, z) <= groundH(x, z) - .3; }));
+    if (side) {
+      const v = side * (Wd / 2 + 3), [bx, bz] = W(0, v), g = Math.min(...[-BL / 2, BL / 2].map((u) => groundH(...W(u, v)))), b = itemGroup("items/furniture/bench", { params: { L: BL }, seed: townSeed });
+      b.position.set(bx, g, bz); b.rotation.y = yaw + (side > 0 ? Math.PI : 0); scene.add(b);   // (its front, +z, toward the field)
+      propCols.push({ x: bx, z: bz, r: .5, top: g + h, on: () => true, by: "bench" });
+      const face = (side > 0 ? Math.PI / 2 : -Math.PI / 2) + yaw;   // (turned to the field: -v from the far side, +v from the near)
+      [-.45, .45].forEach((u, i) => {
+        const pd = makePerson({ seed: 1951 + i * 37, pose: "sit", adult: true, old: true, kind: i ? "woman" : "man", outfit: { dress: LEISURE } }), an = extrasHerd.add(pd);
+        const [x, z] = W(u, v - side * .05);
+        an.position.set(x, pd.sitAt(g + h), z); an.rotY = face; an.animT = 0; an.ampT = 0; an.gesture = "hold"; an.work = 0; an.hidden = true;
+        talkers.push({ p: an, seed: 1951 + i * 37, kind: pd.kind }); sitters.push(an);
+        const ps = makePerson({ seed: 1951 + i * 37, adult: true, old: true, kind: i ? "woman" : "man", outfit: { dress: LEISURE } }), up = extrasHerd.add(ps);
+        const [fx, fz] = W(u, v - side * .55);   // (stood up: a step in front of the bench)
+        up.position.set(fx, groundH(fx, fz), fz); up.rotY = face; up.gait = gaitBase(ps); up.gesture = "hold"; up.work = 0; up.hidden = true; risers.push(up);
+      });
+      seats.push({ x: bx, z: bz, hx: .2, hz: .15, top: g + h + .01, lie: false });   // (yours: between them)
+      watch.spots.forEach(([u, sv], i) => { if (wans[i] && Math.sign(sv) === side && Math.abs(u) < BL / 2 + .9) wans[i] = null; });   // (none standing in front of the bench: their view)
+    }
+  }
+  return { game, kind, cx, cz, yaw, c, sn, ball, props, lines, ans, watch, wans, sitters, risers, floor: at.court ? groundH(cx, cz) + .08 : null, party: party([...ans, ...wans.filter(Boolean), ...sitters], [cx, cz], Math.hypot(...game.size) / 2 + 2) };   // (floor: a court's alley -- its ball flies over that, not over the walls' tops)
+})();
+// a party sent home (sportTick's break-off): each, after a moment's pause, along its way at the pace, turned the way
+// it goes, and gone in at the door at its end (one with no way stands where it is until the party goes)
+function homeTick(H, dt) {
+  const rain = H.pace > 2;
+  for (const f of H.go) {
+    const an = f.an; if (an.hidden || !f.way) continue;
+    an.ampT = rain && !f.slow ? 1 : .45;
+    if ((f.wait -= dt) > 0) { an.gesture = "hold"; continue; }
+    if (an.gesture !== (rain ? "shade" : "hold")) { an.gesture = rain ? "shade" : "hold"; an.work = 0; }
+    an.work = Math.min(1, an.work + dt * 3);
+    const pace = H.pace * (f.slow ? (rain ? f.slow : f.slow * 1.6) : 1);   // (the old: slower, and no running)
+    let step = pace * dt;
+    while (step > 0 && f.k < f.way.length) {
+      const [tx, tz] = f.way[f.k], dx = tx - an.position.x, dz = tz - an.position.z, d = Math.hypot(dx, dz);
+      if (d <= step) { an.position.x = tx; an.position.z = tz; step -= d; f.k++; continue; }
+      an.position.x += dx / d * step; an.position.z += dz / d * step;
+      const want = Math.atan2(-dz, dx), dd = Math.atan2(Math.sin(want - an.rotY), Math.cos(want - an.rotY)); an.rotY += dd * Math.min(1, dt * 8);
+      step = 0;
+    }
+    an.position.y = groundCached(an, an.position.x, an.position.z);
+    an.animT = (an.animT ?? 0) + pace * dt / an.gait;
+    if (f.k >= f.way.length) an.hidden = true;   // (in at the door)
+  }
+}
+function sportTick(t, dt) {
+  const S = sport;
+  if (!S) return;
+  const out = qp.has("sportnow") || (!night && dark < .32 && weather === 0);
+  // THE GAME BREAKS OFF (2026-12-04): rain or dusk while it is in sight, and it stops -- the ball carried off -- and
+  // players and onlookers go home along the paths (village-life.js homeWay: each to a house's door, and in), running
+  // with a hand up against the rain, walking at dusk; the game not played again until no part of it is in view (the
+  // party's rule). Out of sight it simply ends, as before. ?breakoff=0: they play on while you watch.
+  if (!out && !S.party.gone && !S.home && life && qp.get("breakoff") !== "0") {
+    const go = [...S.ans, ...S.wans.filter(Boolean)];
+    S.home = { go: go.map((an, i) => ({ an, way: an.hidden ? null : life.homeWay([an.position.x, an.position.z], i * 7 + 3), k: 1, wait: .3 + (i * .61) % 1.4 })), pace: weather === 1 ? 3.4 : 1.4 };
+    // (the old on the bench get up -- each swapped for its standing self -- and go home at their own pace, after a moment)
+    S.sitters.forEach((an, i) => { if (an.hidden) return; const up = S.risers[i]; an.hidden = true; up.hidden = false; up.rotY = an.rotY;
+      S.home.go.push({ an: up, way: life.homeWay([up.position.x, up.position.z], i * 5 + 1), k: 1, wait: 1.5 + i * .8, slow: .45 }); });
+  }
+  const live = partyToPlay(S.party, out && !S.home);
+  if (S.party.gone && S.home) { S.home = null; for (const up of S.risers) up.hidden = true; }
+  for (const m of S.props) m.visible = live; if (S.lines.m) S.lines.m.visible = live;
+  S.ball.visible = live && !S.home;
+  if (!live) return;
+  if (S.home) { homeTick(S.home, dt); return; }
+  const st = S.game.step(Math.min(dt, .05)), W = (u, v) => [S.cx + u * S.c + v * S.sn, S.cz - u * S.sn + v * S.c];
+  st.players.forEach((p, i) => {
+    const an = S.ans[i], [x, z] = W(p.x, p.z);
+    an.position.set(x, groundCached(an, x, z), z);
+    an.rotY = p.face + S.yaw; an.gesture = p.g; an.work = p.w;
+    an.animT = (an.animT ?? 0) + (p.run + .15) * Math.min(dt, .05) / an.gait; an.ampT = p.run > .5 ? 1 : .35;
+  });
+  { const cheer = st.players.some((p) => p.g === "raise" && p.w > .5);   // (the old on the bench: an arm up -- a wave -- when the players cheer)
+    S.sitters.forEach((an, i) => { const g = cheer && i === (S.game.n & 1) ? "wave" : cheer ? "raise" : "hold"; if (an.gesture !== g) { an.gesture = g; an.work = 0; } an.work = Math.min(1, an.work + dt * 3); an.ampT = 0; }); }
+  S.watch.step(st, Math.min(dt, .05)).forEach((o, i) => {   // (the onlookers: turned to the play, cheering with it)
+    const an = S.wans[i]; if (!an) return;
+    const [x, z] = W(o.x, o.z); an.position.set(x, groundCached(an, x, z), z);
+    an.rotY = o.face + S.yaw; an.gesture = o.g; an.work = o.w; an.ampT = 0;
+  });
+  const [bx, bz] = W(st.ball.x, st.ball.z);
+  S.ball.position.set(bx, (S.floor ?? groundH(bx, bz)) + st.ball.y, bz); rollBall(S.ball);
+  st.props?.filter((q) => !q.fixed).forEach((q, i) => { const m = S.props[i], [x, z] = W(q.x, q.z); m.position.set(x, groundH(x, z) + q.y, z); m.rotation.set(0, q.yaw + S.yaw, q.tilt); });
 }
 // A SNOWMAN on the green (blocks.js), on the side away from the bonfire, looking into the middle: three balls of snow,
 // coal eyes and buttons, a carrot nose, stick arms and an old black hat -- there while it snows
@@ -4090,8 +4572,10 @@ if (tagGreen && bonfire) {
 // THE SHADE AT THE WALLS' FEET (shadows.js createWallShade): round every building -- not the fields, yards, the market's
 // paving, the fountain or the landing -- from its footprint; not a ROUND one (the windmill, the wall's towers): its
 // footprint's square laid a dark square round it, plain once the sun's own shadows came (sunshadow.js)
+// (the square's two -- the market, the fountain -- by their `square` mark, town.js, or by name in the ?b= row: not by a key
+//  with "fountain" in it, which shaded no Byzantine fountain house, a building with its back wall)
 const wallShade = qp.get("shadows") === "0" ? null : createWallShade(scene,
-  sites.filter((q) => !/Field$|orchard|berries|Yard$|apiary|market|fountain|landing|bridge|windmill|^tower|^mine/.test(q.key)).flatMap((q) => siteRects(q, 0)), groundH);   // (not the mine: its footprint is its open yard on the hill -- a dark rectangle on the grass)
+  sites.filter((q) => !q.square && !/Field$|orchard|berries|Yard$|apiary|^market$|^fountain$|^well$|^haystacks$|landing|bridge|windmill|^tower|^mine/.test(q.key)).flatMap((q) => siteRects(q, 0)), groundH);   // (not the mine: its footprint is its open yard on the hill -- a dark rectangle on the grass)
 // HAYCOCKS in summer: the meadows round the farm fields mown, the hay piled in cocks to dry -- a rounded cone each (three
 // balls stacked, blocks.js, in the straw's shades), on open level ground near the fields, clear of the lanes, the sites,
 // the hedges and the green; one mesh, shown in summer only (I: the seasons)
@@ -4115,6 +4599,53 @@ let haycocks = null;
       B.push({ at: [x, g + 2.75 * s0, z], size: [.06, .5, .06], colour: [.45, .35, .22] });   // (the pole it is built round)
     }
     if (B.length) { haycocks = blockMesh(B, "haycocks"); scene.add(haycocks); }
+  }
+}
+// BY THE ROADSIDE (2026-11-30): out past the town, now and then at a road's edge, the period's marker -- a wayside cross
+// (medieval and later Europe; Russia's roofed one, the golubets), a Roman milestone, a little stone shrine on the
+// Japanese and Chinese roads -- boxes in one mesh (blocks.js) like the haycocks, each a prop you bump into.
+// ?wayside=0: none
+const WAYSIDE = { every: 140, out: 25, kinds: { medieval: "cross", industrial: "cross", byzantine: "cross", russian: "golubets",
+                  roman: "milestone", japanese: "shrine", chinese: "shrine" } };
+{
+  const kind = WAYSIDE.kinds[PERIOD_NAME];
+  if (kind && qp.get("wayside") !== "0" && GROUND.roads.length) {
+    const wr = rng(townSeed * 31 + 7), B = [], spots = [];
+    const STONE = [.64, .62, .57], WOOD = [.42, .32, .2], DARK = [.3, .24, .17];
+    const build = (x, g, z, yaw) => {
+      const at = (dx, y, dz) => [x + dx * Math.cos(yaw) + dz * Math.sin(yaw), g + y, z - dx * Math.sin(yaw) + dz * Math.cos(yaw)];
+      if (kind === "milestone") {   // a round-ish shaft on a plinth, its top rounded
+        B.push({ at: at(0, .15, 0), size: [.8, .3, .8], yaw, colour: STONE }, { at: at(0, 1.05, 0), size: [.5, 1.5, .5], yaw, colour: STONE },
+               { at: at(0, 1.8, 0), size: [.5, .5, .5], shape: "ball", colour: STONE });
+      } else if (kind === "shrine") {   // a stone box on a step, its little hipped roof, an offering stone before it
+        B.push({ at: at(0, .1, 0), size: [.9, .2, .8], yaw, colour: STONE }, { at: at(0, .6, 0), size: [.6, .8, .55], yaw, colour: STONE },
+               { at: at(0, 1.08, 0), size: [.95, .16, .85], yaw, colour: [.5, .48, .45] }, { at: at(0, 1.22, 0), size: [.5, .14, .45], yaw, colour: [.5, .48, .45] },
+               { at: at(0, .12, .6), size: [.3, .24, .25], yaw, colour: STONE });
+      } else {   // a cross on a stone foot; the golubets a little gable roof over its arms
+        B.push({ at: at(0, .2, 0), size: [.7, .4, .7], yaw, colour: STONE }, { at: at(0, 1.6, 0), size: [.16, 2.5, .16], yaw, colour: WOOD },
+               { at: at(0, 2.2, 0), size: [1.1, .14, .16], yaw, colour: WOOD });
+        if (kind === "golubets") for (const e of [-1, 1]) B.push({ at: at(e * .22, 2.95, 0), size: [.55, .06, .8], yaw: yaw, tilt: -e * .6, colour: DARK });
+      }
+    };
+    for (const r of GROUND.roads) {
+      let run = wr() * WAYSIDE.every;
+      for (let i = 0; i + 1 < r.pts.length; i++) {
+        const a = r.pts[i], b = r.pts[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        for (run += L; run >= WAYSIDE.every; run -= WAYSIDE.every) {
+          const t = 1 - (run - WAYSIDE.every) / Math.max(L, 1e-6), u = Math.min(1, Math.max(0, t));
+          const side = wr() < .5 ? -1 : 1, nx = -(b[1] - a[1]) / (L || 1), nz = (b[0] - a[0]) / (L || 1), off = r.w / 2 + 1.3;
+          const x = a[0] + (b[0] - a[0]) * u + nx * off * side, z = a[1] + (b[1] - a[1]) * u + nz * off * side;
+          if (!COUNTRY.inside(x, z) || inSites(x, z, WAYSIDE.out) || (GROUND.roadAt(x, z)?.d ?? 9) < .6 || spots.some(([sx, sz]) => Math.hypot(sx - x, sz - z) < WAYSIDE.every * .6)
+              || Math.abs(groundH(x + .6, z) - groundH(x - .6, z)) > .4) continue;
+          spots.push([x, z]);
+          const g = groundH(x, z) - .05;
+          build(x, g, z, Math.atan2(-nx * side, -nz * side));   // (facing the road)
+          propCols.push({ x, z, r: .5, top: g + (kind === "milestone" ? 2 : kind === "shrine" ? 1.3 : 2.9), on: () => true });
+        }
+      }
+    }
+    if (B.length) { const m = blockMesh(B, "wayside"); scene.add(m); }
+    if (qp.has("debug")) console.log(`wayside: ${spots.length} ${kind}`);
   }
 }
 // A SWING by the green (swing.js): one child swinging, another behind pushing each time it comes back -- out by day in
@@ -4383,19 +4914,56 @@ function mapWater(M) {
     const x = x0 + i * res, z = z0 + j * res, dr = moatSD(m, x, z);
     if ((m.pool ? dr < 0 : dr > 0 && dr < m.w) && groundH(x, z) < (m.y ?? WLEVEL)) lv[j * n + i] = m.y ?? WLEVEL;
   }
-  const vid = new Int32Array(n * n).fill(-1), pos = [], riv = [], idx = [];
+  const vid = new Int32Array(n * n).fill(-1), pos = [], riv = [], idx = [], dep = [];
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
     const k = j * n + i;
-    let y = lv[k], r = M.riverness[k];
+    let y = lv[k], r = M.riverness[k], rimFade = false, shoreAt = null;
     if (!(y === y)) {   // dry: part of the sheet only beside the water, at the highest neighbouring surface
       y = -Infinity;
+      let s4 = 0, n4 = 0, lo = Infinity, wx = 0, wz = 0, nw = 0;
       for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
         const ii = i + di, jj = j + dj, q = jj * n + ii;
-        if (ii >= 0 && jj >= 0 && ii < n && jj < n && lv[q] > y) { y = lv[q]; r = Math.max(r, M.riverness[q]); }
+        if (!(ii >= 0 && jj >= 0 && ii < n && jj < n && lv[q] === lv[q])) continue;
+        if (lv[q] > y) y = lv[q];
+        if (lv[q] < lo) lo = lv[q];
+        wx += di; wz += dj; nw++;
+        r = Math.max(r, M.riverness[q]);
+        if (!di !== !dj) { s4 += lv[q]; n4++; }
       }
       if (y === -Infinity) continue;
+      // (2026-12-03: the level of the water BESIDE it -- its side neighbours', averaged -- not the highest of all eight:
+      //  beside a stream dropping down a slope the highest was the diagonal one upstream, metres over the water next to it,
+      //  and the rim's cells stood up out of the stream in pale tilted shards along every cascade. ?rimlevel=max: as it was)
+      if (n4 && qp.get("rimlevel") !== "max") y = s4 / n4;
+      // (and never above the ground under it: beside a fall, or a stream dropping down a slope, the wet neighbour's level
+      //  is metres over the land falling away -- the sheet hung there as a slab with the grid's stair-step edges. Under
+      //  the ground, the land's own line is the water's edge, as on a bank
+      //  -- sunk deeper the steeper the land: the terrain's triangles and the sheet's do not share their diagonals, and on a
+      //  steep side half a cell's rise between them let the water through in strips)
+      const gx = x0 + i * res, gz = z0 + j * res, g = groundH(gx, gz);
+      const slope = Math.hypot(groundH(gx + 1, gz) - groundH(gx - 1, gz), groundH(gx, gz + 1) - groundH(gx, gz - 1)) / 2;
+      // (but where the land beside is LOWER than the water -- a quay's foot, a bank lower than its river -- sunk under it
+      //  the rim tilted down from the surface in a pale slab: it stays level there and fades out across the cell instead)
+      // THE SHORELINE (2026-12-03): beside still water -- a lake, a calm river, its neighbours all at one level -- the rim
+      // vertex is drawn in to where the land rises through the water, found along the line toward its wet neighbours:
+      // the sheet ends ON the shore's own contour, as a road's edge follows its line, not in the grid's 2 m steps sunk
+      // under the bank. ?shore=grid: as it was
+      const cx = gx + wx / nw * res, cz = gz + wz / nw * res;
+      if (y - lo < .3 && g > y + .05 && qp.get("shore") !== "grid" && gx * gx + gz * gz < groundR * groundR && groundH(cx, cz) < y) {
+        let t0 = 0, t1 = 1;   // (t along wet centroid -> this sample: below the water at 0, above at 1)
+        for (let it = 0; it < 7; it++) { const tm = (t0 + t1) / 2; if (groundH(cx + (gx - cx) * tm, cz + (gz - cz) * tm) < y) t0 = tm; else t1 = tm; }
+        shoreAt = [cx + (gx - cx) * t1, cz + (gz - cz) * t1]; y -= .02;
+      }
+      else if (g < y - .5) rimFade = true;
+      else if (gx * gx + gz * gz < groundR * groundR) y = Math.min(y, g - .3 - slope * res * .6);   // (past the land's rim, no ground to hide under: as it was)
     }
-    vid[k] = pos.length / 3; pos.push(x0 + i * res, y, z0 + j * res); riv.push(r);
+    // (2026-12-03: a river running off the land's rim where no sea goes on past it: the sheet's cells hung out over the
+    //  sky in grid steps -- its vertices past the rim are drawn in onto it, the water ending flush with the land's edge)
+    let px = shoreAt ? shoreAt[0] : x0 + i * res, pz = shoreAt ? shoreAt[1] : z0 + j * res; const pr = Math.hypot(px, pz);
+    if (pr > groundR && (!SEA || y > WLEVEL + .5) && qp.get("rimclip") !== "0") { px *= groundR / pr; pz *= groundR / pr; }
+    vid[k] = pos.length / 3; pos.push(px, y, pz); riv.push(r);
+    const gx = x0 + i * res, gz = z0 + j * res;
+    dep.push(rimFade || shoreAt ? 0 : gx * gx + gz * gz < groundR * groundR ? y - groundH(gx, gz) : 9);   // (past the land's rim: open water)
   }
   for (let j = 0; j + 1 < n; j++) for (let i = 0; i + 1 < n; i++) {
     const a = vid[j * n + i], b = vid[j * n + i + 1], c = vid[(j + 1) * n + i], d = vid[(j + 1) * n + i + 1];
@@ -4405,16 +4973,25 @@ function mapWater(M) {
   // white -- how steep, from the drop to its neighbours
   const fall = new Float32Array(pos.length / 3);
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-    const v = vid[j * n + i]; if (v < 0) continue;
+    const v = vid[j * n + i]; if (v < 0 || !(lv[j * n + i] === lv[j * n + i])) continue;   // (the dry rim, sunk under its bank, is no fall)
     let s = 0;
-    for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const q = vid[(j + dj) * n + i + di]; if (i + di >= 0 && i + di < n && q >= 0) s = Math.max(s, Math.abs(pos[v * 3 + 1] - pos[q * 3 + 1]) / res); }
+    for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const q = vid[(j + dj) * n + i + di], w = lv[(j + dj) * n + i + di]; if (i + di >= 0 && i + di < n && q >= 0 && w === w) s = Math.max(s, Math.abs(pos[v * 3 + 1] - pos[q * 3 + 1]) / res); }
     fall[v] = Math.min(1, Math.max(0, (s - .12) / .35));
+  }
+  // (and which way it runs down -- the surface's own downhill, from its neighbours: the white water's streaks follow it)
+  const flow = new Float32Array(pos.length / 3 * 2);
+  const yAt = (i, j, v) => { const q = i >= 0 && j >= 0 && i < n && j < n ? vid[j * n + i] : -1; return q >= 0 ? pos[q * 3 + 1] : pos[v * 3 + 1]; };
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const v = vid[j * n + i]; if (v < 0 || fall[v] <= 0) continue;
+    flow[v * 2] = (yAt(i - 1, j, v) - yAt(i + 1, j, v)) / (2 * res); flow[v * 2 + 1] = (yAt(i, j - 1, v) - yAt(i, j + 1, v)) / (2 * res);
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute("river", new THREE.Float32BufferAttribute(riv, 1));
   g.setAttribute("fall", new THREE.Float32BufferAttribute(fall, 1));
-  if (M.sea) { const a = openWaterAttributes(M, pos); g.setAttribute("open", new THREE.Float32BufferAttribute(a.open, 1)); g.setAttribute("depth", new THREE.Float32BufferAttribute(a.depth, 1)); g.setAttribute("surf", new THREE.Float32BufferAttribute(a.surf, 1)); }   // (sea.js, seawater.js)
+  g.setAttribute("flow", new THREE.Float32BufferAttribute(flow, 2));
+  g.setAttribute("wdepth", new THREE.Float32BufferAttribute(dep, 1));
+  if (M.sea) { const a = openWaterAttributes(M, pos, groundH); g.setAttribute("open", new THREE.Float32BufferAttribute(a.open, 1)); g.setAttribute("depth", new THREE.Float32BufferAttribute(a.depth, 1)); g.setAttribute("surf", new THREE.Float32BufferAttribute(a.surf, 1)); }   // (sea.js, seawater.js)
   g.setIndex(idx);
   g.computeBoundingSphere();
   // the grass must not grow under it: its surface as a height texture (-1e9: dry)
@@ -4494,8 +5071,14 @@ const riverBand = wgslFn(`
 // (fall: how much of it breaks white, a grown map's steep water)
 const waterShade = wgslFn(`
   fn waterShade(wave: mat4x4<f32>, wp: vec3<f32>, eye: vec3<f32>, refl: vec3<f32>, reflOn: f32, fall: f32, t: f32,
-                sky: vec3<f32>, sunDir: vec3<f32>, sunCol: vec3<f32>, moonDir: vec3<f32>, moonCol: vec3<f32>, rain: f32, ice: f32, gp: vec3<f32>) -> vec4<f32> {
-    var col = wave[1].rgb;   // (gp: where the glitter is read off -- wp itself, but a sea's warped plane: seawater.js)
+                sky: vec3<f32>, sunDir: vec3<f32>, sunCol: vec3<f32>, moonDir: vec3<f32>, moonCol: vec3<f32>, rain: f32, ice: f32, gp: vec3<f32>,
+                flow: vec2<f32>) -> vec4<f32> {
+    var col = wave[1].rgb;
+    // (white water's streaks: across the flow, so many to a metre -- their blur worked out here, before any branch, where
+    //  the derivatives are allowed: far off they melt into one froth rather than flicker)
+    let fdir = flow / max(length(flow), 1e-4);
+    let across = dot(wp.xz, vec2<f32>(-fdir.y, fdir.x)) * 1.3;
+    let blur = clamp(fwidth(across) * 1.5, 0.0, 1.0);   // (gp: where the glitter is read off -- wp itself, but a sea's warped plane: seawater.js)
     if (ice > 0.01 && fall < 0.01) {   // FROZEN (ICE): pale blue-white ice, opaque -- snow blown over it in drifts, a few long
       // cracks, the low sun glinting on its glassy stretches; through, at the edges of its freezing, the water still
       let dn = fract(sin(dot(floor(wp.xz * 0.45), vec2<f32>(12.9898, 78.233))) * 43758.5453);
@@ -4522,10 +5105,28 @@ const waterShade = wgslFn(`
       }
       col = col + vec3<f32>(0.45, 0.5, 0.55) * min(rings, 1.0) * 0.6;
     }
-    if (fall > 0.01) {   // white water: streaks racing down the drop
-      let st = 0.5 + 0.5 * sin(wp.x * 3.1 + wp.z * 2.3 + wp.y * 9.0 + t * 7.0);
-      col = mix(col, vec3<f32>(0.86, 0.9, 0.92), fall * (0.55 + 0.4 * st));
-      return vec4<f32>(col, mix(0.9, 0.97, fall));
+    if (fall > 0.01) {   // WHITE WATER: ribbons racing down the drop, each its own speed, the water's own green-blue between
+      // two widths of ribbon (a broad one, a fine one between), each lane its own width, brightness and speed -- some
+      // lanes glassy water, not froth at all
+      var st = 0.0;
+      for (var k: i32 = 0; k < 2; k = k + 1) {
+        let a = across * select(1.0, 2.7, k == 1) + f32(k) * 0.37;
+        let id = floor(a);
+        let h = fract(sin(id * 127.1 + f32(k) * 57.3 + 311.7) * 43758.5453);
+        let w = 0.25 + 0.45 * fract(h * 7.31);
+        let f = fract(a);
+        let lane = smoothstep(0.5 - w, 0.5 - w * 0.4, f) * smoothstep(0.5 + w, 0.5 + w * 0.4, f) * smoothstep(0.15, 0.45, h);
+        let run = fract(wp.y * (0.3 + 0.3 * h) + t * (1.0 + 1.1 * h) + h * 5.0);   // (rising y as time goes: falling)
+        let gush = smoothstep(0.0, 0.2, run) * smoothstep(1.0, 0.5, run);
+        st = max(st, lane * (0.5 + 0.5 * gush) * select(1.0, 0.65, k == 1));
+      }
+      st = mix(st, 0.5, min(1.0, blur * select(1.0, 2.7, blur > 0.37)));
+      let churn = mix(col, vec3<f32>(0.27, 0.42, 0.44), 0.6);   // (between the ribbons: the water churned green-blue)
+      let froth = mix(vec3<f32>(0.7, 0.8, 0.83), vec3<f32>(0.95, 0.96, 0.97), st);
+      col = mix(col, mix(churn, froth, smoothstep(0.1, 0.7, st)), fall);
+      // (the sun on the spray: a little brighter on the side it lights)
+      col = col + sunCol * 0.06 * fall * st;
+      return vec4<f32>(col, mix(0.86, 0.97, fall * (0.5 + 0.5 * st)));
     }
     let v = normalize(eye - wp);
     let fres = pow(1.0 - clamp(v.y, 0.0, 1.0), 2.2);   // 0 looking straight down .. 1 along the surface
@@ -4577,14 +5178,32 @@ let waterReflector = null;
   let out = waterShade({ wave, wp: positionWorld, eye: waterEye, refl: reflColour, reflOn: waterReflOn,
                            fall: MAP ? attribute("fall", "float") : float(0), t: waterT,
                            sky: waterSky, sunDir: waterSunDir, sunCol: waterSunCol, moonDir: waterMoonDir, moonCol: waterMoonCol, rain: waterRain, ice: ICE.k,
-                           gp: SEAW ? SEAW.gp(waterT) : positionWorld });
+                           gp: SEAW ? SEAW.gp(waterT) : positionWorld, flow: MAP ? attribute("flow", "vec2") : vec2(0, 0) });
   if (SEAW) out = SEAW.finish(out, waterT, ICE.k);
   // (the buildings' shadows on the water too -- the bridge's, the mill's -- softer than on the land: what the water
   //  mirrors is not shaded, only its own colour and the sun's glitter; sunshadow.js)
   waterMat.colorNode = out.xyz.mul(sunShade(positionWorld, vec3(0, 1, 0)).mul(.7).add(.3));
   // (the one water plane runs under the whole world at WLEVEL: none of it under a building's own floors -- a cellar
   //  dug below the water level stays dry -- grass.js GROUND_HOLES)
-  waterMat.opacityNode = out.w.mul(float(1).sub(groundHole({ wp: positionWorld, holes: GROUND_HOLES.tex, box: GROUND_HOLES.box, rects: GROUND_HOLES.rects })));
+  // THE SOFT SHORE (2026-12-03): the edge was where the sheet -- a grid of 2 m cells -- went under the ground, each cell
+  // cutting the bank along its own diagonal: saw teeth, and pale tilted strips before them. Each vertex now carries how
+  // deep the water stands over the ground there (mapWater "wdepth"; under it for the dry rim) and the GPU draws that
+  // between them: the water thins out over the last decimetres along a smooth line, as a road's edge blends, and the
+  // ground's own clip of it falls where it is already all but gone. One float a vertex. ?shore=0: as it was.
+  const shoreK = MAP && qp.get("shore") !== "0"
+    ? smoothstep(.04, .42, attribute("wdepth", "float")) : float(1);
+  const lap = MAP && qp.get("shore") !== "0"
+    ? smoothstep(.5, .16, attribute("wdepth", "float")).mul(smoothstep(.04, .16, attribute("wdepth", "float"))) : float(0);
+  // (and DEEP water hides its bed: from 0.8 m it closes up (all but shut by 3.5) and darkens a little -- a dredged berth's pit or a gorge's
+  //  walls showed through 4 m of water as pale slabs)
+  const deepK = MAP && qp.get("shore") !== "0" ? smoothstep(.8, 3.5, attribute("wdepth", "float")) : float(0);
+  waterMat.colorNode = waterMat.colorNode.add(vec3(.1, .12, .11).mul(lap)).mul(float(1).sub(deepK.mul(.14)));   // (a faint lapping line where it thins)
+  // (a building's floor cuts the water away -- a cellar below the water level stays dry -- but only over LAND: where the
+  //  natural ground lies under real water, a quay's or a mill's footprint reaching out over the river cut a hole in it
+  //  and the berth's pit showed through)
+  const holeK = groundHole({ wp: positionWorld, holes: GROUND_HOLES.tex, box: GROUND_HOLES.box, rects: GROUND_HOLES.rects })
+    .mul(MAP && qp.get("shore") !== "0" ? float(1).sub(smoothstep(.25, .6, attribute("wdepth", "float"))) : float(1));
+  waterMat.opacityNode = out.w.add(float(.95).sub(out.w).max(0).mul(deepK)).mul(shoreK).mul(float(1).sub(holeK));
 }
 {
   // the old world: one sheet at the one level, hiding under the land wherever there is no water; a grown map's: the sheet
@@ -4600,7 +5219,7 @@ let waterReflector = null;
   if (far) {
     const fg = new THREE.BufferGeometry(), nv = far.pos.length / 3;
     fg.setAttribute("position", new THREE.Float32BufferAttribute(far.pos, 3));
-    for (const [k, a] of [["river", new Float32Array(nv)], ["fall", new Float32Array(nv)], ["open", far.open], ["depth", far.depth], ["surf", far.surf]]) fg.setAttribute(k, new THREE.Float32BufferAttribute(a, 1));
+    for (const [k, a] of [["river", new Float32Array(nv)], ["fall", new Float32Array(nv)], ["wdepth", new Float32Array(nv).fill(9)], ["open", far.open], ["depth", far.depth], ["surf", far.surf]]) fg.setAttribute(k, new THREE.Float32BufferAttribute(a, 1));
     fg.setIndex(far.idx); fg.computeBoundingSphere();
     const fm = new THREE.Mesh(fg, waterMat); fm.name = "far sea"; fm.visible = water.visible;
     scene.add(fm);
@@ -4632,7 +5251,11 @@ if (SWIMF) {
   };
   // (every tenth a fish of fresh water of its own -- a carp, a pike, a trout (assets/creatures/sea): the same draws, so
   //  the rest swim where they did. The sea's own -- the swordfish, the reef fish, the ray, the octopus -- stay out)
-  const FRESH = [["carp", .3], ["pike", .4], ["trout", .2]];
+  // (2026-11-30: by the fauna's region -- the north's grayling in place of the carp, the warm rivers' great catfish in
+  //  place of the pike and the trout, which do not live there)
+  const WARM = [["carp", .3], ["catfish", .5], ["catfish", .5]];
+  const FRESH = { north: [["grayling", .2], ["pike", .4], ["trout", .2]], nile: WARM, india: WARM, neareast: [["carp", .3], ["catfish", .5], ["trout", .2]],
+                  mesoamerica: WARM, china: [["carp", .3], ["catfish", .5], ["carp", .3]] }[FAUNA?.region] ?? [["carp", .3], ["pike", .4], ["trout", .2]];
   for (let i = 0; i < nFish; i++) {
     const own = i % 10 === 9 && FRESH[(i / 10) | 0];
     if (own) addSwimmer(coatDef(own[0], townSeed + i), own[1]); else addSwimmer(makeFish({ seed: i + 5 }));   // (2026-11-07: each in a coat of its own -- a brown or a rainbow trout, a common carp bronze or dark: species.js coatDef)
@@ -4684,7 +5307,7 @@ const pterosaurs = createPterosaurs(scene, { SEA, hasLake, lakeSD, waterY, groun
 
 // the path network (paths.js): the town's highway and the carts' lane loop,
 // every track kept out of the water, the track mesh
-const { pathRoutes, highway, hwGeom, dryKeep, links: pathLinks } = buildPathNetwork({ scene }, ROADPLAN);   // (the road mesh, of the plan's own points)
+const { pathRoutes, highway, hwGeom, dryKeep, links: pathLinks } = buildPathNetwork({ scene, surface: PERIOD.roads }, ROADPLAN);   // (the road mesh, of the plan's own points)
 
 // the bell strikes the hours by the REAL clock (the same moment on every peer's wall clock, so it needs
 // no syncing): the hour during its first ten seconds, else -1 -- the peal and the villagers' church both go by it
@@ -4740,7 +5363,7 @@ const mirrorSet = createMirrors(scene, sites.flatMap((s) => (BUILDINGS[s.key].mi
 const bellHour = () => { const d = new Date(); return d.getMinutes() === 0 && d.getSeconds() < 10 ? d.getHours() : -1; };
 // the villagers' day (village-life.js): homes and beds, jobs, the inn, church at the bell, sacks to the mill
 const tools = createTools(scene);   // tools and arms in people's hands: items (assets/items), low-poly meshes, one draw per kind and material
-tools.prepare(["lantern", "items/tools/staff", ...CARRY.kinds.map((k) => "items/tools/" + k)]);   // (the lanterns carried after dark, the old folk's staffs, what the walkers carry: built now, not on first sight)
+tools.prepare(["lantern", "items/tools/staff", ...new Set([...CARRY.kinds, ...CARRY.child].map((k) => "items/" + k))]);   // (the lanterns carried after dark, the old folk's staffs, what the walkers carry: built now, not on first sight)
 const bodies = createBodies(scene, { shade: CONFIG.people?.faceShade ?? {} });   // (the sculpted creatures: bodies.js)
 const manes = createManes(scene, { shade: CONFIG.people?.faceShade ?? {} });   // (the lions' manes: thorns.js on the mane, placed every frame like the heads)
 if (CONFIG.people?.faceDetail !== undefined) HEAD_DETAIL.face = CONFIG.people.faceDetail;   // (how finely the heads are subdivided: face.js)
@@ -4753,12 +5376,13 @@ let life = null, lifeHerd = null;
   if (nV && VILLAGE_X !== null && pathRoutes.length) {
     lifeHerd = createComposite(nV * 4 * 48);   // four poses a villager, one shown
     scene.add(lifeHerd.mesh);
-    life = createVillageLife({ sites: RIVERSIDE.filter((s) => s.bank !== "wall" && s.key !== "bridge"), BUILDINGS, siteZ, supportAt, router: routeGraph(pathRoutes, pathLinks),
+    life = createVillageLife({ sites: RIVERSIDE.filter((s) => s.bank !== "wall" && s.key !== "bridge" && !(PLAYS_ULAMA && s.key === "ballcourt")), BUILDINGS, siteZ, supportAt, router: routeGraph(pathRoutes, pathLinks),
       makePerson, personKind, gaitBase, herd: lifeHerd, track, talkers, isNight: () => night, bellHour, doors, count: nV, TICK,
       isWet: () => weather === 1, roofed: (x, z, y) => roofedAt(x, z, y) });
   }
 }
 bootMark("villagers done");
+await breathe();
 
 // the town's watch (town.js: the gatehouses' `guard` places): soldiers outside the west and east gates in mail and
 // steel caps, each armed out of the watch's kit (assets/items/kits/guard: a spear or a sword and a shield, a
@@ -4769,10 +5393,10 @@ if (TOWN?.guards.length) {
   guardHerd = createComposite(TOWN.guards.length * 48);
   scene.add(guardHerd.mesh);
   TOWN.guards.forEach((g, i) => {
-    const seed = 601 + i * 7, pd = makePerson({ seed, kind: "man", pose: "guard", still: true, outfit: SOLDIER }), p = guardHerd.add(pd);
+    const seed = 601 + i * 7, pd = makePerson({ seed, kind: "man", pose: "guard", still: true, outfit: GUARD_DRESS }), p = guardHerd.add(pd);
     p.position.set(g.x, groundH(g.x, g.z) + .01, g.z); p.rotY = g.h; p.animT = 0;
     // (the rig's L/R are mirrored: its "L" parts sit at +z, the figure's RIGHT -- the weapon there, the shield on "R", the left arm)
-    const kit = pickKit(ASSETS.get("items/kits/guard"), seed);
+    const kit = pickKit(GUARD_KIT, seed);
     guards.push({ an: p, tool: kit.main, hand: handIndex(pd, "L") }, { an: p, tool: kit.off, hand: handIndex(pd, "R") });
     talkers.push({ p, seed, kind: pd.kind });
   });
@@ -4920,9 +5544,10 @@ bootMark("carts and wagons on the highway (carts.js,");
 // per wheel radius for the whole fleet), and its team + driver as banner
 // skeletons in one herd. They circle the lane loop on the sim tick, spaced
 // evenly, slowing behind a slower cart rather than driving through it.
+let carFolk = null;   // the drivers at the cars' wheels (see the traffic, below)
 let cartHerd = null, cartSpare = null, cartSplit = null;   // (cartSpare, cartSplit: a pair under a yoke parted by a blow, combat.js)
 const carts = [], wheelSets = new Map();
-const nCarts = highway && GOODS_CULTURE.teams?.length !== 0 ? Math.max(0, num("carts", Math.min(12, Math.max(2, Math.round(highway.total / 200))))) : 0;
+const nCarts = highway && GOODS_CULTURE.teams?.length !== 0 && !PERIOD.vehicles ? Math.max(0, num("carts", Math.min(12, Math.max(2, Math.round(highway.total / 200))))) : 0;
 // the freight loop: landing yard -> up the freight road -> the highway's
 // south lane east -> into the palace yard and the castle yard (whichever
 // stand) -> round the east loop -> the north lane back west -> across and
@@ -5008,6 +5633,86 @@ if (nCarts || (freightLane && FREIGHT_TEAMS.length)) {
     carts.push(k); movers.push(k);
   });
 }
+// the town's one-way loop for motor traffic (town.js frame): a closed lane, its corners cut at r
+function townLoop(F, r = 3) {
+  const C = [[F.xL, F.zM], [F.xE2, F.zM], [F.xE2, F.zS2], [F.xL, F.zS2]], pts = [];
+  C.forEach((c, i) => {
+    const p = C[(i + 3) % 4], n = C[(i + 1) % 4], u = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
+    const a = u(c, p), b = u(c, n);
+    for (let k = 0; k <= 4; k++) { const t = k / 4, q = (1 - t) * (1 - t), w = 2 * t * (1 - t), e = t * t;   // (a quadratic round the corner)
+      pts.push([q * (c[0] + a[0] * r) + w * c[0] + e * (c[0] + b[0] * r), q * (c[1] + a[1] * r) + w * c[1] + e * (c[1] + b[1] * r)]); }
+  });
+  pts.push(pts[0]);
+  return laneFrom(pts);
+}
+// ---- MOTOR CARS (driving.js): a period with `vehicles` (or ?cars=N anywhere) -- the traffic round the highway's lanes, cars
+// parked along its verges, litter bins by the road a car can knock flying; click beside a car to drive it ----
+{
+  // the lane: the highway's loop -- or, on a grown map without the landmarks' row, one way round the walled town's
+  // streets (the main street east, the east lane south, the south street west, the west lane north; corners eased)
+  const F = TOWN?.frame, lane = highway ?? (F?.xL !== undefined ? townLoop(F) : null);
+  const nCars = lane ? Math.max(0, num("cars", PERIOD.vehicles ? 6 : 0)) : 0;
+  if (nCars) {
+    // what a car cannot drive into: a building's walls and fittings from .3 m up (a kerb, a step it rides over), a trunk, a
+    // prop standing in the open, deep water
+    const blocked = (x, z, y) => hitsBuildings(x, z, y, y + .3, y + 1.5) || treeCols.some((t) => Math.abs(t.x - x) < t.r + .1 && Math.abs(t.z - z) < t.r + .1)
+      || propCols.some((q) => !q.car && Math.hypot(q.x - x, q.z - z) < q.r && q.on()) || waterY(x, z) > groundH(x, z) + .6;
+    // (a place a thing can stand: nothing in the way along it, and LEVEL -- a car's four wheels within 35 cm, not on a bank)
+    const free = (x, z, h, half) => {
+      const at = (d, e) => [x + Math.cos(h) * d + Math.sin(h) * e, z - Math.sin(h) * d + Math.cos(h) * e];
+      if (![-half, 0, half].every((d) => { const [px, pz] = at(d, 0); return !blocked(px, pz, groundH(px, pz)); })) return false;
+      const ys = [[-half, -.9], [-half, .9], [half, -.9], [half, .9]].map(([d, e]) => groundH(...at(Math.min(half, 1.6) * Math.sign(d), e)));
+      return Math.max(...ys) - Math.min(...ys) < .35;
+    };
+    // the street's spots (driving.js streetSpots): the parked cars -- on the highway in its parking strip (a motor road's,
+    // ROADPLAN roadW: 2.1 m right of the lane) or on the old road's 6 m verge; one way round the town, either kerb -- the
+    // STREET LAMPS of an asphalt road, the loose things on the verges just off its edge
+    const asphalt = PERIOD.roads === "asphalt";
+    const spots = streetSpots({ lane, free, sides: highway ? [1] : [1, -1], park: highway && asphalt ? 2.1 : 2.85, bin: highway && asphalt ? 3.5 : 4.05,
+                                cars: Math.max(2, Math.round(nCars / 2)), lamps: asphalt, props: 8 });
+    const parked = spots.parked;
+    // a lamp: its luminaire lit at night with the wall lamps (nightglow.js: a halo, a pool on the road), its column a fixed
+    // post a car crashes into (blocked: propCols)
+    // (where its light is: the lamp's own lens, items/modern/street/street-lamp `lensBed` -- out along its +x, how high)
+    const lens = ASSETS.get("items/modern/street/street-lamp")?.parts?.find?.((q) => q.id === "lensBed")?.at, LAMP_HEAD = lens ? [lens[0], lens[1]] : [1.8, 8.3];
+    spots.lamps.forEach(({ x, z, yaw }, k) => {
+      const g = groundH(x, z), obj = itemGroup("items/modern/street/street-lamp", { seed: k + 11 });
+      obj.position.set(x, g, z); obj.rotation.y = yaw; scene.add(obj);
+      wallLamps.push([x + Math.cos(yaw) * LAMP_HEAD[0], g + LAMP_HEAD[1], z - Math.sin(yaw) * LAMP_HEAD[0], g]);
+      propCols.push({ x, z, r: .15, top: g + 8, on: () => true, by: "street lamp" });
+    });
+    // the loose things: litter bins, and now and then a parking sign or a meter, turned to face the oncoming traffic -- what
+    // a car knocks aside, or over (driving.js: a disc r round, mass kg; placeProp sets where it stands and its yaw)
+    const STREET = [{ path: "items/modern/street/litter-bin", r: .32, mass: 30 }, { path: "items/modern/street/sign-parking", r: .15, mass: 12 },
+                    { path: "items/modern/street/litter-bin", r: .32, mass: 30 }, { path: "items/modern/street/parking-meter", r: .18, mass: 25 }];
+    const props = spots.props.map(({ x, z, yaw, i }, n) => {
+      const K = STREET[n % STREET.length], obj = itemGroup(K.path, { seed: i + 3 }); scene.add(obj);
+      const p = { obj, x, z, yaw, r: K.r, mass: K.mass, top: 1, car: true, on: () => !p.down }; propCols.push(p); return p;
+    });
+    traffic = createTraffic({ scene, glowScene: glow.scene, makeCar: (path, seed) => itemJointed(path, { seed }), ground: groundH, blocked,
+      lane, parked, n: nCars, props, audio: () => AC, seed: townSeed,
+      busy: (x, z) => !traffic?.driving && Math.hypot(camera.position.x - x, camera.position.z - z) < 2.6 });
+    // DRIVERS: a figure sitting at the wheel of each car of the traffic (on its seat marker: people.js sitAt), placed
+    // with the car every frame; a parked car stands empty. The car you get into is yours: its driver gets out (gone),
+    // and you are seen at its wheel only from behind (Q) -- from the seat you would look out through your own head.
+    const crew = traffic.cars.map((c, i) => ({ c, def: makePerson({ seed: townSeed * 31 + i * 17 + 3, pose: "sit", still: true, adult: true }), on: c.mode === "lane" }));
+    carFolk = createComposite(crew.reduce((a, d) => a + d.def.parts.length, 0));
+    scene.add(carFolk.mesh);
+    for (const d of crew) { d.an = Object.assign(carFolk.add(d.def), { moving: false, animT: 0 }); d.at = [d.c.seat[0], d.def.sitAt(d.c.seat[1]), d.c.seat[2]]; }
+    carFolk.place = () => {
+      for (const d of crew) {
+        const yours = d.c === traffic.driving;
+        if (yours || d.c.mode === "remote") d.on = false;   // (its driver got out: you, or a peer, took the wheel)
+        const show = d.on || (yours && driveView === 1);
+        d.an.hidden = !show;
+        if (!show) continue;
+        d.c.obj.updateMatrixWorld();
+        d.an.position.set(...d.at).applyMatrix4(d.c.obj.matrixWorld); d.an.rotY = d.c.yaw;
+      }
+    };
+    console.log(`cars: ${nCars} in traffic round ${highway ? "the highway" : "the town's streets"} (${lane.total.toFixed(0)} m), ${parked.length} parked, ${props.length} street props`);
+  }
+}
 // moving floors (cart beds, the barge deck): stand on one and it carries you (see fpsMove)
 cartFloorsAt = (x, z) => {
   const out = [];
@@ -5018,7 +5723,7 @@ cartFloorsAt = (x, z) => {
   }
   if (boatSt) {   // the fisherman's boat: its bottom boards (a fisherman struck down lies there, not in the river)
     const B = boatSt, dx = x - B.grp.position.x, dz = z - B.grp.position.z, c = Math.cos(B.yaw), s = Math.sin(B.yaw);
-    if (Math.abs(dx * c - dz * s) <= 1.8 && Math.abs(dx * s + dz * c) <= .6) out.push(B.grp.position.y + .05);
+    if (Math.abs(dx * c - dz * s) <= B.rig.boards[0] && Math.abs(dx * s + dz * c) <= B.rig.boards[1]) out.push(B.grp.position.y + .05);
   }
   return out;
 };
@@ -5069,7 +5774,7 @@ function placeCarts(frac) {
     const y = hb + (hf - hb) * (0 - pr) / (pf - pr) + .05;
     _cm.compose(_cp.set(x, y, z), _cq.setFromEuler(_ce.set(0, yaw, pitch, "YZX")), _cs);
     k.carry.dx += x - k.body.position.x; k.carry.dz += z - k.body.position.z;   // what a rider on the bed must follow
-    k.carry.dyaw += ((yaw - k.yaw + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+    k.carry.dyaw += wrapPi(yaw - k.yaw);
     k.yaw = yaw;
     k.body.position.copy(_cp);
     k.body.quaternion.copy(_cq);
@@ -5129,12 +5834,17 @@ const _boatLamp = new THREE.Vector3();
   if (FH && n) {
     const dk = BUILDINGS.fisherHut.boatDock, dock = [FH.x + dk[0], FH.z + dk[2]];
     const fxp = dock[0] + 22, spot = [fxp, riverZ(fxp)];
-    const grp = itemGroup(ASSETS.has(PERIOD.boat) ? PERIOD.boat : "items/ships/fisher-boat"); markGroundProp(grp); scene.add(grp);   // (the period's)
-    const oars = [-1, 1].map((sd) => { const g = itemGroup("items/components/fisher-oar", { params: { side: sd } }); g.position.set(-1.0, .3, sd * .74); grp.add(g); return g; });   // oarlocks aft of the thwart: the rower faces the stern and pulls the handles to his chest
+    // the period's boat, its WATERLINE marker at the group's origin (a hull drawn from its stern, x = 0 .. L, sits on
+    // the water as the fisher boat, drawn about its middle, does)
+    const hull = itemGroup(ASSETS.has(PERIOD.boat) ? PERIOD.boat : "items/ships/fisher-boat");
+    const RIG = boatRig(hull.userData.built), WL = RIG.waterline;   // (the rower's places: boatrig.js)
+    hull.position.set(-WL[0], -WL[1], -WL[2]);
+    const grp = new THREE.Group(); grp.add(hull); markGroundProp(grp); scene.add(grp);
+    const oars = [-1, 1].map((sd) => { const g = itemGroup("items/components/fisher-oar", { params: { side: sd } }); g.position.set(RIG.oarlock[0], RIG.oarlock[1], sd * RIG.oarlock[2]); grp.add(g); return g; });   // oarlocks aft of the thwart: the rower faces the stern and pulls the handles to his chest
     // the rod: butt in the hands (seat x -.7, hands held forward at local y .45, out over the +z gunwale
     // he faces while fishing), tilted +z by ROD_TILT (positive x rotation swings +y toward +z); the line
     // hangs from the tip down to the waterline (local y -.28), the fish comes up along it
-    const ROD_TILT = .95, ROD = [-.7, .45, .45], TIP = [ROD[0], ROD[1] + 2.4 * Math.cos(ROD_TILT), ROD[2] + 2.4 * Math.sin(ROD_TILT)];
+    const ROD_TILT = .95, ROD = RIG.rod, TIP = [ROD[0], ROD[1] + 2.4 * Math.cos(ROD_TILT), ROD[2] + 2.4 * Math.sin(ROD_TILT)];
     const rod = itemGroup("items/tools/fishing-pole"); rod.position.set(...ROD); rod.rotation.x = ROD_TILT; rod.visible = false; grp.add(rod);
     const line = itemGroup("items/components/fishing-line"); line.position.set(...TIP); line.scale.y = (TIP[1] + .28) / 1.8; line.visible = false; grp.add(line);
     const fish = new THREE.Group(), fishItem = itemGroup("items/food/fish", { params: { s: 1.1 } }); fishItem.rotation.z = Math.PI / 2; fishItem.position.y = -.1; fish.add(fishItem);   // (hooked by the mouth: hanging head up)
@@ -5146,7 +5856,7 @@ const _boatLamp = new THREE.Vector3();
     const fm = fh.add(pd);
     talkers.push({ p: fm, seed: 905, kind: pd.kind });
     boatSt = { phase: "moored", t: 0, s: 0, yaw: 0, dock, spot, len: Math.hypot(spot[0] - dock[0], spot[1] - dock[1]), speed: 1.1,
-               grp, oars, rod, line, fish, tip: TIP, herd: fh, fm, sitAt: pd.sitAt };
+               grp, oars, rod, line, fish, tip: TIP, herd: fh, fm, sitAt: pd.sitAt, rig: RIG };
     boatSt.yaw = Math.atan2(-(spot[1] - dock[1]), spot[0] - dock[0]);
   }
 }
@@ -5168,7 +5878,7 @@ function placeBoat(frac) {
   const rowing = !down && (B.phase === "out" || B.phase === "back");
   const along = Math.atan2(-(B.spot[1] - B.dock[1]), B.spot[0] - B.dock[0]);
   const tgt = B.phase === "back" ? along + Math.PI : along;   // the bow points the way it travels; turned round while fishing
-  const dy = ((tgt - B.yaw + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+  const dy = wrapPi(tgt - B.yaw);
   B.yaw += dy * Math.min(1, .05 + frac * .5);
   const y = surfaceAt(x, z) + .28 + .03 * Math.sin(T * 1.3) + (rowing ? .02 * Math.sin(T * Math.PI * 2) : 0);
   B.grp.position.set(x, y, z); B.grp.rotation.set(.02 * Math.sin(T * .9), B.yaw, 0);
@@ -5184,8 +5894,8 @@ function placeBoat(frac) {
   if (bite) { const u = ((T % 11) - 8.6) / 2.4; B.fish.position.set(B.tip[0], -.25 + (B.tip[1] - .55) * u, B.tip[2] - .35 * u); B.fish.rotation.set(0, .3 * Math.sin(T * 9), .25 * Math.sin(T * 7)); }   // hauled up the line toward the rod tip
   // the fisherman on the aft thwart: facing the stern while he rows, the bow when moored, the rod side while fishing
   if (down) return;   // (he lies where he fell, in the bottom of the boat -- combat.js)
-  const seat = -.7, c = Math.cos(B.yaw), sn = Math.sin(B.yaw);
-  B.fm.position.set(x + c * seat, B.sitAt(y + .25), z - sn * seat);   // on the thwart, .25 above the boat's origin
+  const [seat, seatY] = B.rig.seat, c = Math.cos(B.yaw), sn = Math.sin(B.yaw);
+  B.fm.position.set(x + c * seat, B.sitAt(y + seatY), z - sn * seat);   // on the thwart, .25 above the boat's origin
   B.fm.rotY = B.yaw + (rowing ? Math.PI : fishing ? -Math.PI / 2 : 0);
 }
 placeBoat(0);
@@ -5365,7 +6075,16 @@ function weddingTick(t, dt) {
   }
   petals.update(t);
 }
+// LOOKING AT IT: the thing (dx, dz) off, d away, within acos(k) of the way you face (`strict`: more than k, the bell's
+// door; the rest at least k) -- the test findInteraction's offers shared, written out six times
+const inView = (dx, dz, d, k, strict = false) => { const c = (dx * -Math.sin(yaw) + dz * -Math.cos(yaw)) / Math.max(d, .01); return strict ? c > k : c >= k; };
 function findInteraction() {
+  if (traffic?.driving) return { label: Math.abs(traffic.speed(traffic.driving)) > 1 ? "brake to get out (S)" : "click to get out  ·  W S A D drive, Space handbrake, Q view, E horn",
+    act: () => { const c = traffic.driving; if (Math.abs(traffic.speed(c)) > 1) return; const [x, z] = traffic.leave(c); camera.position.x = x; camera.position.z = z; standY = supportNear(x, z, groundH(x, z) + .5); eyeH = EYE; driveView = 0; } };
+  if (traffic && !mounted && !resting && !carrying) {   // beside a car, looking at it: get in
+    const c = traffic.near(camera.position.x, camera.position.z, -Math.sin(yaw), -Math.cos(yaw));
+    if (c) return { label: "click to drive the car", act: () => { traffic.enter(c); yaw = c.yaw - Math.PI / 2; pitch = -.08; } };
+  }
   if (mounted?.flying) return { label: "hold Q to land first", act: () => {} };
   if (mounted) return { label: "click to dismount",
     act: () => { mounted.w.frozen = false; if (mounted.a) mounted.a.flyT = 0; rideOn(mounted, false); mounted = null; rideY = null; eyeH = EYE; } };
@@ -5376,7 +6095,7 @@ function findInteraction() {
     return { label: "click to play hide and seek", act: () => hideSeek.start(leapT, [camera.position.x, camera.position.z]) };
   if (CHURCH_DOOR && !resting) {   // at the church door, facing it: the bell
     const dx = CHURCH_DOOR[0] - camera.position.x, dz = CHURCH_DOOR[1] - camera.position.z, d = Math.hypot(dx, dz);
-    if (d < 2.4 && (dx * -Math.sin(yaw) + dz * -Math.cos(yaw)) / Math.max(d, .01) > .3) return { label: "click to ring the bell", act: ringBell };
+    if (d < 2.4 && inView(dx, dz, d, .3, true)) return { label: "click to ring the bell", act: ringBell };
   }
   const tw = tableware.nearest(camera.position, -Math.sin(yaw), -Math.cos(yaw), standY, (op) => session?.send(op));   // drink / eat -- seated at the table too (look away to stand up)
   if (tw) return tw;
@@ -5399,7 +6118,7 @@ function findInteraction() {
   for (const it of goods) {   // a barrel or sack lying about: pick it up
     if (!GOODS[it.state].pick || it.claimed) continue;   // (a hand already heading for it keeps its claim)
     const dx = it.x - camera.position.x, dz = it.z - camera.position.z, d = Math.hypot(dx, dz);
-    if (d > 2.2 || d < .01 || (dx * fx + dz * fz) / d < .4 || Math.abs(it.y - standY) > 1.6) continue;
+    if (d > 2.2 || d < .01 || !inView(dx, dz, d, .4) || Math.abs(it.y - standY) > 1.6) continue;
     return { label: `click to pick up the ${it.name ?? it.kind}`, act: () => {
       goodsTo(it, "player"); carrying = it; } };   // (off the barge's manifest, the cart's load, the floor it rode)
   }
@@ -5411,22 +6130,22 @@ function findInteraction() {
     const d = Math.hypot(dx, dz);
     if (d > 1.2 + bodyProbe(m.def)) continue;                   // ~1m from the animal's flank
     if (Math.abs(m.w.p.y - standY) > 1.6) continue;              // (and on your level: not a pegasus circling overhead)
-    if ((dx * fx + dz * fz) / Math.max(d, .01) < .4) continue;  // must be looking at it
+    if (!inView(dx, dz, d, .4)) continue;  // must be looking at it
     return { label: `click to ride the ${m.def.name}`,
       act: () => { mounted = { ...m, animT: m.w.animT, wingT: 0, flying: false, idx: mountables.indexOf(m) }; m.w.frozen = true; if (m.a) m.a.nodT = 0; rideOn(m, true); rideY = standY; eyeH = riderEye(m.def, selfRider()); rouse(m.w.p); } };   // (its head up: you are on it)
   }
   for (const c of callers) {   // any creature with a voice that you cannot ride: stand close, look at it, click -- it calls (mounts call when mounted)
     if (c.an?.down) continue;   // (struck down: silent)
-    if (mountables.some((m) => m.w.p === c.p)) continue;
     const dx = c.p.x - camera.position.x, dz = c.p.z - camera.position.z, d = Math.hypot(dx, dz);
-    if (d > 2.4 + CALLS[c.name].loud * .8 || d < .01 || (dx * fx + dz * fz) / d < .5) continue;
+    if (d > 2.4 + CALLS[c.name].loud * .8 || d < .01 || !inView(dx, dz, d, .5)) continue;
+    if (mountables.some((m) => m.w.p === c.p)) continue;   // (after the reach test: a closure a caller, ten times a second, was most of this function's garbage)
     return { label: `click to rouse the ${c.name}`, act: () => rouse(c.p) };
   }
   for (const t of talkers) {   // a word with whoever stands within reach and in view
     if ((t.figure?.() ?? t.p).down) continue;
     const dx = t.p.position.x - camera.position.x, dz = t.p.position.z - camera.position.z;
     const d = Math.hypot(dx, dz);
-    if (d > 2.2 || d < .01 || (dx * fx + dz * fz) / d < .5) continue;
+    if (d > 2.2 || d < .01 || !inView(dx, dz, d, .5)) continue;
     return { label: "click to greet them", act: () => {
       talkerVoice(t); t.next = 0;   // greeted: they answer
       if (t.w) {   // a greeted walker stops for half a minute and turns to you
@@ -5435,18 +6154,17 @@ function findInteraction() {
         t.w.apply(t.w.heading);
       } } };
   }
-  for (const lf of lifts) {   // stair shortcuts: skip the long spiral either way
-    for (const [px, pz, py, qx, qz, qy, lbl, rad] of [
-      [lf.bx, lf.bz, lf.by, lf.tx, lf.tz, lf.ty, lf.up ?? "go upstairs", 2.4],
-      [lf.tx, lf.tz, lf.ty, lf.bx, lf.bz, lf.by, lf.down ?? "go downstairs", lf.rad ?? 6.5]]) {   // the whole deck offers the way down
-      if (Math.hypot(px - camera.position.x, pz - camera.position.z) > rad || Math.abs(standY - py) > 1.2) continue;
-      return { label: `click to ${lbl}`,
-        act: () => {
-          camera.position.x = qx; camera.position.z = qz;
-          standY = qy; camera.position.y = qy + eyeH;
-          airborne = false; vy = 0;
-        } };
-    }
+  const nearEnd = (x, z, y, rad) => Math.hypot(x - camera.position.x, z - camera.position.z) <= rad && Math.abs(standY - y) <= 1.2;
+  for (const lf of lifts) {   // stair shortcuts: skip the long spiral either way -- the whole deck offers the way down
+    const up = nearEnd(lf.bx, lf.bz, lf.by, 2.4);
+    if (!up && !nearEnd(lf.tx, lf.tz, lf.ty, lf.rad ?? 6.5)) continue;
+    const [qx, qz, qy] = up ? [lf.tx, lf.tz, lf.ty] : [lf.bx, lf.bz, lf.by];
+    return { label: `click to ${up ? lf.up ?? "go upstairs" : lf.down ?? "go downstairs"}`,
+      act: () => {
+        camera.position.x = qx; camera.position.z = qz;
+        standY = qy; camera.position.y = qy + eyeH;
+        airborne = false; vy = 0;
+      } };
   }
   for (const st of seats) {   // sit on the nearest reachable seat / lie on a bed
     const nx = Math.max(st.x - st.hx, Math.min(st.x + st.hx, camera.position.x));
@@ -5485,7 +6203,7 @@ function findInteraction() {
     const d = Math.hypot(dx, dz);
     if (d > 2.5) continue;
     if (Math.abs(dr.wy - standY) > 1.8) continue;   // same storey only -- not the window on the floor below
-    if ((dx * fx + dz * fz) / Math.max(d, .01) < .3 && d > .6) continue;
+    if (!inView(dx, dz, d, .3) && d > .6) continue;
     const what = dr.win ? " the window" : dr.wicket ? " the wicket" : dr.group?.length > 1 ? " the doors" : "";
     return { label: `click to ${dr.open ? "close" : "open"}${what}`,
       act: () => { const v = !dr.open; for (const q of dr.group ?? [dr]) { q.open = v; netDoor(q); } } };
@@ -5543,13 +6261,20 @@ function setPeerMount(av, mi) {
   av.mi = mi;
   if (mi >= 0 && mountables[mi]) { mountables[mi].w.frozen = true; rideOn(mountables[mi], true); }
 }
+function setPeerCar(av, ci, st) {   // a peer at a car's wheel: it goes where their client drives it (driving.js remote)
+  const cars = traffic?.cars ?? [];
+  if ((av.ci ?? -1) !== ci && cars[av.ci]) traffic.remote(cars[av.ci], null);   // (got out: it stands where they left it)
+  av.ci = cars[ci] ? ci : -1;
+  if (av.ci >= 0 && st) traffic.remote(cars[ci], st);
+}
 function applyNetOp(op) {
   if (op.k === "pose") {
     if (op.id === (session.isHost ? "host" : session.myId)) return;
-    const kind = op.mi >= 0 ? "ride" : op.r === 2 ? "lie" : op.r ? "sit" : "walk";
+    const kind = op.mi >= 0 ? "ride" : op.r === 2 ? "lie" : op.r || op.ci >= 0 ? "sit" : "walk";
     const av = ensureAvatar(op.id, kind);
     Object.assign(av, { tx: op.x, ty: op.y, tz: op.z, yaw: op.w, moving: op.m, r: op.r });
     setPeerMount(av, op.mi ?? -1);
+    setPeerCar(av, op.ci ?? -1, op.car);
     if (av.mi >= 0 && mountables[av.mi]) {   // their mount follows them, trotting in step
       const mw = mountables[av.mi].w;
       const mh = op.w + Math.PI / 2, sx = saddle(mountables[av.mi].def).rootX;   // the saddle under the rider: the body sits back by its offset
@@ -5603,7 +6328,7 @@ function attachSession(sess) {
   });
   sess.events.on("gone", (id) => {
     const av = avatars.get(id);
-    if (av) { setPeerMount(av, -1); av.herd.dispose(); }   // a peer who left takes their figure with them
+    if (av) { setPeerMount(av, -1); setPeerCar(av, -1); av.herd.dispose(); }   // a peer who left takes their figure with them
     avatars.delete(id);
   });
   sess.events.on("lost", () => netStatus("connection lost"));
@@ -5718,7 +6443,7 @@ function updateSelf() {
   const av = ensureAvatar("self", kind, SELF_PERSON);
   // (...and in the geometry view: your own body stands 10 cm behind the eye, so its card -- and the 8x8 grid of screen
   //  cells that card is cut into -- is far wider than the screen, and all you see of it is its cell lines across your view)
-  av.an.hidden = camMode !== "fps" || kind === "lie" || (crouching && !mounted) || swimming || geomView;
+  av.an.hidden = camMode !== "fps" || !!traffic?.driving || kind === "lie" || (crouching && !mounted) || swimming || geomView;
   if (av.an.hidden) { selfLast = null; return; }
   const fx = -Math.sin(yaw), fz = -Math.cos(yaw), back = av.eyeAt[0] + SELF.eyeBehind;   // (the camera's forward on the ground)
   const x = camera.position.x - fx * back, z = camera.position.z - fz * back;
@@ -5824,10 +6549,17 @@ function netTick(tNow) {
     session.send({ k: "pose", x: camera.position.x, y: standY, z: camera.position.z, w: yaw,
                    m: walking ? 1 : 0,
                    r: resting ? (resting.lie ? 2 : 1) : 0,
-                   mi: mounted ? mounted.idx : -1 });
+                   mi: mounted ? mounted.idx : -1,
+                   ...(traffic?.driving ? { ci: traffic.cars.indexOf(traffic.driving), car: traffic.state(traffic.driving) } : {}) });
   }
   for (const av of avatars.values()) {
     if (av.tx === undefined) continue;
+    const car = av.ci >= 0 ? traffic?.cars[av.ci] : null;
+    if (car) {   // at the wheel of their car: on its seat marker, turned with it (as the traffic's drivers are)
+      av.an.position.set(car.seat[0], av.sitAt(car.seat[1]), car.seat[2]).applyMatrix4(car.obj.matrixWorld);
+      av.an.rotY = car.yaw; av.an.ampT = 0; av.herd.update(0);
+      continue;
+    }
     // the avatar's origin depends on its pose: seated drops by hip height
     // onto the bench, riding lifts the hips onto the mount's back
     const ty = av.kind === "sit" ? av.sitAt(av.ty)   // a seated peer's standY is the seat top
@@ -5898,7 +6630,10 @@ const peal = (n = 6) => {   // audible across the whole map, gently fading with 
 let lastBell = -1, audioT0 = 0;
 // the village bard (village-life.js bards()): a random song on a random instrument of the day, then
 // another, while they stand at their pitch -- heard from where they stand, fading with distance
-const BARD_INSTRUMENTS = ["lute", "lyre", "harp", "flute", "recorder", "fiddle"].filter((k) => INSTRUMENTS.includes(k));
+// ...on the period's own instruments (periods.json `music`: an oud in the Ottoman town, a shamisen in Edo, a lyre and an
+// aulos in Athens), Europe's where the period names none
+const playable = (ks) => ks.filter((k) => INSTRUMENTS.includes(k));
+const BARD_INSTRUMENTS = playable(PERIOD.music?.bard ?? ["lute", "lyre", "harp", "flute", "recorder", "fiddle"]);
 // MUSICIANS: each playing from where they stand -- a random song on one of their instruments, then another -- heard
 // fading with distance and panned: the village bard at the fountain by day (village-life.js bards()), and after dark
 // one of the bonfire's people with a lute or a fiddle (fireMusician). One graph each, made when they start, gone when
@@ -5918,14 +6653,16 @@ function playAt(key, pos, instruments, { muffle = 0 } = {}) {   // muffle: Hz of
   const rx = Math.cos(yaw), rz = -Math.sin(yaw);
   m.pan.pan.value = Math.max(-1, Math.min(1, (dx * rx + dz * rz) / Math.max(d, 1)));
 }
-const FIRE_INSTRUMENTS = ["lute", "fiddle", "recorder"].filter((k) => INSTRUMENTS.includes(k));
+const FIRE_INSTRUMENTS = playable(PERIOD.music?.fire ?? ["lute", "fiddle", "recorder"]);
 // ...and the INN at night: its guests' fiddle and lute, muffled by the walls, heard in the street outside
+// (the inn's own -- periods.json music `inn`, heard through its walls and held by nobody: the pub's piano -- else the fire's)
+const INN_INSTRUMENTS = playable(PERIOD.music?.inn ?? PERIOD.music?.fire ?? ["lute", "fiddle", "recorder"]);
 const INN_DOOR = (() => { const s = sites.find((q) => q.role === "inn"), d = s && BUILDINGS[s.key].doors?.[0]; return d ? [s.x + d.x, 1.2, siteZ(s) + d.z] : null; })();
 function bardTick() {
   playAt("bard", life?.bards()[0]?.pos ?? null, BARD_INSTRUMENTS);
   const fm = fireMusician;
   playAt("fire", fm && fireLit > .6 && !fm.hidden && FIRE_INSTRUMENTS.length ? [fm.position.x, fm.position.y, fm.position.z] : null, FIRE_INSTRUMENTS);
-  playAt("inn", night && INN_DOOR && FIRE_INSTRUMENTS.length ? INN_DOOR : null, FIRE_INSTRUMENTS, { muffle: 900 });
+  playAt("inn", night && INN_DOOR && INN_INSTRUMENTS.length ? INN_DOOR : null, INN_INSTRUMENTS, { muffle: 900 });
   const wm = wedding.musician;
   playAt("wedding", wedding.on && wm && FIRE_INSTRUMENTS.length ? [wm.position.x, wm.position.y, wm.position.z] : null, FIRE_INSTRUMENTS);
   // ...each with the instrument of the song they play in hand (tools.js TOOL_ITEMS: a fiddle, a recorder -- the lute by default)
@@ -6055,7 +6792,7 @@ function buildWire() {
   const todo = [];
   scene.traverse((o) => {
     if (!o.isMesh || !o.visible || o.userData.sdf || o.userData.screen) return;   // sdf: a banner shows its own card instead
-    const g = o.geometry; if (!g?.attributes?.position) return;
+    const g = o.geometry; if (!g?.attributes?.position || g.userData.gpuOnly) return;   // (gpuOnly: its arrays on the GPU alone -- merge.js sweep)
     if (!g.boundingSphere) g.computeBoundingSphere();
     here.copy(g.boundingSphere?.center ?? _zero).applyMatrix4(o.matrixWorld);
     todo.push({ o, d: here.distanceToSquared(eye) });
@@ -6103,7 +6840,7 @@ SNOW.value = weather === 2 ? 1 : 0;   // (a world that starts in snow starts whi
 const SNOW_EASE = [90, 300];
 const PRINTS_NEAR = 35;   // metres round you that others' steps print in the snow
 let printTick = 0;
-const OPEN_AIR = new Set(["colosseum", "didyma"]);   // roofless overall (floors overhead still count)
+const OPEN_AIR = new Set(["colosseum", "didyma", "well", "shaduf", "haystacks", "dovecote"]);   // roofless overall (floors overhead still count; the farm well: its little roof is over the shaft, not its yard)
 // roofless sites: the open-air stands, the town wall's stretches (`open`: their walk is under the sky), and the land
 // that grows things -- a field (its `crop`), the orchard and the currant rows (their `plants`): no roof over a field,
 // though its footprint is a site's (the rain used to stop as you stepped into one)
@@ -6182,6 +6919,11 @@ moon.scale.setScalar(groundR * .16);
 moon.position.set(groundR * .9, groundR * .8, -groundR * 1.1);
 moon.lookAt(0, 0, 0);
 moon.frustumCulled = false;
+// A ROOM AT NIGHT (2026-12-03): under a roof after dark, the frame's tint eases from the night's blue toward the warm
+// light of a lamp and a hearth -- step in from the street and the room is lit, amber, not the moonlit street's cold.
+// Nothing drawn: the one multiply pass, its colour. ?roomwarm=0: as it was
+const ROOM_LAMP = new THREE.Color(.7, .53, .37), ROOM_EASE = 1.2;
+let roomWarm = 0;
 const applyNight = () => {   // what turns at the middle of the dusk; the colours follow the hour every frame (applyHour)
   for (const dr of doors) if (dr.win && !dr.glazed) dr.open = !night;   // shutters stand open by day, closed for the night (glass stays shut)
 };
@@ -6197,6 +6939,7 @@ const applyHour = () => {
   waterMoonDir.value.copy(moon.position).normalize();
   scene.background = horizon; scene.fog.color.copy(horizon);
   nightMul.color.copy(tint);
+  if (roomWarm > 0) nightMul.color.lerp(ROOM_LAMP, roomWarm * Math.min(1, Math.max(0, (dark - .3) / .5)));
   const k = Math.min(1, Math.max(0, (dark - .5) / .35));
   stars.visible = moon.visible = k > 0;
   for (const p of stars.children) p.material.opacity = k;
@@ -6285,7 +7028,8 @@ addEventListener("beforeunload", (e) => {
 navigator.keyboard?.lock?.(["KeyW", "KeyA", "KeyS", "KeyD"]).catch(() => {});
 
 const keys = new Set();
-let crouching = false;   // C switches it: down until the next press, no holding
+let crouching = false;
+let driveView = 0;   // driving: 0 from the driver's seat, 1 from behind the car (Q)   // C switches it: down until the next press, no holding
 // Shift switches running the same way -- pressed and let go ALONE (Shift+Space's dash, Shift+C's chat and the other Shift
 // combinations leave it as it was)
 let running = false, shiftAlone = false;
@@ -6312,7 +7056,9 @@ addEventListener("keydown", (e) => {
   if (e.code === "KeyU" && !e.repeat) { DUSK.day = DUSK.day ? 0 : 4; dayClock = Math.acos(1 - 2 * dark) / (2 * Math.PI); }   // the hours run (4 minutes a day) -- from the hour it is now
   if (e.code === "KeyN" && e.shiftKey && !e.repeat) dupSelf();   // duplicate yourself
   if (e.code === "KeyT" && !e.repeat) { setGeomView(!geomView); return; }
-  if (e.code === "KeyG" && !e.repeat && !mounted) stones.throw();   // skip a stone: low and flat over the water
+  if (traffic?.driving && !e.repeat && e.code === "KeyQ") driveView = (driveView + 1) % 2;   // in the car / behind it
+  if (traffic?.driving && !e.repeat && e.code === "KeyE") traffic.horn();
+  if (e.code === "KeyG" && !e.repeat && !mounted && !traffic?.driving) stones.throw();   // skip a stone: low and flat over the water
   if (e.code === "KeyX" && !e.repeat) callDog();                       // whistle up a dog (or send it off)
   if (e.code === "KeyR" && !e.repeat && !mounted && !swimming) fishing.key(camera, yaw, clock.getElapsedTime());   // fish from the bank
   if (e.code === "KeyY" && !e.repeat && camMode === "fps") startTour();   // a tour flight over the sights
@@ -6340,6 +7086,16 @@ const shiftHeld = () => keys.has("ShiftLeft") || keys.has("ShiftRight");
 // ground), and every step re-plants the eye EYE meters above the terrain
 // the walker's physics runs in steps of at most 20ms whatever the frame
 // rate: a slow frame must not lurch a jump straight past a window sill
+// DRIVING: the eye sits in the car, looking where you turn it, turning with the car -- set AFTER traffic.update has moved
+// the car this frame (set before it, the eye sat on the car's last pose: on a slope the car bobbed up and down in view)
+function seatCamera() {
+  if (!traffic?.driving || camMode !== "fps") return;
+  const st = traffic.seat(traffic.driving, driveView === 1);
+  yaw += st.dyaw; traffic.driving.dyaw = 0;
+  camera.position.set(st.x, st.y, st.z); standY = st.y - eyeH;
+  if (driveView === 1) { const c = traffic.driving; camera.lookAt(c.x, c.y + 1.2, c.z); }
+  else camera.rotation.set(pitch, yaw, 0);
+}
 function fpsMove(dt) {
   // EDGE STEERING (?look=hover): a pointer that is not captured runs out of screen, so holding it against an
   // edge keeps the view turning -- the further in, the faster. This is what makes button-free looking usable
@@ -6363,6 +7119,7 @@ function fpsStep(dt) {
   if (keys.has("ArrowUp")) pitch = Math.min(pitch + lookSpd, 1.45);
   if (keys.has("ArrowDown")) pitch = Math.max(pitch - lookSpd, -1.45);
   camera.rotation.set(pitch, yaw, 0);
+  if (traffic?.driving) { walking = false; return; }   // DRIVING: the eye is set in the car after it has moved (seatCamera)
   if (resting?.swing && swingSeat) { resting.x = swingSeat[0]; resting.y = swingSeat[1]; resting.z = swingSeat[2]; }   // (on the swing: the seat goes, and you with it)
   if (resting) {   // seated or lying: glide onto the spot, look around freely, no walking
     standY = resting.y;
@@ -6705,9 +7462,9 @@ function poseAll(ta) {
     const lamps = wallLamps.slice();
     for (const hd of lifeHold ?? []) if (hd.lamp && !hd.an.hidden) { const [h] = lifeHerd.ends(hd.an, hd.hand[0]); lamps.push([h[0], h[1] - .24, h[2], groundH(h[0], h[2])]); }
     if (watchman && !watchman.an.hidden) { const [h] = extrasHerd.ends(watchman.an, watchman.hold[0].hand[0]); lamps.push([h[0], h[1] - .24, h[2], watchman.an.position.y]); }   // (the watchman's lantern, its light on the walk)
-    if (boatSt && !boatSt.fm.down) { const p = boatSt.grp.localToWorld(_boatLamp.set(-.95, .85, 0)); lamps.push([p.x, p.y, p.z, surfaceAt(p.x, p.z)]); }   // (a lantern at the skiff's stern: its light on the water)
-    lamps.push(...LITTLE_LIGHTS);   // (the grave lights and shrine candles last: the glow takes LAMPS at most)
-    glow.setLamps(lamps);
+    if (boatSt && !boatSt.fm.down) { const p = boatSt.grp.localToWorld(_boatLamp.set(...boatSt.rig.lamp)); lamps.push([p.x, p.y, p.z, surfaceAt(p.x, p.z)]); }   // (a lantern at the skiff's stern: its light on the water)
+    lamps.push(...LITTLE_LIGHTS);   // (the grave lights and shrine candles: the glow takes the nearest LAMPS)
+    glow.setLamps(lamps, camera.position);   // (the nearest, past the glow's 72)
     moths.update(ta, weather === 1 || SNOW.value >= .5 ? null : lamps, camera);   // (moths round the lights near you -- not in the rain, nor in the snow)
   } else moths.update(ta, null, camera);
   {   // the smiths at their anvils: where the hammer lands (its hand, at the blow's moment), for the sparks
@@ -6718,7 +7475,7 @@ function poseAll(ta) {
     }
     sparks.update(now, smiths, dark);
   }
-  tools.place([folk && folkHold.length && [folk, folkHold], fireHold.length && [extrasHerd, fireHold], shepherdHold.length && [extrasHerd, shepherdHold], choreHold.length && [extrasHerd, choreHold], watchman && !watchman.an.hidden && [extrasHerd, watchman.hold], sentry && !sentry.an.hidden && [extrasHerd, sentry.hold], lifeHerd && [lifeHerd, lifeHold], guardHerd && [guardHerd, guards], crewHerd && [crewHerd, crew], statueHerd && [statueHerd, statueHolders], selfHolders()].filter(Boolean));
+  tools.place([folk && folkHold.length && [folk, folkHold], fireHold.length && [extrasHerd, fireHold], sportHold.length && [extrasHerd, sportHold], shepherdHold.length && [extrasHerd, shepherdHold], choreHold.length && [extrasHerd, choreHold], watchman && !watchman.an.hidden && [extrasHerd, watchman.hold], sentry && !sentry.an.hidden && [extrasHerd, sentry.hold], lifeHerd && [lifeHerd, lifeHold], guardHerd && [guardHerd, guards], crewHerd && [crewHerd, crew], statueHerd && [statueHerd, statueHolders], selfHolders()].filter(Boolean));
   const fighters = combatNames().map(([, h]) => h), people = [...fighters, ...[...avatars.values()].map((a) => a.herd)];   // (listed once a frame, not per use)
   heads.place([...people, statueHerd, extrasHerd].filter(Boolean), camera.position);   // (the eye: far heads past heads.js FAR.out are drawn at half the triangles)
   jewels.place([...people, extrasHerd].filter(Boolean));
@@ -6739,6 +7496,7 @@ function poseAll(ta) {
   mark("small herds");
   if (boatSt) boatSt.herd.update(ta);
   if (cartHerd) cartHerd.update(ta);
+  if (carFolk) carFolk.update(ta);
   placeHands();   // the loaded rig of the piece's carrying style stands in for the free one, the piece rides it (freight.js)
   for (const hh of handHerds) hh.update(ta);
 }
@@ -6764,6 +7522,8 @@ function skyAndWeather(t, dt) {
     if (was < .3 && aurora >= .3) toast("The northern lights are out tonight -- look north", 5000);
   }
   skyT = t;
+  { const to = dark > .3 && qp.get("roomwarm") !== "0" && roofedAt(camera.position.x, camera.position.z, camera.position.y) ? 1 : 0;
+    roomWarm += Math.max(-dt / ROOM_EASE, Math.min(dt / ROOM_EASE, to - roomWarm)); }
   applyHour();
   if (night && freeze === null) updateShooting(dt);
   else shootMesh.visible = false;
@@ -6805,6 +7565,7 @@ function worldLife(t, dt) {
   weddingTick(t, dt);
   maypoleTick(t);
   kiteTick(t, dt);
+  sportTick(t, dt);
   swingTick(t, dt);
   sledTick(t, dt);
   leapTick(t, dt);
@@ -6858,6 +7619,15 @@ function worldLife(t, dt) {
       an.rotY = Math.atan2(-(fz - z), fx - x);   // (facing the middle: each other)
       an.animT = t * DANCE.r * DANCE.turn * 2.2 / an.gait; an.ampT = .7;   // (stepping a little quicker than the circle needs: a dance)
     });
+    villageDanceTick(t, dt, fireLit > .6 || qp.has("dancenow"));
+    // ...and, where the period knew fireworks, a SHOW over the town once in the night while the fire burns and the dance
+    //  is on: a minute or three after it has begun (not where the rockets came later: Greece, Rome, Byzantium, Egypt, the
+    //  Maya). The fire out, the next night may have one again. ?festive=0: never by itself (F still does)
+    if (FESTIVE && village.dance) {
+      if (fireLit > .6 && festive.at === null && !festive.done) festive.at = t + (qp.get("festive") === "soon" ? 5 : 60 + Math.random() * 120);   // (?festive=soon: in five seconds)
+      if (festive.at !== null && t >= festive.at) { festive.at = null; festive.done = true; if (fireLit > .6 && !fireworks.active()) { fireworks.show(); pigeons.scare({ delay: 2.2 }); } }
+      if (fireLit === 0) { festive.at = null; festive.done = false; }
+    }
   }
   if (weather === 1 && wxInt >= 1) {   // a STORM: a strike every half minute or so (more often in heavy rain), its clap km / 0.343 s after
     if (t > nextStrike) {
@@ -6999,6 +7769,11 @@ function frameBody() {
   if (tourTick(clock.getElapsedTime())) { /* the tour flies the camera */ }
   else if (camMode === "fps") fpsMove(dt);
   else { moveCamera(dt); controls.update(); }
+  if (traffic && freeze === null) traffic.update(dt, { dark, camera, drive: traffic.driving ? {   // the cars: yours by the keys, the traffic on its lanes
+    throttle: keys.has("KeyW") ? 1 : 0, brake: keys.has("KeyS") ? 1 : 0, handbrake: keys.has("Space"),
+    steer: (keys.has("KeyA") ? 1 : 0) - (keys.has("KeyD") ? 1 : 0) } : null });
+  seatCamera();
+  carFolk?.place();   // (their drivers, with them)
   stepPrints(t);
   prints.update(t);
   mark("camera+collide");
@@ -7156,7 +7931,7 @@ if (qp.get("merge") !== "0") {
   for (const o of [stars, moon, shootMesh]) if (o) o.userData.noMerge = true;   // shown and hidden by the sky
   const t0 = performance.now();
   const st = mergeStatic(scene);
-  console.log(`merge: ${st.before} plain meshes -> ${st.after} (${st.groups} merged, ${st.refused} left alone) in ${(performance.now() - t0).toFixed(0)}ms`);
+  console.log(`merge: ${st.before} plain meshes -> ${st.after} (${st.groups} merged, ${st.refused} left alone; ${st.disposed} pieces disposed) in ${(performance.now() - t0).toFixed(0)}ms`);
   mergeStats = st;
   // ...and then ACROSS the buildings: a village's walls are one material, so they are one mesh per 96m of ground
   // (merge.js mergeAcross; the pattern still reads each building's own frame). ?across=0 to compare.
@@ -7166,7 +7941,7 @@ if (qp.get("merge") !== "0") {
     // a draw call per material it used -- five to eight apiece. Wider cells trade some frustum culling for
     // far fewer draws, and these are the pieces that are in view anyway.
     const sa = mergeAcross(scene, siteGroups, { variant: placedMaterial, cell: +(qp.get("mergecell") ?? 400) });
-    console.log(`merge across ${siteGroups.length} buildings: ${sa.before} meshes -> ${sa.after}`);
+    console.log(`merge across ${siteGroups.length} buildings: ${sa.before} meshes -> ${sa.after}, ${sa.disposed} pieces disposed`);
     mergeStats.across = sa;
   }
 }
@@ -7218,7 +7993,7 @@ tick();
 if (HEADLESS) {   // the self-check: one more frame, into a render target, posted as ASCII (see ?probe above)
   await terrainReady;   // the ground comes from a worker: photograph the world with it in
   // (what a headless test reads and drives: the simulation, the flowers, the movers; standing the walker somewhere)
-  window.__dbg = { simTo, wanderers, perches, carts, movers, frameBody, camera, renderer, scene, bedY, siteZ, period: PERIOD_NAME, town, TOWN, BUILDINGS, smoke, glow, stones, flock, laundry, ivy, icicles, CHURCHYARD, SHRINES, SILL_CATS, SHOP_BARRELS, storkNests, get nature() { return nature; }, storkTick, roosting, roostTick, choreLureTick, windowBoxes, fireworks, wallLamps, lightning, leaves, reeds, sparks, pigeons, prints, flags, breath, flagPeaks, ridgeLines, treeCols, tick, get swimming() { return swimming; }, get feetWet() { return feetWet; }, setAutumn: (k) => { autumnLvl = k; buildFlora(autumnK(), springK()); }, LEAP, poseAll, waterRain, setWeather: (w, i = 1) => { weather = w; wxInt = i; SNOW.value = w === 2 ? 1 : 0; applyClouds(); applyHour(); }, initAudio, greetTick, idleTick, talkers, GREET, get fishHerd() { return fishHerd; }, chimneyTops, glowWins, nightScene, nightCam, sky, waterEye, setNight: (v) => { dark = darkTo = v ? 1 : 0; night = v; applyNight(); applyHour(); }, setDark: (k) => { dark = darkTo = k; night = k > .5; applyNight(); applyHour(); }, get dark() { return dark; }, get tagGame() { return tagGame; }, get juggler() { return juggler; }, showCrowd, CLOUD, swallows, dancers, bees, squarePigeons, crows, spray, waterWheels, fishing, splashes, WIND, moths, setFog: (t) => { fogFrom = t; }, get pasture() { return pasture; }, pastureFolk, pastureTick, get washer() { return washer; }, startTour, tourTick, get tour() { return tour; }, lambs, lambTick, snowballTick, snowballs, huntTick, get hunt() { return hunt; }, HARVEST, dust, supportAt, groundH, ringBell, CHURCH_DOOR, get watchman() { return watchman; }, get sentry() { return sentry; }, watchTick, get maypole() { return maypole; }, maypoleTick, get kites() { return kites; }, kiteFlyers, kiteTick, bubbles, get bubbleKid() { return bubbleKid; }, geese, rooks, ICE, hitsBuildings, claims, lintPlaces, get simT() { return simTick * TICK; }, unseen, fpsMove: (dt) => fpsMove(dt), setYaw: (v) => { yaw = v; }, get yaw() { return yaw; }, setPitch: (v) => { pitch = v; }, placePane: (dr) => placePane(dr), setFrost: (k) => { frostK = k; }, skaters, skateTick, lureBirds, get sledding() { return sledding; }, sledTick, setSled: (v) => { sledOn = v; }, bathers, get bathePatch() { return bathePatch; }, batheTick, get leapfrog() { return leapfrog; }, leapKids, leapTick, get hideSeek() { return hideSeek; }, hideSpots, chores, choreTick, choreWhy: (name) => CHORES[name].find().map((c) => [c.at.map(Math.round), choreMiss(CHORES[name], c)]), stallSeasons, stallSeasonTick, crierTick, marketStalls, seenFrom, wakes, surfaceAt, wallShade, get skimmer() { return skimmer; }, skimTick, get haycocks() { return haycocks; }, shadows, treeShade, plants, updateShadows: () => shadows.update(shadowHerds(), camera, floorUnder, carts), tools, folkHold, findInteraction, setStill: (v) => { youStill = v; }, hedgeSpots, wedding, weddingTick, petals, get swing() { return swing; }, swingKids, swingTick, get boatSt() { return boatSt; }, get snowman() { return snowman; }, ROAD_WET, ducklings, get bonfire() { return bonfire; }, fireSitters, companion, callDog, get herd() { return herd; }, mist, grassFringe, extrasHerd, get folkHerd() { return folk; }, setBow: (k) => { bow = k; applyHour(); }, setAurora: (k, t = 0) => { aurora = k; auroraOn = k > 0; skyT = t; applyHour(); },
+  window.__dbg = { get traffic() { return traffic; }, get map() { return MAP; }, simTo, wanderers, perches, carts, movers, frameBody, camera, renderer, scene, bedY, siteZ, period: PERIOD_NAME, town, TOWN, BUILDINGS, smoke, glow, stones, flock, laundry, ivy, icicles, CHURCHYARD, SHRINES, SILL_CATS, SILL_POTS, SHOP_BARRELS, storkNests, get nature() { return nature; }, storkTick, roosting, roostTick, choreLureTick, windowBoxes, fireworks, wallLamps, lightning, leaves, reeds, sparks, pigeons, prints, flags, breath, flagPeaks, ridgeLines, treeCols, tick, get swimming() { return swimming; }, get feetWet() { return feetWet; }, setAutumn: (k) => { autumnLvl = k; buildFlora(autumnK(), springK()); }, LEAP, poseAll, waterRain, setWeather: (w, i = 1) => { weather = w; wxInt = i; SNOW.value = w === 2 ? 1 : 0; applyClouds(); applyHour(); }, initAudio, greetTick, idleTick, talkers, GREET, get fishHerd() { return fishHerd; }, chimneyTops, glowWins, nightScene, nightCam, sky, waterEye, setNight: (v) => { dark = darkTo = v ? 1 : 0; night = v; applyNight(); applyHour(); }, setDark: (k) => { dark = darkTo = k; night = k > .5; applyNight(); applyHour(); }, get dark() { return dark; }, get tagGame() { return tagGame; }, get juggler() { return juggler; }, showCrowd, CLOUD, swallows, dancers, bees, squarePigeons, crows, spray, waterWheels, fishing, splashes, WIND, moths, setFog: (t) => { fogFrom = t; }, get pasture() { return pasture; }, pastureFolk, pastureTick, get washer() { return washer; }, startTour, tourTick, get tour() { return tour; }, lambs, lambTick, snowballTick, snowballs, huntTick, get hunt() { return hunt; }, HARVEST, dust, supportAt, groundH, ringBell, CHURCH_DOOR, get watchman() { return watchman; }, get sentry() { return sentry; }, watchTick, get maypole() { return maypole; }, maypoleTick, get kites() { return kites; }, kiteFlyers, kiteTick, bubbles, get bubbleKid() { return bubbleKid; }, geese, rooks, ICE, hitsBuildings, claims, lintPlaces, get simT() { return simTick * TICK; }, unseen, fpsMove: (dt) => fpsMove(dt), setYaw: (v) => { yaw = v; }, get yaw() { return yaw; }, setPitch: (v) => { pitch = v; }, placePane: (dr) => placePane(dr), setFrost: (k) => { frostK = k; }, skaters, skateTick, lureBirds, get sledding() { return sledding; }, sledTick, setSled: (v) => { sledOn = v; }, bathers, get bathePatch() { return bathePatch; }, batheTick, get leapfrog() { return leapfrog; }, leapKids, leapTick, get hideSeek() { return hideSeek; }, hideSpots, chores, choreTick, choreWhy: (name) => CHORES[name].find().map((c) => [c.at.map(Math.round), choreMiss(CHORES[name], c)]), stallSeasons, stallSeasonTick, crierTick, marketStalls, seenFrom, wakes, surfaceAt, wallShade, get skimmer() { return skimmer; }, skimTick, get haycocks() { return haycocks; }, shadows, treeShade, plants, updateShadows: () => shadows.update(shadowHerds(), camera, floorUnder, carts), tools, folkHold, findInteraction, setStill: (v) => { youStill = v; }, hedgeSpots, wedding, weddingTick, petals, get swing() { return swing; }, swingKids, swingTick, get boatSt() { return boatSt; }, get snowman() { return snowman; }, ROAD_WET, ducklings, get bonfire() { return bonfire; }, fireSitters, companion, callDog, get herd() { return herd; }, mist, grassFringe, extrasHerd, get folkHerd() { return folk; }, setBow: (k) => { bow = k; applyHour(); }, setAurora: (k, t = 0) => { aurora = k; auroraOn = k > 0; skyT = t; applyHour(); },
     stand: (x, z, y) => { camera.position.set(x, 0, z); standY = y ?? supportNear(x, z, 1e9); airborne = false; vy = 0; camera.position.y = standY + eyeH; } };
   const { probe } = await import("./wgprobe.js");
   const post = (t) => fetch("/report", { method: "POST", body: t }).catch(() => {});
@@ -7468,7 +8243,7 @@ addEventListener("resize", () => {
 
 window.__scene = scene; window.__THREE = THREE; window.__camera = camera;   // debug hooks for the headless harness
 window.__simStep = () => simTicks(simTick + 1);
-window.__dbg = Object.defineProperties({ ground: GROUND, sea: SEA, get seaLife() { return seaLife; }, get haulout() { return haulout; }, get pterosaurs() { return pterosaurs; }, get harbour() { return HARBOUR_LIFE ?? HARBOUR; },get bflies() { return bflies; }, get nature() { return nature; }, get pathRoutes() { return pathRoutes; }, pickables, forest: FOREST, plants, treeCols, supportNear, storkNests, period: PERIOD_NAME, get standY() { return standY; }, get controls() { return controls; }, get jumpState() { return { airborne, vy, jumpHeld, swimming, resting: !!resting, mounted: !!mounted }; }, buildings: BUILDINGS, map: MAP, riverZ, riverLevel, waterY, VILLAGE_X, scene, camera, renderer, sky, poolMat, jetMat, herds, combat, combatNames, sword, setWeapon, archery, tableware, guards, mountables, keys, findInteraction, herd, talkers, callers, doors, carts, collides, colliderSites, goods, hands, get barge() { return bargeSt; }, get boat() { return boatSt; }, get life() { return life; }, sites, groundH, bargePose, yards, callNow: () => { for (const c of callers) c.next = 0; }, speech: () => ({ spoken, langMode, toneMode, wordMode, moodMode }),
+window.__dbg = Object.defineProperties({ get traffic() { return traffic; }, get villageDance() { return village.dance; }, fireworks, poolStat, get sport() { return sport; }, get town() { return TOWN; }, wallLamps, ground: GROUND, sea: SEA, get seaLife() { return seaLife; }, get haulout() { return haulout; }, get pterosaurs() { return pterosaurs; }, get harbour() { return HARBOUR_LIFE ?? HARBOUR; },get bflies() { return bflies; }, get nature() { return nature; }, get pathRoutes() { return pathRoutes; }, pickables, forest: FOREST, plants, treeCols, supportNear, storkNests, period: PERIOD_NAME, get standY() { return standY; }, get controls() { return controls; }, get jumpState() { return { airborne, vy, jumpHeld, swimming, resting: !!resting, mounted: !!mounted }; }, buildings: BUILDINGS, map: MAP, riverZ, riverLevel, waterY, VILLAGE_X, scene, camera, renderer, sky, poolMat, jetMat, herds, combat, combatNames, sword, setWeapon, archery, tableware, guards, mountables, keys, findInteraction, herd, talkers, callers, doors, carts, collides, colliderSites, goods, hands, get barge() { return bargeSt; }, get boat() { return boatSt; }, get life() { return life; }, sites, groundH, bargePose, yards, callNow: () => { for (const c of callers) c.next = 0; }, speech: () => ({ spoken, langMode, toneMode, wordMode, moodMode }),
   talkNow: () => { for (const t of talkers) t.next = 0; },
   look: (x, z, down = 0) => { yaw = Math.atan2(-(x - camera.position.x), -(z - camera.position.z)); pitch = -down; },   // (down: radians below level, for checks)
   pitch: (p) => { if (p !== undefined) pitch = p; return pitch; },
@@ -7496,6 +8271,8 @@ window.__dbg = Object.defineProperties({ ground: GROUND, sea: SEA, get seaLife()
   },
   get squirrels() { return squirrels; }, mirrors: () => mirrorSet, paintings: () => ({ count: paintingSet.count, pictures: paintingSet.pictures.length, views: paintingViews, frames: paintingSet.frames, mesh: paintingSet.mesh, atlas: paintingSet.atlas }), get env() { return env; },
   setYaw: (v) => { yaw = v; }, setPitch: (v) => { pitch = v; },   // (checks: the view turned)
+  stand: (x, z) => { camera.position.set(x, 0, z); standY = supportNear(x, z, 1e9); airborne = false; vy = 0; camera.position.y = standY + eyeH; },
+  setNight: (v) => { dark = darkTo = v ? 1 : 0; night = v; applyNight(); applyHour(); },
   placeAt: (x, y, z) => { camera.position.x = x; camera.position.z = z; standY = y; camera.position.y = y + eyeH; airborne = false; },   // (checks: stand on a given floor)
   get life() { return life; }, get lifeHerd() { return lifeHerd; },   // the villagers: census(), bell(hour), places
   // why is this spot "under a roof"? (the weather curtains hide there): floors overhead, roofed footprints
@@ -7524,6 +8301,22 @@ if (FIGURES !== "1") for (const [, h] of combatNames()) {
   }
 }
 bootMark("__ready");
+releasePregenTiles();   // (the pregen tiles the world never asked for: archmat.js)
+if (qp.has("memlog") && performance.memory) setInterval(() => console.log(`@heap ${(performance.memory.usedJSHeapSize / 2 ** 20).toFixed(0)} of ${(performance.memory.totalJSHeapSize / 2 ** 20).toFixed(0)} MB`), 1000);   // (?memlog: the JS heap each second)
+{ const sweep = mergedArraysSweeper(scene, renderer.backend); let total = 0;   // (the merged buildings' arrays three has on the GPU: merge.js -- every 10 s until none is left)
+  const run = () => { const r = sweep(); total += r.freed;
+    if (qp.has("memlog") && r.freed) console.log(`merge: ${(total / 2 ** 20).toFixed(1)} MB of merged arrays let go so far, ${r.left} attributes not yet drawn`);
+    if (r.left) setTimeout(run, 10000); };
+  setTimeout(async () => {   // (the merged meshes out of view uploaded now: compileAsync culls by the frustum, so it is told not to)
+    const off = []; scene.traverse((o) => { if (o.isMesh && o.userData.merged && o.frustumCulled) { o.frustumCulled = false; off.push(o); } });
+    try { await renderer.compileAsync(scene, camera); } catch (e) { console.warn("merge: compile", e); }
+    for (const o of off) o.frustumCulled = true;
+    run(); }, 3000); }
+{ let total = 0;   // (what three has on the GPU and nothing reads again: the bodies' paint (bodies.js sweepPaint) and the baked textures (gpuonly.js) -- every 10 s all game: new looks and plants come)
+  const run = () => { const r = bodies.sweepPaint(renderer.backend), t = sweepGpuOnly(renderer.backend); total += r.freed + t.freed;
+    if (qp.has("memlog") && (r.freed || t.freed)) console.log(`gpu-only: ${(total / 2 ** 20).toFixed(1)} MB let go so far (bodies' paint, baked textures), ${r.left} paint buffers and ${t.left} textures not yet drawn`); };
+  let n = 0; const tick = () => { run(); setTimeout(tick, ++n < 15 ? 2000 : 10000); };   // (every 2 s while the animals come -- the load's peak is then, and their paint is most of what is let go -- every 10 s after)
+  setTimeout(tick, 2000); }
 window.__ready = true;
 </script>
 </body>

@@ -1,0 +1,236 @@
+{
+ "name": "Bandstand",
+ "_about": "THE BANDSTAND (2026-12-01): an industrial town's, its second civic building after the fire station (periods.json town `civic`; town.js) -- the Victorian park bandstand: an octagon of brick a metre high, eight slender cast-iron columns at its corners (on the octagon's vertices, (k + 1/2) x 45 degrees from +z), a rail between them on seven sides (the front left open for the steps), an ogee dome over it all and its finial; the band playing of a Sunday -- a fiddle, a flute, the bandmaster and the drum -- and the town listening on its benches",
+ "era": "1840-1960",
+ "region": "Britain, Europe, the colonies",
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "plinth": {
+   "type": "column",
+   "radius": 4.0,
+   "height": 1.0,
+   "sides": 8,
+   "walked": true,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "steps": {
+   "type": "flight",
+   "width": 1.6,
+   "run": 0.3,
+   "rise": 0.2,
+   "base": 0,
+   "top": 1.0,
+   "landing": 0,
+   "railing": false,
+   "at": [
+    [
+     0,
+     0,
+     5.2,
+     1.5707963
+    ]
+   ]
+  },
+  "columns": {
+   "type": "column",
+   "radius": 0.07,
+   "height": 2.8,
+   "sides": 8,
+   "spiral": {
+    "count": 8,
+    "radius": 3.55,
+    "turn": 0.39269908,
+    "y": 1.0
+   }
+  },
+  "rails": {
+   "type": "box",
+   "width": 2.771,
+   "length": 0.05,
+   "height": 0.06,
+   "spiral": {
+    "count": 7,
+    "radius": 3.3445,
+    "turn": 0.78539816,
+    "turns": 0.875,
+    "y": 1.9
+   }
+  },
+  "mid rails": {
+   "type": "box",
+   "width": 2.771,
+   "length": 0.03,
+   "height": 0.04,
+   "spiral": {
+    "count": 7,
+    "radius": 3.3445,
+    "turn": 0.78539816,
+    "turns": 0.875,
+    "y": 1.45
+   }
+  },
+  "frieze": {
+   "type": "column",
+   "radius": 3.85,
+   "height": 0.3,
+   "sides": 8,
+   "at": [
+    [
+     0,
+     3.8,
+     0,
+     0
+    ]
+   ]
+  },
+  "roof": {
+   "type": "dome",
+   "sides": 8,
+   "radius": 4.0,
+   "thickness": 0.1,
+   "head": {
+    "profile": "ogee"
+   },
+   "at": [
+    [
+     0,
+     4.1,
+     0,
+     0
+    ]
+   ]
+  },
+  "finial": {
+   "type": "column",
+   "radius": 0.08,
+   "height": 0.9,
+   "sides": 8,
+   "at": [
+    [
+     0,
+     8.0,
+     0,
+     0
+    ]
+   ]
+  },
+  "drum": {
+   "type": "item",
+   "item": "items/tools/drum",
+   "solid": false,
+   "at": [
+    [
+     0.9,
+     1.0,
+     -1.8,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "fiddler": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -1.4,
+     1.0,
+     -1.2,
+     0.4
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1,
+    "gesture": "strum",
+    "tool": "fiddle",
+    "bard": true
+   }
+  },
+  "flautist": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     1.6,
+     1.0,
+     -0.6,
+     -0.4
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1,
+    "tool": "flute"
+   }
+  },
+  "bandmaster": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     0,
+     1.0,
+     1.0,
+     3.14159265
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  },
+  "listeners": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -2.2,
+     0,
+     6.4,
+     3.14159265
+    ],
+    [
+     2.4,
+     0,
+     6.2,
+     3.14159265
+    ],
+    [
+     5.2,
+     0,
+     2.2,
+     -1.9
+    ]
+   ],
+   "data": {
+    "pose": "stand"
+   }
+  }
+ },
+ "build": [
+  "plinth",
+  "steps",
+  "columns",
+  "rails",
+  "mid rails",
+  "frieze",
+  "roof",
+  "finial",
+  "drum",
+  "fiddler",
+  "flautist",
+  "bandmaster",
+  "listeners"
+ ]
+}

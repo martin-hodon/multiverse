@@ -69,6 +69,7 @@ export function tileTexture(name) {
       wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping,
     });
     targets.set(name, rt);
+    if (BAKE.renderer) bakeOne(name);   // (asked for after the bake: drawn now)
   }
   return rt.texture;
 }
@@ -94,10 +95,13 @@ const bakeFn = wgslFn(`
   }
 `, [patternTile, patternHeight]);
 
-let baked = false;
+// ONLY THE TILES ASKED FOR (2026-12-02): every tile was drawn at the bake, 13 targets with their mipmaps -- 43 MB of GPU
+// memory, the system's RAM on a machine without a GPU of its own -- whether or not the world's materials use them (the
+// modern town wants a few). bakeTiles draws those asked for so far; one asked for later is drawn when it is
+// (tileTexture). The pass's material and quad are kept for that, a few hundred bytes.
+const BAKE = { renderer: null, run: null };
 export function bakeTiles(renderer) {
-  if (baked) return;
-  baked = true;
+  if (BAKE.renderer) return;
   const uPat = uniform(0), uPeriod = uniform(new THREE.Vector2()), uTexel = uniform(0), uPhase = uniform(0);
   const mat = new THREE.MeshBasicNodeMaterial({ depthTest: false, depthWrite: false, transparent: true });
   mat.blending = THREE.NoBlending;                         // the alpha IS data (the relief), never a blend factor
@@ -108,20 +112,22 @@ export function bakeTiles(renderer) {
   quad.frustumCulled = false;
   const scene = new THREE.Scene(), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -1, 1);
   scene.add(quad);
-  const prev = renderer.getRenderTarget(), aniso = renderer.getMaxAnisotropy();
-  for (const [name, t] of Object.entries(TILES)) {
-    const tex = tileTexture(name);
-    tex.anisotropy = aniso;
+  const aniso = renderer.getMaxAnisotropy();
+  BAKE.run = (name) => {
+    const t = TILES[name], rt = targets.get(name), prev = renderer.getRenderTarget();
+    rt.texture.anisotropy = aniso;
     uPat.value = t.id;
     uPeriod.value.set(t.period[0], t.period[1]);
     uTexel.value = 1 / t.size;
     uPhase.value = t.phase ?? 0;
-    renderer.setRenderTarget(targets.get(name));
+    renderer.setRenderTarget(rt);
     renderer.render(scene, cam);
-  }
-  renderer.setRenderTarget(prev);
-  mat.dispose(); quad.geometry.dispose();
+    renderer.setRenderTarget(prev);
+  };
+  BAKE.renderer = renderer;
+  for (const name of targets.keys()) bakeOne(name);
 }
+function bakeOne(name) { BAKE.run(name); }
 
 // a baked tile's texels (RGBA, BOTTOM row first) -- for textures.html and the PNG export
 //   THE ROW ORDER IS THIS FUNCTION'S BUSINESS, not its callers'. WebGL's readPixels handed back the bottom
@@ -129,6 +135,7 @@ export function bakeTiles(renderer) {
 // switch every exported tile came out upside down. The rows are turned back here, once, so everything that
 // reads a tile -- textures.html, the PNG export, the two engines' comparison page -- keeps the one order.
 export async function readTile(renderer, name) {
+  tileTexture(name);   // (drawn now if no material has asked for it: bakeTiles draws only those asked for)
   const rt = targets.get(name), n = TILES[name].size;
   const buf = await renderer.readRenderTargetPixelsAsync(rt, 0, 0, n, n);   // WebGPU reads back asynchronously
   for (let i = 3; i < buf.length; i += 4) buf[i] = 255;   // (the alpha holds the relief, for parallax: the picture shows opaque)

@@ -24,7 +24,7 @@ import { PREGEN, recordFor, mapKey, fetchMap, packMap, pregenMiss, pregenOn } fr
 import { MAX_PIER_DEPTH } from "./village.js";   // (how deep a bridge pier may stand: the bridge site keeps within it)
 
 const smooth = (t) => t * t * (3 - 2 * t);
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+import { clamp } from "./num.js";
 const cr = (a, b, c, d, t) => b + 0.5 * t * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a)));
 const QS = 3.156e7;                                                     // m3/yr in a m3/s
 const widthOf = (Q) => clamp(4.5 * Math.sqrt(Q / QS), 1.2, 22);          // a channel's width by its discharge (hydraulic geometry)
@@ -122,6 +122,8 @@ export async function growMap({ seed = 1, radius = 300, device = null, N = 128, 
 // `detail`: how much finer detail the upscaling adds where the land is steep; `round`: only the world's circle need lie
 // inside the grown land, not the square round it (its corners are never seen: the land there is the edge's, drawn out);
 // `main`: the big river's cells, inlet to outlet, where the land knows them (else traced down its water from the inlet)
+// (?bankkeep=0: the river's banks cut by the side streams, as before 2026-12-03)
+const BANKKEEP = typeof location === "undefined" || new URLSearchParams(location.search).get("bankkeep") !== "0";
 export function shapeMap({ H, W, Q, N, dx, inlet, outlets, falls }, { seed = 1, radius = 300, riverZ = 150, res = 2,
                           meadow = { x0: -30, x1: 30, z0: -30, z1: 12 }, facade = { z: -80, w: 60, d: 50, road: 20 },
                           score = null, siteCost = null, detail = 1, round = false, main: mainCells = null, keep = null } = {}) {
@@ -284,7 +286,8 @@ export function shapeMap({ H, W, Q, N, dx, inlet, outlets, falls }, { seed = 1, 
 
   // ---- CARVE: a channel's say at a sample d from its centre line -- the bed below its level, a low bank raised above it
   const carve = new Float32Array(NN), water = new Float32Array(NN).fill(NaN), riverness = new Float32Array(NN);
-  const channel = (i, j, d, level, hw, depth) => {
+  const bwOwn = new Float32Array(NN).fill(NaN);   // (a backwater cell's own stream level; NaN: not backwater)
+  const channel = (i, j, d, level, hw, depth, wl = level) => {
     const k = j * n + i, nat = base[k] - carve[k];
     let y;
     if (d < hw) y = Math.min(nat, level - depth * (1 - (d / hw) ** 2));
@@ -294,16 +297,23 @@ export function shapeMap({ H, W, Q, N, dx, inlet, outlets, falls }, { seed = 1, 
       y = nat > bank ? bank + (nat - bank) * smooth(clamp((d - hw - 2) / 10, 0, 1)) : bank + (nat - bank) * smooth(clamp((d - hw - 6) / 12, 0, 1));
     }
     if (d < hw + 18) carve[k] = base[k] - y;
-    if (d < hw + 2.5 && y < level && !(water[k] >= level)) water[k] = level;
+    // (backwater: over the whole carved bed -- its banks were cut to the stream's own level, below the river's)
+    if ((d < hw + 2.5 || (wl > level + .05 && d < hw + 18)) && y < wl && !(water[k] >= wl)) { water[k] = wl; bwOwn[k] = wl > level + .05 ? level : NaN; }
   };
   // the landing's basin, 35 m below the bridge: the river widens there to hold the barge's turn
   const basin = { x: bridgeX + 35, len: 40, add: 10 };
+  const rivLv = new Float32Array(NN).fill(NaN);   // (the big river's level beside it, over its banks: see the side streams)
   const rhw = Float32Array.from({ length: nrx }, (_, k) => hw0 + basin.add * Math.exp(-(((rx0 + k - basin.x) / basin.len) ** 2)));
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
     const x = x0 + i * res, z = z0 + j * res, dzdx = (riverZf(x + 1) - riverZf(x - 1)) / 2;
     const d = Math.abs(z - riverZf(x)) / Math.sqrt(1 + dzdx * dzdx), hw = rAt(rhw, x);
     if (d > hw + 26) continue;
-    channel(i, j, d, levelf(x), hw, depthOf(Qin) * (1 + 0.15 * Math.exp(-(((x - basin.x) / basin.len) ** 2))));
+    // (2026-12-03: the level at the sample's FOOT on the centre line, not at its own x: where the river crosses the grid on
+    //  a slant, the samples straight across it lay at different x -- on a fall, metres apart in level, and the water came
+    //  down a diagonal fall as a staircase of tilted white cells. Across the river the surface is now level)
+    const xf = x + (z - riverZf(x)) * dzdx / (1 + dzdx * dzdx);
+    if (d > hw) rivLv[j * n + i] = levelf(xf);
+    channel(i, j, d, levelf(xf), hw, depthOf(Qin) * (1 + 0.15 * Math.exp(-(((x - basin.x) / basin.len) ** 2))));
     riverness[j * n + i] = Math.max(riverness[j * n + i], 1 - smooth(clamp((d - hw + 3) / 4, 0, 1)));
   }
   // the side streams: from the top down, each course with water enough traced until it meets one already drawn, at
@@ -313,37 +323,115 @@ export function shapeMap({ H, W, Q, N, dx, inlet, outlets, falls }, { seed = 1, 
   const heads = []; for (let c = 0; c < N * N; c++) if (Q[c] > 5e5 && !drawn[c] && inWin(c)) heads.push(c);   // (a brook: 0.016 m3/s)
   heads.sort((a, b) => W[b] - W[a]);
   let nStreams = 0, drop = 0;
+  // (2026-12-03: each sample takes its level from its NEAREST stretch of the stream: the stretches' reaches overlap, and
+  //  a sample keeping the highest of them -- the stretch upstream, on a steep brook metres above the one beside it --
+  //  held its water up over the bed the next stretch cut: a cascade came down as a staircase of white shards standing
+  //  out of the ground. sNear: this stream's nearest stretch so far, sOwn: the stream that reached the sample, wOwn: the
+  //  stream that set its water)
+  const sNear = new Float32Array(NN), sOwn = new Int32Array(NN).fill(-1), wOwn = new Int32Array(NN).fill(-1);
   for (const h of heads) {
     if (drawn[h]) continue;
-    const path = course(h, N, W, (c) => drawn[c] === 1 || border(c));
+    let path = course(h, N, W, (c) => drawn[c] === 1 || border(c));
+    let P = path.map((c) => toGame(WIN, (c % N) * dx, ((c / N) | 0) * dx));
+    // (ended where it first comes into the big river's band: traced on to the river's centre line, a stream ran along
+    //  the bank at its own level beside a river falling away from it -- a row of thin curtains of water between the two)
+    const inRiver = (p) => { const i = Math.round((p[0] - x0) / res), j = Math.round((p[1] - z0) / res);
+      return i >= 0 && j >= 0 && i < n && j < n && riverness[j * n + i] > 0.3; };
+    const cut = P.findIndex(inRiver);
+    if (cut >= 0) { path = path.slice(0, cut + 1); P = P.slice(0, cut + 1); }
     for (const c of path) drawn[c] = 1;
     if (path.length < 3) continue;
     nStreams++;
-    const P = path.map((c) => toGame(WIN, (c % N) * dx, ((c / N) | 0) * dx));
     const xs = blur(P.map((p) => p[0]), 1), zs = blur(P.map((p) => p[1]), 1);
     const lv = path.map((_, k) => groundAt(xs[k], zs[k]) - 0.15);
     for (let k = 1; k < lv.length; k++) lv[k] = Math.min(lv[k], lv[k - 1]);
+    // BACKWATER (2026-12-03): a stream never stands lower than the water it runs into. A brook that had cut its gorge down to
+    // the river's bed met the river 4 m below the river's surface -- a wall of water stood between the two. Its WATER is
+    // held up to the river's (or the stream's it joins) for as far as its bed lies below that; the land is carved by its
+    // own levels as before (the banks are not rebuilt), so the river simply backs up into the gorge's mouth.
+    let Lj = -Infinity;
+    { const [ex, ez] = P[P.length - 1], ei = Math.round((ex - x0) / res), ej = Math.round((ez - z0) / res);
+      for (let dj = -2; dj <= 2; dj++) for (let di = -2; di <= 2; di++) {
+        const ii = ei + di, jj = ej + dj; if (ii < 0 || jj < 0 || ii >= n || jj >= n) continue;
+        const w = water[jj * n + ii]; if (w === w && w > Lj) Lj = w;
+      } }
+    const wl = lv.map((v) => Math.max(v, Lj));
     for (let k = 0; k + 1 < xs.length; k++) {
-      const ax = xs[k], az = zs[k], bx = xs[k + 1], bz = zs[k + 1], hw = widthOf(Q[path[k]]) / 2, reach = hw + 20;
+      // (never narrower than the grid draws: a brook 1.2 m wide crossing the 2 m samples on a slant left only a sample here
+      //  and there inside it -- the water a string of puddles with gaps between)
+      const ax = xs[k], az = zs[k], bx = xs[k + 1], bz = zs[k + 1], hw = Math.max(widthOf(Q[path[k]]) / 2, res * .75), reach = hw + 20;
       drop = Math.max(drop, (lv[k] - lv[k + 1]) / Math.max(1, Math.hypot(bx - ax, bz - az)));
       const len2 = Math.max(1e-6, (bx - ax) ** 2 + (bz - az) ** 2);
       for (let j = Math.max(0, Math.floor((Math.min(az, bz) - reach - z0) / res)); j <= Math.min(n - 1, Math.ceil((Math.max(az, bz) + reach - z0) / res)); j++)
         for (let i = Math.max(0, Math.floor((Math.min(ax, bx) - reach - x0) / res)); i <= Math.min(n - 1, Math.ceil((Math.max(ax, bx) + reach - x0) / res)); i++) {
-          if (riverness[j * n + i] > 0.5) continue;   // (where it meets the big river, the river's banks stand)
+          if (riverness[j * n + i] > 0.5 && sOwn[j * n + i] !== nStreams) continue;   // (where it meets the big river, the river's banks stand)
           const x = x0 + i * res, z = z0 + j * res, t = clamp(((x - ax) * (bx - ax) + (z - az) * (bz - az)) / len2, 0, 1);
           const d = Math.hypot(x - ax - t * (bx - ax), z - az - t * (bz - az));
           if (d > reach) continue;
-          channel(i, j, d, lv[k] + (lv[k + 1] - lv[k]) * t, hw, depthOf(Q[path[k]]));
-          riverness[j * n + i] = Math.max(riverness[j * n + i], 0.6 * (1 - smooth(clamp((d - hw + 1) / 2, 0, 1))));
+          const q = j * n + i;
+          riverness[q] = Math.max(riverness[q], 0.6 * (1 - smooth(clamp((d - hw + 1) / 2, 0, 1))));
+          if (sOwn[q] === nStreams) { if (d >= sNear[q]) continue; if (wOwn[q] === nStreams) { water[q] = NaN; bwOwn[q] = NaN; } }
+          sOwn[q] = nStreams; sNear[q] = d; const had = water[q];
+          channel(i, j, d, lv[k] + (lv[k + 1] - lv[k]) * t, hw, depthOf(Q[path[k]]), wl[k] + (wl[k + 1] - wl[k]) * t);
+          if (!Object.is(water[q], had)) wOwn[q] = nStreams;
+          // (2026-12-03: and never cut the big river's bank below the river: a gorge's stream carved its own low bed and
+          //  banks into the river's -- the river ran perched on a ledge 10 m over the hole, its water's edge a slab
+          //  over the drop. Within the river's reach its bank stays at least at the river's level; the stream's water,
+          //  backed up to the river's, lies over it)
+          const rl = rivLv[q];
+          if (rl === rl && BANKKEEP && base[q] - carve[q] < rl - .3) carve[q] = base[q] - (rl - .3);
         }
     }
   }
+  // (the backwater's level, cell by cell: the water it touches, spread up the gorge from where it meets the river --
+  //  one level for all of it, the river's lowest beside the mouth, stood a step below the river just upstream)
+  {
+    // (from the NEAREST water, a breadth-first spread from all its edges at once: the river slopes along the mouth, and
+    //  one level for the whole backwater -- the lowest beside it, or the highest -- stood a step from the river at one end)
+    for (let k = 0; k < NN; k++) if (bwOwn[k] === bwOwn[k]) water[k] = NaN;
+    const near = (k) => { const i = k % n, j = (k / n) | 0; return [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([di, dj]) => (i + di < 0 || j + dj < 0 || i + di >= n || j + dj >= n) ? -1 : (j + dj) * n + i + di); };
+    const q = [];
+    for (let k = 0; k < NN; k++) if (water[k] === water[k] && near(k).some((c) => c >= 0 && bwOwn[c] === bwOwn[c])) q.push(k);
+    for (let h = 0; h < q.length; h++) {
+      const p = q[h];
+      for (const k of near(p)) {
+        if (k < 0 || !(bwOwn[k] === bwOwn[k]) || water[k] === water[k]) continue;
+        const L = Math.max(bwOwn[k], water[p]);
+        if (base[k] - carve[k] >= L) continue;
+        water[k] = L; q.push(k);
+      }
+    }
+  }
   // the lakes the lab held: their surface (settled with the land under it) over the ground they drown
+  // (2026-12-03: the level from the lake's own lab cells only: blended with the dry cells round it, as sW.lin did, the
+  //  shore's samples stood partway up to the land's height -- 5 to 12 m over the lake -- and the sheet rose up a steep
+  //  shore in a ragged curtain of white fins. Now the lake is one level to its edge, and the land rises through it)
+  const lakeQ = [];
+  const lakeLevel = (u, v) => {
+    const fx0 = u / dx, fy0 = v / dx, i0 = Math.floor(fx0), j0 = Math.floor(fy0), fx = fx0 - i0, fy = fy0 - j0;
+    let s = 0, w = 0;
+    for (const [di, dj, wt] of [[0, 0, (1 - fx) * (1 - fy)], [1, 0, fx * (1 - fy)], [0, 1, (1 - fx) * fy], [1, 1, fx * fy]]) {
+      const c = clamp(j0 + dj, 0, N - 1) * N + clamp(i0 + di, 0, N - 1);
+      if (W[c] - H[c] > .05) { s += W[c] * (wt + 1e-6); w += wt + 1e-6; }
+    }
+    return w > 0 ? s / w : sW.lin(u, v);
+  };
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
     const x = x0 + i * res, z = z0 + j * res, [u, v] = toLab(WIN, x, z);
     if (sD.lin(u, v) < 0.5) continue;
-    const lw = sW.lin(u, v) + shift + warp(x, z), k = j * n + i;
-    if (base[k] - carve[k] < lw && !(water[k] >= lw)) water[k] = lw;
+    const lw = lakeLevel(u, v) + shift + warp(x, z), k = j * n + i;
+    if (base[k] - carve[k] < lw && !(water[k] >= lw)) { water[k] = lw; lakeQ.push(k); }
+  }
+  // (and on over the land beside it lower than its surface, a few samples out: the lab's lake ended a little short of
+  //  its own shore, and a shore lower than the water stood dry in grid steps, the sheet's faded rim over it)
+  for (let h = 0, end = lakeQ.length, ring = 0; h < lakeQ.length && ring < 4; h++) {
+    if (h === end) { ring++; end = lakeQ.length; if (ring >= 4) break; }
+    const p = lakeQ[h], i = p % n, j = (p / n) | 0, lw = water[p];
+    for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const ii = i + di, jj = j + dj, q = jj * n + ii;
+      if (ii < 0 || jj < 0 || ii >= n || jj >= n || water[q] === water[q] || base[q] - carve[q] >= lw - .02) continue;
+      water[q] = lw; lakeQ.push(q);
+    }
   }
 
   // ---- the distance to the water, + on land and - in it: a two-pass chamfer on the grid, in metres

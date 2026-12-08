@@ -17,7 +17,7 @@ import { litMaterial } from "./light.js";
 import { SNOW } from "./foliage.js";
 import { uniform, renderGroup, normalWorld, smoothstep, mix, vec3, float } from "three/tsl";
 import { WET } from "./cloudshadow.js";
-import { rng } from "./flora.js";
+import { rng } from "./rng.js";
 
 // A LIT MATERIAL THAT TAKES THE SNOW (the frames' sills and lintels, the roofs' ridge tiles, the chimneys' caps, the
 // woodpiles): its faces looking up whiten as the snow lies (foliage.js SNOW, as the roofs under it -- a bare terracotta

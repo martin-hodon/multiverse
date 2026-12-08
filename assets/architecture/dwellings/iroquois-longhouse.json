@@ -1,11 +1,85 @@
 {
  "name": "Iroquois longhouse",
- "_about": "The longhouse of the Haudenosaunee: a barrel of bent poles sheathed in elm bark, a family's fire every few metres down the middle, doors at both ends (the Northeast (Haudenosaunee), 1100-1800)",
- "era": "1100-1800",
- "region": "the Northeast (Haudenosaunee)",
+ "_about": "The longhouse of the Haudenosaunee: a barrel of bent poles sheathed in elm bark, a door at each end into a vestibule of stores -- sheaves, baskets, firewood; down the middle the aisle with a fire every few metres, each shared by the two families facing across it, their compartments of bunk platform, bark screens and the shelf over for baskets and braided corn (the Northeast (Haudenosaunee), 1100-1800)",
  "params": {
   "detail": 4
  },
+ "era": "1100-1800",
+ "region": "the Northeast (Haudenosaunee)",
+ "build": [
+  "side walls",
+  "ends",
+  "vault",
+  "gables",
+  "interior",
+  "floor",
+  "west screen",
+  "west screen 2",
+  "east screen",
+  "east screen 2",
+  "bunks north",
+  "shelf north",
+  "stalls north",
+  "pallet 1",
+  "place north 1",
+  "basket 1",
+  "corn 1",
+  "pallet 2",
+  "place north 2",
+  "basket 2",
+  "corn 2",
+  "pallet 3",
+  "place north 3",
+  "basket 3",
+  "corn 3",
+  "pallet 4",
+  "place north 4",
+  "basket 4",
+  "corn 4",
+  "bunks south",
+  "shelf south",
+  "stalls south",
+  "pallet 5",
+  "place south 1",
+  "basket 5",
+  "corn 5",
+  "pallet 6",
+  "place south 2",
+  "basket 6",
+  "corn 6",
+  "pallet 7",
+  "place south 3",
+  "basket 7",
+  "corn 7",
+  "pallet 8",
+  "place south 4",
+  "basket 8",
+  "corn 8",
+  "fire 1",
+  "fire ring 1",
+  "cooking-pot 1",
+  "fire 2",
+  "fire ring 2",
+  "cooking-pot 2",
+  "fire 3",
+  "fire ring 3",
+  "cooking-pot 3",
+  "fire 4",
+  "fire ring 4",
+  "cooking-pot 4",
+  "sheaf 1",
+  "sheaf 2",
+  "basket 9",
+  "basket 10",
+  "firewood west",
+  "sheaf 3",
+  "sheaf 4",
+  "basket 11",
+  "basket 12",
+  "firewood east",
+  "doors",
+  "rug 1"
+ ],
  "parts": {
   "side walls": {
    "type": "box",
@@ -17,13 +91,13 @@
      0,
      0,
      2.94,
-     0
+     0.0
     ],
     [
      0,
      0,
      -2.94,
-     0
+     0.0
     ]
    ]
   },
@@ -40,7 +114,8 @@
      "springing": 1.5,
      "head": {
       "profile": "flat"
-     }
+     },
+     "glass": false
     }
    ],
    "at": [
@@ -48,63 +123,871 @@
      -9.0,
      0,
      0,
-     -1.5707963
+     -1.5708
     ],
     [
      9.0,
      0,
      0,
-     1.5707963
+     1.5708
     ]
    ]
   },
   "vault": {
-   "type": "barrel",
-   "light": true,
-   "width": 6.0,
-   "length": 18.0,
-   "springing": 1.6,
-   "top": 4.6,
-   "head": {
-    "profile": "semicircular",
-    "seg": 8
-   },
+   "type": "sweep",
+   "path": [
+    [
+     -9.0,
+     0
+    ],
+    [
+     9.0,
+     0
+    ]
+   ],
+   "step": 9.0,
+   "profile": [
+    [
+     3.0,
+     1.6
+    ],
+    [
+     2.8532,
+     2.5271
+    ],
+    [
+     2.4271,
+     3.3634
+    ],
+    [
+     1.7634,
+     4.0271
+    ],
+    [
+     0.9271,
+     4.4532
+    ],
+    [
+     0.0,
+     4.6
+    ],
+    [
+     -0.9271,
+     4.4532
+    ],
+    [
+     -1.7634,
+     4.0271
+    ],
+    [
+     -2.4271,
+     3.3634
+    ],
+    [
+     -2.8532,
+     2.5271
+    ],
+    [
+     -3.0,
+     1.6
+    ],
+    [
+     -2.9,
+     1.6
+    ],
+    [
+     -2.7581,
+     2.4961
+    ],
+    [
+     -2.3461,
+     3.3046
+    ],
+    [
+     -1.7046,
+     3.9461
+    ],
+    [
+     -0.8961,
+     4.3581
+    ],
+    [
+     0.0,
+     4.5
+    ],
+    [
+     0.8961,
+     4.3581
+    ],
+    [
+     1.7046,
+     3.9461
+    ],
+    [
+     2.3461,
+     3.3046
+    ],
+    [
+     2.7581,
+     2.4961
+    ],
+    [
+     2.9,
+     1.6
+    ]
+   ],
+   "kind": "roof"
+  },
+  "gables": {
+   "type": "screen",
+   "outline": [
+    [
+     3.0,
+     1.6
+    ],
+    [
+     2.8532,
+     2.5271
+    ],
+    [
+     2.4271,
+     3.3634
+    ],
+    [
+     1.7634,
+     4.0271
+    ],
+    [
+     0.9271,
+     4.4532
+    ],
+    [
+     0.0,
+     4.6
+    ],
+    [
+     -0.9271,
+     4.4532
+    ],
+    [
+     -1.7634,
+     4.0271
+    ],
+    [
+     -2.4271,
+     3.3634
+    ],
+    [
+     -2.8532,
+     2.5271
+    ],
+    [
+     -3.0,
+     1.6
+    ]
+   ],
+   "t": 0.1,
    "at": [
+    [
+     -9.0,
+     0,
+     0,
+     -1.5708
+    ],
     [
      9.0,
      0,
      0,
-     1.5707963
+     1.5708
     ]
    ]
   },
-  "fires": {
+  "interior": {
+   "type": "interior",
+   "plan": {
+    "rect": [
+     17.88,
+     5.76
+    ]
+   },
+   "height": 4.3,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0.0
+    ]
+   ]
+  },
+  "floor": {
+   "type": "box",
+   "width": 17.88,
+   "length": 5.76,
+   "height": 0.04,
+   "at": [
+    [
+     0.0,
+     0,
+     0.0,
+     0.0
+    ]
+   ],
+   "walked": true
+  },
+  "west screen": {
+   "type": "box",
+   "width": 0.06,
+   "length": 2.28,
+   "height": 2.2,
+   "at": [
+    [
+     -7.3,
+     0,
+     -1.74,
+     0.0
+    ]
+   ]
+  },
+  "west screen 2": {
+   "type": "box",
+   "width": 0.06,
+   "length": 2.28,
+   "height": 2.2,
+   "at": [
+    [
+     -7.3,
+     0,
+     1.74,
+     0.0
+    ]
+   ]
+  },
+  "east screen": {
+   "type": "box",
+   "width": 0.06,
+   "length": 2.28,
+   "height": 2.2,
+   "at": [
+    [
+     7.3,
+     0,
+     -1.74,
+     0.0
+    ]
+   ]
+  },
+  "east screen 2": {
+   "type": "box",
+   "width": 0.06,
+   "length": 2.28,
+   "height": 2.2,
+   "at": [
+    [
+     7.3,
+     0,
+     1.74,
+     0.0
+    ]
+   ]
+  },
+  "bunks north": {
+   "type": "box",
+   "width": 14.5,
+   "length": 1.98,
+   "height": 0.41000000000000003,
+   "at": [
+    [
+     0.0,
+     0.04,
+     -1.89,
+     0.0
+    ]
+   ]
+  },
+  "shelf north": {
+   "type": "box",
+   "width": 14.5,
+   "length": 0.98,
+   "height": 0.06,
+   "at": [
+    [
+     0.0,
+     1.55,
+     -2.39,
+     0.0
+    ]
+   ]
+  },
+  "stalls north": {
+   "type": "box",
+   "width": 0.05,
+   "length": -1.8,
+   "height": 1.1,
+   "at": [
+    [
+     -3.65,
+     0.45,
+     -0.9,
+     0.0
+    ],
+    [
+     0,
+     0.45,
+     -0.9,
+     0.0
+    ],
+    [
+     3.65,
+     0.45,
+     -0.9,
+     0.0
+    ]
+   ]
+  },
+  "pallet 1": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     -5.475,
+     0.45,
+     -2.0,
+     0
+    ]
+   ],
+   "seed": 1,
+   "params": {
+    "l": 1.9,
+    "w": 0.9
+   }
+  },
+  "place north 1": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -4.725,
+     0.45,
+     -1.2,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 0
+   }
+  },
+  "basket 1": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "at": [
+    [
+     -5.975,
+     1.61,
+     -2.4,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "corn 1": {
+   "type": "item",
+   "item": "items/food/corn",
+   "at": [
+    [
+     -5.075,
+     1.61,
+     -2.4,
+     1.5708
+    ]
+   ],
+   "seed": 1,
+   "solid": false
+  },
+  "pallet 2": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     -1.825,
+     0.45,
+     -2.0,
+     0
+    ]
+   ],
+   "seed": 2,
+   "params": {
+    "l": 1.9,
+    "w": 0.9
+   }
+  },
+  "place north 2": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -1.075,
+     0.45,
+     -1.2,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 0
+   }
+  },
+  "basket 2": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "at": [
+    [
+     -2.325,
+     1.61,
+     -2.4,
+     0
+    ]
+   ],
+   "seed": 2
+  },
+  "corn 2": {
+   "type": "item",
+   "item": "items/food/corn",
+   "at": [
+    [
+     -1.425,
+     1.61,
+     -2.4,
+     1.5708
+    ]
+   ],
+   "seed": 2,
+   "solid": false
+  },
+  "pallet 3": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     1.825,
+     0.45,
+     -2.0,
+     0
+    ]
+   ],
+   "seed": 3,
+   "params": {
+    "l": 1.9,
+    "w": 0.9
+   }
+  },
+  "place north 3": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     2.575,
+     0.45,
+     -1.2,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 0
+   }
+  },
+  "basket 3": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "at": [
+    [
+     1.325,
+     1.61,
+     -2.4,
+     0
+    ]
+   ],
+   "seed": 3
+  },
+  "corn 3": {
+   "type": "item",
+   "item": "items/food/corn",
+   "at": [
+    [
+     2.225,
+     1.61,
+     -2.4,
+     1.5708
+    ]
+   ],
+   "seed": 3,
+   "solid": false
+  },
+  "pallet 4": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     5.475,
+     0.45,
+     -2.0,
+     0
+    ]
+   ],
+   "seed": 4,
+   "params": {
+    "l": 1.9,
+    "w": 0.9
+   }
+  },
+  "place north 4": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     6.225,
+     0.45,
+     -1.2,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 0
+   }
+  },
+  "basket 4": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "at": [
+    [
+     4.975,
+     1.61,
+     -2.4,
+     0
+    ]
+   ],
+   "seed": 4
+  },
+  "corn 4": {
+   "type": "item",
+   "item": "items/food/corn",
+   "at": [
+    [
+     5.875,
+     1.61,
+     -2.4,
+     1.5708
+    ]
+   ],
+   "seed": 4,
+   "solid": false
+  },
+  "bunks south": {
+   "type": "box",
+   "width": 14.5,
+   "length": 1.98,
+   "height": 0.41000000000000003,
+   "at": [
+    [
+     0.0,
+     0.04,
+     1.89,
+     0.0
+    ]
+   ]
+  },
+  "shelf south": {
+   "type": "box",
+   "width": 14.5,
+   "length": 0.98,
+   "height": 0.06,
+   "at": [
+    [
+     0.0,
+     1.55,
+     2.39,
+     0.0
+    ]
+   ]
+  },
+  "stalls south": {
+   "type": "box",
+   "width": 0.05,
+   "length": 1.98,
+   "height": 1.1,
+   "at": [
+    [
+     -3.65,
+     0.45,
+     1.89,
+     0.0
+    ],
+    [
+     0,
+     0.45,
+     1.89,
+     0.0
+    ],
+    [
+     3.65,
+     0.45,
+     1.89,
+     0.0
+    ]
+   ]
+  },
+  "pallet 5": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     -5.475,
+     0.45,
+     2.0,
+     0
+    ]
+   ],
+   "seed": 5,
+   "params": {
+    "l": 1.9,
+    "w": 0.9
+   }
+  },
+  "place south 1": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -4.725,
+     0.45,
+     1.2,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 3.1415927
+   }
+  },
+  "basket 5": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "at": [
+    [
+     -5.975,
+     1.61,
+     2.4,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "corn 5": {
+   "type": "item",
+   "item": "items/food/corn",
+   "at": [
+    [
+     -5.075,
+     1.61,
+     2.4,
+     1.5708
+    ]
+   ],
+   "seed": 1,
+   "solid": false
+  },
+  "pallet 6": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     -1.825,
+     0.45,
+     2.0,
+     0
+    ]
+   ],
+   "seed": 6,
+   "params": {
+    "l": 1.9,
+    "w": 0.9
+   }
+  },
+  "place south 2": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -1.075,
+     0.45,
+     1.2,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 3.1415927
+   }
+  },
+  "basket 6": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "at": [
+    [
+     -2.325,
+     1.61,
+     2.4,
+     0
+    ]
+   ],
+   "seed": 2
+  },
+  "corn 6": {
+   "type": "item",
+   "item": "items/food/corn",
+   "at": [
+    [
+     -1.425,
+     1.61,
+     2.4,
+     1.5708
+    ]
+   ],
+   "seed": 2,
+   "solid": false
+  },
+  "pallet 7": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     1.825,
+     0.45,
+     2.0,
+     0
+    ]
+   ],
+   "seed": 7,
+   "params": {
+    "l": 1.9,
+    "w": 0.9
+   }
+  },
+  "place south 3": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     2.575,
+     0.45,
+     1.2,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 3.1415927
+   }
+  },
+  "basket 7": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "at": [
+    [
+     1.325,
+     1.61,
+     2.4,
+     0
+    ]
+   ],
+   "seed": 3
+  },
+  "corn 7": {
+   "type": "item",
+   "item": "items/food/corn",
+   "at": [
+    [
+     2.225,
+     1.61,
+     2.4,
+     1.5708
+    ]
+   ],
+   "seed": 3,
+   "solid": false
+  },
+  "pallet 8": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     5.475,
+     0.45,
+     2.0,
+     0
+    ]
+   ],
+   "seed": 8,
+   "params": {
+    "l": 1.9,
+    "w": 0.9
+   }
+  },
+  "place south 4": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     6.225,
+     0.45,
+     1.2,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 3.1415927
+   }
+  },
+  "basket 8": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "at": [
+    [
+     4.975,
+     1.61,
+     2.4,
+     0
+    ]
+   ],
+   "seed": 4
+  },
+  "corn 8": {
+   "type": "item",
+   "item": "items/food/corn",
+   "at": [
+    [
+     5.875,
+     1.61,
+     2.4,
+     1.5708
+    ]
+   ],
+   "seed": 4,
+   "solid": false
+  },
+  "fire 1": {
    "type": "marker",
    "role": "fire",
    "at": [
     [
-     -6,
+     -5.475,
+     0.04,
      0,
-     0,
-     0
-    ],
-    [
-     -2,
-     0,
-     0,
-     0
-    ],
-    [
-     2,
-     0,
-     0,
-     0
-    ],
-    [
-     6,
-     0,
-     0,
-     0
+     0.0
     ]
    ],
    "data": {
@@ -112,32 +995,336 @@
     "h": 0.5
    }
   },
-  "bunks": {
+  "fire ring 1": {
    "type": "box",
-   "width": 16.0,
-   "length": 1.2,
-   "height": 0.5,
+   "width": 0.7,
+   "length": 0.7,
+   "height": 0.06,
    "at": [
     [
-     0,
-     0,
-     -2.2,
-     0
-    ],
-    [
-     0,
-     0,
-     2.2,
-     0
+     -5.475,
+     0.04,
+     0.0,
+     0.0
     ]
    ]
+  },
+  "cooking-pot 1": {
+   "type": "item",
+   "item": "items/tableware/cooking-pot",
+   "at": [
+    [
+     -5.325,
+     0.1,
+     0.1,
+     0
+    ]
+   ],
+   "seed": 1,
+   "solid": false
+  },
+  "fire 2": {
+   "type": "marker",
+   "role": "fire",
+   "at": [
+    [
+     -1.825,
+     0.04,
+     0,
+     0.0
+    ]
+   ],
+   "data": {
+    "r": 0.25,
+    "h": 0.5
+   }
+  },
+  "fire ring 2": {
+   "type": "box",
+   "width": 0.7,
+   "length": 0.7,
+   "height": 0.06,
+   "at": [
+    [
+     -1.825,
+     0.04,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "cooking-pot 2": {
+   "type": "item",
+   "item": "items/tableware/cooking-pot",
+   "at": [
+    [
+     -1.675,
+     0.1,
+     0.1,
+     0
+    ]
+   ],
+   "seed": 2,
+   "solid": false
+  },
+  "fire 3": {
+   "type": "marker",
+   "role": "fire",
+   "at": [
+    [
+     1.825,
+     0.04,
+     0,
+     0.0
+    ]
+   ],
+   "data": {
+    "r": 0.25,
+    "h": 0.5
+   }
+  },
+  "fire ring 3": {
+   "type": "box",
+   "width": 0.7,
+   "length": 0.7,
+   "height": 0.06,
+   "at": [
+    [
+     1.825,
+     0.04,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "cooking-pot 3": {
+   "type": "item",
+   "item": "items/tableware/cooking-pot",
+   "at": [
+    [
+     1.975,
+     0.1,
+     0.1,
+     0
+    ]
+   ],
+   "seed": 3,
+   "solid": false
+  },
+  "fire 4": {
+   "type": "marker",
+   "role": "fire",
+   "at": [
+    [
+     5.475,
+     0.04,
+     0,
+     0.0
+    ]
+   ],
+   "data": {
+    "r": 0.25,
+    "h": 0.5
+   }
+  },
+  "fire ring 4": {
+   "type": "box",
+   "width": 0.7,
+   "length": 0.7,
+   "height": 0.06,
+   "at": [
+    [
+     5.475,
+     0.04,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "cooking-pot 4": {
+   "type": "item",
+   "item": "items/tableware/cooking-pot",
+   "at": [
+    [
+     5.625,
+     0.1,
+     0.1,
+     0
+    ]
+   ],
+   "seed": 4,
+   "solid": false
+  },
+  "sheaf 1": {
+   "type": "item",
+   "item": "items/tools/sheaf",
+   "at": [
+    [
+     -8.15,
+     0.04,
+     -2.3,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "sheaf 2": {
+   "type": "item",
+   "item": "items/tools/sheaf",
+   "at": [
+    [
+     -8.15,
+     0.04,
+     -1.9,
+     0
+    ]
+   ],
+   "seed": 3
+  },
+  "basket 9": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "at": [
+    [
+     -8.25,
+     0.04,
+     2.3,
+     0
+    ]
+   ],
+   "seed": 7
+  },
+  "basket 10": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "at": [
+    [
+     -8.7,
+     0.04,
+     2.45,
+     0
+    ]
+   ],
+   "seed": 9
+  },
+  "firewood west": {
+   "type": "box",
+   "width": 0.4,
+   "length": 1.2,
+   "height": 0.7,
+   "at": [
+    [
+     -7.55,
+     0.04,
+     2.0,
+     0.0
+    ]
+   ]
+  },
+  "sheaf 3": {
+   "type": "item",
+   "item": "items/tools/sheaf",
+   "at": [
+    [
+     8.15,
+     0.04,
+     -2.3,
+     0
+    ]
+   ],
+   "seed": 2
+  },
+  "sheaf 4": {
+   "type": "item",
+   "item": "items/tools/sheaf",
+   "at": [
+    [
+     8.15,
+     0.04,
+     -1.9,
+     0
+    ]
+   ],
+   "seed": 4
+  },
+  "basket 11": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "at": [
+    [
+     8.25,
+     0.04,
+     2.3,
+     0
+    ]
+   ],
+   "seed": 8
+  },
+  "basket 12": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "at": [
+    [
+     8.7,
+     0.04,
+     2.45,
+     0
+    ]
+   ],
+   "seed": 10
+  },
+  "firewood east": {
+   "type": "box",
+   "width": 0.4,
+   "length": 1.2,
+   "height": 0.7,
+   "at": [
+    [
+     7.55,
+     0.04,
+     2.0,
+     0.0
+    ]
+   ]
+  },
+  "doors": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     -9.0,
+     0,
+     0,
+     -1.5708
+    ],
+    [
+     9.0,
+     0,
+     0,
+     1.5708
+    ]
+   ],
+   "data": {
+    "w": 1.0,
+    "h": 1.5
+   }
+  },
+  "rug 1": {
+   "type": "item",
+   "item": "items/furniture/rug",
+   "solid": false,
+   "at": [
+    [
+     -3.65,
+     0.45,
+     -2.0,
+     0
+    ]
+   ],
+   "params": {
+    "l": 1.0,
+    "w": 0.8
+   }
   }
- },
- "build": [
-  "side walls",
-  "ends",
-  "vault",
-  "fires",
-  "bunks"
- ]
+ }
 }

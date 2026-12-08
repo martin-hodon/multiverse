@@ -51,11 +51,23 @@ another random lot.
 LANDS AND TOWNS. The grown map (mapgen.js `growMap`: the terrain lab's 150,000 years on the GPU, most of a start's
 waiting -- ~8 s) is kept by its seed (section `maps`: the lab's fields H, W, Q and its stats; the cut, the river and
 the roads are worked out from them as before). A recorded world also keeps its TOWN: its houses' finished geometry
-and wall fields, under "world/<seed>". And with no `?seed=` the game picks its world AMONG THE CACHED SEEDS
+and wall fields, under "world/<seed>/<period>" (index.html `WORLD_KEY`; until 2026-11-25 under "world/<seed>" alone,
+and a period the menu picked on a cached land made another town, which one recording then replaced). And with no
+`?seed=` the game picks its world AMONG THE CACHED SEEDS
 (pregen.js `cachedSeeds`): its land, its town and its tiles all fetched. `?seed=N` opens any other world, grown and
 built at startup. The cache keeps `--worlds N` of them (default 4; each needs ~2 GB while it runs): a run first
 records again the lands it kept whose towns it has lost -- the same worlds, built by today's code (the lands
 themselves are carried over while the code that grows them is the same) -- then new seeds until it has N.
+`--worlds-only --period P` records period P's town on every land the cache keeps (and grows no new land): the
+modern town (`--period modern`) is cached this way: a land's own period is the one its seed draws, seldom the one wanted.
+
+A RECORDING HOLDS LITTLE (2026-11-25). The modern town's recording was killed at 4.2 GB. It decoded all ~650 cached
+tiles at once, because the lazy tile store (pregen_tiles.js) stood aside whenever anything recorded; it also kept
+every tile it touched as a canvas, and every building's packed geometry, until the flush. Now a world recording takes
+the cache's tiles lazily, as a load does: only pregen.html's parts pass, which writes tiles out from their canvases,
+still decodes them all. A tile the manifest has is noted by its key alone, and a building's groups and wall field are
+gzipped and POSTed the moment they are made (`recordFor`: their file names are kept in their place, and `flushWorld`
+waits for the sends).
 
 EARLY. `pregen.js` fetches the manifest, every fabric, the wings and the list of faces AS IT IS IMPORTED (a top-level
 await): species.js builds its winged people and centaurs while the modules load, and their cloth was drawn from scratch
@@ -64,6 +76,20 @@ before `loadPregen` came. `loadPregen(buildings)` then fetches only the building
 Measured (headless, this PC, a cold start to ready + the terrain + 60 frames): 82 s with the cache stale, 33 s with
 the old cache, 20 s with all of this -- what is left is the WebGPU device and the shaders' first compiles, the 1,130
 asset files, and the town's own houses (laid out by the world's seed, made at every start by design).
+
+## The tiles held as files, decoded when asked for (2026-11-25)
+
+loadPregen decoded every tile a world's buildings might use, at once: the modern town 649 of them, ~700 MB of canvases,
+of which ~210 ever went into the tile array. pregen_tiles.js now stands in for `PREGEN.tiles` (installed by index.html
+before loadPregen; not while the generator records): while loadPregen runs it answers that it has every tile, so none
+is fetched there; then `fill(keys)` fetches the PNG files of the tiles the buildings name (~85 KB each) and keeps the
+bytes, and `get` decodes one synchronously (fflate's `unzlibSync` and the PNG filters; 8-bit RGBA, not interlaced, as
+build/pregen.py writes them -- checked byte for byte against PIL) the first time a finish asks for it. A tile of the
+array's own size (512 square, not `across`) is decoded straight into the layer's form, bottom row first, with no canvas
+(`pixels`; archmat.js finishTile), and the inflate goes into one reused buffer of the known size -- fflate's own,
+grown by doubling, and the canvas round trip were 1.2 GB of a load's churn. The tile array
+deletes it once copied in; at `__ready` the rest are let go (archmat.js `releasePregenTiles`). pregen.js itself is
+untouched: its source is hashed into every section, and an edit to it would retire the whole cache.
 
 ## Sections
 
@@ -81,6 +107,7 @@ in architecture.js, and every tweak to a look (the roofs' moss, the grain's gust
     python3 build/pregen.py                          # every landmark, every fabric, the loose items, the wings, a random lot of faces, the worlds -> pregen/
     python3 build/pregen.py --resume                 # carry on a run that stopped, from the parts it had finished
     python3 build/pregen.py --worlds-only --worlds 4 # only record worlds, into the cache as it is
+    python3 build/pregen.py --worlds-only --period modern   # that period's town on every land the cache keeps
     python3 build/pregen.py --bodies                 # only bake the creatures' shapes -> pregen/shapes/ (docs/engines.md "Faster shapes, baked shapes")
     # (2026-11-22: the very far body mesh, bodyfar.js, is made from the dressed far mesh at run time -- it is not baked, and the shapes' hash does not cover it)
 

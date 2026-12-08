@@ -14,6 +14,7 @@
 import * as THREE from "three";
 import { uniform, texture, positionWorld, normalWorld, vec2, vec4, float, max, dot, vec3, depth } from "three/tsl";
 import { LIGHT } from "./light.js";
+import { forgetView, retire } from "./gpuonly.js";
 
 // fine/coarse: each map's texels a side, its bias (depth, of the light's range, a surface stands in front of what it is
 // compared with) and normal offset (metres pushed out along its normal first: no acne on the slopes); margin: metres
@@ -25,7 +26,9 @@ export const SUN_SHADOW = { fine: { res: 3072, bias: .0006, normal: .08 }, coars
 const mapOf = (res) => {
   const rt = new THREE.RenderTarget(res, res, { depthBuffer: true });
   rt.depthTexture = new THREE.DepthTexture(res, res);
-  rt.depthTexture.type = THREE.FloatType;
+  // (16 bits, not 32: the light's range is ~500 m, a step 8 mm against a bias of ~30 cm -- half the GPU memory, 26 MB;
+  //  2026-12-02)
+  rt.depthTexture.type = THREE.UnsignedShortType;
   rt.depthTexture.compareFunction = THREE.LessEqualCompare;
   rt.depthTexture.minFilter = rt.depthTexture.magFilter = THREE.LinearFilter;   // (a comparison sampler that filters: each tap is itself a 2x2 PCF)
   return { rt, res, matrix: uniform(new THREE.Matrix4()) };
@@ -85,6 +88,7 @@ async function readCPU(renderer, scene, cam, groups) {
   renderer.setRenderTarget(was); renderer.setClearColor(cc, ca);
   scene.overrideMaterial = over; scene.background = bg; scene.backgroundNode = env;
   for (const g of groups) g.traverse((o) => o.layers.disable(L7));
+  forgetView(renderer, scene, cam);
   const px = await renderer.readRenderTargetPixelsAsync(rt, 0, 0, CPU.res, CPU.res);
   // (one value a texel whatever the format the backend hands back: RED, or RGBA with red first)
   const step = px.length / (CPU.res * CPU.res);
@@ -115,6 +119,10 @@ function bakeMap(renderer, scene, M, groups, boxes) {
   mat.dispose();
   cam.updateProjectionMatrix();   // (the renderer set its coordinate system: the projection is the one it drew with)
   M.matrix.value.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
+  forgetView(renderer, scene, cam);   // (its target is kept all game, and through it this camera's list of what it drew: gpuonly.js)
+  // (its COLOUR is drawn and never read -- the shaders read its depth alone -- and it was kept all game: 3072^2 and
+  //  2048^2 RGBA, 52 MB of GPU memory, system RAM on this machine; let go once drawn, gpuonly.js retire, 2026-12-02)
+  retire(M.rt.texture);
   return { R, texel: 2 * R / M.res, cam };
 }
 // draw the casters from the sun, once: the core into the fine map, all of them into the coarse one

@@ -12,6 +12,7 @@
 //              its markers (the seats on its benches, the bed's sleepers, the places at a table) going with it
 //   left out   when there is none (a small house with a trade in its front room has no room for the dining table)
 import { index, cellOf, heightOver, upFacing } from "./solid.js";
+import { partsNear, regionOf } from "./near.js";
 
 export const ROOM = { door: 1.0, side: .1, reach: 2.4, step: .15, near: 1.2, foot: .15, over: .3, storey: 1.5 };
 
@@ -85,7 +86,7 @@ function solidAt(cells, x, y, z) {
   return null;
 }
 const floorAt = (cells, x, z, foot) => {
-  if (Math.abs(foot) < .05) return true;   // (the building's own ground)
+  if (foot < .05 && foot > -.5) return true;   // (the building's own ground -- a stone set into it too: the dolmen's, a menhir's)
   for (const t of cells.get(cellOf(x, z)) ?? []) {
     if (!upFacing(t) || t.part.item) continue;
     const h = heightOver(t, x, z);
@@ -110,16 +111,17 @@ function blocked(set, dx, dz, cells, ways, pieces) {
   return null;
 }
 
-// the parts' cells, the furniture left out of them (it is tested box by box, as it moves)
-function cellsOf(parts) {
-  const { cells, parts: own } = index({ parts });
+// the parts' cells, the furniture left out of them (it is tested box by box, as it moves) -- only the copies within
+// reach of where a set stands (arch/near.js: every question is asked at a piece's points, moved ROOM.reach at most)
+function cellsOf(parts, pieces) {
+  const { cells, parts: own } = index({ parts: partsNear(parts, regionOf(pieces.flatMap((pc) => pc.pts), ROOM.reach + .5)) });
   parts.forEach((p, i) => { if (p.kind === "item") own[i].item = true; });
   return cells;
 }
 
 // WHAT STANDS WRONG, as it stands (check.js `furnishing`): { part, inst, kind, at, by }
 export function furnitureFindings(asm) {
-  const cells = cellsOf(asm.parts), { pieces, ways } = survey(asm.parts), out = [];
+  const { pieces, ways } = survey(asm.parts), cells = cellsOf(asm.parts, pieces), out = [];
   for (const set of setsOf(pieces)) {
     set.pieces.forEach((pc) => { pc.set = set; });
     const b = blocked(set, 0, 0, cells, ways, pieces);
@@ -128,12 +130,17 @@ export function furnitureFindings(asm) {
   return out;
 }
 
+// A WATCH on what the fit leaves out (build/towncheck.mjs: the town's buildings, each built with its own params, which
+// archBuilding keeps no word of): fn(building name, { set, left }, params) for every set left out; null: none (the game)
+export let fitWatch = null;
+export const watchFit = (fn) => { fitWatch = fn; };
+
 // THE FIT: every set that does not stand moved to the nearest place it does, or left out -- the parts changed in
 // place; returns what was done: [{ set, moved: [dx, dz] } | { set, left: why }]
 export function fitFurniture(parts) {
   const { pieces, ways } = survey(parts);
   if (!pieces.length) return [];
-  const cells = cellsOf(parts), sets = setsOf(pieces), done = [];
+  const cells = cellsOf(parts, pieces), sets = setsOf(pieces), done = [];
   for (const set of sets) set.pieces.forEach((pc) => { pc.set = set; });
   const tries = [];
   for (let i = -Math.round(ROOM.reach / ROOM.step); i <= Math.round(ROOM.reach / ROOM.step); i++)

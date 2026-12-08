@@ -11,7 +11,7 @@ import { boundTo } from "./bounds.js";
 import { attribute, uniform, vec3, vec4, float, uv, sin, fract, floor, smoothstep, mix, positionGeometry, cameraViewMatrix, cameraProjectionMatrix, renderGroup } from "three/tsl";
 import { SNOW } from "./foliage.js";
 import { windAt } from "./grass.js";
-import { rng } from "./flora.js";
+import { rng } from "./rng.js";
 
 export const WINDOWBOX = { house: .7, window: .8, out: .33, depth: .24, height: .17, bloom: .42 };
 const BLOOMS = ["#c8283a", "#e0607e", "#f2efe6", "#7a4fa8", "#e8a42c", "#d84a2a"];   // geranium, pink, daisy, violet, marigold, nasturtium

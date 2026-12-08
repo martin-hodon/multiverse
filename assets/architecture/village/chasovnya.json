@@ -1,0 +1,234 @@
+{
+ "name": "Chapel",
+ "_about": "THE CHASOVNYA (2026-12-01): a Russian town's wooden chapel, its second civic building after the banya (periods.json town `civic`; town.js) -- a log cell under a steep gable (a `tiered` storey, its door on the south, +z, as the banya's), astride its ridge a drum with its onion dome and the eight-pointed cross; no altar, no priest of its own: the icon on the east wall, the candle stand before it, the townsfolk coming in to light a candle and cross themselves, as in Kizhi's and Vologda's villages",
+ "era": "1400-1920",
+ "region": "Russia, the Russian North",
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "cell": {
+   "type": "tiered",
+   "storeys": [
+    {
+     "w": 3.6,
+     "l": 4.4,
+     "h": 3.0
+    }
+   ],
+   "wall": {
+    "t": 0.25
+   },
+   "windows": false,
+   "top": {
+    "form": "gable",
+    "pitch": 48,
+    "overhang": 0.4
+   },
+   "floors": false,
+   "door": {
+    "side": "s",
+    "width": 0.9,
+    "height": 1.8
+   },
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "floor": {
+   "type": "box",
+   "width": 3.1,
+   "length": 3.9,
+   "height": 0.08,
+   "walked": true,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "icon": {
+   "type": "box",
+   "width": 0.6,
+   "length": 0.04,
+   "height": 0.8,
+   "at": [
+    [
+     0,
+     1.3,
+     -1.93,
+     0
+    ]
+   ]
+  },
+  "candles": {
+   "type": "item",
+   "item": "items/furniture/candlestand",
+   "solid": false,
+   "at": [
+    [
+     0,
+     0.08,
+     -1.2,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "drum": {
+   "type": "column",
+   "radius": 0.42,
+   "height": 0.9,
+   "sides": 8,
+   "at": [
+    [
+     0,
+     4.6,
+     0,
+     0
+    ]
+   ]
+  },
+  "dome": {
+   "type": "dome",
+   "sides": 16,
+   "radius": 0.55,
+   "thickness": 0.06,
+   "head": {
+    "profile": "onion"
+   },
+   "at": [
+    [
+     0,
+     5.5,
+     0,
+     0
+    ]
+   ]
+  },
+  "cross": {
+   "type": "box",
+   "width": 0.06,
+   "length": 0.06,
+   "height": 1.2,
+   "at": [
+    [
+     0,
+     7.0,
+     0,
+     0
+    ]
+   ]
+  },
+  "cross arms": {
+   "type": "box",
+   "width": 0.5,
+   "length": 0.05,
+   "height": 0.05,
+   "at": [
+    [
+     0,
+     7.9,
+     0,
+     0
+    ]
+   ]
+  },
+  "cross bars": {
+   "type": "box",
+   "width": 0.3,
+   "length": 0.05,
+   "height": 0.05,
+   "at": [
+    [
+     0,
+     8.1,
+     0,
+     0
+    ],
+    [
+     0,
+     7.45,
+     0,
+     0.4
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0,
+     0,
+     2.2,
+     0
+    ]
+   ],
+   "data": {
+    "w": 0.9,
+    "h": 1.8
+   }
+  },
+  "praying": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -0.4,
+     0.08,
+     -0.6,
+     0
+    ],
+    [
+     0.5,
+     0.08,
+     0.3,
+     0
+    ]
+   ],
+   "data": {
+    "pose": "stand"
+   }
+  },
+  "keeper": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     1.1,
+     0.08,
+     -1.4,
+     -0.8
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  }
+ },
+ "build": [
+  "cell",
+  "floor",
+  "icon",
+  "candles",
+  "drum",
+  "dome",
+  "cross",
+  "cross arms",
+  "cross bars",
+  "door",
+  "praying",
+  "keeper"
+ ]
+}

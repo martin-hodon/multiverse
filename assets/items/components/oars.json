@@ -2,7 +2,7 @@
  "kind": "item",
  "name": "Oars",
  "category": "component",
- "_about": "a bank of n oars a side, from x = from to x = to at the gunwale's height y and half-breadth z, on both sides; `state` out (thrust out and down `dip` degrees, as rowing) or shipped (run in and laid fore and aft along the inside of the gunwale, the blades forward, as a ship lies at a quay or sails)",
+ "_about": "a bank of n oars a side, from x = from to x = to at the gunwale's height y and half-breadth z, on both sides; `state` out (thrust out and down `dip` degrees, as rowing) or shipped (run in and laid fore and aft along the inside of the gunwale -- at `lay` z, on a galley's outrigger -- the blades forward, as a ship lies at a quay or sails)",
  "params": {
   "n": 12,
   "from": 3,
@@ -12,7 +12,8 @@
   "l": 4.5,
   "dip": 18,
   "reach": 0.3,
-  "state": "out"
+  "state": "out",
+  "lay": 0.9
  },
  "materials": {
   "wood": "ash"
@@ -63,13 +64,13 @@
     "n": "max(1, round(n / 3))",
     "from": [
      "from - l * 0.25",
-     "y + 0.12",
-     "z * 0.72"
+     "y + 0.05",
+     "z * lay"
     ],
     "to": [
      "max(from, to - l * 0.7)",
-     "y + 0.12",
-     "z * 0.72"
+     "y + 0.05",
+     "z * lay"
     ]
    },
    "at": [

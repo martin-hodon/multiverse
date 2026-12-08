@@ -21,6 +21,7 @@
 // It also refuses anything that might move on its own (userData.moves / noMerge), anything with children
 // hanging off it, multi-material meshes, morph targets, instanced geometry and interleaved attributes.
 import * as THREE from "three";
+import { release, drop } from "./gpuonly.js";
 
 const ID = new THREE.Matrix4().elements;
 const identical = (m) => {
@@ -45,8 +46,31 @@ function signature(o) {
   return [o.material.uuid, o.layers.mask, o.renderOrder, o.frustumCulled, !!g.index, attrs, ud].join("|");
 }
 
+// (the geometries this file made: their arrays are theirs alone -- disposeUnused frees them at once when joined again)
+const MADE = new WeakSet();
+// THE MERGED NORMALS IN 4 BYTES, NOT 12 (2026-12-02; ?packnormals=0 as before): a unit vector as three signed bytes,
+// read as -1..1 (snorm8x4: WebGPU has no three-byte format, so a fourth pads it), a step 1/127 -- under half a degree.
+// The merged buildings' normals were 41 MB of the GPU's memory in the modern town, and their CPU copy as much till
+// mergedArraysSweeper. Every shader reads `normal` as a vec3 (attribute("normal", "vec3"), three's own normal node).
+export const PACK_NORMALS = typeof location === "undefined" || new URLSearchParams(location.search).get("packnormals") !== "0";
+export function packedNormals(list, verts) {
+  const arr = new Int8Array(verts * 4);
+  let o = 0;
+  for (const g of list) {
+    const a = g.attributes.normal, n = a.count;
+    if (a.array instanceof Int8Array && a.itemSize === 4) arr.set(a.array.subarray(0, n * 4), o * 4);
+    else for (let i = 0, s = 0, d = o * 4; i < n; i++, s += a.itemSize, d += 4) {
+      arr[d] = Math.round(Math.max(-1, Math.min(1, a.array[s])) * 127);
+      arr[d + 1] = Math.round(Math.max(-1, Math.min(1, a.array[s + 1])) * 127);
+      arr[d + 2] = Math.round(Math.max(-1, Math.min(1, a.array[s + 2])) * 127);
+    }
+    o += n;
+  }
+  return new THREE.BufferAttribute(arr, 4, true);
+}
 function concat(list) {   // geometries with the same attributes, all already in the parent's space
   const out = new THREE.BufferGeometry();
+  MADE.add(out);
   let verts = 0, indices = 0;
   for (const g of list) {
     verts += g.attributes.position.count;
@@ -54,6 +78,7 @@ function concat(list) {   // geometries with the same attributes, all already in
   }
   for (const name of Object.keys(list[0].attributes)) {
     const first = list[0].attributes[name];
+    if (name === "normal" && PACK_NORMALS) { out.setAttribute(name, packedNormals(list, verts)); continue; }
     const arr = new first.array.constructor(verts * first.itemSize);
     let off = 0;
     for (const g of list) {
@@ -109,17 +134,37 @@ export function mergeStatic(root, { minGroup = 2 } = {}) {
       m.userData = { ...group[0].userData, merged: group.length };
       m.name = `${group[0].name || node.name || "part"}+${group.length}`;
       m.matrixAutoUpdate = false;          // it never moves: it IS the parent's space
-      for (const o of group) node.remove(o);
+      for (const o of group) { node.remove(o); dropped.add(o); }
       node.add(m);
       stats.groups++;
     }
   };
+  const dropped = new Set();
   walk(root);
   root.traverse((o) => { if (o.isMesh && !o.isInstancedMesh) stats.after++; });
+  stats.disposed = disposeUnused(root, dropped);
   return stats;
 }
 
 // (the items' triangles the merged geometries carried -- userData.items, architecture.js itemBudget -- summed into the join)
+// THE JOINED PIECES LET GO (2026-11-25): the sun shadows are baked (sunshadow.js) from the buildings before they are
+// merged, and three keeps every mesh it has drawn alive through its shared material (gpuonly.js release) -- every piece
+// merged away stayed, its arrays (~90 MB in the modern town: the furniture's, the finishes') and its GPU buffers. The
+// pieces' render objects are disposed, and their geometries when no mesh under `root` still draws them.
+function disposeUnused(root, meshes) {
+  if (!meshes.size) return 0;
+  const used = new Set();
+  root.traverse((o) => { if (o.geometry) used.add(o.geometry); });
+  for (const o of meshes) {
+    const g = o.geometry, gone = !used.has(g);
+    release(o, { geometry: gone });
+    // (a join of this file's joined again -- mergeAcross of mergeStatic's -- its arrays freed now, not at V8's next
+    //  full collection: ~90 MB in the modern town; gpuonly.js drop)
+    if (gone && MADE.has(g)) { for (const a of Object.values(g.attributes)) drop(a.array); drop(g.index?.array); }
+  }
+  return meshes.size;
+}
+
 function itemsKept(geo, from) {
   for (const g of from) for (const [p, t] of Object.entries(g.userData?.items ?? {})) (geo.userData.items ??= {})[p] = (geo.userData.items[p] ?? 0) + t;
   return geo;
@@ -157,7 +202,7 @@ const prune = (root) => { for (const o of [...root.children]) if (!o.isMesh && o
 export function mergeAcross(scene, groups, { cell = 96, variant = () => null } = {}) {
   scene.updateMatrixWorld(true);      // (as above: a stale matrix reads as identity and the part is baked at the origin)
   const stats = { before: 0, after: 0, groups: 0 };
-  const buckets = new Map();
+  const buckets = new Map(), dropped = new Set();
   for (const grp of groups) {
     if (grp.parent !== scene) continue;
     grp.updateMatrix(); grp.matrix.decompose(_t, _q, _s);
@@ -191,11 +236,48 @@ export function mergeAcross(scene, groups, { cell = 96, variant = () => null } =
     m.userData = { ...first.userData, merged: list.length, across: true };
     m.name = `${first.name || list[0].grp.name || "part"}x${list.length}`;
     m.matrixAutoUpdate = false;
-    for (const e of list) e.o.parent.remove(e.o);
+    for (const e of list) { e.o.parent.remove(e.o); dropped.add(e.o); }
     scene.add(m);
     stats.groups++; stats.after++;
   }
   for (const grp of groups) if (grp.parent === scene) { prune(grp); if (!grp.children.length) scene.remove(grp); }   // an emptied building group is one object fewer to walk
+  stats.disposed = disposeUnused(scene, dropped);
   return stats;
 }
 
+
+// THE MERGED MESHES' ARRAYS LET GO ONCE ON THE GPU (2026-11-25): a merged building's normals, uvs, colours, slots and
+// local frame are read by nothing after the world is built but three's upload -- and three keeps the CPU copy all game
+// (~110 MB in the modern town). The sweep (index.html, every 10 s from __ready until none is left) empties every
+// attribute but the position (the raycasts read it, with the index) of each merged mesh once the GPU has its buffer.
+// three uploads a mesh when it is first drawn, so a building not yet seen keeps its arrays until it is. `count`
+// stays: three reads it, not the array. Attributes the material never reads (three uploads none of those) go
+// once the mesh's other attributes are up. -> sweep() { freed bytes, left attributes }
+const KEEP_POS = typeof location !== "undefined" && new URLSearchParams(location.search).has("keeppos");
+export function mergedArraysSweeper(scene, backend) {
+  const todo = [];
+  scene.traverse((o) => { if (o.isMesh && o.userData.merged) todo.push(o); });
+  return () => {
+    let freed = 0, left = 0;
+    for (let i = todo.length - 1; i >= 0; i--) {
+      const attrs = Object.entries(todo[i].geometry.attributes).filter(([name, a]) => name !== "position" && !a.isInterleavedBufferAttribute && a.array?.length);
+      const up = attrs.filter(([, a]) => backend.get(a).buffer !== undefined);
+      // (none up: not yet drawn by its own material -- wait; some up: it has drawn, and the rest are attributes its
+      //  material never reads, which three never uploads -- let those go too. Position alone up is the shadow pass.)
+      const rest = up.length ? 0 : attrs.length;
+      if (up.length) for (const [, a] of attrs) { freed += a.array.byteLength; const was = a.array; a.array = new was.constructor(0); if (MADE.has(todo[i].geometry)) drop(was); }   // (concat's own arrays: freed now, not at the next full gc)
+      if (rest) { left += rest; continue; }
+      // (AND THE POSITIONS AND INDICES, 2026-12-02: kept "for the raycasts" -- but nothing in the game casts a ray at a
+      //  merged mesh (index.html's wallOuter asks a building before it is merged; cursornav's picks are the viewers').
+      //  48 MB of a modern town's live heap. Once both are up they go too; ?keeppos: kept, as before. A mesh without
+      //  them is skipped by the geometry view, index.html buildWire.)
+      const g = todo[i].geometry, pos = g.attributes.position, idx = g.index;
+      if (KEEP_POS) { todo.splice(i, 1); continue; }
+      if (backend.get(pos).buffer === undefined || (idx && backend.get(idx).buffer === undefined)) { left++; continue; }
+      for (const a of [pos, idx]) if (a?.array?.length) { freed += a.array.byteLength; const was = a.array; a.array = new was.constructor(0); if (MADE.has(g)) drop(was); }
+      g.userData.gpuOnly = true;
+      todo.splice(i, 1);
+    }
+    return { freed, left };
+  };
+}

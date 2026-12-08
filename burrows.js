@@ -29,7 +29,8 @@
 //   const B = burrowMesh(spec, site, S.at, { seed })         // one burrow's tunnel, flange and heap -> geometry + pits
 //   const den = makeDen(w, an, mouth, env)                    // a wanderer that goes home to it -> { step(t, dt) }
 import * as THREE from "three";
-import { rng } from "./flora.js";
+import { rng } from "./rng.js";
+import { smooth01 as smooth, wrapPi as wrap } from "./num.js";
 const D_EXP = 3.2;   // the mouth's D: grass.js PITS.d (the same number: what is cut and what the tube's rim fits)
 
 export const BURROW = {
@@ -92,7 +93,6 @@ export function terrainSampler(ground, spots, fallback = () => 0) {
 }
 
 const hex = (h) => new THREE.Color(h);
-const smooth = (u) => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
 const hash2 = (i, j) => { const h = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return h - Math.floor(h); };
 const vnoise = (x, z) => {   // smooth value noise, 0..1
   const i = Math.floor(x), j = Math.floor(z), fx = x - i, fz = z - j, sx = fx * fx * (3 - 2 * fx), sz = fz * fz * (3 - 2 * fz);
@@ -370,7 +370,6 @@ export function makeDen(w, an, m, env) {
   const D = { st: "start", next: 0, till: 0, s: 0, go: false, hurry: false };
   const visit = env.visit ?? [70, 260];
   const into = Math.atan2(-m.dz, m.dx), outOf = into + Math.PI;   // (a heading: forward (cos h, -sin h) on the plan)
-  const wrap = (v) => ((v + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
   const standY = (x, z) => env.groundH(x, z) + (env.top?.(x, z) ?? 0);
   const settle = (dt) => { w.animT += (Math.round(w.animT * 2 * w.hz) / (2 * w.hz) - w.animT) * Math.min(1, dt * 10); w.setT(w.animT, undefined, undefined, false, false); };
   const walk = (dt, v) => { w.animT += dt * v / w.base; w.setT(w.animT, undefined, undefined, true, v > w.speed * 1.8); };

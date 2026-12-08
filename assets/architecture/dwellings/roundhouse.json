@@ -1,27 +1,62 @@
 {
  "name": "Roundhouse",
- "_about": "The Iron Age roundhouse: a wattle-and-daub wall in a ring of posts, a steep thatched cone down over it, the door toward the sunrise, the hearth in the middle (Iron Age Britain and Gaul, -800-100)",
- "era": "-800-100",
- "region": "Iron Age Britain and Gaul",
+ "_about": "The Iron Age roundhouse: a wattle-and-daub wall in a ring of posts and their ring beam, a steep thatched cone down over it, the door toward the sunrise; the hearth in the middle with the cauldron on its chain and the stools round it, the beds in the outer ring at the back between wattle screens, the loom in the light on one side, the quern, the jars and the sheaves on the other (Iron Age Britain and Gaul, -800-100)",
  "params": {
   "detail": 4
  },
+ "era": "-800-100",
+ "region": "Iron Age Britain and Gaul",
+ "build": [
+  "wall",
+  "door",
+  "floor",
+  "posts",
+  "ring beam",
+  "interior",
+  "hearth kerb",
+  "hearth",
+  "cross beam",
+  "pot chain",
+  "cauldron 1",
+  "stool 1",
+  "hearth place 1",
+  "stool 2",
+  "hearth place 2",
+  "stool 3",
+  "hearth place 3",
+  "pallet 1",
+  "pallet 2",
+  "pallet 3",
+  "bay screens",
+  "roof",
+  "floor-loom 1",
+  "quern 1",
+  "storage-jar 1",
+  "storage-jar 2",
+  "storage-jar 3",
+  "basket 1",
+  "sheaf 1",
+  "sheaf 2",
+  "door marker"
+ ],
  "parts": {
   "wall": {
    "type": "ring",
    "count": 16,
-   "rOuter": 4.0,
-   "rInner": 3.75,
-   "height": 1.6,
    "y": 0,
    "place": [
     [
      0,
+     0.0,
      0,
-     0,
-     0
+     0.0
     ]
    ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 4.0,
+   "rInner": 3.75,
+   "height": 1.6,
    "at": [
     1,
     2,
@@ -38,25 +73,25 @@
     13,
     14,
     15
-   ],
-   "solid": true,
-   "glass": false
+   ]
   },
   "door": {
    "type": "ring",
    "count": 16,
-   "rOuter": 4.0,
-   "rInner": 3.75,
-   "height": 1.6,
    "y": 0,
    "place": [
     [
      0,
+     0.0,
      0,
-     0,
-     0
+     0.0
     ]
    ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 4.0,
+   "rInner": 3.75,
+   "height": 1.6,
    "at": [
     0
    ],
@@ -68,8 +103,428 @@
     "head": {
      "profile": "flat"
     }
+   }
+  },
+  "floor": {
+   "type": "ring",
+   "count": 16,
+   "y": 0,
+   "place": [
+    [
+     0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 3.75,
+   "rInner": 0.05,
+   "height": 0.05
+  },
+  "posts": {
+   "type": "column",
+   "radius": 0.12,
+   "height": 2.55,
+   "sides": 6,
+   "at": [
+    [
+     0.995,
+     0.0,
+     2.4021,
+     0.0
+    ],
+    [
+     2.4021,
+     0.0,
+     0.995,
+     0.0
+    ],
+    [
+     2.4021,
+     0.0,
+     -0.995,
+     0.0
+    ],
+    [
+     0.995,
+     0.0,
+     -2.4021,
+     0.0
+    ],
+    [
+     -0.995,
+     0.0,
+     -2.4021,
+     0.0
+    ],
+    [
+     -2.4021,
+     0.0,
+     -0.995,
+     0.0
+    ],
+    [
+     -2.4021,
+     0.0,
+     0.995,
+     0.0
+    ],
+    [
+     -0.995,
+     0.0,
+     2.4021,
+     0.0
+    ]
+   ]
+  },
+  "ring beam": {
+   "type": "ring",
+   "count": 16,
+   "y": 2.4,
+   "place": [
+    [
+     0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 2.7,
+   "rInner": 2.5,
+   "height": 0.15
+  },
+  "interior": {
+   "type": "interior",
+   "plan": {
+    "points": [
+     [
+      0.0,
+      3.7
+     ],
+     [
+      1.386,
+      3.4306
+     ],
+     [
+      2.5702,
+      2.6616
+     ],
+     [
+      3.3801,
+      1.5049
+     ],
+     [
+      3.6977,
+      0.1291
+     ],
+     [
+      3.4769,
+      -1.2655
+     ],
+     [
+      2.7496,
+      -2.4758
+     ],
+     [
+      1.622,
+      -3.3255
+     ],
+     [
+      0.2581,
+      -3.691
+     ],
+     [
+      -1.1434,
+      -3.5189
+     ],
+     [
+      -2.3783,
+      -2.8344
+     ],
+     [
+      -3.2669,
+      -1.737
+     ],
+     [
+      -3.6797,
+      -0.3868
+     ],
+     [
+      -3.5567,
+      1.0199
+     ],
+     [
+      -2.9156,
+      2.2779
+     ],
+     [
+      -1.85,
+      3.2043
+     ],
+     [
+      -0.5149,
+      3.664
+     ]
+    ]
    },
-   "glass": false
+   "height": 3.0,
+   "at": [
+    [
+     0,
+     0.0,
+     0,
+     0.0
+    ]
+   ]
+  },
+  "hearth kerb": {
+   "type": "box",
+   "width": 1.1,
+   "length": 1.1,
+   "height": 0.08,
+   "at": [
+    [
+     0,
+     0.05,
+     0,
+     0.0
+    ]
+   ]
+  },
+  "hearth": {
+   "type": "marker",
+   "role": "fire",
+   "at": [
+    [
+     0,
+     0.13,
+     0,
+     0.0
+    ]
+   ],
+   "data": {
+    "r": 0.25,
+    "h": 0.5
+   }
+  },
+  "cross beam": {
+   "type": "box",
+   "width": 0.16,
+   "length": 5.2,
+   "height": 0.15,
+   "at": [
+    [
+     0,
+     2.4,
+     0,
+     1.1781
+    ]
+   ]
+  },
+  "pot chain": {
+   "type": "box",
+   "width": 0.04,
+   "length": 0.04,
+   "height": 1.42,
+   "at": [
+    [
+     0.1848,
+     0.98,
+     0.0765,
+     0.0
+    ]
+   ]
+  },
+  "cauldron 1": {
+   "type": "item",
+   "item": "items/tableware/cauldron",
+   "at": [
+    [
+     0.1848,
+     0.48,
+     0.0765,
+     0
+    ]
+   ],
+   "seed": 1,
+   "solid": false
+  },
+  "stool 1": {
+   "type": "item",
+   "item": "items/furniture/stool",
+   "at": [
+    [
+     0.575,
+     0.05,
+     -0.9959,
+     0
+    ]
+   ],
+   "seed": 1,
+   "markers": false
+  },
+  "hearth place 1": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     0.575,
+     0.43,
+     -0.9959,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 5.7595865
+   }
+  },
+  "stool 2": {
+   "type": "item",
+   "item": "items/furniture/stool",
+   "at": [
+    [
+     -0.575,
+     0.05,
+     -0.9959,
+     0
+    ]
+   ],
+   "seed": 2,
+   "markers": false
+  },
+  "hearth place 2": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -0.575,
+     0.43,
+     -0.9959,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 6.8067841
+   }
+  },
+  "stool 3": {
+   "type": "item",
+   "item": "items/furniture/stool",
+   "at": [
+    [
+     -1.0806,
+     0.05,
+     0.3933,
+     0
+    ]
+   ],
+   "seed": 3,
+   "markers": false
+  },
+  "hearth place 3": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -1.0806,
+     0.43,
+     0.3933,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 8.2030475
+   }
+  },
+  "pallet 1": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     2.2274,
+     0.05,
+     -2.2274,
+     2.3562
+    ]
+   ],
+   "seed": 1,
+   "params": {
+    "l": 1.8,
+    "w": 0.75
+   }
+  },
+  "pallet 2": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     0.0,
+     0.05,
+     -3.15,
+     3.1416
+    ]
+   ],
+   "seed": 2,
+   "params": {
+    "l": 1.8,
+    "w": 0.75
+   }
+  },
+  "pallet 3": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     -2.2274,
+     0.05,
+     -2.2274,
+     3.927
+    ]
+   ],
+   "seed": 3,
+   "params": {
+    "l": 1.8,
+    "w": 0.75
+   }
+  },
+  "bay screens": {
+   "type": "box",
+   "width": 0.04,
+   "length": 0.95,
+   "height": 1.4,
+   "at": [
+    [
+     2.9795,
+     0.05,
+     -1.2342,
+     1.9635
+    ],
+    [
+     1.2342,
+     0.05,
+     -2.9795,
+     2.7489
+    ],
+    [
+     -1.2342,
+     0.05,
+     -2.9795,
+     3.5343
+    ],
+    [
+     -2.9795,
+     0.05,
+     -1.2342,
+     4.3197
+    ]
+   ]
   },
   "roof": {
    "type": "dome",
@@ -84,110 +539,135 @@
    "at": [
     [
      0,
+     0.2,
      0,
-     0,
-     0
+     0.0
     ]
    ],
    "seat": "wall"
   },
-  "floor": {
-   "type": "ring",
-   "count": 16,
-   "rOuter": 3.75,
-   "rInner": 0.05,
-   "height": 0.05,
-   "y": 0,
-   "place": [
+  "floor-loom 1": {
+   "type": "item",
+   "item": "items/furniture/upright-loom",
+   "at": [
     [
-     0,
-     0,
-     0,
+     1.75,
+     0.05,
+     -0.1,
+     1.5708
+    ]
+   ],
+   "seed": 1,
+   "params": {
+    "style": "weighted"
+   }
+  },
+  "quern 1": {
+   "type": "item",
+   "item": "items/tools/quern",
+   "at": [
+    [
+     -1.9032,
+     0.05,
+     0.8875,
      0
     ]
    ],
-   "solid": true,
-   "glass": false
+   "seed": 1
   },
-  "posts": {
-   "type": "column",
-   "radius": 0.12,
-   "height": 3.2,
-   "sides": 6,
+  "storage-jar 1": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
    "at": [
     [
-     2.6,
-     0,
-     0.0,
-     0
-    ],
-    [
-     1.8385,
-     0,
-     1.8385,
-     0
-    ],
-    [
-     0.0,
-     0,
-     2.6,
-     0
-    ],
-    [
-     -1.8385,
-     0,
-     1.8385,
-     0
-    ],
-    [
-     -2.6,
-     0,
-     0.0,
-     0
-    ],
-    [
-     -1.8385,
-     0,
-     -1.8385,
-     0
-    ],
-    [
-     -0.0,
-     0,
-     -2.6,
-     0
-    ],
-    [
-     1.8385,
-     0,
-     -1.8385,
+     -3.1876,
+     0.05,
+     0.8541,
      0
     ]
-   ]
+   ],
+   "seed": 1
   },
-  "hearth": {
-   "type": "marker",
-   "role": "fire",
+  "storage-jar 2": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
    "at": [
     [
-     0,
+     -2.8579,
      0.05,
-     0,
+     1.65,
      0
+    ]
+   ],
+   "seed": 2
+  },
+  "storage-jar 3": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
+   "at": [
+    [
+     -2.3335,
+     0.05,
+     2.3335,
+     0
+    ]
+   ],
+   "seed": 3
+  },
+  "basket 1": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "at": [
+    [
+     -1.675,
+     0.05,
+     2.9012,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "sheaf 1": {
+   "type": "item",
+   "item": "items/tools/sheaf",
+   "at": [
+    [
+     2.4152,
+     0.05,
+     2.1747,
+     0.8378
+    ]
+   ],
+   "seed": 1
+  },
+  "sheaf 2": {
+   "type": "item",
+   "item": "items/tools/sheaf",
+   "at": [
+    [
+     3.2184,
+     0.05,
+     0.4523,
+     1.4312
+    ]
+   ],
+   "seed": 2
+  },
+  "door marker": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0.0,
+     0.0,
+     3.875,
+     0.0
     ]
    ],
    "data": {
-    "r": 0.25,
-    "h": 0.5
+    "w": 1.1,
+    "h": 1.5
    }
   }
- },
- "build": [
-  "wall",
-  "door",
-  "roof",
-  "floor",
-  "posts",
-  "hearth"
- ]
+ }
 }

@@ -4,6 +4,7 @@ import { Tube, ACOUSTICS } from "./acoustics.js";
 import { Glottis, GLOTTIS, CM_H2O } from "./glottis.js";
 import { ANATOMY, ARTICULATORS, areaFunction, toSections, neutral } from "./anatomy.js";
 import { plan, TIMING, PROSODY, PERSON } from "./planner.js";
+import { smooth01 as smooth } from "../num.js";
 
 // who is speaking: a tract (as scales of the reference head), a larynx, a way of talking
 // a head and a larynx (oral ... gain), and a WAY OF SPEAKING (planner.js PERSON: range ... jitter) -- spelled out in every voice so
@@ -27,7 +28,6 @@ export const OUTPUT = { gain: 5e-3, limit: .95 };
 // The tongue's habits (the postures) were learned in the reference head: in a reshaped one the same movements give somewhat other
 // vowels -- which is how heads differ -- unless the voice has postures of its own (voice.postures, fitted in the lab: "Re-fit for this voice").
 export const HEAD_SHAPE = ["palateHeight", "pharynxDepth", "lipWidth", "lipThickness", "tongueSize", "noseSize"];
-const smooth = (u) => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
 function reshape(anat, v) {
   const pal = v.palateHeight ?? 1, ph = v.pharynxDepth ?? 1, teethY = anat.wall[anat.wall.length - 1][1];
   if (pal === 1 && ph === 1 && (v.lipWidth ?? 1) === 1 && (v.lipThickness ?? 1) === 1 && (v.tongueSize ?? 1) === 1) return anat;

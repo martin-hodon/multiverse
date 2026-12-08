@@ -1,9 +1,6 @@
-import fs from "fs"; import path from "path";
-import { buildItem } from "/home/martin/store/apps/multiverse/items.js";
-const A = "/home/martin/store/apps/multiverse/assets/";
-const bank = new Map();
-const walk = (d) => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (f.endsWith(".json")) bank.set(p.slice(A.length, -5), JSON.parse(fs.readFileSync(p))); } };
-walk(A + "items");
+import { load, assetBank } from "../../build/nodeenv.mjs";
+const { buildItem } = await load("items.js");
+const bank = assetBank("items");
 const lib = bank.get("items/materials").materials;
 const which = process.argv.slice(2);
 for (const k of [...bank.keys()].filter((k) => k.startsWith("items/modern/") && (!which.length || which.some((w) => k.includes(w))))) {

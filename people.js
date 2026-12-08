@@ -23,7 +23,7 @@
 //
 // Root space: metres, x forward, y up from the ground (feet on y = 0),
 // z to the person's left. Heights run 1.02-1.92m by kind.
-import { rng } from "./flora.js";
+import { rng } from "./rng.js";
 import { hangRot, vNorm, vSub, vDot, scalePart } from "./geom.js";
 import { expression } from "./faces.js";
 import { fetchAsset } from "./creatures.js";
@@ -100,6 +100,35 @@ export const GESTURES = {
   clap:    { arm: () => G("z", 38, 2, .3), fore: (s) => G("x", s * 38, 22, 3.2) },   // (+s: inward -- it was -s, the hands swinging apart)
   // dancing by the bonfire: the arms up, swaying in turn with the steps
   dance:   { arm: (s) => G("x", -s * 125, 22, .9, alt(s)), fore: () => G("z", 35, 18, .9), chest: G("y", 0, 10, .45) },
+  // THE DANCES' arms (dances.js, 2026-12-02): hand in hand in a ring or a line (low, out to the sides, swinging a little
+  // with the steps); hands on the neighbours' shoulders (the halay, the dabke) and its dip and stamp; joined hands
+  // raised going in to the middle; honouring a partner (a bow from the waist); the right-hand and left-hand turns (that
+  // hand up before, to the partner's); arms folded for the do-si-do; the closed hold of a waltz or a swing (the left hand
+  // out high, the right round the partner's back); and the line dance's groove, the arms swinging loose in time
+  hold:      { arm: (s) => G("x", -s * 28, 6, 1, alt(s)), fore: () => G("z", 14, 6, 1) },
+  shoulders: { arm: (s) => G("x", -s * 82, 3, 1), fore: () => G("z", 12, 4, 1) },
+  stomp:     { arm: (s) => G("x", -s * 82, 3, 2), fore: () => G("z", 12, 4, 2), chest: G("z", -12, 4, 2), crouch: .1 },
+  raise:     { arm: (s) => G("x", -s * 140, 6, .5), fore: () => G("z", 15, 5, .5) },
+  kneel:     { arm: () => G("z", 38, 2, .3), fore: () => G("z", 42, 2, .3), chest: G("z", 18, 2, .3), crouch: .45 },   // kneeling at a board, hands on the knees (patolli)
+  cast:      { arm: () => G("z", 62, 14, 1.3), fore: () => G("z", 30, 10, 1.3, .4), chest: G("z", 24, 3, 1.3), crouch: .45 },   // ...shaking the beans in cupped hands
+  sema:      { arm: (s) => G("x", s < 0 ? 118 : -62, 3, .3), fore: (s) => G("z", s < 0 ? 18 : 6, 3, .3), chest: G("z", 6, 2, .3) },   // the semazen: one palm up to heaven, the other down to the earth, the head inclined
+  kal:       { arm: (s) => G("x", -s * 72, 4, 1), fore: () => G("z", 95, 6, 1) },   // the W hold: hands joined at the shoulders, elbows bent (the kalamatianos)
+  bow:       { arm: () => G("z", 18, 2, .2), fore: () => G("z", 25, 2, .2), chest: G("z", -32, 3, .2), crouch: .05 },
+  turnR:     { arm: (s) => (s < 0 ? G("z", 92, 4, .5) : G("x", -s * 30, 10, .5)), fore: (s) => (s < 0 ? G("z", 22, 4, .5) : G("z", 20, 6, .5)), chest: G("y", 0, 6, .5) },
+  turnL:     { arm: (s) => (s > 0 ? G("z", 92, 4, .5) : G("x", -s * 30, 10, .5)), fore: (s) => (s > 0 ? G("z", 22, 4, .5) : G("z", 20, 6, .5)), chest: G("y", 0, 6, .5) },
+  fold:      { arm: () => G("z", 28, 2, .3), fore: (s) => ({ ...G("z", 100, 3, .3), twist: s * 55 }) },
+  waltz:     { arm: (s) => (s > 0 ? G("x", -s * 70, 4, .9) : G("z", 50, 3, .9)), fore: (s) => (s > 0 ? G("z", 75, 4, .9) : { ...G("z", 70, 3, .9), twist: s * 45 }), chest: G("y", 0, 5, .9) },
+  // ball games (sports.js): both hands up before the face for a catch; the throw's wind-up, the right arm back over the
+  // head and the left pointing where it goes (let go -- the work to nothing -- the arm sweeps over and down: the throw)
+  catch:     { arm: () => G("z", 95, 4, .6), fore: () => G("z", 35, 4, .6) },
+  hipball:   { arm: (s) => G("x", -s * 62, 5, .8), fore: () => G("z", 28, 6, .8), chest: G("x", 12, 4, .8), crouch: .3 },
+  // (an archer at full draw -- sports.js archery: the bow arm (left) straight out at the target, the string hand drawn
+  //  back to the jaw, the chest turned side-on; the work eases it up from the hold and lets it down after the loose)
+  aim:       { arm: (s) => (s < 0 ? G("z", 86, 1, .3) : G("z", 88, 1, .3)), fore: (s) => (s < 0 ? G("z", 150, 2, .3) : G("z", 4, 1, .3)), chest: G("y", 28, 1, .3) },
+  grapple:   { arm: () => G("z", 72, 5, .6), fore: () => G("z", 48, 5, .6), chest: G("z", -24, 4, .6), crouch: .3 },   // (2026-12-03: wrestlers locked, leaning into each other)
+  pull:      { arm: () => G("z", 52, 7, .75), fore: () => G("z", 16, 8, .75, .3), chest: G("z", 17, 6, .75), crouch: .28 },   // (tug-of-war: both hands low on the rope before the hips, heaving, leaning back hard)   // (the Maya ball game: low, arms out, the hip turned to the ball)
+  throw:     { arm: (s) => (s < 0 ? G("z", 165, 3, .5) : G("z", 70, 3, .5)), fore: (s) => (s < 0 ? G("z", 80, 3, .5) : G("z", 10, 3, .5)), chest: G("y", 0, 4, .5) },
+  groove:    { arm: (s) => G("z", 12, 24, 1, alt(s)), fore: (s) => G("z", 55, 14, 1, alt(s)), chest: G("y", 0, 7, 1) },
   // at the river, washing linen: bent over the water, both arms down in it, scrubbing in turn
   scrub:   { arm: () => G("z", 62, 10, 1.1), fore: (s) => G("z", 25, 28, 1.1, alt(s)), chest: G("z", -42, 5, 1.1), crouch: .42 },
   // round the maypole: the right hand raised forward holding the ribbon, the left swinging free
@@ -242,6 +271,13 @@ const wornOnHead = (w) => !!garmentDef(w.garment)?.head, wornOnFeet = (w) => !!g
 // the villagers' jobs are handed out by it (village-life.js)
 const kindFrom = (kr, adult) => adult ? (kr < .5 ? "man" : "woman") : kr < .4 ? "man" : kr < .8 ? "woman" : kr < .9 ? "child10" : "child5";
 export const personKind = (seed, adult = false) => kindFrom(rng(seed * 771 + 13)(), adult);
+// A NECK FIT KEPT AS ITS KEY (2026-12-02): neckFit samples the surface 48 ways down the neck -- ~0.3 MB a person, kept
+// all game by everyone wearing a necklace (~11-13 MB of a town's heap), though jewels.js reads only its key each frame and
+// its surface once, building the first mesh of that key. The surface is made again when asked (`at`), the same numbers,
+// into one slot: a necklace's mesh asks it hundreds of times in a row, of one fit.
+let NECK_LAST = { of: null, fit: null };
+const keptFit = (f, remake) => ({ kind: f.kind, S: f.S, key: f.key,
+  at(th, v) { if (NECK_LAST.of !== this) NECK_LAST = { of: this, fit: remake() }; return NECK_LAST.fit.at(th, v); } });
 export function makePerson({ seed = 1, height, pose, still, kind, adult, outfit, beast = null, upper = false, body = null, style = null, skin: skinAs = null, hair: hairAs = null, old = false, work = false, anatomy = null, physique = null, fat: fatAs = null } = {}) {
   const B = body ?? BODY;   // `body`: another canon than the world's (the asset viewer, editing it live)
   const r = rng(seed * 771 + 13);
@@ -604,7 +640,7 @@ export function makePerson({ seed = 1, height, pose, still, kind, adult, outfit,
   // THE NECK'S FIT for what is worn on top (jewelry.js): the outermost surface the body and its clothes make, made when
   // first asked (a person with no necklace never pays for it)
   let fit0 = null;
-  const fitNeck = () => fit0 ??= neckFit(form, outerSurface(form, worn));
+  const neckOf = () => neckFit(form, outerSurface(form, worn)), fitNeck = () => fit0 ??= keptFit(neckOf(), neckOf);
   for (const [id, layers] of worn.dress) { const p = byId(id); if (p) p.dress = { standing: false, layers }; }
   const skirts = worn.skirts;
   // ---- legs under skirts: what a skirt covers is not drawn at all (the lab
@@ -623,10 +659,73 @@ export function makePerson({ seed = 1, height, pose, still, kind, adult, outfit,
       { clip: { lo: legLo + ankY - hemY - .03 * S, hi: 1e4, solid: true }, k: 0 });
   }
 
-  // ---- poses
-  const sides = [["L", 1], ["R", -1]];
+  // ---- poses (module-level, below: the arms' ways, seated and astride, on the floor, reclining, lying, still)
+  armPose(pose, byId);
+  seatPose({ pose, S, S0, ankY, byId, form, hipY, kneeY, legLo, legU, parts, pelY, rKnee, rThigh, skirts, sx, torsoHalf, waistY, worn });
+  restPose({ pose, still, S, byId, hW, hipY, parts, pelY, rThigh, skirts, torsoFlat, worn });
+  // THE MESH HEAD on a list of this person's parts (heads.js finds it by index): the whole person's, or the upper body's
+  const hex = (c) => "#" + c.toString(16).padStart(6, "0");
+  // (the kind: a child's face for a girl too -- she had a grown woman's; the old their own)
+  const faceOf = (list) => meshFace ? { kind: isChild ? "child" : old ? (female ? "old-woman" : "elder") : female ? "woman" : "man", seed, skin: hex(skin), hair: hex(hairC), hr, style: meshHair, fringe: o.fringe && !hatOn ? 1 : 0,   // (no fringe under a hat: the flat hair's forelock came through a coif, a bonnet, a hood's cowl -- clipcheck)
+                                        headwear: hatOn ? null : o.jewelry?.head ?? null, ears: o.jewelry?.ears ?? null, ...(o.beard ? { beard: o.beard } : {}), ...(full ? { full } : {}),   // (full: the face's fullness by the body's fat -- heads.js)
+                                        head: list.findIndex((p) => p.id === "head"), gaze: list.findIndex((p) => p.id === "nose") } : null;
+  // what hangs round the neck (jewels.js): the items, the fit they lie on, the parts that carry it (the chest, and the
+  // root whose axis is the figure's forward -- the frame the torso is drawn in)
+  const neckHidden = o.wear.some((w) => (JEWEL_WEAR.hidesNeck ?? []).includes(w.garment));   // (a hood's cape over it)
+  const jewelOf = (list) => o.jewelry?.neck?.length && !beast && !neckHidden ? { pieces: o.jewelry.neck.map((path, k) => ({ path, seed: seed + k })), fit: fitNeck(),
+                                         chest: list.findIndex((p) => p.id === "chest"), root: list.findIndex((p) => p.id === "pelvis") } : null;
+  if (upper) {   // (a centaur's man: his upper body -- and his head, the mesh face, or he had none)
+    const lower = /^(leg|shin|foot)[LR]$|^tail/, hung = new Set(skirts.map((p) => p.id));
+    const kept = parts.filter((p) => !lower.test(p.id) && !hung.has(p.id));
+    return { name: "person", kind, parts: kept, pelvisY: pelY, outfit: o, face: faceOf(kept), jewelry: jewelOf(kept), fitNeck };
+  }
+
+  // ---- the biped walk and run: legs in antiphase; the hips drop at double support (bob phase)
+  const L = legU + legLo;
+  const moving = parts.some((p) => p.ik);
+  const sk = hemY !== null && hemY < hipY;   // a skirt keeps the stride short (the lab: 60%)
+  // ...and never wider than its hem: the cloth does not move with the legs, so a foot swung further than the skirt's
+  // lowest edge reaches -- front to back, where it is squashed -- shows outside it with nothing above it (a child
+  // running in a gown). The longest skirt's hem, less half a foot.
+  const hem = sk ? Math.min(...skirts.filter((q) => q.size?.r2).map((q) => q.size.r2 * (q.clip?.squash ?? 1))) : Infinity;
+  // (only where the skirt hides the thighs -- below them a leg swung out shows coming OUT of the hem; a tunic above the
+  //  knee leaves the legs free, and its wearer strides as wide as anyone)
+  const covers = sk && hemY < hipY - legU * .8;
+  const footHalf = (byId("footL")?.size?.len ?? .14 * S) / 2, cap = (st) => covers && Number.isFinite(hem) ? Math.min(st, Math.max(.1 * L, hem - footHalf)) : st;
+  const gaits = moving ? {
+    walk: { offsets: [0, Math.PI, 0, 0], stride: cap((sk ? .24 : .34) * L), lift: (sk ? .09 : .14) * L, bob: .03 * L, bobPh: Math.PI / 2 },
+    run: { offsets: [0, Math.PI, 0, 0], stride: cap(.58 * L), lift: (sk ? .2 : .4) * L, bob: .05 * L, bobPh: Math.PI / 2 },
+  } : null;
+  // Where the figure's origin goes -- ONE rule for every caller (pews, the
+  // cart box, the boat's thwart, a seated player's avatar and copies):
+  // sitAt(seatTop) puts the hip joint SEAT_CLEAR above the seat, with hipY
+  // reported so the LOWEST seated point (pelvis, hips or thighs, whichever
+  // hangs furthest below the joint) rests just on the board; rideAt(backTop)
+  // puts the hips on a mount's back (in the mount's frame).
+  const drop = Math.max(hipY - crotchY, rThigh) + .012 + .004 * S;
+  const hipOut = pose === "sit" ? hipY - (drop - SEAT_CLEAR) : hipY;
+  const face = faceOf(parts);
+  return { name: "person", kind, parts, expr: pose === "lie" ? expression("asleep") : null, hipY: hipOut,   // expr: the face they rest in (faces.js)
+           forwardFrom: "chest",   // (the trunk's frame turns the figure's forward: skeleton.js -- a twist at the waist turns the flat torso)
+           idleSway: !o.still && (!pose || pose === "stand" || pose === "carry") ? IDLE_SWAY : 0,   // (standing about, the weight shifts: skeleton.js)
+           face,   // the mesh head to stand on the head part (heads.js), or none
+           jewelry: jewelOf(parts), fitNeck,   // what hangs round the neck (jewels.js), and the fit it lies on
+           eyeAt: [.01 * S + .9 * hr, headY + .16 * hr],   // where the eyes are, standing: forward of the feet and up (a player's own body: index.html updateSelf)
+           sitAt: (top) => top + SEAT_CLEAR - hipOut, rideAt: (back) => back - hipOut,
+           gaits, crouch: CROUCH, legLen: L, probe: .25, outfit: o, build: { h, fat, frame, pot, full, abduction },   // (build: how this one was drawn -- body.json build.variety)
+           // what the JOINTS need (joints.js): the head turns about the top of the neck, not the skull's centre (in the
+           // head's frame); the skirts, which hang from the hips and drape over the thighs as they rise
+           motion: { pivots: { neck: [-.01 * S, neckTop - headY, 0] }, skirts: pose === "sit" ? [] : skirts.map((p) => p.id), handLen: handL } };   // (seated, a skirt is already a lap and its fall: no thigh drapes it again -- joints.js)
+}
+
+
+// ---- POSES: what makePerson does to the figure it built for a pose (2026-11-30: out of makePerson, moved whole -- the
+// people it makes are the same, checked over 800 of them). The rig's sides: "L" sits at +z (s = 1), "R" at -z.
+const SIDES = [["L", 1], ["R", -1]];
+// the ARMS' ways: carrying a load before the belly, the porters' (freight.js), on guard, drawing a bow
+function armPose(pose, byId) {
   if (pose === "carry")   // arms round a load held in front of the belly
-    for (const [t, s] of sides) {
+    for (const [t, s] of SIDES) {
       Object.assign(byId("arm" + t), { rot: [-s * 12, 0, 32] }); delete byId("arm" + t).anim;
       Object.assign(byId("fore" + t), { rot: [s * 28, 0, 52] }); delete byId("fore" + t).anim;
     }
@@ -659,8 +758,11 @@ export function makePerson({ seed = 1, height, pose, still, kind, adult, outfit,
     Object.assign(byId("armL"), { rot: [-110, 0, 35] }); delete byId("armL").anim;
     Object.assign(byId("foreL"), { rot: [0, -50, 145] }); delete byId("foreL").anim;
   }
+}
+// SEATED (on a bench) and ASTRIDE (a mount): the legs, the arms, and the skirts' laps and falls
+function seatPose({ pose, S, S0, ankY, byId, form, hipY, kneeY, legLo, legU, parts, pelY, rKnee, rThigh, skirts, sx, torsoHalf, waistY, worn }) {
   if (pose === "sit" || pose === "ride") {
-    for (const [t, s] of sides) {
+    for (const [t, s] of SIDES) {
       // NOTE the x-rotation sign: NEGATIVE side swings a hanging capsule
       // toward its own +z side, so the left leg goes left, right goes right
       if (pose === "sit") {
@@ -760,6 +862,9 @@ export function makePerson({ seed = 1, height, pose, still, kind, adult, outfit,
     // child sits near the front edge with the knees over it
     if (pose === "sit") byId("pelvis").pos[0] += Math.max(-.03, .4 * S0 - legU);
   }
+}
+// on the FLOOR (cross-legged), RECLINING, LYING on the back -- and a still figure's parts let go of their walk
+function restPose({ pose, still, S, byId, hW, hipY, parts, pelY, rThigh, skirts, torsoFlat, worn }) {
   // SEATED ON THE FLOOR (2026-10-30: "floor" -- a Buddha cross-legged, statues.js; built standing, its legs crossed by
   // its joints): what hangs from the body below the seat would go down through the floor, so every standing piece on the
   // torso is cut there -- FLOOR_HEM of the thigh's radius under the hip joint: the thighs leave the trunk forward there,
@@ -803,59 +908,6 @@ export function makePerson({ seed = 1, height, pose, still, kind, adult, outfit,
     else delete p.anim;
   }
 
-  // THE MESH HEAD on a list of this person's parts (heads.js finds it by index): the whole person's, or the upper body's
-  const hex = (c) => "#" + c.toString(16).padStart(6, "0");
-  // (the kind: a child's face for a girl too -- she had a grown woman's; the old their own)
-  const faceOf = (list) => meshFace ? { kind: isChild ? "child" : old ? (female ? "old-woman" : "elder") : female ? "woman" : "man", seed, skin: hex(skin), hair: hex(hairC), hr, style: meshHair, fringe: o.fringe && !hatOn ? 1 : 0,   // (no fringe under a hat: the flat hair's forelock came through a coif, a bonnet, a hood's cowl -- clipcheck)
-                                        headwear: hatOn ? null : o.jewelry?.head ?? null, ears: o.jewelry?.ears ?? null, ...(o.beard ? { beard: o.beard } : {}), ...(full ? { full } : {}),   // (full: the face's fullness by the body's fat -- heads.js)
-                                        head: list.findIndex((p) => p.id === "head"), gaze: list.findIndex((p) => p.id === "nose") } : null;
-  // what hangs round the neck (jewels.js): the items, the fit they lie on, the parts that carry it (the chest, and the
-  // root whose axis is the figure's forward -- the frame the torso is drawn in)
-  const neckHidden = o.wear.some((w) => (JEWEL_WEAR.hidesNeck ?? []).includes(w.garment));   // (a hood's cape over it)
-  const jewelOf = (list) => o.jewelry?.neck?.length && !beast && !neckHidden ? { pieces: o.jewelry.neck.map((path, k) => ({ path, seed: seed + k })), fit: fitNeck(),
-                                         chest: list.findIndex((p) => p.id === "chest"), root: list.findIndex((p) => p.id === "pelvis") } : null;
-  if (upper) {   // (a centaur's man: his upper body -- and his head, the mesh face, or he had none)
-    const lower = /^(leg|shin|foot)[LR]$|^tail/, hung = new Set(skirts.map((p) => p.id));
-    const kept = parts.filter((p) => !lower.test(p.id) && !hung.has(p.id));
-    return { name: "person", kind, parts: kept, pelvisY: pelY, outfit: o, face: faceOf(kept), jewelry: jewelOf(kept), fitNeck };
-  }
-
-  // ---- the biped walk and run: legs in antiphase; the hips drop at double support (bob phase)
-  const L = legU + legLo;
-  const moving = parts.some((p) => p.ik);
-  const sk = hemY !== null && hemY < hipY;   // a skirt keeps the stride short (the lab: 60%)
-  // ...and never wider than its hem: the cloth does not move with the legs, so a foot swung further than the skirt's
-  // lowest edge reaches -- front to back, where it is squashed -- shows outside it with nothing above it (a child
-  // running in a gown). The longest skirt's hem, less half a foot.
-  const hem = sk ? Math.min(...skirts.filter((q) => q.size?.r2).map((q) => q.size.r2 * (q.clip?.squash ?? 1))) : Infinity;
-  // (only where the skirt hides the thighs -- below them a leg swung out shows coming OUT of the hem; a tunic above the
-  //  knee leaves the legs free, and its wearer strides as wide as anyone)
-  const covers = sk && hemY < hipY - legU * .8;
-  const footHalf = (byId("footL")?.size?.len ?? .14 * S) / 2, cap = (st) => covers && Number.isFinite(hem) ? Math.min(st, Math.max(.1 * L, hem - footHalf)) : st;
-  const gaits = moving ? {
-    walk: { offsets: [0, Math.PI, 0, 0], stride: cap((sk ? .24 : .34) * L), lift: (sk ? .09 : .14) * L, bob: .03 * L, bobPh: Math.PI / 2 },
-    run: { offsets: [0, Math.PI, 0, 0], stride: cap(.58 * L), lift: (sk ? .2 : .4) * L, bob: .05 * L, bobPh: Math.PI / 2 },
-  } : null;
-  // Where the figure's origin goes -- ONE rule for every caller (pews, the
-  // cart box, the boat's thwart, a seated player's avatar and copies):
-  // sitAt(seatTop) puts the hip joint SEAT_CLEAR above the seat, with hipY
-  // reported so the LOWEST seated point (pelvis, hips or thighs, whichever
-  // hangs furthest below the joint) rests just on the board; rideAt(backTop)
-  // puts the hips on a mount's back (in the mount's frame).
-  const drop = Math.max(hipY - crotchY, rThigh) + .012 + .004 * S;
-  const hipOut = pose === "sit" ? hipY - (drop - SEAT_CLEAR) : hipY;
-  const face = faceOf(parts);
-  return { name: "person", kind, parts, expr: pose === "lie" ? expression("asleep") : null, hipY: hipOut,   // expr: the face they rest in (faces.js)
-           forwardFrom: "chest",   // (the trunk's frame turns the figure's forward: skeleton.js -- a twist at the waist turns the flat torso)
-           idleSway: !o.still && (!pose || pose === "stand" || pose === "carry") ? IDLE_SWAY : 0,   // (standing about, the weight shifts: skeleton.js)
-           face,   // the mesh head to stand on the head part (heads.js), or none
-           jewelry: jewelOf(parts), fitNeck,   // what hangs round the neck (jewels.js), and the fit it lies on
-           eyeAt: [.01 * S + .9 * hr, headY + .16 * hr],   // where the eyes are, standing: forward of the feet and up (a player's own body: index.html updateSelf)
-           sitAt: (top) => top + SEAT_CLEAR - hipOut, rideAt: (back) => back - hipOut,
-           gaits, crouch: CROUCH, legLen: L, probe: .25, outfit: o, build: { h, fat, frame, pot, full, abduction },   // (build: how this one was drawn -- body.json build.variety)
-           // what the JOINTS need (joints.js): the head turns about the top of the neck, not the skull's centre (in the
-           // head's frame); the skirts, which hang from the hips and drape over the thighs as they rise
-           motion: { pivots: { neck: [-.01 * S, neckTop - headY, 0] }, skirts: pose === "sit" ? [] : skirts.map((p) => p.id), handLen: handL } };   // (seated, a skirt is already a lap and its fall: no thigh drapes it again -- joints.js)
 }
 
 // the CANON NECK (a woman's, bare): what a necklace lies on when it is seen without a body (jewelry.js)

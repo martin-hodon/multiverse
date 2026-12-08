@@ -654,13 +654,63 @@ def parking_meter():
 
 
 # (the catalogue: one item per sign too, so each can be placed by name)
+def advertising_column():
+    # AN ADVERTISING COLUMN (the Litfaßsäule of Berlin, 1855; the colonne Morris of Paris): a round drum 3 m tall and
+    # 1.2 m across on its moulded plinth, pasted round with posters, a cornice over them and a domed cap with its finial.
+    # The posters: two sets of eight, one over the other, each turned to face out from the drum (yaw -angle: ringcheck).
+    R, posters = 0.6, []
+    for row, (y, mat) in enumerate(((1.0, "posterA"), (2.15, "posterB"))):
+        at = [[round((R + 0.001) * math.cos(a), 4), y, round((R + 0.001) * math.sin(a), 4), round(-math.degrees(a), 2)]   # (flat on the drum's facets)
+              for a in [math.radians(22.5 * row + 45 * i) for i in range(8)]]
+        posters.append(box(f"posters{row}", mat, [0.012, 1.0, 0.4], at))
+    return item("Advertising column", "street",
+        "an advertising column (the Litfaßsäule, the colonne Morris): a round drum 3 m tall and 1.2 m across on a moulded plinth, pasted round with two rows of posters, a cornice over them and a green domed cap with its finial.",
+        {"body": {"pick": ["paint-green", "#2c4a3a", "paint-black"]}, "paper": {"pick": ["#e8e2cf", "#d9d2bd"]},
+         "posterA": {"pick": ["#b3202a", "#2f5e8c", "#e0b030"]}, "posterB": {"pick": ["#1d1f1e", "#e6e2d6", "#3f7a4a"]}, "gilt": "gilt"}, [
+            lathe("plinth", "body", [[0.72, 0], [0.72, 0.2], [0.66, 0.28], [0.62, 0.4]], [0, 0, 0], sides=28, caps=True),
+            lathe("drum", "paper", [[0.6, 0.4], [0.6, 2.75]], [0, 0, 0], sides=28, caps=False),
+            lathe("cornice", "body", [[0.6, 2.75], [0.7, 2.85], [0.74, 2.95], [0.66, 3.0]], [0, 0, 0], sides=28, caps=False),
+            lathe("cap", "body", [[0.66, 3.0], [0.62, 3.2], [0.45, 3.45], [0.2, 3.58], [0.0, 3.62]], [0, 0, 0], sides=28, caps=True),
+            lathe("finial", "gilt", [[0.06, 0], [0.08, 0.1], [0.03, 0.25], [0.05, 0.32], [0.0, 0.4]], [0, 3.6, 0], sides=12, caps=True),
+            *posters,
+        ], era="1855-2030")
+
+
+def bike_stand():
+    # A ROW OF BIKE STANDS (the Sheffield stand): three hoops of galvanised steel tube, each an upside-down U 0.8 m high
+    # and 0.75 m long set in the pavement along x (a bicycle leans on either side), 1 m apart along z.
+    hoop = [[-0.375, 0, 0], [-0.375, 0.62, 0], [-0.33, 0.75, 0], [-0.22, 0.8, 0], [0.22, 0.8, 0], [0.33, 0.75, 0], [0.375, 0.62, 0], [0.375, 0, 0]]
+    return item("Bike stand", "street",
+        "a row of three Sheffield bike stands: hoops of galvanised steel tube, each an upside-down U 0.8 m high and 0.75 m long set into the pavement along x, a bicycle leaning on either side of each, 1 m apart along z.",
+        {"steel": {"pick": ["steel", "paint-black", "steel-blue"]}}, [
+            sweep("hoops", "steel", hoop, 0.024, seg=3, at=[[0, 0, -1.0], [0, 0, 0], [0, 0, 1.0]]),
+        ], era="1970-2030")
+
+
+def plaza_fountain():
+    # A PLAZA FOUNTAIN: a low round basin of granite 4.4 m across, its rim a seat's height (0.45 m), the water in it, a
+    # low plinth in the middle with the main nozzle and a ring of six small ones round it at 1.2 m (the jets themselves
+    # are the site's: village/plaza-fountain `flow` markers).
+    ringp = [[round(1.2 * math.cos(math.radians(60 * i)), 4), 0.35, round(1.2 * math.sin(math.radians(60 * i)), 4)] for i in range(6)]
+    return item("Plaza fountain", "street",
+        "a plaza fountain: a low round granite basin 4.4 m across, its rim 0.45 m high to sit on, the water in it, a low plinth in the middle with the main nozzle and a ring of six small nozzles round it 1.2 m out (the jets are drawn by the site).",
+        {"stone": {"pick": ["granite-black", "granite-red", "concrete"]}, "water": "#3c5a6a", "steel": "steel"}, [
+            lathe("basin", "stone", [[2.2, 0], [2.2, 0.45], [1.95, 0.45], [1.95, 0.1], [0, 0.1]], [0, 0, 0], sides=40, caps=True),
+            lathe("water", "water", [[1.95, 0.1], [1.95, 0.35], [0, 0.35]], [0, 0, 0], sides=40, caps=True),
+            lathe("plinth", "stone", [[0.4, 0.35], [0.4, 0.5], [0, 0.5]], [0, 0, 0], sides=16, caps=True),
+            lathe("nozzle", "steel", [[0.05, 0], [0.03, 0.08], [0, 0.08]], [0, 0.5, 0], sides=8, caps=True),
+            lathe("ring nozzles", "steel", [[0.035, 0], [0.025, 0.06], [0, 0.06]], ringp, sides=8, caps=True),
+        ], era="1950-2030")
+
+
 def write_all():
     for name, f in [("pole", pole), ("sign-face", sign_face), ("signal-head", signal_head), ("kiosk-sign", kiosk_sign)]:
         write("modern/components/" + name, f(), "components")
     for name, f in [("traffic-light", traffic_light), ("pedestrian-light", pedestrian_light), ("road-sign", road_sign), ("direction-sign", direction_sign),
                     ("street-lamp", street_lamp), ("heritage-lamp", heritage_lamp), ("bus-stop", bus_stop), ("bollard", bollard),
                     ("crash-barrier", crash_barrier), ("guard-rail", guard_rail), ("hydrant", hydrant), ("post-box", post_box),
-                    ("litter-bin", litter_bin), ("bench", bench), ("phone-box", phone_box), ("parking-meter", parking_meter)]:
+                    ("litter-bin", litter_bin), ("bench", bench), ("phone-box", phone_box), ("parking-meter", parking_meter),
+                    ("advertising-column", advertising_column), ("bike-stand", bike_stand), ("plaza-fountain", plaza_fountain)]:
         write("modern/street/" + name, f(), "street")
     for sign, lim in [("stop", None), ("give-way", None), ("speed", 30), ("speed", 50), ("no-entry", None), ("crossing", None), ("parking", None)]:
         write("modern/street/sign-" + sign + (f"-{lim}" if lim else ""), road_sign(sign, lim), "street")

@@ -1,27 +1,58 @@
 {
  "name": "Rondavel",
- "_about": "The rondavel: a round wall of mud brick, plastered and limewashed, a thatched cone on top, a door and two small windows (Southern Africa, 1000-1900)",
- "era": "1000-1900",
- "region": "Southern Africa",
+ "_about": "The rondavel: a round wall of mud brick, plastered and limewashed, a thatched cone on top, a door and two small windows -- the hearth in the middle with the pot and the stools, the clay bench round the back with the beer pots and the grain on it (the umsamo, the ancestors' place), the sleeping mats on either side, the quern, the water pot by the door (Southern Africa, 1000-1900)",
  "params": {
   "detail": 4
  },
+ "era": "1000-1900",
+ "region": "Southern Africa",
+ "build": [
+  "wall",
+  "door",
+  "windows",
+  "floor",
+  "bench",
+  "roof",
+  "interior",
+  "hearth stones",
+  "hearth",
+  "cooking-pot 1",
+  "stool 1",
+  "hearth place 1",
+  "stool 2",
+  "hearth place 2",
+  "storage-jar 1",
+  "storage-jar 2",
+  "storage-jar 3",
+  "bench place 1",
+  "bench place 2",
+  "pallet 1",
+  "pallet 2",
+  "quern 1",
+  "storage-jar 4",
+  "basket 1",
+  "door marker",
+  "mortar 1",
+  "mancala 1"
+ ],
  "parts": {
   "wall": {
    "type": "ring",
    "count": 12,
-   "rOuter": 2.8,
-   "rInner": 2.55,
-   "height": 2.0,
    "y": 0,
    "place": [
     [
      0,
      0,
      0,
-     0
+     0.0
     ]
    ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 2.8,
+   "rInner": 2.55,
+   "height": 2.0,
    "at": [
     1,
     2,
@@ -32,25 +63,25 @@
     8,
     10,
     11
-   ],
-   "solid": true,
-   "glass": false
+   ]
   },
   "door": {
    "type": "ring",
    "count": 12,
-   "rOuter": 2.8,
-   "rInner": 2.55,
-   "height": 2.0,
    "y": 0,
    "place": [
     [
      0,
      0,
      0,
-     0
+     0.0
     ]
    ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 2.8,
+   "rInner": 2.55,
+   "height": 2.0,
    "at": [
     0
    ],
@@ -62,24 +93,25 @@
     "head": {
      "profile": "flat"
     }
-   },
-   "glass": false
+   }
   },
   "windows": {
    "type": "ring",
    "count": 12,
-   "rOuter": 2.8,
-   "rInner": 2.55,
-   "height": 2.0,
    "y": 0,
    "place": [
     [
      0,
      0,
      0,
-     0
+     0.0
     ]
    ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 2.8,
+   "rInner": 2.55,
+   "height": 2.0,
    "at": [
     3,
     9
@@ -91,8 +123,51 @@
     "head": {
      "profile": "flat"
     }
-   },
-   "glass": false
+   }
+  },
+  "floor": {
+   "type": "ring",
+   "count": 12,
+   "y": 0,
+   "place": [
+    [
+     0,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 2.55,
+   "rInner": 0.05,
+   "height": 0.05
+  },
+  "bench": {
+   "type": "ring",
+   "count": 12,
+   "y": 0.05,
+   "place": [
+    [
+     0,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 2.55,
+   "rInner": 1.9499999999999997,
+   "height": 0.4,
+   "at": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "walked": true
   },
   "roof": {
    "type": "dome",
@@ -107,26 +182,90 @@
    "at": [
     [
      0,
+     0.15,
      0,
-     0,
-     0
+     0.0
     ]
    ],
    "seat": "wall"
   },
-  "floor": {
+  "interior": {
+   "type": "interior",
+   "plan": {
+    "points": [
+     [
+      0.0,
+      2.51
+     ],
+     [
+      1.255,
+      2.1737
+     ],
+     [
+      2.1737,
+      1.255
+     ],
+     [
+      2.51,
+      0.0
+     ],
+     [
+      2.1737,
+      -1.255
+     ],
+     [
+      1.255,
+      -2.1737
+     ],
+     [
+      0.0,
+      -2.51
+     ],
+     [
+      -1.255,
+      -2.1737
+     ],
+     [
+      -2.1737,
+      -1.255
+     ],
+     [
+      -2.51,
+      -0.0
+     ],
+     [
+      -2.1737,
+      1.255
+     ],
+     [
+      -1.255,
+      2.1737
+     ]
+    ]
+   },
+   "height": 2.6,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0.0
+    ]
+   ]
+  },
+  "hearth stones": {
    "type": "ring",
-   "count": 12,
-   "rOuter": 2.55,
-   "rInner": 0.05,
-   "height": 0.05,
-   "y": 0,
+   "count": 8,
+   "rOuter": 0.45,
+   "rInner": 0.3,
+   "height": 0.1,
+   "y": 0.05,
    "place": [
     [
      0,
      0,
      0,
-     0
+     0.0
     ]
    ],
    "solid": true,
@@ -140,21 +279,276 @@
      0,
      0.05,
      0,
-     0
+     0.0
     ]
    ],
    "data": {
-    "r": 0.25,
-    "h": 0.5
+    "r": 0.22,
+    "h": 0.45
    }
+  },
+  "cooking-pot 1": {
+   "type": "item",
+   "item": "items/tableware/cooking-pot",
+   "at": [
+    [
+     0.12,
+     0.1,
+     0.08,
+     0
+    ]
+   ],
+   "seed": 1,
+   "solid": false
+  },
+  "stool 1": {
+   "type": "item",
+   "item": "items/furniture/stool",
+   "at": [
+    [
+     0.7071,
+     0.05,
+     -0.7071,
+     0
+    ]
+   ],
+   "seed": 1,
+   "markers": false
+  },
+  "hearth place 1": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     0.7071,
+     0.43,
+     -0.7071,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 5.4977871
+   }
+  },
+  "stool 2": {
+   "type": "item",
+   "item": "items/furniture/stool",
+   "at": [
+    [
+     -0.7071,
+     0.05,
+     -0.7071,
+     0
+    ]
+   ],
+   "seed": 2,
+   "markers": false
+  },
+  "hearth place 2": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -0.7071,
+     0.43,
+     -0.7071,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 7.0685835
+   }
+  },
+  "storage-jar 1": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
+   "at": [
+    [
+     1.115,
+     0.45,
+     -1.9312,
+     2.618
+    ]
+   ],
+   "seed": 1
+  },
+  "storage-jar 2": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
+   "at": [
+    [
+     0.0,
+     0.45,
+     -2.23,
+     3.1416
+    ]
+   ],
+   "seed": 2
+  },
+  "storage-jar 3": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
+   "at": [
+    [
+     -1.115,
+     0.45,
+     -1.9312,
+     3.6652
+    ]
+   ],
+   "seed": 3
+  },
+  "bench place 1": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     1.7336,
+     0.45,
+     -1.3545,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 5.3756141
+   }
+  },
+  "bench place 2": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -1.7336,
+     0.45,
+     -1.3545,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 7.1907565
+   }
+  },
+  "pallet 1": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     1.6454,
+     0.05,
+     0.95,
+     1.0472
+    ]
+   ],
+   "seed": 1,
+   "params": {
+    "l": 1.8,
+    "w": 0.7
+   }
+  },
+  "pallet 2": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     -1.6454,
+     0.05,
+     0.95,
+     5.236
+    ]
+   ],
+   "seed": 2,
+   "params": {
+    "l": 1.8,
+    "w": 0.7
+   }
+  },
+  "quern 1": {
+   "type": "item",
+   "item": "items/tools/quern",
+   "at": [
+    [
+     1.1325,
+     0.05,
+     -0.1997,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "storage-jar 4": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
+   "at": [
+    [
+     0.8054,
+     0.05,
+     1.9934,
+     0
+    ]
+   ],
+   "seed": 4
+  },
+  "basket 1": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "at": [
+    [
+     -0.8241,
+     0.05,
+     2.0398,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "door marker": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0,
+     0,
+     2.675,
+     0.0
+    ]
+   ],
+   "data": {
+    "w": 0.9,
+    "h": 1.8
+   }
+  },
+  "mortar 1": {
+   "type": "item",
+   "item": "items/tools/mortar",
+   "solid": false,
+   "at": [
+    [
+     -1.4,
+     0.05,
+     -0.4,
+     0
+    ]
+   ]
+  },
+  "mancala 1": {
+   "type": "item",
+   "item": "items/games/board-game",
+   "solid": false,
+   "params": {
+    "style": "mancala"
+   },
+   "at": [
+    [
+     -0.2,
+     0.05,
+     1.4,
+     0.2
+    ]
+   ]
   }
- },
- "build": [
-  "wall",
-  "door",
-  "windows",
-  "roof",
-  "floor",
-  "hearth"
- ]
+ }
 }

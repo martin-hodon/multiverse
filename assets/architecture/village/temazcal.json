@@ -1,0 +1,174 @@
+{
+ "name": "Temazcal",
+ "_about": "THE TEMAZCAL (2026-12-01): the Maya and Mesoamerican sweat bath -- a low dome of plastered stone on its plinth, the door so low it is crawled through, the firebox built against its back whose heated stones the bathers throw water on, a stone chimney vent; the firewood, the water jar, the broom of leaves, the attendant at the door; in a house's plot on its street (periods.json town `civic`; town.js)",
+ "era": "-1000-1950",
+ "region": "Mesoamerica",
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "plinth": {
+   "type": "box",
+   "width": 5.0,
+   "length": 5.4,
+   "height": 0.2,
+   "walked": true,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "dome": {
+   "type": "dome",
+   "sides": 14,
+   "radius": 1.7,
+   "thickness": 0.3,
+   "head": {
+    "profile": "semicircular"
+   },
+   "door": {
+    "width": 0.7,
+    "height": 0.9,
+    "at": 0
+   },
+   "at": [
+    [
+     0,
+     0.2,
+     0.4,
+     0
+    ]
+   ]
+  },
+  "firebox": {
+   "type": "box",
+   "width": 1.1,
+   "length": 1.0,
+   "height": 0.9,
+   "at": [
+    [
+     0,
+     0.2,
+     -1.7,
+     0
+    ]
+   ]
+  },
+  "firebox dome": {
+   "type": "dome",
+   "sides": 10,
+   "radius": 0.55,
+   "thickness": 0,
+   "head": {
+    "profile": "semicircular"
+   },
+   "at": [
+    [
+     0,
+     1.1,
+     -1.7,
+     0
+    ]
+   ]
+  },
+  "vent": {
+   "type": "column",
+   "radius": 0.14,
+   "height": 0.5,
+   "sides": 8,
+   "at": [
+    [
+     0,
+     1.95,
+     0.4,
+     0
+    ]
+   ]
+  },
+  "stoke hole": {
+   "type": "box",
+   "width": 0.4,
+   "length": 0.06,
+   "height": 0.35,
+   "at": [
+    [
+     0,
+     0.25,
+     -2.22,
+     0
+    ]
+   ]
+  },
+  "woodpile": {
+   "type": "item",
+   "item": "items/furniture/woodpile",
+   "solid": false,
+   "at": [
+    [
+     1.7,
+     0.2,
+     -1.8,
+     1.5707963
+    ]
+   ]
+  },
+  "jar": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
+   "solid": false,
+   "at": [
+    [
+     1.5,
+     0.2,
+     2.0,
+     0
+    ]
+   ]
+  },
+  "broom": {
+   "type": "item",
+   "item": "items/tools/broom",
+   "solid": false,
+   "at": [
+    [
+     -1.6,
+     0.2,
+     2.2,
+     0.4
+    ]
+   ]
+  },
+  "attendant": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     0.9,
+     0.2,
+     2.3,
+     0
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  }
+ },
+ "build": [
+  "plinth",
+  "dome",
+  "firebox",
+  "firebox dome",
+  "vent",
+  "stoke hole",
+  "woodpile",
+  "jar",
+  "broom",
+  "attendant"
+ ]
+}

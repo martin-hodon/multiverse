@@ -13,8 +13,8 @@
 //   pigeons.scare({ x, z, r, delay })                         // a fright r metres round x, z (r 0: the whole town), delay seconds from now
 import * as THREE from "three";
 import { boundTo } from "./bounds.js";
-import { attribute, uniform, vec2, vec3, vec4, float, uv, sin, cos, fract, floor, smoothstep, mix, step, abs, max, min, cameraViewMatrix, cameraProjectionMatrix } from "three/tsl";
-import { rng } from "./flora.js";
+import { attribute, uniform, vec2, vec3, vec4, float, uv, sin,  fract,  smoothstep, mix, step, abs, max, min, cameraViewMatrix, cameraProjectionMatrix } from "three/tsl";
+import { rng } from "./rng.js";
 import { SR, toBuffer, play } from "./dsp.js";
 
 export const PIGEONS = { roofs: .45, per: [3, 8], every: [35, 90], flight: 7, white: .15, startled: 10, ripple: 25 };   // (ripple: m a second the fright spreads)

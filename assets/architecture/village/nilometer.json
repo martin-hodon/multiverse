@@ -1,0 +1,266 @@
+{
+ "name": "Nilometer",
+ "_about": "THE NILOMETER (2026-12-01): an Egyptian town's second civic building after the granary (periods.json town `civic`; town.js) -- the stairwell kind, as at Elephantine and Kom Ombo: a square shaft walled in dressed stone, sunk to the ground water the river feeds (the ground opened over it, `site.dig`), a stair down two of its walls with a landing at the corner, the cubit marks cut on the wall facing it; the priest who reads the flood off the marks on the landing, the scribe at the rim who writes it down -- the height of the river the year's harvest and its taxes. Its walls and rim each one square `ring` (count 4, polygon, solid: r = half-side x sqrt 2)",
+ "era": "-2600-600",
+ "region": "Egypt, Nubia",
+ "params": {
+  "detail": 4
+ },
+ "site": {
+  "origin": true,
+  "dig": [
+   [
+    -2.5,
+    -2.5,
+    2.5,
+    2.5
+   ]
+  ]
+ },
+ "parts": {
+  "rim": {
+   "type": "ring",
+   "count": 4,
+   "polygon": true,
+   "solid": true,
+   "rInner": 3.5355,
+   "rOuter": 5.6569,
+   "y": 0.0,
+   "height": 0.2,
+   "place": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "shaft walls": {
+   "type": "ring",
+   "count": 4,
+   "polygon": true,
+   "solid": true,
+   "rInner": 2.8284,
+   "rOuter": 3.5355,
+   "y": -4.2,
+   "height": 4.4,
+   "place": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "shaft floor": {
+   "type": "box",
+   "width": 4.0,
+   "length": 4.0,
+   "height": 0.2,
+   "at": [
+    [
+     0,
+     -4.2,
+     0,
+     0
+    ]
+   ]
+  },
+  "lower flight": {
+   "type": "flight",
+   "width": 1.0,
+   "run": 0.28,
+   "rise": 0.2,
+   "base": -4.0,
+   "top": -2.0,
+   "landing": 0,
+   "railing": false,
+   "at": [
+    [
+     -1.5,
+     0,
+     1.8,
+     1.570796
+    ]
+   ]
+  },
+  "landing": {
+   "type": "box",
+   "width": 1.0,
+   "length": 1.0,
+   "height": 0.2,
+   "walked": true,
+   "at": [
+    [
+     -1.5,
+     -2.2,
+     -1.5,
+     0
+    ]
+   ]
+  },
+  "upper flight": {
+   "type": "flight",
+   "width": 1.0,
+   "run": 0.28,
+   "rise": 0.2,
+   "base": -2.0,
+   "top": 0.2,
+   "landing": 0,
+   "railing": false,
+   "at": [
+    [
+     -1.0,
+     0,
+     -1.5,
+     0
+    ]
+   ]
+  },
+  "cubit marks": {
+   "type": "box",
+   "width": 0.04,
+   "length": 0.6,
+   "height": 0.05,
+   "at": [
+    [
+     1.98,
+     -3.5,
+     0.3,
+     0
+    ],
+    [
+     1.98,
+     -2.98,
+     0.3,
+     0
+    ],
+    [
+     1.98,
+     -2.46,
+     0.3,
+     0
+    ],
+    [
+     1.98,
+     -1.94,
+     0.3,
+     0
+    ],
+    [
+     1.98,
+     -1.42,
+     0.3,
+     0
+    ],
+    [
+     1.98,
+     -0.9,
+     0.3,
+     0
+    ],
+    [
+     1.98,
+     -0.38,
+     0.3,
+     0
+    ]
+   ]
+  },
+  "water": {
+   "type": "marker",
+   "role": "flow",
+   "at": [
+    [
+     0,
+     -3.0,
+     0,
+     0
+    ]
+   ],
+   "data": {
+    "kind": "sheet",
+    "r": 2.0,
+    "h": 2.0
+   }
+  },
+  "palette": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
+   "solid": false,
+   "at": [
+    [
+     3.4,
+     0.2,
+     -1.6,
+     0
+    ]
+   ]
+  },
+  "reader": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -1.5,
+     -2.0,
+     -1.5,
+     -1.570796
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  },
+  "scribe": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     3.2,
+     0.2,
+     0.4,
+     1.570796
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  },
+  "onlooker": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     0.2,
+     0.2,
+     3.2,
+     3.141593
+    ]
+   ],
+   "data": {
+    "pose": "stand"
+   }
+  }
+ },
+ "build": [
+  "rim",
+  "shaft walls",
+  "shaft floor",
+  "lower flight",
+  "landing",
+  "upper flight",
+  "cubit marks",
+  "water",
+  "palette",
+  "reader",
+  "scribe",
+  "onlooker"
+ ]
+}

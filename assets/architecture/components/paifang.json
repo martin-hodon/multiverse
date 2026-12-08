@@ -1,0 +1,204 @@
+{
+ "name": "Paifang",
+ "_about": "A PAIFANG (pailou): the Chinese memorial archway over a street or a square's entry, raised by imperial leave to a magistrate's virtue, a widow's constancy, a scholar's success -- three bays of stone posts on their clamped drums, the middle bay taller and wider, its inscribed plaque between the lower and the top beam, a hipped roof with upturned eaves over each bay, the middle one highest. Built across x, the way through it along z, y 0 on the ground; `span` the middle bay between its posts' centres, `side` each side bay's, `H` the middle top beam's soffit, `r` a post's radius, `foot` its drum's height, `upturn` the eaves' lift.",
+ "params": {
+  "detail": 4,
+  "span": 2.6,
+  "side": 1.8,
+  "H": 4.6,
+  "r": 0.2,
+  "foot": 0.7,
+  "upturn": 0.3
+ },
+ "build": [
+  "footings",
+  "middle posts",
+  "side posts",
+  "lower beam",
+  "plaque",
+  "top beam",
+  "side beams",
+  "middle roof",
+  "side roofs"
+ ],
+ "parts": {
+  "footings": {
+   "type": "box",
+   "width": "r * 4",
+   "length": "r * 4",
+   "height": "foot",
+   "at": [
+    [
+     "-(span / 2 + side)",
+     0,
+     0,
+     0
+    ],
+    [
+     "-(span / 2)",
+     0,
+     0,
+     0
+    ],
+    [
+     "span / 2",
+     0,
+     0,
+     0
+    ],
+    [
+     "span / 2 + side",
+     0,
+     0,
+     0
+    ]
+   ],
+   "_about": "the stone drums the posts stand in, clamped (baogu shi)"
+  },
+  "middle posts": {
+   "type": "column",
+   "radius": "r",
+   "height": "H + 0.45 - foot",
+   "sides": 8,
+   "at": [
+    [
+     "-(span / 2)",
+     "foot",
+     0,
+     0
+    ],
+    [
+     "span / 2",
+     "foot",
+     0,
+     0
+    ]
+   ]
+  },
+  "side posts": {
+   "type": "column",
+   "radius": "r",
+   "height": "H - 0.6 - foot",
+   "sides": 8,
+   "at": [
+    [
+     "-(span / 2 + side)",
+     "foot",
+     0,
+     0
+    ],
+    [
+     "span / 2 + side",
+     "foot",
+     0,
+     0
+    ]
+   ]
+  },
+  "lower beam": {
+   "type": "box",
+   "width": "span",
+   "length": "r * 1.6",
+   "height": 0.35,
+   "at": [
+    [
+     0,
+     "H - 1.25",
+     0,
+     0
+    ]
+   ]
+  },
+  "plaque": {
+   "type": "box",
+   "width": "span * 0.55",
+   "length": "r * 0.6",
+   "height": 0.55,
+   "at": [
+    [
+     0,
+     "H - 0.85",
+     0,
+     0
+    ]
+   ],
+   "_about": "the inscribed board between the middle bay's beams: whose virtue the arch remembers"
+  },
+  "top beam": {
+   "type": "box",
+   "width": "span + r * 3",
+   "length": "r * 1.8",
+   "height": 0.45,
+   "at": [
+    [
+     0,
+     "H",
+     0,
+     0
+    ]
+   ]
+  },
+  "side beams": {
+   "type": "box",
+   "width": "side + r * 2",
+   "length": "r * 1.6",
+   "height": 0.4,
+   "at": [
+    [
+     "-(span / 2 + side / 2)",
+     "H - 1.0",
+     0,
+     0
+    ],
+    [
+     "span / 2 + side / 2",
+     "H - 1.0",
+     0,
+     0
+    ]
+   ]
+  },
+  "middle roof": {
+   "type": "roof",
+   "form": "hip",
+   "width": "r * 7",
+   "length": "span + 1.6",
+   "pitch": 35,
+   "overhang": 0.3,
+   "upturn": "upturn",
+   "flare": 0.3,
+   "at": [
+    [
+     0,
+     "H + 0.45",
+     0,
+     1.5707963
+    ]
+   ]
+  },
+  "side roofs": {
+   "type": "roof",
+   "form": "hip",
+   "width": "r * 6",
+   "length": "side + 0.9",
+   "pitch": 35,
+   "overhang": 0.25,
+   "upturn": "upturn",
+   "flare": 0.3,
+   "at": [
+    [
+     "-(span / 2 + side / 2)",
+     "H - 0.6",
+     0,
+     1.5707963
+    ],
+    [
+     "span / 2 + side / 2",
+     "H - 0.6",
+     0,
+     1.5707963
+    ]
+   ]
+  }
+ }
+}

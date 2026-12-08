@@ -1,0 +1,333 @@
+{
+ "name": "Playground",
+ "_about": "THE PLAYGROUND (2026-12-01): a modern town's, its second civic building after the school (periods.json town `civic`; town.js) -- a picket-fenced square of 12 m (components/fence, its gate in the street front), a swing set, a slide and a seesaw (items/toys) on their soft surfacing, a sandpit in its timber kerb (a square `ring`), benches for the parents along the front, a litter bin and a street lamp; the town's children play on the green (tag.js), the parents watch here",
+ "era": "1900-2030",
+ "region": "any",
+ "params": {
+  "detail": 4,
+  "footW": 12.4,
+  "footD": 12.4
+ },
+ "parts": {
+  "fence back": {
+   "type": "component",
+   "use": "components/fence",
+   "params": {
+    "L": 12,
+    "style": "picket",
+    "bay": 1.6,
+    "h": 1.0,
+    "p0": 1,
+    "p1": 1
+   },
+   "at": [
+    [
+     -6.0,
+     0,
+     -6.0,
+     0
+    ]
+   ]
+  },
+  "fence west": {
+   "type": "component",
+   "use": "components/fence",
+   "params": {
+    "L": 12,
+    "style": "picket",
+    "bay": 1.6,
+    "h": 1.0,
+    "p0": 1,
+    "p1": 1
+   },
+   "at": [
+    [
+     -6.0,
+     0,
+     6.0,
+     1.5707963
+    ]
+   ]
+  },
+  "fence east": {
+   "type": "component",
+   "use": "components/fence",
+   "params": {
+    "L": 12,
+    "style": "picket",
+    "bay": 1.6,
+    "h": 1.0,
+    "p0": 1,
+    "p1": 1
+   },
+   "at": [
+    [
+     6.0,
+     0,
+     6.0,
+     1.5707963
+    ]
+   ]
+  },
+  "fence front west": {
+   "type": "component",
+   "use": "components/fence",
+   "params": {
+    "L": 5.2,
+    "style": "picket",
+    "bay": 1.6,
+    "h": 1.0,
+    "p0": 1,
+    "p1": 1
+   },
+   "at": [
+    [
+     -6.0,
+     0,
+     6.0,
+     0
+    ]
+   ]
+  },
+  "fence front east": {
+   "type": "component",
+   "use": "components/fence",
+   "params": {
+    "L": 5.2,
+    "style": "picket",
+    "bay": 1.6,
+    "h": 1.0,
+    "p0": 1,
+    "p1": 1
+   },
+   "at": [
+    [
+     0.8,
+     0,
+     6.0,
+     0
+    ]
+   ]
+  },
+  "surfacing": {
+   "type": "box",
+   "width": 11.6,
+   "length": 5.0,
+   "height": 0.04,
+   "at": [
+    [
+     0,
+     0,
+     -3.3,
+     0
+    ]
+   ]
+  },
+  "path": {
+   "type": "box",
+   "width": 1.6,
+   "length": 5.0,
+   "height": 0.04,
+   "at": [
+    [
+     0,
+     0,
+     3.4,
+     0
+    ]
+   ]
+  },
+  "sandpit kerb": {
+   "type": "ring",
+   "count": 4,
+   "polygon": true,
+   "solid": true,
+   "rOuter": 2.2627,
+   "rInner": 1.9799,
+   "y": 0,
+   "height": 0.25,
+   "place": [
+    [
+     -3.0,
+     0,
+     1.6,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "sand": {
+   "type": "box",
+   "width": 2.8,
+   "length": 2.8,
+   "height": 0.15,
+   "at": [
+    [
+     -3.0,
+     0,
+     1.6,
+     0
+    ]
+   ]
+  },
+  "swings": {
+   "type": "item",
+   "item": "items/toys/swing-set",
+   "solid": false,
+   "at": [
+    [
+     -3.0,
+     0,
+     -3.6,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "slide": {
+   "type": "item",
+   "item": "items/toys/slide",
+   "solid": false,
+   "at": [
+    [
+     2.6,
+     0,
+     -3.6,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "seesaw": {
+   "type": "item",
+   "item": "items/toys/seesaw",
+   "solid": false,
+   "at": [
+    [
+     3.2,
+     0,
+     1.4,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "benches": {
+   "type": "item",
+   "item": "items/modern/street/bench",
+   "solid": false,
+   "at": [
+    [
+     -3.6,
+     0,
+     4.9,
+     90,
+     0,
+     0
+    ],
+    [
+     3.6,
+     0,
+     4.9,
+     90,
+     0,
+     0
+    ]
+   ]
+  },
+  "bin": {
+   "type": "item",
+   "item": "items/modern/street/litter-bin",
+   "solid": false,
+   "at": [
+    [
+     5.2,
+     0,
+     5.2,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "lamp": {
+   "type": "item",
+   "item": "items/modern/street/street-lamp",
+   "solid": false,
+   "at": [
+    [
+     -5.3,
+     0,
+     5.3,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "parents": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -1.2,
+     0,
+     -1.6,
+     3.14159265
+    ],
+    [
+     1.4,
+     0,
+     0.4,
+     0.6
+    ]
+   ],
+   "data": {
+    "pose": "stand"
+   }
+  },
+  "sitting": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -3.6,
+     0.45,
+     4.9,
+     3.14159265
+    ],
+    [
+     3.6,
+     0.45,
+     4.9,
+     3.14159265
+    ]
+   ],
+   "data": {
+    "pose": "sit"
+   }
+  }
+ },
+ "build": [
+  "fence back",
+  "fence west",
+  "fence east",
+  "fence front west",
+  "fence front east",
+  "surfacing",
+  "path",
+  "sandpit kerb",
+  "sand",
+  "swings",
+  "slide",
+  "seesaw",
+  "benches",
+  "bin",
+  "lamp",
+  "parents",
+  "sitting"
+ ]
+}

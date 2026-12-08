@@ -18,11 +18,8 @@
 //            sailing lanes over deep water
 // Game frame: x east, z SOUTH (the river runs east along z = riverZ(x), the town south of it), y up. Metres.
 import { rng } from "./rng.js";
+import { clamp, TAU, smooth01 as smooth, lerp as mix } from "./num.js";
 
-const TAU = Math.PI * 2;
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const smooth = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
-const mix = (a, b, t) => a + (b - a) * t;
 // (smooth value noise, 1-D and 2-D, -1..1)
 const hash = (i, j, s) => { let h = Math.imul(i, 374761393) + Math.imul(j, 668265263) + Math.imul(s, 2246822519); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 2147483648 - 1; };
 const noise2 = (x, z, s) => {
@@ -554,8 +551,10 @@ function seawardOutside(D, x, z) {
 
 // THE WATER SHEET's extra numbers for the renderer (index.html mapWater): for each vertex [x, y, z] of the sheet, how
 // much it is open water (0 river, stream, moat; 1 sea or lake) and how deep (its y less the ground; < 0 on the dry ring)
-export function openWaterAttributes(M, pos) {
-  const D = M.sea, g = groundOf(M), nv = pos.length / 3, open = new Float32Array(nv), depth = new Float32Array(nv), surf = new Float32Array(nv);
+// (`ground`: the game's own ground where it has one -- the map's raw land lacks the town's earthworks, and a dredged
+//  berth under a quay read as a beach: its water took the shallows' sandy look in a pale slab along the quay)
+export function openWaterAttributes(M, pos, ground = null) {
+  const D = M.sea, g = ground ?? groundOf(M), nv = pos.length / 3, open = new Float32Array(nv), depth = new Float32Array(nv), surf = new Float32Array(nv);
   const { n, res, x0, z0 } = M;
   for (let v = 0; v < nv; v++) {
     const x = pos[v * 3], y = pos[v * 3 + 1], z = pos[v * 3 + 2];

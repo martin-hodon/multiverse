@@ -75,6 +75,18 @@ its rider's poses, resuming its deterministic wandering for everyone when
 dismounted. Doors/windows (`door`) and the environment switches (`env`)
 are broadcast as before.
 
+A peer at the wheel of a modern car adds `ci` (the car's index in
+`traffic.cars`, the same on every client: the traffic is built from the
+town's seed) and `car`, its state (`traffic.state`: position, heading,
+velocity, turn rate, steer, brake lamps). Every other client puts that car
+in driving.js's `remote` mode: it is eased onto the latest state and carried
+on by its velocity between ops, its own driver figure gives way to the
+peer's avatar on the seat, and nobody else can get into it. In crashes it is
+immovable on the other clients (as a lane car is): the driver's own client
+alone works out what a crash does to it. When the peer gets out (`ci` -1, or
+gone) it stands where they left it. The traffic's lane cars and knocked
+props are not synchronized: each client's own, like the herds.
+
 ## UI
 
 Press **M** for the panel (bottom right). Host: *create invite* → send the

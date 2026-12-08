@@ -452,8 +452,14 @@ TENT_POLES = {"kind": "item", "name": "Tent poles", "category": "components", "e
                          "around": {"n": "n", "r": 0, "plane": "xz"}}]}
 
 
+# (the houses homes.py builds again, room by room -- their entries here are the old shells, kept for the record and
+#  never written over homes.py's)
+REBUILT = {"minka", "indian-hut", "izba", "greek-house", "egyptian-house", "maya-house", "viking-longhouse", "blackhouse", "iroquois-longhouse", "roundhouse", "yurt", "tipi", "pit-house", "crannog", "stilt-house", "rondavel", "siheyuan", "domus", "courtyard-house", "haveli", "pueblo", "hogan", "igloo", "wigwam", "beehive-hut", "bedouin-tent", "bell-tent", "pavilion", "marquee", "wedge-tent", "roman-tent"}
+
+
 def main():
     for key, (name, era, region, about, parts, rules, params, stone) in DWELLINGS.items():
+        if key in REBUILT: continue
         for v in parts.values():   # (windows of these times and places are shutters, lattices, paper or a plain hole -- not glass)
             if v.get("type") in ("enclosure", "ring", "court"): v.setdefault("glass", False)
         write(ARCH, "dwellings/" + key, {"name": name, "_about": f"{about.upper()[:1]}{about[1:]} ({region}, {era})", "era": era, "region": region,
@@ -469,7 +475,8 @@ def main():
         pos = index["categories"].index(cats["Village"]) + 1
         index["categories"].insert(pos, {"name": "Dwellings", "kind": "building", "paths": []})
         cats = {c["name"]: c for c in index["categories"]}
-    cats["Dwellings"]["paths"] = ["architecture/dwellings/" + k for k in DWELLINGS]
+    own = ["architecture/dwellings/" + k for k in DWELLINGS]   # (its own first; another generator's -- modern.py -- kept after them)
+    cats["Dwellings"]["paths"] = own + [p for p in cats["Dwellings"]["paths"] if p not in own]
     fins = cats["Finishes"]["paths"]
     fins += [p for p in ("finishes/" + k for k in DWELLINGS) if p not in fins]
     comps = cats["Items: components"]["paths"]

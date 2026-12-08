@@ -38,6 +38,7 @@ The pieces (sizes are working figures, not one surveyed harbour; the sources eac
     customs-house   the harbour office: two storeys, an arcade on the quay, a hipped roof
 """
 import json, math, os
+from parts import at, box, col, item, marker
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -54,17 +55,12 @@ def write(path, doc):
 
 
 def r4(v): return round(v, 4)
-def at(*pts): return [list(p) if len(p) == 4 else [*p, 0] for p in pts]
-def box(w, l, h, *pts, **k): return {"type": "box", "width": w, "length": l, "height": h, "at": at(*pts), **k}
-def col(r, h, *pts, sides=8, **k): return {"type": "column", "radius": r, "height": h, "sides": sides, "at": at(*pts), **k}
 def prism(plan, h, *pts, **k): return {"type": "prism", "plan": plan, "height": h, "at": at(*pts), **k}
 def bars(w, lines=None, paths=None, pos=None, closed=False, **k):
     pts = [] if pos is None else ([pos] if not isinstance(pos[0], (list, tuple)) else pos)
     d = {"type": "bars", "w": w, **({"lines": lines} if lines else {}), **({"paths": paths} if paths else {}), "at": at(*pts) if pts else [[0, 0, 0, 0]], **k}
     if closed: d["closed"] = True
     return d
-def marker(role, *pts, repeat=None, **data): return {"type": "marker", "role": role, "at": at(*pts), "data": data, **({"repeat": repeat} if repeat else {})}
-def item(path, *pts, **k): return {"type": "item", "item": path, "at": at(*pts), **k}
 def comp(use, *pts, params=None, **k): return {"type": "component", "use": use, "at": at(*pts), **({"params": params} if params else {}), **k}
 def roof(form, w, l, pitch, *pts, over=0.3, **k): return {"type": "roof", "form": form, "width": w, "length": l, "pitch": pitch, "overhang": over, "at": at(*pts), **k}
 def cone(r, rise, *pts, sides=16, profile="trigonal", **k):

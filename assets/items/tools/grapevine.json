@@ -1,0 +1,157 @@
+{
+ "kind": "item",
+ "name": "Grapevine",
+ "category": "plant/crop",
+ "era": "-4000-2030",
+ "region": "the Mediterranean, Europe, the Near East",
+ "_about": "a GRAPEVINE of a vineyard row, trained on its stake: a gnarled trunk, two arms along the row, the leafy canopy over them, bunches of grapes hanging beneath (village/vineyard plants it in rows)",
+ "params": {
+  "h": {
+   "pick": [
+    1.2,
+    1.3,
+    1.4
+   ]
+  },
+  "lean": {
+   "pick": [
+    -8,
+    -3,
+    4,
+    9
+   ]
+  }
+ },
+ "materials": {
+  "stake": {
+   "pick": [
+    "oak-grey",
+    "pine"
+   ]
+  },
+  "trunk": "#5e4a36",
+  "leaf": {
+   "pick": [
+    "#4f7a2c",
+    "#5a8530",
+    "#46702a"
+   ]
+  },
+  "grape": "#3e2140"
+ },
+ "parts": [
+  {
+   "id": "stake",
+   "type": "rod",
+   "material": "stake",
+   "from": [
+    0,
+    0,
+    0.08
+   ],
+   "to": [
+    0,
+    "h + 0.25",
+    0.08
+   ],
+   "r": 0.022,
+   "sides": 5
+  },
+  {
+   "id": "trunk",
+   "type": "rod",
+   "material": "trunk",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "h * 0.75",
+    0
+   ],
+   "r": 0.045,
+   "sides": 6,
+   "at": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    "lean"
+   ]
+  },
+  {
+   "id": "arms",
+   "type": "rod",
+   "material": "trunk",
+   "from": [
+    0,
+    "h * 0.72",
+    0
+   ],
+   "to": [
+    "0.5 * cos(i * 3.14159)",
+    "h * 0.8",
+    0
+   ],
+   "r": 0.025,
+   "sides": 5,
+   "each": 2
+  },
+  {
+   "id": "canopy",
+   "type": "sphere",
+   "material": "leaf",
+   "r": 0.38,
+   "sides": 7,
+   "at": [
+    "0.32 * cos(i * 3.14159)",
+    "h * 0.95",
+    0
+   ],
+   "stretch": [
+    1.1,
+    0.7,
+    0.8
+   ],
+   "each": 2
+  },
+  {
+   "id": "crown",
+   "type": "sphere",
+   "material": "leaf",
+   "r": 0.3,
+   "sides": 7,
+   "at": [
+    0,
+    "h * 1.08",
+    0
+   ],
+   "stretch": [
+    1,
+    0.7,
+    0.9
+   ]
+  },
+  {
+   "id": "bunches",
+   "type": "sphere",
+   "material": "grape",
+   "r": 0.07,
+   "sides": 6,
+   "at": [
+    "0.42 * cos(i * 2.1) ",
+    "h * 0.68",
+    "0.18 * sin(i * 1.7)"
+   ],
+   "stretch": [
+    0.8,
+    1.5,
+    0.8
+   ],
+   "each": 4
+  }
+ ]
+}

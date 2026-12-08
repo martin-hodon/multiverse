@@ -3,9 +3,9 @@
 //   { type: "voice", voice }          who speaks (rebuilds the tube: a different head is a different pipe)
 //   { type: "art", art }              where the articulators are
 //   { type: "source", f0, rest, pressure, on }   the folds and the lungs
-import { Tube, ACOUSTICS } from "./tract/acoustics.js";
+import {  ACOUSTICS } from "./tract/acoustics.js";
 import { Glottis, GLOTTIS, CM_H2O } from "./tract/glottis.js";
-import { ANATOMY, ARTICULATORS, areaFunction, toSections, neutral, clampArt } from "./tract/anatomy.js";
+import { ANATOMY,  areaFunction, toSections, neutral, clampArt } from "./tract/anatomy.js";
 import { anatomyFor, tubeFor, OUTPUT } from "./tract/synth.js";
 
 const merge = (dst, src) => { for (const [k, v] of Object.entries(src)) { if (v && typeof v === "object" && !Array.isArray(v) && dst[k] && typeof dst[k] === "object") merge(dst[k], v); else dst[k] = v; } };

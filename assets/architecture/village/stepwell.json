@@ -1,0 +1,277 @@
+{
+ "name": "Stepwell",
+ "_about": "THE STEPWELL (2026-12-01): the baoli of India's dry west, as at Abhaneri's Chand Baori -- a square pit cut down to the water table, its sides stepped in six terraces 0.6 m each, every ring 0.4 m narrower, to the pool 3.8 m below the paving; a chhatri on the back of its rim; a woman drawing water at the top, a bather at the bottom -- each terrace one square `ring` (count 4, polygon: rOuter and rInner the corners' radii, half-side x sqrt 2) (periods.json town `civic`: the Indian town's; site.dig opens the ground over the pit)",
+ "era": "600-1950",
+ "region": "India",
+ "site": {
+  "origin": true,
+  "dig": [
+   [
+    -3.0,
+    -3.0,
+    3.0,
+    3.0
+   ]
+  ]
+ },
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "paving": {
+   "type": "ring",
+   "count": 4,
+   "polygon": true,
+   "solid": true,
+   "rInner": 4.2426,
+   "rOuter": 5.6569,
+   "y": 0.0,
+   "height": 0.2,
+   "place": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "terrace 1": {
+   "type": "ring",
+   "count": 4,
+   "polygon": true,
+   "solid": true,
+   "rInner": 3.677,
+   "rOuter": 4.2426,
+   "y": -3.8,
+   "height": 3.4,
+   "place": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "terrace 2": {
+   "type": "ring",
+   "count": 4,
+   "polygon": true,
+   "solid": true,
+   "rInner": 3.1113,
+   "rOuter": 3.677,
+   "y": -3.8,
+   "height": 2.8,
+   "place": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "terrace 3": {
+   "type": "ring",
+   "count": 4,
+   "polygon": true,
+   "solid": true,
+   "rInner": 2.5456,
+   "rOuter": 3.1113,
+   "y": -3.8,
+   "height": 2.2,
+   "place": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "terrace 4": {
+   "type": "ring",
+   "count": 4,
+   "polygon": true,
+   "solid": true,
+   "rInner": 1.9799,
+   "rOuter": 2.5456,
+   "y": -3.8,
+   "height": 1.6,
+   "place": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "terrace 5": {
+   "type": "ring",
+   "count": 4,
+   "polygon": true,
+   "solid": true,
+   "rInner": 1.4142,
+   "rOuter": 1.9799,
+   "y": -3.8,
+   "height": 1.0,
+   "place": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "terrace 6": {
+   "type": "ring",
+   "count": 4,
+   "polygon": true,
+   "solid": true,
+   "rInner": 0.8485,
+   "rOuter": 1.4142,
+   "y": -3.8,
+   "height": 0.4,
+   "place": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "pool floor": {
+   "type": "box",
+   "width": 1.2,
+   "length": 1.2,
+   "height": 0.05,
+   "at": [
+    [
+     0,
+     -3.8,
+     0,
+     0
+    ]
+   ]
+  },
+  "water": {
+   "type": "marker",
+   "role": "flow",
+   "at": [
+    [
+     0,
+     -3.6,
+     0,
+     0
+    ]
+   ],
+   "data": {
+    "kind": "sheet",
+    "r": 0.6,
+    "h": 0.6
+   }
+  },
+  "back paving": {
+   "type": "box",
+   "width": 3.2,
+   "length": 2.0,
+   "height": 0.2,
+   "walked": true,
+   "at": [
+    [
+     0,
+     0,
+     -5.0,
+     0
+    ]
+   ]
+  },
+  "chhatri": {
+   "type": "component",
+   "use": "components/chhatri",
+   "params": {
+    "r": 1.0,
+    "floor": 1
+   },
+   "at": [
+    [
+     0,
+     0.2,
+     -5.0,
+     0
+    ]
+   ]
+  },
+  "jar": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
+   "solid": false,
+   "at": [
+    [
+     1.2,
+     0.2,
+     3.6,
+     0
+    ]
+   ]
+  },
+  "drawing": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     0,
+     0.2,
+     3.5,
+     3.14159265
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  },
+  "bather": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     0,
+     -3.4,
+     0.8,
+     3.14159265
+    ]
+   ],
+   "data": {
+    "pose": "stand"
+   }
+  }
+ },
+ "build": [
+  "paving",
+  "terrace 1",
+  "terrace 2",
+  "terrace 3",
+  "terrace 4",
+  "terrace 5",
+  "terrace 6",
+  "pool floor",
+  "water",
+  "back paving",
+  "chhatri",
+  "jar",
+  "drawing",
+  "bather"
+ ]
+}

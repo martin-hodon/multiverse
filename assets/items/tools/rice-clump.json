@@ -1,0 +1,74 @@
+{
+ "kind": "item",
+ "name": "Rice clump",
+ "category": "plant/crop",
+ "era": "-7000-2030",
+ "region": "China, Japan, Korea, India, Southeast Asia",
+ "_about": "a CLUMP OF RICE as transplanted into the paddy: a fan of slender blades out of the water, a few drooping panicles when ripe (village/paddy sets them in rows)",
+ "params": {
+  "h": {
+   "pick": [
+    0.6,
+    0.7,
+    0.8
+   ]
+  },
+  "ripe": {
+   "pick": [
+    0,
+    1
+   ]
+  }
+ },
+ "materials": {
+  "blade": {
+   "pick": [
+    "#5a9a3a",
+    "#6aa83e",
+    "#7aa848"
+   ]
+  },
+  "grain": "#c8b060"
+ },
+ "parts": [
+  {
+   "id": "blades",
+   "type": "rod",
+   "material": "blade",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    "0.12 * cos(i * 1.2566)",
+    "h",
+    "0.12 * sin(i * 1.2566)"
+   ],
+   "r": 0.006,
+   "sides": 3,
+   "each": 5
+  },
+  {
+   "id": "panicles",
+   "type": "rod",
+   "material": "grain",
+   "from": [
+    "0.1 * cos(i * 2.094)",
+    "h * 0.95",
+    "0.1 * sin(i * 2.094)"
+   ],
+   "to": [
+    "0.2 * cos(i * 2.094)",
+    "h * 0.8",
+    "0.2 * sin(i * 2.094)"
+   ],
+   "r": 0.012,
+   "sides": 3,
+   "each": 3,
+   "when": {
+    "ripe": 1
+   }
+  }
+ ]
+}

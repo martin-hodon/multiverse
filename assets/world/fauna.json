@@ -1,0 +1,90 @@
+{
+  "_about": "THE ANIMALS OF A WORLD (fauna.js faunaCast; index.html CAST), by its period's REGION. Until 2026-11-25 every world had every species -- 130 of them, a sculpted body each, ~840 MB of skinned geometry and a third of the game's memory; a Maya town had kangaroos, giant pandas and penguins. Now a world has its region's FARM animals, all of them; a share of its WILD ones (`cap.wild`, picked by the town's seed, so two towns of a period differ); a few of its MYTH beasts (`cap.myth`); and a few of DEEP time (`cap.deep`: dinosaurs and the other prehistoric beasts, which every multiverse keeps a corner for -- the monster fence). A period names its region and may change the caps or add species of its own (`periods`). An animal only the catalogue has (assets/creatures, not species.js SPECIES) is built when a world casts it (2026-11-30: the otter, the jackal, the macaque, the puma...). The climate's own extras (the fennec, the herps) and a sea world's puffins stay as index.html places them. ?fauna=all: every species, as before; ?species=a,b: just those. (2026-11-30: the goat, the donkey and the water buffalo, long in the catalogue, now farm animals where they were kept -- the buffalo in India, China and the Islamic near east; the llama waits for an Andean period.)",
+  "cap": {"wild": 16, "myth": 2, "deep": 2},
+  "deep": ["tyrannosaur", "carnotaurus", "allosaurus", "dilophosaurus", "pachycephalosaurus", "triceratops", "styracosaurus", "diabloceratops", "stegosaurus", "ankylosaurus", "diplodocus", "parasaurolophus", "smilodon", "uintatherium", "brontotherium", "elasmotherium", "dimetrodon", "desmatosuchus"],
+  "regions": {
+    "europe": {
+      "_about": "temperate Europe: the medieval, industrial and modern towns",
+      "farm": ["chicken", "rooster", "dog", "cat", "horse", "cow", "ox", "sheep", "ram", "pig", "duck", "goat", "donkey", "goose"],
+      "wild": ["hare", "fox", "deer", "boar", "wolf", "bear", "badger", "weasel", "hedgehog", "beaver", "lynx", "owl", "tawny owl", "woodpecker", "eagle", "heron", "swan", "bat", "frog", "snake", "wall lizard", "rat", "hoopoe", "chamois", "ibex", "spider", "turtle", "bison", "otter", "polecat", "marmot", "dormouse", "shrew", "vole", "stork", "buzzard", "magpie", "jay", "kingfisher", "lapwing", "partridge", "pheasant", "viper", "grass-snake", "slowworm"],
+      "myth": ["dragon", "red dragon", "black dragon", "gold dragon", "wyvern", "drake", "unicorn", "griffin", "angel", "demon", "wolfman", "catman"]
+    },
+    "north": {
+      "_about": "the northern forest and steppe: Old Russia",
+      "farm": ["chicken", "rooster", "dog", "cat", "horse", "cow", "ox", "sheep", "ram", "pig", "duck", "goat", "pony", "goose"],
+      "wild": ["hare", "fox", "deer", "boar", "wolf", "bear", "badger", "weasel", "hedgehog", "beaver", "lynx", "moose", "reindeer", "bison", "owl", "tawny owl", "woodpecker", "eagle", "heron", "swan", "bat", "frog", "snake", "rat", "wolverine", "muskox", "otter", "marmot", "capercaillie", "black-grouse", "raven", "crane"],
+      "myth": ["frost dragon", "hydra", "drake", "wyvern", "bearman", "wolfman", "demon"]
+    },
+    "mediterranean": {
+      "_about": "the Mediterranean: Greece, Rome, Byzantium",
+      "farm": ["chicken", "rooster", "dog", "cat", "horse", "cow", "ox", "sheep", "ram", "pig", "duck", "goat", "donkey"],
+      "wild": ["hare", "fox", "deer", "boar", "wolf", "bear", "hedgehog", "weasel", "owl", "eagle", "vulture", "ibex", "chamois", "wall lizard", "snake", "turtle", "scorpion", "spider", "frog", "heron", "flamingo", "hoopoe", "bat", "rat", "pelican", "jackal", "polecat", "dormouse", "otter", "stork", "bee-eater", "roller", "partridge", "egyptian-vulture", "viper", "chameleon", "gecko"],
+      "myth": ["pegasus", "griffin", "centaur", "minotaur", "cerberus", "hydra", "sphinx", "manticore", "drider"]
+    },
+    "nile": {
+      "_about": "the Nile: Egypt (no hens yet -- they came late; the geese of the paintings are ducks here)",
+      "farm": ["dog", "cat", "horse", "cow", "ox", "sheep", "ram", "pig", "duck", "goat", "donkey", "goose", "guineafowl"],
+      "wild": ["ibis", "crocodile", "hippo", "lion", "leopard", "baboon", "oryx", "hyena", "vulture", "flamingo", "heron", "pelican", "spoonbill", "crowned crane", "snake", "scorpion", "frog", "hoopoe", "ostrich", "giraffe", "fox", "hare", "bat", "rat", "turtle", "jackal", "jerboa", "gerbil", "hyrax", "stork", "egyptian-vulture", "kingfisher", "shoebill", "cormorant", "cobra", "monitor", "chameleon"],
+      "myth": ["sphinx", "griffin", "catman"]
+    },
+    "neareast": {
+      "_about": "the Near East: the Islamic Golden Age, the Ottomans (no pigs in the yards)",
+      "farm": ["chicken", "rooster", "dog", "cat", "horse", "cow", "ox", "sheep", "ram", "duck", "camel", "bactrian", "goat", "donkey", "water buffalo"],
+      "wild": ["oryx", "ibex", "hyena", "lion", "leopard", "wolf", "fox", "hare", "boar", "bear", "hedgehog", "porcupine", "vulture", "eagle", "owl", "hoopoe", "peacock", "flamingo", "pelican", "heron", "scorpion", "snake", "wall lizard", "turtle", "frog", "bat", "rat", "spider", "ostrich", "jackal", "hyrax", "jerboa", "gerbil", "cheetah", "stork", "bustard", "bee-eater", "partridge", "raven", "viper", "gecko", "monitor"],
+      "myth": ["manticore", "griffin", "demon", "angel", "dragon", "sphinx"]
+    },
+    "india": {
+      "_about": "India (the manticore is Ctesias' beast of India; the hydra stands in for the many-headed naga)",
+      "farm": ["chicken", "rooster", "dog", "cat", "horse", "cow", "ox", "sheep", "ram", "duck", "camel", "goat", "donkey", "water buffalo"],
+      "wild": ["elephant", "tiger", "leopard", "cervicapra", "peacock", "rhinoceros", "crocodile", "snake", "hornbill", "parrot", "flamingo", "pelican", "heron", "bear", "boar", "deer", "hyena", "pangolin", "bat", "frog", "scorpion", "turtle", "wolf", "fox", "vulture", "eagle", "owl", "porcupine", "rat", "spider", "hoopoe", "macaque", "cheetah", "jackal", "otter", "crane", "roller", "kingfisher", "cormorant", "cobra", "python", "monitor", "gecko"],
+      "myth": ["hydra", "manticore", "griffin", "demon"]
+    },
+    "china": {
+      "_about": "China",
+      "farm": ["chicken", "rooster", "dog", "cat", "horse", "cow", "ox", "sheep", "ram", "pig", "duck", "bactrian", "goat", "donkey", "water buffalo", "goose"],
+      "wild": ["giantpanda", "redpanda", "tiger", "leopard", "deer", "boar", "bear", "wolf", "fox", "hare", "bat", "frog", "snake", "turtle", "hedgehog", "porcupine", "weasel", "badger", "owl", "eagle", "heron", "swan", "lynx", "peacock", "pangolin", "rat", "hoopoe", "woodpecker", "macaque", "otter", "crane", "magpie", "pheasant", "kingfisher", "cormorant", "gecko"],
+      "myth": ["chinese dragon", "azure dragon", "imperial dragon", "foxman"]
+    },
+    "japan": {
+      "_about": "Japan (few pigs or sheep in Edo; the fox and the cat beasts for the kitsune and the bakeneko)",
+      "farm": ["chicken", "rooster", "dog", "cat", "horse", "cow", "ox", "duck"],
+      "wild": ["deer", "boar", "bear", "fox", "weasel", "badger", "hare", "wolf", "owl", "tawny owl", "eagle", "heron", "swan", "frog", "snake", "turtle", "bat", "woodpecker", "rat", "spider", "macaque", "otter", "crane", "pheasant", "jay", "kingfisher"],
+      "myth": ["ryu", "chinese dragon", "foxman", "catman"]
+    },
+    "mesoamerica": {
+      "_about": "Mesoamerica: the Maya (no horses, cattle, sheep, pigs or hens before 1500 -- the dog, the turkey, the duck; the leopard in its black coat stands in for the jaguar)",
+      "farm": ["dog", "turkey", "duck"],
+      "wild": ["leopard", "toucan", "parrot", "anteater", "capybara", "crocodile", "snake", "frog", "turtle", "bat", "deer", "hare", "vulture", "eagle", "spoonbill", "flamingo", "heron", "pelican", "skunk", "porcupine", "owl", "spider", "scorpion", "puma", "tapir", "armadillo", "opossum", "raccoon", "coyote", "sloth", "hummingbird", "caracara", "rattlesnake", "boa", "tree-frog"],
+      "myth": ["feathered serpent", "catman"]
+    }
+  },
+  "periods": {
+    "greek": {"region": "mediterranean"},
+    "roman": {
+      "region": "mediterranean",
+      "add": ["lion", "leopard", "peacock"]
+    },
+    "byzantine": {
+      "region": "mediterranean",
+      "myth": ["angel", "demon", "griffin", "dragon", "unicorn", "pegasus"]
+    },
+    "egyptian": {"region": "nile"},
+    "islamic": {"region": "neareast"},
+    "ottoman": {"region": "neareast"},
+    "indian": {"region": "india"},
+    "chinese": {"region": "china"},
+    "japanese": {"region": "japan"},
+    "maya": {"region": "mesoamerica"},
+    "medieval": {"region": "europe"},
+    "russian": {"region": "north"},
+    "industrial": {
+      "region": "europe",
+      "add": ["turkey", "peacock"]
+    },
+    "modern": {
+      "region": "europe",
+      "add": ["turkey"],
+      "cap": {"myth": 1}
+    }
+  }
+}

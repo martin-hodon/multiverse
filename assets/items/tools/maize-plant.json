@@ -1,0 +1,107 @@
+{
+ "kind": "item",
+ "name": "Maize plant",
+ "category": "plant/crop",
+ "era": "-5000-2030",
+ "region": "the Americas; the Mediterranean from 1550",
+ "_about": "a MAIZE PLANT in the milpa: one stalk two metres and more, its long leaves arching out in two ranks up it, an ear or two in its husk at the leaf joints, the tassel on top (village/milpa grows it in hills, beans and squash between)",
+ "params": {
+  "h": {
+   "pick": [
+    1.9,
+    2.1,
+    2.3,
+    2.5
+   ]
+  },
+  "turn": {
+   "pick": [
+    0,
+    37,
+    71,
+    113
+   ]
+  }
+ },
+ "materials": {
+  "stalk": "#7a9a3a",
+  "leaf": "#6a9a32",
+  "husk": "#b8b070",
+  "tassel": "#c8a860"
+ },
+ "parts": [
+  {
+   "id": "stalk",
+   "type": "rod",
+   "material": "stalk",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "h",
+    0
+   ],
+   "r": 0.018,
+   "sides": 5
+  },
+  {
+   "id": "leaves",
+   "type": "box",
+   "material": "leaf",
+   "size": [
+    0.07,
+    0.75,
+    0.006
+   ],
+   "at": [
+    "0.24 * cos(i * 3.14159)",
+    "h * (0.22 + i * 0.13)",
+    0,
+    "turn * 0.3",
+    0,
+    "-62 * cos(i * 3.14159)"
+   ],
+   "each": 5
+  },
+  {
+   "id": "ear",
+   "type": "sphere",
+   "material": "husk",
+   "r": 0.11,
+   "sides": 6,
+   "stretch": [
+    0.35,
+    1,
+    0.35
+   ],
+   "at": [
+    0.05,
+    "h * 0.45",
+    0.03,
+    "turn",
+    0,
+    -14
+   ]
+  },
+  {
+   "id": "tassel",
+   "type": "rod",
+   "material": "tassel",
+   "from": [
+    0,
+    "h",
+    0
+   ],
+   "to": [
+    0,
+    "h + 0.28",
+    0
+   ],
+   "r": 0.012,
+   "sides": 4
+  }
+ ]
+}

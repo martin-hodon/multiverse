@@ -1,0 +1,124 @@
+{
+ "name": "Modern house",
+ "building": "architecture/dwellings/modern-house",
+ "_about": "Modern house: render, brick, larch, slate or gravel, oak and tiled floors",
+ "stone": {
+  "color": "#efebe4",
+  "accent": "#d8d2c8",
+  "pat": "ashlar"
+ },
+ "rules": [
+  {
+   "parts": "roof",
+   "surface": "roof",
+   "pattern": "roofs/slate",
+   "palette": "slate"
+  },
+  {
+   "parts": [
+    "walls 1",
+    "roof"
+   ],
+   "side": "out",
+   "pattern": "timber/planks",
+   "palette": "larch",
+   "turn": 90
+  },
+  {
+   "parts": "walls 0",
+   "side": "out",
+   "below": 0.45,
+   "pattern": "stone/plaster",
+   "palette": "charcoal"
+  },
+  {
+   "parts": [
+    "walls 0",
+    "canopy",
+    "step"
+   ],
+   "side": "out",
+   "pattern": "stone/plaster",
+   "palette": "plaster-white"
+  },
+  {
+   "parts": [
+    "carport posts",
+    "carport beam",
+    "carport roof"
+   ],
+   "pattern": "materials/metal",
+   "palette": "charcoal"
+  },
+  {
+   "parts": "drive",
+   "pattern": "stone/pebbles",
+   "palette": "gravel"
+  },
+  {
+   "parts": "floor living",
+   "surface": "floor",
+   "pattern": "timber/herringbone",
+   "palette": "oak"
+  },
+  {
+   "parts": [
+    "floor hall",
+    "floor 1 hall",
+    "floor 1 bedroom"
+   ],
+   "surface": "floor",
+   "pattern": "timber/boards",
+   "palette": "oak"
+  },
+  {
+   "parts": "floor kitchen",
+   "surface": "floor",
+   "pattern": "floors/terracotta",
+   "palette": "granite"
+  },
+  {
+   "parts": [
+    "floor bath",
+    "floor 1 bath"
+   ],
+   "surface": "floor",
+   "pattern": "floors/terracotta",
+   "palette": "limestone"
+  },
+  {
+   "parts": [
+    "bath bath",
+    "basin bath",
+    "basin wc"
+   ],
+   "pattern": "stone/plaster",
+   "palette": "iron-white"
+  },
+  {
+   "parts": "flight",
+   "pattern": "timber/boards",
+   "palette": "oak"
+  },
+  {
+   "parts": [
+    "partition",
+    "guard",
+    "guard end",
+    "guard 1"
+   ],
+   "pattern": "stone/plaster",
+   "palette": "plaster-white"
+  },
+  {
+   "side": "in",
+   "pattern": "stone/plaster",
+   "palette": "plaster-white"
+  },
+  {
+   "pattern": "stone/plaster",
+   "palette": "plaster-white",
+   "_about": "what no rule above took: the floor slabs' undersides (the ceilings below) and edges, a roof slab's (2026-12-01: finishcheck --bare)"
+  }
+ ]
+}

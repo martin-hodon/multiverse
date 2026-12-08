@@ -6,7 +6,7 @@
 // belly to the bark), the feet on the trunk's surface. Each squirrel runs
 // on the world's fixed tick by its own seeded stream (deterministic, like
 // every wanderer) and is drawn between ticks by the shared tracks.
-import { rng } from "./flora.js";
+import { rng } from "./rng.js";
 
 const RUN = 3.2, CLIMB = 1.1;   // m/s on the ground, up or down a trunk
 const PAUSE_TOP = [2, 7], PAUSE_FOOT = [.6, 2.2];

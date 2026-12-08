@@ -242,6 +242,33 @@ necklace lies on it. The wardrobe's `egyptian` style (linen kilts, chitons cut a
 beast-men theirs), `bare` (nothing: the canon), `hat: "none"`, and the looks (`hair`, `fringe`). Without them a person
 is dressed from the wardrobe by kind (man, woman, boy, girl) from their own seeded stream.
 
+THE PERIOD'S WATCH (2026-12-01): a period may dress its guards and its sentry otherwise -- periods.json town
+`guard: { outfit, kit }`, read once into index.html GUARD_DRESS / GUARD_KIT (without it: `soldier` and items/kits/guard).
+The Greek town's watch is `soldier-greek` (a short madder chiton, clothes/pteruges -- the leather strips -- under
+clothes/cuirass in bronze, sandals, the crested helmet) with items/kits/guard-greek (dory or xiphos, the aspis); the
+Roman's `soldier-roman` (the red tunica, pteruges, the cuirass in `plain:steel`, a belt, sandals, the helmet with a
+scarlet plume) with items/kits/guard-roman (pilum, gladius or spatha behind the scutum). The cuirass is a sleeveless
+bodice to the waist, the pteruges a skirt from it: two garments, so either is worn alone. build/periodcheck.mjs asks
+the outfit, its garments and every kit item to be there.
+The Japanese town's watch is `soldier-japanese` (an indigo kosode, grey trousers, clothes/lamellar -- the do and its
+kusazuri in fabrics/lamellar, black lacquer laced red -- a black sash, the steel cap) with items/kits/guard-japanese
+(yari, naginata or katana, no shield); the Chinese `soldier-chinese` (a red shenyi, black hose, the lamellar coat in
+`lamellar:lamellar-iron` to the knee, laced indigo, boots) with items/kits/guard-chinese (dao or spear behind the rattan
+shield, the guandao, an officer's jian). fabrics/lamellar: plates with rounded corners in rows, each row hung from its
+band of lacing (slot 0 the plates, 1 the lacing, 3 the gaps; palettes lamellar-black, lamellar-iron).
+Every walled period has its watch now (same day): Egypt's spearmen in the linen kilt (spear, axe or javelin behind
+items/shields/egyptian, an oblong of hide), India's in a saffron quilted coat and turban (spear or curved sword, the
+dhal), the Islamic town's in mail over the entari (shamshir, spear or mace, a small round shield), the Ottoman
+janissary in a blue kaftan and the tall white felt cap (musket, sword, spear), the Byzantine klibanion -- the lamellar
+in iron -- over a madder tunica (spear, spatha or mace behind the kite), Russia's in mail (spear, axe, mace, the
+musket), the Maya warrior in the white quilted cotton (the ichcahuipilli: the gambeson in `quilted:undyed`; spear, club
+or javelin behind items/shields/maya), and the industrial town's line infantryman in the scarlet coat with his musket.
+The medieval town keeps `soldier` and items/kits/guard; the modern town has no wall, so no watch.
+Their helmets (same day): clothes/conical-helmet -- the pointed-hat component in steel, its `length` the cone's
+(cranium radii): .8 the Chinese, .85 the Byzantine, 1.0 the Islamic, 1.5 the Russian shishak (a cone 8-15 cm) -- and
+clothes/jingasa, the ashigaru's black lacquered war hat (the brimmed-hat component, a low crown on a broad rim). The
+medieval steel cap stays the medieval watch's.
+
 `assets.html`: **Clothes** -- a garment on the canon's body (a skirted one on a woman), edited live; **Garment
 components** -- a component worn alone; **Wardrobe** -- ten villagers dressed from it; **Patterns / fabrics** -- the
 cloths as a sheet, each in its dyes. `wardrobe.html` is the bench: every garment over a shirt and hose, the kits,

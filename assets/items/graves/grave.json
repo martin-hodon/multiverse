@@ -1,0 +1,817 @@
+{
+ "kind": "item",
+ "name": "Grave",
+ "category": "graves",
+ "era": "-1000-2030",
+ "region": "everywhere",
+ "_about": "a GRAVE of a churchyard, lying west to east, the head at -x: `style` \"stone\" -- a mound and a round-headed headstone; \"cross\" -- a mound and a wooden cross; \"kerb\" -- a stone kerb round a slab, a taller headstone with its cross; and a period's own (village/cemetery, 2026-12-01): \"stele\" -- the Greek and Roman slab with its pediment on a stepped base; \"altar\" -- the Roman altar tomb with its scrolls; \"turban\" -- the Ottoman headstone crowned with a carved turban, its footstone, the kerb; \"haka\" -- the Japanese family stone, base, middle stone and pillar on its plot; \"mqabriya\" -- the older Islamic world's (Cairo, al-Andalus, the Maghreb): a kerb round the grave, on it the long stepped stone with its ridge, a plain upright at head and foot with a pointed top; \"mound\" -- the Chinese tumulus, its tablet and offering table (village/church's churchyard, south of the nave)",
+ "params": {
+  "style": "stone"
+ },
+ "materials": {
+  "stone": {
+   "pick": [
+    "stone",
+    "marble-grey"
+   ]
+  },
+  "wood": {
+   "pick": [
+    "oak-grey",
+    "oak"
+   ]
+  },
+  "earth": "#5e4a34"
+ },
+ "parts": [
+  {
+   "id": "mound",
+   "type": "sphere",
+   "material": "earth",
+   "r": 1,
+   "sides": 10,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "stretch": [
+    0.95,
+    0.16,
+    0.42
+   ],
+   "when": {
+    "style": "stone"
+   }
+  },
+  {
+   "id": "mound",
+   "type": "sphere",
+   "material": "earth",
+   "r": 1,
+   "sides": 10,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "stretch": [
+    0.95,
+    0.16,
+    0.42
+   ],
+   "when": {
+    "style": "cross"
+   }
+  },
+  {
+   "id": "headstone",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.1,
+    0.62,
+    0.52
+   ],
+   "at": [
+    -1.0,
+    0.31,
+    0
+   ],
+   "when": {
+    "style": "stone"
+   }
+  },
+  {
+   "id": "headstone top",
+   "type": "rod",
+   "material": "stone",
+   "from": [
+    -1.05,
+    0.62,
+    0
+   ],
+   "to": [
+    -0.95,
+    0.62,
+    0
+   ],
+   "r": 0.26,
+   "sides": 12,
+   "when": {
+    "style": "stone"
+   }
+  },
+  {
+   "id": "post",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.07,
+    1.05,
+    0.07
+   ],
+   "at": [
+    -1.0,
+    0.5,
+    0
+   ],
+   "when": {
+    "style": "cross"
+   }
+  },
+  {
+   "id": "arm",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.06,
+    0.07,
+    0.46
+   ],
+   "at": [
+    -1.0,
+    0.78,
+    0
+   ],
+   "when": {
+    "style": "cross"
+   }
+  },
+  {
+   "id": "kerb",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    2.0,
+    0.14,
+    0.08
+   ],
+   "at": [
+    0,
+    0.07,
+    -0.42
+   ],
+   "when": {
+    "style": "kerb"
+   }
+  },
+  {
+   "id": "kerb",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    2.0,
+    0.14,
+    0.08
+   ],
+   "at": [
+    0,
+    0.07,
+    0.42
+   ],
+   "when": {
+    "style": "kerb"
+   }
+  },
+  {
+   "id": "kerb end",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.08,
+    0.14,
+    0.92
+   ],
+   "at": [
+    0.96,
+    0.07,
+    0
+   ],
+   "when": {
+    "style": "kerb"
+   }
+  },
+  {
+   "id": "slab",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    1.84,
+    0.1,
+    0.76
+   ],
+   "at": [
+    0,
+    0.06,
+    0
+   ],
+   "when": {
+    "style": "kerb"
+   }
+  },
+  {
+   "id": "headstone",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.12,
+    0.85,
+    0.6
+   ],
+   "at": [
+    -1.0,
+    0.42,
+    0
+   ],
+   "when": {
+    "style": "kerb"
+   }
+  },
+  {
+   "id": "headstone cross",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.1,
+    0.3,
+    0.08
+   ],
+   "at": [
+    -1.0,
+    0.99,
+    0
+   ],
+   "when": {
+    "style": "kerb"
+   }
+  },
+  {
+   "id": "base",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.62,
+    0.16,
+    0.7
+   ],
+   "at": [
+    -1.0,
+    0.08,
+    0
+   ],
+   "when": {
+    "style": "stele"
+   }
+  },
+  {
+   "id": "step",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.48,
+    0.12,
+    0.6
+   ],
+   "at": [
+    -1.0,
+    0.22,
+    0
+   ],
+   "when": {
+    "style": "stele"
+   }
+  },
+  {
+   "id": "slab",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.12,
+    1.25,
+    0.52
+   ],
+   "at": [
+    -1.0,
+    0.9,
+    0
+   ],
+   "when": {
+    "style": "stele"
+   }
+  },
+  {
+   "id": "pediment",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.16,
+    0.14,
+    0.6
+   ],
+   "at": [
+    -1.0,
+    1.58,
+    0
+   ],
+   "when": {
+    "style": "stele"
+   }
+  },
+  {
+   "id": "acroteria",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.12,
+    0.12,
+    0.12
+   ],
+   "at": [
+    [
+     -1.0,
+     1.71,
+     -0.22
+    ],
+    [
+     -1.0,
+     1.73,
+     0
+    ],
+    [
+     -1.0,
+     1.71,
+     0.22
+    ]
+   ],
+   "when": {
+    "style": "stele"
+   }
+  },
+  {
+   "id": "plinth",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.86,
+    0.18,
+    0.86
+   ],
+   "at": [
+    -1.0,
+    0.09,
+    0
+   ],
+   "when": {
+    "style": "altar"
+   }
+  },
+  {
+   "id": "block",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.7,
+    0.95,
+    0.7
+   ],
+   "at": [
+    -1.0,
+    0.655,
+    0
+   ],
+   "when": {
+    "style": "altar"
+   }
+  },
+  {
+   "id": "cornice",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.84,
+    0.12,
+    0.84
+   ],
+   "at": [
+    -1.0,
+    1.19,
+    0
+   ],
+   "when": {
+    "style": "altar"
+   }
+  },
+  {
+   "id": "scrolls",
+   "type": "rod",
+   "material": "stone",
+   "from": [
+    -1.0,
+    1.32,
+    -0.4
+   ],
+   "to": [
+    -1.0,
+    1.32,
+    0.4
+   ],
+   "r": 0.08,
+   "sides": 10,
+   "at": [
+    [
+     -0.3,
+     0,
+     0
+    ],
+    [
+     0.3,
+     0,
+     0
+    ]
+   ],
+   "when": {
+    "style": "altar"
+   }
+  },
+  {
+   "id": "kerb",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    1.9,
+    0.2,
+    0.5
+   ],
+   "at": [
+    0,
+    0.1,
+    0
+   ],
+   "when": {
+    "style": "turban"
+   }
+  },
+  {
+   "id": "headstone",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.1,
+    1.15,
+    0.28
+   ],
+   "at": [
+    -0.92,
+    0.78,
+    0
+   ],
+   "when": {
+    "style": "turban"
+   }
+  },
+  {
+   "id": "turban",
+   "type": "sphere",
+   "material": "stone",
+   "r": 0.19,
+   "sides": 10,
+   "stretch": [
+    1,
+    0.75,
+    1
+   ],
+   "at": [
+    -0.92,
+    1.47,
+    0
+   ],
+   "when": {
+    "style": "turban"
+   }
+  },
+  {
+   "id": "footstone",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.08,
+    0.55,
+    0.24
+   ],
+   "at": [
+    0.92,
+    0.47,
+    0
+   ],
+   "when": {
+    "style": "turban"
+   }
+  },
+  {
+   "id": "plot",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    1.1,
+    0.1,
+    1.1
+   ],
+   "at": [
+    -0.6,
+    0.05,
+    0
+   ],
+   "when": {
+    "style": "haka"
+   }
+  },
+  {
+   "id": "base",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.7,
+    0.22,
+    0.7
+   ],
+   "at": [
+    -0.6,
+    0.21,
+    0
+   ],
+   "when": {
+    "style": "haka"
+   }
+  },
+  {
+   "id": "middle",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.5,
+    0.18,
+    0.5
+   ],
+   "at": [
+    -0.6,
+    0.41,
+    0
+   ],
+   "when": {
+    "style": "haka"
+   }
+  },
+  {
+   "id": "pillar",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.3,
+    0.85,
+    0.3
+   ],
+   "at": [
+    -0.6,
+    0.925,
+    0
+   ],
+   "when": {
+    "style": "haka"
+   }
+  },
+  {
+   "id": "water basin",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.22,
+    0.12,
+    0.3
+   ],
+   "at": [
+    -0.1,
+    0.16,
+    0
+   ],
+   "when": {
+    "style": "haka"
+   }
+  },
+  {
+   "id": "tumulus",
+   "type": "sphere",
+   "material": "earth",
+   "r": 1,
+   "sides": 12,
+   "stretch": [
+    1.05,
+    0.55,
+    1.05
+   ],
+   "at": [
+    0.3,
+    0,
+    0
+   ],
+   "when": {
+    "style": "mound"
+   }
+  },
+  {
+   "id": "tablet",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.12,
+    0.72,
+    0.46
+   ],
+   "at": [
+    -0.85,
+    0.36,
+    0
+   ],
+   "when": {
+    "style": "mound"
+   }
+  },
+  {
+   "id": "offering table",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.32,
+    0.28,
+    0.62
+   ],
+   "at": [
+    -1.2,
+    0.14,
+    0
+   ],
+   "when": {
+    "style": "mound"
+   }
+  },
+  {
+   "id": "kerb",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    2.0,
+    0.18,
+    0.72
+   ],
+   "at": [
+    0,
+    0.09,
+    0
+   ],
+   "when": {
+    "style": "mqabriya"
+   }
+  },
+  {
+   "id": "mqabriya",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    1.7,
+    0.14,
+    0.46
+   ],
+   "at": [
+    0,
+    0.25,
+    0
+   ],
+   "when": {
+    "style": "mqabriya"
+   }
+  },
+  {
+   "id": "mqabriya",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    1.62,
+    0.12,
+    0.3
+   ],
+   "at": [
+    0,
+    0.38,
+    0
+   ],
+   "when": {
+    "style": "mqabriya"
+   }
+  },
+  {
+   "id": "mqabriya ridge",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    1.56,
+    0.13,
+    0.13
+   ],
+   "at": [
+    [
+     0,
+     0.44,
+     0,
+     0,
+     45,
+     0
+    ]
+   ],
+   "when": {
+    "style": "mqabriya"
+   }
+  },
+  {
+   "id": "headstone",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.08,
+    0.62,
+    0.3
+   ],
+   "at": [
+    -0.95,
+    0.49,
+    0
+   ],
+   "when": {
+    "style": "mqabriya"
+   }
+  },
+  {
+   "id": "headstone point",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.08,
+    0.21,
+    0.21
+   ],
+   "at": [
+    [
+     -0.95,
+     0.8,
+     0,
+     0,
+     45,
+     0
+    ]
+   ],
+   "when": {
+    "style": "mqabriya"
+   }
+  },
+  {
+   "id": "footstone",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.07,
+    0.4,
+    0.24
+   ],
+   "at": [
+    0.95,
+    0.38,
+    0
+   ],
+   "when": {
+    "style": "mqabriya"
+   }
+  },
+  {
+   "id": "footstone point",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    0.07,
+    0.17,
+    0.17
+   ],
+   "at": [
+    [
+     0.95,
+     0.58,
+     0,
+     0,
+     45,
+     0
+    ]
+   ],
+   "when": {
+    "style": "mqabriya"
+   }
+  }
+ ]
+}

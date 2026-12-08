@@ -26,7 +26,7 @@
 // and its volume (negative: turned inside out).
 // Headless: build/archcheck.py prints window.__archcheck.
 import { assemble, loadUses } from "./arch/assemble.js";
-import { stairClearance, floating, vaultsRoofed, abutment, lintels } from "./arch/check.js";
+import { stairClearance, floating, vaultsRoofed, abutment, lintels, furnishing } from "./arch/check.js";
 import { finishPieces } from "./arch/finish.js";
 const qp = new URLSearchParams(location.search);
 const fetchAsset = async (p) => (await fetch(`assets/${p}.json`, { cache: "no-store" })).json();
@@ -73,7 +73,8 @@ for (const path of paths) {
     const stairs = stairClearance(asm), floats = [...floating(asm), ...vaultsRoofed(asm), ...abutment(asm), ...lintels(asm)];
     const mesh = qp.get("mesh") ? asm.parts.filter((p) => p.geometry?.index && !p.shell && !p.openBelow && p.kind !== "glass").map(solidity).filter((r) => r.open || r.twice || r.vol < 0) : [];
     const mixed = finishes.has(path) ? finishPieces(asm, finishes.get(path)).mixed.filter((m) => m.minor > +(qp.get("minor") ?? .02)) : [];
-    rows.push({ path, parts: asm.parts.length, tris, verts, stairs, floats, mesh, mixed, ms: Math.round(performance.now() - t0) });
+    const furn = qp.get("furn") === "0" ? [] : furnishing(asm);   // (furniture on no floor, in a wall or another set, in a doorway or a stair's way: arch/room.js)
+    rows.push({ path, parts: asm.parts.length, tris, verts, stairs, floats, mesh, mixed, furn, ms: Math.round(performance.now() - t0) });
   } catch (e) {
     rows.push({ path, error: String(e.message ?? e) });
   }

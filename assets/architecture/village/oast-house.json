@@ -1,0 +1,177 @@
+{
+ "name": "Oast house",
+ "_about": "THE OAST HOUSE (2026-12-01): the hop kiln of the Kent and Sussex farm -- the round brick kiln (the roundel) under its steep cone, the white timber cowl on top turning its back to the wind to draw the heat up through the drying floor; the stowage beside it under a gable roof, where the dried hops were cooled and pressed into long pockets (`pockets`: the farm finish's sacking), its door to the yard (+z). A farm plot (assets/world/farms.json kin `oastHouse`, periods.json industrial `farm`: where the dovecote stood); a worker by the pockets",
+ "era": "1750-1950",
+ "region": "England: Kent, Sussex, Herefordshire",
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "roundel": {
+   "type": "ring",
+   "count": 16,
+   "rOuter": 2.6,
+   "rInner": 2.3,
+   "height": 5.0,
+   "y": 0,
+   "place": [
+    [
+     -3.5,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "cone": {
+   "type": "dome",
+   "sides": 16,
+   "radius": 2.75,
+   "thickness": 0,
+   "head": {
+    "profile": "trigonal",
+    "rise": 4.4
+   },
+   "at": [
+    [
+     -3.5,
+     5.0,
+     0,
+     0
+    ]
+   ]
+  },
+  "cowl": {
+   "type": "box",
+   "width": 0.9,
+   "length": 0.9,
+   "height": 1.3,
+   "at": [
+    [
+     -3.5,
+     8.7,
+     0,
+     0
+    ]
+   ]
+  },
+  "cowl cap": {
+   "type": "dome",
+   "sides": 4,
+   "radius": 0.65,
+   "thickness": 0,
+   "head": {
+    "profile": "trigonal",
+    "rise": 0.5
+   },
+   "at": [
+    [
+     -3.5,
+     10.0,
+     0,
+     0.7853982
+    ]
+   ]
+  },
+  "stowage": {
+   "type": "tiered",
+   "storeys": [
+    {
+     "w": 7.0,
+     "l": 5.6,
+     "h": 4.6
+    }
+   ],
+   "wall": {
+    "t": 0.3
+   },
+   "windows": false,
+   "top": {
+    "form": "gable",
+    "pitch": 45,
+    "overhang": 0.3
+   },
+   "floors": false,
+   "door": {
+    "side": "s",
+    "width": 1.6,
+    "height": 2.4
+   },
+   "at": [
+    [
+     2.0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "pockets": {
+   "type": "item",
+   "item": "items/tools/sack-standing",
+   "solid": false,
+   "at": [
+    [
+     3.6,
+     0,
+     -1.8,
+     0
+    ],
+    [
+     4.2,
+     0,
+     -1.8,
+     0.4
+    ],
+    [
+     4.8,
+     0,
+     -1.6,
+     -0.3
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     2.0,
+     0,
+     2.8,
+     0
+    ]
+   ],
+   "data": {
+    "w": 1.6,
+    "h": 2.4
+   }
+  },
+  "worker": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     3.2,
+     0,
+     -0.8,
+     -1.5707963
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  }
+ },
+ "build": [
+  "roundel",
+  "cone",
+  "cowl",
+  "cowl cap",
+  "stowage",
+  "pockets",
+  "door",
+  "worker"
+ ]
+}

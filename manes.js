@@ -12,6 +12,7 @@ import { setCount } from "./bounds.js";   // (an empty pool not drawn)
 import { thornLattice } from "./thorns.js";
 import { faceMaterial, SHADE } from "./heads.js";
 import { rng1 as rng } from "./rng.js";
+import { vCross as crs } from "./geom.js";
 
 const DEG = Math.PI / 180;
 
@@ -49,7 +50,6 @@ export function maneGeometry(mane, seed = 7) {
 const ICO = (() => { const g = new THREE.IcosahedronGeometry(1, 0), p = g.attributes.position.array, out = [];
                      for (let i = 0; i < p.length; i += 3) out.push([p[i], p[i + 1], p[i + 2]]); g.dispose(); return out; })();
 const nrm3 = (v) => { const l = Math.hypot(...v) || 1; return v.map((x) => x / l); };
-const crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 function tuftLumps(T, { L, r, c, comb, radiusAt, size }, { pos, nor, col, uv, mask }) {
   const shape = T.shape ?? [1.5, 1.05, .7], tone = T.tone ?? .14, sink = T.sink ?? .3;
   T.tufts.forEach(([along, n, sz, from, to], row) => {

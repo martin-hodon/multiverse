@@ -128,6 +128,15 @@ import coconut from "../assets/plants/trees/coconut.json" with { type: "json" };
 import fanpalm from "../assets/plants/trees/fanpalm.json" with { type: "json" };
 import ginkgo from "../assets/plants/trees/ginkgo.json" with { type: "json" };
 import hibiscus from "../assets/plants/trees/hibiscus.json" with { type: "json" };
+import beech from "../assets/plants/trees/beech.json" with { type: "json" };
+import ash from "../assets/plants/trees/ash.json" with { type: "json" };
+import poplar from "../assets/plants/trees/poplar.json" with { type: "json" };
+import fig from "../assets/plants/trees/fig.json" with { type: "json" };
+import fir from "../assets/plants/trees/fir.json" with { type: "json" };
+import cedar from "../assets/plants/trees/cedar.json" with { type: "json" };
+import elm from "../assets/plants/trees/elm.json" with { type: "json" };
+import larch from "../assets/plants/trees/larch.json" with { type: "json" };
+import mulberry from "../assets/plants/trees/mulberry.json" with { type: "json" };
 import bush from "../assets/plants/bush.json" with { type: "json" };
 
 // a definition as written (an asset's JSON) made what the engine reads: its colours numbers, its notes dropped
@@ -140,7 +149,7 @@ export function speciesDef(doc) {
 export const TREES = Object.fromEntries(Object.entries({ oak, birch, pine, spruce, willow, cypress, maple, palm, ceiba, apple, cherry,
   yew, olive, plane, magnolia, oleander, chestnut, baobab, jacaranda, dragon, joshua, acacia, citrus, hydrangea, rhododendron, saguaro,
   linden, tuliptree, araucaria, banana, bamboo, grape, hazel, opuntia, persimmon, paulownia, avocado, cacao, delonix, albizia, kiwi,
-  coconut, fanpalm, ginkgo, hibiscus }).map(([k, d]) => [k, speciesDef(d)]));
+  coconut, fanpalm, ginkgo, hibiscus, beech, ash, poplar, fig, fir, cedar, elm, larch, mulberry }).map(([k, d]) => [k, speciesDef(d)]));
 // A BUSH: a shrub of several stems from the ground; `fruit` names its berries (BUSH_FRUITS) or none
 export const SHRUB = speciesDef(bush);
 export const BUSH_FRUITS = bush.fruits.map((f) => ({ name: f.name, color: parseInt(f.color.slice(1), 16) }));

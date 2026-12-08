@@ -1,0 +1,135 @@
+{
+ "kind": "item",
+ "name": "Obelisk",
+ "category": "monuments",
+ "era": "-2500-today",
+ "region": "Egypt, and Rome after it",
+ "_about": "an OBELISK: one shaft of red granite from Aswan, square and tapering, its tip a pyramidion sheathed in electrum to catch the first sun, on a plinth and a step -- set up in pairs before the temples' gates, and carried off to Rome's circuses and squares after. `H` the shaft",
+ "params": {
+  "H": [
+   7,
+   10
+  ]
+ },
+ "materials": {
+  "stone": "granite-red",
+  "base": "sandstone",
+  "cap": "electrum"
+ },
+ "parts": [
+  {
+   "id": "step",
+   "type": "box",
+   "material": "base",
+   "size": [
+    3.0,
+    0.4,
+    3.0
+   ],
+   "at": [
+    0,
+    0.2,
+    0
+   ]
+  },
+  {
+   "id": "plinth",
+   "type": "box",
+   "material": "base",
+   "size": [
+    2.0,
+    0.6,
+    2.0
+   ],
+   "at": [
+    0,
+    0.7,
+    0
+   ]
+  },
+  {
+   "id": "shaft",
+   "type": "loft",
+   "material": "stone",
+   "round": [
+    0.01,
+    0.01
+   ],
+   "corner": 1,
+   "caps": [
+    true,
+    true
+   ],
+   "stations": [
+    [
+     0,
+     0.6,
+     -0.6,
+     0.6
+    ],
+    [
+     "H * 0.5",
+     0.5,
+     -0.5,
+     0.5
+    ],
+    [
+     "H",
+     0.4,
+     -0.4,
+     0.4
+    ]
+   ],
+   "at": [
+    0,
+    1.0,
+    0,
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "id": "pyramidion",
+   "type": "loft",
+   "material": "cap",
+   "round": [
+    0.005,
+    0.005
+   ],
+   "corner": 1,
+   "caps": [
+    true,
+    true
+   ],
+   "stations": [
+    [
+     0,
+     0.4,
+     -0.4,
+     0.4
+    ],
+    [
+     0.35,
+     0.2,
+     -0.2,
+     0.2
+    ],
+    [
+     0.7,
+     0.01,
+     -0.01,
+     0.01
+    ]
+   ],
+   "at": [
+    0,
+    "1.0 + H",
+    0,
+    0,
+    0,
+    90
+   ]
+  }
+ ]
+}

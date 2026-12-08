@@ -8,8 +8,8 @@
 //   flock.update(t, { dark })
 import * as THREE from "three";
 import { boundTo } from "./bounds.js";
-import { attribute, uniform, vec3, vec4, float, wgslFn, cameraViewMatrix, cameraProjectionMatrix, normalize, cross, sin, smoothstep } from "three/tsl";
-import { rng } from "./flora.js";
+import { attribute, uniform, vec3, vec4, float, wgslFn, cameraViewMatrix, cameraProjectionMatrix, normalize, cross, sin } from "three/tsl";
+import { rng } from "./rng.js";
 
 // where a bird is at time t: the flock's middle wandering over the land, the bird on its own slow loop inside the
 // cloud, the whole cloud warped by a travelling fold and stretched in turn along each axis

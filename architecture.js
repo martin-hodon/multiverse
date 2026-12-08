@@ -122,7 +122,7 @@ import FIN_ULM from "./assets/finishes/ulm.json" with { type: "json" };
 import FIN_ZWINGER from "./assets/finishes/zwinger.json" with { type: "json" };
 import FIN_CORDOBA from "./assets/finishes/cordoba.json" with { type: "json" };
 import FIN_ALHAMBRA from "./assets/finishes/alhambra.json" with { type: "json" };
-import { assemble, registerDocs, docOf, itemOf, ovalOf } from "./arch/assemble.js";   // the COMPONENT engine (arch/): buildings composed from real parts
+import { assemble, registerDocs, docOf, itemOf, itemSplitOf, ovalOf } from "./arch/assemble.js";   // the COMPONENT engine (arch/): buildings composed from real parts
 // the buildings' definitions, with every other asset in the world (assets/, docs/assets.md)
 import ARENA_DOC from "./assets/architecture/arena.json" with { type: "json" };
 import COLOSSEUM_DOC from "./assets/architecture/colosseum.json" with { type: "json" };
@@ -295,9 +295,9 @@ import C_BAB from "./assets/architecture/components/bab.json" with { type: "json
 import C_NASRID_PORTICO from "./assets/architecture/components/nasrid-portico.json" with { type: "json" };
 import C_QUBBA from "./assets/architecture/components/qubba.json" with { type: "json" };
 import C_TORRE from "./assets/architecture/components/torre.json" with { type: "json" };
-import { archRise, archCurve } from "./arch/profiles.js";   // how far a given arch profile rises over its span; its outline
+import { archCurve } from "./arch/profiles.js";   // how far a given arch profile rises over its span; its outline
 import { LIGHT } from "./light.js";
-import { glassMat, archMaterial, placedMaterial, finishTile, finishTilesOf, finishMaterial, glassFinishMaterial, castLightMaterial, woodMaterial, plainStone } from "./archmat.js";   // how its surfaces are shaded (kept apart: the startup cache files geometry by this file's code)
+import { glassMat, archMaterial, placedMaterial, finishTilesOf, finishMaterial, glassFinishMaterial, castLightMaterial, woodMaterial, plainStone } from "./archmat.js";   // how its surfaces are shaded (kept apart: the startup cache files geometry by this file's code)
 export { placedMaterial, finishTilesOf, woodMaterial, plainStone };
 
 
@@ -346,7 +346,7 @@ function finishMeshes(asm, finish, { side, glassColor = 0x4d5f7a } = {}) {
   const pk = pregenOn() ? groupsKey(asm, finish, finishRuleSize, LIGHT.dir) : null;
   const cached = pk && PREGEN.groups.get(pk);
   const groups = cached ? cached.map((g) => ({ ...g, rule: g.rule >= 0 ? finish.rules[g.rule] : null }))
-                        : finishPieces(asm, finish, { sizeOf: finishRuleSize, sun: LIGHT.dir }).groups;
+                        : finishPieces(asm, finish, { sizeOf: finishRuleSize, sun: LIGHT.dir, mix: false }).groups;
   if (pk && !cached && PREGEN.record) recordFor("groups", pk, packGroups(groups, finish));
   // (the generator notes every tile this building's rules draw with -- a material shared with a building made
   //  earlier never asks for its tile again, and the game fetches a building's tiles by this list)
@@ -420,7 +420,7 @@ export function itemBudget(scene, view = null) {
 }
 // (geo: the geometry it is for -- the tile array gives it its slot: archmat.js finishMaterial)
 export const itemMaterial = (m, open = false, geo = null) => finishMaterial({ pattern: m.pattern, palette: m.palette, scale: m.scale, params: m.params, ...(m.opacity < 1 ? { opacity: m.opacity } : {}) }, m.side, open, geo);
-const itemMesh = (g, Mesh = THREE.Mesh, ...rest) => { const geo = itemGeometry(g); return new Mesh(geo, itemMaterial(g.material, false, geo), ...rest); };
+const itemMesh = (g, Mesh = THREE.Mesh, ...rest) => { const geo = itemGeometry(g), m = new Mesh(geo, itemMaterial(g.material, false, geo), ...rest); m.userData.roles = g.roles; m.userData.material = g.material.name; return m; };   // (roles: which parts drew into it -- driving.js finds a car's lamps by them)
 export function itemObject(built) {
   const out = new THREE.Group();
   out.name = built.name ?? "item";
@@ -452,6 +452,12 @@ export function itemObject(built) {
 // an asset without its user changing. `built` is the item as items.js made it (its params, its markers).
 export function itemGroup(path, { seed = 1, params = {}, materials = null } = {}) {
   const built = itemOf({ path, seed, params, materials }), g = itemObject(built);
+  g.userData.built = built;
+  return g;
+}
+// ...or WITH ITS JOINTS, each copy its own (a car you drive: its doors open, its front wheels steer -- userData.setOpen, setDrive)
+export function itemJointed(path, { seed = 1, params = {}, materials = null } = {}) {
+  const built = itemSplitOf({ path, seed, params, materials }), g = itemObject(built);
   g.userData.built = built;
   return g;
 }
@@ -1080,7 +1086,6 @@ export function buildInstanced(def, count) {
 // All lengths in meters; y=0 is the ground. `width`/`length` describe the
 // stylobate (the top platform the columns stand on).
 
-const linspace = (a, b, k) => Array.from({ length: k }, (_, i) => a + (b - a) * i / (k - 1));
 
 // (the old box stairs -- stairSteps, wellRail, stairY -- went with the last code-built buildings that used them: every
 //  stair is an arch flight now, railed by the engine, walked as a slope)
@@ -1180,7 +1185,8 @@ export function archFloorField(name, params = {}, cell = 3) {
     const list = grid.get(key(at(x), at(z)));
     if (!list) return 0;
     out.length = 0;
-    for (const t of list) {
+    for (let li = 0; li < list.length; li++) {   // (by index: an iterator a call was ~450 MB of a town's load churn -- index.html's ground holes ask a million times)
+      const t = list[li];
       // the point inside the triangle's ground projection, by its barycentric coordinates -- then the height
       const ax = tri[t], az = tri[t + 2], bx = tri[t + 3], bz = tri[t + 5], cx = tri[t + 6], cz = tri[t + 8];
       const d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz);
@@ -1191,7 +1197,7 @@ export function archFloorField(name, params = {}, cell = 3) {
       if (w1 < -1e-4 || w0 + w1 > 1.0001) continue;
       const y = w0 * tri[t + 1] + w1 * tri[t + 4] + (1 - w0 - w1) * tri[t + 7];
       let seen = false;
-      for (const q of out) if (Math.abs(q - y) < .06) { seen = true; break; }
+      for (let qi = 0; qi < out.length; qi++) if (Math.abs(out[qi] - y) < .06) { seen = true; break; }
       if (!seen) out.push(y);
     }
     return out.slice();
@@ -1335,17 +1341,6 @@ export function archAccess(name, params = {}, { cell = .25, minArea = 8, probe =
   return { levels: [...levels.values()].sort((a, b) => a.y - b.y).map((l) => ({ y: l.y, area: +l.area.toFixed(1), reached: +l.reached.toFixed(1) })), unreached };
 }
 
-// ---- the amphitheatre, from the COMPONENT engine ---------------------------
-// Verona's arena at its real size (assets/architecture/arena.json): sixty bays of arcade in two storeys, each opening a
-// real one with a barrel vault behind it, a cavea of forty rows on a podium, and the vomitoria and stairs cut
-// through the seating the way the building's own section shows them. None of that is written here -- it is a
-// definition the component engine assembles (buildBuilding, def.arch).
-//   What the VILLAGE needs beside the stone is where you can stand, where the crowd sits, how much ground it
-// takes and where the show happens. All four are read from the definition's OWN numbers (its resolved
-// params), so the floor cannot drift from the stone: change the radius in the JSON and the sand, the seats
-// and the walk follow.
-//   The COLLIDERS are the piers alone -- you walk in through the arches, as you would -- and the seating is
-// not a collider at all: it is a height field, so the slope carries you up it.
 // THE WALLS, READ FROM THE STONE: the collision counterpart of archFloorField. Every near-vertical triangle of the
 // assembled building is sampled on the ground at `cell` spacing, and each cell keeps the heights its walls span
 // (merged into intervals). A walker is blocked where a cell under it has stone between its knees and its head --
@@ -1365,7 +1360,7 @@ export function archWallField(name, params = {}, cell = .2) {
   return (x, z, lo, hi) => {
     const list = cells.get(key(Math.floor(x / cell), Math.floor(z / cell)));
     if (!list) return false;
-    for (const [y0, y1] of list) if (y0 < hi && y1 > lo) return true;
+    for (let i = 0; i < list.length; i++) { const iv = list[i]; if (iv[0] < hi && iv[1] > lo) return true; }   // (by index: asked every step of every walker)
     return false;
   };
 }
@@ -1411,7 +1406,7 @@ function wallCells(asm, cell, key) {
           const ck = key(Math.floor(x / cell), Math.floor(z / cell)), iv = span.get(ck);
           if (!iv) span.set(ck, [x, z, y, y]); else { if (y < iv[2]) iv[2] = y; if (y > iv[3]) iv[3] = y; }
         }
-        for (const [x, z, y0, y1] of span.values()) add(x, z, y0, y1);
+        span.forEach((iv) => add(iv[0], iv[1], iv[2], iv[3]));
       }
     }
   }
@@ -1483,6 +1478,7 @@ export function archBuilding(doc, { name, params = {}, color = 0xdcd4c2, accent 
     ...(life.spins.length ? { spins: life.spins } : {}), ...(life.statues.length ? { statues: life.statues } : {}),
     ...(life.lifts.length ? { lifts: life.lifts } : {}), ...(life.paintings.length ? { paintings: life.paintings } : {}), ...(life.mirrors.length ? { mirrors: life.mirrors } : {}),
     ...(site?.glazed || asm.params?.glazed ? { glazed: true } : {}),   // (its windows' panes are glass, not shutters: a palace's, a merchant's stone house)
+    ...(asm.params?.plate ? { plate: true } : {}),   // (...plate glass, not leaded: a modern house's)
   };
 }
 // A BUILDING'S DOORS (2026-11-02): assets/doors/<its definition>.json says which of its doorways have doors and what
@@ -1595,520 +1591,6 @@ export function colosseum({ name = "Colosseum" } = {}) {
   return { ...b, folkSpots, arena: { r: minor * .9, y: .5 } };   // the demo stages beasts and gladiators on the sand
 }
 
-export function amphitheatre({ name = "Amphitheatre", def = "arena", params = {} } = {}) {
-  const P = archAssembly(def, params).params;
-  const { rOuter, wallT, rOuterInner, rInnerFace, rArena, podium, caveaTop, storeyH, bays } = P;
-  const rWallIn = rOuter - wallT;
-  const parts = [];
-  // the piers of both arcade rings, on both storeys: collider-only (the stone itself is the component engine's)
-  const bayA = 2 * Math.PI / bays, pierW = Math.max(.8, bayA * rOuter - P.openW), pierIn = Math.max(.7, bayA * rOuterInner - P.innerOpenW);
-  for (let s = 0; s < 2; s++) for (let i = 0; i < bays; i++) {
-    // A PIER STANDS BETWEEN TWO BAYS, and a bay is CENTRED on its own angle (assemble.js: bay k sits at
-    // k * 2pi / n), so the stone between them is at the half-angle -- put a collider on the bay's own angle
-    // and it stands in the archway you can see through. And its box must run along the TANGENT, not the
-    // radius, or it lies across both neighbours as well.
-    const a = bayA * (i + .5), deg = -(a * 180 / Math.PI + 90), y = s * storeyH + storeyH / 2;
-    parts.push({ shape: "box", size: [pierW, storeyH, wallT], rot: [0, deg, 0], render: false,
-                 pos: [(rOuter - wallT / 2) * Math.cos(a), y, (rOuter - wallT / 2) * Math.sin(a)], color: 0xd9cdb4 });
-    parts.push({ shape: "box", size: [pierIn, storeyH, P.innerT], rot: [0, deg, 0], render: false,
-                 pos: [(rOuterInner - P.innerT / 2) * Math.cos(a), y, (rOuterInner - P.innerT / 2) * Math.sin(a)], color: 0xd9cdb4 });
-  }
-  // the walk: read from the stone (archFloorField), so the steps, the vaults, the stairs and the decks are
-  // where they are drawn -- and a vomitorium is a hole, not a slope
-  const stone = archFloorField(def, params);
-  const floorY = (x, z) => (Math.hypot(x, z) > rOuter + 3 ? 0 : stone(x, z));
-  const slopeOf = (r) => podium + (r - rArena) * (caveaTop - podium) / (rInnerFace - rArena);   // (the seats, for the crowd below)
-  // the publicum: seated up the cavea, facing the sand, thinning out toward the top
-  //   (every spot is a PERSON, posed and drawn every frame, so a full house is a frame's worth of work all by
-  //    itself: five rows of a scattered crowd read as a crowd and cost a fifth of what a packed bowl would)
-  const folkSpots = [];
-  for (let row = 0; row < 5; row++) {
-    const r = rArena + (rInnerFace - rArena) * (row + 1) / 7, y = slopeOf(r);
-    const n = Math.round(2 * Math.PI * r / 6.5);
-    for (let k = 0; k < n; k++) {
-      if ((row * 5 + k * 3) % 7 < 3) continue;          // a scattered crowd, not a sold-out house
-      const a = 2 * Math.PI * (k + (row % 3) * .33) / n, sx = r * Math.cos(a), sz = r * Math.sin(a);
-      folkSpots.push({ x: sx, y, z: sz, h: Math.atan2(sz, -sx), pose: "sit" });
-    }
-  }
-  return { name, parts, arch: { def, params, side: "double", finish: FINISHES[def] ?? null },   // (its stone: assets/finishes/arena.json)
-           footprint: [2 * rOuter + 6, 2 * rOuter + 6], floorY, folkSpots,
-           arena: { r: rArena * .78, y: 0 } };   // the demo stages beasts and gladiators on the sand
-}
-
-
-// ---- Santa Maria del Fiore, from the COMPONENT engine ----------------------
-// Florence at its real size (assets/architecture/florence.json): a nave of four 20.3m bays, an octagon 45.5m across the
-// flats, Brunelleschi's dome springing from the drum at 54.8m to a crown at 91m with the lantern over it, the
-// three tribunes closing the octagon's other sides, and Giotto's campanile standing clear of the facade with
-// a flight of stairs in each of its five storeys.
-//   The engine builds the STONE -- walls, arcades, vaults, drum, dome, tribunes, tower, stairs. What it has
-// no part for yet is a timber roof, so the nave's and the aisles' are prisms of the village's own kind here,
-// and so are the colliders: a wall you cannot walk through is a box, whatever drew it.
-// (Santa Maria del Fiore is wholly its definition now -- assets/architecture/florence.json, tools/archgen/florence.py:
-//  its pavement, its marble bands and its congregation's pews included)
-
-// ---- generic Gothic cathedral ---------------------------------------------
-// The classic massing, layer by layer: low aisle block + tall clerestory nave
-// + steep great roof; transept crossing it; twin west towers with pyramid
-// spires and corner pinnacles; polygonal apse closing the east end; a fleche
-// over the crossing; buttress rows along the flanks; portal, rose window and
-// lancets as dark inset panels. Facade faces +z, apse -z.
-
-export function gothicCathedral({
-  name,
-  length, bodyW,                     // overall length / nave-plus-aisles width
-  naveW, naveH, ridgeH, aisleH,      // clerestory width, eaves height, roof ridge
-  aisles = 3, aisleH2 = aisleH * 1.3,   // 5 = double aisles: four pier rows, ceilings stepping up to the nave
-  towers = true,                     // false: tower-less west front (Milan), gable facade instead
-  towerW = 0, towerH = 0, spireH = 0,   // the west towers (spireH 0 = flat-topped)
-  transeptW = 0, transeptD = 20, transeptZ = 0,
-  apse = true, fleche = true, flecheH = 40, buttressEvery = 9,
-  pinnacleEvery = 0,                 // >0: a forest of small spires along the aisle cornices
-  stone = 0x8a867c, stoneDark = 0x6e6a61, roofC = 0x565b59,
-  glassC = 0x33415c,                 // stained glass, as a colored panel rather than a hole
-  doorC = 0x4c3a28,                  // wooden doors
-}) {
-  const parts = [];
-  const L2 = length / 2;
-  const roofH = ridgeH - naveH;
-
-  // hollow nave body -- same massing outside, a walkable church inside:
-  // outer aisle walls (split open at the transept crossing), clerestory
-  // walls carried on arcade pier rows, flat ceiling slabs under the
-  // exterior roofs, a sealed east wall behind the apse
-  const bodyL = towers ? length - towerW : length;
-  const zc = towers ? -towerW / 2 : 0;
-  const T = 1.2;                                       // wall thickness
-  const zA = zc - bodyL / 2, zB = zc + bodyL / 2;
-  const gapA = transeptZ - transeptD / 2, gapB = transeptZ + transeptD / 2;
-  const innerA = aisles >= 5 ? aisleH2 : aisleH;      // ceiling of the aisle beside the nave
-  const x2 = (naveW / 2 + bodyW / 2) / 2;             // the outer arcade when double-aisled
-  const winZs = [];                                   // one window bay between each pair of buttresses
-  for (let z = zA + 3 + buttressEvery / 2; z < zB - 3; z += buttressEvery)
-    if (!(transeptW && z > gapA - 1.5 && z < gapB + 1.5)) winZs.push(z);
-  const aWinH = aisleH * .45, aWinY = aisleH * .55 - aWinH / 2;
-  const sideWall = (x, z0, z1) => {                   // aisle wall with its windows truly cut out
-    if (z1 - z0 < .1) return;
-    const mid = (z0 + z1) / 2;
-    const holes = winZs.filter((z) => z > z0 + 1.6 && z < z1 - 1.6).map((z) => [z - mid, aWinY, 2.2, aWinH]);
-    parts.push({ shape: "hwall", size: { w: z1 - z0, h: aisleH, t: T, holes }, pos: [x, 0, mid], rot: [0, -90, 0], color: stone, pat: "gothic" });
-    // ornamental dado band lining the wall's INNER face
-    parts.push({ shape: "box", size: [.1, 3.4, z1 - z0 - .5], pos: [x - Math.sign(x) * (T / 2 + .06), 1.7, mid],
-                 color: 0x9d937e, pat: "ornament", accent: 0x77644a, outline: false });
-  };
-  for (const sx of [-1, 1]) {
-    const wx = sx * (bodyW - T) / 2;
-    if (transeptW) { sideWall(wx, zA, gapA); sideWall(wx, gapB, zB); }
-    else sideWall(wx, zA, zB);
-    // THE ARCADE AND THE CLERESTORY ARE BUILT BY THE COMPONENT ENGINE (assets/architecture/basilica.json, below): real
-    // arches on real piers, with the nave's and the aisles' barrel vaults over them. These two stay as the
-    // COLLIDERS they always were -- a wall with its openings, a pier you cannot walk through -- and are not
-    // drawn, so the walk is unchanged and the church is no longer a flat-ceilinged box.
-    parts.push({ shape: "hwall", render: false, size: { w: bodyL, h: naveH - innerA, t: T,
-                 holes: winZs.map((z) => [z - zc, (naveH - innerA) * .3, 2.2, (naveH - innerA) * .5]) },
-                 pos: [sx * (naveW - T) / 2, innerA, zc], rot: [0, -90, 0], color: stone, pat: "gothic" });
-    for (let z = zA + 3; z < zB - 2; z += buttressEvery) {
-      parts.push({ shape: "box", render: false, size: [1.8, innerA, 1.8], pos: [sx * (naveW - T) / 2, innerA / 2, z], color: stone, pat: "ornament", accent: 0x8d7a4f });
-      if (aisles >= 5) parts.push({ shape: "box", size: [1.5, aisleH, 1.5], pos: [sx * x2, aisleH / 2, z], color: stone, pat: "ornament", accent: 0x8d7a4f });
-    }
-    if (aisles >= 5) {
-      // stepped double aisles: outer aisle low, inner aisle taller on its own arcade
-      parts.push({ shape: "box", size: [T, aisleH2 - aisleH, bodyL], pos: [sx * x2, (aisleH + aisleH2) / 2, zc], color: stone });
-      parts.push({ shape: "box", size: [bodyW / 2 - x2, .5, bodyL], pos: [sx * (x2 + bodyW / 2) / 2, aisleH - .25, zc], color: stoneDark });
-      parts.push({ shape: "box", size: [x2 - naveW / 2, .5, bodyL], pos: [sx * (naveW / 2 + x2) / 2, aisleH2 - .25, zc], color: stoneDark });
-    } else {
-      parts.push({ shape: "box", size: [(bodyW - naveW) / 2, .5, bodyL], pos: [sx * (bodyW + naveW) / 4, aisleH - .25, zc], color: stoneDark });
-    }
-  }
-  parts.push({ shape: "box", size: [naveW, .5, bodyL], pos: [0, naveH - .25, zc], color: stoneDark });
-  // cornice of the inner-aisle step: edge STRIPS, not a slab -- a slab at
-  // chest height walls off the entire walkable terrace beneath it
-  if (aisles >= 5) for (const sxc of [-1, 1])
-    parts.push({ shape: "box", size: [1.0, .8, bodyL], pos: [sxc * x2, aisleH2 + .4, zc], color: stoneDark });
-  parts.push({ shape: "box", size: [bodyW, aisleH, T], pos: [0, aisleH / 2, zA + T / 2], color: stone });
-  if (aisles >= 5) parts.push({ shape: "box", size: [2 * x2, aisleH2 - aisleH, T], pos: [0, (aisleH + aisleH2) / 2, zA + T / 2], color: stone });
-  parts.push({ shape: "box", size: [naveW, naveH - innerA, T], pos: [0, (naveH + innerA) / 2, zA + T / 2], color: stone });
-  // the outer eaves cornice, likewise as edge strips clear of the terrace
-  for (const sxc of [-1, 1])
-    parts.push({ shape: "box", size: [1.0, .8, bodyL], pos: [sxc * (bodyW / 2 - .1), aisleH + .4, zc], color: stoneDark });
-  parts.push({ shape: "gable", size: [naveW + 1.5, roofH, bodyL], pos: [0, naveH, zc], color: roofC, pat: "tiles" });
-
-  // translucent stained-glass panes standing in the real openings
-  for (const z of winZs) for (const sx of [-1, 1]) {
-    parts.push({ shape: "box", size: [.12, aWinH + .15, 2.35], pos: [sx * (bodyW - T) / 2, aisleH * .55, z], color: glassC, glass: "stained" });
-    parts.push({ shape: "box", size: [.12, (naveH - innerA) * .5 + .15, 2.35], pos: [sx * (naveW - T) / 2, innerA + (naveH - innerA) * .55, z], color: glassC, glass: "stained" });
-  }
-  // paintings on the aisle walls' inner faces: every second space between the windows, at eye height above the
-  // dado, in gilt frames (their canvases are views of the world, taken at the start -- paintings.js)
-  const paintingsOut = [];
-  for (let i = 0; i + 1 < winZs.length; i += 2) {
-    const zm = (winZs[i] + winZs[i + 1]) / 2;
-    if (transeptW && zm > gapA - 1 && zm < gapB + 1) continue;   // (no wall across the transept's mouth)
-    for (const sx of [-1, 1]) {
-      const xf = sx * ((bodyW - T) / 2 - T / 2 - .2), py = 4.6, pw = 2.0, ph = 1.5;
-      paintingsOut.push({ x: xf - sx * .05, y: py, z: zm, w: pw, h: ph, n: [-sx, 0, 0] });
-      for (const [dz, dy, sz, sh] of [[0, ph / 2 + .07, pw + .28, .14], [0, -ph / 2 - .07, pw + .28, .14], [-pw / 2 - .07, 0, .14, ph], [pw / 2 + .07, 0, .14, ph]])
-        parts.push({ shape: "box", size: [.08, sh, sz], pos: [xf, py + dy, zm + dz], color: 0xc9a13b, collide: false });
-    }
-  }
-
-  // hollow transept arms, fully open toward the crossing
-  if (transeptW) {
-    for (const sx of [-1, 1]) {
-      const a0 = bodyW / 2 - T, a1 = transeptW / 2;
-      const mid = sx * (a0 + a1) / 2, aw = a1 - a0;
-      parts.push({ shape: "box", size: [aw, naveH, T], pos: [mid, naveH / 2, gapA + T / 2], color: stone });
-      parts.push({ shape: "box", size: [aw, naveH, T], pos: [mid, naveH / 2, gapB - T / 2], color: stone });
-      parts.push({ shape: "hwall", size: { w: transeptD, h: naveH, t: T,
-                   holes: [[0, naveH * .55 - naveH * .21, transeptD * .35, naveH * .42]] },
-                   pos: [sx * (a1 - T / 2), 0, transeptZ], rot: [0, -90, 0], color: stone, pat: "gothic" });
-      parts.push({ shape: "box", size: [aw, .5, transeptD], pos: [mid, naveH - .25, transeptZ], color: stoneDark });
-      parts.push({ shape: "box", size: [.12, naveH * .44, transeptD * .37], pos: [sx * (a1 - T / 2), naveH * .55, transeptZ], color: glassC, glass: "stained" });   // great transept window
-    }
-    parts.push({ shape: "gable", size: [transeptD + 1.5, roofH, transeptW + 1], pos: [0, naveH, transeptZ], rot: [0, 90, 0], color: roofC, pat: "tiles" });
-  }
-
-  // west front: either twin towers with a central bay, or a tower-less
-  // gable facade (the nave roof's own pediment triangle) with three portals
-  const towerX = naveW / 2 + towerW / 2 - 2;
-  const towerZ = L2 - towerW / 2;
-  const lifts = [];   // shortcut spots: bottom/top of each tower stair
-  // a real tight spiral: wide treads wind around a fat newel, 14 per turn,
-  // 3.5m rise per turn; each box tread overlaps the next angularly so there
-  // are NO gaps anywhere on the climb, and an enclosure wall rings the
-  // outer edge so nobody falls off
-  const spiralR = 2.15, spiralDA = Math.PI * 2 / 14, spiralOut = 3.8;
-  if (towers) {
-    const TT = 1.1;
-    for (const sx of [-1, 1]) {
-      // hollow tower shell: the front and outer walls carry REAL window
-      // openings (hwall holes) with stained panes set into them, matching
-      // how every other building treats its windows
-      const bWin = [0, towerH * .51, towerW * .35, towerH * .22];   // belfry
-      const lWin = [0, towerH * .27, towerW * .3, towerH * .14];    // lower window
-      parts.push({ shape: "hwall", size: { w: towerW, h: towerH, t: TT, holes: [bWin, lWin] },
-                   pos: [sx * towerX, 0, L2 - TT / 2], color: stone, pat: "gothic" });
-      parts.push({ shape: "hwall", size: { w: towerW, h: towerH, t: TT, holes: [[0, towerH * .51, towerW * .32, towerH * .2]] },
-                   pos: [sx * (towerX + towerW / 2 - TT / 2), 0, towerZ], rot: [0, -90, 0], color: stone, pat: "gothic" });
-      // back wall carries a REAL door into the tower: the spiral stair
-      // inside climbs all the way to the roof deck
-      parts.push({ shape: "hwall", size: { w: towerW, h: towerH, t: TT, holes: [[0, 0, 1.8, 2.8]] },
-                   pos: [sx * towerX, 0, towerZ - towerW / 2 + TT / 2], color: stone, pat: "gothic" });
-      parts.push({ shape: "box", size: [TT, towerH, towerW], pos: [sx * (towerX - towerW / 2 + TT / 2), towerH / 2, towerZ], color: stone, pat: "gothic" });
-      // roof deck: a full slab whose shaft opening sits just inside the
-      // stair's outer edge -- stepping off the top tread lands ON the deck
-      // with no moat, and the square hole stays inside the round enclosure
-      const hole = 7.0, strip = (towerW - hole) / 2;
-      for (const [sw, sd, ox, oz] of [
-        [towerW, strip, 0, hole / 2 + strip / 2], [towerW, strip, 0, -(hole / 2 + strip / 2)],
-        [strip, hole, hole / 2 + strip / 2, 0], [strip, hole, -(hole / 2 + strip / 2), 0]])
-        parts.push({ shape: "box", size: [sw, .4, sd], pos: [sx * towerX + ox, towerH - .2, towerZ + oz], color: stone });
-      // triangular plates over the square opening's corners (which poke past
-      // the round tread circle): same cover, less footprint, fewer polygons
-      for (const [ox, oz, ry] of [[3.5, 3.5, 180], [-3.5, 3.5, 90], [-3.5, -3.5, 0], [3.5, -3.5, 270]])
-        parts.push({ shape: "wedge", size: [2.15, .4, 2.15], rot: [0, ry, 0], outline: false,
-                     pos: [sx * towerX + ox, towerH - .2, towerZ + oz], color: stone });
-      // the spiral: wedge-overlapping treads around a stone newel. Phased so
-      // the stair's entry slot faces the nave door (-z): you walk straight
-      // from the door, down a short corridor, onto tread 0.
-      const a0 = 4.71239 - spiralDA / 2;
-      parts.push({ shape: "cyl", size: { r1: 1.0, r2: 1.0, h: towerH, seg: 10 }, pos: [sx * towerX, towerH / 2, towerZ], color: stone });
-      const nSteps = Math.round(towerH / .25);
-      for (let i = 0; i < nSteps; i++) {
-        const a = a0 + i * spiralDA;
-        parts.push({ shape: "box", size: [2.6, .29, 1.7], rot: [0, -a * 57.29578, 0], outline: false,
-                     pos: [sx * towerX + Math.cos(a) * spiralR, i * .25 + .145, towerZ + Math.sin(a) * spiralR], color: stoneDark });
-      }
-      // enclosure wall around the stair's outer edge -- 14 chord segments
-      // to the deck's underside; the segment over the entry starts 3m up
-      for (let i = 0; i < 14; i++) {
-        const a = a0 + (i + .5) * spiralDA;
-        const entry = i === 0;
-        const wh = (towerH - .4) - (entry ? 3 : 0);
-        parts.push({ shape: "box", size: [1.9, wh, .3], rot: [0, -(a * 57.29578 + 90), 0], outline: false,
-                     pos: [sx * towerX + Math.cos(a) * spiralOut, (entry ? 3 : 0) + wh / 2, towerZ + Math.sin(a) * spiralOut],
-                     color: stone, pat: "ashlar" });
-      }
-      // the tower's own floor slab -- the portal slab only spans between
-      // the towers, so without this the outer half showed bare ground
-      parts.push({ shape: "box", size: [towerW, .25, towerW], pos: [sx * towerX, .125, towerZ], color: 0xd3cab6, pat: "checker", accent: 0x4c463e });
-      // corridor from the nave door straight to the stair entry; its walls
-      // seal off the dead ring space between the stair and the tower shell
-      const corrL = towerW / 2 - TT - spiralOut + .4;
-      for (const cx2 of [-1.15, 1.15])
-        parts.push({ shape: "box", size: [.3, 3, corrL], pos: [sx * towerX + cx2, 1.5, towerZ - towerW / 2 + TT + corrL / 2], color: stone, pat: "ashlar" });
-      lifts.push({ bx: sx * towerX, bz: towerZ - towerW / 2 + 2.6, by: .25,
-                   tx: sx * towerX, tz: towerZ - (hole / 2 + strip / 2), ty: towerH });
-      // open-air railing around the deck: 1m -- high enough to stop a fall,
-      // low enough to see the whole world over it
-      for (const [sw, sd, ox, oz] of [
-        [towerW, .3, 0, towerW / 2 - .15], [towerW, .3, 0, -(towerW / 2 - .15)],
-        [.3, towerW - .6, towerW / 2 - .15, 0], [.3, towerW - .6, -(towerW / 2 - .15), 0]])
-        parts.push({ shape: "box", size: [sw, 1.0, sd], pos: [sx * towerX + ox, towerH + .5, towerZ + oz], color: stone });
-      for (const [u, y, hw, hh] of [bWin, lWin])
-        parts.push({ shape: "box", size: [hw, hh, .15], pos: [sx * towerX + u, y + hh / 2, L2 - TT - .12], color: glassC, glass: "stained" });
-      parts.push({ shape: "box", size: [.15, towerH * .2, towerW * .32],
-                   pos: [sx * (towerX + towerW / 2 - TT - .12), towerH * .61, towerZ], color: glassC, glass: "stained" });
-      // outline: false -- the deck sits INSIDE the spire's base, and the
-      // inverted-hull outline would wrap the viewer in darkness up there
-      if (spireH) parts.push({ shape: "cyl", size: { r1: 0, r2: towerW * .52, h: spireH, seg: 4, open: true }, pos: [sx * towerX, towerH + spireH / 2, towerZ], rot: [0, 45, 0], color: stoneDark, outline: false });
-      for (const [cx, cz] of [[-1, -1], [-1, 1], [1, -1], [1, 1]])
-        parts.push({ shape: "cyl", size: { r1: 0, r2: 1.5, h: 8, seg: 4, open: true }, pos: [sx * towerX + cx * (towerW / 2 - 1), towerH + 4, towerZ + cz * (towerW / 2 - 1)], rot: [0, 45, 0], color: stone });
-    }
-    // central bay with a REAL portal: a doorway tunnel between the towers
-    const bayW = 2 * (towerX - towerW / 2);
-    const doorW = Math.min(6, bayW * .55), doorH = 11, jambW = (bayW - doorW) / 2;
-    for (const sx of [-1, 1])
-      parts.push({ shape: "box", size: [jambW, naveH, towerW], pos: [sx * (doorW + jambW) / 2, naveH / 2, L2 - towerW / 2], color: stone });
-    parts.push({ shape: "box", size: [doorW, naveH - doorH, towerW], pos: [0, doorH + (naveH - doorH) / 2, L2 - towerW / 2], color: stone });
-    parts.push({ shape: "box", size: [Math.min(4.8, bayW * .45), 7.5, .6], pos: [0, doorH + 5, L2 + .3], color: glassC });                                // great window over the portal
-    parts.push({ shape: "cyl", size: { r1: bayW * .38, r2: bayW * .38, h: .6, seg: 12 }, pos: [0, naveH * .68, L2 + .3], rot: [90, 0, 0], color: glassC });   // rose window
-  } else {
-    // full-width west wall with a real central doorway; side portals painted
-    const doorW = Math.min(5, naveW * .4), doorH = 10, jambW = (bodyW - doorW) / 2;
-    for (const sx of [-1, 1])
-      parts.push({ shape: "box", size: [jambW, aisleH, T], pos: [sx * (doorW + jambW) / 2, aisleH / 2, L2 - T / 2], color: stone });
-    parts.push({ shape: "box", size: [doorW, aisleH - doorH, T], pos: [0, doorH + (aisleH - doorH) / 2, L2 - T / 2], color: stone });
-    parts.push({ shape: "box", size: [naveW, naveH - aisleH, T], pos: [0, (naveH + aisleH) / 2, L2 - T / 2], color: stone });
-    for (const sx of [-1, 1])
-      parts.push({ shape: "box", size: [5, 9, .8], pos: [sx * bodyW * .28, 4.5, L2 + .4], color: doorC });                                                 // side portal doors
-    parts.push({ shape: "box", size: [naveW * .35, aisleH * .3, .6], pos: [0, aisleH * .66, L2 + .3], color: glassC });                                    // great west window
-    for (const sx of [-1, 1]) {
-      parts.push({ shape: "box", size: [4, aisleH * .27, .6], pos: [sx * bodyW * .28, aisleH * .56, L2 + .3], color: glassC });                            // over the side portals
-      parts.push({ shape: "box", size: [3, aisleH * .22, .6], pos: [sx * bodyW * .14, aisleH * .5, L2 + .3], color: glassC });                             // inner aisle windows
-    }
-    parts.push({ shape: "cyl", size: { r1: naveW * .28, r2: naveW * .28, h: .6, seg: 12 }, pos: [0, naveH * .72, L2 + .3], rot: [90, 0, 0], color: glassC });   // rose window
-    // six facade buttress piers, each crowned by a spire, stepping taller
-    // toward the central gable -- the corners are just the outermost pair
-    const cornerX = bodyW / 2 - 2.2;
-    const xs = linspace(-cornerX, cornerX, 6);
-    for (let i = 0; i < 6; i++) {
-      const rank = Math.floor(Math.abs(i - 2.5));    // 0 innermost pair .. 2 corners
-      const th = aisleH + 26 - rank * 5;
-      const w = rank === 2 ? 4 : 2.6;
-      parts.push({ shape: "box", size: [w, th, w], pos: [xs[i], th / 2, L2 - 1.2], color: stone });
-      parts.push({ shape: "cyl", size: { r1: 0, r2: rank === 2 ? 2.4 : 1.6, h: rank === 2 ? 16 : 12, seg: 4 },
-                   pos: [xs[i], th + (rank === 2 ? 8 : 6), L2 - 1.2], rot: [0, 45, 0], color: stone });
-    }
-  }
-
-  // pinnacle forest along the aisle cornices (plus the facade corners)
-  if (pinnacleEvery)
-    for (let z = -L2 + 3; z <= L2 - 2; z += pinnacleEvery)
-      for (const sx of [-1, 1])
-        parts.push({ shape: "cyl", size: { r1: 0, r2: 1.3, h: 10, seg: 4 }, pos: [sx * (bodyW / 2 - .8), aisleH + 5, z], rot: [0, 45, 0], color: stone });
-
-  // apse: polygonal east end + half-cone roof
-  if (apse) {
-    parts.push({ shape: "cyl", size: { r1: naveW / 2 + 1, r2: naveW / 2 + 1, h: naveH, seg: 8 }, pos: [0, naveH / 2, -L2], color: stone });
-    parts.push({ shape: "cyl", size: { r1: 0, r2: naveW / 2 + 2, h: roofH, seg: 8 }, pos: [0, naveH, -L2], color: roofC, pat: "tiles" });
-  }
-
-  // fleche over the crossing
-  if (fleche) {
-    parts.push({ shape: "box", size: [5, 7, 5], pos: [0, ridgeH + 1, transeptZ], color: stoneDark });
-    parts.push({ shape: "cyl", size: { r1: 0, r2: 3.4, h: flecheH, seg: 4 }, pos: [0, ridgeH + 4.5 + flecheH / 2, transeptZ], rot: [0, 45, 0], color: roofC });
-  }
-
-  // buttress rows along the nave flanks
-  for (let z = -L2 + 6; z < L2 - towerW - 3; z += buttressEvery)
-    for (const sx of [-1, 1])
-      parts.push({ shape: "box", size: [1.4, aisleH + 6, 2.8], pos: [sx * (bodyW / 2 + .7), (aisleH + 6) / 2, z], color: stoneDark });
-
-  // pews: two banks flanking the central aisle in the nave west of the
-  // crossing, every row facing the altar; length follows the nave width
-  const pewLen = (naveW - 3.4) / 2;
-  const pz0 = (transeptW ? gapB : zA + 10) + 4;
-  const pz1 = Math.min(pz0 + 38, zB - 8);
-  for (let z = pz0; z < pz1; z += 2.3)
-    for (const sx of [-1, 1])
-      for (const p of furniture("pew", { len: pewLen }))
-        parts.push({ ...p, pos: [sx * (pewLen / 2 + 1.1) + p.pos[0], .25 + p.pos[1], z + p.pos[2]] });
-
-  // the high altar at the chancel entrance, just east of the crossing --
-  // not deep in the apse, where long choirs would swallow it
-  const altarZ = transeptW ? gapA - 6 : zA + 12;
-  for (const p of furniture("altar"))
-    parts.push({ ...p, pos: [p.pos[0], .25 + p.pos[1], altarZ + p.pos[2]] });
-
-  // where people belong: scattered worshippers on the pews (facing the
-  // altar) and a few clergy standing behind it, exported for the demo to
-  // populate with static figures
-  const folkSpots = [];
-  let si = 0;
-  for (let zz = pz0; zz < pz1; zz += 2.3)
-    for (const sx of [-1, 1]) {
-      si++;
-      if (si % 3 === 0) continue;                        // some rows stay empty
-      for (let k = 0, kn = 1 + (si % 2); k < kn; k++) {
-        const u = (((si * 7 + k * 13) % 10) / 10 - .5) * (pewLen - .9);
-        folkSpots.push({ x: sx * (pewLen / 2 + 1.1) + u, y: .25 + .505, z: zz - .02, h: Math.PI / 2, pose: "sit" });   // y = the pew seat top (on the .25 nave platform)
-      }
-    }
-  for (const dx of [-1.6, .2, 1.7]) folkSpots.push({ x: dx, y: .25, z: altarZ - 2.4, h: -Math.PI / 2, pose: "stand" });
-
-  // stone floor throughout (nave, transept, and the portal passage)
-  // one continuous checkerboard: nave, the transept wings, and the portal
-  // passage all share the same floor treatment
-  parts.push({ shape: "box", size: [bodyW, .25, bodyL], pos: [0, .125, zc], color: 0xd3cab6, pat: "checker", accent: 0x4c463e });
-  if (transeptW) parts.push({ shape: "box", size: [transeptW, .25, transeptD], pos: [0, .125, transeptZ], color: 0xd3cab6, pat: "checker", accent: 0x4c463e });
-  if (towers) parts.push({ shape: "box", size: [2 * towerX, .25, towerW], pos: [0, .125, L2 - towerW / 2], color: 0xd3cab6, pat: "checker", accent: 0x4c463e });
-
-  // walkable aisle-roof terraces (Milan's famous ones -- every cathedral
-  // gets the floor levels), ringed by a parapet along the outer eaves
-  const turret = !towers ? { x: bodyW / 2 + 3.3, z: zB - 4.5 } : null;
-  for (const sx of [-1, 1]) {
-    const segs = (turret && sx > 0) ? [[zA, turret.z - 2.3], [turret.z + 2.3, zB]] : [[zA, zB]];
-    for (const [z0, z1] of segs)
-      if (z1 - z0 > .5)
-        parts.push({ shape: "box", size: [.3, 1.0, z1 - z0], pos: [sx * (bodyW / 2 - .15), aisleH + .5, (z0 + z1) / 2], color: stone });
-  }
-  if (turret) {
-    // Milan's roof-access stair turret: the same enclosed spiral, standing
-    // against the south-west flank, opening onto the outer terrace
-    const topH = aisleH;
-    parts.push({ shape: "cyl", size: { r1: 1.0, r2: 1.0, h: topH + 1.6, seg: 10 }, pos: [turret.x, (topH + 1.6) / 2, turret.z], color: stone });
-    for (let i = 0, nS = Math.round(topH / .25); i < nS; i++) {
-      const a = i * spiralDA;
-      parts.push({ shape: "box", size: [2.6, .29, 1.7], rot: [0, -a * 57.29578, 0], outline: false,
-                   pos: [turret.x + Math.cos(a) * spiralR, i * .25 + .145, turret.z + Math.sin(a) * spiralR], color: stoneDark });
-    }
-    for (let i = 0; i < 14; i++) {
-      const a = (i + .5) * spiralDA;
-      const entry = i === 0;                     // ground-level way in, from the churchyard
-      const exitSide = Math.cos(a) < -.5;        // faces the church: open above the roof line
-      const wh = (exitSide ? topH : topH + 1.6) - (entry ? 3 : 0);
-      parts.push({ shape: "box", size: [1.9, wh, .3], rot: [0, -(a * 57.29578 + 90), 0], outline: false,
-                   pos: [turret.x + Math.cos(a) * spiralOut, (entry ? 3 : 0) + wh / 2, turret.z + Math.sin(a) * spiralOut],
-                   color: stone, pat: "ashlar" });
-    }
-    lifts.push({ bx: turret.x + 2.6, bz: turret.z, by: 0, tx: bodyW / 2 - 2.2, tz: turret.z, ty: aisleH });
-  }
-
-  const floorY = (x, z) => {
-    if (turret) {
-      const rx = x - turret.x, rz = z - turret.z;
-      if (Math.hypot(rx, rz) < 3.6 && x > bodyW / 2 + .1) {   // inside the turret shaft
-        const lv = [0];
-        if (Math.hypot(rx, rz) < 1.05) lv.push(aisleH + 1.6);   // the turret newel's top
-        if (Math.hypot(rx, rz) > .85) {
-          let th = Math.atan2(rz, rx);
-          if (th < 0) th += Math.PI * 2;
-          for (let k = 0; ; k++) {
-            const h = (th / (Math.PI * 2) + k) * 3.5;
-            if (h > aisleH + .1) break;
-            lv.push(Math.floor(h / .25) * .25 + .29);
-          }
-        }
-        return lv;
-      }
-    }
-    if (towers) for (const sx of [-1, 1]) {   // inside a tower: the spiral stair + the roof deck
-      const rx = x - sx * towerX, rz = z - towerZ;
-      // the zone spans the WHOLE tower plan, wall tops included -- the deck
-      // level must exist over the wall band too, or its top face is a pit
-      if (Math.abs(rx) >= towerW / 2 + .2 || Math.abs(rz) >= towerW / 2 + .2) continue;
-      const lv = [.25];
-      const rr = Math.hypot(rx, rz);
-      if (rr > .85 && rr < 3.5) {   // on the spiral treads around the newel
-        let th = Math.atan2(rz, rx) - (4.71239 - spiralDA / 2);   // same phase as the treads
-        th = ((th % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-        const risePerTurn = Math.PI * 2 / spiralDA * .25;   // 3.5m
-        for (let k = 0; ; k++) {
-          const h = (th / (Math.PI * 2) + k) * risePerTurn;
-          if (h > towerH + .1) break;
-          lv.push(Math.floor(h / .25) * .25 + .29);
-        }
-      }
-      if (Math.max(Math.abs(rx), Math.abs(rz)) > 3.45 ||
-          Math.abs(rx) + Math.abs(rz) > 4.85) lv.push(towerH);   // deck + the triangular corner plates
-      if (rr < 1.05) lv.push(towerH);   // the newel's flat top -- not a chute
-      return lv;
-    }
-    if (Math.abs(x) <= 2.3 && Math.abs(z - altarZ) <= 1.7) return .61;   // the altar's predella
-    if (Math.abs(x) <= bodyW / 2 && z >= zA && z <= L2) {
-      const ax2 = Math.abs(x), lv = [.25];
-      if (z <= zB && ax2 >= naveW / 2 + .5)   // the aisle-roof terraces overhead
-        lv.push(aisles >= 5 && ax2 < x2 ? aisleH2 : aisleH);
-      return lv;
-    }
-    if (transeptW && Math.abs(x) <= transeptW / 2 && z >= gapA && z <= gapB) return .25;
-    return 0;
-  };
-
-  const facadeW = towers ? 2 * towerX + towerW : bodyW;
-  // THE INTERIOR, FROM THE COMPONENT ENGINE. The massing above is the church seen from outside -- walls,
-  // roofs, towers, spires, buttresses, the apse -- and it was also the church seen from INSIDE, which meant
-  // square piers carrying nothing and a flat slab for a ceiling. The nave is composed now: an arcade of
-  // arches on each side, a clerestory over it, a barrel vault over the nave and one over each aisle, all
-  // from assets/architecture/basilica.json and all following the numbers this generator already has.
-  //   Everything is derived, nothing is repeated: the bays are the buttress spacing (so a pier stands where
-  // a buttress does), the nave vault springs low enough that its crown clears the old ceiling line, and the
-  // aisle vault's extrados is the aisle's own roof line.
-  // EVERY HEIGHT FOLLOWS FROM THE ONES THE CHURCH ALREADY HAS, and a vault's rise is not negotiable: a round
-  // or pointed head over a span of naveW rises naveW / 2, so the nave's vault must spring that far below the
-  // ceiling line it reaches. Where that leaves no room for a clerestory (Milan's aisles stand 30m up under a
-  // 38m nave) the ARCADE gives way, not the vault -- the engine refuses a vault that would cut its own
-  // arches, and rightly.
-  const bays = Math.max(4, Math.round(bodyL / buttressEvery));
-  const bayLen = bodyL / bays, pierT = T + .8, aisleT = T;
-  const aisleW = Math.max(3, (bodyW - naveW - 2 * pierT - 2 * aisleT) / 2);
-  // HOW FAR AN ARCH RISES IS THE PROFILE'S BUSINESS, not a guess: a round head rises half its span, a POINTED
-  // one (which is what a Gothic church is) rises .87 of it, and a vault written for the round rise cuts
-  // straight through its own crown when the profile changes. Ask the profile.
-  //   A POINTED HEAD'S RISE IS ITS SPREAD. The two centres sit `spread` half-widths apart, and the crown then
-  // stands (w/2) * sqrt(1 + 2 * spread) over the springing -- the equilateral arch (spread 1) at .87 of the
-  // span, a drop arch lower. So an arch that has to fit a given height is not a compromise between profiles:
-  // it is the spread that fits, and only where even a semicircle is too tall does the vault become a shallow
-  // SEGMENTAL one (which is what a wide, low aisle is built with anyway).
-  const riseOf = (w, spread) => (w / 2) * Math.sqrt(1 + 2 * spread);
-  const spreadFor = (w, h) => ((2 * h / w) ** 2 - 1) / 2;
-  const fit = (w, h) => Math.max(0, Math.min(1, spreadFor(w, h)));
-  const clearH = Math.max(8, Math.min(naveH, ridgeH - 2) - riseOf(naveW, 1) - .8);
-  const arcadeH = Math.max(6, Math.min(innerA, clearH - 2.5));
-  const spring = Math.max(3.0, Math.min(innerA * .42, arcadeH * .5));
-  const openW = Math.max(2.4, Math.min(bayLen - 2.6, naveW * .92));
-  const arcSpread = fit(openW, arcadeH - spring - .6);
-  const crown = spring + riseOf(openW, arcSpread);
-  // the nave vault: from the clerestory's head to just under the roof
-  const naveRoom = Math.min(naveH, ridgeH - 2) - clearH - .8;
-  const naveFlat = spreadFor(naveW, naveRoom) < -1e-9;
-  const naveSpread = fit(naveW, naveRoom);
-  // the aisle vault: it springs at the arcade's crown (below it, it would cut the arches) and has the aisle's
-  // own roof over it
-  const aisleSpring = Math.max(crown, 2.6);
-  const aisleRoom = Math.max(.8, aisleH - .5 - aisleSpring - .5);
-  const aisleFlat = spreadFor(aisleW, aisleRoom) < -1e-9;
-  const aisleSpread = fit(aisleW, aisleRoom);
-  const aisleTop = aisleSpring + (aisleFlat ? Math.min(aisleRoom, aisleW * .49) : riseOf(aisleW, aisleSpread)) + .5;
-  // the clerestory is whatever band is left between the arcade and the vault: where a church is steep and its
-  // aisles high (Milan) that is a course of blind wall, and its windows shrink to fit or go
-  const band = clearH - arcadeH, clearSill = Math.min(1.4, band * .2), clearSpring = clearSill + Math.min(1.2, band * .2);
-  const clearWinW = Math.max(.6, Math.min(2.6, naveW * .2, (band - clearSpring - .5) / .87));
-  const arch = {
-    def: "basilica", color: stone, accent: stoneDark, pat: "gothic", side: "double",
-    build: ["arcade", "clerestory", "nave vault", "nave ribs", "aisle vault", "aisle ribs"],
-    params: {
-      arch: "pointed", detail: 4, bays, bayLen, naveW, aisleW, pierT, aisleT, zc,
-      openW, spring, gap: bayLen - openW, arcadeH, clearH, crown,
-      arcSpread, naveSpread, aisleSpread,
-      naveArch: naveFlat ? "segmental" : "pointed", naveRise: Math.min(naveRoom, naveW * .49),
-      aisleArch: aisleFlat ? "segmental" : "pointed", aisleRise: Math.min(aisleRoom, aisleW * .49),
-      // ...and the arch ALONG the bay, which is a different span and so a different arch: a groin vault's
-      // crown is set by its longer one, and a bay is rarely square
-      naveAlongArch: spreadFor(bayLen, naveRoom) < -1e-9 ? "segmental" : "pointed",
-      naveAlongSpread: fit(bayLen, naveRoom), naveAlongRise: Math.min(naveRoom, bayLen * .49),
-      aisleAlongArch: spreadFor(bayLen, aisleRoom) < -1e-9 ? "segmental" : "pointed",
-      aisleAlongSpread: fit(bayLen, aisleRoom), aisleAlongRise: Math.min(aisleRoom, bayLen * .49),
-      naveTop: clearH + (naveFlat ? Math.min(naveRoom, naveW * .49) : riseOf(naveW, naveSpread)) + .8,
-      aisleSpring, aisleTop,
-      clearWinW, clearSill, clearSpring, clearSpread: fit(clearWinW, clearH - arcadeH - clearSpring - .4),
-      winW: 2.2, winSill: 4,
-    },
-  };
-  return { name, parts, arch, footprint: [Math.max(bodyW, transeptW, facadeW), length], floorY, folkSpots, lifts, paintings: paintingsOut };
-}
 
 // (the Egyptian temple is an asset: dendera.json -- tools/archgen/dendera.py)
 
@@ -2146,74 +1628,6 @@ export function barge({ name = "Barge" } = {}) {
   const b = itemOf({ path: "items/ships/barge" }), at = (role) => b.markers.filter((m) => m.role === role);
   return { name, item: "items/ships/barge", holdSlots: at("hold").sort((p, q) => p.data.i - q.data.i).map((m) => m.at.slice()),
            deckY: b.params.deckY, halfL: b.params.halfL, halfW: b.params.halfW, plankEnd: at("plank")[0].at.slice() };
-}
-
-// ---- furniture --------------------------------------------------------------
-// Basic pieces as part lists, origin on the floor (the chandelier hangs from its origin instead) -- the old Gothic
-// cathedral's pews and altar (gothicCathedral above); the palace's and the castle's table, chairs, sofa, beds,
-// wardrobes and chandeliers are items now (items/furniture/plain-*, sofa, chandelier: tools/propgen.py)
-export function furniture(kind, o = {}) {
-  return furnitureParts(kind, o).map((p) => (p.color === 0x6b4a2c && !p.pat ? { ...p, pat: "wood" } : p));   // grain on every wooden piece
-}
-function furnitureParts(kind, o = {}) {
-  const wood = 0x6b4a2c, cloth = 0x8e2f35, gold = 0xc9a13b, linen = 0xe8dfc9;
-  switch (kind) {
-    case "altar": return [              // stepped predella, mensa, cloth, candles, cross
-      // `solid`: the mensa blocks walking like a wall (the low predella
-      // steps stay walk-up-able -- they sit under the step-height band)
-      { shape: "box", size: [4.6, .18, 3.4], pos: [0, .09, 0], color: 0xcfc8b8, pat: "marble" },
-      { shape: "box", size: [3.6, .18, 2.6], pos: [0, .27, 0], color: 0xcfc8b8, pat: "marble" },
-      { shape: "box", size: [2.4, .95, 1.15], pos: [0, .84, 0], color: 0xdfd8ca, pat: "marble", solid: true },
-      { shape: "box", size: [2.6, .07, 1.3], pos: [0, 1.35, 0], color: 0xf0ead8 },
-      { shape: "cyl", size: { r1: .05, r2: .07, h: .55, seg: 6 }, pos: [-.9, 1.66, -.35], color: gold },
-      { shape: "cyl", size: { r1: .05, r2: .07, h: .55, seg: 6 }, pos: [.9, 1.66, -.35], color: gold },
-      { shape: "box", size: [.07, .85, .07], pos: [0, 1.82, -.42], color: gold },
-      { shape: "box", size: [.42, .07, .07], pos: [0, 2.02, -.42], color: gold },
-    ];
-    case "pew": {                       // church bench; o.len sets its width
-      const L = o.len ?? 2.4;
-      return [   // `solid`: benches block walking -- you go around, not through
-        { shape: "box", size: [L, .07, .48], pos: [0, .47, 0], color: wood, solid: true, sit: true },
-        { shape: "box", size: [L, .6, .08], pos: [0, .75, .26], color: wood, solid: true },
-        { shape: "box", size: [L, .12, .4], pos: [0, .2, .02], color: wood, outline: false },
-      ];
-    }
-    case "table": return [
-      { shape: "box", size: [1.8, .08, .95], pos: [0, .75, 0], color: wood },
-      ...[[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([a, b]) =>
-        ({ shape: "box", size: [.09, .72, .09], pos: [a * .8, .36, b * .38], color: wood })),
-    ];
-    case "chair": return [
-      { shape: "box", size: [.46, .07, .46], pos: [0, .46, 0], color: cloth, sit: true },
-      { shape: "box", size: [.46, .55, .07], pos: [0, .77, -.2], color: wood },
-      ...[[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([a, b]) =>
-        ({ shape: "box", size: [.05, .44, .05], pos: [a * .19, .22, b * .19], color: wood })),
-    ];
-    case "wardrobe": return [
-      { shape: "box", size: [1.6, 2.3, .65], pos: [0, 1.25, 0], color: wood },
-      { shape: "box", size: [1.72, .14, .74], pos: [0, 2.46, 0], color: wood },
-      { shape: "box", size: [.04, 1.9, .06], pos: [0, 1.2, .34], color: gold },
-    ];
-    case "bed": return [
-      { shape: "box", size: [1.7, .35, 2.15], pos: [0, .3, 0], color: wood },
-      { shape: "box", size: [1.6, .22, 2.05], pos: [0, .58, 0], color: linen, lie: true },
-      { shape: "box", size: [1.7, 1.0, .09], pos: [0, .8, -1.05], color: wood },
-      { shape: "box", size: [1.2, .16, .5], pos: [0, .74, -.7], color: 0xf2ece0 },
-    ];
-    case "sofa": return [
-      { shape: "box", size: [2.1, .42, .85], pos: [0, .35, 0], color: cloth, sit: true },
-      { shape: "box", size: [2.1, .55, .18], pos: [0, .82, -.33], color: cloth },
-      { shape: "box", size: [.18, .38, .85], pos: [-.96, .73, 0], color: cloth },
-      { shape: "box", size: [.18, .38, .85], pos: [.96, .73, 0], color: cloth },
-    ];
-    case "chandelier": return [
-      { shape: "cyl", size: { r1: .035, r2: .035, h: 1.0, seg: 6 }, pos: [0, -.5, 0], color: gold },
-      { shape: "cyl", size: { r1: .58, r2: .3, h: .28, seg: 10 }, pos: [0, -1.12, 0], color: gold },
-      { shape: "cyl", size: { r1: .6, r2: .6, h: .07, seg: 10 }, pos: [0, -.96, 0], color: gold },
-      { shape: "sphere", size: { r: .14 }, pos: [0, -1.35, 0], color: gold },
-    ];
-  }
-  return [];
 }
 
 // (the baroque palace -- Versailles' plan of blocks, party walls, enfilades and the Hall of Mirrors -- is an asset:

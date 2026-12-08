@@ -22,10 +22,12 @@
 // Everything is drawn with a seeded stream, so the bakes are the same on every load.
 import * as THREE from "three";
 import { rng } from "../rng.js";
+import { gpuOnly, drop } from "../gpuonly.js";   // (baked once: their pixels let go once on the GPU)
+import { compress } from "../bcpool.js";   // (the spray atlas compressed: SPRAY_BC)
 import { BODY_BANDS, FAN_W } from "./mesh.js";
+import { clamp, lerp } from "../num.js";
 
 const TAU = Math.PI * 2;
-const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const rgbOf = (hex) => [(hex >> 16) & 255, (hex >> 8) & 255, hex & 255];
 const mix3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
@@ -37,8 +39,8 @@ function hash2(x, y, s) { let h = (x * 374761393 + y * 668265263 + s * 214748364
 function pnoise(x, y, px, py, s) {
   const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi;
   const u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
-  const w = (i, j) => hash2(((xi + i) % px + px) % px, ((yi + j) % py + py) % py, s);
-  return (w(0, 0) * (1 - u) + w(1, 0) * u) * (1 - v) + (w(0, 1) * (1 - u) + w(1, 1) * u) * v;
+  const x0 = (xi % px + px) % px, x1 = ((xi + 1) % px + px) % px, y0 = (yi % py + py) % py, y1 = ((yi + 1) % py + py) % py;   // (no closure a sample)
+  return (hash2(x0, y0, s) * (1 - u) + hash2(x1, y0, s) * u) * (1 - v) + (hash2(x0, y1, s) * (1 - u) + hash2(x1, y1, s) * u) * v;
 }
 // fractal sum over the unit tile: (x, y) in 0..1, base cells (px, py)
 function fbm(x, y, px, py, oct, s) {
@@ -254,19 +256,21 @@ export function bakeBark(S, seed = 1, N = 256) {
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
     const q = recipe((i + .5) / N, (j + .5) / N, s), k = j * N + i;
     H[k] = q.h;
-    let c = mix3(light, dark, clamp(q.c, 0, 1));
-    if (q.t > 0) c = mix3(c, look.tone, q.t * look.toneK);
-    else c = shade(c, 1 + q.t * .12);
-    c = shade(c, .78 + .32 * clamp(q.h, 0, 1));   // (the hollows in their own shade)
-    col[k * 4] = c[0]; col[k * 4 + 1] = c[1]; col[k * 4 + 2] = c[2]; col[k * 4 + 3] = 255;
+    // (mix3 and shade written out on three numbers: a 256 x 256 tile made ~400 000 little arrays a species)
+    const m = clamp(q.c, 0, 1);
+    let r = light[0] + (dark[0] - light[0]) * m, g = light[1] + (dark[1] - light[1]) * m, b = light[2] + (dark[2] - light[2]) * m;
+    if (q.t > 0) { const u = q.t * look.toneK, T = look.tone; r = r + (T[0] - r) * u; g = g + (T[1] - g) * u; b = b + (T[2] - b) * u; }
+    else { const u = 1 + q.t * .12; r = clamp(r * u, 0, 255); g = clamp(g * u, 0, 255); b = clamp(b * u, 0, 255); }
+    const u = .78 + .32 * clamp(q.h, 0, 1);   // (the hollows in their own shade)
+    col[k * 4] = clamp(r * u, 0, 255); col[k * 4 + 1] = clamp(g * u, 0, 255); col[k * 4 + 2] = clamp(b * u, 0, 255); col[k * 4 + 3] = 255;
   }
+  const h = (a, b) => H[((b + N) % N) * N + ((a + N) % N)];
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-    const h = (a, b) => H[((b + N) % N) * N + ((a + N) % N)];
     const dx = (h(i + 1, j) - h(i - 1, j)) * look.rel, dy = (h(i, j + 1) - h(i, j - 1)) * look.rel;
     const l = Math.hypot(dx, dy, 1), k = (j * N + i) * 4;
     nrm[k] = (-dx / l * .5 + .5) * 255; nrm[k + 1] = (-dy / l * .5 + .5) * 255; nrm[k + 2] = (1 / l * .5 + .5) * 255; nrm[k + 3] = 255;
   }
-  return { map: dataTex(col, N, N, true), normalMap: dataTex(nrm, N, N, false) };
+  return { map: gpuOnly(dataTex(col, N, N, true)), normalMap: gpuOnly(dataTex(nrm, N, N, false)) };
 }
 
 function dataTex(data, w, h, srgb) {
@@ -719,7 +723,6 @@ function rosettePaint(g, r, S, mode) {
   }
   g.restore();
 }
-const lerp = (a, b, t) => a + (b - a) * t;
 // a spray's flowers or fruit laid over it: `n` clusters, flowers of radius R (petals, opt as flower()) or fruit
 function clusters(g, r, n, area, draw) {
   for (let i = 0; i < n; i++) draw(CW * (area[0] + (area[1] - area[0]) * r()), CH * (area[2] + (area[3] - area[2]) * r()));
@@ -784,19 +787,19 @@ function fanLeaf(g, r, S, dead) {
 
 const SPRAYS = {
   oak: (g, r, S, mode) => broadSpray(g, r, S, mode, { nodes: 8, from: .08, angle: 48, shoot: 105, w: 4.5, leavesAlong: 1,
-    leafAt: (g2, r2, p, a, m, l0, l1, t, k = 1) => leafCluster("oak", 5, 42, 13, 2.4)(g2, r2, p, a, m, l0, l1, t, k) }),
+    leafAt: leafCluster("oak", 5, 42, 13, 2.4) }),
   maple: (g, r, S, mode) => broadSpray(g, r, S, mode, { nodes: 5, from: .1, angle: 52, shoot: 95, w: 4, opposite: true, leavesAlong: 1,
-    leafAt: (g2, r2, p, a, m, l0, l1, t, k = 1) => leafCluster("maple", 3, 48, 13, 1.9, { under: .12 })(g2, r2, p, a, m, l0, l1, t, k) }),
+    leafAt: leafCluster("maple", 3, 48, 13, 1.9, { under: .12 }) }),
   birch: (g, r, S, mode) => broadSpray(g, r, S, mode, { nodes: 10, from: .06, angle: 38, shoot: 85, w: 2.5, leavesAlong: 3,
-    leafAt: (g2, r2, p, a, m, l0, l1, t, k = 1) => leafCluster("triangle", 3, 26, 10, 1.4)(g2, r2, p, a, m, l0, l1, t, k) }),
+    leafAt: leafCluster("triangle", 3, 26, 10, 1.4) }),
   apple: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 8, from: .08, angle: 48, shoot: 85, w: 4, leavesAlong: 1,
-    leafAt: (g2, r2, p, a, m, l0, l1, t, k = 1) => leafCluster("oval", 5, 38, 12, 2.2, { under: .3 })(g2, r2, p, a, m, l0, l1, t, k) });
+    leafAt: leafCluster("oval", 5, 38, 12, 2.2, { under: .3 }) });
     if (mode !== "leaf") bloomOver(g, r, S, mode, mode === "flower" ? 9 : 6, mode === "flower" ? 12 : 13); },
   cherry: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 8, from: .08, angle: 44, shoot: 85, w: 4, leavesAlong: 1,
-    leafAt: (g2, r2, p, a, m, l0, l1, t, k = 1) => leafCluster("lance", 5, 42, 11, 2.0, { under: .2 })(g2, r2, p, a, m, l0, l1, t, k) });
+    leafAt: leafCluster("lance", 5, 42, 11, 2.0, { under: .2 }) });
     if (mode !== "leaf") bloomOver(g, r, S, mode, mode === "flower" ? 10 : 7, mode === "flower" ? 11 : 8); },
   shrub: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 10, from: .05, angle: 52, shoot: 80, w: 3, leavesAlong: 2,
-    leafAt: (g2, r2, p, a, m, l0, l1, t, k = 1) => leafCluster("oval", 4, 28, 10, 2.0, { under: .25 })(g2, r2, p, a, m, l0, l1, t, k) });
+    leafAt: leafCluster("oval", 4, 28, 10, 2.0, { under: .25 }) });
     if (mode !== "leaf") bloomOver(g, r, S, mode, 11, 8); },
   // the ceiba: hand-shaped compound leaves, 5-7 leaflets fanned from a long stalk; in flower, big pink flowers
   ceiba: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 7, from: .08, angle: 48, shoot: 95, w: 4,
@@ -829,11 +832,11 @@ const SPRAYS = {
   // OLIVE: slender willowy leaves in pairs, dark grey-green above and silver beneath, many turned to show it; in fruit
   // small green-to-black olives
   olive: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 10, from: .05, angle: 62, shoot: 80, w: 3, opposite: true, leavesAlong: 2,
-    leafAt: (g2, r2, p, a, m, l0, l1, t, k = 1) => leafCluster("lance", 5, 46, 6.5, 2.4, { under: .45, underC: [196, 204, 190], underK: .7, blur: 3 })(g2, r2, p, a, m, l0, l1, t, k) });
+    leafAt: leafCluster("lance", 5, 46, 6.5, 2.4, { under: .45, underC: [196, 204, 190], underK: .7, blur: 3 }) });
     if (mode === "fruit") clusters(g, r, 10, [.18, .82, .12, .8], (x, y) => fruit(g, x, y, 5 + 1.5 * r(), r() < .5 ? [70, 50, 70] : [120, 130, 60], { ...FRUIT_LOOK.olive, tilt: (r() - .5) * 1.4 })); },
   // PLANE: big maple-like leaves, three to five lobed, on long stalks; in fruit the seed balls on long hanging threads
   plane: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 9, from: .06, angle: 50, shoot: 95, w: 4.2, leavesAlong: 2,
-    leafAt: (g2, r2, p, a, m, l0, l1, t, k = 1) => leafCluster("maple", 4, 60, 16, 2.0, { under: .15 })(g2, r2, p, a, m, l0, l1, t, k) });
+    leafAt: leafCluster("maple", 4, 60, 16, 2.0, { under: .15 }) });
     if (mode === "fruit") clusters(g, r, 4, [.25, .75, .3, .6], (x, y) => {
       const m = 1 + Math.floor(r() * 3);
       for (let j = 0; j < m; j++) { const fy = y + 30 + j * 26; g.strokeStyle = css([90, 80, 50]); g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 2, fy); g.stroke(); fruit(g, x + 2, fy, 10, shade(rgbOf(S.colors.fruit), .9 + .2 * r()), { peel: 1 }); }
@@ -841,11 +844,11 @@ const SPRAYS = {
   // MAGNOLIA (grandiflora): big leathery glossy leaves, rust beneath, crowded at the shoot's end; in flower big white
   // cups of nine petals round a cone
   magnolia: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 4, from: .3, angle: 45, shoot: 40, w: 4.5,
-    leafAt: (g2, r2, p, a, m, l0, l1, t, k = 1) => leafCluster("oval", 3, 84, 24, 2.2, { under: .25, underC: [150, 100, 60], underK: .7, gloss: .35 })(g2, r2, p, a, m, l0, l1, t, k) });
+    leafAt: leafCluster("oval", 3, 84, 24, 2.2, { under: .25, underC: [150, 100, 60], underK: .7, gloss: .35 }) });
     if (mode === "flower") clusters(g, r, 2, [.3, .7, .12, .45], (x, y) => flower(g, r, x, y, 40, rgbOf(S.colors.blossom), [205, 190, 140], { petals: 9, long: 1, wide: .62, heart: [236, 230, 210] })); },
   // OLEANDER: long narrow leathery leaves in threes up the shoot; in flower, clusters of pink five-petalled flowers
   oleander: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 5, from: .15, angle: 40, shoot: 30, w: 3.5,
-    leafAt: (g2, r2, p, a, m, l0, l1, t, k = 1) => leafCluster("lance", 3, 76, 8, 2.2, { under: .2, gloss: .2 })(g2, r2, p, a, m, l0, l1, t, k) });
+    leafAt: leafCluster("lance", 3, 76, 8, 2.2, { under: .2, gloss: .2 }) });
     if (mode === "flower") clusters(g, r, 4, [.25, .75, .06, .35], (x, y) => { for (let j = 0; j < 6; j++) flower(g, r, x + (r() - .5) * 46, y + (r() - .5) * 40, 13 + 3 * r(), shade(rgbOf(S.colors.blossom), .9 + .15 * r()), shade(rgbOf(S.colors.blossom), .7), { wide: .7 }); }); },
   // HORSE CHESTNUT: hand-shaped leaves of seven big leaflets, widest toward their tips, on long stalks; in spring the
   // upright white candles, spotted yellow and pink
@@ -872,7 +875,7 @@ const SPRAYS = {
     if (mode === "flower") clusters(g, r, 12, [.15, .85, .1, .8], (x, y) => fruit(g, x, y, 6 + 2 * r(), rgbOf(S.colors.blossom))); },
   // CITRUS: glossy dark oval leaves, dense; in fruit oranges, a few white flowers among them (it fruits and flowers at once)
   citrus: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 8, from: .08, angle: 46, shoot: 70, w: 3.5, leavesAlong: 1,
-    leafAt: (g2, r2, p, a, m, l0, l1, t, k = 1) => leafCluster("oval", 4, 46, 15, 2.0, { under: .15, gloss: .3 })(g2, r2, p, a, m, l0, l1, t, k) });
+    leafAt: leafCluster("oval", 4, 46, 15, 2.0, { under: .15, gloss: .3 }) });
     if (mode === "fruit") {
       const ripe = rgbOf(S.colors.fruit);
       clusters(g, r, 5, [.2, .8, .2, .75], (x, y) => fruit(g, x, y, 15 + 3 * r(), shade(mix3(ripe, [150, 160, 50], r() < .15 ? .55 : .08 * r()), .95 + .1 * r()), { ...FRUIT_LOOK.citrus, tilt: (r() - .5) * .8 }));
@@ -880,11 +883,11 @@ const SPRAYS = {
     } },
   // HYDRANGEA: big broad toothed leaves in pairs; in flower the round mopheads of four-petalled florets
   hydrangea: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 4, from: .12, angle: 50, shoot: 34, w: 4.5, opposite: true,
-    leafAt: (g2, r2, p, a, m, l0, l1, t, k = 1) => leafCluster("toothed", 2, 70, 27, 1.1, { under: .15 })(g2, r2, p, a, m, l0, l1, t, k) });
+    leafAt: leafCluster("toothed", 2, 70, 27, 1.1, { under: .15 }) });
     if (mode === "flower") clusters(g, r, 2, [.3, .7, .08, .32], (x, y) => mophead(g, r, x, y, 50 + 10 * r(), rgbOf(S.colors.blossom))); },
   // RHODODENDRON: long leathery glossy leaves in whorls at the shoots' ends; in flower a domed truss of funnels
   rhododendron: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 3, from: .3, angle: 42, shoot: 70, w: 4,
-    leafAt: (g2, r2, p, a, m, l0, l1, t, k = 1) => leafCluster("lance", 7, 78, 15, 4.2, { under: .2, underC: [150, 130, 90], underK: .5, gloss: .35 })(g2, r2, p, a, m, l0, l1, t, k) });
+    leafAt: leafCluster("lance", 7, 78, 15, 4.2, { under: .2, underC: [150, 130, 90], underK: .5, gloss: .35 }) });
     if (mode === "flower") clusters(g, r, 2, [.3, .7, .06, .3], (x, y) => truss(g, r, x, y, 46, rgbOf(S.colors.blossom))); },
   // SAGUARO: not a spray -- what crowns each top of the column (grow.js columnCactus: the card's middle `mid` up it on
   // the top): the felted, spiny crown; in flower a ring of waxy white flowers on it, in fruit red fruit, some split
@@ -914,11 +917,11 @@ const SPRAYS = {
   // LINDEN: heart-shaped toothed leaves, lopsided; in flower hanging cymes of pale yellow flowers under their long
   // pale bracts, in fruit the same bracts with round nutlets
   linden: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 7, from: .08, angle: 50, shoot: 62, w: 3.5, leavesAlong: 1,
-    leafAt: (g2, r2, p, a, m, l0, l1, t, k = 1) => leafCluster("heart", 2, 50, 24, 1.3, { under: .2 })(g2, r2, p, a, m, l0, l1, t, k) });
+    leafAt: leafCluster("heart", 2, 50, 24, 1.3, { under: .2 }) });
     if (mode !== "leaf") clusters(g, r, 7, [.15, .85, .15, .8], (x, y) => cyme(g, r, x, y, mode === "flower" ? rgbOf(S.colors.blossom) : rgbOf(S.colors.fruit), mode === "flower")); },
   // TULIP TREE: four-lobed leaves cut square at the tip; in flower upright green-and-orange cups, in fruit upright cones
   tuliptree: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 6, from: .1, angle: 50, shoot: 70, w: 4,
-    leafAt: (g2, r2, p, a, m, l0, l1, t, k = 1) => leafCluster("tulip", 2, 60, 30, 1.2, { under: .15 })(g2, r2, p, a, m, l0, l1, t, k) });
+    leafAt: leafCluster("tulip", 2, 60, 30, 1.2, { under: .15 }) });
     if (mode === "flower") clusters(g, r, 3, [.25, .75, .1, .5], (x, y) => tulipCup(g, r, x, y, 24, rgbOf(S.colors.blossom)));
     if (mode === "fruit") clusters(g, r, 3, [.25, .75, .1, .5], (x, y) => cone(g, r, x, y, 54, 18, rgbOf(S.colors.fruit), (r() - .5) * .4)); },
   // ARAUCARIA: rope-like shoots clad all round in stiff overlapping triangular leaves; in fruit a great round cone
@@ -953,23 +956,23 @@ const SPRAYS = {
   },
   // BAMBOO: fans of long narrow pointed leaves on thin twigs
   bamboo: (g, r, S, mode) => broadSpray(g, r, S, mode, { nodes: 7, from: .08, angle: 44, shoot: 56, w: 1.6, leavesAlong: 1,
-    leafAt: (g2, r2, p, a, m, l0, l1, t, k = 1) => leafCluster("lance", 5, 96, 12, 1.5, { under: .25, blur: 2 })(g2, r2, p, a, m, l0, l1, t, k) }),
+    leafAt: leafCluster("lance", 5, 96, 12, 1.5, { under: .25, blur: 2 }) }),
   // GRAPEVINE: big rounded lobed leaves on a cane, curling tendrils; in fruit hanging bunches of grapes
   grape: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 4, from: .12, angle: 55, shoot: 40, w: 3,
-    leafAt: (g2, r2, p, a, m, l0, l1, t, k = 1) => leafCluster("vine", 1, 70, 32, 0, { under: .2 })(g2, r2, p, a, m, l0, l1, t, k) });
+    leafAt: leafCluster("vine", 1, 70, 32, 0, { under: .2 }) });
     g.strokeStyle = css([130, 140, 70]); g.lineWidth = 1.3;
     for (let i = 0; i < 4; i++) { let x = CW * (.2 + .6 * r()), y = CH * (.15 + .6 * r()), a = r() * TAU; g.beginPath(); g.moveTo(x, y);
       for (let k = 0; k < 24; k++) { a += .35; x += Math.cos(a) * (5 - k * .15); y += Math.sin(a) * (5 - k * .15); g.lineTo(x, y); } g.stroke(); }
     if (mode === "fruit") clusters(g, r, 2, [.3, .7, .3, .55], (x, y) => bunch(g, r, x, y, rgbOf(S.colors.fruit))); },
   // HAZEL: soft rounded toothed leaves; in flower (late winter) hanging yellow catkins, in fruit nuts in ragged husks
   hazel: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 7, from: .08, angle: 48, shoot: 60, w: 3, leavesAlong: 1,
-    leafAt: (g2, r2, p, a, m, l0, l1, t, k = 1) => leafCluster("heart", 2, 50, 26, 1.3, { under: .2 })(g2, r2, p, a, m, l0, l1, t, k) });
+    leafAt: leafCluster("heart", 2, 50, 26, 1.3, { under: .2 }) });
     if (mode === "flower") clusters(g, r, 9, [.15, .85, .1, .8], (x, y) => catkin(g, r, x, y, 60 + 20 * r(), 10, rgbOf(S.colors.blossom), Math.PI + (r() - .5) * .5));
     if (mode === "fruit") clusters(g, r, 5, [.2, .8, .15, .75], (x, y) => { const n = 2 + Math.floor(r() * 2); for (let j = 0; j < n; j++) nut(g, r, x + (j - (n - 1) / 2) * 20, y + (j % 2) * 6, rgbOf(S.colors.fruit)); }); },
   // PERSIMMON (kaki): broad glossy oval leaves, alternate; in fruit (late autumn, often on bare wood) orange globes,
   // flattened, each sat in its big four-lobed calyx
   persimmon: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 7, from: .08, angle: 48, shoot: 70, w: 4, leavesAlong: 1,
-    leafAt: (g2, r2, p, a, m, l0, l1, t, k = 1) => leafCluster("oval", 3, 60, 25, 1.8, { under: .2, gloss: .3 })(g2, r2, p, a, m, l0, l1, t, k) });
+    leafAt: leafCluster("oval", 3, 60, 25, 1.8, { under: .2, gloss: .3 }) });
     if (mode === "fruit") clusters(g, r, 7, [.2, .8, .15, .75], (x, y) => {
       const R = 19 + 4 * r(), c = shade(rgbOf(S.colors.fruit), .92 + .14 * r());
       fruit(g, x, y, R, c, { gloss: .4, long: .82, tilt: (r() - .5) * .4 });
@@ -979,13 +982,13 @@ const SPRAYS = {
   // PAULOWNIA (the foxglove tree): huge soft heart-shaped leaves, few to a shoot; in spring, before them, upright
   // panicles of violet foxglove bells; in fruit clusters of pointed brown capsules
   paulownia: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 4, from: .12, angle: 52, shoot: 50, w: 5, opposite: true,
-    leafAt: (g2, r2, p, a, m, l0, l1, t, k = 1) => leafCluster("heart", 1, 100, 70, 0, { under: .2 })(g2, r2, p, a, m, l0, l1, t, k) });
+    leafAt: leafCluster("heart", 1, 100, 70, 0, { under: .2 }) });
     if (mode === "flower") clusters(g, r, 4, [.2, .8, .38, .62], (x, y) => candle(g, r, x, y, 160, 52, rgbOf(S.colors.blossom), [236, 214, 120]));
     if (mode === "fruit") clusters(g, r, 4, [.2, .8, .15, .6], (x, y) => { for (let j = 0; j < 5; j++) fruit(g, x + (r() - .5) * 34, y + (r() - .5) * 30, 7 + 2 * r(), shade(rgbOf(S.colors.fruit), .9 + .2 * r()), { long: 1.45, gloss: .2, calyx: 1, tilt: (r() - .5) * .8 }); }); },
   // AVOCADO: long leathery elliptic leaves, dark and glossy, paler beneath; in fruit the pears on long stalks -- a
   // narrow neck over a round body, green-black and pebbled
   avocado: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 7, from: .08, angle: 46, shoot: 70, w: 3.8, leavesAlong: 1,
-    leafAt: (g2, r2, p, a, m, l0, l1, t, k = 1) => leafCluster("oval", 4, 70, 22, 2.1, { under: .3, underC: [150, 162, 130], underK: .6, gloss: .3 })(g2, r2, p, a, m, l0, l1, t, k) });
+    leafAt: leafCluster("oval", 4, 70, 22, 2.1, { under: .3, underC: [150, 162, 130], underK: .6, gloss: .3 }) });
     if (mode === "fruit") clusters(g, r, 4, [.2, .8, .2, .6], (x, y) => {
       const R = 16 + 3 * r(), c = shade(rgbOf(S.colors.fruit), .85 + .25 * r()), tl = (r() - .5) * .3;
       hung(g, x, y, 26);
@@ -1016,7 +1019,7 @@ const SPRAYS = {
   // KIWI (Actinidia): a twining vine's big round heart leaves, felted pale beneath, on bristly red-brown canes; in
   // flower cream cups round a golden boss; in fruit the brown fuzzy ovals hanging in twos and threes
   kiwi: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 4, from: .12, angle: 55, shoot: 44, w: 3.4,
-    leafAt: (g2, r2, p, a, m, l0, l1, t, k = 1) => leafCluster("heart", 1, 76, 66, 0, { under: .3, underC: [196, 196, 160], underK: .6 })(g2, r2, p, a, m, l0, l1, t, k) });
+    leafAt: leafCluster("heart", 1, 76, 66, 0, { under: .3, underC: [196, 196, 160], underK: .6 }) });
     if (mode === "flower") clusters(g, r, 5, [.2, .8, .15, .7], (x, y) => flower(g, r, x, y, 15 + 3 * r(), rgbOf(S.colors.blossom), [226, 176, 40], { petals: 6, wide: .75, long: .95 }));
     if (mode === "fruit") clusters(g, r, 3, [.25, .75, .2, .55], (x, y) => { const n = 2 + Math.floor(r() * 2);
       for (let j = 0; j < n; j++) { const fx = x + (j - (n - 1) / 2) * 26; hung(g, x, y, 14 + j * 6); fruit(g, fx, y + 34 + (j % 2) * 8, 13, shade(rgbOf(S.colors.fruit), .9 + .2 * r()), { long: 1.25, peel: 1, tilt: (r() - .5) * .3 }); } }); },
@@ -1032,11 +1035,66 @@ const SPRAYS = {
   // HIBISCUS (Chinese hibiscus, rosa-sinensis): glossy toothed ovals; in flower great open trumpets, five broad
   // overlapping petals round a dark eye, the column of stamens standing far out of it, tipped with red stigmas
   hibiscus: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 6, from: .1, angle: 48, shoot: 26, w: 3.2, leavesAlong: 1,
-    leafAt: (g2, r2, p, a, m, l0, l1, t, k = 1) => leafCluster("toothed", 2, 52, 18, 1.3, { under: .12, gloss: .35 })(g2, r2, p, a, m, l0, l1, t, k) });
+    leafAt: leafCluster("toothed", 2, 52, 18, 1.3, { under: .12, gloss: .35 }) });
     if (mode === "flower") clusters(g, r, 4, [.22, .78, .08, .6], (x, y) => hibiscusFlower(g, r, x, y, 26 + 5 * r(), rgbOf(S.colors.blossom))); },
   // a FAN PALM's leaf (`fan`: the share of it that is stalk -- mesh.js FAN_W, the blade's outline): the stalk, edged
   // with hooked teeth; the blade pleated, its segments radiating from the hastula and split apart toward the rim,
   // their tips drooping, white threads hanging from them. `dead` (the skirt's): straw-brown, the segments folded shut
+  // BEECH (2026-11-30): two ranks of oval leaves, silky, wavy-edged, along zigzag shoots; in fruit the split husks' nuts
+  beech: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 9, from: .06, angle: 54, shoot: 70, w: 2.8, leavesAlong: 1,
+    leafAt: leafCluster("oval", 2, 44, 22, 1.2, { under: .2, gloss: .15 }) });
+    if (mode === "fruit") clusters(g, r, 6, [.2, .8, .15, .75], (x, y) => nut(g, r, x, y, rgbOf(S.colors.fruit))); },
+  // ASH: compound leaves in opposite pairs -- a stalk of four pairs of lance leaflets and one at its tip; in fruit
+  // hanging bunches of single keys
+  ash: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 4, from: .1, angle: 50, shoot: 50, w: 3.4, opposite: true,
+    leafAt: (g2, r2, p, a, m, l0, l1, t, k = 1) => {
+      const len = 105 * k, n = 5, ux = Math.sin(a), uy = -Math.cos(a);
+      g2.strokeStyle = css([110, 120, 70]); g2.lineWidth = 1.4; g2.beginPath(); g2.moveTo(p[0], p[1]); g2.lineTo(p[0] + ux * len, p[1] + uy * len); g2.stroke();
+      for (let i = 1; i <= n; i++) for (const sd of i === n ? [0] : [1, -1])
+        leaf(g2, r2, p[0] + ux * len * i / n, p[1] + uy * len * i / n, a + sd * 1.1, 34 * k, 9 * k, "lance", mix3(l0, l1, r2()), { under: .2 });
+    } });
+    if (mode === "fruit") clusters(g, r, 4, [.2, .8, .2, .7], (x, y) => {
+      const col = rgbOf(S.colors.fruit);
+      for (let j = 0; j < 6; j++) { g.save(); g.translate(x, y); g.rotate((j - 2.5) * .22); g.fillStyle = css(shade(col, .9 + .2 * r()));
+        g.beginPath(); g.ellipse(0, 17, 4, 17, 0, 0, TAU); g.fill(); g.restore(); }
+    }); },
+  // POPLAR (black, Lombardy): triangular leaves on long flat stalks; in flower (spring, before the leaves) red catkins
+  poplar: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 8, from: .06, angle: 34, shoot: 70, w: 2.6, leavesAlong: 2,
+    leafAt: leafCluster("triangle", 3, 40, 16, 1.6, { under: .3 }) });
+    if (mode === "flower") clusters(g, r, 8, [.15, .85, .1, .8], (x, y) => catkin(g, r, x, y, 55 + 20 * r(), 10, rgbOf(S.colors.blossom), Math.PI + (r() - .5) * .5)); },
+  // FIG: big rough leaves of three to five lobes on thick shoots; in fruit pear-shaped figs in the leaves' axils
+  fig: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 4, from: .12, angle: 50, shoot: 40, w: 5.5,
+    leafAt: leafCluster("palmate", 2, 78, 22, 1.2, { under: .25 }) });
+    if (mode === "fruit") clusters(g, r, 6, [.2, .8, .2, .75], (x, y) => fruit(g, x, y, 13 + 3 * r(), shade(rgbOf(S.colors.fruit), .9 + .2 * r()), { long: 1.25, gloss: .2, stalk: .15 })); },
+  // ELM: rough oval leaves, toothed, lopsided at the base, in two ranks; in fruit (spring) clusters of round papery wings
+  elm: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 9, from: .06, angle: 50, shoot: 62, w: 2.6, leavesAlong: 1,
+    leafAt: leafCluster("toothed", 2, 40, 20, 1.2, { under: .2 }) });
+    if (mode === "fruit") clusters(g, r, 7, [.15, .85, .1, .8], (x, y) => { for (let j = 0; j < 5; j++) fruit(g, x + (r() - .5) * 26, y + (r() - .5) * 20, 7, shade(rgbOf(S.colors.fruit), .9 + .2 * r()), { gloss: 0 }); }); },
+  // MULBERRY: broad heart-shaped leaves, toothed, some lobed; in fruit short dark berries like blackberries
+  mulberry: (g, r, S, mode) => { broadSpray(g, r, S, mode, { nodes: 6, from: .1, angle: 50, shoot: 64, w: 3.4, leavesAlong: 1,
+    leafAt: leafCluster("heart", 2, 56, 30, 1.3, { under: .2, gloss: .15 }) });
+    if (mode === "fruit") clusters(g, r, 8, [.15, .85, .15, .8], (x, y) => { const c = rgbOf(S.colors.fruit);
+      for (let j = 0; j < 9; j++) fruit(g, x + (j % 3 - 1) * 5, y + Math.floor(j / 3) * 6, 4, shade(c, .8 + .4 * r()), { gloss: .5 }); }); },
+  // FIR: the spruce's flat fishbone spray (its needles flatter, paler beneath, in the colours); its cones stand UP (OVERLAY)
+  fir: (g, r, S, mode) => SPRAYS.spruce(g, r, S, mode),
+  // CEDAR: short stiff needles in rosettes on spur shoots along a level branchlet -- the cedars' flat tiers seen close
+  cedar: (g, r, S) => {
+    const [l0, l1] = L(S), wood = WOODC(S);
+    const base = [CW / 2, CH], tip = [CW / 2 + (r() - .5) * 40, CH * .05], ctl = [CW / 2 + (r() - .5) * 60, CH * .5];
+    const tuft = (p) => { for (let i = 0; i < 22; i++) { const a = r() * TAU, len = 12 + 8 * r();
+      g.strokeStyle = css(shade(mix3(l0, l1, r()), .75 + .5 * r())); g.lineWidth = 1.8;
+      g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(p[0] + Math.sin(a) * len, p[1] - Math.cos(a) * len); g.stroke(); } };
+    g.shadowColor = "rgba(5,15,5,0.4)"; g.shadowBlur = 2;
+    for (let i = 0; i < 6; i++) {
+      const t = .12 + .8 * i / 6, p = qpt(base, ctl, tip, t), d = qdir(base, ctl, tip, t), sd = i % 2 ? 1 : -1;
+      const a = d + sd * (1 + .2 * r()), len = CW * .4 * (1 - .5 * t) * (.8 + .3 * r()), e = [p[0] + Math.sin(a) * len, p[1] - Math.cos(a) * len];
+      stem(g, p, [(p[0] + e[0]) / 2, (p[1] + e[1]) / 2 - 6], e, 2.4, 1.2, wood);
+      for (let u = .2; u <= 1.01; u += .2) tuft([p[0] + (e[0] - p[0]) * u, p[1] + (e[1] - p[1]) * u]);
+    }
+    stem(g, base, ctl, tip, 4, 2, wood);
+    for (let i = 0; i < 14; i++) tuft(qpt(base, ctl, tip, .15 + .85 * r()));
+    g.shadowColor = "transparent";
+  },
   fan: (g, r, S, mode) => fanLeaf(g, r, S, mode === "dead"),
   // OPUNTIA: one PAD (grow.js padPlant sets its pads on this oval: its middle .38 up the card, .36 long and .23 wide a
   // side of it, as shares of the card's length): green, dotted with areoles in a lattice; in flower yellow cups on its
@@ -1242,6 +1300,8 @@ const OVERLAY = {
   willow: { flower: (g, r, S) => clusters(g, r, 12, [.25, .75, .05, .9], (x, y) => catkin(g, r, x, y, 30 + 10 * r(), 10, FC(S, "blossom", 0xd8d060), (r() - .5) * 1.2)) },
   pine: { fruit: (g, r, S) => clusters(g, r, 4, [.3, .7, .2, .55], (x, y) => cone(g, r, x, y, 58 + 12 * r(), 34, FC(S, "fruit", 0x8a6a44), (r() - .5) * 1.4)) },
   spruce: { fruit: (g, r, S) => clusters(g, r, 4, [.25, .75, .05, .45], (x, y) => cone(g, r, x, y, 70 + 16 * r(), 24, FC(S, "fruit", 0x7a5032), Math.PI + (r() - .5) * .3)) },
+  fir: { fruit: (g, r, S) => clusters(g, r, 4, [.25, .75, .05, .45], (x, y) => cone(g, r, x, y, 66 + 12 * r(), 26, FC(S, "fruit", 0x5a4a6a), (r() - .5) * .3)) },   // (upright on the top's branches)
+  cedar: { fruit: (g, r, S) => clusters(g, r, 4, [.25, .75, .1, .5], (x, y) => cone(g, r, x, y, 46 + 8 * r(), 30, FC(S, "fruit", 0x8a7a5a), (r() - .5) * .2)) },   // (barrels, upright)
   cypress: { fruit: (g, r, S) => clusters(g, r, 8, [.25, .75, .15, .75], (x, y) => cone(g, r, x, y, 18, 18, FC(S, "fruit", 0x7a7458), r() * TAU)) },
   maple: { fruit: (g, r, S) => clusters(g, r, 6, [.2, .8, .15, .75], (x, y) => keys(g, r, x, y, 34 + 6 * r(), FC(S, "fruit", 0xb0a050))) },
   frond: { fruit: (g, r, S) => { for (let i = 0; i < 3; i++) { const x = CW / 2 + (i - 1) * 34, y = CH * .82; hung(g, x, y - 30, 30); for (let j = 0; j < 30; j++) fruit(g, x + (r() - .5) * 44, y + r() * 64, 6.5, shade(FC(S, "fruit", 0xc0702a), .8 + .3 * r()), FRUIT_LOOK.frond); } } },
@@ -1346,7 +1406,7 @@ export function bakeSprays(S, seed = 1, fruitHex = null) {
   if (bodies) paintBodies(g, Sx, r, cells - 1);
   if (cells === 6 || !bodies) {
   const src = canvas(CW, CH);
-  src.getContext("2d").drawImage(cv, 0, 0, CW, CH, 0, 0, CW, CH);
+  src.getContext("2d", { willReadFrequently: true }).drawImage(cv, 0, 0, CW, CH, 0, 0, CW, CH);
   g.save(); g.beginPath(); g.rect(4 * CW, 0, CW, CH); g.clip();
   g.filter = "brightness(0.9)";
   for (let k = 0; k < 8; k++) g.drawImage(src, 4 * CW + Math.cos(k / 8 * TAU) * DENSE, Math.sin(k / 8 * TAU) * DENSE);
@@ -1355,15 +1415,37 @@ export function bakeSprays(S, seed = 1, fruitHex = null) {
   g.restore();
   }
   const img = g.getImageData(0, 0, W, H);
-  const data = bleed(img.data, W, H);
-  // (rows flipped: the cell's bottom edge -- the spray's base -- is v = 0)
-  const out = new Uint8Array(W * H * 4);
-  for (let y = 0; y < H; y++) out.set(data.subarray((H - 1 - y) * W * 4, (H - y) * W * 4), y * W * 4);
+  const data = bleed(img.data, W, H), sprayBox = trims(img.data, W);
+  drop(img.data);   // (gpuonly.js: the readback, let go now)
+  // (rows flipped where they are -- the bleed's own copy: the cell's bottom edge, the spray's base, is v = 0)
+  const row = W * 4, tmp = new Uint8Array(row);
+  for (let y = 0, z = H - 1; y < z; y++, z--) { tmp.set(data.subarray(y * row, (y + 1) * row)); data.copyWithin(y * row, z * row, (z + 1) * row); data.set(tmp, z * row); }
+  const out = new Uint8Array(data.buffer);
+  if (SPRAY_BC.on) return compressedAtlas(out, W, H, { cells, flower, fruit, sprayBox });
   const t = new THREE.DataTexture(out, W, H, THREE.RGBAFormat);
   t.colorSpace = THREE.SRGBColorSpace;
   t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true;
   t.anisotropy = 4; t.needsUpdate = true;
-  t.userData = { cells, flower, fruit, sprayBox: trims(img.data, W) };
+  t.userData = { cells, flower, fruit, sprayBox };
+  return gpuOnly(t);
+}
+// THE ATLAS COMPRESSED (2026-12-02; index.html turns it on where the GPU reads BC, ?spraybc=0 not): BC3, a quarter of
+// RGBA's memory -- a town's 17 atlases 57 -> 14 MB of the GPU's (the system's RAM, on a machine without a GPU of its
+// own). Its levels are made in a worker (bcpool.js, ~120 ms an atlas); till they come back the texture is unwritten,
+// transparent, and the leaves are not drawn (the shader drops what has no alpha). Once uploaded the levels are let go.
+export const SPRAY_BC = { on: false };
+function compressedAtlas(px, W, H, userData) {
+  const blank = [];
+  for (let w = W, h = H; ; w = Math.max(1, w >> 1), h = Math.max(1, h >> 1)) { blank.push({ data: null, width: w, height: h }); if (w === 1 && h === 1) break; }
+  const t = new THREE.CompressedTexture(blank, W, H, THREE.RGBA_S3TC_DXT5_Format);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = false;
+  t.anisotropy = 4; t.userData = userData;
+  compress(px, W, H, true).then((levels) => {
+    t.mipmaps = levels.map((l) => ({ data: l.data, width: l.width, height: l.height }));
+    t.onUpdate = () => { t.onUpdate = null; for (const m of t.mipmaps) drop(m.data); t.mipmaps = blank; };
+    t.needsUpdate = true;
+  });
   return t;
 }
 
@@ -1399,6 +1481,7 @@ export function bleed(src, W, H, rings = 8) {
       vals[k * 3] = r / n; vals[k * 3 + 1] = g / n; vals[k * 3 + 2] = b / n;
     });
     front.forEach((i, k) => { d[i * 4] = vals[k * 3]; d[i * 4 + 1] = vals[k * 3 + 1]; d[i * 4 + 2] = vals[k * 3 + 2]; A[i] = 2; });
+    drop(vals);
     const next = new Set();
     for (const i of front) { const x = i % W; for (const o of N4) { const j = i + o; if (j < 0 || j >= W * H || (o === 1 && x === W - 1) || (o === -1 && x === 0) || A[j]) continue; next.add(j); } }
     for (const i of front) A[i] = 1;
@@ -1408,6 +1491,7 @@ export function bleed(src, W, H, rings = 8) {
   let mr = 0, mg = 0, mb = 0, mn = 0;
   for (let i = 0; i < W * H; i++) if (src[i * 4 + 3] > 128) { mr += src[i * 4]; mg += src[i * 4 + 1]; mb += src[i * 4 + 2]; mn++; }
   if (mn) for (let i = 0; i < W * H; i++) if (!A[i]) { d[i * 4] = mr / mn; d[i * 4 + 1] = mg / mn; d[i * 4 + 2] = mb / mn; }
+  drop(A);
   return d;
 }
 

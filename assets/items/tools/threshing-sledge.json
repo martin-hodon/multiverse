@@ -1,0 +1,170 @@
+{
+ "kind": "item",
+ "name": "Threshing sledge",
+ "category": "tool",
+ "era": "-3000-1960",
+ "region": "Mediterranean, Near East, Balkans, Iberia",
+ "_about": "the tribulum (2026-12-01): a board of planks, its front bent up like a sledge's, the underside studded with rows of flints that cut the straw and knock the grain loose as an ox or a mule drags it round the threshing floor, the driver standing on it -- the front at +x",
+ "params": {
+  "L": [
+   1.5,
+   1.8
+  ],
+  "w": [
+   0.5,
+   0.65
+  ]
+ },
+ "materials": {
+  "wood": "oak",
+  "flint": "#8d8a84",
+  "rope": "#a88a5a"
+ },
+ "parts": [
+  {
+   "id": "board",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    "L * 0.8",
+    0.05,
+    "w"
+   ],
+   "at": [
+    "0 - L * 0.1",
+    0.045,
+    0
+   ]
+  },
+  {
+   "id": "nose",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    "L * 0.24",
+    0.05,
+    "w"
+   ],
+   "at": [
+    [
+     "L * 0.4",
+     0.1,
+     0,
+     0,
+     0,
+     22
+    ]
+   ]
+  },
+  {
+   "id": "cleats",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.06,
+    0.035,
+    "w + 0.02"
+   ],
+   "at": [
+    [
+     "0 - L * 0.4",
+     0.087,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "0 - L * 0.05",
+     0.087,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "L * 0.25",
+     0.087,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "flints",
+   "type": "box",
+   "material": "flint",
+   "size": [
+    0.035,
+    0.03,
+    0.03
+   ],
+   "along": {
+    "n": 9,
+    "from": [
+     "0 - L * 0.45",
+     0.012,
+     "0 - w * 0.36"
+    ],
+    "to": [
+     "L * 0.25",
+     0.012,
+     "0 - w * 0.36"
+    ]
+   },
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     "w * 0.24",
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     "w * 0.48",
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     "w * 0.72",
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "hitch",
+   "type": "rod",
+   "material": "rope",
+   "from": [
+    "L * 0.5",
+    0.16,
+    0
+   ],
+   "to": [
+    "L * 0.5 + 0.5",
+    0.3,
+    0
+   ],
+   "r": 0.012,
+   "sides": 5
+  }
+ ]
+}

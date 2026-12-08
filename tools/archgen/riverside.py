@@ -9,22 +9,10 @@ dock hands' `path`, the barge's `berth`, `cobweb`s, the miller's and the fisher'
     python3 tools/archgen/riverside.py
 """
 import json, math, os
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(os.path.dirname(HERE))
+from parts import at, box, col, item, marker, write_asset as write
 PI, PI2 = 3.14159265, 1.5707963
 
 
-def write(base, path, doc):
-    full = os.path.join(ROOT, "assets", base, path + ".json")
-    os.makedirs(os.path.dirname(full), exist_ok=True)
-    open(full, "w").write(json.dumps(doc, indent=1) + "\n")
-
-
-def at(*pts): return [list(p) if len(p) == 4 else [*p, 0] for p in pts]
-def box(w, l, h, *pts, **k): return {"type": "box", "width": w, "length": l, "height": h, "at": at(*pts), **k}
-def col(r, h, *pts, sides=8, **k): return {"type": "column", "radius": r, "height": h, "sides": sides, "at": at(*pts), **k}
-def item(path, *pts, **k): return {"type": "item", "item": path, "at": at(*pts), **k}
-def marker(role, *pts, **data): return {"type": "marker", "role": role, "at": at(*pts), "data": data}
 def opening(x, w, sill, top): return {"at": x, "width": w, "sill": sill, "springing": top, "head": {"profile": "flat"}, "glass": False}   # (shuttered: the game hangs the shutters at the `window` markers)
 
 

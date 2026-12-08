@@ -1,6 +1,8 @@
 """MODERN FURNITURE (2026-11-20; docs/modern.md): the furniture of the 20th and 21st centuries -- the sofa and the
 armchair, the office swivel chair, the desk, the dining table and its chair, the coffee table, the bed, the wardrobe,
-the bookshelf, the TV stand, a fitted kitchen, the bar stool, the floor lamp and the desk lamp.
+the bookshelf, the TV stand, a fitted kitchen, the bar stool, the floor lamp and the desk lamp -- and a shop's and a
+cafe's: the serving counter (a till; or an espresso machine and a case of cakes), wall shelving stocked with goods,
+the round cafe table.
 
 THE FRAME is the PERIOD FURNITURE'S (assets/items/furniture/*.json), not the vehicles': the origin on the floor under
 the piece's middle, its WIDTH along x, its FRONT toward +z and its back toward -z (a chair's back at -z, so one sits
@@ -223,15 +225,18 @@ def bar_stool():
 
 
 # ---- TABLES -------------------------------------------------------------------------------------------------------
-def dining_table():
-    # A DINING TABLE for six (1.8 x 0.9 m, 75 cm): a solid top, a shallow apron, four square legs set in at the corners
-    L, D, h = 1.8, 0.9, 0.75
-    return item("Dining table (modern)", "furniture/table", "a modern dining table for six, 1.8 x 0.9 m and 0.75 m high: a solid 40 mm top, a shallow apron, four square legs set in from the corners",
+def dining_table(L=1.8, D=0.9, seats=6):
+    # A DINING TABLE for six (1.8 x 0.9 m, 75 cm) -- or for four (1.2 x 0.8 m, a flat's kitchen): a solid top, a shallow
+    # apron, four square legs set in at the corners; a chair's spot at each place along its two long sides
+    h = 0.75
+    xs = [-0.55, 0, 0.55] if seats == 6 else [-0.3, 0.3]
+    name = "Dining table (modern)" if seats == 6 else "Dining table for four"
+    return item(name, "furniture/table", f"a modern dining table for {'six' if seats == 6 else 'four'}, {L} x {D} m and 0.75 m high: a solid 40 mm top, a shallow apron, four square legs set in from the corners",
         {"wood": {"pick": ["oak", "walnut", "ash"]}}, [
             box("top", "wood", [L, 0.04, D], [0, h - 0.02, 0]),
             box("apron", "wood", [L - 0.24, 0.08, D - 0.2], [0, h - 0.08, 0]),
             box("leg", "wood", [0.06, h - 0.04, 0.06], [[L / 2 - 0.12, (h - 0.04) / 2, D / 2 - 0.1], [L / 2 - 0.12, (h - 0.04) / 2, -D / 2 + 0.1]], mirror="x"),
-        ], markers=table_spots([-0.55, 0, 0.55], D / 2 + 0.25, [-0.55, 0, 0.55], -D / 2 - 0.25), era="1950-2030")
+        ], markers=table_spots(xs, D / 2 + 0.25, xs, -D / 2 - 0.25), era="1950-2030")
 
 
 def coffee_table():
@@ -427,7 +432,12 @@ def kitchen():
     wtz = (zB + 0.33) / 2
     parts = [
         box("plinth", "plinth", [L, pl, 0.5], [0, pl / 2, zB + 0.25 - 0.02]),
-        box("carcass", "carcass", [L, top - pl, zF - zB], [0, (pl + top) / 2, (zF + zB) / 2]),
+        # (the carcass in five round the sink's bowl -- whole, it buried the bowl, its floor and its waste: build/hiddencheck.mjs)
+        box("carcass", "carcass", [sx - sw / 2 + L / 2, top - pl, zF - zB], [(-L / 2 + sx - sw / 2) / 2, (pl + top) / 2, (zF + zB) / 2]),
+        box("carcassR", "carcass", [L / 2 - sx - sw / 2, top - pl, zF - zB], [(L / 2 + sx + sw / 2) / 2, (pl + top) / 2, (zF + zB) / 2]),
+        box("carcassSink", "carcass", [sw, top + wt - 0.193 - pl, zF - zB], [sx, (pl + top + wt - 0.193) / 2, (zF + zB) / 2]),
+        box("carcassB", "carcass", [sw, 0.193 - wt, sz0 - zB], [sx, top + wt - 0.193 + (0.193 - wt) / 2, (zB + sz0) / 2]),
+        box("carcassF", "carcass", [sw, 0.193 - wt, zF - sz1], [sx, top + wt - 0.193 + (0.193 - wt) / 2, (sz1 + zF) / 2]),
         # (the worktop in four pieces round the sink's opening)
         box("worktopL", "worktop", [sx - sw / 2 + L / 2, wt, 0.63], [(-L / 2 + sx - sw / 2) / 2, top + wt / 2, wtz]),
         box("worktopR", "worktop", [L / 2 - sx - sw / 2, wt, 0.63], [(L / 2 + sx + sw / 2) / 2, top + wt / 2, wtz]),
@@ -494,6 +504,9 @@ def floor_lamp():
             sphere("bulb", "bulb", 0.032, [0, 1.47, 0], sides=12),
             lathe("shade", "shade", [[0.22, 1.33], [0.215, 1.6]], [0, 0, 0], caps=False, double=True, sides=28),
             rod("spider", "metal", 0.003, [0, 1.6, 0], [0.214, 1.6, 0], 4, around={"n": 3, "r": 0}),
+            # (the harp: a wire bow from the holder round the bulb up to the spider's hub, its finial on top)
+            sweep("harp", "metal", [[0.02, 1.41, 0], [0.06, 1.47, 0], [0.045, 1.55, 0], [0, 1.6, 0]], 0.003, seg=3, mirror="x"),
+            sphere("finial", "metal", 0.012, [0, 1.607, 0], sides=8),
             sweep("flex", "flex", [[0.01, 0.03, -0.12], [0.02, 0.006, -0.3], [0.1, 0.005, -0.55]], 0.0035),
             box("switch", "flex", [0.07, 0.02, 0.04], [0.1, 0.01, -0.55]),
         ], era="1920-2030")
@@ -517,14 +530,103 @@ def desk_lamp():
         ], era="1932-2030")
 
 
+# ---- THE SHOP AND THE CAFE (2026-11-25: the ground floors of tools/archgen/modern.py's shop-flats) -------------------
+def counter(cafe=False):
+    # A SERVING COUNTER (1.8 x 0.6 m, 1.0 m high), its FRONT (+z) to the customers and the staff behind it (-z): a plinth,
+    # the carcass with a painted front panel, a worktop overhanging the front; a shelf under the top on the staff's
+    # side. The shop's: a till at one end (its cash drawer, the screen on a stand turned to the staff, a card reader).
+    # The cafe's: an espresso machine at one end (chrome body, its two group heads and the steam wand to the staff, the
+    # cups on its warming top) and the cakes under a glass lid on chrome posts at the other.
+    L, D, H = 1.8, 0.6, 1.0
+    zF = D / 2
+    parts = [
+        box("plinth", "plinth", [L - 0.04, 0.1, D - 0.1], [0, 0.05, -0.03]),
+        box("carcass", "carcass", [L, H - 0.14, D - 0.06], [0, 0.1 + (H - 0.14) / 2, -0.03]),
+        box("frontPanel", "front", [L, H - 0.16, 0.02], [0, 0.1 + (H - 0.16) / 2, zF - 0.05]),
+        box("top", "top", [L + 0.04, 0.04, D + 0.06], [0, H - 0.02, 0.0]),
+        box("shelf", "carcass", [L - 0.1, 0.02, 0.3], [0, 0.55, -zF + 0.12]),
+    ]
+    if not cafe:
+        parts += [
+            box("till", "machine", [0.36, 0.1, 0.36], [0.55, H + 0.05, -0.05]),
+            rod("tillStand", "machine", 0.015, [0.55, H + 0.1, -0.1], [0.55, H + 0.28, -0.1], 8),
+            box("tillScreen", "screen", [0.3, 0.22, 0.03], [0.55, H + 0.36, -0.1]),
+            box("cardReader", "machine", [0.08, 0.03, 0.15], [0.25, H + 0.015, 0.12]),
+        ]
+        about = "a shop's serving counter, 1.8 x 0.6 m and 1.0 m high, its front to the customers: a painted front panel, a worktop, a shelf under it on the staff's side, a till with its screen turned to the staff, a card reader"
+    else:
+        parts += [
+            box("espresso", "chrome", [0.62, 0.42, 0.48], [-0.5, H + 0.21, -0.1]),
+            box("espressoTop", "machine", [0.62, 0.02, 0.48], [-0.5, H + 0.43, -0.1]),
+            rod("group", "chrome", 0.035, [0, H + 0.3, -0.36], [0, H + 0.22, -0.36], 10, at=[[-0.64, 0, 0], [-0.36, 0, 0]]),
+            box("cup", "cup", [0.07, 0.07, 0.07], [[-0.7, H + 0.475, -0.2], [-0.6, H + 0.475, -0.2], [-0.5, H + 0.475, -0.2], [-0.4, H + 0.475, -0.2], [-0.3, H + 0.475, -0.2],
+                                                [-0.65, H + 0.475, -0.05], [-0.45, H + 0.475, -0.05]]),
+            rod("wand", "chrome", 0.006, [-0.22, H + 0.3, -0.34], [-0.2, H + 0.1, -0.4], 6),
+            # (the cake case: a base, a thin glass lid on four chrome posts -- open between them, the cakes in view)
+            box("caseBase", "machine", [0.8, 0.06, 0.4], [0.45, H + 0.03, 0.02]),
+            box("caseLid", "glass", [0.8, 0.01, 0.4], [0.45, H + 0.415, 0.02]),
+            rod("casePost", "chrome", 0.008, [0, H + 0.06, 0], [0, H + 0.41, 0], 6, at=[[0.06, 0, -0.17], [0.84, 0, -0.17], [0.06, 0, 0.21], [0.84, 0, 0.21]]),
+            box("cake", "cake", [0.22, 0.09, 0.22], [[0.22, H + 0.105, 0.02], [0.68, H + 0.105, 0.02]]),
+            box("cakeB", "cakeB", [0.2, 0.08, 0.2], [0.45, H + 0.1, 0.02]),
+        ]
+        about = "a cafe's counter, 1.8 x 0.6 m and 1.0 m high, its front to the customers: a painted front panel, a worktop, an espresso machine with two group heads and cups warming on its top, a case of cakes under a glass lid"
+    mats = {"plinth": "plastic-black", "carcass": "#c4c1ba", "front": {"pick": ["paint-navy", "paint-green", "oak", "paint-maroon", "paint-cream"]},
+            "top": {"pick": ["oak", "marble", "granite-black"]}, "machine": "plastic-black", "screen": "#1d2733", "chrome": "chrome",
+            "cup": "plastic-white", "glass": "glass", "cake": "#c88a56", "cakeB": "#efe0c4"}
+    return item("Cafe counter" if cafe else "Shop counter", "furniture/counter", about, mats, parts,
+                markers=[{"role": "spot", "at": [0, 0, -zF - 0.35], "data": {"pose": "stand", "face": -HALF_PI}}], era="1950-2030")
+
+
+def shop_shelves():
+    # SHOP SHELVING (a wall gondola, 1.0 x 0.42 m, 1.9 m high): a plinth, two uprights, a pegged back, five shelves --
+    # and the goods on them: a row a shelf of packets, tins and bottles of a shelf's own size, its colours picked
+    W, Dp, H = 1.0, 0.42, 1.9
+    t = 0.03
+    ys = [0.12, 0.5, 0.86, 1.22, 1.58]
+    parts = [
+        box("plinth", "frame", [W, 0.1, Dp - 0.04], [0, 0.05, 0.0]),
+        box("upright", "frame", [t, H, Dp], [W / 2 - t / 2, H / 2, 0], mirror="x"),
+        box("backPanel", "back", [W - 2 * t, H - 0.1, 0.02], [0, (H + 0.1) / 2, -Dp / 2 + 0.01]),
+        box("shelf", "frame", [W - 2 * t, 0.02, Dp - 0.03], [[0, y - 0.01, 0.0] for y in ys]),
+        box("cap", "frame", [W, 0.04, Dp], [0, H - 0.02, 0]),
+    ]
+    # (the goods: per shelf a run of one size -- packets, tins, bottles -- in four colours by turns)
+    kinds = [(0.14, 0.3, 0.2), (0.08, 0.11, 0.08), (0.07, 0.25, 0.07), (0.18, 0.22, 0.12), (0.1, 0.16, 0.1)]
+    for i, (y, (gw, gh, gd)) in enumerate(zip(ys, kinds)):
+        n = int((W - 2 * t - 0.04) / (gw + 0.015))
+        x0 = -(n - 1) * (gw + 0.015) / 2
+        rows = 2 if gd < 0.15 else 1
+        for c in range(4):
+            ats = [[round(x0 + j * (gw + 0.015), 4), round(y + gh / 2, 4), round(Dp / 2 - 0.03 - gd / 2 - r * (gd + 0.02), 4)]
+                   for j in range(c, n, 4) for r in range(rows)]
+            if ats:
+                parts.append(box(f"goods{i}{'abcd'[c]}", "goods" + "abcd"[c], [gw, gh, gd], ats))
+    mats = {"frame": {"pick": ["plastic-white", "#3b3f45", "aluminium"]}, "back": {"pick": ["plastic-white", "oak", "#3b3f45"]},
+            "goodsa": {"pick": ["paint-red", "paint-orange", "#c9302c"]}, "goodsb": {"pick": ["paint-yellow", "#f2d34a", "paint-cream"]},
+            "goodsc": {"pick": ["paint-blue", "paint-navy", "#3a7bc8"]}, "goodsd": {"pick": ["paint-green", "#5aa04a", "paint-white"]}}
+    return item("Shop shelves", "furniture/storage", "shop shelving against a wall, 1.0 x 0.42 m and 1.9 m high: a plinth, two uprights, a back, five shelves stocked with packets, tins and bottles in rows",
+                mats, parts, era="1950-2030")
+
+
+def cafe_table():
+    # A CAFE TABLE (a bistro table: 0.7 m round, 74 cm high): a round top on a column and a heavy round foot; two places
+    return item("Cafe table", "furniture/table", "a round bistro table 0.7 m across and 0.74 m high on a column and a heavy round foot: a cafe's, two places",
+        {"top": {"pick": ["marble", "oak", "plastic-white", "granite-black"]}, "metal": {"pick": ["plastic-black", "chrome", "aluminium"]}}, [
+            lathe("foot", "metal", [[0, 0], [0.24, 0], [0.24, 0.015], [0.18, 0.035], [0, 0.035]], [0, 0, 0], sides=20),
+            rod("column", "metal", 0.03, [0, 0.035, 0], [0, 0.7, 0], 12),
+            lathe("top", "top", [[0, 0.7], [0.35, 0.7], [0.35, 0.74], [0, 0.74]], [0, 0, 0], sides=28),
+        ], markers=table_spots([0], 0.55, [0], -0.55), era="1900-2030")
+
+
 def write_all():
     write(C + "bar-handle", bar_handle(), "components")
     write(C + "slab-door", slab_door(), "components")
     write(C + "star-base", star_base(), "components")
     for name, f in [("sofa", sofa), ("armchair", armchair), ("office-chair", office_chair), ("desk", desk),
-                    ("dining-table", dining_table), ("dining-chair", dining_chair), ("coffee-table", coffee_table),
+                    ("dining-table", dining_table), ("small-dining-table", lambda: dining_table(1.2, 0.8, 4)), ("dining-chair", dining_chair), ("coffee-table", coffee_table),
                     ("bed", bed), ("wardrobe", wardrobe), ("bookshelf", bookshelf), ("tv-stand", tv_stand),
-                    ("kitchen", kitchen), ("bar-stool", bar_stool), ("floor-lamp", floor_lamp), ("desk-lamp", desk_lamp)]:
+                    ("kitchen", kitchen), ("bar-stool", bar_stool), ("shop-counter", counter), ("cafe-counter", lambda: counter(True)),
+                    ("shop-shelves", shop_shelves), ("cafe-table", cafe_table), ("floor-lamp", floor_lamp), ("desk-lamp", desk_lamp)]:
         write("modern/furniture/" + name, f(), "furniture")
 
 GROUPS = {"furniture": "furniture", "components": "components"}

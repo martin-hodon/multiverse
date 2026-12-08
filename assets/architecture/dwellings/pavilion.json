@@ -1,27 +1,48 @@
 {
  "name": "Pavilion",
- "_about": "The knight's round pavilion of the tourney and the camp: a striped canvas wall on a ring, a conical roof over a centre pole, the valance round its eave, a pennant on top (Europe, 1250-1600)",
- "era": "1250-1600",
- "region": "Europe",
+ "_about": "The knight's round pavilion of the tourney and the camp: a striped canvas wall on a ring, a conical roof over a centre pole, the valance round its eave, a pennant at its top; inside on his carpet his bed, his chest, the table with the letters and the chair, the candlestand, the shield (Europe, 1250-1600)",
  "params": {
   "detail": 4
  },
+ "era": "1250-1600",
+ "region": "Europe",
+ "build": [
+  "wall",
+  "door",
+  "floor",
+  "pole",
+  "roof",
+  "interior",
+  "door marker",
+  "valance",
+  "pennant",
+  "plain-bed 1",
+  "gothic-chest 1",
+  "trestle-table 1",
+  "savonarola-chair 1",
+  "the knight's place",
+  "scroll 1",
+  "candlestand 1",
+  "heater 1"
+ ],
  "parts": {
   "wall": {
    "type": "ring",
    "count": 12,
-   "rOuter": 2.5,
-   "rInner": 2.47,
-   "height": 2.0,
    "y": 0,
    "place": [
     [
      0,
      0,
      0,
-     0
+     1.5708
     ]
    ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 2.5,
+   "rInner": 2.47,
+   "height": 2.0,
    "at": [
     1,
     2,
@@ -34,25 +55,25 @@
     9,
     10,
     11
-   ],
-   "solid": true,
-   "glass": false
+   ]
   },
   "door": {
    "type": "ring",
    "count": 12,
-   "rOuter": 2.5,
-   "rInner": 2.47,
-   "height": 2.0,
    "y": 0,
    "place": [
     [
      0,
      0,
      0,
-     0
+     1.5708
     ]
    ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 2.5,
+   "rInner": 2.47,
+   "height": 2.0,
    "at": [
     0
    ],
@@ -60,32 +81,49 @@
     "at": 0,
     "width": 1.1,
     "sill": 0,
-    "springing": 1.9,
+    "springing": 1.95,
     "head": {
      "profile": "flat"
     }
-   },
-   "glass": false
+   }
+  },
+  "floor": {
+   "type": "ring",
+   "count": 12,
+   "y": 0,
+   "place": [
+    [
+     0,
+     0,
+     0,
+     1.5708
+    ]
+   ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 2.47,
+   "rInner": 0.05,
+   "height": 0.02
   },
   "pole": {
    "type": "column",
-   "radius": 0.06,
-   "height": 4.9,
+   "radius": 0.05,
+   "height": 4.4,
    "sides": 6,
    "at": [
     [
      0,
      0,
      0,
-     0
+     0.0
     ]
    ]
   },
   "roof": {
    "type": "dome",
    "sides": 12,
-   "radius": 2.66,
-   "thickness": 0,
+   "radius": 2.5,
+   "thickness": 0.03,
    "head": {
     "profile": "trigonal",
     "rise": 2.3
@@ -94,29 +132,110 @@
    "at": [
     [
      0,
-     2.2,
+     2.0,
      0,
-     0
+     1.5708
     ]
    ]
+  },
+  "interior": {
+   "type": "interior",
+   "plan": {
+    "points": [
+     [
+      0.0,
+      2.42
+     ],
+     [
+      1.21,
+      2.0958
+     ],
+     [
+      2.0958,
+      1.21
+     ],
+     [
+      2.42,
+      0.0
+     ],
+     [
+      2.0958,
+      -1.21
+     ],
+     [
+      1.21,
+      -2.0958
+     ],
+     [
+      0.0,
+      -2.42
+     ],
+     [
+      -1.21,
+      -2.0958
+     ],
+     [
+      -2.0958,
+      -1.21
+     ],
+     [
+      -2.42,
+      -0.0
+     ],
+     [
+      -2.0958,
+      1.21
+     ],
+     [
+      -1.21,
+      2.0958
+     ]
+    ]
+   },
+   "height": 2.0,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0.0
+    ]
+   ]
+  },
+  "door marker": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     2.485,
+     0,
+     0,
+     1.5708
+    ]
+   ],
+   "data": {
+    "w": 1.1,
+    "h": 1.95
+   }
   },
   "valance": {
    "type": "ring",
    "count": 12,
-   "rOuter": 2.66,
-   "rInner": 2.63,
+   "rOuter": 2.53,
+   "rInner": 2.5,
    "height": 0.35,
-   "y": 1.85,
+   "y": 1.65,
    "place": [
     [
      0,
      0,
      0,
-     0
+     1.5708
     ]
    ],
    "solid": true,
-   "glass": false
+   "glass": false,
+   "_about": "hung from the roof's foot, over the wall's head"
   },
   "pennant": {
    "type": "box",
@@ -126,19 +245,121 @@
    "at": [
     [
      0.3,
-     4.45,
+     4.35,
+     0,
+     0.0
+    ]
+   ],
+   "solid": false
+  },
+  "plain-bed 1": {
+   "type": "item",
+   "item": "items/furniture/plain-bed",
+   "at": [
+    [
+     -1.25,
+     0.02,
      0,
      0
     ]
-   ]
+   ],
+   "seed": 1
+  },
+  "gothic-chest 1": {
+   "type": "item",
+   "item": "items/furniture/gothic-chest",
+   "at": [
+    [
+     0.0,
+     0.02,
+     1.95,
+     3.1416
+    ]
+   ],
+   "seed": 1
+  },
+  "trestle-table 1": {
+   "type": "item",
+   "item": "items/furniture/trestle-table",
+   "at": [
+    [
+     0.2,
+     0.02,
+     -1.6,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "savonarola-chair 1": {
+   "type": "item",
+   "item": "items/furniture/savonarola-chair",
+   "at": [
+    [
+     0.2,
+     0.02,
+     -0.95,
+     3.1416
+    ]
+   ],
+   "seed": 1
+  },
+  "the knight's place": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     0.2,
+     0.47,
+     -0.95,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 1.5707963
+   }
+  },
+  "scroll 1": {
+   "type": "item",
+   "item": "items/tools/scroll",
+   "at": [
+    [
+     0.0,
+     0.78,
+     -1.6,
+     0
+    ]
+   ],
+   "seed": 1,
+   "solid": false
+  },
+  "candlestand 1": {
+   "type": "item",
+   "item": "items/furniture/candlestand",
+   "at": [
+    [
+     -1.0,
+     0.02,
+     -1.5,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "heater 1": {
+   "type": "item",
+   "item": "items/shields/heater",
+   "at": [
+    [
+     0.95,
+     0.39,
+     1.6,
+     3.1416
+    ]
+   ],
+   "seed": 1,
+   "solid": false
   }
- },
- "build": [
-  "wall",
-  "door",
-  "pole",
-  "roof",
-  "valance",
-  "pennant"
- ]
+ }
 }

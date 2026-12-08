@@ -417,7 +417,8 @@ joint's triangles against all the others) and in renders from low and from under
   - Tiles meet end to end; each `_about` gives its tile length.
 - **furniture** (furniture.py):
   - sofa, armchair, office chair, desk
-  - dining table and chair, coffee table, bed, wardrobe, bookshelf, TV stand
+  - dining table (for six; and for four, small-dining-table: a flat's kitchen) and chair, coffee table, bed, wardrobe, bookshelf, TV stand
+  - shop-counter (a till), cafe-counter (an espresso machine, cakes under a glass lid), shop-shelves (stocked with goods), cafe-table (2026-11-25: shop-flats)
   - fitted kitchen, bar stool, floor lamp, desk lamp
   - Furniture keeps the period furniture's frame: front +z, seats marked.
 - **electronics** (electronics.py):
@@ -425,6 +426,21 @@ joint's triangles against all the others) and in renders from low and from under
   - fridge-freezer, washing machine, microwave, cooker
   - smartphone, radio, loudspeaker, printer, desk phone
   - Their front is +x, like `screen`.
+- **household** (household.py, 2026-12-08):
+  - shower corner (its glass door hinged), pedestal basin with mirror cabinet, panel radiator
+  - toaster, electric kettle, filter coffee machine
+  - vacuum cleaner, ironing board with its iron, clothes airer with washing, pedal bin (lid hinged)
+  - coat stand, bunk bed (two `bed` markers), high chair (a `seat` marker), ceiling fan (hung from its origin, the ceiling)
+  - bathtub, dishwasher (its door hinged at the foot), chest of drawers, cot, stepladder, laundry basket
+  - cheval mirror (the glass tilts), sewing machine with its pedal, standing fan, shoe rack
+  - The furniture's frame: front +z, wall-backed things against -z.
+- **garden** (household.py, 2026-12-08):
+  - swing set, slide, seesaw, trampoline
+  - kettle barbecue (its lid ajar), garden table under a parasol with two chairs, push lawnmower, kick scooter
+  - recycling bins (paper, glass, packaging, rest; lids hinged), an electric car's charging post
+  - wheelbarrow (an open tray on its frame), hose reel, picnic table with its benches, sandpit, sun lounger
+  - rotary washing line, water butt, compost bin, letterbox, bird table
+- Every item passes `node tools/floatcheck.mjs` (2026-12-08): no part floats free of what carries it.
 
 ## Components (assets/items/modern/components)
 
@@ -695,3 +711,27 @@ Lessons from building these:
 2. A body part holds at most six layers, and the innermost are dropped first.
 3. A short sleeve's mouth pokes through a long outer sleeve. Because of this, the modern style lets a figure wear only
    one top.
+
+AROUND FOR A PLAIN RING (2026-12-01): the control tower's eight chairs are one `use` part with `around` { n 8, r 4.1,
+  start 11.25 } (each copy r out at its angle, turned to face out) -- not eight parts by ring_at; within 1 mm of before.
+  ring_at stays for what `around` cannot do: a copy OFFSET from its ray (the screens in pairs either side of each desk's
+  middle) -- `around` adds r along the angle and turns the part, it does not swing an offset `at` round. Regenerated
+  with `python3 tools/moderngen.py infra`, which first wrote all 31 infra items and assets/index.json back byte-identical.
+
+infra.py silo (2026-12-01): the farm's tower silo -- the modern town's farm kin in the dovecote's plot (village/silo).
+infra.py petrol_station (2026-12-01): forecourt, canopy on four columns over two pump islands, shop, price pylon (12 x 9 m, road at +x); village/petrol-station (tools/itemsite.py, turned -90 to face its street) is the modern town's third civic building, finishes/petrol-station a catch-all (periodcheck wants every civic one).
+energy.py (2026-12-01, new module, catalogue "Modern: energy"): utility-pole (creosoted, crossarm, pin insulators; `transformer` pick), power-pylon (35.5 m lattice: four leaning legs, crossing braces per panel, three crossarms, glass insulator strings), wind-turbine (hub 60 m, 40 m loft blades turned by `at` slot 4 -- slot 3 is yaw, 4 the turn about x, 5 about z), solar-array (12 panels tilted to face +z). Wires are not drawn. village/wind-turbine (foot 11.6 m, `site.out` the item: the blades) is the modern farm's in the windmill's plot (farms.json kin windTurbine; modern no longer `without` windmill). Pole and pylon not yet placed.
+
+Street additions (2026-12-01, tools/modern/street.py): `advertising-column` (the Litfaßsäule / colonne Morris: plinth, papered drum, two rows of eight posters turned yaw -angle, cornice, domed cap, finial; 1855-2030) and `bike-stand` (three Sheffield hoops, one sweep with three `at` copies, along x, 1 m apart along z). The village school's two bicycles stood 1 m apart along their own 1.77 m length (inside each other): now they lean on a bike-stand in front of the wall.
+
+Water supply (2026-12-01, tools/modern/water.py, catalogue "Modern: water supply"): `water/water-tower`, `style` 0 the European brick tower (octagonal faceted shaft, corbel, rendered tank house with eight windows, slate cone, lantern; 24.6 m), 1 the American steel tank on four braced legs (riser, ladder, catwalk and rail; 20.4 m). village/water-tower (style 0) is the industrial farm swap well -> `waterTower` (farms.json; the civic list had no gap left: towncheck named it); village/water-tank (style 1) is a modern civic building.
+
+Plaza fountain (2026-12-01, street.py `plaza-fountain`): a low round granite basin 4.4 m across (rim 0.45, to sit on), its water, a central plinth and nozzle, six ring nozzles at 1.2 m; village/plaza-fountain (8 x 8 paving, a round pool flow r 1.9, a 1.6 m central jet and six 0.8 m ring jets as `flow` markers, a bench with a sitter, a neighbour, a bard with a guitar) is the modern town's `fountain`. Every period now has its own square fountain except medieval (the village's own, which is medieval; byzantine: village/phiale, 2026-12-01).
+
+## Open: the railway in the world (2026-12-01)
+
+The rail pieces exist as items (items/modern/rail: steam, diesel and electric locomotives, carriage, box and flat
+wagons; items/modern/carriages: track straight and curve, loco wheel; items/modern/infra: railway-station 120 x 60 m,
+train-shed) but nothing places them: no town, map or game code names one. A halt dropped into a town plot would be a
+stretch of track leading nowhere, so it waits for a line routed across the land (index.html, as the roads are) with
+the station at the industrial and modern towns' edge -- browser work, owed with the game load.

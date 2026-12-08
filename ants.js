@@ -20,8 +20,8 @@
 //   ants.ground(hAt)                                        // the drawn ground arrived: the mounds and the patches built
 //   ants.update(t, { out, camera })                         // out 0 all in .. 1 all out
 import * as THREE from "three";
-import { attribute, uniform, varying, texture, wgslFn, uv, positionWorld, cameraPosition, vec3, vec4, float } from "three/tsl";
-import { rng } from "./flora.js";
+import { attribute, uniform, varying, texture, wgslFn, uv, positionWorld, cameraPosition,  float } from "three/tsl";
+import { rng } from "./rng.js";
 import { boundTo } from "./bounds.js";
 import { snowyLit } from "./windowframes.js";
 

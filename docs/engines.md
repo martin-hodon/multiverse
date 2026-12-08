@@ -537,7 +537,7 @@ The flat repeating patterns of the building materials -- ashlar, brick,
 marble joints, roof tiles, checker floors, parquet, gothic bands, grooves,
 stars, ornament, scrollwork -- and the ground's grass are
 *calculated* at startup, not drawn by hand: `bakeTiles(renderer)` renders
-the same WGSL the materials evaluate per pixel (`textures_wgsl.js`,
+(each tile when a material first asks for it: 2026-12-02) the same WGSL the materials evaluate per pixel (`textures_wgsl.js`,
 one source of truth) over exactly one period of each pattern, 3 x 3 samples
 per texel, into a texture with mipmaps and the GPU's full anisotropy. Per
 pixel a material then reads the filtered tile at its world coordinates
@@ -1700,7 +1700,17 @@ objects that differed only in a texture or a shape: 159 materials among 249 obje
   (front or both sides x weathered or dry x open air: 6 in the medieval town, from 81), and merge.js joins a
   building's walls, roofs, timbers and furniture into one mesh. A tile's canvas is dropped once copied in (kept when
   pregen records); the array grows 16 layers at a time (the medieval town: 111 tiles, 112 layers, ~150 MB on the GPU
-  with mipmaps, ~130 MB before). The picture is the same to within resampling (narrow tiles stretched to the square
+  with mipmaps, ~130 MB before). No bigger than the device allows (2026-11-25): WebGPU's default is 256 layers and the modern
+  town needs 272 -- the array failed to be made and every frame with it, a blank screen -- so index.html asks for the
+  adapter's own maximum (up to 2048: `requiredLimits.maxTextureArrayLayers`) and tells archmat.js (`setTileLayers`);
+  past it a tile borrows layer 0, with a warning, instead of breaking the frame. 272 layers are ~360 MB on the GPU.
+  ON THE GPU ONLY (2026-11-25): three uploads an array's layers from one CPU copy of the whole array, so that copy
+  (`TA.data`, 208-310 MB) was held all game, and each growth by 16 layers made a new one and sent all of it up again.
+  Now, with the renderer known (`setTileLayers(n, renderer)`), the texture is made with no data (`source.dataReady =
+  false`; `renderer.initTexture` makes it on the GPU), each layer is written in as it is drawn (`queue.writeTexture`,
+  through one scratch layer), a growth (32 layers) copies the layers GPU to GPU (`copyTextureToTexture`), and the
+  mipmaps are made once a batch, in a microtask after the job that drew the layers. While build/pregen.py records,
+  or without a renderer, the CPU copy as before. The picture is the same to within resampling (narrow tiles stretched to the square
   layer and back: mean difference 1.4 of 765 in the market view). Pregen keys are untouched (they hash geometry and
   tiles, not materials).
 - **Batched pools** (batchpool.js, three's BatchedMesh): many shapes of one material as one object -- the tools in
@@ -2078,6 +2088,11 @@ turn: 25.4 s -> 11.9 s; the dog's eight 8.9 -> 4.7 s, the cat's 9.4 -> 3.7 s; th
 (the horse 2.2 -> 4.9 s: one paint field per other look read on the fine surface, about 0.15 s each). A game load (seed
 353465086, 125 s, headless): 69 bodies to hand against 63 before, and 38 of the cast's looks asked for a shape already
 being built -- each a full build before. IndexedDB: a shape is about 0.2 MB (the horse's), a dressed body 2.6 MB.
+
+**The field in WebAssembly (2026-11-25).** `sculpt.js` `field`'s `dist` and `at`, and each primitive's own distance,
+run in Rust (`wasm/src/sdf.rs`), loaded by `wasmcore.js`, to the same bits as the JS. Shape builds take ~38 % less time,
+dresses ~33 % less; in a load the creatures are dressed ~4 s sooner. The PNG tiles and the faces' hollows run there
+too. See docs/wasm.md, which also has the CPU profile that ranked them.
 
 **Faster shapes, baked shapes -- and why the cat's mesh is not warped into the smilodon (2026-11-08).** Where a shape's
 time went (Node, the original code): the cat 1.4 s = surface nets 0.56 (the field sampled) + the first simplify 0.41 +
@@ -2781,3 +2796,319 @@ explicit geometry (a detail, never in the field), two-sided `r` apart (bodymesh.
   angle) and one from the shoulder (riding `[wRoot, last finger]` by how far it lies from the root line toward that
   finger), meeting on the last finger's spoke. Rest points solved from the spread pose as above; `wRoot` is the body's
   frame aloft and folds the root strip up against the flank at rest.
+
+
+## Memory: the game back near 2 GB (2026-11-25)
+
+A world's load peaked at ~3.5 GB (the browser's processes together) and three loads were killed by the system's OOM
+killer on this 7 GB machine. Measured (the modern town, seed 7, default flags; scratchpad probes: every typed array of
+256 KB or more recorded with its stack, the live ones summed after gc, a FinalizationRegistry -- a WeakRef keeps its
+target to the end of the job and itself ran the page out of memory), the cuts:
+
+- **The animals** (fauna.js, assets/world/fauna.json; docs/world.md): one of every species in every world was ~840 MB
+  of sculpted skinned bodies. A world now has its period's region's animals: ~30 species of 130.
+- **The tile array's CPU copy** (archmat.js, above): 208-310 MB, and a 600 MB spike at each growth -- gone.
+- **The pregen tiles** (pregen_tiles.js): loadPregen decoded every tile the world's buildings might use -- the modern
+  town 649, ~700 MB of canvases -- before the first went into the array; ~210 ever did. Now the PNG files are held
+  (~85 KB each) and one is decoded (fflate, synchronously) when a finish first asks for it; the rest are let go once
+  the world is built (`releasePregenTiles`). pregen.js is not edited: its source is hashed into every section of the
+  cache, so the store stands in for `PREGEN.tiles` instead.
+
+| modern town, seed 7 | peak | settled |
+|---|---|---|
+| before (2026-11-24) | ~3.5 GB | ~3.0 GB |
+| now, default flags | 2.70 GB | 2.10 GB |
+| now, ?shadows=0&trees=0&forest=0... (the lite checks) | 2.78 GB | 2.25 GB |
+| + the pools and heads below, default flags | 2.55 GB | 2.13 GB (the page 1.40) |
+| + pregen tiles decoded straight into layers (docs/pregen.md) | 2.47 GB (the page 1.75) | 2.10 GB (the page 1.38) |
+| + the merged buildings' arrays let go (below) | 2.5 GB (the page 1.85) | 2.01 GB (the page 1.32) |
+| + workers closed when idle, less load garbage (below) | 2.29 GB (the page 1.72) | 1.87 GB (the page 1.28) |
+| the same, a second load (IndexedDB warm) | 2.33 GB | 1.87 GB |
+
+Then, the same day:
+
+- **The batched pools keep no shapes** (batchpool.js): a pool held each shape's own geometry to add again when it
+  grew -- 94 MB beside the near heads' pool. A growing pool now cuts each shape out of the old mesh's arrays; of each
+  geometry it keeps a stub (counts, bounding sphere, `userData`: architecture.js itemBudget).
+- **Smaller starting room**: the far heads' pools 2^16 vertices (were 2^18: three of them held 19 MB each for one
+  or two heads), the very far bodies' 2^15 (BATCH.verts; 12 MB for 5.6k vertices).
+- **The near heads indexed** (heads.js `indexedGeometry(geo, built, true)`, as the far ones were): 1.9M vertices for
+  109 heads, 104 MB, now 470k, 60 MB. Lossless -- a corner's vertex is shared only with corners of the same group and
+  source vertex, which carry the same values; a wardrobe.html close-up differs by 0.18 of 765 on average.
+
+- **The merged buildings' arrays let go once on the GPU** (merge.js `mergedArraysSweeper`, index.html at `__ready`):
+  three keeps every attribute's CPU copy all game. Three seconds after ready the merged meshes are uploaded at once
+  (`compileAsync`, their frustum culling off for that pass -- it uploads only what it would draw), then every
+  attribute but the position (raycasts) is emptied; `count` stays. A hidden mesh waits, swept every 10 s until drawn:
+  71 MB in the modern town.
+
+- **The peak is after `__ready`**, not in the build: the page climbs ~450 MB in the 10 s after it while the animals
+  are dressed, the far faces built and nature placed -- ~940 MB of JS objects made in those 10 s (a sampling heap
+  profile, garbage included), then collected. Cut: the **body and face workers close when idle** (bodies.js 3 s,
+  heads.js 5 s after their last job; a later job starts them again -- a worker's heap otherwise stays the size of its
+  biggest job all game, 100-250 MB of the settled size); **paintedGeometry writes typed arrays of the known size** (it
+  pushed into plain arrays and copied them: 80 MB, the far faces); **a body's bounding sphere once a shape, from its
+  positions** (bodies.js sphereOf; three's computeBoundingSphere read every coat through the interleaved getters: 40
+  MB); **bodyspec's grid bounds once a shape**, not six times (50 MB). Left for the next round: the per-frame garbage
+  (skeleton.js writeAnimal ~3 MB/s, index.html findInteraction, driving.js corners) -- young garbage, collected cheaply. After these the 10 s after ready make ~740 MB of JS
+  objects (was 940), none over ~40 MB: skeleton.js writeAnimal per frame, nature's placement (burrows.js
+  terrainSampler, index.html clearOfStands, nests' blockMesh), BatchedMesh's first bounding sphere of each shape.
+- **The per-frame garbage, then (2026-11-25):** skeleton.js `legPose` hands back one reused array and writeAnimal reads
+  `baseRot` and a hinge's limits by index (array destructuring made an iterator per part per frame); index.html
+  `clearOfStands` loops with squared distances (hypot and two closures per tree, thousands of calls in nature's
+  placement); driving.js skips a pair of lane cars before building their boxes, and two cars further apart than their
+  bounding radii (`c.rad`). Frame cost down; the peak is not: 2.34 GB against 1.85 settled, within run-to-run noise of
+  2.29. **Why the peak stays ~0.45 GB over settled:** V8 lets the heap grow about half past what was live at its last
+  full collection before it runs the next one, and `usedJSHeapSize` settled is ~920 MB, of which only ~190 MB are JS
+  objects -- the rest is geometry arrays three keeps after upload (516 MB; the skinned bodies' 251 MB of it). Those
+  cannot simply be emptied as the merged buildings' are: bodies.js `vshape` reads a look's attributes the first time a
+  body goes very far, at any time in the game. The next cut, if wanted: copy every look into the very-far batch when it
+  is made, then empty its non-position arrays once uploaded (as merge.js mergedArraysSweeper).
+- **The bodies, then (2026-11-25):** (1) **a look's near mesh is made when a body of it first comes near**
+  (bodies.js `nearOf`, LAZY_NEAR; `?lazynear=0` as before): the near level is drawn within ~4 m and is two thirds of a
+  look's triangles, and the town's ~90 looks built it at once. kindOf now makes the far levels; the near one is read
+  again from IndexedDB (`built`) the first time `place` wants it, the far level drawn till then. Scene geometry 516 ->
+  263 MB; settled -140 MB in a same-session A/B (2061 -> 1922). (2) **The worker packs each level as the GPU takes it**
+  (bodypack.js `packBody`: the GEO and PAINT interleaved arrays and the bounding sphere; bodies.js `geometry` wraps
+  them, and still interleaves an unpacked level -- an older cache entry, ?halfdraw). (3) **The paint's arrays let go once
+  uploaded** (bodies.js `sweepPaint`, every 10 s; the near and far levels -- the very far one vshape copies): little so
+  far, ~7 MB, since most looks are never drawn near. The renderer's PEAK did not fall (~1.72-1.78 GB): it is V8's
+  heap growing to ~1.5x what was live (usedJSHeapSize ~830 MB after a GC, ~1.3 GB before the next). `Runtime.getHeapUsage`
+  after gc: 216 MB of JS objects, 595 MB of array buffers; of the buffers over 256 KB still alive (scratchpad
+  bigbufs.js: the typed-array constructors wrapped, their prototypes' `constructor` pointed at the wrapper or three's
+  vertex formats break): batchpool's BatchedMesh arrays ~90 MB (its working copy -- new shapes are written into it and
+  a growing pool copies out of it), plants bakeSprays 42 MB, the merged positions and indices 48 MB (raycasts).
+  Each is a redesign of its own; none is done. (The browser process itself read 100 MB more in every run this
+  afternoon than this morning, both arms of the A/B alike: compare runs from one session only.)
+- **Baked textures let go once on the GPU, and two body workers (2026-11-25):** gpuonly.js -- a texture marked
+  `gpuOnly` (the plants' spray atlases and barks, plants/bake.js; the meadow flowers' atlas, plants/flowers.js) has its
+  pixel array emptied once three has made it on the GPU (three's Textures.updateTexture returns early for a texture
+  made and not changed since, and nothing else reads `image.data`; width and height are kept). With the bodies' paint
+  (index.html runs both every 10 s) ~60 MB let go; the renderer settles ~70 MB lower (1229 -> ~1160 MB). And the body
+  workers are **two, not four** (bodies.js WORKERS; `?bodyworkers=N`): each is a heap of its own in the page's process
+  while it dresses; over three runs each the tree's peak was 2.48 GB with two against 2.69 with four, the animals
+  ready 15.8 s after __ready against 14.7. Peak now ~2.45-2.5 GB in this session's runs (whose browser process reads
+  ~100 MB over this morning's); of it Chromium's own processes (browser, GPU, network) are ~650 MB.
+- **What three kept of the pieces merged away (2026-11-25):** ~2100 furniture and finish meshes (~90 MB of arrays, and
+  their GPU buffers) outlived merge.js all game. The holder: the sun-shadow bake (sunshadow.js) draws the buildings
+  before the merge, into shadow-map targets kept all game; three keys a render context by its target and the context
+  keeps its camera, so the one-off sun camera -- and with it the (scene, camera) render list, its last items every
+  piece it drew -- never went. gpuonly.js `forgetView(renderer, scene, cam)` draws that view once more with no layer on
+  (into a 1x1 throwaway target), leaving the list empty; the bake calls it for both maps and the CPU copy. And three
+  keeps a render object per drawn mesh listening on its material, so a mesh drawn with a shared material lives until
+  that material is disposed: `trackRenderObjects(renderer)` (index.html, after init) notes each object's render
+  objects, `release(o, { geometry })` disposes them (and the geometry: `geometry.dispose()` alone only clears their
+  attribute cache); merge.js releases every piece it joins away (the geometry when no mesh still draws it). Peak
+  ~2.48 -> ~2.27 GB (three runs: 2234 / 2306 / 2284), settled tree ~1.87 -> ~1.76 GB. Found by Runtime.queryObjects
+  (every live Mesh not in the scene), then switching passes off (`?sunshadow=0`: none left over).
+- **The same round, further (2026-11-25):** batchpool.js -- a retired (outgrown) pool is `release`d before it is
+  disposed (its render objects would keep it), and the vertex and index room double each on its own (the near heads'
+  indices drove both: 1 M vertices made for 470 k used -- 52 -> 26 MB). gpuonly.js `uploadsByWrite(device)` (index.html,
+  default; `?upload=map` the old way): a buffer three makes `mappedAtCreation` is filled by queue.writeBuffer instead
+  (GPU process 25-50 MB lighter at the peak). Garbage cut where it was per call: findInteraction (ten times a second:
+  a `some` closure per caller, two arrays per lift -- now after the reach test, and without), claimedAt / claimD (a
+  loop, no destructuring: asked thousands of times while nature is placed). Now: peak ~2.25-2.33 GB, settled ~1.70.
+  **Where the rest of the peak is:** after ready the live set is flat -- ~205 MB of JS objects, ~370 MB of ArrayBuffers
+  (forced gc every 3 s) -- while the renderer peaks ~1.6 GB: V8 lets its old generation grow to ~1.2 GB of mostly
+  garbage before the major GC ~15 s after ready (the JS heap at the peak about equals all allocated since ready, ~1 GB
+  in 18 s by a sampling profile with collected objects: animal posing, nature placement, the frame's own). A page cannot
+  set V8's growing factor; what lowers it is less allocated in those seconds, or less live while the town is built (the
+  limit is set from it). Chromium's own processes are ~650 MB of the rest.
+  **Tried and left out (2026-11-25):** asking V8 for a major GC by a large ArrayBuffer made and dropped (every 3 s after
+  ready on the page: no change, 2269/2324 against 2264/2258; after each job in the body workers: 2139/2265 against
+  2207/2215, the animals 2.5 s later); body workers replaced after 2 or 4 jobs (their heaps' garbage with them: peak
+  ~70 MB lower, the animals 6 s later -- each new worker loads and warms its code again). The peak builds while the
+  animals are dressed (ready+2 s to +16 s, the renderer 1.33 -> 1.57 GB); the workers' heaps are in the renderer.
+
+(Chromium's own processes -- browser, network, GPU -- are 450-700 MB of it, the browser's alone 70-220 MB from run to
+run.) Left: the merged buildings' positions and indices (raycasts), the pools' doubling slack, and the
+load's churn (the peak: the page ~1.85 GB while building, 1.40 GB after). Not a cut: an animal's coats already share
+its shape's buffers (bodies.js `geometry`: only the paint buffer is a coat's own).
+
+## Memory, counted with the GPU's (2026-12-02)
+
+**What was not counted.** This machine's GPU is part of the processor (512 MB of its own); what WebGPU allocates past
+that comes out of system RAM as GTT (`/sys/class/drm/card1/device/mem_info_gtt_used`), charged to no process and no
+cgroup. The figures above were the browser processes alone. Counted with the GPU's growth, the modern town (seed 7)
+peaked at **~3.7-3.8 GB** (processes ~2.3 GB + GPU ~1.5 GB). Probe (scratchpad, not shipped): the browser tree's PSS
+and the GPU's GTT+VRAM growth sampled together, one load at a time under a 2.9 GB cgroup cap.
+
+- **The old tile array came back (gpuonly.js `retire`)**: three r185 takes a sampled texture's binding from its node
+  when the material is built, so a render object made after the finish tiles' array grew (archmat.js swaps
+  `TA.node.value`) made the disposed old array on the GPU again -- 341 MB held all game. `retire(t)` shrinks a texture
+  to one texel (one 4x4 block if compressed) before disposing it: whatever makes it again makes that.
+- **The finish tiles compressed (BC1)** (archmat.js, bc1.js, bc1_worker.js; `?tilebc=0` RGBA as before): 288 layers of
+  512 x 512 RGBA with mipmaps were 384 MB of GPU memory; as BC1 (`bc1-rgba-unorm-srgb`, the device's
+  `texture-compression-bc`) 48 MB. The tiles are read for colour only (`finishTexel` .rgb). bc1.js is the stb_dxt-style
+  quick encoder -- the block's principal axis, its extreme texels, one least-squares refit -- with mipmaps made on the
+  CPU, each a 2 x 2 mean in linear light (a compressed texture cannot be drawn into). 40.4 dB on a layer, a street
+  view 45 dB against RGBA; ~36 ms a layer in two module workers that close 3 s after their last layer. A layer's own
+  pixels (a pregen tile decoded, a worker's) are handed to the worker, not copied.
+- **The load's garbage** (all output-identical, checked against the old code): arch/finish.js `groundBelow` and
+  `cutByInteriors` (no array per triangle or plane), arch/solid.js `heightOver`/`upFacing`, architecture.js floor and
+  wall tests (index loops) -- every finish fingerprinted before and after (217 identical, finishPieces 189 -> 106 s
+  over them); plants/mesh.js `woodMesh` COUNTS a pass's triangles (its rings and sides fix them) and builds only the
+  pass that fits -- a big tree built up to nine (1980 cases identical, 6.5x faster); plants/bake.js `bakeBark` on three
+  numbers, not arrays (220 barks identical); batchpool.js gives three each shape's bounds before `addGeometry` (it
+  walked the pool's arrays for them, a boxed number a coordinate: ~200 MB of garbage in the 15 s after ready). All
+  allocation to ready+15 s: 15.7 -> 9.7 GB.
+- **Dead ArrayBuffers** (the biggest part of the page's peak): an ArrayBuffer's memory goes back only when V8 finishes
+  a full collection, which a page with a ~250 MB JS heap seldom starts -- and whose last step waits for the page to
+  yield. At the load's peak ~900 MB of buffers were held, ~360 MB of them live. Cuts: **gpuonly.js `drop(view)`** detaches
+  an array nothing else holds (`ArrayBuffer.transfer` to nothing: freed at once) -- the batch pools' outgrown arrays,
+  merge.js's own joins when joined again (mergeAcross of mergeStatic's: `MADE`), the canvas readback of a spray atlas
+  (whose bleed copy is now flipped in place and used as the texture), the body levels a look does not keep
+  (bodies.js `dropLevels`: the near one LAZY_NEAR leaves for later, once its IndexedDB copy is written); **a breath in
+  the build** (index.html `breathe`, `?breath=0` to compare): the buildings' loop yields every 4th building, and after
+  the flora and the villagers -- 2607 MB mean against 2781 (three pairs), __ready no later; **one body worker**
+  (bodies.js WORKERS; `?bodyworkers=2`): 2579 against 2751 mean over five pairs, the animals ~3 s later.
+
+- **The sun's shadow maps** (sunshadow.js): their colour targets -- drawn, never read, 3072^2 and 2048^2 RGBA, 52 MB
+  of GPU memory -- are `retire`d once baked (three destroys a render target's texture on its own `dispose`), and the
+  depth is 16 bits, not 32 (`UnsignedShortType`: the light's ~500 m range in 8 mm steps against a ~30 cm bias; a
+  same-view shot against 32 bits differs only where the wind moved the leaves): 26 MB more.
+
+- **The plants' spray atlases as BC3** (plants/bake.js `SPRAY_BC`, bc1.js `bc3Levels`, `?spraybc=0` RGBA as before): a
+  town's ~17 atlases (1280 x 512 RGBA with mipmaps) 50-57 -> 12-14 MB. BC3 keeps the leaves' alpha (eight steps
+  between a block's two ends: 43 dB on a test atlas); the levels are made in a worker and the texture is blank --
+  leaves not drawn -- for the ~0.1 s till they come back. bcpool.js is now the one pair of block-compression workers,
+  the finish tiles' and the atlases'.
+- **Only the pattern tiles asked for** (textures.js): bakeTiles drew all 13 (five 1024^2, 43 MB with mipmaps); now
+  those a material has asked for, and the rest when one does (`tileTexture`) -- 18-22 MB in the modern and medieval
+  towns.
+- **Normals packed** (merge.js `packedNormals`, `?packnormals=0` floats as before): the merged meshes' normals as
+  snorm8 x 4 (the shaders read `attribute("normal", "vec3")` either way; nothing on the CPU reads a merged normal):
+  vertex buffers 140 -> 127 MB in the medieval town, a same-view shot alike.
+- **Freed at once** (gpuonly.js `drop`): merge.js's own concat arrays once uploaded, a `gpuOnly` texture's pixels --
+  not at the next full gc. The flower atlas lets its 8 MB canvas go once read (plants/flowers.js; nothing showed it).
+- **Less garbage in the build** (all output-identical, compared byte for byte over every finish, item, face and
+  plant): arch/finish.js grows its groups in Float32Arrays (they were JS arrays of doubles, copied as they grew) and
+  works out `mixed` -- the checks' report -- only when asked (`mix: false` from architecture.js); plants/mesh.js `Geo`
+  the same (positions and normals 64-bit: smoothNormals reads them); face.js fills its membrane's free nodes in place
+  (two new arrays a node a sweep, 120 sweeps); items.js loft works out each station row once. finishPieces 9 % faster.
+  What a load allocates in all (Chromium's sampling profiler, collected objects included): ~7.4 GB, the
+  buildings' finish ~1.1-1.4 GB, the items (cars, furniture) ~1.7-2.5, the faces ~1.5, the plants ~1.4. A full gc
+  comes when V8 decides: the same load peaks 2.35-2.65 GB by when it does.
+- **Near faces in the worker** (heads.js `shapeOf`): a face pregen/ lacks was built on the main thread at once --
+  ~35 MB of garbage each (the field, the hair, the hollows, the smoothing), 42 of them in the modern town's last
+  seconds of loading. Built in faceworker.js now, near as far, its heap its own and gone when the worker closes; the
+  head waits the moment it takes, as a cached one does while fetched. Only where there is no worker is one built here.
+- **Scratch let go at once** (a typed-array tracker over a load: which arrays were collected, which detached):
+  the finish's and the plant meshes' outgrown and copied-out buffers, the spray bleed's ring values, a decoded PNG
+  once on its canvas, a face's painted and indexed arrays once copied into the heads' pool (not the shape's kept
+  smoothing) -- ~150 MB that waited on the full collection.
+- **A car built once per paint** (arch/assemble.js `itemSplitOf`): each car of the traffic was built afresh, ~170 ms
+  and ~20 MB of garbage, and kept its own arrays all game -- but a car's seed changes only the paint it draws (car,
+  saloon, taxi, van: one geometry over every seed). The item's own picks are drawn from the seed there and the build
+  kept by path, params and paint; the copies share its arrays, each with its own pivots.
+- **What stays after the load, slimmer** (Chromium's sampling profile of the live heap after a gc): a plant variant
+  kept its whole skeleton once meshed -- branches, cards, twigs, ~45 MB in a medieval town -- read after for its height
+  alone (plants/render.js: a stub of the height and the trunk's line, grove.html's); a person wearing a necklace kept
+  the neck's fit, 48 meridians sampled down the neck, ~0.3 MB each, though jewels.js reads its key each frame and its
+  surface once (people.js `keptFit`: the key, the surface made again when asked, into one slot -- the same numbers);
+  the pregen wall fields' cells share their interval lists (index.html after loadPregen: the cells along a wall hold
+  the same list; ~33 MB in a Roman town).
+- **While playing** (two minutes walked round the town after the load: the page's major-collection garbage sampled,
+  Chromium's `includeObjectsCollectedByMajorGC`): 295 MB in medieval, then 145. The sim's tracks kept each tick's
+  snapshot arrays as prev and cur, long enough to be promoted (index.html `tracksSnap`: copied into the track's own two
+  buffers now, 115 MB); the plant field's update ranges and stats were made anew each frame (plants/render.js: kept);
+  every buffer three uploads when a building, a face, a body is first drawn left its staging ArrayBuffer to the next full
+  collection (gpuonly.js uploadsByWrite: `transfer(0)` once written). What is left is three's own (its bind groups'
+  update, ~46 MB). Live growth over the walk is ~28 MB: no leak.
+- **Pool normals packed**: the batch pools (batchpool.js `packed`: the faces near and far, the tools, the flowers) take
+  their shapes' normals as four signed bytes, as the merged buildings do -- the head pools are ~100 MB kept on the CPU
+  and on the GPU both. The same frame times (16.7 ms median); `?packnormals=0` as before.
+- **Near heads only for the near** (heads.js place): every face's near shape was made first, whatever its distance --
+  the near pool held the whole town's heads (211 after a walk, 737 000 vertices, 68 MB on the CPU and as much on the
+  GPU) for the few within FAR.out (10 m). A face seen far takes its far shape; till that is made, its near one if it
+  already has one, else no head for those frames. After the same walk: 3 near shapes, 9 000 vertices.
+- **A pool's bounds given** (batchpool.js): three walked a pool's whole room for its geometry's sphere -- 262 144
+  vertices of the very-far bodies' pool, each time it grew -- to sort it by; drawn unculled, it gets one up front.
+- **Small GPU buffers stay with the allocator** (index.html flowers/mushrooms): Dawn cuts buffers of 4 MB or less
+  from shared blocks and keeps much of what is given back (a test page: 262 MB of 1 MB buffers made and destroyed, +548
+  MB kept; 8 MB ones went back). The flower and mushroom pools, whose shapes are all known at the start, are now made
+  big enough at once (they were built again eight and three times). The browser flag
+  `--enable-dawn-features=disable_resource_suballocation` gave ~120 MB less GPU memory in a medieval walk -- a launcher's
+  business, not the page's. Play peaks now: medieval 2.22, modern 2.26, roman 2.22, industrial 2.27 GB.
+- **Placed vertices shared** (arch/solid.js `index`, arch/finish.js `coverIndex`): each made three new arrays a
+  triangle, a vertex placed again for every triangle round it, and the indexes live through a building's fit -- so
+  their garbage reached the old generation. Now each copy's vertices are placed once and shared (read only). Garbage
+  dying in major GCs over an industrial load 573 -> 422 MB; pregen re-run, buildings and wall fields byte-identical.
+- **Ivy in typed arrays** (ivy.js `grower`): its leaves and stems were plain arrays of numbers (eight bytes each,
+  copied on each growth and again into Float32), ~56 MB of a medieval load's old-generation garbage; now Float32 /
+  Uint32 grown by doubling, cut once. The meshes checked identical (types, lengths, a hash of every value).
+- **Never a power of two** (batchpool.js SLACK): a GPU buffer of exactly 2^k bytes (4 MB or less) costs TWICE its
+  size here -- 256 MB in 1 MB buffers took +542 MB of GTT, in buffers 256 bytes smaller +281 (the same at 256 kB and
+  64 kB; textures do not, a 512 x 512 RGBA one costs its size). A pool's normals (4 B), uvs (8 B) and indices (4 B) by
+  a power-of-two room were exactly that; the room is now 2^k - 64. Medieval walk GPU peak ~650 -> ~610 MB.
+  (Not it: the finish-tile array grown 64 -> 192 layers -- big textures go back when destroyed; made at 192 at once,
+  the same memory.) When sizing a GPU buffer by hand: never an exact power of two.
+- **A car at rest is not placed again** (driving.js `place`): every car, parked ones too, was set on the ground every
+  frame -- nineteen ground heights and a few closures a car, ~360 MB of the 1.86 GB a modern town allocated in 30 s of
+  play. Now one whose place, heading and steering are as when it came to rest stands where it stood: 1.86 -> 1.44 GB.
+  (The play peak is the heap's ceiling, set from what is live after a full GC -- less garbage only reaches it later.)
+- **What is live after the load** (modern, a heap snapshot streamed and summed: scratch snap.py / snapsum.py /
+  snapret.py): 437 MB used after gc, 274 MB of it ArrayBuffer data -- 126 MB the scene's geometry kept on the CPU (48
+  of it the merged buildings' positions and indices, which the raycasts read; 20 MB plants', their kinds keep the
+  arrays for rebuilds), the rest compressed tiles' sources, bodies, pools; ~40 MB JS objects and arrays; 24 MB code.
+- **Merged positions and indices let go too** (merge.js sweeper): kept "for the raycasts", but nothing in the game
+  casts a ray at a merged mesh (wallOuter asks a building before it is merged; cursornav is the viewers'). Once both
+  are on the GPU they go: the sweep frees 89 MB in a modern town (was 41), 55 in a medieval; live after gc ~500 ->
+  ~455 MB. The geometry view skips them (`userData.gpuOnly`); `?keeppos` keeps them. Same picture, shot A/B.
+- **The plants' far draws' arrays let go too** (plants/render.js makeDraw `own`, gpuonly.js `gpuOnlyAttr`): a far
+  level's arrays are joined from its variants' meshes for that draw alone (and a near one's wind with its variant), so
+  once three has them on the GPU they go; the variants' own meshes stay for a rebuild (`unmarkAttrs` on the old
+  draws). ~6 MB at the start, more as the far levels come into view. `?keepplants` keeps them.
+- **2D canvases on the CPU** (`willReadFrequently: true`, 2026-12-02): Chromium draws a plain 2D canvas on the GPU,
+  and that canvas's memory -- system RAM here, the GTT -- goes back only when V8 collects the canvas. A town's load
+  makes ~320 canvases (sprays, flower atlas, barks); at its end ~110 MB of them were dead and uncollected. The live
+  WebGPU allocations of a modern town are ~295 MB against ~520 MB of GTT growth; plants/bake.js, plants/flowers.js
+  and driving.js now ask for CPU canvases: GTT settled ~520 -> ~475 MB, and the flora step 4.6 -> 3.5 s. Forcing
+  every canvas (a getContext shim) gained nothing more. The hashed files' (patterns.js, fabric.js, greek*, glass/
+  stain.js, butterflies.js) are left as they are: their canvases run on a cache miss, and an edit retires pregen/.
+- **Load garbage, more of it** (a profile of what dies only in a full GC, mem4 `MAJ=1`): arch/finish.js `coverIndex`
+  keeps a copy's placed points in one Float64Array and a triangle's normal and corners as its own numbers (~45 MB
+  of a modern load's arrays; 217 finishes compared byte for byte, 13% faster; pregen re-run); index.html `inSites`
+  tests a site's rectangles without making them (~17 MB: the wanderers' routes ask it every 2 m); creatures.js
+  `resolveDeep` makes one array, not a map's and a filter's.
+- **Every plant shape on the GPU alone** (plants/render.js `gpuOnly`, called by index.html after its one `build`): the
+  near draws' arrays, the far cards' pulled buffers and the variants' own meshes go once three has them up -- ~25 MB
+  of a town's live heap (the gpu-only sweep 29 -> 53 MB in a medieval town). A later build that outgrows a kind's
+  capacity meshes its variants again from the same seeds (`regeo`; tried: 400 more ash, 86 -> 886, no error). The
+  viewers, which build again and again, do not call it; `?keepplants` keeps it all.
+- **Sixteen-bit indices kept so** (gpuonly.js `indices16`, index.html; `?idx32` as before): three (r185) widened
+  every Uint16 index to a Uint32 copy before upload and kept the copy as the attribute's array -- each small mesh's
+  indices twice over on the GPU, and a second array in the heap during the load. WebGPU draws uint16 as it is (three
+  takes the format from the array's type at the draw). BatchedMesh pools under 65536 vertices write their Uint16
+  index in ranges of any length; those writes are widened to 4-byte ends here. Industrial walk 2.08/2.15 against
+  2.21/2.19 GB; screenshots alike, no validation errors.
+- **Not reachable from here:** three's uniform groups clear a Set each draw (UniformsGroup.clearUpdateRanges) and V8
+  makes a new table for every clear, and for a delete that empties one -- ~45 MB over the two minutes, three's own.
+- **The window's size counts** (every reading above: the headless 780 x 437): the frame three draws into before its sRGB
+  output is 16-bit RGBA, multisampled 4x, with its depth and its resolve -- at 1920 x 1080 ~100 MB of the GPU's (55 +
+  27 + 14), at config.json's maxPixelRatio 2 on a HiDPI screen four times that. A medieval walk at 1920 x 1080 peaked at
+  2.39 GB. Now drawn in 8 sRGB bits a channel (index.html: outputBufferType UnsignedByteType, its texture marked sRGB:
+  rgba8unorm-srgb, blended and resolved in linear light) -- half the colour, ~35 MB at 1080p, ~165 at twice the
+  pixels. With no tone mapping and no post effect the screen gets 8 sRGB bits anyway; day and night shots the same as
+  the 16-bit buffer's (8 bits of LINEAR light would band a night sky). `?fb=half` as before; `?dpr=1` /
+  maxPixelRatio is the other lever.
+- What is not the game's: a blank WebGPU page grows the GPU's share by 12 MB; Dawn's sub-allocation (power-of-two
+  blocks up to 4 MiB) ~60 MB over the live allocations; `?upload=map` the same as written uploads.
+
+| modern, seed 7 (page processes + GPU growth) | peak | settled (ready + 30 s) |
+|---|---|---|
+| before (2026-12-01) | ~3.75 GB (2.3 + 1.5) | ~3.3 GB |
+| + retire | ~3.35 GB | |
+| + BC1 tiles | ~2.95 GB (2.2 + 0.75) | |
+| + the load's garbage, drop, breath, one body worker | ~2.6 GB (1.9 + 0.72) | ~2.1-2.2 GB |
+| + near faces in the worker, cars once per paint, scratch let go (2026-12-02 evening) | 2.28-2.39 GB | ~2.1-2.25 GB |
+| medieval, the same | ~2.7 GB; 2.35-2.63 after the above | |
+| + plants, necks and wall fields slimmer -- every period, one load each | modern 2.17-2.38, medieval 2.26-2.30, roman 2.36-2.41, industrial 2.39-2.44, the others 1.78-2.03 GB | |
+| playing: loaded, then two minutes walked round (2026-12-02 late) | medieval 2.47-2.50, modern 2.43, roman 2.43, industrial 2.36 GB | |
+| + near heads only for the near | medieval 2.28-2.43, modern 2.28, roman 2.17, industrial 2.30; the other ten 1.78-1.98 GB | |
+| japanese | ~2.07 GB | |
+
+Left: the live arrays after the load (~340 MB of ArrayBuffers after a GC: the far bodies' levels, the merged
+buildings, the batch pools, the pregen faces), the GPU's ~0.65 GB (vertex buffers ~170 MB, the BC1 tile array 48 MB,
+the shadow maps 26 MB), and Chromium's own processes
+(~450 MB).

@@ -1,0 +1,149 @@
+{
+ "name": "Village mosque (masjid)",
+ "era": "622-today",
+ "region": "the Islamic world",
+ "_about": "THE VILLAGE MOSQUE (2026-11-30), an Islamic or Ottoman town's in the church's place: a paved court, the prayer hall a domed square (components/qubba) with its great arch to the court, a slender minaret at its corner (components/ottoman-minaret, small), the fountain for the ablutions; places to stand. world/shrines.json; periods.json town `shrine`",
+ "site": {},
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "ground": {
+   "type": "box",
+   "width": 13,
+   "length": 12,
+   "height": 0.06,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "prayer hall": {
+   "type": "component",
+   "use": "components/qubba",
+   "params": {
+    "W": 7.0,
+    "t": 0.6,
+    "h": 7.5,
+    "wh": 1.6,
+    "dw": "W * 0.3",
+    "ds": "h * 0.25",
+    "pitch": 26
+   },
+   "at": [
+    [
+     0,
+     0.06,
+     1.2,
+     0
+    ]
+   ]
+  },
+  "minaret": {
+   "type": "component",
+   "use": "components/ottoman-minaret",
+   "params": {
+    "foot": 3.0,
+    "h": 15.0,
+    "r": 0.85,
+    "balconies": 1,
+    "tier": 4.0,
+    "bw": 0.6
+   },
+   "at": [
+    [
+     4.6,
+     0.06,
+     -1.6,
+     0
+    ]
+   ]
+  },
+  "fountain": {
+   "type": "ring",
+   "count": 8,
+   "rOuter": 0.9,
+   "rInner": 0.7,
+   "height": 0.5,
+   "y": 0.06,
+   "solid": true,
+   "place": [
+    [
+     -3.2,
+     0,
+     -3.4,
+     0
+    ]
+   ]
+  },
+  "water": {
+   "type": "marker",
+   "role": "flow",
+   "at": [
+    [
+     -3.2,
+     0.45,
+     -3.4,
+     0
+    ]
+   ],
+   "data": {
+    "kind": "pool",
+    "r": 0.7,
+    "seg": 8
+   }
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0,
+     0.06,
+     -2.3,
+     0
+    ]
+   ],
+   "data": {
+    "w": 2.0,
+    "h": 2.4
+   }
+  },
+  "worship": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -3.2,
+     0.06,
+     -2.3,
+     3.1416
+    ],
+    [
+     0.6,
+     0.06,
+     -3.4,
+     0
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  }
+ },
+ "build": [
+  "ground",
+  "prayer hall",
+  "minaret",
+  "fountain",
+  "water",
+  "door",
+  "worship"
+ ]
+}

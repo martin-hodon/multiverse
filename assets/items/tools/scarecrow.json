@@ -1,0 +1,304 @@
+{
+ "kind": "item",
+ "name": "Scarecrow",
+ "category": "tools",
+ "era": "-2500-today",
+ "region": "everywhere",
+ "_about": "a SCARECROW to keep the birds off a field: a pole with a crossbar for arms, a sack head stuffed with straw. style coat (Europe: an old coat over the bar, straw tufting from the cuffs, a broad straw hat) or straw (the Japanese kakashi, the paddies': a straw rain cape, mino, and a conical kasa hat); facing +z",
+ "params": {
+  "style": "coat",
+  "h": 1.9
+ },
+ "materials": {
+  "wood": {
+   "pick": [
+    "oak-grey",
+    "pine"
+   ]
+  },
+  "coat": {
+   "pick": [
+    "wool",
+    "hemp",
+    "sail-red",
+    "linen"
+   ]
+  },
+  "straw": "straw",
+  "sack": "hemp"
+ },
+ "parts": [
+  {
+   "id": "pole",
+   "type": "rod",
+   "material": "wood",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "h",
+    0
+   ],
+   "r": 0.035
+  },
+  {
+   "id": "arms",
+   "type": "rod",
+   "material": "wood",
+   "from": [
+    -0.72,
+    "h - 0.45",
+    0
+   ],
+   "to": [
+    0.72,
+    "h - 0.45",
+    0
+   ],
+   "r": 0.028
+  },
+  {
+   "id": "head",
+   "type": "sphere",
+   "material": "sack",
+   "r": 0.15,
+   "stretch": [
+    1,
+    1.15,
+    1
+   ],
+   "at": [
+    0,
+    "h - 0.17",
+    0
+   ]
+  },
+  {
+   "id": "coat body",
+   "type": "box",
+   "material": "coat",
+   "size": [
+    0.5,
+    0.68,
+    0.24
+   ],
+   "at": [
+    0,
+    "h - 0.76",
+    0
+   ],
+   "when": {
+    "style": "coat"
+   }
+  },
+  {
+   "id": "coat sleeves",
+   "type": "box",
+   "material": "coat",
+   "size": [
+    1.25,
+    0.17,
+    0.17
+   ],
+   "at": [
+    0,
+    "h - 0.45",
+    0
+   ],
+   "when": {
+    "style": "coat"
+   }
+  },
+  {
+   "id": "cuffs",
+   "type": "sphere",
+   "material": "straw",
+   "r": 0.08,
+   "stretch": [
+    1.3,
+    0.8,
+    0.8
+   ],
+   "at": [
+    [
+     -0.68,
+     "h - 0.47",
+     0
+    ],
+    [
+     0.68,
+     "h - 0.47",
+     0
+    ]
+   ],
+   "when": {
+    "style": "coat"
+   }
+  },
+  {
+   "id": "hem straw",
+   "type": "lathe",
+   "material": "straw",
+   "profile": [
+    [
+     0.2,
+     0
+    ],
+    [
+     0.24,
+     0
+    ],
+    [
+     0.2,
+     0.12
+    ],
+    [
+     0.16,
+     0.12
+    ]
+   ],
+   "sides": 10,
+   "at": [
+    0,
+    "h - 1.22",
+    0
+   ],
+   "when": {
+    "style": "coat"
+   }
+  },
+  {
+   "id": "hat",
+   "type": "lathe",
+   "material": "straw",
+   "profile": [
+    [
+     0,
+     0.12
+    ],
+    [
+     0.12,
+     0.12
+    ],
+    [
+     0.13,
+     0.03
+    ],
+    [
+     0.3,
+     0.02
+    ],
+    [
+     0.3,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "sides": 18,
+   "at": [
+    0,
+    "h - 0.07",
+    0
+   ],
+   "when": {
+    "style": "coat"
+   }
+  },
+  {
+   "id": "mino",
+   "type": "lathe",
+   "material": "straw",
+   "profile": [
+    [
+     0.1,
+     0.62
+    ],
+    [
+     0.2,
+     0.58
+    ],
+    [
+     0.36,
+     0.1
+    ],
+    [
+     0.4,
+     0
+    ],
+    [
+     0.34,
+     0.02
+    ],
+    [
+     0.08,
+     0.6
+    ]
+   ],
+   "sides": 14,
+   "at": [
+    0,
+    "h - 1.12",
+    0
+   ],
+   "when": {
+    "style": "straw"
+   }
+  },
+  {
+   "id": "kimono sleeves",
+   "type": "box",
+   "material": "coat",
+   "size": [
+    1.1,
+    0.22,
+    0.12
+   ],
+   "at": [
+    0,
+    "h - 0.47",
+    0
+   ],
+   "when": {
+    "style": "straw"
+   }
+  },
+  {
+   "id": "kasa",
+   "type": "lathe",
+   "material": "straw",
+   "profile": [
+    [
+     0,
+     0.16
+    ],
+    [
+     0.34,
+     0
+    ],
+    [
+     0.33,
+     -0.01
+    ],
+    [
+     0,
+     0.13
+    ]
+   ],
+   "sides": 20,
+   "at": [
+    0,
+    "h - 0.04",
+    0
+   ],
+   "when": {
+    "style": "straw"
+   }
+  }
+ ]
+}

@@ -11,10 +11,12 @@
 //   lattice   a frame, a solid panel below and a lattice over paper above (a Chinese hall's geshan, a Japanese
 //             shoji or koshi door -- with `slide`, a door that slides)
 //   carved    dark wood carved in lozenges between bosses, a border of studs (a mosque's, a Mughal tomb's)
-//   plain     the slab alone
+//   plain     the slab alone (its strap hinges and a latch)
+//   flush     a present-day front door: the flush slab, no hinges showing, an upright pull bar on the latch side
+//   shopfront a shop's door: a narrow aluminium frame round one tall pane of glass, a long pull bar (2026-11-25)
 //
 // A door is a marker's data (architecture.js lifeOf, or a doors asset: doorsOf) -- `w`, `h`, `spring`, `head` as the
-// opening's, and: `look`, `color`, `accent` (the iron, the gilt, the paper), `leaves` (1, 2 or 4; 2 and up parted in the
+// opening's, and: `look` (boards, plain, flush, shopfront, hide, iron, trellis, panel, carved, bronze, studded, lattice), `color`, `accent` (the iron, the gilt, the paper), `leaves` (1, 2 or 4; 2 and up parted in the
 // middle, each hinged at its own side -- or sliding, `slide`), `post` (metres of a pier the leaves close against: a
 // trumeau), `wicket` (a small door cut in the left leaf -- [w, h] or true -- and THEN the great leaves stand fixed: the
 // wicket is the way in, as at most cathedrals), `studs`, `rows`, `pane` (a lattice's squares, metres: wide ones are
@@ -40,6 +42,9 @@ export const DOOR_LOOKS = {
   lattice: { color: 0x8c2318, accent: 0xe6dcc4, plain: true },
   carved:  { color: 0x4a2c18, accent: 0xb38b3e },
   plain:   { color: 0x5a3c22, accent: 0x2b2926 },
+  hide:    { color: 0x7a5634, accent: 0x5a4026, plain: true },   // (no grain: a hide, a felt)
+  flush:   { color: 0x34373c, accent: 0xb8bcc2, plain: true },   // (painted or laminated: the pull bar steel)
+  shopfront: { color: 0xb8bcc2, accent: 0x4f5d66, plain: true }, // (the aluminium frame; the glass)
 };
 const shade = (c, k) => { const r = Math.min(255, Math.round(((c >> 16) & 255) * k)), g = Math.min(255, Math.round(((c >> 8) & 255) * k)), b = Math.min(255, Math.round((c & 255) * k)); return (r << 16) | (g << 8) | b; };
 
@@ -212,6 +217,17 @@ function leafGeometry({ x0, x1, top, T, look, color, accent, notch, d, hingeSide
     }
     if (!wk) for (const y of [.3, Math.max(.6, yTop - .35)]) plate(hingeSide + (far - hingeSide) * .36, y, lw * .72, .05, .012, accent);   // (strap hinges, out from the hinge side)
     stud(latchX, knobY, .035, accent);
+  } else if (look === "flush") {
+    plate(latchX, knobY + .05, .028, .42, .045, accent);   // (the upright pull bar, both faces)
+  } else if (look === "shopfront") {
+    const st = Math.min(.09, lw * .1), kick = Math.min(.22, yTop * .1);
+    plate(x0 + st / 2, yTop / 2, st, yTop, .02, color); plate(x1 - st / 2, yTop / 2, st, yTop, .02, color);
+    plate(mid, kick / 2, lw, kick, .02, color); plate(mid, yTop - st / 2, lw, st, .02, color);
+    plate(mid, (kick + yTop - st) / 2, lw - 2 * st, yTop - st - kick, .004, accent);   // the glass
+    plate(far + fs * (st + .05), knobY + .05, .03, .9, .055, shade(color, .82));      // (the long pull bar)
+  } else if (look === "hide") {
+    // (a flap of hide laced over the doorway -- a tipi's, a ger's felt: no hinge, no latch, a stick across its foot)
+    plate(mid, .08, lw - .02, .04, .02, accent);
   } else if (look === "iron") {
     // straps from the hinge side, each branching into scrolls -- a pair of short bars at 35 degrees, twice along it
     const ns = wk ? 2 : Math.max(2, Math.round(yTop / 1.1));

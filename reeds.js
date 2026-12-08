@@ -9,7 +9,7 @@ import * as THREE from "three";
 import { boundTo } from "./bounds.js";
 import { attribute, uniform, vec3, vec4, float, uv, sin, fract, floor, smoothstep, mix, step, abs, max, positionGeometry, cameraViewMatrix, cameraProjectionMatrix } from "three/tsl";
 import { windAt } from "./grass.js";
-import { rng } from "./flora.js";
+import { rng } from "./rng.js";
 
 export const REEDS = { clumps: 900, cards: 3, width: [.6, 1.2], height: [1.2, 2.1] };
 

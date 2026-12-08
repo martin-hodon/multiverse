@@ -1,0 +1,261 @@
+{
+ "name": "Mill",
+ "_about": "THE MILL (2026-12-01): the steam mill of an industrial town -- a long brick hall of tall windows under a slate gable where the looms or the lathes stand in rows, the boiler house at its back end, and its CHIMNEY: a round brick stack 24 m high in two stages, a band of iron at the step and a cap at the top, the town's tallest thing after the church; the loading door and the hoist beam over it at the street end (+z). In a house's plot on its street (periods.json industrial town `civic`; town.js); the hands at their machines",
+ "era": "1780-1960",
+ "region": "England, Belgium, northern France, Germany, New England",
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "hall": {
+   "type": "tiered",
+   "storeys": [
+    {
+     "w": 8.0,
+     "l": 9.0,
+     "h": 5.0
+    }
+   ],
+   "wall": {
+    "t": 0.4
+   },
+   "top": {
+    "form": "gable",
+    "pitch": 30,
+    "overhang": 0.3
+   },
+   "floors": false,
+   "door": {
+    "side": "s",
+    "width": 2.4,
+    "height": 3.0
+   },
+   "at": [
+    [
+     -1.0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "boiler house": {
+   "type": "box",
+   "width": 3.0,
+   "length": 4.0,
+   "height": 3.6,
+   "at": [
+    [
+     4.2,
+     0,
+     -2.5,
+     0
+    ]
+   ]
+  },
+  "boiler roof": {
+   "type": "roof",
+   "form": "shed",
+   "width": 3.4,
+   "length": 4.4,
+   "pitch": 15,
+   "overhang": 0.2,
+   "at": [
+    [
+     4.2,
+     3.6,
+     -2.5,
+     0
+    ]
+   ]
+  },
+  "chimney base": {
+   "type": "box",
+   "width": 2.4,
+   "length": 2.4,
+   "height": 2.0,
+   "at": [
+    [
+     4.2,
+     0,
+     1.4,
+     0
+    ]
+   ]
+  },
+  "chimney": {
+   "type": "prism",
+   "plan": {
+    "sides": 16,
+    "radius": 0.95
+   },
+   "height": 12.0,
+   "at": [
+    [
+     4.2,
+     2.0,
+     1.4,
+     0
+    ]
+   ]
+  },
+  "chimney band": {
+   "type": "prism",
+   "plan": {
+    "sides": 16,
+    "radius": 1.0
+   },
+   "height": 0.3,
+   "at": [
+    [
+     4.2,
+     14.0,
+     1.4,
+     0
+    ]
+   ]
+  },
+  "chimney top": {
+   "type": "prism",
+   "plan": {
+    "sides": 16,
+    "radius": 0.75
+   },
+   "height": 10.0,
+   "at": [
+    [
+     4.2,
+     14.3,
+     1.4,
+     0
+    ]
+   ]
+  },
+  "chimney cap": {
+   "type": "prism",
+   "plan": {
+    "sides": 16,
+    "radius": 0.9
+   },
+   "height": 0.5,
+   "at": [
+    [
+     4.2,
+     24.3,
+     1.4,
+     0
+    ]
+   ]
+  },
+  "hoist beam": {
+   "type": "box",
+   "width": 0.25,
+   "length": 1.2,
+   "height": 0.25,
+   "at": [
+    [
+     -1.0,
+     4.2,
+     5.0,
+     0
+    ]
+   ]
+  },
+  "machines": {
+   "type": "box",
+   "width": 1.2,
+   "length": 2.0,
+   "height": 1.3,
+   "at": [
+    [
+     -3.2,
+     0,
+     -2.4,
+     0
+    ],
+    [
+     -3.2,
+     0,
+     0.6,
+     0
+    ],
+    [
+     1.2,
+     0,
+     -2.4,
+     0
+    ],
+    [
+     1.2,
+     0,
+     0.6,
+     0
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     -1.0,
+     0,
+     4.5,
+     0
+    ]
+   ],
+   "data": {
+    "w": 2.4,
+    "h": 3.0
+   }
+  },
+  "hands": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -2.2,
+     0,
+     -2.4,
+     -1.5707963
+    ],
+    [
+     -2.2,
+     0,
+     0.6,
+     -1.5707963
+    ],
+    [
+     0.2,
+     0,
+     -2.4,
+     1.5707963
+    ],
+    [
+     0.2,
+     0,
+     0.6,
+     1.5707963
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  }
+ },
+ "build": [
+  "hall",
+  "boiler house",
+  "boiler roof",
+  "chimney base",
+  "chimney",
+  "chimney band",
+  "chimney top",
+  "chimney cap",
+  "hoist beam",
+  "machines",
+  "door",
+  "hands"
+ ]
+}

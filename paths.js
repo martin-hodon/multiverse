@@ -6,7 +6,7 @@
 // everything about tracks -- their layout, the dry routing, the ribbons --
 // lives here, once.
 import * as THREE from "three";
-import { wgslFn, uniform, uv, positionWorld, cameraPosition, float, vec3, renderGroup } from "three/tsl";
+import { wgslFn, uniform, uv, attribute, positionWorld, cameraPosition, float, vec3, renderGroup } from "three/tsl";
 import { MASK_MODE, NOGRASS_LAYER, GROUND_SNOW } from "./grass.js";
 import { valueNoise, landShade, WET, PUDDLE, puddleShade } from "./cloudshadow.js";
 
@@ -153,8 +153,50 @@ export function routeGraph(pathRoutes, links = []) {
 // with the sky's colour (`sky`: the horizon's), the drops' rings on them while it still rains (`rain`: how many cells
 // have one; `t` the clock) -- cloudshadow.js puddleShade, the square's and the farmyards' puddles too
 export const ROAD_WET = { wet: WET, ...PUDDLE };
+const HASH_T = wgslFn(`fn hashT(p: vec2<f32>) -> f32 { return fract(sin(dot(p, vec2<f32>(127.1, 311.7))) * 43758.5); }`);
+// THE SEALED SURFACES (a period with "roads": "asphalt"): a road 3 m wide or more is ASPHALT -- dark, a fine
+// aggregate in it, patched, a white line along either edge (on a road 9 m wide, inside its parking strips), and down the middle a dashed one where it is wide enough
+// for two lanes (5 m); a narrower way is PAVING, concrete slabs 0.6 m square with their joints. A kerb of grass at
+// the very edge. Wet: darker, a sheen of puddles in the low patches; snow: ploughed, white at the edges
+const SEALED = wgslFn(`
+  fn sealedFrag(uvc: vec2<f32>, wp: vec3<f32>, maskMode: f32, wet: f32, sky: vec3<f32>, t: f32, rain: f32, cam: vec3<f32>, snow: f32, w: f32) -> vec4<f32> {
+    if (maskMode > 0.5) { return vec4<f32>(0.0, 0.0, 0.0, 0.5); }
+    let m = abs(uvc.x) * w * 0.5;                     // metres from the middle
+    let edge = w * 0.5 - m;                           // metres to the edge
+    let verge = smoothstep(0.06, 0.0, edge);
+    var col: vec3<f32>;
+    var hollow = 0.0;
+    if (w >= 3.0) {
+      let g = hashT(floor(wp.xz * 23.0));
+      col = vec3<f32>(0.2, 0.2, 0.21) * (0.85 + 0.3 * g);                                    // the aggregate
+      let mend = smoothstep(0.62, 0.7, valueNoise2(wp.xz * 0.11 + 5.0));
+      col = mix(col, vec3<f32>(0.15, 0.15, 0.16), mend * 0.8);                             // patched, darker
+      col = col * (0.9 + 0.15 * valueNoise2(wp.xz * 0.35));
+      let lineIn = select(0.35, w * 0.5 - 2.85, w >= 9.0);                                   // (a motor road's: between the lane and the parking strip)
+      let side = smoothstep(0.03, 0.0, abs(edge - lineIn) - 0.06);                          // the edge lines
+      let dash = step(fract(uvc.y / 6.0), 0.5) * step(5.0, w) * smoothstep(0.03, 0.0, m - 0.06);   // the middle's dashes
+      col = mix(col, vec3<f32>(0.86, 0.86, 0.82), max(side, dash) * 0.9);
+      hollow = 0.12 * smoothstep(0.55, 0.75, valueNoise2(wp.xz * 0.2 + 17.0));
+    } else {
+      let q = fract(wp.xz / 0.6);
+      let j = min(min(q.x, 1.0 - q.x), min(q.y, 1.0 - q.y));
+      let slab = hashT(floor(wp.xz / 0.6));
+      col = vec3<f32>(0.6, 0.59, 0.56) * (0.9 + 0.12 * slab) * (0.96 + 0.06 * hashT(floor(wp.xz * 19.0)));
+      col = col * (1.0 - 0.35 * smoothstep(0.025, 0.0, j));                                // the joints
+      hollow = 0.05 * smoothstep(0.7, 0.9, slab);
+    }
+    col = mix(col, vec3<f32>(0.34, 0.42, 0.22), verge);
+    if (wet > 0.001) { col = col * (1.0 - 0.35 * wet); col = puddleShade(col, wp, hollow, 1.0 - verge, wet, sky, t, rain, cam); }
+    if (snow > 0.001) {
+      let cover = snow * mix(0.15, 1.0, smoothstep(w * 0.5 - 0.9, w * 0.5 - 0.2, m));            // ploughed: white at the edges
+      col = mix(col, vec3<f32>(0.9, 0.92, 0.96), cover);
+    }
+    return vec4<f32>(col, 1.0);
+  }
+`, [HASH_T, valueNoise, puddleShade]);
 const trackFrag = wgslFn(`
-  fn trackFrag(uvc: vec2<f32>, wp: vec3<f32>, maskMode: f32, wet: f32, sky: vec3<f32>, t: f32, rain: f32, cam: vec3<f32>, snow: f32) -> vec4<f32> {
+  fn trackFrag(uvc: vec2<f32>, wp: vec3<f32>, maskMode: f32, wet: f32, sky: vec3<f32>, t: f32, rain: f32, cam: vec3<f32>, snow: f32, w: f32, sealed: f32) -> vec4<f32> {
+    if (sealed > 0.5) { return sealedFrag(uvc, wp, maskMode, wet, sky, t, rain, cam, snow, w); }
     // ragged edges: the track width breathes along its length
     // (the road is cut into the terrain now: nothing under it to show through -- the ragged edge is painted, a worn
     //  verge of grass and dirt, not cut away)
@@ -162,12 +204,17 @@ const trackFrag = wgslFn(`
     let verge = smoothstep(edge - 0.06, edge + 0.06, abs(uvc.x));
     // .5: not grass, but flat enough for a stalk beside it to cross
     if (maskMode > 0.5) { return vec4<f32>(0.0, 0.0, 0.0, 0.5); }
-    let n = hashT(floor(wp.xz * 2.1));
-    var col = mix(vec3<f32>(0.54, 0.44, 0.31), vec3<f32>(0.42, 0.34, 0.24), smoothstep(0.25, 0.75, n));
+    // (2026-12-03: the dirt's mottle in smooth noise and the stones round pebbles -- the cells' hashes read as a
+    //  checkerboard of half-metre squares and square white specks)
+    let n = valueNoise2(wp.xz * 1.6) * 0.65 + valueNoise2(wp.xz * 5.3 + 2.0) * 0.35;
+    var col = mix(vec3<f32>(0.55, 0.45, 0.32), vec3<f32>(0.43, 0.35, 0.25), smoothstep(0.3, 0.7, n));
     col = col * (1.0 - 0.16 * smoothstep(0.14, 0.03, abs(abs(uvc.x) - 0.5)));   // wheel ruts
-    let st = hashT(floor(wp.xz * 4.7) + 7.0);
-    col = mix(col, vec3<f32>(0.62, 0.6, 0.55), step(0.94, st) * 0.8);           // stone specks
-    col = col * (0.92 + 0.12 * hashT(floor(wp.xz * 0.9) + 3.0));               // large-scale tone patches
+    let pc = floor(wp.xz * 4.7);
+    let st = hashT(pc + 7.0);
+    let po = vec2<f32>(hashT(pc + 13.0), hashT(pc + 29.0)) * 0.5 + 0.25;       // (the pebble's middle in its cell)
+    let pr = length(fract(wp.xz * 4.7) - po);
+    col = mix(col, vec3<f32>(0.6, 0.57, 0.51) * (0.9 + 0.2 * hashT(pc + 41.0)), step(0.93, st) * smoothstep(0.2, 0.12, pr) * 0.75);   // pebbles
+    col = col * (0.93 + 0.11 * valueNoise2(wp.xz * 0.35 + 3.0));                // large-scale tone patches
     col = mix(col, mix(vec3<f32>(0.36, 0.42, 0.2), vec3<f32>(0.46, 0.42, 0.26), hashT(floor(wp.xz * 3.3) + 11.0)), verge * 0.85);   // the verge
     if (wet > 0.001) {
       col = col * (1.0 - 0.3 * wet);   // soaked: darker
@@ -185,13 +232,14 @@ const trackFrag = wgslFn(`
     }
     return vec4<f32>(col, 1.0);
   }
-`, [wgslFn(`fn hashT(p: vec2<f32>) -> f32 { return fract(sin(dot(p, vec2<f32>(127.1, 311.7))) * 43758.5); }`), valueNoise, puddleShade]);
+`, [HASH_T, valueNoise, puddleShade, SEALED]);
 
-function trackMaterial() {
+
+function trackMaterial(sealed = false) {
   const uMask = uniform(0).setGroup(renderGroup).onRenderUpdate(() => MASK_MODE.value);
   const mat = new THREE.MeshBasicNodeMaterial({ transparent: true, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });   // (roads overlapping at a junction: drawn over the ground they share points with)
   mat.blending = THREE.NoBlending;       // in the mask pass the channels are data; in the world it is opaque
-  const out = trackFrag({ uvc: uv(), wp: positionWorld, maskMode: uMask, wet: ROAD_WET.wet, sky: ROAD_WET.sky, t: ROAD_WET.t, rain: ROAD_WET.rain, cam: cameraPosition, snow: GROUND_SNOW });
+  const out = trackFrag({ uvc: uv(), wp: positionWorld, maskMode: uMask, wet: ROAD_WET.wet, sky: ROAD_WET.sky, t: ROAD_WET.t, rain: ROAD_WET.rain, cam: cameraPosition, snow: GROUND_SNOW, w: attribute("roadW", "float"), sealed: float(sealed ? 1 : 0) });
   // (the clouds' shadows on it, as on the ground -- not in the mask pass, where the channels are data)
   mat.colorNode = out.xyz.mul(uMask.greaterThan(.5).select(vec3(1), landShade()));
   mat.opacityNode = out.w;
@@ -273,7 +321,9 @@ export function planRoads(world) {
     const xW = Math.min(-12, Math.min(...town.map((s) => s.x - BUILDINGS[s.key].footprint[0] / 2)) - 16);
     const xE = Math.max(12, Math.max(...town.map((s) => s.x + BUILDINGS[s.key].footprint[0] / 2)) + 16);
     const LR = 9, LANE = 1.75;
-    routes.push({ w: 6, pts: [[xW + LR - 3, roadZ], [xE - LR + 3, roadZ]] });
+    // (a motor road -- world.roadW, a period with "roads": "asphalt" -- is wider: a parking strip along either side, the
+    //  lanes where they were)
+    routes.push({ w: world.roadW ?? 6, pts: [[xW + LR - 3, roadZ], [xE - LR + 3, roadZ]] });
     for (const s of town) routes.push({ w: 1.5, pts: [[s.x, roadZ], [s.x, frontZ + .6]] });
     routes.push({ w: 1.9, pts: [[0, roadZ], [3, roadZ + 12], [-2, roadZ + 24], [1, 6]] });
     if (hasLake) routes.push({ w: 1.5, pts: [[1, 6], [8, extent + 12], [LAKE.x, LAKE.z]] });   // through the C's opening to the lagoon heart
@@ -286,7 +336,7 @@ export function planRoads(world) {
     if (MILL) {   // the riverside street: from the lake path west along the shore, then along the bank to the mill door
       const north = RIVERSIDE.filter((s) => !s.bank && !s.plot);
       const xE = Math.max(...north.map((s) => s.x + BUILDINGS[s.key].footprint[0] / 2)) + 12;
-      const xM = MILL.x + BUILDINGS.watermill.footprint[0] / 2 + 1.5;
+      const xM = MILL.x + BUILDINGS[MILL.key].footprint[0] / 2 + 1.5;
       const quay = [];
       for (let x = xE; x > xM; x -= 6) quay.push([x, quayZ(x)]);
       routes.push({ w: 1.5, pts: [[8, extent + 12], [-40, extent + 26], [xE + 20, quayZ(xE) - 22], ...quay, [xM, MILL.z]] });
@@ -401,11 +451,12 @@ export function planRoads(world) {
 
 // THE ROAD MESH from the plan: each piece fanned from its first point, the points the terrain shares; v along the road,
 // u across it (-1 the right edge, +1 the left)
+// world.surface: "asphalt" (a period's `roads`, assets/world/periods.json) -- sealed roads and paved ways, else the tracks
 export function buildPathNetwork(world, plan = null) {
   const P0 = plan ?? planRoads(world);
   const { scene } = world;
   if (P0.pathRoutes.length) {
-    const pos = [], uvs = [], idx = [];
+    const pos = [], uvs = [], idx = [], ws = [];
     for (const rt of P0.pathRoutes) for (const pc of rt.pieces ?? []) {
       const base = pos.length / 3, n = pc.P.length;
       // u across from the edges' own geometry: the share of the way from the right edge to the left
@@ -414,15 +465,16 @@ export function buildPathNetwork(world, plan = null) {
       for (const [i, p] of pc.P.entries()) {
         pos.push(p[0], p[1] - (pc.sink?.[i] ?? 0), p[2]);
         const u = ((p[0] - R0[0]) * wx + (p[2] - R0[2]) * wz) / W2 * 2 - 1, v = pc.d0 + ((p[0] - R0[0]) * tx + (p[2] - R0[2]) * tz) / T2;
-        uvs.push(-u, v);
+        uvs.push(-u, v); ws.push(rt.w);
       }
       for (let k = 1; k + 1 < n; k++) idx.push(base, base + k, base + k + 1);   // (a piece runs clockwise in (x, z): wound so to face up)
     }
     const pgeo = new THREE.BufferGeometry();
     pgeo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
     pgeo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+    pgeo.setAttribute("roadW", new THREE.Float32BufferAttribute(ws, 1));
     pgeo.setIndex(idx);
-    const track = new THREE.Mesh(pgeo, trackMaterial());
+    const track = new THREE.Mesh(pgeo, trackMaterial(world.surface === "asphalt"));
     track.userData.cut = true;   // (its own material writes the grass mask)
     track.layers.enable(NOGRASS_LAYER);
     scene.add(track);

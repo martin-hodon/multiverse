@@ -1,0 +1,204 @@
+{
+ "name": "Well",
+ "_about": "THE FARM WELL (2026-11-30): a dry-stone drum round the shaft, its rim, two posts carrying a windlass with its crank and rope under a little gable roof, a bucket on the rim, the water down inside, a place to draw it -- the farms' water in every period (town.js FARMS); finished by town.js wellFinish (the farmyard's rubble and wood, a thatch roof)",
+ "site": {
+  "origin": true
+ },
+ "params": {
+  "detail": 4,
+  "footW": 4,
+  "footD": 4
+ },
+ "parts": {
+  "ground": {
+   "type": "box",
+   "width": 3.6,
+   "length": 3.6,
+   "height": 0.06,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "well wall": {
+   "type": "ring",
+   "count": 12,
+   "rOuter": 0.95,
+   "rInner": 0.68,
+   "height": 0.72,
+   "y": 0.06,
+   "solid": true,
+   "place": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "well rim": {
+   "type": "ring",
+   "count": 12,
+   "rOuter": 1.02,
+   "rInner": 0.64,
+   "height": 0.1,
+   "y": 0.78,
+   "solid": true,
+   "place": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "water": {
+   "type": "marker",
+   "role": "flow",
+   "at": [
+    [
+     0,
+     0.3,
+     0,
+     0
+    ]
+   ],
+   "data": {
+    "kind": "pool",
+    "r": 0.64,
+    "seg": 12
+   }
+  },
+  "posts": {
+   "type": "box",
+   "width": 0.14,
+   "length": 0.16,
+   "height": 1.9,
+   "at": [
+    [
+     -0.86,
+     0.06,
+     0,
+     0
+    ],
+    [
+     0.86,
+     0.06,
+     0,
+     0
+    ]
+   ]
+  },
+  "windlass": {
+   "type": "box",
+   "width": 1.9,
+   "length": 0.12,
+   "height": 0.12,
+   "at": [
+    [
+     0,
+     1.45,
+     0,
+     0
+    ]
+   ]
+  },
+  "crank": {
+   "type": "box",
+   "width": 0.06,
+   "length": 0.32,
+   "height": 0.06,
+   "at": [
+    [
+     1.02,
+     1.45,
+     0.13,
+     0
+    ]
+   ]
+  },
+  "rope": {
+   "type": "box",
+   "width": 0.025,
+   "length": 0.025,
+   "height": 0.6,
+   "at": [
+    [
+     0,
+     0.86,
+     0,
+     0
+    ]
+   ]
+  },
+  "roof": {
+   "type": "roof",
+   "form": "gable",
+   "width": 1.0,
+   "length": 2.2,
+   "pitch": 40,
+   "overhang": 0.1,
+   "at": [
+    [
+     0,
+     1.96,
+     0,
+     0
+    ]
+   ]
+  },
+  "bucket": {
+   "type": "marker",
+   "role": "vessel",
+   "at": [
+    [
+     0.62,
+     0.88,
+     0.55,
+     0
+    ]
+   ],
+   "data": {
+    "kind": "bucket",
+    "fill": 0.9,
+    "drink": "water"
+   }
+  },
+  "drawing": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     1.5,
+     0.06,
+     0,
+     -1.5707963
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  }
+ },
+ "build": [
+  "ground",
+  "well wall",
+  "well rim",
+  "water",
+  "posts",
+  "windlass",
+  "crank",
+  "rope",
+  "roof",
+  "bucket",
+  "drawing"
+ ]
+}

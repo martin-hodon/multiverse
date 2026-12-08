@@ -1,0 +1,209 @@
+{
+ "kind": "item",
+ "name": "Upright loom",
+ "category": "furniture",
+ "era": "-6000-1900",
+ "region": "everywhere",
+ "_about": "the UPRIGHT LOOM, older than the treadle loom by millennia: two posts leaning back against the wall, the cloth beam across their tops where the weaving rolls up, the warp hanging down it, the shed rod and the heddle bar across -- the warp tensioned by rows of clay LOOM WEIGHTS hanging free (style `weighted`: Neolithic Europe, Greece, the Iron Age, the Anglo-Saxons and the Norse) or by a lower beam lashed down (style `beam`: the Pueblo and Navajo loom, India's and the steppe's); it faces +z",
+ "params": {
+  "style": {
+   "pick": [
+    "weighted"
+   ]
+  },
+  "w": 1.4,
+  "h": 2.0,
+  "lean": 12
+ },
+ "materials": {
+  "wood": {
+   "pick": [
+    "oak",
+    "ash",
+    "pine"
+   ]
+  },
+  "warp": {
+   "pick": [
+    "wool",
+    "linen"
+   ]
+  },
+  "web": {
+   "pick": [
+    "damask-red",
+    "wool",
+    "linen",
+    "sail-striped"
+   ]
+  },
+  "clay": "terracotta"
+ },
+ "parts": [
+  {
+   "id": "posts",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.08,
+    "h",
+    0.08
+   ],
+   "at": [
+    [
+     "w / 2",
+     "h / 2 * cos(lean * 0.0174533)",
+     "0 - h / 2 * sin(lean * 0.0174533)",
+     0,
+     "0 - lean",
+     0
+    ],
+    [
+     "0 - w / 2",
+     "h / 2 * cos(lean * 0.0174533)",
+     "0 - h / 2 * sin(lean * 0.0174533)",
+     0,
+     "0 - lean",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cloth beam",
+   "type": "rod",
+   "material": "wood",
+   "r": 0.05,
+   "from": [
+    "0 - w / 2 - 0.08",
+    "h * 0.95 * cos(lean * 0.0174533)",
+    "0 - h * 0.95 * sin(lean * 0.0174533) + 0.07"
+   ],
+   "to": [
+    "w / 2 + 0.08",
+    "h * 0.95 * cos(lean * 0.0174533)",
+    "0 - h * 0.95 * sin(lean * 0.0174533) + 0.07"
+   ],
+   "sides": 8
+  },
+  {
+   "id": "woven cloth",
+   "type": "box",
+   "material": "web",
+   "size": [
+    "w - 0.12",
+    "h * 0.25",
+    0.012
+   ],
+   "at": [
+    0,
+    "h * 0.8 * cos(lean * 0.0174533)",
+    "0 - h * 0.8 * sin(lean * 0.0174533) + 0.08",
+    0,
+    "0 - lean",
+    0
+   ]
+  },
+  {
+   "id": "warp",
+   "type": "box",
+   "material": "warp",
+   "size": [
+    "w - 0.12",
+    "h * 0.5",
+    0.006
+   ],
+   "at": [
+    0,
+    "h * 0.42 * cos(lean * 0.0174533)",
+    "0 - h * 0.42 * sin(lean * 0.0174533) + 0.08",
+    0,
+    "0 - lean",
+    0
+   ]
+  },
+  {
+   "id": "heddle rests",
+   "_about": "2026-12-08: the forked rests on the posts the heddle bar lies in (it hung in the air before them)",
+   "type": "box",
+   "material": "wood",
+   "size": [0.04, 0.04, 0.2],
+   "at": [["w / 2", "h * 0.5 * cos(lean * 0.0174533)", "0 - h * 0.5 * sin(lean * 0.0174533) + 0.08"], ["0 - w / 2", "h * 0.5 * cos(lean * 0.0174533)", "0 - h * 0.5 * sin(lean * 0.0174533) + 0.08"]]
+  },
+  {
+   "id": "heddle bar",
+   "type": "rod",
+   "material": "wood",
+   "r": 0.018,
+   "from": [
+    "0 - w / 2",
+    "h * 0.5 * cos(lean * 0.0174533)",
+    "0 - h * 0.5 * sin(lean * 0.0174533) + 0.16"
+   ],
+   "to": [
+    "w / 2",
+    "h * 0.5 * cos(lean * 0.0174533)",
+    "0 - h * 0.5 * sin(lean * 0.0174533) + 0.16"
+   ],
+   "sides": 6
+  },
+  {
+   "id": "loom weights",
+   "type": "lathe",
+   "material": "clay",
+   "sides": 7,
+   "profile": [
+    [
+     0.001,
+     -0.05
+    ],
+    [
+     0.03,
+     -0.04
+    ],
+    [
+     0.035,
+     0.0
+    ],
+    [
+     0.02,
+     0.04
+    ],
+    [
+     0.001,
+     0.045
+    ]
+   ],
+   "each": 9,
+   "at": [
+    [
+     "(i - 4) * (w - 0.2) / 8",
+     "h * 0.14",
+     "0 - h * 0.14 * sin(lean * 0.0174533) / cos(lean * 0.0174533) + 0.09 + 0.03 * (i - 2 * floor(i / 2))"
+    ]
+   ],
+   "when": {
+    "style": "weighted"
+   }
+  },
+  {
+   "id": "lower beam",
+   "type": "rod",
+   "material": "wood",
+   "r": 0.04,
+   "from": [
+    "0 - w / 2 - 0.05",
+    0.18,
+    "0 - 0.18 * sin(lean * 0.0174533) / cos(lean * 0.0174533) + 0.08"
+   ],
+   "to": [
+    "w / 2 + 0.05",
+    0.18,
+    "0 - 0.18 * sin(lean * 0.0174533) / cos(lean * 0.0174533) + 0.08"
+   ],
+   "sides": 8,
+   "when": {
+    "style": "beam"
+   }
+  }
+ ]
+}

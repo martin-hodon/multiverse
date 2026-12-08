@@ -128,23 +128,31 @@ def first_pass(resume):
           f"{len(man['faces'])} faces, {len(man['maps'])} lands kept -- parts made in {time.time() - t0:.0f}s")
 
 
-def worlds(n):
+def worlds(n, period=None):
     """THE SECOND PASS: worlds recorded (pregen.js RECORD_WORLD) -- each writes what it had to make into pregen/ and a
     fragment saying so, merged into the manifest at once. The lands the cache keeps whose towns it has not got are
-    recorded first (the same worlds, built by today's code), then new ones until it keeps n."""
-    for i in range(n):
+    recorded first (the same worlds, built by today's code), then new ones until it keeps n. A town is filed under
+    its land and its period, "world/<seed>/<period>" (index.html WORLD_KEY): without --period each land's own (the
+    one its seed gives); with --period P, that period's town on every land the cache keeps, and no new lands."""
+    for i in range(n if not period else 1_000):
         man = json.load(open(os.path.join(OUT, "manifest.json")))
         seeds = sorted({e["seed"] for e in man.get("maps", {}).values()})
-        todo = [s for s in seeds if f"world/{s}" not in man["buildings"]]
-        if not todo and len(seeds) >= n:
-            break
-        room(NEED["world"], f"world {i + 1}", f"python3 build/pregen.py --worlds-only --worlds {n}")
+        if period:
+            todo = [s for s in seeds if f"world/{s}/{period}" not in man["buildings"]]
+            if not todo:
+                break
+        else:
+            todo = [s for s in seeds if not any(k.startswith(f"world/{s}/") for k in man["buildings"])]
+            if not todo and len(seeds) >= n:
+                break
+        again = f"python3 build/pregen.py --worlds-only {'--period ' + period if period else '--worlds ' + str(n)}"
+        room(NEED["world"], f"world {i + 1}", again)
         stats = {}
-        q = f"&seed={todo[0]}" if todo else ""
+        q = (f"&seed={todo[0]}" if todo else "") + (f"&period={period}" if period else "")
         r = json.loads(run_page(f"index.html?pregenrecord=1{q}", ready="!!window.__pregenWorldDone", result="JSON.stringify(window.__pregenWorldDone)",
                                 writes={"pregen/": write_live}, timeout=900, log=False, stats=stats,
                                 flags=["--enable-unsafe-webgpu", "--enable-features=Vulkan", "--use-angle=vulkan", "--window-size=640,400"]))
-        print(f"world {i + 1}{' (seed ' + str(todo[0]) + ')' if todo else ''}: {r} -- browser peak {stats['peak_mb']} MB", flush=True)
+        print(f"world {i + 1}{' (seed ' + str(todo[0]) + ')' if todo else ''}{' ' + period if period else ''}: {r} -- browser peak {stats['peak_mb']} MB", flush=True)
         merge_fragments()
 
 
@@ -174,12 +182,13 @@ def main():
     ap.add_argument("--worlds-only", action="store_true", help="only record worlds, into pregen/ as it is")
     ap.add_argument("--bodies", action="store_true", help="only bake the creatures' shapes into pregen/shapes/")
     ap.add_argument("--worlds", type=int, default=int(os.environ.get("WORLDS", "4")), help="worlds the cache keeps (default 4)")
+    ap.add_argument("--period", help="with --worlds-only: record this period's town on every land the cache keeps (modern, ...)")
     a = ap.parse_args()
     if a.bodies:
         return bodies()
     if not a.worlds_only:
         first_pass(a.resume)
-    worlds(a.worlds)
+    worlds(a.worlds, a.period)
 
 
 if __name__ == "__main__":

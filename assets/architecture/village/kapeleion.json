@@ -1,0 +1,275 @@
+{
+ "name": "Kapeleion",
+ "_about": "THE KAPELEION (2026-12-01): a Greek wine shop, the inn of a Greek town and -- as the kapelion -- of a Byzantine one (periods.json town `inn`: village/kapeleion) -- a plastered room under a low tiled roof, opening on the street; the counter with the great pithoi sunk behind it, masonry benches along the side walls, small tables and stools, the krater on the counter for mixing the wine; its door marker at +z (a street plot's)",
+ "era": "-700-1453",
+ "region": "Greece, the Byzantine world",
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "shop": {
+   "type": "tiered",
+   "storeys": [
+    {
+     "w": 7.5,
+     "l": 8.0,
+     "h": 3.2
+    }
+   ],
+   "wall": {
+    "t": 0.35
+   },
+   "windows": false,
+   "top": {
+    "form": "hip",
+    "pitch": 20,
+    "overhang": 0.6
+   },
+   "floors": false,
+   "door": {
+    "side": "s",
+    "width": 2.2,
+    "height": 2.4
+   },
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "counter": {
+   "type": "box",
+   "width": 3.0,
+   "length": 0.6,
+   "height": 1.0,
+   "at": [
+    [
+     0,
+     0,
+     -1.9,
+     0
+    ]
+   ]
+  },
+  "benches": {
+   "type": "box",
+   "width": 0.5,
+   "length": 4.0,
+   "height": 0.45,
+   "at": [
+    [
+     -3.15,
+     0,
+     0.6,
+     0
+    ],
+    [
+     3.15,
+     0,
+     0.6,
+     0
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0,
+     0,
+     4.0,
+     0
+    ]
+   ],
+   "data": {
+    "w": 2.2,
+    "h": 2.4
+   }
+  },
+  "keeper": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     0,
+     0,
+     -2.5,
+     0
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  },
+  "pithos": {
+   "type": "item",
+   "item": "items/tools/pithos",
+   "solid": false,
+   "at": [
+    [
+     -1.6,
+     0.0,
+     -3.0,
+     0.0
+    ],
+    [
+     1.6,
+     0.0,
+     -3.0,
+     0.0
+    ]
+   ]
+  },
+  "krater 1": {
+   "type": "item",
+   "item": "items/tableware/krater",
+   "solid": false,
+   "at": [
+    [
+     -0.6,
+     1.0,
+     -1.9,
+     0.0
+    ]
+   ]
+  },
+  "jug 1": {
+   "type": "item",
+   "item": "items/tableware/jug",
+   "solid": false,
+   "at": [
+    [
+     0.7,
+     1.0,
+     -1.9,
+     0.0
+    ]
+   ]
+  },
+  "table": {
+   "type": "item",
+   "item": "items/furniture/plain-table",
+   "solid": false,
+   "at": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     2.0,
+     0.0
+    ]
+   ]
+  },
+  "stool 1a": {
+   "type": "item",
+   "item": "items/furniture/stool",
+   "solid": false,
+   "at": [
+    [
+     0.0,
+     0.0,
+     -0.85,
+     0.0
+    ]
+   ]
+  },
+  "stool 1b": {
+   "type": "item",
+   "item": "items/furniture/stool",
+   "solid": false,
+   "at": [
+    [
+     0.0,
+     0.0,
+     0.85,
+     0.0
+    ]
+   ]
+  },
+  "kylix": {
+   "type": "item",
+   "item": "items/tableware/kylix",
+   "solid": false,
+   "at": [
+    [
+     0.3,
+     0.79,
+     0.0,
+     0.0
+    ],
+    [
+     0.3,
+     0.79,
+     2.0,
+     0.0
+    ]
+   ]
+  },
+  "stool 2b": {
+   "type": "item",
+   "item": "items/furniture/stool",
+   "solid": false,
+   "at": [
+    [
+     0.0,
+     0.0,
+     2.85,
+     0.0
+    ]
+   ]
+  },
+  "oil-lamp 1": {
+   "type": "item",
+   "item": "items/tools/oil-lamp",
+   "solid": false,
+   "at": [
+    [
+     -1.0,
+     0.79,
+     2.0,
+     0.0
+    ]
+   ]
+  },
+  "stool 2a": {
+   "type": "item",
+   "item": "items/furniture/stool",
+   "solid": false,
+   "at": [
+    [
+     -1.15,
+     0.0,
+     2.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "build": [
+  "shop",
+  "counter",
+  "benches",
+  "door",
+  "keeper",
+  "pithos",
+  "krater 1",
+  "jug 1",
+  "table",
+  "stool 1a",
+  "stool 1b",
+  "kylix",
+  "stool 2b",
+  "oil-lamp 1",
+  "stool 2a"
+ ]
+}

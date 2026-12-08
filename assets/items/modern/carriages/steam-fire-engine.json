@@ -1,0 +1,403 @@
+{
+ "kind": "item",
+ "name": "Steam fire engine",
+ "category": "carriage",
+ "era": "1850-1920",
+ "region": "Europe, North America",
+ "_about": "a horse-drawn STEAM FIRE ENGINE (a steam pumper), running along x: the frame on four wheels (on its axle beds), the tall brass boiler at the back with its smokestack, the pump and its air chamber in front of it, the driver's box and the hose reel in its stands; for the fire station (village/fire-station)",
+ "params": {},
+ "materials": {
+  "red": "#a3231b",
+  "brass": "#c39a3a",
+  "iron": "#2d2a27",
+  "gear": "#a3231b",
+  "cwood": "gear",
+  "ciron": "iron",
+  "ccap": "brass"
+ },
+ "parts": [
+  {
+   "id": "wheel",
+   "use": "items/modern/components/carriage-wheel",
+   "at": [
+    -0.85,
+    0.62,
+    0.72
+   ],
+   "mirror": "z",
+   "params": {
+    "r": 0.62,
+    "n": 12,
+    "w": 0.05,
+    "f": 0.06,
+    "hr": 0.09,
+    "hl": 0.24,
+    "sr": 0.016
+   },
+   "materials": {
+    "cwood": "gear",
+    "ciron": "iron",
+    "ccap": "brass"
+   }
+  },
+  {
+   "id": "wheel",
+   "use": "items/modern/components/carriage-wheel",
+   "at": [
+    0.95,
+    0.55,
+    0.72
+   ],
+   "mirror": "z",
+   "params": {
+    "r": 0.55,
+    "n": 12,
+    "w": 0.05,
+    "f": 0.06,
+    "hr": 0.09,
+    "hl": 0.24,
+    "sr": 0.016
+   },
+   "materials": {
+    "cwood": "gear",
+    "ciron": "iron",
+    "ccap": "brass"
+   }
+  },
+  {
+   "id": "axles",
+   "type": "rod",
+   "material": "iron",
+   "r": 0.03,
+   "from": [
+    -0.85,
+    0.62,
+    -0.72
+   ],
+   "to": [
+    -0.85,
+    0.62,
+    0.72
+   ],
+   "sides": 8
+  },
+  {
+   "id": "axle front",
+   "type": "rod",
+   "material": "iron",
+   "r": 0.03,
+   "from": [
+    0.95,
+    0.55,
+    -0.72
+   ],
+   "to": [
+    0.95,
+    0.55,
+    0.72
+   ],
+   "sides": 8
+  },
+  {
+   "id": "axle bed",
+   "type": "box",
+   "material": "red",
+   "size": [
+    0.14,
+    0.1,
+    1.0
+   ],
+   "at": [
+    -0.85,
+    0.675,
+    0
+   ]
+  },
+  {
+   "id": "axle bed front",
+   "type": "box",
+   "material": "red",
+   "size": [
+    0.14,
+    0.2,
+    1.0
+   ],
+   "at": [
+    0.95,
+    0.63,
+    0
+   ]
+  },
+  {
+   "id": "frame",
+   "type": "box",
+   "material": "red",
+   "size": [
+    2.6,
+    0.12,
+    0.7
+   ],
+   "at": [
+    0.05,
+    0.78,
+    0
+   ]
+  },
+  {
+   "id": "boiler",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.3,
+     0
+    ],
+    [
+     0.32,
+     0.1
+    ],
+    [
+     0.32,
+     1.0
+    ],
+    [
+     0.28,
+     1.15
+    ],
+    [
+     0.1,
+     1.25
+    ],
+    [
+     0,
+     1.25
+    ]
+   ],
+   "sides": 16,
+   "at": [
+    -0.85,
+    0.84,
+    0
+   ]
+  },
+  {
+   "id": "stack",
+   "type": "lathe",
+   "material": "iron",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.09,
+     0
+    ],
+    [
+     0.09,
+     0.55
+    ],
+    [
+     0.16,
+     0.62
+    ],
+    [
+     0.16,
+     0.7
+    ],
+    [
+     0,
+     0.7
+    ]
+   ],
+   "sides": 12,
+   "at": [
+    -0.85,
+    2.06,
+    0
+   ]
+  },
+  {
+   "id": "pump",
+   "type": "lathe",
+   "material": "iron",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.14,
+     0
+    ],
+    [
+     0.14,
+     0.45
+    ],
+    [
+     0,
+     0.45
+    ]
+   ],
+   "sides": 12,
+   "at": [
+    -0.25,
+    0.84,
+    0
+   ]
+  },
+  {
+   "id": "air chamber",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.12,
+     0
+    ],
+    [
+     0.15,
+     0.15
+    ],
+    [
+     0.15,
+     0.4
+    ],
+    [
+     0.08,
+     0.55
+    ],
+    [
+     0,
+     0.6
+    ]
+   ],
+   "sides": 14,
+   "at": [
+    -0.25,
+    1.29,
+    0
+   ]
+  },
+  {
+   "id": "box",
+   "type": "box",
+   "material": "red",
+   "size": [
+    0.7,
+    0.45,
+    0.9
+   ],
+   "at": [
+    0.75,
+    1.055,
+    0
+   ]
+  },
+  {
+   "id": "seat",
+   "type": "box",
+   "material": "red",
+   "size": [
+    0.5,
+    0.08,
+    0.8
+   ],
+   "at": [
+    0.75,
+    1.315,
+    0
+   ]
+  },
+  {
+   "id": "reel stand",
+   "type": "box",
+   "material": "red",
+   "size": [
+    0.08,
+    0.34,
+    0.04
+   ],
+   "at": [
+    0.25,
+    0.995,
+    0.32
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "reel axle",
+   "type": "rod",
+   "material": "iron",
+   "r": 0.025,
+   "from": [
+    0.25,
+    1.15,
+    -0.36
+   ],
+   "to": [
+    0.25,
+    1.15,
+    0.36
+   ],
+   "sides": 8
+  },
+  {
+   "id": "hose reel",
+   "type": "lathe",
+   "material": "red",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.25,
+     0
+    ],
+    [
+     0.25,
+     0.6
+    ],
+    [
+     0,
+     0.6
+    ]
+   ],
+   "sides": 14,
+   "at": [
+    0.25,
+    1.15,
+    -0.3,
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "pole",
+   "type": "rod",
+   "material": "red",
+   "r": 0.04,
+   "from": [
+    1.1,
+    0.75,
+    0
+   ],
+   "to": [
+    2.6,
+    0.85,
+    0
+   ],
+   "sides": 8
+  }
+ ]
+}

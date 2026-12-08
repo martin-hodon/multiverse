@@ -13,7 +13,7 @@ textures everywhere else.
     plants/mesh.js      a skeleton into triangles: wood tubes, spray cards; per level of detail
     plants/bake.js      the textures: bark (albedo + normal), each species' spray atlas (sprays, flower, fruit, filled)
     plants/render.js    the PLANT FIELD: kinds, variants, instancing, culling, LOD cross-fade, the WGSL shaders
-    plants/flowers.js   the flowers: thirteen kinds grown and painted, one atlas, one material
+    plants/flowers.js   the flowers: forty-eight kinds grown and painted (houseplants in pots), one atlas, one material
     grove.html          the lab: every species twice, the bushes, the flowers in a row and a meadow; ?forest=1000,
                         ?kinds=olive,yew (only those species), ?lod=0/1/2 (one level forced)
     tools/pshot.py      headless screenshots, timings and a JS profile (see its docstring)
@@ -24,8 +24,8 @@ textures everywhere else.
 
 | habit | what it is | species |
 |---|---|---|
-| broad | a trunk forking into leaders | oak, maple, apple, cherry, yew, olive, plane, horse chestnut (`chestnut`), jacaranda, acacia, citrus, linden, persimmon, paulownia, avocado, cacao, flame tree (`delonix`), silk tree (`albizia`) |
-| excurrent | one leader to the top | birch, pine, spruce, cypress, magnolia, tulip tree (`tuliptree`), monkey puzzle (`araucaria`), ginkgo |
+| broad | a trunk forking into leaders | oak, maple, apple, cherry, yew, olive, plane, horse chestnut (`chestnut`), jacaranda, acacia, citrus, linden, persimmon, paulownia, avocado, cacao, flame tree (`delonix`), silk tree (`albizia`), beech, ash, fig, cedar of Lebanon (`cedar`: level tiers, an umbrella crown), elm (a vase: `inverse` crown), mulberry |
+| excurrent | one leader to the top | birch, pine, spruce, cypress, magnolia, tulip tree (`tuliptree`), monkey puzzle (`araucaria`), ginkgo, silver fir (`fir`), Lombardy poplar (`poplar`: a flame crown, steep limbs), larch (the cedar's tufted spray, gold in autumn and bare in winter) |
 | weeping | broad, the outer levels hanging | willow |
 | palm | a bare bole and fronds | date palm (`palm`), coconut palm (`coconut`), fan palm (`fanpalm`), banana (its paddle leaves are fronds, torn along their veins) |
 | bottle | broad on a swollen bole | ceiba (*Ceiba speciosa*), baobab |
@@ -83,7 +83,7 @@ grapevine and hazel in Rome; acacia in Egypt; citrus, grapevine and banana in th
 India; jacaranda and prickly pear with the Maya; bamboo and rhododendron in China, with hydrangea in Japan; yew,
 linden and hazel in medieval Europe and Russia; horse chestnut, plane, magnolia, linden, tulip tree, monkey puzzle and
 rhododendron in industrial Europe; persimmon and paulownia in China and Japan, with silk tree and kiwi in China; cacao
-and avocado with the Maya; the flame tree in India; the silk tree in the Ottoman and Islamic worlds; coconut and hibiscus in India, ginkgo in China and Japan, hibiscus in China, the fan palm in the Islamic world and industrial Europe, with ginkgo). Baobab, dragon blood, Joshua tree and saguaro are in no world yet: the grove and
+and avocado with the Maya; the flame tree in India; the silk tree in the Ottoman and Islamic worlds; coconut and hibiscus in India, ginkgo in China and Japan, hibiscus in China, the fan palm in the Islamic world and industrial Europe, with ginkgo). Since 2026-11-30 also beech, ash and silver fir in medieval Europe (fir and ash in Russia), the fig round the Mediterranean, Egypt and the Islamic world, the cedar of Lebanon in Byzantium and the Ottoman world, and the Lombardy poplar in Rome, the Ottoman world and industrial and modern Europe (with beech). Elm in medieval and industrial Europe, larch in medieval Europe and Russia, the mulberry (the silkworms') in China, the Ottoman and the Islamic worlds. Baobab, dragon blood, Joshua tree and saguaro are in no world yet: the grove and
 the asset manager show them.
 
 ## The levels of detail and the draws
@@ -213,14 +213,22 @@ The world's one sun (light.js `lightWGSL`), cloud shadows, and snow on what face
 
 ## The flowers
 
-`plants/flowers.js` grows twenty-two kinds: daisy, poppy, sunflower, tulip, rose, cornflower, buttercup, bluebell,
+`plants/flowers.js` grows forty-eight kinds: daisy, poppy, sunflower, tulip, rose, cornflower, buttercup, bluebell,
 foxglove, lavender, iris, lily, peony, marigold, nettle, heather (`erica`), aloe, agave, water lily (`waterlily`),
-lotus, petunia and acanthus. Each kind has a HABITAT (its JSON's `habitat`, `meadow` by default; `FLOWERS_OF(habitat)`): the meadow's kinds
-are scattered everywhere; the `dry` ones (aloe, agave) the `water` ones (water lily, lotus) and the `garden` ones (petunia, acanthus) only where a world's
+lotus, petunia, acanthus, the spring and garden flowers of 2026-12-06 (dandelion with its clock, clover, daffodil,
+crocus, snowdrop, hyacinth, pansy, hosta, cyclamen, pelargonium) and the POTTED houseplants: amaryllis, tradescantia
+(trailing over the rim), chlorophytum (the spider plant, its runners hanging), zamioculcas (the ZZ plant), monstera
+(slit and holed leaves), sansevieria (the snake plant), pothos, spathiphyllum (the peace lily), orchid (phalaenopsis),
+rubber plant (`rubberplant`), fern, echeveria, jade plant (`crassula`), cactus (a ribbed ball crowned with flowers, or a
+column with one), poinsettia and African violet (`saintpaulia`). Each kind has a HABITAT (its JSON's `habitat`, `meadow` by default; `FLOWERS_OF(habitat)`): the meadow's kinds
+are scattered everywhere; the `dry` ones (aloe, agave) the `water` ones (water lily, lotus) and the `garden` ones (petunia, acanthus, amaryllis, the houseplants) only where a world's
 periods.json `flowers` names them -- a dry kind on a quarter of the meadow's spots, one plant a spot, a garden kind's on 30% of them (acanthus in Greece,
-Rome and Byzantium, petunia in industrial Europe), and a water kind
-in clumps on the lake's and the river's still margins, 0.25 to 1.2 m deep, at the water's surface. Each kind is a
-recipe of PARTS:
+Rome and Byzantium, petunia, amaryllis, tradescantia and the spider plant in industrial and modern Europe, the ZZ plant in modern Europe only), and a water kind
+in clumps on the lake's and the river's still margins, 0.25 to 1.2 m deep, at the water's surface. A `potted` kind
+has a `pot` in its JSON (`{ r, h, colour, glaze }`: terracotta mottled, or glazed): the plant grows from the soil in
+it (flowers.js `flowerPot(kind)`; the mesh's `lift`, the sway from the soil up). The game puts potted kinds of the
+period (pot r <= .11) on a third of the plain ground-floor windows' sills (index.html `SILL_POTS`, `?pots=0` none;
+no sill cat there). Each kind is a recipe of PARTS:
 
 | part | what it is |
 |---|---|
@@ -230,6 +238,13 @@ recipe of PARTS:
 | dome | a centre lathe |
 | hang | a bell on a stalk |
 | spike | two crossed quads: lavender |
+| curve | a stem bent through a middle point (tradescantia over the rim) |
+| ball, rod | a lathed ball (a dandelion clock, a hyacinth floret) and a rod (a spadix) |
+| pot | the pot's wall and its soil, lathed |
+
+The leaf paints added 2026-12-06: `frond` (a fern's pinnae), `bands` (snake plant), `marble` (pothos), `zone` (a
+pelargonium's dark ring), `holes` (monstera's slits and holes, cut out); the petal's `blotch` (pansy); the centres
+`clock`, `spadix`, `head`, `cactus` (ribs, areoles and spines wrapped round a ball); a leaf's `tip` blush (echeveria).
 
 Shapes, veins, throats, crumple, spots, beards and seed spirals are all painted into one atlas (128 px cells; two
 colourings a kind). A plant is 140 to 550 triangles. The material is opaque, alpha-to-coverage and double-sided.
@@ -265,3 +280,8 @@ season uniforms; `?season=` in the URL).
 - Light fringes show at the edges of some conifer spray cards in the game; not yet looked into.
 - examples/webgpu_herd.html and webgl_herd_ref.html take the old capsule `makeTree` from the harness's frozen
   `/ref/flora.js` copy (docs/webgpu.md), not from the app.
+
+PERFORMANCE NOTE (2026-11-30): plants/mesh.js crownShape (the crown's ellipsoid -- two sorts over every spray) was
+asked three or four times of each grown plant (the wood, its AO, the leaves, render.js's impostor radius); it is kept
+with the skeleton now (a WeakMap, redone if its sprays change in number). All 54 trees' wood and leaf meshes, two seeds
+each, came out the same bytes; meshing them 4.0 s -> 3.4 s in node.

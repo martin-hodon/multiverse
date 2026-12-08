@@ -1,0 +1,115 @@
+{
+ "kind": "item",
+ "name": "Futon",
+ "category": "furniture/bed",
+ "era": "1600-2030",
+ "region": "Japan",
+ "_about": "the FUTON laid out on the tatami for the night: the cotton-filled under-quilt (shikibuton), the thick top quilt (kakebuton) in a dyed cover turned back, the small hard pillow filled with buckwheat hulls (sobagara makura) -- folded into the cupboard by day",
+ "params": {
+  "l": 2.0,
+  "w": 1.0
+ },
+ "materials": {
+  "under": {
+   "pick": [
+    "sail-cotton",
+    "linen"
+   ]
+  },
+  "quilt": {
+   "pick": [
+    "damask-blue",
+    "damask-red",
+    "damask-green",
+    "sail-striped"
+   ]
+  },
+  "pillow": {
+   "pick": [
+    "linen",
+    "matting"
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "shikibuton",
+   "type": "box",
+   "material": "under",
+   "size": [
+    "l",
+    0.07,
+    "w"
+   ],
+   "round": 0.03,
+   "at": [
+    0,
+    0.035,
+    0
+   ]
+  },
+  {
+   "id": "kakebuton",
+   "type": "box",
+   "material": "quilt",
+   "size": [
+    "l * 0.72",
+    0.09,
+    "w + 0.06"
+   ],
+   "round": 0.04,
+   "at": [
+    "l * 0.14",
+    0.115,
+    0
+   ]
+  },
+  {
+   "id": "turned back",
+   "type": "box",
+   "material": "quilt",
+   "size": [
+    "l * 0.12",
+    0.08,
+    "w + 0.06"
+   ],
+   "round": 0.035,
+   "at": [
+    "0 - l * 0.2",
+    0.2,
+    0
+   ]
+  },
+  {
+   "id": "makura",
+   "type": "box",
+   "material": "pillow",
+   "size": [
+    0.16,
+    0.1,
+    0.32
+   ],
+   "round": 0.04,
+   "at": [
+    "0 - l / 2 + 0.14",
+    0.12,
+    0
+   ]
+  }
+ ],
+ "markers": [
+  {
+   "role": "bed",
+   "at": [
+    0,
+    0,
+    0,
+    90
+   ],
+   "data": {
+    "top": 0.13,
+    "foot": "l / 2 + 0.35"
+   }
+  }
+ ]
+}

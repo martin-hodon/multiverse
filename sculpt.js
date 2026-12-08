@@ -228,6 +228,7 @@ function prepareSweep(p, q) {
     return k1 < 1e-12 ? -rt : k0 * (k0 - 1) / k1;
   };
   const glb = new Float64Array(ng), off = (lb, r, mm) => lb - mm > 1e-6 * (r + Math.abs(lb)) + 1e-9;
+  q.w = { t: 6, px, pr, pa, ps, pu, sb, gb, ell, G };
   let last = 0;   // (the span the last distance was nearest: its arc position for the attributes, at(); -1 none)
   q.d = (x, y, z) => {
     let lo = Infinity, j = 0;
@@ -257,6 +258,7 @@ function prepareSweep(p, q) {
   if (q.at && (p.chainIdx || p.bandsRGB)) {
     const base = q.at, buf = Float64Array.from(base), wts = new Float64Array((p.knots?.length ?? 0) + 1), col = [0, 0, 0];
     const e = p.bandEdge ?? Math.max(1e-4, (p.kc ?? 0) || pr[0] * .15);
+    q.w.atf = { base, chainIdx: p.chainIdx ?? null, knots: p.knots ?? [], bands: p.bandsRGB ?? null, L, e };
     q.atf = () => {
       if (p.chainIdx) { sweepWeights(p.knots, last, wts); for (const ix of p.chainIdx) buf[ix] = 0; p.chainIdx.forEach((ix, b) => { buf[ix] += wts[b]; }); }
       if (p.bandsRGB) { sweepColour(p.bandsRGB, last, L, e, base, col); buf[0] = col[0]; buf[1] = col[1]; buf[2] = col[2]; }
@@ -274,7 +276,7 @@ function prepare(p) {
   q.kc = Math.min(q.k, Math.max(0, p.kc ?? q.k));   // (its PAINT's blend: sharper than its shape's, if it says -- field's `sharp` attributes)
   if (q.paint) q.kc = Math.max(0, p.kc ?? 0);   // (a PAINT, op "paint": no shape at all -- the surface inside it takes its colour, softened kc either side of its edge)
   if (p.type === "dabs") { q.paint = true; prepareDabs(p, q); return q; }   // (a coat's marks: one shape, DABS above)
-  if (p.type === "sphere") { const c = p.c, r = p.r, c0 = c[0], c1 = c[1], c2 = c[2]; q.d = (x, y, z) => hyp3(x - c0, y - c1, z - c2) - r; q.bc = c; q.br = r; }
+  if (p.type === "sphere") { const c = p.c, r = p.r, c0 = c[0], c1 = c[1], c2 = c[2]; q.d = (x, y, z) => hyp3(x - c0, y - c1, z - c2) - r; q.bc = c; q.br = r; q.w = { t: 1, c: [c0, c1, c2], r }; }
   else if (p.type === "ell") {
     // (the bound of Quilez's: |p/r| (|p/r| - 1) / |p/r^2| -- near the surface a distance, further off a fair one)
     // (`axes`: its frame given outright, three unit vectors -- a converted part's, posed by its bones -- instead of `rot`)
@@ -291,7 +293,7 @@ function prepare(p) {
       const k0 = hyp3(u / ra, v / rb, w / rc), k1 = hyp3(u / ra2, v / rb2, w / rc2);
       return k1 < 1e-12 ? rmin : k0 * (k0 - 1) / k1;
     };
-    q.bc = c; q.br = Math.max(ra, rb, rc);
+    q.bc = c; q.br = Math.max(ra, rb, rc); q.w = { t: 2, c: [c0, c1, c2], r: [ra, rb, rc], R };
   } else if (p.type === "box") {
     const c = p.c, [ra, rb, rc] = p.r, rd = p.round ?? 0, R = p.rot ? rotM(p.rot) : null;
     q.d = (x, y, z) => {
@@ -300,10 +302,10 @@ function prepare(p) {
       const ex = Math.abs(u) - ra + rd, ey = Math.abs(v) - rb + rd, ez = Math.abs(w) - rc + rd;
       return hyp3(Math.max(ex, 0), Math.max(ey, 0), Math.max(ez, 0)) + Math.min(Math.max(ex, ey, ez), 0) - rd;
     };
-    q.bc = c; q.br = Math.hypot(ra, rb, rc);
+    q.bc = c; q.br = Math.hypot(ra, rb, rc); q.w = { t: 3, c: [c[0], c[1], c[2]], r: [ra, rb, rc], rd, R };
   } else if (p.type === "cone") {
     const { a, b, ra, rb } = p;
-    q.d = (x, y, z) => roundCone(x, y, z, a, b, ra, rb);
+    q.d = (x, y, z) => roundCone(x, y, z, a, b, ra, rb); q.w = { t: 4, a, b, ra, rb };
     q.bc = a.map((v, k) => (v + b[k]) / 2); q.br = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / 2 + Math.max(ra, rb);
   } else if (p.type === "tube") {
     const per = p.per ?? 5, segs = tubeSegments(p.pts, per), ns = segs.length, ng = Math.ceil(ns / per);
@@ -324,6 +326,7 @@ function prepare(p) {
       gb[4 * g] = cx; gb[4 * g + 1] = cy; gb[4 * g + 2] = cz; gb[4 * g + 3] = r * (1 + 1e-9);
     }
     const span = (i, x, y, z) => { const S = segs[i], A = S[0], B = S[1]; return roundCone(x, y, z, A, B, A[3], B[3]); };
+    q.w = { t: 5, per, sb, gb, segs: Float64Array.from(segs.flatMap(([A, B]) => [A[0], A[1], A[2], A[3], B[0], B[1], B[2], B[3]])) };
     const glb = new Float64Array(ng), off = (lb, r, m) => lb - m > 1e-6 * (r + Math.abs(lb)) + 1e-9;
     q.d = (x, y, z) => {
       let lo = Infinity, j = 0;
@@ -363,6 +366,7 @@ function prepare(p) {
       const d2 = inside ? Math.min(seg(pa, ba), seg(pb, cb), seg(pc, ac)) : dt(nor, pa) ** 2 / nn;
       return Math.sqrt(d2) - r;
     };
+    q.w = { t: 8, A, B, C, r };
     q.bc = [0, 1, 2].map((k) => (A[k] + B[k] + C[k]) / 3);
     q.br = Math.max(...[A, B, C].map((P) => Math.hypot(P[0] - q.bc[0], P[1] - q.bc[1], P[2] - q.bc[2]))) + r;
   } else throw new Error(`sculpt: no primitive "${p.type}"`);
@@ -382,7 +386,7 @@ function prepare(p) {
       }
       return b - amp * (1 - Math.min(1, Math.sqrt(m) * 1.4));
     };
-    q.br += amp;
+    q.br += amp; q.wl = { amp, size };
   }
   return q;
 }
@@ -442,6 +446,7 @@ function prepareSheet(p, q) {
     gb[4 * g] = cx; gb[4 * g + 1] = cy; gb[4 * g + 2] = cz; gb[4 * g + 3] = r * (1 + 1e-9) + 1e-9;
   }
   const glb = new Float64Array(ng), W = [0, 0, 0], off = (l, r, m) => l - m > 1e-6 * (r + Math.abs(l)) + 1e-9;
+  q.w = { t: 7, X, T, fb, gb, G };
   const faceD = (f, x, y, z) => {
     const a = 4 * T[3 * f], b = 4 * T[3 * f + 1], c = 4 * T[3 * f + 2];
     triFoot(x, y, z, X[a], X[a + 1], X[a + 2], X[b], X[b + 1], X[b + 2], X[c], X[c + 1], X[c + 2], W);
@@ -477,6 +482,7 @@ function prepareSheet(p, q) {
   // (its SKIN eased across the nearest face: each corner's bone by its weight -- skinIdx the bones' attribute slots)
   if (q.at && p.skinIdx && p.skin) {
     const base = q.at, buf = Float64Array.from(base), S = Int32Array.from(p.skin), own = p.ownIdx;
+    q.w.atf = { base, S, own: own ?? -1, skinIdx: p.skinIdx };
     q.atf = () => {
       if (own != null) buf[own] = 0;
       for (const ix of p.skinIdx) buf[ix] = 0;
@@ -568,11 +574,22 @@ export function field(prims, L = 0, { sharp = 0 } = {}) {
     }
     return d;
   };
-  // the box round it all: every primitive's bounding sphere (a carving takes nothing out of it)
+  const fast = FAST?.(P, L, sharp, dist, at);   // (the same field in WebAssembly, where it is installed: useFastField below)
+  return { dist: fast?.dist ?? dist, at: fast?.at ?? at, box: boxOf(P), prims: P };   // (prims: each one's own distance `d`, for whoever needs to know which is nearest)
+}
+
+// the box round it all: every primitive's bounding sphere (a carving takes nothing out of it)
+function boxOf(P) {
   const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
   for (const q of P) if (!q.sub && !q.paint) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], q.bc[k] - q.br); hi[k] = Math.max(hi[k], q.bc[k] + q.br); }
-  return { dist, at, box: { lo, hi }, prims: P };   // (prims: each one's own distance `d`, for whoever needs to know which is nearest)
+  return { lo, hi };
 }
+// THE FIELD IN WEBASSEMBLY (2026-11-25, wasm/src/sdf.rs, wasmcore.js fastField): `f(P, L, sharp, dist, at)` given the
+// prepared primitives (each one's numbers in q.w) returns { dist, at } computing the very same bits -- or null (this
+// file's closures then; they are handed over too, for the module to fall back on). The page and the body workers
+// install it; ?wasm=0 leaves it out
+let FAST = null;
+export const useFastField = (f) => { FAST = f; };
 
 // the field's gradient, by central differences (e metres apart), normalised; and a point brought onto the surface
 export function gradient(dist, x, y, z, e = 2e-4) {
@@ -741,8 +758,10 @@ export function twinDabs(p) {
 function prepareDabs(p, q) {
   const C = (p.items ?? []).map(prepare), n = C.length;
   q.bc = [0, 0, 0]; q.br = 0;
+  q.w = { t: 9, C, h: 0 };
   if (!n) { q.dabs = () => {}; return; }
   const rr = C.map((c) => c.br + c.kc).sort((a, b) => a - b), h = Math.max(1e-4, 2 * rr[n >> 1]), O = 65536;
+  q.w.h = h;
   const G = new Map(), key = (i, j, k) => ((i + O) * 131072 + (j + O)) * 131072 + (k + O);
   C.forEach((c, ci) => {
     const r = c.br + c.kc, a = c.bc.map((v) => Math.floor((v - r) / h)), b = c.bc.map((v) => Math.floor((v + r) / h));

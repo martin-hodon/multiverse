@@ -18,8 +18,7 @@
 //
 //   const B = nestBlocks(spec, seed)        // one nest in its own frame (y 0 its foot) -> { blocks, top, cup }
 //   const m = nestMesh(list, material)      // [{ spec, at: [x, y, z], yaw, seed }] -> one mesh (world)
-import * as THREE from "three";
-import { rng } from "./flora.js";
+import { rng } from "./rng.js";
 import { blockMesh } from "./blocks.js";
 
 const TWIG = [[.42, .35, .26], [.36, .3, .22], [.48, .41, .31], [.3, .25, .19]];

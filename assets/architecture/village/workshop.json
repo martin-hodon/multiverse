@@ -1,0 +1,306 @@
+{
+ "name": "Workshop",
+ "_about": "THE WORKSHOP (2026-12-01): a trade's open-fronted shop in a town of the period's dwellings (a dwelling has no shop front; town.js: the period's `trades`, else smithy, pottery, bakery, weaver, carpenter, each in a street plot as the civic buildings are) -- one room under a hipped roof, its whole front open on the street, the trade's room inside (furniture/<trade>, as in the eaves house's shop) and its sign over the opening; `build` picks the trade: hall, floor, door, `trade <t>`, `sign <t>`",
+ "era": "-3000-1950",
+ "region": "everywhere",
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "hall": {
+   "type": "tiered",
+   "storeys": [
+    {
+     "w": 6.0,
+     "l": 5.6,
+     "h": 3.2
+    }
+   ],
+   "wall": {
+    "t": 0.25
+   },
+   "windows": false,
+   "top": {
+    "form": "hip",
+    "pitch": 24,
+    "overhang": 0.7
+   },
+   "floors": false,
+   "door": {
+    "side": "s",
+    "width": 3.6,
+    "height": 2.6
+   },
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "floor": {
+   "type": "box",
+   "width": 5.5,
+   "length": 5.1,
+   "height": 0.05,
+   "walked": true,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0,
+     0,
+     2.8,
+     0
+    ]
+   ],
+   "data": {
+    "w": 3.6,
+    "h": 2.6
+   }
+  },
+  "trade smithy": {
+   "type": "component",
+   "use": "furniture/smithy",
+   "at": [
+    [
+     0.1,
+     0.05,
+     -0.15,
+     0
+    ]
+   ]
+  },
+  "sign smithy": {
+   "type": "item",
+   "item": "items/components/trade-sign",
+   "at": [
+    [
+     2.55,
+     2.9,
+     2.8,
+     0
+    ]
+   ],
+   "params": {
+    "kind": "smithy"
+   },
+   "solid": false
+  },
+  "trade bakery": {
+   "type": "component",
+   "use": "furniture/bakery",
+   "at": [
+    [
+     0.1,
+     0.05,
+     -0.15,
+     0
+    ]
+   ]
+  },
+  "sign bakery": {
+   "type": "item",
+   "item": "items/components/trade-sign",
+   "at": [
+    [
+     2.55,
+     2.9,
+     2.8,
+     0
+    ]
+   ],
+   "params": {
+    "kind": "bakery"
+   },
+   "solid": false
+  },
+  "trade pottery": {
+   "type": "component",
+   "use": "furniture/pottery",
+   "at": [
+    [
+     0.1,
+     0.05,
+     -0.15,
+     0
+    ]
+   ]
+  },
+  "sign pottery": {
+   "type": "item",
+   "item": "items/components/trade-sign",
+   "at": [
+    [
+     2.55,
+     2.9,
+     2.8,
+     0
+    ]
+   ],
+   "params": {
+    "kind": "pottery"
+   },
+   "solid": false
+  },
+  "trade weaver": {
+   "type": "component",
+   "use": "furniture/weaver",
+   "at": [
+    [
+     0.1,
+     0.05,
+     -0.15,
+     0
+    ]
+   ]
+  },
+  "sign weaver": {
+   "type": "item",
+   "item": "items/components/trade-sign",
+   "at": [
+    [
+     2.55,
+     2.9,
+     2.8,
+     0
+    ]
+   ],
+   "params": {
+    "kind": "weaver"
+   },
+   "solid": false
+  },
+  "trade tailor": {
+   "type": "component",
+   "use": "furniture/tailor",
+   "at": [
+    [
+     0.1,
+     0.05,
+     -0.15,
+     0
+    ]
+   ]
+  },
+  "sign tailor": {
+   "type": "item",
+   "item": "items/components/trade-sign",
+   "at": [
+    [
+     2.55,
+     2.9,
+     2.8,
+     0
+    ]
+   ],
+   "params": {
+    "kind": "tailor"
+   },
+   "solid": false
+  },
+  "trade carpenter": {
+   "type": "component",
+   "use": "furniture/carpenter",
+   "at": [
+    [
+     0.1,
+     0.05,
+     -0.15,
+     0
+    ]
+   ]
+  },
+  "sign carpenter": {
+   "type": "item",
+   "item": "items/components/trade-sign",
+   "at": [
+    [
+     2.55,
+     2.9,
+     2.8,
+     0
+    ]
+   ],
+   "params": {
+    "kind": "carpenter"
+   },
+   "solid": false
+  },
+  "trade cooper": {
+   "type": "component",
+   "use": "furniture/cooper",
+   "at": [
+    [
+     0.1,
+     0.05,
+     -0.15,
+     0
+    ]
+   ]
+  },
+  "sign cooper": {
+   "type": "item",
+   "item": "items/components/trade-sign",
+   "at": [
+    [
+     2.55,
+     2.9,
+     2.8,
+     0
+    ]
+   ],
+   "params": {
+    "kind": "cooper"
+   },
+   "solid": false
+  },
+  "trade butcher": {
+   "type": "component",
+   "use": "furniture/butcher",
+   "at": [
+    [
+     0.1,
+     0.05,
+     -0.15,
+     0
+    ]
+   ]
+  },
+  "sign butcher": {
+   "type": "item",
+   "item": "items/components/trade-sign",
+   "at": [
+    [
+     2.55,
+     2.9,
+     2.8,
+     0
+    ]
+   ],
+   "params": {
+    "kind": "butcher"
+   },
+   "solid": false
+  }
+ },
+ "build": [
+  "hall",
+  "floor",
+  "door",
+  "trade smithy",
+  "sign smithy"
+ ]
+}

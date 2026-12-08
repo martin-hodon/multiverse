@@ -65,6 +65,7 @@ def airliner():
     fus = [[18.75, 0.06, 3.55, 3.72], [18.45, 0.62, 3.0, 4.45], [17.9, 1.1, 2.5, 4.98], [17.0, 1.56, 2.08, 5.45], [15.8, 1.87, 1.86, 5.82],
            [14.2, hw, y0, y1], [-10.0, hw, y0, y1], [-13.0, 1.92, 2.12, y1], [-15.5, 1.58, 2.9, 5.93], [-17.5, 1.0, 3.8, 5.86], [-18.7, 0.36, 4.7, 5.62], [-19.0, 0.14, 5.05, 5.38]][::-1]   # (written nose to tail; a loft's stations run up x)
     fl = 3.35
+    PB, RB = -5.3, -3.55   # (the gear bays lie along the wing root's underside: it rises 5.3 deg outboard and 3.55 deg aft there)
     door = (13.55, 14.36)
     rows = [12.35 - i * 0.79 for i in range(29)]
     wins = [x for x in [12.85 - i * 0.533 for i in range(48)] if not (-0.6 < x < 0.3)]
@@ -125,7 +126,7 @@ def airliner():
         # (the gear: the nose leg with its two small wheels, the two main legs under the wing roots)
         *leg("noseLeg", 12.05, 2.05, 0.0, 0.38, 2, 0.42, 0.24, 0.08),
         *leg("mainLeg", -0.55, 2.55, 3.8, 0.585, 2, 0.88, 0.38, 0.12, mirror="z"),
-        box("bay", "seam", [2.0, 0.02, 1.4], [-0.55, 1.82, 2.6], mirror="z"),
+        box("bay", "seam", [2.0, 0.02, 1.4], [-0.55, 2.447, 2.6, 0, PB, RB], mirror="z"),   # (the gear's bay doors on the wing root's underside, laid along it)
         lathe("beacon", "lamp-red", [[0, 0], [0.08, 0], [0.06, 0.08], [0, 0.1]], [2.0, y1 - 0.01, 0], sides=8),
         # INSIDE: the floor, the cockpit's bulkhead with its door, the galley, the rows, the bins, the lights
         box("floor", "carpet", [27.2, 0.1, 3.8], [1.2, fl - 0.05, 0]),
@@ -139,7 +140,7 @@ def airliner():
         *runs("rows", [use(f"row{i}", W + "seat-row", [x, fl, 0.97], {"n": 3, "w": 0.46, "d": 0.46, "h": 0.44, "back": 0.68, "rake": 14, "arms": 1, "headrest": 1}, mirror="z") for i, x in enumerate(rows)]),
         plate("bin", "bin", [[-1.02, 4.92], [-1.84, 4.92], [-1.72, 5.32], [-1.5, 5.5], [-1.04, 5.46]], rows[0] - rows[-1] + 1.4, [(rows[0] + rows[-1]) / 2, 0, 0, 90, 0, 0], mirror="z"),
         box("binLip", "gear", [rows[0] - rows[-1] + 1.4, 0.03, 0.03], [(rows[0] + rows[-1]) / 2, 4.93, 1.03], mirror="z"),
-        box("lights", "lamp", [rows[0] - rows[-1] + 1.0, 0.03, 0.5], [(rows[0] + rows[-1]) / 2, 5.88, 0]),
+        box("lights", "lamp", [rows[0] - rows[-1] + 1.0, 0.03, 0.5], [(rows[0] + rows[-1]) / 2, 5.93, 0]),   # (against the crown)
         box("psu", "lining", [rows[0] - rows[-1] + 1.4, 0.03, 0.3], [(rows[0] + rows[-1]) / 2, 4.9, 1.2], mirror="z"),
         # (the cockpit: two seats, the panel and its screens, the pedestal)
         use("captain", W + "seat", [16.35, fl, -0.5], {"w": 0.5, "h": 0.45, "arms": 1, "pedestal": 1}),
@@ -196,8 +197,8 @@ def light_plane():
         rod("strut", "paint", 0.03, [0.3, 0.82, 0.52], [0.45, 1.98, 2.55], 8, mirror="z"),
         surface("fin", "paint", [(0.0, -2.95, -4.6, 0.07), (0.25, -3.4, -4.6, 0.06), (1.22, -4.2, -4.7, 0.04)], 1.46, vertical=True),
         surface("stab", "paint", [(0.0, -3.7, -4.6, 0.06), (1.72, -4.0, -4.58, 0.04)], 1.38, 0.0, mirror="z"),
-        use("nav", W + "lamp", [0.2, 2.06, 5.47, -90, 0, 0], {"shape": "round", "r": 0.04}, {"lens": "lamp-green"}),
-        use("navL", W + "lamp", [0.2, 2.06, -5.47, 90, 0, 0], {"shape": "round", "r": 0.04}, {"lens": "lamp-red"}),
+        use("nav", W + "lamp", [0.2, 2.06 + 5.45 * math.tan(math.radians(1.7)), 5.47, -90, 0, 0], {"shape": "round", "r": 0.04}, {"lens": "lamp-green"}),
+        use("navL", W + "lamp", [0.2, 2.06 + 5.45 * math.tan(math.radians(1.7)), -5.47, 90, 0, 0], {"shape": "round", "r": 0.04}, {"lens": "lamp-red"}),   # (at the tips, up by the dihedral)
         # (the gear: the main wheels on their spring-steel legs, the nose wheel on its strut, the fairings)
         rod("springLeg", "paint", 0.035, [-0.2, 0.66, 0.45], [-0.25, 0.26, 1.2], 8, mirror="z"),
         use("mainWheel", W + "wheel", [-0.25, 0.25, 1.24], {"r": 0.25, "w": 0.14, "spokes": 0, "rim": 0.5}, mirror="z"),
@@ -280,6 +281,7 @@ def helicopter():
         use("display", W + "screen", [1.92, 1.42, 0.25, 180, 0, -15], {"w": 0.22, "h": 0.18}, mirror="z"),
         rod("cyclic", "trim", 0.015, [1.4, fl, 0.36], [1.32, fl + 0.6, 0.36], 6, mirror="z"),
         rod("collective", "trim", 0.018, [0.95, fl + 0.15, 0.08], [1.25, fl + 0.4, 0.08], 6),
+        box("collectiveBox", "trim", [0.12, 0.17, 0.08], [0.95, fl + 0.085, 0.08]),   # (its pivot's housing on the floor)
     ]
     return item("Helicopter", "vehicle", "a light twin-engined helicopter of the EC135 / Bell 206 class, 10.2 m rotor, the fuselage 10 m long, 3.5 m high: a hollow lofted cabin and tail boom, its glazed doors (the front ones hinged, the rear ones sliding back) on the pilots' seats, panel and the rear bench, the glazed nose, the engines' fairing, the mast with a four-bladed rotor, the fin and its two-bladed tail rotor, the stabiliser with endplates, skids on cross tubes",
         {"paint": {"pick": ["paint-red", "paint-yellow", "paint-navy", "paint-white", "#2b4a2b", "paint-black"]}, "glass": "glass", "trim": "plastic-black", "steel": "aluminium", "blade": "#2a2a2c",

@@ -15,7 +15,7 @@
 //
 //   const N = placeNature(W)    // W: the world's helpers (below) -> { burrows, dens, anthills, ants, nests, birds, update }
 import * as THREE from "three";
-import { rng } from "./flora.js";
+import { rng } from "./rng.js";
 import { terrainSampler, burrowMesh, burrowGeometry, findBurrowSite, makeDen } from "./burrows.js";
 import { createAnts } from "./ants.js";
 import { nestBlocks, nestMesh, crownFork } from "./nests.js";

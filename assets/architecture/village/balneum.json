@@ -1,0 +1,204 @@
+{
+ "name": "Bath house",
+ "_about": "THE BALNEUM (2026-12-01): a Roman town's small public bath -- a hall under a tiled roof, its apse with a half dome at the hot end, the cold plunge pool, benches along the walls; in a house's plot on its street (periods.json town `bath`; town.js)",
+ "era": "-300-600",
+ "region": "the Roman world",
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "hall": {
+   "type": "tiered",
+   "storeys": [
+    {
+     "w": 10.0,
+     "l": 6.5,
+     "h": 4.4
+    }
+   ],
+   "wall": {
+    "t": 0.45
+   },
+   "windows": false,
+   "top": {
+    "form": "gable",
+    "pitch": 18,
+    "overhang": 0.4
+   },
+   "floors": false,
+   "door": {
+    "side": "s",
+    "width": 1.4,
+    "height": 2.6
+   },
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "apse": {
+   "type": "dome",
+   "radius": 2.0,
+   "thickness": 0.35,
+   "sweep": 0.5,
+   "head": {
+    "profile": "semicircular"
+   },
+   "at": [
+    [
+     -5.0,
+     3.0,
+     0,
+     -1.5707963
+    ]
+   ]
+  },
+  "apse wall": {
+   "type": "prism",
+   "plan": {
+    "points": [
+     [
+      -5.0,
+      2.0
+     ],
+     [
+      -6.0,
+      1.732
+     ],
+     [
+      -6.732,
+      1.0
+     ],
+     [
+      -7.0,
+      0.0
+     ],
+     [
+      -6.732,
+      -1.0
+     ],
+     [
+      -6.0,
+      -1.732
+     ],
+     [
+      -5.0,
+      -2.0
+     ]
+    ]
+   },
+   "height": 3.0,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "plunge pool": {
+   "type": "box",
+   "width": 3.6,
+   "length": 2.6,
+   "height": 0.5,
+   "at": [
+    [
+     1.6,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "pool water": {
+   "type": "marker",
+   "role": "flow",
+   "at": [
+    [
+     1.6,
+     0.48,
+     0,
+     0
+    ]
+   ],
+   "data": {
+    "kind": "sheet",
+    "r": 1.6,
+    "h": 1.1
+   }
+  },
+  "benches": {
+   "type": "box",
+   "width": 4.0,
+   "length": 0.5,
+   "height": 0.45,
+   "at": [
+    [
+     -1.8,
+     0,
+     -2.6,
+     0
+    ],
+    [
+     -1.8,
+     0,
+     2.6,
+     0
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0,
+     0,
+     3.25,
+     0
+    ]
+   ],
+   "data": {
+    "w": 1.4,
+    "h": 2.6
+   }
+  },
+  "bathers": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -1.8,
+     0.45,
+     -2.5,
+     0
+    ],
+    [
+     3.6,
+     0,
+     1.9,
+     3.14159265
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  }
+ },
+ "build": [
+  "hall",
+  "apse",
+  "apse wall",
+  "plunge pool",
+  "pool water",
+  "benches",
+  "door",
+  "bathers"
+ ]
+}

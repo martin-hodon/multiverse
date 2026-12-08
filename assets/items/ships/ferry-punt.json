@@ -1,0 +1,203 @@
+{
+ "kind": "item",
+ "name": "Ferry punt",
+ "category": "ship",
+ "era": "-500-1960",
+ "region": "everywhere",
+ "_about": "the river ferry (2026-12-01): a flat-bottomed punt of planks, square at both ends where the ramps rise for a cart or a cow to walk aboard, low sides with a rail along them, the ferryman's long pole lying on the deck -- poled or hauled across on a rope; origin under the bottom's middle, `wl` its waterline, +x the bow",
+ "params": {
+  "L": [
+   6.5,
+   8
+  ],
+  "B": 2.6,
+  "D": 0.55,
+  "wl": 0.22
+ },
+ "materials": {
+  "wood": "oak-grey",
+  "deck": "oak",
+  "pole": "ash"
+ },
+ "parts": [
+  {
+   "id": "bottom",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    "L * 0.8",
+    0.1,
+    "B"
+   ],
+   "at": [
+    0,
+    0.05,
+    0
+   ]
+  },
+  {
+   "id": "deck",
+   "type": "box",
+   "material": "deck",
+   "size": [
+    "L * 0.78",
+    0.04,
+    "B - 0.16"
+   ],
+   "at": [
+    0,
+    0.12,
+    0
+   ]
+  },
+  {
+   "id": "sides",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    "L * 0.8",
+    "D",
+    0.08
+   ],
+   "at": [
+    [
+     0,
+     "D / 2",
+     "B / 2 - 0.04",
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     "D / 2",
+     "0.04 - B / 2",
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "rails",
+   "type": "rod",
+   "material": "wood",
+   "from": [
+    "0 - L * 0.36",
+    "D + 0.45",
+    0
+   ],
+   "to": [
+    "L * 0.36",
+    "D + 0.45",
+    0
+   ],
+   "r": 0.03,
+   "sides": 6,
+   "at": [
+    [
+     0,
+     0,
+     "B / 2 - 0.04",
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     "0.04 - B / 2",
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "rail posts",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.06,
+    0.45,
+    0.06
+   ],
+   "along": {
+    "n": 5,
+    "from": [
+     "0 - L * 0.36",
+     "D + 0.225",
+     0
+    ],
+    "to": [
+     "L * 0.36",
+     "D + 0.225",
+     0
+    ]
+   },
+   "at": [
+    [
+     0,
+     0,
+     "B / 2 - 0.04",
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     "0.04 - B / 2",
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ramp",
+   "type": "box",
+   "material": "deck",
+   "size": [
+    "L * 0.13",
+    0.06,
+    "B - 0.3"
+   ],
+   "at": [
+    [
+     "L * 0.46",
+     0.17,
+     0,
+     0,
+     0,
+     12
+    ],
+    [
+     "0 - L * 0.46",
+     0.17,
+     0,
+     0,
+     0,
+     -12
+    ]
+   ]
+  },
+  {
+   "id": "pole",
+   "type": "rod",
+   "material": "pole",
+   "from": [
+    "0 - L * 0.3",
+    0.17,
+    "B / 2 - 0.3"
+   ],
+   "to": [
+    "L * 0.3",
+    0.17,
+    "B / 2 - 0.3"
+   ],
+   "r": 0.03,
+   "sides": 6
+  }
+ ]
+}

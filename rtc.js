@@ -8,7 +8,8 @@
 //   Session  presence for a walkable world. Unlike the 2D table there is no
 //            authoritative rules engine here: peers exchange small ops and
 //            each client applies them to its own deterministic world.
-//              pose  { k, id, x, y, z, w, m }   a peer's feet + heading
+//              pose  { k, id, x, y, z, w, m, r, mi, ci, car }   a peer's feet + heading (r resting, mi the
+//                    mount ridden, ci the car driven and car its state: driving.js traffic.state)
 //              door  { k, i, open }             a door toggled
 //              env   { k, weather, int, night, autumn }  world switches
 //            The HOST relays guest ops to every other guest, so the host tab

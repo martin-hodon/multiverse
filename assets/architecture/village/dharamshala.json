@@ -1,0 +1,370 @@
+{
+ "name": "Dharamshala",
+ "_about": "THE DHARAMSHALA (2026-12-01): an Indian rest house for pilgrims and travellers, the inn of an Indian town (periods.json town `inn`: village/dharamshala) -- a walled court entered through a gate on the street; a flat-roofed verandah on posts round three sides of it, charpais under it for the guests; the well and the tulsi pot in the middle of the court, the water jars by the well; its door marker at +z (a street plot's)",
+ "era": "300-1950",
+ "region": "India",
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "walls": {
+   "type": "enclosure",
+   "plan": {
+    "rect": [
+     10.0,
+     9.0
+    ]
+   },
+   "thickness": 0.4,
+   "height": 3.2,
+   "openings": [],
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "glass": false,
+   "faces": {
+    "0": [
+     {
+      "at": 0.0,
+      "width": 2.0,
+      "sill": 0,
+      "springing": 2.6,
+      "head": {
+       "profile": "flat"
+      },
+      "glass": false
+     }
+    ]
+   }
+  },
+  "court": {
+   "type": "box",
+   "width": 9.2,
+   "length": 8.2,
+   "height": 0.05,
+   "walked": true,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "verandah floor": {
+   "type": "box",
+   "width": 9.2,
+   "length": 1.6,
+   "height": 0.25,
+   "walked": true,
+   "at": [
+    [
+     0,
+     0.05,
+     -3.3,
+     0
+    ]
+   ]
+  },
+  "verandah floor sides": {
+   "type": "box",
+   "width": 1.6,
+   "length": 4.0,
+   "height": 0.25,
+   "walked": true,
+   "at": [
+    [
+     -3.8,
+     0.05,
+     0.5,
+     0
+    ],
+    [
+     3.8,
+     0.05,
+     0.5,
+     0
+    ]
+   ]
+  },
+  "posts": {
+   "type": "column",
+   "radius": 0.11,
+   "height": 2.65,
+   "sides": 8,
+   "at": [
+    [
+     -3.9,
+     0.05,
+     -2.6,
+     0
+    ],
+    [
+     -1.95,
+     0.05,
+     -2.6,
+     0
+    ],
+    [
+     0,
+     0.05,
+     -2.6,
+     0
+    ],
+    [
+     1.95,
+     0.05,
+     -2.6,
+     0
+    ],
+    [
+     3.9,
+     0.05,
+     -2.6,
+     0
+    ],
+    [
+     -2.6,
+     0.05,
+     -0.6,
+     0
+    ],
+    [
+     -2.6,
+     0.05,
+     1.4,
+     0
+    ],
+    [
+     2.6,
+     0.05,
+     -0.6,
+     0
+    ],
+    [
+     2.6,
+     0.05,
+     1.4,
+     0
+    ]
+   ]
+  },
+  "verandah roof": {
+   "type": "box",
+   "width": 9.2,
+   "length": 1.9,
+   "height": 0.2,
+   "at": [
+    [
+     0,
+     2.7,
+     -3.15,
+     0
+    ]
+   ]
+  },
+  "verandah roof sides": {
+   "type": "box",
+   "width": 1.9,
+   "length": 4.0,
+   "height": 0.2,
+   "at": [
+    [
+     -3.65,
+     2.7,
+     0.5,
+     0
+    ],
+    [
+     3.65,
+     2.7,
+     0.5,
+     0
+    ]
+   ]
+  },
+  "well": {
+   "type": "column",
+   "radius": 0.65,
+   "height": 0.7,
+   "sides": 16,
+   "at": [
+    [
+     0,
+     0.05,
+     0.6,
+     0
+    ]
+   ]
+  },
+  "well water": {
+   "type": "marker",
+   "role": "flow",
+   "at": [
+    [
+     0,
+     0.6,
+     0.6,
+     0
+    ]
+   ],
+   "data": {
+    "kind": "sheet",
+    "r": 0.5,
+    "h": 0.6
+   }
+  },
+  "tulsi": {
+   "type": "box",
+   "width": 0.6,
+   "length": 0.6,
+   "height": 0.9,
+   "at": [
+    [
+     0,
+     0.05,
+     2.6,
+     0
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0,
+     0,
+     4.5,
+     0
+    ]
+   ],
+   "data": {
+    "w": 2.0,
+    "h": 2.6
+   }
+  },
+  "keeper": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     1.2,
+     0.05,
+     0.6,
+     4.71
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  },
+  "storage-jar": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
+   "solid": false,
+   "at": [
+    [
+     0.95,
+     0.05,
+     1.3,
+     0.0
+    ],
+    [
+     -0.95,
+     0.05,
+     1.3,
+     0.0
+    ]
+   ]
+  },
+  "bucket 1": {
+   "type": "item",
+   "item": "items/tools/bucket",
+   "solid": false,
+   "at": [
+    [
+     0.75,
+     0.75,
+     0.6,
+     0.0
+    ]
+   ]
+  },
+  "charpai": {
+   "type": "item",
+   "item": "items/furniture/charpai",
+   "solid": false,
+   "at": [
+    [
+     -2.95,
+     0.3,
+     -3.3,
+     0.0
+    ],
+    [
+     0.0,
+     0.3,
+     -3.3,
+     0.0
+    ],
+    [
+     2.95,
+     0.3,
+     -3.3,
+     0.0
+    ],
+    [
+     -3.8,
+     0.3,
+     0.4,
+     1.5708
+    ],
+    [
+     3.8,
+     0.3,
+     0.4,
+     1.5708
+    ]
+   ]
+  },
+  "tulsi pot": {
+   "type": "item",
+   "item": "items/tools/flowerpot",
+   "solid": false,
+   "at": [
+    [
+     0.0,
+     0.95,
+     2.6,
+     0.0
+    ]
+   ]
+  }
+ },
+ "build": [
+  "walls",
+  "court",
+  "verandah floor",
+  "verandah floor sides",
+  "posts",
+  "verandah roof",
+  "verandah roof sides",
+  "well",
+  "well water",
+  "tulsi",
+  "door",
+  "keeper",
+  "storage-jar",
+  "bucket 1",
+  "charpai",
+  "tulsi pot"
+ ]
+}

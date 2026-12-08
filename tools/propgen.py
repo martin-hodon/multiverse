@@ -100,8 +100,8 @@ PROPS["tools/storage-jar"] = item("Storage jar", "tool", "an earthenware jar for
     {}, {"clay": {"pick": ["#ae6a44", "#a87a54", "#c4a07a", "#8a5a3a"]}, "cloth": "linen", "cord": "hemp"}, [
         {"id": "body", "type": "lathe", "material": "clay", "sides": 14, "profile": rounded([[0, 0], [.07, 0], [.1, .03], [.19, .17], [.22, .32], [.2, .45], [.12, .54], [.075, .565], [.075, .59], [.09, .61], [.07, .615]], 2)},
         {"id": "cover", "type": "lathe", "material": "cloth", "sides": 10, "profile": [[.095, .575], [.1, .61], [.07, .63], [0, .635]]},
-        {"id": "tie", "type": "ring", "material": "cord", "r": .08, "tube": .008, "at": [0, .585, 0, 90, 0, 0], "smooth": False, "stations": 14, "sides": 6},
-        {"id": "lugs", "type": "ring", "material": "clay", "r": .035, "tube": .012, "at": [[.17, .44, 0, 0, 0, 0], [-.17, .44, 0, 0, 0, 0]], "smooth": False, "stations": 10, "sides": 6}],
+        {"id": "tie", "type": "ring", "material": "cord", "r": .08, "tube": .008, "at": [0, .585, 0, 90, 0, 0], "smooth": False, "stations": 10, "sides": 4},
+        {"id": "lugs", "type": "ring", "material": "clay", "r": .035, "tube": .012, "at": [[.17, .44, 0, 0, 0, 0], [-.17, .44, 0, 0, 0, 0]], "smooth": False, "stations": 6, "sides": 4}],
     hold={"grip": [0, .3, 0], "axis": [0, 1, 0], "face": [1, 0, 0]}, era="-3000-1900", region="Egypt, the Islamic lands, India, the Americas")
 # a HAMPER: a big lidded basket of cane or palm, lashed shut (the porters' load in Egypt, India, China, the Maya) -- 0.55 m
 PROPS["tools/hamper"] = item("Hamper", "tool", "a big round basket with a domed lid, woven of cane or palm leaf and lashed shut with cord -- 0.55 m; hollow, its lid (with the cross cord) lifted on its back edge by `open` onto the grain and fruit in it; carried on the head, on a pole or on the back by a tumpline",
@@ -392,12 +392,16 @@ PROPS["weapons/arrow"] = item("Arrow", "weapon/missile", "a war arrow: an iron b
 # bucket and trough and the plain foods on its plates (beside tools/pitcher, tools/bucket, food/*)
 PROPS["ships/fisher-boat"] = item("Fisherman's boat", "ships", "the fisherman's rowing boat, 3.6 x 1.5 m: a box hull with a raked bow and stern, the dark bilge, two thwarts, the creel -- bow along +x, its origin at the waterline's centre (an alternative to ships/skiff)",
     {}, {"hull": "#4e3a24", "plank": "#7a5a36", "bilge": "#3a2a18", "creel": "#b8965a"}, [
-        box("hull", "hull", [3.6, 0.55, 1.5], [0, 0, 0]),
+        # (the hull open: its bottom up to the waterline, two sides and two ends -- whole, it buried the bilge and the
+        #  deck its markers stand on: build/hiddencheck.mjs, 2026-12-01)
+        box("hull", "hull", [3.6, 0.275, 1.5], [0, -0.1375, 0]),
+        box("sides", "hull", [3.6, 0.55, 0.06], [[0, 0, 0.72], [0, 0, -0.72]]),
+        box("ends", "hull", [0.06, 0.55, 1.38], [[1.77, 0, 0], [-1.77, 0, 0]]),
         box("bow", "hull", [1.0, 0.5, 1.3], [2.0, 0.12, 0, 0, 0, 30]),
         box("stern", "hull", [0.8, 0.45, 1.3], [-1.9, 0.08, 0, 0, 0, -22]),
         box("bilge", "bilge", [3.2, 0.04, 1.2], [0, 0.02, 0]),
         box("thwarts", "plank", [0.25, 0.05, 1.4], [[-0.7, 0.3, 0], [0.6, 0.3, 0]]),
-        box("creel", "creel", [0.5, 0.3, 0.6], [1.2, 0.3, 0.3])],
+        box("creel", "creel", [0.5, 0.3, 0.6], [1.2, 0.19, 0.3])],   # (the creel on the bilge: it stood 11 cm over it)
     markers=[{"role": "waterline", "at": [0, 0, 0], "data": {"draught": 0.28}},   # (2026-11-03, docs/ships.md: the origin is the waterline)
              {"role": "moor", "at": [2.3, 0.4, 0], "data": {"end": "bow"}}, {"role": "moor", "at": [-2.2, 0.32, 0], "data": {"end": "stern"}},
              {"role": "gangplank", "at": [0, 0.3, 0.75, -90], "data": {"side": "starboard", "deck": 0.02}},
@@ -453,20 +457,20 @@ def _well(profile, neck):                         # the inside, all glaze, down 
     i = max(range(3), key=lambda k: W[k][0])
     while i + 1 < len(W) and W[i + 1][0] <= W[i][0]: i += 1
     return W[:i + 1] + [[0, round(W[i][1] - .01, 4)]]
-def _greek(key, name, about, painting, handles, glaze="#17110e", sides=28, neck=False):
+def _greek(key, name, about, painting, handles, glaze="#17110e", sides=28, neck=False, era="-700--300"):
     def pick(of): return {"pick": [{"pattern": f"greek/{of}-{k}", "palette": ["#000000", "#000000", "#000000", "#000000"]} for k in range(1, 5)]}
     P = POTS[key]; profile, tondo = P["profile"], P.get("tondo")
     PROPS["tableware/" + key] = item(name, "tableware", about, {}, {"paint": pick(painting), "glaze": glaze, **({"tondo": pick(painting + "-tondo")} if tondo else {})}, [
         {"id": "body", "type": "lathe", "material": "paint", "sides": sides, "caps": False, "wrap": [-fit(key)[0][0], 1], "profile": _thin(rounded(profile))},
         {"id": "well", "type": "lathe", "material": "tondo" if tondo else "glaze", "sides": sides if tondo or neck else 24, "caps": False, **({"disc": tondo} if tondo else {}), "profile": P.get("well") or _well(profile, neck)},
         {"id": "foot", "type": "lathe", "material": "glaze", "sides": 16, "profile": [[profile[0][0], 0], [profile[0][0], .004]]},
-        *handles], era="-700--300", region="europe")
+        *handles], era=era, region="europe")
 def _handle(id_, *pts, r=.012, sides=6):          # (a pulled strap of clay: one tube along its bends; 2026-11-22, was 4 rods a bend)
     return [{"id": id_, "type": "sweep", "material": "glaze", "path": [list(q) for q in pts], "r": r, "sides": sides, "seg": 4}]
 _greek("amphora", "Amphora (black-figure)", "an Attic neck amphora, a panel of black-figure on each side of its belly: two handles from the neck to the shoulder, lip down to foot one painted surface, its height 0.5 m", "bf-amphora",
        _handle("handle R", (.05, .46, 0), (.1, .47, 0), (.12, .41, 0), (.12, .37, 0)) + _handle("handle L", (-.05, .46, 0), (-.1, .47, 0), (-.12, .41, 0), (-.12, .37, 0)), neck=True)
-_greek("krater", "Bell krater (red-figure)", "a wide red-figure mixing bowl for wine, a picture on each side of its upper body under a lip of laurel: two handles low on its sides", "rf-krater",
-       _handle("handle R", (.14, .2, 0), (.205, .23, 0), (.205, .27, 0), (.165, .28, 0), r=.011) + _handle("handle L", (-.14, .2, 0), (-.205, .23, 0), (-.205, .27, 0), (-.165, .28, 0), r=.011), sides=32)
+_greek("krater", "Bell krater (red-figure)", "a wide red-figure mixing bowl for wine, a picture on each side of its upper body under a lip of laurel: two handles low on its sides (2026-11-30: era to 400 -- made to about 300 BC, kept and copied in Roman houses after)", "rf-krater",
+       _handle("handle R", (.14, .2, 0), (.205, .23, 0), (.205, .27, 0), (.165, .28, 0), r=.011) + _handle("handle L", (-.14, .2, 0), (-.205, .23, 0), (-.205, .27, 0), (-.165, .28, 0), r=.011), sides=32, era="-700-400")
 _greek("lekythos", "Lekythos (white-ground)", "a slender white-ground oil flask, a figure scene on the front of its tall body: one handle at the back from neck to shoulder", "wg-lekythos",
        _handle("handle", (0, .27, -.012), (0, .262, -.038), (0, .24, -.036), r=.005), sides=24, neck=True)
 _greek("hydria", "Hydria (red-figure)", "a water jar: a round shoulder, a picture on the front of its body, two side handles for lifting and a tall one at the back for pouring", "hydria-rf",
@@ -588,8 +592,9 @@ PROPS["components/hopper-horse"] = item("Hopper and horse", "components", "the h
     {}, MW_, [
         box("horse legs", "oak", [0.06, 0.4, 0.06], [[0.32, 0.2, 0.32], [-0.32, 0.2, 0.32], [0.32, 0.2, -0.32], [-0.32, 0.2, -0.32]]),
         box("horse rails", "oak", [0.7, 0.05, 0.05], [[0, 0.4, 0.32], [0, 0.4, -0.32]]),
+        box("horse bearers", "oak", [0.05, 0.05, 0.7], [[0.1, 0.425, 0], [-0.1, 0.425, 0]]),   # (2026-12-08: the hopper rests on them -- it hung in the air between the rails)
         {"id": "hopper", "type": "lathe", "material": "oak", "sides": 4, "caps": False, "double": True, "profile": [[0.12, 0.38], [0.48, 1.0]], "at": [0, 0, 0, 45, 0, 0]},
-        box("shoe", "oak", [0.55, 0.04, 0.16], [-0.3, 0.3, 0, 0, 0, 12])])
+        box("shoe", "oak", [0.55, 0.04, 0.16], [-0.3, 0.36, 0, 0, 0, 12])])
 PROPS["components/mill-shaft"] = item("Mill shaft", "components", "a mill's shaft: an oak spindle L long and r thick, up along y from its origin (`along` y) or back along -z (`along` z: a windshaft)",
     {"L": 4.0, "r": 0.1, "along": "y"}, MW_, [
         rod("shaft", "oak", "r", [0, 0, 0], [0, "L", 0], 8, when={"along": "y"}),

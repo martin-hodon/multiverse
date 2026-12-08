@@ -1,6 +1,6 @@
 {
  "name": "Longhouse",
- "_about": "A LONGHOUSE: the farmstead of the open country -- one long building under a steep half-hipped roof (thatched, as the finish says), people at the +x end round the open hearth, the beasts beyond a partition at the -x end, the roof open to its frame -- aisle posts, purlins, tie beams -- over it all, the open hearth in the middle of the living end (no chimney: the smoke goes out under the thatch); doors in the middle of both long sides, beds against the back wall.",
+ "_about": "A LONGHOUSE: the farmstead of the open country -- one long building under a steep half-hipped roof (thatched, as the finish says), people at the +x end round the open hearth, the beasts beyond a partition at the -x end, the roof open to its frame -- aisle posts, purlins, tie beams -- over it all, the open hearth in the hall east of the cross passage (no chimney: the smoke goes out under the thatch), the cauldron over it on a pot crane, the table beyond it; west of the passage the beds, the chest, the spinning wheel, quern and churn; mangers in the byre's stalls.",
  "params": {
   "detail": 4,
   "L": 18,
@@ -8,19 +8,14 @@
   "t": 0.4,
   "eaveH": 3.0,
   "g": 0.15,
-  "slab": 0.2,
   "pitch": 50,
   "over": 0.7,
   "xP": "0 - L / 6",
   "pz": "B / 2 - t - 1.4",
-  "sw": 1.15,
-  "run": 0.26,
-  "steps": "round((eaveH - g) / 0.19)",
-  "stairL": "steps * run",
-  "xs": "xP + 1.0",
-  "zs": "sw / 2",
-  "_L": "the length (x) and B the breadth (z) outside the walls; eaveH the walls, the loft floor's top; xP the partition between the living end (+x) and the byre (-x)",
-  "_xs": "the stair to the loft: its foot xs (a metre of floor before it by the partition), down the middle of the house (zs its +z side) under the ridge, climbing +x to where the roof is highest"
+  "xh": "L / 4 + 0.8",
+  "xd": "L / 5",
+  "_L": "the length (x) and B the breadth (z) outside the walls; eaveH the walls; xP the partition between the living end (+x) and the byre (-x); pz the aisle posts' rows off the middle",
+  "_xh": "the open hearth's middle, east of the cross passage between the doors (xd, 1.2 m wide); the beds west of the passage, the table in the middle east of the hearth"
  },
  "parts": {
   "walls": {
@@ -37,7 +32,7 @@
    "faces": {
     "0": [
      {
-      "at": "L / 5 + 2.6",
+      "at": "xd + 2.6",
       "width": 0.7,
       "sill": 1.0,
       "springing": 1.7,
@@ -47,7 +42,7 @@
       "glass": false
      },
      {
-      "at": "L / 5 - 2.6",
+      "at": "xd - 2.6",
       "width": 0.7,
       "sill": 1.0,
       "springing": 1.7,
@@ -57,7 +52,7 @@
       "glass": false
      },
      {
-      "at": "L / 5",
+      "at": "xd",
       "width": 1.2,
       "sill": 0,
       "springing": 2.0,
@@ -92,7 +87,7 @@
       "glass": false
      },
      {
-      "at": "0 - (L / 5)",
+      "at": "0 - (xd)",
       "width": 1.1,
       "sill": 0,
       "springing": 2.0,
@@ -375,7 +370,7 @@
    "solid": true,
    "place": [
     [
-     "L / 4",
+     "xh",
      0,
      0,
      0
@@ -389,7 +384,7 @@
    "sides": 8,
    "at": [
     [
-     "L / 4",
+     "xh",
      "g",
      0,
      0
@@ -401,7 +396,7 @@
    "role": "fire",
    "at": [
     [
-     "L / 4",
+     "xh",
      "g + 0.05",
      0,
      0
@@ -412,14 +407,84 @@
     "h": 0.55
    }
   },
+  "pot crane": {
+   "type": "box",
+   "width": 0.14,
+   "length": 0.14,
+   "height": 1.75,
+   "at": [
+    [
+     "xh",
+     "g",
+     -1.05,
+     0
+    ]
+   ]
+  },
+  "pot arm": {
+   "type": "box",
+   "width": 0.08,
+   "length": 1.12,
+   "height": 0.1,
+   "at": [
+    [
+     "xh",
+     "g + 1.62",
+     -0.52,
+     0
+    ]
+   ]
+  },
+  "pot chain": {
+   "type": "box",
+   "width": 0.04,
+   "length": 0.04,
+   "height": 0.74,
+   "at": [
+    [
+     "xh",
+     "g + 0.88",
+     0,
+     0
+    ]
+   ]
+  },
+  "cauldron": {
+   "type": "item",
+   "item": "items/tableware/cauldron",
+   "at": [
+    [
+     "xh",
+     "g + 0.38",
+     0,
+     0
+    ]
+   ],
+   "solid": false
+  },
+  "table": {
+   "type": "component",
+   "use": "furniture/table",
+   "at": [
+    [
+     "(xh + 0.8 + L / 2 - t) / 2",
+     "g",
+     0,
+     "1.5707963"
+    ]
+   ],
+   "params": {
+    "L": 1.6
+   }
+  },
   "beds": {
    "type": "component",
    "use": "furniture/bed",
    "at": [
     [
-     "L / 2 - t - 1.6",
+     "xd - 1.35",
      "g",
-     "0 - B / 2 + t + 1.1",
+     "0 - B / 2 + t + 1.05",
      0
     ]
    ],
@@ -432,9 +497,9 @@
    "use": "furniture/bed",
    "at": [
     [
-     "L / 2 - t - 3.4",
+     "xd - 2.9",
      "g",
-     "0 - B / 2 + t + 1.1",
+     "0 - B / 2 + t + 1.05",
      0
     ]
    ],
@@ -442,30 +507,51 @@
     "look": 3
    }
   },
-  "table": {
-   "type": "component",
-   "use": "furniture/table",
-   "at": [
-    [
-     "L / 4 + 0.3",
-     "g",
-     "B / 2 - t - 1.3",
-     0
-    ]
-   ],
-   "params": {
-    "L": 1.6
-   }
-  },
   "chest": {
    "type": "component",
    "use": "furniture/chest",
    "at": [
     [
-     "L / 2 - t - 0.5",
+     "xP + 0.8",
+     "g",
+     "0 - B / 2 + t + 0.35",
+     0
+    ]
+   ]
+  },
+  "spinning wheel": {
+   "type": "item",
+   "item": "items/furniture/spinning-wheel",
+   "at": [
+    [
+     "xd - 2.6",
+     "g",
+     "B / 2 - t - 0.3",
+     0
+    ]
+   ]
+  },
+  "quern": {
+   "type": "item",
+   "item": "items/tools/quern",
+   "at": [
+    [
+     "xP + 1.6",
      "g",
      "B / 2 - t - 0.5",
-     "1.5707963"
+     0
+    ]
+   ]
+  },
+  "churn": {
+   "type": "item",
+   "item": "items/tools/butter-churn",
+   "at": [
+    [
+     "xP + 0.6",
+     "g",
+     "B / 2 - t - 0.3",
+     0
     ]
    ]
   },
@@ -478,27 +564,59 @@
     [
      "0 - L / 2 + t + 2.4",
      "g",
-     "0 - B / 2 + t + 0.9",
+     "B / 2 - t - 0.9",
      0
     ],
     [
      "0 - L / 2 + t + 4.4",
      "g",
-     "0 - B / 2 + t + 0.9",
+     "B / 2 - t - 0.9",
+     0
+    ]
+   ]
+  },
+  "mangers": {
+   "type": "box",
+   "width": 1.5,
+   "length": 0.45,
+   "height": 0.6,
+   "at": [
+    [
+     "0 - L / 2 + t + 1.2",
+     "g",
+     "B / 2 - t - 0.25",
+     0
+    ],
+    [
+     "0 - L / 2 + t + 3.4",
+     "g",
+     "B / 2 - t - 0.25",
      0
     ]
    ]
   },
   "hay": {
    "type": "box",
-   "width": 2.0,
+   "width": "L / 6 - t - 1.25",
    "length": 1.2,
    "height": 1.1,
    "at": [
     [
-     "0 - L / 2 + t + 1.3",
+     "0 - L / 2 + t + (L / 6 - t - 1.25) / 2",
      "g",
-     "B / 2 - t - 0.8",
+     "0 - B / 2 + t + 0.8",
+     0
+    ]
+   ]
+  },
+  "fork": {
+   "type": "item",
+   "item": "items/tools/pitchfork",
+   "at": [
+    [
+     "0 - L / 2 + t + 0.15",
+     "g",
+     "0 - B / 2 + t + 1.6",
      0
     ]
    ]
@@ -508,7 +626,7 @@
    "role": "door",
    "at": [
     [
-     "L / 5",
+     "xd",
      "g",
      "B / 2 - t / 2",
      0
@@ -529,7 +647,7 @@
    "role": "door",
    "at": [
     [
-     "L / 5",
+     "xd",
      "g",
      "0 - B / 2 + t / 2",
      0
@@ -550,13 +668,13 @@
    "role": "window",
    "at": [
     [
-     "L / 5 + 2.6",
+     "xd + 2.6",
      1.0,
      "B / 2 - t / 2",
      0
     ],
     [
-     "L / 5 - 2.6",
+     "xd - 2.6",
      1.0,
      "B / 2 - t / 2",
      0
@@ -603,12 +721,21 @@
   "hearth",
   "ash bed",
   "fire",
+  "pot crane",
+  "pot arm",
+  "pot chain",
+  "cauldron",
+  "table",
   "beds",
   "beds 2",
-  "table",
   "chest",
+  "spinning wheel",
+  "quern",
+  "churn",
   "stalls",
+  "mangers",
   "hay",
+  "fork",
   "door",
   "back door",
   "windows",

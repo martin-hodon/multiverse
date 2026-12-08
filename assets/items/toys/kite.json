@@ -1,0 +1,133 @@
+{
+ "kind": "item",
+ "name": "Kite",
+ "category": "toys",
+ "era": "-500-today",
+ "region": "China, then everywhere",
+ "_about": "a KITE laid on the ground: a diamond of paper or silk on its crossed bamboo spars, the tail of bows, the line wound on its stick",
+ "params": {},
+ "materials": {
+  "sail": {
+   "pick": [
+    "paint-red",
+    "paint-yellow",
+    "paint-blue",
+    "paint-orange"
+   ]
+  },
+  "spar": "bamboo",
+  "line": "linen",
+  "bow": "paint-white"
+ },
+ "parts": [
+  {
+   "id": "sail",
+   "type": "lathe",
+   "material": "sail",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.32,
+     0
+    ],
+    [
+     0.32,
+     0.004
+    ],
+    [
+     0,
+     0.004
+    ]
+   ],
+   "sides": 4,
+   "at": [
+    0,
+    0.006,
+    0
+   ]
+  },
+  {
+   "id": "spars",
+   "type": "rod",
+   "material": "spar",
+   "from": [
+    0,
+    0.012,
+    -0.32
+   ],
+   "to": [
+    0,
+    0.012,
+    0.32
+   ],
+   "r": 0.005
+  },
+  {
+   "id": "cross spar",
+   "type": "rod",
+   "material": "spar",
+   "from": [
+    -0.32,
+    0.012,
+    0
+   ],
+   "to": [
+    0.32,
+    0.012,
+    0
+   ],
+   "r": 0.004
+  },
+  {
+   "id": "tail",
+   "type": "rod",
+   "material": "line",
+   "from": [
+    0,
+    0.004,
+    0.32
+   ],
+   "to": [
+    0.1,
+    0.004,
+    0.95
+   ],
+   "r": 0.002
+  },
+  {
+   "id": "bows",
+   "type": "box",
+   "material": "bow",
+   "size": [
+    0.05,
+    0.004,
+    0.02
+   ],
+   "each": 4,
+   "at": [
+    "0.015 + i * 0.022",
+    "0.005",
+    "0.45 + i * 0.13"
+   ]
+  },
+  {
+   "id": "winder",
+   "type": "rod",
+   "material": "spar",
+   "from": [
+    0.35,
+    0.012,
+    -0.15
+   ],
+   "to": [
+    0.5,
+    0.012,
+    -0.15
+   ],
+   "r": 0.012
+  }
+ ]
+}

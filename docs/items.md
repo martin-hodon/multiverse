@@ -13,10 +13,17 @@ electronics, stations and the airport; 146 items in assets/items/modern/) is des
 | folder | what |
 |---|---|
 | `weapons/` | swords (arming sword, gladius, xiphos, spatha, viking, longsword, claymore, zweihander, falchion, sabre, rapier, smallsword, shamshir, katana, jian, dao), daggers (rondel, seax, dirk, pugio, tanto, stiletto), axes (bearded, dane, francisca, battle), polearms (spear, winged spear, dory, pike, sarissa, halberd, glaive, bill, partisan, poleaxe, guandao, naginata, pilum, javelin), blunt (mace, flanged mace, morning star, war hammer, club, quarterstaff, flail), bows, a crossbow, a musket, a pistol |
+| `siege/` | siege engines (2026-11-30): the counterweight trebuchet (cocked, 6.2 m), the late Roman onager, the battering ram in its hide-roofed shed on four cart wheels (components/cart-wheel) -- boxes and rods; each throws or points toward +x. In the world: drawn up in Caerphilly's outer ward (2026-12-01) |
+| `graves/` | graves (2026-12-01): `grave` -- lying west to east, the head at -x; `style` "stone" (a mound, a round-headed headstone), "cross" (a mound, a wooden cross), "kerb" (a kerbed slab, a taller headstone with its cross). In the world: the village church's churchyard, two rows along the nave's south side (village/church `graves <style>`, town.js churchBuild) |
 | `shields/` | heater, round, kite, scutum, aspis, buckler, targe, pavise, oval, rattan, dhal -- their faces heraldic |
 | `tools/` | the village's tools (scythe, spade, hoe, hammer, saw, cleaver, fishing rod, lute...) and things carried (lantern, torch, book, bucket, basket, pitcher, candlestick) |
 | `mushrooms/` | the woods' mushrooms (`tools/mushroomgen.py`, 2026-11-08): fly agaric (amanita), cep (boletus), chanterelle -- lathes at real size (6-20 cm), `s` their size and the agaric's `spin` its warts' turn, drawn by the seed; the game grows them in the trees' shade in the flowers' pool (docs/world.md) |
 | `furniture/` | seats (stools, benches, settle, divan, chairs from the klismos and curule to the Windsor and the fauteuil, thrones), tables (and the brass tray on its stand), beds (pallet, bedstead, box bed, four-poster, Chinese bed, Roman couch, Egyptian bed, charpai, hammock, cradle), storage (chests, cassone, cask, cupboard, armoire, dresser, bureau, bookcase), and the rest (lectern, harpsichord, spinning wheel, longcase clock, screen, mirror) |
+| `furniture/` (2026-11-30) | the Japanese house's own: the TANSU (two stacked cases, small drawers over long, black iron corners and ring pulls) and the FUTON (shikibuton, kakebuton turned back, buckwheat pillow; a bed marker like the pallet's) -- the minka's sleeping room now has them in place of the plank chest and the straw pallets |
+| `tools/metate`, `tableware/samovar` (2026-11-30) | the Mesoamerican grinding stone (a basalt slab on three legs, tilted to the kneeling grinder, the mano across it) in place of the rotary quern in the Maya house; the samovar (brass urn, chimney, crown with the teapot, tap) on the izba's table |
+| `tools/oil-lamp`, `furniture/upright-loom`, low-table `board` (2026-11-30) | the ancient world's own: the clay OIL LAMP (lucerna, or the open diya; a `fire` marker) in place of the miner's frog lamp in the domus; the UPRIGHT LOOM leaning on its wall, its warp tensioned by clay loom weights (`weighted`: the Greek house, the roundhouse, the pit-house) or a lower beam (`beam`: the pueblo) in place of the medieval treadle loom; the tray table's second style, a square board on short legs, for the houses that sit on the floor outside the Islamic world (minka, siheyuan, Maya house, stilt house, yurt, Egyptian house) |
+| furnishings audit (2026-11-30) | `node build/furnishcheck.mjs`: every dwelling's items against the house's era (FAIL on a clash; `--region` lists the regional items to read by eye). Swapped by it: the Japanese rice bales out of the Viking longhouse and the blackhouse (sheaves), the Renaissance cassone out of the Greek, Islamic and steppe houses, the Georgian tilt-top table and the German strongbox out of the domus and the Egyptian house; eras widened where the item is older than its label (the six-board chest, the cupboard, the krater in Roman hands) |
+| laid tables (2026-11-30) | the tables carry their meal as item MARKERS (`vessel`, `dish`: architecture.js reads them into the site's tableware, tableware.js puts out the cup and the plate you drink from and eat): the kitchen table a mug of ale and bread; the low table's `board` style a TEA BOWL (`tableware/tea-bowl`, the new `tea` drink) and RICE (`food/rice`); the sini tray FLATBREAD (`food/flatbread`). Before, nothing but the well's and the fountain's buckets and the troughs were vessels: the eat and drink code had no table to serve. (A dish's `plate` style from a marker is not passed on -- architecture.js, hashed: always the trencher.) A table that holds something else sets the low table's `meal: 0` (the haveli's reading table, the Maya house's candle table); `node build/furnishcheck.mjs --tables` finds a cup or plate on top of another item. |
 | `components/` | the reusable pieces (68): the arms' grip, pommel, crossguard, boss, axe head, spearhead, polearm head, blunt head; the furniture's turned / square / cabriole leg, bun and bracket feet, finial, knob, ring pull, drawer (joinery or slab front, also the modern drawers'), panel door, spindle, cushion, strap, rocker; the ships' rigging and fittings (mast, yard, the sails, shrouds, bowsprit, rudder, steering oar, oar(s), hatch, bitts, cabin, castle, figurehead, anchor, cannon, gun and shield rows, awning, ram, outrigger, gangplank); the props the game places on their own (cart wheel and the three cart bodies, the water wheel, the windmill's sails and arm, the mill's gears, shaft, stones, hopper and tun, the fisherman's oar, line and hanging fish, the ice hole, the tipi's poles, the trade sign); the stork's wing. Those with no `use` in an item are the game's own (index.html, carts.js, harbour.js, architecture.js and the buildings' JSON place them) |
 | `ships/` | 40 vessels up to 1800 (`tools/shipgen.py` writes them; docs/ships.md): punt ship, gaulos, dromon, kadirga, hulk, treasure ship, bezaisen, atakebune, Maya canoe, koch, dugout, reed boat, Egyptian river boat, trireme, Roman merchantman, longship, knarr, cog, carrack, caravel, galleon, galley, dhow, junk, sampan, outrigger canoe, voyaging canoe, gondola, birchbark canoe, kayak, umiak, coracle, fishing boat, skiff, fluyt, xebec, felucca, ship of the line, frigate, East Indiaman |
 | `faces/` | the parametric head (`tools/facegen.py`): the canon `face`, and `man`, `woman`, `child`, `elder`, `beast-man` drawn from it |
@@ -304,7 +311,11 @@ its colour from paint materials added to `materials.json` (apple-red / green / y
 green, pumpkin, carrot, ...; a few are picks: an apple is red, green or yellow). 90-340 triangles each, the grape
 bunch 740. The market's other wares are here too: loaf, round loaf, cheese wheel and wedge, ham, sausages, fish,
 eggs -- on the stalls of `furniture/market-stall` (its `wares`: pottery, vegetables, fish, meat, eggs, bread, fruit,
-cheese), which the market places (docs/arch.md). Not there yet: heaps of them in kitchens, cut halves.
+cheese; and since 2026-11-30 the world's: spices -- saffron, sumac, cumin heaped in bowls --, rice in open sacks,
+cloth in bolts, dates, maize), which the market places (docs/arch.md). A period sells its own: periods.json town
+`market` maps a stall's ware to the period's (Delhi: cheese to spices, meat to rice, bread to cloth); village/market
+reads each stall's `wares` through a word param `sell_<ware>` (expr.js evalValue: a name standing for a word), which
+town.js sets. Not there yet: heaps of them in kitchens, cut halves.
 
 ## Birds
 
@@ -466,6 +477,11 @@ Nineteen items for the musicians, the tables, the workshops and the mine, made b
 of `tools/propgen.py` and `tools/modern/kit.py`: a params block, materials as roles, most of them a seeded pick). Run
 it with `python3 tools/craftgen.py`: it writes the files and registers them in assets/index.json under its lock.
 
+- The world's instruments (2026-11-30), each a voice in instruments.js and a held item in tools.js `TOOL_ITEMS`, chosen
+  per period by periods.json `music`: **`tools/oud`** (deep bowl, fretless, pegbox bent square), **`tools/pipa`** (flat
+  pear, high frets), **`tools/shamisen`** (square skin drum, long neck, three strings), **`tools/sitar`** (gourd, long
+  fretted neck, head gourd), **`tools/erhu`** (hexagonal drum on a rod, its bow), **`tools/koto`** (long board, thirteen strings on bridges), **`tools/ney`** (end-blown reed) and
+  **`tools/aulos`** (two pipes in a V).
 - Instruments, held as the lute is: **`tools/fiddle`** (style `violin` or `vielle`, its bow across the strings),
   **`tools/recorder`** (length `L`, optional ivory rings), **`tools/flute`** (a six-holed transverse flute, optional
   ferrules), and **`tools/harp`** (a soundbox, a curved neck and a pillar, sixteen strings, the pins). A musician holds
@@ -561,6 +577,83 @@ New helpers in craftgen2:
 Two materials were added: `stoneware`, a salt-glazed brown, for the Bartmann bottle and as a pick for pots and bowls;
 and `copper-bright`, polished kitchen copper (the library's `copper` is roof verdigris), for the copper pot, kettle,
 watering can, ladle and a clawfoot tub's outside.
+
+## The scarecrow (2026-12-01)
+
+`tools/scarecrow`: a pole and crossbar, a sack head; style `coat` (an old coat over the bar, straw at the cuffs and
+hem, a broad straw hat) or `straw` (the Japanese kakashi: a straw mino cape, a kasa hat). One stands in every crop
+field (village/field-*: at [4.2, 0.12, -3.0], solid false, so no footprint changes) and a kakashi on the paddy's
+middle bund. Browser check owed.
+
+## Games (2026-12-01): a new category
+
+`items/games/board-game` ("Items: games" in assets/index.json), the world's own board game by `style`: `senet`
+(Egypt: the long box of 3 x 10 squares, spools and cones), `go` (the goban, 19 x 19 lines, a few stones), `chess`
+(64 squares, eight men a side), `tavla` (backgammon and Rome's tabula: the open box, 24 points, the men stacked),
+`pachisi` (the cloth cross, pawns, cowries), `mancala` (two rows of six pits, seeds). Then `tafl` (the Norse hnefatafl: 11 x 11, the king and his eight, twelve attackers at the edges -- on the Viking longhouse's front platform) and `patolli` (the Maya X of squares on a mat, beans for dice -- on the Maya house's floor). Item formulas have no `<` or `%`: placements that need them are lists. Set out: senet on the Egyptian
+house's table, tavla in the Damascus house and on a domus tripod table, pachisi in the haveli's court, go on the
+minka's tatami and a siheyuan table, mancala on the rondavel's floor and in the beehive hut (tools/place.py). A table with a game on it has `meal: 0`
+(furnishcheck --tables: a laid place on another item fails). Chess stands on the second table of the tavern room
+(architecture/furniture/tavern-room: the inn of every town-house town; the 30 town plans unchanged). Item formulas have `floor` but no `%`: a chessboard's squares are
+`i - floor(i / 4) * 4`.
+
+The spots were found with `node build/spot.mjs <asset> x y z R [H]` -- whatever has surface (each triangle sampled
+every ~6 cm: a house's walls are one mesh) in the square of half-side R at x, z, from y + 3 cm to y + H, the placed
+items built at their own params and turn; `clear`, or what it meets. Without the spot, every item's box.
+
+## Light and seats where they were missing (2026-12-01)
+
+A scan of the dwellings for a bed, a light, somewhere to cook, storage and a seat showed houses without a lamp and
+floor-sitting houses without anything to sit on (a tent or hut lit by its own fire, and the modern houses the
+furnisher fills, are left as they are). New: `furniture/andon` (the Japanese paper floor lantern, an oil dish inside)
+and `furniture/floor-cushion` (style `flat`: the zabuton; style `tassel`: the Arab tent's, the gaddi). Placed: an oil
+lamp on a chest in the Egyptian and Greek houses, by the kettle in the Damascus house, on the floor of the Roman tent;
+the andon by the minka's futons and cushions round its irori and low table; cushions at the stilt house's low table
+and (tasselled) in the Bedouin tent's men's side. The scan is now `node build/furnishcheck.mjs --needs` (NEEDS: words in item and
+part names; a fire counts as light; read by eye, never a failure). Then `furniture/rug` (style `hide`: a buffalo robe
+with its leg flaps, 288 triangles; `woven`: a flat-woven rug with a border; `mat`: reeds) and `tools/parfleche` (the
+Plains' painted rawhide case): hide rugs in the tipi, the wigwam and on the Iroquois longhouse's platform, a woven rug
+in the hogan, a reed mat in the pueblo, a parfleche in the tipi. What `--needs` still lists: the modern houses (the
+furnisher fills them) and the camp and fair tents. Item markers go in a top-level `markers` list, not in `parts`.
+
+## The mortar and pestle (2026-12-01)
+
+`tools/mortar`: style `tall` (the wooden stamping mortar of Africa and Southeast Asia, the isigayo and the lesung: a
+waisted hollowed log, a 1.7 m pestle standing in it) or `stone` (the kitchen's stone bowl, a short pestle). A tall one
+stands in the rondavel and the stilt house (hand-edited dwelling JSON). A stone one stands by the quern in the Greek house's kitchen.
+
+## The swing cradle (2026-12-01)
+
+`furniture/swing-cradle`: the Indian jhula, the Arab mahd -- a shallow cot slung by four cords from a crossbar on two
+A-frames, a quilt and a pillow in it (params l, w, h). It took the European rocking cradle's place in the bedouin tent,
+the Damascus courtyard house and the haveli (furnishcheck --region showed the rocker there); the yurt keeps the
+rocking box, near enough the Mongol one.
+
+The rest of what `furnishcheck --region` showed out of place: `furniture/painted-chest` (style `avdar`: the Mongol
+red-lacquered chest with its gold border and roundels -- the yurt's, for a European cupboard; style `sandook`: the
+Indian brass-strapped, studded chest -- the haveli's, for a German strongbox), `tools/leather-churn` (the Mongol
+khukhuur: a hide bag of airag in a frame, its plunger standing in it -- for the yurt's European churn),
+`tableware/thali` (the brass platter, three katoris of dal, a roti -- for the Indian hut's European plate), and a
+basket for the siheyuan's European crate.
+
+## Toys (2026-12-01)
+
+A category of its own (`assets/items/toys/`, category `toys`): the spinning top (painted bands or plain), the hoop and
+its stick (wood or iron), the rag doll (its dress and hair drawn from a pick), the wooden horse on wheels with its
+cord, the kite on the ground with its tail and winder. The houses with a cradle have a rag doll beside it (bedouin
+tent, courtyard house, haveli, izba, yurt), the courtyard house, izba and yurt a top as well -- `solid: false`, like
+the rest of a room's small things. The rag doll has a `hold` (round its middle, upright, its face forward): the
+country's walking children who carry something carry a basket or a rag doll in turn (index.html `CARRY.child`).
+
+On the children's green (index.html GREEN_TOYS): a hoop, a top and a pull-horse lie at its rim, turned at random,
+where the ground is clear of sites (`?toys=0` leaves them out). Browser check owed.
+
+The playground (2026-12-01): `toys/swing-set` (two A-frames, two swings on chains; from 1880), `toys/slide` (a ladder,
+a platform, the chute down to +x; from 1900), `toys/seesaw` (from 1850). GREEN_TOYS entries are now {name, out,
+clear}: each is set out only where its item's `era` meets the period's (era.js -- moved from build/era.mjs, which
+re-exports it), so the swings and slide stand in the industrial and modern towns; the big pieces stand 3 m past the
+green's edge, clear of trees, props and claims (clearOfStands), claim their ground (the kites and the nature keep
+off) and are props you cannot walk through (propCols, r .9).
 
 ## Not there yet
 
@@ -821,3 +914,160 @@ drawn one counts here, but both are uploaded.
     raises the leaves over [0, .5], then swings the gates out under them over [.5, 1]. The leaf goes first
     because, while it hangs, it stands in the gate's path. At 0 the leaves hang and the gates lie folded along
     the frame.
+
+## Graves of the periods (2026-12-01)
+
+`items/graves/grave` has, besides the churchyard's stone, cross and kerb: `stele` (the Greek and Roman slab with its
+pediment and acroteria on a stepped base), `altar` (the Roman altar tomb, its scrolls), `turban` (the Ottoman headstone
+crowned with a carved turban, the footstone, the kerb), `haka` (the Japanese family stone: base, middle stone, pillar, a
+water basin), `mound` (the Chinese tumulus, its tablet, the offering table). `mqabriya` (2026-12-01: the older Islamic
+world's -- Cairo, al-Andalus, the Maghreb -- a kerb, on it the long stepped stone with its ridge, a plain upright with a
+pointed top at head and foot; the Islamic town's, the Ottoman keeping the turban). Rotations in an item's `at` are
+[x, y, z, yaw, pitch, roll] in degrees -- a diamond point is pitch 45, not the fourth number. village/cemetery lays them out (docs/world.md).
+
+SUNDIAL (items/furniture/sundial, 2026-12-01): a plinth, a turned pedestal, the round bronze dial at 1.0 m with
+  thirteen hour lines fanning from the gnomon's foot, the triangular gnomon (a `plate`, its outline in x-y, turned
+  yaw 90 into the noon line) to 1.17 m; era -300 to 1900. In the palaestra's west portico. (An item part's turn is
+  its `at`'s 4th to 6th numbers -- yaw, pitch, roll in degrees; a `rot` key is ignored.)
+  The hour lines are ONE part since 2026-12-01: a box radial along its x, `around` { n 13, r 0.09, start -171, span 162 }
+  about the gnomon's foot -- items.js placementsOf: copy i at deg = start + span * i / (n - 1), at (r cos, -r sin) in
+  x-z, turned yaw deg so its x points out; within 0.71 mm of the 13 parts written out before. A fan is an `around`
+  with a span, not a list.
+
+GRINDSTONE (items/tools/grindstone, 2026-12-01): a sandstone wheel (R 0.3, a `lathe` turned pitch 90: its axis z) on an
+  iron axle with a crank, in a frame of two rails on four splayed legs, its foot in a water trough; the top at 1.08 m;
+  era -100 to 1950. In the saw pit's yard (village/saw-pit), by the axe.
+LIMESTONE, SANDSTONE (items/materials, 2026-12-01): the library's stone/granite pattern in the palettes of those names
+  -- the milestone and the sundial named them before they were there and were drawn in beige (materialOf's `missing`);
+  build/materialcheck.mjs (`material` in build/checks.mjs) now fails any such name. Fixed by it too: the fauteuil's
+  "silk-azure" (velvet-blue), the steam fire engine's wheels (`gear`, never given: its red).
+
+KNUCKLEBONES (items/games/knucklebones, 2026-12-01): the astragaloi -- five sheep's ankle bones in a loose scatter on
+  the floor, each a pinched `lathe` 26 mm long laid on its side (roll 90), bone or ivory; era -3000 to today. On the
+  Greek house's court floor and in the domus peristyle walk (not solid). The second item of games/.
+
+DISTAFF AND SPINDLE (items/tools/distaff, 2026-12-01): hand spinning before the wheel -- the distaff (0.9 m, its head
+  resting on the bundle of flax or wool) and the drop spindle beside it, lying on its clay whorl's rim with the cop of
+  spun thread on its shaft; era -5000 to 1900. Set down by tools/place.py in the Greek house (by the loom), the domus
+  and the Egyptian house. (The first item build/materialcheck.mjs stopped: "olive" is no wood of the library.)
+
+WAYSIDE SHRINES (2026-12-01): three roadside things a traveller passed -- items/furniture/herm (the squared pillar of
+Hermes narrowing to the ground, his bearded head, the stub arms wreaths hung on; Greece and Rome), items/furniture/
+wayside-shrine (the Bildstock: an octagonal shaft, a niche house with a saint's panel under a pitched roof and an iron
+cross; Catholic Central Europe 1300-1950) and items/furniture/jizo (the little stone monk in his red bib and cap; Japan).
+Each stands in a village asset of its own (village/herm, wayside-shrine, jizo, facing -x), and periods.json town
+`wayside` names it: town.js sets it east of the bridge road, 4 m from the bridge's foot, facing the road (greek, roman:
+the herm; medieval: the Bildstock; japanese: the jizo). The town plans are otherwise as they were. A `plate` is
+centred on its `at` along its thickness (the Bildstock's gable).
+
+WASHDAY (2026-12-01): items/furniture/clothesline (two forked posts 4 m apart, the cord, a prop, a sheet, two shirts
+and two cloths in picked colours; 1500-today) and items/furniture/washtub (a hooped stave tub of grey water on a low
+stool, the washboard leaning in). Set in the courts of dwellings/siheyuan (line across the court, tub east of it) and
+dwellings/haveli (line north of the tulsi altar, tub west) by tools/place.py, on the court paving (y 0.05).
+
+KENNEL (2026-12-01): items/furniture/kennel -- a plank dog house on skids, its door round-topped in the +z gable, a
+board roof over a `plate` gable fill, a water bowl before it. In village/stable-yard by the east fence near the street
+(10, 0, -6), facing into the yard.
+
+SADDLE STAND (2026-12-01): items/furniture/saddle-stand -- the first tack: a riding saddle (dished seat, pommel,
+cantle, flaps, stirrups on their leathers) over a wooden saddle horse, the bridle and reins on a peg at its end, a
+blanket over the rail below. In the stable of village/stable-yard, on its floor (-2, 0.12, 5). The ridden horses still
+go bare: a saddle on the horse is index.html's, owed with a game load (docs/architecture.md NO TACK).
+
+MONUMENTS: THE OLD STONES (2026-12-01): a new item category, items/monuments ("Items: monuments" in assets/index.json)
+-- what the first farmers raised and every later age kept standing in its fields: standing-stone (a menhir, H B T and a
+lean by seed), stone-circle (eleven stones round a ring of turf 12 m across, tall and short in turn, each broad face to
+the centre, a recumbent stone on the ring at the south-west between two tall ones) and dolmen (two portal stones, a side
+and a back stone, the capstone sloping down to the back resting on all of them). Each stone is a `loft` stood on end:
+its sections along x, rolled up by `at` roll 90 (breadth z, thickness then x), 0.3 m of it in the ground; a ring of
+them is `around` -- each copy's yaw puts its breadth along the ring. Stations take expressions over params (written
+as [lo, hi] ranges; {"range": ...} is no param form). Village wrappers village/stone-circle, dolmen (solid),
+standing-stone (solid); periods.json town `ancient` names one -- medieval the circle, roman the dolmen, industrial the
+menhir -- and town.js sets it outside the south gate, west of the road out (the cemetery east of it), on level turf.
+Towns otherwise identical.
+
+MORE WAYSIDES (2026-12-01): items/furniture/roadside-cross (the Russian poklonny krest: the Orthodox cross with its
+title bar and slanted foot bar under a little gabled roof, on a heap of stones), items/furniture/earth-god-shrine (Tudi
+Gong's little brick temple: the god in his niche, red lintel, hip roof with upswept corners, incense pot and candles)
+and items/monuments/stela (the Maya stela: a ruler in relief under his headdress, four columns of twelve glyph blocks
+down its sides -- one `along` part at four `at`s -- and a round altar before it). periods.json town `wayside`: russian,
+chinese, maya. The stela's wrapper sets it 0.8 m back from its spot so the altar stays off the road. town.js
+ownSmall now builds the old stones too.
+
+EVERY PERIOD'S WAYSIDE (2026-12-01): items/furniture/trough-fountain (the roadside çeşme: a marble wall, its pointed
+niche and bronze spout over a long trough, the dedication tablet; ottoman, islamic), proskynetari (the Greek icon box on
+a post, domed, its lamp on a ledge; byzantine), devasthan (India's roadside shrine: a stepped plinth, a little shikhara,
+the god as a vermilion stone with marigolds and a lamp, a saffron pennant; indian) and items/monuments/egyptian-stela
+(round-topped, the winged sun, a king before a god, the text rows, an offering table with loaves; egyptian, set 0.5 m
+back). Industrial Europe keeps the Bildstock. Every period but modern now has a town `wayside` (and a town with none:
+the plain `none` style). Small things on a front face stand proud of it, not inside it: a detail within the box it
+fronts is never seen (the shrine's god behind its door panel, the icon inside its box -- found by their numbers).
+The modern town's wayside is its bus stop (village/bus-stop: items/modern/street/bus-stop turned to open on the road,
+0.3 m back): every period now has one.
+
+THE BARN (2026-12-01): village/barn, a farm plot (farms.json kin `barn`, the second farmstead's row after the stable
+yard): 14 x 8 m of timber under a steep thatch, the great doors facing each other mid-way along both long sides (the
+threshing floor between them), the corn heaped in the bays either end (`hay`: farmFinish now gives `hay`, `bales`,
+`grain` the thatch as yardFinish does), a few sheaves on the floor, two threshers facing each other
+with flails (spots: gesture `split`, tool items/tools/threshing-flail -- a marker's `tool` may be any item path, tools.js toolItem). Greek, Roman, Egyptian, Chinese,
+Japanese, Indian, Maya, Byzantine, Ottoman and Islamic towns are `without` it (corn threshed in the open there).
+
+THE BALLISTA (2026-12-01): items/siege/ballista, the fourth siege engine -- the Greek and Roman bolt-thrower, spanned:
+two springs of sinew rope in the head's frame (bronze washers), the arms drawn back, the string on the slider's claw,
+a bolt in the groove, the windlass behind; the stock on a yoke, post and three legs. Shoots toward +x, 2.4 x 1.7 x 1.7 m.
+
+THE OBELISK (2026-12-01): items/monuments/obelisk -- a tapering square shaft of red granite (`H` 7-10 m), its
+pyramidion in electrum, on a sandstone plinth and step; village/obelisk sets it on its spot, and it is the Egyptian
+town's `ancient` (periods.json): the old stones' place outside the south gate.
+
+THE SILO (2026-12-01): items/modern/infra/silo (tools/modern/infra.py silo) -- a tower silo 4.8 m across, 16 m to its
+dome's hatch: concrete staves in steel hoops, the enclosed ladder chute at +x, the blower pipe over into the dome.
+village/silo sets it on a farm plot; farms.json kin `silo`; the modern town's `farm` swaps the dovecote for it.
+
+ROUND BALES (2026-12-01): items/tools/round-bale (1.5 m across, 1.2 wide, axis along z; `wrap` {pick: [0, 1]} --
+plain hay, or silage in white, black or green film; a part's `when` is a param name or {param: value}, never an
+expression). village/bale-stack: a pyramid of five plain bales and three wrapped, the modern farm's in place of the
+haystacks (periods.json modern `farm`, farms.json kin `baleStack`).
+
+THE BIXI (2026-12-01): items/monuments/bixi -- the stone tortoise carrying a stele: a lofted shell, the head and neck
+at +x, four rod legs (`mirror` z), the socket, the stele and its arched crown (a plate turned 90), on a plinth; 4.2 m.
+village/bixi is the Chinese town's `ancient`. Towns with old stones now: medieval, roman, industrial, egyptian, chinese.
+THE ASHOKA PILLAR (2026-12-01): items/monuments/ashoka-pillar -- an 11 m polished sandstone shaft (lathe), the lotus
+bell, the abacus, a seated lion facing +x (spheres and rods), 13.4 m on its platform; village/ashoka-pillar is the
+Indian town's `ancient`.
+THE COLOSSAL HEAD (2026-12-01): items/monuments/colossal-head -- an Olmec basalt head 2.4 m high facing +x (a lathe
+boulder, the helmet's band and flaps, brows, eyes, nose and lips set proud of it); village/colossal-head is the Maya
+town's `ancient`.
+THE STONE BABA (2026-12-01): items/monuments/stone-baba -- the steppe nomads' kurgan figure, 2.1 m: a lofted pillar of
+a body, round head, pointed cap, arms meeting round a bowl, facing +x (no lean: a loft's turn would leave the head
+behind); village/stone-baba is the Russian town's `ancient`.
+THE KOFUN (2026-12-01): items/monuments/kofun -- a grassed round tomb mound (lathe, 9 m, 2.2 high) with a terrace and
+its ring of ten haniwa (`around`: each figure's parts round the same ring, the face at the copy's +x, out from the
+mound); village/kofun is the Japanese town's `ancient`.
+ONE ITEM ON ITS SPOT: tools/itemsite.py <village/key> <item> --after <sibling> --about "..." [--at x y z yaw]
+[--no-solid] writes such a wrapper from the item -- name, era, region, a footprint from its bounds turned by the yaw.
+THE ANTIQUE COLUMN (2026-12-01): items/monuments/antique-column -- a marble shaft on its Attic base, broken below the
+capital, the Corinthian capital fallen on its side (roll 90) and a drum by the plinth; village/antique-column is the
+Byzantine, Ottoman and Islamic towns' `ancient` (the city before). THE THOLOS TOMB (2026-12-01): items/monuments/tholos-tomb -- the Mycenaean beehive tomb's earth mound (lathe, 14 m),
+its ashlar facade, the dark doorway under the lintel and the relieving triangle, the dromos walls out to +x;
+village/tholos-tomb (set back 2.85 m: tools/itemsite.py --at) is the Greek town's `ancient`. Every period's town has
+its old stones now but the modern.
+
+build/floatcheck.mjs (2026-12-01): every item part built alone; one off the ground (foot > 5 cm) whose bounds come within 4 cm of no other part fails. Found 21, fixed the plainly adrift: gaulos horse ears (asset + tools/shipgen.py), omnibus step hangers, crossing-barrier counterweight arm, lorry battery bracket, bus-station desk sign onto its wall, stagecoach leaders' iron links, locomotive ploughs onto the headstocks (tools/modern/*.py, regenerated). The rest are joints of 1-3.5 cm.
+build/nodeenv.mjs partBounds(buildItem, bank, mats, item): each part built alone for its bounds (null: builds nothing) -- shared by hiddencheck and floatcheck.
+items/monuments/qubba (2026-12-01): the marabout's roadside tomb; lathe drum (8 sides) and a slightly pointed lathe dome.
+items/furniture/upright-piano (2026-12-01): case, cheeks, keybed, ivory keys and 36 sharps (`along`), music desk and sheet, sconces and candles, two pedals; player at +z.
+items/monuments/war-memorial (2026-12-01): steps, plinth with four bronze tablets, tapering loft shaft (roll 90), cross; a lathe wreath stood up (pitch 90) with its poppies placed by hand -- `around` copies do not take the part's turn. village/war-memorial is the modern town's `ancient`.
+tools/newasset.py (2026-12-01): refuses an item whose materials name nothing (materialcheck's rule at write time: no colour, no own role, not in assets/items/materials.json).
+items/tools/oar (2026-12-01): handle, loom, leather sleeve, blade with a painted tip; held along +y (`hold` as the fishing pole's); tools.js TOOL_ITEMS `oar` -- the boathouse's rower.
+items/monuments/kos-minar (2026-12-01): the Mughal road's milestone -- plinth, moulded band, 7.2 m lathe pillar, rounded head; village/kos-minar is the Indian town's `waymark`.
+items/monuments/mil-tasi (2026-12-01): the Ottoman road's marble milestone (slab, ogee plate head turned by yaw 90, sunk inscribed panel on +x); village/mil-tasi is the Ottoman and Islamic `waymark`, village/road-sign (items/modern/street/direction-sign) the modern one.
+items/monuments/road-stone (2026-12-01): one item, `style` 0 the Japanese michishirube (square post, loft pyramid cap, carved strip), 1 the Chinese road stele (tablet, round plate head, stepped base); village/road-stone-jp and -cn wrap it with `--param style=` and are the Japanese and Chinese `waymark`. tools/itemsite.py `--param K=V` (repeatable) passes item params to the part and to tools/archgen/bounds.mjs `--params '{...}'` for the footprint.
+items/games/dartboard (2026-12-01): the clock board, facing +z, origin the board's centre on the wall -- backboard, sisal lathe disc (turned by pitch 90), 20 sector plates black/cream from 81 degrees, double and treble ring plates red/green, outer bull and bull, one dart; hung in village/pub on the west wall's inner face (x -4.7, bull at 1.73 m, yaw pi/2).
+build/nodeenv.mjs itemVariants(d) (2026-12-01): floatcheck and hiddencheck build every item once per value of each param a part's `when` names (its `pick` values and the values the `when`s ask for; 0/1 for a name) -- 1166 builds over 697 items, ~4.5 s each. It found the meat stall's hams hanging from nothing (now a pole between the front posts, cords to each) and the season's produce laid on the market stall's counter: an item's top-level `on` (items/furniture/stall-season: on market-stall) makes floatcheck count that item's parts, built with the same params, as supports.
+items/monuments/drinking-fountain (2026-12-01): the Victorian cast-iron drinking fountain -- octagonal granite step, round basin with its water, pedestal with a gilt lion-mask spout (+x), four columns, entablature ring, ribbed dome, gilt finial; village/drinking-fountain (8 x 8 paving, a round `flow` pool r 0.57 and a jet from the spout, a cup, fetching spots, a fiddling bard) is the industrial town's `fountain`.
+items/furniture/village-pump (2026-12-01): the cast-iron hand pump of the 19th-century square (parish pump, Schwengelpumpe) -- stone plinth, fluted iron column with domed cap and ball finial, spout on +x over a stone drain slab, the curved handle to -x on its pivot; village/market `pump` (optional, at [2.4, 5.0]) on the industrial square (periods.json town `square`).
+items/monuments/chabutra (2026-12-01): the pakshi chabutra, the bird-feeding tower of western Indian villages -- octagonal plinth, tapering shaft with a bracketed capital, the feeding platform and its parapet, eight pillars under a chhatri dome, gilt finial (8.65 m); village/market `chabutra` on the Indian square.
+items/games/skittles (2026-12-01): ninepins (Kegeln, the skittle alley) -- nine turned pins in a diamond, the king pin taller, on the pin deck, the ball beside; `alley` 1 the 6 m plank lane toward +z with its side boards; in village/kegelbahn.
+items/furniture/kosatsu (2026-12-01): the Edo edict board (kosatsu) -- stone plinth, two posts, the board with six plaques, a gabled roof (boards rotX +-30, their outer edges checked below the ridge); village/market `kosatsu` at the square's front (x 2.5, z 5.65) on the Japanese square.
+items/monuments/phiale (2026-12-01): the Byzantine fountain-house of a court or square -- octagonal marble step, round basin and its water, bronze kantharos, eight columns with impost capitals, cornice ring, lead dome, gilt cross; village/phiale (8 x 8 paving, round pool flow r 1.46, a jet rising from the kantharos, a cup, fetching spots, a bard with an oud) is the Byzantine `fountain` (the civic fountain-house stays). index.html's wall shade now leaves out the square's sites by their `square` mark, not by "fountain" in the key, which had left the Byzantine fountain-house unshaded.

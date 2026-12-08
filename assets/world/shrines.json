@@ -1,0 +1,394 @@
+{
+ "name": "Village shrines",
+ "kind": "world",
+ "_about": "THE VILLAGE SHRINES (2026-11-30): where a period has no church (periods.json town `shrine` names one of these), its own place of worship stands on the church's plot, its gate to the main street (town.js; role \"shrine\": none of the church's pews, bell or crosses). Each: the `name` it is shown by, the village asset it builds (architecture/village/<key>, or `asset`: another's, with its own `params` -- the Roman aedes is the naiskos on a podium, its porch corinthian), and its `finish` (rules as any finish's). build/periodcheck.mjs checks the assets and every pattern and palette named here.",
+ "shrines": {
+  "jinja": {
+   "name": "Shrine",
+   "finish": {
+    "name": "jinja",
+    "building": "town",
+    "rules": [
+     {
+      "parts": [
+       "pillars",
+       "nuki",
+       "shimaki"
+      ],
+      "color": "#d6431c",
+      "accent": "#b53614"
+     },
+     {
+      "parts": "kasagi",
+      "color": "#26221f",
+      "accent": "#1a1715"
+     },
+     {
+      "parts": "gaku",
+      "color": "#2c2824",
+      "accent": "#d9b44a"
+     },
+     {
+      "parts": [
+       "footings",
+       "base",
+       "steps",
+       "approach"
+      ],
+      "pattern": "stone/granite",
+      "palette": "granite"
+     },
+     {
+      "parts": "kind:roof",
+      "surface": "roof",
+      "pattern": "roofs/slate",
+      "palette": "walnut"
+     },
+     {
+      "parts": "kind:roof",
+      "pattern": "timber/planks",
+      "palette": "shu-vermilion"
+     },
+     {
+      "surface": "floor",
+      "side": "in",
+      "pattern": "timber/planks",
+      "palette": "oak"
+     },
+     {
+      "surface": "floor",
+      "pattern": "stone/sand",
+      "palette": "gravel"
+     },
+     {
+      "surface": "wall",
+      "side": "in",
+      "pattern": "stone/plaster",
+      "palette": "plaster-white"
+     },
+     {
+      "surface": "wall",
+      "pattern": "timber/shinkabe",
+      "palette": "shu-vermilion"
+     }
+    ]
+   }
+  },
+  "masjid": {
+   "name": "Mosque",
+   "finish": {
+    "name": "masjid",
+    "building": "town",
+    "rules": [
+     {
+      "parts": [
+       "finial",
+       "cap"
+      ],
+      "surface": "roof",
+      "pattern": "roofs/sheet metal",
+      "palette": "lead"
+     },
+     {
+      "parts": [
+       "kind:dome",
+       "roof"
+      ],
+      "surface": "roof",
+      "pattern": "roofs/sheet metal",
+      "palette": "lead"
+     },
+     {
+      "parts": [
+       "pedestal",
+       "plinth",
+       "shaft",
+       "corbelling",
+       "balcony",
+       "parapet"
+      ],
+      "pattern": "stone/ashlar fine",
+      "palette": "limestone"
+     },
+     {
+      "parts": [
+       "fountain"
+      ],
+      "pattern": "stone/marble",
+      "palette": "carrara"
+     },
+     {
+      "surface": "floor",
+      "side": "in",
+      "pattern": "carpets/prayer rows",
+      "palette": "carpet-red"
+     },
+     {
+      "surface": "wall",
+      "side": "in",
+      "pattern": "stone/plaster",
+      "palette": "plaster-white"
+     },
+     {
+      "surface": "floor",
+      "pattern": "floors/flagstones",
+      "palette": "marble-grey"
+     },
+     {
+      "surface": "wall",
+      "pattern": "stone/plaster",
+      "palette": "plaster-white"
+     }
+    ]
+   }
+  },
+  "miao": {
+   "name": "Temple",
+   "finish": {
+    "name": "miao",
+    "building": "town",
+    "rules": [
+     {
+      "parts": "kind:glass",
+      "pattern": "painted/lattice",
+      "palette": "chinese-lattice"
+     },
+     {
+      "parts": "kind:roof",
+      "surface": "roof",
+      "pattern": "roofs/tube tiles",
+      "palette": "slate"
+     },
+     {
+      "parts": "kind:roof",
+      "pattern": "painted/caihua",
+      "palette": "caihua"
+     },
+     {
+      "parts": [
+       "dou",
+       "tongue 1",
+       "arm 1",
+       "arm 2"
+      ],
+      "color": "#3a7d68",
+      "accent": "#2f5f8f"
+     },
+     {
+      "parts": [
+       "columns",
+       "censer",
+       "censer legs"
+      ],
+      "color": "#a3261e",
+      "accent": "#7a1c16"
+     },
+     {
+      "parts": [
+       "platform",
+       "front steps"
+      ],
+      "pattern": "stone/granite",
+      "palette": "granite"
+     },
+     {
+      "surface": "floor",
+      "pattern": "floors/flagstones",
+      "palette": "marble-grey"
+     },
+     {
+      "surface": "wall",
+      "pattern": "stone/plaster",
+      "palette": "plaster-white",
+      "side": "in"
+     },
+     {
+      "surface": "wall",
+      "color": "#a3261e",
+      "accent": "#7a1c16"
+     }
+    ]
+   }
+  },
+  "mandir": {
+   "name": "Temple",
+   "finish": {
+    "name": "mandir",
+    "building": "town",
+    "rules": [
+     {
+      "parts": [
+       "base one"
+      ],
+      "surface": "wall",
+      "pattern": "stone/prambanan motif",
+      "palette": "sandstone"
+     },
+     {
+      "parts": [
+       "cella",
+       "porch"
+      ],
+      "surface": "wall",
+      "side": "out",
+      "pattern": "stone/candi niches",
+      "palette": "sandstone"
+     },
+     {
+      "surface": "floor",
+      "pattern": "floors/flagstones",
+      "palette": "sandstone"
+     },
+     {
+      "pattern": "stone/ashlar fine",
+      "palette": "sandstone"
+     }
+    ]
+   }
+  },
+  "naiskos": {
+   "name": "Temple",
+   "params": {
+    "order": "doric",
+    "podium": 0.6
+   },
+   "finish": {
+    "name": "naiskos",
+    "building": "town",
+    "rules": [
+     {
+      "parts": [
+       "base",
+       "steps",
+       "altar"
+      ],
+      "pattern": "stone/ashlar fine",
+      "palette": "limestone"
+     },
+     {
+      "parts": "kind:roof",
+      "surface": "roof",
+      "pattern": "roofs/coppi",
+      "palette": "terracotta"
+     },
+     {
+      "surface": "floor",
+      "pattern": "floors/flagstones",
+      "palette": "marble-grey"
+     },
+     {
+      "pattern": "stone/marble",
+      "palette": "carrara"
+     }
+    ]
+   }
+  },
+  "aedes": {
+   "name": "Temple",
+   "asset": "naiskos",
+   "params": {
+    "order": "corinthian",
+    "podium": 1.4
+   },
+   "finish": {
+    "name": "aedes",
+    "building": "town",
+    "rules": [
+     {
+      "parts": [
+       "base",
+       "steps",
+       "altar"
+      ],
+      "pattern": "stone/ashlar fine",
+      "palette": "limestone"
+     },
+     {
+      "parts": "kind:roof",
+      "surface": "roof",
+      "pattern": "roofs/coppi",
+      "palette": "terracotta"
+     },
+     {
+      "surface": "floor",
+      "pattern": "floors/flagstones",
+      "palette": "marble-grey"
+     },
+     {
+      "pattern": "stone/marble",
+      "palette": "carrara"
+     }
+    ]
+   }
+  },
+  "egypt-chapel": {
+   "name": "Chapel",
+   "finish": {
+    "name": "egypt-chapel",
+    "building": "town",
+    "rules": [
+     {
+      "parts": [
+       "sanctuary door"
+      ],
+      "color": "#6e4a2a",
+      "accent": "#4a3018"
+     },
+     {
+      "parts": [
+       "pylon",
+       "pylon cornice",
+       "lintel",
+       "sanctuary",
+       "sanctuary cornice"
+      ],
+      "pattern": "stone/ashlar fine",
+      "palette": "sandstone"
+     },
+     {
+      "surface": "floor",
+      "pattern": "floors/flagstones",
+      "palette": "sandstone"
+     },
+     {
+      "pattern": "stone/ashlar",
+      "palette": "sandstone"
+     }
+    ]
+   }
+  },
+  "maya-temple": {
+   "name": "Temple",
+   "finish": {
+    "name": "maya-temple",
+    "building": "town",
+    "rules": [
+     {
+      "parts": [
+       "temple",
+       "roof comb"
+      ],
+      "pattern": "stone/plaster",
+      "palette": "plaster-white"
+     },
+     {
+      "parts": [
+       "temple door"
+      ],
+      "color": "#2a2420",
+      "accent": "#1a1614"
+     },
+     {
+      "surface": "floor",
+      "pattern": "stone/sand",
+      "palette": "earth"
+     },
+     {
+      "pattern": "stone/ashlar",
+      "palette": "limestone"
+     }
+    ]
+   }
+  }
+ }
+}

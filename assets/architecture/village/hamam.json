@@ -1,0 +1,202 @@
+{
+ "name": "Hamam",
+ "_about": "THE HAMAM (2026-12-01): a town's bath house of the Islamic and Ottoman lands -- a stone hall under its flat roof, the great dome on its drum over the hot room with the raised navel stone beneath it, two small domes over the washing rooms, basins at the walls; in a house's plot on its street (periods.json town `bath`; town.js)",
+ "era": "700-1950",
+ "region": "the Islamic world, the Ottoman lands",
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "hall": {
+   "type": "tiered",
+   "storeys": [
+    {
+     "w": 9.0,
+     "l": 7.0,
+     "h": 4.0
+    }
+   ],
+   "wall": {
+    "t": 0.5
+   },
+   "windows": false,
+   "top": {
+    "form": "flat",
+    "pitch": 0,
+    "overhang": 0.2
+   },
+   "floors": false,
+   "door": {
+    "side": "s",
+    "width": 1.3,
+    "height": 2.4
+   },
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "drum": {
+   "type": "box",
+   "width": 4.6,
+   "length": 4.6,
+   "height": 0.5,
+   "at": [
+    [
+     -1.6,
+     4.3,
+     0,
+     0
+    ]
+   ]
+  },
+  "great dome": {
+   "type": "dome",
+   "radius": 2.2,
+   "thickness": 0.25,
+   "head": {
+    "profile": "semicircular"
+   },
+   "at": [
+    [
+     -1.6,
+     4.8,
+     0,
+     0
+    ]
+   ]
+  },
+  "small domes": {
+   "type": "dome",
+   "radius": 0.95,
+   "thickness": 0.15,
+   "head": {
+    "profile": "semicircular"
+   },
+   "at": [
+    [
+     2.6,
+     4.3,
+     -1.6,
+     0
+    ],
+    [
+     2.6,
+     4.3,
+     1.6,
+     0
+    ]
+   ]
+  },
+  "navel stone": {
+   "type": "box",
+   "width": 2.4,
+   "length": 2.4,
+   "height": 0.45,
+   "at": [
+    [
+     -1.6,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "basins": {
+   "type": "box",
+   "width": 0.6,
+   "length": 0.4,
+   "height": 0.7,
+   "at": [
+    [
+     -4.1,
+     0,
+     -1.8,
+     0
+    ],
+    [
+     -4.1,
+     0,
+     1.8,
+     0
+    ],
+    [
+     1.0,
+     0,
+     -3.1,
+     0
+    ]
+   ]
+  },
+  "water": {
+   "type": "marker",
+   "role": "flow",
+   "at": [
+    [
+     -1.6,
+     0.48,
+     0,
+     0
+    ]
+   ],
+   "data": {
+    "kind": "sheet",
+    "r": 1.0,
+    "h": 1.0
+   }
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0,
+     0,
+     3.5,
+     0
+    ]
+   ],
+   "data": {
+    "w": 1.3,
+    "h": 2.4
+   }
+  },
+  "bathers": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -2.6,
+     0.45,
+     0.6,
+     1.5707963
+    ],
+    [
+     2.4,
+     0,
+     1.2,
+     3.14159265
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  }
+ },
+ "build": [
+  "hall",
+  "drum",
+  "great dome",
+  "small domes",
+  "navel stone",
+  "basins",
+  "water",
+  "door",
+  "bathers"
+ ]
+}

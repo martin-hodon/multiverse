@@ -277,6 +277,7 @@ function pool() {
 // HOW FINE THE FIGURES ARE SWEPT (shell.js setDetail): 1 is the world's own setting, 2 twice the rings and
 // points round a cut. The asset viewer turns it with + and -.
 export function figureDetail(k) { pool().shell.setDetail(k); }
+export const poolStat = () => POOL && { cap: POOL.cap, used: POOL.used, freed: POOL.freed.reduce((a, b) => a + b[1], 0) };   // (what the world's figures hold of the pool: a harness's question)
 export const figureGrids = () => pool().shell.detailOf();
 
 export function createComposite(capacity = 256) {

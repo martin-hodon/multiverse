@@ -1,0 +1,267 @@
+{
+ "name": "Opera stage",
+ "_about": "THE OPERA STAGE (2026-12-01): a Chinese town's xitai, its second civic building after the drum tower (periods.json town `civic`; town.js) -- a stage raised 1.2 m on its stone platform, open on three sides under a hip-and-gable roof turned up at the corners (components/chinese-hall, its walls and steps left out: `build`), the painted screen at its back that the players come round, a side stair up for them; before it the paved yard where the town stands or sits on benches to watch; on the stage a singer and the band, a pipa and an erhu",
+ "era": "1200-1950",
+ "region": "China",
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "yard": {
+   "type": "box",
+   "width": 11.0,
+   "length": 8.0,
+   "height": 0.1,
+   "walked": true,
+   "at": [
+    [
+     0,
+     0,
+     3.6,
+     0
+    ]
+   ]
+  },
+  "stage": {
+   "type": "component",
+   "use": "components/chinese-hall",
+   "build": [
+    "platform",
+    "columns",
+    "architrave",
+    "brackets front",
+    "brackets sides",
+    "roof",
+    "ridge",
+    "ridge beasts"
+   ],
+   "params": {
+    "nx": 3,
+    "bw": 2.8,
+    "nz": 1,
+    "bd": 4.0,
+    "H": 3.2,
+    "colR": 0.2,
+    "t": 0.2,
+    "archH": 0.45,
+    "plat": 1.2,
+    "platOut": 0.4,
+    "backSteps": 0,
+    "s": 0.55,
+    "over": 1.3,
+    "hi": 0.8,
+    "upturn": 0.6,
+    "flare": 0.5
+   },
+   "at": [
+    [
+     0,
+     0,
+     -2.6,
+     0
+    ]
+   ]
+  },
+  "screen": {
+   "type": "box",
+   "width": 8.2,
+   "length": 0.16,
+   "height": 2.75,
+   "at": [
+    [
+     0,
+     1.2,
+     -4.45,
+     0
+    ]
+   ]
+  },
+  "stair": {
+   "type": "flight",
+   "width": 1.0,
+   "run": 0.28,
+   "rise": 0.2,
+   "base": 0,
+   "top": 1.2,
+   "landing": 0,
+   "railing": false,
+   "at": [
+    [
+     6.35,
+     0,
+     -3.8,
+     3.14159265
+    ]
+   ]
+  },
+  "benches": {
+   "type": "item",
+   "item": "items/furniture/bench",
+   "seed": 3,
+   "solid": false,
+   "at": [
+    [
+     -2.6,
+     0.1,
+     2.4,
+     0,
+     0,
+     0
+    ],
+    [
+     2.6,
+     0.1,
+     2.4,
+     0,
+     0,
+     0
+    ],
+    [
+     -2.6,
+     0.1,
+     4.0,
+     0,
+     0,
+     0
+    ],
+    [
+     2.6,
+     0.1,
+     4.0,
+     0,
+     0,
+     0
+    ],
+    [
+     -2.6,
+     0.1,
+     5.6,
+     0,
+     0,
+     0
+    ],
+    [
+     2.6,
+     0.1,
+     5.6,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "singer": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     0,
+     1.2,
+     -1.8,
+     0
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  },
+  "band": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -3.2,
+     1.2,
+     -3.2,
+     0.6
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1,
+    "gesture": "strum",
+    "tool": "pipa",
+    "bard": true
+   }
+  },
+  "fiddler": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     3.2,
+     1.2,
+     -3.2,
+     -0.6
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1,
+    "gesture": "strum",
+    "tool": "erhu"
+   }
+  },
+  "audience": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -2.6,
+     0.55,
+     2.4,
+     3.14159265
+    ],
+    [
+     2.6,
+     0.55,
+     4.0,
+     3.14159265
+    ],
+    [
+     -2.6,
+     0.55,
+     5.6,
+     3.14159265
+    ]
+   ],
+   "data": {
+    "pose": "sit"
+   }
+  },
+  "standing": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     0,
+     0.1,
+     6.6,
+     3.14159265
+    ],
+    [
+     4.8,
+     0.1,
+     6.2,
+     2.7
+    ]
+   ],
+   "data": {
+    "pose": "stand"
+   }
+  }
+ },
+ "build": [
+  "yard",
+  "stage",
+  "screen",
+  "stair",
+  "benches",
+  "singer",
+  "band",
+  "fiddler",
+  "audience",
+  "standing"
+ ]
+}

@@ -1,35 +1,131 @@
 {
- "name": "Black tent",
- "_about": "The Bedouin beit al-sha'ar, the house of hair: woven goat-hair strips over a low ridge of poles, the back wall pegged down, the front open to the shade (Arabia, the Sahara, the Levant, -1000-1900)",
- "era": "-1000-1900",
- "region": "Arabia, the Sahara, the Levant",
+ "name": "Bedouin tent",
+ "_about": "The beit al-sha'ar, the house of hair: strips of black goat hair sewn into one roof over three rows of poles, the back wall pegged down, the front open to the shade; the woven curtain dividing the men's side, where the guests are received -- the cushions, the camel saddle, the coffee hearth with the dallah and the mortar -- from the women's, with the cooking hearth, the grain and the water skins, the bedding piled by the curtain, the hand mill and the cradle (Arabia, the Sahara, the Levant, -1000-1900)",
  "params": {
   "detail": 4
  },
+ "era": "-1000-1900",
+ "region": "Arabia, the Sahara, the Levant",
+ "build": [
+  "men's rugs",
+  "women's rugs",
+  "poles",
+  "front poles",
+  "back wall",
+  "end curtains",
+  "qata'",
+  "roof",
+  "interior",
+  "pallet 1",
+  "guest place 1",
+  "pallet 2",
+  "guest place 2",
+  "camel saddle",
+  "coffee hearth",
+  "coffee fire",
+  "kettle 1",
+  "coffee mortar",
+  "pestle",
+  "host's place",
+  "cooking hearth",
+  "cooking fire",
+  "cooking-pot 1",
+  "sack-standing 1",
+  "sack-standing 2",
+  "sack-standing 3",
+  "sack 1",
+  "bedding",
+  "quern 1",
+  "mill place",
+  "cradle 1",
+  "rag doll",
+  "storage-jar 1",
+  "cushion"
+ ],
  "parts": {
+  "men's rugs": {
+   "type": "box",
+   "width": 2.95,
+   "length": 4.9,
+   "height": 0.02,
+   "at": [
+    [
+     2.975,
+     0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "women's rugs": {
+   "type": "box",
+   "width": 5.95,
+   "length": 4.9,
+   "height": 0.02,
+   "at": [
+    [
+     -1.475,
+     0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
   "poles": {
    "type": "column",
    "radius": 0.05,
-   "height": 2.25,
+   "height": 2.231,
    "sides": 6,
    "at": [
     [
-     -3,
+     -3.0,
+     0.02,
      0,
-     0,
-     0
+     0.0
     ],
     [
+     0.0,
+     0.02,
      0,
-     0,
-     0,
-     0
+     0.0
     ],
     [
-     3,
+     3.0,
+     0.02,
      0,
-     0,
-     0
+     0.0
+    ]
+   ]
+  },
+  "front poles": {
+   "type": "column",
+   "radius": 0.04,
+   "height": 1.68,
+   "sides": 6,
+   "at": [
+    [
+     -4.4,
+     0.02,
+     2.45,
+     0.0
+    ],
+    [
+     -1.5,
+     0.02,
+     2.45,
+     0.0
+    ],
+    [
+     1.5,
+     0.02,
+     2.45,
+     0.0
+    ],
+    [
+     4.4,
+     0.02,
+     2.45,
+     0.0
     ]
    ]
   },
@@ -42,30 +138,45 @@
     [
      0,
      0,
-     -2.5,
-     0
+     -2.485,
+     0.0
     ]
    ]
   },
   "end curtains": {
    "type": "box",
    "width": 0.03,
-   "length": 5.0,
+   "length": 4.97,
    "height": 1.7,
    "at": [
     [
-     -4.5,
+     -4.485,
      0,
-     0,
-     0
+     0.015,
+     0.0
     ],
     [
-     4.5,
+     4.485,
      0,
-     0,
-     0
+     0.015,
+     0.0
     ]
    ]
+  },
+  "qata'": {
+   "type": "box",
+   "width": 0.03,
+   "length": 4.4,
+   "height": 1.7,
+   "at": [
+    [
+     1.5,
+     0.02,
+     -0.27,
+     0.0
+    ]
+   ],
+   "_about": "the curtain: the men's side from the women's"
   },
   "roof": {
    "type": "roof",
@@ -79,48 +190,398 @@
      0,
      1.7,
      0,
-     1.5707963
+     1.5708
     ]
    ],
    "shell": 0.03
   },
-  "rug": {
-   "type": "box",
-   "width": 4.0,
-   "length": 2.5,
-   "height": 0.02,
+  "interior": {
+   "type": "interior",
+   "plan": {
+    "rect": [
+     8.9,
+     4.9
+    ]
+   },
+   "height": 1.7,
    "at": [
     [
      0,
      0,
-     -0.6,
-     0
+     0,
+     0.0
     ]
    ]
   },
-  "hearth": {
+  "pallet 1": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     2.55,
+     0.02,
+     -2.1,
+     0
+    ]
+   ],
+   "seed": 1,
+   "params": {
+    "l": 1.2,
+    "w": 0.55
+   }
+  },
+  "guest place 1": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     2.55,
+     0.02,
+     -1.75,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": -1.5707963
+   }
+  },
+  "pallet 2": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     3.85,
+     0.02,
+     -2.1,
+     0
+    ]
+   ],
+   "seed": 2,
+   "params": {
+    "l": 1.2,
+    "w": 0.55
+   }
+  },
+  "guest place 2": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     3.85,
+     0.02,
+     -1.75,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": -1.5707963
+   }
+  },
+  "camel saddle": {
+   "type": "box",
+   "width": 0.5,
+   "length": 0.6,
+   "height": 0.45,
+   "at": [
+    [
+     4.05,
+     0.02,
+     -0.6,
+     0.0
+    ]
+   ]
+  },
+  "coffee hearth": {
+   "type": "box",
+   "width": 0.7,
+   "length": 0.6,
+   "height": 0.06,
+   "at": [
+    [
+     2.95,
+     0.02,
+     1.05,
+     0.0
+    ]
+   ]
+  },
+  "coffee fire": {
    "type": "marker",
    "role": "fire",
    "at": [
     [
-     2.5,
-     0,
-     1.2,
-     0
+     2.95,
+     0.08,
+     1.05,
+     0.0
     ]
    ],
    "data": {
-    "r": 0.2,
+    "r": 0.15,
+    "h": 0.25
+   }
+  },
+  "kettle 1": {
+   "type": "item",
+   "item": "items/tableware/kettle",
+   "at": [
+    [
+     3.45,
+     0.02,
+     0.85,
+     0
+    ]
+   ],
+   "seed": 1,
+   "solid": false
+  },
+  "coffee mortar": {
+   "type": "column",
+   "radius": 0.12,
+   "height": 0.3,
+   "sides": 10,
+   "at": [
+    [
+     2.35,
+     0.02,
+     1.6,
+     0.0
+    ]
+   ]
+  },
+  "pestle": {
+   "type": "column",
+   "radius": 0.025,
+   "height": 0.55,
+   "sides": 6,
+   "at": [
+    [
+     2.35,
+     0.32,
+     1.6,
+     0.0
+    ]
+   ]
+  },
+  "host's place": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     3.0,
+     0.02,
+     0.35,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": -1.5707963
+   }
+  },
+  "cooking hearth": {
+   "type": "box",
+   "width": 0.6,
+   "length": 0.6,
+   "height": 0.1,
+   "at": [
+    [
+     -3.0,
+     0.02,
+     1.1,
+     0.0
+    ]
+   ]
+  },
+  "cooking fire": {
+   "type": "marker",
+   "role": "fire",
+   "at": [
+    [
+     -3.0,
+     0.12,
+     1.1,
+     0.0
+    ]
+   ],
+   "data": {
+    "r": 0.18,
     "h": 0.3
    }
+  },
+  "cooking-pot 1": {
+   "type": "item",
+   "item": "items/tableware/cooking-pot",
+   "at": [
+    [
+     -3.0,
+     0.12,
+     1.1,
+     0
+    ]
+   ],
+   "seed": 1,
+   "solid": false
+  },
+  "sack-standing 1": {
+   "type": "item",
+   "item": "items/tools/sack-standing",
+   "at": [
+    [
+     -4.1,
+     0.02,
+     -2.2,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "sack-standing 2": {
+   "type": "item",
+   "item": "items/tools/sack-standing",
+   "at": [
+    [
+     -3.55,
+     0.02,
+     -2.2,
+     0
+    ]
+   ],
+   "seed": 2
+  },
+  "sack-standing 3": {
+   "type": "item",
+   "item": "items/tools/sack-standing",
+   "at": [
+    [
+     -3.0,
+     0.02,
+     -2.2,
+     0
+    ]
+   ],
+   "seed": 3
+  },
+  "sack 1": {
+   "type": "item",
+   "item": "items/tools/sack",
+   "at": [
+    [
+     -2.2,
+     0.02,
+     -2.15,
+     0
+    ]
+   ],
+   "seed": 1,
+   "solid": false
+  },
+  "bedding": {
+   "type": "box",
+   "width": 1.55,
+   "length": 0.6,
+   "height": 0.6,
+   "at": [
+    [
+     0.575,
+     0.02,
+     -2.1,
+     0.0
+    ]
+   ]
+  },
+  "quern 1": {
+   "type": "item",
+   "item": "items/tools/quern",
+   "at": [
+    [
+     -1.8,
+     0.02,
+     0.3,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "mill place": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -1.8,
+     0.02,
+     0.85,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 1.5707963
+   }
+  },
+  "cradle 1": {
+   "type": "item",
+   "item": "items/furniture/swing-cradle",
+   "at": [
+    [
+     0.3,
+     0.02,
+     0.4,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "rag doll": {
+   "type": "item",
+   "item": "items/toys/rag-doll",
+   "seed": 3,
+   "solid": false,
+   "at": [
+    [
+     1.25,
+     0.02,
+     0.4,
+     0.6
+    ]
+   ]
+  },
+  "storage-jar 1": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
+   "at": [
+    [
+     -4.15,
+     0.02,
+     0.4,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "cushion": {
+   "type": "item",
+   "item": "items/furniture/floor-cushion",
+   "solid": false,
+   "at": [
+    [
+     2.85,
+     0.02,
+     0.85,
+     0
+    ],
+    [
+     3.45,
+     0.02,
+     0.25,
+     0
+    ]
+   ],
+   "params": {
+    "style": "tassel"
+   }
   }
- },
- "build": [
-  "poles",
-  "back wall",
-  "end curtains",
-  "roof",
-  "rug",
-  "hearth"
- ]
+ }
 }

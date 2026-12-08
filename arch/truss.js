@@ -9,8 +9,7 @@
 //   n = 2 is a flat girder (one face, no strut back), n >= 3 a closed tube of faces unless `open`. `faces` picks which
 //   faces are braced and strutted (the index of the corner each starts from): a girder braced only where it shows.
 //   A station's section need not lie level or square: a leaning leg, a mast, an arch's curve, a crane's jib, a bridge.
-const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+import { vSub as sub, vCross as cross } from "../geom.js";
 const unit = (a) => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 
 export function barMesh(m, a, b, w, h = w, caps = true) {

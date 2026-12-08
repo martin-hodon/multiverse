@@ -12,6 +12,7 @@
 // No DOM. Output: tracks at TIMING.control Hz.
 import { ARTICULATORS, ANATOMY, areaFunction, neutral, clampArt, solveTip, solveBody, solveLips, adaptPosture, setJaw } from "./anatomy.js";
 import { CONSONANTS, LANGUAGES, tokenize } from "./phonemes.js";
+import { smooth01 as smoothstep } from "../num.js";
 
 export const TIMING = {
   control: 400,                                  // Hz
@@ -230,7 +231,6 @@ export const PERSON = {
                          // moves less, the mouth settles slower, unstressed syllables shrink), above 1 careful. What each of these amounts to: prosody.effort
 };
 
-const smoothstep = (u) => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
 
 export function plan(ipa, { lang = "en", postures, voice, mark = ".", timing = TIMING, prosody = PROSODY, limits = LIMITS, sanity = SANITY, anatomy, stretch = null, pass = 0, pace = null } = {}) {
   const postures0 = postures;

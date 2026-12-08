@@ -1,0 +1,195 @@
+{
+ "name": "Fire station",
+ "_about": "THE FIRE STATION (2026-12-01): an industrial town's brick engine house -- two tall arched engine doors on the ground storey, the crew's rooms above under a hipped roof, the tall hose-drying tower beside it, the engine inside (periods.json town `civic`; town.js)",
+ "era": "1850-2030",
+ "region": "Europe, North America",
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "station": {
+   "type": "tiered",
+   "storeys": [
+    {
+     "w": 8.0,
+     "l": 8.0,
+     "h": 4.2,
+     "roof": false,
+     "windows": false
+    },
+    {
+     "w": 8.0,
+     "l": 8.0,
+     "h": 3.2,
+     "windows": {
+      "every": 2.0,
+      "width": 0.9,
+      "end": 1.0,
+      "sill": 0.9,
+      "springing": 2.3,
+      "head": {
+       "profile": "segmental"
+      }
+     }
+    }
+   ],
+   "wall": {
+    "t": 0.35
+   },
+   "top": {
+    "form": "hip",
+    "pitch": 30,
+    "overhang": 0.4
+   },
+   "floors": false,
+   "door": [
+    {
+     "side": "s",
+     "at": -1.8,
+     "width": 2.8,
+     "height": 3.4
+    },
+    {
+     "side": "s",
+     "at": 1.8,
+     "width": 2.8,
+     "height": 3.4
+    }
+   ],
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "hose tower": {
+   "type": "box",
+   "width": 2.6,
+   "length": 2.6,
+   "height": 13.0,
+   "at": [
+    [
+     -5.3,
+     0,
+     -2.6,
+     0
+    ]
+   ]
+  },
+  "tower cap": {
+   "type": "roof",
+   "form": "hip",
+   "width": 3.2,
+   "length": 3.2,
+   "pitch": 40,
+   "at": [
+    [
+     -5.3,
+     13.0,
+     -2.6,
+     0
+    ]
+   ]
+  },
+  "tower windows": {
+   "type": "box",
+   "width": 0.6,
+   "length": 0.06,
+   "height": 1.2,
+   "at": [
+    [
+     -5.3,
+     9,
+     -1.28,
+     0
+    ],
+    [
+     -5.3,
+     5,
+     -1.28,
+     0
+    ]
+   ]
+  },
+  "apron": {
+   "type": "box",
+   "width": 8.0,
+   "length": 2.2,
+   "height": 0.06,
+   "at": [
+    [
+     0,
+     0,
+     5.1,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "fire engine": {
+   "type": "item",
+   "item": "items/modern/carriages/steam-fire-engine",
+   "seed": 1,
+   "solid": false,
+   "at": [
+    [
+     -1.8,
+     0,
+     0.6,
+     -1.5707963
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     -1.8,
+     0,
+     4.0,
+     0
+    ]
+   ],
+   "data": {
+    "w": 2.8,
+    "h": 3.4
+   }
+  },
+  "firemen": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     1.8,
+     0,
+     5.0,
+     0
+    ],
+    [
+     2.6,
+     0,
+     5.4,
+     3.5
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  }
+ },
+ "build": [
+  "station",
+  "hose tower",
+  "tower cap",
+  "tower windows",
+  "apron",
+  "fire engine",
+  "door",
+  "firemen"
+ ]
+}

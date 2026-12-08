@@ -8,6 +8,13 @@ export const vSub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 export const vSc = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
 export const vDot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 export const vCross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+export const vLerp = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);   // (any length: points, colours)
+// the distance from (x, z) to the segment a-b ([x, z] each) on the ground -- the sea's giants and the pterosaurs keeping
+// clear of the shipping lanes
+export function segDist(x, z, a, b) {
+  const ex = b[0] - a[0], ez = b[1] - a[1], l2 = ex * ex + ez * ez || 1, t = Math.max(0, Math.min(1, ((x - a[0]) * ex + (z - a[1]) * ez) / l2));
+  return Math.hypot(x - a[0] - ex * t, z - a[1] - ez * t);
+}
 export const vNorm = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return vSc(a, 1 / l); };
 // a unit vector square to d
 export const vPerp = (d) => vNorm(vCross(d, Math.abs(d[1]) < .9 ? [0, 1, 0] : [1, 0, 0]));

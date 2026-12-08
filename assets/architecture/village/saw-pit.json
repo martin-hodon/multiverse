@@ -1,0 +1,281 @@
+{
+ "name": "Sawpit",
+ "_about": "THE SAWPIT (2026-12-01): where the logs were sawn into planks before the sawmill -- a log on a raised frame of two trestles, the top sawyer standing on it guiding the long pit saw (items/tools/pit-saw), the pitman below pulling it down through the cut; the ladder up, the sawdust heaped under the log, the logs waiting, the planks stacked to season, the felling axe (world/farms.json kin `sawPit`)",
+ "era": "-100-1900",
+ "region": "everywhere",
+ "site": {
+  "origin": true
+ },
+ "params": {
+  "detail": 4,
+  "footW": 10,
+  "footD": 7
+ },
+ "parts": {
+  "yard": {
+   "type": "box",
+   "width": 10.0,
+   "length": 7.0,
+   "height": 0.04,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "trestle posts": {
+   "type": "box",
+   "width": 0.2,
+   "length": 0.2,
+   "height": 1.6,
+   "at": [
+    [
+     -1.6,
+     0.04,
+     -0.6,
+     0
+    ],
+    [
+     -1.6,
+     0.04,
+     0.6,
+     0
+    ],
+    [
+     1.6,
+     0.04,
+     -0.6,
+     0
+    ],
+    [
+     1.6,
+     0.04,
+     0.6,
+     0
+    ]
+   ]
+  },
+  "trestle beams": {
+   "type": "box",
+   "width": 0.26,
+   "length": 1.6,
+   "height": 0.22,
+   "at": [
+    [
+     -1.6,
+     1.64,
+     0,
+     0
+    ],
+    [
+     1.6,
+     1.64,
+     0,
+     0
+    ]
+   ]
+  },
+  "log": {
+   "type": "box",
+   "width": 5.2,
+   "length": 0.5,
+   "height": 0.5,
+   "at": [
+    [
+     -0.3,
+     1.86,
+     0,
+     0
+    ]
+   ]
+  },
+  "sawdust": {
+   "type": "box",
+   "width": 1.6,
+   "length": 1.2,
+   "height": 0.06,
+   "at": [
+    [
+     0.4,
+     0.04,
+     0,
+     0
+    ]
+   ]
+  },
+  "saw": {
+   "type": "item",
+   "item": "items/tools/pit-saw",
+   "solid": false,
+   "at": [
+    [
+     0.4,
+     1.0,
+     0,
+     0
+    ]
+   ]
+  },
+  "ladder": {
+   "type": "item",
+   "item": "items/tools/ladder",
+   "solid": false,
+   "params": {
+    "style": "wood",
+    "n": 8,
+    "lean": 23
+   },
+   "at": [
+    [
+     -1.0,
+     0.04,
+     1.15,
+     0
+    ]
+   ]
+  },
+  "logs": {
+   "type": "box",
+   "width": 4.4,
+   "length": 0.45,
+   "height": 0.45,
+   "at": [
+    [
+     -0.4,
+     0.04,
+     2.4,
+     0
+    ],
+    [
+     -0.2,
+     0.04,
+     2.9,
+     0
+    ],
+    [
+     -0.3,
+     0.49,
+     2.65,
+     0
+    ]
+   ]
+  },
+  "planks": {
+   "type": "box",
+   "width": 3.4,
+   "length": 1.0,
+   "height": 0.42,
+   "at": [
+    [
+     0.2,
+     0.04,
+     -2.5,
+     0
+    ]
+   ]
+  },
+  "plank stickers": {
+   "type": "box",
+   "width": 0.06,
+   "length": 1.1,
+   "height": 0.04,
+   "at": [
+    [
+     -1.1,
+     0.46,
+     -2.5,
+     0
+    ],
+    [
+     0.2,
+     0.46,
+     -2.5,
+     0
+    ],
+    [
+     1.5,
+     0.46,
+     -2.5,
+     0
+    ]
+   ]
+  },
+  "axe": {
+   "type": "item",
+   "item": "items/tools/felling-axe",
+   "solid": false,
+   "at": [
+    [
+     3.6,
+     0.04,
+     1.6,
+     0.7
+    ]
+   ]
+  },
+  "top sawyer": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     0.9,
+     2.36,
+     0,
+     -1.5707963
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  },
+  "pitman": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -0.1,
+     0.1,
+     0,
+     1.5707963
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  },
+  "grindstone": {
+   "type": "item",
+   "item": "items/tools/grindstone",
+   "at": [
+    [
+     3.5,
+     0.04,
+     -0.7,
+     0
+    ]
+   ]
+  }
+ },
+ "build": [
+  "yard",
+  "trestle posts",
+  "trestle beams",
+  "log",
+  "sawdust",
+  "saw",
+  "ladder",
+  "logs",
+  "planks",
+  "plank stickers",
+  "axe",
+  "top sawyer",
+  "pitman",
+  "grindstone"
+ ]
+}

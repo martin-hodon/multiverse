@@ -1,11 +1,39 @@
 {
  "name": "Blackhouse",
- "_about": "The blackhouse: walls of dry stone two metres thick, rounded at the corners, the thatch sitting on the inner edge roped down with stones, people at one end and the cattle at the other, the peat fire in the middle with no chimney (the Hebrides, the Highlands, 1700-1900)",
- "era": "1700-1900",
- "region": "the Hebrides, the Highlands",
+ "_about": "The blackhouse: walls of dry stone two metres thick, rounded at the corners, the thatch sitting on their inner edge -- one door for people and cattle: the byre at one end with its stalls, the dung channel and the peat stack, the kitchen round the peat fire on the floor with no chimney, the box bed, the settle and the spinning wheel, the closet with the second box bed and the churn at the other (the Hebrides, the Highlands, 1700-1900)",
  "params": {
   "detail": 4
  },
+ "era": "1700-1900",
+ "region": "the Hebrides, the Highlands",
+ "build": [
+  "walls",
+  "roof",
+  "interior",
+  "floor",
+  "byre screen",
+  "byre screen 2",
+  "closet wall",
+  "closet wall 2",
+  "hearth stones",
+  "peat fire",
+  "cooking-pot 1",
+  "box-bed 1",
+  "cupboard 1",
+  "settle 1",
+  "spinning-wheel 1",
+  "joint-stool 1",
+  "stool place",
+  "butter-churn 1",
+  "box-bed 2",
+  "plank-chest 1",
+  "stall boards",
+  "dung channel",
+  "straw-bale 1",
+  "straw-bale 2",
+  "peat stack",
+  "door"
+ ],
  "parts": {
   "walls": {
    "type": "enclosure",
@@ -19,28 +47,50 @@
    "thickness": 1.5,
    "height": 1.8,
    "openings": [],
-   "faces": {
-    "2": [
-     {
-      "at": -1.0,
-      "width": 0.9,
-      "sill": 0,
-      "springing": 1.6,
-      "head": {
-       "profile": "flat"
-      }
-     }
-    ]
-   },
    "at": [
     [
      0,
      0,
      0,
-     0
+     0.0
     ]
    ],
-   "glass": false
+   "glass": false,
+   "faces": {
+    "2": [
+     {
+      "at": 1.0,
+      "width": 0.9,
+      "sill": 0,
+      "springing": 1.6,
+      "head": {
+       "profile": "flat"
+      },
+      "glass": false
+     },
+     {
+      "at": 0.0,
+      "width": 0.4,
+      "sill": 1.0,
+      "springing": 1.5,
+      "head": {
+       "profile": "flat"
+      },
+      "glass": false
+     },
+     {
+      "at": -3.8,
+      "width": 0.4,
+      "sill": 1.0,
+      "springing": 1.5,
+      "head": {
+       "profile": "flat"
+      },
+      "glass": false
+     }
+    ]
+   },
+   "_about": "dry stone two metres thick, rounded at the corners: the one door, two small windows"
   },
   "roof": {
    "type": "roof",
@@ -54,31 +104,363 @@
      0,
      1.8,
      0,
-     1.5707963
+     1.5708
     ]
    ],
    "shell": 0.35
   },
-  "fire": {
+  "interior": {
+   "type": "interior",
+   "plan": {
+    "rect": [
+     11.0,
+     3.5
+    ],
+    "chamfer": 0.6
+   },
+   "height": 2.6,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0.0
+    ]
+   ]
+  },
+  "floor": {
+   "type": "box",
+   "width": 11.0,
+   "length": 3.5,
+   "height": 0.04,
+   "at": [
+    [
+     0.0,
+     0,
+     0.0,
+     0.0
+    ]
+   ],
+   "walked": true
+  },
+  "byre screen": {
+   "type": "box",
+   "width": 0.08,
+   "length": 1.2,
+   "height": 1.8,
+   "at": [
+    [
+     -1.7,
+     0,
+     -1.15,
+     0.0
+    ]
+   ]
+  },
+  "byre screen 2": {
+   "type": "box",
+   "width": 0.08,
+   "length": 1.2,
+   "height": 1.8,
+   "at": [
+    [
+     -1.7,
+     0,
+     1.15,
+     0.0
+    ]
+   ]
+  },
+  "closet wall": {
+   "type": "box",
+   "width": 0.08,
+   "length": 0.8,
+   "height": 1.8,
+   "at": [
+    [
+     2.6,
+     0,
+     -1.35,
+     0.0
+    ]
+   ]
+  },
+  "closet wall 2": {
+   "type": "box",
+   "width": 0.08,
+   "length": 1.8,
+   "height": 1.8,
+   "at": [
+    [
+     2.6,
+     0,
+     0.85,
+     0.0
+    ]
+   ]
+  },
+  "hearth stones": {
+   "type": "box",
+   "width": 0.9,
+   "length": 0.9,
+   "height": 0.08,
+   "at": [
+    [
+     0.9,
+     0.04,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "peat fire": {
    "type": "marker",
    "role": "fire",
    "at": [
     [
-     -2.0,
+     0.9,
+     0.12,
      0,
-     0,
-     0
+     0.0
     ]
    ],
    "data": {
     "r": 0.3,
     "h": 0.3
    }
+  },
+  "cooking-pot 1": {
+   "type": "item",
+   "item": "items/tableware/cooking-pot",
+   "at": [
+    [
+     1.1,
+     0.12,
+     0.15,
+     0
+    ]
+   ],
+   "seed": 1,
+   "solid": false
+  },
+  "box-bed 1": {
+   "type": "item",
+   "item": "items/furniture/box-bed",
+   "at": [
+    [
+     -0.6,
+     0.04,
+     -1.06,
+     0
+    ]
+   ],
+   "seed": 1,
+   "params": {
+    "H": 1.7
+   }
+  },
+  "cupboard 1": {
+   "type": "item",
+   "item": "items/furniture/cupboard",
+   "at": [
+    [
+     1.9,
+     0.04,
+     -1.5,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "settle 1": {
+   "type": "item",
+   "item": "items/furniture/settle",
+   "at": [
+    [
+     1.2,
+     0.04,
+     1.49,
+     3.1416
+    ]
+   ],
+   "seed": 1
+  },
+  "spinning-wheel 1": {
+   "type": "item",
+   "item": "items/furniture/spinning-wheel",
+   "at": [
+    [
+     1.9,
+     0.04,
+     1.05,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "joint-stool 1": {
+   "type": "item",
+   "item": "items/furniture/joint-stool",
+   "at": [
+    [
+     1.85,
+     0.04,
+     -0.15,
+     1.5708
+    ]
+   ],
+   "seed": 1,
+   "markers": [
+    "seat"
+   ]
+  },
+  "stool place": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     1.85,
+     0.56,
+     -0.15,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": -1.5707963
+   }
+  },
+  "butter-churn 1": {
+   "type": "item",
+   "item": "items/tools/butter-churn",
+   "at": [
+    [
+     3.1,
+     0.04,
+     1.4,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "box-bed 2": {
+   "type": "item",
+   "item": "items/furniture/box-bed",
+   "at": [
+    [
+     3.65,
+     0.04,
+     -1.06,
+     0
+    ]
+   ],
+   "seed": 2,
+   "params": {
+    "H": 1.7
+   }
+  },
+  "plank-chest 1": {
+   "type": "item",
+   "item": "items/furniture/plank-chest",
+   "at": [
+    [
+     4.0,
+     0.04,
+     1.45,
+     3.1416
+    ]
+   ],
+   "seed": 1
+  },
+  "stall boards": {
+   "type": "box",
+   "width": 0.06,
+   "length": 0.85,
+   "height": 1.1,
+   "at": [
+    [
+     -4.6,
+     0,
+     -1.32,
+     0.0
+    ],
+    [
+     -3.4,
+     0,
+     -1.32,
+     0.0
+    ]
+   ]
+  },
+  "dung channel": {
+   "type": "box",
+   "width": 3.05,
+   "length": 0.3,
+   "height": 0.02,
+   "at": [
+    [
+     -3.375,
+     0.04,
+     0.4,
+     0.0
+    ]
+   ]
+  },
+  "straw-bale 1": {
+   "type": "item",
+   "item": "items/tools/sheaf",
+   "at": [
+    [
+     -4.0,
+     0.04,
+     -1.45,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "straw-bale 2": {
+   "type": "item",
+   "item": "items/tools/sheaf",
+   "at": [
+    [
+     -2.8,
+     0.04,
+     -1.45,
+     0
+    ]
+   ],
+   "seed": 2
+  },
+  "peat stack": {
+   "type": "box",
+   "width": 0.8,
+   "length": 0.8,
+   "height": 1.0,
+   "at": [
+    [
+     -2.2,
+     0.04,
+     1.35,
+     0.0
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     -1.0,
+     0,
+     2.5,
+     0.0
+    ]
+   ],
+   "data": {
+    "w": 0.9,
+    "h": 1.6
+   }
   }
- },
- "build": [
-  "walls",
-  "roof",
-  "fire"
- ]
+ }
 }

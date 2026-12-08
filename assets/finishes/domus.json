@@ -8,30 +8,184 @@
   "pat": "ashlar"
  },
  "rules": [
-  { "parts": "paving", "surface": "floor", "at": [0, -7.3], "pattern": "mosaic/emblem nemean", "scale": 1.3, "_about": "an emblema under the triclinium's table" },
-  { "parts": "paving", "surface": "floor", "within": [-8.1, -9.9, 8.1, -9.54], "pattern": "mosaic/bw meander", "_about": "a Greek key round the dining room's floor: the bands stand on the tile's own rows, so no key is cut" },
-  { "parts": "paving", "surface": "floor", "within": [-8.1, -5.94, 8.1, -5.58], "pattern": "mosaic/bw meander" },
-  { "parts": "paving", "surface": "floor", "within": [-8.1, -9.54, -7.74, -5.94], "pattern": "mosaic/bw meander", "turn": 90 },
-  { "parts": "paving", "surface": "floor", "within": [7.74, -9.54, 8.1, -5.94], "pattern": "mosaic/bw meander", "turn": 90 },
-  { "parts": "paving", "surface": "floor", "within": [-9, -11, 9, -5], "pattern": "mosaic/tessellatum plain", "_about": "the dining room within and without the band" },
-  { "parts": "paving", "surface": "floor", "within": [-3, -5, 3, 5], "pattern": "mosaic/tessellatum plain", "_about": "the atrium, round the basin" },
-  { "parts": "paving", "surface": "floor", "pattern": "mosaic/bw hexagons", "_about": "the other rooms" },
-  { "surface": "wall", "side": "in", "above": 2.2, "below": 2.6, "pattern": "ornament/guilloche", "palette": "marble-bw", "scale": 2.667, "align": "above", "_about": "a painted guilloche" },
   {
-   "parts": "house",
+   "parts": [
+    "atrium roof",
+    "back roof",
+    "peristyle roof"
+   ],
+   "surface": "roof",
    "pattern": "roofs/coppi",
-   "palette": "terracotta",
-   "surface": "roof"
+   "palette": "coppi-terracotta"
   },
   {
-   "parts": "house",
+   "parts": [
+    "atrium roof",
+    "peristyle roof",
+    "back roof"
+   ],
+   "pattern": "timber/boards",
+   "palette": "oak",
+   "_about": "the rafters under the tiles"
+  },
+  {
+   "parts": "walls",
+   "side": "out",
    "pattern": "stone/plaster",
-   "palette": "plaster-red"
+   "palette": "plaster-white",
+   "_about": "to the street"
   },
   {
-   "parts": "impluvium",
+   "parts": [
+    "walls",
+    "fauces wall west",
+    "fauces wall east",
+    "shop wall west",
+    "shop wall east",
+    "atrium wall east",
+    "atrium wall west",
+    "cubiculum wall east 1",
+    "cubiculum wall east 2",
+    "cubiculum wall west 1",
+    "cubiculum wall west 2",
+    "tablinum front",
+    "peristyle front",
+    "triclinium wall",
+    "kitchen wall"
+   ],
+   "surface": "wall",
+   "above": 2.2,
+   "below": 2.6,
+   "pattern": "ornament/guilloche",
+   "palette": "marble-bw",
+   "scale": 2.667,
+   "align": "above",
+   "_about": "a painted guilloche"
+  },
+  {
+   "parts": [
+    "walls",
+    "fauces wall west",
+    "fauces wall east",
+    "shop wall west",
+    "shop wall east",
+    "atrium wall east",
+    "atrium wall west",
+    "cubiculum wall east 1",
+    "cubiculum wall east 2",
+    "cubiculum wall west 1",
+    "cubiculum wall west 2",
+    "tablinum front",
+    "peristyle front",
+    "triclinium wall",
+    "kitchen wall"
+   ],
+   "surface": "wall",
+   "below": 0.9,
+   "pattern": "stone/plaster",
+   "palette": "plaster-ochre",
+   "_about": "the dado"
+  },
+  {
+   "parts": [
+    "walls",
+    "fauces wall west",
+    "fauces wall east",
+    "shop wall west",
+    "shop wall east",
+    "atrium wall east",
+    "atrium wall west",
+    "cubiculum wall east 1",
+    "cubiculum wall east 2",
+    "cubiculum wall west 1",
+    "cubiculum wall west 2",
+    "tablinum front",
+    "peristyle front",
+    "triclinium wall",
+    "kitchen wall"
+   ],
+   "pattern": "stone/plaster",
+   "palette": "plaster-red",
+   "_about": "Pompeian red"
+  },
+  {
+   "parts": "tablinum floor",
+   "surface": "floor",
+   "at": [
+    0,
+    -3.25
+   ],
+   "pattern": "mosaic/emblem lions",
+   "scale": 1.0
+  },
+  {
+   "parts": "tablinum floor",
+   "pattern": "mosaic/bw meander"
+  },
+  {
+   "parts": "triclinium floor",
+   "surface": "floor",
+   "at": [
+    -4.3,
+    -3.45
+   ],
+   "pattern": "mosaic/emblem nemean",
+   "scale": 1.1,
+   "_about": "an emblema under the table"
+  },
+  {
+   "parts": "triclinium floor",
+   "pattern": "mosaic/bw scales"
+  },
+  {
+   "parts": "atrium floor",
+   "pattern": "mosaic/tessellatum plain"
+  },
+  {
+   "parts": "cubicula floors",
+   "pattern": "mosaic/bw hexagons"
+  },
+  {
+   "parts": "portico floor",
+   "pattern": "mosaic/bw chequer"
+  },
+  {
+   "parts": "floors",
+   "pattern": "floors/terracotta",
+   "palette": "terracotta",
+   "_about": "opus signinum"
+  },
+  {
+   "parts": "garden",
+   "surface": "floor",
+   "above": 0.15,
+   "pattern": "materials/grass",
+   "palette": "lawn"
+  },
+  {
+   "parts": [
+    "garden",
+    "lararium",
+    "counter",
+    "kitchen hearth"
+   ],
+   "pattern": "stone/plaster",
+   "palette": "plaster-white"
+  },
+  {
+   "parts": [
+    "impluvium kerb",
+    "impluvium kerb 2",
+    "fountain",
+    "peristyle columns"
+   ],
    "pattern": "stone/marble",
    "palette": "carrara"
+  },
+  {
+   "parts": "impluvium water",
+   "color": "#4d7d8c",
+   "accent": "#3f6c7a"
   }
  ]
 }

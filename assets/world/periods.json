@@ -1,10 +1,22 @@
 {
   "name": "periods",
   "kind": "periods",
-  "_about": "THE CULTURAL PERIODS a world is set in: one is decided at startup (?period=NAME, else drawn from the seed by weight) and everything that has a time and place follows it -- the monuments (architecture.js LANDMARKS), what people wear (dress: a wardrobe style by weight, \"\" the village's own; assets/clothes/wardrobe.json styles, their hair and jewelry), the houses of the town (town: a town.js style of the medieval town, or houses: the period's dwellings by weight, assets/architecture/dwellings; without: the farm plots it had not, a windmill, a pig yard; walls: the [pattern, palette] of its town wall; furnish: the word its village houses are furnished under, assets/architecture/furnishing.json swaps), the fisherman's boat (assets/items/ships), the ground (grass, dry grass, sand) and the trees (flora.js species).",
+  "_about": "era: the period's years (\"-800--146\": BC negative, \"today\"), the time its houses, civic buildings, shrine and farm kin must overlap (build/periodcheck.mjs); THE CULTURAL PERIODS a world is set in: one is decided at startup (?period=NAME, else drawn from the seed by weight) and everything that has a time and place follows it -- the monuments (architecture.js LANDMARKS), what people wear (dress: a wardrobe style by weight, \"\" the village's own; assets/clothes/wardrobe.json styles, their hair and jewelry), the houses of the town (town: a town.js style of the medieval town, or houses: the period's dwellings by weight, assets/architecture/dwellings; without: the farm plots it had not, a windmill, a pig yard; farm: a farm plot swapped for the period's kin, the shaduf for the windlass well; market: a stall's ware swapped for the period's, spices for cheese (village/market's sell_<ware> words); shrine: a church-less town's place of worship on the church's plot (world/shrines.json); churchTop: the village church's top (onion, dome); fort: its town wall's own tops { tower: cone|tent|bell|merlons, gate: roof|battlements, parapet: plain (no merlons), roof: [pattern, palette] }; civic: the town's civic buildings, each in a street plot it fits (village/<name>, finishes/<name>: a bath house -- hamam, balneum, banya, sento --, a ballcourt); mill: the river's mill in the water mill's place (noria: the wheel that lifts water, village/noria); guard: its watch, { outfit: a wardrobe outfit, kit: items/kits/... } (the medieval soldier and items/kits/guard without); waymark: the village asset where the farm track leaves the bridge road -- village/fingerpost, village/milestone; wayside: its roadside shrine by the bridge road, east of it between the bridge's foot and the track -- village/herm, village/wayside-shrine (the Bildstock), village/jizo, village/roadside-cross, village/earth-god-shrine, village/stela, village/trough-fountain, village/proskynetari, village/devasthan, village/egyptian-stela, village/bus-stop (the modern town's); ancient: the old stones standing in its land from the first farmers -- village/stone-circle, dolmen, standing-stone; the Egyptian town an older reign's village/obelisk, the Chinese its village/bixi, the Indian its village/ashoka-pillar, the Maya an Olmec village/colossal-head, the Russian a steppe village/stone-baba, the Japanese a village/kofun with its haniwa, the Byzantine, Ottoman and Islamic a village/antique-column of the city before, the Greek a Mycenaean village/tholos-tomb, the modern its village/war-memorial (the cross of the Great War's fallen) -- in the open outside the south gate, west of the road out; square: more village/market parts outside its default build -- \"stocks\" by the cross, \"maypole\"; bank: a building of its own on the town's river bank west of the bridge (village/ghat); cemetery: its grave styles (items/graves/grave: stele, altar, turban, haka, mound...; two share the rows), a walled ground outside the south gate; workshop: their look, finishes/workshop-<look> (timber, brick, log, mud, thatch; else finishes/workshop); trades: a town of dwellings' workshops (village/workshop, each with furniture/<trade>), false for none, else smithy, pottery, bakery, weaver, carpenter; fountain: the square's fountain, a village asset of its own (village/lacus, cesme, roofed-well, well-platform: the 8 x 8 paving of the village's), else the village fountain; inn: the inn of a town, a dwelling's name or a village asset of its own (village/thermopolium, dressed by finishes/<name>); walls: the [pattern, palette] of its town wall; fences: the farmyards' fence styles, one drawn per yard (bamboo in China and Japan; else by the town's building kind, town.js FENCE_STYLES); furnish: the word its village houses are furnished under, assets/architecture/furnishing.json swaps), the fisherman's boat (assets/items/ships), the ground (grass, dry grass, sand), the trees (flora.js species), the village orchard's (town.orchard: its name and trees, [species, height x]: an olive grove, a date grove) and the door lamps (lamps: modern, a flat wall light; else the iron lantern); and its musicians' instruments (music: { bard, fire }, instruments.js keys: an oud, a shamisen).",
   "periods": {
     "greek": {
+      "music": {
+        "bard": [
+          "lyre",
+          "aulos",
+          "harp"
+        ],
+        "fire": [
+          "lyre",
+          "aulos"
+        ]
+      },
       "name": "Ancient Greece",
+      "era": "-800--146",
       "weight": 1,
       "landmarks": [
         "acropolis",
@@ -16,16 +28,54 @@
         "greek": 1
       },
       "town": {
+        "ancient": "village/tholos-tomb",
+        "civic": [
+          "stoa",
+          "palaestra"
+        ],
+        "farm": {
+          "beanField": "pressYard",
+          "berries": "vineyard",
+          "ryeField": "wheatField"
+        },
+        "shrine": "naiskos",
+        "orchard": {
+          "name": "Olive grove",
+          "trees": [
+            "olive"
+          ]
+        },
         "houses": {
           "greek-house": 1
         },
         "church": false,
         "without": [
-          "windmill"
+          "barn",
+          "windmill",
+          "sawPit"
         ],
         "walls": [
           "stone/ashlar",
           "limestone"
+        ],
+        "market": {
+          "eggs": "oil",
+          "cheese": "cloth"
+        },
+        "inn": "village/kapeleion",
+        "fountain": "village/krene",
+        "cemetery": [
+          "stele"
+        ],
+        "guard": {
+          "outfit": "soldier-greek",
+          "kit": "items/kits/guard-greek"
+        },
+        "waymark": "village/milestone",
+        "wayside": "village/herm",
+        "bank": "village/ferry-landing",
+        "square": [
+          "herm"
         ]
       },
       "boat": "items/ships/fisher-boat",
@@ -35,14 +85,27 @@
         "pine",
         "olive",
         "oleander",
-        "grape"
+        "grape",
+        "fig"
       ],
       "flowers": [
         "acanthus"
       ]
     },
     "roman": {
+      "music": {
+        "bard": [
+          "lyre",
+          "aulos",
+          "harp"
+        ],
+        "fire": [
+          "lyre",
+          "aulos"
+        ]
+      },
       "name": "Ancient Rome",
+      "era": "-500-476",
       "weight": 1,
       "landmarks": [
         "pantheon",
@@ -53,16 +116,57 @@
         "roman": 1
       },
       "town": {
+        "civic": [
+          "balneum",
+          "forica"
+        ],
+        "farm": {
+          "beanField": "pressYard",
+          "berries": "vineyard",
+          "ryeField": "wheatField"
+        },
+        "shrine": "aedes",
+        "orchard": {
+          "name": "Olive grove and vines",
+          "trees": [
+            "olive",
+            [
+              "grape",
+              0.4
+            ]
+          ]
+        },
         "houses": {
           "domus": 1
         },
         "church": false,
         "without": [
+          "barn",
           "windmill"
         ],
         "walls": [
           "stone/brick",
           "brick"
+        ],
+        "market": {
+          "eggs": "oil"
+        },
+        "inn": "village/thermopolium",
+        "fountain": "village/lacus",
+        "cemetery": [
+          "altar",
+          "stele"
+        ],
+        "guard": {
+          "outfit": "soldier-roman",
+          "kit": "items/kits/guard-roman"
+        },
+        "waymark": "village/milestone",
+        "ancient": "village/dolmen",
+        "wayside": "village/herm",
+        "bank": "village/ferry-landing",
+        "square": [
+          "honorific statue"
         ]
       },
       "boat": "items/ships/fisher-boat",
@@ -74,7 +178,9 @@
         "olive",
         "plane",
         "grape",
-        "hazel"
+        "hazel",
+        "fig",
+        "poplar"
       ],
       "flowers": [
         "waterlily",
@@ -82,7 +188,19 @@
       ]
     },
     "egyptian": {
+      "music": {
+        "bard": [
+          "harp",
+          "ney",
+          "lyre"
+        ],
+        "fire": [
+          "harp",
+          "ney"
+        ]
+      },
       "name": "Ancient Egypt",
+      "era": "-3000--30",
       "weight": 1,
       "landmarks": [
         "giza",
@@ -93,23 +211,63 @@
         "egyptian": 1
       },
       "town": {
+        "ancient": "village/obelisk",
+        "wayside": "village/egyptian-stela",
+        "civic": [
+          "granary",
+          "nilometer"
+        ],
+        "shrine": "egypt-chapel",
+        "market": {
+          "cheese": "dates",
+          "eggs": "cloth"
+        },
+        "orchard": {
+          "name": "Date grove",
+          "trees": [
+            [
+              "palm",
+              2
+            ]
+          ]
+        },
         "houses": {
           "egyptian-house": 1
         },
         "church": false,
+        "farm": {
+          "well": "shaduf",
+          "ryeField": "barleyField",
+          "berries": "vineyard"
+        },
         "without": [
-          "windmill"
+          "barn",
+          "windmill",
+          "charcoalClamp",
+          "sawPit"
         ],
         "walls": [
           "stone/brick",
           "sandstone"
-        ]
+        ],
+        "inn": "village/beer-house",
+        "fountain": "village/well-platform",
+        "workshop": "mud",
+        "bank": "village/shaduf-bank",
+        "guard": {
+          "outfit": "soldier-egyptian",
+          "kit": "items/kits/guard-egyptian"
+        },
+        "finishes": {
+          "well-platform": "well-platform-egyptian"
+        }
       },
       "boat": "items/ships/reed-boat",
       "ground": "sand",
       "trees": [
         "palm",
-        "acacia"
+        "acacia",
+        "fig"
       ],
       "flowers": [
         "lotus",
@@ -117,7 +275,19 @@
       ]
     },
     "chinese": {
+      "music": {
+        "bard": [
+          "pipa",
+          "erhu",
+          "flute"
+        ],
+        "fire": [
+          "erhu",
+          "pipa"
+        ]
+      },
       "name": "Imperial China",
+      "era": "-221-1912",
       "weight": 1,
       "landmarks": [
         "templeofheaven",
@@ -129,17 +299,70 @@
         "chinese": 1
       },
       "town": {
+        "waymark": "village/road-stone-cn",
+        "ancient": "village/bixi",
+        "wayside": "village/earth-god-shrine",
+        "civic": [
+          "drum-tower",
+          "xitai"
+        ],
+        "shrine": "miao",
+        "farm": {
+          "ryeField": "paddy",
+          "barleyField": "paddy",
+          "berries": "teaGarden"
+        },
+        "market": {
+          "cheese": "rice",
+          "bread": "cloth"
+        },
+        "orchard": {
+          "name": "Persimmon orchard",
+          "trees": [
+            "persimmon"
+          ]
+        },
         "houses": {
           "siheyuan": 1
         },
         "church": false,
         "without": [
+          "barn",
           "windmill"
         ],
         "walls": [
           "stone/brick",
-          "sandstone-grey"
-        ]
+          "qing-brick"
+        ],
+        "fences": [
+          "bamboo"
+        ],
+        "inn": "village/chaguan",
+        "fountain": "village/roofed-well",
+        "workshop": "brick",
+        "cemetery": [
+          "mound"
+        ],
+        "guard": {
+          "outfit": "soldier-chinese",
+          "kit": "items/kits/guard-chinese"
+        },
+        "bank": "village/ferry-landing",
+        "square": [
+          "bixi",
+          "paifang"
+        ],
+        "finishes": {
+          "roofed-well": "roofed-well-chinese"
+        },
+        "fort": {
+          "tower": "tent",
+          "gate": "roof",
+          "roof": [
+            "roofs/tube tiles",
+            "tile-grey"
+          ]
+        }
       },
       "boat": "items/ships/sampan",
       "ground": "grass",
@@ -154,14 +377,27 @@
         "albizia",
         "kiwi",
         "ginkgo",
-        "hibiscus"
+        "hibiscus",
+        "mulberry"
       ],
       "flowers": [
         "lotus"
       ]
     },
     "japanese": {
+      "music": {
+        "bard": [
+          "koto",
+          "shamisen",
+          "flute"
+        ],
+        "fire": [
+          "shamisen",
+          "flute"
+        ]
+      },
       "name": "Edo Japan",
+      "era": "600-1868",
       "weight": 1,
       "landmarks": [
         "himeji",
@@ -174,17 +410,80 @@
         "japanese": 1
       },
       "town": {
+        "waymark": "village/road-stone-jp",
+        "ancient": "village/kofun",
+        "civic": [
+          "sento",
+          "fire-tower"
+        ],
+        "shrine": "jinja",
+        "farm": {
+          "ryeField": "paddy",
+          "barleyField": "paddy",
+          "berries": "teaGarden"
+        },
+        "market": {
+          "cheese": "rice",
+          "meat": "cloth"
+        },
+        "orchard": {
+          "name": "Persimmon orchard",
+          "trees": [
+            "persimmon"
+          ]
+        },
         "houses": {
           "minka": 1
         },
         "church": false,
         "without": [
-          "windmill"
+          "barn",
+          "windmill",
+          "pigYard",
+          "dovecote"
         ],
         "walls": [
           "stone/plaster",
           "plaster-white"
-        ]
+        ],
+        "fences": [
+          "bamboo"
+        ],
+        "inn": "village/chaya",
+        "fountain": "village/roofed-well",
+        "trades": [
+          "smithy",
+          "pottery",
+          "weaver",
+          "carpenter",
+          "cooper"
+        ],
+        "workshop": "timber",
+        "cemetery": [
+          "haka"
+        ],
+        "guard": {
+          "outfit": "soldier-japanese",
+          "kit": "items/kits/guard-japanese"
+        },
+        "bank": "village/ferry-landing",
+        "wayside": "village/jizo",
+        "square": [
+          "stone lantern",
+          "kosatsu"
+        ],
+        "finishes": {
+          "roofed-well": "roofed-well-japanese"
+        },
+        "fort": {
+          "tower": "tent",
+          "gate": "roof",
+          "parapet": "plain",
+          "roof": [
+            "roofs/tube tiles",
+            "tile-grey"
+          ]
+        }
       },
       "boat": "items/ships/sampan",
       "ground": "grass",
@@ -203,7 +502,18 @@
       ]
     },
     "indian": {
+      "music": {
+        "bard": [
+          "sitar",
+          "flute"
+        ],
+        "fire": [
+          "sitar",
+          "flute"
+        ]
+      },
       "name": "Medieval India",
+      "era": "300-1857",
       "weight": 1,
       "landmarks": [
         "kandariya",
@@ -217,18 +527,57 @@
         "indian": 1
       },
       "town": {
+        "waymark": "village/kos-minar",
+        "ancient": "village/ashoka-pillar",
+        "wayside": "village/devasthan",
+        "civic": [
+          "mandapa",
+          "stepwell"
+        ],
+        "shrine": "mandir",
+        "market": {
+          "cheese": "spices",
+          "meat": "rice",
+          "bread": "cloth"
+        },
+        "orchard": {
+          "name": "Plantain and coconut garden",
+          "trees": [
+            "banana",
+            [
+              "coconut",
+              2
+            ]
+          ]
+        },
         "houses": {
           "haveli": 2,
           "indian-hut": 3
         },
         "church": false,
+        "farm": {
+          "well": "shaduf",
+          "ryeField": "paddy"
+        },
         "without": [
+          "barn",
           "windmill",
-          "pigYard"
+          "pigYard",
+          "berries"
         ],
         "walls": [
           "stone/ashlar",
           "red-sandstone"
+        ],
+        "inn": "village/dharamshala",
+        "fountain": "village/well-platform",
+        "bank": "village/ghat",
+        "guard": {
+          "outfit": "soldier-indian",
+          "kit": "items/kits/guard-indian"
+        },
+        "square": [
+          "chabutra"
         ]
       },
       "boat": "items/ships/fisher-boat",
@@ -249,7 +598,16 @@
       ]
     },
     "maya": {
+      "music": {
+        "bard": [
+          "flute"
+        ],
+        "fire": [
+          "flute"
+        ]
+      },
       "name": "The Maya",
+      "era": "-1000-1697",
       "weight": 1,
       "landmarks": [
         "chichenitza",
@@ -259,23 +617,70 @@
         "maya": 1
       },
       "town": {
+        "ancient": "village/colossal-head",
+        "wayside": "village/stela",
+        "civic": [
+          "ballcourt",
+          "temazcal"
+        ],
+        "shrine": "maya-temple",
+        "market": {
+          "bread": "maize",
+          "cheese": "cloth"
+        },
+        "orchard": {
+          "name": "Cacao grove",
+          "trees": [
+            "cacao",
+            [
+              "avocado",
+              1.4
+            ]
+          ]
+        },
         "houses": {
           "maya-house": 1
         },
         "church": false,
+        "farm": {
+          "ryeField": "milpa",
+          "barleyField": "milpa",
+          "berries": "milpa"
+        },
         "without": [
+          "barn",
           "windmill",
           "pigYard",
           "stableYard",
-          "ryeField",
-          "barleyField",
           "cabbageField",
-          "garlicField"
+          "garlicField",
+          "haystacks",
+          "dovecote",
+          "charcoalClamp",
+          "threshingFloor",
+          "sawPit"
         ],
         "walls": [
           "stone/rubble",
           "maya"
-        ]
+        ],
+        "fountain": "village/well-platform",
+        "trades": [
+          "pottery",
+          "weaver",
+          "carpenter"
+        ],
+        "workshop": "thatch",
+        "guard": {
+          "outfit": "soldier-maya",
+          "kit": "items/kits/guard-maya"
+        },
+        "square": [
+          "stela"
+        ],
+        "finishes": {
+          "well-platform": "well-platform-maya"
+        }
       },
       "boat": "items/ships/dugout",
       "ground": "grass",
@@ -296,6 +701,7 @@
     },
     "medieval": {
       "name": "Medieval Europe",
+      "era": "500-1500",
       "weight": 2,
       "landmarks": [
         "notredame",
@@ -319,13 +725,26 @@
         "gothic": 1
       },
       "town": {
+        "civic": [
+          "town-hall",
+          "badestube",
+          "bakehouse"
+        ],
         "styles": [
           "timbered",
           "stone",
           "brick",
           "plastered"
         ],
-        "church": true
+        "church": true,
+        "bank": "village/river-crane",
+        "square": [
+          "stocks",
+          "maypole"
+        ],
+        "waymark": "village/fingerpost",
+        "ancient": "village/stone-circle",
+        "wayside": "village/wayside-shrine"
       },
       "boat": "items/ships/fisher-boat",
       "ground": "grass",
@@ -338,14 +757,34 @@
         "maple",
         "yew",
         "linden",
-        "hazel"
+        "hazel",
+        "beech",
+        "ash",
+        "fir",
+        "elm",
+        "larch"
       ],
       "flowers": [
-        "waterlily"
+        "waterlily",
+        "snowdrop",
+        "daffodil"
       ]
     },
     "byzantine": {
+      "music": {
+        "bard": [
+          "lyre",
+          "oud",
+          "harp",
+          "ney"
+        ],
+        "fire": [
+          "oud",
+          "ney"
+        ]
+      },
       "name": "Byzantium",
+      "era": "330-1453",
       "weight": 1,
       "landmarks": [
         "hagiasophia",
@@ -355,10 +794,43 @@
         "byzantine": 1
       },
       "town": {
+        "ancient": "village/antique-column",
+        "without": [
+          "barn"
+        ],
+        "wayside": "village/proskynetari",
+        "civic": [
+          "fountain-house",
+          "cistern"
+        ],
+        "farm": {
+          "beanField": "pressYard",
+          "berries": "vineyard",
+          "ryeField": "wheatField"
+        },
+        "market": {
+          "eggs": "spices"
+        },
+        "orchard": {
+          "name": "Olive and fig garden",
+          "trees": [
+            "olive",
+            "fig"
+          ]
+        },
         "styles": [
           "plastered"
         ],
-        "church": true
+        "church": true,
+        "inn": "village/kapeleion",
+        "guard": {
+          "outfit": "soldier-byzantine",
+          "kit": "items/kits/guard-byzantine"
+        },
+        "waymark": "village/milestone",
+        "bank": "village/ferry-landing",
+        "fountain": "village/phiale",
+        "churchTop": "dome"
       },
       "boat": "items/ships/fisher-boat",
       "ground": "dry",
@@ -367,14 +839,27 @@
         "pine",
         "olive",
         "plane",
-        "grape"
+        "grape",
+        "fig",
+        "cedar"
       ],
       "flowers": [
         "acanthus"
       ]
     },
     "ottoman": {
+      "music": {
+        "bard": [
+          "oud",
+          "ney"
+        ],
+        "fire": [
+          "oud",
+          "ney"
+        ]
+      },
       "name": "The Ottoman Empire",
+      "era": "1299-1922",
       "weight": 1,
       "landmarks": [
         "bluemosque",
@@ -385,15 +870,50 @@
         "ottoman": 1
       },
       "town": {
+        "waymark": "village/mil-tasi",
+        "ancient": "village/antique-column",
+        "wayside": "village/trough-fountain",
+        "civic": [
+          "hamam",
+          "sebil",
+          "han"
+        ],
+        "mill": "noria",
+        "shrine": "masjid",
+        "market": {
+          "cheese": "spices",
+          "eggs": "cloth"
+        },
+        "orchard": {
+          "name": "Fig orchard",
+          "trees": [
+            "fig"
+          ]
+        },
         "styles": [
           "plastered",
           "timbered"
         ],
         "church": false,
         "without": [
+          "barn",
           "pigYard"
         ],
-        "furnish": "ottoman"
+        "furnish": "ottoman",
+        "inn": "village/kahvehane",
+        "fountain": "village/cesme",
+        "cemetery": [
+          "turban"
+        ],
+        "bank": "village/tannery",
+        "guard": {
+          "outfit": "soldier-ottoman",
+          "kit": "items/kits/guard-ottoman"
+        },
+        "farm": {
+          "berries": "vineyard",
+          "ryeField": "wheatField"
+        }
       },
       "boat": "items/ships/fisher-boat",
       "ground": "dry",
@@ -402,11 +922,30 @@
         "pine",
         "willow",
         "plane",
-        "albizia"
+        "albizia",
+        "poplar",
+        "cedar",
+        "fig",
+        "mulberry"
+      ],
+      "flowers": [
+        "hyacinth"
       ]
     },
     "islamic": {
+      "music": {
+        "bard": [
+          "oud",
+          "ney",
+          "harp"
+        ],
+        "fire": [
+          "oud",
+          "ney"
+        ]
+      },
       "name": "The Islamic Golden Age",
+      "era": "622-1800",
       "weight": 1,
       "landmarks": [
         "sultanqaboos",
@@ -422,18 +961,60 @@
         "islamic": 1
       },
       "town": {
+        "waymark": "village/mil-tasi",
+        "ancient": "village/antique-column",
+        "wayside": "village/qubba",
+        "civic": [
+          "hamam",
+          "madrasa",
+          "han"
+        ],
+        "mill": "noria",
+        "shrine": "masjid",
+        "market": {
+          "cheese": "spices",
+          "fruit": "dates",
+          "eggs": "cloth"
+        },
+        "orchard": {
+          "name": "Date and orange garden",
+          "trees": [
+            [
+              "palm",
+              2
+            ],
+            "citrus"
+          ]
+        },
         "houses": {
           "courtyard-house": 1
         },
         "church": false,
+        "farm": {
+          "well": "shaduf",
+          "berries": "vineyard",
+          "ryeField": "wheatField",
+          "sawPit": "yakhchal",
+          "windmill": "asbad"
+        },
         "without": [
-          "windmill",
+          "barn",
           "pigYard"
         ],
         "walls": [
           "stone/plaster",
           "plaster-ochre"
-        ]
+        ],
+        "inn": "village/kahvehane",
+        "fountain": "village/cesme",
+        "cemetery": [
+          "mqabriya"
+        ],
+        "bank": "village/tannery",
+        "guard": {
+          "outfit": "soldier-islamic",
+          "kit": "items/kits/guard-islamic"
+        }
       },
       "boat": "items/ships/fisher-boat",
       "ground": "sand",
@@ -443,14 +1024,28 @@
         "grape",
         "banana",
         "albizia",
-        "fanpalm"
+        "fanpalm",
+        "fig",
+        "mulberry"
       ],
       "flowers": [
         "aloe"
       ]
     },
     "russian": {
+      "music": {
+        "bard": [
+          "fiddle",
+          "harp",
+          "flute"
+        ],
+        "fire": [
+          "fiddle",
+          "flute"
+        ]
+      },
       "name": "Old Russia",
+      "era": "900-1917",
       "weight": 1,
       "landmarks": [
         "stbasil",
@@ -461,14 +1056,30 @@
         "russian": 1
       },
       "town": {
+        "ancient": "village/stone-baba",
+        "wayside": "village/roadside-cross",
+        "civic": [
+          "banya",
+          "chasovnya",
+          "kalancha"
+        ],
         "houses": {
           "izba": 1
         },
-        "church": false,
+        "churchTop": "onion",
         "walls": [
           "stone/brick",
           "brick"
-        ]
+        ],
+        "inn": "village/traktir",
+        "fountain": "village/roofed-well",
+        "workshop": "log",
+        "guard": {
+          "outfit": "soldier-russian",
+          "kit": "items/kits/guard-russian"
+        },
+        "waymark": "village/fingerpost",
+        "bank": "village/ferry-landing"
       },
       "boat": "items/ships/fishing-boat",
       "ground": "grass",
@@ -477,14 +1088,20 @@
         "spruce",
         "pine",
         "linden",
-        "hazel"
+        "hazel",
+        "fir",
+        "ash",
+        "larch"
       ],
       "flowers": [
-        "waterlily"
+        "waterlily",
+        "pelargonium",
+        "snowdrop"
       ]
     },
     "industrial": {
       "name": "Industrial Europe",
+      "era": "1760-1914",
       "weight": 1,
       "landmarks": [
         "versailles",
@@ -516,12 +1133,52 @@
       "dress": {
         "industrial": 1
       },
+      "music": {
+        "bard": [
+          "fiddle",
+          "flute",
+          "guitar"
+        ],
+        "fire": [
+          "fiddle",
+          "guitar"
+        ],
+        "inn": [
+          "piano",
+          "fiddle"
+        ]
+      },
       "town": {
+        "inn": "village/pub",
+        "farm": {
+          "dovecote": "oastHouse",
+          "well": "waterTower"
+        },
+        "wayside": "village/wayside-shrine",
+        "civic": [
+          "fire-station",
+          "bandstand",
+          "mill",
+          "kegelbahn"
+        ],
         "styles": [
           "brick"
         ],
         "church": true,
-        "furnish": "industrial"
+        "furnish": "industrial",
+        "bank": "village/lavoir",
+        "guard": {
+          "outfit": "soldier-industrial",
+          "kit": "items/kits/guard-industrial"
+        },
+        "square": [
+          "maypole",
+          "advertising-column",
+          "pump"
+        ],
+        "waymark": "village/fingerpost",
+        "ancient": "village/standing-stone",
+        "fountain": "village/drinking-fountain"
       },
       "boat": "items/ships/skiff",
       "ground": "grass",
@@ -539,12 +1196,155 @@
         "araucaria",
         "hazel",
         "fanpalm",
-        "ginkgo"
+        "ginkgo",
+        "poplar",
+        "beech",
+        "elm"
       ],
       "flowers": [
         "waterlily",
-        "petunia"
+        "petunia",
+        "amaryllis",
+        "tradescantia",
+        "chlorophytum",
+        "pelargonium",
+        "fern",
+        "rubberplant",
+        "cyclamen",
+        "daffodil",
+        "crocus",
+        "snowdrop",
+        "hyacinth",
+        "pansy",
+        "hosta",
+        "cactus",
+        "poinsettia"
       ]
+    },
+    "modern": {
+      "name": "Modern Europe",
+      "era": "1914-today",
+      "weight": 0,
+      "landmarks": [
+        "eiffeltower",
+        "berlinerdom",
+        "parliament",
+        "uscapitol",
+        "sacrecoeur",
+        "parkguell"
+      ],
+      "dress": {
+        "modern": 1
+      },
+      "music": {
+        "bard": [
+          "guitar",
+          "fiddle",
+          "flute"
+        ],
+        "fire": [
+          "guitar"
+        ],
+        "inn": [
+          "piano",
+          "guitar"
+        ]
+      },
+      "town": {
+        "waymark": "village/road-sign",
+        "bank": "village/boathouse",
+        "ancient": "village/war-memorial",
+        "farm": {
+          "dovecote": "silo",
+          "haystacks": "baleStack",
+          "windmill": "windTurbine"
+        },
+        "wayside": "village/bus-stop",
+        "civic": [
+          "school",
+          "playground",
+          "petrol-station",
+          "water-tank"
+        ],
+        "houses": {
+          "modern-house": 3,
+          "townhouse": 3,
+          "bungalow": 2,
+          "flats": 2,
+          "shop-flats": 2
+        },
+        "church": true,
+        "ring": false,
+        "inn": "shop-flats",
+        "without": [
+          "pigYard",
+          "stableYard",
+          "charcoalClamp",
+          "limeKiln",
+          "threshingFloor",
+          "sawPit"
+        ],
+        "walls": [
+          "stone/plaster",
+          "plaster-white"
+        ],
+        "trades": false,
+        "square": [
+          "advertising-column"
+        ],
+        "fountain": "village/plaza-fountain"
+      },
+      "boat": "items/ships/skiff",
+      "ground": "grass",
+      "trees": [
+        "oak",
+        "birch",
+        "maple",
+        "pine",
+        "chestnut",
+        "plane",
+        "magnolia",
+        "rhododendron",
+        "linden",
+        "tuliptree",
+        "araucaria",
+        "hazel",
+        "fanpalm",
+        "ginkgo",
+        "poplar",
+        "beech"
+      ],
+      "flowers": [
+        "waterlily",
+        "petunia",
+        "amaryllis",
+        "tradescantia",
+        "chlorophytum",
+        "zamioculcas",
+        "pelargonium",
+        "fern",
+        "rubberplant",
+        "cyclamen",
+        "monstera",
+        "sansevieria",
+        "pothos",
+        "spathiphyllum",
+        "orchid",
+        "daffodil",
+        "crocus",
+        "snowdrop",
+        "hyacinth",
+        "pansy",
+        "hosta",
+        "echeveria",
+        "crassula",
+        "cactus",
+        "poinsettia",
+        "saintpaulia"
+      ],
+      "vehicles": true,
+      "roads": "asphalt",
+      "lamps": "modern"
     }
   },
   "grounds": {

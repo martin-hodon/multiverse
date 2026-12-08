@@ -1,0 +1,156 @@
+{
+ "name": "Phiale",
+ "_about": "THE PHIALE (2026-12-01): the Byzantine town's square fountain (periods.json byzantine town `fountain`) -- items/monuments/phiale, the domed fountain-house of eight columns over the round marble basin, on the same 8 x 8 paving as every fountain of the square; the water rising from the bronze kantharos and falling back into the basin, a cup on the step, folk fetching water between the columns, a neighbour, the bard with an oud",
+ "era": "330-1600",
+ "region": "Byzantium",
+ "params": {
+  "detail": 4,
+  "footW": 9,
+  "footD": 9,
+  "square": 4
+ },
+ "parts": {
+  "paving": {
+   "type": "box",
+   "width": 8,
+   "length": 8,
+   "height": 0.1,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "fountain": {
+   "type": "item",
+   "item": "items/monuments/phiale",
+   "at": [
+    [
+     0,
+     0.1,
+     0,
+     0
+    ]
+   ]
+  },
+  "pool": {
+   "type": "marker",
+   "role": "flow",
+   "at": [
+    [
+     0,
+     0.92,
+     0,
+     0
+    ]
+   ],
+   "data": {
+    "r": 1.46,
+    "seg": 32
+   }
+  },
+  "jet": {
+   "type": "marker",
+   "role": "flow",
+   "at": [
+    [
+     0,
+     1.58,
+     0,
+     0
+    ]
+   ],
+   "data": {
+    "kind": "jet",
+    "r": 0.03,
+    "h": 0.45
+   }
+  },
+  "bucket": {
+   "type": "marker",
+   "role": "vessel",
+   "at": [
+    [
+     1.95,
+     0.4,
+     0.0,
+     0
+    ]
+   ],
+   "data": {
+    "kind": "bucket",
+    "fill": 0.9,
+    "drink": "water"
+   }
+  },
+  "fetching": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     2.75,
+     0.1,
+     0.0,
+     -1.5707963
+    ],
+    [
+     0.0,
+     0.1,
+     2.75,
+     3.14159265
+    ]
+   ],
+   "data": {
+    "pose": "stand"
+   }
+  },
+  "bard": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -3.2,
+     0.1,
+     -3.0,
+     0.7
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1,
+    "gesture": "strum",
+    "tool": "oud",
+    "bard": true
+   }
+  },
+  "neighbour": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -3.0,
+     0.1,
+     3.0,
+     2.4
+    ]
+   ],
+   "data": {
+    "pose": "stand"
+   }
+  }
+ },
+ "build": [
+  "paving",
+  "fountain",
+  "pool",
+  "jet",
+  "bucket",
+  "fetching",
+  "bard",
+  "neighbour"
+ ]
+}

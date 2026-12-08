@@ -15,6 +15,7 @@
 // when an animal stands, so a stopped animal settles on straight legs.
 import * as THREE from "three";
 import { segmentFor } from "./banner.js";
+import { wrapPi } from "./num.js";
 
 const PAT = { leaf: 1, bark: 2, stripes: 3, bands: 4, spots: 5, wingspots: 6, scutes: 7, diamond: 8, scales: 17, rosettes: 18, twist: 19, barkH: 20, patches: 21, piebald: 22,   // (17: after the cloth ids)
               // strands (people.js): two colours down a plait or a fall of hair (9-14 were cloth, now clothes.js's fabrics)
@@ -338,22 +339,24 @@ export function compileDef(def) {
 //   ik: { upper, lower, side (+1 knee bends forward, -1 backward), foot (foot joint y below the body origin) }
 //   g: { stride, lift }  ph: this leg's phase  amp: stride amplitude 0..1  bob: the body's current bob
 //   hipY: the hip's y in body space
+// (-> [thigh, shin]: one array, reused -- read it before the next call; per leg per frame, it was garbage)
+const _lp = [0, 0];
 export function legPose(ik, g, ph, amp, bob, hipY, tip = 0, draw = 0) {
   const stride = g.stride * amp, lift = Math.max(0, Math.cos(ph)) * g.lift * amp;
   let dx = stride * Math.sin(ph), dy = ik.foot - hipY + lift - bob;
   if (draw) { const L0 = ik.upper + ik.lower; dx = dx * (1 - draw) + L0 * .18 * draw; dy = dy * (1 - draw) - L0 * .5 * draw; }   // (UPRIGHT: a foreleg drawn up off the ground, its paw hanging below the chest)
-  if (tip) { const c = Math.cos(tip), s = Math.sin(tip); [dx, dy] = [dx * c + dy * s, -dx * s + dy * c]; }   // (UPRIGHT: the body tipped up about the hips -- the foot's place turned back into its frame)
+  if (tip) { const c = Math.cos(tip), s = Math.sin(tip), x = dx; dx = x * c + dy * s; dy = -x * s + dy * c; }   // (UPRIGHT: the body tipped up about the hips -- the foot's place turned back into its frame)
   let d = Math.hypot(dx, dy);
   const upper = ik.upper, lower = ik.lower, reach = upper + lower - .005, fold = Math.abs(upper - lower) + .02;
   if (d > reach) { dx *= reach / d; dy *= reach / d; d = reach; }
   if (d < fold) { dx *= fold / Math.max(d, 1e-4); dy = d < 1e-4 ? -fold : dy * fold / d; d = fold; }   // (folded as tight as the leg goes: lying down, an.rest)
-  if (d < 1e-6) return [0, 0];
+  if (d < 1e-6) { _lp[0] = _lp[1] = 0; return _lp; }
   const a = (upper * upper - lower * lower + d * d) / (2 * d), h = Math.sqrt(Math.max(upper * upper - a * a, 0));
   const ux = dx / d, uy = dy / d;
   const kx = ux * a - uy * h * ik.side, ky = uy * a + ux * h * ik.side;
   const t1 = Math.atan2(kx, -ky);
   const t2 = Math.atan2(dx - kx, -(dy - ky)) - t1;
-  return [t1, t2];
+  _lp[0] = t1; _lp[1] = t2; return _lp;
 }
 
 // STANDING ON A SLOPE (display only, like the rest of the pose): a four-legged figure was posed level whatever it stood
@@ -517,14 +520,14 @@ export function writeAnimal(an, t, fA, fB, fC) {
     const c = an._cloth ??= { k: want, v: 0, yaw: an.rotY, t }, dt = Math.min(.1, Math.max(0, t - c.t));
     c.t = t;
     c.v += (TRAIL.w * TRAIL.w * (want - c.k) - 2 * TRAIL.zeta * TRAIL.w * c.v) * dt; c.k += c.v * dt;
-    const lag = ((c.yaw - an.rotY + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+    const lag = wrapPi(c.yaw - an.rotY);
     c.yaw = an.rotY + lag * Math.exp(-TRAIL.turn * dt);
     trailK = c.k; twist = Math.max(-TRAIL.maxTwist, Math.min(TRAIL.maxTwist, lag * TRAIL.twist));
   }
   if (an.hidden) _root.setPosition(an.position.x, -100, an.position.z);   // parked out of sight, position untouched
   for (let i = 0; i < parts.length; i++) {
     const p = parts[i];
-    let [rx, ry, rz] = p.baseRot, swayA = 0;   // (swayA: a tail root's sway, taken about its own axis below -- TAIL SWAY)
+    const br = p.baseRot; let rx = br[0], ry = br[1], rz = br[2], swayA = 0;   // (swayA: a tail root's sway, taken about its own axis below -- TAIL SWAY)
     if (an.down) {   // struck down: a part's fold, or a wing folded back and laid flat against the flank (Euler XYZ: the sweep back
       // about y, then turned down about x -- the span along the side, the wing's flat facing out; on its side, it lies over the body)
       if (p.fold) { rx += p.fold[0]; ry += p.fold[1]; rz += p.fold[2]; }
@@ -571,8 +574,8 @@ export function writeAnimal(an, t, fA, fB, fC) {
     if (p.ik && g) {
       if (p.ik.follow) rz += _lower[p.parentIdx] ?? 0;
       else {
-        const [t1, t2] = legPose(p.ik, g, phase + g.offsets[p.ik.leg] + (p.ik.phase || 0), amp, bob, p.pos[1] - rest - (fit ? fit.dy[p.ik.leg] : 0), up, up && p.ik.leg < 2 ? U.fold * an.upright : 0);   // (resting: the feet aimed as much higher as the body lies lower -- the legs fold under it)
-        rz += t1; _lower[i] = t2; thighs += t1; nThighs++;
+        const lp = legPose(p.ik, g, phase + g.offsets[p.ik.leg] + (p.ik.phase || 0), amp, bob, p.pos[1] - rest - (fit ? fit.dy[p.ik.leg] : 0), up, up && p.ik.leg < 2 ? U.fold * an.upright : 0);   // (resting: the feet aimed as much higher as the body lies lower -- the legs fold under it)
+        const t1 = lp[0]; rz += t1; _lower[i] = lp[1]; thighs += t1; nThighs++;
       }
     }
     if (fly && p.fl) {   // aloft (FLIGHT): the pose's own turns, the legs drawn toward their folded angles
@@ -597,8 +600,8 @@ export function writeAnimal(an, t, fA, fB, fC) {
       const sx = Math.sin(rx), cx = Math.cos(rx), sy = Math.sin(ry), cy = Math.cos(ry), sz = Math.sin(rz), cz = Math.cos(rz);
       const dx = sz * cy, dy = -cz * cx + sz * sy * sx, dz = -cz * sx - sz * sy * cx;   // (the part's length, -y, turned)
       const bend = Math.acos(Math.max(-1, Math.min(1, -dy))), turn = bend > 1e-4 ? Math.atan2(-dz, dx) : 0;
-      const [t0, t1] = p.hinge.turn, tc = Math.max(t0, Math.min(t1, turn)), [b0, b1] = p.hinge.bend;
-      rx = 0; ry = tc; rz = Math.max(b0, Math.min(b1, bend * Math.max(0, Math.cos(turn - tc))));
+      const T = p.hinge.turn, B = p.hinge.bend, tc = Math.max(T[0], Math.min(T[1], turn));
+      rx = 0; ry = tc; rz = Math.max(B[0], Math.min(B[1], bend * Math.max(0, Math.cos(turn - tc))));
     }
     if (swing) swing[i] = an.pose?.[i] ? 0 : rz;
     if (p.follow >= 0) rz += p.followK * Math.min(LIFT.max * Math.PI / 180, Math.max(0, swing[p.follow] - LIFT.from * Math.PI / 180));

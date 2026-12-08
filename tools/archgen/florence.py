@@ -446,4 +446,9 @@ parts["lantern roof"].update({"radius": "lanternR + 1.4", "head": {"profile": "t
 parts["lantern buttresses"].update({"low": -0.25, "high": 7.5, "top1": 10.5, "width": 1.15})
 add("lantern cross", {"type": "box", "width": 0.22, "length": 0.22, "height": 3.6, "atop": "lantern ball", "at": [[0, -0.2, "octZ", 0]], "_about": "the cross on the ball"}, after="lantern ball")
 add("lantern cross arm", {"type": "box", "width": 1.5, "length": 0.2, "height": 0.2, "atop": "lantern ball", "at": [[0, 2.0, "octZ", 0]]}, after="lantern cross")
+# (params of the first hand-made version that no part names any more -- the stairs and the dome's old sizes: the
+#  tools/archgen/deadparams.py lint)
+for k in ("domeT", "domeOculus", "tribOpenW", "stepRun", "stepRise", "flightRise", "stairOff", "drumStairR", "domeStairR",
+          "stairFlightRise", "domeFlightRise", "galleryFlightRise", "campStorey", "flightW"):
+    P.pop(k, None)
 open(p, "w").write(json.dumps(d, indent=2) + "\n")

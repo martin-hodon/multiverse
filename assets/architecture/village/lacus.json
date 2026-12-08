@@ -1,0 +1,246 @@
+{
+ "name": "Lacus",
+ "_about": "THE LACUS (2026-12-01): a Roman street fountain, the square's in a Roman town (periods.json town `fountain`: village/lacus; the Greek town has its own, village/krene) -- four great slabs of stone set on edge round a basin, a pillar at its head with a carved face, water running from its mouth into the basin; 8 x 8 paving as the village fountain's",
+ "era": "-600-600",
+ "region": "the Roman and Greek world",
+ "params": {
+  "detail": 4,
+  "footW": 9,
+  "footD": 9,
+  "square": 4
+ },
+ "parts": {
+  "paving": {
+   "type": "box",
+   "width": 8,
+   "length": 8,
+   "height": 0.1,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "basin slabs long": {
+   "type": "box",
+   "width": 2.2,
+   "length": 0.22,
+   "height": 0.85,
+   "at": [
+    [
+     0,
+     0.1,
+     -0.69,
+     0
+    ],
+    [
+     0,
+     0.1,
+     0.69,
+     0
+    ]
+   ]
+  },
+  "basin slabs end": {
+   "type": "box",
+   "width": 0.22,
+   "length": 1.16,
+   "height": 0.85,
+   "at": [
+    [
+     -0.99,
+     0.1,
+     0,
+     0
+    ],
+    [
+     0.99,
+     0.1,
+     0,
+     0
+    ]
+   ]
+  },
+  "basin floor": {
+   "type": "box",
+   "width": 1.76,
+   "length": 1.16,
+   "height": 0.1,
+   "at": [
+    [
+     0,
+     0.1,
+     0,
+     0
+    ]
+   ]
+  },
+  "pillar": {
+   "type": "box",
+   "width": 0.4,
+   "length": 0.4,
+   "height": 1.45,
+   "at": [
+    [
+     -1.3,
+     0.1,
+     0,
+     0
+    ]
+   ]
+  },
+  "face": {
+   "type": "box",
+   "width": 0.06,
+   "length": 0.28,
+   "height": 0.32,
+   "at": [
+    [
+     -1.07,
+     1.0,
+     0,
+     0
+    ]
+   ]
+  },
+  "spout": {
+   "type": "box",
+   "width": 0.14,
+   "length": 0.05,
+   "height": 0.05,
+   "at": [
+    [
+     -1.0,
+     1.08,
+     0,
+     0
+    ]
+   ]
+  },
+  "pool": {
+   "type": "marker",
+   "role": "flow",
+   "at": [
+    [
+     0,
+     0.8,
+     0,
+     0
+    ]
+   ],
+   "data": {
+    "kind": "sheet",
+    "r": 0.88,
+    "h": 0.58
+   }
+  },
+  "jet": {
+   "type": "marker",
+   "role": "flow",
+   "at": [
+    [
+     -0.9,
+     0.8,
+     0,
+     0
+    ]
+   ],
+   "data": {
+    "kind": "jet",
+    "r": 0.03,
+    "h": 0.28
+   }
+  },
+  "bucket": {
+   "type": "marker",
+   "role": "vessel",
+   "at": [
+    [
+     0.9,
+     0.95,
+     0.75,
+     0
+    ]
+   ],
+   "data": {
+    "kind": "bucket",
+    "fill": 0.9,
+    "drink": "water"
+   }
+  },
+  "fetching": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     0.6,
+     0.1,
+     1.2,
+     3.14159265
+    ],
+    [
+     1.6,
+     0.1,
+     0,
+     -1.5707963
+    ]
+   ],
+   "data": {
+    "pose": "stand"
+   }
+  },
+  "bard": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -3.4,
+     0.1,
+     -1.3,
+     0
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1,
+    "gesture": "strum",
+    "tool": "lute",
+    "bard": true
+   }
+  },
+  "neighbour": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -2.9,
+     0.1,
+     -2.6,
+     -0.7853982
+    ]
+   ],
+   "data": {
+    "pose": "stand"
+   }
+  }
+ },
+ "build": [
+  "paving",
+  "basin slabs long",
+  "basin slabs end",
+  "basin floor",
+  "pillar",
+  "face",
+  "spout",
+  "pool",
+  "jet",
+  "bucket",
+  "fetching",
+  "bard",
+  "neighbour"
+ ]
+}

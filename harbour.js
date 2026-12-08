@@ -10,12 +10,14 @@
 //   createHarbourLife(H, o)   after the freight: the ships, their berths and lanes, the dock hands
 // docs/world.md "The harbour in the game".
 import * as THREE from "three";
-import { layoutPort, portCulture } from "./port.js";
+import { layoutPort, portCulture, norm, toWorld } from "./port.js";
 import { archBuilding, buildBuilding, itemGroup, itemGeometry, itemMaterial } from "./architecture.js";
 import { ASSETS } from "./catalogue.js";
 import { laneFrom } from "./paths.js";
+import { pickWeighted, rng1 as rnd } from "./rng.js";
 import { createWakes } from "./wakes.js";
-import { setDryHulls } from "./seawater.js";
+import { setDryHull, DRY_HULLS } from "./seawater.js";
+import { angDiff, smooth01 as smooth } from "./num.js";
 
 // moored / under way: how many at the start; speed m/s; stay: s a ship lies at its berth at least; away: s a ship is
 // gone over the horizon before it comes back; every: s between ships coming in; hands: the dock hands; road: the street's
@@ -25,12 +27,6 @@ export const PORT_LIFE = { moored: [2, 4], under: [1, 3], speed: { sail: 2.4, oa
                            hands: 3, road: 3, fade: 14, green: 10, slots: 8, apron: { sink: .07, edge: 2 },
                            berth: { depth: 2.4, reach: 9, fade: 6 } };   // (the bed dredged before a quay: m under the water, m out, m back up)
 
-const rnd = (seed) => { let a = (seed >>> 0) || 1; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
-const norm = ([x, z]) => { const l = Math.hypot(x, z) || 1; return [x / l, z / l]; };
-// a piece's local (x, z) in the world, turned by the engine's yaw (rotation.y: local +x -> (cos, -sin), +z -> (sin, cos))
-const toWorld = (o, yaw, x, z) => [o[0] + x * Math.cos(yaw) + z * Math.sin(yaw), o[1] - x * Math.sin(yaw) + z * Math.cos(yaw)];
-const angDiff = (a, b) => ((b - a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
-const smooth = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 
 // ---- PLAN: before the roads (the street is one) and the ground (the pads are flat zones) -----------------------------
 // o: { SEA, areas (MAP.areas: [0] the town), period, dress, seed, flatZones (ground.js, by reference), naturalH,
@@ -193,7 +189,7 @@ export function createHarbourLife(H, { scene, SEA, freight, period, dress, seed 
   const R = rnd(seed * 131 + 7), between = ([a, b]) => a + R() * (b - a), betweenN = ([a, b]) => a + Math.floor(R() * (b - a + 1));
   const styles = typeof dress === "string" ? [dress] : Object.keys(dress ?? {});
   const CK = T.cultures?.[period] ? period : styles.find((k) => k && T.cultures?.[k]) ?? "default", C = T.cultures?.[CK] ?? {};
-  const pickW = (list) => { const tot = list.reduce((s, [, w]) => s + w, 0); let x = R() * tot; for (const [id, w] of list) if ((x -= w) < 0) return id; return list[0]?.[0]; };
+  const pickW = (list) => pickWeighted(R, list);
   const P = H.port, level = P.waterY, quayTop = P.quayTop, Q = { style: "stone", ...(H.culture.quay ?? {}) };
   const reach = Q.reach ?? (Q.style === "steps" ? 4.6 : .3);
   const lane = SEA.lanes?.[0] ?? null, lanePts = lane?.pts ?? [];
@@ -513,8 +509,9 @@ export function createHarbourLife(H, { scene, SEA, freight, period, dress, seed 
     nextIn -= dt;
     if (nextIn <= 0 && lane?.closed) for (const S of ships) if (S.state === "going" && S.end === "lap" && S.s > 10 && tryIn(S)) break;
     for (const S of ships) if (S.state !== "gone") pose(S, t);
-    // (the water cut out inside each hull afloat: seawater.js setDryHulls)
-    setDryHulls(ships.filter((S) => S.state !== "gone").map((S) => ({ x: S.x, z: S.z, yaw: S.yaw, a: S.dry[0], b: S.dry[1] })));
+    // (the water cut out inside each hull afloat: seawater.js setDryHull, written in place)
+    { let k = 0; for (const S of ships) if (S.state !== "gone" && k < DRY_HULLS) setDryHull(k++, S.x, S.z, S.yaw, S.dry[0], S.dry[1]);
+      for (; k < DRY_HULLS; k++) setDryHull(k, 0, 0, 0, 0, 0); }
     wakes.update(t, dt, { surface: surfaceAt, camera });
   }
   function tryIn(S) {

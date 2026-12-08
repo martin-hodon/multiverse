@@ -1,86 +1,556 @@
 {
  "name": "Hogan",
- "_about": "The hogan: eight walls of logs, the roof corbelled inward in rings and covered with earth, the door to the east, the smoke hole over the fire (the Southwest (Navajo), 1500-1900)",
- "era": "1500-1900",
- "region": "the Southwest (Navajo)",
+ "_about": "The Navajo hogan: eight walls of logs laid up crib-fashion, the roof corbelled inward in rings and covered thick with earth, the door to the east to meet the dawn, the smoke hole over the fire -- the sheepskins round the walls, the head of the family's at the west facing the door; the women's side south with the upright loom and the rug on it, the water jars, the flour; the men's side north with the trunk and the cradleboard (the Southwest (Navajo), 1500-1900)",
  "params": {
   "detail": 4
  },
+ "era": "1500-1900",
+ "region": "the Southwest (Navajo)",
+ "build": [
+  "walls",
+  "door",
+  "floor",
+  "interior",
+  "corbel course",
+  "roof",
+  "fire stones",
+  "fire",
+  "kettle 1",
+  "cooking-pot 1",
+  "place 1",
+  "place 2",
+  "place 3",
+  "pallet 1",
+  "pallet 2",
+  "pallet 3",
+  "loom posts",
+  "loom beams",
+  "rug on the loom",
+  "weaver's place",
+  "basket 1",
+  "storage-jar 1",
+  "storage-jar 2",
+  "sack-standing 1",
+  "plank-chest 1",
+  "cradleboard",
+  "door marker",
+  "rug 1"
+ ],
  "parts": {
   "walls": {
-   "type": "enclosure",
-   "plan": {
-    "sides": 8,
-    "radius": 3.0
-   },
-   "thickness": 0.35,
+   "type": "ring",
+   "count": 8,
+   "y": 0,
+   "place": [
+    [
+     0,
+     0,
+     0,
+     1.5708
+    ]
+   ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 3.0,
+   "rInner": 2.65,
    "height": 1.6,
-   "openings": [],
-   "faces": {
-    "0": [
-     {
-      "at": 0,
-      "width": 0.9,
-      "sill": 0,
-      "springing": 1.5,
-      "head": {
-       "profile": "flat"
-      }
-     }
+   "at": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "door": {
+   "type": "ring",
+   "count": 8,
+   "y": 0,
+   "place": [
+    [
+     0,
+     0,
+     0,
+     1.5708
+    ]
+   ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 3.0,
+   "rInner": 2.65,
+   "height": 1.6,
+   "at": [
+    0
+   ],
+   "opening": {
+    "at": 0,
+    "width": 0.9,
+    "sill": 0,
+    "springing": 1.45,
+    "head": {
+     "profile": "flat"
+    }
+   }
+  },
+  "floor": {
+   "type": "ring",
+   "count": 8,
+   "y": 0,
+   "place": [
+    [
+     0,
+     0,
+     0,
+     1.5708
+    ]
+   ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 2.65,
+   "rInner": 0.05,
+   "height": 0.03
+  },
+  "interior": {
+   "type": "interior",
+   "plan": {
+    "points": [
+     [
+      0.0,
+      2.6
+     ],
+     [
+      1.8385,
+      1.8385
+     ],
+     [
+      2.6,
+      0.0
+     ],
+     [
+      1.8385,
+      -1.8385
+     ],
+     [
+      0.0,
+      -2.6
+     ],
+     [
+      -1.8385,
+      -1.8385
+     ],
+     [
+      -2.6,
+      -0.0
+     ],
+     [
+      -1.8385,
+      1.8385
+     ]
     ]
    },
+   "height": 2.6,
    "at": [
     [
      0,
      0,
      0,
-     0
+     0.0
+    ]
+   ]
+  },
+  "corbel course": {
+   "type": "ring",
+   "count": 8,
+   "y": 1.6,
+   "place": [
+    [
+     0,
+     0,
+     0,
+     1.5708
     ]
    ],
-   "glass": false
+   "solid": true,
+   "glass": false,
+   "rOuter": 3.45,
+   "rInner": 2.65,
+   "height": 0.2,
+   "_about": "the first course of the roof's logs, jutting out over the walls"
   },
   "roof": {
    "type": "dome",
    "sides": 8,
-   "radius": 3.6,
-   "thickness": 0.45,
+   "radius": 3.45,
+   "thickness": 0.18,
    "head": {
     "profile": "segmental",
-    "rise": 1.5,
+    "rise": 2.1,
     "seg": 6
    },
    "cap": false,
+   "oculus": 0.35,
    "at": [
     [
      0,
+     1.8,
      0,
-     0,
-     0
+     1.5708
     ]
-   ],
-   "oculus": 0.35,
-   "seat": "walls"
+   ]
   },
-  "hearth": {
+  "fire stones": {
+   "type": "box",
+   "width": 0.8,
+   "length": 0.8,
+   "height": 0.1,
+   "at": [
+    [
+     0.0,
+     0.03,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "fire": {
    "type": "marker",
    "role": "fire",
    "at": [
     [
      0,
+     0.13,
      0,
-     0,
-     0
+     0.0
     ]
    ],
    "data": {
-    "r": 0.25,
-    "h": 0.5
+    "r": 0.22,
+    "h": 0.45
+   }
+  },
+  "kettle 1": {
+   "type": "item",
+   "item": "items/tableware/kettle",
+   "at": [
+    [
+     0.28,
+     0.13,
+     -0.22,
+     0
+    ]
+   ],
+   "seed": 1,
+   "solid": false
+  },
+  "cooking-pot 1": {
+   "type": "item",
+   "item": "items/tableware/cooking-pot",
+   "at": [
+    [
+     -0.62,
+     0.03,
+     -0.35,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "place 1": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -0.3591,
+     0.08,
+     -0.9867,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 6.6322512
+   }
+  },
+  "place 2": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -1.05,
+     0.08,
+     -0.0,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 7.8539816
+   }
+  },
+  "place 3": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -0.3591,
+     0.08,
+     0.9867,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 9.0757121
+   }
+  },
+  "pallet 1": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     -1.8489,
+     0.03,
+     0.0646,
+     4.7473
+    ]
+   ],
+   "seed": 1,
+   "params": {
+    "l": 1.5,
+    "w": 0.7
+   }
+  },
+  "pallet 2": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     -0.9804,
+     0.03,
+     1.5689,
+     5.7247
+    ]
+   ],
+   "seed": 2,
+   "params": {
+    "l": 1.5,
+    "w": 0.7
+   }
+  },
+  "pallet 3": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     0.6327,
+     0.03,
+     1.7384,
+     0.3491
+    ]
+   ],
+   "seed": 3,
+   "params": {
+    "l": 1.5,
+    "w": 0.7
+   }
+  },
+  "loom posts": {
+   "type": "column",
+   "radius": 0.05,
+   "height": 1.95,
+   "sides": 6,
+   "at": [
+    [
+     -0.3339,
+     0.03,
+     -1.7178,
+     0.0
+    ],
+    [
+     -1.5,
+     0.03,
+     -0.9013,
+     0.0
+    ]
+   ]
+  },
+  "loom beams": {
+   "type": "box",
+   "width": 1.55,
+   "length": 0.07,
+   "height": 0.07,
+   "at": [
+    [
+     -0.917,
+     0.15,
+     -1.3096,
+     3.7525
+    ],
+    [
+     -0.917,
+     1.83,
+     -1.3096,
+     3.7525
+    ]
+   ]
+  },
+  "rug on the loom": {
+   "type": "box",
+   "width": 1.3,
+   "length": 0.02,
+   "height": 1.45,
+   "at": [
+    [
+     -0.917,
+     0.22,
+     -1.3096,
+     3.7525
+    ]
+   ],
+   "solid": false
+  },
+  "weaver's place": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -0.6596,
+     0.03,
+     -0.942,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 10.0356432
+   }
+  },
+  "basket 1": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "at": [
+    [
+     -1.2235,
+     0.03,
+     -0.5705,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "storage-jar 1": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
+   "at": [
+    [
+     1.7171,
+     0.03,
+     -1.2939,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "storage-jar 2": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
+   "at": [
+    [
+     1.2637,
+     0.03,
+     -1.7394,
+     0
+    ]
+   ],
+   "seed": 2
+  },
+  "sack-standing 1": {
+   "type": "item",
+   "item": "items/tools/sack-standing",
+   "at": [
+    [
+     0.7867,
+     0.03,
+     -1.9471,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "plank-chest 1": {
+   "type": "item",
+   "item": "items/furniture/plank-chest",
+   "at": [
+    [
+     1.6961,
+     0.03,
+     1.0598,
+     4.1539
+    ]
+   ],
+   "seed": 1
+  },
+  "cradleboard": {
+   "type": "box",
+   "width": 0.4,
+   "length": 0.04,
+   "height": 0.95,
+   "at": [
+    [
+     2.2083,
+     0.03,
+     -0.8037,
+     1.9199
+    ]
+   ],
+   "lean": {
+    "deg": 15,
+    "toward": [
+     0.9397,
+     -0.342
+    ],
+    "at": [
+     2.2083,
+     0.03,
+     -0.8037
+    ]
+   }
+  },
+  "door marker": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     2.825,
+     0,
+     0.0,
+     1.5708
+    ]
+   ],
+   "data": {
+    "w": 0.9,
+    "h": 1.45
+   }
+  },
+  "rug 1": {
+   "type": "item",
+   "item": "items/furniture/rug",
+   "solid": false,
+   "at": [
+    [
+     1.0,
+     0.03,
+     0.5,
+     0.3
+    ]
+   ],
+   "params": {
+    "style": "woven",
+    "l": 1.2,
+    "w": 0.8
    }
   }
- },
- "build": [
-  "walls",
-  "roof",
-  "hearth"
- ]
+ }
 }

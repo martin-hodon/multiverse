@@ -1,0 +1,383 @@
+{
+ "name": "Fire lookout",
+ "_about": "THE FIRE LOOKOUT (2026-12-01): a Japanese town's hinomi-yagura, its second civic building after the sento (periods.json town `civic`; town.js) -- four tall posts tied every two metres, a ladder straight up the front to the lookout platform at 8 m with its rail, a little pyramid roof over it and the alarm bell (hanshō) hung from its beam: the watchman scans the roofs of a town of wood and rings out the fire; the fire buckets stacked at its foot",
+ "era": "1650-1900",
+ "region": "Japan",
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "base": {
+   "type": "box",
+   "width": 3.0,
+   "length": 3.0,
+   "height": 0.12,
+   "walked": true,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "posts": {
+   "type": "column",
+   "radius": 0.11,
+   "height": 10.2,
+   "sides": 8,
+   "at": [
+    [
+     -0.9,
+     0,
+     -0.9,
+     0
+    ],
+    [
+     -0.9,
+     0,
+     0.9,
+     0
+    ],
+    [
+     0.9,
+     0,
+     -0.9,
+     0
+    ],
+    [
+     0.9,
+     0,
+     0.9,
+     0
+    ]
+   ]
+  },
+  "ties": {
+   "type": "box",
+   "width": 1.8,
+   "length": 0.08,
+   "height": 0.1,
+   "at": [
+    [
+     0,
+     2.0,
+     0.9,
+     0
+    ],
+    [
+     0,
+     2.0,
+     -0.9,
+     0
+    ],
+    [
+     0,
+     4.0,
+     0.9,
+     0
+    ],
+    [
+     0,
+     4.0,
+     -0.9,
+     0
+    ],
+    [
+     0,
+     6.0,
+     0.9,
+     0
+    ],
+    [
+     0,
+     6.0,
+     -0.9,
+     0
+    ]
+   ]
+  },
+  "side ties": {
+   "type": "box",
+   "width": 0.08,
+   "length": 1.8,
+   "height": 0.1,
+   "at": [
+    [
+     0.9,
+     2.0,
+     0,
+     0
+    ],
+    [
+     -0.9,
+     2.0,
+     0,
+     0
+    ],
+    [
+     0.9,
+     4.0,
+     0,
+     0
+    ],
+    [
+     -0.9,
+     4.0,
+     0,
+     0
+    ],
+    [
+     0.9,
+     6.0,
+     0,
+     0
+    ],
+    [
+     -0.9,
+     6.0,
+     0,
+     0
+    ]
+   ]
+  },
+  "platform": {
+   "type": "box",
+   "width": 2.4,
+   "length": 2.4,
+   "height": 0.1,
+   "walked": true,
+   "at": [
+    [
+     0,
+     8.0,
+     0,
+     0
+    ]
+   ]
+  },
+  "rails": {
+   "type": "box",
+   "width": 2.4,
+   "length": 0.06,
+   "height": 0.06,
+   "at": [
+    [
+     0,
+     9.0,
+     -1.17,
+     0
+    ]
+   ]
+  },
+  "side rails": {
+   "type": "box",
+   "width": 0.06,
+   "length": 2.4,
+   "height": 0.06,
+   "at": [
+    [
+     -1.17,
+     9.0,
+     0,
+     0
+    ],
+    [
+     1.17,
+     9.0,
+     0,
+     0
+    ]
+   ]
+  },
+  "rail posts": {
+   "type": "box",
+   "width": 0.06,
+   "length": 0.06,
+   "height": 1.0,
+   "at": [
+    [
+     -1.17,
+     8.1,
+     -1.17,
+     0
+    ],
+    [
+     -1.17,
+     8.1,
+     1.17,
+     0
+    ],
+    [
+     1.17,
+     8.1,
+     -1.17,
+     0
+    ],
+    [
+     1.17,
+     8.1,
+     1.17,
+     0
+    ]
+   ]
+  },
+  "bell beam": {
+   "type": "box",
+   "width": 2.1,
+   "length": 0.12,
+   "height": 0.14,
+   "at": [
+    [
+     0,
+     10.0,
+     0,
+     0
+    ]
+   ]
+  },
+  "bell": {
+   "type": "item",
+   "item": "items/tools/bell",
+   "solid": false,
+   "params": {
+    "r": 0.25
+   },
+   "at": [
+    [
+     0,
+     9.5,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "roof": {
+   "type": "roof",
+   "form": "pyramid",
+   "width": 2.8,
+   "length": 2.8,
+   "pitch": 35,
+   "overhang": 0.2,
+   "at": [
+    [
+     0,
+     10.2,
+     0,
+     0
+    ]
+   ]
+  },
+  "ladder": {
+   "type": "item",
+   "item": "items/tools/ladder",
+   "solid": false,
+   "params": {
+    "style": "wood",
+    "n": 28,
+    "lean": 0
+   },
+   "at": [
+    [
+     0,
+     0.12,
+     1.02,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "watchman": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     0.3,
+     8.1,
+     -0.5,
+     0
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  },
+  "fireman": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     1.2,
+     0.12,
+     1.4,
+     3.14159265
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  },
+  "buckets": {
+   "type": "item",
+   "item": "items/tools/bucket",
+   "solid": false,
+   "at": [
+    [
+     -1.05,
+     0.12,
+     1.05,
+     0,
+     0,
+     0
+    ],
+    [
+     -1.05,
+     0.12,
+     0.75,
+     0,
+     0,
+     0
+    ],
+    [
+     -0.75,
+     0.12,
+     1.05,
+     0,
+     0,
+     0
+    ],
+    [
+     -0.9,
+     0.59,
+     0.9,
+     0,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "build": [
+  "base",
+  "posts",
+  "ties",
+  "side ties",
+  "platform",
+  "rails",
+  "side rails",
+  "rail posts",
+  "bell beam",
+  "bell",
+  "roof",
+  "ladder",
+  "watchman",
+  "fireman",
+  "buckets"
+ ]
+}

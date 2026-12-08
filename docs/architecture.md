@@ -139,14 +139,12 @@ shops, inn, church, walls, towers, gatehouses, longhouses -- are component-engin
 (`assets/architecture/village`, written by `tools/archgen/village.py` and `riverside.py`), laid out and finished by
 `town.js` and the demo (docs/world.md, docs/arch.md). So are the landmarks, Caerphilly and Versailles among them.
 
-`architecture.js` still holds two parameterized generators — `amphitheatre` (its colliders) and the unused
-`gothicCathedral` — that emit a richer part vocabulary (`box`, `cyl`, `arch`,
-`spandrel`, `hwall` = wall with real cut openings, `capsule`, `gable`; a part
-with `collide: false` is drawn but never blocks, one with `render: false`
-blocks but is never drawn -- the level stand-ins under a sloped
-handrail) consumed by
-`buildBuilding`. Real dimensions, restrained-to-bold polychromy per era, and
-procedural shader patterns instead of textures. Each generator also returns:
+The hand-written generators (`amphitheatre`, `gothicCathedral`, the part-list `furniture`) were removed on
+2026-11-24: every building is a definition now, and the colosseum's crowd and sand are read from its own
+(`colosseum()`). `buildBuilding` still consumes the richer part vocabulary they used (`box`, `cyl`, `arch`,
+`spandrel`, `hwall` = wall with real cut openings, `capsule`, `gable`; a part with `collide: false` is drawn but
+never blocks, one with `render: false` blocks but is never drawn -- the level stand-ins under a sloped handrail):
+archBuilding's buildings are drawn through it. Each building returned has:
 
 - `footprint` — for town layout, terrain flattening and tree exclusion
 - `floorY(x, z)` — walkable floor heights (multi-storey: an array), including
@@ -200,7 +198,325 @@ owner and no second copy:
   the freight carts' stops, goods riding moving floors
 - `weather.js` -- `createWeather(scene)`: the rain and snow curtains
 - `geom.js` -- the vector maths and the aim rotation the generators share
-- people's seating goes through `sitAt` / `rideAt` from `people.js`
+- `num.js` -- `clamp`, `lerp`, `smoothstep(a, b, x)` and `smooth01(u)`, the scalar one-liners a dozen modules wrote again (2026-11-25: skysteeds,
+  pterosaurs, haulout, sealife, plants/bake, plants/grow, plants/mesh, mapgen, sea now import them; dsp.js and
+  landscape/core.js re-export them, so their importers are unchanged). Not used by the sources the startup cache
+  hashes (pregen.js SECTIONS: greek/figure.js, hair.js, jewelry.js; the baked shapes' sharp.js), which keep their own
+  copies: an edit there throws that cache away. dsp.js's clamp was `min(b, max(a, v))`, which differs only for
+  inverted bounds; none of its calls has them (instruments.js's range +-12: every range spans 26 semitones or more)
+  Second pass (same day): the smooth steps of pterosaurs, sealife, haulout, clouds, skysteeds, burrows, tract/synth
+  and tract/planner come from num.js too, imported under their old local names (`ss`, `smoothstep01`, `smooth`), and
+  the 3D cross products of manes.js, bodyspec.js and arch/truss.js (and truss's `sub`) from geom.js's `vCross` /
+  `vSub`. Left as they were: truss's `unit` (geom.js `vNorm` multiplies by 1/l, not divides: the last bit can
+  differ), bodyspec's any-length `sub`, and the `isPlain` / `isObj` checks of four modules (not numbers; one line).
+  Third pass (2026-11-30): num.js also has `TAU`, `DEG` and `wrapPi(v)` / `angDiff(a, b)` -- the angle brought into
+  [-pi, pi), written out in 25 places (companion, tag, pasture, clothes, clipcheck, cursornav, freight, skeleton, burrows,
+  perchers, skysteeds, pterosaurs, sealife, harbour and seven in index.html; bit-identical: `b - a + PI` is
+  `(b - a) + PI`, checked over 1e6 angles), and the turn limits are `clamp(dh, -R * dt, R * dt)`. rng.js has
+  `hash2u` (haulout's and sealife's spot hash; pterosaurs' offset one is a different sky, kept); harbour.js takes
+  `rng1`, `norm`, `toWorld` (port.js exports them) and num's `smooth01` instead of its copies; every module imports
+  `rng` from rng.js (flora.js no longer re-exports it). Left: haulout's `angTo` and the atan2 wraps (they round
+  differently at +-pi), mapgen's unclamped smoothstep.
+- `rigid2d.js` -- the cars' and street props' contacts (`corners`, `boxes`, `boxDisc`, `impulse` with fixed bodies
+  as flags, not a copy at 1e9 kg made per contact): pure, out of driving.js createTraffic (2026-11-30;
+  build/drivecheck.mjs prints the same numbers); its night lights' quads are written number by number (no spread
+  arrays or cloned vectors a quad: the halos' corners checked equal over 2e5 random ones). geom.js `vLerp` (any
+  length) is winged's and dragons' `lerp`
+- people's seating goes through `sitAt` / `rideAt` from `people.js`; its poses are module-level functions
+  (`armPose`, `seatPose`, `restPose`, 2026-11-30: makePerson 615 -> 439 lines, its output identical over 800 people)
+- `archmat.js`'s building fragment is assembled from one chunk a kind of pattern (`pomChunk`, `flatChunk`,
+  `woodChunk`, `cropChunk`, `dotChunk`), the ids named (`WOOD`, `flatPat`, `isFloor`, `cropPat`, `dotPat`) and the
+  crops' and fruit's numbers in tables (`GRAIN`, `DOTS`); archFragSource 205 -> 26 lines, its WGSL byte-identical
+  over all 336 variants (2026-11-30)
+
+CHECKS WITHOUT A BROWSER (2026-11-30; the game needs ~2.3 GB and a GPU): `build/nodeenv.mjs` gives node the page's
+world -- three from build/vendor, fetch reading the repository, inert canvases -- so the modules load and build there:
+`node build/linkcheck.mjs` imports every root module and index.html's module (a name imported that is not exported,
+one bound twice, a missing file: FAIL; 183 of 192 also run clean). The species build too (species.js `A(name)`), and
+`makePerson` -- compare its JSON over seeds x kinds x poses before and after a change.
+  build/towncheck.mjs (2026-12-01): every period's town planned in node (planTown on a flat stand-in river, with and
+  without the outer farms) -- FAIL where two sites' footprints overlap or a way runs more than 1 m inside a footprint
+  (the ring's pieces meet by design, the streets pass its gates, a way ending inside a site is its own way in). It found
+  the period farmhouses (domus, siheyuan, haveli) set back by a longhouse's breadth, the farm track through them.
+  WHERE A TOWN'S PLANNING TIME GOES (measured 2026-12-01, node, seed 7): 0.25-2 s a period (modern 1.5, industrial 1.2,
+  ottoman 1.2, the town of no period 2.1), nearly all archBuilding -- 860 calls over the 15 towns, ~10 s, and of that
+  architecture.js wallCells alone ~4.6 s (then solid.js heightOver / upFacing). No call repeats within a town (one, 8 ms):
+  planTown's caches (streetBuilders, BUILDINGS) already hold. Same calls across towns ~1.85 s -- the check's cost
+  only, a game plans one town. So the lever is wallCells itself (architecture.js, hashed into pregen: not touched here);
+  the most-built: gable-house 65 calls, jettied-house 46, wall-tower 98, wall 168 (each wall piece its own length).
+  tools/newasset.py tidies floats to 10 significant digits (2026-12-01: a generator's 2.1999999999999997 is written
+  2.2; 3.14159265 kept). The 1403 such values already in 137 assets are left: a floor(x / step) can count them
+  differently, and nothing short of rebuilding every asset would prove a sweep harmless.
+  A RING OF COPIES is `spiral` with no `dy` (2026-12-01): { count, radius, turn, turns, x, z, y } -- copy k at angle
+  a = turn + k x 2 pi x turns / count from +z toward +x, at (x + r sin a, z + r cos a), turned by a: its own +x runs
+  along the tangent, its own +z outward (a radial blade: `length` the blade, `width` its thickness). Seven of eight
+  faces: count 7, turns 7/8. The bandstand's columns and rails and the asbad's 18 blades (three parts, one a rotor)
+  are written so now instead of a script's list of numbers -- rails and blades placed the same to the millimetre,
+  the columns each turned to face outward.
+  A square frame is one `ring` part (count 4, polygon, solid; rOuter / rInner = half-side x sqrt 2, the corners'
+  radii; the sides face the axes): the stepwell's terraces, 2026-12-01 -- not four boxes a frame.
+  town.js farmPlots / buildFarmBuildings (2026-12-01): out of planTown (~390 lines) -- which plots a period's farms
+  hold (layout less `without`, `farm` swaps, the orchard grove) and the farm buildings into BUILDINGS (in their order:
+  the yards' fences draw from the town's rng). periodcheck judges the kin by farmPlots, the code the town lays out by,
+  not a copy of it. Proven by a snapshot of planTown's whole output (sites, routes, flats, left, frame, BUILDINGS' keys)
+  for every period x outer farms or not x two seeds, before and after: byte-identical -- the way to refactor planTown.
+  Then streetBuilders(period, S): the dwelling / civic / workshop definitions turned to their street, one cache --
+  identical again. What is left in planTown (the rows, the inn, the trades, the wall ring, the streets, the cemetery)
+  lives on its closures (place, room, key, sites, the frame's numbers): a split there wants a town object, not helpers.
+  NO TACK (2026-12-01, for the owner): riders sit bareback -- no saddle, bridle or harness item anywhere (species.js
+  `saddle` is only the seat's place). A saddle set on the mount by its seat would want a look in the game.
+  CARRIAGES THAT NEVER DRIVE (2026-12-01, for the owner): items/modern/carriages -- hansom, gig, brougham, omnibus,
+  stagecoach, the steam fire engine (1850-1920) -- stand only in the fire station; the industrial period's roads carry
+  freight carts alone (index.html nCarts; cars only where periods.json `vehicles`). Driving them needs carts.js / driving.js
+  to take a carriage and its horses, and a look in the game.
+  TOWN PLANNING TIME (profiled 2026-12-01, towncheck medieval + greek): planTown 2.96 s, archBuilding 2.77 s of it,
+  wallCells (architecture.js, hashed) 1.47 s self -- the one place left worth speeding up.
+  A PERIOD STILL MISSING (2026-12-01, for the owner): no period before the Bronze Age's Egypt in Europe -- an IRON AGE
+  (Celtic) one would stand on what is there: dwellings/roundhouse (-800--100) and crannog, the farm kin as they are,
+  ring false or a timber palisade; still wanting its own dress and guard (people's garments), a shrine (a stone circle,
+  a village asset) and two civic buildings (a granary on posts, a smithy-hall). Not added in the loop: a period is one
+  more draw in periods.json's weights, so every world seed's period after it would change.
+  LANDMARKS STILL MISSING (surveyed 2026-12-01; for the owner to take up): Stonehenge (the only prehistoric one), the
+  Great Wall, Petra, Machu Picchu, Sagrada Familia, the Statue of Liberty, Neuschwanstein, Mont-Saint-Michel, Tower
+  Bridge, the Sydney Opera House, the Potala. (Present under other names: giza, pisa, kinkakuji, parliament.) Not
+  added in the improvement loop: a landmark is imported and listed in architecture.js (ARCH_DOCS, FINISHES,
+  LANDMARKS, its style), which is hashed into pregen -- adding one changes that hash.
+  THE ASSETS ON DISK (build/nodeenv.mjs, 2026-12-01): assetKeys(sub, { deep }), readAsset(key), assetBank(sub) -- the
+  one walk over assets/ for the checks that read the JSON as it stands; spot, itemcost, doorcheck, roofcheck and
+  ringcheck use them, and since the same day furnishcheck, faunacheck (both: output byte-identical before and after) and
+  finishcheck (its patterns and finishes lists).
+  finishcheck and THE MINE (2026-12-01): a mine finish names the parts of both of mine.js's shapes -- the catalogue's
+  shaft head and the hillside ADIT the game drives where the land rises (tools/archgen/mine.mjs writes it so) -- so the
+  check takes the names of both, each assembled with the finish's own ore: copper and silver now 0 names answering to
+  nothing (17 before, all the adit's); salt 22, the timber sets a salt mine has none of (`when: TIMBERED`), kept as the
+  generator's one list for every ore.
+  build/materialcheck.mjs (2026-12-01): every material an item names a colour, its own role or the library's; 582
+  items, instant; `material` in build/checks.mjs (13 checks). See docs/items.md LIMESTONE, SANDSTONE.
+  ITEM BOUNDS: buildItem returns `bounds` { lo, hi } -- measure with it (tools/archgen/bounds.mjs prints them as JSON;
+  it and tools/modern/itest.mjs are on assetBank since 2026-12-01, output identical). Surveyed 2026-12-01: 14 furniture,
+  games and toys items reach 3-13 mm under the floor (splayed legs turned about their top, a rug's thickness) -- let
+  be: sunk by millimetres reads as standing, floating would not; the ballcourt ring (on a wall) and the chandelier
+  (hung) by design.
+  THE WAYSIDE (2026-12-01): periods.json town `wayside`, a village asset east of the bridge road (docs/items.md WAYSIDE
+  SHRINES). town.js planTown `ownSmall(k)`: a period's own small village asset built once (the waymark, the wayside).
+  build/nodeenv.mjs argWords() / isNum (2026-12-01): a check's path words (flags left out) and the number test, shared
+  by ringcheck, roofcheck, hiddencheck, towncheck. The 14 waysides' village wrappers were looked at for a period-level
+  item reference instead and kept: each carries its own turn and set-back, and the asset browser shows them.
+  tools/itemsite.py (2026-12-01): an architecture/village asset that only sets one item down (the waysides, the old
+  stones, the silo's and bale stack's plots) written from the item: name, era, region, footprint from its bounds.
+  THE MILL (2026-12-01): village/mill + finishes/mill -- a brick hall of tall windows under a slate gable (9 m deep: a
+  civic building of a town of town houses takes a main-street house's plot, no deeper than the house + 0.5 m), the
+  boiler house, the 24.8 m round chimney in two stages; the industrial town's third civic building. town.js now names
+  a civic building no plot had room for in `left.civic`, and build/towncheck.mjs fails it (it was dropped unsaid).
+  Check-suite speed: assembly time is solid.js index (~13 %), build.js geometry and GC -- hashed or diffuse; declined.
+  town.js placeIf(k, def, X, Z, extra) (2026-12-01): place where the footprint has the room, else count it in
+  `left.plots` and give null -- the cemetery, the old stones, the waymark and the wayside through it (the waymark and
+  the wayside were dropped uncounted before).
+  THE BOATHOUSE (2026-12-01): village/boathouse + finishes/boathouse -- the lavoir's bank section (retaining wall, the
+  stage sunk to -1.9, the steps down its east side; the river to -z, the bank line at z -3.5) with a boarded shed and
+  its boat racks on top, a skiff moored and one on the stage; the modern town's `bank` (it had none).
+  build/formcheck.py (2026-12-01, the 19th check; build/checks.mjs runs a .py check in python3): periods.json,
+  farms.json, ships.json and shrines.json stay plain json dumps, as tools/jsonedit.py needs -- a list hand-written on one
+  line had made it refuse periods.json. Edit them with `python3 tools/jsonedit.py <file> <path> set|append|remove`.
+  build/overlapcheck.mjs (2026-12-01, the 20th check, ~3 s): no two copies of one item part of a village asset or
+  dwelling share more than 30 % of the smaller one's box (the item's own bounds from items.js with the part's params,
+  placed by arch/near.js placePoint -- the assembly carries no geometry for most item parts). Found the school's
+  bicycles and four pairs of lying sacks (lime kiln, river crane, watermill, yakhchal) set inside each other: the second
+  sack of each now lies across the first. checks.mjs runs it `--all` (every architecture asset, ~19 s: clean).
+  village/market `advertising-column` (2026-12-01): an optional square part (as the stocks, the maypole) at the
+  paving's front middle; periods.json `square` lists it for the industrial and the modern town.
+  village/market centrepieces (2026-12-01): a town with no church has no market cross, and its square's middle stood
+  empty; `herm` (greek), `stela` (maya), `bixi` (chinese), `stone lantern` (japanese) -- existing items, optional
+  parts at [0, 0.1, 0], listed in periods.json town `square`; and `honorific statue` (roman: components/pedestal,
+  a marble figure standing), `chabutra` (indian: items/monuments/chabutra, the pakshi chabutra bird-feeding tower).
+  Islamic, ottoman: their cesme is the square's piece.
+  village/bakehouse (2026-12-01): the common oven (four banal, Backhaus) -- a stone house on the badestube's plan, the
+  oven body and vault against its blind back wall, the flue through the roof, kneading table with loaves, peel, flour
+  sacks, woodpile outside; finishes/bakehouse; the medieval town's third civic building.
+  village/han (2026-12-01): the caravanserai, 11 x 10 m -- a blind-walled court, one pointed gate for a loaded camel,
+  the stable hall across the back and the rooms down both sides behind pier galleries, the kiosk mosque (koshk mescit)
+  on four piers in the court, trough, jars, sacks; finishes/han. Civic in the islamic and the ottoman town.
+  town.js civic placement (2026-12-01): the queue goes LARGEST FIRST (footprint area; equal ones in the list's order),
+  and each plot takes the first queued building it has the room for -- before, only the queue's head was tried, so a
+  building that fitted no plot of a stretch kept the rest off it, and a small one ahead took the plot only a large one
+  fitted (the han found none behind the hamam and the sebil). The list's order no longer decides what fits; all 60
+  test towns place every civic building.
+  village/kalancha (2026-12-01): the Russian pozharnaya kalancha -- the log fire depot with its wide gates, the 11 m
+  timber tower beside it, the railed gallery round the octagonal lookout under its tent roof, the signal mast and
+  yard; ladder, buckets; finishes/kalancha; the russian town's third civic building.
+  village/kegelbahn (2026-12-01): the covered skittle alley (tools/archgen/civic.py kegelbahn) -- a lean timber shed
+  10 x 3.4 m open to the street, items/games/skittles with its lane along -x, bench, cask, the bowler, the pin boy,
+  watchers; finishes/kegelbahn; the industrial town's fourth civic building.
+  components/paifang (2026-12-01): the Chinese memorial archway -- three bays of stone posts on clamped drums, the
+  middle one taller with its inscribed plaque, hipped roofs with upturned eaves; params span, side, H, r, foot,
+  upturn. village/market `paifang` stands it over the square's entry (z 5.4); the chinese `square` lists it.
+  build/periodcheck.mjs guards them: a square part within 2 m of the middle is a centrepiece -- only in a town with
+  church false (else the cross stands there too), and one a square. Egyptian stays empty by design (its obelisks and
+  sphinxes stood at temple gates, not in squares).
+  village/market `pump` (2026-12-01): the cast-iron village pump (items/furniture/village-pump), optional, at [2.4, 5.0]
+  beside the column; periods.json `square` lists it for the industrial town.
+  build/nodeenv.mjs archNames({ only, which }) (2026-12-01): every architecture asset name, filtered by a name test and
+  the path words -- the walk asmcheck, fitcheck, overlapcheck, footcheck and ringcheck each wrote out.
+  build/asmcheck.mjs (2026-12-01): the fit and the overlap checks each assembled all 433 architecture assets (~17 s
+  of their ~19 s each); one pass now assembles each once and runs both (fitcheck.mjs leftOutOf, overlapcheck.mjs
+  overlapsOf, exported; each file still runs alone -- nodeenv.mjs isMain), then finishcheck.mjs runFinishCheck with the
+  suite's flags over the assemblies archAssembly already holds; and doorcheck.mjs blockedDoorsOf, footcheck.mjs
+  pastYardOf over the village and dwelling ones, and spotcheck.mjs spotsOffOf (archBuilding by name: the cached
+  assembly, finish null -- by document it assembled again). checks.mjs: "assembly", ~22 s for the six's ~70 (peak
+  ~1.15 GB). `node build/checks.mjs -j 2` runs two checks at once: ~41 s wall for the suite (peak ~2.2 GB).
+  THE PUB (2026-12-01): village/pub + finishes/pub -- two brick storeys (the ground one `roof: false`: no skirt) under a
+  hipped slate roof; the bar: counter with foot rail, casks, the upright piano (items/furniture/upright-piano) with its
+  player on a stool, tables and stools, the sign over the door (door at x 3: the tiered stair climbs the front wall
+  from x -2.55 to 1.35). The industrial town's inn (periods.json industrial `inn`). Not wired: a piano to the town's
+  music -- the one bard (index.html musicians "bard") is the fountain's.
+  THE INN'S MUSIC (2026-12-01): periods.json `music.inn` -- what is heard muffled through the inn's door at night
+  (index.html INN_INSTRUMENTS; else the fire's), held by nobody, so periodcheck wants no held item for it: the pub's
+  piano. Industrial and modern now name their music (fiddle, flute, guitar; the inn piano); tools.js TOOL_ITEMS guitar.
+  town.js setBack(def, axis): the wayside's and the waymark's distance off a 2 m road, one rule.
+  THE QUBBA (2026-12-01): items/monuments/qubba (a saint's domed tomb, whitewashed cube, pointed doorway, drum and
+  dome) on village/qubba -- the Islamic town's wayside (the Ottoman keeps the trough fountain). town.js now sets the
+  wayside back by its own half width off the bridge road's edge (1 m) and a step, at least 1.8 m: the wider ones (stela,
+  trough fountain, bus stop, qubba) no longer reach onto the road.
+  THE OAST HOUSE (2026-12-01): village/oast-house -- the round brick kiln (a `ring` of 16) under its cone, the white
+  cowl, the gabled stowage with its hop pockets; farms.json kin `oastHouse`, the industrial farm's in place of the
+  dovecote (periods.json industrial `farm`).
+  THE MADRASA (2026-12-01): village/madrasa + finishes/madrasa -- a walled court with its pointed gate, the iwan (a
+  tiered range open to the court) under a small dome, the cells' ranges, the ablution basin; the Islamic town's civic
+  pair is now hamam + madrasa (the Ottoman keeps hamam + sebil): the two periods' towns no longer the same.
+  build/footcheck.mjs (2026-12-01): a village site or dwelling with `site.origin` builds within its own `footW` x
+  `footD` (towncheck knows only footprints): the bus stop's shelter was 0.4 m past its yard (now 2.6 x 5.2), the lime
+  kiln's and the charcoal clamp's ground patches 0.6 and 0.15 (trimmed to it). `site.out` (new; read only by the check)
+  names the parts that reach past by design -- the fisher hut's, the ferry's and the landing's jetties, the noria's and
+  the mill's wheels in the river; copies wholly underground (the mine's galleries) take no plot; 0.12 m of slack.
+  build/fitcheck.mjs (2026-12-01): no furniture LEFT OUT. room.js fitFurniture moves a set that stands in a wall to
+  the nearest clear place, or drops it without a word where none is -- 21 sets never showed: chenonceau's chandeliers
+  and belvedere's wall mirrors (an item part with a box is furniture on a floor: a hanging one now `solid: false`),
+  el-pilar's two organs deeper than their lofts (lofts deepened to 2.7 m, organs set to the wall) and its first stalls
+  in the coro's walls (9.8 m now: moved, not dropped), the bale stack's upper bales. A move passes; a set left out fails.
+  Then deep (assetKeys lists one folder unless `deep`: the first pass saw only the 86 landmarks): the dolmen's and the
+  standing stone's stones, set into the ground, were dropped (room.js floorAt: the ground now any foot from -0.5 to
+  +0.05 m -- only those two assemblies change), the bank shaduf's sweep reaching out over the river (`solid: false`).
+  build/towncheck.mjs watches the fit too (room.js watchFit, called by assemble.js for every set left out; null in the
+  game): a town's buildings are built with the town's params, which archBuilding keeps no word of.
+  build/scriptcheck.mjs (2026-12-01; checks.mjs `script`, 3 s): every root page's inline <script> parsed (node --check,
+  a module as a module; an importmap as JSON) -- index.html's game is parsed by no other check. 18 checks in all.
+  build/hiddencheck.mjs (2026-12-01; checks.mjs `hidden`, 2 s): no part of an item wholly inside one of its own square
+  box parts (each part built alone for its bounds; a part not built under seed 1's params -- the go board in a chess
+  set -- is no solid). It found six: the trough fountain's water in its solid trough (made hollow), the fitted kitchen's
+  sink bowl, floor and waste buried in a whole carcass (tools/modern/furniture.py: the carcass now five boxes round the
+  bowl), the mixer truck's headlamps behind its bumper (machines.py, x 3.99), the motorcycle's front sprocket and the
+  chain's front inside the crankcase (vehicles.py, z 0.18), the fisher boat's bilge -- and the deck its markers stand
+  on -- inside a solid hull (tools/propgen.py: the hull a bottom to the waterline, two sides, two ends). propgen.py also
+  carries the hand edits it would have undone (the krater's era to 400, the storage jar's slimmer tie and lugs): a
+  rerun now changes only what was meant.
+  THE COPIES NEAR (2026-12-01): arch/near.js partsNear(parts, regionOf(pts, margin)) -- the parts with only the copies
+  whose plan box reaches the region, for a solid index asked only there: the railings (assemble.js railingsFor, 6 m round
+  the stairs) and the furniture fit (room.js cellsOf, ROOM.reach + 0.5 round the sets). The index files a triangle by
+  its own box, so every cell asked holds what it held: all 28039 parts of the 259 assemblies identical; 18.4 -> 17.3 s.
+  (solid.js index itself is in pregen's hash: its own time, 2.8 -> 2.2 s of finishcheck's profile, is the copies near.)
+  planTown's farms were looked at for a split and left: twenty of its locals, no cleaner as parameters.
+  WRITING JSON BACK (2026-12-01): tools/jsonedit.py write_back(path, raw, doc) writes a document in its file's own dump
+  and refuses one laid out by hand (False); tools/place.py and tools/mergeparts.py both go through it -- place.py
+  used to guess the indent and dump over any file.
+  ONE PART, MANY PLACES (2026-12-01): item copies that differ only in `at` are one part -- "stool" with sixteen
+  placements, not "stool 1" .. "stool 16" (an item part's copies share one build: its seed is the part's, not the name's;
+  its markers come out at every placement). tools/mergeparts.py folds numbered copies (item parts only; every copy of
+  the name, all in `build`; files in their own json dump): 21 groups in chaguan, chaya, beer-house, dharamshala,
+  kapeleion, kahvehane, traktir, bedouin-tent, minka, stilt-house -- the teahouse 34 parts to 12; the ten assemblies'
+  items, markers and parts identical before and after. tools/place.py now adds a placement to a part of the same item
+  and params already there (one id, one more `at`).
+  build/ringcheck.mjs (2026-12-01): every ring of box copies written as numbers in any architecture asset (six or more
+  round one centre at one radius, turned each its own way, not square to the axes) turned as a ring -- yaw -t at
+  angle t, or -t + pi/2 -- and not the mirror +t (the threshing floor's kerb, up to 77 degrees askew). From the JSON,
+  instant; 6 such rings today. In build/checks.mjs as `ring`. Better still: a `spiral`.
+  build/roofcheck.mjs (2026-12-01): every numeric gable / hip / gablet roof of a village asset or dwelling over the
+  `...wall...` boxes whose tops meet its foot -- none more than 5 cm out from under its plan (a roof at yaw 0: `width`
+  along x, `length` along z, `overhang` beyond both). From the JSON, no build: instant. It would have caught the
+  forica's roof (turned wrong, 2026-12-01: five wall boxes out). In build/checks.mjs as `roof`.
+  build/spotcheck.mjs (2026-12-01): every standing spot (a `marker`, role "spot", pose "stand") of a village asset or
+  dwelling ON a floor of its building by archBuilding's floorY, within 4 cm (`--tol`) -- not over one, not in one. Its
+  own lessons: floorY gives no ground under a roof (a hamam's bathers at 0 see only [4.3, 4]) and no paving 6 cm thin,
+  so a spot 0..8 cm up passes, as one within 0.35 of params.water (a boat's deck). Found: the fountain's second
+  water-fetcher 18 cm in the air past its octagonal step's edge (r 2.45 against an apothem of 2.36), the sento's
+  bather beside the tub at the tub's height. 5 s for 122 buildings.
+  build/checks.mjs (2026-12-01): every node check below (link, period, finish -- with --bare village/ dwellings/
+  --strict: any part those finishes leave bare fails; one run since 2026-12-01, each building assembled once, ~55 s for
+  all ten where eleven took ~75 --, fauna, furnish --tables, drive, boat, door, town, spot, roof, ring, material) in its own process, a PASS/FAIL line and the seconds each; `node build/checks.mjs town door` for some.
+  build/spot.mjs (2026-12-01): room for an item in a dwelling or village asset -- `node build/spot.mjs dwellings/minka
+  -2.6 0.53 1.0 0.25` says `clear` or what has surface in that footprint (items built and turned; walls sampled per
+  triangle, not boxed). docs/items.md, Games.
+  tools/place.py (2026-12-01): set an item down -- `python3 tools/place.py dwellings/beehive-hut "mancala 1"
+  items/games/board-game 1.2 0.04 0.05 1.57 --params '{"style": "mancala"}'`: the item's size from node, the footprint
+  a rectangle, x and z apart, swapped by a quarter turn (a long bench is no longer a square); (it looks from 3 cm over y up to the item's height only: a stool slid under a table top is "clear" -- look at the boxes, `node build/spot.mjs <asset>`, when seating); (an `enclosure`'s thickness runs inward from its plan: a 7 x 8 rect is 6 x 7 inside at 0.5 m walls); the spot
+  through build/spot.mjs (refused where it meets something, unless --force; --dry only asks), then the part added
+  with the file's own indent and numbers and its id appended to `build`. (Plain python3: standard library only.)
+  (tiered storeys of one size: the lower `roof: false`, no skirt; `floors` adds a stair along the longer side of the
+  storey below, against the front wall when the building is wider than deep -- make it deeper than wide to run it up
+  a side wall: the thermopolium, 8 x 8.5)
+  build/towncheck.mjs --list (2026-12-01): what each period's town holds -- its inn, fountain, civic buildings,
+  shrine and trades by name (and finish, where it is not the building's own), the homes counted, what found no ground.
+  (A period's own fountain stands under its own key, `fountain-<name>`: BUILDINGS.fountain is the shared lazy
+  village one, and a setter on it would keep the last town's for the next town planned in the same process.)
+  tools/register.py (2026-12-01): add paths to assets/index.json, one line each in the file's own indent --
+  `python3 tools/register.py architecture/village/chaguan --after architecture/village/kahvehane`, or
+  `--category "Items: games"` for the end of a category; refuses a path already there or without a file.
+  tools/newasset.py (2026-12-01): a NEW asset -- its JSON on stdin to assets/<path>.json, then register.py (same
+  `--after`/`--category`; `--no-register`). Refuses a file that is there already: an uncommitted asset has no copy in git,
+  and a plain json.dump over one is lost (the farms' shaduf was, and was rebuilt from the session's commands). A failed
+  registration removes the file again.
+  tools/jsonedit.py (2026-12-01): one value of a JSON file by its dotted path -- get, set, append, remove (a period's
+  `without`, a `farm` swap: `periods.islamic.town.farm.sawPit set '"yakhchal"'`). Only for a file a plain json dump
+  writes exactly as it is (periods.json, farms.json, ~3 in 4 assets -- tested, the file dumped back in its own indent
+  and compared, before anything changes); a hand-laid-out one is refused. Refuses a duplicate append, a missing remove.
+  tools/addrule.py (2026-12-01): a rule appended to a finish AS TEXT -- one line in the file's own style before the
+  rules' closing bracket, the rest of the file as written (many finishes are laid out by hand, a rule a line, long ones
+  wrapped: a json.dump over st-basil turned a one-rule change into 227 lines of diff). Last is where a rule for what
+  nothing else takes belongs (the first rule that matches wins). Refuses if the text would not read back as finish+rule.
+  build/itemcost.mjs (2026-12-01): a report, not a check -- every item's triangles and triangles per metre (densest
+  first), then the heaviest uses (item x copies in a village asset or dwelling: a cabbage field's 224 heads, 31k). It
+  found the storage jar's lugs and tie over-built (1052 -> 820 triangles; the jar stands in ~17 houses).
+  build/doorcheck.mjs (2026-12-01): every village asset's and dwelling's door markers -- FAIL where a part stands 0.8 m
+  inside a doorway at 1 m up (the box of each part's copy; the wall the door is cut in, whose box holds the doorway, is
+  passed over). It found the stoa's middle column in its way in (now ten columns, the middle a bay) and would have
+  found the school's stair behind its door.
+  build/finishcheck.mjs (2026-12-01): every finish (assets/finishes/*.json against its `building`, world/shrines.json
+  against its village asset) -- FAIL on a pattern or palette the library (patterns.js, as the game registers it) does
+  not have; a count of the `parts` names no part answers to (arch/finish.js partNames), --parts to list them. The
+  generated landmark finishes name parts generously (albrechtsburg lists both "x/glass" and "x glass"), the ports share
+  one list over every kind of port building: the counts are to read, not to fail.
+  --bare [prefix]: the reverse -- the parts each finish leaves BARE (pieces no rule took, drawn in the building's
+  `stone`), by the game's own matching (finishPieces), the farm kin without a finish through the yard's. Its lessons:
+  `surface: "floor"` on a rule that names a box dresses only the box's top (its 10 side triangles stay bare -- drop the
+  surface where the rule names the part); `surface: "roof"` does not take a dome's faces; a nested part answers to
+  its last segment, not a middle one ("brackets front" names nothing). Fixed after it (2026-12-01): EVERY trade room
+  of the period workshops (town.js workshopDress: the trades' material words and wood before finishes/workshop-*,
+  the inside plaster after), the drum tower's whole hall (roof, dougong, columns -- all the default stone), the inns'
+  stair, railings and inside faces, the paving and soil sides, the dwellings' stair and ladder railings (pueblo,
+  haveli, courtyard house, Egyptian house, stilt house). Each such change misses pregen and is computed at load:
+  5-96 ms a building (haveli the most); then the thatch roofs' edges (blackhouse, minka, viking longhouse: a plain
+  thatch rule under the `surface: "roof"` one) and the modern houses' slab undersides and edges (a last catch-all in
+  white plaster). Every village, farm and dwelling finish now leaves nothing bare. Then the landmarks: florence (the
+  dome's and vaults' backs in brick, the tribune morte's hoods in marble, the gable roofs tiled), moritzburg (its
+  ceilings and a last ochre catch-all), abu simbel (the baboons' heads and the fallen crown: domes, which its `surface:
+  "wall"` catch-all does not take), the pantheon's aedicula pediments. Some landmark finishes are WRITTEN by their
+  generator (grep tools/ for "finishes/<name>": moritzburg.py, abu_simbel.py -- the rule goes in both, the generator
+  not run), others are hand-kept (florence.py writes only the building). Left (11): mostly vault and rib backs under
+  the roofs (ulm, milan, colosseum, arena, cologne, stephansdom), sultan qaboos' shaft caps, the fishermen's bastion's
+  spires, the taj's iwan hoods -- for a browser look.
+  build/furnishcheck.mjs (2026-11-30): the dwellings' furniture against each house's era; --region for the regional items; --tables for a laid table's cup or plate on another item. `node build/periodcheck.mjs`: every name in assets/world/periods.json (landmarks, dress, houses, trees, flowers, boat, music, farm and market swaps, furnish) against what it names.
+  buildTownWall (2026-12-01): the wall ring -- towers, the stretches between, the gates and their watch -- out of
+  planTown (its frame, place/key, guards, bank in; { walkIn } back). planTown 281 lines from 356; all 60 towns
+  byte-identical by the snapshot.
+
+THE PART TYPES (2026-11-30): arch/assemble.js's buildPart_ was one function of 1,470 lines, an `if (def.type === ...)`
+block for each of the 46 types; each block is now a function of its own (`part_wall`, `part_dome`, `part_spiralStair`...,
+each `(name, def, defs, params, P)`) and `PART_TYPES` maps a type to it -- a new type is a function and a line in the
+table. buildPart_ keeps the lookup, the oval parts' turn-off and the unknown type's error. Checked: all 318
+architecture assets assemble to the same bytes (geometry, instances, every field) before and after.
+  The mesh's WELD (arch/build.js mesh().vert, same day): the rounded point's three integers hashed to a number and
+  compared exactly, instead of a string key made on every call -- the same vertices in the same order (the 318 assets'
+  bytes again), the whole assembly of them 29.7 s -> 25.3 s in node and ~270 MB less at the peak (with closeFace's edges keyed by
+  number, not by string).
 
 Refactors are checked with the deterministic sim: hashes of every herd,
 the freight chain, the paths and the generators' output after a fixed

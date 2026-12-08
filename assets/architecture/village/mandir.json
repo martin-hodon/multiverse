@@ -1,0 +1,122 @@
+{
+ "name": "Village temple (mandir)",
+ "era": "400-today",
+ "region": "India",
+ "_about": "THE VILLAGE TEMPLE (2026-11-30), an Indian town's in the church's place: a small temple of the Javanese-Indian kind (components/candi, small: a moulded base, the stair up the front, the cella under its stepped crown), a lamp pillar before it; places to stand. world/shrines.json; periods.json town `shrine`",
+ "site": {},
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "ground": {
+   "type": "box",
+   "width": 12,
+   "length": 12,
+   "height": 0.06,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "temple": {
+   "type": "component",
+   "use": "components/candi",
+   "params": {
+    "w": 6.5,
+    "bh": 1.12,
+    "gallery": "no",
+    "bw": 3.6,
+    "bH": 3.0,
+    "wt": 0.6,
+    "dw": 1.0,
+    "dh": 2.0,
+    "pw": 2.0,
+    "pd": 1.2,
+    "pH": 2.6,
+    "pt": 0.4,
+    "t1": 1.6,
+    "rr": 0.6,
+    "ch": 1.6,
+    "sw": 1.4,
+    "stairs": "one",
+    "ratnas": "five",
+    "tiers": "three"
+   },
+   "at": [
+    [
+     0,
+     0.06,
+     1.0,
+     3.1416
+    ]
+   ]
+  },
+  "lamp pillar": {
+   "type": "ring",
+   "count": 8,
+   "rOuter": 0.22,
+   "rInner": 0.0,
+   "height": 2.4,
+   "y": 0.06,
+   "solid": true,
+   "place": [
+    [
+     0,
+     0,
+     -4.2,
+     0
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0,
+     0.06,
+     -3.4,
+     0
+    ]
+   ],
+   "data": {
+    "w": 1.4,
+    "h": 2.0
+   }
+  },
+  "worship": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -1.4,
+     0.06,
+     -4.4,
+     0
+    ],
+    [
+     1.2,
+     0.06,
+     -4.6,
+     0
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  }
+ },
+ "build": [
+  "ground",
+  "temple",
+  "lamp pillar",
+  "door",
+  "worship"
+ ]
+}

@@ -22,28 +22,57 @@ import * as THREE from "three";
 import { wgslFn, attribute, varying, positionWorld, positionLocal, normalLocal, vec3, vec4, Fn, storage, uint, int, ivec2, add, normalize,
          textureLoad, textureSize, instanceIndex, drawIndex, vertexIndex } from "three/tsl";
 import { batchPool } from "./batchpool.js";
+import { drop } from "./gpuonly.js";   // (the levels not kept, let go at once: dropLevels)
 import { faceMaterial, SHADE } from "./heads.js";
 import { buildShape, dressBody, shapeSpec, paintSpec } from "./bodymesh.js";
 import { withVeryFar } from "./bodyfar.js";   // (the third mesh, very far: made with the dress)
+import { GEO, PAINT, interleave, strideOf, sphereOf as sphereArr, packBody } from "./bodypack.js";   // (a level as the GPU takes it: two interleaved arrays)
 import { familyOf } from "./bodyspec.js";   // (the other looks of a body's definition: its coats, variants and young -- they may share its shape)
 import { coatAt } from "./coatpat.js";
 import { halfOf } from "./bodyhalf.js";   // (the coats: a tiger's stripes, a leopard's rosettes, a feather's eye -- and the composite's patternAt for the rest)
 
 // ---- building: workers, and what they built kept -----------------------------------------------------------------
-const WORKERS = Math.max(1, Math.min(4, (globalThis.navigator?.hardwareConcurrency ?? 4) - 2));
-let pool = null, jobs = 0;
+// (TWO, not four (2026-11-25): each worker is a heap of its own in the page's process while it dresses, and the load's
+//  peak was ~210 MB higher with four (2.69 GB against 2.48, three runs each) for animals ready ~1 s sooner (14.7 s
+//  after __ready against 15.8). ?bodyworkers=N: the pool's size, for a check. (ONE was tried, 2026-11-25: modern
+//  1977 / 2063 / 2065 / 2229 MB against 2057 / 2184 / 2279 / 2214 with two, then over four periods 2171-2318 against
+//  2166-2413 -- no steady gain within the runs' spread, the animals 4-10 s later: two kept)
+// (ONE, 2026-12-02: with the rest of the load slimmer -- BC1 tiles, arrays freed at once -- the second worker's heap
+//  and wasm memory showed: modern total peak (page + GPU) 2579 MB mean against 2751 with two, lower in each of five
+//  pairs, and the animals dressed ~3 s later (15.5 s after __ready against 12.4))
+const WORKERS = (typeof location !== "undefined" && +new URLSearchParams(location.search).get("bodyworkers")) || 1;
+let pool = null, jobs = 0, idleTimer = 0;
 const waiting = new Map();
+// THE WORKERS CLOSED WHEN IDLE (2026-11-25): a worker's heap -- the sculpting's working arrays -- stayed as large as
+// its biggest job long after the load (V8 gives a worker's heap back slowly or never): the page's peak, ~450 MB over
+// its settled size, came after __ready while the animals were dressed. 3 s with nothing queued or running and the
+// pool is closed, all of it at once; a later job (a species called up in play) makes it again.
+const IDLE_MS = 3000;
+function idleCheck() {
+  clearTimeout(idleTimer);
+  if (!pool?.length || queue.length || waiting.size) return;
+  idleTimer = setTimeout(() => {
+    if (!pool || queue.length || waiting.size) return;
+    for (const w of pool) w.terminate();
+    pool = null;
+  }, IDLE_MS);
+}
+function newWorker() {
+  const w = new Worker(new URL("./bodyworker.js" + (typeof location !== "undefined" && /[?&]wasm=0/.test(location.search) ? "?wasm=0" : ""), import.meta.url), { type: "module" });
+  w.onmessage = ({ data }) => {
+    const job = waiting.get(data.id); waiting.delete(data.id); w.busy = 0;
+    pump(); data.error ? job.no(new Error(data.error)) : job.ok(data.B); idleCheck();
+  };
+  w.onerror = (e) => console.warn("bodies: a worker failed --", e.message);
+  w.busy = 0;
+  return w;
+}
 function workers() {
+  clearTimeout(idleTimer);
   if (pool) return pool;
   pool = [];
   try {
-    for (let i = 0; i < WORKERS; i++) {
-      const w = new Worker(new URL("./bodyworker.js", import.meta.url), { type: "module" });
-      w.onmessage = ({ data }) => { const job = waiting.get(data.id); waiting.delete(data.id); w.busy = 0; pump(); data.error ? job.no(new Error(data.error)) : job.ok(data.B); };
-      w.onerror = (e) => console.warn("bodies: a worker failed --", e.message);
-      w.busy = 0;
-      pool.push(w);
-    }
+    for (let i = 0; i < WORKERS; i++) pool.push(newWorker());
   } catch (e) { console.warn("bodies: no workers, building here --", e.message); pool = []; }
   return pool;
 }
@@ -62,7 +91,7 @@ function pump() {
 }
 const inWorker = (msg) => new Promise((ok, no) => {
   const P = workers();
-  if (!P.length) { try { if (msg.op === "shape") ok(buildShape(msg.body, { family: msg.family })); else { const S = msg.op === "dress" ? msg.shape : buildShape(msg.body); ok(withVeryFar(dressBody(msg.body, S), S)); } } catch (e) { no(e); } return; }
+  if (!P.length) { try { if (msg.op === "shape") ok(buildShape(msg.body, { family: msg.family })); else { const S = msg.op === "dress" ? msg.shape : buildShape(msg.body); const B = withVeryFar(dressBody(msg.body, S), S); ok(msg.pack ? packBody(B) : B); } } catch (e) { no(e); } return; }
   const j = { id: ++jobs, msg, ok, no };
   if (msg.op === "dress") { const at = queue.findIndex((q) => q.msg.op !== "dress"); queue.splice(at < 0 ? queue.length : at, 0, j); } else queue.push(j);
   pump();
@@ -201,11 +230,22 @@ async function built(body) {
   if (hit?.vfar) { BUILDS.cached++; return { ...hit, cached: true }; }   // (one kept before the very far mesh: dressed again -- bodyfar.js)
   const { job, how, family } = await shapeJob(body);
   const S = await job;
-  const B = await inWorker({ op: "dress", body, shape: S });
+  const B = await inWorker({ op: "dress", body, shape: S, pack: !HALFDRAW });   // (packed: bodypack.js -- ?halfdraw halves the raw arrays)
   BUILDS.dressed++;
   B.shape = { how: how ?? S.from, ms: S.stats.ms.shape, looks: family.length + 1, scaled: B.stats.scaled };
-  idb("readwrite", (s) => s.put(B, key));
+  SAVING.set(B, idb("readwrite", (s) => s.put(B, key)));
   return B;
+}
+// THE LEVELS NOT KEPT, LET GO AT ONCE (2026-12-02): kindOf keeps a look's far levels and lets its near one go (LAZY_NEAR),
+// nearOf the other way round -- arrays fresh from the worker or IndexedDB, that nothing else holds, ~150 MB in a town:
+// they waited for V8's next full collection, which the page seldom has (gpuonly.js drop). Freed now, once its IndexedDB
+// copy is written (SAVING: put clones it when it is called, a tick or two after built returns); never an array that
+// shares its buffer with one kept.
+const SAVING = new WeakMap();   // B -> its put, under way
+function dropLevels(B, gone, kept) {
+  const arrays = (L) => [...Object.values(L), ...Object.values(L.half ?? {})].filter((v) => ArrayBuffer.isView(v));
+  const keep = new Set(kept.flatMap((L) => arrays(L).map((a) => a.buffer)));
+  Promise.resolve(SAVING.get(B)).then(() => { for (const L of gone) for (const a of arrays(L)) if (!keep.has(a.buffer)) drop(a); });
 }
 
 // ---- the geometries, by body (its identity: coats of a species share a name, not a shape) --------------------------
@@ -218,23 +258,9 @@ function kindOf(body) {
   const t0 = performance.now();
   built(body).then((B) => {
     const t1 = performance.now();
-    k.geos = B.lods.map((L) => {
-      const H = HALFDRAW ? halfOf(L, B.nb) : null;
-      if (!H || H.err[0] > .5) return geometry(L);   // (a skin its twins cannot give back: drawn whole)
-      const g = geometry(H.L), m = new THREE.BufferGeometry();
-      // (the reflected draw: the same buffers, its own colour and bones, the half's triangles only)
-      for (const [name, a] of Object.entries(g.attributes)) if (name !== "color" && name !== "skinIndex") m.setAttribute(name, a);
-      // (as long as the near draw's -- three's CPU skinning (a box, a ray) reads every vertex the position has)
-      const nv = g.attributes.position.count, col = new Float32Array(nv * 3), si = new Uint16Array(nv * 4);
-      col.set(H.col); col.set(H.L.col.subarray(H.col.length), H.col.length); si.set(H.skinIndex); si.set(H.L.skinIndex.subarray(H.skinIndex.length), H.skinIndex.length);
-      m.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-      m.setAttribute("skinIndex", new THREE.Uint16BufferAttribute(si, 4));
-      m.setIndex(g.index); m.setDrawRange(0, 3 * H.t);
-      m.boundingSphere = g.boundingSphere;
-      g.userData.mirror = m;
-      return g;
-    });
-    k.geos.forEach((g, lod) => { g.userData.lod = lod; });   // (its level: the draw census reads it)
+    k.geos = B.lods.map((L, lod) => (lod === 0 && B.lods.length > 1 && LAZY_NEAR ? null : lodGeometry(L, B.nb)));
+    if (!k.geos[0]) dropLevels(B, [B.lods[0]], B.lods.slice(1));
+    k.geos.forEach((g, lod) => { if (g) g.userData.lod = lod; });   // (its level: the draw census reads it)
     k.R = (k.geos[1] ?? k.geos[0]).boundingSphere.radius;   // (its size at rest, for BODY_LOD's pixels)
     k.handMs = performance.now() - t1;
     k.nb = B.nb; k.stats = B.stats;
@@ -242,14 +268,43 @@ function kindOf(body) {
     //  and its dress; `shape built` lines count the meshings a load did)
     const sh = B.shape, how = B.cached ? "from the cache" : !sh ? `built in ${B.stats.ms.all} ms`
       : `shape ${sh.how === "built" ? `built in ${sh.ms} ms` : sh.how === "shared" ? "shared" : sh.how === "baked" ? "baked" : "from the cache"}${sh.looks > 1 ? ` (${sh.looks} looks)` : ""}${sh.scaled !== 1 ? ` scaled ${(+sh.scaled).toFixed(3)}` : ""}, dressed in ${B.stats.ms.dress} ms`;
-    console.info(`bodies: ${body.name} -- ${B.stats.tris.join(" / ")} triangles${B.stats.quills?.[0] ? `, ${B.stats.quills.join(" / ")} quills` : ""}, ${how} (${Math.round(performance.now() - t0)} ms to hand${k.geos[0].userData.mirror ? `, half-drawn: ${k.handMs.toFixed(1)} ms to halve` : ""}${k.geos[0].userData.shared ? ", its geometry shared" : ""})`);
+    console.info(`bodies: ${body.name} -- ${B.stats.tris.join(" / ")} triangles${B.stats.quills?.[0] ? `, ${B.stats.quills.join(" / ")} quills` : ""}, ${how} (${Math.round(performance.now() - t0)} ms to hand${(k.geos[0] ?? k.geos[1]).userData.mirror ? `, half-drawn: ${k.handMs.toFixed(1)} ms to halve` : ""}${(k.geos[0] ?? k.geos[1]).userData.shared ? ", its geometry shared" : ""})`);
   }).catch((e) => { k.failed = true; console.warn(`bodies: ${body.name} could not be built --`, e.message ?? e); });
   return k;
+}
+// a level's geometry (drawn whole, or with ?halfdraw its half and the reflection's)
+function lodGeometry(L, nb) {
+  const H = HALFDRAW ? halfOf(L, nb) : null;
+  if (!H || H.err[0] > .5) return geometry(L);   // (a skin its twins cannot give back: drawn whole)
+  const g = geometry(H.L), m = new THREE.BufferGeometry();
+  // (the reflected draw: the same buffers, its own colour and bones, the half's triangles only)
+  for (const [name, a] of Object.entries(g.attributes)) if (name !== "color" && name !== "skinIndex") m.setAttribute(name, a);
+  // (as long as the near draw's -- three's CPU skinning (a box, a ray) reads every vertex the position has)
+  const nv = g.attributes.position.count, col = new Float32Array(nv * 3), si = new Uint16Array(nv * 4);
+  col.set(H.col); col.set(H.L.col.subarray(H.col.length), H.col.length); si.set(H.skinIndex); si.set(H.L.skinIndex.subarray(H.skinIndex.length), H.skinIndex.length);
+  m.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  m.setAttribute("skinIndex", new THREE.Uint16BufferAttribute(si, 4));
+  m.setIndex(g.index); m.setDrawRange(0, 3 * H.t);
+  m.boundingSphere = g.boundingSphere;
+  g.userData.mirror = m;
+  return g;
+}
+// A LOOK'S NEAR MESH, MADE WHEN A BODY OF IT FIRST COMES NEAR (2026-11-25). The near level is drawn within a few metres
+// (BODY_LOD, a body's `mesh.far`, 4 m by default) and is two thirds of a look's triangles -- yet every look built it at
+// once, the town's ~90 looks ~150 MB of arrays, most of them never that close to the eye. Now kindOf makes the far
+// levels, and the near one is read again (built: the IndexedDB copy, dressed afresh if there is none) the first time
+// place() wants it; until it comes the body is drawn at the far level. (Not with ?halfdraw: its mirror is the near's.)
+const LAZY_NEAR = !HALFDRAW && !(typeof location !== "undefined" && /[?&]lazynear=0/.test(location.search));   // (?lazynear=0: every level at once, as before)
+function nearOf(k) {
+  if (k.geos[0] || k.nearP) return k.geos[0];
+  k.nearP = built(k.body).then((B) => { const g = lodGeometry(B.lods[0], B.nb); g.userData.lod = 0; k.geos[0] = g; dropLevels(B, B.lods.slice(1), [B.lods[0]]); })
+    .catch((e) => console.warn(`bodies: ${k.body.name}'s near mesh --`, e.message ?? e));
+  return null;
 }
 // A SCULPTED BODY'S BOX at rest, in its species' frame -- [min, max], or null until its mesh is built (the asset viewer
 // frames by it: the surface reaches well past the bones, a bear's rump past its hips)
 export function restBox(body) {
-  const g = kinds.get(body)?.geos?.[0];
+  const k = kinds.get(body), g = k?.geos ? nearOf(k) ?? k.geos[1] : null;   // (the far level's until the near is made)
   if (!g) return null;
   if (!g.boundingBox) g.computeBoundingBox();
   const lo = g.boundingBox.min.toArray(), hi = g.boundingBox.max.toArray();
@@ -260,19 +315,9 @@ export function restBox(body) {
 //  patterned, haired vertex has thirteen attributes: its GEOMETRY (where it is, its normal, its skin; the quills' uv)
 //  and its PAINT. The geometry is SHARED: the coats of a species are one shape with one set of details, so the same
 //  arrays to the bit -- one buffer on the GPU (and its index and skin indices), each coat's paint a buffer of its own)
-const GEO = [["position", "pos", 3], ["normal", "nor", 3], ["skinWeight", "skinWeight", 4], ["uv", "uv", 2]];
-const PAINT = [["color", "col", 3], ["hairMask", "hair", 1], ["wetMask", "wet", 1],
-               ["patId", "patId", 3], ["patKT", "patKT", 3], ["patP", "patP", 4], ["patQ", "patQ", 4], ["patR", "patR", 4]];
-function interleaved(L, layout, nv) {
-  const stride = layout.reduce((s, l) => s + l[2], 0), data = new Float32Array(nv * stride);
-  let off = 0;
-  for (const [, key, n] of layout) {
-    const src = L[key];
-    if (src) for (let v = 0; v < nv; v++) for (let k = 0; k < n; k++) data[v * stride + off + k] = src[v * n + k];
-    off += n;
-  }
-  return new THREE.InterleavedBuffer(data, stride);
-}
+// (the layouts and the packing: bodypack.js -- a level comes packed from the worker, or as its arrays from an older cache
+//  entry or ?halfdraw, interleaved here)
+const interleaved = (L, layout, nv) => new THREE.InterleavedBuffer(interleave(L, layout, nv), strideOf(layout));
 const attach = (g, ib, layout) => { let off = 0; for (const [name, , n] of layout) { g.setAttribute(name, new THREE.InterleavedBufferAttribute(ib, n, off)); off += n; } };
 // (the geometry's identity: its arrays' bits, hashed twice over)
 const bitsKey = (arrs) => {
@@ -285,17 +330,23 @@ const bitsKey = (arrs) => {
   }
   return (h >>> 0).toString(36) + (g >>> 0).toString(36) + ":" + arrs.map((a) => a?.length ?? 0).join(",");
 };
-const geoms = new Map();   // bits -> { ib, skin, index }
+const geoms = new Map();   // bits -> { ib, skin, index, sphere }
+// (a bounding sphere once a shape, from its positions -- not three's computeBoundingSphere through the interleaved
+//  getters: ~40 MB of a load's garbage)
+const sphere = ([x, y, z, r]) => new THREE.Sphere(new THREE.Vector3(x, y, z), r);
+// a level's geometry: packed (bodypack.js: its two arrays wrapped as they are) or as its arrays (interleaved here)
 function geometry(L) {
-  const g = new THREE.BufferGeometry(), nv = L.pos.length / 3, key = bitsKey([L.pos, L.nor, L.skinWeight, L.uv, L.skinIndex, L.index]);
+  const g = new THREE.BufferGeometry(), P = L.packed;
+  const key = bitsKey(P ? [L.geo, L.skinIndex, L.index] : [L.pos, L.nor, L.skinWeight, L.uv, L.skinIndex, L.index]), nv = P ? L.geo.length / strideOf(GEO) : L.pos.length / 3;
   let G = geoms.get(key);
   if (G) G.n++;
-  else geoms.set(key, G = { ib: interleaved(L, GEO, nv), skin: new THREE.Uint16BufferAttribute(L.skinIndex, 4), index: new THREE.BufferAttribute(L.index, 1), n: 1 });
+  else geoms.set(key, G = { ib: P ? new THREE.InterleavedBuffer(L.geo, strideOf(GEO)) : interleaved(L, GEO, nv), skin: new THREE.Uint16BufferAttribute(L.skinIndex, 4), index: new THREE.BufferAttribute(L.index, 1), n: 1,
+                            sphere: sphere(P ? L.sphere : sphereArr(L.pos)) });
   attach(g, G.ib, GEO);
-  attach(g, interleaved(L, PAINT, nv), PAINT);
+  attach(g, P ? new THREE.InterleavedBuffer(L.paint, strideOf(PAINT)) : interleaved(L, PAINT, nv), PAINT);
   g.setAttribute("skinIndex", G.skin);
   g.setIndex(G.index);
-  g.computeBoundingSphere();
+  g.boundingSphere = G.sphere.clone();
   g.userData.shared = G.n > 1;
   return g;
 }
@@ -365,7 +416,7 @@ const _defH = 800, _defFov = 45;
 // stay put and only the runs written this frame go up (merged where they nearly touch: BATCH.gap). Near bodies and the
 // half-drawn ones (bodyhalf.js: their reflection needs its own skeleton) stay SkinnedMeshes. `BODY_LOD.batch: 9`
 // draws every body as its own SkinnedMesh, as before (for the A/B: the same frame both ways).
-export const BATCH = { bones: 16384, copies: 32, gap: 64, verts: 1 << 17 };   // (room to start: matrices; copies a look; matrices between runs merged into one upload; very far vertices)
+export const BATCH = { bones: 16384, copies: 32, gap: 64, verts: 1 << 15 };   // (room to start: matrices; copies a look; matrices between runs merged into one upload; very far vertices)
 // the skinning: positionLocal and normalLocal through the weighted bones of the copy's run (from b), as three's own
 // skinning does with a skeleton (bind matrix the identity); called as a material sets up its position
 const skinAll = (bones) => Fn(([b]) => {
@@ -508,7 +559,7 @@ export function createBodies(scene, { shade = {} } = {}) {
     const bones = Array.from({ length: kind.nb }, () => new THREE.Bone());
     const skel = new THREE.Skeleton(bones);
     skel.update = () => {};   // (its matrices are written by place(), from the composite's frames)
-    const mesh = new THREE.SkinnedMesh(kind.geos[0], mat);
+    const mesh = new THREE.SkinnedMesh(kind.geos[0] ?? kind.geos[1], mat);   // (the geometry is set to the level's before it is shown)
     mesh.bind(skel, I);
     mesh.frustumCulled = false;
     mesh.matrixAutoUpdate = false;
@@ -516,8 +567,8 @@ export function createBodies(scene, { shade = {} } = {}) {
     // (a half-drawn body: its reflection, the same skeleton -- bound and placed by M = diag(1, 1, -1), so it skins
     //  M v by the twins its own skinIndex names, and three flips its front face for the negative determinant)
     let mirror = null;
-    if (kind.geos.some((g) => g.userData.mirror)) {
-      mirror = new THREE.SkinnedMesh(kind.geos.find((g) => g.userData.mirror).userData.mirror, matM ??= material(paint(true)));
+    if (kind.geos.some((g) => g?.userData.mirror)) {
+      mirror = new THREE.SkinnedMesh(kind.geos.find((g) => g?.userData.mirror).userData.mirror, matM ??= material(paint(true)));
       mirror.matrix.makeScale(1, 1, -1); mirror.matrixWorld.copy(mirror.matrix);
       mirror.bind(skel, mirror.matrix);
       mirror.frustumCulled = false;
@@ -573,6 +624,7 @@ export function createBodies(scene, { shade = {} } = {}) {
             }
           }
           if (LV.force != null) lv = Math.min(LV.force, kind.geos.length - 1);   // (a check's override: every body on that mesh)
+          if (lv === 0 && !nearOf(kind)) lv = 1;   // (its near mesh not made yet: asked for, the far one till it comes)
           const wake = rec.lv === 3 && lv !== 3;
           rec.lv = lv; stats.levels[lv]++;
           if (lv === 3) { show(rec, false); an._tiny = true; continue; }
@@ -627,6 +679,25 @@ export function createBodies(scene, { shade = {} } = {}) {
     },
     stats() { return { ...stats, levels: [...stats.levels], kinds: [...kinds.values()].filter((k) => k.stats).map((k) => ({ name: k.body.name, ...k.stats })), builds: { ...BUILDS, geometries: geoms.size } }; },
     ready() { return [...kinds.values()].every((k) => k.geos || k.failed); },
+    // THE PAINT'S ARRAYS LET GO ONCE ON THE GPU (2026-11-25): a coat's paint buffer (colour, masks, pattern slots: 23
+    // floats a vertex, its own per coat -- ~60 % of the bodies' 250 MB) is read by the GPU alone at the near and far
+    // levels; the very far level's (geos[2]) is kept, vshape copies it into the BatchedMesh on its first use. Emptied
+    // once three has uploaded it (backend.get(buffer).buffer); the shape's buffer -- positions for three's CPU skinning,
+    // a ray, a box -- is kept. -> { freed bytes, left: buffers not yet drawn (a look not yet seen near) }
+    sweepPaint(backend) {
+      let freed = 0, left = 0;
+      const drop = (buf) => {
+        if (!buf?.array?.length) return;
+        if (backend.get(buf).buffer === undefined) { left++; return; }
+        freed += buf.array.byteLength; buf.array = new buf.array.constructor(0);
+      };
+      for (const k of kinds.values()) k.geos?.forEach((g, lod) => {
+        if (lod === 2 || !g) return;
+        drop(g.attributes.color?.data);
+        drop(g.userData.mirror?.attributes.color);   // (a half-drawn body's reflected colour: its own, not interleaved)
+      });
+      return { freed, left };
+    },
     dispose() {
       for (const rec of [...[...live.values()].flat().filter(Boolean), ...[...free.values()].flat()]) { scene.remove(rec.mesh); if (rec.mirror) scene.remove(rec.mirror); rec.skel.dispose?.(); }
       live.clear(); free.clear();

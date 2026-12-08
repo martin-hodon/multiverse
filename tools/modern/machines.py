@@ -194,12 +194,13 @@ def bulldozer():
     # lift cylinders; a ripper behind.
     P = "paint"
     blade = [[3.95 + 1.3 * math.cos(math.radians(a)), 0.78 + 1.3 * math.sin(math.radians(a)), 0] for a in range(214, 143, -10)]
+    HOOD, HR = [[-0.1, 0.6, 1.1, 2.15, 0.5], [1.4, 0.6, 1.1, 2.1, 0.5], [1.95, 0.6, 1.0, 1.95, 0.5]], [0.04, 0.08]
     parts = [
         use("track", C + "track", [0, 0, 0.95], {"L": 3.3, "H": 0.85, "w": 0.56}, {"tshoe": "shoe", "tframe": "paint", "troller": "roller"}, mirror="z"),
         box("belly", "dark", [3.0, 0.5, 1.4], [0.2, 0.75, 0]),
         box("platform", P, [3.5, 0.2, 2.5], [-0.25, 1.05, 0]),
         box("fender", P, [3.0, 0.06, 0.65], [-0.2, 1.17, 0.95], mirror="z"),
-        loft("hood", P, [[-0.1, 0.6, 1.1, 2.15, 0.5], [1.4, 0.6, 1.1, 2.1, 0.5], [1.95, 0.6, 1.0, 1.95, 0.5]], [0.04, 0.08], seg=2),
+        loft("hood", P, HOOD, HR, seg=2),
         box("grille", "dark", [0.06, 0.8, 0.95], [1.96, 1.5, 0]),
         box("grilleBar", P, [0.05, 0.04, 1.0], [1.99, 0, 0], along={"n": 6, "from": [0, 1.15, 0], "to": [0, 1.85, 0]}),
         rod("stack", "dark", 0.07, [0.9, 2.1, 0.25], [0.9, 2.75, 0.25], 8),
@@ -214,7 +215,8 @@ def bulldozer():
         box("edge", "dark", [0.08, 0.14, 3.4], [2.9, 0.07, 0, 0, 0, -20]),
         plate("endBit", P, [[q[0], q[1]] for q in blade] + [[2.6, 1.5], [2.55, 0.1]], 0.04, [0, 0, 1.7], mirror="z"),
         sweep("pushArm", P, [[0.0, 0.45, 1.22], [1.5, 0.45, 1.25], [2.6, 0.45, 1.2]], None, section=[0.14, 0.2], up=[0, 1, 0], seg=1, mirror="z"),
-        *ram("lift", [1.75, 1.95, 0.75], [2.55, 1.35, 0.9], 0.075, barrel=P, mirror="z"),
+        # (the lift cylinders: from a lug on the hood's side down to the blade's back, at its rib)
+        *ram("lift", [1.75, 1.8, loft_z(HOOD, HR, 1.75, 1.8) + 0.05], [2.72, 1.35, 0.7], 0.075, barrel=P, mirror="z"),
         *ram("tilt", [1.3, 0.95, 1.1], [2.6, 1.25, 1.1], 0.06, barrel=P),
         # (the ripper: its frame from the rear, the beam across and one shank down)
         box("ripperBeam", P, [0.25, 0.3, 1.8], [-2.6, 0.75, 0]),
@@ -259,8 +261,9 @@ def tractor():
         *cab("cab", -1.75, -0.1, 1.45, 2.85, -0.62, 0.62, frame="dark", roof="roof", door="left"),
         box("cabBase", P, [1.6, 0.25, 1.24], [-0.93, 1.35, 0]),
         use("seat", C + "seat", [-1.2, 1.5, 0], {"w": 0.5, "h": 0.45, "back": 0.6}, {"cover": "plastic-black", "frame": "dark"}),
-        rod("column", "dark", 0.035, [-0.35, 1.5, 0], [-0.6, 2.0, 0], 8),
+        rod("column", "dark", 0.035, [-0.35, 1.5, 0], [-0.62, 2.02, 0], 8),   # (up to the wheel's hub)
         ring("steering", "dark", 0.19, 0.018, [-0.62, 2.02, 0, 0, 0, 30]),
+        rod("steeringSpoke", "dark", 0.014, [-0.62, 2.02, -0.19], [-0.62, 2.02, 0.19], 6),   # (the rim on its spokes)
         box("step", "dark", [0.3, 0.04, 0.2], [-0.4, 0, -0.72], along={"n": 3, "from": [0, 0.5, 0], "to": [0, 1.2, 0]}),
         sweep("mudguard", P, guard, None, section=[0.58, 0.04], up=[0, 0, 1], seg=2, mirror="z"),
         rod("exhaust", "dark", 0.055, [-0.1, 1.5, 0.6], [-0.1, 3.15, 0.6], 8),
@@ -272,7 +275,7 @@ def tractor():
         rod("topLink", "dark", 0.04, [-1.6, 1.25, 0], [-2.3, 1.15, 0], 6),
         rod("liftRod", "dark", 0.03, [-1.75, 1.2, 0.35], [-2.0, 0.65, 0.38], 6, mirror="z"),
         rod("pto", "steel", 0.035, [-1.6, 0.85, 0], [-1.85, 0.85, 0], 8),
-        box("drawbar", "dark", [0.6, 0.06, 0.15], [-1.8, 0.45, 0]),
+        box("drawbar", "dark", [0.6, 0.06, 0.15], [-1.8, 0.6, 0]),   # (bolted under the transmission)
     ]
     return item("Farm tractor", "machine",
         "a 120 hp four-wheel-drive farm tractor of the 2010s: 2.6 m wheelbase, rear wheels 1.75 m high and front 1.2 m on lugged tyres, the long bonnet with grille, lamps and front weights, the glazed cab over the rear axle with its seat and wheel, mudguards, the exhaust up the cab pillar, the three-point linkage, PTO and drawbar",
@@ -305,8 +308,9 @@ def forklift():
         box("hood", P, [0.85, 0.2, 1.0], [-0.55, 1.05, 0]),
         box("cowl", P, [0.35, 0.55, 1.0], [0.25, 1.1, 0]),
         use("seat", C + "seat", [-0.55, 1.15, 0], {"w": 0.5, "h": 0.12, "back": 0.5, "pedestal": 0}, {"cover": "plastic-black", "frame": "dark"}),
-        rod("column", "dark", 0.03, [0.2, 1.3, 0], [0.0, 1.55, 0], 8),
+        rod("column", "dark", 0.03, [0.2, 1.3, 0], [-0.02, 1.57, 0], 8),   # (up to the wheel's hub)
         ring("steering", "dark", 0.17, 0.016, [-0.02, 1.57, 0, 0, 0, 55]),
+        rod("steeringSpoke", "dark", 0.012, [-0.02, 1.57, -0.17], [-0.02, 1.57, 0.17], 6),
         box("lever", "dark", [0.02, 0.2, 0.02], [0.15, 1.45, 0.25], along={"n": 3, "from": [0, 0, 0], "to": [0, 0, 0.12]}),
         # (the overhead guard: two front posts raked up from the cowl, two rear posts from the counterweight, the roof's
         #  frame and its slats)
@@ -453,9 +457,10 @@ def mixer_truck():
         use("seat", C + "car-seat", [2.72, 1.15, 0.58], {"h": 0.42, "back": 0.62, "heads": 0.2}, mirror="z"),
         box("grille", "trim", [0.04, 0.5, 1.4], [3.765, 1.55, 0]),
         box("bumper", "dark", [0.25, 0.3, 2.45], [3.85, 0.95, 0]),
-        use("head", C + "lamp", [3.92, 1.0, 0.9], {"shape": "square", "r": 0.13, "h": 0.12}, {"lens": "lamp", "bezel": "dark"}, mirror="z"),
-        use("mirror", C + "wing-mirror", [3.62, 2.75, 1.17], {"ax": 0.084, "ay": 0.025, "az": 0.13, "w": 0.18, "h": 0.35, "d": 0.08, "out": 1, "hang": 1, "armR": 0.015}, {"shell": "dark", "arm": "dark"}, mirror="z"),
+        use("head", C + "lamp", [3.99, 1.0, 0.9], {"shape": "square", "r": 0.13, "h": 0.12}, {"lens": "lamp", "bezel": "dark"}, mirror="z"),
+        use("mirror", C + "wing-mirror", [3.62, 2.75, zc(3.62, 2.75) - 0.005], {"ax": 0.084, "ay": 0.025, "az": 0.13, "w": 0.18, "h": 0.35, "d": 0.08, "out": 1, "hang": 1, "armR": 0.015}, {"shell": "dark", "arm": "dark"}, mirror="z"),
         box("step", "dark", [0.35, 0.05, 0.25], [1.85, 0, 1.15], along={"n": 2, "from": [0, 0.55, 0], "to": [0, 0.85, 0]}, mirror="z"),   # (behind the front tyre: it had stood in it)
+        box("stepSide", "dark", [0.03, 0.52, 0.25], [[1.69, 0.76, 1.15], [2.01, 0.76, 1.15]], mirror="z"),   # (the steps' stringers, hung from the cab's floor)
         sweep("fenderR", "dark", [[-2.9 + 0.0, 1.15, 0.95], [-0.5, 1.15, 0.95]], None, section=[0.36, 0.04], up=[0, 1, 0], seg=1, mirror="z"),
         # (the drum on its pedestals: the front one tall, the rear one short with the rollers; the spiral rib round it)
         lathe("drum", "drum", drum, [ax, ay, 0, 0, 0, 90 - tilt], sides=24),
@@ -465,10 +470,14 @@ def mixer_truck():
         box("pedestalR", "dark", [0.3, 0.6, 1.2], [-2.6, 1.35, 0]),
         # (the hopper over the drum's mouth, the chute below it swung out to the side, the water tank behind the cab)
         lathe("hopper", "paint2", [[0.2, 0], [0.55, 0.6], [0.6, 0.62]], [-3.35, 3.0, 0], caps=False, double=True, sides=12),
+        # (the collector under the drum's mouth, the chute's pivot under it; two stays up to it from the rear pedestal)
+        lathe("collector", "paint2", [[0.18, 0], [0.38, 0.4]], [-3.35, 2.15, 0], caps=False, double=True, sides=12),
+        rod("collectorStay", "dark", 0.04, [-2.7, 1.6, 0.3], [-3.35, 2.45, 0.3], 6, mirror="z"),
         sweep("chute", "paint2", [[-3.35, 2.2, 0], [-3.7, 1.8, 0.3], [-4.0, 1.5, 0.9]], None, section=[0.45, 0.05], up=[0, 1, 0], seg=2),
         rod("waterTank", "paint2", 0.32, [1.2, 2.0, 0.55], [1.2, 3.0, 0.55], 12),
         rod("ladderRail", "dark", 0.02, [-2.8, 1.0, 0.75], [-3.05, 3.1, 0.75], 4, at=[[0, 0, 0], [0, 0, -0.4]]),
         rod("ladderRung", "dark", 0.015, [0, 0, 0.35], [0, 0, 0.75], 4, along={"n": 7, "from": [-2.82, 1.2, 0], "to": [-3.02, 2.9, 0]}),
+        box("tailBracket", "dark", [0.05, 0.1, 0.64], [-3.12, 1.0, 0.75], mirror="z"),   # (off the chassis' rail)
         use("tail", C + "lamp", [-3.15, 1.0, 1.0, 180, 0, 0], {"shape": "square", "r": 0.1, "h": 0.08}, {"lens": "lamp-red", "bezel": "dark"}, mirror="z"),
     ]
     return item("Concrete mixer truck", "vehicle",

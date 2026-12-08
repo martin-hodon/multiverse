@@ -25,14 +25,18 @@ the Maya, St Basil's with old Russia -- before, they could not be chosen).
 ## Cultural periods (2026-10-09)
 
 A world is set in one PERIOD, decided at startup (`?period=NAME`, else drawn from the seed by weight):
-greek, roman, egyptian, chinese, indian, maya, medieval, byzantine, ottoman, islamic, russian, industrial. Everything with a time and
+greek, roman, egyptian, chinese, indian, maya, medieval, byzantine, ottoman, islamic, russian, industrial (and `modern`, weight 0: only
+when asked for). Everything with a time and
 place follows it, all declared in `assets/world/periods.json`: the monuments (`landmarks`, from architecture.js
 LANDMARKS), what people wear (`dress`: wardrobe styles by weight, `""` the village's own -- each style brings its
 hair and jewelry), the town (`town.styles`: a medieval town style; or `town.houses`: the period's dwellings in the
-street rows, at the inn and on the farms; `church`, `walls` [pattern, palette], `without` farm plots such as the
+street rows, at the inn and on the farms -- a row takes only those that fit its depth, and a deep one (a domus, a
+siheyuan) on the main street's south side runs through the block, the south street's row leaving it a gap; `church`, `ring` (false: no town wall, towers, gates or watch -- the modern town), `inn` (the dwelling the inn is: the modern town's the shop-flats, its cafe), and on the period itself `lamps` (the door lamps' kind, nightglow.js createWallLamps: "modern" a flat wall light, else the iron lantern), `walls` [pattern, palette], `without` farm plots such as the
 windmill), the fisherman's boat, the trees (flora.js species; the palm is a warm one, never in the wild mix) and the
 `ground` -- `grounds` gives its colours into grass.js GRADE, whether blades grow on it (sand: none, no fringe) and how
-many flowers it keeps. `?townstyle=` still forces a town style.
+many flowers it keeps. `?townstyle=` still forces a town style. The town also takes `farm` (a plot swapped for the period's kin:
+the shaduf for the well), `inn` (a town of dwellings: its inn, a dwelling or -- 2026-12-01 -- a village asset of its own: the Roman town's `village/thermopolium`, the street bar with its L counter and sunk dolia, the lararium, rooms upstairs, dressed by finishes/thermopolium; the Japanese town's `village/chaya`, the teahouse: benches under red felt in the earth-floored front, the raised tatami room with low tables, cushions, kettle and tea bowls; the Ottoman town's `village/kahvehane`, the coffee house: the cushioned sedir round three walls, the brick coffee hearth by the door, a fountain in the middle -- an inn of its own stands in a town without dwellings too, in the eaves house's place (town.js OWN_INN); the Chinese town's `village/chaguan`, the teahouse: its front of lattice doors folded open, square tables with stools, the counter and the stove with their kettles; the Russian town's `village/traktir`, the log tavern: the great whitewashed stove, the icon shelf in the beautiful corner, the samovar on the counter, long tables and benches; and the Islamic town takes the kahvehane (Cairo's, Mecca's and Isfahan's coffee houses from the 1500s); the Greek and the Byzantine town's `village/kapeleion`, the wine shop (the Byzantine kapelion): the counter with the krater, the pithoi behind it, masonry benches, small tables with stools and kylikes; the Egyptian town's `village/beer-house`, the per-henqet: whitewashed mudbrick under a flat roof, the mud bench round three walls under mats, the beer jars along the back, the brewer's vat (built as the Egyptian house is, an enclosure, roof slab and parapet: a tiered hall always takes a pitched top). the Indian town's `village/dharamshala`, the pilgrims' rest house: a walled court through a gate, a flat-roofed verandah on posts round three sides with charpais under it, the well, its water jars and the tulsi pot in the middle. The Maya town keeps a house for its inn: no tavern of theirs is known; `trades` (2026-12-01: a town of dwellings had no trades at all -- a dwelling has no shop front; now each trade an open-fronted `village/workshop` with its room, furniture/<trade>, and sign, queued after the civic buildings into the street plots, a trade site as the shops are (lamp, the smith's hammer); the period's list, false for none (modern: its shop-flats), else smithy, pottery, bakery, weaver, carpenter; the Maya without the smithy and bakery, Japan with the cooper for the bakery; periodcheck: each trade a `trade <t>` of the workshop); `bank` (2026-12-01: a building of the period's own on the town's river bank, 44 m west of the bridge as the fisherman's hut stands 53 m east -- the Indian town's `village/ghat`: a paved terrace, nine broad steps down into the water with its bathers, the chhatri, the cremation platform and pyre; the Egyptian town's `village/shaduf-bank`: a mud platform to the water's edge, the farms' sweep (items/tools/shaduf) turned with its bucket out over the river, a channel, the lifter; the Islamic and Ottoman towns' `village/tannery` (the dyers' and tanners' yard, as Fez's: fifteen round pits in three rows of colour -- items/tools/dye-vat, a row per seed -- a drain to the river, hides drying on a rack, the dyers; their noria stays the `mill`); the medieval town's `village/river-crane` (a quay on its stone wall with the harbour's treadwheel crane -- components/treadwheel-crane, turned to the water, F 2.21: its jib 3.8 m out past the bank, the hook 0.9 m over the river; finished as the Hanse port's crane; barrels, crates, sacks, the craneman and porters); the industrial town's `village/lavoir` (the wash-house: its floor sunk to the water at -1.9 behind a retaining wall, a `flight` of ten 20 cm steps down its east side (a walked stair, not boxes: the villagers' path and the climb check), washing stones, a tiled gable on four posts, tubs, the washerwomen); a bank asset's own z -3.5 is the bank line, and it gives the river's level as params `water` (build/periodcheck.mjs refuses one without); the ground under it not levelled, a site's `level: false`, index.html; town.js OWN_KEYS); `cemetery` (2026-12-01: a walled burial ground outside the south gate, beside the road out, its gate to the road -- village/cemetery, the graves in rows each side of a path, items/graves/grave in the period's styles: Greece steles; Rome altar tombs and steles sharing the rows; the Ottoman and Islamic towns turbaned headstones; Japan haka; China mounds with their tablets; a churched town keeps its churchyard; Egypt's, India's and the Maya's dead lie elsewhere -- the desert, the burning ghat, under the house -- so none); `workshop` (their look: finishes/workshop-<look> -- timber for Japan, grey brick for China, logs for Russia, mud for Egypt, thatch for the Maya -- else the whitewash and terracotta of finishes/workshop; town.js workshopFinish); `fountain` (2026-12-01: the square's, a village asset of its own in the village fountain's place, on the same 8 x 8 paving with its water, buckets, fetching spots and the bard's pitch -- `village/lacus`, the Roman street fountain with its spouting face, for Rome and Greece; `village/cesme`, the free-standing marble wall fountain, for the Ottoman and Islamic towns; `village/roofed-well` for Japan, China and Russia; `village/well-platform`, the raised well with its pulley pillars, for India, Egypt and the Maya; town.js OWN_KEYS / ownAsset serve `inn` and `fountain` alike, and periodcheck checks each one's asset, finish and era); town.js innDef, periodcheck: asset, era and finish), `fences` (the farmyards' fence styles, one drawn a yard -- 2026-12-01 `bamboo`, the yotsume-gaki of posts, three rails and open canes, in China and Japan; else town.js FENCE_STYLES by the town's building kind; bamboo keeps the rails' footprint, so a yard's site is the same), `market` (a stall's ware swapped: spices for cheese; 2026-12-01 the ware `oil` -- amphorae, a bowl of olives, oil jugs -- for eggs in the Greek and Roman towns, cloth for cheese in the Greek) and the period `music` ({ bard, fire }:
+its musicians' instruments) -- 2026-11-30. `churchTop` forces the village church's top (Russia: the onion -- its church, and so its wayside golubets, came back with it); `shrine` names a church-less period's own place of worship (below).
 
 The three periods of 2026-10-27, each with its own dress (wardrobe style, hair, jewelry) and dwellings:
 - `indian` (Medieval India: the Kandariya Mahadeva temple, the Taj Mahal): saris over cholis, dhotis, turbans; the
@@ -42,6 +46,30 @@ The three periods of 2026-10-27, each with its own dress (wardrobe style, hair, 
   rounded ends on stone platforms; no windmill, pigs, horses or northern crops; dugouts; palms and oaks.
 - `russian` (old Russia: St Basil's, St Isaac's): sarafans and kokoshniks, belted shirts, kaftans, fur hats, the
   cross on a cord; log izbas with carved window frames and a stove's chimney, a brick town wall; birch, spruce, pine.
+
+The `modern` period (2026-11-24, Modern Europe; `?period=modern` only -- weight 0, never drawn by the seed): the
+modern wardrobe (jeans, suits, hoodies), the Eiffel Tower, the Berliner Dom, Westminster, the US Capitol, Sacre-Coeur
+and Park Guell, `"vehicles": true` for the traffic, and a town of three dwellings (tools/archgen/modern.py):
+- `modern-house` (11.6 x 9 m, two storeys under a slate gable, render below and larch above, a carport): the hall with
+  one straight flight up its east side, the living room (sofa facing the television across a coffee table, an
+  armchair, a floor lamp, bookshelves), the kitchen-diner (fridge-freezer, fitted run, cooker along one wall, a table
+  for six), a WC with the washing machine; upstairs three bedrooms (bed head to a wall, wardrobe on another) and the
+  bathroom round a landing with a balustraded void.
+- `townhouse` (5.8 x 10 m, three storeys of brick, flat roof behind a parapet, no windows in its party walls): a
+  dog-leg stair up the west side; kitchen-diner and study on the ground floor, the living room and a bedroom on the
+  first, two bedrooms and the bathroom on the second.
+- `bungalow` (one storey on an L, flat overhanging roofs, the wing clad in larch): a corridor behind the front, two
+  bedrooms and the bathroom off it, the kitchen-diner opening wide into the living room in the wing.
+- `flats` (2026-11-25; 12.4 x 11 m, three storeys of white render under a flat roof with a parapet): a walk-up, the
+  stair hall in the middle with a dog-leg stair turning on a half landing at the back, so each floor's two flat doors
+  open off the front landing where the stair arrives; six flats, each a living room to the street, the fitted
+  kitchen behind it through a wide opening (its table for four), a bedroom and the bathroom at the back.
+- `shop-flats` (2026-11-25): the same block with shops on the ground floor -- a cafe to the west (its counter with an
+  espresso machine and cakes, round tables with a chair either side as many as fit, nearest the window first) and a
+  corner shop to the east (its counter with the till, stocked shelving round the walls), each its own street door
+  beside a broad window under a fascia, a store room of shelving and a WC behind; the first floor's beds are slept in.
+Windows are glazed in the openings (no shutter markers, so no lit windows at night); villagers sleep in the beds whose
+door lies on the straight walk from the stair (two a house), the rest are furniture.
 
 ## The grown map (2026-09-28)
 
@@ -74,6 +102,72 @@ grows a shorter history (the headless checks: a software GPU takes minutes).
   dry) and `riverLevel(x)` the river's: swimmers, fish, birds, the barge, the rowing boat, arrows, a struck
   animal, the swimming player and the underwater view all ask them. The reflection's plane follows the river's
   level under the camera.
+- **Fountain pools, looked at again** (2026-12-03). A pool's rings now spread from where its water lands (`poolRingsAt`
+  moves the pool's uv to the nearest jet's landing point, 0.45 m of slack: the lacus's spout lands at its very edge),
+  die away outward and are broken by a light wind chop, instead of one target of perfect circles in every basin's
+  middle. A jet rising out of its pool's middle opens at the top into a small umbrella of falling spray (the splash
+  material, flipped). Geometry already there, no new buffers.
+  The same review found asset errors, fixed with tools/jsonedit.py: the FOUNTAIN HOUSE's water lay 5 cm inside its
+  solid marble basin (and covered 1.4 of its 6 m), its three spouts ran nothing, and a wooden door leaf hung in its
+  open colonnade -- now a brimming basin, three jets, `panel: 0`; the same doorway-without-a-door for the MANDAPA's
+  open pillared hall and the TOWN HALL's market arcade. The CESME, MADRASA, NORIA and SENTO had their water sheets
+  5 cm under a solid box's top too (raised to brim it); the cesme's sheet also lay across its trough, `r` and `h`
+  swapped (a sheet's `r` is its half width along x, `h` along z). Basins are SOLID boxes: water goes on top.
+- **Water under buildings** (2026-12-03). A building's footprint cuts the water away (a cellar below the water level
+  stays dry) only over land now: where `wdepth` says real water stands over the ground, the cut fades out. And the
+  sea's own depth (sea.js `openWaterAttributes`) is measured to the game's ground (`groundH`), not the map's raw
+  land: a dredged berth under a quay read as a beach and took the shallows' sandy look, a pale slab along the quay.
+  Deep water closes up from 0.8 m (shut by 3.5).
+- **Cascades without shards** (2026-12-03). On rough land (`?geology=canyon&climate=alpine`) a steep brook came down
+  as a staircase of white shards with ground between. Three causes, three fixes: (1) a stream's stretches overlap, and
+  a sample kept the first (upstream, higher) stretch's level over the bed the next one cut. Each sample now takes its
+  level and bed from its *nearest* stretch (mapgen.js `sNear`/`sOwn`/`wOwn`). (2) The big river's level was read at each
+  sample's own x, so across a slanted fall the samples side by side stood metres apart. It is now read at the sample's
+  foot on the centre line, so the river is level across. (3) The sheet's dry rim took the highest of its eight
+  neighbours' levels (often the diagonal one upstream). It now averages its wet side neighbours (index.html `mapWater`;
+  `?rimlevel=max`: as it was). Wall counts (fallscan) on canyon/alpine: 426/381 → 285/241. Tried and dropped: pulling a
+  sample's water down where it stands far over its ground beside lower water. That took fins off a karst pool's cliff
+  but broke the canyon's main fall into blocks: its curtain stands as high over its bed.
+  Those fins were in fact a **lake's** shore: its level came from `sW.lin`, blending the lake's surface with the dry
+  cells' ground round it, so the shore's samples stood 5-12 m over the lake. The level now comes from the lake's own
+  lab cells only (mapgen.js `lakeLevel`): one level to its edge, the cliff rising through it. Karst/tropical walls
+  441/154 → 150/110. (`__dbg.map`: the grown map, for probes.)
+  Two more for still water's edge: the lake spreads up to four samples on over land lower than its surface (it had
+  ended short of its own shore, which stood dry in grid steps): wet-dry walls 110 → 11. And the SHORELINE: beside still
+  water (its wet neighbours within 0.3 m of one level) a dry rim vertex is drawn in along the line to its wet
+  neighbours, to where the ground rises through the water (bisection on `groundH`). The sheet ends on the shore's own
+  contour, as a road's edge does, instead of 2 m steps sunk under the bank (`?shore=grid`: as it was). Falls and
+  cascades keep the sunk rim.
+  And the big river's banks are kept from the side streams' carving (mapgen.js `rivLv`): a stream's gorge cut its low
+  banks into the river's, leaving the river on a ledge over the hole. Within the river's reach the ground now stays at
+  least at the river's level less 0.3 m (`?bankkeep=0`: as it was). Canyon wet-dry walls 240 → 79. Left
+  as it is: one pit beside the canyon's main fall belongs to the landscape scene itself, and its rim stays a faded slab.
+- **Backwater** (2026-12-03, mapgen.js). A side stream that had cut its gorge down to the river's bed met the river
+  metres below the river's surface: a wall of water stood at the mouth, and the drop between them was taken for a
+  waterfall. A stream's *water* is now held up to the water it runs into, over its whole carved bed (`bwOwn`), each
+  cell at the level of the nearest water (a breadth-first spread from the river's edge, so it follows the river's own
+  slope along the mouth); the land is carved as before. Deep water (over 1.5 m) also closes up and darkens a little,
+  so a gorge's walls no longer show through it as pale slabs. Left: a building footprint over water (quay, mill)
+  cuts the water away (`GROUND_HOLES`), so its pit shows.
+- **The soft shore** (2026-12-03). The water's edge was where its 2 m sheet went under the bank: saw teeth along every
+  stream, and pale striped strips before them, because the sunk rim vertices counted as a *fall* against their wet
+  neighbours. Each vertex now carries `wdepth` (water over ground) and the sheet thins out over its last ~0.4 m along
+  a smooth line, with a faint lapping tint; falls are measured between wet cells only, so only a real step breaks
+  white. One float a vertex. `?shore=0` turns the fade off.
+- **Water without gaps** (2026-12-02). Three things broke a grown map's water into pieces, worst in a landscape's
+  canyons: (1) a stream traced on to the big river's centre line ran ALONG its bank at its own level, and beside a
+  river falling away from it the two levels made a row of thin curtains -- a stream now ends where it first comes
+  into the river's band (riverness > .3; a canyon world's 118 "streams" were mostly these, 2 are real); (2) a
+  brook 1.2 m wide crossing the 2 m samples on a slant left a wet sample only here and there -- a stream is never
+  narrower than 1.5 m now (`res * .75` a side); (3) the ring round the water took its wet neighbour's level even
+  where the land fell away below it (beside a fall), hanging a slab with stair-step edges -- a ring vertex is
+  kept under the ground, deeper the steeper it is (inside the land's rim only). Banks on the flat are as before.
+  The WHITE WATER follows the drop: the sheet carries `flow` (its downhill, per vertex) and the froth is ribbons
+  along it, each lane its own width and speed, two widths of them, the churned green-blue between, melted into
+  one froth far off (fwidth) instead of a zigzag flicker. FOUNTAINS (index.html `jetGeometry`, `splashMat`): a
+  spout's jet arcs out along a parabola toward the middle of the pool it falls into (a cylinder of 10 rings, sheared;
+  thrown at most .3 m, a jet over the pool's centre stays upright), and where it lands a SPLASH CROWN -- a short open
+  cone of churned white, flickering on the jets' clock.
 - **The town** goes where both banks are flattest and the river quiet (falling 2.5 m at most past it, the banks
   about 2.2 m over the water: a terrace over a gorge would be cut down to it): the bridge there, the town south of
   it, the farms and the mill north and 95 m down. And the river runs PAST it (2026-10-23): along the town and the farms
@@ -498,6 +592,37 @@ and steadier than testing every part -- that you cannot walk into, though
 you can always walk out of one that has stepped onto you.
 
 ## Life
+
+- **A world's animals** (2026-11-25; fauna.js `faunaCast`, assets/world/fauna.json, `build/faunacheck.mjs`): no longer
+  one of every species in every world (130, ~840 MB of sculpted bodies -- a third of the game's memory -- and a Maya
+  town with kangaroos and penguins). A period names its REGION (europe, north, mediterranean, nile, neareast, india,
+  china, japan, mesoamerica); the world gets the region's FARM animals, all of them (the Maya: dog, turkey, duck -- no
+  horses, cattle or hens before 1500; no pigs in the Near East's yards; no hens on the Nile), 16 of its WILD ones
+  picked by the town's seed, 2 of its MYTH beasts (Greece: pegasus, centaur, minotaur, cerberus...; China: its three
+  dragons and the fox spirit; the Maya: the feathered serpent), and 2 of DEEP time (the dinosaurs and the prehistoric
+  mammals and reptiles, in the monster fence) -- 22 to 34 species. A period may add its own (Rome's arena lion and
+  leopard, the industrial town's turkeys and peacocks) or change the caps (the modern town: one myth beast). The
+  climate's extras (the fennec, the herps) and a sea world's puffins are as before. `?fauna=all`: every species;
+  `?species=a,b`: just those. The HUD's count: "31 animals" for the modern town, seed 7.
+  2026-11-30: a name in fauna.json needs no line in species.js -- one only the catalogue has (assets/creatures) is
+  built when a world casts it (faunaCast's `lazy`, species.js `inCatalogue`; SPECIES is built at startup for every
+  world). So the wild lists took 35 animals the catalogue had and no world placed: the otter, polecat, marmot,
+  dormouse, shrew and vole in Europe; the wolverine and muskox (and the pony on the farm) in the north; the jackal,
+  jerboa, gerbil, hyrax and cheetah round the Nile and the Near East; the macaque in India, China and Japan; the puma,
+  tapir, armadillo, opossum, raccoon, coyote and sloth with the Maya. Their ranges are index.html `NEW_RANGES` (the
+  otter and tapir by the water, the marmot, hyrax and puma on the crags, the forest's own in the woods).
+  And birds the same way: the stork, buzzard, magpie, jay, kingfisher (at the water), lapwing, partridge and pheasant
+  (his hens with him) in Europe; capercaillie, black grouse, raven and crane in the north; bee-eater, roller and
+  Egyptian vulture round the Mediterranean; the shoebill and the cormorant on the Nile; the bustard in the Near East;
+  cranes and cormorants in India and China; the hummingbird and the caracara with the Maya -- and on the farms the goose
+  (Europe, the north, the Nile, China) and the guineafowl (the Nile). index.html's coat picks (the geese's greylag,
+  white and Canada, the buzzards' morphs, a black stork in four) take them as they come.
+  And the reptiles: the viper, grass snake and slow-worm in Europe; the chameleon (in the hedges) and the gecko (on the
+  walls, as the wall lizard) round the Mediterranean and the Near East; the cobra and the monitor on the Nile and in
+  India, with the python; the rattlesnake, the boa and the tree frog with the Maya.
+  The river's own fish follow the region too (index.html FRESH): every tenth swimmer a carp, a pike or a trout in Europe,
+  a grayling in the north's place of the carp, the great wels catfish in the warm rivers (the Nile, India, the Near
+  East, China, the Maya) where the pike and the trout do not live.
 
 - **Species** (`species.js`): 42 animals with real sizes, mirrored
   symmetry, surface-snapped eyes with real colors, gaits whose cadence
@@ -1094,6 +1219,262 @@ you can always walk out of one that has stepped onto you.
   PLANTS, not building parts (`plants`: the flora builder grows them with the woods' `makeBush` / `makeTree`);
   fields are tilled slabs whose crops are shader cut-outs, so a field costs a few dozen boxes. Nothing in a
   field obstructs walking.
+  A PERIOD'S ORCHARD (2026-11-30, periods.json `town.orchard`: { name, trees }, a tree `[species, k]` grown k times
+  the orchard's height): the same grid in the land's own trees -- an olive grove in Greece, olives and vines in Rome,
+  olives and figs in Byzantium, figs for the Ottomans, dates on the Nile, dates and oranges in the Islamic world,
+  plantains and coconuts in India, persimmons in China and Japan, cacao and avocado with the Maya; medieval, Russian,
+  industrial and modern Europe keep apples and cherries. town.js makes it `orchardGrove` from the cached orchard.
+  THE FARM WELL (2026-11-30, assets/architecture/village/well.json): the first farm's plots have a well between the
+  pig yard and the vegetable fields in every period -- a dry-stone drum and rim, two posts with a windlass, crank and
+  rope under a little thatch gable, a bucket on the rim, the water down the shaft (a `flow` pool), a place to draw it;
+  town.js `farmFinish` (the farmyard's rubble and wood). Open air: no wall shade, rain falls on its yard.
+  THE SHADUF (village/shaduf.json + items/tools/shaduf, same day): where the period lifts its water by a counterweighted
+  pole -- Egypt, India, the Islamic town (periods.json town `farm: { "well": "shaduf" }`: a period's `farm` swaps a plot
+  for its kin, as `without` drops one) -- the well shaft, two mud pillars and a crossbar, the pole with its clay weight,
+  rope and bucket over the water, a basin and a channel off to the fields. Built only where swapped in; open air.
+  THE MILPA (village/milpa.json + items/tools/maize-plant, same day): the Maya farms' field where Europe's grow rye and
+  barley (Maya `farm`: ryeField and barleyField -> milpa; `without` also drops the haystacks and the dovecote) -- 63
+  maize plants in hills, squash between, two places to tend it. town.js marks it `farm` (BUILDINGS.milpa.farm: land the
+  farmers work, as a crop field or the orchard), so the farmers pick there. items/food/corn's era now reaches back to
+  the first maize (-5000).
+  THE RICE PADDY (village/paddy.json + items/tools/rice-clump, same day): China's and Japan's rye and barley, India's
+  rye -- four flooded basins between earth bunds, 168 transplanted clumps (some ripe, their panicles drooping), two
+  places to tend it on the bunds. The water is a `flow` of the new kind `sheet` (index.html: a rectangle of the pools'
+  water, `r` half its width, `h` half its depth). Egypt's rye is barley now (`farm` may swap one plot for another).
+  THE PRESS YARD (village/press-yard.json, 2026-12-01): a Greek, Roman or Byzantine farm presses its olives where the
+  bean field was (periods.json town `farm` beanField -> pressYard, world/farms.json kin) -- items/tools/olive-press (the
+  stone press bed and settling vat, the stack of rush baskets, the lever beam between its uprights hauled down by the
+  windlass, the weight stone) on a stone floor, oil amphorae and baskets, two places to work. periodcheck now builds
+  every kin a period swaps in (town.js buildFarmKin with a stand-in style) instead of looking for a file by the kin's name.
+THE VINEYARD (village/vineyard.json, 2026-12-01): the same farms grow vines where the currants were (`farm` berries
+  -> vineyard, farms.json kin, `farm`) -- five rows of items/tools/grapevine (stake, gnarled trunk, two arms, the canopy,
+  bunches beneath) with an end post at each row's head.
+THE CIVIC BUILDINGS (2026-12-01): periods.json town `civic` lists a town's public buildings, each placed in the first
+  street plot it fits (in order), turned to its street like a dwelling, its site keyed by its name, role "civic" (no
+  one's home); a new one is a village asset and a finish of one name, and a line in periods.json. The BATH HOUSES -- Rome's
+  BALNEUM (village/balneum.json: a hall under tile, an apse with its half dome, the plunge pool, benches), the Islamic
+  HAMAM (village/hamam.json: a flat-roofed stone hall, the great dome on its drum over the navel stone, two small domes,
+  basins), Russia's BANYA (village/banya.json: a log hut, the stone stove and chimney, the high bench, a tub, the
+  woodpile), Japan's SENTO (village/sento.json: a timber hall under a hipped-and-gabled tile roof, the noren over the
+  door, the deep tub and the washing stools, the boiler house and its tall chimney). Beside them the Maya BALLCOURT (village/ballcourt.json: the
+  playing alley between two masonry structures of bench, slope and platform, a stone ring high in each wall --
+  items/furniture/ballcourt-ring -- three marker stones, the end zones; no door). Greece's STOA (village/stoa.json: nine columns under
+  the architrave and a lean-to roof, back and end walls, a bench), Egypt's GRANARY (village/granary.json: a walled
+  yard, four domed silos with their hatches, the stair to the wall top, sacks, the scribe's table), China's DRUM TOWER (village/drum-tower.json: a
+  high brick base with its gate and side stair, a chinese-hall on top over items/tools/great-drum), India's MANDAPA rest
+  house (village/mandapa.json: a plinth and steps, twelve pillars under a flat roof and chhajja, two chhatris, water
+  jars, travellers sitting). The medieval TOWN HALL (village/town-hall.json: an open market arcade on stone piers, the
+  council hall above under a steep gable with pointed windows, a bell turret on the ridge with items/tools/bell) takes
+  a main-street house. Byzantium's FOUNTAIN HOUSE (village/fountain-house.json: a marble basin fed by three spouts,
+  four columns, a small dome), the industrial FIRE STATION (village/fire-station.json: two engine doors, the crew's
+  storey, the hose tower, items/modern/carriages/steam-fire-engine inside), the modern SCHOOL (village/school.json: two
+  storeys of classrooms, desks, the canopy, flagpole and bike rack). Every period now has one. A civic building's
+  door marker faces the street at +z (as a dwelling's); towncheck fails one turned the wrong way (its path runs
+  through it).
+PERIOD YEARS (2026-12-01): every period has an `era` ("-800--146", "1914-today"); build/periodcheck.mjs fails a house,
+  inn, civic building, shrine, farm kin or boat whose asset's `era` does not overlap it (build/era.mjs: the era parser the
+  furnishing check shares). The shrines and farm kin carry their own `era` and `region` (jinja, masjid, mandir, miao,
+  naiskos, egypt-chapel, maya-temple, milpa, paddy, shaduf, noria, press yard, vineyard); the generic village pieces
+  none (always). build/furnishcheck.mjs reads the village buildings' items against their era too (the mandapa's water
+  jars were Greek amphorae: now storage jars).
+THE FISHERMAN'S BOAT (2026-12-01): the period's `boat` is set on the water by its `waterline` marker (the ships drawn
+  from the stern, x = 0 .. L -- skiff, sampan, reed boat, dugout, fishing boat -- had sat their waterline's height up
+  and the fisherman behind the stern, on the fisher boat's numbers); the rower's places (thwart, oarlocks, rod, stern
+  lantern, bottom boards) from the boat's `rower` marker (the fisher boat has one), else from its `helm` and breadth
+  (boatrig.js boatRig). build/boatcheck.mjs rigs every period's boat (and any ship named: `node build/boatcheck.mjs
+  items/ships/felucca`) and fails a seat under water or off the hull, oarlocks or boards past it. A boat without a
+  `rower` marker has its breadth at the seat measured from its own vertices (boatrig.js hullBeam: not its bounds, which
+  take in oars, floats, paddles); a kayak's paddle across it still reads as hull -- give such a boat a `rower` marker.
+  Browser check owed. Each its finish finishes/<bath> (drawn ahead with the town's). A town of town houses (the Ottoman hamam) gives
+  up, for each, the first house on the main street whose plot has the room -- between its neighbours, no deeper than the house,
+  not a shop.
+THE CHARCOAL CLAMP (village/charcoal-clamp, 2026-12-01): the collier's burning -- an earth-skinned drum and a turf cap
+  2.1 m high with its vents and top hole, the collier's turf hut, woodpiles, spade and rake on a black hearth. A plot of
+  its own on the outermost western farm (world/farms.json kin `charcoalClamp`: only where the land has room), dropped by
+  modern, Egyptian and Maya towns (`without`). A kin's `finish` may now be a finish asset's path (finishes/charcoal-clamp:
+  earth, turf, charcoal), besides { stone, wood } or the yard's.
+THE LIME KILN (village/lime-kiln, 2026-12-01): a battered limestone kiln 3.6 m high, its sooted draw arch to the yard,
+  the pot open at the top, a stair (a `flight`) and stage behind for charging it, the stone heap, woodpile, lime sacks
+  and the burner at the arch; the yard white with lime (finishes/lime-kiln). A plot on the second outer western farm
+  (world/farms.json kin `limeKiln`, where the land has room); the modern town drops it (`without`).
+THE SAWPIT (village/saw-pit, 2026-12-01): planks before the sawmill -- a log in its bark on two trestles, the top
+  sawyer's spot on it (2.36 m) and the pitman's below on the sawdust, the long pit saw (items/tools/pit-saw: blade,
+  tiller, box handle) through the cut, a ladder (items/tools/ladder, `lean` 23) up, the waiting logs, the planks stacked
+  on stickers to season, the felling axe (finishes/saw-pit). A plot beside the charcoal clamp on the outermost western
+  farm (world/farms.json kin `sawPit`, where the land has room); dropped by the modern town, the Maya's (no metal saws)
+  and Egypt's (the log lashed upright to a post) -- and the Greek's: pit sawing is Roman (from c. 100 BC), which
+  build/periodcheck.mjs now catches: every farm kin a period's layout places (not swapped, not `without`) must be of
+  the period's time by its asset's `era`, as the swapped-in kin already had to be.
+THE CISTERN (village/cistern, 2026-12-01): the Byzantine town's second civic building (after the fountain house; 31
+  homes to 30) -- a brick chamber sunk 4.4 m (`site.dig`, its walls a square `ring` whose top is the rim), nine marble
+  columns standing in the water, the stone roof at street level (two slabs: the stairwell left open on the west), a
+  walkway along the west wall at -3.2 and the stair up to the rim (a flight's top must reach the rim: 16 steps of
+  0.28 from z -0.5 meet it at 4.0), a parapet along the stairwell, a marble well-head on the roof with its bucket;
+  one drawing water above, a visitor below (finishes/cistern).
+  With it every period's town has two civic buildings or more.
+  WHY A CIVIC BUILDING MAY COST A HOME (looked into 2026-12-01): town.js `row` gives it no house plot -- it takes its
+  own width along the street (+0.6, then a gap of 0.8-2.4) and the next house follows; what a stretch has left at its
+  end is shared out between its buildings. A home goes only when that width pushes the stretch's last house off its
+  end: 0 or 1 a town (the krene, xitai, nilometer, palaestra, playground none; the others one). Land used, not
+  wasted -- no 'small plot' path wanted.
+THE CHASOVNYA (village/chasovnya, 2026-12-01): the Russian town's second civic building (after the banya; 32 homes
+  to 31; the town has no shrine, and this is its chapel) -- a log cell (a `tiered` storey as the banya's: door side "s"
+  is +z; its gable's ridge runs z, at 5 m for w 3.6, pitch 48), a drum astride the ridge, an onion `dome` (head onion:
+  r 0.55 rises ~1.5) and the eight-pointed cross, the icon on the east wall with the candle stand before it; two
+  praying, the keeper (finishes/chasovnya).
+THE BANDSTAND (village/bandstand, 2026-12-01): the industrial town's second civic building (after the fire station;
+  31 homes to 30) -- a brick octagon 1 m high (`column`, sides 8), eight cast-iron columns on its vertices ((k + 1/2) x
+  45 degrees from +z, as build.js planPoints lays a polygon), rails on seven sides (a box at angle t from +z at yaw t
+  runs along that face), the front open for the steps, a frieze, an ogee `dome` and a finial; a fiddler (the bard), a
+  flautist, the bandmaster, the drum, listeners below (finishes/bandstand: a dome is no `surface: "roof"` -- a rule
+  with that filter leaves it bare).
+THE PLAYGROUND (village/playground, 2026-12-01): the modern town's second civic building (after the school; no home
+  lost) -- a 12 m square in picket fence (components/fence runs along +x from its `at`; at yaw pi/2 toward -z), the
+  gate in the front; swing set, slide and seesaw (items/toys) on red surfacing, a sandpit in a timber kerb (a square
+  `ring`), two benches, a bin and a lamp (items/modern/street); parents standing, two sitting (finishes/playground).
+  Made of items only, no geometry of its own but the kerb and the ground: the way for a modern civic place.
+THE BATHHOUSE (village/badestube, 2026-12-01): the medieval town's second civic building (after the town hall, which
+  is the market hall too; 31 homes to 30) -- the Badestube: an `enclosure` on a rect plan (faces: 0 front +z, 1 +x,
+  2 back -z, 3 -x; windows by `pattern` n, the door as face 0's `middle`) on a stone sill, the stove heaped with
+  stones and its chimney through the roof, tiered sweating benches on the back wall, two round wooden tubs (`column`
+  parts) with water in them; the Bader, sweaters and bathers sitting, one waiting (finishes/badestube).
+  A GABLE ROOF at yaw 0 has its `length` along z, its ridge running z: for a ridge along x, yaw pi/2 (the forica's
+  roof was turned so, 2026-12-01 -- it had left the side walls' tops 0.4 m out from under it).
+THE FORICA (village/forica, 2026-12-01): the Roman town's second civic building (after the balneum; a domus given up,
+  8 homes to 7) -- Ostia's public latrine: a walled room under a tiled gable, the marble bench round three sides at
+  0.55 (`sit` spots on it, the seats dark inlays), the water channel at its foot (a `flow` sheet), a basin with its jet
+  in the middle, the door in the street front, an attendant (finishes/forica).
+THE SEBIL (village/sebil, 2026-12-01): the Ottoman and the Islamic town's second civic building (after the hamam; one
+  house each given up) -- an octagonal marble kiosk on two octagonal steps (`column` parts of 8 sides), its eight faces
+  one `ring` (count 8, polygon) whose arched openings carry unglazed `bars` tracery: the bronze grilles ("kiosk
+  tracery", its own part to finish); a wide eave, a drum and a lead dome, a gilt finial; the attendant inside, two
+  drinkers on the plinth at the grilles (finishes/sebil). A grilled window anywhere: `tracery: {style: "bars"}`, glass false.
+THE FIRE LOOKOUT (village/fire-tower, 2026-12-01): the Japanese town's second civic building (after the sento) -- the
+  Edo hinomi-yagura: four 10.2 m posts tied at 2, 4 and 6 m, the platform at 8 m with its rail, a pyramid roof on the
+  posts, the alarm bell (items/tools/bell) hung from a beam under it, a ladder (items/tools/ladder, n 28, lean 0)
+  straight up the front, fire buckets at its foot; the watchman on the platform, a fireman below (finishes/fire-tower:
+  wood patterns are `timber/...`, there is no `wood/` family and no "weathered" palette -- finishcheck names them).
+THE PALAESTRA (village/palaestra, 2026-12-01): the Greek town's second civic building (after the stoa; no house lost)
+  -- 12 x 14: a walled sand court, a Doric colonnade round it, four `shed` roofs over the porticoes each falling to the
+  court (a shed at yaw 0 is high toward +x, at pi toward -x, at pi/2 toward -z, at -pi/2 toward +z), the gate in the
+  street front; two wrestlers, the trainer, elders on two marble benches (the bench item is 1000-1800: furnishcheck), one oiling in the west portico (finishes/palaestra).
+  Every period now has two civic buildings or more but the bath towns (roman, japanese, ottoman, islamic, russian), the
+  medieval, byzantine, industrial and modern ones.
+THE NILOMETER (village/nilometer, 2026-12-01): the Egyptian town's second civic building (after the granary; no house
+  lost) -- the stairwell kind (Elephantine): a 4 m square shaft dug 4.2 m (`site.dig`), its walls and the paved rim each
+  one square `ring` as the stepwell's, a stair down the west wall to a corner landing at -2 and on up the north wall
+  (a flight's `at` y is ADDED to its `base`: write y 0 and the heights in base/top), the water at -3 over the lower
+  steps, seven cubit marks on the east wall facing the reader on the landing, the scribe at the rim (finishes/nilometer).
+THE OPERA STAGE (village/xitai, 2026-12-01): the Chinese town's second civic building (after the drum tower; no
+  house lost -- the siheyuan's plots have the room) -- components/chinese-hall with a `build` list (platform, columns,
+  architrave, brackets, roof, ridge: no walls, no steps), its platform the stage at 1.2 m, a painted screen at its back,
+  a side stair rising west onto it (a flight at yaw pi rises toward -x); the paved yard before it with six benches,
+  sitting spots on them, two standing at the back; on the stage a singer, a pipa (the bard) and an erhu (finishes/xitai).
+  A hall component without its walls is any open pavilion: a stage, a well pavilion, a market hall.
+THE KRENE (village/krene, 2026-12-01): the Greek town's square fountain (periods.json town `fountain`; it had the
+  Roman lacus) -- a Doric porch in antis on the square's 8 x 8 paving (`square` 4, as every fountain): two columns
+  between the antae, entablature and a low pediment roof, the draw basin behind a marble parapet fed by three lion
+  heads (three `jet` flows into the `sheet`), the bucket on the parapet, the fetching spots, the bard (with a lyre) and
+  the neighbour where the lacus has them (finishes/krene).
+  Fixed 2026-12-03 in a review of every period's fountain: its columns were plain drums with `taper` 0.15 (the top's
+  share of the foot: a spike), now a Doric colonnade with capitals; and its jets stood on the lion heads, rising up the
+  wall -- a jet marker is where the water lands, `h` up to the mouth (as the fountain house, lacus and cesme have it).
+THE TEMAZCAL (village/temazcal, 2026-12-01): the Maya sweat bath, the Maya town's second civic building (after the
+  ballcourt, periods.json town `civic`) -- a plastered stone dome 1.7 m in radius on a stucco plinth, its crawl-in door
+  (a dome `door`, `at` 0: toward +z, the street, as every civic building's front) 0.9 m high, the firebox against its
+  back under a small dome with its stoke hole, a vent at the crown; firewood, a storage jar, a broom, the attendant at
+  the door (finishes/temazcal). No `door` marker: no one walks in upright.
+THE STEPWELL (village/stepwell, 2026-12-01): the Indian town's second civic building (after the mandapa) -- a baoli
+  as at Abhaneri: a 6 m square pit, the ground opened over it (`site.dig`), its sides six walked terraces of 0.6 m, each
+  ring 0.4 m narrower (each ring one square `ring` part: count 4, polygon, solid, rOuter / rInner the corners'
+  radii = half-side x sqrt 2 -- 7 parts where 28 script-written boxes were, floorY the same), to the pool 3.8 m down (a `flow` sheet);
+  the paved rim, a chhatri (components/chhatri, r 1, floor 1) on the back of it; a spot drawing water on the rim, a
+  bather on the lowest terrace (finishes/stepwell: sandstone, a catch-all rule).
+THE ASBAD (village/asbad, 2026-12-01): the Persian vertical-axis windmill (Nashtifan, Khorasan) -- a mud-brick mill
+  house with its door, four tall piers over it, in each of the three bays a rotor of six reed-mat blades on an upright
+  shaft (boxes at (cos a, -sin a) round it with yaw a: a box's yaw turns +x toward -z), the wind wall half-closing each
+  bay on the windward side, the beam over the top; the miller's spot (finishes/asbad). The Islamic town's windmill
+  (periods.json `farm` windmill -> asbad; it no longer drops the windmill plot). Its rotors stand still for now.
+THE FERRY LANDING (village/ferry-landing, 2026-12-01): the town's river bank (periods.json town `bank`) where no other
+  building stands there -- the Greek, Roman, Chinese, Japanese, Byzantine and Russian towns: a terrace on its rubble
+  bank wall, a railed stair (a `flight`, its foot on the jetty, yaw -pi/2 rising toward the bank) down to a plank jetty
+  on piles just above the water (params.water -2.21, as the ghat and the crane), the ferry moored alongside
+  (items/ships/ferry-punt: a flat punt, ramps at both ends, rails, the pole on deck; `wl` 0.22), bollard and rope, the
+  ferryman's boarded hut under thatch, the bell on its post to call him, a bench; the ferryman's spot on his deck
+  (finishes/ferry-landing). The Maya (canoes) and the modern town (bridges) have none.
+THE YAKHCHAL (village/yakhchal, 2026-12-01): the Persian ice house -- a mud-brick cone 11.5 m high (a `dome`,
+  `trigonal`, its `door` at angle pi: a dome door's `at` is measured from +z toward +x, so pi faces -z) on a round step,
+  the shading wall north of it with its end buttresses, and in its shadow the freezing pool (rim, plaster bed, a `flow`
+  sheet), the ice cutter's spot on the frozen pool, cut blocks, straw sacks and the pick by the wall, the carrier's spot
+  (finishes/yakhchal: mud plaster). The Islamic town's swap for the sawpit (periods.json `farm` sawPit -> yakhchal).
+THE THRESHING FLOOR (village/threshing-floor, 2026-12-01): the round floor the harvest was threshed on, from the Greek
+  aloni to the Indian khalihan -- 9 m of flags (a `column`, walked) ringed with 28 set stones, a post in the middle, the
+  (the kerb a `spiral` of 28 since 2026-12-01: written out by a script before, each stone at angle t turned +t where
+  -t was meant -- up to 77 degrees askew; a scan of every asset's rings found no other)
+  straw spread in a ring, the threshing sledge on it (items/tools/threshing-sledge: the tribulum, a planked board with
+  rows of flints underneath, its nose bent up), the grain heaped for winnowing with its basket and sacks, sheaves waiting
+  by the edge, a haystack, the flail and pitchfork; a thresher's and a winnower's spot (finishes/threshing-floor). A plot
+  on the outer eastern farm (world/farms.json kin `threshingFloor`, where the land has room); dropped by the modern
+  town (the combine) and the Maya's (no draught animals, the maize shelled by hand).
+THE FARMS' FRUIT (2026-12-01): the currant bushes (`berries`) only in the northern towns -- swapped (town `farm`) for
+  the vineyard in Egypt, the Islamic and Ottoman towns (as in Greece, Rome, Byzantium), for the milpa in the Maya's,
+  for village/tea-garden in China and Japan (five rows of tea clipped to flat-topped hedges, pickers with baskets;
+  finishes/tea-garden; world/farms.json kin `teaGarden`); left out in India (`without`).
+  The rye (`ryeField`) likewise only in the north: village/field-wheat (world/farms.json kin `wheatField`, its own
+  finishes/field-wheat -- the rye's; the yard's floor rule would have given the same earth) in the Greek, Roman, Byzantine, Islamic and Ottoman towns -- painted with the rye's crop look,
+  architecture.js's CROP_LOOK being hashed into pregen.
+  A kin with no `finish` is dressed by the farmyard's (town.js yardFinish, exported): its walked floors take the earth
+  rule, every other surface must be named in one of its rules (YARD_WOOD: the vineyard's `wire posts`, which were the
+  default stone) -- build/periodcheck.mjs fails a kin whose surface no rule names.
+  build/towncheck.mjs --list now also prints a town's square extras, its waymark and its farms' plots by name.
+THE WAYMARK (periods.json town `waymark`, 2026-12-01): a village asset town.js sets 1.8 m off both ways from the corner
+  where the farm track turns west off the bridge road, where the ground has room -- village/fingerpost
+  (items/furniture/fingerpost: an oak post, a gable cap, two painted arms, one back to the bridge, one along the track;
+  medieval, Russian, industrial) or village/milestone (items/furniture/milestone: the Roman road's column on its base,
+  its inscription to the road; Greek, Roman, Byzantine). Its look is its item's (no finish); build/periodcheck.mjs asks
+  it to be a village asset of the period's time.
+THE SQUARE'S OWN (periods.json town `square`, 2026-12-01): village/market parts outside its default build, added by
+  town.js to the market's build list (to the churchless list where the town has no church) -- `stocks`
+  (items/furniture/stocks: two oak posts, the ankle boards with their holes and the hasp, a bench behind, by the
+  cross) and `maypole` (items/furniture/maypole: 8.7 m, white, a green garland and crown, six ribbons). Medieval:
+  both; industrial: the maypole. build/periodcheck.mjs asks each to be a market part the default build leaves out.
+THE NORIA (village/noria.json, 2026-12-01): in an Islamic or Ottoman world the river's mill is a noria, not the
+  water mill (periods.json town `mill`; index.html MILL_KEY builds it and puts it in the mill's place, paths.js reads
+  its footprint by the key) -- a 9 m wheel between two river piers (its `rotor` marker: the same water-wheel item the
+  current turns at the mill), a head trough, an aqueduct on piers inland to a tower, a basin and a field channel.
+  periodcheck allows `mill` only "watermill" or "noria". Browser check owed.
+  Their tiles are drawn ahead with the town's (town.js townFinishes adds the period's shrine finish and, since
+  2026-12-01, its own mill's -- finishes/noria -- with its inn's, bank's and cemetery's) -- before, a shrine's carpets or caihua were drawn only when it was first seen.
+assets/world/farms.json `kin`: the farm kin a period swaps in (shaduf, milpa, paddy, vineyard, pressYard), each built only where used (town.js buildFarmKin: its asset, name, `farm`, and the yard's finish or a farm building's { stone, wood }); a new kin is one entry
+  there and one `farm` entry in periods.json -- data, no code -- and build/periodcheck.mjs builds every kin a period swaps in. The farms' `layout` (each farm's anchor, offset and rows of plots) is the same file's.
+  THE VILLAGE SHRINE (village/jinja.json, same day): a period with no church may name its own place of worship
+  (periods.json town `shrine`), which stands on the church's plot, its gate to the main street, role "shrine" (none of
+  the church's pews, bell or crosses). Japan's jinja: a gravel court, a vermilion torii (components/torii), the paved
+  approach between two stone lanterns (items/furniture/stone-lantern), the little honden on a stone base under a gable
+  roof, places to pray. assets/world/shrines.json holds each one's name, asset, params and finish (data: town.js reads it from the catalogue); periodcheck checks them.
+  The Islamic and Ottoman towns' MASJID (village/masjid.json): a paved court, the prayer hall a small domed square
+  (components/qubba: its great arch in every face, the muqarnas dome under a lead roof), a slender minaret at its
+  corner (components/ottoman-minaret, 15 m), the ablution fountain (a `pool`); whitewashed, a prayer carpet inside.
+  China's MIAO (village/miao.json): a three-bay hall (components/chinese-hall) on its platform, red columns and walls,
+  grey tube tiles, its brackets green and blue, a bronze censer before it. India's MANDIR (village/mandir.json): a
+  small temple of the candi kind (components/candi: a moulded base, one stair, the cella, a stepped crown of ratnas) in
+  sandstone, a lamp pillar before it. periodcheck also checks every pattern and palette the shrines' finishes in world/shrines.json name.
+  Greece's NAISKOS (village/naiskos.json: a cella on a stepped base, a four-column porch of `order` under its pediment,
+  components/portico; the altar in the open before it) -- and Rome's AEDES, the same asset on a 1.4 m podium with a
+  corinthian porch (a SHRINES entry may name another's `asset` with its own `params`). Egypt's CHAPEL
+  (village/egypt-chapel.json: two pylon towers and their lintel at the street, a court, the closed sanctuary under its
+  cornice, an offering table). The Maya TEMPLE (village/maya-temple.json: three terraces, one steep stair -- a `flight`,
+  `steep`, no railing -- to the one-room temple and its roof comb; an altar stone at the foot). Every period without a
+  church now has a shrine.
+  THE HAYSTACKS (village/haystacks.json, same day): on the second farm, by the stable yard -- three stacks (one tapered
+  drum each, the farmyard finish's `hay`: thatch), bales beside them, a farmhand's place; open air like the well.
+  THE DOVECOTE (village/dovecote.json): beside the haystacks -- a round rubble tower, a ledge against the rats, a low door,
+  a thatched cone with a lantern; pigeons sit on lantern and ledge (`perch`). farmFinish(S, name, stone parts, wood
+  parts) is the well's finish made general.
+  BY THE ROADSIDE (index.html WAYSIDE): every ~140 m of road out past the town (25 m clear of any site), at the road's
+  edge and facing it, the period's marker -- a wayside cross (medieval, industrial, Byzantine), the Russian roofed
+  golubets, a Roman milestone, a little stone shrine (Japan, China); blocks.js boxes in one mesh, each a prop you bump
+  into. ?wayside=0 leaves them out.
   THE GROUND UNDER THE BUILDINGS is cut away (grass.js `GROUND_HOLES`): wherever a town building has a floor of its own
   at or below its ground floor -- its rooms, a cellar, the stair down -- read from its own floors on a 20cm grid, the
   ground's material, the grass mask and the water plane all leave it out, so a stairwell opens onto the cellar and not
@@ -1321,8 +1702,12 @@ everyone else (places spread over the fields, the orchard, the currants).
   meal is over waits until someone new has come in and sat down.
 - Shutters stand open by day and close at night; glass (palace, church) stays.
 - The bard at the fountain plays a random song on a random instrument of the
-  day (lute, lyre, harp, flute, recorder, fiddle), then another -- heard from
-  where they stand (`instruments.js`).
+  day, then another -- heard from where they stand (`instruments.js`). The
+  instruments are the period's (periods.json `music`: `bard` for the fountain,
+  `fire` for the bonfire, the inn and the wedding): lyre and aulos in Greece and
+  Rome, harp and ney in Egypt, pipa and erhu in China, koto and shamisen in Japan, sitar
+  in India, oud and ney in the Ottoman and Islamic towns; Europe's lute, lyre,
+  harp, flute, recorder and fiddle where a period names none (2026-11-30).
 - Walking: out of the door (down the stairs first), the shortest way over the
   path network (`routeGraph` in `paths.js`; the bridge deck is its one link
   over the water), in at the door; doors open as they pass.
@@ -2023,12 +2408,208 @@ loop's additions (12.4 against 11.9 ms measured headless with them switched off)
   (tilted, upright-ish) or a gold WILLOW that hangs and droops; stars white-hot, then their colour, crackling out.
   All on the GPU (a pool of 18 bursts x 150 stars: drag and gravity in closed form; the CPU writes a burst's numbers
   at launch), in the night-glow scene -- drawn whenever a show is on, day or night. Sound where you stand: the
-  whistle, the BANG late by distance / 343 m/s, the crackle after.
+  whistle, the BANG late by distance / 343 m/s, the crackle after. (2026-12-02) More kinds, drawn by weight (`MIX`):
+  a PALM (a few heavy comets, gold-tinged, drooping), a STROBE (silver stars blinking each on its own beat), a PISTIL
+  peony (a third of its stars a slower white-gold heart inside the coloured sphere); and a finale after the show --
+  a barrage of six in two seconds, then two SALUTES (a short white flash, the loudest bang, no crackle). Same pool,
+  same draw: the kinds are a per-star switch in the shader.
+  A FESTIVE NIGHT (index.html `FESTIVE`): while the bonfire burns and the village dance is on, the town has a show
+  of its own once a night, a minute to three after the dance began -- not in Greece, Rome, Byzantium, Egypt or the
+  Maya lands, which had no rockets. `?festive=0`: only F; `?festive=soon`: five seconds after the dance begins.
+  THE GLOW (2026-12-03): each burst lights the sky round it and the town below for a second -- one additive screen
+  quad in the glow scene, the fresh bursts' colour (gold for willows and palms, white for strobes and salutes, a salute
+  twice as bright), a halo about the burst's place on the screen over a faint lift of the whole night. `?fwglow=0`.
+  EARLY FIRE (2026-12-03): before the industrial age the stars are gold, silver-white, orange and amber only --
+  colour came with the chlorate stars of the 1830s; `?fwcol=all` lets every period have the full palette.
+  The CROSSETTE (2026-12-03): twenty heavy gold stars fly out and at 0.8 s each splits in four, the pieces flung
+  crosswise in the shell's colour (all in the spark shader: each spark picks its star and its arm from its own number).
+  The CHANGE (2026-12-03, the Japanese henka): a peony whose stars turn another colour at mid-life. The HEART
+  (2026-12-03, modern shows only): a pattern shell, its stars flung along a heart curve in the upright plane facing
+  the viewer, so it reads as a heart from wherever you stand.
+  `?fwkind=<kind>` fires one kind all show.
+  TRAILS (2026-12-03): every star is drawn as a streak, its quad stretched back along its way across the screen as far
+  as it travels in a moment (0.06 s; a willow's 0.2, a palm's comets 0.17, the rocket 0.08) and dimming toward the tail --
+  the velocity the time derivative of the same closed form, so nothing is kept per spark. `?fwtrail=0`: round dots.
+- **The village dance** (dances.js, 2026-12-02): at the lit bonfire (or `?dancenow=1`), eight dancers on a floor 7.5 m
+  from the fire (searched clear of plants, seats and slopes; `claim("dance")`), each period its own dance with real
+  figures, stepped on the beat: the medieval BRANLE (a ring, double steps left and a single right) or BASSE DANSE
+  (2026-12-03: couples side by side processing slowly round the floor in the measure R b ss d r d ss b -- reverence
+  to the partner, branle facing them, simples, doubles, a reprise back), the Greek/Roman/
+  Byzantine SYRTOS or the Greek/Byzantine KALAMATIANOS (2026-12-03: the twelve-step chain in the W hold), the Roman
+  TRIPUDIUM (2026-12-03: three stamps and a step), the Ottoman/Islamic HALAY (open lines, hands on shoulders, stomps)
+  or SEMA (2026-12-03: the Mevlevi whirling -- arms crossed, then each turning on the spot, one palm up and one down,
+  the ring slowly revolving, a bow), the Japanese AWA ODORI (2026-12-03, besides the Tanko Bushi: hands up, a quick
+  shuffle along the ring), the Chinese GUOZHUANG (2026-12-03, besides the yangge: the Tibetan ring, slow gliding
+  then quick running steps, a turn, a stamp), the Russian KHOROVOD or KADRIL (2026-12-03: the village quadrille,
+  four couples on a square -- bow, head then side couples crossing over and back, the women's star in the middle while
+  the men stamp, partners turning, the drobushki stamping, a promenade on to the next side), the
+  Indian GARBA (claps and turns) or RAAS (2026-12-03: two facing rings striking hands with their partners -- tali raas,
+  the dandiya without sticks -- a turn, and both rings moving on half a place for a new partner each eight beats), the Japanese TANKO (the miners' bon-odori: digging, carrying, pushing), the Chinese
+  YANGGE, for Egypt the tomb reliefs' IBAU (arms raised in an arc, claps, turns) and for the Maya the stamping XTOLES
+  ring (2026-12-03), or a plain ROUND; the industrial age a longways SET (honour, forward and back, right- and
+  left-hand turns, do-si-do, swing, the top couple casting off) or a WALTZ (couples turning a half turn a bar while
+  circling the floor, a promenade every 16 bars) or a POLKA (the same turning couples in two-four, hopping), today the
+  LINE dance (the Electric Slide: four walls, a quarter turn left each) or SWING (East Coast swing: couples in open
+  hold -- triple step, triple step, rock step -- changing places every third time with the follower's underarm turn) or TANGO (2026-12-03: couples in close
+  embrace counterclockwise round the floor, a 16-beat phrase -- the caminata's slow, slow, quick, quick, slow; the
+  follower's ochos; a giro, the couple turning once round its centre). `?dance=<name>` picks one. New gestures in people.js: hold, shoulders, stomp, raise, bow, turnR,
+  turnL, fold, waltz, groove, catch, throw. Dancers and players wear their period's leisure clothes (`LEISURE`: no
+  hi-vis at the dance).
+- **A Chinese city wall** (2026-12-03): the same `fort` setting, minus the plain parapet. The gate is a hipped roof of
+  grey tube tiles over the arch, the towers have tent roofs, and the crenellated wall is laid in `qing-brick`, the
+  blue-grey fired brick of a Ming wall (palettes.json; periods.json chinese town `walls`).
+- **A Japanese town wall** (2026-12-03, periods.json town `fort` { tower, gate, parapet, roof }): a town of dwellings
+  got a European curtain wall, merlons on every tower and battlements on the gates. Japan's now has a plain plastered
+  breastwork (village/wall `parapet plain`), hipped (`tent`) towers like yagura and roofed gates, tiled in grey
+  (`tile-grey`, tube tiles).
+- **Byzantium's dome** (2026-12-03, town.js CHURCH_TOPS `dome`, periods.json byzantine town `churchTop: "dome"`):
+  the Byzantine town's church drew a western slate spire; its tower now carries the onion drum under a lead hemisphere
+  (village/church `byz dome`, `byz cross`, `byz cross arm`). And a jettied house in a plastered town (Byzantium's, the
+  Ottomans' when they draw it) no longer always shows a timber frame: its upper storeys take the style's own finish.
+- **Sun-dried mud plaster** (2026-12-03, palette `mud-plaster`): the `mud` palette -- the wet black-brown of a pig's
+  wallow -- also plastered the Egyptian workshops and roof terraces, the beer house's roof, the asbad, the yakhchal's
+  dome and the shaduf's platform, so an Egyptian town looked burnt from above. Those are now dry mud plaster, a warm
+  tan; `mud` stays for the wallow and the smoke-dark ovens and kamado.
+- **Each period's own well** (2026-12-03, town.js `finishName`, periods.json town `finishes` { asset: variant }): a
+  civic building may wear a period's variant finish (finishes/<variant>.json, the same parts). The Maya and Egyptian
+  wells were red fired brick, China's and Japan's the same grey-roofed well: now the Maya's limestone and cream plaster,
+  Egypt's sun-dried mud brick (palette `mudbrick`) on a lime-washed platform, China's on grey hutong brick in
+  basketweave under grey tube tiles (`tile-grey`), Japan's a timber igeta kerb under cedar shingles (`cedar-shingle`).
+- **The lacus in lava stone** (2026-12-03, finishes/lacus.json, palette `basalt`; village/lacus.json pool): the Roman
+  street fountain's four slabs were blue-grey granite in small ashlar -- now dark Vesuvian lava stone as at Pompeii, laid
+  as great single slabs (`scale: 3`), against the travertine paving; and its water sheet's r and h were swapped (1.16 x
+  1.8 m in a 1.76 x 1.16 m basin), so a strip of water stood out through both long slabs -- now it fills the basin.
+- **Warm yard earth** (2026-12-03, town.js yardFinish, palettes `dust` and new `wallow`): the hen yard's scratched
+  ground was a cold grey taupe and the pig wallow shared the fields' `earth`; now sun-dried ochre-brown for the hens and a
+  warmer, wetter brown for the pigs' mud.
+  The hen yard's patch no longer ends in round disc edges: a fringe of small scratched spots (`scratched fringe`,
+  `scratched crumbs`, 61 low discs on the outer rims only) frays it into the grass; the pig yard's trodden ground the
+  same (86 discs).
+- **Market awnings you can see** (2026-12-03, village/market.json, items/furniture/market-stall): the stalls' striped
+  awnings (madder, woad, green, one per stall) were laid at the cloth's own scale -- 2 cm bands, 7 cm a repeat -- and
+  read as plain beige from across the square; now `scale: 8`, broad market-cloth stripes.
+- **House by house** (2026-12-03, archmat.js finishShade, `HOUSE_VARY`): the same house built once and set down along
+  a street was the same colour every time -- outside walls and roofs now drift in warmth and brightness over the town (a
+  noise ~15 m across: walls -5..+7 %, roofs older-browner or newer-redder), so neighbours differ by a shade. Shader
+  only, no memory. `?housevary=0`.
+- **Terracotta roofs the right way round** (2026-12-03, palettes.json `coppi-terracotta`): a pattern's palette slots
+  mean different things -- coppi lays its tiles in slot 0, the gaps in slot 1 -- and `terracotta` (laid out for brick:
+  cream joints first) had put CREAM tiles over orange gaps on 16 roofs (the Greek house, stoa, domus, the Greek and
+  Roman ports, kapeleion, thermopolium, the Alhambra, Cordoba...): now orange tiles over dark gaps. (The Hanse quay's
+  `fieldstone` likewise ordered for sampietrini: setts 0, sand 2.)
+- **Hanse brick, fieldstone quay** (2026-12-03, assets/patterns/palettes.json, finishes/hanse-port): the Hanse
+  warehouses' brick a deeper red-brown (it read pink-red in the sun); the Hanse quay paved in a new `fieldstone` palette
+  -- warm grey-brown cobbles -- not the Roman sampietrini's basalt.
+- **Rivers end at the rim** (2026-12-03, index.html mapWater): where a river runs off the land's round edge and no sea
+  goes on past it (or the river stands above the sea), the water sheet's vertices past the rim are drawn in onto it -- its
+  cells had hung out over the sky in grid steps. `?rimclip=0`.
+- **Earth banks** (2026-12-03, index.html groundOverlay): a ground face steeper than ~55-70 degrees -- a gorge's wall,
+  a cut bank, the mesh's step at a quay's foot (the dredged berth 2.4 m under the water against the quay 1.4 m over it) --
+  is bare warm soil of the lawn's own brightness, no blades: it had been lawn, green cliffs and a green wedge under the
+  quay wall. `?steep=0`.
+- **Softer tracks** (2026-12-03, paths.js trackFrag): the dirt's mottle in smooth noise at two scales and the stones as
+  small round pebbles -- the per-cell hashes had read as a checkerboard of half-metre squares with square white specks.
+- **Warmer fountain squares** (2026-12-03): the period fountains' 8 x 8 m paving was all grey granite -- now Rome's
+  lacus on travertine, the cesme on limestone, the Victorian drinking fountain on Pennant sandstone (assets/finishes). (2026-12-03: the roofed well's square too -- Japanese, Chinese, Russian -- pennant flags, and its roof weathered wooden shingles, not grey tile; the Indian well platform's sandstone; the modern plaza keeps its granite)
+- **Meadow patches** (2026-12-03): the lawn drifts in field-sized patches (~20 m) warmer -- toward straw and
+  buttercup -- or cooler -- toward clover -- only where the blades grow (index.html groundOverlay `MEADOW`, the fringe's
+  stalks the same: grass.js), so a green is not one colour to the horizon. One noise lookup a ground pixel. `?meadow=0`.
+- **A clear first sight** (2026-12-03): where you come in (`?cx`/`?cz`, by default just south of the town) and a lane
+  9 m along your first look toward it are claimed (`claim("start")`, `"start view"`), and the plants whose crown reaches
+  in are dropped before the field is built (plants/render.js `drop`) -- the start had you standing inside a shrub in
+  most periods, the first sight a wall of leaves.
+- **Games on the green** (sports.js, 2026-12-02): by day in fair weather (or `?sportnow=1`) a game on open flat ground
+  12-90 m from the green (`claim("sport")`): FOOTBALL (medieval, industrial, modern: three a side on an 18 x 11 m
+  pitch with goals of poles -- logs before, whitewashed in the industrial and modern ages -- keepers, dribbling,
+  passing, shots, tackles, a goal cheered then a kick-off; today's sides in red and blue shirts over shorts, earlier
+  ones in scarlet and woad sashes, keepers in their own colour), KEMARI (Japan, China: a ring keeping the ball up,
+  each settling it with one touch before passing), TRIGON (Rome: three throwing to each other), ULAMA (the Maya ball
+  game, on the town's own BALLCOURT: two a side in loincloths and hide yokes -- red and dark -- crouched low, the black
+  rubber ball struck back off the hip on a low arc that bounces once in the alley; a late runner misses and the other
+  side has the point; now and then one sends it up through a ring -- the whole side's arms up. The court's standing
+  players and the villagers' work spots there make way for it: `PLAYS_ULAMA`), TUG-OF-WAR (2026-12-03: Egypt, as the
+  Saqqara tombs show it: four a side on a hemp rope with a red rag at its middle, leaning
+  back hard -- the `pull` gesture -- the rope heaving to and fro on a wandering drift until one side drags the rag
+  1.2 m over, cheers, and both line up again; bouts of 10-100 s; the rope is the game's "ball" mesh), the DISCUS
+  (Greece, 2026-12-03: four athletes in turn step into the throwing place, turn one and a half times and let the bronze
+  discus fly 16-26 m on a low arc; it hops and lies, the thrower fetches it back while the others watch it; on less
+  than 32 m of level ground, trigon instead), WRESTLING (2026-12-03: the Ottoman/Islamic yagli gures in oiled
+  leather breeches, the Indian kushti in the langot, the Byzantine pale: two wrestlers on a ring of sand circle crouched,
+  lock -- the `grapple` gesture -- and shove each other over the ring until one is thrown, bent double, the winner's
+  arms up and the four onlookers clapping; the ring is its "ball" mesh), GORODKI (Russia, 2026-12-03: three players
+  in turn throw a heavy bat, flat and spinning, from 13 m at five birch pins standing in the "town", a 2 m square of
+  laths; struck pins fly out and lie; when all have thrown they walk up, take their bats and stand the pins again --
+  pins, bats and laths are the game's `props`, a mesh each moved by sports.js), ARCHERY AT THE BUTTS (medieval,
+  2026-12-03, by the town's seed instead of football: four men with longbows on a line, two straw butts on stands 30 m
+  off with a painted face -- cloth, woad ring, gold; each in turn nocks, draws to the jaw (people.js `aim`: bow arm out,
+  string hand at the cheek, side-on; the bow held upright, `follow: 0`) and looses; the arrow flies its arc and sticks in
+  the boss or the turf; two arrows each, then all walk down, pull them and walk back -- the bows in hand by tools.place,
+  `sportHold`) and CATCH
+  everywhere else; a pitch that
+  does not fit falls back to catch. `?game=<kind|0>`.
+  Two or three games for most periods (2026-12-03, sports.js GAME_FOR, the town's seed picks): archery also in Japan
+  (kyudo), China (one of the six arts), Byzantium and the Ottoman and Islamic towns; tug of war also in Japan
+  (tsunahiki), China (the Tang court's bahe), India and the industrial sports day; wrestling also in Greece and Rome
+  (the palaestra), Egypt (Beni Hasan) and Russia -- the Egyptian, Greek and Roman wrestlers in loincloths.
+  FRISBEE (2026-12-03, modern, besides football): four on a ring 16 m across tossing an orange flying disc -- flat
+  and quick at shoulder height (~9 m/s, a little rise), curving off its line, caught with the arms up (sports.js keepUp).
+  PATOLLI (2026-12-03, Maya, besides the ballgame -- the boards scratched into floors at Tikal, Palenque, Becan): four
+  kneel (people.js `kneel`) round a red cross painted on the ground, a track of squares out along each arm and back;
+  in turn each shakes five beans (`cast`) and throws them -- the beans lying dot up move the pebble on, all five ten
+  squares. A game prop may now say its `shape` (box, ball; log unless it says). The Maya town's ballcourt flag draws
+  with the town's seed, as the game does.
+  SKITTLES (2026-12-03, medieval, besides football and the butts -- the Kegelspiel): a 12 m lane of boards with a
+  kick-plank at its head, nine pins in a diamond on a square bed at its end; three bowl in turn (crouch, `cast`) and the
+  wooden ball rolls down the boards. A pin it passes close to falls away from the blow, and may take a neighbour with
+  it; the pin boy rolls the ball back and stands the pins again after every third ball. `?game=skittles`.
+  The field now keeps 2.4 m from any tree's trunk (was 1 m: a pine stood between the 2.5 m samples, on the lane).
+  KABADDI (2026-12-03, Indian, beside wrestling and the tug): four a side in the halves of a chalked court (12 x 8 m,
+  midline, end and baulk lines), the defenders crouched in a chain that edges in and follows the raider along. The
+  sides raid in turn: the raider crosses the line, stalks in and out, then tags one and dashes home (the tagged one out,
+  past his end line) or the chain closes round him and holds him down (he is out); the winners' arms go up and one of
+  their outs comes back; a side all out comes back whole (a lona). About 14 s a raid; sashes scarlet and woad.
+  `?game=kabaddi`. Its chalk lines are the first FIXED props (sports.js `fixed: true`): one mesh, laid in 1 m pieces on
+  the DRAWN ground once it has come (burrows.js terrainSampler), each tilted to the slope between its ends -- at groundH
+  half the court sank under the terrain's mesh, which may stand 15 cm off it (terrain_data.js `tol`).
+- **Onlookers at the game** (2026-12-04, sports.js `createWatchers`, index.html sport): six of the village (a third
+  may be children, in their leisure dress) stand a step off the field's long sides -- all round a ring game -- each
+  where the ground is clear (no tree, prop, wall or water; none on the Maya court), turned to the ball as it goes (to the
+  players' middle in a game with nothing in the air), arms folded or hanging, one now and then pointing; when the
+  players cheer (a goal, a bout or a pull won) three in four cheer too, a moment after -- arms up or clapping. They come
+  and go with the game (its party). `?watchers=N` (0: none). The game and the fireworks are also played in the asset
+  viewer (assets.html Activities; docs/assets.md), the game's pieces shared through activities.js.
+- **Clapping along, and the show** (2026-12-04, dances.js `createClappers`, index.html villageDanceTick/watchShow): four
+  of the village (one may be a child) stand round the dance on the side away from the fire, facing the floor, clapping
+  and swaying on the beat, each resting a few bars now and then (`?clappers=N`, 0-6). When the night's FIREWORKS go up
+  (the festive show, or F) the dance stops -- its clock held, so it goes on where it left off -- and dancers and clappers
+  turn to the latest burst (fireworks.js `lastBurst`), arms folded or hanging, most throwing their arms up a moment after
+  a burst (all of them for a salute), a few waving. `?watchshow=0`: they dance through it. (fireworks.js `lastBurst` returns the latest burst that
+  has happened: a flash is listed at its launch, its burst the rise ahead.)
+- **A bench by the game** (2026-12-04, index.html sport): items/furniture/bench (1.7 m), 3 m back from the middle of a
+  long side where the ground is clear, turned to the field, with two of the OLD (grey-haired, `old: true`) sitting on it
+  to watch -- an arm up when the players cheer. No onlooker stands in front of it. The bench stays when the game is over;
+  you can sit between them (a seat). Not on the Maya court. `?bench=0`: none.
+- **The game breaks off** (2026-12-04, index.html sportTick/homeTick): rain or dusk while the game is in sight, and it
+  stops: the ball is carried off, and players and onlookers go home along the paths (village-life.js `homeWay`: each to a
+  house's door, and in at it) -- running with a hand up against the rain (3.4 m/s), walking at dusk (1.4 m/s), each after
+  a moment's pause. The two on the bench get up (each swapped for its standing self a step in front of the bench) and
+  follow, slower and never running. The goals stay; the game is not played again until no part of it is in view (the
+  party's rule). Out of sight it ends as before. `?breakoff=0`: they play on while you watch.
+- **The balls** (2026-12-04, activities.js `ballMesh`, `rollBall`): each made as it is -- a modern football white with
+  its twelve black patches (at an icosahedron's corners); an older one tan leather, its two seams crossing round it; the
+  kemari's white deerskin with its waist seam (the seams rings of stitch beads -- a disc wider than the ball hid it whole
+  when it turned face-on); and every ball ROLLS, turned by how far it went (distance over radius, about the level axis
+  across its way). The rope, the wrestlers' ring and the discs do not. In the asset viewer too.
+- **A room at night** (2026-12-03, index.html `ROOM_LAMP`): under a roof after dark, the frame's night tint eases over
+  1.2 s from the street's blue to a lamp's amber, so a room you step into is lamplit, not moonlit. It changes only the one
+  multiply pass's colour: nothing drawn, no memory. `?roomwarm=0`: as it was.
 - **Lanterns under the market's awnings** (nightglow.js `createHangingLamps`, index.html): a lantern on a short chain at
   the front of each of the market's eight stalls (from the market asset's own `stall` parts: where each stands and
   which way it faces the square; 1.75 m up under the valance), one block mesh, its lights joining the wall lamps' list
   (wallLamps) -- the night's glow lights them, a pool on the paving, and moths come. The lantern itself is one helper
   (`lantern`) shared with the wall lamps.
+  Paper lanterns in Japan and China (2026-12-03, `createHangingLamps(scene, points, paper)`): a round chochin between
+  two black rings on a cord instead of the iron lantern -- Japan's pale washi, China's red.
 - **Moths** (moths.js): round each of the ten lanterns nearest you (within 40 m: the wall lamps, the lanterns carried,
   the watchman's, the skiff's -- the frame's own lamp list) four pale moths flutter in erratic loops, in close to the
   light and out, beating; tiny bright cards in the glow scene. Not in the rain.
@@ -2152,3 +2733,60 @@ and a fresh horse appeared out of nowhere under him.
 The rider now remembers the figure it was MADE as (`fused`), and only that one can be parted; parting clears
 it. `ref/rider.html` shoots both orders and counts the figures in the world: the first blow adds two (the horse
 and the man, the fused one hidden), the second adds none.
+
+## Driving (driving.js, 2026-11-24)
+
+A period with `vehicles` (assets/world/periods.json; or `?cars=N` in any world) has motor cars instead of carts: `N`
+(default 6) going round the highway's lane loop as traffic, half as many PARKED on its verges, and street props on the
+verges between them (litter bins, now and then a parking sign or a meter, facing the oncoming traffic: index.html STREET). Where each stands -- the parked cars, the lamps, the props clear of
+both -- is picked by driving.js streetSpots (tested in build/drivecheck.mjs); index.html builds them. On asphalt, STREET LAMPS every 35 m along the
+loop (24 at most), their arms over the road, lit at night with the wall lamps; a car crashes into the column. Click beside a car, looking at it, to get in; W/S throttle and brake (S held when stopped: reverse),
+A/D steer, Space the handbrake (the rear slides), Q switches the view (the driver's seat / behind the car), E the horn;
+click again, stopped, to get out by the driver's door (or the first free side).
+
+- **The model** is one 2-D rigid body per car on the ground plane (`DRIVE` in driving.js holds every number): mass and
+  moment of inertia from the item's box; engine, brakes, air and rolling drag along it; the tyres bleeding away its
+  sideways speed (`grip`, less on the handbrake: `slide`); the steering by the bicycle model (turn rate = speed x
+  tan(steer) / wheelbase, the lock fading with speed); the slope's pull downhill. Height, pitch and roll come from the
+  ground under its four wheels; then the car is lifted until no wheel, and no point of its underside (15 points over
+  its length and width, half a wheel's radius up), is in the ground: on a hill steeper than the tilt's clamp, at the
+  foot of a slope or over a crest, the wheels' mean alone buried an end or the middle -- up to 1.1 m, 35 of 300 steep
+  spots (2026-11-26). The car goes up at once and down eased. It steps at 120 Hz whatever the frame rate. The eye
+  in it is set after `traffic.update` has moved it (index.html `seatCamera`): set before, it sat on the car's last
+  pose, and on a slope the car bobbed in view.
+- **Crashes** are impulses along the contact normal: a car against the world (index.html's `blocked`: walls and fittings
+  from 30 cm up -- a kerb is driven over --, trunks, standing props, water over 60 cm) is put back and bounced (`eWorld`);
+  car against car by separating axes, with the turn an off-centre blow gives (`e`); a knocked street prop (a disc `r` round of `mass` kg) slides, spins
+  and above `prop.topple` m/s falls over. A traffic car struck leaves its lane as a free body; once it has stood still
+  `rejoin` seconds with you 60 m off, it goes back to the nearest point of its lane. The traffic keeps `laneGap` behind
+  whatever is ahead and stops short of you standing on the road. A crash bangs (louder the harder); your engine hums with
+  speed and throttle (a sawtooth through a low-pass, three "gears").
+- **Lights** follow the hour (`dark`): day-running lamps whenever an engine runs (the `lamp` paint's meshes get a lit copy
+  over them -- items.js groups carry their `roles`, architecture.js itemMesh keeps them on the mesh); from dusk dipped
+  headlights -- a halo at each lamp and a beam laid on the road ahead, row by row on the ground there -- and red tail
+  lamps, in the night's glow scene (nightglow.js: drawn after the darkening); brake lamps bright whenever a car brakes,
+  their halo by day in the world's scene.
+- **Built with its joints**: architecture.js `itemJointed` (assemble.js `itemSplitOf`) builds an item split, each copy its
+  own, so a car's driver door opens as you get in and out and its front wheels steer (`setDrive("steer")`).
+- **The roads** of a period with `"roads": "asphalt"` (periods.json; the modern one) are sealed: paths.js `sealedFrag`
+  draws ways 3 m wide and more as asphalt (its aggregate, patches, a white edge line either side, a dashed centre line
+  from 5 m), narrower ones as 0.6 m concrete slabs, wet and snowed like the rest (the width reaches the shader as the
+  `roadW` attribute). Such a period's highway is 9.6 m wide (paths.js `world.roadW`): the two lanes where the old
+  road's were, a 2.1 m PARKING STRIP outside each edge line, where the parked cars stand.
+- **Where there is no highway** (a world without the grown map's), the traffic goes round the town: index.html
+  `townLoop(F)`, a one-way rectangle on the town frame's streets (town.js gives `xL`, `xE2`), parked cars on both
+  sides. A car is parked only where the ground under its four wheels is level within 35 cm and nothing blocks it;
+  pitch and roll stay within 0.6 rad whatever the ground.
+- **Drivers**: each car of the traffic has someone at the wheel -- a sitting figure (people.js `makePerson` pose "sit",
+  `sitAt` the seat marker's top) in a herd of its own (index.html `carFolk`), placed with its car every frame; a parked
+  car stands empty. The car you take is yours: its driver is gone, and you are seen at the wheel only from behind (Q).
+- **Plate glass**: a house asm with `plate` (a modern house: tools/archgen/modern.py) has its panes drawn as one clear
+  sheet (archmat.js `leadedGlass(metric, plate)`: no lead, no quarries askew), not as an older house's leaded quarries.
+- The wheels ROLL (each a `roll` hinge about its axle, tools/modern/kit.py `rolling`; the steered pair inside its steering
+  hinge), turned from the way gone. Not yet: other players do not see you drive (the pose op
+  has no car), no damage to the bodywork.
+
+`node build/drivecheck.mjs` runs this physics headless (three.js from build/vendor, no browser): speeding up and
+braking, a crash into a parked car, a bin knocked over, a wall, the lights by day and night and the brake lamps, and a
+peer's car driven over the network (`traffic.remote`, docs/networking.md) -- one PASS/FAIL line a case, exit 1 on a
+failure.

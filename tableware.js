@@ -15,7 +15,7 @@ import { itemGroup } from "./architecture.js";
 import { farHide } from "./farhide.js";
 
 const LEVELS = [.9, .6, .3, 0];
-const DRINKS = { ale: 0xa8741f, wine: 0x5a1822, water: 0x5a8a96 };   // (water: the fountain pool's colour)
+const DRINKS = { ale: 0xa8741f, wine: 0x5a1822, water: 0x5a8a96, tea: 0x8a6a2a };   // (tea: the tea bowl's, 2026-11-30)   // (water: the fountain pool's colour)
 // THE VESSELS ARE ITEMS (assets/items/tableware/<kind>: tools/propgen.py), and their shape is read from them: a round
 // one's inside from its `walls` lathe (the profile, [radius, height] from the base up) and its `floor` param, a box one
 // (the trough) from its w x h x d, wall t and floor params -- so the drink fills whatever the item is drawn as
@@ -27,7 +27,8 @@ const shapeOf = (kind) => {
 const SHAPES = new Map();
 const SHAPE = (kind) => { if (!SHAPES.has(kind)) SHAPES.set(kind, shapeOf(kind)); return SHAPES.get(kind); };
 // the food on a plate: items too (assets/items/food)
-const FOODS = { bread: "items/food/plain-loaf", cheese: "items/food/cheese-slice", sausage: "items/food/sausage" };
+const FOODS = { bread: "items/food/plain-loaf", cheese: "items/food/cheese-slice", sausage: "items/food/sausage",
+                rice: "items/food/rice", flatbread: "items/food/flatbread" };   // (2026-11-30: the low tables' -- items/furniture/low-table markers)
 const WALL = .005;
 const PLATE_WELL = .009;   // (the plate's well floor above the table: items/tableware/plate's `well`)
 

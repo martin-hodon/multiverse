@@ -1,11 +1,32 @@
 {
- "name": "Papilio",
- "_about": "The legion's leather tent, a contubernium's eight men under it: a ridge roof on low side walls, laced from goatskin panels (the Roman Empire, -100-400)",
- "era": "-100-400",
- "region": "the Roman Empire",
+ "name": "Roman tent",
+ "_about": "The legion's leather tent, a contubernium's eight men under it: a ridge roof on low side walls, laced from goatskin panels; the beds of hides side by side at the back -- half the men on watch --, the shields and the pila stood by the walls, the hand mill each contubernium carried, the grain (the Roman Empire, -100-400)",
  "params": {
   "detail": 4
  },
+ "era": "-100-400",
+ "region": "the Roman Empire",
+ "build": [
+  "walls",
+  "poles",
+  "roof",
+  "interior",
+  "floor",
+  "pallet 1",
+  "pallet 2",
+  "pallet 3",
+  "pallet 4",
+  "scutum 1",
+  "scutum 2",
+  "scutum 3",
+  "scutum 4",
+  "pilum 1",
+  "pilum 2",
+  "quern 1",
+  "mill place",
+  "sack-standing 1",
+  "oil-lamp 1"
+ ],
  "parts": {
   "walls": {
    "type": "enclosure",
@@ -18,28 +39,49 @@
    "thickness": 0.03,
    "height": 0.6,
    "openings": [],
-   "faces": {
-    "0": [
-     {
-      "at": 0,
-      "width": 1.2,
-      "sill": 0,
-      "springing": 0.6,
-      "head": {
-       "profile": "flat"
-      }
-     }
-    ]
-   },
    "at": [
     [
      0,
      0,
      0,
-     0
+     0.0
     ]
    ],
-   "glass": false
+   "glass": false,
+   "faces": {
+    "0": [
+     {
+      "at": 0.0,
+      "width": 1.2,
+      "sill": 0,
+      "springing": 0.6,
+      "head": {
+       "profile": "flat"
+      },
+      "glass": false
+     }
+    ]
+   }
+  },
+  "poles": {
+   "type": "column",
+   "radius": 0.04,
+   "height": 2.0,
+   "sides": 6,
+   "at": [
+    [
+     0,
+     0,
+     -1.45,
+     0.0
+    ],
+    [
+     0,
+     0,
+     1.45,
+     0.0
+    ]
+   ]
   },
   "roof": {
    "type": "roof",
@@ -53,36 +95,253 @@
      0,
      0.6,
      0,
-     0
+     0.0
     ]
    ],
    "open": "front",
    "shell": 0.03
   },
-  "poles": {
-   "type": "column",
-   "radius": 0.04,
-   "height": 2.0,
-   "sides": 6,
+  "interior": {
+   "type": "interior",
+   "plan": {
+    "rect": [
+     2.94,
+     2.94
+    ]
+   },
+   "height": 0.6,
    "at": [
     [
      0,
      0,
-     -1.45,
-     0
-    ],
-    [
      0,
-     0,
-     1.45,
-     0
+     0.0
     ]
    ]
+  },
+  "floor": {
+   "type": "box",
+   "width": 2.94,
+   "length": 2.94,
+   "height": 0.02,
+   "at": [
+    [
+     0.0,
+     0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "pallet 1": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     -1.15,
+     0.02,
+     -0.55,
+     1.5708
+    ]
+   ],
+   "seed": 1,
+   "params": {
+    "l": 1.8,
+    "w": 0.55
+   }
+  },
+  "pallet 2": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     -0.5,
+     0.02,
+     -0.55,
+     1.5708
+    ]
+   ],
+   "seed": 2,
+   "params": {
+    "l": 1.8,
+    "w": 0.55
+   }
+  },
+  "pallet 3": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     0.5,
+     0.02,
+     -0.55,
+     1.5708
+    ]
+   ],
+   "seed": 3,
+   "params": {
+    "l": 1.8,
+    "w": 0.55
+   }
+  },
+  "pallet 4": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     1.15,
+     0.02,
+     -0.55,
+     1.5708
+    ]
+   ],
+   "seed": 4,
+   "params": {
+    "l": 1.8,
+    "w": 0.55
+   }
+  },
+  "scutum 1": {
+   "type": "item",
+   "item": "items/shields/scutum",
+   "at": [
+    [
+     -1.33,
+     0.557,
+     0.55,
+     1.5708
+    ]
+   ],
+   "seed": 1,
+   "solid": false
+  },
+  "scutum 2": {
+   "type": "item",
+   "item": "items/shields/scutum",
+   "at": [
+    [
+     -1.33,
+     0.557,
+     1.15,
+     1.5708
+    ]
+   ],
+   "seed": 2,
+   "solid": false
+  },
+  "scutum 3": {
+   "type": "item",
+   "item": "items/shields/scutum",
+   "at": [
+    [
+     1.33,
+     0.557,
+     0.55,
+     -1.5708
+    ]
+   ],
+   "seed": 3,
+   "solid": false
+  },
+  "scutum 4": {
+   "type": "item",
+   "item": "items/shields/scutum",
+   "at": [
+    [
+     1.33,
+     0.557,
+     1.15,
+     -1.5708
+    ]
+   ],
+   "seed": 4,
+   "solid": false
+  },
+  "pilum 1": {
+   "type": "item",
+   "item": "items/weapons/pilum",
+   "at": [
+    [
+     -0.92,
+     0.02,
+     1.35,
+     0
+    ]
+   ],
+   "seed": 1,
+   "solid": false
+  },
+  "pilum 2": {
+   "type": "item",
+   "item": "items/weapons/pilum",
+   "at": [
+    [
+     0.92,
+     0.02,
+     1.35,
+     0
+    ]
+   ],
+   "seed": 2,
+   "solid": false
+  },
+  "quern 1": {
+   "type": "item",
+   "item": "items/tools/quern",
+   "at": [
+    [
+     -0.7,
+     0.02,
+     0.75,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "mill place": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -0.7,
+     0.02,
+     0.25,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": -1.5707963
+   }
+  },
+  "sack-standing 1": {
+   "type": "item",
+   "item": "items/tools/sack-standing",
+   "at": [
+    [
+     0.75,
+     0.02,
+     0.7,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "oil-lamp 1": {
+   "type": "item",
+   "item": "items/tools/oil-lamp",
+   "solid": false,
+   "at": [
+    [
+     -0.7,
+     0.02,
+     0.35,
+     0
+    ]
+   ],
+   "params": {
+    "style": "lucerna"
+   }
   }
- },
- "build": [
-  "walls",
-  "roof",
-  "poles"
- ]
+ }
 }

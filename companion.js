@@ -12,14 +12,15 @@
 //   dog.release()             // ...and goes off on its own again
 //   dog.fetch(x, z)           // a stone came down there
 //   dog.update(dt, { x, z, yaw })   // where you are and the way you look
+import { wrapPi, clamp } from "./num.js";
 export const DOG = { heel: [1.3, .7], run: 7, swim: 1.3, accel: 12, turn: 7, nose: .9, far: 150, depth: .42,
                      chase: { near: 10, for: 5, again: 20, lost: 25, speed: 4.5, close: 1 } };   // (speed: a romp, not a kill; close: near enough -- a bark, and it lets it go)   // a chase: within near m, at most `for` s, then not for `again` s   // depth: its back under the surface, swimming
 
 export function createCompanion({ groundY, wet = () => null, runs, bark = () => {}, prey = () => [] }) {
   let dog = null, mode = null, goal = null, pause = 0, quarry = null, chaseT = 0, calm = 0;
   const turnTo = (w, dx, dz, dt) => {
-    const want = Math.atan2(-dz, dx), dh = ((want - w.heading + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
-    w.heading += Math.max(-DOG.turn * dt, Math.min(DOG.turn * dt, dh));
+    const want = Math.atan2(-dz, dx), dh = wrapPi(want - w.heading);
+    w.heading += clamp(dh, -DOG.turn * dt, DOG.turn * dt);
     return Math.cos(dh);
   };
   return {

@@ -1,0 +1,136 @@
+{
+ "kind": "item",
+ "name": "Swing set",
+ "category": "toys",
+ "era": "1880-today",
+ "region": "everywhere",
+ "_about": "a playground SWING SET: two A-frames of steel tube and a top bar, two swings hung on chains, wooden seats; along x",
+ "params": {
+  "h": 2.2
+ },
+ "materials": {
+  "frame": {
+   "pick": [
+    "paint-red",
+    "paint-blue",
+    "paint-green",
+    "paint-yellow",
+    "paint-orange"
+   ]
+  },
+  "chain": "steel",
+  "seat": "oak"
+ },
+ "parts": [
+  {
+   "id": "legs",
+   "type": "rod",
+   "material": "frame",
+   "from": [
+    -1.25,
+    0,
+    -0.7
+   ],
+   "to": [
+    -1.25,
+    "h",
+    0
+   ],
+   "r": 0.035,
+   "mirror": "z"
+  },
+  {
+   "id": "legs far",
+   "type": "rod",
+   "material": "frame",
+   "from": [
+    1.25,
+    0,
+    -0.7
+   ],
+   "to": [
+    1.25,
+    "h",
+    0
+   ],
+   "r": 0.035,
+   "mirror": "z"
+  },
+  {
+   "id": "bar",
+   "type": "rod",
+   "material": "frame",
+   "from": [
+    -1.32,
+    "h",
+    0
+   ],
+   "to": [
+    1.32,
+    "h",
+    0
+   ],
+   "r": 0.04
+  },
+  {
+   "id": "chains",
+   "type": "rod",
+   "material": "chain",
+   "from": [
+    0,
+    "h",
+    0
+   ],
+   "to": [
+    0,
+    0.45,
+    0
+   ],
+   "r": 0.008,
+   "at": [
+    [
+     -0.78,
+     0,
+     0
+    ],
+    [
+     -0.36,
+     0,
+     0
+    ],
+    [
+     0.36,
+     0,
+     0
+    ],
+    [
+     0.78,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "seats",
+   "type": "box",
+   "material": "seat",
+   "size": [
+    0.48,
+    0.04,
+    0.18
+   ],
+   "at": [
+    [
+     -0.57,
+     0.45,
+     0
+    ],
+    [
+     0.57,
+     0.45,
+     0
+    ]
+   ]
+  }
+ ]
+}

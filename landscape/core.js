@@ -1,10 +1,9 @@
+import { clamp, lerp } from "../num.js"; export { clamp, lerp };
 // THE LANDSCAPE ENGINE's arithmetic (docs/landscape.md): small helpers, the noise, the random numbers, the grid's
 // neighbours, a heap, the nearest point on a line
 
 export const TAU = Math.PI * 2;
-export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const smooth = (t) => (t = clamp(t, 0, 1), t * t * (3 - 2 * t));
-export const lerp = (a, b, t) => a + (b - a) * t;
 
 // ---- noise (gradient noise on a lattice, fbm) ------------------------------------------------------------------------
 export function hash(i, j, s) {

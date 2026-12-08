@@ -21,9 +21,10 @@
 //   game.step(t, dt)
 //   game.it()       // which child is it (kids.length: you)
 //   game.send(ways, then); game.mode   // "play" | "going" | "in" | "held"
-import { rng } from "./flora.js";
+import { rng } from "./rng.js";
 import { runs } from "./species.js";
 import { laneFrom, alongLane } from "./paths.js";
+import { wrapPi, clamp } from "./num.js";
 
 export const TAG = { radius: 9, chase: 3.4, burst: 1.2, flee: 3.1, tire: [6, 5, .4], jog: 1.1, reach: .5, fear: 6.5, count: 1.8, noBack: 4, turn: 7, accel: 7, rest: [1.5, 5],
   way: 2.3 };   // (way: m/s, running home or wherever they are sent)
@@ -39,8 +40,8 @@ export function createTag(kids, { centre, radius = TAG.radius, groundH, seed = 1
   const near = (o, skip = -1) => { let b = 0, bd = 1e9; K.forEach((k, j) => { const d = Math.hypot(k.x - o.x, k.z - o.z); if (j !== skip && d < bd) { bd = d; b = j; } }); return [b, bd]; };
   const turnTo = (k, dx, dz, dt) => {   // the body turns toward the way it wants to go, so they run in curves
     const want = Math.atan2(-dz, dx);
-    const dh = ((want - k.h + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
-    k.h += Math.max(-TAG.turn * dt, Math.min(TAG.turn * dt, dh));
+    const dh = wrapPi(want - k.h);
+    k.h += clamp(dh, -TAG.turn * dt, TAG.turn * dt);
     return Math.cos(dh);                // (how much it already faces that way: slow down to turn round)
   };
   const place = (k) => {

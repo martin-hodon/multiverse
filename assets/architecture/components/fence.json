@@ -1,6 +1,6 @@
 {
  "name": "Fence",
- "_about": "a straight run of fence along +x, L long: `style` rails (post-and-rail, two rails), picket, wattle (hurdles woven between posts), zigzag (the split-rail worm fence, three rails a bay laid at 25 degrees either way) or stone (a dry-stone dyke with its coping); `bay` the posts' spacing, `h` the height",
+ "_about": "a straight run of fence along +x, L long: `style` rails (post-and-rail, two rails), picket, wattle (hurdles woven between posts), zigzag (the split-rail worm fence, three rails a bay laid at 25 degrees either way) stone (a dry-stone dyke with its coping) or bamboo (the Japanese and Chinese yotsume-gaki: posts, three bamboo rails, upright canes in an open lattice); `bay` the posts' spacing, `h` the height",
  "params": {
   "detail": 4,
   "L": 10,
@@ -303,6 +303,87 @@
    "when": {
     "style": "stone"
    }
+  },
+  "bamboo posts": {
+   "type": "column",
+   "radius": 0.07,
+   "height": "h",
+   "sides": 6,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "repeat": {
+    "count": "max(1, round(L / 1.8)) + 1",
+    "step": [
+     "L / max(1, round(L / 1.8))",
+     0,
+     0,
+     0
+    ]
+   },
+   "when": {
+    "style": "bamboo"
+   }
+  },
+  "bamboo rails": {
+   "type": "box",
+   "width": "L",
+   "length": 0.045,
+   "height": 0.045,
+   "at": [
+    [
+     "L / 2",
+     0.3,
+     0.03,
+     0
+    ],
+    [
+     "L / 2",
+     "h * 0.55",
+     0.03,
+     0
+    ],
+    [
+     "L / 2",
+     "h - 0.12",
+     0.03,
+     0
+    ]
+   ],
+   "when": {
+    "style": "bamboo"
+   }
+  },
+  "bamboo canes": {
+   "type": "column",
+   "radius": 0.018,
+   "height": "h - 0.05",
+   "sides": 4,
+   "at": [
+    [
+     0.15,
+     0,
+     -0.01,
+     0
+    ]
+   ],
+   "repeat": {
+    "count": "max(1, round(L / 0.45))",
+    "step": [
+     "L / max(1, round(L / 0.45))",
+     0,
+     0,
+     0
+    ]
+   },
+   "when": {
+    "style": "bamboo"
+   }
   }
  },
  "build": [
@@ -316,6 +397,9 @@
   "zig",
   "zag",
   "dyke",
-  "coping"
+  "coping",
+  "bamboo posts",
+  "bamboo rails",
+  "bamboo canes"
  ]
 }

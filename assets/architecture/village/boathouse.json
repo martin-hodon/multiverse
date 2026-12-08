@@ -1,0 +1,255 @@
+{
+ "name": "Boathouse",
+ "_about": "THE BOATHOUSE (2026-12-01): a rowing club's boathouse on the river bank (periods.json town `bank`: modern; town.js) -- a timber shed with its wide doors to the river, the boats on their racks inside; below it a landing stage sunk to the water at -1.9 behind its retaining wall, a flight of steps down its east side, a skiff tied up alongside and another drawn up on the stage, a rope coiled by the edge, a rower with an oar; the river to -z, the bank line at z -3.5 (as the lavoir's)",
+ "era": "1840-2030",
+ "region": "Europe, the Americas",
+ "params": {
+  "detail": 4,
+  "water": -2.21,
+  "footW": 11,
+  "footD": 9
+ },
+ "parts": {
+  "retaining wall": {
+   "type": "box",
+   "width": 8.6,
+   "length": 0.4,
+   "height": 3.0,
+   "at": [
+    [
+     0.1,
+     -3.0,
+     0.2,
+     0
+    ]
+   ]
+  },
+  "stage": {
+   "type": "box",
+   "width": 9.8,
+   "length": 3.5,
+   "height": 1.1,
+   "walked": true,
+   "at": [
+    [
+     0.7,
+     -3.0,
+     -1.75,
+     0
+    ]
+   ]
+  },
+  "step wall": {
+   "type": "box",
+   "width": 0.3,
+   "length": 3.9,
+   "height": 3.12,
+   "at": [
+    [
+     5.75,
+     -3.0,
+     -1.55,
+     0
+    ]
+   ]
+  },
+  "stair": {
+   "type": "flight",
+   "use": "stair",
+   "width": 1.2,
+   "run": 0.28,
+   "base": -1.9,
+   "top": 0.0,
+   "rise": 0.2,
+   "landing": 0,
+   "railing": false,
+   "at": [
+    [
+     4.4,
+     0,
+     -2.2,
+     -1.5707963
+    ]
+   ]
+  },
+  "shed": {
+   "type": "tiered",
+   "storeys": [
+    {
+     "w": 8.4,
+     "l": 4.6,
+     "h": 3.2
+    }
+   ],
+   "wall": {
+    "t": 0.15
+   },
+   "windows": false,
+   "top": {
+    "form": "gable",
+    "pitch": 30,
+    "overhang": 0.4
+   },
+   "floors": false,
+   "door": {
+    "side": "n",
+    "width": 3.4,
+    "height": 2.6
+   },
+   "at": [
+    [
+     -0.2,
+     0,
+     2.7,
+     0
+    ]
+   ]
+  },
+  "racks": {
+   "type": "box",
+   "width": 0.1,
+   "length": 3.6,
+   "height": 1.5,
+   "at": [
+    [
+     -3.2,
+     0,
+     2.7,
+     0
+    ],
+    [
+     2.8,
+     0,
+     2.7,
+     0
+    ]
+   ]
+  },
+  "rack bars": {
+   "type": "box",
+   "width": 6.1,
+   "length": 0.08,
+   "height": 0.08,
+   "at": [
+    [
+     -0.2,
+     0.9,
+     1.4,
+     0
+    ],
+    [
+     -0.2,
+     0.9,
+     4.0,
+     0
+    ],
+    [
+     -0.2,
+     1.45,
+     1.4,
+     0
+    ],
+    [
+     -0.2,
+     1.45,
+     4.0,
+     0
+    ]
+   ]
+  },
+  "boat moored": {
+   "type": "item",
+   "item": "items/ships/skiff",
+   "solid": false,
+   "params": {
+    "L": 4.0,
+    "oars": "shipped"
+   },
+   "at": [
+    [
+     -3.5,
+     -2.44,
+     -4.2,
+     0
+    ]
+   ]
+  },
+  "boat on stage": {
+   "type": "item",
+   "item": "items/ships/skiff",
+   "solid": false,
+   "params": {
+    "L": 4.0,
+    "oars": "shipped"
+   },
+   "at": [
+    [
+     -1.6,
+     -1.9,
+     -1.6,
+     0
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     -0.2,
+     0,
+     0.4,
+     3.14159265
+    ]
+   ],
+   "data": {
+    "w": 3.4,
+    "h": 2.6
+   }
+  },
+  "rower": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     1.8,
+     -1.9,
+     -2.6,
+     3.14159265
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1,
+    "tool": "oar"
+   }
+  },
+  "rope": {
+   "type": "item",
+   "item": "items/tools/rope-coil",
+   "solid": false,
+   "at": [
+    [
+     -4.0,
+     -1.9,
+     -3.1,
+     0
+    ]
+   ]
+  }
+ },
+ "build": [
+  "retaining wall",
+  "stage",
+  "step wall",
+  "stair",
+  "shed",
+  "racks",
+  "rack bars",
+  "boat moored",
+  "boat on stage",
+  "rope",
+  "door",
+  "rower"
+ ]
+}

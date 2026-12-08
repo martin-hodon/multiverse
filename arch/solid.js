@@ -14,7 +14,10 @@ export function index(asm) {
     parts.push(own);
     p.instances.forEach(([yaw, X, Y, Z], inst) => {
       const c = Math.cos(yaw), s = Math.sin(yaw);
-      const at = (j) => [P[j * 3] * c + P[j * 3 + 2] * s + X, P[j * 3 + 1] + Y, -P[j * 3] * s + P[j * 3 + 2] * c + Z];
+      // (each vertex placed ONCE a copy and shared by the triangles round it -- read only: it was three new arrays a
+      //  triangle, ~90 MB of a town's load that lived till the fit was done, 2026-12-02)
+      const placed = new Array(P.length / 3);
+      const at = (j) => placed[j] ??= [P[j * 3] * c + P[j * 3 + 2] * s + X, P[j * 3 + 1] + Y, -P[j * 3] * s + P[j * 3 + 2] * c + Z];
       for (let k = 0; k < I.length; k += 3) {
         const a = at(I[k]), b = at(I[k + 1]), d = at(I[k + 2]);
         const t = { a, b, d, part: own, inst, top: Math.max(a[1], b[1], d[1]) };
@@ -44,8 +47,8 @@ export function index(asm) {
 }
 
 // the heights at which a triangle stands over (x, z), if it does (null for a wall seen edge-on)
-export function heightOver(t, x, z) {
-  const [ax, ay, az] = t.a, [bx, by, bz] = t.b, [cx, cy, cz] = t.d;
+export function heightOver(t, x, z) {   // (by index, not destructured: an iterator a call was 470 MB of a town's load churn)
+  const A = t.a, B = t.b, C = t.d, ax = A[0], ay = A[1], az = A[2], bx = B[0], by = B[1], bz = B[2], cx = C[0], cy = C[1], cz = C[2];
   const den = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz);
   if (Math.abs(den) < 1e-9) return null;
   const u = ((bz - cz) * (x - cx) + (cx - bx) * (z - cz)) / den, v = ((cz - az) * (x - cx) + (ax - cx) * (z - cz)) / den;
@@ -53,7 +56,7 @@ export function heightOver(t, x, z) {
   return u * ay + v * by + (1 - u - v) * cy;
 }
 export const upFacing = (t) => {
-  const [ax, ay, az] = t.a, [bx, by, bz] = t.b, [cx, cy, cz] = t.d;
+  const A = t.a, B = t.b, C = t.d, ax = A[0], ay = A[1], az = A[2], bx = B[0], by = B[1], bz = B[2], cx = C[0], cy = C[1], cz = C[2];
   const ux = bx - ax, uy = by - ay, uz = bz - az, vx = cx - ax, vy = cy - ay, vz = cz - az;
   const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
   return Math.abs(ny) / (Math.hypot(nx, ny, nz) || 1) > .35;

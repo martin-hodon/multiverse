@@ -1,0 +1,298 @@
+{
+ "name": "Fountain house",
+ "_about": "THE FOUNTAIN HOUSE (2026-12-01): a Byzantine town's public fountain -- a long marble basin fed by three spouts from the back wall, a colonnade of four columns in front, a small dome on its drum over the middle; water carriers filling their jars (periods.json town `civic`; town.js)",
+ "era": "300-1500",
+ "region": "the Byzantine world",
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "platform": {
+   "type": "box",
+   "width": 8.0,
+   "length": 7.0,
+   "height": 0.3,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "back wall": {
+   "type": "box",
+   "width": 8.0,
+   "length": 0.6,
+   "height": 4.2,
+   "at": [
+    [
+     0,
+     0.3,
+     -3.1,
+     0
+    ]
+   ]
+  },
+  "side walls": {
+   "type": "box",
+   "width": 0.6,
+   "length": 4.0,
+   "height": 4.2,
+   "at": [
+    [
+     -3.7,
+     0.3,
+     -1.2,
+     0
+    ],
+    [
+     3.7,
+     0.3,
+     -1.2,
+     0
+    ]
+   ]
+  },
+  "columns": {
+   "type": "column",
+   "radius": 0.22,
+   "height": 3.4,
+   "sides": 12,
+   "taper": 0.92,
+   "at": [
+    [
+     -3.4,
+     0.3,
+     1.4,
+     0
+    ],
+    [
+     -1.15,
+     0.3,
+     1.4,
+     0
+    ],
+    [
+     1.15,
+     0.3,
+     1.4,
+     0
+    ],
+    [
+     3.4,
+     0.3,
+     1.4,
+     0
+    ]
+   ]
+  },
+  "lintel": {
+   "type": "box",
+   "width": 8.0,
+   "length": 0.6,
+   "height": 0.5,
+   "at": [
+    [
+     0,
+     3.7,
+     1.4,
+     0
+    ]
+   ]
+  },
+  "roof slab": {
+   "type": "box",
+   "width": 8.0,
+   "length": 5.2,
+   "height": 0.4,
+   "at": [
+    [
+     0,
+     4.2,
+     -0.9,
+     0
+    ]
+   ]
+  },
+  "drum": {
+   "type": "box",
+   "width": 3.4,
+   "length": 3.4,
+   "height": 0.6,
+   "at": [
+    [
+     0,
+     4.6,
+     -0.9,
+     0
+    ]
+   ]
+  },
+  "dome": {
+   "type": "dome",
+   "radius": 1.6,
+   "thickness": 0.2,
+   "head": {
+    "profile": "semicircular"
+   },
+   "at": [
+    [
+     0,
+     5.2,
+     -0.9,
+     0
+    ]
+   ]
+  },
+  "basin": {
+   "type": "box",
+   "width": 6.0,
+   "length": 1.6,
+   "height": 0.8,
+   "at": [
+    [
+     0,
+     0.3,
+     -1.9,
+     0
+    ]
+   ]
+  },
+  "water": {
+   "type": "marker",
+   "role": "flow",
+   "at": [
+    [
+     0,
+     1.12,
+     -1.9,
+     0
+    ]
+   ],
+   "data": {
+    "kind": "sheet",
+    "r": 2.85,
+    "h": 0.68
+   }
+  },
+  "spouts": {
+   "type": "box",
+   "width": 0.25,
+   "length": 0.4,
+   "height": 0.25,
+   "at": [
+    [
+     -2,
+     1.9,
+     -2.65,
+     0
+    ],
+    [
+     0,
+     1.9,
+     -2.65,
+     0
+    ],
+    [
+     2,
+     1.9,
+     -2.65,
+     0
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0,
+     0.3,
+     3.4,
+     0
+    ]
+   ],
+   "data": {
+    "w": 2.0,
+    "h": 3.2,
+    "panel": 0
+   }
+  },
+  "water carriers": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -1.5,
+     0.3,
+     -0.6,
+     3.14159265
+    ],
+    [
+     1.6,
+     0.3,
+     -0.5,
+     3.14159265
+    ],
+    [
+     0.2,
+     0.3,
+     2.4,
+     0.3
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  },
+  "jets": {
+   "type": "marker",
+   "role": "flow",
+   "at": [
+    [
+     -2,
+     1.12,
+     -2.42,
+     0
+    ],
+    [
+     0,
+     1.12,
+     -2.42,
+     0
+    ],
+    [
+     2,
+     1.12,
+     -2.42,
+     0
+    ]
+   ],
+   "data": {
+    "kind": "jet",
+    "r": 0.035,
+    "h": 0.8
+   }
+  }
+ },
+ "build": [
+  "platform",
+  "back wall",
+  "side walls",
+  "columns",
+  "lintel",
+  "roof slab",
+  "drum",
+  "dome",
+  "basin",
+  "water",
+  "spouts",
+  "door",
+  "water carriers",
+  "jets"
+ ]
+}

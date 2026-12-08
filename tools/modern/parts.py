@@ -46,6 +46,8 @@ def seat():
             box("cushion", "cover", ["d", 0.12, "w"], [0, "h - 0.06", 0], round=0.04),
             box("back", "cover", [0.12, "back", "w"], ["-d / 2 + 0.02", "h + back / 2 - 0.04", 0, 0, 0, 12], round=0.04),
             box("headrest", "cover", [0.1, 0.2, "w * 0.55"], ["-d / 2 - 0.06", "h + back + 0.08", 0, 0, 0, 12], round=0.04, when="headrest"),
+            # (the headrest on its two posts into the back's top)
+            rod("headPost", "frame", 0.008, ["-d / 2 - 0.04", "h + back * 0.989 - 0.08", "w * 0.15"], ["-d / 2 - 0.04", "h + back + 0.01", "w * 0.15"], 6, mirror="z", when="headrest"),
             box("arm", "frame", ["d * 0.8", 0.05, 0.05], [0, "h + 0.14", "w / 2 + 0.02"], mirror="z", when="arms"),
             box("pedestal", "frame", ["d * 0.6", "h - 0.12", "w * 0.6"], [0, "(h - 0.12) / 2", 0], when="pedestal"),
             rod("grab", "frame", 0.012, ["-d / 2 - 0.02", "h + back - 0.02", "-w * 0.35"], ["-d / 2 - 0.02", "h + back - 0.02", "w * 0.35"], 6, when="grab"),

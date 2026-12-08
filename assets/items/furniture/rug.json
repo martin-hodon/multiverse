@@ -1,0 +1,155 @@
+{
+ "kind": "item",
+ "name": "Rug",
+ "category": "furniture",
+ "era": "-8000-today",
+ "region": "everywhere",
+ "_about": "a RUG on the floor, to sit and sleep on: style hide (a buffalo robe, a bearskin, a sheepskin: an oval pelt with its four leg flaps), woven (a flat-woven rug, a Navajo or kilim, its border in a second colour) or mat (a reed or straw mat). params l (along x), w",
+ "params": {
+  "style": "hide",
+  "l": 1.5,
+  "w": 1.0
+ },
+ "materials": {
+  "hide": {
+   "pick": [
+    "hide",
+    "hair-brown"
+   ]
+  },
+  "weave": {
+   "pick": [
+    "sail-red",
+    "damask-red",
+    "braid-blue",
+    "wool"
+   ]
+  },
+  "border": {
+   "pick": [
+    "wool",
+    "linen",
+    "hair-brown"
+   ]
+  },
+  "reed": {
+   "pick": [
+    "straw",
+    "thatch"
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "pelt",
+   "type": "sphere",
+   "material": "hide",
+   "r": 0.5,
+   "stretch": [
+    "l * 0.85",
+    "0.03",
+    "w * 0.8"
+   ],
+   "at": [
+    0,
+    0.01,
+    0
+   ],
+   "when": {
+    "style": "hide"
+   },
+   "sides": 12
+  },
+  {
+   "id": "flaps",
+   "type": "sphere",
+   "material": "hide",
+   "r": 0.5,
+   "stretch": [
+    0.28,
+    0.025,
+    0.22
+   ],
+   "at": [
+    [
+     "l * 0.3",
+     0.008,
+     "w * 0.42"
+    ],
+    [
+     "l * 0.3",
+     0.008,
+     "0 - w * 0.42"
+    ],
+    [
+     "0 - l * 0.32",
+     0.008,
+     "w * 0.4"
+    ],
+    [
+     "0 - l * 0.32",
+     0.008,
+     "0 - w * 0.4"
+    ]
+   ],
+   "when": {
+    "style": "hide"
+   },
+   "sides": 6
+  },
+  {
+   "id": "field",
+   "type": "box",
+   "material": "weave",
+   "size": [
+    "l - 0.12",
+    0.012,
+    "w - 0.12"
+   ],
+   "at": [
+    0,
+    0.006,
+    0
+   ],
+   "when": {
+    "style": "woven"
+   }
+  },
+  {
+   "id": "border",
+   "type": "box",
+   "material": "border",
+   "size": [
+    "l",
+    0.01,
+    "w"
+   ],
+   "at": [
+    0,
+    0.005,
+    0
+   ],
+   "when": {
+    "style": "woven"
+   }
+  },
+  {
+   "id": "mat",
+   "type": "box",
+   "material": "reed",
+   "size": [
+    "l",
+    0.012,
+    "w"
+   ],
+   "at": [
+    0,
+    0.006,
+    0
+   ],
+   "when": {
+    "style": "mat"
+   }
+  }
+ ]
+}

@@ -16,6 +16,7 @@
 // Then it is a wanderer again, its route planned afresh from where it stands (index.html wanderStep), till its next flight.
 // All of it on the wanderer's own seeded stream and the world's tick (as perchers.js): deterministic, the same for every
 // peer. What is drawn between ticks is the tracks' blend (index.html track: the pose's numbers too).
+import { lerp, smooth01 as smooth, wrapPi as wrap, TAU } from "./num.js";
 export const SKYSTEEDS = {
   // fold, squeeze: the wings' fold on the ground (skeleton.js PERCH), fitted to the model; alt: [lowest, highest] m over
   // its range's ground; radius: [smallest, largest] m of its circle; speed: [slowest, fastest] m/s along it; aloft:
@@ -36,10 +37,6 @@ export const SKYSTEEDS = {
              beatHz: [.8, 1.15], slot: 8, flaps: [4, 0, 3, 0, 5, 2, 0, 3, 0], clear: 16, legs: .35, wingSpeed: .4,
              tuck: { front: [55, -110, -30], hind: [-105, 20, 15] } },
 };
-const TAU = Math.PI * 2;
-const smooth = (u) => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
-const wrap = (v) => ((v + Math.PI) % TAU + TAU) % TAU - Math.PI;
-const lerp = (a, b, u) => a + (b - a) * u;
 // a rotation's quaternion from Euler XYZ (radians) -- the shape skeleton.js reads an.pose by ({ x, y, z, w }). (2026-11-07:
 // and _x.._w too -- skeleton.js hands it to THREE's Matrix4.makeRotationFromQuaternion, whose compose reads a Quaternion's
 // own fields, _x, _y, _z, _w: with x..w alone every held leg's matrix was NaN, and the legs vanished aloft, slivers left)

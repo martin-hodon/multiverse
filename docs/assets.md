@@ -236,6 +236,7 @@ draw themselves: what a thing IS, against what it carries.
 | `item-materials` | `items.js` `materialOf()` | the materials items name (oak, iron, damask...): a pattern, its palette, its scale |
 | `glyphs` | `glyphs.js` | hieroglyphs: the palette and modes, the parts, a Gardiner category's signs -- drawn as a sheet (docs/glyphs.md) |
 | `glyph-texture` | `glyphs.js` `renderTexture()` | walls of hieroglyphic text: grids of quadrats filled by seed |
+| `activity` | `assets.html` `buildActivity()` | a village dance (`dances.js`) or a game (`sports.js`, its ball, goals and kit `activities.js`), played on the stand as the world plays it |
 
 ### One of a family
 
@@ -245,6 +246,18 @@ and generates only the one picked (`assetpick.js`). Below the list is what can b
 shown greyed. **Regenerate** draws it with what's asked, **New seed** with a random seed; the line under the view says how long
 it took. Nothing asked here is written to the definition: to keep it, put it in the form or the JSON. Picking another item
 clears what was asked.
+
+The ACTIVITIES (assets/activities/dances, sports, fireworks; 2026-12-04) are picked the same way: the 24 dances and the 14 games,
+each listed with the periods that dance or play it (`DANCE_FOR`, `GAME_FOR`). Asked: the `period` whose dress the
+people wear (periods.json `dress`, the leisure dress where it has work wear), the number of `dancers`, the `seed` of
+the people (and of a game's play). The dance turns on a floor the size of its widest figure; the game is played on a
+field of its own size with its goals, ball, pieces and chalk lines, the archers holding their bows -- the code the
+world runs (index.html villageDanceTick, sportTick), so what is seen here is what the green shows, without loading a
+world. A dance has a few CLAPPING ALONG round the floor (`clappers`, 4: dances.js `createClappers`). A game has its ONLOOKERS too (`onlookers`, 6: sports.js `createWatchers`, as on the green):
+along the long sides, turned to the ball, cheering when the players do. FIREWORKS: a whole show, or one of the ten kinds
+fired all show long, in the period's colours (before the industrial age gold, silver and orange fire alone), over a
+square 90 m across, begun again when it ends. While a list stands beside a 3D view the camera's centre moves into the part
+of the view left showing (setViewOffset).
 
 ## Coats and variants
 

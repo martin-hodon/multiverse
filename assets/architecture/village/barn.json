@@ -1,0 +1,230 @@
+{
+ "name": "Barn",
+ "_about": "THE BARN (2026-12-01): the threshing barn of the northern farm -- 14 x 8 m of timber walls under a steep thatch, the great doors opposite each other in the middle of both long sides (the midstrey: a cart drives in loaded and out empty, and the draught between them carries the chaff off the threshing floor), the corn stacked in the bays either end nearly to the eaves (`hay`: the farm finish's thatch), a few sheaves waiting on the floor, narrow vents high in the gables. A farm plot (assets/world/farms.json kin `barn`); periods.json `without` it where the corn was threshed in the open; two threshers with flails (gesture `split`)",
+ "era": "800-2030",
+ "region": "northern and central Europe, Russia",
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "sill": {
+   "type": "box",
+   "width": 14.5,
+   "length": 8.5,
+   "height": 0.3,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "walls": {
+   "type": "enclosure",
+   "plan": {
+    "rect": [
+     14.0,
+     8.0
+    ]
+   },
+   "thickness": 0.25,
+   "height": 4.2,
+   "faces": {
+    "0": {
+     "pattern": "1",
+     "width": 3.6,
+     "sill": 0,
+     "springing": 3.6,
+     "head": {
+      "profile": "flat"
+     },
+     "glass": false
+    },
+    "1": {
+     "pattern": "1",
+     "width": 0.3,
+     "sill": 3.0,
+     "springing": 3.8,
+     "head": {
+      "profile": "flat"
+     },
+     "glass": false
+    },
+    "2": {
+     "pattern": "1",
+     "width": 3.6,
+     "sill": 0,
+     "springing": 3.6,
+     "head": {
+      "profile": "flat"
+     },
+     "glass": false
+    },
+    "3": {
+     "pattern": "1",
+     "width": 0.3,
+     "sill": 3.0,
+     "springing": 3.8,
+     "head": {
+      "profile": "flat"
+     },
+     "glass": false
+    }
+   },
+   "at": [
+    [
+     0,
+     0.3,
+     0,
+     0
+    ]
+   ]
+  },
+  "floor": {
+   "type": "box",
+   "width": 13.5,
+   "length": 7.5,
+   "height": 0.1,
+   "walked": true,
+   "at": [
+    [
+     0,
+     0.3,
+     0,
+     0
+    ]
+   ]
+  },
+  "hay": {
+   "type": "box",
+   "width": 4.4,
+   "length": 7.3,
+   "height": 3.4,
+   "at": [
+    [
+     -4.55,
+     0.4,
+     0,
+     0
+    ],
+    [
+     4.55,
+     0.4,
+     0,
+     0
+    ]
+   ]
+  },
+  "sheaves": {
+   "type": "item",
+   "item": "items/tools/sheaf",
+   "solid": false,
+   "at": [
+    [
+     -1.2,
+     0.4,
+     -2.6,
+     1.5707963
+    ],
+    [
+     -0.85,
+     0.4,
+     -2.6,
+     1.5707963
+    ],
+    [
+     -0.5,
+     0.4,
+     -2.6,
+     1.5707963
+    ],
+    [
+     1.0,
+     0.4,
+     2.4,
+     1.5707963
+    ],
+    [
+     1.35,
+     0.4,
+     2.4,
+     1.5707963
+    ]
+   ]
+  },
+  "roof": {
+   "type": "roof",
+   "form": "gable",
+   "width": 8.25,
+   "length": 14.25,
+   "pitch": 52,
+   "overhang": 0.5,
+   "at": [
+    [
+     0,
+     4.5,
+     0,
+     1.5707963
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0,
+     0.3,
+     4.0,
+     0
+    ],
+    [
+     0,
+     0.3,
+     -4.0,
+     3.1415927
+    ]
+   ],
+   "data": {
+    "w": 3.6,
+    "h": 3.6
+   }
+  },
+  "threshers": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -0.8,
+     0.4,
+     0.3,
+     0
+    ],
+    [
+     0.8,
+     0.4,
+     -0.3,
+     3.1415927
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1,
+    "gesture": "split",
+    "tool": "items/tools/threshing-flail"
+   }
+  }
+ },
+ "build": [
+  "sill",
+  "walls",
+  "floor",
+  "hay",
+  "sheaves",
+  "roof",
+  "door",
+  "threshers"
+ ]
+}

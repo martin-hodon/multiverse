@@ -1,27 +1,54 @@
 {
  "name": "Wigwam",
- "_about": "The wigwam: saplings bent into a dome and covered with bark and reed mats, a low door, a smoke hole over the fire (the Eastern Woodlands (Algonquian peoples), -1000-1850)",
- "era": "-1000-1850",
- "region": "the Eastern Woodlands (Algonquian peoples)",
+ "_about": "The wigwam: saplings bent into a dome and lashed, reed mats round its foot and sheets of bark lapped over the top, a low door to the east, the smoke hole over the fire -- the platforms round the wall covered with mats and the furs slept on, the brass trade kettle by the fire, the corn mortar and its pestle, the baskets and pots by the door (the Eastern Woodlands (Algonquian peoples), -1000-1850)",
  "params": {
   "detail": 4
  },
+ "era": "-1000-1850",
+ "region": "the Eastern Woodlands (Algonquian peoples)",
+ "build": [
+  "wall",
+  "door",
+  "floor",
+  "dome",
+  "interior",
+  "platforms",
+  "pallet 1",
+  "pallet 2",
+  "pallet 3",
+  "pallet 4",
+  "pallet 5",
+  "place 1",
+  "place 2",
+  "place 3",
+  "fire stones",
+  "fire",
+  "kettle 1",
+  "corn mortar",
+  "pestle",
+  "basket 1",
+  "storage-jar 1",
+  "door marker",
+  "rug 1"
+ ],
  "parts": {
   "wall": {
    "type": "ring",
    "count": 12,
-   "rOuter": 2.4,
-   "rInner": 2.34,
-   "height": 1.0,
    "y": 0,
    "place": [
     [
      0,
      0,
      0,
-     0
+     1.5708
     ]
    ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 2.4,
+   "rInner": 2.34,
+   "height": 1.0,
    "at": [
     1,
     2,
@@ -35,24 +62,25 @@
     10,
     11
    ],
-   "solid": true,
-   "glass": false
+   "_about": "the reed mats round the foot"
   },
   "door": {
    "type": "ring",
    "count": 12,
-   "rOuter": 2.4,
-   "rInner": 2.34,
-   "height": 1.0,
    "y": 0,
    "place": [
     [
      0,
      0,
      0,
-     0
+     1.5708
     ]
    ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 2.4,
+   "rInner": 2.34,
+   "height": 1.0,
    "at": [
     0
    ],
@@ -64,14 +92,31 @@
     "head": {
      "profile": "flat"
     }
-   },
-   "glass": false
+   }
+  },
+  "floor": {
+   "type": "ring",
+   "count": 12,
+   "y": 0,
+   "place": [
+    [
+     0,
+     0,
+     0,
+     1.5708
+    ]
+   ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 2.34,
+   "rInner": 0.05,
+   "height": 0.03
   },
   "dome": {
    "type": "dome",
    "sides": 12,
    "radius": 2.4,
-   "thickness": 0,
+   "thickness": 0.05,
    "head": {
     "profile": "segmental",
     "rise": 1.4,
@@ -83,10 +128,252 @@
      0,
      1.0,
      0,
-     0
+     1.5708
     ]
    ],
-   "oculus": 0.3
+   "oculus": 0.3,
+   "_about": "the bark over the bent saplings"
+  },
+  "interior": {
+   "type": "interior",
+   "plan": {
+    "points": [
+     [
+      0.0,
+      2.29
+     ],
+     [
+      1.145,
+      1.9832
+     ],
+     [
+      1.9832,
+      1.145
+     ],
+     [
+      2.29,
+      0.0
+     ],
+     [
+      1.9832,
+      -1.145
+     ],
+     [
+      1.145,
+      -1.9832
+     ],
+     [
+      0.0,
+      -2.29
+     ],
+     [
+      -1.145,
+      -1.9832
+     ],
+     [
+      -1.9832,
+      -1.145
+     ],
+     [
+      -2.29,
+      -0.0
+     ],
+     [
+      -1.9832,
+      1.145
+     ],
+     [
+      -1.145,
+      1.9832
+     ]
+    ]
+   },
+   "height": 2.2,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0.0
+    ]
+   ]
+  },
+  "platforms": {
+   "type": "ring",
+   "count": 12,
+   "y": 0.03,
+   "place": [
+    [
+     0,
+     0,
+     0,
+     1.5708
+    ]
+   ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 2.34,
+   "rInner": 1.55,
+   "height": 0.37,
+   "at": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "walked": true
+  },
+  "pallet 1": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     0.0,
+     0.4,
+     1.85,
+     0.0
+    ]
+   ],
+   "seed": 1,
+   "params": {
+    "l": 1.1,
+    "w": 0.55
+   }
+  },
+  "pallet 2": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     -1.3081,
+     0.4,
+     1.3081,
+     5.4978
+    ]
+   ],
+   "seed": 2,
+   "params": {
+    "l": 1.1,
+    "w": 0.55
+   }
+  },
+  "pallet 3": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     -1.85,
+     0.4,
+     -0.0,
+     4.7124
+    ]
+   ],
+   "seed": 3,
+   "params": {
+    "l": 1.1,
+    "w": 0.55
+   }
+  },
+  "pallet 4": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     -1.3081,
+     0.4,
+     -1.3081,
+     3.927
+    ]
+   ],
+   "seed": 4,
+   "params": {
+    "l": 1.1,
+    "w": 0.55
+   }
+  },
+  "pallet 5": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     0.0,
+     0.4,
+     -1.85,
+     3.1416
+    ]
+   ],
+   "seed": 5,
+   "params": {
+    "l": 1.1,
+    "w": 0.55
+   }
+  },
+  "place 1": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -0.4959,
+     0.4,
+     -1.3626,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 6.6322512
+   }
+  },
+  "place 2": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -1.45,
+     0.4,
+     -0.0,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 7.8539816
+   }
+  },
+  "place 3": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -0.4959,
+     0.4,
+     1.3626,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 9.0757121
+   }
+  },
+  "fire stones": {
+   "type": "box",
+   "width": 0.7,
+   "length": 0.7,
+   "height": 0.08,
+   "at": [
+    [
+     0.0,
+     0.03,
+     0.0,
+     0.0
+    ]
+   ]
   },
   "fire": {
    "type": "marker",
@@ -94,21 +381,112 @@
    "at": [
     [
      0,
+     0.11,
      0,
-     0,
-     0
+     0.0
     ]
    ],
    "data": {
-    "r": 0.25,
-    "h": 0.5
+    "r": 0.2,
+    "h": 0.4
    }
+  },
+  "kettle 1": {
+   "type": "item",
+   "item": "items/tableware/kettle",
+   "at": [
+    [
+     0.25,
+     0.11,
+     -0.22,
+     0
+    ]
+   ],
+   "seed": 1,
+   "solid": false
+  },
+  "corn mortar": {
+   "type": "column",
+   "radius": 0.2,
+   "height": 0.55,
+   "sides": 10,
+   "at": [
+    [
+     0.8132,
+     0.03,
+     -0.8132,
+     0.0
+    ]
+   ]
+  },
+  "pestle": {
+   "type": "column",
+   "radius": 0.035,
+   "height": 1.0,
+   "sides": 6,
+   "at": [
+    [
+     0.8132,
+     0.58,
+     -0.8132,
+     0.0
+    ]
+   ]
+  },
+  "basket 1": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "at": [
+    [
+     1.0239,
+     0.03,
+     0.717,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "storage-jar 1": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
+   "at": [
+    [
+     0.5,
+     0.03,
+     0.866,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "door marker": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     2.37,
+     0,
+     0.0,
+     1.5708
+    ]
+   ],
+   "data": {
+    "w": 0.8,
+    "h": 0.95
+   }
+  },
+  "rug 1": {
+   "type": "item",
+   "item": "items/furniture/rug",
+   "solid": false,
+   "at": [
+    [
+     -0.75,
+     0.03,
+     -0.45,
+     0.5
+    ]
+   ]
   }
- },
- "build": [
-  "wall",
-  "door",
-  "dome",
-  "fire"
- ]
+ }
 }

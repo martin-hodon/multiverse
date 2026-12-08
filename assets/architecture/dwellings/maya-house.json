@@ -1,11 +1,46 @@
 {
  "name": "Maya house",
- "_about": "The Maya na: a long house with rounded ends, walls of poles daubed with mud and limewashed, on a low platform of stones, a tall steep roof of palm thatch, the three hearth stones inside (Yucatan, Guatemala (the Maya na), -1000-1900)",
- "era": "-1000-1900",
- "region": "Yucatan, Guatemala (the Maya na)",
+ "_about": "The Maya na: one long room with rounded ends on a platform of stones, poles daubed with mud and limewashed, a door in each long side facing the other, a tall steep palm thatch -- the kitchen end round the three hearth stones with the griddle on them, the grinding stone, the water jar and the maize in the loft overhead; the hammocks slung across the sleeping end and the house altar (Yucatan, Guatemala, -1000-1900)",
  "params": {
   "detail": 4
  },
+ "era": "-1000-1900",
+ "region": "Yucatan, Guatemala",
+ "build": [
+  "platform",
+  "front step",
+  "back step",
+  "walls",
+  "roof",
+  "tie beams",
+  "hearth stones",
+  "comal",
+  "hearth",
+  "cooking-pot 1",
+  "stool 1",
+  "fire place 1",
+  "stool 2",
+  "fire place 2",
+  "stool 3",
+  "fire place 3",
+  "quern 1",
+  "storage-jar 1",
+  "basket 1",
+  "basket 2",
+  "tapanco",
+  "sheaf 1",
+  "sheaf 2",
+  "sheaf 3",
+  "hammock 1",
+  "hammock 2",
+  "low-table 1",
+  "altar cross",
+  "altar crossbar",
+  "candlestick 1",
+  "flowerpot 1",
+  "door",
+  "patolli 1"
+ ],
  "parts": {
   "platform": {
    "type": "box",
@@ -14,10 +49,38 @@
    "height": 0.45,
    "at": [
     [
+     0.0,
      0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "front step": {
+   "type": "box",
+   "width": 1.2,
+   "length": 0.4,
+   "height": 0.22,
+   "at": [
+    [
+     0.0,
      0,
+     3.0,
+     0.0
+    ]
+   ]
+  },
+  "back step": {
+   "type": "box",
+   "width": 1.2,
+   "length": 0.4,
+   "height": 0.22,
+   "at": [
+    [
+     0.0,
      0,
-     0
+     -3.0,
+     0.0
     ]
    ]
   },
@@ -33,28 +96,42 @@
    "thickness": 0.18,
    "height": 2.3,
    "openings": [],
-   "faces": {
-    "2": [
-     {
-      "at": 0,
-      "width": 0.9,
-      "sill": 0,
-      "springing": 1.8,
-      "head": {
-       "profile": "flat"
-      }
-     }
-    ]
-   },
    "at": [
     [
      0,
      0.45,
      0,
-     0
+     0.0
     ]
    ],
-   "glass": false
+   "glass": false,
+   "faces": {
+    "2": [
+     {
+      "at": 0.0,
+      "width": 0.9,
+      "sill": 0,
+      "springing": 1.8,
+      "head": {
+       "profile": "flat"
+      },
+      "glass": false
+     }
+    ],
+    "6": [
+     {
+      "at": 0.0,
+      "width": 0.9,
+      "sill": 0,
+      "springing": 1.8,
+      "head": {
+       "profile": "flat"
+      },
+      "glass": false
+     }
+    ]
+   },
+   "_about": "poles daubed with mud and limewashed on a stone footing, the ends rounded: a door in each long side"
   },
   "roof": {
    "type": "roof",
@@ -68,98 +145,136 @@
      0,
      2.75,
      0,
-     1.5707963
+     1.5708
     ]
    ],
    "chamfer": 1.3,
    "shell": 0.3
+  },
+  "tie beams": {
+   "type": "box",
+   "width": 0.12,
+   "length": 3.8400000000000003,
+   "height": 0.12,
+   "at": [
+    [
+     -1.2,
+     2.6,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     2.6,
+     0,
+     0.0
+    ],
+    [
+     1.35,
+     2.6,
+     0,
+     0.0
+    ]
+   ]
+  },
+  "hearth stones": {
+   "type": "box",
+   "width": 0.22,
+   "length": 0.22,
+   "height": 0.2,
+   "at": [
+    [
+     -1.9707,
+     0.45,
+     0.0709,
+     0.0
+    ],
+    [
+     -2.3761,
+     0.45,
+     0.1631,
+     0.0
+    ],
+    [
+     -2.2532,
+     0.45,
+     -0.234,
+     0.0
+    ]
+   ]
+  },
+  "comal": {
+   "type": "column",
+   "radius": 0.3,
+   "height": 0.02,
+   "sides": 16,
+   "at": [
+    [
+     -2.2,
+     0.65,
+     0,
+     0.0
+    ]
+   ]
   },
   "hearth": {
    "type": "marker",
    "role": "fire",
    "at": [
     [
-     -1.8,
+     -2.2,
      0.45,
-     -0.6,
-     0
-    ]
-   ],
-   "data": {
-    "r": 0.22,
-    "h": 0.25
-   }
-  },
-  "door": {
-   "type": "marker",
-   "role": "door",
-   "at": [
-    [
      0,
-     0.45,
-     2.01,
-     0
+     0.0
     ]
    ],
    "data": {
-    "w": 0.9,
-    "h": 1.8
+    "r": 0.18,
+    "h": 0.18
    }
   },
-  "bed 1": {
+  "cooking-pot 1": {
    "type": "item",
-   "item": "items/furniture/hammock",
+   "item": "items/tableware/cooking-pot",
    "at": [
     [
-     1.8,
+     -1.65,
      0.45,
-     -0.5,
+     -0.55,
      0
     ]
    ],
-   "seed": 1
-  },
-  "bed 2": {
-   "type": "item",
-   "item": "items/furniture/hammock",
-   "at": [
-    [
-     1.8,
-     0.45,
-     0.7,
-     0
-    ]
-   ],
-   "seed": 2
+   "seed": 1,
+   "solid": false
   },
   "stool 1": {
    "type": "item",
    "item": "items/furniture/stool",
    "at": [
     [
-     -1.0,
+     -1.45,
      0.45,
-     -0.6,
-     -1.5707963
+     0.15,
+     0
     ]
    ],
    "seed": 1,
    "params": {
-    "h": 0.4
+    "h": 0.25
    },
    "markers": [
     "seat"
    ]
   },
-  "stool 1 place": {
+  "fire place 1": {
    "type": "marker",
    "role": "spot",
    "at": [
     [
-     -1.0,
-     0.85,
-     -0.6,
-     0
+     -1.45,
+     0.7,
+     0.15,
+     0.0
     ]
    ],
    "data": {
@@ -172,34 +287,34 @@
    "item": "items/furniture/stool",
    "at": [
     [
-     -1.8,
+     -2.3,
      0.45,
-     0.25,
-     3.1415927
+     0.8,
+     0
     ]
    ],
    "seed": 2,
    "params": {
-    "h": 0.4
+    "h": 0.25
    },
    "markers": [
     "seat"
    ]
   },
-  "stool 2 place": {
+  "fire place 2": {
    "type": "marker",
    "role": "spot",
    "at": [
     [
-     -1.8,
-     0.85,
-     0.25,
-     0
+     -2.3,
+     0.7,
+     0.8,
+     0.0
     ]
    ],
    "data": {
     "pose": "sit",
-    "face": 1.5707963
+    "face": -1.5707963
    }
   },
   "stool 3": {
@@ -207,50 +322,282 @@
    "item": "items/furniture/stool",
    "at": [
     [
-     -2.6,
+     -2.3,
      0.45,
-     -0.6,
-     1.5707963
+     -0.8,
+     0
     ]
    ],
    "seed": 3,
    "params": {
-    "h": 0.4
+    "h": 0.25
    },
    "markers": [
     "seat"
    ]
   },
-  "stool 3 place": {
+  "fire place 3": {
    "type": "marker",
    "role": "spot",
    "at": [
     [
-     -2.6,
-     0.85,
-     -0.6,
-     0
+     -2.3,
+     0.7,
+     -0.8,
+     0.0
     ]
    ],
    "data": {
     "pose": "sit",
-    "face": 0
+    "face": 1.5707963
+   }
+  },
+  "quern 1": {
+   "type": "item",
+   "item": "items/tools/metate",
+   "at": [
+    [
+     -1.1,
+     0.45,
+     -1.45,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "storage-jar 1": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
+   "at": [
+    [
+     -1.15,
+     0.45,
+     1.5,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "basket 1": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "at": [
+    [
+     -2.95,
+     0.45,
+     0.9,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "basket 2": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "at": [
+    [
+     -2.95,
+     0.45,
+     -0.7,
+     0
+    ]
+   ],
+   "seed": 2
+  },
+  "tapanco": {
+   "type": "box",
+   "width": 1.87,
+   "length": 3.0,
+   "height": 0.06,
+   "at": [
+    [
+     -2.185,
+     2.45,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "sheaf 1": {
+   "type": "item",
+   "item": "items/tools/sheaf",
+   "at": [
+    [
+     -2.3,
+     2.51,
+     -0.8,
+     1.5708
+    ]
+   ],
+   "seed": 1,
+   "solid": false
+  },
+  "sheaf 2": {
+   "type": "item",
+   "item": "items/tools/sheaf",
+   "at": [
+    [
+     -2.3,
+     2.51,
+     0.0,
+     1.5708
+    ]
+   ],
+   "seed": 2,
+   "solid": false
+  },
+  "sheaf 3": {
+   "type": "item",
+   "item": "items/tools/sheaf",
+   "at": [
+    [
+     -2.3,
+     2.51,
+     0.8,
+     1.5708
+    ]
+   ],
+   "seed": 3,
+   "solid": false
+  },
+  "hammock 1": {
+   "type": "item",
+   "item": "items/furniture/hammock",
+   "at": [
+    [
+     1.2,
+     0.45,
+     0,
+     1.5708
+    ]
+   ],
+   "seed": 1,
+   "params": {
+    "span": 2.9
+   }
+  },
+  "hammock 2": {
+   "type": "item",
+   "item": "items/furniture/hammock",
+   "at": [
+    [
+     2.0,
+     0.45,
+     0,
+     1.5708
+    ]
+   ],
+   "seed": 2,
+   "params": {
+    "span": 2.9
+   }
+  },
+  "low-table 1": {
+   "type": "item",
+   "item": "items/furniture/low-table",
+   "at": [
+    [
+     2.85,
+     0.45,
+     0,
+     0
+    ]
+   ],
+   "seed": 1,
+   "params": {
+    "r": 0.35,
+    "h": 0.6,
+    "style": "board",
+    "meal": 0
+   }
+  },
+  "altar cross": {
+   "type": "box",
+   "width": 0.04,
+   "length": 0.04,
+   "height": 0.45,
+   "at": [
+    [
+     3.05,
+     1.05,
+     0,
+     0.0
+    ]
+   ]
+  },
+  "altar crossbar": {
+   "type": "box",
+   "width": 0.04,
+   "length": 0.24,
+   "height": 0.04,
+   "at": [
+    [
+     3.05,
+     1.37,
+     0,
+     0.0
+    ]
+   ]
+  },
+  "candlestick 1": {
+   "type": "item",
+   "item": "items/tools/candlestick",
+   "at": [
+    [
+     2.75,
+     1.05,
+     0.15,
+     0
+    ]
+   ],
+   "seed": 1,
+   "solid": false
+  },
+  "flowerpot 1": {
+   "type": "item",
+   "item": "items/tools/flowerpot",
+   "at": [
+    [
+     2.75,
+     1.05,
+     -0.17,
+     0
+    ]
+   ],
+   "seed": 1,
+   "solid": false
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0,
+     0.45,
+     2.01,
+     0.0
+    ]
+   ],
+   "data": {
+    "w": 0.9,
+    "h": 1.8
+   }
+  },
+  "patolli 1": {
+   "type": "item",
+   "item": "items/games/board-game",
+   "solid": false,
+   "at": [
+    [
+     -0.3,
+     0.45,
+     -1.2,
+     0.785
+    ]
+   ],
+   "params": {
+    "style": "patolli"
    }
   }
- },
- "build": [
-  "platform",
-  "walls",
-  "roof",
-  "hearth",
-  "door",
-  "bed 1",
-  "bed 2",
-  "stool 1",
-  "stool 1 place",
-  "stool 2",
-  "stool 2 place",
-  "stool 3",
-  "stool 3 place"
- ]
+ }
 }

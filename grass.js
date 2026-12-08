@@ -396,7 +396,10 @@ const FRINGE_BODY = `
       // the lawn's OWN colour at that spot -- graded by elevation, banded, patched, exactly as the ground
       // shades itself -- then bladed. That is what makes the stalks and the lawn behind them one field.
       let bandY = floor(gp.y / ${GRADE.band});
-      let base = grassGround(m.r, bandY - 2.0 * floor(bandY / 2.0), groundMottle(gp.xz));
+      var base = grassGround(m.r, bandY - 2.0 * floor(bandY / 2.0), groundMottle(gp.xz));
+      // (the meadow's field-sized patches, as the ground has them: index.html groundOverlay MEADOW)
+      let mead = groundMottle(gp.xz * 0.045 + vec2<f32>(31.0, 7.0)) / 1.3;
+      base = base * mix(vec3<f32>(1.0), vec3<f32>(1.1, 1.05, 0.8), smoothstep(0.52, 0.82, mead)) * mix(vec3<f32>(1.0), vec3<f32>(0.88, 0.99, 0.9), smoothstep(0.42, 0.16, mead));
       let col = grassBlade(base, f, r3) * (1.0 + 0.06 * wind);
       // ITS OWN DEPTH: the stalk stands at its root (a hand's breadth of lean toward the eye at the tip), so
       // the world's z-buffer decides what covers it. A figure, a tree, a cart in front of the root hides the

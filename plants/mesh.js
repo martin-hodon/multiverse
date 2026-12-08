@@ -28,19 +28,41 @@
 // palm's fronds are its leaves at every distance, on fewer segments the further.
 import { vAdd, vSub, vSc, vDot, vCross, vNorm, vPerp, vRot } from "../geom.js";
 import { rng } from "../rng.js";
+import { clamp } from "../num.js";
 
 const TAU = Math.PI * 2;
-const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
-// an append-only vertex store: positions, normals, uvs, tangents, wind, tone; indices
+// an append-only vertex store: positions, normals, uvs, tangents, wind, tone; indices -- typed buffers doubled when full
+// (2026-12-02: they were JS arrays, copied as they grew and all garbage once the mesh was made; positions and normals
+// stay 64-bit, smoothNormals works on them as they are)
+// (a buffer outgrown or copied out is this file's alone: its memory given back at once, not at V8's next full collection)
+const free = (a) => { try { a.buffer.transfer?.(0); } catch { /* (not detachable) */ } };
+class Buf {
+  constructor(T, n = 256) { this.a = new T(n); this.length = 0; }
+  room(k) { if (this.length + k > this.a.length) { const a = new this.a.constructor(this.a.length * 2); a.set(this.a); free(this.a); this.a = a; } }
+  out(T) { const o = new T(this.a.subarray(0, this.length)); free(this.a); return o; }   // (once: the Geo is done with)
+}
 class Geo {
-  constructor() { this.P = []; this.N = []; this.UV = []; this.T = []; this.W = []; this.A = []; this.I = []; this.n = 0; }
-  v(p, n, uv, t, w, a) { this.P.push(p[0], p[1], p[2]); this.N.push(n[0], n[1], n[2]); this.UV.push(uv[0], uv[1]); this.T.push(t[0], t[1], t[2]); this.W.push(w[0], w[1]); this.A.push(a[0], a[1], a[2], a[3]); return this.n++; }
-  tri(a, b, c) { this.I.push(a, b, c); }
+  constructor() { this.p = new Buf(Float64Array); this.nb = new Buf(Float64Array); this.UV = new Buf(Float32Array); this.T = new Buf(Float32Array);
+                  this.W = new Buf(Float32Array); this.A = new Buf(Float32Array); this.I = new Buf(Uint32Array); this.n = 0; }
+  get P() { return this.p.a; }   // (read in place: smoothNormals)
+  get N() { return this.nb.a; }
+  v(p, n, uv, t, w, a) {
+    const P = this.p, N = this.nb, U = this.UV, T = this.T, W = this.W, A = this.A;
+    P.room(3); N.room(3); U.room(2); T.room(3); W.room(2); A.room(4);
+    let k = P.length; P.a[k] = p[0]; P.a[k + 1] = p[1]; P.a[k + 2] = p[2]; P.length += 3;
+    k = N.length; N.a[k] = n[0]; N.a[k + 1] = n[1]; N.a[k + 2] = n[2]; N.length += 3;
+    k = U.length; U.a[k] = uv[0]; U.a[k + 1] = uv[1]; U.length += 2;
+    k = T.length; T.a[k] = t[0]; T.a[k + 1] = t[1]; T.a[k + 2] = t[2]; T.length += 3;
+    k = W.length; W.a[k] = w[0]; W.a[k + 1] = w[1]; W.length += 2;
+    k = A.length; A.a[k] = a[0]; A.a[k + 1] = a[1]; A.a[k + 2] = a[2]; A.a[k + 3] = a[3]; A.length += 4;
+    return this.n++;
+  }
+  tri(a, b, c) { const I = this.I; I.room(3); I.a[I.length] = a; I.a[I.length + 1] = b; I.a[I.length + 2] = c; I.length += 3; }
   get tris() { return this.I.length / 3; }
   arrays() {
-    return { position: new Float32Array(this.P), normal: new Float32Array(this.N), uv: new Float32Array(this.UV), tangent: new Float32Array(this.T),
-             aWind: new Float32Array(this.W), aTone: new Float32Array(this.A), index: this.n > 65535 ? new Uint32Array(this.I) : new Uint16Array(this.I), tris: this.tris };
+    return { position: this.p.out(Float32Array), normal: this.nb.out(Float32Array), uv: this.UV.out(Float32Array), tangent: this.T.out(Float32Array),
+             aWind: this.W.out(Float32Array), aTone: this.A.out(Float32Array), index: this.I.out(this.n > 65535 ? Uint32Array : Uint16Array), tris: this.tris };
   }
 }
 
@@ -71,13 +93,14 @@ const sidesFor = (r, lod) => lod === 0 ? (r > .3 ? 16 : r > .14 ? 12 : r > .07 ?
 // most triangles it may take -- over it, the rings are spaced wider and the thin branches lose a side, until it fits
 // (budget: triangles -- the passes coarsen, then drop the thinnest twigs, until it fits; render.js gives level 0
 //  what its leaves leave of the tree's)
+// (each pass's triangles COUNTED first -- its rings and sides alone fix them -- and only the one that fits built: a
+//  big tree tried up to nine whole passes, ~1 GB of garbage a load, 2026-12-02)
+const PASSES = [[1, 3, 0], [1.4, 2, 0], [1.9, 2, 0], [2.6, 1, 0], [2.6, 1, .012], [2.6, 1, .02], [2.6, 1, .03], [3.2, 1, .045], [3.2, 1, .065]];
 export function woodMesh(S, sk, lod = 0, { tile = 1, budget = [3200, 900, 260][lod] } = {}) {
-  let out;
-  for (const [coarse, twigRings, minR] of [[1, 3, 0], [1.4, 2, 0], [1.9, 2, 0], [2.6, 1, 0], [2.6, 1, .012], [2.6, 1, .02], [2.6, 1, .03], [3.2, 1, .045], [3.2, 1, .065]]) {
-    out = woodPass(S, sk, lod, tile, coarse, twigRings, minR);
-    out.minR = minR;   // (what it pruned: rootCards moves the cards those twigs bore)
-    if (out.tris <= budget) break;
-  }
+  let i = 0;
+  while (i < PASSES.length - 1 && woodPass(S, sk, lod, tile, ...PASSES[i], true) > budget) i++;
+  const out = woodPass(S, sk, lod, tile, ...PASSES[i]);
+  out.minR = PASSES[i][2];   // (what it pruned: rootCards moves the cards those twigs bore)
   return out;
 }
 // THE CARDS OF PRUNED TWIGS: woodMesh drops the level-2+ branches thinner than minR when the wood is over its budget,
@@ -124,8 +147,10 @@ function swayer(sk) {
   };
 }
 
-function woodPass(S, sk, lod, tile, coarse, twigRings, minR) {
+// (count: only the triangles it would make)
+function woodPass(S, sk, lod, tile, coarse, twigRings, minR, count = false) {
   const g = new Geo(), H = sk.H, T = S.trunk;
+  let tris = lod === 0 ? sk.knobs.length * 3 : 0;
   const r = rng(Math.round(H * 1000) + sk.branches.length);
   // (a column cactus is no crown's shade: its few cards crown its tops, its wood is all outside)
   const column = S.habit === "column", ribs = column ? T.ribs ?? 16 : 0;
@@ -160,6 +185,7 @@ function woodPass(S, sk, lod, tile, coarse, twigRings, minR) {
       for (let s = 0; s < smp.len - step * .3; s += step) ss.push(s);
     }
     ss.push(smp.len);
+    if (count) { tris += (ss.length - 1) * sides * 2 + sides; continue; }
     // (the bark round it: a whole number of tiles; along it at the same scale, so a thin branch's bark is fine, not squeezed)
     // (a column: a tile a rib, its crest at the tile's edge -- bake.js cactus)
     const U = column ? ribs : Math.max(1, Math.round(TAU * r0 / tile)), tileL = column ? TAU * Math.max(...b.rad) / U : Math.max(.08, TAU * r0 / U);
@@ -202,13 +228,24 @@ function woodPass(S, sk, lod, tile, coarse, twigRings, minR) {
     const tip = g.v(tipP, last.d, [U / 2, smp.len / tileL + .05], last.d, swayAt(b, tipP, smp.len), [woodAO(tipP, crown, H), b.phase / TAU, 0, 0]);
     for (let j = 0; j < sides; j++) g.tri(base + j, base + j + 1, tip);
   }
+  if (count) return tris;
   smoothNormals(g, seams);
   if (lod === 0) for (const k of sk.knobs) knobMesh(g, k, crown, H, T);
   return g.arrays();
 }
 
 // the crown as an ellipsoid round the sprays' middle: its centre, radius across (R) and half-height (Hh)
+// (asked three or four times of one grown plant -- the wood, its AO, the leaves, the impostor's radius: worked out
+//  once, kept with the skeleton while its sprays stay as many)
+const CROWNS = new WeakMap();
 export function crownShape(sk) {
+  const n = sk.cards.length * 65536 + (sk.fronds?.length ?? 0), k = CROWNS.get(sk);
+  if (k?.n === n) return k.shape;
+  const shape = crownOf(sk);
+  CROWNS.set(sk, { n, shape });
+  return shape;
+}
+function crownOf(sk) {
   const pts = sk.cards.length ? sk.cards.map((c) => vAdd(c.p, vSc(c.d, c.size * .5))) : sk.fronds.map((f) => vAdd(f.p, vSc(f.d, f.len * .5)));
   if (!pts.length) return { c: [0, sk.H * .6, 0], R: sk.H * .3, Hh: sk.H * .3 };
   const c = pts.reduce((a, p) => vAdd(a, p), [0, 0, 0]).map((v) => v / pts.length);
@@ -225,8 +262,8 @@ const woodAO = (p, cr, H) => {
 // normals from the faces round each vertex (the buttresses and the out-of-round sections lit as they are); the
 // seam's twin columns (seams: [first, last] vertex of each) share their sum, so no ridge shows down a branch
 function smoothNormals(g, seams) {
-  const N = new Float64Array(g.n * 3), P = g.P, I = g.I;
-  for (let i = 0; i < I.length; i += 3) {
+  const N = new Float64Array(g.n * 3), P = g.P, I = g.I.a, nI = g.I.length;
+  for (let i = 0; i < nI; i += 3) {
     const a = I[i] * 3, b = I[i + 1] * 3, c = I[i + 2] * 3;
     const ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2];
     const fx = uy * vz - uz * vy, fy = uz * vx - ux * vz, fz = ux * vy - uy * vx;

@@ -1,0 +1,125 @@
+{
+ "kind": "item",
+ "name": "Shaduf",
+ "category": "tool/farm",
+ "era": "-2400-2030",
+ "region": "Egypt, the Near East, India, the Islamic world",
+ "_about": "THE SHADUF (2026-11-30): the water lift of the Nile and the Indus -- two mud pillars carrying a crossbar, on it a long pole pivoted near its heavy end: a lump of clay for the counterweight there, a rope and a bucket at the long end over the water. Lifted at rest (the weight down), dipped by pulling the rope; village/shaduf stands it over its well",
+ "params": {
+  "reach": 2.6
+ },
+ "materials": {
+  "pillar": "#a88a62",
+  "wood": "#7a5a36",
+  "weight": "#8a6a48",
+  "rope": "#b8a070",
+  "bucket": "#6a4a2a"
+ },
+ "parts": [
+  {
+   "id": "pillars",
+   "type": "box",
+   "material": "pillar",
+   "size": [
+    0.3,
+    2.2,
+    0.3
+   ],
+   "at": [
+    0.55,
+    1.1,
+    0
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "crossbar",
+   "type": "rod",
+   "material": "wood",
+   "from": [
+    -0.75,
+    2.24,
+    0
+   ],
+   "to": [
+    0.75,
+    2.24,
+    0
+   ],
+   "r": 0.06,
+   "sides": 6
+  },
+  {
+   "id": "pole",
+   "type": "rod",
+   "material": "wood",
+   "from": [
+    0,
+    1.35,
+    -1.5
+   ],
+   "to": [
+    0,
+    3.55,
+    "reach"
+   ],
+   "r": 0.045,
+   "sides": 6
+  },
+  {
+   "id": "weight",
+   "type": "sphere",
+   "material": "weight",
+   "r": 0.3,
+   "sides": 8,
+   "at": [
+    0,
+    1.25,
+    -1.45
+   ],
+   "stretch": [
+    1,
+    0.85,
+    1
+   ]
+  },
+  {
+   "id": "rope",
+   "type": "rod",
+   "material": "rope",
+   "from": [
+    0,
+    3.55,
+    "reach"
+   ],
+   "to": [
+    0,
+    1.45,
+    "reach"
+   ],
+   "r": 0.008,
+   "sides": 3
+  },
+  {
+   "id": "bucket",
+   "type": "lathe",
+   "material": "bucket",
+   "at": [
+    0,
+    1.15,
+    "reach"
+   ],
+   "profile": [
+    [
+     0.12,
+     0
+    ],
+    [
+     0.15,
+     0.3
+    ]
+   ],
+   "sides": 8
+  }
+ ]
+}

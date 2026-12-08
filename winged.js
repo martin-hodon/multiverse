@@ -5,6 +5,8 @@
 import { makePerson } from "./people.js";
 import { batWing, birdWing } from "./mammals.js";   // (the beasts' plain wings: kept for whoever asks for "bird" / "bat" by name)
 import { KINDS } from "./creatures.js";
+import { DEG as D2R } from "./num.js";
+import { vLerp as lerp } from "./geom.js";
 
 const num = (c) => typeof c === "string" && /^#[0-9a-fA-F]{6}$/.test(c) ? parseInt(c.slice(1), 16) : c;   // ("#rrggbb" as the rig takes a colour)
 const hex = (c) => typeof c === "number" ? "#" + c.toString(16).padStart(6, "0") : c;                   // (...and as the mesh head does)
@@ -40,7 +42,6 @@ export function wingsFor(man, { kind: wk = "bird", k = 1, ...wo } = {}, height =
 const shadeC = (c, f) => { const v = typeof c === "number" ? c : parseInt(String(c).slice(1), 16);
   const ch = (k) => Math.max(0, Math.min(255, Math.round(((v >> k) & 255) * f)));
   return (ch(16) << 16) | (ch(8) << 8) | ch(0); };
-const D2R = Math.PI / 180;
 // A FEATHERED WING, laid as a bird's is. Over the leading edge the MARGINAL coverts, a smooth rounded mass along the
 // arm and the hand (the bones are inside it, never seen); behind it the coverts in two rows of SCALES, each feather's
 // broad base along the arm overlapping its neighbours' and the row before covering the bases of the row behind, so the
@@ -108,7 +109,6 @@ export function leatherWing(s, { k = 1, x = -.2, y = .5, z = .4, bone = 0x2a1418
   const S = s > 0 ? "L" : "R", E = 1.08 * k, LD = .95 * k, th = .004 * k, clawC = claw ?? shadeC(bone, .7);
   const ang = (p) => Math.atan2(-p[0], p[1]) / D2R;
   const FING = [[6, 1.16], [26, 1.08], [48, .98], [72, .84]].map(([a, L]) => ({ a, L: L * k, t: [-Math.sin(a * D2R) * L * k, Math.cos(a * D2R) * L * k, 0] }));
-  const lerp = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
   // (a free edge from P to Q: bowed in toward the joint the skin hangs from, `scallop` of the way at its middle)
   const edge = (P, Q, n = 4, bow = scallop) => Array.from({ length: n + 1 }, (_, j) => { const t = j / n, m = lerp(P, Q, t), b = 1 - bow * Math.sin(Math.PI * t); return [m[0] * b, m[1] * b, 0]; });
   let nP = 0;

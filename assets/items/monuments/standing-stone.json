@@ -1,0 +1,92 @@
+{
+ "kind": "item",
+ "name": "Standing stone",
+ "category": "monuments",
+ "era": "-4500-today",
+ "region": "Atlantic Europe (Brittany, Britain, Ireland), and the world over",
+ "_about": "THE STANDING STONE (2026-12-01): a menhir -- one rough slab set upright in the ground by the first farmers, broad and flat, leaning a little, its top worn round; alone, in rows or in a circle. Its height `H` (and a seed: a stone of its own). Made as a `loft` stood on end (its sections along x, rolled up: the slab's breadth z, its thickness y). Kept by every age after: it stands in a later landscape",
+ "params": {
+  "H": [
+   2.2,
+   3.4
+  ],
+  "B": [
+   0.5,
+   0.8
+  ],
+  "T": [
+   0.28,
+   0.42
+  ],
+  "lean": [
+   -6,
+   6
+  ]
+ },
+ "materials": {
+  "stone": {
+   "pick": [
+    "stone",
+    "granite-black",
+    "sandstone",
+    "limestone"
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "stone",
+   "type": "loft",
+   "material": "stone",
+   "round": [
+    0.12,
+    0.12
+   ],
+   "corner": 3,
+   "caps": [
+    true,
+    true
+   ],
+   "stations": [
+    [
+     -0.3,
+     "B",
+     "0 - T",
+     "T"
+    ],
+    [
+     0,
+     "B * 1.05",
+     "0 - T * 1.05",
+     "T * 1.05"
+    ],
+    [
+     "H * 0.45",
+     "B * 0.95",
+     "0 - T * 0.9",
+     "T"
+    ],
+    [
+     "H * 0.85",
+     "B * 0.6",
+     "0 - T * 0.7",
+     "T * 0.75"
+    ],
+    [
+     "H",
+     "B * 0.25",
+     "0 - T * 0.35",
+     "T * 0.4"
+    ]
+   ],
+   "at": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    "90 + lean"
+   ]
+  }
+ ]
+}

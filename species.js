@@ -119,6 +119,7 @@ export const A = (name) => {          // a species by name, built once
   return made;
 };
 export const assetCatalogue = () => ({ index: CATALOGUE, bank: ASSETS });
+export const inCatalogue = (name) => byName.has(name);   // (a species A can build: fauna.js casts these lazily)
 const RIG = new Proxy({}, { get: (_, k) => A(String(k)) });   // (RIG.horse, as it always was)
 // a house cat in one of its coats (assets/creatures/mammals/cat.json `coats`: ginger, black, white, grey, tuxedo, cream,
 // brown, calico), picked by seed
@@ -426,6 +427,9 @@ export const SPECIES = [
   A("spider"),
   A("beaver"),
   A("camel"),
+  A("goat"),            // (2026-11-30: the farm animals the catalogue had and no world placed -- fauna.json farm)
+  A("donkey"),
+  A("water buffalo"),
   A("bactrian"),
   A("hyena"),
   A("impala"),

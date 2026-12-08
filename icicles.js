@@ -9,7 +9,7 @@ import * as THREE from "three";
 import { litMaterial } from "./light.js";
 import { SNOW } from "./foliage.js";
 import { FRAME } from "./windowframes.js";
-import { rng } from "./flora.js";
+import { rng } from "./rng.js";
 
 // every: metres between two along an eave (jittered); len: their length [min, max]; r: the root's radius at the
 // longest; level: how much an edge may climb over its length and still be an eave; skip: the share of places left bare

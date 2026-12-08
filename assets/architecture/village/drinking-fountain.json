@@ -1,0 +1,155 @@
+{
+ "name": "Drinking fountain",
+ "_about": "THE DRINKING FOUNTAIN (2026-12-01): the industrial town's square fountain (periods.json industrial town `fountain`) -- items/monuments/drinking-fountain, the cast-iron canopy over the granite basin, on the same 8 x 8 paving as every fountain of the square; the water falling from the lion-mask spout (+x) into the round basin, a cup by it, folk fetching water, a neighbour, the bard with a fiddle",
+ "era": "1859-1960",
+ "region": "Britain",
+ "params": {
+  "detail": 4,
+  "footW": 9,
+  "footD": 9,
+  "square": 4
+ },
+ "parts": {
+  "paving": {
+   "type": "box",
+   "width": 8,
+   "length": 8,
+   "height": 0.1,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "fountain": {
+   "type": "item",
+   "item": "items/monuments/drinking-fountain",
+   "at": [
+    [
+     0,
+     0.1,
+     0,
+     0
+    ]
+   ]
+  },
+  "pool": {
+   "type": "marker",
+   "role": "flow",
+   "at": [
+    [
+     0,
+     1.07,
+     0,
+     0
+    ]
+   ],
+   "data": {
+    "r": 0.57
+   }
+  },
+  "jet": {
+   "type": "marker",
+   "role": "flow",
+   "at": [
+    [
+     0.3,
+     1.07,
+     0,
+     0
+    ]
+   ],
+   "data": {
+    "kind": "jet",
+    "r": 0.02,
+    "h": 0.41
+   }
+  },
+  "bucket": {
+   "type": "marker",
+   "role": "vessel",
+   "at": [
+    [
+     1.0,
+     0.35,
+     0.0,
+     0
+    ]
+   ],
+   "data": {
+    "kind": "bucket",
+    "fill": 0.9,
+    "drink": "water"
+   }
+  },
+  "fetching": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     1.6,
+     0.1,
+     0.25,
+     -1.5707963
+    ],
+    [
+     1.5,
+     0.1,
+     -0.9,
+     -1.0
+    ]
+   ],
+   "data": {
+    "pose": "stand"
+   }
+  },
+  "bard": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -3.0,
+     0.1,
+     -2.6,
+     0.6
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1,
+    "gesture": "strum",
+    "tool": "fiddle",
+    "bard": true
+   }
+  },
+  "neighbour": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -2.6,
+     0.1,
+     2.8,
+     2.4
+    ]
+   ],
+   "data": {
+    "pose": "stand"
+   }
+  }
+ },
+ "build": [
+  "paving",
+  "fountain",
+  "pool",
+  "jet",
+  "bucket",
+  "fetching",
+  "bard",
+  "neighbour"
+ ]
+}

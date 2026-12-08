@@ -1,11 +1,63 @@
 {
  "name": "Egyptian house",
- "_about": "The mud-brick house of Egypt: small windows high in thick walls, a flat roof with its parapet where the family slept in summer, a stair up to it, a reed shelter on the roof (Egypt, -2000--500)",
- "era": "-2000--500",
- "region": "Egypt",
+ "_about": "The mud-brick house of Egypt, as the workmen's at Deir el-Medina: rooms one behind the other -- the first with the household shrine on its brick platform, the main room under its palm column with the brick divan and the ancestors' false door, the bedroom and the kitchen open to the sky behind (bread oven, hearth, quern), a stair up from it to the flat roof with its parapet and the reed shelter where the family slept in summer (Egypt, -2000--500)",
  "params": {
   "detail": 4
  },
+ "era": "-2000--500",
+ "region": "Egypt",
+ "build": [
+  "walls",
+  "first wall",
+  "back wall",
+  "kitchen wall",
+  "floors",
+  "roof",
+  "roof 2",
+  "parapet",
+  "roof edge",
+  "roof edge 2",
+  "landing",
+  "shelter posts",
+  "shelter roof",
+  "sleeping mat",
+  "lit clos",
+  "lit clos steps",
+  "stela",
+  "bowl 1",
+  "stool 1",
+  "first room place",
+  "basket 1",
+  "column",
+  "column base",
+  "beam",
+  "mastaba",
+  "cushions",
+  "mastaba place 1",
+  "mastaba place 2",
+  "mastaba place 3",
+  "false door",
+  "low-table 1",
+  "stool 2",
+  "stool place",
+  "storage-jar 1",
+  "storage-jar 2",
+  "egyptian-bed 1",
+  "egyptian-bed 2",
+  "strongbox 1",
+  "oven",
+  "hearth",
+  "kitchen fire",
+  "cooking-pot 1",
+  "quern 1",
+  "storage-jar 3",
+  "reed shade",
+  "stair",
+  "door",
+  "oil-lamp 1",
+  "senet 1",
+  "distaff"
+ ],
  "parts": {
   "walls": {
    "type": "enclosure",
@@ -17,55 +69,207 @@
    },
    "thickness": 0.5,
    "height": 3.2,
-   "openings": {
-    "pattern": "2",
-    "width": 0.5,
-    "gap": 2.0,
-    "sill": 2.3,
-    "springing": 2.8,
-    "head": {
-     "profile": "flat"
-    }
-   },
+   "openings": [],
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "glass": false,
    "faces": {
     "0": [
      {
-      "at": 0,
+      "at": 0.0,
       "width": 1.0,
       "sill": 0,
       "springing": 2.1,
       "head": {
        "profile": "flat"
-      }
+      },
+      "glass": false
+     },
+     {
+      "at": -2.5,
+      "width": 0.5,
+      "sill": 2.3,
+      "springing": 2.8,
+      "head": {
+       "profile": "flat"
+      },
+      "glass": false
+     },
+     {
+      "at": 2.5,
+      "width": 0.5,
+      "sill": 2.3,
+      "springing": 2.8,
+      "head": {
+       "profile": "flat"
+      },
+      "glass": false
+     }
+    ],
+    "3": [
+     {
+      "at": 0.4,
+      "width": 0.5,
+      "sill": 2.4,
+      "springing": 2.9,
+      "head": {
+       "profile": "flat"
+      },
+      "glass": false
+     },
+     {
+      "at": -3.0,
+      "width": 0.5,
+      "sill": 2.3,
+      "springing": 2.8,
+      "head": {
+       "profile": "flat"
+      },
+      "glass": false
+     }
+    ],
+    "1": [
+     {
+      "at": -0.4,
+      "width": 0.5,
+      "sill": 2.4,
+      "springing": 2.9,
+      "head": {
+       "profile": "flat"
+      },
+      "glass": false
      }
     ]
    },
+   "_about": "mud brick, plastered and whitewashed: the door to the lane, small windows high under the roof"
+  },
+  "first wall": {
+   "type": "wall",
+   "width": 7.0,
+   "height": 3.2,
+   "thickness": 0.12,
+   "openings": [
+    {
+     "at": 1.5,
+     "width": 0.9,
+     "sill": 0,
+     "springing": 2.1,
+     "head": {
+      "profile": "flat"
+     },
+     "glass": false
+    }
+   ],
    "at": [
     [
+     0.0,
      0,
-     0,
-     0,
+     2.16,
      0
     ]
+   ]
+  },
+  "back wall": {
+   "type": "wall",
+   "width": 7.0,
+   "height": 3.2,
+   "thickness": 0.12,
+   "openings": [
+    {
+     "at": 1.5,
+     "width": 0.8,
+     "sill": 0,
+     "springing": 2.1,
+     "head": {
+      "profile": "flat"
+     },
+     "glass": false
+    },
+    {
+     "at": 3.65,
+     "width": 0.8,
+     "sill": 0,
+     "springing": 2.1,
+     "head": {
+      "profile": "flat"
+     },
+     "glass": false
+    }
    ],
-   "glass": false
+   "at": [
+    [
+     0.0,
+     0,
+     -1.34,
+     0
+    ]
+   ]
+  },
+  "kitchen wall": {
+   "type": "wall",
+   "width": 3.1,
+   "height": 3.2,
+   "thickness": 0.12,
+   "openings": [],
+   "at": [
+    [
+     -0.46,
+     0,
+     -2.95,
+     -1.5708
+    ]
+   ]
+  },
+  "floors": {
+   "type": "box",
+   "width": 7.0,
+   "length": 9.0,
+   "height": 0.05,
+   "at": [
+    [
+     0.0,
+     0,
+     0.0,
+     0.0
+    ]
+   ],
+   "walked": true
   },
   "roof": {
-   "type": "roof",
-   "form": "flat",
-   "width": 8.0,
-   "length": 10.0,
-   "pitch": 0,
-   "overhang": 0.0,
+   "type": "box",
+   "width": 3.66,
+   "length": 3.54,
+   "height": 0.3,
    "at": [
     [
-     0,
+     -2.17,
      3.2,
-     0,
-     0
+     -3.23,
+     0.0
     ]
    ],
-   "thickness": 0.3
+   "walked": true
+  },
+  "roof 2": {
+   "type": "box",
+   "width": 8.0,
+   "length": 6.46,
+   "height": 0.3,
+   "at": [
+    [
+     0.0,
+     3.2,
+     1.77,
+     0.0
+    ]
+   ],
+   "walked": true
   },
   "parapet": {
    "type": "enclosure",
@@ -83,10 +287,52 @@
      0,
      3.5,
      0,
-     0
+     0.0
     ]
    ],
    "glass": false
+  },
+  "roof edge": {
+   "type": "box",
+   "width": 3.29,
+   "length": 0.15,
+   "height": 0.6,
+   "at": [
+    [
+     1.305,
+     3.5,
+     -1.385,
+     0.0
+    ]
+   ]
+  },
+  "roof edge 2": {
+   "type": "box",
+   "width": 0.15,
+   "length": 3.39,
+   "height": 0.6,
+   "at": [
+    [
+     -0.415,
+     3.5,
+     -3.155,
+     0.0
+    ]
+   ]
+  },
+  "landing": {
+   "type": "box",
+   "width": 0.47,
+   "length": 0.79,
+   "height": 0.3,
+   "at": [
+    [
+     3.615,
+     3.2,
+     -1.855,
+     0.0
+    ]
+   ]
   },
   "shelter posts": {
    "type": "column",
@@ -95,59 +341,527 @@
    "sides": 6,
    "at": [
     [
-     -2.5,
+     -3.0,
      3.5,
-     -3.5,
-     0
+     0.4,
+     0.0
     ],
     [
-     -2.5,
+     -3.0,
      3.5,
-     -1.0,
-     0
+     3.4,
+     0.0
     ],
     [
-     0.5,
+     -0.5,
      3.5,
-     -3.5,
-     0
+     0.4,
+     0.0
     ],
     [
-     0.5,
+     -0.5,
      3.5,
-     -1.0,
-     0
+     3.4,
+     0.0
     ]
    ]
   },
   "shelter roof": {
    "type": "box",
-   "width": 3.4,
-   "length": 3.0,
+   "width": 3.0,
+   "length": 3.5,
    "height": 0.1,
    "at": [
     [
-     -1.0,
+     -1.75,
      5.4,
-     -2.25,
+     1.9,
+     0.0
+    ]
+   ]
+  },
+  "sleeping mat": {
+   "type": "box",
+   "width": 2.0,
+   "length": 1.0,
+   "height": 0.04,
+   "at": [
+    [
+     -1.75,
+     3.5,
+     1.5,
+     0.0
+    ]
+   ]
+  },
+  "lit clos": {
+   "type": "box",
+   "width": 1.8,
+   "length": 1.5,
+   "height": 0.8,
+   "at": [
+    [
+     2.6,
+     0.05,
+     3.75,
+     0.0
+    ]
+   ]
+  },
+  "lit clos steps": {
+   "type": "box",
+   "width": 0.6,
+   "length": 0.4,
+   "height": 0.4,
+   "at": [
+    [
+     2.55,
+     0.05,
+     2.8,
+     0.0
+    ]
+   ]
+  },
+  "stela": {
+   "type": "box",
+   "width": 0.7,
+   "length": 0.1,
+   "height": 0.9,
+   "at": [
+    [
+     2.75,
+     0.85,
+     4.45,
+     0.0
+    ]
+   ]
+  },
+  "bowl 1": {
+   "type": "item",
+   "item": "items/tableware/bowl",
+   "at": [
+    [
+     2.75,
+     0.85,
+     4.0,
      0
+    ]
+   ],
+   "seed": 1,
+   "solid": false
+  },
+  "stool 1": {
+   "type": "item",
+   "item": "items/furniture/stool",
+   "at": [
+    [
+     -2.9,
+     0.05,
+     3.9,
+     0
+    ]
+   ],
+   "seed": 1,
+   "params": {
+    "h": 0.4
+   },
+   "markers": [
+    "seat"
+   ]
+  },
+  "first room place": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -2.9,
+     0.45,
+     3.9,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": -1.5707963
+   }
+  },
+  "basket 1": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "at": [
+    [
+     -1.0,
+     0.05,
+     4.1,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "column": {
+   "type": "column",
+   "radius": 0.18,
+   "height": 2.95,
+   "sides": 12,
+   "at": [
+    [
+     0,
+     0.25,
+     0.35,
+     0.0
+    ]
+   ]
+  },
+  "column base": {
+   "type": "column",
+   "radius": 0.3,
+   "height": 0.2,
+   "sides": 12,
+   "at": [
+    [
+     0,
+     0.05,
+     0.35,
+     0.0
+    ]
+   ]
+  },
+  "beam": {
+   "type": "box",
+   "width": 7.0,
+   "length": 0.3,
+   "height": 0.25,
+   "at": [
+    [
+     0.0,
+     2.95,
+     0.35,
+     0.0
+    ]
+   ]
+  },
+  "mastaba": {
+   "type": "box",
+   "width": 0.85,
+   "length": 2.8,
+   "height": 0.4,
+   "at": [
+    [
+     3.075,
+     0.05,
+     0.4,
+     0.0
+    ]
+   ]
+  },
+  "cushions": {
+   "type": "box",
+   "width": 0.75,
+   "length": 2.6,
+   "height": 0.08,
+   "at": [
+    [
+     3.075,
+     0.45,
+     0.4,
+     0.0
+    ]
+   ]
+  },
+  "mastaba place 1": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     3.08,
+     0.53,
+     -0.4,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 3.1415927
+   }
+  },
+  "mastaba place 2": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     3.08,
+     0.53,
+     0.4,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 3.1415927
+   }
+  },
+  "mastaba place 3": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     3.08,
+     0.53,
+     1.2,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 3.1415927
+   }
+  },
+  "false door": {
+   "type": "box",
+   "width": 0.12,
+   "length": 1.1,
+   "height": 1.7,
+   "at": [
+    [
+     -3.44,
+     0.3,
+     0.35,
+     0.0
+    ]
+   ]
+  },
+  "low-table 1": {
+   "type": "item",
+   "item": "items/furniture/low-table",
+   "at": [
+    [
+     1.7,
+     0.05,
+     0.4,
+     0
+    ]
+   ],
+   "seed": 1,
+   "params": {
+    "r": 0.38,
+    "h": 0.5,
+    "style": "board",
+    "meal": 0
+   }
+  },
+  "stool 2": {
+   "type": "item",
+   "item": "items/furniture/stool",
+   "at": [
+    [
+     1.0,
+     0.05,
+     0.4,
+     1.5708
+    ]
+   ],
+   "seed": 2,
+   "params": {
+    "h": 0.38
+   },
+   "markers": [
+    "seat"
+   ]
+  },
+  "stool place": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     1.0,
+     0.43,
+     0.4,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 0
+   }
+  },
+  "storage-jar 1": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
+   "at": [
+    [
+     -3.15,
+     0.05,
+     1.65,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "storage-jar 2": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
+   "at": [
+    [
+     -3.15,
+     0.05,
+     -1.0,
+     0
+    ]
+   ],
+   "seed": 2
+  },
+  "egyptian-bed 1": {
+   "type": "item",
+   "item": "items/furniture/egyptian-bed",
+   "at": [
+    [
+     -2.45,
+     0.05,
+     -3.97,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "egyptian-bed 2": {
+   "type": "item",
+   "item": "items/furniture/egyptian-bed",
+   "at": [
+    [
+     -2.97,
+     0.05,
+     -2.4,
+     1.5708
+    ]
+   ],
+   "seed": 2
+  },
+  "strongbox 1": {
+   "type": "item",
+   "item": "items/furniture/plank-chest",
+   "at": [
+    [
+     -1.05,
+     0.05,
+     -4.2,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "oven": {
+   "type": "column",
+   "radius": 0.45,
+   "height": 1.0,
+   "sides": 14,
+   "at": [
+    [
+     2.9,
+     0.05,
+     -3.9,
+     0.0
+    ]
+   ]
+  },
+  "hearth": {
+   "type": "box",
+   "width": 0.7,
+   "length": 0.6,
+   "height": 0.25,
+   "at": [
+    [
+     1.95,
+     0.05,
+     -4.2,
+     0.0
+    ]
+   ]
+  },
+  "kitchen fire": {
+   "type": "marker",
+   "role": "fire",
+   "at": [
+    [
+     1.95,
+     0.3,
+     -4.2,
+     0.0
+    ]
+   ],
+   "data": {
+    "r": 0.18,
+    "h": 0.25
+   }
+  },
+  "cooking-pot 1": {
+   "type": "item",
+   "item": "items/tableware/cooking-pot",
+   "at": [
+    [
+     1.95,
+     0.3,
+     -4.2,
+     0
+    ]
+   ],
+   "seed": 1,
+   "solid": false
+  },
+  "quern 1": {
+   "type": "item",
+   "item": "items/tools/quern",
+   "at": [
+    [
+     1.0,
+     0.05,
+     -3.1,
+     0
+    ]
+   ],
+   "seed": 2
+  },
+  "storage-jar 3": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
+   "at": [
+    [
+     3.15,
+     0.05,
+     -2.95,
+     0
+    ]
+   ],
+   "seed": 3
+  },
+  "reed shade": {
+   "type": "box",
+   "width": 3.9,
+   "length": 1.2,
+   "height": 0.08,
+   "at": [
+    [
+     1.55,
+     3.2,
+     -3.9,
+     0.0
     ]
    ]
   },
   "stair": {
    "type": "flight",
-   "run": 0.28,
-   "rise": 0.2,
-   "width": 0.9,
-   "base": 0,
+   "run": 0.22,
+   "rise": 0.29,
+   "width": 0.75,
+   "base": 0.05,
    "top": 3.5,
    "landing": 0,
+   "steep": true,
    "at": [
     [
-     -4.0,
+     0.75,
      0,
-     4.7,
-     1.5707963
+     -1.5,
+     0
     ]
    ]
   },
@@ -159,7 +873,7 @@
      0,
      0,
      4.75,
-     0
+     0.0
     ]
    ],
    "data": {
@@ -167,207 +881,47 @@
     "h": 2.1
    }
   },
-  "bed 1": {
+  "oil-lamp 1": {
    "type": "item",
-   "item": "items/furniture/egyptian-bed",
+   "item": "items/tools/oil-lamp",
+   "solid": false,
    "at": [
     [
-     -2.5,
-     0,
-     1.6,
+     -1.05,
+     0.6,
+     -4.2,
      0
     ]
-   ],
-   "seed": 1
-  },
-  "bed 2": {
-   "type": "item",
-   "item": "items/furniture/egyptian-bed",
-   "at": [
-    [
-     2.5,
-     0,
-     1.6,
-     3.1415927
-    ]
-   ],
-   "seed": 2
-  },
-  "table": {
-   "type": "item",
-   "item": "items/furniture/plain-table",
-   "at": [
-    [
-     0,
-     0,
-     -2.2,
-     0
-    ]
-   ],
-   "seed": 3,
-   "materials": {
-    "wood": "cedar"
-   }
-  },
-  "stool 1": {
-   "type": "item",
-   "item": "items/furniture/stool",
-   "at": [
-    [
-     -0.45,
-     0,
-     -1.4,
-     3.1415927
-    ]
-   ],
-   "seed": 1,
-   "params": {
-    "h": 0.44
-   },
-   "markers": [
-    "seat"
    ]
   },
-  "stool 1 place": {
-   "type": "marker",
-   "role": "spot",
+  "senet 1": {
+   "type": "item",
+   "item": "items/games/board-game",
+   "solid": false,
+   "params": {
+    "style": "senet"
+   },
    "at": [
     [
-     -0.45,
-     0.44,
-     -1.4,
+     1.7,
+     0.55,
+     0.4,
      0
     ]
-   ],
-   "data": {
-    "pose": "sit",
-    "face": 1.5707963
-   }
-  },
-  "stool 2": {
-   "type": "item",
-   "item": "items/furniture/stool",
-   "at": [
-    [
-     0.45,
-     0,
-     -1.4,
-     3.1415927
-    ]
-   ],
-   "seed": 2,
-   "params": {
-    "h": 0.44
-   },
-   "markers": [
-    "seat"
    ]
   },
-  "stool 2 place": {
-   "type": "marker",
-   "role": "spot",
-   "at": [
-    [
-     0.45,
-     0.44,
-     -1.4,
-     0
-    ]
-   ],
-   "data": {
-    "pose": "sit",
-    "face": 1.5707963
-   }
-  },
-  "stool 3": {
+  "distaff": {
    "type": "item",
-   "item": "items/furniture/stool",
+   "item": "items/tools/distaff",
+   "solid": false,
    "at": [
     [
-     -0.45,
-     0,
-     -3.0,
-     0
+     -1.0,
+     0.05,
+     3.3,
+     0.0
     ]
-   ],
-   "seed": 3,
-   "params": {
-    "h": 0.44
-   },
-   "markers": [
-    "seat"
    ]
-  },
-  "stool 3 place": {
-   "type": "marker",
-   "role": "spot",
-   "at": [
-    [
-     -0.45,
-     0.44,
-     -3.0,
-     0
-    ]
-   ],
-   "data": {
-    "pose": "sit",
-    "face": -1.5707963
-   }
-  },
-  "stool 4": {
-   "type": "item",
-   "item": "items/furniture/stool",
-   "at": [
-    [
-     0.45,
-     0,
-     -3.0,
-     0
-    ]
-   ],
-   "seed": 4,
-   "params": {
-    "h": 0.44
-   },
-   "markers": [
-    "seat"
-   ]
-  },
-  "stool 4 place": {
-   "type": "marker",
-   "role": "spot",
-   "at": [
-    [
-     0.45,
-     0.44,
-     -3.0,
-     0
-    ]
-   ],
-   "data": {
-    "pose": "sit",
-    "face": -1.5707963
-   }
   }
- },
- "build": [
-  "walls",
-  "roof",
-  "parapet",
-  "shelter posts",
-  "shelter roof",
-  "stair",
-  "door",
-  "bed 1",
-  "bed 2",
-  "table",
-  "stool 1",
-  "stool 1 place",
-  "stool 2",
-  "stool 2 place",
-  "stool 3",
-  "stool 3 place",
-  "stool 4",
-  "stool 4 place"
- ]
+ }
 }

@@ -1,0 +1,233 @@
+{
+ "kind": "item",
+ "name": "Skittles",
+ "category": "games",
+ "era": "1300-2030",
+ "region": "Europe: Germany, the Low Countries, England, Austria, Scandinavia",
+ "_about": "SKITTLES (2026-12-01): ninepins, the Kegeln of the German inn and the English alehouse's skittle alley, played since the Middle Ages -- nine turned wooden pins standing in a diamond (three rows of three, its points along z, the king pin in the middle a head taller) on the square pin deck, the wooden ball rolled at them from +z; `alley` 1 the plank lane the ball runs down, 6 m toward +z, with its low side boards. Origin on the ground under the diamond's middle",
+ "params": {
+  "alley": {
+   "pick": [
+    0,
+    1
+   ]
+  }
+ },
+ "materials": {
+  "wood": {
+   "pick": [
+    "#c9a46a",
+    "#b98d52",
+    "#d8bb85"
+   ]
+  },
+  "deck": "#7a5a3a",
+  "ball": "#5a3b22"
+ },
+ "parts": [
+  {
+   "id": "deck",
+   "type": "box",
+   "material": "deck",
+   "size": [
+    1.6,
+    0.05,
+    1.6
+   ],
+   "at": [
+    0,
+    0.025,
+    0,
+    45,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "pins",
+   "type": "lathe",
+   "material": "wood",
+   "sides": 10,
+   "caps": true,
+   "profile": [
+    [
+     0.03,
+     0
+    ],
+    [
+     0.045,
+     0.05
+    ],
+    [
+     0.05,
+     0.13
+    ],
+    [
+     0.035,
+     0.22
+    ],
+    [
+     0.022,
+     0.27
+    ],
+    [
+     0.03,
+     0.31
+    ],
+    [
+     0.025,
+     0.35
+    ],
+    [
+     0,
+     0.37
+    ]
+   ],
+   "at": [
+    [
+     0.0,
+     0.05,
+     -0.636
+    ],
+    [
+     -0.318,
+     0.05,
+     -0.318
+    ],
+    [
+     -0.636,
+     0.05,
+     0.0
+    ],
+    [
+     0.318,
+     0.05,
+     -0.318
+    ],
+    [
+     -0.318,
+     0.05,
+     0.318
+    ],
+    [
+     0.636,
+     0.05,
+     0.0
+    ],
+    [
+     0.318,
+     0.05,
+     0.318
+    ],
+    [
+     0.0,
+     0.05,
+     0.636
+    ]
+   ]
+  },
+  {
+   "id": "king",
+   "type": "lathe",
+   "material": "wood",
+   "sides": 10,
+   "caps": true,
+   "profile": [
+    [
+     0.032,
+     0
+    ],
+    [
+     0.048,
+     0.055
+    ],
+    [
+     0.053,
+     0.14
+    ],
+    [
+     0.037,
+     0.24
+    ],
+    [
+     0.023,
+     0.3
+    ],
+    [
+     0.033,
+     0.35
+    ],
+    [
+     0.03,
+     0.39
+    ],
+    [
+     0.04,
+     0.41
+    ],
+    [
+     0,
+     0.45
+    ]
+   ],
+   "at": [
+    [
+     0.0,
+     0.05,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "ball",
+   "type": "sphere",
+   "material": "ball",
+   "r": 0.085,
+   "sides": 12,
+   "at": [
+    0.75,
+    0.085,
+    1.0
+   ]
+  },
+  {
+   "id": "lane",
+   "type": "box",
+   "material": "deck",
+   "size": [
+    0.9,
+    0.05,
+    6.0
+   ],
+   "at": [
+    0,
+    0.025,
+    3.9
+   ],
+   "when": "alley"
+  },
+  {
+   "id": "side boards",
+   "type": "box",
+   "material": "deck",
+   "size": [
+    0.05,
+    0.15,
+    6.0
+   ],
+   "at": [
+    [
+     -0.475,
+     0.075,
+     3.9
+    ],
+    [
+     0.475,
+     0.075,
+     3.9
+    ]
+   ],
+   "when": "alley"
+  }
+ ]
+}

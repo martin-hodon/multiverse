@@ -9,22 +9,10 @@ the water round the island).
     python3 tools/archgen/caerphilly.py
 """
 import json, math, os
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(os.path.dirname(HERE))
+from parts import at, box, col, item, marker, write_asset as write
 PI, PI2 = 3.14159265, 1.5707963
 
 
-def write(base, path, doc):
-    full = os.path.join(ROOT, "assets", base, path + ".json")
-    os.makedirs(os.path.dirname(full), exist_ok=True)
-    open(full, "w").write(json.dumps(doc, indent=1) + "\n")
-
-
-def at(*pts): return [list(p) if len(p) == 4 else [*p, 0] for p in pts]
-def box(w, l, h, *pts, **k): return {"type": "box", "width": w, "length": l, "height": h, "at": at(*pts), **k}
-def col(r, h, *pts, sides=8, **k): return {"type": "column", "radius": r, "height": h, "sides": sides, "at": at(*pts), **k}
-def item(path, *pts, **k): return {"type": "item", "item": path, "at": at(*pts), **k}
-def marker(role, *pts, **data): return {"type": "marker", "role": role, "at": at(*pts), "data": data}
 def opening(x, w, sill, top, glass=False): return {"at": x, "width": w, "sill": sill, "springing": top, "head": {"profile": "flat"}, "glass": glass}
 
 
@@ -68,6 +56,10 @@ parts["bridge piers"] = col(0.9, 4, (0, -3.85, HD + 3.5), (0, -3.85, HD + MW - 3
 parts["doors"] = {"type": "marker", "role": "door", "at": [[0, Y0, ID, 0], [-5, Y0, -ID + 7, 0]], "data": {"w": [3.4, 1.6], "h": [4.2, 2.6]}}
 parts["hall window"] = marker("window", (1, Y0 + 1.45, -ID + 7.5), w=1.5, h=1.7)
 parts["cobwebs"] = {"type": "marker", "role": "cobweb", "at": [[-8, Y0 + 5.5, -ID + 6.5, 0], [6, Y0 + 5.5, -ID + 0.9, 0]], "data": {"sx": [1, -1], "sz": [-1, 1], "d": [0.7, 0.6]}}
+# its engines (2026-12-01): a trebuchet in the east outer ward, an onager in the west, a ram drawn up in the south clear of the gate path
+parts["trebuchet"] = {"type": "item", "item": "items/siege/trebuchet", "seed": 1, "at": [[22.7, Y0, 0, 1.5707963]]}
+parts["onager"] = {"type": "item", "item": "items/siege/onager", "seed": 2, "at": [[-22.7, Y0, 3.0, -1.5707963]]}
+parts["battering ram"] = {"type": "item", "item": "items/siege/battering-ram", "seed": 3, "at": [[-10.5, Y0, -19.0, 0]]}
 
 write("architecture", "caerphilly", {"name": "Caerphilly Castle",
       "_about": "CAERPHILLY CASTLE: the concentric water castle (1268-71) -- the island plinth, a low outer curtain with turrets on its corners and a gate front and back between two more, the high inner ward with its crenellated wall walk running through four drum towers on its corners, each projecting to flank both curtains, with loops staggered storey by storey and a newel stair from the ward to its deck; the twin-towered gatehouse, the great hall against the rear wall with a table and chairs, and the timber bridge over the moat. Its own origin is the island's middle; `site.moat` is the water the game carves round it.",

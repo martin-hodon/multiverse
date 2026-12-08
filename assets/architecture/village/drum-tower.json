@@ -1,0 +1,164 @@
+{
+ "name": "Drum tower",
+ "_about": "THE DRUM TOWER (2026-12-01): a Chinese town's gulou -- a high masonry base with its gate, the stair up its side, a hall on top under its upturned roof and the great drum that beats the hours of the night; the watch on the terrace (periods.json town `civic`; town.js)",
+ "era": "-200-1912",
+ "region": "China",
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "base": {
+   "type": "box",
+   "width": 9.0,
+   "length": 7.0,
+   "height": 4.2,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "base cap": {
+   "type": "box",
+   "width": 9.4,
+   "length": 7.4,
+   "height": 0.3,
+   "at": [
+    [
+     0,
+     4.2,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "gate": {
+   "type": "box",
+   "width": 2.0,
+   "length": 0.1,
+   "height": 2.8,
+   "at": [
+    [
+     0,
+     0,
+     3.52,
+     0
+    ]
+   ]
+  },
+  "stair": {
+   "type": "flight",
+   "width": 1.1,
+   "run": 0.27,
+   "rise": 0.21,
+   "base": 0,
+   "top": 4.5,
+   "landing": 0.5,
+   "railing": false,
+   "at": [
+    [
+     -4.2,
+     0,
+     -4.05,
+     0
+    ]
+   ]
+  },
+  "hall": {
+   "type": "component",
+   "use": "components/chinese-hall",
+   "params": {
+    "nx": 3,
+    "bw": 2.2,
+    "nz": 1,
+    "bd": 3.6,
+    "H": 3.0,
+    "colR": 0.18,
+    "t": 0.2,
+    "archH": 0.4,
+    "plat": 0.45,
+    "platOut": 0.6,
+    "backSteps": 0,
+    "s": 0.5,
+    "over": 1.1,
+    "hi": 0.7,
+    "upturn": 0.5,
+    "flare": 0.4
+   },
+   "at": [
+    [
+     0,
+     4.5,
+     0,
+     0
+    ]
+   ]
+  },
+  "drum": {
+   "type": "item",
+   "item": "items/tools/great-drum",
+   "seed": 1,
+   "solid": false,
+   "at": [
+    [
+     0,
+     4.95,
+     0,
+     1.5707963
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0,
+     0,
+     3.5,
+     0
+    ]
+   ],
+   "data": {
+    "w": 2.0,
+    "h": 2.8
+   }
+  },
+  "watch": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -1.2,
+     4.95,
+     1.2,
+     0
+    ],
+    [
+     3.0,
+     0,
+     4.2,
+     3.14159265
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  }
+ },
+ "build": [
+  "base",
+  "base cap",
+  "gate",
+  "stair",
+  "hall",
+  "drum",
+  "door",
+  "watch"
+ ]
+}

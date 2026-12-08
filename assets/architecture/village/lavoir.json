@@ -1,0 +1,282 @@
+{
+ "name": "Lavoir",
+ "_about": "THE LAVOIR (2026-12-01): the village wash-house on the river bank (periods.json town `bank`: industrial; town.js) -- the floor sunk to the water at -1.9 behind a retaining wall, a flight of ten steps down its east side, washing stones along the water's edge, a tiled gable roof on four posts and the wall, tubs and a basket, the washerwomen at the stones; the river to -z, the bank line at z -3.5",
+ "era": "1700-2030",
+ "region": "France, Western Europe",
+ "params": {
+  "detail": 4,
+  "water": -2.21,
+  "footW": 11,
+  "footD": 7
+ },
+ "parts": {
+  "terrace": {
+   "type": "box",
+   "width": 10.0,
+   "length": 1.6,
+   "height": 0.12,
+   "at": [
+    [
+     0.7,
+     0,
+     1.2,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "back wall": {
+   "type": "box",
+   "width": 8.6,
+   "length": 0.4,
+   "height": 3.9,
+   "at": [
+    [
+     0.1,
+     -3.0,
+     0.2,
+     0
+    ]
+   ]
+  },
+  "floor": {
+   "type": "box",
+   "width": 9.8,
+   "length": 3.5,
+   "height": 1.1,
+   "at": [
+    [
+     0.7,
+     -3.0,
+     -1.75,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "step wall": {
+   "type": "box",
+   "width": 0.3,
+   "length": 3.9,
+   "height": 3.12,
+   "at": [
+    [
+     5.75,
+     -3.0,
+     -1.55,
+     0
+    ]
+   ]
+  },
+  "washing stones": {
+   "type": "box",
+   "width": 0.8,
+   "length": 0.5,
+   "height": 0.1,
+   "at": [
+    [
+     -3.0,
+     -1.9,
+     -3.2,
+     0
+    ],
+    [
+     -1.5,
+     -1.9,
+     -3.2,
+     0
+    ],
+    [
+     0.0,
+     -1.9,
+     -3.2,
+     0
+    ],
+    [
+     1.5,
+     -1.9,
+     -3.2,
+     0
+    ],
+    [
+     3.0,
+     -1.9,
+     -3.2,
+     0
+    ]
+   ]
+  },
+  "posts": {
+   "type": "column",
+   "radius": 0.11,
+   "height": 2.8,
+   "sides": 8,
+   "at": [
+    [
+     -4.0,
+     -1.9,
+     -3.3,
+     0
+    ],
+    [
+     -1.33,
+     -1.9,
+     -3.3,
+     0
+    ],
+    [
+     1.33,
+     -1.9,
+     -3.3,
+     0
+    ],
+    [
+     4.0,
+     -1.9,
+     -3.3,
+     0
+    ]
+   ]
+  },
+  "beam": {
+   "type": "box",
+   "width": 8.6,
+   "length": 0.22,
+   "height": 0.22,
+   "at": [
+    [
+     0,
+     0.9,
+     -3.3,
+     0
+    ]
+   ]
+  },
+  "roof": {
+   "type": "roof",
+   "form": "gable",
+   "width": 4.0,
+   "length": 9.4,
+   "pitch": 24,
+   "overhang": 0,
+   "at": [
+    [
+     0,
+     0.9,
+     -1.4,
+     1.5707963
+    ]
+   ],
+   "_about": "tiles"
+  },
+  "tubs": {
+   "type": "item",
+   "item": "items/tools/tub",
+   "solid": false,
+   "at": [
+    [
+     -2.2,
+     -1.9,
+     -1.2,
+     0
+    ],
+    [
+     2.4,
+     -1.9,
+     -1.0,
+     0.6
+    ]
+   ]
+  },
+  "basket": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "solid": false,
+   "at": [
+    [
+     0.4,
+     -1.9,
+     -0.8,
+     0
+    ]
+   ]
+  },
+  "washers": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -3.0,
+     -1.9,
+     -2.7,
+     3.14159265
+    ],
+    [
+     0.0,
+     -1.9,
+     -2.7,
+     3.14159265
+    ],
+    [
+     3.0,
+     -1.9,
+     -2.7,
+     3.14159265
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  },
+  "gossip": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -2.5,
+     0.12,
+     1.3,
+     0
+    ]
+   ],
+   "data": {
+    "pose": "stand"
+   }
+  },
+  "stair": {
+   "type": "flight",
+   "use": "stair",
+   "width": 1.2,
+   "run": 0.28,
+   "base": -1.9,
+   "top": 0.12,
+   "rise": 0.2,
+   "landing": 0,
+   "railing": false,
+   "at": [
+    [
+     4.4,
+     0,
+     -2.2,
+     -1.5707963
+    ]
+   ]
+  }
+ },
+ "build": [
+  "terrace",
+  "back wall",
+  "floor",
+  "step wall",
+  "washing stones",
+  "posts",
+  "beam",
+  "roof",
+  "tubs",
+  "basket",
+  "washers",
+  "gossip",
+  "stair"
+ ]
+}

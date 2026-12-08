@@ -376,28 +376,33 @@ function infoOf(p) {
 // covers(): for each triangle that loses somewhere, the triangles it loses to -- in a 2D frame of their plane
 function coverIndex(asm) {
   if (globalThis.location?.search?.includes("nocover")) return new Map();   // (?nocover: without it, to compare)
-  const tris = [];   // { o (owner: part + copy), pi, k (triangle), n, d, A (area), q (3 pts) }
+  const tris = [];   // { o (owner: part + copy), pi, k (triangle), n0..n2, d, A (area), V + ia, ib, id (its 3 pts in V) }
   asm.parts.forEach((p, pi) => {
     if (p.kind === "item" || p.kind === "glass" || p.kind === "marker" || !p.geometry?.index) return;
     const P = p.geometry.position, I = p.geometry.index;
     p.instances.forEach(([yaw, X, Y, Z], inst) => {
-      const c = Math.cos(yaw), s = Math.sin(yaw), W = (j) => [P[j * 3] * c + P[j * 3 + 2] * s + X, P[j * 3 + 1] + Y, -P[j * 3] * s + P[j * 3 + 2] * c + Z];
+      // (each vertex placed once a copy, shared by its triangles -- read only; three new arrays a triangle were most of
+      //  this index's ~60 MB that lived through the whole building, 2026-12-02; and the placed points in one typed array a
+      //  copy, a triangle's normal and corners its own numbers -- the arrays a vertex and two a triangle were ~45 MB more
+      //  of a modern town's load garbage, the same sums)
+      const c = Math.cos(yaw), s = Math.sin(yaw), V = new Float64Array(P.length), done = new Uint8Array(P.length / 3);
+      const W = (j) => { if (!done[j]) { done[j] = 1; V[j * 3] = P[j * 3] * c + P[j * 3 + 2] * s + X; V[j * 3 + 1] = P[j * 3 + 1] + Y; V[j * 3 + 2] = -P[j * 3] * s + P[j * 3 + 2] * c + Z; } return j * 3; };
       for (let k = 0; k < I.length; k += 3) {
         const a = W(I[k]), b = W(I[k + 1]), d = W(I[k + 2]);
-        const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = d[0] - a[0], vy = d[1] - a[1], vz = d[2] - a[2];
+        const ux = V[b] - V[a], uy = V[b + 1] - V[a + 1], uz = V[b + 2] - V[a + 2], vx = V[d] - V[a], vy = V[d + 1] - V[a + 1], vz = V[d + 2] - V[a + 2];
         const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, l = Math.hypot(nx, ny, nz);
         if (l < 1e-9) continue;
-        const n = [nx / l, ny / l, nz / l];
-        tris.push({ o: pi * 4096 + inst, pi, inst, k: k / 3, n, d: n[0] * a[0] + n[1] * a[1] + n[2] * a[2], A: l / 2, q: [a, b, d] });
+        const n0 = nx / l, n1 = ny / l, n2 = nz / l;
+        tris.push({ o: pi * 4096 + inst, pi, inst, k: k / 3, n0, n1, n2, d: n0 * V[a] + n1 * V[a + 1] + n2 * V[a + 2], A: l / 2, V, ia: a, ib: b, id: d });
       }
     });
   });
   const byN = new Map();
-  for (const t of tris) { const key = t.n.map((v) => Math.round(v * 100)).join(","); (byN.get(key) ?? byN.set(key, []).get(key)).push(t); }
+  for (const t of tris) { const key = `${Math.round(t.n0 * 100)},${Math.round(t.n1 * 100)},${Math.round(t.n2 * 100)}`; (byN.get(key) ?? byN.set(key, []).get(key)).push(t); }
   const losers = new Map();   // "pi#inst#k" -> [{ ax, poly2 }]
   const axisOf = (n) => (Math.abs(n[0]) > Math.abs(n[1]) ? (Math.abs(n[0]) > Math.abs(n[2]) ? 0 : 2) : (Math.abs(n[1]) > Math.abs(n[2]) ? 1 : 2));
   const test = (A, B) => {
-    if (A.o === B.o || Math.abs(A.d - B.d) > .002 || A.n[0] * B.n[0] + A.n[1] * B.n[1] + A.n[2] * B.n[2] < .9995) return;
+    if (A.o === B.o || Math.abs(A.d - B.d) > .002 || A.n0 * B.n0 + A.n1 * B.n1 + A.n2 * B.n2 < .9995) return;
     const ax = A.ax, qa = A.q2, qb = B.q2;
     if (!(A.b[0] < B.b[2] - 1e-5 && B.b[0] < A.b[2] - 1e-5 && A.b[1] < B.b[3] - 1e-5 && B.b[1] < A.b[3] - 1e-5)) return;
     {
@@ -420,10 +425,10 @@ function coverIndex(asm) {
       if (cl.length < 2 || new Set(cl.map((t) => t.o)).size < 2) continue;
       // (one axis to draw the whole cluster on: a face at 45 degrees is as much x as z, and two of its triangles drawn on
       //  different axes would be compared in coordinates that are not the same -- two towers' faces on one diagonal met)
-      const ax0 = axisOf(cl[0].n);
+      const ax0 = axisOf([cl[0].n0, cl[0].n1, cl[0].n2]);
       for (const t of cl) {
         const ax = t.ax = ax0, f = (v) => (ax === 0 ? [v[1], v[2]] : ax === 1 ? [v[0], v[2]] : [v[0], v[1]]);
-        t.q2 = ccw(t.q.map(f));
+        t.q2 = ccw([t.ia, t.ib, t.id].map((j) => f([t.V[j], t.V[j + 1], t.V[j + 2]])));
         const xs = t.q2.map((v) => v[0]), ys = t.q2.map((v) => v[1]);
         t.b = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
       }
@@ -520,9 +525,11 @@ function blocked(T, o, d) {                                            // (does 
   for (let i = 0; i < T.length; i += 9) if (hitAt(T, i, o, d) > .5) return true;
   return false;
 }
+const DOWN = [0, -1, 0];
 function groundBelow(T, x, y, z, reach) {                              // (the height of what's under a point within reach, or Infinity)
   let t = reach;
-  for (let i = 0; i < T.length; i += 9) { const h = hitAt(T, i, [x, y, z], [0, -1, 0]); if (h > 0 && h < t) t = h; }
+  const o = [x, y, z];   // (one ray for all the triangles: two arrays a triangle were 4 GB of a town's load churn)
+  for (let i = 0; i < T.length; i += 9) { const h = hitAt(T, i, o, DOWN); if (h > 0 && h < t) t = h; }
   return t < reach ? y - t : Infinity;
 }
 function skyAlong(T, o, m) {                                           // (of a fan of rays, level to steep, how many get out)
@@ -594,7 +601,19 @@ function castLight(groups, asm, sun) {
   return out;
 }
 
-export function finishPieces(asm, finish, { sizeOf = () => [1, 1], sun = null } = {}) {
+// (a group's floats, grown in place: a Float32Array doubled when full -- not a JS array of doubles, twice the bytes and
+//  copied as it grew, all of it garbage once a building is done; 2026-12-02)
+const grow = () => ({ a: new Float32Array(768), n: 0 });
+// (outgrown or copied out, a buffer is this file's alone: its memory given back at once -- ~55 MB of a modern load's
+//  garbage otherwise waiting on V8's full collection)
+const free = (a) => { try { a.buffer.transfer?.(0); } catch { /* (not detachable) */ } };
+const room = (b, k) => { if (b.n + k > b.a.length) { const a = new Float32Array(b.a.length * 2); a.set(b.a); free(b.a); b.a = a; } };
+const put3 = (b, x, y, z) => { room(b, 3); b.a[b.n++] = x; b.a[b.n++] = y; b.a[b.n++] = z; };
+const put2 = (b, x, y) => { room(b, 2); b.a[b.n++] = x; b.a[b.n++] = y; };
+const done = (b) => { const o = b.a.slice(0, b.n); free(b.a); return o; };
+
+// mix: work out `mixed` (the faces in more than one finish: archcheck.html) -- the game asks for the groups alone
+export function finishPieces(asm, finish, { sizeOf = () => [1, 1], sun = null, mix: wantMix = true } = {}) {
   const t0 = performance.now();
   const covered = coverIndex(asm);   // (where another part's face takes this one's place in a plane)
   const rules = (finish?.rules ?? []).map((r) => compile(r, sizeOf));
@@ -608,7 +627,7 @@ export function finishPieces(asm, finish, { sizeOf = () => [1, 1], sun = null } 
   // (what each wall FACE was given, by area: a face that comes out in two finishes is either cut on purpose -- a level
   //  line where it passes from inside to out -- or patchy, a stray piece of another finish in it: `mix`, for the checks)
   const mix = new Map();
-  const groupOf = (key, rule, glass) => { let g = groups.get(key); if (!g) groups.set(key, g = { rule, glass, pos: [], nor: [], uv: rule?.pattern ? [] : null, parts: new Map() }); return g; };
+  const groupOf = (key, rule, glass) => { let g = groups.get(key); if (!g) groups.set(key, g = { rule, glass, pos: grow(), nor: grow(), uv: rule?.pattern ? grow() : null, parts: new Map() }); return g; };
   // THE PIECE BEING MATCHED, one record for all of them (no object per piece: a building is a hundred thousand of them):
   // its part and copy, normal and centre, and -- asked for only when a rule needs it -- its side and its surface
   const sideOf = () => {
@@ -636,12 +655,18 @@ export function finishPieces(asm, finish, { sizeOf = () => [1, 1], sun = null } 
     const y0 = Math.min(a[1], b[1], d[1]), y1 = Math.max(a[1], b[1], d[1]), E = 1e-6, N = PROBE + E;
     for (const q of planes) {
       if (x1 < q.box[0] - N || x0 > q.box[2] + N || z1 < q.box[1] - N || z0 > q.box[3] + N || y1 < q.y0 - N || y0 > q.y1 + N) continue;
-      polys = polys.flatMap((poly) => {
+      // (a new list only when the plane cuts one: most planes near a triangle cut none of its pieces, and a list a
+      //  plane was 670 MB of a town's load churn)
+      let cut = null;
+      for (let k = 0; k < polys.length; k++) {
+        const poly = polys[k];
         let mn = Infinity, mx = -Infinity;
         for (const v of poly) { const t = q.axis === 1 ? v[1] - q.c : v[0] * q.n[0] + v[2] * q.n[2] - q.d; if (t < mn) mn = t; if (t > mx) mx = t; }
-        if (!(mn < -E && mx > E)) return [poly];
-        return q.axis === 1 ? cutPoly(poly, 1, q.c) : cutBy(poly, q.n, q.d);
-      });
+        if (!(mn < -E && mx > E)) { if (cut) cut.push(poly); continue; }
+        cut ??= polys.slice(0, k);
+        for (const piece of q.axis === 1 ? cutPoly(poly, 1, q.c) : cutBy(poly, q.n, q.d)) cut.push(piece);
+      }
+      if (cut) polys = cut;
     }
     return polys;
   };
@@ -771,7 +796,7 @@ export function finishPieces(asm, finish, { sizeOf = () => [1, 1], sun = null } 
           if (!hit && cur.surface() === "ceiling") { cur.surfV = "wall"; hit = mine.find((r) => r.test(cur)); }
           const g = hit ? groupOf(rules.indexOf(hit), hit.rule, glass) : groupOf(glass ? "glass" : "stone", null, glass);
           g.parts.set(p.name, (g.parts.get(p.name) ?? 0) + 1);             // (what each rule took, for the viewer and the checks)
-          if (!glass && !TRIM.has(p.kind) && p.kind !== "dome" && p.kind !== "vault" && cur.surface() === "wall") {
+          if (wantMix && !glass && !TRIM.has(p.kind) && p.kind !== "dome" && p.kind !== "vault" && cur.surface() === "wall") {
             let ar = 0;
             for (let i = 1; i + 1 < poly.length; i++) {
               const A = poly[0], B = poly[i], C = poly[i + 1], u = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], v = [C[0] - A[0], C[1] - A[1], C[2] - A[2]];
@@ -847,14 +872,14 @@ export function finishPieces(asm, finish, { sizeOf = () => [1, 1], sun = null } 
           const nv = g.rule?.map === "opening" ? cur.pane().N : n;   // (a picture's pane looks out: its material tells the two sides by this)
           for (let i = 1; i + 1 < poly.length; i++) for (const j of [0, i, i + 1]) {
             const v = poly[j];
-            g.pos.push(v[0], v[1], v[2]); g.nor.push(nv[0], nv[1], nv[2]);
-            if (uvs) g.uv.push(uvs[j][0], uvs[j][1]);
+            put3(g.pos, v[0], v[1], v[2]); put3(g.nor, nv[0], nv[1], nv[2]);
+            if (uvs) put2(g.uv, uvs[j][0], uvs[j][1]);
           }
         }
       }
     }
   }
-  const out = [...groups.values()].map((g) => ({ ...g, pos: new Float32Array(g.pos), nor: new Float32Array(g.nor), uv: g.uv ? new Float32Array(g.uv) : null }));
+  const out = [...groups.values()].map((g) => ({ ...g, pos: done(g.pos), nor: done(g.nor), uv: g.uv ? done(g.uv) : null }));
   // (the faces in more than one finish, each with its finishes' areas and how much of it is a PATCH: in a cell of it --
   //  between the rules' bands and regions and its own level cuts -- that another finish holds most of)
   const mixed = [...mix.entries()].filter(([, f]) => f.by.size > 1).map(([key, f]) => {

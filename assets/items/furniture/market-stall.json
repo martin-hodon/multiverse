@@ -4,7 +4,7 @@
  "category": "furniture/other",
  "era": "1100-1900",
  "region": "Europe",
- "_about": "a market stall: a counter toward the square (+x), four posts and a striped awning pitched down toward the buyers, the posts each as tall as the awning where it passes over them; its WARES by `wares` (pottery, vegetables, fish, meat, eggs, bread, fruit, cheese), out of items/food and items/tools -- the greengrocer's and the fruiterer's by the season, not here: items/furniture/stall-season (index.html); the vendor's place behind the counter",
+ "_about": "a market stall: a counter toward the square (+x), four posts and a striped awning pitched down toward the buyers, the posts each as tall as the awning where it passes over them; its WARES by `wares` (pottery, vegetables, fish, meat, eggs, bread, fruit, cheese), out of items/food and items/tools -- the greengrocer's and the fruiterer's by the season, not here: items/furniture/stall-season (index.html); the vendor's place behind the counter -- and the world's wares (2026-11-30): spices (three heaps in bowls), rice (open sacks), cloth (bolts), dates, maize (village/market's `sell_<ware>` params, periods.json town `market`) -- and oil (2026-12-01: amphorae of oil and wine, a bowl of olives, oil jugs; the Greek and Roman markets')",
  "params": {
   "wares": "vegetables"
  },
@@ -18,9 +18,41 @@
   },
   "awning": {
    "pattern": "fabrics/stripes",
-   "palette": "stripe-madder"
+   "palette": "stripe-madder",
+   "scale": 8
   },
-  "pot": "terracotta"
+  "pot": "terracotta",
+  "saffron": "#d89a1c",
+  "sumac": "#9a2a1e",
+  "cumin": "#7a5228",
+  "rice": "#efe9da",
+  "sack": "#b49a6a",
+  "date": "#5a2e16",
+  "maize": "#e0b030",
+  "husk": "#d8c890",
+  "bolt1": {
+   "pick": [
+    "#2a3a7a",
+    "#7a1e2a",
+    "#c8a040"
+   ]
+  },
+  "bolt2": {
+   "pick": [
+    "#1e5a3a",
+    "#e0d8c0",
+    "#5a2a6a"
+   ]
+  },
+  "bolt3": {
+   "pick": [
+    "#b8402a",
+    "#3a6a8a",
+    "#d8b878"
+   ]
+  },
+  "olive": "#4a5a26",
+  "oil": "#b89a2a"
  },
  "parts": [
   {
@@ -411,13 +443,65 @@
    "use": "items/food/ham",
    "at": [
     [
-     0.3,
+     0.85,
      1.45,
      -0.7
     ],
     [
-     0.3,
+     0.85,
      1.45,
+     0.7
+    ]
+   ],
+   "when": {
+    "wares": "meat"
+   }
+  },
+  {
+   "id": "ham pole",
+   "type": "rod",
+   "material": "wood",
+   "r": 0.025,
+   "sides": 6,
+   "from": [
+    0.9,
+    1.85,
+    -1.3
+   ],
+   "to": [
+    0.9,
+    1.85,
+    1.3
+   ],
+   "when": {
+    "wares": "meat"
+   }
+  },
+  {
+   "id": "ham cords",
+   "type": "rod",
+   "material": "wood",
+   "r": 0.006,
+   "sides": 4,
+   "from": [
+    0.85,
+    1.73,
+    0
+   ],
+   "to": [
+    0.9,
+    1.85,
+    0
+   ],
+   "at": [
+    [
+     0,
+     0,
+     -0.7
+    ],
+    [
+     0,
+     0,
      0.7
     ]
    ],
@@ -671,6 +755,666 @@
    ],
    "when": {
     "wares": "cheese"
+   }
+  },
+  {
+   "id": "spice bowls",
+   "type": "lathe",
+   "material": "pot",
+   "profile": [
+    [
+     0.0,
+     0
+    ],
+    [
+     0.08,
+     0.005
+    ],
+    [
+     0.13,
+     0.06
+    ],
+    [
+     0.12,
+     0.06
+    ],
+    [
+     0.0,
+     0.012
+    ]
+   ],
+   "sides": 10,
+   "at": [
+    [
+     0.45,
+     0.95,
+     -0.75,
+     0,
+     0,
+     0
+    ],
+    [
+     0.45,
+     0.95,
+     0.0,
+     0,
+     0,
+     0
+    ],
+    [
+     0.45,
+     0.95,
+     0.75,
+     0,
+     0,
+     0
+    ]
+   ],
+   "when": {
+    "wares": "spices"
+   }
+  },
+  {
+   "id": "saffron",
+   "type": "lathe",
+   "material": "saffron",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.11,
+     0
+    ],
+    [
+     0,
+     0.1
+    ]
+   ],
+   "sides": 10,
+   "at": [
+    0.45,
+    0.99,
+    -0.75,
+    0,
+    0,
+    0
+   ],
+   "when": {
+    "wares": "spices"
+   }
+  },
+  {
+   "id": "sumac",
+   "type": "lathe",
+   "material": "sumac",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.11,
+     0
+    ],
+    [
+     0,
+     0.1
+    ]
+   ],
+   "sides": 10,
+   "at": [
+    0.45,
+    0.99,
+    0.0,
+    0,
+    0,
+    0
+   ],
+   "when": {
+    "wares": "spices"
+   }
+  },
+  {
+   "id": "cumin",
+   "type": "lathe",
+   "material": "cumin",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.11,
+     0
+    ],
+    [
+     0,
+     0.1
+    ]
+   ],
+   "sides": 10,
+   "at": [
+    0.45,
+    0.99,
+    0.75,
+    0,
+    0,
+    0
+   ],
+   "when": {
+    "wares": "spices"
+   }
+  },
+  {
+   "id": "rice sacks",
+   "type": "lathe",
+   "material": "sack",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.17,
+     0.01
+    ],
+    [
+     0.2,
+     0.18
+    ],
+    [
+     0.17,
+     0.34
+    ],
+    [
+     0.19,
+     0.4
+    ],
+    [
+     0.17,
+     0.4
+    ],
+    [
+     0.0,
+     0.36
+    ]
+   ],
+   "sides": 10,
+   "at": [
+    [
+     0.45,
+     0.95,
+     -0.55,
+     0,
+     0,
+     0
+    ],
+    [
+     0.45,
+     0.95,
+     0.55,
+     0,
+     0,
+     0
+    ]
+   ],
+   "when": {
+    "wares": "rice"
+   }
+  },
+  {
+   "id": "rice",
+   "type": "sphere",
+   "material": "rice",
+   "r": 0.16,
+   "sides": 10,
+   "at": [
+    [
+     0.45,
+     1.31,
+     -0.55,
+     0,
+     0,
+     0
+    ],
+    [
+     0.45,
+     1.31,
+     0.55,
+     0,
+     0,
+     0
+    ]
+   ],
+   "stretch": [
+    1,
+    0.35,
+    1
+   ],
+   "when": {
+    "wares": "rice"
+   }
+  },
+  {
+   "id": "bolt a",
+   "type": "rod",
+   "material": "bolt1",
+   "from": [
+    0.3,
+    1.01,
+    -0.9
+   ],
+   "to": [
+    0.3,
+    1.01,
+    0.9
+   ],
+   "r": 0.06,
+   "sides": 8,
+   "when": {
+    "wares": "cloth"
+   }
+  },
+  {
+   "id": "bolt b",
+   "type": "rod",
+   "material": "bolt2",
+   "from": [
+    0.47,
+    1.01,
+    -0.9
+   ],
+   "to": [
+    0.47,
+    1.01,
+    0.9
+   ],
+   "r": 0.06,
+   "sides": 8,
+   "when": {
+    "wares": "cloth"
+   }
+  },
+  {
+   "id": "bolt c",
+   "type": "rod",
+   "material": "bolt3",
+   "from": [
+    0.64,
+    1.01,
+    -0.9
+   ],
+   "to": [
+    0.64,
+    1.01,
+    0.9
+   ],
+   "r": 0.06,
+   "sides": 8,
+   "when": {
+    "wares": "cloth"
+   }
+  },
+  {
+   "id": "bolt d",
+   "type": "rod",
+   "material": "bolt1",
+   "from": [
+    0.47,
+    1.12,
+    -0.6
+   ],
+   "to": [
+    0.47,
+    1.12,
+    0.6
+   ],
+   "r": 0.055,
+   "sides": 8,
+   "when": {
+    "wares": "cloth"
+   }
+  },
+  {
+   "id": "date baskets",
+   "use": "items/tools/basket",
+   "at": [
+    [
+     0.5,
+     0.95,
+     -0.6,
+     0,
+     0,
+     0
+    ],
+    [
+     0.5,
+     0.95,
+     0.5,
+     0,
+     0,
+     0
+    ]
+   ],
+   "when": {
+    "wares": "dates"
+   }
+  },
+  {
+   "id": "dates",
+   "type": "sphere",
+   "material": "date",
+   "r": 0.14,
+   "sides": 8,
+   "at": [
+    [
+     0.5,
+     1.08,
+     -0.6,
+     0,
+     0,
+     0
+    ],
+    [
+     0.5,
+     1.08,
+     0.5,
+     0,
+     0,
+     0
+    ]
+   ],
+   "stretch": [
+    1,
+    0.45,
+    1
+   ],
+   "when": {
+    "wares": "dates"
+   }
+  },
+  {
+   "id": "maize basket",
+   "use": "items/tools/basket",
+   "at": [
+    0.5,
+    0.95,
+    -0.6
+   ],
+   "when": {
+    "wares": "maize"
+   }
+  },
+  {
+   "id": "cobs",
+   "type": "sphere",
+   "material": "maize",
+   "r": 0.1,
+   "sides": 8,
+   "stretch": [
+    0.4,
+    0.4,
+    1
+   ],
+   "at": [
+    [
+     0.4,
+     1.0,
+     0.25,
+     20,
+     0,
+     0
+    ],
+    [
+     0.55,
+     1.0,
+     0.45,
+     -15,
+     0,
+     0
+    ],
+    [
+     0.45,
+     1.0,
+     0.7,
+     5,
+     0,
+     0
+    ],
+    [
+     0.6,
+     1.0,
+     0.15,
+     -30,
+     0,
+     0
+    ],
+    [
+     0.48,
+     1.08,
+     0.4,
+     10,
+     0,
+     0
+    ]
+   ],
+   "when": {
+    "wares": "maize"
+   }
+  },
+  {
+   "id": "husks",
+   "type": "sphere",
+   "material": "husk",
+   "r": 0.11,
+   "sides": 8,
+   "stretch": [
+    0.45,
+    0.35,
+    0.9
+   ],
+   "at": [
+    [
+     0.5,
+     1.08,
+     -0.6,
+     0,
+     0,
+     0
+    ]
+   ],
+   "when": {
+    "wares": "maize"
+   }
+  },
+  {
+   "id": "oil amphorae",
+   "type": "lathe",
+   "material": "pot",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.03,
+     0
+    ],
+    [
+     0.06,
+     0.06
+    ],
+    [
+     0.15,
+     0.24
+    ],
+    [
+     0.14,
+     0.36
+    ],
+    [
+     0.06,
+     0.44
+    ],
+    [
+     0.045,
+     0.52
+    ],
+    [
+     0.06,
+     0.55
+    ],
+    [
+     0,
+     0.55
+    ]
+   ],
+   "sides": 10,
+   "at": [
+    [
+     0.3,
+     0.95,
+     -0.75,
+     0,
+     0,
+     0
+    ],
+    [
+     0.3,
+     0.95,
+     0.75,
+     0,
+     0,
+     0
+    ]
+   ],
+   "when": {
+    "wares": "oil"
+   }
+  },
+  {
+   "id": "olive bowl",
+   "type": "lathe",
+   "material": "pot",
+   "profile": [
+    [
+     0.0,
+     0
+    ],
+    [
+     0.1,
+     0.005
+    ],
+    [
+     0.16,
+     0.1
+    ],
+    [
+     0.15,
+     0.1
+    ],
+    [
+     0.09,
+     0.015
+    ],
+    [
+     0.0,
+     0.015
+    ]
+   ],
+   "sides": 10,
+   "at": [
+    [
+     0.6,
+     0.95,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "when": {
+    "wares": "oil"
+   }
+  },
+  {
+   "id": "olives",
+   "type": "sphere",
+   "material": "olive",
+   "r": 0.14,
+   "sides": 8,
+   "stretch": [
+    1,
+    0.35,
+    1
+   ],
+   "at": [
+    [
+     0.6,
+     1.03,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "when": {
+    "wares": "oil"
+   }
+  },
+  {
+   "id": "oil jug",
+   "type": "lathe",
+   "material": "pot",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.05,
+     0
+    ],
+    [
+     0.07,
+     0.08
+    ],
+    [
+     0.03,
+     0.17
+    ],
+    [
+     0.035,
+     0.2
+    ],
+    [
+     0,
+     0.2
+    ]
+   ],
+   "sides": 8,
+   "at": [
+    [
+     0.65,
+     0.95,
+     -0.35,
+     0,
+     0,
+     0
+    ],
+    [
+     0.65,
+     0.95,
+     0.35,
+     0,
+     0,
+     0
+    ]
+   ],
+   "when": {
+    "wares": "oil"
    }
   }
  ],

@@ -393,7 +393,7 @@ function loft(e, p, P) {
     half.push([s.y1, 0]);
     return [...half.slice(0, -1), ...half.slice(1).reverse().map(([y, z]) => [y, -z])];   // (round: +z half up, then -z half down)
   };
-  const rows = X.map((x) => section(at(x))), nP = rows[0].length;
+  const AT = X.map(at), rows = AT.map(section), nP = rows[0].length;   // (each station row's values worked out once: 2026-12-02)
   // the girth for uv
   const vOf = rows.map((r) => { const v = [0]; for (let k = 1; k < r.length; k++) v.push(v[k - 1] + Math.hypot(r[k][0] - r[k - 1][0], r[k][1] - r[k - 1][1])); return v; });
   const inHole = (i, k) => {
@@ -420,7 +420,7 @@ function loft(e, p, P) {
       // (not below the section's bottom, though: a point low in the bottom's rounded corner, slid out along the radius,
       //  went down past it to the circle's foot -- a spike of skin hanging round the wheel to the ground (a bus's
       //  lining, a car's sill); it slides along x to the circle instead, at its own height (2026-11-22))
-      if (kept) { const yr = ay + (y - ay) * ar / d; if (yr >= at(x).y0 - 1e-6) return [ax + (x - ax) * ar / d, yr];
+      if (kept) { const yr = ay + (y - ay) * ar / d; if (yr >= AT[i].y0 - 1e-6) return [ax + (x - ax) * ar / d, yr];
         return [ax + Math.sign(x - ax || 1) * Math.sqrt(Math.max(0, ar * ar - (y - ay) ** 2)), y]; }
     }
     return [x, y];
@@ -430,7 +430,7 @@ function loft(e, p, P) {
   const ids = rows.map((_, i) => rows[i].map((_, k) => {
     const a = pos(Math.min(X.length - 1, i + 1), k), b = pos(Math.max(0, i - 1), k), c = pos(i, (k + 1) % (nP)), d = pos(i, (k - 1 + nP) % nP);
     let n = norm(cross(sub(a, b), sub(c, d)));
-    const mid = [X[i], (at(X[i]).y0 + at(X[i]).y1) / 2, 0];
+    const mid = [X[i], (AT[i].y0 + AT[i].y1) / 2, 0];
     if (dot(n, sub(pos(i, k), mid)) < 0) n = n.map((v) => -v);
     return e.vert(pos(i, k), n, [X[i], vOf[i][k]]);
   }));
@@ -742,7 +742,7 @@ export function materialOf(ref, lib, extraParams = null) {
   else m = lib[ref] ? { ...lib[ref] } : { pattern: "materials/paint", palette: ["#9a8a70", "#9a8a70", "#9a8a70", "#9a8a70"], missing: ref };
   if (extraParams && m.fit) m.params = { ...(m.params ?? {}), ...extraParams };
   const key = `${m.pattern}|${JSON.stringify(m.palette ?? null)}|${m.scale ?? 1}|${JSON.stringify(m.params ?? null)}${m.opacity < 1 ? "|op" + m.opacity : ""}`;
-  return { key, pattern: m.pattern, palette: m.palette, scale: m.scale ?? 1, params: m.params, side: m.side, ...(m.opacity < 1 ? { opacity: m.opacity } : {}) };   // (opacity: see-through -- a window's glass)
+  return { key, ...(typeof ref === "string" && !ref.startsWith("#") ? { name: ref } : {}), pattern: m.pattern, palette: m.palette, scale: m.scale ?? 1, params: m.params, side: m.side, ...(m.opacity < 1 ? { opacity: m.opacity } : {}) };   // (opacity: see-through -- a window's glass)
 }
 
 // ---- BUILDING ---------------------------------------------------------------------------------------------------------

@@ -153,6 +153,7 @@ fin = {"name": "Abu Simbel", "building": "architecture/abu-simbel",
                  {"surface": "floor", "pattern": "floors/flagstones", "palette": "nubian sandstone"},
                  {"surface": "wall", "side": "in", "pattern": "hieroglyphs/sunk relief", "palette": "nubian sandstone"},
                  {"parts": ["throne north outer", "throne north inner", "throne south inner", "throne south outer"], "pattern": "hieroglyphs/sunk relief", "palette": "nubian sandstone"},
-                 {"surface": "wall", "pattern": "stone/ashlar fine", "palette": "nubian sandstone"}]}
+                 {"surface": "wall", "pattern": "stone/ashlar fine", "palette": "nubian sandstone"},
+                 {"parts": ["baboon heads", "fallen crown"], "pattern": "stone/ashlar fine", "palette": "nubian sandstone"}]}   # (the domes -- the baboons' heads, the fallen crown -- that the wall rule does not take)
 open(os.path.join(ROOT, "assets/finishes/abu-simbel.json"), "w").write(json.dumps(fin, indent=1) + "\n")
 print("abu simbel:", len(parts), "parts")

@@ -1,0 +1,88 @@
+{
+ "name": "Haystacks",
+ "_about": "THE HAYSTACKS (2026-11-30): three stacks of hay on the farm, each a drum drawn in to a rounded top (one tapered column: the farmyard finish's `hay`, thatch), a few bales stacked beside them, a farmhand's place to pitch -- town.js FARMS",
+ "site": {
+  "origin": true
+ },
+ "params": {
+  "detail": 4,
+  "footW": 10,
+  "footD": 6
+ },
+ "parts": {
+  "hay": {
+   "type": "column",
+   "radius": 1.45,
+   "height": 2.7,
+   "sides": 12,
+   "taper": 0.28,
+   "at": [
+    [
+     -3,
+     0,
+     0,
+     0
+    ],
+    [
+     0.2,
+     0,
+     0.6,
+     0.6
+    ],
+    [
+     3.2,
+     0,
+     -0.3,
+     1.2
+    ]
+   ]
+  },
+  "bales": {
+   "type": "box",
+   "width": 1.1,
+   "length": 0.55,
+   "height": 0.45,
+   "at": [
+    [
+     1.7,
+     0,
+     2.2,
+     0.2
+    ],
+    [
+     2.9,
+     0,
+     2.3,
+     -0.1
+    ],
+    [
+     2.3,
+     0.45,
+     2.25,
+     0.05
+    ]
+   ]
+  },
+  "pitching": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -1.4,
+     0,
+     1.9,
+     3.14159265
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  }
+ },
+ "build": [
+  "hay",
+  "bales",
+  "pitching"
+ ]
+}

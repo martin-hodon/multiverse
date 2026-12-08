@@ -7,6 +7,7 @@
 //   const pasture = createPasture({ shepherd, sheep, dog, route, groundH })   // figures { an, gait, graze, rest }; route [[x, z]...] a loop;
 //                                                                             groundH(x, z, figure)
 //   pasture.update(t, dt)
+import { wrapPi, clamp } from "./num.js";
 export const PASTURE = { walk: .55, stop: [14, 26], go: [20, 40], behind: 4, spread: 2.6, sheep: 1.3, gap: 1.1, dogR: 9, dog: 4.2, lie: .4 };   // lie: the share of the flock lying down through a stop
 
 export function createPasture({ shepherd, sheep, dog, route, groundH, seed = 1 }) {
@@ -23,8 +24,8 @@ export function createPasture({ shepherd, sheep, dog, route, groundH, seed = 1 }
     const an = f.an, p = an.position, dx = x - p.x, dz = z - p.z, d = Math.hypot(dx, dz);
     const v = d < .25 ? 0 : Math.min(maxV, d * .8);
     if (v > 0) {
-      const want = Math.atan2(-dz, dx), dh = ((want - an.rotY + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
-      an.rotY += Math.max(-3 * dt, Math.min(3 * dt, dh));
+      const want = Math.atan2(-dz, dx), dh = wrapPi(want - an.rotY);
+      an.rotY += clamp(dh, -3 * dt, 3 * dt);
       const k = Math.max(.2, Math.cos(dh)) * v * dt;
       p.x += Math.cos(an.rotY) * k; p.z -= Math.sin(an.rotY) * k;
     }

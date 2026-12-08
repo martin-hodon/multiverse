@@ -14,6 +14,7 @@
 //   (index.html wanderStep: w.yFrom, the climb).
 // All of it on the wanderer's own seeded stream and the world's tick: as deterministic as the rest of the wanderers.
 // What is drawn between ticks is the tracks' blend (index.html track: the pose numbers too).
+import { wrapPi as wrap, smooth01 as smooth } from "./num.js";
 export const PERCHERS = {
   // pitch: degrees tipped up sitting; flare: tipped up touching down; foot: [x, y] the point of the model (root frame,
   // metres) that rests on the perch when its sculpt has no `foot` (else that foot's underside); sites: { kind: [lowest, highest] metres
@@ -94,7 +95,6 @@ export function makePercher(w, a, spec, sites, def) {
   let dedup = null;   // (its kind's perches: built at its first step)
   a.flyT = 1;
   if (spec.fold) a.perchFold = { fold: spec.fold, squeeze: spec.squeeze };   // (its wings' own fold: skeleton.js PERCH)
-  const smooth = (u) => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
   // where the root goes for the vent to be on the perch at heading h, tipped up th
   const rootAt = (s, h, th, out) => {
     const cx = foot[0] * Math.cos(th) - foot[1] * Math.sin(th), cy = foot[0] * Math.sin(th) + foot[1] * Math.cos(th);
@@ -102,7 +102,6 @@ export function makePercher(w, a, spec, sites, def) {
     return out;
   };
   const _r = { x: 0, y: 0, z: 0 };
-  const wrap = (v) => ((v + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
   function pick(maxD) {
     const p = w.p;
     let best = null, bd = maxD;

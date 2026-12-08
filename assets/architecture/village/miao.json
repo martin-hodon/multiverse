@@ -1,0 +1,146 @@
+{
+ "name": "Village temple (miao)",
+ "era": "-200-today",
+ "region": "China",
+ "_about": "THE VILLAGE TEMPLE (2026-11-30), a Chinese town's in the church's place: a walled court entered from the street, the incense burner (a bronze ding) before a small hall of three bays (components/chinese-hall: its stone platform and steps, red columns, lattice doors, the curved roof on its brackets) facing the gate; places to burn incense and bow. world/shrines.json; periods.json town `shrine`",
+ "site": {},
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "ground": {
+   "type": "box",
+   "width": 13,
+   "length": 12,
+   "height": 0.06,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "hall": {
+   "type": "component",
+   "use": "components/chinese-hall",
+   "params": {
+    "nx": 3,
+    "bw": 3.0,
+    "nz": 1,
+    "bd": 4.2,
+    "H": 3.6,
+    "colR": 0.2,
+    "t": 0.25,
+    "archH": 0.45,
+    "plat": 0.6,
+    "platOut": 1.2,
+    "backSteps": 0,
+    "s": 0.55,
+    "over": 1.4,
+    "hi": 0.8,
+    "upturn": 0.5,
+    "flare": 0.4
+   },
+   "at": [
+    [
+     0,
+     0.06,
+     1.9,
+     3.1416
+    ]
+   ]
+  },
+  "censer": {
+   "type": "ring",
+   "count": 8,
+   "rOuter": 0.45,
+   "rInner": 0.35,
+   "height": 0.6,
+   "y": 0.5,
+   "solid": true,
+   "place": [
+    [
+     0,
+     0,
+     -3.2,
+     0
+    ]
+   ]
+  },
+  "censer legs": {
+   "type": "box",
+   "width": 0.12,
+   "length": 0.12,
+   "height": 0.5,
+   "at": [
+    [
+     0.3,
+     0.06,
+     -3.2,
+     0
+    ],
+    [
+     -0.3,
+     0.06,
+     -3.2,
+     0
+    ],
+    [
+     0,
+     0.06,
+     -2.9,
+     0
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0,
+     0.66,
+     -0.3,
+     0
+    ]
+   ],
+   "data": {
+    "w": 1.6,
+    "h": 2.4
+   }
+  },
+  "worship": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     0,
+     0.06,
+     -4.0,
+     0
+    ],
+    [
+     -1.0,
+     0.06,
+     -4.2,
+     0
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  }
+ },
+ "build": [
+  "ground",
+  "hall",
+  "censer",
+  "censer legs",
+  "door",
+  "worship"
+ ]
+}

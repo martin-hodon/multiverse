@@ -11,7 +11,7 @@ import { boundTo } from "./bounds.js";
 import { attribute, uniform, vec2, vec3, vec4, float, varying, uv, fract, sin, cos, smoothstep, mix, clamp, pow,
          cameraViewMatrix, cameraProjectionMatrix, renderGroup } from "three/tsl";
 import { windAt, WIND as GUSTS, WIND_DIR as WIND } from "./grass.js";   // (GUSTS: its strength; WIND: its way)
-import { rng } from "./flora.js";
+import { rng } from "./rng.js";
 import { SNOW } from "./foliage.js";
 
 export const SMOKE = {

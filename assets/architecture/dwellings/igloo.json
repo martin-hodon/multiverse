@@ -1,12 +1,53 @@
 {
  "name": "Igloo",
- "_about": "The snow house: blocks laid in a rising spiral into a dome, entered by a low tunnel that keeps the cold out (the Arctic (Inuit), 1000-1900)",
- "era": "1000-1900",
- "region": "the Arctic (Inuit)",
+ "_about": "The snow house: blocks laid in a rising spiral into a dome, glazed to ice inside by the lamp's heat, entered by a low tunnel that keeps the cold out -- the back half of the floor built up into the sleeping platform under the caribou skins; the qulliq, the soapstone lamp of seal oil, on its stand of snow, the pot hung over it from the rack; the bench of stores across from it, the harpoon laid in the tunnel (the Arctic (Inuit), 1000-1900)",
  "params": {
   "detail": 4
  },
+ "era": "1000-1900",
+ "region": "the Arctic (Inuit)",
+ "build": [
+  "floor",
+  "dome",
+  "tunnel walls",
+  "tunnel",
+  "interior",
+  "platform",
+  "pallet 1",
+  "place 1",
+  "place 2",
+  "lamp stand",
+  "qulliq",
+  "lamp",
+  "rack sticks",
+  "rack bar",
+  "pot cord",
+  "cooking-pot 1",
+  "snow bench",
+  "sack-standing 1",
+  "sack 1",
+  "harpoon",
+  "door marker"
+ ],
  "parts": {
+  "floor": {
+   "type": "ring",
+   "count": 14,
+   "y": 0,
+   "place": [
+    [
+     0,
+     0,
+     0,
+     1.5708
+    ]
+   ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 1.65,
+   "rInner": 0.05,
+   "height": 0.03
+  },
   "dome": {
    "type": "dome",
    "sides": 14,
@@ -23,7 +64,7 @@
      0,
      0,
      0,
-     0
+     -0.2244
     ]
    ],
    "door": {
@@ -31,12 +72,33 @@
     "height": 0.75
    }
   },
+  "tunnel walls": {
+   "type": "box",
+   "width": 1.6,
+   "length": 0.3,
+   "height": 0.7,
+   "at": [
+    [
+     2.4,
+     0,
+     0.5,
+     0.0
+    ],
+    [
+     2.4,
+     0,
+     -0.5,
+     0.0
+    ]
+   ],
+   "_about": "the blocks banked along the tunnel, up past the vault's springing to take its thrust"
+  },
   "tunnel": {
    "type": "barrel",
    "width": 0.9,
-   "length": 1.8,
-   "springing": 0.35,
-   "top": 0.8,
+   "length": 1.6,
+   "springing": 0.45,
+   "top": 0.95,
    "head": {
     "profile": "semicircular",
     "seg": 6
@@ -46,34 +108,334 @@
      3.2,
      0,
      0,
-     1.5707963
+     1.5708
     ]
    ]
   },
-  "tunnel walls": {
-   "type": "box",
-   "width": 1.8,
-   "length": 0.25,
-   "height": 0.35,
+  "interior": {
+   "type": "interior",
+   "plan": {
+    "points": [
+     [
+      1.55,
+      0.0
+     ],
+     [
+      1.3965,
+      0.6725
+     ],
+     [
+      0.9664,
+      1.2118
+     ],
+     [
+      0.3449,
+      1.5111
+     ],
+     [
+      -0.3449,
+      1.5111
+     ],
+     [
+      -0.9664,
+      1.2118
+     ],
+     [
+      -1.3965,
+      0.6725
+     ],
+     [
+      -1.55,
+      0.0
+     ],
+     [
+      -1.3965,
+      -0.6725
+     ],
+     [
+      -0.9664,
+      -1.2118
+     ],
+     [
+      -0.3449,
+      -1.5111
+     ],
+     [
+      0.3449,
+      -1.5111
+     ],
+     [
+      0.9664,
+      -1.2118
+     ],
+     [
+      1.3965,
+      -0.6725
+     ]
+    ]
+   },
+   "height": 1.5,
    "at": [
     [
-     2.3,
      0,
-     0.55,
-     0
-    ],
-    [
-     2.3,
      0,
-     -0.55,
-     0
+     0,
+     0.0
     ]
    ]
+  },
+  "platform": {
+   "type": "ring",
+   "count": 14,
+   "y": 0.03,
+   "place": [
+    [
+     0,
+     0,
+     0,
+     1.5708
+    ]
+   ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 1.45,
+   "rInner": 0.05,
+   "height": 0.55,
+   "at": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "pallet 1": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     -0.7,
+     0.58,
+     0,
+     1.5708
+    ]
+   ],
+   "seed": 1,
+   "params": {
+    "l": 1.3,
+    "w": 0.9
+   }
+  },
+  "place 1": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -0.15,
+     0.58,
+     -0.5,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 0
+   }
+  },
+  "place 2": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -0.15,
+     0.58,
+     0.5,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 0
+   }
+  },
+  "lamp stand": {
+   "type": "box",
+   "width": 0.4,
+   "length": 0.4,
+   "height": 0.47,
+   "at": [
+    [
+     0.55,
+     0.03,
+     -1.05,
+     0.0
+    ]
+   ]
+  },
+  "qulliq": {
+   "type": "box",
+   "width": 0.3,
+   "length": 0.18,
+   "height": 0.05,
+   "at": [
+    [
+     0.55,
+     0.5,
+     -1.05,
+     0.0
+    ]
+   ]
+  },
+  "lamp": {
+   "type": "marker",
+   "role": "fire",
+   "at": [
+    [
+     0.55,
+     0.55,
+     -1.05,
+     0.0
+    ]
+   ],
+   "data": {
+    "r": 0.1,
+    "h": 0.1
+   }
+  },
+  "rack sticks": {
+   "type": "column",
+   "radius": 0.015,
+   "height": 0.75,
+   "sides": 5,
+   "at": [
+    [
+     0.38,
+     0.5,
+     -1.05,
+     0.0
+    ],
+    [
+     0.72,
+     0.5,
+     -1.05,
+     0.0
+    ]
+   ]
+  },
+  "rack bar": {
+   "type": "box",
+   "width": 0.38,
+   "length": 0.03,
+   "height": 0.03,
+   "at": [
+    [
+     0.55,
+     1.25,
+     -1.05,
+     0.0
+    ]
+   ]
+  },
+  "pot cord": {
+   "type": "box",
+   "width": 0.01,
+   "length": 0.01,
+   "height": 0.27,
+   "at": [
+    [
+     0.55,
+     0.98,
+     -1.05,
+     0.0
+    ]
+   ]
+  },
+  "cooking-pot 1": {
+   "type": "item",
+   "item": "items/tableware/cooking-pot",
+   "at": [
+    [
+     0.55,
+     0.78,
+     -1.05,
+     0
+    ]
+   ],
+   "seed": 1,
+   "solid": false
+  },
+  "snow bench": {
+   "type": "box",
+   "width": 0.4,
+   "length": 0.4,
+   "height": 0.45,
+   "at": [
+    [
+     0.55,
+     0.03,
+     1.05,
+     0.0
+    ]
+   ]
+  },
+  "sack-standing 1": {
+   "type": "item",
+   "item": "items/tools/sack-standing",
+   "at": [
+    [
+     1.0,
+     0.03,
+     0.6,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "sack 1": {
+   "type": "item",
+   "item": "items/tools/sack",
+   "at": [
+    [
+     0.55,
+     0.48,
+     1.05,
+     0
+    ]
+   ],
+   "seed": 1,
+   "solid": false
+  },
+  "harpoon": {
+   "type": "box",
+   "width": 1.2,
+   "length": 0.04,
+   "height": 0.04,
+   "at": [
+    [
+     2.4,
+     0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "door marker": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     3.1,
+     0,
+     0,
+     1.5708
+    ]
+   ],
+   "data": {
+    "w": 0.8,
+    "h": 0.9
+   }
   }
- },
- "build": [
-  "dome",
-  "tunnel",
-  "tunnel walls"
- ]
+ }
 }

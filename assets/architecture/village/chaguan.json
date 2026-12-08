@@ -1,0 +1,350 @@
+{
+ "name": "Chaguan",
+ "_about": "THE CHAGUAN (2026-12-01): a Chinese teahouse, the inn of a Chinese town (periods.json town `inn`: village/chaguan) -- a timber hall under a gabled tile roof with upturned eaves, its whole front a run of lattice doors folded open; the counter at the back with the stove and its kettles, square tables with stools for the guests, the lantern over the door; its door marker at +z (a street plot's)",
+ "era": "960-1950",
+ "region": "China",
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "hall": {
+   "type": "tiered",
+   "storeys": [
+    {
+     "w": 9.0,
+     "l": 7.5,
+     "h": 3.4
+    }
+   ],
+   "wall": {
+    "t": 0.2
+   },
+   "windows": false,
+   "top": {
+    "form": "gable",
+    "pitch": 30,
+    "overhang": 0.9,
+    "upturn": 0.25
+   },
+   "floors": false,
+   "door": {
+    "side": "s",
+    "width": 4.0,
+    "height": 2.6
+   },
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "lattice doors": {
+   "type": "box",
+   "width": 0.6,
+   "length": 0.05,
+   "height": 2.5,
+   "at": [
+    [
+     -1.75,
+     0,
+     3.55,
+     0.6
+    ],
+    [
+     1.75,
+     0,
+     3.55,
+     -0.6
+    ]
+   ]
+  },
+  "counter": {
+   "type": "box",
+   "width": 3.0,
+   "length": 0.7,
+   "height": 1.0,
+   "at": [
+    [
+     1.8,
+     0,
+     -3.0,
+     0
+    ]
+   ]
+  },
+  "stove": {
+   "type": "box",
+   "width": 1.2,
+   "length": 0.8,
+   "height": 0.8,
+   "at": [
+    [
+     -2.8,
+     0,
+     -3.0,
+     0
+    ]
+   ]
+  },
+  "stove flue": {
+   "type": "column",
+   "radius": 0.15,
+   "height": 2.6,
+   "sides": 8,
+   "at": [
+    [
+     -3.1,
+     0.8,
+     -3.2,
+     0
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0,
+     0,
+     3.75,
+     0
+    ]
+   ],
+   "data": {
+    "w": 4.0,
+    "h": 2.6
+   }
+  },
+  "keeper": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     1.8,
+     0,
+     -3.7,
+     0
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  },
+  "table": {
+   "type": "item",
+   "item": "items/furniture/plain-table",
+   "solid": false,
+   "at": [
+    [
+     -2.4,
+     0.0,
+     -0.4,
+     0.0
+    ],
+    [
+     -2.4,
+     0.0,
+     1.9,
+     0.0
+    ],
+    [
+     0.6,
+     0.0,
+     -0.4,
+     0.0
+    ],
+    [
+     0.6,
+     0.0,
+     1.9,
+     0.0
+    ]
+   ]
+  },
+  "stool": {
+   "type": "item",
+   "item": "items/furniture/stool",
+   "solid": false,
+   "at": [
+    [
+     -2.85,
+     0.0,
+     -1.15,
+     0.0
+    ],
+    [
+     -2.85,
+     0.0,
+     0.35,
+     0.0
+    ],
+    [
+     -1.95,
+     0.0,
+     -1.15,
+     0.0
+    ],
+    [
+     -1.95,
+     0.0,
+     0.35,
+     0.0
+    ],
+    [
+     -2.85,
+     0.0,
+     1.15,
+     0.0
+    ],
+    [
+     -2.85,
+     0.0,
+     2.65,
+     0.0
+    ],
+    [
+     -1.95,
+     0.0,
+     1.15,
+     0.0
+    ],
+    [
+     -1.95,
+     0.0,
+     2.65,
+     0.0
+    ],
+    [
+     0.15,
+     0.0,
+     -1.15,
+     0.0
+    ],
+    [
+     0.15,
+     0.0,
+     0.35,
+     0.0
+    ],
+    [
+     1.05,
+     0.0,
+     -1.15,
+     0.0
+    ],
+    [
+     1.05,
+     0.0,
+     0.35,
+     0.0
+    ],
+    [
+     0.15,
+     0.0,
+     1.15,
+     0.0
+    ],
+    [
+     0.15,
+     0.0,
+     2.65,
+     0.0
+    ],
+    [
+     1.05,
+     0.0,
+     1.15,
+     0.0
+    ],
+    [
+     1.05,
+     0.0,
+     2.65,
+     0.0
+    ]
+   ]
+  },
+  "kettle": {
+   "type": "item",
+   "item": "items/tableware/kettle",
+   "solid": false,
+   "at": [
+    [
+     1.2,
+     1.0,
+     -3.0,
+     0.0
+    ],
+    [
+     -2.6,
+     0.8,
+     -2.9,
+     0.0
+    ]
+   ]
+  },
+  "lantern 1": {
+   "type": "item",
+   "item": "items/tools/lantern",
+   "solid": false,
+   "at": [
+    [
+     2.8,
+     1.0,
+     -3.0,
+     0.0
+    ]
+   ]
+  },
+  "tea-bowl": {
+   "type": "item",
+   "item": "items/tableware/tea-bowl",
+   "solid": false,
+   "at": [
+    [
+     -2.4,
+     0.79,
+     -0.4,
+     0.0
+    ],
+    [
+     -2.4,
+     0.79,
+     1.9,
+     0.0
+    ],
+    [
+     0.6,
+     0.79,
+     -0.4,
+     0.0
+    ],
+    [
+     0.6,
+     0.79,
+     1.9,
+     0.0
+    ]
+   ]
+  }
+ },
+ "build": [
+  "hall",
+  "lattice doors",
+  "counter",
+  "stove",
+  "stove flue",
+  "door",
+  "keeper",
+  "table",
+  "stool",
+  "kettle",
+  "lantern 1",
+  "tea-bowl"
+ ]
+}

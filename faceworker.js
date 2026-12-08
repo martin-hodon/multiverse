@@ -9,9 +9,12 @@
 import { buildItem } from "./items.js";
 import { packFace } from "./pregen.js";
 import { faceArrays, cavityArrays, smoothArrays } from "./facecavity.js";
+import { loadCore } from "./wasmcore.js";   // (mvcore.wasm: the hollows' and normals' sums in WebAssembly, facecavity.js)
+const coreReady = loadCore();
 
 let bank = null, lib = {};
-self.onmessage = ({ data }) => {
+self.onmessage = async ({ data }) => {
+  await coreReady;
   if (data.bank) { bank = new Map(data.bank); lib = bank.get("items/materials")?.materials ?? {}; return; }
   const { id, path, opts, wet, cav, smooth } = data;
   try {

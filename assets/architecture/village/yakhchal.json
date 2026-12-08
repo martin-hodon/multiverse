@@ -1,0 +1,279 @@
+{
+ "name": "Yakhchal",
+ "_about": "THE YAKHCHAL (2026-12-01): the Persian ice house -- a stepped cone of mud brick 12 m high over the pit the ice is stored in through the summer, its door to the yard; north of it the tall shading wall, and in the wall's shadow the shallow freezing pool, flooded on winter nights from the qanat, the ice cut from it at dawn and carried in (world/farms.json kin `yakhchal`: the Islamic town's, in place of the sawpit -- a timber-poor land)",
+ "era": "-400-1950",
+ "region": "Iran, Central Asia, Arabia",
+ "site": {
+  "origin": true
+ },
+ "params": {
+  "detail": 4,
+  "footW": 13,
+  "footD": 16
+ },
+ "parts": {
+  "yard": {
+   "type": "box",
+   "width": 13.0,
+   "length": 16.0,
+   "height": 0.04,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "dome": {
+   "type": "dome",
+   "sides": 16,
+   "radius": 5.2,
+   "thickness": 0.7,
+   "head": {
+    "profile": "trigonal",
+    "rise": 11.5
+   },
+   "door": {
+    "width": 1.0,
+    "height": 2.0,
+    "at": 3.1415927
+   },
+   "at": [
+    [
+     0,
+     0.04,
+     2.4,
+     0
+    ]
+   ]
+  },
+  "dome steps": {
+   "type": "column",
+   "radius": 5.45,
+   "height": 0.5,
+   "sides": 16,
+   "at": [
+    [
+     0,
+     0.04,
+     2.4,
+     0
+    ]
+   ]
+  },
+  "shade wall": {
+   "type": "box",
+   "width": 13.0,
+   "length": 0.8,
+   "height": 5.5,
+   "at": [
+    [
+     0,
+     0.04,
+     -4.0,
+     0
+    ]
+   ]
+  },
+  "wall buttresses": {
+   "type": "box",
+   "width": 0.7,
+   "length": 0.9,
+   "height": 3.2,
+   "at": [
+    [
+     -5.5,
+     0.04,
+     -3.25,
+     0
+    ],
+    [
+     5.5,
+     0.04,
+     -3.25,
+     0
+    ]
+   ]
+  },
+  "pool rim": {
+   "type": "box",
+   "width": 11.6,
+   "length": 0.3,
+   "height": 0.3,
+   "at": [
+    [
+     0,
+     0.04,
+     -4.55,
+     0
+    ],
+    [
+     0,
+     0.04,
+     -7.65,
+     0
+    ]
+   ]
+  },
+  "pool ends": {
+   "type": "box",
+   "width": 0.3,
+   "length": 2.8,
+   "height": 0.3,
+   "at": [
+    [
+     -5.65,
+     0.04,
+     -6.1,
+     0
+    ],
+    [
+     5.65,
+     0.04,
+     -6.1,
+     0
+    ]
+   ]
+  },
+  "pool bed": {
+   "type": "box",
+   "width": 11.0,
+   "length": 2.8,
+   "height": 0.06,
+   "at": [
+    [
+     0,
+     0.04,
+     -6.1,
+     0
+    ]
+   ]
+  },
+  "water": {
+   "type": "marker",
+   "role": "flow",
+   "at": [
+    [
+     0,
+     0.22,
+     -6.1,
+     0
+    ]
+   ],
+   "data": {
+    "kind": "sheet",
+    "r": 5.4,
+    "h": 1.35
+   }
+  },
+  "ice blocks": {
+   "type": "box",
+   "width": 0.6,
+   "length": 0.4,
+   "height": 0.3,
+   "at": [
+    [
+     2.7,
+     0.04,
+     -3.2,
+     0.2
+    ],
+    [
+     3.4,
+     0.04,
+     -3.0,
+     -0.1
+    ],
+    [
+     3.0,
+     0.34,
+     -3.1,
+     0.4
+    ]
+   ]
+  },
+  "straw": {
+   "type": "item",
+   "item": "items/tools/sack",
+   "solid": false,
+   "at": [
+    [
+     -2.6,
+     0.04,
+     -2.6,
+     0.3
+    ],
+    [
+     -2.5,
+     0.46,
+     -2.55,
+     0.8
+    ]
+   ]
+  },
+  "tools": {
+   "type": "item",
+   "item": "items/tools/pickaxe",
+   "solid": false,
+   "at": [
+    [
+     3.4,
+     0.04,
+     -2.3,
+     1.2
+    ]
+   ]
+  },
+  "ice cutter": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -1.5,
+     0.1,
+     -6.1,
+     0
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  },
+  "carrier": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     1.4,
+     0.04,
+     -3.3,
+     3.14159265
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  }
+ },
+ "build": [
+  "yard",
+  "dome",
+  "dome steps",
+  "shade wall",
+  "wall buttresses",
+  "pool rim",
+  "pool ends",
+  "pool bed",
+  "water",
+  "ice blocks",
+  "straw",
+  "tools",
+  "ice cutter",
+  "carrier"
+ ]
+}

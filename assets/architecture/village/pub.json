@@ -1,0 +1,319 @@
+{
+ "name": "Pub",
+ "_about": "THE PUB (2026-12-01): the public house of an industrial town, its inn (periods.json industrial town `inn`: village/pub) -- two storeys of brick under a hipped slate roof, the landlord's rooms upstairs; the bar below: the long counter with its brass foot rail and the casks behind it, the upright piano against the back wall with its player on a stool, tables with stools for the town, a dartboard on the west wall; the swinging sign over the door; its door marker at +z (a street plot's)",
+ "era": "1750-1960",
+ "region": "England, Ireland, the British towns",
+ "params": {
+  "detail": 4,
+  "stools": 2
+ },
+ "parts": {
+  "house": {
+   "type": "tiered",
+   "storeys": [
+    {
+     "w": 10.0,
+     "l": 8.5,
+     "h": 3.6,
+     "roof": false
+    },
+    {
+     "w": 10.0,
+     "l": 8.5,
+     "h": 3.0
+    }
+   ],
+   "wall": {
+    "t": 0.3
+   },
+   "top": {
+    "form": "hip",
+    "pitch": 35,
+    "overhang": 0.4
+   },
+   "door": {
+    "side": "s",
+    "at": 3.0,
+    "width": 1.2,
+    "height": 2.3
+   },
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "sign post": {
+   "type": "box",
+   "width": 0.08,
+   "length": 1.0,
+   "height": 0.08,
+   "at": [
+    [
+     3.0,
+     3.1,
+     4.75,
+     0
+    ]
+   ]
+  },
+  "sign": {
+   "type": "box",
+   "width": 0.8,
+   "length": 0.05,
+   "height": 0.6,
+   "at": [
+    [
+     3.0,
+     2.45,
+     5.15,
+     0
+    ]
+   ]
+  },
+  "counter": {
+   "type": "box",
+   "width": 3.8,
+   "length": 0.7,
+   "height": 1.05,
+   "at": [
+    [
+     2.4,
+     0,
+     -1.4,
+     0
+    ]
+   ]
+  },
+  "foot rail": {
+   "type": "box",
+   "width": 3.8,
+   "length": 0.05,
+   "height": 0.05,
+   "at": [
+    [
+     2.4,
+     0.15,
+     -0.95,
+     0
+    ]
+   ]
+  },
+  "casks": {
+   "type": "item",
+   "item": "items/furniture/cask",
+   "solid": false,
+   "at": [
+    [
+     1.2,
+     0,
+     -3.4,
+     0
+    ],
+    [
+     2.0,
+     0,
+     -3.4,
+     0
+    ],
+    [
+     2.8,
+     0,
+     -3.4,
+     0
+    ],
+    [
+     3.6,
+     0,
+     -3.4,
+     0
+    ]
+   ]
+  },
+  "piano": {
+   "type": "item",
+   "item": "items/furniture/upright-piano",
+   "solid": false,
+   "at": [
+    [
+     -2.6,
+     0,
+     -3.55,
+     0
+    ]
+   ]
+  },
+  "piano stool": {
+   "type": "item",
+   "item": "items/furniture/stool",
+   "solid": false,
+   "at": [
+    [
+     -2.6,
+     0,
+     -2.85,
+     0
+    ]
+   ]
+  },
+  "tables": {
+   "type": "item",
+   "item": "items/furniture/plain-table",
+   "solid": false,
+   "at": [
+    [
+     -2.6,
+     0,
+     0.2,
+     0
+    ],
+    [
+     -2.6,
+     0,
+     2.3,
+     0
+    ]
+   ]
+  },
+  "stools": {
+   "type": "item",
+   "item": "items/furniture/stool",
+   "solid": false,
+   "at": [
+    [
+     -3.6,
+     0,
+     0.85,
+     0
+    ],
+    [
+     -1.6,
+     0,
+     0.85,
+     0
+    ],
+    [
+     -3.6,
+     0,
+     -0.45,
+     0
+    ],
+    [
+     -1.6,
+     0,
+     1.65,
+     0
+    ],
+    [
+     -3.6,
+     0,
+     2.95,
+     0
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     3.0,
+     0,
+     4.25,
+     0
+    ]
+   ],
+   "data": {
+    "w": 1.2,
+    "h": 2.3
+   }
+  },
+  "keeper": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     2.4,
+     0,
+     -2.3,
+     0
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  },
+  "pianist": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -2.6,
+     0.4,
+     -2.85,
+     3.14159265
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "work": 1
+   }
+  },
+  "drinkers": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     1.6,
+     0,
+     -0.6,
+     3.14159265
+    ],
+    [
+     3.0,
+     0,
+     -0.6,
+     3.14159265
+    ]
+   ],
+   "data": {
+    "pose": "stand"
+   }
+  },
+  "dartboard": {
+   "type": "item",
+   "item": "items/games/dartboard",
+   "solid": false,
+   "at": [
+    [
+     -4.7,
+     1.73,
+     -1.5,
+     1.5707963
+    ]
+   ],
+   "_about": "on the west wall inside, the bull at 1.73 m, facing the room (+x)"
+  }
+ },
+ "build": [
+  "house",
+  "sign post",
+  "sign",
+  "counter",
+  "foot rail",
+  "casks",
+  "piano",
+  "piano stool",
+  "tables",
+  "stools",
+  "door",
+  "keeper",
+  "pianist",
+  "drinkers",
+  "dartboard"
+ ]
+}

@@ -11,9 +11,9 @@
 import * as THREE from "three";
 import { JOINTS, BODY } from "./people.js";
 import { writeAnimal, lastFrames, DRAPE } from "./skeleton.js";
+import { DEG as RAD } from "./num.js";
 
 export const MODEL = { ...JOINTS };
-const RAD = Math.PI / 180;
 
 // every joint of the body once per side: { key: "right.shoulder", joint, side, s, part (the rig's part id), def }
 export const JOINT_LIST = [];
@@ -300,9 +300,13 @@ export function midCircle(S, W, L1, L2) {
 // STRAIGHT has no plane of its own to bend in, so its twist (the root's rotation) is not in the points: below STRAIGHT
 // of bend it leans to `keep` (the rotation it had), so a straight leg's foot does not spin about it
 const _X = new THREE.Vector3(1, 0, 0), _Z = new THREE.Vector3(0, 0, 1), _Qi = new THREE.Quaternion(), STRAIGHT = Math.sin(15 * Math.PI / 180);
+const ZXY = new WeakSet();
 export function limbAngles(limb, S, E, W, Qp, keep = null) {
   const mv = MODEL.joints[limb.root.split(".")[1]].movements;
-  if (Object.values(mv).map((m) => m.axis).join("") !== "zxy") throw new Error(`joints: the ${limb.root}'s movements must turn about z, x, y in that order`);
+  if (!ZXY.has(mv)) {   // (checked once a joint: the string was built on every call, every frame)
+    if (Object.values(mv).map((m) => m.axis).join("") !== "zxy") throw new Error(`joints: the ${limb.root}'s movements must turn about z, x, y in that order`);
+    ZXY.add(mv);
+  }
   _Qi.copy(Qp).invert();
   const L1 = S.distanceTo(E), L2 = E.distanceTo(W);
   const u = E.clone().sub(S).divideScalar(L1).applyQuaternion(_Qi), f = W.clone().sub(E).divideScalar(L2).applyQuaternion(_Qi);
@@ -318,7 +322,12 @@ export function limbAngles(limb, S, E, W, Qp, keep = null) {
 
 // the limb's root joint and its parent's turn, as the last fk posed them
 const _m4 = new THREE.Matrix4();
-export const limbBase = (rig, limb) => ({ S: jointAt(rig, limb.i0), Qp: new THREE.Quaternion().setFromRotationMatrix(_m4.extractRotation(rig.frames[limb.parent])) });
+// (`out`: one to write into -- reachLimb's own, used and done with before it returns; a caller that keeps them gets new ones)
+export const limbBase = (rig, limb, out = { S: new THREE.Vector3(), Qp: new THREE.Quaternion() }) => {
+  jointAt(rig, limb.i0, out.S); out.Qp.setFromRotationMatrix(_m4.extractRotation(rig.frames[limb.parent]));
+  return out;
+};
+const _base = { S: new THREE.Vector3(), Qp: new THREE.Quaternion() };
 
 // THE LIMB TO A POINT -- the angles written into `a` (clamped to their ranges); returns how far the tip stays from the
 // point. Its elbow or knee goes round the circle to the side it POINTS to now: a knee's cap faces the upper bone's
@@ -327,7 +336,7 @@ export const limbBase = (rig, limb) => ({ S: jointAt(rig, limb.i0), Qp: new THRE
 // joint cannot bend toward
 const _xu = new THREE.Vector3();
 export function reachLimb(rig, limb, target, a) {
-  const { S, Qp } = limbBase(rig, limb), c = midCircle(S, target, limb.L1, limb.L2);
+  const { S, Qp } = limbBase(rig, limb, _base), c = midCircle(S, target, limb.L1, limb.L2);
   let r = _xu.setFromMatrixColumn(rig.frames[limb.i0], 0).normalize().multiplyScalar(-limb.bend).clone(); r.addScaledVector(c.n, -r.dot(c.n));
   if (r.lengthSq() < 1e-10) r = new THREE.Vector3(1, 0, 0).applyQuaternion(Qp).addScaledVector(c.n, -c.n.dot(new THREE.Vector3(1, 0, 0).applyQuaternion(Qp)));
   const E = c.C.clone().addScaledVector(r.normalize(), c.h), ang = limbAngles(limb, S, E, c.tip, Qp, a.joints[limb.root].rotation);

@@ -1,0 +1,37 @@
+{
+ "name": "Lamellar armour",
+ "kind": "garment",
+ "layer": 3,
+ "_about": "LAMELLAR ARMOUR (2026-12-01): rows of small plates laced together (fabrics/lamellar) -- a sleeveless body to the waist and a skirt of the same below it, open-flared: the Japanese do with its kusazuri (black lacquer, red lacing: `length` to the thigh) or a Chinese soldier's coat of iron scales (lamellar-iron, to the knee); over the kosode or the shenyi",
+ "params": {
+  "length": "thigh + 0.1",
+  "flare": 0.2
+ },
+ "fabrics": {
+  "main": {
+   "pattern": "fabrics/lamellar",
+   "palette": "lamellar-black"
+  }
+ },
+ "thick": 0.008,
+ "wear": 0,
+ "use": [
+  {
+   "use": "clothes/components/bodice",
+   "params": {
+    "to": "waist + 0.01",
+    "neckline": "round",
+    "neckFront": 0.02
+   }
+  },
+  {
+   "use": "clothes/components/skirt",
+   "params": {
+    "from": "waist - 0.005",
+    "to": "length",
+    "flare": "flare",
+    "pleats": 0
+   }
+  }
+ ]
+}

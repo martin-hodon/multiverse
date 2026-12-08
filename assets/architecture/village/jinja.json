@@ -1,0 +1,200 @@
+{
+ "name": "Village shrine (jinja)",
+ "era": "600-today",
+ "region": "Japan",
+ "_about": "THE VILLAGE SHRINE (2026-11-30), a Japanese town's in the church's place: a gravel court, a torii at the street, the stone-paved approach between two stone lanterns, the little main hall (honden) on its stone base under a long gable roof with up-turned eaves, its door to the approach; places to stand and pray before it. town.js places it for periods.json town `shrine` (role \"shrine\": not the church's pews and bells); finish world/shrines.json",
+ "site": {},
+ "params": {
+  "detail": 4
+ },
+ "parts": {
+  "ground": {
+   "type": "box",
+   "width": 12,
+   "length": 11,
+   "height": 0.06,
+   "at": [
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "torii": {
+   "type": "component",
+   "use": "components/torii",
+   "params": {
+    "span": 3.0,
+    "height": 3.6,
+    "r": 0.17,
+    "over": 1.0,
+    "sori": 0.32
+   },
+   "at": [
+    [
+     0,
+     0.06,
+     -4.9,
+     0
+    ]
+   ]
+  },
+  "approach": {
+   "type": "box",
+   "width": 1.6,
+   "length": 2.4,
+   "height": 0.04,
+   "at": [
+    [
+     0,
+     0.06,
+     -3.9,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "base": {
+   "type": "box",
+   "width": 5.6,
+   "length": 4.8,
+   "height": 0.6,
+   "at": [
+    [
+     0,
+     0.06,
+     0.6,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "steps": {
+   "type": "box",
+   "width": 1.8,
+   "length": 0.9,
+   "height": 0.3,
+   "at": [
+    [
+     0,
+     0.06,
+     -2.25,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "honden": {
+   "type": "tiered",
+   "storeys": [
+    {
+     "w": 4.6,
+     "l": 3.8,
+     "h": 2.8
+    }
+   ],
+   "wall": {
+    "t": 0.2
+   },
+   "windows": false,
+   "roof": {
+    "pitch": 26,
+    "overhang": 1.0,
+    "lo": 0.3,
+    "hi": 0.8,
+    "upturn": 0.2,
+    "flare": 0.15
+   },
+   "top": {
+    "form": "gable",
+    "pitch": 30,
+    "overhang": 1.2
+   },
+   "floors": false,
+   "door": {
+    "side": "n",
+    "width": 1.6,
+    "height": 2.2
+   },
+   "at": [
+    [
+     0,
+     0.66,
+     0.6,
+     0
+    ]
+   ]
+  },
+  "lantern": {
+   "type": "item",
+   "item": "items/furniture/stone-lantern",
+   "seed": 1,
+   "at": [
+    [
+     -1.6,
+     0.06,
+     -3.5,
+     0
+    ],
+    [
+     1.6,
+     0.06,
+     -3.5,
+     3.1416
+    ]
+   ]
+  },
+  "worship": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     0,
+     0.06,
+     -3.2,
+     0
+    ],
+    [
+     -0.8,
+     0.06,
+     -3.8,
+     0
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     0,
+     0.66,
+     -1.3,
+     0
+    ]
+   ],
+   "data": {
+    "w": 1.6,
+    "h": 2.2
+   }
+  }
+ },
+ "build": [
+  "ground",
+  "torii",
+  "approach",
+  "base",
+  "steps",
+  "honden",
+  "lantern",
+  "worship",
+  "door"
+ ]
+}

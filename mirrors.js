@@ -15,7 +15,7 @@
 // draws its figures in full (the half-resolution split belongs to the main
 // camera).
 import * as THREE from "three";
-import { reflector, uniform, vec3 } from "three/tsl";
+import { reflector,  vec3 } from "three/tsl";
 import { beginSecondaryView, endSecondaryView } from "./composite.js";
 
 export const MIRRORS = { planes: 2, reach: 60 };   // how many wall planes reflect at once, and within how many metres (index.html sets them from config.json)

@@ -1,0 +1,235 @@
+{
+ "name": "Lime kiln",
+ "_about": "THE LIME KILN (2026-12-01): the square stone kiln that burns limestone to quicklime for the town's mortar and its fields -- a battered stone body 3.6 m high, its draw arch to the yard where the lime is raked out, the pot open at the top; the stair and the stage behind for charging it with stone and wood, the limestone heap, the woodpile, sacks of lime, the burner at the arch (world/farms.json kin `limeKiln`)",
+ "era": "-200-1950",
+ "region": "Europe, Asia",
+ "site": {
+  "origin": true
+ },
+ "params": {
+  "detail": 4,
+  "footW": 10,
+  "footD": 8
+ },
+ "parts": {
+  "yard": {
+   "type": "box",
+   "width": 9.4,
+   "length": 8.0,
+   "height": 0.04,
+   "at": [
+    [
+     -0.3,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "kiln": {
+   "type": "box",
+   "width": 4.4,
+   "length": 4.4,
+   "height": 3.6,
+   "at": [
+    [
+     0,
+     0.04,
+     -0.6,
+     0
+    ]
+   ]
+  },
+  "kiln batter": {
+   "type": "box",
+   "width": 4.9,
+   "length": 4.9,
+   "height": 0.9,
+   "at": [
+    [
+     0,
+     0.04,
+     -0.6,
+     0
+    ]
+   ]
+  },
+  "draw arch": {
+   "type": "box",
+   "width": 1.0,
+   "length": 0.42,
+   "height": 1.15,
+   "at": [
+    [
+     0,
+     0.04,
+     1.7,
+     0
+    ]
+   ]
+  },
+  "arch head": {
+   "type": "box",
+   "width": 1.3,
+   "length": 0.46,
+   "height": 0.22,
+   "at": [
+    [
+     0,
+     1.19,
+     1.7,
+     0
+    ]
+   ]
+  },
+  "pot": {
+   "type": "box",
+   "width": 2.6,
+   "length": 2.6,
+   "height": 0.06,
+   "at": [
+    [
+     0,
+     3.64,
+     -0.6,
+     0
+    ]
+   ]
+  },
+  "stage": {
+   "type": "box",
+   "width": 1.35,
+   "length": 1.4,
+   "height": 3.6,
+   "at": [
+    [
+     -2.925,
+     0.04,
+     -2.1,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "stair": {
+   "type": "flight",
+   "use": "stair",
+   "width": 1.1,
+   "run": 0.28,
+   "base": 0.04,
+   "top": 3.64,
+   "rise": 0.2,
+   "landing": 0,
+   "railing": false,
+   "at": [
+    [
+     -2.5,
+     0,
+     3.7,
+     1.5707963
+    ]
+   ]
+  },
+  "limestone": {
+   "type": "box",
+   "width": 0.5,
+   "length": 0.4,
+   "height": 0.35,
+   "at": [
+    [
+     3.4,
+     0.04,
+     -2.4,
+     0.3
+    ],
+    [
+     3.9,
+     0.04,
+     -1.9,
+     -0.2
+    ],
+    [
+     3.5,
+     0.39,
+     -2.0,
+     0.6
+    ],
+    [
+     4.1,
+     0.04,
+     -2.8,
+     0.1
+    ],
+    [
+     3.0,
+     0.04,
+     -1.6,
+     1.0
+    ]
+   ]
+  },
+  "woodpile": {
+   "type": "item",
+   "item": "items/furniture/woodpile",
+   "solid": false,
+   "at": [
+    [
+     3.4,
+     0.04,
+     1.4,
+     1.5707963
+    ]
+   ]
+  },
+  "lime sacks": {
+   "type": "item",
+   "item": "items/tools/sack",
+   "solid": false,
+   "at": [
+    [
+     1.4,
+     0.04,
+     3.0,
+     0
+    ],
+    [
+     1.5,
+     0.46,
+     3.05,
+     0.5
+    ]
+   ]
+  },
+  "burner": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     0.2,
+     0.04,
+     2.6,
+     3.14159265
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  }
+ },
+ "build": [
+  "yard",
+  "kiln",
+  "kiln batter",
+  "draw arch",
+  "arch head",
+  "pot",
+  "stage",
+  "stair",
+  "limestone",
+  "woodpile",
+  "lime sacks",
+  "burner"
+ ]
+}

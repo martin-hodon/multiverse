@@ -1,0 +1,381 @@
+{
+ "name": "Fire watchtower",
+ "_about": "THE KALANCHA (2026-12-01): a Russian town's pozharnaya kalancha, its fire watchtower over the fire depot -- the log depot with its wide gates (+z), the tall timber tower beside it, the watchman's railed gallery at 11 m round the octagonal lookout under its tent roof, the signal mast with its yard above; a ladder and buckets at the depot. The russian town's third civic building (periods.json town `civic`; town.js)",
+ "era": "1800-1930",
+ "region": "Russia, Ukraine, Belarus",
+ "params": {
+  "detail": 4
+ },
+ "build": [
+  "sill",
+  "depot",
+  "depot floor",
+  "depot roof",
+  "tower",
+  "gallery",
+  "rails",
+  "side rails",
+  "rail posts",
+  "lookout",
+  "lookout roof",
+  "mast",
+  "yard",
+  "ladder",
+  "buckets",
+  "door",
+  "watchman",
+  "fireman"
+ ],
+ "parts": {
+  "sill": {
+   "type": "box",
+   "width": 9.6,
+   "length": 5.5,
+   "height": 0.2,
+   "walked": true,
+   "at": [
+    [
+     -0.2,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "depot": {
+   "type": "enclosure",
+   "plan": {
+    "rect": [
+     6.0,
+     5.0
+    ]
+   },
+   "thickness": 0.25,
+   "height": 3.2,
+   "faces": {
+    "0": {
+     "pattern": "1",
+     "width": 2.4,
+     "sill": 0,
+     "springing": 2.6,
+     "head": {
+      "profile": "flat"
+     },
+     "glass": false
+    },
+    "1": {
+     "pattern": "1",
+     "width": 0.8,
+     "sill": 1.1,
+     "springing": 2.1,
+     "head": {
+      "profile": "flat"
+     },
+     "glass": true
+    }
+   },
+   "at": [
+    [
+     1.6,
+     0.2,
+     0,
+     0
+    ]
+   ],
+   "_about": "the fire depot: the barrels and the pump on their carts behind the wide gates (face 0, +z), a window to +x"
+  },
+  "depot floor": {
+   "type": "box",
+   "width": 5.5,
+   "length": 4.5,
+   "height": 0.1,
+   "walked": true,
+   "at": [
+    [
+     1.6,
+     0.2,
+     0,
+     0
+    ]
+   ]
+  },
+  "depot roof": {
+   "type": "roof",
+   "form": "gable",
+   "width": 5.0,
+   "length": 6.0,
+   "pitch": 35,
+   "overhang": 0.4,
+   "at": [
+    [
+     1.6,
+     3.4,
+     0,
+     1.5707963
+    ]
+   ]
+  },
+  "tower": {
+   "type": "box",
+   "width": 2.6,
+   "length": 2.6,
+   "height": 11.0,
+   "at": [
+    [
+     -3.0,
+     0.2,
+     0,
+     0
+    ]
+   ],
+   "_about": "the tower beside the depot, its stair inside"
+  },
+  "gallery": {
+   "type": "box",
+   "width": 3.6,
+   "length": 3.6,
+   "height": 0.12,
+   "walked": true,
+   "at": [
+    [
+     -3.0,
+     11.2,
+     0,
+     0
+    ]
+   ],
+   "_about": "the watchman's walk round the lookout"
+  },
+  "rails": {
+   "type": "box",
+   "width": 3.6,
+   "length": 0.06,
+   "height": 0.06,
+   "at": [
+    [
+     -3.0,
+     12.2,
+     -1.77,
+     0
+    ],
+    [
+     -3.0,
+     12.2,
+     1.77,
+     0
+    ]
+   ]
+  },
+  "side rails": {
+   "type": "box",
+   "width": 0.06,
+   "length": 3.6,
+   "height": 0.06,
+   "at": [
+    [
+     -4.77,
+     12.2,
+     0,
+     0
+    ],
+    [
+     -1.23,
+     12.2,
+     0,
+     0
+    ]
+   ]
+  },
+  "rail posts": {
+   "type": "box",
+   "width": 0.06,
+   "length": 0.06,
+   "height": 0.9,
+   "at": [
+    [
+     -4.77,
+     11.32,
+     -1.77,
+     0
+    ],
+    [
+     -4.77,
+     11.32,
+     1.77,
+     0
+    ],
+    [
+     -1.23,
+     11.32,
+     -1.77,
+     0
+    ],
+    [
+     -1.23,
+     11.32,
+     1.77,
+     0
+    ]
+   ]
+  },
+  "lookout": {
+   "type": "column",
+   "radius": 1.0,
+   "height": 2.3,
+   "sides": 8,
+   "at": [
+    [
+     -3.0,
+     11.32,
+     0,
+     0
+    ]
+   ],
+   "_about": "the octagonal lookout room, windows all round"
+  },
+  "lookout roof": {
+   "type": "roof",
+   "form": "pyramid",
+   "width": 2.4,
+   "length": 2.4,
+   "pitch": 40,
+   "overhang": 0.15,
+   "at": [
+    [
+     -3.0,
+     13.62,
+     0,
+     0
+    ]
+   ]
+  },
+  "mast": {
+   "type": "column",
+   "radius": 0.06,
+   "height": 3.2,
+   "sides": 6,
+   "at": [
+    [
+     -3.0,
+     14.4,
+     0,
+     0
+    ]
+   ],
+   "_about": "the signal mast: by day its balls, by night its lanterns told the town which quarter burned"
+  },
+  "yard": {
+   "type": "box",
+   "width": 1.8,
+   "length": 0.06,
+   "height": 0.06,
+   "at": [
+    [
+     -3.0,
+     16.8,
+     0,
+     0
+    ]
+   ]
+  },
+  "ladder": {
+   "type": "item",
+   "item": "items/tools/ladder",
+   "solid": false,
+   "params": {
+    "style": "wood",
+    "n": 12,
+    "lean": 0
+   },
+   "at": [
+    [
+     4.75,
+     0.2,
+     1.2,
+     1.5707963,
+     0,
+     0
+    ]
+   ]
+  },
+  "buckets": {
+   "type": "item",
+   "item": "items/tools/bucket",
+   "solid": false,
+   "at": [
+    [
+     0.2,
+     0.3,
+     -1.6,
+     0,
+     0,
+     0
+    ],
+    [
+     0.5,
+     0.3,
+     -1.6,
+     0,
+     0,
+     0
+    ],
+    [
+     0.8,
+     0.3,
+     -1.6,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "door": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     1.6,
+     0.2,
+     2.5,
+     0
+    ]
+   ],
+   "data": {
+    "w": 2.4,
+    "h": 2.6
+   }
+  },
+  "watchman": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -1.5,
+     11.32,
+     0.4,
+     1.5707963
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  },
+  "fireman": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     2.4,
+     0.3,
+     0.6,
+     3.14159265
+    ]
+   ],
+   "data": {
+    "pose": "stand",
+    "work": 1
+   }
+  }
+ }
+}

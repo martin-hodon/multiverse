@@ -27,7 +27,7 @@
 //   compose(ctx)     the node: the sky's colour with the clouds over it (sky.js)
 //   heapPass(ctx)    the heaps' own pass: { texture, texel, render(renderer, camera) } -- render it before the frame
 import * as THREE from "three";
-import { Fn, uniform, vec2, vec3, float, smoothstep, mix, pow, max, clamp, dot, normalize, texture, Loop, If, Break, sin, cos, acos, atan, log2, fract, min, exp, vec4, screenUV, screenCoordinate, texture3D, interleavedGradientNoise, positionWorld, cameraPosition } from "three/tsl";
+import { Fn, uniform, vec2, vec3, float, smoothstep, mix, pow, max, clamp, dot, normalize, texture, Loop, If, Break, sin, cos, acos, atan, log2,  min, exp, vec4, screenUV, screenCoordinate, texture3D, interleavedGradientNoise, positionWorld, cameraPosition } from "three/tsl";
 import cumulus from "./assets/sky/clouds/cumulus.json" with { type: "json" };
 import congestus from "./assets/sky/clouds/congestus.json" with { type: "json" };
 import cumulonimbus from "./assets/sky/clouds/cumulonimbus.json" with { type: "json" };
@@ -41,6 +41,7 @@ import altocumulus from "./assets/sky/clouds/altocumulus.json" with { type: "jso
 import cirrocumulus from "./assets/sky/clouds/cirrocumulus.json" with { type: "json" };
 import cirrus from "./assets/sky/clouds/cirrus.json" with { type: "json" };
 import SKIES from "./assets/sky/skies.json" with { type: "json" };
+import { smoothstep as smoothstep01 } from "./num.js";
 
 export const CLOUD_TYPES = { cumulus, congestus, cumulonimbus, stratocumulus, fractus, stratus, nimbostratus, altostratus, cirrostratus, altocumulus, cirrocumulus, cirrus };
 export { SKIES };
@@ -145,7 +146,6 @@ export function createClouds({ ease = 40 } = {}) {
   };
   return api;
 }
-const smoothstep01 = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 // THE CLOUDS' VOLUME: a tile of 3D noise (N^3) that repeats, baked once, for a heap's body to be worn into: r billows
 // (inverted Worley, three octaves), g finer ones (its edges' detail)

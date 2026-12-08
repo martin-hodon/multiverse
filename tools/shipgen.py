@@ -98,11 +98,11 @@ COMPONENTS["oar"] = comp("Oar", "an oar l long along +x from its handle at the o
     {"id": "blade", "type": "box", "material": "blade", "size": ["bladeL", "bladeT", "bladeW"], "at": ["l - bladeL / 2", 0, 0]},
 ])
 
-COMPONENTS["oars"] = comp("Oars", "a bank of n oars a side, from x = from to x = to at the gunwale's height y and half-breadth z, on both sides; `state` out (thrust out and down `dip` degrees, as rowing) or shipped (run in and laid fore and aft along the inside of the gunwale, the blades forward, as a ship lies at a quay or sails)",
-    {"n": 12, "from": 3, "to": 20, "y": 1.6, "z": 2.2, "l": 4.5, "dip": 18, "reach": 0.3, "state": "out"}, {"wood": "ash"}, [
+COMPONENTS["oars"] = comp("Oars", "a bank of n oars a side, from x = from to x = to at the gunwale's height y and half-breadth z, on both sides; `state` out (thrust out and down `dip` degrees, as rowing) or shipped (run in and laid fore and aft along the inside of the gunwale -- at `lay` z, on a galley's outrigger -- the blades forward, as a ship lies at a quay or sails)",
+    {"n": 12, "from": 3, "to": 20, "y": 1.6, "z": 2.2, "l": 4.5, "dip": 18, "reach": 0.3, "state": "out", "lay": 0.9}, {"wood": "ash"}, [
     {"id": "oar", "use": "items/components/oar", "when": {"state": "out"}, "params": {"l": "l"}, "along": {"n": "n", "from": ["from", "y", "z * (1 - reach)"], "to": ["to", "y", "z * (1 - reach)"]},
      "at": [0, 0, 0, -90, 0, "-dip"], "mirror": "z"},
-    {"id": "shipped", "use": "items/components/oar", "when": {"state": "shipped"}, "params": {"l": "l"}, "along": {"n": "max(1, round(n / 3))", "from": ["from - l * 0.25", "y + 0.12", "z * 0.72"], "to": ["max(from, to - l * 0.7)", "y + 0.12", "z * 0.72"]},
+    {"id": "shipped", "use": "items/components/oar", "when": {"state": "shipped"}, "params": {"l": "l"}, "along": {"n": "max(1, round(n / 3))", "from": ["from - l * 0.25", "y + 0.05", "z * lay"], "to": ["max(from, to - l * 0.7)", "y + 0.05", "z * lay"]},
      "at": [0, 0, 0, 0, 0, 2], "mirror": "z"},
 ])
 
@@ -172,7 +172,7 @@ COMPONENTS["outrigger"] = comp("Outrigger", "a float l long lying `out` to starb
 
 COMPONENTS["anchor"] = comp("Anchor", "an anchor h tall hanging by its ring at the origin: a shank, two curved arms with flukes, a wooden stock across the top",
     {"h": 2.2}, {"metal": "iron", "wood": "oak"}, [
-    {"id": "ring", "type": "ring", "material": "metal", "r": "h * 0.07", "tube": "h * 0.012", "at": [0, "-h * 0.07", 0, 90, 0, 0], "smooth": False, "stations": 12, "sides": 6},
+    {"id": "ring", "type": "ring", "material": "metal", "r": "h * 0.07", "tube": "h * 0.012", "at": [0, "-h * 0.07", 0, 0, 90, 0], "smooth": False, "stations": 12, "sides": 6},
     {"id": "shank", "type": "rod", "material": "metal", "from": [0, "-h * 0.12", 0], "to": [0, "-h", 0], "r": "h * 0.02"},
     {"id": "arm", "type": "sweep", "material": "metal", "path": [[0, "-h", 0], ["h * 0.18", "-h * 0.96", 0], ["h * 0.34", "-h * 0.8", 0]], "r": "h * 0.02", "mirror": "x"},
     {"id": "fluke", "type": "plate", "material": "metal", "thick": "h * 0.012", "at": ["h * 0.34", "-h * 0.8", 0], "outline": [[0, 0], ["-h * 0.12", "-h * 0.1"], ["h * 0.02", "-h * 0.16"]], "mirror": "x"},
@@ -255,6 +255,8 @@ COMPONENTS["headsail"] = comp("Headsail", "a triangular staysail or jib set on a
     {"id": "cloth", "type": "sail", "when": {"set": "full"}, "material": "cloth", "belly": "belly",
      "corners": [[0, 0], ["x", "y"], ["x - aft / 2", "y + lift / 2"], ["x - aft", "y + lift"]]},
     {"id": "furled", "type": "rod", "when": {"set": "furled"}, "material": "cloth", "from": ["x * 0.15", "y * 0.15", 0], "to": ["x * 0.92", "y * 0.92", 0], "r": "abs(y) * 0.012 + 0.04", "sides": 6},
+    # (2026-12-08: the stay it is set on, head to tack -- furled, the cloth hung on nothing between them)
+    {"id": "stay", "type": "rod", "material": "rope", "from": [0, 0, 0], "to": ["x", "y", 0], "r": 0.025, "sides": 4},
 ])
 
 # ---- SHIPS ------------------------------------------------------------------------------------------------------------
@@ -520,6 +522,7 @@ SHIPS["galleon"] = ship("Galleon", "1550-1650", "Spain, England, the Netherlands
     {"id": "spritsail slings", "type": "rod", "material": "rope", "from": ["L * 1.15", "D * 1.15 + L * 0.075 - 0.5", 0], "to": ["L * 1.15", "D * 1.15 + L * 0.079", 0], "r": 0.04, "sides": 4},
     {"id": "spritsail sheets", "type": "rod", "material": "rope", "when": {"set": "full"}, "from": ["L * 1.15", "D * 1.15 + L * 0.075 - 0.5 - mastH * 0.16", "L * 0.093"], "to": ["L * 1.0", "D * 1.1", "B * 0.3"], "r": 0.03, "sides": 4, "mirror": "z"},
     {"id": "lantern", "type": "lathe", "material": "trim", "at": ["L * 0.01", "D * 1.63 + 0.9", 0], "profile": [[0.2, 0], [0.32, 0.2], [0.32, 0.7], [0.15, 0.95], [0, 1.05]]},
+    {"id": "lantern bracket", "type": "sweep", "material": "metal", "path": [["L * 0.025", "D * 1.63", 0], ["L * 0.024", "D * 1.63 + 0.5", 0], ["L * 0.01", "D * 1.63 + 0.85", 0]], "r": 0.06, "sides": 6, "seg": 3},
     stay(["L * 0.48", "D * 0.85 + mastH * 1.5", 0], ["L * 0.98", "D * 1.25", 0]), stay(["L * 0.78", "D * 1.2 + mastH * 1.12", 0], ["L * 1.3", "D * 1.28", 0]),
     stay(["L * 0.48", "D * 0.85 + mastH", 0], ["L * 0.1", "D * 2.0", 0]),
 ])
@@ -530,10 +533,11 @@ SHIPS["galley"] = ship("Galley", "1300-1750", "the Mediterranean", "the war gall
          keel=[[0, "D * 0.35"], [0.08, 0], [0.92, 0], [1, "D * 0.2"]], sheer=[[0, "D * 1.3"], [0.15, "D * 1.05"], [0.5, "D"], [0.9, "D * 1.05"], [1, "D * 1.15"]],
          deck=[{"y": "D * 0.9", "from": 0.04, "to": 0.96}], rail=0.06, keelBeam=[0.25, 0.3]),
     {"id": "outrigger", "type": "box", "material": "wood", "size": ["L * 0.7", 0.18, 0.5], "at": ["L * 0.5", "D * 0.95", "B * 0.62"], "mirror": "z"},
-    {"id": "oars", "use": "items/components/oars", "params": {"n": 25, "from": "L * 0.16", "to": "L * 0.85", "y": "D * 0.98", "z": "B * 0.75", "l": "L * 0.23", "dip": 20, "reach": 0.3}},
+    {"id": "outrigger beams", "type": "box", "material": "wood", "size": [0.16, 0.14, "B * 0.34"], "along": {"n": 8, "from": ["L * 0.18", "D * 0.95 - 0.02", "B * 0.5"], "to": ["L * 0.82", "D * 0.95 - 0.02", "B * 0.5"]}, "mirror": "z"},   # (the beams that carry it: it hung in the air beside the hull)
+    {"id": "oars", "use": "items/components/oars", "params": {"n": 25, "from": "L * 0.16", "to": "L * 0.85", "y": "D * 0.98 - 0.07", "z": "B * 0.75", "l": "L * 0.23", "dip": 20, "reach": 0.3, "lay": 0.82}},   # (shipped: laid on the outrigger)
     {"id": "spur", "type": "rod", "material": "wood", "from": ["L * 0.97", "D * 1.1", 0], "to": ["L * 1.12", "D * 1.25", 0], "r0": 0.18, "r1": 0.08},
     {"id": "bow gun", "use": "items/components/cannon", "params": {"l": 2.6, "bore": 0.13}, "materials": {"metal": "bronze"}, "at": ["L * 0.9", "D * 0.9", 0]},
-    {"id": "awning", "use": "items/components/awning", "params": {"w": "B * 0.9", "d": "L * 0.18", "h": 2.2}, "at": ["L * 0.03", "D * 0.9", 0]},
+    {"id": "awning", "use": "items/components/awning", "params": {"w": "B * 0.7", "d": "L * 0.18", "h": 2.2}, "at": ["L * 0.03", "D * 0.9", 0]},
     *lateen_rig("L * 0.55", "D * 0.9", "mastH", "L * 0.75", r=0.24, drop=0.5, steep=0.34),
     *lateen_rig("L * 0.8", "D * 0.9", "mastH * 0.7", "L * 0.45", r=0.18, drop=0.5, steep=0.34),
     {"id": "rudder", "use": "items/components/rudder", "params": {"h": "D * 1.1", "w": "B * 0.1", "tiller": "L * 0.06"}, "at": [0, "D * 1.0", 0]},
@@ -548,7 +552,7 @@ SHIPS["dhow"] = ship("Dhow", "800-1900", "Arabia, the Persian Gulf, East Africa,
     *lateen_rig("L * 0.58", "D * 0.85", "mastH", "L * 0.95", r=0.24, drop=0.5, steep=0.26, rake=8),
     *lateen_rig("L * 0.24", "D * 0.85", "mastH * 0.6", "L * 0.5", r=0.16, drop=0.5, steep=0.28, rake=4),
     {"id": "rudder", "use": "items/components/rudder", "params": {"h": "D * 1.1", "w": "B * 0.1", "tiller": "L * 0.1"}, "at": [0, "D * 1.0", 0]},
-    stay(["L * 0.55", "D * 0.85 + mastH", 0], ["L * 0.97", "D * 1.4", 0]),
+    stay(["L * 0.58 + (min((mastH) * 0.92, (L * 0.95) * 0.26 + 1.2)) * 1.06 * 0.1392", "D * 0.85 + (min((mastH) * 0.92, (L * 0.95) * 0.26 + 1.2)) * 1.06 * 0.9903", 0], ["L * 0.97", "D * 1.4", 0]),   # (from the raked masthead, as lateen_rig stands it)
 ])
 
 SHIPS["junk"] = ship("Junk", "1200-1900", "China, South-East Asia", "the sea-going junk: a flat-bottomed hull with a blunt bow and a high stern, bulkheads inside, a great stern rudder, and battened lug sails on three masts",
@@ -575,7 +579,7 @@ SHIPS["sampan"] = ship("Sampan", "1000-1900", "China, South-East Asia", "the riv
     {"id": "shelter", "type": "lathe", "material": "cloth", "double": True, "caps": False, "at": ["L * 0.65", "D * 0.4", 0, 0, 0, -90], "sides": 14,
      "profile": [["B * 0.48", 0], ["B * 0.48", "L * 0.3"]]},
     {"id": "hoop", "type": "ring", "material": "wood", "r": "B * 0.49", "tube": 0.02, "at": ["L * 0.5", "D * 0.4", 0, 0, 0, 90], "along": {"n": 4, "from": [0, 0, 0], "to": ["L * 0.3", 0, 0]}, "smooth": False, "stations": 24, "sides": 6},
-    {"id": "yuloh", "use": "items/components/oar", "params": {"l": "L * 0.6", "r": 0.035, "bladeW": 0.2}, "at": ["L * 0.08", "D * 1.1", 0, 180, 0, 25]},
+    {"id": "yuloh", "use": "items/components/oar", "params": {"l": "L * 0.6", "r": 0.035, "bladeW": 0.2}, "at": ["L * 0.08 - 0.15", "D * 1.1 - 0.34", 0, 180, 0, 25]},   # (on its pin on the transom: it stood a third of a metre over it)
 ])
 
 SHIPS["outrigger-canoe"] = ship("Outrigger canoe", "-1000-1900", "Polynesia, Micronesia, Melanesia", "the Oceanic canoe: a narrow dugout hull with washstrakes, a float held out on two booms, a crab-claw sail on a raked mast",
@@ -609,8 +613,8 @@ SHIPS["gondola"] = ship("Gondola", "1500-1900", "Venice", "the gondola: long, na
     {"id": "ferro", "type": "plate", "material": "metal", "thick": 0.03, "at": ["L * 0.99", "D * 1.7", 0], "outline": [[0, 0], [0.25, 0.1], [0.2, 0.5], [0.35, 0.55], [0.15, 0.85], [-0.1, 0.9], [-0.05, 0.4], [-0.15, 0.1]]},
     {"id": "risso", "type": "sweep", "material": "metal", "path": [[0.05, "D * 1.7", 0], [-0.1, "D * 1.9", 0], [0.1, "D * 2.1", 0]], "r": 0.03},
     {"id": "felze", "use": "items/components/cabin", "params": {"w": "B * 0.8", "d": "L * 0.14", "h": 1.1, "windows": 1}, "materials": {"wood": "cloth", "roofm": "cloth"}, "at": ["L * 0.42", "D * 0.45", 0]},
-    {"id": "forcola", "type": "sweep", "material": "wood", "path": [["L * 0.2", "D * 1.2", "B * 0.5"], ["L * 0.2", "D * 1.7", "B * 0.55"], ["L * 0.18", "D * 2.0", "B * 0.62"]], "radii": [0.06, 0.05, 0.03]},
-    {"id": "oar", "use": "items/components/oar", "params": {"l": 4.2, "r": 0.03, "bladeW": 0.14}, "at": ["L * 0.13", "D * 2.05", "B * 0.3", -30, 0, -18]},
+    {"id": "forcola", "type": "sweep", "material": "wood", "path": [["L * 0.2", "D * 1.2", "B * 0.5 - 0.14"], ["L * 0.2", "D * 1.7", "B * 0.55 - 0.14"], ["L * 0.18", "D * 2.0", "B * 0.62 - 0.14"]], "radii": [0.06, 0.05, 0.03]},
+    {"id": "oar", "use": "items/components/oar", "params": {"l": 4.2, "r": 0.03, "bladeW": 0.14}, "at": ["L * 0.13", "D * 2.05 - 0.3", "B * 0.3 - 0.18", -30, 0, -18]},
 ])
 
 SHIPS["birchbark-canoe"] = ship("Birchbark canoe", "-1000-1900", "North America", "the canoe of the northern forests: birch bark sewn over cedar ribs and gunwales, its ends rising, three thwarts, light enough to carry",
@@ -655,7 +659,7 @@ SHIPS["fishing-boat"] = ship("Fishing boat", "1000-1900", "the coasts of Europe"
     {"id": "net", "type": "box", "material": "hemp", "size": ["L * 0.2", "D * 0.25", "B * 0.5"], "round": 0.1, "at": ["L * 0.15", "D * 0.3", 0]},
 ])
 
-SHIPS["skiff"] = ship("Skiff", "1200-1900", "everywhere", "a rowing boat: a transom stern, three thwarts, a pair of oars",
+SHIPS["skiff"] = ship("Skiff", "1200-today", "everywhere", "a rowing boat: a transom stern, three thwarts, a pair of oars",
     {"L": [3.8, 5], "B": "L * 0.34", "D": "B * 0.4"}, {"planks": "planks", "wood": "oak"}, [
     hull("L", "B", "D", fullness=0.5, double=True, stations=16, sides=5, plan=[[0, 0.42], [0.2, 0.85], [0.5, 1], [0.8, 0.7], [1, 0.03]],
          keel=[[0, "D * 0.2"], [0.15, 0], [0.85, 0], [1, "D * 0.4"]], sheer=[[0, "D * 1.05"], [0.5, "D"], [1, "D * 1.25"]], rail=0.04,
@@ -1075,7 +1079,7 @@ SHIPS["punt-ship"] = ship("Egyptian seagoing ship", "-2500--1000", "Egypt, the R
     {"id": "boom", "use": "items/components/yard", "params": {"l": "L * 0.7", "r": 0.1}, "at": ["L * 0.5", "D * 0.88 + mastH * 0.4", 0, 90, 0, 0]},
     {"id": "oars", "use": "items/components/oars", "params": {"n": 15, "from": "L * 0.22", "to": "L * 0.78", "y": "D * 1.0", "z": "B * 0.5", "l": "L * 0.2", "dip": 22, "reach": 0.25}},
     {"id": "steering", "use": "items/components/steering-oar", "params": {"l": "L * 0.3", "bladeW": 0.55}, "at": ["L * 0.1", "D * 1.6", "B * 0.32", 0, 0, -38], "mirror": "z"},
-    {"id": "steering post", "type": "rod", "material": "wood", "from": [0, 0, 0], "to": [0, "D * 1.3", 0], "r": 0.08, "at": ["L * 0.13", "D * 0.88", "B * 0.3"], "mirror": "z"},
+    {"id": "steering post", "type": "rod", "material": "wood", "from": [0, 0, 0], "to": [0, "D * 1.3", 0], "r": 0.08, "at": ["L * 0.13", "D * 0.88", "B * 0.26"], "mirror": "z"},
     stay(["L * 0.5", "D * 0.88 + mastH", 0], ["L * 0.96", "D * 1.6", 0]), stay(["L * 0.5", "D * 0.88 + mastH", 0], ["L * 0.08", "D * 2.4", 0]),
 ])
 
@@ -1087,11 +1091,11 @@ SHIPS["gaulos"] = ship("Phoenician merchantman", "-1100--300", "Phoenicia, Carth
          deck=[{"y": "D * 0.82", "from": 0.04, "to": 0.2}, {"y": "D * 0.82", "from": 0.8, "to": 0.96}, {"y": "D * 0.3", "from": 0.2, "to": 0.8}], rail=0.08, keelBeam=[0.25, 0.3], postRise="D * 0.25"),
     {"id": "wicker fence", "type": "box", "material": "wicker", "size": ["L * 0.6", 0.7, 0.06], "at": ["L * 0.5", "D + 0.35", "B * 0.49"], "mirror": "z"},
     {"id": "horse neck", "type": "sweep", "material": "trim", "path": [["L * 0.995", "D * 1.95", 0], ["L * 1.02", "D * 2.2", 0], ["L * 1.035", "D * 2.4", 0]], "radii": [0.22, 0.18, 0.15]},
-    {"id": "horse head", "type": "box", "material": "trim", "size": [0.7, 0.3, 0.26], "round": 0.08, "at": ["L * 1.035 + 0.25", "D * 2.45", 0, 0, 0, -25]},
-    {"id": "horse ears", "type": "box", "material": "trim", "size": [0.08, 0.2, 0.05], "at": ["L * 1.035 - 0.02", "D * 2.62", 0.07], "mirror": "z"},
-    {"id": "amphorae", "use": "items/tools/transport-amphora", "along": {"n": 5, "from": ["L * 0.28", "D * 0.3", "-B * 0.22"], "to": ["L * 0.72", "D * 0.3", "-B * 0.22"]}, "at": [0, 0.3, 0, 0, 0, 0]},
-    {"id": "amphorae 2", "use": "items/tools/transport-amphora", "along": {"n": 5, "from": ["L * 0.3", "D * 0.3", "B * 0.22"], "to": ["L * 0.7", "D * 0.3", "B * 0.22"]}, "at": [0, 0.3, 0, 0, 0, 0]},
-    {"id": "amphorae 3", "use": "items/tools/transport-amphora", "along": {"n": 4, "from": ["L * 0.34", "D * 0.3", 0], "to": ["L * 0.68", "D * 0.3", 0]}, "at": [0, 0.3, 0, 0, 0, 0]},
+    {"id": "horse head", "type": "box", "material": "trim", "size": [0.7, 0.3, 0.26], "round": 0.08, "at": ["L * 1.035 + 0.2", "D * 2.4 + 0.05", 0, 0, 0, -25]},
+    {"id": "horse ears", "type": "box", "material": "trim", "size": [0.08, 0.2, 0.05], "at": ["L * 1.035 + 0.02", "D * 2.4 + 0.22", 0.07], "mirror": "z"},
+    {"id": "amphorae", "use": "items/tools/transport-amphora", "along": {"n": 5, "from": ["L * 0.28", "D * 0.3", "-B * 0.22"], "to": ["L * 0.72", "D * 0.3", "-B * 0.22"]}, "at": [0, 0, 0, 0, 0, 0]},
+    {"id": "amphorae 2", "use": "items/tools/transport-amphora", "along": {"n": 5, "from": ["L * 0.3", "D * 0.3", "B * 0.22"], "to": ["L * 0.7", "D * 0.3", "B * 0.22"]}, "at": [0, 0, 0, 0, 0, 0]},
+    {"id": "amphorae 3", "use": "items/tools/transport-amphora", "along": {"n": 4, "from": ["L * 0.34", "D * 0.3", 0], "to": ["L * 0.68", "D * 0.3", 0]}, "at": [0, 0, 0, 0, 0, 0]},
     mast("L * 0.48", "D * 0.3", "mastH + D * 0.5", r=0.22, top="crowsnest"),
     square("L * 0.48", "D * 0.8 + mastH * 0.9", "L * 0.55", "mastH * 0.55", belly="L * 0.05"),
     {"id": "steering", "use": "items/components/steering-oar", "params": {"l": "D * 1.8", "bladeW": 0.5}, "at": ["L * 0.1", "D * 1.3", "B * 0.38", 0, 0, -32], "mirror": "z"},
@@ -1106,7 +1110,9 @@ def galley_parts(oars_n=25, masts=2, banks=1, sail_l=0.72):
              keel=[[0, "D * 0.35"], [0.08, 0], [0.92, 0], [1, "D * 0.2"]], sheer=[[0, "D * 1.3"], [0.15, "D * 1.05"], [0.5, "D"], [0.9, "D * 1.05"], [1, "D * 1.15"]],
              deck=[{"y": "D * 0.9", "from": 0.04, "to": 0.96}], rail=0.06, keelBeam=[0.25, 0.3]),
         {"id": "outrigger", "type": "box", "material": "wood", "size": ["L * 0.7", 0.18, 0.5], "at": ["L * 0.5", "D * 0.95", "B * 0.62"], "mirror": "z"},
-        {"id": "oars", "use": "items/components/oars", "params": {"n": oars_n, "from": "L * 0.16", "to": "L * 0.85", "y": "D * 0.98", "z": "B * 0.75", "l": "L * 0.23", "dip": 20, "reach": 0.3}},
+        # (2026-12-08: the beams across that carry it -- it hung in the air beside the hull)
+        {"id": "outrigger beams", "type": "box", "material": "wood", "size": [0.16, 0.14, "B * 0.34"], "along": {"n": 8, "from": ["L * 0.18", "D * 0.95 - 0.02", "B * 0.5"], "to": ["L * 0.82", "D * 0.95 - 0.02", "B * 0.5"]}, "mirror": "z"},
+        {"id": "oars", "use": "items/components/oars", "params": {"n": oars_n, "from": "L * 0.16", "to": "L * 0.85", "y": "D * 0.98 - 0.07", "z": "B * 0.75", "l": "L * 0.23", "dip": 20, "reach": 0.3, "lay": 0.82}},   # (shipped: laid on the outrigger)
         {"id": "spur", "type": "rod", "material": "wood", "from": ["L * 0.97", "D * 1.1", 0], "to": ["L * 1.12", "D * 1.25", 0], "r0": 0.18, "r1": 0.08},
         *lateen_rig("L * 0.55", "D * 0.9", "mastH", f"L * {sail_l}", r=0.24, drop=0.5, steep=0.34),
         {"id": "rudder", "use": "items/components/rudder", "params": {"h": "D * 1.1", "w": "B * 0.1", "tiller": "L * 0.06"}, "at": [0, "D * 1.0", 0]},
@@ -1174,7 +1180,7 @@ SHIPS["treasure-ship"] = ship("Treasure ship", "1400-1500", "Ming China", "a bao
     {"id": "transom bow", "type": "box", "material": "trim", "size": [0.12, "D * 0.6", "B * 0.5"], "at": ["L * 0.999", "D * 1.0", 0]},
     {"id": "rudder", "use": "items/components/rudder", "params": {"h": "D * 1.7", "w": "B * 0.18", "tiller": "L * 0.12", "thick": 0.16}, "at": ["L * 0.005", "D * 1.5", 0]},
     {"id": "eye", "type": "box", "material": "white", "size": [1.3, 0.8, 0.06], "round": 0.25, "at": ["L * 0.955", "D * 1.0", "B * 0.3"], "mirror": "z"},
-    {"id": "pupil", "type": "box", "material": "dark", "size": [0.55, 0.55, 0.08], "round": 0.2, "at": ["L * 0.958", "D * 1.0", "B * 0.3 + 0.02"], "mirror": "z"},
+    {"id": "pupil", "type": "box", "material": "dark", "size": [0.55, 0.55, 0.08], "round": 0.2, "at": ["L * 0.958", "D * 1.0", "B * 0.3"], "mirror": "z"},
     mast("L * 0.55", "D * 0.9", "mastH", r=0.55),
     {"id": "main sail", "use": "items/components/junk-sail", "params": {"w": "L * 0.24", "h": "mastH * 0.82", "battens": 9, "set": "set"}, "at": ["L * 0.55", "D * 0.9 + mastH * 0.94", 0]},
     mast("L * 0.72", "D * 0.9", "mastH * 0.85", r=0.45),
@@ -1183,7 +1189,7 @@ SHIPS["treasure-ship"] = ship("Treasure ship", "1400-1500", "Ming China", "a bao
     {"id": "fore sail", "use": "items/components/junk-sail", "params": {"w": "L * 0.14", "h": "mastH * 0.48", "battens": 6, "set": "set"}, "at": ["L * 0.9 + mastH * 0.09", "D * 0.9 + mastH * 0.56", 0, 0, 0, -10]},
     {"id": "mizzen mast", "use": "items/components/mast", "params": {"h": "mastH * 0.7", "r": 0.38}, "at": ["L * 0.36", "D * 0.9", "B * 0.12"]},
     {"id": "mizzen sail", "use": "items/components/junk-sail", "params": {"w": "L * 0.16", "h": "mastH * 0.56", "battens": 7, "set": "set"}, "at": ["L * 0.36", "D * 0.9 + mastH * 0.66", "B * 0.12"]},
-    {"id": "after mast", "use": "items/components/mast", "params": {"h": "mastH * 0.5", "r": 0.3}, "at": ["L * 0.25", "D * 1.45", "-B * 0.14"]},
+    {"id": "after mast", "use": "items/components/mast", "params": {"h": "mastH * 0.5 + D * 0.55", "r": 0.3}, "at": ["L * 0.25", "D * 0.9", "-B * 0.14"]},   # (stepped on the deck: it stood in the air at the cabins' roof height, past their end)
     {"id": "after sail", "use": "items/components/junk-sail", "params": {"w": "L * 0.11", "h": "mastH * 0.4", "battens": 5, "set": "set"}, "at": ["L * 0.25", "D * 1.45 + mastH * 0.47", "-B * 0.14"]},
     {"id": "jigger mast", "use": "items/components/mast", "params": {"h": "mastH * 0.36", "r": 0.24}, "at": ["L * 0.08", "D * 1.9", 0]},
     {"id": "jigger sail", "use": "items/components/junk-sail", "params": {"w": "L * 0.08", "h": "mastH * 0.28", "battens": 4, "set": "set"}, "at": ["L * 0.08", "D * 1.9 + mastH * 0.34", 0]},
@@ -1268,7 +1274,7 @@ SHIPS["koch"] = ship("Koch", "1400-1800", "the Russian north: the Pomors of the 
     hull("L", "B", "D", fullness=0.38, tumblehome=0.18, plan=[[0, 0.15], [0.12, 0.65], [0.4, 1], [0.65, 1], [0.88, 0.6], [1, 0.04]],
          keel=[[0, "D * 0.3"], [0.1, 0], [0.88, 0], [1, "D * 0.45"]], sheer=[[0, "D * 1.2"], [0.5, "D"], [1, "D * 1.25"]],
          deck=[{"y": "D * 0.86", "from": 0.03, "to": 0.97}], rail=0.08, keelBeam=[0.28, 0.3], postRise="D * 0.1"),
-    {"id": "ice belt", "type": "box", "material": "wood", "size": ["L * 0.46", "D * 0.22", 0.1], "at": ["L * 0.52", "D * 0.55", "B * 0.5 - 0.06"], "mirror": "z"},
+    {"id": "ice belt", "type": "box", "material": "wood", "size": ["L * 0.46", "D * 0.22", 0.1], "at": ["L * 0.52", "D * 0.55", "B * 0.5"], "mirror": "z"},   # (z on the side: hug() lays it along the hull)
     {"id": "deckhouse", "use": "items/components/cabin", "params": {"w": "B * 0.5", "d": "L * 0.13", "h": 1.7, "roof": "pitched", "windows": 1}, "materials": {"wood": "planks", "roofm": "planks-tarred"}, "at": ["L * 0.05", "D * 0.86", 0]},
     {"id": "rudder", "use": "items/components/rudder", "params": {"h": "D * 1.05", "w": "B * 0.1", "tiller": "L * 0.12"}, "at": [0, "D * 1.0", 0]},
     mast("L * 0.5", "D * 0.86", "mastH", r=0.24),
@@ -1464,10 +1470,209 @@ def world_ships():
     }
 
 
+# ---- ON THE HULL (2026-12-08): parts hung on a hull's side, where the side really is -----------------------------------
+# A wale, a port, an eye, an anchor written at `z: B * 0.5` stood off the hull wherever the side was not at its full
+# half-breadth -- lower down (the section rounds in to the keel), toward the ends (the plan narrows), under a tumblehome
+# -- floating in the air (tools/floatcheck.mjs found 34 of 43 ships with parts apart). Here the hull's own section, as
+# items.js `hull` draws it, gives the half-breadth at (t, y); the side parts are moved onto it:
+#   * a long box along the side (a wale, a band, a rubbing strake): a sweep through the side at its height, bow to stern
+#   * a gun row, a shield row: split into runs, each at the side's breadth there (a run where it changes < 3 cm)
+#   * an eye, a lantern bracket, an anchor (by its ring, a hand off the side), a steering oar (pivot at the gunwale)
+import math
+
+FNS = {"min": min, "max": max, "abs": abs, "round": round, "sqrt": math.sqrt, "atan2": math.atan2, "sin": math.sin, "cos": math.cos, "floor": math.floor, "ceil": math.ceil}
+
+
+def evalx(v, env):
+    if _num(v):
+        return float(v)
+    return float(eval(str(v), {"__builtins__": {}}, {**FNS, **env}))
+
+
+def sizes(params):
+    """the ship's params at their middle size (a range [a, b] its middle; expressions in order)"""
+    env = {}
+    for k, v in params.items():
+        if isinstance(v, list) and len(v) == 2 and all(_num(x) for x in v):
+            env[k] = (v[0] + v[1]) / 2
+        elif _num(v):
+            env[k] = float(v)
+        elif isinstance(v, str):
+            try:
+                env[k] = evalx(v, env)
+            except Exception:
+                pass
+    return env
+
+
+class Side:
+    """the hull's half-breadth at a share t of its length and a height y (metres at the middle size)"""
+    def __init__(self, hp, env):
+        self.env = env
+        g = lambda v: evalx(v, env)
+        self.L, self.B, self.D = g(hp.get("length", "L")), g(hp.get("beam", "B")), g(hp.get("depth", "D"))
+        e2 = {**env, "L": self.L, "B": self.B, "D": self.D}
+        num = lambda line: [[t, evalx(v, e2)] for t, v in line]
+        D = self.D
+        self.sheer = num(hp.get("sheer") or [[0, D * 1.12], [.5, D], [1, D * 1.2]])
+        self.keel = num(hp.get("keel") or [[0, D * .35], [.12, 0], [.88, 0], [1, D * .4]])
+        self.plan = hp.get("plan") or [[0, 0], [.08, .38], [.3, .9], [.55, 1], [.8, .7], [.95, .25], [1, 0]]
+        self.full = hp.get("fullness", .5)
+        self.tumble = hp.get("tumblehome", 0) or 0
+        self.zoff = g(hp["at"][2]) if hp.get("at") else 0.0
+        self.nS = max(8, round(hp.get("stations", 28))); self.m = max(3, round(hp.get("sides", 7)))
+
+    @staticmethod
+    def at(line, t):
+        if _num(line):
+            return line
+        for k in range(1, len(line)):
+            if t <= line[k][0] + 1e-9:
+                f = (t - line[k - 1][0]) / max(1e-9, line[k][0] - line[k - 1][0])
+                return line[k - 1][1] + (line[k][1] - line[k - 1][1]) * max(0, min(1, f))
+        return line[-1][1]
+
+    def sheer_at(self, t):
+        return self.at(self.sheer, t)
+
+    def half(self, t, y):
+        """the half-breadth at (t, y) on the hull AS DRAWN: its stations (nS along) and its section's facets (m from the
+        keel up), straight between them -- a smooth section stood a wale 17 cm off a koch's side"""
+        f = t * self.nS; i = min(self.nS - 1, int(f)); a = f - i
+        return self._faceted(i / self.nS, y) * (1 - a) + self._faceted((i + 1) / self.nS, y) * a
+
+    def _faceted(self, t, y):
+        ky, sy = self.at(self.keel, t), self.at(self.sheer, t)
+        if sy - ky < 1e-6:
+            return 0.0
+        n = 1 + 4 * max(0, min(1, self.at(self.full, t))); hb = self.B / 2 * self.at(self.plan, t)
+        pts = []
+        for j in range(self.m + 1):   # (from the keel, s = 0, up to the gunwale, s = 1)
+            phi = (1 - j / self.m) * math.pi / 2
+            w = hb * max(0.0, math.cos(phi)) ** (2 / n); yy = ky + (sy - ky) * (1 - max(0.0, math.sin(phi)) ** (2 / n))
+            up = (yy - ky) / (sy - ky)
+            if self.tumble:
+                w *= 1 - self.tumble * max(0, up - .55) / .45
+            pts.append((yy, w))
+        if y >= pts[-1][0]:
+            return pts[-1][1]
+        for (y0, w0), (y1, w1) in zip(pts, pts[1:]):
+            if y <= y1:
+                return w0 + (w1 - w0) * (y - y0) / max(1e-9, y1 - y0)
+        return pts[-1][1]
+
+    def half_smooth(self, t, y):
+        """the half-breadth at (t, y): 0 under the keel, the gunwale's above the sheer"""
+        ky, sy = self.at(self.keel, t), self.at(self.sheer, t)
+        if sy - ky < 1e-6:
+            return 0.0
+        u = max(0.0, min(1.0, (y - ky) / (sy - ky)))
+        n = 1 + 4 * max(0, min(1, self.at(self.full, t)))
+        w = self.B / 2 * self.at(self.plan, t) * max(0.0, 1 - (1 - u) ** n) ** (1 / n)
+        if self.tumble:
+            w *= 1 - self.tumble * max(0, u - .55) / .45
+        return w
+
+
+def _r(v, k=4):
+    return round(v, k)
+
+
+def hug(name, sh):
+    hp = next((p for p in sh["parts"] if p.get("type") == "hull" and p.get("id") == "hull"), None)
+    if not hp or hp.get("at"):   # (a hull set off the centre line -- a double canoe's -- left as it is)
+        return
+    env = sizes(sh["params"])
+    S = Side(hp, env)
+    L, B = S.L, S.B
+    g = lambda v: evalx(v, {**env, "L": L, "B": B, "D": S.D})
+    out = []
+    for p in sh["parts"]:
+        at = p.get("at")
+        try:
+            # A LONG BOX ON THE SIDE: a sweep through the side
+            pureB = at is not None and len(at) > 2 and (coef(at[2]) or (None,))[0] == "B"   # (a wall set off the side on purpose -- `B * 0.5 + 0.12`, an atakebune's fortress -- is left)
+            if pureB and p.get("type") == "box" and p.get("mirror") == "z" and len(at) == 3 and g(p["size"][0]) > L * 0.3 \
+                    and abs(g(at[2]) - S.half(g(at[0]) / L, g(at[1]))) < B * 0.06:   # (an outrigger, out past the side on purpose, is left)
+                x0, y, ln = g(at[0]), g(at[1]), g(p["size"][0])
+                t0, t1 = max(0.01, (x0 - ln / 2) / L), min(0.99, (x0 + ln / 2) / L)
+                th, hh = g(p["size"][2]), g(p["size"][1])
+                k = 24
+                path = []
+                for i in range(k + 1):
+                    t = t0 + (t1 - t0) * i / k
+                    w = S.half(t, y)
+                    if w < 0.05:
+                        continue
+                    path.append([f"L * {_r(t)}", at[1], f"B * {_r((w + th * 0.3) / B)}"])   # (in L and B: the seed draws the size)
+                q = {"id": p["id"], "type": "sweep", "material": p.get("material", "wood"), "path": path, "section": [_r(th, 3), _r(hh, 3)], "up": [0, 1, 0], "seg": 2, "mirror": "z"}
+                for k_ in ("when",):
+                    if k_ in p:
+                        q[k_] = p[k_]
+                out.append(q); continue
+            # A SMALL BOARD ON THE SIDE (an eye painted on the bow, a plaque): on the side, half its thickness out
+            if pureB and p.get("type") == "box" and p.get("mirror") == "z" and g(p["size"][0]) < L * 0.1:
+                t, y = g(at[0]) / L, g(at[1])
+                th = g(p["size"][2]); w = S.half(t, y)
+                q = dict(p); q["at"] = [at[0], at[1], f"B * {_r((w + th * 0.3) / B)}"] + list(at[3:])
+                out.append(q); continue
+            # AN EYE, A ROUNDEL on the side
+            if pureB and p.get("type") == "lathe" and p.get("mirror") == "z":
+                t, y = g(at[0]) / L, g(at[1])
+                w = S.half(t, y)
+                q = dict(p); q["at"] = [at[0], at[1], _r(w / B + 0.004)] + list(at[3:]); q["at"][2] = f"B * {q['at'][2]}"
+                out.append(q); continue
+            u = p.get("use")
+            # AN ANCHOR: its ring a hand off the side at the gunwale (a cathead)
+            if u == "items/components/anchor" and at:
+                t = g(at[0]) / L
+                sy = S.sheer_at(t); w = S.half(t, min(g(at[1]), sy))
+                q = dict(p); q["at"] = [at[0], _r(min(g(at[1]), sy) / S.D) and f"D * {_r(min(g(at[1]), sy) / S.D)}", f"B * {_r(w / B + 0.012)}"] + list(at[3:])
+                out.append(q); continue
+            # A STEERING OAR: hung at the gunwale of its quarter
+            if u == "items/components/steering-oar" and at and "B" in str(at[2]):
+                t = g(at[0]) / L
+                sy = S.sheer_at(t); w = S.half(t, sy)
+                q = dict(p); q["at"] = [at[0], f"D * {_r(sy / S.D + 0.02)}", f"B * {_r(w / B + 0.01)}"] + list(at[3:])
+                out.append(q); continue
+            # A BANK OF OARS: worked over the gunwale -- z the side's breadth at the bank's middle, at its height
+            if u == "items/components/oars" and (coef(p["params"].get("z", "")) or (None,))[0] == "B":
+                pr = p["params"]; tm = (g(pr["from"]) + g(pr["to"])) / 2 / L
+                wz = S.half(tm, min(g(pr['y']), S.sheer_at(tm)))
+                if abs(g(pr["z"]) - wz) < B * 0.1:   # (a bank on an outrigger, out past the side on purpose, is left)
+                    q = json.loads(json.dumps(p)); q["params"]["z"] = f"B * {_r(wz / B)}"
+                    out.append(q); continue
+            # A ROW OF PORTS OR SHIELDS: runs along the side at its breadth
+            if u in ("items/components/gun-row", "items/components/shield-row") and "B" in str(p["params"].get("z", "")):
+                pr = p["params"]
+                n, x0, x1, y = int(round(g(pr["n"]))), g(pr["from"]), g(pr["to"]), g(pr["y"])
+                xs = [x0 + (x1 - x0) * (i / (n - 1) if n > 1 else .5) for i in range(n)]
+                ws = [S.half(x / L, y) for x in xs]
+                runs, cur = [], [0]
+                for i in range(1, n):
+                    if max(ws[j] for j in cur + [i]) - min(ws[j] for j in cur + [i]) < 0.03:
+                        cur.append(i)
+                    else:
+                        runs.append(cur); cur = [i]
+                runs.append(cur)
+                for ri, run in enumerate(runs):
+                    a, b = xs[run[0]] / L, xs[run[-1]] / L
+                    w = sum(ws[j] for j in run) / len(run)
+                    q = json.loads(json.dumps(p)); q["id"] = p["id"] if len(runs) == 1 else f"{p['id']} {ri}"
+                    q["params"].update({"n": len(run), "from": f"L * {_r(a)}", "to": f"L * {_r(b)}", "z": f"B * {_r(w / B)}"})
+                    out.append(q)
+                continue
+        except Exception as e:
+            print("hug:", name, p.get("id"), e)
+        out.append(p)
+    sh["parts"] = out
+
+
 def main():
     for k, v in COMPONENTS.items():
         write("components/" + k, v)
     for k, v in SHIPS.items():
+        hug(k, v)
         fit_out(k, v)
         write("ships/" + k, v)
     wpath = os.path.join(ROOT, "assets", "world", "ships.json")

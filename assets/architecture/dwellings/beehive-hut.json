@@ -1,113 +1,446 @@
 {
  "name": "Beehive hut",
- "_about": "The beehive hut: a dome of bent saplings thatched down to the ground, a low arched door you stoop through (Southern Africa (Zulu iqhugwane), 1000-1900)",
- "era": "1000-1900",
- "region": "Southern Africa (Zulu iqhugwane)",
+ "_about": "The iqhugwane: saplings bent and woven into a dome, the grass thatched over it right down to the ground, the low arched door to the east; the floor of earth and dung polished, two posts up the middle and the hearth between them in its clay rim -- the men's side on the right as you come in, the women's on the left with the grinding stone; the sleeping mats by the walls; the umsamo at the back, the ancestors' place, with the beer pots (Southern Africa (Zulu iqhugwane), 1000-1900)",
  "params": {
   "detail": 4
  },
+ "era": "1000-1900",
+ "region": "Southern Africa (Zulu iqhugwane)",
+ "build": [
+  "floor",
+  "dome",
+  "interior",
+  "posts",
+  "hearth rim",
+  "fire",
+  "cooking-pot 1",
+  "place 1",
+  "place 2",
+  "place 3",
+  "place 4",
+  "umsamo",
+  "storage-jar 1",
+  "storage-jar 2",
+  "storage-jar 3",
+  "pallet 1",
+  "pallet 2",
+  "stool 1",
+  "quern 1",
+  "basket 1",
+  "door marker",
+  "mancala 1"
+ ],
  "parts": {
-  "wall": {
+  "floor": {
    "type": "ring",
-   "count": 12,
-   "rOuter": 2.4,
-   "rInner": 2.28,
-   "height": 0.9,
+   "count": 14,
    "y": 0,
    "place": [
     [
      0,
      0,
      0,
-     0
+     1.5708
     ]
-   ],
-   "at": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11
    ],
    "solid": true,
-   "glass": false
-  },
-  "door": {
-   "type": "ring",
-   "count": 12,
-   "rOuter": 2.4,
-   "rInner": 2.28,
-   "height": 0.9,
-   "y": 0,
-   "place": [
-    [
-     0,
-     0,
-     0,
-     0
-    ]
-   ],
-   "at": [
-    0
-   ],
-   "opening": {
-    "at": 0,
-    "width": 0.65,
-    "sill": 0,
-    "springing": 0.55,
-    "head": {
-     "profile": "semicircular"
-    }
-   },
-   "glass": false
+   "glass": false,
+   "rOuter": 2.1999999999999997,
+   "rInner": 0.05,
+   "height": 0.04
   },
   "dome": {
    "type": "dome",
-   "sides": 12,
+   "sides": 14,
    "radius": 2.4,
-   "thickness": 0.15,
+   "thickness": 0.2,
    "head": {
-    "profile": "pointed",
-    "rise": 2.2,
+    "profile": "semicircular",
+    "rise": 2.4,
     "seg": 6
    },
    "cap": false,
    "at": [
     [
      0,
-     0.9,
      0,
-     0
+     0,
+     -0.2244
     ]
+   ],
+   "door": {
+    "width": 0.7,
+    "height": 0.85
+   },
+   "stretch": [
+    1,
+    1.15,
+    1
    ]
   },
-  "hearth": {
-   "type": "marker",
-   "role": "fire",
+  "interior": {
+   "type": "interior",
+   "plan": {
+    "points": [
+     [
+      0.0,
+      2.1
+     ],
+     [
+      1.05,
+      1.8187
+     ],
+     [
+      1.8187,
+      1.05
+     ],
+     [
+      2.1,
+      0.0
+     ],
+     [
+      1.8187,
+      -1.05
+     ],
+     [
+      1.05,
+      -1.8187
+     ],
+     [
+      0.0,
+      -2.1
+     ],
+     [
+      -1.05,
+      -1.8187
+     ],
+     [
+      -1.8187,
+      -1.05
+     ],
+     [
+      -2.1,
+      -0.0
+     ],
+     [
+      -1.8187,
+      1.05
+     ],
+     [
+      -1.05,
+      1.8187
+     ]
+    ]
+   },
+   "height": 2.2,
    "at": [
     [
      0,
      0,
      0,
-     0
+     0.0
+    ]
+   ]
+  },
+  "posts": {
+   "type": "column",
+   "radius": 0.06,
+   "height": 2.3,
+   "sides": 6,
+   "at": [
+    [
+     -0.55,
+     0.04,
+     0,
+     0.0
+    ],
+    [
+     0.55,
+     0.04,
+     0,
+     0.0
+    ]
+   ],
+   "_about": "the two posts up the middle"
+  },
+  "hearth rim": {
+   "type": "ring",
+   "count": 10,
+   "y": 0.04,
+   "place": [
+    [
+     0,
+     0,
+     0,
+     0.0
+    ]
+   ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 0.42,
+   "rInner": 0.3,
+   "height": 0.08
+  },
+  "fire": {
+   "type": "marker",
+   "role": "fire",
+   "at": [
+    [
+     0,
+     0.04,
+     0,
+     0.0
     ]
    ],
    "data": {
-    "r": 0.25,
-    "h": 0.5
+    "r": 0.22,
+    "h": 0.4
+   }
+  },
+  "cooking-pot 1": {
+   "type": "item",
+   "item": "items/tableware/cooking-pot",
+   "at": [
+    [
+     0.0,
+     0.04,
+     0.55,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "place 1": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     0.525,
+     0.04,
+     -0.9093,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 5.7595865
+   }
+  },
+  "place 2": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -0.525,
+     0.04,
+     -0.9093,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 6.8067841
+   }
+  },
+  "place 3": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     -0.525,
+     0.04,
+     0.9093,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 8.9011792
+   }
+  },
+  "place 4": {
+   "type": "marker",
+   "role": "spot",
+   "at": [
+    [
+     0.525,
+     0.04,
+     0.9093,
+     0.0
+    ]
+   ],
+   "data": {
+    "pose": "sit",
+    "face": 3.6651914
+   }
+  },
+  "umsamo": {
+   "type": "ring",
+   "count": 14,
+   "y": 0.04,
+   "place": [
+    [
+     0,
+     0,
+     0,
+     1.5708
+    ]
+   ],
+   "solid": true,
+   "glass": false,
+   "rOuter": 2.0999999999999996,
+   "rInner": 1.5499999999999998,
+   "height": 0.3,
+   "at": [
+    6,
+    7,
+    8
+   ],
+   "walked": true
+  },
+  "storage-jar 1": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
+   "at": [
+    [
+     -1.6727,
+     0.34,
+     -0.6088,
+     4.3633
+    ]
+   ],
+   "seed": 1
+  },
+  "storage-jar 2": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
+   "at": [
+    [
+     -1.78,
+     0.34,
+     -0.0,
+     4.7124
+    ]
+   ],
+   "seed": 2
+  },
+  "storage-jar 3": {
+   "type": "item",
+   "item": "items/tools/storage-jar",
+   "at": [
+    [
+     -1.6727,
+     0.34,
+     0.6088,
+     5.0615
+    ]
+   ],
+   "seed": 3
+  },
+  "pallet 1": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     0.0,
+     0.04,
+     -1.6,
+     3.1416
+    ]
+   ],
+   "seed": 1,
+   "params": {
+    "l": 1.5,
+    "w": 0.7
+   }
+  },
+  "pallet 2": {
+   "type": "item",
+   "item": "items/furniture/pallet",
+   "at": [
+    [
+     0.0,
+     0.04,
+     1.6,
+     0.0
+    ]
+   ],
+   "seed": 2,
+   "params": {
+    "l": 1.5,
+    "w": 0.7
+   }
+  },
+  "stool 1": {
+   "type": "item",
+   "item": "items/furniture/stool",
+   "at": [
+    [
+     0.9177,
+     0.04,
+     -1.3106,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "quern 1": {
+   "type": "item",
+   "item": "items/tools/quern",
+   "at": [
+    [
+     1.0244,
+     0.04,
+     0.8004,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "basket 1": {
+   "type": "item",
+   "item": "items/tools/basket",
+   "at": [
+    [
+     1.1025,
+     0.04,
+     -0.6889,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "door marker": {
+   "type": "marker",
+   "role": "door",
+   "at": [
+    [
+     2.3,
+     0,
+     0,
+     1.5708
+    ]
+   ],
+   "data": {
+    "w": 0.7,
+    "h": 0.85
+   }
+  },
+  "mancala 1": {
+   "type": "item",
+   "item": "items/games/board-game",
+   "solid": false,
+   "at": [
+    [
+     1.2,
+     0.04,
+     0.05,
+     1.57
+    ]
+   ],
+   "params": {
+    "style": "mancala"
    }
   }
- },
- "build": [
-  "wall",
-  "door",
-  "dome",
-  "hearth"
- ]
+ }
 }

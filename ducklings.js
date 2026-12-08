@@ -8,7 +8,7 @@
 //   ducklings.update(t, dt, { surface })                          // surface(x, z): the water's height there
 import * as THREE from "three";
 import { attribute, uniform, vec2, vec3, vec4, float, uv, sin, smoothstep, mix, max, step, abs, cameraViewMatrix, cameraProjectionMatrix } from "three/tsl";
-import { rng } from "./flora.js";
+import { rng } from "./rng.js";
 
 export const DUCKLINGS = { per: [3, 5], gap: .38, keep: .06, size: .2, ring: 160 };   // gap: metres between them along her wake; keep: metres between trail points
 
