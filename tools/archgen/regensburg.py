@@ -23,6 +23,7 @@
 #   roof pitch 58, the towers' square stages to 52 m, the octagon 15 m, the spire 35 m; the porch 11.2 m wide,
 #   6 m deep, its arches' wall 9.3 m, its gables to ~14 m; the Eselsturm 8.5 m square, 33 m.
 import os, sys, json
+from kit import write_json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from notre_dame import gothic, NOTRE_DAME, ROOT
 COMP = os.path.join(ROOT, "assets/architecture/components")
@@ -142,4 +143,4 @@ FINISH = {
             {"surface": "wall", "pattern": "stone/ashlar two stones", "palette": "regensburg", "_about": "outside: limestone patched with greensand"},
             {"side": "in", "pattern": "stone/ashlar", "palette": "limestone", "_about": "the vaults' webs and ribs inside"},
             {"pattern": "stone/ashlar two stones", "palette": "regensburg", "_about": "the rest -- pinnacles, mouldings, spires -- in the same two stones"}]}
-open(os.path.join(ROOT, "assets/finishes/regensburg.json"), "w").write(json.dumps(FINISH, indent=2) + "\n")
+write_json("assets/finishes/regensburg.json", FINISH, indent=2)

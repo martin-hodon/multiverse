@@ -1,0 +1,669 @@
+# ---- roads away from us
+road : road-ahead "Road"
+  hill: hill grass-8 at -60,6 size 1.6 under ground
+  tree: tree-round at 86,40 size .8
+  tree: tree-round at -90,54 size 1
+main-road : road-ahead "Main road"
+  near 104
+  car: car-front blue at -30,72 size .4
+  sign: group at 92,70
+    post: box 5,70 steel at 0,-30
+    plate: box 40,22 lemon round 3 at 0,-66
+    number: text "B 27" 12 black bold at 0,-66
+country-road : road-ahead "Country road"
+  near 40 far 3 middle 0 vanish 20
+  hill: hill meadow at -50,6 size 1.8 under ground
+  field: poly -130,10 -8,4 -60,104 -130,104 straw
+    mark planks straw-20 11
+  tree: tree-round x 3 at 48+i*24,16+i*22 size .5+i*.25
+  farm: house-small at -80,6 size .9 under ground
+motorway : road-ahead "Motorway"
+  near 118  far 12  middle 0
+  strip: poly 1.4,0 10,104 both grass-10
+  dash: box 1.5+i*1.5,4+i*4 white x 5 at -4-(i*i*4.6+4)*.55,4+i*i*4.6 edge none
+  dash2: box 1.5+i*1.5,4+i*4 white x 5 at 4+(i*i*4.6+4)*.55,4+i*i*4.6 edge none
+  bridge: box 260,10 concrete at 0,-34
+  pillar: box 7,40 concrete-10 at 84,-14 mirror
+  sign: box 84,26 blue round 3 at 40,-54
+  arrow: arrow white len 16 w 4 turn -90 x 2 step 40,0 at 20,-46 edge none
+  car: car-front red at -66,88 size .42
+  car: car-rear-far white at 44,60 size .3
+  truck: truck-front amber at -32,44 size .24
+lane : road-ahead "Lane"
+  near 112 middle 0
+  one: poly .6,0 6,0 98,104 36,104 lemon
+  dash: box 1.5+i*1.5,4+i*4 white x 5 at -1-(i*i*4.6+4)*.33,4+i*i*4.6 edge none
+  dash2: box 1.5+i*1.5,4+i*4 white x 5 at 1+(i*i*4.6+4)*.33,4+i*i*4.6 edge none
+  car: car-rear-far red at 40,72 size .4
+  @show one
+bike-lane : road-ahead "Cycle lane"
+  near 104 middle 0
+  lane: poly 1.6,-1 6,-1 104,104 40,104 crimson+10
+  sign: bicycle-mark at 53,86 size .3,.2
+  rider: cyclist-front at 23,56 size .32
+  car: car-front blue at -44,74 size .4
+zebra-crossing : road-ahead "Pedestrian crossing"
+  near 118 middle 0
+  stripe: poly (i-3.5)*23-4,60 (i-3.5)*23+9,60 (i-3.5)*28+12,88 (i-3.5)*28-6,88 white x 8
+  sign: sign-crossing at 98,58 size .62
+  person: person cloth red at -30,72 size .36
+  child: child cloth lime at -8,73 size .22
+  car: car-front teal at 22,46 size .4
+road-surface : road-ahead "Carriageway"
+  near 104
+  @show road verge dash
+direction : road-ahead "Direction of travel"
+  near 104 middle 0
+  arrow: poly 0,2 18,40 8,40 12,96 -12,96 -8,40 -18,40 white
+traffic : street "Traffic"
+  house: building wide 74 high 84 floors 3 bays 3 rise 20 wall mix(cream;amber;i/2) x 3 at -80+i*80,44
+  bus: bus-side at -56,80 size .5
+  car: motorcar teal at 52,78 size .4
+  truck: lorry amber at 40,99 size 0.348 flip
+  car: motorcar white at -70,100 size .38 flip
+  bike: cyclist at 98,83 size 0.292
+traffic-jam : road-ahead "Traffic jam"
+  near 118 middle 0
+  car: car-front x 9 mix(red;blue;rnd(i+2)) at (mod(i;3)-1)*(14+floor(i/3)*22),24+floor(i/3)*32 size .17+floor(i/3)*.13
+oncoming-traffic : road-ahead "Oncoming traffic"
+  near 110
+  mine: car-rear-far blue at 44,92 size .56
+  car: car-front red at -44,86 size .5
+  car: car-front amber at -22,40 size .26
+collision : scene "Collision"
+  earth asphalt  horizon 40
+  left: motorcar red at -52,70 size .58
+  right: motorcar blue at 52,70 size .58 flip
+  bang: star 40 9 .5 amber at 0,30
+  bang2: star 22 9 .5 lemon at 0,30
+  bit: poly -5,-3 5,-2 1,5 steel x 6 at -34+i*13,-14-odd(i)*12 turn i*50
+road-accident : scene "Road accident"
+  earth asphalt  horizon 30
+  dash: box 24,4 white x 6 step 46,0 at -114,88 edge none
+  tree: tree-round at 92,54 size 1.8
+  car: motorcar red at 26,64 size .6 turn -7
+  crumple: poly 78,28 88,44 74,54 80,38 crimson
+  smoke: cloud smoke x 2 at 70+i*14,2-i*20 size .5+i*.2
+  triangle: warning-triangle at -96,86 size .5
+  ambulance: motorcar white at -60,48 size .45
+    mark cross: box 24,8 red at -36,-38 on body
+    mark cross: box 8,24 red at -36,-38 on body
+    light: box 22,8 blue round 3 at 0,-93
+breakdown : scene "Breakdown"
+  earth asphalt  horizon 34
+  car: motorcar teal at 10,72 size .7
+    bonnet: poly 44,-56 52,-60 74,-104 66,-104 teal+10
+  steam: cloud white x 2 at 66+i*8,-6-i*22 size .5+i*.2
+  person: person cloth amber hairs hair_black skin skin3 at 92,84 size .44
+    arm-l raise 20 bend 130
+  triangle: warning-triangle at -92,88 size .5
+# ---- roads from above
+crossroads : road-plan "Crossroads"
+  way: box 260,46 asphalt edge none
+  way: box 46,220 asphalt edge none
+  dash: line (odd(i)*2-1)*(34+floor(i/2)*30),0 (odd(i)*2-1)*(50+floor(i/2)*30),0 white 3 x 6
+  dash: line 0,(odd(i)*2-1)*(34+floor(i/2)*30) 0,(odd(i)*2-1)*(50+floor(i/2)*30) white 3 x 6
+  stop: box 4,20 white x 2 at -28+i*56,11-i*22 edge none
+  stop: box 20,4 white x 2 at -11+i*22,-28+i*56 edge none
+  tree: oval 13 foliage scallop 2,10 x 4 at (odd(i)*2-1)*70,(floor(i/2)*2-1)*60
+  car: car-above red at -60,12
+  car: car-above blue at 12,64 turn -90
+roundabout : road-plan "Roundabout"
+  way: box 260,40 asphalt edge none
+  way: box 40,220 asphalt edge none
+  ring: oval 68 asphalt edge none
+  island: oval 30 grass-10 edge white
+  flower: oval 4 rose around 7 by 15,0 thick 1.4
+  arrow: route-arc x 3 around 3 by 0,0
+  car: car-above red at -88,10
+  car: car-above amber at 34,-36 turn -135
+turning : road-plan "Turning"
+  way: box 260,46 asphalt at 0,30 edge none
+  way: limb 10,30 26,0 60,-40 80,-110 asphalt 42 edge none
+  dash: box 18,3 white x 6 step 40,0 at -104,30 edge none
+  route: line -100,42 -10,42 20,26 44,-10 68,-60 lemon 6
+  head: arrow-head lemon at 70,-64 turn -66
+  car: car-above red at -92,42
+dead-end : road-plan "Dead end"
+  way: box 46,140 asphalt at 0,40 edge none
+  bulb: oval 36 asphalt at 0,-30 edge none
+  house: plan-house at 0,-84
+  house: plan-house at -64,-40 turn 90
+  house: plan-house at 64,-40 turn 90
+  house: plan-house at 60,40 turn 90
+  car: car-above blue at 11,60 turn -90
+  sign: box 34,34 blue round 3 at -60,50
+  mark way2: box 7,20 white at -60,55 on sign
+  mark bar: box 20,8 red at -60,44 on sign
+one-way-street : road-plan "One-way street"
+  way: box 260,70 asphalt at 0,20 edge none
+  arrow: arrow white len 60 w 9 x 2 at -90+i*100,20 edge none
+  car: car-above red at -92,2
+  car: car-above teal at 40,40
+  sign: box 90,34 blue round 3 at 0,-60
+  arrow2: arrow white len 60 w 10 at -30,-60 edge none
+detour : road-plan "Detour"
+  way: box 260,40 asphalt at 0,40 edge none
+  way: line -84,40 -84,-46 84,-46 84,40 asphalt 34
+  barrier: box 12,50 white at 0,40
+    mark bands red 5
+  route: line -110,50 -90,48 -84,30 -84,-30 -70,-46 70,-46 84,-30 84,30 amber 6
+  head: arrow-head amber at 84,30 turn 90
+  sign: box 78,24 amber round 3 at 0,-4
+  arrow: arrow black len 50 w 5 at -25,-4 edge none
+  car: car-above red at -100,40 size .8
+road-closure : road-ahead "Road closure"
+  near 110
+  barrier: group at 0,54
+    leg: line -66,-34 -76,16 oak 5 mirror
+    board: box 180,18 white round 2 x 2 step 0,-26 at 0,-10
+      mark stripes red 7 lean 40
+    lamp: oval 7 amber at 78,-50 mirror
+  sign: group at 0,-32
+    disc: oval 24 white edge red thick 9
+slip-road : road-plan "Slip road"
+  way: box 260,54 asphalt at 0,-30 edge none
+  ramp: limb -96,110 -70,50 -10,8 70,-10 130,-12 asphalt 30 edge none
+  dash: box 18,3 white x 6 step 44,0 at -110,-30 edge none
+  route: line -92,96 -66,44 -8,4 60,-16 lemon 6
+  head: arrow-head lemon at 64,-17 turn -16
+  car: car-above red at -84,78 turn -66
+  truck: car-above amber at -40,-42 size 1.4,1.1
+exit-road : road-plan "Exit"
+  way: box 260,54 asphalt at 0,-30 edge none
+  ramp: limb -130,-12 -70,-10 10,8 70,50 96,110 asphalt 30 edge none
+  dash: box 18,3 white x 6 step 44,0 at -110,-30 edge none
+  route: line -110,-16 -60,-14 14,8 70,52 86,84 lemon 6
+  head: arrow-head lemon at 88,88 turn 66
+  car: car-above red at -90,-16
+there : road-plan "The way there"
+  route: line -78,40 -30,-10 30,20 70,-34 white 8
+  home: house-small at -84,62
+  goal: map-pin at 84,-34
+  arrow: arrow red len 110 w 9 turn -26 at -50,72
+way-back : road-plan "The way back"
+  route: line -78,40 -30,-10 30,20 70,-34 white 8
+  home: house-small at -84,62
+  goal: map-pin at 84,-34
+  arrow: arrow blue len 110 w 9 turn 154 at 50,26 by 0,14
+route : road-plan "Route"
+  river: limb -130,-60 -60,-40 -20,-80 20,-110 water 14
+  wood: tree-fir x 4 at 20+i*16,-30-odd(i)*8 size .7
+  town: house-small x 2 at -10+i*20,60+i*4 size .5
+  dash: oval 4 red x 11 at -90+i*17,66-i*9+14*sin(i*60) edge none
+  from: oval 10 white at -94,72
+  goal: map-pin at 88,-36
+destination : road-plan "Destination"
+  way: line -120,90 -60,40 0,50 30,10 white 9
+  way: line -110,-60 0,-40 30,10 120,40 white 6
+  goal: map-pin at 30,24 size 2
+navigation : group "Navigation"
+  case: box 210,150 black round 14
+  screen: view
+    glass: box 190,130 grass+16 round 6
+    block: box 46,34 sand x 8 at -74+mod(i;4)*56,-52+floor(i/4)*96
+    way: limb 0,80 0,10 70,-20 110,-24 white 26 edge none
+    route: line 0,60 0,14 66,-18 100,-22 blue 10
+    me: poly 0,-14 11,12 0,6 -11,12 red at 0,46
+    turn: box 60,40 forest round 5 at -58,-38
+    arrow: line -70,-24 -70,-42 -54,-42 white 5
+    head: arrow-head at -54,-42 size .7
+# ---- parking, filling, paying
+car-park : road-plan "Car park"
+  land asphalt
+  bay: line -96+i*32,-90 -96+i*32,-30 white 3 x 7
+  bay: line -96+i*32,30 -96+i*32,90 white 3 x 7
+  car: car-above mix(red;blue;rnd(i+3)) x 5 at -80+i*32+floor(i/3)*32,-60 turn 90
+  car: car-above mix(white;teal;rnd(i+6)) x 4 at -48+i*32,60 turn -90
+  drive: car-above amber at -60,0
+  sign: box 30,30 blue round 4 at 88,0
+  word: text "P" 24 white bold at 88,1
+multi-storey : building "Multi-storey car park"
+  wide 170 high 122 wall concrete
+  windows if 0
+  door: none
+  roof: none
+  gap: box 160,18 coal x 4 at 0,-14-i*30
+  car: car-front mix(red;blue;rnd(i+4)) x 12 at -62+mod(i;4)*41,-6-floor(i/4)*30 size .2 if rnd(i+9)-.3
+  rail: box 172,8 concrete+8 x 4 at 0,-6-i*30
+  tower: box 34,146 concrete-10 at 84,-73
+  sign: box 28,28 blue round 4 at 84,-122
+  word: text "P" 22 white bold at 84,-121
+petrol-station : scene "Petrol station"
+  earth concrete  horizon 44
+  shop: box 90,40 white at 66,26
+  shop-window: box 74,22 sky at 66,28
+  pillar: box 8,86 steel at -80+i*96,20 x 2
+  roof: box 190,20 red round 3 at -20,-30
+    mark stripe: box 200,6 white
+  pump: fuel-pump at -70,68 size .6
+  pump: fuel-pump at 26,68 size .6
+  car: motorcar blue at -14,92 size .5
+toll : road-ahead "Toll"
+  near 118 middle 0
+  roof: box 220,18 amber round 3 at 0,-46
+  booth: box 26,64 white at (i-1)*82,0 x 3
+  pane: box 18,22 sky at (i-1)*82,-12 x 3
+  coin: coin r 14 at 0,-46
+  barrier: box 56,6 white at -41,22
+    mark stripes red 5
+  barrier: box 56,6 white at 40,-2 turn -60 by 14,0
+    mark stripes red 5
+  car: car-front blue at -44,84 size .46
+rest-area : scene "Rest area"
+  tree: tree-round at -90,50 size 1.4
+  tree: tree-round at 96,46 size 1.2
+  table: box 66,6 oak at -36,54
+  leg: line -52,56 -62,80 oak-14 5
+  leg: line -20,56 -10,80 oak-14 5
+  bench: box 90,5 oak x 1 at -36,68
+  car: motorcar red at 56,92 size .46
+  sign: box 40,40 blue round 4 at 32,-34
+    mark tray: box 30,3 white at 0,4
+    mark legs: line -8,14 -4,4 white 2.4 mirror
+    mark tree: oval 6 white at -8,-8
+  post: box 5,70 steel at 32,20 behind
+industrial-area : scene "Industrial area"
+  earth concrete  horizon 44
+  stack: poly 6,-100 10,0 both brick x 2 at -80+i*28,40
+  smoke: cloud x 2 at -66+i*28,-74 size .7
+  works: box 90,48 brick at -58,36
+  saw-roof: poly 0,0 0,-18 30,0 slate x 3 at -103+i*30,12
+  hall: hall at 66,62 size .62
+  tank: box 26,46 silver round 5 at 8,36
+  truck: lorry red at -20,92 size 0.384
+# ---- signs
+speed-limit : road-sign-post "Speed limit"
+  @stand
+  number: text "50" 28 black bold at 0,-119
+# ---- rails
+railway : scene "Railway"
+  hill: hill grass-8 at -60,34 size 1.7 under ground
+  pole: group x 3 at -90+i*90,56
+    post: box 5,110 walnut at 0,-52
+    arm: line 0,-100 34,-100 iron 3
+  wire: line -130,-44 -60,-40 10,-44 80,-40 130,-44 iron 1.6
+  bed: poly -130,58 130,58 130,74 -130,74 gravel
+  train: train-side at -10,62 size .82
+train-track : scene "Track"
+  horizon 0
+  hill: hill meadow at 50,4 size 1.6 under ground
+  track: track top 0 low 104
+railway-switch : road-plan "Points (on a railway)"
+  land gravel
+  sleeper: box 8,50 walnut x 17 at -112+i*14,30 thick 1.4
+  sleeper: box 8,50 walnut x 8 at 4+i*15,16-i*13 turn -36 thick 1.4
+  rail: line -130,18 130,18 steel 5
+  rail: line -130,42 130,42 steel 5
+  branch: line -60,18 0,6 60,-36 110,-84 steel 5
+  branch: line -60,42 14,26 80,-18 130,-68 steel 5
+  lever: group at -70,-10
+    foot: box 34,12 iron at 0,0
+    arm: limb 0,0 -20,-46 red 7
+    knob: oval 7 white at -20,-48
+railway-station : scene "Station"
+  earth concrete  horizon 40
+  hall: building wide 150 high 62 floors 2 bays 7 rise 24 wall sandstone+8 at 0,40
+    door size .9
+  gable: poly 0,-70 34,-40 34,-22 -34,-22 -34,-40 sandstone+14
+  clock: oval 15 cream at 0,-40
+  hand: line 0,-49 0,-40 6,-36 black 2.4
+  bed: box 260,12 gravel at 0,72
+  train: train-side teal at -56,76 size .62
+main-station : scene "Main station"
+  air ice  earth concrete  horizon 44
+  roof: blob -124,40! -124,-50! 0,-110 124,-50! 124,40! ice+4 edge iron
+    mark rib: line -130,-86+i*22 0,-112+i*22 130,-86+i*22 iron 2 x 4
+    mark bar: line -100+i*33,-120 -100+i*33,40 iron 2 x 7
+  clock: oval 14 cream at 0,-52
+  hand: line 0,-60 0,-52 6,-49 black 2.4
+  board: box 92,18 navy round 2 at 0,-22
+    mark digits: text "12:05  8" 11 amber bold
+  train: train-front red at -70,72 size .5
+  train: train-front blue at 0,72 size .5
+  train: train-front green at 70,72 size .5
+  person: person cloth amber at -36,96 size .3
+  person: person cloth violet hairs hair_blond at 38,96 size .3
+    hair: hair-long hair_blond
+platform : platform-scene "Platform"
+departure : platform-scene "Departure"
+  arrow: arrow green len 60 w 12 at 20,-76
+  waver: person cloth violet hairs hair_red at -76,92 size .42
+    hair: hair-long hair_red
+    arm-r raise 130 bend 20
+arrival : platform-scene "Arrival"
+  train flip
+  arrow: arrow green len 60 w 12 turn 180 at 92,-76
+  waver: person cloth violet hairs hair_red at -76,92 size .42
+    hair: hair-long hair_red
+    arm-r raise 130 bend 20
+boarding : boarding-scene "Boarding"
+  walker: person-side cloth red lower denim hairs hair_black at -48,72 size .6
+    leg-near raise 30 bend 40
+  case: trolley-case at -78,72 size .55
+  arrow: arrow green len 40 w 10 at -100,-66
+alighting : boarding-scene "Getting off"
+  walker: person-side cloth red lower denim hairs hair_black flip at -44,72 size .6
+    leg-near raise 30 bend 30
+  case: trolley-case at -20,72 size .55
+  arrow: arrow red len 40 w 10 turn 180 at -56,-66
+change-trains : platform-scene "Change of trains"
+  train at -90,58 size .6
+  train2: train-side teal flip at 98,58 size .6
+  walker: person-side cloth amber lower navy skin skin4 hairs hair_black at 0,92 size .4
+    leg-far raise -22 bend 16
+    leg-near raise 26
+  case: trolley-case at -20,92 size .4
+  arrow: arrow green len 60 w 9 at 10,-40
+underground : view "Underground"
+  frame: box 240,200 cream round 22
+  mark tiles: mesh-square cream-14 16 on frame
+  tunnel: blob 62,60! 62,-30 0,-84 both coal at -30,12
+  platform: poly 24,72 130,40 130,110 24,110 concrete
+  edge: line 24,72 130,40 amber 5
+  floor: poly -130,72 24,72 24,110 -130,110 basalt
+  rail: line -80,72 -110,110 steel 4
+  rail: line 10,72 10,110 steel 4
+  train: train-front red at -30,76 size .72
+  sign: box 40,30 blue round 3 at 76,-40
+  word: text "M" 24 white bold at 76,-39
+  person: person cloth teal hairs hair_black at 88,86 size .42
+suburban-railway : railway "Suburban railway"
+  train green
+  house: house-small x 3 at -84+i*80,34 size .9 under ground
+# ---- bridges, tunnels, ports
+bridge : scene "Bridge"
+  earth water  horizon 40
+  hill: hill grass at -110,46 size 1.4 under ground
+  hill: hill grass at 116,46 size 1.4 under ground
+  bridge: bridge-arch at 0,6 size 1.1
+  car: motorcar red at -30,2 size .26
+  waves: waves 2 at 0,78
+footbridge : scene "Footbridge"
+  bank: hill grass-6 at -110,50 size 1.1 under ground
+  stream: blob -36,34! 36,34! 60,110! -60,110! water
+  waves: waves 2 at 0,66 size .3,1
+  deck: limb -76,40 0,18 76,40 oak 9
+  rail: limb -76,12 0,-10 76,12 oak-12 5
+  post: limb 0,0 0,-28 oak-12 5 x 5 at (i-2)*36,38-22*cos((i-2)*42)
+  person: person cloth red at 8,18 size .34
+tunnel : scene "Tunnel"
+  hill: hill grass-10 at 0,56 size 2.6,3 under ground
+  face: blob 74,56! 74,-10 40,-48 0,-58 both stone at 0,-2
+  mouth: blob 50,58! 50,0 28,-26 0,-32 both coal at 0,-2
+  road: poly 32,40 80,110 both asphalt
+  dash: box 3+i*1.5,9+i*3 white x 3 at 0,52+i*20 edge none
+  lamp: oval 4 lemon x 3 at -20+i*20,-14
+  car: car-front amber at -22,72 size .36
+harbour : scene "Harbour"
+  earth sea  horizon 24
+  quay: box 260,20 stone at 0,30
+  store: hall at -70,20 size .56
+  crane: harbour-crane at 34,22
+  ship: ship-small red at -40,74 size 1.3
+  tug: ship-small teal at 76,92 size .7
+  waves: waves 2 at 0,62
+pier : scene "Pier"
+  earth sea  horizon 10
+  deck: poly -14,10 14,10 60,104 -60,104 oak
+    mark bands oak-22 11 .12
+  pile: box 6+i*2,18+i*6 walnut x 3 at 20+i*16,30+i*28 mirror behind
+  rail: limb 13,-2 54,74 oak-16 4 mirror
+  boat: sail at 82,34 size 1.1
+  waves: waves 3 at 0,40
+  hut: house-small at 0,10 size .7
+dock : view "Dry dock"
+  frame: box 240,200 day round 22
+  water: box 40,120 sea at -110,60
+  gate: box 12,130 iron at -86,40
+  wall: poly -80,-24 -80,86 130,86 130,110 -130,110 -130,96 -92,96 -92,-24 stone
+  back: box 220,110 stone-12 at 30,30 behind
+    mark bricks stone-26 6
+  ship: ship-small navy at 24,48 size 1.9
+  prop: line -26,58 -34,86 oak 5 x 3 step 44,0
+  floor: box 220,30 stone+10 at 30,102
+shipyard : scene "Shipyard"
+  earth sand-20  horizon 40
+  crane: crane-tower at -90,54 size .85
+  water: box 260,20 sea at 0,98
+  rib: arc 60,34 180 0 oak 5 at 20,20
+  hull: poly -50,10 88,6 70,62 -30,62 rust+10
+    mark plate: mesh-square rust-10 7
+  cradle: box 120,8 walnut at 20,68
+  prop: line -40,14 -62,66 oak 4
+  prop: line 84,14 104,66 oak 4
+  worker: person cloth blue lower blue at -58,88 size .3
+    hat: hard-hat at 0,-151
+  spark: star 9 6 .3 lemon at -30,48
+passenger-terminal : building "Terminal"
+  wide 200 high 60 bays 7 wall glass+4
+  windows if 0
+  door: box 40,36 sky-14 at 0,-18
+  door-bar: line 0,-36 0,0 white 2
+  pane: line -90+i*20,-60 -90+i*20,0 steel 2 x 10
+  roof: blob 116,4! 60,-22 0,-30 both white at 0,-60
+  tower: control-tower at 112,0 size .8 behind
+  plane: jet at -20,-112 size .4 turn -12
+# ---- in the air
+airport : scene "Airport"
+  earth grass  horizon 36
+  tower: control-tower at 88,42
+  hall: passenger-terminal at -60,38 size .5
+    plane if 0
+    tower if 0
+  runway: box 260,34 asphalt at 0,80
+  dash: box 20,3 white x 7 step 38,0 at -112,80 edge none
+  plane: jet gear 1 at -10,52 size .6
+runway : road-ahead "Runway"
+  near 78 far 10 middle 1
+  key: box 7,16 white x 6 at (i-2.5)*18,90 edge none
+  lamp: oval 2+i*.5 lemon x 5 at 12+i*17,2+i*20 mirror
+  tower: control-tower at 96,2 size .7 under ground
+  plane: jet at -40,-52 size .55 turn 10
+flight : scene "Flight"
+  earth cloud  horizon 70
+  sun: sun at 84,-66 size .8
+  cloud: cloud x 3 at -80+i*80,40-odd(i)*14 size 1+odd(i)*.4
+  plane: jet at 0,-14 size .95 turn -4
+take-off : take-off-scene "Take-off"
+  plane: jet at -4,-10 size .9 turn -20
+  arrow: arrow red len 60 w 9 turn -20 at 20,-68
+plane-landing : take-off-scene "Landing"
+  plane: jet gear 1 at -10,8 size .9 turn 10
+  arrow: arrow red len 60 w 9 turn 14 at 20,-66
+return-flight : world-route "Return flight"
+  way: arc 80,60 160 190 red 5 at 0,18
+  head: arrow-head red at 80,14 turn 74
+  back: arc 80,40 140 20 blue 5 at 0,34
+  back-head: arrow-head blue at -78,44 turn 250
+  plane: jet at 0,-44 size .34
+  plane: jet at 0,78 size .34 flip
+stopover : world-route "Stopover"
+  way: arc 40,40 160 190 red 5 x 2 at -44+i*88,10
+  stop: oval 7 lemon at 0,8
+  plane: jet at -46,-32 size .3
+sea-voyage : world-route "Sea voyage"
+  way: line -84,10 -40,44 20,34 84,6 white 3
+  boat: ship-small at 0,40 size .8
+abroad : two-countries "Abroad"
+  person: person cloth teal at 58,54 size .4
+    arm-r raise 24 bend 0
+  case: suitcase at 78,53 size 0.171
+  no neighbour-house
+  way: line -40,30 0,44 34,40 white 4
+  head: arrow-head at 34,40 turn -10
+home-country : two-countries "Inland"
+  @show land own-house
+border-entry : border-scene "Entry into a country"
+  walker: person-side cloth amber lower navy skin skin3 hairs hair_black at -34,80 size .5
+    leg-near raise 26
+    leg-far raise -22 bend 16
+  case: trolley-case at -60,80 size .45
+  arrow: arrow green len 60 w 10 at -88,-70
+border-exit : border-scene "Leaving a country"
+  walker: person-side cloth amber lower navy skin skin3 hairs hair_black at 86,80 size .5
+    leg-near raise 26
+    leg-far raise -22 bend 16
+  case: trolley-case at 60,80 size .45
+  arrow: arrow red len 60 w 10 at 40,-70
+security-check : room "Security check"
+  paint ice  boards concrete
+  gate: box 70,130 none edge steel-20 thick 9 round 4 at -52,8
+  lamp: oval 4 lime at -52,-52
+  person: person cloth violet hairs hair_black skin skin4 at -52,82 size .56
+    hair: hair-long hair_black
+  guard: person cloth sky lower navy at 104,86 size .56
+    hat: peaked-cap navy at 0,-151
+  belt: box 104,14 basalt at 36,64
+  machine: box 60,56 white round 5 at 34,30
+  screen: box 34,22 sky round 2 at 34,18
+  case: suitcase at -3.7,56 size 0.171
+# ---- holidays
+hotel : building "Hotel"
+  wide 130 high 130 floors 5 bays 5 wall cream roofs slate
+  roof: roof-flat w 130 at 0,-130
+  canopy: poly 22,-40 28,-32 both crimson
+  sign: box 80,22 crimson round 3 at 0,-148
+  word: text "HOTEL" 17 gold bold at 0,-147
+  star: star 6 5 .45 gold x 5 at (i-2)*15,-168
+  door: door glass size .95
+  tree: tree-round at 82,0 mirror size .7
+hostel : building "Hostel"
+  wide 130 high 84 floors 2 bays 5 wall lime+10
+  sign: box 66,40 blue round 4 at 0,-106
+  bunk: line -20,-118 -20,-92 white 3
+  bunk: line 20,-118 20,-92 white 3
+  bunk: line -20,-109 20,-109 white 4
+  bunk: line -20,-96 20,-96 white 4
+  sleeper: oval 3 white x 2 step 0,13 at -14,-114
+  backpacker: person cloth amber lower khaki hairs hair_red at 86,4 size .34
+    pack: box 54,60 forest round 10 at 0,-120 behind
+guest-house : cottage "Guest house"
+  roof: roof-gable w wide rise rise at 0,0-high
+  sign: group at -76,0
+    post: box 5,60 oak at 0,-30
+    board: box 40,28 cream round 2 at 0,-58
+    bed: bed at 1,-48 size .28
+holiday-flat : places/home/balcony "Holiday flat"
+  umbrella: parasol amber at 34,-28 size .7 under balcony
+  palm: tree-palm at -92,0 size 1.6
+holidays : beach "Holidays"
+  palm: tree-palm at -84,66 size 1.7
+  parasol: parasol at 30,82 size 1.15
+  lounger: limb 40,86 82,84 104,64 sky 8
+  towel: poly -40,74 6,74 14,92 -46,92 mix(red;white;.2)
+  ball: oval 10 red at -16,92
+    mark stripes white 3
+  castle: poly -4,0 -4,-16 -12,-16 -12,-10 -20,-10 -20,0 sand-16 at 30,60
+resort : beach "Holiday resort"
+  hotel: building wide 70 high 86 floors 5 bays 5 wall white at 60,48 under ground
+    roof: roof-flat w 70 at 0,-86
+    door size .6
+  pool: blob -20,70 30,60 80,68 70,88 0,92 water edge white thick 5
+  palm: tree-palm at -88,72 size 1.6
+  palm: tree-palm at 108,66 size 1.3
+  hut: group x 2 at -50+i*34,60-i*10
+    wall: box 24,16 oak at 0,-8
+    roof: poly 0,-34 19,-14 both straw
+ferris-wheel : scene "Ferris wheel"
+  air dusk+24
+  leg: limb 0,-14 38,70 steel 7 mirror
+  rim: ring 76,70 red at 0,-14
+  spoke: line 0,0 70,0 steel 2.4 around 12 by 0,0 at 0,-14
+  hub: oval 10 amber at 0,-14
+  cabin: group x 12 at 73*cos(i*30),-14+73*sin(i*30)
+    body: sector 9 180 0 mix(blue;amber;odd(i))
+    roof: poly 0,-12 9,-5 both white
+  tent: poly 0,-36 26,0 both crimson at 92,72
+    mark stripes white 5
+  booth: poly 0,-36 26,0 both teal at -92,72
+    mark stripes white 5
+hiking-trail : path "Hiking trail"
+  peak: mountain at -56,36 size 1.5 under ground
+  post: group at -70,96
+    pole: box 6,80 oak at 0,-40
+    board: poly -22,-9 18,-9 28,0 18,9 -22,9 amber at 4,-72
+  sign: poly -28,0 -18,-9 20,-9 20,9 -18,9 white at -72,46
+    mark bands red 3 .34
+  hiker: person cloth red lower khaki at 24,66 size .3
+shipwreck : sea-scene "Shipwreck"
+  air storm
+  sky: cloud rain_cloud x 3 at -80+i*80,-76 size 1.4
+  bolt: poly 4,-60 -10,-30 0,-30 -8,-4 16,-38 6,-38 14,-60 lemon at -84,6
+  ship: sailing-ship at 6,50 size .74 turn 28
+  rock: rock at 88,56 size 1.9
+  sea: box 260,60 sea-6 at 0,78 wavy 4,12
+  foam: line 0,0 8,-7 16,-2 24,-8 32,0 white 4 x 3 at 34+i*22,58+odd(i)*8
+  plank: box 34,7 oak at -58,72 turn -12
+  man: group at -84,76
+    arm: limb 0,-2 14,-22 skin3 6
+    head: oval 8 skin3
+    hair: sector 8.6 200 170 hair_black
+  barrel: oval 9,7 oak at 14,80
+    mark hoop: box 3,20 iron
+  waves: waves 2 at 0,66
+# ---- more by the way
+exit-door : room "Way out"
+  paint white-6  boards concrete
+  sign: box 96,34 green round 3 at 0,-72
+  runner: group at -22,-60 size .13
+    oval 22 white at 8,-96 edge none
+    limb 0,-70 -10,-20 white 34 edge none
+    limb -10,-20 34,10 18,50 white 20 edge none
+    limb -10,-20 -40,20 -80,20 white 20 edge none
+    limb 4,-62 46,-40 60,-64 white 16 edge none
+  arrow: arrow white len 34 w 7 at 4,-72 edge none
+  jamb: box 78,122 steel-14 at 0,13
+  leaf: box 66,112 forest+12 at 0,17
+  push-bar: box 54,8 steel round 3 at 0,26
+  glass: box 24,28 glass round 2 at 0,-12
+church-tower : church-small "Church tower"
+  @stand
+  @show tower spire clock cross door
+sports-ground : road-plan "Sports ground"
+  lane: box 210,150 brick+12 round 74
+  line: box 196,136 none edge white thick 2 round 68
+  line: box 182,122 none edge white thick 2 round 61
+  field: box 168,108 grass-8 round 54
+    mark stripes grass-16 8
+  mid: line 0,-54 0,54 white 2.4
+  circle: ring 17,15 white edge none
+  goal: box 14,34 none edge white thick 2.4 at 72,0 mirror
+terminus : scene "Terminus"
+  horizon 6
+  hall: building wide 150 high 56 bays 7 wall sandstone at 0,14 under ground
+    no door
+  track: track top 26 low 104
+  buffer: box 74,12 red round 2 at 0,22
+    mark stripes white 6
+  leg: line -24,28 -30,48 iron 5 mirror
+  pad: oval 7 iron at 20,14 mirror
+lighthouse : sea-scene "Lighthouse"
+  rock: blob -130,110! -120,60 -84,44 -30,48 0,74 20,110! stone-10
+  tower: poly 13,-46 22,0 both white at -64,48
+    mark bands red 3
+  tower-up: poly 11,-86 13,-46 both white at -64,48
+  gallery: balcony iron w 34 at -64,-38
+  lamp: box 18,22 lemon at -64,-49
+  roof: poly 0,-78 14,-60 both red at -64,0
+  beam: poly -54,-52 130,-96 130,-24 lemon+20 fade .36 edge none
+  door: blob 5,0! 5,-10 0,-15 both walnut at -64,48
+  ship: ship-small at 74,50 size .7
+rail : view "Rail"                                   # one rail near by on its sleepers, sawn through in front
+  frame: box 240,200 gravel round 22
+    mark speckle gravel-18 60 4
+  sleeper: poly -130,-16+i*52 130,-16+i*52 130,8+i*52 -130,8+i*52 walnut x 4 at 0,-72 round 2
+  foot: poly -62,72 62,72 24,-100 -10,-100 steel-30
+  web: poly -10,40 10,40 10,-100 2,-100 steel-45
+  head: poly -26,36 26,36 16,-100 0,-100 steel+20
+  gleam: line -12,30 4,-100 white 3
+  screw: group x 3 at 58-i*14,30-i*52 mirror
+    bolt: ngon 7-i 6 iron
+  cut: poly 26,34! 26,52! 8,58 8,72 62,80! 62,90! both steel
+desert-caravan : scene "Caravan"
+  air sand+4  earth sand-10  horizon 40
+  sun: sun at 80,-60
+  dune: hill sand-4 at -60,44 size 1.7 under ground
+  camel: camel-far x 3 at -78+i*76,76-i*2
+  rope: line -48,42 -20,56 2,40 brown 2
+  rope: line 28,40 56,54 78,38 brown 2

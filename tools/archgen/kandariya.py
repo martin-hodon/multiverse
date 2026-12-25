@@ -9,9 +9,9 @@
 # the beams on them, the roofs on the beams, the tower on the sanctum's cornice. The entrance faces +z (east, on site).
 #   Numbers are worked here and written as numbers.
 import os, json, math
+from kit import parts_build, write_json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 r4 = lambda v: round(v, 4)
 flat = {"profile": "flat"}
 
@@ -191,5 +191,5 @@ doc = {"name": "Kandariya Mahadeva Temple",
        "_about": "KANDARIYA MAHADEVA, KHAJURAHO (c. 1030): the Nagara temple at its fullest, on its high terrace. The halls in a line from the entrance to the sanctum, each roofed higher than the last under stepped bell-crowned roofs (samvarana), and over the sanctum the TOWER -- a pancharatha shikhara bending in along the rekha to the amalaka and the kalasha, built up of copies of itself (urushringas) tier on tier and spires on its corners: a range of peaks rising to the summit over the god, as Kailasa. Every piece follows the rules it was set out by: the sanctum's walls on the tower's own ratha plan, the copies from the tower's measures, the roofs from their courses.",
        "params": {"detail": 4}, "base": {"height": 0.3, "steps": 1, "stepOut": 0.5, "margin": 2}, "railing": {"type": "stone"},
        "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/kandariya.json"), "w").write(json.dumps(doc, indent=2) + "\n")
+write_json("assets/architecture/kandariya.json", doc, indent=2)
 print(len(build), "parts")

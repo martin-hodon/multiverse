@@ -1,10 +1,10 @@
 # THE FRAUENKIRCHE (Dresden, 1726-43, George Baehr; rebuilt 1994-2005): a chamfered square church, the choir
 # apse to the east, the stone BELL of a dome on its drum (the `bell` profile), a lantern, four corner stair towers.
 import os, json, sys, math
+from kit import parts_build, write_json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 arched = lambda w, sill, spring: {"at": 0, "width": w, "sill": sill, "springing": spring, "head": {"profile": "semicircular"}}
 lower = {"pattern": "1", "width": 2.6, "gap": 0, "pier": 0, "sill": 2.8, "springing": 6.8, "head": {"profile": "semicircular"}}
 upper = {"pattern": "1", "width": 3.0, "gap": 0, "pier": 0, "sill": 2.2, "springing": 11.0, "head": {"profile": "semicircular"}}
@@ -78,4 +78,4 @@ doc = {"name": "Frauenkirche, Dresden",
   "params": {"detail": 4, "W": 42, "C": 8.5, "wallH": 26, "lowH": 9.5, "domeR": 12.2, "drumH": 9, "lanternR": 3.0, "CT": 16.4,
              "_CT": "the corner towers stand on the chamfers' middles"},
   "base": {"height": 1.0, "steps": 4, "stepOut": 0.5, "margin": 5}, "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/frauenkirche.json"), "w").write(json.dumps(doc, indent=2) + "\n")
+write_json("assets/architecture/frauenkirche.json", doc, indent=2)

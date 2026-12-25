@@ -804,9 +804,9 @@ def blackhouse():
     xb, xc = -1.7, 2.6                                # the byre | the kitchen | the closet
     h = House(items="items/")
     # -- the walls: dry stone two metres thick, rounded at the corners, earth-cored; one door for people and beasts
-    #    (a chamfered plan's faces as built: 2 the front, its `at` from its middle running -x), a small window
+    #    (a chamfered plan's faces as built: 2 the front, its `at` from its middle running +x), a small window
     h.add("walls", {"type": "enclosure", "plan": {"rect": [W, D], "chamfer": C}, "thickness": T, "height": H, "openings": [], "at": [at(0, 0, 0)], "glass": False,
-                    "faces": {"2": [opening(1.0, 0.9, 0, 1.6), opening(0.0, 0.4, 1.0, 1.5), opening(-3.8, 0.4, 1.0, 1.5)]}},
+                    "faces": {"2": [opening(-1.0, 0.9, 0, 1.6), opening(0.0, 0.4, 1.0, 1.5), opening(3.8, 0.4, 1.0, 1.5)]}},
           about="dry stone two metres thick, rounded at the corners: the one door, two small windows")
     h.add("roof", {"type": "roof", "form": "hip", "width": 3.8, "length": 11.2, "pitch": 40, "overhang": 0.3, "at": [at(0, H, 0, Q)], "shell": 0.35})
     h.add("interior", {"type": "interior", "plan": {"rect": [2 * xi, 2 * zi], "chamfer": 0.6}, "height": 2.6, "at": [at(0, 0, 0)]})

@@ -21,9 +21,9 @@
 #   void left between solids, so the walk and its walls are read from the stone. Numbers are worked here and written as
 #   numbers.
 import os, json, math
+from kit import parts_build, write_json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 r4 = lambda v: round(v, 4)
 
 # ---------------------------------------------------------------- the oval
@@ -355,6 +355,6 @@ doc = {"name": "Colosseum",
        "site": {"dig": [[r4(-AREND - 0.1), r4(-(RO - S_AR + K - D_) - 0.1), r4(AREND + 0.1), r4(RO - S_AR + K - D_ + 0.1)]],
                 "_dig": "the ground opened under the whole arena (its box: the corners fall under the cavea's paving): the hypogeum is under it, and its stairs come up through the boards"},
        "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/colosseum.json"), "w").write(json.dumps(doc, indent=1) + "\n")
+write_json("assets/architecture/colosseum.json", doc)
 print(len(build), "parts; oval c=%.3f d=%.3f K=%.3f RO=%.3f, facade bays %.2f / %.2f" % (C_, D_, K, RO, bw(0, 0), bw(20, 0)),
       "| rows: run %.3f, rises %.3f %.3f %.3f | arena %.1f x %.1f" % (RUN, R1, R2, R3, 2 * AREND, 2 * (RO - S_AR + K - D_)))

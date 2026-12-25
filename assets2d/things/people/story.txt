@@ -1,0 +1,405 @@
+# BEINGS OF MYTH, TALE AND FAITH.
+god : robed "God (of the Greeks)"                    # on his cloud, the lightning in his hand
+  cloth white hairs hair_grey skin skin2
+  hair: hair-long hairs
+  beard: beard hairs 22
+  hat: laurel
+  toga: blob 24,-140! 27,-100 32,-20! 4,-12! -26,-74 -4,-104! gold
+  arm-r raise 130 bend -10 short 1
+    hand.held: bolt at 0,4 level turn 20
+  arm-l raise 9 bend 4 short 1
+  cloud: cloud at 0,2 size 2.6,1.5
+goddess : robed "Goddess (of the Greeks)"            # wise Athena: helmet, spear, owl's shield
+  cloth white hairs hair_brown skin skin3
+  hair: hair-long hairs
+  belt: belt gold
+  hat: crested-helmet
+  arm-r raise 28 bend -28 short 1
+    hand.held: spear at -12.1,13.2 turn 0 size 0.908 level behind
+  arm-l raise 20 bend -10 short 1
+    hand.held: round-board gold bronze at 0,0 size 0.413
+crested-helmet : group
+  with color bronze, plume red
+  crest: blob 0,-50 -20,-58 -10,-80 0,-84 10,-80 20,-58 plume teeth 2,17
+  dome: blob 0,-64 17,-56 21,-38! 0,-41 both color shaded 14
+  rim: line -21,-38 0,-42 21,-38 color-25 2.4
+angel : robed "Angel"
+  cloth white hairs hair_blond skin skin2
+  hair: hair-long hairs
+  halo: ring 20,16 gold at 0,-212 size 1,.36
+  wing: wing-open wings white tips cloud len 96 at 14,-128 turn -34 mirror behind
+  belt: belt gold
+  no arm-l arm-r
+  hands: praying-hands sleeve white
+devil : person "Devil"
+  cloth crimson lower crimson-10 skin red-10 shoes black hairs hair_black
+  head worry -5 smile 2 brows black iris yellow
+    ear: ear-tip red-16 at 17,-24 mirror
+  horns: horns-devil red-20 at 0,-151 under hair
+  wing: bat-wing crimson-25 len 86 at 14,-130 mirror behind
+  beard: beard-point
+  tail: limb 8,-80,6 50,-56,5 56,-20,4 78,-26,3 red-10 behind
+  tail-tip: poly 0,-9 16,0 0,9 4,0 red-10 at 76,-27 turn -14 behind
+  arm-r raise 34 bend -34
+    hand.held: trident at -19,12.7 turn 0 size 0.891 level behind
+ear-tip : group
+  with color red
+  leaf 19,6 color turn -24
+beard-point : group
+  with color hair_black
+  chin: poly 0,8 5,-5 0,-7 both color
+  tash: blob 0,-15 5,-15.5 13,-18 6,-11.5 0,-12.8 both color thick 1.4
+demon : devil "Demon"
+  cloth violet-30 lower violet-40 skin violet+10 girth 1.2
+  ear: none
+  horns violet-40 size 1.4,1.25 by 0,10
+  wing violet-30
+  fangs: fangs at 0,-151
+  beard: none
+  tail violet+10
+  tail-tip violet+10
+  arm-r raise 60 bend -60
+    hand.held: flame-candle glow_r 0 at -0.031,4 size 1.5 level
+ghost : group "Ghost"
+  sheet: blob 0,-108! -6,-108 -34,-92 -42,-46 -50,2 -40,12 -28,2 -14,14 0,2 14,14 28,2 40,12 50,2 42,-46 34,-92 6,-108 0,-108! ice shaded 10
+  arm: limb 34,-62,18 54,-70,16 66,-60,10 ice mirror
+  eye: oval 5.6,9 black at 13,-74 mirror
+  mouth: oval 6.5,10 black at 0,-46
+reaper : robed "Grim Reaper"
+  cloth black skin bone
+  head: skull-front at 0,-151 size 1
+  hair: none
+  hat: hood-deep
+  arm-r raise 30 bend -30
+    hand.held: scythe at 65.0,-54.7 turn 180 flip size 1.1 level behind
+hood-deep : group                                    # shades the face
+  with color black
+  cowl: blob 0,-60 20,-52 28,-28 24,-4 30,12 0,18 both color under head
+  rim: limb -4,8 -18,-8 -22,-28 -13,-47 0,-53 13,-47 22,-28 18,-8 4,8 color wide 9
+witch : robed "Witch"
+  cloth violet-30 hairs hair_grey skin mix(skin2;lime;.35)
+  hair: hair-long hairs
+  hat: pointed-hat
+  head
+    nose: blob -1,-21! 8,-12 3,-10 -2,-13 skin-8 thick 1.6
+    wart: oval 1.2 skin-35 at 4,-14 edge none
+  shawl: blob 9,-148! 28,-138 25,-112 0,-100 both black under head
+  arm-r raise 30 bend -30
+    hand.held: broom-witch at 0,5 level behind
+  cat: cat-front at -52,0
+broom-witch : staff
+  up 74 down 58 wood oak
+  brush: blob -4,down! 4,down! 13,down+20 10,down+38! -10,down+38! -13,down+20 straw
+  tie: box 12,5 brown at 0,down+6 round 1
+cat-front : group                                    # sitting, facing us, black
+  with color black+6, iris lime
+  tail: limb 12,-6,6 26,-8,5 26,-26,4 color
+  body: blob 0,-40 11,-32 17,0! both color
+  ear: poly 2,-54 13,-68 14,-48 color mirror
+  head: oval 14,12 color at 0,-46
+  eye: oval 2.6 iris at 5.6,-48 mirror edge none
+  pupil: oval .8,2.2 black at 5.6,-48 mirror edge none
+  nose: oval 1.6,1.1 pink at 0,-43 edge none
+wizard : robed "Wizard"
+  cloth blue-10 hairs white skin skin2
+  hat: pointed-hat blue-10 gold
+  beard: beard hairs 40
+  mark stars: star 5 5 .45 gold x 5 at -20+mod(i*17;40),-60+i*11 on top.body edge none
+  belt: belt gold
+  arm-r raise 34 bend -34
+    hand.held: staff up 76 at 0,5 level behind
+      orb: star 13 8 .45 sky+20 at 0,-84
+      crystal: oval 7 sky shine at 0,-84
+  arm-l raise 60 bend -40
+    hand.held: sparks at 0,14
+sparks : group                                       # of magic
+  star: star 7-i 4 .3 gold x 5 at 12*cos(i*140),12*sin(i*140) thick 1.2
+fairy : person "Fairy"
+  cloth mint lower mint hairs hair_red skin skin2
+  hair: hair-bun hairs
+  wing: leaf 78,24 sky+45 turn -36 blunt at 10,-126 mirror behind fade .72
+  wing: leaf 56,18 sky+45 turn 26 blunt at 10,-116 mirror behind fade .72
+  legs: skirt leaf flare 34
+    hem teeth 7,9
+  top: dress leaf
+  hat: circlet
+  ear: ears-pointed at 0,-151 under hair
+  arm-r raise 100 bend -14 short 1
+    hand.held: wand at 0,4 level turn 30
+wand : group
+  stick: limb 0,10,3 0,-34,3 walnut
+  star: star 11 5 .45 gold at 0,-40
+  spark: star 4 4 .3 yellow x 3 at 14+i*4,-52+i*13 thick 1
+elf : person "Elf"
+  cloth leaf lower brown shoes olive-20 hairs hair_blond skin skin1
+  hair: hair-long hairs
+  ear: ears-pointed at 0,-151
+  hat: circlet silver leaf
+  tunic: poly 20,-98 27,-62 both leaf shaded 14
+  belt: belt
+  cape: cape forest 96 34 behind
+  arm-r raise 60 bend 0
+    hand.held: longbow at 0,5 level
+      string: line -16,-72 -16,72 grey 1.6
+      shaft: none
+      tip: none
+dwarf : person "Dwarf"                               # short, broad, bearded, with his pickaxe
+  cloth crimson lower brown shoes brown-30 hairs hair_red skin skin2 girth 1.7
+  size 1,.66
+  head size 1.35,2.04
+  beard: beard hairs 26 size 1.35,2.04
+  hat: gnome-hat red size 1.35,2.04
+  hair: none
+  belt: belt brown brass 1.7
+  arm-l wide 20
+  arm-r raise 34 bend -34 wide 20
+    hand.held: pick-tool at -46,24 size 1.6,2.3 level behind
+gnome-hat : group
+  with color red
+  cone: blob 0,-34 21,-38! 15,-60 6,-82! -4,-84 -14,-60 -21,-38! color shaded 14
+  band: limb -20,-38 0,-34 20,-38 color-18 wide 7
+goblin : child "Goblin"
+  cloth brown lower olive-20 shoes brown-30 hairs hair_black skin lime-25
+  hair: none
+  head worry -5 smile 2.2 iris yellow
+    ear: leaf 34,10 skin-8 turn -20 at 15,-24 mirror
+    nose: blob -2,-22! 2,-22! 7,-11 0,-9 -4,-13 skin-10 thick 1.6
+  fangs: fangs at 0,-151 size 1.3
+  belt: belt
+  arm-l raise 30 bend 20 short 1
+  arm-r raise 50 bend -60 short 1
+    hand.held: dagger at 0.043,5 size 0.459 level
+      no plinth
+troll : person "Troll"
+  cloth walnut lower brown-20 shoes olive hairs forest skin olive girth 1.75
+  top: shirt cloth girth
+  legs: loin walnut olive
+  head size 1.45,1.3 worry -4 smile -1 by 0,12
+    ear: oval 8,10 skin-8 at 19,-22 mirror
+    nose: blob 0,-26 5,-22 8,-12 0,-8 both skin-12 thick 1.6
+    tusk: poly -2,0 2,0 1,-7 tooth at 5,-9 mirror thick 1.1
+  hair: hair-spikes hairs size 1.45,1.3 by 0,12
+  arm-l wide 26 short 1 raise 16
+  arm-r wide 26 short 1 raise 34 bend 0
+    hand size 1.5
+      held: club-spiked at 0,5 level behind
+loin : group                                         # bare legs under a hide
+  with color walnut, skin olive
+  leg: limb 18,-84,34 17,-30,26 17,-6,22 skin mirror
+  foot: blob 2,0! 34,0! 34,-8 22,-15 6,-14 skin mirror
+  hide: poly 36,-104 40,-64 0,-58 both color teeth 5,14
+club-spiked : group
+  body: blob -5,20! 5,20! 9,-20 15,-56 0,-66 -15,-56 -9,-20 walnut
+  spike: poly 0,-4 11,0 0,4 iron x 3 at 10+i*1.6,-20-i*16 mirror thick 1.4
+giant : group "Giant"                                # the houses reach to his shins, the clouds to his shoulders
+  @stand
+  man: person at 0,0
+    cloth brown lower olive-15 shoes brown-30 hairs hair_brown skin skin2 girth 1.3
+    beard: beard hairs 14
+    tunic: poly 27,-98 32,-68 both brown shaded 14
+    belt: belt leather-20 brass 1.3
+    arm-l raise 40 bend 88 over tunic
+    arm-r raise 30 bend 0
+      hand.held: tree-fir at 0,30 size 1,1.2 behind level
+  cloud: cloud at -58,-150 size 1.1
+  cloud: cloud at 66,-168 size .9
+  house: house-small x 2 at -78+i*32,0 size (.6-i*.08)*1.5
+  church: church-small at 74,0 size .4
+  tree: tree-round x 3 at 46+i*52-i*i*2,0 size .26
+mermaid : group "Mermaid"
+  with skin skin2, tail_c teal
+  body: person at 0,0
+    cloth skin2 lower teal hairs hair_red skin skin2
+    hair: hair-long hairs
+    legs: none
+    top: blob 9,-147! 24,-140 21,-118 19,-94! both skin2
+    shell: sector 9 200 -190 violet+20 at 9,-119 mirror
+    arm-l short 1 raise 30 bend 40 over top sleeve skin2
+    arm-r short 1 raise 120 bend 20 sleeve skin2
+  tail: blob -20,-98! 0,-93 20,-98! 25,-66 14,-28 26,-4 48,-6! 40,10! 20,14 -4,-8 -14,-34 -24,-64 tail_c
+    mark scales: tiles tail_c 9 4
+  fin: blob 0,0! 18,-26 44,-32! 34,-6 40,16! 16,14 tail_c-14 at 42,3 turn 8
+unicorn : equine "Unicorn"
+  coat white mane pink hoof gold belly white
+  head.horn: leaf 46,5 gold turn -84 at 8,-10
+    mark band: line -2,-5 2,5 gold-25 1.6 x 5 at 7+i*8,0
+hydra : beast "Hydra"                                # many heads on long necks
+  coat olive belly lime+30 long 104 deep 52 leg 40 limb 26 w 14 hoof olive-30
+  neck 34,-10,30 74,-20,20 100,-62,14
+  head r 11 long 26 snout 12 drop 4 muzzle none iris red
+    ear-near: none
+    ear-far: none
+    crest: poly -12,-6 -20,-20 -4,-13 4,-20 6,-9 olive-24
+  more: hydra-neck at 26,-18 turn (i-1)*-34-22 x 3 behind tone i*-7-4
+  tail: limb 4,10,24 -44,30,18 -88,14,11 -104,-22,3 coat
+hydra-neck : group                                   # with its head at the end
+  with coat olive, iris red
+  neck: limb 0,0,28 34,-26,19 26,-66,15 48,-92,13 coat
+  head: beast-head at 50,-92
+    r 11 long 26 snout 12 drop 4
+    ear-near: none
+    ear-far: none
+    crest: poly -12,-6 -20,-20 -4,-13 4,-20 6,-9 olive-24
+centaur : equine "Centaur"
+  coat walnut mane black
+  neck 36,-2,40 42,-30,26
+  head: none
+  mane: none
+  man: person at 50,74
+    skin skin3 cloth skin3 hairs hair_brown
+    hair: hair-long hairs
+    beard: beard hairs 6
+    top: blob 9,-147! 25,-140 22,-116 17,-92! both skin3
+    crease: line 4,-121 12,-119 18,-124 skin3-25 1.6 mirror under head
+    waist: blob 0,-102 17,-101 20,-88 0,-80 both walnut shaggy 3,22 edge none under head
+    legs: none
+    arm-r short 1 raise 90 bend 0 sleeve skin3 over head
+      hand.held: longbow at 0,5 level pull 98
+    arm-l short 1 raise 76 bend 158 over head sleeve skin3
+chimera : cat-like "Chimera"                         # a lion, a goat's head on the back, a snake for a tail
+  coat tan belly cream
+  goat: goat-neck at -10,-12 behind
+  mane: oval 34,36 walnut at 46,-24 scallop 4,14 under far-front
+  tail: none
+  snake: limb -46,-8,9 -82,-4,9 -92,-36,8 -66,-56,8 -78,-80,8 leaf behind
+  snake-head: beast-head at -78,-80 turn 200 flipv
+    coat leaf r 8 long 15 snout 8 drop 2 iris red
+    ear-near: none
+    ear-far: none
+goat-neck : group
+  neck: limb 0,6,26 6,-30,17 white
+  head: beast-head at 8,-34
+    coat white r 10 long 24 snout 10 drop 6
+    horn: horn walnut 34 at horns
+    beard: leaf 16,4 white turn 100 at 18,9
+dragon : cat-like "Dragon"
+  coat forest+4 belly gold+16 hoof black long 112 deep 50 leg 40 limb 24 w 13 iris amber claw ivory
+  neck 34,-8,38 62,-40,26 60,-82,20
+  head r 15 long 38 snout 17 drop 5 nose forest-20
+    whiskers: none
+    ear-near: horn beige 34 curl .8 at -5,-9 turn -40
+    ear-far: horn beige-14 34 curl .8 at 3,-11 turn -28 behind
+    flame-back: leaf 70,26 flame at 44,8 turn 6 fat .7 blunt wavy 3,8 behind
+    flame: leaf 44,13 yellow at 46,9 turn 6 fat .75 blunt edge none behind
+  tail: limb 4,4,26 -40,30,18 -88,24,11 -112,-12,4 coat
+  tail-tip: poly 0,-14 28,0 0,14 6,0 red at -164,-26 turn -104
+  mark plates: line -10,0 10,0 gold-6 2 x 9 at 52+i*2,-90+i*11
+  spike: leaf 16,11 red x 5 at -48+i*17,-22-abs(i-2)*-1 turn -112 behind
+  neck-spike: leaf 13,9 red x 4 at 34+i*4,-44-i*14 turn -160 behind
+  wing-far: bat-wing red-22 len 112 at 24,-18 turn 66 flip behind
+  wing: bat-wing red len 118 at 14,-16 turn 40 flip
+monster : group "Monster"                        # furry, one-eyed, harmless enough
+  @stand
+  with coat violet
+  horn: horn-cow beige 24 9 at 26,-122 mirror
+  leg: limb 20,-20,24 20,-6,24 coat mirror
+  foot: blob 4,0! 44,0! 42,-10 24,-14 8,-10 coat-14 mirror
+  arm: limb 44,-78,20 70,-54,17 74,-26,15 coat mirror
+  claw: poly -4,0 4,0 0,11 beige x 3 at 68+i*6,-20 mirror thick 1.2
+  body: blob 0,-136 34,-126 52,-84 52,-30 34,-10 0,-6 both coat shaggy 5,40
+  belly: oval 30,30 coat+30 at 0,-40 edge none
+  eye: oval 17 white at 0,-100
+  iris: oval 8 lime at 0,-98
+  pupil: oval 4 black at 0,-98
+  mouth: blob -30,-72! 0,-66 30,-72! 20,-50 0,-46 -20,-50 wine-20
+    mark tooth: poly -5,-3 5,-3 0,10 tooth x 5 at (i-2)*11,-69
+vampire : person "Vampire"
+  cloth black lower black hairs hair_black skin mix(skin1;ice;.6)
+  top: jacket cloth white crimson
+  hair: widow-peak
+  head worry -3
+  fangs: fangs at 0,-151
+  cape: blob 12,-148! 30,-140 52,-20! 26,-28 0,-20 both black behind
+  lining: blob 12,-146! 28,-136 44,-28! 24,-34 0,-28 both crimson behind over cape
+  collar: poly 8,-146 24,-138 34,-176 18,-160 crimson mirror under head
+widow-peak : group
+  cap: blob 0,-52 14,-49 20,-37 19,-24! 14,-36 0,-31! both hair_black
+zombie : person "Zombie"
+  cloth olive+20 lower grey-30 shoes brown-30 hairs hair_black skin mix(lime;grey;.55)
+  hair: hair-spikes hairs
+  head smile -1 iris white brows black
+    eyes ring slate
+    stitch: line -8,-34 6,-37 black 1.3
+    stitch: line 0,-2.5 0,2.5 black 1.2 x 3 at -5+i*4,-35-i
+  tear: poly 0,0 8,3 3,14 -5,6 skin at -10,-116
+  tear: poly 0,0 9,2 6,16 -3,10 skin at 9,-54
+  arm-l raise 84 bend -10
+  arm-r raise 78 bend 14
+werewolf : person-side "Werewolf"
+  skin slate cloth crimson lower navy shoes slate-20 girth 1.2 lean 14
+  leg-near raise 30 bend 40
+  leg-far raise -14 bend 34
+  trunk
+    head: none
+    hat: wolf-head at 2,-62
+    top.body teeth 2.4,30
+    arm-near raise 50 bend 54 short 1
+    arm-far raise 74 bend 30 short 1
+    ruff: oval 17,14 slate at 0,-52 shaggy 5,16 under arm-near
+  tail: tail-bushy slate at -10,-92 behind
+wolf-head : beast-head                               # howling, its teeth bare
+  coat slate r 15 long 28 snout 13 drop 5 iris yellow turn -24
+  ear-near: ear-cat coat slate at -6,-10 turn -104
+  ear-far: ear-cat coat slate at 2,-12 turn -84 behind
+  tooth: poly -2,0 2,0 0,6 tooth x 3 at 16+i*6,9 thick 1
+nymph : person "Nymph"                               # of the spring, among reeds and water lilies
+  cloth mint+20 hairs hair_brown skin skin3
+  hair: hair-long hairs
+  wreath: oval 3 pink x 7 at (i-3)*5.6,-190-6*cos((i-3)*28) thick 1.2 scallop .8,5
+  legs: gown mint+20
+  top: dress mint+20
+  arm-l short 1 raise 50 bend 10
+  arm-r short 1 raise 40 bend 60 over top
+  pool: oval 84,16 water at 0,4
+  waves: line -9,0 0,-3 9,0 white 1.6 x 4 at -54+i*34,2+odd(i)*7
+  lily: star 9 7 .5 white x 2 at -50+i*104,2-i*4
+  reed: line 0,0 -2,-70 olive 3 x 3 at 62+i*9,2 turn i*4
+  spike: oval 3.6,11 brown x 3 at 60+i*13,-68+i*3
+santa : person "Santa Claus"
+  cloth red lower red shoes black hairs white skin skin1 girth 1.5
+  top: coat red hem 66 flare 40 girth 1.5
+  hem: box 82,10 white at 0,-68 round 5
+  front: box 9,72 white at 0,-108 round 4
+  belt: belt black gold 1.55
+  beard: beard hairs 24
+  hair: none
+  hat: santa-hat
+  arm-l: arm-fur raise 34 bend -20 flip at -31,-139
+  arm-r: arm-fur raise 130 bend -20 at 31,-139
+  sack: sack-tied tan at -62,-28 size 0.682 behind
+arm-fur : arm                                        # a white fur cuff
+  wide 18 skin black
+  turn.fur: none
+santa-hat : group
+  with color red
+  cap: blob -18,-40! -14,-62 4,-74 26,-60 34,-34! 24,-42 18,-40! color
+  band: box 42,10 white round 5 at 0,-40
+  pom: oval 6 white at 34,-33 scallop 1.4,8
+st-nicholas : bishop "St Nicholas"
+  hairs white
+  chasuble red
+  hat red
+  beard: beard hairs 26
+  arm-l raise 40 bend -10
+    hand.held: gift at 0,14 turn 50
+easter-bunny : group "Easter bunny"
+  @stand
+  with fur beige
+  ear: leaf 62,11 fur turn -80 blunt at 7,-100 mirror
+  inner: leaf 46,6 pink turn -80 blunt at 8,-104 mirror edge none
+  foot: oval 18,8 fur at 20,-7 mirror
+  body: blob 0,-74 22,-60 32,-28 24,-4 0,-2 both fur
+  belly: oval 18,24 fur+40 at 0,-28 edge none
+  head: oval 27,24 fur at 0,-88
+  cheek: oval 9,7 white at 6,-78 mirror thick 1.4
+  tooth: box 8,8 white at 0,-68 round 1 thick 1.2
+  nose: oval 4,2.8 pink at 0,-84 thick 1.4
+  eye: eye 4 at 11,-94 mirror
+  whisker: line 14,-79 32,-84+i*7 grey-20 1.2 x 2 mirror
+  basket: easter-basket at 0,-20
+  arm: limb 27,-52,11 28,-32,10 18,-24,9 fur mirror
+easter-basket : group
+  handle: arc 22,30 180 180 at 0,0 wicker 4
+  egg: oval 7,9 mix(red;sky;rnd(i)) x 5 at (i-2)*8,-3-odd(i)*4
+  bowl: blob -26,0! 26,0! 20,22 0,24 -20,22 wicker
+    mark weave: mesh wicker-28 5

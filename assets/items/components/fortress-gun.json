@@ -1,0 +1,217 @@
+{
+ "kind": "item",
+ "name": "Fortress gun",
+ "category": "component",
+ "_about": "a garrison gun on its truck carriage, its muzzle to +x: an iron barrel l long, stepped wooden cheeks, four trucks standing on their rims (components/cannon has them lying flat)",
+ "params": {
+  "l": 2.9,
+  "bore": 0.15
+ },
+ "materials": {
+  "metal": "iron",
+  "wood": "oak"
+ },
+ "parts": [
+  {
+   "id": "barrel",
+   "type": "lathe",
+   "material": "metal",
+   "at": [
+    "-l * 0.4",
+    "bore * 3.2",
+    0,
+    0,
+    0,
+    -90
+   ],
+   "profile": [
+    [
+     "bore * 1.6",
+     0
+    ],
+    [
+     "bore * 1.7",
+     "l * 0.05"
+    ],
+    [
+     "bore * 1.5",
+     "l * 0.06"
+    ],
+    [
+     "bore * 1.3",
+     "l * 0.55"
+    ],
+    [
+     "bore * 1.35",
+     "l * 0.57"
+    ],
+    [
+     "bore * 1.05",
+     "l * 0.9"
+    ],
+    [
+     "bore * 1.3",
+     "l * 0.96"
+    ],
+    [
+     "bore * 1.25",
+     "l"
+    ]
+   ]
+  },
+  {
+   "id": "cascabel",
+   "type": "sphere",
+   "material": "metal",
+   "r": "bore * 0.7",
+   "at": [
+    "-l * 0.47",
+    "bore * 3.2",
+    0
+   ]
+  },
+  {
+   "id": "cheek",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    "l * 0.5",
+    "bore * 1.5",
+    "bore * 0.7"
+   ],
+   "at": [
+    "-l * 0.2",
+    "bore * 1.75",
+    "bore * 1.45"
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "cheek step",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    "l * 0.24",
+    "bore * 0.8",
+    "bore * 0.7"
+   ],
+   "at": [
+    "-l * 0.07",
+    "bore * 2.8",
+    "bore * 1.45"
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "bed",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    "l * 0.44",
+    "bore * 0.6",
+    "bore * 2.6"
+   ],
+   "at": [
+    "-l * 0.2",
+    "bore * 1.4",
+    0
+   ]
+  },
+  {
+   "id": "hind truck",
+   "type": "lathe",
+   "material": "wood",
+   "at": [
+    "-l * 0.36",
+    "bore * 0.95",
+    "bore * 2.1",
+    0,
+    90,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     "-bore * 0.3"
+    ],
+    [
+     "bore * 0.95",
+     "-bore * 0.3"
+    ],
+    [
+     "bore * 0.95",
+     "bore * 0.3"
+    ],
+    [
+     0,
+     "bore * 0.3"
+    ]
+   ],
+   "sides": 14,
+   "mirror": "z"
+  },
+  {
+   "id": "hind axle",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    "bore * 0.5",
+    "bore * 0.5",
+    "bore * 4"
+   ],
+   "at": [
+    "-l * 0.36",
+    "bore * 0.95",
+    0
+   ]
+  },
+  {
+   "id": "fore truck",
+   "type": "lathe",
+   "material": "wood",
+   "at": [
+    "-l * 0.04",
+    "bore * 1.1",
+    "bore * 2.1",
+    0,
+    90,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     "-bore * 0.3"
+    ],
+    [
+     "bore * 1.1",
+     "-bore * 0.3"
+    ],
+    [
+     "bore * 1.1",
+     "bore * 0.3"
+    ],
+    [
+     0,
+     "bore * 0.3"
+    ]
+   ],
+   "sides": 14,
+   "mirror": "z"
+  },
+  {
+   "id": "fore axle",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    "bore * 0.5",
+    "bore * 0.5",
+    "bore * 4"
+   ],
+   "at": [
+    "-l * 0.04",
+    "bore * 1.1",
+    0
+   ]
+  }
+ ]
+}

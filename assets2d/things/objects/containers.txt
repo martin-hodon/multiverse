@@ -1,0 +1,363 @@
+# CONTAINERS. Kinds: vessel-round, barrel-stand, pail-wood, sack-tied, strap-buckle, wickerwork, slab
+
+# ---- jars, jugs and bottles
+amphora : vessel-round "Amphora" terracotta+8 mouth 15 high 158 dip .3
+  @note a two-handled transport amphora, its pointed toe set in sand
+  @3d items/tableware/amphora
+  @stand
+  ear: ear-handle color h 46 out 24 girth 10 at 14,-138 behind mirror
+  body 15,-158! 13,-146 14,-112 42,-88 36,-46 8,-6! 0,-4
+  sand: blob -78,4! -40,-10 0,-16 40,-10 78,4! sand
+pithos : vessel-round "Pithos" terracotta+22 mouth 40 high 166 dip .24 inside_c terracotta-30
+  @note a huge Minoan storage jar with raised rope bands and lug handles
+  @3d items/tools/pithos
+  @stand
+  body 40,-166! 40,-152 76,-104 66,-46 38,0! 0,8
+    mark rope: arc 74,12 180 0 terracotta 6 at 0,-124
+    mark rope: arc 78,12 180 0 terracotta 6 at 0,-84
+    mark rope: arc 66,12 180 0 terracotta 6 at 0,-40
+  lug: ring 8,3.6 terracotta+10 x 3 at (i-1)*46,-116+odd(i)*6 size 1,.8
+canopic-jar : vessel-round "Canopic jar" ivory-4 mouth 34 high 104
+  @note an Egyptian calcite jar whose lid is the human head of Imsety
+  @stand
+  body 34,-104! 42,-92 40,-54 28,0! 0,5
+  no hollow rim
+  back: blob 0,-162 26,-154 36,-126 36,-100! both blue
+    mark stripes: bands gold 9 .4
+  face: oval 18,23 skin3 at 0,-124
+  brow: blob -20,-128! -22,-150 0,-158 22,-150 20,-128! 0,-146 blue
+    mark band: arc 22,18 180 180 gold 3 at 0,-128
+  eye: eye r 2.4 at 7,-126 mirror
+  lid: line 3,-128 11,-128 black 2 mirror
+  nose: line 0,-124 0,-117 skin3-24 2
+  lips: line -4,-111 4,-111 rose-20 2.4
+ming-vase : vessel-round "Porcelain vase" white mouth 17 high 152 dip .3 inside_c silver_grey
+  @note a Chinese blue-and-white porcelain vase, front view
+  @stand
+  body 17,-152! 12,-136 54,-108 50,-62 22,-18 30,0! 0,6
+    mark band: box 140,4 blue-10 at 0,-104
+    mark band: box 140,4 blue-10 at 0,-34
+    mark leaf: line -60+i*15,-104 -52+i*15,-128 -45+i*15,-104 blue-10 3 x 8
+    mark panel: arc 5,11 180 180 blue-10 2.6 x 6 at -28+i*11,-10
+    mark vine: line -60,-60 -34,-80 -8,-52 18,-78 44,-54 66,-76 blue-10 3
+    mark leaf: leaf 13,6 blue-10 x 6 at -44+i*17,-74+odd(i)*14 turn -40+odd(i)*80
+    mark flower: oval 5 blue-10 around 6 by 7,0 at 6,-86
+    mark flower: oval 5 blue-10 around 6 by 7,0 at 38,-52
+    mark flower: oval 5 blue-10 around 6 by 7,0 at -36,-54
+storage-jar : vessel-round "Storage jar" rust-10 mouth 42 high 118 gloss 1
+  @note a glazed earthenware crock with a lid
+  @3d items/tools/storage-jar
+  @stand
+  ear: ring 9,5 cream-10 at 56,-98 mirror behind
+  body 42,-118! 58,-92 54,-40 38,0! 0,7
+    mark glaze: blob -70,-130 70,-130 70,-72 44,-66 28,-84 10,-60 -10,-82 -28,-64 -46,-84 -70,-70 cream-10
+  no hollow rim
+  lid: lid-dome cream-6 r 44 h 22 knob_c cream-10 at 0,-118
+milk-churn : vessel-round "Milk churn" steel+12 mouth 26 high 158 dip .24
+  @note a tall steel churn with a narrow neck, mushroom lid and two bar handles
+  @stand
+  ear: limb 50,-104 66,-116 66,-86 50,-80 steel-10 7 mirror behind
+  body 26,-158! 26,-140 52,-112! 52,0! 36,9 0,12
+    mark band: arc 52,11 180 0 steel-30 3 x 2 step 0,42 at 0,-62
+    mark band: arc 52,11 180 0 steel+40 3 x 2 step 0,42 at 0,-58
+  no hollow rim
+  lid: lid-dome steel+18 r 34 h 20 knob_c steel at 0,-152
+bottle : bottle "Bottle" glass ice-4
+  @note a stoppered glass bottle, half full
+  @3d items/tableware/bottle
+  @stand
+  no label
+  body: blob 9,-160! 9,-128 w*.9,-94 w,-78 w,-10 w*.92,0! both glass shaded
+    mark drink: box 90,66 water+36 at 0,-33
+    mark top: oval 28,6 water+56 at 0,-66
+  cap 20,20 cork at 0,-164
+wine-bottle : bottle "Wine bottle" bottle-26
+  @note a dark green wine bottle with a foil capsule and a blank label
+  @stand
+  body: blob 10,-150! 11,-116 24,-94 w,-80! w,-6 w*.92,0! both glass shaded
+  cap 23,40 wine at 0,-140
+  ring: box 25,7 wine-14 round 2 at 0,-122
+  label at 0,-46
+  frame: box 42,38 none edge gold thick 1.4 at 0,-46
+  grape: oval 3.6 wine edge none x 3 step 7,0 at -7,-60
+  grape: oval 3.6 wine edge none x 2 step 7,0 at -3.5,-54
+  grape: oval 3.6 wine edge none at 0,-48
+  line: line -14,-40 14,-40 grey 1.6 x 2 step 0,6
+canteen : group "Water canteen"
+  @note a soldier's round tin canteen in a canvas cover, cork on a chain, leather sling
+  @stand
+  strap: limb -54,-70 -58,-118 -34,-154 34,-154 58,-118 54,-70 brown 12
+  neck: box 24,18 steel at 0,-124
+  cork: box 16,18 cork at 0,-138
+  chain: ring 4.6,2.4 steel x 6 at 12+i*3.4,-138+i*6
+  body: oval 62 khaki at 0,-60 shaded shine
+    mark seam: ring 57,55.4 khaki-24
+    mark ring: ring 40,38 khaki-16
+    mark ring: ring 22,20 khaki-16
+  tab: box 18,22 brown round 3 at 54,-88 mirror
+  buckle: box 11,9 none edge brass thick 3 at 54,-90 mirror
+wineskin : group "Wineskin"
+  @note a leather wine skin (bota) with a horn spout and a cord
+  @stand
+  cord: limb 0,-128 -46,-138 -62,-90 -44,-14 red 7
+    mark twist: stripes white 9 .4
+  body: blob 0,-112 14,-104 34,-62 62,-24 44,0! both leather-6 shaded shine
+    mark stitch: line 0,-118 -30,-62 -56,-22 -40,-4! 40,-4! 56,-22 30,-62 0,-118 leather+34 1.6
+  neck: box 26,12 black round 2 at 0,-114
+  spout: poly 7,-142 12,-120 both bone
+  cap: box 16,14 black round 2 at 0,-146
+  eye: oval 5 brass at -46,-10
+
+# ---- wood and wicker
+barrel : barrel-stand "Barrel"
+  @note a staved oak barrel with iron hoops
+  @3d items/furniture/barrel
+  bung: oval 6 black+10 at 12,-80
+cask : group "Cask"
+  @note a cask lying on its wooden cradle, a brass tap in its head
+  @3d items/furniture/cask
+  @stand
+  block: poly 30,0 24,-26 both walnut at 46,-4 mirror
+  body: group turn -90 at 78,-68
+    barrel: barrel-stand at 0,0
+  tap: group at -88,-66
+    pipe: limb 6,-4 -16,-4 -16,14 brass 9
+    key: limb -10,-18 10,-18 brass 6
+    stem: box 5,12 brass at 0,-12
+bucket : pail-wood "Bucket"
+  @note a staved wooden bucket with an iron bail handle
+  @3d items/tools/bucket
+  @stand
+  handle: handle-arch iron w 92 h 66 at 0,-76 behind
+  lug: box 14,20 iron at 47,-74 mirror behind
+carrying-pole : group "Carrying pole"
+  @note a bamboo shoulder pole with two wooden water buckets on ropes
+  @3d items/tools/carrying-pole
+  @stand
+  rope: line 64,-138 28,-70 straw-20 3 mirror
+  rope: line 64,-138 100,-70 straw-20 3 mirror
+  pole: limb -104,-134,13 0,-148,12 104,-134,13 bamboo
+    mark joint: line -80+i*40,-160 -80+i*40,-116 bamboo-30 2 x 5
+  pail: pail-wood size .8 at 64,-6 mirror
+basket : vessel-round "Basket" wicker mouth 62 high 84 dip .2 gloss 0 inside_c brown
+  @note a round wicker market basket with a tall arched handle
+  @3d items/tools/basket
+  @stand
+  handle: handle-arch wicker w 122 h 86 girth 13 at 0,-60 behind
+  body 62,-84! 44,0! 30,7 0,9
+    mark weave: wickerwork 8 9
+  no rim
+  fruit: oval 15 mix(red;yellow;odd(i)) x 4 at -36+i*23,-92-odd(i)*4 shine
+  fruit: oval 15 lime at -8,-84 shine
+  front: arc 62,12 180 0 wicker-16 6 at 0,-82
+crate : slat-box "Crate" oak n 3 w 116 h 80 deep 34
+  @note an open slatted wooden crate
+  @3d items/tools/crate
+  @stand
+  mark grain oak-20 2 on front
+hamper : slab "Picnic hamper" wicker w 122 h 74 deep 40
+  @note a lidded wicker hamper with leather straps
+  @3d items/tools/hamper
+  @stand
+  mark weave: wickerwork 8 9 on front
+  mark weave: wickerwork 8 4 on side
+  lid: slab wicker+8 w 128 h 18 deep 42 at 0,-74
+    mark weave: wickerwork 2 10 on front
+  handle: handle-arch leather w 46 h 24 girth 8 at 14,-104
+  strap: poly -5,0 5,0 32,-24 22,-24 leather x 2 step 60,0 at -30,-92
+  strap-front: strap-buckle leather len 50 girth 11 x 2 step 60,0 at -30,-92
+treasure-chest : slab "Treasure chest" walnut+8 w 116 h 62 deep 34
+  @note an iron-bound chest, lid open, heaped with gold coins and gems
+  @stand
+  lid: blob -40,-72! -38,-116 -14,-136 70,-136 96,-112 92,-78! walnut behind
+    mark inside: blob -26,-70! -24,-108 -6,-122 64,-122 82,-106 80,-70! walnut-30
+  band: box 10,62 iron at 46,-31 mirror
+  top color gold-20
+  heap: blob -56,-62! -40,-78 -6,-90 40,-92 72,-88 90,-80! 58,-62! gold
+    mark coin: oval 8,4.6 gold+24 edge gold-34 thick 1.4 x 24 at -44+mod(i;8)*17+floor(i/8)*4,-68-floor(i/8)*10
+  gem: ngon 9 6 crimson at -10,-86 shine
+  gem: ngon 8 6 green at 30,-92 shine
+  lock: box 22,26 gold round 2 at 0,-48
+  hole: line 0,-52 0,-44 black 4
+  coin: oval 11,6 gold x 4 at -70+i*44+floor(i/2)*22,4-odd(i)*7
+trunk : slab "Steamer trunk" teal-20 w 124 h 82 deep 32
+  @note a barrel-top travel trunk with wooden slats, brass corners and a blank paper label
+  @stand
+  lid: blob -62,-80! -58,-104 -30,-120! 4,-136 60,-134 94,-114 94,-100! 62,-80! teal-10 behind
+  front-lid: blob -62,-80! -56,-108 -24,-120 24,-120 56,-108 62,-80! teal-16
+  slat: box 124,8 oak-8 x 3 step 0,32 at 0,-76
+  slat-up: box 9,110 oak-8 at 30,-58 mirror
+  corner: poly 0,0 -20,0 0,-20 gold at 62,0 mirror
+  corner: poly 0,0 -18,0 0,20 gold at 62,-78 mirror
+  lock: box 18,20 gold round 2 at 0,-76
+  hole: line 0,-79 0,-73 black 3
+  label: poly 0,0 34,-5 36,14 2,18 paper at 0,-36
+  handle: box 12,24 leather round 4 at 78,-58
+jewellery-box : slab "Jewellery box" mahogany w 128 h 54 deep 30
+  @note an open wooden box lined with red velvet, a mirror in its lid, pearls spilling out
+  @stand
+  lid: poly -30,-70 88,-70 98,-150 -22,-150 mahogany behind
+  lining: poly -18,-76 78,-76 86,-142 -12,-142 crimson behind over lid
+  glass: poly -2,-86 66,-86 72,-132 4,-132 ice behind over lining
+  top color crimson-24
+  ring: ring 9,6 gold at -2,-66
+  gem: oval 5 blue at -2,-76
+  pearl: oval 4.6 cream x 7 at 22+i*7,-58+i*8-floor(i/5)*2
+  pearl: oval 4.6 cream x 7 at 6+i*8,2+abs(i-3)*-1.4+3
+  plate: box 14,18 gold round 2 at -10,-28
+  hole: line -10,-31 -10,-25 black 3
+
+# ---- boxes and parcels
+cardboard-box : slab "Cardboard box" card w 122 h 108 deep 40
+  @note a closed cardboard box sealed with tape
+  @stand
+  mark tape: poly -8,-106 8,-106 50,-136 34,-136 card+24 on top
+  tape: box 16,18 card+24 at 0,-99 edge none
+  mark flap: poly 74,-118 86,-126 86,-94 74,-86 card+10 on side
+  sign: box 18,24 none edge card-34 thick 2 at 36,-24
+  arrow: line 36,-16 36,-32! 31,-27! 36,-32! 41,-27 card-34 2
+gift-box : slab "Gift box" red w 104 h 84 deep 32
+  @note a dotted box tied with a ribbon and a big bow
+  @stand
+  mark dots: spots white 6 3 on front
+  mark dots: spots white 6 3 on side
+  ribbon: box 17,84 amber at 0,-42
+  lid: slab red+6 w 112 h 18 deep 34 at 0,-80
+    mark ribbon: box 17,30 amber on front at 0,-9
+    mark ribbon: poly -9,-16 9,-16 44,-42 26,-42 amber on top
+    mark ribbon: poly -46,-24 80,-24 80,-32 -40,-32 amber on top
+  bow: bow amber size 3.4 at 16,-114
+parcel : slab "Parcel" card w 118 h 66 deep 42
+  @note a brown-paper parcel tied with string, stamps and a blank label
+  @stand
+  string: line -14,0 -14,-66 28,-91 cream 4
+  bow: bow cream-6 size 2 at 6,-80
+  seal: oval 8 crimson at -38,-48
+  stamp: box 14,16 mix(blue;red;i) x 2 step 20,0 at -44,-20 edge white thick 2.4
+  label: box 42,22 paper at 32,-18
+    mark line: line -14,-5 14,-5 grey 1.6 x 3 step 0,5
+shopping-bag : slab "Shopping bag" card+6 w 88 h 100 deep 26
+  @note a kraft-paper carrier bag with twisted handles, bread and greens in it
+  @stand
+  loaf: limb 6,-90,22 24,-146,20 caramel behind
+  leaf: leaf 60,20 leaf-odd(i)*14 x 4 turn -120+i*18 at 50,-96 behind
+  handle-far: handle-arch leather w 42 h 34 girth 5 at 30,-112 behind
+  top color card-34
+  greens: leaf 40,18 leaf x 3 turn -110+i*22 at 44,-98
+  roll: limb 0,-98,20 10,-130,20 caramel
+  bag-front: box 88,20 card+6 at 0,-90
+  handle: handle-arch leather w 44 h 36 girth 5 at -8,-90
+sack : sack-tied "Sack" card+10
+  @note a full burlap sack tied at the neck
+  @3d items/tools/sack-standing
+  mark weave: mesh color-10 14 .8 on body
+  end: limb 10,-88 30,-76 26,-60 brown 7
+pouch : sack-tied "Drawstring pouch" leather tie_c sand
+  @note a leather pouch gathered by a drawstring cord
+  end: limb 0,-88,5 -20,-46,5 sand mirror
+  bead: oval 6 sand at 21,-44 mirror
+purse : group "Purse"
+  @note a kiss-lock coin purse with a brass frame
+  @stand
+  body: blob 0,-92 66,-88 80,-40 60,-4 0,2 both purple-10 shaded
+    mark dots: spots amber 6 2
+  frame: blob -76,-86 -60,-104 0,-108 60,-104 76,-86 60,-88 0,-94 -60,-88 brass
+  clasp: limb 2,-108 8,-126 brass 6 mirror
+  ball: oval 7 brass at 7,-128 mirror shine
+
+# ---- bags and cases
+backpack : group "Backpack"
+  @note a hiking rucksack with a lid, front pocket and side straps
+  @stand
+  strap: limb 50,-140,16 74,-110,18 72,-30,14 navy mirror
+  loop: ring 15,8 navy at 0,-156
+  body: blob -58,0! -60,-90 -52,-140 0,-152 52,-140 60,-90 58,0! orange shaded
+    mark foot: box 130,24 navy at 0,-6
+  side: box 14,46 navy round 5 at 62,-48 mirror
+  lid: blob -56,-92! -54,-136 0,-152 54,-136 56,-92! 0,-84 orange+6
+    mark stitch: line -48,-96 -46,-130 0,-142 46,-130 48,-96 orange+50 2
+  pocket: box 76,52 orange+20 round 8 at 0,-46
+  zip: line -30,-64 30,-64 iron 3
+  strap-front: strap-buckle navy metal iron len 34 at 24,-108 mirror
+satchel : group "Satchel"
+  @note a leather school satchel with a flap, two buckled straps and a handle
+  @stand
+  handle: handle-arch leather-10 w 44 h 24 girth 9 at 0,-124
+  sling: limb -76,-60 -70,-118 0,-140 70,-118 76,-60 leather-14 7 behind
+  body: box 150,86 leather+6 round 8 at 0,-44 shaded
+  flap: blob -76,-124! 76,-124! 78,-46! 0,-38 -78,-46! leather+14
+    mark stitch: line -68,-116! 68,-116! 70,-54 0,-46 -70,-54 -68,-116! leather+44 1.8
+  strap: strap-buckle len 80 girth 12 at 36,-90 mirror
+saddlebag : group "Saddlebag"
+  @note a pair of leather saddlebags joined by a yoke, laid out flat
+  yoke: box 60,42 leather-20 round 4 at 0,-134
+  bag: group x 2 step 92,0 at -46,0
+    fringe: line (i-6)*5,0 (i-6)*5,12 leather+10 3 x 13
+    body: poly 38,-90 38,-4 both leather round 9 shaded
+    flap: blob -42,-134! 42,-134! 42,-74 0,-50 -42,-74 leather+8
+      mark stitch: line -36,-126! 36,-126! 36,-76 0,-57 -36,-76 -36,-126! leather+40 1.6
+    band: box 84,12 leather-14 at 0,-130
+    strap: strap-buckle leather-16 len 56 girth 12 at 0,-76
+briefcase : group "Briefcase"
+  @note a rigid leather attache case, front view
+  @stand
+  with color chocolate
+  handle: handle-arch walnut-20 w 50 h 28 girth 10 at 0,-114
+  body: box 172,108 color round 8 at 0,-56 shaded
+    mark band: box 172,20 color+14 at 0,-46
+    mark stitch: box 160,96 none edge color+40 thick 1.6 round 6
+  clasp: box 22,13 brass round 2 at 52,-90 mirror
+  lock: box 18,13 brass round 2 at 0,-90
+handbag : group "Handbag"
+  @note a structured leather handbag with a top handle and a clasp flap
+  @stand
+  with color crimson
+  handle: handle-arch color w 74 h 50 girth 11 at 0,-100
+  ring: box 14,8 brass at 37,-98 mirror
+  body: poly 60,-94 72,0 both color round 7 shaded
+  flap: blob -60,-94! 60,-94! 60,-72 30,-56 0,-48 -30,-56 -60,-72 color+8
+    mark stitch: line -54,-86! 54,-86! 54,-74 0,-54 -54,-74 -54,-86! color+44 1.6
+  clasp: box 24,17 brass round 4 at 0,-52
+  knob: oval 5 brass-20 at 0,-52
+suitcase : slab "Suitcase" leather+16 w 134 h 108 deep 20
+  @note a vintage leather suitcase with two straps and corner caps
+  @3d items/tools/suitcase
+  @stand
+  handle: handle-arch walnut w 50 h 26 girth 10 at 6,-112
+  seam: line -66,-54 66,-54 leather-14 3
+  corner: poly 0,0 -24,0 0,-24 walnut-10 at 66,0 mirror
+  corner: poly 0,0 -24,0 0,24 walnut-10 at 66,-107 mirror
+  strap: poly -7,0 7,0 25,-12 11,-12 walnut x 2 step 62,0 at -31,-108
+  strap-front: strap-buckle walnut len 108 girth 14 x 2 step 62,0 at -31,-108
+    frame at 0,34
+    prong at 0,-38
+  lock: box 16,12 brass round 2 at 14,-90 mirror
+wallet : wallet "Wallet" walnut
+  @note a folded leather wallet, cards and a note peeping out
+  @stand
+  no clasp button
+  note: box 86,50 mint-20 at -8,-40 under front
+    mark ring: ring 14,11 mint+10
+  card: box 56,38 blue round 4 at 24,-32 under front
+    mark band: box 80,7 navy at 0,-6
+  card-gold: box 56,34 gold round 4 at 0,-24 under front
+sleeping-bag : group "Sleeping bag"
+  @note a rolled sleeping bag with two compression straps
+  @stand
+  body: box 104,108 blue round 5 at 26,-54 shaded
+    mark quilt: bands blue+14 6 .1
+  end: oval 40,54 blue at -26,-54
+  lining: oval 31,43 straw at -26,-54
+  roll: arc 7+i*6,9+i*8.4 330 40+i*20 blue-6 4 x 4 at -26,-54
+  strap: box 12,110 black x 2 step 40,0 at 20,-54
+  buckle: box 17,13 iron round 2 x 2 step 40,0 at 20,-62
+jerrycan : slab "Jerrycan" moss-20 w 104 h 130 deep 24
+  @note a pressed-steel fuel can with three handles and a clamp cap
+  @stand
+  mark rib: box 88,114 none edge moss-36 thick 3 round 6 on front at 0,-65
+  rib: limb -32,-100 32,-30 moss-4 9 mirror
+  seam: line -52,-64 52,-64 moss-40 2
+  handle: handle-arch moss-20 w 20 h 14 girth 7 x 3 step 22,0 at 4,-136
+  bar: limb 0,-150 52,-150 moss-10 9
+  cap: box 22,16 moss-24 round 3 at -34,-144
+  clamp: line -26,-148 -14,-136 steel 4

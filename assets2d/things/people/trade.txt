@@ -1,0 +1,185 @@
+# BUYING, SELLING, OWING, USING MACHINES: people of trade and technics.
+
+vendor : person "Vendor"
+  skin skin4 cloth lemon lower brown hairs hair_black
+  over: apron leaf
+  hat: straw-brim
+  arm-r raise 128 bend 10
+  stall: group at 0,0
+    crate: group x 3 at (i-1)*58,-62
+      fruit: oval 8 mix(red;orange;i/2) x 5 at (i-2)*10,-20-odd(i)*4
+      box: box 54,20 pine round 2 at 0,-8
+    counter: box 184,52 oak at 0,-26
+    mark planks oak-22 9
+shop-assistant : person "Shop assistant"
+  skin skin2 cloth teal lower grey-40 hairs hair_brown
+  tag: box 13,8 white round 1 at 10,-126 thick 1.3
+  hair: hair-long hair_brown
+  arm-l: arm-up held bag-shop
+shop-assistant-man : person "Shop assistant (man)"
+  skin skin5 cloth teal lower grey-40 hairs hair_black
+  tag: box 13,8 white round 1 at 10,-126 thick 1.3
+  arm-r: arm-up held bag-shop
+customer : person "Customer"
+  skin skin1 cloth orange lower denim hairs hair_brown
+  beard: beard hair_brown len 2
+  arm-l: arm-down held bag-shop
+  arm-r: arm-up held card-held
+customer-woman : person "Customer (woman)"
+  skin skin4 cloth rose hairs hair_black
+  hair: hair-long hair_black
+  legs: skirt navy
+  arm-l: arm-down held bag-shop
+    hand.thing color teal
+  arm-r: arm-up held card-held
+customers : group "Customers"
+  @stand
+  third: person at 64,-8 size .9 skin skin5 cloth lemon hairs hair_black
+    hair: hair-curly
+    arm-r: arm-down held bag-shop
+  first: customer at -64,-8 size .9
+    no arm-r
+  second: customer-woman
+    no arm-r
+merchant : person "Merchant"
+  skin skin3 cloth cream lower chocolate hairs hair_black girth 1.12
+  over: vest wine band none
+  beard: beard hair_black len 4
+  arm-l: arm-up held beam-scale
+    fore.hand.thing by 4.3,7.4 size 0.365
+  arm-r: arm-down held sack-held
+supplier : person "Supplier"
+  skin skin4 cloth khaki lower brown hairs hair_black
+  hat: flat-cap brown
+  arm-l: arm-carry over crate
+  arm-r: arm-carry over crate
+  crate: group at 0,-100
+    fruit: oval 8 mix(red;leaf;i/4) x 5 at -22+i*11,-17-odd(i)*4
+    box: box 66,34 pine
+    mark slat: line -33,0 33,0 pine-30 2 x 2 step 0,11 at 0,-5
+millionaire : suit "Millionaire"
+  skin skin2 cloth black tie gold hairs hair_grey girth 1.1
+  tash: moustache hair_grey at 0,-151
+  hat: brimmed-hat black high 24
+  arm-l: arm-down held sack-held
+    hand.thing.sign flip
+  arm-r: arm-down held sack-held
+investor : suit "Investor"
+  skin skin5 cloth forest tie amber hairs hair_black
+  arm-l raise 48 bend 100 over top
+  arm-r: arm-up held plant-money
+shareholder : costume "Shareholder"
+  skin skin2 cloth navy hairs hair_blond
+  hair: hair-bun hair_blond
+  arm-l: arm-carry over share
+  arm-r: arm-carry over share
+  share: share-paper at 0,-102 size .5
+broker : person "Broker"
+  skin skin1 cloth white lower grey-50 hairs hair_red
+  tie: poly 0,-142 5,-108 0,-100 both red
+  over: vest grey-50 band none
+  arm-l: arm-phone over hair
+  arm-r: arm-front held chart-tablet over over
+debtor : person "Debtor"
+  skin skin3 cloth grey lower brown hairs hair_black
+  head smile -.8
+  arm-l raise 34 bend 18
+  arm-r raise 34 bend 18
+  pocket: poly -6,0 6,0 5,18 -5,18 white turn 40 at -20,-84
+  pocket: poly -6,0 6,0 5,18 -5,18 white turn -40 at 20,-84
+  chain: limb 14,-14 30,-4 44,-10 52,-12 iron 4
+  ball: oval 20 iron at 66,-20 shaded
+    sign: text "€" 22 white bold
+creditor : group "Creditor"
+  @stand
+  giver: suit at -64,0 skin skin2 cloth navy hairs hair_grey
+    arm-r raise 62 bend 0
+      hand.money: wad-held size .8 at 0,6 turn 62
+  taker: person at 74,0 skin skin4 cloth green lower brown hairs hair_black
+    arm-l raise 26 bend 0
+pocket-money : child "Pocket money"
+  skin skin1 cloth sky hairs hair_red
+  arm-l: arm-up held coin
+    fore.hand.thing by 6,10.4 size 0.6
+    fore.hand.thing.sign flip
+  arm-r: arm-front held piggy over top
+  freckle: oval 1 hair_red x 3 step 4,1 at 8,-165 edge none
+bidder : person "Bid"
+  skin skin3 cloth lilac lower navy hairs hair_brown
+  hair: hair-bob hair_brown
+  arm-r raise 160 bend 12
+    hand.paddle: paddle-number at 0,6 turn 148
+complaint : person "Complaint"
+  skin skin4 cloth crimson lower denim hairs hair_black
+  hair: hair-bob hair_black
+  head smile -.9
+    brow: line 4,-28 8,-30 12,-32 hair_black 2 mirror
+  arm-l: arm-up held mug-broken
+    fore.hand.thing by 0,3 size .19
+  arm-r: arm-front held receipt over top
+    fore.hand.thing by -0.707,-0.715 size 0.246 turn -74
+  say: speech-bubble w 60 h 40 tx -22 ty 35 flip at 62,-196 size 0.896
+    mark: text "!" 32 red bold
+sponsor : suit "Sponsor"
+  skin skin2 cloth slate tie lime hairs hair_blond
+  cheque: group at 0,-94
+    paper: box 128,54 mint round 2
+    line: line -54,6 14,6 ink 2.4 x 2 step 0,12
+    sum: text "10 000" 18 navy bold at 0,-12
+  arm-l over cheque raise 40 bend 0
+  arm-r over cheque raise 40 bend 0
+competition : group "Competition"                    # a tug-of-war of two in business clothes
+  @stand
+  rope: limb -92,-122 0,-118 92,-122 straw-20 5
+  knot: poly 9,-118 0,-94 -9,-118 red
+  left: tug-man skin4 navy navy hairs hair_black at -78,0
+  right: tug-man skin1 crimson crimson hairs hair_blond at 78,0 flip
+caller : person "Caller"
+  skin skin5 cloth amber lower navy hairs hair_black
+  hair: hair-bun hair_black
+  arm-r: arm-phone over hair
+  wave: arc 12+i*8 80 -40 blue 3 x 3 at 48,-184
+photographer : person "Photographer"
+  skin skin3 cloth grey-30 lower khaki hairs hair_black
+  over: vest khaki band none
+  hair: hair-bob hair_black
+  strap: line -14,-146 0,-116 14,-146 black 3
+  camera: camera-held at 0,-108
+  arm-l raise 28 bend 78 over camera
+  arm-r raise 28 bend 78 over camera
+programmer : at-computer "Programmer"
+  skin skin2 cloth forest hairs hair_brown
+  man.specs: glasses
+  man.beard: beard hair_brown len 2
+  code: speech-bubble w 60 h 40 tx -22 ty 35 at 64,-150 size 0.995
+    word: text "</>" 24 blue bold
+user : at-computer "User"
+  skin skin4 cloth sky hairs hair_black
+user-woman : at-computer "User (woman)"
+  skin skin1 cloth rose hairs hair_red
+  man.hair: hair-long
+hacker : at-computer "Hacker"
+  skin skin2 cloth grey-50 lid black
+  man.hair: none
+  man.hat: hood-up grey-46 at 0,-151
+  man.mask: blob 0,-30 17,-31 18,-20 8,-18 0,-22 both black at 0,-151
+  man.eyes: eye 2.5 white at 7,-175 mirror
+  lock: padlock at 0,-92 size 0.188
+target-group : group "Target group"
+  target: ring 96-i*36,78-i*36 red edge none x 3 at 0,-92
+  left: person at -44,0 size .8 skin skin4 cloth teal hairs hair_black
+  right: person at 44,0 size .8 skin skin1 cloth lemon hairs hair_red
+    hair: hair-long hair_red
+  middle: person at 0,8 size .88 skin skin3 cloth navy lower grey-30 hairs hair_brown
+tug-man : person-side                                # leaning back, both hands on the rope at y -120
+  lean -18
+  leg-near raise 34 bend 8
+  leg-far raise -4 bend 26
+  collar: poly 2,-53 9,-51 6,-42 white under head on trunk
+  arm-near raise 54 bend 14
+  arm-far raise 72 bend 4
+hood-up : group                                      # a pullover's hood over the head, its strings hanging
+  with color grey
+  back: blob 0,-62 17,-54 26,-34 24,-10 15,6! 0,10 both color-12 under head
+  front: blob 0,-62! 17,-54 25,-34 23,-10 10,4! 15,-14 17,-28 11,-39 0,-43! color mirror
+  string: line 9,5 8,26 white 2 mirror

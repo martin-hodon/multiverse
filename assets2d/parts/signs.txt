@@ -1,0 +1,206 @@
+# SIGNS AND MEASURES: arrows, ticks, cards, letters, notes on a chart, clocks, scales. Their middle is the origin.
+
+arrow : group                                        # points right, from the origin, `len` long
+  with color red, len 60, w 8
+  body: poly 0,-w/2 len-w*1.8,-w/2 len-w*1.8,-w*1.4 len,0 len-w*1.8,w*1.4 len-w*1.8,w/2 0,w/2 color
+arrow-round : group                                  # a circle's part with a head at its end
+  with color green, r 40, span 270, start -60, w 10
+  band: sector r+w/2 span span start start inner r-w/2 color
+  head: poly w*1.7,0 0,w*2 w*-1.7,0 color at r*cos(start+span),r*sin(start+span) turn start+span
+arrow-head : group                                   # the head of a drawn way, pointing right, its tip at 14,0
+  with color white
+  head: poly 14,0 -6,-13 -6,13 color
+cross : group                                        # crossed out
+  with color red, r 20
+  limb 0-r,0-r r,r color r*.36
+  limb r,0-r 0-r,r color r*.36
+tick : group
+  with color green
+  line -12,0 -3,10 14,-12 color 6
+sign-card : group
+  with color paper, ink red, tall 120, away 46, base 0
+  with sign "?"
+  with before " "
+  with after " "
+  card: box 170,170 color round 16
+  line: line -66,46 66,46 sky-10 2.4
+  left-letter: text before 72 grey+35 at 0-away,22
+  right-letter: text after 72 grey+35 at away,22
+  glyph: text sign tall ink bold at 0,46-tall*.36+base
+tile-letter : group                                  # a wooden letter tile, 50 square
+  with wood pine, ink ink, sign "A"
+  block: box 50,50 wood round 7
+  mark shade: box 60,8 wood-18 at 0,23
+  letter: text sign 34 ink bold at 0,-2
+speech-bubble : group                                # the tip of its tail at tx,ty; what is said stands in its middle
+  with color white, w 100, h 64, tx -30, ty 58
+  body: fused
+    tail: poly -22,h*.3 2,h*.3 tx,ty color
+    cloud: box w,h color round 22
+music-note : group                                   # an eighth: its head at the origin; n 2: a pair joined
+  with color ink, n 1, high 52, flag 1
+  stem: line 7.5,-2 7.5,-high color 3.4 x n step 36,0
+  beam: poly 6,-high-1 45,-high-1 45,-high+9 6,-high+9 color edge none if n-1
+  flag: blob 7,-high! 14,-high+14 24,-high+24 20,-high+40! 18,-high+28 7,-high+18! color edge none if flag*(2-n)
+  head: oval 9.5,7 color turn -20 x n step 36,0 edge none
+stave : group                                        # five lines, 10 apart, the middle one at the origin's height
+  with ink ink, w 190
+  line: line -w/2,(i-2)*10 w/2,(i-2)*10 ink 1.8 x 5
+  end: line w/2,-20 w/2,20 ink 3
+clef : group                                         # the treble clef, on a stave
+  with ink ink
+  line 1,8 -8,6 -7,-6 5,-6 9,5 1,14 -12,10 -13,-6 2,-22 7,-36 1,-42 -4,-30 4,24 1,33 -7,32 ink 3.6
+  dot: oval 3.4 ink at -6,30 edge none
+axes : group                                         # two arrows from their corner at the origin
+  with ink ink, w 150, h 120, grid 1
+  grid: line w*(i+1)/6,0 w*(i+1)/6,-h*.92 sky 1.2 x 5 if grid
+  grid: line 0,-h*(i+1)/5 w*.92,-h*(i+1)/5 sky 1.2 x 4 if grid
+  across: arrow ink len w w 3.4 at 0,0 edge none
+  up: arrow ink len h w 3.4 at 0,0 turn -90 edge none
+cell-table : group                                   # `rows` of `cols` cells, its middle at the origin, the first row the head
+  with color paper, head sky, ink ink, w 180, h 140, rows 5, cols 4
+  back: box w,h color
+  row: box w,h/rows head at 0,-h/2+h/rows/2 edge none
+  line: line -w/2,-h/2+h/rows*(i+1) w/2,-h/2+h/rows*(i+1) ink 1.8 x rows-1
+  line: line -w/2+w/cols*(i+1),-h/2 -w/2+w/cols*(i+1),h/2 ink 1.8 x cols-1
+  frame: box w,h none edge ink
+compass-rose : group                                 # 160 across; way_to: the direction meant, in degrees from north
+  with way_to 0, lit red
+  ring: ring 74,66 brass
+  dial: oval 66 paper edge none
+  small: poly 0,-48 8,-8 0,0 -8,-8 slate+30 x 4 at 0,0 turn 45+i*90
+  point: poly 0,-62 11,-11 0,0 -11,-11 slate x 4 at 0,0 turn i*90
+  way: poly 0,-94 17,-52 6,-54 6,0 -6,0 -6,-54 -17,-52 lit turn way_to
+  pin: oval 8 brass
+week-strip : group                                   # the week, Monday first; day: the one meant (0 none)
+  with day 1, n_lit 1
+  board: box 214,70 white round 8
+  head: box 214,18 slate round 6 at 0,-34
+  cell: box 25,30 plastic round 4 x 7 at -87+i*29,4
+  lit: box 27,34 red round 4 x n_lit at -87+(day-1+i)*29,4
+  dot: oval 4 ink x 7 at -87+i*29,4 edge none
+  loop: limb 0,-8 0,8 iron 4 x 2 at -60+i*120,-44
+month-leaf : group                                   # a month's sheet: its number and what the month brings
+  with band_c blue, back ice, month "1"
+  sheet: box 130,150 white round 5 at 0,6
+  head: box 140,40 band_c round 4 at 0,-60
+  number: text month tall 32 white bold at 0,-60
+  loop: limb 0,-8 0,8 iron 5 x 2 at -36+i*72,-82
+  field: box 114,92 back at 0,22 thick 1.6
+  thing: none at 0,60
+year-ring : group                                    # the year as a wheel of its four seasons; `far` parts of twelve lit
+  with far 0, start 0
+  season: sector 80 90 -90+i*90 mix(leaf;amber;i/3) x 4
+  winter: sector 80 90 -90 ice
+  spring: sector 80 90 0 pink+8
+  summer: sector 80 90 90 leaf+8
+  autumn: sector 80 90 180 autumn
+  month: line 0,0 0,-80 white 2 x 12 spin 30
+  heart: oval 26 white
+  lit: arc 90 far*30 -90+start*30 red 9 if far
+rule-line : group                                    # a measured length `len`, with its end marks
+  with len 100, color navy
+  line -len/2,0 len/2,0 color 3.4
+  line len/2,-8 len/2,8 color 3.4 mirror
+  poly len/2,0 len/2-11,-6 len/2-11,6 color mirror edge none
+iron-weight : group                                  # a weight with its figure, 90 high, on the origin
+  with color iron, mass "1 kg" tall 22
+  knob: oval 15,12 color+8 at 0,-78
+  neck: box 16,16 color at 0,-64
+  body: blob 18,-60! 38,-52 40,0! both color shaded 12
+  figure: text mass tall tall white bold at 0,-24
+stop-watch : clock-hours                              # with its knobs
+  rim steel-20
+  button: box 14,16 steel-20 round 2 at 0,-66 behind
+  button: box 9,14 steel-20 round 2 at 44,-50 turn 42 behind
+number-card : group                                  # a figure on a card, 150 wide
+  with band_c navy, figure "7" tall 70
+  card: box 150,120 white round 8
+  figure: text figure tall tall band_c bold
+unit-plate : group                                   # a plate with a unit's sign, under the thing measured
+  with unit "m"
+  plate: box 80,34 navy round 8
+  sign: text unit tall 24 white bold
+ruler-plain : group                                    # `parts` marks along 180
+  with parts_ 10
+  body: box 184,30 sun round 2
+  tick: line 0,-15 0,-15+8+6*not(mod(i;5)) ink 2 x parts_+1 at -86+i*172/parts_,0
+dot-set : group                                      # so many dots in rows of `across`, `lit` of them red
+  with dots 12, across 4, lit 0, gap 26
+  dot: oval gap*.36 grey+14 x dots at (mod(i;across)-(across-1)/2)*gap,floor(i/across)*gap
+  lit: oval gap*.36 red shine x lit at (mod(i;across)-(across-1)/2)*gap,floor(i/across)*gap if lit
+sum-line : group                                     # an example with one figure picked out: a sign b = c; pick: 0, 1 or 2
+  with sum_c slate, pick 0, a "8" sign_ "+" b "5" c "13"
+  lit: box 44+max(0;pick-1)*26,54 amber round 8 at -88+pick*80+max(0;pick-1)*20,0 edge none
+  first: text a tall 44 sum_c bold at -88,0
+  mark-sign: text sign_ tall 40 sum_c bold at -48,0
+  second: text b tall 44 sum_c bold at -8,0
+  equals: text "=" tall 40 sum_c bold at 34,0
+  third: text c tall 44 sum_c bold at 92,0
+fraction-sign : group                                # three quarters written as a fraction
+  with top_c slate, low_c slate
+  top: text "3" 70 top_c bold at 0,-42
+  bar: line -36,0 36,0 slate 8
+  low: text "4" 70 low_c bold at 0,46
+beam-scale : group                                   # scales; tip_: how far the right side sinks
+  with tip_ 0
+  post: line 0,-50 0,60 brass 8
+  foot: box 70,10 brass round 3 at 0,64
+  beam: group turn tip_ at 0,-50
+    bar: line -60,0 60,0 brass-10 7
+  string: line -22,44 0,0! 22,44 grey 2 at -60,-50-tip_*1.05
+  string: line -22,44 0,0! 22,44 grey 2 at 60,-50+tip_*1.05
+  pan: sector 26 180 0 brass+8 at -60,-4-tip_*1.05 size 1,.5
+  pan: sector 26 180 0 brass+8 at 60,-4+tip_*1.05 size 1,.5
+  knob: oval 7 brass at 0,-50
+pie : group                                          # a cake cut in so many parts, `lit` of them in colour
+  with cuts 4, lit 1, color red, rest cream, r 70
+  whole: oval r rest
+  part: sector r r span 360/cuts start -90+i*360/cuts color x lit
+  cut: line 0,0 r*cos(i*360/cuts-90),r*sin(i*360/cuts-90) slate 2.6 x cuts
+sign-ball : oval                                     # the ball of the pictures of place: over, under, in, beside a box
+  r 15  color red  shine
+heart : group                                        # its middle at the origin
+  with color red, r 10
+  blob 0,-r*.6! r*.3,-r r*.72,-r*1.03 r*1.1,-r*.7 r*1.08,-r*.12 r*.62,r*.55 0,r*1.1! both color shine
+cross-latin : group                                  # its middle at the crossing
+  with color gold, len 20
+  poly 0,-len*.62 len*.13,-len*.62 len*.13,-len*.13 len*.5,-len*.13 len*.5,len*.13 len*.13,len*.13 len*.13,len 0,len both color
+clock-hours : group                                   # a round clock; `from-h` to `to-h`: the hours in colour
+  with rim navy, hour 9, minute 0, begin 0, hours 0, slice amber, r 60
+  case: oval r rim
+  face: oval r*.86 white thick 1.6
+  slice: sector r*.8 hours*30 begin*30-90 slice edge none if hours
+  tick: line 0,r*-.8 0,r*-.68 ink 3 x 12 spin 30
+  hour-hand: limb 0,0 0,r*-.42 ink r*.09 turn hour*30+minute/2
+  minute-hand: limb 0,0 0,r*-.64 ink r*.06 turn minute*6
+  pin: oval r*.07 red edge none
+dial-ring : group                                    # marks round a rim, long ones every fifth
+  with r 60, n 60, color ink, long 7
+  tick: line r,0 r-long*.5,0 color 1.2 x n spin 360/n
+  tick: line r,0 r-long,0 color 2 x 12 spin 30
+thermometer-tube : group                             # on a board, 150 high; warm: how full (0 .. 1), color: of the spirit
+  with warm .5, color red, board white
+  board: box 58,170 board round 10
+  tick: line 12,0 22,0 slate 2.4 x 11 at 0,-66+i*11
+  tube: box 14,130 glass round 7 at 0,-14
+  fill: box 7,114*warm+18 color edge none at 0,57-57*warm
+  bulb: oval 14 color shine at 0,60
+warm-scale : thermometer-tube                        # with its figures
+  figure: text "50" 13 slate at -18,-66
+  figure: text "25" 13 slate at -18,-38
+  figure: text "0" 13 slate at -18,-11
+male-female : group                                  # the signs of Mars and Venus
+  with color blue, male 1
+  ring: ring 12,8.5 color
+  arrow: line 8,-8 20,-20 color 3.6 if male
+  point: line 11,-20 20,-20 20,-11 color 3.6 if male
+  stem: line 0,11 0,28 color 3.6 if not(male)
+  bar: line -7,20 7,20 color 3.6 if not(male)
+moon-star : group                                    # the crescent and star of Islam
+  with color gold
+  moon: blob 24,-32! 0,-40 -28,-28 -40,0 -28,28 0,40 24,32! 2,25 -9,13 -13,0 -9,-13 2,-25 color
+  star: star 15 5 .4 color at 20,0 turn 18
+star-david : group
+  with color blue
+  triangle: line 0,-46! 40,23! -40,23! 0,-46! 40,23! color 9 x 2 spin 180

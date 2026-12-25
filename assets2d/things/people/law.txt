@@ -1,0 +1,360 @@
+# THE LAW AND THOSE WHO BREAK IT.
+judge : person "Judge"                               # high behind the bench, the gavel raised
+  cloth black hairs white skin skin2
+  hair: wig
+  specs: glasses
+  top: coat cloth hem 60 flare 30
+  bands: poly 0,-146 7,-124 1,-124 white mirror
+  sash: poly 9,-148 17,-146 20,-94 12,-94 crimson mirror
+  over: desk-front mahogany
+  scales: beam-scale at 0,-46 size .52
+  arm-l over over raise 30 bend 75
+  arm-r over over raise 42 bend -70
+    hand.held: gavel-tool at 0,6 level
+judge-woman : judge "Woman judge"
+  skin skin4
+  specs: none
+gavel-tool : group
+  handle: limb 0,10,4 0,-14,4 walnut
+  head: box 30,15 walnut at 0,-20 round 3
+  ring: box 3,16 gold at 9,-20 mirror thick 1.2
+lawyer : person "Lawyer"                             # in court: the gown, papers, a pleading hand
+  cloth navy lower navy hairs hair_black skin skin5
+  top: jacket cloth white white
+  gown: poly 14,-148 27,-138 32,-34 17,-34 black mirror
+  arm-l raise 60 bend -40 sleeve black
+  arm-r over top raise 24 bend 84 sleeve black
+    hand.held: file-folder at 2,8 level
+lawyer-woman : lawyer "Woman lawyer"
+  skin skin2 hairs hair_red
+  hair: hair-bun hairs
+  legs: skirt cloth
+file-folder : group
+  with color beige
+  tab: box 14,6 color-10 at -9,-20 round 2
+  sheet: box 34,38 paper at 2,-3 turn 3
+  cover: box 38,38 color round 2
+  seam: line -13,-6 13,-6 color-35 1.4 x 3 step 0,6
+jury : group "Jury"                                  # twelve in two rows behind the rail
+  row: crowd-head n0 i*3+3 x 6 at (i-2.5)*46,-62
+  bench: box 290,12 walnut at 0,-24
+  row: crowd-head n0 i*3+16 x 6 at (i-2.5)*46,-10
+  front: box 290,50 walnut-6 at 0,48
+  panel: box 40,34 walnut-22 x 6 at (i-2.5)*47,50 thick 1.6 round 2
+  rail: box 300,9 walnut+12 at 0,22 round 2
+witness : person "Witness"                           # takes the oath in the stand
+  cloth sky hairs hair_brown skin skin2 lower navy
+  arm-r raise 40 bend -128
+    hand.held: none
+  over: witness-stand
+witness-woman : witness "Woman witness"
+  cloth rose hairs hair_black skin skin4
+  hair: hair-bob hairs
+witness-stand : group
+  with color oak
+  body: box 104,82 color at 0,-41 shaded 10
+  panel: box 34,58 color-16 at 22,-42 mirror round 2 thick 1.6
+  rail: box 114,9 color+10 at 0,-84 round 2
+  book: box 26,8 black at -24,-92 round 1
+  pages: box 24,3 paper at -24,-92 edge none
+defendant : person "Defendant"                       # in the dock between bars of wood, a guard behind
+  cloth grey hairs hair_brown skin skin1 lower grey-30
+  head smile -1.4 worry 2
+  guard: police-officer at 46,-8 behind
+  over: witness-stand walnut
+    book: none
+    pages: none
+  cuffs: cuffs at 0,-98
+  arm-l over top raise 20 bend 66
+  arm-r over top raise 20 bend 66
+cuffs : group                                        # handcuffs, closed
+  ring: ring 6,4 steel at 9,0 mirror
+  link: line -3,0 3,0 steel-20 2.4
+# ---- police
+police-officer : person "Police officer"
+  cloth blue-25 lower navy hairs hair_brown skin skin3
+  top.collar blue-25
+  tie: poly 0,-144 3,-140 2,-106 0,-102 both black under head
+  badge: star 7 6 .55 gold at 12,-126 thick 1.3
+  belt: belt black silver
+  radio: box 6,13 black at -14,-128 round 1
+  pouch: box 9,12 black at -14,-92 round 2
+  hat: peaked-cap navy blue+20 black silver
+policewoman : police-officer "Policewoman"
+  hairs hair_blond skin skin2
+  hair: hair-bob hairs
+patrol : group "Patrol"
+  @stand
+  one: police-officer at -36,0
+  two: policewoman at 36,0
+arrest : group "Arrest"                              # led away in handcuffs
+  @stand
+  officer: police-officer at -38,0
+    arm-r over top raise 40 bend 0
+      hand.held: none
+  thief: burglar at 36,0
+    bag: none
+    head smile -2
+    arm-l over top raise 20 bend 70
+    arm-r over top raise 20 bend 70
+      hand.held: none
+    cuffs: cuffs at 0,-96
+detective : person "Detective"                       # the deerstalker, the lens
+  cloth tan lower brown-20 shoes brown-20 hairs hair_brown skin skin2
+  legs: trousers lower shoes
+  top: coat cloth hem 52 flare 28
+  mark checks: checks brown 5 .35 on top.body
+  cape: blob 9,-148! 30,-136 31,-108 0,-100 both tan-12 under head
+  hat: deerstalker tan-12
+  arm-r raise 34 bend -118
+    hand.held: magnifying-glass at 12.8,25 turn 45 size 0.275 level
+deerstalker : group
+  with color tan
+  dome: blob 0,-60 17,-55 21,-40! 0,-37 both color
+  seam: line 0,-60 0,-37 color-30 1.4
+  peak: blob 0,-41 16,-40! 11,-31 0,-29 both color-14
+  bow: bow brown at 0,-61 size .7
+commissioner : person "Police inspector"             # plain clothes, the badge held out
+  cloth grey-30 lower navy hairs hair_grey skin skin5
+  top: jacket cloth white navy
+  coat: poly 14,-148 26,-138 30,-46 15,-46 sand mirror
+  arm-l raise 9 bend 4 sleeve sand
+  arm-r raise 40 bend -90 sleeve sand
+    hand.held: badge-wallet at 0,10 level
+badge-wallet : group
+  fold: box 24,20 black at 0,12 round 2
+  case: box 24,22 black at 0,-9 round 2
+  star: star 9 6 .55 gold at 0,-9 thick 1.4
+  card: box 17,12 paper at 0,12 thick 1.2
+suspect : person "Suspect"                           # a police photo: the height chart behind, the number held
+  cloth olive lower navy hairs hair_black skin skin2
+  head smile -1
+  beard: moustache hairs
+  chart: box 160,240 white behind at 0,-116
+  mark line: line 0,0 160,0 slate+30 1.4 x 9 at -80,-226+i*26 on chart
+  number: box 58,26 black at 0,-112
+  digits: text "2417" 17 white bold at 0,-112
+  arm-l over top raise 20 bend 62
+  arm-r over top raise 20 bend 62
+# ---- crime
+burglar : person "Burglar"
+  cloth white lower black shoes black hairs hair_black skin skin2
+  top: striped-shirt cloth
+  arm-l
+    mark bands black 5 on turn.upper
+    mark bands black 4 on turn.fore.cuff
+  specs: eye-mask
+  eyes: eye 2.6 white at 7.5,-174 mirror
+  pupil: oval 1.3 black at 7.8,-174 mirror edge none
+  hat: skullcap black 10
+  arm-r raise 50 bend -40
+    mark bands black 5 on turn.upper
+    mark bands black 4 on turn.fore.cuff
+    hand.held: flashlight-on at 0,6 level
+  bag: sack-tied tan at -40,-33 size 0.545 behind
+flashlight-on : group                                # its beam to the right
+  beam: poly 14,-5 74,-28 74,26 14,5 yellow+40 edge none fade .49
+  case: box 24,8 slate round 1
+  head: poly 10,-4 17,-7 17,7 10,4 slate-20
+thief : person-side "Thief"                          # runs off with a handbag
+  cloth black lower denim hairs hair_brown lean 12 skin skin1
+  leg-near raise 52 bend 66
+  leg-far raise -32 bend 56
+  trunk
+    hat: balaclava-side at 1,-58
+    arm-near raise 58 bend 40
+      hand.held: handbag red at 33,8.3 turn -86 size 0.208
+    arm-far raise -50 bend 80
+balaclava-side : group
+  with color black
+  cap: blob 14,-40! 10,-48 -4,-51 -18,-44 -22,-28 -17,-10 -6,0 8,2 17,-3 20,-14! 10,-16 9,-31! color
+robber : person "Robber"                             # masked, with a pistol
+  cloth grey-40 lower black hairs hair_brown skin skin2
+  hair: none
+  hat: balaclava skin_c skin2
+  gloves: none
+  arm-r raise 78 bend -14
+    hand.held: pistol at 0,4 level
+  arm-l raise 30 bend -30
+    hand.held: sack-tied tan at -40,29 turn 60 size 0.491
+pickpocket : group "Pickpocket"                      # draws the purse out of a back pocket
+  @stand
+  victim: person-side at 34,0
+    cloth sky lower tan hairs hair_blond
+    purse: box 16,13 brown at -14,-94 turn -10 round 2
+  thief: person-side at -46,0
+    cloth olive lower black hairs hair_black skin skin2 lean 8
+    trunk
+      hat: cap-side black at 1,-58
+      arm-near raise 44 bend 18
+pirate : person "Pirate"
+  cloth white lower brown-20 shoes black hairs hair_black skin skin3
+  top: shirt cloth
+  mark bands red 6 on top.body
+  coat: poly 14,-148 26,-138 31,-52 17,-52 navy-10 mirror
+  sash: box 42,8 red at 0,-97
+  hair: hair-long hairs
+  beard: beard hairs 12
+  patch: oval 5,4.4 black at 7.5,-174
+  strap: line -19,-186 -2,-184 14,-170 black 1.8
+  hat: tricorne-skull
+  arm-l raise 9 bend 6 sleeve navy-10
+  arm-r raise 50 bend -60 sleeve navy-10
+    hand.held: sword hilt gold len 66 at 0,5 level turn 14 behind
+  leg: poly 1,-46 18,-46 13,-12 13,0 7,0 7,-12 walnut
+tricorne-skull : group
+  with color black
+  hat: blob 0,-66 20,-58 40,-44! 18,-34 0,-37 both color
+  edge: line -39,-44 -18,-35 0,-38 18,-35 39,-44 gold 2
+  skull: oval 5,4.6 white at 0,-52
+  jaw: box 5,4 white at 0,-47 round 1 thick 1.4
+  socket: oval 1.2 black at 2,-52 mirror edge none
+smuggler : person-side "Smuggler"                    # by night, a cask on the back
+  cloth navy lower grey-50 hairs hair_brown lean 16 skin skin1
+  leg-near raise 24 bend 12
+  leg-far raise -20 bend 26
+  trunk
+    hat: cap-side black at 1,-58
+    pack: objects/containers/barrel at -30,-14.9 size 0.244
+    arm-near raise 30 bend 88
+    arm-far raise 40 bend 10
+      hand.held: lantern-hand at 0,8 turn -34
+arsonist : person "Arsonist"
+  cloth black lower grey-40 hairs hair_brown skin skin1
+  head smile 1 worry -3
+  arm-l raise 9 bend 0
+    hand.held: petrol-can at 0,5 turn 9
+  arm-r raise 60 bend -90
+    hand.held: match-lit at 0,4 level
+petrol-can : group
+  with color red
+  handle: arc 9,5 180 180 at 0,5 color-20 3.4
+  body: box 34,38 color at 0,25 round 4 shaded 12
+  cross: line -9,14 9,34 color-26 2.4 mirror
+  spout: box 7,7 black at 13,4
+match-lit : group
+  stick: limb 0,4,2.6 0,-18,2.6 pine
+  flame: leaf 18,9 flame turn -90 at 0,-14 fat .35
+  heart: leaf 10,4.5 yellow turn -90 at 0,-15 fat .35 edge none
+vandal : person-side "Vandal"                        # sprays a wall
+  cloth violet lower denim shoes white hairs hair_brown skin skin2
+  trunk
+    hat: cap-side teal at 1,-58
+    arm-near raise 72 bend 22
+      hand.held: spray-tin at 0,8 turn -94
+  wall: box 90,216 brick at 92,-108 behind
+    mark bricks cream 14 1.2
+  scrawl: line 60,-150 74,-176 82,-146 96,-178 104,-148 122,-170 lime 6
+  scrawl: line 62,-122 84,-130 98,-118 126,-128 magenta 6
+spray-tin : group
+  body: box 11,24 silver at 0,-2 round 2
+  band: box 11,8 magenta at 0,0 edge none
+  cap: box 6,6 white at 0,-17 round 1
+  mist: poly -5,-18 -24,-28 -24,-8 lime+30 edge none fade .36
+gang : group "Gang"
+  @stand
+  left: robber at -58,0
+    arm-r raise 9 bend 6
+      hand.held: none
+    arm-l raise 9 bend 6
+      hand.held: none
+  right: person at 58,0
+    cloth olive lower denim skin skin1 hairs hair_red
+    hat: brimmed-hat black grey
+    head smile -1 worry -2
+    arm-l over top raise 30 bend 95
+    arm-r over top raise 34 bend 84
+  boss: person at 0,8
+    cloth black lower black hairs hair_black skin skin3 girth 1.12
+    head smile -1 worry -2
+    top: jacket cloth white red
+    mark stripes: stripes grey 10 0 .12 on top.body
+    specs: sunglasses by 0,1.5 size 1
+    hat: brimmed-hat white black
+    arm-l over top raise 30 bend 95
+    arm-r over top raise 34 bend 84
+kidnapper : group "Kidnapper"
+  @stand
+  victim: hostage at 26,8 size .92
+  taker: robber at -34,0 under victim
+    arm-r raise 60 bend 0
+      hand.held: none
+    arm-l raise 9 bend 6
+      hand.held: none
+hostage : person "Hostage"                           # tied up on a chair's back, gagged
+  cloth lilac lower navy hairs hair_brown skin skin2
+  head worry 3
+  gag: blob 0,-164 12,-168 18,-170 17,-161 0,-155 both white
+  arm-l over top raise 14 bend 40
+  arm-r over top raise 14 bend 40
+  rope: limb -29,-128,4 0,-124,4 29,-128,4 rope_c x 4 step 0,8
+  with rope_c straw
+poacher : person "Poacher"
+  cloth olive lower brown shoes brown-20 hairs hair_red skin skin1
+  hat: brimmed-hat olive-20 brown 26 13
+  beard: beard hairs 6
+  head worry -2
+  arm-r raise 40 bend -34
+    hand.held: rifle at 0,5 level turn -76 behind
+  arm-l raise 14 bend 0
+    hand.held: hare-hung at 0,5 turn 14
+hare-hung : group                                    # by its hind legs
+  leg: limb 1,-6,4 4,14,6 tan mirror
+  body: blob 0,8 9,16 9,34 0,44 both tan
+  head: oval 7,9 tan at 0,50
+  ear: leaf 20,7 tan-10 turn 76 at 3,56 mirror
+rebel : person "Rebel"
+  cloth white lower brown hairs hair_brown skin skin3 shoes black
+  over: vest navy band none
+  band: blob 0,-198 18,-194 19,-186! 0,-189 both red
+  tail: leaf 18,6 red at -18,-190 turn 150
+  head.mouth: oval 4.4,4 wine at 0,-10
+  arm-l raise 150 bend 10
+  arm-r raise 60 bend -80
+    hand.held: rifle at 0,5 level turn -6 behind
+prisoner : person "Prisoner"
+  cloth white lower white shoes black hairs hair_black skin skin2
+  head smile -1 worry 1
+  hat: striped-cap
+  mark bands black 6 on top.body
+  mark bands black 3 on legs.hips
+  legs.leg
+    mark bands black 10
+  arm-l raise 9 bend 4
+    mark bands black 5 on turn.upper
+    mark bands black 4 on turn.fore.cuff
+  arm-r raise 9 bend 4
+    mark bands black 5 on turn.upper
+    mark bands black 4 on turn.fore.cuff
+  chain: oval 4,2.6 iron x 8 at 16+i*6.4,-8+5*sin(i*26)
+  ball: oval 15 iron at 74,-15 shine
+striped-cap : group
+  cap: blob 0,-60 15,-58 19,-40! 0,-37 both white
+    mark bands black 3
+prison-guard : police-officer "Prison guard"
+  cloth grey-20 skin skin1 hairs hair_red
+  radio: none
+  arm-r raise 40 bend -100
+    hand.held: key-ring at 0,8 level
+executioner : person "Executioner"
+  cloth black lower grey-40 girth 1.15 skin skin2
+  top.collar none
+  hair: none
+  hat: balaclava skin_c skin2
+  belt: belt brown brass 1.15
+  arm-l short 1
+  arm-r raise 34 bend -30
+    hand.held: headsman-axe at 0,5 level behind
+interrogation : room "Interrogation"
+  paint slate boards grey-20
+  officer: police-officer at -58,92 size .66
+    hat: none
+    arm-r raise 60 bend 0
+  suspect: person at 56,92 size .66
+    cloth olive hairs hair_black
+    head smile -1.4 worry 2
+    beard: moustache hairs
+  desk: table w 150 high 40 at 0,92
+  cord: line 0,-102 0,-52 black 2.4
+  shade: poly 8,-54 26,-34 both olive
+  light: poly 24,-34 64,48 both lemon+40 edge none fade .09

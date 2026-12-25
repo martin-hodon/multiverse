@@ -1,0 +1,1142 @@
+# INSECTS, SPIDERS, WORMS, REPTILES, AMPHIBIANS: each a short change of its family (parts/animal.txt, parts/birds.txt)
+
+# ---- lizards and salamanders
+agama : lizard-alert "Rainbow agama"
+  @3d creatures/others/agama
+  coat indigo-6  belly coat+0
+  mark hood: box 60,90 orange-6 at 64,-6 on skin
+  mark waist: box 34,60 sky+40 at -28,0 on skin
+  mark rear: box 40,60 orange at -80,0 on skin
+  mark tip: box 70,60 navy at -138,0 on skin
+  crest: poly -3,2 0,-7 3,2 orange-20 x 5 at 16+i*6,-22-i*2 behind
+
+anole : lizard-alert "Green anole"
+  @3d creatures/others/anole
+  coat leaf  belly lime+40  deep 20  w 6
+  fan: blob 42,-10! 54,14 68,10 68,-12! rose-6 behind
+    mark ray: line 54,-10 56+i*4,12 crimson 1.4 x 3
+
+axolotl : lizard-short "Axolotl"
+  @note the pink (leucistic) form
+  @3d creatures/others/axolotl
+  coat pink+16  belly pink+44  iris black  deep 28  w 6  len 80
+  tail-fin: blob -120,8! -84,-12 -40,-16 0,-15! -20,6 -80,16 pink+30 behind
+  head
+    skull: limb -8,2,30 12,0,34 28,3,24 coat
+  mouth: line 72,6 58,7 48,2 rose-20 1.8
+  eye: eye 3 at 58,-8
+  gill: group x 3 at 32,-11 turn -138+i*34
+    stem: limb 0,0,6 34,0,2 rose
+    barb: line 0,0 5,6 rose-20 2 x 6 at 6+i*5,1
+    barb: line 0,0 5,-6 rose-20 2 x 6 at 6+i*5,-1
+
+chameleon : group "Veiled chameleon"
+  @note on a branch
+  @3d creatures/others/chameleon
+  with coat green, band yellow-6, legs green-10
+  perch: branch at 4,56 size 1.5
+  tail: line -44,14 -76,24 -82,50 -62,62 -48,48 -56,38 -64,46 coat 13
+  leg-far: limb 0,0,12 8,16,9 -2,34,8 legs-14 x 2 at -24+i*50,18
+  body: blob -52,16 -40,-18 -6,-40 28,-30 44,-4 34,18 0,28 coat
+    mark bar: box 9,90 band x 3 at -26+i*24,0 turn 8
+    mark bar2: box 7,90 turquoise x 2 at -14+i*24,0 turn 8
+    mark spot: oval 2.4 yellow+40 x 5 at -30+i*14,10
+  spine: poly -3,3 0,-6 3,3 coat-20 x 9 at -38+i*8,-19-sin(i*22)*20 behind
+  head: group at 56,-20
+    casque: blob -20,8 -16,-20 -8,-50! 14,-22 34,4! 24,16 0,20 coat
+      mark stripe: line -8,-44 -4,-14 coat-24 2
+    turret: oval 11 coat+18 at 10,-6
+    eye: eye 4 at 12,-6
+    mouth: line 33,6 14,11 0,8 coat-40 2
+  leg-near: limb 0,0,14 -10,16,10 4,36,9 legs x 2 at -20+i*50,18
+  hand: oval 9,6 legs x 2 at -14+i*50,54
+
+crocodile : crocodilian "Nile crocodile"
+  @3d creatures/others/crocodile
+  coat olive-6  belly beige+10
+
+gharial : crocodilian "Gharial"
+  @note the old male's ghara knob on the snout tip
+  @3d creatures/others/gharial
+  coat mix(olive;grey;.5)-2  belly beige  jaws 92  jaw 8  gape 7  n 11
+  top-jaw.ghara: oval 10,8 coat-12 at 94,-7
+
+fire-salamander : lizard-short "Fire salamander"
+  @3d creatures/others/fire-salamander
+  coat black  belly black+4  deep 24  w 8  iris black
+  mark patch: oval 9,4.4 yellow x 11 at -112+i*16,2-min(i;4)*2+odd(i)*3 turn odd(i)*20-10 on skin
+  gland: oval 7,4 yellow at 46,-12
+
+gecko : lizard-short "Moorish gecko"
+  @3d creatures/others/gecko
+  coat tan-14  belly cream  deep 26  iris amber-10
+  head
+    skull: limb -8,2,20 8,0,27 26,4,15 coat
+  mark bars: stripes brown-6 11 .3 on tail
+  mark knob: spots beige 4 2 on trunk
+
+gila-monster : lizard-short "Gila monster"
+  @3d creatures/others/gila-monster
+  coat black  belly black+8  deep 34  w 10  len 84  iris black
+  mark blotch: oval 11,6 orange+24 x 6 at -34+i*14,-6+odd(i)*12 turn -20 on trunk
+  mark rings: stripes orange+24 7 .45 on tail
+  mark bead: spots black 6 1.4 on trunk
+  tail -30,0,26 -60,8,22 -90,12,16 -118,12,3
+
+green-iguana : lizard-alert "Green iguana"
+  @3d creatures/others/green-iguana
+  coat leaf  belly lime+20  len 86  deep 30  w 8  iris orange
+  mark bars: stripes forest 9 .3 on tail
+  crest: leaf 13-abs(i-9)*.7,5 lime-20 x 15 at -50+i*7,-9-i*1.7 turn -116 behind
+  head
+    skull: limb -8,2,28 10,0,28 28,6,17 coat
+  dewlap: blob 34,-10! 42,14 52,12 64,-10! coat+10 behind
+  ear: oval 5 lime+10 at 43,-20
+
+monitor : lizard-alert "Nile monitor"
+  @3d creatures/others/monitor
+  coat forest-34  belly tan+20  deep 28  w 9  len 96
+  mark bars: stripes yellow-10 12 .25 on tail
+  mark rows: spots yellow-10 5 2.2 on trunk
+  tongue: line 76,-22 88,-20 96,-25 violet 2
+  tongue2: line 88,-20 96,-15 violet 2
+
+skink : lizard-short "Five-lined skink"
+  @note the young, with its bright blue tail
+  @3d creatures/others/skink
+  coat black  belly grey+20  deep 22  w 6
+  mark lines: line -46,-9+i*6 0,-13+i*6 50,-9+i*5 80,-2+i*3 cream+20 2.4 x 3 on skin
+  mark rear: box 200,80 blue+16 at -146,0 on skin
+
+thorny-devil : lizard "Thorny devil"
+  @3d creatures/others/thorny-devil
+  coat caramel+14  belly cream  deep 46  w 11  len 84
+  tail -26,2,34 -54,2,20 -80,-14,12 -92,-40,2
+  trunk -34,3,34 0,-4,50 32,-4,38
+  mark saddle: blob 34,-40 44,-6 26,2 8,-14 -4,4 -22,-8 -34,8 -48,-4 -42,-40 rust on skin
+  mark pale: line 40,-14 20,-12 -20,-12 -60,-4 caramel+40 4 on skin
+  thorn: leaf 17,9 cream-10 x 13 at 28-i*9.4,-21+max(0;i-5)*3-max(0;i-9)*9 turn -84-i*4 behind
+  thorn-side: leaf 13,8 cream-10 x 10 at -34+mod(i;5)*16+floor(i/5)*8,-6+floor(i/5)*12 turn -108 thick 1.5
+  thorn-tail: leaf 10,6 cream-10 x 4 at -50-i*9,10-i*5 turn 120+i*10 behind
+  horn: leaf 19,9 cream-10 x 2 at 46+i*12,-20 turn -104+i*14
+  leg-far size 1.3,1.3
+  leg-near size 1.3,1.3
+
+tuatara : lizard-alert "Tuatara"
+  @note not a lizard: the last of the rhynchocephalians (New Zealand)
+  @3d creatures/others/tuatara
+  coat olive-6  belly olive+36  deep 30  w 9  len 84  iris brown
+  head
+    skull: limb -8,2,28 12,0,30 27,4,20 coat
+  spine: poly -3.4,3 0,-9 3.4,3 cream-6 x 13 at -56+i*8.2,-4-min(i;5)*2.4-max(0;i-5)*1.8 behind
+  mark speck: speckle cream-10 34 1.4 on skin
+
+wall-lizard : lizard-short "Common wall lizard"
+  @3d creatures/others/wall-lizard
+  coat brown+24  belly tan+34  deep 20  w 5.6
+  mark net: spots brown-24 3 3 on trunk
+  mark line: line -120,6 -46,-7 0,-9 50,-8 cream 2 on skin
+  mark rings: stripes brown-10 16 .25 on tail
+
+slowworm : group "Slow worm"
+  @note a legless lizard
+  @3d creatures/others/slowworm
+  @stand
+  with coat bronze
+  body: limb -100,16,3 -72,12,13 -34,-8,20 6,8,22 46,4,20 78,-12,17 coat
+    mark flank: limb -100,22,4 -72,20,8 -34,2,10 6,20,11 46,16,10 80,-2,7 coat-26
+    mark sheen: line -72,8 -34,-13 6,2 46,-2 78,-17 coat+34 2.6
+  head: snake-head at 80,-13
+
+# ---- snakes
+anaconda : snake "Green anaconda"
+  @3d creatures/others/anaconda
+  coat olive-6  patch black  many 13
+  body
+    mark ring: oval 4.4 amber x 13 at 66*cos(46+i*25),14+27*sin(46+i*25)
+      mark dot: oval 1.8 black
+  head coat olive-10
+
+boa : snake "Boa constrictor"
+  @3d creatures/others/boa
+  coat tan+10  patch brown-20  many 12
+  body.patch: oval 12,10 patch
+    mark pale: oval 4.5,3.5 tan+20
+  body
+    mark tail: line 82,30 30,32 rust 7
+  neck
+    mark saddle: oval 8,6 brown-20 x 3 at 58,-2-i*17
+  head
+    mark stripe: line -8,-3 8,-5 28,-2 brown-20 3 on skull
+
+python : snake "Burmese python"
+  @3d creatures/others/python
+  coat tan+34  patch brown  many 10
+  body.patch: blob -12,-5 -4,-9 10,-7 12,3 4,9 -10,7 patch edge brown-40 turn odd(i)*50-20
+  body
+    mark fleck: oval 4,3 brown-10 x 11 at 78*cos(49+i*29),16+30*sin(49+i*29)
+  neck
+    mark saddle: oval 9,7 brown x 3 at 58,-2-i*17 edge brown-40
+  head
+    mark arrow: poly -10,-10 24,-6 -8,2 brown on skull
+
+grass-snake : snake "Grass snake"
+  @note the head raised
+  @3d creatures/others/grass-snake
+  coat olive+4
+  body
+    mark tick: line 0,-6 0,3 black 2.6 x 24 at 64*cos(28+i*13),5+24*sin(28+i*13)
+  neck
+    mark collar: line 52,-52 68,-42 yellow 7
+    mark collar2: line 48,-46 66,-36 black 5
+
+snake : snake "Corn snake"
+  @note lying in loose loops
+  @3d creatures/others/snake
+  coat orange+18  belly cream  patch red-6  many 12
+  body.patch: oval 9,7 patch edge brown-30
+  neck: limb 40,20,22 62,6,19 80,2,16 98,-2,13 coat
+    mark saddle: oval 6,5 red-6 x 3 at 56+i*16,6-i*3 edge brown-30
+  head at 100,-3
+    mark crown: line -8,-4 14,-6 red-6 3.4 on skull
+
+viper : snake "Adder"
+  @note the common European viper, resting
+  @3d creatures/others/viper
+  coat silver_grey-8  belly grey  patch black
+  body.patch: ngon 10.5 4 patch size 1.1,.72
+  neck
+    mark zig: ngon 9 4 black x 5 at 56+odd(i)*3,8-i*13
+  head iris red
+    mark vee: line -8,-1 4,-7 14,-9 black 2.6 on skull
+
+rattlesnake : snake "Western diamondback rattlesnake"
+  @note coiled on guard, the rattle raised
+  @3d creatures/others/rattlesnake
+  coat tan-6  patch brown-20
+  body.patch: ngon 11 4 patch edge cream size 1.1,.8
+  neck
+    mark diamond: ngon 7 4 brown-20 x 4 at 58,2-i*15 edge cream
+  head
+    mark stripe: line 22,-6 -4,5 brown-24 4 on skull
+  rattle: group at -14,-18
+    stalk: limb 0,14,13 -2,-14,11 -2,-32,10 cream
+      mark ring: box 30,7 black x 3 at 0,10-i*15
+    bead: oval 8-i*.7,5.4 beige-10 x 6 at -2,-36-i*7.6
+
+cobra : group "Indian cobra"
+  @note reared with the hood spread, seen from behind so the spectacle mark shows; the head in profile
+  @3d creatures/others/cobra
+  @stand
+  with coat brown+4, iris black
+  coil: limb 84,62,3 40,68,14 -30,66,18 -70,56,18 -40,44,17 30,44,17 64,50,16 30,60,16 -20,60,15 coat
+    mark ripple: line 0,-14 0,10 coat-22 2 x 14 at -72+i*11,56
+  neck: limb 14,56,30 8,26,28 0,0,32 coat
+  hood: blob 0,-92 28,-84 44,-56 30,-18 14,6 0,10 both coat
+    mark spectacle: ring 12,7.6 cream x 2 at -15+i*30,-48
+    mark bridge: arc 9,7 180 0 cream 4.4 at 0,-42
+    mark scale: line -40,-22+i*9 0,-14+i*9 40,-22+i*9 coat-14 1.8 x 4
+  head: snake-head at 4,-90 size 1.3
+
+# ---- frogs, tortoises
+frog : frog "Common frog"
+  @3d creatures/others/frog
+  coat olive+6
+  mark blotch: oval 5,3.4 olive-26 x 6 at -24+i*9,-26-i*3+odd(i)*7 turn -20 on body
+  mark mask: blob 22,-36 36,-36 34,-28 18,-28 olive-40 on body
+  mark bar: line -34+i*9,-24 -38+i*9,0 olive-26 3.4 x 4 on thigh
+
+poison-dart-frog : frog "Dyeing poison dart frog"
+  @note the blue 'azureus' form
+  @3d creatures/others/poison-dart-frog
+  coat blue+16  belly blue+4  iris black
+  mark spot: oval 4,3.4 black x 9 at -26+mod(i;5)*12,-24-mod(i;5)*4+floor(i/5)*12 on body
+  thigh blue-20
+    mark spot: oval 3 black x 4 at -34+i*8,-10+odd(i)*6
+  arm blue-14
+  hand blue-14
+  toe blue-14
+  foot blue-14
+
+tree-frog : frog "European tree frog"
+  @3d creatures/others/tree-frog
+  coat leaf+4
+  mark stripe: line 34,-34 14,-34 -10,-24 -38,-8 brown-10 5 on body
+  mark stripe2: line 34,-38 12,-38 -12,-28 -40,-12 cream 2 on body
+  pad: oval 3 leaf+16 x 3 at 27,2+i*2.4 thick 1.4
+
+turtle : tortoise-like "Red-eared slider"
+  @3d creatures/others/turtle
+  coat forest-6  shell olive-22  high 36  leg 10
+  dome
+    mark line: line -44+i*24,-28 -40+i*24,-16 -46+i*24,-2 yellow 2.6 x 5
+  rim yellow-6
+  leg-far: limb 0,0,14 8,8,11 18,15,6 coat x 2 at -48+i*96,8 behind tone -36
+  leg-near: group x 2 at -34+i*70,6 under dome
+    limb: limb 0,0,17 i*24-12,12,13 i*44-22,17,8 coat
+      mark stripe: line 0,-2 i*24-12,9 i*44-22,14 yellow 2
+    claw: line 0,0 i*10-5,3 coat-30 2 x 3 at 0,0
+  neck
+    mark stripe: line 40,2 60,-6 80,-15 yellow 2.4
+  head
+    mark ear: oval 7,3 red at -4,-1 on skull
+
+giant-tortoise : tortoise-like "Galápagos giant tortoise"
+  @3d creatures/others/giant-tortoise
+  coat mix(olive;grey;.5)-8  shell mix(olive;grey;.4)-34  high 74  leg 32
+  neck: limb 40,0,24 62,-16,18 74,-46,16 coat
+  head at 80,-52
+  leg-far: limb 0,-6,28 2,16,24 7,32,24 coat x 2 at -28+i*66,6 behind tone -36 flat
+  leg-near: limb 0,-6,34 -2,14,28 4,32,28 coat x 2 at -40+i*78,8 flat
+    mark scale: spots coat+22 5 2.2
+    mark nail: oval 3,4 coat+44 x 3 at -4+i*8,32
+
+# ---- worms, slugs, snails, larvae
+earthworm : group "Earthworm"
+  @3d creatures/others/earthworm
+  @stand
+  with coat flesh
+  body: limb -92,14,10 -72,-12,14 -44,-10,15 -14,24,16 20,26,17 50,-8,17 76,-24,15 94,-14,9 coat
+    mark ring: stripes coat-16 36 .3
+    mark saddle: limb 38,10,30 56,-14,30 coat+20
+    mark sheen: line -72,-16 -44,-15 -14,18 20,20 50,-14 76,-30 coat+34 2.4
+
+leech : group "Medicinal leech"
+  @note looping along, as it moves
+  @3d creatures/others/leech
+  @stand
+  with coat olive-24
+  body: limb -58,40,12 -48,-4,20 0,-44,24 46,-6,19 58,40,8 coat
+    mark flank: line -50,40 -40,0 0,-33 40,2 52,40 olive+14 5
+    mark stripe: line -62,40 -53,-6 0,-51 51,-8 61,40 orange-6 3.4
+    mark ring: line 0,-54 0,-30 coat-20 1.4 x 19 at 0,0 turn -108+i*12 
+  sucker: oval 15,5 coat-6 at -59,42
+  mouth: oval 9,4 coat-6 at 59,42
+
+slug : group "Large red slug"
+  @3d creatures/others/slug
+  @stand
+  with coat ember+12
+  horn: limb 0,0,7 6,-20,5 9,-34,5 coat-10 x 2 at 62+i*14,-10
+    tip: oval 3.4 black at 9,-34
+  body: blob -96,16! -60,-8 -20,-26 30,-32 68,-22 90,8 84,18! coat
+    mark wrinkle: line 0,0 9,-3 18,0 coat-18 1.6 x 24 at -76+mod(i;6)*18+floor(i/6)*7,-18+floor(i/6)*9
+    mark foot: box 200,9 coat+44 at 0,16
+  mantle: blob 6,0 20,-30 52,-32 74,-14 56,2 28,6 coat+8
+  hole: oval 3.4,2.6 coat-40 at 24,-4 edge none
+
+snail : group "Garden snail"
+  @3d creatures/others/snail
+  @stand
+  with coat mix(olive;grey;.5)-6, shell caramel
+  feeler: limb 0,0,6 8,-20,4.6 13,-34,4 coat x 2 at 66+i*13,2
+    eye: oval 3.6 black at 13,-35
+  feeler-low: limb 86,14,5 98,12,4 coat
+  body: blob -96,34! -50,20 0,16 46,10 62,-4 82,-2 92,14 84,34! coat
+    mark sole: box 200,8 coat+20 at 0,33
+  shell: group at -18,-26 size 1.2
+    whorl: oval 46,43 shell shaded
+      mark band: line -44,10 -30,-26 6,-38 38,-14 shell-34 5
+    coil: line 38,26 14,38 -20,30 -34,2 -18,-26 12,-28 28,-6 18,14 -4,16 -14,2 -4,-10 8,-4 shell-44 4.4
+
+grub : group "Cockchafer grub"
+  @note the larva, curled on its side in the soil
+  @3d creatures/others/grub
+  soil: oval 92,10 soil at 0,60
+  body: limb 28,48,20 46,16,32 34,-24,36 -6,-40,38 -40,-16,37 -40,22,34 -18,44,25 cream
+    mark dark: limb -46,-8,50 -46,24,50 -18,50,40 slate+44
+    mark fold: line 24,0 60,0 cream-26 2 x 15 at 0,4 spin -20
+  leg: line 0,0 -12,6 -18,2 rust 4 x 3 at 24-i*2,30-i*13
+  head: oval 14,13 rust+4 at 18,54 shine
+  jaw: poly 0,0 -9,-3 -5,6 brown-30 at 8,58
+
+caterpillar : group "Monarch caterpillar"
+  @3d creatures/others/caterpillar
+  @stand
+  feeler: line 0,0 14,-34 black 3.4 x 2 at 74+i*8,-6
+  feeler2: line 0,0 -10,-26 black 3.4 x 2 at -78+i*9,-4
+  proleg: oval 6,8 white-20 x 5 at -78+min(i;1)*18+i*14,26
+  leg: leaf 14,6 black x 3 at 48+i*9,20 turn 84
+  body: limb -90,16,14 -72,6,30 -30,0,38 24,0,38 66,8,30 78,12,24 white
+    mark stripe: box 4.6,60 black x 13 at -84+i*13,0
+    mark yolk: box 4,60 yellow x 13 at -77.5+i*13,0
+  head: oval 12,13 white at 84,14
+    mark stripe: line -3+i*7,-14 -1+i*8,14 black 3 x 2
+
+centipede : group "Brown centipede"
+  @note seen from above
+  @3d creatures/others/centipede
+  with coat rust
+  turn -42
+  body: group x 13 at -84+i*13.4,sin(i*28)*9
+    leg: line 0,0 -1,23! -12,33 coat+6 4.6
+    leg: line 0,0 -1,-23! -12,-33 coat+6 4.6
+    link: oval 11,15 coat+odd(i)*6
+  feeler2: line 94,-6 108,-26 126,-30 coat+10 2.6
+  feeler3: line 94,2 108,24 126,30 coat+10 2.6
+  tail: line -90,0 -108,-14 coat+6 4
+  tail2: line -90,0 -108,14 coat+6 4
+  head: oval 11,10 coat-16 at 90,-2
+  eye: oval 2.2 black at 96,-7
+  eye2: oval 2.2 black at 96,3
+
+# ---- spiders and their kin
+spider : spider-like "Wolf spider"
+  @3d creatures/others/spider
+  coat brown-6
+  abdomen
+    mark vee: line 0,8 8,0 0,-8 brown+34 2.6 x 4 at -24+i*13,0
+  chest
+    mark band: box 60,7 tan at 0,-2 turn 6
+
+harvestman : spider-like "Harvestman"
+  @3d creatures/others/harvestman
+  coat brown+10
+  no chest palp
+  leg-far: line 0,0 16-i*11,-86+abs(i-1.5)*10! 60-i*40,66 legs-14 3 x 4 at 12-i*8,2
+  leg-near: line 0,0 22-i*15,-96+abs(i-1.5)*14! 84-i*56,72 legs 4.4 x 4 at 12-i*8,4
+  abdomen: oval 15,12 coat at 0,2
+  eye: oval 2.4 black at 8,-6
+
+mite : spider-like "Red velvet mite"
+  @3d creatures/others/mite
+  coat red  legs red-6
+  no chest palp
+  leg-far: none
+  leg-near: insect-leg x 4 at -34+i*28,28 out i*14-20 high 20 w 7 behind
+  abdomen: blob -72,8 -58,-34 0,-52 52,-34 76,4 58,30 0,36 -54,30 coat shaded shine .3 at 0,0
+    mark fluff: spots red+24 9 1.6
+  eye: oval 3 black x 2 at 62+i*5,-10+i*8
+
+tick : seen-above "Castor bean tick"
+  @note a female, seen from above: ticks are arachnids -- eight legs, no waist
+  @3d creatures/others/tick
+  coat brown-30  belly rust  legs brown-36
+  no feeler
+  leg: limb 0,0,7 42,-26+i*13,5.6! 66,-40+i*30,2.6 legs x 4 at 10,-28+i*11 mirror
+  body
+    no ring
+    mark groove: line 8,0 11,40 rust-20 2 mirror
+  neck: blob 0,-44 17,-32 17,-14 0,0 both coat
+  head: blob 0,-64 8,-62 11,-44 0,-40 both coat+10 at 0,0
+  eye: none
+
+scorpion : group "Scorpion"
+  @3d creatures/others/scorpion
+  @stand
+  with coat amber-24
+  tail: limb -42,2,19 -70,-14,18 -86,-46,17 -76,-80,15 -46,-94,13 -24,-86,12 coat
+    mark ring: line 16,0 70,0 coat-26 2.4 x 7 at -42,-44 spin 34 turn 120
+  sting: limb -26,-88,12 -12,-82,10 -4,-68,1 coat-34
+  leg-far: insect-leg x 4 at -20+i*17,6 out i*15-20 high 24 knee 4 legs coat-26 behind
+  leg: insect-leg x 4 at -28+i*18,10 out i*17-32 high 24 knee 4 w 6.4 legs coat-12
+  body: blob -52,6 -40,-12 0,-19 44,-12 58,2 40,16 -36,16 coat
+    mark ring: line 0,-20 3,18 coat-20 2 x 7 at -38+i*12,0
+  claw: group at 46,4 size 1.35
+    arm: limb 0,0,9 20,8,8 26,-8,9 coat
+    hand: blob 18,-12 28,-26 46,-26 44,-12 32,-6 coat
+    finger: blob 42,-26! 58,-30 66,-20! 54,-20 44,-16! coat
+    thumb: blob 42,-13! 54,-12 62,-16! 54,-6 42,-7! coat
+  eye: oval 2.6 black x 2 at 44+i*6,-6
+
+# ---- seen from above
+bedbug : seen-above "Bedbug"
+  @note seen from above (it is flat)
+  @3d creatures/others/bedbug
+  coat mahogany  belly mahogany-4
+  body 0,-34 34,-26 48,8 32,46 0,56
+
+louse : seen-above "Head louse"
+  @note seen from above (it is flat)
+  @3d creatures/others/louse
+  coat beige-24  belly beige-20  legs beige-34
+  body 0,-26 24,-20 34,10 24,48 0,58
+    mark gut: oval 8,18 rust+20 at 0,10
+    mark edge: oval 6,4 beige-60 x 5 at 33-abs(i-2)*2,-8+i*13 mirror
+  leg: limb 0,0,8 34,-14+i*12,6! 46,-30+i*26,4 legs x 3 at 12,-40+i*10 mirror
+  feeler: line 6,-66 14,-78 legs 5 mirror
+
+shield-bug : seen-above "Green shield bug"
+  @note seen from above
+  @3d creatures/others/shield-bug
+  coat grass-6  belly grass-10  legs grass-20
+  body: blob 0,-40 36,-34! 34,8 18,48 0,56 both belly
+    mark skin: blob -20,60 -16,34 0,28 16,34 20,60 brown-20
+    mark dots: speckle grass-34 40 1.1
+  shield: poly -24,-24 24,-24 0,30 grass+4 round 3
+  neck: blob 0,-54 24,-50 44,-32! 34,-22 0,-20 both coat
+  feeler: oval 2.4 legs x 8 at 7+i*3.6,-68-i*3.4 mirror
+
+dragonfly : group "Dragonfly"
+  @note seen from above, wings spread
+  @3d creatures/others/dragonfly
+  with coat green, band blue+6
+  wing: leaf 92,21 glass+20 blunt fat .6 x 2 at 4,-42+i*22 turn -6+i*14 mirror
+    mark vein: line 0,-6+i*4 90,-8+i*5 glass-40 1.1 x 4
+    mark cross: line 0,-14 3,14 glass-30 1 x 9 at 14+i*8,0
+    mark spot: box 9,5 black at 78,-7
+  tail: limb 0,-14,11 0,40,9 0,96,10 black
+    mark patch: box 6,8 band x 9 at 0,-4+i*11.5
+  chest: oval 13,21 coat at 0,-34
+    mark stripe: line 0,-24 0,24 coat+30 3
+  eye: oval 10,10 band at 8,-58 mirror shine
+
+# ---- flies, bees, wasps
+fly : fly-like "Housefly"
+  @3d creatures/others/fly
+  belly grey+10
+  abdomen
+    mark band: stripes tan-10 5 .5
+  thorax
+    mark line: line -14,-6+i*6 14,-8+i*6 black 2 x 3
+
+fleshfly : fly-like "Flesh fly"
+  @3d creatures/others/fleshfly
+  coat grey-8  belly grey+26
+  abdomen
+    mark check: box 11,8 black x 10 at -4-mod(i;5)*10,-10+floor(i/5)*16+odd(i)*8
+    mark tail: oval 7 red at -46,2
+  thorax
+    mark line: line -14,-7+i*6 14,-9+i*6 black 3 x 3
+
+horsefly : fly-like "Band-eyed horsefly"
+  @3d creatures/others/horsefly
+  coat grey-16  belly grey+4  eyes leaf+6  wings tan+20
+  len 54  deep 30
+  abdomen
+    mark wedge: poly -5,5 0,-5 5,5 cream x 4 at -12-i*10,-6
+  head.eye
+    mark band: bands purple 3 .4
+
+bee : wasp-like "Honeybee"
+  @3d creatures/others/bee
+  coat brown-10  belly amber+4  band brown-34  legs brown-34  n 4  deep 34
+  thorax: oval 19,17 amber-14 shaggy 1,44
+  head.face black+4
+  basket: oval 6,8 yellow-6 at -14,30
+
+bumblebee : wasp-like "Buff-tailed bumblebee"
+  @3d creatures/others/bumblebee
+  coat black  belly black  len 56  deep 48  legs black
+  abdomen: blob 6,-18 -20,-28 -48,-20 -60,4 -44,24 -14,26 8,14 belly shaggy 1.1,90
+    mark band: box 13,90 yellow-4 at -10,0
+    mark tail: box 20,90 cream at -58,0
+  thorax: oval 24,22 black shaggy 1.1,70
+    mark collar: box 12,60 yellow-4 at 16,0
+  head at 31,4
+  wing at 2,-18
+
+hornet : wasp-like "European hornet"
+  @3d creatures/others/hornet
+  coat mahogany-10  belly yellow-4  legs mahogany  band brown-40  n 5  wings amber+20
+  abdomen
+    mark root: box 26,60 mahogany at -6,0
+  head.face yellow-10
+
+wasp : wasp-like "Common wasp"
+  @3d creatures/others/wasp
+  belly yellow  band black  n 6
+  head.face yellow
+    mark brow: oval 7,4 black at 0,-10
+  mark patch: oval 4,3 yellow at 6,-8 on thorax
+
+ant : wasp-like "Red wood ant"
+  @3d creatures/others/ant
+  coat rust-6  belly mahogany-50  band mahogany-36  n 3  legs rust-14
+  no wing
+  abdomen: oval 28,20 belly at -48,-6
+    mark bands: line 0,-24 4,24 band+30 2 x 3 at -12+i*12,0
+  waist: oval 5,8 coat at -18,-1
+  thorax 17,10
+  head at 28,-6 size 1.25
+    jaw: leaf 11,6 coat-20 at 8,8 turn 30
+
+termite : wasp-like "Subterranean termite"
+  @note a worker
+  @3d creatures/others/termite
+  coat amber+30  belly cream  band tan+20  legs tan  n 5
+  no wing
+  abdomen: blob 0,-6 -24,-17 -54,-13 -68,4! -48,18 -18,16 0,8 belly at -13,2
+    mark gut: oval 22,8 tan-20 at -36,2
+    mark bands: line 0,-24 0,24 band 1.6 x 5 at -12-i*10,0
+  thorax 16,10
+  head at 28,-3
+    face: oval 14,13 coat
+    eye: none
+    feeler: oval 2.4 coat x 8 at 8+i*2.8,-12-i*4.4
+    jaw: leaf 9,6 brown at 11,6 turn 30
+
+aphid : insect "Pea aphid"
+  @3d creatures/others/aphid
+  coat lime-14  belly lime-6  iris red
+  no wing
+  abdomen: blob 24,-12 0,-26 -40,-28 -62,-8! -54,8 -20,16 20,14 belly shine .3
+    mark ring: line 0,-34 -3,24 coat-12 1.6 x 5 at -44+i*14,0
+  thorax: none
+  pipe: limb 0,0,5 -10,-14,4 coat x 2 at -46+i*8,-18+i*-3
+  head at 28,0
+    feeler: line 4,-8 6,-36 -20,-50 -70,-44 coat 2
+
+firefly : beetle "Firefly"
+  @note its lantern glowing
+  @3d creatures/others/firefly
+  shell black+4  coat black
+  glow: oval 30,26 lime+50 at -68,10 fade .3 edge none behind
+  lantern: blob -44,8! -58,-4 -78,0 -80,14 -60,20 -44,14! lemon behind
+  thorax rose+20
+    mark spot: oval 6,8 black at 13,-5
+  belly-edge: limb -56,9,5 0,10,5 lemon
+
+gnat : insect "Fungus gnat"
+  @3d creatures/others/gnat
+  coat black+6  belly black+14  legs black+4  len 58  deep 14
+  leg-near: gnat-leg x 3 at -10+i*10,6 out i*38-46
+  leg-far: gnat-leg x 3 at -6+i*10,4 out i*34-30 tone 14
+  thorax: oval 16,15 coat at 0,-4
+  wing 60,20 grey+30 at -4,-14
+  head r 9
+    feeler: oval 1.7 coat x 9 at 4+i*2.2,-10-i*4.6 thick 1
+gnat-leg : insect-leg                                # long and thin, the knee high
+  high 58  knee 16  w 3.8
+  shin: limb out*.5,0-knee,w*.75 out,high,w*.5 legs
+
+mosquito : gnat "House mosquito"
+  @note the female
+  @3d creatures/others/mosquito
+  coat brown-10  belly brown+4  legs brown-34
+  abdomen
+    mark band: stripes cream 6 .3
+  wing grey+20 turn 188
+  head
+    feeler: line 4,-6 14,-20 22,-22 coat 1.8 x 1 at 0,0
+    needle: line 8,4 40,34 black 2.6
+
+mayfly : insect "Mayfly"
+  @note the green drake
+  @3d creatures/others/mayfly
+  coat tan-6  belly cream-6  legs brown  len 50  deep 14
+  abdomen: limb 0,2,16 -30,2,13 -56,-10,10 -74,-30,7 belly at -4,0
+    mark band: line 0,-14 6,14 brown 5 x 6 at -8-i*11,0-max(0;i-2)*5
+  bristle: line 0,0 -18,-18+i*8 -44,-26+i*16 brown 1.8 x 3 at -76,-30 behind
+  wing: leaf 92,30 glass-4 blunt fat .6 at 2,-10 turn 262
+    mark vein: line 0,-4+i*4 86,-9+i*9 grey-10 1.2 x 3
+    mark spot: oval 2.6 brown x 4 at 30+i*14,odd(i)*7-3
+  leg-far x 3 at -4+i*8,6
+  leg-near: gnat-leg x 3 at -6+i*8,6 out i*26-22 high 44 knee 4
+  head r 8 iris brown
+
+lacewing : insect "Green lacewing"
+  @3d creatures/others/lacewing
+  coat lime-14  belly lime  legs leaf  iris amber  len 54  deep 15
+  wing: leaf 84,34 lime+46 blunt fat .6 at 2,-8 turn 202
+    mark net: mesh leaf 9 1
+  head r 9
+    feeler: line 3,-6 16,-40 18,-84 leaf 1.8
+  leg-near high 34 w 4
+  leg-far high 34 w 4
+
+damselfly : insect "Azure damselfly"
+  @note perched, wings closed along the body
+  @3d creatures/others/damselfly
+  @stand no
+  coat sky-20  belly sky-20  legs black  iris blue
+  abdomen: limb 0,0,9 -50,6,7 -108,8,8 belly at -10,0
+    mark band: box 9,20 black x 6 at -14-i*17,4
+  wing: leaf 98,19 glass+20 blunt fat .6 at 0,-8 turn 192
+    mark vein: line 0,-3+i*3 92,-6+i*6 glass-36 1.1 x 3
+  wing-far: leaf 98,17 glass+10 blunt fat .6 at 2,-10 turn 201 behind
+  thorax: oval 18,13 coat turn -16
+    mark stripe: line -14,-6 14,6 black 4
+  head r 10
+  stem: limb -110,42,5 50,34,5 grass-10 behind
+
+cicada : fly-like "Great cicada"
+  @3d creatures/others/cicada
+  coat olive-40  belly olive-34  eyes tan  legs olive-36  len 62  deep 36
+  head at 30,-1 size 1.15
+  head.face olive-34
+  wing: leaf 96,34 glass+20 blunt fat .6 at 6,-12 turn 176
+    mark vein: line 0,-8+i*6 90,-12+i*8 olive-6 1.6 x 4
+  thorax 24,20
+    mark fleck: line -14,-4+i*7 12,-8+i*7 olive+4 2.4 x 2
+
+flea : insect "Cat flea"
+  @3d creatures/others/flea
+  coat mahogany  belly mahogany+6  legs mahogany+4
+  no wing thorax
+  abdomen: blob 24,8 14,-34 -14,-54 -44,-38 -52,2 -34,24 4,24 belly at 0,0 shine .3
+    mark plate: line 0,-60 6,30 mahogany-26 2.2 x 6 at -38+i*12,0
+  head: group at 24,4
+    face: blob -8,-24! 14,-6 24,18 4,20 -10,14! coat
+    eye: oval 3 black at 8,0
+    jaw: line 18,18 20,28 black 2.4
+  leg-near x 2 at 6+i*12,20 out 4+i*8 high 20
+  jump: limb -14,14,17 -40,20,14 -26,34,8 -58,40,5 -78,44,3 coat+8
+
+# ---- cockroach, earwig, crickets, sticks
+cockroach : beetle "American cockroach"
+  @3d creatures/others/cockroach
+  shell mahogany  coat mahogany-10  legs mahogany-14
+  case: blob 6,7! 2,-15 -30,-17 -76,0 -86,9! -20,13 shell shaded
+    mark seam: line 6,4 -30,1 -80,7 shell-24 2
+  no case-shine
+  cerci: line -76,8 -92,2 coat 3 behind
+  thorax: blob 28,8! 27,-6 12,-17 -2,-14 -2,8! amber-14
+    mark blot: oval 9,7 mahogany-20 at 13,-3
+  head at 29,7
+    feeler: line 3,-7 12,-50 -30,-74 -70,-78 coat 1.8
+
+earwig : insect "Common earwig"
+  @3d creatures/others/earwig
+  coat mahogany  belly mahogany+4  legs tan-14  len 66  deep 20
+  no wing
+  abdomen
+    mark ring: line 0,-20 0,20 mahogany-30 2 x 6 at -10-i*9,0
+  pincer: limb -76,-2,8 -92,-6,6 -104,-14,2 coat
+  pincer2: limb -76,4,7 -92,8,5 -106,-2,2 coat-14 behind
+  thorax: box 40,16 tan round 4 at -4,-3
+  head at 27,-2
+    feeler: oval 2.4 coat x 8 at 8+i*2.8,-10-i*5
+
+cricket : leaper "Field cricket"
+  @3d creatures/others/cricket
+  coat black  wings black+8  legs black+6
+  wing 62,20
+    mark base: box 16,40 amber-20 at 14,0
+  head
+    face: oval 14,14 coat
+    feeler: line 3,-12 14,-60 -14,-86 -50,-94 coat 1.8
+
+grasshopper : leaper "Field grasshopper"
+  @3d creatures/others/grasshopper
+  coat olive+4
+
+locust : leaper "Desert locust"
+  @3d creatures/others/locust
+  coat amber-12  wings amber-4  legs amber-22
+  wing 92,20
+    mark spot: oval 3,2 brown x 10 at 34+mod(i;5)*11,-4+floor(i/5)*7
+  head.face
+    mark stripe: line 2,-16 4,18 brown 2.4
+
+mantis : insect "Praying mantis"
+  @3d creatures/others/mantis
+  coat leaf  belly leaf+6  wings leaf-8  legs leaf-10  len 72  deep 20
+  wing: leaf 82,18 wings blunt fat .4 at -2,-4 turn 176 fade 1
+  leg-near: gnat-leg x 2 at -12+i*18,4 out i*54-34 high 46
+  leg-far: gnat-leg x 2 at -4+i*16,3 out i*44-20 high 46 tone -14
+  thorax: limb -12,2,15 14,-12,11 38,-42,12 coat
+  arm: limb 36,-36,9 56,-16,11 62,-42,7 50,-28,3 coat
+  head: group at 44,-52
+    feeler: line 2,-6 14,-26 20,-50 coat 1.8
+    face: blob -9,-9 9,-9 14,-1 4,11 -4,6 coat
+    eye: oval 5,6 lime+20 at 5,-5
+
+stick-insect : insect "Indian stick insect"
+  @3d creatures/others/stick-insect
+  coat olive-6  legs olive-16  len 80
+  no wing thorax
+  abdomen: limb -80,2,5 -20,-3,8 30,-2,8 66,-6,6 coat at 0,0
+    mark joint: line 0,-9 0,9 olive-34 1.8 x 8 at -66+i*17,0
+  leg-near: gnat-leg x 3 at -34+i*34,0 out i*26-34 knee 26 high 52
+  leg-far: gnat-leg x 3 at -26+i*34,-2 out i*26-20 knee 26 high 52 tone 14
+  head: oval 8,5 coat at 70,-6
+  feeler: line 76,-8 104,-14 coat 2
+
+# ---- beetles
+beetle : beetle "Ground beetle"
+  @3d creatures/others/beetle
+  shell forest-12  coat forest-20  legs black
+  head
+    feeler: line 4,-6 10,-20 18,-40 black 2.2
+    jaw: leaf 11,6 black at 5,5 turn 14
+
+ground-beetle : beetle "Violet ground beetle"
+  @3d creatures/others/ground-beetle
+  shell black+3  coat black  legs black
+  case
+    mark rim: line 8,8 -30,9 -64,8 violet 7
+  head
+    feeler: line 4,-6 10,-20 18,-40 black 2.2
+    jaw: leaf 11,6 black at 5,5 turn 14
+
+bark-beetle : beetle-dome "Spruce bark beetle"
+  @3d creatures/others/bark-beetle
+  shell brown-24  coat brown-34  legs brown-24
+  case: blob 6,9! 6,-24 -10,-32 -48,-30 -58,-18 -58,9! shell shaded
+    mark pit: spots brown-44 5 1.4
+  case-shine -14,-24 -28,-26 -42,-24
+  thorax: blob 32,8! 36,-12 24,-32 6,-32 2,9! coat shaded
+    mark pit: spots brown+4 5 1.2
+  head at 33,5 size .8
+    feeler: line 4,2 12,10 brown 3
+    club: oval 5 brown+20 at 13,12
+
+woodworm-beetle : bark-beetle "Furniture beetle"
+  @note the common furniture beetle, whose grubs are the woodworm
+  @3d creatures/others/woodworm-beetle
+  shell brown+6  coat brown+2  legs brown-20
+  case.pit: spots brown-20 7 1.6
+  head
+    feeler: line 4,0 12,16 brown-10 3
+    club: oval 4,8 brown at 14,22 turn -14
+
+burying-beetle : beetle "Burying beetle"
+  @3d creatures/others/burying-beetle
+  shell black+4  coat black  legs black
+  abdomen-end: blob -50,8! -56,-10 -74,-6 -80,6 -66,10! coat+6 behind
+  case
+    mark band: line 0,-30 -5,-12 1,2 0,14 orange 13 x 2 at -14-i*24,0
+  head
+    feeler: line 4,-6 14,-18 coat 2.4
+    club: oval 5,7 orange at 16,-23
+
+cockchafer : beetle-dome "Cockchafer"
+  @3d creatures/others/cockchafer
+  shell rust+4  coat black+6  legs brown-20
+  tail: poly -52,6 -78,10 -50,14 shell-10 round 2 behind
+  flank: box 52,12 black round 3 at -26,12
+    mark tooth: poly -5,6 0,-5 5,6 white x 5 at -20+i*10,1
+  head
+    feeler: line 4,-6 12,-18 brown 2.6
+    fan: leaf 14,5 brown+10 blunt x 4 at 12,-18 turn -100+i*24 thick 1.2
+
+colorado-beetle : beetle-dome "Colorado potato beetle"
+  @3d creatures/others/colorado-beetle
+  shell lemon+10  coat orange  legs orange-14
+  case
+    mark stripe: line 10,-2-i*9 -30,-8-i*9 -70,8-i*7 black 4 x 5
+  thorax
+    mark dot: oval 2.8 black x 4 at 10+odd(i)*8,-20+i*7
+  head coat orange
+
+diving-beetle : beetle "Great diving beetle"
+  @note swimming
+  @3d creatures/others/diving-beetle
+  @stand no
+  shell forest-40  coat forest-44  legs olive-20
+  case
+    mark rim: line 8,8 -30,8 -64,8 yellow-10 6
+  thorax
+    mark rim: line -4,8 20,8 yellow-10 6
+  leg-near x 2 at -8+i*20,10 out i*22-6 high 20
+  leg-far x 2 at -4+i*18,8 out i*20-2 high 18
+  oar: limb -20,12,8 -44,20,7 -72,14,3 legs
+    fringe: line 0,0 -5,9 legs-10 1.8 x 9 at -34-i*4.4,19-i*.5 behind
+  wave: line -90,36 -60,32 -30,38 0,32 30,38 60,32 water 3
+
+dung-beetle : beetle "Sacred scarab"
+  @note rolling its dung ball, head down, pushing with the hind legs
+  @3d creatures/others/dung-beetle
+  turn 34
+  shell black+4  coat black+2  legs black+4
+  ball: oval 38 soil+16 at -76,40 shaded behind
+    mark crumb: speckle soil+34 14 2.4
+  leg-near x 2 at -8+i*20,10 out i*18-10
+  leg-far x 2 at -4+i*18,8 out i*18-4
+  push: insect-leg x 2 at -36-i*6,6-i*6 out -30 knee 10 high 0-6 w 6
+  head
+    rake: poly 4,-7 15,-5 15,8 4,7 coat teeth 2,8
+
+hercules-beetle : beetle-dome "Hercules beetle"
+  @note the male, with his horns
+  @3d creatures/others/hercules-beetle
+  shell olive+16  coat black  legs black
+  case
+    mark blot: oval 4 black x 7 at -10-mod(i;4)*13,-16+floor(i/4)*12+odd(i)*6
+  horn: limb 10,-14,20 34,-36,13 66,-36,8 82,-14,3 black
+    mark hair: line 34,-24 66,-26 orange-10 2.4
+  head
+    horn: limb 2,0,11 22,4,8 42,-12,6 50,-28,1 black
+    knob: poly -4,3 0,-7 4,3 black at 30,-3
+
+jewel-scarab : beetle-dome "Jewel scarab"
+  @note Chrysina resplendens, all mirror gold
+  @3d creatures/others/jewel-scarab
+  shell gold  coat gold-6  legs gold-24
+  case
+    mark glow: line -8,-16 -26,-24 -44,-18 gold+50 5
+  thorax shine .5
+
+ladybird : beetle-dome "Seven-spot ladybird"
+  @3d creatures/others/ladybird
+  shell red  coat black  legs black
+  case
+    mark spot: oval 6.4 black x 4 at -15-i*13,-22+odd(i)*17
+    mark spot2: oval 7,9 black at 3,-22
+  mark cheek: oval 6,7 white at 19,-11 on thorax
+
+leaf-beetle : beetle-dome "Rosemary beetle"
+  @3d creatures/others/leaf-beetle
+  shell mix(green;teal;.5)  coat mix(green;teal;.5)-12  legs forest-20
+  case
+    mark stripe: line 10,-1-i*10 -30,-7-i*10 -70,9-i*8 magenta-24 4.6 x 4
+
+longhorn-beetle : beetle "Rosalia longhorn"
+  @3d creatures/others/longhorn-beetle
+  shell sky-24  coat sky-24  legs slate-30
+  case
+    mark patch: oval 8,14 black x 3 at -8-i*20,-6
+  mark spot: oval 5 black at 8,-3 on thorax
+  head
+    feeler: line 4,-6 2,-46 -36,-74 -92,-70 sky-10 3
+    node: oval 3.2,4.6 black x 2 at 4,-24-i*18
+    node: oval 4.6,3.2 black x 3 at -10-i*27,-63-i*17+i*i*5
+  far-feeler: line 26,-4 16,-36 -16,-54 -56,-50 sky-24 2.4 behind
+
+oil-beetle : beetle "Black oil beetle"
+  @note the female, heavy with eggs
+  @3d creatures/others/oil-beetle
+  coat navy-40  shell navy-50  legs navy-40
+  belly-big: blob 4,8 -10,-20 -50,-32 -86,-14 -96,8! -60,20 -20,18 navy-16 behind
+    mark ring: line 0,-40 -8,30 navy+10 1.8 x 5 at -26-i*13,0
+  case: blob 6,6! 4,-14 -16,-24 -42,-14 -46,2! -20,6 shell shine .3
+  no case-shine
+  head
+    feeler: oval 2.4 coat x 8 at 5+i*1.8,-9-i*4.6
+
+rose-chafer : beetle-dome "Rose chafer"
+  @3d creatures/others/rose-chafer
+  shell green+2  coat green-6  legs forest-20
+  case
+    mark fleck: line -4,0 4,1 white 2 x 5 at -14-i*9,-10-odd(i)*10
+    mark flank: line 10,8 -60,8 olive+10 9
+  thorax shine .4
+
+stag-beetle : beetle "Stag beetle"
+  @note the male, with his antler jaws
+  @3d creatures/others/stag-beetle
+  shell mahogany  coat black  legs black
+  head r 12
+    jaw: limb 2,2,13 26,0,12 44,-20,10 42,-46,3 mahogany+6
+    tooth: limb 34,-8,8 24,-24,1 mahogany+6
+    fork: limb 45,-28,7 56,-42,1 mahogany+6
+
+# ---- butterflies and moths from above: some are the butterflies' own pictures
+brimstone : animals/butterflies/brimstone "Brimstone"
+  @note seen from above, wings spread
+  @3d creatures/others/brimstone
+butterfly : animals/butterflies/red-admiral "Red admiral"
+  @note seen from above, wings spread
+  @3d creatures/others/butterfly
+cabbage-white : animals/butterflies/cabbage-white "Large white"
+  @note seen from above, wings spread
+  @3d creatures/others/cabbage-white
+monarch : animals/butterflies/monarch "Monarch"
+  @note seen from above, wings spread
+  @3d creatures/others/monarch
+peacock-butterfly : animals/butterflies/peacock "Peacock butterfly"
+  @note seen from above, wings spread
+  @3d creatures/others/peacock-butterfly
+swallowtail : animals/butterflies/swallowtail "Swallowtail"
+  @note seen from above, wings spread
+  @3d creatures/others/swallowtail
+tortoiseshell : animals/butterflies/small-tortoiseshell "Small tortoiseshell"
+  @note seen from above, wings spread
+  @3d creatures/others/tortoiseshell
+zebra-longwing : animals/butterflies/zebra-longwing "Zebra longwing"
+  @note seen from above, wings spread
+  @3d creatures/others/zebra-longwing
+
+apollo : butterfly "Apollo"
+  @note seen from above, wings spread
+  @3d creatures/others/apollo
+  wings white  rim silver_grey  border .6  spot none  base grey+40  veins grey+60
+  fore-wing
+    mark dot: oval 4 black x 4 at 20+i*9,-16-odd(i)*14
+  hind-wing
+    mark eye: wing-eye 6 ring black iris red pupil white x 2 at 33-i*13,12+i*18
+
+atlas-moth : moth "Atlas moth"
+  @note seen from above, wings spread
+  @3d creatures/others/atlas-moth
+  wings rust-4  rim tan+20  border .8  spot none  coat rust-14
+  fore-wing 0,-4! 22,-26 48,-46 74,-50 68,-30 54,-18 46,4 10,8!
+    mark tip: oval 15,10 amber+10 at 70,-44
+    mark dot: oval 3 black at 66,-42
+    mark line: line 16,-24 24,-8 48,4 white 2.6
+    mark window: poly -5,-6 7,-4 0,7 cream at 36,-22 edge brown-20
+  hind-wing 0,2! 24,2 48,12 50,34 34,50 18,46 8,34 2,16!
+    mark line: line 4,18 26,14 44,20 white 2.6
+    mark window: poly -5,-6 7,-4 0,7 cream at 28,26 edge brown-20
+
+birdwing : butterfly "Common birdwing"
+  @note seen from above, wings spread
+  @3d creatures/others/birdwing
+  wings black  hind yellow-8  spot none  veins grey+20  border .8
+  fore-wing 0,0! 20,-28 54,-48 74,-46 58,-20 38,2 10,6!
+  hind-wing
+    mark veins black wide 2
+    mark edge: line 46,3 54,28 38,49 19,50 5,38 black 11
+    mark lobe: oval 4,5 black x 5 at 43-i*8,18+i*9-i*i*.7
+
+blue-tiger : butterfly "Blue tiger"
+  @note seen from above, wings spread
+  @3d creatures/others/blue-tiger
+  wings black+2  rim none  spot none  coat black
+  fore-wing
+    mark streak: leaf 26,7 sky+16 x 3 at 10+i*4,0-i*5 turn -8-i*20
+    mark dot: oval 3 sky+16 x 9 at 40+mod(i;3)*9,-36+floor(i/3)*11+mod(i;3)*2
+  hind-wing
+    mark streak: leaf 28,8 sky+16 x 4 at 7,8 turn 4+i*20
+    mark dot: oval 2.4 sky+16 x 6 at 41-i*6,20+i*5.4-max(0;i-3)*3
+
+deaths-head-hawkmoth : moth "Death's-head hawkmoth"
+  @note seen from above, wings spread
+  @3d creatures/others/deaths-head-hawkmoth
+  wings brown-34  hind amber  rim none  spot none  coat brown-40
+  fore-wing
+    mark wave: line 14+i*13,-34 20+i*13,-14 14+i*13,6 tan-10 3 x 4
+    mark dot: oval 2.4 cream at 34,-18
+  hind-wing
+    mark band: line 34,2 32,28 10,40 black 4
+    mark band2: line 46,6 40,34 14,48 black 4
+  body: limb 0,-14,18 0,4,17 0,36,3 amber
+    mark ring: box 30,3.4 black x 6 at 0,6+i*5
+    mark line: line 0,6 0,36 slate+20 4
+  skull: oval 6,7 cream at 0,-8 thick 1.2
+    mark socket: oval 1.6 black x 2 at -2.4+i*4.8,-1
+
+fritillary : butterfly "Dark green fritillary"
+  @note seen from above, wings spread
+  @3d creatures/others/fritillary
+  wings orange  rim none  spot none  base brown  coat brown-40
+  fore-wing
+    mark fleck: oval 3.4,1.8 black x 12 at 20+mod(i;4)*11,-32+floor(i/4)*11+odd(i)*4-mod(i;4)*2
+    mark dot: oval 2 black x 5 at 60-i*2,-34+i*8
+  hind-wing
+    mark fleck: oval 3.4,1.8 black x 8 at 12+mod(i;4)*9,14+floor(i/4)*12+odd(i)*4
+    mark dot: oval 2 black x 6 at 41-i*6,20+i*5.4-max(0;i-3)*3
+
+garden-tiger-moth : moth "Garden tiger moth"
+  @note seen from above, wings spread
+  @3d creatures/others/garden-tiger-moth
+  wings cream  hind ember+8  rim none  spot none  coat brown-20
+  fore-wing 0,-4! 24,-28 52,-42 68,-34 58,-10 36,6 8,6!
+    mark blot: blob -7,-6 5,-8 8,3 -2,8 brown-14 size .95 x 7 at 18+mod(i;4)*15,-26+floor(i/4)*19-mod(i;4)*4 turn i*50
+  hind-wing 0,2! 24,2 44,14 42,34 24,46 10,34 2,16!
+    mark dot: oval 5 navy x 5 at 20+mod(i;3)*10-floor(i/3)*3,12+floor(i/3)*18+odd(i)*6
+  body
+    mark collar: box 30,4 red at 0,-8
+
+hawkmoth : moth "Elephant hawk-moth"
+  @note seen from above, wings spread
+  @3d creatures/others/hawkmoth
+  wings olive+14  hind rose  rim none  spot none  coat olive+6
+  fore-wing
+    mark stripe: line 8,2 40,-14 72,-28 rose 5
+    mark stripe2: line 14,-22 44,-34 72,-36 rose 4
+    mark dot: oval 1.8 white at 34,-22
+  hind-wing size .95,.8
+    mark root: oval 16,12 black at 8,4
+  body: limb 0,-14,13 0,4,14 0,38,2 coat
+    mark line: line 0,-14 0,38 rose 3
+
+luna-moth : moth "Luna moth"
+  @note seen from above, wings spread
+  @3d creatures/others/luna-moth
+  wings lime+44  rim none  spot none  coat white  veins lime+20
+  fore-wing 0,-4! 20,-30 50,-44 66,-34 56,-12 38,8 8,8!
+    mark eye: wing-eye 4 ring brown iris amber pupil black at 38,-18
+  hind-wing 0,2! 22,4 40,16 38,40 32,66 20,82! 20,54 8,32 2,16!
+    mark eye: wing-eye 4 ring brown iris amber pupil black at 24,24
+
+moth : moth "Large yellow underwing"
+  @note seen from above, wings spread
+  @3d creatures/others/moth
+  wings brown+4  hind amber  rim none  spot none  coat brown-6
+  fore-wing
+    mark ring: ring 5,3.4 tan+10 x 2 at 30+i*13,-18-i*4
+    mark dot: oval 2 black at 62,-28
+  hind-wing 0,2! 24,2 48,12 46,32 26,42 10,32 2,16!
+    mark band: line 50,16 42,34 22,40 6,32 black 6
+
+nireus : butterfly "Narrow blue-banded swallowtail"
+  @note seen from above, wings spread
+  @3d creatures/others/nireus
+  wings black  rim none  spot none  coat black
+  fore-wing
+    mark band: leaf 36,14 turquoise at 38,-34 turn 128 blunt
+    mark dot: oval 2.4 turquoise x 2 at 52+i*6,-34-i*4
+  hind-wing 0,2! 22,2 40,14 42,34! 32,38 28,48! 18,42 10,40 2,16!
+    mark band: oval 18,13 turquoise at 20,16
+    mark dot: oval 1.4 white x 4 at 38-i*6,30+i*4
+
+orange-tip : butterfly "Orange tip"
+  @note seen from above, wings spread
+  @3d creatures/others/orange-tip
+  wings white  rim none  spot none  base grey+36  size .94
+  fore-wing
+    mark tip: box 44,90 orange at 62,-20 turn -12
+    mark corner: line 60,-52 70,-34 slate-10 13
+    mark dot: oval 2 black at 36,-18
+  hind-wing
+    mark moss: oval 5-odd(i),3.2 moss+40 x 7 at 12+mod(i*2;5)*8,12+i*4.6 turn i*40
+
+purple-emperor : butterfly "Purple emperor"
+  @note seen from above, wings spread
+  @3d creatures/others/purple-emperor
+  wings brown-44  rim none  spot none  base violet-24  coat black
+  fore-wing
+    mark sheen: oval 20,16 violet-20 at 24,-16
+    mark dot: oval 3.4,2.6 white x 5 at 30+i*4.4,2-i*8 turn -50
+    mark dot2: oval 1.8 white x 3 at 52+i*4,-36+i*5
+  hind-wing
+    mark band: leaf 38,10 white at 32,4 turn 118
+    mark eye: wing-eye 3.6 orange black black at 32,34
+
+queen : butterfly "Queen"
+  @note seen from above, wings spread
+  @3d creatures/others/queen
+  wings rust+2  veins brown-40  border 1.4  coat black
+  fore-wing
+    mark dot: oval 1.9 white x 6 at 34+mod(i;3)*8,-34+floor(i/3)*10+mod(i;3)*4
+
+sister : butterfly "California sister"
+  @note seen from above, wings spread
+  @3d creatures/others/sister
+  wings black+2  rim none  spot none  coat black
+  fore-wing
+    mark tip: oval 11,12 orange at 56,-34
+    mark band: limb 35,-42,11 27,8,11 white
+  hind-wing
+    mark band: limb 25,0,12 18,50,9 white
+    mark dot: oval 1.4 slate+20 x 5 at 40-i*6,24+i*5
+
+southern-festoon : butterfly "Southern festoon"
+  @note seen from above, wings spread
+  @3d creatures/others/southern-festoon
+  wings yellow+4  rim black  border 1.3  spot yellow+20  coat black
+  fore-wing
+    mark zig: line 18,-30 25,-22 18,-14 25,-6 18,2 26,8 black 4 x 2 step 15,-7
+  hind-wing
+    mark zig: line 14,4 20,12 13,20 20,28 14,38 black 4 x 2 step 12,0
+    mark dot: oval 2.4 red x 6 at 42-i*1.2-i*i*.9,12+i*6
+
+ulysses : butterfly-tailed "Ulysses swallowtail"
+  @note seen from above, wings spread
+  @3d creatures/others/ulysses
+  wings black  rim none  spot none  coat black
+  fore-wing
+    mark blue: blob 6,-2 20,-28 44,-34 48,-14 34,0 sky-34
+    mark glow: oval 9,6 sky-6 at 32,-20 turn -24
+  hind-wing
+    mark blue: blob 6,6 26,4 36,16 30,34 14,32 sky-34
+    mark glow: oval 7,6 sky-6 at 22,16
+
+viceroy : animals/butterflies/monarch "Viceroy"
+  @note seen from above, wings spread; the monarch's mimic -- smaller, the black line across the hindwing
+  @3d creatures/others/viceroy
+  size .9
+  hind-wing
+    mark band: arc 30,34 100 -10 black 4 at 2,2
+
+white-admiral : butterfly "White admiral"
+  @note seen from above, wings spread
+  @3d creatures/others/white-admiral
+  wings black+3  rim none  spot none  coat black
+  fore-wing
+    mark dot: oval 3,2.6 white x 6 at 40-abs(i-2)*1.5+i*2.4,2-i*8
+  hind-wing
+    mark band: limb 29,0,11 14,48,10 white
+    mark dot: oval 1.4 black+40 x 5 at 40-i*6,22+i*5

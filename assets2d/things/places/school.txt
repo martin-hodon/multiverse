@@ -1,0 +1,201 @@
+# SCHOOLS and places of learning: houses from outside, rooms within.
+
+# ---- from outside
+school : building "School"
+  wide 220 high 84 floors 2 bays 7 wall amber+45
+  door: door-double at 0,0
+  clock-gable: poly 0,-142 34,-104 34,-84 both wall
+  clock: clock-hours hour 4 at 0,-108 size 0.217
+  flag: pole-flag teal amber teal at 124,0 size .7
+primary-school : building "Primary school"
+  wide 190 high 48 bays 6 wall lime+40 roofs red-10
+  door: door-double
+  bell: group at 0,-94
+    post: box 4,20 white at 11,6 mirror
+    roof: poly 0,-20 18,-4 both red
+    bell: blob -4,-2 4,-2 6,8 9,13! -9,13! -6,8 brass
+  child: schoolboy at -66,14 size .3
+  child: schoolgirl at -44,14 size .3
+kindergarten : building "Nursery school"
+  wide 170 high 50 bays 5 wall yellow+20 roofs sky-20
+  door: door leaf_c red
+  sun: sun r 12 at 0,-64
+  flower: bloom-petals petals mix(red;violet;t) n 6 eye 5 x 5 at -72+i*36,-4 size 0.504
+  slide: group at 122,0
+    ladder: line -18,0 -18,-44 red 4
+    rung: line -26,-8-i*9 -18,-8-i*9 red 3 x 4
+    ladder: line -26,0 -26,-52 red 4
+    chute: limb -20,-42,7 0,-28,7 24,-4,7 34,-4,7 amber
+  child: schoolgirl at -108,4 size .32
+grammar-school : columned "Grammar school"
+  wide 170 n_ 4 wall sandstone+10 floors 1
+  wing: building wide 74 high 60 floors 2 bays 2 wall sandstone+20 at 124,0 mirror behind
+    no door
+university : columned "University"
+  dome: sector 38 180 180 verdigris at 0,-116
+  drum: box 72,12 limestone at 0,-114
+  lamp: box 12,14 limestone at 0,-158
+  tip: poly 0,-184 8,-164 both verdigris
+vocational-school : building "Vocational school"
+  wide 200 high 84 floors 2 bays 6 wall brick+25
+  roof: roof-flat at 0,0-high w wide
+  door: door-double
+  sign: oval 24 white at 0,-108
+  cog: gear-spoked navy+10 r 17 n 10 spokes 4 at 0,-108
+dormitory : building "Hall of residence"
+  wide 130 high 170 floors 5 bays 4 wall terracotta+40
+  roof: roof-flat at 0,0-high w wide
+  door: door-double
+  bike: bicycle teal at 104,0 size .5
+campus : scene "Campus"
+  hall: university at 0,18 size .72 under ground
+    @stand no
+  path: blob -30,110! -10,50 -16,30! 16,30! 10,50 30,110! sand edge none
+  tree: tree-round x 2 at -92+i*184,50 size 1.3
+  one: university-student at -44,96 size .34
+  bench: box 40,5 oak at 62,78
+  leg: box 4,9 iron at 62+14*i,85 x 2
+schoolyard : scene "School playground"
+  earth asphalt+35 horizon 14
+  house: school at 0,16 size .8 under ground
+    @stand no
+    no flag
+  hopscotch: box 15,15 none edge white thick 2 x 5 at -80+i*2,92-i*15
+  boy: schoolboy at -20,88 size .4
+  girl: schoolgirl at 26,82 size .4
+  ball: oval 7 red at 4,92
+  hoop: basket-hoop at 92,86
+dig-site : scene "Archaeology"
+  earth sand horizon -10
+  wall: rock sandstone x 3 at -80+i*46,-4 size .5 under ground
+  pit: poly -84,24 84,24 104,84 -104,84 soil
+  floor: poly -68,38 68,38 84,76 -84,76 soil+18 edge none
+  grid: line -100+i*66,12 -110+i*74,96 white 1.6 x 4
+  pot: amphora at -48,79 turn 24 size 0.322
+    no sand
+  bone: limb 8,64 40,56 bone 5
+  column: box 18,34 marble at 62,50 turn 72
+  man: archaeologist at 88,44 size .42
+expedition : scene "Expedition"
+  air dawn earth sand horizon 30
+  peak: mountain slate at 44,34 size 1.3 under ground
+  walker: hiker cloth mix(red;blue;t) skin mix(skin1;skin5;odd(i)) x 3 at -70+i*58,88-i*8-0.52 size 0.493
+
+# ---- within
+classroom : room "Classroom"
+  board: hall-school at 0,0
+  window: window-big at -98,-34 size .6
+  map: landscape at 98,-40 size .3
+  desk: school-desk x 3 at -76+i*76,62 size .56
+  desk: school-desk x 3 at -84+i*84,98 size .72
+lesson : room "Lesson"
+  board: hall-school
+  sum: text "3 + 4 = 7" 16 white at 6,-44
+  teacher: person size .5 cloth rose skin skin3 hairs hair_brown at -84,60
+    legs: skirt navy
+    hair: hair-bun hair_brown
+    arm-r raise 104 bend 4
+  pupil: listener-one x 4 at -66+i*48,104 size .85 k i
+  hand: limb 84,72 92,30 skin2 8
+school-class : room "Class"
+  board: hall-school
+  back: person-far size .3 bighead 1.3 cloth mix(red;blue;t) skin mix(skin1;skin4;rnd(i)) hairs mix(hair_black;hair_blond;rnd(i+4)) x 5 at -80+i*40,58
+  front: person-far size .32 bighead 1.3 cloth mix(lime;violet;t) skin mix(skin5;skin2;rnd(i+1)) hairs mix(hair_red;hair_black;rnd(i+9)) x 5 at -92+i*40,92
+  teacher: person size .5 cloth teal skin skin1 hairs hair_grey at 102,84
+lecture-hall : room "Lecture hall"
+  paint cream-10 boards walnut+10
+  screen: box 120,64 white at 10,-50
+  chart: bar-chart at 10,-48 size .34
+  man: suit cloth navy skin skin4 hairs hair_black at -88,46 size .46
+    arm-r raise 96 bend 0
+  row: box 260,12 oak-8 x 2 at 0,62+i*34
+  one: listener-one x 6 at -96+i*38,66 size .7 k i+3
+  two: listeners at 0,104
+seminar : room "Seminar"
+  board: hall-school at 0,-8 size .8
+  man: person size .5 cloth mix(red;blue;t) skin mix(skin4;skin1;t) hairs mix(hair_black;hair_blond;t) x 4 at -78+i*52,72
+    arm-l raise 24 bend 62
+    arm-r raise 24 bend 62
+  table: blob -106,46! 106,46! 118,76! -118,76! oak+8
+  sheet: poly -9,54 9,54 11,62 -11,62 white x 4 at -76+i*50,0 thick 1.4
+  back: listener-one x 2 at -40+i*84,106 size .9 k i+4
+canteen : room "Canteen"
+  paint mint+30
+  counter: counter w 110 n 4 high 44 at 54,46 size .9
+  pan: pan at 24,6 size .9
+  pan: pan at 56,6 size .9
+  cook: person size .44 cloth white skin skin5 hairs hair_black at 92,46 under counter
+    hat: chef-cap
+  menu: chalkboard at -52,-58 size .4
+  table: table w 120 high 30 at -34,92
+  boy: child size .46 cloth red skin skin2 hairs hair_brown at -66,90 under table
+  girl: child size .46 cloth violet skin skin4 hairs hair_black at -6,90 under table
+  tray: box 30,3 sky at -62,59 thick 1.4
+  tray: box 30,3 sky at -8,59 thick 1.4
+  plate: oval 8,3 white x 2 at -62+i*54,56 thick 1.4
+day-nursery : room "Day nursery"
+  paint sky+30
+  window: window-big at -62,-40 size .9
+  shelf: box 76,5 oak at 54,-22
+  teddy: teddy at 36,-24 size .66
+  ball: oval 9 red at 62,-34
+  drum: box 16,14 amber at 82,-32
+  rug: rug amber at 0,86 w 200
+  cot: cot at -84,54 size .42
+  carer: person size .56 cloth rose lower navy skin skin2 hairs hair_red at -20,86
+    hair: hair-bun hair_red
+    arm-r raise 40 bend 20
+  child: child size .5 cloth yellow skin skin3 hairs hair_black at 30,92
+    arm-l raise 60 bend 0
+  child: child size .46 cloth green skin skin5 hairs hair_black at 96,94
+    hair: hair-curly hair_black
+  child: child size .38 cloth lilac skin skin1 hairs hair_blond at -62,98
+  block: tile-letter "A" at 56,90 size .3 wood red+30
+  block: tile-letter "B" at 74,90 size .3 wood sky
+  block: tile-letter "C" at 65,75 size .3 wood lime
+library : room "Library"
+  paint beige
+  shelf: bookshelf at -82,50 size 1.25
+  shelf: bookshelf at -6,50 size 1.25
+  shelf: bookshelf at 70,50 size 1.25
+  ladder: limb 34,54 52,-62 pine 4
+  ladder: limb 50,54 68,-62 pine 4
+  rung: line 36+i*3.4,42-i*20 52+i*3.4,42-i*20 pine 3 x 5
+  table: table w 100 high 30 at -30,94
+  book: book-open at -46,72 size 0.205
+  lamp: table-lamp brass at 2,63 size 0.138
+    no glow
+    shade color forest+20
+archive : room "Archive"
+  paint grey+20 boards grey joints 0
+  rack: box 226,8 iron x 4 at 0,-66+i*38
+  box: box 26,24 mix(card;tan;rnd(i)) round 1 x 24 at -98+mod(i;8)*28,-82+floor(i/8)*38 thick 1.6
+  label: box 13,7 white x 24 at -98+mod(i;8)*28,-82+floor(i/8)*38 thick 1
+  post: box 6,132 iron at 112,-16 mirror
+  post: box 6,132 iron at 0,-16
+  woman: person size .55 cloth violet skin skin3 hairs hair_grey at 40,96
+    hair: hair-bun
+    arm-l raise 24 bend 62 over top
+    arm-r raise 24 bend 62 over top
+    load: box 44,30 card at 0,-108 over top
+laboratory : tiled-room "Laboratory"
+  tile sky+40 boards grey+20
+  shelf: box 96,5 white at -52,-46
+  bottle: box 9,18 mix(green;magenta;t) round 2 x 5 at -88+i*18,-58 thick 1.6
+  hood: window-big at 70,-44 size .8
+  woman: lab-coat size .58 skin skin4 hairs hair_black at 24,84
+    hair: hair-bun hair_black
+    specs: goggles
+    arm-r: arm-up held flask-lab
+      fore.hand.thing by -3,-5.1 size 0.201
+    arm-l raise 24 bend 62
+  bench: counter w 230 n 6 high 40 fronts white worktop slate at 0,98
+  microscope: microscope at -32,57 size 0.224
+  rack: tube-rack at -78,58
+  burner: flask-lab at 86,54 size 0.282
+tube-rack : group                                    # five test tubes in their stand, on the origin
+  tube: limb 0,-34 0,-6 glass 7 x 4 at -18+i*12,0
+  fluid: limb 0,-18 0,-7 mix(red;blue;i/3) 5 x 4 at -18+i*12,0 edge none
+  bar: box 54,5 oak at 0,-25
+  bar: box 54,6 oak at 0,-3
+  post: box 4,28 oak at 25,-14 mirror

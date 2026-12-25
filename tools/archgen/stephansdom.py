@@ -5,9 +5,9 @@
 # climbed the same way; the west front between the two octagonal HEATHEN TOWERS, the Giant's Door in it.
 #   The west front faces +z. Numbers are worked here and written as numbers.
 import os, json, math
+from kit import parts_build, write_json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 comp = lambda use, params, at, **kw: {"type": "component", "use": use, "params": params, "at": at, **kw}
 Q = math.pi / 2
 
@@ -79,4 +79,4 @@ add("heathen towers", comp("components/domed-tower", {"sides": 8, "R": 3.4, "H":
 doc = {"name": "Stephansdom",
        "_about": "THE STEPHANSDOM, Vienna, from components: a HALL CHURCH -- nave and aisles one height, groin-vaulted on two rows of piers -- under the great steep roof of patterned tiles; the choir and its polygonal apse under a half cone; the SOUTH TOWER, square in two stages, then the gabled octagon and the spire to 136m (`domed-tower`), a `tower-stair` up its square foot; the unfinished NORTH TOWER under its Renaissance cap, climbed the same way; and the west front with the Giant's Door and the great window between the two octagonal HEATHEN TOWERS.",
        "params": {"detail": 4}, "base": {"height": 0.6, "steps": 2, "stepOut": 0.5, "margin": 3}, "railing": {"type": "stone"}, "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/stephansdom.json"), "w").write(json.dumps(doc, indent=2) + "\n")
+write_json("assets/architecture/stephansdom.json", doc, indent=2)

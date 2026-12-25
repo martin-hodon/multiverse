@@ -1,0 +1,281 @@
+# MONEY, PAYING, WEIGHING AND TRADE.
+
+# ---- coins and notes
+coin : coin-thick "Coin"
+  head: blob -14,48! -10,30 -28,20 -36,-10 -26,-40 0,-52 24,-44 28,-26 27,-16! 38,0! 28,4 30,14 24,24 6,26 12,48! gold-6 edge gold-34 thick 2.2
+  hair: line -24,24 -30,-6 -16,-38 gold-34 1.8
+  hair: line -14,22 -20,-4 -6,-36 gold-34 1.8
+  eye: line 14,-14 22,-14 gold-40 2
+  leaf: leaf 12,6 gold+22 x 8 at 34*cos(i*20+196),-14+40*sin(i*20+196) turn i*20-90 thick 1.4
+ancient-coin : group "Ancient coin"
+  @note a worn silver tetradrachm: an owl, an olive sprig, a border of beads
+  edge: blob 2,-80 62,-66 90,-24 86,34 56,70 8,86 -40,74 -72,40 -78,-20 -50,-64 grey-28 at 8,6
+  disc: blob 0,-82 38,-76 68,-52 84,-10 76,34 48,68 4,82 -44,72 -76,40 -84,-6 -68,-48 -36,-74 grey+18 shaded 8
+  bead: oval 3.6 grey-8 edge none around 30 by 69,0
+  owl: coin-owl at 2,2
+  spray: line -58,-10 -48,-34 -34,-48 slate 2.6
+  leaf: leaf 17,9 grey+34 x 4 at -56+i*6,-16-i*9 turn odd(i)*130-150 thick 1.6
+  moon: crescent 9 .4 slate at 48,-34 edge none
+  letter: text "AOE" 15 slate bold turn 90 at 52,14
+cash-coin : group "Chinese cash coin"
+  loop: ring 9,4 red at 0,-94
+  cord: limb 0,-86 0,-74 red 5
+  edge: oval 70 brass-30 at 5,2
+  disc: oval 70 brass-10 shaded 10
+    mark green: blob 10,20 40,10 50,34 26,44 teal fade .09
+    mark green: blob -40,-40 -26,-54 -20,-40 teal fade .09
+  rim: ring 61,60 brass-34 edge none
+  sign: box 16,16 brass+8 round 4 around 4 by 40,0 thick 1.8
+  frame: box 42,42 brass+4 thick 1.8
+  hole: box 28,28 paper
+  thread: line 0,-14 0,14 red 4
+  knot: oval 8 red at 0,74
+  band: box 14,5 gold at 0,83 thick 1.4
+  strand: limb 0,86 (i-2)*4,120 red 4 x 5
+cowrie-money : group "Cowrie shells"
+  cord: line 0,-96 -40,-72 -66,-30 -72,16 -56,62 0,86 56,62 72,16 66,-30 40,-72 0,-96 brown+8 4
+  knot: oval 5 brown at 0,-96
+  shell: cowrie-one x 11 at 72*cos(i*27.5-47.5),6+80*sin(i*27.5-47.5) turn i*27.5+40
+cowrie-one : group                                   # its toothed slit up, 30 long
+  body: blob 0,-16 10,-8 9,8 0,15 -9,8 -10,-8 cream-4
+  slit: line -1,-10 1,0 -1,10 brown 2
+  tooth: line -4,0 4,0 brown 1.4 x 7 at 0,-8+i*2.7
+banknote : group "Banknote"
+  note: banknote-flat lilac at -10,-14 turn 9 size 2.7
+  note: banknote-flat leaf+16 at 4,12 turn -7 size 2.7
+gold-bar : group "Gold bar"
+  @stand
+  side: poly 62,0 40,-72 76,-96 104,-24 gold-18
+  top: poly -76,-72 40,-72 76,-96 -40,-96 gold+24
+  dip: poly -48,-77 34,-77 54,-91 -28,-91 gold+8 thick 1.6
+  front: poly -100,0 -76,-72 40,-72 62,0 gold
+    mark shine: poly -80,-80 -60,-80 -76,10 -100,10 white fade .09
+  line: line -36,-38 26,-38 gold-26 2.4
+  line: line -24,-24 14,-24 gold-26 2.4
+money-bag : group "Money bag"
+  @stand
+  coin: oval 13,6 gold at 74,-8
+  coin: oval 13,6 gold at 54,-5
+  coin: oval 13,6 gold at 88,-15
+  neck: poly -30,-134 -54,-178 -30,-172 -14,-188 2,-172 24,-186 30,-172 54,-176 28,-134 tan round 3
+  bag: blob -28,-134! 28,-134! 56,-90 72,-50 62,-8 0,0 -62,-8 -72,-50 -56,-90 tan shaded
+  tie: box 68,13 leather at 0,-134 round 4
+  end: line 32,-130 42,-118 36,-104 leather 4
+  coin: oval 28 gold at 0,-60
+  ring: ring 18,16 gold-20 at 0,-60 edge none
+  ring: ring 10,8.4 gold-20 at 0,-60 edge none
+piggy-bank : group "Piggy bank"
+  @stand
+  coin: coin-thick r 20 at 0,-152
+  tail: line -78,-96 -92,-104 -96,-90 -84,-86 -96,-78 pink 6
+  far: box 20,36 pink-10 round 5 at -30,-20
+  far: box 20,36 pink-10 round 5 at 56,-20
+  ear: poly 40,-126 58,-152 62,-112 pink round 3
+  body: blob -80,-74 -64,-118 0,-140 56,-122 78,-86 70,-48 40,-24 0,-18 -50,-24 pink shaded shine
+    mark low: blob -90,-54! -40,-60 40,-48 90,-60! 90,0! -90,0! pink-14
+  leg: box 22,38 pink round 5 at -54,-18
+  leg: box 22,38 pink round 5 at 30,-18
+  slot: line -20,-138 20,-138 crimson 5
+  eye: oval 5 black at 56,-98
+  glint: oval 1.6 white at 57.6,-100 edge none
+  snout: oval 14,20 pink at 82,-76
+  hole: oval 2.6,4.4 crimson at 82,-82 x 2 step 0,13 edge none
+
+# ---- cards, slips and papers
+credit-card : card-plastic "Credit card"
+  mark wave: blob -100,20! -50,4 0,30 50,20 100,-6! 100,34! 40,50 -20,40 -100,60! blue+14 on face
+  chip: chip-card at -58,-18
+  glint: box 24,18 lilac+20 round 3 at 60,-32 thick 1
+  dot: oval 1.8 white edge none x 16 at -72+i*6+floor(i/4)*12,14
+  name: line -72,34 -16,34 white 3
+  name: line 14,34 36,34 white 3
+  turn -9
+id-card : card-plastic "Identity card"
+  color sky+36
+  mark top: box 200,26 blue at 0,-48 on face
+  mark low: blob -100,40! 0,26 100,-10! 100,70! -100,70! sky+24 on face
+  title: line -74,-44 -36,-44 white 3
+  title: line -22,-44 4,-44 white 3
+  photo: view at -56,6
+    frame: box 48,62 sky-4
+    coat: blob -26,40! -20,16 0,8 20,16 26,40! navy
+    neck: box 10,14 skin2 at 0,6 edge none
+    head: oval 11,14 skin2 at 0,-6
+    hair: blob -12,-6! -12,-20 0,-25 12,-20 12,-6! 6,-14 -6,-14 hair_brown
+  text: writing grey w 80 n 4 gap 12 wide 2.4 at 26,-16
+  sign: line -18,42 -8,32 -4,42 4,30 8,40 20,34 blue 2.4
+  chip: chip-card size .8 at 56,32
+  turn -7
+passport : group "Passport"
+  @stand
+  pages: box 140,176 paper round 6 at 6,-86
+  cover: box 140,180 crimson-14 round 6 at 0,-92
+    mark spine: box 14,200 crimson-24 at -64,0
+  title: line -32,-156 32,-156 gold 3
+  title: line -22,-145 22,-145 gold 3
+  shield: blob 0,-122! 18,-118! 18,-96 0,-78! none edge gold thick 3 both
+  star: star 10 5 .45 gold at 0,-102 edge none
+  leaf: leaf 12,6 gold x 7 at 38*cos(i*24-66),-100+38*sin(i*24-66) turn i*24-20 mirror edge none
+  line: line -28,-38 28,-38 gold 3
+  chip: box 24,16 none edge gold thick 2 at 0,-20
+  chip: oval 4 none edge gold thick 1.8 at 0,-20
+cheque : group "Cheque"
+  sheet: box 196,96 mix(mint;white;.72) edge sage_c thick 2
+    mark line: line -110+i*10,60 -80+i*10,-60 mix(mint;white;.5) 2 x 22
+  with sage_c mix(green;stone;.5)
+  tear: line -58,-46+i*8 -58,-42+i*8 sage_c 1.8 x 12
+  stub: line -90,-28+i*14 -66,-28+i*14 sage_c 1.8 x 5
+  rule: line -46,-14 90,-14 grey 1.4
+  rule: line -46,6 50,6 grey 1.4
+  rule: line 40,34 92,34 grey 1.4
+  name: line -36,-18 84,-18 blue 2.4 wavy 2.2,7
+  sum: line -40,2 40,2 blue 2.4 wavy 2.2,5
+  box: box 42,16 white at 72,2 thick 1.4
+  sign: line 40,32 52,20 56,32 68,16 72,30 92,24 blue 2.6
+  code: line -44+i*4+floor(i/6)*10,34 -44+i*4+floor(i/6)*10,42 ink 2 x 18
+  turn -5
+ticket : group "Ticket"
+  body: blob -94,-46! 94,-46! 94,-12! 84,0 94,12! 94,46! -94,46! -94,12! -84,0 -94,-12! orange-10
+  frame: box 116,70 none edge orange+34 thick 1.8 at -20,0
+  words: line -60,-14 18,-14 orange+44 4
+  words: line -60,4 -6,4 orange+44 3
+  words: line -60,18 -24,18 orange+44 3
+  words: line -14,18 18,18 orange+44 3
+  tear: line 48,-40+i*9 48,-35+i*9 orange+44 2 x 10
+  star: star 15 5 .45 amber at 70,0
+  turn -9
+receipt : group "Receipt"
+  sheet: poly -48,78 -48,-88 -40,-80 -32,-90 -24,-80 -16,-90 -8,-80 0,-90 8,-80 16,-90 24,-80 32,-90 40,-80 48,-88 48,78 white
+  head: line -24,-68 24,-68 ink 2.4
+  head: line -14,-60 14,-60 ink 2.4
+  rule: line -42,-50 42,-50 grey 1.4
+  row: line -40,-38+i*12 -10-odd(i)*6,-38+i*12 grey 2 x 6
+  cost: line 22+odd(i)*4,-38+i*12 40,-38+i*12 grey 2 x 6
+  rule: line -42,30 42,30 grey 1.4
+  sum: line -40,38 -4,38 ink 3
+  sum: line 18,38 40,38 ink 3
+  code: bar-lines w 62 h 16 n 20 at 0,54
+  roll: box 100,22 white round 9 at 0,78 shaded
+  end: oval 6,11 white at -48,78
+  turn 6
+barcode : group "Barcode"
+  label: box 176,116 white round 9
+  code: bar-lines w 142 h 78 n 34 at 0,-8
+  dot: line -58+i*11+floor(i/6)*8,44 -51+i*11+floor(i/6)*8,44 ink 3 x 11
+  turn -6
+price-tag : group "Price tag"
+  cord: line -58,-24 -74,-84 -104,-118 -92,-128 -62,-104 -50,-26 white 5
+  cord: line -58,-24 -74,-84 -104,-118 -92,-128 -62,-104 -50,-26 red 2.6
+  tag: poly -88,-18 -66,-42 84,-42 84,42 -66,42 -88,18 tan+12 turn 30 round 3 shaded 8
+    mark line: line -30,-14 56,-14 tan-20 3
+    mark line: line -30,0 26,0 tan-20 3
+    mark line: line -30,16 56,16 tan-20 5
+  hole: ring 9,5 white at -58,-33
+
+# ---- to count and weigh
+abacus : group "Abacus"
+  back: box 184,156 cream-6
+  wire: line 0,-74 0,74 steel 3 x 8 at -70+i*20,0
+  high-bead: bead-abacus red-8 x 8 at -70+i*20,-66
+  high-bead: bead-abacus red-8 x 8 at -70+i*20,-53+8*odd(i)
+  low-bead: bead-abacus pick(floor(i/8);teal;amber;teal;amber) x 32 at -70+mod(i;8)*20,72-floor(i/8)*13-28*not(floor(i/8)-3)-28*floor(rnd(mod(i;8))*2)*not(floor(i/8)-3)
+  bar: box 180,9 walnut at 0,-36
+  frame: box 196,168 none edge walnut thick 14
+  corner: box 18,18 gold x 4 at (odd(i)*2-1)*96,(floor(i/2)*2-1)*82 round 2
+bead-abacus : poly
+  pts -9.5,0 -5,-6 5,-6 9.5,0 5,6 -5,6
+  color brown-12 round 2 thick 1.6
+balance-scales : group "Balance scales"
+  @stand
+  foot: blob 0,-32! 18,-28 48,-20 54,0! both gold-6 shaded
+  post: box 12,142 gold at 0,-98 shaded
+  beam: poly -76,-150 0,-170 74,-172 74,-166 0,-158 -76,-144 gold
+  joint: oval 8 gold at 0,-164
+  knob: oval 7 gold at 0,-180
+  cord: line -76,-146 -106,-50 brown 1.6
+  cord: line -76,-146 -46,-50 brown 1.6
+  cord: line 74,-168 44,-78 brown 1.6
+  cord: line 74,-168 104,-78 brown 1.6
+  weight: blob -12,0! -12,-16 -6,-20! -6,-27! 6,-27! 6,-20! 12,-16 12,0! iron+8 at -76,-52
+  pan: blob -30,0! 30,0! 20,14 0,17 -20,14 gold at -76,-52
+  pan: blob -30,0! 30,0! 20,14 0,17 -20,14 gold at 74,-78
+  pan-top: oval 30,5 gold+20 at 74,-78
+  end: oval 4 gold at -76,-148
+  end: oval 4 gold at 74,-169
+weighing-scale : group "Weighing scale"
+  @stand
+  base: slab green-20 w 160 h 26 deep 24 at -12,0
+  plate: poly -80,-30 62,-30 78,-39 -64,-39 silver thick 1.6
+  post: slab green-20 w 24 h 64 deep 10 at 32,-34
+  parcel: slab tan-10 w 60 h 42 deep 20 at -44,-34
+  tie: line -44,-34 -44,-76 red 2.4
+  tie: line -44,-76 -24,-88 red 2.4
+  tie: line -74,-54 -14,-54 red 2.4
+  tie: line -14,-54 6,-66 red 2.4
+  dial: round-dial hand_c red r 50 span 260 from_a -220 n 40 at 34,-138
+till : group "Till"
+  @stand
+  body: slab silver w 146 h 54 deep 26 at -8,-28
+  drawer-in: poly -88,-36 58,-36 72,-46 -74,-46 black
+  note: poly 0,0 18,0 24,-7 6,-7 pick(i;green+20;lilac;green+20;amber) x 5 at -72+i*24,-38 thick 1.2
+  drawer: box 146,36 silver-4 at -16,-18
+  pull: box 34,8 steel-14 round 4 at -16,-16
+  arm: box 8,24 iron at 46,-136
+  screen: box 54,34 black round 3 at 52,-160
+  pane: box 42,22 teal at 52,-160 thick 1.4
+  slip: poly -56,-118 -34,-118 -32,-152 -44,-156 -58,-146 white
+  desk: poly -74,-82 58,-82 76,-126 -52,-126 steel
+  side: poly 58,-82 76,-126 78,-116 62,-70 steel-20
+  front: box 134,10 steel-8 at -8,-77
+  key: poly 0,0 16,0 19,-7 3,-7 mix(white;orange;floor(mod(i;6)/5)) x 24 at -66+mod(i;6)*20+floor(i/6)*4.2,-86-floor(i/6)*9.6 thick 1.2
+
+# ---- to buy and sell
+shopping-basket : group "Shopping basket"
+  @stand
+  far: limb -28,-126 -22,-174 0,-184 50,-184 66,-174 70,-126 black 10
+  in: poly -84,-98 60,-98 90,-118 -54,-118 crimson-20
+  side: poly 44,0 60,-98 90,-118 66,-16 red-14
+    mark hole: poly -5,5 5,1 5,-9 -5,-5 crimson-20 x 6 at 60+odd(i)*13,-26-floor(i/2)*24-odd(i)*8 edge none
+  front: poly -66,0 44,0 60,-94 -82,-94 red
+    mark hole: box 13,14 crimson-20 round 3 x 15 at -56+mod(i;5)*23,-22-floor(i/5)*23 edge none
+  rim: box 148,10 red+10 at -11,-94 round 3
+  near: limb -62,-94 -58,-146 -40,-160 14,-160 32,-146 36,-94 black 11
+  grip: box 34,13 black+24 at -13,-160 round 4
+shopping-trolley : trolley-side "Shopping trolley"
+  @stand
+  seat: box 42,18 red at -58,-130 round 3
+market-stall : group "Market stall"
+  @3d items/furniture/market-stall
+  @stand
+  post: box 8,120 oak-16 at 84,-116
+  post: box 8,120 oak-16 at -64,-116
+  body: slab oak w 156 h 72 deep 22 at -14,-2
+  plank: line -92,-20-i*18 64,-20-i*18 oak-18 1.8 x 3
+  crate: group x 3 at -62+i*50,-74
+    box: box 46,14 oak+22 at 0,-4
+  ware: oval 9 red x 5 at -80+i*9,-88-5*odd(i) thick 1.8 behind
+  ware: oval 9 orange x 5 at -30+i*9,-88-5*odd(i) thick 1.8 behind
+  ware: oval 9 green x 5 at 20+i*9,-88-5*odd(i) thick 1.8 behind
+  post: box 9,132 oak at -86,-124 behind
+  post: box 9,132 oak at 60,-124 behind
+  roof: awning w 164 h 44 n 8 lean 24 at -14,-196
+trade-sign : group "Shop sign"
+  @3d items/components/trade-sign
+  wall: box 13,96 brown+8 at -92,-46 round 2
+  bar: limb -86,-78 82,-78 90,-88 82,-92 black 7
+  stay: limb -86,-16 30,-76 black 7
+  curl: line -86,-44 -66,-46 -56,-62 -68,-70 -74,-58 black 6
+  chain: chain-one iron len 44 at -30,-76
+  chain: chain-one iron len 44 at 60,-76
+  anvil: poly -62,-30 88,-30 88,-16 52,-8 44,8 48,28 66,30 62,44 -38,44 -34,30 -16,26 -12,6 -26,-8 -44,-14 gold shaded
+coin-owl : group                                     # as on Athenian silver: the body in profile, the face to us
+  tail: poly -30,40 -46,60 -26,56 grey+20 thick 2
+  foot: line 0,46 0,60 12,60 slate 3 x 2 at -8+i*16,0
+  body: blob -10,-18 18,-16 28,6 22,38 2,52 -20,48 -36,40 -28,8 grey+32 thick 2
+    mark breast: oval 2.4,3.4 slate x 9 at 6+mod(i;3)*8,6+floor(i/3)*12
+  wing: blob -10,-10 6,8 -2,32 -36,44! -32,8 grey+12 thick 2
+    mark quill: line -30,12+i*9 8,2+i*9 slate 1.8 x 4
+  head: blob -27,-52! 0,-46 27,-52! 30,-28 0,-10 -30,-28 grey+32 thick 2
+  eye: oval 10 white at 12,-32 mirror thick 2
+  pupil: oval 4 slate at 12,-32 mirror edge none
+  beak: poly -4,-27 4,-27 0,-15 slate edge none

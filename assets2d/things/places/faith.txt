@@ -1,0 +1,208 @@
+# PLACES OF FAITH, THE GRAVEYARD, THE FEASTS.
+church : scene "Church"
+  hill: hill grass-10 at -50,44 size 1.6 under ground
+  church: church-small at -24,66 size 1.5
+  tree: tree-round at 88,70 size 1.1
+  path: poly -50,66 -32,66 -8,104 -60,104 sand
+chapel : building "Chapel"
+  wide 56 high 48 bays 0 wall white roofs roof_tile
+  roof: roof-front w 56 rise 34 wall white at 0,-48
+  turret: box 13,18 white at 0,-90
+  cap: poly 0,-116 11,-98 both roof_tile
+  bell: blob 4.6,-84! 3,-92 0,-94 both brass
+  cross: cross-latin gold 11 at 0,-124
+  door: poly 0,-36 10,-26 10,0 both oak at 0,0
+  window: ring 7,5 stone at 0,-58
+  pane: oval 5 sky at 0,-58 thick 1.2
+  tree: tree-fir at 52,2 size 1.2 behind
+monastery : scene "Monastery"
+  hill: hill grass-10 at 20,44 size 2 under ground
+  wing: building wide 74 high 34 floors 2 bays 5 rise 16 wall cream at 62,54
+    no door
+  church: church-small cream at -34,54 size 1.25
+  wall: box 236,20 stone at 0,64
+    mark bricks stone-20 3
+  gate: poly 0,-30 12,-20 12,0 both oak at 34,74
+  monk: monk at -66,96 size .26
+  monk: monk at -50,98 size .26
+mosque : scene "Mosque"
+  earth sand  air day
+  minaret: minaret-far at 88,56 mirror
+  hall: box 120,46 white at 0,34
+  dome: roof-dome turquoise 76 46 at 0,10
+  dome: roof-dome turquoise 32 20 at 46,12 mirror
+  moon: moon-star gold at 0,-56 size .3
+  arch: poly 0,-34 11,-22 11,0 both teal x 5 at (i-2)*24,57 thick 2
+  gate: poly 0,-52 17,-36 17,0 both turquoise-20 at 0,57
+  door: poly 0,-38 11,-26 11,0 both walnut at 0,57
+minaret-far : group                                  # slender, two galleries
+  shaft: poly 5,-118 7,0 both white shaded 10
+  ring: box 19,5 white at 0,-62-i*36 x 2
+  roof: poly 0,-146 7,-118 both turquoise
+synagogue : building "Synagogue"
+  wide 104 high 74 bays 0 wall sandstone+20
+  roof: roof-flat w 104 stone sandstone at 0,-74
+  gable: blob 34,-76! 26,-100 0,-112 both sandstone+20
+  tower: box 24,96 sandstone+10 at 58,-48 mirror
+  dome: roof-dome verdigris 24 22 at 58,-96 mirror
+  star: star-david gold at 0,-88 size .32
+  rose: oval 15 blue at 0,-54
+  petal: line 0,0 0,-14 white 1.6 around 8 by 0,0 at 0,-54 turn 90
+  arch: poly 0,-30 8,-22 8,0 both sky-20 at 34,-14 mirror
+  door: poly 0,-34 13,-24 13,0 both walnut at 0,0
+temple : portico "Temple"                            # Greek
+  @stand
+  w 156 len 72 n 6 rise 32 stone marble
+  hall: box 140,74 marble-22 at 0,-38 behind
+  door: box 30,58 walnut-20 at 0,-34 behind over hall
+  steps: steps n 3 w 172 marble-6
+hindu-temple : group "Hindu temple"                  # towers of ever smaller storeys
+  @stand
+  with stone sandstone
+  side: temple-tower stone-6 at 56,0 size .72 mirror
+  tower: temple-tower stone
+  door: poly 0,-34 12,-24 12,0 both walnut-20
+  flag: poly 0,0 26,8 0,14 flame at 0,-184
+  steps: steps n 3 w 60 stone-14
+temple-tower : group
+  with color sandstone
+  base: box 72,44 color at 0,-22
+  tier: box 68-i*9,17 color+i*2 round 3 x 6 at 0,-51-i*16
+  niche: oval 3.4,5 color-30 x 3 at (i-1)*17,-52 thick 1.2
+  niche: oval 3,4.6 color-30 x 3 at (i-1)*12,-84 thick 1.2
+  top: oval 13,9 gold at 0,-148
+  spike: limb 0,-154,5 0,-184,1.6 gold
+cemetery : scene "Cemetery"
+  earth grass-10
+  chapel: church-small at 60,34 size .62 under ground
+  tree: tree-fir at -92,50 size 1.5
+  tree: tree-fir at 100,54 size 1.2
+  grave: gravestone-cross at -48,58 size .7
+  grave: gravestone-far x 3 at -14+i*42,56+odd(i)*3 size .8
+  grave: gravestone-far x 2 at -72+i*56,94 size 1.15
+  grave: gravestone-cross at 60,92 size .9
+gravestone-cross : group
+  with color stone+8
+  foot: box 28,10 color at 0,-5
+  cross: cross-latin color 32 at 0,-38
+grave : scene "Grave"
+  mound: blob -66,72! -50,44 0,36 50,44 66,72! soil
+  bed: box 132,10 stone at 0,74 round 2
+  stone: blob -34,44! -34,-32 0,-56 34,-32 34,44! granite shaded 12
+  cross: cross-latin gold 16 at 0,-26
+  line: line -20,6+i*10 20,6+i*10 granite+40 2.4 x 3
+  flower: flower-grave mix(red;yellow;odd(i)) x 5 at -44+i*22,62
+  candle: candle-grave at 84,86
+flower-grave : group
+  leaf: leaf 13,5 leaf turn -90+(i-1)*50 x 3
+  bloom: oval 6 color scallop 1.4,6 at 0,-13
+  heart: oval 2 yellow at 0,-13 edge none
+  with color red
+candle-grave : group
+  glass: box 18,30 red+10 round 3 at 0,-15
+  flame: leaf 12,6 yellow turn -90 at 0,-10 fat .35 edge none
+  lid: poly 0,-40 11,-30 both gold
+funeral : scene "Funeral"
+  air fog  earth grass-14
+  tree: tree-fir at -96,40 size 1.5 under ground
+  cross: gravestone-cross at 88,46 size .8 under ground
+  mourner: person at -66,72 size .66
+    cloth black lower black hairs hair_grey
+    head smile -1.4 worry 2
+  mourner: widow at -34,74 size .64
+  priest: parish-priest at 74,72 size .66
+  hole: box 120,14 soil-20 at 6,84
+  coffin: coffin-side at 6,78
+  flower: flower-grave white x 5 at -24+i*15,52 size .8
+coffin-side : group                                  # standing on the origin, 110 long
+  with wood walnut
+  box: poly -54,-22 54,-22 46,0 -46,0 wood
+  lid: poly -54,-22 -44,-34 44,-34 54,-22 wood+10
+  grip: arc 7,5 180 0 at -28+i*28,-13 gold 2.4 x 3
+mass : room "Mass"
+  paint cream-6  boards marble-20
+  arch: blob 40,46! 40,-40 0,-86 both sky-10
+  mark ray: line 0,-90 0,46 white 2 on arch
+  mark ray: line -40,-20 40,-20 white 2 on arch
+  crucifix: cross-latin walnut 10 at 0,-73
+  priest: priest at 0,58 size .56
+  altar: box 130,44 marble at 0,56
+  cloth: poly -70,34 70,34 66,52 -66,52 white
+  candle: candlestick at 52,32 size 0.15 mirror
+  cup: group at 18,34
+    foot: poly 0,-8 6,0 both gold
+    bowl: blob 7,-18! 5,-9 0,-7 both gold
+  head: crowd-head n0 i+3 x 5 at -92+i*46,84 size .8
+    head: oval 15,18 mix(hair_black;hair_blond;rnd(i*7)) at 0,-14
+    hair: none
+    bob: none
+heaven : scene "Heaven"
+  air sky+20  earth cloud  horizon 60
+  sun: sun lemon 26 at 0,-46
+  gate: box 6,86 gold at 40,20 mirror
+  arch: arc 40,34 180 180 gold 6 at 0,-22
+  bar: line 0,0 0,62 gold 3 x 7 at -30+i*10,0
+  cloud: cloud white x 4 at -90+i*60,66+odd(i)*8 size 1.4
+  angel: angel at -84,60 size .4
+  angel: angel at 84,60 size .4
+hell : scene "Hell"
+  air wine-20  earth coal  horizon 44
+  rock: poly -130,50 -96,-40 -70,10 -46,-20 -20,50 coal+8 under ground
+  rock: poly 130,50 104,-54 78,0 54,-30 24,50 coal+8 under ground
+  lake: blob -90,74 -40,60 30,62 90,72 60,92 -50,92 lava
+  flame: flame size .9+rnd(i)*.5 x 7 at -96+i*32,62+odd(i)*8
+  devil: devil at 6,72 size .62
+paradise : scene "Paradise"
+  sun: sun at -78,-60
+  river: blob -20,30! 10,30! 0,60 60,104! -50,104! -46,64 water
+  tree: tree-round at 62,68 size 1.7
+  apple: oval 4.4 red x 7 at 40+rnd(i)*42,-24+rnd(i+9)*32 thick 1.4
+  palm: tree-palm at -78,64
+  flower: flower-grave mix(red;pink;rnd(i)) x 8 at -108+i*31,88+odd(i)*8
+  bird: gull at 0,-50
+christmas-market : night-scene "Christmas market"
+  earth snow  horizon 40  air night
+  church: church-small sandstone at -86,38 size .9 under ground
+  tree: christmas-tree at 0,66 size 0.557
+  stall: sweet-stall at -76,84
+  stall: sweet-stall green at 76,84
+  flake: oval 1.8 white x 26 at -115+230*rnd(i),-95+180*rnd(i+4) edge none
+sweet-stall : group                                 # a wooden hut selling sweets
+  with color red
+  back: box 72,44 walnut-20 at 0,-30
+  lamp: oval 3 yellow x 5 at -28+i*14,-46 thick 1
+  heart: heart r 7 at -18+i*18,-34 x 3 thick 1.6
+  post: box 5,52 oak at 34,-28 mirror
+  counter: box 78,24 oak at 0,-12
+    mark planks oak-24 7
+  roof: poly -46,-50 46,-50 34,-72 -34,-72 color
+    mark stripes white 7
+  snow: blob -36,-70! -20,-80 10,-78 36,-70! 0,-68 snow
+christmas-eve : room "Christmas Eve"
+  paint green-14  floor 50
+  window: window-big at -66,-26 size .8
+  tree: christmas-tree at 40,84 size 0.64
+  gift: gift red gold 36 28 at -4,82
+  gift: gift blue white 30 22 at 82,86
+  gift: gift gold red 24 30 at 22,86
+  chair: child at -70,88 size .52
+    cloth red hairs hair_blond
+    head smile 2
+    arm-r raise 60 bend 0
+fireworks : night-scene "Fireworks"
+  earth coal  horizon 74
+  city: box 20,30+rnd(i)*46 space x 13 at -118+i*20,66 under ground
+  light: box 3,4 yellow x 24 at -114+mod(i*37;228),52+mod(i*11;18) edge none
+  moon: none
+  burst: burst red at -58,-34
+  burst: burst gold at 30,-54 size 1.2
+  burst: burst turquoise at 82,-6 size .8
+  burst: burst magenta at -10,14 size .7
+  trail: line -58,-10 -54,62 gold 1.6
+  trail: line 30,-24 24,62 gold 1.6
+gravestone-far : group                               # 40 high, on the origin, flowers at its foot
+  with color stone-4
+  stone: blob -13,0! -13,-28! -8,-37 0,-40 8,-37 13,-28! 13,0! color shaded 12
+    mark word: line -7+i,-28+i*6 7-i,-28+i*6 color-30 2 x 3
+  grass: leaf 11,4 grass-10 x 5 at 0,1 turn -150+i*30 thick 1.4
+  flower: oval 2.6 mix(red;pink;i) x 2 at 7+i*5,-5+i*2 thick 1.4

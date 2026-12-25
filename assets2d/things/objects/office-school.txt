@@ -1,0 +1,470 @@
+# THINGS OF THE DESK, THE SCHOOL AND THE LABORATORY.
+
+# ---- to write with
+pencil : pen "Pencil"
+  color amber+8 tip_c pine w 17 slope -28
+  body.light: line 28,0 142,0 amber-20 1.6
+  body
+    lead: poly 0,0 10,-3 10,3 coal
+    band: box 12,18 silver at 146,0
+      mark stripes steel-20 3
+    rubber: box 16,17 pink round 4 at 160,0
+ballpoint : pen "Ballpoint pen"
+  w 19 slope -38
+  body
+    grip: poly 26,-8 58,-9.5 58,9.5 26,8 black
+      mark stripes grey-30 6
+    end: box 14,16 black at 158,0 round 3
+    ring: box 6,20 silver at 118,0
+    clip: limb 122,13 84,14 silver 4
+felt-tip : group "Felt-tip pen"
+  wave: line 0,2 24,24 48,14 70,28 98,16 124,30 150,20 red 6
+  pen: pen white tip_c white-16 w 20 slope -28
+    body
+      nib: poly 0,0 12,-5 12,5 red
+      ring: box 7,21 red at 84,0
+      cap: box 58,23 red at 128,0 round 7 shaded
+      clip: box 40,6 red-10 at 128,-13 round 2
+fountain-pen : pen "Fountain pen"
+  color black tip_c gold w 20 slope -38
+  body
+    slit: line 6,0 24,0 brown 1.6
+    neck: poly 26,-7 44,-9 44,9 26,7 black+10
+    ring: box 5,21 gold at 46,0
+    ring: box 6,22 gold at 98,0
+    end: box 20,20 black at 146,0 round 8
+    clip: limb 100,-13 134,-13 gold 5
+highlighter : group "Highlighter"
+  stroke: box 110,18 lemon+10 at 44,30 edge none fade .64 turn -2
+  body: group turn -44 at 6,16
+    nib: poly 0,-7 14,-9 14,9 4,9 lemon
+    neck: poly 12,-11 26,-13 26,13 12,11 slate
+    cone: poly 24,-13 54,-22 54,22 24,13 lemon
+    body: box 100,44 lemon at 102,0 round 4 shaded
+    band: box 34,44 iron at 86,0
+coloured-pencils : group "Coloured pencils"
+  pencil: pencil-point x 7 at (i-3)*11,56 turn (i-3)*11 color pick(i;red;orange;amber;green;blue;violet;brown) size 1.1
+crayons : group "Wax crayons"
+  @stand
+  back: slab green-20 w 92 h 88 deep 22 at -14,0
+  crayon: crayon-one x 7 at -55+i*13.4,-64+3*odd(i) color pick(i;red;orange;amber;green;blue;violet;brown) size 1.05
+  box: box 98,82 green at -14,-41
+    mark wave: blob -60,8! -20,0 14,14 60,4! 60,50! -60,50! amber
+    mark line: box 120,4 red at 0,26
+  label: box 66,22 white at -14,-60 round 3 thick 1.6
+  words: line -40,-63 14,-63 grey 2 x 2 step 0,7
+  loose: crayon-one sky-10 turn -100 at 90,-14 size .95
+chalk : group "Chalk"
+  @stand
+  crumb: oval 2 white x 16 at -80+i*9,-6+4*rnd(i) edge grey thick .8
+  stick: chalk-stick white at 0,-14 turn 6
+  stick: chalk-stick amber+10 at -6,-34 turn 14
+  stick: chalk-stick pink at 10,-56 turn -14
+  stick: chalk-stick sky at 2,-84 turn 8
+glue-stick : group "Glue stick"
+  @stand
+  glue: blob 24,-164! 24,-128! 0,-122 both cream-4 shaded
+  glue-top: oval 24,7 cream+6 at 0,-164
+  body: box 62,124 violet at 0,-64 round 3 shaded
+    mark top: box 80,24 white at 0,-52
+    mark line: box 80,4 amber at 0,-34
+    mark line: box 80,4 amber at 0,26
+    mark foot: box 80,40 white at 0,52
+  mark-foot: line -26+i*6,-22 -26+i*6,-6 grey 1.6 x 9
+  rim: oval 31,8 white at 0,-126
+  cap: blob -28,-60! 28,-60! 28,-4! 0,2 -28,-4! violet at 78,0 shaded
+    mark line: box 80,4 amber at 0,-14
+  cap-top: oval 28,9 violet+12 at 78,-62
+eraser : group "Eraser"
+  @stand
+  crumb: ngon 3 5 pink x 6 at -78+i*7,2-4*rnd(i) thick 1
+  body: group turn -10 at 0,-14
+    rubber: slab pink w 78 h 58 deep 30 at -46,0
+      front round 8
+    sleeve: slab blue w 88 h 66 deep 34 at 26,4
+    label: box 46,28 white at 24,-28 thick 1.6 round 2
+    words: line 8,-33 40,-33 grey 2 x 2 step 0,9
+
+# ---- to measure and draw
+ruler : group "Ruler"
+  bar: box 200,42 pine round 2 shaded 8
+    mark grain pine-14 2
+  mark-short: line -92+i*4.4,-21 -92+i*4.4,-13+5*not(mod(i;5)) brown 1.4 x 38
+  hole: oval 5 brown-10 at 88,4
+  turn -24
+protractor : group "Protractor"
+  disc: sector 100 180 180 sky+10 fade .72 inner 40 
+  low: box 200,14 sky+10 at 0,-4 fade .72 edge none
+  rim: line -100,3! 100,3! blue-6 2.4
+  tick: line -96,0 -88+4*odd(i),0 blue-20 1.6 x 37 spin 5
+  tick: line -96,0 -80,0 blue-20 2 x 7 spin 30
+  arc: arc 66 180 180 blue 1.4
+  ray: line -66,0 -44,0 blue 1.4 x 7 spin 30
+  cross: line 0,-8 0,2 blue-20 2
+compasses : group "Compasses"
+  @stand
+  arc: line 16,-26 50,-14 70,-2 grey 2
+  leg: limb 0,-150 -44,-14 steel 10
+  point: poly -48,-18 -40,-16 -50,6 iron
+  leg: limb 0,-150 40,-44 steel 10
+  bar: limb -27,-84 27,-84 steel 6
+  screw: oval 6,11 iron at 0,-84
+  holder: limb 38,-52 46,-26 iron 14 flat
+  lead: limb 46,-26 50,-12 amber 8 flat
+  tip: poly 46,-12 54,-14 52,2 coal
+  hinge: oval 12 steel+10 at 0,-152
+  knob: box 13,30 iron at 0,-176 round 2
+    mark bands grey 6
+compass : group "Compass"
+  @stand
+  ring: ring 14,9 brass at 0,-172
+  neck: box 16,12 brass at 0,-156
+  case: oval 78 brass at 0,-76
+  face: oval 65 cream at 0,-76
+  marks: dial-ring r 60 at 0,-76
+  star: star 38 4 .2 cream-20 at 0,-76 turn 45 thick 1.2
+  star: star 52 4 .18 cream-30 at 0,-76 thick 1.2
+  needle: poly -8,0 0,-54 8,0 red at 0,-76 turn 20
+  needle: poly -8,0 0,54 8,0 white at 0,-76 turn 20
+  pin: oval 5 brass at 0,-76
+astrolabe : group "Astrolabe"
+  ring: ring 13,8 brass at 0,-104
+  crown: blob 0,-92 10,-88 12,-76 26,-66! 0,-60 both brass
+  plate: oval 80 brass
+  marks: dial-ring r 77 n 72 brown long 8
+  inner: oval 62 brass+16 thick 1.6
+  line: arc 14+i*12 360 0 brass-24 1.2 x 4 at 0,4
+  line: line -62,0 62,0 brass-24 1.2 x 4 spin 45
+  net: ring 62,55 brass-14 thick 1.4
+  ecliptic: ring 38,30 brass-14 at 0,-14 thick 1.6
+  star: leaf 16,8 brass-20 x 7 at 46*cos(i*51),46*sin(i*51) turn i*51+110 thick 1.4
+  rule: poly -76,0 -10,-7 0,-10 10,-7 76,0 10,7 0,10 -10,7 brass+6 turn -36
+  pin: oval 6 brass-10
+sextant : group "Sextant"
+  @stand
+  leg: limb 0,-168 -72,-24 brass 9
+  leg: limb 0,-168 72,-24 brass 9
+  bow: sector 164 56 62 brass inner 140 at 0,-176
+  marks: line 0,144 0,151 brown 1.4 x 26 at 0,-176 turn (i-12.5)*2.1
+  ring: ring 14,9 brass at 0,-58
+  ring: ring 14,9 brass at 38,-62 mirror
+  arm: limb 0,-176 -20,-6 brass+8 9
+  clamp: oval 8 black at -22,-6
+  tube: limb -10,-106 68,-106 black 15
+  mirror-top: box 22,22 sky at 0,-180
+  mirror-low: box 13,26 sky at -36,-104
+globe : group "Globe"
+  @3d items/tools/globe
+  @stand
+  foot: blob 54,-14! 44,-26 0,-34 both brown
+  base: oval 54,12 brown at 0,-12
+  post: box 14,26 brown at 0,-44 round 2
+  joint: oval 8 brass at 0,-58
+  ball: globe-lines at 8,-122 size 1.85 turn 12
+  bow: arc 82 178 100 brass-30 10 at 8,-122
+  bow-light: arc 82 178 100 brass+4 6 at 8,-122
+  pin: oval 6 brass at -8,-42
+  pin: oval 6 brass at 24,-202
+
+# ---- paper and what holds it
+envelope : letter-mail "Envelope"
+  paper_c cream
+  seal: group at 0,12
+    wax: oval 15 crimson rough 1.6,9
+    star: star 8 5 .5 crimson-20 thick 1.2
+  turn -7
+letter : page "Letter"
+  no title
+  lines 0
+  head: line -36,-50 -6,-50 navy 3
+  row: line -36,0 34-odd(i)*4,0 navy 1.8 wavy 1.2,6 x 9 at 0,-36+i*8
+  last: line -36,38 0,38 navy 1.8 wavy 1.2,3
+  sign: sign-off size .7 at -2,54
+  corner: poly 50,48 50,65 32,65 paper-20 thick 1.4
+  turn -7
+notebook : group "Notebook"
+  back: box 146,176 white round 5 at 6,4
+  cover: box 140,176 blue round 5 shaded 6
+  band: box 7,176 red at 56,0
+  label: box 78,42 white at 4,-34 round 3 thick 1.6
+  words: line -26,-42 30,-42 grey 2.4 x 3 step 0,9
+  coil: arc 8,6 230 140 silver 4 x 12 at -72,-78+i*14
+calendar : group "Calendar"
+  @stand
+  nail: line -20,-192 0,-204 20,-192 iron 2
+  pin: oval 4 iron at 0,-204
+  back: box 156,184 straw-20 at 4,-90
+  sheet: box 156,184 white at 0,-94
+  photo: view at 0,-146
+    frame: box 156,84 sky
+    mountain: mountain at -36,30 size 1
+    mountain: mountain at 24,32 size 1.1
+    field: blob -90,26! 0,18 90,30! 90,60! -90,60! leaf
+  head: box 132,14 red at 0,-88 round 2 thick 1.4
+  grid: line -66,-72+i*13 66,-72+i*13 grey 1.4 x 6
+  grid: line -66+i*19,-72 -66+i*19,-7 grey 1.4 x 8
+  cross: line -5,-4 5,4 iron 1.6 x 9 at -18+mod(i;5)*19-floor(i/5)*38,-65+floor(i/5)*13
+  cross: line 5,-4 -5,4 iron 1.6 x 9 at -18+mod(i;5)*19-floor(i/5)*38,-65+floor(i/5)*13
+  day: oval 12,9 none edge red thick 3 at 40,-52
+  wire: line 0,-6 0,6 iron 3 x 7 at -60+i*20,-186
+clipboard : group "Clipboard"
+  with color leather+14
+  board: box 140,186 color round 6 shaded 6
+  sheet: poly -56,-70 56,-70 56,66 38,82 -56,82 white
+  corner: poly 56,66 38,66 38,82 cream-14 thick 1.4
+  words: line -26,-50 44,-50 grey 2.4
+  task: tick-box x 5 at -40,-26+i*20 ticked not(floor(i/3)) w 66
+  clip: poly -36,-92 -28,-104 28,-104 36,-92 36,-74 -36,-74 steel round 4
+  hump: box 38,16 none edge steel thick 7 at 0,-106 round 7
+  turn -5
+folder : group "Ring binder"
+  @stand
+  pages: poly -60,-172 4,-172 62,-192 0,-192 paper-6
+  side: poly 4,0 4,-172 74,-192 74,-20 blue+4
+    mark spot: speckle blue-14 18 2.4
+  spine: box 66,172 blue-10 at -29,-86
+  foot: box 66,6 steel at -29,-3 edge none
+  label: box 42,66 white at -29,-118 round 2 thick 1.6
+  words: line -42,-140 -16,-140 grey 2.4 x 5 step 0,10
+  hole: ring 13,8 steel at -29,-40
+  hole-in: oval 8 black at -29,-40
+paper-clip : group "Paper clip"
+  big: clip-wire steel at -34,0 turn 28
+  small: clip-wire red at 52,16 turn -20 size .72
+clip-wire : group                                    # bent wire, 130 long, upright
+  with color steel
+  dark: line -4,-34 -4,44 6,54 16,44 16,-52 2,-66 -14,-52 -14,48 6,70 26,50 26,-34 color-40 8 
+  light: line -4,-34 -4,44 6,54 16,44 16,-52 2,-66 -14,-52 -14,48 6,70 26,50 26,-34 color+8 4.6
+drawing-pin : group "Drawing pin"
+  neck: poly 10,8 16,24 both brass-10 at 0,-8
+  needle: poly -4,16 4,16 0,92 steel
+  side: blob -62,-20! -58,-6 0,10 58,-6 62,-20! brass-14
+  head: oval 62,20 brass at 0,-22
+  dish: oval 34,9 brass-10 at 4,-22 thick 1.2 edge brass-24
+  turn 10
+postage-stamp : group "Postage stamp"
+  sheet: box 116,152 white scallop 2,64
+  picture: view
+    frame: box 92,126 orange+34
+    sun: oval 15 orange at 22,-30 edge none
+    sea: box 100,60 blue at 0,56 edge none
+    sail: poly 2,-46 2,26 38,26 white at -4,0
+    sail: poly -2,-34 -2,26 -28,26 white at -4,0
+    mast: line -4,-54 -4,34 brown 3
+    hull: poly -34,30 34,30 24,46 -26,46 brown
+  mark-ring: arc 24 360 0 iron 2.4 at 52,-62 fade .49
+  mark-wave: line 30,0 50,-6 70,2 90,-4 108,0 iron 2.4 x 4 at 0,-30+i*9 fade .49
+  turn -7
+postcard : group "Postcard"
+  back: group at 24,-34 turn 9
+    card: box 146,96 white
+    mid: line 2,-38 2,38 grey 1.8
+    words: line -60,-26+i*11 -10,-26+i*11 navy 2.2 wavy 1.4,8 x 5
+    address: line 14,6+i*12 60,6+i*12 grey 2 x 3
+    stamp: box 24,28 amber scallop 1.6,14 at 54,-26
+  front: group at -18,26 turn -8
+    card: box 158,106 white
+    photo: printed-photo size 1.42,1.42
+rubber-stamp : group "Rubber stamp"
+  @stand
+  lid: poly 46,-40 120,-40 116,-78 52,-78 crimson
+  pad: slab crimson w 88 h 14 deep 18 at 70,0
+  ink: poly 36,-18 106,-18 116,-26 50,-26 navy thick 1.4
+  rubber: box 88,14 red at -18,-14
+  foot: slab oak w 90 h 26 deep 10 at -18,-20
+  neck: blob 10,-104! 14,-80 30,-52 26,-46! both oak at -14,0
+  collar: box 30,8 oak-10 at -14,-104 round 3
+  knob: oval 25,33 oak at -14,-136 shine
+sticky-tape : group "Sticky tape"
+  @stand
+  roll: oval 58 straw+10 at -14,-86 shaded
+    mark ring: oval 48 none edge straw-10 thick 1.4
+  core: oval 32 pine at -14,-86
+  hole: oval 25 iron at -14,-86
+  tail: poly 18,-134 66,-88 100,-84 100,-76 60,-78 8,-128 straw+10
+  body: blob -100,0! -100,-64! -88,-78 -50,-80! 8,-80! 24,-76 88,-72 102,-60 106,0! black+14 shaded 10
+    mark edge: line -84,-80 -84,4 grey 3
+  hub: oval 9 steel at -14,-40
+  blade: poly 72,-74 76,-83 81,-76 86,-83 91,-76 96,-83 101,-76 106,-82 104,-68 74,-68 silver thick 1.6
+hole-punch : group "Hole punch"
+  @stand
+  confetti: oval 4,2.4 white x 5 at -96+i*46,4
+  plug: limb -104,-22 -80,-22 steel 8
+  low: slab navy+10 w 172 h 30 deep 16 at -6,0
+  post: box 24,44 steel at 40,-48 mirror shaded
+  top: blob -84,-62! -84,-84 -66,-102 60,-106 80,-86 80,-62! navy shaded 12
+  grip: box 64,11 navy+18 round 5 at 0,-84
+stapler : group "Stapler"
+  @stand
+  base: blob -96,-2! -96,-18 -60,-22 94,-16 98,-2! black
+  plate: box 26,6 steel at 74,-20 round 1
+  neck: box 32,26 silver at -76,-28 round 3
+  rail: poly -80,-34 92,-28 92,-40 -80,-50 steel-10
+  arm: blob -94,-38! -92,-60 -70,-74 60,-76 98,-60 98,-42! 40,-44 black shaded 10
+  plate: blob -70,-68 40,-70 80,-60 0,-58 -60,-56 silver
+  screw: oval 4 silver at -72,-48
+pencil-sharpener : group "Pencil sharpener"
+  @stand
+  body: slab steel w 90 h 84 deep 34 at -20,0
+  low: box 90,28 steel-14 at -20,-14 edge none
+  side-line: line 25+i*6,-4-i*3.4 25+i*6,-86-i*3.4 steel-34 1.6 x 6
+  collar: oval 28 iron at -20,-44
+  hole: oval 18 grey-20 at -20,-44 thick 1.4
+  hole: oval 8 black at -20,-44 edge none
+  blade: poly -44,-88 -24,-100 40,-100 24,-88 silver+10 thick 1.4
+  screw: oval 5,3 steel at 0,-94 thick 1.2
+  shaving: sector 26 180 180 amber+20 inner 6 at 72,0 scallop 2,14
+  line: line 0,-7 0,-22 brown 1.2 x 7 at 72,0 turn -75+i*25
+magnet : group "Horseshoe magnet"
+  body: sector 74 180 180 red inner 36 at 0,-26
+  leg: box 38,70 red at 55,8 mirror
+  join: box 34,8 red at 55,-26 mirror edge none
+  end: box 38,34 silver at 55,50 mirror
+  light: arc 62 120 190 red+34 6 at 0,-26
+  clip: clip-wire size .4 turn 18 at 58,82
+  turn -16
+
+# ---- on the wall, in the bag
+blackboard : group "Blackboard"
+  @stand
+  leg: limb 0,-196 0,-6 leather 9
+  leg: limb 36,-60 58,-4 leather+10 11 mirror
+  top: limb 0,-194 14,-168 leather+10 11 mirror
+  pin: oval 6 brown at 0,-192
+  board: chalkboard at 0,-108 size .8,.88
+  shape: ngon 30 3 none edge white thick 3 at -44,-112
+  circle: arc 22 360 0 white 3 at 22,-122
+  ray: line 22,-122 42,-132 white 2.6
+  wave: line -72,0 72-i*30,0 white 2.4 wavy 2,14 x 2 at 0,-86+i*10
+  ledge: box 188,10 leather+10 at 0,-46 round 1
+  chalk: limb -50,-54 -34,-54 white 6
+  sponge: box 30,12 amber at 46,-56 round 1
+    mark low: box 40,8 black at 0,4
+whiteboard : group "Whiteboard"
+  @stand
+  leg: limb 78,-60 84,-6 steel 6 mirror
+  wheel: oval 7 black at 84,-6 mirror
+  bar: limb -80,-32 80,-32 steel 5
+  board: box 190,120 white edge steel thick 9 at 0,-116
+  axis: line -78,-150 -78,-72! -12,-72 ink 2
+  bar: box 11,20+i*13-odd(i)*4-floor(i/2)*6 none edge blue thick 2.6 x 4 at -68+i*16,-82-i*6.5+odd(i)*2+floor(i/2)*3
+  curve: line 14,-92 28,-112 44,-104 70,-146 red 3
+  arrow: line 58,-144 72,-150 74,-134 red 3
+  word: line 14,-80+i*8 72-i*24,-80+i*8 ink 2.4 x 2
+  tray: box 90,8 steel at 0,-54 round 2
+  pen: limb 0,0 16,0 pick(i;red;blue;green) 6 x 3 at -34+i*24,-60
+map-roll : group "Wall map"
+  cord: line -60,-76 0,-104 60,-76 brown 2
+  pin: oval 4 iron at 0,-104
+  sheet: box 160,150 cream
+  sea: view
+    frame: box 144,150 sky
+    land: blob -60,-56 -30,-64 -14,-50 -28,-24 -22,10 -34,40 -46,20 -58,-20 leaf+14
+    land: blob 6,-60 40,-68 70,-56 62,-28 40,-10 16,-24 8,-40 sand
+    land: blob 14,-4 40,-10 52,10 36,56 20,36 orange+20
+    land: blob 58,22 76,18 80,44 64,50 lilac
+    grid: line -80,-52+i*26 80,-52+i*26 blue 1.2 x 5 fade .25
+    grid: line -48+i*24,-80 -48+i*24,80 blue 1.2 x 5 fade .25
+  roll: limb -92,0 92,0 leather+14 13 at 0,-76
+  roll: limb -92,0 92,0 leather+14 13 at 0,76
+  knob: oval 9 brown at 94,-76 mirror
+  knob: oval 9 brown at 94,76 mirror
+school-bag : group "Schoolbag"
+  @stand
+  grip: grip-bow w 54 h 18 wide 8 color navy at 0,-172
+  strap: box 14,100 navy round 6 at -76,-88
+  back: box 140,170 red-20 round 14 at 10,-90
+  body: box 140,170 red round 14 at 0,-86
+  flap: blob -66,-160! 66,-160! 66,-60 56,-50 -56,-50 -66,-60 navy
+    mark seam: blob -60,-156! 60,-156! 60,-60 52,-56 -52,-56 -60,-60 none edge sky-20 thick 1.6
+  stripe: box 100,10 lemon at 0,-134 thick 1.4
+  pocket: box 110,34 red+8 round 8 at 0,-24 
+  belt: box 14,80 navy-10 at 32,-84 mirror round 3
+  buckle: box 18,18 none edge silver thick 5 at 32,-50 mirror round 2
+slate : group "Writing slate"
+  string: line 14,-86 46,-98 62,-60 straw 2
+  sponge: blob 48,-56 66,-66 84,-52 80,-30 60,-24 48,-36 amber
+    mark hole: speckle amber-24 14 2
+  frame: box 116,168 oak round 4
+  board: box 92,136 slate-20 thick 2 at 0,2
+    mark grid: mesh-square slate-6 9 1
+  hole: oval 3 brown at 0,-76 edge none
+  row: line -36,0 36-floor(i/3)*34,0 white 2.6 wavy 2,8 x 4 at 0,-46+i*14
+  pencil: limb -52,60 32,86 cream 8
+  tip: limb 32,86 56,92 slate 6
+
+# ---- the laboratory
+flask : flask-lab "Laboratory flask"
+  @stand
+test-tube : group "Test tube"
+  @stand
+  back: box 176,10 oak-20 at 2,-104
+  tube: tube-lab x 5 at -74+i*34,-96+6*odd(i) drink pick(i;red;green;blue;amber;violet)
+  shelf: slab oak w 190 h 16 deep 16 at -8,-90
+  post: box 14,76 oak at -94,-52 
+  post: box 14,76 oak at 78,-52
+  foot: slab oak w 190 h 18 deep 16 at -8,0
+bunsen-burner : group "Bunsen burner"
+  @stand
+  hose: limb -14,-42 -50,-44 -82,-34 -100,-8 orange 10
+  jet: box 30,10 silver at -20,-42
+  foot: blob 26,-42! 34,-32 54,-22 52,-4! 0,2 both slate
+  collar: box 32,34 steel at 0,-56 round 2
+  hole: box 9,16 iron at 0,-54 round 2 thick 1.2
+  tube: box 22,84 steel at 0,-112 shaded
+  flame: leaf 72,34 sky-6 blunt turn -90 at 0,-150 fat .3
+  flame: leaf 48,18 blue turn -90 at 0,-150 fat .3 edge none
+funnel : group "Funnel"
+  handle: arc 16,22 200 -100 steel-16 8 at 82,-46
+  spout: poly 11,14 6,84 both steel shaded
+  cone: poly 82,-70 11,18 both steel shaded 14
+  rim: oval 82,20 steel+14 at 0,-70
+  inside: oval 68,13 steel-20 at 0,-69
+  drop: waterdrop at 0,104 size .6
+prism : group "Prism"
+  ray: poly -100,14 -28,-14 -28,-4 -98,24 cream
+  body: poly -50,60 6,-90 62,60 glass+24
+  side: poly 6,-90 34,-108 88,42 62,60 sky+14
+  inside: poly -20,-14 40,-16 40,-6 -23,-4 white fade .49 edge none
+  band: poly 46,-14 110,-40+i*13 110,-27+i*13 46,-12 pick(i;red;amber;lemon;green;blue) x 5 edge none
+  band: poly 46,-14 110,25 110,38 46,-10 violet edge none
+microscope : group "Microscope"
+  @stand
+  foot: poly -60,-26 60,-26 72,0 -72,0 black round 4
+  arm: limb 34,-16,32 58,-60,28 56,-110,26 26,-146,24 0,-146,22 black
+  tube: limb -34,-186,20 -14,-160,24 black+10
+  eye: limb -44,-198 -30,-180 steel 18 flat
+  head: box 54,30 black at -10,-142 round 6
+  turret: poly -34,-128 18,-128 10,-114 -26,-114 steel round 2
+  lens: box 10,24 silver x 3 at -26+i*16,-104+odd(i)*6 round 2
+  ring: box 10,4 pick(i;blue;red;sky) x 3 at -26+i*16,-102+odd(i)*6 edge none
+  stage: box 120,12 black+14 at -18,-70 round 2
+  glass: box 60,4 sky+20 at -14,-79 thick 1
+  under: box 14,10 steel at -10,-58
+  glow: poly -16,-52 -4,-52 6,-30 -26,-30 lemon fade .25 edge none
+  lamp: oval 18,5 lemon at -10,-28
+  knob: oval 14 steel at 58,-86
+  knob: oval 7 iron at 58,-86 thick 1.4
+telescope : group "Telescope"
+  @stand
+  finder: limb -36,-124 8,-144 iron 11 flat
+  leg: limb 0,-92 0,-4 walnut 8
+  leg: limb 4,-92 52,0 leather 8 mirror
+  head: box 20,16 brass at 0,-96 round 3
+  scope: group at 0,-116 turn -24
+    tube: box 74,22 white at -40,0 shaded
+    eye: box 16,16 black at -84,0 round 3
+    tube: box 92,34 white at 36,0 shaded
+    ring: box 8,38 iron round 2 x 3 at -8+i*42,0
+    hood: box 24,44 black round 2 at 88,0
+    glass: oval 5,19 sky at 97,0
+desk-calculator : group "Calculator"
+  back: box 130,180 black round 12 at 5,4
+  case: box 130,180 slate-16 round 12
+  bezel: box 106,38 black round 4 at 0,-58
+  display: box 92,26 mint-6 at 0,-58 round 2 thick 1.4
+  solar: box 40,9 brown at 32,-30 thick 1.2
+  keys: key-grid n 4 m 5 w 20 h 14 dx 27 dy 20 soft_r 4 at 0,26
+  top: key-grid steel n 3 m 1 w 20 h 14 dx 27 soft_r 4 at -13.5,-14
+  side: key-grid amber n 1 m 4 w 20 h 14 dy 20 soft_r 4 at 40.5,16
+  equal: key-grid red n 1 m 1 w 20 h 14 soft_r 4 at 40.5,66

@@ -122,179 +122,10 @@ import FIN_ULM from "./assets/finishes/ulm.json" with { type: "json" };
 import FIN_ZWINGER from "./assets/finishes/zwinger.json" with { type: "json" };
 import FIN_CORDOBA from "./assets/finishes/cordoba.json" with { type: "json" };
 import FIN_ALHAMBRA from "./assets/finishes/alhambra.json" with { type: "json" };
-import { assemble, registerDocs, docOf, itemOf, itemSplitOf, ovalOf } from "./arch/assemble.js";   // the COMPONENT engine (arch/): buildings composed from real parts
+import { assemble, registerSource, docOf, itemOf, itemSplitOf, ovalOf } from "./arch/assemble.js";   // the COMPONENT engine (arch/): buildings composed from real parts
 // the buildings' definitions, with every other asset in the world (assets/, docs/assets.md)
-import ARENA_DOC from "./assets/architecture/arena.json" with { type: "json" };
-import COLOSSEUM_DOC from "./assets/architecture/colosseum.json" with { type: "json" };
-import BASILICA_DOC from "./assets/architecture/basilica.json" with { type: "json" };
-import FLORENCE_DOC from "./assets/architecture/florence.json" with { type: "json" };
-import IWAN_DOC from "./assets/architecture/components/iwan.json" with { type: "json" };
-import PANTHEON_DOC from "./assets/architecture/pantheon.json" with { type: "json" };
-import PARTHENON_DOC from "./assets/architecture/parthenon.json" with { type: "json" };
-import HEPHAESTUS_DOC from "./assets/architecture/hephaestus.json" with { type: "json" };
-import TAJ_DOC from "./assets/architecture/taj-mahal.json" with { type: "json" };
-import STBASIL_DOC from "./assets/architecture/st-basil.json" with { type: "json" };
-import FRAUENKIRCHE_DOC from "./assets/architecture/frauenkirche.json" with { type: "json" };
-import ZWINGER_DOC from "./assets/architecture/zwinger.json" with { type: "json" };
-import HAGIA_DOC from "./assets/architecture/hagia-sophia.json" with { type: "json" };
-import NOTREDAME_DOC from "./assets/architecture/notre-dame.json" with { type: "json" };
-import MILAN_DOC from "./assets/architecture/milan.json" with { type: "json" };
-import COLOGNE_DOC from "./assets/architecture/cologne.json" with { type: "json" };
-import DENDERA_DOC from "./assets/architecture/dendera.json" with { type: "json" };
-import GIZA_DOC from "./assets/architecture/giza.json" with { type: "json" };
-import DIDYMA_DOC from "./assets/architecture/didyma.json" with { type: "json" };
-import WINDMILL_DOC from "./assets/architecture/windmill.json" with { type: "json" };
-import V_BRIDGE from "./assets/architecture/village/bridge.json" with { type: "json" };
-import C_CHHATRI from "./assets/architecture/components/chhatri.json" with { type: "json" };
-import C_MINARET from "./assets/architecture/components/minaret.json" with { type: "json" };
-import C_DOMED_TOWER from "./assets/architecture/components/domed-tower.json" with { type: "json" };
-import C_GALLERY from "./assets/architecture/components/gallery.json" with { type: "json" };
-import C_CURVED_GALLERY from "./assets/architecture/components/curved-gallery.json" with { type: "json" };
-import C_PAVILION from "./assets/architecture/components/pavilion.json" with { type: "json" };
-import C_PINNACLE from "./assets/architecture/components/pinnacle.json" with { type: "json" };
-import C_PEDESTAL from "./assets/architecture/components/pedestal.json" with { type: "json" };
-import C_SERPENT_HEAD from "./assets/architecture/components/serpent-head.json" with { type: "json" };
-import C_SERPENT_COLUMN from "./assets/architecture/components/serpent-column.json" with { type: "json" };
-import C_FLYING_BUTTRESS from "./assets/architecture/components/flying-buttress.json" with { type: "json" };
-import C_BRIDGE from "./assets/architecture/components/bridge.json" with { type: "json" };
-import C_PALACE_WING from "./assets/architecture/components/palace-wing.json" with { type: "json" };
-import MELK_DOC from "./assets/architecture/melk.json" with { type: "json" };
-import SCHWERIN_DOC from "./assets/architecture/schwerin.json" with { type: "json" };
-import KARLSKIRCHE_DOC from "./assets/architecture/karlskirche.json" with { type: "json" };
-import CHICHEN_DOC from "./assets/architecture/chichen-itza.json" with { type: "json" };
-import C_TOWER_STAIR from "./assets/architecture/components/tower-stair.json" with { type: "json" };
-import SACRE_DOC from "./assets/architecture/sacre-coeur.json" with { type: "json" };
-import STEPHAN_DOC from "./assets/architecture/stephansdom.json" with { type: "json" };
-import C_DRUM_DOME from "./assets/architecture/components/drum-dome.json" with { type: "json" };
 // the Thai kit (tools/archgen/thai.py: the Grand Palace's halls, prasats, spires, chedis, prangs, walls, gates, yakshas)
-import C_THAI_GABLE from "./assets/architecture/components/thai-gable.json" with { type: "json" };
-import C_THAI_HALL from "./assets/architecture/components/thai-hall.json" with { type: "json" };
-import C_THAI_CROSS from "./assets/architecture/components/thai-cross.json" with { type: "json" };
-import C_THAI_ROOF from "./assets/architecture/components/thai-roof.json" with { type: "json" };
-import C_THAI_SPIRE from "./assets/architecture/components/thai-spire.json" with { type: "json" };
-import C_CHEDI from "./assets/architecture/components/chedi.json" with { type: "json" };
-import C_PRANG from "./assets/architecture/components/prang.json" with { type: "json" };
-import C_THAI_WALL from "./assets/architecture/components/thai-wall.json" with { type: "json" };
-import C_THAI_GATE from "./assets/architecture/components/thai-gate.json" with { type: "json" };
-import C_YAKSHA from "./assets/architecture/components/yaksha.json" with { type: "json" };
-import C_SEATED_BUDDHA from "./assets/architecture/components/seated-buddha.json" with { type: "json" };
-import C_PORTICO from "./assets/architecture/components/portico.json" with { type: "json" };
-import STPAULS_DOC from "./assets/architecture/st-pauls.json" with { type: "json" };
-import PARLIAMENT_DOC from "./assets/architecture/parliament.json" with { type: "json" };
-import STISAACS_DOC from "./assets/architecture/st-isaacs.json" with { type: "json" };
-import C_APSE from "./assets/architecture/components/apse.json" with { type: "json" };
-import BERLINERDOM_DOC from "./assets/architecture/berliner-dom.json" with { type: "json" };
-import MORITZBURG_DOC from "./assets/architecture/moritzburg.json" with { type: "json" };
-import FISHERMANS_DOC from "./assets/architecture/fishermans-bastion.json" with { type: "json" };
-import MAINZ_DOC from "./assets/architecture/mainz.json" with { type: "json" };
-import MARIA_LAACH_DOC from "./assets/architecture/maria-laach.json" with { type: "json" };
-import KANDARIYA_DOC from "./assets/architecture/kandariya.json" with { type: "json" };
-import C_ROUND_STAIR_TOWER from "./assets/architecture/components/round-stair-tower.json" with { type: "json" };
-import C_GALLERY_APSE from "./assets/architecture/components/gallery-apse.json" with { type: "json" };
-import EL_PILAR_DOC from "./assets/architecture/el-pilar.json" with { type: "json" };
-import SULTAN_QABOOS_DOC from "./assets/architecture/sultan-qaboos.json" with { type: "json" };
-import ULM_DOC from "./assets/architecture/ulm.json" with { type: "json" };
-import BLUE_MOSQUE_DOC from "./assets/architecture/blue-mosque.json" with { type: "json" };
-import C_BAROQUE_TOWER from "./assets/architecture/components/baroque-tower.json" with { type: "json" };
-import C_ARCADE_WALK from "./assets/architecture/components/arcade-walk.json" with { type: "json" };
-import C_CRENELLATION from "./assets/architecture/components/crenellation.json" with { type: "json" };
-import C_OMANI_MINARET from "./assets/architecture/components/omani-minaret.json" with { type: "json" };
-import C_PORTAL from "./assets/architecture/components/portal.json" with { type: "json" };
-import C_GOTHIC_TOWER_STAGE from "./assets/architecture/components/gothic-tower-stage.json" with { type: "json" };
-import C_GOTHIC_OCTAGON_STAGE from "./assets/architecture/components/gothic-octagon-stage.json" with { type: "json" };
-import C_GOTHIC_SPIRE from "./assets/architecture/components/gothic-spire.json" with { type: "json" };
-import C_STAGE_TOWER from "./assets/architecture/components/stage-tower.json" with { type: "json" };
-import C_DOME_CASCADE from "./assets/architecture/components/dome-cascade.json" with { type: "json" };
-import C_DOMED_ARCADE from "./assets/architecture/components/domed-arcade.json" with { type: "json" };
-import C_RIWAQ from "./assets/architecture/components/riwaq.json" with { type: "json" };
-import C_OTTOMAN_MINARET from "./assets/architecture/components/ottoman-minaret.json" with { type: "json" };
-import TEMPLE_OF_HEAVEN_DOC from "./assets/architecture/temple-of-heaven.json" with { type: "json" };
-import SHEIKH_ZAYED_DOC from "./assets/architecture/sheikh-zayed.json" with { type: "json" };
-import PONT_DU_GARD_DOC from "./assets/architecture/pont-du-gard.json" with { type: "json" };
-import ABU_SIMBEL_DOC from "./assets/architecture/abu-simbel.json" with { type: "json" };
-import TIKAL_DOC from "./assets/architecture/tikal.json" with { type: "json" };
-import PISA_DOC from "./assets/architecture/pisa.json" with { type: "json" };
-import REGENSBURG_DOC from "./assets/architecture/regensburg.json" with { type: "json" };
-import BYODO_IN_DOC from "./assets/architecture/byodo-in.json" with { type: "json" };
-import TOPKAPI_DOC from "./assets/architecture/topkapi.json" with { type: "json" };
-import JERONIMOS_DOC from "./assets/architecture/jeronimos.json" with { type: "json" };
-import PARK_GUELL_DOC from "./assets/architecture/park-guell.json" with { type: "json" };
-import PRAMBANAN_DOC from "./assets/architecture/prambanan.json" with { type: "json" };
-import DRACHENBURG_DOC from "./assets/architecture/drachenburg.json" with { type: "json" };
-import GRAND_PALACE_DOC from "./assets/architecture/grand-palace.json" with { type: "json" };
-import YUNDING_DOC from "./assets/architecture/yunding.json" with { type: "json" };
-import QASR_AL_NUR_DOC from "./assets/architecture/qasr-al-nur.json" with { type: "json" };
-import AUREA_DOC from "./assets/architecture/aurea.json" with { type: "json" };
-import CHENONCEAU_DOC from "./assets/architecture/chenonceau.json" with { type: "json" };
-import NOTRE_DAME_GARDE_DOC from "./assets/architecture/notre-dame-garde.json" with { type: "json" };
-import ALEXANDER_NEVSKY_DOC from "./assets/architecture/alexander-nevsky.json" with { type: "json" };
-import HOHENZOLLERN_DOC from "./assets/architecture/hohenzollern.json" with { type: "json" };
-import BELVEDERE_DOC from "./assets/architecture/belvedere.json" with { type: "json" };
-import US_CAPITOL_DOC from "./assets/architecture/us-capitol.json" with { type: "json" };
-import FULDA_DOC from "./assets/architecture/fulda.json" with { type: "json" };
-import FRAUENKIRCHE_MUNICH_DOC from "./assets/architecture/frauenkirche-munich.json" with { type: "json" };
-import ST_PETERS_DOC from "./assets/architecture/st-peters.json" with { type: "json" };
-import ALBRECHTSBURG_DOC from "./assets/architecture/albrechtsburg.json" with { type: "json" };
-import IMAM_MOSQUE_DOC from "./assets/architecture/imam-mosque.json" with { type: "json" };
-import FORBIDDEN_CITY_DOC from "./assets/architecture/forbidden-city.json" with { type: "json" };
-import ST_MARKS_DOC from "./assets/architecture/st-marks.json" with { type: "json" };
-import DOME_OF_THE_ROCK_DOC from "./assets/architecture/dome-of-the-rock.json" with { type: "json" };
-import EIFFEL_TOWER_DOC from "./assets/architecture/eiffel-tower.json" with { type: "json" };
-import SUMMER_PALACE_DOC from "./assets/architecture/summer-palace.json" with { type: "json" };
-import ANGKOR_WAT_DOC from "./assets/architecture/angkor-wat.json" with { type: "json" };
-import BOROBUDUR_DOC from "./assets/architecture/borobudur.json" with { type: "json" };
-import HIMEJI_DOC from "./assets/architecture/himeji.json" with { type: "json" };
-import HORYUJI_DOC from "./assets/architecture/horyuji.json" with { type: "json" };
-import KINKAKUJI_DOC from "./assets/architecture/kinkakuji.json" with { type: "json" };
-import FUSHIMI_INARI_DOC from "./assets/architecture/fushimi-inari.json" with { type: "json" };
-import CORDOBA_DOC from "./assets/architecture/cordoba.json" with { type: "json" };
-import ALHAMBRA_DOC from "./assets/architecture/alhambra.json" with { type: "json" };
-import C_DOUGONG from "./assets/architecture/components/dougong.json" with { type: "json" };
-import C_CHINESE_HALL from "./assets/architecture/components/chinese-hall.json" with { type: "json" };
-import C_PALACE_WALL from "./assets/architecture/components/palace-wall.json" with { type: "json" };
 // the VILLAGE (tools/archgen/village.py): its buildings and the furniture that carries their life (beds, seats, work places)
-import F_ALTAR from "./assets/architecture/furniture/altar.json" with { type: "json" };
-import F_BAKERY from "./assets/architecture/furniture/bakery.json" with { type: "json" };
-import F_BARRELS from "./assets/architecture/furniture/barrels.json" with { type: "json" };
-import F_BED from "./assets/architecture/furniture/bed.json" with { type: "json" };
-import F_BUTCHER from "./assets/architecture/furniture/butcher.json" with { type: "json" };
-import F_CARPENTER from "./assets/architecture/furniture/carpenter.json" with { type: "json" };
-import F_CHEST from "./assets/architecture/furniture/chest.json" with { type: "json" };
-import F_COOPER from "./assets/architecture/furniture/cooper.json" with { type: "json" };
-import F_HEARTH from "./assets/architecture/furniture/hearth.json" with { type: "json" };
-import F_PEW from "./assets/architecture/furniture/pew.json" with { type: "json" };
-import F_POTTERY from "./assets/architecture/furniture/pottery.json" with { type: "json" };
-import F_SMITHY from "./assets/architecture/furniture/smithy.json" with { type: "json" };
-import F_TABLE from "./assets/architecture/furniture/table.json" with { type: "json" };
-import F_TAILOR from "./assets/architecture/furniture/tailor.json" with { type: "json" };
-import F_TAVERN_ROOM from "./assets/architecture/furniture/tavern-room.json" with { type: "json" };
-import F_WEAVER from "./assets/architecture/furniture/weaver.json" with { type: "json" };
-import V_CHURCH from "./assets/architecture/village/church.json" with { type: "json" };
-import V_EAVES_HOUSE from "./assets/architecture/village/eaves-house.json" with { type: "json" };
-import V_GABLE_HOUSE from "./assets/architecture/village/gable-house.json" with { type: "json" };
-import V_GATEHOUSE from "./assets/architecture/village/gatehouse.json" with { type: "json" };
-import V_JETTIED_HOUSE from "./assets/architecture/village/jettied-house.json" with { type: "json" };
-import V_LONGHOUSE from "./assets/architecture/village/longhouse.json" with { type: "json" };
-import V_STONE_HOUSE from "./assets/architecture/village/stone-house.json" with { type: "json" };
-import V_WALL from "./assets/architecture/village/wall.json" with { type: "json" };
-import V_WALL_TOWER from "./assets/architecture/village/wall-tower.json" with { type: "json" };
-import V_PIG_YARD from "./assets/architecture/village/pig-yard.json" with { type: "json" };
-import V_MARKET from "./assets/architecture/village/market.json" with { type: "json" };
-import V_APIARY from "./assets/architecture/village/apiary.json" with { type: "json" };
-import V_HEN_YARD from "./assets/architecture/village/hen-yard.json" with { type: "json" };
-import V_STABLE_YARD from "./assets/architecture/village/stable-yard.json" with { type: "json" };
-import C_FENCE from "./assets/architecture/components/fence.json" with { type: "json" };
-import C_GATE from "./assets/architecture/components/gate.json" with { type: "json" };
-import C_PIGSTY from "./assets/architecture/components/pigsty.json" with { type: "json" };
-import C_HEN_HOUSE from "./assets/architecture/components/hen-house.json" with { type: "json" };
-import C_STABLE from "./assets/architecture/components/stable.json" with { type: "json" };
-import C_CORDOBAN_ARCADE from "./assets/architecture/components/cordoban-arcade.json" with { type: "json" };
-import C_CORDOBAN_LANTERN from "./assets/architecture/components/cordoban-lantern.json" with { type: "json" };
-import C_ALMINAR from "./assets/architecture/components/alminar.json" with { type: "json" };
-import C_BAB from "./assets/architecture/components/bab.json" with { type: "json" };
-import C_NASRID_PORTICO from "./assets/architecture/components/nasrid-portico.json" with { type: "json" };
-import C_QUBBA from "./assets/architecture/components/qubba.json" with { type: "json" };
-import C_TORRE from "./assets/architecture/components/torre.json" with { type: "json" };
 import { archCurve } from "./arch/profiles.js";   // how far a given arch profile rises over its span; its outline
 import { LIGHT } from "./light.js";
 import { glassMat, archMaterial, placedMaterial, finishTilesOf, finishMaterial, glassFinishMaterial, castLightMaterial, woodMaterial, plainStone } from "./archmat.js";   // how its surfaces are shaded (kept apart: the startup cache files geometry by this file's code)
@@ -316,9 +147,9 @@ export const PATTERN_FAMILIES = { palettes: PAT_PALETTES, shapes: PAT_SHAPES, st
                    fabrics: ASSETS.get("patterns/fabrics") };   // (the cloth a room's cushions, hangings and bedding are of: the tailor's own, clothes.js)
 registerPatterns(PATTERN_FAMILIES);
 // (the whole library, exported: archmat.js drawTilesAhead's workers register the same)
-export const PATTERN_LIBRARY = { families: PATTERN_FAMILIES, glyphs: Object.fromEntries([...ASSETS].filter(([p]) => p.startsWith("glyphs/"))),
-                                 murals: Object.fromEntries([...ASSETS].filter(([p]) => p.startsWith("murals/"))),
-                                 greek: Object.fromEntries([...ASSETS].filter(([p]) => p.startsWith("greek/"))) };
+export const PATTERN_LIBRARY = { families: PATTERN_FAMILIES, glyphs: Object.fromEntries(ASSETS.under("glyphs/")),
+                                 murals: Object.fromEntries(ASSETS.under("murals/")),
+                                 greek: Object.fromEntries(ASSETS.under("greek/")) };
 registerGlyphs(PATTERN_LIBRARY.glyphs);
 registerMurals(PATTERN_LIBRARY.murals);
 registerGreek(PATTERN_LIBRARY.greek);
@@ -334,11 +165,14 @@ export const finishesAhead = (keys) => [...keys.flatMap((k) => {
   const asm = archAssembly(a.def, a.params), items = new Map();
   for (const p of asm.parts) if (p.kind === "item") for (const g of itemOf(p.item).groups) items.set(g.material.key, g.material);
   return [a.finish, { rules: [...items.values()].map((m) => ({ pattern: m.pattern, palette: m.palette, scale: m.scale, params: m.params })) }];
-}), FINISHES.windmill, ...[...ASSETS].filter(([p, v]) => p.startsWith("finishes/") && v.building?.startsWith("architecture/village/")).map(([, v]) => v)];
+}), FINISHES.windmill, ...[...ASSETS.under("finishes/")].filter(([, v]) => v.building?.startsWith("architecture/village/")).map(([, v]) => v)];
 export const finishRuleSize = (r) => patternSize(patternOf(r.pattern), ruleParams(r));
 // the finished building: its pieces (arch/finish.js), one mesh per rule -- a pattern's in the finish material, a plain
 // stone's (and whatever no rule took: the building's `stone`) in the building material, coloured in its vertices;
 // the glass no rule took in the glass
+// A MONUMENT (a named building of the Architecture shelf: architecture/<name>, not a village's or a dwelling's house) is
+// kept and cleaned: no moss on its roofs (the user, 2026-12-20); the windmill is any old mill, mossy as the houses
+const monument = (finish) => /^architecture\/[^/]+$/.test(finish.building ?? "") && finish.building !== "architecture/windmill";
 const hexOf = (c, d) => c === undefined ? d : typeof c === "number" ? c : parseInt(String(c).replace("#", ""), 16);
 function finishMeshes(asm, finish, { side, glassColor = 0x4d5f7a } = {}) {
   // (the pieces pregenerated, if pregen/ has them for exactly this assembly and finish -- they are most of a
@@ -360,7 +194,7 @@ function finishMeshes(asm, finish, { side, glassColor = 0x4d5f7a } = {}) {
     geo.setAttribute("position", new THREE.BufferAttribute(g.pos, 3));
     geo.setAttribute("normal", new THREE.BufferAttribute(g.nor, 3));
     let mat;
-    if (g.rule?.pattern) { geo.setAttribute("aUV", new THREE.BufferAttribute(g.uv, 2)); mat = g.cast ? castLightMaterial(g.rule, geo) : g.rule.map === "opening" ? glassFinishMaterial(g.rule, geo) : finishMaterial(g.rule, side, !!finish.open, geo); }
+    if (g.rule?.pattern) { geo.setAttribute("aUV", new THREE.BufferAttribute(g.uv, 2)); mat = g.cast ? castLightMaterial(g.rule, geo) : g.rule.map === "opening" ? glassFinishMaterial(g.rule, geo) : finishMaterial(monument(finish) ? { ...g.rule, moss: false } : g.rule, side, !!finish.open, geo); }
     else if (g.glass && !g.rule) { paintGeometry(geo, glassColor, glassColor); mat = glassMat; }
     else {
       const r = g.rule ?? stone;
@@ -635,24 +469,13 @@ function geoFor(shape, size, inflate = 0) {
 // the village draws a static building as a single mesh and merges it with its neighbours. Flat normals come
 // from the triangles themselves (the engine welds its vertices, which is what makes the pieces MEET, so there
 // are no per-corner normals to average and none are wanted: architecture is flat faces and sharp arrises).
-const ARCH_DOCS = { "alhambra": ALHAMBRA_DOC, "cordoba": CORDOBA_DOC, "regensburg": REGENSBURG_DOC, "byodo-in": BYODO_IN_DOC, "topkapi": TOPKAPI_DOC, "jeronimos": JERONIMOS_DOC, "park-guell": PARK_GUELL_DOC, "prambanan": PRAMBANAN_DOC, "drachenburg": DRACHENBURG_DOC, "grand-palace": GRAND_PALACE_DOC, "yunding": YUNDING_DOC, "qasr-al-nur": QASR_AL_NUR_DOC, "aurea": AUREA_DOC, "chenonceau": CHENONCEAU_DOC, "notre-dame-garde": NOTRE_DAME_GARDE_DOC, "alexander-nevsky": ALEXANDER_NEVSKY_DOC, "hohenzollern": HOHENZOLLERN_DOC, "belvedere": BELVEDERE_DOC, "us-capitol": US_CAPITOL_DOC, "fulda": FULDA_DOC, "frauenkirche-munich": FRAUENKIRCHE_MUNICH_DOC, "st-peters": ST_PETERS_DOC, "albrechtsburg": ALBRECHTSBURG_DOC, "forbidden-city": FORBIDDEN_CITY_DOC, "st-marks": ST_MARKS_DOC, "dome-of-the-rock": DOME_OF_THE_ROCK_DOC, "eiffel-tower": EIFFEL_TOWER_DOC, arena: ARENA_DOC, colosseum: COLOSSEUM_DOC, "pont-du-gard": PONT_DU_GARD_DOC, "abu-simbel": ABU_SIMBEL_DOC, "tikal": TIKAL_DOC, "pisa": PISA_DOC, basilica: BASILICA_DOC, florence: FLORENCE_DOC, "pantheon": PANTHEON_DOC, "parthenon": PARTHENON_DOC, "hephaestus": HEPHAESTUS_DOC, "taj-mahal": TAJ_DOC, "st-basil": STBASIL_DOC, "frauenkirche": FRAUENKIRCHE_DOC, "zwinger": ZWINGER_DOC, "notre-dame": NOTREDAME_DOC, "milan": MILAN_DOC, "cologne": COLOGNE_DOC, "dendera": DENDERA_DOC, "giza": GIZA_DOC, "didyma": DIDYMA_DOC, "windmill": WINDMILL_DOC, "hagia-sophia": HAGIA_DOC, "melk": MELK_DOC, "schwerin": SCHWERIN_DOC, "karlskirche": KARLSKIRCHE_DOC, "chichen-itza": CHICHEN_DOC, "sacre-coeur": SACRE_DOC, "stephansdom": STEPHAN_DOC, "st-pauls": STPAULS_DOC, "parliament": PARLIAMENT_DOC, "st-isaacs": STISAACS_DOC, "berliner-dom": BERLINERDOM_DOC, "moritzburg": MORITZBURG_DOC, "fishermans-bastion": FISHERMANS_DOC, "mainz": MAINZ_DOC, "maria-laach": MARIA_LAACH_DOC, "kandariya": KANDARIYA_DOC, "el-pilar": EL_PILAR_DOC, "sultan-qaboos": SULTAN_QABOOS_DOC, "ulm": ULM_DOC, "blue-mosque": BLUE_MOSQUE_DOC, "temple-of-heaven": TEMPLE_OF_HEAVEN_DOC, "sheikh-zayed": SHEIKH_ZAYED_DOC, "imam-mosque": IMAM_MOSQUE_DOC, "summer-palace": SUMMER_PALACE_DOC, "angkor-wat": ANGKOR_WAT_DOC, "borobudur": BOROBUDUR_DOC, "himeji": HIMEJI_DOC, "horyuji": HORYUJI_DOC, "kinkakuji": KINKAKUJI_DOC, "fushimi-inari": FUSHIMI_INARI_DOC,
-                    "village/church": V_CHURCH, "village/eaves-house": V_EAVES_HOUSE, "village/gable-house": V_GABLE_HOUSE, "village/gatehouse": V_GATEHOUSE, "village/jettied-house": V_JETTIED_HOUSE, "village/longhouse": V_LONGHOUSE, "village/stone-house": V_STONE_HOUSE, "village/wall": V_WALL, "village/wall-tower": V_WALL_TOWER };
-// the COMPONENTS those buildings use (a definition `use`d by another: Florence's tribune morte are `iwan`s, the
-// Taj Mahal's minarets carry `chhatri`s, Notre-Dame's nave is the `basilica`)
-registerDocs({ "components/chhatri": C_CHHATRI, "components/torre": C_TORRE, "components/qubba": C_QUBBA, "components/nasrid-portico": C_NASRID_PORTICO, "components/bab": C_BAB, "components/alminar": C_ALMINAR, "components/cordoban-lantern": C_CORDOBAN_LANTERN, "components/cordoban-arcade": C_CORDOBAN_ARCADE, "components/minaret": C_MINARET, "components/iwan": IWAN_DOC, "components/domed-tower": C_DOMED_TOWER, "components/gallery": C_GALLERY, "components/curved-gallery": C_CURVED_GALLERY, "components/pavilion": C_PAVILION, "components/pinnacle": C_PINNACLE, "components/pedestal": C_PEDESTAL, "components/serpent-head": C_SERPENT_HEAD, "components/serpent-column": C_SERPENT_COLUMN, "components/flying-buttress": C_FLYING_BUTTRESS, "components/bridge": C_BRIDGE, "components/palace-wing": C_PALACE_WING, "components/tower-stair": C_TOWER_STAIR, "components/drum-dome": C_DRUM_DOME, "components/thai-gable": C_THAI_GABLE, "components/thai-hall": C_THAI_HALL, "components/thai-cross": C_THAI_CROSS, "components/thai-roof": C_THAI_ROOF, "components/thai-spire": C_THAI_SPIRE, "components/chedi": C_CHEDI, "components/prang": C_PRANG, "components/thai-wall": C_THAI_WALL, "components/thai-gate": C_THAI_GATE, "components/yaksha": C_YAKSHA, "components/seated-buddha": C_SEATED_BUDDHA, "components/portico": C_PORTICO, "components/apse": C_APSE, "components/round-stair-tower": C_ROUND_STAIR_TOWER, "components/baroque-tower": C_BAROQUE_TOWER, "components/arcade-walk": C_ARCADE_WALK, "components/crenellation": C_CRENELLATION, "components/omani-minaret": C_OMANI_MINARET, "components/portal": C_PORTAL, "components/gothic-tower-stage": C_GOTHIC_TOWER_STAGE, "components/gothic-octagon-stage": C_GOTHIC_OCTAGON_STAGE, "components/gothic-spire": C_GOTHIC_SPIRE, "components/stage-tower": C_STAGE_TOWER, "components/dome-cascade": C_DOME_CASCADE, "components/domed-arcade": C_DOMED_ARCADE, "components/riwaq": C_RIWAQ, "components/ottoman-minaret": C_OTTOMAN_MINARET, "components/dougong": C_DOUGONG, "components/chinese-hall": C_CHINESE_HALL, "components/palace-wall": C_PALACE_WALL, basilica: BASILICA_DOC,
-             "furniture/altar": F_ALTAR, "furniture/bakery": F_BAKERY, "furniture/barrels": F_BARRELS, "furniture/bed": F_BED, "furniture/butcher": F_BUTCHER, "furniture/carpenter": F_CARPENTER, "furniture/chest": F_CHEST, "furniture/cooper": F_COOPER, "furniture/hearth": F_HEARTH, "furniture/pew": F_PEW, "furniture/pottery": F_POTTERY, "furniture/smithy": F_SMITHY, "furniture/table": F_TABLE, "furniture/tailor": F_TAILOR, "furniture/tavern-room": F_TAVERN_ROOM, "furniture/weaver": F_WEAVER, "village/church": V_CHURCH, "village/eaves-house": V_EAVES_HOUSE, "village/gable-house": V_GABLE_HOUSE, "village/gatehouse": V_GATEHOUSE, "village/jettied-house": V_JETTIED_HOUSE, "village/longhouse": V_LONGHOUSE, "village/stone-house": V_STONE_HOUSE, "village/wall": V_WALL, "village/wall-tower": V_WALL_TOWER,
-             "village/pig-yard": V_PIG_YARD, "village/bridge": V_BRIDGE, "village/market": V_MARKET, "village/apiary": V_APIARY, "village/hen-yard": V_HEN_YARD, "village/stable-yard": V_STABLE_YARD, "components/fence": C_FENCE, "components/gate": C_GATE, "components/pigsty": C_PIGSTY, "components/hen-house": C_HEN_HOUSE, "components/stable": C_STABLE, "components/gallery-apse": C_GALLERY_APSE });
-// (and every ITEM in the catalogue -- a building's `item` parts, its chairs and beds, by the same paths the asset viewer
-//  shows them under: items/furniture/...)
-registerDocs(Object.fromEntries([...ASSETS].filter(([k]) => k.startsWith("items/"))));
-// (and every other definition the catalogue lists -- the village's fountain, fields, mill, landing and fisherman's hut,
-//  Caerphilly, Versailles -- straight from it, with the finish each names as its building's: no import list to keep in
-//  step with the index)
-registerDocs(Object.fromEntries([...ASSETS].filter(([k]) => k.startsWith("architecture/") && !docOf(k.slice(13))).map(([k, v]) => [k.slice(13), v])));
-for (const [k, v] of ASSETS) if (k.startsWith("finishes/") && v.building?.startsWith("architecture/")) FINISHES[v.building.slice(13)] ??= v;
+// THE DEFINITIONS come straight from the catalogue, by their path under architecture/ ("melk", "components/chhatri",
+// "dwellings/yurt") -- and every item by its own (items/furniture/...) -- each read when something is first built from it
+// (creatures.js Bank): there is no list of them here to keep in step with the index.
+registerSource((k) => ASSETS.get(k.startsWith("items/") ? k : "architecture/" + k));
+for (const [, v] of ASSETS.under("finishes/")) if (v.building?.startsWith("architecture/")) FINISHES[v.building.slice(13)] ??= v;
 // (a site's finish may use its buildings' own -- the Acropolis's, the Parthenon's for the Parthenon: arch/finish.js withUses)
-const docNamed = (k) => ARCH_DOCS[k] ?? docOf(k);
-for (const k of Object.keys(FINISHES)) FINISHES[k] = withUses(FINISHES[k], docNamed(k), { finishes: FINISHES, docOf: docNamed });
+for (const [k, f] of Object.entries(FINISHES)) if (f?.rules?.some((r) => r.use)) FINISHES[k] = withUses(f, docOf(k), { finishes: FINISHES, docOf });
 // (A WORLD'S OWN PICTURES. A planned window or mosaic takes its seed from the world and the building, so Notre-Dame's "medallion story" is not Cologne's, and another world's is another again; what it shows is still the plan's -- the Deesis stays the Deesis. One seed per pattern per building: rules sharing a pattern still share a tile. Called once, before any tile is drawn)
 export function seedFinishes(world) {
   const hash = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return ((h ^ (h >>> 15)) >>> 0) % 99991 + 1; };
@@ -670,7 +493,7 @@ export function archAssembly(name, params = {}, build = null) {
   if (typeof name !== "string") return turnAssembly(assemble(name, build ? { ...own, build } : own), yaw);   // a document itself (the asset viewer's, edited and not yet saved)
   const key = name + "|" + JSON.stringify(params) + "|" + (build ?? []).join(",");
   if (!archCacheAsm.has(key)) {
-    const doc = ARCH_DOCS[name] ?? docOf(name);          // (a building, or a component the library holds)
+    const doc = docOf(name);          // (a building, or a component the library holds)
     if (!doc) throw new Error(`architecture: no component definition "${name}"`);
     archCacheAsm.set(key, turnAssembly(assemble(doc, build ? { ...own, build } : own), yaw));
   }
@@ -689,7 +512,7 @@ function turnAssembly(asm, deg) {
 export function lifeOf(asm, cx, cz) {   // (exported: the asset viewer reads a building's statues by it, as the game does)
   const L = { beds: [], doors: [], windows: [], folkSpots: [], seats: [], fires: [], guards: [], up: [], pen: null, blocks: [], vessels: [], statues: [],
               dishes: [], flows: [], cobwebs: [], plants: [], crops: [], quaySlots: [], way: [], boatDock: null, wheelAt: null, wheel: null, drop: null, bargeZ: null,
-              lifts: [], paintings: [], mirrors: [], spins: [], chimneys: [], ridges: [], peaks: [], edges: [], hips: [], doorways: [] };
+              lifts: [], elevators: [], paintings: [], mirrors: [], spins: [], chimneys: [], ridges: [], peaks: [], edges: [], hips: [], doorways: [] };
   for (const p of asm.parts) {
     // a ROOF's RIDGE (a part of kind "roof"): its top line, end to end -- where the pigeons sit (pigeons.js); and the
     // top of a part marked `perch` (a merlon: its own share of the birds, `share`)
@@ -821,6 +644,11 @@ export function lifeOf(asm, cx, cz) {   // (exported: the asset viewer reads a b
       // a SPIN: a piece of millwork (an item: a gear, a shaft, a runner stone) turned by the game about its own `axis`
       // (x, y or z of the marker's frame) `ratio` times as fast as the building's drive -- its water wheel, its sails
       else if (p.role === "spin") L.spins.push({ x, y: Y, z, yaw: a, item: d.item, params: d0.params ?? {}, axis: d.axis ?? "y", ratio: d.ratio ?? 1 });
+      // an ELEVATOR (2026-12-22, elevators.js): a passenger lift's shaft -- the marker its car's middle on the lowest floor,
+      // turned so the car's +x (its doors) looks out of the shaft; `ys` every floor's height (the building's frame), `door`
+      // how far ahead of the car's middle the landing doors' wall face is, `wall` how thick that wall is, `shaft` the
+      // shaft's inside [x0, x1, z0, z1] in the car's frame, `speed` (optional) its top speed in m/s (LIFT.speed when left out)
+      else if (p.role === "elevator") L.elevators.push({ x, z, yaw: a, ys: d0.ys ?? [Y], door: d.door ?? .9, wall: d.wall ?? .12, shaft: d0.shaft ?? [-.9, .9, -.8, .8], ...(d.speed ? { speed: d.speed } : {}) });
       else if (p.role === "lift") {
         const dx = d.dx ?? 0, dz = d.dz ?? 0, c = Math.cos(a), s = Math.sin(a);
         L.lifts.push({ bx: x, bz: z, by: Y, tx: x + dx * c + dz * s, tz: z - dx * s + dz * c, ty: Y + (d.dy ?? 0) });
@@ -842,7 +670,7 @@ export function archMesh(name, { params = {}, build = null, color = 0xd9cdb4, ac
   const asm0 = archAssembly(name, params, build);
   // A FINISHED building is every surface as its rules say, glass and all, in one call (the glass variant is empty) --
   // its components' own finishes used where it says (arch/finish.js withUses: the viewer's finish comes as written)
-  if (finish) finish = withUses(finish, typeof name === "string" ? docNamed(name) : name, { finishes: FINISHES, docOf: docNamed });
+  if (finish) finish = withUses(finish, typeof name === "string" ? docOf(name) : name, { finishes: FINISHES, docOf });
   if (finish) return glass ? null : withItems(finishMeshes(asm0, finish, { side, glassColor }), asm0, !!finish.open);   // (open: an open-air site -- finish.open: its surfaces and items snow at any height)
   const asm = { ...asm0, parts: asm0.parts.filter((p) => (p.kind === "glass") === glass && p.kind !== "item") };
   if (glass) {
@@ -1263,7 +1091,7 @@ export function archAccess(name, params = {}, { cell = .25, minArea = 8, probe =
   const visit = (i, j, h) => { const k = key(i, j, h); if (reached.has(k)) return; reached.set(k, true); queue.push([i, j, h]); };
   for (let i = 0; i < NX; i++) { visit(i, 0, supportAt(i, 0, .5)); visit(i, NZ - 1, supportAt(i, NZ - 1, .5)); }
   for (let j = 0; j < NZ; j++) { visit(0, j, supportAt(0, j, .5)); visit(NX - 1, j, supportAt(NX - 1, j, .5)); }
-  while (queue.length) {
+  const walk = () => { while (queue.length) {
     const [i, j, h] = queue.pop();
     for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {   // (diagonals too: a door askew to the grid)
       const i2 = i + di, j2 = j + dj;
@@ -1271,6 +1099,28 @@ export function archAccess(name, params = {}, { cell = .25, minArea = 8, probe =
       // (the walker's circle, as the game samples it: its middle and four points of its rim, WALKER_R out)
       if (RIM.some(([ox, oz]) => walls(cx(i2) + ox, cz(j2) + oz, h + .5, h + 1.7))) continue;
       visit(i2, j2, supportAt(i2, j2, h + .5));
+    }
+  } };
+  walk();
+  // THE LIFTS (`elevator` markers, read as the game reads them: lifeOf): each a connection between its stops -- the floor
+  // cell just out of its landing door on every stop's level. Once the walk has reached one stop, every other stop is
+  // seeded too and the walk goes on from them; again, till no lift opens anything new.
+  const lifts = asm.parts.some((p) => p.kind === "marker" && p.role === "elevator") ? lifeOf(asm, 0, 0).elevators : [];
+  if (lifts.length) {
+    const stops = lifts.map((e) => {
+      const c = Math.cos(e.yaw), s = Math.sin(e.yaw), lx = e.door + .35;   // (out of the doorway, past the wall's face)
+      const i = Math.floor((e.x + c * lx - x0) / cell), j = Math.floor((e.z - s * lx - z0) / cell);
+      return e.ys.map((y) => [i, j, supportAt(i, j, y + .5)]);
+    });
+    const done = new Set();
+    for (let more = true; more;) {
+      more = false;
+      stops.forEach((st, k) => {
+        if (done.has(k) || !st.some(([i, j, h]) => [-1, 0, 1].some((d) => reached.has(`${i},${j},${Math.round(h * 20) + d}`)))) return;
+        done.add(k); more = true;
+        for (const [i, j, h] of st) visit(i, j, h);
+      });
+      if (more) walk();
     }
   }
   // WHICH FLAT SURFACES ARE FLOORS: why one is not (null: it is one)
@@ -1357,12 +1207,36 @@ export function archWallField(name, params = {}, cell = .2) {
   if (pk && !cached && PREGEN.record) recordFor("walls", pk, packWalls(cells));
   if (pk && !cached) pregenMiss("walls", typeof name === "string" ? name : name?.name ?? "", pk);
   // (each cell's intervals were grown one sample at a time: the samples of one wall join into its full height)
+  const low = lowDoors(asm);
   return (x, z, lo, hi) => {
     const list = cells.get(key(Math.floor(x / cell), Math.floor(z / cell)));
     if (!list) return false;
-    for (let i = 0; i < list.length; i++) { const iv = list[i]; if (iv[0] < hi && iv[1] > lo) return true; }   // (by index: asked every step of every walker)
+    for (let i = 0; i < list.length; i++) { const iv = list[i]; if (iv[0] < hi && iv[1] > lo && !(low.length && ducked(low, x, z, lo, iv[0]))) return true; }   // (by index: asked every step of every walker)
     return false;
   };
+}
+// A LOW DOOR IS DUCKED THROUGH: a yurt's is 1.35 m high, a longhouse's 1.4, a wigwam's under a metre, and a walker is stone
+// stiff up to 1.7 -- so in a `door` marker's way what hangs over one's head (its lintel, a low eave, a shop's curtain, a
+// valance) does not stop one. Its jambs do, and so does everything past DUCK metres before or behind it.
+const DUCK = 1.1;
+function lowDoors(asm) {
+  const out = [];
+  for (const p of asm.parts) {
+    if (p.kind !== "marker" || p.role !== "door") continue;
+    const own = (v, k, d) => (Array.isArray(v) ? v[k] : v) ?? d;   // (a size a door, or one for all)
+    p.instances.forEach(([yaw, x, y, z], k) => {
+      const h = own(p.data?.h, k, 2), w = own(p.data?.w, k, 1);
+      if (h < 2.3) out.push({ x, y, z, c: Math.cos(yaw), s: Math.sin(yaw), hw: w / 2 + .1, head: y + h * .55 });
+    });
+  }
+  return out;
+}
+function ducked(low, x, z, lo, foot) {   // is (x, z) in a low door's way, and does this stone begin over its head?
+  for (const d of low) {
+    const dx = x - d.x, dz = z - d.z;
+    if (foot >= d.head && Math.abs(lo - .5 - d.y) < .6 && Math.abs(dx * d.c - dz * d.s) <= d.hw && Math.abs(dx * d.s + dz * d.c) <= DUCK) return true;
+  }
+  return false;
 }
 function wallCells(asm, cell, key) {
   const cells = new Map();
@@ -1429,7 +1303,7 @@ export function archBuilding(doc, { name, params = {}, color = 0xdcd4c2, accent 
   const asm = archAssembly(doc, params);
   // (a site that keeps its OWN ORIGIN says so -- `site.origin`, the yard it stands in `footW` x `footD`: the mill and the
   // fisherman's hut are set against the bank by their yard, not by the middle of a jetty or a wheel out over the water)
-  const site = (typeof doc === "string" ? ARCH_DOCS[doc] ?? docOf(doc) : doc)?.site;
+  const site = (typeof doc === "string" ? docOf(doc) : doc)?.site;
   if (site?.origin) { origin = true; footprint ??= asm.params.footW !== undefined ? [asm.params.footW, asm.params.footD] : null; }
   moat ??= site?.moat ?? null;   // (an island's water, the game carves it: Caerphilly's)
   let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
@@ -1448,7 +1322,7 @@ export function archBuilding(doc, { name, params = {}, color = 0xdcd4c2, accent 
   const life = lifeOf(asm, cx, cz);
   if (typeof doc === "string") life.doors.push(...doorsOf(doc, life, cx, cz));
   // (an iron railing is iron; a stone or balustered one is the building's stone)
-  const iron = (typeof doc === "string" ? ARCH_DOCS[doc] : doc)?.railing?.type === "iron";
+  const iron = (typeof doc === "string" ? docOf(doc) : doc)?.railing?.type === "iron";
   const palette = { "kind:dome": { color: 0xa9532e, accent: 0x8c4426 }, "kind:roof": { color: 0x9a5a3e, accent: 0x7e4631 },
                     "kind:ribs": { color: 0xf1ece0 }, ...(iron ? { "kind:railing": { color: 0x2e2f31, accent: 0x1f2022 } } : {}), ...colors };
   return {
@@ -1476,7 +1350,7 @@ export function archBuilding(doc, { name, params = {}, color = 0xdcd4c2, accent 
     ...(life.quaySlots.length ? { quaySlots: life.quaySlots } : {}), ...(life.way.length ? { way: life.way } : {}), ...(life.bargeZ !== null ? { bargeZ: life.bargeZ } : {}),
     ...(life.boatDock ? { boatDock: life.boatDock } : {}), ...(life.wheelAt ? { wheelAt: life.wheelAt, wheel: life.wheel } : {}), ...(life.drop ? { drop: life.drop } : {}),
     ...(life.spins.length ? { spins: life.spins } : {}), ...(life.statues.length ? { statues: life.statues } : {}),
-    ...(life.lifts.length ? { lifts: life.lifts } : {}), ...(life.paintings.length ? { paintings: life.paintings } : {}), ...(life.mirrors.length ? { mirrors: life.mirrors } : {}),
+    ...(life.lifts.length ? { lifts: life.lifts } : {}), ...(life.elevators.length ? { elevators: life.elevators } : {}), ...(life.paintings.length ? { paintings: life.paintings } : {}), ...(life.mirrors.length ? { mirrors: life.mirrors } : {}),
     ...(site?.glazed || asm.params?.glazed ? { glazed: true } : {}),   // (its windows' panes are glass, not shutters: a palace's, a merchant's stone house)
     ...(asm.params?.plate ? { plate: true } : {}),   // (...plate glass, not leaded: a modern house's)
   };
@@ -1572,7 +1446,7 @@ function spiralsOf(asm, cx = 0, cz = 0) {
 // in its seats and the show on the sand. The seats are read from the three maeniana's own rows and set round the oval of
 // four centres the building is laid out on (assemble.js ovalOf), each facing in across its bay.
 export function colosseum({ name = "Colosseum" } = {}) {
-  const b = archBuilding("colosseum", { name }), doc = ARCH_DOCS.colosseum, O = ovalOf(doc.parts["arcade I"].oval, {});
+  const b = archBuilding("colosseum", { name }), doc = docOf("colosseum"), O = ovalOf(doc.parts["arcade I"].oval, {});
   const folkSpots = [];
   // (every spot is a PERSON, posed and drawn every frame: a few rows of a scattered crowd read as a crowd)
   for (const [part, rows] of [["first maenianum", [2, 5, 11]], ["second maenianum", [5, 14]]]) {
@@ -1696,7 +1570,7 @@ const BUILD_FACTORIES = {
   // Stift Melk: Melk yellow with white trim, red roofs, the church's caps and dome in green copper
   melk: () => archBuilding("melk", { name: "Stift Melk" }),
   // Schloss Schwerin on its island: sandstone and terracotta, slate roofs, the cupolas gilded; the lake round it
-  schwerin: () => archBuilding("schwerin", { name: "Schloss Schwerin", moat: { hw: SCHWERIN_DOC._moat.hw, hd: SCHWERIN_DOC._moat.hd, w: SCHWERIN_DOC._moat.w, depth: 4.4 } }),
+  schwerin: () => archBuilding("schwerin", { name: "Schloss Schwerin", moat: { ...docOf("schwerin")._moat, depth: 4.4 } }),
   // the Karlskirche: pale stone, the dome and the roofs in green copper
   karlskirche: () => archBuilding("karlskirche", { name: "Karlskirche" }),
   chichenitza: () => archBuilding("chichen-itza", { name: "Chichen Itza" }),
@@ -1770,7 +1644,7 @@ const BUILD_FACTORIES = {
   fushimiinari: () => archBuilding("fushimi-inari", { name: "Fushimi Inari Taisha" }),
   // the Fisherman's Bastion: white limestone, dark tent caps
   fishermansbastion: () => archBuilding("fishermans-bastion", { name: "Fisherman's Bastion" }),
-  moritzburg: () => archBuilding("moritzburg", { name: "Moritzburg Castle", moat: { depth: 4.4, ...MORITZBURG_DOC._moat } }),   // (the doc's `_moat`: the Schlossteich as a pool round the island)
+  moritzburg: () => archBuilding("moritzburg", { name: "Moritzburg Castle", moat: { depth: 4.4, ...docOf("moritzburg")._moat } }),   // (the doc's `_moat`: the Schlossteich as a pool round the island)
   // St Isaac's: grey marble, the portico columns red granite, the domes gilded
   stisaacs: () => archBuilding("st-isaacs", { name: "St Isaac's Cathedral" }),
 };

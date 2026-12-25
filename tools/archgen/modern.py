@@ -475,6 +475,16 @@ def flats(shops=False):
     tb = la + 7 * run                                  # flight b (col B, x 0..0.95) climbs +z from 0.6 to the floor at 2.35
     zk, zb = 2.2, -1.0                                 # a flat's partitions: the living room | the kitchen | the bedroom and bath
     xbb = xa + 2.94                                    # the bedroom | the bath (4.06)
+    # THE LIFT (2026-12-22, docs/world.md "Lifts"): a shaft in the east flat's (the corner shop's) inner front corner,
+    # against the stair hall, its landing door in the hall's east wall on the front landing beside the flat's door (moved
+    # to the front for it, z 4.6); 1.75 x 1.62 m inside, walls of 12 cm, through every slab to the roof. The building
+    # draws only the shaft and its openings; the car and the landings' doors are the game's (elevators.js), placed by
+    # the `elevator` marker (the car's middle on the ground floor, turned so its doors look -x into the hall), which
+    # carries the floors' heights, where the landing doors stand and the shaft's inside, in the car's own frame
+    LX0, LX1, LZ0, LZ1 = xa, xa + 1.75, zk + TP / 2, zk + TP / 2 + 1.62   # the shaft's inside: x 1.12..2.87, z 2.26..3.88
+    LZ = (LZ0 + LZ1) / 2                               # its doorway's middle (3.07)
+    LCX = ha + 0.18 + 0.765                            # the car's middle: its doors 6 cm behind the landing doors (1.945)
+    FD = 4.6                                           # the east flat's (the shop's) door off the landing
     h = House()
     hgt = [Ys[1], H, TOP - Ys[2]]                      # the enclosures' heights (from 0, then from each storey's floor)
     for s in range(3):
@@ -515,11 +525,12 @@ def flats(shops=False):
         for sg in (-1, 1):   # (both flats: the west one the east one's mirror)
             def r(a0, z0, a1, z1): return (min(sg * a0, sg * a1), z0, max(sg * a0, sg * a1), z1)
             if s == 0 and shops:
-                rooms.setdefault(f"{pre} shop", []).append(r(ha, zb, X, Z))
+                rooms.setdefault(f"{pre} shop", []).extend(tiles(ha, zb, X, Z, [(LX0, LZ0, LX1, LZ1)]) if sg > 0 else [r(ha, zb, X, Z)])
                 rooms.setdefault(f"{pre} store", []).append(r(ha, -Z, xbb, zb))
                 rooms.setdefault(f"{pre} wc", []).append(r(xbb, -Z, X, zb))
                 continue
-            rooms.setdefault(f"{pre} living", []).append(r(ha, zk, X, Z))
+            if sg > 0: rooms.setdefault(f"{pre} living", []).extend(tiles(ha, zk, X, Z, [(LX0, LZ0, LX1, LZ1)]))
+            else: rooms.setdefault(f"{pre} living", []).append(r(ha, zk, X, Z))
             rooms.setdefault(f"{pre} kitchen", []).append(r(ha, zb, X, zk))
             rooms.setdefault(f"{pre} bedroom", []).append(r(ha, -Z, xbb, zb))
             rooms.setdefault(f"{pre} bath", []).append(r(xbb, -Z, X, zb))
@@ -544,16 +555,25 @@ def flats(shops=False):
     for s in range(3):
         y, ph = Ys[s], (Ys[s + 1] - SL - Ys[s]) if s < 2 else TOP - 0.2 - Ys[s]
         for sg in (-1, 1):
-            h.part_x(sg * (ha + TP / 2), -zi, zi, y, ph, doors=[3.9])
+            h.part_x(sg * (ha + TP / 2), -zi, zi, y, ph, doors=[3.9] if sg < 0 else [FD, (LZ, 0.8)])   # (east: the lift's landing door too)
             x0, x1 = sorted((sg * xa, sg * xi))
             if not (s == 0 and shops):   # (a shop is one room from the window to the back)
-                h.part_z(zk, x0, x1, y, ph, doors=[(sg * (xa + 0.85), 1.4)])
+                h.part_z(zk, x0, x1, y, ph, doors=[(sg * (xa + 0.85), 1.4) if sg < 0 else (xa + 3.45, 0.9)])   # (east: the opening past the shaft)
+            elif sg > 0:   # (the shop: the shaft's back wall on the line of the flats' kitchen wall)
+                h.part_z(zk, LX0, LX1 + TP, y, ph, name=f"shaft {s} back")
+            if sg > 0:   # the shaft's east and front walls
+                h.part_x(LX1 + TP / 2, zk - TP / 2, LZ1 + TP, y, ph, name=f"shaft {s} side")
+                h.part_z(LZ1 + TP / 2, LX0, LX1 + TP, y, ph, name=f"shaft {s} front")
             h.part_z(zb, x0, x1, y, ph, doors=[sg * (xa + 0.7), sg * (xbb + 0.55)])
             h.part_x(sg * xbb, -zi, zb - TP / 2, y, ph)
     h.door(0, D / 2 - T / 2, w=1.2)
     if shops:
         for sg in (-1, 1): h.door(sg * 1.9, D / 2 - T / 2, w=0.95)
     h.box("canopy", -1.0, D / 2, 1.0, D / 2 + 1.0, 2.75, 0.1)
+    h.box("shaft pit", LX0, LZ0, LX1, LZ1, 0, 0.02, walked=True)   # (the shaft's floor, under the car at the ground floor)
+    h.add("elevator", {"type": "marker", "role": "elevator", "at": [at(LCX, Ys[0], LZ, math.pi)],
+                       "data": {"ys": Ys, "door": round(LCX - ha, 4), "wall": TP, "shaft": [round(LCX - LX1, 4), round(LCX - LX0, 4), round(-(LZ1 - LZ0) / 2, 4), round((LZ1 - LZ0) / 2, 4)]}},
+          about="the lift: its car's place on the ground floor, turned to face the hall -- the game's (elevators.js)")
     h.box("step", -0.9, D / 2, 0.9, D / 2 + 0.45, 0, 0.08)
     # -- THE ROOMS, furnished by their rules (interior.py): six flats, each a living room to the street, the kitchen-diner
     #    behind it (the way to the bedroom and the bath at the back)
@@ -570,16 +590,18 @@ def flats(shops=False):
             tag = f"{s}{'e' if sg > 0 else 'w'}"
             if s == 0 and shops:   # (the east unit a corner shop, the west one a cafe)
                 for room in (
-                        R("shop" if sg > 0 else "cafe", xa, zb + e, xi, zi, doors=[(inner, 3.9, DOOR_W), ("+z", sg * 1.9, 0.95), ("-z", sg * (xa + 0.7), DOOR_W), ("-z", sg * (xbb + 0.55), DOOR_W)],
-                          windows=[("+z", *sorted((sg * 2.8, sg * 5.4)), 0.5), (outer, 2.5, 3.5, 0.9)], name=("shop " if sg > 0 else "cafe ") + tag),
+                        R("shop" if sg > 0 else "cafe", xa, zb + e, xi, zi, doors=[(inner, 3.9 if sg < 0 else FD, DOOR_W), ("+z", sg * 1.9, 0.95), ("-z", sg * (xa + 0.7), DOOR_W), ("-z", sg * (xbb + 0.55), DOOR_W)],
+                          windows=[("+z", *sorted((sg * 2.8, sg * 5.4)), 0.5), (outer, 2.5, 3.5, 0.9)], name=("shop " if sg > 0 else "cafe ") + tag,
+                          **({"blocks": [(LX0, zk - TP / 2, LX1 + TP, LZ1 + TP)], "ways": [(xa, LZ1 + TP, LX1 + 0.9, zi)]} if sg > 0 else {})),
                         R("store", xa, -zi, xbb - e, zb - e, doors=[("+z", sg * (xa + 0.7), DOOR_W)], windows=[("-z", *sorted((sg * 1.8, sg * 3.2)), 0.9)], name=f"store {tag}"),
                         R("wc", xbb + e, -zi, xi, zb - e, doors=[("+z", sg * (xbb + 0.55), DOOR_W)], windows=[("-z", *sorted((sg * 4.7, sg * 5.3)), 1.5)], name=f"wc {tag}")):
                     furnish(h, room, verbose=True)
                 continue
             for room in (
-                    R("living", xa, zk + e, xi, zi, doors=[(inner, 3.9, DOOR_W)], openings=[("-z", *sorted((sg * (xa + 0.15), sg * (xa + 1.55))))],
-                      windows=[("+z", *sorted((sg * 2.4, sg * 4.6)), 0.9), (outer, 2.5, 3.5, 0.9)], name=f"living {s}{'e' if sg > 0 else 'w'}"),
-                    R("kitchen", xa, zb + e, xi, zk - e, openings=[("+z", *sorted((sg * (xa + 0.15), sg * (xa + 1.55))))],
+                    R("living", xa, zk + e, xi, zi, doors=[(inner, 3.9 if sg < 0 else FD, DOOR_W)], openings=[("-z", *sorted((sg * (xa + 0.15), sg * (xa + 1.55)))) if sg < 0 else ("-z", xa + 3.0, xa + 3.9)],
+                      windows=[("+z", *sorted((sg * 2.4, sg * 4.6)), 0.9), (outer, 2.5, 3.5, 0.9)], name=f"living {s}{'e' if sg > 0 else 'w'}",
+                      **({"blocks": [(LX0, zk, LX1 + TP, LZ1 + TP)], "ways": [(xa, LZ1 + TP, LX1 + 0.9, zi)]} if sg > 0 else {})),
+                    R("kitchen", xa, zb + e, xi, zk - e, openings=[("+z", *sorted((sg * (xa + 0.15), sg * (xa + 1.55)))) if sg < 0 else ("+z", xa + 3.0, xa + 3.9)],
                       doors=[("-z", sg * (xa + 0.7), DOOR_W), ("-z", sg * (xbb + 0.55), DOOR_W)], name=f"kitchen {s}{'e' if sg > 0 else 'w'}"),
                     R("bedroom", xa, -zi, xbb - e, zb - e, doors=[("+z", sg * (xa + 0.7), DOOR_W)], windows=[("-z", *sorted((sg * 1.8, sg * 3.2)), 0.9)],
                       name=f"bedroom {s}{'e' if sg > 0 else 'w'}", **up),
@@ -598,6 +620,7 @@ def flats(shops=False):
         {"parts": floors("bath"), "surface": "floor", "pattern": "floors/terracotta", "palette": "limestone"},
         {"parts": [n for n in h.parts if n.startswith(("bath bath", "basin bath"))], "pattern": "stone/plaster", "palette": "iron-white"},
         {"parts": [n for n in h.parts if n.startswith("guard")], "pattern": "materials/metal", "palette": "charcoal"},
+        {"parts": ["shaft pit"], "pattern": "stone/plaster", "palette": "charcoal"},
     ]
     if shops:
         finish += [{"parts": ["floor shop", "floor store", "floor wc"], "surface": "floor", "pattern": "floors/terracotta", "palette": "granite"},
@@ -627,7 +650,8 @@ def main():
     written = []
     for key, make in HOUSES.items():
         h, rules, K = make()
-        rules = rules + INSIDE
+        rules = rules + INSIDE + [{"pattern": "stone/plaster", "palette": "plaster-white",
+            "_about": "what no rule above took: the floor slabs' undersides (the ceilings below) and edges, a roof slab's (2026-12-01: finishcheck --bare)"}]
         for name, part in list(h.parts.items()):   # (every window a casement in a plain hole: glass, opened, lit at night)
             if part["type"] == "enclosure": h.glaze(name)
             elif part["type"] == "wall":

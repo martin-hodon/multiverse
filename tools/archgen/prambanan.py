@@ -17,13 +17,13 @@
 #   proportions candi() derives (base, body, roof tiers), the gates' sizes, the walls' heights. The outer (third) wall,
 #   390 m and mostly lost, is left out.
 import os, sys, json, math
+from kit import parts_build
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from javanese import candi, rot, finish_rules
 from statuary import statue, pedestal, FACE_PZ, FACE_NZ, FACE_PX, FACE_NX
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 r4 = lambda v: round(v, 4)
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 E, S, W, N = math.pi / 2, 0.0, 3 * math.pi / 2, math.pi        # a candi's yaw to face east, south, west, north (its front is +z)
 
 # ---- the courts ------------------------------------------------------------------------------------------------------

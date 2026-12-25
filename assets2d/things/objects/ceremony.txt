@@ -1,0 +1,217 @@
+# THINGS OF FEASTS, FAITH, FORTUNE AND LOVE.
+star-of-david : star-david "Star of David"
+crescent-star : moon-star "Crescent and star"
+birthday-cake : group "Birthday cake"
+  @stand
+  plate: oval 78,13 white at 0,-8
+  base: cake-tier w 58 h 44 color pink icing white at 0,-10
+  layer: cake-tier w 41 h 34 color cream icing rose at 0,-52
+  cherry: oval 5 red x 9 at 33*cos(180-i*22.5),-85+5*sin(180-i*22.5) shine
+  candle: group x 5 at (i-2)*13,-86-abs(i-2)
+    stick: box 5,24 mix(sky;yellow;odd(i)) at 0,-12
+    flame: leaf 14,7 flame turn -90 at 0,-24 fat .35 thick 1.4
+gift-pile : group "Presents"
+  @stand
+  back: gift blue white 56 44 at 6,-66
+  left: gift red gold 62 46 at -32,-23
+  right: gift green red 54 38 at 32,-19
+  small: gift yellow violet 34 24 at -36,-62
+elixir : group "Elixir"
+  @stand
+  body: oval 40,38 glass at 0,-40
+    mark liquid: box 100,60 magenta at 0,24
+    mark light: oval 26,4 magenta+30 at 0,-6
+    mark bubble: oval 3+rnd(i)*2 magenta+45 x 6 at -20+i*8,6+rnd(i+3)*20
+  neck: box 20,34 glass at 0,-90 round 2
+  lip: box 28,7 glass-10 at 0,-106 round 3
+  cork: poly 10,-124 8,-108 both cork
+  star: star 7-i 4 .3 gold x 4 at 40+i*7,-112+i*16-odd(i)*22 thick 1.2
+zodiac : group "Zodiac"
+  @fit 1.05
+  disc: oval 100 navy
+  ring: ring 98,70 indigo
+  spoke: line 0,-70 0,-98 gold 2 x 12 spin 30
+  sun: star 34 16 .72 sun
+  face: oval 22 sun
+  eye: oval 2.4 black at 8,-4 mirror
+  mouth: arc 8,6 180 0 at 0,4 black 2
+  dot: star 4 4 .3 gold x 14 at 52*cos(i*77),52*sin(i*77) edge none
+  aries: group at 22,-81
+    line 0,9 0,0 -4,-8 -9,-6 -8,-1 gold 2.2
+    line 0,9 0,0 4,-8 9,-6 8,-1 gold 2.2
+  taurus: group at 59,-59
+    head: arc 5.5,5.5 360 0 at 0,3 gold 2.2
+    line -8,-9 -4,-3 4,-3 8,-9 gold 2.2
+  gemini: group at 81,-22
+    line -8,-9 0,-7 8,-9 gold 2.2
+    line -8,9 0,7 8,9 gold 2.2
+    line -3,-8 -3,8 gold 2.2
+    line 3,-8 3,8 gold 2.2
+  cancer: group at 81,22
+    claw: arc 2.6,2.6 360 0 at -6,1 gold 2 
+    claw: arc 2.6,2.6 360 0 at 6,-1 gold 2
+    line -9,-2 -2,-7 9,-5 gold 2.2
+    line 9,2 2,7 -9,5 gold 2.2
+  leo: group at 59,59
+    head: arc 3,3 360 0 at -7,5 gold 2.2
+    line -6,3 -5,-7 4,-8 3,1 4,9 9,7 gold 2.2
+  virgo: group at 22,81
+    line -9,-7 -7,8! gold 2.2
+    line -7,-5 -4,-8 -2,-5 -2,8! gold 2.2
+    line -2,-5 1,-8 3,-5 3,5 7,10 gold 2.2
+    line 3,-3 9,-4 7,3 1,9 gold 2.2
+  libra: group at -22,81
+    line -9,8 9,8 gold 2.2
+    line -9,3! -4,3! -5,-5 0,-8 5,-5 4,3! 9,3! gold 2.2
+  scorpio: group at -59,59
+    line -9,-7 -7,6! gold 2.2
+    line -7,-5 -4,-8 -2,-5 -2,6! gold 2.2
+    line -2,-5 1,-8 3,-5 3,5 9,7 gold 2.2
+    line 6,3! 10,7! 6,10! gold 2.2
+  sagittarius: group at -81,22
+    line -8,8 8,-8 gold 2.2
+    line 1,-8! 8,-8! 8,-1! gold 2.2
+    line -6,0 1,6 gold 2.2
+  capricorn: group at -81,-22
+    line -9,-7 -5,-4 -4,6 gold 2.2
+    line -4,-3 0,-8 2,-2 2,6 -2,10 gold 2.2
+    line 2,3 7,1 7,7 2,5 gold 2.2
+  aquarius: group at -59,-59
+    line -9,-1! -5,-5! -1,-1! 3,-5! 7,-1! 9,-4! gold 2.2
+    line -9,6! -5,2! -1,6! 3,2! 7,6! 9,3! gold 2.2
+  pisces: group at -22,-81
+    line -7,-9 -3,0 -7,9 gold 2.2
+    line 7,-9 3,0 7,9 gold 2.2
+    line -7,0 7,0 gold 2.2
+zodiac-sign : group                                  # a star sign on a night-blue medallion
+  disc: oval 104 navy
+  rim: ring 104,96 gold
+  star: star 4 4 .3 gold x 16 at 88*cos(i*23),88*sin(i*23) edge none
+aquarius : zodiac-sign "Aquarius"                    # the water carrier pours his jar
+  man: person at -34,80 size .78
+    cloth white lower white hairs hair_brown skin skin3
+    beard: beard hairs 6
+    legs: gown white
+    mark sash: limb -24,-146 24,-92 blue 9 on top
+    arm-r raise 84 bend 0
+    arm-l over top raise 74 bend -96
+  jar: blob -10,-24! 10,-24! 9,-16 20,2 9,24! -9,24! -20,2 -9,-16 terracotta at 34,-34 turn 118
+  water: blob 52,-28! 64,-20 66,10 60,40 72,66! 24,72! 40,40 46,8 water
+  wave: line 0,0 5,14 -2,28 -4,44 white 2 x 2 at 50+i*8,0
+gemini : zodiac-sign "Gemini"                        # the twins
+  one: child at -26,76 size .72
+    cloth amber hairs hair_blond
+    legs: skirt amber
+    arm-r raise 60 bend 0 behind
+  two: child at 26,76 size .72
+    cloth teal hairs hair_blond
+    legs: skirt teal
+virgo : zodiac-sign "Virgo"                          # a maiden with ears of corn
+  maid: robed at 0,80 size .8
+    cloth rose+20 hairs hair_brown skin skin2
+    hair: hair-long hairs
+    wreath: oval 3 white x 7 at (i-3)*5.6,-190-6*cos((i-3)*28) thick 1.2
+    belt: belt gold
+    arm-r raise 60 bend -60
+      hand.held: group at 0,6 level
+        stalk: line 0,8 (i-1)*7,-26 (i-1)*16,-44 straw 2.4 x 3
+        ear: leaf 26,10 gold x 3 at (i-1)*15,-40 turn -90+(i-1)*24 teeth 1.5,12
+horoscope : group "Horoscope"                        # one's chart of the stars, and the cards
+  sheet: box 150,190 parchment round 3
+  wheel: oval 58 parchment+30 at 0,-26
+  ring: ring 58,44 navy at 0,-26
+  ring: ring 22,20 navy at 0,-26 edge none
+  spoke: line 0,-22 0,-58 navy 1.6 x 12 at 0,-26 spin 30
+  aspect: line 0,-20 18,10 -18,10 0,-20 red 1.6 at 0,-26
+  sun: star 8 10 .6 gold at -20,-54 thick 1.4
+  moon: crescent 8 .35 silver at 26,-8 thick 1.4
+  planet: oval 5 crimson at -30,-10 thick 1.4
+  planet: oval 5 teal at 16,-58 thick 1.4
+  line: line -54,0 54,0 ink+30 2.4 x 4 at 0,48+i*11
+magic-hat : group "Magic"                            # a rabbit out of the top hat
+  @stand
+  ear: leaf 44,10 white turn -84 blunt at 8,-128 mirror
+  inner: leaf 30,5 pink turn -84 blunt at 8,-132 mirror edge none
+  head: oval 22,20 white at 0,-114
+  eye: eye 3.4 at 9,-118 mirror
+  nose: oval 3,2.2 pink at 0,-109 thick 1.2
+  paw: oval 7,9 white at 19,-86 mirror
+  hat: poly 42,-82 34,0 both black round 3 shaded 14
+  band: poly 38,-34 36,-18 both red
+  brim: oval 62,9 black at 0,-80
+  brim-front: arc 62,9 180 0 black+20 2 at 0,-80
+  paw: oval 7,5 white at 19,-80 mirror
+  wand: group at 66,-120 turn 40
+    stick: box 8,70 black round 2
+    end: box 8,14 white at 0,-30 round 1
+  star: star 9-i 4 .3 gold x 6 at 44*cos(i*62)*1.6,-132+30*sin(i*62) thick 1.2
+harlequin : person "Carnival"
+  cloth red lower yellow shoes green hairs hair_brown skin skin2
+  head smile 2
+  mark lozenge: ngon 9 4 mix(yellow;green;odd(i)) x 9 at -16+mod(i;3)*16,-134+floor(i/3)*16 on top.body edge none
+  legs.leg
+    mark lozenge: ngon 9 4 mix(red;green;odd(i)) x 5 at 10,-86+i*18 edge none
+  collar: blob 0,-150 24,-144 18,-128 0,-132 both white teeth 5,14 under head
+  mask: blob 1,-181 16,-184 24,-190! 18,-168 8,-167 0,-172 black mirror
+  eyes: eye 2.6 white at 8,-175 mirror
+  pupil: oval 1.3 black at 8,-175 mirror edge none
+  hat: jester-hat
+  arm-l raise 60 bend -50
+  arm-r raise 130 bend 0
+    hand.held: rattle at 0,4 level
+jester-hat : group
+  horn: blob 0,-38! 0,-60! 14,-66 34,-56 42,-34! 28,-44 19,-38! red
+  horn: blob 0,-38! 0,-60! 14,-66 34,-56 42,-34! 28,-44 19,-38! green flip
+  middle: blob -9,-50 0,-84! 9,-50 0,-40 yellow
+  bell: oval 5 gold at 42,-31 mirror
+  bell: oval 5 gold at 0,-86
+  band: line -20,-38 0,-41 20,-38 gold 5
+rattle : group
+  stick: limb 0,10,4 0,-20,4 walnut
+  ball: oval 11 yellow at 0,-28
+  band: box 24,4 red at 0,-28 edge none
+parade : group "Parade"
+  @stand
+  drummer: person at -58,0
+    cloth red lower white hairs hair_blond skin skin1
+    shoulders: epaulettes
+    hat: shako at 0,-151
+    drum: box 44,30 red at 0,-88 round 2
+      mark rim: box 60,5 gold at 0,-13
+      mark rim: box 60,5 gold at 0,13
+    arm-l over drum raise 34 bend 60
+    arm-r over drum raise 34 bend 60
+  bearer: person at 4,0
+    cloth red lower white hairs hair_black skin skin4
+    shoulders: epaulettes
+    hat: shako at 0,-151
+    flag: pole-flag red gold green high 196 w 60 at 14,-60 under arm-r
+    arm-r over top raise 14 bend 70
+  dancer: harlequin at 72,0
+ramadan-lantern : group "Ramadan"                    # the lantern, the new moon, dates to break the fast
+  @stand
+  moon: moon-star gold at 62,-150 size .7
+  hook: ring 9,6 brass at -10,-172
+  roof: roof-dome brass 56 34 at -10,-128
+  cage: box 54,72 indigo at -10,-90 round 3
+  pane: poly 0,-26 13,-10 13,26 both lemon at -24+i*28,-88 x 2
+  flame: leaf 18,9 flame turn -90 at -24+i*28,-72 x 2 fat .35 thick 1.4
+  foot: poly 26,-54 36,-40 both brass at -10,0
+  dish: poly -14,-20 86,-20 64,0 8,0 teal
+  date: oval 11,7 brown x 5 at 0+i*18,-22-odd(i)*5 turn odd(i)*30-15 shine
+  @fit 1
+peace-dove : group "Peace"
+  tail: leaf 46,13 white x 3 at -36,14 turn 164+i*14 
+  wing-far: leaf 86,28 white-10 at 6,-6 turn -78 blunt
+  body: blob -44,12 -10,-14 24,-24 44,-38 60,-34 58,-18 44,6 16,26 -16,26 white
+  wing: leaf 92,32 white at 0,2 turn -128 blunt
+    mark feather: line 30,16 88,-6+i*3 white-25 1.6 x 3 at 0,-i*9
+  beak: poly 0,-4 12,1 0,5 amber at 60,-26
+  eye: eye 3 at 50,-29
+  twig: limb 66,-26,2.6 84,-12,2.4 96,8,2 olive
+  leaf: leaf 15,6 leaf x 4 at 72+i*7,-22+i*8 turn -40+odd(i)*110
+cake-tier : group                                    # a round tier, the icing running down its side; its foot's middle at the origin
+  with w 58, h 44, color pink, icing white, deep w*.17
+  side: blob 0-w,0-h! w,0-h! w,0! w*.7,deep*.7 0,deep 0-w*.7,deep*.7 0-w,0! color shaded 10
+  run: blob w,0-h! w,12-h w*.86,20-h w*.68,14-h w*.5,26-h w*.3,18-h w*.14,28-h 0,20-h both icing
+  top: oval w,deep icing+8 at 0,0-h

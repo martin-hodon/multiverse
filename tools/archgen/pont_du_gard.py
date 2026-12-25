@@ -9,9 +9,9 @@
 #   slope so that the water's road can be walked. The Gardon runs under the great arch: a `pool` moat, 34m wide, through the site.
 #   The bridge runs along x; the river along z. The great arch's middle is the origin. Numbers are worked here and written as numbers.
 import os, json, math
+from kit import parts_build, write_json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 r4 = lambda v: round(v, 4)
 Q = math.pi / 2
 semi = {"profile": "semicircular"}
@@ -132,7 +132,7 @@ doc = {"name": "Pont du Gard",
        "params": {"detail": 4, "footW": 2 * XEND + 8, "footD": 112},
        "site": {"origin": True, "moat": {"pool": True, "hw": 17.0, "hd": 54.0, "w": 0, "depth": 3.4}},
        "railing": False, "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/pont-du-gard.json"), "w").write(json.dumps(doc, indent=1) + "\n")
+write_json("assets/architecture/pont-du-gard.json", doc)
 fin = {"name": "Pont du Gard", "building": "architecture/pont-du-gard",
        "_about": "Honey Vers limestone in big dry-laid blocks; the slopes bare rock.",
        "stone": {"color": "#d8c79d", "accent": "#b9a678", "pat": "ashlar"},
@@ -142,5 +142,5 @@ fin = {"name": "Pont du Gard", "building": "architecture/pont-du-gard",
                  {"parts": ["cutwater"], "pattern": "stone/rusticated", "palette": "travertine"},
                  {"surface": "floor", "pattern": "stone/ashlar", "palette": "limestone"},
                  {"surface": "wall", "pattern": "stone/rusticated", "palette": "travertine"}]}
-open(os.path.join(ROOT, "assets/finishes/pont-du-gard.json"), "w").write(json.dumps(fin, indent=1) + "\n")
+write_json("assets/finishes/pont-du-gard.json", fin)
 print("pont du gard:", len(parts), "parts; top", round(TOPY, 2), "lower tier", round(X1[0], 1), round(X1E, 1), "L", round(L1, 1), "extra bays", round(bw, 1), round(be, 1))

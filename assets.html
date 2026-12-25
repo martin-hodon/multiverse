@@ -202,7 +202,7 @@ import { createGame, GAMES, GAME_FOR, createWatchers } from "./sports.js";
 import { createFireworks, FIREWORK_KINDS } from "./fireworks.js";
 import { playerKind, sportKit, goalsMesh, ballMesh, propMesh, linesMesh, LEISURE, rollBall } from "./activities.js";
 import { setClothesNow } from "./clothes.js";   // CLOTHES: a garment or a component shown on the body it is cut for
-import { archAssembly, archMesh, plainStone, itemObject } from "./architecture.js";
+import { archAssembly, archMesh, plainStone, itemObject, paintGeometry } from "./architecture.js";
 import { buildItem, pickKit } from "./items.js";   // ITEMS: a sword, a shield, a tool, a chair -- built from its definition, its grip shown
 import { createTools, handIndex } from "./tools.js";   // KITS: what a kind of person carries, in their hands as the game puts it there
 import { faceGeometry, faceMaterial, hairFaceParams, SHADE, HAIR_SHEEN } from "./heads.js";
@@ -1075,31 +1075,48 @@ function buildPlant(path, def) {
     setFlowerLook(name, def);
     mesh = new THREE.Group();
     let tris = 0;
-    for (let v = 0; v < 4; v++) {
-      const g = flowerGeometry(name, v), m = new THREE.Mesh(g, flowerMaterial());
-      m.position.x = (v - 1.5) * .35; m.rotation.y = v * 1.9; mesh.add(m);
+    // (side by side .35 m apart; a kind metres across -- a giant water lily's pads -- spaced by its width, so they don't overlap)
+    const gs = [0, 1, 2, 3].map((v) => flowerGeometry(name, v));
+    const wide = Math.max(...gs.map((g) => { g.computeBoundingBox(); const b = g.boundingBox; return Math.max(b.max.x - b.min.x, b.max.z - b.min.z); }));
+    const gap = wide > 1.5 ? wide * 1.05 : .35;
+    gs.forEach((g, v) => {
+      const m = new THREE.Mesh(g, flowerMaterial());
+      m.position.x = (v - 1.5) * gap; m.rotation.y = v * 1.9; mesh.add(m);
       tris += g.index.count / 3;
-    }
+    });
     stand.add(mesh);
     return { label: (def._about ?? name).split(":")[0], stats: `4 plants · ${Math.round(tris / 4)} triangles each · drawn larger than life (plants/flowers.js BLOOM)` };
   }
-  const bush = name === "bush", S = speciesDef(def);
+  const bush = name === "bush", S = speciesDef(def), climb = S.habit === "climber";
   plantSeason();
   plantField = createPlantField(stand, { species: { [bush ? "bush" : name]: S } });
   const kinds = bush ? ["bush", ...def.fruits.slice(0, 4).map((f) => "bush:" + f.name)] : [name, name, name];
   const added = [];
   for (let i = 0, seed = 0; i < kinds.length; i++) {
     let h, s;   // (a tree: the seeds that give variants 0, 1, 2 in turn)
-    do h = plantField.add(kinds[i], 0, 0, 0, { yaw: i * 2.1, seed: s = seed++ }); while (!bush && h.variant !== i && seed < 64);
+    do h = plantField.add(kinds[i], 0, 0, 0, { yaw: climb ? 0 : i * 2.1, seed: s = seed++ }); while (!bush && h.variant !== i && seed < 64);
     added.push({ ...h, seed: s });
   }
   plantField.clear();
-  const gap = Math.max(...added.map((h) => h.info.crown)) * 2.1 + 1;
-  added.forEach((h, i) => plantField.add(kinds[i], (i - (kinds.length - 1) / 2) * gap, 0, 0, { yaw: i * 2.1, seed: h.seed }));
+  // (a CLIMBER -- ivy, wisteria, grapevines, a rose, a clematis -- faces the eye on its own support, side by side: grow.js supportOf's parts, drawn here
+  //  in the architecture's materials; in the world a building's wall would be its support -- docs/plants.md)
+  const gap = climb ? Math.max(...added.map((h) => h.info.support.w)) + 1.2 : Math.max(...added.map((h) => h.info.crown)) * 2.1 + 1;
+  added.forEach((h, i) => plantField.add(kinds[i], (i - (kinds.length - 1) / 2) * gap, 0, 0, { yaw: climb ? 0 : i * 2.1, seed: h.seed }));
   plantField.build();
   const H = Math.max(...added.map((h) => h.info.height)), W = gap * kinds.length;
   mesh = new THREE.Mesh(new THREE.BoxGeometry(W, H, gap), new THREE.MeshBasicMaterial());   // (the row's bounds, for framing it)
-  mesh.position.y = H / 2; mesh.visible = false; stand.add(mesh);
+  mesh.position.y = H / 2; mesh.visible = false;
+  if (climb) {   // (the supports and the bounds one group: let go together)
+    const bounds = mesh;
+    mesh = new THREE.Group(); mesh.add(bounds);
+    // (a trellis's slats turned in its plane -- `rz`; a vineyard's wires grey)
+    added.forEach((h, i) => { for (const q of h.info.support.parts) {
+      const wire = q.mat === "wire", g = paintGeometry(new THREE.BoxGeometry(...q.s), q.mat === "wall" ? 0xa09482 : wire ? 0x8a8c8e : 0x76644e, q.mat === "wall" ? 0x6e655a : wire ? 0x5c5e60 : 0x5a4028);
+      const m = new THREE.Mesh(g, q.mat === "wall" ? archMaterial(undefined, "brick") : woodMaterial());
+      m.position.set(q.c[0] + (i - (kinds.length - 1) / 2) * gap, q.c[1], q.c[2]); m.rotation.z = q.rz ?? 0; mesh.add(m);
+    } });
+  }
+  stand.add(mesh);
   const K = plantField.kinds.get(bush ? "bush" : name);
   const lv = K.variants.map((V) => V.geo.map((parts) => parts.reduce((t, [, a]) => t + a.tris, 0)));
   const per = lv.map((l, v) => `${l.join(" / ")}`).join(" · ");

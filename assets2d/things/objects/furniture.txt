@@ -1,0 +1,720 @@
+# FURNITURE. Kinds: case (a box of boards with feet), doors, drawer-fronts, table-corner, chair-corner, bed-corner
+
+# ---- cupboards and chests
+armoire : case "Armoire" walnut+8 w 104 h 130
+  @note carved French cupboard with a bonnet top
+  @3d items/furniture/armoire
+  doors: doors w 90 h 88 arch 1 at 0,-76
+  drawer: drawer-fronts n 1 w 92 h 24 at 0,-16
+  bonnet: blob -58,-128! -30,-134 0,-152 30,-134 58,-128! color+8
+  shell: leaf 13,7 color+24 around 5 by 1,0 fan 130 at 0,-131 thick 1.4
+bookcase : case "Bookcase" walnut+6 w 100 h 142
+  @3d items/furniture/bookcase
+  inside: box 88,124 color-34 at 0,-70
+  books: book-row n_ 9 w 8.4 seed_ i*9+2 size 1,.44 x 4 step 0,31 at 0,-101
+  shelf: box 90,5 color+10 x 4 step 0,31 at 0,-99
+cabinet : case "Cabinet" crimson w 90 h 118
+  @note Chinese lacquered cabinet with brass fittings
+  @3d items/furniture/chinese-cabinet
+  @fit .95
+  cornice color ebony
+  foot color ebony
+  plinth: box 92,10 ebony at 0,-2
+  doors: doors w 82 h 96 knobs gold at 0,-60
+  hinge: box 7,12 gold x 2 step 0,64 at 38,-92 mirror thick 1.6
+  diamond: ngon 9 4 gold at 20,-34 mirror
+  plate: oval 19 gold at 0,-66 shine
+  lock: box 7,20 gold-14 round 3 at 0,-66
+cassone : case "Cassone" mahogany w 136 h 74 deep 32 foot_h 12
+  @note painted and gilded Italian marriage chest
+  @3d items/furniture/cassone
+  foot 24,20 gold round 5
+  foot-far 24,20 gold-20 round 5
+  frame: box 132,60 gold round 1 at 0,-34
+  panel: view at 0,-34
+    frame: box 108,48 day
+    hill: blob -60,12! -20,2 20,8 60,-2! 60,30! -60,30! grass
+    tree: tree-round at -30,14 size .55
+    house: box 20,18 cream at 22,2
+    roof: poly 8,-6 22,-18 36,-6 roof_tile
+    lady: poly 0,0 5,18 both rose at -4,-2
+    face: oval 3 skin2 at -4,-4
+chest : case "Chest" oak-6 w 130 h 62 deep 32 foot_h 0 board 0
+  @note plank chest with iron bands
+  @3d items/furniture/plank-chest
+  mark planks: planks color-24 3 on side
+  mark board: line -80,-41 80,-41 color-26 2 on front
+  mark board: line -80,-20 80,-20 color-26 2 on front
+  band: box 10,62 iron at 42,-31 mirror
+  band-top: poly -5,0 5,0 37,-19 27,-19 iron+8 x 2 step 84,0 at -42,-62
+  rivet: oval 2 steel x 3 step 0,24 at 42,-55 mirror
+  hasp: box 11,20 iron round 2 at 0,-52
+  lock: padlock at 0,-24 size 0.161
+chest-of-drawers : case "Chest of drawers" mahogany+4 w 124 h 100 deep 30
+  @3d items/furniture/chest-of-drawers
+  drawers: drawer-fronts n 4 w 114 h 90 at 0,-46
+  dish: oval 16,4 cream at 24,-111
+cupboard : case "Cupboard" mix(mint;grey;.55) w 104 h 112 deep 30
+  @note a simple painted cupboard
+  @3d items/furniture/cupboard
+  doors: doors w 96 h 96 knobs cream at 0,-52
+  jug: group at -20,-118 size .9
+    ear: ring 8,5 cream at 12,-16
+    body: blob 6,-30! 5,-24 13,-10 9,2! both cream shaded
+display-cabinet : case "Display cabinet" mahogany w 86 h 132 deep 26
+  @note glass-fronted vitrine
+  mark pane: poly 45,-10 66,-22 66,-134 45,-122 ice-8 on side
+  inside: box 76,112 mix(cream;glass;.5) at 0,-62
+  plate: oval 12 white x 2 step 36,0 at -18,-93
+    mark band: ring 10,5 blue
+  jug: blob 5,-24! 4,-18 10,-8 6,0! both teal at -8,-45
+  cup: cup-far at 18,-45 size 1.2
+  bowl: sector 13 180 0 amber at -18,-20
+  bowl: sector 13 180 0 tomato at 18,-20
+  shelf: box 76,4 color+10 x 2 step 0,36 at 0,-79
+  bar: box 6,116 color+8 at 0,-62
+  frame: box 78,114 none edge color+4 thick 5 at 0,-62
+  glint: poly 0,0 9,0 -13,92 -22,92 white fade .2 edge none x 2 step 37,0 at -10,-108
+  knob: oval 3 brass at 0,-62
+dresser : case "Kitchen dresser" oak-4 w 124 h 66 deep 26
+  @note plate rack over cupboards
+  @3d items/furniture/dresser
+  back: box 108,72 color-24 at 10,-116 behind
+  plate: oval 11 white x 8 at -28+mod(i;4)*26,-134+floor(i/4)*24
+    mark band: ring 9.5,5.5 mix(blue;tomato;odd(i+floor(i/4)))
+  rail: box 104,5 color+6 x 2 step 0,24 at 10,-121
+  cup: cup-far x 5 step 21,0 at -32,-79
+  upright: box 8,80 color x 2 step 108,0 at -44,-116
+  roof: slab color+6 w 122 h 7 deep 10 at 8,-150
+  drawers: drawer-fronts n 1 m 3 w 116 h 22 at 0,-50
+  doors: doors w 116 h 36 at 0,-20
+grandfather-clock : group "Grandfather clock"
+  @note longcase clock
+  @3d items/furniture/longcase-clock
+  @stand
+  base: case walnut+4 w 50 h 40 deep 14 foot_h 5
+    mark panel: box 34,24 color-14 on front
+  trunk: slab walnut w 36 h 62 deep 12 at 1,-42
+  door: box 24,48 walnut+10 round 3 at 1,-72
+  window: box 16,38 coal round 7 at 1,-72
+  rod: line 1,-88 1,-66 gold 2
+  bob: oval 6.5 gold at 1,-62 shine
+  head: case walnut+4 w 50 h 48 deep 14 foot_h 0 at 0,-106
+  bonnet: blob -28,-154! -12,-162 0,-168 12,-162 28,-154! walnut+10
+  knob: oval 3.5 gold at 0,-170
+  plate: box 38,38 gold round 2 at 0,-130
+  dial: clock-hours rim cream r 17 hour 3 at 0,-130
+safe : case "Safe" mix(forest;slate;.55) w 100 h 116 deep 28 board 0 foot_h 6
+  @note steel safe with a combination dial
+  door: box 86,102 color+12 round 3 at 0,-58
+    mark line: box 74,90 none edge gold thick 1.6 round 3
+  hinge: box 7,14 steel x 2 step 0,64 at -46,-90
+  dial: oval 17 iron at 0,-74
+    mark tick: line 0,-16 0,-12 white 1.6 x 12 spin 30
+  knob: oval 6 steel at 0,-74 shine
+  spoke: limb 0,0 13,0 steel 5 around 3 by 0,0 first -90 at 0,-32
+  hub: oval 5 steel at 0,-32
+strongbox : case "Strongbox" walnut-6 w 106 h 58 deep 26 foot_h 0 board 0
+  @note iron-bound box with a big lock
+  @3d items/furniture/strongbox
+  band: box 9,58 iron at 48,-29 mirror
+  band-mid: box 9,58 iron at 22,-29 mirror
+  rail: box 106,8 iron x 2 step 0,50 at 0,-54
+  band-top: poly -5,0 5,0 31,-16 21,-16 iron+10 x 2 step 96,0 at -48,-58
+  plate: box 30,28 iron+12 round 2 at 0,-32
+  hole: oval 3.4 black at 0,-35
+  slot: line 0,-34 0,-26 black 3
+  ring: ring 8,5 steel at 66,-36 size .7,1
+wardrobe : case "Wardrobe" oak w 100 h 146 deep 20 foot_h 0
+  @note front view
+  @3d items/furniture/plain-wardrobe
+  plinth: slab color-6 w 106 h 9 deep 22 at -1,2
+  doors: doors w 90 h 102 at 0,-84
+  drawer: drawer-fronts n 1 w 92 h 24 at 0,-20
+writing-bureau : case "Writing bureau" mahogany w 108 h 128 deep 22
+  @note slant front let down to show the pigeonholes
+  @3d items/furniture/bureau
+  inside: box 94,36 color-26 at 0,-104
+    mark hole: box 13,14 color-60 x 12 at (mod(i;6)-2.5)*15,(floor(i/6)-.5)*17 edge color+6 thick 1.4
+  drawers: drawer-fronts n 3 w 98 h 72 at 0,-38
+  flap: slab color+8 w 118 h 8 deep 26 at -10,-72
+  blotter: poly -44,-81 34,-81 48,-90 -30,-90 forest
+  sheet: poly -14,-82 12,-82 20,-88 -4,-88 paper thick 1.4
+  pen: line 22,-82 32,-94 cream 3
+bedside-table : case "Bedside table" oak-4 w 78 h 78 deep 18
+  drawer: drawer-fronts n 1 w 70 h 24 at 0,-58
+  inside: box 66,38 color-34 at 0,-24
+  books: book-row n_ 4 w 6.4 size 1,.32 at -14,-6
+  lamp: table-lamp at 10,-89 size .3
+
+# ---- tables, benches, stools
+bench : table-corner "Bench" w 150 high 54 deep 22 apron 0 board 11
+  @3d items/furniture/bench
+  rail: box 116,6 wood-14 at 4,-22 under leg
+  leg turn 14-i*28 at -58,-46
+  leg-far turn 12-i*24
+coffee-table : table-corner "Coffee table" w 150 high 54 deep 40 board 8 inset 16
+  @3d items/modern/furniture/coffee-table
+  leg turn 12-i*24 at -62,-50
+  leg-far turn 10-i*20
+  shelf: slab wood-10 w 120 h 5 deep 26 at 0,-18
+  book: box 24,5 mix(navy;amber;i) x 2 at -28,-27-i*5
+  cup: group at -30,-68
+    body: box 13,14 tomato round 2
+    rim: oval 6.5,2 tomato-30 at 0,-7
+  sheet: poly -14,6 18,6 26,-6 -4,-6 cream at 30,-66
+desk : table-corner "Desk" w 150 high 76 deep 28 inset 7
+  @3d items/modern/furniture/desk
+  drawer: box 58,12 wood+8 at -34,-61
+  knob: oval 2.6 brass at -34,-61
+  chest: slab wood-6 w 52 h 68 deep 26 at 48,0
+  drawers: drawer-fronts n 3 w 50 h 66 color wood at 48,-34
+  book: box 26,6 navy+16 at -40,-87
+  lamp: desk-lamp forest+10 at 31,-85 size 0.278
+    no light
+dining-table : table-corner "Dining table" walnut w 160 high 74 deep 28 legs leg-turned girth 12
+  @3d items/modern/furniture/dining-table
+  bowl: fruit-bowl at 6,-84 size .9
+  candle: group at 6,-84
+    foot: oval 6,2.4 brass at 44,0 mirror
+    candle: candle-burning len 14 w 4 glow_r 0 flame_h 10 at 44,-1 mirror
+stool : group "Stool"
+  @3d items/furniture/stool
+  @stand
+  with wood oak
+  leg: limb 0,-84,9 0,0,8 wood-20
+  leg: limb 30,-84,10 42,0,8 wood-6 mirror
+  edge: oval 48,14 wood-10 at 0,-82
+  seat: oval 48,14 wood+8 at 0,-88
+    mark ring: ring 48,42 wood-8 size .7,.2
+    mark ring: ring 26,21 wood-8 size .7,.2
+table : table-corner "Table" w 150 high 84 deep 34 girth 12
+  @3d items/furniture/plain-table
+washstand : table-corner "Washstand" mahogany w 124 high 76 deep 28 legs leg-turned apron 26 girth 12
+  @note marble-topped stand with a basin and jug
+  @3d items/furniture/washstand
+  back: poly -62,-76 62,-76 62,-104 -62,-104 wood at 17,-16 behind
+  board: slab wood+8 w 108 h 5 deep 20 at 4,-20 under leg
+  drawer: box 58,16 wood+8 at 0,-52
+  knob: oval 3 brass at 0,-52
+  top color marble
+  bowl: blob 28,-20! 22,-6 10,2! both marble shaded at -6,-80
+  rim: oval 28,6 marble-8 at -6,-100
+  jug: vessel-round ivory mouth 8 high 48 at -4,-102
+    body 9,-48! 7,-36 16,-18 10,2
+    mark band: box 60,5 blue at 0,-26 on body
+    ear: limb 8,-44,4 20,-40,4 20,-24,4 14,-14,4 ivory-6 behind
+  towel: poly 0,0 16,-8 16,38 2,48 ivory at 68,-78
+workbench : table-corner "Workbench" w 156 high 76 deep 34 board 12 girth 16 apron 12
+  @note with a vice on the front
+  @3d items/furniture/workbench
+  shelf: slab wood-6 w 130 h 6 deep 24 at 2,-16
+  plank: limb -40+i*8,-30-i*5 40+i*8,-30-i*5 wood+6 5 flat x 3
+  vice: box 28,28 walnut at -60,-58
+  screw: oval 7 iron at -60,-52
+  bar: limb -78,-42 -46,-42 steel 5
+  mallet: group at -20,-86 turn 82
+    handle: limb 0,0 0,-34 pine 5
+    head: box 22,13 walnut
+  plane: slab walnut w 34 h 9 deep 8 at 30,-78
+  knob: oval 4,3 walnut-10 at 34,-92
+pouffe : group "Pouffe"
+  @stand
+  with cloth mix(tan;terracotta;.5)
+  body: blob 58,-74! 64,-50 62,-18 44,4 0,10 both cloth shaded
+    mark seam: line (i-3)*17,-84 (i-3)*20,-36 (i-3)*15,16 cloth-24 2 x 7
+  top: oval 58,16 cloth+12 at 0,-74
+  button: oval 4 cloth-30 at 0,-74
+footstool : table-corner "Footstool" walnut w 120 high 34 deep 34 legs leg-turned girth 11 board 8
+  cushion: slab crimson w 124 h 28 deep 38 at 0,-32
+    front round 9
+    top round 6
+curule-seat : group "Curule seat"
+  @note Roman folding X-legged stool, front view
+  @3d items/furniture/curule-seat
+  @stand
+  with color ivory
+  leg: limb -58,-4,9 0,-44,11 58,-90,8 color-14
+  leg: limb 58,-4,9 0,-44,11 -58,-90,8 color
+  foot: oval 15,5 gold at 58,0 mirror
+  boss: oval 7 gold at 0,-46
+  knob: oval 9 gold at 58,-90 mirror
+  seat: box 116,22 crimson-10 round 7 at 0,-86
+  top: poly -58,-90 58,-90 50,-106 -50,-106 crimson+4 round 4
+
+# ---- chairs
+chair : chair-corner "Chair" pine w 62 high 54 back 66 deep 22
+  @3d items/furniture/plain-chair
+dining-chair : chair-corner "Dining chair" walnut seat_c sand w 62 high 52 back 78 deep 22 slats 1
+  @3d items/modern/furniture/dining-chair
+  bar: box 6,64 wood-4 x 4 at (i-1.5)*13+22,-104 under rest
+high-chair : chair-corner "High chair" pine w 44 high 96 back 52 deep 14
+  @3d items/modern/household/high-chair
+  leg turn 8-i*16
+  leg-far turn 6-i*12
+  rung at 0,-34
+  step: slab wood w 64 h 5 deep 8 at 0,-40
+  tray: slab ivory w 84 h 7 deep 18 at 2,-104
+  plate: oval 8,2.6 tomato at 24,-117
+windsor-chair : chair-corner "Windsor chair" walnut w 66 high 54 deep 12 slats 0
+  @3d items/furniture/windsor-chair
+  no post
+  rod: limb 0,0,5 (i-2.5)*5,-60-sin(18+i*28.8)*14,4 wood x 6 at (i-2.5)*9+12,-60
+  hoop: line -20,-60 -26,-104 -12,-134 12,-142 36,-134 50,-104 44,-60 wood+4 7
+  seat: blob -40,-52 -24,-64 36,-66 48,-56 34,-46 -26,-44 wood+8 shaded at 0,0
+  leg turn 10-i*20
+  leg-far turn 8-i*16
+fauteuil : group "Fauteuil"
+  @note French rococo armchair
+  @3d items/furniture/fauteuil
+  @stand
+  with wood ivory, cloth sky-14
+  leg-far: leg-curved wood-14 len 44 girth 8 at -22,-52
+  leg-far: leg-curved wood-14 len 44 girth 8 at 40,-52 flip
+  back: blob 0,-150 30,-144 38,-118 32,-60! both wood at 8,0
+    mark field: blob 0,-140 22,-134 28,-114 25,-70! both cloth edge wood-40 thick 1.6
+    mark star: ngon 3 4 white x 12 at -20+mod(i;4)*13+odd(floor(i/4))*6,-128+floor(i/4)*20 fade .49
+  crest: leaf 14,8 gold around 3 by 0,0 fan 120 at 8,-148
+  leg: leg-curved wood len 50 girth 9 at -36,-50
+  leg: leg-curved wood len 50 girth 9 at 36,-50 flip
+  seat: slab cloth w 82 h 12 deep 12 at -2,-54
+  rail: blob -44,-54! 40,-54! 38,-44 0,-38 -42,-44 wood
+  arm: limb -40,-60,7 -48,-84,7 -30,-94,7 wood
+  arm: limb 48,-64,7 56,-88,7 44,-98,7 wood
+  pad: box 22,9 cloth round 4 at -38,-95
+  pad: box 22,9 cloth round 4 at 50,-99
+klismos : group "Klismos"
+  @note side view, facing right; ancient Greek
+  @3d items/furniture/klismos
+  @stand
+  with wood mix(oak;mahogany;.5)
+  leg-far: limb 10,-58,8 24,-26,8 56,0,6 wood-24 at 10,-3
+  leg-far: limb -26,-58,8 -38,-26,8 -60,0,6 wood-24 at 12,-3
+  leg: limb -30,-60,10 -36,-28,9 -66,0,7 wood
+  leg: limb 26,-60,10 38,-28,9 72,0,7 wood
+  seat: slab straw-6 w 60 h 8 deep 8 at 0,-62
+  rail: box 62,8 wood at 0,-58 round 2
+  post: limb -28,-58,8 -22,-92,8 -38,-124,8 wood
+  rest: limb -66,-132,10 -44,-130,15 -20,-114,16 wood+6
+rocking-chair : group "Rocking chair"
+  @note side view, facing right
+  @stand
+  with wood mix(oak;mahogany;.5)
+  rocker-far: limb -48,-20,7 0,-2,8 76,-24,7 wood-24
+  post-far: limb -14,-54,7 -34,-134,7 wood-24
+  leg-far: limb 50,-60,7 54,-8,7 wood-24
+  spindle: line (i-2)*5-26,-60 (i-2)*5-46,-132 wood-8 4 x 5
+  crest: poly -72,-134 -40,-150 -36,-138 -66,-122 wood+4 round 3
+  post: limb -40,-6,8 -40,-60,9 -62,-130,8 wood
+  seat: slab wood+6 w 72 h 8 deep 16 at -4,-54
+  leg: limb 28,-54,8 32,-4,8 wood
+  rung: limb -40,-26 32,-26 wood-6 6
+  arm: limb -48,-88,8 40,-88,9 wood+4
+  arm-post: limb 0,-88 0,-60 wood 5 x 4 at -26+i*18,0
+  rocker: limb -82,-24,8 -20,2,9 56,-6,8 wood
+office-chair : group "Office chair"
+  @3d items/modern/furniture/office-chair
+  @stand
+  with cloth navy+8
+  spoke: limb 0,-24 (i-2)*28,-4-abs(i-2)*3 iron-20 8 x 5
+  wheel: oval 7,7 rubber x 5 at (i-2)*30,-1-abs(i-2)*3
+  column: box 9,38 chrome at 0,-42
+  collar: box 16,8 iron at 0,-64
+  arm: limb 34,-72 50,-74 50,-96 iron-20 7 mirror
+  pad: box 26,8 iron-20 round 3 at 48,-98 mirror
+  seat: slab cloth w 76 h 14 deep 14 at -4,-70
+  back: blob 0,-164 34,-162 44,-150 40,-100 30,-92 0,-90 both cloth shaded at 2,0
+    mark fold: line -30,-126 0,-120 30,-126 cloth+14 2.4
+settle : case "Settle" walnut w 146 h 62 deep 24 board 0 foot_h 0
+  @note high-backed wooden bench with arms and a chest seat
+  @3d items/furniture/settle
+  back: box 146,90 color-6 at 14,-104 behind
+  top: slab color+4 w 154 h 8 deep 8 at 14,-148
+  backpanel: box 40,56 color-16 x 3 step 46,0 at -32,-108 edge color-40 thick 1.8
+  seat: slab color+8 w 146 h 7 deep 24 at 0,-56
+  panel: box 60,40 color-8 at 34,-26 mirror edge color-40 thick 1.8
+  arm: blob -8,-56! -8,-92 6,-118 20,-122! 20,-66! color at 78,0
+  arm: blob -8,-56! -8,-92 6,-118 20,-122! 20,-66! color at -72,0
+  scroll: oval 9,6 color+10 x 2 step 150,0 at -72,-98 turn -30
+throne : group "Throne"
+  @note straight front
+  @3d items/furniture/throne
+  @stand
+  with metal gold, cloth crimson
+  step: box 170,14 stone at 0,-7
+  step: box 134,12 stone+12 at 0,-20
+  carpet: box 100,8 cloth at 0,-14
+  back: blob 0,-176! 14,-158 42,-146 42,-40! both metal shaded
+  field: blob 0,-150 24,-138 30,-124 30,-50! both cloth
+    mark quilt: mesh cloth-14 4 1.2
+  ruby: oval 6 red at 0,-164 shine
+  jewel: oval 6 blue at 40,-150 mirror
+  seat: box 86,16 cloth+8 round 6 at 0,-62
+  base: box 90,34 metal at 0,-41
+    mark swag: line -38,-10 0,8 38,-10 metal-30 2.4
+    mark gem: oval 5 green at 0,2
+  arm: box 16,66 metal at 50,-58 mirror
+  cap: box 24,9 metal+10 round 3 at 50,-92 mirror
+  ball: oval 9 metal at 50,-104 mirror shine
+wheelchair : group "Wheelchair"
+  @note side view, facing right
+  @3d items/modern/furniture/wheelchair
+  @stand
+  with frame_c blue
+  wheel-far: ring 54,48 rubber+14 at 8,-54
+  fork: limb 34,-88,6 48,-22,6 62,-24,5 frame_c
+  leg: limb 40,-92,6 58,-30,6 74,-28,6 frame_c
+  footrest: box 26,6 black at 76,-26 round 2
+  caster: wheel r 10 at 58,-10
+  post: limb -34,-84,7 -42,-150,7 frame_c
+  back: poly -40,-148 -28,-150 -24,-92 -36,-92 navy round 3
+  handle: limb -58,-156 -40,-152 black 10
+  seat: box 80,11 navy round 3 at 4,-92
+  arm-post: limb 32,-94 32,-116 frame_c 6
+  arm: box 62,8 black round 4 at 6,-118
+  wheel: bike-wheel r 56 at -8,-56
+  push: ring 47,44 steel at -8,-56 edge none
+  hub: oval 6 steel at -8,-56
+school-desk : group "School desk"
+  @note Victorian combined desk: bench and sloped desk on cast-iron ends, seen from the side
+  @stand
+  with metal iron-10, wood oak
+  runner-far: limb -50,-14 80,-14 metal+20 7
+  leg-far: limb 20,-70,7 40,-50,7 66,-16,7 metal+20
+  post-far: limb -44,-110,7 -40,-60,7 metal+20
+  slat: poly -70,-90 -42,-104 -42,-94 -70,-80 wood x 2 step 0,-22
+  seat: slab wood+6 w 60 h 7 deep 18 at -42,-62
+  box: poly -4,-84 50,-84 50,-54 -4,-54 walnut
+  lid: poly -10,-88 60,-88 90,-108 18,-108 wood+8
+  edge: box 70,6 wood-8 at 25,-86
+  ink: oval 5,3 white at 66,-103
+  pencil: line 22,-96 40,-100 red 3
+  post: limb -72,-100,8 -72,-60,8 -56,-40,8 -80,-2,8 metal
+  leg: limb -60,-38,8 -20,-24,8 14,-54,8 40,-30,8 34,-2,8 metal
+  runner: limb -84,0 58,0 metal 8
+
+# ---- to sit and lie on
+armchair : armchair-full "Armchair" teal-6
+  @3d items/modern/furniture/armchair
+  leg: box 7,12 walnut at 24,-2 mirror
+  back: blob 0,-62 22,-61 27,-50 24,-18! both cloth-4 shaded 10 at 0,0
+  fold: line -8,-56 -7,-46 cloth-26 1.4 mirror
+  armrest: group at 27,-17 mirror
+    body: box 13,30 cloth
+    roll: oval 8 cloth+10 at 0,-15
+    ring: oval 3 cloth-16 at 0,-15
+sofa : sofa "Sofa" rust+6 each 26
+  @3d items/modern/furniture/sofa
+  @stand
+  leg: box 6,10 walnut at w/2+2,-1 mirror
+  back: box w+4,36 cloth-8 round 7 at 0,-36
+  armrest: group at w/2+6,-18 mirror
+    body: box 13,28 cloth
+    roll: oval 8 cloth+12 at 0,-14
+chaise-longue : group "Chaise longue"
+  @note side view
+  @stand
+  with cloth violet-10, wood walnut
+  leg-far: leg-curved wood-24 len 38 girth 8 x 2 step 104,0 at -38,-42
+  leg: leg-curved wood len 44 girth 9 at -60,-44
+  leg: leg-curved wood len 44 girth 9 at 78,-44 flip
+  back: limb -56,-52,24 -66,-92,22 -56,-128,12 cloth
+  seat: box 154,24 cloth+4 round 8 at 14,-60
+    mark tuft: oval 1.8 cloth-26 x 9 at -64+i*16,-4 edge none
+  bolster: limb -46,-104,22 -26,-72,22 cloth+12
+  button: oval 5 gold at -36,-88
+  rail: box 156,8 wood at 14,-46 round 2
+roman-couch : group "Roman couch"
+  @note a dining couch (lectus) with a curved head-end (fulcrum)
+  @3d items/furniture/roman-couch
+  @stand
+  with wood walnut
+  leg-far: leg-turned brass-24 len 50 girth 13 x 2 step 118,0 at -50,-52
+  mattress: slab cream w 140 h 18 deep 34 at 4,-56
+    mark strip: box 7,60 crimson x 5 at -50+i*25,-70 on front
+  throw: slab violet w 48 h 28 deep 30 at 40,-46
+  end: limb -66,-54,16 -62,-78,14 -72,-104,14 -58,-118,18 wood
+  boss: oval 7 brass x 2 at -58+i*-16,-118+i*46
+  bolster: limb -48,-88,20 -26,-96,20 crimson
+  rail: box 150,12 wood at 2,-52
+  leg: leg-turned brass len 50 girth 14 x 2 step 118,0 at -60,-48
+egyptian-bed : group "Egyptian bed"
+  @note side view: lion legs on drums, a footboard and a separate headrest
+  @3d items/furniture/egyptian-bed
+  @stand
+  with metal gold
+  leg-far: limb 0,-50,16 2,-26,8 -2,-2,12 metal-24 x 2 step 108,0 at -34,-8
+  footboard: slab ebony w 9 h 62 deep 16 at 70,-44
+    mark inlay: box 8,9 mix(teal;gold;odd(i)) x 5 at 0,-8-i*11 on front
+  mattress: slab linen w 142 h 8 deep 16 at 0,-60
+  rail: slab metal w 146 h 10 deep 16 at 0,-52
+    top none edge none
+  leg: group x 2 step 108,0 at -48,-46
+    thigh: blob -14,-4! 14,-4! 12,14 6,34 -6,34 -10,14 metal shaded
+    paw: blob -8,30 6,30 16,40 14,44! -8,44! metal
+    drum: box 24,8 metal-14 at 2,48
+  headrest: group at -40,-68
+    foot: box 26,5 wicker+20
+    post: box 6,16 wicker+20 at 0,-9
+    curve: limb -22,-30,4 0,-16,7 22,-30,4 wicker+20
+bathtub : group "Bathtub"
+  @note claw-foot tub
+  @3d items/furniture/bathtub
+  @stand
+  with enamel white
+  claw: limb 44,-30,14 52,-14,10 44,-2,10 gold mirror
+  claw: limb 58,-34,12 66,-18,9 60,-6,9 gold mirror
+  body: blob 88,-94! 82,-60 62,-28 30,-22 0,-20 both enamel shaded
+  rim: oval 90,16 enamel+10 at 0,-96
+  inside: oval 82,12 enamel-16 at 0,-96 thick 1.8
+    mark water: oval 78,11 water+20 at 0,4
+  foam: oval 6 white x 7 at -34+i*7+floor(i/4)*30,-94-odd(i)*5 thick 1.4
+  tap: group at -76,-100
+    pipe: limb -10,4 -10,-22 10,-22 10,-12 chrome 8
+    cross: limb -20,-26 0,-26 chrome 6
+bed : bed-corner "Bed" oak-6 cover blue deep 56 head_h 100
+  @note double bed, headboard at the left
+  @3d items/modern/furniture/bed
+bunk-bed : group "Bunk bed"
+  @note two beds stacked, ladder at the foot
+  @3d items/modern/household/bunk-bed
+  @stand
+  with wood oak
+  post-far: box 10,150 wood-22 x 2 step 126,0 at -40,-104
+  low: bed-corner len 130 deep 34 head_h 44 foot_h 44 cover tomato
+  high: bed-corner len 130 deep 34 head_h 44 foot_h 44 at 0,-80
+  guard: box 86,8 wood+8 at -22,-138
+  post: box 11,152 wood+4 round 2 x 2 step 130,0 at -65,-76
+  ladder: group at 98,0 turn 6
+    side: limb 0,0 0,-106 wood 7 x 2 step 22,0 at -11,0
+    rung: limb -11,0 11,0 wood+8 5 x 6 step 0,-17 at 0,-12
+four-poster : bed-corner "Four-poster bed" walnut cover straw head_h 74 foot_h 44
+  @note posts, canopy and drapes
+  @3d items/furniture/four-poster
+  curtain-far: poly 0,-140 30,-140 22,-40 4,-40 crimson-20 at -44,-22 under headboard
+  post-far: box 7,150 wood-20 x 2 step 140,0 at -26,-100 under headboard
+  post-high: box 9,146 wood x 2 step 140,0 at -70,-73
+  drape: blob 0,-140! 34,-140! 28,-110 10,-74 16,-10! -2,-10! crimson at -72,0
+  drape: blob 0,-140! 34,-140! 28,-110 10,-74 16,-10! -2,-10! crimson at 74,0 flip
+  tie: oval 7,5 gold x 2 step 136,0 at -66,-74
+  valance: box 152,20 crimson at 0,-136 scallop 5,9
+  canopy: slab wood+4 w 156 h 14 deep 46 at 0,-144
+futon : group "Futon"
+  @note Japanese floor bed on a tatami mat
+  @3d items/furniture/futon
+  @stand
+  mat: slab olive w 176 h 8 deep 60
+    top moss+40
+  futon: slab cream w 150 h 14 deep 48 at 0,-14
+  cover: poly -20,-12 78,-12 78,-30 120,-56 28,-56 -20,-30 blue+6 round 4
+    mark dot: spots white 5 2.4
+  fold: poly -34,-12 -18,-12 -18,-30 30,-56 12,-56 -34,-30 blue+40 round 4
+  pillow: limb -50,-36 -26,-50 tan 17
+hammock : group "Hammock"
+  @note a net slung between two posts
+  @3d items/furniture/hammock
+  @stand
+  post: box 13,140 walnut at 88,-70 mirror
+  cap: box 18,6 walnut+8 round 2 at 88,-140 mirror
+  string: line 84,-118 50+i*8,-92 straw-14 1.6 x 5 mirror
+  net: blob 62,-92! 40,-52 0,-34 both straw+14
+    mark mesh: mesh straw-20 12 1.4
+  bar: limb 44,-92 74,-92 walnut 7 mirror
+charpai : table-corner "Charpai" oak-14 w 150 high 40 deep 62 legs leg-turned girth 13 board 9 apron 0
+  @note woven rope cot on four turned legs
+  @3d items/furniture/charpai
+  web: poly -68,-32 62,-32 124,-64 -6,-64 straw+20 at -2,-4
+    mark weave: mesh straw-24 14 2
+cot : group "Cot"
+  @note barred baby bed
+  @3d items/modern/household/cot
+  @stand
+  with wood white
+  end-far: box 8,120 wood-14 x 2 step 124,0 at -44,-84
+  bar-far: box 4,80 wood-20 x 12 at -40+i*11,-86 thick 1.4
+  rail-far: box 124,8 wood-14 at 20,-128
+  teddy: teddy at -24,-44 size .8
+  mattress: slab cream w 120 h 10 deep 28 at 0,-38
+  blanket: poly -10,-38 58,-38 58,-50 82,-66 16,-66 -10,-50 amber round 3
+  bar: box 5,82 wood+20 x 11 at (i-5)*10.4,-70 thick 1.6
+  rail: box 122,9 wood+20 round 2 x 2 step 0,88 at 0,-116
+  post: box 11,130 wood+20 round 3 x 2 step 126,0 at -63,-65
+  knob: oval 7 sky x 2 step 126,0 at -63,-132 shine
+cradle : group "Cradle"
+  @note side view, hood at the head
+  @3d items/furniture/cradle
+  @stand
+  with wood mix(oak;mahogany;.35)
+  rocker-far: limb -50,-22,8 20,-6,9 90,-26,8 wood-24
+  inside: poly -58,-90 62,-90 76,-104 -44,-104 wood-34
+  bed: blob -10,-88! 0,-106 40,-110 72,-104 64,-88! pink
+  body: poly -62,-92 62,-92 46,-24 -46,-24 wood shaded
+  end: poly 62,-92 76,-106 58,-36 46,-24 wood-16
+  boss: ngon 14 6 wood+14 at 4,-56
+  dot: oval 3 wood-24 at 4,-56
+  hood: blob -66,-88! -74,-124 -58,-150 -30,-156 0,-146 4,-118! -14,-112 -10,-92! wood+4 shaded
+  mouth: blob -10,-92! -14,-112 4,-118! -12,-136 -34,-126 -40,-92! wood-40
+  leg: box 9,74 wood x 2 step 124,0 at -62,-52
+  rocker: limb -82,-22,9 0,4,11 72,-20,9 wood
+deckchair : group "Deckchair"
+  @note seen from the side, a little from the front
+  @stand
+  with wood oak
+  leg-far: limb -8,-88 82,-2 wood-20 8
+  cloth: blob -36,-150! -4,-160! 30,-96 68,-66 88,-70! 60,-44 20,-62 -10,-96 white shaded
+    mark strip: line -30+i*8,-160 12+i*8,-80 52+i*8,-40 red 4 x 5
+  back: limb -40,-152 56,0 wood 9
+  bar: limb -44,-152 -6,-164 wood+6 9
+  prop: limb -6,-86 -30,-2 wood-10 8
+  front: limb -36,0 76,-84 wood+4 9
+  bar: limb 58,-64 90,-80 wood+6 8
+  back-far: limb -6,-162 26,-108 wood-20 7 behind
+
+# ---- of the bath and the kitchen
+toilet : group "Toilet"
+  @note side view, a little from above
+  @3d items/modern/furniture/toilet
+  @stand
+  with enamel mix(white;sky;.12)
+  side: poly -30,-94 -12,-100 -12,-168 -30,-160 enamel-14
+  tank: box 46,74 enamel at -52,-122
+  lid: slab enamel+20 w 52 h 9 deep 18 at -52,-160
+  flush: oval 8,3 steel at -44,-176
+  foot: blob -32,0! -28,-26 -34,-50 40,-50 14,-24 10,0! enamel shaded
+  bowl: blob -50,-82! 52,-82! 48,-56 24,-36 -20,-34 -44,-52 enamel shaded
+  seat: oval 56,11 enamel+20 at 2,-84
+  hole: oval 46,7 enamel-16 at 2,-85 thick 1.6
+washbasin : group "Washbasin"
+  @note basin on a pedestal
+  @3d items/modern/household/pedestal-basin
+  @stand
+  with enamel mix(white;sky;.12)
+  foot: blob 18,-80! 12,-40 20,0! both enamel-4 shaded
+  bowl: blob 76,-122! 68,-96 34,-78 0,-74 both enamel shaded
+  rim: oval 78,14 enamel+20 at 0,-124
+  inside: oval 60,9 enamel-10 at 0,-122 thick 1.8
+  plug: oval 6,2.4 steel at 0,-118
+  tap: group at 0,-128
+    foot: oval 9,4 chrome
+    pipe: limb 0,0 0,-20 18,-20 18,-12 chrome 7
+    bar: limb -10,-26 10,-26 chrome 6
+sink : case "Kitchen sink" mix(blue;steel;.6) w 144 h 78 deep 38 foot_h 0 board 11
+  @note sink unit with a tap
+  plinth: box 134,10 color-30 at 0,4 behind
+  cornice color cream
+  doors: doors w 132 h 60 knobs steel at 0,-36
+  basin: poly -32,-82 34,-82 58,-100 -8,-100 steel-16
+  plug: oval 5,2 iron at 14,-88
+  groove: line 0,0 -22,17 cream-20 1.6 x 5 step 7,0 at 74,-100
+  tap: limb 26,-102,8 26,-134,8 14,-146,8 2,-136,8 2,-122,7 chrome
+  lever: limb 26,-104 42,-116 chrome 7
+  drop: waterdrop at 2,-110 size .4
+tap : group "Tap"
+  @note chrome tap, front view, with a falling drop
+  with metal chrome
+  flange: box 14,58 metal-6 round 4 at -76,-6
+  pipe: box 30,20 metal-10 at -58,-6
+  body: blob -44,-30! -4,-34 20,-22! 20,12! -4,22 -44,18! metal shaded shine
+  spout: limb 10,-6,24 44,-8,22 58,8,20 58,36,18 metal flat
+  lip: box 24,7 metal-14 round 2 at 58,38
+  stem: box 12,46 metal-14 at -12,-52
+  cross: box 92,13 metal round 6 at -12,-54
+  boss: oval 9 metal-20 at -12,-54
+  blue: oval 4.5 blue at -12,-54 thick 1
+  drop: waterdrop at 58,66 size .8
+  drop: waterdrop at 58,96 size .6
+
+# ---- fire and warmth
+fireplace : group "Fireplace"
+  @note front view: mantel, a fire in a grate
+  @stand
+  with stone_c limestone
+  hearth: box 180,12 stone_c at 0,-4
+  body: box 162,112 stone_c at 0,-64
+  recess: box 102,86 brick-24 at 0,-52
+    mark bricks: bricks brick+10 8 1.4
+  shade: box 102,14 coal at 0,-88 fade .16 edge none
+  fire: fire-logs at 0,-20 size .95
+  grate: line -38,-20 -38,-10! 38,-10! 38,-20 iron 5
+  pilaster: box 22,100 stone_c+16 at 66,-58 mirror
+  frieze: box 162,28 stone_c+10 at 0,-118
+  mantel: box 182,11 stone_c+20 at 0,-136
+  clock: blob 15,-142! 14,-164 0,-174 both walnut
+  dial: clock-hours hour 4 at 0,-158 size 0.152
+  candle: candle-burning len 24 w 6 flame_h 13 glow_r 0 at 70,-144 mirror
+  foot: oval 8,3 brass at 70,-143 mirror
+tiled-stove : group "Tiled stove"
+  @note a tall stove clad in glazed tiles (Kachelofen)
+  @stand
+  with tile_c teal-4
+  foot: slab stone w 116 h 14 deep 24
+  low: slab tile_c w 104 h 66 deep 22 at 0,-14
+  ledge: slab cream w 118 h 7 deep 28 at 0,-80
+  high: slab tile_c w 82 h 62 deep 18 at 4,-87
+  roof: slab cream w 92 h 7 deep 22 at 4,-149
+  tile: box 22,18 tile_c+8 round 2 x 12 at (mod(i;4)-1.5)*25,-26-floor(i/4)*21 thick 1.8
+    mark boss: oval 6 tile_c+34
+  tile: box 23,18 tile_c+8 round 2 x 9 at (mod(i;3)-1)*26+4,-98-floor(i/3)*20 thick 1.8
+    mark boss: oval 6 tile_c+34
+  door: box 34,26 iron round 2 at 0,-32
+  ember: leaf 14,8 flame turn -90 x 3 step 8,0 at -8,-25
+radiator : radiator "Radiator" mix(cream;grey;.25)
+  @note ribbed cast-iron radiator
+  @3d items/modern/household/radiator
+  no wave
+  @stand
+  shade: box 86,3 cream-24 x 2 step 0,40 at 0,-54 edge none
+
+# ---- hung on the wall and stood in the room
+shelf : group "Wall shelf"
+  @note hangs on the wall; no ground shadow
+  with wood oak
+  bracket: blob -6,0! 10,0! 6,16 -2,30! wood-16 at 48,6 mirror
+  board: slab wood w 156 h 9 deep 18 at 0,6
+  books: book-row n_ 4 w 9 size 1,.62 at -48,-3
+  leaning: box 8,38 violet at -22,-22 turn 20
+  plant: house-plant at 14,-3 size 1.2
+  jar: jar sky at 42,-3.1 size 0.227
+  clock: clock-hours hour 4 at 66,-18 size 0.238
+mirror : group "Wall mirror"
+  @note hangs on the wall; no ground shadow
+  @3d items/furniture/wall-mirror
+  with metal gold
+  cord: line -18,-88 0,-104 18,-88 iron 2
+  nail: oval 4 steel at 0,-105
+  crest: leaf 22,12 metal around 3 by 0,0 fan 130 at 0,-80
+  frame: oval 60,84 metal
+  rim: oval 52,76 metal-24
+  glass: oval 47,71 ice
+    mark shade: oval 50,60 ice-10 at 20,24
+    mark glint: line -40,20 14,-70 white 12
+    mark glint: line -34,40 24,-50 white 5
+  bead: oval 2.4 metal+40 around 28 by 0,0 at 57*cos(i*12.86),80*sin(i*12.86) edge none
+  drop: oval 5 metal at 0,87
+folding-screen : group "Folding screen"
+  @note four painted panels standing in a zigzag
+  @3d items/furniture/folding-screen
+  @stand
+  with wood ebony+8
+  panel: group x 4 at (i-1.5)*46,odd(i)*0
+    leaf: poly -23,-150+odd(i)*14 23,-136-odd(i)*14 23,-2-odd(i)*10 -23,-12+odd(i)*10 wood
+      mark paper: poly -17,-140+odd(i)*12 17,-128-odd(i)*12 17,-12-odd(i)*10 -17,-22+odd(i)*10 straw+34-odd(i)*14
+  hill: blob -84,-40 -60,-52 -40,-36 -10,-46 20,-34 50,-50 82,-36 82,-22 40,-28 0,-22 -40,-28 -84,-24 meadow edge none
+  sun: oval 13 tomato at 58,-112 edge none
+  branch: limb -76,-60,5 -44,-86,4 -6,-104,3 walnut
+  branch: limb 8,-74,3 32,-90,4 66,-66,4 walnut
+  blossom: bloom-tiny pink x 7 at -66+i*22,-74-odd(i)*22+(i-3)*2
+  post: limb 0,0 0,-148 wood 7 x 5 at (i-2)*46,odd(i)*-8
+lectern : group "Lectern"
+  @note slanted reading stand with an open book
+  @3d items/furniture/lectern
+  @stand
+  with wood walnut
+  foot: box 92,10 wood at 0,-4 round 2
+  step: box 56,9 wood+6 at 0,-13 round 2
+  post: blob 0,-112! 12,-112! 8,-92 14,-60 8,-34 16,-18! both wood shaded
+  desk: poly -60,-116 60,-116 48,-158 -48,-158 wood
+  book: blob 0,-120! 26,-126 50,-120! 42,-156! 22,-160 0,-154! paper mirror
+    mark line: line 8,-146+i*7 36,-148+i*7 grey 1.8 x 4
+  lip: box 122,8 wood+10 round 2 at 0,-114
+  ribbon: line 0,-120 4,-104 10,-96 red 4

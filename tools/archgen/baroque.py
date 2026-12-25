@@ -16,14 +16,14 @@
 #                                     clerestory, the barrel vault with lunettes, the aisles' lean-to roofs
 # Every number of a component is a param or an expression over its params; the `_x` keys say what x is. Front +z.
 import os, json
+from kit import parts_build, write_json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = lambda rel, doc: open(os.path.join(ROOT, "assets/architecture", rel), "w").write(json.dumps(doc, indent=2) + "\n")
+OUT = lambda rel, doc: write_json(os.path.join("assets/architecture", rel), doc, indent=2)
 TAN = lambda deg: f"(sin({deg} * 0.0174533) / cos({deg} * 0.0174533))"
 
 
 def helm():
-    parts, build = {}, []
-    def add(n, d): parts[n] = d; build.append(n)
+    parts, build, add = parts_build()
     add("foot", {"type": "prism", "plan": {"sides": "sides", "radius": "R * 1.06"}, "height": "footH", "flatRoof": True, "at": [[0, 0, 0, 0]],
                  "courses": [{"y": "footH * 0.55", "h": "footH * 0.45", "out": "R * 0.04", "profile": "cornice"}],
                  "_about": "the moulded foot the first bulb stands on, on the tower's head"})
@@ -75,8 +75,7 @@ def helm():
 
 
 def twin_tower_front():
-    parts, build = {}, []
-    def add(n, d): parts[n] = d; build.append(n)
+    parts, build, add = parts_build()
     HT = "H1 + H2"                                           # the towers' and the centre's two storeys
     door = {"at": 0, "width": "doorW", "sill": 0, "springing": "doorH - doorW / 2", "head": {"profile": "semicircular"},
             "surround": {"head": "pediment", "pediment": "segmental", "keystone": True}}

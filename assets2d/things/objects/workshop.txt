@@ -1,0 +1,201 @@
+# WORKSHOP: tools, fittings and parts of machines.
+
+drill-bit : group "Drill bit"
+  shank: box 14,44 steel-20 at 0,58
+  shaft: poly 11,36 11,-56 0,-74 both steel shaded
+    mark flute: limb -16,30-i*20 16,14-i*20 steel-34 6 x 6
+hook : group "Hook"
+  ring: ring 16,8 iron at 0,-62
+  body: limb 0,-46,14 0,-14,16 30,14,17 22,48,17 -10,54,15 -32,34,11 -30,14,4 iron
+  latch: line -26,22 -2,-14 steel 3
+container : slab "Container"
+  @stand
+  color crimson w 130 h 76 deep 74
+  mark rib: box 5,60 crimson-14 x 9 on front at -54+i*13.5,-38 edge none
+  door: line 78+i*22,-22-i*13 78+i*22,-76-i*13 crimson-34 3 x 3
+  frame: line -65,-8 65,-8 crimson-22 3
+knife : group "Knife"
+  blade: blob -16,-13! 56,-13 88,-5 108,13! 60,15 -16,15! steel shaded
+    mark edge: line -16,12 60,12 108,11 steel+30 4
+  bolster: box 7,28 brass at -18,1
+  handle: blob -20,-11! -60,-12 -92,-8 -96,12 -60,9 -20,11! oak
+    mark rivet: oval 3 brass x 3 at -74+i*20,0 edge none
+blade : knife "Blade"
+  @show blade
+rods : group "Rods"
+  @stand
+  rod: limb -70+i*6,-10-mod(i;3)*12 70+i*6,-60-mod(i;3)*12 steel 9 flat x 6
+  end: oval 5 steel+20 x 6 at -70+i*6,-10-mod(i;3)*12
+  band: limb -20,-14 14,-68 iron 5 flat
+pole : group "Pole"
+  @stand
+  shaft: limb 0,4 0,-190 oak 11 flat shaded
+  knob: oval 9 oak+10 at 0,-194
+  earth: blob -30,6! -18,-6 0,-9 18,-6 30,6! soil
+peg : group "Peg"
+  @stand
+  stake: poly -9,-86 9,-86 9,4 -9,4 oak shaded
+  head: box 24,12 oak+12 round 3 at 0,-90
+  rope: line -9,-62 -50,-84 -96,-116 straw 4
+  loop: limb -11,-62 11,-58 straw 5
+  earth: blob -56,18! -40,0 -12,-6 20,-5 44,2 56,18! grass
+wedge : group "Wedge"
+  @stand
+  side: poly -80,0 60,-52 60,0 oak
+    mark grain oak-20 3
+  top: poly -80,0 60,-52 86,-66 -50,-10 oak+14
+  back: poly 60,0 60,-52 86,-66 86,-14 oak-16
+nozzle : group "Nozzle"
+  hose: limb -100,34,24 -70,30,24 -44,10,24 -30,0,24 green flat
+  collar: box 22,34 brass at -20,0 cogs 1.4,10
+  body: poly -8,-15 40,-8 40,8 -8,15 brass shaded
+  tip: box 9,20 brass-14 at 43,0
+  drop: leaf 60,8 water at 52,0 turn (i-2)*13 x 5
+bearing : group "Bearing"
+  outer: ring 58,46 steel
+  race: ring 46,30 steel-34
+  ball: oval 7.4 chrome around 9 by 38,0 shine
+  inner: ring 30,18 steel+6
+stopper : group "Plug"
+  ring: ring 12,8 steel at 0,-52
+  chain: ring 5,2.6 steel x 8 at 8+i*9,-60-sin(i*24)*22 
+  neck: box 14,14 rubber at 0,-34
+  body: poly 34,-27 24,16 both rubber+6 round 4 shaded
+  rim: box 80,11 rubber round 5 at 0,-26
+spring : group "Spring"
+  back: limb 28,-58+i*20 -28,-48+i*20 steel-26 7 x 6
+  coil: limb -28,-68+i*20 28,-58+i*20 steel 8 x 7
+  end: limb -28,-68 0,-74 steel 8
+  end: limb 28,62 0,66 steel 8
+case : group "Case"
+  @stand
+  back: blob -64,-34! -56,-82 0,-92 56,-82 64,-34! wine
+  lining: blob -56,-36! -48,-74 0,-82 48,-74 56,-36! wine+34 thick 1.6
+  body: box 134,44 wine round 16 at 0,-22 shaded 14
+  specs: group at 0,-46
+    lens: ring 17,14 black at 24,0 mirror edge none
+    glass: oval 14 glass at 24,0 mirror edge none fade .49
+    bridge: line -8,-3 0,-6 8,-3 black 3
+  front: box 134,40 wine round 14 at 0,-20 shaded 14
+  clasp: box 14,10 brass round 2 at 0,-36
+tools : group "Tools"
+  hammer: hammer size 1.8 turn -42 at -20,26
+  spanner: spanner size 2 turn 42 at 24,26
+  driver: screwdriver size 1.9 at 0,34
+component : group "Component"
+  axis: line -96,0 96,0 grey 2
+  bolt: box 46,14 steel at -62,0
+    mark stripes steel-26 7
+  head: ngon 17 6 steel at -88,0
+  washer: ring 18,9 brass at -22,0 size .6,1
+  cog: cog-wheel r 32 at 20,0 color orange
+  nut: ngon 17 6 steel at 76,0
+  hole: oval 8 steel-40 at 76,0 edge none
+valve : group "Valve"
+  pipe: box 190,34 steel at 0,30 shaded
+  flange: box 13,54 steel-12 at 44,30 mirror
+  body: blob 30,14! 36,30 30,46! 0,56 both brass
+  neck: box 22,30 brass at 0,4
+  stem: box 7,26 steel at 0,-22
+  wheel: ring 38,29 red at 0,-44 size 1,.4
+  spoke: line -30,-44 30,-44 red 5
+  hub: oval 8,5 red-14 at 0,-44
+axle : group "Axle"
+  @stand
+  shaft: box 140,12 steel at 0,-40 shaded
+  wheel: oval 15,40 rubber at 78,-40 mirror
+  rim: oval 8,24 steel at 82,-40 mirror
+  hub: oval 3,8 iron at 85,-40 mirror
+  cog: box 34,34 iron round 6 at 0,-40
+conveyor-belt : group "Conveyor belt"
+  @stand
+  leg: poly 60,-34 70,0 78,0 74,-34 iron mirror
+  belt: box 210,28 rubber round 14 at 0,-44
+  side: box 196,8 steel at 0,-44 thick 1.4
+  roll: oval 8 steel x 7 at -90+i*30,-44
+  parcel: box 40,32 card+rnd(i;-8;8) x 3 at -66+i*62,-75
+  tape: box 9,32 card-24 x 3 at -66+i*62,-75 edge none
+  arrow: arrow red len 60 at -30,-114
+turbine : group "Turbine"
+  casing: ring 76,62 steel
+  dark: oval 62 iron-10 edge none
+  blade: leaf 60,17 steel+12 bend .18 around 14 by 4,0 turn 12 thick 1.6
+  hub: oval 18 steel-16
+  spiral: arc 9,9 250 0 white 3
+repair : group "Repair"
+  cog: cog-wheel r 62 n 12 color steel+8
+  crack: line 20,-60 34,-34 22,-22 black 3
+  patch: group at 32,-36 turn -40
+    plaster: box 54,18 skin1-6 round 8
+    pad: box 18,14 skin1+8 edge none
+  spanner: spanner red size 2 turn -45 at 22,48
+equipment : group "Equipment"
+  @stand
+  hat: hard-hat red at -50,-24 size 1.4
+  boot: group x 2 at 26+i*36,0
+    shaft: box 26,46 brown at 0,-40
+    foot: blob -13,-20! 13,-24! 30,-16 32,-2! -13,-2! brown
+    sole: box 47,6 black at 9,-1 round 2
+  vest: shirt hivis at 44,18
+  band: box 41,5 silver at 44,-92 edge none
+  glove: group at -52,-22 size 1.2
+    palm: blob -12,14! -13,-6 0,-12 13,-6 12,14! amber
+    finger: limb -9+i*6,-6 -11+i*7.5,-28 amber 7 x 4
+    thumb: limb 12,2 21,-10 amber 7
+goods : group "Goods"
+  @stand
+  carton: box 70,56 card at -38,-28
+  tape: box 12,56 card-20 at -38,-28 edge none
+  tin: tin-can size .6 at 34,0 label_c green
+  bag: blob 58,0! 54,-50! 96,-50! 94,0! orange shaded
+  bagtop: box 46,8 orange-14 at 75,-52
+  drop: oval 9 white at 75,-24 edge none
+  radio: box 58,36 teal round 4 at -40,-75
+  speaker: oval 11 black at -54,-75
+  dial: box 18,8 lemon at -28,-82 thick 1.4
+  aerial: line -16,-93 6,-122 steel 3
+packaging : group "Packaging"
+  @stand
+  inner: box 100,40 black fade .25 edge none at 0,-66
+  chip: oval 7,5 white x 14 at -46+mod(i;7)*15,-74-floor(i/7)*9+odd(i)*4
+  vase: blob -8,-120! 8,-120! 5,-106 24,-88 16,-62! -16,-62! -24,-88 -5,-106 blue
+  body: box 110,66 card at 0,-33 shaded 10
+  flap: poly 55,-66 88,-86 84,-50 55,-60 card+10 mirror
+  glass-sign: group at 30,-30
+    cup: poly -9,-16 9,-16 5,0 -5,0 none edge black thick 2.4
+    stem: line 0,0 0,12 black 2.4
+    foot: line -7,12 7,12 black 2.4
+packet : group "Packet"
+  @stand
+  body: blob -46,-6! -40,-60 -46,-122! 46,-122! 40,-60 46,-6! red shaded
+  seam: box 96,10 red-14 at 0,-122 teeth 1.4,14
+  seam: box 96,10 red-14 at 0,-5 teeth 1.4,14
+  label: oval 32,24 lemon at 0,-74
+  biscuit: oval 15 caramel at 0,-74 scallop 1.4,14
+  dot: oval 2 brown around 6 by 8,0 at 0,-74 edge none
+  word: box 46,8 white at 0,-34 edge none
+cover : group "Cover"
+  phone: box 62,116 black round 10 at 26,-14 turn 8
+  screen: box 52,102 sky round 5 at 26,-14 turn 8 edge none
+  shell: box 72,126 teal round 14 at -24,10 turn -8
+  rim: box 58,110 teal+14 round 8 at -24,10 turn -8 thick 1.6
+  lens: box 16,30 teal-34 round 6 at -44,-24 turn -8
+pipe : group "Pipe"
+  run: box 100,34 steel at -40,30
+  rise: box 34,90 steel at 20,-26
+  bend: blob 3,13! 37,13! 34,34 22,44 3,47! steel
+  flange: box 12,48 steel-14 at -90,30
+  flange: box 48,12 steel-14 at 20,-72
+  joint: box 10,42 steel-14 at -24,30
+  mouth: oval 5,17 black at -96,30
+prop : group "Support"
+  @stand
+  soil: heap soil w 120 high 14
+  tree: group at -8,-8 turn 5
+    trunk: limb 0,0,8 0,-90,6 bark
+    crown: fused at 0,-112
+      oval 26 foliage at -16,4
+      oval 26 foliage at 18,4
+      oval 28 foliage at 0,-14
+  stake: limb 26,0 26,-92 pine 8 flat
+  tie: line 0,-66 14,-70 28,-64 14,-60 0,-66 red 4

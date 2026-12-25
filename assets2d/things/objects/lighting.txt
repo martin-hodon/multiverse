@@ -1,0 +1,339 @@
+# LAMPS AND LIGHTS. Kinds: candle-burning, flame-candle, glow, vessel-round, drum, handle-arch
+
+candle : group "Candle"
+  @note pillar candle, lit, with wax drips
+  @stand
+  body: drum wax-4 mouth 32 high 110 dip .26
+  well: oval 25,6 wax-20 at 0,-110
+  drip: blob -30,-106! 0,-101 26,-106! 24,-84 17,-76 11,-92 5,-74 0,-62 -6,-74 -10,-92 -16,-84 -22,-70 -29,-84 wax+24
+  wick: line 0,-108 0,-122 coal 3
+  flame: flame-candle len 46 glow_r 44 at 0,-118
+candlestick : vessel-round "Candlestick" gold-10 mouth 12 high 96
+  @note turned brass candlestick, drip pan, a white taper
+  @3d items/tools/candlestick
+  @stand
+  body 12,-96! 10,-88 14,-78 6,-66 12,-40 20,-28 54,-8! 54,0! 0,10
+  no hollow rim
+  pan: oval 30,8 gold-14 at 0,-90
+  pan: oval 28,7 gold at 0,-93
+  socket: box 24,15 gold-6 round 2 at 0,-102
+  candle: candle-burning ivory len 36 w 14 glow_r 34 flame_h 28 at 0,-108
+candelabrum : group "Candelabrum"
+  @note five branches, front view
+  @stand
+  with metal gold-10
+  arm: limb 0,-58 30,-62 44,-92 metal 9 mirror
+  arm: limb 0,-44 56,-48 84,-84 metal 10 mirror
+  foot: blob 0,-34 14,-26 46,-8! 46,0! 0,8 both metal shaded
+  post: blob 9,-112! 13,-96 8,-60 14,-20! both metal shaded
+  cup: group x 5 at (i-2)*43,-96-(2-abs(i-2))*8
+    pan: oval 15,5 metal at 0,4
+    socket: box 14,9 metal round 2 at 0,-1
+    candle: candle-burning ivory len 32 w 10 glow_r 22 flame_h 20 at 0,-5
+chandelier : group "Chandelier"
+  @note gilt chandelier: six candle arms, crystal swags and drops, hung on a chain
+  @3d items/furniture/chandelier
+  with metal gold-6
+  plate: box 80,8 cream round 3 at 0,-128
+  chain: ring 5,2.6 metal x 5 step 0,8 at 0,-118 size .8,1
+  drop: blob 0,-18! 9,0 0,20 -9,0 ice at 0,72
+  bead: oval 2.2 ice x 15 at (i-7)*9.4,34-abs(i-7)*2.6
+  back: group x 4 at (i-1.5)*34,-18+abs(i-1.5)*14
+    arm: limb 0,0 0,26 metal-14 5
+    candle: candle-burning ivory len 26 w 9 glow_r 18 flame_h 17
+    pan: oval 11,4 metal
+  arm: limb 0,28,9 44,36,8 88,8,7 metal mirror
+  post: blob 9,-78! 12,-60 7,-40 18,-14 10,10 12,30 0,44 both metal shaded
+  end: group at 88,4 mirror
+    crystal: blob 0,4! 5,16 0,24 -5,16 ice
+    candle: candle-burning ivory len 26 w 10 glow_r 20 flame_h 18
+    pan: oval 13,5 metal
+andon : group "Andon"
+  @note Japanese floor lamp: dark wooden frame, paper panels lit from within
+  @3d items/furniture/andon
+  @stand
+  with wood walnut-14
+  glow: glow r 84 at 6,-74
+  leg-far: box 8,140 wood-14 at 62,-88
+  side: poly 44,-128 62,-142 62,-26 44,-16 wax+10
+    mark bar: line 40,-52-i*38 66,-66-i*38 wood 3 x 2
+    mark bar: line 53,-150 53,0 wood 3
+  paper: box 86,112 wax+40 at 0,-72
+    mark bar: line -14+i*28,-60 -14+i*28,60 wood 3 x 2
+    mark bar: line -50,-19+i*37 50,-19+i*37 wood 3 x 2
+  rail: box 92,8 wood x 2 step 0,112 at 0,-128
+  rail-far: limb 44,-128 62,-142 wood 6 x 2 step 0,112
+  leg: box 9,140 wood x 2 step 88,0 at -44,-70
+  handle: limb -34,-130,8 -30,-158,8 36,-164,8 42,-138,8 wood
+lantern : group "Lantern"
+  @note black iron hand lantern, four glass panes, a candle inside
+  @3d items/tools/lantern
+  @stand
+  with metal iron-20
+  glow: glow r 66 at 0,-68
+  ring: ring 15,9 metal at 0,-158
+  hat: poly 14,-138 44,-108 both metal
+  neck: box 26,8 metal+8 at 0,-140
+  pane: box 70,84 wax+16 at 0,-58
+    mark light: glass-pane w 6 at -20,-10
+  holder: box 26,8 metal at 0,-20
+  candle: candle-burning ivory len 32 w 13 glow_r 0 flame_h 26 at 0,-24
+  post: box 9,90 metal at 36,-58 mirror
+  eave: box 98,9 metal round 2 at 0,-106
+  foot: box 90,13 metal round 2 at 0,-10
+  toe: box 12,6 metal at 30,-1 mirror
+hurricane-lamp : group "Hurricane lamp"
+  @note red tin kerosene storm lantern: globe, wire guard, side tubes, bail
+  @stand
+  with color red-10
+  glow: glow r 62 at 0,-74
+  bail: limb -52,-112 -50,-146 0,-162 50,-146 52,-112 iron 6
+  grip: box 28,9 oak-10 round 4 at 0,-162
+  tube: limb 46,-20,10 48,-112,10 color mirror
+  globe: blob 22,-116! 32,-80 20,-44! both glass+30
+  flame: flame-candle len 34 glow_r 26 at 0,-46
+  guard: line 12,-116 18,-80 11,-44 iron 4 mirror
+  guard: limb -30,-78 30,-78 iron 3
+  cap: box 104,9 color round 3 at 0,-120
+  chimney: poly 16,-146 28,-124 both color round 3
+  top: box 24,9 color-12 round 2 at 0,-148
+  collar: box 38,11 color-10 round 2 at 0,-42
+  tank: blob 30,-40! 48,-28 46,0! 0,8 both color shaded shine
+  screw: oval 6 brass at 34,-24
+kerosene-lamp : group "Kerosene table lamp"
+  @note glass font with oil, brass burner and wick knob, tall glass chimney
+  @stand
+  glow: glow r 56 at 0,-126
+  chimney: blob 12,-180! 13,-160 25,-124 16,-96! both glass+30 fade .81
+  flame: flame-candle len 32 glow_r 0 at 0,-102
+  wick: box 20,7 iron at 0,-101
+  knob: limb 12,-88 32,-88 brass 6
+  knob-end: oval 7 brass-10 at 33,-88
+  burner: blob 14,-98! 20,-78! both brass
+  font: blob 18,-80! 46,-70 44,-46 12,-34! both glass
+    mark oil: box 120,30 honey+14 at 0,-40
+    mark top: oval 46,5 honey+40 at 0,-56
+  foot: blob 12,-38! 12,-26 38,-10 38,0! 0,8 both brass shaded shine
+oil-lamp : group "Oil lamp (Roman)"
+  @note mould-made clay lamp: discus with a filling hole, nozzle, ring handle
+  @3d items/tools/oil-lamp
+  @stand
+  glow: glow r 30 at 82,-66
+  ear: ring 18,10 terracotta-6 at -72,-40 size 1,1.2
+  flame: flame-candle len 42 glow_r 0 at 82,-42
+  foot: box 46,10 terracotta-10 round 2 at -10,0
+  body: blob -66,-48 -10,-58 40,-48 66,-46 92,-48! 84,-32 56,-28 26,-8 -10,-4 -44,-10 terracotta shaded
+  disc: oval 42,11 terracotta+8 at -14,-48
+    mark ring: ring 34,31 terracotta-24 size 1,.26
+  hole: oval 6,2.4 black at -14,-48
+  soot: oval 8,3.4 black at 82,-46
+diya : vessel-round "Diya" terracotta-6 mouth 74 high 52 dip .24 fill honey inside_c terracotta-20
+  @note open clay oil lamp with a pinched spout, ghee and a cotton wick
+  @stand
+  glow: glow r 30 at 74,-86
+  body 74,-52! 58,-20 26,0! 0,6
+    mark zig: line -70+i*14,-28 -63+i*14,-36 -56+i*14,-28 cream 3 x 10
+    mark dot: oval 2.4 cream x 8 at (i-3.5)*12,-14 edge none
+  wick: limb 14,-48 72,-64 ivory 6
+  flame: flame-candle len 46 glow_r 0 at 74,-62
+torch-fire : group "Torch"
+  @note pitch torch: a wooden stick, a tarred rag head bound with cord, burning
+  @3d items/tools/torch
+  @stand
+  stick: limb 14,0,11 0,-108,15 oak-8
+  glow: glow r 46 at -2,-148
+  flame: flame x 3 at (i-1)*13-2,-122 size .9-abs(i-1)*.3 
+  rag: blob -15,-128! 14,-128! 14,-104 -8,-98 chocolate
+    mark cord: line -20,-114+i*9 20,-122+i*9 sand-20 3 x 3
+jack-o-lantern : group "Jack-o'-lantern"
+  @note carved pumpkin with a candle glowing through its face
+  @stand
+  glow: glow r 78 at 0,-74
+  stalk: limb 0,-114,16 4,-134,13 16,-146,11 moss-10
+  rib: oval 30,52 orange-10 at 58,-56 mirror
+  rib: oval 34,58 orange at 32,-58 mirror
+  mid: oval 34,60 orange+6 at 0,-58
+  eye: poly -14,8 14,8 4,-16 lemon at 30,-74 mirror edge orange-50
+  nose: poly 8,6 0,-8 both lemon at 0,-58 edge orange-50
+  mouth: poly -54,-48 -40,-38 -30,-40 -24,-30 -10,-34 -4,-26 10,-26 14,-34 26,-32 30,-40 42,-38 54,-48 44,-22 32,-24 26,-12 12,-16 0,-8 -12,-16 -26,-12 -32,-24 -44,-22 lemon edge orange-50
+
+# ---- by gas and electricity
+light-bulb : group "Light bulb"
+  @note incandescent bulb standing on its screw cap, filament glowing
+  @stand
+  glow: glow r 74 at 0,-112
+  glass: blob 0,-166 40,-150 52,-112 34,-78 21,-46! both butter+20 shaded 8
+    mark light: arc 38,38 80 180 white 6 at 0,-112
+  stem: poly 4,-70 9,-46 both glass
+  wire: line 4,-68 14,-104 steel 2 mirror
+  coil: line -15,-104 -10,-111 -5,-104 0,-111 5,-104 10,-111 15,-104 orange 3
+  cap: box 42,34 steel+10 round 3 at 0,-32
+    mark thread 5
+  foot: poly 18,-14 9,-2 both black
+  tip: box 11,6 brass at 0,0
+lava-lamp : group "Lava lamp"
+  @note tapered glass bottle of purple liquid with orange wax blobs on a cone base
+  @stand
+  glow: glow r 70 shine_c violet at 0,-98
+  bottle: blob 9,-160! 24,-116 26,-92 18,-58! both violet-10
+    mark shade: blob 0,-160! 12,-160! 34,-100 18,-50! 6,-50! violet-26
+  blob: oval 14,17 orange at -5,-92 shine
+  blob: oval 8,10 orange at 10,-116
+  blob: oval 6,7 orange at -2,-136
+  blob: oval 8,6 orange at 12,-84
+  wax: blob -22,-64! -10,-78 12,-74 22,-64! 18,-58! -18,-58! orange
+  cap: poly 7,-170 11,-156 both steel
+  base: poly 18,-62 38,0 both steel+14 round 2 shaded
+desk-lamp : group "Desk lamp"
+  @note balanced-arm desk lamp with springs, light falling on the desk
+  @3d items/modern/furniture/desk-lamp
+  @stand
+  with color blue
+  light: poly 44,-104 72,-122 98,0 24,0 lemon edge none fade .06
+  base: drum color-10 mouth 40 high 14 dip .24 at -46,-6
+  arm: limb -52,-22 -24,-104 steel 5 x 2 step 11,3
+  spring: line -44+i*1.9,-34-i*6.6 -36+i*1.9,-36-i*6.6 iron 2 x 9
+  arm: limb -22,-108 44,-142 steel 5 x 2 step 5,8
+  joint: oval 8 color-10 at -44,-24
+  joint: oval 8 color-10 at -18,-106
+  shade: poly 38,-146 58,-142 90,-114 34,-88 color round 3
+  bulb: blob 34,-88! 62,-104 90,-114! 74,-92 50,-84 butter
+  joint: oval 8 color-10 at 46,-142
+floor-lamp : group "Floor lamp"
+  @note tall standard lamp: weighted disc base, long slim pole, small linen drum shade
+  @3d items/modern/furniture/floor-lamp
+  @stand
+  glow: glow r 44 at 0,-168
+  foot: drum iron mouth 32 high 9 dip .24
+  pole: limb 0,-10 0,-150 walnut 6
+  ring: box 10,6 brass at 0,-72
+  cord: line 9,-150 9,-134 brass 2
+  bead: oval 3 brass at 9,-132
+  shade: vessel-round linen mouth 30 high 40 dip .2 at 0,-146
+    hollow color butter+30
+table-lamp : vessel-round "Table lamp" teal mouth 12 high 74
+  @note ceramic ginger-jar base, pleated fabric empire shade, lit
+  @stand
+  glow: glow r 82 at 0,-118
+  body 12,-74! 36,-52 32,-26 18,-14! 26,0! 0,6
+    mark wave: line -50,-48 -30,-54 -10,-46 10,-52 30,-46 50,-52 cream 3
+    mark dot: oval 2 cream x 7 at (i-3)*10,-34 edge none
+  no hollow rim
+  neck: box 9,14 brass at 0,-80
+  shade: blob 40,-160! 74,-86! 0,-76 both butter+10
+    mark pleat: line (i-5)*7,-164 (i-5)*13.6,-72 butter-14 1.8 x 11
+  top: oval 40,7 butter+46 at 0,-160
+stained-glass-lamp : vessel-round "Stained-glass lamp" bronze-20 mouth 10 high 80
+  @note leaded coloured-glass dome shade on a bronze base, lit
+  @stand
+  glow: glow r 100 at 0,-116
+  body 9,-80! 9,-50 16,-24 46,-6! 46,0! 0,8
+  no hollow rim
+  shade: blob 0,-166 50,-152 80,-112 88,-86! 86,-78! 0,-72 both orange
+    mark pane: box 24,24 mix(red;amber;rnd(i)) x 28 at (mod(i;7)-3)*25+odd(floor(i/7))*10,-152+floor(i/7)*24 edge bronze-50 thick 2.4
+    mark pane: box 24,24 mix(green;blue;rnd(i)) x 9 at (mod(i*3;7)-3)*25+odd(floor(i/3))*10,-128+floor(i/3)*24 edge bronze-50 thick 2.4
+    mark rim: box 25,18 blue x 8 at (i-3.5)*25,-78 edge bronze-50 thick 2.4
+  knob: oval 7 bronze-20 at 0,-166
+gas-lamp : group "Gas lamp"
+  @note wall gas bracket: backplate, tap, glowing mantle in a frosted tulip shade
+  wall: box 36,166 cream-6 at -78,-14
+  foot: box 46,12 cream-10 at -78,70
+  plate: oval 9,18 brass at -58,34
+  pipe: limb -56,34 20,34 34,8 brass 10
+  tap: box 10,20 brass-10 round 2 at -20,34
+  cup: poly 11,2 5,12 both brass at 34,2
+  glow: glow r 52 at 34,-34
+  shade: blob 36,-54! 34,-20 12,4! both glass+44 at 34,0
+    mark light: line -22,-44 -16,-14 white 5
+  mantle: blob 0,-40 10,-28 8,0! both butter at 34,0 fade .64
+  mouth: oval 36,6 glass+20 at 34,-54
+paper-lantern : group "Paper lantern"
+  @note round red paper lantern on a cord, ribbed, gold caps and a tassel, lit
+  glow: glow r 96 at 0,-40 shine_c tomato
+  plate: box 52,8 cream round 3 at 0,-130
+  cord: line 0,-128 0,-108 black 3
+  body: oval 74,58 red+10 at 0,-46
+    mark mid: oval 32,58 red+26
+    mark heart: oval 18,40 orange fade .25
+    mark rib: oval 12+i*21,60 none edge red-24 thick 2 x 3
+  cap: box 50,9 black round 2 x 2 step 0,118 at 0,-106
+  ring: box 50,5 gold x 2 step 0,104 at 0,-98
+  bead: oval 5 gold at 0,22
+  tassel: poly 5,26 10,50 both crimson
+flashlight : group "Flashlight"
+  @note electric torch lying on the ground, beam shining to the right
+  light: poly 34,-24 104,-52 104,46 34,24 lemon edge none fade .09 turn -14
+  body: group turn -14
+    tail: box 16,28 black round 4 at -92,0
+    grip: box 84,26 blue-10 at -46,0 shaded
+      mark rib: stripes blue-34 12 .3
+    switch: box 14,7 red round 3 at -18,-15
+    head: poly -4,-13 10,-13 34,-26 34,26 10,13 -4,13 steel+20 shaded
+    lens: oval 7,26 butter at 34,0
+searchlight : group "Searchlight"
+  @note big drum lamp with a wide lens, trunnions in a yoke on a turntable, beam up to the right
+  @stand
+  with color olive-24
+  beam: poly 26,-118 130,-200 160,-110 62,-50 lemon edge none fade .09
+  foot: poly 24,-24 34,0 both color-10
+  table: drum color mouth 42 high 12 dip .2 at 0,-24
+  yoke-far: limb 26,-34 30,-80 color-20 11
+  drum: group turn -30 at 4,-84
+    body: box 70,74 color round 10 at -10,0 shaded
+      mark rib: stripes color-24 5 .25
+    ring: box 14,88 color+10 round 5 at 30,0
+    lens: oval 13,42 butter at 38,0
+    glint: oval 7,30 butter+50 at 39,0 edge none
+  yoke: limb -28,-34 -10,-58 4,-84 color+6 11
+  bolt: oval 9 steel at 4,-84
+  hub: oval 3.4 iron at 4,-84
+miners-safety-lamp : group "Miner's safety lamp"
+  @note Davy lamp: brass oil pot, gauze cylinder round the flame, pillars, hook
+  @stand
+  with metal brass
+  hook: ring 12,7 metal at 0,-168
+  neck: box 6,16 metal at 0,-150
+  dome: blob 0,-150 16,-142 18,-128! both metal
+  cap: drum metal mouth 32 high 10 dip .24 at 0,-116
+  gauze: box 40,72 iron at 0,-78
+    mark mesh: mesh-square grey 8 1
+    mark glow: oval 16,18 lemon at 0,24 fade .64
+  flame: flame-candle len 26 glow_r 0 at 0,-44
+  post: limb 28,-40 28,-116 metal 7 mirror
+  tank: drum metal mouth 32 high 40 dip .24
+    body
+      mark band: arc 32,8 180 0 metal-30 3 at 0,-26
+lighthouse-lens : group "Fresnel lens"
+  @note beehive of stepped glass prisms in a brass frame, bull's-eye panel, on a pedestal
+  @stand
+  with metal gold-10
+  glow: glow r 92 at 0,-86
+  foot: box 60,20 iron at 0,-8
+  plate: box 100,14 iron+10 round 4 at 0,-22
+  glass: blob 34,-150! 62,-112 66,-70 52,-30! both ice
+    mark prism: bands sky+10 12 .4
+  eye: oval 32 glass at 0,-88
+  eye: oval 22 ice+20 at 0,-88
+  eye: oval 10 white at 0,-88
+  frame: line 27,-150 32,-90 27,-30 metal 5 mirror
+  hoop: line -62,-110 62,-110 metal 5
+  hoop: line -62,-62 62,-62 metal 5
+  side: line 34,-150 62,-112 66,-70 52,-30 metal 5 mirror
+  cap: blob 0,-166 12,-160 28,-150! both metal
+  knob: oval 5 metal at 0,-168
+stone-lantern : group "Stone lantern"
+  @note Japanese garden lantern (toro): base, post, fire box, curled roof, jewel
+  @3d items/furniture/stone-lantern
+  @stand
+  with color stone
+  base: slab color w 96 h 14 deep 6
+  foot: box 44,14 color+6 round 2 at 0,-22
+  post: box 30,40 color shaded at 0,-48
+  shelf: poly 38,-82 32,-68 both color+6
+  box: box 56,38 color shaded at 0,-100
+  window: box 26,24 butter at 0,-100
+    mark bar: line 0,-20 0,20 color-40 2.4
+    mark bar: line -20,0 20,0 color-40 2.4
+  roof: blob 0,-162! 14,-154 46,-134 88,-124! 80,-118! both color shaded
+    mark moss: oval 5,3 moss x 6 at -50+i*22,-128-abs(i-2.5)*-3 edge none
+  jewel: blob 0,-194! 11,-176 5,-162! both color+6

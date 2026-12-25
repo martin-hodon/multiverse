@@ -378,6 +378,7 @@ def pheasant():
                    pad=PAD(col="@gcov", tipCol="@primTip", patches=[dict(x=.3, y=.3, rx=.3, ry=.26, col="@wing", rot=-6), dict(x=.62, y=.6, rx=.16, ry=.26, col="@sec", rot=-6)])),   # (C 2026-11-07: no bars -- they meshed as pale dashes)
          tars=.12, legr=.009, toes=.07, tuck="back",
          spread=dict(span=1.0, armF=.38, asp=2.0, tipC=.6, hsweep=.12), wing=dict(armK=.8, th=(12, 58), rounded=True, tert=.5, hand=.3, n=NOTRACT),
+         flight=dict(flyTurn={"neck": -35, "head": 30, "tail": -6}), tailBone=True,   # (2026-12-19: aloft the neck forward, not upright, and the long tail trailing level, not hanging)
          flags={"print": "bird", "shy": 7, "peck": 1.1},
          params={"cock": True, "hen": False}, post=tail_alt(.45, "cock", "hen"),
          variants={"hen": {"scale": .82, "params": {"cock": False, "hen": True},   # (B 2026-11-07: the hen -- mottled buff and brown all over, the short tail)
@@ -550,7 +551,7 @@ def pelican():
          spread=dict(span=1.8, armF=.55, asp=3.4, tipC=.5, hsweep=.1, fingered=True, kink=.08), wing=dict(armK=1.4, th=(15, 80), hand=.4, rounded=True, n=NOTRACT),
          walk=dict(deg=22, speed=.7, flex=20),
          flags={"print": "bird", "shy": 6, "peck": .3, "shore": True},
-         flight=dict(speed=.55, flyTurn={"neck": -40, "head": 35}),
+         flight=dict(speed=.55, flyTurn={"neck": -95, "neck2": 105, "head": -10}),   # (2026-12-19: -40/35 left the head raised high over the back aloft; -60/40/20 still a hump; now folded back on the shoulders)
          marks=[("h", "pouch", [.165, -.05, 0], [.12, .026, .022], "@pouch", {"k": .005, "rot": -8}),
                 ("h", "faceP", [.03, .0, .03], [.03, .02, .012], "@face", {"k": .004, "mirror": True}),
                 ("h", "crest", [-.05, .02, 0], [.03, .02, .02], "@crest", {"k": .006}),
@@ -638,7 +639,7 @@ def vulture():
          spread=dict(span=2.09, armF=.5, asp=2.3, tipC=.72, hsweep=.04, fingered=True, kink=.06), wing=dict(armK=1.3, th=(15, 80), hand=.42, rounded=True),
          walk=dict(deg=20, speed=.5, flex=20),
          flags={"print": "bird", "shy": 9, "peck": .6},
-         flight=dict(speed=.45),
+         flight=dict(speed=.45, flyTurn={"neck": 10, "head": 5}),   # (2026-12-19: the head raised a little from its droop aloft)
          marks=[("b", "mantle", [-.03, .085, 0], [.24, .07, .135], "@mantle", {"k": .03}),
                 ("m", "ruff", [.16, .135, 0], [.07, .06, .118], "@ruff", {"k": .014, "kc": .006, "bone": "neck", "lumps": {"amp": .011, "size": .02}}),
                 ("m", "ruffB", [.13, .11, 0], [.06, .05, .105], "@ruff", {"k": .012, "kc": .006, "lumps": {"amp": .007, "size": .022}})],

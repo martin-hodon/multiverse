@@ -16,9 +16,11 @@
 #   crosses), running through the pavilions on their corners and axes.
 #   East is +x, south is +z; the central tower at the origin. Numbers are worked here and written as numbers.
 import os, json, math
+from kit import parts_build
+from kit import door as kit_door
+from stairs import flight_way
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 r4 = lambda v: round(v, 4)
 Q = math.pi / 2
 flat = {"profile": "flat"}
@@ -39,7 +41,7 @@ CL = (-23.5, 0.0, 23.5)                    # the cruciform cloister's galleries 
 CLX = -89.2                                # and the one across it
 RUN, STEEP = 0.22, 0.3                     # the steep stairs: a rise at most STEEP on RUN
 
-def door(at, w=3.2, h=3.6): return {"at": r4(at), "width": w, "sill": 0, "springing": h, "head": flat}
+def door(at, w=3.2, h=3.6): return kit_door(at, w, h, flat, glass=None)
 
 def flight(name, base, top, w, places, steep=False, about=None):
     """a flight up from `base` to `top`, `w` across, at each of `places` (foot point, the way it climbs: "e", "w", "n",
@@ -47,10 +49,7 @@ def flight(name, base, top, w, places, steep=False, about=None):
     z - w/2 ... z + w/2, south -pi/2 from x - w/2, east yaw 0 from z + w/2.)"""
     run = RUN if steep else 0.3
     n = math.ceil((top - base) / (STEEP if steep else 0.19) - 1e-9)
-    at = []
-    for x, z, way in places:
-        at.append({"n": [r4(x + w / 2), 0, r4(z), Q], "w": [r4(x), 0, r4(z - w / 2), math.pi],
-                   "s": [r4(x - w / 2), 0, r4(z), -Q], "e": [r4(x), 0, r4(z + w / 2), 0]}[way])
+    at = [flight_way(x, z, way, w) for x, z, way in places]
     add(name, {"type": "flight", "width": w, "run": run, "rise": r4((top - base) / n), "base": base, "top": top, "landing": 0,
                **({"steep": True} if steep else {}), "at": at, **({"_about": about} if about else {})})
     return n * run

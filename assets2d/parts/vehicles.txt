@@ -1,0 +1,568 @@
+# VEHICLES on road, rail, water and in the air, and their parts; side on, facing right, standing on the origin.
+
+bicycle : group                                      # 150 long, facing right, its wheels on the origin's level
+  with color red, r 31
+  wheel: bike-wheel at 48,-r r r mirror
+  chain: line -48,-r -6,-r+3 grey 1.6
+  frame: line -48,-r -20,-66 -6,-r+3! color 4.5
+  frame: line -20,-66! -6,-r+3! 38,-70! -20,-66! color 4.5
+  frame: line -48,-r! -6,-r+3! color 4
+  fork: line 48,-r 38,-70 35,-80 color 4.5
+  bars: line 35,-80 46,-84 52,-76 46,-70 black 4
+  post: line -20,-66 -23,-76 steel 4
+  saddle: blob -36,-81 -20,-81 -8,-77 -20,-75 -34,-76 black
+  crank: line -6,-r+3 -2,-12 steel 3.4
+  cog: oval 7 steel at -6,-r+3
+  pedal: box 13,4 black at -2,-11
+bike-wheel : group
+  with r 31
+  spoke: line 0,0 r-2,0 grey 1 around 12 by 0,0
+  tyre: ring r,r-4 black
+  rim: ring r-4,r-6.5 silver edge none
+  hub: oval 3.5 steel
+wheel : group                                        # a car's wheel, its middle at the origin
+  with r 17, hub steel
+  tyre: oval r rubber
+  rim: oval r*.62 hub
+  slot: oval r*.1,r*.2 hub-40 around 6 by r*.4,0 edge none
+  hubcap: oval r*.22 hub+18 thick 1.4
+car-far : group                                      # a car in the distance, in few shapes, 180 long
+  with color red, pane glass
+  body: blob -88,-14! -90,-42 -60,-56! -42,-86 16,-86 46,-56! 84,-46 90,-14! color
+    mark sill: box 200,12 color-22 at 0,-16
+  window: poly -46,-58 -34,-78 -4,-78 -4,-58 pane round 3
+  window: poly 4,-58 4,-78 14,-78 32,-58 pane round 3
+  tyre: oval 19 rubber x 2 at -54+i*108,-18
+  hub: oval 8 silver x 2 at -54+i*108,-18 edge none
+motorcar : group                                     # 180 long
+  @fit 1.12
+  with color red, pane glass
+  exhaust: limb -94,-13 -72,-13 steel 5 flat
+  bumper: box 14,9 color-24 round 4 at 86,-21 mirror
+  body: blob -88,-18! -90,-44 -84,-54 -56,-58 58,-54 86,-44 90,-18! color
+    mark sill: box 200,9 color-22 at 0,-19
+    mark crease: line -86,-42 84,-40 color+18 2.4
+  cabin: blob -64,-56! -46,-84 -10,-90 22,-84 48,-55! color
+  side-window: blob -50,-58! -38,-78 -6,-82! -6,-58! pane
+    mark glare white soft .25
+  windscreen: blob 0,-58! 0,-82! 18,-78 36,-58! pane
+  bonnet: blob 40,-54! 58,-54 84,-45 74,-43 44,-48! color+10
+  boot: blob -64,-56! -84,-53 -87,-44 -66,-48! color+10
+  door: line -4,-56 -4,-22 34,-22 40,-46 color-34 2
+  handle: box 11,3.6 color-26 round 1.6 at 6,-46 thick 1.2
+  mirror: oval 6,5 color at 34,-60
+  headlamp: oval 6,7 lemon at 84,-38
+  tail-lamp: box 6,13 crimson round 2 at -87,-41
+  arch: sector 24 180 180 color-50 at 54,-18 mirror
+  wheel: wheel r 20 at 54,-20 mirror
+car-front : group                                    # 110 wide, on its wheels
+  with color red, pane glass
+  tyre: box 17,24 rubber round 4 at 40,-10 mirror
+  mirror: oval 8,5 color at 54,-52 mirror
+  cabin: poly 32,-82 44,-48 both color round 6
+  windscreen: poly 28,-76 38,-50 both pane round 4
+  body: blob 40,-50! 53,-38 54,-14! both color shaded 10
+  grille: box 40,11 basalt round 4 at 0,-30
+  headlamp: oval 9,7 lemon at 39,-33 mirror
+  bumper: box 112,10 color-18 round 4 at 0,-15
+  plate: box 32,8 white at 0,-15 thick 1.2
+car-rear-far : group                                 # a car from behind, 110 wide
+  with color red, pane glass
+  tyre: box 17,24 rubber round 4 at 40,-10 mirror
+  cabin: poly 32,-82 44,-48 both color round 6
+  glass: poly 28,-76 36,-54 both pane-20 round 4
+  body: box 108,40 color round 9 at 0,-33 shaded 10
+  lamp: box 14,10 crimson-10 round 3 at 42,-38 mirror
+  bumper: box 112,10 color-18 round 4 at 0,-15
+  plate: box 32,9 white at 0,-32 thick 1.2
+car-above : group                                    # from above, 40 long, facing right
+  with color red
+  wheel: box 9,24 rubber x 2 step 25,0 at -12,0
+  body: box 42,21 color round 6
+  glass: poly 9,-8 3,-7 3,7 9,8 glass at 2,0 thick 1.4
+  glass: box 4,14 glass at -12,0 thick 1.4
+  roof: box 16,16 color+10 round 3 at -4,0 thick 1.4
+car-wheel : wheel                                    # near by, its tread seen
+  r 80
+  tread: box 9,14 rubber-10 around 26 by 80,0 behind
+  bolt: oval 3.4 iron around 5 by 26,0
+car-people : car-front                               # near by, driver (on the picture's right) and passenger seen
+  driver: person cloth navy at 16,-12 size .31 under body
+    arm-l raise 30 bend 88 over top
+    arm-r raise 30 bend 88 over top
+  passenger: person cloth amber skin skin4 hairs hair_black at -16,-12 size .31 under body
+    hair: hair-long hair_black
+  wheel: ring 10,7.6 black at 16,-52 size 1,.8 under body
+police-car-side : motorcar
+  color white
+  mark band: box 200,12 blue at 0,-36 on body
+  light: box 22,8 blue round 3 at 0,-93
+  star: star 8 5 .5 gold at -28,-36
+truck-front : car-front                              # a lorry or fire engine from the front, 110 wide
+  cabin: box 100,62 color round 8 at 0,-78
+  windscreen: poly 40,-102 44,-66 both pane round 4
+  mirror: box 8,22 color-20 round 2 at 58,-76 mirror
+  siren: box 20,9 blue round 3 x 2 step 60,0 at -30,-113
+motor-van : group                                    # 190 long: van, ambulance, camper, school bus
+  @fit 1.12
+  with color white, pane glass, skirt slate, shape_y -112
+  body: blob -92,-18! -92,shape_y+8! -84,shape_y 20,shape_y! 44,shape_y+6 66,-70! 88,-62 94,-46 94,-18! color
+    mark sill: box 220,14 skirt at 0,-18
+  windscreen: poly 30,shape_y+14 42,shape_y+16 60,-70 30,-70 pane round 3
+  door: line 24,shape_y+8 24,-24 color-30 2
+  door: line 66,-66 66,-34 color-30 2
+  handle: box 11,4 color-34 round 1.6 at 33,-60 thick 1.2
+  mirror: oval 6,8 color-10 at 64,-74
+  headlamp: oval 6,7 lemon at 88,-50
+  tail-lamp: box 6,18 crimson round 2 at -91,-50
+  arch: sector 21 180 180 color-50 at -58,-17
+  arch: sector 21 180 180 color-50 at 58,-17
+  wheel: wheel at 58,-17 mirror
+lorry-cab : group                                    # a flat-nosed cab, 50 wide, 96 high, its foot at the origin's left
+  with color red, pane glass
+  body: blob 0,-20! 0,-108! 40,-108! 50,-62 52,-20! color
+    mark sill: box 120,10 color-24 at 0,-22
+  window: poly 8,-98 36,-98 44,-64 8,-64 pane round 3
+    mark glare white soft .25
+  door: line 6,-60 6,-26 color-30 2
+  handle: box 9,4 color-36 round 1.6 at 13,-54 thick 1.2
+  mirror: box 7,18 black round 2 at 54,-88
+  arm: line 44,-100 53,-94 black 3
+  headlamp: oval 5,6 lemon at 48,-38
+  bumper: box 16,10 iron round 3 at 46,-20
+heavy-lorry : group                                  # its frame, wheels and cab; the load, `load`, stands on y -36
+  @fit 1.12
+  with color red, long 190
+  chassis: box long-30,13 basalt round 2 at -12,-28
+  load: none at -30,-34
+  tail-lamp: oval 4,5 crimson at 4-long/2,-32
+  wheel: wheel r 16 x 2 step 34,0 at 20-long/2,-16
+  cab: lorry-cab color color at long/2-52,0
+  wheel: wheel r 16 at long/2-26,-16
+crawler : group                                      # an endless track with its rollers, `w` wide, on the origin
+  with w 110, h 34, n 5, roll grey
+  tread: box w,h black round h/2 cogs h*.09,floor(w/5) at 0,-h/2
+  belt: box w-h*.26,h*.74 black+18 round h*.37 at 0,-h/2
+  carrier: oval h*.09 roll-10 x 3 at (i-1)*w*.24,-h*.84 thick 1
+  roller: oval h*.29 roll x n at (i-(n-1)/2)*(w-h)/(n-1),-h/2
+  hub: oval h*.1 roll-34 x n at (i-(n-1)/2)*(w-h)/(n-1),-h/2 thick 1
+wheel-deep : group                                   # a tractor's or a field car's: lugs all round
+  with r 30, hub yellow, n 18, tyre rubber
+  tread: oval r tyre cogs r*.1,n
+  side: oval r*.8 tyre+8 thick 1.4
+  rim: oval r*.56 hub
+  bolt: oval r*.05 hub-40 around 6 by r*.36,0 edge none
+  cap: oval r*.18 hub-20
+motor-cycle : group                                  # 150 long
+  @fit 1.12
+  with color red, seat_c black, r 30
+  wheel: wheel r r at 56,-r mirror
+  swing: limb -56,-r -6,-34 steel 7
+  pipe: limb 14,-28,6 -20,-20,8 -66,-26,10 chrome
+  fork: limb 58,-r 36,-92 steel 7
+  engine: box 40,30 steel-10 round 5 at 2,-42
+  fin: line -16,-52+i*6 20,-52+i*6 steel-40 2 x 4
+  cover: oval 10 steel+14 at 4,-32
+  rear: blob -78,-66 -50,-74! -14,-74! -18,-58! -56,-58 color
+  seat: blob -62,-76 -40,-80 -8,-76! -8,-68! -56,-68! seat_c
+  tank: blob -10,-68! -10,-84 16,-92 40,-80 36,-66! color shine
+  bars: limb 38,-90 30,-102 18,-104 black 5
+  mudguard: arc r+3,r+3 110 -130 color 7 at 56,-r
+  lamp: oval 9,10 lemon at 50,-86
+motorbike-front : group                              # with its rider: 150 high
+  with color red, cloth black, helm white
+  leg: limb -14,-84 -26,-56 -20,-14 cloth 14 mirror
+  shoe: box 16,10 black round 3 at 22,-8 mirror
+  wheel: box 18,56 rubber round 9 at 0,-28
+  body: blob 0,-158 24,-152 20,-84 both cloth
+    mark zip: line 0,-160 0,-80 grey 2
+  tank: blob 0,-92 18,-86 15,-58 0,-50 both color shaded
+  lamp: oval 11 lemon at 0,-72
+  guard: poly 13,-46 11,-32 both color
+  arm: limb 22,-148 38,-122 30,-94 cloth 13 mirror
+  bar: limb 34,-94 14,-88 iron 5 mirror
+  mirror: oval 7,5 iron at 40,-106 mirror
+  helmet: blob 0,-206 20,-198 24,-178 18,-160 0,-156 both helm shaded
+  visor: blob 0,-190 17,-187 17,-174 0,-171 both sky-30 shine
+cyclist-front : group                                # coming towards us
+  with cloth amber, skin skin2, helm red
+  leg: limb -10,-80 -18,-50 -12,-18 navy 12 mirror
+  wheel: oval 6,34 black at 0,-34
+  body: blob 0,-150 20,-146 16,-84 both cloth
+  arm: limb 20,-142 30,-116 24,-92 cloth 11 mirror
+  bar: limb -28,-88 0,-96 28,-88 black 5
+  head: head at 0,-148 size .8
+    helmet: blob -20,-34! -14,-52 0,-57 14,-52 20,-34! helm
+bus-side : group                                     # 210 long
+  @fit 1.12
+  with color red, pane glass, long 210
+  body: box long,78 color round 8 at 0,-54 shaded 10
+  band: box long-2,8 white at 0,-42 edge none
+  pane: box 24,30 pane round 2 x 5 at (i-2.9)*31,-69
+    mark glare white soft .25
+  door: box 22,62 pane-10 round 2 at long/2-24,-50
+  door-bar: line 0,-80 0,-20 color-30 2 at long/2-24,0
+  lamp: oval 5 lemon at long/2-3,-28
+  wheel: wheel r 16 at long*.29,-16 mirror
+tram-side : bus-side                                 # low over the rails, a bow to the wire above
+  color blue
+  wheel: none
+  skirt: box long*.8,12 slate at 0,-13 behind
+  small-wheel: oval 6 iron x 4 at (i-1.5)*50,-6
+  bow: line -10,-85 6,-98 -8,-110 iron 3
+  wire: line -130,-111 130,-111 iron 2
+train-side : group                                   # an electric train, 230 long, facing right, on its rail
+  with color red, pane glass
+  rail: box 260,5 iron at 0,-2
+  wheel: wheel r 9 hub iron+20 x 6 at -96+floor(i/2)*82+odd(i)*24,-13
+  under: box 210,12 basalt at -4,-20
+  body: blob -112,-18! -112,-76! 70,-76! 96,-62 114,-34 112,-18! color
+    mark stripe: box 260,9 white at 0,-34
+  pane: box 26,22 pane round 3 x 5 at -92+i*32,-58
+  windscreen: poly 74,-68 86,-64 102,-44 74,-44 pane round 2
+  lamp: oval 4 lemon at 106,-28
+  bow: line -30,-77 -14,-88 -30,-98 -8,-100 iron 3
+train-front : group                                  # an electric train from the front, 90 wide
+  with color red
+  rail: box 110,5 iron at 0,-2
+  under: box 70,14 black at 0,-10
+  body: blob 0,-170 34,-164 44,-120 45,-18! both color shaded 14
+  mark stripe: box 100,14 white at 0,-58 on body
+  glass: poly 28,-150 36,-104 both sky round 5
+  bar: line 0,-150 0,-104 color 4
+  lamp: oval 6 lemon at 30,-38 mirror
+  buffer: oval 7 iron at 24,-22 mirror
+rails-side : group                                   # rails from the side: they run out of the frame both ways
+  bed: box 900,9 gravel at 0,9 beyond
+  sleeper: box 11,6 walnut x 43 step 21,0 at -441,8 beyond
+  rail: box 900,6 steel at 0,2 beyond
+bogie : group                                        # two wheels in a sprung frame, the middle of their foot at the origin
+  with hub grey, r 11, gap 32
+  wheel: wheel r r at gap/2,-r mirror
+  frame: box gap+20,7 iron round 3 at 0,-r-6
+  spring: box 14,8 iron-14 round 2 at 0,-r+2
+  axle-box: box 9,9 iron+12 round 2 at gap/2,-r mirror
+wagon : group                                        # a railway carriage or wagon 190 long: its frame and wheels; `body` stands on y -28
+  @fit 1.12
+  with color crimson, roof_c grey, pane glass, long 190
+  rails: rails-side
+  coupling: line long/2,-22 long/2+30,-22 iron 4 mirror beyond
+  buffer: limb long/2-4,-26,5 long/2+7,-26,5 iron mirror beyond
+  bogie: bogie at long*.3,0 mirror
+  frame: box long,8 iron at 0,-26
+  body: box long-6,70 color round 3 at 0,-64
+wagon-roofed : wagon                                 # with a curved roof, a row of n windows on y -74, w wide
+  with n 6, w 20, h 22, trim cream
+  pane: box w,h pane round 3 x n at (i-(n-1)/2)*(w+5),-74
+    mark glare white soft .25
+  roof: blob 0-long/2,-96! 0-long/2+6,-106 0,-110 long/2-6,-106 long/2,-96! roof_c
+engine-electric : group                              # its bow to the wire, over a roof at y 0
+  foot: box 34,5 iron at 0,-3
+  bow: line -12,-5! 16,-18! -8,-32! iron 3.6
+  shoe: box 40,4 iron at -6,-34 round 2
+wire-over : group                                    # the wire over a railway: it runs out of the frame both ways
+  wire: line -450,0 450,0 iron 2.4 beyond
+  carrier: line -450,-10 450,-10 iron 1.6 beyond
+  drop: line 0,-10 0,0 iron 1.6 x 9 step 56,0 at -224,0 beyond
+fast-train : train-side                              # an express with a long nose, 200 long: `nose` its body from the side
+  @fit 1.12
+  with color white, trim blue, pane navy
+  no rail
+  rails: rails-side behind
+  no wheel under
+  bogie: bogie at 48,0 mirror behind
+  body: blob -98,-14! -98,-84! 10,-86 48,-74 92,-40 100,-26 94,-14! color at 0,0
+    mark stripe: limb -110,-46 20,-46 100,-22 trim 11
+    mark sill: box 240,9 grey at 0,-14
+  pane: box 17,14 pane round 3 x 4 at -84+i*24,-66
+  windscreen: blob 22,-76! 42,-74 58,-60! 26,-60! pane
+  door: line 0,0 0,60 color-24 2 x 2 at 4+i*16,-78
+  lamp: oval 4,3 lemon at 88,-34
+  no bow
+steam-engine : group                                 # a steam locomotive with its tender on the left, 210 long
+  @fit 1.12
+  with color forest, wheel_c red, trim brass, stack iron, r 17
+  rails: rails-side
+  tender-wheel: wheel r 9 hub wheel_c x 3 step 20,0 at -92,-9
+  wheel: spoked r r wood wheel_c tyre iron x 3 at -18+i*(r*2+1),-r
+  front-wheel: wheel r 9 hub wheel_c at 84,-9
+  tender: box 58,42 color round 2 at -74,-44
+  coal: blob -100,-64! -92,-74 -76,-72 -62,-78 -48,-64! coal
+  frame: box 144,8 wheel_c-20 at 32,-36
+  boiler: box 92,34 color round 4 at 42,-57 shaded
+    mark band: box 4,40 trim x 3 at -24+i*22,0 edge none
+  smokebox: box 22,38 iron round 3 at 90,-57
+  funnel: poly -7,0 -7,-34 -10,-40 10,-40 7,-34 7,0 stack at 90,-74
+  dome: blob 10,0! 10,-10 0,-18 both trim at 46,-73
+  whistle: box 6,12 trim at 20,-79 round 2
+  cab: box 44,62 color round 2 at -22,-68
+  pane: box 18,20 glass round 2 at -22,-80
+    mark glare white soft .25
+  roof: blob 27,0! 24,-8 0,-11 both iron at -22,-98
+  rod: limb -18,-r 52,-r-2 steel 5
+  cylinder: box 24,15 color-14 round 3 at 68,-26
+  lamp: oval 5 lemon at 102,-70
+road-engine : group                                  # a steam engine for the road: traction engine, steamroller
+  @fit 1.12
+  with color forest+8
+  post: limb -72,-56 -72,-148 black 5
+  boiler: box 92,36 color round 3 at 16,-76 shaded
+    mark band: box 5,40 brass x 3 at -20+i*24,0 edge none
+  cab: poly -84,-34 -84,-78 -46,-78 -40,-100 -14,-100 -14,-50 -40,-34 color round 2
+  smokebox: box 22,42 black round 3 at 68,-76
+  door: oval 7,10 black+20 at 74,-76
+  funnel: limb 66,-96,15 66,-146,12 black flat
+  cap: box 18,8 copper at 66,-144 round 2
+  roof: box 172,9 color round 2 at -4,-154
+  cylinder: box 28,14 color-10 round 2 at 28,-101
+  dome: box 9,10 brass at 22,-112
+  front: group at 66,-24
+    wheel: spoked r 24 wood red
+    fork: limb 0,0 0,-34 iron 8
+  back: group at -52,-40
+    lug: oval 41 iron cogs 2.6,34
+    wheel: spoked r 38 wood red
+  flywheel: spoked r 22 wood red n 6 at -10,-102
+horse-drawn : group                                  # a horse in shafts on the right, what it draws (`cart`) on the left: -110 .. 0, wheels on y 0
+  @fit 1.12
+  with coat brown
+  horse: equine coat coat mane black at 58,-68 size .75 by 0,5
+  harness: group at 58,-62 size .82
+    collar: limb 34,-46 44,-12 leather-20 7
+    girth: line 4,-26 6,18 leather-20 4
+    trace: line -64,14 40,-14 leather-20 4
+  shaft: limb -10,-34 76,-50 walnut 5
+  cart: none
+draught : group                                      # a beast in the shafts, facing right on the right half; its cart (`cart`) on the left: -110 .. -8
+  @fit 1.12
+  with coat brown
+  team: group size .86 at 10,0
+    beast: equine coat coat mane coat-30 at 54,-59 size .7
+  cart: none
+  shaft: limb -24,-44 66,-48 walnut 5
+  collar: limb 73,-79 80,-57 leather-14 6
+  girth: line 51,-65 53,-38 leather-24 3.4
+road-coach : group                                   # a four-wheeled carriage 180 long: its frame, small wheels in front; `body` between them
+  @fit 1.12
+  with paint_c red, spokes oak
+  axle: limb -62,-32 60,-26 spokes-14 8
+  body: none
+  wheel: spoked r 32 wood spokes at -58,-32
+  front: spoked r 23 wood spokes at 56,-23
+  pole: limb 62,-32 94,-42 spokes-14 6
+  end: box 6,16 iron at 95,-42
+spoked : group                                       # a wooden wheel with an iron tyre, its middle at the origin; `n` spokes
+  with r 40, n 12, wood oak, tyre iron, hub wood-10
+  spoke: limb r*.1,0 r*.86,0 wood r*.075 around n by 0,0
+  rim: ring r*.94,r*.78 wood
+  tyre: ring r,r*.91 tyre
+  hub: oval r*.2 hub
+  axle: oval r*.09 iron
+jet : group                                          # an airliner from the side, 210 long, its middle at the origin
+  @fit 1.12
+  with color white, trim blue, gear 0
+  far-wing: poly 6,-6 -24,-40 -10,-40 36,-6 color-20
+  fin: poly -70,-14 -100,-62 -80,-62 -44,-16 trim
+  body: blob 108,4 92,-14 60,-20 -60,-18 -106,-14 -104,-6 -60,18 70,20 98,14 color
+    mark belly: box 240,16 color-14 at 0,18
+    mark stripe: box 240,4 trim at 0,4
+  tail-wing: poly -74,-6 -110,2 -98,6 -56,0 color-10
+  pane: oval 2.6,3.6 sky x 13 step 10,0 at -58,-6 thick 1
+  door: box 10,20 color-8 round 3 at 72,0 thick 1.4
+  windscreen: poly 84,-13 92,-13 102,-4 88,-4 navy round 1
+  wing: poly 24,8 -40,52 -24,54 58,12 color-8
+  engine: box 34,16 steel round 7 at 14,28 shaded
+  intake: oval 3.4,7 iron-10 at 29,28
+  wheel: wheel r 7 x 3 at -14+i*14+floor(i/2)*66,40 if gear
+  strut: line 0,16 0,36 iron 3 x 2 at -7+i*88,0 behind if gear
+plane-prop : group                                   # an aeroplane with one propeller, 180 long, its middle at the origin
+  @fit 1.12
+  with color red, trim white, pane glass, blade_len 32
+  far-wing: poly 24,-12 6,-12 -10,-26 8,-26 color-20
+  fin: blob -84,-12! -96,-46 -84,-52 -70,-42 -54,-12! color
+  body: blob -92,-10 -50,-16 0,-20 60,-16! 66,0 60,16! 10,18 -50,8 -92,0 color
+    mark stripe: line -100,-4 -40,-2 80,0 trim 5
+  tail-wing: poly -58,-6 -74,-6 -104,6 -86,8 color-10
+  cabin: blob -10,-18! 2,-34 24,-34 40,-17! pane
+    mark frame: line 16,-40 16,-10 color 3
+  wing: poly 34,2 2,2 -16,34 8,36 color-10
+  strut: none
+  leg: limb 30,14 38,38 iron 5
+  wheel: wheel r 11 at 40,46
+  prop: prop-front len blade_len at 68,0
+prop-front : group                                   # a turning propeller from the side with its boss, the origin its shaft's end
+  with len 32, blade black, boss steel
+  blade: leaf len,7 blade blunt turn -90
+  blade: leaf len,7 blade blunt turn 90
+  boss: blob -5,-6! 8,-3 10,0 8,3 -5,6! boss
+rotor : group                                        # a helicopter's rotor over its mast, the mast's foot at the origin
+  with len 88
+  mast: limb 0,0 0,-14 iron 6
+  blur: oval len,5 grey+34 fade .25 at 0,-16 edge none
+  blade: box len*2,5 iron round 2 at 0,-16
+  hub: box 16,8 iron-10 round 3 at 0,-16
+copter : group                                       # a helicopter, 180 long
+  @fit 1.12
+  with color amber, low color-10, pane glass
+  boom: poly -20,-14 -84,-20 -88,-10 -20,10 color
+  fin: poly -78,-18 -92,-42 -80,-42 -66,-16 color
+  tail-rotor: oval 13 grey+30 fade .36 at -86,-28
+  tail-blade: limb -86,-40 -86,-16 iron 4
+  engine: box 46,12 color-8 round 4 at 2,-38
+  body: blob -44,-26 -20,-34 34,-34 58,-14 60,8 46,26 -24,28 -46,12 color shaded
+    mark belly: box 200,30 low at 0,24
+  windscreen: blob 14,-26! 36,-26 52,-6 54,4! 20,4! pane
+  pane: box 24,24 pane round 4 at -6,-12
+  rotor: rotor at 2,-44
+  leg: limb -20,26 -26,44 iron 4
+  leg: limb 28,26 34,44 iron 4
+  skid: limb -46,46 46,46 60,38 iron 5
+solar-wing : group                                   # solar cells in a frame, w by h
+  with w 60, h 36, m 4, n 2
+  frame: box w,h blue-20
+    mark cell: line left+width*(i+1)/m,top left+width*(i+1)/m,bottom sky 1.8 x m-1
+    mark row: line left,top+height*(i+1)/n right,top+height*(i+1)/n sky 1.8 x n-1
+wing-frame : group                                   # an early aeroplane's wing of cloth over ribs, 150 wide, seen from its corner
+  cloth: poly -76,8 -46,-10 80,-22 56,-4 cream
+    mark rib: line -76+i*12,14 -46+i*12,-26 cream-34 2 x 12
+ship-small : group                                   # a cargo steamer on the water, 90 long
+  with color navy
+  funnel: box 11,24 red at -22,-36
+    mark band: box 20,6 white at 0,-3
+  house: box 34,18 white at -22,-22
+  window: oval 2.6 sky x 4 at -34+i*8,-23 thick 1
+  mast: line 20,-14 20,-44 walnut 2.6
+  hull: poly -46,-14 48,-16 38,4 -40,4 color
+  mark water-line: box 120,5 red at 0,3 on hull
+sailing-ship : group                                 # a tall ship, bow to the right: 200 long, its waterline at 0
+  with color walnut, sheets cream, masts oak
+  rudder: poly -92,-28 -78,-28 -76,18 -96,16 color-14
+  bowsprit: limb 78,-36,6 126,-62,3 masts
+  mast: limb x 3 0,-24,6 0,-168,3.6 masts at -52+i*52,0 size 1,1-abs(i-1)*.14
+  yard: limb -27,0,3 0,0,4.4 27,0,3 masts x 6 at -52+floor(i/2)*52,-88-odd(i)*52+abs(floor(i/2)-1)*(8+odd(i)*8)
+  sail: blob -22,0! 22,0! 26,20 22,36! 0,31 -22,36! -18,18 sheets x 6 at -52+floor(i/2)*52,-86-odd(i)*52+abs(floor(i/2)-1)*(8+odd(i)*8)
+  jib: poly 84,-42 120,-60 60,-116 sheets
+  flag: flag red len 14 at 0,-166
+  cabin: box 40,22 color+16 at -66,-46
+  cabin-window: box 7,8 lemon x 3 at -78+i*12,-47 thick 1.4
+  hull: blob -90,-34! -44,-26 40,-24 100,-40! 88,-10 66,14 40,22! -74,22! -88,0 color
+    mark band: line -96,-10 0,0 98,-18 cream 4
+    mark keel: box 220,16 color-16 at 0,18
+  deck: poly -44,-34 88,-34 92,-29 82,-21 40,-17 -44,-19 oak
+    mark planks oak-22 22 1
+  bow: poly 60,-28 102,-42 90,-8 66,16 52,22 color+8
+  stern: poly -91,-36 -66,-30 -62,22 -76,22 -88,0 color+8
+  rope: line -84,-20 -104,0 -122,24 wicker 3
+boat-plan : group                                    # a ship from above, its bow up: port left, starboard right
+  with color white
+  port: blob 0,-110! -26,-72 -38,-10 -34,80 -26,92! 0,92! color
+  starboard: blob 0,-110! 26,-72 38,-10 34,80 26,92! 0,92! color
+  deck: blob 0,-84 18,-50 26,0 22,78! both oak+12
+    mark planks oak-14 8
+  hatch: box 24,18 white-14 round 3 at 0,-24
+  bridge: box 34,40 white round 5 at 0,34
+  pane: box 28,9 sky round 2 at 0,20
+sea-strip : group                                    # the water's surface before a ship: what is under it shows through; it runs out of the frame
+  water: box 900,400 mix(water;sea;.3) at 0,200 fade .77 edge none beyond
+  shine: box 900,3 water+36 at 0,1 edge none beyond
+  wave: line -11,0 -4,-4 4,0 12,-3 water+50 2.4 x 9 at -78+mod(i;3)*74+odd(floor(i/3))*22,14+floor(i/3)*13
+  wave: line -11,0 -4,-4 4,0 12,-3 water+40 2.4 x 9 at -88+mod(i;3)*84+odd(floor(i/3))*30,56+floor(i/3)*16 beyond
+afloat : group                                       # a vessel 200 long: `rig` behind the hull, `crew` in it, `over` before it, the water last
+  @fit 1.12
+  @stand .01
+  rig: none
+  crew: none
+  hull: none
+  over: none
+  water: sea-strip
+hull-wood : group                                    # a wooden ship's hull, high at the stern: 200 long
+  with color walnut, trim gold
+  shape: blob -96,-62! -60,-52 -20,-36 40,-34 96,-50! 82,2 62,24! -72,24! -86,4 color shaded
+    mark wale: line -110,-46 -40,-28 30,-20 110,-36 trim 4
+    mark plank: line -110,-24+i*15 0,-6+i*13 110,-18+i*13 color-16 2 x 3
+hull-steel : group                                   # a modern ship's hull, `h` high at the stern, 200 long
+  with color navy, low red, h 36
+  shape: poly -96,-h 30,-h 100,-h-8 84,20 -86,20 color round 3 shaded 8
+    mark boot: box 240,24 low at 0,14
+    mark rail: line -110,-h+4 30,-h+4 110,-h-4 white 2.4
+mast-square : group                                  # a mast with n square sails one over the other, its foot at the origin
+  with h 150, w 64, n 3, sheet cream, wood walnut
+  mast: limb 0,0,6 0,-h,4 wood
+  sail: poly -w*.44,0 w*.44,0 w*.52,(h-22)/n-3 -w*.52,(h-22)/n-3 sheet round 3 x n at 0,-h+10+i*(h-22)/n size 1-(n-1-i)*.15,1
+    mark fold: line (i-.5)*w*.5,-90 (i-.5)*w*.5,90 sheet-14 2 x 2
+  yard: limb -w*.56,0 w*.56,0 wood 5 x n at 0,-h+10+i*(h-22)/n size 1-(n-1-i)*.15,1
+mast-lateen : group                                  # a mast with a three-cornered sail on a long slanting yard; low end to the bow
+  with h 110, w 120, sheet cream, wood walnut
+  mast: limb 0,0 0,-h wood 6
+  sail: blob -w*.42,-h*1.28! w*.1,-h*.72 w*.62,-h*.2! 0,-h*.14 -w*.5,-h*.2! -w*.4,-h*.7 sheet
+    mark fold: line -w*.4,-h*1.3 -w*.24+i*w*.26,0 sheet-14 2 x 2
+  yard: limb -w*.46,-h*1.32 w*.68,-h*.14 wood 5
+mast-junk : group                                    # a mast with a battened sail
+  with h 130, w 66, n 5, sheet rust, wood walnut
+  mast: limb 0,0 0,-h wood 6
+  sail: blob -w*.55,-h*.2! -w*.62,-h*.6 -w*.44,-h*.86! w*.42,-h*.98! w*.52,-h*.5 w*.48,-h*.17! sheet
+    mark batten: line -w,-h*(.2+i*.68/n)+3 w,-h*(.16+i*.8/n) sheet-26 3 x n
+flag-long : group                                    # a pennant blowing forward from a masthead
+  with color red
+  cloth: poly 0,-9 24,-4 0,2 color
+oars : group                                         # a row of n oars over the side, `gap` apart, from the origin to the right
+  with n 9, gap 11, color oak, len 40
+  oar: limb 0,0,3 -len*.36,len*.8,3 -len*.46,len,6 color x n step gap,0
+paddle : group                                       # a single paddle, its hand-hold at the origin, down to y 76
+  with color oak
+  shaft: line 0,0 0,52 color 4.4
+  grip: box 12,5 color round 2
+  blade: leaf 26,12 color blunt turn 90 at 0,48
+cabin-ship : group                                   # a ship's house, `w` by `h`, a row of n panes; its foot in the middle at the origin
+  with color white, w 60, h 22, n 5, pane glass, r 4
+  wall: box w,h color round 2 at 0,-h/2
+  roof: box w+8,5 color-14 round 2 at 0,-h
+  pane: box r*2,r*2 pane round r*.6 x n at (i-(n-1)/2)*(w-6)/n,-h/2 thick 1.4
+funnel-ship : group                                  # a ship's funnel, raked, its foot at the origin
+  with color red, top black, h 40, w 15
+  pipe: poly -w/2,0 -w*.7-3,-h w*.3,-h w/2,0 color
+    mark top: box 60,h*.5 top at 0,-h
+ship-wheel : group                                   # a ship's steering wheel, its middle at the origin
+  with color walnut
+  spoke: limb 10,0,4 28,0,5 44,0,6 color around 8 by 0,0
+  rim: ring 31,23 color+8
+  hub: oval 9 brass
+dashboard : view                                     # what the driver sees; the wheel on the left
+  with color slate
+  frame: box 240,200 day round 22
+  road: poly 10,-30 40,-30 130,40 -80,40 asphalt
+  pillar: poly -130,-110 -108,-110 -92,20 -130,20 color-14
+  mirror: box 54,16 black round 6 at 40,-84
+  board: blob -130,0! -60,-14 40,-8 130,-2! 130,110! -130,110! color
+  speedometer: speed-dial at -50,24 size .3
+  vent: box 34,18 black round 4 x 2 step 42,0 at 40,16
+    mark bands grey 4 .3
+  radio: box 74,36 black round 4 at 60,50
+  screen: box 44,24 sky-10 round 2 at 56,50
+  knob: oval 5 steel x 2 at 88,42+i*16
+  glove-box: box 60,24 color-12 round 3 at 60,86
+  wheel-rim: ring 62,51 black at -50,56
+  wheel-spoke: limb 0,0 0,52 black 10 around 3 by 0,0 first 0 at -50,56
+  wheel-hub: oval 17 black+8 at -50,56
+speed-dial : group                                   # 200 across; `speed` 0 to 1
+  with speed .55
+  case: oval 100 black
+  rim: ring 100,92 chrome
+  warm: arc 78,78 60 -20 red 7
+  tick: line 72,0 86,0 white 3.4 around 11 by 0,0 fan 240 first -90
+  needle: group turn -210+speed*240
+    hand: poly 0,-5 74,0 0,5 red
+  hub: oval 12 steel
+pedals : group                                       # clutch, brake, throttle
+  floor: box 210,150 slate round 10
+    mark bands slate-12 6 .5
+  clutch: pedal-one at -66,-10
+  brake: pedal-one at -6,-10
+  throttle: pedal-one h 84 w 34 at 62,0
+pedal-one : group
+  with w 44, h 44
+  arm: limb 0,-90 0,0 iron 9 flat
+  plate: box w,h rubber round 6
+  grip: line 0-w*.32,0 w*.32,0 steel 3 x floor(h/14) at 0,0-h/2+12+i*13
+spiral-end : group                                   # a curled wooden stem's end
+  curl: limb 0,8,9 -2,-10,8 12,-18,7 22,-8,6 12,-2,5 walnut+4

@@ -1,0 +1,354 @@
+# ---- in the house
+housewife : person "Housewife"
+  cloth lilac hairs hair_brown
+  hair: hair-bun hair_brown
+  legs: skirt violet len 60
+  over: apron white
+  tray: group at 0,-104
+    pie: oval 26,8 crust
+    dish: sector 27 180 0 white size 1,.4
+  arm-l: arm-carry at -21,-139 flip over tray
+  arm-r: arm-carry at 21,-139 over tray
+housework : person "Housework"
+  skin skin4 cloth lime hairs hair_black lower denim
+  arm-r raise 40 bend 50
+    hand.held: mop at 3,75 turn -8 size .5 level
+  arm-l raise 20 bend 0 over legs
+    hand.held: bucket-held at 0,6 turn 20
+tenant : person "Tenant"
+  skin skin5 cloth amber lower denim shoes white hairs hair_black
+  hair: hair-curly hair_black
+  door: door-full size 1.6 at 70,0 behind leaf_c blue
+  arm-r raise 40 bend 60
+    hand.key: key-old at -2.3,7.8 turn -90 size 0.362 level
+landlord : person "Landlord"
+  cloth grey-20 lower grey-30 hairs hair_grey
+  top: jacket grey-20
+  beard: moustache hair_grey
+  house: house at 84,0 size .9 behind
+  arm-l raise 60 bend 10
+    hand.key: key-old at -3.3,6 turn 90 size 0.483 flip level
+home-owner : person "Home owner"
+  cloth teal hairs hair_red
+  hair: hair-bob hair_red
+  legs: skirt navy
+  house: family-house at 62,-4 size 1.5 behind
+  arm-r raise 30 bend 90 over top
+    hand.key: key-old at -0.692,9.3 turn -90 size 0.423 level
+chimney-sweep : person "Chimney sweep"
+  cloth black lower black hairs hair_blond
+  top: jacket black buttons 4 front black+20 tie white
+  hat: group at 0,-151
+    crown: box 32,24 black at 0,-56
+    brim: box 50,5 black+8 round 2 at 0,-43
+  smut: oval 4,2.4 grey-30 edge none at -9,-166
+  arm-l raise 24 bend 0
+    hand.brush: group at 0,8 level
+      coil: ring 22,17 iron at 0,14
+      end: line 0,34 -16,44 -30,30 iron 3
+      bristle: line 0,5 0,17 grey-40 3 around 10 by 0,0 at -32,22
+  ladder: ladder at 46,0 behind size 1.1 turn 5
+# ---- in the town
+settler : person "Settler"
+  cloth cream lower brown shoes brown hairs hair_brown
+  over: vest leather band none
+  hat: brimmed-hat at 0,-151
+  beard: beard hair_brown
+  arm-r raise 20 bend 0
+    hand.axe: axe at 0,4 level
+  cabin: log-cabin at 78,-6 behind size .8
+inhabitant : person "Inhabitant"
+  skin skin3 cloth olive lower khaki hairs hair_grey
+  house: house-small at -58,0 size 1.8 behind
+  house: house-small at 58,0 size 1.8 behind roofs slate wall amber+10
+inhabitant-woman : inhabitant "Inhabitant (woman)"
+  skin skin4 cloth rose hairs hair_black
+  hair: hair-bun hair_black
+  legs: skirt crimson
+passer-by : street "Passer-by"
+  wall: box 260,150 amber+18 at 0,-36 under ground
+  window: window x 3 at -80+i*80,-36 size 1.9
+  walker: person-side cloth crimson lower navy hairs hair_brown at 6,56 size .62
+    leg-far raise -20 bend 14
+    leg-near raise 24
+    arm-far raise 26
+    arm-near raise -22
+pedestrian : scene "Pedestrian"
+  air concrete+14  earth asphalt  horizon 40
+  stripe: poly -16,44 4,44 0,104 -34,104 white x 5 at -80+i*44,0 edge none
+  walker: person-side cloth teal lower denim skin skin4 hairs hair_black at -10,78 size .74
+    leg-far raise -22 bend 16
+    leg-near raise 26
+    arm-far raise 26
+    arm-near raise -22
+  light: group at 90,46
+    pole: box 6,90 iron at 0,-30
+    case: box 24,46 black round 4 at 0,-80
+    red: oval 7 red-40 at 0,-91
+    green: oval 7 lime at 0,-70
+mayor : person "Mayor"
+  cloth navy lower navy hairs hair_grey
+  top: jacket navy
+  chain: mayor-chain at 0,0
+  arm-r raise 24 bend 40
+    hand.shears: scissors at -2,-8 turn 0 size .28 level
+  ribbon: limb -70,-88 0,-80 70,-88 red 9 under arm-l
+mayoress : person "Mayoress"
+  skin skin4 cloth crimson hairs hair_black
+  hair: hair-bob hair_black
+  legs: skirt crimson
+  top: jacket crimson tied 0
+  chain: mayor-chain at 0,0
+  arm-r raise 130 bend 20
+homeless : person "Homeless person"
+  cloth moss lower brown hairs hair_brown skin skin2-6 size 1
+  legs: legs-sitting brown
+  top: coat moss hem 78 flare 24
+  hat: beanie-cap red-10 at 0,-151
+  beard: beard hair_brown len 6
+  bench: park-bench at 0,-34 size 2.6,2 behind
+  bag: group at 58,-80
+    blob 14,-30! 20,-10 16,0! both blue
+    limb -8,-28 0,-40 8,-28 blue-20 3
+  blanket: poly 27,-86 31,-52 both amber under arm-l
+beggar : person "Beggar"
+  cloth tan lower grey-30 hairs hair_grey
+  legs: legs-crossed grey-30
+  top: shirt tan
+    mark patch: box 10,12 red at -10,-110
+  hair: hair-long hair_grey
+  beard: beard hair_grey len 10
+  arm-r raise 40 bend 60 over top
+  bowl: group at 34,-104
+    sector 14 180 0 walnut
+    oval 4 gold x 3 step 7,0 at -7,-3
+tramp : person "Tramp"
+  cloth olive lower brown shoes leather hairs hair_brown
+  top: coat olive hem 60
+  hat: brimmed-hat at 0,-151
+  beard: beard hair_brown len 0
+  arm-r raise 60 bend 110
+  stick: limb -10,-128 74,-176 oak 5 behind
+  bundle: group at 76,-176 behind
+    ball: oval 18,16 red at 0,12
+      mark spots white 4 2
+    knot: poly 0,0 10,-10 -10,-10 red
+firefighter : person "Firefighter"
+  cloth navy lower navy shoes black
+  top: jacket-fire navy
+  mark band: box 60,6 hivis at 0,-16 on legs
+  hat: group at 0,-151
+    dome: blob 0,-60 18,-54 24,-38 22,-34! both red shaded
+    ridge: box 6,24 red-14 round 3 at 0,-50
+    badge: oval 5 gold at 0,-46
+    brim: limb -28,-34 0,-38 28,-34 red-10 6
+  arm-r raise 24 bend 40
+    hand.hose: group at 0,6 level
+      nozzle: limb 0,4,10 24,-18,6 brass
+      jet: limb 26,-20,4 70,-50,14 water
+  hose: line 26,-86 40,-50 34,-10 60,0 red 7 behind
+fire-brigade : group "Fire brigade"
+  @stand
+  truck: fire-engine at -1.2,-4 size 0.994
+  crew: firefighter at -88,8 size .52
+    hose if 0
+    arm-r raise 9 bend 6
+      hand.hose if 0
+  crew: firefighter skin skin4 at 8,8 size .52
+    hose if 0
+    arm-r raise 9 bend 6
+      hand.hose if 0
+# ---- on the road
+motorcyclist : motorbike-front "Motorcyclist"
+  @stand
+driver : car-people "Driver"
+  @show driver wheel
+  @zoom 1.5
+driver-woman : car-people "Driver (woman)"
+  @stand
+  driver cloth rose hairs hair_red skin skin1
+    hair: hair-long hair_red
+  @show driver wheel
+  @zoom 1.5
+front-passenger : car-people "Front-seat passenger"
+  @stand
+  @show passenger
+  @zoom 1.5
+motorist : car-people "Motorist"
+  @stand
+  no passenger
+motorist-woman : car-people "Motorist (woman)"
+  @stand
+  color teal
+  no passenger
+  driver cloth rose hairs hair_blond skin skin3
+    hair: hair-bob hair_blond
+road-user : street "Road users"
+  walker: person cloth lime at -94,60 size .42
+  bike: cyclist at -53,91 size 0.409
+  car: motorcar teal at 56,92 size .55
+courier : person "Courier"
+  skin skin4 cloth lime lower black shoes white hairs hair_black
+  legs: legs-posed black shorts 1
+  hat: hard-dome lime at 0,-151
+  pack: box 66,74 lime-20 round 6 at 0,-128 behind
+  strap: pack-straps lime-24 over top
+  arm-r raise 40 bend 60 over top
+    hand.parcel: box 30,24 card at 6,8 level
+  bike: bicycle at -78,-4 size .9 behind
+commuter : platform-scene "Commuter"
+  train at 24,58
+  man: person cloth grey-20 lower grey-30 hairs hair_black skin skin3 at -62,94 size .56
+    top: jacket grey-20
+    arm-l raise 9 bend 0
+      hand.case: group at 0,8 turn 9
+        body: box 34,24 leather round 3 at 0,14
+        handle: arc 6,6 180 180 leather-20 3 at 0,3
+    arm-r raise 20 bend 90 over top
+      hand.phone: mobile at -7.5,-0.736 size 0.172 level
+# ---- those who serve
+tour-guide : person "Guide"
+  cloth sky lower navy hairs hair_red
+  hair: hair-tails hair_red
+  legs: skirt navy
+  badge: box 14,9 white at 11,-128 thick 1.2
+  arm-r raise 165 bend 10
+    hand.sign: group at 0,6 level
+      stick: limb 0,16 0,-40 oak 4
+      flag: poly 0,-40 40,-30 0,-18 amber
+flight-attendant : person "Flight attendant"
+  skin skin4 cloth navy hairs hair_black
+  hair: hair-bun hair_black
+  legs: skirt navy
+  top: jacket navy tied 0
+  scarf: poly 0,-146 9,-146 5,-139 14,-126 2,-134 red
+  hat: group at 0,-151
+    cap: blob -15,-46! -12,-57 10,-60 17,-49! navy+10
+  tray: group at 0,-104
+    plate: box 62,5 steel round 2
+    cup: cup-far at 14,-3
+    glass: poly 5,-18 4,0 both sky at -12,-3
+  arm-l: arm-carry at -21,-139 flip over tray
+  arm-r: arm-carry at 21,-139 over tray
+conductor : person "Conductor"
+  cloth navy lower navy hairs hair_blond
+  top: jacket navy
+  hat: peaked-cap navy band red
+  whistle: whistle at -1.3,-123 size 0.04
+  arm-r raise 150 bend 10
+    hand.disc: group at 0,6 level
+      stick: limb 0,10 0,-16 white 5
+      plate: oval 16 lime edge white at 0,-30
+ticket-inspector : person "Ticket inspector"
+  skin skin3 cloth teal-20 lower grey-30 hairs hair_black
+  over: vest teal-30 band none
+  beard: moustache hair_black
+  bag: box 26,20 leather at 26,-88
+  strap: line -14,-144 26,-96 leather 4
+  arm-l raise 50 bend -10
+    hand.ticket: group at 0,8 turn 60
+      paper: box 34,18 amber round 2 at 0,4
+      hole: oval 3 white at 10,4
+      line: line -12,2 2,2 amber-40 2 x 2 step 0,5
+sailor : person "Sailor"
+  skin skin5 cloth white lower navy hairs hair_black
+  mark bands navy 9 .3 on top.body
+  collar: poly 0,-122 6,-134 20,-146 8,-149 0,-140 both navy
+  knot: poly 0,-128 7,-112 0,-116 both red
+  hat: group at 0,-151
+    crown: oval 21,9 white at 0,-50
+    band: box 40,7 navy round 2 at 0,-42
+  arm-l raise 24 bend 0
+    hand.rope: ring 15,9 wicker at 0,14 level
+captain : person "Captain"
+  cloth navy lower white shoes white hairs hair_grey
+  top: jacket navy buttons 3
+  beard: beard hair_grey
+  hat: peaked-cap white band black visor black
+  wheel: ship-wheel at 62,-100 size .9
+  arm-r raise 60 bend 0
+harbour-pilot : person "Harbour pilot"
+  skin skin3 cloth red lower navy hairs hair_grey
+  over: vest amber
+  hat: peaked-cap navy
+  boat: ship-small at 74,-16 size .9 behind
+  waves: waves sky-30 1 at 90,-2 size .6
+  arm-r raise 100 bend 0
+crew : group "Crew"
+  @stand
+  pilot: captain cloth navy lower navy shoes black hairs hair_black at -50,0
+    no wheel beard
+    arm-r raise 9 bend 6
+  steward: person cloth navy skin skin3 lower navy hairs hair_black at 50,0
+    top: jacket navy tie teal
+  attendant: flight-attendant at 0,10
+crew-member : people/travel/crew "Crew member"
+  @show attendant
+# ---- those who travel
+traveller : person "Traveller"
+  skin skin3 cloth teal lower khaki shoes brown hairs hair_black
+  hair: hair-bob hair_black
+  arm-l raise 9 bend 0
+    hand.case: suitcase at 0,8 by -10,40 turn 9 size 0.325
+  arm-r raise 20 bend 90 over top
+    hand.ticket: box 26,14 amber round 2 at 0,2 level
+travel-companions : group "Travelling companions"
+  @stand
+  one: traveller at -38,0
+  two: person skin skin1 cloth red lower denim hairs hair_blond at 34,0
+    arm-r raise 9 bend 0
+      hand.case: suitcase navy at -3.2,46 size 0.342 level
+tourist : person "Tourist"
+  cloth amber lower khaki shoes brown hairs hair_blond skin skin1
+  legs: legs-posed khaki shorts 1 socks white
+  mark spots red 5 3 on top.body
+  hat: straw-brim at 0,-155 size 0.872
+  camera: camera-worn at 0,0
+  arm-r raise 30 bend 80 over camera
+    hand.map: box 36,26 paper at 4,2 level
+      mark fold: line -8,-20 -8,20 sky 2
+      mark way: line -16,8 -2,-4 14,4 red 2
+tourism : scene "Tourism"
+  earth sandstone  horizon 44
+  temple: portico w 110 len 44 n 6 at 30,46
+  guide: tour-guide at -86,84 size .5
+  one: tourist at -34,90 size .46
+  two: tourist cloth sky skin skin4 at 10,92 size .46
+  three: tourist cloth lime skin skin3 at 54,90 size .46
+holidaymaker : beach "Holidaymaker"
+  person: person cloth yellow skin skin4 hairs hair_black at -30,92 size .74
+    hair: hair-long hair_black
+    legs: legs-posed teal shorts 1 shoes amber
+    specs: glasses
+    hat: straw-brim at 0,-155 size 0.872
+    ring: ring 30,17 red at 0,-92 size 1,.7 over top
+      mark stripes white 3
+  parasol: parasol at 70,84 size 1.2
+stowaway : view "Stowaway"
+  frame: box 240,200 slate-20 round 22
+  floor: box 260,60 walnut-10 at 0,82
+  crate: box 74,66 oak at -62,30
+    mark planks oak-24 4
+  barrel: box 48,70 walnut+8 round 10 at 86,34
+  sailor: person cloth olive skin skin1 hairs hair_brown at 14,104 size .72
+    legs: none
+    head smile -.6
+  front: box 104,62 oak+10 at 14,70
+    mark planks oak-14 5
+    mark brace: line -60,30 60,-30 oak-24 6
+  lamp: oval 9,13 lemon at 60,-52
+  cord: line 60,-100 60,-66 black 2
+adventurer : person "Adventurer"
+  cloth khaki lower khaki-24 shoes leather hairs hair_brown
+  pack: pack-behind leather behind
+  hat: brimmed-hat leather brim 32 high 14 at 0,-151
+  beard: beard hair_brown len 0
+  strap: pack-straps leather over top
+  belt: belt black
+  arm-l raise 60 bend -60
+    hand.lamp: group at 0,8 turn 120
+      ring: arc 6,6 180 180 iron 2 at 0,6
+      glass: box 14,18 lemon round 3 at 0,18
+      top: box 18,5 iron at 0,8
+  arm-r raise 14 bend 0
+    hand.map: scroll-roll blue+25 at 2.8,-7.2 turn -90 size 1.2 level

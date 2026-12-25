@@ -6,7 +6,8 @@
  "region": "everywhere",
  "_about": "a 2.5 t counterbalanced forklift: 1.6 m wheelbase, 1.15 m wide; drive wheels in front, steered wheels under the rounded counterweight; the seat under the overhead guard 2.15 m up; the two-stage mast 2.0 m lowered with its lift and tilt cylinders, the fork carriage, the load backrest and two 1.07 m forks",
  "params": {
-  "steer": 0
+  "steer": 0,
+  "lift": 0
  },
  "materials": {
   "paint": {
@@ -675,7 +676,7 @@
    "type": "box",
    "material": "mast",
    "size": [
-    0.1,
+    0.12,
     2.0,
     0.12
    ],
@@ -687,33 +688,17 @@
    "mirror": "z"
   },
   {
-   "id": "inner",
-   "type": "box",
-   "material": "mast",
-   "size": [
-    0.08,
-    1.95,
-    0.08
-   ],
-   "at": [
-    0.76,
-    1.08,
-    0.29
-   ],
-   "mirror": "z"
-  },
-  {
    "id": "crossTop",
    "type": "box",
    "material": "mast",
    "size": [
-    0.1,
+    0.08,
     0.1,
     0.88
    ],
    "at": [
-    0.72,
-    2.0,
+    0.62,
+    1.86,
     0
    ]
   },
@@ -724,11 +709,26 @@
    "size": [
     0.08,
     0.08,
-    0.8
+    0.88
    ],
    "at": [
-    0.72,
+    0.62,
     1.0,
+    0
+   ]
+  },
+  {
+   "id": "crossLow",
+   "type": "box",
+   "material": "mast",
+   "size": [
+    0.08,
+    0.08,
+    0.88
+   ],
+   "at": [
+    0.62,
+    0.25,
     0
    ]
   },
@@ -738,50 +738,127 @@
    "material": "mast",
    "r": 0.05,
    "from": [
-    0.68,
+    0.53,
     0.3,
     0
    ],
    "to": [
-    0.68,
-    1.29,
-    0.0
-   ],
-   "sides": 10
-  },
-  {
-   "id": "liftRamRod",
-   "type": "rod",
-   "material": "chrome",
-   "r": 0.025,
-   "from": [
-    0.68,
-    1.191,
-    0.0
-   ],
-   "to": [
-    0.68,
-    1.95,
+    0.53,
+    1.85,
     0
    ],
-   "sides": 8
+   "sides": 10
   },
   {
-   "id": "liftRamGland",
-   "type": "rod",
-   "material": "mast",
-   "r": 0.0575,
-   "from": [
-    0.68,
-    1.191,
-    0.0
+   "id": "innerMast",
+   "type": "slide",
+   "move": [
+    0,
+    1.5,
+    0
    ],
-   "to": [
-    0.68,
-    1.29,
-    0.0
+   "parts": [
+    {
+     "id": "inner",
+     "type": "box",
+     "material": "mast",
+     "size": [
+      0.08,
+      1.95,
+      0.08
+     ],
+     "at": [
+      0.74,
+      1.08,
+      0.27
+     ],
+     "mirror": "z"
+    },
+    {
+     "id": "innerTop",
+     "type": "box",
+     "material": "mast",
+     "size": [
+      0.08,
+      0.08,
+      0.62
+     ],
+     "at": [
+      0.74,
+      2.0,
+      0
+     ]
+    },
+    {
+     "id": "ramHead",
+     "type": "box",
+     "material": "mast",
+     "size": [
+      0.22,
+      0.06,
+      0.1
+     ],
+     "at": [
+      0.635,
+      1.98,
+      0
+     ]
+    },
+    {
+     "id": "liftRamRod",
+     "type": "rod",
+     "material": "chrome",
+     "r": 0.028,
+     "from": [
+      0.53,
+      0.35,
+      0
+     ],
+     "to": [
+      0.53,
+      1.95,
+      0
+     ],
+     "sides": 8
+    },
+    {
+     "id": "sheave",
+     "type": "rod",
+     "material": "dark",
+     "r": 0.05,
+     "from": [
+      0.82,
+      2.0,
+      0.06
+     ],
+     "to": [
+      0.82,
+      2.0,
+      0.18
+     ],
+     "sides": 10,
+     "mirror": "z"
+    },
+    {
+     "id": "chain",
+     "type": "rod",
+     "material": "dark",
+     "r": 0.012,
+     "from": [
+      0.86,
+      0.62,
+      0.12
+     ],
+     "to": [
+      0.86,
+      1.97,
+      0.12
+     ],
+     "sides": 4,
+     "mirror": "z"
+    }
    ],
-   "sides": 10
+   "by": "lift"
   },
   {
    "id": "tiltRamBarrel",
@@ -838,132 +915,126 @@
    "mirror": "z"
   },
   {
-   "id": "chain",
-   "type": "rod",
-   "material": "dark",
-   "r": 0.012,
-   "from": [
-    0.85,
-    0.6,
-    0.12
-   ],
-   "to": [
-    0.8,
-    1.95,
-    0.12
-   ],
-   "sides": 4,
-   "mirror": "z"
-  },
-  {
    "id": "carriage",
-   "type": "box",
-   "material": "mast",
-   "size": [
-    0.06,
-    0.45,
-    1.05
-   ],
-   "at": [
-    0.88,
-    0.38,
-    0
-   ]
-  },
-  {
-   "id": "backrestFrame",
-   "type": "box",
-   "material": "mast",
-   "size": [
-    0.04,
-    0.05,
-    1.05
-   ],
-   "at": [
-    [
-     0.88,
-     0.62,
-     0
-    ],
-    [
-     0.88,
-     1.22,
-     0
-    ]
-   ]
-  },
-  {
-   "id": "backrestBar",
-   "type": "box",
-   "material": "mast",
-   "size": [
-    0.03,
-    0.62,
-    0.03
-   ],
-   "at": [
-    0.88,
-    0.92,
+   "type": "slide",
+   "move": [
+    0,
+    3.0,
     0
    ],
-   "along": {
-    "n": 8,
-    "from": [
-     0,
-     0,
-     -0.5
-    ],
-    "to": [
-     0,
-     0,
-     0.5
-    ]
-   }
-  },
-  {
-   "id": "forkShank",
-   "type": "box",
-   "material": "fork",
-   "size": [
-    0.045,
-    0.55,
-    0.12
+   "parts": [
+    {
+     "id": "carriage",
+     "type": "box",
+     "material": "mast",
+     "size": [
+      0.06,
+      0.45,
+      1.05
+     ],
+     "at": [
+      0.88,
+      0.38,
+      0
+     ]
+    },
+    {
+     "id": "backrestFrame",
+     "type": "box",
+     "material": "mast",
+     "size": [
+      0.04,
+      0.05,
+      1.05
+     ],
+     "at": [
+      [
+       0.88,
+       0.62,
+       0
+      ],
+      [
+       0.88,
+       1.22,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "backrestBar",
+     "type": "box",
+     "material": "mast",
+     "size": [
+      0.03,
+      0.62,
+      0.03
+     ],
+     "at": [
+      0.88,
+      0.92,
+      0
+     ],
+     "along": {
+      "n": 8,
+      "from": [
+       0,
+       0,
+       -0.5
+      ],
+      "to": [
+       0,
+       0,
+       0.5
+      ]
+     }
+    },
+    {
+     "id": "forkShank",
+     "type": "box",
+     "material": "fork",
+     "size": [
+      0.045,
+      0.55,
+      0.12
+     ],
+     "at": [
+      0.94,
+      0.33,
+      0.3
+     ],
+     "mirror": "z"
+    },
+    {
+     "id": "forkBlade",
+     "type": "box",
+     "material": "fork",
+     "size": [
+      1.07,
+      0.045,
+      0.12
+     ],
+     "at": [
+      1.47,
+      0.08,
+      0.3
+     ],
+     "mirror": "z"
+    },
+    {
+     "id": "forkHeel",
+     "type": "sphere",
+     "material": "fork",
+     "r": 0.05,
+     "at": [
+      0.94,
+      0.08,
+      0.3
+     ],
+     "mirror": "z",
+     "sides": 8
+    }
    ],
-   "at": [
-    0.94,
-    0.33,
-    0.3
-   ],
-   "mirror": "z"
-  },
-  {
-   "id": "forkBlade",
-   "type": "box",
-   "material": "fork",
-   "size": [
-    1.07,
-    0.045,
-    0.12
-   ],
-   "at": [
-    1.47,
-    0.08,
-    0.3
-   ],
-   "mirror": "z"
-  },
-  {
-   "id": "forkHeel",
-   "type": "sphere",
-   "material": "fork",
-   "r": 0.05,
-   "at": [
-    0.94,
-    0.08,
-    0.3
-   ],
-   "mirror": "z",
-   "sides": 8
+   "by": "lift"
   },
   {
    "id": "tail",

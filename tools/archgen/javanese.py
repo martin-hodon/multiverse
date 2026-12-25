@@ -24,6 +24,7 @@
 # profile (t, d) from the axis to the corner in fractions of the half-width (t along the side, d out from the middle, the
 # last step the corner, t = d). Front +z; y 0 on the ground.
 import os, sys, json, math
+from kit import write_component
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 COMP = os.path.join(ROOT, "assets", "architecture", "components")
 r4 = lambda v: round(v, 4)
@@ -91,12 +92,7 @@ def rot(at, q):
     return [x, y, z, r4(yaw + q * math.pi / 2)]
 
 
-def write(name, doc):
-    p = os.path.join(COMP, name + ".json")
-    with open(p, "w") as f:
-        json.dump(doc, f, indent=1)
-        f.write("\n")
-    print("wrote", os.path.relpath(p, ROOT), len(doc["parts"]), "parts")
+write = write_component
 
 
 # ---- the ratna -------------------------------------------------------------------------------------------------------

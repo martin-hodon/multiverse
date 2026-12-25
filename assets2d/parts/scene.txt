@@ -1,0 +1,295 @@
+# PLACES AND LANDSCAPES: a `scene` is a framed view 240 wide and 200 high, its middle at 0,0 (left -120 .. 120, top -100 .. 100).
+# Sky, then what stands far, then the ground, then what stands near:
+#
+#   dune : scene "Dune"
+#     earth sand
+#     hill sand-8 at 40,40 size 1.2 under ground       far: behind the ground's edge
+#     palm: tree-palm at -60,70                         near: on it
+
+scene : view
+  with air day, earth grass, horizon 30
+  frame: box 240,200 air round 22
+  ground: blob -130,horizon! -60,horizon-3 40,horizon+3 130,horizon! 130,110! -130,110! earth
+night-scene : scene
+  air night  earth forest-20
+  star: star 3 5 .4 moon x 14 at 0-110+220*rnd(i+2),0-92+80*rnd(i+5) edge none
+  moon: oval 13 moon at 70,-62
+sun : group
+  with color sun, r 17
+  ray: leaf r*.55,r*.3 color-6 blunt around 12 by r*1.25,0 edge none
+  disc: oval r color
+cloud : fused                                        # 60 wide, its middle at the origin
+  with color cloud
+  oval 30,9 color at 0,8
+  oval 14 color at -12,0
+  oval 17 color at 8,-5
+  oval 9 color at 22,4
+hill : group                                         # the middle of its foot at the origin, 100 wide
+  with color grass, high 40
+  slope: blob -62,30! -50,0 -22,0-high*.8 4,0-high 30,0-high*.6 52,0 62,30! color
+mountain : group                                     # a peak, 100 wide, its snow on it
+  with color slate, cap snow, high 80
+  face: poly -56,4 -30,0-high*.45 -20,0-high*.4 0,0-high 16,0-high*.62 26,0-high*.55 56,4 color
+  mark side: poly 0,0-high 16,0-high*.62 26,0-high*.55 60,6 6,6 -6,0-high*.5 color-18 on face
+  mark snow: poly 0,0-high-8 30,0-high*.5 17,0-high*.66 9,0-high*.58 2,0-high*.68 -7,0-high*.56 -13,0-high*.66 -26,0-high*.5 cap on face if cap
+tree-round : group                                   # stands on the origin, 60 high
+  with leaves foliage, wood bark
+  trunk: limb 0,0,8 0,-30,6 wood
+  crown: fused at 0,-42
+    oval 14 leaves at -9,4
+    oval 14 leaves at 10,3
+    oval 15 leaves at 0,-8
+  mark shade: oval 20,16 leaves-16 at 10,-32 on crown
+tree-fir : group
+  with leaves conifer, wood bark
+  trunk: box 7,12 wood at 0,-6
+  tier: poly 0,-26 17,0 -17,0 leaves round 2 x 3 at 0,-10-i*14 size 1-i*.2
+waves : group                                        # rows of small waves on water
+  with color white, n 4
+  line -9,0 -4,-3 0,0 4,-3 9,0 color 1.6 x n*3 at -95+mod(i;3)*80+odd(floor(i/3))*30,floor(i/3)*14 fade .49
+# ---- more views
+sea-scene : scene                                    # open water to the horizon
+  earth sea  horizon 0
+  waves: waves water 6 at 0,22
+lookdown : view                                      # land and water seen from above, like a map; the land: `isle`
+  with deep water
+  frame: box 240,200 deep round 22
+  waves: waves white 14 at 0,-90 fade .6
+isle : blob                                          # its shores a rim of sand
+  color meadow edge sand thick 9
+cleft : scene                                        # two walls of rock and what lies between them
+  with rock terracotta, gap 45, foot 24, rim -45, bed water, layers 7
+  earth rock-28  horizon 5
+  river: limb 0,4,foot*.5 foot*.35,30,foot*.8 -foot*.35,60,foot*1.3 0,110,foot*2 bed
+  wall: cleft-wall gap gap foot foot rim rim layers layers mirror
+cleft-wall : group
+  with gap 45, foot 24, rim -45, rock terracotta, layers 7
+  face: poly gap,rim 130,rim-8 130,110 foot*1.5,110 foot+6,62 foot+12,58 gap-12,10 gap-2,6 rock
+  mark layer: bands rock-14 layers .45
+# ---- what grows and lies there: each stands on the origin
+tree-palm : group                                    # 70 high
+  with leaves foliage, wood tan
+  trunk: limb 0,0,8 3,-30,6 10,-58,5 wood
+  crown: group at 10,-60
+    frond: palm-frond mirror
+  nut: oval 3.5 walnut x 2 at 7+i*7,-55 thick 1.5
+palm-frond : group                                   # the right half of a palm's head
+  with leaves foliage
+  leaf 36,11 leaves bend .3 around 4 by 0,0 fan 105 first -12
+tree-acacia : group                                  # an umbrella of leaves, 60 high
+  with leaves olive, wood bark
+  trunk: limb 0,0,6 1,-28,5 wood
+  branch: limb 0,-24,4 19,-46,3 wood mirror
+  crown: blob 0,-64 24,-60 42,-48 20,-42 0,-44 both leaves scallop 2,18
+tree-bare : group
+  with wood bark
+  branch: limb 0,-26,4.5 14,-42,3 20,-60,1.5 wood mirror
+  branch: limb 0,-34,4 -5,-52,3 -3,-70,1.5 wood
+  twig: limb 12,-40,2.6 26,-46,1.2 wood mirror
+  trunk: limb 0,0,9 0,-20,7 0,-40,4 wood
+bush : fused
+  with leaves foliage
+  oval 10,9 leaves at -9,-8
+  oval 10,9 leaves at 10,-8
+  oval 13,12 leaves at 0,-12
+tuft : group                                         # a tuft of grass 16 high
+  with leaves grass-12
+  blade: leaf 16-abs(i-2)*2,3.4 leaves around 5 by 0,0 fan 100 thick 1.4
+reeds : group                                        # bulrushes 46 high
+  with leaves olive
+  stem: line 0,0 (i-1)*3,-40+abs(i-1)*8 leaves-15 2 x 3 at (i-1)*5,0
+  head: limb (i-1)*3,-42+abs(i-1)*8 (i-1)*3.4,-30+abs(i-1)*8 chocolate wide 5 x 3 at (i-1)*5,0 thick 1.4
+  blade: leaf 30,4 leaves around 4 by 0,0 fan 70 thick 1.4
+rock : group                                         # a stone lying, 60 wide, 40 high
+  with color stone
+  body: poly -30,0 -27,-18 -12,-36 9,-40 25,-24 31,-4 26,0 color round 3
+  mark side: poly 9,-44 4,-22 12,4 40,4 40,-40 color-14 on body
+  mark light: poly -30,-18 -12,-40 10,-42 4,-23 -14,-20 color+12 on body
+gull : group                                         # a bird far off
+  with color grey-30
+  line 0,0 6,-6 12,-3 color 2 mirror
+sail : group                                         # a sailing boat 40 high, afloat at the origin
+  with hull oak, cloth white
+  hull: poly -18,-7 20,-7 13,3 -13,3 hull round 2
+  mast: line 0,-7 0,-42 hull-30 2
+  main: poly 2,-41 17,-11 2,-11 cloth
+  jib: poly -2,-36 -13,-11 -2,-11 cloth-12
+cabin : building                                     # a small house far off, 30 wide
+  size .28
+  no door
+  bays 2
+volcano-shape : group                               # 180 wide, its foot at y 0
+  with rock basalt+14, glow none
+  cone: poly 24,-100 92,0 both rock
+  mark side: poly 6,-110 14,0 100,0 60,-110 rock-10
+  mark flow: poly -14,-104 -10,-70 -30,-30 -22,10 -4,10 -12,-26 6,-66 4,-90 14,-60 30,-20 26,10 44,10 40,-26 18,-104 lava if glow
+  mouth: oval 24,6 basalt-6 at 0,-100
+  pool: oval 18,4 lava at 0,-100 edge none if glow
+heather : group                                    # a cushion of heather
+  bush: bush moss
+  bloom: oval 3.4,4.6 lilac-18 x 9 at -16+mod(i;5)*8,-20+floor(i/5)*8+abs(mod(i;5)-2)*3 thick 1.2
+plume : fused                                         # a pillar of smoke rising from the origin, 80 high
+  with color smoke
+  oval 8,10 color at 0,-8
+  oval 13 color at 5,-24
+  oval 17 color at -4,-42
+  oval 15 color at 16,-52
+  oval 20 color at 2,-66
+yurt : group                                         # a felt tent of the steppe, 50 wide
+  wall: box 48,20 cream round 3 at 0,-10
+  roof: poly 5,-36 28,-18 both linen-6
+  band: line -24,-9 24,-9 red 3
+  door: box 11,17 red-10 at 0,-8.5
+mill-far : group                                     # a windmill in the distance, 60 high
+  body: poly 8,-40 13,0 both cream
+  cap: blob -9,-40! 0,-50 9,-40! brick
+  sails: leaf 32,5 white-20 blunt around 4 by 0,0 first 20 at 0,-42
+fish-far : group                                     # a small fish, 34 long
+  with color orange
+  tail: poly -10,0 -20,-8 -20,8 color-10
+  body: oval 14,8 color
+  eye: oval 1.5 black at 8,-2 edge none
+duck-far : group                                     # a duck afloat, 40 wide; a drake, or with `hood brown collar brown` a duck
+  with coat brown+30, hood green-10, collar white
+  body: blob -20,-10 -8,-7 8,-9 16,-4 8,3 -10,3 coat
+  neck: limb 11,-5,7 13,-16,6 collar
+  head: oval 7,6 hood at 14,-20
+  bill: leaf 10,5 amber blunt at 19,-19
+heron-far : group                                    # a grey wader, 60 high, its feet at the origin
+  leg: line -3,0 -2,-24 amber-20 2
+  leg: line 4,0 2,-24 amber-20 2
+  body: leaf 32,15 grey+18 at 12,-34 turn 160 fat .3
+  neck: limb 9,-34,6 16,-44,5 9,-52,4 13,-60,5 grey+30
+  bill: leaf 17,4 amber at 15,-61
+europe : group                                       # a map in degrees: x the longitude, y the latitude (up is minus)
+  with land meadow, shore 5
+  main: poly 26,-71 18,-69.5 13,-66 10,-63.5 5,-62 5.5,-59 8,-58 10.8,-59.2 12,-57.5 13,-55.4 14.3,-55.5 16.5,-56.8 18.5,-59.8
+  ... 17.2,-61.5 21.5,-64.5 24,-65.8 25,-65 21.3,-62.5 21.5,-60.8 23,-60 28,-60.6 30,-59.9 28,-59.4 24,-59.3 23.5,-58.4 24.2,-57.2 21.5,-57.4
+  ... 21,-55.5 19.5,-54.4 16.5,-54.4 14,-54 11,-54 10.5,-55.5 10.5,-57.5 8.2,-57 8.3,-55 8.8,-53.9 5,-53.2 3.5,-51.5 1.6,-50.5
+  ... 0,-49.5 -1.5,-48.7 -4.7,-48.4 -2,-47 -1.2,-45 -1.6,-43.4 -8.8,-43.3 -9,-38.8 -8.8,-37.1 -6,-36.3 -2,-36.8 -.3,-38.8
+  ... .5,-40.6 3,-42 4,-43.5 7.5,-43.8 9,-44.4 10.5,-42.8 13.5,-41.1 16,-38.9 16,-38 17,-39 16.9,-40.4 18.4,-40 16,-41.6
+  ... 14,-42.6 12.4,-44.3 13.6,-45.6 15,-44.5 18,-42.5 19.5,-41 20.5,-39 21.5,-37 23,-36.6 24,-38 23,-39.5 24,-40.5 26,-40.8
+  ... 27,-38.5 28,-36.7 31,-36.5 34,-36.2 36,-36.5 35,-33 33,-31.2 30,-31.3 25,-31.7 22,-32.8 20,-31 16,-31.3 14,-32.8
+  ... 11,-33.5 10.8,-36.8 3,-36.8 -2,-35.2 -5.8,-35.8 -9.5,-31 -9.5,-20 50,-20 50,-73 land edge sand thick shore
+  black-sea: poly 28,-41.5 35,-42 41,-41.3 38,-45 33,-45 30.5,-46 28.5,-44 sea edge sand thick shore
+  britain: poly -5.5,-50.1 -3,-50.7 1.3,-51.2 1.7,-52.7 0,-53.5 -1.5,-55 -2,-57.5 -4,-58.6 -5.5,-57 -4.8,-54.8 -3,-54 -4.5,-53
+  ... -5,-51.7 -3,-51.4 land edge sand thick shore
+  ireland: poly -10,-51.6 -6.3,-52.2 -6,-54.5 -8,-55.2 -10,-54 land edge sand thick shore
+  sicily: poly 12.5,-38 15.5,-38 15,-36.8 land edge sand thick shore
+  sardinia: poly 8.3,-41 9.7,-41 9.5,-39.2 8.5,-39 land edge sand thick shore
+  corsica: poly 8.7,-42.6 9.5,-42.9 9.4,-41.5 land edge sand thick shore*.7
+  crete: poly 23.6,-35.5 26.2,-35.3 24.6,-34.9 land edge sand thick shore*.7
+  cyprus: poly 32.4,-34.9 34.4,-35.6 33.5,-34.6 land edge sand thick shore*.7
+  gotland: poly 18.2,-57.3 19,-57.9 18.6,-57 land edge sand thick shore*.7
+whale-tail : group                                   # going down, 50 wide
+  fluke: poly 0,-12 10,-26 30,-32 22,-16 6,-4 6,6 both slate-10 round 3
+  ring: oval 22,4 white fade .49 at 0,6
+ship-above : group                                   # a ship seen from above, 50 long
+  hull: poly -26,-9 10,-9 27,0 10,9 -26,9 white round 3
+  deck: box 20,10 oak at -8,0
+  house: box 9,12 red at -14,0
+lighthouse-far : group                               # 70 high
+  tower: poly 6,-52 10,0 both white
+  mark band: bands red 5 .5
+  room: box 11,11 sun at 0,-58
+  roof: poly 0,-72 9,-63 both red
+coral-branch : group                                 # 60 high
+  with color red
+  limb 0,0,10 0,-30,8 0,-60,6 color
+  limb 0,-18,8 18,-32,7 20,-54,5 color mirror
+  limb 0,-36,6 10,-48,5 9,-58,4 color
+wave-crest : group                                   # one breaking wave, 100 wide, its foot at y 0
+  with color sea
+  body: blob -62,2! -40,-20 -10,-56 22,-66 44,-52 48,-36! 36,-46 18,-42 10,-26 20,-8 46,2! color
+  mark light: line -40,-4 -14,-36 14,-52 32,-54 color+24 4
+  mark light: line -24,4 -8,-22 6,-34 color+24 3
+  foam: fused
+    oval 7+odd(i)*2 white x 6 at 2+i*9,-66+abs(i-1.6)*abs(i-1.6)*2.4
+waterdrop : group                                        # 30 high, its middle at the origin
+  with color water
+  body: blob 0,-19! 6,-6 11,4 7,13 0,16 both color
+  glint: line -6,4 -4,9 white 2.4
+rain-lines : group                                   # a shower over the width of a scene, so many streaks in a row
+  with color blue+6, many 10, rows 3, slant 8
+  line 0,0 -slant,18 color 2.4 x many*rows at (mod(i;many)+.5-many/2)*230/many+odd(floor(i/many))*8,(floor(i/many)-(rows-1)/2)*34+10*rnd(i)
+beach-island : scene                                 # a small island with palms in the sea
+  earth sea
+  isle: blob -76,70! -56,52 0,38 56,52 76,70! sand
+  palm: group at -26,50
+    trunk: limb 0,0,8 6,-34,6 0,-74,5 bark
+    frond: leaf 40,11 leaf bend .3 around 6 by 0,0 fan 220 at 0,-74
+  waves: waves n 2 at 0,84
+beach : scene
+  earth sand  horizon 30
+  sun: sun at 80,-62
+  sea: box 260,46 sea at 0,26
+  waves: waves 2 at 0,16
+tree-windy : group                                   # bent over by the wind, on the origin; lean: how far
+  with leaves foliage, wood bark, lean 24
+  trunk: limb 0,0,9 lean*.3,-24,7 lean,-44,5 wood
+  crown: fused at lean*1.3,-54
+    oval 16,13 leaves at -8,2
+    oval 19,11 leaves at 12,-3
+    leaf 24+lean*.6,11 leaves at 14,-4
+    leaf 18+lean*.6,9 leaves at 12,6
+crocus-far : group                                   # a small spring flower, 24 high
+  with color violet+10
+  stem: line 0,0 0,-14 leaf 2.6
+  leaf: leaf 12,4 leaf turn -120 thick 1.2
+  leaf: leaf 12,4 leaf turn -60 thick 1.2
+  cup: blob 0,-12! -6,-18 -6,-28! -2,-23 0,-29! 2,-23 6,-28! 6,-18 color
+snowman : group                                      # 80 high, on the origin
+  ball: oval 25,22 snow at 0,-19
+  ball: oval 19,17 snow at 0,-46
+  ball: oval 13 snow at 0,-67
+  arm: limb 16,-48,3 34,-60,2 bark mirror
+  coal: oval 1.8 black x 3 at 0,-54+i*8 edge none
+  eye: oval 1.6 black at 4,-70 mirror edge none
+  carrot: poly 0,-68 13,-64 0,-63 orange thick 1.4
+  hat: box 17,12 black at 0,-84
+  brim: box 28,4 black at 0,-78
+  scarf: box 24,6 red round 3 at 0,-57
+parrot-far : group                                   # flying, 60 wide
+  tail: leaf 34,8 blue turn 150 at -8,2
+  wing: leaf 32,14 green turn -110 at 0,0 behind
+  body: leaf 32,15 red turn 160 at 14,-2
+  wing: leaf 30,13 amber turn -70 at 2,-2
+  head: oval 6 red at 16,-4
+  bill: leaf 8,5 black turn 40 at 20,-5
+penguin-far : group                                  # 50 high, on the origin
+  foot: oval 6,3 amber at 5,-1 mirror
+  body: blob 0,-50 10,-44 14,-20 10,-3 0,-1 both black
+  mark belly: blob 0,-36 9,-26 8,-6 0,-2 both white
+  mark cheek: oval 4,3 amber at 8,-38 mirror
+  flipper: leaf 24,7 black turn 74 at 9,-32 mirror
+  bill: leaf 7,4 amber turn 90 at 0,-42
+  eye: oval 1.5 white at 4,-44 mirror edge none
+dove-far : group                                   # a sitting dove facing left, 30 long
+  with color silver_grey+30
+  tail: poly 8,2 24,8 22,0 color-16
+  body: blob -14,-6 -8,-13 0,-7 12,-2 8,7 -4,7 color
+  wing: blob -4,-3 8,-3 16,4 2,5 color-14
+  bill: poly -13,-9 -20,-6 -13,-5 amber
+  eye: oval 1.5 black at -10,-8
+camel-far : group                                    # a loaded camel in the distance, 70 long, facing right
+  with fur tan
+  leg: limb 0,-28 1,-14 0,0 fur-14 5 x 4 at -18+i*10+floor(i/2)*6,0
+  body: blob -26,-30 -18,-44 -6,-56 6,-42 18,-34 26,-46 30,-60 42,-62 46,-56 36,-52 32,-34 18,-22 -20,-22 fur
+  tail: line -26,-34 -31,-18 fur-20 3
+  load: blob -20,-30! -16,-50 -6,-60 6,-48 10,-28! crimson
+    mark bands amber 4 .3
+  eye: oval 1.4 black at 37,-58
+sun-hill : scene                                     # a part of the day: the sun `up` this high (0 .. 1) at `x_`, hours on a clock
+  with up .5, x_ 0, hour 9, minute 0, disc_c sun
+  sun: sun disc_c at x_,34-up*98 size .9 under ground
+  house: cabin at -80,66 size .45
+  tree: tree-round at 0,60 size .8
+  clock: clock-hours hour hour minute minute at 76,58 size .55
+landscape : view                                     # a painted view, 150 by 110: hills, a river, the sun
+  frame: box 150,110 day
+  sun: oval 11 sun at 36,-30
+  hill: blob -90,20! -40,-22 6,6 30,60! -90,60! forest+10
+  hill: blob -10,20 40,-10 90,8! 90,60! -20,60! grass
+  field: blob -80,26! 0,16 80,30! 80,60! -80,60! meadow
+  river: limb 30,14,3 12,26,7 18,40,12 -6,60,24 water flat
+  tree: tree-fir x 3 at -56+i*17,34+odd(i)*7 size .8

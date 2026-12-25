@@ -2174,7 +2174,8 @@ export function stoneMaterial(m, { head = false } = {}) {
 // A STATUE'S MATERIAL (statues.js `stone`): marble, bronze, gold, limestone -- or PAINTED, as the Greeks' marble was: its
 // dress in its colours, its skin, hair and eyes (shell.js paints them from the figure's own: stoneAt's `paint`);
 // CHRYSELEPHANTINE, Phidias' gold and ivory: the drapery and hair gold, the flesh ivory; SANDSTONE. (3 bits: composite.js)
-export const STONES = { marble: 1, bronze: 2, gold: 3, limestone: 4, painted: 5, chryselephantine: 6, sandstone: 7 };
+export const STONES = { marble: 1, bronze: 2, gold: 3, limestone: 4, painted: 5, chryselephantine: 6, sandstone: 7,
+  copper: 5 };   // (copper gone green: painted, every part statuary.json paint.copper's `all` -- the 3 bits are full)
 export const PAINTED = new Set([STONES.painted, STONES.chryselephantine]);
 
 // THE ANATOMY's height (in `relief`s) at u across, t up the trunk, zf how far round toward the front (1) or the back (-1)

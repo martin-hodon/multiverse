@@ -22,6 +22,8 @@ the rules an Egyptian temple is built by rather than as a stack of blocks:
     python3 tools/archgen/dendera.py      # -> assets/architecture/dendera.json, assets/finishes/dendera.json
 """
 import json, math, os
+from kit import parts_build, write_json
+from kit import door as kit_door
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 r4 = lambda v: round(v, 4)
 QUARTER = r4(math.pi / 2)
@@ -52,13 +54,10 @@ def crown(H, gorge=None):
 
 
 def door(width, height, at=0):
-    return {"at": r4(at), "width": r4(width), "sill": 0, "springing": r4(height), "head": {"profile": "flat"}, "glass": False}
+    return kit_door(at, width, height, {"profile": "flat"})
 
 
-parts, build = {}, []
-def add(name, d):
-    parts[name] = d
-    build.append(name)
+parts, build, add = parts_build()
 
 
 def step_up(name, z_face, lo, hi, width, depth):
@@ -265,7 +264,7 @@ walls = ["pronaos", "temple", "screen", "west stair room", "west store partition
 doc = {"name": "Temple of Hathor, Dendera",
        "_about": "THE TEMPLE OF HATHOR AT DENDERA (Ptolemaic, 54 BC - AD 20) at its real size, 42 x 81 m, set out by the Egyptian temple's rules: one axis from the open pronaos to the free-standing sanctuary, the floors rising and the roofs falling at every door; battered walls crowned by torus and gorge; hypostyles whose architraves run over the files of columns, the middle aisle wider; the pronaos's Hathor columns joined by screen walls, the inner hall's campaniform, its store rooms either side (tools/archgen/dendera.py).",
        "params": {"detail": 4}, "parts": parts, "build": build}
-open(os.path.join(ROOT, "assets/architecture/dendera.json"), "w").write(json.dumps(doc, indent=1) + "\n")
+write_json("assets/architecture/dendera.json", doc)
 fin = {"name": "Temple of Hathor, Dendera", "building": "architecture/dendera",
        "_about": "Dendera: Nubian sandstone throughout; the walls carved with columns of hieroglyphs in sunk relief inside and out, the columns' shafts painted with them; the mouldings plain ashlar; the naos dark inside.",
        "stone": {"color": "#c9b283", "accent": "#b09a6d", "pat": "ashlar"},
@@ -278,5 +277,5 @@ fin = {"name": "Temple of Hathor, Dendera", "building": "architecture/dendera",
                  {"surface": "floor", "pattern": "floors/flagstones", "palette": "sandstone"},
                  {"parts": walls, "surface": "wall", "pattern": "hieroglyphs/sunk relief", "palette": "sandstone"},
                  {"pattern": "stone/ashlar fine", "palette": "sandstone"}]}
-open(os.path.join(ROOT, "assets/finishes/dendera.json"), "w").write(json.dumps(fin, indent=1) + "\n")
+write_json("assets/finishes/dendera.json", fin)
 print("dendera:", len(parts), "parts")

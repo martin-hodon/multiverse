@@ -2790,3 +2790,67 @@ click again, stopped, to get out by the driver's door (or the first free side).
 braking, a crash into a parked car, a bin knocked over, a wall, the lights by day and night and the brake lamps, and a
 peer's car driven over the network (`traffic.remote`, docs/networking.md) -- one PASS/FAIL line a case, exit 1 on a
 failure.
+
+## The forklift (driving.js FORKLIFT, 2026-12-22)
+
+In a modern town one forklift stands in a yard behind a block of flats over the shops (else behind a block of flats),
+three pallets in a row ahead of its forks: one of cartons, one of sacks, one empty (index.html, the block before
+`createTraffic`: the first stretch of level open ground 4-13 m out from the back wall, the truck's whole working strip
+-- 2.2 m wide, from behind it to past the last pallet -- clear of walls, trunks and props, 6 m off the traffic's lane,
+2 m off any street, out of every site and of the churchyard). The log says where: `forklift: in the yard behind ...`.
+Click beside it to get in, as a car.
+
+- **It drives** as the cars do (one 2-D rigid body, driving.js driveStep), with its own numbers from the spec: 4 t,
+  wheelbase 1.55 m, top 5 m/s forward and 3 back, slow to speed up. Its REAR wheels steer (`steerMax` 1.05 rad, slow to
+  fade with speed): the body turns about the front axle -- the sideways speed relaxes to `w x pivot` instead of 0, so
+  the forks stay on the line while the tail swings out, as a real one's does. A and D still turn it left and right.
+- **R raises the forks, F lowers them** (`lift` in the drive input; R's fishing and F's fireworks wait while you
+  drive): the carriage eases to 0..3 m at 0.3 of its travel a second; the item's slides follow (`setDrive("lift")`:
+  the inner mast half as far).
+- **Pallets** are street props with `pallet: true` (index.html: `r` 0.5, their mass, `top`): drive the forks into one,
+  low, and raise them -- when the forks' tops pass up through the pocket (0.1 m) with the pallet's middle 1.25-1.85 m
+  ahead of the front axle, within 0.22 m of the line and turned less than 0.3 rad, it is picked up, and from then on
+  rides on the forks (`p.carried`, its height `p.lift`), moving and turning with the truck, out of every collision.
+  Lowered to the ground (forks under 1 cm) it is set down where it is. A pallet met with the forks low and not lined up
+  is pushed by the carriage's face instead of bouncing off the truck's box. A pallet never topples.
+- Not yet: pallets do not stack on one another, nor collide with each other (props meet only cars); the chains keep
+  their length.
+
+`node build/drivecheck.mjs` (2026-12-22) has nine forklift cases: its top speed, that A turns it left, the rear steer
+pivoting about the front axle, a tight turn, forks raised and lowered, a pallet picked up, carried and set down, and a
+pallet pushed by the carriage.
+
+## Lifts (elevators.js, 2026-12-22)
+
+Every block of flats and flats over the shops (tools/archgen/modern.py flats) has a passenger lift behind its stair:
+a shaft 1.75 x 1.62 m in the east flat's corner by the hall (the east living room and kitchen give up that corner --
+the living room its TV stand), its door on the hall at each storey, a pit in the ground floor's slab. The building
+marks it with an `elevator` marker (its data: `ys` the floors' heights, `door` the doorway's x from the car's middle,
+`wall`, `shaft` its inside box, and optionally `speed`, its own top speed in m/s -- the Burj Khalifa's 10, as the real
+ones; LIFT.speed, 1 m/s, when left out) -- architecture.js lifeOf gives `def.elevators`; the building viewer shows the shaft
+and its doorways but no car (the car is the game's).
+
+- **The car** is items/modern/lifts/lift-car, one jointed copy a lift, a `lift-landing` at every floor (architecture.js
+  itemJointed). It runs up and down at most 1 m/s, eased in and out (0.6 m/s2: a trapezoid, a slow creep for the last
+  few centimetres); it waits at a floor with its doors open 4 s, then shuts them. Doors take 1.6 s.
+- **Doors**: the car's and the landing's open together and only at the floor where the car stands; a landing's leaves
+  are solid when shut (index.html `collides` -> `elevators.blocked`: the shaft's walls and every shut landing doorway,
+  and inside the car its walls, so you cannot fall down the shaft, nor walk out between floors). Someone standing in
+  the doorway holds the doors open (a safety edge: shutting doors open again).
+- **Calling**: click the call button by a landing (`click to call the lift`); the car comes, a ding, and the doors open.
+  In the car, click the panel (`click for floor N`) or press 1-3 (`Digit1..9`, the floor's number counted from the
+  ground floor as 1) -- the doors shut and it goes. Each landing's indicator shows the car's floor and the car's
+  displays (over the door and on the panel) show it too, with arrows while it moves (a canvas texture each).
+- **Riding**: the car's floor is a moving floor (index.html `cartFloorsAt` starts with `elevators.floorsAt`), so you
+  are carried as on a cart's bed; the lift updates before you move each frame.
+- Not yet: villagers do not use it; one lift a building (the east flat's), not one a stair.
+
+`node build/elevatorcheck.mjs` runs it headless (elevators.js `stepLift` and `blocked`, no browser): the shut
+doorway a wall, the speed and easing, the doors opening only at the car's floor, the shaft's walls, walking into the
+car, the car's own walls, being carried down, the doorway shut while it moves, the doorway holding the doors, a call
+where the car already stands -- one PASS/FAIL line each (part of build/checks.mjs as `lift`).
+
+The reach check (architecture.js `archAccess`, build/accesscheck.mjs) takes each lift as a connection: once the walk
+reaches the floor just out of one of its landing doors, the same spot on every other stop is seeded and the walk goes
+on from there -- so floors reached only by lift (the Burj Khalifa's observation decks, the Atomium's top sphere) count
+as reached. A building without `elevator` markers walks exactly as before.

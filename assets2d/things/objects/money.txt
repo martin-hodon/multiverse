@@ -1,0 +1,372 @@
+# MONEY: coins, notes, prices, papers of the bank, insurance.
+
+money : group "Money"
+  @stand
+  wad: wad size 1.3 at -14,-40 turn -6
+  pile: coin-pile at 52,0 n 6
+  pile: coin-pile at 88,0 n 3
+  coin: coin at -56,-18
+small-change : group "Small change"
+  coin: coin copper r 17 sign "2" at -44,22
+  coin: coin copper r 15 sign "1" at -6,34
+  coin: coin gold r 21 sign "20" at -22,-14
+    sign size .72
+  coin: coin gold r 23 sign "50" at 28,6
+    sign size .72
+  coin: coin silver r 22 sign "1" at 24,-40
+coins-back : group "Change"
+  hand: palm-out size 1.3 at -10,30 skin skin3 sleeve teal
+  coin: coin r 17 at 6,-6
+  coin: coin copper r 14 sign "5" at 26,14
+  coin: coin silver r 15 sign "1" at -14,10
+tip : group "Tip"
+  @stand
+  plate: oval 80,22 white at 0,-20
+  well: oval 58,14 white-8 at 0,-22 thick 1.6
+  bill: poly -46,-30 -30,-104 34,-104 18,-30 paper
+  line: line -24+i*-3.4,-88+i*14 20+i*-3.4,-88+i*14 ink+20 2.4 x 4
+  pile: coin-pile at 42,-18 n 2 w 15
+  coin: coin r 13 at 8,-30 size 1,.6
+currency : group "Currency"
+  coin: coin r 30 sign "€" at -34,-34
+  coin: coin silver r 30 sign "$" at 34,-34
+  coin: coin copper r 30 sign "£" at -34,34
+  coin: coin brass r 30 sign "¥" at 34,34
+euro : coin "Euro"
+  color silver
+  core: oval 14.6 gold thick 1 under sign
+cent : coin "Cent"
+  color copper sign "1"
+  sign by 0,-3 size .8
+  word: text "CENT" 6 copper-45 bold at 0,10
+dollar : coin "Dollar"
+  sign "$"
+pound : coin "Pound"
+  color silver sign "£"
+rouble : coin "Rouble"
+  color silver sign "₽"
+cryptocurrency : group "Cryptocurrency"
+  coin: coin r 46 sign " "
+  chip: box 34,34 gold-24 round 4
+  leg: line -12+i*8,-17 -12+i*8,-27 gold-40 2.6 x 4
+  leg: line -12+i*8,17 -12+i*8,27 gold-40 2.6 x 4
+  leg: line 17,-12+i*8 27,-12+i*8 gold-40 2.6 x 4
+  leg: line -17,-12+i*8 -27,-12+i*8 gold-40 2.6 x 4
+  sign: text "01" 18 lemon bold
+fortune : group "Wealth"
+  @stand
+  bag: sack-held size 2.1 at -40,-98
+  pile: coin-pile at 34,0 n 9
+  pile: coin-pile at 72,0 n 6
+  bar: ingot gold size .8 at 66,-46
+  coin: coin at -4,-18
+  gem: ngon 13 6 sky shine at 104,-12
+poverty : wallet "Empty wallet"
+  open: blob -54,-24 0,-34 54,-24 0,-14 black edge none
+  coin: coin copper r 11 sign "1" at -20,52
+  fly: group at 26,-66
+    body: oval 3,8 brown
+    wing: leaf 14,9 khaki+10 turn -35 mirror
+debt : group "Debt"
+  @stand
+  ball: oval 44 iron shaded at 30,-44
+    sign: text "€" 48 white bold
+  link: ring 9,5 steel x 6 at -20-i*13,-54+i*8 size 1,.8
+  cuff: ring 18,11 steel at -104,-10 size 1,.6
+loan : group "Loan"
+  hand: palm-out skin skin2 sleeve navy size 1.1 at -20,40
+  wad: banknote-flat at 2,14 x 3 turn -14+i*7 by i*4,-i*7
+  back: arrow-round red r 58 span 100 start -120 w 7 at 8,-10
+mortgage : group "Mortgage"
+  @stand
+  house: house at -20,0 size .9
+  key: key-old at -86,-59 size 0.604
+  tag: price-tag size .55 word "%" at 58,-26
+budget : group "Budget"
+  pie: sector 60 200 -90 blue
+  pie: sector 60 90 110 amber
+  pie: sector 60 70 200 green at -6,-5
+  coin: coin at 56,48 r 24
+interest : group "Interest"
+  @stand
+  pile: coin-pile x 4 at -72+i*46,0 n 2
+  more: coin-pile at -26,-12 n 2
+  more: coin-pile at 20,-12 n 5
+  more: coin-pile at 66,-12 n 9
+  sign: percent size .8 at -44,-76
+interest-rate : coin "Interest rate"
+  sign ""
+  percent: percent color gold-45 size .3
+vat : group "VAT"
+  receipt: receipt at 1.3,-2.3 turn 0 size 0.668
+  ring: ring 26,21 red at 22,24 size 1.3,.8
+  sign: percent size .35 at 14,24
+reminder : group "Reminder"
+  letter: page w 110 h 130
+  bell: group at 40,34
+    bell: blob 0,-34 14,-26 18,-4 28,10! both gold shaded
+    clap: oval 7 gold-20 at 0,14 under bell
+  mark: text "!" 34 red bold at 40,30
+savings : group "Savings"
+  @stand
+  pig: piggy size 2.8 at 0,-46
+  coin: coin at -8,-108 r 18
+benefit-child : group "Child benefit"
+  @stand
+  child: girl skin skin3 cloth rose hairs hair_black at -50,0 size 1
+  pile: coin-pile at 16,0 n 8
+  pile: coin-pile at 54,0 n 5
+  coin: coin at 36,-74 r 22
+benefit-housing : group "Housing benefit"
+  @stand
+  house: house-small at -30,0 size 2.8
+  pile: coin-pile at 52,0 n 7
+  pile: coin-pile at 90,0 n 4
+bonus : group "Bonus"
+  sheet: banknote-flat at -10,-44 x 3 turn -20+i*18
+  back: poly -66,-26 66,-26 66,54 -66,54 cream-6 under sheet
+  pocket: poly -66,-26 0,20 66,-26 66,54 -66,54 cream
+  star: star 26 5 .5 gold at 46,40
+pay-packet : group "Wage"
+  sheet: banknote-flat at -10,-44 x 3 turn -20+i*18
+  back: poly -66,-26 66,-26 66,54 -66,54 card-6 under sheet
+  pocket: poly -66,-26 0,20 66,-26 66,54 -66,54 card
+  coin: coin at 50,48 r 17
+  coin: coin at 78,54 r 13
+pay-rise : pay-packet "Pay rise"
+  arrow: arrow green len 90 w 14 turn -90 at 92,30
+policy : page "Insurance policy"
+  lines 0 w 110
+  row: line -40,18+i*12 40,18+i*12 ink+20 2.4 x 2
+  shade: umbrella at 0,-6.2 size 0.543
+  title by 0,-2
+  sign: sign-off at -40,54 size .7
+exchange-rate : group "Exchange rate"
+  euro: coin r 34 at -50,0
+  dollar: coin silver r 34 sign "$" at 50,0
+  over: arc 50,36 130 205 green 7 at 0,-24
+  head: poly -10,-7 10,-7 0,11 green at 49,-37 turn -10
+  under: arc 50,36 130 25 red 7 at 0,24
+  tip: poly -10,7 10,7 0,-11 red at -49,37 turn -10
+handover : group "Handing over"
+  giver: palm-out skin skin4 sleeve navy at -30,34
+  parcel: box 56,44 card at 6,8
+  tape: box 10,44 card-24 at 6,8 edge none
+  taker: palm-out skin skin1 sleeve crimson at 46,36 flip
+price-rise : price-tag "Price rise"
+  word "€"
+  word by -10,0
+  arrow: arrow red len 74 w 14 turn -90 at 50,34
+price-cut : price-tag "Price reduction"
+  word "€"
+  word by -10,0
+  arrow: arrow green len 74 w 14 turn 90 at 50,-40
+discount : price-tag "Discount"
+  tag_c red word "-50%" tall 32
+  word color white
+surcharge : price-tag "Surcharge"
+  tag_c orange word "+5 €" tall 32
+brand : price-tag "Brand"
+  tag_c navy word " "
+  crown: poly -26,18 -32,-20 -14,-4 0,-28 14,-4 32,-20 26,18 gold at 14,-2
+bargain : group "Bargain"
+  @stand
+  handle: arc 24,34 180 180 walnut 6 at -20,-104
+  bag: poly -76,-104 36,-104 46,0 -86,0 teal round 4 shaded
+  star: oval 46 red scallop 5,18 at 28,-52
+  sign: text "-70%" 25 white bold at 28,-52
+share : share-paper "Share"
+statement : page "Bank account"
+  lines 0
+  row: line -38,-26+i*15 -4,-26+i*15 ink+20 2.4 x 5
+  sum: line 16,-26+i*15 38,-26+i*15 mix(green;red;odd(i)) 3 x 5
+  rule: line -38,46 38,46 ink 2
+  total: text "€" 14 ink bold at 32,55
+bill : group "Bill"
+  @stand
+  tray: slab walnut w 120 h 8 deep 50 at -20,0
+  paper: page w 70 h 100 lines 4 at 4,-62 turn -4
+  total: line -18,-18 30,-22 red 4
+  coin: coin at 44,-20 r 13 size 1,.7
+refund : group "Refund"
+  wad: wad
+  back: arrow-round green r 62 span 250 start -40 w 10 flip
+return-goods : group "Return"
+  box: box 66,52 card
+  tape: box 12,52 card-24 edge none
+  back: arrow-round red r 66 span 250 start -40 w 10 flip
+auction : group "Auction"
+  @stand
+  block: box 90,16 walnut round 3 at -10,-8
+  plate: box 70,8 brass at -10,-20
+  hammer: group at 6,-62 turn -28
+    grip: limb 6,0,9 96,0,12 walnut+6
+    head: box 40,66 walnut+6 round 5 at 0,0 shaded
+    band: box 42,8 brass at 0,-20
+    band: box 42,8 brass at 0,20
+voucher : group "Voucher"
+  card: box 170,90 cream round 6
+  mark side: box 50,100 crimson at -62,0
+  ribbon: line -62,-45 -62,45 gold 6
+  bow: group at -62,-2
+    loop: leaf 26,18 gold turn -24 mirror
+    knot: oval 6 gold-14
+  sum: text "20 €" 32 crimson bold at 24,-10
+  line: line -20,24 66,24 crimson+20 3
+warranty : group "Guarantee"
+  sheet: page w 130 h 96 lines 3 ystart -.12
+  seal: seal at 44,25 size 1.4
+  tick: tick white size .5 at 44,28
+profit : group "Profit"
+  @stand
+  pile: coin-pile at -70,0 n 2
+  pile: coin-pile at -26,0 n 4
+  pile: coin-pile at 18,0 n 7
+  pile: coin-pile at 62,0 n 10
+  arrow: arrow green len 120 w 13 turn -32 at -84,-34
+income : wallet "Income"
+  note: banknote-flat green+25 at 0,-40 turn -6 behind
+  arrow: arrow green len 60 w 16 turn 90 at 0,-120
+expense : wallet "Expense"
+  note: banknote-flat green+25 at 0,-52 turn -6 behind
+  arrow: arrow red len 60 w 16 turn -90 at 0,-72
+waste : group "Waste"
+  @stand
+  note: banknote-flat at -10,-108 turn 24
+  note: banknote-flat at 18,-96 turn -38
+  coin: coin at 30,-128 r 13
+  body: poly 40,-84 32,0 both grey shaded
+  rib: line -24+i*16,-70 -20+i*13,-8 grey-26 3 x 4
+  rim: box 90,10 grey-10 round 3 at 0,-84
+investment : group "Investment"
+  @stand
+  soil: heap soil w 130 high 26
+  stem: limb 0,-14,6 -4,-60,5 0,-104,4 leaf
+  leaf: leaf 34,16 leaf turn -30 at -2,-50
+  leaf: leaf 34,16 leaf turn 210 at -3,-66
+  coin: coin at 0,-122 r 20
+  coin: coin at 36,-92 r 15
+  coin: coin at -38,-104 r 15
+transfer : group "Transfer"
+  card: box 76,50 blue round 5 at -46,-34
+  mark band: box 90,9 black at -46,-44
+  card: box 76,50 crimson round 5 at 46,34
+  mark band: box 90,9 black at 46,24
+  arrow: arrow green len 60 w 11 turn 36 at -26,2
+  coin: coin at 40,-36 r 17
+deposit : group "Deposit"
+  hand: palm-out skin skin1 sleeve forest at -40,-46
+  coin: coin at -4,-28 r 15
+  slot: box 90,70 steel round 5 at 34,56
+  hole: box 50,8 black round 3 at 34,34
+  coin: coin at 34,10 r 15
+tax : group "Tax"
+  coin: sector 60 290 20 gold
+  rim: sector 50 290 20 inner 44 gold-18 edge none
+  slice: sector 60 66 -48 red at 12,-8
+  sign: text "€" 44 gold-45 bold at -16,4
+  percent: percent white size .3 at 44,-16
+inflation : group "Inflation"
+  string: line 0,58 -6,80 6,100 -2,122 ink 2
+  knot: poly 0,52 8,64 both gold
+  balloon: blob 0,-66 46,-46 56,-4 28,40 0,56 both gold shine
+  sign: text "€" 60 gold-45 bold at 0,-6
+deflation : group "Deflation"
+  @note prices sink: the price tags grow smaller step by step, the money's worth goes up
+  tag: price-far x 3 at -74+i*66,-44+i*34 size 1.15-i*.26
+  arrow: limb -92,-4,9 -30,30,9 30,62,9 red
+  head: poly 22,82 34,46 62,74 red round 2
+recession : group "Recession"
+  sheet: box 160,110 white round 4
+  bar: box 18,70-i*14 mix(navy;sky;i/3) x 4 at -54+i*32,46-(70-i*14)/2
+  arrow: line -66,-34 -30,-30 6,-8 36,10 red 6
+  head: poly 0,-12 20,0 0,12 red at 34,8 turn 32
+deficit : group "Deficit"
+  axis: line -80,0 80,0 ink 3
+  bar: box 24,34 green at -52,-17
+  bar: box 24,16 green at -18,-8
+  bar: box 24,34 red at 18,17
+  bar: box 24,62 red at 52,31
+balance-sheet : group "Balance sheet"
+  sheet: box 160,120 paper round 2
+  head: line -56,-44 -22,-44 ink 5
+  head: line 22,-44 56,-44 ink 5
+  rule: line -80,-34 80,-34 ink 2.4
+  middle: line 0,-54 0,54 ink 2.4
+  row: line -66,-20+i*14 -34,-20+i*14 ink+20 2.4 x 4
+  sum: line -26,-20+i*14 -12,-20+i*14 green 3 x 4
+  row: line 14,-20+i*14 46,-20+i*14 ink+20 2.4 x 4
+  sum: line 54,-20+i*14 68,-20+i*14 red 3 x 4
+  total: line -28,44 -10,44 ink 4
+  total: line 52,44 70,44 ink 4
+minus : group "Minus"
+  key: box 120,120 blue round 20 shaded 12
+  bar: box 70,16 white round 3 edge none
+spending-cut : group "Cut"
+  note: banknote-flat size 2
+  cut: line 34,-38+i*12 34,-32+i*12 red 3 x 4
+  scissors: scissors at 34,55 turn 0 size .57
+collection-box : group "Fundraising"
+  @stand
+  tin: box 80,96 red round 5 at 0,-48 shaded
+  lid: box 88,16 red-14 round 4 at 0,-98
+  slot: box 40,6 black round 2 at 0,-100
+  heart: heart white at 0,-50 size 2.8
+  coin: coin at 0,-124 r 17
+insurance : insured "Insurance"
+  thing: house-small at 0,70 size 1.6
+insurance-car : insured "Comprehensive insurance"
+  thing: motorcar at 0,70 size 0.516
+insurance-life : insured "Life insurance"
+  thing: person at 0,70 size .4 skin skin3 cloth teal
+insurance-pension : insured "Pension insurance"
+  thing: person at 6,70 size .4 skin skin1 cloth lilac hairs hair_grey
+    hair: hair-bun
+    legs: skirt lilac-30 len 60
+tickets-advance : group "Advance booking"
+  back: calendar-leaf size .9 at -26,-14
+  day: box 13,13 red round 2 at 5,28
+  ticket: group at 34,34 turn -14
+    paper: poly -52,-24 52,-24 52,-8 46,0 52,8 52,24 -52,24 -52,8 -46,0 -52,-8 orange
+    cut: line 26,-22 26,22 orange-34 2 x 1
+    star: star 11 5 .45 lemon at -8,0
+unsold-stock : group "Unsold stock"
+  @stand
+  carton: box 76,56 card-10 at -40,-28
+  carton: box 76,56 card-4 at 42,-28
+  carton: box 76,56 card-14 at 0,-84
+  tape: box 12,56 card-30 at 0,-84 edge none
+  web: group at -38,-112
+    ray: line 0,0 44,0 grey 1.6 x 4 spin 30
+    arc: arc 14+i*12 90 0 grey 1.6 x 3
+  spider: group at 30,-62
+    leg: line 0,0 11,-6 14,4 black 1.6 x 3 mirror spin 28 turn -28
+    body: oval 6 black
+  dust: oval 9,3 grey+20 x 4 at -60+i*38,-3 edge none
+barter : group "Barter"
+  @stand
+  apple: group at -58,-26
+    fruit: oval 18 red x 3 at -18+i*18,8-odd(i)*24 shaded
+    basket: poly 40,6 32,34 both wicker
+      mark checks wicker-20 9
+  jug: group at 58,0
+    pot: blob 12,-70! 10,-58 28,-36 22,-8 14,0! both terracotta shaded
+    rim: oval 13,4 terracotta-20 at 0,-70
+  there: arrow green len 56 w 11 at -28,-96
+  back: arrow red len 56 w 11 turn 180 at 28,-70
+card-payment : group "Payment"
+  terminal: box 72,120 grey-34 round 8 at -20,14 shaded
+  display: box 56,34 mint round 2 at -20,-20 thick 1.6
+  sum: text "20 €" 18 ink bold at -20,-19
+  key: box 13,10 white round 2 x 9 at -38+mod(i;3)*18,12+floor(i/3)*15 thick 1.2
+  ok: box 49,10 green round 2 at -20,58 thick 1.2
+  card: group at 34,-50 turn 22
+    card: box 78,50 blue round 5
+    mark band: box 90,9 black at 0,-12
+    chip: box 11,9 gold at -24,8 thick 1.2
+price-far : group                                    # a price tag on its string
+  with color sun, coin "€"
+  string: line -20,-34 -26,-52 -12,-60 -8,-42 ink 2
+  tag: poly -34,-16 -16,-36 36,-36 36,34 -34,34 color round 5 shaded
+  hole: oval 4.4 white at -17,-20
+  sign: text coin 44 ink bold at 4,2

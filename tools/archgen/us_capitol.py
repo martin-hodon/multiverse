@@ -20,12 +20,12 @@
 #   tholos 3.8 m to its columns, the hill 6 m, the terrace 36 m deep. DERIVED: the tholos's height, solved so that
 #   Freedom's crest is 87.8 m up.
 import os, sys, json, math
+from kit import parts_build, write_json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from neoclassical import Balusters, block, temple_front, grand_stair, dome_on_drum, check_tholos, R3, ROOT
 from statuary import statue, FACE_PZ, capped
 
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 
 Y0 = 6.0                                  # the hill's top: the plaza and the building's ground floor
 ST = (6.5, 7.5, 5.5)                      # ground (rusticated), principal, upper storeys
@@ -121,6 +121,6 @@ for k, v in bal.parts().items(): add(k, v)
 doc = {"name": "United States Capitol",
        "_about": "THE UNITED STATES CAPITOL, Washington (1793-1868): the central block with its east front -- a pedimented portico of eight Corinthian columns between colonnades of four on an arcaded podium, the grand stair -- and the rotunda; the connectors and the Senate and House extensions with their own temple fronts; the rusticated ground storey and the giant order round every wing, balustrades on every head; over it the cast-iron dome: the skirt, the drum behind its peristyle of 36 columns, the attic, the ribbed dome and its windows, the tholos and the Statue of Freedom on her globe, 88 m over the east plaza; on the hill, Olmsted's west terrace and its three stairs. Built by tools/archgen/us_capitol.py from neoclassical.py.",
        "params": {"detail": 4}, "base": False, "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/us-capitol.json"), "w").write(json.dumps(doc, indent=2) + "\n")
+write_json("assets/architecture/us-capitol.json", doc, indent=2)
 print("statue at", R3(FOOT), "scale", R3(scale), "| deck", R3(D["deck"]), "spring", R3(D["spring"]), "crown", R3(D["crown"]),
       "tholos", R3(D["tholos"]), "lanternH", R3(LH), "| parts", len(parts))

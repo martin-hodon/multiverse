@@ -1,0 +1,718 @@
+# ROAD VEHICLES from the side, facing right. Kinds: motorcar, truck, bus-side, bicycle,
+# motor-van, heavy-lorry, lorry-cab, motor-cycle, crawler, wheel-deep, spoked
+
+# ---- cars
+car : motorcar "Car"
+  @3d items/modern/vehicles/car
+  @stand
+  no boot
+  cabin: blob -84,-54! -70,-88 -30,-94 14,-90 46,-55! color
+  side-window: blob -68,-58! -58,-80 -12,-85! -12,-58! pane
+    mark glare white soft .25
+  windscreen: blob -5,-58! -5,-85! 12,-81 34,-58! pane
+saloon : motorcar "Saloon car"
+  @3d items/modern/vehicles/saloon
+  @stand
+  color blue+14
+police-car : police-car-side "Police car"
+  @stand
+  no star
+  mark band: box 200,15 blue at 0,-38 on body
+  mark line: box 200,5 amber at 0,-26 on body
+  light-red: box 16,9 red round 3 at 6,-96
+  light: box 16,9 blue round 3 at -12,-96
+taxi : motorcar "Taxi"
+  @3d items/modern/vehicles/taxi
+  @stand
+  color yellow
+  sign: box 40,15 lemon round 3 at -8,-98
+  word: text "TAXI" 11 black bold at -8,-98
+  checker: box 8,6 black x 26 at -100+floor(i/2)*16+odd(i)*8,-34+odd(i)*6 mark on body
+sports-car : motorcar "Sports car"
+  @stand
+  color yellow
+  body: blob -92,-18! -94,-44 -80,-54 -30,-56 40,-50 84,-36 94,-18! color
+    mark sill: box 220,8 color-22 at 0,-17
+    mark intake: blob -34,-46! -8,-46! -16,-26 -32,-28 black
+  cabin: blob -78,-52! -34,-80 -4,-80 40,-50! color
+  side-window: blob -42,-55! -28,-73 -8,-74! -8,-55! pane
+  windscreen: blob -2,-55! -2,-74! 12,-70 30,-52! pane
+  no boot bonnet
+  spoiler: limb -100,-68 -72,-68 black 7 flat
+  post: line -88,-66 -82,-54 black 4
+  headlamp: leaf 20,9 lemon at 88,-32 turn 206
+  mirror at 32,-56
+suv : motorcar "SUV"
+  @stand
+  no boot
+  color forest+12
+  body: blob -92,-20! -92,-60! 40,-60! 84,-52 92,-20! color
+    mark sill: box 220,14 slate at 0,-22
+  cabin: poly -88,-58 -80,-102 20,-102 46,-58 color round 6
+  side-window: poly -76,-62 -70,-94 -36,-94 -36,-62 pane
+  side-window2: poly -30,-62 -30,-94 -4,-94 -4,-62 pane
+  windscreen: poly 2,-62 2,-94 16,-94 34,-62 pane
+  bonnet: poly 44,-60 78,-54 84,-46 50,-50 color+10
+  rack: box 88,5 black at -34,-109
+  post: box 5,7 black x 3 at -66+i*32,-105
+  wheel r 20 at 54,-20
+pickup : motorcar "Pickup truck"
+  @stand
+  no boot
+  color blue
+  body: blob -92,-20! -92,-60! 44,-60! 84,-52 92,-20! color
+    mark sill: box 200,9 color-22 at 0,-19
+    mark crease: line -86,-50 84,-46 color+18 2.4
+  cabin: poly -14,-58 -10,-100 24,-100 48,-58 color round 5
+  side-window: none
+  windscreen: poly -4,-62 -2,-93 20,-93 38,-62 pane
+  rim: box 80,7 color-16 round 2 at -54,-62
+  wheel r 20 at 54,-20
+car-1950s-fins : motorcar "1950s car with fins"
+  @stand
+  color pink-6
+  body: blob -96,-20! -102,-44 -106,-76! -70,-60 -30,-55 60,-54 92,-46 96,-20! color
+    mark flash: blob -94,-44 0,-40 70,-46 0,-32 white
+    mark sill: box 220,6 color-22 at 0,-19
+  cabin: blob -48,-55! -34,-80 -10,-86 18,-80 38,-54! white
+  side-window: blob -38,-57! -28,-75 -8,-80! -8,-57! pane
+  windscreen: blob -2,-57! -2,-80! 14,-76 28,-57! pane
+  no boot bonnet
+  bumper: box 22,10 chrome round 5 at 92,-24 mirror
+  wall: ring 17,12 white x 2 at -54+i*108,-20 over wheel
+  tail-lamp: leaf 16,8 crimson at -100,-58 turn 90
+rear-engine-small-car : motorcar "Rear-engine small car (1940s)"
+  @stand
+  color sky-16
+  body: blob -80,-18! -78,-52 -50,-86 -12,-100 24,-90 40,-62 62,-60 80,-44 84,-18! color
+    mark sill: box 200,6 color-24 at 0,-18
+  no cabin boot
+  side-window: blob -50,-62! -40,-78 -10,-88! -8,-62! pane
+  windscreen: blob -1,-62! -2,-89! 18,-82 30,-62! pane
+  bonnet: blob 38,-62! 60,-61 78,-46 62,-50! color+10
+  fender: blob -34,0 -26,-20 0,-30 26,-20 34,0 0,-6 color-6 at 54,-18 mirror
+  headlamp at 76,-44
+  door: line -4,-60 -4,-24 34,-24 34,-60 color-34 2
+saloon-1930s : motorcar "1930s saloon"
+  @stand
+  no exhaust
+  color forest
+  body: poly -84,-24 -88,-60 30,-62 80,-62 84,-24 color round 6
+    mark louvre: line 42+i*7,-54 42+i*7,-38 color-34 2 x 5
+  cabin: blob -84,-58! -78,-106 -60,-114 16,-112 28,-60! color
+  side-window: poly -68,-66 -62,-98 -32,-98 -32,-66 pane round 3
+  windscreen: poly -24,-66 -24,-98 8,-98 16,-66 pane round 3
+  no boot bonnet
+  board: box 80,7 black at 0,-18
+  grille: box 9,44 chrome round 3 at 82,-44
+  headlamp: oval 9 lemon at 78,-56
+  fender: blob -36,4 -28,-20 0,-32 26,-22 34,2 0,-8 black at 56,-20 mirror
+  wheel r 20 at 56,-20
+early-car : motorcar "Early car (1910s)"
+  @stand
+  no exhaust
+  color black+8
+  body: poly -80,-28 -80,-62 78,-62 78,-28 color round 3
+    mark louvre: line 42+i*7,-54 42+i*7,-38 grey 2 x 5
+  cabin: none
+  seat: box 22,24 crimson-20 round 5 x 2 at -54+i*46,-68 under body
+  wheel-bar: line 18,-62 28,-82 iron 3
+  steer: limb 18,-86 34,-76 black 4
+  hood: poly -86,-60 -84,-112 -76,-120 36,-120 40,-112 -72,-110 -72,-60 color+14 round 4
+  windscreen: line 32,-62 36,-110 brass 4
+  no side-window boot bonnet
+  board: box 90,7 black at 0,-20
+  grille: box 10,48 brass round 3 at 80,-46
+  headlamp: oval 9 brass at 84,-60
+  fender: arc 28,28 160 -170 black 7 at 56,-24 mirror
+  wheel: spoked r 24 n 12 tyre rubber wood walnut at 56,-24
+vintage-roadster : early-car "1920s roadster"
+  @stand
+  no hood
+  color wine
+  body: poly -84,-28 -78,-58 0,-58 0,-28 color round 6
+  bonnet-box: poly 0,-60 76,-54 76,-28 0,-28 cream round 2
+    mark louvre: line 18+i*7,-52 18+i*7,-34 cream-34 2 x 7
+  seat x 1 color leather-20
+  windscreen: line 6,-60 10,-86 steel 4
+  grille chrome
+  headlamp chrome
+  wheel: spoked r 24 n 16 tyre rubber wood chrome hub steel at 56,-24
+open-off-roader : motorcar "Open off-road car (1940s)"
+  @stand
+  no exhaust
+  color olive
+  body: poly -88,-22 -88,-62 -40,-62 -34,-38 -6,-38 0,-62 82,-62 82,-22 color round 3
+  seat: box 24,34 olive-24 round 5 x 2 at -56+i*36,-72 under body
+  steer: limb -6,-86 10,-74 black 4
+  windscreen: poly 14,-60 18,-100 25,-100 24,-60 pane edge olive-24 thick 3
+  no cabin side-window door boot bonnet
+  headlamp at 80,-52
+  spare: box 13,48 rubber round 5 at -94,-46
+  wheel: wheel-deep r 23 hub olive+8 at 52,-23
+racing-car : group "Racing car"
+  @fit 1.1
+  @stand
+  wing: poly -98,-46 -66,-46 -66,-36 -98,-36 black
+  post: line -84,-38 -72,-22 iron 5
+  body: blob -84,-14! -80,-30 -34,-42 -14,-56 -6,-36 30,-34 88,-14 90,-8! red shaded
+    mark line: line -80,-16 80,-10 white 4
+  opening: blob -8,-38! 0,-46 20,-34! black
+  helm: oval 10 white at 6,-44
+  visor: box 10,6 navy at 11,-45 round 2
+  nose: poly 78,-12 104,-12 104,-22 98,-22 96,-5 78,-5 red
+  wheel: wheel r 19 hub iron at -62,-19
+  wheel: wheel r 17 hub iron at 52,-17
+
+# ---- vans
+van : motor-van "Van"
+  @3d items/modern/vehicles/van
+  @stand
+  shape_y -122
+  slide: line -40,-118 -40,-26 grey 2
+  rail: line -36,-68 20,-68 grey 2
+ambulance : motor-van "Ambulance"
+  @stand
+  body
+    mark stripe: box 220,11 yellow at 0,-46
+    mark check: box 9,11 green x 12 step 18,0 at -96,-46
+  cross: cross-sign back none red at -34,-80 size 1
+  pane: box 20,18 pane round 2 at -76,-92
+  light: box 14,9 blue round 3 x 2 at -74+i*84,-117
+camper-van : motor-van "Camper van"
+  @stand
+  shape_y -108
+  skirt orange-14
+  body: blob -88,-18! -92,-60 -84,-100 -60,-110 50,-110 76,-94 88,-56 88,-18! color cream
+    mark low: blob -110,0! -110,-60! 40,-60 70,-48 110,-70! 110,0! orange
+  pane: box 28,26 pane round 4 x 3 at -66+i*36,-84
+  windscreen: poly 40,-98 58,-98 74,-72 40,-72 pane round 4
+  no mirror
+  vent: line 0,0 0,8 orange-40 2 x 6 step 5,0 at -76,-48
+  door: line 34,-104 34,-24 orange-34 2
+  bumper: box 16,8 white round 4 at 88,-22 mirror
+motorhome : motor-van "Motorhome"
+  @stand
+  body: blob -94,-18! -94,-116! 74,-120! 76,-90 52,-86! 68,-66! 88,-58 94,-44 94,-18! color cream+10
+    mark wave: limb -110,-60 -20,-64 40,-54 110,-52 blue+10 13
+    mark sill: box 220,12 cream-20 at 0,-16
+  pane: box 26,26 pane round 3 at -74,-90
+  pane: box 26,26 pane round 3 at 2,-90
+  pane: box 22,16 pane round 3 at 54,-104
+  side-door: box 26,82 cream+6 round 3 at -34,-64
+  door-pane: box 14,24 pane round 2 at -34,-84
+  windscreen: poly 32,-84 48,-84 60,-66 32,-66 pane round 3
+  box: box 30,7 cream-14 round 2 at -60,-122
+caravan : group "Caravan"
+  @fit 1.1
+  @stand
+  with pane glass
+  hitch: limb 60,-24 106,-22 iron 6
+  jockey: wheel r 8 at 88,-8
+  post: line 88,-28 88,-12 iron 4
+  body: blob -90,-22! -92,-110 -70,-126 50,-126 72,-90 68,-22! cream+8 shaded 10
+    mark stripe: box 200,9 rust+10 x 2 at 0,-52+i*16
+  roof-box: box 26,7 cream-12 round 2 at -50,-128
+  pane: box 20,38 pane round 3 at -74,-88
+  pane: box 42,36 pane round 3 at 10,-88
+  pane: box 14,36 pane round 6 at 56,-88
+  door: box 30,84 cream-4 round 3 at -36,-66
+  door-pane: box 18,28 pane round 2 at -36,-88
+  tail-lamp: oval 4,5 crimson at -88,-40
+  arch: sector 23 180 180 cream-50 at -2,-18
+  wheel: wheel at -2,-17
+
+# ---- buses
+bus : bus-side "Bus"
+  @3d items/modern/vehicles/bus
+  @stand
+  no band
+  color blue
+  mark top: box 240,42 white at 0,-74 on body
+  mark line: box 240,5 yellow at 0,-51 on body
+trolleybus : bus-side "Trolleybus"
+  @stand
+  no band
+  color forest+14
+  mark top: box 240,42 cream at 0,-74 on body
+  roof-box: box 40,8 iron round 2 at 30,-97
+  pole: line 20,-99 -60,-148 iron 4
+  pole: line 40,-99 -44,-160 iron 4
+  wire: line -450,-148 450,-148 iron 2 beyond
+  wire: line -450,-160 450,-160 iron 2 beyond
+coach : bus-side "Coach"
+  @3d items/modern/vehicles/coach
+  @stand
+  no band
+  color silver+4
+  body: blob -105,-15! -105,-96 -98,-102 90,-102! 104,-60 105,-15! color at 0,0
+    mark wave: limb -120,-28 -20,-34 40,-50 120,-48 teal 11
+    mark sill: box 240,10 slate at 0,-16
+  pane: box 178,38 teal-30 round 4 x 1 at -10,-78
+  bar: line 0,-96 0,-60 silver 3 x 4 at -62+i*36,0
+  hatch: box 34,24 none edge grey thick 1.6 x 2 at -16+i*36,-34
+  wheel at -60,-14
+  wheel2: wheel r 14 at -90,-14
+  wheel3: wheel r 14 at 56,-14
+double-decker : bus-side "Double-decker bus"
+  @stand
+  long 176
+  body: box long,140 color round 8 at 0,-85 shaded 8
+  band at 0,-84
+  pane: box 28,30 pane round 2 x 5 at (i-2)*33,-126
+    mark glare white soft .25
+  low-pane: box 28,30 pane round 2 x 4 at (i-2)*33,-58
+    mark glare white soft .25
+  sign: box 58,10 black round 2 at 20,-98
+school-bus : motor-van "School bus"
+  @stand
+  color amber
+  shape_y -118
+  skirt amber-30
+  body: blob -98,-18! -98,-112! 44,-112! 48,-70! 84,-64 92,-52 92,-18! color
+    mark line: box 240,4 black x 3 at 0,-26-i*14
+  pane: box 17,26 pane round 2 x 6 at -86+i*20,-88
+    mark glare white soft .25
+  no windscreen
+  no door
+  no handle
+  entry: box 18,86 black round 2 at 38,-64
+  entry-pane: box 11,36 pane x 2 at 38,-84+i*42
+  stop: ngon 9 8 red at 26,-60
+  lamp: oval 4 red x 3 at -80+i*52,-113
+  mirror black at 56,-74
+
+# ---- lorries
+lorry : heavy-lorry "Lorry"
+  @3d items/modern/vehicles/lorry
+  @stand
+  color blue
+  load
+  box: box 134,102 silver+8 round 2 at -30,-86 shaded 8
+    mark planks silver-24 7
+  fairing: blob 0,0! 0,-12 8,-16 30,-16 38,0! color+10 at 46,-106
+articulated-lorry : heavy-lorry "Articulated lorry"
+  @stand
+  long 210
+  box: box 148,90 silver+4 round 2 at -32,-84
+    mark planks silver-24 7
+    mark stripe: box 200,9 red at 0,12
+  hood: blob 0,0! 0,-14 30,-22 38,0! color at 56,-106
+  wheel3: wheel r 16 at -17,-16
+  wheel4: wheel r 16 at 40,-16
+dump-truck : heavy-lorry "Dump truck"
+  @stand
+  color orange
+  ram: limb -8,-34 6,-74 steel 9
+  tub: group at -88,-44 turn -24
+    box: poly 0,0 0,-50 116,-50 122,0 orange shaded
+      mark rib: line 14+i*22,-60 14+i*22,10 orange-24 5 x 5
+    lip: poly 110,-50 112,-64 138,-64 124,-46 orange
+garbage-truck : heavy-lorry "Bin lorry"
+  @stand
+  color white
+  box: box 122,90 green round 5 at -18,-81
+    mark planks green-24 5
+    mark stripe: box 200,9 white at 0,14
+  hopper: blob -78,-36! -78,-120! -96,-112 -104,-54 -100,-40! green-10
+  step: box 20,7 amber at -96,-38
+  light: oval 5 amber x 2 at -86+i*148,-122+i*10
+cement-mixer : heavy-lorry "Cement mixer"
+  @3d items/modern/machines/mixer-truck
+  @stand
+  color blue
+  stand: poly -90,-34 -80,-62 -68,-34 iron
+  stand: poly 16,-34 24,-66 34,-34 iron
+  drum: blob -88,-86! -52,-112 -6,-132 32,-108! 38,-66! 0,-44 -50,-48 -80,-62! white shaded
+    mark swirl: limb -76+i*30,-30 -44+i*30,-136 orange 14 flat x 4
+  mouth: poly -84,-90 -100,-82 -92,-54 -76,-60 steel
+fire-engine : heavy-lorry "Fire engine"
+  @stand
+  body: box 146,72 color round 3 at -24,-68 shaded 8
+    mark line: box 200,7 amber at 0,20
+    mark sill: box 200,14 white at 0,32
+  shutter: box 38,38 silver round 2 x 3 at -70+i*44,-78
+    mark bands silver-24 8 .16
+  post: box 7,14 iron x 2 at -64+i*92,-110
+  ladder: ladder silver len 150 n 11 turn 90 at -92,-120 size .5,1
+  siren: box 18,9 blue round 3 x 2 at 58+i*20,-113 size 1-i*.3
+tow-truck : heavy-lorry "Tow truck"
+  @stand
+  color orange  long 180
+  bed: box 104,14 iron round 2 at -36,-38
+  base: poly -62,-46 -50,-70 -34,-70 -26,-46 orange
+  arm: limb -44,-62 -82,-124 orange-6 10 flat
+  ram: limb -34,-60 -62,-94 steel 5
+  rope: line -82,-126 -84,-56 iron 2.4
+  hook: arc 6,6 230 270 iron 4 at -82,-50
+  light: box 22,7 amber round 3 at 60,-112
+
+# ---- at work
+tractor : group "Tractor"
+  @fit 1.1
+  @3d items/modern/machines/tractor
+  @stand
+  with color leaf, hub yellow
+  under: box 104,18 iron round 3 at 24,-38
+  pipe: limb 50,-84 50,-134 iron 7
+  hood: blob -2,-46! -2,-88! 60,-88 92,-82 96,-46! color shaded
+    mark vent: line 56,-78+i*9 84,-76+i*9 color-34 3 x 3
+  lamp: oval 5,6 lemon at 92,-68
+  cab: poly -70,-60 -62,-138 4,-138 12,-60 glass edge color-10 thick 5
+    mark glare white soft .25
+    mark post: line -24,-140 -20,-50 color-10 6
+  roof: box 86,12 cream round 4 at -29,-142
+  beacon: box 10,7 amber round 2 at -52,-151
+  steer: limb -6,-78 4,-94 black 4
+  mudguard: arc 48,48 170 -170 color-4 11 at -42,-44
+  wheel: wheel-deep r 44 hub hub n 22 at -42,-44
+  wheel: wheel-deep r 24 hub hub n 16 at 72,-24
+vintage-tractor : group "Vintage tractor"
+  @stand
+  under: box 96,20 iron round 3 at 20,-44
+    mark fin: line -40+i*8,-20 -40+i*8,20 grey 2 x 12
+  hood: box 100,24 rust+8 round 4 at 20,-66 shaded
+  grille: box 14,58 black round 3 at 72,-52
+  pipe: limb 24,-78 24,-106 iron 7
+  steer: limb -18,-76 -40,-104 iron 4
+  steer: limb -50,-100 -28,-110 black 6
+  post: limb -62,-62 -72,-94 steel 6
+  seat: blob -88,-104! -84,-94 -62,-92 -54,-98! -62,-102 black
+  guard: arc 46,46 110 -150 rust 9 at -44,-42
+  wheel: group at -44,-42
+    lug: poly -4,-4 4,-4 0,8 iron around 16 by 42,0 turn -90
+    wheel: spoked r 42 n 10 wood rust+10 tyre rust-10
+  wheel: wheel r 20 hub rust at 58,-20
+bulldozer : group "Bulldozer"
+  @fit 1.1
+  @3d items/modern/machines/bulldozer
+  @stand
+  ripper: poly -92,-50 -84,-50 -88,-10 -98,-2 -98,-26 iron
+  arm: limb -10,-30 74,-26 yellow-14 9
+  track: crawler w 122 h 38 at -14,0
+  body: box 92,38 yellow round 3 at 14,-56 shaded
+    mark vent: line -2,-14+i*7 34,-14+i*7 yellow-40 2.6 x 5
+  cab: poly -72,-38 -72,-120 -18,-120 -14,-38 yellow round 3
+  pane: poly -62,-66 -62,-110 -26,-110 -24,-66 glass
+  roof: box 66,8 yellow round 3 at -45,-124
+  pipe: limb 30,-74 30,-98 iron 6
+  ram: limb 22,-62 76,-54 steel 6
+  blade: blob 78,-78! 96,-78! 92,-40 102,0! 78,0! 84,-36 yellow shaded
+excavator : group "Excavator"
+  @fit 1.1
+  @3d items/modern/machines/excavator
+  @stand
+  with color amber
+  track: crawler w 124 h 38 n 5 at -34,0
+  turntable: box 44,12 iron at -34,-43
+  boom: poly -12,-62 24,-146 44,-162 56,-150 46,-134 8,-58 color round 3 shaded 10
+  ram: limb 8,-74 26,-116 steel 6
+  stick: poly 38,-156 50,-164 96,-78 84,-70 color-8 round 3
+  ram2: limb 48,-150 82,-104 steel 5
+  bucket: blob 74,-80! 100,-82! 104,-58 92,-30! 84,-34 66,-52! iron shaded
+  tooth: poly -4,-2 4,-2 0,8 iron+20 x 3 at 72+i*9,-46+i*7 turn 30
+  pin: oval 5 iron at 47,-153
+  pin: oval 4 iron at 89,-76
+  body: poly -98,-50 -98,-88 -30,-94 -30,-50 color round 4 shaded 10
+    mark vent: line -78+i*7,-82 -78+i*7,-62 color-40 3 x 6
+  weight: box 20,38 iron round 6 at -98,-68
+  floor: poly -34,-50 -34,-70 14,-70 20,-50 color round 2
+  cab: poly -30,-64 -30,-126 0,-126 10,-90 10,-64 color round 4
+  pane: poly -24,-70 -24,-119 -4,-119 4,-90 4,-70 glass round 2
+    mark glare white soft .25
+forklift : group "Forklift truck"
+  @fit 1.1
+  @3d items/modern/machines/forklift
+  @stand
+  body: blob -84,-14! -86,-56 -70,-66 -34,-64! -26,-42 34,-42 40,-14! orange shaded
+  vent: box 34,8 black at -64,-38 round 2
+  seat: blob -40,-46! -42,-76 -30,-78 -26,-56 -8,-54 -8,-46! black
+  steer: limb 14,-44 6,-66 black 4
+  steer: limb -4,-68 14,-62 black 5
+  post: limb -34,-62 -30,-118 black 6
+  post: limb 34,-42 28,-118 black 6
+  roof: box 80,8 black round 3 at -2,-120
+  mast: box 9,132 iron at 50,-74 x 2 step 11,0
+  fork: poly 68,-60 76,-60 76,-10 114,-10 114,-3 68,-3 iron
+  lamp: oval 5 amber at -30,-128
+  wheel: wheel r 17 at -56,-17
+  wheel: wheel r 17 at 20,-17
+combine-harvester : group "Combine harvester"
+  @fit 1.1
+  @stand
+  with color red
+  far-reel: ring 27,24 yellow at 84,-52
+  hopper: poly -88,-116 -76,-136 -4,-136 4,-116 color+8
+  body: poly -100,-34 -100,-116 14,-116 14,-34 color round 3 shaded 10
+    mark sill: box 260,20 color-20 at 0,-40
+    mark vent: line -92,-104+i*7 -62,-104+i*7 color-30 3 x 4
+    mark door: box 32,40 none edge color-30 thick 2 at -12,-86
+  pipe: limb -84,-58 6,-124 color-14 12 flat
+  cab: poly 2,-86 2,-140 38,-140 50,-86 glass edge color thick 5
+    mark glare white soft .25
+  roof: box 52,8 cream round 3 at 22,-145
+  beacon: box 9,7 amber round 2 at 8,-152
+  feeder: poly 26,-80 46,-80 92,-24 66,-10 color-8
+  spoke: line 0,0 26,0 iron 3 around 6 by 0,0 at 84,-52
+  tine: line 0,-6 0,6 yellow 3 around 6 by 26,0 at 84,-52
+  hub: oval 6 iron at 84,-52
+  header: poly 62,-34 72,-38 112,-12 112,-2 58,-2 color
+    mark edge: box 200,7 iron+20 at 80,-3
+  wheel: wheel-deep r 36 hub yellow n 20 at -10,-36
+  wheel: wheel-deep r 19 hub yellow n 14 at -78,-19
+tank : group "Tank"
+  @stand
+  @fit 1.12
+  track: crawler w 178 h 50 n 6 roll olive+8
+  skirt: poly -100,-44 -92,-62 92,-62 104,-44 olive-10
+  hull: poly -88,-60 -72,-82 84,-78 98,-60 olive shaded
+    mark lamp: box 16,8 lemon round 3 at 84,-70
+  gun: limb 36,-104 100,-110 olive 9 flat
+  mantlet: box 18,26 olive-12 round 4 at 46,-104
+  end: box 15,14 olive-10 round 2 at 104,-110
+  turret: blob -58,-80! -54,-110 -34,-126 22,-124 44,-108 48,-80! olive shaded
+  hatch: box 32,12 olive-10 round 4 at -14,-129
+  aerial: line -48,-114 -58,-158 iron 2.4
+steam-traction-engine : road-engine "Traction engine"
+  @stand
+steamroller : road-engine "Steamroller"
+  @stand
+  color navy+6
+  front: group at 66,-30
+    drum: oval 30 iron+20
+    rim: oval 25 iron+10
+    hole: oval 3 iron-20 around 8 by 17,0 edge none
+    fork: limb 0,0 0,-38 iron 8
+steam-fire-engine : horse-drawn "Steam fire engine"
+  @3d items/modern/carriages/steam-fire-engine
+  @stand
+  cart: group
+    funnel: limb -88,-132 -88,-170 black 12 flat
+    cap: poly -98,-168 -78,-168 -74,-184 -102,-184 copper
+    boiler: blob 0,-64 20,-56 24,28! both brass at -88,-74 shaded
+      mark hoop: bands brass-24 4 .16
+    frame: box 116,11 red at -56,-46
+      mark line: box 200,2.4 gold
+    vessel: blob -48,-50! -58,-80 -48,-112 -38,-80 -48,-50! copper shaded
+    pump: box 36,22 iron at -46,-62 round 2
+      mark bolt: oval 3 steel x 3 at (i-1)*11,0
+    seat: box 24,40 walnut round 4 at -16,-72
+    rail: line -110,-52! -110,-76! -104,-76! brass 3
+    wheel: spoked r 33 wood red at -88,-33
+    front-wheel: spoked r 23 wood red at -16,-23
+horse-omnibus : horse-drawn "Horse omnibus"
+  @3d items/modern/carriages/omnibus
+  @stand
+  cart: group
+    back: box 4,64 walnut at -124,-70
+    step: box 20,5 iron at -124,-26
+    body: box 112,82 forest round 5 at -66,-78 shaded 8
+      mark band: box 200,16 amber at 0,10
+      mark line: box 200,3 gold x 2 at 0,-2+i*24
+    pane: box 17,26 glass round 3 x 5 at -106+i*20,-98
+      mark glare white soft .25
+    roof: box 124,9 cream round 3 at -66,-122
+    bench: box 78,8 walnut at -70,-136
+    post: line 0,0 0,10 iron 3 x 4 at -102+i*21,-134
+    back-rest: box 78,7 leather round 2 at -70,-146
+    seat: poly -14,-110 6,-110 4,-104 -10,-104 walnut
+    rest: line 4,-110 10,-126 iron 4
+    lamp: oval 4,6 lemon at -2,-94
+    wheel: spoked r 30 wood gold at -96,-30
+    front-wheel: spoked r 21 wood gold at -24,-21
+
+# ---- two wheels, three wheels
+bicycle : bicycle "Bicycle"
+  @3d items/modern/vehicles/bicycle
+  @stand
+  color blue
+  mudguard: arc 35,35 130 -170 blue-10 4 at -48,-31
+  mudguard: arc 35,35 110 -100 blue-10 4 at 48,-31
+  lamp: oval 5,4 lemon at 45,-72
+racing-bike : bicycle "Racing bike"
+  @stand
+  color crimson
+  bars: line 35,-80 46,-84! 54,-80 54,-70 44,-68 black 4.4
+mountain-bike : bicycle "Mountain bike"
+  @stand
+  color orange
+  wheel
+    tyre: ring r+3,r-6 rubber cogs 2.4,30
+  bars: line 35,-80 28,-88 40,-90 black 5
+tandem : bicycle "Tandem"
+  @fit 1.1
+  @stand
+  color forest
+  no frame frame frame
+  wheel at 74,-r
+  frame: line -74,-r! -48,-68! -30,-28! -74,-r! color 4.5 behind
+  frame2: line -48,-68! 62,-72! 24,-28! 4,-68! -30,-28! 24,-28! color 4.5 behind
+  chain: line -74,-r -30,-28 24,-28 grey 1.6
+  fork: line 74,-r 62,-72 59,-82 color 4.5
+  bars: line 59,-82 70,-86 76,-78 black 4
+  post: line -48,-68 -51,-78 steel 4
+  saddle at -28,-2
+  saddle2: blob -36,-81 -20,-81 -8,-77 -20,-75 -34,-76 black at 24,-2
+  post2: line 4,-68 1,-78 steel 4
+  bars2: line 14,-70 14,-82 24,-84 black 4
+  crank x 2 at -24+i*54,0
+  cog x 2 at -30+i*54,-28
+  pedal x 2 at -26+i*54,-11
+penny-farthing : group "Penny-farthing"
+  @stand
+  wheel: bike-wheel r 74 at 20,-74
+  small: bike-wheel r 15 at -72,-15
+  back: limb 16,-150 -26,-138 -56,-92 -72,-15 black 6
+  fork: line 20,-74 18,-154 black 5
+  bars: line 18,-154 30,-160 38,-152 black 4.4
+  saddle: blob -14,-152! 0,-158 16,-154 10,-148 brown
+  crank: line 20,-74 26,-60 steel 4
+  pedal: box 14,5 black at 28,-58
+boneshaker : group "Boneshaker"
+  @stand
+  wheel: spoked r 36 n 12 wood walnut at 42,-36
+  wheel: spoked r 27 n 10 wood walnut at -56,-27
+  body: limb -56,-27,6 -40,-62,7 0,-84,7 34,-84,7 iron
+  fork: limb 42,-36 32,-104 iron 6
+  spring: line -44,-72 -10,-98 20,-92 grey 5
+  bars: limb 24,-106 42,-106 oak 6
+  saddle: blob -30,-94 -16,-100 6,-96 -8,-90 brown
+  pedal: box 14,5 iron at 48,-20
+  crank: line 42,-36 48,-22 iron 4
+draisine : group "Dandy horse"
+  @stand
+  wheel: spoked r 32 n 10 wood walnut at 54,-32 mirror
+  strut: limb -54,-32 -52,-66 walnut 6
+  strut: limb 54,-32 58,-92 walnut 6
+  beam: poly -68,-68 -60,-60 64,-76 64,-86 oak
+  saddle: blob -34,-74 -18,-86 4,-80 0,-72 olive
+  rest: box 26,7 oak round 3 at 20,-92
+  post: line 20,-90 20,-78 oak-14 5
+  bars: limb 46,-108 62,-108 oak 6
+  fork: line 54,-106 58,-88 oak-14 5
+tricycle : group "Tricycle"
+  @stand
+  far-wheel: wheel r 17 hub cream at -22,-20 tone -16
+  wheel: wheel r 17 hub cream at -40,-17
+  axle: limb -52,-22 -30,-22 iron 5
+  front: wheel r 30 hub cream at 42,-30
+  frame: limb -34,-24 6,-46 30,-76 red 8
+  fork: limb 42,-30 32,-98 red 7
+  bars: limb 32,-98,5 22,-104,5 8,-94,6 blue
+  post: line -10,-40 -14,-62 steel 5
+  saddle: blob -36,-72 -14,-74 6,-68 -4,-60 -26,-62 blue
+  pedal: box 15,5 black at 46,-16
+kick-scooter : group "Kick scooter"
+  @3d items/modern/garden/kick-scooter
+  @stand
+  wheel: wheel r 13 hub blue at 60,-13 mirror
+  deck: box 112,11 silver round 4 at -14,-22
+  neck: limb 34,-20 50,-34 iron 9
+  stem: limb 58,-16 42,-128 steel 8 flat
+  joint: box 12,10 blue at 49,-78 round 2 turn 8
+  bars: limb 24,-130 58,-130 black 7
+  guard: arc 17,17 90 -150 iron 6 at -60,-13
+moped : bicycle "Moped"
+  @stand
+  color blue+6
+  wheel
+    tyre: ring r,r-7 rubber
+  no frame frame frame
+  body: limb 36,-80,11 18,-44,14 -6,-30,14 -20,-60,8 color
+  motor: box 26,20 steel round 4 at -4,-26
+  rack: line -66,-72! -30,-72! -48,-31! steel 3
+  lamp: oval 7 lemon at 44,-80
+  saddle size 1.15 at 2,8
+motor-scooter : group "Motor scooter"
+  @stand
+  wheel: wheel r 17 hub cream at 50,-17 mirror
+  floor: box 70,9 mint-24 round 3 at 6,-26
+  stem: limb 54,-22,9 34,-94,9 mint-14
+  shield: blob 28,-92! 42,-92! 48,-50 66,-30 40,-28 34,-50 mint-14
+  body: blob -84,-28! -84,-58 -58,-72 -18,-68! -20,-28! mint-14 shaded
+  guard: blob 30,-24 40,-42 62,-40 72,-22! 50,-32 mint-14
+  seat: blob -72,-76 -48,-84 -14,-80 -14,-70! -66,-70! brown
+  bars: limb 34,-96 16,-104 black 5
+  head: blob 24,-98 36,-108 50,-100 46,-90 30,-88 mint-14
+  lamp: oval 6,7 lemon at 48,-98
+  tail: oval 4 crimson at -84,-50
+motorbike : motor-cycle "Motorbike"
+  @3d items/modern/vehicles/motorcycle
+  @stand
+  glass: blob 40,-92! 44,-110 56,-108 54,-94! glass
+sidecar : motor-cycle "Motorbike with sidecar"
+  @stand
+  color wine
+  wheel: bike-wheel r 30 at 62,-30
+  far-guard: arc 34,34 110 -190 color 6 at -56,-30
+  car: blob -76,-44 -56,-74 0,-72! 30,-66 78,-50 60,-26 -40,-22 cream shaded
+    mark line: line -80,-50 80,-46 wine 3
+  opening: blob -26,-73! -14,-62 20,-62 30,-68! leather-14
+  shield: poly 24,-68 40,-90 50,-88 48,-62 glass
+  guard: arc 25,25 150 -165 cream-10 6 at -4,-20
+  side-wheel: bike-wheel r 20 at -4,-20
+early-motorcycle : bicycle "Early motorcycle"
+  @stand
+  color black+10
+  wheel
+    tyre: ring r,r-6 cream-8
+  tank: poly -20,-68 36,-74 38,-62 -20,-56 wine round 3
+  motor: group at -2,-30
+    barrel: box 13,26 steel at -8,-14 turn -20 mirror
+      mark thread steel-40 6
+    case: oval 14 steel-10 at 0,2
+  pipe: limb -6,-28 -56,-22 steel 5
+first-motor-car : group "Motor tricycle (1886)"
+  @fit 1.1
+  @stand
+  wheel: bike-wheel r 36 at -36,-36
+  front: bike-wheel r 24 at 60,-24
+  motor: box 46,18 iron round 3 at -62,-46
+  tank: box 22,22 copper round 3 at -66,-68
+  frame: limb -80,-38 0,-40 36,-52 50,-60 iron 5
+  seat: box 58,11 brown round 5 at 2,-62
+  back: blob -26,-60! -32,-84 -22,-88 -14,-64! brown
+  fork: limb 60,-24 52,-94 iron 5
+  crank: line 52,-94 38,-96 brass 4
+  lamp: oval 5 brass at 62,-62
+
+# ---- on runners, for children, parts
+snowmobile : group "Snowmobile"
+  @fit 1.1
+  @stand
+  track: crawler w 100 h 24 n 6 at -36,0
+  ski: limb 26,-6 78,-6 98,-22 iron 6
+  leg: limb 50,-36 60,-8 iron 7
+  body: blob -88,-30! -84,-46 6,-46 34,-74 62,-66 90,-40 70,-26! red shaded
+  seat: blob -88,-46! -80,-62 -8,-64 4,-46! black
+  glass: poly 28,-68 40,-96 54,-94 52,-68 glass round 3
+  bars: limb 8,-90 28,-78 black 6
+  lamp: oval 6,4 lemon at 80,-44
+pram : group "Pram"
+  @stand
+  wheel: bike-wheel r 26 at 40,-26 mirror
+  spring: line -44,-28 -30,-50 30,-50 44,-28 steel 4
+  handle: limb -56,-88 -86,-120 steel 5
+  grip: limb -90,-116 -80,-126 black 8
+  body: blob -58,-92! -50,-58 -20,-46 30,-48 60,-64 68,-96! navy shaded
+    mark line: line -70,-78 0,-66 80,-80 cream 3
+  sheet: box 66,9 cream round 4 at 32,-96
+  hood: blob -58,-92! -60,-126 -34,-148 0,-150! 0,-92! navy+10
+    mark fold: line 0,-92 -44+i*22,-154 navy-10 2.4 x 3
+tyre : group "Tyre"
+  @stand
+  back: oval 56,72 rubber+14 at 34,-74
+  tread: box 44,144 rubber+14 at 12,-74
+  groove: line 0,0 30+54*sqrt(1-(i-6)*(i-6)/44),0 rubber-20 2.6 x 13 at 0,-140+i*11
+  side: oval 56,72 rubber at -10,-74
+  ring: ring 48,46 rubber+18 size 1,1.28 at -10,-74 edge none
+  rim: oval 33,42 steel at -10,-74
+  hole: oval 4,6 steel-40 around 8 by 22,0 at -10,-74 edge none
+  hub: oval 11,14 steel-14 at -10,-74
+steering-wheel : group "Steering wheel"
+  @3d items/modern/components/steering-wheel
+  rim: ring 90,72 rubber
+  spoke: limb 0,0 0,78 rubber+12 24 flat
+  spoke: limb 0,0 78,0 rubber+12 18 flat mirror
+  hub: box 58,50 rubber+18 round 12 shaded
+  button: box 13,7 steel round 2 at 48,0 mirror

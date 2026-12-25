@@ -39,15 +39,15 @@
 # taken as the eaves).
 #   Everything is metres. Run: python3 tools/archgen/topkapi.py
 import os, sys, json, math
+from kit import parts_build, write_json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ottoman import write_components, comp, POINTED, ROOT
+from geom import area, seg_d
+from stairs import flight_foot
 
 Q, PI = math.pi / 2, math.pi
 r3 = lambda v: round(v, 3)
-parts, build = {}, []
-def add(n, d):
-    assert n not in parts, n
-    parts[n] = d; build.append(n); return n
+parts, build, add = parts_build()   # (a name given twice raises)
 
 # ---- THE OSM PLAN in the frame (metres; collinear points dropped) ---------------------------------------------------
 OSM = {
@@ -125,7 +125,6 @@ def clip(poly, a, b, c):
 def clips(poly, *planes):
     for pl in planes: poly = clip(poly, *pl)
     return poly
-def area(p): return sum(p[i][0] * p[(i + 1) % len(p)][1] - p[(i + 1) % len(p)][0] * p[i][1] for i in range(len(p))) / 2
 def edges(pts):
     """each edge of the outline: (p, q, L, ex, ez, nx, nz), n outward"""
     A, out = area(pts), []
@@ -328,8 +327,7 @@ for j in range(2, len(HG) - 2, 3):
             HILL_TREES.append((x, z, round(v - 0.3, 2)))
 # the stairs down from the marble terrace and from the Third Court into the lower garden
 def flight(name, foot, d, w, base, top, about=""):
-    n = max(1, round((top - base) / 0.17)); yaw = math.atan2(-d[1], d[0]); s, c = math.sin(yaw), math.cos(yaw)
-    px, pz = foot[0] + w / 2 * s, foot[1] + w / 2 * c
+    n = max(1, round((top - base) / 0.17)); px, pz, yaw = flight_foot(foot, d, w)
     add(name, {"type": "flight", "width": w, "run": 0.32, "rise": r3((top - base) / n), "base": base, "top": top, "landing": 0,
                "at": [[r3(px), 0, r3(pz), r3(yaw)]], "_about": about})
     return n * 0.32
@@ -583,9 +581,6 @@ add("golden road", {"type": "prism", "plan": {"points": clips(HA, (-1, 0, -160.0
                     "at": [[0, PT, 0, 0]], "standsOn": ["plateau"], "_about": "the Golden Road (Altın Yol), the Harem's lane from its gate to the Third Court, paved"})
 add("harem windows", {"type": "box", "width": 1.0, "length": 0.08, "height": 1.6, "at": marks(HA, 3.6, PT + 2.0, 1.0, 1.6) + marks(HA, 3.6, PT + 6.0, 1.0, 1.6),
                       "_about": "the Harem's windows, two storeys, on its outer faces"})
-def seg_d(p, a, b):
-    dx, dz = b[0] - a[0], b[1] - a[1]; t = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / (dx * dx + dz * dz or 1)))
-    return math.hypot(p[0] - a[0] - dx * t, p[1] - a[1] - dz * t)
 def roof_at(x, z, clear):
     """the Harem's roof height at (x, z) if a dome or chimney `clear` m across fits there (away from courts, the lane, the ranges' edges)"""
     for nm, pts, H, court in HRANGES:
@@ -869,8 +864,8 @@ DOORS = {"name": "Topkapı Palace: doors", "building": "topkapi",
 
 if __name__ == "__main__":
     write_components()
-    open(os.path.join(ROOT, "assets/architecture/topkapi.json"), "w").write(json.dumps(doc, indent=1) + "\n")
-    open(os.path.join(ROOT, "assets/finishes/topkapi.json"), "w").write(json.dumps(fin, indent=1) + "\n")
-    open(os.path.join(ROOT, "assets/doors/topkapi.json"), "w").write(json.dumps(DOORS, indent=1) + "\n")
+    write_json("assets/architecture/topkapi.json", doc)
+    write_json("assets/finishes/topkapi.json", fin)
+    write_json("assets/doors/topkapi.json", DOORS)
     xs = [p[0] for p in PAL + RAMP]; zs = [p[1] for p in PAL + RAMP]
     print("topkapi:", len(parts), "parts,", len(TREES) + len(CYPRESS), "trees; plan x %.0f..%.0f z %.0f..%.0f" % (min(xs), max(xs), min(zs), max(zs)))

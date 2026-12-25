@@ -1,0 +1,275 @@
+# PLACES OF THE STATE, THE LAW AND WAR.
+parliament : portico "Parliament"
+  @stand
+  w 90 len 46 n 6 rise 24 stone limestone+10
+  wing: building wide 78 high 54 floors 2 bays 4 wall limestone+10 at 78,0 mirror behind
+    no door
+    roof: roof-flat w 78 stone limestone at 0,-54
+  dome: roof-dome w 62 rise 46 at 0,-84 behind
+  drum: box 60,26 limestone at 0,-72 behind
+  hall: box 82,50 limestone-14 at 0,-26 behind
+  door: door walnut size 1 at 0,-5 under column
+  flag: flag blue len 26 at 0,-150 size .9 behind
+  steps: steps n 3 w 100 limestone-12
+ministry : building "Ministry"
+  wide 170 high 96 floors 3 bays 7 wall sandstone+16 roofs slate
+  roof: roof-flat w 170 stone sandstone at 0,-96
+  band: box 172,4 sandstone at 0,-33
+  porch: portico w 50 len 30 rise 14 stone white
+  flag: flag blue len 34 at 0,-102
+  door size .8 under porch
+embassy : building "Embassy"
+  wide 110 high 74 floors 2 bays 3 wall white roofs slate
+  roof: roof-hip w 110 roofs slate at 0,-74
+  door leaf_c navy
+  arms: shield-heater red gold at 0,-46 size .3
+  pole: flag red len 30 at 24,-40 size 1.1 turn 28
+  gate: fence black n 5 w 9 size .7 at 62,8 mirror
+  post: box 9,48 stone at 32,-16 mirror
+  ball: oval 5 stone+10 at 32,-44 mirror
+border : scene "Border"
+  earth meadow
+  road: poly 22,30 70,104 both asphalt
+  line: line 0,36 0,100 white 3
+  hut: building wide 40 high 34 bays 1 rise 10 wall white roofs red at -78,60
+    roof: roof-flat w 40 stone red at 0,-34
+    door: none
+  sign: box 34,24 blue round 3 at 82,4
+  post: box 4,40 steel at 82,36
+  star: star 2.6 5 .5 gold around 9 by 8,0 at 82,4 edge none
+  stand: box 10,34 slate at -46,60
+  bar: box 118,8 white at 12,48
+    mark stripes red 9 lean 10
+  weight: box 14,12 red at -56,48
+  fence: mesh-fence at 98,60
+mesh-fence : group
+  post: box 4,46 steel at 0,-22 x 2 step 40,0
+  wire: line 0,0 40,0 steel 1.6 x 4 at 0,-6-i*12
+prison : scene "Prison"
+  air fog  earth concrete-10  horizon 50
+  block: building wide 150 high 76 floors 3 bays 7 wall stone+6 at 0,44
+    roof: roof-flat w 150 at 0,-76
+    windows.window: cell-window at 0,0 size .8
+    door: none
+  tower: watchtower at 92,58 mirror
+  wall: box 250,42 stone-6 at 0,56
+    mark bricks stone-24 4
+  coil: ring 6,4.6 steel x 21 at -120+i*12,30 thick 1
+  gate: box 40,34 iron at 0,60
+  bar: line 0,-17 0,17 steel 3 x 5 at -14+i*7,60
+cell-window : group
+  hole: box 16,16 coal
+  bar: line 0,-8 0,8 steel 2 x 3 at (i-1)*4,0
+watchtower : group                                   # its foot at the origin
+  with wood stone-6, roofs slate
+  shaft: poly 9,-66 12,0 both wood
+  cabin: box 32,22 glass at 0,-76
+  post: line 0,-86 0,-66 slate 2.4 x 4 at -15+i*10,0
+  floor: box 38,6 wood at 0,-64
+  roof: poly 0,-102 22,-86 both roofs
+prison-cell : room "Prison cell"
+  paint stone  boards concrete-10
+  mark bricks stone-20 9 on frame
+  ground: box 260,140 concrete-14 at 0,112
+  window: group at 40,-52
+    hole: box 46,34 night round 2
+    bar: line 0,-17 0,17 steel 4 x 4 at -15+i*10,0
+  bunk: box 100,8 iron at -62,30
+  mattress: box 96,12 olive+20 round 4 at -62,21
+  pillow: box 24,12 white round 5 at -96,12
+  chain: line 0,0 0,-44 steel 2.4 at -18,26
+  toilet: toilet at 74,74 size .7
+  bar: limb 0,-104 0,104 steel wide 7 x 7 at -108+i*36,0
+  rail: box 250,8 steel at 0,-62+i*124 x 2
+dungeon : room "Dungeon"
+  paint stone-35  boards stone-50  floor 50
+  mark blocks: bricks stone-55 8 1.8 on frame
+  vault: blob -124,104! -124,-20 -70,-86 0,-96 70,-86 124,-20 124,104! 140,104! 140,-120! -140,-120! -140,104! stone-55
+  window: group at 0,-58
+    hole: box 34,22 sky round 2
+    bar: line 0,-11 0,11 iron 3.4 x 3 at (i-1)*10,0
+  light: poly -17,-46 17,-46 56,60 -30,60 lemon+30 edge none fade .05
+  ring: ring 8,5 iron at -64,-14+0 
+  ring: ring 8,5 iron at 64,-14
+  chain: oval 3,5 iron x 5 at -64,0+i*9
+  chain: oval 3,5 iron x 5 at 64,0+i*9
+  cuff: ring 9,6 iron at -64,50
+  cuff: ring 9,6 iron at 64,50
+  straw: line rnd(i)*60,0 rnd(i)*60+18,rnd(i+4)*10-5 straw 2 x 14 at -40,66+rnd(i+2)*16
+  torch: torch-wall at -98,0
+  rat: rat at 26,68 size 0.324
+torch-wall : group
+  stick: poly -4,-6 4,-6 2,22 -2,22 walnut
+  flame: flame size .5 at 0,-6
+gallows : scene "Gallows"
+  air dusk+20  earth olive  horizon 40
+  hill: hill olive-10 24 at 0,46 size 2 under ground
+  deck: box 130,10 walnut at 0,50
+  leg: box 8,36 walnut-14 at -52+i*52,72 x 3
+  step: box 24,6 walnut at 74+i*7,56+i*12 x 3
+  post: box 10,130 oak at -40,-16
+  beam: box 92,10 oak at 0,-80
+  brace: limb -36,-46 -10,-76 oak-10 wide 7
+  rope: line 26,-76 26,-34 straw 4
+  noose: ring 13,9.5 straw at 26,-20 size .8,1.15
+  knot: box 8,14 straw-10 at 26,-40 round 2
+pyre : group "Pyre"                                  # logs piled round a stake, burning
+  @stand
+  stake: box 11,150 walnut at 0,-76
+  flame: flame size 1.5 at -38+i*38,-18 x 3
+  log: limb -66,-6 60,-24 oak wide 13
+  log: limb 66,-6 -60,-24 walnut wide 13
+  log: limb -50,-4 50,-4 oak-14 wide 13
+  log: limb -40,-26 30,-46 oak wide 11
+  log: limb 40,-26 -28,-46 walnut wide 11
+  flame: flame size .8 x 4 at -45+i*30,2
+execution-site : group "Scaffold"                    # where the axe fell: the block on its stage
+  @stand
+  deck: box 190,12 oak at 0,-56
+    mark planks walnut 9
+  side: box 176,50 walnut-10 at 0,-25
+    mark planks walnut-40 11
+  step: box 34,8 oak-10 at 104+i*9,-44+i*17 x 3
+  block: blob -20,0! 20,0! 18,-34! 8,-30 -8,-30 -18,-34! walnut at -30,-62
+  basket: blob 14,0! 18,-22! -18,-22! -14,0! wicker at 18,-62
+  axe: headsman-axe at 56,-150 down 88 turn 6
+barracks : scene "Barracks"
+  earth gravel
+  block: building wide 190 high 62 floors 2 bays 8 wall khaki+20 roofs olive-10 at 0,48
+    roof: roof-hip w 190 roofs olive-14 rise 26 at 0,-62
+  flag: flag green len 60 at -96,62 size 1.2
+  soldier: soldier-far x 5 at -36+i*30,92 size .3
+headquarters : building "Headquarters"
+  wide 120 high 80 floors 2 bays 5 wall olive+30
+  roof: roof-flat w 120 stone olive at 0,-80
+  mast: line 0,0 0,-50 steel 3 at 40,-86
+  dish: sector 16 180 -60 white at 38,-116
+  wave: arc 8+i*8,8+i*8 80 -70 slate 2 x 3 at 48,-122
+  flag: flag red len 34 at -44,-86
+  star: star 11 5 .45 red at 0,-46
+  sandbag: sandbags n 4 rows 3 at 56,0 mirror
+sandbags : group                                     # rows of sacks, standing on the origin
+  with color sand-10, n 6, rows 3, w 22
+  row: group x rows at odd(i)*w*.5-n*w*.5,-6-i*10
+    bag: box w,11 color round 5 x n-odd(j) step w,0 at w*.5,0
+  with j 0
+trench : view "Trench"                               # cut open: men below the ground's level
+  frame: box 240,200 fog round 22
+  smoke: cloud smoke x 3 at -80+i*80,-70+odd(i)*14 size .9
+  soil: blob -130,-6! -52,-10! -40,80! 44,80! 54,-10! 130,-6! 130,110! -130,110! mud
+  board: box 5,96 oak at -44+i*19,36 x 1 turn 4
+  plank: box 94,8 oak at 2,82
+  revet: line 0,-10 5,78 walnut 4 x 3 at -50,0+i*0
+  bags: sandbags n 3 rows 2 at -84,-8
+  bags: sandbags n 3 rows 2 at 88,-8
+  wire: line -118,-34 -104,-46 -92,-32 -80,-46 -68,-34 iron 2 
+  wire: line 118,-34 104,-46 92,-32 80,-46 68,-34 iron 2
+  rifle: rifle at 36,-9 size .7
+  man: person-side at 2,78 size .56
+    cloth olive lower olive shoes brown-35
+    trunk
+      hat: helmet-side at 1,-58
+      arm-near raise 88 bend -8
+        hand.held: none
+army-camp : scene "Camp"
+  hill: hill grass-10 at 60,40 size 1.6 under ground
+  tent: tent-far olive at -62,59 size 1.1
+  tent: tent-far olive at 70,54 size 0.971
+  tent: tent-far olive at 4,46 size 0.647 under hill
+  fire: group at 6,86
+    log: limb -14,0 14,-6 walnut wide 6
+    log: limb 14,0 -14,-6 oak wide 6
+    flame: flame size .5 at 0,-4
+  flag: flag red len 60 at 22,56
+bunker : scene "Bunker"
+  air fog  earth grass-10
+  shape: blob -96,62! -80,4 -40,-14 40,-14 80,4 96,62! concrete
+  slit: box 74,13 coal round 3 at 0,14
+  lip: box 86,6 concrete-14 at 0,3
+  crack: line 58,8 64,24 58,36 concrete-30 1.6
+  gun: box 44,5 iron at 26,15
+  door: box 26,30 iron at -56,48
+  bolt: line -64,42+i*12 -48,42+i*12 iron+30 2 x 2
+  turf: blob -84,4! -50,-24 0,-28 50,-24 84,4! 40,-12 -40,-12 grass
+barricade : group "Barricade"
+  @stand
+  wheel: ring 26,20 walnut at -66,-26
+  spoke: line 0,0 0,-21 walnut 3 x 8 at -66,-26 turn i*45
+  door: box 34,84 teal at 40,-48 turn 24
+  table: table w 74 high 44 at -20,-6 turn -16
+  barrel: objects/containers/barrel at -28,-1 size 0.269
+  barrel: objects/containers/barrel at 16,-0.933 size 0.244
+  crate: box 40,34 oak at 62,-17
+    mark planks walnut 4
+  plank: box 130,9 pine at 0,-56 turn 12
+  plank: box 120,9 oak at 4,-44 turn -14
+  chair: chair-front at 6,-68 turn 24 size .8
+  sack: box 34,15 sand round 7 at -58+i*30,-8 x 4
+  flag: flag red len 60 at -30,-76 turn -8
+battlements : group "Battlements"
+  @stand
+  wall: box 200,86 stone at 0,-43
+    mark bricks stone-24 7
+  crest: battlement stone w 206 n 7 at 0,-86 size 1,1.7
+  slit: box 7,28 coal round 3 at -60+i*60,-46 x 3
+outpost : scene "Outpost"
+  earth sand  air day
+  hill: hill sand-10 at -30,44 size 1.9 under ground
+  tower: watchtower oak olive at 6,72 size 1.3
+  bags: sandbags n 5 rows 2 at 50,80
+  flag: flag green len 24 at 6,-58 size .8
+  bush: bush at -84,72 size .7
+siege : scene "Siege"
+  air dusk+30
+  castle: castle at 34,46 size .72 under ground
+  fire: flame at 74,-14 size .5
+  smoke: cloud smoke at 82,-66 size .8
+  engine: trebuchet at -73,77 size 0.521
+  ladder: line 0,0 14,-58 oak 3 x 2 at -2+i*9,52
+  rung: line 0,0 9,0 oak 2 x 6 at 0+i*2.2,46-i*9
+  ball: oval 6 flame at -26,-56
+battlefield : scene "Battlefield"
+  air smoke+20  earth mud+10
+  smoke: cloud smoke-20 at -60,-40 size 1.5
+  smoke: cloud smoke-10 at 60,-56 size 1.2
+  tree: tree-bare at 84,44 size .9 under ground
+  crater: oval 34,9 mud-24 at -50,56
+  crater: oval 24,7 mud-24 at 62,84
+  wheel: cannon at 29,67 size 0.451
+  wire: line -118,86 -100,74 -84,88 -68,74 -52,88 -36,76 iron 2
+  post: line 0,-16 0,10 walnut 4 x 3 at -112+i*36,84
+  blast: explosion-shape at -44,10 size .5
+crime-scene : scene "Crime scene"
+  air navy  earth asphalt  horizon 10
+  wall: box 250,120 brick-20 at 0,-50 under ground
+    mark bricks brick-40 9
+  figure: group at -6,56 turn 80 size .5
+    outline: limb 0,-70,0 0,-70 white wide 26 edge none
+    outline: line -10,-60 -34,-34 -46,-50 -52,-42 -36,-18 -12,-36 -14,0 -30,44 -18,48 0,10 18,48 30,42 14,0 12,-36 34,-14 44,8 52,4 40,-26 10,-60 white 5
+    outline: arc 14,15 300 120 white 5 at 0,-74
+  number: marker-number at -66,74
+  number: marker-number number "2" at 62,56
+  tape: box 270,12 yellow at 0,18 turn -6
+    mark stripes black 13 14 .5
+  tape: box 270,12 yellow at 0,-24 turn 7
+    mark stripes black 13 14 .5
+marker-number : group
+  with number "1"
+  tent: poly 0,-26 13,0 both yellow
+  text: text number 13 black bold at 0,-8
+court-room : room "Court"
+  paint cream-10  floor 40
+  panel: box 200,70 oak at 0,-36
+    mark planks oak-20 9
+  arms: shield-heater red gold at 74,-46 size .8
+  judge: judge at 0,58 size .62
+  flag: pole-flag navy gold navy at -86,56 size .6
+  desk: table w 56 high 28 at 72,84 mirror
+  jug: box 8,12 glass at 60,48
+polling-station : room "Polling station"
+  booth: box 40,92 white at -88+i*48,14 x 2
+  curtain: poly -17,-44 17,-44 17,20 -17,20 blue at -88+i*48,14 x 2
+    mark stripes blue-14 5
+  box: ballot-box at 58,84 size 0.534
+  arrow: box 74,20 navy at 62,-58 round 3
+  word: text "VOTE" 15 white bold at 62,-58

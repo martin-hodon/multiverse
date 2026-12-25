@@ -21,14 +21,15 @@
 #   FRAME: the main (west, entrance) front faces +z, the altar -z; +x is south (St Isaac's Square), -x north (the Neva).
 #   Numbers are worked here and written as numbers.
 import os, json, math, sys
+from kit import parts_build, write_json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from statuary import statue, capped, FACE_PZ, FACE_NZ, FACE_PX, FACE_NX
 from neoclassical import Balusters
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n); return n
+parts, build, add = parts_build()
 comp = lambda use, params, at, **kw: {"type": "component", "use": use, "params": params, "at": at, **kw}
 r4 = lambda v: round(v, 4)
+from geom import wall_line
 Q = math.pi / 2
 ARCH = {"profile": "semicircular"}
 
@@ -85,12 +86,11 @@ for sx, nm in ((1, "south"), (-1, "north")):
 def iwall(name, a, b, t, ops, H=RT - 0.4 - FL, y0=FL, about=None, **kw):
     """a wall from a to b (x, z), its middle on that line, `t` thick, H high: its openings (distance from a, width,
     springing, sill) as arches -- glass-less"""
-    L = math.dist(a, b); dx, dz = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+    L, mx, mz, yaw = wall_line(a, b, t)
     op = [{"at": r4(d - L / 2), "width": w, "sill": sl, "springing": sp, "head": ARCH if hd else {"profile": "flat"}, "glass": False}
           for d, w, sp, sl, hd in [tuple(o) + (0, True)[len(o) - 3:] for o in ops]]
-    mx, mz = (a[0] + b[0]) / 2 - t / 2 * dz, (a[1] + b[1]) / 2 + t / 2 * dx
     d = {"type": "wall", "width": r4(L), "height": r4(H), "thickness": t, "tiers": [{"openings": op}],
-         "at": [[r4(mx), y0, r4(mz), r4(math.atan2(-dz, dx))]], **kw}
+         "at": [[r4(mx), y0, r4(mz), r4(yaw)]], **kw}
     if about: d["_about"] = about
     return add(name, d)
 
@@ -314,7 +314,7 @@ doc = {"name": "St Isaac's Cathedral",
                  "on its balustrade, the attic, the gilded dome and its lantern, the cross at 101.5 m. Inside: three naves under barrel vaults crossed by the north-south arm, "
                  "the dome on pendentives over the crossing, the iconostasis with its malachite and lapis columns, the sanctuary with the stained-glass Resurrection.",
        "params": {"detail": 4}, "base": {"height": 0.3, "steps": 1, "stepOut": 0, "margin": 4}, "railing": {"type": "iron"}, "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/st-isaacs.json"), "w").write(json.dumps(doc, indent=2) + "\n")
+write_json("assets/architecture/st-isaacs.json", doc, indent=2)
 
 # ---- THE FINISH
 MALACHITE = ["#1f6b4a", "#0e4a32", "#3f9a6c", "#0a2f20"]
@@ -374,7 +374,7 @@ fin = {"name": "St Isaac's Cathedral", "building": "architecture/st-isaacs",
            {"parts": ["kind:moulding"], "pattern": "stone/ashlar fine", "palette": GREY},
            {"surface": "ceiling", "pattern": "stone/ashlar fine", "palette": GREY},
            {"surface": "wall", "pattern": "stone/ashlar fine", "palette": GREY, "_about": "the grey Ruskeala marble walls"}]}
-open(os.path.join(ROOT, "assets/finishes/st-isaacs.json"), "w").write(json.dumps(fin, indent=2) + "\n")
+write_json("assets/finishes/st-isaacs.json", fin, indent=2)
 
 if __name__ == "__main__":
     print("st-isaacs:", len(parts), "parts,", len(STATUES), "statues")

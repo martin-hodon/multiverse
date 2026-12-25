@@ -1,0 +1,213 @@
+# WOUNDS AND SKIN: on a forearm (`sore-arm`), or in a block of skin cut out (`skin-cut`)
+wound : sore-arm "Wound"
+  red: oval 13,20 red+30 at 0,58 edge none fade .25
+  wound: blob -4,38 5,46 3,58 7,72 0,80 -6,68 -4,56 -8,48 blood
+  drop: limb 1,78,4 2,92,5 blood
+injury : person "Injury"
+  skin skin3  hairs hair_black  cloth sky  lower denim
+  head smile -1 worry 2
+  bandage: blob -21,-184! 0,-190 21,-184! 20,-175! 0,-180 -20,-175! white
+  blood: oval 4,3 blood edge none at 9,-184
+  plaster: group at -9,-164 turn -20
+    strip: box 11,5 tan+20 round 2 thick 1.2
+  arm-l raise 14 bend 84 over top
+  sling: blob -26,-128 -12,-122 20,-112! 14,-98 -16,-96 -30,-108 white shaded
+  sling-band: limb -20,-124 6,-146 white 6
+  fingers: oval 6,5 skin3 at 23,-113
+  leg-plaster: limb 11,-50,20 11,-14,18 white flat
+    mark wrap: line -4,-46+i*9 30,-52+i*9 silver_grey 1.6 x 5
+scar : sore-arm "Scar"
+  skin skin4
+  scar: line 4,32 0,50 3,70 -2,88 skin4+45 3
+  stitch: line -6,0 6,1 skin4+45 2 x 6 at 2,38+i*9
+bruise : sore-arm "Bruise"
+  skin skin1
+  bruise: oval 16,21 violet+30 at 0,58 edge none
+  bruise: oval 11,15 violet at 1,57 edge none fade .64
+  bruise: oval 5,8 navy at 2,55 edge none fade .49
+  rim: arc 18,23 130 110 lime 2 at 0,58 fade .25
+rash : sore-arm "Rash"
+  redness: oval 16,38 red at 0,66 edge none fade .05
+  spot: oval 1.6+rnd(i)*1.4 red+10 x 26 at rnd(i+1)*30-15,28+rnd(i+6)*76 edge none
+eczema : sore-arm "Eczema"
+  skin skin3
+  patch: blob -14,40 4,34 15,48 12,72 -2,82 -15,68 red+34 rough 1.6,16 edge red-10 thick 1
+  scale: poly -3,0 0,-2 3,0 0,2 cream x 14 at rnd(i)*20-10,44+rnd(i+4)*30 edge none
+  crack: line 0,0 5,3 3,8 red-20 1.2 x 5 at -9+i*4,46+i*6
+burn : sore-arm "Burn"
+  patch: blob -15,40 2,32 15,46 14,72 0,86 -15,72 red+20 edge red-20 thick 1.2
+  blister: oval 5,4 butter at -4+i*7,52+odd(i)*14 x 2 shine thick 1.2
+  flame: leaf 34,20 flame at 38,86 turn -90
+  flame: leaf 20,11 sun at 38,86 turn -90
+scabies : sore-arm "Scabies"
+  tunnel: line -8,40 -2,46 -6,54 2,60 -3,70 red 2
+  spot: oval 2 red x 9 at rnd(i)*26-13,36+rnd(i+2)*60 edge none
+  lens: ring 34,29 steel at 48,96
+  handle: limb 72,120 90,138 walnut 9
+  glass: oval 29 sky+50 at 48,96 edge none
+  leg: line 0,0 13,(i-1.5)*6 brown 2 x 4 at 48,96+(i-1.5)*5
+  leg: line 0,0 -13,(i-1.5)*6 brown 2 x 4 at 48,96+(i-1.5)*5
+  mite: oval 11,13 tan at 48,97 shaded
+bleeding : hand-big "Bleeding"
+  cut: line 8,-88 20,-92 blood 3
+  flow: limb 16,-88,4 14,-60,5 8,-30,6 10,0,5 blood thick 1
+  drop: droplet blood size .5 x 2 at 32,0+i*26
+stitches : sore-arm "Stitch"
+  skin skin3
+  cut: line -2,34 1,60 -1,88 blood 3
+  stitch: line -8,0 8,1 black 2 x 6 at 0,39+i*9
+  knot: line 0,0 5,-3 black 1.6 x 6 at 8,40+i*9
+  needle: arc 17,17 170 -60 steel 3 at 44,70
+  thread: line 8,85 22,96 36,87 black 1.4
+stab : sore-arm "Sting"
+  swelling: oval 11 red+26 at 2,62 edge none
+  hole: oval 1.6 blood at 2,62 edge none
+  sting: line 2,62 12,54 black 1.6
+  body: oval 13,8 yellow at 24,46 turn -38
+  mark stripe: box 4,30 black x 3 at 18+i*6,51-i*5 turn -38 on body
+  head: oval 6 black at 37,37
+  wing: leaf 18,9 glass at 24,41 turn -110+i*34 x 2 thick 1
+sprain : leg-big "Sprain"
+  swelling: oval 17,14 red+30 at 1,-20 edge none
+  ankle-turn: arc 7,6 230 150 skin2-30 2 at 2,-20
+  pain: pain gap 18 n 4 arc_w 130 up 20 at 5,-24
+cramp : leg-big "Cramp"
+  skin skin4
+  knot: oval 11,16 red at -5,-64 edge none fade .36
+  twist: line -12,-74 0,-68 -12,-62 0,-56 wine 2
+  pain: pain gap 17 n 5 arc_w 150 up 180 at -6,-64
+muscle-strain : leg-big "Strained muscle"
+  muscle: blob 2,-150 10,-134 8,-112 -6,-104 -12,-126 meat
+  fibre: line -4+i*4,-142 -6+i*4,-110 meat-30 1.2 x 3
+  tear: line -14,-126 -6,-122 -2,-129 4,-123 12,-129 white 2.4
+  shorts: none
+  hem: poly -30,-204 30,-204 32,-158 -28,-156 teal
+  pain: pain gap 24 n 4 arc_w 100 up 180 at -2,-126
+# ---- in the skin
+infection : skin-cut "Infection"
+  cut: poly -10,-2 10,-2 0,34 blood edge none
+  germ: bacterium size .24 x 3 at -14+i*15,-14-odd(i)*8 turn 40+i*50
+  germ: virus size .16 x 3 at -10+i*10,14+i*9
+wart : skin-cut "Wart"
+  hairs 0 skin skin3
+  wart: blob -22,2! -20,-10 -10,-19 4,-20 17,-13 22,2! skin3+10 scallop 3,16 over epidermis
+  dot: oval 1.3 brown x 7 at -14+i*5,-6-odd(i)*6 edge none
+callus : skin-cut "Callus"
+  hairs 0
+  callus: blob -36,2! -22,-9 0,-12 22,-9 36,2! 24,13 0,18 -24,13 butter-8 over epidermis
+  layer: line -26+i*4,-2+i*5 0,-6+i*6 26-i*4,-2+i*5 tan 1.6 x 3
+blister : skin-cut "Blister"
+  hairs 0
+  dome: blob -30,2! -24,-14 0,-24 24,-14 30,2! 14,8 -14,8 skin2+14 over epidermis
+  water: blob -24,1 -18,-10 0,-18 18,-10 24,1 10,5 -10,5 sky+25 edge none
+  shine: line -14,-10 -4,-15 white 2.4
+pus : skin-cut "Pus"
+  hairs 0
+  boil: blob -34,2! -18,-12 -6,-22 6,-22 18,-12 34,2! 20,24 0,38 -20,24 red+20 over epidermis
+  pus: blob -9,-18 0,-23 9,-18 12,4 0,24 -12,4 lime+50 edge olive thick 1.4
+  drop: limb 2,-22,5 14,-14,5 18,-2,7 lime+50 edge olive thick 1.2
+blackhead : skin-cut "Blackhead"
+  hairs 0
+  plug: blob -7,-1 0,-5 7,-1 9,14 6,30 0,36 -6,30 -9,14 butter over epidermis
+  head: oval 7,4 black at 0,-1
+scab : skin-cut "Scab"
+  hairs 0
+  scab: blob -36,3! -28,-6 -10,-9 8,-7 28,-8 36,3! 20,10 0,15 -20,10 mix(blood;brown;.5) rough 1.8,18 over epidermis
+  new-skin: line -24,14 0,20 24,14 rose 3
+ulcer : skin-cut "Ulcer"
+  hairs 0
+  hole: blob -30,-1! 30,-1! 26,16 16,34 0,42 -16,34 -26,16 meat over epidermis
+  deep: blob -18,14 18,14 12,30 0,37 -12,30 blood edge none
+  rim: limb -40,1,5 -31,-4,8 -26,6,4 red+20 mirror
+irritation : face "Irritation"
+  skin skin2 cloth white worry 16 smile -.7
+  hair: hair-bob hair_brown
+  head.eyes white red+60
+  eye-red: oval 6,4.4 red fade .12 edge none at 7.6,-22.6 mirror
+  hand: hand-on cloth white at 12,-20
+  itch: line 0,0 2,-1 0,-2 2,-3 0,-4 red 1 x 3 at -20+i*3,-34
+inflammation : knee-joint "Inflammation"
+  glow: oval 38,30 red at 0,-3 fade .2 edge none
+  pain: pain gap 44 n 9 arc_w 360 up 0 size 1.3 at 0,-3
+pneumonia : lungs "Pneumonia"
+  patch: blob 20,8 32,2 42,14 40,32 26,30 18,22 blood edge none fade .56
+  patch: blob -20,-12 -30,-22 -38,-8 -34,8 -22,6 blood edge none fade .36
+  germ: bacterium size .15 x 3 at 24+i*6,10+i*8 turn i*50
+hepatitis : liver "Hepatitis"
+  color liver+10
+  spot: oval 7+rnd(i)*4 amber x 6 at -34+i*12,-10+odd(i)*18 fade .49 edge none
+  virus: virus yellow size .34 x 2 at 34-i*62,22-i*60
+tumour : tissue "Tumour"
+  lump: fused
+    oval 15 wine at -8,-8
+    oval 15 wine at 12,-10
+    oval 14 wine at -14,10
+    oval 16 wine at 6,12
+    oval 12 wine at 22,6
+  lump-core: oval 5 black x 5 at 18*cos(i*72),16*sin(i*72)-1 edge none
+cancer : tissue "Cancer"
+  bad-cell: ngon 18 7 wine rough 3,9 x 5 at 20*cos(i*72),20*sin(i*72) thick 1.6
+  bad-nucleus: oval 8 black x 5 at 20*cos(i*72),20*sin(i*72)
+  ribbon: limb -14,56,10 0,14,10 9,4,10 0,-6,10 -9,4,10 0,14,10 14,56,10 rose flat at 54,24 turn 14
+cholesterol : vessel "Cholesterol"
+  plaque: blob -90,30! -50,2 0,-4 50,4 90,30! butter-8 scallop 3,18 at 0,2
+  plaque: blob -80,-30! -30,-10 30,-12 80,-30! butter-8 scallop 3,16
+  red-cell size .5
+immunity : group "Immunity"
+  shield: blob 0,-60! 24,-46 50,-46! 50,0 30,36 0,58! both sky shaded
+  rim: blob 0,-46! 20,-36 38,-35! 38,0 23,28 0,44! both sky+50 edge none
+  white-cell: white-cell at 0,-4 size 1.1
+  virus: virus size .32 x 4 around 4 by 78,0 first 45
+immune-system : group "Immune system"
+  white-cell: white-cell size 1.3
+  arm: limb 26,-10,12 48,-22,12 62,-14,8 ivory+10
+  arm: limb 24,14,12 46,24,12 60,16,8 ivory+10
+  virus: virus size .4 at 66,2
+  virus: virus size .3 at -58,-34
+  antibody: group x 4 at -48+i*30,50-odd(i)*96 turn i*70
+    line 0,12 0,0 blue 4
+    line 0,0 -8,-9 blue 4
+    line 0,0 8,-9 blue 4
+streptococcus : group "Streptococcus"
+  ball: oval 13 violet x 9 at -80+i*20,16*sin(i*50) shaded
+pathogen : group "Pathogen"
+  handle: limb 48,48 92,92 walnut 16
+  rim: ring 66,56 steel
+  glass: oval 56 sky+50 edge none
+  bacterium: bacterium size .44 at 2,-24 turn -14
+  virus: virus size .4 at -22,22
+  strain: oval 6 violet x 4 at 10+i*10,20+odd(i)*6
+malaria : sore-arm "Malaria"
+  swelling: oval 9,8 red+26 at 2,66 edge none
+  gnat: group at 26,40
+    sucker: line -8,4 -22,26 black 1.8
+    belly: limb 2,2,8 20,-4,9 36,2,4 brown
+    mark band: line 0,-12 0,12 cream 2.4 x 5 at 10+i*6,0 on belly
+    chest: oval 8,7 brown
+    head: oval 5 brown-14 at -8,4
+    wing: leaf 40,12 glass at 2,-5 turn -34+i*18 x 2 fade .72 thick 1.2
+    leg: line 0,4 -6+i*9,-10 -10+i*13,24 black 1.5 x 3
+  blood-spot: red-cell size .8 at 54,96
+  parasite: oval 5,4 violet x 2 at 49+i*10,92+i*7
+rabies : group "Rabies"
+  with coat brown+12
+  ear-far: ear-cat coat coat-14 at 8,-22 turn -62 len 32 w 26
+  gape: poly 30,22 86,20 76,50 34,44 wine-10 round 3
+  jaw: limb 14,34,16 46,52,14 72,54,11 coat
+  skin: fused
+    neck: limb -62,62,70 -14,6,60 coat shaggy 4,14
+    head: beast-head coat r 30 long 62 snout 24 drop 10 smile 0 iris red melt
+      tip: none
+      ear-near: none
+      ear-far: none
+  ear-near: ear-cat coat at -14,-20 turn -96 len 34 w 28
+  nose: oval 9,7 black at 74,1
+  brow: limb 10,-18,3 32,-6,5 coat-40
+  snarl: line 40,-6 50,-1 58,-5 coat-34 2.4
+  tooth: poly -4,0 4,0 0,12 tooth x 4 at 50+i*10,22 thick 1.2
+  tooth: poly -3,0 3,0 0,-9 tooth x 3 at 52+i*10,48 thick 1.2
+  foam: fused
+    oval 9 white at 62,58
+    oval 8 white at 74,58
+    oval 8 white at 50,57
+  drip: droplet sky+40 size .5 at 66,82

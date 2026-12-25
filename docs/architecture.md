@@ -279,7 +279,7 @@ one bound twice, a missing file: FAIL; 183 of 192 also run clean). The species b
   LANDMARKS STILL MISSING (surveyed 2026-12-01; for the owner to take up): Stonehenge (the only prehistoric one), the
   Great Wall, Petra, Machu Picchu, Sagrada Familia, the Statue of Liberty, Neuschwanstein, Mont-Saint-Michel, Tower
   Bridge, the Sydney Opera House, the Potala. (Present under other names: giza, pisa, kinkakuji, parliament.) Not
-  added in the improvement loop: a landmark is imported and listed in architecture.js (ARCH_DOCS, FINISHES,
+  added in the improvement loop: a landmark's definition comes from the catalogue by itself (since 2026-12-25); it is listed in architecture.js (FINISHES,
   LANDMARKS, its style), which is hashed into pregen -- adding one changes that hash.
   THE ASSETS ON DISK (build/nodeenv.mjs, 2026-12-01): assetKeys(sub, { deep }), readAsset(key), assetBank(sub) -- the
   one walk over assets/ for the checks that read the JSON as it stands; spot, itemcost, doorcheck, roofcheck and
@@ -479,6 +479,12 @@ one bound twice, a missing file: FAIL; 183 of 192 also run clean). The species b
   inside a doorway at 1 m up (the box of each part's copy; the wall the door is cut in, whose box holds the doorway, is
   passed over). It found the stoa's middle column in its way in (now ten columns, the middle a bay) and would have
   found the school's stair behind its door.
+  build/doorwalk.mjs (2026-12-24): THROUGH every door -- each marker walked along its own axis, however it is turned, against
+  the wall field the game walks by; with names, any landmark's. doorcheck passes over the wall a door is cut in, so it had
+  let by eight round houses whose doorway was never cut (a ring with `solid` lost its `opening`; one written out is now
+  always cut), the bakehouse and the badestube (a `middle` in an even row) and the blackhouse (its marker before blind wall).
+  A LOW DOOR IS DUCKED THROUGH (architecture.js lowDoors): in the way of a door under 2.3 m what begins above half its
+  height -- the lintel of a yurt's 1.35 m door, a thatch's eave, a shop's curtain -- does not stop a walker; its jambs do.
   build/finishcheck.mjs (2026-12-01): every finish (assets/finishes/*.json against its `building`, world/shrines.json
   against its village asset) -- FAIL on a pattern or palette the library (patterns.js, as the game registers it) does
   not have; a count of the `parts` names no part answers to (arch/finish.js partNames), --parts to list them. The

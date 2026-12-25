@@ -1,0 +1,186 @@
+# WHERE PLANTS GROW TOGETHER
+
+bunch-flowers : group "Bunch of flowers"
+  stalk: line (i-2.5)*4,30 (i-2.5)*9,80 leaf-10 4 x 6
+  leaf: leaf-simple len 50 w 22 stalk 0 x 6 at 0,20 turn -170+i*32
+  daisy: bloom-rays x 3 at -40+i*40,-30-odd(i)*30
+  rose: bloom-petals red disc amber x 2 at -22+i*46,-4 size 1.2
+  aster: bloom-rays violet+16 disc amber x 2 at -22+i*46,-66 size .8
+  tulip: bloom-cup amber x 2 at -60+i*120,-24 turn -24+i*48
+  ribbon: box 40,11 rose at 0,34 round 3
+  bow: leaf 26,15 rose+10 blunt turn 16 at 0,34 mirror
+flowerbed : group "Flower bed"
+  soil: blob -100,24! 0,14 100,24! 110,54! 0,66 -110,54! soil
+  stone: oval 12,8 stone x 9 at -100+i*25,56+4*(1-abs(i-4)/4)
+  flower: flower x 5 at -80+i*40,28+odd(i)*14 size .74
+    petals mix(red;yellow;i/4)
+houseplant : group "House plant"
+  @stand
+  pot: poly 30,-44 22,0 both terracotta round 3 shaded
+  rim: box 70,11 terracotta+8 round 3 at 0,-46
+  leaf: group x 7 at 0,-50 turn -80+i*27 size .5-abs(i-3)*.03
+    leaf-monstera foliage stalk 66 at 0,-74
+crops-plants : group "Crops"
+  wheat: ear-grain x 3 at -76+i*16,70 turn (i-1)*7 size .8
+  corn: corn-cob at 4,34 size .8 turn -8
+  beet: beet-root cream at 74,20 size .7
+  potato: potato-raw at 30,62 size .5
+medicinal : group "Medicinal plant"
+  @stand
+  mortar: blob 44,-50! 40,-16 20,-4! both porcelain shaded
+  foot: box 40,8 porcelain-6 round 3 at 0,-2
+  rim: oval 45,9 porcelain-10 at 0,-50
+  pestle: limb 8,-46,12 52,-108,9 porcelain
+  cross: group at 0,-26
+    box 9,24 green
+    box 24,9 green edge none
+  flower: chamomile at -26,-52 size .62 turn -14 under rim
+grass : group "Grass"
+  @stand
+  blade: leaf 80+rnd(i)*50,10 grass-14+rnd(i+9)*20 bend (i-8)*.02 x 17 at (i-8)*7,0 turn -90+(i-8)*6+rnd(i+4)*8
+  ear: line 0,0 4,-60 14,-112 olive 2.4 x 3 at (i-1)*24,-2
+bush : bush-leafy "Bush"
+undergrowth : view "Undergrowth"
+  @note low bushes, ferns and brambles growing densely between the trunks
+  frame: box 240,200 forest-6 round 22
+  trunk: limb 0,110,30 0,-120,22 bark-14 x 3 at -88+i*84,0
+  back: bush-leafy foliage-6 x 3 at -80+i*80,64 size 1.1
+  bush: bush-leafy foliage+10 x 2 at -58+i*124,96 size 1.05
+  bramble: limb -120,40,4 -76,-16,4 -26,-8,4 4,44,3 crimson-6
+  leaf: leaf 24,16 leaf+16 x 5 at -108+i*24,20-34*sin(20+i*38) turn -60+i*50
+  berry: oval 8 indigo+6 shine x 3 at -8+i*8,30+odd(i)*12
+  fern: fern-tuft leaf+6 at 26,100 size 1.05
+fern-tuft : group                                    # arching fronds from one point, 60 high
+  with leaves leaf
+  frond: frond-feather leaves+(1-abs(t-.5)*2)*12 len 72-abs(i-3)*3 w 13 comb 10 bend (t-.5)*.8 x 7 turn -90+(t-.5)*150
+herb : sprig "Herb"
+  leaves leaf+6
+  n 4 leaflen 36
+  side: sprig leaves len 84 n 3 at 0,-12 turn 34 size .9
+  side: sprig leaves len 84 n 3 at 0,-12 turn -34 size .9
+  string: box 14,7 tan at 0,-6 round 2
+weed : group "Weed"
+  soil: poly -90,0! 90,0! 90,26! -90,26! soil
+  paving: box 72,24 stone round 2 at -46,12
+  paving: box 72,24 stone round 2 at 46,12
+  plant: dandelion-plant at 0,2
+dandelion-plant : group
+  with leaves leaf
+  leaf: poly 0,-3! 16,-8 20,-3 32,-11 37,-4 50,-12 56,-3 72,0 56,4 48,11 37,4 30,11 20,4 14,8 0,3! leaves round 2 x 6 at 0,-2 turn -172+i*32
+  stem: line 0,0 (i-1)*16,-60-odd(i)*24 leaves+20 4 x 3
+  bloom: bloom-rays yellow disc amber n 22 w 6 r 21 eye 6 x 3 at (i-1)*17,-64-odd(i)*24
+moss : group "Moss"
+  stone: rock size 2.8 at 0,60
+  cushion: blob -80,-8 -70,-34 -36,-54 4,-52 40,-44 72,-14 60,-2! 30,-12 0,0! -30,-8 -56,8! moss scallop 3,34
+    mark tip: oval 2.6,3.6 moss+24 x 44 at -78+rnd(i)*150,-52+rnd(i+50)*56
+  sprout: line 0,0 2,-16 moss-10 1.8 x 9 at -60+i*14,-30-14*sin(i*22)
+  cap: oval 2.6,4 rust x 9 at -58+i*14,-47-14*sin(i*22) thick 1.2
+algae : group "Algae"
+  water: box 190,150 water+30 round 22
+    mark strand: limb 0,0,6 9,-22,5 -5,-46,5 6,-70,1.5 green-6+odd(i)*18 x 10 at -86+i*19,80
+    mark mat: blob -100,-80 100,-80 100,-40 70,-30 44,-42 10,-28 -24,-40 -60,-26 -100,-38 lime-10
+    mark speck: speckle lime+24 60 3 at 0,-54 size 1,.34
+  bubble: air-bubble x 4 at -60+i*38,4-odd(i)*18 size .24
+seaweed : group "Seaweed"
+  stone: rock at 0,84 size 1.1
+  frond: limb 0,0,9 14,-40,13 -8,-84,12 8,-130,8 4,-160,2 olive-6+i*8 wavy 1.4,18 x 5 at (i-2)*8,64 turn (i-2)*15
+  bladder: oval 5 olive+16 x 10 at (mod(i;5)-2)*24+3,-4-floor(i/5)*44+abs(mod(i;5)-2)*10
+  bubble: oval 4+i sky+30 x 3 at 74,20-i*30
+
+forest : scene "Forest"
+  horizon 24
+  back: tree-fir conifer-12 x 9 at -112+i*28,34 size 1.3
+  oak: tree x 3 at -88+i*88,68-odd(i)*14 size .56
+  fir: conifer n 4 x 2 at -44+i*88,86 size .54
+forest-primeval : scene "Primeval forest"
+  air forest+38  earth moss-14  horizon 40
+  back: tree-round foliage-14 wood bark-14 x 5 at -104+i*52,50 size 2.2
+  oak: tree at -58,80 size .95 girth 1.9
+    trunk
+      mark moss: blob -40,-30 -10,-44 4,-10 30,14 -40,14 moss+10
+  log: limb -10,78,26 50,74,24 124,84,20 bark
+    mark moss: blob -20,60 30,62 70,58 124,66 120,74 60,74 -10,72 moss+10
+  stump-end: oval 9,13 pine at -8,78
+  fern: fern-tuft at 96,72 size .8 under log
+  fern: fern-tuft at 8,100 size .7
+  shroom: mushroom amber wide 40 high 26 x 2 at 56+i*20,70 size .24+.08*i
+rainforest : scene "Rainforest"
+  air mix(fog;lime;.25)  earth forest-4  horizon 54
+  far: puff mix(foliage;fog;.55) r 36 h 34 x 5 at -108+i*54,6+odd(i)*10 edge none under ground
+  low: puff mix(foliage;fog;.3) r 34 h 26 x 5 at -112+i*56,44-odd(i)*8 under ground
+  trunk: jungle-trunk at -74,0*6
+  trunk: jungle-trunk at 8,1*6
+  trunk: jungle-trunk at 80,0*6
+  canopy: puff foliage-10+odd(i)*6 r 38 h 24 x 5 at -108+i*54,-88+odd(i)*8
+  liana: liana-leafy at -42,0*4-6
+  liana: liana-leafy at 42,1*4-6
+  liana: liana-leafy at 104,2*4-6
+  banana: frond-blade leaf-6 len 78 w 24 x 3 at -124,84 turn -78+i*36 bend .14
+  banana-right: frond-blade leaf-6 len 74 w 24 x 3 at 124,86 turn -168+i*32 bend -.14
+  monstera: monstera-far at -66,118 turn -14 size .72
+  monstera: monstera-far at 0,118 turn 2 size .72
+  monstera: monstera-far at 66,118 turn 14 size .72
+  rain: rain-lines ice many 8 rows 4 at 0,-10
+jungle : rainforest "Jungle"
+  air lime+40
+  no rain
+  parrot: parrot-far at 60,-34 size 1.3
+copse : scene "Copse"
+  earth meadow  horizon 34
+  cloud: cloud at 64,-66 size .8
+  tree: tree x 3 at -34+i*36,56-odd(i)*12 size .56
+  bush: bush-leafy x 2 at -66+i*132,60 size .36
+  grass: tuft x 5 at -96+i*46,86
+grove : scene "Grove"
+  @note a small open wood, light between its trees
+  earth meadow  horizon 10
+  back: tree-round foliage+6 x 4 at -92+i*62,30 size 1.3
+  front: tree foliage+6 x 3 at -80+i*80,78-odd(i)*10 size .6
+  flower: bloom-tiny white r 5 x 7 at -96+i*32,84+odd(i)*8
+forest-fire : scene "Forest fire"
+  air dusk-14  earth soil-10  horizon 50
+  smoke: plume smoke-24 x 2 at -52+i*96,30 size 2.2,1.7
+  glow: oval 170,50 orange+10 at 0,46 edge none under ground
+  back: tree-fir black+14 wood black+10 x 5 at -100+i*50,54 size 1.4
+  flame: flame x 5 at -96+i*48,62-odd(i)*4 size 1.1+odd(i)*.35
+  front: conifer conifer-10 n 4 x 2 at -52+i*104,86 size .6
+  flame-front: flame x 4 at -100+i*66,98 size .9+odd(i)*.3
+meadow-grass : scene "Meadow"
+  earth meadow  horizon 0
+  hill: hill grass-6 at 50,14 size 1.5 under ground
+  tree: tree-round at -80,14 size 1.2
+  sun: sun at 70,-62
+  grass: tuft x 14 at -104+mod(i;5)*48+odd(floor(i/5))*24,34+floor(i/5)*28 size 1.4
+meadow-flowers : meadow-grass "Flower meadow"
+  grass x 9 at -96+mod(i;3)*86+odd(floor(i/3))*34,38+floor(i/3)*28
+  daisy: flower-tiny white x 5 at -98+i*48,56+odd(i)*34
+  poppy: flower-tiny red black x 4 at -74+i*50,42+odd(i)*46 size 1.3
+  cornflower: flower-tiny blue indigo x 4 at -48+i*50,74-odd(i)*28
+vegetation : scene "Vegetation"
+  horizon 10
+  tree: tree at -66,58 size .72
+  fir: conifer n 5 at 76,40 size .6
+  bush: bush-leafy at 14,56 size .7
+  fern: fern-tuft at -20,92 size .8
+  reeds: reeds at 98,90 size 1.2
+  flower: flower at 52,94 size .5
+hedge : scene "Hedge"
+  horizon 30
+  house: cabin at 60,24 size .44
+  hedge: box 250,64 foliage-6 at 0,44 scallop 3,60
+    mark leaf: oval 5,3 foliage+14 x 70 at -120+rnd(i)*240,-30+rnd(i+90)*60 turn rnd(i+7)*180
+    mark shade: box 250,16 foliage-22 at 0,26
+  grass: tuft x 6 at -104+i*42,88
+flower-tiny : group                                   # one flower of a meadow on its stalk, its foot at the origin
+  with petals white, disc yellow
+  stalk: line 0,0 0,-18 leaf-10 2.4
+  bloom: bloom-tiny r 8 at 0,-22
+jungle-trunk : group                                 # a tall one on its buttresses
+  with wood bark
+  trunk: limb 0,64,26 3,20,12 -2,-104,11 wood
+    mark side: line 10,70 8,20 9,-104 wood-14 7
+liana-leafy : group
+  liana: line 0,-76 8,-40 -6,0 10,34 leaf-24 3.6
+  leaf: leaf 11,8 leaf-10 x 4 at 2,-56+i*24 turn odd(i)*140+20 thick 1.4
+monstera-far : group
+  leaf-monstera leaf+2 stalk 36 at 0,-44

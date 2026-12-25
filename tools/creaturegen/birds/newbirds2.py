@@ -281,7 +281,7 @@ def turkey():
          tars=.17, tib=.04, legr=.03, toes=.1, toeR=.62, thighR=[.08, .09, .06], rumpR=[.1, .085, .1],
          spread=dict(span=1.35, armF=.38, asp=2.0, tipC=.6, hsweep=.12), wing=dict(armK=.85, th=(12, 58), rounded=True, tert=.5, hand=.3, pbars={"n": 6, "dark": .2}, sbars={"n": 5, "dark": .25},
                    n={"cov": 0, "pcov": 0, "gcov": 0, "sec": 0, "tert": 0, "prim": 0}),
-         walk=dict(deg=22, speed=.8, flex=22),
+         walk=dict(deg=22, speed=.8, flex=22), flight=dict(flyTurn={"neck": -40, "head": 35}),   # (2026-12-19: the neck stretched forward aloft, not upright)
          flags={"print": "bird", "shy": 4, "peck": 1.0},
          coats=coats, variants=variants, params={"tom": True, "display": False, "rest": True},
          # (the bronze plumage in rows of big rounded feathers, each one's end rimmed dark: coatpat.js rowscales, its rows

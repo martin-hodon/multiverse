@@ -29,14 +29,17 @@
 # loggia of the west portico; a stair down from the south transept to the crypt.
 #   Frame: the dome's centre at the origin, the west front facing +z (north is -x), the church's floor F over the
 # crypt's; numbers worked here and written as numbers.
-import os, sys, json, math
+import os, sys, json, math, functools
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from neoclassical import Balusters
 from statuary import statue, FACE_PZ, capped
+from geom import turned, along, wall_line_at
+from kit import line_wall, door as kit_door, write_json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 parts = {}; build = []
 def add(n, d): parts[n] = d; build.append(n); return n
+iwall = functools.partial(line_wall, add)   # (a wall inside on the middle line a -> b, `tiers` its openings: kit.line_wall)
 r4 = lambda v: round(v, 4)
 Q = math.pi / 2
 comp = lambda use, params, at, **kw: {"type": "component", "use": use, "params": params, "at": at, **kw}
@@ -70,35 +73,16 @@ TR_PL = [(20.85, 4.7)]
 TR_BAY = 29.2              # the transept's one bay (to its end wall's inner face at 35.2)
 
 # ---- helpers ---------------------------------------------------------------------------------------------------------
-def wall_at(a, b, t, y):
-    """a wall's placement for its middle line a -> b (x, z): local x along it, its thickness centred on the line"""
-    L = math.dist(a, b); dx, dz = (b[0] - a[0]) / L, (b[1] - a[1]) / L
-    yaw = math.atan2(-dz, dx)
-    mx, mz = (a[0] + b[0]) / 2 + t / 2 * math.sin(yaw), (a[1] + b[1]) / 2 + t / 2 * math.cos(yaw)
-    return L, [r4(mx), r4(y), r4(mz), r4(yaw)]
 
-def along(a, b, q):
-    """an opening's `at` on the wall a -> b for the point q on its line: from the middle, along a -> b"""
-    L = math.dist(a, b); dx, dz = (b[0] - a[0]) / L, (b[1] - a[1]) / L
-    return r4((q[0] - (a[0] + b[0]) / 2) * dx + (q[1] - (a[1] + b[1]) / 2) * dz)
 
 def win(at, w, sill, spr, head=SEMI, **kw):
     return {"at": r4(at), "width": w, "sill": sill, "springing": spr, "head": head, **kw}
 
 def door(at, w=1.3, h=2.6):
-    return {"at": r4(at), "width": w, "sill": 0, "springing": r4(h - w / 2), "head": SEMI, "glass": False}
+    """a round-headed doorway whose crown is at h"""
+    return kit_door(at, w, h - w / 2, SEMI)
 
-def iwall(name, a, b, t, y0, h, tiers, about=None, **kw):
-    """a wall inside on the middle line a -> b, `tiers` its openings ([{h, openings}]), one or more placements"""
-    L, at = wall_at(a, b, t, y0)
-    d = {"type": "wall", "width": r4(L), "height": r4(h), "thickness": t, "tiers": tiers, "at": [at], **kw}
-    if about: d["_about"] = about
-    return add(name, d)
 
-def turned(p, yaw):
-    """a plan point (x, z) turned by yaw as the engine turns a placement"""
-    c, s = math.cos(yaw), math.sin(yaw)
-    return (r4(p[0] * c + p[1] * s), r4(-p[0] * s + p[1] * c))
 
 QUADS = [0.0, Q, math.pi, -Q]          # the crossing's four quarters: +x+z (south-west), +x-z, -x-z, -x+z
 
@@ -195,7 +179,7 @@ rows = {}
 for z, t in NAVE_PL + CHOIR_PL:
     rows.setdefault(t, []).append([0, F, r4(z + t / 2), 0])
 for x, t in TR_PL:                         # (across the transepts: on the pier line's middle, running along z)
-    for sx in (1, -1): rows.setdefault(t, []).append(wall_at((sx * x, -AO + 0.1), (sx * x, AO - 0.1), t, F)[1])
+    for sx in (1, -1): rows.setdefault(t, []).append(wall_line_at((sx * x, -AO + 0.1), (sx * x, AO - 0.1), t, F)[1])
 diaphragms("transverse arch", rows, "the transverse arches across the nave, choir and transepts, on the piers' lines")
 
 # the saucer domes on pendentives, a square of the vessel's width centred in each bay (its corners buried in the arches)
@@ -221,10 +205,10 @@ add("aisle saucer domes", {"type": "dome", "radius": 4.0, "thickness": 0.2, "hea
 ats = []
 for z, t in NAVE_PL[:4] + CHOIR_PL[:4]:
     for sx in (1, -1):
-        ats.append(wall_at((sx * (AO - 0.3), z), (sx * (BI + 0.3), z), t, F)[1] + [t])
+        ats.append(wall_line_at((sx * (AO - 0.3), z), (sx * (BI + 0.3), z), t, F)[1] + [t])
 for sx in (1, -1):
     for sz in (1, -1):
-        ats.append(wall_at((TR_PL[0][0] * sx, sz * (AO - 0.3)), (TR_PL[0][0] * sx, sz * (BI + 0.3)), 4.7, F)[1] + [4.7])
+        ats.append(wall_line_at((TR_PL[0][0] * sx, sz * (AO - 0.3)), (TR_PL[0][0] * sx, sz * (BI + 0.3)), 4.7, F)[1] + [4.7])
 for t in sorted({a[4] for a in ats}):
     # (the ones on the crossing's piers' line stand from 3m up: the doors into the corner blocks open under them, against
     #  the outer wall, where the arch's jamb would shut them)
@@ -619,7 +603,7 @@ vol("choir and aisles", rect(-BX + 1.1, -61.9, BX - 1.1, -18.5), F, 15.0)
 vol("transepts and aisles", rect(18.5, -BX + 1.1, TX - 1.1, BX - 1.1), F, 15.0, at=[[0, F, 0, 0], [0, F, 0, math.pi]])
 vol("vessels", rect(-AX, -61.9, AX, 66.0), F, 27.9, "...and the vessels up to their saucer domes")
 vol("transept vessels", rect(18.5, -AX, TX - 1.1, AX), F, 27.9, at=[[0, F, 0, 0], [0, F, 0, math.pi]])
-vol("crossing", {"points": [[r4(p[0] * 17.25 / OA), r4(p[1] * 17.25 / OA)] for p in oct_pts]}, F, WT - F, "the crossing, up to the Whispering Gallery...")
+vol("crossing space", {"points": [[r4(p[0] * 17.25 / OA), r4(p[1] * 17.25 / OA)] for p in oct_pts]}, F, WT - F, "the crossing, up to the Whispering Gallery...")
 vol("drum", {"sides": 32, "radius": 17.5}, G1, DT - G1, "...and the drum to the inner dome's foot")
 vol("junctions", {"points": [list(p) for p in JUNC]}, F, 14.0, at=[[0, F, 0, r4(y)] for y in QUADS])
 vol("corner rooms", rect(BX - 1.1, BX - 1.1, CB - 1.1, CB - 1.1), F, 10.0, at=[[0, F, 0, r4(y)] for y in QUADS[1:]])
@@ -636,7 +620,7 @@ doc = {"name": "St Paul's Cathedral",
        "_about": "ST PAUL'S CATHEDRAL, London (Wren, 1675-1710), on its real plan (OSM way 369161987; Parr's and Wren's plans): the Latin cross 158m long with its outer walls in two storeys over a basement -- the upper a screen hiding the aisle roofs and the flying buttresses --, nave and choir of three bays under saucer domes on pendentives, aisles under smaller ones, transepts with half-round porticoes; the crossing an octagon of eight arches carrying the Whispering Gallery, the drum and the inner dome; outside the podium, the peristyle of 32 columns, the Stone Gallery, the attic, the lead outer dome, the Golden Gallery and the lantern with the gilt ball and cross at 111m; the west front's two-storey portico of paired columns under the pediment between the two baroque towers (the clock in the south-west one); the crypt under it all. Walked: the dome stair from the floor to the roofs round the drum, the shaft in the drum's wall to the Whispering Gallery and up to the Stone Gallery, the Geometric Staircase to the portico's upper loggia, the crypt (tools/archgen/st_pauls.py).",
        "params": {"detail": 4}, "base": {"height": 0.3, "steps": 1, "stepOut": 0.4, "margin": 5}, "railing": {"type": "stone"},
        "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/st-pauls.json"), "w").write(json.dumps(doc, indent=2) + "\n")
+write_json("assets/architecture/st-pauls.json", doc, indent=2)
 
 # =====================================================================================================================
 # THE FINISH: Portland stone, weathered pale; lead roofs and domes; gilt ball, cross and pineapples; inside pale stone,
@@ -673,5 +657,5 @@ fin = {"name": "St Paul's Cathedral", "building": "architecture/st-pauls",
            {"parts": "kind:moulding", "pattern": "stone/ashlar fine", "palette": "limestone"},
            {"surface": ["wall", "ceiling", "roof"], "pattern": "stone/ashlar", "palette": "limestone", "_about": "Portland stone outside"},
        ]}
-open(os.path.join(ROOT, "assets/finishes/st-pauls.json"), "w").write(json.dumps(fin, indent=1) + "\n")
+write_json("assets/finishes/st-pauls.json", fin)
 print("st-pauls:", len(parts), "parts")

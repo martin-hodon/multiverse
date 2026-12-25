@@ -14,8 +14,9 @@
 #                                     them, a pediment over the middle ones, the balustrade (Maderno's at St Peter's)
 # Every number of a component is a param or an expression over its params; the `_x` keys say what x is.
 import os, json, math
+from kit import write_json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = lambda rel, doc: open(os.path.join(ROOT, "assets/architecture", rel), "w").write(json.dumps(doc, indent=2) + "\n")
+OUT = lambda rel, doc: write_json(os.path.join("assets/architecture", rel), doc, indent=2)
 DEG = 0.0174533
 r3 = lambda v: round(v, 3)
 

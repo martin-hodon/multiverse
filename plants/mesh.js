@@ -139,6 +139,7 @@ function swayer(sk) {
   // (stiff: a saguaro's column hardly moves)
   const bendAt = (pos, level) => (1 - (sk.stiff ?? 0)) * (.25 * Math.pow(Math.max(0, pos[1]) / H, 2) + (level ? .55 * Math.pow(Math.hypot(pos[0], pos[2]) / Math.max(1, crown.R), 1.5) : 0));
   return (b, pos, s) => {
+    if (b.root) return [0, 0];   // (a bald cypress's knees, rooted in the ground: grow.js knees)
     const own = [bendAt(pos, b.level), limbOf(b).phase];
     if (!b.parent) return own;
     const w = clamp(s / (b.rad[0] * 6 + .15), 0, 1), k = w * w * (3 - 2 * w), up = [bendAt(pos, b.parent.level), limbOf(b.parent).phase];
@@ -154,27 +155,32 @@ function woodPass(S, sk, lod, tile, coarse, twigRings, minR, count = false) {
   const r = rng(Math.round(H * 1000) + sk.branches.length);
   // (a column cactus is no crown's shade: its few cards crown its tops, its wood is all outside)
   const column = S.habit === "column", ribs = column ? T.ribs ?? 16 : 0;
+  // (a CLIMBER's stems -- grow.js climber: wandering over its support, twined round a post -- are ringed at their own
+  //  points as a column is, where they turn: a helix ringed every half metre would be a zigzag)
+  const climb = S.habit === "climber";
   const crown = column ? { c: [0, -1e3, 0], R: .5, Hh: .5 } : crownShape(sk), seams = [], swayAt = swayer(sk);
   for (const b of sk.branches) {
     const r0 = b.rad[0];
     if (b.level >= 2 && r0 < minR) continue;   // (over budget even coarse: the finest twigs go -- rootCards moves their cards)
     if (lod === 1 && (b.level >= 2 || r0 < .025)) continue;   // (the middle distance: trunk and limbs only)
     if (lod >= 2 && (b.level >= 2 || (b.level === 1 && r0 < .07))) continue;   // (far: the trunk and the big limbs)
-    const smp = sampler(b), isTrunk = !b.parent && S.habit !== "shrub" && !column;
+    const smp = sampler(b), isTrunk = !b.parent && S.habit !== "shrub" && !column && !climb;
     // (a column: a crest and a groove a rib near, the ribs' crests alone further, half of them far)
-    const sides = column ? Math.max(5, Math.round(ribs * [2, 1, .5][lod])) : Math.max(3, sidesFor(r0, lod) - (coarse > 1.2 && r0 < .14 ? 1 : 0));
+    // (a FLUTED trunk -- trunk.flute { n, a, h }: a giant sequoia's, a bald cypress's -- gets sides enough for its grooves near by)
+    const flute = isTrunk && T.flute && lod < 2 ? T.flute : null;
+    const sides = column ? Math.max(5, Math.round(ribs * [2, 1, .5][lod])) : Math.max(3, sidesFor(r0, lod) - (coarse > 1.2 && r0 < .14 ? 1 : 0), flute ? flute.n * [2, 1][lod] : 0);
     // where its rings are: along it every ~ its girth (the trunk: closer at its foot, for the flare)
     const ss = [];
-    if (column) {   // (a column: rings at its own points -- dense round an arm's elbow and a top's dome -- thinned
+    if (column || climb) {   // (a column: rings at its own points -- dense round an arm's elbow and a top's dome -- thinned
       // to one every `step` metres along it, or wherever it has turned `turn` radians since)
-      const step = [.5, 1.3, 2.6][lod] * coarse, turn = [.22, .45, .8][lod] * coarse;
-      if (!b.parent) ss.push(-.2);
+      const step = [.5, 1.3, 2.6][lod] * coarse, turn = [.22, .45, .8][lod] * coarse * (climb && b.level ? 2 : 1);   // (a climber's side stems: their bends coarser)
+      if (!b.parent && column) ss.push(-.2);   // (a climber's stem is in the ground at its foot already)
       ss.push(0);
       let acc = 0, last = 0, bent = 0;
       for (let i = 1; i < b.pts.length - 1; i++) {
         acc += Math.hypot(...vSub(b.pts[i], b.pts[i - 1]));
         bent += Math.acos(clamp(vDot(b.dirs[i - 1], b.dirs[i]), -1, 1));
-        if (acc - last >= step || bent >= turn || i >= b.pts.length - 4) { ss.push(Math.min(acc, smp.len - .02)); last = acc; bent = 0; }
+        if (acc - last >= step || bent >= turn || column && i >= b.pts.length - 4) { ss.push(Math.min(acc, smp.len - .02)); last = acc; bent = 0; }
       }
     } else if (isTrunk) {
       const fh = T.flareH ?? 1;
@@ -182,7 +188,9 @@ function woodPass(S, sk, lod, tile, coarse, twigRings, minR, count = false) {
       for (let s = fh * 1.4; s < smp.len - .5; s += [1.3, 2.6, 4.5][lod] * coarse) ss.push(s);
     } else {   // (a limb a ring every ~6 girths; a branch in at most `twigRings` pieces: it is thin, its bend is all it shows)
       const step = Math.max(lod ? .9 : .5, r0 * (lod ? 10 : 6) * coarse, b.level >= 2 ? smp.len / (lod ? 1 : twigRings) : 0);
-      for (let s = 0; s < smp.len - step * .3; s += step) ss.push(s);
+      // (its foot ring always: a short thick branch -- a dragon blood tree's first forks -- once had its end ring alone far
+      // off, a cap floating over the trunk; 2026-12-20)
+      for (let s = 0; s === 0 || s < smp.len - step * .3; s += step) ss.push(s);
     }
     ss.push(smp.len);
     if (count) { tris += (ss.length - 1) * sides * 2 + sides; continue; }
@@ -210,6 +218,8 @@ function woodPass(S, sk, lod, tile, coarse, twigRings, minR, count = false) {
         let rr = rad;
         if (lobes) rr *= 1 + (T.buttressA ?? .1) * Math.pow(Math.max(0, Math.cos(lobes * th + lobePh)), 3) * Math.exp(-Math.max(0, y) / ((T.flareH ?? 1) * 1.2)) * 3;
         if (ribs) rr *= 1 + (T.ribA ?? .07) * Math.cos(ribs * th);
+        // (the flutes: rounded ridges and grooves up the bole, deepest at its foot, fading over `h` metres; wandering a little)
+        if (flute) rr *= 1 + (flute.a ?? .06) * (Math.pow(Math.abs(Math.cos(flute.n * th / 2 + .15 * Math.sin(s * .4 + ph[0]))), .6) * 2 - 1.2) * (.35 + .65 * Math.exp(-Math.max(0, y) / (flute.h ?? 8)));
         if (irr) rr *= 1 + irr * (Math.sin(2 * th + ph[0] + s * .7) * .6 + Math.sin(3 * th + ph[1] - s * .45) * .3 + Math.sin(5 * th + ph[2] + s * 1.3) * .15);
         const o = vAdd(vSc(ref, Math.cos(th)), vSc(bi, Math.sin(th)));
         const pos = vAdd(p, vSc(o, rr));
@@ -296,9 +306,9 @@ function knobMesh(g, k0, crown, H, T) {
 // -- or a sixth of their own). Their uv is the atlas's own (aTone.w -1: render.js cardUv takes it as it is, cardCorner
 // turns nothing); they sway with the wood they hang from (a bunch: the trunk's top). Their own part ("body") at every
 // level, drawn with the leaves' material. cells: the atlas's columns
-export const BODY_BANDS = { finger: [.02, .44], pod: [.02, .44], nut: [.02, .44], bud: [.52, .74], stalk: [.82, .98] };   // (u in the column; a plant has fingers, pods or nuts)
+export const BODY_BANDS = { finger: [.02, .44], pod: [.02, .44], nut: [.02, .44], bud: [.52, .74], stalk: [.82, .98], crozier: [.82, .98], cone: [.02, .44], panicle: [.02, .44] };   // (a fiddlehead: the stalk's swatch)   // (u in the column; a plant has fingers, pods or nuts)
 const BODY_LOD = { finger: { sides: [4, 3, 3], step: [1, 2, 2] }, pod: { sides: [7, 5, 4], step: [1, 2, 3] }, nut: { sides: [8, 6, 4], step: [1, 2, 3] }, bud: { sides: [8, 6, 4], step: [1, 2, 3] },
-                   stalk: { sides: [6, 4, 3], step: [1, 2, 3] } };
+                   stalk: { sides: [6, 4, 3], step: [1, 2, 3] }, crozier: { sides: [5, 4, 3], step: [1, 2, 3] }, cone: { sides: [9, 6, 4], step: [1, 2, 3] }, panicle: { sides: [6, 5, 3], step: [1, 2, 3] } };
 export function bodyMesh(sk, lod, cells) {
   const g = new Geo(), swayAt = swayer(sk), trunk = sk.branches[0], top = swayAt(trunk, trunk.pts.at(-1), trunk.len);
   for (const [bi, q] of sk.bodies.entries()) {
@@ -335,6 +345,7 @@ export function bodyMesh(sk, lod, cells) {
 // cell's second column, the dry leaf, and never flowers
 export const FAN_W = (s) => Math.max(.3, Math.sqrt(Math.max(0, 1 - ((s - .4) / .62) ** 2)));   // (the blade's half-width, s along it)
 function frondMeshes(g, sk, lod) {
+  const skirted = sk.fronds.some((f) => f.dead);   // (the atlas's second column is the dead leaf then: a live one shows the first alone)
   sk.fronds.forEach((f, i) => {
     const ph = (i * 2.399) % TAU, base = g.n, fan = f.fan ?? 0;
     // (the rows: evenly, or a fan's -- its stalk in few, a row just past the hastula where the blade opens, the blade in more)
@@ -342,7 +353,7 @@ function frondMeshes(g, sk, lod) {
                      ...Array.from({ length: [6, 4, 2][lod] }, (_, k) => fan + .03 + (1 - fan - .03) * (k + 1) / [6, 4, 2][lod])]
                   : Array.from({ length: [9, 5, 3][lod] + 1 }, (_, k) => k / [9, 5, 3][lod]);
     const halfW = (t) => fan ? (t <= fan + 1e-6 ? .07 : FAN_W((t - fan) / (1 - fan))) : Math.pow(Math.sin(Math.PI * clamp(.08 + t * .92, 0, 1)), .55) * (t < .1 ? t / .1 : 1);
-    const tone = f.dead ? [.2, 1] : [fan ? 0 : (i * .618) % 1, (i * .371 + .13) % 1];   // (aTone.y: its column -- render.js cardUv; .z its chance of bearing)
+    const tone = f.dead ? [.2, 1] : [fan || skirted ? 0 : (i * .618) % 1, (i * .371 + .13) % 1];   // (aTone.y: its column -- render.js cardUv; .z its chance of bearing)
     let p = f.p, d = f.d, side = vCross(f.d, [0, 1, 0]);
     side = vNorm(Math.hypot(...side) > 1e-3 ? side : [1, 0, 0]);
     for (let s = 0; s < T.length; s++) {
@@ -394,9 +405,10 @@ export function leafMesh(S, sk, { aspect = .5, maxCards = 950, lod = 0, cover = 
   if (area * keep < want) grow = Math.min(1.35, Math.sqrt(want / Math.max(1e-6, area * keep)));
   if (keep < 1) cards = cards.filter(() => r() < keep);
   if (cards.length > maxCards) cards = cards.slice(0, maxCards);   // (the thinning is by chance: never over the cap)
-  // (the far levels: the outer cards first -- the crown's skin is what is seen. Not a prickly pear's pads: they are its body)
-  if (lod > 0 && FAR_CARDS[lod - 1] && !cards.every((q) => q.flat)) {
-    const [share, big] = FAR_CARDS[lod - 1];
+  // (the far levels: the outer cards first -- the crown's skin is what is seen. Not a prickly pear's pads: they are its
+  //  body. A climber's flat cards -- a wall's ivy -- thinned as a crown's are)
+  if (lod > 0 && FAR_CARDS[lod - 1] && S.habit !== "pads") {
+    const [share, big] = S.twig?.far?.[lod - 1] ?? FAR_CARDS[lod - 1];   // (a kind's own: twig.far -- a wall's ivy keeps more, a mat seen far)
     const ranked = cards.map((q) => [q, r() + leafAO(vAdd(q.p, vSc(q.d, q.size * .5)), cr)]).sort((x, y) => y[1] - x[1]);
     cards = ranked.slice(0, Math.max(1, Math.round(cards.length * share))).map(([q]) => ({ ...q, p: vSub(q.p, vSc(q.d, q.size * grow * (big - 1) / 2)) }));
     grow *= big;
@@ -407,7 +419,7 @@ export function leafMesh(S, sk, { aspect = .5, maxCards = 950, lod = 0, cover = 
     const ax = c.d, w = c.size * aspect, base0 = vSub(c.p, vSc(ax, c.size * .04));
     const mid = vAdd(base0, vSc(ax, c.size * .5));
     const out = crownOut(mid, cr);
-    const ao = leafAO(mid, cr);
+    const ao = c.ao ?? leafAO(mid, cr);   // (a climber's card its own: darker the deeper in its mat -- grow.js climbCard)
     // (the whole card sways as its branch does at its base: render.js cardCorner flutters its tip about that)
     const sway = c.on ? swayAt(c.on, c.p, c.s) : [.25 * Math.pow(mid[1] / sk.H, 2) + .06, c.shade * TAU];
     const v0 = g.n;

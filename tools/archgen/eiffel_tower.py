@@ -7,9 +7,9 @@
 #   Outer edge and inner edge are one table each of half-widths against height (Wo, Wi); everything leaning is set from them.
 #   Symmetric about both axes: x and z are the same. Numbers are worked here and written as numbers.
 import os, json, math, bisect
+from kit import parts_build
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 r3 = lambda v: round(v, 3)
 pt = lambda p: [r3(p[0]), r3(p[1]), r3(p[2])]
 TOP1, TOP2, TOP3 = 57.6, 115.7, 276.0            # the three floors

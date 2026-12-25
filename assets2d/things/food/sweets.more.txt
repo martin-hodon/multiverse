@@ -1,0 +1,66 @@
+# SWEET THINGS
+dessert : plate "Dessert"
+  pudding: blob -30,6! -26,-34 -18,-44! 18,-44! 26,-34 30,6! 0,12 cream shaded
+  sauce: blob -19,-42 0,-49 19,-42 22,-28 14,-20 8,-30 -4,-30 -8,-14 -16,-16 -21,-30 caramel-10
+  berry: berry crimson r 6 crown 0 x 4 at 38+mod(i;2)*13,-8+floor(i/2)*11
+  leaf: leaf 15,8 leaf x 2 at 0,-46 turn -60+i*50
+pudding : bowl-served "Pudding"
+  fill chocolate+14
+  swirl: line -40,2 -14,8 14,0 40,5 chocolate+34 2.6
+  cream: blob -22,2 -26,-8 -14,-16 0,-32 14,-16 26,-8 22,2 0,7 white over content
+  cherry: oval 7 red at 0,-32 shine
+snack : group "Snack"
+  apple: fruit-round at -52,6 size .9
+  bar: group at 34,24 turn -14
+    wrap: box 92,30 red round 3
+    bar: box 24,24 caramel-6 round 3 at 50,0
+      mark nut: speckle cream 10 2.4
+    tear: poly 36,-16 42,-6 36,2 43,10 37,16 30,16 30,-16 red-10
+  nut: almond-one at 40,-34 size .5 turn 30
+  nut: hazelnut-one at 10,-32 size .5
+popcorn : group "Popcorn"
+  pop: corn-pop x 13 at -36+mod(i;5)*18+floor(i/5)*8,-40-floor(i/5)*15+odd(i)*4 turn i*60 size .8
+  bucket: poly 46,-34 34,56 both white
+    mark stripe: poly -6,-40 6,-40 4,60 -4,60 red x 5 at -40+i*20,0 edge none
+  rim: box 94,8 red round 2 at 0,-34
+  fallen: corn-pop at 62,46 size .8
+corn-pop : group
+  puff: oval 9 butter+30 x 4 at 7*cos(i*90),7*sin(i*90)
+  heart: oval 5 amber edge none
+caramel : group "Caramels"
+  sweet: group x 3 at -46+mod(i;2)*62+floor(i/2)*32,24-floor(i/2)*52
+    front: box 48,34 caramel round 5 at 0,8 shaded
+    top: poly -24,-9 24,-9 36,-23 -12,-23 caramel+20 round 4
+    side: poly 24,-9 36,-23 36,11 24,25 caramel-14 round 4
+jelly : plate "Jelly"
+  jelly: blob -50,4! -40,-36 -28,-52! 28,-52! 40,-36 50,4! 0,14 red fade .77
+    mark flute: line (i-2)*13,-52 (i-2)*22,14 red+36 4 x 5
+  top: oval 28,8 red+24 at 0,-52
+  shine: line -30,-36 -37,-10 white 5 fade .49
+stewed-fruit : jar "Stewed fruit"
+  fill rose+30
+  fruit: oval 14,13 crimson shaded x 11 at -26+mod(i;3)*26+odd(floor(i/3))*0,-14-floor(i/3)*20 over body fade .81
+sweets-mixed : group "Confectionery"
+  jar: lollipop-one at -52,20 turn -14
+  choc: box 34,24 chocolate round 5 at 6,40 shaded
+    mark line: line -14,-6 14,-6 chocolate+30 2.4
+  candy: candy-one at 44,-20 turn -20
+  cane: limb 60,56,9 60,24,9 72,12,9 82,24,9 white
+    mark stripe: line 40,70-i*12 100,54-i*12 red 4 x 6
+  drop: oval 9 mix(yellow;pink;odd(i)) x 4 at -20+i*14,-44-odd(i)*10 shine
+lollipop-one : group
+  stick: limb 0,20 0,74 white 6 flat
+  disc: oval 32 pink at 0,-8
+    mark swirl: line 0,0 16,-10 34,4 rose 7 around 6
+treat : candy-one "Treat"
+  color rose
+applesauce : jar "Apple sauce"
+  fill butter-4
+  mark lump: oval 7,4 butter+16 x 10 at -26+mod(i;4)*17,-12-floor(i/4)*20 on body
+  label: box 50,34 paper round 3 at 0,-46
+    mark apple: oval 12,11 red
+    mark leaf: leaf 11,5 leaf at 0,-10 turn -30
+fruit-tarts : group "Petits fours"
+  cake: tartlet at -50,16
+  cake: tartlet chocolate+8 at 8,30
+  cake: tartlet pink at 48,-14

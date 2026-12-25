@@ -1,0 +1,453 @@
+# HOSPITALS AND PRACTICES, medicines, papers
+hospital : building "Hospital"
+  wall white wide 190 high 96 floors 3 bays 7 pane sky
+  roof: roof-flat w 190
+  sign: cross-sign size .7 at 0,-118
+  wing: box 58,34 white-6 at 0,-17 under door
+  door: door-glass at 0,0
+  canopy: box 66,6 red at 0,-38
+clinic : building "Clinic"
+  wall cream wide 120 high 62 floors 2 bays 5
+  roof: roof-flat w 120 stone teal
+  sign: cross-sign teal size .5 at 38,-46
+  door: door-glass at 0,0
+medical-centre : building "Medical centre"
+  wall sand+30 wide 130 high 100 floors 4 bays 5
+  roof: roof-flat w 130
+  low: box 96,38 white at 104,-19
+  low-roof: box 102,6 teal at 104,-40
+  low-window: window x 3 at 78+i*27,-19
+  sign: cross-sign size .7 at 0,-122
+  door: door-glass at 0,0
+nursing-home : building "Nursing home"
+  wall butter+20 wide 150 high 62 floors 2 bays 5 roofs roof_tile
+  door: door-glass at 0,0
+  ramp: poly 14,0 62,0 14,-6 concrete
+  rail: line 14,-20 62,-13 steel 2
+  walker: person size .3 at 88,0
+    hair: hair-bun
+    legs: skirt lilac
+    cloth lilac-10
+    arm-l raise 20 bend 0
+    frame: line -34,0 -30,-76 -4,-76 0,0 steel 5
+  tree: tree-round at -96,0
+old-peoples-home : building "Old people's home"
+  wall rose+45 wide 130 high 60 floors 2 bays 5 roofs slate
+  bench: box 34,4 oak at 88,-12
+  bench-leg: box 3,12 iron at 88+(i-.5)*24,-6 x 2
+  grandma: person size .3 at 82,0
+    hair: hair-bun
+    legs: skirt violet
+    cloth violet
+  grandpa: person size .31 at 102,0
+    cloth olive
+    hair: hair-bald
+    beard: beard
+health-authority : building "Health authority"
+  wall sandstone+20 wide 150 high 74 floors 2 bays 5
+  roof: roof-flat w 150 stone sandstone
+  gable: poly 0,-104 40,-80 both sandstone round 1
+  disc: oval 9 white at 0,-90
+  cross: cross-sign teal none size .34 at 0,-90
+  column: column at 17,0 len 34 w 6 mirror
+  flag: poly 0,0 26,4 24,18 0,14 teal at 1,-134
+  pole: line 0,-104 0,-136 steel 2.4
+waiting-room : room "Waiting room"
+  paint mint+40 boards grey+40
+  clock: group at 0,-62
+    oval 14 white
+    line 0,-9 0,0 6,3 black 2.2
+  picture: box 34,24 sky round 2 at -74,-56
+  chair: chair-side teal x 2 at 4+i*42,90 size 1.05
+  man: sitter size .6 at -70,96
+    chair.wood teal
+    cloth brown
+    hairs hair_grey
+  woman: person size .72 at 78,92
+    skin skin4
+    legs: skirt teal
+    hair: hair-bun hair_black
+surgery-room : tiled-room "Doctor's surgery"
+  paint white boards grey+30 tile white
+  couch: box 104,12 teal round 4 at 56,34
+  couch-leg: box 6,40 steel at 56+(i-.5)*84,58 x 2
+  chart: box 34,50 white round 2 at 70,-46
+  letters: text "E" 14 black bold at 70,-60
+  letters: text "FP" 10 black bold at 70,-46
+  letters: text "TOZ" 7 black bold at 70,-34
+  doctor: medic size .82 at -62,96
+    skin skin3
+    hair: hair-short hair_grey
+ward : room "Hospital ward"
+  paint sky+40 boards grey+35
+  window: window-big at 0,-48 size .8
+  bed: in-bed at -14,74 size .8
+    cover teal+20
+  bed: in-bed skin4 at 24,98 size .95
+    cover sky
+  drip: drip at -92,72 size .9
+intensive-care : room "Intensive care unit"
+  paint mint+20 boards grey+20
+  monitor: monitor at -10,-52 size 1.1
+  lung-machine: box 40,56 white round 4 at -88,30
+  dial: oval 9 sky at -88,16
+  key: oval 3 lime x 3 at -98+i*10,36
+  bed: in-bed at 24,92 size 1.2
+    cover white-6
+    oxygen: blob 0,0 9,-4 15,2 12,12 2,12 glass at -30,-58 turn -10
+  tube: line -28,20 -46,4 -68,14 sky-20 3
+  drip: drip at 94,90 size .95
+operation : tiled-room "Operation"
+  paint teal+40 boards grey+20 tile teal+30
+  lamp-arm: line 0,-104 0,-76 steel 4
+  lamp: blob -34,-62! -22,-78 22,-78 34,-62! white
+  light: poly -28,-60 28,-60 60,20 -60,20 sun fade .05 edge none
+  surgeon: scrubs size .74 at -44,96
+    skin skin2
+    hat: surgeon-cap at 0,-151
+    specs: mask-worn at 0,-151
+    hair: none
+    arm-r over top raise 40 bend 50
+  surgeon-2: scrubs size .72 at 48,96
+    skin skin4
+    cloth sky-10
+    hat: surgeon-cap sky-20 at 0,-151
+    specs: mask-worn at 0,-151
+    hair: none
+    arm-l over top raise 40 bend 50
+  table: box 180,40 teal-8 round 6 at 0,74
+  patient: blob -84,54! -50,44 40,42 84,48! 84,56! teal+20
+  field: oval 14,5 skin2 at 0,45
+morgue : tiled-room "Mortuary"
+  paint steel+40 boards grey tile steel+30
+  drawer: box 46,34 steel+20 round 2 x 6 at -72+mod(i;3)*52,-64+floor(i/3)*40
+  handle: box 14,4 iron x 6 at -72+mod(i;3)*52,-56+floor(i/3)*40
+  trolley: box 150,8 steel at 10,56
+  trolley-leg: box 5,34 steel-20 at 10+(i-.5)*120,74 x 2
+  sheet: blob -62,52! -58,34 -40,28 -22,38 30,36 66,26 76,52! white shaded 10
+casualty : building "Casualty"
+  wall white wide 160 high 60 floors 1 bays 3
+  roof: roof-flat w 160
+  no windows
+  door: door-glass at 0,0 size 1.3
+  band: box 160,18 red at 0,-57
+  words: text "112" 15 white bold at 0,-57
+  sign: cross-sign size .6 at -52,-26
+  car: ambulance-front at 58,0
+quarantine : group "Quarantine"
+  door: door leaf_c white size 3
+  tape: limb -48,-92 50,-52 yellow 12 flat
+  tape: limb -48,-40 50,-80 yellow 12 flat
+  hazard: line 0,-5 4,5 black 3 x 8 at -40+i*12,-88+i*4.8
+  sign: box 26,30 yellow round 2 at 0,-98
+  sign-virus: virus black size .24 at 0,-98
+isolation : room "Isolation"
+  paint white boards grey+35
+  bed: in-bed at 10,84 size 1.05
+    cover teal+20
+  tent: blob -84,84! -84,-30 -60,-52 70,-52 96,-30 96,84! glass fade .2
+  zip: line 40,-50 40,84 grey 2
+  sign: virus size .3 at -98,-70
+rescue : scene "Rescue"
+  air dusk+30 earth sea horizon 58
+  helicopter: copter red at 10,-56 size .82
+  rope: line 14,-24 14,20 black 2.4
+  carried: person size .44 at 28,86 cloth sky hairs hair_brown
+  rescuer: person size .46 at 4,86 cloth orange lower orange
+    hat: hard-hat red at 0,-151
+    arm-r raise 60 bend 0
+    belt: belt black
+  wave: box 260,60 sea-4 at 0,98 wavy 4,10
+  splash: line 0,0 8,-7 16,-2 24,-8 32,0 white 3 at 0,72
+# ---- medicines and tools
+plaster-strip : group "Plaster"
+  turn -30
+  strip: box 130,40 tan+20 round 20
+  pad: box 42,34 cream round 3
+  hole: oval 1.9 tan-24 x 12 at (mod(i;3)-1)*11+44*(floor(i/6)*2-1),(mod(floor(i/3);2)-.5)*14 edge none
+medicine : bottle-pills "Medicine"
+  says "Rx" sign_c teal
+  pill: limb 26,-5 38,-5 white 9
+  mark half: box 10,20 red at 40,-5 on pill
+  tablet: oval 8,5 sky at -30,-5
+painkiller : group "Painkiller"
+  packet: box 90,54 white round 3 at 0,-27
+  band: box 90,12 red at 0,-46 edge none
+  head: head-side size .8 shut 1 at -22,-4
+  pain: pain gap 14 n 4 arc_w 90 up -40 at -14,-24 size .7
+  blister: box 60,30 silver round 4 at 42,10 turn 12
+    tablet: oval 5.4 white x 6 at (mod(i;3)-1)*18,(floor(i/3)-.5)*14
+antibiotic : bottle-pills "Antibiotic"
+  glass_c white
+  no words
+  picture: bacterium size .2 at 0,-24
+  cross: limb -14,-36 14,-12 red 4
+  capsule: limb 28,-5 44,-5 yellow 10
+  mark half: box 9,20 green at 47,-5 on capsule
+  capsule-2: limb -46,-5 -30,-5 yellow 10
+  mark half: box 9,20 green at -49,-5 on capsule-2
+antiseptic : group "Antiseptic"
+  bottle: blob -20,0! -22,-40 -9,-54 -9,-62! 9,-62! 9,-54 22,-40 20,0! brown shine
+  nozzle: poly 0,-78 8,-62 both white
+  label: box 36,24 paper at 0,-24
+  cross: cross-sign red none size .4 at 0,-24
+  wool: blob 26,-2 24,-14 36,-20 50,-14 52,-3 38,0 white scallop 2,9
+  stain: oval 7,4 rust at 38,-9 fade .49 edge none
+ointment : group "Ointment"
+  turn -24
+  tube: poly -56,-20 26,-15 30,-10 30,10 26,15 -56,20 white round 2 shaded
+  crimp: box 8,42 grey+30 at -58,0
+  band: box 36,31 teal at -14,0 edge none
+  cross: cross-sign white none size .42 at -14,0
+  neck: box 12,12 teal-20 at 36,0
+  cream-out: limb 44,0,7 60,2,9 68,-6,8 cream
+injection : objects/medical/syringe "Injection"
+  drink sky  turn 55
+vaccine : group "Vaccine"
+  vial: box 34,46 glass round 5 at 0,-23
+  mark liquid: box 40,30 sky at 0,-14
+  neck: box 20,9 glass at 0,-49
+  cap: box 26,12 red round 2 at 0,-57
+  label: box 34,20 paper at 0,-22 thick 1.4
+  virus: virus size .14 at -7,-22
+  shield: blob 0,-8! 6,-6 5,3 0,7! both green at 8,-22 thick 1
+  syringe: syringe drink sky at 57,-38 turn -140 size 0.373
+antidote : group "Antidote"
+  vial: box 34,46 glass round 5 at -30,-23
+  mark liquid: box 40,30 green at -30,-8 on vial
+  neck: box 20,9 glass at -30,-49
+  cap: box 26,12 silver round 2 at -30,-57
+  snake: limb 56,-2,9 20,-4,11 14,-16,11 48,-20,11 50,-34,10 26,-40,10 24,-52,10 36,-60,12 olive
+  snake-eye: oval 1.6 yellow at 36,-62
+  tongue: line 42,-61 50,-62 red 1.6
+poison : group "Poison"
+  bottle: blob -28,0! -32,-34 -12,-58 -10,-78! 10,-78! 12,-58 32,-34 28,0! purple shine
+  cork: box 16,12 cork at 0,-83
+  label: box 36,34 parchment at 0,-26
+  skull: skull-front size .52 at 0,-14
+  bone: long-bone 26 2.6 at -12,-20 turn 20 under skull
+  bone: long-bone 26 2.6 at 12,-20 turn 160 under skull
+poisoning : group "Poisoning"
+  glass: poly -18,-54 18,-54 13,0 -13,0 glass
+  mark drink: box 50,36 lime at 0,-14
+  fume: line -6+i*7,-60 -12+i*7,-70 -2+i*7,-80 -8+i*7,-92 olive 2.4 x 2
+  skull: skull-front size 1.1 at 44,-8
+insulin : group "Insulin"
+  turn -20
+  pen: limb -50,0 40,0 blue 18 flat
+  cap: box 26,20 white round 2 at -52,0
+  window: box 30,9 glass at 12,0
+  dose: box 14,9 white at -18,0 thick 1.2
+  number: text "12" 8 black at -18,0
+  neck: box 9,12 white at 45,0
+  needle: line 50,0 64,0 steel 2
+  drop: droplet sky size .26 at 72,0 turn 90
+danger-to-life : monitor "Danger to life"
+  no pulse breath
+  pulse: line -23,-6 -14,-6 -11,-15 -7,3 -4,-6 2,-6 23,-6 red 2
+  sign: poly 0,-14 14,12 both sun round 2 at 26,18
+  mark-shout: text "!" 17 black bold at 26,23
+shower-gel : group "Shower gel"
+  bottle: blob -24,0! -26,-40 -22,-72! 22,-72! 26,-40 24,0! turquoise shine
+  cap: box 30,14 white round 3 at 0,-79
+  drop: droplet white size .9 at 0,-36
+  bubble: oval 7-i sky+45 x 5 at 32+odd(i)*12,-8-i*13 shine
+cosmetics : group "Cosmetics"
+  lipstick-case: box 14,28 black round 1 at -44,-14
+  lipstick-ring: box 11,8 gold at -44,-32
+  lipstick: poly -49,-36 -39,-36 -39,-56 -49,-48 red
+  jar: box 40,22 rose+30 round 5 at 0,-11
+  lid: box 42,10 gold round 3 at 0,-26
+  powder: oval 24,8 black at 48,-8
+  puff: oval 19,5.6 skin2 at 48,-10
+  brush: limb 20,-40 50,-66 walnut 4
+  bristle: leaf 18,12 rose blunt at 22,-42 turn 138
+hygiene : group "Hygiene"
+  tap: limb -70,-86 -30,-86 -8,-82 0,-66 chrome 14
+  water: limb 0,-62,9 0,-10,12 sky
+  hand: hand-big skin3 turn 66 at -62,34 size .62 reach 40 mirror
+  foam: fused at 0,4
+    puff: oval 11+rnd(i)*5 white x 7 at -33+i*11,-6-odd(i)*10+rnd(i+9)*14
+  bubble: oval 6-i sky+45 x 4 at 40+i*9,-36-i*12
+  drop: droplet sky size .34 x 3 at -20+i*20,44+odd(i)*8
+# ---- papers
+vaccination-card : group "Vaccination certificate"
+  cover: box 92,120 yellow round 4
+  page: box 82,108 paper round 1
+  title: box 50,7 ink round 1 at -10,-42 edge none
+  syringe: syringe drink sky at 35,-43 turn -125 size 0.14
+  row: line -36,-18+i*18 36,-18+i*18 grey 1.4 x 4
+  sticker: box 20,9 sky+20 x 3 at -24,-9+i*18 thick 1
+  stamp: stamp-mark blue size .5 x 3 at 24,-9+i*18 turn i*30
+test-result : page "Test result"
+  no line
+  drop: droplet blood size .5 at 28,-46
+  name: line -38,-28+i*17 -14,-28+i*17 ink+20 3 x 5
+  range: line -4,-28+i*17 40,-28+i*17 grey+30 5 x 5
+  value: oval 4 mix(green;red;max(0;i-3)) x 5 at 8+rnd(i+1)*20+max(0;i-3)*8,-28+i*17 thick 1.2
+diagnosis : objects/office-school/clipboard "Diagnosis"
+  no words task
+  body: bather size .5 at -26,72
+  mark-ring: ring 18,14 red at -26,-2 edge none
+  pointer: line -8,-8 14,-28 red 4
+  finding: line 16,-34+i*18 50,-34+i*18 ink 4 x 5
+health-insurance : group "Health insurance"
+  umbrella-top: blob -54,-30! -34,-66 0,-78 34,-66 54,-30! 36,-37 18,-30! 0,-37 -18,-30! -36,-37 teal
+  stick: limb 0,-76 0,34 8,42 14,34 walnut 4 under umbrella-top
+  heart: heart-organ size .5 at -26,6
+  cross: cross-sign size .8 at 32,2
+insurance-company : building "Health insurance company"
+  wall glass wide 100 high 120 floors 5 bays 5 pane sky-10 frames teal
+  roof: roof-flat w 100 stone teal
+  board: box 46,18 white round 3 at 0,-140
+  umbrella: sector 7 180 180 teal at -10,-137
+  cross: cross-sign teal none size .3 at 9,-140
+  door: door-glass at 0,0
+surgery-hours : group "Surgery hours"
+  plate: box 110,120 white round 5
+  cross: cross-sign teal none size .6 at -34,-40
+  clock: group at 26,-40
+    oval 13 white
+    line 0,-9 0,0 6,3 black 2
+  day: box 20,8 ink round 1 x 5 at -34,-10+i*14 edge none
+  hour: text "8 – 12" 10 ink x 5 at 20,-10+i*14
+  screw: oval 2 steel at 49,54 mirror
+blood-group : group "Blood groups"
+  drop: droplet blood size 1.2 x 4 at (mod(i;2)-.5)*52,(floor(i/2)-.5)*62
+  text "A" 20 white bold at -26,-28
+  text "B" 20 white bold at 26,-28
+  text "AB" 17 white bold at -26,34
+  text "0" 20 white bold at 26,34
+blood-pressure : group "Blood pressure"
+  arm: limb -80,40,30 -20,36,30 40,40,26 78,44,18 skin3
+  cuff: box 52,42 navy round 5 at -24,36
+  tube: line 2,28 20,8 10,-14 black 3
+  tube: line -10,16 -36,0 -52,-10 black 3
+  bulb: oval 10,15 black at -56,-22 turn 20 shine
+  dial: oval 27 white at 18,-36
+  tick: line 0,-22 0,-18 black 1.6 x 9 at 18,-36 turn i*32-128
+  needle: line 18,-36 32,-49 red 2.4
+  hub: oval 3 black at 18,-36
+blood-test : group "Blood test"
+  arm: limb -80,24,36 -10,20,34 74,30,22 skin2
+  strap: box 10,40 blue round 2 at -40,22
+  vein: line -20,14 10,16 40,22 blue 1.6 fade .36
+  needle: line 6,14 24,-2 steel 2.4
+  tube: limb 28,-6 62,-38 glass 15
+  mark blood: limb 14,6 46,-24 blood 20 on tube
+  cap: limb 60,-36 68,-44 red 17 flat
+ultrasound : group "Ultrasound"
+  screen: box 130,96 black round 6 at 0,-10
+  stand: box 60,10 steel round 3 at 0,46
+  fan: sector 84 80 50 slate at 0,-52 inner 10
+  baby-head: oval 15 silver at -8,-4 edge none
+  baby-body: blob 2,2 20,-6 32,8 22,24 4,22 -2,12 silver-6 edge none
+  nose: oval 3 silver at -23,-2 edge none
+  hand: limb 2,14 -10,18 silver-6 6 edge none
+  leg: limb 24,18 14,28 6,24 silver-6 6 edge none
+  probe: limb 76,56 66,34 58,20 white 13
+anaesthesia : head-side "Anaesthesia"
+  turn -90 shut 1
+  skin skin3
+  hair: hair-side hair_brown
+  mask: poly 14,-24 30,-22 34,-14 30,-6 12,-6 glass round 3 fade .64
+  hose: line 34,-14 48,-14 54,-2 50,14 teal 4
+  bag: oval 8,12 teal at 50,24
+  sleep: sleep-z size .6 at 28,-48 turn 90
+transplant : group "Transplant"
+  hand: hand-big skin4 size .8 at -44,60 turn 38
+    palm 1
+  hand: hand-big skin2 size .8 at 44,60 turn -38 flip
+    palm 1
+  heart: heart-organ size .9 at 0,-34
+hypnosis : group "Hypnosis"
+  hand: hand skin3 size 2 at 0,-104 turn 180 flipv
+  chain: line 0,-78 -4,-30 0,-6 gold 2
+  spiral: arc 22+i*12,22+i*12 60 60 violet 2 x 2 at 0,22 mirror
+  watch: oval 20 gold at 0,14
+  crown: box 6,6 gold at 0,-8
+  face: oval 15 white at 0,14 edge none
+  spiral-in: line 0,14 4,11 0,7 -7,11 -5,20 4,22 11,14 7,4 violet 2
+# ---- what one takes, or had better not
+drugs : group "Drugs"
+  bag: box 60,56 glass round 3 at -34,-28
+  mark powder: blob -70,2! -60,-22 -34,-30 -10,-18 0,2! white
+  seal: box 60,6 red at -34,-54
+  syringe: syringe drink sky at 46,-18.2 turn -118 size 0.42
+  tablet: oval 8 rose at 18,-2 thick 1.6
+  tablet: oval 8 lime at 38,6 thick 1.6
+cocaine : group "Cocaine"
+  mirror: box 130,70 glass round 4 shine
+  line: limb -40+i*4,-14+i*16 26+i*4,-14+i*16 white 6 rough .8,14 x 3
+  note: limb 44,-30 58,16 green+25 9 flat
+  blade: box 22,14 steel round 1 at -44,18 turn 20
+cannabis : group "Hemp, cannabis"
+  stalk: limb 0,30 4,66 leaf 5
+  leaf: leaf 78-abs(i-3)*15,15 leaf x 7 at 0,30 turn -90+(i-3)*32 teeth 2,24
+  vein: line 0,0 60-abs(i-3)*12,0 leaf-24 1.4 x 7 at 0,30 turn -90+(i-3)*32
+tobacco : group "Tobacco"
+  pouch: blob -58,0! -62,-40 -40,-50 40,-50 62,-40 58,0! brown shaded
+  flap: blob -60,-42! 60,-42! 44,-66 -44,-66 brown+14
+  label: box 60,24 parchment at 0,-20
+  leaf-sign: leaf 34,12 olive at -17,-20
+  shred: line rnd(i)*34,rnd(i+2)*8 6+rnd(i)*40,4+rnd(i+5)*8 rust 2 x 26 at 40,-10
+  heap: line rnd(i)*50,rnd(i+2)*14 8+rnd(i+1)*50,rnd(i+5)*14 brown+14 2 x 30 at 44,-12
+diet : group "Diet"
+  plate: oval 60,22 white
+  inner: oval 44,15 white-6 edge none
+  leaf: leaf 34,20 leaf+10 blunt wavy 1.6,7 x 5 at 0,-4 turn 180+i*45
+  tomato: oval 9 tomato at -10,-10
+  cucumber: oval 10,8 lime+30 edge green x 2 at 12+i*13,-6-i*4
+  tape: limb -66,34,11 -30,44,11 10,36,11 46,44,11 72,30,11 sun flat
+  mark tick: line -64+i*8,30 -64+i*8,38 black 1.6 x 18 on tape
+vitamin : group "Vitamins"
+  orange: oval 36 orange at -26,0 shaded
+  slice: oval 27 orange+45 at -26,0 edge none
+  segment: sector 24 40 -90 orange x 8 at -26,0 spin 45 edge none
+  capsule: limb 30,26 54,-14 sun 22
+  mark half: box 60,44 orange at 60,-24 turn 30 on capsule
+  letter: text "C" 18 brown bold at 42,6
+  dot: oval 5 x 1 lime at 62,32
+calorie : group "Calories"
+  cake: poly -50,0 46,0 30,-34 -40,-34 cream round 2
+  icing: poly -52,-34 40,-34 28,-46 -38,-46 rose round 3
+  jam: box 88,6 crimson at -3,-16 edge none
+  cherry: oval 7 red at -8,-52
+  flame: leaf 62,36 flame at 66,2 turn -90
+  flame: leaf 38,20 sun at 66,2 turn -90
+  words: text "350 kcal" 17 black bold at 0,20
+food-groups : group "Food, nourishment"
+  @note a balanced plate: half vegetables and fruit, a quarter bread and grain, a quarter fish, egg, cheese
+  plate: oval 100 white shaded 6
+  green-part: sector 82 180 90 lime+26 edge white thick 4
+  grain-part: sector 82 90 -90 straw+16 edge white thick 4
+  protein-part: sector 82 90 0 rose+34 edge white thick 4
+  carrot: limb -64,6,5 -44,26,14 orange
+  carrot-leaf: leaf 14,6 leaf x 3 at -40,28 turn i*34
+  apple: oval 17,16 red at -30,-30 shine
+  apple-leaf: leaf 12,7 leaf at -30,-46 turn -30
+  tomato: oval 11 tomato at -58,-14
+  pea: oval 5 green x 4 at -24+i*7,8+odd(i)*6 thick 1.6
+  bread: blob 14,-18! 12,-44 26,-56 44,-52 56,-36 54,-16! crust
+    mark slash: line 20,-36 28,-46 crumb 4 x 3 step 11,4
+  fish: fish-far orange at 36,18 size 1.25
+  egg: oval 11,13 ivory at 22,50
+    mark yolk: oval 6 amber at 0,2
+  cheese: poly 38,54 64,46 62,34 cheese
+  fork: group at -122,0
+    handle: limb 0,-6,6 0,74,9 steel
+    head: blob -13,-70! -12,-20 0,-6 12,-20 13,-70! steel
+    tine: line -4+i*8,-70 -4+i*8,-34 steel-34 3 x 2
+  knife: group at 122,0
+    blade: blob -5,-76! 9,-60 9,10! -5,10! steel+14
+    handle: limb 0,14,8 0,74,10 steel-10
+pharmacy : building "Pharmacy"
+  wall cream wide 130 high 84 floors 2 bays 3
+  roof: roof-gable w 130
+  front: box 124,42 forest at 0,-21 under door
+  shop-window: box 36,28 glass at 40,-19 mirror under door
+  jar: bottle-pills size .3 x 3 at -52+i*12,-6 under door
+  jar: bottle-pills white size .3 x 3 at 28+i*12,-6 under door
+  board: box 124,10 forest-14 at 0,-46
+  sign: cross-sign green size .55 at 76,-62
+  arm: line 64,-62 58,-62 iron 3 under sign

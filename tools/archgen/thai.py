@@ -42,6 +42,7 @@
 # component's params from the few numbers that size it (the rest by the proportions of the type); wall_run() sets
 # thai-wall stretches along a line. y 0 on the ground (or the platform's foot), front +z.
 import os, sys, json, math
+from kit import parts_build, write_component
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from javanese import outline, plan, X, rot, BASE, TIER
 
@@ -52,12 +53,7 @@ Q = math.pi / 2
 FLAT = {"profile": "flat"}
 
 
-def write(name, doc):
-    p = os.path.join(COMP, name + ".json")
-    with open(p, "w") as f:
-        json.dump(doc, f, indent=1)
-        f.write("\n")
-    print("wrote", os.path.relpath(p, ROOT), len(doc["parts"]), "parts")
+write = write_component
 
 
 def lin(**k):
@@ -618,8 +614,7 @@ def _loft(axis, secs, sides=12, smooth=2, about=None, y="plinthH"):
 
 
 def yaksha_component():
-    parts, build = {}, []
-    def add(n, d): parts[n] = d; build.append(n)
+    parts, build, add = parts_build()
     add("plinth", {"type": "box", "width": "S * 0.5", "length": "S * 0.36", "height": "plinthH", "at": [[0, 0, "S * 0.04", 0]],
                    "_about": "the pedestal he stands on"})
     for side, sx in (("right", -1), ("left", 1)):     # (his right on -x: he faces +z)
@@ -663,8 +658,7 @@ def yaksha_component():
 
 
 def buddha_component():
-    parts, build = {}, []
-    def add(n, d): parts[n] = d; build.append(n)
+    parts, build, add = parts_build()
     add("legs", _loft("x", [_sec(-0.42, 0.05, 0.08, 0.1, 0.06), _sec(-0.32, 0.06, 0.1, 0.2, 0.09), _sec(0.0, 0.05, 0.11, 0.24, 0.1),
                             _sec(0.32, 0.06, 0.1, 0.2, 0.09), _sec(0.42, 0.05, 0.08, 0.1, 0.06)], sides=12, smooth=2, y=0,
                       about="the legs crossed in the lotus seat, the soles up"))

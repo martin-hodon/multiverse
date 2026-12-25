@@ -1,0 +1,463 @@
+# SHAPES, lines, edges, and places in space
+
+# ---- flat figures
+circle : oval "Circle" 60 sky
+semicircle : sector "Semicircle" 60 180 180 sky
+square : box "Square" 100,100 sky
+rectangle : box "Rectangle" 130,76 sky
+quadrilateral : poly "Quadrilateral" -56,-30 34,-52 62,40 -44,48 sky
+triangle-figure : poly "Triangle" 0,-56 64,50 -64,50 sky
+rhombus : poly "Rhombus" 0,-64 44,0 0,64 -44,0 sky
+parallelogram : poly "Parallelogram" -36,-38 76,-38 36,38 -76,38 sky
+trapezium : poly "Trapezium" 34,-40 70,40 both sky
+oval-shape : blob "Oval" 0,-62 32,-34 44,12 26,48 0,56 both sky
+ellipse : oval "Ellipse" 76,44 sky
+small-circle : ring "Little ring" 40,28 sky
+circumcircle : group "Circumscribed circle"
+  circle: arc 64 360 0 red 5
+  figure: poly 0,-64 55.4,32 -55.4,32 sky
+incircle : group "Inscribed circle"
+  figure: poly 0,-70 60.6,35 -60.6,35 sky
+  circle: oval 35 none edge red thick 5
+shapes : group "Shapes"
+  circle: oval 30 red at -40,-36
+  square: box 54,54 blue at 40,-36
+  triangle: poly 0,-30 34,28 -34,28 sun at -40,40
+  star: star 34 5 .45 green at 40,42
+
+# ---- solids
+sphere : group "Sphere"
+  ball: oval 60 sky shaded 16 shine
+  belt: arc 60,16 180 0 sky-30 2.4
+cube : slab "Cube" sky w 72 h 72 deep 36
+cuboid : slab "Cuboid" sky w 120 h 56 deep 44
+cylinder : group "Cylinder"
+  body: blob -44,-50! 44,-50! 44,50! 30,61 0,65 -30,61 -44,50! sky shaded 16
+  top: oval 44,14 sky+12 at 0,-50
+cone : group "Cone"
+  body: blob 0,-70! 52,47! 38,58 0,64 both sky shaded 16
+  back: arc 52,14 180 180 sky-30 2 at 0,48 fade .36
+pyramid : group "Pyramid"
+  front: poly 0,-64 14,56 -66,30 sky
+  side: poly 0,-64 66,26 14,56 sky-16
+
+# ---- lines
+line-stroke : line "Line" -70,30 -30,-14 20,18 70,-26 navy 7
+straight-line : line "Straight line" -76,40 76,-40 navy 7
+curve : line "Curve" -76,40 -50,-20 0,-40 50,-20 76,40 navy 7
+bend : group "Bend"
+  pipe: limb -70,-30 10,-30 40,-14 50,16 50,70 copper wide 24 flat
+  mark sheen: line -70,-36 10,-36 45,-18 56,16 56,70 copper+22 5
+zigzag : line "Zigzag" -76,24! -50,-24! -24,24! 2,-24! 28,24! 54,-24! 80,24! navy 7
+spiral : line "Spiral" 0,0 8,-6 10,8 -6,14 -18,2 -10,-18 12,-24 30,-6 26,22 -2,36 -32,24 -42,-6 -26,-38 10,-50 46,-34 58,4 navy 6
+arch-line : arc "Arc" 70 120 210 navy 7
+road-bend : scene "Bend in the road"
+  horizon -30
+  road: limb 60,-30,8 66,0,16 20,24,28 -40,56,44 -30,120,66 asphalt
+  mark middle: line 60,-30 66,0 20,24 -40,56 -30,120 white 3
+  tree: tree-round at -70,0 size .9
+  sign: poly 0,-24 20,12 -20,12 white edge red thick 5 at 84,20
+  post: line 84,32 84,60 grey 4 behind
+stripes-cloth : box "Stripe" 120,120 white round 3
+  mark stripes red 5
+angle : group "Angle"
+  field: sector 50 50 -50 amber at -40,0
+  side: line 80,0 -40,0! 37,-92 navy 6
+viewing-angle : group "Viewing angle"
+  field: sector 130 50 -25 sun fade .3 at -44,0 edge none
+  edge1: line 0,0 118,-55 navy 3 at -44,0
+  edge1b: line 0,0 118,55 navy 3 at -44,0
+  eye: blob -84,0! -66,-18 -46,-16 -36,0 -46,16 -66,18 white
+  iris: oval 9,12 blue at -46,0
+  pupil: oval 4,6 black at -44,0 edge none
+coil : group "Coil"
+  turn: oval 13,40 none edge copper thick 7 x 7 at -60+i*20,0
+  end: line -73,0 -86,40 copper 7
+  end: line 73,0 86,40 copper 7
+loop : limb "Loop" -80,46 -20,34 34,-6 24,-50 -8,-52 -24,-14 16,30 80,46 oak wide 10
+eyelet : group "Loop for hanging"
+  cloth: blob -70,0! 70,0! 74,70! -74,70! teal shaded 12
+  hem: line -68,12 68,12 teal-24 2.4
+  loop: line -16,4 -18,-40 18,-40 16,4 teal-10 9
+  hook: limb 0,-74,8 0,-44,8 22,-36,8 26,-54,7 brass
+bulge : group "Bulge"
+  pipe: blob -90,-22! -40,-24 0,-56 40,-24 90,-22! 90,22! 40,24 0,56 -40,24 -90,22! rubber+30 shaded 12
+taper : group "Taper"
+  @note it grows narrower
+  piece: poly -80,-46 80,-12 80,12 -80,46 sky shaded 14
+  arrow: arrow red len 100 w 6 at -56,0
+mesh-net : group "Mesh"
+  frame: box 130,130 ice+8 round 4
+  mark net: mesh navy 6 5
+  one: poly 0,-11 11,0 0,11 -11,0 amber edge red thick 4
+
+# ---- points and edges
+point : group "Point"
+  dot: oval 11 red
+  cross: line -60,0 -24,0 grey 3 mirror
+  cross: line 0,-60 0,-24 grey 3
+  cross: line 0,60 0,24 grey 3
+centre : group "Centre"
+  ring: oval 70-i*18 white edge navy thick 4 x 4
+  dot: oval 9 red
+  arrow: arrow red len 50 w 7 at 66,-66 turn 135
+corner : cube "Corner"
+  spot: oval 9 red at 36,-72
+  arrow: arrow red len 40 w 7 at 71,-107 turn 135
+edge-rim : cube "Edge"
+  line: line -36,-72 36,-72 red 7
+  line: line 36,-72 36,0 red 7
+  line: line 36,-72 72,-93.6 red 7
+margin : group "Edge"
+  sheet: box 120,150 white
+  rim: box 106,136 none edge red thick 12
+outline : group "Outline"
+  shape: blob -60,26 -46,-10 -18,-14 0,-44 34,-34 40,-4 66,10 54,40 0,44 white edge navy thick 6
+silhouette : view "Silhouette"
+  frame: box 170,190 sun+10 round 10
+  person: person at 0,176 size 1.2 tone -100
+grid : group "Grid"
+  sheet: box 130,130 white
+  line: line 0,-65 0,65 navy 2.6 x 6 at -54+i*21.6,0
+  line: line -65,0 65,0 navy 2.6 x 6 at 0,-54+i*21.6
+lattice : group "Lattice"
+  frame: box 140,140 meadow+20 edge oak thick 10
+  mark lath: mesh oak-8 6 7
+  vine: leaf 20,12 leaf-8 x 9 at -54+i*13,54-i*11-odd(i)*18 turn i*70
+notch : group "Notch"
+  board: slab oak w 140 h 44 deep 30 at -10,30
+  cut: poly -30,-15 6,-15 -12,14 oak-34
+  arrow: arrow red len 44 w 7 at -12,-76 turn 90
+frame : group "Frame"
+  rim: poly -64,-54 64,-54 64,54 -64,54 gold
+  inner: box 96,76 paper thick 2.4
+  line: line 48,-38 64,-54 gold-30 2.4 mirror
+  line: line 48,38 64,54 gold-30 2.4 mirror
+knob : group "Knob"
+  plate: box 90,110 oak round 4
+  mark grain: grain oak-20 4
+  neck: oval 14 brass-24 at 4,6
+  ball: oval 25 brass shine
+groove : group "Groove"
+  board: slab pine w 140 h 40 deep 44 at -20,30
+  cut: poly -46,-10 -30,-10 14,-36 -2,-36 pine-36
+  end: box 16,16 pine-46 at -38,-2
+cluster : group "Cluster"
+  dot: oval 9 violet shine x 15 at (6+i*2.2)*cos(i*137),(6+i*2.2)*sin(i*137)
+  lone: oval 9 grey x 4 at 78*cos(40+i*90),70*sin(40+i*90)
+tip : pencil "Tip"
+  @show tip
+symmetry : group "Symmetry"
+  wing: blob 4,-6! 20,-50 62,-56 60,-14 30,2! 50,20 40,50 12,40 4,12! orange mirror
+  spot: oval 9 sun at 42,-34 mirror
+  body: oval 5,30 black
+  axis: line 0,-72+i*17 0,-62+i*17 red 3.4 x 9
+asymmetry : symmetry "Asymmetry"
+  no wing spot
+  wing: blob -4,-6! -20,-50 -62,-56 -60,-14 -30,2! -50,20 -40,50 -12,40 -4,12! orange
+  wing-other: poly 4,-20 34,-34 52,0 26,24 4,14 blue
+diagonal : group "Diagonal"
+  figure: box 130,86 sky
+  line: line -65,43 65,-43 red 6
+rounding : group "Rounded corner"
+  figure: blob -56,-56! 10,-56! 40,-46 56,-10! 56,56! -56,56! sky
+  arc: line 10,-56 32,-51 50,-34 56,-10 red 7
+dimensions : cube "Dimensions"
+  width: rule-line red len 72 at 0,16
+  height: rule-line red len 72 at -52,-36 turn 90
+  depth: rule-line red len 42 at 62,2 turn -31
+length : group "Length"
+  board: box 150,26 pine at 0,-10
+  rule: rule-line red len 150 at 0,28
+width : group "Width"
+  road: poly -30,-56 30,-56 64,56 -64,56 asphalt
+  mark middle: line 0,-60+i*30 0,-44+i*30 white 4 x 4
+  rule: rule-line red len 88 at 0,10
+height : group "Height"
+  tower: tower len 120 w 40 at -20,64
+  rule: rule-line red len 130 at 40,0 turn 90
+depth : group "Depth"
+  ground: poly -90,-40 -30,-40 -30,60 30,60 30,-40 90,-40 90,80 -90,80 soil
+  mark turf: box 200,14 grass at 0,-38
+  water: box 58,60 water at 0,29
+  rule: rule-line red len 98 at 0,10 turn 90
+size-comparison : group "Size"
+  small: tree-round at -64,60 size 0.6
+  middle: tree-round at -18,60 size 1.3
+  large: tree-round at 50,60 size 2.2
+
+# ---- surfaces
+surface : cube "Surface"
+  top color red
+hole : group "Hole"
+  board: box 130,110 oak round 4
+  mark grain: grain oak-20 5
+  hole: oval 28 black
+  mark rim: crescent 29 .16 oak-34 turn 180
+gap : group "Gap"
+  fence: box 20,96 oak round 3 x 3 at -84+i*24,0
+  fence: box 20,96 oak round 3 x 3 at 36+i*24,0
+  rail: box 74,10 oak-16 at -62,-20
+  rail: box 74,10 oak-16 at 62,-20
+  arrow: arrow red len 36 w 7 at 0,-74 turn 90
+crack : group "Crack"
+  wall: box 140,120 plaster-6 round 3
+  crack: line -30,-60 -14,-34! -26,-10! 4,14! -8,34! 14,60 slate-20 5
+  branch: line -26,-10 -50,8! -56,24 slate-20 3
+  branch: line 4,14 30,20! 44,8 slate-20 3
+layers : group "Layer"
+  low: slab soil w 120 h 22 deep 50 at -20,60
+  low: slab sand w 120 h 22 deep 50 at -20,34
+  low: slab brick w 120 h 22 deep 50 at -20,8
+  low: slab grass w 120 h 22 deep 50 at -20,-18
+row : group "Row"
+  chair: chair-front x 5 at -76+i*38,30 size 1
+column-of-figures : group "Column"
+  sheet: box 120,130 white
+  mark lit: box 40,140 amber+10 at 0,0
+  line: line -60,-39+i*26 60,-39+i*26 slate 2 x 4
+  line: line -20,-65 -20,65 slate 2 mirror
+  bar: box 24,7 slate+20 x 15 at -40+mod(i;3)*40,-52+floor(i/3)*26 edge none
+split : group "Splitting"
+  log: poly -20,-40 -4,-40 -8,50 -50,50 -46,-30 oak turn -8
+  log: poly 20,-40 4,-40 8,50 50,50 46,-30 oak turn 8
+  wedge: poly -14,-76 14,-76 0,10 steel
+pattern : box "Pattern" 130,130 cream round 4
+  mark dot: star 11 6 .5 blue x 16 at -48+mod(i;4)*32,-48+floor(i/4)*32
+  mark dot: oval 5 red x 9 at -32+mod(i;3)*32,-32+floor(i/3)*32
+structure : group "Structure"
+  rod: line 0,0 40,0 grey 6 x 6 at -40+mod(i;2)*40,-40+floor(i/2)*40
+  rod: line 0,0 0,40 grey 6 x 6 at -40+mod(i;3)*40,-40+floor(i/3)*40
+  rod: line 0,0 22,-20 grey 6 x 9 at -40+mod(i;3)*40,-40+floor(i/3)*40
+  back: oval 8 blue+16 shine x 9 at -18+mod(i;3)*40,-60+floor(i/3)*40
+  ball: oval 10 red shine x 9 at -40+mod(i;3)*40,-40+floor(i/3)*40
+texture : group "Texture"
+  wood: box 60,60 oak at -32,-32
+  mark grain: grain oak-24 5
+  wool: box 60,60 rose at 32,-32
+  mark knit: mesh rose-20 6 3
+  brick: box 60,60 brick at -32,32
+  mark joint: bricks cream 4
+  scale: box 60,60 teal at 32,32
+  mark tile: tiles teal 5 5
+knot : group "Knot"
+  end: limb 100,18 52,6 10,4 oak+10 wide 17 mirror
+  mark twist: line -6,-12 6,12 oak-24 2.4 x 3 at 50+i*16,8+i*4 on end
+  wrap: limb -18,28 -32,2 -14,-26 16,-26 oak+10 wide 18
+  wrap: limb 18,-28 32,-2 14,26 -16,26 oak+16 wide 18
+  over: limb -17,-18 0,-1 17,17 oak+10 wide 18
+junction : lookdown "Junction"
+  deep meadow
+  no waves
+  road: line -130,40 0,0 130,-50 grey-20 20
+  road: line -10,-110 0,0 40,110 grey-20 20
+  road: line 0,0 130,60 grey-20 20
+  spot: oval 20 red
+bump : group "Bump"
+  floor: blob -90,24! -40,22 -18,-22 18,-22 40,22 90,24! 90,50! -90,50! asphalt
+  mark stripe: stripes sun 7
+dent : group "Dent"
+  @note a knock has pushed the car's side in
+  door: poly -86,-10 -60,-74 60,-74 72,-10 72,66 -78,66 red round 10 shaded 12
+  window: poly -66,-14 -48,-62 48,-62 56,-14 glass round 5
+  handle: box 26,8 steel round 4 at 48,4
+  mark dent: blob -52,30 -34,12 -6,10 14,24 10,44 -14,54 -42,50 red-22 edge red-34 on door
+  mark deep: blob -40,32 -28,20 -6,18 2,28 -8,38 -30,42 red-38 edge none on door
+  mark rim: line -50,42 -36,54 -10,57 12,48 red+30 5 on door
+  mark crease: line -18,12 -14,28 -26,44 red-46 2.6 on door
+  mark crease: line -44,28 -28,30 -6,24 red-46 2.6 on door
+spike : group "Spike"
+  base: box 150,16 iron at 0,46
+  spike: poly 0,-70 10,0 -10,0 steel x 6 at -60+i*24,38
+crease : group "Crease"
+  sheet: poly -70,-40 0,-54 70,-40 70,46 0,32 -70,46 paper
+  mark shade: poly 0,-60 80,-60 80,60 0,60 paper-14
+  line: line 0,-54 0,32 grey 3
+stump : group "Stump"
+  @note what is left of a branch sawn off the trunk
+  trunk: limb -20,100,62 -26,20,54 -20,-100,50 bark flat shaded 12
+  mark groove: line 0,-90 -5,-20 3,40 0,90 bark-16 3 x 4 at -44+i*16,0
+  stub: limb -10,18,42 44,-14,36 bark flat over trunk
+  cut: oval 10,19 pine at 45,-15 turn -30
+  ring: oval 7-i*3,13-i*5 none edge pine-26 thick 1.8 x 2 at 45,-15 turn -30
+transparency : group "Transparency"
+  ball: oval 34 red at -14,10
+  star: star 26 5 .45 blue at 30,-6
+  pane: box 100,100 glass round 4 fade .25 at 14,0
+  glint: line 34,-36 52,-18 white 5
+
+# ---- places
+top-side : cube "Top"
+  top color red
+front-side : cube "Front"
+  front color red
+one-side : cube "Side"
+  side color red
+bottom-side : group "Bottom"
+  box: cube
+  low: poly -36,0 36,0 72,-21.6 72,-9.6 36,12 -36,12 red
+back-side : group "Back"
+  box: cube fade .45
+  back: box 72,72 red at 36,-57.6 behind
+  arrow: arrow len 36 w 7 at 112,-106 turn 160
+middle : group "Middle"
+  ball: sign-ball grey+20 x 5 at -76+i*38,0
+  one: sign-ball
+inside : open-box "Inside"
+  front fade .2
+  ball: sign-ball size 1.2 at -8,16
+outside : open-box "Outside"
+  ball: sign-ball size 1.2 at 82,28
+cavity : group "Cavity"
+  stone: blob -70,0 -50,-46 0,-56 52,-44 70,4 44,50 -40,52 stone
+  hole: blob -36,4 -20,-22 14,-26 36,-4 24,22 -16,24 stone-40
+compartment : group "Compartment"
+  box: box 150,100 oak round 4
+  part: box 40,40 oak-34 x 6 at -47+mod(i;3)*47,-23+floor(i/3)*46
+  lit: box 40,40 red at 0,-23
+slot : group "Slot"
+  box: cube red size 1.2
+  slit: box 50,8 black round 3 at 0,-66
+niche : group "Niche"
+  wall: box 150,150 plaster-4
+  niche: blob -34,56! -34,-20 -20,-46 0,-54 20,-46 34,-20 34,56! plaster-26
+  mark shade: box 14,140 plaster-38 at -30,0
+  vase: blob -10,56! -18,34 -6,14 -8,4! 8,4! 6,14 18,34 10,56! blue
+background : scene "Background"
+  far: mountain at -20,36 size 1.5 under ground
+  tree: tree-round grey+30 wood grey+30 at 60,96 size 1.7 fade .4
+  arrow: arrow len 50 at 84,-70 turn 140
+foreground : scene "Foreground"
+  far: mountain cap none grey+34 at -20,36 size 1.5 fade .45 under ground
+  tree: tree-round at 56,96 size 1.7
+  arrow: arrow len 50 at -30,20 turn 35
+border-line : lookdown "Border"
+  deep meadow
+  no waves
+  other: poly 0,-110 130,-110 130,110 -10,110 20,50 -10,0 14,-50 straw edge none
+  line: line 0,-110 14,-50! -10,0! 20,50! -10,110 red 6
+sector-of-circle : pie "Sector" 8 1
+distance : group "Distance"
+  house: cabin at -88,30 size .5
+  house: cabin at 88,30 size .5
+  rule: rule-line red len 150 at 0,52
+proximity : group "Nearness"
+  person: person at -22,96 size .9 cloth red
+  person: person at 24,96 size .9 cloth green skin skin4 hairs hair_black
+  arrow: arrow len 34 w 7 at -84,0
+  arrow: arrow len 34 w 7 at 86,0 turn 180
+footprints : group "Footprint"
+  step: group x 4 at -18+odd(i)*36,60-i*40 turn 6-odd(i)*12
+    sole: oval 9,15 soil edge none at 0,-6
+    heel: oval 7,8 soil edge none at 0,15
+    toe: oval 2.6 soil edge none x 5 at -8+i*4,-25+i*1.4
+direction : compass-rose "Direction" way_to 60
+compass-points : compass-rose "Compass points"
+  no way
+  letter: text "N" 26 red bold at 0,-88
+  letter: text "S" 26 slate bold at 0,88
+  letter: text "E" 26 slate bold at 90,0
+  letter: text "W" 26 slate bold at -92,0
+north : compass-rose "North" way_to 0
+north-east : compass-rose "North-east" way_to 45
+east : compass-rose "East" way_to 90
+south : compass-rose "South" way_to 180
+south-west : compass-rose "South-west" way_to 225
+west : compass-rose "West" way_to 270
+equator : globe-lines "Equator"
+  ring: arc 40,7 180 0 red 5
+parallels : globe-lines "Parallel"
+  ring: arc 34.6,6 180 0 red 4 at 0,-20
+  ring: arc 40,7 180 0 red 4
+  ring: arc 34.6,6 180 0 red 4 at 0,20
+tropic : globe-lines "Tropic"
+  ring: arc 36.7,6 180 0 red 5 at 0,-16
+polar-circle : globe-lines "Polar circle"
+  ring: arc 16,3 180 0 red 5 at 0,-36.6
+meridian : globe-lines "Meridian"
+  ring: arc 12,40 180 90 red 5
+pole : globe-lines "Pole"
+  axis: line 0,-60 0,-40 navy 4
+  axis: line 0,40 0,60 navy 4
+  spot: oval 5 red at 0,-40
+  spot: oval 5 red at 0,40
+hemisphere : group "Hemisphere"
+  globe: earth-ball fade .3
+  half: view
+    frame: sector 40 180 180
+    earth: earth-ball
+
+# ---- motion
+turning : group "Turn"
+  arrow: arrow-round size 1
+movement : group "Movement"
+  ball: sign-ball fade .06+i*.18 x 4 at -78+i*34,0 size 1.3
+  arrow: arrow navy len 50 at 44,0
+ascent : group "Ascent"
+  stair: poly -80,60 -80,36 -40,36 -40,8 0,8 0,-20 40,-20 40,-48 80,-48 80,60 stone
+  arrow: arrow len 100 at -70,14 turn -36
+descent : group "Descent"
+  stair: poly 80,60 80,36 40,36 40,8 0,8 0,-20 -40,-20 -40,-48 -80,-48 -80,60 stone
+  arrow: arrow blue len 100 at -52,-66 turn 36
+rise : group "Rise"
+  bar: box 22,24+i*22 blue x 4 at -60+i*30,60-(24+i*22)/2
+  arrow: arrow len 120 at -76,20 turn -36
+decrease : group "Decrease"
+  bar: box 22,90-i*22 blue x 4 at -30+i*30,60-(90-i*22)/2
+  arrow: arrow len 110 at -30,-54 turn 36
+stop : scene "Stop"
+  horizon 30
+  road: poly -130,56 130,56 130,100 -130,100 asphalt
+  car: motorcar blue at -40,86 size 0.597
+  sign: stop-sign size .62 at 72,72
+fall : person "Fall"
+  turn 62
+  cloth orange
+  arm-l raise 140 bend 10
+  arm-r raise 130 bend 10
+spread : group "Spread"
+  ball: sign-ball
+  arrow: arrow len 50 w 8 around 8 by 24,0
+place : lookdown "Place"
+  deep meadow
+  no waves
+  street: line -130,20 -20,30 130,-20 white 14
+  street: line -40,-110 -20,30 10,110 white 14
+  park: box 60,40 grass-8 round 4 at 74,58 edge none
+  foot: oval 15,6 black edge none fade .16 at -20,31
+  pin: blob 0,0! -24,-36 -22,-62 0,-76 22,-62 24,-36 red at -20,30
+  hole: oval 9 white at -20,-20
+zone : lookdown "Zone"
+  @note a part of the town marked off by a line
+  deep stone+20
+  no waves
+  street: line -130,40 130,20 white 16
+  street: line -30,-110 0,110 white 16
+  street: line 60,-110 84,110 white 16
+  house: box 26,20 roof_tile round 2 x 12 at -90+mod(i;4)*62,-66+floor(i/4)*64
+  area: blob -76,-40 0,-76 82,-44 92,30 6,74 -78,46 red fade .16 edge none
+  border: blob -76,-40 0,-76 82,-44 92,30 6,74 -78,46 none edge red thick 6
+focus : group "Focus"
+  ray: line -100,-36+i*24 0,-36+i*24 sun-10 4 x 4
+  ray: line 0,-36+i*24 70,0 110,20.6-i*13.7 sun-10 4 x 4
+  lens: oval 13,54 glass edge steel thick 4
+  spot: oval 7 red at 70,0
+emptiness : group "Emptiness"
+  @note an open box, nothing in it but its floor
+  with color card
+  flap-back: poly -44,-52 44,-52 56,-76 -56,-76 color+10
+  floor: poly -30,2 30,2 44,20 -44,20 color-34
+  wall-back: poly -44,-52 44,-52 30,2 -30,2 color-20
+  wall-side: poly 44,-52 62,20 44,20 30,2 color-28 mirror
+  flap-side: poly 44,-52 62,20 92,8 72,-58 color+4 mirror
+  front: poly -62,20 62,20 54,66 -54,66 color
+  flap-front: poly -62,20 62,20 74,42 -74,42 color+10
+fullness : open-box "Fullness"
+  thing: group at 0,0
+    ball: sign-ball x 8 at -26+mod(i;4)*20-4*floor(i/4),-34-floor(i/4)*12 size .85
+passage : group "Passage"
+  wall: box 170,140 stone at 0,0
+  mark brick: bricks stone-16 8 on wall
+  way: blob -36,70! -36,-10 0,-46 36,-10 36,70! night
+  far: blob -22,70! -22,6 0,-18 22,6 22,70! day
+  mark path: poly -8,40 8,40 24,76 -24,76 sand

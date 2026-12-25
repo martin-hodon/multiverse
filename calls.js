@@ -450,6 +450,13 @@ export const CALLS = {
     syllables: [{ type: "sweep", dur: .32, f0: [[0, 455], [1, 440]], gap: .22 }, { type: "sweep", dur: .32, f0: [[0, 455], [1, 438]], gap: .26 },
                 { type: "sweep", dur: .34, f0: [[0, 450], [1, 436]], gap: .32 }, { type: "sweep", dur: .36, f0: [[0, 448], [1, 432]], level: .8, gap: .42 },
                 { type: "sweep", dur: .5, f0: [[0, 452], [1, 430]], level: .55, gap: .8 }, { type: "sweep", dur: .5, f0: [[0, 452], [1, 430]], level: .4, gap: .5 }] }),
+  // a sea lion on the shore (haulout.js, 2026-12-21): a run of loud honking BARKS, deeper and harsher than a seal's,
+  // on and on (a bull's "ork-ork-ork" holding his stretch of beach), or a cow's lower drawn-out bleating bark
+  "sea-lion": mammal(1.4, [
+    { dur: .24, formantScale: .75, harmonics: 20, Fc: [300, 900, 2000, 3000], Fo: [650, 1200, 2200, 3100], roarFreq: 800, roarBw: 1100, breath: .3, jitter: 3, shimmer: 10, subharm: .5, chaos: .5,
+      nasal: .3, roar: .45, repeat: 6, gap: .26, f0: [[0, 150], [.2, 270], [.5, 240], [1, 140]], amp: [[0, 0], [.06, 1], [.5, .75], [1, 0]], mouth: [[0, .3], [.2, 1], [1, .4]] },
+    { dur: .5, formantScale: .75, harmonics: 16, Fc: [300, 900, 2000, 3000], Fo: [600, 1150, 2200, 3100], roarFreq: 700, roarBw: 1000, breath: .3, jitter: 3, shimmer: 9, subharm: .45, chaos: .35,
+      nasal: .45, roar: .3, repeat: 2, gap: .4, amRate: 14, f0: [[0, 170], [.3, 230], [1, 150]], amp: [[0, 0], [.1, 1], [.7, .8], [1, 0]], mouth: [[0, .2], [.3, .8], [1, .2]], am: [[0, .2], [1, .3]] }]),
   // ---- birds ----
   // a whooper swan: trumpeting "whoop-whoop", strongly harmonic with a second voice
   swan:     bird(.9, { motifs: 2, h2: .8, h3: .6, noise: .25, voice2: .3, vib: .3, vibRate: 20,

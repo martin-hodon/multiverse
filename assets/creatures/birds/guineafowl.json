@@ -2,7 +2,7 @@
   "name": "guineafowl",
   "kind": "parts",
   "_about": "a helmeted guineafowl: a round, hunch-backed African game bird with a small bare head on a thin neck -- the bony brown casque on the crown, the bare blue face and neck, the red wattles hanging at the gape; the slate-grey plumage dotted all over with white; the short drooping tail; the stout pale bill and grey legs. (rework/bigbirds/bigbirds.py)",
-  "flags": {"print": "bird", "shy": 5, "peck": 1.2, "flight": {"arm": 0, "hand": 0, "beat": 44, "bob": 0.03, "hind": [-80, 10, -40]}},
+  "flags": {"print": "bird", "shy": 5, "peck": 1.2, "flight": {"arm": 0, "hand": 0, "beat": 46, "bob": 0.0096, "hind": [-80, 10, -40]}},
   "colors": {
     "back": "#3e4048",
     "under": "#3a3c44",
@@ -111,9 +111,9 @@
     {"id": "wsprim15xR", "parent": "wsprim15yR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.1627, -0.015, 0.136], "flyRot": [-90.0, 0, 0], "fold": [0, 0, 0]},
     {"id": "wspcov16yR", "parent": "wingR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.1289, 0.0048, -0.0361], "flyRot": [0, -78.29, 0], "fold": [0, 0, 0]},
     {"id": "wspcov16xR", "parent": "wspcov16yR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.1075, -0.0197, 0.0859], "flyRot": [-90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "neck", "parent": "body", "shape": "sphere", "size": {"r": 0.033}, "pos": [0.077, 0.044, 0.0], "color": "@neck", "anim": {"axis": "z", "deg": 6, "speed": 0.35, "phase": 0}},
+    {"id": "neck", "parent": "body", "shape": "sphere", "size": {"r": 0.033}, "pos": [0.077, 0.044, 0.0], "color": "@neck", "anim": {"axis": "z", "deg": 6, "speed": 0.35, "phase": 0}, "flyRot": [0, 0, -45]},
     {"id": "neck2", "parent": "neck", "shape": "sphere", "size": {"r": 0.0187}, "pos": [0.0275, 0.0495, 0.0], "color": "@neck", "anim": {"axis": "z", "deg": 6, "speed": 0.35, "phase": 1}},
-    {"id": "head", "parent": "neck2", "shape": "sphere", "size": {"r": 0.0182}, "pos": [0.0247, 0.0523, 0.0], "color": "@head", "anim": {"axis": "y", "deg": 22, "speed": 0.6, "phase": 0}},
+    {"id": "head", "parent": "neck2", "shape": "sphere", "size": {"r": 0.0182}, "pos": [0.0247, 0.0523, 0.0], "color": "@head", "anim": {"axis": "y", "deg": 22, "speed": 0.6, "phase": 0}, "flyRot": [0, 0, 40]},
     {"id": "beak", "parent": "head", "shape": "cone", "size": {"r": 0.0094, "h": 0.0248}, "pos": [0.022, -0.0055, 0.0], "rot": [0, 0, -100], "color": "@bill"},
     {"id": "eyeL", "parent": "head", "shape": "sphere", "size": {"r": 0.0058}, "pos": [0.0092, 0.0022, 0.0129], "color": "#141210", "edge": 0, "dot": {"iris": "#3a2414", "pupil": "round", "round": true, "role": "eye"}},
     {"id": "eyeR", "parent": "head", "shape": "sphere", "size": {"r": 0.0058}, "pos": [0.0092, 0.0022, -0.0129], "color": "#141210", "edge": 0, "dot": {"iris": "#3a2414", "pupil": "round", "round": true, "role": "eye"}},
@@ -168,7 +168,7 @@
       {"id": "spcov", "type": "feathers", "rows": [{"at": [0.0753, 0.1527, 0], "to": [-0.05, 0.1659, 0.0], "w": 0.0232, "bone": "wscov5xL", "up": [0, 0, -1]}, {"at": [0.0753, 0.1527, 0], "to": [-0.05, 0.1659, 0.0], "w": 0.0232, "bone": "wscov6xL", "up": [0, 0, -1]}], "n": 2, "outline": "round", "up": [0, 0, -1], "camber": 0, "curve": 0, "stagger": 0.0007, "seed": 54, "color": "@cov", "tip": "@covTip", "mirror": true},
       {"id": "spgcov", "type": "feathers", "rows": [{"at": [0.0391, 0.1676, 0], "to": [-0.0391, 0.1758, 0.0], "w": 0.0216, "bone": "wsgcov7xL", "up": [0, 0, -1]}, {"at": [0.0391, 0.1676, 0], "to": [-0.0391, 0.1758, 0.0], "w": 0.0216, "bone": "wsgcov8xL", "up": [0, 0, -1]}, {"at": [0.0391, 0.1676, 0], "to": [-0.0391, 0.1758, 0.0], "w": 0.0216, "bone": "wsgcov9xL", "up": [0, 0, -1]}], "n": 3, "outline": "round", "up": [0, 0, -1], "camber": 0, "curve": 0, "stagger": 0.0007, "seed": 53, "color": "@gcov", "tip": "@gcovTip", "mirror": true},
       {"id": "spprim", "type": "feathers", "rows": [{"at": [-0.0427, 0.1762, 0], "to": [0.0427, 0.1672, 0.0], "w": 0.0258, "bone": "wsprim10xL", "up": [0, 0, -1]}, {"at": [0.0465, 0.1668, 0], "to": [-0.0465, 0.1766, 0.0], "w": 0.028, "bone": "wsprim11xL", "up": [0, 0, -1]}, {"at": [0.0499, 0.1665, 0], "to": [-0.0499, 0.1769, 0.0], "w": 0.0301, "bone": "wsprim12xL", "up": [0, 0, -1]}, {"at": [0.0537, 0.1661, 0], "to": [-0.0537, 0.1773, 0.0], "w": 0.0324, "bone": "wsprim13xL", "up": [0, 0, -1]}, {"at": [0.0554, 0.1659, 0], "to": [-0.0554, 0.1775, 0.0], "w": 0.0335, "bone": "wsprim14xL", "up": [0, 0, -1]}, {"at": [0.0503, 0.1664, 0], "to": [-0.0503, 0.177, 0.0], "w": 0.0304, "bone": "wsprim15xL", "up": [0, 0, -1]}], "n": 6, "outline": "flight", "up": [0, 0, -1], "camber": 0, "curve": 0, "stagger": 0.0007, "seed": 51, "color": "@prim", "tip": "@primTip", "mirror": true},
-      {"id": "sppcov", "type": "feathers", "rows": [{"at": [0.0807, 0.1619, 0], "to": [-0.106, 0.1815, 0.0], "w": 0.0216, "bone": "wspcov16xL", "up": [0, 0, -1]}], "n": 1, "outline": "round", "up": [0, 0, -1], "camber": 0, "curve": 0, "stagger": 0.0007, "seed": 54, "color": "@cov", "tip": "@covTip", "mirror": true}
+      {"id": "sppcov", "type": "feathers", "rows": [{"at": [0.0803, 0.1598, -0.0], "to": [-0.1064, 0.1794, -0.0], "w": 0.0216, "bone": "wspcov16xL", "up": [0, 0, -1]}], "n": 1, "outline": "round", "up": [0, 0, -1], "camber": 0, "curve": 0, "stagger": 0.0007, "seed": 54, "color": "@cov", "tip": "@covTip", "mirror": true}
     ],
     "patScale": 0.12
   },

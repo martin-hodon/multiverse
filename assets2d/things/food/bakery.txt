@@ -1,0 +1,91 @@
+# BREAD AND CAKES
+apple-pie : group "Apple pie"
+  @stand
+  dish: blob 84,0! 76,40 60,58! 0,64 both blue+4 shaded
+  crust1: oval 88,32 crust+10 scallop 4,26
+  fill: oval 70,22 brown thick 1.6
+    mark strip: box 10,60 crust+18 x 6 at -58+i*23,0 edge crust-26 thick 1.6
+    mark strip: box 160,7 crust+18 x 3 at 0,-13+i*13 edge crust-26 thick 1.6
+baguette : lying "Baguette"
+  body: limb -86,28,12 -50,18,34 20,-2,36 72,-18,26 92,-26,8 crust+6 shaded
+    mark cut: leaf 44,11 crust+38 x 5 at -72+i*32,20-i*9 turn -4 edge crust-20 thick 1.6
+bread-loaf : loaf-round "Bread loaf"
+  @stand
+  high 92  crust mix(crust;orange;.25)-4
+  body
+    mark cut: leaf 56,17 cream-10 x 3 at -42+i*38,-24 turn -76 edge crust-24 thick 1.6
+bread-rolls : lying "Bread rolls"
+  roll: oval 42,34 crust-4 at -46,-14 shaded
+    mark cut: leaf 60,15 crust+36 at -34,10 turn -14 edge crust-20 thick 1.6
+  roll: oval 42,36 crust+4 at 40,-18 shaded
+    mark star: line 0,0 26,0 crust-20 2.4 around 5 by 0,0
+  roll: oval 48,34 crust+12 at 2,18 shaded
+    mark seed: oval 3.4,2 cream x 18 at -26+rnd(i)*50,-24+rnd(i+30)*24 turn i*50 edge none
+cinnamon-bun : cake-disc "Cinnamon bun"
+  color crust+8
+  swirl: ring 66-i*16,60-i*16 rust x 4 size 1,.6 edge none at 0,-1
+  icing: line -58,-14 -30,-28 -38,8 -6,-26 -8,18 20,-22 22,22 44,-8 50,14 white 10
+croissant : lying "Croissant"
+  roll: croissant-roll tone i*4-8 size .96,.66+i*.14 x 3 at 68*sin(104-i*34),20-52*cos(104-i*34) turn 104-i*34 mirror
+  mid: croissant-roll size 1.1,1.08 at 0,-34
+croissant-roll : group                               # one turn of the rolled dough, broad outside
+  with crust mix(crust;orange;.3)
+  body: poly -34,-30 34,-30 17,26 -17,26 crust round 12 shaded
+    mark light: oval 15,5 crust+34 at -5,-19
+doughnut : cake-disc "Doughnut"
+  color crust  w 80  h 50
+  glaze: oval 68,40 pink scallop 3,16 at 0,-3
+    mark sprinkle: line -4,0 4,0 mix(sky;yellow;odd(i)) 3.6 x 16 at 48*cos(i*67),27*sin(i*67) turn i*50
+  hole: oval 24,13 crust-24 at 0,-2
+    mark back: oval 24,13 white at 0,14 edge none if 0
+flatbread : cake-disc "Flatbread"
+  color dough-14  w 86  h 42  thick1 12
+  color mix(dough;amber;.35)
+  top
+    mark char: oval 9,5 brown+16 x 11 at 60*cos(i*137.5)*sqrt((i+1)/11),28*sin(i*137.5)*sqrt((i+1)/11) turn i*30 edge none
+    mark burnt: oval 4,2 brown-10 x 11 at 60*cos(i*137.5)*sqrt((i+1)/11)+1,28*sin(i*137.5)*sqrt((i+1)/11)+1 turn i*30 edge none
+    mark sheen: arc 74,34 60 200 dough+16 3
+fruit-tart : group "Fruit tart"
+  @stand
+  dish: blob 84,0! 74,34 62,48! 0,54 both crust+6 shaded
+    mark rib: line (i-5)*16,8 (i-5)*13,60 crust-18 2.2 x 11
+  rim: oval 88,32 crust+12 scallop 4,26
+  cream: oval 74,23 butter thick 1.6
+  kiwi: group x 3 at -44+i*44,-9-odd(i)*6 size .36,.26
+    slice: fruit-half brown+16 lime-6
+    core: oval 13,11 cream edge none
+  straw: leaf 20,16 red+4 x 6 at -46+i*17,10+odd(i)*-14 turn -90 blunt thick 1.5
+  blue: oval 5.6 mix(indigo;blue;.4) x 8 at -58+i*16,2+sin(i*25)*14 shine thick 1.4
+layer-cake : cake-round "Layer cake"
+  color pink+18  inside butter
+  plate: oval 98,34 white at 0,58 behind
+  layer: poly 1,18+i*20 -29,40+i*20 -29,46+i*20 1,24+i*20 crimson x 2 edge none
+  layer: poly 1,18+i*20 37,38+i*20 37,44+i*20 1,24+i*20 crimson x 2 edge none
+  dab: oval 9,7 white x 8 at 68*cos(i*40-230),20*sin(i*40-230)-2
+  cherry: oval 11 crimson at 0,-14 shine
+  stalk: line 0,-24 4,-36 16,-42 leaf 3
+muffin : group "Muffin"
+  @stand
+  case: case-paper blue high 58 w 46
+  top: blob 0,-112 34,-104 58,-76 56,-60 46,-52 0,-48 both brown+18 shaded
+  berry: oval 7 indigo x 9 at 40*cos(i*137.5)*sqrt((i+.4)/9),-78+26*sin(i*137.5)*sqrt((i+.4)/9) shine
+pretzel : lying "Pretzel"
+  back: limb 0,-6,27 -36,-48,23 -74,-34,25 -72,10,28 -30,50,31 30,50,31 72,10,28 74,-34,25 36,-48,23 0,-6,27 mix(brown;rust;.55)
+  arm: limb 0,-6,27 -20,18,20 -40,42,15 mix(brown;rust;.55)
+  arm: limb 14,-30,20 0,-6,27 20,18,20 40,42,15 mix(brown;rust;.55)
+  light: line -66,-34 -40,-46 -18,-28 mix(brown;rust;.4)+36 4
+  light: line 66,-34 40,-46 22,-36 mix(brown;rust;.4)+36 4
+  salt: box 8,7 white x 12 at 66*cos(i*30+8)*(1-.1*odd(i)),46*sin(i*30+8) turn i*40 thick 1.2
+rye-bread : loaf-round "Rye bread"
+  @stand
+  crust brown-4  high 78
+  body
+    no cut
+    mark crack: line -60,-26 -40,-40 -20,-26 0,-42 24,-28 50,-44 tan 3
+    mark crack: line -20,-26 -28,-6 tan 3 x 3 at i*24,odd(i)*-4
+    mark crack: line -40,-40 -34,-56 tan 3 x 3 at i*32,0
+sliced-bread : lying "Sliced bread"
+  loaf: blob -78,44! -84,-20 -84,-44 -66,-58 -30,-50 30,-34! 20,56! crust shaded
+  slice: slice at -2,8 size .84
+  slice: slice at 44,14 size .8 turn 6
+  slice: slice at 74,20 size .78 turn 12

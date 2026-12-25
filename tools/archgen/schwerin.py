@@ -61,7 +61,7 @@ def wing_upper(w):
                             "faces": {"0": [{"openings": win}], "1": [{"openings": []}], "2": [{"openings": {**win, "pattern": str(int(Li / 3.3) - 1)} if Li > 10 else []}], "3": [{"openings": []}]},
                             "at": [[0, EAVE, 0, 0]], "_about": f"the {w} wing's fifth storey, over the ring"})
     add(f"{w} top floor", {"type": "prism", "plan": {"points": [[r4(x), r4(z)] for x, z in pts]}, "height": 0.3, "flatRoof": True, "at": [[0, EAVE + UP - 0.3, 0, 0]]})
-for w in HIGH: wing_upper(w)
+for w in [w for w in WING if w in HIGH]: wing_upper(w)   # (in WING order: a set's order changes run to run)
 
 def wing_roof(w, form="mansard", pitch=62, cut=0.0, **kw):
     f = FACE[w]; a, b = f.at(0, -f.d / 2)

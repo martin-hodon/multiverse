@@ -1,0 +1,287 @@
+# THE SKY, by day and by night, and the heavenly bodies
+
+# ---- the sun
+sun : sun "Sun"
+sunrise : sea-scene "Sunrise"
+  air dawn  horizon 14
+  sun: half-sun at 0,14 under ground
+  glint: line -30+i*4,24+i*12 30-i*4,24+i*12 sun 4 x 5
+  arrow: arrow orange len 40 at 88,8 turn -90
+  gull: gull x 2 at -78+i*30,-40-i*12
+sunset : scene "Sunset"
+  air dusk  earth indigo-14  horizon 40
+  sun: half-sun ember+10 at -10,40 under ground
+  cloud: cloud lilac at -70,-46 size 1
+  cloud: cloud lilac-10 at 64,-60 size .8
+  hill: hill indigo x 3 at -90+i*90,52 size 1.1,.6 under ground
+  arrow: arrow red len 40 at 92,-24 turn 90
+sunbeam : scene "Sunbeam"
+  sun: sun at -44,-66 size 1.2
+  cloud: cloud at -4,-46 size 1.8
+  beam: poly -30+i*20,-26 -16+i*20,-26 -12+i*46,72 -52+i*46,72 sun x 4 at -10,0 edge none fade .3 under cloud
+  tree: tree-round at 74,66 size .9
+sunlight : scene "Sunlight"
+  sun: sun at 0,-44 size 1.9
+  ray: line 0,-60 0,-150 sun+10 5 around 10 by 0,0 at 0,-44 fade .49 under sun
+  flower: flower-far sun chocolate x 5 at -88+i*44,92+odd(i)*6-1 size 0.56
+solar-eclipse : view "Solar eclipse"
+  frame: box 240,200 night round 22
+  stars: stars 20
+  ray: leaf 66+26*odd(i),24 white around 14 by 26,0 edge none fade .25
+  corona: oval 66 white edge none fade .16
+  ring: oval 49 sun edge none
+  moon: oval 45 black at 2,1
+lunar-eclipse : night-scene "Lunar eclipse"
+  moon: moon-ball color rust+14 lit 1 at 0,-20 size 1.3
+  mark shadow: oval 60 black fade .25 at 34,20 on moon.disc
+solar-system : view "Solar system"
+  frame: box 240,200 space round 22
+  stars: stars 24
+  orbit: oval 36+i*28,18+i*15 none edge grey-10 thick 1.6 x 6 at -40,0
+  sun: oval 17 sun at -40,0
+  planet: oval 5 grey at -4,0
+  planet: oval 7 amber-10 at -76,27
+  planet: earth-ball at 45,15 size .2
+  planet: oval 6 red at -130,-34
+  planet: planet tan at 52,-51 size .42
+    mark band: bands walnut+30 4 on body
+  planet: saturn-ball at 92,56 size .36
+
+# ---- the moon
+moon : night-scene "Moon"
+  moon: moon-ball at 0,-34 size 1.2
+half-moon : night-scene "Half moon"
+  moon: moon-ball lit .5 at 0,-34 size 1.2
+crescent-moon : night-scene "Crescent moon"
+  moon: moon-ball lit .2 dark night+5 at 0,-34 size 1.2
+new-moon : night-scene "New moon"
+  @note the side turned to us is dark
+  moon: moon-ball lit 0 dark night+12 at 0,-34 size 1.2
+moonlight : night-scene "Moonlight"
+  earth deep_sea  horizon 10
+  moon: moon-ball at 10,-50 size .7
+  glow: oval 44 moon at 10,-50 edge none fade .06 under moon
+  glint: line -30+i*3,20+i*14 40-i*3,20+i*14 moon 4 x 6 fade .81
+  boat: sail hull walnut cloth grey at -62,34
+moonrise : night-scene "Moonrise"
+  moon: moon-ball at -40,30 size .9 under ground
+  tree: tree-fir conifer-14 x 5 at -106+i*22,48+8*odd(i) size .9
+  arrow: arrow moon len 48 at 58,16 turn -90
+moonset : night-scene "Moonset"
+  air navy+6
+  moon: moon-ball at 40,34 size .9 under ground
+  tree: tree-fir conifer-14 x 5 at 20+i*22,52+8*odd(i) size .9
+  arrow: arrow moon len 48 at -58,-34 turn 90
+
+# ---- stars
+bright-star : star "Star" 60 5 .45 sun shaded 10
+constellation : night-scene "Constellation"
+  @note the Plough, the best known part of the Great Bear
+  no ground star moon
+  small: stars 26 grey
+  line: line -96,-36! -56,-52! -22,-34! 12,-20! 22,24! 82,30! 90,-22! 12,-20! ice-10 2
+  star: star 11 5 .45 sun at -96,-36
+  star: star 11 5 .45 sun at -56,-52
+  star: star 11 5 .45 sun at -22,-34
+  star: star 9 5 .45 sun at 12,-20
+  star: star 11 5 .45 sun at 22,24
+  star: star 11 5 .45 sun at 82,30
+  star: star 11 5 .45 sun at 90,-22
+star-sign : group "Star signs"
+  @note the twelve signs of the zodiac
+  ring: oval 100 indigo edge gold thick 5
+  field: sector 92 30 indigo+12 x 6 spin 60 thick 1.2 edge gold
+  heart: oval 46 night edge gold thick 4
+  sign: text "♈︎" 27 gold at 18,-67
+  sign: text "♉︎" 27 gold at 49,-49
+  sign: text "♊︎" 27 gold at 67,-18
+  sign: text "♋︎" 27 gold at 67,18
+  sign: text "♌︎" 27 gold at 49,49
+  sign: text "♍︎" 27 gold at 18,67
+  sign: text "♎︎" 27 gold at -18,67
+  sign: text "♏︎" 27 gold at -49,49
+  sign: text "♐︎" 27 gold at -67,18
+  sign: text "♑︎" 27 gold at -67,-18
+  sign: text "♒︎" 27 gold at -49,-49
+  sign: text "♓︎" 27 gold at -18,-67
+  sun: sun gold size 1.1
+shooting-star : night-scene "Shooting star"
+  no moon
+  tail: leaf 130,12 sun fade .64 turn -28 fat .1 edge none at -30,0
+  tail: leaf 100,5 white turn -28 fat .1 edge none at -30,0
+  star: star 15 5 .45 sun turn -20 at -34,2
+starry-sky : night-scene "Starry sky"
+  no moon star
+  stars: stars 60 under ground
+  star: star 8 4 .3 white x 5 at -84+i*42,-56+odd(i)*46 edge none
+  tree: tree-fir conifer-14 x 6 at -104+i*30,46+8*odd(i) size .8
+milky-way : night-scene "Milky Way"
+  no moon star
+  band: limb -80,110,50 -20,20,60 30,-50,54 80,-120,46 lilac-26 edge none fade .25 under ground
+  band: limb -70,110,22 -14,20,30 34,-50,26 76,-120,20 lilac edge none fade .36 under ground
+  dust: limb -60,100,6 -20,40,10 10,-10,8 50,-70,5 night edge none fade .36 under ground
+  stars: stars 70 under ground
+  person: person at 66,62 size .3 cloth red
+planet : saturn-ball "Planet"
+  turn -14
+observatory : night-scene "Observatory"
+  no moon
+  base: box 96,54 white at -10,34
+  dome: sector 54 180 180 silver at -10,10
+  slit: poly -8,12 10,12 40,-40 24,-46 black
+  tube: limb 0,-6,18 38,-54,20 steel flat
+  door: box 16,28 navy at -10,47
+  window: box 12,12 sun x 2 at -42+i*64,34
+
+# ---- planets
+mercury : planet "Mercury"
+  color grey+6
+  mark crater: craters grey-14 on body
+venus : planet "Venus"
+  color straw+10
+  mark cloud: limb -46,-24+i*16 -10,-18+i*16 20,-28+i*16 46,-18+i*16 cream wide 7-odd(i)*3 x 4 on body
+earth : earth-ball "Earth"
+mars : planet "Mars"
+  color rust+12
+  mark plain: blob -30,-6 -8,-14 18,-4 32,4 10,12 -14,8 rust-10 on body
+  mark plain: blob -20,20 4,18 20,26 0,32 rust-6 on body
+  mark cap: oval 14,5 snow at 0,-39 on body
+  mark crater: oval 4,3 rust-6 x 3 at -18+i*17,-24+odd(i)*8 on body
+jupiter : planet "Jupiter"
+  color tan+22
+  mark band: box 90,5+odd(i)*4 rust+20 x 5 at 0,-28+i*14 on body
+  mark spot: oval 10,6 rust at 14,16 on body
+saturn : saturn-ball "Saturn"
+uranus : planet "Uranus"
+  color turquoise+30
+  mark band: bands turquoise+22 3 .4 on body
+  ring: oval 12,58 none edge grey+20 thick 2 turn 8 behind
+  half: arc 12,58 180 90 grey+20 2 turn 8
+neptune : planet "Neptune"
+  color blue
+  mark band: bands blue-8 4 .4 on body
+  mark spot: oval 9,5 navy at -10,6 on body
+  mark cloud: line -4,-16 8,-18 18,-14 white 2.6 on body
+dwarf-planet : planet "Dwarf planet"
+  @note Pluto, with its pale heart, beside its moon Charon
+  color sandstone+8
+  mark heart: blob -2,30! -22,8 -18,-6 -4,-2 0,4! 6,-6 20,-4 18,10 cream on body
+  mark patch: blob -40,0 -26,4 -24,18 -36,30 rust-10 on body
+  moon: oval 13 grey at 58,-30
+celestial-body : view "Heavenly bodies"
+  frame: box 240,200 space round 22
+  stars: stars 26
+  sun: sun at -66,-46 size 1.4
+  planet: saturn-ball at 46,-34 size .7
+  earth: earth-ball at -44,50 size .8
+  moon: moon-ball at 24,42 size .3
+  comet: comet-shape at 62,72 size .4
+comet : night-scene "Comet"
+  no moon ground
+  comet: comet-shape at -44,24
+meteor : night-scene "Meteor"
+  no moon
+  tail: leaf 130,34 flame turn -42 fat .14 at -34,8 edge none
+  tail: leaf 90,20 sun turn -42 fat .14 at -34,8 edge none
+  body: rock rust-10 at -32,20 size .55 turn -30
+meteorite : scene "Meteorite"
+  earth sand-8  horizon -20
+  rim: oval 88,40 sand-22 at 0,38
+  mark deep: oval 74,30 sand-36 at 0,44
+  stone: rock iron at 0,56 size 1.2
+  smoke: smoke-curl smoke-10 wide 6 x 3 at -20+i*20-3.3,0 size 0.767
+asteroid : view "Asteroid"
+  frame: box 240,200 space round 22
+  stars: stars 26
+  body: blob -64,10 -50,-34 -10,-44 30,-52 66,-20 56,24 20,40 -30,48 stone-12 rough 3,14
+  mark crater: craters stone-26 size 1.4
+  mark shade: blob 30,-60 80,-40 80,60 -20,60 40,20 black fade .09
+  small: rock stone-12 at 86,-56 size .3
+  small: rock stone-12 at -88,70 size .4
+galaxy : view "Galaxy"
+  frame: box 240,200 space round 22
+  stars: stars 30
+  disc: group size 1,.62 turn -18
+    glow: oval 96 indigo fade .25 edge none
+    arm: limb 14,0,24 46,34,26 6,72,20 -52,60,12 -88,10,3 lilac-10 edge none fade .64 around 2 by 0,0
+    arm: limb 14,0,10 46,34,11 6,72,8 -52,60,4 lilac+22 edge none around 2 by 0,0
+    dot: star 3 5 .5 white x 24 at (24+i*2.8)*cos(i*50),(24+i*2.8)*sin(i*50) edge none
+    heart: oval 24 moon edge none
+    heart: oval 14 white edge none
+orbit : view "Orbit"
+  frame: box 240,200 space round 22
+  stars: stars 22
+  back: arc 96,38 180 180 white 2.6
+  earth: earth-ball at 0,0 size 1.2
+  front: arc 96,38 180 0 white 2.6
+  moon: moon-ball at 76,24 size .34
+  arrow: arrow white len 26 w 6 at -44,34 turn 190
+universe : view "Universe"
+  frame: box 240,200 space round 22
+  cloud: oval 60,34 violet fade .25 at -50,-40 edge none turn -20
+  cloud: oval 50,30 teal fade .12 at 60,40 edge none turn 20
+  stars: stars 60
+  galaxy: small-galaxy at 56,-44
+  galaxy: small-galaxy at -66,44 size .7 turn 60
+  star: star 9 4 .25 white x 4 at -90+i*56,-70+odd(i)*96 edge none
+  planet: saturn-ball at 10,24 size .4 turn -14
+supernova : view "Supernova"
+  frame: box 240,200 space round 22
+  stars: stars 26
+  shell: oval 78 magenta fade .12 edge none scallop 6,16
+  shell: oval 60 flame fade .25 edge none scallop 6,14
+  ray: leaf 60+26*odd(i),12 sun around 16 by 10,0 edge none
+  core: star 40 8 .5 white edge none
+
+# ---- the sky by day
+sky : view "Sky"
+  frame: box 240,200 day round 22
+  cloud: cloud at -52,-40 size 1.4
+  cloud: cloud at 60,-4 size 1.2
+  cloud: cloud at -44,56 size 1
+  gull: gull x 3 at 10+i*24,-70+odd(i)*14
+horizon : sea-scene "Horizon"
+  horizon 6
+  boat: sail at -58,8 size .6
+  line: line -130,6 130,6 red 5
+  arrow: arrow len 52 at 60,-56 turn 90
+zenith : scene "Zenith"
+  @note the point of the sky right above us
+  dome: arc 100,130 180 180 navy 3
+  line: line 0,66 0,-54 red 2.6
+  point: oval 7 red at 0,-64
+  person: person at 0,70 size .3
+dawn : scene "Dawn"
+  air navy+24  earth forest-14  horizon 40
+  glow: oval 150,46 dawn at 0,44 under ground edge none
+  glow: oval 100,22 sun+10 at 0,44 under ground edge none
+  star: star 6 5 .42 white at 72,-66 edge none
+  rooster-post: cabin at -50,54 size .4
+  cloud: cloud navy+36 at -40,-46 size .9
+dusk : scene "Dusk"
+  air indigo+10  earth night+4  horizon 44
+  glow: oval 160,60 dusk at 0,54 under ground edge none
+  moon: moon-ball lit .22 at 70,-56 size .36
+  star: star 3 5 .42 white x 8 at -100+i*24,-84+rnd(i)*44 edge none
+  tree: tree-bare night+4 at -76,52 size 1.2
+  lamp: line 40,54 40,4 night+4 4
+  light: oval 12 sun at 40,-2 edge none
+  glow: oval 24 sun at 40,-2 edge none fade .09
+  house: cabin night+14 roofs night+4 pane sun at -8,56 size .4
+atmosphere : view "Atmosphere"
+  @note the layers of air round the Earth
+  frame: box 240,200 space round 22
+  stars: stars 20
+  layer: oval 150-i*17 mix(night;day;.25+i*.25) at 0,120 x 4 edge none
+  earth: oval 88 meadow at 0,120
+  mark sea: blob -60,40 -20,34 0,50 -30,80 sea
+  mark sea: blob 20,36 60,50 80,90 30,90 sea
+  cloud: cloud at -24,22 size .4
+  cloud: cloud at 34,28 size .4
+  plane: gull white at 0,6
+northern-lights : night-scene "Northern lights"
+  no moon
+  earth snow-6
+  curtain: aurora at 0,-10
+  tree: tree-fir conifer-10 x 6 at -104+i*20,50+8*odd(i) size 1
+  cabin: cabin roofs snow at 60,60 size .32

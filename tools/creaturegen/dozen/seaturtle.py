@@ -73,7 +73,9 @@ flip("hindFlipper", "legHL", root=[(-0.20, 0.20), (-0.34, 0.20)],
      te=[(-0.37, 0.25), (-0.42, 0.29), (-0.46, 0.34), (-0.47, 0.40)],
      y=hy, thick=0.02, swell=[0.04, 0.12, 0.5])
 for p in d["parts"]:
-    if p["id"].startswith("legF"): p["anim"] = {"axis": "x", "deg": 22, "speed": 0.6, "phase": 0.0}   # (the flippers beat up and down together)
+    # (the flippers beat up and down together: turned about x, the right one's degrees mirrored -- 2026-12-19, both +22 had
+    #  one flipper up as the other went down, the turtle rocking like a seesaw)
+    if p["id"].startswith("legF"): p["anim"] = {"axis": "x", "deg": 22 if p["id"].endswith("L") else -22, "speed": 0.6, "phase": 0.0}
     if p["id"].startswith("legH"): p["anim"] = {"axis": "z", "deg": 10, "speed": 0.6, "phase": 3.1416}
 recolor(d, shell="#5a5a3a", shell2="#6a6a44", seam="#2e2e1c", streak="#8c8c5c", plastron="#d8d0a8", skin="#6e7a5a", chin="#a8b088", yellow="#9aa86a", red="#6e7a5a", beak="#3a3a2a", claw="#2a2618", eye="#3a3020")
 d["coats"] = [{"name": "green turtle"}, {"name": "green turtle"},

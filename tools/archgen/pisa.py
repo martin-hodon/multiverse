@@ -12,9 +12,9 @@
 #   West is +z (the cathedral's front looks that way), south is +x: the tower stands behind the apse on the south side, leaning away from the church.
 #   Numbers are worked here and written as numbers.
 import os, json, math
+from kit import parts_build, write_json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 comp = lambda use, params, at, **kw: {"type": "component", "use": use, "params": params, "at": at, **kw}
 r4 = lambda v: round(v, 4)
 Q = math.pi / 2
@@ -209,5 +209,5 @@ fin = {"name": "Pisa", "building": "architecture/pisa",
                  {"surface": "floor", "pattern": "stone/marble", "palette": "carrara"},
                  {"surface": "wall", "side": "in", "pattern": "stone/plaster", "palette": "plaster-white"}] + bands +
                 [{"pattern": "stone/marble", "palette": "carrara"}]}
-open(os.path.join(ROOT, "assets", "finishes", "pisa.json"), "w").write(json.dumps(fin, indent=1) + "\n")
+write_json(os.path.join("assets", "finishes", "pisa.json"), fin)
 print("pisa:", len(parts), "parts; top offset", round(chain[-1][0], 2), "height", round(chain[-1][1], 2))

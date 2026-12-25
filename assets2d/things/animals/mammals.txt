@@ -1,0 +1,1747 @@
+# MAMMALS, side on, facing right. Kinds: parts/animal.txt (beast and its families), parts/beasts.txt
+
+# ================================================ HORSES ================================================
+horse : equine "Horse"
+  @note a bay: red-brown with black mane, tail and lower legs
+  @3d creatures/mammals/horse
+  coat rust-6  mane black  sock black
+donkey : equine "Donkey"
+  @3d creatures/mammals/donkey
+  long 112  leg 48  coat taupe+8  mane umber-10
+  neck 34,-4,42 60,-46,24
+  head muzzle white long 44 r 14
+  head.eye ring white
+  head.ear-near len 36 w 13 at -5,-8
+  head.ear-far len 36 w 13
+  mane: mane-upright from 26,-28 to 54,-62 under skin
+  mark cross: limb 24,-40,6 22,4,2 umber on trunk
+  tail: tail-thin tuft umber-10 len 52
+pony : equine "Shetland pony"
+  @3d creatures/mammals/pony
+  long 112  deep 54  leg 34  limb 21  coat brown  sock brown-34
+  neck 32,-6,50 56,-40,30
+  head r 15 long 36 turn 38
+  mane: mane-horse mane black from 12,-28 to 50,-60 size 1.1,1.25
+  forelock: leaf 26,10 black blunt x 2 at head by -2+i*3,-12 turn 24+i*16
+  tail size 1.4,1.05
+zebra : equine "Plains zebra"
+  @3d creatures/mammals/zebra
+  coat white  mane black  hoof black  deep 50
+  mark side-stripes: limb 0,-30+max(0;2-i)*11,6 2,2,5.4 -2,30,1.6 black x 8 at 46-i*9.4,0 edge none on skin
+  mark rump-stripes: limb -66,20-i*8,3 -44,14-i*9,5.4 -26,-6-i*6,5 -24+i*2,-34,4 black x 4 edge none on skin
+  mark neck-stripes: line -22,-12 22,16 black 5 x 5 at 38+i*8,-17-i*11 on neck
+  leg-back
+    mark bars: leg-bars black 7 .36 on leg
+  leg-front
+    mark bars: leg-bars black 7 .36 on leg
+  head
+    mark face: line 4+i*7,-14 1+i*7,12 black 2.6 x 4 on jaw
+    mark cheek: line -12+i*6,-16 -8+i*6,16 black 2.6 x 3 on skull
+    mark nose: oval 13,12 black at 45,4 on jaw
+    eye ring white
+  mane: mane-upright mane black high 12 from 22,-26 to 62,-62
+    mark band: box 5,40 white x 6 at 6+i*10,-4 turn 8 on hair
+  tail: tail-thin tuft black len 54
+quagga : zebra "Quagga"
+  @note extinct (South Africa, 1883): a plains zebra half-striped
+  @3d creatures/mammals/quagga
+  coat mix(tan;brown;.45)
+  no rump-stripes
+  mane mane umber
+    band color cream-4
+  mark belly-white: oval 60,14 cream at 0,26 on trunk
+  side-stripes color cream-4 x 5 at 46-i*9.4,-8
+  neck-stripes color cream-4
+  leg-back sock cream
+  leg-front sock cream
+  leg-back.bars color cream
+  leg-front.bars color cream
+  head.face color cream-4
+  head.cheek color cream-4
+# ================================================ CATTLE ================================================
+cow : bovine "Cow"
+  @3d creatures/mammals/cow
+  coat white  hoof black
+  mark patch: blob -58,-32 -22,-40 -14,-4 -40,12 -62,4 black on skin
+  mark patch: blob 6,-40 42,-46 40,-8 14,4 black on skin
+  head
+    mark patch: oval 15,20 black at -6,-6 on skull
+  udder: udder at -22,38 under skin
+ox : bovine "Ox"
+  @note a working ox
+  @3d creatures/mammals/ox
+  coat rust-10  deep 66
+  neck 40,-8,60 78,-28,38
+  mark ruff: blob 46,-80 110,-70 90,10 60,30 44,4 rust-26 on skin
+  head r 17 muzzle beige coat rust-26
+  no horn
+  horns: horn-cow len 34 w 9 horn cream x 2 at head.horns by 8-i*8,0 turn -28-i*8 tone i*16-16
+aurochs : bovine "Aurochs"
+  @note extinct (1627): the wild ancestor of cattle; the black bull with its pale eel stripe
+  @3d creatures/mammals/aurochs
+  coat sable-8  deep 68  leg 46  hump .12
+  neck 40,-10,64 80,-34,40
+  head muzzle ivory-10 r 17
+  mark eel-stripe: line -64,-22 -34,-36 0,-34 34,-44 60,-50 beige 7 on trunk
+  no horn
+  horns: horn-cow len 46 w 9 horn cream x 2 at head.horns by 8-i*8,0 turn -30-i*8 tone i*16-16
+african-buffalo : buffalo "African buffalo"
+  @3d creatures/mammals/african-buffalo
+  coat sable+4  deep 68
+  neck 42,-6,60 80,-20,40
+  head r 18 muzzle black-20 turn 42
+  head.ear-near: ear-flop len 24 w 13 at -10,4 turn 140
+  horns len 38 w 17 dip .5 horn grey
+water-buffalo : buffalo "Water buffalo"
+  @3d creatures/mammals/water-buffalo
+  coat mix(slate;umber;.4)-32  sock grey-14  deep 64
+  head r 16 long 42 turn 30 muzzle grey-30
+  horns: horn-ringed len 54 w 13 curl 1.7 horn grey-26 turn -34
+yak : buffalo "Yak"
+  @3d creatures/mammals/yak
+  coat sable  hump .55  deep 58  leg 36
+  neck 42,-14,56 76,-24,38
+  head muzzle grey turn 44 r 16 long 32
+  horns: horn-cow len 46 w 9 horn cream turn -30
+  skin.hair: hair-skirt w 122 high 34 n 11 at 0,16 melt
+  tail tuft black len 50 w 14
+muskox : buffalo "Muskox"
+  @3d creatures/mammals/muskox
+  coat brown-30  hump .12  deep 74  leg 24  sock beige  limb 20
+  neck 40,-4,60 70,-6,44
+  head muzzle none turn 58 r 18 long 26 snout 18
+  mark saddle: oval 24,12 tan-6 at -6,-34 on trunk
+  skin.hair: hair-skirt w 130 high 46 n 12 at 2,14 melt
+  horns len 34 w 15 dip .8 horn cream-10
+bison : bison-like "American bison"
+  @3d creatures/mammals/bison
+steppe-bison : bison-like "Steppe bison"
+  @note extinct (Ice Age Eurasia and North America): Bison priscus, of the cave paintings
+  @3d creatures/mammals/steppe-bison
+  coat rust-30  ruff rust+4  hump .72
+  no horn
+  horns: horn-cow len 38 w 8 horn black x 2 at head.horns by 8-i*8,0 turn -40-i*8 tone i*16-16
+wildebeest : buffalo "Blue wildebeest"
+  @3d creatures/mammals/wildebeest
+  coat mix(slate;taupe;.45)-6  long 108  deep 48  leg 56  limb 17  w 7.5  hump .22  drop .06
+  neck 38,-12,44 66,-34,28
+  head turn 50 r 14 long 44 snout 16 muzzle black
+  mark flank: wedges slate-34 6 .7 3 on trunk
+  horns len 32 w 9 dip .1 horn black
+  mane: mane-upright mane black high 8 from 12,-40 to 52,-46 under skin
+  beard: leaf 36,16 black shaggy 4,12 at 62,-22 turn 86 under skin
+  tail tuft black len 58
+# ================================================ SHEEP AND GOATS ================================================
+goat : goat-kin "Goat"
+  @note a white billy: beard, short swept-back horns, drooping ears
+  @3d creatures/mammals/goat
+  coat white  hoof black
+  horns len 30 w 7 curl 1.3 horn slate rings 5
+  beard: beard-goat at head.tip by -14,3
+  tail turn 50
+ibex : goat-kin "Alpine ibex"
+  @3d creatures/mammals/ibex
+  coat mix(tan;grey-30;.55)  sock brown-40  deep 52
+  mark flank-line: limb -44,16,5 0,18,8 44,14,5 brown-30 on trunk
+  horns len 72 w 13 curl 1.25 rings 11 horn mix(beige;taupe;.5)
+  beard: beard-goat at head.tip by -14,3 coat brown-30 len 13
+chamois : goat-kin "Chamois"
+  @3d creatures/mammals/chamois
+  coat brown-22  sock black  leg 48  deep 42
+  neck 30,-6,34 54,-46,20
+  head coat cream turn 30
+    mark cheek: limb -4,-5,8 14,-1,8 34,6,5 black on jaw
+  head.ear-near: ear at -6,-8 turn -140 coat brown-20
+  mark throat: oval 9,20 tan at 58,-28 on neck
+  horns: horn-hook horn black len 34 turn 2-i*8
+sheep : caprine "Sheep"
+  @note a domestic ewe
+  @3d creatures/mammals/sheep
+  coat black+6  deep 58  leg 34
+  fleece: blob 50,-26 0,-40 -50,-30 -62,2 -46,26 0,32 48,26 62,-4 cream scallop 6,20 over skin
+    mark curl: arc 5 250 -20 cream-22 1.6 x 14 at -48+mod(i;5)*22+floor(i/5)*8,-24+floor(i/5)*20+odd(i)*7
+  cap: blob -18,2 -14,-12 0,-19 12,-13 6,-6 -6,-3 cream scallop 2,9 at head
+  head.ear-near turn 170 at -6,-2
+ram : sheep "Ram"
+  @note a domestic sheep ram
+  @3d creatures/mammals/ram
+  coat beige
+  no cap
+  sock brown-20
+  head r 14 long 30
+  head.ear-near: none
+  horns: horn-ram horn sand-14 at head by -4,2 level
+# ================================================ DEER ================================================
+deer : cervine "Red deer"
+  @3d creatures/mammals/deer
+  coat rust-4  belly rust+16  deep 46  long 118  leg 52  limb 17
+  mark collar: blob 40,-10 40,-44 60,-64 70,-40 56,-6 rust-26 on neck
+  mark rump-patch: oval 11,14 cream at -48,-8 on skin
+  antlers: antler len 66 n 5 w 7 x 2 at head.horns by 6-i*6,0 turn 4-i*22 tone i*18-18
+reindeer : cervine "Reindeer"
+  @3d creatures/mammals/reindeer
+  coat mix(brown;taupe;.6)  deep 48  leg 46  long 116   belly cream  hoof black
+  neck 36,-4,40 62,-36,24
+  head r 13 long 32 snout 13
+  mark ruff: blob 44,30 40,-10 58,-40 84,-22 70,10 cream on skin
+  mark rump-patch: oval 9,13 white at -48,-8 on skin
+  antlers: antler-reindeer len 70 w 7 x 2 at head.horns by 7-i*7,0 turn 6-i*12 tone i*18-18
+moose : cervine "Moose"
+  @3d creatures/mammals/moose
+  coat brown-30  long 112  deep 56  leg 66  limb 19  w 8  hump .16  drop .04  sock tan-24
+  neck 40,-10,52 70,-34,32
+  head r 15 long 46 snout 21 turn 32 drop 6
+  head.ear-near len 20 w 9 turn 200
+  head.ear-far: none
+  antlers: antler-moose x 2 at head.horns by 10-i*10,0 turn 8-i*8 tone i*16-16 under skin
+  bell: leaf 24,10 brown-34 blunt at 80,-10 turn 88 under skin
+giant-elk : moose "Giant elk"
+  @note extinct (Pleistocene Eurasia): Megaloceros, the 'Irish elk', with the widest antlers of any deer
+  @3d creatures/mammals/giant-elk
+  coat fawn-24  belly none  sock none  leg 60  hump .16
+  neck 38,-8,44 66,-44,26
+  head long 36 snout 14 r 13 turn 24
+  mark collar: blob 36,30 34,-14 60,-70 90,-40 70,10 brown-20 on neck
+  mark rump-patch: oval 10,14 cream at -54,-8 on skin
+  antlers len 112 w 9
+  no bell
+# ================================================ ANTELOPES ================================================
+addax : antelope "Addax"
+  @3d creatures/mammals/addax
+  coat ivory  hoof black  deep 42  belly white  limb 17  w 7  long 112
+  mark ruff: blob 30,-60 48,-76 76,-64 74,-30 56,-24 44,-40 taupe on skin
+  head muzzle white
+    mark cap: oval 14,13 brown-20 at -1,-6 on skull
+    mark patch: line 13,-14 19,12 brown-14 6 on jaw
+  horns: horn-spiral len 84 wave 6 w 7 horn tan-16
+  tail: tail-thin tuft black len 42 w 4
+cervicapra : antelope "Blackbuck"
+  @note Antilope cervicapra, the male: black above, white below, corkscrew horns
+  @3d creatures/mammals/cervicapra
+  coat black+4  belly white  hoof black
+  mark legs-white: box 130,60 white at 0,48 on skin
+  leg-back coat black+4 sock white
+  leg-front coat black+4 sock white
+  far-back coat ivory
+  far-front coat ivory
+  head
+    mark chin: limb 10,12,8 34,12,8 white on jaw
+    eye ring white
+  horns: horn-spiral len 62 wave 5 w 5 turn 36-i*14
+  tail coat black
+eland : bovine "Common eland"
+  @3d creatures/mammals/eland
+  coat tan  long 118  leg 50  limb 19  w 9  hump .12
+  neck 40,-6,52 70,-38,28
+  head r 13 long 36 snout 14 muzzle none turn 32
+  mark lines: line 0,-26 -3,10 cream 2 x 7 at -20+i*9,0 on trunk
+  dewlap: blob 60,-34 76,-10 66,14 50,20 44,0 tan-8 under skin
+  tuft: leaf 14,8 brown-30 at head turn 210 by 12,-10
+  no horn
+  horns: horn-spiral len 52 wave 2.4 w 7 horn brown-34 x 2 at head.horns by 6-i*6,0 turn -4-i*10 tone i*16-16
+  tail tuft black
+gerenuk : antelope "Gerenuk"
+  @3d creatures/mammals/gerenuk
+  coat tan+6  belly cream  leg 76  deep 32  limb 14  w 5.6  long 100
+  mark saddle: blob 60,-30 0,-7 -60,-5 -60,-40 60,-60 rust+2 on trunk
+  neck 32,-4,24 45,-50,12 54,-118,10
+  mark throat: line 50,-104 54,-50 50,-10 cream 6 on neck
+  head r 10 long 27 snout 8 muzzle cream
+  head.ear-near len 25 w 12
+  head.ear-far len 25 w 12
+  head.eye ring white
+  horns: horn-lyre len 38 w 7
+  tail: tail-thin tuft sable len 24 w 3
+greater-kudu : antelope "Greater kudu"
+  @3d creatures/mammals/greater-kudu
+  coat taupe+6  deep 44  leg 64  hump .08
+  neck 36,-2,38 62,-52,20
+  mark lines: line 0,-24 -2,12 cream 2 x 8 at -34+i*9,0 on trunk
+  head
+    mark chevron: line 14,-13 18,2 white 3 on jaw
+  head.ear-near len 24 w 14
+  horns: horn-spiral len 74 wave 9 w 7 horn brown-10
+  fringe: leaf 44,12 brown-30 shaggy 3,12 at 70,-48 turn 118 under skin
+  tail: tail-thin tuft black len 36 w 4
+impala : antelope "Impala"
+  @3d creatures/mammals/impala
+  coat mix(rust;fawn;.45)  belly white
+  mark flank: box 120,14 fawn+20 at 0,8 on trunk
+  mark thigh-line: line -52,-16 -48,14 black 3 on skin
+  leg-back.sock-tuft: oval 4,5 black at -3,68
+  head.eye ring white
+  horns: horn-lyre len 58
+  tail coat black
+oryx : antelope "Gemsbok"
+  @note the South African oryx
+  @3d creatures/mammals/oryx
+  coat taupe+34  belly white  deep 46  leg 54  limb 18  hoof black
+  neck 34,-4,42 60,-44,24
+  mark flank-line: limb -50,8,3 0,10,9 50,12,7 black on trunk
+  mark throat: line 40,20 62,-12 78,-40 black 5 on neck
+  leg-back sock white
+    mark band: box 40,14 black at 0,34 on leg
+  leg-front sock white
+    mark band: box 40,12 black at 0,34 on leg
+  head coat white
+    mark blaze: limb 24,-12,9 27,10,6 black on jaw
+    mark cheek: limb 8,-14,7 11,16,5 black on skull
+  horns: horn-ringed len 86 w 6 curl .35 horn black+16 rings 8 turn 8-i*8
+  tail: tail-hair mane black len 44
+okapi : antelope "Okapi"
+  @3d creatures/mammals/okapi
+  coat mix(wine;umber;.6)-24  hoof black  deep 46  leg 64  hump .14  drop .06  limb 18  w 7.5
+  neck 34,-8,38 60,-60,22
+  leg-back sock ivory
+    mark bars: leg-bars white 6 .2 on leg
+  leg-front sock ivory
+    mark bars: leg-bars white 5 .3 on leg
+  mark rump-bars: line -70,-8+i*8 -30+i*3,-4+i*8 white 3.4 x 5 on trunk
+  head coat ivory-8 long 34 snout 13
+    mark nose: oval 11,12 brown-30 at 36,3 on jaw
+  head.ear-near len 24 w 15 coat brown-20
+  head.ear-far len 24 w 15 coat brown-20
+  horns: horn len 11 w 5 curl .4 horn brown-20
+  tail: tail-thin tuft black len 40 w 4
+pronghorn : antelope "Pronghorn"
+  @3d creatures/mammals/pronghorn
+  coat tan-6  belly white  hoof black  deep 42
+  mark rump-patch: oval 14,18 white at -48,-6 on skin
+  mark throat: line 40,-26+i*12 80,-22+i*12 white 5 x 2 on neck
+  mark throat: oval 8,20 white at 52,8 on skin
+  head
+    mark nose: limb 20,-3,12 40,0,14 black on jaw
+    mark cheek: oval 7,6 black at 2,9 on skull
+  horns: horn-prong turn 2-i*12
+  tail coat white
+sable-antelope : antelope "Sable antelope"
+  @3d creatures/mammals/sable-antelope
+  coat black+2  belly white  deep 46  limb 18  hoof black
+  neck 36,-4,42 62,-46,24
+  head
+    mark stripe: line 8,-8 34,-4 white 4 on jaw
+    mark cheek: limb 0,10,8 30,12,7 white on jaw
+  head.ear-near coat rust
+  horns: horn-ringed len 76 w 11 curl 1.3 rings 12 horn black+14 turn -4-i*8
+  mane: mane-upright from 22,-22 to 56,-60 under skin
+  tail: tail-hair mane black len 40
+saiga : antelope "Saiga antelope"
+  @3d creatures/mammals/saiga
+  coat tan+4  belly cream  leg 46  deep 42
+  neck 30,-6,34 54,-36,20
+  head turn 24 r 12 long 24 snout 14 tone 0
+  nose: limb 0,-8,13 10,2,15 8,14,13 tan-4 at head.tip by -8,-2 level
+    mark crease: line -6,-4 10,-3 tan-26 1.4 x 3 at 0,i*6
+  nostril: oval 3,2 brown-30 at nose.tip by -2,0
+  horns: horn-ringed len 38 w 6 curl .4 rings 7 horn tan
+springbok : antelope "Springbok"
+  @note shown pronking: leaping stiff-legged, back arched, the white crest raised
+  @3d creatures/mammals/springbok
+  @stand no
+  coat fawn  belly white  hoof black  leg 46
+  neck 34,-4,30 58,-44,16
+  mark side-band: limb -48,6,8 0,8,10 46,12,8 brown-10 on trunk
+  crest: mane-upright mane white high 18 from -52,-10 to -6,-16 under skin
+  head coat white
+    mark cheek: line 6,0 34,6 brown-10 3 on jaw
+  horns: horn-lyre len 30 w 6
+  shade: oval 60,7 grey+30 edge none at 0,100 fade .36
+# ================================================ LONG NECKS ================================================
+giraffe : hoofed "Giraffe"
+  @3d creatures/mammals/giraffe
+  coat ivory-8  hoof brown-20  long 108  deep 50  leg 76  limb 18  w 7.5  hump .2  drop .16  tuck .16
+  neck 38,-12,44 62,-64,26 82,-116,18
+  mark patches: patches rust 3 4 on trunk
+  mark neck-patches: patches rust 7 3 on neck
+
+  head turn 26 r 12 long 32 snout 13 drop 4
+  head.ear-near len 16 w 8 turn -160
+  head.ear-far: none
+  ossicone: limb 0,2,5 -1,-13,5 rust-10 x 2 at head.horns by 8-i*8,2 level
+  knob: oval 4.4 black x 2 at head.horns by 7-i*8,-12 level
+  mane: mane-upright mane rust-20 high 8 from 18,-36 to 70,-126 under skin
+  tail tuft black len 48 w 4
+camel : camel-like "Dromedary camel"
+  @3d creatures/mammals/camel
+  hump-top: blob -46,-6 -28,-34 -4,-62 20,-36 40,-8 0,6 coat under skin
+bactrian : camel-like "Bactrian camel"
+  @3d creatures/mammals/bactrian
+  coat mix(brown;fawn;.5)
+  humps: blob -22,10! -16,-16 -6,-30 4,-30 14,-14 20,10! coat x 2 at -26+i*42,-22 under skin
+  tufts: blob -12,2 -8,-12 4,-14 12,2! 6,-2 0,5! -6,-1 brown-20 x 2 at -27+i*42,-44
+  ruff: blob 70,-52 86,-46 86,-10 78,6! 74,-4 70,4! 66,-14 brown-20 shaggy 3,12
+  crown: oval 9,6 brown-20 at head by -4,-9
+llama : camel-like "Llama"
+  @3d creatures/mammals/llama
+  coat white  deep 46  hoof black  leg 52
+  neck 38,-10,34 52,-44,22 58,-94,17
+  trunk scallop 3,26
+  mark patch: oval 22,22 rust-14 at -26,-14 on trunk
+  mark neck-brown: blob 30,-30 80,-30 100,-140 40,-140 rust-14 on skin
+  head coat rust-14
+  head.ear-near: ear len 22 w 9
+  head.ear-far: ear len 22 w 9
+  tail: tail-stub len 22 coat white
+macrauchenia : camel-like "Macrauchenia"
+  @note extinct (South America, to the end of the Ice Age): a litoptern
+  @3d creatures/mammals/macrauchenia
+  coat taupe-4  hump .1
+  neck 38,-10,38 56,-44,24 70,-96,18
+  head r 12 long 22 snout 12
+  trunk-nose: limb 0,0,12 10,8,10 12,24,8 coat at head.tip by -8,-2 level
+  tail tuft none
+# ================================================ PIGS ================================================
+pig : porcine "Pig"
+  @3d creatures/mammals/pig
+  coat mix(pink;flesh;.85)+36  hoof flesh-20
+boar : swine "Wild boar"
+  @3d creatures/mammals/boar
+  mane black  coat umber-8
+  bristles high 16 teeth 5,13
+  head.ear-near turn -80
+  head.ear-far turn -66
+  tusk: tusk len 15 at head.tip by -8,8
+babirusa : swine "Babirusa"
+  @3d creatures/mammals/babirusa
+  coat taupe+4  leg 40  deep 50
+  no bristles
+  tusk: horn len 34 w 5 curl 1.1 horn ivory x 2 at head by 32-i*8,-2 level
+  low-tusk: tusk len 16 at head.tip by -8,7
+warthog : swine "Common warthog"
+  @3d creatures/mammals/warthog
+  coat taupe+4  leg 34  deep 50
+  bristles mane umber high 14 teeth 4,12
+  head long 50 snout 16
+  wart: oval 5,4 grey-22 at head by 16,12
+  tusk: limb 0,0,8 14,2,7 14,-20,1 ivory x 2 at head.tip by -12-i*4,6 level
+  whisker: leaf 20,10 ivory-20 shaggy 3,9 at head by 6,12 turn 80 under skin
+  tail: tail-switch tuft black len 40 w 4
+entelodon : swine "Entelodon"
+  @note extinct (Oligocene-Miocene): an entelodont, the 'hell pig' -- not a true pig
+  @3d creatures/mammals/entelodon
+  coat umber  long 118  deep 58  leg 50  limb 21  w 9  hump .22  drop .06
+  neck 42,-12,54 72,-22,38
+  head r 19 long 58 snout 16 turn 22
+  no bristles
+  flange: leaf 18,12 brown-24 at head by 12,10 turn 80 blunt
+  flange-low: leaf 13,9 brown-24 at head by 34,12 turn 84 blunt
+  fang: limb 0,0,4 1,8,1 ivory x 3 at head by 48+i*5,12-i
+
+# ================================================ CATS ================================================
+cat : cat-like "Cat"
+  @note a ginger tabby, the coat the 3-D model's first
+  @3d creatures/mammals/cat
+  coat orange  belly cream  iris lime-10  long 92  deep 34  leg 36  limb 14  w 9
+  neck 28,-4,26 48,-24,22
+  mark tabby: wedges orange-34 8 .7 5 wide 88 high 36 cx -2 cy 0 on skin
+  leg-back
+    mark bars: leg-bars orange-34 5 .3 .35 on leg
+  leg-front
+    mark bars: leg-bars orange-34 5 .3 .35 on leg
+  head long 12 muzzle cream
+    mark brow: line -8+i*5,-18 -7+i*5,-9 orange-34 2.4 x 3 on skull
+  head.eye: eye-wide 4.6
+  tail: tail-switch len 60 w 9
+    mark rings: bands orange-34 7 .4 on strand
+caracal : cat-like "Caracal"
+  @3d creatures/mammals/caracal
+  coat tan  belly cream  leg 46  limb 15  w 9  deep 34  iris honey
+  neck 32,-4,28 54,-26,24
+  head long 13 muzzle white
+    mark tear: line 6,0 14,8 black 1.8 on skull
+  head.eye: eye-wide 3.8
+  head.ear-near: ear-tufted coat black inner grey len 26 w 13
+  head.ear-far: ear-tufted coat black inner grey len 26 w 13
+  tail len 40 w 8
+lynx : cat-like "Eurasian lynx"
+  @3d creatures/mammals/lynx
+  coat dun+8  belly cream  leg 46  limb 17  w 12  deep 36  iris honey
+  neck 32,-4,30 54,-26,26
+  mark spots: dapples umber 36 2.4 wide 104 high 34 cx 0 cy -4 on skin
+  leg-back
+    mark spots: dapples umber 14 2 on leg
+  leg-front
+    mark spots: dapples umber 14 2 on leg
+  ruff: blob -12,-2! -4,12 -6,26! 2,20 6,24! 8,12 8,4! ivory-8 at head by -2,4
+  head long 13 muzzle white
+  head.eye: eye-wide 3.8
+  head.ear-near: ear-tufted
+  head.ear-far: ear-tufted
+  tail: tail-bushy len 26 w 13 tip black
+puma : big-cat "Puma"
+  @3d creatures/mammals/puma
+  coat tawny-14
+  head r 15 long 15 muzzle white
+    mark smudge: line 10,2 12,14 umber 3 on jaw
+  tail: tail-bushy len 62 w 12 tip umber turn -34
+fossa : cat-like "Fossa"
+  @3d creatures/mammals/fossa
+  coat rust-10  belly rust+12  long 118  deep 35  leg 34  limb 16  w 10
+  neck 42,-4,28 64,-20,24
+  head r 14 long 17 snout 13 nose black
+  head.ear-near: ear-round len 7
+  head.ear-far: ear-round len 7
+  tail: limb 4,0,11 -18,6,13 -30,28,12 -26,54,10 -36,64,5 coat
+cave-lion : big-cat "Cave lion"
+  @note extinct (Pleistocene Eurasia): maneless, as the cave paintings draw it
+  @3d creatures/mammals/cave-lion
+  coat dun+10  hump .06
+  mark bars: wedges dun-14 7 .55 4 wide 80 high 40 cx 0 cy 0 on skin
+  tail tuft umber
+lion : big-cat "Lion"
+  @note a male, with his mane
+  @3d creatures/mammals/lion
+  coat tawny-4  hump .06
+  mane-back: blob -30,0 -26,-26 -8,-36 10,-32 20,-18 14,0 12,24 2,42 -16,42 -32,24 brown-6 shaggy 3,28 at head by 0,2 under skin
+  head
+    mark goatee: oval 7,5 brown-10 at 20,17 on jaw
+  mane-side: blob -30,-2 -26,-24 -10,-34 4,-30 -2,-18 -7,-4 -5,10 4,20 8,30 -2,42 -18,42 -32,24 brown-6 shaggy 2.4,24 at head by 0,2
+    mark lock: line 0,0 -10,5 brown-22 1.8 x 9 at -10-mod(i;3)*5,-20+i*6 turn i*-12
+  ear: ear-round coat brown+14 inner brown-20 len 8 at head by -9,-13 turn -110
+  tail tuft sable
+tiger : big-cat "Tiger"
+  @3d creatures/mammals/tiger
+  coat orange-6
+  with stripe black
+  mark stripes: wedges stripe 12 .85 5 4 wide 112 high 42 cx 0 cy 0 on skin
+  mark neck-stripes: leaf 30,5 stripe x 3 at 40+i*8,-28-i*5 turn 66 edge none on neck
+  leg-back
+    mark bars: leg-bars stripe 6 .2 .4 on leg
+  leg-front
+    mark bars: leg-bars stripe 6 .2 .4 on leg
+  head
+    mark cheek: limb -10,6,8 4,15,9 white on skull
+    mark brow: line -14+i*7,-18 -12+i*7,-8 stripe 3 x 4 on skull
+    mark whisker-stripe: line -16,4+i*5 -7,2+i*5 stripe 2.6 x 3 on skull
+  tail tuft black
+    mark rings: bands stripe 7 .45 on strand
+leopard : spotted-cat "Leopard"
+  @3d creatures/mammals/leopard
+  coat tawny+4
+  tail len 72
+jaguar : spotted-cat "Jaguar"
+  @3d creatures/mammals/jaguar
+  coat tawny-6  deep 46  leg 34  limb 20  w 13
+  rosettes m 6 r 7.4 dot 1 high 44
+  head r 19 snout 19
+  tail len 44
+cheetah : spotted-cat "Cheetah"
+  @3d creatures/mammals/cheetah
+  coat tawny+6  deep 34  leg 52  limb 14  w 8  tuck .14
+  rosettes: dapples black 46 2.2 wide 108 high 34 cx 0 cy -4
+  neck 32,-4,28 54,-26,22
+  head r 13 long 13 snout 13
+    mark tear: line 10,-1 15,10 black 3 on skull
+  tail len 66 w 7
+clouded-leopard : spotted-cat "Clouded leopard"
+  @3d creatures/mammals/clouded-leopard
+  coat dun+16  deep 36  leg 32  limb 17  core dun-14
+  rosettes: group on skin
+    cloud: blob -11,-4 -2,-8 9,-5 12,3 2,8 -9,5 dun-26 x 6 at -50+i*20,-8+odd(i)*9 turn 14-odd(i)*24 size 1-odd(i)*.2 thick 3.4 edge sable
+    small: oval 5,3.4 dun-26 x 6 at -44+i*19,12-odd(i)*24 turn i*31 thick 2.6 edge sable
+  head long 20
+  tail: tail-ringed ring black rings 7 len 66 w 14 turn -8
+smilodon : sabre-cat "Smilodon"
+  @note extinct (Ice Age Americas): the sabre-toothed cat
+  @3d creatures/mammals/smilodon
+  coat tawny-8  leg 36
+  tail len 26
+thylacosmilus : sabre-cat "Thylacosmilus"
+  @note extinct (Miocene-Pliocene South America): the 'pouched sabretooth'
+  @3d creatures/mammals/thylacosmilus
+  coat brown+6  belly cream-10  leg 30  fang 34
+  head r 16 long 24 nose black
+  sheath: leaf 24,13 coat blunt at head by 20,10 turn 90 level under sabre
+  sabre at head by 21,12
+  tail: tail-thin len 56 w 12
+thylacoleo : sabre-cat "Thylacoleo"
+  @note extinct (Pleistocene Australia): the 'marsupial lion'
+  @3d creatures/mammals/thylacoleo
+  coat dun-10  leg 32  fang 11
+  mark bars: wedges umber 6 .6 4 wide 66 high 44 cx -18 cy 0 on skin
+  head long 20 nose black
+  tail: tail-thin len 60 w 14
+# ================================================ DOGS ================================================
+dog : dog-like "Dog"
+  @note a farm dog: golden with a white chest, drop ears
+  @3d creatures/mammals/dog
+  coat fawn+4  belly cream  leg 44
+  mark chest: oval 10,18 white at 52,-6 on skin
+  leg-back sock white
+  leg-front sock white
+  head muzzle cream
+  head.ear-near: ear-flop len 26 w 15 coat brown turn 112
+  head.ear-far: none
+  tail: tail-switch len 46 w 9
+mutt : dog "Mutt"
+  @note a mixed-breed dog
+  @3d creatures/mammals/mutt
+  coat brown+10  sock none
+  trunk shaggy 2,24
+  head muzzle white
+    mark blaze: line 6,-14 34,-4 white 5 on jaw
+  tail: tail-bushy len 52 w 16 tip white turn 70
+shepherd-dog : canid "German Shepherd"
+  @note the German Shepherd dog
+  @3d creatures/mammals/shepherd-dog
+  coat fawn  belly tan  long 112  deep 44  leg 46  drop .08
+  mark saddle: blob 44,-50 20,-6 -10,2 -40,0 -64,14 -70,-50 0,-60 sable-6 on skin
+  head long 34 snout 13
+    mark mask: limb 20,4,22 50,8,18 sable on jaw
+  head.ear-near len 26 w 14 coat umber
+  head.ear-far len 26 w 14 coat umber
+  tail coat sable len 60 w 20 turn -28
+wolf : canid "Grey wolf"
+  @3d creatures/mammals/wolf
+  coat taupe+14  belly ivory-6  leg 52  iris amber  long 108
+  mark cape: blob 56,-60 34,-10 0,-8 -40,-6 -64,-6 -60,-40 0,-50 mix(slate;umber;.5)-10 on skin
+  leg-back sock dun+16
+  leg-front sock dun+16
+  trunk shaggy 2,26
+  head long 32 snout 11
+    mark cheek: limb 0,12,9 40,11,8 white on jaw
+  head.eye: eye-wide 3
+  tail coat taupe tip sable len 58 w 20 turn -30
+coyote : canid "Coyote"
+  @3d creatures/mammals/coyote
+  coat dun  belly cream  leg 50  deep 38  limb 14  w 8  iris honey
+  mark back: blob 60,-60 34,-12 -10,-10 -60,-8 -60,-40 taupe-14 on trunk
+  leg-back sock tan
+  leg-front sock tan
+  head coat tan long 32 snout 9
+    mark cheek: limb 0,12,8 40,11,7 white on jaw
+  head.ear-near len 26 w 14
+  head.ear-far len 26 w 14
+  tail coat dun tip sable len 56 w 18 turn -30
+jackal : coyote "Golden jackal"
+  @3d creatures/mammals/jackal
+  coat tawny  leg 46
+  back color umber+24
+  head coat tawny-10 long 28
+  tail len 48 w 17 coat tawny-6
+fox : fox-like "Fox"
+  @note the red fox, trotting (samples.py's red-fox is the engine's reference picture)
+  @3d creatures/mammals/fox
+  coat orange-12  belly white  sock sable  paws sable  leg 48  long 96
+  head.ear-near inner sable
+  head.ear-far inner sable
+  tail tip white turn -14 len 64 w 25
+red-fox : fox-like "Red fox"
+  @3d creatures/mammals/fox
+  coat orange-12  belly white  sock sable  paws sable  deep 40  leg 36
+  neck 30,-6,34 52,-26,28
+  head r 19 long 34
+  head.ear-near: ear-cat len 25 w 20 inner sable
+  head.ear-far: ear-cat len 25 w 20 inner sable
+  tail tip white w 36 turn -10 len 66
+fennec : fox-like "Fennec fox"
+  @3d creatures/mammals/fennec
+  coat sand-8  belly white  long 78  deep 28  leg 28  limb 11  w 7
+  neck 24,-4,22 42,-22,20
+  head r 14 long 22
+  head.ear-near len 42 w 24 inner cream
+  head.ear-far len 42 w 24 inner cream
+  tail tip umber len 44 w 19
+bat-eared-fox : fox-like "Bat-eared fox"
+  @3d creatures/mammals/bat-eared-fox
+  coat taupe+24  belly cream  bib taupe+24  sock sable  paws sable  leg 40  long 90
+  neck 28,-4,24 48,-24,21
+  head r 14 long 24
+    mark mask: limb 8,1,14 40,7,14 sable on jaw
+  head.ear-near: ear len 40 w 28 coat sable inner taupe+50 blunt 1
+  head.ear-far: ear len 40 w 28 coat sable inner taupe+50 blunt 1
+  tail tip sable
+maned-wolf : fox-like "Maned wolf"
+  @3d creatures/mammals/maned-wolf
+  coat rust+10  belly rust+10  sock sable  paws sable  leg 74  limb 13  deep 34
+  neck 32,-6,28 58,-34,22
+  mark cape: blob 8,-40 50,-60 70,-60 62,-34 40,-20 sable on skin
+  leg-back coat sable
+  leg-front coat sable
+  far-back coat sable
+  far-front coat sable
+  head long 34 snout 8
+    mark nose: limb 24,6,14 44,7,12 sable on jaw
+  head.ear-near len 32 w 16 inner cream
+  head.ear-far len 32 w 16 inner cream
+  tail tip white len 46 w 18
+african-wild-dog : canid "African wild dog"
+  @3d creatures/mammals/african-wild-dog
+  coat tan-10  leg 52  limb 14  w 8  tuck .14  deep 38
+  mark dark: dapples sable 30 6.5 wide 124 high 110 cx 0 cy 14 on skin
+  mark pale: dapples ivory 24 4.4 wide 124 high 110 cx 8 cy 6 on skin
+  head long 26 snout 13 coat tan
+    mark nose: limb 14,4,22 40,7,20 sable on jaw
+  head.ear-near: ear-round len 12 coat sable inner umber
+  head.ear-far: ear-round len 12 coat sable inner umber
+  tail coat tan tip white len 52 turn -30
+hyena : canid "Spotted hyena"
+  @3d creatures/mammals/hyena
+  coat mix(dun;tan;.5)  hump .22  drop .2  leg 46  deep 46  limb 17
+  neck 38,-12,38 64,-34,30
+  mark spots: dapples umber 44 3.2 wide 118 high 50 cx 4 cy -8 on skin
+  leg-back
+    mark spots: dapples umber 14 2.6 on leg
+  leg-front
+    mark spots: dapples umber 14 2.6 on leg
+  head r 15 long 26 snout 17
+    mark nose: limb 20,5,24 44,7,22 sable on jaw
+  head.ear-near: ear-round
+  head.ear-far: ear-round
+  mane: mane-upright mane umber high 12 from 4,-27 to 50,-42 under skin
+  tail tip sable len 42 w 12 turn -30
+striped-hyena : hyena "Striped hyena"
+  @3d creatures/mammals/striped-hyena
+  coat dun+20
+  no spots
+  mark stripes: wedges sable 11 .85 4.4 wide 124 high 50 cx 0 cy -6 on skin
+  leg-back
+    no spots
+    mark bars: leg-bars sable 6 .2 on leg
+  leg-front
+    no spots
+    mark bars: leg-bars sable 6 .2 on leg
+  head.ear-near: ear len 26 w 14 coat umber
+  head.ear-far: ear len 26 w 14 coat umber
+  mane mane sable high 15
+  tail coat sable+20 w 18 len 48
+thylacine : canid "Thylacine"
+  @note extinct (1936): the 'Tasmanian tiger', a marsupial
+  @3d creatures/mammals/thylacine
+  coat tan-12  belly cream  long 116  drop .06  leg 40
+  mark stripes: wedges umber-10 10 .66 4 wide 76 high 44 cx -20 cy 0 on skin
+  head long 30 snout 11
+    mark brow: oval 6,3 cream at 8,-9 on skull
+  head.ear-near: ear-round len 7
+  head.ear-far: ear-round len 7
+  tail: tail-thin len 72 w 13 turn 32
+andrewsarchus : canid "Andrewsarchus"
+  @note extinct (Eocene Mongolia): known from a huge skull; reconstructed as a heavy-bodied hunter
+  @3d creatures/mammals/andrewsarchus
+  coat umber  long 118  deep 58  leg 48  limb 22  w 12
+  neck 42,-6,46 70,-24,38
+  head r 19 long 62 snout 16 drop 10
+  head.ear-near coat umber-10 inner umber+20
+  head.ear-far: none
+  tooth: limb 0,0,3.4 .5,6,1 ivory x 6 at head by 34+i*6,14
+  tail: tail-thin len 56 w 10
+# ================================================ BEARS ================================================
+bear : bruin "Brown bear"
+  @3d creatures/mammals/bear
+  coat brown  claw ivory-10  hump .1
+  head muzzle tan
+cave-bear : bruin "Cave bear"
+  @note extinct (Pleistocene Europe): a big bear with a domed skull and steep forehead
+  @3d creatures/mammals/cave-bear
+  coat brown-20  claw ivory-10  hump .24  drop .1  deep 64
+  neck 40,-14,60 68,-24,46
+  head r 22 long 28 muzzle tan-10
+arctodus : bruin "Short-faced bear"
+  @note extinct (Pleistocene North America): Arctodus simus, the giant short-faced bear
+  @3d creatures/mammals/arctodus
+  coat brown+6  claw ivory-10  leg 52  long 102  deep 54
+  neck 34,-8,52 60,-24,42
+  head r 20 long 20 snout 19 muzzle tan
+giantpanda : bruin "Giant panda"
+  @3d creatures/mammals/giantpanda
+  coat white  belly white  deep 66
+  mark band: blob 18,-60 44,-60 40,0 44,40 16,40 20,0 sable-10 on skin
+  leg-back coat sable-10
+  leg-front coat sable-10
+  far-back coat sable-10
+  far-front coat sable-10
+  head r 23 long 22 snout 17
+    mark eye-patch: oval 8,7 sable-10 at 12,-3 turn -40 on skull
+  head.ear-near coat sable-10 inner sable-10 len 9
+  head.ear-far coat sable-10 inner sable-10 len 9
+sloth-bear : bruin "Sloth bear"
+  @3d creatures/mammals/sloth-bear
+  coat sable-14  claw ivory
+  trunk shaggy 4,24
+  mark bib: line 44,18 58,8 66,-6 cream 6 on skin
+  head long 34 coat sable-8 muzzle taupe+34
+  head.ear-near len 9
+  head.ear-far len 9
+spectacled-bear : bruin "Spectacled bear"
+  @3d creatures/mammals/spectacled-bear
+  coat sable-14  claw ivory
+  mark bib: oval 11,9 cream at 58,8 on skin
+  head muzzle sand
+    mark spectacle: arc 9,8 300 60 sand 4 at 10,-3 on skull
+sun-bear : bruin "Sun bear"
+  @3d creatures/mammals/sun-bear
+  coat sable-16  claw ivory  long 98  deep 50
+  neck 34,-6,46 58,-18,36
+  mark bib: oval 9,13 amber at 55,2 turn -30 on skin
+  head muzzle tan long 24
+# ================================================ MARTENS, RACCOONS, MONGOOSES AND THEIR LIKE ================================================
+badger : badger-like "European badger"
+  @3d creatures/mammals/badger
+  coat mix(grey;ivory;.35)   deep 56
+  mark under: blob -100,2! -40,6 0,20 34,8 100,-6! 100,90! -100,90! sable on skin
+  leg-back.foot coat sable
+  leg-front.foot coat sable
+  far-back coat sable
+  far-front coat sable
+  head coat white long 34
+    mark stripe: limb -18,-4,6 6,-4,10 44,4,3 sable on skull
+    mark stripe: limb 0,-3,9 24,1,8 44,4,3 sable on jaw
+  tail len 28 w 16
+honey-badger : badger-like "Honey badger"
+  @3d creatures/mammals/honey-badger
+  coat sable-14  claw ivory
+  mark mantle: blob 80,-60 76,-22 40,-14 0,-10 -40,-6 -64,2 -70,-60 mix(grey;ivory;.5) on skin
+  tail len 32 w 14 turn 30
+wolverine : badger-like "Wolverine"
+  @3d creatures/mammals/wolverine
+  coat umber-16  claw ivory
+  mark band: limb 30,-8,6 0,-12,11 -34,-8,14 -56,6,10 tan on skin
+  mark brow: line 54,-20 70,-24 tan 4 on skin
+  tail len 46 w 24
+skunk : badger-like "Striped skunk"
+  @3d creatures/mammals/skunk
+  coat sable-14
+  mark stripe: limb 74,-22,4 44,-22,8 0,-24,9 -50,-20,10 white on skin
+  head long 24
+    mark blaze: line 0,-13 30,-3 white 3 on skull
+  tail: tail-plume len 78 w 30 stripe white
+binturong : badger-like "Binturong"
+  @3d creatures/mammals/binturong
+  coat sable-10  leg 24  long 112  iris amber
+  trunk shaggy 3,30
+  head coat grey-24 long 22 snout 12
+  head.ear-near: ear-tufted coat sable len 11 w 12
+  head.ear-far: ear-tufted coat sable len 11 w 12
+  head.whiskers: whiskers whisker white at 24,8
+  tail: limb 4,2,18 -24,8,20 -40,28,18 -34,48,14 -20,46,8 coat
+raccoon : badger-like "Raccoon"
+  @3d creatures/mammals/raccoon
+  coat taupe+12  sock sable  leg 30  hump -.1
+  neck 40,-2,38 60,-12,28
+  head coat taupe+34 long 26
+    mark mask: limb -6,-4,6 6,-2,13 24,6,8 sable on skull
+    mark mask-front: limb 0,-2,12 14,1,11 22,4,4 sable on jaw
+    mark lip: limb 14,12,8 34,10,8 white on jaw
+  head.ear-near coat taupe len 8
+  head.ear-far coat taupe len 8
+  tail: tail-ringed coat taupe+34 len 50 w 22 rings 5 turn -14
+redpanda : badger-like "Red panda"
+  @3d creatures/mammals/redpanda
+  coat rust  leg 24  claw none  belly sable
+  mark under: blob -100,-2! -40,2 0,18 34,4 100,-2! 100,90! -100,90! sable on skin
+  leg-back.foot coat sable
+  leg-front.foot coat sable
+  far-back coat sable
+  far-front coat sable
+  head r 19 long 17 snout 13 muzzle white
+    mark brow: oval 5,4 white at 8,-10 on skull
+    mark cheek: oval 9,8 white at -5,9 on skull
+    mark tear: line 9,2 12,14 rust-20 4 on skull
+  head.ear-near: ear-cat coat white inner rust-20 len 19 w 18
+  head.ear-far: ear-cat coat white inner rust-20 len 19 w 18
+  tail: tail-ringed ring rust-26 coat rust+14 len 62 w 26 turn -10
+coati : mustelid "Coati"
+  @3d creatures/mammals/coati
+  coat brown-4  deep 36  leg 26  sock umber-14
+  head r 13 long 40 snout 7 drop 2 coat brown+12
+    mark band: line 22,-6 24,14 cream 5 on jaw
+    mark nose: oval 9,8 sable at 42,2 on jaw
+    mark brow: oval 4,3 cream at 7,-8 on skull
+  tail: tail-plume ring umber coat brown+16 len 84 w 13 rings 9
+mink : mustelid "American mink"
+  @3d creatures/mammals/mink
+  coat umber-22
+  mark chin: oval 8,5 white at 80,-4 on skin
+  tail len 50 w 15
+otter : mustelid "Eurasian otter"
+  @3d creatures/mammals/otter
+  coat brown-14  belly taupe+20  deep 36  leg 18
+  neck 42,-2,34 66,-14,28
+  mark throat: blob 54,20 60,0 80,-8 96,0 80,30 taupe+40 on skin
+  head r 15 long 20 snout 14
+  head.whiskers: whiskers whisker ivory at 22,8
+  tail: limb 6,2,26 -30,12,16 -58,26,3 coat turn 0
+polecat : mustelid "European polecat"
+  @3d creatures/mammals/polecat
+  coat umber-22  long 112
+  mark flank: limb 48,2,8 10,0,20 -30,-2,20 -54,-4,8 dun on skin
+  head coat ivory
+    mark mask: blob 2,-9 14,-9 20,4 4,6 sable on skull
+    mark mask: line 4,-10 8,12 sable 8 on jaw
+  tail len 52
+weasel : mustelid "Least weasel"
+  @3d creatures/mammals/weasel
+  coat rust-4  belly white  deep 24  leg 13  limb 10  w 6  long 114
+  neck 44,-2,22 66,-14,19
+  head r 11 long 17 snout 8
+    mark chin: limb 0,10,9 30,9,8 white on skull
+  tail: tail-thin len 46 w 6 turn 40
+banded-mongoose : mustelid "Banded mongoose"
+  @3d creatures/mammals/banded-mongoose
+  coat taupe  sock umber  deep 34
+  mark bands: wedges umber-6 11 .72 4.4 wide 96 high 34 cx 0 cy 0 on skin
+  head long 22 snout 8
+  tail: limb 6,0,18 -30,12,10 -56,28,1 coat turn 0
+quoll : mustelid "Spotted-tailed quoll"
+  @3d creatures/mammals/quoll
+  coat brown-10  deep 34
+  mark spots: dapples white 40 2.6 wide 110 high 34 cx 0 cy -2 on skin
+  head long 26 snout 8 nose rose
+  tail len 56 w 13
+    mark spots: dapples white 12 2 on brush
+numbat : mustelid "Numbat"
+  @3d creatures/mammals/numbat
+  coat rust+4  deep 34
+  mark rear: blob 2,-40 8,0 -4,40 -70,40 -70,-40 umber-10 on skin
+  mark bands: wedges white 6 .8 4.4 wide 54 high 32 cx -24 cy 0 on skin
+  head long 32 snout 6 drop 3
+    mark eye-line: limb -14,-3,3 8,-3,5 20,0,3 sable on skull
+    mark eye-line: line 4,-1 40,3 sable 3.4 on jaw
+    mark lip: line 4,8 40,8 white 5 on jaw
+  tail: tail-plume coat rust-6 len 62 w 20
+opossum : mustelid "Virginia opossum"
+  @3d creatures/mammals/opossum
+  coat taupe+36  sock sable  deep 50  leg 24
+  trunk shaggy 3,26
+  leg-back.foot coat flesh+26
+  leg-front.foot coat flesh+26
+  neck 38,0,36 58,-10,28
+  head coat white long 38 snout 9 nose rose
+    mark eye-patch: oval 7,6 sable at 8,-3 on skull
+  head.ear-near coat sable inner sable+14 len 9
+  head.ear-far coat sable inner sable+14 len 9
+  tail: tail-thin coat flesh+10 len 58 w 8 turn 30
+tasmanian-devil : badger-like "Tasmanian devil"
+  @3d creatures/mammals/tasmanian-devil
+  coat sable-14
+  mark chest: line 40,26 52,8 64,-10 white 8 on skin
+  mark rump-mark: line -46,-22 -40,-6 white 6 on trunk
+  head r 18 long 24 nose rose
+  head.ear-near inner rose+20 len 11
+  head.ear-far inner rose+20 len 11
+  tail len 44 w 18 turn 24
+ambulocetus : mustelid "Ambulocetus"
+  @note extinct (Eocene Pakistan): the 'walking whale', an amphibious ambush hunter
+  @3d creatures/mammals/ambulocetus
+  coat umber+8  belly taupe+30  long 118  deep 42  leg 16  limb 18  w 10
+  neck 44,-2,36 64,-6,30
+  head r 15 long 64 snout 9 drop 7
+  tooth: limb 0,0,2.6 .4,5,1 ivory x 8 at head by 32+i*5,8
+  tail: limb 6,2,30 -30,14,17 -60,26,2 coat turn 0
+
+# ================================================ GIANTS ================================================
+elephant : elephant-like "African elephant"
+  @3d creatures/mammals/elephant
+  long 124
+  ear-flap: blob 4,-24 -20,-32 -44,-14 -42,18 -24,46 -10,54 -4,30 6,4 coat-5 at head by -10,0
+mammoth : elephant-like "Woolly mammoth"
+  @note extinct (Ice Age Eurasia and North America)
+  @3d creatures/mammals/mammoth
+  coat brown-16  hump .26  drop .24  leg 44
+  skin.hair: hair-skirt w 124 high 30 n 12 at 0,24 melt
+  neck 38,-34,56 58,-44,50
+  head r 29
+  skin.dome: oval 21,24 coat at 56,-66 melt
+  ear-flap: leaf 26,18 coat-8 at head by -6,-6 turn 104
+  tusk len 46 w 10 rise 1.8
+  tusk-far len 46 w 10 rise 1.8
+mastodon : elephant-like "American mastodon"
+  @note extinct (Ice Age North America)
+  @3d creatures/mammals/mastodon
+  coat rust-26  long 126  deep 66  leg 42
+  head r 24
+  ear-flap: leaf 28,22 coat-8 at head by -8,-8 turn 100
+  tusk len 52 rise .8
+  tusk-far len 52 rise .8
+platybelodon : elephant-like "Platybelodon"
+  @note extinct (Miocene): the 'shovel-tusker'
+  @3d creatures/mammals/platybelodon
+  coat taupe-8  long 120
+  head r 22 long 40 snout 22 drop 14
+  ear-flap: leaf 28,22 coat-8 at head by -10,-8 turn 100
+  low-jaw: limb 6,14,24 34,26,17 54,31,17 coat at head under skin
+  scoop: poly -8,-8 16,-9 19,9 -6,8 ivory-8 round 2 at head by 60,33 turn 8 under skin
+  trunk-nose: limb 14,-2,24 36,2,18 54,12,12 coat at head
+    mark ring: line 0,-14 -2,12 coat-18 1.4 x 6 at 20+i*7,0+i
+  tusk len 18 w 6 rise 0
+  tusk-far: none
+deinotherium : elephant-like "Deinotherium"
+  @note extinct (Miocene-Pliocene): a giant proboscidean with down-curved lower tusks
+  @3d creatures/mammals/deinotherium
+  coat taupe-4
+  tusk: limb 0,0,9 2,16,8 -8,32,1 ivory at head by 16,18
+  tusk-far: none
+  ear-flap: blob 0,-14 -16,-18 -24,-2 -16,18 -4,24 2,8 coat-8 at head
+rhinoceros : rhino "White rhinoceros"
+  @3d creatures/mammals/rhinoceros
+  hump .1
+  horn len 40
+  horn-back: horn at head by 32,-5 turn 20 len 18 w 11 curl -.4 horn coat+24
+indian-rhinoceros : rhino "Indian rhinoceros"
+  @3d creatures/mammals/indian-rhinoceros
+  coat mix(granite;taupe;.5)-6
+  mark fold: line 32,-50 24,-10 34,40 coat-24 2.6 on skin
+  mark fold: line 50,-40 48,-6 58,30 coat-24 2.6 on skin
+  mark fold: line -22,-50 -16,0 -30,24 coat-24 2.6 on skin
+  mark fold: line -60,-4 -30,0 -16,4 coat-24 2.6 on skin
+  mark stud: dapples coat-22 30 2.2 wide 100 high 50 cx -6 cy 0 on skin
+  horn len 28
+woolly-rhinoceros : rhino "Woolly rhinoceros"
+  @note extinct (Ice Age Eurasia)
+  @3d creatures/mammals/woolly-rhinoceros
+  coat brown+4  hump .28
+  skin.hair: hair-skirt w 116 high 24 n 12 at 0,24 melt
+  horn len 58 w 16 horn umber-20
+  horn-back: horn at head by 28,-6 turn 20 len 22 w 11 curl -.5 horn umber-20
+elasmotherium : rhino "Elasmotherium"
+  @note extinct (Pleistocene steppe): the 'Siberian unicorn', a giant rhino with one huge horn on the forehead
+  @3d creatures/mammals/elasmotherium
+  coat brown-20  hump .42  leg 42
+  horn: horn at head by 18,-8 turn 26 len 88 w 22 curl -.4 horn umber-24
+arsinoitherium : rhino "Arsinoitherium"
+  @note extinct (Eocene-Oligocene Africa): an embrithopod, kin of elephants and hyraxes
+  @3d creatures/mammals/arsinoitherium
+  coat taupe-4  leg 40
+  horn: leaf 56,20 taupe+18 x 2 at head by 30-i*6,-6 turn -50-i*10 fat .2
+  knob: horn at head by 6,-18 turn 10 len 12 w 8 horn taupe+18
+brontotherium : rhino "Brontotherium"
+  @note extinct (Eocene North America): a brontothere, a giant rhino-like odd-toed hoofed mammal
+  @3d creatures/mammals/brontotherium
+  coat taupe-10  hump .3  leg 40
+  horn: blob -10,2 -8,-26 -4,-44 8,-44 8,-22 10,2 taupe+10 x 2 at head by 46-i*9,-1 turn 34-i*16 tone -24*i
+uintatherium : rhino "Uintatherium"
+  @note extinct (Eocene North America): a rhino-sized dinocerate
+  @3d creatures/mammals/uintatherium
+  coat taupe-14  leg 42
+  horn: blob -6,4 -7,-16 0,-24 7,-16 6,4 taupe+16 x 3 at head by 50-i*22,2-i*4 turn 24-i*12 size .7+i*.16
+  tusk: limb 0,0,7 -1,14,6 -7,27,1 ivory at head by 38,12
+paraceratherium : pillared "Paraceratherium"
+  @note extinct (Oligocene Asia): the giant hornless rhino
+  @3d creatures/mammals/paraceratherium
+  coat mix(granite;taupe;.5)  leg 76  deep 62  long 108  w 16  limb 24  hump .16
+  neck 38,-16,46 60,-54,28 76,-90,24
+  head turn 26 r 14 long 34 snout 14 drop 6
+  head.ear-near: ear-round len 6
+  head.ear-far: ear-round len 6
+hippo : river-horse "Hippopotamus"
+  @3d creatures/mammals/hippo
+  tooth: limb 0,0,5 1,8,3 ivory at head by 44,18
+pygmy-hippo : river-horse "Pygmy hippopotamus"
+  @3d creatures/mammals/pygmy-hippo
+  coat mix(slate;umber;.5)-24  belly none  long 104  deep 64  leg 26  hump -.06
+  neck 38,0,54 58,-2,42
+  head r 21 long 30 snout 23
+  head.jowl color grey+10
+tapir : pillared "Malayan tapir"
+  @3d creatures/mammals/tapir
+  coat sable-8  leg 32  w 13  limb 22  deep 58  long 112
+  leg-back: leg-hind len 60
+  leg-front: leg-fore len 54
+  far-back: leg-hind len 58
+  far-front: leg-fore len 52
+  mark saddle: blob 16,-60 20,0 14,50 -44,40 -60,10 -40,-10 -36,-60 ivory on trunk
+  mark rump: blob -70,-40 -40,-40 -38,0 -40,40 -70,40 sable-8 on trunk
+  neck 40,-4,48 62,-10,34
+  head r 17 long 28 snout 17 smile 0
+  head.ear-near: ear-round len 7 inner white
+  head.ear-far: ear-round len 7 inner white
+  snout: limb 0,0,15 10,3,12 15,14,9 sable-8 at head.tip by -6,-2 level
+  no tail
+chalicotherium : hoofed "Chalicotherium"
+  @note extinct (Miocene Eurasia): a clawed odd-toed hoofed mammal, kin of horses and rhinos
+  @3d creatures/mammals/chalicotherium
+  coat mix(brown;taupe;.4)  hoof umber-10  hump .5  drop .2  deep 54  leg 46  limb 22  w 13
+  neck 38,-30,46 62,-66,26
+  head turn 34 r 14 long 40 snout 15
+  head.ear-near inner coat-16
+  head.ear-far inner coat-16
+  claws: limb 0,0,4 6,2,3 9,7,1 ivory-20 x 4 at 32+i*4,69
+  tail: tail-stub
+  far-back at -long*.26,deep*.16 len leg+deep*.34-3
+diprotodon : diprotodont "Diprotodon"
+  @note extinct (Pleistocene Australia): the largest marsupial, a rhino-sized 'giant wombat'
+  @3d creatures/mammals/diprotodon
+  coat mix(brown;taupe;.5)  deep 66  leg 30  claw ivory-10
+  head long 34 snout 22 nose sable
+wombat : diprotodont "Common wombat"
+  @3d creatures/mammals/wombat
+  long 92  deep 60  leg 14  w 13  limb 22
+  trunk 44,-10 16,-32 -16,-34 -44,-18 -48,4 -36,26 0,28 42,24
+  neck 32,2,54 50,0,46
+megatherium : haunched "Megatherium"
+  @note extinct (Ice Age South America): the giant ground sloth, rearing to feed
+  @3d creatures/mammals/megatherium
+  coat umber+8  belly umber+8  high 104  w 60  foot 34  tailw 26
+  head r 15 long 26 snout 13 turn -10
+  head.ear-near len 13 inner umber
+  head.ear-far: none
+  trunk shaggy 3,34
+  arm-far: limb 0,0,14 18,-32,12 30,-62,9 coat at 18,-80
+  arm: limb 0,0,16 14,-34,13 16,-70,10 coat at 14,-78
+  claw: limb 0,0,5 9,-3,4 11,6,1 sable x 4 at 26+mod(i;2)*6+floor(i/2)*18,-146
+  branch: branch at 34,-152
+    leaf 20,9 foliage x 4 at 40+i*7,-2 turn -70+i*48
+# ================================================ ARMOURED AND SPINY ================================================
+armadillo : plump "Nine-banded armadillo"
+  @3d creatures/mammals/armadillo
+  coat taupe  paws taupe+20  long 96  deep 40  leg 12
+  neck 34,6,28 50,8,20
+  head r 11 long 26 snout 6 drop 5
+  head.ear-near: ear len 15 w 8 turn -100
+  head.ear-far: ear len 15 w 8 turn -80
+  head.whiskers: none
+  shell: blob -58,16 -50,-14 -24,-34 6,-36 34,-20 44,8 38,18 0,14 taupe+8 over skin
+    mark band: line 0,-46 -3,-10 0,30 taupe-26 2.4 x 9 at -24+i*6,0
+    mark rim: line -60,12 0,10 46,14 taupe-26 2
+  tail: limb 4,4,16 -20,14,9 -46,24,2 taupe+8 at -48,4
+    mark ring: line 0,-8 2,16 taupe-26 2 x 7 at -34+i*6,14-i*2
+glyptodon : pillared "Glyptodon"
+  @note extinct (Pleistocene South America): a car-sized armoured kin of the armadillos
+  @3d creatures/mammals/glyptodon
+  coat taupe-8  long 112  deep 60  leg 22  w 18
+  neck 50,14,36 66,14,30
+  head r 16 long 16 snout 15 turn 14
+  head.ear-near: none
+  head.ear-far: none
+  shell: blob -74,30! -72,-10 -46,-48 0,-62 44,-46 66,-6 66,28! 0,34 dun-18 over skin
+    mark plates: honey-plates taupe-20 9 9
+  tail: limb 10,4,22 -10,16,18 -26,34,8 dun-18
+    mark ring: line -8,-10 8,10 taupe-24 2 x 5 at -20+i*7,28-i*6
+pangolin : mustelid "Ground pangolin"
+  @3d creatures/mammals/pangolin
+  coat tan-10  long 92  deep 44  leg 16
+  neck 34,4,32 52,8,20
+  head r 11 long 24 snout 5 nose sable
+  head.ear-near: none
+  head.ear-far: none
+  mail: blob 58,2 44,-14 20,-28 -14,-32 -46,-18 -74,8 -104,34 -98,40 -60,34 -40,24 0,14 40,16 brown+8 over skin
+    mark scale: scales umber-10 7 12
+  no tail
+hedgehog : quilled "Hedgehog"
+  @3d creatures/mammals/hedgehog
+  coat tan  paws tan-10  spike 15
+  head.ear-near: ear-round len 6 at -2,-6
+  head.ear-far: none
+echidna : quilled "Short-beaked echidna"
+  @3d creatures/mammals/echidna
+  coat umber-10  paws umber  spike 24  spines straw+16
+  head long 38 snout 4 drop 8
+  head.whiskers: none
+  head.ear-near: none
+  head.ear-far: none
+porcupine : plump "Crested porcupine"
+  @3d creatures/mammals/porcupine
+  coat sable  paws sable  long 90  leg 12
+  head r 19 long 16 snout 14 nose sable+20
+  head.ear-near inner sable+10 len 6
+  head.ear-far: none
+  quill: limb 0,0,4 40,-3,7 78,0,1 sable-6 x 26 at 14-mod(i*7;26)*2.2,-14+mod(i*7;26)*.5-odd(i)*5 turn 238-mod(i*7;26)*2.4 size 1.05-rnd(i)*.35 over skin
+    mark band: box 8,20 ivory edge none x 4 at 14+i*17,0
+# ================================================ SMALL ONES ================================================
+house-mouse : mouse-like "House mouse"
+  @3d creatures/mammals/house-mouse
+  tail len 58
+  coat taupe  belly taupe+24
+  head.ear-near len 12
+  head.ear-far len 12
+rat : mouse-like "Brown rat"
+  @3d creatures/mammals/rat
+  coat taupe-14  belly taupe+20  long 92  deep 44
+  neck 30,4,36 46,2,28
+  tail w 6.5
+vole : mouse-like "Field vole"
+  @3d creatures/mammals/vole
+  coat mix(brown;taupe;.6)  belly dun+14  deep 50
+  neck 22,4,44 36,4,34
+  head r 17 long 18 snout 11
+  head.ear-near len 6
+  head.ear-far len 6
+  tail len 34
+shrew : mouse-like "Common shrew"
+  @3d creatures/mammals/shrew
+  coat umber+6  belly taupe+20  deep 40
+  head r 13 long 34 snout 4 drop 9
+  head.ear-near len 5
+  head.ear-far len 5
+  tail len 46
+gerbil : mouse-like "Mongolian gerbil"
+  @3d creatures/mammals/gerbil
+  coat tan  belly white
+  head long 18 snout 9
+  head.eye r 4.6 ring cream
+  head.ear-near len 8
+  head.ear-far len 8
+  tail: limb 4,0,6 -30,4,5 -62,-14,3 tan
+  tail-tuft: leaf 16,9 umber at -93,2 turn 208 blunt
+dormouse : mouse-like "Edible dormouse"
+  @3d creatures/mammals/dormouse
+  coat grey+4  belly white
+  head long 15 snout 9
+    mark eye-ring: oval 8,7 slate-20 at 9,-3 on skull
+  head.eye r 4.4
+  tail: tail-plume len 66 w 26 at -34,10 turn -16
+hamster : plump "Golden hamster"
+  @3d creatures/mammals/hamster
+  coat mix(amber;fawn;.6)  belly white  deep 62  long 74
+  head r 21
+    mark cheek: oval 13,10 white at 5,11 on skull
+  head.eye r 4
+
+guinea-pig : plump "Guinea pig"
+  @note a tortoiseshell-and-white coat
+  @3d creatures/mammals/guinea-pig
+  coat white  long 92  deep 54
+  mark patch: blob -60,-40 -26,-40 -20,0 -32,40 -60,40 orange-12 on skin
+  mark patch: blob -10,-40 16,-40 14,4 -4,2 sable on skin
+  mark mask: blob 26,-30 50,-30 50,4 34,10 26,0 orange-12 on skin
+  head.ear-near: ear-flop coat sable len 15 w 13 turn 110 at -8,-10
+  head.ear-far: none
+pika : plump "Pika"
+  @3d creatures/mammals/pika
+  coat dun-20  paws dun  long 70
+  head.ear-near len 9 inner dun+10
+  head.ear-far len 9 inner dun+10
+hyrax : plump "Rock hyrax"
+  @note shown on its rock
+  @3d creatures/mammals/hyrax
+  coat taupe-10  paws sable  long 88
+  trunk shaggy 2,34
+  head nose sable
+  head.ear-near len 6 inner taupe
+  head.ear-far len 6 inner taupe
+  rock: blob -84,60! -70,30 -30,26 30,27 70,32 88,60! stone rough 3,20 behind
+naked-mole-rat : mouse-like "Naked mole-rat"
+  @3d creatures/mammals/naked-mole-rat
+  coat flesh+20  paws flesh+10  long 96  deep 36
+  mark crease: arc 6,18 150 -75 flesh-6 1.6 x 9 at -40+i*8,0 on trunk
+  neck 38,2,32 52,2,28
+  head r 14 long 16 snout 12 smile 0
+  head.ear-near: none
+  head.ear-far: none
+  head.eye r 1.4
+  tooth: poly 0,-2 9,1 8,4 0,3 ivory x 2 at head.tip by -2,i*4
+  tail len 32
+mole : mole-like "European mole"
+  @3d creatures/mammals/mole
+  spade at 34,7
+star-nosed-mole : mole-like "Star-nosed mole"
+  @3d creatures/mammals/star-nosed-mole
+  star: leaf 11,4 rose around 11 at head.tip thick 1
+  star-core: oval 4 rose-10 at head.tip
+  tail len 40 w 8
+  spade at 34,7
+capybara : plump "Capybara"
+  @3d creatures/mammals/capybara
+  coat mix(brown;taupe;.5)  paws umber  long 108  deep 58  leg 18  limb 19  w 11
+  neck 40,-2,52 58,-6,40
+  head r 18 long 28 snout 20 smile 1 nose umber-10
+  head.eye at 8,-10
+  head.ear-near len 5 inner brown at -8,-14
+  head.ear-far len 5 inner brown at 0,-15
+  head.whiskers: none
+beaver : plump "Beaver"
+  @3d creatures/mammals/beaver
+  coat brown-16  paws umber-6  long 92  deep 62  leg 10  w 9
+  head r 19 smile 0
+  head.ear-near len 5 inner umber
+  head.ear-far len 5 inner umber
+  tooth: poly -3,-2 4,-2 3,8 -2,8 orange+10 at head by 17,12
+  tail: leaf 52,24 umber blunt fat .6 at -38,16 turn 172
+    mark net: mesh umber-20 7
+muskrat : mouse-like "Muskrat"
+  @3d creatures/mammals/muskrat
+  coat brown-12  belly brown+10  paws umber
+  neck 24,4,42 40,2,34
+  head r 17 long 16 snout 12 nose sable
+  head.ear-near len 5
+  head.ear-far len 5
+  tail w 9 len 60
+platypus : mustelid "Platypus"
+  @3d creatures/mammals/platypus
+  coat umber+10  belly taupe+20  long 106  deep 34  leg 10
+  neck 40,4,28 56,4,24
+  head r 13 long 8 snout 18
+  head.tip: none
+  head.mouth: none
+  head.ear-near: none
+  head.ear-far: none
+  bill: blob 0,-8! 20,-5 42,-6 48,2 40,8 14,8 0,10! slate-16 at head by 10,2
+    mark nostril: oval 2,1.4 black at 36,-1
+    mark lip: line 8,5 46,3 slate-34 1.6
+  tail: leaf 46,24 umber blunt fat .6 at -46,2 turn 170
+chipmunk : plump "Chipmunk"
+  @3d creatures/mammals/chipmunk
+  coat fawn-8  belly cream  paws fawn-14  long 72  deep 46  leg 12
+  mark stripe: limb 40,-12+i*7,2 0,-18+i*8,3.4 -40,-4+i*8,2 umber-10 x 3 on skin
+  mark pale: limb 40,-8+i*7,2 0,-14+i*8,3 -40,0+i*8,2 cream x 2 on skin
+  neck 22,-2,36 38,-10,28
+  head r 15 long 20 snout 8
+    mark cheek: line -8,4 22,6 cream 4 on skull
+    mark eye-line: line -8,-5 24,2 umber 3 on skull
+  head.ear-near len 6
+  head.ear-far len 6
+  tail: tail-plume len 74 w 20 coat fawn-14 at -32,6
+marmot : plump "Alpine marmot"
+  @3d creatures/mammals/marmot
+  coat mix(brown;taupe;.6)+6  belly dun  paws umber  long 100  deep 50  leg 14  limb 17  w 10
+  neck 36,-4,42 52,-16,30
+  head r 16 long 18 snout 13 nose sable
+    mark muzzle: oval 9,10 cream at 24,8 on jaw
+    mark cap: blob -20,-20 10,-20 8,-2 -16,4 umber on skull
+  head.ear-near len 5 inner umber
+  head.ear-far: none
+  tail: tail-bushy len 34 w 17 tip umber-10 at -46,2 turn 10
+elephant-shrew : mouse-like "Elephant shrew"
+  @3d creatures/mammals/elephant-shrew
+  coat fawn-10  belly cream  paws fawn-20  leg 36  limb 11  w 5  deep 38  long 72
+  neck 22,0,32 38,-10,24
+  head r 13 long 42 snout 4 drop 8
+  head.eye r 4 ring white
+  head.ear-near len 9
+  head.ear-far len 9
+  tail at -34,0 turn -20
+aardvark : swine "Aardvark"
+  @3d creatures/mammals/aardvark
+  coat mix(dun;rose;.16)  leg 30  sock brown  hump -.1  drop -.12  deep 56  limb 24  w 12
+  no bristles
+  neck 38,0,44 58,-6,26
+  head r 14 long 54 snout 9 drop 6 turn 20
+  head.ear-near: ear len 44 w 15 turn -110 at -6,-8 inner rose+30
+  head.ear-far: ear len 44 w 15 turn -92 at 0,-10 inner rose+30
+  tail: limb 6,0,24 -18,24,15 -34,56,2 coat
+anteater : mustelid "Giant anteater"
+  @3d creatures/mammals/anteater
+  coat taupe-14  sock taupe-20  long 112  deep 56  leg 34  limb 24  w 14
+  neck 42,0,38 62,0,22
+  leg-front coat ivory
+    mark cuff: box 60,7 sable at 0,40 on leg
+  mark bib-edge: limb 50,30,20 34,4,18 0,-20,2 white on skin
+  mark bib: limb 54,30,14 36,2,12 -2,-20,1 sable-8 on skin
+  head r 12 long 74 snout 6 drop 8 turn 18 smile 0
+  head.ear-near len 6
+  head.ear-far: none
+  tail: leaf 66,50 taupe-24 shaggy 6,18 at -44,-8 turn 152
+bilby : hopper "Bilby"
+  @3d creatures/mammals/bilby
+  coat mix(grey;sky;.25)  belly white  long 70
+  head long 38 snout 5 drop 7 nose rose
+  head.ear-near len 52 w 15 inner rose+40
+  head.ear-far len 52 w 15 inner rose+40
+  tail: tail-plume len 40 w 9 coat sable at -36,8 turn -40
+  tail-tip: leaf 24,8 white at -66,-8 turn 214
+hare : hopper "Brown hare"
+  @3d creatures/mammals/hare
+  coat tan-10  iris amber  deep 44
+  mark fleck: dapples brown 24 1.4 wide 70 high 30 cx 0 cy -10 on skin
+  head.eye: eye-wide 3.8
+  head.ear-near len 54 inner cream
+  head.ear-far len 54 inner cream
+  head.ear-near
+    mark tip: oval 10,9 sable at 54,0 on flap
+  head.ear-far
+    mark tip: oval 10,9 sable at 54,0 on flap
+  tail: oval 9,8 sable at -40,-4
+rabbit : hopper "Rabbit"
+  @3d creatures/mammals/rabbit
+# ================================================ SITTING UP ================================================
+ground-squirrel : haunched "European ground squirrel"
+  @note sitting up on its haunches, on watch
+  @3d creatures/mammals/ground-squirrel
+  coat tawny-10
+  head r 15 long 16 snout 12
+  head.eye r 4 ring cream
+  head.ear-near: ear-round len 4
+  head.ear-far: none
+prairie-dog : haunched "Prairie dog"
+  @3d creatures/mammals/prairie-dog
+  coat tan+4  w 42
+  head r 16 long 16 snout 13
+  head.ear-near: ear-round len 5
+  head.ear-far: none
+  tail-tip: oval 7,4 sable at tail.tip by 4,0
+meerkat : haunched "Meerkat"
+  @3d creatures/mammals/meerkat
+  coat dun+4  belly cream  high 92  w 28  foot 20  tailw 7
+  mark bands: line -20,-66+i*8 -6,-64+i*8 umber+16 2 x 7 on trunk
+  head r 13 long 20 snout 8
+    mark eye-patch: oval 6.5,5.5 sable at 8,-2 on skull
+  head.ear-near: ear-round len 4 coat sable
+  head.ear-far: none
+  tail-tip: oval 6,3 sable at tail.tip by 3,0
+jerboa : haunched "Lesser Egyptian jerboa"
+  @3d creatures/mammals/jerboa
+  coat tawny+4  belly white  high 58  w 38  foot 38  tailw 5
+  head r 15 long 18 snout 8
+  head.eye r 4.6
+  head.ear-near len 34 w 17
+  head.ear-far len 34 w 17
+  head.whiskers: whiskers at 18,6
+  arm len 14 w 5
+  arm-far len 14 w 5
+  tail: limb 4,-8,5 -30,-4,4 -62,-20,3 tawny+4 behind
+  tuft: leaf 20,11 white at -60,-19 turn 206 blunt
+    mark band: box 12,20 sable at 6,0
+kangaroo : haunched "Red kangaroo"
+  @3d creatures/mammals/kangaroo
+  coat rust+6  belly rust+34  high 96  w 46  foot 44  tailw 22  claw sable
+  trunk 0,-92 -12,-70 -28,-32 -24,-4 0,0 22,-10 24,-34 16,-70 10,-92
+  neck 2,-84,22 10,-108,16
+  head r 12 long 30 snout 11
+    mark lip: limb 8,10,7 34,11,7 white on jaw
+  head.ear-near len 32 w 14
+  head.ear-far len 32 w 14
+  haunch size 1.3,1.35
+  tail: limb 4,-12,24 -30,-14,20 -62,-6,12 -88,-3,3 coat behind
+  arm len 32
+  arm-far len 32
+quokka : haunched "Quokka"
+  @3d creatures/mammals/quokka
+  coat taupe  belly taupe+30  high 56  w 52  foot 34  tailw 10
+  head r 17 long 20 snout 12
+  head.ear-near: ear-round len 7
+  head.ear-far: ear-round len 7
+  head.mouth: arc 11,7 80 10 umber-20 1.8 at 14,5
+squirrel : haunched "Red squirrel"
+  @3d creatures/mammals/squirrel
+  coat rust-2  belly cream  high 66  w 34
+  tail: limb 0,-6,20 -30,-14,32 -40,-52,38 -22,-88,30 -34,-104,10 coat+8 behind
+  head r 15 long 18 snout 10
+  head.eye r 3.8
+  head.ear-near: ear-tufted tuft rust-2 len 13 w 10 inner rust-20
+  head.ear-far: ear-tufted tuft rust-2 len 13 w 10 inner rust-20
+  nut: oval 7,8 tan at 24,-42 over arm
+    cap: blob -8,-2! 0,-10 8,-2! brown
+
+# ================================================ MONKEYS ================================================
+baboon : monkey "Olive baboon"
+  @3d creatures/mammals/baboon
+  coat mix(olive;taupe;.6)  long 88  deep 42
+  mark mane: blob 60,-60 16,-30 14,14 30,22 50,10 coat-16 on skin
+  head r 15 long 24 face sable+14
+  rump-pad: oval 7,8 rose+12 at -43,-4
+  tail: limb 4,0,8 -14,-14,8 -28,-8,7 -34,18,6 coat
+mandrill : baboon "Mandrill"
+  @3d creatures/mammals/mandrill
+  coat mix(olive;sable;.5)
+  head face red
+    mark cheek: limb 10,10,9 34,12,7 blue on jaw
+    mark ridge: line 16,8 34,9 blue+34 1.6 on jaw
+  beard: leaf 22,14 amber shaggy 2,8 at head by 6,10 turn 100
+  rump-pad color lilac-6
+  tail: tail-stub len 14
+gelada : baboon "Gelada"
+  @3d creatures/mammals/gelada
+  coat brown-26
+  head r 14 long 14
+  bib: blob 42,0 50,-8 54,4 48,18 40,14 red over cape
+  no mane
+  cape: hair-skirt coat brown-10 w 62 high 44 n 7 at 8,-8 turn -14 over skin
+  tail: tail-thin tuft umber len 48
+macaque : monkey "Japanese macaque"
+  @3d creatures/mammals/macaque
+  coat taupe+14  deep 44  leg 34
+  trunk shaggy 2,26
+  head r 17 face flesh-2
+  rump-pad: oval 7,8 rose+6 at -38,-4
+  tail: tail-stub len 18
+guenon : monkey "Vervet monkey"
+  @note a guenon: the vervet
+  @3d creatures/mammals/guenon
+  coat mix(olive;taupe;.6)+8  belly white
+  head face sable
+    mark brow: line 2,-13 16,-8 white 4 on skull
+    mark cheek: oval 5,10 white at 1,8 on skull
+  tail: tail-switch len 78 w 7 tuft sable
+capuchin : monkey "White-faced capuchin"
+  @3d creatures/mammals/capuchin
+  coat sable-10  deep 38  leg 32
+  mark chest: blob 18,-20 32,-12 44,-2 40,16 22,12 cream on skin
+  leg-front coat sable-10
+  head r 18 coat cream face flesh+20
+    mark cap: blob -22,-24 14,-20 6,-10 -4,-6 -10,14 -24,10 sable-10 on skull
+  tail: limb 4,0,8 -22,2,8 -34,-22,7 -20,-32,6 -14,-20,5 coat
+colobus : monkey "Black-and-white colobus"
+  @3d creatures/mammals/colobus
+  coat sable-14
+  head face sable+6
+    mark brow: line 0,-13 16,-7 white 5 on skull
+    mark cheek: oval 6,11 white at 1,8 on skull
+  mantle: hair-skirt coat white w 74 high 30 n 7 at -4,-4 turn -6 over skin
+  tail: tail-bushy coat white len 74 w 18 turn -22
+bald-uakari : monkey "Bald uakari"
+  @3d creatures/mammals/bald-uakari
+  coat rust-4  long 70  deep 42  leg 28  limb 20
+  trunk shaggy 5,16
+  leg-back.foot coat umber
+  head r 18 coat red face red+8 long 5
+  tail: tail-stub len 20
+proboscis-monkey : monkey "Proboscis monkey"
+  @note a male
+  @3d creatures/mammals/proboscis-monkey
+  coat fawn-14  deep 44
+  mark pale: box 100,40 taupe+34 at 0,26 on skin
+  mark collar: blob 20,-24 32,-12 44,-2 40,14 24,8 cream on skin
+  leg-back coat taupe+34
+  leg-front coat taupe+34
+  far-back coat taupe+34
+  far-front coat taupe+34
+  head coat rust face flesh long 5
+  nose: limb 0,0,8 8,8,11 5,22,10 flesh-6 at head by 18,2
+  tail coat taupe+34 len 70 w 8
+lemur : monkey "Ring-tailed lemur"
+  @3d creatures/mammals/lemur
+  coat taupe+6  belly white
+  head: beast-head at neck.tip by 4,-4 coat white r 13 long 22 snout 8 iris orange melt
+    mark cap: blob -16,-18 6,-16 0,-6 -8,4 -18,4 taupe-10 on skull
+    mark eye-ring: oval 6.5,6 sable at 8,-3 on skull
+    eye: eye-wide 3.6
+  tail: tail-plume coat white len 86 w 13 ring sable rings 9
+golden-lion-tamarin : monkey "Golden lion tamarin"
+  @note shown on a branch
+  @3d creatures/mammals/golden-lion-tamarin
+  @stand no
+  coat orange  long 64  deep 32  leg 14  limb 14
+  mane: oval 24,25 orange+8 scallop 4,12 at 44,-22 over skin
+  face: monkey-head coat umber face umber r 11 long 6 at 48,-20 over mane
+  tail: limb 4,0,9 -16,20,8 -20,56,6 coat
+  branch: bough at 0,34 behind
+aye-aye : monkey "Aye-aye"
+  @note shown crouching on a branch
+  @3d creatures/mammals/aye-aye
+  @stand no
+  coat umber-14  long 74  deep 42  leg 14
+  trunk shaggy 3,24
+  mark hair: line -30+i*7,-16 -34+i*7,-4 grey+10 1.6 x 9 on trunk
+  head: beast-head at neck.tip by 4,-4 coat grey+24 r 16 long 16 snout 9 iris orange melt
+    mark cap: blob -20,-20 4,-20 0,-4 -8,8 -20,8 umber-14 on skull
+    eye: eye-wide 5
+    ear-near: ear len 34 w 26 coat sable inner sable+18 blunt 1
+    ear-far: ear len 34 w 26 coat sable inner sable+18 blunt 1
+  tail: tail-bushy len 78 w 32
+  branch: bough at 0,34 behind
+kinkajou : monkey "Kinkajou"
+  @note shown on a branch, the prehensile tail wrapped round it
+  @3d creatures/mammals/kinkajou
+  @stand no
+  coat fawn-10  belly tawny+10  long 92  leg 16
+  leg-back.foot coat fawn-24
+  leg-front.foot coat fawn-24
+  head: beast-head at neck.tip by 2,-2 r 17 long 14 snout 13 melt
+    eye r 4
+    ear-near: ear-round len 6
+    ear-far: ear-round len 6
+  branch: bough at 0,36 behind
+  tail: limb 6,2,14 -18,10,13 -24,40,11 -8,56,9 6,46,7 coat
+# ================================================ APES ================================================
+chimpanzee : ape "Chimpanzee"
+  @3d creatures/mammals/chimpanzee
+  head face mix(flesh;taupe;.65)+6
+  head.ear-side len 7
+gorilla : ape "Gorilla"
+  @3d creatures/mammals/gorilla
+  deep 64  long 90  limb 32  w 18  hump .34
+  mark silver: blob 6,-60 4,-20 -18,-4 -44,2 -60,-10 -50,-40 grey+20 on skin
+  neck 34,-34,54 54,-42,38
+  head r 21 face sable+8 long 11
+  head.ear-side len 4
+  skin.crown: oval 14,12 coat at 52,-56 melt
+orangutan : ape "Bornean orangutan"
+  @note a flanged adult male
+  @3d creatures/mammals/orangutan
+  coat rust+8  belly none
+  leg-front.leg shaggy 2.6,20
+  mark shag: line -40+mod(i;8)*11,-26+mod(i;8)*-1.4+floor(i/8)*17 -45+mod(i;8)*11,-14+mod(i;8)*-1.4+floor(i/8)*17 rust-14 2 x 24 on skin
+  skin.hair: hair-skirt w 74 high 34 n 9 at 0,4 turn -14 melt
+  head r 16 face umber+16 long 11
+  flange: blob 0,-20 10,-12 9,4 4,18 -5,17 -7,0 umber+8 at head by 5,2
+  beard: leaf 22,14 rust+8 shaggy 2,7 at head by 16,12 turn 84 under flange
+  leg-back.foot coat umber
+  leg-front.foot coat umber
+gibbon : climber "Lar gibbon"
+  @note walking upright, the long arms raised for balance
+  @3d creatures/mammals/gibbon
+  coat umber-16  hand cream  face sable+4
+  head
+    mark ring: arc 10,13 360 0 white 3 at 11,1 on skull
+  arm-far: limb 10,-18,11 34,-44,9 46,-84,7 coat
+  arm-near: limb -10,-18,12 -34,-44,9 -46,-84,7 coat
+  leg-far: limb 6,22,14 22,36,11 14,58,8 coat
+  leg-near: limb -6,22,14 -18,40,11 -14,58,8 coat
+siamang : climber "Siamang"
+  @note shown hanging from a branch
+  @3d creatures/mammals/siamang
+  coat sable-14  hand sable+6  face sable+10
+  head at 10,-30
+  sac: oval 13,11 mix(rose;taupe;.4)+14 at 12,-14 over head
+  arm-far: limb 10,-18,11 26,-44,9 22,-84,7 coat
+  arm-near: limb -10,-18,12 -24,-46,9 -24,-84,7 coat
+  leg-far: limb 6,22,13 24,30,11 14,50,8 coat
+  leg-near: limb -6,22,13 -22,32,11 -12,50,8 coat
+  branch: bough at 0,-86 behind
+spider-monkey : climber "Spider monkey"
+  @note shown hanging by its tail and one arm
+  @3d creatures/mammals/spider-monkey
+  coat fawn-16  belly tan  hand umber-10  face umber
+  head at 12,-32
+  arm-far: limb 10,-18,9 26,-50,7 22,-90,6 coat
+  arm-near: limb -8,-18,9 26,-8,7 34,20,6 coat
+  leg-far: limb 6,22,10 22,34,8 18,60,6 coat
+  leg-near: limb -6,22,10 -16,40,8 -12,64,6 coat
+  tail: limb -10,20,9 -40,0,8 -46,-50,7 -36,-88,6 -24,-96,5 coat behind
+  branch: bough at 0,-92 behind
+sifaka : climber "Verreaux's sifaka"
+  @note shown 'dancing': hopping sideways upright on its hind legs
+  @3d creatures/mammals/sifaka
+  coat ivory  hand sable  face sable+4  w 10
+  head: beast-head at 6,-36 r 13 long 16 snout 8 iris amber
+    ear-near inner taupe
+    ear-far inner taupe
+    mark cap: blob -16,-16 8,-16 0,-7 -16,-2 umber on skull
+    mark mask: oval 9,8 sable at 18,4 on jaw
+    eye: eye-wide 3.4
+  arm-far: limb 10,-18,11 30,-30,8 40,-56,6 coat
+  arm-near: limb -10,-18,11 -26,-34,8 -30,-58,6 coat
+  leg-far: limb 6,20,17 28,32,13 20,54,8 coat
+  leg-near: limb -6,20,17 6,40,13 -10,56,8 coat
+  tail: limb -8,20,10 -40,44,10 -76,56,8 coat behind
+  shade: oval 50,6 grey+30 edge none at 0,66 fade .36 behind
+# ================================================ CLINGING, HANGING, GLIDING ================================================
+galago : climber "Senegal galago"
+  @note the bushbaby, sitting up on a branch
+  @3d creatures/mammals/galago
+  coat taupe+10  belly cream  hand taupe-20  high 26  wide 18
+  head: face-front at 6,-42 r 21 eyes 9.4 iris mix(orange;umber;.2) ears 5 face taupe+36
+  ear: ear len 28 w 17 coat taupe+10 at 18,-56 turn -52
+  ear-left: ear len 28 w 17 coat taupe+10 at -6,-56 turn -128
+  arm-far: limb 12,-12,8 26,4,7 24,26,6 coat
+  arm-near: limb 2,-12,9 14,6,7 12,28,6 coat
+  leg-far: none
+  foot-far: none
+  leg-near: limb -8,18,22 6,8,14 0,28,8 coat
+  tail: limb -10,18,9 -20,44,11 -16,78,15 -18,92,6 coat behind
+  branch: bough at 0,34 behind
+slow-loris : climber "Slow loris"
+  @note shown on a branch
+  @3d creatures/mammals/slow-loris
+  coat mix(brown;dun;.6)  belly cream  hand taupe  high 26  wide 28  w 12
+  body turn 60
+    mark back-stripe: line -22,-30 -26,0 -20,30 brown 5
+  head: face-front at 26,-34 r 25 eyes 9.6 iris orange-10 ears 5 mask umber face cream
+    mark blaze: limb 0,-26,8 0,-12,6 0,0,4 cream on skull
+  arm-far: limb 26,-6,12 38,10,10 38,30,8 coat
+  arm-near: limb 14,-6,13 20,12,11 20,32,8 coat
+  leg-far: limb -8,10,14 2,20,12 2,32,9 coat
+  leg-near: limb -26,8,18 -16,20,13 -20,34,9 coat
+  branch: bough at 0,40 behind
+tarsier : climber "Tarsier"
+  @note shown clinging to an upright stem
+  @3d creatures/mammals/tarsier
+  coat taupe+14  belly dun+20  hand flesh+10  high 28  wide 20  w 8
+  head: face-front at -2,-46 r 29 eyes 13 iris mix(orange;umber;.3) ears 5 face taupe+30
+  ear: ear len 26 w 19 coat taupe+14 at 17,-62 turn -48
+  ear-left: ear len 26 w 19 coat taupe+14 at -21,-62 turn -132
+  stem: limb 36,-240,10 30,0,9 36,240,10 brown behind beyond
+  arm-far: limb 8,-14,8 20,-18,6 32,-20,5 coat
+  arm-near: limb 0,-12,8 14,0,6 30,-2,5 coat
+  leg-far: limb 6,18,10 -2,40,8 30,52,5 coat
+  leg-near: limb -4,16,14 14,30,9 -4,60,7 28,72,5 coat
+  toes: limb 0,0,3.4 10,-5+i*5,3 hand x 3 at hand-near
+  far-toes: limb 0,0,3.4 10,-5+i*5,3 hand x 3 at hand-far
+  tail: limb -4,20,4 -26,48,4 -26,80,3 coat behind
+  tuft: leaf 24,9 umber at -26,66 turn 92
+koala : climber "Koala"
+  @note clinging to a eucalyptus trunk
+  @3d creatures/mammals/koala
+  coat grey+4  belly white  hand grey-20  high 34  wide 26  w 15
+  trunk: box 40,520 taupe+14 at 58,-4 behind beyond
+    mark bark: line -12+i*8,-260 -14+i*8,260 taupe-6 1.6 x 4
+  head: face-front at 6,-44 r 25 eyes 3.6 iris black ears 15 inner white face grey+10 nose sable
+    nose: oval 6,9 sable at 2,8 shine
+  arm-far: limb 14,-22,14 36,-36,12 50,-36,9 coat
+  arm-near: limb 8,-14,16 34,-10,13 50,-14,10 coat
+  leg-far: none
+  foot-far: none
+  leg-near: limb -4,20,24 14,8,18 26,32,14 46,34,10 coat
+  claw: limb 0,0,3 8,2,1 sable x 3 at 52,-18+i*4
+  claw-foot: limb 0,0,3 8,2,1 sable x 3 at 48,30+i*4
+sloth : climber "Brown-throated three-toed sloth"
+  @note shown hanging upside down from a branch
+  @3d creatures/mammals/sloth
+  coat taupe-6  belly taupe+14  hand taupe-20  high 24  wide 42  w 14
+  body shaggy 2,34 turn 0
+    mark moss: oval 26,8 moss at 0,-14
+    mark hair: line -40+i*9,-10 -42+i*9,14 taupe-26 1.6 x 9
+  branch: bough at 0,-62 behind
+  head: face-front at 52,2 r 18 eyes 2.6 iris black ears 1 face cream mask umber-10 coat dun nose sable
+  arm-far: limb 34,-10,14 40,-34,12 38,-58,9 coat
+  arm-near: limb 22,-8,15 26,-34,12 24,-60,9 coat
+  leg-far: limb -22,-8,14 -18,-34,12 -18,-58,9 coat
+  leg-near: limb -34,-6,15 -34,-34,12 -36,-60,9 coat
+  claw: limb 0,0,3 7,-5,2.4 7,4,1 sable x 3 at 24+i*4,-64
+  claw-hind: limb 0,0,3 7,-5,2.4 7,4,1 sable x 3 at -36+i*4,-64
+flying-squirrel : glider "Siberian flying squirrel"
+  @note shown gliding, from above
+  @3d creatures/mammals/flying-squirrel
+  coat grey+4
+  head face white
+sugar-glider : glider "Sugar glider"
+  @note shown gliding, from above, its membranes spread
+  @3d creatures/mammals/sugar-glider
+  coat mix(grey;sky;.2)+6  belly mix(grey;sky;.2)-6  hand flesh+20
+  skin
+    mark stripe: limb 0,-50,3 0,0,7 0,40,3 sable
+    mark hem: line 60,-56 48,-8 50,6 56,42 white 5 mirror
+  head mask sable iris sable face white r 16 ears 1
+    ear: ear len 18 w 14 coat grey+10 at 9,-10 turn -52 mirror under skull
+    mark blaze: leaf 24,6 sable at 0,4 turn -90 on skull
+  tail: limb 0,34,8 0,70,10 0,112,9 coat
+  tail-tip: leaf 26,12 sable at 0,94 turn 90
+bat : group "Bat"
+  @note shown flying, from the front, wings spread
+  @3d creatures/mammals/bat
+  with coat brown-14, wings brown-30
+  wing: poly 8,-14 34,-40 84,-52 92,14 74,4 64,26 48,8 34,32 22,14 8,24 wings mirror round 3
+    mark finger: line 34,-40 92-i*28,14+i*8 wings+16 2 x 3
+  arm: limb 8,-10,6 34,-40,4 84,-52,2 coat mirror
+  foot: line 0,0 -3+i*3,9 coat-20 2 x 3 at 6,30 mirror
+  body: blob 0,-20 14,-14 12,14 0,32 coat both shaggy 2,20
+    mark belly: oval 7,18 coat+18 at 0,8
+  ear: ear len 28 w 16 coat coat at 8,-32 turn -64 mirror
+  head: face-front at 0,-26 r 15 eyes 2.6 iris black ears 1 nose sable face coat+16
+teddy-bear : group "Teddy bear"
+  @note the toy
+  @3d creatures/mammals/teddy-bear
+  @stand
+  with coat fawn, pale cream, ribbon red
+  leg: limb 14,34,30 34,48,28 coat mirror
+  body: blob 0,-20 28,-6 34,26 18,52 0,54 coat both
+    mark belly: oval 18,24 pale at 0,22
+    mark seam: line 0,2 0,44 coat-20 1.6
+  sole: oval 14,16 coat at 42,48 mirror
+    mark pad: oval 9,11 pale
+  arm: limb 24,-6,20 44,14,18 48,28,16 coat mirror
+    mark pad: oval 9 pale at 49,32
+  ear: oval 14 coat at 28,-74 mirror
+    mark inside: oval 8 pale
+  head: oval 37,34 coat at 0,-48
+  muzzle: oval 17,14 pale at 0,-36
+  nose: oval 7,5 sable at 0,-43 shine
+  mouth: line -8,-31 0,-29 0,-38 0,-29 8,-31 sable 2
+  eye: eye 4 at 14,-54 mirror
+  bow: poly 3,-3 22,-14 22,10 3,3 ribbon mirror round 3 at 0,-14
+  knot: oval 5.5,6 ribbon-14 at 0,-14
+sea-otter : group "Sea otter"
+  @note shown floating on its back, a shellfish on its chest
+  @3d creatures/mammals/sea-otter
+  with coat umber
+  water: blob -90,16 -40,18 0,14 40,18 90,14! 84,40 0,48 -84,40 water
+    mark ripple: line -60+i*50,30+odd(i)*5 -48+i*50,27+odd(i)*5 -36+i*50,30+odd(i)*5 water+40 2 x 3
+  foot: leaf 26,14 coat-14 x 2 at -66,2 turn 226+i*30 blunt
+  body: blob 66,6 40,-8 0,-12 -40,-6 -74,6 -66,20 0,28 60,22 coat behind
+    mark belly: blob 66,0 0,-6 -60,2 -40,-20 40,-20 coat+14
+  shell: crescent 11 1 sand at 6,-20
+  arm: limb 26,0,10 22,-14,9 12,-16,7 coat x 2 at 2-i*18,0
+  head: beast-head at 60,-8 coat dun+10 r 17 long 16 snout 14 turn -14
+    ear-near: ear-round len 4
+    ear-far: none
+    whiskers: whiskers whisker umber at 18,8

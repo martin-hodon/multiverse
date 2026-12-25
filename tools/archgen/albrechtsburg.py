@@ -23,11 +23,12 @@
 # Wendelsteins' size, the Elbe tower's height, the west towers' stages (square to 44 m, octagon to 54 m), the
 # Hoeckriger Turm's height, the cathedral's roof pitch.
 import os, json, math, sys
+from kit import parts_build, write_json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from late_gothic import Frame, curtain_window, lucarne_row, write_components, r4, wing, rect_faces, along, clear_span, storeys, plain_storeys
+from geom import area2
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n); return n
+parts, build, add = parts_build()
 comp = lambda use, params, at, **kw: {"type": "component", "use": use, "params": params, "at": at, **kw}
 P2 = lambda pts: [[r4(x), r4(z)] for x, z in pts]
 
@@ -39,8 +40,7 @@ STOREYS = [G, F1, F2]
 EAVE = G + F1 + F2                              # over the court
 PITCH = 52; OV = 0.3
 
-def area(pts): return sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(pts, pts[1:] + pts[:1]))
-def outside_right(pts): return list(reversed(pts)) if area(pts) > 0 else list(pts)   # (planPoints' winding)
+def outside_right(pts): return list(reversed(pts)) if area2(pts) > 0 else list(pts)   # (planPoints' winding)
 
 # ---------------------------------------------------------------- the castle: its wings as blocks on OSM's plan
 # (the outline, OSM way 204553512, is read as the wings it is made of -- each a block with its own walls and hipped roof
@@ -87,7 +87,7 @@ NBC = (sum(p[0] for p in NB) / 4, sum(p[1] for p in NB) / 4); NBA = math.atan2(-
 add("north block roof", {"type": "roof", "form": "hip", "width": 16.6, "length": 16.0, "pitch": 56, "overhang": OV,
                          "at": [[r4(NBC[0]), H0 + EAVE, r4(NBC[1]), r4(math.atan2(math.cos(NBA), math.sin(NBA)))]],
                          "_about": "its roof, steeper, hipped all round"})
-FN = [Frame(NB[(i + 1) % 4], NB[i]) for i in range(4)] if area(NB) > 0 else [Frame(NB[i], NB[(i + 1) % 4]) for i in range(4)]   # (outside on the right)
+FN = [Frame(NB[(i + 1) % 4], NB[i]) for i in range(4)] if area2(NB) > 0 else [Frame(NB[i], NB[(i + 1) % 4]) for i in range(4)]   # (outside on the right)
 LINK = [W(-36.0, 6.0), W(-19.5, 6.0), W(-19.5, 15.0), W(-21.5, 17.1), W(-36.0, 6.9)]
 add("link", {"type": "prism", "plan": {"points": P2(outside_right(LINK))}, "height": EAVE + 0.4 + SUBD, "flatRoof": True, "at": [[0, H0 - SUBD, 0, 0]],
              "_about": "the mass where the north block meets the west and Elbe wings, under the roofs' valley, down to the rock"})
@@ -273,7 +273,7 @@ doc = {"name": "Albrechtsburg",
                   "the seven-bay hall nave, the short transept, the long choir, the Hoeckriger Turm, the west towers with their 1903-09 "
                   "octagons and openwork spires to 81 m, the Fuerstenkapelle; all on the plateau over the rock and its terrace walls."),
        "params": {"detail": 2}, "railing": {"type": "stone"}, "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/albrechtsburg.json"), "w").write(json.dumps(doc, indent=2) + "\n")
+write_json("assets/architecture/albrechtsburg.json", doc, indent=2)
 
 # ---------------------------------------------------------------- the finish
 reg = json.load(open(os.path.join(ROOT, "assets/finishes/regensburg.json")))
@@ -308,5 +308,5 @@ fin = {"name": "Albrechtsburg", "building": "architecture/albrechtsburg",
                   "brown-grey Elbe sandstone (palette meissen-sandstone), its towers, west front and spires near black (meissen-dark), brown tile and Regensburg's stained glass; "
                   "the Burgberg's rock and rubble terrace walls, sandstone setts on the plateau; the castle's windows in leaded quarries."),
        "stone": {"color": "#ece6da", "accent": "#d8d0c0", "pat": "ashlar"}, "rules": rules}
-open(os.path.join(ROOT, "assets/finishes/albrechtsburg.json"), "w").write(json.dumps(fin, indent=2) + "\n")
+write_json("assets/finishes/albrechtsburg.json", fin, indent=2)
 print("parts", len(parts), "rules", len(rules))

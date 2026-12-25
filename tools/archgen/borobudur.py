@@ -14,11 +14,11 @@
 # flaring out to the cushion, a level crown), the square harmika on it and the spire.
 #   East is +x, south is +z; the main stair is the east one. Numbers are worked here and written as numbers.
 import os, sys, json, math
+from kit import parts_build
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from statuary import statue, FACE_PZ, FACE_NZ, FACE_PX, FACE_NX
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 r4 = lambda v: round(v, 4)
 
 # ---- the measures -----------------------------------------------------------------------------------------------

@@ -14,12 +14,13 @@
 #   hypostyle(add, outline=..., ...)         the market hall: a Doric grid set into a convex plan, the open fronts' columns
 #                                            leaning, cupolas over the bays
 import json, math, os
+from kit import write_json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 C = os.path.join(ROOT, "assets/architecture/components/")
 
 
 def save(p, d):
-    open(C + p, "w").write(json.dumps(d, indent=1) + "\n")
+    write_json(C + p, d)
 
 
 def r3(v): return round(v, 3)
@@ -308,3 +309,290 @@ def hypostyle(add, *, outline, x0, z0, dx, dz, margin, floor, colH, colR, omit=(
 if __name__ == "__main__":
     cross(); mushroom(); hyperboloid(); pavilion()
     print("gaudi: 4 components written")
+
+
+# ---------------------------------------------------------------- the Sagrada Familia's towers (2026-12-20)
+# Helpers for a landmark's Gaudi towers, laid out by the caller (sagrada.py): plain numbers, every place [x, y, z, yaw].
+#   sphere_sections(r)                       a loft's sections for a ball of radius r (axis y, centred on 0)
+#   place_local(pl, lx, ly, lz, lyaw)        a point in a tower's own frame (+z its front) carried to the place pl
+#   balls(add, name, pts, r, about)          balls of radius r at the points (fruit, pearls, the Nativity's drips)
+#   bell_tower(add, name, places, H, W, ...) THE APOSTLES' BELL TOWER: a rounded square shaft turning round and drawing in
+#                                            to a parabolic spindle, perforated with louvred slots wound up it in a helix,
+#                                            the bishop's-mitre finial in Venetian mosaic, white pearls, the cross
+#   crossing_tower(add, name, places, ...)   THE EVANGELISTS', MARY'S, JESUS'S TOWER: a round shaft from the roofs, a
+#                                            paraboloid crown faced in white glazed ceramic over the stone, rings of windows
+def sphere_sections(r, n=4, y=0.0):
+    return [{"s": r3(y - r * math.cos(math.pi * k / n)), "a": r3(r * math.sin(math.pi * k / n)), "b": r3(r * math.sin(math.pi * k / n))} for k in range(n + 1)]
+
+
+def place_local(pl, lx, ly, lz, lyaw=0.0):
+    X, Y, Z, yaw = pl; c, s = math.cos(yaw), math.sin(yaw)
+    return [r3(X + lx * c + lz * s), r3(Y + ly), r3(Z - lx * s + lz * c), r3(yaw + lyaw)]
+
+
+def balls(add, name, pts, r, about=None, sides=8, n=4):
+    """balls of radius r centred at the points [x, y, z] (or [x, y, z, yaw]): one instanced loft"""
+    d = {"type": "loft", "axis": "y", "sides": sides, "smooth": 1, "sections": sphere_sections(r, n),
+         "at": [[r3(p[0]), r3(p[1]), r3(p[2]), r3(p[3] if len(p) > 3 else 0)] for p in pts]}
+    if about: d["_about"] = about
+    return add(name, d)
+
+
+def _parab(y, y1, Hv, R):
+    """a parabolic spindle's radius at y: R at y1, closing at the virtual apex Hv (r^2 falls linearly with height)"""
+    return R * math.sqrt(max(0.0, (Hv - y) / (Hv - y1)))
+
+
+def bell_tower(add, name, places, H, W=7.6, base=0.30, finial=0.2, slot=(0.42, 1.4), step=1.9, about=None, crozier_h=None, sanctus=None):
+    """THE APOSTLES' BELL TOWER of the Sagrada Familia (the Nativity's of 1925-30, the Passion's of 1976): H to the cross's
+    top, W the rounded square of its foot. The shaft stands square (a superellipse) to base*H, turns round over a few
+    metres and draws in as a parabolic spindle -- r^2 falling linearly to the finial's foot at (1 - finial) * H, where it
+    is still 0.42 of its round radius -- and is perforated all the way: slots (`slot` [w, h]) in rings `step` apart, each
+    ring turned a little further, so the openings run up it in helices (the louvres the bells sound through). In the
+    square part tall slits, two to a face. The FINIAL: a hexagonal stem, a collar of white pearls, the BISHOP'S MITRE
+    (a flattened lens to a point) with a ring of pearls round its waist, and Gaudi's cross on top -- in Venetian glass
+    mosaic. Parts: '<name> shaft', 'louvres', 'slits', 'finial stem', 'finial mitre', 'finial pearls', 'cross'. Returns
+    the part names."""
+    names = []
+    R = W * 0.46; yb = H * base; y1 = yb + H * 0.06; ys = H * (1 - finial); F = H - ys
+    Hv = (ys - 0.42 ** 2 * y1) / (1 - 0.42 ** 2)          # (r(ys) = 0.42 R)
+    secs = [{"s": -0.5, "a": W / 2, "b": W / 2, "n": 3.4}, {"s": yb * 0.55, "a": W / 2 * 0.985, "b": W / 2 * 0.985, "n": 3.4},
+            {"s": yb, "a": W / 2 * 0.96, "b": W / 2 * 0.96, "n": 3.0}]
+    for k in range(8):
+        y = y1 + (ys - y1) * k / 7
+        secs.append({"s": y, "a": _parab(y, y1, Hv, R), "b": _parab(y, y1, Hv, R), "n": 2})
+    rT = _parab(ys, y1, Hv, R)
+    secs += [{"s": ys + 0.5, "a": rT * 0.8, "b": rT * 0.8, "n": 2}, {"s": ys + 0.9, "a": rT * 0.45, "b": rT * 0.45, "n": 2}]
+    secs = [{k: (r3(v) if isinstance(v, float) else v) for k, v in q.items()} for q in secs]
+    names.append(add(f"{name} shaft", {"type": "loft", "axis": "y", "sides": 28, "smooth": 3, "sections": secs, "at": [[r3(p[0]), r3(p[1]), r3(p[2]), r3(p[3])] for p in places],
+                                       "_about": about or "the bell tower's shaft: square at its foot, turning round and drawing in as a parabolic spindle"}))
+    # the louvres: rings of slots, each ring turned on (helices), as many to a ring as its girth takes
+    sw, sh = slot; at = []; lev = 0; y = y1 + 2.0
+    while y < ys - 2.5:
+        r = _parab(y + sh / 2, y1, Hv, R); n = max(5, round(2 * math.pi * r / (sw * 2.8)))
+        for k in range(n):
+            a = 2 * math.pi * (k + lev * 0.3) / n
+            for pl in places: at.append(place_local(pl, (r - 0.1) * math.sin(a), y, (r - 0.1) * math.cos(a), a))
+        y += step; lev += 1
+    names.append(add(f"{name} louvres", {"type": "box", "width": sw, "length": 0.5, "height": sh, "at": at,
+                                         "_about": "the louvred slots perforating the spindle, wound up it in helices: the bells' voice comes out through them"}))
+    at = []
+    for f in range(4):
+        fa = f * math.pi / 2
+        for u in (-W * 0.17, W * 0.17):
+            for pl in places:
+                p = place_local(pl, u * math.cos(fa) + (W / 2 - 0.12) * math.sin(fa), yb * 0.3, -u * math.sin(fa) + (W / 2 - 0.12) * math.cos(fa), fa)
+                at.append(p)
+    names.append(add(f"{name} slits", {"type": "box", "width": 0.55, "length": 0.4, "height": r3(yb * 0.62), "at": at,
+                                       "_about": "tall slits in the square foot, two to a face"}))
+    # the finial
+    top = lambda dy: [[r3(p[0]), r3(p[1] + ys + dy), r3(p[2]), r3(p[3])] for p in places]
+    names.append(add(f"{name} finial stem", {"type": "loft", "axis": "y", "sides": 6, "smooth": 2, "at": top(0),
+                                             "sections": [{"s": -0.2, "a": r3(rT * 0.62), "b": r3(rT * 0.62)}, {"s": r3(F * 0.12), "a": r3(rT * 0.5), "b": r3(rT * 0.5)},
+                                                          {"s": r3(F * 0.3), "a": r3(rT * 0.44), "b": r3(rT * 0.44)}, {"s": r3(F * 0.34), "a": r3(rT * 0.3), "b": r3(rT * 0.3)}],
+                                             "_about": "the finial's hexagonal stem, in Venetian glass mosaic"}))
+    mw = rT * 1.6
+    # the MITRE: flat-faced (a flattened hexagon: its two broad faces toward +-z), widening, then drawn to a point; red,
+    # a gold band round its widest, a gold tip; a cross cut through each broad face
+    hx = lambda y, a, b: {"s": r3(y), "a": r3(a), "b": r3(b)}
+    MB, MW, MT = F * 0.3, F * 0.46, F * 0.72              # (its foot, its widest, its point)
+    names.append(add(f"{name} finial mitre", {"type": "loft", "axis": "y", "sides": 6, "smooth": 1, "at": top(0),
+                                              "sections": [hx(MB, mw * 0.4, mw * 0.3), hx(MW - F * 0.03, mw * 0.95, mw * 0.5),
+                                                           hx(MW + F * 0.04, mw * 0.95, mw * 0.5), hx(F * 0.62, mw * 0.5, mw * 0.3), hx(MT, 0.12, 0.1)],
+                                              "_about": "the BISHOP'S MITRE, the apostles' sign: flat-faced, widening, drawn to a point, in red Venetian mosaic"}))
+    names.append(add(f"{name} finial band", {"type": "loft", "axis": "y", "sides": 6, "smooth": 1, "at": top(0),
+                                             "sections": [hx(MW - F * 0.035, mw * 1.0, mw * 0.55), hx(MW + F * 0.045, mw * 1.0, mw * 0.55)],
+                                             "_about": "the gold band round the mitre's widest"}))
+    names.append(add(f"{name} finial tip", {"type": "loft", "axis": "y", "sides": 6, "smooth": 1, "at": top(0),
+                                            "sections": [hx(F * 0.6, mw * 0.6, mw * 0.36), hx(F * 0.63, mw * 0.5, mw * 0.31), hx(MT + 0.05, 0.14, 0.12)],
+                                            "_about": "the mitre's gold point"}))
+    fz = mw * 0.5 * 0.866                                  # (the broad faces' plane: the hexagon's flat at 60-120 degrees)
+    cy = MW - F * 0.12
+    cut = []
+    for pl in places:
+        for sg in (1, -1):
+            cut.append(("v", place_local(pl, 0, ys + cy, sg * (fz - 0.02))))
+            cut.append(("h", place_local(pl, 0, ys + cy + F * 0.05, sg * (fz - 0.02))))
+    names.append(add(f"{name} finial cross cuts", {"type": "box", "width": r3(mw * 0.22), "length": 0.12, "height": r3(F * 0.16), "at": [c for k, c in cut if k == "v"],
+                                                   "_about": "the cross cut through each broad face of the mitre"}))
+    names.append(add(f"{name} finial cross bars", {"type": "box", "width": r3(mw * 0.75), "length": 0.12, "height": r3(mw * 0.22), "at": [c for k, c in cut if k == "h"]}))
+    # the PEARLS: a collar round the stem, and a crown of them standing proud on a gold ring under the point
+    RY = F * 0.64
+    names.append(add(f"{name} finial ring", {"type": "column", "radius": r3(mw * 0.62), "height": r3(F * 0.025), "sides": 12, "at": top(RY),
+                                             "_about": "a gold ring round the mitre under its point, the pearls standing on it"}))
+    pr = r3(rT * 0.2); pts = []
+    for pl in places:
+        for k in range(8):
+            a = 2 * math.pi * k / 8
+            pts.append(place_local(pl, rT * 0.5 * math.sin(a), ys + F * 0.32, rT * 0.5 * math.cos(a)))
+        for k in range(10):
+            a = 2 * math.pi * (k + 0.5) / 10
+            pts.append(place_local(pl, mw * 0.5 * math.sin(a), ys + RY + F * 0.025 + pr * 0.85, mw * 0.5 * math.cos(a)))
+    names.append(balls(add, f"{name} finial pearls", pts, pr, "white pearls: a collar round the stem and a crown of them on the ring under the mitre's point"))
+    names.append(add(f"{name} cross", {"type": "component", "use": "components/gaudi-cross",
+                                       "params": {"h": r3(F * 0.29), "arm": r3(F * 0.07), "t": r3(F * 0.045)}, "at": top(MT - 0.25),
+                                       "_about": "the cross on the mitre's point"}))
+    if sanctus:
+        at = []; NL = 24
+        for k in range(NL):
+            a = 2 * math.pi * k / NL; y = H * sanctus + 3.0 * k / NL; r = _parab(y + 0.5, y1, Hv, R)
+            for pl in places: at.append(place_local(pl, (r + 0.02) * math.sin(a), y, (r + 0.02) * math.cos(a), a))
+        names.append(add(f"{name} sanctus", {"type": "box", "width": 0.75, "length": 0.3, "height": 1.0, "at": at,
+                                             "_about": "the letters SANCTUS wound round the spindle, the praise climbing the tower"}))
+    if crozier_h:
+        names += crozier(add, f"{name} crozier", [place_local(pl, 0, ys + F * 0.02, rT * 0.5) for pl in places], r3(F * crozier_h), r3(max(0.08, rT * 0.09)),
+                         about="the CROZIER, the bishop's staff: up the stem's front, its crook curled out under the mitre")
+    return names
+
+
+def crossing_tower(add, name, places, y0, H, R, crown=0.55, white=0.45, top=0.3, cols=None, slot=(0.5, 4.2), wstep=6.0, about=None):
+    """A CENTRAL TOWER of the Sagrada Familia (the Evangelists', Mary's, Jesus's: 2021-2026): rising from the roofs at y0,
+    a round shaft R across (a little swollen at its foot), standing straight to `crown` of its height and from there a
+    paraboloid drawn in to `top` R at H; from `white` of the way up, the crown faced in white glazed ceramic over the
+    stone, a horizontal rib every `wstep`. Clad all the way in `cols` vertical RIBS, and between them tall narrow SLOTS
+    (`slot` [w, h]) one over another in vertical columns, `wstep` apart. Parts '<name> shaft', 'crown', 'ribs', 'crown
+    ribs', 'slots', 'crown slots'. Returns (names, the crown's radius at H)."""
+    L = H - y0; yc = y0 + L * crown; yw = y0 + L * white
+    Hv = (H - top ** 2 * yc) / (1 - top ** 2)
+    rad = lambda y: R if y <= yc else _parab(y, yc, Hv, R)
+    N = cols or max(10, round(2 * math.pi * R / 2.4))
+    at0 = [[r3(p[0]), r3(p[1] + y0), r3(p[2]), r3(p[3])] for p in places]
+    sec = lambda y, f=1.0: {"s": r3(y - y0), "a": r3(rad(y) * f), "b": r3(rad(y) * f)}
+    names = [add(f"{name} shaft", {"type": "loft", "axis": "y", "sides": 32, "smooth": 2,
+                                   "sections": [sec(y0, 1.06)] + [sec(y0 + (yw - y0) * k / 5) for k in range(1, 6)], "at": at0,
+                                   "_about": about or "the tower's stone shaft, rising from the roofs"})]
+    levels = []; y = y0 + 2.0
+    while y + wstep < H - 1.5: levels.append(y); y += wstep
+    cs = [sec(yw)]
+    for yl in levels:
+        if yl <= yw + 0.6: continue
+        cs += [sec(yl - 0.25), sec(yl, 1.0) | {"a": r3(rad(yl) + 0.14), "b": r3(rad(yl) + 0.14)}, sec(yl + 0.25)]
+    cs += [sec(H - 0.6), {"s": r3(H - y0), "a": r3(rad(H) * 0.7), "b": r3(rad(H) * 0.7)}, {"s": r3(H - y0 + 0.4), "a": r3(rad(H) * 0.35), "b": r3(rad(H) * 0.35)}]
+    cs = [q for i, q in enumerate(cs) if i == 0 or q["s"] > cs[i - 1]["s"] + 0.01]
+    names.append(add(f"{name} crown", {"type": "loft", "axis": "y", "sides": 32, "smooth": 1, "sections": cs, "at": at0,
+                                       "_about": "the crown: a paraboloid faced in white glazed ceramic, a rib round it at every level (with the vertical ribs, a grid)"}))
+    groups = {"ribs": [], "crown ribs": [], "slots": [], "crown slots": []}
+    for yl in levels:
+        r = rad(yl + wstep / 2); wh = "crown " if yl + wstep / 2 > yw else ""
+        if r < 1.2: continue
+        rr = rad(yl + wstep) - 0.05                      # (a rib at the level's TOP radius: sunk at its foot, flush at its head -- no steps)
+        for k in range(N):
+            a = 2 * math.pi * k / N
+            for pl in places: groups[wh + "ribs"].append(place_local(pl, rr * math.sin(a), yl, rr * math.cos(a), a))
+            a = 2 * math.pi * (k + 0.5) / N
+            if r > 2.0 and yl + wstep < H - 3:
+                for pl in places: groups[wh + "slots"].append(place_local(pl, (r - 0.1) * math.sin(a), yl + (wstep - slot[1]) / 2, (r - 0.1) * math.cos(a), a))
+    for g, at in groups.items():
+        if not at: continue
+        if "ribs" in g:
+            names.append(add(f"{name} {g}", {"type": "box", "width": 0.4, "length": 0.6, "height": r3(wstep + 0.05), "at": at,
+                                             "_about": "the vertical ribs the shaft is clad in"}))
+        else:
+            names.append(add(f"{name} {g}", {"type": "box", "width": slot[0], "length": 0.5, "height": slot[1], "at": at,
+                                             "_about": "tall narrow slots between the ribs, one over another in columns"}))
+    return names, rad(H)
+
+
+# ---------------------------------------------------------------- the Sagrada Familia's nave and its parts (2026-12-22)
+# Reusable Gaudi pieces for a church (sagrada.py), all plain numbers, every place [x, y, z, yaw]:
+#   ellipsoid_sections(rh, rv)                a loft's sections for an ellipsoid (axis y, centred on 0): a column's knot
+#   tree_column(add, name, places, ...)       THE BRANCHING TREE COLUMN: a trunk star-fluted at its foot and drawn round
+#                                             as it rises (the double twist), an ellipsoid knot, an optional stem on to a
+#                                             second knot, leaning branches to the vault, each crowned by a hyperboloid
+#                                             flare where it meets the vault
+#   hyperboloid_window(add, name, places, ..) a HYPERBOLOID WINDOW: a concave funnel standing out of a wall round a
+#                                             round light (the opening itself is the wall's: round_opening)
+#   round_opening(at, cy, r)                  a wall opening that is a circle (a semicircular head over a semicircular
+#                                             foot) centred cy over the wall's foot -- the light behind the funnel
+#   crozier(add, name, places, h, r)          a bishop's CROZIER: a staff curled over into a crook, a round tube
+def ellipsoid_sections(rh, rv, n=4, y=0.0):
+    return [{"s": r3(y - rv * math.cos(math.pi * k / n)), "a": r3(rh * math.sin(math.pi * k / n)), "b": r3(rh * math.sin(math.pi * k / n))} for k in range(n + 1)]
+
+
+def tree_column(add, name, places, knot, r, branches, stem=None, points=8, sides=16, knot_r=None, branch_r=None, branch_sides=8,
+                crowns=(2.2, 1.6), crown_sides=10, about=None):
+    """GAUDI'S TREE COLUMN (the Sagrada Familia's nave, 1923 model, built 2000-2010): at each of `places` (its foot):
+    the TRUNK up to `knot`, r round -- star-fluted at its foot (`points` points: points/4 superellipse lofts turned
+    against each other, as the double twist of Gaudi's column shows its flutes) and drawn round as it rises; the
+    KNOT, an ellipsoid (`knot_r` across, r * 1.45 by default); `stem` (h, r2): the main stem going on up from the knot
+    h further, r2 round, to a second knot; the BRANCHES: [(level, azimuth, reach, top)] -- leaving the knot (level 1)
+    or the second knot (2), heading `azimuth` radians in the place's own frame (0 its local +x), meeting the vault at
+    `top` over the foot `reach` metres out -- each a tapering column (`branch_r`), and where it meets the vault a
+    hyperboloid FLARE (`crowns` (h, R): the capital that opens into the vault's light well; None: none). Parts
+    '<name> trunk', 'knots', 'stems', 'upper knots', 'branches <k>' (one per slant), 'crowns'. Returns the names."""
+    names = []
+    P = [[r3(p[0]), r3(p[1]), r3(p[2]), r3(p[3] if len(p) > 3 else 0)] for p in places]
+    k_ = max(1, points // 4)
+    sec = [{"s": 0, "a": r, "b": r, "n": 0.85}, {"s": r3(knot * 0.3), "a": r3(r * 0.97), "b": r3(r * 0.97), "n": 1.1},
+           {"s": r3(knot * 0.62), "a": r3(r * 0.93), "b": r3(r * 0.93), "n": 1.6}, {"s": r3(knot + 0.3), "a": r3(r * 0.88), "b": r3(r * 0.88), "n": 2.0}]
+    names.append(add(f"{name} trunk", {"type": "loft", "axis": "y", "sides": sides, "smooth": 1, "sections": sec,
+                                       "at": [[p[0], p[1], p[2], r3(p[3] + j * math.pi / 2 / k_)] for p in P for j in range(k_)],
+                                       "_about": about or "the trunk: star-fluted at its foot, its flutes multiplying and drawing round as it rises -- the double twist"}))
+    kr = knot_r or r * 1.45
+    names.append(add(f"{name} knots", {"type": "loft", "axis": "y", "sides": 10, "smooth": 1, "sections": ellipsoid_sections(kr, r3(kr * 0.8)),
+                                       "at": [[p[0], r3(p[1] + knot), p[2], p[3]] for p in P], "_about": "the knot, an ellipsoid where the column branches"}))
+    lv = {1: knot}
+    if stem:
+        h, r2 = stem; lv[2] = knot + h
+        names.append(add(f"{name} stems", {"type": "column", "radius": r2, "height": r3(h + 0.2), "sides": 10, "taper": 0.85,
+                                           "at": [[p[0], r3(p[1] + knot), p[2], p[3]] for p in P], "_about": "the main stem going on up from the knot"}))
+        names.append(add(f"{name} upper knots", {"type": "loft", "axis": "y", "sides": 10, "smooth": 1, "sections": ellipsoid_sections(r3(r2 * 1.5), r3(r2 * 1.2)),
+                                                 "at": [[p[0], r3(p[1] + lv[2]), p[2], p[3]] for p in P], "_about": "its second knot"}))
+    rb = branch_r or r * 0.5
+    groups, tops = {}, []
+    for lev, az, reach, top in branches:
+        y0 = lv[lev]; L = math.hypot(reach, top - y0); deg = math.degrees(math.atan2(reach, top - y0))
+        g = groups.setdefault((lev, round(deg, 2), round(L, 2)), [])
+        for p in P:
+            g.append([p[0], r3(p[1] + y0), p[2], r3(p[3] + az)])
+            c, s = math.cos(p[3] + az), math.sin(p[3] + az)
+            tops.append([r3(p[0] + reach * c), r3(p[1] + top), r3(p[2] - reach * s), 0])
+    for i, ((lev, deg, L), at) in enumerate(sorted(groups.items())):
+        names.append(add(f"{name} branches {i + 1}", {"type": "column", "radius": r3(rb if lev == 1 else rb * 0.85), "height": L, "sides": branch_sides, "taper": 0.72,
+                                                      "lean": {"deg": deg, "toward": [1, 0], "each": True, "local": True}, "at": at,
+                                                      "_about": "the branches, leaning out from the knot to the vault: its weight brought down as a tree carries its crown"}))
+    if crowns:
+        ch, cR = crowns
+        names.append(add(f"{name} crowns", {"type": "loft", "axis": "y", "sides": crown_sides, "smooth": 1, "at": tops,
+                                            "sections": [{"s": r3(-ch), "a": r3(rb * 0.6), "b": r3(rb * 0.6)}, {"s": r3(-ch * 0.5), "a": r3(rb * 0.9), "b": r3(rb * 0.9)},
+                                                         {"s": r3(-ch * 0.15), "a": r3(cR * 0.5), "b": r3(cR * 0.5)}, {"s": 0, "a": cR, "b": cR}],
+                                            "_about": "where each branch meets the vault it opens out in a hyperboloid -- the vault's leaves round its wells of light"}))
+    return names
+
+
+def round_opening(at, cy, r, **kw):
+    """a round opening (an oculus) of radius r centred `cy` over the face's foot, `at` along it"""
+    return {"at": r3(at), "width": r3(2 * r), "sill": r3(cy), "springing": r3(cy), "head": {"profile": "semicircular"}, "foot": {"profile": "semicircular"}, **kw}
+
+
+def hyperboloid_window(add, name, places, R, r, depth, sides=16, t=0.18, about=None):
+    """GAUDI'S HYPERBOLOID WINDOW, seen from outside: a funnel standing `depth` out of the wall, R round at its lip,
+    narrowing concave (a hyperboloid's flank: flat at the lip, steep at the neck) to the round light r at the wall,
+    where the wall has a round opening (round_opening) of radius r with its glass. Each place [x, y, z, yaw] is the
+    light's centre ON the wall's outer face, yaw turned so the place's local +z points out of the wall. A dome of the
+    jujia profile (concave) with an oculus, laid on its side, its lip outward. Returns the part's name."""
+    lo = 0.25; hi = 2.0 * (depth - lo * (R - r)) * R / (R - r) ** 2 + lo      # (y(d) = lo d + (hi - lo) d^2 / 2R reaches depth at d = R - r)
+    at = []
+    for p in places:
+        c, s = math.cos(p[3]), math.sin(p[3])
+        at.append([r3(p[0] + depth * s), r3(p[1]), r3(p[2] + depth * c), r3(p[3])])
+    return add(name, {"type": "dome", "radius": R, "sides": sides, "thickness": t, "oculus": r3(r), "head": {"profile": "jujia", "lo": lo, "hi": r3(hi), "seg": 4},
+                      "lean": {"deg": 90, "toward": [0, -1], "each": True, "local": True}, "at": at, "cantilever": r3(depth + 0.3),
+                      "_about": about or "the hyperboloid windows: funnels of stone narrowing to the light, the glass at their necks"})
+
+
+def crozier(add, name, places, h, r, about=None):
+    """a bishop's CROZIER at each place [x, y, z, yaw]: a staff h tall (a column r thick), curled over at its head into
+    a crook toward the place's local +z (a round tube swept along the curl, laid upright). Parts '<name> staff',
+    '<name> crook'. Returns the names."""
+    k = h * 0.24                                          # (the crook's height over the staff's top)
+    curl = [(0, 0), (k * 0.55, 0.0), (k * 0.92, k * 0.18), (k, k * 0.5), (k * 0.85, k * 0.8), (k * 0.55, k * 0.86), (k * 0.4, k * 0.66)]   # (up, aside)
+    prof = [[r3(r * 0.85 * math.cos(2 * math.pi * j / 6)), r3(r * 0.85 * math.sin(2 * math.pi * j / 6))] for j in range(6)]
+    P = [[r3(p[0]), r3(p[1]), r3(p[2]), r3(p[3] if len(p) > 3 else 0)] for p in places]
+    n1 = add(f"{name} staff", {"type": "column", "radius": r, "height": r3(h - k + 0.1), "sides": 6, "at": P, **({"_about": about} if about else {})})
+    # (the curl drawn in the level plane -- local -x the height to come, local +z aside -- then tipped 90 degrees about
+    #  the staff's top toward local +x, which stands it up: a point -u along the heading rises by u)
+    n2 = add(f"{name} crook", {"type": "sweep", "step": r3(max(0.08, k / 8)), "profile": prof, "path": [[r3(-u), 0, r3(a)] for u, a in curl],
+                               "lean": {"deg": 90, "toward": [1, 0], "each": True, "local": True}, "cantilever": r3(k * 0.8),
+                               "at": [[p[0], r3(p[1] + h - k), p[2], p[3]] for p in P], "_about": "its crook, curled out over its staff"})
+    return [n1, n2]

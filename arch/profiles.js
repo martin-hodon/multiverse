@@ -75,7 +75,25 @@ export const PROFILES = {
 
   // TWO centres on the springing line, `spread` half-widths apart: the pointed family. spread 1 is the
   // equilateral arch (centres at the opposite springing points), > 1 a lancet, < 1 a drop arch.
+  // (2026-12-22) `over` raises both centres `over` half-widths above the springing line: the POINTED HORSESHOE of the
+  // Maghreb (arc brise outrepasse -- the Almohads', the Marinids', the Hassan II Mosque's), turning back in under itself
+  // below the springing as the horseshoe does. Without `over` the curve is the plain pointed one, point for point.
   pointed: (a, p) => {
+    if (p.over) {
+      const c = a * (p.spread ?? 1), cy = a * p.over, r = Math.hypot(a + c, cy);
+      const apex = Math.sqrt(r * r - c * c), dl = Math.atan2(cy, a + c), half = Math.atan2(apex, c);
+      // (each side in two arcs, split at the level of the centres: the bulge's widest point is always a vertex, so a
+      //  coarse arch keeps its horseshoe -- one segment at least below it, one above)
+      const n = segsFor(dl + half, p, 2), n1 = Math.max(1, Math.round(n * dl / (dl + half))), n2 = Math.max(1, n - n1);
+      const left = arc(c, cy, r, Math.PI + dl, Math.PI, n1, []);
+      left.pop();
+      arc(c, cy, r, Math.PI, Math.PI - half, n2, left);
+      const right = arc(-c, cy, r, half, 0, n2, []);
+      right.pop();
+      arc(-c, cy, r, 0, -dl, n1, right);
+      left.pop();
+      return pin([...left, [0, cy + apex], ...right.slice(1)], a);
+    }
     const spread = p.spread ?? 1, c = a * spread, r = a + c;
     const n = segsFor(Math.asin(Math.sqrt(r * r - c * c) / r), p, 2);   // each of the two arcs, from its own span
     const apex = Math.sqrt(r * r - c * c);                // where the two arcs meet, on the centre line
@@ -101,6 +119,11 @@ export const PROFILES = {
     for (let k = 1; k <= n; k++) { const x = -a + (a - cap) * k / n, y = rise * k / n; left.push([left[left.length - 1][0], y], [x, y]); }
     return pin([...left, ...left.slice().reverse().map(([x, y]) => [-x, y])], a);
   },
+
+  // THE INCA TRAPEZOID (2026-12-22, tools/archgen/inca.py): the jambs leaning in straight from the springing to a flat
+  // lintel `cap` (its half-width: any share of the foot's -- the corbel caps its capstone at half) at `rise` over the
+  // springing: the doorway, window and niche of Inca masonry, narrower at the head than at the sill.
+  trapezoid: (a, p) => { const cap = Math.max(.02, Math.min(p.cap ?? a * .8, a)); return pin([[-a, 0], [-cap, p.rise ?? 2 * a], [cap, p.rise ?? 2 * a], [a, 0]], a); },
 
   // THE CURTAIN ARCH (Vorhangbogen, Saxon late Gothic -- the Albrechtsburg's windows): the head of a curtain drawn up
   // at its hooks. Each shoulder is a quarter circle of radius `rise` centred on the jamb at the cusp's height, so it

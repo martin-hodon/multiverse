@@ -1,0 +1,78 @@
+# THINGS OF SCHOOL, SCIENCE AND NEWS.
+experiment : group "Experiment"
+  foot: box 60,8 iron at 0,96 round 2
+  burner: box 14,40 steel at 0,72
+  flame: leaf 30,16 sky-10 blunt turn -90 at 0,52
+  flame: leaf 18,8 sky+40 blunt turn -90 at 0,52 edge none
+  leg: line 40,22 52,100 iron 4 mirror
+  net: box 96,5 iron at 0,20
+  flask: poly 10,-66 10,-28 44,16 both glass round 4
+    mark fluid: box 120,34 magenta at 0,10
+    mark bubble: oval 4 magenta+40 x 4 at -18+i*12,4-odd(i)*10
+  lip: box 28,7 glass at 0,-68 round 3
+  steam: line 0,0 -5,-10 5,-20 0,-30 grey 3 x 3 at -12+i*12,-76
+specimen : group "Specimen"                          # a butterfly on its pin
+  case: box 170,130 walnut round 3
+  ground: box 146,106 paper thick 1.6
+  wing: leaf 58,46 orange turn -36 blunt fat .6 at 2,-10 mirror
+    mark spot: oval 6 black at 44,0
+  wing: leaf 42,36 orange-10 turn 40 blunt fat .6 at 2,-4 mirror
+  body: limb 0,-24,5 0,-4,8 0,24,3 black
+  feeler: line 0,-24 14,-44 black 1.8 mirror
+  pin: oval 3.4 steel at 0,-12
+  label: box 50,13 white at 0,42 thick 1.2
+  words: line -18,42 18,42 ink 2
+homework : group "Homework"
+  book: exercise-book at -26,-4 turn -10
+  sheet: sheet w 96 h 116 at 34,14 turn 6
+    rule: line -40,-40+i*16 40,-40+i*16 sky 1.4 x 6
+    sum: text "4 + 5 = 9" 14 navy at -8,-32
+    sum: text "8 − 3 = 5" 14 navy at -8,0
+    sum: text "2 + 6 =" 14 navy at -16,32
+  pencil: pencil slope -45 amber at 48,48 size 0.463
+message : mobile "Message"
+  bubble: speech-bubble w 52 h 26 tx -24 ty 22 at -4,-34
+    words: writing 34 n 2 gap 8 wide 2.4 at 0,-4
+  bubble: speech-bubble lime w 48 h 26 tx 24 ty 22 at 6,2
+    words: writing 32 n 2 gap 8 wide 2.4 at 0,-4
+  bubble: speech-bubble w 40 h 22 tx -20 ty 18 at -10,34
+    heart: heart red at 0,0.103 size 0.85
+cipher : group "Cipher"                              # two discs of letters, one turning in the other
+  outer: oval 90 brass
+  inner: oval 60 cream
+  tick: line 60,0 90,0 brass-30 1.6 around 12 by 0,0 first 15
+  tick: line 34,0 60,0 cream-30 1.6 around 12 by 0,0 first 15
+  letter: disc-letters ink 75 sizes 17
+  letter: disc-letters crimson 47 sizes 14 turn 60
+  hub: oval 34 brass+10
+  pin: oval 7 iron
+disc-letters : group
+  with color ink, r 75, sizes 17
+  a: text "A" sizes color bold at 0,-r
+  b: text "B" sizes color bold at r*.5,-r*.866 turn 30
+  c: text "C" sizes color bold at r*.866,-r*.5 turn 60
+  d: text "D" sizes color bold at r,0 turn 90
+  e: text "E" sizes color bold at r*.866,r*.5 turn 120
+  f: text "F" sizes color bold at r*.5,r*.866 turn 150
+  g: text "G" sizes color bold at 0,r turn 180
+  h: text "H" sizes color bold at -r*.5,r*.866 turn 210
+  i-l: text "I" sizes color bold at -r*.866,r*.5 turn 240
+  j: text "J" sizes color bold at -r,0 turn 270
+  k: text "K" sizes color bold at -r*.866,-r*.5 turn 300
+  l: text "L" sizes color bold at -r*.5,-r*.866 turn 330
+media : group "Media"
+  tv: news-screen at 0,-40 size .8
+  paper: news-page at -58,44 size .56 turn -10
+  radio: group at 40,58
+    aerial: line 34,-24 52,-60 steel 3
+    body: box 92,48 crimson round 6
+    speaker: oval 16 black at -22,2
+    dial: box 34,12 cream at 20,-8 thick 1.4
+    knob: oval 5 steel x 2 at 12+i*18,12
+matchbox : group "Small box"
+  tray: poly 30,-28 92,-28 92,28 30,28 pine
+  match: limb 40,-20+i*8 84,-20+i*8 pine+30 4 x 6
+  head: oval 3.6 red x 6 at 84,-20+i*8 thick 1.2
+  sleeve: box 120,66 sky-10 round 2 at -26,0
+    mark strike: box 130,12 chocolate at 0,28
+  star: star 18 5 .45 amber at -26,-6

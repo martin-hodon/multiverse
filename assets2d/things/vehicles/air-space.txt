@@ -1,0 +1,358 @@
+# IN THE AIR AND IN SPACE. Kinds: jet, plane-prop, copter, rotor, prop-front, solar-wing, flyer-hanging
+
+# ---- airliners
+airliner : jet "Jet airliner"
+  @3d items/modern/air/airliner
+  trim teal
+jumbo-jet : jet "Jumbo jet"
+  trim navy
+  body: blob 108,4 96,-14 78,-30 40,-34 14,-20 -60,-18 -106,-14 -104,-6 -60,18 70,20 98,14 color
+    mark belly: box 240,16 color-14 at 0,18
+    mark stripe: box 240,5 trim at 0,5
+  upper: oval 2.4,3.2 sky x 4 step 9,0 at 40,-20 thick 1
+  windscreen: poly 78,-26 86,-20 92,-12 78,-12 navy round 1
+  engine2: box 34,16 steel round 7 at -8,46
+  intake2: oval 3.4,7 iron-10 at 7,46
+propeller-airliner : jet "Propeller airliner"
+  no intake
+  color silver
+  trim blue-10
+  fin: poly -70,-14 -96,-54 -80,-56 -48,-16 color
+    mark top: box 60,12 trim at -80,-54
+  engine: box 36,13 steel round 6 at 16,28
+  engine2: box 36,13 steel round 6 at -8,44
+  prop: prop-front len 17 blade amber at 36,28
+  prop2: prop-front len 17 blade amber at 12,44
+supersonic-jet : jet "Supersonic airliner"
+  trim silver
+  no far-wing tail-wing engine intake wing
+  fin: poly -50,-10 -84,-50 -96,-50 -88,-6 color
+  far: poly 30,-8 -40,-28 -48,-10 color-18 under body
+  body: blob 122,14 96,0 60,-10 -40,-10 -104,-8 -110,-2 -60,8 60,10 96,10 color
+    mark line: box 260,2.4 trim at 0,5
+  pane x 13 at -58,-2 size .8
+  door at 68,0 size .7
+  windscreen: poly 78,-6 90,-3 86,1 76,0 navy
+  wing: blob 58,6! 10,14 -20,34 -46,58! -66,58! -70,8! color-8
+  engine3: box 46,11 steel round 3 x 2 at -48+i*4,18+i*13
+jet-fighter : group "Jet fighter"
+  @fit 1.12
+  far: poly 20,-10 -24,-26 -36,-10 steel-24
+  fin: poly -56,-8 -92,-50 -76,-50 -30,-10 steel-10
+  body: blob 108,2 76,-8 40,-13 -60,-12! -92,-10! -92,12! -30,14 40,10 76,8 steel-6 shaded
+  nozzle: box 13,18 iron at -96,1 round 2
+  canopy: blob 28,-11! 42,-24 56,-22 72,-8! amber
+  intake: poly 14,2 40,2 34,14 10,14 iron
+  tail-wing: poly -58,2 -86,2 -106,18 -84,18 steel-14
+  wing: poly 26,4 -20,48 -36,48 -38,4 steel-10
+  missile: limb -48,50 -14,50 white 5
+  tip: poly -14,47 -6,50 -14,53 red
+# ---- with propellers
+light-plane : plane-prop "Light aircraft"
+  @3d items/modern/air/light-plane
+  @stand
+  color white  trim blue+6
+  no far-wing wing leg wheel
+  fin
+    mark band: box 90,9 trim at -70,-34
+  prop
+  strut: limb 26,10 6,-34 grey 5
+  top-wing: box 92,9 white round 4 at 14,-38
+  leg: limb -6,14 -10,38 steel 5
+  leg: limb 50,14 54,36 steel 5
+  wheel: wheel r 11 at -10,42
+  wheel: wheel r 10 at 54,42
+seaplane : plane-prop "Seaplane"
+  @stand .01
+  fin
+  leg: limb 10,16 0,48 steel 5
+  leg: limb 40,14 50,48 steel 5
+  no wheel
+  float: blob -48,46! 60,44! 82,46 70,60 0,62 -40,56 white shaded
+    mark keel: box 200,8 red at 0,60
+  water: sea-strip at 0,56
+wwii-fighter : plane-prop "WWII fighter"
+  color olive
+  trim olive-14
+  no leg wheel
+  mark blotch: blob -20,-8 0,-12 14,0 0,8 -14,6 brown x 3 at -60+i*46,0 on body edge none
+  wing: blob 40,2! 4,2! -10,24 0,46 14,42 30,20 olive-8
+  badge: oval 7 blue at 10,24
+  badge2: oval 3 white at 10,24 edge none
+  cabin: blob -4,-18! 6,-32 22,-32 38,-17! pane
+  nose: box 16,34 black round 4 at 62,0
+biplane : plane-prop "Biplane"
+  color amber  trim red
+  fin red
+  no cabin far-wing
+  pilot: oval 8 leather at -2,-24 under body
+  goggles: oval 3.4 glass at 4,-25 under body
+  wing: poly 40,6 0,6 -14,22 26,22 color-6
+    mark rib: line -14+i*8,24 2+i*8,4 color-30 1.6 x 6
+  strut: limb 4+i*28,10 -2+i*28,-44 walnut 5 x 2
+  wire: line 4,8 28,-42 iron 1.6
+  wire: line 32,8 0,-42 iron 1.6
+  top: poly 48,-56 8,-56 -10,-40 30,-40 color
+    mark rib: line -10+i*8,-38 6+i*8,-58 color-24 1.6 x 6
+  nose: box 15,34 red round 4 at 62,0
+early-monoplane : plane-prop "Early monoplane"
+  color cream
+  trim cream-20
+  blade_len 34
+  no fin body tail-wing cabin far-wing
+  boom: line -88,-6! 0,-14! 0,12! -88,2! walnut 3
+  rib: line 0,-14 -14,10 walnut 2 x 6 at -4-i*13,0 size 1,1-i*.13
+  tail: poly -96,-24 -80,-24 -78,16 -94,14 color
+  body: blob 0,-14! 50,-14 56,0 50,14 0,12! color
+  pilot: oval 8 leather at 12,-20 under body
+  far-wing: poly 46,-14 12,-14 30,-46 64,-46 color-18 behind
+  wing: poly 46,-4 12,-4 -12,34 26,34 color-8
+    mark rib: line -14+i*9,36 14+i*9,-6 color-34 1.6 x 5
+  engine: oval 9,16 iron at 56,0
+  prop blade walnut
+autogyro : plane-prop "Autogyro"
+  color blue
+  trim blue-10
+  no cabin wing far-wing
+  pilot: oval 8 leather at -8,-24 under body
+  shield: poly 4,-17 10,-30 14,-17 glass
+  mast: line -4,-16 12,-60 28,-16 iron 4
+  rotor: rotor len 86 at 12,-52 turn -6
+  tail-wheel: wheel r 6 at -72,14
+glider : group "Glider"
+  @fit 1.12
+  far: poly -4,-8 40,-92 52,-92 24,-8 white-20
+  fin: poly -92,-6 -88,-46 -76,-46 -70,-4 white
+  tail: box 34,6 white round 2 at -84,-48
+  body: blob 92,4 76,-14 44,-20 10,-12 -60,-2 -94,-6 -94,2 -40,10 30,18 72,16 white shaded
+  canopy: blob 36,-17! 52,-22 72,-14 78,-5! 40,-4! sky-20
+  wing: poly 30,4 0,4 -66,88 -54,92 white-6
+    mark tip: poly -80,100 -40,100 -40,70 -80,70 red
+early-flyer : group "Early flyer (1903)"
+  @fit 1.12
+  low: wing-frame at 0,34
+  strut: line 0,0 0,-54 walnut 3 x 5 at -66+i*30,34
+  strut: line 0,0 0,-54 walnut-14 2.4 x 5 at -46+i*30,20
+  man: limb -20,14 10,14 26,12 black 9
+  head: oval 7 skin2 at 34,10
+  motor: box 20,14 iron round 2 at -28,12
+  top: wing-frame at 0,-22
+  front: wing-frame size .4 at 82,10
+  front2: wing-frame size .4 at 82,-6
+  boom: line 40,22 78,6 walnut 3
+  tail: poly -104,-34 -92,-38 -92,24 -104,28 cream-10
+  boom2: line -96,-20 -60,-24 walnut 3
+  boom3: line -96,18 -60,30 walnut 3
+  prop: leaf 24,6 walnut blunt turn -90+i*180 at -70,2 x 2
+  skid: line -40,54 76,54 walnut 4
+  leg: line 0,34 0,54 walnut 3 x 3 step 34,0 at -10,0
+propeller : group "Propeller"
+  turn 42
+  blade: blob 8,-5! 50,-16 88,-13 94,-4 88,8 40,10 8,6! oak shaded mirror
+  body: box 30,20 oak round 6
+  disc: oval 15 steel
+  bolt: oval 2.4 iron around 6 by 9,0 edge none
+  hole: oval 4 iron
+# ---- rotors
+helicopter : copter "Helicopter"
+  @3d items/modern/air/helicopter
+  @stand
+rescue-helicopter : copter "Rescue helicopter"
+  @stand
+  color white  low red
+  fin red
+  boom red
+  no skid leg leg
+  mark line: box 200,5 amber at 0,8 on body
+  door: box 30,40 black round 3 at -10,-6
+  pane: box 14,18 pane round 3 at -34,-12
+  leg: limb -20,24 -22,38 iron 5
+  leg: limb 32,24 34,36 iron 5
+  wheel: wheel r 9 at -22,42
+  wheel: wheel r 9 at 34,42
+  winch: limb 6,-36 22,-34 iron 6
+  rope: line 20,-34 20,52 iron 2
+  hook: arc 5,5 230 270 iron 3 at 20,57
+drone : group "Drone"
+  arm: limb 20,-6 72,-22 iron 8 mirror
+  motor: box 13,20 iron round 3 at 74,-26 mirror
+  blur: oval 34,4 grey+30 fade .36 at 74,-38 mirror
+  blade: leaf 32,5 iron blunt turn i*180 at 74,-38 x 2 mirror
+  leg: limb 22,8 34,42 iron 6 mirror
+  foot: limb 26,44 44,44 iron 6 mirror
+  body: blob 0,-20 26,-16 30,0 20,16 0,18 both silver shaded
+  lamp: box 10,5 lime round 2 at 14,-6
+  camera: oval 12 iron at 0,26
+  lens: oval 6 sky at 0,27
+# ---- without an engine
+hot-air-balloon : group "Hot-air balloon"
+  cord: line 22,44 12,74 bark 2 mirror
+  bag: blob 0,-104 52,-90 78,-46 66,-6 22,46! both yellow shaded 10
+    mark gore: blob 0,-110! 72,-56 0,60! 50,-56 red mirror
+    mark gore: blob 0,-110! 14,-50 0,60! both red
+    mark gore2: blob 0,-110! 48,-50 0,60! 30,-50 blue mirror
+    mark side: blob 40,-120! 96,-56 40,60! 120,40! 120,-110! blue mirror
+    mark band: box 200,9 white at 0,14
+    mark shine: oval 7,20 white fade .25 at -46,-60 turn 24
+  mouth: box 50,7 walnut round 3 at 0,46
+  burner: box 16,8 iron at 0,60
+  flame: leaf 12,8 flame turn -90 at 0,57
+  basket: poly 18,74 15,98 both wicker round 3
+    mark checks wicker-24 7
+  rim: box 40,6 wicker-20 round 3 at 0,74
+parachute : group "Parachute"
+  line: line -84+i*28,-20 (i-3)*3,60 grey 1.6 x 7
+  dome: blob 0,-98 58,-80 90,-20! 72,-30 54,-18! 36,-28 18,-17! 0,-26 both white shaded 10
+    mark gore: poly 0,-104 (i-1.5)*52-13,-6 (i-1.5)*52+13,-6 red x 4
+  man: flyer-hanging cloth forest lower forest helm forest at 0,64
+paraglider : group "Paraglider"
+  line: line -84+i*24,-52-sin(i*22.5)*32 0,44 grey 1.6 x 8
+  wing: blob -92,-30! -70,-72 0,-96 70,-72 92,-30! 74,-34! 50,-58 0,-70 -50,-58 -74,-34! green shaded 10
+    mark cell: box 15,140 yellow at (i-2.5)*34,-60 turn (i-2.5)*14 x 6
+  seat: blob -16,48! -4,54 8,54 16,48! 14,72 -14,72! black behind
+  man: flyer-hanging at 0,46
+    man.legs: legs-sitting lower
+  seat: blob -14,52! 8,56 10,74 -16,72! black under man
+hang-glider : group "Hang glider"
+  sail: poly 94,-30 -72,-70 -34,-34 orange-14
+  sail: poly 94,-30 -34,-34 -88,22 orange
+    mark rib: line 94,-30 -60,-4 orange-24 2
+  keel: limb -46,-34 92,-30 grey 5
+  frame: line 26,-28 2,54! 56,54! 26,-28 grey 5
+  bag: limb -42,30,13 0,30,17 28,28,15 navy
+  arm: limb 26,30 36,42 44,54 red 9
+  head: oval 9 amber at 42,24
+  face: oval 5 skin2 at 47,26 edge none
+paper-plane : group "Paper plane"
+  far: poly 96,0 -66,-46 -44,8 white-10
+  fold: poly 96,0 -44,8 -26,44 white-24
+  near: poly 96,0 -44,8 -86,48 white
+  crease: line 96,0 -44,8 white-34 2
+ornithopter : group "Flying machine (ornithopter)"
+  mast: box 12,64 oak at 0,-26
+  wing: blob 6,-26! 40,-64 104,-86! 92,-58 96,-20! 80,-34 68,2! 58,-16 38,10! 28,-6 8,4! sand mirror
+    mark rib: line 6,-26 30+i*28,20-i*26 oak 3.4 x 3
+  spar: limb 4,-26,8 40,-64,7 104,-88,4 oak mirror
+  rope: line 6,-6 44,24 straw 2 mirror
+  hull: poly 66,20 54,48 both oak shaded
+    mark board: line -80,34 80,34 oak-24 2.4
+  wheel: oval 7 oak+10 at 44,20 mirror
+  leg: limb 26,48 42,80 oak 7 mirror
+zeppelin : group "Zeppelin"
+  @fit 1.12
+  fin: poly -70,-18 -92,-46 -66,-48 -40,-26 steel-10
+  body: blob 104,0 80,-22 20,-32 -50,-23 -104,0 -50,23 20,32 80,22 steel+18 shaded
+    mark rib: line left,(i-1)*15 right,(i-1)*15 steel-6 1.6 x 3
+    mark hoop: line -80+i*32,-50 -80+i*32,50 steel-6 1.6 x 6
+  fin: poly -52,8 -94,8 -92,40 -72,40 steel-10
+  cabin: blob 26,30! 74,24! 70,40 58,46 32,46 cream
+  pane: box 7,7 navy round 1 x 4 at 36+i*9,36 thick 1
+  engine: box 24,11 cream round 5 at -4,46
+  strut: line -4,34 -4,42 iron 3
+  prop: limb -18,38 -18,54 iron 4
+# ---- space
+space-rocket : group "Space rocket"
+  tower: line 0,-104 0,-84 red 3
+  capsule: poly 0,-94 9,-74 both silver
+  top: poly 10,-74 12,-46 both white
+    mark half: box 12,14 black at 7,-64
+  mid: box 32,46 white at 0,-24
+    mark band: box 60,6 black at 0,-20
+    mark half: box 12,24 black at 14,8
+  low: box 42,82 white at 0,38
+    mark square: box 21,22 black x 3 at -10+odd(i)*20,-28+i*24
+  fin: poly 20,52 36,84 20,84 black mirror
+  nozzle: poly 9,79 13,94 both iron
+  pad: box 78,7 iron round 2 at 0,96
+space-shuttle : group "Space shuttle"
+  tank: blob 0,-104 16,-86 19,-64 19,74! both orange at -4,0 shaded
+    mark seam: line -30,-40+i*54 30,-40+i*54 orange-16 2 x 2
+  booster: blob 0,-86 9,-70 10,-60 10,78! both white at -36,0
+    mark band: box 40,3 grey x 3 at 0,-40+i*44
+  skirt: poly 8,78 13,94 both iron at -36,0
+  wing: poly 40,16 70,72 40,72 white
+    mark edge: line 42,12 74,74 black 7
+  body: blob 28,-60 38,-44 44,-10 44,74! 14,74! 14,-10 18,-44 white
+    mark nose: oval 22,13 black at 28,-58
+    mark edge: box 8,150 black at 44,20
+  pane: box 9,12 sky at 34,-32 turn -14
+  nozzle: poly -6,72 6,72 9,86 -9,86 iron x 2 at 22+i*15,0
+v2-rocket : group "Early rocket"
+  @stand
+  body: blob 0,-176 16,-138 24,-90 22,-40 14,-12! both white
+    mark check: box 26,36 black x 4 at -13+odd(i)*26,-134+i*36
+  fin: poly 14,-56 50,-14 50,0 14,-14 white
+  fin: poly -14,-56 -50,-14 -50,0 -14,-14 black
+  mid-fin: poly -4,-58 4,-58 4,0 -4,0 cream-10
+  nozzle: poly 9,-12 12,-2 both iron
+lunar-module : group "Lunar module"
+  ground: moon-dust at 0,72
+  leg: limb 32,24 74,66 silver 5 mirror
+  brace: line 36,44 58,50 silver-20 3 mirror
+  foot: oval 13,5 silver at 76,69 mirror
+  mid-leg: limb 0,40 0,68 silver 5
+  nozzle: poly 9,42 15,56 both iron
+  low: box 88,36 gold round 2 at 0,26 shaded
+    mark fold: line -40+i*16,0 -34+i*16,50 gold-24 2 x 6
+  waist: box 80,14 iron at 0,2
+  cabin: poly -36,-6 -40,-28 -24,-48 24,-48 40,-28 36,-6 steel shaded
+  pane: poly 4,-36 22,-36 16,-18 black
+  door: box 18,14 steel-14 at -14,-16
+  dish: poly -58,-58 -34,-58 -40,-46 -50,-46 silver
+  arm: line -44,-48 -32,-34 iron 3
+  mast: line 24,-48 30,-66 iron 2.4
+rover : group "Planet rover"
+  ground: moon-dust color terracotta at 0,72
+  arm: limb 48,8 78,2 86,24 silver 6
+  hand: box 15,12 iron round 2 at 86,30
+  bar: limb -50,20 -10,38 iron 6
+  bar: limb -56,56 -16,34 54,56 iron 6
+  wheel: wheel-deep r 17 hub silver n 14 tyre iron x 3 at -62+i*58,54
+  body: box 112,26 white round 3 at -2,8 shaded
+    mark low: box 160,10 gold at 0,10
+  dish: ngon 11 6 silver at -22,-12
+  battery: limb -58,-2 -84,-20 iron 18 flat
+    mark thread black 5
+  mast: box 7,58 silver at 36,-34
+  head: box 34,16 white round 2 at 40,-68
+  eye: oval 4 sky-30 x 2 step 11,0 at 38,-68
+satellite : group "Satellite"
+  @fit 1.12
+  bar: limb -40,0 40,0 steel 6
+  panel: solar-wing w 66 h 40 at 68,0 mirror
+  mast: line 0,-26 0,-48 iron 4
+  dish: sector 30 180 0 white at 0,-62 size 1,.62
+  horn: line -14,-60 0,-78 14,-60 iron 2
+  tip: oval 4 iron at 0,-80
+  body: cube gold size .58 at -8,29
+  mast2: line -14,30 -20,54 iron 3
+  ball: oval 4 iron at -21,56
+  mast3: line 14,30 26,50 iron 3
+space-station : group "Space station"
+  @fit 1.12
+  mast: line 60,-76 60,76 steel 4 mirror
+  panel: solar-wing w 32 h 62 m 2 n 5 x 2 at 46+i*34,-42 mirror
+  panel: solar-wing w 32 h 62 m 2 n 5 x 2 at 46+i*34,42 mirror
+  truss: box 204,9 steel round 2
+    mark cross: line 0,-6 8,6 steel-34 2 x 14 at -100+i*15,0
+  radiator: poly 6,-32 18,-32 14,-14 8,-14 white mirror
+  arm: box 60,12 silver round 5
+  core: box 14,74 white round 6 at 0,2
+  ring: box 18,8 gold round 2 x 2 at 0,-14+i*28
+  capsule: poly 6,38 12,56 both silver
+  small: box 16,8 blue at 22,50 mirror
+space-capsule : group "Space capsule"
+  turn 24
+  body: poly 17,-62 58,40 both silver shaded
+    mark seam: line -70,14 70,14 silver-24 2
+    mark seam: line 0,-70 -4,50 silver-24 2
+  foot: blob -62,38! 62,38! 40,56 0,62 -40,56 bark
+  neck: box 34,13 steel at 0,-66 round 2
+  mast: limb 0,-72 0,-92 steel 7
+  pane: poly -5,-9 5,-9 7,9 -7,9 navy at 15,-16 mirror
+  jet: box 9,7 iron round 2 at 34,24 mirror
+sputnik : group "First satellite"
+  rod: limb 10,-20,5 -96,-14+i*26+i*i*6,2.4 grey x 2
+  rod: limb 20,-10,5 -60+i*30,72+i*16,2.4 grey x 2
+  ball: oval 34 steel+10 at 32,-34 shaded shine
+    mark seam: line -40,2 0,8 40,2 steel-20 2.4

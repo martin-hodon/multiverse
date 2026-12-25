@@ -1,0 +1,49 @@
+# SMALL PARTS EVERYTHING SHARES, and patterns laid on a shape (left right top bottom width height: the shape painted on)
+
+# an eye seen from the side or the front: iris, glint; a rim of another colour
+eye : group
+  with r 4, iris black, ring none
+  rim: oval r*1.5 ring thick 1.2 if ring
+  ball: oval r iris edge none
+  glint: oval r*.32 white edge none at r*.35,-r*.35
+
+# ---- patterns: `mark stripes navy 6 on body`. They cover whatever they are painted on.
+stripes : group                      # upright stripes, n of them; lean: their slant
+  with color navy, n 6, lean 0, thickness .5
+  box (width/n)*thickness,height*1.6 color x n step width/n at left+width/n*.5,(top+bottom)/2 skew lean edge none
+bands : group                        # level bands
+  with color navy, n 5, thickness .5
+  box width*1.2,(height/n)*thickness color x n step 0,height/n at (left+right)/2,top+height/n*.5 edge none
+spots : group                        # spots strewn evenly in rows
+  with color white, n 5, r 3
+  row: group x n step 0,height/n at left,top+height/n*.5
+    oval r color x 6 step width/6 at width/12*(0.5+odd(j)),0 edge none
+checks : group
+  with color red, n 5, soft .55
+  stripes color n fade soft
+  bands color n*height/width fade soft
+bricks : group                       # courses of bricks: the joints
+  with color cream, n 7, wide 1.4, course height/n
+  bed: line 0,0 width,0 color wide x n step 0,course at left,top
+  joint: line 0,0 0,course color wide x n*5 at left+mod(i;5)*width/5+odd(floor(i/5))*width/10,top+floor(i/5)*course
+planks : group                       # upright boards: the joints
+  with color walnut, n 5, wide 1.4
+  line 0,0 0,height color wide x n+1 step width/n at left,top
+grain : group                        # wood grain along x
+  with color walnut, n 3
+  line 0,0 width*.35,height*.03 width*.7,0-height*.03 width,0 color 1.3 x n at left,top+height*(i+.7)/(n+.4)
+mesh : group                         # a net, a sieve, wire: slanting lines both ways
+  with color grey, n 8, wide 1.2
+  line 0,0 height,height color wide x n*2 step width/n at left-height,top
+  line height,0 0,height color wide x n*2 step width/n at left-height,top
+tiles : group                        # rows of round-ended tiles, scales, feathers
+  with color roof_tile, n 5, m 7
+  row: group x n step 0,height/n at left,top
+    oval width/m*.55,height/n*.75 color-10 x m+1 step width/m at 0,0 thick 1
+speckle : group                      # grains strewn evenly over it (or over wide by high round cx,cy), no two alike
+  with color white, n 26, r 1.6, wide width, high height, cx (left+right)/2, cy (top+bottom)/2
+  oval r*rnd(i;.6;1.3) color x n at cx+wide*(mod(i*.7549+.3;1)-.5),cy+high*(mod(i*.5698+.4;1)-.5) edge none
+mesh-square : group                                  # square tiles: the joints
+  with color grey, n 10, wide 1.2
+  line 0,0 0,height color wide x n+1 step width/n at left,top
+  line 0,0 width,0 color wide x floor(height*n/width)+2 step 0,width/n at left,top

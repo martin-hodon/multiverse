@@ -1,0 +1,150 @@
+# ---- vehicles at their work, and going places
+means-of-transport : group "Means of transport"
+  @stand
+  plane: jet at 0,-168 size .8
+  train: train-side at 0,-64 size .72
+  car: motorcar at -52,0 size .5
+  bike: bicycle teal at 48,0 size .5
+freight : scene "Transport of goods"
+  earth asphalt  horizon 40
+  hill: hill grass-8 at 60,44 size 1.8 under ground
+  dash: box 24,4 white x 6 step 46,0 at -114,90 edge none
+  truck: cargo red at -4,78 size .95
+cargo : lorry "Cargo"
+  @stand
+  no box
+  sides: box 132,12 blue-12 at -34,-28
+  load: group at -34,-34
+    crate: box 38,30 oak x 3 at -42+i*41,-15
+      mark planks oak-24 4
+    crate: box 38,30 card x 2 at -22+i*41,-45
+  @show load
+trip : scene "Trip"
+  sun: sun at -84,-62
+  peak: mountain at 60,34 size 1.2 under ground
+  road: poly -130,60 130,60 130,88 -130,88 asphalt
+  car: motorcar teal at -10,80 size .75
+    luggage: box 40,18 leather round 3 at -26,-98
+    luggage: box 30,14 red round 3 at 8,-96
+    rail: line -52,-88 28,-88 iron 2.4
+    head: oval 7 skin3 at 14,-68 under windscreen
+sea-cruise : sea-scene "Sailing"
+  boat: sail at 0,66 size 2.8
+  gull: gull x 2 at -70+i*24,-50+i*12
+aviation : scene "Aviation"
+  horizon 84
+  jet: jet at 20,-44 size .8
+  heli: group at -56,34
+    rotor: line -44,-26 44,-26 iron 3
+    mast: line 0,-26 0,-14 iron 4
+    tail: poly -14,-6 -58,-12 -60,-24 -66,-24 -64,-4 -14,8 amber
+    body: oval 24,15 amber
+    pane: sector 14 100 -80 sky at 6,1
+    skid: line -16,22 22,22 iron 3
+    leg: line -8,13 -10,22 iron 2.4 mirror
+  balloon: group at 74,44
+    bag: blob 0,-30 22,-20 20,2 5,20 both red
+      mark stripes white 4
+    basket: box 11,9 wicker at 0,30
+    cord: line 5,20 5,26 iron 1.4 mirror
+public-transport : street "Public transport"
+  tram: tram-side at -30,70 size .66
+  bus: bus-side amber at 34,102 size .62
+  stop: group at 98,56
+    pole: box 4,70 steel at 0,-34
+    disc: oval 13 lemon edge forest thick 5 at 0,-70
+    word: text "H" 13 forest bold at 0,-69
+sightseeing : street "Sightseeing tour"
+  temple: portico w 100 len 50 n 5 at 40,44
+  tower: tower wall sandstone w 26 len 96 at -80,44
+  bus: bus-side at 0,86 size .82
+    open: box 150,18 red+10 at -24,-92
+    head: oval 7 mix(skin1;skin5;rnd(i)) x 6 at -84+i*24,-106
+    top: sector 7.6 180 180 mix(hair_blond;hair_black;rnd(i+3)) x 6 at -84+i*24,-107
+    front: box 150,16 red+10 at -24,-92
+# ---- inside
+cockpit : view "Cockpit"
+  frame: box 240,200 day round 22
+  cloud: cloud at -50,-58
+  cloud: cloud at 60,-46 size .8
+  bar: poly -5,-104 5,-104 9,-14 -9,-14 slate
+  edge: poly -130,-110 -104,-110 -122,-10 -130,-10 slate
+  edge: poly 130,-110 104,-110 122,-10 130,-10 slate
+  panel: blob -130,-14! 0,-26 130,-14! 130,110! -130,110! slate
+  screen: box 48,34 black round 4 x 3 at -62+i*62,10
+  horizon: box 40,13 sky x 3 at -62+i*62,2 edge none
+  ground: box 40,13 brown x 3 at -62+i*62,16 edge none
+  dial: oval 8 white x 6 at -75+i*30,42
+  yoke: group at -62,76
+    post: box 8,40 black at 0,20
+    grip: limb -26,-14 -26,8 0,8 26,8 26,-14 black 9
+  yoke: group at 62,76
+    post: box 8,40 black at 0,20
+    grip: limb -26,-14 -26,8 0,8 26,8 26,-14 black 9
+  lever: limb -6,96 -6,64 steel 5 x 2 step 12,0
+cable-cabin : scene "Cabin"
+  peak: mountain at -50,60 size 1.7 under ground
+  peak: mountain at 60,60 size 1.4 under ground
+  cable: line -130,-52 130,-84 iron 3
+  arm: line 0,-70 0,-30 iron 5
+  cabin: box 104,84 red round 14 at 0,14 shaded
+  pane: box 40,40 glass round 5 at 22,4 mirror
+  band: box 104,6 white at 0,36 edge none
+  head: oval 8 mix(skin2;skin5;i) x 2 at -20+i*40,14 under band
+corridor : view "Corridor"
+  frame: box 240,200 cream round 22
+  ceiling: poly -130,-110 130,-110 34,-34 -34,-34 white
+  floor: poly -130,110 130,110 34,36 -34,36 oak
+  carpet: poly 16,36 66,110 both crimson
+  end: box 68,70 cream-6 at 0,1
+  window: window at 0,-4 size 1.6
+  wall: poly 34,-34 130,-110 130,110 34,36 cream-12 mirror
+  door: poly 48,-18 66,-30 66,58 48,45 oak mirror
+  door: poly 80,-40 112,-62 112,92 80,68 oak mirror
+  lamp: oval 9,4 lemon at 0,-62
+  lamp: oval 14,5 lemon at 0,-84
+seat : room "Seat"
+  paint sky+14  boards slate  floor 60
+  window: box 90,64 white round 12 at 0,-48 edge white thick 6
+  seat: group x 2 at -44+i*88,86
+    leg: box 40,14 iron at 0,-7
+    back: box 62,96 blue round 12 at 0,-72
+    head: box 40,22 white round 6 at 0,-110
+    cushion: box 66,24 blue+12 round 8 at 0,-24
+    arm: box 10,34 slate-10 round 4 at 36,-34 mirror
+standing-room : room "Standing room"
+  paint cream  boards slate  floor 70
+  window: box 80,50 day round 8 x 2 step 104,0 at -52,-30
+  bar: limb -130,-72 130,-72 amber 5
+  strap: group x 4 at -76+i*50,-70
+    loop: line 0,0 0,14 iron 3
+    grip: ring 9,6 amber at 0,22
+  person: person cloth red skin skin3 hairs hair_black at -58,92 size .6
+    arm-r raise 160 bend 0
+  person: person cloth teal hairs hair_blond at -4,92 size .6
+    hair: hair-long hair_blond
+    arm-r raise 160 bend 0
+  person: person cloth violet skin skin5 hairs hair_black at 50,92 size .6
+    hair: hair-curly
+    arm-r raise 160 bend 0
+luggage-hold : group "Luggage compartment"
+  @stand
+  car: car-rear-far teal
+    glass if 0
+    plate if 0
+  lid: blob -34,-82 -40,-116 0,-124 40,-116 34,-82 teal+8
+  lid-glass: blob -28,-90 -32,-108 0,-114 32,-108 28,-90 glass
+  hole: box 82,42 coal round 5 at 0,-60
+  case: suitcase at -21,-39 size 0.273
+  case: suitcase amber at 19.9,-39 size 0.212
+  bag: box 24,12 forest round 4 at 20,-68
+travel-agency : shopfront "Travel agency"
+  trade blue wall sky+20
+  windows if 0
+  globe: oval 26 water at 0,-88
+    mark land: blob -20,-14 -4,-18 2,-6 -10,8 -18,2 leaf
+    mark land: blob 6,2 18,-4 22,8 10,18 leaf
+  plane: jet at 6,-100 size .5 turn -14
+  sign if 0
+  poster: box 18,24 mix(sun;sky;i) x 2 at -36+i*28,-24
+    mark sea: box 30,10 sea at 0,8

@@ -1,10 +1,10 @@
 import os
+from kit import parts_build, write_json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import json
 A = os.path.join(ROOT, 'assets/architecture/elements/')
-def save(p, d): open(A + p, 'w').write(json.dumps(d, indent=2) + "\n")
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+def save(p, d): write_json(A + p, d, indent=2)
+parts, build, add = parts_build()
 
 # ---- the domed core: four piers, four arches, pendentives, a window ring, a ribbed dome ----
 add("piers", {"type": "box", "width": "pier", "length": "pier", "height": "spring",

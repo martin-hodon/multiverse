@@ -26,7 +26,10 @@ for (const k of archNames({ which })) {
     rings++;
     const fit = (fn) => Math.max(...at.map((a) => { const t = Math.atan2(a[2] - cz, a[0] - cx); return Math.min(wrap(a[3] - fn(t)), wrap(a[3] - fn(t) - Math.PI)); }));
     const off = Math.min(fit((t) => -t), fit((t) => -t + Math.PI / 2));
-    if (off > 0.05) { bad++; console.log(`${k}: "${n}" -- ${at.length} copies round (${cx.toFixed(2)}, ${cz.toFixed(2)}) at r ${R.toFixed(2)}, up to ${(off * 180 / Math.PI).toFixed(0)} degrees off the ring${fit((t) => t) < 0.02 ? " (yaw +t: the mirror -- -t was meant)" : ""}`); }
+    // (askew AND the mirror's own turn: pairs on an octagon's faces, a rectangle's pegs, all turned alike, lie round a
+    //  centre too, and are no ring gone wrong -- eleven of them were reported until 2026-12-25)
+    const mirror = Math.min(fit((t) => t), fit((t) => t + Math.PI / 2));
+    if (off > 0.05 && mirror < 0.1) { bad++; console.log(`${k}: "${n}" -- ${at.length} copies round (${cx.toFixed(2)}, ${cz.toFixed(2)}) at r ${R.toFixed(2)}, up to ${(off * 180 / Math.PI).toFixed(0)} degrees off the ring${fit((t) => t) < 0.02 ? " (yaw +t: the mirror -- -t was meant)" : ""}`); }
   }
 }
 console.log(`${rings} rings of numbers`);

@@ -15,9 +15,10 @@
 #   the windows' sill 4 m and head 26.5 m; the square shafts to 58 m, the octagons to 86 m, the caps 9 m and the finials;
 #   the side portals' size; the dormers' rows and number; 10 bays (the windows) where the real hall has 11 pillars a side.
 import os, json, math
+from kit import parts_build, write_json
+from shapes import onion_height
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 comp = lambda use, params, at, **kw: {"type": "component", "use": use, "params": params, "at": at, **kw}
 r4 = lambda v: round(v, 4)
 Q, PI = math.pi / 2, math.pi
@@ -59,16 +60,13 @@ def welsche_haube():
                       "_knobR": "the neck (knobR / 2 across, 0.7 knobR tall) and the little knob on it (an onion of knobBulge, knobNeck)",
                       "_rodH": "the rod (rodR, rodH), the ball (ballR in radius, a drop 2.1 ballR tall) and the cross (crossH, its bars crossW); haube_height() in tools/archgen/frauenkirche_munich.py adds it all up"},
            "build": cb, "parts": cp}
-    open(os.path.join(ROOT, "assets/architecture/components/welsche-haube.json"), "w").write(json.dumps(doc, indent=2) + "\n")
+    write_json("assets/architecture/components/welsche-haube.json", doc, indent=2)
 
 
-def onion_h(a, bulge, neck):               # an onion's height over its springing, `a` its half-width (profiles.js onion)
-    R1, R2 = a * max(1, bulge), a * max(.05, neck)
-    return math.sqrt(max(0, R1 * R1 - a * a)) + math.sqrt(R1 * R1 + 2 * R1 * R2)
 def haube_height(R, footH, bulge, neck, knobR, kb=1.3, kn=0.8, rodH=None, ballR=None, crossH=None):
     rodH, ballR, crossH = rodH if rodH is not None else R * .03, ballR if ballR is not None else R * .03, crossH if crossH is not None else R * .07
-    return (footH + onion_h(R, bulge, neck) + knobR * 1.1 + onion_h(knobR, kb, kn) - knobR * .2 + rodH
-            + onion_h(ballR * .4, 2.5, .45) - ballR * .6 + crossH - ballR * .3)
+    return (footH + onion_height(R, bulge, neck) + knobR * 1.1 + onion_height(knobR, kb, kn) - knobR * .2 + rodH
+            + onion_height(ballR * .4, 2.5, .45) - ballR * .6 + crossH - ballR * .3)
 
 
 welsche_haube()
@@ -221,7 +219,7 @@ doc = {"name": "Frauenkirche (Munich)",
        "_about": "THE FRAUENKIRCHE, Munich (1468-88; the caps 1525), from components: a late-Gothic BRICK HALL CHURCH -- nave and aisles one height, rib-vaulted at 31m on two rows of slender pillars, the buttresses drawn inside as wall piers with chapels between them, a tall lancet in every bay of the plain outer wall, the polygonal choir -- under ONE steep roof of plain tiles with rows of shed dormers, a pent roof round the wall-head under a light frieze; the side portals in ogee frames; the two WEST TOWERS, square and banded by friezes to 58m, then octagons, each under its WELSCHE HAUBE (`welsche-haube`) to 98.5m, the south one climbed by its `tower-stair`; between them the porch with the main portal and the recessed front under the great gable.",
        "params": {"detail": 4}, "base": {"height": BASE, "steps": 1, "stepOut": 0.4, "margin": 3}, "railing": {"type": "stone"},
        "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/frauenkirche-munich.json"), "w").write(json.dumps(doc, indent=2) + "\n")
+write_json("assets/architecture/frauenkirche-munich.json", doc, indent=2)
 
 # ---- THE FINISH: red brick in monk bond, light friezes, the plain-tile roof, green copper caps, white inside
 fin = {"name": "Frauenkirche (Munich)", "building": "architecture/frauenkirche-munich",
@@ -249,5 +247,5 @@ fin = {"name": "Frauenkirche (Munich)", "building": "architecture/frauenkirche-m
            {"surface": ["wall", "ceiling"], "side": "in", "pattern": "stone/plaster", "palette": "plaster-white", "_about": "white inside"},
            {"surface": "floor", "pattern": "floors/flagstones", "palette": "granite"},
            {"surface": ["wall", "ceiling", "roof"], "pattern": "stone/brick monk bond", "palette": "munich-brick"}]}
-open(os.path.join(ROOT, "assets/finishes/frauenkirche-munich.json"), "w").write(json.dumps(fin, indent=2) + "\n")
+write_json("assets/finishes/frauenkirche-munich.json", fin, indent=2)
 print("towers", TX, TZ, FRONT, "walltop", WALLTOP, "ridge", round(RIDGE, 2), "YW", round(YW, 2), "dormers", len(dorm))

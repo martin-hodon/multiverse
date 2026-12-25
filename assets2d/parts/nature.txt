@@ -1,0 +1,236 @@
+# NATURE'S OWN KINDS: weather, heavenly bodies, stones and stuffs, energy. (Landscapes and what stands far off in them: scene.txt.)
+
+planet : group                                       # lit from the upper left
+  with color blue, r 40
+  body: oval r color
+  mark night: crescent r*1.02 .24 black fade .08 turn 35 on body
+craters : group                                      # marks for a body of stone: ring walls strewn over it
+  with color grey-14
+  oval 4+7*rnd(i),3+6*rnd(i) color x 11 at (left+right)/2+(6+27*rnd(i+3))*cos(i*137),(top+bottom)/2+(6+27*rnd(i+3))*sin(i*137)
+earth-ball : planet
+  color sea
+  mark land: blob -34,-26 -10,-36 6,-26 -4,-12 -12,-2 -22,-8 meadow on body
+  mark land: blob -16,4 -2,8 0,20 -10,34 -18,20 meadow on body
+  mark land: blob 14,-16 34,-24 46,-6 40,16 28,30 20,14 10,2 meadow on body
+  mark ice: oval 22,6 snow at 0,-38 on body
+  mark ice: oval 22,5 snow at 0,38 on body
+moon-ball : group                                    # lit: how much of it shines (.5 half), from the right; .001 new, 1 full
+  with lit 1, color moon, dark night+14
+  disc: oval 40 dark
+  mark light: crescent 40 lit color
+  mark crater: craters black fade .1
+stars : group                                        # a night sky full of them, over a whole scene
+  with n 40, color white
+  star 1.6+2.4*rnd(i+1) 5 .42 color x n at -114+228*rnd(i+2),-94+188*rnd(i*1.7+5) edge none
+comet-shape : group                                  # flying to the lower left
+  tail: leaf 150,40 ice-10 fade .3 turn -32 fat .12 edge none at -14,8
+  tail: leaf 118,22 white fade .64 turn -32 fat .12 edge none at -12,7
+  head: oval 15 ice
+  core: oval 8 white edge none
+flame : group                                        # 60 high, standing on the origin
+  with color flame, heart sun
+  outer: blob 0,0 -17,-8 -19,-24 -10,-40 -6,-30 0,-62! 10,-44 13,-34 18,-40! 20,-20 14,-6 color
+  mark inner: blob 0,2 -10,-6 -10,-18 0,-38! 10,-18 10,-6 heart
+globe-lines : earth-ball                             # the Earth with its net of lines, 80 across
+  no ice
+  parallel: arc 40*cos(i*25-50),7*cos(i*25-50) 180 0 white 1.6 x 5 at 0,40*sin(i*25-50) fade .64
+  meridian: arc 13+i*14,40 180 90 white 1.6 x 2 mirror fade .64
+half-sun : group
+  with color sun
+  ray: leaf 24,9 color-6 blunt around 9 by 44,0 fan 180 edge none
+  disc: oval 36 color
+saturn-ball : group                                  # with its rings, 170 across
+  back: arc 78,17 180 180 tan-8 9
+  back: arc 62,13 180 180 cream-10 6
+  ball: planet tan+18
+    mark band: bands tan 5 .4 on body
+  front: arc 78,17 180 0 tan-8 9
+  front: arc 62,13 180 0 cream-10 6
+small-galaxy : group
+  oval 34,12 lilac-10 turn -24 edge none fade .64
+  oval 22,7 lilac+20 turn -24 edge none
+  oval 7,6 white edge none
+aurora : group                                       # hanging curtains of light
+  back: blob -120,-6! -70,-22 -20,2 40,-18 120,-6! 120,-66! 40,-84 -20,-60 -70,-88 -120,-60! violet+16 edge none fade .36
+  curtain: blob -120,24! -84,38 -40,14 4,34 50,14 86,34 120,18! 120,-50! 86,-34 50,-62 4,-36 -40,-64 -84,-34 -120,-56! green+24 edge none fade .56
+  ray: leaf 74-8*odd(i),13 lime+24 x 11 at -110+i*22,24+10*cos(i*92) turn -90 fat .2 edge none fade .64
+  foot: line -120,24 -84,38 -40,14 4,34 50,14 86,34 120,18 lime+24 5 fade .81
+wind-line : group                                    # a gust blowing to the right, 100 long, curling at its end
+  with color white, wide 4
+  line -50,0 0,-4 38,0 48,-10 40,-20 30,-14 color wide
+  line -34,10 10,8 54,12 62,22 54,30 46,24 color wide
+flake : group                                        # a snow crystal, 40 across
+  with color ice-14, wide 3
+  arm: group around 6 by 0,0
+    line 0,0 20,0 color wide
+    line 7,-5 11,0 7,5 color wide*.8
+    line 13,-5 17,0 13,5 color wide*.8
+hailstone : oval
+  r 7  color ice+8  shine
+bolt : poly                                          # lightning, 80 high, its top at the origin
+  pts 6,0 -16,40 -2,40 -12,80 22,30 6,30 18,0
+  color sun
+sky-sign : group                                     # a cloud and what falls out of it, for the weather map: 150 wide
+  with grey cloud
+  cloud: cloud grey size 2.4 at 0,-34
+droplets : group                                     # n drops in slanting rows under a cloud
+  with n 8, size_ .7
+  waterdrop size size_ turn 14 x n at -52+mod(i;4)*34-floor(i/4)*8+odd(floor(i/4))*14,26+floor(i/4)*36
+rainbow-arc : group                                  # 180 wide, its middle on the origin
+  arc 92 180 180 red 9
+  arc 84 180 180 orange 9
+  arc 76 180 180 sun 9
+  arc 68 180 180 green 9
+  arc 60 180 180 blue 9
+  arc 52 180 180 violet 9
+tornado-shape : group                                # a turning funnel, 130 high, its foot on the origin
+  with color slate
+  funnel: blob -62,-130! 0,-120 62,-130! 40,-92 24,-60 18,-30 8,0! -6,0! -8,-30 -20,-60 -34,-92 color
+  ring: line -46+i*8,-112+i*22 -6+i*2,-104+i*22 44-i*9,-114+i*22 color+22 4 x 5
+  dust: fused
+    oval 12,8 color+16 x 5 at -28+i*14,-2-odd(i)*4
+frost-fern : group                                   # 100 high, growing up from the origin
+  with color white
+  stem: line 0,0 4,-50 0,-100 color 4
+  frond: line 0,0 14-i,-10 24-i*2,-22 color 3 x 8 at 2,-10-i*11
+  frond: line 0,0 -14+i,-10 -24+i*2,-22 color 3 x 8 at 2,-10-i*11
+element-card : group                                 # a chemical element: its sign, its number and a sample
+  with tint mint+10, sign_ "H" number "1"
+  card: box 150,180 tint round 10
+  number: text number tall 18 slate at -56,-74
+  sign: text sign_ tall 58 slate-24 bold at 0,-30
+  sample: none at 0,50
+lump : group                                         # a rough piece, 70 wide, its middle at the origin
+  with color coal
+  body: poly -34,8 -26,-18 -4,-28 22,-22 35,2 24,22 -12,26 color
+  mark light: poly -34,8 -26,-18 -4,-28 6,-8 -14,6 color+16
+  mark side: poly 6,-8 22,-22 40,2 24,30 8,24 color-10
+gas-flask : group                                    # a round flask, 70 high, its middle at the origin
+  with gas ice
+  ball: oval 25 gas at 0,8
+  neck: box 13,26 gas at 0,-26
+  mark join: box 11,12 gas edge none at 0,-15
+  cork: box 15,9 cork round 2 at 0,-40
+  glint: oval 4,8 white at -11,0 turn 30 edge none
+magnesium-strip : group
+  strip: limb -34,14 -18,2 -2,14 14,0 silver-10 wide 7
+  light: star 22 10 .45 white edge sun at 26,-8
+poison-jar : group
+  jar: box 44,46 bottle round 6 at 0,4
+  cap: box 34,10 black round 2 at 0,-22
+  label: box 34,28 white at 0,6 thick 1.4
+  skull: blob 0,-6 9,-2 8,6 4,12 0,12 both bone thick 1.4
+  eye: oval 2.2 black at 3.5,3 mirror edge none
+trefoil : group                                      # the radiation sign, 150 wide
+  sign: poly 0,-76 78,60 both sun edge black thick 6 round 8
+  blade: sector 44 60 -30 black inner 13 x 3 spin 120 at 0,16
+  dot: oval 8 black at 0,16
+char-stick : group
+  stick: limb -56,0,20 56,0,18 coal+6 flat
+  end: oval 5,9 smoke-20 at 56,0
+  mark ring: oval 2.6,5 coal at 56,0
+  crack: line -40+i*24,-7 -34+i*24,0 -40+i*24,7 smoke-26 2.4 x 4
+oil-barrel : group                                   # 80 wide, 120 high, its middle at the origin
+  with color navy+10
+  body: box 80,110 color round 4 shaded 14
+  hoop: box 86,8 color+12 round 3 x 3 at 0,-40+i*40
+  top: oval 40,9 color-14 at 0,-55
+  sign: droplet black size 1.1 at 0,-20
+crystal-prism : group                                # a six-sided crystal standing on the origin, `len` high
+  with color lilac, len 100, w 30
+  body: poly 0,0-len w*.5,0-len+w*.8 w*.5,0 -w*.5,0 -w*.5,0-len+w*.6 color
+  mark side: poly 0,0-len w*.6,0-len+w*.8 w*.6,4 w*.18,4 w*.18,0-len+w*.9 color-14
+  mark light: poly 0,0-len -w*.6,0-len+w*.6 -w*.6,4 -w*.22,4 -w*.22,0-len+w*.8 color+14
+cut-gem : group                                      # 100 wide, seen from the side
+  with color ice-8
+  gem: poly 26,-36 50,-12 0,46 both color
+  mark facet: poly 26,-36 50,-12 20,-12 color+14 mirror
+  mark facet: poly 0,-36 20,-12 -20,-12 color+22
+  mark facet: poly 20,-12 0,46 50,-12 color-12
+  mark facet: poly -20,-12 20,-12 0,46 color+6
+  line: line -50,-12 50,-12 color-34 2
+beaker : group                                       # 100 wide, 120 high, its middle at the origin
+  with liquid water
+  glass: poly 48,-58 48,58 both glass fade .36 round 6
+  spout: poly -44,-58 -61,-58 -44,-38 glass round 3 under glass
+  body: poly 47,-14 47,57 both liquid fade .72 round 5
+  top: oval 47,7 liquid+16 at 0,-14 fade .81
+  tick: line 10,0 34,0 white 3 x 4 at 0,40-i*24
+coal-heap : group                                    # a heap of lumps on the origin, 60 wide
+  with color coal
+  lump: ngon 11 6 color+rnd(i;4;16) x 4 at -26+i*17,-8 turn i*40
+  lump: ngon 11 6 color+rnd(i;4;20) x 3 at -17+i*17,-22 turn i*25
+  lump: ngon 11 6 color+18 at 0,-35
+air-bubble : group                                   # 40 across
+  ball: oval 20 water+30 edge water-10 fade .64
+  mark sheen: crescent 20 .16 lilac fade .49 on ball
+  glint: oval 4,7 white at -9,-8 turn 40 edge none
+ice-block : group                                    # a cube of ice, 80 wide
+  top: poly -40,-18 -12,-36 40,-28 14,-8 ice+4
+  front: poly -40,-18 14,-8 14,34 -38,24 ice-8
+  side: poly 14,-8 40,-28 38,12 14,34 ice-20
+  glint: line -30,-4 -28,12 white 5
+  bubble: oval 2.5 white x 3 at -14+i*8,6+odd(i)*8 edge none
+clarifier : group                                    # a round settling tank seen from above, 90 across
+  with liquid water
+  wall: oval 46 concrete
+  water: oval 39 liquid
+  arm: box 80,6 steel turn 30
+  hub: oval 7 steel-20
+battery-charge : group                                  # 70 wide, 110 high; full: how full
+  with full .7, color green
+  knob: box 26,14 steel at 0,-58
+  case: box 70,108 plastic round 8
+  charge: box 56,94*full color round 4 at 0,47-47*full edge none
+boot-mark : group                                    # a sole's print
+  sole: oval 9,6 mud-20 edge none at 8,0
+  heel: oval 5,5 mud-20 edge none at -8,1
+cave-wall : group                                    # a cave's wall to paint on, 230 wide
+  rock: blob -112,-60 -40,-84 60,-78 112,-50 114,50 50,80 -60,76 -114,46 sandstone+10
+seed-far : group                                     # a dandelion's seed on the wind
+  line 0,0 -5,12 grey 1.6
+  line 0,0 2-i*2,-8 white 1.6 x 4 at 0,0 turn i*20-40
+log-end : group                                      # a sawn end of a trunk with its rings
+  with color pine, wood bark, r 20
+  rind: oval r wood
+  cut: oval r*.86 color edge none
+  year: ring r*(.7-i*.2),r*(.7-i*.2)-1.6 color-24 edge none x 3 at r*.05,0
+heap : group                                         # a heap of something loose, w wide and `high`, its foot on the origin
+  with color sand, w 150, high 60, grain color-20
+  pile: blob w/-2,0! w*-.36,high*-.3 w*-.13,high*-.86 0,0-high w*.14,high*-.84 w*.36,high*-.32 w/2,0! color shaded 12
+slab : group                                         # a block of a stuff seen from its corner: front w by h, `deep` going back to the right; middle of the front's foot at the origin
+  with color oak, w 120, h 20, deep 40
+  top: poly w*-.5,0-h w*-.5+deep,0-h-deep*.6 w*.5+deep,0-h-deep*.6 w*.5,0-h color+10
+  side: poly w*.5,0 w*.5,0-h w*.5+deep,0-h-deep*.6 w*.5+deep,deep*-.6 color-14
+  front: box w,h color at 0,h*-.5
+tin-can : group                                      # a tin with a lid and a label, 80 wide, 90 high
+  with color steel, label_c red
+  body: poly 40,-84 40,-4 36,0 both color shaded 14
+  label: box 80,46 label_c at 0,-42
+  mark drip: blob 20,-70! 30,-70! 30,-50 26,-44 21,-52 label_c+10 on body if 0
+  rim: oval 41,9 color+12 at 0,-84
+  inside: oval 33,6 label_c-10 at 0,-84
+explosion-shape : group                              # its middle at the origin
+  burst: star 62 13 .62 ember
+  fire: star 46 11 .6 flame turn 14
+  heart: star 28 9 .6 lemon
+  bit: poly -4,-3 4,-4 3,4 -3,3 coal around 9 by 72,0
+burst : group
+  with color red
+  ray: leaf 32,4 color around 14 by 9,0 edge none
+  spark: oval 2.4 color+40 around 14 by 46,0 edge none
+  heart: oval 5 white edge none
+moon-dust : group                                    # bare ground with small pits, its top at y 0: it runs out of the frame
+  with color stone-14
+  ground: blob -420,2! -240,-4 -105,2 -60,-4 0,2 60,-3 105,2 240,-5 420,2! 420,300! -420,300! color beyond
+  pit: oval 11,3 color-16 x 4 at -76+i*50,12+odd(i)*6 edge none
+  pit: oval 14,4 color-16 x 6 at -160+i*62,28+odd(i)*8 edge none beyond
+ox-skull : group                                     # bleached, 60 wide
+  horn: limb 8,-22,7 24,-24,5 32,-36,2 bone-10 mirror
+  head: blob 0,-30 12,-24 10,-8 6,8 0,10 both bone
+  eye: oval 3,4 soil at 7,-16 mirror edge none
+globe : group
+  with sea_c water, own grass, others mix(water;grass;.35)
+  ball: oval 100 sea_c shaded 10
+    mark meridian: arc 100*sin(30*(i+1)),100 180 -90 white 1 x 2 mirror fade .16
+    mark parallel: line -100,0 100,0 white 1 x 5 step 0,33 at 0,-66 fade .16

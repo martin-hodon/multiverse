@@ -1,0 +1,367 @@
+# PEOPLE OF THE ARTS: painters, musicians, actors, writers.
+
+# ---- pictures and things made
+artist : person "Artist"
+  cloth sky lower denim skin skin2 hairs hair_brown
+  over: apron cream
+  hat: beret crimson by -1.3,-50 size 0.289
+  beard: moustache hair_brown
+  arm-l: arm-front held palette lean 10 over over
+    fore.hand.thing by -5.7,-3.2 size 0.296
+  arm-r: arm-up held brush-lying
+    fore.hand.thing by 16,28 size 0.602 turn 287
+artist-woman : person "Artist (woman)"
+  cloth amber lower olive skin skin5 hairs hair_black
+  hair: hair-curly hair_black
+  over: apron denim
+  arm-l: arm-front held palette lean 10 over over
+    fore.hand.thing by -5.7,-3.2 size 0.296
+  arm-r: arm-up held brush-lying
+    fore.hand.thing by 16,28 size 0.602 turn 287
+sculptor : person "Sculptor"
+  cloth grey-20 lower denim skin skin1 hairs hair_grey at 0,0
+  over: apron leather
+  beard: beard hair_grey
+  arm-r raise 78 bend 10
+    hand.chisel: chisel at 0,11.6 turn 180 size 0.402
+  arm-l: arm-up held mallet
+  stand: box 60,60 walnut at 86,-30 round 2
+  bust: group at 86,-60
+    foot: box 34,8 marble at 0,-4
+    neck: poly 8,-34 22,-8 both marble
+    head: head skin marble iris marble-30 brows marble lip marble-30 at 0,-26
+    hair: hair-curly marble at 0,-26
+potter : person "Potter"
+  cloth cream lower brown skin skin4 hairs hair_black
+  hair: hair-bun hair_black
+  legs: legs-sitting brown
+  over: apron clay len 30
+  arm-l raise 18 bend 62 over over
+  arm-r raise 18 bend 62 over over
+  wheel: box 74,9 stone at 0,-74 round 3
+  pot: blob 0,-112! 12,-112! 9,-104 20,-92 12,-78! both terracotta over over
+  foot: box 14,40 iron at 0,-52
+  tub: box 70,10 walnut at 0,-32 round 2
+draughtsman : person-side "Draughtsman"
+  cloth white lower grey-40 skin skin3 hairs hair_black lean 8
+  arm-near raise 72 bend 18
+    hand.pencil: brush-lying at 18.6,26 turn 277 size 0.542
+  arm-far raise 60 bend 10
+  board: group at 92,-108 turn -14
+    panel: box 9,104 pine round 2
+    paper: box 3,84 white at -6,0
+  leg: limb 98,-92 104,2 iron 5
+  leg: limb 98,-92 72,2 iron 5
+designer : person "Designer"
+  cloth black lower rose-20 skin skin2 hairs hair_red
+  hair: hair-bob hair_red
+  specs: glasses red
+  arm-l: arm-front held swatch-fan lean 0 over top
+  arm-r: arm-down held scroll-roll lean 20
+    fore.hand.thing blue+25 by 5.8,-10 size 1.2 turn -60
+swatch-fan : group
+  strip: box 12,44 mix(red;amber;t) round 2 x 3 at -16+i*8,-22 turn -34+i*14 thick 1.6
+  strip: box 12,44 mix(teal;violet;t) round 2 x 3 at 8+i*8,-22 turn 6+i*14 thick 1.6
+curator : costume "Curator"
+  cloth teal-20 skin skin1 hairs hair_grey blouse cream
+  hair: hair-bob hair_grey
+  specs: glasses
+  arm-r raise 82 bend 4
+  picture: framed-painting at 128,-140 size .55
+collector : person "Collector"
+  cloth olive lower brown skin skin2 hairs hair_grey
+  hair: hair-bald
+  specs: glasses
+  over: vest brown band brown
+  arm-r: arm-up held magnifying-glass
+    fore.hand.thing by 10.2,13.3 size 0.256 turn 195
+  arm-l raise 20 bend 76 over over
+  album: group at 2,-96
+    cover: box 70,44 crimson round 2
+    leaf: box 32,38 paper at 17,-1 mirror thick 1.4
+    stamp: box 7,9 mix(blue;amber;rnd(i)) x 12 at -26+mod(i;3)*9+floor(i/6)*34,-12+mod(floor(i/3);2)*18 thick 1
+
+# ---- music
+violinist : person "Violinist"
+  cloth black lower black skin skin1 hairs hair_blond
+  hair: hair-long hair_blond
+  legs: gown black
+  arm-l raise 60 bend -88
+  violin: bowed at 7.6,-137 turn -72 size 0.534 over top
+  bow: bow-long at 5.6,-112 turn -106 size 0.774 over violin
+  arm-r raise 55 bend 130 over bow
+guitarist : person "Musician"
+  cloth crimson lower denim skin skin3 hairs hair_brown
+  hair: hair-long hair_brown
+  beard: beard hair_brown len 4
+  guitar: guitar at -5.2,-101 turn 62 size 0.638 over top
+  arm-l raise 24 bend 78 over guitar
+  arm-r raise 40 bend 84 over guitar
+saxophonist : suit "Jazz musician"
+  cloth violet-20 skin skin5 hairs hair_black
+  hat: brimmed-hat violet-30
+  specs: sunglasses
+  arm-l raise 22 bend 74 over top
+  sax: saxophone at 26,-64 size 0.393 over top
+  arm-r raise 16 bend 88 over sax
+rock-guitarist : person "Rock musician"
+  cloth black lower denim-20 skin skin1 hairs hair_black
+  hair: hair-long hair_black
+  legs: legs-posed denim-20
+    leg-l raise 20
+    leg-r raise 20
+  over: vest leather band leather
+  guitar: electric-guitar at -2.7,-99 turn 62 size 0.622 over over
+  arm-l raise 24 bend 78 over guitar
+  arm-r raise 40 bend 84 over guitar
+singer : person "Singer"
+  cloth white lower black skin skin4 hairs hair_black
+  head smile 1
+    gape: oval 4.4,5 wine at 0,-9.5
+  over: vest black band black
+  stand: mic-stand at -34,0
+  arm-l raise 30 bend 60
+  arm-r raise 100 bend -10
+  note: music-note navy at 60,-190 size .5
+singer-woman : person "Singer (woman)"
+  cloth rose skin skin5 hairs hair_black
+  legs: gown rose
+  top: dress rose
+  hair: hair-curly hair_black
+  head.gape: oval 4.4,5 wine at 0,-9.5
+  arm-l raise 34 bend 148 over top
+    hand.mic: mic at 0,4 turn 176
+  arm-r raise 96 bend -14
+  note: music-note navy n 2 at 46,-184 size .5
+rapper : person "Rapper"
+  cloth yellow lower denim skin skin3 hairs hair_black girth 1.1
+  hat: baseball-cap red by 3.3,-43 size 0.309
+  chain: line 12,-146 0,-116 gold 3 mirror
+  charm: star 8 5 .45 gold at 0,-112 thick 1.4
+  arm-l raise 42 bend 150 over top
+    hand.mic: mic at 0,4 turn 176
+  arm-r raise 60 bend -30
+composer : person "Composer"
+  cloth navy lower grey-30 skin skin1 hairs hair_grey
+  hair: hair-long hair_grey
+  top: jacket navy front white tied 0
+  arm-l: arm-front held music-sheet lean 0 over top
+  arm-r: arm-up held quill
+    fore.hand.thing by 3.4,16.9 size 0.244 turn 105
+music-sheet : group
+  leaf: box 44,54 paper round 1
+  stave: stave w 36 x 3 at 0,-16+i*16 size 1,.24
+  head: oval 2.4,2 ink x 9 at -12+mod(i;3)*12,-16+floor(i/3)*16+3*rnd(i) edge none
+conductor : person "Conductor"
+  cloth black lower black skin skin2 hairs hair_grey
+  hair: hair-curly hair_grey
+  top: jacket black tied 0
+  bow: tie-bow white at 0,-142
+  arm-l raise 112 bend -20
+  arm-r raise 118 bend -24
+    hand.baton: limb 0,2,3 0,44,1.6 white
+choir : group "Choir"
+  @stand
+  back: singer-far x 4 at -75+i*50,-36 skin mix(skin1;skin5;rnd(i+2)) hairs mix(hair_black;hair_blond;t)
+  front: singing-one x 4 at -87+i*50,0 skin mix(skin4;skin2;rnd(i+7)) hairs mix(hair_red;hair_black;t)
+singing-one : robed
+  with book_c navy
+  cloth crimson
+  head.gape: oval 4,4.6 wine at 0,-9.5
+  arm-l raise 16 bend 74 over top
+  arm-r raise 16 bend 74 over top
+  folder: book-held book_c at 0,-104 size .8
+duet : group "Duet"
+  @stand
+  left: singer-woman at -56,0
+    no note
+  right: singer at 62,0 flip
+    no stand note
+    arm-l raise 34 bend 148 over top
+      hand.mic: mic at 0,4 turn 176
+trio : group "Trio"
+  @stand
+  left: violinist at -92,0
+  middle: guitarist at 0,0
+  right: saxophonist at 92,0
+lullaby : person "Lullaby"
+  cloth lilac skin skin3 hairs hair_brown
+  legs: skirt lilac-20 len 62
+  hair: hair-long hair_brown
+  head: head at 0,-151
+    eyes: line 4,-23 7.5,-21 11,-23 black 1.6 mirror
+  arm-l raise 18 bend 82 over top
+  baby: group at -4,-112 turn -8
+    wrap: blob -28,-4 -10,-14 22,-12 32,2 14,14 -16,12 sky
+    face: oval 10 skin2 at -18,-4
+    lid: line -23,-5 -20,-4 black 1.4
+    lid: line -15,-5 -12,-4 black 1.4
+  arm-r raise 20 bend 72 over baby
+  note: music-note navy at 44,-170 size .5
+  note: music-note navy n 2 at 62,-130 size .4
+
+# ---- the stage
+actor : person "Actor"
+  cloth navy lower white skin skin2 hairs hair_brown
+  top: doublet navy
+  ruff: ring 17,9 white at 0,-146 size 1,.4 scallop 2,16
+  cape: cape crimson len 70 behind
+  arm-l raise 74 bend 6
+  arm-r raise 20 bend 118 over top
+    hand.skull: skull-front at -9.3,12.4 turn 100 size 0.605
+doublet : shirt
+  slash: line 6,-138 14,-98 gold 2 mirror
+  hem: poly 20,-98 25,-84 0,-80 both color
+actress : person "Actress"
+  cloth crimson skin skin4 hairs hair_black
+  legs: gown crimson
+  top: dress crimson
+  hair: hair-long hair_black
+  hat: circlet
+  arm-l raise 86 bend -30
+  arm-r raise 24 bend 134 over top
+clown : person "Clown"
+  skin white cloth yellow lower blue shoes red girth 1.2 hairs orange
+  hair: group at 0,-151
+    tuft: oval 14,13 orange at 21,-32 mirror scallop 3,9
+  head.nose: oval 5 red at 0,-18
+  head.mouth: blob -9,-12 0,-8 9,-12 5,-4 -5,-4 red
+  hat: poly 0,-78 12,-46 -12,-46 green
+  pompom: oval 5 red at 0,-230
+  ruff: ring 22,8 white at 0,-146 size 1,.36 scallop 3,14
+  mark dot: oval 6 red x 6 at -14+mod(i;3)*15,-130+floor(i/3)*22 on top.body
+  arm-l raise 50 bend -10
+  arm-r raise 120 bend -10
+  ball: oval 9 mix(red;blue;i/2) x 3 at 40+i*18,-214-odd(i)*18
+jester : person "Jester"
+  cloth red lower green skin skin2
+  hair: none
+  mark half: box 40,80 green at 20,-120 on top.body
+  hat: group at 0,-151
+    horn: leaf 46,24 red turn 205 at -2,-40 bend .3
+    horn: leaf 46,24 green turn -25 at 2,-40 bend -.3
+    bell: oval 5 gold at 44,-60 mirror
+    band: box 42,8 gold at 0,-38 round 3
+  collar: poly 0,-120 8,-134 16,-118 26,-136 10,-150 both yellow
+  arm-r: arm-up held marotte
+  arm-l raise 60 bend -20
+marotte : group                                      # a fool's stick with a little head
+  stick: limb 0,30 0,-20 walnut 4
+  face: oval 8 skin2 at 0,-28
+  cap: poly -9,-30 -16,-42 0,-38 16,-42 9,-30 red
+comedian : person "Comedian"
+  cloth green lower black skin skin5 hairs hair_black
+  top: jacket green front white tied 0
+  head.mouth: blob -7,-12! 7,-12! 0,-4 white
+  arm-l raise 34 bend 148 over top
+    hand.mic: mic at 0,4 turn 176
+  arm-r raise 70 bend -30
+  laugh: speech-bubble w 60 h 38 tx -30 ty 30 at 78,-214
+    words: text "ha ha" 15 red bold
+dancer : person "Dancer"
+  cloth red skin skin3 hairs hair_black
+  hair: hair-bun hair_black
+  flower: bloom-petals petals amber n 6 eye 5 at 16,-190 size 0.504
+  legs: legs-posed skin3 shoes red
+    leg-l raise 6
+    leg-r raise 44 bend 14
+  top: shirt red
+  skirt: poly 18,-98 52,-52 34,-46 14,-52 -8,-46 -36,-52 -18,-98 red shaded 10
+    mark hem: line 58,-56 34,-52 14,-58 -8,-52 -42,-58 amber 5
+  arm-l raise 80 bend 60
+  arm-r raise 158 bend -40
+ballerina : person "Ballet"
+  cloth pink skin skin1 hairs hair_brown
+  hair: hair-bun hair_brown
+  legs: legs-posed skin1 shoes rose
+    leg-l raise 0 bend 0
+    leg-r raise 62 bend 118
+  top: shirt pink
+    no collar
+  tutu: blob 0,-100 50,-96 62,-86 40,-80 0,-78 both pink+30 scallop 3,22
+  arm-l: arm skin1 skin1 raise 156 bend -46
+  arm-r: arm skin1 skin1 raise 156 bend -46
+dance : group "Dance"                                # a couple
+  @stand
+  man: suit cloth navy skin skin4 hairs hair_black at -30,0
+    arm-l raise 100 bend -6
+    arm-r raise 60 bend 8
+  woman: person cloth rose skin skin2 hairs hair_blond at 32,0
+    legs: gown rose
+    top: dress rose
+    hair: hair-bun hair_blond
+    arm-r raise 100 bend -6
+    arm-l raise 55 bend 6
+opera-singer : person "Opera"
+  cloth violet skin skin1 hairs hair_blond girth 1.25
+  legs: gown violet girth
+  top: dress violet girth
+  hair: group at 0,-151
+    cap: hair-bob hair_blond
+    plait: limb 20,-16,9 24,10,8 22,40,6 hair_blond mirror
+  head.gape: oval 5,6.4 wine at 0,-9
+  hat: group at 0,-151
+    helmet: blob 0,-58 18,-52 21,-36! 0,-38 both silver
+    horn: limb 18,-44,9 32,-50,7 34,-66,2 ivory mirror
+  arm-l raise 70 bend -20
+  arm-r raise 70 bend -20
+  note: music-note navy at 62,-200 size .5
+villain : person "Villain"
+  cloth black lower black skin skin1 hairs hair_black
+  cape: cape purple len 124 flare 48 behind
+  hat: brimmed-hat black high 28 band purple
+  specs: line 3,-32 12,-37 black 3 mirror
+  head smile -.6
+  beard: group at 0,-151
+    tash: limb 0,-14,4 10,-13,3 18,-20,1.4 black mirror
+    chin: leaf 14,8 black turn 90 at 0,-5
+  arm-l raise 24 bend 116 over top
+  arm-r raise 24 bend 116 over top
+celebrity : person "Celebrity"
+  cloth gold skin skin4 hairs hair_brown
+  legs: gown gold
+  top: dress gold
+  hair: hair-long hair_brown
+  specs: sunglasses
+  carpet: poly -60,8 60,8 34,-10 -34,-10 red behind
+  flash: star 13 8 .4 white at 58,-180 edge sky-20
+  flash: star 10 8 .4 white at -64,-150 edge sky-20
+  flash: star 9 8 .4 white at 66,-120 edge sky-20
+  arm-l raise 26 bend 78 over top
+  arm-r raise 128 bend 4
+
+# ---- writers
+writer : group "Writer"
+  @stand
+  man: person cloth brown skin skin2 hairs hair_grey at 0,-8
+    specs: glasses
+    beard: beard hair_grey len 6
+    arm-l raise 22 bend 62
+    arm-r raise 26 bend 62
+  table: office-table w 170
+  paper: poly -30,-81 26,-81 34,-74 -38,-74 white
+  quill: quill at 33,-103 turn -21 size 0.22
+  ink-pot: box 14,13 navy round 3 at 60,-87
+  books: box 38,9 mix(red;teal;i) round 1 x 2 at -62,-85-i*9
+writer-woman : writer "Writer (woman)"
+  man cloth teal skin skin4 hairs hair_black
+    hair: hair-bob hair_black
+    no beard
+poet : person "Poet"
+  cloth violet lower black skin skin1 hairs hair_brown
+  hair: hair-long hair_brown
+  top: jacket violet front white tie crimson
+  arm-l: arm-front held page over top
+    fore.hand.thing by 0,0 size 0.42
+  arm-r: arm-up held quill
+    fore.hand.thing by 3.4,16.9 size 0.244 turn 105
+playwright : person "Playwright"
+  cloth green lower brown skin skin3 hairs hair_black
+  specs: glasses
+  arm-l: arm-front held page over top
+    fore.hand.thing by 0,0 size 0.42
+  arm-r raise 40 bend -80
+    hand.mask: mask amber+20 at 0,18 size .5 turn 220
+singer-far : person-far                              # behind another: robe, open mouth
+  cloth crimson  lower crimson
+  head.mouth: oval 4,4.6 wine at 0,-11

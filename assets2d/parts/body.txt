@@ -1,0 +1,959 @@
+# THE BODY: people from the side, bare figures, close-ups of head, hand and foot, bones, organs, skin, cells.
+
+# ---- A PERSON FROM THE SIDE, facing right, 200 high like `person`, the hip at 0,-92. For whoever walks, runs, kicks, carries, sits.
+#
+#   runner : person-side "Runner"   lean 12
+#     leg-near raise 60 bend 80          raise: the thigh forward (minus: back); bend: the shin back from there; toe: the foot up
+#     arm-near raise -40 bend 90         raise: the upper arm forward; bend: the forearm forward from there
+#       hand.held: ball at 0,8           a thing in the hand
+person-side : group
+  @stand
+  with skin skin2, cloth blue, lower navy, shoes black, hairs hair_brown, sleeve cloth, lean 0, girth 1
+  point hip 0,-92
+  leg-far: leg-side at -1,-92 tone -14
+  leg-near: leg-side at 1,-92
+  trunk: group at 0,-92 turn lean
+    arm-far: arm-side at 2,-44 tone -14
+    neck: limb -1,-50 1,-62 skin-8 wide 12
+    top: shirt-side
+    over: none
+    head: head-side at 1,-58
+      hair: hair-side hairs
+    hat: none at 1,-58
+    pack: none at -11,-46
+    arm-near: arm-side at 0,-44
+
+shirt-side : group                                    # the chest from the side; hip at the origin
+  with cloth blue, girth 1
+  body: blob 5,-53! 13,-42 14*girth,-24 11*girth,2! -11,2! -11,-24 -13,-42 -6,-53! cloth
+  mark shade: box 9,70 cloth-14 at -11,-20
+skirt-side : shirt-side                               # a dress: the chest and its skirt
+  with len 34
+  skirt: poly 11*girth,-4 21*girth,len -19*girth,len -11,-4 cloth shaded 12
+arm-side : group
+  with skin skin2, sleeve blue, raise 5, bend 12, short 0
+  turn: group turn 0-raise
+    fore: group at 0,27 turn 0-bend
+      hand: hand at 0,25 flip
+      wrist: limb 0,0,11 0,25,8 skin
+      cuff: limb 0,0,13.5 0,22,11 sleeve if not(short)
+    upper: limb 0,0,14.5 0,27,12.5 sleeve
+leg-side : group
+  with skin skin2, lower navy, shoes black, raise 0, bend 0, toe 0, shorts 0
+  turn: group turn 0-raise
+    fore: group at 0,43 turn bend
+      shoe: blob -6,8! 14,8! 14,3 5,-2 -6,-3! shoes at 0,41 turn 0-toe
+      shin: limb 0,0,14 -1,14,14 0,40,9 lower if not(shorts)
+      shin: limb 0,0,14 -1,14,14 0,40,8.5 skin if shorts
+    upper: limb 0,0,20 0,43,14.5 lower if not(shorts)
+    upper: limb 0,0,20 0,43,14.5 skin if shorts
+    hem: limb 0,-1,21 0,shorts,21 lower if shorts            # shorts, so long
+
+# the head from the side: origin at the neck like `head`, 44 high
+head-side : group
+  with skin skin2, iris black, brows hair_brown, lip lip, gape 0, shut 0
+  neck: none
+  jaw: blob 18,-12-gape*.3 17,-7+gape*.6 13,-1+gape*.8 4,-2 -4,-9 0,-20 skin if gape
+  mouth: poly 6,-11 17.5,-13.5 16.5,-10+gape wine if gape
+  skull: blob 0,-46 11,-44 17,-35 17,-28 19,-24 22.5,-18.5 18,-16! 19.5,-13.5 17.5,-11! 18,-8.5 15.5,-6 13.5,-1.5 4,-3 -4,-9 -12,-13 -18,-26 -14,-40 skin if not(gape)
+  skull: blob 0,-46 11,-44 17,-35 17,-28 19,-24 22.5,-18.5 18,-16! 19.5,-14 17.5,-12! 6,-10 -4,-9 -12,-13 -18,-26 -14,-40 skin if gape
+  cheek: oval 4,2.8 rose+25 at 9,-14 edge none fade .25
+  eye: eye 2.4 size .8,1 at 13,-25 if not(shut)
+  lid: line 10,-25 12.5,-23.8 15,-25 iris 1.6 if shut
+  brow: line 10,-31 13,-32 16,-30.5 brows-15 1.6
+  nostril: line 18,-18 19.6,-18.4 skin-35 1.3
+  lips: line 12,-10.5 17.5,-11 lip-25 1.7 if not(gape)
+  ear: oval 4,5.6 skin-4 at -2,-21
+  fold: arc 2,3.2 200 170 skin-30 1.1 at -2,-21
+hair-side : group                                      # hair on it: short, long, bald, a bun
+  with color hair_brown
+  cap: blob 14,-39 12,-47 -1,-52 -16,-46 -22,-30 -18,-14 -12,-13! -8,-22 -6,-29 3,-29! 5,-36 color
+hair-side-long : group
+  with color hair_brown
+  cap: blob 15,-38 12,-48 -1,-53 -17,-47 -25,-30 -25,-6 -16,4 -6,2 -5,-12! -8,-20 -6,-29 3,-28! 6,-37 color
+hair-side-bun : hair-side
+  bun: oval 9 color at -24,-36 behind
+hair-side-tail : hair-side
+  tail: leaf 34,13 color bend .15 blunt at -18,-38 turn 125 behind
+  tie: oval 3 red at -19,-37
+
+# ---- a BARE FIGURE in swimming trunks, for the names of the outer body: `bather` from the front, `bather-back` from behind
+bather : person
+  with trunks teal
+  arm-l: bare-arm at -23,-137 flip
+  arm-r: bare-arm at 23,-137
+  legs: bare-legs
+  neckline: neck-bare
+  top: bare-chest
+neck-bare : group
+  with skin skin2
+  neck: limb 0,-10,16 0,5,18 skin
+bare-chest : group
+  with skin skin2
+  body: blob 7,-151! 12,-146 26,-140 24,-118 18,-106 20,-92! both skin
+  shoulder: oval 7.5,6 skin at 20.5,-139 mirror edge none
+  chest: blob 0,-137 12,-138 19,-132 18,-122 8,-118 0,-120 both skin edge none
+  belly: oval 13,13 skin at 0,-106 edge none
+  side: oval 2.6,8 skin at 17,-107 mirror edge none
+  waist: box 37,8 skin round 3 at 0,-98 edge none
+  collarbone: line 3,-141 10,-142 18,-143 skin-28 1.5 mirror
+  fold: line 3,-120 10,-118 17,-122 skin-24 1.5 mirror
+  nipple: oval 2 rose-25 at 11,-125 mirror edge none
+  middle: line 0,-134 0,-121 skin-20 1.2
+  navel: oval 1.3,2.2 skin-45 at 0,-102 edge none
+bare-arm : group                                      # like `arm`, all of one skin
+  with skin skin2, raise 16, bend 4
+  turn: group turn 0-raise
+    hands: group at 0,30 turn bend
+      hand: hand at 0,27
+    skin: fused
+      upper-arm: limb 0,0,14 1,12,14 0,30,11 skin
+      fore: group at 0,30 turn bend melt
+        forearm: limb 0,0,11 1,9,11.5 0,24,7.5 skin
+        wrist: limb 0,22,7.6 0,29,7.4 skin
+      elbow: oval 5.6 skin at 0,30
+    crease: arc 3.4,2 130 25 skin-26 1.3 at 0,30
+bare-legs : group
+  with skin skin2, trunks teal
+  leg: fused mirror
+    foot: blob -5,-1 9,0 10,-4 3,-10 -5,-10 skin at 9,0
+    ankle: limb 9,-14,8.5 9,-6,9 skin
+    shin: limb 10,-46,13.5 11,-34,14.5 9,-11,8.5 skin
+    thigh: limb 11,-86,20 10,-54,14 skin
+    knee: oval 7,6.5 skin at 10,-50
+  kneecap: arc 4,4 140 20 skin-26 1.4 at 10,-51 mirror
+  toe: line 0,0 .6,3 skin-28 1.1 x 4 step 2.3,.3 at 9.5,-4.5 mirror
+  shorts: poly 21,-97 23,-66 2,-66 0,-78 both trunks
+  mark hem: box 60,4 trunks+30 at 0,-67
+  hip: oval 4,11 trunks at 17,-84 mirror edge none
+  groin: limb 3,-78 15,-91 trunks 5 mirror edge none
+bather-back : bather
+  head: head-back at 0,-151
+  legs: bare-legs-back
+  top: bare-back
+  hair: hair-back hairs at 0,-151
+head-back : group
+  with skin skin2
+  ear: oval 4.5,6 skin-6 at 18.5,-23 mirror
+  skull: blob 0,-46 13,-43 19,-31 18,-17 11,-5 0,-2 both skin
+bare-legs-back : bare-legs
+  kneecap: line 6,-50 14,-50 skin-26 1.4 mirror
+  toe: none
+  heel: oval 5,4.6 skin at 9,-4 mirror edge none
+  calf: oval 6,11 skin at 10.6,-34 mirror edge none
+  buttock: oval 9,9.4 trunks at 10,-83 mirror edge none
+  cheek-line: arc 8,8 100 40 trunks-34 1.6 at 10,-83 mirror
+  seam: line 0,-96 0,-74 trunks-34 1.6
+hair-back : group
+  with color hair_brown
+  blob 0,-52 14,-49 21,-37 20,-22 12,-13 0,-11 both color
+bare-back : group
+  with skin skin2
+  body: blob 7,-151! 12,-146 26,-140 24,-118 18,-106 20,-92! both skin
+  back: blob 0,-144 16,-141 21,-134 19,-118 14,-106 14,-98 0,-97 both skin edge none
+  nape: box 13,10 skin round 4 at 0,-152 edge none
+  blade: line 7,-136 6,-124 14,-122 skin-26 1.6 mirror
+  spine: line 0,-146 0,-98 skin-24 1.6
+
+# ---- a FACE CLOSE UP, in the units of `head` (so every hair-*, beard, glasses, hat of parts/person.txt fits on it):
+#   patient : face "Patient"
+#     mouth: mouth-open      lips (smile 1 .. -1), mouth-open (gape), mouth-teeth
+#     eyes shut 1            closed; `worry 20` tilts the brows (minus: angry)
+#     hand: ...              things at the end lie over the face
+face : group
+  with skin skin2, cloth teal, hairs hair_brown, brows hair_brown, iris walnut, lip lip, shut 0, worry 0, smile 1, blush .3, blushes rose+25
+  body: blob 7,2! 24,7 31,16 32,24! both cloth
+  neck: blob 9,-9! 8,3 11,6 0,11 both skin-7
+  throat: oval 4.5,5 skin-7 at 0,3 edge none
+  head: group
+    ear: ear-front at 18.6,-22 mirror
+    skull: blob 0,-46 13,-43 19,-31 18,-17 10,-5 0,-2 both skin
+    forehead: blob 0,-42 10,-40 14,-33.5 0,-32.5 both skin edge none
+    temple: oval 2,4 skin at 15.6,-29 mirror edge none
+    cheek: oval 4.2,3.2 mix(skin;blushes;blush) at 11,-14.6 mirror edge none
+    chin: oval 5,2.8 skin at 0,-5.6 edge none
+    chin-dent: arc 2.4,1 130 25 skin-24 .6 at 0,-6.6
+    eyes: eye-front shut at 7.6,-23 mirror
+    brow: blob -5,.9 -1,-1.4 5,.6 5.2,1.2 -1,.2 -5,2 brows-10 at 7.8,-30 turn worry mirror edge none
+    nose: nose-front at 0,-15.5
+    mouth: lips smile at 0,-9.4
+  beard: none
+  hair: hair-short hairs
+  specs: none
+  hat: none
+ear-front : group
+  with skin skin2
+  auricle: blob -1,-6 3,-6.5 5,-2 3.4,3 1,7 -1,5 skin-5
+  earlobe: oval 1.7,1.9 skin-5 at .9,4.6 edge none
+  fold: line .5,-3.6 2.8,-3.4 2.8,0 1,2.6 skin-32 .8
+eye-front : group                                     # the outer corner on the right
+  with skin skin2, iris walnut, shut 0, white white
+  eyelid: blob -4.4,1 -2,-2.8 2,-3 4.8,0 0,1 skin-9 edge none
+  ball: blob -4.2,.8 -1.6,-2 1.8,-2 4.4,.2 1.6,2 -1.8,2.1 white thick 1.4 if not(shut)
+    mark iris: oval 2.1 iris at .2,-.1
+    mark pupil: oval 1.05 black at .2,-.1
+    mark glint: oval .5 white at .9,-.9
+  lash-line: line -4.2,.6 -1.6,-2.1 1.8,-2.1 4.6,.1 black .9 if not(shut)
+  eyelash: line 0,0 .9,-1.5 black .6 x 4 at 1.6+i*.95,-2.1+i*.62 turn i*14 if not(shut)
+  closed: blob -4.4,.8 -1.8,-2.4 2,-2.4 4.7,.6 0,2 skin-9 edge none if shut
+  lash-line: line -4.3,.6 -1.6,2 1.8,2 4.6,.4 black 1 if shut
+  eyelash: line 0,0 .7,1.6 black .6 x 4 at .4+i*1.3,2-i*.35 turn 0-i*12 if shut
+nose-front : group
+  with skin skin2
+  side: line 1.6,-7 1.2,-3 2.6,-.6 skin-22 .8
+  tip: oval 2.4,2 skin+6 at 0,-1 edge none
+  nostril: oval .9,.55 skin-55 at 1.5,.6 turn -12 mirror edge none
+  wing: line 2.6,-1.4 3.4,.1 2.5,1 skin-30 .8 mirror
+lips : group
+  with lip lip, smile 1
+  upper: blob 5.4,0-smile*1.1! 2,-1.3 0,-.8 -2,-1.3 -5.4,0-smile*1.1! 0,.3+smile*.5 lip thick .7
+  lower: blob 5.4,0-smile*1.1! 2.6,1.6+smile*.6 0,2+smile*.6 -2.6,1.6+smile*.6 -5.4,0-smile*1.1! 0,.3+smile*.5 lip+12 thick .7
+  corner: oval .55 lip-45 at 5.4,0-smile*1.1 mirror edge none
+mouth-open : group                                    # a yawn, a cry; `gape` its half height
+  with lip lip, gape 4, w 4
+  rim: oval w,gape lip thick .8
+  mark inside: oval w-.9,gape-.9 wine-25
+  mark teeth: box w*1.3,1.5 tooth round .5 at 0,1.2-gape
+  mark tongue: oval w*.6,gape*.5 flesh at 0,gape*.72
+mouth-teeth : group                                   # teeth clenched, or a broad laugh
+  with lip lip, smile 1
+  rim: blob -6,0-smile! 0,-.6 6,0-smile! 4,2.4 0,3+smile*.4 -4,2.4 tooth thick 1
+  mark gap: line -6,1 6,1 grey .4
+  mark gap: line 0,-3 0,5 grey .35 x 7 at (i-3)*1.7,0
+
+# ---- THE MOUTH OPENED WIDE, 100 wide: every tooth named
+mouth-wide : group
+  with lip lip, gum flesh
+  lips: oval 54,46 lip
+  hollow: oval 47,39 wine-20
+  palate: blob 0,-36 26,-28 32,-10 0,-14 both flesh
+  ridge: line -9,1 0,-1 9,1 flesh-18 1.4 x 3 at 0,-29+i*5 size 1+i*.25
+  soft-palate: blob 30,-12! 14,-14 4,-10 0,2 both flesh-12
+  uvula: limb 0,-10,5 0,2,6 flesh-6
+  tonsil: oval 5,8 flesh-4 at 23,-1 mirror
+  tongue: blob 0,8 17,6 25,18 18,34 0,36 both rose
+    mark middle: line 0,10 0,30 rose-22 1.6
+  jaw-gum: blob 0,33 15,30 29,19 36,1! 45,1! 39,23 19,37 0,40 both gum
+  gum: blob 0,-38 20,-35 39,-22 45,-2! 36,-2! 30,-17 15,-28 0,-30 both gum
+  molar: tooth-crown at 38-i*2.6,-6-i*8.4 turn 62-i*9 x 3 mirror size .95
+  canine: blob -3.6,-5 3.6,-5 3.8,1 0,9 -3.8,1 tooth at 24.6,-26.5 turn 26 mirror
+  incisor: box 8.6,11 tooth round 2.4 at 4.7+i*9,-31.6+i*1.6 turn i*7 x 2 mirror
+  lower-molar: tooth-crown at 38-i*2.8,8+i*7.6 turn 118+i*8 x 3 mirror size .9
+  lower-canine: blob -3,5 3,5 3.2,-1 0,-7 -3.2,-1 tooth at 24.5,29 turn -28 mirror
+  lower-incisor: box 6.6,9.4 tooth round 2 at 3.6+i*7.2,34-i*1 turn 0-i*9 x 2 mirror
+tooth-crown : group                                   # a molar's crown from above the tongue
+  oval 6,5.4 tooth
+  line -2.6,0 0,.8 2.6,0 tooth-26 1
+# a molar seen whole: crown up, two roots
+tooth-whole : group
+  with enamel tooth
+  root: blob -17,-2 -16,24 -11,40 -6,24 0,14 6,24 11,40 16,24 17,-2 tooth-10
+  crown: blob -21,-24 -13,-31 -6,-26 0,-23 6,-26 13,-31 21,-24 20,-6 14,4 0,2 -14,4 -20,-6 enamel shaded 8
+
+# ---- THE HAND CLOSE UP, fingers up, thumb to the right, the wrist at 0,0: its back, or its `palm 1`
+hand-big : group
+  with skin skin2, palm 0, spread 1, nail skin+35, reach 66
+  whole: fused
+    forearm: limb 0,reach,34+reach*.18 0,reach*.55,42 0,8,36 skin flat
+    wrist: limb 0,20,37 0,-6,38 skin
+    middle-finger: finger 50 15 palm at -3,-66 turn -91
+    index-finger: finger 44 14.5 palm at 14,-64 turn -90+7*spread
+    ring-finger: finger 45 14 palm at -19,-63 turn -90-7*spread
+    little-finger: finger 34 12 palm at -31,-54 turn -90-17*spread
+    thumb: finger 34 16 palm at 34,-34 turn -90+30*spread
+    hand-back: blob -20,0 -30,-22 -37,-52 -30,-60 -4,-64 19,-64 25,-50 38,-37 36,-24 22,-8 18,0 skin
+    finger-root: limb 28,-20,20 35,-36,17 skin
+  knuckle: arc 4,2.6 150 195 skin-26 1.8 x 4 at 14-i*16,-62+i*i*1.1 if not(palm)
+  sinew: line 0,0 0-3+i*1.6,30 skin-12 1.6 x 4 at 12-i*13,-54+i*2 if not(palm)
+  ball: line 12,-4 8,-18 14,-34 26,-46 skin-28 2 if palm
+  heart-line: line -33,-44 -14,-46 2,-56 skin-28 2 if palm
+  head-line: line 22,-48 4,-40 -22,-26 skin-28 2 if palm
+finger : group                                        # from its root to the right
+  with skin skin2, nail skin+35, len 44, wide 15, palm 0
+  finger: limb -6,0,wide len*.5,0,wide len-wide*.4,0,wide*.86 skin melt
+  fingertip: oval wide*.42 skin at len-wide*.35,0 edge none
+  fingernail: blob len-wide*.62,-4! len-1,-4.4 len+3,0 len-1,4.4 len-wide*.62,4! len-wide*.75,0 nail thick 1.4 if not(palm)
+  joint: line 0,0-wide*.26 1.6,0 0,wide*.26 skin-26 1.5 x 2 at len*(.24+i*.33),0
+fist : group                                          # from the front, the thumb across
+  with skin skin2
+  forearm: limb 4,62,36 2,24,34 skin
+  hand: blob -34,-22 -30,-34 0,-38 30,-33 36,-10 32,18 14,32 -16,32 -32,14 skin
+  finger: blob -8,-15 0,-19 8,-15 9,6 6,16 -6,16 -9,6 skin x 4 at -26+i*17.4,-12+abs(i-1.3)*2 size 1-i*.03
+  crease: line -5,0 5,0 skin-26 1.6 x 4 at -26+i*17.4,-20+abs(i-1.3)*2
+  thumb: limb 33,20,16 14,17,16 -12,14,14 skin
+  thumbnail: oval 4.6,4 skin+35 at -13,14 thick 1.4
+
+# ---- THE LEG from the side, facing right: hip at the top, the sole at 0; `foot-top` and `foot-sole`: the foot from above and below
+leg-big : group
+  with skin skin2, trunks teal
+  whole: fused
+    thigh: limb 0,-170,56 3,-140,52 6,-100,36 skin
+    shin: limb 7,-90,31 6,-60,27 2,-14,18 skin
+    calf: oval 13,24 skin at -4,-64 turn 5
+    knee: oval 17,15 skin at 8,-95
+    heel: oval 12,11 skin at -4,-11
+    ankle: oval 11,11 skin at 2,-19
+    foot: blob -8,-2 -4,-20 12,-22 34,-11 40,-6 38,0 10,-1 skin
+    toe: oval 7,5.5 skin at 39,-5.5
+  sole: limb -13,-1.6,3.4 12,-3,2.4 44,-1.4,3.4 skin-14 edge none
+  ankle-bone: arc 4,4 200 150 skin-26 1.8 at 1,-20
+  kneecap: arc 7,8 150 -70 skin-26 1.8 at 11,-96
+  hollow: line -7,-100 -10,-94 -9,-87 skin-26 1.6
+  toenail: oval 3.2,2 skin+35 at 42.5,-8 turn 25 thick 1.2
+  shorts: poly -32,-204 31,-204 34,-142 -28,-138 trunks shaded
+foot-top : group                                      # toes up; the big toe on the left
+  with skin skin2, nail skin+35, sole 0
+  whole: fused
+    big-toe: limb -17,-86,17 -18,-104,18 skin
+    toe: limb 0,0,12 0,-15,12 skin x 4 at -3+i*10.5,-86+i*i*1.7 size 1-i*.05
+    instep: blob -26,-88 -4,-94 20,-88 32,-72 24,-40 19,-6 0,8 -18,-6 -16,-40 -26,-70 skin
+  big-toenail: oval 6,5 nail at -18,-107 thick 1.4 if not(sole)
+  toenail: oval 3.6,3 nail x 4 at -3+i*10.5,-103+i*i*1.7 thick 1.2 if not(sole)
+  ball: blob -22,-84 0,-88 24,-80 26,-66 6,-62 -18,-62 skin-7 edge none if sole
+  heel: oval 14,13 skin-7 at 0,-8 edge none if sole
+  toe-pad: oval 4.4 skin-7 x 4 at -3+i*10.5,-101+i*i*1.7 edge none if sole
+  big-toe-pad: oval 7 skin-7 at -18,-104 edge none if sole
+  arch: line -10,-58 -4,-40 -8,-22 skin-22 1.8 if sole
+  sinew: line -14+i*8,-74 -6+i*3,-34 skin-12 1.6 x 4 if not(sole)
+
+# ---- BONES
+long-bone : group                                     # from the origin to the right, its two knuckled ends
+  with bone bone, len 60, w 7
+  whole: fused
+    shaft: limb 0,0,w*1.15 len*.5,0,w*.8 len,0,w*1.15 bone
+    head: oval w*.72 bone at 0,0-w*.45
+    head: oval w*.72 bone at 0,w*.45
+    joint-end: oval w*.72 bone at len,0-w*.45
+    joint-end: oval w*.72 bone at len,w*.45
+skull-front : group                                   # in the units of `head`: the chin at 0,-2, 44 high
+  with bone bone
+  cranium: blob 0,-46 13,-43 19,-32 17,-22 13,-17 9,-11 0,-10 both bone shaded 8
+  cheekbone: oval 4,2.6 bone+10 at 12.5,-17 turn -20 mirror
+  eye-socket: oval 5,4.6 bone-78 at 7.4,-24 turn 12 mirror edge none
+  nose-hole: blob 0,-19 2.6,-14.5 0,-15.2 both bone-78 edge none
+  jawbone: blob 0,-8 8,-9 12,-17 14.5,-16 11,-5 6,-.5 0,0 both bone
+  teeth: box 13,5.6 tooth round 1.5 at 0,-9 thick 1
+  mark gap: line -7,0 7,0 bone-55 .8 at 0,-9
+  mark gap: line 0,-3 0,3 bone-45 .6 x 6 at (i-2.5)*2.1,-9
+vertebra : group                                      # one bone of the spine, seen from above
+  with bone bone
+  spine: blob -4,20 4,20 3,34 0,38 -3,34 bone
+  wing: limb 14,6,9 24,12,6 32,9,7 bone mirror
+  arch: ring 17,9 bone at 0,6
+  body: blob 0,-34 17,-30 23,-18 17,-6 0,-3 both bone shaded 10
+  mark rim: blob 0,-29 13,-26 17,-18 12,-10 0,-8 both bone+25 on body
+ribcage : group                                       # from the front; neck at 0,-44, the lowest rib at 40
+  with bone bone, cartilage sky+35
+  spine: box 7,7 bone round 2 x 11 at 0,-42+i*8.4
+  collarbone: limb 3,-41 14,-44 27,-41 bone 3.4 mirror
+  shoulder-blade: poly 17,-38 31,-36 24,-12 bone-14 round 3 mirror
+  rib: line 2,-36+i*7.6 14+i*.6,-39+i*7.6 19+i*1.5-i*i*.09,-31+i*7.8 13+i*.8,-23+i*7.6 5+max(0;i-4)*2.6,-24+i*5.2 bone-55 4.8 x 8 mirror
+  rib: line 2,-36+i*7.6 14+i*.6,-39+i*7.6 19+i*1.5-i*i*.09,-31+i*7.8 13+i*.8,-23+i*7.6 5+max(0;i-4)*2.6,-24+i*5.2 bone 2.8 x 8 mirror
+  breastbone: poly -5,-39 5,-39 4,-31 3.4,-4 0,3 -3.4,-4 -4,-31 bone round 2
+pelvis : group
+  with bone bone
+  hip-bone: blob 3,-6 14,-13 25,-15 24,-4 16,4 13,13 4,14 2,9 9,3 bone mirror
+  sacrum: poly -5,-9 5,-9 2,5 -2,5 bone-8 round 2
+skeleton : group                                      # as tall as `person`
+  @stand
+  with bone bone
+  hip-row: pelvis at 0,-91
+  ribcage: ribcage at 0,-119 size .82
+  loin-spine: box 5.8,5.4 bone round 1.6 x 2 at 0,-103+i*5
+  neck-spine: box 5.4,4.4 bone round 1.6 x 2 at 0,-160+i*4.6
+  skull: skull-front at 0,-161 size .8
+  arm: group mirror
+    humerus: long-bone 30 4.4 at 24,-148 turn 82
+    radius: long-bone 25 3 at 30,-115 turn 74
+    ulna: long-bone 25 2.6 at 26,-115 turn 78
+    hand-bones: group at 34,-87 turn 78
+      wrist: oval 2.8,4 bone
+      finger: limb 3,0 9,0 16,0 bone 2 x 5 turn (i-2)*12
+  leg: group mirror
+    femur: long-bone 41 5.6 at 14,-86 turn 96
+    shinbone: long-bone 36 4.6 at 9,-41 turn 90
+    fibula: long-bone 35 2.2 at 14.5,-40 turn 91
+    kneecap: oval 4,4.4 bone+20 at 10,-43
+    foot-bones: group at 10,-1
+      heel-bone: oval 4,3 bone at 0,-1.6
+      toe-bone: limb 0,-1,2.6 9,0,1.8 bone x 4 turn 0-i*9+8
+knee-joint : group                                    # a joint cut open: two bone ends with their cartilage, seen from the front
+  with bone bone
+  skin: poly -40,-80 40,-80 33,0 40,80 -40,80 -33,0 skin2 round 14
+  muscle: blob 28,-79 36,-40 27,-14 20,-44 meat+15 mirror
+  thighbone: blob 0,-90! 12,-90! 12,-44 25,-22 22,-6 8,-4 0,-9 both bone
+  shin: blob 0,7 22,5 25,14 13,32 11,90! 0,90! both bone
+  cartilage: blob 0,-12 9,-7 22,-9 25,-19 28,-16 25,-2 8,0 0,-5 both sky+30
+  disc: blob 0,4 23,1 26,9 22,7 0,9 both sky+30
+  ligament: limb 27,-26,5 30,0,6 26,24,5 ivory-14 mirror
+  tendon: limb 0,-46,9 0,-20,8 ivory-10
+  kneecap: oval 11,12 bone+20 at 0,-14 fade .85
+
+# ---- INNER ORGANS, each about 100 wide, its middle at the origin; `organ-map`: all in their places
+heart-organ : group                                   # the heart with its great vessels
+  with color meat
+  vein: limb -20,-14,13 -22,-52,12 blue+10 flat
+  aorta: limb -4,-20,16 -2,-46,16 12,-54,15 24,-44,14 26,-34,12 blood+10 flat
+  lung-artery: limb 6,-10,13 14,-30,12 32,-34,10 blue+10 flat
+  ventricle: blob -30,-14 -14,-28 6,-22 28,-24 40,-6 34,22 14,46 -10,34 -28,12 color shaded 14
+  atrium: blob -36,-4 -34,-22 -20,-28 -12,-16 -18,0 -28,6 color+14
+  left-atrium: blob 22,-20 34,-28 42,-16 36,-4 26,-8 color+14
+  coronary: line 4,-20 10,0 8,20 18,34 amber 2.4
+  coronary: line 10,2 22,8 28,18 amber 2
+  coronary: line -14,2 -6,14 -4,28 blue+20 2
+lungs : group
+  with color flesh
+  windpipe: group at 0,-62
+    tube: limb 0,0 0,34 cream-10 11 flat
+    mark ring: line -7,2 7,2 cream-34 2 x 7 at 0,i*5
+  bronchus: limb 0,-30,9 12,-16,7 24,-6,5 cream-10 mirror
+  lung: blob 13,-34 24,-46 38,-28 46,8 44,38 28,34 13,30 16,8 color mirror shaded 12
+  bronchus-branch: line 14,-14 22,-6 30,10 34,26 cream-6 3 mirror
+  bronchus-branch: line 22,-6 32,-12 cream-6 2.4 mirror
+  bronchus-branch: line 27,4 22,18 cream-6 2.4 mirror
+  split: line 44,2 30,8 17,6 color-26 1.6 mirror
+stomach : group
+  with color rose
+  oesophagus: limb -10,-54 -8,-36 -2,-24 color+10 13 flat
+  duodenum: limb -34,14,13 -44,24,14 -42,42,13 color+10 flat
+  bag: blob -12,-26 2,-28 14,-42 34,-34 40,-6 30,22 4,34 -22,24 -38,20 -36,8 -14,6 color shaded 14
+  fold: line 18,-24 22,-4 10,14 color-18 2
+  fold: line 28,-22 31,0 18,20 color-18 2
+liver : group
+  with color liver
+  right-lobe: blob -48,6 -42,-20 -16,-30 12,-24 46,-18 34,-4 10,8 -8,24 -34,30 color shaded 14
+  seam: line 8,-24 4,-6 6,8 color-30 2
+kidney : group                                        # the hollow side to the right
+  with color liver+14
+  ureter: limb 14,4,7 22,18,5 21,56,5 beige flat
+  artery: limb 8,-6,6 36,-12,6 blood flat
+  vein: limb 8,2,6 36,-2,6 blue flat
+  bean: blob 4,-36 18,-24 12,-10 6,2 13,14 16,28 0,38 -20,26 -26,-2 -18,-28 color shaded 14
+gut-large : group                                     # it frames the small one
+  with color flesh
+  appendix: limb -34,34,4 -38,46,3 color
+  colon: limb 2,58,13 4,44,14 18,38,15 34,30,15 34,-30,16 0,-24,16 -34,-32,16 -34,34,18 color scallop 2,34
+gut-small : group
+  with color rose+20
+  loop: limb -22,-14 0,-17 21,-13 17,-5 -18,-6 -22,3 18,3 22,11 -14,12 -20,20 14,21 12,30 -8,30 color wide 8.4
+gut : group
+  gut-small: gut-small size 1.05,1
+  gut-large: gut-large
+bladder : group
+  with color amber+35
+  ureter: limb 26,-54,6 22,-18,6 beige mirror
+  urethra: limb 0,24,10 0,48,8 beige flat
+  bag: blob 0,-26 22,-22 32,-2 20,20 0,30 both color shaded 12
+  mark fill: box 90,60 amber at 0,32
+pancreas : group
+  with color amber+10
+  blob -40,16 -44,-4 -28,-14 0,-10 42,-16 44,-6 10,6 -18,8 -26,24 color scallop 2,22
+spleen : group
+  with color wine+14
+  blob -20,-34 10,-32 26,-8 18,26 -4,36 -8,14 -4,-6 color shaded 14
+gallbladder : group
+  with color green
+  duct: limb 0,-14,7 6,-30,6 0,-40,6 18,-52,6 olive flat
+  bag: blob 0,-20 12,-8 17,14 0,32 -17,14 -12,-8 color shaded 14
+thyroid : group                                       # a butterfly on the windpipe under the larynx
+  with color meat+20
+  windpipe: limb 0,-12 0,56 cream-10 26 flat
+  mark ring: line -14,0 14,0 cream-32 3 x 5 at 0,14+i*10
+  larynx: blob 0,-46! 18,-52 22,-30 14,-8 0,-6 both sky+35
+  larynx-edge: line 0,-44 0,-24 sky-20 2
+  gland: blob 0,4 9,2 14,-16 24,-20 30,2 24,26 12,24 8,14 0,14 both color
+diaphragm : group
+  with color meat+10
+  dome: blob 46,24 38,2 20,-10 0,-4 -20,-10 -38,2 -46,24! -36,12 -18,2 0,8 18,2 36,12 color
+organ-map : group                                     # the trunk open, everything in its place
+  with skin skin2
+  trunk: blob 13,-124! 13,-102 26,-94 54,-84 58,-60 46,-30 42,20 50,60 52,124! both skin
+  hollow: blob 0,-90 26,-84 40,-60 40,20 43,74 30,106 0,116 both skin-20 edge none
+  oesophagus: limb 1,-122 1,-60 6,14 rose+20 6
+  thyroid: thyroid at 0,-105 size .32
+  kidney: kidney at -25,38 size .36
+  kidney: kidney at 25,36 size .36 flip
+  lungs: lungs at 0,-46 size .84
+  heart: heart-organ at 5,-34 size .44
+  spleen: spleen at 33,20 size .32
+  stomach: stomach at 14,20 size .56
+  pancreas: pancreas at 9,38 size .42
+  liver: liver at -12,8 size .58
+  gallbladder: gallbladder at -14,28 size .26
+  diaphragm: diaphragm at 0,-4 size .88,.7
+  gut: gut at 0,58 size .74,.68
+  bladder: bladder at 0,102 size .3
+# the brain from its left side, the front to the right
+brain-side : group
+  with color brain
+  stem: limb -2,10,13 -6,30,11 -8,44,9 color-12
+  cerebellum: oval 18,13 color-18 at -24,20 turn -8
+    mark leaf: arc 22,8+i*5 180 180 color-40 1.6 x 5 at 0,-6+i*3
+  cerebrum: blob -46,4 -42,-22 -20,-40 12,-40 38,-24 46,-2 34,12 16,14 6,20 -12,14 -30,14 color shaded 10
+  fold: line 6,-39 0,-26 6,-16 -2,-6 color-30 2.2
+  fold: line 40,2 22,-2 8,2 -4,6 color-30 2.2
+  fold: line -40,-16 -28,-22 -20,-12 -28,-2 -20,4 color-30 2
+  fold: line -26,-34 -14,-28 -14,-16 color-30 2
+  fold: line 22,-34 18,-22 28,-14 38,-16 color-30 2
+  fold: line 16,-12 22,-10 30,-8 color-30 2
+  fold: line -14,-4 -10,4 color-30 2
+# the head cut through its middle, facing right, in the units of `head-side`
+head-cut : group
+  with skin skin2, bone bone
+  skin: blob 0,-46 11,-44 17,-35 17,-28 19,-24 22.5,-18.5 18,-16! 19.5,-13.5 17.5,-11! 18,-8.5 15.5,-6 13.5,-1.5 6,0 5,18! -17,18! -14,2 -17,-14 -20,-26 -14,-41 skin
+  skull: blob 0,-43.6 10,-41.6 14.8,-34 14.6,-28 8,-24 -4,-21 -8,-12 -14,-15 -17.4,-26 -12.6,-39 bone thick 1.6
+  brain: brain-side at -1.6,-30 size .315
+  nose-hollow: blob 3,-24 13,-27 18,-19 16,-16 3,-16 flesh-22 thick 1.4
+  palate: limb 17,-14.8,1.8 8,-15.4,1.8 1,-13,2 bone+8 thick 1.2
+  throat: blob 3,-22! 3,-15 1,-9 2.6,-2 1,4 -4,4 -3.4,-10 -1,-21! wine-10 thick 1.4
+  tongue: blob 15,-9.5 11,-13 5,-12.4 2.6,-7 5,-3.4 12,-4 rose thick 1.6
+  tooth: box 1.6,3 tooth round .6 at 16.2,-12.6 thick 1
+  tooth: box 1.6,2.8 tooth round .6 at 15.6,-8.4 thick 1
+  jawbone: blob 11,-2.4 14.6,-7 14.8,-3 12.4,-1.4 bone thick 1.4
+  oesophagus: limb -4,2 -5,18 rose+20 3.4 flat thick 1.4
+  larynx: blob 3.4,-1 5.6,4 4,9 -.6,9 -.6,3 sky+30 thick 1.4
+  vocal-cord: limb 0,5.4 4.4,5.8 tooth 1.4 thick .8
+  windpipe: limb 1.6,8.4 1.4,18 cream 4.6 flat thick 1.4
+  mark ring: line -3,0 3,0 cream-30 .7 x 6 at 1.6,9.6+i*1.6
+  spinal-cord: limb -7,-16 -10,-6 -10,18 butter 2.4 flat thick 1.2
+  neck-bone: box 3.6,3 bone round .8 x 7 at -7.2,-9+i*4 thick 1.2
+# the eye cut through, looking left
+eye-cut : group
+  with iris blue
+  nerve: limb 34,8 62,18 butter-14 15 flat
+  white: oval 42 white
+  retina: oval 38 flesh+10 thick 1.4
+  vitreous: oval 34 sky+45 edge none
+  muscle: limb -8,-44,6 26,-43,9 58,-30,8 meat+10 under white
+  muscle: limb -8,44,6 26,43,9 58,34,8 meat+10 under white
+  cornea: blob -33,-25! -46,-15 -51,0 -46,15 -33,25! -37,0 sky+20
+  iris: limb -34,-24,5 -32,-8,4 iris
+  iris: limb -34,24,5 -32,8,4 iris
+  lens: oval 8,16 glass at -22,0 shine
+  pupil: oval 2,7.4 black at -33,0
+  blood-vessel: line 37,8 28,-10 22,-24 6,-31 blood 1.4
+  blood-vessel: line 37,8 26,18 14,28 blood 1.4
+# the ear cut through: from outside (left) to the inner ear (right)
+ear-cut : group
+  with skin skin2
+  bone: blob -26,-50! 62,-54! 70,0 62,56! -22,56! bone
+  flesh: blob -40,-58 -18,-54 -8,-22 14,-20 14,-13! -20,-10 -28,-2 -24,8 14,13! 14,20 -10,24 -20,56 -36,40 skin-8
+  auricle: blob -30,-58 -58,-60 -72,-36 -66,-6 -56,14 -54,36 -40,44 -32,28 -26,8 -28,-6 -22,-14 -24,-34 skin shaded 12
+  fold: line -36,-44 -54,-44 -58,-24 -46,-6 skin-30 2.6
+  ear-canal: blob -30,-6 -20,-11 16,-13 16,11 -20,9 -28,4 skin-40
+  middle-ear: blob 18,-24 36,-20 38,14 28,24 18,16 flesh+30
+  hearing-tube: limb 28,18,9 40,40,6 56,54,7 flesh+30
+  eardrum: limb 15,-14 19,-2 15,13 ivory 3.6
+  hammer: limb 19,0,3 22,-12,4 25,-16,7 bone
+  anvil: limb 27,-15,8 31,-8,3.4 bone
+  stirrup: poly 31,-9 39,-14 39,-2 bone round 2
+  semicircle: ring 9,6 lilac at 48,-24
+  semicircle: ring 9,6 lilac at 56,-20
+  semicircle: ring 9,6 lilac at 47,-15
+  cochlea: oval 13,12 lilac at 52,4
+  cochlea-turn: line 40,4 46,-5 58,-5 62,6 53,13 46,7 50,0 57,3 53,7 lilac-40 2
+  hearing-nerve: limb 62,2 82,-6 butter-14 7 flat
+# medical diagrams, plain
+womb-organs : group
+  with color flesh
+  tube: limb 10,-24,8 34,-36,7 56,-28,8 58,-10,11 color+8 mirror
+  fringe: limb 58,-10 58+(i-1)*6,2 color+8 4 x 3 mirror
+  ovary: oval 11,8 cream at 42,-8 turn 20 mirror
+    mark egg: oval 2.6 amber x 3 at -5+i*5,odd(i)*3-1
+  womb: blob 0,-34 18,-34 24,-22 14,8 9,22 0,24 both color shaded 12
+  hollow: poly -12,-24 12,-24 0,12 wine round 3
+  vagina: blob 0,18 9,20 10,34 11,60! 0,60! both color+14
+  vagina-hollow: limb 0,24 0,60 wine 5 flat
+testicle-organ : group
+  with skin skin2
+  cord: limb 0,-34 4,-58 beige 7 flat
+  scrotum: blob 0,-34 22,-28 34,4 24,34 0,42 both skin
+  testicle: oval 19,26 flesh+20 at -2,6
+  epididymis: limb -8,-24,9 14,-22,10 24,0,7 16,28,6 amber+20
+  tubule: line -2,-14 -14,2 flesh-20 1.6
+  tubule: line 4,-14 -6,12 -14,16 flesh-20 1.6
+  tubule: line 10,-6 4,22 flesh-20 1.6
+urinary : group                                       # kidneys, ureters, bladder
+  kidney: kidney at -44,-40 size .7
+  kidney: kidney at 44,-44 size .7 flip
+  ureter: line -28,-22 -24,10 -12,40 amber+10 6
+  ureter: line 28,-26 24,8 12,40 amber+10 6
+  artery: limb -4,-90 -4,20 blood 8 flat
+  vein: limb 5,-90 5,20 blue 8 flat
+  bladder: bladder at 0,56 size .62
+    ureter: none
+breast-cut : group                                    # the breast from the side, cut open: a medical diagram
+  with skin skin2
+  skin: blob -30,-70! -20,-50 6,-26 30,0 34,8 28,16 6,30 -18,38 -24,70! -44,70! -44,-70! skin
+  fat-layer: blob -22,-44 2,-22 25,2 24,12 4,25 -20,32 fat edge none
+  rib: oval 5,8 bone x 4 at -38,-52+i*34
+  muscle: limb -30,-66 -28,0 -30,64 meat+10 6
+  gland: leaf 26,11 flesh x 5 at 24,7 turn 150+i*16 thick 1.4
+  nipple: oval 4.4,4 rose-20 at 34,8
+
+# ---- SKIN, BLOOD, CELLS
+skin-cut : group                                      # a block of skin cut out, its surface at y 0, 130 wide
+  with skin skin2, hairs 2, hue hair_brown
+  fat-layer: box 130,34 fat at 0,69
+  mark fat-cell: oval 8,7 fat-14 x 18 at -60+mod(i;9)*15+odd(floor(i/9))*7,62+floor(i/9)*14 fade .49
+  dermis: box 130,46 flesh+25 at 0,31
+  nerve: line -65,46 -40,44 -22,48 -14,34 amber 2
+  vein: line -65,52 -20,53 20,51 65,54 blue 3
+  artery: line -65,49 -20,49 20,47 65,50 blood 3
+  capillary: line 40,48 42,30 48,20 54,30 54,50 blood 1.8
+  gland: group at 2,38
+    sweat-gland: limb 0,-37 1,-20 -2,-8 6,-2 -5,4 6,9 -4,12 sky-6 3.4
+  hair: group x hairs at -36+i*62,0
+    root-sheath: limb 0,0,8 -5,30,10 -6,39,13 flesh
+    sebum-gland: blob 4,12 14,15 13,24 2,22 butter
+    hair: limb 9,-46,1.6 4,-20,3 0,4,4 -5,36,4.6 hue
+    hair-muscle: line 8,30 24,10 meat 2.6
+  epidermis: poly -65,0 65,0 65,12 55,16 45,11 35,16 25,11 15,16 5,11 -5,16 -15,11 -25,16 -35,11 -45,16 -55,11 -65,14 skin
+  mark horny-layer: box 140,8 skin+30 at 0,0 on epidermis
+  hair-out: limb 9,-46,1.6 4,-20,3 0,2,4 hue x hairs at -36+i*62,0
+  pore: oval 3,1.6 skin-55 at 2,2 edge none
+red-cell : group                                      # a red blood cell: a disc hollow in the middle
+  disc: oval 20,18 blood+14 shaded 14
+  dent: oval 10,8.4 blood-12 edge none
+white-cell : group
+  with color ivory
+  cell: oval 24 color+10 scallop 1.6,13
+  nucleus: fused
+    oval 9 lilac-22 at -7,-5
+    oval 9 lilac-22 at 6,-6
+    oval 9 lilac-22 at 3,8
+  grain: oval 1.4 lilac-10 x 9 at 17*cos(i*40),17*sin(i*40) edge none
+vessel : group                                        # a blood vessel cut lengthwise, 200 long
+  with wall blood, plasma butter, inner 58
+  wall: box 200,96 wall round 8
+  lining: box 200,inner+12 wall+35 edge none
+  plasma: box 200,inner plasma edge none
+  red-cell: red-cell x 7 at -84+i*28,-14+30*odd(i)-6*rnd(i) size .62 turn i*50
+cell-cut : group                                      # an animal cell cut open
+  with color sky
+  membrane: blob -70,-6 -52,-44 -4,-58 48,-46 70,-4 54,42 4,58 -48,46 color shaded 8
+  mark cytoplasm: blob -65,-6 -48,-40 -4,-53 44,-42 65,-4 50,38 4,53 -44,42 color+40
+  net: line -34,-26+i*7 -14,-34+i*3 10,-32 26,-16-i*2 teal 3.4 x 3 at 0,-6+i*1
+  nucleus: oval 23,21 lilac at -4,4 shaded 10
+  nucleolus: oval 7 violet at -8,0
+  mitochondria: group x 3 at -40+i*42,30-i*13+odd(i)*8 turn 20-i*50
+    oval 14,7.6 orange
+    line -9,0 -6,-4 -3,4 0,-4 3,4 6,-4 9,0 orange-40 1.6
+  vacuole: oval 9 glass at 30,-26
+  ribosome: oval 2.2 crimson x 12 at 46*cos(i*30+9),36*sin(i*30+9) edge none
+dna : group                                           # the double thread, 160 long, upright
+  with a red, b blue
+  rung: line 0-24*sin(i*20+10),0 0,0 a+25 4 x 18 at 0,-80+i*9.4
+  rung: line 24*sin(i*20+10),0 0,0 b+25 4 x 18 at 0,-80+i*9.4
+  strand: line 0,-85 17,-66.5 24,-42.5 17,-19 0,0 -17,18.5 -24,42.5 -17,66 0,85 a 8
+  strand: line 0,-85 -17,-66.5 -24,-42.5 -17,-19 0,0 17,18.5 24,42.5 17,66 0,85 b 8
+chromosome : group
+  with color violet
+  arms: fused
+    limb -16,-50,17 -8,-22,16 -3,0,10 -9,24,16 -18,56,17 color
+    limb 16,-50,17 8,-22,16 3,0,10 9,24,16 18,56,17 color
+  mark band: box 80,7 color+30 x 4 at 0,-42+i*28
+  centromere: oval 6 color-30 at 0,0
+atom-ball : group
+  with color grey, r 11, sign "C"
+  ball: oval r color shaded 14
+  sign: text sign r*1.1 color-60 bold
+neuron : group
+  with color amber
+  axon: limb 10,0,8 60,14,6 104,2,6 color
+  sheath: limb -8,0 8,0 cream 13 x 4 at 34+i*19,13.5-abs(i-1.5)*3.4 turn 15-i*11
+  ending: line 0,0 14,(i-1.5)*9 20,(i-1.5)*15 color 3.4 x 4 at 104,2
+  knob: oval 3.4 color at 125,2+(i-1.5)*15 x 4
+  body: fused
+    dendrite: limb 0,0,12 -24,-6,6 -40,4,2 color x 6 at 0,0 turn i*56-76
+    twig: limb -24,-6,5 -34,-20,2 color x 6 turn i*56-76
+    soma: oval 18 color
+  nucleus: oval 7 color-35
+# microbes
+bacterium : group
+  with color green
+  flagellum: line -30,0 -44,-8 -56,6 -68,-6 -80,4 color-30 2.4 x 3 at 0,(i-1)*9 turn (i-1)*9
+  hair: line 0,0 0,-9 color-20 1.6 x 9 at -26+i*6.5,-15
+  hair: line 0,0 0,9 color-20 1.6 x 9 at -26+i*6.5,15
+  body: limb -20,0 20,0 color 34 shaded 14
+  ribosome: oval 1.8 color-34 x 9 at -24+i*6,rnd(i;-9;9) edge none
+  dna-thread: line -10,-3 0,5 8,-6 14,4 2,-1 -6,6 color+45 2.4
+virus : group
+  with color red, spikes 14
+  spike: group around spikes by 30,0
+    line 0,0 11,0 color-20 4
+    oval 4.6,6 color-10 at 13,0
+  body: oval 32 color shaded 16
+  bump: oval 4 color+22 around 6 by 17,0 edge none
+  bump: oval 5 color+22 edge none
+pain : group                                          # the red bolts of a pain, round the place that hurts
+  with color red, n 5, gap 10, arc_w 160, up -90
+  bolt: poly 0,-2.6 8,-1.6 7,-3.8 17,0.6 8,3 9,.6 0,1.4 color around n by gap,0 fan arc_w first up thick 1
+
+# ---- more hair, laid on the head like the hair-* of parts/person.txt
+hair-fringe : hair-long                               # with a fringe over the brow
+  fringe: blob 0,-46 15,-42 16,-30! 8,-31.5 0,-31 both color
+hair-wild : group                                     # a shock of hair
+  with color hair_red
+  cap: blob 0,-54 16,-50 24,-36 21,-24! 15,-34 0,-39 both color shaggy 8,15
+hair-braids : group                                   # two plaits over the shoulders
+  with color hair_blond, tie red
+  plait: plait color color tie tie at 20,-20 mirror
+  cap: blob 0,-52 14,-49 21,-37 21,-18! 14,-36 0,-42! both color
+  parting: line 0,-51 0,-43 color-30 .8
+plait : group                                         # hanging from the origin, 36 long
+  with color hair_blond, tie red
+  tuft: leaf 9,7 color blunt at 0,29 turn 90
+  strand: oval 5.4,3.6 color x 7 at 0,i*4.4 turn 28-56*odd(i) size 1-i*.04
+  tie: box 6,2.6 tie round 1 at 0,30
+beard-chin : group                                    # a goatee
+  with color hair_brown
+  tuft: blob 0,-7.6 4.4,-7 4,0 0,3.4 both color shaggy .5,16
+  tash: blob 0,-12.6 4,-12.6 6.6,-8 5.4,-8 3,-10.6 0,-11.2 both color
+sitter : person-side                                  # sitting on a chair
+  leg-near raise 88 bend 88
+  leg-far raise 84 bend 80
+  chair: chair-side at -3,-41 size 1.6 behind
+
+spots-face : group                                    # freckles, pimples, a rash strewn over cheeks and nose
+  with color rust, r .6, n 11
+  spot: oval r color x n at 4+rnd(i+2)*11,-19+rnd(i*3+1)*8 mirror edge none
+tooth-cut : group                                     # a molar cut open in its gum and jaw
+  with enamel tooth
+  jawbone: blob -46,14! 46,14! 44,52! -44,52! bone
+  gum: blob -48,4 -26,-6 0,2 26,-6 48,4 48,20! -48,20! flesh
+  root: blob -17,-2 -16,24 -11,40 -6,24 0,14 6,24 11,40 16,24 17,-2 bone-12
+  enamel: blob -21,-24 -13,-31 -6,-26 0,-23 6,-26 13,-31 21,-24 20,-6 14,2 -14,2 -20,-6 enamel
+  dentine: blob -14,-18 -10,-22 0,-15 10,-22 14,-18 13,4 11,30 6,18 0,8 -6,18 -11,30 -13,4 butter-6 thick 1.6
+  pulp: blob -7,-10 0,-8 7,-10 7,4 10,26 4,12 0,4 -4,12 -10,26 -7,4 meat+10 thick 1.6
+  nerve: line 0,-5 -5,4 -10,30 -12,50 amber 1.4
+  nerve: line 0,-5 5,4 10,30 12,50 amber 1.4
+band-ring : group                                     # a ring on a finger
+  with metal gold
+  band: box 16,5 metal round 1.5
+# ---- drops, molecules, papers
+droplet : group                                       # hanging from its point at 0,-20
+  with color sky, r 14
+  blob 0,-22! 6,-8 r,3 r*.7,r+1 0,r+5 both color shine
+sugar-ring : group                                    # a molecule's ring of six with its arms
+  with oxygen red
+  ring: ngon 26 6 none edge grey-40 thick 4
+  arm: line 24,0 40,0 grey-30 3.4 around 5 fan 240 first 90
+  atom: atom-ball around 5 by 24,0 fan 240 first 90 upright size .8
+  hydroxyl: atom-ball oxygen sign "OH" r 12 around 5 by 46,0 fan 240 first 90 upright size .9
+  oxygen-atom: atom-ball oxygen sign "O" size .9 at 0,-26
+
+# ---- MEDICINE
+stethoscope-worn : group                              # round the neck of a `person`, over the coat
+  with color black
+  tube: line -9,-150 -11,-134 -4,-122 3,-122 9,-134 9,-150 color 2.4
+  tube: line -2,-122 -3,-110 color 2.4
+  disc: oval 3.6 steel at -3,-108
+medic : person                                        # in a white coat with a stethoscope
+  with coat_c white, lower grey
+  sleeve coat_c+0
+  cloth sky
+  legs: trousers lower
+  top: shirt cloth
+  over: group
+    coat: coat coat_c hem 52 flare 25
+    pocket: box 9,8 coat_c-8 at 11,-88 thick 1.2
+    pen: line 10,-94 10,-88 blue 1.6
+  steth: stethoscope-worn
+scrubs : person                                       # a nurse, a surgeon, a carer: loose clothes of one colour, bare forearms
+  with cloth teal
+  lower cloth+0  shoes white
+  arm-l short 1
+  arm-r short 1
+  top: shirt cloth girth
+    collar: poly 0,-132 9,-149 5,-149 both skin2 edge none
+    vee: line 9,-149 0,-132 -9,-149 cloth-30 2
+    pocket: box 9,8 cloth-10 at 10,-118 thick 1.2
+gown-sick : person                                    # a patient's gown, bare legs
+  with cloth mint
+  arm-l short 1
+  arm-r short 1
+  shoes white
+  legs: skirt cloth len 40 flare 24
+  top: dress cloth
+  mark dots: spots white 7 1.4 on top.body
+cross-sign : group                                    # the green or red cross of pharmacy and hospital, 40 wide
+  with color red, back white
+  plate: box 44,44 back round 7 if back
+  box 12,32 color edge none
+  box 32,12 color edge none
+drip : group                                          # an infusion on its stand, 130 high, on the origin
+  with bag_c glass
+  foot: limb -14,0 0,-6 14,0 steel 4
+  pole: box 3.4,126 steel at 0,-64
+  hook: line -9,-124 0,-127 9,-124 steel 3
+  bag: box 15,24 bag_c round 3 at -9,-108
+  mark liquid: box 20,14 sky+20 at -9,-100 on bag
+  tube: line -9,-96 -10,-70 -22,-54 sky-20 1.6
+monitor : group                                       # heart, breath and pressure on a screen, 60 wide
+  with w 60, h 44
+  case: box w,h white round 5
+  screen: box w-9,h-9 night round 2
+  pulse: line w*-.38,-8 w*-.12,-8 w*-.06,-16 w*.02,2 w*.08,-8 w*.38,-8 lime 2
+  breath: line w*-.38,8 w*-.2,3 0,9 w*.2,3 w*.38,8 sky 2
+in-bed : bed                                          # someone lying in a bed, face up, the head on the left; 130 long
+  with skin skin2, hairs hair_brown, len 130
+  head: head-side skin skin shut 1 at 52-len/2,-38 turn -84 size .8 over pillow
+    hair: hair-side hairs
+  body: blob 40-len/2,-32! 46-len/2,-48 0,-50 len/2-24,-46 len/2-9,-54 len/2-7,-30! cover shaded 10 under blanket
+  arm: limb 58-len/2,-42,8 74-len/2,-36,7 88-len/2,-35,6 skin
+bottle-pills : group                                  # an amber medicine jar with its label, standing on the origin, 60 high
+  with glass_c amber-14, sign_c red, says " "
+  jar: box 38,46 glass_c round 6 at 0,-23 shine
+  cap: box 34,12 white round 2 at 0,-51
+  label: box 38,24 paper at 0,-22 thick 1.4
+  words: text says 9 sign_c bold at 0,-22
+# ---- what they hold and wear (the hand at the origin unless said)
+doctor-bag : group
+  handle: arc 7,7 180 180 chocolate 3 at 0,3
+  bag: poly 11,2 19,12 19,30 both leather round 2 shaded
+  clasp: box 7,4 brass at 0,5 thick 1
+first-aid-case : group
+  handle: arc 7,6 180 180 black 3 at 0,3
+  case: box 40,28 red round 4 at 0,17 shaded
+  disc: oval 9 white at 0,17 edge none
+  cross: cross-sign red none size .36 at 0,17
+folded-towels : group
+  towel: box 34,7 white round 3 x 3 at 0,-i*7
+surgeon-cap : group                                   # laid on the head like a hat
+  with color teal
+  cap: blob 0,-55 15,-50 21,-36! 0,-37 both color shaded 12
+mask-worn : group                                     # over nose and mouth, laid on the head like glasses
+  with color sky+30
+  loop: line 13,-18 18,-24 color-20 1.4 mirror
+  loop: line 11,-6 18,-18 color-20 1.4 mirror
+  mask: poly 0,-20 13,-18 11,-5 0,-1 both color round 3
+  fold: line -11,-14 11,-14 color-22 1.2
+  fold: line -11,-9 11,-9 color-22 1.2
+baby-wrapped : swaddle
+  size .9
+ear-funnel : group                                    # a doctor's lamp and funnel for the ear
+  handle: limb 0,14 0,-6 black 6
+  head: box 9,9 steel round 2 at 0,-10
+  funnel: poly -4,-13 -4,-7 -15,-9 -15,-11 black
+potion : group                                        # a dubious bottle
+  bottle: blob -4,-26! 4,-26! 4,-16 13,-6 12,10 -12,10 -13,-6 -4,-16 green shine
+  cork: box 7,6 cork at 0,-28
+  label: box 18,11 yellow at 0,1 thick 1
+  star: star 4.6 5 .45 red at 0,1 edge none
+thermometer-stick : group                             # 40 long, its bulb at the origin, up
+  stick: limb 0,0 0,-34 white 6
+  scale: line 0,0 2,0 grey-30 .8 x 6 at 0,-12-i*3.4
+  mercury: line 0,0 0,-24 red 1.8
+  bulb: oval 3 red
+thought-head : group                                  # a bubble with a tangle in it: what goes on in the mind
+  bubble: fused
+    oval 24,14 white
+    oval 14 white at -14,-6
+    oval 14 white at 10,-9
+    oval 12 white at 16,3
+  dot: oval 4-i*1.3 white x 2 at -24-i*8,16+i*8
+  tangle: line -16,2 -4,-14 10,-4 -6,6 -8,-10 12,-10 6,6 -12,-2 14,0 violet 1.8
+dizzy-stars : group                                   # stars circling over a head at the origin
+  with color sun
+  path: arc 24,6 360 0 grey+30 1.4
+  star: star 4.6 5 .45 color x 5 at 24*cos(i*72+20),6*sin(i*72+20) thick 1
+sleep-z : group                                       # z z z rising from the origin
+  with color blue
+  text "z" 9+i*4 color bold x 3 at i*8,-i*10
+hand-on : group                                       # a hand laid on a face from the right: fingertips at the origin
+  with skin skin2, cloth teal
+  sleeve: limb 26,40,13 21,22,11 cloth flat
+  wrist: limb 21,24,8 16,13,7.6 skin
+  hand: blob 18,15 11,11 9,6 13,1 19,3 21,10 skin
+  finger: limb 13,3+i*2.6 6,0+i*2.6 0,.6+i*2.4 skin 3.2 x 4
+handkerchief : group                                  # held before a nose
+  with color white
+  blob -7,-3 0,-6 8,-4 9,4 4,10 -3,9 -8,5 color shaded 10 rough .6,9
+spiral-eye : group                                    # a dizzy eye
+  ball: oval 4.6 white thick 1.2
+  turn: line 0,0 1,-.8 0,-1.8 -1.7,-.6 -1.4,1.4 .6,2.2 2.6,.8 2.5,-1.6 black .8
+card-heart : group                                    # a donor's card
+  card: box 34,22 paper round 2
+  bar: box 34,5 red at 0,-7 edge none
+  heart: blob 0,6! 7,-1 4,-4 0,-1! both red at -9,2 edge none
+  line: line 0,0 13,0 grey 1.6 x 2 at 0,1+i*5
+no-smoking : group                                    # the round sign
+  ring: oval 34 white
+  cigarette: box 30,7 white at -3,2 thick 1.6
+  filter: box 9,7 amber at -15,2 thick 1.6
+  ember: box 4,7 ember at 14,2 edge none
+  smoke: line 14,-3 18,-8 13,-13 18,-18 grey 2
+  bar: limb -22,-22 22,22 red 7 edge none
+  rim: ring 35,28 red
+inhaler : group                                       # its mouthpiece at the origin
+  mouthpiece: box 10,7 blue+20 round 1 at 4,0
+  body: poly 6,-20 16,-20 16,5 6,5 blue round 2
+  can: box 8,10 silver at 11,-23
+glucose-meter : group                                 # with its strip and a drop
+  strip: box 5,14 white at 0,-20 thick 1
+  drop: droplet blood size .24 at 0,-31
+  case: box 26,34 white round 6
+  screen: box 19,13 mint+20 round 1.5 at 0,-6 thick 1.2
+  number: text "6.1" 9 black bold at 0,-6
+  key: oval 3.4 blue at 0,9
+door-glass : group                                    # a sliding door of glass, 34 wide, standing on the origin
+  frame: box 38,34 grey-30 at 0,-17
+  pane: box 16,30 sky+20 at 8.5,-16 mirror thick 1.4
+ambulance-front : group                               # small, before a building, 40 wide
+  tyre: box 7,9 rubber round 1 at 13,-4 mirror
+  body: box 40,30 white round 4 at 0,-21
+  glass: poly 13,-32 15,-21 both sky-10 round 1
+  band: box 40,5 red at 0,-14 edge none
+  lamp: oval 2.4 sun at 14,-14 mirror thick 1
+  light: box 14,4 blue round 1.5 at 0,-38
+sore-arm : hand-big                                   # a long forearm: what ails it at 0,60
+  reach 122
+# ---- things worn and carried in the side view
+rucksack : group                                      # behind the shoulders (in a person-side's trunk)
+  with color forest
+  roll: oval 7 khaki at -4,-22
+  sack: blob -12,-16 6,-18 9,0 8,20 -12,20 -16,4 color shaded
+  pocket: box 11,13 color+12 round 3 at -9,10
+hat-side : group                                      # a hat with a brim on head-side
+  with color khaki
+  crown: blob -17,-37! -15,-55 0,-58 11,-54 14,-37! color shaded
+  brim: limb -28,-35,4 0,-38,5 27,-34,4 color
+fish-caught : group                                   # hanging by its mouth from the hand
+  body: blob 0,0 9,14 9,34 0,52 -8,34 -8,14 steel+10
+  tail: poly 0,48 11,66 0,60 -11,66 steel
+  mark belly: box 8,60 white at 8,30 on body
+  eye: oval 2 black at 1,10
+  fin: poly -8,22 -15,34 -7,36 steel-10
+towel-turban : group
+  wrap: blob 0,-60 16,-54 22,-38 17,-30 0,-38 both white
+  fold: line -16,-38 0,-48 14,-56 grey+40 1.4
+  fold: line 16,-38 4,-46 grey+40 1.4
+poo : group                                           # a heap, on the origin
+  with color brown
+  coil: oval 26-i*7,8-i*.8 color x 3 at 0,-7-i*11 shaded
+  tip: blob -7,-32! 7,-32! 6,-40 0,-48 -5,-40 color
+fly-small : group
+  body: oval 5,3.4 black
+  wing: leaf 9,5 glass at -1,-2 turn -140+i*50 x 2 thick .8
+breather : head-side                                  # a head with its shoulders: something before its mouth
+  with cloth teal
+  body: blob -20,34! -17,14 -6,6 6,6 14,16 18,34! cloth
+  neck: blob -14,-14 6,-6 5,8 -14,8 skin-8
+  hair: hair-side hair_brown
+baby-unborn : group                                   # a baby curled up, its head at the top
+  with skin skin2
+  body: blob -14,-8 8,-10 22,8 16,32 -4,38 -18,22 skin
+  leg: limb 8,30,13 -18,30,11 -24,16,8 -30,20,7 skin
+  arm: limb 4,0,10 -12,12,8 -22,4,7 skin
+  head: oval 19,18 skin at -4,-24
+  ear: oval 3,4 skin-10 at 2,-22 thick 1
+  eye: arc 3,2 150 15 skin-50 1.6 at -15,-25
+womb-pregnant : group                                 # a woman's belly from the side, the baby in it
+  with skin skin2
+  body: blob -46,-100! 0,-100! 10,-70 34,-60 62,-20 62,20 40,56 24,76 28,100! -44,100! -40,60 -50,30 -38,-20 skin
+  womb: oval 46,54 flesh at 12,4
+  water: oval 40,48 rose+50 at 12,4
+  baby: baby-unborn turn 176 size .96 at 12,8
+  cord: line 2,-14 -14,-26 -22,-14 rose-20 3.4
+  spine: box 9,9 bone round 2 x 9 at -37+2*cos(i*45),-84+i*21

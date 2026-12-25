@@ -16,12 +16,14 @@ const SLOW = ["float", "hidden", "town", "assembly"];   // (in rising order of t
 const CHECKS = [
   ["link", "linkcheck.mjs"], ["period", "periodcheck.mjs"],
   ["fauna", "faunacheck.mjs"],
-  ["furnish", "furnishcheck.mjs", "--tables"], ["drive", "drivecheck.mjs"], ["boat", "boatcheck.mjs"],
+  ["furnish", "furnishcheck.mjs", "--tables"], ["drive", "drivecheck.mjs"], ["lift", "elevatorcheck.mjs"], ["boat", "boatcheck.mjs"],
   ["town", "towncheck.mjs"],
   ["roof", "roofcheck.mjs"],   // (every numeric gable / hip roof over the wall boxes under it: yaw 0 runs its length along z)
   ["ring", "ringcheck.mjs"],   // (every ring of box copies written as numbers turned as a ring: yaw -t, not the mirror +t)
   ["material", "materialcheck.mjs"],   // (every material an item names is a colour, a role of its own or in the library)
   ["hidden", "hiddencheck.mjs"],   // (no part of an item wholly inside one of its own square boxes: never seen)
+  ["doorwalk", "doorwalk.mjs"],   // (the walker gets through every door of the village and the dwellings, along its own axis)
+  ["archtext", "archtextcheck.mjs"],   // (every building said as text and read back builds the very same)
   ["assembly", "asmcheck.mjs"],   // (one assembly of every architecture asset read by five: no furniture set left out by
                                      //  room.js fitFurniture -- a hanging item wants `solid: false` --, no two copies of one item part
                                      //  standing in each other, and the finishes: names over every finish, and every village, farm

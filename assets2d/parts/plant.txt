@@ -1,0 +1,316 @@
+# LEAVES, FLOWERS, GRAIN, MUSHROOMS (trees: trees.txt; fruit and vegetables to eat: plants-food.txt). A plant stands on the origin
+# (its foot in the ground), up is minus; a leaf, a petal, a branch starts at the origin and goes right.
+#
+#   gerbera : flower "Gerbera"
+#     bloom: bloom-rays rose                another flower head (bloom-*)
+#     foot-leaf: leaf-simple x 3            leaves from the ground
+#
+# Leaves: leaf-simple (one blade; `teeth h,n` on its blade), leaf-lobed (maple), leaf-pinnate (leaflets along a stalk), leaf-heart.
+# Flower heads, their middle at the origin, facing us: bloom-rays (daisy), bloom-petals (five round ones);
+# from the side, sitting on the stem: bloom-cup (tulip), bloom-bell, bloom-umbel (caraway), bloom-spike (a raceme).
+# `sprig` is a stem with pairs of leaves: a herb, a twig.
+
+# ================================================ LEAVES ================================================
+leaf-simple : group
+  with leaves leaf, len 60, w 26, stalk 12, bend 0, veins 5
+  stalk: line 0,0 stalk,0 leaves-22 2.6 if stalk
+  blade: leaf len,w leaves bend bend at stalk*.9,0
+    mark rib: line 0,0 len*.5,bend*len len,0 leaves-24 1.8
+    mark vein: line 0,0 len*.16,-w*.5 leaves-18 1.3 x veins at len*(.12+.72*i/veins),bend*len*.7
+    mark vein: line 0,0 len*.16,w*.5 leaves-18 1.3 x veins at len*(.12+.72*i/veins),bend*len*.7
+leaf-heart : group                                   # broad at the stalk: linden, violet, burdock
+  with leaves leaf, len 60, w 56, stalk 22
+  stalk: limb 0,0,3 stalk+4,0,3 leaves-16
+  blade: blob 7,0! -5,-w*.2 0,-w*.42 len*.2,-w*.5 len*.5,-w*.38 len*.78,-w*.14 len,0! len*.78,w*.14 len*.5,w*.38 len*.2,w*.5 0,w*.42 -5,w*.2 leaves at stalk,0
+    mark rib: line 6,0 len,0 leaves-22 1.8
+    mark vein: line 8+i*12,0 14+i*16,-w*.5 leaves-18 1.3 x 3
+    mark vein: line 8+i*12,0 14+i*16,w*.5 leaves-18 1.3 x 3
+leaf-lobed : group                                   # maple: five pointed lobes; 110 long
+  with leaves leaf, len 110
+  stalk: limb -34,0,3.4 6,0,3.6 leaves-20
+  blade: poly 0,0! 4,-14 -10,-34 6,-32 12,-44 28,-26 34,-28 30,-52 40,-48 50,-58 58,-36 70,-34 62,-18 76,-20 86,-10 110,0 86,10 76,20 62,18 70,34 58,36 50,58 40,48 30,52 34,28 28,26 12,44 6,32 -10,34 4,14 leaves round 2
+    mark rib: line 0,0 110,0 leaves-20 2
+    mark rib: line 2,0 52,-56 leaves-20 1.7
+    mark rib: line 2,0 52,56 leaves-20 1.7
+    mark rib: line 0,0 8,-42 leaves-20 1.4
+    mark rib: line 0,0 8,42 leaves-20 1.4
+leaf-pinnate : group                                 # n pairs of leaflets and one at the end
+  with leaves leaf, len 110, n 5, w 13, leaflet 34
+  stalk: line 0,0 len,0 leaves-20 2.4
+  leaflet: leaf leaflet,w leaves x n at len*(.2+.75*i/n),0 turn -62 thick 1.6
+  leaflet: leaf leaflet,w leaves x n at len*(.2+.75*i/n),0 turn 62 thick 1.6
+  end: leaf leaflet*1.1,w*1.1 leaves at len*.98,0 thick 1.6
+leaf-hand : group                                    # leaflets from one point: horse chestnut, lupin
+  with leaves leaf, len 60, w 18, n 5, stalk 10
+  stalk: line -4,0 stalk,0 leaves-20 2.6
+  leaflet: leaf len*(1-abs(t-.5)*.5),w leaves fat .6 x n at stalk,0 turn (t-.5)*150 thick 1.7
+leaf-ginkgo : group                                  # a fan with a notch
+  with leaves leaf, len 60
+  stalk: line 0,0 len*.44,0 leaves-20 3
+  blade: blob len*.4,0! len*.66,-len*.44 len,-len*.36 len*.98,-4 len*.8,0! len*.98,4 len,len*.36 len*.66,len*.44 leaves
+leaf-oak : group                                     # round lobes
+  with leaves leaf, len 60, w 34
+  stalk: line 0,0 10,0 leaves-20 3
+  blade: leaf len,w leaves blunt fat .6 scallop w*.22,7 at 8,0
+  rib: line 8,0 len*.9,0 leaves-20 2
+bloom-lotus : group                                  # a bowl of pointed petals, seen from the side, sitting on the origin
+  with petals white, disc yellow, n 7, r 30, w .42
+  back: leaf r,r*w petals-12 x n-1 turn -90+(i-(n-2)/2)*150/(n-1) thick 1.6
+  disc: oval r*.24,r*.16 disc at 0,-r*.4 thick 1.2
+  petal: leaf r*.86,r*w petals x n turn -90+(t-.5)*170 thick 1.6 if not(odd(n)*0)
+leaf-vine : group                                    # five points, few lines: vine, maple, plane, fig in a tree
+  with leaves leaf
+  blade: blob 4,0! -12,-10 -20,-34! 2,-32 12,-40! 18,-56 46,-64! 50,-44 60,-30! 82,-28 108,0! 82,28 60,30! 50,44 46,64! 18,56 12,40! 2,32 -20,34! -12,10 leaves
+  rib: line 4,0 100,0 leaves-20 2.4
+  vein: line 42,-54 4,0 42,54 leaves-20 2.4
+conifer-high : group                                 # a tall bare trunk under its tiers: redwoods
+  @stand
+  with leaves mix(conifer;foliage-14;.5), wood rust, wide 44, n 8, low 70, drop 14, size1 .72
+  trunk: blob 6,-120 10,-50 20,2 0,4 both wood shaded
+    mark fibre: line (i-1.5)*4,-110 (i-1.5)*9,2 wood-20 1.8 x 4
+  tier: conifer-lined n n wide wide drop drop at 0,0-low size size1
+    trunk: none
+crown-big : crown-puffs                              # large clumps close together: oak, beech, mango
+  w 62  h 34  r 40  tall 32
+grape-bunch : group                                  # hanging from the origin, 110 long
+  with color purple, r 13, n 15
+  berry: oval r color+mod(i;3)*5 x n at (i-floor((sqrt(8*i+1)-1)/2)*(floor((sqrt(8*i+1)-1)/2)+1)/2-floor((sqrt(8*i+1)-1)/2)/2)*20,92-floor((sqrt(8*i+1)-1)/2)*18 shine
+leaf-comb : leaf-pinnate                             # a small feathered leaf with few leaflets: ash, rowan, walnut
+  len 84  n 4  w 14  leaflet 30
+leaf-bare : leaf                                     # the plain shape, where a kind's name is wanted (`leaf` is a colour too)
+
+# ================================================ FLOWERS ================================================
+bloom-rays : group                                   # a ring of narrow petals round a disc
+  with petals white, disc yellow, n 14, r 30, w 9, eye 10
+  petal: leaf r-eye*.6,w petals blunt fat .6 around n by eye*.6,0 thick 1.6
+  disc: oval eye disc
+    mark grain: speckle disc-20 14 1.2
+bloom-petals : group                                 # five round petals
+  with petals pink, disc yellow, n 5, r 20, w 21, eye 5
+  petal: leaf r,w petals blunt fat .68 around n by eye*.3,0 thick 1.6
+    mark line: line 0,0 r*.6,0 petals-16 1.3
+  disc: oval eye disc thick 1.2
+bloom-double : bloom-rays                            # many rows: dahlia, chrysanthemum
+  row: leaf (r-eye*.6)*.7,w petals-7 blunt fat .6 around n-1 by eye*.5,0 thick 1.4 under disc
+bloom-cup : group                                    # a tulip, standing on the origin
+  with petals red
+  back: blob -16,-8 -22,-36 -10,-54! 0,-40! 10,-54! 22,-36 16,-8 petals-14
+  side: blob 0,-2! 17,-4 25,-24 21,-46! 10,-30 petals mirror
+  front: blob 0,-46! 13,-26 9,-4 0,0 both petals+6
+bloom-bell : group                                   # hanging from the origin
+  with petals violet
+  bell: blob 5,-1 11,8 12,24 19,36! 9,33 6,40! 0,34 both petals
+    mark rib: line (i-1)*3,0 (i-1)*9,36 petals-16 1.4 x 3
+  cap: blob 7,1! 5,-3 0,-4 both leaf thick 1.4
+bloom-umbel : group                                  # n rays from one point, each with a tuft of tiny flowers
+  with petals white, leaves leaf, n 9, r 40, spread 130, dot 3.2
+  ray: group around n by 0,0 fan spread
+    stalk: line 0,0 r,0 leaves-8 1.8
+    tuft: oval dot petals x 5 at r+cos(i*72)*dot*1.3,sin(i*72)*dot*1.3 thick 1.1
+bloom-spike : group                                  # n flowers up a stem of 60, small buds on top
+  with petals violet, leaves leaf, n 9, len 60, disc yellow
+  stem: line 0,0 0,0-len leaves-14 2.4
+  flower: bloom-petals x n at (odd(i)*2-1)*6*(1.1-t*.7),0-len*t size .5-.28*t
+bloom-hooded : group                                 # whorls of lipped flowers: dead nettle, sage, comfrey
+  with petals violet, leaves leaf, n 3, len 60
+  flower: group x n at 0,0-i*len/n mirror size 1-i*.18
+    calyx: oval 6,7 leaves at 3,0 thick 1.3
+    tube: limb 3,0,6 13,-5,8 19,-7,7 petals
+    hood: leaf 16,10 petals+10 at 15,-9 turn -40 bend -.2
+    lip: leaf 13,8 petals+20 blunt at 19,-6 turn 48
+flower : group                                       # a stem 110 high, its leaves and its head (`bloom` at stem.tip)
+  @stand
+  with leaves leaf, petals red, disc yellow
+  foot-leaf: none at 0,0
+  stem: limb 0,0,5 3,-50,4.4 0,-110,4 leaves-6
+  leaf: leaf-simple leaves len 44 w 15 stalk 2 x 2 at 2,-30-i*22 turn -36-i*108
+  bloom: bloom-rays at stem.tip
+flower-far : group                                   # the same seen from far: few broad petals, 82 high
+  with petals yellow, disc brown
+  stem: line 0,0 0,-62 leaf 5
+  leaf: leaf 26,12 leaf x 2 at 0,-16 turn -150+i*120
+  petal: leaf 24,14 petals blunt around 9 by 6,0 at 0,-70
+  eye: oval 9 disc at 0,-70
+sprig : group                                        # a stem with n pairs of leaves, smaller to the tip, one on top
+  with leaves leaf, stems leaf-14, len 130, n 5, leaflen 40, w 20, spread 58, stalk 3, veins 3
+  stem: limb 0,0,4.4 len*.03,-len*.5,3.6 0,0-len,2.4 stems
+  pair: group x n at 0,0-len*(.16+.76*t) size 1-t*.5
+    leaf: leaf-simple leaves len leaflen w w stalk stalk veins veins turn 0-90+spread mirror
+  top: leaf-simple leaves len leaflen*.5 w w*.5 stalk 0 veins 0 at 0,2-len turn -90
+  bloom: none at 0,0-len
+
+flower-cut : group                                   # a flower cut in half: every part to be seen
+  with petals pink, leaves leaf
+  stem: limb 0,110,12 0,60,13 leaves
+  sepal: leaf 56,20 leaves at 10,52 turn -14 bend .12 mirror
+  petal: blob 6,46! 46,40 92,-6 100,-58 74,-68 46,-28 22,22 petals mirror
+    mark vein: line 14,42 60+i*10,0-i*6 80+i*9,-60+i*4 petals-14 1.5 x 2
+  receptacle: blob 9,66 18,54 24,40 0,34 both leaves+14
+  stamen: group x 3 at 9+i*5,38 turn 8+i*13 mirror
+    filament: line 0,0 0,-66 cream-14 3
+    anther: oval 5,9.5 amber at 0,-72
+  pistil: group
+    style: limb 0,14,7 0,-46,6 lime+16
+    stigma: oval 9,5.4 lime-4 at 0,-50
+    ovary: blob 0,6 13,14 15,32 0,44 both lime
+    ovule: oval 4.4 cream at 0,18+i*11 x 2 thick 1.2
+#   POSY = n stems from one foot, each with a bloom of the kind `of` + rosette of leaves + pot-plant or pond under it
+posy : group
+  @stand
+  with leaves foliage, of bloom-rays, n 3, spread 76, high 110, drop 26, tilt 0, wide 4.4, size1 1, curve .35, foot 0
+  stem: limb (t-.5)*spread*foot,0,wide (t-.5)*spread*curve,-high*.5,wide (t-.5)*spread,abs(t-.5)*2*drop-high,wide*.85 leaves-6 x n
+  leaf: none at 0,0
+  bloom: of x n at (t-.5)*spread,abs(t-.5)*2*drop-high turn (t-.5)*tilt size size1
+flower-single : posy                                    # a single stem and bloom
+  n 1
+  stem: limb 0,0,wide*1.15 3,-high*.5,wide 0,0-high,wide*.9 leaves-6
+  bloom: of at 0,0-high size size1
+pot-plant : group                                    # a flowerpot 48 high; the middle of its earth at the origin
+  with color terracotta, r 34, high 46
+  @stand
+  body: poly r*.9,2 r*.62,high both color round 2 shaded
+  rim: box r*2+4,11 color+6 round 2 at 0,2
+pot-hung : pot-plant                                 # hanging from a hook by its cords
+  @stand no
+  cord: line 0,-104 r*.9,-2 bark 2 mirror behind
+  hook: ring 5,3 steel at 0,-108 behind
+pond : group                                         # water seen from a little above, 230 wide
+  with color mix(water;slate;.35), w 112, h 22
+  oval w,h color
+    mark glint: line 0,0 w*.24,0 color+16 2.4 x 4 at -w*.7+i*w*.36,(odd(i)-.5)*h
+earth-patch : group
+  with color soil, w 84
+  blob 0-w,4! -w*.6,-5 0,-9 w*.6,-5 w,4! color
+# ---- blooms seen from the front, their middle at the origin
+bloom-round : group                                  # five round petals in one outline: buttercup, hibiscus, African violet
+  with petals yellow, disc amber, r 18
+  body: oval r petals scallop r*.3,5
+    mark line: line 0,0 r,0 petals-16 1.4 around 5 by 0,0
+  eye: oval r*.26 disc thick 1.2
+bloom-pom : group                                    # a ball of many petals: marigold, peony, dahlia
+  with petals orange, r 26, n 3, m 9, disc petals+16
+  row: oval r*(1-i*.8/n) petals+i*7 scallop r*.16,m-i x n at 0,0-i*1.4 thick 1.7
+  heart: oval r*.16 disc thick 1.2
+bloom-face : group                                   # pansy: two petals up, two aside, one below
+  with petals purple, front yellow, blot purple-26, r 26
+  up: oval r*.62,r*.66 petals at r*.4,-r*.46 mirror
+  side: oval r*.56,r*.5 front at r*.58,r*.12 mirror
+    mark blot: oval r*.42,r*.26 blot at -r*.26,0
+  low: oval r*.62,r*.54 front at 0,r*.52
+    mark blot: oval r*.32,r*.4 blot at 0,-r*.34
+  eye: oval r*.12 amber
+bloom-six : group                                    # six pointed petals: lily, clematis, amaryllis, daffodil
+  with petals orange, disc yellow, n 6, r 34, w 15, eye 4, long 0
+  petal: leaf r,w petals fat .5 around n by eye*.3,0 thick 1.8
+  rib: line r*.2,0 r*.8,0 petals+18 1.6 around n by eye*.3,0
+  stamen: line 0,0 long,-3 cream 1.6 around 5 by 2,0 if long
+  anther: oval 3.4,2 rust around 5 by long+2,-3 thick 1 if long
+  eye: oval eye disc thick 1.2
+# ---- blooms seen from the side, sitting on the origin
+bloom-fringe : group                                 # a green cup and a fringed fan: carnation, cornflower, thistle
+  with petals crimson, leaves leaf, r 24, span1 170, cup 9, n 13
+  back: sector r r span span1 start -90-span1/2 color petals-10 teeth r*.26,n at 0,0-cup*1.5
+  front: sector r r*.72 span span1 start -90-span1/2 color petals+6 teeth r*.22,n at 0,0-cup*1.5
+  cup: blob 0,0 cup,-cup*.5 cup*.8,-cup*1.9 0,-cup*2.1 both leaves
+bloom-rose : group                                   # a full rose
+  with petals red, leaves leaf, r 26
+  sepal: leaf r*.7,r*.24 leaves x 4 at 0,-3 turn 20+i*47 thick 1.4
+  outer: blob 0,0 r*.7,-r*.12 r*1.1,-r*.8 r*.9,-r*1.45! r*.4,-r*1.2 0,-r*1.3 both petals-8
+  inner: blob 0,-r*.3 r*.6,-r*.5 r*.72,-r*1.2 r*.5,-r*1.62 0,-r*1.7 both petals
+  curl: arc r*.4,r*.2 300 200 petals-26 2 at 0,-r*1.32
+  curl: arc r*.18,r*.1 300 20 petals-26 2 at 0,-r*1.32
+  fold: blob 0,-r*.02 r*.76,-r*.2 r*.7,-r*.9! r*.2,-r*.56 0,-r*.02 petals+6 mirror
+bloom-goblet : group                                 # crocus, tulip, lotus bud: three upright petals
+  with petals violet, r 30, w 17
+  side: leaf r,w petals-8 at 0,0 turn -74 mirror
+  front: leaf r*.96,w petals+4 turn -90
+bloom-spathe : group                                 # calla, peace lily: one white sheet round a yellow club
+  with petals white, disc amber, r 50, w 30
+  sheet: leaf r,w petals fat .62 bend .06 turn -78
+    mark throat: leaf r*.7,w*.5 petals-10 at r*.16,0
+  club: limb r*.05,-r*.24,5 r*.12,-r*.62,5 disc
+umbel-dome : group                                   # n rays to a curved top of small heads: dill, hogweed, wild carrot
+  with petals yellow, leaves leaf, n 9, r 56, h 28, span1 160, dot 7
+  ray: line 0,0 r*sin((t-.5)*span1)*.8,-h*.8-h*.3*cos((t-.5)*span1) r*sin((t-.5)*span1),-h*(.2+cos((t-.5)*span1)) leaves+6 2 x n
+  head: star dot 9 .84 petals-8 size 1,.62 x n at r*sin((t-.5)*span1),-h*(.2+cos((t-.5)*span1)) thick 1.3
+  near: star dot 9 .84 petals size 1,.62 x n-1 at r*.9*sin((t-.5)*span1*.9),-h*(.02+cos((t-.5)*span1*.9)) thick 1.3
+# ---- leaves of herbs
+leaf-jag : group                                     # a jagged one: dandelion, thistle, poppy, acanthus
+  with leaves leaf, len 60, w 24, bend 0, n 9
+  blade: leaf len,w leaves bend bend fat .6 teeth w*.2,n*2
+    mark rib: line 0,0 len*.5,bend*len len*.94,0 leaves+24 2
+trail : group                                        # a shoot hanging down with leaves by turns: pothos, ivy, inch plant
+  with leaves leaf, len 90, n 6, r 24, w 17, sway 10
+  stem: line 0,0 sway,len*.3 sway*.4,len*.7 sway,len leaves-10 2.6
+  leaf: leaf r,w leaves fat .35 x n at sway*.6,len*(i+.6)/n turn 38+odd(i)*104
+leaf-sprout : group
+  stem: line 0,12 0,-22 leaf-8 4
+  leaf: leaf 24,12 leaf at 0,-18 turn -140
+  leaf: leaf 24,12 leaf at 0,-18 turn -40
+tuft-hay : group
+  line 0,2 (i-1)*7,-14 straw-odd(i)*16 3.4 x 3
+leaf-coriander : group                               # a flat fan of rounded lobes: coriander, parsley
+  with leaves leaf, len 60
+  stalk: line 0,0 26,0 leaves-16 2.8
+  blade: blob 14,0! 18,-22 28,-15! 30,-32 42,-19! 52,-27 56,-12! 72,-9 72,9 56,12! 52,27 42,19! 30,32 28,15! 18,22 leaves
+    mark rib: line 16,0 64,0 leaves-18 1.6
+    mark rib: line 16,0 40,-22 leaves-18 1.4
+    mark rib: line 16,0 40,22 leaves-18 1.4
+leaf-feather : group                                 # finely cut: caraway, anise, chamomile
+  with leaves leaf, len 46
+  rib: line 0,0 len,0 leaves-10 2.2
+  thread: line 0,0 6,-7 14-i,-13+i leaves-4 1.9 x 6 at len*(.14+i*.15),0
+  thread: line 0,0 6,7 14-i,13-i leaves-4 1.9 x 6 at len*(.14+i*.15),0
+cactus-arm : group                                   # a ribbed column, from the origin up; `out`: it leaves the stem that far to the side first
+  with color foliage-4, high 120, w 34, out 0, ribs 3
+  body: limb 0,0,w*.9 out*.7,0,w*.9 out,-out*.36,w 0+out,0-high*.6,w out,0-high+w/2,w*.86 color shaded if out
+  body: limb 0,0,w 0,0-high+w/2,w*.94 color shaded if not(out)
+    mark rib: line w*(i+1-(ribs+1)/2)/(ribs+.4),20 w*(i+1-(ribs+1)/2)/(ribs+.4),0-high+6 color-16 2 x ribs
+    mark spine: oval 1.5 cream x ribs*7 at w*(mod(i;ribs)+1-(ribs+1)/2)/(ribs+.4),-10-floor(i/ribs)*high/7.4 edge none
+  mark rib: line w*(i-.5)*.4,0 out+w*(i-.5)*.4,-out*.3-(i-.5)*w*.4 out+w*(i-.5)*.4,-high color-16 2 x 2 on body if out
+cane : group                                         # a jointed stem: bamboo, sugar cane
+  with color lime-10, len 150, w 14, nodes 6
+  stem: limb 0,0,w 0,0-len,w*.8 color flat shaded
+    mark joint: line 0-w,0 w,0 color-26 2.4 x nodes at 0,-len*(i+.7)/nodes
+    mark joint2: line 0-w,3.4 w,3.4 color+24 1.8 x nodes at 0,-len*(i+.7)/nodes
+
+# ================================================ MUSHROOMS, GRAIN ================================================
+mushroom : group                                     # 120 high
+  @stand
+  with hat brown, stalk cream, gill cream-10, wide 58, high 46, fat 13, foot 18, collar 0
+  stem: blob fat,-70 fat*.95,-34 foot,-8 foot*.7,1 both stalk shaded 10
+  collar: blob 0,-60 fat*1.5,-54 fat*1.7,-44! fat*.6,-48 0,-46 both stalk-6 if collar
+  gills: oval wide*.94,12 gill at 0,-68
+    mark line: line 0,-14 (i-5)*wide*.24,14 gill-20 1.3 x 11
+  cap: blob 0,-70-high wide*.6,-64-high*.8 wide,-76 wide*.94,-66 0,-72 both hat
+    mark light: oval wide*.3,high*.16 hat+18 at -wide*.3,-68-high*.62 turn -22
+ear-grain : group                                    # an ear on its stalk; awns: the length of its bristles
+  with color straw, n 6, awns 0, len 86, w 13, halm 90
+  halm: limb 0,0,4 1,0-halm,3 color-8
+  blade: leaf 62,8 color-4 bend .16 at 0,0-halm*.4 turn -58
+  awn: line w*.4,0 w*.9+awns*.25,0-awns color-10 1.3 x n at 0,0-halm-i*len/n mirror if awns
+  awn: line 0,0 0,0-awns color-10 1.3 at 0,0-halm-len if awns
+  grain: leaf len/n*1.7,w color x n at 1,3-halm-i*len/n turn -62 mirror thick 1.6
+  top: leaf len/n*1.6,w color at 0,5-halm-len turn -90 thick 1.6
+
+# ================================================ FRUIT ================================================
+fruit-round : group                                  # apple, orange, plum, cherry: r wide, `tall` its height to its width
+  with color red, leaves leaf, wood bark, r 50, tall .95, dip 6
+  stalk: limb 0,0-r*tall+dip,4 r*.05,-r*tall-r*.2,3 r*.16,-r*tall-r*.4,5 wood
+  body: blob 0,0-r*tall+dip r*.36,-r*tall r*.86,-r*tall*.62 r,0 r*.74,r*tall*.74 r*.24,r*tall 0,r*tall-dip*.4 both color shaded shine
+  leaf: leaf-simple leaves len r*.8 w r*.38 stalk 4 veins 4 at r*.08,-r*tall-r*.18 turn -28
+berry : group                                        # a small round one with its dried flower: currant, blueberry
+  with color red, r 14, crown 1
+  ball: oval r color shaded shine
+  star: star r*.4 5 .5 color-26 at r*.1,r*.5 thick 1 if crown
+corn-cob : group                                     # an ear of maize in its husk, 140 high
+  with color yellow, leaves leaf
+  cob: blob 0,-80 18,-62 24,-10 18,40 0,50 both color
+    mark kernel: oval 5,5.6 color-8 x 65 at -20+mod(i;5)*10,-76+floor(i/5)*10 thick 1.2 edge color-34
+  husk: blob 0,62! -14,50 -34,10 -34,-40! -20,-10 -4,30 leaves mirror
+  husk-back: leaf 84,24 leaves-10 at 0,56 turn -116 under cob mirror
+beet-root : group                                    # beet, sugar beet, turnip: the root and its leaves
+  with color crimson, leaves leaf
+  leaf: leaf-simple len 62-abs(i-2)*6 w 24 stalk 20 x 5 at 0,-32 turn -90+(i-2)*22 thick 2
+  body: blob 0,-36 24,-32 38,-6 26,24 9,44 2,78 0,84! both color shaded shine
+  line: line -20,18+i*9 -6,21+i*9 color-16 1.8 x 3

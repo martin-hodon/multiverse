@@ -26,16 +26,17 @@
 #   domed triumphal arch, the ground storey rusticated, its stairs; the terraces from the pavilions to its upper floor.
 #   THE RAMPART (the Wall) behind the Wallpavillon at the terraces' height; the ZWINGERGRABEN in front (a pool the game carves).
 import os, json, math, sys
+from kit import parts_build, write_json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shapes import onion_y_at, onion_height
 from neoclassical import Balusters
 from statuary import statue, pedestal, capped, FACE_PZ, FACE_NZ, FACE_PX, FACE_NX
+from geom import area2, wall_line
+from stairs import flight_foot
+from kit import door as kit_door
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 r4 = lambda v: round(v, 4)
-parts = {}; build = []
-def add(n, d):
-    if n in parts: raise SystemExit(f"duplicate part {n}")
-    parts[n] = d; build.append(n); return n
+parts, build, add = parts_build()   # (a name given twice raises)
 comp = lambda use, params, at, **kw: {"type": "component", "use": f"components/{use}", "params": params, "at": at, **kw}
 Q = math.pi / 2
 
@@ -54,7 +55,7 @@ VASES, FLOORS, INTERIOR_WALLS, WATER, LAWNS, STONE_FLOORS = [], [], [], [], [], 
 def op(at, w, sill, spring, head=ARCH, glass=True, **kw):
     return {"at": r4(at), "width": r4(w), "sill": r4(sill), "springing": r4(spring), "head": head, **({} if glass else {"glass": False}), **kw}
 def door(at, w=1.6, h=3.4, head=ARCH):
-    return op(at, w, 0, h, head, glass=False)
+    return kit_door(at, w, h, head)
 def row(L, n, w, sill, spring, head=ARCH, edge=1.0, skip=(), doors=None, **kw):
     """n openings w wide spread evenly along a face L long, from its middle; indices in `skip` left out, in `doors` {i: door} replaced"""
     if n <= 0: return []
@@ -65,10 +66,9 @@ def row(L, n, w, sill, spring, head=ARCH, edge=1.0, skip=(), doors=None, **kw):
         if doors and k in doors: out.append({**doors[k], "at": r4(a)}); continue
         out.append(op(a, w, sill, spring, head, **kw))
     return out
-def area(pts): return sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts)))
 def oriented(pts, tags):
     """the engine's winding (negative area: face 0 of a rect is +z); `tags[i]` names edge pts[i] -> pts[i+1], kept with it"""
-    if area(pts) <= 0: return pts, tags
+    if area2(pts) <= 0: return pts, tags
     n = len(pts); P = pts[::-1]
     return P, [tags[(n - 2 - j) % n] for j in range(n)]
 def edges(pts):
@@ -89,10 +89,10 @@ def rect_pts(x0, x1, z0, z1): return [(x0, z1), (x1, z1), (x1, z0), (x0, z0)]
 
 def iwall(name, a, b, y0, H, doors=(), t=0.45, about=""):
     """an internal wall from a to b (its middle line), standing at y0, H tall, with doorways (position from a, width, height)"""
-    L = math.dist(a, b); dx, dz = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+    L, mx, mz, yaw = wall_line(a, b, t)
     ops = [door(u - L / 2, w, h) for u, w, h in doors]
     add(name, {"type": "wall", "width": r4(L), "height": r4(H), "thickness": t, "tiers": [{"openings": ops}],
-               "at": [[r4((a[0] + b[0]) / 2 - t / 2 * dz), r4(y0), r4((a[1] + b[1]) / 2 + t / 2 * dx), r4(math.atan2(-dz, dx))]], **({"_about": about} if about else {})})
+               "at": [[r4(mx), r4(y0), r4(mz), r4(yaw)]], **({"_about": about} if about else {})})
     INTERIOR_WALLS.append(name)
 def slab(name, x0, x1, z0, z1, y_top, h=0.5, walked=False, about="", floor=True):
     d = {"type": "prism", "plan": {"rect": [r4(x1 - x0), r4(z1 - z0)]}, "height": r4(h), "at": [[r4((x0 + x1) / 2), r4(y_top - h), r4((z0 + z1) / 2), 0]]}
@@ -103,8 +103,8 @@ def slab(name, x0, x1, z0, z1, y_top, h=0.5, walked=False, about="", floor=True)
     return name
 def flight_at(foot, d, w):
     """the placement of a flight (or a staircase's first flight) whose foot's middle is `foot` (x, z), climbing along d"""
-    yaw = math.atan2(-d[1], d[0]); s, c = math.sin(yaw), math.cos(yaw)
-    return [r4(foot[0] + w / 2 * s), r4(foot[1] + w / 2 * c), r4(yaw)]
+    x, z, yaw = flight_foot(foot, d, w)
+    return [r4(x), r4(z), r4(yaw)]
 def flight(name, foot, d, w, base, top, run=0.32, rise=0.175, about="", **kw):
     n = max(1, round((top - base) / rise)); x, z, yaw = flight_at(foot, d, w)
     add(name, {"type": "flight", "width": r4(w), "run": run, "rise": r4((top - base) / n), "base": r4(base), "top": r4(top), "landing": 0,
@@ -153,7 +153,7 @@ add("apse lawns", {"type": "prism", "plan": {"rect": [13.6, 11.0]}, "height": 0.
 LAWNS.append("apse lawns")
 # THE FOUR BASINS (OSM 242996322 ...): quatrefoils 18 m across round a jet, their rims a low sandstone kerb
 QF = [(r4((8.2 + 1.3 * math.cos(4 * t)) * math.sin(t)), r4((8.2 + 1.3 * math.cos(4 * t)) * math.cos(t))) for t in [2 * math.pi * k / 40 for k in range(40)]]
-QF = QF if area(QF) < 0 else QF[::-1]
+QF = QF if area2(QF) < 0 else QF[::-1]
 BASINS = [(sx * 15.0, sz * 15.0) for sx in (-1, 1) for sz in (-1, 1)]
 add("basin rims", {"type": "enclosure", "plan": {"points": QF}, "thickness": 0.45, "height": 0.55, "openings": [], "glass": False, "interior": False, "courses": False,
                    "at": [[x, 0.04, z, 0] for x, z in BASINS], "_about": "the four basins' kerbs, quatrefoils about 18 m across"})
@@ -351,7 +351,7 @@ for sx in (-1, 1):
             band = [(PX0, RI)] + [(CX, RI)] + arc(RI, 0, AI + 2.0, NA * 2)[1:]
             pb = band + inner[::-1]
             pb = [(sx * x, sz * z) for x, z in pb]
-            pb = pb if area(pb) < 0 else pb[::-1]
+            pb = pb if area2(pb) < 0 else pb[::-1]
             add(f"{nm} walk {k + 1}", {"type": "prism", "plan": {"points": P2(pb)}, "height": r4(WK / 4), "walked": True, "at": [[0, r4(k * WK / 4), 0, 0]],
                                        **({"_about": "the raised walk along the gallery: four steps, each a band, the top one the walk"} if k == 0 else {})})
             STONE_FLOORS.append(f"{nm} walk {k + 1}")
@@ -446,7 +446,7 @@ nw = [(-x, z) for x, z in arc(RO, 15, AO, 6)]                     # (the NW gall
 sw = [(-x, -z) for x, z in arc(RO, AO, 31, 5)]
 ramp = [(-135.0, 55.0), (-86.6, 55.0)] + nw + [(XB, 8.7), (XB, 3.4), (-107.0, 2.6), (-107.0, -2.6), (XB, -3.4), (XB, -8.7)] + sw + [(-102.5, -37.0), (-102.5, -58.0), (-135.0, -58.0)]
 ramp = [p for i, p in enumerate(ramp) if i == 0 or math.dist(p, ramp[i - 1]) > 0.05]
-ramp = ramp if area(ramp) < 0 else ramp[::-1]
+ramp = ramp if area2(ramp) < 0 else ramp[::-1]
 add("rampart", {"type": "prism", "plan": {"points": P2(ramp)}, "height": TY, "walked": True, "at": [[0, 0, 0, 0]],
                 "_about": "the Wall: the old city rampart the Wallpavillon stands on, its top level with the terraces"})
 BAL.run((-135.0 + 0.2, 54.8), (-86.8, 54.8), TY); BAL.run((-134.8, 54.8), (-134.8, -57.8), TY); BAL.run((-134.8, -57.8), (-102.7, -57.8), TY)
@@ -459,7 +459,7 @@ add("rampart shell water", {"type": "prism", "plan": {"sides": 16, "radius": 5.7
 # rampart in four steps into a half-round basin; the square fountain in its middle, the nymphs along its walls
 NB = (-88.5, -44.3); NRX, NRZ = 13.4, 10.4
 apse = [(NB[0] - (NRX + 0.5) * math.sin(math.pi * k / 10), NB[1] - (NRZ + 0.5) * math.cos(math.pi * k / 10)) for k in range(11)]
-add("nymphenbad paving", {"type": "prism", "plan": {"points": P2((lambda q: q if area(q) < 0 else q[::-1])([(-63.6, -33.5), (-88.5, -33.5)] + [(NB[0] - NRX * math.sin(math.pi * k / 10), NB[1] + NRZ * math.cos(math.pi * k / 10)) for k in range(1, 10)] + [(-88.5, -55.0), (-63.6, -55.0)]))},
+add("nymphenbad paving", {"type": "prism", "plan": {"points": P2((lambda q: q if area2(q) < 0 else q[::-1])([(-63.6, -33.5), (-88.5, -33.5)] + [(NB[0] - NRX * math.sin(math.pi * k / 10), NB[1] + NRZ * math.cos(math.pi * k / 10)) for k in range(1, 10)] + [(-88.5, -55.0), (-63.6, -55.0)]))},
                           "height": 0.04, "walked": True, "at": [[0, 0, 0, 0]], "_about": "the Nymphenbad's floor"})
 STONE_FLOORS.append("nymphenbad paving")
 path = [(-63.6, -55.5), (-88.5, -55.5)] + apse + [(-78.5, -33.9)]
@@ -470,7 +470,7 @@ for k in range(4):                                              # (the cascade: 
                                         "at": [[r4(-102.0 + 0.7 * (4 - k)), 0, NB[1], 0]], **({"_about": "the cascade, four falls of water down the apse's wall"} if k == 0 else {})})
     WATER.append(f"nymphenbad cascade {k + 1}")
 semi = [(r4(-96.3 + 5.0 * math.sin(math.pi * k / 12)), r4(NB[1] + 5.0 * math.cos(math.pi * k / 12))) for k in range(13)]
-semi = semi if area(semi) < 0 else semi[::-1]
+semi = semi if area2(semi) < 0 else semi[::-1]
 add("nymphenbad cascade basin", {"type": "enclosure", "plan": {"points": semi}, "thickness": 0.4, "height": 0.7, "openings": [], "glass": False, "interior": False, "courses": False,
                                  "at": [[0, 0.04, 0, 0]], "_about": "the half-round basin at the cascade's foot"})
 add("nymphenbad cascade pool", {"type": "prism", "plan": {"points": [[r4(-96.3 + (x + 96.3) * 0.92), r4(NB[1] + (z - NB[1]) * 0.92)] for x, z in semi]}, "height": 0.5, "flatRoof": True,
@@ -646,7 +646,7 @@ doc = {"name": "Zwinger, Dresden",
        "params": {"detail": 4},
        "site": {"moat": {"pool": True, "hw": r4((gx1 - gx0) / 2), "hd": r4((gz1 - gz0) / 2), "shore": shore, "w": 0, "depth": 4.4, "surface": -0.5, "x": GX, "z": GZ}},
        "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/zwinger.json"), "w").write(json.dumps(doc, indent=1) + "\n")
+write_json("assets/architecture/zwinger.json", doc)
 
 # ===================================================================================================== THE FINISH
 GROUND_STONE = ["court"]
@@ -680,5 +680,5 @@ fin = {"name": "Zwinger, Dresden", "building": "architecture/zwinger",
            {"surface": "floor", "pattern": "floors/flagstones", "palette": "sandstone"},
            {"surface": "wall", "side": "in", "pattern": "stone/plaster", "palette": "plaster-ochre"},
            {"surface": "wall", "pattern": "stone/ashlar", "palette": "meissen-sandstone", "_about": "the warm Elbe sandstone, ashlar"}]}
-open(os.path.join(ROOT, "assets/finishes/zwinger.json"), "w").write(json.dumps(fin, indent=2) + "\n")
+write_json("assets/finishes/zwinger.json", fin, indent=2)
 print(f"zwinger: {len(parts)} parts")

@@ -1,0 +1,490 @@
+# FOLK: townspeople seen from three sides, standing or walking, each said ONCE: the picture (people/staff, people/shoppers) and
+# the walk sheet (people/walk, kind `walker`) are the same definition.
+#
+#   butcher : folk "Butcher"   skin skin1 hairs hair_blond cloth white
+#     hair bob-hair  hat paper-hat  wear apron-round          what is worn: a kind's name each (all take `view`)
+#     raisel 24  bendl 100                                    the arm on the picture's left (r: right): as in `person`
+#     holdl basket-shop                                       a thing in that hand; `load` one held before the chest
+#
+# view: 0 from the front, 1 from behind, 2 from the side facing right. walk 1: walking, in step `phase` (0 1 2 3: one foot
+# forward, passing, the other, passing). The left arm of the picture is the near one from the side.
+
+folk : group
+  @stand
+  with skin skin2, cloth teal, sleeve cloth, lower slate-34, shoes black, hairs hair_black, brows hairs
+  with view 0, walk 0, phase 0, tall 1, bighead 1, short 0, sunk 0, roll 0, foot 1, nearside 0      # nearside 1: from the side we see the arm at the picture's right
+  with raisel 9, bendl 6, raiser 9, bendr 6
+  with hair short-hair, hat none-worn, face none-worn, top garb, wear none-worn, pack none-worn, legs folk-legs
+  with trim none, load none-worn, holdl none-worn, holdr none-worn, seat none-worn, seat_on none-worn
+  with behind_v not(view-1), side_v not(view-2), front_v not(view), fine not(walk)       # fine: small marks, left out in the walk sheets
+  with stride walk*cos(phase*90)*not(roll), pass walk*sin(phase*90)*not(roll), push roll*walk*sin(phase*90)
+  with busyl min(1;max(0;abs(bendl)-20)), busyr min(1;max(0;abs(bendr)-20))
+  fig: group size tall*1.1*(1-2*behind_v),tall at 0,tall*(sunk+2.4*abs(stride)*side_v-2*abs(pass))
+    with lead max(nearside;busyr*not(busyl))                       # from the side the near arm is the picture's left one; 1: the right one, with what it holds
+    seat-under: seat view view at 0,0-sunk
+    load-hid: load at 0,-108 if behind_v
+    far-arm: group at 2,-134 tone -14 if side_v
+      left: folk-arm-side held holdl crook bendl busy busyl swing stride short short trim trim roll roll push push if lead
+      right: folk-arm-side held holdr crook bendr busy busyr swing stride short short trim trim roll roll push push if not(lead)
+    arm-lb: folk-arm thin 1-2*behind_v at -20,-137 flip raise raisel bend bendl short short held holdl trim trim if behind_v*busyl      # (what is held before one is hidden from behind)
+    arm-rb: folk-arm thin 1-2*behind_v at 20,-137 raise raiser bend bendr short short held holdr trim trim if behind_v*busyr
+    pack-far: pack view view if side_v
+    legs-on: legs view view stride stride pass pass foot foot at 0,0-2.4*abs(stride)*side_v
+    neckline: box 13,16 skin-8 at 0,-148
+    top-on: top view view
+    wear-on: wear view view
+    pack-front: pack view view if front_v
+    load-on: load at side_v*(20+8*roll),-108-14*roll*side_v size 1-.3*side_v,1 if not(behind_v)
+    skull: group at 0,-150 size bighead
+      head: head smile .8 if front_v
+        eyes r 2.8
+        brow wide 2
+        nose if fine
+      head-b: head-back if behind_v
+      head-s: head-side at -1,0 if side_v
+        eye r 2.8
+        nostril if fine
+        fold if fine
+      hair-on: hair view view
+      face-on: face view view
+      hat-on: hat view view
+    seat-over: seat_on view view at 0,0-sunk if view-1
+    arm-r: folk-arm thin 1-2*behind_v at 20,-137 raise raiser+7*push bend bendr fine fine short short held holdr trim trim if (view-2)*not(behind_v*busyr)
+    arm-l: folk-arm thin 1-2*behind_v at -20,-137 flip raise raisel+7*push bend bendl fine fine short short held holdl trim trim if (view-2)*not(behind_v*busyl)
+    seat-back: seat_on view view at 0,0-sunk if behind_v
+    pack-behind: pack view view if behind_v
+    near-arm: group at -2,-134 if side_v
+      left: folk-arm-side held holdl crook bendl busy busyl swing 0-stride short short trim trim roll roll push push if not(lead)
+      right: folk-arm-side held holdr crook bendr busy busyr swing 0-stride short short trim trim roll roll push push if lead
+none-worn : group                                     # nothing there
+  with view 0
+walker : group                                        # the walk sheet: 4 steps x 3 sides in cells of 256, feet on y 238
+  @canvas 1024,768
+  with who folk, wide 37
+  row: group x 3 step 0,256 at 0,0
+    with r i
+    cell: group x 4 step 256,0 at 128,238
+      shadow: group fade .22
+        oval wide,6 black edge none
+      who: who view r walk 1 phase i size 1.025 at 0,2
+seen : group                                          # a thing worn, drawn by the side it is seen from: another kind for each
+  with view 0, front hair-short, back front, side front
+  as-front: front if not(view)
+  as-back: back if not(view-1)
+  as-side: side if not(view-2)
+hair-seen : seen                                      # hair or a beard, of the person's colour
+  with hairs hair_black, color hairs
+
+# ---- arms and legs
+strand : group                                        # an arm in three points as two strokes, its rim under it: a tenth of a limb's outline
+  with px 0, py 28, qx 0, qy 55, color skin2, wide 15
+  rim: line 0,0 px,py qx,qy mix(color-30;black;.45) wide+6
+  body: line 0,0 px,py qx,qy color wide
+folk-arm : group                                      # one bent strand and a fist, from the shoulder; raise and bend as in `arm` (minus: forward, from the side)
+  with skin skin2, sleeve teal, trim none, held none-worn, raise 9, bend 6, short 0, fine 0, thin 1
+  bones: group
+    with ex 28*sin(raise), ey 28*cos(raise), hx 28*sin(raise)+27*sin(raise-bend), hy 28*cos(raise)+27*cos(raise-bend)      # elbow and hand
+    holds: group at hx,hy level size thin,1
+      held: held
+    bare: strand ex ey hx hy skin 10 if short
+    sleeve: strand ex ey hx*.9+ex*.1 hy*.9+ey*.1 sleeve 15 if not(short)
+    tee: group if short
+      sleeve: strand ex*.5 ey*.5 ex*.92 ey*.92 sleeve 15
+      hem: line ex*.7,ey*.7 ex*.92,ey*.92 trim 15 if trim
+      above-hem: line 0,0 ex*.68,ey*.68 sleeve 15 if trim
+    fist: oval 6.4 skin at hx,hy
+      mark finger: line 1,-1 6,0 skin-30 1.4 x 2 at 0,i*3 if fine
+folk-arm-side : group                                 # seen from the side: swinging, holding something up before one (busy), or pushing a wheel (roll)
+  with trim none, held none-worn, crook 6, busy 0, swing 0, roll 0, push 0, short 0
+  arm: folk-arm thin .72 held held short short trim trim raise (1-busy)*20*swing-8*busy-40*roll+33*push bend busy*(0-min(abs(crook);115))-(1-busy)*(12-6*swing+118*roll-22*push)
+folk-legs : group                                     # trousers; boot: high boots; bare: skirts and shorts end at the knee, skin under
+  with lower navy, shoes black, skin skin2, view 0, stride 0, pass 0, boot 0, bare 0, sole none, foot 1
+  leg: group mirror at 0,-94 size 1,1-.09*max(0;stride*side) if view-2
+    shoe: box 18,11*foot shoes round 5 at 10.5,94-5.5*foot size foot,1
+      mark sole: box 30,4 sole at 0,3.5*foot if sole
+    skin: limb 9.5,40,12 9.5,86,9 skin if bare
+    cloth: poly 0,0 21,0 18,86 3,86 lower if not(bare)
+      mark shade: box 9,200 lower-16 at 19,40 if max(0;side)
+    boot: box 18,30 shoes round 4 at 10.5,77 if boot
+  far: folk-leg-side at -1,-92 tone -14 raise 5*max(0;pass)-14*stride bend 17*max(0;stride)+34*max(0;pass) boot boot bare bare sole sole foot foot if not(view-2)
+  near: folk-leg-side at 1,-92 raise 14*stride+5*max(0;-pass) bend 17*max(0;-stride)+34*max(0;-pass) boot boot bare bare sole sole foot foot if not(view-2)
+folk-leg-side : group                                 # hip, knee, foot in one strand; raise forward, bend back
+  with skin skin2, lower navy, shoes black, raise 0, bend 0, boot 0, bare 0, sole none, foot 1
+  with kx 43*sin(raise), ky 43*cos(raise), fx 43*sin(raise)+41*sin(raise-bend), fy 43*cos(raise)+41*cos(raise-bend)
+  shoe: blob -7,7! 14,7! 14,2 5,-5 -7,-5! shoes at fx,fy+1 turn (bend-raise)*(.45+.4*min(1;bend/10)) size foot
+    mark sole: box 60,3.6 sole at 0,7 if sole
+  skin: strand kx ky fx fy skin 9 if bare
+  cloth: limb 0,0,21 kx,ky,17 fx,fy-1,14.5 lower flat if not(bare)
+  boot: limb kx*.45+fx*.55,ky*.45+fy*.55,16 fx,fy,14 shoes flat if boot
+folk-boots : folk-legs
+  boot 1
+folk-bare : folk-legs
+  bare 1
+
+# ---- what covers the chest: neck at -147; `hem` where it ends, `flare` how wide there, `vee` how deep it opens
+garb : group
+  with cloth teal, view 0, hem -92, flare 20, vee 0, inner white, collar_c none, badge none, seam_c none, button none, band_c none
+  body: blob 9,-147! 25,-140 22.5,-118 (20+flare)/2,-98 flare,hem! both cloth if view-2
+    mark shade: box 14,200 cloth-14 at 21*(1-2*not(view-1)),-100
+    mark band: box 90,7 band_c at 0,hem-3 if band_c
+  front: group if not(view)
+    opening: poly 0,vee 8,-148 both inner thick 1.4 if vee
+    collar: poly 0,-140 9,-149 12,-143 5,-137 both collar_c thick 1.5 if collar_c
+    seam: line 0,vee-140*not(vee) 0,hem seam_c 1.6 if seam_c
+    button: oval 1.8 button x 4 at 3,-126+i*12 edge none if button
+    badge: box 9,5 badge round 1 at 13,-125 thick 1.1 if badge
+  rear: group if not(view-1)
+    crease: line 0,-128 0,-104 cloth-20 1.4
+    collar: limb -9,-146,6 9,-146,6 collar_c thick 1.5 if collar_c
+  sided: group if not(view-2)
+    body: blob 7,-147! 14,-134 16,-116 14,-98 flare*.72,hem! flare*-.72,hem! -13,-98 -14,-116 -15,-134 -8,-147! cloth
+      mark band: box 90,7 band_c at 0,hem-3 if band_c
+      mark opening: poly 6,-150 16,-150 16,vee+8 inner if vee
+    collar: limb -6,-146,6 6,-145,6 collar_c thick 1.5 if collar_c
+
+garb-suit : garb                                      # a jacket: lapels over shirt and tie
+  with tie_c none, hem -84, flare 23, vee -112
+  front.opening: poly 0,vee 10,-148 both inner thick 1.4
+  front.tie: poly 0,-146 3.4,-142 1.8,-138 4,-120 0,vee+2 both tie_c thick 1.2 if tie_c
+  front.lapel: poly 0,vee+3 8,-149 14,-144 15,-132 10,-131 12,-126 cloth+14 thick 1.8 mirror
+  front.stud: oval 1.8 cloth-35 x 2 at 0,vee+7+i*9 edge none
+garb-shirt : garb                                     # a shirt with a tie, a closed collar
+  with tie_c none, collar_c cloth+10
+  front.tie: poly 0,-146 3.6,-142 2,-137 5,-106 0,-99 both tie_c thick 1.2 if tie_c
+garb-coat : garb                                      # to the knee
+  hem -54  flare 27
+  with buttons_c cloth-30
+  fold: line 0,-98 0,hem cloth-24 1.6 if view-2
+  front.stud: oval 2 buttons_c x 1+floor((hem+104)/12) at 5,-101+i*12 edge none
+  front.lapel: poly 0,vee+2 6,-149 13,-146 13,-133 both cloth+9 thick 1.5 if vee
+garb-cardigan : garb-coat
+  hem -84  flare 23  vee -114
+garb-dress : garb
+  hem -46  flare 38
+garb-overall : garb                                   # an overall of one piece: chest pocket, belt
+  collar_c cloth+8  seam_c cloth-25
+  front.pocket: box 11,10 cloth+8 round 1 at -12,-124 thick 1.3
+  belt: box 41,5 cloth-14 at 0,-96 thick 1.2 if view-2
+
+# ---- worn over it
+apron-round : group                                   # an apron, its bow behind; `stripe`: of its side
+  with view 0, color cream, stripe none, spot none, bib 1, len 58, strap color-14
+  front: group if not(view)
+    apron: apron color bib bib len len
+      skirt: poly 20.5,-98 25,len-98 both color round 3
+    mark shade: box 14,90 color-12 at 20,-60 on apron.skirt
+    mark flour: oval 2.8 spot x 6 at i*8-20,-86+37*rnd(i+3) on apron.skirt if spot
+  tie-back: group if not(view-1)
+    band: box 41,4 strap at 0,-97 thick 1.2
+    bow: bow strap at 0,-96 size .8
+    tail: line 1,-94 5,-80 strap 2.6 mirror
+    neck: line -9,-147 0,-141 9,-147 strap 2.6 if bib
+  tie-side: group if not(view-2)
+    skirt: poly 3,-98 15,-98 20,len-98 -1,len-98 color round 2
+    mark stripes: stripes stripe 3 if stripe
+    bib: poly 7,-99 9,-128 15,-128 17,-99 color if bib
+    strap: line 9,-127 3,-146 strap 2.6 if bib
+    band: line -11,-97 13,-97 strap 3
+    bow: bow strap at -14,-96 size .55 turn 90
+vest-bright : group                                   # hi-vis, with a tool belt if told
+  with view 0, color hivis, belt_c none
+  front: vest color if not(view)
+  back: blob 9,-147! 19,-143 21,-120 21,-94! both color if not(view-1)
+    mark band: box 60,5 silver at 0,-112
+    mark band: box 5,60 silver at 12,-125 mirror
+  sided: blob 5,-146! 11,-134 14,-116 12,-94! -12,-94! -13,-116 -13,-134 -6,-146! color if not(view-2)
+    mark band: box 60,5 silver at 0,-112
+  belted: group if belt_c
+    belt: tool-belt belt_c if view-2
+    side-on: group if not(view-2)
+      belt: box 25,6 belt_c at 0,-95
+      pouch: box 13,15 belt_c-10 round 3 at 1,-87
+baby-sling : group                                    # a baby asleep on the chest
+  with view 0, color orange, skin skin2
+  strap: limb 18,-141 -17,-101 color wide 8 flat if view-2
+  strap-s: limb -9,-145,7 4,-138,7 12,-124,7 color if not(view-2)
+  baby: group at 17*not(view-2),-123 size 1.2-.3*not(view-2),1.2 if view-1
+    head: oval 11 skin
+    hair: line -2,-10 2,-15 5,-11 hair_brown 2.4
+    lid: arc 2.4,1.8 180 0 skin-45 1.4 at 4.4,1 mirror
+    pouch: blob -15,6! 17,2! 17,18 6,29 -8,28 -16,18 color shaded
+scarf-neck : group                                    # striped, one end hanging
+  with view 0, color red, stripe cream
+  end: limb 0,-142,11 2,-107,12 color flat if view-1
+    mark band: box 24,4 stripe x 4 at 1,-134+i*8
+  loop: limb -12,-147,10 0,-142,11 12,-147,10 color
+belt-guard : group                                    # belt and badge of a guard
+  with view 0
+  belt: box 41,6 black at 0,-97 if view-2
+  belt-s: box 25,6 black at 0,-97 if not(view-2)
+  shield: poly 6.5,-7 6.5,1 0,8 both blue+10 edge silver thick 1.8 round 1 at -7,-125 if not(view)
+pack-back : group                                     # a rucksack: straps, sack, seen from its side
+  with view 0, color amber
+  front: limb 11,-146 14,-120 14,-102 color-8 wide 6 flat mirror if not(view)
+  sack: group if not(view-1)
+    body: box 40,48 color round 10 at 0,-120 shaded
+    lid: box 41,16 color+12 round 6 at 0,-138
+    pocket: box 26,16 color-12 round 4 at 0,-106
+  sided: rucksack color at -12,-122 if not(view-2)
+
+# ---- hats and hair from three sides
+paper-hat : group                                     # a butcher's paper cap, the same from every side
+  with view 0, color silver+70, band_c navy
+  cap: poly 15,-62 18.5,-42 both color round 1
+  band: box 39,6 band_c round 1 at 0,-41
+cook-hat : group                                      # a baker's, the same from every side
+  with view 0
+  puff: blob 17,-46! 22,-56 20,-68 11,-73 6,-70 0,-75 both silver+70
+  crease: line 6,-52 7,-62 white-20 1.4 mirror
+  band: box 36,11 silver+50 round 1 at 0,-44
+helmet-hat : seen
+  with color sun
+  front hard-hat  back hard-hat  side hard-hat-side
+hard-hat-side : group
+  with color sun
+  dome: blob -22,-36! -21,-50 -10,-61 2,-63 14,-56 20,-38! color shaded 14
+  mark ridge: limb -21,-50 -9,-61 2,-63 18,-52 color+14 wide 7 on dome
+  brim: limb -23,-36,4 20,-37,5 29,-34,4 color
+peak-hat : seen                                       # a baseball cap
+  with color brown
+  front cap-peak  back cap-back  side cap-peak-side
+cap-back : group
+  with color brown
+  crown: blob 0,-60 19,-54 21,-33! both color
+  gap: sector 7 180 180 color-40 at 0,-33
+cap-peak-side : group
+  with color brown
+  peak: limb 10,-39,6 24,-40,5 33,-36,3 color-14
+  crown: blob -20,-31! -21,-50 -4,-60 13,-54 19,-37! color
+officer-hat : seen
+  front peaked-cap  back peaked-cap-back  side peaked-cap-side
+peaked-cap-back : peaked-cap
+  no visor badge
+peaked-cap-side : group
+  with color navy, band black, visor black
+  crown: blob -24,-46 -16,-58 10,-62 24,-52 19,-42! -19,-40! color
+  band: poly -19,-44 20,-46 20,-37 -19,-35 band
+  visor: limb 17,-37,5 31,-32,3 visor
+tweed-hat : seen
+  with color khaki-30
+  front flat-cap  back cap-back  side flat-cap-side
+flat-cap-side : group
+  with color khaki-30
+  crown: blob -21,-36! -23,-48 -4,-57 20,-50 28,-40 22,-37! color shaded 14
+  peak: limb 14,-38,4 30,-37,4 color-14
+head-cloth : seen                                     # a hijab
+  with color teal
+  front headscarf  back headscarf-back  side headscarf-side
+headscarf-back : group
+  with color teal
+  blob 0,-54 18,-49 24,-30 22,-8 27,9 0,16 both color shaded 10
+headscarf-side : group
+  with color teal
+  blob 6,-50! 0,-55 -17,-49 -25,-30 -23,-8 -18,10 4,12 16,4 12,-6! 5,-16 6,-34 12,-46! color shaded 10
+headset-worn : group                                  # headphones, with a microphone if told
+  with view 0, color silver, cup color-20, talk 0
+  band: arc 21,25 180 180 color 5 at 0,-30 if view-2
+  cup: box 8,14 cup round 3 at 21,-23 mirror if view-2
+  band-s: line -2,-24 -1,-55 color 5 if not(view-2)
+  cup-s: oval 6,8 cup at -2,-22 if not(view-2)
+  mike: line -20,-17 -15,-9 -7,-8 color 2.4 if talk*not(view)
+  mike-tip: oval 3 mint at -6,-8 if talk*not(view)
+  mike-s: line 0,-16 8,-7 14,-8 color 2.4 if talk*not(view-2)
+  mike-tip-s: oval 3 mint at 15,-8 if talk*not(view-2)
+short-hair : hair-seen
+  front hair-short  back hair-back  side hair-side
+curl-hair : hair-seen                                      # full curls
+  front hair-curls  back hair-curls-back  side hair-curls-side
+hair-curls : group
+  with color hair_black
+  back: oval 27,24 color-10 at 0,-28 scallop 4,10 under head
+  cap: blob 0,-54 16,-50 25,-34 23,-16 17,-22 14,-36 0,-41 both color scallop 3,11
+hair-curls-back : group
+  with color hair_black
+  oval 26,26 color at 0,-29 scallop 4,11
+hair-curls-side : group
+  with color hair_black
+  blob 15,-41 8,-53 -8,-55 -25,-44 -29,-24 -20,-8 -8,-10 -6,-26 2,-32 color scallop 3,11
+tuft-hair : hair-seen                                  # tousled
+  front hair-curly  back hair-tuft-back  side hair-tuft-side
+hair-tuft-back : group
+  with color hair_black
+  blob 0,-52 15,-49 23,-36 20,-20 11,-13 0,-11 both color scallop 3,12
+hair-tuft-side : group
+  with color hair_black
+  blob 15,-39 12,-48 -1,-53 -17,-47 -23,-30 -16,-13 -8,-20 -6,-29 4,-31 color scallop 2.8,11
+bun-hair : hair-seen
+  front hair-bun  back hair-bun-back  side hair-side-bun-high
+hair-bun-back : hair-back
+  bun: oval 9,8 color at 0,-55 behind
+hair-side-bun-high : hair-side
+  bun: oval 9,8 color at -7,-56 behind
+long-hair : hair-seen
+  front hair-long  back hair-back-long  side hair-side-falls
+hair-side-falls : hair-side-long
+  fall: limb -17,-20,16 -19,0,17 -18,14,13 color behind
+hair-back-long : group
+  with color hair_brown, len 12
+  body: blob 0,-53 17,-50 24,-34 23,len-16 19,len! 0,len+2 both color
+  strand: line 0,-44 0,len-6 color-20 1.4
+  strand: line 9,-42 11,len-6 color-20 1.4 mirror
+bob-hair : hair-seen
+  front hair-bob-fringe  back hair-back-bob  side hair-side-bob
+hair-back-bob : hair-back-long
+  len -5
+hair-bob-fringe : hair-bob
+  fringe: blob 0,-52 16,-47 19,-32! 0,-35 both color edge none
+  line: line -17,-31 0,-35 17,-31 color-35 1.8
+hair-side-bob : group
+  with color hair_brown
+  blob 16,-34! 12,-48 -1,-53 -17,-48 -25,-32 -23,-9 -8,-5 3,-8! 2,-22 5,-31 color
+ponytail-hair : hair-seen                                      # a pony tail
+  front hair-tail-front  back hair-tail-back  side hair-side-tail
+hair-tail-front : hair-short
+  tail: blob 6,-50 21,-53 27,-34 24,-4 19,-8 17,-30 color under head
+hair-tail-back : hair-back
+  tail: blob -7,-44 7,-44 9,-18 0,8 -9,-18 color-6
+puff-hair : hair-seen                                      # two round bunches
+  front hair-puffs  back hair-puffs-back  side hair-puffs-side
+hair-puffs : hair-short
+  puff: oval 10.5 color at 18,-50 mirror behind
+hair-puffs-back : hair-back
+  puff: oval 10.5 color at 18,-50 mirror
+hair-puffs-side : hair-side
+  puff: oval 10.5 color at -13,-52
+beard-full : hair-seen                                     # `face`: beards and glasses
+  front beard-close  back none-worn  side beard-side
+beard-close : beard
+  with len 5
+beard-side : group
+  with color hair_brown
+  blob 18,-14 17,-7 13,1 3,-1 -5,-12 -3,-22! 3,-14 9,-13 color
+specs-worn : seen
+  front glasses  back none-worn  side glasses-side
+glasses-side : group
+  with color black
+  lens: oval 4,5 none at 14,-24 edge color thick 2
+  side: line 10,-24 -2,-24 color 1.6
+beard-specs : group                                   # both
+  with view 0
+  beard: beard-full view view
+  specs: specs-worn view view
+
+# ---- carried
+loaves : group                                        # long loaves under the arm
+  loaf: loaf at 6+i*9,6 turn 2+i*12 x 2 size 1.15
+    bread: limb 0,16,9 0,-14,15 0,-46,10 crust
+    cut: line -4,0 4,-6 crumb 2.8 x 3 step 0,-15
+cable-ring : group
+  with color orange
+  end: limb 12,28 18,42 14,50 color 4
+  plug: box 7,9 black round 1 at 13,53
+  coil: ring 22,12 color at 0,16
+  turn: arc 14.4+i*2.5,14.4+i*2.5 360 color-30 1.2 at 0,16 x 3
+crate-stock : group                                   # an open carton with goods in it
+  with color card
+  size 1.15
+  flap: poly 24,-16 30,-22 6,-20 0,-14 color+8 mirror
+  box: poly 28,-16 25,24 both color shaded
+  apple: oval 7.5,7 red at -4,5
+  apple-leaf: leaf 6,4 leaf at -4,-2 turn -40 thick 1
+  label: line 9,2 19,2 color-25 2 x 2 at 0,i*6
+parcel : group
+  with color card
+  box: box 62,42 color round 1.5 at 0,2
+  mark tape: box 70,6 cream-16 at 0,6
+  label: box 16,10 paper at 14,-9 thick 1.2
+  code: line 0,-3 0,3 ink 1.4 x 3 at 10+i*4,-9
+fish-carried : group
+  with color steel
+  tail: poly -24,0 -40,-10 -36,1 -40,11 color-14
+  body: blob -28,0 -10,-11 14,-11 32,0 14,10 -10,9 color
+    mark belly: oval 34,6 color+45 at 2,9
+  fin: poly -8,-10 6,-17 8,-10 color-14 behind
+  gill: arc 4,8 120 -60 color-35 1.6 at 14,0
+  eye: oval 2 black at 23,-3 edge none
+flower-bunch : group                                  # a big cone of flowers in the arm: tulips and daisies of all colours
+  leaf: leaf 44,9 leaf x 4 at 0,4 turn i*26-130
+  tulip: tulip-cut pick(i;red;rose+20;amber) x 3 at i*18-18,-36-8*not(i-1) turn i*20-20
+  daisy: daisy-head pick(i;violet;white;orange;pink) x 3 at i*18-18,-18-5*odd(i)
+  wrap: poly 1,44 26,-10 0,-16 -26,-10 -3,44 tan
+tulip-cut : group                                     # a tulip's head
+  with color red
+  cup: blob 0,8 7,4 8,-9! 4,-4 0,-11! both color
+daisy-head : group
+  with color violet
+  petals: ngon 10 5 color scallop 4,5
+  eye: oval 3.2 yellow edge none
+tablet-card : group                                   # a tablet or list held to the body
+  with color silver
+  board: box 24,32 color round 2
+  sheet: box 18,26 mint+50 at 0,0 edge none
+  line: line -6,-6+i*5 6,-6+i*5 teal 1.6 x 4
+newspaper-fold : group
+  sheet: box 38,28 paper-4 round 1 shaded 8
+  head: line -14,-8 14,-8 ink 3.4
+  photo: box 12,10 steel at -8,3 thick 1
+  line: line 2,0+i*4 14,0+i*4 grey 1.5 x 3
+case-brief : objects/containers/briefcase                # held by its handle
+  size .26  at 0,34
+basket-shop : group                                   # a shop's plastic basket
+  with color red
+  handle: arc 15,16 180 180 color-14 3.4 at 0,12
+  body: poly 20,12 15,36 both color round 2
+    mark hole: box 5,4 color-22 x 5 at -14+i*7,20 edge none
+    mark hole: box 5,4 color-22 x 5 at -14+i*7,28 edge none
+  rim: box 44,5 color+10 round 2 at 0,12
+bag-greens : group                                    # a shopping bag, leek and bread out of its top
+  with color lime
+  bread: limb -7,14 -10,2 crust 6
+  green: leaf 18,7 leaf x 3 at 4,14 turn -110+i*22
+  handle: arc 8,9 180 180 color-24 2.4 at 0,12
+  bag: box 34,36 color round 2 at 0,28 shaded
+bottle-water : group                                  # upright in the fist
+  body: box 11,24 sky round 3 at 0,-8
+  mark band: box 20,7 sky-30 at 0,-6
+  cap: box 7,6 navy round 1 at 0,-23
+cup-paper : group                                     # coffee to go
+  size 1.35
+  cup: poly 6.5,-12 5,8 both brown round 1
+  mark band: box 20,8 cream at 0,-2
+  lid: box 16,4 bark-20 round 1 at 0,-13
+balloon-held : balloon
+  bag size 1.3 at 4,18
+
+# ---- on wheels: seated, `seat` behind and `seat_on` before the sitter; the wheels' foot at y 0 (the person `sunk` 46)
+folk-seated : group
+  with view 0, lower navy, shoes black, stride 0, pass 0, foot 1
+  front: legs-sitting lower at 0,-16 if not(view)
+  behind-b: legs-sitting lower at 0,-16 if not(view-1)
+  thigh: limb 0,-93,20 32,-93,16 lower if not(view-2)
+  shin: limb 32,-92,14 36,-60,10 lower if not(view-2)
+  shoe: blob -6,8! 14,8! 14,3 5,-2 -6,-3! shoes at 35,-57 if not(view-2)
+chair-wheels : group                                  # what lies behind the sitter
+  with view 0
+  back: box 50,52 navy-20 round 3 at 0,-76 if not(view)
+  handle: limb 27,-104 27,-20 iron 5 mirror if not(view)
+  cushion: box 46,16 navy at 0,-46 if not(view)
+  plate: box 44,5 iron at 0,-9 if view-2
+  caster: oval 5 rubber at 23,-5 mirror if view-2
+  wheels: wheel-pair if view-2
+  handle-s: limb -31,-102 -18,-101 -15,-20 iron 5 if not(view-2)
+  rest: limb 24,-42 38,-12 48,-10 iron 4 if not(view-2)
+  caster-s: oval 6.5 rubber at 30,-6 if not(view-2)
+chair-wheels-over : group                             # and before the sitter
+  with view 0
+  back: box 50,56 navy-20 round 3 at 0,-74 if not(view-1)
+  handle: limb 27,-108 27,-20 iron 5 mirror if not(view-1)
+  wheel-s: wheel-hoop at 0,-42 size 1.2 if not(view-2)
+    no pane
+wheel-pair : group                                    # half turned: one seen flat on, one from its edge
+  far: wheel-hoop size .36,1.3 at -46,-42
+  near: wheel-hoop size .8,1.3 at 52,-42
+wheel-hoop : group                                    # a wheelchair's wheel with its hand rim
+  pane: oval 28 silver+40
+  spoke: line -26,0 26,0 grey 1.4 x 3 turn i*60
+  tyre: ring 32,27 rubber
+  rim: ring 25,22.5 silver thick 1
+  hub: oval 4 iron
+basket-lap : basket-shop
+  size .95

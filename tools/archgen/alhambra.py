@@ -768,7 +768,7 @@ rules = [
      "_about": "the rooms inside: carved and painted plaster (the tiled dadoes below it the finish cannot yet tell apart)"},
     {"parts": ["houses 1", "houses 2", "houses 3"] + HALLS + ["walls"], "pattern": "stone/plaster", "palette": "nasrid-stucco",
      "_about": "the houses, the palaces' rooms and halls (qubbas' `walls`): lime plaster, whitewashed -- the red is the walls' and towers' alone"},
-    {"parts": ["kind:roof"], "pattern": "roofs/coppi", "palette": "terracotta"},
+    {"parts": ["kind:roof"], "pattern": "roofs/coppi", "palette": "coppi-terracotta"},
     {"parts": ["kind:dome"], "surface": "roof", "pattern": "stone/plaster", "palette": "nasrid-stucco", "_about": "the baths' vaults: lime"},
     {"surface": "floor", "within": [7.0, -49.3, 35.5, -33.6], "pattern": "stone/marble", "palette": "carrara", "_about": "the courts: white marble"},
     {"surface": "floor", "within": [-27.1, -76.3, -5.3, -41.1], "pattern": "stone/marble", "palette": "carrara"},

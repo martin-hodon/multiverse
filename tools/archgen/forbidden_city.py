@@ -11,9 +11,9 @@
 #   (Baohe Dian, 9 bays, a gablet roof: its real one is double-eaved, here single -- components/chinese-hall).
 #   South is +z, the Taihe Dian's middle at the origin. The court in front (30,000 square metres) and its gate are left out: only its axial way. Numbers are worked here.
 import os, json, math
+from kit import parts_build
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 comp = lambda use, params, at, **kw: {"type": "component", "use": use, "params": params, "at": at, **kw}
 Q, PI = math.pi / 2, math.pi
 r3 = lambda v: round(v, 3)

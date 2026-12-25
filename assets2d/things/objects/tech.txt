@@ -1,0 +1,492 @@
+# TECHNICS: machines and their parts, electricity, telephones, computers, programs and the net.
+
+# ---- machines
+machine : group "Machine"
+  @stand
+  foot: box 180,12 iron at 0,-6
+  body: box 110,84 green-10 round 5 at -30,-54 shaded
+  panel: box 40,30 steel round 2 at -52,-70
+  lamp: oval 4 mix(red;lime;i) x 2 at -62+i*13,-77 thick 1.2
+  gauge: oval 7 white at -42,-65 thick 1.6
+  pipe: limb -10,-94 -10,-116 30,-116 30,-96 copper 9
+  axle: box 40,12 steel at 36,-46
+  wheel: ring 42,33 iron at 62,-50
+  spoke: line 62,-50 62,-14 iron 5 x 1
+  spokes: group at 62,-50
+    spoke: line 0,0 0,-36 iron 5 around 5 by 0,0
+  hub: oval 9 red at 62,-50
+appliance : group "Appliance"
+  @stand
+  body: box 120,74 cream round 16 at 0,-44 shaded
+  toast: box 32,34 crust round 6 at -24+i*48,-88 x 2 behind
+  slot: box 96,5 black round 2 at 0,-78
+  lever: box 12,9 black round 2 at 64,-56
+  dial: oval 9 steel at 36,-34
+  mark: line 36,-34 41,-39 black 2
+  foot: box 14,7 black at 42,-4 mirror
+  cord: line -60,-20 -78,-18 -84,-4 -104,-6 black 3
+mechanism : group "Mechanism"
+  big: cog-wheel r 44 n 14 color brass at -26,12
+  mid: cog-wheel r 26 n 9 color steel at 44,-20 turn 12
+  small: cog-wheel r 17 n 7 color copper at 14,-58 turn 6
+  axle: oval 5 red at -26,12
+automation : group "Automation"
+  @stand
+  belt: conveyor-belt size .72 at 34,0 
+    no arrow parcel tape
+  parcel: box 34,28 card at 66,-62
+  foot: box 54,16 iron at -66,-8
+  turn: box 30,18 orange at -66,-24
+  low: limb -66,-32,20 -84,-96,16 orange flat
+  up: limb -84,-96,15 6,-122,12 orange flat
+  wrist: limb 6,-122 10,-90 iron 9
+  joint: oval 11 iron at -84,-96
+  joint: oval 9 iron at 6,-122
+  joint: oval 11 iron at -66,-34
+  grip: line 0,-66 0,-84 20,-84 20,-66 iron 5
+  held: box 24,22 card at 10,-68 under grip
+invention : group "Invention"
+  bulb: bulb size 2.6 at 0,40
+  rays: group at 0,-28
+    ray: limb 62,0 82,0 amber 6 around 9 by 0,0 fan 230 first -90
+circuit : group "Circuit"
+  wire: line -70,46! -70,-46! 70,-46! 70,46! -70,46! ink 4
+  battery: group at 0,46
+    body: box 56,26 black round 2
+    end: box 18,26 copper at 20,0
+    pole: box 6,12 steel at 31,0
+  bulb: bulb at 0,-46
+  switch: group at 70,4
+    dot: oval 5 brass at 0,-17
+    dot: oval 5 brass at 0,17
+    lever: limb 0,17 20,-12 red 5
+lever : group "Lever"
+  @stand
+  block: poly 0,-34 24,0 both iron at 20,0
+  bar: limb -92,-66 84,-4 oak 9 flat
+  stone: blob 58,-12 52,-40 72,-56 98,-46 104,-18 stone rough 2,10
+  push: arrow red len 34 w 10 turn 90 at -86,-116
+sensor : group "Sensor"
+  plate: box 60,96 white round 8 at -44,0
+  eye: blob -52,-34! -18,-30 -8,0 -18,30 -52,34! white-10
+  mark grid: mesh grey 8 1 on eye
+  lamp: oval 4 red at -56,-38 thick 1.2
+  wave: arc 26+i*18 80 -40 red 5 x 3 at -6,0
+patent : share-paper "Patent"
+  color blue
+  bulb: bulb size .8 at -36,34
+  line by 0,-6
+truss : group "Construction"
+  @stand
+  rail: box 200,10 steel-10 at 0,-66
+  rail: box 200,10 steel-10 at 0,-6
+  strut: limb 0,-6 20,-66 steel 7 x 5 at -100+i*40,0
+  strut: limb 20,-66 40,-6 steel 7 x 5 at -100+i*40,0
+  joint: oval 6 iron x 6 at -100+i*40,-6
+  joint: oval 6 iron x 5 at -80+i*40,-66
+display : group "Display"
+  @stand
+  case: box 170,80 black round 8 at 0,-44
+  glass: box 150,60 forest-24 round 3 at 0,-44 edge none
+  time: text "12:48" 50 lime bold at 0,-42
+  foot: box 30,8 black at 50,-3 mirror
+piston : group "Piston"
+  head: box 84,56 steel round 4 at 0,-60 shaded
+  ring: box 86,5 steel-34 x 3 at 0,-80+i*10 edge none
+  rod: limb 0,-46,20 0,48,14 iron flat
+  end: ring 24,13 iron at 0,60
+  pin: oval 8 chrome at 0,-46
+rechargeable : group "Rechargeable battery"
+  @stand
+  body: box 130,80 black round 4 at 0,-42 shaded
+  lid: box 138,14 grey-30 round 3 at 0,-84
+  pole: box 18,12 lead at 44,-96 mirror
+  plus: text "+" 28 red bold at 44,-60
+  minus: text "−" 28 sky bold at -44,-60
+  bolt: poly 6,-62 -14,-32 -2,-32 -8,-10 14,-42 2,-42 lemon edge none
+wire-coil : group "Wire"
+  loop: ring 56-i*5,53-i*5 copper x 5 at i*2,i thick 1
+  tie: box 22,10 black x 3 around 3 by 48,0 edge none
+  end: line 48,-20 78,-44 98,-38 copper 4
+laser : group "Laser"
+  body: limb -90,20 -16,2 grey-34 26 flat
+  ring: limb -22,4 -8,0 steel 30 flat
+  button: oval 5 red at -56,2
+  beam: limb -6,0 88,-23 red 5
+  core: line -6,0 88,-23 white 1.6
+  spark: star 20 8 .3 amber at 90,-24
+circuit-board : group "Electronics"
+  board: box 170,120 forest round 4
+  track: line -70,-44+i*14! -30-i*6,-44+i*14! -10-i*6,-30+i*14! 74,-30+i*14! lime-10 2 x 6
+  chip: box 44,44 black round 2 at 8,-6
+  leg: line -20+i*8,-26 -20+i*8,-34 steel 3 x 6 at 8,0
+  leg: line -20+i*8,16 -20+i*8,24 steel 3 x 6 at 8,0
+  can: oval 11 blue at -56,-30 x 2 step 0,30 shine
+  resistor: box 26,9 beige round 4 at 58,40
+  band: box 3,9 red x 3 at 51+i*7,40 edge none
+  hole: oval 4 cream at 76,50 mirror thick 1.4
+lightning-bolt : group "Electricity"
+  bolt: poly 16,-90 -44,14 -8,14 -22,90 44,-22 8,-22 34,-90 sun
+electricity-bill : page "Electricity bill"
+  w 110
+  bolt: lightning-bolt size .36 at -34,-34
+  title at 18,-50
+  lines 0
+  row: line -4,-32 40,-32 ink+20 2.4 x 2 step 0,12
+  bar: box 11,14+i*8 sky x 5 at -36+i*18,46-(14+i*8)/2 thick 1.4
+meter-electric : group "Kilowatt-hour"
+  case: box 110,130 white round 10 
+  window: box 90,62 black round 4 at 0,-26
+  field: box 82,26 white round 2 at 0,-34 thick 1
+  number: text "00842" 22 black bold at 0,-33
+  disc: box 74,6 red at 0,-10 edge none
+  unit: text "kWh" 26 ink bold at 0,32
+  foot: box 60,10 grey at 0,70
+short-circuit : group "Short circuit"
+  left: limb -96,26 -56,22 -18,2 red 14 flat
+  right: limb 96,26 56,22 18,2 blue 14 flat
+  strand: line -20,2 -4,-4+i*4 copper 2.4 x 3
+  strand: line 20,2 4,-4+i*4 copper 2.4 x 3
+  spark: star 44 9 .45 sun at 0,-4 
+  heart: star 22 8 .5 white at 0,-4 edge none
+  smoke: line 0,-52 -8,-66 4,-78 -4,-92 grey 4
+
+# ---- telephones and pictures
+photo : group "Photo"
+  back: group turn 8 at 12,4
+    paper: box 140,112 white-6 round 2
+  front: view turn -4
+    paper: box 140,112 white round 2
+    sky: box 124,96 day edge none
+    sun: oval 11 sun at 34,-24 edge none
+    hill: blob -62,48! -62,16 -30,-8 4,20 34,2 62,20 62,48! grass edge none
+    hill: blob -62,48! -62,34 -10,26 62,36 62,48! forest edge none
+podcast : group "Podcast"
+  mic: group at 0,-20
+    head: box 46,74 steel round 22
+    mark mesh grey-30 7 1.2 
+    band: box 50,8 iron
+  yoke: arc 38,48 180 0 iron 7 at 0,-20
+  stem: limb 0,28 0,56 iron 8
+  foot: box 60,10 iron round 4 at 0,60
+  wave: arc 56+i*16 70 -35 red 6 x 2 at 0,-20
+  wave: arc 56+i*16 70 145 red 6 x 2 at 0,-20
+gps : group "GPS"
+  @stand
+  body: box 150,100 black round 10 at 0,-62
+  map: view at 0,-62
+    glass: box 132,84 meadow+24 round 3 edge none
+    road: line -70,30 -20,10 0,-30 70,-20 white 12
+    road: line -30,50 -20,10 30,40 70,34 white 8
+    way: line -50,24 -20,10 0,-30 30,-27 blue 6
+  pin: group at 30,-90
+    drop: blob 0,0! 14,-20 11,-36 0,-41 both red
+    eye: oval 5 white at 0,-26 thick 1.4
+  foot: poly 14,-14 24,0 both iron
+radar : group "Radar"
+  screen: oval 74 forest-26
+  ring: arc 20+i*20 360 0 lime-10 2 x 3
+  axis: line -72,0 72,0 lime-10 1.6
+  axis: line 0,-72 0,72 lime-10 1.6
+  beam: sector 70 40 -80 lime edge none fade .36
+  dot: oval 5 lemon edge none at 26,-36
+  dot: oval 4 lemon edge none at -34,18
+  rim: ring 80,72 iron
+phone-number : mobile "Phone number" white
+  number: text "0123 456" 14 ink bold at 0,-44
+  key: oval 9.5 plastic x 12 at (mod(i;3)-1)*22,-16+floor(i/3)*22 thick 1
+  one: text "1" 11 ink bold at -22,-16
+  two: text "2" 11 ink bold at 0,-16
+  three: text "3" 11 ink bold at 22,-16
+  four: text "4" 11 ink bold at -22,6
+  five: text "5" 11 ink bold at 0,6
+  six: text "6" 11 ink bold at 22,6
+  seven: text "7" 11 ink bold at -22,28
+  eight: text "8" 11 ink bold at 0,28
+  nine: text "9" 11 ink bold at 22,28
+  zero: text "0" 11 ink bold at 0,50
+po-box : group "PO box"
+  wall: box 176,132 steel-20 round 3
+  leaf: box 50,36 brass x 9 at (mod(i;3)-1)*56,-42+floor(i/3)*42 thick 1.6
+  slot: box 24,4 black x 9 at (mod(i;3)-1)*56,-48+floor(i/3)*42 edge none
+  lock: oval 3.4 iron x 9 at (mod(i;3)-1)*56+16,-34+floor(i/3)*42 thick 1
+  open: box 44,30 black at 0,0
+  letters: box 36,15 white x 2 at -2+i*3,6-i*5 thick 1.2 turn -4
+  ajar: poly 24,-18 50,-28 50,28 24,18 brass+14
+monitor : monitor-flat "Monitor"
+  shine: poly -60,-130 -20,-130 -66,-40 -78,-40 -78,-92 white fade .12 edge none
+  icon: box 16,16 mix(orange;red;i/2) round 3 x 3 at -60+i*24,-118 thick 1.2
+touchscreen : mobile "Touchscreen" white
+  app: box 18,18 mix(red;blue;rnd(i+2)) round 4 x 9 at (mod(i;3)-1)*24,-40+floor(i/3)*26 thick 1.2
+  ripple: arc 9+i*7 360 0 orange 3 x 2 at 0,12
+  finger: limb 2,16,16 30,60,21 62,110,26 skin3
+  nail: oval 5,7 skin3+24 at 6,20 turn -32 thick 1.2
+
+# ---- computers
+memory : group "Memory (RAM)"
+  board: box 190,58 forest round 2
+  chip: box 17,30 black x 8 at -80+i*22.8,-6 thick 1.4
+  pin: box 5,10 gold x 24 at -86+i*7.5,24 thick 1
+chip : group "Chip"
+  leg: limb -44+i*17.6,0 -44+i*17.6,-54 steel 6 flat x 6
+  leg: limb -44+i*17.6,0 -44+i*17.6,54 steel 6 flat x 6
+  body: box 116,68 black round 3
+  dot: oval 5 grey-30 at -44,20 edge none
+  word: line -26,-6 34,-6 grey 3 x 2 step 0,12
+processor : group "Processor"
+  pin: line -48+i*12,-62 -48+i*12,62 gold 4 x 9
+  pin: line -62,-48+i*12 62,-48+i*12 gold 4 x 9
+  board: box 110,110 forest round 3
+  lid: box 76,76 steel round 6 shaded
+  word: text "CPU" 24 steel-40 bold
+hardware : group "Hardware"
+  @stand
+  tower: box 58,130 black round 4 at 70,-66
+  slot: box 40,7 grey at 70,-114 x 2 step 0,14 thick 1.2
+  power: oval 6 lime at 70,-70
+  vent: line 52,-40+i*8 88,-40+i*8 grey-30 2.4 x 4
+  monitor: monitor-flat size .72 at -34,-14
+  keys: poly 56,-14 66,0 both grey+16 at -34,2 round 2
+  row: line -50-i*2,-9+i*4 50+i*2,-9+i*4 white 2 at -34,2 x 2
+cursor : group "Cursor"
+  poly -30,-60 -30,44 -6,22 12,62 30,54 12,16 44,14 white thick 6
+click : group "Click"
+  arrow: cursor size .9 at 22,30
+  rays: group at -4,-24
+    ray: line 18,0 42,0 red 7 around 6 by 0,0 fan 230 first -135
+server : group "Server"
+  @stand
+  rack: box 100,170 black round 4 at 0,-88
+  unit: box 84,24 iron round 2 x 6 at 0,-154+i*27 thick 1.4
+  lamp: oval 3 lime x 6 at -32,-154+i*27 edge none
+  lamp: oval 3 amber x 6 at -22,-154+i*27 edge none
+  vent: line 0,-158+i*27 34,-158+i*27 black 2.4 x 6
+  vent: line 0,-150+i*27 34,-150+i*27 black 2.4 x 6
+push-button : group "Button"
+  @stand
+  base: oval 70,26 grey-20 at 0,-24
+  collar: oval 54,19 steel at 0,-32
+  side: poly 44,-58 44,-34 both red-16 round 4
+  bottom: oval 44,15 red-16 at 0,-34 edge none
+  top: oval 44,16 red at 0,-60 shine
+space-bar : keyboard "Space bar"
+  space-bar amber
+  @show space-bar
+
+# ---- programs
+program : app-window "Program"
+  fill night
+  code: line 0,0 30+rnd(i+1)*40,0 mix(lime;sky;rnd(i)) 4 x 7 at -74+mod(i;3)*14,-32+i*14
+  word: line 0,0 26,0 orange 4 x 5 at 26+rnd(i)*20,-32+i*21
+code : app-window "Code"
+  fill night
+  sign: text "</>" 60 lime bold at 0,10
+app : mobile "App" white
+  app: box 20,20 mix(orange;blue;rnd(i+3)) round 5 x 12 at (mod(i;3)-1)*24,-38+floor(i/3)*28 thick 1.4
+  big: box 20,20 red round 5 at 0,-10 thick 1.4
+  note: line -4,-4 -4,-16 6,-19 6,-7 white 2.4 at 0,1
+database : group "Database"
+  @stand
+  tier: group x 3 at 0,-20-i*38
+    side: blob -56,-26! -56,6 0,18 56,6 56,-26! blue shaded
+    top: oval 56,15 blue+22 at 0,-27
+    lamp: oval 3.4 lime at -38,-2 thick 1
+data : app-window "Data"
+  bar teal
+  rule: line -84,-42+i*21 84,-42+i*21 grey+10 1.4 x 5
+  rule: line -42+i*42,-44 -42+i*42,64 grey+10 1.4 x 3
+  cell: line -74+mod(i;4)*42,-32+floor(i/4)*21 -74+mod(i;4)*42+14+rnd(i)*14,-32+floor(i/4)*21 ink+20 4 x 20
+data-protection : group "Data protection"
+  page: page w 90 h 116 at -14,0
+  shield: blob 0,-46 34,-34! 34,4 0,44! both blue at 38,22 shaded
+  lock: padlock at 38,41 size 0.215
+interface : app-window "Interface"
+  slider: line -70,-24+i*22 10,-24+i*22 grey 5 x 3
+  knob: oval 7 blue x 3 at -50+rnd(i+1)*50,-24+i*22 thick 1.6
+  switch: box 34,16 green round 8 x 2 at 50,-24+i*24
+  pearl: oval 6 white x 2 at 58,-24+i*24 thick 1.2
+  button: box 50,18 orange round 5 at 50,40
+  word: line 36,40 64,40 white 3
+algorithm : group "Algorithm"
+  way: line 0,-70 0,60 ink 3
+  way: line 0,-6! 62,-6! 62,34! ink 3
+  start: box 60,24 green round 12 at 0,-76
+  step: box 60,24 sky at 0,-40
+  question: ngon 26 4 amber at 0,0 size 1.4,.9
+  sign: text "?" 20 ink bold at 0,1
+  step: box 50,24 sky at 62,42
+  end: box 60,24 red round 12 at 0,66
+  head: poly -5,-7 5,-7 0,2 ink at 0,-52
+  head: poly -5,-7 5,-7 0,2 ink at 0,54
+  head: poly -5,-7 5,-7 0,2 ink at 62,30
+notification : mobile "Report" white
+  bubble: speech-bubble w 96 h 50 tx -34 ty 43 at 24,-24
+  mark-c: oval 12 red at 0,-24 edge none
+  bang: text "!" 18 white bold at 0,-24
+  line: line 18,-30 60,-30 ink+20 3.4 x 2 step 0,12
+login : app-window "Login"
+  head: oval 11 blue at 0,-28 edge none
+  back: sector 20 180 180 blue at 0,4 edge none
+  field: box 110,15 white round 3 x 2 at 0,16+i*20 thick 1.6
+  name: line -46,16 -8,16 ink 3
+  dot: oval 2.6 ink x 6 at -45+i*9,36 edge none
+password : group "Password"
+  field: box 180,46 white round 8 at 0,20
+  star: text "*" 40 ink bold x 5 at -68+i*24,28
+  lock: padlock at 62,-9.4 size 0.242
+logout : group "Logout"
+  door: poly -62,-64 -62,64 10,64 10,-64 navy
+  leaf: poly -62,-64 -20,-46 -20,84 -62,64 sky-10
+  knob: oval 3.4 brass at -29,18
+  arrow: arrow red len 90 w 16 at 0,0
+update : group "Update"
+  over-arrow: arrow-round green r 52 span 130 start -170 w 13
+  under-arrow: arrow-round green r 52 span 130 start 10 w 13
+backup : group "Backup"
+  disc: hard-disk-box at 30,28
+  sheet: page w 62 h 80 lines 5 at -44,-24
+  arrow: arrow green len 54 w 11 turn 40 at -26,-10
+operating-system : monitor-flat "Operating system"
+  show sky-14
+  bar: box 156,12 ink edge none at 0,-44
+  icon: box 9,9 mix(red;lime;i/4) round 2 x 5 at -66+i*14,-44 edge none
+  window: app-window size .42 at -18,-96
+  window: app-window size .42 bar orange at 24,-78
+download : group "Download"
+  arrow: arrow blue len 74 w 20 turn 90 at 0,-58
+  tray: data-tray at 0,14
+upload : group "Upload"
+  arrow: arrow green len 74 w 20 turn -90 at 0,30
+  tray: data-tray at 0,14
+search-engine : app-window "Search engine"
+  field: box 120,22 white round 11 at -4,-14 thick 2
+  word: line -52,-14 -8,-14 ink+20 3.4
+  glass: group at 62,18
+    grip: limb 12,14 30,34 brown 8
+    rim: ring 22,16 iron
+    pane: oval 16 glass edge none fade .49
+  hit: line -60,14+i*14 10-i*12,14+i*14 blue 3.4 x 3
+computer-game : app-window "Computer game"
+  fill sky+14
+  ground: box 176,18 green at 0,55 edge none
+  brick: box 18,18 brick x 3 at -30+i*18,0 thick 1.4
+  coin: oval 7 gold at -12,-22 thick 1.4
+  hero: group at -56,46
+    body: box 14,16 red round 3 at 0,-10
+    head: oval 8 skin2 at 0,-26 thick 1.4
+    cap: sector 9 180 180 blue at 0,-27
+  foe: sector 13 180 180 violet at 44,46
+  eye: oval 2 white at 40+i*9,40 x 2 edge none
+
+# ---- the net
+internet : group "Internet"
+  globe: globe-lines at 0,0 size 1.6
+network : group "Network"
+  line: line 0,0 70,0 ink 4 around 5 by 0,0
+  node: group around 5 by 70,0 upright
+    screen: box 40,28 black round 3
+    glass: box 32,20 sky edge none
+    foot: box 20,5 black at 0,18
+  hub: box 46,30 blue round 5 shaded
+  lamp: oval 3.4 lime x 3 at -10+i*10,0 edge none
+wifi : group "Wifi"
+  waves: wifi-waves size 1.4 at 0,40
+website : app-window "Website"
+  address 1
+  picture: box 160,34 sky at 0,-20 edge none
+  sun: oval 8 sun at 54,-22 edge none
+  hill: blob -80,-3! -50,-22 -10,-8 30,-20 80,-3! green edge none
+  text: line -76,12+i*11 -4,12+i*11 ink+20 3.4 x 5
+  photo: box 60,44 orange round 3 at 46,32 thick 1.4
+browser : app-window "Browser"
+  address 1
+  bar grey-20
+  globe: globe-lines at 0,12 size 0.961
+link : group "Link"
+  low: ring 34,20 blue-6 size 1.35,.8 at -30,14 turn -24
+  up: ring 34,20 blue size 1.35,.8 at 30,-14 turn -24
+email : group "E-mail"
+  letter: letter-mail
+  sign: text "@" 50 blue bold at 0,-4
+spam : group "Spam"
+  letter: letter-mail turn -6 x 3 at 4-i*5,14-i*12
+  sign: poly 0,-30 34,26 -34,26 lemon round 4 at 46,30
+  bang: text "!" 38 red bold at 46,40
+attachment : group "Attachment"
+  letter: letter-mail
+  clip: line 22,18 22,-46 34,-58 46,-46 46,28 38,36 30,28 30,-34 red 5 at 14,-6
+digitisation : group "Digitalisation"
+  sheet: page w 70 h 92 lines 5 at -58,0
+  arrow: arrow green len 40 w 12 at -18,0
+  dot: box 11,11 mix(sky;navy;rnd(i)) x 24 at 38+mod(i;4)*14,-36+floor(i/4)*14.4 thick 1
+artificial-intelligence : group "Artificial intelligence"
+  head: blob 30,74! 34,48 58,44 58,18 70,8 56,-16 46,-56 4,-78 -44,-60 -60,-14 -46,26 -40,74! sky
+  board: box 48,48 navy round 5 at 0,-20
+  leg: line -16+i*11,-44 -16+i*11,-58 navy 4 x 4
+  leg: line -16+i*11,4 -16+i*11,18 navy 4 x 4
+  leg: line -24,-36+i*11 -38,-36+i*11 navy 4 x 4
+  leg: line 24,-36+i*11 38,-36+i*11 navy 4 x 4
+  word: text "AI" 28 lime bold at 0,-19
+signal : group "Signal"
+  @stand
+  mast: poly 0,-96 26,0 both none edge iron thick 5
+  brace: line (6+i*6)*(1-2*odd(i)),-74+i*24 (13+i*6)*(2*odd(i)-1),-50+i*24 iron 3 x 3
+  bar: line -13-i*6.5,-50+i*24 13+i*6.5,-50+i*24 iron 3 x 2
+  tip: oval 7 red at 0,-98
+  wave: arc 20+i*15 80 -40 blue 6 x 3 at 0,-98
+  wave: arc 20+i*15 80 140 blue 6 x 3 at 0,-98
+blog : app-window "Blog"
+  bar rose
+  title: text "Blog" 25 ink bold serif at -50,-24
+  photo: landscape size .6,.56 at 38,-10
+  text: line -80,0+i*12 -20,0+i*12 ink+20 3 x 3
+  text: line -80,36+i*12 78,36+i*12 ink+20 3 x 2
+  pencil: pencil slope -45 at 40,56 size 0.51
+pixel : group "Pixel"
+  grid: box 26,26 mix(sky;meadow;floor(i/5)/4) x 25 at (mod(i;5)-2)*26,(floor(i/5)-2)*26 thick 1.4
+  one: box 32,32 red at 26,-26 thick 4
+profile : group "Profile"
+  card: box 120,150 white round 12
+  photo: view at 0,-26
+    disc: oval 40 sky
+    back: oval 32,24 navy at 0,42
+    neck: box 14,16 skin4 at 0,16
+    face: oval 17,20 skin4 at 0,-4
+    hair: blob -19,-4! -18,-24 0,-32 18,-24 19,-4! 8,-14 -8,-14 hair_black
+  name: line -32,34 32,34 ink 6
+  line: line -42,48 42,48 ink+30 3.4 x 2 step 0,12
+emoji : group "Emoji"
+  face: oval 70 sun shine
+  eye: oval 7,11 brown-20 at 24,-16 mirror edge none
+  mouth: sector 44 180 0 brown-20 at 0,8
+  mark teeth: box 100,13 white at 0,13
+  cheek: oval 10,6 orange edge none fade .36 at 50,12 mirror
+post : mobile "Post" white
+  bubble: speech-bubble w 104 h 72 tx -37 ty 62 at 20,-18
+  face: oval 11 skin3 at -12,-32 thick 1.4
+  name: line 6,-36 50,-36 ink 4
+  text: line -20,-14+i*10 58-i*16,-14+i*10 ink+20 3 x 2
+bluetooth : group "Bluetooth"
+  phone: mobile sky size .8 at -52,0
+  wave: arc 16+i*15 80 -40 blue 6 x 3 at -8,0
+  bud: group at 70,-8
+    stem: limb -6,8 -10,48 white 14
+    head: oval 20,17 white at 2,0 shaded
+    grille: oval 6,8 grey at 16,0 thick 1.2
+online-shop : app-window "Online shop"
+  address 1
+  item: box 42,38 paper round 3 x 3 at -56+i*56,-10 thick 1.4
+  thing: tin-can size .28 label_c green at -56,2
+  thing: shoe-single size .7 at -8,-8
+  thing: bag-shop size .5 at 56,-24
+  price: line -70+i*56,20 -44+i*56,20 red 4 x 3
+  button: box 74,18 orange round 6 at 0,46
+  cart: line -18,40 -12,40 -8,50 12,50 16,43 -10,43 white 2.6
+startup : group "Start-up"
+  @stand
+  laptop: laptop-back size 1.5 at 0,-24
+  rocket: group at 0,-92
+    flame: leaf 34,18 flame turn 90 at 0,28
+    fin: poly 12,4 28,30 10,24 red mirror
+    body: blob 0,-52! 17,-16 11,28! both white shaded
+    pane: oval 7 sky at 0,-10

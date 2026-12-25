@@ -1,0 +1,255 @@
+# PEOPLE OF WAR.
+soldier : soldier-kit "Soldier"
+  skin skin2
+  arm-l over strap raise 22 bend 78
+  arm-r over strap raise 34 bend 102
+  rifle: rifle at 0,-112 turn -42 under arm-l
+soldier-woman : soldier "Woman soldier"
+  skin skin4 hairs hair_black
+  hair: hair-bob hairs
+recruit : soldier-kit "Recruit"                      # salutes, his helmet a size too big
+  skin skin1 hairs hair_red
+  hat size 1.16 by 0,2
+  arm-r over hat raise 96 bend -122
+infantry : group "Infantry"
+  @stand
+  soldier: soldier-far x 3 at (i-1)*58,-26 behind
+  soldier: soldier x 4 at (i-1.5)*58,0
+    skin mix(skin1;skin4;rnd(i))
+march : group "March"
+  @stand
+  soldier: person-side x 4 at (i-1.5)*54,0
+    cloth olive lower olive shoes brown-35 skin mix(skin1;skin4;rnd(i+2))
+    leg-near raise 34
+    leg-far raise -16 bend 6
+    trunk
+      hat: helmet-side at 1,-58
+      pack: box 20,34 olive-30 at -20,-32 round 4
+      rifle: rifle at 2,-40 turn -64 under arm-near size .9
+      arm-near raise -26 bend 4
+      arm-far raise 40 bend 20
+officer : officer-kit "Officer"
+  hairs hair_brown skin skin2
+  arm-r over hat raise 96 bend -122
+general : officer-kit "General"
+  hairs hair_grey skin skin2 girth 1.12
+  beard: moustache hairs
+  medals: medals 4
+  medals: medals 4 at 0,9
+  sash: sash red 1.12
+  stripe: line 18,-92 16,-10 red 2.6 mirror
+  arm-l over top raise 20 bend 70
+    hand.held: scroll-roll paper none at -0.05,8 turn 20 size 1
+admiral : officer-kit "Admiral"
+  cloth navy lower navy hairs hair_grey skin skin3
+  top: jacket cloth white black buttons 4
+  hat: peaked-cap white navy black gold
+  beard: beard hairs 6
+  medals: medals 3
+  arm-r raise 40 bend -128
+    hand.held: spyglass at 0,8 level
+spyglass : group
+  tube: box 26,9 walnut at 0,0
+  tube: box 18,7 brass at 20,0
+  ring: box 4,11 brass at -13,0
+commander : officer-kit "Commander"                  # points the way
+  hairs hair_black skin skin4
+  hat: peaked-cap cloth red
+  arm-r raise 96 bend 0
+  arm-l over top raise 24 bend 84
+    hand.held: map-sheet at 0,4 turn 60
+veteran : person "Veteran"
+  cloth navy lower grey-30 hairs hair_grey skin skin2
+  top: jacket cloth white crimson
+  hair: hair-bald hairs
+  beard: moustache hairs
+  hat: beret-tilted crimson
+  medals: medals 4
+  arm-r raise 14 bend -14
+    hand.held: walking-stick at -20,37 size 0.417 level behind
+beret-tilted : group
+  with color crimson
+  cap: blob -20,-40! -18,-52 -2,-59 18,-58 30,-46 21,-37! 0,-42 color
+  badge: oval 3 gold at -9,-46 thick 1.2
+mercenary : soldier-kit "Mercenary"
+  cloth black lower khaki skin skin2 hairs hair_brown camo black
+  hat: none
+  beard: beard hairs 4
+  specs: sunglasses by 0,1.5 size 1
+  band: box 38,7 red at 0,-187 round 2
+  belt-of-shells: group at 0,0 under head
+    shell: box 4,11 brass x 10 at -16+i*3.7,-140+i*4.6 turn -38 round 1 thick 1.1
+  arm-l raise 30 bend -30
+    hand.held: sack-held at 4.3,1.5 turn 60 size 0.892 flip
+  arm-r raise 20 bend -30
+    hand.held: rifle at 0,5 level turn -78 behind
+sniper : group "Sniper"                              # lying behind the rifle with its sight
+  ground: oval 122,12 grass at -4,4
+  leg: limb -20,-10,17 -70,-7,14 -108,-5,11 olive-14
+  leg: limb -20,-8,17 -66,-1,14 -100,2,11 olive
+  boot: blob -120,8 -98,8! -98,-6! -116,-4 brown-35
+  body: blob -30,3! -32,-16 0,-24 30,-34 36,-12 26,3! olive
+    mark blotch: oval 7,5 olive-28 x 6 at -24+i*11,-20+odd(i)*13 edge none
+  head: head-side at 34,-22 size .84
+  hat: helmet-side at 34,-22 size .84
+  rifle: rifle at 62,-30
+    scope: box 26,6 black at 6,-10 round 2
+    leg: line 40,-4 34,28 iron 2.6
+    leg: line 40,-4 48,28 iron 2.6
+  arm: limb 24,-20,15 38,-4,13 58,-20,10 olive
+  hand: oval 5.6 skin2 at 60,-24
+spy : person "Spy"                                   # collar up, hat down, behind a newspaper with holes
+  cloth tan-10 lower grey-40 hairs hair_brown skin skin2
+  top: coat cloth hem 40 flare 28
+  belt: belt tan-35 brass
+  specs: sunglasses by 0,1.5 size 1
+  collar: poly 2,-140 6,-166 22,-168 20,-140 tan-18 mirror
+  hat: brimmed-hat grey-35 black 28 16
+  arm-r raise 30 bend -120
+    hand.held: camera-held at -1.9,16.8 size 0.776 level
+scout-soldier : soldier-kit "Scout"                  # looks out through the field glasses
+  skin skin3
+  hat: beret-tilted olive-25
+  arm-l over hat raise 110 bend -125
+  arm-r over hat raise 110 bend -125
+  glasses: field-glasses at 0,-151
+bodyguard : person "Bodyguard"
+  cloth black lower black hairs hair_black skin skin4 girth 1.22
+  hair: none
+  head smile -.6
+  top: jacket cloth white black girth 1.22
+  specs: sunglasses by 0,1.5 size 1
+  wire: line 19,-172 23,-164 19,-156 22,-148 white 1.4
+  arm-l over top raise 18 bend 74
+  arm-r over top raise 18 bend 74
+night-watchman : person "Watchman"
+  cloth navy lower brown-20 hairs hair_grey skin skin1
+  top: coat cloth hem 44 flare 28
+  beard: beard hairs 6
+  hat: brimmed-hat black grey 28 16
+  belt: belt brown brass
+  arm-l raise 60 bend -40
+    hand.held: lantern-hand at 0,6 turn 100
+  arm-r raise 28 bend -28
+    hand.held: halberd at -6.7,22 turn 0 size 0.911 level behind
+knight : armoured "Knight"
+  plume red surcoat blue
+  arm-l raise 20 bend -10
+    hand.held: shield-heater blue gold at 0,0 turn 30
+  arm-r raise 34 bend -34
+    hand.held: sword at 0,5 level len 74 behind
+crusader : armoured "Crusader"
+  surcoat white plume none
+  cross: cross-latin red 26 at 0,-108 edge none
+  arm-l raise 20 bend -10
+    hand.held: shield-heater white red at 0,0 turn 30
+  arm-r raise 30 bend -30
+    hand.held: sword at 0,5 level len 74 behind
+squire : person "Squire"                             # carries the knight's helmet and lance
+  cloth green lower crimson shoes brown hairs hair_blond skin skin2 size .92
+  hair: hair-bob hairs
+  tunic: poly 20,-98 26,-68 both green shaded 14
+  belt: belt
+  arm-r raise 28 bend -28
+    hand.held: lance at 28,8.1 turn 0 size 1 level behind
+  helmet: helm steel red at -4,-88 size .8
+  arm-l over helmet raise 24 bend 72
+warrior : person "Warrior"                           # a Celt or a Viking: axe, round shield, fur
+  cloth brown lower olive-20 shoes brown-25 hairs hair_red skin skin1 girth 1.15
+  hair: hair-long hairs
+  beard: beard hairs 14
+  tunic: poly 23,-98 28,-66 both brown shaded 14
+  belt: belt leather-20 brass 1.15
+  fur: blob 0,-144 16,-150 32,-138 28,-122 0,-118 both tan-20 shaggy 4,20 under head
+  hat: iron-cap
+  arm-l raise 18 bend 0
+    hand.held: round-board at 0,0 size 0.413
+  arm-r raise 40 bend -50
+    hand.held: battle-axe at -27,8.6 turn 0 size 0.602 level behind
+iron-cap : group                                     # a conical helmet with a nose guard
+  with color steel
+  dome: blob 0,-68! 13,-56 20,-38! 0,-36 both color shaded 14
+  band: blob 0,-42 20,-41! 20,-34! 0,-35 both brass
+  nose: poly 2.4,-38 2,-20 0,-17 both brass thick 1.4
+archer : person "Archer"
+  cloth forest lower brown shoes brown-25 hairs hair_brown skin skin2
+  tunic: poly 20,-98 26,-66 both forest shaded 14
+  belt: belt
+  hat: feathered-cap
+  quiver: group at -20,-132 turn -24 behind
+    case: box 14,46 leather at 0,10
+    shaft: line 0,-12 0,-34 oak 2 x 3 at (i-1)*4,0
+    feather: leaf 14,5 white turn 90 at (i-1)*4,-38 x 3 thick 1.2
+  arm-r raise 90 bend 0 over head
+    hand.held: longbow at 0,5 level pull 98
+  arm-l raise 76 bend 158 over head
+feathered-cap : group
+  cap: blob -20,-40! -10,-58 6,-60 32,-40! 0,-38 forest
+  feather: leaf 26,6 red turn -150 at 8,-52
+hero : person "Hero"
+  cloth blue lower blue shoes red hairs hair_black skin skin3 girth 1.12
+  cape: cape red 110 46 behind
+  top.collar blue
+  trunks: poly 22,-98 21,-80 6,-70 0,-68 both red
+  belt: belt gold
+  emblem: star 13 5 .45 gold at 0,-122
+  mask: eye-mask red at 0,-151
+  eyes: eye 2.6 white at 7.5,-174 mirror
+  pupil: oval 1.3 black at 7.8,-174 mirror edge none
+  arm-l raise 40 bend 84 over top
+  arm-r raise 164 bend 0
+heroine : hero "Heroine"
+  cloth red lower red shoes gold hairs hair_brown skin skin2
+  hair: hair-long hairs
+  cape blue
+  legs: skirt blue shoes red
+  trunks: none
+cavalryman : equine "Cavalryman"                        # a hussar at the gallop with his sabre
+  coat walnut mane black
+  leg-front turn -46
+  far-front turn -66 
+  leg-back turn 34
+  far-back turn 48
+  cloth: poly -24,-34 14,-34 20,4 -32,4 navy
+    mark edge: box 200,5 gold at 0,1
+  rider: person-side at -8,42 size .84
+    cloth red lower navy hairs hair_brown skin skin2
+    leg-far: none
+    leg-near raise 50 bend 62
+    trunk
+      braid: line 2,0 13,-1 gold 2 x 5 at 0,-40+i*8 under arm-near
+      hat: shako at 1,-58
+      arm-near raise 130 bend 10
+        hand.held: sword len 60 at 0,5 turn -150
+  rein: line 62,-46 44,-50 24,-44 brown-20 2.4
+surrender : soldier-kit "Surrender"                  # hands up, the white flag
+  skin skin2
+  head smile -1 worry 2
+  hat: none
+  arm-l raise 160 bend 10
+  arm-r raise 150 bend 10
+    hand.held: white-flag at 0,5 level turn 8
+white-flag : group
+  stick: limb 0,16,4 0,-66,4 pine
+  cloth: blob 0,-66! 18,-72 36,-62 54,-67! 53,-33! 36,-28 18,-38 0,-32! white
+captive : group "Captive"
+  @stand
+  guard: soldier at 40,0
+  man: person at -34,0
+    cloth khaki lower khaki-15 hairs hair_blond skin skin1
+    head smile -1.4 worry 2
+    arm-l over top raise 18 bend 62
+    arm-r over top raise 18 bend 62
+    rope: limb -8,-100,4 8,-98,4 straw x 3 step 0,4
+intruder : group "Intruder"                          # over the wall by night
+  @stand
+  moon: oval 20 moon at 70,-214
+  man: burglar at -8,-44
+    bag: none
+    arm-l raise 42 bend 34
+    arm-r raise 42 bend 34
+      hand.held: none
+  wall: box 190,112 brick at 0,-56
+    mark bricks cream 8 1.2
+  top: box 200,12 stone at 0,-114 round 2
+  finger: oval 7,5 skin2 at 38,-121 mirror by -8,0

@@ -1,0 +1,389 @@
+# DINOSAURS and other old reptiles. Kinds: parts/beasts.txt (biped, sauropod, horned-dino ...)
+
+# ================================================ MEAT EATERS ================================================
+tyrannosaur : biped "Tyrannosaurus"
+  @3d creatures/dinosaurs/tyrannosaur
+  coat mix(olive;taupe;.6)-10  stripe mix(olive;taupe;.6)-30  arm 15
+  trunk -12,-4,48 18,-6,56 46,-14,42
+  neck 40,-16,42 62,-36,36
+  head r 22 long 46 snout 27 drop 6 fangs 9 eyer 3.6
+  arm-near n 2 claws 5 w 6
+  arm-far n 2 claws 5 w 6
+allosaurus : biped "Allosaurus"
+  @3d creatures/dinosaurs/allosaurus
+  coat mix(fawn;taupe;.4)-6  stripe brown-10  arm 26
+  neck 40,-12,36 64,-36,28
+  head r 17 long 48 snout 18 fangs 8
+  brow-horn: leaf 13,10 red-10 at head by 16,-14 turn -100
+giganotosaurus : biped "Giganotosaurus"
+  @3d creatures/dinosaurs/giganotosaurus
+  coat taupe-10  stripe umber
+  trunk -12,-4,46 18,-6,54 46,-12,40
+  neck 40,-14,38 64,-32,30
+  head r 17 long 60 snout 18 fangs 10
+carnotaurus : biped "Carnotaurus"
+  @3d creatures/dinosaurs/carnotaurus
+  coat mix(brick;taupe;.35)-6  stripe brick-24  leg 84  arm 11
+  neck 40,-12,38 60,-38,32
+  head r 19 long 28 snout 22 fangs 6
+    horn-far: horn at 8,-14 turn 34 len 20 w 9 horn umber tone -14
+    horn-near: horn at 2,-14 turn 14 len 20 w 9 horn umber
+  arm-near claws 3 w 6
+  mark knobs: oval 2 brick-24 x 9 at -40+i*10,2-odd(i)*6 on skin
+baryonyx : biped "Baryonyx"
+  @3d creatures/dinosaurs/baryonyx
+  coat mix(leaf;taupe;.5)-20  stripe umber-6  arm 30
+  neck 40,-12,32 66,-40,22
+  head r 13 long 58 snout 10 fangs 10
+    crest: leaf 14,7 rust at 26,-6 turn -14 blunt
+  arm-near claws 15 n 2
+spinosaurus : biped "Spinosaurus"
+  @3d creatures/dinosaurs/spinosaurus
+  coat mix(slate;olive;.4)-4  belly mix(dun;cream;.6)  leg 52  arm 28
+  neck 40,-12,34 72,-34,20
+  head r 13 long 58 snout 10 fangs 10
+    crest: leaf 12,7 rust at 18,-9 turn -10 blunt
+  sail: back-sail high 104 wide 116 n 9 at 4,-18 under skin
+  tail-fin: blob -36,-16 -70,-38 -104,-34 -128,-18 -90,-6 rust-10 under skin
+  tail-keel: blob -50,-6 -84,10 -112,2 -126,-18 rust-10 under skin
+dilophosaurus : biped "Dilophosaurus"
+  @3d creatures/dinosaurs/dilophosaurus
+  coat mix(olive;taupe;.6)+6  stripe mix(olive;taupe;.6)-16  leg 84  stout .85
+  trunk -12,-4,34 16,-4,38 40,-10,28
+  neck 36,-12,26 58,-32,18 66,-56,16
+  head r 13 long 44 snout 12 fangs 8
+    crest: crescent 20 .34 rust+14 at 14,-3 turn -82
+coelophysis : biped "Coelophysis"
+  @3d creatures/dinosaurs/coelophysis
+  coat tan-4  stripe brown  leg 80  stout .58  arm 26
+  trunk -10,-6,28 14,-6,30 36,-12,22
+  tail -8,-8,24 -76,-14,12 -168,-22,1
+  neck 32,-14,20 58,-34,11 62,-70,10
+  head r 10 long 46 snout 5 drop 6 fangs 8 eyer 4
+  mark eye-stripe: line 118,-62 74,-74 50,-70 brown-10 4 on skin
+velociraptor : feathered "Velociraptor"
+  @3d creatures/dinosaurs/velociraptor
+  coat fawn-6  belly cream  plume brown-14
+  trunk -12,-6,34 14,-6,36 38,-10,28
+  neck 34,-12,28 54,-32,18 64,-52,16
+  head r 12 long 42 snout 9 fangs 6
+deinonychus : feathered "Deinonychus"
+  @3d creatures/dinosaurs/deinonychus
+  coat umber+8  belly dun-6  plume umber-20
+  trunk -12,-6,40 14,-6,42 40,-10,34
+  neck 38,-12,34 58,-34,22 66,-46,20
+  head r 15 long 42 snout 14 fangs 7
+citipati : feathered "Citipati"
+  @3d creatures/dinosaurs/citipati
+  coat umber+10  belly dun  plume sable
+  trunk -12,-6,38 12,-6,42 34,-12,32
+  tail -10,-8,28 -50,-16,14 -84,-22,8
+  tail-fan: leaf 34,14 plume blunt x 6 at -78,-22 turn 150+i*14 under skin
+  no tail-under sickle
+  neck 32,-14,28 50,-44,14 58,-80,13
+  head: group at neck.tip melt
+    skull: oval 14,13 coat
+    crest: blob -8,-8! -6,-26 4,-34 12,-24 12,-6! red-4
+    beak: beak-hook at 12,2 horn amber cere amber len 17 deep 18
+    eye: eye-wide 3.6 at 6,-2 iris amber
+gallimimus : feathered "Gallimimus"
+  @3d creatures/dinosaurs/gallimimus
+  coat fawn-8  belly cream  plume brown-10  leg 92  stout .72
+  trunk -12,-6,34 12,-8,38 34,-14,26
+  no sickle
+  neck 32,-16,22 50,-48,12 62,-94,11
+  head: group at neck.tip melt
+    skull: oval 12,10 coat
+    beak: beak at 9,1 len 30 deep 10 horn umber+20
+    eye: eye 3.4 at 4,-3
+therizinosaurus : biped "Therizinosaurus"
+  @3d creatures/dinosaurs/therizinosaurus
+  coat umber+6  belly dun-4  leg 72
+  tail -4,6,46 -40,20,24 -68,30,3
+  trunk -10,-2,62 6,-34,68 24,-64,44
+  neck 22,-60,36 44,-104,17 54,-132,13
+  head r 11 long 26 snout 8 drop 4
+  quill: leaf 34,13 coat-10-odd(i)*8 x 20 at 40-i*6.2,-128+i*8.4-max(i-9;0)*1.2 turn 148-i*2 under skin
+  tail-quill: leaf 36,12 coat-14 x 5 at -40-i*7,16+i*3 turn 172-i*6 under skin
+  arm-far: group at 44,-54 tone -20 behind
+    claw: limb 0,0,6 24,8,6 46,38,1 ivory-10 x 3 at 30,18 turn i*20-10
+    arm: limb 0,0,16 6,18,13 32,18,10 coat-10
+  mark belly: blob 74,-124 48,-104 34,-60 18,-20 10,30 80,30 90,-80 dun+4
+  mark feather: streaks coat-20 30 12 2.4 on trunk
+  arm-near: group at 32,-50
+    claw: limb 0,0,7 26,8,7 52,42,1 ivory-6 x 3 at 32,28 turn i*22
+    plume: leaf 24,10 coat-18 x 4 at 3+i*3,8+i*6 turn 140-i*14
+    arm: limb 0,0,20 4,26,16 36,28,11 coat-6
+archaeopteryx : feathered "Archaeopteryx"
+  @3d creatures/dinosaurs/archaeopteryx
+  coat sable+8  belly taupe-10  plume sable  leg 62
+  trunk -12,-6,36 12,-6,38 32,-10,28
+  no sickle
+  neck 30,-12,24 46,-34,16 56,-52,14
+  head r 12 long 24 snout 6 fangs 5
+  wing: none
+  wing-up: wing-open at 26,-16 flipv turn -112 wings sable+8 len 104
+  wing-back: wing-open at 32,-18 flipv turn -88 wings sable+8 len 96 tone -14 behind
+  no arm-far arm-near
+# ================================================ PLANT EATERS ON TWO LEGS AND FOUR ================================================
+plateosaurus : biped "Plateosaurus"
+  @3d creatures/dinosaurs/plateosaurus
+  coat mix(olive;taupe;.6)-4  stripe mix(olive;taupe;.6)-26  leg 66
+  trunk -14,-2,50 14,-6,54 40,-16,36
+  neck 36,-16,32 58,-54,19 76,-92,14
+  head r 11 long 26 snout 9
+psittacosaurus : biped "Psittacosaurus"
+  @3d creatures/dinosaurs/psittacosaurus
+  coat umber+14  leg 62
+  neck 40,-12,34 54,-34,30
+  bristle: line 0,0 -5,-34 umber-14 2.6 x 9 at -46-i*8,-20+i*.4 under skin
+  mark blotch: oval 9,6 umber-6 x 4 at -34+i*20,-10 on skin
+  head: group at neck.tip melt
+    skull: blob -16,-6 -2,-18 16,-14 24,0 18,14 -6,16 coat
+    beak: beak-hook at 20,2 horn umber-14 cere umber-6 len 16 deep 26
+    cheek: leaf 16,9 ivory-20 at 2,8 turn 130
+    eye: eye-wide 3.8 at 8,-4 iris amber
+pachycephalosaurus : biped "Pachycephalosaurus"
+  @3d creatures/dinosaurs/pachycephalosaurus
+  coat mix(olive;taupe;.6)-12  stripe mix(olive;taupe;.6)-30  leg 66
+  neck 40,-12,32 58,-40,24
+  head r 14 long 26 snout 11
+    knob: leaf 8,5 ivory-20 x 6 at -15+i*2,0-i*1.6 turn 170+i*8
+    dome: blob -16,-4! -12,-24 4,-32 18,-22 20,-6! sand-10
+    nose-knob: leaf 6,4 ivory-20 x 3 at 22+i*5,-4+i*1.5 turn -80
+iguanodon : duckbill "Iguanodon"
+  @3d creatures/dinosaurs/iguanodon
+  coat mix(leaf;taupe;.5)-24  belly mix(dun;cream;.6)  stripe forest-14
+  neck 40,-12,34 66,-44,20
+  thumb: limb 0,0,6 4,-8,5 6,-18,1 ivory-10 at 50,70
+ouranosaurus : duckbill "Ouranosaurus"
+  @3d creatures/dinosaurs/ouranosaurus
+  coat mix(olive;taupe;.6)-6
+  neck 40,-12,34 68,-40,20
+  sail: back-sail high 46 wide 120 n 11 at -10,-20 under skin
+  head
+    bump: oval 4,3 rust at 22,-6
+  thumb: limb 0,0,6 4,-8,5 6,-16,1 ivory-10 at 50,70
+corythosaurus : duckbill "Corythosaurus"
+  @3d creatures/dinosaurs/corythosaurus
+  coat mix(leaf;taupe;.5)-34  belly cream-6
+  neck 40,-12,34 66,-44,20
+  mark blotch: oval 9,6 forest-20 x 6 at -70+i*20,-14 on skin
+  head
+    crest: blob -12,-4! -14,-22 0,-36 14,-26 18,-6! amber over skull
+parasaurolophus : duckbill "Parasaurolophus"
+  @3d creatures/dinosaurs/parasaurolophus
+  coat mix(leaf;taupe;.5)-14  stripe forest
+  neck 40,-12,34 66,-44,20
+  head
+    crest: limb 14,-8,13 -10,-28,13 -44,-60,9 orange-16 over skull
+stegosaurus : group "Stegosaurus"
+  @3d creatures/dinosaurs/stegosaurus
+  @stand
+  with coat mix(olive;taupe;.4)+4, belly mix(dun;cream;.6), plate rust, iris amber
+  leg-far: leg-column at -26,0 len 78 limb 30 w 17 tone -18 behind
+  arm-far: leg-column at 44,20 len 58 limb 22 w 15 tone -18 behind
+  spike: limb 0,0,8 -12,-14,5 -20,-32,1 ivory-10 x 4 at -112+i*11,2-i*1.4 turn i*10-14 behind
+  plate-far: leaf 44-abs(i-2.5)*7,30-abs(i-2.5)*3 plate-18 fat .4 x 5 at -66+i*27,-24-sin(i*36)*24+max(i-3;0)*18 turn -118+i*12 behind
+  skin: fused
+    tail: limb -30,-10,46 -74,-10,22 -118,2,4 coat
+    trunk: limb -36,-8,56 0,-14,66 38,4,48 coat
+    neck: limb 40,4,36 74,24,18 coat
+    head: dino-head at neck.tip r 10 long 24 snout 9 turn 14 melt
+    mark belly: blob 90,40 62,16 10,0 -50,-6 -120,2 -60,60 60,60 belly
+  plate-near: leaf 48-abs(i-3)*8,34-abs(i-3)*4 plate fat .4 x 6 at -88+i*26,-10-sin(i*30)*28+max(i-4;0)*16 turn -120+i*10 behind
+    mark ridge: line 4,0 40,0 plate-20 1.6
+  leg-near: leg-column at -36,0 len 80 limb 32 w 17
+  arm-near: leg-column at 34,20 len 60 limb 22 w 15
+kentrosaurus : stegosaurus "Kentrosaurus"
+  @3d creatures/dinosaurs/kentrosaurus
+  coat brown+2
+  no plate-near plate-far spike
+  plate: leaf 22-i*1.4,13 rust-6 x 6 at 66-i*14,4-i*6.4 turn -66-i*8 behind
+  spine: limb 0,0,8 -10,-16,5 -18,-34,1 ivory-8 x 7 at -10-i*16,-40+i*6.2 turn 0-i*7 behind
+  shoulder: limb 0,0,9 -20,8,6 -44,10,1 ivory-8 at 32,14
+ankylosaurus : group "Ankylosaurus"
+  @3d creatures/dinosaurs/ankylosaurus
+  @stand
+  with coat taupe-6, belly mix(dun;cream;.6), plates dun+14, iris amber
+  leg-far: leg-column at -30+i*66,14 x 2 len 38 limb 20 w 18 tone -18 behind
+  spike: limb 0,-4,12 9,14,1 ivory-10 x 7 at -54+i*18,9 over leg-near
+  skin: fused
+    tail: limb -46,0,34 -84,2,14 -110,2,10 coat
+    trunk: blob 68,-2 48,-32 0,-50 -48,-36 -70,-4 -46,18 0,22 48,18 coat
+    neck: limb 48,2,34 72,8,24 coat
+    head: dino-head at 76,8 r 14 long 20 snout 13 drop 5 melt
+    mark plates: oval 7.4,5.6 plates edge plates-40 thick 1.6 x 32 at -58+mod(i;8)*16+odd(floor(i/8))*8,-42+floor(i/8)*13
+  crown-horn: leaf 14,8 plates at 68,-2 turn 214
+  club: oval 20,13 plates-8 at -116,2
+    mark groove: line 0,-14 0,14 plates-30 2
+  leg-near: leg-column at -38+i*72,14 x 2 len 40 limb 21 w 18
+# ================================================ LONG NECKS ================================================
+brachiosaurus : sauropod "Brachiosaurus"
+  @3d creatures/dinosaurs/brachiosaurus
+  coat mix(taupe;olive;.4)
+  leg-far: leg-column at -22+i*52,20-i*24 x 2 len 57+i*24 limb 24 w 18 tone -18 behind
+  tail -30,8,44 -66,28,20 -104,48,2
+  trunk -34,4,52 0,-14,64 34,-34,54
+  neck 24,-36,46 50,-84,24 76,-146,14
+  head r 11 long 20 snout 9
+    crest: oval 8,7 coat at 5,-9 under skull
+  mark belly: blob 60,-90 44,-26 0,2 -40,28 -110,48 -60,80 60,40 100,-140 72,-130 dun+10
+  leg-near: leg-column at -36+i*62,20-i*24 x 2 len 60+i*24 limb 24 w 17
+apatosaurus : sauropod "Apatosaurus"
+  @3d creatures/dinosaurs/apatosaurus
+  coat taupe-8  legw 22  stripe umber+4
+  neck 36,-16,54 78,-44,32 118,-84,17
+diplodocus : sauropod "Diplodocus"
+  @3d creatures/dinosaurs/diplodocus
+  coat mix(taupe;olive;.35)+6  legw 14  leg 70
+  tail -40,-12,38 -92,-10,18 -160,2,7 -216,-14,1.2
+  trunk -42,-10,42 0,-14,50 40,-12,42
+  neck 36,-16,34 84,-40,18 140,-66,11
+  head r 8 long 20 snout 7
+  spine: leaf 11,7 umber+10 x 26 at 44-i*7,-33+max(i-11;0)*1.3-max(0;4-i)*1.2 turn -100 under skin
+mamenchisaurus : sauropod "Mamenchisaurus"
+  @3d creatures/dinosaurs/mamenchisaurus
+  coat taupe+4  stripe umber+6  leg 58  legw 17
+  neck 34,-14,44 66,-48,20 100,-104,14 132,-160,10
+amargasaurus : sauropod "Amargasaurus"
+  @3d creatures/dinosaurs/amargasaurus
+  coat taupe-12
+  tail -30,-10,44 -76,-4,18 -128,8,2
+  neck 30,-14,44 64,-38,24 90,-66,17
+  sail: line 0,0 -16,-46 ivory-10 3 x 9 at 42+i*6,-34-i*5 behind
+  sail-near: limb 0,0,5 -10,-24,3 -20,-46,1 ivory-10 x 7 at 40+i*7,-32-i*5.6
+  spine: limb 0,2,5 -5,-14,1 ivory-10 x 11 at 26-i*10,-36+i*.6 behind
+# ================================================ HORNED ONES ================================================
+triceratops : horned-dino "Triceratops"
+  @3d creatures/dinosaurs/triceratops
+  brow 44  frill 38  frillw 30
+centrosaurus : horned-dino "Centrosaurus"
+  @3d creatures/dinosaurs/centrosaurus
+  coat mix(brown;taupe;.4)  nose 40  brow 9
+  hook: limb 0,0,7 6,-12,5 16,-6,1 ivory-10 x 2 at 46+i*12,-64
+  knob: leaf 7,7 ivory-20 x 6 at 28+i*3-floor(i/4)*0,-44+i*8 turn 200-i*10 under frill
+chasmosaurus : horned-dino "Chasmosaurus"
+  @3d creatures/dinosaurs/chasmosaurus
+  coat mix(olive;taupe;.6)  brow 16
+  frill: poly -24,-48 26,-44 24,30 -20,34 coat round 6 at 46,-34 turn -26
+    mark panel: poly -17,-40 19,-37 20,30 -14,30 rust+8 round 5
+    mark window: oval 8,14 umber x 2 at -8+i*18,-14
+styracosaurus : horned-dino "Styracosaurus"
+  @3d creatures/dinosaurs/styracosaurus
+  coat mix(brown;taupe;.4)  nose 44  brow 7
+  spike: limb 0,0,9 26,0,6 46,0,1 ivory-8 x 6 at 50+cos(195+i*22)*20,-34+sin(195+i*22)*26 turn 195+i*22 under frill
+diabloceratops : horned-dino "Diabloceratops"
+  @3d creatures/dinosaurs/diabloceratops
+  coat mix(brown;taupe;.35)-8  brow 24  nose 12
+  spike: limb 0,0,10 -2,-30,7 14,-62,1 ivory-8 x 2 at 46+i*12,-58
+protoceratops : horned-dino "Protoceratops"
+  @3d creatures/dinosaurs/protoceratops
+  coat tan-6  brow 0  nose 0  leg 40
+  no brow-far brow-near
+  tail -30,-4,54 -74,2,34 -112,12,4
+# ================================================ CROCODILE KIN, SAIL-BACKS, FORERUNNERS ================================================
+deinosuchus : sprawler "Deinosuchus"
+  @3d creatures/dinosaurs/deinosuchus
+  coat mix(forest;taupe;.5)-16  belly mix(dun;cream;.6)  len 108
+  scute: leaf 9,9 forest-34 x 22 at 48-i*8.4,-20+max(i-9;0)*2.3-max(4-i;0)*-1.4 turn -96 behind
+  head
+    skull: limb -8,2,28 14,2,24 62,8,15 coat
+  mouth: line len*.5+66,6 len*.5+30,6 len*.5+8,2 coat-40 1.8
+  tooth: poly -2,0 2,0 0,5 ivory x 8 at len*.5+26+i*5.4,4.6 thick .8
+desmatosuchus : sprawler "Desmatosuchus"
+  @3d creatures/dinosaurs/desmatosuchus
+  coat mix(tan;taupe;.5)-8  belly mix(dun;cream;.6)  len 112  deep 46
+  leg-far: leg-column at -24+i*58,12 x 2 len 48 limb 19 w 13 behind tone -18
+  leg-near: leg-column at -32+i*58,12 x 2 len 51 limb 20 w 13
+  head
+    skull: limb -8,2,30 8,2,24 28,6,10 coat
+  eye at len*.5+8,-7
+  mouth: line len*.5+30,5 len*.5+18,4 coat-40 1.8
+  mark plate: line 0,-30 -6,22 brown-6 2 x 15 at 44-i*9,0 on skin
+  spike: limb 0,0,10 -8,-22,8 -26,-42,1 ivory-8 x 3 at 38-i*20,-14
+  spike-low: limb 0,0,8 -14,-6,6 -30,-22,1 ivory-8 at 44,-6
+postosuchus : biped "Postosuchus"
+  @3d creatures/dinosaurs/postosuchus
+  coat mix(brick;taupe;.35)-24  belly mix(dun;cream;.6)  leg 50
+  tail -10,-4,34 -62,0,20 -126,8,2
+  trunk -20,0,38 10,-4,42 40,-6,34
+  neck 38,-8,34 58,-16,30
+  head r 18 long 44 snout 20 fangs 8 drop 5
+  no arm-far arm-near leg-far leg-near
+  leg-back: leg-column at -26,2 len 62 limb 24 w 13 behind tone -18
+  leg-back-near: leg-column at -36,2 len 65 limb 24 w 13
+  leg-fore: leg-column at 38,4 len 60 limb 18 w 12 behind tone -18
+  leg-fore-near: leg-column at 28,4 len 63 limb 18 w 12
+  scute: leaf 8,8 brick-40 x 18 at 40-i*9,-22+max(i-5;0)*1.6 turn -96 behind
+dimetrodon : sprawler "Dimetrodon"
+  @3d creatures/dinosaurs/dimetrodon
+  coat mix(brick;taupe;.35)-16  belly mix(dun;cream;.6)
+  sail: back-sail high 96 wide 84 n 8 at 2,-8 behind
+  head
+    skull: limb -8,0,34 14,2,34 34,7,22 coat
+  tooth: poly -2,0 2,0 0,6 ivory x 5 at len*.5+20+i*5,7 thick .8
+  mouth: line len*.5+44,7 len*.5+20,6 len*.5+4,0 coat-40 1.8
+edaphosaurus : sprawler "Edaphosaurus"
+  @3d creatures/dinosaurs/edaphosaurus
+  coat mix(olive;taupe;.6)-14  belly mix(dun;cream;.6)  deep 44
+  sail: back-sail color tan-10 high 90 wide 84 n 8 at 2,-8 behind
+    mark bar: line -4,0 4,0 brown-10 2.4 x 40 at -34+mod(i;8)*10,-6-floor(i/8)*17-odd(i)*5 on sail
+  head
+    skull: limb -10,2,26 6,1,20 18,4,12 coat
+  eye at len*.5+8,-9
+  mouth: line len*.5+20,8 len*.5+8,7 coat-40 1.8
+estemmenosuchus : horned-dino "Estemmenosuchus"
+  @3d creatures/dinosaurs/estemmenosuchus
+  coat mix(brown;taupe;.5)  belly mix(dun;cream;.6)  leg 42
+  no frill brow-far brow-near
+  mark blotch: oval 10,7 umber+4 x 5 at -56+i*22,-14 on skin
+  head
+    no beak nose-horn
+    jaw: limb 20,8,28 38,12,24 coat under eye
+    snout-tip: oval 6,9 coat-14 at 50,8
+    horn-up: horn at 8,-14 turn 6 len 28 w 10 curl .4 horn ivory-10
+    horn-side: horn at 24,-10 turn 34 len 18 w 9 curl .4 horn ivory-10
+    cheek: leaf 18,12 ivory-10 at 6,12 turn 104
+    tooth: limb 0,0,4 1,9,1 ivory x 2 at 40+i*6,20
+# ================================================ FLYING REPTILES ================================================
+pteranodon : group "Pteranodon"
+  @3d creatures/dinosaurs/pteranodon
+  with coat ivory-4, wings taupe
+  wing: wing-skin at 0,0
+  wing-low: wing-skin at 0,0 flipv
+  foot: limb -30,0,7 -56,0+i*8-4,2.4 coat x 2
+  body: limb -40,0,12 -6,0,28 24,0,14 coat
+  crest: leaf 62,13 orange-10 at 44,-4 turn 216
+  head: limb 24,0,13 44,-1,15 56,0,12 124,3,1.6 coat
+  mouth: line 120,3 70,2 52,3 coat-40 1.6
+  eye: eye 3 at 46,-3
+rhamphorhynchus : group "Rhamphorhynchus"
+  @3d creatures/dinosaurs/rhamphorhynchus
+  with coat brown+6, wings brown-10
+  tail: limb -30,0,6 -110,0,3 coat
+  vane: poly 0,0 -14,-13 -28,0 -14,13 red-14 round 3 at -106,0
+  wing: wing-skin at 0,0
+  wing-low: wing-skin at 0,0 flipv
+  body: limb -34,0,14 -6,0,26 24,0,15 coat
+  head: limb 22,0,14 40,-2,17 56,0,11 88,1,3 coat
+  tooth: limb 0,0,2.6 6,4,.8 ivory x 5 at 56+i*7,3 thick .8
+  mouth: line 88,2 60,3 48,4 coat-40 1.6
+  eye: eye-wide 3.4 at 42,-4 iris amber
+quetzalcoatlus : group "Quetzalcoatlus"
+  @3d creatures/dinosaurs/quetzalcoatlus
+  @stand
+  with coat ivory-10, wings taupe-10
+  leg-far: limb -20,10,12 -10,40,8 -14,74,6 -4,77,4 coat behind tone -32
+  arm-far: limb 22,-30,12 30,10,8 34,74,6 40,77,4 coat behind tone -32
+  body: fused
+    trunk: limb -24,14,20 0,-10,36 22,-34,24 coat
+    neck: limb 18,-32,22 34,-76,13 44,-118,13 coat
+    skull: limb 44,-120,16 54,-116,16 coat
+  crest: blob -8,2! -2,-18 14,-16 12,0! red-10 at 54,-124 turn 20 under body
+  beak: blob -8,-6! 10,-8 28,20 44,64! 14,28 -8,8! coat+8 at 58,-114
+    mark gape: line 44,64 14,18 0,6 coat-30 1.8
+  leg-near: limb -26,12,14 -18,42,9 -24,76,7 -12,79,4 coat
+  wing: limb 14,-28,12 -14,-54,9 -44,-100,1 wings
+  arm-near: limb 14,-26,14 18,14,9 24,76,7 34,79,4 coat
+  eye: eye 3.6 at 52,-120

@@ -14,6 +14,9 @@ scripts write those JSON files under `assets/architecture/`:
                                             the Spasskaya with Gothic tiers and its tent), the mausoleum, the Lobnoye Mesto
                                             (writes those)
     taj_mahal.py  taj-mahal.json            the tomb's iwans, chhatris and minarets
+    bridges.py (a library)                  bridge TYPES: masonry (+ curved runs), girder, truss, cantilever, arch, suspension,
+                                            cable-stayed, bascule, timber; shared decks, railings, piers, anchorages (docs/arch.md "Bridges")
+    bridge_assets.py  bridges/*.json        33 bridges from it, famous ones at true size and a generic-<type> each; finishes, catalogue
     frauenkirche.py frauenkirche.json       the stone bell on its drum, corner towers
     zwinger.py    zwinger.json              OSM plan: court, Langgalerie, Bogengalerien with walked roof terraces, corner/Wall/Glockenspiel pavilions with stairs, Kronentor + bridge, Nymphenbad, Sempergalerie halls, Zwingergraben pool (site.moat)
     notre_dame.py notre-dame.json           `gothic()`: the basilica as its nave, flying buttresses, west front, towers
@@ -27,6 +30,17 @@ scripts write those JSON files under `assets/architecture/`:
     dendera.py    dendera.json              the Temple of Hathor (was architecture.js egyptianTemple); its Hathor capitals'
                                             faces come from the `hathoric` order (hathor faces / wigs / features), painted here
     windmill.py   windmill.json             the tower windmill (its sail cross: items/components/windmill-sails)
+    tibetan.py (a library)                  the Tibetan palace vocabulary (2026-12-22): Block (a battered rect mass, window places on its
+                                            leaning faces), battered, windows (black trapezoid frames + lintels), penbu (band ring, parapet,
+                                            coping, gilt mirrors), parapet, gyaltsen, golden_roof (gilt xieshan roofs on little halls, 1-2 tiers)
+    russian.py (a library)                  the Russian Revival's masonry pieces (2026-12-22, spilled_blood.py): kokoshnik_outline (round/keeled),
+                                            kokoshniki (shield + white rim + mosaic panel, rows/rings), ring_places, cross8, onion (drum with arched
+                                            windows and hoods, smooth/faceted/ribbed onion, neck, cross), shatyor (tent with ribbed arrises and dormer
+                                            tiers), porch (kryltso: arched piers, kokoshniki, hipped tent, onion), marble_iconostasis
+                                            (low marble screen: colonnettes, icon bays, kokoshnik arches, Royal Door)
+    potala.py     potala.json              the Potala on OSM (tools/archgen/osm/potala.json) and the DEM (osm/potala-dem.json, dem.py):
+                                            Red/White Palace, yellow building, Deyang Shar court, zigzag + east stairways, stair tower and
+                                            roof stairs (walked to the Red Palace top), the Shol with its OSM walls, gate, towers and houses
     dwellings.py  dwellings/*.json          27 tents and houses of other times and peoples, each with its finish
     modern.py     dwellings/{modern-house,townhouse,bungalow,flats,shop-flats}.json   the `modern` period's houses (2026-11-24): a
                                             detached two-storey house with a carport, a three-storey terraced town house,
@@ -168,6 +182,18 @@ scripts write those JSON files under `assets/architecture/`:
                                             apse, crypt (Nelson); dome stair to the roofs, a shaft stair in the drum to both
                                             galleries, the Geometric Staircase to the loggia (writes its finish)
     parliament.py parliament.json           two `court`s, the ribbed dome, loggias, turrets, pinnacles
+    rotonda.py    la-rotonda.json           Villa La Rotonda from Bertotti Scamozzi's measured plates + OSM: `sides` (a part on all four fronts), `course` (a pier
+                                            in plan round a stair well, its doors cut course by course); rotonda_paint.py its frescoes and floors as patterns
+    bourtange.py  bourtange.json            Vesting Bourtange, the five-bastioned star fort in its state of 1742, from OSM (osm/bourtange.json) + the AHN height model
+                                            (osm/bourtange-ground.json): `Heap` (many small solids merged by material), `ribbon` streets, `house()` + `furnish()` for the
+                                            forty houses, bridges with drawbridges, gates, casemates, church, synagogue, post mill; bourtange_ground.py the earthworks and moats
+    earthwork.py  (a library)               RAMPARTS from an outline and a cross section: `Land` (rings mitred round the bends, `gap` cuts for gates, a triangulated
+                                            interior through surveyed points, `y(x, z)`), `delaunay`, `sharpen`
+    sanssouci.py  sanssouci.json            Schloss Sanssouci from Knobelsdorff's plan of 1744 + OSM: `enclosure` (openings given as points, put in the nearest face),
+                                            `terrace`, `oval_dome`; sanssouci_carve.py the herms and putti as meshes (rounded limbs skinned); sanssouci_paint.py the rooms as patterns
+    garnier.py    palais-garnier.json       the Paris Opera from Garnier's own plates + OSM: `wall` (openings by absolute place and height, cut into tiers, mirrored),
+                                            `stair` (a flight between two curves as one mesh), `Bal.rake` (a balustrade on a slope), `leaves` (acanthus round capitals), `cloth`;
+                                            garnier_paint.py its painted ceilings (our own compositions), mosaic, gilt panels, box fronts as patterns
     st_isaacs.py  st-isaacs.json            from the Commons plan + OSM: podium, body (giant order), N/S 16-column + W/E 8-column `portico`s,
                                             four corner towers (two `tower-stair`s to the roof) with square belfries and gilded domes, stylobate
                                             walk at 43 m (flight from the roof), `drum-dome` (24-column peristyle, attic, ribbed lantern), 40 bronze
@@ -287,9 +313,21 @@ scripts write those JSON files under `assets/architecture/`:
                                             bell, spike), `paduraksa` gate, `finish_rules()` per temple (writes those)
     prambanan.py  prambanan.json            the inner court (Shiva 47m, Vishnu, Brahma, the vahana temples, apit, kelir, patok), the 224
                                             perwara in four rows (corner ones with two stairs), gates, the court walls
+    mesopotamia.py (a library)              Babylon's glazed brick (2026-12-22): RELIEF FIGURES as `screen` plaques cut to their silhouette
+                                            (`silhouette` -- the union outline of polygons, pure python), each painted with its own
+                                            one-figure pattern (`figure_part`, `plaque_rule`: `whole` + `align: part`; `figure(kind, eps)`:
+                                            FINE / COARSE outlines on one frame) -- the aurochs, the mushhushshu dragon, the lion (white or
+                                            yellow); `row_places`/`face_yaw`/`walks_right` to set rows on a face; `Merlons` (three-tier
+                                            stepped merlons by group, three box parts each); `mudbrick_wall` (a city wall's stretch with
+                                            towers); the `babylon …` tiles (brick, light brick, rosettes, merlon, tower edge, archivolt,
+                                            inscription, lion plinth edge) written into tiles.json by `install()` (for ur, samarra, Assyria)
+    ishtar.py     ishtar-gate.json          the Ishtar Gate in Babylon: the double gate (front in its Pergamon proportions, the ~25 m rear
+                                            gate), both chambers, wings with side doorways, the city walls' stubs, the 180 m Processional
+                                            Way between its lion walls (120 lions), the bulls and dragons in relief; OSM plan
     historicism.py (a library)              19th-c. castle-villa kit: `cone-turret` (1-4 storeys, up to 32 sides, conical cap), `oriel`,
                                             `castle-tower` (stages, bartizans, clock via `clock-dial`); `gable()`/`gabled()` (pointed or
                                             stepped gable screens with their roof), `storey_row`, `block`, `crest_rect`, `parapets`,
+                                            `turret_at(add, name, x, z, y, about, **p)` (a cone-turret placed, its cap from R; drachenburg, neuschwanstein),
                                             `round-keep` (Hohenzollern's round towers: storeys, corbelled gallery, cone | battlement |
                                             platform crown) (writes those)
     drachenburg.py drachenburg.json         the villa on its terrace and mound, Nordturm, Kunsthalle, round bastion with flank flights and
@@ -320,6 +358,10 @@ scripts write those JSON files under `assets/architecture/`:
     neogothic.py  (a library)               Gothic Revival kit: `Rect`, `facade_block` (arcade/loggia/upper storeys, pinnacled piers),
                                             `turret`, `gothic_tower`, `flyer_ring`, `gothic_dome` (16-sided drum, oculi, ribbed dome,
                                             pinnacle rings), `arcade`, `great_gable` (rose), `risalit`
+    perpgothic.py (a library)               Perpendicular Gothic (2026-12-23, westminster): `perp` (panel tracery), `flight_to` (a flight by its
+                                            foot and direction), `hammerbeam` (trusses as screens), `clock_face` (dial in a square surround
+                                            with spandrels and bezel), `rooms` (an enfilade on an axis: cross walls with doors, floors,
+                                            ceilings, interiors), `benches` (a debating chamber's tiered rows)
     parliament.py parliament.json           the Hungarian Parliament: river front with arcade and risalits, the dome, the two chambers, end
                                             pavilions, courts, river towers with open spires, the land-front porch
     thai.py       (a library)               Rattanakosin kit: `thai-roof` (stacked, telescoped tiers with green eaves), `thai-gable` (na ban,
@@ -365,7 +407,85 @@ scripts write those JSON files under `assets/architecture/`:
                                             (a `wall` CENTRED on its line -- a wall stands behind its face, local z -t..0, unlike
                                             a box or an arch), arch heads (`horseshoe`, `lobed`), `tiles`/`split` (paving cut round
                                             holes, in pieces), muqarnas (`muqarnas`, `muqarnas_box`, `muqarnas_dome`), `plant`
-                                            (orange, palm, cypress) and `hedges`. Import it rather than copying a helper
+                                            (orange, palm, cypress) and `hedges`. Import it rather than copying a helper.
+                                            For scripts with their own `add(name, part)` (pass it first, or functools.partial):
+                                            `finial(add, ...)` (spike + balls), `line_wall(add, ...)` (a wall on a middle line),
+                                            `ribbed_dome(add, ...)` (Timurid melon dome: drum, onion, `ribs`, finial; 2026-12-21),
+                                            `arch_outline(w, h)` (a round-headed outline for a flat `sweep` panel placed by `at`:
+                                            doors, niches), `index_add(...)` (assets/index.json entries under the index lock)
+                                            `cross_plan(w, arm)` (a Greek cross's plan points), `talud_tablero(add, ...)`
+                                            (Teotihuacan's sloping talud + framed tablero stages, instanced), `merlon_ring(add,
+                                            ...)` (merlon boxes round a rectangle's edges) (2026-12-21)
+                                            2026-12-21 (refactor, outputs byte-identical): `onion_h` IS shapes.onion_height (one
+                                            formula); `door(at, w, h, head, glass=False)` -- glass=None writes no glass key --
+                                            used by dendera, zwinger, aurea, st_pauls (crown at h: h - w/2), angkor_wat,
+                                            imam_mosque, tikal, ur, chichen_itza, dome_of_the_rock, great_wall, neuschwanstein,
+                                            sheikh_zayed; `parts, build, add = parts_build()` (Doc's add: a name given twice
+                                            raises) in place of each script's own add(n, d); `write_json(rel, obj, indent=1,
+                                            ensure_ascii=True)` for every `open(join(ROOT, ..)).write(json.dumps(..))`;
+                                            `write_component(name, doc)` (thai, javanese)
+    doric.py      (a library)               the DORIC FRIEZE as a kit (2026-12-22, Brandenburg Gate): `triglyph_axes(cols, per_bay)` -- the
+                                            triglyphs over a row of columns, any number of bays between two (the gate's 4 over its middle
+                                            passage, 3 over the others), `doric_frieze(D, prefix, runs, ...)` -- each triglyph carved
+                                            (plate, three glyphs, cap; or one block, `glyphs=False`), taenia, regulae, guttae, mutules --
+                                            and `doric_entablature(D, prefix, x0, x1, z0, z1, y, ...)` (architrave, frieze, cornice with
+                                            its cyma, the frieze on the faces named); the metopes are the frieze's face, painted by a tile
+                                            of eight (greekgen.py `brandenburg-metopes`, `metopes-*`) whose bay joints fall on the triglyphs
+    quadriga.py   (a library)               the QUADRIGA (2026-12-22): `quadriga(D, prefix, x, y, z, S=, yaw=, figure=, standard=)` --
+                                            four riderless components/equestrian horses abreast, the outer pair fanned, draught barrels
+                                            and necks over them, yoke, rising pole, the two-wheeled car, its figure (a `statue`), and
+                                            a standard (wreath, cross, eagle) beside it
+    triumphal.py  (a library)               the ROMAN TRIUMPHAL ARCH as a kit (2026-12-22): `triumphal_arch(D, W, T, Y0, passages, YE, ...)`
+                                            -- the body wall with its passages cut round and LINED (a `coffered-barrel` vault on jamb
+                                            linings: the clear width the passage's own, the lining's feet the imposts), archivolts and
+                                            keystones, columns free-standing on pedestals (or engaged) before pilasters, entablature and
+                                            cornice broken forward over every column, the attic (solid, or hollow with a chamber) with
+                                            its strips, statue plinths, inscription and relief panels, and a newel stair in a shaft in
+                                            an end pier up to the attic; returns the heights and lines to decorate by. `ring_rects`
+                                            (a rectangle as pieces round a hole). Used by constantine.py (arch-of-constantine.json:
+                                            OSM-oriented, its fence, the stair in the west pier); Titus's, Severus's arches would be calls
+    geom.py       (a library)               plan geometry the generators had copies of (2026-12-20): `area2` (shoelace, NOT
+                                            halved) / `area`, `clip` (Sutherland-Hodgman, f >= 0), `inside(x, z, poly)` /
+                                            `inside_pt(p, poly)` (they measure an edge's crossing from opposite ends: not
+                                            interchangeable on an edge), `seg_d`, `arc` (degrees, r3), `rot` / `turned` (r4),
+                                            `wall_line(a, b, t)` (a wall centred on a -> b: L, x, z, yaw) / `wall_line_at`
+                                            (the same by sin/cos of the yaw, r4 -- may differ in the last place), `along`
+    minoan.py     (a library)               the Minoan kit (2026-12-22, knossos): `columns(D, name, pts, H, r)` (red shafts
+                                            narrowing to the foot, black cushion capitals and abacus; returns the shafts/caps/
+                                            bases names), `horns(D, name, places, S)` (horns of consecration), `pithoi(D, name,
+                                            pts, H, R, bands)` (storage jars with rope bands); `python3 minoan.py patterns`
+                                            writes the frescoes (painted/minoan griffins, bull, dolphins, procession, spirals)
+                                            into assets/patterns/painted.json, idempotently
+    stairs.py     (a library)               stair placements (2026-12-20): `flight_foot(foot, d, w)` (a flight by its foot's
+                                            middle and a unit direction), `flight_top(x, z, d, w, L)` (by its top edge's middle,
+                                            d "+x".."-z"), `dogleg(...)` (a dog-leg `staircase` dict), `top_flight(x, z, d,
+                                            y0, y1, w, run, rise)` (the whole `flight` part by its top edge + its length:
+                                            grand_palace, yunding), `flight_way(x, z, way, w)` (placement by the foot and a
+                                            compass way "n"/"s"/"e"/"w": angkor_wat, summer_palace). Each kept to the copied
+                                            arithmetic: converting a script must leave its output byte-identical (cmp it).
+                                            (2026-12-22, chambord) `double_helix(levels, R, r0, a0, landing, ...)`: the
+                                            DOUBLE-HELIX stair -- two `spiral-stair` flights round one open core, B half a
+                                            turn from A, each a whole turn a storey with a landing at every floor of
+                                            `levels`; returns the parts and each flight's exit bearing (leave the floor's
+                                            balustrade open there); checks the headroom under the other flight
+                                            (2026-12-22, djenne) `switchback(flights, rise, run, w, gap, depth, at)`: a
+                                            stair tower's SWITCHBACK -- one `staircase` of flights going back and forth
+                                            on two lanes, a landing across both at each end (the roof stairs of Djenne).
+                                            (2026-12-22, samarra) `outer_spiral(cx, cz, y0, R0, turns, rise, tread, batter, ccw, pitches, strips,
+                                            landing, foot)`: a RAMP WOUND ROUND THE OUTSIDE of a cone (the Malwiya), each turn's wall on the
+                                            turn below, the first turn cut in `foot` pieces so nothing sinks under y0 -> (parts, info: ro/y/t_of/
+                                            xz/core); `spiral_core(info, y0, y1)`: the cone inside as drums under 2 m (so the reach check does
+                                            not read the turns' undersides inside one tall solid as a room)
+                                            (2026-12-23, tokyo_tower) `drifting_spiral(start, d0, y0, y1, target, w, rise, run,
+                                            half, nmin, nmax)`: a square spiral of `flight`s with their own landings whose loop
+                                            follows `target(y)` -- up a leaning lattice leg; returns each flight's placement,
+                                            foot, direction and box
+    sahel.py      (a library)               the SUDANO-SAHELIAN kit (2026-12-22, djenne): `pinnacle` (sugarloaf), `pilaster`
+                                            (an engaged rounded buttress loft running on into its pinnacle; `lean` for a
+                                            battered face), `mud_block` (battered block, soft corners, back upright: a
+                                            tower, gate block, corner buttress), `face_out` (a pilaster's front at y, for
+                                            torons), `egg`. Torons stay kit.torons/toron_part. Used by djenne.py (Timbuktu,
+                                            Mopti, Agadez, San would be calls)
     parts.py      (a library)               the village family's part constructors over places (riverside, harbour, caerphilly):
                                             `at(*pts)`, `box`, `col`, `item`, `marker`, `write_asset` -- one copy, not three;
                                             and (2026-12-01, civic.py) `enclosure`, `opening`, `roof`, `dome`
@@ -409,6 +529,246 @@ scripts write those JSON files under `assets/architecture/`:
                                             porticoes, west gallery + mirador, Sala Regia, Ismail I's tower, Sultana garden,
                                             entrance courts and stair, the water stair's flights to an oratory, the
                                             orchards), the Albercon Arabe, the Silla del Moro; finish + doors
+    wooden.py     (a library)               the Russian North's wooden churches (2026-12-20): `log_frame` (a srub on any plan,
+                                            its log ends at the corners), `bochka` / `bochka_profile` (the keel-shaped barrel
+                                            roof as a `sweep`), `shingle_onion` (drum, skirt ring, aspen-shingled onion,
+                                            eight-pointed cross; one size, many places), `log_fence` (logs on a boulder
+                                            footing under a board roof), `tent` (an octagonal shatyor with its flared skirt), `iconostasis` (2026-12-22: the
+                                            screen of icons in tiers, gilt frame, royal and deacons' doors)
+    kizhi.py      kizhi.json                the Kizhi Pogost on OSM's plan: the Transfiguration (great octagon, two-stepped
+                                            arms, two more octagons, bochkas, 22 domes), the Intercession (crown of 8 + 1),
+                                            the tented bell tower, the log fence with its gate and corner tower; finish
+    machu_picchu.py machu-picchu.json       Machu Picchu on OSM's footprints: the saddle on its cliff and flank terraces, the
+                                            plaza, the eastern sector's step, the south rising in terraces to the gate and
+                                            the Guardhouse, ~90 gabled houses on their platforms (7 thatched), the Sacred
+                                            Plaza's temples, the Torreon on its rock, the Intihuatana hill, Huayna Picchu
+    great_wall.py great-wall.json           the Great Wall at Badaling on its OSM line (2026-12-22): 2.6 km on `curtain.py`
+                                            (battered outer face, yuqiang, treads where steep, stepped merlons with shot
+                                            holes) from the south section past the pass fortress (both gates, stairs up from
+                                            its court) up the north section to North Tower 8 and round the loop to North
+                                            Tower 12; fourteen dilou (hollow storey, arched windows, stair to the battlemented
+                                            roof, two guard houses); the ground from an SRTM extract (osm/great-wall-dem.json);
+                                            beacon tower; finish. GW_CHECK=s0,s1 writes a stretch alone for the reach check
+    registan.py   registan.json             the Registan, Samarkand, on its OSM plan (2026-12-22): Ulugh Beg, Sher-Dor and
+                                            Tilya-Kori each a timurid.py `madrasa` (pishtaq, vestibule, wing halls, hujra
+                                            ranges round the court, iwans on the axes, minarets -- Ulugh Beg's NE and
+                                            Sher-Dor's leaning), Sher-Dor's melon domes and its tigers, deer and suns as
+                                            swept panels, Tilya-Kori's mosque gilded inside (kundal) under its ribbed dome
+                                            (hollow drum, squinch decks, mihrab, minbar); paved square, steps, terrace; finish
+    timurid.py    (a library)               TIMURID/SHAYBANID pieces (2026-12-22, registan): `Frame`, `pointed_outline`/
+                                            `pointed_band` (sweep profiles), `panel` (flat figure proud of a face), `pishtaq`
+                                            (portal frame + iwan, blind or with its door, muqarnas, alfiz, arch band, the
+                                            tunnel's closing wall), `melon_dome` (kit.ribbed_dome + kufic girdle),
+                                            `bannai_minaret` (tapering shaft, inscription bands, muqarnas gallery, lantern;
+                                            `lean`), `guldasta`, `band_polygon` (a range's mitred band), `niche_frame` (a niche's
+                                            tiled frame + spandrels as one outline), `madrasa` (the whole court
+                                            building from a dict: paving under it all, cells on a plinth, the facade
+                                            niches framed)
+    chasovnya.py  village/chasovnya.json    the village chapel (was hand-written): its log ends and shingle onion from wooden.py
+    wild_goose_pagoda.py wild-goose-pagoda.json  the Giant Wild Goose Pagoda, Xi'an: seven square brick storeys with pilaster
+                                            bays, arched doorways, corbelled brick eaves, pyramid + finial, platform and stair
+    shwedagon.py  shwedagon.json            the Shwedagon, Yangon: square and octagonal terraces, the turned profile (bell,
+                                            bands, alms bowl, petals, banana bud) as one `loft`, the hti, 64 small stupas
+    hawa_mahal.py hawa-mahal.json           the Hawa Mahal, Jaipur: five storeys stepping in, ~900 jharokha windows on
+                                            octagonal oriels with domed caps, chhatris on the crown
+    brihadisvara.py  brihadisvara.json      the Brihadisvara, Thanjavur, on OSM's plan (2026-12-24): the vimana's walls, ambulatories, stair and hollow as one `Solid`, its
+                                            pavilions as instanced pieces in stepped sizes, two gopuras, the cloister, seven shrines (`shrine`); chola_carve.py its figures,
+                                            brihadisvara_paint.py its murals, signs and finish
+    konark.py        konark.json            the Sun Temple of Konark complete as about 1250, on the ASI's plan and OSM's (2026-12-25): placing and text; konark_kit.py the Kalinga
+                                            temple's parts (ribbed plans, mouldings, pidha and rekha roofs, wheel), konark_carve.py its figures, konark_paint.py friezes and finish
+    matsumoto.py     matsumoto.json         Matsumoto Castle, on the measured drawings of the 1930s and OSM's plan (2026-12-25): the five linked buildings and their rooms; matsumoto_kit.py
+                                            the parts of a Japanese keep (storey walls, pent roofs, gables, lattices, loops), matsumoto_site.py stone bases, moat, garden, gates and finish
+    pena.py          pena-palace.json       Pena Palace, Sintra, on the plans of a Porto thesis and OSM (2026-12-25): New Palace, monastery, chapel, terraces, wall walk, rooms of 1910;
+                                            pena_kit.py masonry, pena_palace.py New Palace, pena_old.py monastery, pena_site.py terraces and hill, pena_rooms.py furnishing, pena_paint.py finish
+    st_sophia_kyiv.py  st-sophia-kyiv.json  Saint Sophia's, Kyiv, on the measured plans (2026-12-25): every line of piers a wall with the arches of two storeys cut in it
+                                            (`seg`), equal ones one part; thirteen domes under their Baroque caps (`pear`), six more, the bell tower and the yard on
+                                            OSM's plan; st_sophia_kyiv_paint.py its mosaics, frescoes, opus mixtum and iron floor; st_sophia_kyiv_baroque.py its stucco, gables, pear domes, bells and the Zaborovsky gate
+    meshkit.py    (a library)               `Solid` (boxes added and cut, drawn as one closed skin), `Mesh` (boxes, lathed rings, plates), `band` (a moulding round
+                                            a contour), `thin` (a figure's triangles brought down to a number)
+    meenakshi.py  meenakshi.json            the Meenakshi Temple, Madurai: four gopurams (granite base, nine figure storeys,
+                                            painted figures on the ledges, barrel crown, kalashas), the compound wall, the
+                                            Golden Lotus Tank with steps, corridor and lotus, the gilded vimana
+    chrysler.py   chrysler-building.json    the Chrysler Building, New York: setbacks to a notched shaft, hubcap frieze and
+                                            radiator caps, eagles, the stainless crown (seven tiers of `arch_outline` arches,
+                                            triangular windows swept as rotated profiles), the needle
+    sydney_opera.py sydney-opera-house.json the Sydney Opera House: red granite podium, Monumental Steps, the two halls' and
+                                            the restaurant's shells as `loft`s whose undersides slope from the tip to the
+                                            podium (the glass walls, finished by `facing`), the harbour
+    burj_khalifa.py burj-khalifa.json       the Burj Khalifa, Dubai, at its true 828 m: a hexagonal core, three wings set back
+                                            27 times in a spiral, the narrowing core and spire, curtain-wall pattern
+    brasilia_cathedral.py brasilia-cathedral.json  Niemeyer's cathedral: sixteen boomerang ribs (one `loft` with its sections'
+                                            middles on the curve, turned 16 times), glass of revolution, pool, ramp, bell
+                                            tower, evangelists, baptistery
+    atomium.py    atomium.json              the Atomium, Brussels: nine spheres on a body-centred cube stood on a corner, the
+                                            tubes as `sweep`s (section drawn 1/cos(slope) tall to come out round), bipods
+    gateway_arch.py gateway-arch.json       the Gateway Arch, St Louis: the published weighted catenary, its equilateral
+                                            section as `loft`s of exponent 1 with one half left out (a triangle) -- legs
+                                            sliced level, the top sliced upright
+    teotihuacan.py teotihuacan.json         Teotihuacan on its OSM survey and DEM (2026-12-22, rebuilt): the Avenue of the Dead 2.3 km
+                                            (the gentle rise north, six sunken plazas between cross walls), 66 surveyed platforms with
+                                            stairs to the avenue or the Moon's plaza (a stair turns to a free side where another stands in
+                                            its way), the Sun (five talud bodies, Adosada, the stair double on the first body), the Moon
+                                            (four bodies, adosada stepping out with its stair, the summit stair), Quetzalpapalotl's patio,
+                                            the Ciudadela (four platforms, 15 small pyramids, altar), the Temple of the Feathered Serpent
+                                            with its west front's heads and the later Adosada; compounds as walled plinths
+    mesoamerica.py (a library)              Teotihuacan's pieces (2026-12-22): frame/yaw_facing (a piece's front, local +z), tt_stack (a
+                                            TALUD-TABLERO platform: crepidoma core + the tableros' frames; returns the top and its inset),
+                                            stair (a steep stair up a platform's front with alfardas and dados, from its top edge down to
+                                            wherever its steps reach), talud_bodies (a stepped pyramid of battered bodies and terraces),
+                                            serpent_head (the Feathered Serpent's head in its feather collar), war_headdress (Cipactli)
+    hassan_ii.py  hassan-ii-mosque.json     the Hassan II Mosque, Casablanca, on its OSM survey and 3D parts (2026-12-22): the platform
+                                            on the coastline (sea N, W and the cove; parapet, breakwater), the prayer hall 204 x 102 (doors
+                                            under alfiz and canopy, windows, eave at 27, raised middle to 40, green skirt to 50, the
+                                            sliding roof to 60 between its silver rail bays); inside the middle nave's arcades, the
+                                            women's mezzanines on screened arcades with stairs, cedar ceilings, chandeliers, the
+                                            mihrab chamber; the ablution hall below (lotus fountains, stair from the court); the
+                                            minaret at 45 degrees (panels, sebka, bands, terrace + stepped merlons at 172, lantern,
+                                            dome, jamur; a lift in its core to the lantern); the court's galleries and pavilions;
+                                            the half-round madrasa; the esplanade's wings, covered walks and fountains
+    maghreb.py    (a library)               the MOROCCAN kit (2026-12-22, hassan_ii): `brise` (the pointed horseshoe head: profiles.js
+                                            `pointed` + `over`), `brise_crown`, `brise_outline`/`brise_band` (sweep profiles), `Face`/
+                                            `face_on` (a face's frame), `portal` (alfiz, voussoirs, zellige spandrels, cedar beam and
+                                            green-tiled canopy; bronze leaf if blind), `sebka` (raised lozenges), `sebka_net` (the
+                                            interlaced net as chevron strands), `tiled_eave`, `stepped_merlons` (three tiers and a
+                                            pointed cap), `lotus_fountain`, `riwaq` (court gallery: arcade, back wall with doors
+                                            and blind arches, deck, hip roof), `colonnade` (a covered walk along a polyline)
+    secession.py  secession-building.json   the Secession, Vienna, on its OSM outline (2026-12-22): entrance block between four pylons,
+                                            the openwork laurel dome (2,500 leaves, 311 berries), motto and VER SACRUM, Gorgons, owls,
+                                            wreath-bearers, laurel trees and garlands, turtle bowls, Mark Antony; vestibule, wing rooms,
+                                            top-lit hall, transverse hall, stair to the basement and the Beethoven Frieze room
+    jugendstil.py (a library)               Secession / Art Nouveau ornament: Jugendstil capitals (lettering), laurel Leaves on faces,
+                                            laurel_tree, festoon, leaf_band, owl, gorgon, wreath_bearer, frieze_figure, leaf_dome
+                                            (openwork leaf sphere on an iron frame), turtle_bowl
+                                            (a `bars` frame and leaf clusters), the inscription and the glass-roofed hall
+    escorial.py   el-escorial.json          El Escorial: the gridiron of granite ranges, corner towers with slate spires,
+                                            frontispiece, basilica front, towers and dome on its drum, the king's palace
+    palace_culture.py palace-of-culture.json  the Palace of Culture and Science, Warsaw: stepped cross-plan stages with
+                                            crenellated attics and pinnacles, clock, spire to 237 m, the lower wings
+    lalibela.py   bete-giyorgis.json        Bete Giyorgis, Lalibela (OSM outline, 12.4 m cross, 12 m high): the monolith below grade
+                                            (y 0 the rim, `site.dig`) in its 22 m pit cut from six rock blocks, caves in the walls;
+                                            the trench from the west (two flights, a landing, a tunnel); stepped plinth, doors,
+                                            Aksumite frames with monkey heads, ogee windows, nested roof crosses; inside the
+                                            cross hall, crossing arches, the sanctuary under its carved dome
+    golden_gate.py golden-gate-bridge.json  the Golden Gate Bridge (2026-12-21): 1280 m main span, two Art Deco towers (fluted legs stepping in
+                                            at four portal struts, stepped opening heads, X-bracing under the deck), the main cables as `sweep`s
+                                            (parabola + side-span sag, sharp at the saddles), hangers every 15.2 m, Warren stiffening trusses,
+                                            pylons, anchorages, Fort Point and its steel arch, the headlands as `terrain`s; International Orange
+    djoser.py     djoser.json               the Step Pyramid of Djoser on OSM's plan (2026-12-22, frame turned -3.84 deg square to the enclosure):
+                                            six battered steps (arrises chamfered), coursing ledges, casing patches, scree heaps + talus; Lauer's restored SE stretch as a `palace_facade`
+                                            (bastions every 6.4 m, niches, false doors, the true gate's 1.05 m passage), the rest ruined courses; colonnade of
+                                            40 reeded columns on tongue walls, clerestory, log ceiling, transverse hall; South Court (altar, B
+                                            markers), South Tomb + panelled chapel wall under 65 cobras; Heb-Sed court (13 + 12 dummy chapels,
+                                            dais), Temple T; Houses of the South/North with lotus/papyrus columns in their courts' recesses;
+                                            mortuary temple, the north entrance trench to 3.4 m (`site.dig`), the serdab with eye holes + statue
+    egypt.py      (a library)               Egyptian pieces: `palace_facade` (niched serekh panelling, false doors, a true gate) and `side_box`/
+                                            `boxes` (axis-aligned boxes grouped into instanced parts), `reed_plan`, `papyrus_plan`, `umbel`, `bud`,
+                                            `uraeus` (cobra loft), `curved_top` (a shrine front's segmental outline for a `screen`)
+    karnak.py     karnak.json               Karnak's main axis: `pylon()` (battered towers, torus + cavetto `loft` cornice, leaning flagpole-niche
+                                            lofts, gate; ruined heights), `column_kind()` (open/closed papyrus: base, swelling shaft, bands,
+                                            capital loft, abacus), the Great Hypostyle Hall (134 columns, clerestory grilles, architraves, the
+                                            roof's remains), Great Court (Taharqa's column), criosphinx avenue (lofts + kit.horn_loft), obelisks,
+                                            Sacred Lake (ground cut round it by kit.tiles)
+    tokyo_tower.py tokyo-tower.json         Tokyo Tower (2026-12-23 arch pass): OSM plan and widths (frame turned to the tower's faces, the
+                                            south leg +x +z), the lattice as `bars` from lattice.py (patterns by height: x2 / xh / x / k),
+                                            grouped by paint band (orange to the Main Deck, seven bands over it), arches and belt, FootTown
+                                            (OSM outline, four storeys, stairwell), the outdoor stair (stairs.drifting_spiral up the south
+                                            leg, the lattice kept clear of it: lattice.clear_of), three lifts to the Main Deck and one to the
+                                            Top Deck (`elevator` markers; walled at the stops, caged between), both decks walked
+    lattice.py    (a library)               LATTICE TOWERS (2026-12-23, tokyo_tower): `table(rows)` (a smooth half-width profile),
+                                            `stations(y0, y1, step, fixed)` (panel heights landing on fixed cuts), `square(...)`,
+                                            `lattice(secs, pattern, faces, struts, top, bottom)` -> {"chord", "strut", "brace"} lines
+                                            for `bars` (patterns x, xh, x2, n, k, w, none; or a function of panel and height),
+                                            `clear_of(lines, boxes, w)` (members off a stair's way), `band_of(bands, y)`
+    christ_redeemer.py christ-the-redeemer.json  Christ the Redeemer: the figure in `loft`s (robe, surface folds placed on its superellipse, cord,
+                                            arms with hanging sleeve drapes via `b2`, mantle, head, hair), the stepped pedestal, the platform on
+                                            Corcovado's granite top (a `loft`)
+    samarra.py    samarra.json              the Great Mosque of Samarra as it stands (2026-12-22 rework, OSM-checked): the 240 x 156 m brick
+                                            enclosure as `wall` bays between 44 half-round towers (on every third pier line on the qibla side), the
+                                            16 doors (6 E, 5 W, 3 N, 2 by the mihrab) and 28 windows (24 on the qibla side, one an aisle), the mihrab
+                                            recess + projection + marble columns, the 464 pier traces, the ziyada bank (376 x 444); the MALWIYA:
+                                            a 38 m panelled socle, `stairs.outer_spiral` (5 turns anticlockwise, 33 m across at the foot, turns
+                                            11 -> 6 m high), its cone as `spiral_core` drums, the top storey, the 8-arched pavilion (`ring`) with a
+                                            spiral stair to the top platform at 52 m -- all walked to (accesscheck CELL=.5)
+    epidaurus.py  epidaurus.json            the Theatre of Epidaurus: 55 rows as arc `sweep`s (34 + 21, the diazoma), proedria, 13 + 23 stairways,
+                                            the hill a `terrain` carved to the seats' heights, the analemmata as `screen`s on the radial lines,
+                                            the round orchestra, the skene's foundations, the two parodos gateways
+    krak.py                                 Krak des Chevaliers about 1271 (osm/krak-des-chevaliers.json, -dem.json): curtain.py's ward in two skins, vaulted ranges swept along their lines with open eyes, towers on any plan (2026-12-24)
+    great_zimbabwe.py                       Great Zimbabwe in the 14th century (osm/great-zimbabwe.json, -dem.json): White's 1903 plan fitted to OSM's outline (`G`), Hall's hill plan (`H`); `stone` any dry wall with gates, `house` instanced daga houses, `boulder` drawn back from the ways; also writes its two patterns, finish and doors (2026-12-24)
+    guggenheim_bilbao.py                    the Guggenheim Museum Bilbao (osm/guggenheim-bilbao.json): one `Loft` through guide curves makes every titanium petal, sail, canopy and Serra plate; `door()` cuts each wall it passes through and sets its marker (2026-12-25)
+    elbphilharmonie.py                      the Elbphilharmonie (osm/elbphilharmonie.json; elbphilharmonie_kit.py): `Region` plans of convex cells with holes, `Terrace` a hall's rows, soffit, parapet and seats behind any line; five kinds of pane in five tints; `fit_roof` eight hollow sails through the surveyed peaks (2026-12-25)
+    carcassonne.py carcassonne.json         the Cite of Carcassonne ON ITS OSM PLAN, built on curtain.py (2026-12-22): both rings on their true
+                                            shield-shaped lines (the towers' bumps stripped off the survey's line), 45 surveyed towers at their
+                                            own places and sizes -- D towers with slate (Gallo-Roman north front: tile) cones on the inner ring,
+                                            open-gorge half drums and a few closed ones on the outer -- walks continuous through every tower,
+                                            flights from the town and the lists, newel stairs; the Porte Narbonnaise (prowed twin towers and
+                                            gate block), its barbican's half moon, the Porte d'Aude, the Chateau Comtal (curtain from the town
+                                            wall round to it, its towers, gate, hoardings, moat, bridge, its barbican), the caponniere
+                                            down the west slope to the Grande Barbacane's stump, the Tour Pinte, the square Treseau, Saint-Nazaire on its cross plan, 199 houses on their surveyed footprints (`sweep`
+                                            `paths`), the town's platform over the lists, the hill (two `terrain`s)
+    curtain.py    (a library)               THE CURTAIN: a fortification along any line -- closed or open, concave, on sloping ground -- written
+                                            as the engine's own parts: the wall swept with its walk (walked) and breastwork, merlons as one shared
+                                            box part; towers round / D / square / open-gorge, the walk through each by doors at its height, floors,
+                                            newel stairs through wells, loops, cone / low / pyramid / deck tops, plinths; `gate` (a passage with the
+                                            walk over it), `gatehouse` (a block between two towers), `flight` / `flights_auto` (stairs up the inner
+                                            face), `hoard` (timber hoardings); a curtain may end in another's tower (`start`/`end`). docs/arch.md
+    golden_temple.py golden-temple.json     the Golden Temple, Amritsar: the pool and parikrama, the causeway and its lamps, the sanctum (marble
+                                            and pietra dura below, gilt above, corner chhatris as `component`s, ribbed onion dome, kalash), the
+                                            Darshani Deori, the Akal Takht's five storeys, Nishan Sahibs, bungas, the clock-tower gate
+    hatshepsut.py hatshepsut.json           Hatshepsut's temple at Deir el-Bahari: the cliff bay a `terrain`, three terraces with colonnaded
+                                            porticoes, the ramps (sloped `prism`s) with lions, the Hathor and Anubis chapels, the 22 Osiride
+                                            `statue`s with wrapping `loft`s, falcons, the upper court and sanctuary, Mentuhotep's ruin beside
+    mausoleum.py  mausoleum-halicarnassus.json  the Mausoleum at Halicarnassus (Jeppesen's reconstruction, Waywell's sculpture; rev.
+                                            2026-12-22): the 242 x 105 m terrace, its east propylon; the podium in three tiers over the
+                                            38.5 x 32.5 m cutting, centauromachy and Amazonomachy friezes (greekgen.py `mausoleum-*`),
+                                            battle groups, corner horsemen and the hunt on its ledges; 36 Ionic columns with dentils,
+                                            portrait `statue`s between, the chariot frieze on the cella, coffered ceilings; the 24-step
+                                            pyramid (one `crepidoma`), 36 lions at its foot; quadriga.py with Mausolus and Artemisia; the
+                                            western stair (site.dig), passage and burial chamber with the sarcophagus
+    hellenistic.py (a library)              HELLENISTIC MONUMENT PIECES (2026-12-22): `stepped_roof` (a stepped pyramid roof as one
+                                            crepidoma), `frieze_band` (a frieze slab and fillets on each face of a block, for a finish's
+                                            relief painting), `marble_figure` (statue-group figures in lofts, instanced: warrior, amazon,
+                                            fallen, hunter, rider, draped, archer), `lion_standing`, `boar`
+    colossus.py   colossus-of-rhodes.json   the Colossus of Rhodes (one reconstruction: beside the harbour mouth, not astride): the bronze
+                                            Helios `statue` with torch on a stepped marble pedestal, crown rays by `spike_loft`, moles, walls,
+                                            towers (`merlon_ring`), triremes and merchantmen
+    pharos.py     pharos-of-alexandria.json  the Pharos of Alexandria after Thiersch (1909) and Ibn al-Shaykh (2026-12-22): the island's tip,
+                                            reef rocks, breakwater (components/mole), landing steps, the enclosure (corner towers, gate),
+                                            the ramp on arches to the door; the square stage a battered SHELL (`sweep` `sharp`, plumb
+                                            inside) with the RAMP for pack animals wound 5.5 times round the core (one sharp `sweep`,
+                                            level corner landings, 1:7.2) to the terrace; Tritons (hellenistic.marble_figure "triton"),
+                                            the dedication's letters; the octagon (enclosure, windows) and the drum each with a spiral;
+                                            the lantern (8 columns, hearth, fire, bronze mirror), cupola, Zeus Soter
+    kailasa.py    kailasa.json              the Kailasa temple, Ellora (reworked 2026-12-22 on OSM's 84.6 x 45.6 m pit): the hill a `terrain`
+                                            holed over the rock band round the court; the band as `kit.tiles` boxes round the cut chambers
+                                            (galleries on three sides, the back one in two storeys, the Lankeshvara over the north gallery,
+                                            the river goddesses' shrine, the rock-cut stairs) and above them the lava BEDS as U-shaped
+                                            prisms with ragged faces stepping back; the gopura (passage, upper storey, hara, shala crown) in
+                                            the screen; bridges, Nandi mandapa (Nandi), dhvajastambhas, court elephants; the plinth borne by
+                                            half elephants and lions, flank stairs to the terrace; porch, 16-pillar mandapa (roof lotus and
+                                            lions), antarala, sanctum with the linga, the vimana (dravida.vimana), five subshrines
+    dravida.py    (a library)               DRAVIDIAN parts (2026-12-22, kailasa; for meenakshi, Shore Temple, Brihadishvara), all instanced by
+                                            placements: `kudu` (horseshoe dormer + its hollow), `kuta` (square aedicule, kapota, square/
+                                            octagonal/round domed roof, finial), `shala` (barrel-roofed aedicule, kudu gables, ridge pots),
+                                            `hara` (kutas on the corners, shalas along the sides, the link wall), `pilasters` (round a block,
+                                            skip a doorway), `pillar` (base, square shaft, band, cushion capital, abacus, bracket; `lite`: square cushion; `octagonal`: square-to-octagon shaft, cross bracket),
+                                            `adhishthana` (moulded base), `vimana` (talas in haras, griva, octagonal/square/round shikhara
+                                            with four gabled nasis, a cap about the griva's width, flat lotus, stupi; `hollow` haras with kudu hollows);
+                                            beasts: `elephant` (in the round or `half` out of a frieze, the rock left between its legs), `lion`
+                                            (seated vyala), `nandi` (recumbent bull)
+    knossos.py    knossos.json              the Palace of Knossos: central and west courts, kouloures, the West Magazines and pithoi, the
+                                            rooms in ruin as quantized wall `box`es, Evans's rebuildings (north bastion with the bull relief,
+                                            the Throne Room's upper hall, the South Propylaeum, the east wing and Grand Staircase), Minoan
+                                            columns tapering downward (`columns()`), horns of consecration (`horns()` from `horn_loft`)
+    rushmore.py   mount-rushmore.json       Mount Rushmore: the mountain a `terrain` with the carved face and the talus, four heads by
+                                            `head()` -- a mass `loft` with features laid on as `blob_loft`s (brow, eyes and pupils, cheeks,
+                                            nose, lips, chin, ears, hair), Washington's collar, Jefferson leaned, Roosevelt's spectacles
+                                            (closed `sweep`s) and moustache, Lincoln's beard -- boulders, ponderosa pines
+    cliff_palace.py cliff-palace.json       Cliff Palace, Mesa Verde: the alcove a half dome cut in the cliff as stacked `prism` slabs, the
+                                            overhang and mesa, the floor a `terrain` with the 23 kivas as holes (each a `ring` with pilasters),
+                                            ~150 rooms as blocks of 1-4 storeys stepping up to the back, T doorways, vigas, the Square and
+                                            Round Towers, ledge rooms, pinyon and juniper
+    venetian.py   (a library)               Venetian Gothic parts: arcade() (columns, ogee/pointed arches; quatre={'ring': True} -> lace(): pierced
+                                            tracery of rings and quatrefoils, open balustrade), merlons, rope corners, balcony-windows, covered_bridge (doges_palace.py)
 
 To look at a building's statues in the lab, `arch_lab.html?statues=1` draws its `statue` markers (without them it leaves them out).
 

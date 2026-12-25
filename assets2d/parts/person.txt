@@ -1,0 +1,512 @@
+# PEOPLE. A person stands facing us, about 200 units high, the origin between the feet on the ground (y up is minus).
+#
+#   baker : person "Baker"   skin skin2
+#     hair: hair-short hair_brown          the hair (hair-*), on the head
+#     top: jacket cloth                    what covers the chest; `cloth` also colours the sleeves
+#     over: apron cream                    over it
+#     beard: beard   specs: glasses   hat: chef-hat      places on the head kept free for these
+#     arm-r raise 40 bend 70               an arm: its shoulder and elbow
+#       hand.held: mop at 0,5              a thing in the hand
+#
+# Arms: `arm-l` is on the picture's left, `arm-r` on its right. raise: the upper arm away from hanging (0 down, 90 level,
+# 180 up); bend: the forearm from there, inward (0 straight; 90 raise 0: across the belly -- then `over top`).
+
+person : group
+  @stand
+  with skin skin2, cloth blue, lower navy, shoes black, hairs hair_brown, tall 1, girth 1, sleeve cloth
+  point waist 0,-96
+  point neck 0,-147
+  legs: trousers lower girth
+  arm-l: arm at -21*girth,-139 flip
+  arm-r: arm at 21*girth,-139
+  neckline: box 14,18 skin-8 round 4 at 0,-148
+  top: shirt cloth girth
+  head: head at 0,-151
+  beard: none at 0,-151
+  hair: hair-short hairs at 0,-151
+  specs: none at 0,-151
+  hat: none at 0,-151
+# ---- the head: origin at the chin's foot (the neck), 44 high
+head : group
+  with skin skin2, iris black, smile 1, worry 0, brows hair_brown, lip lip      # worry: the brows' inner ends up (sad), below 0 down (angry)
+  ear: oval 4.5,6 skin-6 at 18.5,-23 mirror
+  skull: blob 0,-46 13,-43 19,-31 18,-17 10,-5 0,-2 both skin
+  cheek: oval 4,2.6 rose+25 edge none fade .3 at 11,-14 mirror
+  eyes: eye 2.5 at 7.5,-23 mirror
+  brow: line 4,-30-worry 8,-31 12,-29.5+worry brows-15 1.6 mirror
+  nose: line -1.5,-17 1.5,-15.8 2.5,-17.5 skin-32 1.4
+  mouth: line -5,-10-smile*1.4 0,-9.5+smile*.6 5,-10-smile*1.4 lip-25 1.8
+# hair, each laid on the head from the same origin
+child : person                                       # a big head on a small body
+  head size 1.3
+  hair size 1.3
+  hat size 1.3
+  specs size 1.3
+  size .7
+hair-short : group
+  with color hair_brown
+  cap: blob 0,-52 14,-49 21,-37 20,-25! 17,-31 13,-38 4,-36 -6,-39 -15,-34 -18,-25! -21,-37 -14,-49 color
+hair-bald : group
+  with color hair_grey
+  side: blob 16,-37 21,-32 21,-20 17,-21! 17,-28 color mirror
+hair-long : group
+  with color hair_brown
+  back: blob 0,-53 16,-50 24,-34 25,-10 21,8 12,8! 14,-10! both color-12 under head
+  cap: blob 0,-53 15,-49 22,-36 23,-14 19,-2 17,-22 12,-36! 0,-40! -12,-36! -17,-22 -19,-2 -23,-14 -22,-36 -15,-49 color
+hair-bun : group
+  with color hair_grey
+  bun: oval 9,8 color at 0,-55
+  cap: blob 0,-52 14,-49 21,-37 20,-24! 15,-35 0,-43! both color
+hair-curly : group
+  with color hair_black
+  cap: blob 0,-52 15,-49 23,-36 22,-22! 17,-30 11,-38 0,-36 both color scallop 3,14
+hair-bob : group
+  with color hair_red
+  cap: blob 0,-53 15,-50 24,-35 24,-14 17,-8 17,-24 10,-37! -3,-39 -13,-35! -17,-24 -17,-8 -24,-14 -24,-35 -15,-50 color
+hair-tails : group                                   # two bunches, a girl's
+  with color hair_blond, tie red
+  tail: blob 0,0 9,-4 13,8 8,22 2,14 color at 19,-34 mirror
+  knot: oval 3.4 tie at 20,-33 mirror
+  cap: blob 0,-52 14,-49 21,-37 20,-25! 14,-36 0,-41! both color
+beard : group
+  with color hair_grey, len 14
+  hair: blob 0,-13 8,-14 14,-19 17.5,-28! 20,-15 12,len-14 0,len-9 both color
+  mouth: line -4,-10.5 0,-9 4,-10.5 lip-20 2
+  tash: blob 0,-15 6,-15.5 11,-11 5,-11.5 0,-12.8 both color+10 thick 1.4
+moustache : group
+  with color hair_brown
+  blob 0,-14.5 5,-15.5 11,-10 5,-11 0,-12.5 both color thick 1.4
+glasses : group
+  with color black, fill none
+  lens: ring 6,4.8 color at 7.5,-23 mirror edge none
+  bridge: line -2,-23.5 2,-23.5 color 1.4
+  side: line 13.4,-24 19,-26 color 1.4 mirror
+# ---- the arm: origin at the shoulder, hanging down; its forearm and hand are parts of it
+arm : group
+  with skin skin2, sleeve blue, raise 9, bend 6, wide 15, short 0
+  turn: group turn 0-raise
+    fore: group at 0,29 turn bend
+      hand: hand at 0,27
+      wrist: limb 0,0,wide*.72 0,27,wide*.56 skin
+      cuff: limb 0,0,wide*.92 0,24,wide*.78 sleeve if not(short)
+      point hand 0,31
+    upper: limb 0,0,wide 0,29,wide*.9 sleeve
+hand : group
+  with skin skin2
+  palm: blob 0,-2 5.5,1 6,8 2,12 -4,11 -6,5 -5,0 skin
+  thumb: limb -4,2,4 -6.5,8,3.4 skin
+# ---- what covers the legs; waist at -96, feet at 0
+trousers : group
+  with color navy, shoes black, girth 1
+  shoe: blob -7,0! 8,0! 9,-5 5,-10 -7,-10! shoes at 10*girth,0 mirror
+  leg: poly 1,-94 20*girth,-94 18*girth,-7 3,-7 color mirror
+  hips: poly 20*girth,-98 20*girth,-82 0,-74 both color
+  mark shade: box 6,90 color-18 at 14*girth,-50 on leg
+skirt : group
+  with color navy, shoes black, girth 1, len 46, skin skin2, flare 27
+  shin: limb 0,-56,11 0,-6,7.5 skin at 8,0 mirror
+  shoe: blob -5,0! 7,0! 7,-4 3,-9 -5,-8! shoes at 8,0 mirror
+  hem: poly 18*girth,-98 flare*girth,len-98 0,len-95 both color shaded 14
+gown : skirt                                         # to the ground
+  len 92  flare 34
+# ---- what covers the chest; neck at -147, waist at -96
+shirt : group
+  with color blue, girth 1, open skin2
+  body: blob 9,-147! 25*girth,-140 23*girth,-118 20*girth,-94! both color
+  mark shade: box 9,60 color-16 at 19*girth,-120
+  collar: poly 0,-141 8,-149 11,-144 both color+12 thick 1.6
+jacket : shirt
+  with front white, tie red, buttons 2
+  collar: poly 0,-116 9,-148 both front
+  knot: poly 0,-146 3.4,-143 1.6,-139 3.6,-122 0,-117 both tie thick 1.2 if tied
+  with tied 1
+  lapel: poly 0,-114 9,-149 13,-146 12,-134 both color+7 thick 1.6
+  seam: line 0,-114 0,-95 color-35 1.6
+  button: oval 1.6 color-40 x buttons step 0,8 at 4,-109 edge none
+dress : shirt                                        # with its skirt in one: wears with `legs: skirt`
+  mark belt: box 60,5 color-28 at 0,-97
+coat : group                                         # a long coat, robe, cassock: neck to `hem` above the ground
+  with color navy, girth 1, hem 40, flare 25, open 0
+  body: blob 9,-147! 25*girth,-140 23*girth,-112 flare*girth,0-hem! both color shaded 12
+  seam: line 0,-142 0,0-hem color-35 1.7
+  collar: poly 0,-138 8,-150 12,-145 both color+8 thick 1.6
+apron : group
+  with color cream, bib 1, girth 1, len 58
+  strap: line 8,-146 9,-126 color-12 2.6 mirror if bib
+  bib: poly 12,-128 13,-97 both color if bib round 2
+  skirt: poly 19*girth,-98 20*girth,len-98 both color round 3
+  tie: box 40*girth,3.6 color-14 at 0,-97 edge none
+vest : group                                         # a waistcoat, hi-vis or stab vest over the shirt
+  with color hivis, girth 1, band silver
+  half: poly 3,-104 9,-147 19*girth,-143 21*girth,-94 4,-94 color mirror
+  mark stripe: box 60,5 band at 0,-112 on half
+belt : group
+  with color leather, buckle brass, girth 1
+  box 42*girth,6 color at 0,-96
+  buckle: box 8,7 buckle at 0,-96 thick 1.5
+cape : group
+  with color red, len 100, flare 40
+  back: blob 12,-148! 28,-138 flare,len-148! both color
+# ---- POSES: other kinds for `legs` (running, kicking, kneeling, sitting) -- `legs: legs-posed lower`, then `legs.leg-r raise 50 bend 80`
+# a leg like the arm: raise turns the thigh outward from hanging, bend the shin back inward (minus: further out)
+leg : group
+  with color navy, shoes black, skin skin2, socks none, raise 4, bend 4, wide 17, shorts 0, foot 9
+  turn: group turn 0-raise
+    fore: group at 0,43 turn bend
+      shoe: blob -7,6! foot,6! foot,1 5,-5 -7,-5! shoes at 0,41
+      shin: limb 0,0,wide*.8 0,36,wide*.62 color if not(shorts) flat
+      shin: limb 0,0,wide*.74 0,37,wide*.52 skin if shorts
+      sock: limb 0,12,wide*.76 0,36,wide*.62 socks flat if socks
+    knee: limb 0,0,wide*.86 0,43,wide*.74 skin if shorts
+    thigh: limb 0,0,wide 0,43-shorts*15,wide*(.84+shorts*.2) color
+legs-posed : group                                   # both, each free: the picture's left leg-l, its right leg-r
+  with color navy, shoes black, skin skin2, girth 1, shorts 0, socks none, foot 9
+  leg-l: leg at -10*girth,-89 flip shorts shorts foot foot
+  leg-r: leg at 10*girth,-89 shorts shorts foot foot
+  hips: poly 20*girth,-98 19*girth,-84 0,-78 both color
+legs-sitting : group                                 # sitting, seen from the front: the seat at y -80, the feet at y -30
+  with color navy, shoes black, girth 1
+  shoe: blob -7,0! 8,0! 9,-5 5,-10 -7,-10! shoes at 12*girth,-30 mirror
+  shin: poly 5,-76 21*girth,-76 19*girth,-37 6,-37 color mirror
+  thigh: blob 2,-94 20*girth,-97 24*girth,-84 21*girth,-70 6,-70 2,-80 color mirror
+sportsman : person
+  with socks white, trim white, number " "
+  legs: legs-posed lower shorts 1 socks socks
+  top: jersey cloth trim trim number number
+  arm-l short 1
+  arm-r short 1
+athlete-side : person-side                           # from the side in shirt and shorts
+  leg-far shorts 24
+  leg-near shorts 24
+  arm-far short 1
+  arm-near short 1
+talker-side : person-side                            # head and chest from the side, no arms or legs
+  with gape 0
+  @stand no
+  no leg-far leg-near
+  trunk.arm-near: none
+  trunk.arm-far: none
+  trunk.head gape gape
+pupil : child                                        # with a school bag's straps
+  strap: line 13,-143 15,-104 crimson 5 mirror over top
+listener-one : group                                 # the k-th of them: hair and coat by its number
+  with k 0
+  who: audience crown_c mix(hair_black;hair_red;rnd(k+2)) back_c mix(teal;crimson;rnd(k+4))
+listeners : group                                    # a row of n heads and shoulders from behind, 200 wide
+  one: listener-one x 7 at -108+i*36,0 size .9 k i+start_
+  with start_ 0
+arm-up : arm                                         # the forearm raised beside the body
+  with raise 28, bend -122, held none, lean 0
+  hand.thing: held at 0,6 turn raise-bend+lean behind
+arm-front : arm                                      # the forearm across the belly: write `over top` after it (`over over` with an apron)
+  with raise 14, bend 88, held none, lean 0
+  hand.thing: held at 0,6 turn raise-bend+lean behind
+arm-down : arm                                       # hanging, a load in the hand
+  with raise 14, bend 4, held none, lean 0
+  hand.thing: held at 0,7 turn raise-bend+lean behind
+arm-phone : arm                                      # a telephone at the ear: after it `over hair`
+  with raise 118, bend -106
+  hand.phone: phone-ear at 2,6 turn 215
+arm-sign : arm                                       # a stick held high above the head
+  with raise 150, bend 14, held none
+  hand.thing: held at 0,6 turn raise-bend behind
+arm-carry : arm                                      # a pair of them, over the thing carried: `arm-l over load`
+  with raise 24, bend 62
+palm-out : group                                     # a palm held out from the left, its hollow at the origin
+  with skin skin2, sleeve blue
+  arm: limb -72,34,22 -40,20,20 sleeve
+  cuff: limb -47,23,23 -40,20,23 white flat
+  fingers: limb -12,14,14 12,13,11 33,6,8 skin
+  palm: blob -42,12 -24,4 -6,8 6,16 -6,26 -26,28 -40,28 skin
+  thumb: limb -22,10,10 -8,0,9 4,-3,7 skin
+open-hand : group                                    # the right one of two hands holding something up
+  with skin skin2, sleeve teal
+  sleeve: limb 74,64,34 60,44,32 sleeve flat
+  palm: limb 60,40,28 46,10,24 40,-14,14 skin
+  finger: limb 40,14,14 10,10,12 -2,2,10 skin
+fist-far : group                                     # a fist gripping, its sleeve to the right
+  with skin skin3, sleeve navy
+  sleeve: box 30,24 sleeve at 32,2
+  fist: box 28,30 skin round 9 at 4,0
+  finger: line -8,-7+i*7 4,-7+i*7 skin-24 2 x 3
+cupped-hand : group                                  # a hand from the side, holding something small
+  with skin skin2, sleeve teal
+  sleeve: limb -100,40,34 -66,30,32 sleeve flat
+  wrist: limb -66,30,26 -40,20,26 skin
+  palm: blob -52,2 -36,-12! 36,-12! 52,-18 58,-10 34,24 0,34 -40,34 skin
+  finger: line 6,10+i*7 40-i*6,2+i*7 skin-24 2 x 3
+hand-print : group
+  palm: oval 9,10 rust edge none
+  finger: limb 0,-6,5 (i-1.5)*6.5,-24+abs(i-1.5)*3,4 rust edge none x 4
+  thumb: limb 4,2,5 16,-6,4 rust edge none
+praying-hands : group                                # palms together before the breast; the arms to them
+  with skin skin2, sleeve blue
+  sleeve: limb 24,-134,14 27,-112,14 6,-108,11 sleeve mirror
+  hands: blob 0,-136 5,-128 6,-112 0,-106 both skin
+  seam: line 0,-133 0,-109 skin-35 1.4
+legs-crossed : group                                 # sitting on the ground: the seat at y -96
+  with color navy, shoes black, girth 1
+  shin: limb -30,-72,15 24,-62,12 color
+  thigh: limb 8,-88,20 36,-74,17 color
+  thigh: limb -8,-88,20 -36,-74,17 color
+  shin: limb 32,-70,15 -22,-60,12 color
+  shoe: oval 9,5 shoes at 27,-61 mirror
+suit : person                                        # trousers, jacket and sleeves of one cloth
+  with cloth navy, tie red, lower cloth
+  top: jacket cloth tie tie
+costume : person                                     # a woman's jacket and skirt
+  with cloth navy, blouse white
+  legs: skirt cloth
+  top: jacket cloth front blouse tied 0
+audience : group                                     # a listener from behind: head and shoulders, the origin on the ground
+  with crown_c hair_black, back_c teal
+  body: blob 0,-34 16,-32 25,-18 26,2! both back_c
+  neck: box 12,12 skin3 at 0,-36
+  head: oval 14,17 crown_c at 0,-52
+steps-person : group                                 # a person on a stair of four steps
+  @stand
+  step: box 46,26*(i+1) mix(sky;blue;i/3) x 4 at -72+i*48,-13*(i+1)
+  man: suit size .62 at 26,-78 cloth navy skin skin3 hairs hair_black
+head-box : group                                     # a post in a chart: a head and shoulders in a frame, its top middle at the origin
+  with hot 0
+  frame: box 54,54 mix(white;amber;hot) round 6 at 0,27
+  mark bust: oval 18,14 mix(grey;navy;hot) at 0,52
+  head: oval 9.5,11 mix(silver_grey;skin2;hot) at 0,25
+at-computer : group                                  # somebody at a table behind an open laptop, its back to us
+  @stand
+  with skin skin2, cloth blue, hairs hair_brown, lid silver_grey
+  man: person size .95 at 0,-14 
+    arm-l raise 24 bend 50
+    arm-r raise 24 bend 50
+  table: office-table w 180 at 0,0
+  laptop: box 78,50 lid round 4 at 0,-106
+  foot: box 86,6 lid-14 round 2 at 0,-82
+org-chart : group                                    # who is over whom; in colour the head (`hot 0`) or the lowest left (`hot 1`)
+  with hot 0
+  line: line -72,40! -72,0! 72,0! 72,40! ink 3
+  line: line 0,-74 0,40 ink 3
+  top: head-box at 0,-128 hot not(hot)
+  low: head-box x 3 step 72,0 at -72,40 hot hot*not(i)
+kin-head : view
+  with back cloud, skin skin2, cloth blue, hairs hair_brown
+  disc: oval 34 back
+  chest: blob 0,14 20,18 32,40 0,44 both cloth
+  head: head at 0,23
+  hair: hair-short hairs at 0,23
+kin-him : kin-head
+  cloth teal
+kin-her : kin-head
+  cloth rose
+  hair: hair-long hairs
+kin-old : kin-head
+  cloth olive hairs hair_grey
+  hair: hair-bald hairs
+  tash: moustache hairs at 0,23
+kin-gran : kin-head
+  cloth lilac hairs hair_grey
+  hair: hair-bun hairs
+kin-me : kin-head
+  back gold cloth red
+kin-branch : group                                   # a couple's line and from its middle down to their children, `span` wide
+  with w 80, drop 90, span 0, color slate
+  couple: line -w/2,0 w/2,0 color 4
+  stem: line 0,0 0,drop/2 color 4
+  bar: line -span/2,drop/2 span/2,drop/2 color 4 if span
+  child: line 0,drop/2 0,drop color 4 at -span/2,0
+  child: line 0,drop/2 0,drop color 4 at span/2,0
+kin-up : group                                       # my parents, their brother's family, their parents
+  branch: kin-branch 80 90 110 at 0,-90
+  branch: kin-branch 80 90 0 at 95,0
+  branch: kin-branch 80 90 80 at -95,0
+  grandfather: kin-old at -40,-90
+  grandmother: kin-gran at 40,-90
+  aunt: kin-her cloth amber hairs hair_red at -135,0
+  uncle: kin-him cloth green at -55,0
+  father: kin-him at 55,0
+  mother: kin-her at 135,0
+  cousin-boy: kin-him cloth orange hairs hair_red at -135,90
+  cousin-girl: kin-her cloth violet hairs hair_red at -55,90
+    hair: hair-tails hairs at 0,23
+  me: kin-me at 95,90
+kin-side : group                                     # my brother and sister, whom they married, their children
+  branch: kin-branch 80 90 180 at 0,-90
+  stem: line 0,-45 0,0 slate 4
+  branch: kin-branch 80 90 0 at -130,0
+  branch: kin-branch 80 90 0 at 130,0
+  father: kin-him at -40,-90
+  mother: kin-her at 40,-90
+  sister-in-law: kin-her cloth amber hairs hair_blond at -170,0
+  brother: kin-him cloth green at -90,0
+  me: kin-me at 0,0
+  sister: kin-her at 90,0
+  brother-in-law: kin-him cloth navy hairs hair_black skin skin3 at 170,0
+    beard: beard hairs 8 at 0,23
+  nephew: kin-him cloth orange hairs hair_blond at -130,90
+  niece: kin-her cloth violet hairs hair_black at 130,90
+    hair: hair-tails hairs at 0,23
+kin-down : group                                     # my wife, her parents, our children, whom they married, theirs
+  branch: kin-branch 80 90 0 at 50,-90
+  branch: kin-branch 100 90 130 at 0,0
+  branch: kin-branch 80 90 0 at -105,90
+  branch: kin-branch 80 90 0 at 105,90
+  father-in-law: kin-old cloth navy at 10,-90
+  mother-in-law: kin-gran cloth teal at 90,-90
+  me: kin-me at -50,0
+  wife: kin-her hairs hair_red at 50,0
+  daughter-in-law: kin-her cloth amber hairs hair_black skin skin4 at -145,90
+  son: kin-him cloth green hairs hair_red at -65,90
+  daughter: kin-her at 65,90
+  son-in-law: kin-him cloth navy hairs hair_blond at 145,90
+  grandson: kin-him cloth orange hairs hair_black skin skin3 at -105,180
+  granddaughter: kin-her cloth violet hairs hair_blond at 105,180
+    hair: hair-tails hairs at 0,23
+kin-line : group                                     # four generations, one under another
+  line 0,-180 0,90 slate 4
+  couple: line -40,0 40,0 slate 4 x 3 at 0,-180+i*90
+  great-grandfather: kin-old cloth brown at -40,-180
+    tash: beard hair_grey at 0,23
+  great-grandmother: kin-gran cloth grey hairs white at 40,-180
+    specs: glasses at 0,23
+  grandfather: kin-old at -40,-90
+  grandmother: kin-gran at 40,-90
+  father: kin-him at -40,0
+  mother: kin-her at 40,0
+  me: kin-me at 0,90
+swaddle : group                                      # a baby wrapped up, lying along x, its head at the left
+  with cloth cream, skin skin2
+  wrap: blob -22,-13 4,-14 34,-7 38,3 8,14 -20,13 cloth shaded 12
+  hole: oval 11.5 cloth-14 at -18,0
+  face: oval 8.8 skin at -18,0
+  eye: arc 1.5,2 180 -90 at -18,-3 color skin-60 wide 1.3
+  eye: arc 1.5,2 180 -90 at -18,3.6 color skin-60 wide 1.3
+  mouth: arc 1.2,2 180 -90 at -13.4,0 lip-20 1.4
+  fold: line -6,-12 10,0 28,9 cloth-26 1.5
+robed : person
+  with cloth crimson
+  legs: gown cloth
+  top: coat cloth hem 6 flare 33
+armoured : person                                    # in plate from neck to foot
+  with plume red, surcoat none
+  cloth steel  lower steel  shoes steel-14
+  top.collar none
+  mark ridge: line 0,-146 0,-96 steel-26 1.6 on top.body
+  tasset: poly 1,-100 22,-100 25,-70 6,-72 steel-6 mirror
+  tabard: poly 14,-146 18,-118 20,-54 both surcoat if surcoat
+  knee: oval 8,7 steel+14 at 10,-48 mirror
+  belt: belt
+  pauldron: oval 11,9 steel+10 at 23,-138 mirror
+  hair: none
+  hat: helm plume plume
+  arm-l
+    hand
+      palm steel-20
+      thumb steel-20
+  arm-r
+    hand
+      palm steel-20
+      thumb steel-20
+soldier-kit : person                                 # camouflage, helmet, belt and boots
+  with camo olive-28
+  cloth olive  lower olive  shoes brown-35
+  mark blotch: oval 7,5 camo x 7 at -14+mod(i*13;30),-136+i*6 on top.body edge none
+  legs.leg
+    mark blotch: oval 5,7 olive-28 x 5 at 5+odd(i)*9,-84+i*17 edge none
+  belt: belt black olive-30
+  strap: limb 14,-146,4.4 12,-97,4.4 olive-40 mirror under head
+  pouch: box 10,12 olive-30 at 13,-90 mirror round 2
+  hat: steel-helmet olive-10
+officer-kit : person                                 # dress uniform: peaked cap, tie, belt, epaulettes
+  with trim gold
+  cloth olive-10  lower olive-25
+  top: jacket cloth cream olive-40 buttons 3
+  shoulders: epaulettes trim
+  hat: peaked-cap color cloth band lower badge trim
+coachman : person-side                               # sitting, the reins in both hands, a whip standing by his side; its seat at y -84
+  with whip 1
+  cloth black+10  lower black+10  shoes black
+  leg-near raise 82 bend 70
+  leg-far raise 74 bend 66
+  trunk.arm-near raise 42 bend 44
+  trunk.arm-far raise 54 bend 40
+  trunk.hat: hat-top at 1,-58
+  trunk
+    rein: limb 43,-24 50,-14 56,2 leather 4 under arm-near
+  whip: line 44,-112 62,-196 92,-216 118,-190 walnut 3 under trunk if whip
+runner-side : person-side                            # somebody walking fast, both hands before the body
+  lean 12
+  leg-near raise 34 bend 14
+  leg-far raise -26 bend 30
+  trunk.arm-near raise 34 bend 30
+  trunk.arm-far raise 40 bend 30
+rower : group                                        # somebody sitting in a boat, seen to the waist, both arms forward, one hand over the other; the seat at the origin
+  with cloth red, hairs brown, skin skin2, helm none
+  far-arm: limb 2,-40 12,-47 20,-53 cloth-16 8
+  far-hand: oval 4.2 skin-10 at 21,-55
+  head: oval 10,11 skin at 0,-56
+  hair: sector 12 200 170 hairs at 0,-57
+  cap: sector 12 180 180 helm at 0,-58
+  body: blob -14,0! -13,-36 0,-46 12,-36 14,0! cloth
+  arm: limb -2,-36 12,-24 26,-28 cloth 9
+  hand: oval 4.4 skin at 28,-29
+boatman : person-side                                # standing in a boat, one hand over the other on a pole; `down` its length below the hands, `slant` its lean, `blade` an oar's
+  with wood oak, down 190, slant 6, blade 0
+  lean 4
+  leg-near raise 10
+  leg-far raise -10
+  trunk.arm-far raise 124 bend 6
+  trunk.arm-near raise 58 bend 22
+  trunk
+    pole: group at 49,-50 turn slant under arm-near
+      shaft: limb 0,-50 0,down wood 9
+      blade: leaf blade*2.6,blade wood blunt turn 90 at 0,down-8 if blade
+flyer-hanging : group                                # somebody hanging in a harness under a canopy, the hands up; the shoulders at the origin
+  with cloth red, lower navy, helm white
+  man: person cloth cloth lower lower at 0,56 size .38
+    legs: legs-posed lower
+    hat: hard-hat helm
+    arm-l raise 160 bend 0
+    arm-r raise 160 bend 0
+crowd-head : group
+  with n0 0
+  chest: blob 0,0 22,4 30,40 0,42 both mix(crimson;turquoise;rnd(n0))
+  head: head skin mix(skin1;skin4;rnd(n0+2)) at 0,4
+  hair: hair-short mix(hair_black;hair_blond;rnd(n0+4;0;.8)) at 0,4 if odd(n0)
+  bob: hair-bob mix(hair_red;hair_black;rnd(n0+4)) at 0,4 if not(odd(n0))
+laugh : group                                        # a wide open laughing mouth
+  rim: blob -7.5,0! 0,1 7.5,0! 5,6.5 0,8.6 -5,6.5 wine-20 thick 1
+  mark teeth: box 13,2.6 white at 0,1.4
+  mark tongue: oval 4.4,3 flesh at 0,7.6
+hair-spikes : group                                  # standing on end
+  with color hair_brown
+  cap: blob 0,-50 14,-47 20,-36 19,-25! 14,-37 0,-42! both color teeth 7,17
+# ---- many people in one picture: a person in few shapes, as tall as `person` and standing the same way; `size` 0.6 at most
+person-far : group
+  @stand
+  with skin skin2, cloth blue, sleeve cloth, lower navy, shoes black, hairs hair_brown, bighead 1, sad 0, shorts 0, skirt 0
+  shoe: limb 7,-4,9 15,-4,8 shoes mirror
+  legs: poly 1,-84 4,-5 18,-5 21,-98 0,-98 both lower if not(shorts+skirt)
+    mark gap: line 0,-84 0,0 lower-34 2.4
+  shin: limb 10,-70,14 10,-8,10 skin mirror if shorts+skirt
+  short: poly 0,-70 4,-56 23,-56 21,-98 0,-98 both lower if shorts
+  skirt: poly 19,-98 28,-50 both lower if skirt
+  arm: limb 21,-136,14 28,-112,13 30,-92,11 sleeve mirror
+  fist: oval 5.6 skin at 30,-84 mirror
+  body: blob 9,-148! 25,-140 22,-118 20,-93! both cloth
+    mark shade: box 9,70 cloth-16 at 20,-120
+  head: group at 0,-149 size bighead
+    neck: box 12,12 skin-10 at 0,1 edge none
+    skull: blob 0,-46 14,-43 20,-28 11,-5 0,-1 both skin
+    hair: blob 0,-52 15,-49 22,-36 20,-23! 14,-37 0,-39 both hairs
+    eye: oval 2.8 black at 7.5,-23 mirror edge none
+    mouth: line -5,-11+sad*3 0,-9.6-sad 5,-11+sad*3 skin-50 2
+soldier-far : person-far                             # helmet, belt, a rifle slanting across
+  cloth olive  lower olive  shoes brown-35
+  body
+    mark blotch: oval 7,4.6 olive-26 x 5 at -12+mod(i*13;28),-138+i*9 edge none
+  legs
+    mark blotch: oval 5,6 olive-26 x 4 at -12+odd(i)*23,-78+i*18 edge none
+  belt: box 42,6 olive-36 at 0,-97
+  head.hair: blob 0,-60 17,-55 25,-40 26,-30! 0,-34 both olive-6
+  rifle: limb -32,-84,8 -4,-108,7 48,-154,4 iron-14
+  hold-arm: limb 23,-134,13 20,-112,12 2,-108,10 olive
+  hold-fist: oval 5.6 skin at 0,-108

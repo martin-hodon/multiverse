@@ -1,0 +1,713 @@
+# THE KITCHEN. Kinds: vessel-round, drum, ear-handle, lid-dome, steel-tool, case; plate, bottle, jar, glass (parts/food.txt)
+
+# ---- pots, bowls and jugs
+beer-stein : vessel-round "Beer stein" mix(blue;grey;.6) mouth 42 high 118
+  @stand
+  ear: ear-handle color+8 h 78 out 40 girth 14 at 46,-96 behind
+  body 42,-118! 45,-60 50,0! 30,9 0,11
+    mark band: box 120,5 blue-10 at 0,-104
+    mark band: box 120,5 blue-10 at 0,-14
+    mark diamond: ngon 10 4 blue-10 x 3 step 25,0 at -26,-60
+  no hollow
+  lid: lid-dome tin r 44 h 20 knob_c tin at 0,-118
+  thumb: limb 40,-122 58,-138 tin 8
+bowl : vessel-round "Bowl" beige mouth 78 high 78 fill honey+20 inside_c wax-30
+  @3d items/tableware/bowl
+  @stand
+  body 78,-78! 70,-44 46,-12 26,0! 26,8! 0,11
+    mark band: arc 80,20 200 -10 tomato-10 7 at 0,-46
+    mark band: arc 80,20 200 -10 tomato-10 3 at 0,-34
+cauldron : vessel-round "Cauldron" iron-8 mouth 50 high 100 fill green
+  @note iron pot on three legs over a fire, a bail handle
+  @3d items/tableware/cauldron
+  @stand
+  handle: handle-arch iron-20 w 112 h 76 at 0,-96 behind
+  ear: oval 7 iron-24 at 57,-92 mirror
+  leg: limb 40,-40,12 46,20,8 iron-20 mirror behind
+  body 50,-100! 48,-88 70,-60 58,-20 30,-6 0,-4
+  fire: flame x 3 at (i-1)*24,24 size .8-abs(i-1)*.15 behind
+  bubble: oval 6-i lime x 3 at -10+i*13,-118-odd(i)*9 shine
+colander : vessel-round "Colander" steel+20 mouth 70 high 76
+  @note perforated steel bowl on a foot ring, two handles
+  @stand
+  ear: ring 13,7 steel-8 at 78,-76 mirror behind size 1,.6
+  body 70,-76! 64,-40 40,-12 24,-6! 28,4! 0,10
+    mark hole: oval 2.6 steel-46 edge none x 40 at (mod(i;10)-4.5)*14+odd(floor(i/10))*7,-60+floor(i/10)*14
+cooking-pot : vessel-round "Cooking pot" blue mouth 62 high 92
+  @note enamel pot with two side handles and a lid
+  @3d items/tableware/cooking-pot
+  @stand
+  ear: box 26,10 black round 5 at 68,-84 mirror behind
+  body 62,-92! 62,0! 44,12 0,16
+    mark glint: oval 4 white x 3 at -18+i*8,-52-odd(i)*9 edge none
+  no hollow
+  rim color steel
+  lid: lid-dome blue r 60 h 26 at 0,-93
+saucepan : vessel-round "Saucepan" steel+20 mouth 50 high 78 fill caramel+20
+  @note steel pan, one long handle
+  @stand
+  handle: limb 46,-68,9 72,-76,9 112,-90,15 black behind
+  eye: oval 2.4 grey at 110,-89 edge none
+  body 50,-78! 50,0! 36,9 0,12
+frying-pan : vessel-round "Frying pan" black+12 mouth 74 high 26 dip .32 lip 6 inside_c black+22 gloss 0
+  @3d items/tableware/frying-pan
+  @stand
+  handle: limb 64,-26,10 92,-42,11 124,-60,15 black+6 behind
+  eye: oval 2.4 grey at 122,-59 edge none
+  body 74,-26! 64,2 44,14 0,18
+  glint: oval 16,4 grey at -34,-34 turn -8 edge none fade .36
+wok : vessel-round "Wok" iron mouth 66 high 74 fill rust+10
+  @note round-bottomed carbon steel, a long wooden handle and a helper loop
+  @stand
+  handle: limb 62,-70,9 78,-78,10 120,-100,13 oak behind
+  loop: ring 14,8 iron-24 at -72,-64 behind size 1,.8
+  body 66,-74! 58,-34 30,-4 20,4! 0,8
+  bit: oval 5,2.6 mix(red;lemon;odd(i)) x 5 at -26+i*13,-70+odd(i)*5 thick 1.2
+sieve : vessel-round "Sieve" steel+20 mouth 62 high 62 gloss 0
+  @note mesh bowl on a long handle, a hook on the far rim
+  @stand
+  hook: limb -58,-64 -76,-62 steel-14 7 behind
+  handle: limb 58,-64,8 82,-72,9 124,-88,13 black behind
+  body 62,-62! 52,-24 24,0 0,4
+    mark net: mesh steel-34 12 1.3
+  rim color steel-24
+  hollow color steel+16
+    mark net: mesh steel-30 14 1.2
+mortar-pestle : vessel-round "Mortar and pestle" granite mouth 66 high 92 fill cream-10 lip 8
+  @note granite bowl with a pestle resting in it
+  @3d items/tools/mortar
+  @stand
+  body 66,-92! 58,-40 40,0! 26,9 0,11
+    mark grain: speckle granite+36 40 1.5
+  pestle: limb 4,-84,20 44,-160,26 grey+14
+jug : vessel-round "Jug" ivory mouth 32 high 130 inside_c sand
+  @note a tall glazed jug, bellied, with a pinched pouring lip; the pitcher is the round earthenware one
+  @3d items/tableware/jug
+  @stand
+  ear: ear-handle color h 86 out 34 girth 12 at 34,-114 behind
+  spout: poly -20,-136 -50,-138 -30,-108 color under rim
+  body 32,-130! 36,-100 46,-64 36,-8! 22,2 0,4
+    mark band: arc 60,8 200 -10 blue 7 at 0,-72
+    mark band: arc 60,8 200 -10 blue 3 at 0,-61
+pitcher : vessel-round "Pitcher" terracotta mouth 22 high 122
+  @note round-bellied earthenware with a narrow neck and pinched spout
+  @3d items/tools/pitcher
+  @stand
+  ear: ear-handle color h 62 out 32 girth 10 at 24,-108 behind
+  spout: poly -14,-126 -42,-128 -20,-108 color under rim
+  body 22,-122! 18,-106 34,-80 48,-56 36,-18 24,0! 0,6
+    mark zigzag: line -60+i*12,-56 -54+i*12,-64 -48+i*12,-56 cream 3 x 10
+    mark zigzag: line -60+i*12,-46 -54+i*12,-54 -48+i*12,-46 terracotta-60 3 x 10
+measuring-jug : vessel-round "Measuring jug" glass mouth 50 high 124 inside_c glass+30 gloss 0
+  with full .61, liquid orange+20
+  @note glass jug with scale marks (no numbers), a pour spout
+  @stand
+  ear: ear-handle glass-8 h 84 out 34 girth 13 at 46,-106 behind
+  spout: poly -36,-130 -70,-126 -44,-96 glass under rim
+  body 50,-124! 44,0! 30,7 0,9
+    mark drink: box 120,124*full+12 liquid at 0,6-62*full
+    mark top: oval 44+6*full,10 liquid+24 at 0,-124*full
+    mark light: box 8,150 white at -32,-60 fade .5
+  tick: line 0,0 14-odd(i)*4,1 red 2.4 x 7 step -.6,12 at 14,-98
+mug : vessel-round "Mug" tomato mouth 44 high 104 fill coffee inside_c cream
+  @3d items/tableware/mug
+  @stand
+  ear: ear-handle color h 66 out 38 girth 16 at 44,-84 behind
+  body 44,-104! 44,0! 30,9 0,12
+    mark ring: ring 18,10 color+30 at 0,-50
+cup-saucer : group "Cup and saucer"
+  @stand
+  saucer: plate size .82 at 0,-6
+  cup: vessel-round porcelain mouth 52 high 64 fill coffee at 0,-8
+    ear: ear-handle porcelain h 34 out 26 girth 10 at 46,-54 behind
+    body 52,-64! 46,-34 28,-4 20,2! 0,6
+      mark band: arc 60,10 200 -10 blue 6 at 0,-52
+      mark band: arc 60,10 200 -10 blue 3 at 0,-16
+teapot : vessel-round "Teapot" blue+16 mouth 34 high 98
+  @stand
+  ear: ear-handle color h 68 out 36 girth 13 at -46,-84 flip behind
+  spout: limb 44,-40,26 66,-66,16 84,-96,11 color behind
+  body 34,-98! 58,-76 60,-44 42,-8 34,2! 0,7
+  daisy: group x 3 at -18+i*18,-54+odd(i)*18-i*5
+    petal: oval 3.6 white around 6 by 4.6,0 edge none
+    heart: oval 3 amber edge none
+  no hollow
+  lid: lid-dome r 34 h 18 knob_c blue+16 at 0,-98
+egg-cup : vessel-round "Egg cup" amber mouth 42 high 86
+  @stand
+  egg: blob 0,-150 24,-130 32,-98 26,-70 both skin2 shaded shine behind
+  body 42,-86! 34,-54 10,-36 9,-22! 20,-10 34,0! 0,8
+    mark gem: oval 5 tomato edge none x 3 step 21,0 at -21,-62
+  no rim hollow
+  lip: arc 42,11 180 0 amber-40 3 at 0,-86
+goblet : vessel-round "Goblet" gold-4 mouth 50 high 146 fill wine
+  @3d items/tableware/goblet
+  @stand
+  foot: oval 42,13 gold-10 at 0,-4
+  foot: oval 40,11 gold at 0,-9
+  body 50,-146! 46,-106 18,-72 9,-60! 7,-34 12,-10! 0,-6
+    mark band: box 120,16 gold-16 at 0,-114
+  knob: oval 12,8 gold at 0,-58
+  gem: oval 7,8 blue at 0,-112
+  gem: oval 7,8 green at 27,-114
+  gem: oval 7,8 red at -27,-114
+juicer : vessel-round "Citrus juicer" glass mouth 72 high 56 fill lemon-4
+  @note glass reamer: a ribbed cone in a dish with a spout, half a lemon by it
+  @stand
+  body 72,-56! 66,-30 46,0! 0,8
+  cone: blob 0,-120 8,-112 30,-52! both glass+10
+    mark rib: line (i-2)*2,-120 (i-2)*13,-46 glass-24 2.4 x 5
+  lemon: group at 74,-18
+    peel: oval 30,20 yellow at 0,3
+    face: oval 28,17 lemon+20
+    wedge: line 0,0 24,0 yellow 2 around 8 by 0,0 size 1,.6
+tagine : vessel-round "Tagine" teal-8 mouth 86 high 40 dip .2
+  @note glazed clay dish with a broad conical lid sitting on its rim
+  @stand
+  body 86,-40! 72,-10 40,8! 0,14
+  no hollow
+  cone: blob 0,-146! 12,-140 34,-90 76,-42! 50,-28 0,-24 both terracotta shaded
+    mark line: arc 60,16 180 0 honey 4 at 0,-66
+    mark line: arc 90,20 180 0 honey 5 at 0,-48
+  knob: oval 10,8 terracotta at 0,-148
+bundt-tin : vessel-round "Bundt tin" steel+20 mouth 84 high 62 dip .36 lip 4
+  @note fluted ring mould seen from above at a slant, the tube in its middle
+  @stand
+  body 84,-62! 66,0! 48,14 0,20
+    mark flute: box 11,140 steel-20 x 7 step 24,0 at -72,-20
+  rim scallop 4,18
+  hollow scallop 3,18
+    mark ray: line 24,0 80,0 steel-40 2 around 24 by 0,0 size 1,.36
+  tube: drum steel mouth 17 high 24 at 0,-58
+  hole: oval 12,3.6 black at 0,-82
+blender : group "Blender"
+  @note glass jug on a motor base, a smoothie inside
+  @stand
+  ear: ear-handle black h 62 out 28 girth 13 at 42,-132 behind
+  jug: poly 46,-142 34,-64 both glass
+    mark drink: box 120,50 pink-6 at 0,-76
+    mark froth: oval 50,5 pink+30 at 0,-100
+    mark light: box 8,120 white at -28,-100 turn -6 fade .25
+  lid: box 104,13 black round 3 at 0,-146
+  knob: box 24,10 black round 3 at 0,-157
+  collar: box 60,12 black+10 round 2 at 0,-58
+  base: poly 42,-52 52,2 both black+14 round 4 shaded
+  dial: oval 11 steel at 0,-24
+  dot: oval 5 black at 0,-24
+  lamp: oval 3 red at -26,-14 thick 1
+moka-pot : group "Moka pot"
+  @note eight-sided aluminium stovetop espresso maker, black handle
+  @stand
+  ear: limb 28,-112 56,-114 58,-90 48,-70 black 14
+  spout: poly -20,-128 -52,-130 -24,-98 steel-8
+  top: poly 32,-122 20,-70 both steel+16
+    mark facet: poly 10,-130 34,-130 34,-60 6,-60 steel-6
+    mark facet: poly -10,-130 -20,-130 -14,-60 -5,-60 steel+50
+  base: poly 20,-60 38,0 both steel+16 round 2
+    mark facet: poly 6,-66 40,-66 40,4 12,4 steel-6
+    mark facet: poly -6,-66 -13,-66 -24,4 -11,4 steel+50
+  waist: box 56,12 steel+8 round 2 at 0,-65
+  lid: blob 34,-122! 24,-134 0,-138 both steel+8
+  knob: box 16,9 black round 4 at 0,-140
+kettle-stove : group "Stovetop kettle"
+  @note a whistling kettle: wide base, top handle, a whistle cap on the spout
+  @3d items/tableware/kettle
+  @stand
+  spout: limb 34,-40,24 60,-76,17 70,-94,13 tomato
+  whistle: box 14,12 black round 3 at 72,-98
+  body: blob 26,-96! 40,-84 66,-24 72,-4! 50,8 0,12 both tomato shaded shine
+    mark band: arc 74,16 180 0 tomato-26 6 at 0,-10
+  lid: blob 28,-96! 16,-106 0,-108 both steel
+  handle: handle-arch black w 52 h 50 girth 12 at 0,-88
+electric-kettle : group "Electric kettle"
+  @note jug kettle on its power base, a water window
+  @3d items/modern/household/electric-kettle
+  @stand
+  handle: limb 20,-140 50,-138 58,-110 54,-34 white 13
+  base: oval 58,13 black at 0,2
+  foot: blob 56,-26! 60,0! 0,12 both black+12
+  body: blob 32,-138! 40,-90 52,-22! 0,-12 both white shaded
+    mark gauge: box 11,74 sky at -26,-70 round 5 edge blue thick 1.8
+    mark water: box 7,40 blue at -26,-54
+  spout: poly -26,-140 -54,-134 -34,-116 white
+  lid: oval 32,9 white-6 at 0,-139
+  button: box 9,7 blue at 54,-34 round 2
+samovar : vessel-round "Samovar" gold-6 mouth 30 high 116
+  @note brass urn with a tap at +x, a teapot on the crown
+  @3d items/tableware/samovar
+  @stand
+  ear: limb 48,-94 66,-102 72,-84 black 10 mirror
+  body 30,-116! 36,-106 58,-92 60,-66 40,-38 14,-26! 14,-18 38,0! 0,8
+    mark band: arc 60,9 180 0 gold-34 3 at 0,-94
+  no hollow
+  tap: limb 34,-62 58,-62 58,-46 gold-10 8
+  key: limb 50,-74 62,-74 gold-10 6
+  pot: teapot porcelain at 0,-122 size .254
+    lid knob_c blue
+  mark-dot: oval 5 blue at 0,-132 edge none
+butter-churn : group "Butter churn"
+  @note tall wooden staved churn with iron hoops, the dasher handle up through the lid
+  @3d items/tools/butter-churn
+  @stand
+  staff: limb 0,-140 0,-186 oak+8 11
+  knob: oval 10,6 oak+14 at 0,-188
+  body: blob 30,-140! 46,0! 30,8 0,10 both oak-4 shaded
+    mark stave: line (i-3)*9,-150 (i-3)*14,14 oak-30 1.8 x 7
+    mark hoop: arc (34+i*7),5 180 0 iron 8 x 3 at 0,-120+i*52
+  lid: oval 32,9 oak-14 at 0,-141
+  hole: oval 8,2.5 oak-44 at 0,-142
+  staff: box 10,26 oak+8 at 0,-152 edge none
+salt-pepper : group "Salt and pepper shakers"
+  @note salt (white grains) left, pepper (dark) right
+  @stand
+  with grain_c white
+  salt: group at -36,0
+    glass: poly 32,-104 32,0 both glass round 6
+      mark salt: box 90,84 white at 0,-40
+      mark top: oval 34,6 silver_grey+50 at 0,-82
+    cap: blob 32,-104! 26,-128 0,-136 both steel shaded
+    hole: oval 2 black x 5 at (i-2)*8,-124+abs(i-2)*3 edge none
+  pepper: group at 36,0
+    glass: poly 32,-104 32,0 both glass round 6
+      mark salt: box 90,84 coffee at 0,-40
+      mark top: oval 34,6 coffee+20 at 0,-82
+      mark grain: speckle coffee+30 30 1.4
+    cap: blob 32,-104! 26,-128 0,-136 both steel shaded
+    hole: oval 2 black x 5 at (i-2)*8,-124+abs(i-2)*3 edge none
+tiffin : vessel-round "Tiffin carrier" steel+20 mouth 46 high 126 dip .24
+  @note three stacked steel tins held by side clamps, a carrying handle on top
+  @stand
+  body 46,-126! 46,0! 32,10 0,12
+    mark joint: arc 46,11 180 0 steel-40 3 x 2 step 0,42 at 0,-84
+    mark joint: arc 46,11 180 0 steel+30 3 x 2 step 0,42 at 0,-88
+  no hollow
+  clamp: box 9,130 steel-14 at 48,-62 round 3 mirror
+  handle: handle-arch steel-14 w 96 h 40 at 0,-122
+  grip: box 40,12 black round 5 at 0,-162
+vacuum-flask : drum "Vacuum flask" green-8 mouth 38 high 176 dip .2
+  @note a green flask with its cup screwed on as the lid
+  @stand
+  ear: ear-handle black h 60 out 22 girth 10 at 38,-96 behind
+  body
+    mark band: arc 38,8 180 0 steel 7 x 2 step 0,-94 at 0,-22
+    mark seam: arc 38,8 180 0 steel 6 at 0,-140
+  button: oval 14,4 black at 0,-176
+can : drum "Tin can" steel+16 mouth 40 high 92
+  @note a food tin with a plain picture label (tomato), no lettering
+  @stand
+  body
+    mark label: box 90,66 tomato at 0,-37
+    mark band: box 90,6 lemon x 2 step 0,62 at 0,-68
+    mark shade: box 14,120 black at 36,-40 fade .02
+  tomato: oval 18,16 red+16 at 0,-36 shine
+  leaf: leaf 9,5 green around 5 by 0,0 fan 200 at 0,-50
+  groove: oval 32,7 steel+24 at 0,-92 thick 1.6
+  groove: oval 18,3.8 steel+10 at 0,-92 thick 1.4
+jar : jar "Jar" crimson
+  @note glass jar of jam with a screw lid
+  @stand
+  label: box 60,34 cream round 2 at 0,-46
+  berry: blob 0,-12! 8,2 0,8 both crimson at 0,-46
+drinking-glass : glass "Glass" high 116 top 38 foot 31 full 62 drink water+36
+  @stand
+wine-glass : glass-wine "Wine glass"
+  @stand
+
+# ---- plates and what lies on the table
+plate : plate "Plate" band blue
+  @3d items/tableware/plate
+  @stand
+  rim
+    mark line: ring 84,81 blue size 1,.44 edge none
+tray : group "Tray"
+  @stand
+  with metal steel+10
+  ear: ring 17,9 metal size .7,1.1 at 98,-8 mirror
+  edge: oval 98,42 metal-20 at 0,6
+  rim: oval 98,42 metal
+  well: oval 82,32 metal-14 at 0,3
+  glint: oval 26,6 white at -30,-8 edge none fade .36 turn -8
+thali : plate "Thali" gold-10
+  @note brass platter with katori bowls of dal, curry and raita, rice and a roti
+  @3d items/tableware/thali
+  @stand
+  well gold-20 size 1.2 at 0,0
+  katori: vessel-round gold mouth 18 high 18 dip .42 lip 3 fill mix(amber;tomato;i) x 2 at -14+i*36,-16-i*5 gloss 0
+  katori: vessel-round gold mouth 17 high 17 dip .42 lip 3 fill mix(green;cream;i) x 2 at 56+i*6,-10+i*32 gloss 0
+  roti: oval 34,15 tan+14 at -36,12
+    mark spot: oval 3,2 brown+10 x 6 at -20+i*8,odd(i)*8-4 edge none
+  rice: blob -22,6! -16,-8 0,-16 16,-8 22,6! 0,10 white at 20,20
+tablecloth : group "Tablecloth"
+  @note a gingham cloth over a small round table
+  @stand
+  leg: box 9,40 walnut at 34,-12 mirror
+  cloth: blob -74,-100 74,-100! 84,-24! 60,-16 40,-26 20,-14 0,-26 -20,-14 -40,-26 -60,-16 -84,-24! white shaded
+    mark gingham: checks red 9 .5
+  top: oval 74,17 white at 0,-100
+    mark gingham: checks red 9 .5
+napkin : group "Napkin"
+  @note a cloth napkin folded corner to corner, the two layers slightly apart, stitched hem
+  @stand
+  back: blob -58,0! 10,-104 24,-96 104,-8 100,0! blue
+  front: blob -92,0! -2,-84 82,0! 0,4 sky
+    mark hem: line -78,-6! -2,-74! 70,-6! -78,-6! white 2
+    mark fold: line -2,-80 -36,0 sky-14 2
+    mark fold: line -2,-80 30,0 sky-14 2
+  petal: oval 4 white around 6 by 4.6,0 at -4,-20 edge none
+  heart: oval 3 amber at -4,-20 edge none
+drinking-straw : group "Drinking straw"
+  @note a striped bendy straw, its ribbed bend
+  with color white
+  straw: limb -30,90 -22,-40 -10,-62 50,-98 color 19 flat
+    mark stripe: poly -12,-6 12,-16 12,-4 -12,6 red x 7 at -29+i*1,82-i*18
+    mark stripe: poly -8,-14 4,-18 12,12 0,16 red x 4 at -10+i*17,-58-i*11
+    mark rib: line -14,0 12,-8 red-20 1.6 x 4 at -22+i*3,-42-i*6 turn 15
+  end: oval 5,9.5 red-30 at 50,-98 turn -30
+
+# ---- cutlery and tools, laid at a slant
+fork : fork-flat "Fork" steel+20
+  turn 42
+knife : knife-flat "Knife" steel+20
+  turn 42
+spoon : spoon-flat "Spoon" steel+20
+  turn 42
+teaspoon : spoon-flat "Teaspoon" steel+20
+  @note smaller than the table spoon, with a decorated end
+  @fit .7
+  turn 42
+  handle 0,2,9 0,-10,4 0,-20,8 0,-40,4 0,-64,5
+cutlery-set : group "Cutlery set"
+  @stand
+  with metal steel+20
+  fork: fork-flat at -30,0 turn -6
+  knife: knife-flat at 0,0
+  spoon: spoon-flat at 28,0 turn 8 size 1.06
+wooden-spoon : steel-tool "Wooden spoon"
+  @3d items/tools/wooden-spoon
+  no shank grip ferrule hole
+  handle: limb 0,86,13 0,-50,9 oak
+  bowl: oval 22,31 oak at 0,-78 shaded
+    mark hollow: oval 14,21 oak-16 at 0,-2
+ladle : group "Ladle"
+  @note deep round bowl, long handle with a hanging hook
+  @3d items/tools/ladle
+  @stand
+  handle: limb 34,-46,9 58,-104,9 74,-156,9 84,-166,9 96,-154,7 steel+14
+  bowl: vessel-round steel+14 mouth 48 high 48
+    body 48,-48! 42,-20 22,-2 0,2
+    hollow color steel-8
+skimmer : steel-tool "Skimmer"
+  @note a flat perforated disc on a long handle
+  no grip ferrule shank hole
+  handle: limb 0,86,12 0,-40,9 steel+20
+  hole: oval 2.4 white at 0,82 thick 1.4
+  disc: oval 40 steel+20 at 0,-76
+    mark hole: oval 3.6 steel-40 x 30 at (mod(i;6)-2.5)*13+odd(floor(i/6))*6-3,(floor(i/6)-2)*13 edge none
+spatula : steel-tool "Spatula" black
+  @note slotted turner
+  rivet: oval 2.4 grey x 2 step 0,40 at 0,14 edge none
+  blade: poly 24,-124 20,-66 7,-58! both steel+20 round 6 shaded
+  slot: limb 0,0 0,-34 white 4.6 x 4 at (i-1.5)*9,-78 thick 1.6
+peeler : steel-tool "Peeler" orange
+  @note swivel peeler: a slotted blade in a U frame on a handle
+  no shank ferrule
+  frame: limb -10,0 -15,-24 -14,-70 0,-86 14,-70 15,-24 10,0 steel+14 8
+  blade: box 13,56 steel+24 round 3 at 0,-46
+  slot: box 3.6,42 steel-40 round 1.6 at 0,-46
+whisk : steel-tool "Whisk" steel+10
+  @note balloon whisk of steel wire loops
+  no shank
+  hole at 0,70
+  loop: line 0,-4 (i-2.5)*15,-60 (i-2.5)*9,-100 0,-112 steel-26 5 x 6
+  loop-light: line 0,-4 (i-2.5)*15,-60 (i-2.5)*9,-100 0,-112 steel+30 2 x 6
+kitchen-knife : steel-tool "Kitchen knife" black
+  @note chef's knife: wide pointed blade, riveted handle
+  @3d items/tools/kitchen-knife
+  no shank hole
+  rivet: oval 2.6 grey x 3 step 0,20 at 0,18
+  blade: blob -9,-4! -9,-60 -4,-134! 18,-92 24,-40 22,-8! steel+20 shaded
+  bolster: box 17,9 steel-6 at 0,-4
+cleaver : group "Cleaver"
+  @note wide rectangular blade with a hanging hole, wooden handle
+  @3d items/tools/cleaver
+  turn 60
+  handle: limb 0,-4 0,-68 oak-10 17
+  rivet: oval 2.6 steel x 3 step 0,-20 at 0,-16
+  bolster: box 13,10 iron at 0,2
+  blade: poly -22,6 34,6 34,116 -22,116 steel+20 round 3
+    mark edge: box 9,150 steel+50 at 34,60
+  eye: oval 6 white at -8,102
+bottle-opener : group "Bottle opener"
+  @note steel head with a crown-cap lip on a wooden handle, a cap beside it
+  @stand
+  handle: limb -8,-56,21 74,-102,23 oak-8
+  end: oval 3 white at 74,-102
+  head: blob -10,-68 2,-42 -18,-12 -48,-2 -72,-16 -74,-52 -50,-78 steel+20
+  slot: blob -22,-52 -22,-30 -44,-22 -52,-42 -40,-58 white thick 2.4
+  cap: group at 60,-4
+    skirt: oval 18,7 red-14 cogs 1.6,14 at 0,3
+    top: oval 15,5 red
+corkscrew : group "Corkscrew"
+  @note T-handle with a steel spiral worm
+  handle: limb -76,-82,20 0,-78,17 76,-82,20 oak-10
+  cap: oval 8,5 brass at 0,-80
+  shank: box 9,30 steel+10 at 0,-54
+  worm: limb -10,0,6 10,10,6 steel+10 x 7 at 0,-40+i*14
+  worm-front: limb 10,10,6 -10,14,6 steel-10 x 6 at 0,-40+i*14 behind
+  point: limb 8,62,6 0,76,1.6 steel+10
+chopsticks : group "Chopsticks"
+  @stand
+  rest: blob -56,0! -58,-14 -44,-18 -30,-16 -16,-18 -8,-8 -10,0! blue+20
+  stick: limb -74,-18,10 88,-118,4 crimson-16 x 2 step 12,12
+    mark ring: line -36,-52 -28,-36 gold 3 x 2 step 8,-5 at 0,0
+nutcracker : group "Nutcracker"
+  @note hinged steel cracker, a walnut between its jaws
+  @stand
+  with metal steel+16
+  arm: limb 8,-134,17 12,-100,13 38,0,14 metal mirror
+  nut: oval 21 oak-14 at 0,-94 shaded
+    mark seam: line -4,-24 4,0 -4,24 oak-44 2.4
+    mark vein: line 0,0 12,-8 oak-36 1.6 mirror x 3 at 4,-10+i*10
+  pivot: oval 9 metal-14 at 0,-134
+  hole: oval 3.6 iron at 0,-134
+  walnut: oval 9,8 oak-14 at 32,-4 shaded
+  walnut: oval 9,8 oak-14 at 52,-3 shaded
+tin-opener : group "Tin opener"
+  @note butterfly opener: two handles hinged in the head, drive wheel and cutter, the winged key at the side
+  with metal steel+16
+  arm: limb -4,-40,17 32,64,20 crimson-10
+  arm: limb -14,-30,18 -2,72,20 red
+  head: poly -42,-84 6,-92 14,-52 -28,-38 metal round 5
+  pin: oval 5 iron at -16,-66
+  wheel: oval 9 metal-20 cogs 3,12 at -20,-38
+  axle: oval 6 metal at 4,-46
+  key: limb 10,-74 34,-80 metal 10
+  wing: leaf 34,22 metal-6 blunt at 32,-80 turn -62 shine
+  wing: leaf 34,22 metal-6 blunt at 32,-80 turn 32 shine
+rolling-pin : group "Rolling pin"
+  turn -12
+  grip: limb -88,-20,17 88,-20,17 walnut
+  roll: box 124,40 oak-6 round 6 at 0,-20 shaded
+    mark grain oak-24 3
+  end: oval 7,20 oak+14 at 60,-20
+chopping-board : group "Chopping board"
+  @note a wooden board with a handle hole, a knife and sliced carrot on it
+  with wood oak-2
+  board: group turn -24
+    edge-low: box 150,98 wood-26 round 12 at 0,7
+    grip-low: box 60,38 wood-26 round 14 at 92,7
+    body: fused
+      face: box 150,98 wood+8 round 12
+      grip: box 60,38 wood+8 round 14 at 92,0
+      mark grain: line -80,0 -20,-3 40,2 130,0 wood-10 2 x 6 at 0,-38+i*15
+    hole: oval 9,7 wood-46 at 106,0
+    knife: group at -20,-22 turn 6
+      blade: blob -48,-10! 34,-10! 34,10! -30,8 steel+24 shaded
+      handle: box 48,15 ebony round 4 at 58,-2
+      rivet: oval 2 steel x 3 at 46+i*12,-2 edge none
+    carrot: limb -58,28,18 -30,28,22 orange flat
+    slice: oval 11 orange x 4 at -8+i*19,26+odd(i)*8 thick 2
+      mark core: oval 4.5 amber
+grater : group "Grater"
+  @note four-sided box grater with a handle on top
+  @stand
+  with metal steel+16
+  handle: handle-arch black w 34 h 34 girth 11 at 8,-116
+  side: poly 30,-112 44,-120 58,-10 44,0 metal-16
+    mark dot: oval 1.8 metal-50 x 18 at 37+mod(i;2)*8+floor(i/2)*1.2,-104+floor(i/2)*11 edge none
+  lid: poly -32,-112 30,-112 44,-120 -20,-120 metal+20
+  face: poly -32,-112 30,-112 44,0 -46,0 metal
+    mark tooth: sector 4.4 180 180 metal-50 x 40 at (mod(i;5)-2)*(12+floor(i/5)*.9),-98+floor(i/5)*13 edge none
+oven-glove : group "Oven glove"
+  @note quilted mitten with a hanging loop
+  loop: line 6,86 4,102 18,102 16,88 cream-20 4
+  mitt: blob -36,54! -38,20 -76,-20 -72,-46 -56,-46 -34,-18 -30,-70 -10,-98 24,-98 42,-74 42,54! red shaded
+    mark quilt: mesh red-24 9 1.6
+  cuff: box 92,28 cream round 5 at 3,68
+    mark rib: stripes cream-16 11 .4
+nutcracker-soldier : group "Nutcracker doll"
+  @note painted wooden soldier, front view
+  @stand
+  with coat_c crimson, trim gold
+  board: box 86,14 green-14 round 2 at 0,-6
+  boot: box 26,30 black round 3 at 15,-28 mirror
+  leg: box 20,34 white at 15,-54 mirror
+  arm: box 16,58 coat_c round 4 at 40,-118 mirror
+  hand: oval 9 skin1 at 40,-84 mirror
+  body: poly 30,-148 27,-70 both coat_c shaded 10
+  belt: box 57,12 black at 0,-92
+  buckle: box 13,12 trim at 0,-92
+  braid: line -16,-130+i*12 16,-130+i*12 trim 3 x 3
+  epaulette: box 24,9 trim round 4 at 36,-146 mirror
+  beard: blob 26,-184! 26,-156 0,-140 both white
+  face: box 44,40 skin1 at 0,-186
+  cheek: oval 5 rose at 15,-180 mirror edge none
+  eye: oval 4 white at 10,-190 mirror thick 1.2
+  pupil: oval 2 black at 10,-190 mirror
+  nose: oval 5 skin2 at 0,-184 thick 1.4
+  mouth: box 26,12 crimson-30 at 0,-166
+  teeth: box 22,5 white at 0,-168 thick 1
+  moustache: leaf 24,9 white at 0,-175 turn 14 mirror
+  hat: box 48,42 black at 0,-226 shaded
+  brim: box 54,8 black at 0,-206 round 2
+  band: box 48,6 trim at 0,-214
+  badge: ngon 9 5 trim at 0,-230
+  plume: leaf 22,11 trim turn -90 at 0,-244
+
+# ---- machines and stoves
+toaster : group "Toaster"
+  @note two-slot pop-up toaster, toast rising, lever at the side
+  @3d items/modern/household/toaster
+  @stand
+  with metal steel+16
+  side: poly 58,0 78,-6 78,-90 62,-104 58,-90 metal-24 round 6
+  toast: slice size .34 at -30+i*40,-104 x 2
+  body: blob -72,0! -72,-80 -58,-100 0,-101 44,-100 58,-80 58,0! metal shaded
+    mark foot: box 160,20 black+10 at 0,-6
+  slot: box 32,7 black round 3 x 2 step 40,0 at -30,-94
+  lever: box 22,8 black round 2 at 74,-62
+  knob: oval 5 black at 69,-32
+coffee-machine : case "Coffee machine" steel+14 w 120 h 116 deep 24 foot_h 0 board 0
+  @note espresso machine: group head, portafilter, a cup on the drip tray
+  @3d items/modern/household/coffee-machine
+  bay: box 112,64 black+12 at 0,-38
+  lamp: oval 4 red at -42,-100
+  lamp: oval 4 green at -26,-100
+  gauge: oval 10 black at 34,-98
+    mark needle: line 0,0 5,-6 white 2
+  group-head: box 34,14 steel-14 round 2 at -4,-76
+  arm: limb 6,-66 48,-56 black 10
+  drip: line -8+i*8,-62 -8+i*8,-38 coffee 2.4 x 2
+  cup: cup size .38 at -4,-12
+    body color white
+    ear color white
+  tray: box 90,9 steel+8 round 2 at 0,-6
+microwave : case "Microwave" silver_grey+24 w 150 h 98 deep 22 foot_h 0 board 0
+  @note a box with a dark glass door, a dish inside, buttons at the right
+  @3d items/modern/electronics/microwave
+  door: box 106,80 black+10 round 3 at -16,-50
+  pane: box 90,62 slate-10 round 2 at -18,-50
+    mark light: glass-pane at -20,0 fade .4
+  dish: oval 30,8 glass at -18,-28
+  bun: blob -16,0! -12,-10 0,-14 12,-10 16,0! crust at -18,-29
+  handle: box 5,56 steel round 2 at 32,-50
+  display: box 20,10 black at 57,-80
+  key: box 6,5 grey-10 round 1 x 9 at 50+mod(i;3)*7.4,-64+floor(i/3)*9 thick 1
+  dial: oval 7 grey+10 at 57,-22
+dishwasher : case "Dishwasher" silver_grey+30 w 126 h 124 deep 16 foot_h 0 board 0
+  @note front view with the door down, plates and cups in the racks
+  @3d items/modern/household/dishwasher
+  panel: box 34,8 black round 2 at 36,-110
+  button: oval 3 grey x 2 step 12,0 at -48,-110
+  inside: box 104,82 steel+16 at 0,-60
+  rack: line -50,0 50,0 steel-30 2 x 4 at 0,-86+i*20
+  cup: poly -7,0 -5,-14 5,-14 7,0 white x 6 at -40+i*16,-70
+  plate: oval 5,18 white x 10 at -43+i*9.5,-44
+    mark dish: oval 2,12 blue
+  door: poly -62,-18 62,-18 78,8 -78,8 silver_grey+30
+  lining: poly -52,-14 52,-14 64,3 -64,3 steel
+fridge : case "Fridge" white w 92 h 172 deep 20 foot_h 0 board 0
+  @note tall white fridge-freezer, freezer door below
+  @3d items/modern/electronics/fridge-freezer
+  plinth: box 92,7 black at 0,2
+  gap: line -46,-64 46,-64 slate 2.6
+  handle: limb 34,-104 34,-76 grey 7
+  handle: limb 34,-54 34,-30 grey 7
+  note: box 20,16 amber at -10,-138
+  note: box 14,18 sky at 8,-132
+stove-cooker : case "Cooker" mix(cream;white;.5) w 126 h 104 deep 44 foot_h 0 board 0
+  @note four rings on top, knobs, an oven with a window
+  @3d items/modern/electronics/cooker
+  top color black+12
+  ring: oval 17,5 black+30 at 4,-124
+  ring: oval 17,5 black+30 at 52,-124
+  ring: oval 18,6 ember at -22,-110
+  ring: oval 18,6 black+30 at 26,-110
+  knob: oval 6 black+16 x 4 step 21,0 at -50,-94
+  screen: box 26,9 black at 42,-94
+  oven: box 112,78 white-4 round 3 at 0,-42
+  rail: limb -44,-70 44,-70 steel 7
+  pane: box 86,44 black+10 round 3 at 0,-36
+  loaf: oval 24,7 crust at 0,-32
+  rack: line -42,-24 42,-24 grey 2
+wood-stove : case "Wood-burning stove" iron-14 w 122 h 90 deep 24 foot_h 26 board 8
+  @note cast-iron kitchen range on legs: fire door, oven, hot plates, flue pipe
+  cornice color iron-4
+  pipe: box 16,70 iron-20 at 46,-140 behind
+  collar: box 22,7 iron at 46,-132 behind
+  plate: oval 13,4 iron-30 x 3 step 33,0 at -26,-102
+  foot turn 0
+  fire-door: box 46,36 iron round 2 at -30,-58
+  pane: box 34,26 black at -30,-58
+  flame: flame x 3 at -40+i*10,-46 size .32+odd(i)*.08
+  ash-door: box 46,20 iron round 2 at -30,-24
+  ash-pull: box 18,4 gold round 1 at -30,-24
+  oven: box 54,56 iron round 2 at 26,-48
+  oven-rail: box 40,4 gold round 1 at 26,-70
+  oven-knob: oval 3.6 gold at 44,-48
+  rail: box 130,6 gold round 3 at 0,-4
+barbecue : group "Kettle barbecue"
+  @note black kettle grill on three legs, lid on, wheels
+  @3d items/modern/garden/kettle-barbecue
+  @stand
+  with color black+10
+  leg: limb 22,-46 34,0 steel 9 mirror
+  leg: limb 0,-46 0,-6 steel-20 8
+  tray: oval 26,7 steel at 0,-22
+  wheel: wheel r 9 at 42,-8
+  grip: ring 9,5 steel at -66,-92
+  bowl: blob 66,-96! 60,-68 34,-46 0,-42 both color shaded
+  lid: blob 66,-98! 60,-134 30,-158 0,-162 both color shaded shine
+  rim: box 142,6 steel round 3 at 0,-97
+  vent: box 4,8 steel edge none x 4 step 8,0 at -12,-144
+  bracket: line -12,-158 -12,-172 steel 4 mirror
+  handle: limb -18,-174 18,-174 oak 9
+bread-oven : group "Clay bread oven"
+  @note domed clay oven on a stone base, fire glowing in its arched mouth
+  @stand
+  chimney: box 16,20 terracotta+8 at 32,-146
+  dome: blob -80,-44! -78,-90 -46,-134 0,-146 46,-134 78,-90 80,-44! terracotta+16 shaded shine
+  arch: blob -32,-44! -30,-74 0,-92 30,-74 32,-44! terracotta-16
+  mouth: blob -26,-44! -24,-70 0,-84 24,-70 26,-44! black
+  fire: flame x 3 at (i-1)*14,-44 size .56-abs(i-1)*.2
+  base: box 176,46 stone at 0,-22
+    mark bricks: bricks stone-40 3 2.4
+spit : group "Roasting spit"
+  @note a fowl on an iron rod over a fire, turned by a crank
+  @stand
+  post: limb 4,-82 -8,0 iron 9 at 76,0 mirror
+  post: limb -12,-82 6,0 iron 9 at 80,0 mirror
+  fire: flame x 3 at (i-1)*20,-2 size .85-abs(i-1)*.25
+  rod: limb -88,-74 88,-74 iron 8
+  crank: line 84,-74 90,-74 90,-56! 98,-56 iron 5
+  fowl: blob -44,-74 -20,-96 14,-102 44,-86 40,-62 10,-50 -26,-54 caramel shaded shine
+  drumstick: limb 30,-76,18 58,-92,8 caramel+8
+  drumstick: limb -26,-66,16 -52,-58,8 caramel+8
+  rod-end: limb 46,-74 88,-74 iron 8
+quern : group "Quern"
+  @note rotary hand quern: runner stone with its eye and peg handle over the bed stone, meal spilt round
+  @3d items/tools/quern
+  @stand
+  meal: oval 98,24 cream-8 at 0,-8
+  bed: drum stone-16 mouth 80 high 34 at 0,-12
+  runner: drum stone mouth 72 high 34 at 0,-46
+    body
+      mark grain: speckle stone-30 40 1.4
+  eye: oval 16,5 black at 0,-82
+  rynd: box 34,4 iron at 0,-82 turn 8
+  peg: limb 50,-82 50,-136 oak 11
+  heap: blob -18,4! -8,-6 4,-8 18,4! cream x 3 at -66+i*66,-2+abs(i-1)*-6+4
+metate : group "Metate"
+  @note Mesoamerican basalt grinding slab on three stubby legs, sloping down to the kneeling grinder's end, the mano across it
+  @3d items/tools/metate
+  @stand
+  with color basalt
+  leg: poly 0,0 16,-4 12,34 2,36 color-20 at 42,-54
+  leg: poly 0,0 16,-4 12,36 2,38 color-14 at 66,-46
+  leg: poly 0,0 16,0 12,30 2,30 color-14 at -78,-30
+  edge: poly -90,-60 -72,-36 88,-68 88,-50 -72,-16 -90,-38 color-10
+  slab: poly -90,-62 54,-104 88,-68 -72,-34 color+10
+    mark grain: speckle color+40 24 1.4
+  dough: oval 20,10 straw+20 at -56,-54 turn -14
+  maize: oval 3 amber x 14 at 38+mod(i;5)*8+rnd(i)*5,-90+floor(i/5)*6+rnd(i+9)*4 thick 1.2
+  mano: limb -16,-96 12,-54 granite-8 17

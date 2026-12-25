@@ -1,0 +1,183 @@
+{
+  "headForm": "bovid",
+  "name": "woolly-rhinoceros",
+  "graze": 0.45,
+  "kind": "mammal",
+  "headScale": 0.896,
+  "headTurn": 8,
+  "fur": true,
+  "mount": {
+    "h": 2.4,
+    "speed": 1.4
+  },
+  "rear": [-0.8121, 1.12, 0.0, 0.9234, 0.589, 0.57],
+  "front": [0.5217, 1.196, 0.0, 0.8721, 0.57, 0.57],
+  "neck": [1.086, 1.31, 0.0, 1.5477, 1.12, 0.0, 0.399, 0.323],
+  "head": [1.6902, 1.025, 0.0, 0.304],
+  "muzzle": [1.8327, 0.93, 0.0, 2.2602, 0.645, 0.0, 0.19, 0.152],
+  "ears": [1.5952, 1.291, 0.133, 1.5667, 1.481, 0.19, 0.0665, 0.0285],
+  "eyes": [1.9087, 0.9775, 0.19, 0.0209],
+  "legs": {
+    "front": [0.8295, 0.9775, 0.361, 0.5586],
+    "hind": [-1.048, 1.044, 0.342, 0.6339],
+    "radii": [0.19, 0.152, 0.133],
+    "foot": [0.152, 0.0665, 0.1425]
+  },
+  "tail": {
+    "path": [
+      [-1.178, 1.53],
+      [-1.4535, 1.4777],
+      [-1.5057, 1.3105],
+      [-1.482, 1.1538]
+    ],
+    "r1": 0.0589,
+    "r2": 0.0323,
+    "tuft": 0.0,
+    "sway": 14,
+    "speed": 1.0
+  },
+  "c": {
+    "body": "#5c3e28",
+    "skin": "#5c3e28",
+    "front": "#5a3c26",
+    "muzzle": "#4e3a2c",
+    "ear": "#4a3424",
+    "leg": "#3e2c1e",
+    "foot": "#33261c",
+    "eye": "#1e140c",
+    "back": "#4e321e",
+    "belly": "#4a301c",
+    "dust": "#3a2a1c",
+    "fold": "#4a3020",
+    "horn": "#3e342a",
+    "hornTip": "#2a231c",
+    "lip": "#3e3028",
+    "nail": "#6a5e4e",
+    "earIn": "#6e5442",
+    "lid": "#2a1c12",
+    "tuft": "#2a1a10",
+    "tail": "#4a301c",
+    "wool": "#5e3c24",
+    "woolTip": "#74502e"
+  },
+  "print": "pad",
+  "_about": "a WOOLLY RHINOCEROS, Coelodonta antiquitatis (2026-12-20, tools/creaturegen/rework/icemam/woolly_rhinoceros.py, ilib.py): EXTINCT -- the Pleistocene mammoth steppe of Europe and northern Asia, ~350,000 to ~14,000 years ago (frozen carcasses in Siberia, the painted ones of Chauvet). 3.4 m head and body, ~1.6 m at the shoulder. Built from the white rhinoceros (rig and sculpt) at .95: the legs .02 m shorter and the trunk 1.08x longer (long and low), a big shoulder HUMP falling to the rump, the skin folds gone under the wool, small narrow ears, a short tail; the long head carried low; TWO horns -- the front one ~1 m, flattened side to side (a `horn` with up [0,0,1], aspect .58), sweeping forward and up from the nose with a gentle backward curve, the second short and blunt between the eyes; the COAT: shag pattern and hair on every body shape plus long coarse strands (ilib.wool, a sculpt `coat`) over the hump, nape and throat, down the flanks and in a fringe under the belly. Coats: reddish brown, dark, tawny; young (the calf). Region: none (extinct; it lived across the north and Europe).",
+  "sculpt": {
+    "keep": [],
+    "mesh": {
+      "cell": 0.0323,
+      "tris": [7500, 2400],
+      "focus": {
+        "head": 4,
+        "tail": 4
+      }
+    },
+    "shape": [
+      {"id": "barrel", "type": "ell", "c": [-0.1965, 1.044, 0.0], "r": [1.2341, 0.57, 0.608], "k": 0.152, "color": "@skin", "pat": "shag", "hair": 0.16, "coat": 1.0},
+      {"id": "withers", "type": "ell", "c": [0.573, 1.3575, 0.0], "r": [0.4443, 0.266, 0.399], "k": 0.114, "color": "@back", "pat": "shag", "hair": 0.16, "coat": 1.0},
+      {"id": "spine", "type": "tube", "pts": [[1.38, 1.12, 0, 0.3], [1.05, 1.42, 0, 0.4], [0.72, 1.56, 0, 0.45], [0.3, 1.4, 0, 0.42], [-0.3, 1.26, 0, 0.42], [-0.92, 1.2, 0, 0.42]], "k": 0.3, "color": "@wool", "pat": "shag", "hair": 0.16, "coat": 1.0},
+      {"id": "rump", "type": "ell", "c": [-0.966, 1.215, 0.0], "r": [0.494, 0.456, 0.5415], "rot": [0, 0, 12], "k": 0.133, "color": "@back", "pat": "shag", "hair": 0.16, "coat": 0.8},
+      {"id": "belly", "type": "ell", "c": [-0.15, 0.74, 0], "r": [0.9, 0.26, 0.55], "k": 0.152, "color": "@belly", "pat": "shag", "hair": 0.16, "coat": 2.2},
+      {"id": "fringe", "type": "ell", "c": [-0.1, 0.72, 0], "r": [0.95, 0.12, 0.46], "k": 0.14, "color": "@belly", "pat": "shag", "hair": 0.16, "coat": 2.6},
+      {"id": "skirt", "type": "ell", "c": [-0.12, 0.88, 0.44], "r": [1.0, 0.2, 0.14], "k": 0.18, "color": "@wool", "mirror": true, "pat": "shag", "hair": 0.16, "coat": 2.2},
+      {"id": "skirtLocks", "type": "fin", "root": [[0.62, 0.7995, 0.52], [0.35, 0.8219, 0.52], [0.05, 0.8378, 0.52], [-0.25, 0.8378, 0.52], [-0.55, 0.8219, 0.52], [-0.85, 0.7968, 0.52]], "edge": [[0.62, 0.7995, 0.52, 1.2], [0.6, 0.36, 0.52], [0.597, 0.6277, 0.52, 1.2], [0.525, 0.3803, 0.52], [0.567, 0.6493, 0.52, 1.2], [0.45, 0.4677, 0.52], [0.375, 0.6643, 0.52, 1.2], [0.375, 0.3878, 0.52], [0.345, 0.6498, 0.52, 1.2], [0.3, 0.3952, 0.52], [0.315, 0.6594, 0.52, 1.2], [0.225, 0.436, 0.52], [0.105, 0.6661, 0.52, 1.2], [0.15, 0.381, 0.52], [0.075, 0.6646, 0.52, 1.2], [0.075, 0.4285, 0.52], [0.045, 0.6753, 0.52, 1.2], [0.0, 0.4342, 0.52], [0.015, 0.6592, 0.52, 1.2], [-0.075, 0.3481, 0.52], [-0.015, 0.6601, 0.52, 1.2], [-0.15, 0.4388, 0.52], [-0.225, 0.6834, 0.52, 1.2], [-0.225, 0.4645, 0.52], [-0.255, 0.6616, 0.52, 1.2], [-0.3, 0.33, 0.52], [-0.285, 0.6514, 0.52, 1.2], [-0.375, 0.4133, 0.52], [-0.495, 0.6737, 0.52, 1.2], [-0.45, 0.4892, 0.52], [-0.525, 0.6608, 0.52, 1.2], [-0.525, 0.3492, 0.52], [-0.555, 0.6397, 0.52, 1.2], [-0.6, 0.3836, 0.52], [-0.585, 0.6654, 0.52, 1.2], [-0.675, 0.4776, 0.52], [-0.615, 0.6651, 0.52, 1.2], [-0.75, 0.3819, 0.52], [-0.825, 0.6318, 0.52, 1.2], [-0.825, 0.3868, 0.52], [-0.85, 0.7968, 0.52, 1.2]], "corners": [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39], "thick": 0.035, "face": [0, 0, 1], "color": "@wool", "mirror": true, "pat": "shag", "hair": 0.2, "fair": {"r": 0.05, "sink": 3}},
+      {"id": "chest", "type": "ell", "c": [0.809, 0.93, 0.0], "r": [0.3949, 0.399, 0.437], "k": 0.114, "color": "@skin", "pat": "shag", "hair": 0.16, "coat": 1.4},
+      {"id": "neck", "type": "ell", "c": [1.2605, 1.234, 0.0], "r": [0.361, 0.361, 0.361], "rot": [0, 0, -25], "k": 0.114, "color": "@skin", "pat": "shag", "hair": 0.16, "coat": 1.0},
+      {"id": "beard", "type": "ell", "c": [1.3, 1.0, 0], "r": [0.3, 0.2, 0.26], "rot": [0, 0, -20], "k": 0.12, "color": "@wool", "pat": "shag", "hair": 0.16, "coat": 2.0},
+      {"id": "scapula", "type": "ell", "bone": "legFLu", "c": [0.7345, 1.12, 0.342], "r": [0.285, 0.399, 0.19], "rot": [0, 0, 15], "k": 0.095, "color": "@skin", "mirror": true, "pat": "shag", "hair": 0.16, "coat": 1.0},
+      {"id": "arm", "type": "cone", "bone": "legFLu", "a": [0.8295, 0.931, 0.361], "b": [0.8295, 0.4189, 0.361], "ra": 0.2185, "rb": 0.1425, "k": 0.076, "color": "@leg", "pat": "shag", "mirror": true, "hair": 0.16},
+      {"id": "fore", "type": "cone", "bone": "legFLl", "a": [0.8295, 0.4282, 0.361], "b": [0.8485, 0.1117, 0.361], "ra": 0.1377, "rb": 0.1235, "k": 0.0475, "color": "@dust", "pat": "shag", "mirror": true, "hair": 0.1},
+      {"id": "foot", "type": "ell", "bone": "footFL", "c": [0.8675, 0.0652, 0.361], "r": [0.152, 0.0652, 0.1425], "k": 0.038, "color": "@foot", "mirror": true},
+      {"id": "thigh", "type": "ell", "bone": "legHLu", "c": [-1.029, 0.9321, 0.342], "r": [0.342, 0.437, 0.2375], "rot": [0, 0, -10], "k": 0.095, "color": "@skin", "mirror": true, "pat": "shag", "hair": 0.16, "coat": 0.8},
+      {"id": "gaskin", "type": "cone", "bone": "legHLu", "a": [-1.0005, 0.6991, 0.342], "b": [-1.0955, 0.4101, 0.342], "ra": 0.1805, "rb": 0.1235, "k": 0.057, "color": "@leg", "pat": "shag", "mirror": true, "hair": 0.16},
+      {"id": "cannon", "type": "cone", "bone": "legHLl", "a": [-1.0955, 0.4195, 0.342], "b": [-1.048, 0.1119, 0.342], "ra": 0.1235, "rb": 0.1187, "k": 0.038, "color": "@dust", "pat": "shag", "mirror": true, "hair": 0.1},
+      {"id": "hfoot", "type": "ell", "bone": "footHL", "c": [-1.0195, 0.0653, 0.342], "r": [0.152, 0.0653, 0.1377], "k": 0.038, "color": "@foot", "mirror": true},
+      {"id": "nail0", "type": "horn", "bone": "footFL", "pts": [[0.9453, 0.0505, 0.3032, 0.0327], [0.9736, 0.0427, 0.2783, 0.0385], [0.9943, 0.0371, 0.26, 0.0354], [1.008, 0.0333, 0.2478, 0.0]], "color": "@nail", "mirror": true, "up": [0, 1, 0], "aspect": 0.6, "flat": 0.7, "sides": 8},
+      {"id": "hnail0", "type": "horn", "bone": "footHL", "pts": [[-0.9416, 0.0505, 0.2873, 0.0327], [-0.9135, 0.0428, 0.2623, 0.0385], [-0.8929, 0.0371, 0.244, 0.0354], [-0.8791, 0.0334, 0.2318, 0.0]], "color": "@nail", "mirror": true, "up": [0, 1, 0], "aspect": 0.6, "flat": 0.7, "sides": 8},
+      {"id": "nail1", "type": "horn", "bone": "footFL", "pts": [[0.9677, 0.0477, 0.361, 0.0327], [1.0058, 0.0425, 0.361, 0.0385], [1.0338, 0.0386, 0.361, 0.0354], [1.0524, 0.0361, 0.361, 0.0]], "color": "@nail", "mirror": true, "up": [0, 1, 0], "aspect": 0.6, "flat": 0.7, "sides": 8},
+      {"id": "hnail1", "type": "horn", "bone": "footHL", "pts": [[-0.9194, 0.0477, 0.342, 0.0327], [-0.8813, 0.0425, 0.342, 0.0385], [-0.8533, 0.0387, 0.342, 0.0354], [-0.8347, 0.0362, 0.342, 0.0]], "color": "@nail", "mirror": true, "up": [0, 1, 0], "aspect": 0.6, "flat": 0.7, "sides": 8},
+      {"id": "nail2", "type": "horn", "bone": "footFL", "pts": [[0.9453, 0.0505, 0.4188, 0.0327], [0.9736, 0.0427, 0.4437, 0.0385], [0.9943, 0.0371, 0.462, 0.0354], [1.008, 0.0333, 0.4742, 0.0]], "color": "@nail", "mirror": true, "up": [0, 1, 0], "aspect": 0.6, "flat": 0.7, "sides": 8},
+      {"id": "hnail2", "type": "horn", "bone": "footHL", "pts": [[-0.9416, 0.0505, 0.3967, 0.0327], [-0.9135, 0.0428, 0.4217, 0.0385], [-0.8929, 0.0371, 0.44, 0.0354], [-0.8791, 0.0334, 0.4522, 0.0]], "color": "@nail", "mirror": true, "up": [0, 1, 0], "aspect": 0.6, "flat": 0.7, "sides": 8},
+      {"id": "skull", "type": "ell", "bone": "head", "c": [1.7605, 1.0881, 0.0], "r": [0.3511, 0.2341, 0.2554], "rot": [0, 0, -30], "k": 0.0958, "color": "@skin", "pat": "shag", "hair": 0.16},
+      {"id": "face", "type": "cone", "bone": "head", "a": [1.8457, 0.9923, 0.0], "b": [2.2925, 0.6518, 0.0], "ra": 0.2234, "rb": 0.1756, "k": 0.0851, "color": "@skin"},
+      {"id": "lip", "type": "ell", "bone": "head", "c": [2.3351, 0.5561, 0.0], "r": [0.0958, 0.1277, 0.2554], "k": 0.0745, "color": "@lip"},
+      {"id": "nostril", "type": "ell", "bone": "head", "c": [2.4362, 0.6944, 0.0904], "r": [0.0319, 0.017, 0.0255], "rot": [0, 25, -20], "k": 0.0128, "op": "sub", "color": "@lid", "mirror": true, "_about": "(2026-11-07 audit) the nostrils: the muzzle was a blank blob"},
+      {"id": "mouth", "type": "ell", "bone": "head", "c": [2.367, 0.5188, 0.0], "r": [0.0798, 0.0085, 0.1809], "k": 0.0106, "op": "sub", "color": "@lid", "_about": "(2026-11-07 audit) the line of the mouth under the broad square lip"},
+      {"id": "jaw", "type": "ell", "bone": "head", "c": [1.9946, 0.7157, 0.0], "r": [0.3405, 0.149, 0.2022], "rot": [0, 0, -32], "k": 0.0745, "color": "@skin", "pat": "shag", "hair": 0.16, "coat": 0.8},
+      {"id": "cheek", "type": "ell", "bone": "head", "c": [1.718, 0.8859, 0.1596], "r": [0.2128, 0.1702, 0.1064], "k": 0.0745, "color": "@skin", "mirror": true, "pat": "shag", "hair": 0.16},
+      {"id": "brow", "type": "ell", "bone": "head", "c": [1.9308, 1.0136, 0.1596], "r": [0.0745, 0.0426, 0.0532], "k": 0.0319, "color": "@skin", "mirror": true},
+      {"id": "horn", "type": "horn", "bone": "head", "pts": [[2.1152, 0.8221, 0, 0.15], [2.1752, 0.9421, 0, 0.145], [2.2652, 1.1221, 0, 0.125], [2.3652, 1.3121, 0, 0.1], [2.4452, 1.4921, 0, 0.075], [2.4952, 1.6521, 0, 0.052], [2.5152, 1.7721, 0, 0.03], [2.5102, 1.8421, 0, 0.012], [2.5002, 1.8721, 0, 0.0]], "color": "@horn", "up": [0, 0, 1], "tip": "@hornTip", "tipAt": 0.55, "fair": 0.07, "aspect": 0.58},
+      {"id": "horn2", "type": "horn", "bone": "head", "pts": [[1.9999, 1.0258, 0, 0.14], [2.0099, 1.1058, 0, 0.135], [2.0299, 1.1958, 0, 0.1], [2.0399, 1.2758, 0, 0.06], [2.0349, 1.3358, 0, 0.022], [2.0279, 1.3558, 0, 0.0]], "color": "@horn", "up": [0, 0, 1], "fair": 0.05, "aspect": 0.7, "tip": "@hornTip", "tipAt": 0.6},
+      {"id": "ear", "type": "fin", "bone": "earL", "root": [[1.5718, 1.3499, 0.1677], [1.5902, 1.3562, 0.1325]], "edge": [[1.5696, 1.349, 0.1825], [1.5856, 1.3838, 0.2203], [1.5895, 1.4088, 0.238], [1.5947, 1.4327, 0.2512], [1.601, 1.4561, 0.2609], [1.608, 1.4793, 0.2682], [1.6159, 1.5022, 0.2731], [1.625, 1.5254, 0.2754], [1.6356, 1.549, 0.274], [1.653, 1.5759, 0.2586], [1.6602, 1.5621, 0.2248], [1.6604, 1.5442, 0.2045], [1.6587, 1.525, 0.1876], [1.6557, 1.5046, 0.1728], [1.6514, 1.483, 0.1598], [1.6461, 1.46, 0.1483], [1.6388, 1.435, 0.1392], [1.6293, 1.407, 0.1329], [1.6001, 1.3607, 0.1228]], "thick": 0.0113, "slope": 0.3, "face": [0.8779, -0.3382, 0.339], "cup": 0.9, "color": "@ear", "inner": "@earIn", "innerRim": 0.008, "mirror": true, "fair": {"r": 0.0173, "sink": 3}},
+      {"id": "tailDock", "type": "ell", "c": [-1.3558, 1.5, 0.0], "r": [0.0855, 0.0665, 0.0712], "rot": [0, 0, 30], "k": 0.057, "color": "@back", "pat": "shag", "hair": 0.16},
+      {"id": "tail", "type": "tube", "bone": "tail", "pts": [[-1.2635, 1.519, 0.0, 0.0589], [-1.3969, 1.5086, 0.0, 0.0532], [-1.5046, 1.4563, 0.0, 0.0456], [-1.5887, 1.3884, 0.0, 0.0399], [-1.6123, 1.31, 0.0, 0.0361], [-1.599, 1.2212, 0.0, 0.0323]], "k": 0.0209, "color": "@tail"},
+      {"id": "tailBrush", "type": "tube", "bone": "tail", "pts": [[-1.599, 1.2682, 0.0, 0.0328], [-1.5967, 1.2349, 0.0, 0.0437], [-1.5944, 1.2, 0.0, 0.0385], [-1.5918, 1.1621, 0.0, 0.0245], [-1.5887, 1.1167, 0.0, 0.0087]], "k": 0.0209, "color": "@tuft", "hair": 1}
+    ],
+    "eyes": {
+      "at": [1.9733, 0.9498, 0.2022],
+      "from": [1.8137, 0.9498, 0.0],
+      "r": 0.0234,
+      "iris": "#2a2018",
+      "pupil": "round",
+      "lid": "@lid"
+    },
+    "shade": {
+      "back": 0.9,
+      "belly": 0.9,
+      "low": 0.85,
+      "on": "@body"
+    },
+    "coat": {
+      "gap": 0.036,
+      "len": 0.15,
+      "r": 0.0072,
+      "sides": 3,
+      "lean": 0.97,
+      "vary": 0.3,
+      "skirt": -0.5,
+      "drop": 0.85,
+      "face": 0.3,
+      "rise": 0.0,
+      "base": "@wool",
+      "tip": "@woolTip",
+      "dark": 0.4,
+      "hold": 0.5,
+      "darkTip": "#3a2414",
+      "sparse": 0.2
+    }
+  },
+  "coats": [
+    {
+      "name": "reddish brown"
+    },
+    {
+      "name": "reddish brown"
+    },
+    {
+      "name": "dark",
+      "body": "#43301f",
+      "skin": "#43301f",
+      "wool": "#4e3420",
+      "woolTip": "#6a4a30",
+      "back": "#3a2818",
+      "belly": "#36241a"
+    },
+    {
+      "name": "tawny",
+      "body": "#7a5634",
+      "skin": "#7a5634",
+      "wool": "#8a6038",
+      "woolTip": "#b08850",
+      "back": "#6a4a2c",
+      "belly": "#5e4028"
+    }
+  ],
+  "young": {
+    "s": 0.35,
+    "n": 1,
+    "side": 1.6,
+    "hop": 0.03,
+    "name": "woolly rhinoceros calf"
+  },
+  "_coats": "COATS: reddish brown; dark; tawny (bleached in summer)"
+}

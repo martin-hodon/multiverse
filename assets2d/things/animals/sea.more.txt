@@ -1,0 +1,68 @@
+goldfish : fish "Goldfish"
+  coat orange  belly amber+20  fins orange+10  len 84  deep 52
+  tail: goldfish-tail at -40,0
+  mark scale: tiles orange 5 9 fade .5 on body
+  back-fin size 1.2
+goldfish-tail : group                                # long and veiled
+  with fins orange
+  veil: blob 6,-6! -20,-30 -50,-34 -38,-10! -56,4 -44,30 -18,22 6,6! fins
+    mark ray: line 4,0 -54,-34+i*11 fins-16 1.3 x 7
+
+tuna : fish "Tuna"
+  coat navy+6  belly silver  fins navy-10  len 136  deep 52
+  tail: tuna-tail at -62,0
+  back-fin size .7 at 12,-20
+  second-fin: blob 6,0! -8,-26 -16,-24! -8,0! navy-10 at -14,-19 behind
+  finlet: poly 4,0 -5,-6 -5,0 yellow-10 x 5 at -30-i*7,-15+i*1.7 behind
+  side-fin 36,13
+
+salmon : fish "Salmon"
+  coat steel-14  belly silver+30  fins steel-30  len 138  deep 40
+  mark back-spots: oval 1.7 slate-30 x 22 at -50+i*5,-15+rnd(i;0;11) on body
+  fat-fin: leaf 12,7 steel-30 at -42,-9 turn 205 behind
+  mark flush: blob -60,-2 20,-6 50,2 20,8 -60,6 rose+30 fade .25 on body
+
+plaice : group "Plaice"
+  @note A flatfish: it lies on its side, both eyes on the upper side.
+  fringe: oval 62,38 brown+2 teeth 3,50
+  tail: fish-tail fins brown+2 fork 2 at -58,0 behind size .8
+  body: blob 70,-2 56,-22 14,-32 -34,-20 -64,-4! -64,4! -34,20 14,32 56,20 brown+16
+    mark spot: oval 4.4 orange x 12 at -44+mod(i;4)*22+floor(i/4)*8,-16+floor(i/4)*15 thick 1.2 edge brown
+  line: line -60,0 10,0 34,-12 52,-10 brown-10 1.6
+  side-fin: leaf 22,13 brown at 26,6 turn 165
+  eye: eye 4 at 54,-12 ring brown-10
+  eye: eye 4 at 56,1 ring brown-10
+  mouth: line 69,2 60,8 brown-25 2
+
+seashell : group "Seashell"
+  with shell sand
+  ear: poly 0,40 26,44 20,30 shell-10 both round 2
+  fan: blob 0,44! 22,34 54,2 52,-22 34,-42 0,-50 both shell scallop 3,13
+    mark rib: line 0,48 -58+i*14.5,-52 shell-22 2.4 x 9
+    mark band: arc 56,64 180 180 rose+20 5 at 0,34 fade .36
+    mark band: arc 38,44 180 180 rose+20 5 at 0,34 fade .36
+
+oyster : group "Oyster"
+  shell: blob -58,16 -46,-24 -10,-44 34,-38 60,-8 48,28 6,42 -34,38 stone rough 3,30 shaded
+    mark ridge: arc 52-i*7,36-i*5 200 20 stone-20 2 x 3 at 2,2
+  inside: blob -42,12 -32,-18 -4,-32 28,-26 44,-6 34,18 4,30 -24,26 porcelain
+    mark sheen: blob -40,16 -10,26 34,20 20,40 -30,40 lilac+30
+  flesh: blob -24,8 -14,-14 10,-18 28,-4 18,14 -6,18 beige-6
+  frill: line -20,10 -10,2 -14,-8 2,-12 14,-6 stone-10 2
+  pearl: oval 7.5 white at 10,4 shine
+
+crayfish : group "Crayfish"
+  with coat rust-10
+  feeler: line 6,-52 14,-80 34,-96 coat 2 mirror
+  leg: limb 12,-10+i*9,5 34,-14+i*13,4 42,0+i*13,2.4 coat-10 x 4 mirror
+  arm: limb 12,-30,8 30,-42,9 34,-58,8 coat mirror
+  claw: crab-claw at 34,-56 turn -84 mirror
+  fan: leaf 24,14 coat-6 blunt x 5 at 0,64 turn 90+(i-2)*30
+  ring: blob 17-i*1.6,-6 15-i*1.6,6 0,8 both coat x 5 at 0,18+i*10
+  shell: blob 0,-58! 8,-44 19,-28 21,-4 15,14 0,18 both coat shaded
+    mark groove: line -20,-14 0,-4 20,-14 coat-24 2
+  eye: eye 3.4 at 9,-46 mirror
+
+sea-shoal : scene "Fish of the sea"
+  air sea+20  earth sand  horizon 78
+  fish: fish x 14 at 23*sqrt(i*1.6)*cos(i*137.5)*1.25-0.96,17*sqrt(i*1.6)*sin(i*137.5)-14 size .41

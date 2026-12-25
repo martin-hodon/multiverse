@@ -1,0 +1,415 @@
+# PAPER, BOOKS, MONEY, TRADE, SCREENS: what lies on a desk, in a shop, in a school. Papers and screens have their middle at the origin.
+
+pen : group                                     # a pen or pencil lying: its tip at the origin, 150 long to the upper right (`turn` more); w its width
+  with color blue, tip_c steel, cap_c color, w 18, slope -34, len 150
+  body: group turn slope
+    tip: poly 0,0 26,-w*.42 26,w*.42 tip_c
+    barrel: poly 24,-w/2 len,-w/2 len,w/2 24,w/2 color round 3 shaded 12
+    light: line 34,-w*.2 len-6,-w*.2 color+45 2
+    cap: none
+pencil-point : group                                 # a coloured pencil standing, its point up, 130 long from its foot at the origin
+  with color red, w 20
+  body: poly -w/2,0 -w/2,-104 w/2,-104 w/2,0 color
+  mark side: box w*.3,300 color-16 at w*.36,0 on body
+  mark light: box w*.16,300 color+30 at -w*.2,0 on body
+  wood-tip: poly -w/2,-104 -w*.17,-108 0,-103 w*.17,-108 w/2,-104 0,-136 pine
+  lead: poly w*.17,-125 0,-136 both color thick 1.6
+crayon-one : group                                   # a wax crayon standing, 90 high
+  with color red
+  body: box 17,70 color at 0,-35 round 1
+  tip: poly 5,-90 8,-70 both color+10
+  band: box 17,4 color-34 at 0,-60 edge none
+chalk-stick : group                                  # 110 long, its middle at the origin
+  with color white
+  body: poly -55,-10 48,-10 48,10 -55,10 color round 3 shaded 10
+  end: oval 5,10 color+20 at 49,0
+book-shut : group                                    # its front cover, 100 by 136, a little of the pages at the right and below
+  with cover crimson, trim gold, label_c none
+  back: box 104,138 cover-18 round 3 at 5,5
+  pages: box 101,134 paper at 4,3
+  edge: line 53.5,-60 53.5,68 paper-20 1.2
+  front: box 100,136 cover round 3
+    mark spine: box 13,140 cover-16 at -44,0
+  plate: box 58,32 label_c at 4,-28 if label_c
+book-stood : group                                   # a shut book from its corner, standing: its front w by h, its pages at the right and on top; its front's foot at the origin
+  with cover red, w 100, h 140, deep 26, pages_c paper, trim gold
+  back: box w,h cover-20 round 3 at deep,h*-.5-deep*.7
+  head: poly w*-.5+4,0-h w*-.5+deep+4,0-h-deep*.6 w*.5+deep-7,0-h-deep*.6 w*.5-6,0-h pages_c-6 thick 1.6
+  fore: poly w*.5-8,-4 w*.5-8,3-h w*.5+deep-7,0-h-deep*.6 w*.5+deep-7,-6-deep*.6 pages_c thick 1.6
+  leaf: line w*.5-3+i*6,-8-i*4.4 w*.5-3+i*6,1-h-i*4.4 pages_c-16 1.2 x (deep-8)/6
+  front: box w,h cover round 4 at 0,h*-.5
+    mark spine: box 8,h*2 cover-12 at w*-.5+6,0
+book-open : group                                  # an open book lying, seen from above its lower edge: 200 wide; left page's middle at -48,-60, the right's at 48,-60
+  with cover blue, pages_c paper
+  board: blob -100,-118! -100,-8! 0,8! 100,-8! 100,-118! 0,-104! cover
+  edge: blob 0,-108! 30,-118 94,-122! 94,-12! 40,-8 0,2! pages_c-20 mirror
+  page: blob 0,-108! 30,-122 88,-124! 88,-18! 34,-18 0,-4! pages_c mirror
+    mark fold: box 16,300 pages_c-14 at 2,-60
+book-held : group                                    # open, seen from its reader's other side: the covers
+  with color crimson
+  leaf: poly 0,-15 24,-19 24,13 0,17 paper mirror
+  cover: poly 0,-13 25,-17 25,16 0,20 color mirror
+  spine: line 0,-13 0,20 color-30 3
+book-row : group                                     # n books standing side by side, the row's middle at the origin's foot
+  with n_ 6, w 15, seed_ 1
+  book: box w,54+22*rnd(i+seed_) pick(floor(rnd(i*2+seed_)*7.99);crimson;teal;navy;amber-20;forest;purple;cream-20;rust) round 1.5 x n_ at (i-(n_-1)/2)*(w+.6),0 by 0,-27-11*rnd(i+seed_)
+    mark band: box w+4,4 cream at 0,-16
+    mark band: box w+4,4 cream at 0,14
+writing : group                                      # n lines of print, the last a short one; the first line's middle at the origin
+  with ink ink, w 70, n 5, gap 10, wide 2.4, last .55
+  line 0-w/2,i*gap w/2-w*(1-last)*floor((i+1)/n)-w*.08*odd(i),i*gap ink wide x n
+scrawl : writing                                     # by hand: the same, wavy
+  no line
+  row: line 0-w/2,i*gap w/2-w*(1-last)*floor((i+1)/n)-w*.08*odd(i),i*gap ink wide wavy gap*.2,w/11*(1-(1-last)*floor((i+1)/n)) x n
+sheet : group
+  with color paper, w 100, h 140
+  page: box w,h color round 1.5
+print-page : sheet                                   # a printed page: a heading, two paragraphs
+  heading: line -34,-54 24,-54 ink 6
+  first: writing 76 n 4 gap 9 at 0,-34
+  second: writing 76 n 5 gap 9 at 0,14
+page : group
+  with w 100, h 130, leaf_c paper, lines 8, ystart -.24, title 1
+  sheet: box w,h leaf_c round 2
+  title: box w*.46,6 ink-15 round 2 at 0,h*-.38 edge none if title
+  line: line 0,0 w*.76,0 ink+20 2.4 x lines at w*-.38,h*ystart+i*h*.6/lines if lines
+letter-mail : group                                  # a closed envelope, 130 by 86, its middle at the origin
+  with paper_c cream
+  body: box 130,86 paper_c round 3
+  fold: line -62,40 -14,-2 paper_c-24 2 mirror
+  flap: poly -65,-43 65,-43 0,14 paper_c+6 round 2
+mail : group                                         # a mark: rows of iron rings, each two wavy lines that meet and part
+  with metal steel, n 14, m 14
+  row: line left-width/m*(1-odd(i)*.5),0 right+width/m*(1+odd(i)*.5),0 metal-30 height/n*.24 wavy height/n*.5,m+2 x n+1 at 0,top+i*height/n
+stamp-mark : group                                   # a round stamp's print
+  with color red
+  ring 20,17 color edge none
+  star 9 5 .45 color edge none
+stamp-held : group                                   # a rubber stamp
+  foot: box 24,8 brown at 0,16
+  neck: limb 0,12,7 0,-2,6 oak
+  knob: oval 8 oak at 0,-8
+sign-off : group                                     # a signature, 60 wide
+  line 0,0 8,-12 10,4 20,-8 26,3 34,-5 40,2 60,-2 blue 2.4
+folder-held : group
+  with color blue
+  cover: box 34,42 color round 2
+  sheet: box 30,38 paper at 3,-3 thick 1.2 behind
+  label: box 18,8 paper at 0,-9 thick 1.2
+board-clip : group                                   # a clipboard, its middle at the origin
+  with color oak, sheet paper
+  board: box 30,40 color round 2
+  sheet: box 25,33 sheet at 0,2 thick 1.2
+  line: line -9,0 9,0 ink+40 1.6 x 5 at 0,-7 step 0,5
+  clip: box 12,6 steel round 2 at 0,-19 thick 1.4
+deed : group                                         # a document with a seal
+  sheet: page w 32 h 42 lines 4 
+  seal: seal at 8,14 size 0.436
+cv-sheet : group                                     # a sheet with one's picture
+  with w 32, h 42
+  sheet: page w w h h lines 4 ystart -.08 title 0
+  photo: box w*.3,h*.26 sky at w*-.28,h*-.32 thick 1.2
+  face: oval w*.08 skin3 at w*-.28,h*-.33 edge none
+  back: oval w*.12,h*.05 navy at w*-.28,h*-.22 edge none
+  name: line w*-.04,h*-.38 w*.38,h*-.38 ink h*.04
+  name: line w*-.04,h*-.28 w*.28,h*-.28 ink+20 h*.03
+newspaper-open : group                               # held open in front
+  leaf: poly 1,-22 40,-26 40,22 1,26 paper-6 mirror
+  head: line 7,-14 34,-16 ink 4 mirror
+  line: line 7,0 34,-1 ink+25 1.6 x 5 step 0,5 mirror at 0,-6
+  photo: box 13,11 grey at 26,9 thick 1
+share-paper : group                                  # a share: a certificate with a border and a seal, 130 by 92
+  with color green
+  sheet: box 130,92 paper round 2
+  border: box 118,80 color+30 round 2 thick 1.6
+  field: box 106,68 paper edge none
+  title: box 60,8 color-20 edge none at 0,-22
+  line: line -42,-6 42,-6 ink+20 2.4 x 3 step 0,10
+  seal: seal at 38,18.3 size 0.961
+printed-photo : view                                 # a small picture print: sea, shore, hill, sun; 100 by 66
+  sky: box 100,66 sky
+  sun: oval 9 amber at 30,-18
+  hill: poly -40,6 0,-24 14,-12 26,-18 60,8 leaf-10
+  sea: box 120,20 blue at 0,14 edge none
+  sand: blob -60,36! -20,26 20,20 60,10! 60,40! -60,40! sand edge none
+  palm: tree-palm size .6 at -32,30
+card-plastic : group                                 # a bank card and its kin, 180 by 114, its thickness showing at the lower right
+  with color blue, w 180, h 114
+  under: box w,h color-26 round 9 at 3,5
+  face: box w,h color round 9
+    mark gleam: poly -20,-70 8,-70 -26,70 -54,70 white fade .01
+chip-card : group                                    # a card's gold contacts
+  box 28,22 gold round 4 thick 1.6
+  line -14,-3! -4,-3! -4,-11 gold-34 1.2
+  line -14,4! 4,4! 4,11 gold-34 1.2
+  line 14,-3! 4,-3! 4,4! 14,4 gold-34 1.2
+card-held : group
+  with color blue
+  card: box 32,21 color round 3 at 6,-10
+  mark band: box 40,4 black at 6,-14
+  chip: box 6,5 gold at -3,-6 thick 1
+bar-lines : group                                    # a bar code, w by h, its middle at the origin
+  with w 120, h 60, n 30, color black
+  bar: line 0,h*-.5 0,h*.5 color w/n*(.25+.55*rnd(i*3+1)) x n at w*-.5+i*w/(n-1),0
+tick-box : group                                     # a box to tick, a line of writing after it
+  with ticked 1, w 60
+  box 11,11 white thick 1.4
+  hook: line -4,-1 -1,4 7,-7 green 3 if ticked
+  words: line 14,0 14+w,0 grey 2.4 wavy 1.4,w/9
+coin : group                                         # face on, 20 round; its sign a letter
+  with color gold, r 20, sign "€"
+  disc: oval r color shaded 14
+  rim: ring r*.84,r*.74 color-18 edge none
+  sign: text sign r*1.25 color-45 bold at 0,r*.03
+coin-thick : group                                   # face on with its edge at the right; its rim beaded
+  with color gold, r 80
+  edge: oval r color-24 at r*.12,0
+  disc: oval r color shaded 10
+  rim: oval r*.86 color+14 edge color-24 thick 1.6
+  bead: oval r*.02 color-24 edge none around 48 by r*.92,0
+coin-pile : group                                    # n coins lying on each other, the lowest on the origin
+  with color gold, n 5, w 18
+  coin: group x n at rnd(i+n;-1.5;1.5),-4-i*6
+    edge: blob w,-2! w,3 0,8 0-w,3 0-w,-2! color-14
+    face: oval w,5.5 color at 0,-2
+banknote-flat : group                                     # a banknote 70 by 38, its middle at the origin
+  with color green+25, sign "€"
+  paper: box 70,38 color round 2
+  frame: box 61,29 color+18 round 2 edge none
+  field: oval 11 color-8 edge none
+  sign: text sign 17 color-40 bold
+  corner: oval 3 color-20 edge none at 25,-9 mirror
+  corner: oval 3 color-20 edge none at 25,9 mirror
+wad : group                                          # a bundle of notes with its band
+  with color green+25, sign "€"
+  low: box 70,38 color-14 round 2 x 3 at 0,9 step 0,-3
+  top: banknote-flat color sign
+  band: box 12,38 paper edge none at -20,0
+wad-held : group                                     # some notes fanned out
+  note: banknote-flat size .5 at 0,-14 x 3 turn -70+i*22 
+sack-held : group                                   # held by its neck
+  with sign "€"
+  bag: blob 0,4 7,8 20,26 20,42 0,46 both sand-14 shaded
+  frill: poly 0,-2 -9,-6 -5,6 5,6 9,-6 sand-14 round 1
+  tie: box 11,4 brown at 0,6 thick 1.2
+  sign: text sign 22 brown-20 bold at 0,29
+piggy : group                                        # a small piggy bank
+  leg: box 6,8 pink-10 at -8,12 x 2 step 16,0
+  body: oval 18,14 pink shaded
+  ear: poly -4,-8 2,-18 7,-9 pink-10
+  eye: oval 1.8 black at 10,-4 edge none
+  snout: oval 5,6 pink-16 at 17,1
+  slot: line -7,-11 1,-12 black 2.4
+wallet : group                                       # an open wallet from the front, 120 wide
+  with color leather
+  back: box 120,70 color-14 round 6 at 0,-10
+  front: box 120,56 color round 6 at 0,4 shaded 12
+  seam: line -52,24 52,24 color+25 1.6
+  clasp: box 26,20 color-10 round 5 at 50,2
+  button: oval 4 brass at 46,2
+price-tag : group                                    # a label on a string, its hole at the origin's upper left
+  with tag_c lemon, tall 44, word "%"
+  string: line -58,-34 -78,-62 -98,-50 -86,-28 -62,-30 red 3
+  tag: poly -46,-50! -70,-30 -70,24 -46,44! 76,44 76,-50 tag_c round 4 turn 0 shaded 10
+  hole: oval 6 white at -56,-3
+  word: text word tall ink bold at 12,-2
+percent : group                                      # a percent sign, 80 high
+  with color red
+  dot: ring 17,8 color at -24,-24
+  dot: ring 17,8 color at 24,24
+  bar: limb -24,36 24,-36 color 10
+calculator-held : group
+  case: box 26,38 iron round 3 at 0,-12
+  display: box 20,8 mint at 0,-23 thick 1.2
+  key: box 4.4,4 white x 12 at (mod(i;3)-1)*7,-13+floor(i/3)*5.6 thick 1
+chart-board : group                                  # a flipchart with a rising curve, its middle at the origin
+  with curve red
+  leg: limb 20,40 34,150 oak 5 mirror
+  board: box 100,90 white round 3
+  bar: box 12,14+i*14 mix(sky;blue;i/3) x 4 at -30+i*20,34-(14+i*14)/2 thick 1.4
+  curve: line -36,8 -14,-8 6,-4 34,-32 curve 4
+chart-tablet : group
+  body: box 40,30 black round 3
+  screen: box 34,24 white edge none
+  curve: line -14,8 -5,0 3,4 14,-9 red 2.6
+case-box : group                                     # an open cardboard box of a desk's things, its middle at the origin
+  plant: house-plant size .6 at -14,-12
+  frame: box 16,20 white at 10,-22 turn 8
+  face: oval 4 skin3 at 10,-22 edge none
+  box: box 54,34 card
+  tape: box 54,5 card-14 at 0,-12 edge none
+placard-name : group                                 # a name plate on a table
+  plate: box 38,14 white round 2
+  line: line -12,0 12,0 ink 3
+paddle-number : group                                # a bidder's paddle
+  grip: limb 0,14 0,-16 oak 6
+  disc: oval 24 white at 0,-36
+  number: text "7" 32 navy bold at 0,-35
+insured : group                                      # an umbrella over what is insured, `thing` standing on 0,70
+  @stand
+  umbrella: umbrella at 0,28 size 1.1
+data-tray : group                                    # what an arrow goes into
+  with color ink
+  line -40,10! -40,34! 40,34! 40,10! color 8
+calendar-leaf : group                                # a month on the wall 110 by 116, its middle at the origin
+  with band_c red
+  sheet: box 110,116 white round 4
+  mark head: box 120,28 band_c at 0,-46
+  loop: limb 0,-6 0,8 iron 4 at -30+i*30,-58 x 3
+  day: box 11,11 plastic x 28 at -42+mod(i;7)*14,-18+floor(i/7)*18 edge none round 2
+app-window : group                                   # a window of a program 180 by 130, its middle at the origin; draw into -84,-42 .. 84,60
+  with bar blue, fill white, w 180, h 130, address none
+  frame: box w,h fill round 6
+  mark bar: box w,20 bar at 0,10-h/2
+  dot: oval 4 at 0-w/2+12+i*13,10-h/2 x 3 white edge none
+  field: box w*.66,11 white round 5 at w*.12,10-h/2 edge none if address
+monitor-flat : group                                 # a flat screen on its foot, 170 wide, standing on the origin; draw on it round 0,-84
+  with show sky
+  foot: oval 36,7 black at 0,-6
+  neck: box 14,34 black at 0,-22
+  case: box 170,106 black round 6 at 0,-84
+  screen: box 156,92 show edge none at 0,-84
+tv-set : group                                       # a flat screen 170 by 104, what it shows in its middle
+  with glass_c navy
+  foot: box 70,6 black at 0,70 round 2
+  neck: box 14,16 black at 0,60
+  case: box 172,108 black round 5
+  screen: box 160,94 glass_c edge none
+mobile : group                                       # a phone 84 by 160, its middle at the origin, its screen clear for a picture
+  with glass_c sky+30
+  case: box 84,160 black round 14
+  screen: box 74,146 glass_c round 8 edge none
+  lens: oval 3 iron at 0,-64 edge none
+phone-held : mobile                                 # in the fist
+  size .17  at 0,-8
+phone-ear : group                                    # a phone at an ear
+  phone: box 8,24 black round 3 at 0,-4
+laptop-back : group                                  # an open laptop, its keys towards us, the middle of its hinge at the origin
+  with screen sky, metal steel
+  lid: box 74,46 black round 3 at 0,-24
+  screen: box 66,38 screen edge none at 0,-24
+  keys: poly 37,0 46,16 both metal round 2
+  row: line -31+i*-2,3+i*4 31+i*2,3+i*4 metal-35 2.4 x 3
+hard-disk-box : group                                # an outer hard disk
+  body: box 84,62 black round 7 shaded
+  lamp: oval 3 lime at -30,20 edge none
+  word: line 2,20 30,20 grey 3
+wifi-waves : group                                   # three waves rising from a dot at the origin
+  with color blue, n 3
+  dot: oval 7 color edge none
+  wave: arc 20+i*17 90 -135 color 9 x n
+screen-view : group                                  # a lit picture w by h: a landscape
+  with w 150, h 110
+  picture: landscape size w/150,h/110
+    mark glare: box 30,240 white at 14,0 turn 28 edge none fade .03
+key-grid : group                                     # n by m keys, dx and dy apart, their middle at the origin
+  with color white, n 3, m 4, w 10, h 8, dx 14, dy 11, soft_r 2
+  key: box w,h color round soft_r x n*m at (mod(i;n)-(n-1)/2)*dx,(floor(i/n)-(m-1)/2)*dy thick 1.2
+school-desk : group                                  # from the front, 96 wide, its top 62 high
+  leg: box 5,58 iron at 42,-29 mirror
+  board: box 88,20 pine-10 at 0,-48
+  top: box 100,7 pine round 2 at 0,-62
+hall-school : group                                  # the front of a school class: board and teacher's desk
+  board: chalkboard at 0,-38 size .72
+chalkboard : group                                   # 220 by 130, its middle at the origin
+  with color forest-10, frames oak
+  board: box 220,130 color edge frames thick 7
+  ledge: box 200,7 frames at 0,68 round 2
+  chalk: box 16,5 white at 60,62 round 2 thick 1
+scroll-roll : group                                  # a rolled paper lying, 50 long, its middle at the origin
+  with color parchment, band red
+  roll: box 44,10 color round 4
+  end: oval 2.6,5 color-20 at 22,0
+  ribbon: box 6,11 band if band
+map-sheet : group
+  sheet: poly -20,-14 -7,-11 7,-14 20,-11 20,15 7,12 -7,15 -20,12 parchment
+  path: line -14,6 -5,-2 4,4 14,-5 red 1.8
+  fold: line -7,-11 -7,15 parchment-25 1.2
+  fold: line 7,-14 7,12 parchment-25 1.2
+flask-lab : group                                    # a conical flask 150 wide, standing on the origin
+  with drink green+6, pane glass+20
+  body: blob 16,-170! 16,-110! 78,-20 70,-2! 0,4 both pane shaded 6
+    mark drink: box 200,72 drink at 0,-32
+    mark top: oval 52,8 drink+18 at 0,-68
+    mark bubble: oval 3+i drink+40 x 5 at -34+i*16,-24-odd(i)*18
+    mark shine: poly -26,-90 -20,-90 -52,-14 -64,-14 white fade .2
+  tick: line 4+i*9,-104+i*14 16+i*9,-104+i*14 sky-30 1.8 x 3
+  lip: oval 21,5 pane at 0,-172
+tube-lab : group                                     # a test tube upright, 150 high, its middle at the origin
+  with drink blue
+  tube: blob -11,-76! 11,-76! 11,62 0,74 -11,62 glass+20
+    mark drink: box 40,70 drink at 0,48
+    mark shine: box 4,150 white at -6,0 fade .25
+  lip: oval 14,3.6 glass at 0,-76
+trolley-side : group                                 # a supermarket trolley from its side, facing right, its handle at the left; its wheels on the ground, 190 wide
+  with color steel, grip_c red
+  leg: limb -48,-66 -62,-12 color 6
+  leg: limb 62,-66 70,-12 color 6
+  bar: limb -56,-38 66,-38 color 5
+  bar: limb -60,-16 70,-16 color 6
+  frame: limb -78,-138! -48,-66! 62,-68! color 6
+  net: poly -72,-138 82,-138 62,-68 -48,-68 white fade .49 edge color thick 3
+    mark mesh-square color 13 2
+  rail: limb -76,-138! 82,-138! 62,-68! color 5
+  arm: limb -74,-140 -86,-150 color 7
+  grip: limb -98,-164 -86,-150 grip_c 13
+  wheel: oval 9 iron at -62,-9
+  wheel: oval 9 iron at 70,-9
+  hub: oval 3 silver at -62,-9 thick 1.2
+  hub: oval 3 silver at 70,-9 thick 1.2
+camera-held : group                                  # a camera from the front, its middle at the origin
+  with color black
+  hump: box 16,8 color+12 round 2 at 0,-17
+  body: box 50,30 color round 4
+  mark top: box 60,8 silver at 0,-12
+  lens: oval 12 iron at 0,2
+  glass: oval 7.5 sky-30 at 0,2 edge none
+  glint: oval 2.4 white at -3,-1 edge none
+  button: box 6,4 red at 16,-17 thick 1.2
+cassette-tape : group                                # 170 by 108, its middle at the origin
+  with color black, label_c cream, band_c red
+  case: box 170,108 color round 6
+  label: box 142,66 label_c round 4 at 0,-12 thick 1.6
+    mark band: box 200,8 band_c at 0,20
+  window: box 72,28 brown-20 round 8 at 0,-10 thick 1.6
+  hub: oval 10 white at 23,-10 mirror thick 1.4
+  tooth: line 0,-9 0,-5 black 2.4 x 6 spin 60 at 23,-10 mirror
+  foot: poly 46,30 54,53 both color+18 thick 1.4
+  hole: box 6,6 color-30 x 2 step 20,0 at 10,43 mirror edge none
+  screw: oval 2.6 grey at 77,-46 mirror thick 1
+  screw: oval 2.6 grey at 77,46 mirror thick 1
+reel-tape : group                                    # an open reel seen from its side: film or tape wound on it
+  with r 40, color steel+12, wound brown, holes 3
+  disc: oval r color shaded 10
+  wind: oval r*.8 wound edge none if 0
+  hole: oval r*(.9/holes) wound around holes by r*.56,0 first -90 thick 1.4
+  hub: oval r*.2 color+14 thick 1.4
+  pin: oval r*.07 black edge none
+speaker-cone : group
+  with r 30, color black, cone_c iron
+  rim: oval r color
+  ring: ring r*.86,r*.78 color+34 edge none
+  cone: oval r*.68 cone_c thick 1.4
+  cap: oval r*.28 color+18 thick 1.2 shine
+reel-grille : group                                  # n level slits, w wide, 5 apart
+  with color black, n 5, w 30, gap 5
+  line -w/2,0 w/2,0 color 2 x n step 0,gap at 0,-(n-1)*gap/2
+record-disc : group                                  # a gramophone record, face on
+  with r 70, color black, label_c red
+  disc: oval r color
+  groove: arc r*(.9-i*.12) 360 0 color+18 1.2 x 5
+  light: sector r*.96 26 200 white edge none fade .03 inner r*.4
+  light: sector r*.96 26 20 white edge none fade .03 inner r*.4
+  label: oval r*.34 label_c
+  hole: oval r*.06 white thick 1
+handset : group                                      # a telephone's receiver lying across, 120 long
+  with color black
+  cup: box 32,20 color round 8 at 42,3 mirror
+  bar: limb -46,-5 0,-11 46,-5 color 15
+  light: line -34,-12 0,-16 34,-12 color+45 2
+seal : group                                         # a wax or paper seal with two ribbons
+  with color red
+  ribbon: poly -3,4 7,4 11,32 5,27 0,32 color-15 turn 14
+  ribbon: poly -7,4 3,4 0,32 -5,27 -11,32 color-15 turn -14
+  disc: ngon 14 12 color
+  inner: oval 8 color+18 thick 1.2

@@ -1,4 +1,5 @@
 import os
+from kit import parts_build
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import json, math
 p = os.path.join(ROOT, 'assets/architecture/pantheon.json')
@@ -8,8 +9,7 @@ P.update({"floor": 0.6, "intColH": 10.2, "intEntH": 2.2, "atticH": "springH - fl
           "_floor": "the rotunda and portico floors stand on a podium: three steps up from the square",
           "_intColH": "the interior order: the columns screening the niches and the entablature they carry round the room",
           "_atticH": "the attic zone between that entablature and the dome's springing, with its blind windows"})
-parts = {}; build = []
-def add(n, dd): parts[n] = dd; build.append(n)
+parts, build, add = parts_build()
 ring = lambda **kw: {"type": "ring", "place": [[0, 0, 0, 0]], **kw}
 # ---- the floor, laid first: the niches stand on it
 add("rotunda floor", ring(count=24, rOuter="R + nicheT", rInner=0.5, height="floor", solid=True,

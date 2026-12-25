@@ -397,6 +397,23 @@ joint's triangles against all the others) and in renders from low and from under
 - **sea** (sea.py): a 220 m container ship stacked with containers; the 40 ft and 20 ft containers.
 - **carriages** (carriages.py): stagecoach, brougham, hansom cab, gig, horse omnibus.
 - **machines** (machines.py): excavator, bulldozer, tractor, forklift, tower crane, mixer truck.
+  - The forklift's mast moves (2026-12-22): two slides on `by: "lift"` (0..1) -- `innerMast` 1.5 m and `carriage`
+    3.0 m, the inner channels rising half as far as the forks, as a duplex mast's chain doubles the ram's stroke (the
+    chain itself is a fixed bar on the inner mast). `mshot.py ... drive:lift:0.5` raises it for the views after. The
+    game drives it (driving.js FORKLIFT, docs/world.md "The forklift").
+- **cargo handling** (handling.py, 2026-12-22): the EUR pallet (1.2 x 0.8 x 0.144 m: three top boards wide and two
+  narrow, nine blocks, three runners, the brands on the corner blocks); `pallet-cartons` (24 cartons in three layers,
+  taped and labelled, two bands of film round them -- a sheet over the whole face greyed the cartons out) and
+  `pallet-sacks` (20 sacks cross-stacked). Their fork pockets are 0.1 m high from the ground: the forks' tops at that
+  height lift them (driving.js PALLET).
+- **lifts** (handling.py, 2026-12-22): `lift-car` (a passenger car 1.4 x 1.1 m inside, 2.2 high, on a floor 0.12 thick;
+  origin the floor's top at the middle, its doorway at +x; walls, kick plates, ceiling and light, mirror, handrails,
+  the operating panel on the right return with its display and three buttons, the display over the doors; outside the
+  crosshead, stiles, guide shoes, ropes; two door leaves on slides `doorL`/`doorR`, `by: "car"`, opening 0.4 m each)
+  and `lift-landing` (the frame and doors on a floor: origin the hall face of the shaft wall at the floor, +x into the
+  hall; jambs, head, sill, the floor indicator over it, the call button beside it; leaves `doorL`/`doorR` on
+  `by: "landing"`). The two are driven apart so the game opens a landing's doors only where the car stands
+  (elevators.js, docs/world.md "Lifts").
 - **arms** (arms.py):
   - revolver, pistol
   - bolt rifle (`scope`), pump shotgun

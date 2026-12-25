@@ -1,0 +1,377 @@
+# MUSIC, STAGE, SPORT, TOYS AND GAMES.
+
+jersey : shirt
+  with trim white, number " "
+  collar: poly 0,-138 9,-149 6,-150 0,-143 both trim thick 1.2
+  digits: text number 26 trim bold at 0,-117
+jersey-flat : group
+  with color red
+  sleeve: poly 30,-58 66,-34 54,-8 34,-20 color mirror
+  body: poly 12,-62 34,-58 36,62 both color round 2 shaded 10
+  collar: poly 0,-44 12,-64 17,-60 0,-36 white mirror thick 1.4
+# balls, 10 in radius unless told
+ball-foot : group
+  with r 10, color white
+  ball: oval r color shaded 12
+    mark patch: ngon r*.42 5 black
+    mark patch: ngon r*.42 5 black around 5 by r*1.02,0 turn 90
+    mark seam: line r*.4,0 r*.75,0 black 1 around 5 by 0,0
+ball-basket : group
+  with r 12, color orange
+  ball: oval r color shaded 12
+    mark seam: line 0-r,0 r,0 black 1.4
+    mark seam: line 0,0-r 0,r black 1.4
+    mark seam: line r*.8,0-r r*.45,0 r*.8,r black 1.4 mirror
+ball-hand : group
+  with r 9, color amber, seam white
+  ball: oval r color shaded 12
+    mark band: arc r*.9 150 200 seam 1.6 at r*.7,0
+    mark band: arc r*.9 150 20 seam 1.6 at r*-.7,0
+ball-tennis : group
+  with r 5, color lime
+  ball: oval r color
+    mark seam: arc r*.8 140 200 white 1.2 at r*.8,0
+racket : group
+  with frames red
+  strings: oval 14,18 paper at 0,-44 edge none fade .49
+    mark mesh-square grey 7 1
+  throat: line 0,-20 7,-29 frames 3 mirror
+  rim: ring 15.5,13 frames at 0,-44 size 1,1.25
+  handle: limb 0,8 0,-20 black 5
+glove-boxing : group                                 # laid on a hand
+  with color red
+  cuff: box 13,7 white at 0,-4 round 2
+  thumb: oval 4,6 color at -8,4
+  fist: blob -7,0 7,0 10,8 7,17 -5,17 -9,9 color shaded 12
+card-flat : group                                    # a referee's card
+  with color yellow
+  box 13,18 color round 2
+trophy : group                                       # a cup 50 high, standing on the origin
+  with metal gold
+  handle: ring 10,6.5 metal-10 at 15,-37 mirror
+  foot: box 24,8 walnut at 0,-4 round 1
+  stem: poly 3,-26 8,-8 both metal-8
+  bowl: blob 17,-50! 15,-34 5,-24 both metal shine
+  rim: oval 17,3 metal-25 at 0,-50
+podium-block : group                                 # a winners' step, its top `high` over the ground
+  with color white, high 40, place "1"
+  body: box 62,high color at 0,0-high/2 shaded 8
+  number: text place high*.6 red bold at 0,0-high/2
+goal-frame : group                                   # a football goal from the front, 150 wide, 56 high, standing on the origin
+  with w 150, h 56, post white
+  net: box w,h cloud at 0,-h/2 edge none fade .25
+    mark mesh grey-14 w/9 1.4
+  frame: limb -w/2,0 -w/2,-h! w/2,-h! w/2,0 post 6
+pitch-scene : scene                                  # on the grass before the stand
+  crowd: box 260,84 navy at 0,-26 under ground
+    mark people: oval 5,6 mix(skin2;red;rnd(i;0;.9)) x 80 at -118+mod(i;20)*12.4,-34+floor(i/20)*17+3*rnd(i) edge none
+  boards: box 260,14 white at 0,20 under ground
+    mark stripes sky 8 .6
+pitch : group                                        # a football field from above, 200 by 130
+  with color grass
+  field: box 200,130 color
+    mark stripes color-8 6
+  outline: box 184,114 none edge white thick 2.4
+  half: line 0,-57 0,57 white 2.4
+  circle: ring 17,16 white edge white thick 1
+  area: box 30,64 none edge white thick 2.4 at 77,0 mirror
+  goal-area: box 12,34 none edge white thick 2.4 at 86,0 mirror
+  goal: box 6,20 white at 95,0 mirror
+  spot: oval 1.8 white at 70,0 mirror edge none
+player-dot : group
+  with color red
+  oval 6 color
+basket-hoop : group                                  # 90 high
+  post: limb 0,0 0,-78 iron 5
+  board: box 40,28 white at 0,-84
+  square: box 16,11 none edge red thick 2 at 0,-80
+  net: poly 9,-72 6,-56 both white fade .64
+  rim: limb -10,-73 10,-73 orange 3
+playing-card : group                                 # 70 by 100
+  with color white, ink red, sign "A"
+  card: box 70,100 color round 6
+  corner: text sign 17 ink bold at -25,-37
+  corner: text sign 17 ink bold at 25,37 turn 180
+chess-base : group                                   # the foot and collar of a chess piece, standing on the origin
+  with wood cream
+  foot: box 60,12 wood round 5 at 0,-6
+  step: box 46,10 wood round 4 at 0,-16
+  body: poly 9,-66 18,-20 both wood shaded 14
+  collar: box 34,7 wood round 3 at 0,-66
+poker-chip : group
+  with color red
+  rim: oval 16 color
+  mark spot: box 7,40 white x 3 turn i*60 at 0,0
+  inner: oval 10 color+16 thick 1.2
+pips : group                                         # the spots of a die's face, `n` of them, `gap` from its middle
+  with n 5, gap 14, r 4.6, color black
+  middle: oval r color edge none if odd(n)
+  corner: oval r color edge none x 2 at gap*(i*2-1),gap*(i*2-1) if max(n-1;0)
+  corner: oval r color edge none x 2 at gap*(i*2-1),gap*(1-i*2) if max(n-3;0)
+  side: oval r color edge none at gap,0 mirror if max(n-5;0)
+die : group                                          # a die 60 wide, its foot's middle at the origin; its faces front, top, side
+  with color white, dot black, front_n 5, top_n 1, side_n 3
+  body: slab color w 60 h 60 deep 24
+  front: pips front_n color dot at 0,-30
+  top: pips top_n color dot size .9,.24 skew -58 at 12,-67
+  side: pips side_n color dot size .4,.9 at 42,-37 
+board-lying : group                                  # a games board lying before us: `far` and `near` its half widths, `h` its height, n by m squares; the near edge on y 0
+  with color cream, dark brown, frames mahogany, far 76, near 96, h 96, n 8, m 8, lip 12
+  side: poly -near-8,6 near+8,6 near+7,6+lip -near-7,6+lip frames-14
+  frame: poly far+6,-h-6 near+8,6 both frames
+  field: poly far,-h near,0 both color thick 1.4
+  row: board-row x m q i n n m m h h far far near near dark dark
+board-row : group                                    # the dark squares of the board's row q
+  with dark brown, far 76, near 96, h 96, n 8, m 8, q 0, u far+(near-far)*q/m, v far+(near-far)*(q+1)/m
+  square: poly ((i*2+odd(q+1))*2/n-1)*u,-h+h*q/m ((i*2+odd(q+1)+1)*2/n-1)*u,-h+h*q/m ((i*2+odd(q+1)+1)*2/n-1)*v,-h+h*(q+1)/m ((i*2+odd(q+1))*2/n-1)*v,-h+h*(q+1)/m dark edge none x floor(n/2)
+counter-flat : group                                 # a draughts or backgammon piece lying, 20 wide
+  with color cream
+  side: oval 10,5 color-22 at 0,3 thick 1.6
+  top: oval 10,5 color thick 1.6
+cone-man : group                                     # a pawn of a board game, 40 high on the origin
+  with color red
+  body: poly 4,-26 11,0 both color round 2
+  head: oval 7 color+8 at 0,-31
+domino : group                                       # a tile 40 by 78, its halves a and b
+  with color ink-20, dot white, a 5, b 2
+  back: box 40,78 color+22 round 5 at 4,3
+  face: box 40,78 color round 5
+  line: line -14,0 14,0 grey 1.6
+  pin: oval 2 gold edge none
+  upper: pips a gap 10 r 3 color dot at 0,-20
+  lower: pips b gap 10 r 3 color dot at 0,20
+tile-mahjong : group                                 # 48 by 64, its foot's middle at the origin; its sign round 0,-32
+  back: box 48,64 forest-10 round 6 at 5,-35
+  side: box 48,64 cream-14 round 6 at 3,-33
+  face: box 48,64 ivory+4 round 6 at 0,-32
+toy-horse : group                                    # a wooden horse facing right, 120 long, its hooves on the origin's level
+  with coat pine, mane_c brown-20, legs_x 0
+  tail: blob -58,-86 -70,-84 -82,-62 -80,-44! -68,-54 -56,-72 mane_c
+  leg-far: limb 26,-58,14 34+legs_x,-6,10 coat-18
+  leg-far: limb -40,-58,14 -36-legs_x*.3,-6,10 coat-18
+  mane-far: none
+  body: blob -58,-92 -30,-90 10,-88 30,-112 46,-134 62,-136! 74,-124 88,-112 86,-102 74,-100 58,-106 50,-84 46,-62 20,-54 -30,-52 -56,-58 -64,-76 coat shaded 12
+  ear: leaf 16,9 coat-8 at 56,-132 turn -78
+  mane: blob 54,-138! 40,-134 24,-112 14,-90! 28,-94 38,-114 52,-126 mane_c
+  eye: oval 2.6 black at 66,-120 edge none
+  leg: limb 36,-60,17 46+legs_x,-6,11 coat
+  leg: limb -48,-62,18 -52-legs_x,-6,11 coat
+wheel-toy : group                                    # a toy's wheel
+  with color red, r 14
+  tyre: oval r color
+  hub: oval r*.45 amber thick 1.4
+pin-skittle : group                                  # a ninepin of wood, 92 high
+  with wood pine+8
+  body: skittle
+    body wood
+skittle : group
+  body: blob 0,-92 9,-86 6,-66 13,-34 8,0! both white
+  mark band: box 40,5 red x 2 at 0,-70+i*8 on body
+weight-plate : group                                 # a barbell's disc seen a little from its side, `r` high
+  with color red, r 50
+  rim: oval r*.24,r color
+  face: oval r*.19,r*.84 color+12 at r*.05,0 thick 1.4
+  hub: oval r*.06,r*.2 steel at r*.06,0 thick 1.4
+board-ride : fused                                   # a board from above, standing upright: its two ends alike
+  with color teal, w 26, h 100
+  blob 0,-h w*.8,-h*.96 w,-h*.82 w*.86,0 w,h*.82 w*.8,h*.96 0,h both color
+gamepad : group                                      # 120 wide
+  with color cloud
+  body: blob 0,-24 34,-26 50,-14 60,20 48,30 32,12 0,10 both color shaded 10
+  cross-pad: box 18,6 black at -38,-8 round 1 
+  cross-pad: box 6,18 black at -38,-8 round 1 edge none
+  button: oval 4.4 mix(red;blue;odd(i)) around 4 by 8,0 at 38,-8 thick 1.2
+  stick: oval 8 iron at 15,4 mirror
+jigsaw-bit : view                                    # 72 square; `up` 1: a knob above, `knob` 1: one on the right
+  with color day, up 1, knob 1
+  frame: blob -36,-36! -7,-36! -12,-36-10*up 0,-36-19*up 12,-36-10*up 7,-36! 36,-36! 36,-7! 36+10*knob,-12 36+19*knob,0 36+10*knob,12 36,7! 36,36! -36,36! color
+nest-doll : group                                    # a wooden doll, 80 high, on the origin
+  with color red, scarf crimson
+  body: blob 0,-82 15,-78.5 21.9,-64.7 19.6,-53.1 26.6,-38.1 25.4,-11.5 20.8,0! both color shaded 12
+  hood: oval 15.6,16.7 amber at 0,-61.2
+  face: oval 12.1,12.7 skin2 at 0,-60.1
+  hair: blob 0,-73.9! 9.2,-69.3 11.5,-61.2! 4.6,-67 0,-71.6 both hair_brown
+  eye: oval 1.2 black at 4,-59.5 mirror edge none
+  cheek: oval 2.3,1.7 pink at 6.9,-54.9 mirror edge none
+  mouth: line -2.3,-53.1 0,-52 2.3,-53.1 red 2
+  apron: oval 14.4,19.1 cream at 0,-21.9
+  leaf: leaf 10.4,5.2 green at 0,-11.5 turn -20 mirror
+  petal: oval 3.5 red around 6 by 5.2,0 at 0,-24.3 thick 1.4
+  heart: oval 2.9 amber at 0,-24.3 thick 1.4
+clapper : group                                      # a film clapperboard, 110 by 84
+  with color ink
+  board: box 110,70 color round 3 at 0,10
+  words: line -44,2+i*18 -10,2+i*18 white 3 x 3
+  words: line 6,2+i*18 44-i*8,2+i*18 white 3 x 3
+  bar: box 110,14 white at 0,-30
+    mark stripes color 5 lean 30
+  arm: box 112,14 white at 0,-44 turn -8
+    mark stripes color 5 lean -30
+stage-scene : view                                   # a stage from the hall: curtains, boards; the actors stand at y 70
+  with curtain red-10, back_c navy, boards oak
+  frame: box 240,200 back_c round 22
+  floor: poly -110,38 110,38 130,110 -130,110 boards edge none
+  joint: line -90+i*30,38 -114+i*38,110 boards-18 1.4 x 7
+  front: box 250,20 boards-26 at 0,92
+  drape: blob -124,-90! -74,-90! -80,-20 -96,30 -92,76! -124,76! curtain mirror
+    mark stripes curtain-16 5
+  valance: box 250,34 curtain at 0,-88 scallop 7,14
+    mark band: box 260,5 gold at 0,14
+light-beam : poly                                    # a spotlight's light from the top
+  pts -8,-90 8,-90 44,86 -44,86
+  color lemon edge none fade .08
+auditorium : room                                    # a stage under curtains, rows of seats before it
+  with cloth crimson
+  paint walnut-6  floor 26  joints 0
+  scene: box 170,96 lemon+8 at 0,-28
+  stage: box 176,12 oak at 0,22
+  drape: poly 96,-90 60,-90 64,24 96,24 cloth mirror
+    mark stripes cloth-16 4
+  valance: box 192,20 cloth round 3 scallop 5,9 at 0,-84
+  row: group x 3 at 0,52+i*22
+    seat: box 18,22 cloth round 5 x 11 step 21,0 at -105,0
+      mark top: box 20,7 cloth+16 at 0,-8
+film-camera : group                                  # on its tripod, facing right, 80 high
+  leg: line 0,8 -18,82 iron 4
+  leg: line 0,8 18,82 iron 4
+  leg: line 0,8 0,82 iron 4
+  body: box 42,26 black round 3
+  reel: oval 11 iron x 2 at -11+i*22,-22
+  hub: oval 4 grey x 2 at -11+i*22,-22 edge none
+  lens: poly 21,-6 34,-10 34,10 21,6 iron
+mic : group
+  with color black
+  stem: limb 0,14,5 0,-10,7 color
+  head: oval 7,8 steel at 0,-17
+    mark mesh iron 5 1
+mic-stand : group                                    # its foot at the origin, the head 128 high
+  foot: box 34,5 iron at 0,-2 round 2
+  pole: box 3,118 iron at 0,-60
+  mic: mic at 0,-116 size .9
+easel-stand : group                                  # 200 high, standing on the origin, its ledge at y -70
+  with wood pine
+  back: limb 0,-190 12,-4 wood-20 6
+  leg: limb 6,-196 44,0 wood 7 mirror
+  ledge: box 110,8 wood-8 at 0,-68
+  top: box 30,7 wood-8 at 0,-176
+brush-lying : group                                  # its hairs' tip at the origin
+  with color crimson
+  hair: leaf 20,9 brown turn 133 flip fat .6 at 0,0
+  hold: limb 13,-14 22,-24 steel 7 flat
+  handle: limb 22,-24,7 58,-62,3 color
+roll-rod : group                                     # a rolled edge of a scroll, `len` long, its middle at the origin
+  with color straw, len 130, knob_c cream, r 11
+  knob: limb len*-.5-10,0 len*.5+10,0 knob_c 9
+  end: oval 5,9 knob_c at len*.5+12,0 mirror
+  roll: box len,r*2 color round 5 shaded 12
+seat-row : group                                     # a row of n theatre seats from behind, 220 wide
+  with cloth crimson
+  seat: box 24,30 cloth round 6 x 9 at -108+i*27,-12 shaded 10
+fretted : group                                      # a plucked instrument from the front: its body's middle at the origin, the neck up from y -joint for `len`; `body`, `hole`, `bridge` are its own
+  with wood caramel, neck_c ebony, head_c walnut, peg_c cream, string_c cream, strings 6, frets 12, len 84, neck_w 13, joint 34, pegs 3, pitch 1.8, low 30, tail none
+  peg: limb 0,0 14,0 grey 2.4 x pegs at 6,-joint-len-9-i*9 mirror
+  key: oval 4.4,3.4 peg_c x pegs at neck_w*.5+12,-joint-len-9-i*9 mirror thick 1.4
+  head: poly neck_w*.42,-joint-len neck_w*.72,-joint-len-8 neck_w*.8,-joint-len-9*pegs-5 0,-joint-len-9*pegs-9 both head_c round 2
+  tail: none
+  body: blob 0,-joint 24,-joint+6 20,-8 34,18 22,44 0,48 both wood shaded 12
+  hole: oval 10 black at 0,-10
+  neck: box neck_w,len+8 neck_c at 0,-joint-len/2+4
+  fret: line -neck_w*.46,0 neck_w*.46,0 brass 1.2 x frets at 0,-joint-len+(i+.8)*(len+4)/frets
+  bridge: box 24,5 neck_c at 0,low round 1
+  string: line (i-(strings-1)/2)*pitch,-joint-len (i-(strings-1)/2)*pitch,low string_c 1 x strings
+bowed : group                                        # violin, cello, double bass from the front: the body's middle at the origin, 100 high, the neck up for `len`
+  with wood leather+10, neck_c ebony, peg_c ebony, len 62, strings 4, shoulder 27, pegs 2, pin 0
+  pin: limb 0,46,4 0,50+pin,2 iron if pin
+  peg: limb 0,0 13,-1 peg_c 5 x pegs at 2,-50-len-10-i*11 mirror
+  neck: limb 0,-46,9 0,-50-len,7 wood-10 flat
+  scroll: limb 0,-48-len,8 0,-74-len,9 wood-10
+  curl: oval 6.5 wood-10 at 0,-78-len
+  curl-in: oval 2 wood-40 at 0,-78-len edge none
+  body: blob 0,-52 shoulder*.6,-51 shoulder,-40 shoulder,-26 24,-16! 19,-1 27,12! 35,24 34,42 18,51 0,52 both wood shaded 14
+    mark seam: blob 0,-47 shoulder*.6,-46 shoulder-5,-38 shoulder-5,-26 17,-14 14,0 21,14 30,26 28,40 15,46 0,47 both wood+8
+  slot: line 11,-10 15,-6 11,4 8,13 13,17 wood-60 2.4 mirror
+  board: poly 3,-50-len 5.5,-14 both neck_c thick 1.4
+  tail: blob 7,20! 5,44 0,48 both neck_c thick 1.6
+  string: line (i-(strings-1)/2)*1.7,-50-len (i-(strings-1)/2)*2.4,22 cream .9 x strings
+  bridge: poly 9,8 11,11 both pine thick 1.2
+bow-long : group                                     # a fiddle's bow lying along x, 130 long, its frog at the origin
+  with wood walnut
+  hair: line 4,5 124,3 ivory 2.4
+  stick: limb -8,0,4 60,-5,4 128,0,3.4 wood
+  frog: box 12,8 ebony at 4,3 round 1
+  tip: poly 122,-3 131,-1 126,7 wood
+pipe-tube : group                                    # a wind instrument upright: its top at the origin, `len` down, wide `w` above and `w2` below; n holes from `from_h` on, `gap` apart
+  with wood pine, len 180, w 14, w2 14, n 7, from_h 60, gap 13, hole_r 2.4
+  tube: poly w/2,0 w2/2,len both wood shaded 14
+  hole: oval hole_r wood-60 x n at 0,from_h+i*gap edge none
+ferrule-ring : box                                   # a ring round a tube
+  r 18,6  round 2
+horn-bell : group                                    # a brass bell flaring to the right from the origin: `len` long, `r` its mouth's half height
+  with metal gold-8, len 60, r 32, w 5
+  cone: blob 0,-w! len*.5,-w*1.5 len*.82,-r*.5 len,-r! len,r! len*.82,r*.5 len*.5,w*1.5 0,w! metal shaded 10
+  mouth: oval r*.16,r metal-14 at len,0
+horn-flower : group                                  # a gramophone's horn: its narrow end at the origin, the mouth up to the left
+  with color brass, r 48
+  neck: limb 0,0,7 6,-26,9 -10,-46,14 -34,-66,30 color
+  bell: oval r,r*.8 color-6 at -56,-84 turn 38
+  rib: line 0,0 r*.98*cos(i*30),r*.78*sin(i*30) color-32 1.6 x 12 at -56,-84 turn 38
+  throat: oval r*.36,r*.28 color-46 at -53,-81 turn 38 edge none
+brass-tube : limb                                    # a pipe of brass
+  color gold-8  wide 9
+brass-horn : group                                   # a hunting horn, 110 wide
+  tube: ring 35,24 brass
+  shine: arc 30,27 200 80 brass+24 4
+  mouth: limb -10,-26,7 -40,-34,6 -56,-37,6 brass
+  cup: box 7,15 brass round 2 at -58,-37 turn 8
+  bell: poly 14,18 34,19 58,2 78,-14 74,44 52,34 32,32 12,32 brass+8 round 6
+  mark mouth: oval 7,30 brass-24 at 77,15
+valve-set : group                                    # n valves side by side, their buttons at the top; the middle of the first at the origin
+  with metal gold-8, n 3, high 40, gap 12
+  stem: line 0,-high/2 0,-high/2-7 silver 3 x n step gap,0
+  button: oval 5.4,2.6 white x n at i*gap,-high/2-8 thick 1.2
+  tube: box gap-2,high metal+8 round 2 x n step gap,0 shaded
+  cap: box gap,6 metal-10 round 1 x n step gap,0 at 0,-high/2+3 thick 1.2
+  cap: box gap,6 metal-10 round 1 x n step gap,0 at 0,high/2-3 thick 1.2
+mouthpiece-cup : group                               # a brass player's, pointing left
+  tube: poly 0,-3 0,3 -14,2 -14,-2 silver
+  cup: poly -14,-3 -24,-6 -24,6 -14,3 silver
+drum-shell : group                                   # a drum seen a little from above: half as wide as `w`, its foot at the origin; `lugs` screws round it
+  with color steel, skin_c cream, hoop_c silver, w 50, h 44, lugs 6
+  body: blob w,-h! w,0 0,w*.28 both color shaded 14
+  bolt: limb 0,-7 0,7 hoop_c 5 x lugs at w*.9*sin((i-(lugs-1)/2)*150/lugs),-h*.5+w*.25*cos((i-(lugs-1)/2)*150/lugs)
+  hoop-low: blob w+1,-7! w+1,1 0,w*.3 both none edge hoop_c thick 1 if 0
+  hoop: oval w+3,w*.3 hoop_c at 0,-h+3
+  skin: oval w-1,w*.26 skin_c at 0,-h
+drumstick : limb                                     # from the hand to its small round end
+  pts 0,0,7 70,0,6 90,0,3 98,0,6
+  color pine
+piano-keys : group                                   # n white keys and the black ones between them, w wide, h deep, the middle of the back edge at the origin
+  with n 21, w 150, h 20, white_c white, black_c black
+  bed: box w,h white_c at 0,h/2 thick 1.4
+  gap: line 0,0 0,h ink 1 x n-1 at -w/2+(i+1)*w/n,0
+  black-key: box w/n*.55,h*.6 black_c x n-1 at -w/2+(i+1)*w/n,h*.3 edge none if 0
+  sharp: box w/n*.6*(1-not(mod(i;7)-2)-not(mod(i;7)-6)),h*.6 black_c x n-1 at -w/2+(i+1)*w/n,h*.3 edge none
+beater : group                                       # a stick with a round head, the head at the origin
+  with color cream, len 80
+  stick: limb 0,0 0,len oak 5
+  head: oval 8 color shine
+tent-far : group                                   # a ridge tent from its open end, 90 wide
+  with cloth orange
+  side: poly 0,-62 46,0 both cloth
+  gap: poly 0,-54 16,0 both cloth-45
+  flap: poly 0,-54 16,0 26,0 cloth+18 thick 1.4 mirror
+  rope: line 44,-3 58,3 ink 1.6 mirror
+spade-sign : group                                   # as on playing cards, 20 high, its middle at the origin
+  with color ink
+  foot: poly 0,0 4,11 -4,11 color edge none
+  sign: blob 0,-11! 3,-6 9,0 9,5 4,9 0,6.5! both color edge none
+club-sign : group
+  with color ink
+  foot: poly 0,0 4,11 -4,11 color edge none
+  lobe: oval 5.4 color edge none around 3 by 5.4,0 first -90
+diamond-sign : group
+  with color red
+  sign: poly 0,-11 8,0 0,11 -8,0 color edge none
+heart-sign : group
+  with color red
+  sign: blob 0,-5! 3,-9 8,-8 9,-3 6,3 0,10! both color edge none

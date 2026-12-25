@@ -14,11 +14,12 @@
 #   one balcony and a kiosk (the `chhatri`) on top.
 #   East is +x (toward the entrance), south is +z; the dome's axis at the origin. Numbers are worked here and written as
 #   numbers.
-import os, json, math
-from kit import onion_h, tiles, side_away, muqarnas as muq_cells, muqarnas_box
+import os, json, math, functools
+from kit import parts_build
+from kit import door as kit_door, finial as kit_finial, onion_h, tiles, side_away, muqarnas as muq_cells, muqarnas_box
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
+finial = functools.partial(kit_finial, add)
 def muqarnas(name, X, Z, yaw, w, s, it):
     return muq_cells(X, Z, yaw, w, s, it, tiers=(5, 7, 9, 11, 13))
 def muqarnas_part(name, at, w): add(name, muqarnas_box(w, at, "its cells"))
@@ -27,12 +28,7 @@ Q = math.pi / 2
 r4 = lambda v: round(v, 4)
 POINTED = {"profile": "pointed", "spread": .5}
 
-def finial(name, x, y, z, h, about=None):
-    """the gilt finial on a dome's crown: a spike and a ball"""
-    add(name, {"type": "column", "radius": r4(h * .045), "height": h, "sides": 8, "taper": .3, "at": [[r4(x), r4(y), r4(z), 0]],
-               **({"_about": about} if about else {})})
-    add(name + " ball", {"type": "column", "radius": r4(h * .1), "height": r4(h * .14), "sides": 10, "taper": .5, "at": [[r4(x), r4(y + h * .4), r4(z), 0]]})
-def door(at=0, w=3.2, s=4.5): return {"at": r4(at), "width": r4(w), "sill": 0, "springing": r4(s), "head": POINTED}
+def door(at=0, w=3.2, s=4.5): return kit_door(at, w, s, POINTED, glass=None)
 def iwan_door(w, it, s):
     """the door through a `portal`'s iwan (its own default), which the building behind must open to match"""
     return min(3.2, (w / 2 + it) * .5 - .25), s * .45

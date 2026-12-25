@@ -35,7 +35,7 @@ export const SKYSTEEDS = {
   griffin: { fold: [[94, 0, -6], [-29, -72, 0], [29, 0, 0]], squeeze: [.65, .3, .25], alt: [18, 30], radius: [20, 34], speed: [8, 10],
              aloft: [40, 90], ground: [60, 160], first: [15, 50], gallop: 7, run: 3, climb: 3.2, sink: 2.8, fin: 26, glide: .22,
              beatHz: [.8, 1.15], slot: 8, flaps: [4, 0, 3, 0, 5, 2, 0, 3, 0], clear: 16, legs: .35, wingSpeed: .4,
-             tuck: { front: [55, -110, -30], hind: [-105, 20, 15] } },
+             tuck: { front: [55, -150, -55], hind: [-105, 20, 15] } },   // (2026-12-19 motion review: the eagle forelegs folded tighter, the talons drawn back under the chest -- at [55, -110, -30] they hung down below it)
 };
 // a rotation's quaternion from Euler XYZ (radians) -- the shape skeleton.js reads an.pose by ({ x, y, z, w }). (2026-11-07:
 // and _x.._w too -- skeleton.js hands it to THREE's Matrix4.makeRotationFromQuaternion, whose compose reads a Quaternion's

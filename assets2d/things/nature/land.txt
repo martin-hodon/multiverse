@@ -1,0 +1,437 @@
+# LANDFORMS, each a scene (parts/scene.txt)
+
+# ---- hills and mountains
+hill : scene "Hill"
+  sun: sun at -76,-58
+  cloud: cloud at 78,-58
+  hill: hill grass-8 at 10,44 size 1.7 under ground
+  tree: tree-round at 10,-22 size .9 under hill
+mountain : scene "Mountain"
+  cloud: cloud at -70,-60
+  peak: mountain at -40,50 size 1.2 under ground
+  peak: mountain at 30,50 size 1.75 under ground
+  trees: tree-fir x 7 at -100+i*33,50+9*rnd(i) size .8
+mountain-range : scene "Mountain range"
+  far: mountain slate+22 x 5 at -100+i*50,46 size .95+.35*rnd(i+4) under ground
+  near: mountain x 4 at -90+i*62,50 size .8+.4*rnd(i+1) under ground
+high-mountains : scene "High mountains"
+  earth slate+10  horizon 62
+  sun: sun at -88,-72 size .6
+  peak: mountain at 72,72 size 1.7 under ground
+  peak: mountain at -70,72 size 1.5 under ground
+  main: mountain at 2,72 size 1.9,2.1 under ground
+  cloud: cloud at -62,20 size .8
+  cloud: cloud at 70,36 size .7
+foothills : scene "Foothills"
+  far: mountain slate+15 x 4 at -100+i*66,20 size 1.1+.3*rnd(i) under ground
+  hill: hill conifer+14 x 3 at -80+i*84,48 size 1.3 under ground
+  low: hill grass-6 x 3 at -100+i*96,64 size 1.2 under ground
+  horizon 55
+  tree: tree-round x 5 at -96+i*48,78+8*rnd(i) size .5
+ridge : scene "Mountain ridge"
+  no ground
+  far: mountain slate+22 x 4 at -95+i*62,40 size 1.2
+  side: poly -130,-10 -96,-22 -70,-14 -38,-40 -14,-30 20,-62 48,-44 74,-52 130,-30 130,110 -130,110 slate
+  mark shade: poly -96,-22 -80,30 -38,-40 -20,40 20,-62 44,50 74,-52 100,50 130,20 130,120 -130,120 -130,40 slate-15
+  crest: line -130,-10 -96,-22! -70,-14! -38,-40! -14,-30! 20,-62! 48,-44! 74,-52! 130,-30 snow 7
+  climber: person at -14,-30 size .16 cloth red
+embankment : scene "Embankment"
+  bank: poly -46,-10 46,-10 100,52 -100,52 grass-12 under ground
+  mark light: poly -46,-10 -14,-10 -40,60 -110,60 grass
+  bed: poly -40,-18 40,-18 48,-9 -48,-9 gravel
+  sleeper: box 60,5 walnut at 0,-19
+  rail: box 5,9 iron at 22,-25 mirror
+  tuft: tuft x 8 at -100+i*28,60+20*rnd(i)
+foot-of-mountain : scene "Foot of a mountain"
+  peak: mountain at 0,46 size 2,1.7 under ground
+  tree: tree-fir x 3 at -104+i*24,58+8*mod(i;2) size .7
+  arrow: arrow len 46 at 98,14 turn 145
+  spot: ring 13,9 red at 48,50 size 1.5,.7 edge none
+peak : scene "Peak"
+  horizon 90
+  peak: mountain at 0,94 size 1.9 under ground
+  pole: line 0,-58 0,-88 walnut 3
+  flag: poly 0,-88 22,-81 0,-74 red
+  cloud: cloud at -84,-10 size .7
+  cloud: cloud at 84,-24 size .6
+slope : scene "Slope"
+  horizon 90
+  slope: poly -130,-52 130,72 130,110 -130,110 grass-6 under ground
+  tree: tree-fir at -90,-32
+  tree: tree-fir at 96,57
+  arrow: arrow len 90 at -40,-26 turn 25.5
+steep-slope : scene "Steep slope"
+  horizon 88
+  slope: poly -130,-64 -60,-58 -20,-20 10,34 70,84 130,90 130,110 -130,110 grass-10 under ground
+  bare: rock at 2,34 turn 55 size .8
+  high-tree: tree-fir at -84,-59 size .7
+  tree: tree-fir at 92,90
+incline : group "Incline"
+  ramp: poly -100,40 100,40 100,-50 pine
+  mark grain: grain pine-20 3
+  ball: oval 17 red shine at 38,-41
+  angle: arc 52 24 -24 navy 4 at -100,40
+  arrow: arrow len 58 navy at 6,-50 turn 156
+avalanche : scene "Avalanche"
+  earth snow  horizon 84
+  slope: poly -130,-80 -86,-92 -30,-36 60,40 130,70 130,110 -130,110 slate under ground
+  mark snow: poly -130,-110 -80,-110 -20,-20 80,40 60,84 -20,60 -130,20 snow
+  mass: fused at 34,38 turn 32
+    oval 30,18 snow at -42,-4
+    oval 26,22 snow at -12,-10
+    oval 28,20 snow at 18,-4
+    oval 20,14 snow at 42,4
+  lump: oval 5+4*rnd(i) snow x 7 at 56+i*9,34+46*rnd(i+3)
+  tree: tree-fir at 100,82 turn 24
+  tree: tree-fir at 78,96 turn 30 size .8
+
+# ---- cuts and holes
+valley : scene "Valley"
+  earth meadow  horizon 10
+  far: mountain slate+15 at -4,20 size 1.4 under ground
+  river: limb 0,12,5 14,34,9 -10,60,16 6,110,30 water
+  side: blob 130,-70! 84,-46 52,-8 22,12! 30,40 78,110! 130,110! grass-12 mirror
+  tree: tree-fir x 3 at 60+i*18,14-i*4 size .6 mirror
+  house: cabin at 36,50 size .24
+canyon : cleft "Canyon"
+  air dusk+20
+  mesa: poly -34,8 -28,-18 24,-18 32,8 terracotta+14 under ground
+gorge : cleft "Gorge"
+  rock slate+8  gap 24  foot 14  rim -72  layers 11
+  bridge: limb -30,-70 0,-62 30,-70 oak wide 4
+  rope: line -30,-80 0,-73 30,-80 oak-20 2
+  tree: tree-fir x 2 at 60+i*34,-76 size .5 mirror
+ravine : scene "Ravine"
+  horizon -30
+  far: hill grass+10 x 2 at -70+i*130,-20 size 1.3 under ground
+  cut: poly -8,-28 6,-29 26,4 14,20 50,56 34,72 64,110 -74,110 -40,74 -56,52 -20,18 -28,0 soil round 4
+  mark deep: poly 0,-30 8,4 0,20 16,54 6,110 -34,110 -14,56 -10,20 -10,0 soil-22
+  tuft: tuft x 6 at -100+i*40+odd(i)*8-(i-3)*2,10+odd(i)*52 if abs(i-2.5)-1
+crevasse : scene "Crevasse"
+  @note a deep crack in a glacier
+  earth snow-3  horizon -40
+  peak: mountain slate+20 x 3 at -80+i*76,-34 size 1 under ground
+  wall: poly -112,-8 -62,8 -30,-2 6,16 44,8 96,30 60,38 30,34 -8,40 -44,24 -76,24 ice-22 size 1.1,1.5 at 6,14
+    mark deep: poly -112,2 -62,17 -30,8 6,26 44,18 96,32 96,60 -112,60 deep_sea-10
+    mark layer: line -112,-2 -62,12 -30,2 6,20 44,12 96,30 ice 3
+  crack: line -118,2 -130,-8 ice-34 4
+  crack: line 112,59 126,74 ice-34 4
+  climber: person at -40,2 size .34 cloth orange
+chasm : cleft "Chasm"
+  rock slate  gap 40  foot 26  rim -34  layers 6  earth black
+  no river
+  person: person at 66,-40 size .26 cloth red
+  tree: tree-fir at -84,-44 size .8
+mountain-pass : scene "Mountain pass"
+  horizon 40
+  far: mountain slate+22 at 0,44 size 1.1 under ground
+  peak: mountain at -80,50 size 1.8 under ground
+  peak: mountain at 80,50 size 1.9 flip under ground
+  road: limb 0,30,4 14,38,7 -14,56,12 10,84,20 -10,120,30 sand-10
+cave : scene "Cave"
+  horizon 62
+  rock: poly -130,-20 -96,-50 -60,-78 -10,-84 40,-70 86,-40 130,-24 130,80 -130,80 stone-8 round 8 under ground
+  mark shade: poly 40,-70 60,-20 70,61 130,61 130,-40 stone-22
+  mouth: blob -46,64! -48,10 -26,-26 6,-34 36,-18 50,20 48,64! black
+  mark floor: oval 60,14 soil-20 at 2,66
+  spike: poly -5,0 5,0 0,18 stone-14 x 4 at -24+i*16,-30+abs(i-1.6)*5
+  tuft: tuft x 4 at -96+i*62,76+6*rnd(i)
+  bush: bush at -84,68 size 1.2
+crater : scene "Crater"
+  earth terracotta+12  air space  horizon -28
+  star: star 2.4 5 .4 white x 12 at -110+220*rnd(i+2),-94+50*rnd(i+5) edge none
+  rim: blob -88,24 -60,-4 0,-14 60,-4 88,24 104,44 60,70 0,78 -60,70 -104,44 terracotta+22
+  hole: oval 72,24 terracotta-22 at 0,26
+  mark floor: oval 60,18 terracotta-8 at 0,40
+  small: oval 14,5 terracotta-14 x 3 at -96+i*96,78-abs(i-1)*72 thick 2
+pit : scene "Pit"
+  earth grass  horizon -34
+  hole: oval 66,26 soil at 0,30
+  mark deep: oval 60,24 soil-26 at 6,42
+  heap: blob -34,0! -20,-22 2,-32 22,-20 36,0! soil+8 at -72,8
+  spade: spade-stuck at 78,20
+ditch : scene "Ditch"
+  horizon -40
+  ditch: poly -6,-40 8,-40 70,110 -84,110 soil
+  mark water: poly 0,-40 4,-40 34,110 -48,110 water-10
+  road: poly 26,-39 60,-38 200,110 112,110 asphalt+20
+  tuft: tuft x 4 at -24-i*18,-14+i*32
+clearing : scene "Clearing"
+  horizon -8
+  wood: tree-fir x 13 at -120+i*20,2+4*odd(i) size 1.3
+  glade: oval 78,22 grass+16 at 0,50 edge none
+  side: tree-fir x 2 at 76+i*34,40+i*42 size 1.5 mirror
+  stump: box 14,9 oak at 14,46 round 2
+  ray: poly -8,-104 26,-104 60,50 -50,50 sun edge none fade .09
+
+# ---- flat land, high land, bare land
+plain : scene "Plain"
+  horizon -20  earth meadow
+  cloud: cloud x 3 at -78+i*76,-66+odd(i)*14 size .8
+  field: poly -130,0 -20,-6 -60,30 -130,44 straw edge none
+  field: poly 20,-10 130,-14 130,20 50,16 grass-10 edge none
+  field: poly -20,40 60,30 130,50 130,110 -60,110 lime edge none
+  road: line -130,70 -30,44! 40,24 70,-20 sand-20 5
+  tree: tree-round x 4 at -96+i*60,-14+odd(i)*18 size .4
+plateau : scene "Plateau"
+  horizon 56
+  table: poly -96,-26 -40,-36 60,-34 98,-24 86,-4 104,64 -104,64 -86,-6 terracotta+10 under ground
+  mark top: poly -110,-30 -40,-40 60,-40 110,-30 88,-14 -10,-10 -88,-15 grass on table
+  mark shade: poly 50,-14 100,-16 120,70 66,70 terracotta-6 on table
+  mark crack: line -58,-10 -62,56 terracotta-14 3 x 4 step 34,3 on table
+  tree: tree-round x 3 at -50+i*44,-24 size .35
+  bush: bush x 4 at -96+i*62,72 size .8
+cliff : scene "Cliff"
+  earth sea  horizon 20
+  waves: waves white 5 at 10,34
+  cliff: poly -130,-50 -6,-50 10,-40 4,-8 16,20 8,48 26,72 -130,80 limestone+12
+  mark layer: line -130,-22 20,-18 limestone-14 3 x 5 step 0,20
+  mark side: poly -14,-60 -20,0 -6,80 40,80 40,-60 limestone-12
+  turf: poly -130,-62 -10,-62 12,-50 8,-40 -130,-44 grass round 3
+  gull: gull x 3 at 50+i*22,-50+odd(i)*18
+rock-face : scene "Rock face"
+  no ground
+  wall: poly -130,-110 60,-110 72,-60 62,-20 84,30 76,80 90,110 -130,110 stone-10
+  mark crack: poly -80,-110 -60,-60 -72,-10 -40,40 -60,110 -20,110 -4,30 -30,-20 -10,-110 stone-22
+  mark light: poly 30,-110 50,-50 40,0 60,50 50,110 100,110 100,-110 stone+8
+  ledge: line -120,-30 -84,-24 stone-36 3
+  ledge: line -10,20 24,14 stone-36 3
+  ledge: line -116,62 -70,70 stone-36 3
+  rope: line 8,-104 6,-10 orange 3
+  climber: person at 6,40 size .36 cloth red
+    arm-r raise 150 bend 20
+    arm-l raise 120 bend 50
+crag : scene "Crag"
+  horizon 56
+  crag: poly -58,64 -48,18 -30,24 -24,-40 -6,-88 8,-60 20,-66 30,-10 46,0 62,64 slate+4 under ground
+  mark side: poly 0,-90 2,-40 16,0 8,64 80,64 60,-80 slate-12 on crag
+  mark light: poly -26,-40 -6,-90 -10,-20 -26,64 -40,64 slate+18 on crag
+  gull: gull x 2 at 52+i*26,-50-i*14
+  tuft: tuft x 5 at -96+i*48,74+6*odd(i)
+outcrop : scene "Rocky outcrop"
+  horizon 10
+  rock: rock at -38,46 size 1.5
+  rock: rock at 34,50 size 1.9 flip
+  rock: rock at -4,62 size 1
+  tuft: tuft x 6 at -100+i*40,72+10*odd(i)
+volcano : scene "Volcano"
+  horizon 62
+  volcano: volcano-shape at 0,68 under ground
+  smoke: plume size .8 at 2,-34 under volcano
+  tree: tree-palm x 2 at -92+i*182,84 size .7
+eruption : scene "Volcanic eruption"
+  air dusk-25  horizon 70  earth basalt+4
+  smoke: plume smoke-25 size 2.4,1.3 at 0,10 under ground
+  jet: leaf 60+20*odd(i),14 lava x 5 at 0,-12 turn -130+i*20 under ground
+  volcano: volcano-shape at 0,90 glow lava under ground
+  bomb: oval 4+2*odd(i) lava x 7 at -92+i*30,-60+abs(i-3)*16
+desert : scene "Desert"
+  air day+4  earth sand
+  sun: sun at 66,-60
+  far: hill sand-12 x 2 at -60+i*110,40 size 1.5 under ground
+  cactus: saguaro at -56,64 size 0.359
+  cactus: saguaro at 70,44 size 0.179
+  rock: rock tan at 30,80 size .6
+  skull-stone: rock tan at -98,86 size .4
+dune : scene "Dune"
+  earth sand  horizon 46
+  back: poly -130,10 -70,-10 -20,16 130,40 130,60 -130,60 sand-12 under ground
+  dune: blob -120,86! -60,34 0,-34! 34,4 70,50 122,86! sand+3
+  mark lee: blob 0,-40! -12,0 20,40 -10,90! 130,90! 60,20 sand-20
+  ripple: line -90+i*8,74-i*13 -60+i*8,68-i*13 -28+i*6,74-i*13 sand-20 2 x 4
+steppe : scene "Steppe"
+  earth straw-8  horizon 4
+  far: hill straw-18 x 3 at -90+i*90,16 size 1.1,.6 under ground
+  tuft: tuft straw-28 x 22 at -112+mod(i;6)*44+odd(floor(i/6))*20,26+floor(i/6)*22 size 1
+  yurt: yurt at 52,40
+tundra : scene "Tundra"
+  earth moss  horizon 0
+  far: mountain slate+22 x 3 at -84+i*84,8 size .8 under ground
+  snow: oval 30+10*rnd(i),7 snow x 6 at -90+mod(i;3)*88+odd(floor(i/3))*30,30+floor(i/3)*40 thick 2
+  moss: tuft rust x 6 at -104+i*40,54-odd(i)*30
+  pool: oval 34,9 water-10 at 40,86
+savanna : scene "Savannah"
+  earth straw  horizon 14  air dawn+8
+  sun: oval 24 orange at -60,6 under ground
+  tree: tree-acacia at 42,44 size 1.6
+  tree: tree-acacia at -70,24 size .7
+  tuft: tuft straw-28 x 9 at -106+i*27,58+26*odd(i)
+prairie : scene "Prairie"
+  earth meadow+6  horizon -16
+  cloud: cloud x 2 at -60+i*110,-62 size 1
+  grass: leaf 26,4 grass-10 x 60 at -120+mod(i;20)*12.4+rnd(i)*6,30+floor(i/20)*34 turn -90+(rnd(i+5)-.2)*40 thick 1.4
+  flower: oval 4 yellow x 12 at -110+i*20,20+60*rnd(i) thick 1.5
+bog : scene "Bog"
+  earth moss-8  horizon -4  air fog-6
+  dead: tree-bare at -70,20 size 1.1
+  dead: tree-bare at 86,8 size .8 flip
+  pool: oval 44+10*odd(i),12 mud-12 x 4 at -60+odd(i)*100,26+i*20 thick 2.4
+  glint: line -12,0 12,0 mud+18 2 x 4 at -66+odd(i)*100,24+i*20
+  reeds: reeds x 4 at -100+i*66,60+20*odd(i)
+quicksand : scene "Quicksand"
+  earth sand  horizon -20
+  pool: oval 86,34 sand-16 at 0,46
+  ring: oval 86*(1-i*.25),34*(1-i*.25) sand-16-i*5 x 3 at 0,46 thick 1.6
+  person: person at 0,104 size .62 cloth red         # up to the waist in it
+    legs: none
+    arm-r raise 150 bend 20
+    arm-l raise 150 bend 20
+wilderness : scene "Wilderness"
+  horizon 0
+  far: mountain slate+14 x 3 at -84+i*78,10 size 1+.3*odd(i) under ground
+  wood: tree-fir x 26 at -122+mod(i;13)*20.5+odd(floor(i/13))*10,16+floor(i/13)*20 size .9
+  river: limb 20,36,8 -20,52,14 40,72,20 0,115,34 water
+  tuft: tuft x 4 at -104+i*18,70+i*4
+peat-bog : scene "Peat bog"
+  @note turf is cut out of the wet ground in bricks and stacked to dry
+  earth moss  horizon -40
+  heather: tuft lilac-30 x 5 at -108+i*36,-22+odd(i)*8 size 1.2
+  water: poly -130,34 40,20 130,40 130,110 -130,110 peat-26
+  sheen: line -20,0 20,0 peat+6 3 x 3 at -70+i*62,92-odd(i)*18
+  bank: poly -130,-6 36,-14 40,46 -130,64 peat
+    mark turf: poly -130,-20 40,-24 40,-6 -130,4 moss-8
+    mark cut: line -130,24+i*20 44,12+i*17 peat-18 3 x 2
+    mark cut: line 0,-4 2,66 peat-18 3 x 6 at -112+i*28,0
+  stack: box 30,13 peat+14 round 2 x 6 at 68+mod(i;3)*16-floor(i/3)*0+8*(floor(i/3)),30-floor(i/3)*14 if i-5
+  spade: spade-stuck at -8,20 size 1.25 turn 8
+heath : scene "Heath"
+  earth lilac-28  horizon -6
+  far: hill lilac-14 x 2 at -70+i*130,6 size 1.6,.8 under ground
+  path: limb 14,-6,5 -6,20,12 30,50,24 0,114,44 sand-8
+  heather: heather x 5 at 36+i*20,24+i*18 size .9+.12*i
+  heather: heather x 6 at -36-odd(i)*44-i*4,16+i*15 size .8+.12*i
+  birch: tree-round at 84,16 size .9
+wasteland : scene "Wasteland"
+  earth tan-14  horizon -4  air smoke+22
+  crack: line -110+i*46,20 -96+i*46,40 -112+i*46,58 -90+i*46,90 tan-36 3 x 5
+  dead: tree-bare at -58,30 size 1.1
+  tyre: ring 20,9 rubber at 64,60 size 1,.6
+  can: rock rust at 20,84 size .4
+
+# ---- regions and terrain
+landscape : scene "Landscape"
+  far: mountain slate+15 x 2 at -70+i*60,36 size 1+.4*i under ground
+  hill: hill grass-10 at 70,44 size 1.5 under ground
+  sun: sun at 80,-66 size .8
+  cloud: cloud at -76,-68 size .8
+  lake: oval 60,16 water at -50,58
+  tree: tree-round at 40,60 size 1.1
+  tree: tree-fir x 3 at 72+i*18,56+odd(i)*8 size .9
+  tuft: tuft x 4 at -60+i*30,90
+highlands : scene "Highlands"
+  earth moss+6  horizon 34
+  far: hill slate+16 x 3 at -84+i*80,24 size 1.5,1.7 under ground
+  hill: hill moss-4 x 2 at -60+i*124,46 size 1.7,1.5 under ground
+  loch: blob -130,44 -20,40 60,48 40,58 -30,62 -130,60 water
+  cabin: cabin at 70,62 size .28
+  tuft: tuft x 6 at -104+i*40,82+8*odd(i)
+lowland : scene "Lowland"
+  earth meadow  horizon -24
+  canal: poly -6,-24 4,-24 40,110 -46,110 water
+  windmill: mill-far at 74,8
+  dike: poly 4,-24 12,-24 74,110 40,110 grass-14
+  row: line -130,-4+i*24 -24-i*9,-6+i*24 grass-14 2 x 5
+  tree: tree-round x 2 at -92+i*36,-12 size .5
+  cloud: cloud x 2 at -70+i*100,-66 size .9
+grassland : scene "Grassland"
+  earth grass  horizon -4
+  hill: hill grass-8 x 2 at -56+i*120,8 size 1.8,.7 under ground
+  cloud: cloud at -50,-60
+  tuft: tuft grass-16 x 24 at -110+mod(i;6)*42+odd(floor(i/6))*20,24+floor(i/6)*22 size 1.1
+soil : scene "Soil"
+  earth soil  horizon -20
+  turf: blob -130,-30! -40,-24 50,-30 130,-26! 130,-10! 40,-14 -50,-8 -130,-14! grass
+  blade: tuft x 9 at -112+i*28,-24
+  deep: blob -130,40! -30,32 60,44 130,36! 130,74! 40,80 -40,70 -130,76! soil+10
+  bed: poly -130,74 -40,70 40,80 130,72 130,110 -130,110 stone
+  stone: oval 6+4*rnd(i),5+2*rnd(i) stone x 9 at -108+i*27,10+rnd(i+2)*78 thick 1.8
+  root: line 28,-20 26,0 32,16 26,30 tan 3
+  root: line 26,0 14,10 10,22 tan 2.2
+  worm: limb -70,20 -60,14 -50,20 -40,14 rose wide 5
+earthquake : scene "Earthquake"
+  horizon 40
+  house: cabin at -52,46 size .8 turn -12
+  mark crack: poly -20,0 -8,-18 -14,-30 -2,-48 4,-30 -2,-16 8,0 black on house.walls
+  house2: cabin wall sandstone at 58,50 size .7 turn 14
+  crack: poly -8,40 4,36 14,58 2,72 22,110 -22,110 -20,76 -8,62 black
+  shake: line -116,-44 -106,-54 -92,-60 red 3
+  shake: line -112,-60 -104,-68 -90,-74 red 3
+  shake: line 116,-36 106,-48 92,-54 red 3
+  shake: line 114,-52 104,-62 90,-68 red 3
+landslide : scene "Landslide"
+  horizon 74
+  slope: poly -130,-70 -70,-66 0,0 80,72 130,80 130,110 -130,110 grass-8 under ground
+  mark scar: poly -76,-74 -30,-74 40,20 96,90 0,96 -40,20 soil on slope
+  mud: blob -6,50! 20,34 60,40 96,60 118,84! 60,96 -10,92! soil-8
+  stone: oval 6+5*rnd(i) stone x 8 at 4+i*13,58+24*rnd(i+2)
+  tree: tree-fir at 66,52 turn 60
+  tree: tree-fir at -98,-68
+  house: cabin at 100,88 size .4 turn 10
+continent : lookdown "Continent"
+  deep sea
+  land: isle -34,-86 10,-88 50,-74 58,-52 84,-34 60,4 48,34 36,66 14,90 -4,84 -14,46 -10,14 -30,-2 -66,2 -84,-22 -80,-48 -58,-76 straw
+  mark forest: oval 34,20 foliage at 8,4
+  isle: isle 78,34 88,28 84,56 74,66 thick 5
+isthmus : lookdown "Isthmus"
+  deep sea
+  land: isle -130,-120 130,-120 130,-52 60,-46 18,-30 12,0 20,34 70,50 130,54 130,120 -130,120 -130,50 -60,46 -18,30 -14,0 -20,-34 -70,-50 -130,-56
+  forest: bush x 6 at -96+mod(i;3)*88,-64+floor(i/3)*150 size .9
+mainland : lookdown "Mainland"
+  deep sea
+  land: isle -130,-120 50,-120 36,-70 58,-30 30,10 46,50 20,80 34,120 -130,120
+  isle: isle 78,-28 96,-32 104,-10 86,4 thick 6
+  isle: isle 84,40 100,44 92,60 thick 5
+  tree: tree-round x 6 at -96+mod(i;3)*42,-30+floor(i/3)*80 size .7
+  arrow: arrow len 56 at 92,-66 turn 172
+country : lookdown "Country"
+  @note a country and its borders, with the neighbours
+  deep sand+4
+  no waves
+  border: line -40,-50 -56,-110 grey-20 3
+  border: line 70,-24 130,-40 grey-20 3
+  border: line 40,60 60,110 grey-20 3
+  border: line -76,30 -130,50 grey-20 3
+  land: blob -40,-50! -10,-64 30,-52 70,-24! 62,20 40,60! 0,52 -30,66 -76,30! -64,-10 meadow edge red thick 5
+  river: line 20,-55 8,-20 24,10 10,55 water 5
+  capital: star 13 5 .45 red at -14,2
+  town: oval 4 black x 4 at -46+i*30,34-abs(i-2)*20
+region : lookdown "Region"
+  @note one part of a country, picked out
+  deep sand+4
+  no waves
+  land: blob -70,-60 -10,-82 50,-66 90,-20 80,40 40,80 -10,70 -60,84 -94,30 -84,-20 cream
+  mark part: blob -20,-20! 30,-34 100,-30 110,50 40,30 0,20! meadow edge red thick 5
+  mark border: line -20,-20 -50,-50 -80,-60 grey-20 3
+  mark border: line 0,20 -20,50 0,90 grey-20 3
+  mark border: line -20,-20 -60,10 -100,10 grey-20 3
+  mark border: line 30,-34 10,-60 20,-90 grey-20 3
+terrain : lookdown "Terrain"
+  @note the ground's shape on a map: lines of equal height
+  deep meadow
+  no waves
+  line: blob -80,-30 -30,-74 50,-62 96,-10 60,56 -20,66 -84,30 straw-10*i edge soil thick 2.4 x 4 size 1-i*.24 at i*10,0-i*8
+  peak: ngon 7 3 soil-20 at 34,-26
+  stream: line -120,76 -60,80 0,86 60,72 120,84 water 6
+national-park : scene "National park"
+  far: mountain x 2 at 20+i*56,44 size 1.4-.3*i under ground
+  fir: tree-fir x 4 at 24+i*26,58+8*odd(i) size 1
+  post: box 6,60 oak-10 x 2 at -92+i*62,54
+  board: box 86,44 oak round 4 at -61,16
+  sign: tree-fir at -76,34 size .8
+  peak: mountain at -46,34 size .34,.4
+nature-reserve : scene "Nature reserve"
+  horizon 16
+  wood: tree-round x 7 at -112+i*38,24+4*odd(i) size .9
+  pond: oval 58,17 water at 40,62
+  reeds: reeds x 3 at 6+i*34,54+odd(i)*24 size .8
+  post: line -74,88 -74,30 walnut 5
+  sign: poly 0,30 28,-16 both white edge green thick 6 round 4 flipv at -74,18
+  leaf: leaf 26,14 green at -84,24 turn -45
+mountaineer : person "Mountaineer"
+  skin skin3 cloth orange lower slate hairs hair_black shoes brown
+  pack: box 50,58 red round 10 at 0,-122 behind
+  hat: hard-dome red
+  strap: line 13,-146 12,-104 red-25 5 mirror over top
+  rope: ring 19,12 yellow at -20,-98 over top
+  arm-r raise 40 bend 60
+    hand.axe: ice-axe at 0,5 turn 180

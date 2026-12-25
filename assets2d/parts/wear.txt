@@ -1,0 +1,299 @@
+# WHAT PEOPLE IN PICTURES WEAR AND CARRY: hats, helmets, uniforms, badges, glasses, masks, bags. Hats sit on a head of parts/person.txt
+# (its chin at 0,-2); what hangs on the body counts from the ground. (Clothes as things by themselves: folk-wear.txt.)
+
+crown : group                                        # five points with pearls on them, a jewelled band
+  with color gold, gem red, high 20
+  cap: blob 0,-40-high 15,-44 0,-38 both velvet
+  points: poly 0,-42-high 5,-47 11,-40-high 14,-47 22,-38-high 19,-36 0,-34 both color
+  pearl: oval 2.2 pearl_white at (i-2)*11,-43-high+abs(i-2)*2.2 x 5 thick 1.4
+  band: blob 19,-41! 0,-39 -19,-41! -19,-34! 0,-31 19,-34! color-12
+  jewel: oval 2.6 gem x 3 at (i-1)*11,-35.5+abs(i-1)*-1.2 thick 1
+  with pearl_white white
+circlet : group                                      # a thin band with one stone: princesses, princes, elves
+  with color gold, gem sky-20
+  band: line -19,-40 0,-36 19,-40 color 4
+  peak: poly 0,-49 6,-37 both color thick 1.6
+  jewel: oval 2.6,3.2 gem at 0,-39 thick 1
+peaked-cap : group                                   # police, officers, a skipper
+  with color navy, band black, visor black, badge gold
+  crown: blob 0,-60 22,-55 25,-46 17,-40! both color
+  band: blob 0,-46 18,-44! 19,-36! 0,-33 both band
+  visor: blob 0,-36 17,-37! 13,-30 0,-28 both visor
+  badge: star 5 5 .5 badge at 0,-50 thick 1.2 if badge
+steel-helmet : group                                 # a soldier's
+  with color olive, strap leather
+  strap: line 16,-32 13,-8 0,-2 strap 2 mirror
+  shell: blob 0,-58 16,-54 23,-40 25,-30! 0,-34 both color shaded 14
+pointed-hat : group                                  # a witch's, a wizard's
+  with color black, band violet, brim 32
+  cone: blob 16,-38! 9,-62 14,-88! 0,-78 -8,-60 -17,-38! color shaded 14
+  band: blob 16,-46! 0,-42 -16,-46! -17,-39! 0,-34 17,-39! band
+  brim: oval brim,5 color at 0,-38
+brimmed-hat : group                                  # high 15: a hat of felt; 32: a top hat
+  with color hair_black, band grey, brim 27, high 16
+  crown: blob 0,-42-high 13,-43-high 17,-39! 0,-36 both color shaded 14
+  band: box 33,5 band at 0,-41 edge none
+  brim: oval brim,4 color at 0,-38
+skullcap : group                                     # a kippah, a zucchetto
+  with color navy, high 7
+  cap: blob 0,-47-high/2 11,-46 16,-39! 0,-43 both color
+headscarf : group                                    # round the face and under the chin: a hijab, a peasant's kerchief
+  with color teal
+  back: blob 0,-54 18,-49 24,-30 21,-8 27,8 0,14 both color under head
+  front: limb -5,3 -17,-9 -20,-28 -11,-45 0,-48 11,-45 20,-28 17,-9 5,3 color wide 12
+  fall: blob 0,-2 14,-2 25,9 0,20 both color
+halo : group
+  with color gold
+  disc: oval 32 color+30 at 0,-28
+  ring: ring 32,28 color at 0,-28
+sash : group                                         # from the picture's left shoulder to the right hip
+  with color red, girth 1
+  limb -17*girth,-142,9 18*girth,-99,9 color flat
+medals : group
+  with n 3
+  bar: box n*6+1,3.4 red at 11,-131 thick 1.2
+  medal: oval 2.8 gold x n at 11+(i-(n-1)/2)*6,-126 thick 1.1
+epaulettes : group
+  with color gold
+  board: oval 7.5,3.4 color at 23,-140 mirror turn 0
+  fringe: line 0,0 0,5 color-15 1.6 x 4 step 3.4,0 at 18,-138 mirror
+ermine : group                                       # a king's collar: white fur with black tails
+  with color white
+  fur: blob 0,-146 14,-151 30,-138 28,-122 0,-112 both color scallop 1.6,22
+  tail: leaf 6,2.4 black turn 90 blunt x 5 at (i-2)*11,-124-abs(i-2)*3+odd(i)*-6 edge none
+stole : group                                        # a priest's band, round the neck and down the front
+  with color gold, mark_c red
+  band: poly 4,-148 14,-146 15,-46 5,-46 color mirror
+  sign: poly 0,-6 1.5,-6 1.5,-1.5 5,-1.5 5,1.5 1.5,1.5 1.5,8 both mark_c at 10,-60 mirror edge none
+pendant-cross : group                                # on its chain on the breast
+  with color gold
+  chain: line -9,-146 0,-122 9,-146 color 1.6
+  cross: cross-latin color 10 at 0,-114 thick 1.4
+wig : group                                          # a judge's: white, curled, to the shoulders
+  with color ivory
+  back: blob 0,-55 18,-51 26,-36 27,-8 20,2 12,0! 14,-12! both color-10 under head
+  cap: blob 0,-55 17,-51 25,-36 24,-4 16,-2 17,-24 11,-39! 0,-43! both color
+  curl: line -4,0 4,0 color-28 1.6 x 5 at 20,-34+i*7 mirror
+eye-mask : group                                     # a burglar's black band over the eyes
+  with color black
+  band: blob 0,-29 12,-30 20,-27 19,-19 9,-17 0,-20 both color
+striped-shirt : shirt
+  mark bands black 6 on body
+balaclava : group                                    # a knitted hood: only the eyes to be seen
+  with color black
+  cover: blob 0,-48 14,-45 20,-31 19,-16 11,-3 0,0 both color
+  hole: blob 0,-29 13,-29 15,-23 12,-18 0,-19 both skin_c
+  with skin_c skin2
+  eye: eye 2.5 at 7.5,-23.5 mirror
+  brow: line 4,-26 12,-28 color 1.6 mirror
+helm : group                                         # a knight's closed helmet, a plume on it
+  with color steel, plume red
+  plume: blob 0,-54! -4,-72 10,-84 26,-74 27,-54 22,-42! 16,-54 plume if plume
+  shell: blob 0,-56 17,-50 22,-32 18,-8 8,2 0,4 both color shaded 16
+  ridge: line 0,-56 0,-34 color-28 1.8
+  visor: poly 0,-34 21,-38 21,-28 0,-8 both color+18 thick 2
+  slit: line 3,-30 17,-33 black 3 mirror
+  hole: oval 1.1 black x 3 at 5+i*3.6,-21+i*-2.4 mirror edge none
+bat-wing : group                                     # spread to the right from the shoulder at the origin: dragon, devil, vampire
+  with color crimson, len 90
+  skin: blob 0,8! 0,-6! len*.42,-len*.62! len*1.05,-len*.34! len*.88,len*.02! len*.72,-len*.06 len*.58,len*.16! len*.44,len*.02 len*.24,len*.24! len*.16,len*.1 color
+  bone: line 0,0 len*.42,-len*.62! len*1.05,-len*.34 color-30 3
+  finger: line len*.42,-len*.62 len*.88,len*.02 color-30 2
+  finger: line len*.42,-len*.62 len*.58,len*.16 color-30 2
+  finger: line len*.42,-len*.62 len*.24,len*.24 color-30 2
+horns-devil : group
+  with color red
+  horn: limb 11,-44,7 20,-52,5 20,-64,1 color mirror
+ears-pointed : group                                 # an elf's, a goblin's: they lie over the round ones
+  with skin skin2, len 20
+  leaf len,8 skin-6 turn -28 at 16,-22 mirror
+fangs : group
+  fang: poly -1.4,0 1.4,0 0,4 tooth at 3.4,-10 mirror thick 1
+veil : group                                         # a bride's, a widow's: from the crown of the head down the back
+  with color white, len 70
+  back: blob 0,-55 20,-48 27,-20 34,len-20 0,len-12 both color fade .72 under legs
+bow : group                                          # a ribbon's bow
+  with color red
+  loop: blob 0,0! 9,-6 11,0 9,6 color mirror
+  knot: oval 3 color-15
+hard-hat : group
+  with color sun
+  dome: blob -21,-36! -20,-50 -10,-61 0,-63 10,-61 20,-50 21,-36! color shaded 14
+  ridge: limb 0,-65 0,-39 color+12 7 flat
+  brim: limb -25,-35 0,-38 25,-35 color 6
+flat-cap : group
+  with color khaki-30
+  crown: blob -22,-38! -25,-48 -10,-58 8,-58 24,-49 22,-38! color shaded 14
+  peak: blob -20,-38 0,-42 20,-38 13,-32 0,-31 -13,-32 color-14
+felt-hat : group                                     # a forester's, with a feather
+  with color forest, band color-25, feather none
+  feather: leaf 30,5 feather at 13,-46 turn -65 if feather
+  crown: blob -19,-38! -17,-56 -6,-62 0,-58 6,-62 17,-56 19,-38! color shaded 14
+  band: limb -19,-41 0,-43 19,-41 band 6 flat
+  brim: blob -33,-36 0,-41 33,-36 22,-31 0,-34 -22,-31 color+8
+chef-cap : group                                     # `hat: chef-cap`
+  puff: blob 18,-44! 27,-58 18,-70 0,-73 both white
+  band: box 38,13 white-8 at 0,-43
+straw-brim : felt-hat
+  color straw  band red
+overalls : apron                                     # bib and brace: `over: overalls navy`, the trousers of the same colour
+  with color denim
+  len 24
+  pocket: box 14,10 color-12 round 2 at 0,-111 thick 1.3
+tool-belt : belt
+  pouch: box 11,15 color-10 round 3 at 15*girth,-88 mirror thick 1.6
+goggles : group                                      # `specs: goggles`
+  with color black, fill sky
+  strap: limb -20,-25 20,-25 color 4 flat
+  lens: oval 7.5,6 fill at 7.5,-23.5 mirror
+mayor-chain : group                                  # a chain of office on the chest
+  with color gold
+  link: oval 3 color x 9 at 19*sin((i-4)*21),-122-18*cos((i-4)*30)*-1 thick 1.2
+  medal: oval 7 color at 0,-100
+  star: star 5 5 .5 crimson at 0,-100 edge none
+beanie-cap : group
+  with color red
+  cap: blob 0,-60 16,-54 22,-38! both color
+  rim: box 46,8 color+14 round 4 at 0,-38
+jacket-fire : shirt                                  # a firefighter's coat with its bright bands
+  band: box 48,6 hivis at 0,-112 edge none
+  seam: line 0,-140 0,-94 color-35 1.6
+camera-worn : group                                  # round the neck, on the chest
+  strap: line -13,-146 0,-122 13,-146 black 2.4
+  camera: camera-held size .5 at 0,-116
+pack-straps : group                                  # a rucksack seen from the front: it shows beside the shoulders
+  with color forest
+  strap: limb 14,-145 17,-120 15,-104 color-14 6 mirror
+pack-behind : group
+  with color forest
+  body: box 58,66 color round 12 at 0,-120
+  roll: box 66,14 amber round 7 at 0,-158
+hard-dome : group                                  # a climber's helmet, on the head
+  with color red
+  shell: blob 0,-54 14,-51 22,-38 22,-31! 0,-35 both color shine
+  strap: line 19,-30 15,-10 4,-2 color-40 1.8 mirror
+hat-top : group                                      # a top hat on head-side
+  with color black
+  crown: poly -14,-36 -16,-66 14,-66 12,-36 color+8
+  brim: limb -24,-34 0,-37 24,-34 color 5
+hood-fold : group                                    # a carriage's folding hood: its hinge at the origin, open to the right
+  with color black
+  shell: blob 0,0! -34,-10 -40,-60 -10,-86 28,-88! 18,-40 20,0! color
+    mark rib: line -8,4 -34+i*20,-94 color+26 2.4 x 3
+helmet-crest : group                                 # a bronze helmet with a crest, on head-side
+  dome: blob -18,-26! -17,-44 0,-50 16,-42 18,-28! brass shaded
+  crest: poly -4,-50 4,-50 7,-64 -7,-64 red
+head-wrap : group                                    # a cloth wound round the head, on head-side
+  with color white
+  cap: blob -20,-26 -19,-46 0,-53 17,-45 18,-32 0,-34 color
+hat-fur : group                                      # a fur cap and its flap, on head-side
+  with color cream-10
+  cap: blob -20,-22! -20,-46 0,-54 18,-44 18,-32! -6,-32 -6,-8 -16,-4 color shaggy 2,24
+hat-reed : group                                     # a pointed reed hat on head-side
+  cone: poly -34,-28 0,-58 34,-28 straw round 3 shaded
+tracksuit : shirt                                    # zipped, a stripe on each side
+  with trim white
+  zip: line 0,-141 0,-96 trim 1.8
+  stripe: line 22*girth,-138 19*girth,-97 trim 2.4 mirror
+gown-academic : person                               # a doctor's or judge's black gown over a suit
+  with cloth black
+  top: coat cloth hem 14 flare 34
+  stole: line 8,-146 14,-60 crimson 7 mirror
+lab-coat : person                                    # whoever works in a white coat
+  with cloth white, lower grey-40
+  top: coat white hem 56 flare 26
+sunglasses : group
+  lens: blob -5,-3! 6,-4! 6,1 1,5 -5,2 black at 7.5,-23 mirror
+  bridge: line -3,-25 3,-25 black 2.4
+  glint: line 5,-25 8,-22 grey+20 1.4 mirror
+mask : group                                         # a theatre mask; mood 1 laughs, -1 weeps
+  with color cream, mood 1
+  face: blob 0,-52! 34,-50 44,-40 40,6 22,38 0,50 both color shaded 12
+  eye: blob 8,-16 18,-24-mood*2 30,-16 19,-12 black mirror edge none
+  brow: line 7,-34+mood*4 18,-34 31,-26+mood*2 color-45 3 mirror
+  nose: line 0,-14 -4,4 4,5 color-35 2.4
+  mouth: blob -22,16-mood*6! 0,18+mood*4 22,16-mood*6! 14,24+mood*4 0,26+mood*8 -14,24+mood*4 black edge none
+carnival-half-mask : group                           # 80 wide
+  feather: leaf 44,12 teal turn -112+i*22 x 3 at 0,-12
+  mask: blob 0,-14 24,-22 42,-12 36,12 14,14 0,2 both magenta
+  eye: oval 10,6 white at 20,-2 turn 0 mirror
+  gem: star 6 4 .6 sun at 0,-10
+medal : group                                        # hanging round the neck of a person
+  with metal gold, ribbon blue
+  ribbon: line 11,-146 0,-116 ribbon 4 mirror
+  disc: oval 8 metal at 0,-110
+  mark star: star 5 5 .45 metal-25 at 0,-110
+spectacles : group                                   # from the front, 180 wide: `lens_c` the glass, `rim_c` the frame
+  with rim_c gold-10, lens_c ice, wide 6, r 38, bow_c rim_c
+  bow: limb 82,-8,8 74,-34,8 66,-52,8 74,-62,7 bow_c mirror
+  bridge: limb -12,-10 0,-20 12,-10 rim_c 7
+  hinge: box 14,11 rim_c round 2 at 82,-6 mirror
+  lens: oval r lens_c edge rim_c thick wide at 44,0 mirror
+    mark light: glass-pane w 9
+field-glasses : group                                # at the eyes; the head's origin
+  tube: oval 9 black at 9,-22 mirror
+  glass: oval 6 sky at 9,-22 mirror thick 1.4
+  bridge: box 6,7 black at 0,-22
+boot : group                                         # a rubber boot, its sole at y 0
+  with color red
+  shaft: poly -14,-60 14,-60 14,-14 34,-10 38,0 -14,0 color round 5
+  sole: box 54,6 black round 2 at 12,0
+  band: box 30,6 white at 0,-54
+shoe-single : group                                  # a shoe from its side, held by the heel
+  sole: box 40,5 black round 2 at 10,4
+  heel: box 9,8 black at -5,7
+  upper: blob -10,-14! 6,-14! 14,-5 28,-2 31,3! -10,3! leather+8 shaded
+  lace: line 4,-10 12,-7 cream 2
+crozier : staff                                      # a bishop's staff, its head curled
+  with metal gold
+  up 74 down 100 wood gold wide 4.4
+  crook: limb 0,-up,5 0,-up-18,5 9,-up-30,5 20,-up-20,4.4 14,-up-9,4 8,-up-15,3.4 metal
+  knob: oval 5 metal at 0,-up
+staff : group                                        # a pole with its grip at the origin: up above it, down below
+  with wood walnut, up 60, down 95, wide 5
+  point tip 0,-up
+  pole: limb 0,-up,wide 0,down,wide wood
+tie-bow : group
+  with color black
+  wing: poly 0,0 9,-5 9,5 color mirror
+  knot: oval 2.6 color
+cap-side : group                                     # a cap from the side, on head-side
+  with color navy
+  crown: blob -19,-36! -18,-50 0,-56 16,-48 18,-36! color
+  peak: blob 12,-39 30,-36 30,-33 12,-34 color-15
+monocle : group
+  ring 7,5.4 gold at 7.5,-23 thick 1
+  line 14,-20 18,-6 16,6 gold 1.4
+laurel : group
+  with color olive
+  leaf: leaf 11,5 color x 4 at 6+i*4.4,-46+i*5 turn -150+i*24 mirror thick 1.4
+  knot: oval 2 gold at 0,-46 thick 1
+helmet-side : group
+  shell: blob -22,-24! -22,-46 -2,-57 17,-50 22,-32! 4,-28 olive-10
+shako : group
+  with color black
+  tube: poly -18,-34 -20,-68 18,-68 17,-34 color
+  top: box 42,5 gold at -1,-67
+  peak: poly 12,-39 27,-33 13,-33 black
+  plume: leaf 26,10 red turn -90 at 8,-66
+cap-peak : group
+  with color amber
+  cap: blob -21,-34! -19,-54 0,-60 19,-54 21,-34! color
+  peak: blob -22,-34 0,-40 22,-34 14,-28 -14,-28 color-16
+bag-tool : group                                     # a case with a handle; `box` its size
+  with color brown, w 46, h 32
+  handle: line -8,6 -7,-1 7,-1 8,6 color-20 3.6
+  case: box w,h color round 4 at 0,6+h/2 shaded 14
+  flap: line w*-.5,14 w*.5,14 color-30 2
+  lock: box 7,6 brass at 0,14 thick 1.2
+bag-shop : group                                     # a paper bag held by its handles; coloured
+  with color red
+  handle: line -8,10 -6,-2 6,-2 8,10 color-24 2.4
+  bag: poly -17,10 17,10 19,50 -19,50 color shaded
+  heart: oval 6 white at 0,28 edge none
+trolley-case : group                                 # on wheels, its handle drawn out
+  with color teal
+  handle: line -9,-56 -9,-92! 9,-92! 9,-56 iron 3.4
+  wheel: oval 4 rubber at 12,-3 mirror
+  body: box 36,54 color round 6 at 0,-33
+    mark rib: line 0,-70 0,0 color-20 2 x 4 at -12+i*8,0

@@ -373,7 +373,7 @@ function frameOf(p) {
   }
   const r = p.type === "cone" ? (p.ra + p.rb) / 2 : p.type === "tube" || p.type === "horn" || p.type === "sweep" || p.type === "sheet" ? p.pts.reduce((s, q) => s + q[3], 0) / p.pts.length
           : p.type === "fin" ? p.thick ?? .02
-          : p.type === "ell" ? Math.min(...p.r) : p.r ?? .05;
+          : p.type === "ell" || p.type === "box" ? Math.min(...p.r) : p.r ?? .05;   // (a box's r is its three half-sizes: an array divided by the pattern scale was NaN -- a patterned box drew black)
   return { o, u, v, w, r };
 }
 // the frame a shape's pattern is laid in: its own (above); the animal's (`animalFrame`: shell.js bodyFrame -- along its

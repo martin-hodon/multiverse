@@ -24,9 +24,9 @@
 # vaulted walks round the garth, the Dommuseum's storey over them, the stair up to it; north: the GOTTHARDKAPELLE, the
 # archbishop's double chapel, joined to the north transept by a passage.
 import os, json, math
+from kit import parts_build, write_json
 from historicism import block, comp, flight, r4, ROOT
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n); return n
+parts, build, add = parts_build()
 Q = math.pi / 2
 C8 = math.cos(math.pi / 8)                    # an octagon's in-radius over its circumradius
 SEMI = {"profile": "semicircular"}
@@ -573,7 +573,7 @@ for sx in (-1, 1):
 doc = {"name": "Mainz Cathedral",
        "_about": "MAINZ CATHEDRAL (Hoher Dom St. Martin, 975-1239), red Main sandstone, a DOUBLE-CHOIR basilica on OpenStreetMap's plan: the east transept and crossing under the octagonal east tower, its apse with the dwarf gallery and the two round stair towers on its corners, the east choir raised over the hall crypt; the nave of ten round arches a side under five rib vaults, the aisles, the Gothic chapels between buttresses under copper lean-tos, the Marktportal's vestibule between the Domhaeuser; the west transept and the Westturm (Romanesque octagon, Gothic belfry and clock, Neumann's balustrade, stone stages and helm, 83.5 m); the trefoil west choir raised nine steps with its stalls, three polygonal conchs with dwarf galleries, their crossing gables and roses, St Martin on horseback, two slender towers in its angles, the sacristy round its foot; on the south the Memorie and the cloister's three vaulted walks round the garth, the Dommuseum over them; on the north the Gotthardkapelle. (tools/archgen/mainz.py)",
        "params": {"detail": 4}, "railing": {"type": "stone"}, "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/mainz.json"), "w").write(json.dumps(doc, indent=2) + "\n")
+write_json("assets/architecture/mainz.json", doc, indent=2)
 
 # ================================================================ THE FINISH
 VAULTS = [n for n in parts if parts[n]["type"] in ("groin", "dome") and ("vault" in n or "dome" in n) and "roof" not in n]
@@ -611,7 +611,7 @@ fin = {"name": "Mainz Cathedral", "building": "architecture/mainz",
            {"surface": "wall", "side": "in", "pattern": "stone/stucco lines", "palette": "mainz-paint", "_about": "inside, the red-ochre paint with white joints drawn on"},
            {"surface": "wall", "pattern": "stone/banded ashlar", "palette": "mainz", "_about": "red sandstone in courses, a paler band now and then"},
            {"pattern": "stone/ashlar", "palette": "red-sandstone", "_about": "whatever else is stone"}]}
-open(os.path.join(ROOT, "assets/finishes/mainz.json"), "w").write(json.dumps(fin, indent=2) + "\n")
+write_json("assets/finishes/mainz.json", fin, indent=2)
 
 doors = {"name": "Mainz Cathedral: doors", "building": "mainz",
          "_about": "Mainz's doors: on the north the MARKTPORTAL with the bronze doors Archbishop Willigis had cast about 1000 (Master Berenger), lion-headed rings on their leaves; the Leichhof portal in the south transept's end in oak; the small doors to the cloister, the Memorie, the crypt and the round stair towers. (+z is west, +x south.)",
@@ -622,7 +622,7 @@ doors = {"name": "Mainz Cathedral: doors", "building": "mainz",
              {"_about": "the crypt's door", "part": "crypt front", "style": "tower"},
              {"_about": "the stair towers' doors", "part": "south stair tower/shaft door", "style": "tower"},
              {"part": "north stair tower/shaft door", "style": "tower"}]}
-open(os.path.join(ROOT, "assets/doors/mainz.json"), "w").write(json.dumps(doors, indent=2) + "\n")
+write_json("assets/doors/mainz.json", doors, indent=2)
 
 # ---------------------------------------------------------------- the component: a round stair tower (also Maria Laach's, Ulm's, Sacre-Coeur's)
 TOWER = {
@@ -663,5 +663,5 @@ TOWER = {
                  "_about": "the shaft's well, up to the belvedere (open: the air's)"}
   }
 }
-open(os.path.join(ROOT, "assets/architecture/components/round-stair-tower.json"), "w").write(json.dumps(TOWER, indent=2) + "\n")
+write_json("assets/architecture/components/round-stair-tower.json", TOWER, indent=2)
 print("mainz:", len(parts), "parts")

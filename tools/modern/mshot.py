@@ -2,7 +2,7 @@
 """tools/modern/mshot.py OUT PATH[,PATH...] [VIEWS] (2026-11-20, the modern generators' review renders; PATH under items/modern/ or items/...): each item shown in assets.html, shot from VIEWS (side,q,rear,front,top,in), one
 sheet per item at OUT/<name>.png (views 2 per row, 800x600 each). One browser for all. A view `p:ex/ey/ez:tx/ty/tz`
 is an eye and a target in the item's own metres -- inside a bus, a cabin, close on a detail; `open` (and `shut`) swing its
-hinged doors and lids for the views after it; `steer:0.8` steers the front wheels (-1..1) for the views after it. Views are joined by commas.
+hinged doors and lids for the views after it; `steer:0.8` steers the front wheels (-1..1) for the views after it; `drive:lift:0.5` drives any `by` joint so. Views are joined by commas.
 Runs under the shared screenshot lock (tools/pshot.py): one browser at a time on this machine."""
 import json, os, subprocess, sys
 out, paths = sys.argv[1], [p if p.startswith("items/") else "items/modern/" + p for p in sys.argv[2].split(",")]
@@ -27,6 +27,9 @@ for p in paths:
             steps += [{"js": f"document.getElementById('openJ').checked = {'true' if v == 'open' else 'false'}; 1"}, {"wait": 1500}]; continue
         if v.startswith("steer:"):   # (not a view: the front wheels steered, -1..1, +1 full left -- items.js hinge `by`)
             steps += [{"js": f"__assets.drive('steer', {float(v[6:])}); 1"}, {"wait": 300}]; continue
+        if v.startswith("drive:"):   # (not a view: any `by` joint driven, drive:lift:0.5 -- the forklift's forks raised half way)
+            nm, t = v[6:].rsplit(":", 1)
+            steps += [{"js": f"__assets.drive({json.dumps(nm)}, {float(t)}); 1"}, {"wait": 300}]; continue
         if v.startswith("open:"):   # (held part-way: open:0.4)
             steps += [{"js": f"__assets.openAt({float(v[5:])}); 1"}, {"wait": 300}]; continue
         steps += [{"js": LOOK % v}, {"wait": 900}, {"shot": f"{n}__{i}"}]

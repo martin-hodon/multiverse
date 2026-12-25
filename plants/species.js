@@ -82,6 +82,33 @@
 // much a pad leans up }. Its pads are never turned to the eye, and the far levels keep them all (mesh.js leafMesh)
 //
 // A BUSH is a tree of habit "shrub": several stems from the ground (trunk.stems), no crown base.
+//
+// A CLIMBER (habit "climber", 2026-12-21: ivy, wisteria, grapevine, vineyard, climbing-rose, clematis -- assets/plants/climbers/<name>.json, CLIMBERS below, not in
+// the wild mix) grows over its own SUPPORT, part of the asset (grow.js supportOf): `climb` {
+//   support  { kind: "wall", w, h, t } (a wall's face, the plant on its +z side), { kind: "pergola", w, d, h } (four
+//            posts, beams, rafters: the stems twine up the front posts and out over the roof) or { kind: "trellis", w,
+//            h, style: "lattice" | "wire", cell, wires } (a garden's lattice panel, a vineyard's posts and wires)
+//            or { kind: "poles", w, h, strings } (2026-12-21: a hop garden's two tall poles, a wire across their tops,
+//            `strings` strings hung from it -- the stems twine up the strings, or the poles with none, to near the top,
+//            each stem's side shoots and cards in an upright plane of its own round its string, `across` metres wide)
+//   roots    [lo, hi] places stems rise from (a wall's foot; a pergola's posts, front first);  stems  [lo, hi] a root
+//   spread   share of the wall's width the roots are spread over;  fan  degrees off the up a root's stems leave at
+//   wiggle, photo   the main stems' wandering and their turn toward the surface's up (a wall's)
+//   pitch    metres a turn twining up a post;  twine  1 or -1, its hand
+//   lift     [lo, hi] metres the cards stand off the surface (ivy's leaves on their stalks: a mat, layered)
+//   tilt     degrees the cards' faces wander off the surface's out
+//   bare     metres at the foot with few leaves: the woody stems show
+//   adult    share of the support's height over which the cards are the adult form's (ivy's: unlobed leaves, berries
+//            -- these are the cards that bear, season.fruit)
+//   bears    "hang": the hanging cards bear, the others never (a grapevine's bunches)
+//   stand, reach, aim   a standing trunk (metres) before the stems fan out; their length and heading scatter, shares
+//            (a vineyard's cordons along its wire)
+//   sprout   "along": on a pergola the side shoots leave along the stems' run over the roof (not all from the post's top) }
+// `trunk.r` is the main stems' girth (a share of `height`, which here is how far they climb), `trunk.stiff` 1 a wall's
+// ivy that never sways. Its `levels` are a tree's read in the surface's plane (grow.js sproutPlane: `angle` off the
+// parent in the plane, to either side in turn), the deepest its cards; `twig.flat` lays them on the surface facing out
+// (never turned to the eye: a prickly pear's pads' way), `twig.hang` a share of them hanging (wisteria's racemes: the
+// flowering ones), `twig.splay` degrees they turn off their shoot.
 
 import oak from "../assets/plants/trees/oak.json" with { type: "json" };
 import birch from "../assets/plants/trees/birch.json" with { type: "json" };
@@ -137,7 +164,62 @@ import cedar from "../assets/plants/trees/cedar.json" with { type: "json" };
 import elm from "../assets/plants/trees/elm.json" with { type: "json" };
 import larch from "../assets/plants/trees/larch.json" with { type: "json" };
 import mulberry from "../assets/plants/trees/mulberry.json" with { type: "json" };
+import sequoia from "../assets/plants/trees/sequoia.json" with { type: "json" };
+import treefern from "../assets/plants/trees/treefern.json" with { type: "json" };
+import cycad from "../assets/plants/trees/cycad.json" with { type: "json" };
+import eucalyptus from "../assets/plants/trees/eucalyptus.json" with { type: "json" };
+import lepidodendron from "../assets/plants/trees/lepidodendron.json" with { type: "json" };
+import baldcypress from "../assets/plants/trees/baldcypress.json" with { type: "json" };
+import metasequoia from "../assets/plants/trees/metasequoia.json" with { type: "json" };
+import redwood from "../assets/plants/trees/redwood.json" with { type: "json" };
+import wollemia from "../assets/plants/trees/wollemia.json" with { type: "json" };
+import douglas from "../assets/plants/trees/douglas.json" with { type: "json" };
+import archaeopteris from "../assets/plants/trees/archaeopteris.json" with { type: "json" };
+import yucca from "../assets/plants/trees/yucca.json" with { type: "json" };
+import ponytail from "../assets/plants/trees/ponytail.json" with { type: "json" };
+import juniper from "../assets/plants/trees/juniper.json" with { type: "json" };
+import washingtonia from "../assets/plants/trees/washingtonia.json" with { type: "json" };
+import fishtail from "../assets/plants/trees/fishtail.json" with { type: "json" };
+import walnut from "../assets/plants/trees/walnut.json" with { type: "json" };
+import rowan from "../assets/plants/trees/rowan.json" with { type: "json" };
+import calamites from "../assets/plants/trees/calamites.json" with { type: "json" };
+import thuja from "../assets/plants/trees/thuja.json" with { type: "json" };
+import cryptomeria from "../assets/plants/trees/cryptomeria.json" with { type: "json" };
+import pear from "../assets/plants/trees/pear.json" with { type: "json" };
+import plum from "../assets/plants/trees/plum.json" with { type: "json" };
+import hornbeam from "../assets/plants/trees/hornbeam.json" with { type: "json" };
+import mango from "../assets/plants/trees/mango.json" with { type: "json" };
+import papaya from "../assets/plants/trees/papaya.json" with { type: "json" };
+import lilac from "../assets/plants/trees/lilac.json" with { type: "json" };
+import hemlock from "../assets/plants/trees/hemlock.json" with { type: "json" };
+import podocarpus from "../assets/plants/trees/podocarpus.json" with { type: "json" };
+import hawthorn from "../assets/plants/trees/hawthorn.json" with { type: "json" };
+import alder from "../assets/plants/trees/alder.json" with { type: "json" };
+import laburnum from "../assets/plants/trees/laburnum.json" with { type: "json" };
+import robinia from "../assets/plants/trees/robinia.json" with { type: "json" };
+import ailanthus from "../assets/plants/trees/ailanthus.json" with { type: "json" };
+import jackfruit from "../assets/plants/trees/jackfruit.json" with { type: "json" };
+import teak from "../assets/plants/trees/teak.json" with { type: "json" };
+import cardon from "../assets/plants/trees/cardon.json" with { type: "json" };
+import alluaudia from "../assets/plants/trees/alluaudia.json" with { type: "json" };
+import bougainvillea from "../assets/plants/trees/bougainvillea.json" with { type: "json" };
+import box from "../assets/plants/trees/box.json" with { type: "json" };
+import pomegranate from "../assets/plants/trees/pomegranate.json" with { type: "json" };
+import laurel from "../assets/plants/trees/laurel.json" with { type: "json" };
+import elder from "../assets/plants/trees/elder.json" with { type: "json" };
+import chamaerops from "../assets/plants/trees/chamaerops.json" with { type: "json" };
+import trachycarpus from "../assets/plants/trees/trachycarpus.json" with { type: "json" };
+import oldman from "../assets/plants/trees/oldman.json" with { type: "json" };
+import tea from "../assets/plants/trees/tea.json" with { type: "json" };
+import cotton from "../assets/plants/trees/cotton.json" with { type: "json" };
 import bush from "../assets/plants/bush.json" with { type: "json" };
+import ivy from "../assets/plants/climbers/ivy.json" with { type: "json" };
+import wisteria from "../assets/plants/climbers/wisteria.json" with { type: "json" };
+import grapevine from "../assets/plants/climbers/grapevine.json" with { type: "json" };
+import vineyard from "../assets/plants/climbers/vineyard.json" with { type: "json" };
+import climbingRose from "../assets/plants/climbers/climbing-rose.json" with { type: "json" };
+import clematis from "../assets/plants/climbers/clematis.json" with { type: "json" };
+import hop from "../assets/plants/climbers/hop.json" with { type: "json" };
 
 // a definition as written (an asset's JSON) made what the engine reads: its colours numbers, its notes dropped
 export function speciesDef(doc) {
@@ -149,7 +231,15 @@ export function speciesDef(doc) {
 export const TREES = Object.fromEntries(Object.entries({ oak, birch, pine, spruce, willow, cypress, maple, palm, ceiba, apple, cherry,
   yew, olive, plane, magnolia, oleander, chestnut, baobab, jacaranda, dragon, joshua, acacia, citrus, hydrangea, rhododendron, saguaro,
   linden, tuliptree, araucaria, banana, bamboo, grape, hazel, opuntia, persimmon, paulownia, avocado, cacao, delonix, albizia, kiwi,
-  coconut, fanpalm, ginkgo, hibiscus, beech, ash, poplar, fig, fir, cedar, elm, larch, mulberry }).map(([k, d]) => [k, speciesDef(d)]));
+  coconut, fanpalm, ginkgo, hibiscus, beech, ash, poplar, fig, fir, cedar, elm, larch, mulberry,
+  sequoia, treefern, cycad, eucalyptus, lepidodendron, baldcypress, metasequoia, redwood, wollemia,
+  douglas, archaeopteris, yucca, ponytail, juniper, washingtonia, fishtail, walnut, rowan,
+  calamites, thuja, cryptomeria, pear, plum, hornbeam, mango, papaya, lilac,
+  hemlock, podocarpus, hawthorn, alder, laburnum, robinia, ailanthus, jackfruit, teak, cardon, alluaudia, bougainvillea, box,
+  pomegranate, laurel, elder, chamaerops, trachycarpus, oldman, tea, cotton }).map(([k, d]) => [k, speciesDef(d)]));
+// THE CLIMBERS: grown against their own support (a wall, a pergola) -- not trees of the wild mix, placed by nothing yet
+// (docs/plants.md: how they could be, on the buildings' walls); the plant field draws them as it draws any kind
+export const CLIMBERS = Object.fromEntries(Object.entries({ ivy, wisteria, grapevine, vineyard, "climbing-rose": climbingRose, clematis, hop }).map(([k, d]) => [k, speciesDef(d)]));
 // A BUSH: a shrub of several stems from the ground; `fruit` names its berries (BUSH_FRUITS) or none
 export const SHRUB = speciesDef(bush);
 export const BUSH_FRUITS = bush.fruits.map((f) => ({ name: f.name, color: parseInt(f.color.slice(1), 16) }));

@@ -1,0 +1,103 @@
+# PEOPLE SHOPPING. Kinds: parts/folk.txt; people/walk.txt walks the same ones.
+shopper-business : folk "Business shopper"
+  @note suit, briefcase
+  skin skin5  cloth slate-40  lower cloth+0
+  top garb-suit  hair bun-hair
+  raiser 14  holdr case-brief  nearside 1
+shopper-child : folk "Child"
+  @note with a balloon
+  @fit .85
+  skin skin5+10  cloth rose+8  shoes blue  tall .73  bighead 1.26  foot 1.25  short 1
+  top garb-dress  hair puff-hair  legs folk-bare-trainers
+  raiser 26  bendr -130  holdr balloon-yellow
+folk-bare-trainers : folk-bare
+  sole white
+balloon-yellow : balloon-held                          # drifting outward on its string
+  color amber  size 1.2
+  string: line 0,0 6,-24 22,-44 slate 1.4
+  bag at 22,31
+  knot at 22,14
+shopper-elderly-man : folk "Elderly man"
+  @note flat cap, cardigan
+  skin skin4  hairs hair_grey  tall .94  cloth oak-20  lower slate-20  shoes chocolate
+  with inner cream
+  top garb-cardigan-buttons  hat hat-tweed  face beard-specs
+garb-cardigan-buttons : garb-cardigan
+  buttons_c amber
+hat-tweed : tweed-hat
+  color khaki-40
+shopper-elderly-woman : folk "Elderly shopper"
+  @note walking stick and a shopping bag
+  skin skin1  hairs hair_grey+30  tall .96  cloth violet-12  shoes chocolate
+  with inner lilac+30
+  top garb-coat-lapels  hair curl-hair  face specs-worn  legs folk-bare
+  raisel 28  bendl 30  holdl cane-walk  raiser 14  holdr bag-orange
+cane-walk : group                                     # from the fist to the ground
+  stick: limb 0,77 0,-3 walnut 6.5
+  crook: limb 4,-4 -9,-6 walnut 6
+bag-orange : bag-greens
+  color amber
+shopper-headscarf : folk "Shopper (headscarf)"
+  @note headscarf, long coat, a shopping bag
+  skin skin3  cloth denim-10  lower navy-20
+  top garb-coat  hair none-worn  hat scarf-rose
+  raisel 16  holdl bag-greens
+scarf-rose : head-cloth
+  color rose-6
+shopper-man : folk "Shopper (man)"
+  @note jacket, reading his shopping list
+  skin skin4  cloth forest  lower khaki  shoes chocolate
+  with inner cream
+  top garb-cardigan  face beard-full
+  raiser 22  bendr 112  holdr list-held
+list-held : page
+  size .27  turn 10
+shopper-parent : folk "Parent with baby"
+  @note a baby asleep in a sling
+  skin skin2  hairs hair_brown  cloth mix(felt;leaf;.35)  lower navy
+  wear baby-sling  legs folk-trainers
+  raisel 26  bendl 92
+folk-trainers : folk-legs
+  sole white
+shopper-sporty : folk "Jogger"
+  @note tracksuit, water bottle
+  skin skin4  cloth red  lower slate-40  shoes sky-20
+  top garb-track  hair ponytail-hair  legs folk-trainers
+  raiser 14  bendr -152  holdr bottle-water
+garb-track : garb
+  collar_c cloth-14  seam_c white  band_c cloth-14
+shopper-student : folk "Student"
+  @note backpack, scarf
+  skin skin4  cloth blue  lower navy-10  shoes red
+  wear scarf-neck  pack pack-back  hair tuft-hair  legs folk-trainers
+shopper-teen : folk "Teenager"
+  @note hoodie, headphones, phone
+  skin skin3  hairs hair_brown  cloth violet  lower navy  shoes cream  tall .98
+  top garb-hoodie  hat headset-red  legs folk-trainers
+  raiser 22  bendr 118  holdr phone-held
+garb-hoodie : garb                                    # hood behind the neck, strings, a pouch
+  band_c cloth-14
+  hood: blob 0,-139 14,-143 17,-151 0,-154 both cloth-8 if view-2
+  string: line 5,-141 5,-126 white 1.8 mirror if not(view)
+  pouch: poly 9,-114 14,-99 both cloth-12 round 1 if not(view)
+  hood-s: blob -4,-148 -18,-146 -19,-134 -9,-134 cloth-8 if not(view-2)
+headset-red : headset-worn
+  color iron  cup red
+shopper-wheelchair : folk "Shopper in a wheelchair"
+  @note pushing her own wheelchair, a basket on her lap
+  @fit .85
+  skin skin3  hairs hair_brown  cloth sky-24  shoes chocolate
+  with inner cream
+  sunk 46  roll 1  legs folk-seated  seat chair-wheels  seat_on chair-wheels-over
+  top garb-cardigan  hair bob-hair  load basket-lap
+  raisel 42  bendl 4  raiser 48  bendr 4
+shopper-woman : folk "Shopper (woman)"
+  @note with a shop basket, casual coat
+  skin skin2  hairs hair_red-10  cloth terracotta-8  lower denim  shoes bark-20
+  with inner cream
+  top garb-coat-open  hair long-hair  legs folk-boots
+  raisel 18  holdl basket-shop
+garb-coat-open : garb-coat
+  vee -110
+garb-coat-lapels : garb-coat
+  vee -118

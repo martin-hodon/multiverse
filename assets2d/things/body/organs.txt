@@ -1,0 +1,99 @@
+organs : organ-map "Inner organs"
+heart : heart-organ "Heart"
+lungs : lungs "Lungs"
+stomach : stomach "Stomach"
+liver : liver "Liver"
+kidney : kidney "Kidney"
+intestines : gut "Intestines"
+bladder : bladder "Bladder"
+pancreas : pancreas "Pancreas"
+spleen : spleen "Spleen"
+gallbladder : gallbladder "Gallbladder"
+thyroid : thyroid "Thyroid gland"
+diaphragm : organ-map "Diaphragm"
+  @show diaphragm
+brain : brain-side "Brain"
+head-section : head-cut "Head cut through"
+eye-section : eye-cut "Eye cut through"
+ear-section : ear-cut "Ear cut through"
+womb : womb-organs "Womb"
+testicle : testicle-organ "Testicle"
+breast : breast-cut "Breast"
+# ---- parts of them, shown in their places
+gland : group "Gland"
+  @note the thyroid, a gland in the neck, giving off its drops
+  bust: blob 26,-120! 32,-86 34,-60 74,-40 96,-6 100,60! 0,60 -100,60! -96,-6 -74,-40 -34,-60 -32,-86 -26,-120! skin2+4
+    mark collar: line 14,-4 40,-14 72,-14 skin2-16 3 mirror
+  jaw: blob 52,-150! 48,-118 26,-96 0,-90 both skin2+10
+  thyroid: thyroid at 0,-36 size 1.1
+  drop: blob 0,-10! 7,2 0,10 -7,2 amber x 6 at (mod(i;2)*2-1)*(48+floor(i/2)*9),-30+floor(i/2)*24
+small-intestine : gut "Small intestine"
+  @show gut-small
+large-intestine : gut "Large intestine"
+  @show gut-large
+bronchus : lungs "Bronchus"
+  @show bronchus bronchus-branch
+windpipe : organ-map "Windpipe"
+  @show lungs.windpipe lungs.bronchus
+  @zoom 3
+heart-atrium : heart-organ "Atrium of the heart"
+  @show atrium left-atrium
+bile : group "Bile"                                  # from the gall bladder, cut open, out through its duct
+  duct: limb 0,-16,9 8,-36,8 30,-44,8 44,-32,9 olive+10 flat
+  bag: blob 0,-22 -20,-6 -26,24 0,48 26,24 20,-6 green+40
+    mark fill: blob -60,-2! -20,2 20,-4 60,0! 60,60! -60,60! lime-24
+    mark glint: leaf 24,6 white at -16,10 turn 80 fade .25
+  drop: droplet lime-24 size .62 x 2 at 48,-8+i*28 
+ureter : urinary "Ureter"
+  @show ureter
+urethra : urinary "Urethra"
+  @show bladder.urethra
+  @zoom 9
+  bladder.urethra amber
+ovary : womb-organs "Ovary"
+  @show ovary
+fallopian-tube : womb-organs "Fallopian tube"
+  @show tube fringe
+vagina : womb-organs "Vagina"
+  @show vagina vagina-hollow
+scrotum : testicle-organ "Scrotum"
+  @show scrotum
+cerebellum : brain-side "Cerebellum"
+  @show cerebellum
+larynx : head-cut "Larynx"
+  @show larynx vocal-cord
+throat : head-cut "Throat"
+  @show throat
+oesophagus : head-cut "Gullet"
+  @show oesophagus
+spinal-cord : head-cut "Spinal cord"
+  @show spinal-cord
+eyeball : eye-cut "Eyeball"
+  @show white retina vitreous cornea iris lens pupil
+retina : eye-cut "Retina"
+  @show retina blood-vessel
+cornea : eye-cut "Cornea"
+  @show cornea
+vitreous-humour : eye-cut "Vitreous humour"
+  @show vitreous
+eardrum : ear-cut "Eardrum"
+  @show eardrum
+  @zoom 3
+ear-canal : ear-cut "Ear canal"
+  @show ear-canal
+stirrup-bone : ear-cut "Stirrup (bone in the ear)"
+  stirrup amber
+  @show stirrup
+  @zoom 5
+entrails : organ-map "Entrails"
+  @show liver stomach spleen gut kidney gallbladder pancreas
+nervous-system : bather "Nervous system"
+  head: head-back at 0,-151
+  hair: none
+  trunks skin2
+  legs.mark hem: none
+  brain: brain-side at 1,-180 size .34
+  nerve: line 3,-132+i*5 13+i*.5,-130+i*5 20-i*.6,-124+i*4.4 amber 1.2 x 8 mirror
+  arm-nerve: line 2,-140 20,-138 29,-112 38,-84 amber 1.8 mirror
+  leg-nerve: line 0,-100 9,-86 11,-50 10,-10 amber 2 mirror
+  spinal-cord: line 0,-168 0,-98 amber 3.6

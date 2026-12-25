@@ -1,0 +1,213 @@
+# CLOTHES laid flat or on an unseen body, SHOES, HATS, JEWELS as things. (What people wear in pictures: person.txt, folk.txt.)
+#
+#   shirt : garment "Shirt"   color sky         a top, coat or gown: shoulder at y -57, hem at `hem`
+#     arms arm-tee  reach 40                    its sleeves: arm-straight arm-tee arm-wide arm-hung arm-puff none
+#     collar: collar-shirt                      then what is on it
+
+garment : group
+  with color sky, sleeve color, cuff none, neck 14, dip 8, shoulder 40, waist 36, wy 4, flare 40, hem 66, arms arm-straight, reach 94, inside color-34
+  back: blob 0,-70 neck,-66! neck,-56! 0,-50+dip both inside
+  arm: arms mirror at shoulder-7,-55 cuff cuff reach reach
+  body: blob 0,-62+dip neck,-66! shoulder,-57 waist,wy flare,hem! 0,hem+4 both color shaded
+arm-straight : group                                  # sleeves: origin in the shoulder, for the right side
+  with sleeve sky, cuff none, reach 94
+  arm: limb 0,8,28 reach*.2,reach*.5,25 reach*.38,reach,21 sleeve flat shaded
+  cuff: limb reach*.33,reach*.88,24.5 reach*.38,reach,23.5 cuff flat if cuff
+arm-striped : arm-straight                            # stripes running down the sleeve
+  with stripe blue
+  mark line: line reach*.2+(i-1)*9,reach*.5-(i-1)*4 reach*.38+(i-1)*8,reach-(i-1)*4 stripe 3.4 x 3 on arm
+  mark line-up: line (i-1)*10,8-(i-1)*3 reach*.2+(i-1)*9,reach*.5-(i-1)*4 stripe 3.4 x 3 on arm
+arm-tee : group
+  with sleeve sky, cuff none, reach 36
+  arm: limb -4,6,28 reach,reach*.8+6,30 sleeve flat shaded
+  cuff: limb reach*.86,reach*.7+6,31 reach,reach*.8+6,31 cuff flat if cuff
+arm-wide : group                                      # widening to the wrist
+  with sleeve sky, cuff none, reach 94
+  arm: limb -2,10,30 reach*.24,reach*.5,36 reach*.44,reach,46 sleeve flat shaded
+  cuff: limb reach*.41,reach*.92,46 reach*.44,reach,48 cuff flat if cuff
+arm-hung : group                                      # a kimono's: square, hanging from an arm held out
+  with sleeve sky, cuff none, reach 70
+  arm: poly -6,-9 58,-4 58,reach 6,reach-2 -6,24 sleeve round 3 shaded
+arm-puff : group                                      # full, gathered in a cuff
+  with sleeve sky, cuff none, reach 70
+  arm: blob -8,-2! 10,-4 reach*.5,reach*.4 reach*.5+4,reach*.86 reach*.34,reach! reach*.18,reach*.98! 0,reach*.5 sleeve shaded
+  cuff: limb reach*.16,reach*.97 reach*.42,reach cuff 9 flat if cuff
+frock : group                                         # a dress: bodice and skirt meeting in the waist (y `wy`)
+  with color red, bust 26, waist 20, wy 0, flare 58, hem 76, dip 8, straps color-10
+  strap: limb 13,-46 9,-72 straps 4 mirror
+  skirt: blob waist,wy-1! flare,hem! 0,hem+7 0-flare,hem! 0-waist,wy-1! color shaded
+  bodice: blob 0,dip-46 14,-48! bust,-38! bust-2,-22 waist,wy! 0,wy+2 both color
+legwear : group                                       # trousers: the waist at -64
+  with color denim, wide 34, hip 38, foot 33, gap 7, crotch -14, hem 78, band color-10
+  legs: poly wide,-62 hip,-34 foot,hem gap,hem 2,crotch both color round 1.5 shaded
+  band: box wide*2+1,10 band round 2 at 0,-62
+skirt-wear : group
+  with color blue, wide 26, flare 58, hem 70, band color-10
+  body: blob wide,-60! flare,hem! 0,hem+7 0-flare,hem! 0-wide,-60! color shaded
+  band: box wide*2+2,11 band round 2 at 0,-61
+
+# ---- what is on them
+folds : group                                         # `mark folds: folds color-12 on body`: falling folds in the lower part
+  with color navy, n 4, up .45, w 1.8
+  line left+width*(.5+(i+.5-n/2)*.2/n*2.2),bottom-height*up left+width*(i+.5)/n,bottom color w x n
+collar-shirt : group                                  # its point at 0,-52
+  with color sky
+  stand: box 27,9 color-8 round 3 at 0,-66
+  leaf: poly 0,-54 7,-70 16,-66 23,-52 11,-42 color round 1 mirror
+collar-notch : group                                  # a jacket's lapels, closing at `vee`
+  with color navy, inner white, vee 0, wide 1
+  front: poly 0,vee 14,-68 0,-64 -14,-68 inner
+  lapel: poly 0,vee+4 12,-70 19,-66 26*wide,-44 19*wide,-42 26*wide,-34 color round 1 mirror
+collar-shawl : group
+  with color wine, inner night, vee 6
+  front: poly 0,vee 14,-68 0,-66 -14,-68 inner
+  roll: limb 0,vee+4,9 13,-30,14 13,-68,9 color mirror
+collar-stand : group
+  with color red
+  band: box 30,11 color round 3 at 0,-66
+crew : group                                          # a knitted neck
+  with color red
+  ring: ring 17,11 color size 1,.6 at 0,-61
+row-of : group                                        # buttons down the front, `gap` apart
+  with color white, n 5, gap 20, r 2.6
+  oval r color x n at 0,i*gap
+patch-pocket : group
+  with color sky-10
+  body: poly 11,-10 11,7 0,12 both color round 1
+  edge: line -11,-5 11,-5 color-20 1.4
+flap-pocket : group
+  with color navy
+  box 24,8 color round 2
+seam-dots : group                                     # a stitched line, level
+  with color cream, w 80
+  line 0,0 3.5,0 color 1.3 x floor(w/7) at i*7-w/2,0
+lacing : group                                        # crossed laces, `gap` apart, w wide
+  with color cream, n 5, gap 9, w 7
+  line 0-w,0 w,gap color 1.8 x n at 0,i*gap
+  line w,0 0-w,gap color 1.8 x n at 0,i*gap
+sash-tied : group                                          # tied round the waist, two ends hanging
+  with color wine, w 80, wide 11, len 40
+  end: limb 2,2 -6,len*.6 -4,len color wide*.8 flat
+  end: limb 4,2 10,len*.6 12,len*.9 color wide*.8 flat
+  band: box w,wide color round 3
+  knot: oval wide*.7,wide*.62 color+8 at 3,0
+belt-worn : group
+  with color leather, w 80, wide 8, metal brass
+  band: box w,wide color round 2
+  buckle: box wide*1.4,wide*1.5 metal round 1.5
+  hole: box wide*.7,wide*.7 color
+fringe : group                                        # threads hanging along a level line w wide
+  with color cream, w 80, n 16, len 9
+  line 0,0 rnd(i)*2-1,len color 2.4 x n at (i+.5)*w/n-w/2,0
+zigzag : group                                        # a level woven border w wide
+  with color amber, w 80, n 8, h 5
+  line 0,h w/n/2,0 w/n,h color 1.8 x n at i*w/n-w/2,h*-.5
+hem-dags : group                                      # a hem cut in tongues
+  with color red, w 90, n 8, len 9
+  leaf len*2,w/n*1.2 color blunt turn 90 x n at (i+.5)*w/n-w/2,0-len
+strap-bag : group                                     # a strap end with its button tab
+  with color bark, metal brass
+  tab: box 15,16 color round 4
+  stud: oval 2.6 metal thick 1
+bow-tied : group                                      # a big bow, 100 wide
+  with color wine
+  wing: blob 0,-8! 30,-24 50,-26 52,0 50,26 30,24 0,8! color shaded mirror
+  crease: line 12,0 34,-5 color-25 2 mirror
+  knot: box 18,24 color-10 round 6
+
+# ---- SHOES, toe to the right, 150 long, the sole at y 38..46 (`shoe-side` is a laced shoe)
+shoe-pair : group                                     # two of a kind, the far one behind
+  @stand
+  with shoe shoe-side
+  far: shoe at -22,-12 tone -10
+  near: shoe at 8,4
+shoe-tall : group                                     # a boot: shaft to y `up`
+  with color leather, sole black, up -70, lugs 0
+  sole: poly -64,32 74,32 74,48 -4,48 -8,43 -22,43 -24,48 -64,48 sole round 2
+    mark lug: box 5,12 sole+34 x lugs at -58+i*140/max(1;lugs),50 if lugs
+  upper: blob -62,33! -64,up! -10,up! -8,-14 22,2 62,8 74,33! color shaded
+boot-laces : group                                    # up the front of a shoe-tall, `n` pairs
+  with lace cream, n 6
+  lace: line -22+i*(i*.55),-56+i*10 -8+i*i*.75,-60+i*10 lace 3 x n
+sandal-sole : group
+  with sole tan, under_c brown-20
+  sole: box 142,8 under_c round 3 at 4,43
+  bed: poly -66,30 74,33 74,40 -66,40 sole round 3
+sole-top : group                                      # a sole seen from above, toe up, 130 long (left foot; flip the other)
+  with color sky
+  blob -4,-66 20,-54 26,-22 16,16 20,48 4,66 -16,54 -18,10 -28,-24 -24,-54 color
+# ---- HATS as things: the brim's middle at the origin
+hat-round : group                                     # crown on a brim, a band round it; `dent`: the crown's top pressed in
+  @stand
+  with color slate, band black, brim 80, deep 19, wide 42, lid 36, high 66, bandw 13, dent 0
+  brim: oval brim,deep color shaded
+  rim: oval brim-7,deep-5 color+7 edge none at 0,-1
+  crown: blob 0-wide,2! 0-wide,-high*.45 0-lid,-high*.92 lid*-.5,-high-3 0,-high+dent lid*.5,-high-3 lid,-high*.92 wide,-high*.45 wide,2! 0,12 color shaded
+    mark band: limb -99,-6 0-wide,-6 0,4 wide,-6 99,-6 band wide bandw
+hat-tall : hat-round                                  # a straight crown with a flat lid
+  crown: blob 0-lid,-high! 0-wide,2! 0,12 wide,2! lid,-high! color shaded
+    mark band: limb -99,-6 0-wide,-6 0,4 wide,-6 99,-6 band wide bandw
+  top-lid: oval lid,lid*.22 color+10 at 0,-high
+# ---- JEWELS
+stone-set : group                                     # a cut stone in its bezel
+  with color blue, rim gold, r 10, tall 1
+  bezel: oval r*1.22,r*1.22*tall rim
+  stone: oval r,r*tall color thick 1.6
+    mark table: oval r*.55,r*.55*tall color+26
+    mark glint: oval r*.2,r*.14 white at r*-.35,r*-.45*tall
+pearl : group
+  with r 5, color ivory+30
+  ball: oval r color
+  glint: oval r*.3 white edge none at r*-.3,r*-.35
+chain-round : group                                   # links along a round: rx, ry, from `a0` over `arc_w` degrees
+  with color gold, rx 60, ry 40, a0 0, arc_w 360, n 40, r 3
+  oval r,r*.62 color x n at rx*cos(a0+arc_w*t),ry*sin(a0+arc_w*t) thick 1.4
+sparkle : group
+  star 11 4 .22 sky+20 edge sky-20 thick 1
+cloth-roll : group                                   # a bolt of cloth, its end hanging down: what a stuff looks like
+  with color red, sheen 0, weave 0
+  hang: blob -62,-34! 62,-34! 62,52 40,62 20,52 0,62 -20,52 -40,62 -62,52 color shaded
+    mark weave: mesh color-14 5 1.4 if weave
+    mark gloss: line -46+i*38,-40 -54+i*38,10 -44+i*38,70 color+34 9 x 3 fade .36 if sheen
+    mark fold: line -40+i*40,-20 -40+i*40,62 color-14 3 x 3
+  roll: box 140,34 color+6 round 16 at 0,-46
+    mark gloss: line -60,-6 60,-6 color+40 6 fade .49 if sheen
+    mark weave: mesh color-10 5 1.4 if weave
+  end: oval 9,17 color-10 at 64,-46
+  core: oval 4,8 tan at 64,-46
+swatch : group                                       # a square of cloth, its edge pinked, a corner turned: `up` what is on it
+  with color denim
+  cloth: poly -64,-64 64,-64 64,64 -64,64 color teeth 3,8
+  corner: poly 64,24 64,64 24,64 white-10 behind
+shoe-side : group                                    # one shoe pointing right, 150 long: `heel` its height
+  with color brown, sole black, lace cream
+  sole: blob -66,30! 70,30! 76,40 66,44 -62,44 -68,38 sole
+  upper: blob -64,32! -66,-6 -58,-30! -14,-30! -4,-12 26,0 62,8 74,30! color shaded
+  tongue: blob -20,-28 -12,-44 2,-40 0,-14 color-10 behind
+  opening: oval 23,6 color-26 at -36,-30
+  lace: line -8+i*11,-20+i*7 4+i*11,-28+i*8 lace 3.6 x 4
+needle-one : group                                   # a sewing needle, its eye up; 100 long
+  body: limb 0,50,1 0,-20,4 0,-48,6 silver
+  eye: line 0,-48 0,-38 slate 2
+scallop-lace : group                                  # an edging w wide
+  with color white, w 60, n 9
+  oval w/n*.62,w/n*.5 color x n at (i+.5)*w/n-w/2,0 thick 1.2
+sock-side : group                                     # toe to the right, 100 high
+  with color red, other cream
+  body: blob -16,-52! 16,-52! 15,14 24,24 48,26 56,42 44,54 -4,52 -20,36 -15,10 color
+    mark bars: box 60,6 other x 5 at 0,-28+i*11
+    mark toe: oval 18,30 other at 54,42
+    mark heel: oval 16,18 other at -14,42
+  cuff: box 36,14 color-10 round 2 at 0,-54
+    mark rib: stripes color-26 7 0 .3
+heel-court : group
+  with color crimson
+  heel: poly -64,-30 -44,-22 -54,46 -61,46 color-14
+  body: blob -66,-52! -50,-34 -8,6 34,26 80,40! 78,46! 30,46 -8,40 -44,-6 -62,-10 color shaded
+  mouth: blob -64,-52! -46,-34 -10,4 26,24! -4,14 -44,-22 color-40
+  gloss: limb 28,32 60,41 color+40 3
+tassel-silk : group                                   # hanging from the origin, 34 long
+  with color black
+  skirt: poly 5,4 9,34 both color
+    mark thread: line -6+i*4,4 -9+i*6,36 color+34 1.4 x 4
+  head: oval 5.4 color+8

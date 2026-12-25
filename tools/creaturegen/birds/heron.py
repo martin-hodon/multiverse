@@ -11,6 +11,14 @@ for p in d["parts"]:
     if p["id"] == "neck2": p["pos"] = [.05, .1, 0]
     if p["id"] == "head": p["pos"] = [.1, .155, 0]
 legs(d, .46, .22, 20, .55, 26)
+# (2026-12-19) the legs' swing belongs to the gait (amp): without it they kept scissoring aloft, the legs trailing
+for p in d["parts"]:
+    if p["id"][:-1] in ("leg", "tars", "foot") and p.get("anim"): p["anim"]["amp"] = True
+# (2026-12-19) aloft the neck drawn in: its root turned down under the chest, the upper neck folded back up, the head on
+#  the shoulders (it flew with the standing S, the head high over the back)
+FLYNECK = {"neck": -110, "neck2": 120, "head": -10}
+for p in d["parts"]:
+    if p["id"] in FLYNECK: p["flyRot"] = [0, 0, FLYNECK[p["id"]]]
 del d["_bodyY"]
 G = "@grey"
 sh = [
@@ -44,7 +52,7 @@ for q in sh:
 # ---- the folded wing: grey coverts, the darker secondaries, the black primaries crossing over the tail ----
 # (aloft: the legs trail straight back; the neck stays drawn into its S, as a heron flies)
 for p in d["parts"]:
-    if p["id"] in ("legL", "legR"): p["flyRot"] = [0, 0, -82]
+    if p["id"] in ("legL", "legR"): p["flyRot"] = [0, 0, -91]   # (-82 -> -91, 2026-12-19: the trailing legs level, not 9 deg down)
 fold = fold_wing(sh, [.11, .64, .065], [-.24, .52, .04], .09, .026,
           {"cov": "@grey", "covTip": "@dark", "gcov": "@grey", "gcovTip": "@dark", "sec": "@dark", "secTip": "@black", "prim": "@black"}, n=(4, 4, 5, 3), up=(0, .2, 1))
 # ---- ALOFT (2026-11-08): the folded tracts each turned half round into the body, and a SPREAD wing of its own swung out

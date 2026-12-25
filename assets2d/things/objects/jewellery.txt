@@ -1,0 +1,223 @@
+# JEWELS. Kinds: parts/folk-wear.txt (stone-set, pearl, chain-round).
+amulet : group "Amulet"
+  @note an evil-eye (nazar) charm: a blue glass disc with white, light blue and dark blue rings, hanging from a knotted cord
+  cord: limb 50,-86 44,-50 22,-26 2,-20 bark 7 mirror
+  loop: oval 7 bark at 0,-20
+  disc: oval 44 blue-10 at 0,30 shine
+  ring: oval 28 white at 0,30 edge none
+  ring: oval 18 sky-6 at 0,30 edge none
+  pupil: oval 9 night at 0,30 edge none
+bracelet : group "Bracelet"
+  @note a solid gold bangle seen a little from above, engraved with a band of leaves and set with small red stones
+  back: ring 76,69 gold-34 size 1,.46 at 0,-10
+  body: blob -76,-14! -66,14 0,26 66,14 76,-14! 76,16 50,46 0,56 -50,46 -76,16 gold shaded
+    mark leaf: leaf 14,7 gold-26 x 6 at -58+i*21,26+12*sin(i*36) turn -10
+    mark line: line -80,2 -60,20 0,32 60,20 80,2 gold-24 1.6
+  stone: stone-set red gold-10 r 4.4 x 3 at -36+i*36,36+odd(i)*6
+brooch : group "Brooch"
+  @note a Victorian cluster brooch, front view: an oval sapphire framed by pearls and small diamonds in gold filigree with a pin behind
+  pin: line -92,0 92,0 steel 4
+  plate: blob 0,-68 46,-58 80,0 46,58 0,68 both gold shaded scallop 3,18
+  petal: leaf 26,14 gold+26 around 8 by 34,0 first 22
+  pearl: pearl r 6 around 8 by 46,0
+  spark: oval 4.6 sky+40 around 8 by 60,0 first 22
+  stone: stone-set blue-6 gold-10 r 27 tall 1.22
+charm-bracelet : group "Charm bracelet"
+  @note a silver chain bracelet laid in a loop with a toggle clasp and small charms hanging from it: a heart, a star, a key, a clover leaf, a bell and a horseshoe
+  chain: chain-round silver 72 50 0 360 46 5 at 0,-28
+  clasp: ring 9,5 silver at 74,-28
+  bar: limb 60,-28 72,-28 silver 4
+  hang: line 0,0 0,8 steel 2 x 6 at -60+i*24,8+10*sin(i*36)
+  charm: heart rose r 12 at -62,24
+  charm: star 12 5 .45 gold at -37,32
+  charm: key-tiny at -12,38
+  charm: group at 12,40
+    leaf: oval 6 green around 3 by 6,0
+  charm: bell-far gold at 38,36 size 0.36
+  charm: arc 8,10 240 150 steel 5 at 60,26
+key-tiny : group
+  ring: ring 6,3 silver at 0,-6
+  stem: box 4,18 silver at 0,6
+  bit: box 8,4 silver at 4,12
+circlet : group "Circlet"
+  @note a thin gold circlet in 3/4 view, a single oval garnet set at the brow
+  @3d items/jewelry/head/circlet
+  back: ring 74,68 gold-30 size 1,.5 at 0,-6
+  front: limb -73,-6 -52,20 0,30 52,20 73,-6 gold 7
+  stone: stone-set crimson r 9 tall 1.2 at 0,29
+crown : group "Crown"
+  @note a jewelled gold crown in 3/4 view: a band set with rubies, sapphires and emeralds, points tipped with pearls round a red velvet cap, an ermine-free plain rim
+  @3d clothes/crown
+  back: poly -56,0 -44,-44 -26,-14 0,-52 26,-14 44,-44 56,0 gold-28
+  velvet: blob -58,18! -54,-22 -20,-32 0,-28 20,-32 54,-22 58,18! crimson-14 shaded
+  points: poly -72,30 -72,-28 -44,0 -36,-56 -16,-4 0,-20 16,-4 36,-56 44,0 72,-28 72,30 0,44 gold shaded
+  band: poly -72,24 0,38 72,24 72,48 40,58 0,62 -40,58 -72,48 gold+22 round 2
+  tip: pearl r 6 at 72,-32 mirror
+  tip: pearl r 6 at 36,-61 mirror
+  tip: pearl r 5 at 0,-26
+  gem: stone-set crimson r 5 tall 1.3 at 18,-2 mirror
+  stone: stone-set crimson r 8 at 0,49
+  stone: stone-set green r 6 at 28,46 mirror
+  stone: stone-set blue r 6 at 56,40 mirror
+cufflinks : group "Cufflinks"
+  @note a pair of silver cufflinks with oval onyx faces, each on a short post with a swivel toggle bar, the second turned a little
+  link: cufflink at -44,0
+  link: cufflink at 42,0 turn -12 size .97
+cufflink : group                                      # its face up, the toggle bar below
+  post: poly -7,0 7,0 7,46 -7,46 silver-10
+  bar: box 54,14 silver round 7 at 0,52 shaded
+  pivot: oval 3 steel-20 at 0,52
+  side: oval 38,33 silver-24 at 0,-22
+  rim: oval 38,33 silver at 0,-27
+  face: oval 28,23 black+4 at 0,-27
+  glint: oval 9,4 white at -10,-36 turn -25 edge none fade .36
+diamond-ring : group "Diamond ring"
+  @note a gold engagement ring: a round brilliant-cut solitaire diamond held high in a six-claw setting on a slim band
+  ring: ring 56,45 gold at 0,36
+    mark shade: box 200,60 gold-26 at 0,0
+    mark gloss: arc 50,50 60 130 gold+50 4 at 0,36
+  gem: poly -32,-60 -18,-76 18,-76 32,-60 0,-20 ice
+    mark facet: poly -18,-60 18,-60 0,-20 white
+    mark facet: line -40,-60 40,-60 sky-10 2
+    mark facet: line -18,-76 -10,-60 0,-76 10,-60 18,-76 sky-10 1.6
+  claw: limb 10,-16 20,-30 32,-60 gold 8 mirror
+  claw: limb 0,-14 0,-62 gold 8
+  sparkle: sparkle at 46,-76
+  sparkle: sparkle at -46,-40
+drop-earrings : group "Drop earrings"
+  @note a pair of pearl drop earrings: a gold hook, a small cap and a full pear-shaped pearl hanging from each
+  @3d items/jewelry/ears/pearl-drops
+  ear: drop-earring x 2 at -36+i*72,0
+drop-earring : group
+  hook: line 0,-26 -2,-60 12,-78 26,-64 24,-44 gold-10 5
+  ball: oval 5 gold at 0,-24
+  pearl: blob 0,-14! 10,10 24,36 14,58 0,64 both ivory+30 shaded shine
+  cap: blob 0,-22 10,-10 12,-4! 0,-6 both gold
+earrings : group "Earrings"
+  @note a pair of polished gold hoop earrings, front view: each a round tube hoop with its fine wire catch at the top
+  @3d items/jewelry/ears/hoops
+  hoop: hoop-one x 2 at -44+i*88,0
+hoop-one : group
+  wire: line 12,-46 8,-52 0,-44 gold-30 3
+  hoop: ring 42,32 gold
+    mark gloss: arc 38,38 100 150 gold+50 4
+    mark shade: arc 34,34 120 -20 gold-24 4
+fibula : group "Fibula"
+  @note a late Roman gilt-bronze crossbow fibula (brooch) laid flat: a crossbar ending in three onion-shaped knobs, a faceted bow tapering from the crossbar and a long foot with ridges; the pin is behind
+  bar: box 128,17 bronze+16 round 2 at 0,-54
+    mark ridge: line -54+i*11,-12 -54+i*11,12 bronze-14 1.8 x 11
+  knob: blob 0,-13 12,-9 26,0! 12,9 0,13 bronze+22 at 62,-54 mirror shaded
+  knob: blob -13,0 -9,-12 0,-26! 9,-12 13,0 bronze+22 at 0,-62 shaded
+  bow: poly -17,-46 17,-46 10,12 -10,12 bronze+16 shaded
+    mark facet: poly 0,-50 6,-50 2,14 -2,14 bronze+40
+  foot: box 24,76 bronze+16 round 4 at 0,48 shaded
+    mark ridge: line -20,-30+i*6 20,-30+i*6 bronze-16 2 x 3
+    mark dot: oval 2.6 bronze-20 x 5 at 0,-6+i*9
+hairpin : group "Hairpin"
+  @note an ornamental hair stick (Chinese buyao style): a long gold pin, its head three enamelled flowers, two strings of beads with a jade drop each hanging from behind it
+  @3d items/jewelry/head/hairpins
+  string: group x 2 at -52+i*22,-26
+    thread: line 0,-10 0,50 gold 1.6
+    bead: oval 4.4 mix(red;cream;odd(i)) x 5 at 0,2+i*10
+    drop: leaf 18,9 teal at 0,48 turn 90
+  pin: limb -30,-36,9 82,78,7 gold
+    mark gloss: line -32,-40 80,72 gold+50 2
+  leaf: leaf 26,13 green at -40,-54 turn 195
+  leaf: leaf 26,13 green at -40,-54 turn 20
+  bloom: bloom-petals blue+10 amber r 15 w 15 eye 4.6 at -56,-58
+  bloom: bloom-petals rose amber r 18 w 18 eye 5 at -26,-66
+  bloom: bloom-petals amber red r 13 w 13 eye 4 at -34,-42
+laurel-wreath : group "Laurel wreath"
+  @note a gold laurel wreath, front view: two leafy branches curving round to meet at the front, tied with a ribbon, open at the top
+  @3d items/jewelry/head/laurel-wreath
+  branch: line 0,68 48,50 70,4 58,-42 28,-66 gold-10 5 mirror
+  sprig: group x 8 at 68*cos(78-i*19),2+66*sin(78-i*19) turn -12-i*19 mirror
+    leaf: leaf 22,9 gold+18 turn 26
+    leaf: leaf 20,8 gold turn -18
+    leaf: leaf 22,9 gold+8 turn -62
+  bow: bow crimson at 0,68 size 1.4
+  tail: leaf 22,10 crimson at 0,68 turn 60 mirror
+locket : group "Locket"
+  @note a gold heart-shaped locket on a fine chain, front view: engraved scrolls, a tiny hinge at the side, a bail ring at the top
+  chain: chain-round gold 60 72 8 164 34 3.4 at 0,-88
+  bail: ring 7,4 gold at 0,-16
+  ring: oval 4 gold at 0,-5
+  body: blob 0,8! 20,-8 48,-4 52,22 30,50 0,78! both gold shaded shine
+    mark scroll: line -22,24 -10,14 0,28 12,40 24,26 16,16 gold-24 2.4
+    mark scroll: line -10,44 4,50 14,48 gold-24 2.4
+  hinge: box 7,13 gold-14 round 2 at 53,20
+medal-order : group "Order (decoration)"
+  @note a generic order of chivalry: an eight-pointed silver breast star with a plain gold-and-enamel centre, worn with a broad moiré sash ending in a bow and badge; not any real country's order
+  sash: limb -74,-66 34,46 blue-6 38 flat
+    mark moire: line -80,-60+i*8 40,60+i*8 blue-24 1.6 x 3 
+    mark edge: line -88,-52 20,60 blue-30 3
+    mark edge: line -60,-80 48,32 blue-30 3
+  bow: bow blue at 46,52 size 2.4
+  badge: ngon 11 4 gold at 46,78
+  star: star 52 8 .32 silver at -14,-6 shaded
+  centre: oval 20 crimson at -14,-6
+  middle: oval 11 gold at -14,-6
+necklace : group "Necklace"
+  @note a fine gold chain hanging in a U, a clasp at the top, a pendant: a faceted blue stone in a gold bezel with a pearl drop
+  @3d items/jewelry/neck/chain-pendant
+  chain: chain-round gold 68 100 0 180 52 3.2 at 0,-78
+  clasp: box 14,8 gold round 2 at -66,-80
+  clasp: ring 6,3 gold at 68,-80
+  bail: ring 6,3 gold at 0,26
+  stone: stone-set blue gold r 18 tall 1.15 at 0,50
+  drop: pearl r 6 at 0,78
+pearl-necklace : group "Pearl necklace"
+  @note a single strand of round white pearls hanging in a U, graduated towards the front, with a gold box clasp at the top
+  @3d items/jewelry/neck/pearls
+  pearl: pearl r 5.6+3.6*max(0;sin(-74+328*t)) x 33 at 70*cos(-74+328*t),4+72*sin(-74+328*t)
+  clasp: box 26,12 gold round 3 at 0,-66
+pectoral : group "Egyptian broad collar"
+  @note an ancient Egyptian wesekh broad collar, front view: a half ring of rows of tubular beads in gold, lapis, turquoise and carnelian, a fringe of drop beads, falcon-head terminals
+  @3d items/jewelry/neck/wesekh
+  drop: leaf 22,13 mix(red;teal;odd(i)) around 9 by 78,0 fan 176 first 90 at 0,-30
+  row: collar-row blue-20 r 78-i*16 x 3 at 0,-30
+  row: collar-row red-10 r 70 at 0,-30
+  row: collar-row teal r 54 at 0,-30
+  end: poly 24,-50 74,-50 70,-26 32,-26 gold mirror round 3
+  eye: oval 3 night at 60,-42 mirror
+collar-row : group                                    # half a ring of tubular beads
+  with r 70, color blue
+  band: sector r r 180 0 color inner r-8 thick 1.6
+    mark bead: line r*cos(i*8),r*sin(i*8) (r-9)*cos(i*8),(r-9)*sin(i*8) color-34 1.4 x 23
+ring : group "Ring"
+  @note a plain polished gold wedding band standing on its edge, seen a little from above
+  back: ring 66,50 gold-30 at 0,-2
+  body: ring 66,54 gold at 0,2
+    mark shade: box 200,70 gold-24 at 0,-34
+    mark gloss: arc 61,61 70 110 gold+56 4 at 0,2
+scarab : group "Scarab"
+  @note an ancient Egyptian scarab amulet of blue-green glazed faience in a gold setting, seen from above: a notched, ridged head shield, the wing cases, legs tucked at the sides, a stringing loop at the top
+  loop: ring 7,4 gold at 0,-88
+  leg: limb 40,-14+i*24 58,-8+i*28 52,6+i*28 teal-20 8 x 3 mirror
+  rim: oval 52,68 gold at 0,-6
+  body: blob 0,-60 26,-52 42,-20 44,14 28,50 0,60 both turquoise-14 shaded
+    mark line: line -60,-26 0,-18 60,-26 teal-40 2.6
+    mark mid: line 0,-18 0,70 teal-40 2.6
+    mark rib: line 16+i*12,-10 14+i*10,50 teal-24 1.6 x 2 mirror
+  head: poly 0,-64 14,-62 22,-52 18,-38 both turquoise-4 round 3
+    mark notch: line 6,-66 5,-40 teal-40 2 mirror
+tiara : group "Tiara"
+  @note a diamond tiara, front view: a silver band rising to a peak in the middle, scrolled openwork set with diamonds, pearl drops and a central pear-shaped stone
+  @3d items/jewelry/head/coronet
+  base: limb -74,52 -40,38 0,34 40,38 74,52 silver 9
+  arch: limb 72,50 50,12 26,24 20,-20 0,-62 silver 8 mirror
+  inner: limb 14,34 12,-10 0,-30 silver 7 mirror
+  curl: ring 12,6 silver at 58,26 mirror
+  drop: blob 0,-44! 8,-24 0,-14 -8,-24 ice
+  gem: stone-set ice silver-20 r 6 at 32,2 mirror
+  pearl: pearl r 5 at 34,34 mirror
+  pearl: pearl r 5 at 0,14
+torc : group "Torc"
+  @note a Celtic gold torc, front view: a heavy neck ring twisted from strands, open at the front with two buffer-shaped terminals
+  @3d items/jewelry/neck/torc
+  ring: ring 76,58 gold at 0,-6
+    mark twist: line 54,-5 80,8 gold-26 3 x 30 spin 12 at 0,-6
+    mark gloss: arc 70,70 90 170 gold+50 3 at 0,-6
+  gap: box 24,34 #f4f1ea at 0,64 edge none
+  end: oval 14,12 gold at 18,64 mirror
+  face: oval 8,6 gold+36 at 18,64 mirror

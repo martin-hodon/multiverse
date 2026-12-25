@@ -25,10 +25,7 @@ PI, PI2 = 3.14159265, 1.5707963
 R = lambda v: round(v, 4)
 
 
-def write(base, path, doc):
-    full = os.path.join(ROOT, "assets", base, path + ".json")
-    os.makedirs(os.path.dirname(full), exist_ok=True)
-    open(full, "w").write(json.dumps(doc, indent=1) + "\n")
+from parts import write_asset as write   # (assets/<base>/<path>.json)
 
 
 def jround(v): return math.floor(v + 0.5)   # (JavaScript's Math.round: the plan was laid by it)

@@ -27,11 +27,12 @@
 #   The front faces +z (north-west); the origin is on the axis, at the forecourt's level (y 0).
 #   python3 tools/archgen/notre_dame_garde.py -> assets/architecture/notre-dame-garde.json, assets/finishes/..., assets/doors/...
 import os, sys, json, math
+from kit import parts_build, write_json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import statuary as ST
+from geom import arc
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n); return n
+parts, build, add = parts_build()
 comp = lambda use, params, at, **kw: {"type": "component", "use": use, "params": params, "at": at, **kw}
 Q, PI = math.pi / 2, math.pi
 r3 = lambda v: round(v, 3)
@@ -94,9 +95,6 @@ def boxes(name, spans, y0, y1, about=None, **kw):
     for i, (x0, x1, z0, z1) in enumerate(spans):
         box(f"{name} {i + 1}" if len(spans) > 1 else name, x0, x1, z0, z1, y0, y1, about=about if i == 0 else None, **kw)
 
-def arc(cx, cz, r, a0, a1, n):
-    """points on a circle, the angle from +z toward +x (degrees)"""
-    return [[r3(cx + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))), r3(cz + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)))] for i in range(n + 1)]
 
 def interior(name, x0, x1, z0, z1, y, h, about=None):
     d = {"type": "interior", "plan": {"rect": [r3(x1 - x0), r3(z1 - z0)]}, "height": r3(h), "at": [[r3((x0 + x1) / 2), r3(y), r3((z0 + z1) / 2), 0]]}
@@ -471,7 +469,7 @@ assert len(statues) == sum(1 for k in parts if parts[k].get("role") == "statue")
 doc = {"name": "Notre-Dame de la Garde",
        "_about": "NOTRE-DAME DE LA GARDE, Marseille (Esperandieu, 1853-64), the Romanesque-Byzantine basilica on the summit fort, on its OSM plan (church, tower, dome, statue, terrace, steps, lift building, retaining walls) and Wikipedia's dimensions: the UPPER CHURCH -- a nave of three square bays under cupolas on pendentives between transverse arches, three side chapels a side (their twin windows), the crossing under the DOME on an octagonal drum (a window under a gable in every face, 32 ribs, the cross), transept fronts of two windows and a rose, the choir's barrel and the APSE's half dome over five blind arcades on red granite columns, the sacristies; the 41 m TOWER before it (the porch and the bronze doors, two stages of blind arcades, the belfry on red colonnettes with its bourdon, the terrace with balustrade and four angels, the round CAMPANILE of sixteen columns and the gilt VIRGIN AND CHILD, 11 m, on it), its octagonal stair turret; the CRYPT in the rock (barrel nave, six chapels, the altar and the Vierge au Bouquet, Mazenod and Pius IX in its narthex, the stairs up to the sacristies); the whole in courses of white Calissanne and green Golfolina stone, inside red and white marble, mosaics in gold. THE FORT: the terrace walked round the church, the porch terrace, the bastion's platform and the DRAWBRIDGE over the ditch, the two flights up from it, the stair pier and the LIFT tower, the double staircase from the road, the lower east terrace and its flights, the fort's ranges (tools/archgen/notre_dame_garde.py).",
        "params": {"detail": 4}, "railing": {"type": "balusters"}, "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/notre-dame-garde.json"), "w").write(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
+write_json("assets/architecture/notre-dame-garde.json", doc, indent=2, ensure_ascii=False)
 
 # ---- the doors ------------------------------------------------------------------------------------------------------
 doors = {"name": "Notre-Dame de la Garde: doors", "building": "notre-dame-garde",
@@ -482,7 +480,7 @@ doors = {"name": "Notre-Dame de la Garde: doors", "building": "notre-dame-garde"
              {"_about": "the sacristies' doors out to the terrace", "part": ["east sacristy wall", "west sacristy wall"], "style": "plain", "leafH": 2.5},
              {"_about": "the stair turret's door", "part": "tower stair/shaft door", "style": "tower"},
              {"_about": "the lift tower's door at the road", "part": "lift tower", "near": [LX1, (LZ0 + LZ1) / 2], "style": "plain", "leafH": 2.4}]}
-open(os.path.join(ROOT, "assets/doors/notre-dame-garde.json"), "w").write(json.dumps(doors, indent=2, ensure_ascii=False) + "\n")
+write_json("assets/doors/notre-dame-garde.json", doors, indent=2, ensure_ascii=False)
 
 # ---- the finish -----------------------------------------------------------------------------------------------------
 STRIPES = {"pattern": "stone/striped courses", "palette": "garde-stripes"}
@@ -539,5 +537,5 @@ fin = {"name": "Notre-Dame de la Garde", "building": "architecture/notre-dame-ga
            {"surface": "floor", "pattern": "floors/flagstones", "palette": "limestone"},
            {"parts": ["kind:moulding", "kind:railing"], "pattern": "stone/ashlar fine", "palette": "limestone", "_about": "cornices, surrounds and balustrades in white stone"},
            {**STRIPES, "_about": "white Calissanne and green Golfolina in courses"}]}
-open(os.path.join(ROOT, "assets/finishes/notre-dame-garde.json"), "w").write(json.dumps(fin, indent=2, ensure_ascii=False) + "\n")
+write_json("assets/finishes/notre-dame-garde.json", fin, indent=2, ensure_ascii=False)
 print("notre-dame-garde:", len(parts), "parts,", len(statues), "statues")

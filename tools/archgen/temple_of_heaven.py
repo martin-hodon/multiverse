@@ -13,9 +13,9 @@
 #   (components/chinese-hall, walked through), the east and west annex halls facing the altar.
 #   South is +z. Numbers are worked here and written as numbers.
 import os, json, math
+from kit import parts_build
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 comp = lambda use, params, at, **kw: {"type": "component", "use": use, "params": params, "at": at, **kw}
 Q, PI = math.pi / 2, math.pi
 r4 = lambda v: round(v, 4)

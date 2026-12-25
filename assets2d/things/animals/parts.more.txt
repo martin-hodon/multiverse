@@ -1,0 +1,170 @@
+# PARTS OF ANIMALS: shown on a whole animal (the rest pale), or by themselves when one knows them loose (a feather, a tusk).
+
+tail : foal "Tail"
+  @show tail
+legs-four : mule "Four-legged animal"
+  @show leg-front leg-back far-front far-back
+wing : gander "Wing"
+  @show wing
+beak : sea-eagle "Beak"
+  @show head.beak
+  @zoom 4
+plumage : cockerel "Plumage"
+  @show trunk neck wing tail
+rump : gander "Rump of a bird"
+  @show rump tail
+  mark rump: oval 17,15 tan at -42,2 on skin
+mane : black-horse "Mane"
+  @show mane
+hump : wisent "Hump"
+  @show hump
+  mark hump: blob -14,-20 -10,-50 70,-60 66,-24 26,-16 brown-14 on trunk
+muzzle : puppy "Muzzle"
+  @show head.jaw
+paw-dog : puppy "Paw"
+  @show leg-front.foot
+  @zoom 4
+hoof-horse : black-horse "Hoof"
+  @show leg-front.foot
+  @zoom 5
+fin : goldfish "Fin"
+  @show back-fin tail side-fin belly-fin anal-fin
+gill : salmon "Gill"
+  @show gills
+  @zoom 3
+  gills: group at 36,1
+    slit: blob 6,-17! -3,-10 -5,0 -2,11 7,16! 3,8 1,0 2,-9 crimson
+      mark comb: line -8,-14+i*4 8,-12+i*4 rose+14 1.4 x 8
+    cover: line 8,-18 2,-9 1,0 3,9 9,17 slate-30 3
+whisker : kitten "Whiskers"
+  @show head.whiskers
+teat : suckling "Teat"
+  @show teat
+snout : piglet "Snout"
+  @show head.tip
+  @zoom 4
+pincers : crayfish "Pincers"
+  @show claw
+crop : gander "Crop"
+  @show crop
+  @zoom 3
+  crop: group at 38,-20 turn 8
+    pouch: blob 2,-22 13,-12 15,4 8,18 -6,18 -13,4 -8,-14 flesh+8
+      mark inside: oval 9,13 flesh-22 at 1,3
+      mark grain: leaf 6,4 amber x 9 at -6+mod(i;3)*6,-2+floor(i/3)*6 turn i*50
+    gullet: limb 6,-50,6 3,-34,6 2,-20,7 flesh-6
+
+feather : group "Feather"                            # the quill to the lower left
+  with coat grey+16
+  turn -48
+  vane: leaf 150,40 coat fat .5 bend .05 at -44,0
+    mark barb: line 40+i*13,4 28+i*13,26 coat-14 1.4 x 8
+    mark barb: line 40+i*13,2 28+i*13,-16 coat-14 1.4 x 8
+    mark cut: poly 62,40 78,14 72,40 #f4f1ea
+  shaft: limb -86,-3,6 -44,0,5 30,7,3.4 104,1,1 ivory
+flight-feather : feather "Flight feather"            # stiff, one vane narrower
+  coat slate-10
+  vane: leaf 170,30 coat fat .72 at -44,3
+    mark band: box 7,60 coat+24 x 5 at 36+i*24,0 skew -30
+  shaft: limb -86,-2,6 -44,0,5 60,-2,3.6 124,2,1 ivory
+down-feather : group "Down"
+  with coat ivory+30
+  fluff: oval 50,42 coat scallop 5,17 edge grey+24
+  barb: line 0,40 (i-5)*2,14 (i-5)*7,-8 (i-5)*9.4,abs(i-5)*5.4-34 grey+34 2 x 11
+  shaft: limb 0,20,3 0,44,4 7,64,3 ivory-10
+
+fur : group "Fur"
+  with coat rust
+  patch: box 170,130 coat round 26 shaggy 9,46
+    mark lock: leaf 34,12 coat+mod(i;4)*7-10 bend .2 x 56 at -88+mod(i;8)*23+odd(floor(i/8))*11,-66+floor(i/8)*19 turn 74
+
+pelt : group "Pelt"
+  @note A whole tanned skin with its fur, stretched flat.
+  with coat orange-12
+  skin: blob 0,-92 10,-96 16,-82 14,-66 28,-62 52,-82! 62,-70! 42,-44 34,-10 38,22 62,50! 52,62! 24,46 10,56 0,60 both coat-8 shaggy 3,70
+  tail: leaf 62,24 coat-8 at 0,52 turn 90 shaggy 4,20
+    mark tip: box 20,40 cream at 58,0
+  mark back: blob 0,-70 14,-50 14,10 0,50 both coat-24 on skin
+  ear: leaf 16,11 coat-20 at 9,-92 turn -60 mirror
+
+claw : group "Claw"
+  toe: blob -70,-8 -40,-26 -4,-22 14,-4 6,20 -24,30 -64,26 tan shaggy 3,26
+  sheath: blob -6,-20! 18,-14 22,4 4,18! tan-14
+  claw: blob 8,-16! 44,-18 76,2 84,44! 62,20 34,12 8,14! slate-20 shine
+
+antlers : group "Antlers"
+  with horn tan
+  skull: blob 0,-14 18,-10 20,6 0,16 both bone
+  antler: antler len 110 n 4 w 11 at 14,-10 flip mirror
+tusk-elephant : group "Tusk"
+  ivory: limb -70,-30,30 -20,20,26 36,30,17 78,-14,1 ivory shaded shine .4
+  root: oval 9,15 ivory-20 at -70,-30 turn 42
+fish-scale : view "Scales"
+  frame: box 180,150 steel+10 round 22
+  row: group x 7 at -98+odd(i)*20,86-i*26
+    scale: oval 22,25 steel+4+mod(i*5;3)*8 x 6 at i*40,0 thick 2
+      mark sheen: arc 14 90 190 steel+45 2.4
+fish-bone : group "Fishbone"
+  spine: limb -58,0,5 60,0,5 bone
+  rib: line 0,0 -6,-26+abs(i-3)*2.4 -14,-34+abs(i-3)*3 bone-12 3.4 x 8 at -38+i*12,0
+  rib: line 0,0 -6,26-abs(i-3)*2.4 -14,34-abs(i-3)*3 bone-12 3.4 x 8 at -38+i*12,0
+  tail: poly -56,0 -88,-26 -78,0 -88,26 bone round 2
+    mark ray: line -58,0 -92,-24+i*12 bone-20 1.5 x 5
+  skull: blob 58,-20! 84,-14 104,4 82,16 58,18! 64,0 bone
+  socket: oval 5 bone-50 at 80,-4
+  jaw: line 100,6 82,8 bone-40 2
+
+eggshell : group "Eggshell"
+  with shell ivory-4
+  half: blob -46,6! -40,34 0,56 40,34 46,6! 32,16! 20,2! 6,16! -8,2! -22,16! -34,4! shell shaded
+  lid: blob -44,6! -30,-34 0,-46 32,-32 46,8! 34,-2! 20,12! 8,-2! -6,12! -20,-2! -34,10! shell shaded at 66,-34 turn 34 size .9
+  inside: blob -42,8! -30,-2 0,-6 32,-2 44,8! 32,16! 20,2! 6,16! -8,2! -22,16! -34,4! white behind
+sting : group "Sting"
+  body: blob -96,-34 -30,-36 20,-20 44,0 20,20 -30,36 -96,34 amber
+    mark band: box 15,100 black x 4 at -82+i*34,0 skew -8
+  sting: limb 40,0,8 66,2,5 96,8,1 black
+  drop: leaf 14,10 water+30 at 100,10 turn 70 blunt
+wing-case : beetle "Wing case"
+  @show case
+  shell red-6
+  mark spot: oval 6 black x 3 at -14-i*16,-2-odd(i)*10 on case
+tentacle : group "Tentacle"
+  with coat rose-14
+  arm: limb -66,54,34 -30,30,30 -8,-14,24 24,-46,17 60,-36,11 58,-4,7 36,-8,2 coat
+  sucker: oval 8-i*.7,6.4-i*.55 coat+44 x 5 at -42+i*13+max(0;i-2)*2,46-i*17 turn -50 thick 1.6
+  sucker: oval 4.2-i*.6 coat+44 x 4 at 32+i*9,-40+i*4+max(0;i-2)*8 thick 1.4
+tuft-hair : group "Tuft"                             # shaggy hair hanging from a hide
+  with coat brown+14
+  lock: leaf 104-abs(i-3)*7,30 coat+odd(i)*9 bend (3-i)*.05 fat .3 x 7 at (i-3)*17,-30 turn 90-(i-3)*5
+    mark hair: line 12,(i-1)*6 50,(i-1)*5 96,0 coat-22 1.6 x 3
+  root: blob -72,-24 -60,-46 0,-54 60,-46 72,-24 40,-14 0,-12 -40,-14 coat-14 shaggy 4,40
+hoof-cloven : ungulate "Even-toed animal"
+  hooved: animals/mammals/calf
+horn-goat : billy-goat "Horn"
+  @show horns
+feeler : longhorn-beetle "Feeler"
+  @show head.feeler head.node far-feeler
+lip-animal : horse "Lip"
+  @show lips
+  @zoom 4
+  lips: group at head.tip by -2,1 turn 40
+    lower: limb 0,11,4 -6,13,6 -17,11,1 rose-26
+    upper: limb 5,-5,3 6,3,6 -2,8,6 -15,9,1 rose-10
+
+ungulate : group                                     # a hoofed animal and, large, the hoof it is named for: 1 or 2 toes
+  with toes 2
+  hooved: animals/mammals/calf
+  with coat rust+10
+  lens: group at 74,56
+    glass: oval 46 white
+    hoof: hoof-front toes toes at 0,24
+
+hoof-front : group                                   # from the front, standing on the origin; 1 or 2 toes
+  with toes 2, hoof black+14, coat rust+10
+  shank: limb 0,-62,24 0,-40,26 0,-24,36 coat
+  toe: blob 1.6,0! 2,-22 12,-31 20,-22 26,0! hoof mirror if toes-1 shine
+  nail: blob 0,-32 17,-28 22,-14 28,0! both hoof if 2-toes shine
+
+hoof-odd : ungulate "Odd-toed animal"
+  hooved: animals/mammals/foal
+  toes 1  coat tan-16

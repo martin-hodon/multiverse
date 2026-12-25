@@ -48,7 +48,7 @@ import { MASK_MODE, NOGRASS_LAYER, WIND, WIND_DIR } from "../grass.js";
 import { LIGHT, lightWGSL } from "../light.js";
 import { cloudShade, CLOUD } from "../cloudshadow.js";
 import { SNOW, FOLIAGE_T } from "../foliage.js";
-import { TREES, SHRUB, BUSH_FRUITS } from "./species.js";
+import { TREES, SHRUB, BUSH_FRUITS, CLIMBERS } from "./species.js";
 import { growPlant } from "./grow.js";
 import { gpuOnlyAttr, unmarkAttrs } from "../gpuonly.js";
 const NO_DROP = typeof location !== "undefined" && new URLSearchParams(location.search).has("keepplants");   // (?keepplants: the draws' arrays kept)
@@ -224,6 +224,7 @@ const cardUv = wgslFn(`
 function speciesOf(kind, own = {}) {
   if (own[kind] && kind !== "bush") return { key: kind, S: own[kind], slot: 0 };
   if (TREES[kind]) return { key: kind, S: TREES[kind], slot: 0 };
+  if (CLIMBERS[kind]) return { key: kind, S: CLIMBERS[kind], slot: 0 };
   const SHRUB_ = own.bush ?? SHRUB;
   if (kind === "bush") return { key: "bush", S: SHRUB_, slot: 0 };
   if (kind.startsWith("bush:")) {
@@ -254,6 +255,7 @@ const KIND_SEED = (kind) => [...kind].reduce((a, ch) => (a * 31 + ch.charCodeAt(
 //             thick: segments as the trunk's (none on a palm)
 //   crown     its reach over the ground: metres from the trunk nine leaves in ten lie within
 //   evergreen, autumnC (the colour its leaves turn: the litter's)
+//   support   a climber's (grow.js supportOf: its parts, plane and posts) -- what it grew on, for whoever draws it
 export function plantInfo(S, sk) {
   const seg = (b, i) => ({ a: b.pts[i], b: b.pts[i + 1], r0: b.rad[i], r1: b.rad[i + 1] });
   const trunk = [], boughs = [];
@@ -267,7 +269,7 @@ export function plantInfo(S, sk) {
   const pts = sk.cards.length ? sk.cards.map((c) => c.p) : sk.fronds.map((f) => f.p.map((v, k) => v + f.d[k] * f.len * .6));
   const reach = pts.map((p) => Math.hypot(p[0], p[2])).sort((a, b) => a - b);
   return { trunkR: sk.branches[0]?.rad[0] ?? .1, height: sk.H, trunk, boughs, crown: reach.length ? reach[Math.floor(reach.length * .9)] : sk.H * .25,
-           evergreen: !!S.evergreen, autumnC: S.evergreen ? undefined : S.colors.autumn };
+           evergreen: !!S.evergreen, autumnC: S.evergreen ? undefined : S.colors.autumn, ...(sk.support && { support: sk.support }) };
 }
 // the same, scaled by k about the foot
 function scaledInfo(I, k) {
@@ -356,15 +358,16 @@ export function createPlantField(scene, { species = {} } = {}) {
   //  tree, its details left out -- their cards a share of these very ones (the same maxCards: the same thinning)
   const MIN_CARDS = Math.round(TRI_BUDGET * .15 / 2);
   function levels(S, sk, box, cells) {
+    const budget = S.budget ?? TRI_BUDGET;   // (a kind may ask for less: its JSON's `budget`)
     let maxCards, leaf = leafMesh(S, sk, { aspect: SPRAY_ASPECT, box });
     const body = sk.bodies.length ? (lod) => [["body", bodyMesh(sk, lod, cells)]] : () => [], near = body(0), bt = near[0]?.[1].tris ?? 0;
-    const wood = woodMesh(S, sk, 0, { budget: Math.max(1200, TRI_BUDGET - leaf.tris - bt) });
+    const wood = woodMesh(S, sk, 0, { budget: Math.max(1200, budget - leaf.tris - bt) });
     // (twigs pruned to fit: their cards moved onto the wood still drawn, and meshed again -- the same count, so the same
     //  budget; every level's cards are these)
     if (wood.minR) { rootCards(sk, wood.minR); leaf = leafMesh(S, sk, { aspect: SPRAY_ASPECT, box }); }
-    if (wood.tris + leaf.tris + bt > TRI_BUDGET && !sk.fronds.length)
+    if (wood.tris + leaf.tris + bt > budget && !sk.fronds.length)
       // (never none: a wood that ate the budget -- a bamboo's hundreds of side shoots -- still leaves the leaves a share)
-      leaf = leafMesh(S, sk, { aspect: SPRAY_ASPECT, box, maxCards: maxCards = Math.max(MIN_CARDS, Math.floor((TRI_BUDGET - wood.tris - bt) / 2)) });
+      leaf = leafMesh(S, sk, { aspect: SPRAY_ASPECT, box, maxCards: maxCards = Math.max(MIN_CARDS, Math.floor((budget - wood.tris - bt) / 2)) });
     const palm = !!sk.fronds.length;
     const far = (lod) => [["wood", woodMesh(S, sk, lod)], [palm ? "leaf" : "far" + lod, leafMesh(S, sk, { aspect: SPRAY_ASPECT, box, maxCards, lod })], ...body(lod)];
     return [[["wood", wood], ["leaf", leaf], ...near], far(1), far(2)];

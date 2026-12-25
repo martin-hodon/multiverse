@@ -1,0 +1,98 @@
+{
+ "name": "Tower Bridge",
+ "building": "architecture/tower-bridge",
+ "_about": "Tower Bridge (written by tools/archgen/tower_bridge.py): grey Cornish granite below, pale Portland stone above, slate roofs, gilded finials; the steel painted pale blue and white.",
+ "stone": {
+  "color": "#e2dccb",
+  "accent": "#cfc7b2",
+  "pat": "ashlar"
+ },
+ "rules": [
+  {
+   "parts": [
+    "north chain e",
+    "north chain w",
+    "north hangers",
+    "south chain e",
+    "south chain w",
+    "south hangers",
+    "east walkway",
+    "west walkway",
+    "east walkway bracket n",
+    "east walkway bracket s",
+    "west walkway bracket n",
+    "west walkway bracket s"
+   ],
+   "pattern": "materials/paint",
+   "palette": "tower-blue",
+   "_about": "the steel: the chains, hangers and walkways painted pale blue"
+  },
+  {
+   "parts": [
+    "north bascule parapets",
+    "north side span parapets",
+    "south bascule parapets",
+    "south side span parapets",
+    "east walkway roof",
+    "west walkway roof",
+    "east walkway floor",
+    "west walkway floor"
+   ],
+   "pattern": "materials/paint",
+   "palette": "iron-white",
+   "_about": "the white of the scheme: parapets, the walkways' decks"
+  },
+  {
+   "parts": [
+    "north tower finial",
+    "north turret finials",
+    "south tower finial",
+    "south turret finials"
+   ],
+   "pattern": "roofs/gold leaf",
+   "palette": "gold",
+   "_about": "the gilded finials"
+  },
+  {
+   "surface": "roof",
+   "pattern": "roofs/slate",
+   "palette": "slate"
+  },
+  {
+   "parts": [
+    "north tower spirelets",
+    "north shore tower spirelets",
+    "south tower spirelets",
+    "south shore tower spirelets"
+   ],
+   "pattern": "roofs/slate",
+   "palette": "slate"
+  },
+  {
+   "surface": "floor",
+   "pattern": "floors/flagstones",
+   "palette": "granite",
+   "_about": "the roadway"
+  },
+  {
+   "parts": [
+    "north pier",
+    "north tower road walls",
+    "north abutment",
+    "north tower arch",
+    "south pier",
+    "south tower road walls",
+    "south abutment",
+    "south tower arch"
+   ],
+   "pattern": "stone/ashlar",
+   "palette": "granite",
+   "_about": "the Cornish granite of the piers and the towers' feet"
+  },
+  {
+   "pattern": "stone/ashlar fine",
+   "palette": "limestone",
+   "_about": "the Portland stone cladding the towers"
+  }
+ ]
+}

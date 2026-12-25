@@ -1,0 +1,69 @@
+# CLIMBERS on their support: a trellis, a pergola, a wall, a pole
+clematis : trellis "Clematis"
+  @3d plants/climbers/clematis
+  leaf: leaf 22,13 foliage x 14 at (odd(i)*2-1)*(8+mod(i;4)*7),-14-i*13 turn odd(i)*130-150
+  bloom: bloom-six violet-10 disc cream eye 4 r 18 w 12 x 9 at (mod(i;3)-1)*38+odd(floor(i/3))*14-6,-52-floor(i/3)*52-odd(i)*14 turn i*17
+climbing-rose : trellis "Climbing rose"
+  @3d plants/climbers/climbing-rose
+  w 74
+  leaf: leaf-comb foliage n 2 len 26 w 14 leaflet 20 x 8 at (odd(i)*2-1)*(12+mod(i;3)*16),-18-i*16 turn odd(i)*130-150
+  bloom: bloom-rose r 15 x 8 at (mod(i;3)-1)*52+floor(i/6)*26,-54-floor(i/3)*52-odd(i)*10
+trellis : group                                      # a lattice between two posts with stems climbing it
+  @stand
+  with wood oak, leaves foliage, w 58, high 184
+  slat: view
+    frame: box w*2,high-6 none edge none at 0,0-high/2
+    lath: line 0-w-90,(i-6)*20-high/2-w-90 w+90,(i-6)*20-high/2+w+90 wood 4.4 x 13
+    lath: line w+90,(i-6)*20-high/2-w-90 -w-90,(i-6)*20-high/2+w+90 wood+10 4.4 x 13
+  post: box 9,high wood-8 at w,0-high/2 mirror
+  rail: box w*2+22,10 wood-4 round 2 at 0,0-high
+  stem: limb 0,0,6 (i-1)*20,-60,5 (i-1)*34,-120,4 (i-1)*40,-168,2 leaves-6 x 3
+pergola : group                                      # two posts and a beam, a twisted stem up one of them
+  @stand
+  with wood walnut, w 76, high 170, bark1 bark
+  post: box 13,high wood at w-8,0-high/2 mirror
+  beam: box w*2+34,14 wood+8 round 2 at 0,0-high
+  stem: limb 14-w,2,15 2-w,-40,13 16-w,-84,12 -w,-130,11 20-w,-172,9 0,-180,8 w,-176,5 bark1 shaded
+grapevine : pergola "Grapevine"
+  @3d plants/climbers/grapevine
+  leaf: leaf-vine foliage+(mod(i;3)-1)*7 size .34 x 9 at -92+i*22,-172-odd(i)*14+mod(i;3)*8 turn 60+odd(i)*50
+  bunch: grape-bunch purple-14 size .72 x 3 at -32+i*44,-156+odd(i)*-2 under leaf
+wisteria : pergola "Wisteria"
+  @3d plants/climbers/wisteria
+  bark1 stone-14
+  rafter: box 10,14 wood x 6 at -80+i*32,-182 behind
+  bunch: raceme lilac+4 back violet+22 len 118-odd(i)*38+mod(i;3)*8 w 20 n 5 flipv x 9 at -90+i*22,-160
+  leaf: leaf-comb foliage+4 len 28 w 13 leaflet 17 x 9 at -92+i*23,-166 turn 40+odd(i)*100
+hop : group "Hop"
+  @3d plants/climbers/hop
+  @stand
+  pole: box 9,196 oak at 0,-98
+  bine: line 0,0 14,-24 -14,-56 14,-88 -14,-120 14,-152 0,-184 leaf+10 5
+  bine: line 0,0 -14,-24 14,-56 -14,-88 14,-120 -14,-152 0,-184 leaf-4 5
+  leaf: leaf-vine foliage size .3 x 3 at 14,-44-i*56 turn 8 mirror
+  cone: hop-cone x 6 at -34+odd(i)*66,-28-i*24
+hop-cone : group
+  stalk: line 0,-12 -4,-20 leaf 2
+  body: oval 11,15 lime+14
+    mark scale: arc 7,7 160 10 lime-14 1.8 x 9 at -8+mod(i;3)*8,-10+floor(i/3)*8
+ivy : group "Ivy"
+  @3d plants/climbers/ivy
+  @stand
+  wall: box 280,196 stone+14 at 0,-95
+    mark bricks stone-4 6 2
+  cap: box 298,12 stone-8 at 0,-196
+  shoot: ivy-shoot x 5 at 0,-8 turn (i-2)*32 size .9,1.18-abs(i-2)*.1
+ivy-shoot : group                                    # a climbing stem, 150 long, covered with leaves
+  stem: limb 0,8,8 5,-50,6 -4,-100,5 2,-140,3 bark
+  leaf: leaf-vine foliage-24+mod(i;3)*8 size .3-i*.007 x 11 at (odd(i)*2-1)*6,-4-i*13 turn -90+(odd(i)*2-1)*56
+    rib: line 4,0 100,0 leaves+44 4
+    vein: line 42,-54 4,0 42,54 leaves+44 4
+vineyard : group "Vineyard"
+  @3d plants/climbers/vineyard
+  ground: oval 122,14 meadow-10 at 0,0
+  post: box 9,150 walnut at -106+i*212,-72 x 2
+  wire: line -106,0 106,0 grey-20 2 x 3 at 0,-64-i*34
+  stem: limb 0,0,14 5,-30,12 -2,-62,10 bark x 2 at -52+i*104,2
+  arm: limb -100,-64,7 0,-68,8 100,-64,7 bark
+  leaf: leaf-vine foliage+4+(mod(i;3)-1)*9 size .34 x 21 at -96+mod(i;7)*31+odd(floor(i/7))*8,-72-floor(i/7)*32 turn -90+(odd(i)*2-1)*34
+  bunch: grape-bunch lime+10 x 6 at -84+i*28+floor(i/3)*22,-67 size 0.529

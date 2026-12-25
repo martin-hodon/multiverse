@@ -12,6 +12,7 @@
 // Nothing here draws: it produces exactly the part lists species.js has always produced, and mammals.js
 // mammal() is still what turns a body plan into parts. What has changed is where the numbers live.
 import { evalValue } from "./expr.js";
+import { readArch, readData } from "./arch/text.js";
 import { merge, chain } from "./defs.js";
 import { mammal, COMPONENTS } from "./mammals.js";
 import { scaleDef } from "./geom.js";
@@ -20,18 +21,41 @@ import { scaleDef } from "./geom.js";
 export const ASSET_BASE = new URL("./assets/", import.meta.url).href;   // (the game, the viewer and the harnesses all read the same files)
 export const fetchAsset = async (path) => (await fetch(ASSET_BASE + path + ".json")).json();
 
+// A BANK whose definitions may be kept as TEXT and read when they are first asked for (2026-12-25): a world stands on a few
+// dozen of the catalogue's five hundred buildings, and all of them read at the start cost their time and their memory. A
+// Map in every other way; whoever goes through all of it names what it wants -- under("species/") -- so as not to read the rest.
+class Unread { constructor(read) { this.read = read; } }
+export class Bank extends Map {
+  get(k) { let v = super.get(k); if (v instanceof Unread) { v = v.read(); super.set(k, v); } return v; }
+  *entries() { for (const k of this.keys()) yield [k, this.get(k)]; }
+  *values() { for (const k of this.keys()) yield this.get(k); }
+  [Symbol.iterator]() { return this.entries(); }
+  forEach(f) { for (const [k, v] of this) f(v, k, this); }
+  *under(...paths) { for (const k of this.keys()) if (paths.some((p) => k.startsWith(p))) yield [k, this.get(k)]; }
+  *besides(...paths) { for (const k of this.keys()) if (!paths.some((p) => k.startsWith(p))) yield [k, this.get(k)]; }
+}
+// a building: its JSON, or its text (docs/arch-text.md: NAME.arch, and its raw numbers NAME.data where the text names some)
+const ARCH_TEXT = new URLSearchParams(globalThis.location?.search ?? "").get("archtext") === "1";
+async function fetchBuilding(path) {
+  const text = async (ext) => { const r = await fetch(ASSET_BASE + path + ext); if (!r.ok) throw new Error(`${path}${ext}: ${r.status}`); return r.text(); };
+  if (!ARCH_TEXT || path === "architecture/furnishing") { const t = await text(".json"); return new Unread(() => JSON.parse(t)); }
+  const t = await text(".arch"), d = /[\s,|>[]@\w/.test(t) ? await text(".data") : "";
+  return new Unread(() => { try { return readArch(t, readData(d)); } catch (e) { throw new Error(`${path}.arch: ${e.message}`); } });
+}
+const fetchKept = (path) => path.startsWith("architecture/") ? fetchBuilding(path) : fetchAsset(path);
+
 // (a few dozen fetches in flight, not all at once: with 1300 assets in the catalogue (2026-11-10) Chromium refused the last
 //  of them -- net::ERR_INSUFFICIENT_RESOURCES, its cap on requests in flight -- and the page never came up)
 const IN_FLIGHT = 48;
 export async function loadBank(paths, fetchJSON = fetchAsset) {
-  const bank = new Map();
+  const bank = new Bank();
   let next = 0;
   const worker = async () => { while (next < paths.length) { const path = paths[next++]; bank.set(path, await fetchJSON(path)); } };
   await Promise.all(Array.from({ length: Math.min(IN_FLIGHT, paths.length) }, worker));
   return bank;
 }
 // the whole catalogue (assets/index.json): every asset, by category
-export async function loadCatalogue(fetchJSON = fetchAsset) {
+export async function loadCatalogue(fetchJSON = fetchKept) {
   const index = await (await fetch(ASSET_BASE + "index.json")).json();
   const paths = index.categories.flatMap((c) => c.paths);
   return { index, bank: await loadBank(paths, fetchJSON) };

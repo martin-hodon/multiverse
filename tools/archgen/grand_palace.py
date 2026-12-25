@@ -23,9 +23,12 @@
 # its throne), the Chakri Maha Prasat (the entrance hall, the stair up to the throne hall on the principal floor, the
 # wings' halls through the doors on both floors).
 import os, sys, json, math
+from kit import parts_build, write_json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from thai import (hall, cross, chedi, prang, gate, roof, wall_run, ridge_of, cross_top, write_components, r4, Q, CHEDI_Y, ROOT)
 from neoclassical import block
+from geom import inside_pt
+from stairs import top_flight
 
 WALLS = []                    # (every wall's line, kept: the Outer Court's buildings keep their doors and windows off them)
 _wall_run = wall_run
@@ -33,10 +36,7 @@ def wall_run(add, name, pts, **kw):
     WALLS.append((list(pts) + ([pts[0]] if kw.get("closed") else []), kw.get("t", 1.4)))
     return _wall_run(add, name, pts, **kw)
 
-parts = {}; build = []
-def add(n, d):
-    assert n not in parts, n
-    parts[n] = d; build.append(n); return n
+parts, build, add = parts_build()   # (a name given twice raises)
 def comp(use, params, at, about=None, **kw):
     d = {"type": "component", "use": f"components/{use}", "params": params, "at": at, **kw}
     if about: d["_about"] = about
@@ -48,13 +48,7 @@ INDENT = lambda a: [[r4(x * a), r4(z * a)] for x, z in [(1, -0.72), (1, 0.72), (
 
 def flight(name, x, z, d, y0, y1, w, run=0.3, about=None, **kw):
     """a straight flight `w` wide whose TOP edge's middle is (x, z), climbing toward `d` ("+x", "-x", "+z", "-z") from y0 to y1"""
-    n = max(2, math.ceil((y1 - y0) / 0.17 - 1e-6)); L = n * run
-    at = {"+x": [x - L, 0, z + w / 2, 0], "-x": [x + L, 0, z - w / 2, math.pi],
-          "+z": [x - w / 2, 0, z - L, -Q], "-z": [x + w / 2, 0, z + L, Q]}[d]
-    dd = {"type": "flight", "width": r4(w), "run": run, "rise": r4((y1 - y0) / n), "base": r4(y0), "top": r4(y1), "landing": 0,
-          "at": [[r4(a) for a in at]], **kw}
-    if about: dd["_about"] = about
-    return add(name, dd)
+    return add(name, top_flight(x, z, d, y0, y1, w, run, about=about, **kw)[0])
 
 def poly_area(p): return abs(sum(p[i][0] * p[i - 1][1] - p[i - 1][0] * p[i][1] for i in range(len(p)))) / 2
 
@@ -611,11 +605,6 @@ COURTS = {"north range": ([(214.2, 169.8), (167.2, 170.0), (161.2, 109.3), (208.
 THAI_ROOFED = {"sala sahathai samakhom"}                     # (a Thai hall's roof, gabled and gilt, on a rendered body)
 MIDDLE = ("dusit court halls", "middle court halls", "monthien rear hall")   # (the Middle Court's halls: roofs of glazed tiles)
 
-def inside(pt, poly):
-    x, z = pt; c = False
-    for (x0, z0), (x1, z1) in zip(poly, poly[1:] + poly[:1]):
-        if (z0 > z) != (z1 > z) and x < x0 + (z - z0) * (x1 - x0) / (z1 - z0): c = not c
-    return c
 def seg_dist(p, a, b):
     L2 = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2
     s = 0 if L2 == 0 else max(0, min(1, ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / L2))
@@ -631,7 +620,7 @@ def oblongs(pts, ex, ez, keep=lambda p: True, res=0.5, least=3.0):
     U = [x * ex + z * ez for x, z in pts]; V = [-x * ez + z * ex for x, z in pts]
     u0, v0 = min(U), min(V); nu, nv = int((max(U) - u0) / res) + 1, int((max(V) - v0) / res) + 1
     W = lambda u, v: (u * ex - v * ez, u * ez + v * ex)
-    g = [[inside(W(u0 + (i + .5) * res, v0 + (j + .5) * res), pts) and keep(W(u0 + (i + .5) * res, v0 + (j + .5) * res)) for i in range(nu)] for j in range(nv)]
+    g = [[inside_pt(W(u0 + (i + .5) * res, v0 + (j + .5) * res), pts) and keep(W(u0 + (i + .5) * res, v0 + (j + .5) * res)) for i in range(nu)] for j in range(nv)]
     total, out, mn = sum(map(sum, g)), [], int(least / res)
     while True:
         best, hts = None, [0] * nu
@@ -659,14 +648,14 @@ plans, OBST = {}, []
 for nm, pts, h in OUTER:
     ex, ez = axes_of(COURTS[nm][0] if nm in COURTS else pts)
     q = COURTS.get(nm, (None,))[0]
-    rects = oblongs(pts, ex, ez, keep=(lambda p, q=q: not inside(p, q)) if q else (lambda p: True))
+    rects = oblongs(pts, ex, ez, keep=(lambda p, q=q: not inside_pt(p, q)) if q else (lambda p: True))
     plans[nm] = (ex, ez, rects)
     for cx, cz, w, d in rects:
         OBST.append([(cx + a * w / 2 * ex - b * d / 2 * ez, cz + a * w / 2 * ez + b * d / 2 * ex) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
     if q: OBST.append(list(q))
 OBST += [list(p) for p in FORTS.values()]
 def blocked(p, far=False):
-    if any(inside(p, o) for o in OBST): return True
+    if any(inside_pt(p, o) for o in OBST): return True
     return any(seg_dist(p, a, b) < t / 2 + (2.2 if far else 0.5) for pts, t in WALLS for a, b in zip(pts, pts[1:]))
 def free_runs(probe, L, step=0.5):
     """the stretches along a face (-L/2..L/2) whose probe point outside is free"""
@@ -769,7 +758,7 @@ doc = {"name": "Grand Palace",
                  "Phimok; the Boromphiman; the Outer Court's offices and lawns. Plan from OpenStreetMap and the Commons plans, the Inner Court not built "
                  "(tools/archgen/grand_palace.py).",
        "params": {"detail": 4}, "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/grand-palace.json"), "w").write(json.dumps(doc, indent=1) + "\n")
+write_json("assets/architecture/grand-palace.json", doc)
 
 # =====================================================================================================================
 # THE FINISH
@@ -847,7 +836,7 @@ fin = {"name": "Grand Palace", "building": "architecture/grand-palace",
               {"surface": "floor", "side": "in", "pattern": "floors/checker", "palette": "marble-bw", "_about": "marble floors inside"},
               {"surface": "floor", "pattern": "floors/flagstones", "palette": "marble-grey"},
               {"surface": "wall", "pattern": "stone/plaster", "palette": "plaster-white", "_about": "everything else whitewashed"}])}
-open(os.path.join(ROOT, "assets/finishes/grand-palace.json"), "w").write(json.dumps(fin, indent=1) + "\n")
+write_json("assets/finishes/grand-palace.json", fin)
 
 THAI_COMPS = ["ubosot", "salas", "west halls", "khanthararat", "hor phra nak", "hor monthien tham", "amarin winitchai", "amarin porch", "chakraphat phiman",
               "dusidaphirom", "racharuedee", "ho sastrakhom", "ho suralai phiman", "ho phra that monthian", "phiman rattaya", "rachakaranya sapha",
@@ -861,7 +850,7 @@ DOORS = {"name": "Grand Palace: doors", "building": "grand-palace",
                     "color": "#1e1a18"},
                    {"_about": "the halls' and throne halls' doors, red lacquer and gold", "part": [f"{n}/walls" for n in CLOSED if n != "ubosot"],
                     "style": "chinese-hall", "color": "#8c1f18"}]}
-open(os.path.join(ROOT, "assets/doors/grand-palace.json"), "w").write(json.dumps(DOORS, indent=1) + "\n")
+write_json("assets/doors/grand-palace.json", DOORS)
 
 if __name__ == "__main__":
     write_components()

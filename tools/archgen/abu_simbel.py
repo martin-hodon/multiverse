@@ -8,10 +8,10 @@
 #   THE HILL. The rock is the building's mass: beds of it round the rooms, the front cut flat out of a concave bay.
 #   The front (real: east, to the sunrise) is +z, its face at z = 0, the axis x = 0. Numbers are worked here and written as numbers.
 import os, json, math
+from kit import parts_build, write_json
 from statuary import statue, FACE_PZ, FACE_PX, FACE_NX
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 r4 = lambda v: round(v, 4)
 Q = math.pi / 2
 flat = {"profile": "flat"}
@@ -144,7 +144,7 @@ add("rooms air", {"type": "interior", "plan": {"rect": [HW * 2, -RZ - FT]}, "hei
 doc = {"name": "Abu Simbel",
        "_about": "ABU SIMBEL, the Great Temple of Ramesses II: the front cut in the cliff, 38m by 33m, four seated colossi 20m high (one broken since antiquity), Ra-Horakhty in his niche over the door, the 22 baboons on the cornice; on one axis into the hill, 62m, the hall of eight Osirid pillars, the second hall, the vestibule, the sanctuary's four gods (tools/archgen/abu_simbel.py).",
        "params": {"detail": 4}, "railing": {"type": "stone", "height": 1.0}, "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/abu-simbel.json"), "w").write(json.dumps(doc, indent=1) + "\n")
+write_json("assets/architecture/abu-simbel.json", doc)
 fin = {"name": "Abu Simbel", "building": "architecture/abu-simbel",
        "_about": "All one Nubian sandstone, the front smoothed, the hill left rough; hieroglyphs in sunk relief down the rooms' walls and the thrones.",
        "stone": {"color": "#d8ab70", "accent": "#b98a50", "pat": "ashlar"},
@@ -155,5 +155,5 @@ fin = {"name": "Abu Simbel", "building": "architecture/abu-simbel",
                  {"parts": ["throne north outer", "throne north inner", "throne south inner", "throne south outer"], "pattern": "hieroglyphs/sunk relief", "palette": "nubian sandstone"},
                  {"surface": "wall", "pattern": "stone/ashlar fine", "palette": "nubian sandstone"},
                  {"parts": ["baboon heads", "fallen crown"], "pattern": "stone/ashlar fine", "palette": "nubian sandstone"}]}   # (the domes -- the baboons' heads, the fallen crown -- that the wall rule does not take)
-open(os.path.join(ROOT, "assets/finishes/abu-simbel.json"), "w").write(json.dumps(fin, indent=1) + "\n")
+write_json("assets/finishes/abu-simbel.json", fin)
 print("abu simbel:", len(parts), "parts")

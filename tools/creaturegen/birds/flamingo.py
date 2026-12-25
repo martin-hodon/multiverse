@@ -11,6 +11,9 @@ for p in d["parts"]:
     if p["id"] == "neck2": p["pos"] = [.04, .28, 0]
     if p["id"] == "head": p["pos"] = [.05, .25, 0]
 legs(d, .82, .44, 20, .6, 26)
+# (2026-12-19) the legs' swing belongs to the gait (amp): without it they kept scissoring aloft, the legs trailing
+for p in d["parts"]:
+    if p["id"][:-1] in ("leg", "tars", "foot") and p.get("anim"): p["anim"]["amp"] = True
 del d["_bodyY"]
 B, P = "@body", "@pale"
 sh = [
@@ -42,7 +45,7 @@ sh += leg_shapes([0, .82, .05], .44, .0105, .015, .009, "@leg", B, [.075, .09, .
 #      scapular plumes (tertials) drooping over them and the short tail (no tail of its own showing) ----
 # (aloft: the legs trail straight back, the neck reaches forward and the head levels on it)
 for p in d["parts"]:
-    if p["id"] in ("legL", "legR"): p["flyRot"] = [0, 0, -82]
+    if p["id"] in ("legL", "legR"): p["flyRot"] = [0, 0, -91]   # (-82 -> -91, 2026-12-19: the trailing legs level, not 9 deg down)
     if p["id"] == "neck": p["flyRot"] = [0, 0, -75]
     if p["id"] == "head": p["flyRot"] = [0, 0, 68]
 fold = fold_wing(sh, [.125, 1.01, .102], [-.31, .93, .06], .12, .034,

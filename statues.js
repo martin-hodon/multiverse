@@ -78,6 +78,13 @@ export function statueDef(st) {
   //  so does a MOUTH the eye sees into -- a part `open` at its end: a sleeve's, closed a disc round a raised arm as it
   //  gathers there, skeleton.js SLIDE; a short skirt's hem on a seated figure's thighs, closed a tray on its knees.
   //  A standing piece's WAISTBAND stays closed as painted -- `lid`, shell.js: carved, its hem shut with it)
+  // (`all`: the whole figure one colour -- copper's verdigris, statuary.json paint.copper -- drawn as painted stone;
+  //  its garments' layers -- the cloth on each part, clothes.js -- all four of their colours that one)
+  if (paint.all) {
+    const c = hexN(paint.all);
+    for (const p of pd.parts) p.color = p.color?.clone ? p.color.clone().setHex(c) : c;
+    for (const p of pd.parts) if (p.dress?.layers) p.dress = { ...p.dress, layers: p.dress.layers.map((L) => ({ ...L, colors: [c, c, c, c] })) };
+  }
   for (const p of pd.parts) { p.stone = m; p.fur = false; if (p.clip) p.clip = { ...p.clip, solid: !p.open, lid: !p.open && !!p.clip.lid }; }
   for (const p of pd.parts) if (p.covered) Object.assign(p, { bone: true, k: 0 });   // (a piece wholly under another: not carved -- clothes.js `covered`)
   // (`broken`: an ancient statue fallen from the waist up -- chest, arms, neck, head and what is on them no longer carved: their bones
@@ -89,7 +96,7 @@ export function statueDef(st) {
     pd.face = null;
   }
   if (pose) fitToPose(pd, pose);
-  if (pd.face) pd.face = { ...pd.face, stone: m };
+  if (pd.face) pd.face = { ...pd.face, stone: m, ...(paint.all ? { mono: hexN(paint.face ?? paint.all) } : {}) };   // (`mono`: heads.js, one colour, no painted eyes or lips)
   pd.jewelry = null;   // (no necklace hung painted on a carving: what it wears on its head is carved with the head, heads.js)
   return { pd, m, pose };
 }

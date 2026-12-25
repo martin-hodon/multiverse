@@ -83,10 +83,12 @@ PLAN (m; +z south = the front, x east, y up; y 0 the lower parterre):
   pavilions           x +-(54..72), z +-9: 18 x 18, drum r 4.5 + dome r 5.4
   upper garden        y 9.0, x +-36, z -25..-72: basin r 7, exedra r 9 at z -63
 """
-import os, sys, json, math
+import os, sys, json, math, functools
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from neoclassical import Balusters, block, temple_front, grand_stair, dome_on_drum, check_tholos, R3, ROOT
 from statuary import statue, pedestal, capped, FACE_PZ, FACE_NZ, FACE_PX, FACE_NX
+from geom import turned, along
+from kit import line_wall, door as kit_door, write_json
 
 parts = {}; build = []
 def add(n, d):
@@ -104,31 +106,16 @@ Q, PI = math.pi / 2, math.pi
 SEMI, FLAT = {"profile": "semicircular"}, {"profile": "flat"}
 QUADS = [0.0, Q, PI, -Q]                    # a quarter's plan turned to the four: +z (south), +x, -z, -x (as the engine turns a placement)
 
-def turned(p, yaw):
-    c, s = math.cos(yaw), math.sin(yaw)
-    return (r4(p[0] * c + p[1] * s), r4(-p[0] * s + p[1] * c))
 
 def win(at, w, sill, spr, head=SEMI, **kw):
     return {"at": r4(at), "width": w, "sill": sill, "springing": r4(spr), "head": head, **kw}
 
-def door(at, w=1.4, h=2.9, **kw):
-    return {"at": r4(at), "width": w, "sill": 0, "springing": r4(h - w / 2), "head": SEMI, "glass": False, **kw}
+def door(at, w=1.4, h=2.9):
+    """a round-headed doorway whose crown is at h"""
+    return kit_door(at, w, h - w / 2, SEMI)
 
-def wall_at(a, b, t, y):
-    L = math.dist(a, b); dx, dz = (b[0] - a[0]) / L, (b[1] - a[1]) / L
-    yaw = math.atan2(-dz, dx)
-    mx, mz = (a[0] + b[0]) / 2 + t / 2 * math.sin(yaw), (a[1] + b[1]) / 2 + t / 2 * math.cos(yaw)
-    return L, [r4(mx), r4(y), r4(mz), r4(yaw)]
+iwall = functools.partial(line_wall, add)   # (a wall inside on the middle line a -> b: kit.line_wall)
 
-def along(a, b, q):
-    L = math.dist(a, b); dx, dz = (b[0] - a[0]) / L, (b[1] - a[1]) / L
-    return r4((q[0] - (a[0] + b[0]) / 2) * dx + (q[1] - (a[1] + b[1]) / 2) * dz)
-
-def iwall(name, a, b, t, y0, h, tiers, about=None, **kw):
-    L, at = wall_at(a, b, t, y0)
-    d = {"type": "wall", "width": r4(L), "height": r4(h), "thickness": t, "tiers": tiers, "at": [at], **kw}
-    if about: d["_about"] = about
-    return add(name, d)
 
 def arc_pts(r, a0, a1, n=8):
     """points on a circle r from angle a0 to a1 (radians from +z toward +x)"""
@@ -810,7 +797,7 @@ NSTAT = sum(1 for v in capped(STAT).values() if v.get("role") == "statue")
 doc = {"name": "Bibliotheca Aurea",
        "_about": "BIBLIOTHECA AUREA, the library and observatory of a learned academy (an original neoclassical design): on a terraced hill over a water parterre and a cascade stair, the Court of the Muses between Ionic colonnades, the core -- a cube of honey stone with a giant Corinthian order and a hexastyle portico -- round the domed ROTUNDA reading room (27 m across, three storeys of stacks behind sixteen giant columns, two galleries, a coffered inner dome open at its eye to a painted sky), the copper dome on its peristyled drum with the gilt globe 62 m up; the two long barrel-vaulted library galleries east and west with their galleries and spiral stairs, the Cabinet of Globes and the Observatory in the end pavilions under small domes; the upper garden with its basin and exedra. Built by tools/archgen/aurea.py (its docstring is the design document).",
        "params": {"detail": 4}, "base": False, "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/aurea.json"), "w").write(json.dumps(doc, indent=1) + "\n")
+write_json("assets/architecture/aurea.json", doc)
 
 # =====================================================================================================================
 # THE FINISH
@@ -884,7 +871,7 @@ fin = {"name": "Bibliotheca Aurea", "building": "architecture/aurea",
            {"surface": ["wall", "ceiling", "roof"], "pattern": "stone/ashlar", "palette": HONEY, "_about": "honey limestone ashlar"},
            {"surface": "floor", "pattern": "floors/flagstones", "palette": "travertine"},
        ]}
-open(os.path.join(ROOT, "assets/finishes/aurea.json"), "w").write(json.dumps(fin, indent=1) + "\n")
+write_json("assets/finishes/aurea.json", fin)
 
 doors = {"name": "Bibliotheca Aurea: doors", "building": "aurea",
          "_about": "Bibliotheca Aurea: the great bronze door under the portico, the garden door, the pavilions' and galleries' doors -- panelled, green-bronze and walnut",
@@ -895,5 +882,5 @@ doors = {"name": "Bibliotheca Aurea: doors", "building": "aurea",
              {"_about": "the pavilions' outer doors", "part": "east pavilion", "style": "classical", "color": "#3b2a1c"},
              {"part": "west pavilion", "style": "classical", "color": "#3b2a1c"},
          ]}
-open(os.path.join(ROOT, "assets/doors/aurea.json"), "w").write(json.dumps(doors, indent=1) + "\n")
+write_json("assets/doors/aurea.json", doors)
 print("aurea:", len(parts), "parts,", NSTAT, "statues | lanternH", R3(LH), "top", R3(D["top"]), "crown", R3(D["crown"]), "spring", R3(D["spring"]), "deck", R3(D["deck"]))

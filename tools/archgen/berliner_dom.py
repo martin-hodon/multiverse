@@ -9,9 +9,9 @@
 # a flight goes on from the roof to the gallery round the drum, inside the colonnade, which visitors walk.
 #   Numbers are worked here and written as numbers.
 import os, json, math
+from kit import parts_build, write_json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 comp = lambda use, params, at, **kw: {"type": "component", "use": use, "params": params, "at": at, **kw}
 Q = math.pi / 2
 
@@ -162,4 +162,4 @@ for s, n in ((1, "south"), (-1, "north")):
 doc = {"name": "Berliner Dom",
        "_about": "BERLINER DOM, Berlin (1894-1905), neo-Renaissance/Baroque Revival, from components: the square preaching church under a flat roof walked on; inside, four piers and great arches carrying pendentives; over the roof a round stylobate, and on it the `drum-dome` -- a PERISTYLE of 32 columns round the tall drum, the green copper dome with its ribs, the lantern and the cross (~97m); four corner tower stages on the roof, each under a small copper dome on a colonnaded drum; the Lustgarten front with its deep round-arched portal niche between paired giant Corinthian columns, the attic, pediment and statues; the lower side wings. A `tower-stair` in the +x +z corner tower climbs to the roof, and a flight on to the gallery round the drum.",
        "params": {"detail": 4}, "base": {"height": 0.8, "steps": 4, "stepOut": 0.5, "margin": 4}, "railing": {"type": "balusters"}, "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/berliner-dom.json"), "w").write(json.dumps(doc, indent=2) + "\n")
+write_json("assets/architecture/berliner-dom.json", doc, indent=2)

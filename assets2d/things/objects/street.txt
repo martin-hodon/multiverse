@@ -1,0 +1,458 @@
+# IN THE STREET. Kinds: sign-pole, face-panel, iron-post, drum, vessel-round, glow, slab
+
+# ---- posts and signs
+road-sign : sign-pole "Road sign" high 60 girth 12
+  @note warning triangle with a red border and a generic exclamation mark
+  @3d items/modern/street/road-sign
+  sign: poly 0,-184 88,-34 -88,-34 red round 9
+  face: poly 0,-156 62,-48 -62,-48 white round 4
+  mark-line: blob 0,-136 8,-130 4,-84 0,-80 both black
+  dot: oval 7 black at 0,-62
+stop-sign : sign-pole "Stop sign" high 100 girth 12
+  @note red octagon with a white border, front view
+  @3d items/modern/street/sign-stop
+  sign: ngon 72 8 white at 0,-132 turn 22.5
+    mark red: ngon 65 8 red
+  word: text "STOP" 36 white bold at 0,-132
+bus-stop : sign-pole "Bus stop" high 150 girth 11
+  @note stop pole: round sign with a generic bus pictogram, a timetable case
+  @3d items/modern/street/bus-stop
+  board: box 60,78 iron round 3 at 0,-74
+  sheet: face-panel w 48 h 64 lines 8 at 0,-74
+  sign: oval 42 amber at 0,-164
+  face: oval 33 green-10 at 0,-164 thick 1.8
+  bus: box 40,20 white round 4 at 0,-166 thick 1.4
+  pane: box 7,7 black round 1 x 4 step 9,0 at -13.5,-169 edge none
+  wheel: oval 4.4 black x 2 step 22,0 at -11,-155
+traffic-light : sign-pole "Traffic light" high 60 girth 14
+  @note three-aspect signal head on a pole: red lit, amber and green dark
+  @3d items/modern/street/traffic-light
+  back: box 84,144 black round 6 at 0,-128
+  board: box 60,132 iron-10 round 10 at 0,-128 edge none
+  glow: glow r 32 shine_c red at 0,-170
+  lamp: oval 18 red+10 at 0,-170
+  amber: oval 18 amber-50 at 0,-128
+  green: oval 18 green-40 at 0,-86
+  hood: arc 21,20 170 185 black 6 x 3 step 0,42 at 0,-170
+  glint: arc 11,11 60 200 white 3 x 3 step 0,42 at 0,-170 fade .25
+parking-meter : sign-pole "Parking meter" high 80 girth 14
+  @note coin meter head on a post: domed window with a needle dial, coin slot, crank
+  @3d items/modern/street/parking-meter
+  body: blob 0,-172 34,-164 42,-130 40,-68! both mix(forest;iron;.6) shaded
+  window: oval 30,24 white at 0,-130 edge iron thick 4
+    mark sector: sector 26 60 -170 tomato at 0,14
+    mark sector: sector 26 70 -110 amber at 0,14
+  needle: line 0,-114 12,-138 black 2.6
+  slot: box 18,5 black round 2 at 0,-96
+  plate: box 28,7 iron+10 round 1 at 0,-80
+  crank: limb 30,-90 46,-80 steel 8
+  crank-end: oval 5 steel+10 at 47,-79
+signpost : group "Signpost"
+  @note wooden finger post with three arrow arms and a ball finial (blank)
+  @3d items/furniture/fingerpost
+  @stand
+  post: box 18,170 oak-10 round 2 at 0,-85 shaded
+  ball: oval 11 oak at 0,-178
+  arm: poly 0,-12 66,-12 84,0 66,12 0,12 pine+30 at 9,-112
+    mark line: line 14,0 54,0 pine 2
+  arm: poly 0,-12 66,-12 84,0 66,12 0,12 pine+30 at -9,-142 flip
+    mark line: line 14,0 54,0 pine 2
+  arm: poly 0,-12 66,-12 84,0 66,12 0,12 pine+30 at -9,-76 flip turn -8
+    mark line: line 14,0 54,0 pine 2
+flagpole : group "Flagpole"
+  @note white pole with a gilt ball, halyard and a blank red pennant
+  @stand
+  foot: drum stone mouth 28 high 9 dip .3
+  pole: poly 5,-176 6,-6 both white shaded
+  ball: oval 7 gold at 0,-182
+  rope: line 9,-168 10,-24 grey 1.6
+  flag: blob 7,-168! 50,-162 126,-140! 60,-128 7,-120! red
+    mark fold: line 14,-150 90,-142 red+34 2
+bollard : drum "Bollard" iron-24 mouth 32 high 134 dip .2
+  @note dark steel bollard, domed top and a reflective band, front view
+  @3d items/modern/street/bollard
+  @stand
+  foot: drum iron+10 mouth 44 high 6 dip .24 at 0,4 behind
+  body
+    mark band: box 80,18 silver at 0,-106
+    mark line: arc 32,6 180 0 iron-50 3 at 0,-36
+  no rim
+  dome: blob 32,-132! 30,-156 0,-166 both iron-24 shaded
+milestone : group "Milestone"
+  @note squat weathered roadside stone, domed top, a carved arrow and tally marks (no numbers)
+  @3d items/furniture/milestone
+  @stand
+  with color stone
+  back: blob 16,0! 14,-84 34,-116 66,-116 86,-84 86,0! color-24
+  front: blob 0,-114 40,-108 58,-78 58,0! both color shaded
+    mark field: blob 0,-92 28,-88 42,-68 42,-18! both color+8 edge color-30 thick 1.6
+    mark moss: oval 5,4 moss+10 x 9 at -48+rnd(i)*96,-100+rnd(i+20)*94 edge none
+  arrow: line -24,-60 22,-60! 10,-70! 22,-60! 10,-50 color-40 4
+  tally: line -18+i*8,-40 -18+i*8,-28 color-40 3 x 5
+  tuft: tuft at -46,2 size 1.4
+  tuft: tuft at 62,2 size 1.4
+manhole-cover : group "Manhole cover"
+  @note round cast-iron lid in its frame, seen at a slant, raised grid pattern
+  @stand
+  edge: oval 96,54 iron-20 at 0,10
+  rim: oval 96,54 iron
+  lid: oval 80,44 iron-14 at 0,0
+    mark grid: checks iron+20 11 .5
+    mark mid: oval 38,20 iron-14 edge iron+20 thick 3
+    mark mid: oval 25,12 iron+14
+  eye: oval 5,3 black at 66,0 mirror
+
+# ---- lamps
+street-lamp : group "Street lamp"
+  @note modern steel column, curved outreach arm, flat LED head lighting the road
+  @3d items/modern/street/street-lamp
+  @stand
+  light: poly 28,-168 76,-168 104,0 20,0 lemon edge none fade .08
+  foot: box 20,28 slate-14 round 2 at -52,-14
+  pole: limb -52,-24,11 -52,-120,9 -46,-168,8 -22,-180,8 34,-174,7 slate+10
+  head: poly 18,-182 74,-180 92,-172 82,-166 22,-168 slate round 3
+  lamp: box 50,5 butter round 2 at 50,-165
+gas-street-lamp : group "Gas street lamp"
+  @note tall fluted cast-iron post with a ladder bar and a crowned glass lantern, gaslit
+  @3d items/modern/street/heritage-lamp
+  with metal mix(forest;black;.55)
+  @stand
+  glow: glow r 50 at 0,-168
+  post: iron-post high 128 color metal
+  bar: limb -24,-118 24,-118 metal 6
+  bar-end: oval 4 forest at 24,-118 mirror
+  cup: poly 14,-134 8,-124 both metal
+  glass: poly 30,-178 16,-134 both butter
+    mark bar: line 10,-190 6,-130 metal 3 mirror
+  mantle: leaf 24,10 white turn -90 at 0,-138 edge none
+  hat: blob 0,-206 20,-196 36,-176! both metal
+  crown: box 72,6 metal round 2 at 0,-176
+  knob: blob 0,-222! 5,-210 0,-204 both metal
+
+# ---- boxes, booths and columns
+post-box : drum "Post box" red-6 mouth 42 high 146 dip .16
+  @note plain red cylindrical post box: flat-domed top, slot, door, short grey base
+  @3d items/modern/street/post-box
+  @stand
+  foot: drum slate mouth 47 high 20 dip .16 at 0,6 behind
+  body
+    mark line: arc 42,7 180 0 red-30 3 at 0,-134
+  rim: blob 46,-146! 40,-158 0,-164 both red-6 shaded at 0,0
+  brim: arc 45,7 180 0 red-34 3 at 0,-147
+  slot: box 48,8 black round 3 at 0,-114
+  door: box 56,62 red+6 round 4 at 0,-60
+  keyhole: oval 3 steel at 20,-60
+letterbox : group "Mailbox"
+  @note rural tunnel mailbox on a wooden post, its flag raised
+  @3d items/modern/garden/letterbox
+  @stand
+  post: box 18,86 oak round 1 at -4,-42 shaded
+  shelf: box 48,7 oak-14 at -4,-88
+  body: blob -58,-92! 72,-92! 72,-158! -46,-158 steel shaded
+  door: blob -80,-92! -80,-140 -68,-158 -56,-158 -46,-140 -46,-92! steel+14
+  pull: box 8,12 steel-20 round 2 at -83,-124
+  rib: line -22,-94 -22,-156 steel-20 2 x 2 step 44,0
+  staff: box 6,62 red at 58,-130
+  flag: box 30,20 red round 1 at 70,-162
+phone-box : slab "Phone box" red-6 w 90 h 148 deep 18
+  @note red telephone kiosk: low pitched roof, a header with a handset pictogram, tall glass panes
+  @3d items/modern/street/phone-box
+  @stand
+  foot: slab slate w 104 h 11 deep 24 at -3,8 behind
+  eave: slab red w 98 h 10 deep 22 at -2,-146
+  head: box 66,16 cream at 0,-132
+  phone: limb -16,-129,7 -10,-136,5 10,-136,5 16,-129,7 black
+  door: box 74,96 ice-6 at 0,-66 edge red-30 thick 3
+    mark light: glass-pane w 10 at -14,0
+  set: box 18,26 black round 2 at 0,-76
+  bar: box 6,96 red-6 at 0,-66
+  pull: box 5,20 brass round 2 at 28,-56
+  mark pane: poly 50,-22 58,-27 58,-124 50,-119 ice-14 on side
+ticket-machine : slab "Ticket machine" silver_grey+10 w 92 h 158 deep 22
+  @note free-standing ticket machine: blank touch screen, buttons, card and coin slots, tray
+  @3d items/modern/infra/ticket-machine
+  @stand
+  mark head: box 120,18 blue-6 at 0,-150 on front
+  mark head: poly 40,-160 80,-184 80,-164 40,-140 blue-24 on side
+  screen: box 66,46 iron round 3 at 0,-114
+  glass: box 56,36 blue+20 round 2 at 0,-114
+    mark row: box 42,6 sky+30 round 2 x 3 at 0,-10+i*10
+  key: box 8,6 white round 1 x 12 at -30+mod(i;3)*12,-78+floor(i/3)*10 thick 1.2
+  card: box 24,8 black round 2 at 26,-78
+  slot: box 7,14 black round 2 at 20,-60
+  lamp: oval 4 green at 34,-60 thick 1.2
+  tray: box 62,18 iron-10 round 3 at 0,-28
+  hole: box 44,8 black round 2 at 0,-28
+litter-bin : group "Litter bin"
+  @note green steel street bin with a hooded top, front view
+  @3d items/modern/street/litter-bin
+  @stand
+  with color mix(green;teal;.4)-20
+  foot: box 32,18 color-14 at 0,-8
+  body: blob 48,-106! 48,-24 42,-14! both color shaded
+    mark rib: stripes color-14 14 .3
+  hoop: box 104,8 color round 3 at 0,-44
+  hood: blob 54,-104! 50,-132 26,-142 0,-144 both color+4 shaded
+  mouth: blob 32,-116! 26,-130 0,-132 both black
+advertising-column : drum "Advertising column" forest+2 mouth 48 high 146 dip .16
+  @note round green poster pillar with a crown cornice, posters without text
+  @3d items/modern/street/advertising-column
+  @stand
+  foot: blob 52,-24! 56,4! 40,11 0,14 both forest shaded
+  body
+    mark poster: box 44,48 tomato at -30,-118
+    mark sun: oval 12 lemon at -30,-122
+    mark poster: box 50,48 blue at 20,-118
+    mark peak: poly -6,-92 20,-128 46,-92 white
+    mark poster: box 44,46 amber at -30,-68
+    mark ball: oval 14 tomato at -28,-68
+    mark poster: box 50,46 green at 20,-68
+    mark row: box 28,5 cream x 2 step 0,10 at 22,-76
+    mark shade: box 20,200 black at 46,-80 fade .03
+  foot2: none
+  no rim
+  base: blob 52,-26! 57,2! 40,11 0,14 both forest+2 shaded
+  eave: blob 58,-142! 54,-164 24,-176 0,-178 both forest+2 shaded shine
+  brim: box 120,10 forest-10 round 4 at 0,-143
+  knob: oval 6 forest at 0,-182
+kiosk : group "Kiosk"
+  @note wooden newspaper kiosk, front view: striped awning, hatch, racks of papers (blank)
+  @stand
+  with color forest+10
+  sign: box 34,14 color-10 round 3 at 0,-160
+  roof: poly 84,-126 70,-152 both color round 3
+  body: box 156,126 color at 0,-62
+    mark planks: planks color-24 12
+  inside: box 104,42 chocolate at 0,-78
+  paper: box 13,20 mix(tomato;blue;rnd(i)) x 6 at -38+i*15,-84 thick 1.4
+  counter: box 124,8 oak round 2 at 0,-54
+  sheet: face-panel w 24 h 34 lines 4 head_c mix(tomato;blue;odd(i)) x 5 step 28,0 at -56,-28
+  awning: group x 9 at (i-4)*20,-126
+    stripe: blob -10,0! 10,0! 11,24 0,32 -11,24 mix(red;white;odd(i))
+drinking-fountain : vessel-round "Drinking fountain" teal-30 mouth 50 high 122 fill sky
+  @note cast-iron pillar fountain with a bowl and a bubbler jet, on a step
+  @stand
+  with inside_c teal-10
+  step: drum stone mouth 60 high 12 dip .24 at 0,8 behind
+  body 50,-122! 40,-106 20,-98! 14,-40 28,0! 0,6
+    mark ring: box 60,6 teal-6 at 0,-66
+  spout: box 7,20 steel round 2 at -4,-132
+  jet: line -2,-142 4,-158 22,-164 36,-150 40,-122 sky+10 4
+fountain : group "Fountain"
+  @note three-tier stone fountain, water falling from each bowl, front view
+  @3d items/modern/street/plaza-fountain
+  @stand
+  with color limestone-6, jet_c sky
+  jet: line 0,-164 4,-182 20,-180 28,-150 jet_c 4 mirror
+  jet: line 20,-104 60,-104 66,-50 jet_c 5 mirror behind
+  post: poly 9,-134 11,-90 both color
+  high: vessel-round color mouth 34 high 18 dip .16 fill jet_c at 0,-130
+    body 34,-18! 18,-2 8,4! 0,4
+  post: poly 13,-76 16,-30 both color shaded
+  low: vessel-round color mouth 66 high 26 dip .13 fill jet_c at 0,-70
+    body 66,-26! 40,-4 12,2! 0,2
+  fall: line 0,0 8,16 8,40 jet_c 4 at 28,-146 mirror
+  fall: line 0,0 9,20 9,56 jet_c 4 at 60,-92 mirror
+  pool: box 190,9 jet_c at 0,-42
+  front: box 188,42 color at 0,-18
+    mark joint: line 0,-30 0,30 color-20 2 x 7 step 27,0 at -81,0
+  rim: box 200,9 color+10 round 2 at 0,-40
+fire-hydrant : vessel-round "Fire hydrant" red mouth 32 high 118
+  @note pillar hydrant, front view: bonnet, pentagon nut, side outlets with chained caps
+  @3d items/modern/street/hydrant
+  @stand
+  no hollow rim
+  outlet: box 118,26 red-10 round 2 at 0,-82 behind
+  cap: box 14,32 steel round 2 at 60,-82 mirror
+  nut: ngon 5 5 steel-20 at 60,-82 mirror
+  chain: line 58,-64 46,-52 32,-60 steel 2 mirror
+  body 32,-118! 32,-10! 0,-4
+  foot: drum red mouth 42 high 10 dip .2 at 0,2
+  collar: box 72,9 red-6 round 3 at 0,-118
+  bonnet: blob 32,-122! 26,-146 0,-156 both red shaded shine
+  top: ngon 11 5 steel at 0,-160
+  plate: box 34,22 steel round 2 at 0,-56
+  bolt: ngon 6 5 steel-20 at 0,-56
+
+# ---- fences and barriers
+fence : group "Fence"
+  @note white picket fence, front view
+  @3d architecture/components/fence
+  @stand
+  with color white
+  rail: box 186,9 color-10 x 2 step 0,56 at 0,-88
+  pale: poly 0,-128 6,-116 6,0 both color x 8 at (i-3.5)*18.4+(floor(i/4)*2-1)*5,0
+  post: box 16,140 color at (i-1)*86,-70 x 3
+  cap: box 20,7 color round 1 x 3 at (i-1)*86,-142
+  tuft: tuft size 1.2 x 4 at (i-1.5)*48,2
+gate : group "Garden gate"
+  @note wooden garden gate with a Z brace, between two posts, front view
+  @stand
+  with wood oak
+  slat: blob -9,0! -9,-104-sin(i*30)*20 0,-112-sin(i*30)*20 9,-104-sin(i*30)*20 9,0! wood+rnd(i;-6;8) x 7 at (i-3)*18,-6
+  brace: limb -52,-32 50,-94 wood-8 11 flat
+  rail: box 132,13 wood-8 round 2 x 2 step 0,-78 at 0,-24
+  hinge: limb -80,-24 -54,-24 black 8 x 2 step 0,-78
+  latch: box 16,8 black round 2 at 62,-68
+  post: box 20,150 walnut+4 at 80,-74 mirror
+  cap: poly 0,-164 14,-149 both walnut+14 at 80,0 mirror
+barrier : group "Barrier"
+  @note boom barrier: post with a counterweight, red-and-white striped arm on a rest
+  @3d items/modern/infra/crossing-barrier
+  @stand
+  weight: box 20,24 black round 3 at -86,-102
+  post: slab silver_grey+30 w 28 h 120 deep 8 at -66,0
+  foot: box 46,11 slate at -62,-4
+  rest: box 8,96 iron at 82,-48
+  rest-foot: box 16,10 iron round 2 at 82,-4
+  fork: limb 72,-100 82,-90 92,-100 iron 7
+  arm: box 154,13 white round 3 at 18,-104
+    mark stripe: poly -4,-10 14,-10 6,10 -12,10 red x 6 at -62+i*25,0
+  hub: oval 9 steel at -62,-104
+  lamp: oval 5 red at 94,-104
+crash-barrier : group "Crash barrier"
+  @note galvanised W-beam guard rail on spacer blocks and posts, its end ramped into the ground
+  @3d items/modern/street/crash-barrier
+  @stand
+  with metal steel+10
+  post: box 13,52 metal-14 x 3 step 58,0 at -30,-24
+  block: box 18,10 metal-24 x 3 step 58,0 at -30,-46
+  end: poly -58,-82 -58,-44 -84,0 -98,0 metal-6
+  beam: box 156,38 metal at 20,-63
+    mark crest: box 200,8 metal+34 x 2 step 0,20 at 0,-12
+    mark groove: box 200,8 metal-26 at 0,0
+  bolt: oval 2 iron x 4 at -36+i*12+floor(i/2)*42,-63 edge none
+  reflector: box 8,12 amber round 1 at 6,-63
+traffic-cone : group "Traffic cone"
+  @note orange cone with two white reflective bands on a square base
+  @stand
+  foot: poly 82,0 70,-12 both black
+  cone: blob 13,-158! 50,-12! 0,-2 both orange-4 shaded
+    mark band: arc 60,8 180 0 white 24 at 0,-116
+    mark band: arc 60,8 180 0 white 24 at 0,-68
+  top: oval 13,4 orange-24 at 0,-158
+bike-rack : group "Bicycle rack"
+  @note steel hoop stands with a bicycle parked against one
+  @3d items/modern/street/bike-stand
+  @stand
+  hoop: limb wide 9 -20,0 -20,-76 -12,-92 0,-96 12,-92 20,-76 20,0 steel x 3 step 74,0 at -74,0
+  bike: bicycle size 1.05 at 2,0
+
+# ---- benches, boards, big things
+bench-park : group "Park bench"
+  @note wooden slats on cast-iron ends (front leg, rear leg, scrolled arm), 3/4 view
+  @3d items/modern/street/bench
+  @stand
+  with wood oak-8, metal iron-24
+  leg-far: limb 66,-136,9 60,-70,9 66,-32,9 metal
+  leg-far: limb 38,-54 42,0 metal 10
+  slat: box 132,14 wood+i*2 round 1 x 4 at 4,-124+i*19
+  seat: poly -66,-62 58,-62 70,-44 -72,-44 wood+8
+    mark gap: line -100,-56 100,-56 wood-34 2
+    mark gap: line -100,-50 100,-50 wood-34 2
+  edge: box 146,8 wood-8 round 1 at -1,-41
+  leg: limb -58,-138,9 -64,-70,9 -58,-30,9 metal
+  leg: limb -80,-60 -76,0 metal 10
+  arm: limb -60,-92 -84,-80 -84,-60 metal 8
+  arm-far: limb 62,-92 46,-80 40,-56 metal 8
+billboard : group "Billboard"
+  @note big poster hoarding on steel legs with lamps and a catwalk; the poster a plain landscape
+  @stand
+  leg: box 14,60 iron at 46,-28 mirror
+  brace: limb 44,-10 16,-56 iron 5 mirror
+  lamp: group x 3 at (i-1)*66,-176
+    arm: line 0,12 0,0 iron 4
+    head: poly -12,-10 10,-10 4,0 -8,0 iron
+  frame: box 194,112 silver_grey+20 at 0,-114
+  poster: view at 0,-114
+    frame: box 178,96 day-10
+    sun: oval 15 sun at 56,-22
+    hill: blob -100,10! -50,-10 0,14 50,-6 100,8! 100,60! -100,60! grass
+    hill: blob -100,34! -40,30 20,22 100,34! 100,60! -100,60! green
+  rail: line -98,-46 98,-46 grey 2
+  deck: box 200,7 iron at 0,-54
+  baluster: line 0,0 0,10 grey 1.6 x 25 at (i-12)*8,-51
+utility-pole : group "Telegraph pole"
+  @note wooden pole with two cross-arms of glass insulators and the wires
+  @3d items/modern/energy/utility-pole
+  @stand
+  with wood brown+4
+  wire: line -104,0 -70,5 0,3 70,5 104,0 iron 2 x 2 step 0,32 at 0,-146
+  brace: line 0,-108 24,-138 steel-20 3 mirror
+  step: line 0,0 12,0 steel-20 3 x 6 at (odd(i)*2-1)*6-6*odd(i),-90+i*11 size 1-2*odd(i+1),1
+  pole: box 15,194 wood round 6 at 0,-97 shaded
+  arm: box 140,9 wood-10 x 2 step 0,32 at 0,-158
+  glass: blob 0,-13 6,-9 7,0! both mint-10 x 8 at (mod(i;4)-1.5)*40+(floor(mod(i;4)/2)*2-1)*2,-162+floor(i/4)*32
+power-pylon : group "Pylon"
+  @note steel lattice transmission tower, insulator strings and conductors
+  @3d items/modern/energy/power-pylon
+  @stand
+  with metal steel-20
+  foot: box 16,9 stone at 58,-3 mirror
+  brace: line 6+t*42,-186+t*150 -12-t*42,-160+t*150 metal 2.8 x 7 mirror
+  bar: line -12-i*7,-160+i*25 12+i*7,-160+i*25 metal 3 x 6
+  leg: line 0,-214 6,-186 22,-130 58,-4 metal 5.6 mirror
+  arm: pylon-arm metal metal w 62 at 0,-190
+  arm: pylon-arm metal metal w 92 at 0,-156
+  arm: pylon-arm metal metal w 70 at 0,-122
+wind-turbine : group "Wind turbine"
+  @note three-blade turbine, front view: tapered tower, nacelle, hub
+  @3d items/modern/energy/wind-turbine
+  @stand
+  with color mix(white;steel;.15)
+  foot: box 24,14 silver_grey at 0,-6
+  mast: poly 7,-114 13,-12 both color shaded
+  blade: blob 0,-7! 16,-13 44,-9 74,0! 44,6 16,8 0,6! color around 3 by 0,0 at 0,-120
+  hub: oval 12 color-6 at 0,-120
+  cap: oval 5 silver_grey at 0,-120
+weather-vane : group "Weather vane"
+  @note cockerel over an arrow and compass arms, on a roof ridge
+  with metal black+10
+  roof: poly 0,-26 78,14 -78,14 roof_tile
+    mark row: bricks roof_tile-24 5 1.6
+  seat: box 16,18 steel-20 at 0,-24
+  pole: box 6,96 metal at 0,-74
+  compass: limb -46,-52 46,-52 metal 5
+  compass: limb -26,-42 26,-62 metal 5
+  ball: oval 5 gold at 46,-52 mirror
+  ball: oval 5 gold x 2 at (odd(i)*2-1)*26,-52-(odd(i)*2-1)*10
+  ball: oval 5 gold at 0,-52
+  arrow: limb -84,-82 62,-82 metal 6
+  tip: poly 56,-92 86,-82 56,-72 metal
+  vane: poly -90,-92 -66,-82 -90,-72 metal
+  tail: leaf 48,15 metal bend .2 x 4 at -16,-108 turn -150+i*20
+  cock: blob -20,-104 -10,-122 8,-126 20,-150 32,-152 36,-138 28,-104 10,-92 -8,-94 metal
+  comb: oval 4,5 red x 3 at 22+i*6,-154+abs(i-1)*2
+  bill: poly 34,-148 46,-142 34,-138 gold
+  wattle: oval 3,6 red at 35,-132
+  eye: oval 1.8 gold at 28,-145
+statue : group "Statue"
+  @note bronze figure (verdigris), one hand raised, a book in the other arm, on a stone plinth
+  @stand
+  with color verdigris
+  base: box 112,13 limestone at 0,-6
+  die: box 84,54 limestone+10 at 0,-38 shaded
+    mark field: box 62,32 bronze edge limestone-30 thick 2
+  cornice: box 98,10 limestone at 0,-67
+  figure: robed skin color cloth color hairs color-16 shoes color-20 at 0,-71 size .9
+    legs: gown color-8
+    cape: blob 14,-146! 34,-136 42,-40 34,-8! 0,-12 both color-22 under legs
+    top: coat color hem 40 flare 29
+    sash: limb -21,-140 6,-112 22,-88 color+14 wide 9 over top
+    head
+      cheek: none
+      eyes: oval 2.6,1.8 color-30 at 7.5,-23 mirror edge none
+      mouth color-34 1.6
+      brow color-34
+    arm-r raise 142 bend 8 sleeve color
+    arm-l raise 16 bend 86 sleeve color over top
+    book: box 26,34 color+18 round 2 at -2,-122 turn -10
+  bird: dove-far white size .8 at -30,-78
+pylon-arm : group                                    # both arms of one level, what hangs on their tips and the wires
+  with metal steel, w 80
+  wire: line w,24 (w+124)/2,42-w*.06 124,46-w*.1 iron 2 mirror
+  wire-far: line w,24 (w-10)*.72,32 24,34 iron 1.6 mirror if 0
+  lattice: line 4+i*(w-8)/5,-14+i*2.6 (i+1)*(w-8)/5,0 (i+1)*(w-8)/5+4,-11+i*2.6 metal 2 x 5 mirror
+  edge: line 0,-15 w,0 0,0 metal 4 mirror
+  insulator: line w,2 w,22 teal+10 5 mirror
+  disc: line w-4,6+i*6 w+4,6+i*6 teal-10 2.4 x 3 mirror

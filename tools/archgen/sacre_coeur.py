@@ -19,9 +19,10 @@
 #   (A `wall`'s thickness lies on the -z side of its placement -- the -x side, turned a quarter.)
 #   python3 tools/archgen/sacre_coeur.py  ->  assets/architecture/sacre-coeur.json, assets/finishes/sacre-coeur.json
 import os, json, math
+from kit import parts_build, write_json
+from geom import arc
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n); return n
+parts, build, add = parts_build()
 comp = lambda use, params, at, **kw: {"type": "component", "use": use, "params": params, "at": at, **kw}
 Q, PI = math.pi / 2, math.pi
 r3 = lambda v: round(v, 3)
@@ -74,9 +75,6 @@ def mirror_x(pts):
     """a half outline (x >= 0, from the front axis round to the back axis) made whole"""
     return pts + [[-x, z] for x, z in reversed(pts) if abs(x) > 1e-9]
 
-def arc(cx, cz, r, a0, a1, n):
-    """points on a circle, the angle from +z toward +x (degrees)"""
-    return [[r3(cx + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))), r3(cz + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)))] for i in range(n + 1)]
 
 CRYPT = lambda *ops: {"h": G, "openings": list(ops)}           # (the crypt's storey of a wall standing from the ground)
 cwin = lambda at: arch(at, 1.2, 1.6, 3.4)                         # (a crypt window: low, as the saut-de-loup lights it)
@@ -379,7 +377,7 @@ add("nave interior", {"type": "interior", "plan": {"points": [[r3(x), r3(z)] for
 doc = {"name": "Sacre-Coeur",
        "_about": "THE BASILICA OF SACRE-COEUR, Montmartre (Abadie, 1875-1914), Romano-Byzantine in white travertine, on its real plan (OSM building parts, Wikipedia): the Greek cross of four barrel-vaulted, gabled arms round the 16 m crossing, PENDENTIVES carrying the great drum of sixteen windows, the gallery storey with its open arcade and the tall ribbed egg dome with its colonnaded lantern and cross (~87 m); the four corner towers over sail-vaulted bays, each with its octagonal drum, small egg dome and lantern; the low aisles round it under flat roofs; the long choir, the APSE with its half dome (the mosaic of Christ in Majesty), the ambulatory and six half-domed radiating chapels; the square CAMPANILE behind (the axial chapel at its foot, the Savoyarde in its belfry, a small dome and cross); the three-arched PORCH with the bronze equestrian statues of Saint Louis and Joan of Arc, the Sacred Heart on the gable, the parvis and its flight; the CRYPT under all of it. A stair turret in the back west angle climbs to the high terraces, the gutter walks lead to the deck round the drum, and a second turret against the drum to the outer and inner GALLERIES at the dome's foot.",
        "params": {"detail": 4}, "railing": {"type": "balusters"}, "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/sacre-coeur.json"), "w").write(json.dumps(doc, indent=2) + "\n")
+write_json("assets/architecture/sacre-coeur.json", doc, indent=2)
 
 # ==== THE FINISH
 fin = {"name": "Sacre-Coeur", "building": "architecture/sacre-coeur",
@@ -402,5 +400,5 @@ fin = {"name": "Sacre-Coeur", "building": "architecture/sacre-coeur",
            {"surface": "ceiling", "side": "in", "pattern": "stone/ashlar fine", "palette": "limestone"},
            {"surface": "wall", "side": "in", "pattern": "stone/ashlar fine", "palette": "limestone", "_about": "inside, pale dressed stone"},
            {"surface": "wall", "pattern": "stone/ashlar fine", "palette": "carrara", "_about": "Chateau-Landon travertine: it whitens as it weathers"}]}
-open(os.path.join(ROOT, "assets/finishes/sacre-coeur.json"), "w").write(json.dumps(fin, indent=2) + "\n")
+write_json("assets/finishes/sacre-coeur.json", fin, indent=2)
 print("sacre-coeur:", len(parts), "parts")

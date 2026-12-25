@@ -34,7 +34,7 @@ def bones(S):
     z = lambda v: [v[0], v[1], v[2] * sg]
     return [
         {"raw": {"id": "wing" + S, "parent": "body", "shape": "sphere", "size": {"r": .02}, "bone": True, "color": "#ffffff",
-                 "anim": {"axis": "x", "deg": 32 * sg, "speed": .4, "phase": 0, "wing": True, "amp": True}}, "at": z(W0)},
+                 "anim": {"axis": "x", "deg": 32 * sg, "bias": 14 * sg, "speed": .4, "phase": 0, "wing": True, "amp": True}}, "at": z(W0)},
         {"raw": {"id": "wrist" + S, "parent": "wing" + S, "shape": "sphere", "size": {"r": .02}, "bone": True, "color": "#ffffff",
                  "pos": z([round(wr[i] - W0[i], 4) for i in range(3)]),
                  "anim": {"axis": "y", "deg": -28 * sg, "speed": .4, "phase": -1.891, "flick": 1, "wing": True, "amp": True}}},

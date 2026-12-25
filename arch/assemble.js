@@ -28,6 +28,7 @@ import { pinnacleMesh, crestingMesh, openSpireMesh } from "./pinnacle.js";
 import { barsMesh } from "./tracery.js";
 import { barMesh, trussBars } from "./truss.js";   // IRON IN THE AIR: bars between any two points, and trusses of them
 import { sweepMesh } from "./sweep.js";   // A PROFILE ALONG A CURVE: a serpentine bench, a coping, a kerb, a battered wall on a bend
+import { sphereShellMesh } from "./sphereshell.js";   // A SPHERICAL SHELL TRIANGLE: a fan of great-circle ribs off one sphere (the Sydney Opera House)
 import { shikharaMesh, shikharaHeight, samvaranaMesh, samvaranaHeight } from "./shikhara.js";
 import { evalNum, evalValue } from "../expr.js";
 import { rng } from "../rng.js";
@@ -275,12 +276,18 @@ const composeAt = (places, list) => places.flatMap(([yaw, X, Y, Z]) => list.map(
 // ---- components: one definition used by another ---------------------------------------------------------------
 // A building is made of things that are buildings of their own -- a minaret, a chhatri, a chapel tower with its
 // onion, a pinnacle -- and each is written ONCE, as an asset, and `use`d wherever it stands, with its own
-// params. The documents are found by path in a library, filled by `registerDocs` (the game imports the JSON) or
+// params. The documents are found by path in a library, filled from its source (the game's catalogue) or
 // by `loadUses` (a page fetches what a definition asks for, all the way down).
-const LIB = new Map();
+// (a library may stand on a SOURCE -- the game's catalogue --, asked for what is not in it yet: `registerSource`)
+let source = () => undefined;
+class Library extends Map {
+  get(k) { if (super.has(k)) return super.get(k); const v = source(k); if (v !== undefined) super.set(k, v); return v; }
+  has(k) { return this.get(k) !== undefined; }
+}
+const LIB = new Library();
+export const registerSource = (f) => { source = f; };
 // a registered definition by its path (a component the game's library holds), or undefined
 export const docOf = (path) => LIB.get(path);
-export const registerDocs = (docs) => { for (const [k, v] of Object.entries(docs)) LIB.set(k, v); };
 export function usesOf(doc) {
   const out = new Set();
   for (const d of Object.values(doc.parts ?? {})) {
@@ -328,7 +335,7 @@ const ITEMS = new Map();
 export function itemOf({ path, seed = 1, params = {}, materials = null }) {
   const key = JSON.stringify([path, seed, params, materials]);
   if (!ITEMS.has(key)) {
-    if (!LIB.has(path)) throw new Error(`item "${path}" is not loaded (registerDocs / loadUses)`);
+    if (!LIB.has(path)) throw new Error(`item "${path}" is not loaded (registerSource / loadUses)`);
     ITEMS.set(key, buildItem(path, LIB, LIB.get("items/materials")?.materials ?? {}, { seed, params, materials: materials ?? {} }));
   }
   return ITEMS.get(key);
@@ -341,7 +348,7 @@ export function itemOf({ path, seed = 1, params = {}, materials = null }) {
 //   the build kept by path, params and those: a fleet of seven paints is seven builds whatever the cars.
 const SPLITS = new Map();
 export const itemSplitOf = ({ path, seed = 1, params = {}, materials = null }) => {
-  if (!LIB.has(path)) throw new Error(`item "${path}" is not loaded (registerDocs / loadUses)`);
+  if (!LIB.has(path)) throw new Error(`item "${path}" is not loaded (registerSource / loadUses)`);
   const r = rng(seed * 7919 + 17), mats = { ...(materials ?? {}) };
   for (const [k, v] of Object.entries(LIB.get(path).materials ?? {}))
     if (!(k in mats) && v && Array.isArray(v.pick) && v.pick.every((x) => typeof x === "string")) mats[k] = v.pick[Math.floor(r() * v.pick.length) % v.pick.length];
@@ -1185,10 +1192,11 @@ function part_ring(name, def, defs, params, P) {   // a round building's storey:
   // the bay's width AT THE OUTER FACE: the ring closes exactly (`polygon`: the chord between its corners, the faces
   // flat -- build.js chordal)
   const poly = flagOf(def.polygon, params), w = poly ? 2 * rOuter * Math.sin(Math.PI / n) : 2 * Math.PI * rOuter / n;
-  // `solid: true` (or no opening at all) is a blind ring: the cavea's substructure is a mass of masonry with
-  // the podium wall as its inner face, not an arcade.
+  // `solid: true` with no `opening` of its own (or `opening: null`) is a blind ring: the cavea's substructure is a mass
+  // of masonry with the podium wall as its inner face, not an arcade. An opening that is written out is always cut: a
+  // round house's walls are solid, its door is still a door.
   const opening = def.opening ?? {};
-  const openings = (def.solid || def.opening === null) ? [] : [
+  const openings = (def.opening === null || (def.solid && !def.opening)) ? [] : [
     { ...openingOf({ ...opening, width: opening.width ?? w * .55, at: 0 }, P, params), at: w / 2 }].map((o) => glazed([o], flagOf(def.glass, params))[0]);
   // (`lombard`: the band and its arches round the ring under its top, bay by bay -- a lesene at each end of every bay,
   //  meeting the next bay's: `lesene` is each half's width -- lombard.js)
@@ -1732,6 +1740,45 @@ function part_cofferedCeiling(name, def, defs, params, P) {
   return { name, geometry: m.arrays(), instances: placements(def, P, params), kind: "ceiling" };
 }
 
+function part_cofferedBarrel(name, def, defs, params, P) {
+  // A COFFERED BARREL (2026-12-22, the Arch of Constantine): a half-round vault shell, its soffit cut into `nu` coffers
+  // round by `nv` along (build.js cofferedSurface) -- the vault of a Roman passage, a triumphal arch's, a basilica's apse
+  // barrel. Inner radius `radius`, `thickness` to its back, `length` along local z (centred); placed by the middle of its
+  // SPRINGING line (y 0 there). It lines a round-headed opening cut `thickness` wider: its back meets the opening's
+  // reveal, and its feet are the IMPOST ledge seen from below. `ku`: facets across each coffer (the curve's smoothness).
+  const r = P(def.radius), t = P(def.thickness, .25), L = P(def.length), R = r + t;
+  const nu = Math.max(0, Math.round(P(def.nu, 7))), nv = Math.max(1, Math.round(P(def.nv, 5))), ku = Math.max(1, Math.round(P(def.ku, 2)));
+  const depth = P(def.depth, t * .5);
+  if (!(r > 0 && t > 0 && L > 0)) throw new Error(`"${name}": a coffered barrel needs a radius, a thickness and a length`);
+  if (!(depth < t * .9)) throw new Error(`"${name}": coffers ${depth}m deep in a shell ${t}m thick`);
+  if (P(def.frame, .12) + (Math.round(P(def.steps, 1)) - 1) * P(def.step, .07) >= .5) throw new Error(`"${name}": the coffers' frame and steps close each coffer up (frame + (steps - 1) * step must stay under .5)`);
+  // (`nu` 0: a PLAIN soffit, `ku` facets round -- the same lining without coffers)
+  const plain = nu === 0, U = plain ? ku : nu * ku, NV = plain ? 1 : nv, th = (u) => Math.PI * (1 - u / U), zv = (v) => -L / 2 + v * L / NV;
+  const m = mesh(), S = (u, v) => [r * Math.cos(th(u)), r * Math.sin(th(u)), zv(v)];
+  if (!plain) cofferedSurface(m, S, (u) => [Math.cos(th(u)), Math.sin(th(u)), 0], { nu, nv, ku, kv: 1, depth, steps: Math.round(P(def.steps, 1)),
+                                                                                    frame: P(def.frame, .12), step: P(def.step, .07) });
+  // the rest of the shell, each quad turned to face `out` (its outward direction)
+  const quadO = (a, b, c, d, out) => {
+    const e1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], e2 = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+    const n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
+    const V = [a, b, c, d].map((p) => m.vert(...p));
+    if (n[0] * out[0] + n[1] * out[1] + n[2] * out[2] >= 0) m.quad(V[0], V[1], V[2], V[3]); else m.quad(V[3], V[2], V[1], V[0]);
+  };
+  const O = (u, v) => [R * Math.cos(th(u)), R * Math.sin(th(u)), zv(v)];
+  for (let u = 0; u < U; u++) {
+    const mid = [Math.cos(th(u + .5)), Math.sin(th(u + .5)), 0];
+    for (let v = 0; v < NV; v++) quadO(O(u, v), O(u + 1, v), O(u + 1, v + 1), O(u, v + 1), mid);            // the back
+    if (plain) quadO(S(u, 0), S(u + 1, 0), S(u + 1, 1), S(u, 1), mid.map((c) => -c));                     // (the plain soffit)
+    quadO(S(u, 0), S(u + 1, 0), O(u + 1, 0), O(u, 0), [0, 0, -1]);                                       // the two ends
+    quadO(S(u, NV), S(u + 1, NV), O(u + 1, NV), O(u, NV), [0, 0, 1]);
+  }
+  for (let v = 0; v < NV; v++) {                                                                          // the feet
+    quadO(S(0, v), S(0, v + 1), O(0, v + 1), O(0, v), [0, -1, 0]);
+    quadO(S(U, v), S(U, v + 1), O(U, v + 1), O(U, v), [0, -1, 0]);
+  }
+  return { name, geometry: m.arrays(), instances: placements(def, P, params), kind: "ceiling" };
+}
+
 function part_colonnade(name, def, defs, params, P) {
   // A COLONNADE: columns -- base, shaft, capital -- and the entablature they carry. Set out STRAIGHT (`count`
   // at `spacing`, centred on the placement, along x), ROUND (`plan: "round"` on a `radius`: a whole ring or an
@@ -2071,13 +2118,40 @@ function part_screen(name, def, defs, params, P) {
 function part_sweep(name, def, defs, params, P) {
   // A SWEEP (arch/sweep.js): `profile` [[u, v], ...] (u right of the way the path runs, v up) carried along `path` [[x, z] |
   // [x, y, z], ...] on a smooth curve, `step` metres a ring, `closed`, `wave` { amp, length, phase }, `round`, `caps`. Kind
-  // "prism" (a solid) unless the part says. `paths` in place of `path`: the one profile along each (a park's footways
+  // "prism" (a solid) unless the part says; `pitch` the profile square to the path in 3D (a climbing tube); `scale` [[y, k], ...] the profile scaled by its height (a tapering section). `paths` in place of `path`: the one profile along each (a park's footways
   // as one part, 2026-11-05)
   const pt = (q) => q.map((v) => P(v));
   const m = mesh();
-  for (const path of def.paths ?? [def.path]) sweepMesh(m, { path: path.map(pt), profile: def.profile.map(pt), closed: !!def.closed, step: P(def.step, .5), round: !!def.round, caps: def.caps !== false,
+  for (const path of def.paths ?? [def.path]) sweepMesh(m, { path: path.map(pt), profile: def.profile.map(pt), closed: !!def.closed, step: P(def.step, .5), round: !!def.round, caps: def.caps !== false, pitch: !!def.pitch, sharp: !!def.sharp,
+                                scale: def.scale ? def.scale.map(([y, k]) => [P(y), P(k)]) : null,
                                 wave: def.wave ? { amp: P(def.wave.amp), length: P(def.wave.length), phase: P(def.wave.phase, 0) } : null });
   return { name, geometry: m.arrays(), instances: def.at ? placements(def, P, params) : [[0, 0, 0, 0]], kind: def.kind ?? "prism" };
+}
+
+function part_sphereshell(name, def, defs, params, P) {
+  // A SPHERICAL SHELL TRIANGLE (arch/sphereshell.js, 2026-12-22): a piece of one sphere (`centre`, `radius`) fanned out in
+  // great-circle ribs from a `pole`, from the rib through `from` to the rib through `to`, each rib ending on a `cut` plane
+  // ({ normal, point }; default the vertical plane through from and to); `skin` "tiles" (the tile lids, `t` thick, their
+  // joints `crease` down along the ribs) or "ribs" (the ribs under them, `depth` [at the pole, at the cut], `channel`).
+  // Kind roof for the tiles, prism for the ribs, unless the part says.
+  const pt = (q) => q.map((v) => P(v)), m = mesh();
+  sphereShellMesh(m, { centre: pt(def.centre), radius: P(def.radius), pole: pt(def.pole), from: pt(def.from), to: pt(def.to),
+                       cut: def.cut ? { normal: pt(def.cut.normal), point: pt(def.cut.point) } : null, step: P(def.step, 3.65),
+                       rows: Math.max(1, Math.round(P(def.rows, 10))), skin: def.skin ?? "tiles", t: P(def.t, .3), crease: P(def.crease, .04),
+                       depth: def.depth ? pt(def.depth) : undefined, channel: P(def.channel, .35), overlap: P(def.overlap, .05) });
+  return { name, geometry: m.arrays(), instances: def.at ? placements(def, P, params) : [[0, 0, 0, 0]], kind: def.kind ?? (def.skin === "ribs" ? "prism" : "roof"),
+           ...(def.walked ? { walked: true } : {}) };
+}
+
+function part_mesh(name, def, defs, params, P) {
+  // A MESH AS GIVEN (2026-12-22): `verts` [x, y, z, x, y, z, ...] and `faces` [a, b, c, ...] (indices, wound outward) --
+  // a piece a generator computes whole and no other type draws (the Sydney Opera House's glass walls, hung from the
+  // shells' mouths down to the podium or the shell in front). Welded like every mesh; kind prism unless the part says.
+  const v = def.verts, f = def.faces, m = mesh(), ix = [];
+  for (let i = 0; i + 2 < v.length; i += 3) ix.push(m.vert(v[i], v[i + 1], v[i + 2]));
+  for (let i = 0; i + 2 < f.length; i += 3) m.tri(ix[f[i]], ix[f[i + 1]], ix[f[i + 2]]);
+  return { name, geometry: m.arrays(), instances: def.at ? placements(def, P, params) : [[0, 0, 0, 0]], kind: def.kind ?? "prism",
+           ...(def.walked ? { walked: true } : {}) };
 }
 
 function part_terrain(name, def, defs, params, P) {
@@ -2109,8 +2183,18 @@ function part_terrain(name, def, defs, params, P) {
       if (land(i + ni, j + nj)) continue;   // (an edge between two cells of land is inside the solid)
       const A = p(di, dj), B = p(ei, ej);
       if (A[1] - base < 1e-6 && B[1] - base < 1e-6) continue;   // (land that comes down to its base there has no skirt)
-      face(A, B, q(ei, ej), w); face(A, q(ei, ej), q(di, dj), w);
+      // (`skirt: d`, 2026-12-22: the skirt only d metres deep under its edge -- a patch of ground meeting other ground,
+      //  rock in a forest on a mountain's flank, hangs no wall down to `base` that would come out of the slope below)
+      const sk = typeof def.skirt === "number" ? (k, y) => [k[0], Math.max(base, y - def.skirt), k[2]] : (k) => k;
+      face(A, B, sk(q(ei, ej), B[1]), w); face(A, sk(q(ei, ej), B[1]), sk(q(di, dj), A[1]), w);
     }
+  }
+  // (`tris` [[i, j, k], ...], 2026-12-22: cells drawn as HALF a cell -- the triangle on the three corners other than
+  //  corner k (0 at (i, j), 1 at (i + 1, j), 2 at (i + 1, j + 1), 3 at (i, j + 1)), which must be there: where two
+  //  patches of ground meet, the cell between them split along its diagonal, one half each -- no staircase of cells)
+  for (const [i, j, k] of def.tris ?? []) {
+    const C = [[0, 0], [1, 0], [1, 1], [0, 1]].filter((_, c) => c !== k).map(([di, dj]) => [X(i + di), at(i + di, j + dj), Z(j + dj)]);
+    if (C.every((c) => c[1] !== null)) face(C[0], C[1], C[2], [0, 1, 0]);
   }
   // (`openBelow`: its only open edges are the rim at `base` with no underside -- by design: archcheck's closed-solid
   //  test leaves it out)
@@ -2160,7 +2244,11 @@ function part_loft(name, def, defs, params, P) {
     const mid = [0, 1, 2].map((j) => (A[j] + B[j] + C[j] + D[j]) / 4), c0 = [0, 1, 2].map((j) => (ctr[i][j] + ctr[i + 1][j]) / 2), want = mid.map((v, j) => v - c0[j]);
     face(A, B, C, V[i][k], V[i][k2], V[i + 1][k2], want); face(A, C, D, V[i][k], V[i + 1][k2], V[i + 1][k], want);
   }
+  // (`open`: "start", "end" or "both" -- that end left open, no fan (2026-12-22, the Statue of Liberty: a hollow copper
+  //  skin walked up inside, a mantle laid over a robe -- a cap across it would be a floor in the stair's way))
+  const openEnd = (i) => def.open === "both" || (def.open === "start" && i === 0) || (def.open === "end" && i > 0);
   for (const [i, sgn] of [[0, -1], [rings.length - 1, 1]]) {   // (the ends)
+    if (openEnd(i)) continue;
     const c = m.vert(...ctr[i]), want = to3(sgn, 0, 0);
     for (let k = 0; k < steps; k++) { const k2 = closed ? (k + 1) % steps : k + 1; face(ctr[i], P3[i][k], P3[i][k2], c, V[i][k], V[i][k2], want); }
   }
@@ -2440,7 +2528,7 @@ function part_component(name, def, defs, params, P) {
   // as expressions over THIS building's params, `build` may pick some of its parts. Every part it makes is
   // drawn at every one of this part's placements (at / repeat / spiral), under this part's name.
   const sub = LIB.get(def.use);
-  if (!sub) throw new Error(`component "${def.use}" is not loaded (registerDocs / loadUses)`);
+  if (!sub) throw new Error(`component "${def.use}" is not loaded (registerSource / loadUses)`);
   const given = {};
   for (const [k, v] of Object.entries(def.params ?? {})) if (!k.startsWith("_")) { const x = value_(v, params); given[k] = typeof x === "string" ? wordOf(x, params) : x; }   // (a word param passed by name: the fence's `style` is the yard's `fence`)
   if (given.detail === undefined) given.detail = params.detail;
@@ -2566,6 +2654,7 @@ const PART_TYPES = {
   staircase: part_staircase,
   box: part_box,
   "coffered-ceiling": part_cofferedCeiling,
+  "coffered-barrel": part_cofferedBarrel,
   colonnade: part_colonnade,
   pyramid: part_pyramid,
   shikhara: part_shikhara,
@@ -2595,6 +2684,8 @@ const PART_TYPES = {
   marker: part_marker,
   interior: part_interior,
   column: part_column,
+  sphereshell: part_sphereshell,
+  mesh: part_mesh,
 };
 function buildPart_(name, defs, params) {
   const def = defs[name];
@@ -2602,7 +2693,10 @@ function buildPart_(name, defs, params) {
   const P = (v, d) => num_(v ?? d, params);
   if (def.oval && ["ring", "vault", "steps", "tunnel"].includes(def.type)) return ovalPart(name, def, defs, params);
   const make = PART_TYPES[def.type];
-  if (make) { const built = make(name, def, defs, params, P); if (built !== undefined) return built; }
+  // (`cantilever`: how far the part is MEANT to stand out past what carries it -- a balcony, a hoarding, a corbelled
+  //  turret -- metres, or true for any: check.js OVERHANG weighs it against that)
+  const cant = def.cantilever === undefined ? null : def.cantilever === true ? true : P(def.cantilever, 0);
+  if (make) { const built = make(name, def, defs, params, P); if (built !== undefined) return cant === null ? built : Array.isArray(built) ? built.map((q) => ({ cantilever: cant, ...q })) : { cantilever: cant, ...built }; }
   throw new Error(`part "${name}" has no known type (${def.type})`);
 }
 

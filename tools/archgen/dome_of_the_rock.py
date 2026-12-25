@@ -7,9 +7,10 @@
 #   Round it: a piece of the upper platform with its stairs and the free-standing arcades (qanatir, mawazin) at their heads, and to the
 #   east the small Dome of the Chain. North is -z, east +x, the dome's axis at the origin. Numbers are worked here.
 import os, json, math
+from kit import parts_build
+from kit import door as kit_door
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 comp = lambda use, params, at, **kw: {"type": "component", "use": use, "params": params, "at": at, **kw}
 Q, PI = math.pi / 2, math.pi
 r3 = lambda v: round(v, 3)
@@ -28,7 +29,7 @@ Y = PH                                           # everything below is set on th
 
 # ---- the octagon ------------------------------------------------------------------------------------------------------
 BAY = {"pattern": "7", "width": 1.9, "gap": 1.0, "sill": .9, "springing": 3.0, "head": POINTED, "glass": True}
-door = {"at": 0, "width": 3.2, "sill": 0, "springing": 4.0, "head": {"profile": "flat"}}
+door = kit_door(0, 3.2, 4.0, {"profile": "flat"}, glass=None)
 TIERS = [{"h": MARBLE, "openings": []}, {"h": WH - MARBLE - FRIEZE, "openings": BAY}, {"openings": []}]
 DOOR_TIERS = [{"h": MARBLE, "openings": [door]}, {"h": WH - MARBLE - FRIEZE, "openings": BAY}, {"openings": []}]
 add("octagon", {"type": "enclosure", "plan": {"sides": 8, "radius": r3(RC)}, "thickness": T, "height": WH, "tiers": TIERS,

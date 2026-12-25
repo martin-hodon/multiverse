@@ -1,10 +1,10 @@
 import os
+from kit import parts_build
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import json, math
 p = os.path.join(ROOT, 'assets/architecture/elements/towers.json')
 old = json.load(open(p))
-parts = {}; build = []
-def add(name, d): parts[name] = d; build.append(name)
+parts, build, add = parts_build()
 params = {"detail": 8, "S": 5.4, "w": 1.1, "t": 0.8, "run": 0.32, "rise": 0.17, "n": 10, "fh": "n * rise", "storeyH": "4 * fh",
   "storeys": 3, "belfryH": 3.2, "slab": 0.3, "winW": 0.5, "winSill": 0.5, "winSpring": 1.3,
   "_S": "the square tower's inside: two corner landings (2w) and a flight (n x run) along each wall",

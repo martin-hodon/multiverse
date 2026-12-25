@@ -1,0 +1,267 @@
+# BIRDS, more of them: the ways a bird is shown (perched, afloat, upright, gliding), what it sits on, and the families
+# beyond songbird, raptor, waterfowl, wader, fowl (parts/animal.txt). The field marks are settings of every bird:
+# cap mask brow cheek bib breast vent bar; `tail tip`, `tail bars`.
+
+# ---- plumage patterns, laid on a part
+streaks : group                                      # short dashes along the feathers, in loose rows
+  with color black, n 24, len 7, wide 1.8
+  line 0,0 0-len,len*.35 color wide x n at left+width*(mod(i;6)+.5+odd(floor(i/6))*.5)/6,top+height*(floor(i/6)+.5)*6/n
+plume-edges : group                                  # feathers edged paler or darker: rows of arcs
+  with color cream, n 6, m 7
+  row: group x n at odd(i)*width/m*.5+left,top+height*(i+.2)/n
+    arc width/m*.5,height/n*.75 180 0 color 1.5 x m+1 at i*width/m,0
+
+crown-nape : group                                   # a dark crown running down the nape, laid on a head's skull
+  with color black
+  hood: blob 18,-5! 16,-24 -22,-24 -26,18 -9,16 -3,-1 color
+neck-ruff : group                                    # the downy collar of a vulture, a marabou
+  with color white, w 18, h 9
+  down: oval w,h color scallop 2.4,15
+
+# ---- seats: the feet at the origin
+twig-leafy : branch
+  leaf: leaf 17,10 leaf at 46,8 turn 38
+boulder : group
+  with stone stone-10
+  rock: blob -76,32! -70,13 -40,1 26,0 66,7 80,32! stone shaded
+    mark crack: line -20,2 -8,14 -16,28 stone-24 2
+post-seat : group
+  with wood bark
+  post: box 42,60 wood round 3 at 0,31
+    mark grain: line -8,8 -6,30 -9,60 wood-22 2
+pond-water : group                                         # 200 wide, the water's line at y 0
+  water: blob -100,2! -70,-4 -40,2 -8,-3 24,2 58,-4 100,2! 98,40 60,46 -60,46 -98,40 water
+    mark ripple: line -10,0 6,-3 22,0 water+40 2.4 x 4 at -66+i*38,12+odd(i)*12
+bark-wall : view                                     # a trunk to climb on, 50 wide, its edge at x 0
+  with wood bark
+  frame: box 52,180 wood at 26,0
+  crack: line 0,-14 5,0 1,16 wood-22 2.4 x 8 at 12+odd(i)*22,-78+i*22
+
+# ---- the ways of a bird
+percher : songbird                                   # on a leafy twig, a little steeper
+  @stand no
+  tilt 30  shank 11
+  perch: twig-leafy
+finch : percher                                      # small, big-headed, a seed cracker's bill
+  head r 17
+  head.beak: beak-cone len 13 deep 12
+crow-like : songbird
+  coat black  horn black  legs black  belly coat+4  wings coat+6
+  tail len 56 w 16
+  head.beak len 26 deep 13 drop 3
+parrot-like : percher
+  tilt 56  legs grey  horn grey-40  lift -6
+  neck 24,-24,42 30,-42,36
+  head r 20
+  head.beak: beak-parrot at 17,2
+  head.eye: eye-wide 4 cream at 6,-3
+  leg-near.foot: foot-talon legs legs claw legs-20 size .8
+  leg-far.foot: foot-talon legs legs claw legs-20 size .8
+  tail len 74 w 13
+  wing len 78 deep 32
+upright-bird : bird                                  # penguins, auks: bolt upright, white in front, flippers for wings
+  tilt 78  coat black  belly white  legs black  shank 14  fat .94
+  trunk.belly 60,-2 34,2 0,4 -40,2 -40,50 50,50
+  neck 4,-34,46 8,-52,34
+  head r 17
+  leg-near: bird-leg shank shank at 5,34 level behind thigh 0 w 6
+    foot: foot-web
+  leg-far: bird-leg shank shank at -4,36 level behind thigh 0 w 6 tone -18
+    foot: foot-web
+  tail len 11 n 2
+  wing: leaf 62,19 coat+8 blunt at -4,-26 turn 98
+bird-afloat : waterfowl                                  # afloat: the water hides the feet
+  @stand no
+  tilt 2
+  no leg-near leg-far
+  water: pond-water at 0,14 size .82
+ratite : bird                                        # ostrich, emu, moa: big, shaggy, wingless, on pillar legs
+  tilt 12  fat 1.2  shank 74  legs grey-20  belly coat+0
+  trunk 38,-22 12,-46 -26,-42 -54,-14 -50,18 -18,30 18,28 40,6
+  lock: leaf 34,17 coat-odd(i)*6 x 10 at -46+i*9.4,8+sin(i*20)*12 turn 108-i*2 thick 1.8 behind
+  mark strand: line 0,0 -4,22 coat+16 2 x 6 at -36+i*12,-14+odd(i)*8 on trunk
+  neck 28,-14,34 42,-54,15 50,-92,13
+  head r 11
+  head.beak: beak len 18 deep 9
+  no wing tail
+  leg-near w 9
+  leg-near.thigh: leaf 34,22 coat
+  leg-near.foot size 1.7
+  leg-far w 9
+  leg-far.thigh: leaf 34,22 coat
+  leg-far.foot size 1.7
+bird-gliding : group                                       # on spread wings, seen from above; `sweep`: how far the tips lie back
+  turn 90
+  with coat white, wings coat, tips black, horn red, span 130, chord 30, sweep 14, iris black
+  tail: bird-tail coat coat at 0,28 turn -90 len 34
+  wing: blob 0,-26! span*.4,-30 span*.75,sweep*.4-26 span,sweep! span*.75,sweep*.4-24+chord*.7 span*.4,chord-29 0,chord-20! wings mirror
+    mark tip: box span*.6,300 tips at span*1.02,0
+  skin: fused
+    body: blob 0,-50 12,-38 15,-14 9,18 4,34 0,36 both coat
+    skull: oval 11,13 coat at 0,-48
+  beak: beak at 0,-59 turn -90 len 18 deep 8 drop 0
+  eye: eye 2.4 at 7,-51 mirror
+
+# ---- crests and tails
+crest-point : group                                  # one swept-back peak: jay, cardinal, lark
+  with plume coat, coat brown, len 30
+  peak: blob 12,-2! 2,-len*.3 -len*.7,-len! -len*.72,-len*.3 -18,8! plume
+crest-fan : group                                    # stems fanned over the crown, each with a tip: hoopoe, peacock, crowned pigeon
+  with plume tan, tip black, n 7, len 30, w 9
+  feather: leaf len,w plume blunt x n turn -150+t*110 thick 1.4
+    mark tip: box len*.5,w*2 tip at len,0
+tail-lifted : tail-fan                               # a displaying cock's: a wheel behind him
+  n 11  spread 130  len 78  w 26
+tail-plumes : group                                  # n long loose plumes, hanging
+  with coat green, n 2, len 120, w 9
+  plume: leaf 0-len,w coat x n turn (t-.5)*10 bend .06 thick 1.6
+
+# ---- a long wing spread or raised: the shoulder at the origin, the tip to the right
+wing-raised : group
+  with wings red, tips wings-20, band none, len 100, w 42
+  vane: blob 0,-w*.4! len*.45,-w*.46 len,0! len*.6,w*.4 0,w*.5! wings
+    mark tip: box len,w*3 tips at len*.95,0
+    mark band: box len*.17,w*3 band at len*.37,0 turn 10 if band
+    mark quill: line len*.4,w*(.1+i*.2) len*.95,w*(i*.06-.04) tips-24 1.4 x 3
+
+# ================================================ BUTTERFLIES AND MOTHS ================================================
+# (butterfly in parts/animal.txt: wings hind rim spot base veins border; marks of one species under `fore-wing`, `hind-wing`)
+wing-eye : group                                     # the eye on a wing, ring in ring
+  with r 8, ring cream, iris black, pupil sky
+  ring: oval r ring
+  iris: oval r*.72 iris
+  pupil: oval r*.36 pupil
+butterfly-angled : butterfly                         # ragged, hooked wings: peacock, tortoiseshell
+  fore-wing 0,0! 20,-28 48,-46 63,-46! 58,-32 60,-16! 42,4 10,6!
+  hind-wing 0,2! 22,2 42,8 46,22! 40,32 40,44! 28,44 22,52! 10,36 2,16!
+butterfly-tailed : butterfly                         # swallowtails: a tail on each hind wing
+  hind-wing 0,2! 22,2 38,14 41,30 37,42 38,64 33,70 30,62 29,48 14,42 2,16!
+moth : butterfly                                     # a stout body, feathery feelers, the fore wings long, the hind wings short
+  no knob
+  body: limb 0,-14,10 0,2,12 0,30,3 coat
+  feeler: leaf 21,6 coat at 2,-20 turn -58 mirror
+  fore-wing 0,-4! 24,-24 54,-36 72,-30 56,-10 34,6 8,6!
+  hind-wing 0,2! 22,2 42,10 40,28 22,38 10,30 2,16!
+
+# ================================================ INSECTS AND THEIR LIKE ================================================
+# (insect, beetle, insect-head, insect-leg in parts/animal.txt)
+fly-like : insect                                    # two wings, big eyes, a fat abdomen, short feelers
+  with coat slate-20, eyes red
+  len 46  deep 32
+  abdomen at -8,2
+  thorax 18,17
+  head: group at 27,3
+    face: oval 11,13 coat+20
+    eye: oval 9,11 eyes at 2,-2 shine
+    feeler: line 10,2 15,7 black 2.4
+  wing 62,24 wings+10 blunt at -4,-13 turn 206
+    mark vein: line 6,0 56,-7+i*7 glass-30 1.2 x 3
+  wing-far: leaf 58,20 wings-4 blunt fat .65 at 2,-15 turn 222 fade .72 behind
+wasp-like : insect                                   # a waist, a banded pointed abdomen, a sting, elbowed feelers
+  with coat black, belly yellow, band black, n 5
+  len 60  deep 30  legs yellow-20
+  abdomen: blob 0,-4 -14,-18 -40,-16 -64,4! -40,17 -14,15 belly at -13,2 turn -10
+    mark bands: box 6,60 band x n at -8-i*10.5,0
+    sting: leaf 9,3 black at -60,4 turn 178
+  head: insect-head at 26,2 iris brown
+    feeler: line 5,-8 9,-20 20,-14 coat 2.6
+  wing 62,20 glass at 0,-11 turn 196
+    mark vein: line 6,0 56,-5+i*5 glass-30 1.2 x 3
+leaper : insect                                      # grasshopper, locust, cricket: the great hind leg
+  with coat olive, wings coat-8
+  len 66  deep 20  legs coat-10  iris brown-20
+  abdomen coat at -6,4
+  wing: leaf 82,20 wings blunt fat .4 at 6,-6 turn 176 fade 1
+  thorax: blob -10,-13 8,-15 20,-12 20,8 6,13 -10,8 coat
+  head: group at 26,-2
+    feeler: line 3,-11 12,-32 9,-50 legs 1.8
+    face: blob -6,-13 6,-13 11,-2 7,15 -3,14 coat
+    eye: oval 3.4,5 iris at 3,-6 shine
+  leg-near x 2 at 0+i*13,10 out i*24-8
+  leg-far x 2 at 4+i*13,8 out i*22-6
+  hind: group at -4,6
+    shin: limb -44,-30,4 -34,28,3 -26,30,2 legs
+      spur: line 0,0 -5,3 legs-20 1.4 x 4 at -42+i*2,-10+i*8
+    thigh: leaf 54,17 coat+6 fat .3 turn 214 blunt
+      mark rib: line 4,0 48,0 coat-22 1.6
+beetle-dome : beetle                                 # a high round back: ladybird, chafer
+  case 5,8! 5,-28 -20,-43 -48,-35 -66,-6 -61,8! -28,13
+  thorax 24,9! 28,-6 20,-21 8,-28 2,-26 3,9!
+  case-shine -10,-31 -24,-35 -40,-30
+seen-above : group                                   # a flat bug from above: head up, six legs
+  with coat brown, belly coat, legs coat-10, r 44, iris black
+  leg: limb 0,0,6 38,-18+i*14,5! 52,-36+i*37,2.6 legs x 3 at 14,-30+i*17 mirror
+  body: blob 0,-34 28,-28 40,8 24,48 0,56 both belly
+    mark ring: line -50,0 0,5 50,0 belly-16 1.8 x 5 at 0,-6+i*12
+  neck: blob 0,-52 20,-50 27,-34 0,-28 both coat
+  feeler: line 5,-66 14,-80 26,-84 legs 2.6 mirror
+  head: oval 11,12 coat at 0,-58
+  eye: oval 3 iris at 9,-60 mirror
+spider-like : group                                  # side on, a round abdomen, eight bent legs
+  @stand
+  with coat brown, legs coat
+  leg-far: insect-leg x 4 at 6+i*7,2 out i*36-44 knee 38 high 28 w 5 tone -36
+  abdomen: oval 34,25 coat at -34,-10
+  chest: oval 22,15 coat+8 at 16,0
+  eye: oval 2.6 black x 3 at 30+i*2,-8+i*5 shine
+  leg-near: insect-leg x 4 at 4+i*8,8 out i*42-68 knee 36-abs(i-1.5)*6 high 28 w 6.4
+  palp: limb 34,4,5 44,2,4 46,14,2 legs
+
+# ================================================ SNAKES, TORTOISES ================================================
+snake : group                                        # one flat loop on the ground, the neck raised at the right
+  @stand
+  with coat olive, belly cream, patch none, many 17, iris black, tongue red    # many: how many patches lie round the coil
+  body: limb 82,30,2 40,33,14 -20,29,23 -62,18,26 -66,-4,27 -30,-17,27 20,-17,26 56,-6,25 54,14,24 coat
+    mark belly: limb 84,38,6 40,44,10 -20,42,12 -66,32,12 belly
+    mark patch: oval 9,7 patch x many at 64*cos(34+i*323/many),6+24*sin(34+i*323/many) if patch
+  neck: limb 36,17,23 60,0,22 60,-24,18 58,-42,15 68,-56,13 coat
+    mark belly: limb 48,28,8 72,4,9 72,-24,7 68,-40,6 belly
+  head: snake-head at 68,-58
+snake-head : group                                   # its back at the origin, looking right
+  with coat olive, iris black, tongue red
+  tongue: line 32,2 42,1 48,-3 tongue 1.6
+  fork: line 42,1 48,5 tongue 1.6
+  skull: blob -8,-4 2,-10 16,-11 32,-3 33,3 16,8 -2,9 coat
+  mouth: line 33,2 18,4 6,3 coat-40 1.6
+  eye: eye 3 at 17,-4 ring coat+24
+tortoise-like : group                                # a domed shell of plates, low legs
+  @stand
+  with coat olive, shell olive-20, high 48, leg 20, iris black
+  leg-far: limb 0,-6,18 4,leg,15 coat x 2 at -34+i*62,6 behind tone -18 flat
+  tail: leaf 20,9 coat at -56,6 turn 160 behind
+  neck: limb 40,2,20 60,-6,17 74,-14,16 coat
+  head: group at 80,-17
+    skull: oval 14,11 coat
+    beak: line 14,3 4,4 coat-40 1.6
+    eye: eye 2.8 at 5,-3
+  leg-near: limb 0,-6,20 5,leg,17 coat x 2 at -38+i*70,8 flat
+  dome: blob -64,8! -58,-high*.55 -24,-high 14,-high 52,-high*.5 60,8! shell shaded
+    mark plate: ngon 16 6 shell+10 x 4 at -45+i*29,-high*.46 edge shell-30
+    mark plate2: ngon 14 6 shell+10 x 3 at -30+i*29,-high*.92 edge shell-30
+  rim: blob -66,4 -30,10 24,10 62,4 62,12 24,17 -30,17 -66,12 shell+14
+
+# ---- lizards: with a shorter tail; and with the chest raised on straight fore legs
+lizard-short : lizard
+  tail -len*.36,0,deep*.8 -len*.72,deep*.3,deep*.46 -len*1.04,deep*.5,deep*.22 -len*1.3,deep*.36,1
+  leg-far size 1.2
+  leg-near size 1.2
+lizard-alert : lizard
+  with rise 18
+  tail -len*.34,5,deep*.8 -len*.7,14,deep*.48 -len,24,deep*.24 -len*1.24,30,1
+  trunk -len*.4,5,deep*.9 0,-rise*.25,deep*1.1 len*.38,-rise*.8,deep*.8
+  head at len*.5,-deep*.2-rise
+  mark belly: blob len*.8,deep*.16-rise 0,deep*.2 -len*.5,deep*.4 -len*1.2,34 -len,deep*2 len,deep*2 belly
+  mouth by 0,-rise
+  eye at len*.5+10,-deep*.42-rise
+  leg-far x 2 at -len*.3+i*len*.56,6-i*rise*.6 size 1.2,1.4+i*.4
+  leg-near x 2 at -len*.36+i*len*.6,8-i*rise*.6 size 1.2,1.4+i*.5
+owl-face : group                                     # an owl from the front: standing on its feet at 0,0
+  with coat tan, belly cream, face cream, iris amber, legs grey+20, horn slate, disc 1
+  tail: box 26,20 coat-25 round 4 at 0,-4
+  body: blob 0,-128 30,-124 42,-100 44,-60 30,-16 0,-8 both coat
+  belly: blob 0,-86 24,-80 26,-40 0,-14 both belly
+  wing: blob 32,-92 46,-74 44,-30 30,-6! 26,-44 coat-14 mirror
+  disc: oval 19,20 face at 13,-104 mirror
+  eye: eye-wide 10 at 14,-104 mirror
+  beak: blob 0,-104! 5,-96 0,-86! both horn
+  foot: limb -4,0,5 -4,6,4 legs x 3 at 6+i*5,-10 mirror

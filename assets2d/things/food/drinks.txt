@@ -1,0 +1,110 @@
+# DRINKS in bottles, cans, cartons and cups
+beer-bottle : bottle "Beer bottle"
+  @note brown glass longneck bottle with a gold crown cap, plain cream label and neck label
+  @stand
+  glass brown  label cream  cap gold
+  collar: box 22,14 cream at 0,-134
+  label
+    mark band: box 80,5 foliage x 2 at 0,-19+i*38
+  ear: ear-grain amber-14 n 4 len 22 halm 8 w 5 at 0,-36
+    no blade
+beer-crate : packet "Beer crate"
+  @note green plastic crate of twenty brown bottles (4 x 5), crown caps showing, a hand hole
+  @stand
+  color green-4  band green+8  w 140  high 90  deep 36
+  neck: group x 15 at -56+mod(i;5)*28+(2-floor(i/5))*11,-84-(2-floor(i/5))*7 under front
+    glass: box 13,36 brown at 0,-14
+    cap: box 15,7 gold round 2 at 0,-34
+  lid tone -60
+  front
+    mark rib: line -48+i*32,-6 -48+i*32,50 green-24 2.4 x 4
+  hold: box 48,14 black round 7 at 0,-66
+coffee-to-go : group "Coffee to go"
+  @note paper cup with a white plastic lid and a brown card sleeve, steam rising
+  @stand
+  body: poly 38,-116 27,0 both paper round 2 shaded
+    mark sleeve: box 100,40 card at 0,-56
+    mark dot: oval 8 brown+10 at 0,-56
+  rim: box 84,10 white round 4 at 0,-116
+  lid: poly 34,-134 39,-120 both white round 4
+  top: oval 33,6 white+6 at 0,-134
+  hole: oval 7,2.6 brown at 14,-133 edge none
+  steam: steam at 0,-144 size .8
+cola-bottle : bottle-pet "Cola"
+  @note plastic bottle of dark brown cola, a plain silver and black label, black cap
+  color chocolate-14  label silver  cap black
+  label
+    mark band: box 90,9 black
+  bubble: oval 2 brown+16 x 8 at -18+mod(i*3;7)*6,-116+i*13 edge none under label
+energy-drink : can "Energy drink"
+  @note slim tall can, lime green and silver with a chevron, no logo
+  color lime  w 27  high 150  rim 7
+  body
+    mark foot: poly -40,-50 0,-84 40,-50 40,20 -40,20 silver
+    mark chevron: line -34,-60 0,-92 34,-60 black 13
+  pull: ring 7,3.6 silver at 4,-150 size 1.2,.5
+juice-carton : carton "Orange juice"
+  @note orange gable-top carton with an orange on it, a glass of juice beside it
+  color orange  band white
+  front
+    mark foot: box 90,12 foliage at 0,48
+  orange: oval 24 orange-6 at -2,-48 shaded shine
+  leaf: leaf 18,9 leaf at 0,-72 turn -30
+  glass: glass orange+10 high 66 top 25 foot 20 full 84 at 66,4
+  slice: sector 15 180 -130 amber at 84,-62
+red-wine : group "Red wine"
+  @note dark green bordeaux bottle with a burgundy capsule and a cream label, a glass of red beside it
+  @stand
+  bottle: bottle foliage-34 cream crimson-10 w 26 at -26,0
+    label
+      mark grape: oval 5 purple x 6 at -9+mod(i;3)*9+floor(i/3)*4.5-floor(i/5)*0,-9+floor(i/3)*8
+      mark edge: line -30,-22 30,-22 crimson 4
+    cap: box 21,40 crimson-14 round 3 at 0,-150
+  glass: glass-wine wine full 56 w 28 deep 54 stem 48 at 46,2
+soda-bottle : bottle-pet "Lemonade"
+  @note plastic bottle of pale yellow lemonade, green label with a lemon, green cap
+  color lemon+4  label foliage+4  cap green
+  lemon: lemon-shape yellow size .2 at 0,-70
+  leaf: leaf 13,6 leaf at 6,-78 turn -30 thick 1.2
+  bubble: oval 2.6 white x 8 at -18+mod(i*3;7)*6,-116+i*13 edge none under label
+soda-can : can "Soda can"
+  @note generic drinks can, red with a straight blue band between thin white stripes, a few bubbles, ring pull, no logo
+  color red  w 37  high 110  rim 9
+  body
+    mark band: box 90,40 blue at 0,-46 edge white thick 5
+    mark bubble: ring 5,3 white x 3 at -10+i*11,-84-odd(i)*8 edge none
+    mark foot: box 90,8 silver at 0,4
+    mark neck: box 90,18 silver at 0,-106
+  pull: ring 8,4 silver at 6,-110 size 1.2,.5
+sparkling-wine : bottle "Sparkling wine"
+  @note heavy green bottle with gold foil over neck and shoulder, wire cage on the cork
+  @stand
+  glass foliage-24  label cream  cap tan  w 30
+  body
+    mark foil: poly -40,-104 0,-94 40,-104 40,-180 -40,-180 gold
+  wire: line -10,-152 10,-150 silver 2 x 2 at 0,-4+i*-7
+  collar: oval 12,4 gold at 0,-146
+  label: oval 24,20 cream at 0,-52
+  star: star 9 5 .45 gold at 0,-52
+tea-cup : group "Cup of tea"
+  @note cup of amber tea on a saucer, a tea bag's string and tag hanging over the rim
+  @stand
+  saucer: saucer size 1.4 at 0,0
+  cup: cup drink amber-16 w 46 high 64 at 0,-2
+    body
+      mark band: box 120,7 blue at 0,-46
+  string: line -30,-66 -40,-58 -41,-46 cream 2
+  tag: box 15,16 amber round 2 at -41,-38
+  steam: steam x 1 at 0,-84
+water-bottle : bottle-pet "Bottled water"
+  @note clear plastic bottle with ridges, a pale blue label and a blue cap
+  color ice  label sky-10  cap blue
+  label
+    mark hill: poly -22,14 -8,-6 0,2 8,-8 24,14 white edge none
+water-six-pack : group "Water six-pack"
+  @note six water bottles in clear shrink wrap, a carry strap on top
+  @stand
+  back: bottle-pet x 3 at -36+i*52,-14 size .8
+  front: bottle-pet x 3 at -52+i*52,0 size .8
+  film: box 176,104 ice round 14 at 0,-48 fade .08
+  strap: limb -42,-98,11 -32,-126,11 0,-138,11 32,-126,11 42,-98,11 white flat

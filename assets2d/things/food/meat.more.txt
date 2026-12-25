@@ -1,0 +1,106 @@
+# MEAT AND WHAT IS MADE OF IT
+beef : meat-cut "Beef"
+  lean meat  fat fat
+pork : meat-cut "Pork"
+  lean rose+16  fat cream
+veal : meat-cut "Veal"
+  lean rose+34  fat cream  rib 1
+lamb-meat : group "Lamb"
+  rack: rib-chop x 4 at -56+i*36,0
+rib-chop : group
+  bone: limb 4,-2,11 16,-46,10 30,-80,12 bone
+  meat: blob -26,14 -20,-16 6,-24 28,-8 26,20 2,32 fat
+    mark lean: blob -18,14 -14,-9 4,-15 20,-4 18,16 2,24 crimson+6
+smoked-meat : group "Smoked meat"
+  string: line -8,-56 0,-96 14,-100 8,-56 cream-20 3
+  body: blob -46,-50 -10,-64 36,-54 52,-8 40,50 -6,66 -48,44 -58,-6 mahogany shaded
+    mark net: mesh cream-20 6 2
+  slice: group at 78,48 size .5
+    edge: oval 46,30 mahogany
+    lean: oval 38,22 crimson+16
+    fat: line -28,-8 0,4 28,-4 cream 5
+salted-meat : group "Salted meat"
+  board: board-wood at 0,24
+  meat: meat-cut at 0,-6 size .9
+  salt: oval 3 white x 34 at -64+rnd(i)*128,-38+rnd(i+40)*76 edge grey thick .7
+  heap: blob 56,40! 66,22 82,16 98,28 104,42! white
+cold-cuts : plate "Cold cuts"
+  ham: blob -20,-10 -8,-22 14,-18 20,2 4,12 -16,8 pink+16 x 3 at -40+i*20,-6+i*3
+    mark fat: line -20,8 4,14 22,2 white 5
+  salami: salami-slice x 4 at 22+mod(i;2)*24,-20+floor(i/2)*16+odd(i)*4
+  cheese: box 24,18 cheese round 1 x 2 at -14+i*18,16 turn 12
+    mark hole: oval 3 cheese-20 at 3,2
+liver-sausage : group "Liver sausage"
+  sausage: sausage brown+20 bend 34 w 46
+  string: line -72,-2 -84,-20 cream-20 3 mirror
+  slice: group at 40,-40 size .8
+    skin: oval 28,24 brown+16
+    fill: oval 23,19 tan+6
+    grain: speckle-heap olive size .36 at 0,0
+brawn : group "Brawn"
+  slab: poly -86,-26 60,-42 88,20 -58,44 rose+20 round 8 shaded
+    mark piece: blob -14,2 -8,-12 8,-10 14,4 0,12 mix(cream;crimson;odd(i)) x 12 at -56+mod(i;5)*28+floor(i/5)*6,-18+floor(i/5)*20 turn i*47 fade .64
+  edge: poly -58,44 88,20 88,32 -58,56 rose round 4
+aspic : plate "Aspic"
+  dome: blob -56,6! -52,-34 -26,-56 0,-60 26,-56 52,-34 56,6! 0,16 honey+30 fade .72
+    mark egg: oval 12,10 white at -18,-20
+    mark yolk: oval 6 amber at -18,-20
+    mark carrot: oval 8 orange x 3 at 8+i*16,-4-odd(i)*26
+    mark pea: oval 4 leaf x 6 at -40+i*14,2-odd(i)*10
+    mark ham: box 16,10 pink x 2 at -38+i*46,-34+i*6 turn 20
+  shine: line -40,-28 -26,-46 white 4 fade .64
+lard : jar "Lard"
+  fill white
+  pane glass+20
+  label: box 60,30 paper round 3 at 0,-40
+  pig: piglet at 0,-42 size .22
+tallow : group "Tallow"
+  top: poly -70,-24 50,-24 80,-46 -40,-46 fat+30 round 2
+  side: poly 50,-24 80,-46 80,14 50,38 fat-10 round 2
+  front: poly -70,-24 50,-24 50,38 -70,38 fat+14 round 2
+    mark crumble: speckle fat-10 26 2
+  piece: blob 66,46 72,30 94,28 104,44 88,54 fat+14
+roast : group "Roast"
+  dish: blob -100,8! 0,20 100,8! 84,48 -84,48 silver
+  meat: blob -72,8 -70,-28 -34,-52 20,-50 66,-28 72,8 0,18 brown shaded
+    mark string: line -46+i*23,-60 -50+i*25,24 cream-10 3 x 5
+    mark glaze: line -46,-26 -20,-38 14,-38 brown+34 5
+  potato: dumpling amber r 13 x 2 at -76+i*152,2 size 1,.9
+  rosemary: rosemary-bit at -14,-46 size .7
+  steam: steam at 0,-66
+bite : group "Mouthful"
+  fork: fork-flat at 0,90 size 1.3
+  piece: blob -28,-26 -20,-50 10,-54 30,-38 26,-16 0,-8 brown shaded
+    mark inside: blob -28,-10 30,-12 26,-30 -26,-28 rose+10 fade .64
+  drop: leaf 11,7 brown-10 at 24,-6 turn 90 blunt
+leftovers : plate "Leftovers"
+  bone: drumstick-bone at -18,-8 turn -14
+  crust: blob 20,-6 34,-20 56,-14 50,0 44,-8 30,2 crust
+  pea: oval 4 leaf x 5 at 6+i*9,12-odd(i)*5 thick 1.2
+  smear: line -60,2 -40,14 -10,16 tomato-10 4
+  fork: fork-flat at 66,40 turn -60 size .9
+drumstick-bone : group
+  bone: limb -24,6,7 20,-4,7 bone
+  knob: oval 6 bone at -28,2
+  knob: oval 6 bone at -26,11
+  scrap: blob 8,-10 24,-16 34,-4 24,6 10,4 brown+6
+caviar : group "Caviar"
+  tin: pot-small steel black size 1.6
+  egg: oval 5.4 black+10 x 34 at -46+mod(i;9)*11+odd(floor(i/9))*5,-8+floor(i/9)*8 shine
+  spoon: spoon-flat at 92,-66 turn 226
+    metal ivory
+sushi : group "Sushi"
+  board: board-wood at 0,26
+  nigiri: group x 2 at -52,-6+i*30 size 1-i*0
+    rice: blob -32,14! -30,-4 0,-10 30,-4 32,14! white
+      mark grain: speckle cream-14 16 1.8
+    fish: blob -36,2 -30,-14 0,-20 32,-14 36,2 0,-2 orange+20
+      mark stripe: line -22+i*15,-20 -30+i*15,4 orange+50 2.4 x 4
+  maki: maki-roll x 4 at 16+mod(i;2)*42,-6+floor(i/2)*30
+taco : group "Taco"
+  back: sector 76 180 180 amber+20 at 6,34
+  meat: oval 10,8 brown x 7 at -46+i*16,-6-sin(i*30)*26
+  tomato: box 12,11 red round 3 x 5 at -40+i*22,-22-sin(20+i*35)*24 turn i*30
+  salad: leaf 26,18 lime scallop 2,8 x 7 at -52+i*18,-4-sin(i*30)*34 turn -130+i*14
+  shell: sector 76 180 180 amber+8 at -4,48 shaded
+    mark spot: oval 5,3.4 crust-6 x 9 at -46+mod(i;5)*24,-14-floor(i/5)*26

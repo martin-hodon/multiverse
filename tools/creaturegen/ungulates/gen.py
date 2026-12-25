@@ -210,7 +210,7 @@ def jit(i, a=0):
 
 def bison():
     d = {
-        "name": "bison", "kind": "mammal", "headForm": "cattle", "shy": 4, "graze": 1.0, "rest": 0.75, "print": "cloven",
+        "name": "bison", "mount": {"h": 2.5, "speed": 1.6}, "kind": "mammal", "headForm": "cattle", "shy": 4, "graze": 1.0, "rest": 0.75, "print": "cloven",
         "headScale": 1, "headTurn": 8, "pupil": "bar",
         "params": {"bull": True, "cow": False, "adult": True},
         "rear": [-0.5, 1.02, 0, 0.5, 0.42, 0.36], "front": [0.45, 1.15, 0, 0.65, 0.6, 0.45],
@@ -293,6 +293,9 @@ def bison():
     def hit(a, b):
         h = probe(dict(d, sculpt=dict(d["sculpt"], shape=base)), {"rays": [[a, b]]})["hits"][0]
         return h
+    trunk = [s for s in base if not s.get("bone", "").startswith(("leg", "foot"))]
+    def hit_trunk(a, b):
+        return probe(dict(d, sculpt=dict(d["sculpt"], shape=trunk)), {"rays": [[a, b]]})["hits"][0]
     def lump(id, c, r, bone=None, when=None, color="@cape", k=0.06):
         sh = {"id": id, "type": "ell", "c": R4(c), "r": [round(v, 4) for v in r], "k": k, "color": color, **W}
         if bone: sh["bone"] = bone
@@ -317,7 +320,11 @@ def bison():
         x = 0.24 + xi * 0.065
         for zi, z in enumerate((0.0, 0.13, 0.25)):
             if z > 0.2 and x > 0.85: continue
-            h = hit([x, 0.15, z], [x, 1.6, z])
+            # (2026-12-19 motion review: the ray up finds the TRUNK's underside -- the legs left out of the probe. With them
+            #  in, a ray beside a foreleg (z .13, .25 under the shoulder) hit the forearm low down and hung a body-weighted
+            #  lump on the leg there: the leg's skin stuck to it, and through the stride a flat block of hide stretched
+            #  out from the forearm along the ground)
+            h = hit_trunk([x, 0.15, z], [x, 1.6, z])
             if not h: continue
             j = jit(n, 1); rx = 0.055 + 0.035 * j; ry = 0.08 + 0.06 * jit(n, 2); rz = 0.05 + 0.03 * jit(n, 3)
             bone = "neck" if x > 0.86 else None
@@ -340,14 +347,17 @@ def bison():
                             "r": [0.09 + 0.05 * jit(i, 7), 0.07 + 0.05 * jit(i, 8), 0.08], "kc": 0.07, "color": "@cape", "mirror": True})
     # ---- the forelegs' CHAPS: wool lumps round the forearm, down to the knee
     n = 0
-    for yi, y in enumerate((0.7, 0.6, 0.5, 0.42)):
+    # (2026-12-19 motion review: no row AT the elbow (y .7, the rig's joint) and a tighter blend -- the lumps there, on
+    #  the forearm's bone and blended into the arm and the chest skirt, dragged the skin between them: as the leg swung, a
+    #  flat sausage of hide stretched out from the forearm to the ground. Now from a hand below the joint down)
+    for yi, y in enumerate((0.6, 0.52, 0.44)):
         for ai, ang in enumerate((180, 130, 230, 90, 280)):
-            if yi == 3 and ai > 2: continue
+            if yi == 2 and ai > 2: continue
             a = math.radians(ang); x0 = 0.62 + 0.004 * (0.7 - y) / 0.1
             rr = 0.105 - 0.015 * yi
             c = [x0 + math.cos(a) * rr, y, 0.292 + math.sin(a) * rr * 0.9]
             r = 0.065 + 0.025 * jit(n, 9)
-            lumps.append(lump("chap%d" % n, c, [r, r * 1.35, r], "legFLl", "adult", k=0.04))
+            lumps.append(lump("chap%d" % n, c, [r, r * 1.35, r], "legFLl", "adult", k=0.025))
             lumps[-1]["mirror"] = True
             n += 1
     # ---- the BEARD: thick, rounded locks hanging from the chin and the jaws (the bull's longer)

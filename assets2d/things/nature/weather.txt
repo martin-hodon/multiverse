@@ -1,0 +1,421 @@
+# WEATHER, wind, warmth and cold, the seasons
+
+# ---- wind
+wind : scene "Wind"
+  tree: tree-windy at -20,64 size 1.4 lean 26
+  wind: wind-line at -60,-50 size .8
+  wind: wind-line at 50,-24 size .7
+  leaf: leaf 12,6 autumn x 5 at 40+i*13,4+odd(i)*22 turn i*50 thick 1.4
+breeze : scene "Breeze"
+  wind: wind-line at -50,-64 size .8 wide 3
+  wind: wind-line at 60,10 size .7 wide 3
+  stem: line 0,90 4,40 6,-2 leaf 5 at -66,10
+  puff: line 0,0 26,0 white 2.6 around 16 at -60,-4
+  tip: oval 4.5 white around 16 by 27,0 at -60,-4 edge none
+  heart: oval 7 tan at -60,-4
+  seed: seed-far x 5 at -14+i*26,-18-i*9+odd(i)*24 size 1.7
+  tuft: tuft x 5 at -96+i*46,78+odd(i)*12
+calm : sea-scene "Calm"
+  no waves
+  sun: sun at 70,-60 size .8
+  boat: sail at -10,20 size 1.8
+  mirror: sail at -10,20 size 1.8 flipv fade .3
+  glint: line -30,0 30,0 water+20 2 x 4 at -60+odd(i)*110,40+i*14
+gust : person "Gust"
+  @note a sudden push of wind
+  skin skin3 cloth teal lower navy hairs hair_black
+  hair: hair-long hair_black
+  legs: skirt teal flare 44
+  top: coat teal hem 50 flare 40
+  arm-r raise 118 bend 30
+    hand.umbrella: umbrella-inside-out at 0,4 turn 70 size .8
+  wind: wind-line sky x 2 at -78,-120+i*66 size .8
+gale : scene "Gale"
+  air storm+14  horizon 50
+  cloud: cloud rain_cloud x 4 at -90+i*62,-72+odd(i)*12 size 1.3
+  tree: tree-windy at -60,70 size 1.5 lean 44
+  tree: tree-windy at 24,60 size 1.2 lean 40
+  wind: wind-line x 3 at -40+i*50,-34+odd(i)*44 size .8
+  branch: limb 0,0,5 26,-6,3 bark at 66,10 turn 30
+  tile: box 12,7 roof_tile x 3 at 60+i*18,40-i*22 turn 30+i*50
+whirlwind : scene "Whirlwind"
+  earth sand-6  horizon 40
+  funnel: tornado-shape sand-14 size .8,1 at 0,74
+  leaf: leaf 12,6 autumn x 7 at -56+i*20,-40+odd(i)*66 turn i*50 thick 1.4
+tornado : scene "Tornado"
+  air storm+8  horizon 54
+  cloud: cloud rain_cloud-10 x 5 at -104+i*52,-76 size 1.6
+  funnel: tornado-shape slate+6 size 1.15 at 6,74
+  house: cabin at -78,76 size .34
+  plank: box 24,5 oak x 4 at 50+i*12,56-i*26 turn 20+i*60
+hurricane : view "Hurricane"
+  @note seen from above: cloud whirling round a calm eye
+  frame: box 240,200 sea round 22
+  land: isle -130,-120 -70,-120 -84,-60 -70,0 -96,60 -90,120 -130,120
+  arm: limb 20,0,40 56,44,42 4,86,34 -74,66,22 -108,16,6 cloud around 4 by 0,0 at 24,0 size .8
+  disc: oval 46 cloud at 24,0 edge none
+  streak: line 16,4 26,24 6,40 -20,36 smoke+16 3 around 4 by 0,0 at 24,0
+  eye: oval 10 sea-10 at 24,0
+monsoon : scene "Monsoon"
+  air rain_cloud+8  earth water-10  horizon 34
+  cloud: cloud storm+8 x 4 at -90+i*60,-78 size 1.5
+  palm: tree-palm at -62,60 size 1.4
+  palm: tree-palm at 78,54 size 1.1
+  hut: cabin at 20,62 size .5
+  rain: rain-lines many 13 rows 5 at 0,-6
+draught : group "Draught"
+  @note cold air drawn through a room
+  frame: box 120,150 white round 3
+  pane: box 102,132 day
+  mark tree: tree-round at -20,60 size 1.2
+  sash: box 50,140 none edge white thick 8 at 68,0 skew -8
+  curtain: blob -64,-78! -10,-78! 0,-40 40,-10 84,0! 60,34 10,40 -30,76 -66,78! rose+10
+  mark fold: line -46,-80 -40,0 -50,80 rose-6 3 x 3 step 16,0
+  rod: limb -78,-82 78,-82 oak wide 7
+  wind: wind-line sky-14 at 70,54 size .8
+
+# ---- clouds and what falls from them
+cloud-in-sky : cloud "Cloud"
+clouds : view "Cloud cover"
+  frame: box 240,200 day-6 round 22
+  cloud: cloud cloud-5*odd(i) x 13 at -104+mod(i;4)*68+odd(floor(i/4))*30,-70+floor(i/4)*44 size 1.7
+weather : group "Weather"
+  sun: sun at -40,-44 size 1.5
+  cloud: cloud at 20,-10 size 1.9
+  drop: waterdrop x 3 at -12+i*30,48 size .8 turn 14
+rain : sky-sign "Rain"
+  grey rain_cloud+14
+  drops: droplets
+drizzle : sky-sign "Drizzle"
+  grey cloud-8
+  drop: line 0,0 -2,8 water-6 3 x 15 at -56+mod(i;5)*26+odd(floor(i/5))*12,22+floor(i/5)*22
+downpour : scene "Downpour"
+  air rain_cloud  earth slate  horizon 60
+  cloud: cloud storm x 5 at -100+i*50,-78+odd(i)*6 size 1.6
+  person: person at 0,92 size .55 cloth yellow
+    arm-r over top raise 24 bend 158
+    umbrella: umbrella red at 26,-176 size 1.2 under arm-r
+  rain: rain-lines ice many 16 rows 5 slant 12 at 0,-10 under person
+  splash: arc 9,4 180 180 ice 2.4 x 7 at -100+i*33,84+odd(i)*10
+shower : sky-sign "Shower"
+  @note a short rain with the sun out
+  sun: sun at -52,-70 size 1.3 behind
+  drops: droplets 6
+rainbow : scene "Rainbow"
+  bow: rainbow-arc at 0,44 under ground
+  cloud: cloud at -84,26 size .9 under ground
+  cloud: cloud at 90,26 size .9 under ground
+  tree: tree-round at 70,70 size .7
+snow : sky-sign "Snow"
+  flake: flake x 7 at -54+mod(i;4)*36+floor(i/4)*18,30+floor(i/4)*36 size .8
+snowflake : flake "Snowflake" color sky
+  heart: ngon 6 6 sky+20 edge sky-10
+snowstorm : scene "Snowstorm"
+  air rain_cloud+4  earth snow-2  horizon 46
+  drift: blob -130,60! -90,44 -40,58 20,70 130,66! 130,110! -130,110! snow+4
+  fir: tree-fir at -76,70 size 1.5 turn 12
+  cap: poly 0,-32 13,-9 4,-12 -3,-7 -12,-8 white x 3 at -72+i*4,38-i*22 turn 12 size 1-i*.16
+  walker: person-side cloth red lower navy skin skin2 at 40,92 size .72 lean 16
+    leg-near raise 26 bend 10
+    leg-far raise -20 bend 20
+    trunk.arm-near raise 60 bend 60
+    trunk.arm-far raise 70 bend 50
+    trunk
+      hair: none
+      hood: blob 12,-104! 0,-108 -18,-100 -24,-80 -16,-58 6,-56! 0,-70 2,-88 red-8
+      scarf: limb -2,-54,10 -26,-52,9 -48,-60,7 amber
+  wind: wind-line size 1 at -60,-66 flip
+  wind: wind-line size 1 at 40,-78 flip
+  wind: wind-line size 1 at -20,-30 flip
+  wind: wind-line size 1 at 70,-10 flip
+  snow: oval 3+2*rnd(i) white x 54 at -114+228*mod(i*.7549+.1;1),-94+188*mod(i*.5698+.3;1) edge none
+flurry : scene "Snow flurry"
+  earth snow-2  horizon 50
+  cloud: cloud cloud-6 x 3 at -76+i*76,-70 size 1.2
+  wind: wind-line at 4,-16 size 1
+  flake: flake white x 12 at -100+mod(i;6)*40+odd(i)*8,-34+floor(i/6)*52+14*rnd(i) size .5
+  fence: box 8,34 oak x 7 at -96+i*32,56 round 2
+  rail: box 210,6 oak at 0,52
+sleet : sky-sign "Sleet"
+  grey rain_cloud+14
+  drop: waterdrop x 3 at -46+i*46,34 size .7 turn 14
+  flake: flake x 3 at -24+i*44,68 size .7
+  flake: flake x 2 at -24+i*46,32 size .6
+  drop: waterdrop x 3 at -52+i*44,72 size .7 turn 14
+hail : sky-sign "Hail"
+  grey rain_cloud
+  stone: hailstone x 9 at -52+mod(i;5)*27+odd(floor(i/5))*13,28+floor(i/5)*30
+  bounce: arc 8,7 160 190 grey 2.4 x 4 at -44+i*30,82
+thunderstorm : scene "Thunderstorm"
+  air storm  earth forest-20  horizon 56
+  cloud: cloud storm+10 x 4 at -92+i*62,-66+odd(i)*8 size 1.6
+  bolt: bolt at -34,-44 size 1.3
+  bolt: bolt at 58,-48 size 1 flip
+  rain: rain-lines ice many 12 rows 4 at 0,0
+  house: cabin pane sun at 6,76 size .36
+thunder : group "Thunder"
+  cloud: cloud rain_cloud size 2 at 0,-44
+  bolt: bolt at 0,-22 size .9
+  wave: arc 26+i*16 80 -40 navy 5 x 3 at 26,10
+  wave: arc 26+i*16 80 140 navy 5 x 3 at -26,10
+lightning : night-scene "Lightning"
+  no moon star
+  cloud: cloud storm x 4 at -92+i*62,-76 size 1.5
+  bolt: poly 8,-58 -22,-8 -4,-10 -20,34 -6,32 -18,74 26,14 8,16 26,-20 10,-18 26,-58 sun
+  branch: poly 14,-14 44,4 40,12 66,38 34,18 36,10 12,0 sun
+  glow: oval 30,8 sun at -18,76 edge none fade .36
+fog : scene "Fog"
+  air fog  earth fog-14  horizon 40
+  lamp: line 0,90 0,-40 iron 6 at -60,0
+  light: oval 12 sun at -60,-46
+  glow: oval 30 sun at -60,-46 edge none fade .09
+  tree: tree-bare at 60,60 size 1.3 fade .35
+  house: cabin at 10,48 size .7 fade .25
+  veil: limb -130,0,18 -40,-7,24 60,5,20 130,-2,16 white x 5 at odd(i)*26,-50+i*30 edge none fade .36
+rime : view "Hoar frost"
+  frame: box 240,200 day-8 round 22
+  twig: limb -130,60,16 -40,20,12 40,-10,9 110,-60,5 bark
+  twig: limb -30,18,8 0,-30,6 10,-80,4 bark
+  twig: limb 20,0,7 60,30,5 100,40,3 bark
+  frost: poly -4,0 0,-15 4,0 white x 16 at -112+i*14,44-i*6.4 turn -10+20*odd(i)
+  frost: poly -3,0 0,-12 3,0 white x 7 at 6+i*1,-12-i*9 turn 60-odd(i)*130
+  frost: poly -3,0 0,-12 3,0 white x 6 at 38+i*11,12+i*4
+frost : view "Frost"
+  @note ice ferns on a window pane
+  frame: box 200,200 navy+30 round 8
+  fern: frost-fern at -96,96 turn 40 size 1.3
+  fern: frost-fern at 96,96 turn -46 size 1.2
+  fern: frost-fern at 0,100 size .9
+  fern: frost-fern at -96,-96 turn 134 size .8
+  fern: frost-fern at 96,-96 turn -134 size .8
+  bar: box 10,204 white
+  bar: box 204,10 white
+icicle : group "Icicle"
+  ice: poly -13+4*rnd(i),0 13,0 2,44+46*rnd(i*3+1) ice round 1.5 x 6 at -66+i*26,-30 shaded 12
+  glint: line 0,4 1,24 white 3 x 6 at -69+i*26,-26
+  roof: box 180,16 roof_tile at 0,-44 round 3
+  snow: blob -96,-50! -90,-74 -40,-80 10,-76 60,-82 92,-72 96,-50! snow
+black-ice : scene "Black ice"
+  earth snow-3  horizon -10
+  road: poly -20,-9 20,-9 100,110 -100,110 asphalt
+  mark sheen: poly -60,60 -10,30 30,34 60,80 10,96 -50,90 ice-10 fade .49
+  mark sheen: poly -20,4 16,0 22,14 -14,18 ice-10 fade .49
+  person: person at 10,72 size .5 cloth red turn 38
+    arm-r raise 120 bend 10
+    arm-l raise 130 bend 10
+  skid: line -44,90 -20,80 0,78 white 3
+
+# ---- the weather's people and instruments
+weather-forecast : lookdown "Weather forecast"
+  @note a map with the weather to come
+  deep sea
+  no waves
+  land: isle -84,-60 -30,-84 40,-78 84,-50 92,10 60,66 0,80 -60,66 -92,20
+  border: line -92,10 -30,-4 10,20 90,6 grey-10 2.4
+  sun: sun at -44,30 size .8
+  cloud: cloud at 40,-44 size .8
+  drop: waterdrop x 3 at 24+i*16,-22 size .4
+  bolt: bolt at -44,-54 size .4
+  figure: text "24°" 20 red bold at 2,40
+  figure: text "15°" 20 navy bold at 56,34
+weather-station : scene "Weather station"
+  legs: line 0,0 0,44 white 4 mirror at -44,28
+  screen: box 54,44 white at -44,10
+  mark slat: bands grey+20 7 .4 on screen
+  roof: poly -80,-10 -44,-22 -8,-10 white
+  mast: line 0,0 0,-120 iron 5 at 52,76
+  vane: arrow red len 44 w 6 at 34,-30
+  cup: line 0,0 0,-14 iron 2.4 around 3 by 0,0 at 52,-48
+  bowl: oval 6 red x 3 at 52+13*sin(i*120),-48-13*cos(i*120)
+  gauge: poly -9,-24 9,-24 9,0 -9,0 glass at 92,80
+  mark water: box 18,10 water at 0,-5 on gauge
+meteorologist : person "Meteorologist"
+  skin skin4 cloth white lower navy hairs hair_black
+  top: jacket navy
+  hair: hair-bun hair_black
+  map: box 116,120 sea+30 round 4 at 92,-118 behind edge slate
+  mark land: blob 30,-150 60,-172 110,-166 140,-130 124,-84 70,-76 40,-100 meadow on map
+  sun: sun at 78,-140 size .55
+  cloud: cloud at 118,-128 size .45
+  drop: waterdrop x 2 at 110+i*14,-110 size .3
+  arm-r raise 62 bend -40
+rain-gauge : group "Precipitation"
+  @note the rain gauge: how much has fallen
+  post: box 14,60 oak at 0,86
+  glass: poly 26,-60 22,60 both glass fade .64
+  water: poly 23.4,6 22,59 both water
+  funnel: poly 34,-76 26,-60 both plastic
+  tick: line 8,0 20,0 slate 2.4 x 9 at 0,-46+i*12
+  drops: waterdrop x 3 at -30+i*30,-98-odd(i)*20 size .7
+hygrometer : group "Humidity"
+  @note a hygrometer shows how damp the air is
+  case: oval 62 brass
+  dial: oval 52 paper
+  part: sector 48 90 -45 water+20 edge none
+  tick: line 0,-40 0,-48 slate 2.6 around 9 by 0,0 fan 200
+  drop: waterdrop at -4,32 size .8
+  sign: text "%" 20 navy bold at 30,26
+  hand: poly 0,-40 4,0 -4,0 red turn 50
+  pin: oval 5 black
+moisture : group "Moisture"
+  @note drops of water settled on a leaf
+  leaf: leaf 190,80 leaf at -90,40 turn -24
+  mark vein: line -90,40 90,-40 leaf+20 4
+  mark rib: line 0,0 18,-34 leaf+20 2.4 x 6 at -60+i*24,27-i*10.6 mirror
+  bead: oval 7+5*rnd(i) water+16 shine x 11 at -56+i*11.5,22-i*5+(mod(i*2;3)-1)*(18-abs(i-5)*2)
+dew : scene "Dew"
+  earth meadow  horizon 60  air dawn
+  sun: half-sun at 60,56 size .7 under ground
+  blade: leaf 130-abs(i-3)*8,13 grass-6*odd(i) x 7 at -104+i*34,104 turn -90+(i-3)*7
+  bead: oval 6 water+20 shine x 14 at -104+mod(i;7)*34+(mod(i;7)-3)*(3+4*floor(i/7)),70-floor(i/7)*44-odd(i)*12
+air-conditioner : group "Air conditioning"
+  body: box 170,58 white round 10 at 0,-40
+  mark lower: box 170,14 white-12 at 0,-14
+  slot: box 140,6 slate round 2 at 0,-20
+  lamp: oval 3 green at 64,-52 edge none
+  air: line 0,0 -6,14 6,30 -4,46 sky 5 x 5 at -56+i*28,2
+  flake: flake sky-10 x 2 at -42+i*84,68 size .7
+exhaust-fumes : group "Exhaust fumes"
+  body: poly -100,-60 -10,-60 6,-34 6,10 -100,10 red-6 round 8
+  lamp: box 12,20 amber at -2,-22 round 2
+  bumper: box 60,12 steel at -18,12 round 4
+  wheel: oval 26 rubber at -66,16
+  hub: oval 13 steel at -66,16
+  pipe: limb -30,24,12 14,24,12 steel-20 flat
+  fume: fused
+    oval 10,8 smoke-10 at 28,22
+    oval 16,13 smoke-10 at 50,16
+    oval 22,18 smoke-10 at 80,4
+    oval 18,15 smoke-10 at 70,-18
+    oval 16,14 smoke-10 at 104,-12
+
+# ---- warmth and cold
+temperature : warm-scale "Temperature"
+day-temperature : group "Daytime temperature"
+  sun: sun at -44,-40 size 1.7
+  tube: thermometer-tube warm .6 at 44,10
+heat : group "Heat"
+  sun: sun orange at -50,-46 size 1.7
+  tube: thermometer-tube warm .95 at 44,10
+  wave: line 0,0 -6,-14 6,-30 -4,-46 orange 5 x 3 at -72+i*24,84
+cold : group "Cold"
+  tube: thermometer-tube blue warm .12 at 44,10
+  flake: flake sky-6 at -40,-44 size 1.8
+  flake: flake sky-6 at -34,36 size 1.2
+heatwave : scene "Heatwave"
+  air dusk+14  earth straw-8  horizon 40
+  sun: sun orange at -46,-46 size 1.9
+  city: city-line dusk-26 at 0,44 under ground
+  wave: line 0,0 -5,-10 5,-22 -4,-34 orange-6 4 x 6 at -96+i*24,90
+  tube: thermometer-tube warm .97 at 82,30 size .7
+cold-spell : scene "Cold spell"
+  air ice-6  earth snow-2  horizon 40
+  city: city-line slate+34 at 0,44 under ground
+  flake: flake sky-14 x 5 at -100+i*34,-64+odd(i)*36 size .7
+  tube: thermometer-tube blue warm .1 at 82,30 size .7
+  snowman: snowman at -40,84 size .8
+warming : group "Warming"
+  tube: thermometer-tube warm .7 at -26,0
+  arrow: arrow red len 110 w 18 at 46,56 turn -90
+cooling : group "Cooling"
+  tube: thermometer-tube blue warm .3 at -26,0
+  arrow: arrow blue len 110 w 18 at 46,-54 turn 90
+freezing-point : group "Freezing point"
+  tube: warm-scale blue warm .47
+  zero: line 24,-11 60,-11 navy 4
+  figure: text "0 °C" 24 navy bold at 92,-11
+  flake: flake sky-6 at 88,34 size 1.2
+boiling : group "Boiling point"
+  pot: steel-pot
+  bubble: oval 5+3*rnd(i) water+24 x 7 at -34+i*11,-30-6*odd(i) thick 1.6
+  steam: smoke-curl wide 6 x 3 at -24+i*24-3.3,-46 size 0.767
+  flame: flame blue sky+10 x 5 at -36+i*18,62 size .42
+  figure: text "100 °C" 24 red bold at 0,8
+shade : scene "Shade"
+  sun: sun at -80,-60 size 1.1
+  shadow: oval 62,14 grass-26 at 46,72 edge none
+  tree: tree-round at 30,70 size 2
+  bench: park-bench at 62,77 size 0.625
+snowman-thaw : scene "Thaw"
+  earth meadow  horizon 40
+  sun: sun at 64,-54 size 1.3
+  snow: oval 34,8 snow x 4 at -90+i*60,58+odd(i)*24 thick 2
+  puddle: oval 58,13 water at -24,82
+  man: snowman at -24,84 size 1.2 skew 6
+  crocus: crocus-far x 3 at 60+i*18,84-odd(i)*10
+drought : scene "Drought"
+  air day-2  earth tan+10  horizon 0
+  sun: sun orange at 64,-50 size 1.2
+  tree: tree-bare at -66,20 size 1.1
+  crack: ngon 27 6 none edge tan-34 thick 3 x 15 at -112+mod(i;5)*52+odd(floor(i/5))*26,24+floor(i/5)*32 size 1,.68
+  bone: ox-skull at 38,68
+
+# ---- the seasons: the same tree through the year
+spring : scene "Spring"
+  sun: sun at -80,-60 size .9
+  tree: tree-round pink+10 at 30,66 size 2
+  bloom: bloom-tiny pink+34 r 7 x 13 at 34+44*cos(i*137.5)*sqrt((i+.6)/13),-24+34*sin(i*137.5)*sqrt((i+.6)/13)
+  tulip: crocus-far x 5 at -100+i*50,94-odd(i)*4 size 1.1 if i-3
+summer : scene "Summer"
+  earth meadow+6
+  sun: sun at -74,-56 size 1.5
+  tree: tree-round at 30,70 size 2
+  apple: oval 6 red shine x 9 at 34+44*cos(i*137.5)*sqrt((i+.6)/9),-20+32*sin(i*137.5)*sqrt((i+.6)/9) thick 1.4
+  flower: flower-far sun chocolate x 3 at -104+i*32,92-odd(i)*8 size 0.5
+autumn : scene "Autumn"
+  air day-4  earth straw-10
+  tree: tree-round autumn at 20,70 size 2
+  leaf: leaf 13,7 rust+10*odd(i) x 14 at -106+i*16,56+38*rnd(i+3) turn i*70 thick 1.4
+  falling: leaf 13,7 autumn-6 x 5 at -100+i*14,-30+i*18 turn i*60 thick 1.4
+  cloud: cloud cloud-10 at -74,-64
+winter : scene "Winter"
+  air ice  earth snow-2
+  tree: tree-bare at 20,72 size 1.9
+  snow: limb -36,-4,5 -8,20,6 snow at 20,-14 edge none
+  flake: flake white x 12 at -106+mod(i;6)*42,-70+floor(i/6)*66+18*rnd(i) size .5
+  man: snowman at -70,88 size .9
+seasons : view "Seasons"
+  @note spring, summer, autumn, winter
+  frame: box 240,240 day round 22
+  part: box 120,120 ice at 60,60 edge none
+  part: box 120,120 dawn at -60,60 edge none
+  part: box 120,120 day-10 at 60,-60 edge none
+  ground: box 120,34 grass+8 at -60,-17 edge none
+  ground: box 120,34 grass-10 at 60,-17 edge none
+  ground: box 120,34 straw-10 at -60,103 edge none
+  ground: box 120,34 snow at 60,103 edge none
+  tree: tree-round pink+10 at -66,-14 size 1.32
+  tree: tree-round at 54,-14 size 1.32
+  tree: tree-round autumn at -66,106 size 1.32
+  tree: tree-bare at 54,106 size 1.2
+  bar: line -120,0 120,0 white 6
+  bar: line 0,-120 0,120 white 6
+# ---- climate
+global-warming : group "Global warming"
+  earth: earth-ball at -20,0 size 1.7
+  flame: flame x 5 at -72+i*26,72-abs(i-2)*abs(i-2)*6 size .7
+  tube: thermometer-tube warm .92 at 74,6
+climate-protection : group "Climate protection"
+  earth: earth-ball at 0,-26 size 1.3
+  leaf: leaf 50,26 green at -4,-72 turn -40
+  leaf: leaf 40,20 green+14 at -4,-72 turn -140
+  hand: open-hand mirror at 0,34
+tropics : scene "Tropics"
+  earth foliage  horizon 24
+  sun: sun at -76,-62 size .9
+  far: bush conifer x 8 at -112+i*32,30 size 1.6 under ground
+  river: limb 10,26,8 -20,50,16 20,80,26 0,114,36 water
+  palm: tree-palm at -70,72 size 1.4
+  palm: tree-palm at 74,66 size 1.5 flip
+  fern: tuft foliage-16 x 5 at -100+i*50,88 size 2
+  parrot: parrot-far at 20,-26
+north-pole : scene "North Pole"
+  earth snow-3  horizon 20
+  far: mountain ice-20 cap snow x 3 at -80+i*80,28 size .7 under ground
+  pole: pole-sign at 30,70
+  bear: polar-bear at -47,46 size 0.565
+south-pole : scene "South Pole"
+  earth snow-3  horizon 20
+  far: mountain ice-20 cap snow x 3 at -80+i*80,28 size .7 under ground
+  pole: pole-sign at 30,70
+  penguin: penguin-far x 3 at -86+i*32,82-odd(i)*10

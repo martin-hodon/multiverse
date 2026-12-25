@@ -8,14 +8,14 @@ let back = null;                                                    // (a promis
 // first few lines (12), and how many there are in all. (key: one, or a list of them tried in turn -- the first found)
 export function welleLines(kind, key) {
   // (a failed read -- offline, no welle -- is not kept: the next thing asked for tries again)
-  back ??= fetch("../welle/data/back.json").then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+  back ??= fetch("../welle/data/welle/back.json").then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .catch(() => { back = null; return {}; });
   return back.then((b) => {
     const found = [key].flat().map((k) => b[kind]?.[k]).find(Boolean);
     const [lines, total] = found ?? [[], 0];
-    return { total, lines: lines.map(([file, li, text]) => ({
+    return { total, lines: lines.map(([file, li, text, n]) => ({
       text, file: file.split("/").pop().replace(/_/g, " "),
-      href: `../welle/index.html#/notes/${file.split("/").map(encodeURIComponent).join("/")}?l=${li}`,
+      href: `../welle/code/html/notes.html#/notes/${file.split("/").map(encodeURIComponent).join("/")}?l=${li}&t=${encodeURIComponent(text.slice(0, 40))}${n != null ? `&n=${n}` : ""}`,
     })) };
   });
 }

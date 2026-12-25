@@ -58,6 +58,36 @@
     }
    ]
   },
+  "triangle panels": {
+   "size": [7.0, 4.5],
+   "palette": "silver",
+   "palettes": ["chrysler-steel", "steel"],
+   "_about": "cladding of big stainless-steel triangles (the Atomium's spheres since 2006): rows of triangles point up and down, each a tone of its own as it takes the sky, dark seams between (slots: steel, its mottle, the bright panels, the seams); map it `revolve` with a `count` round a sphere",
+   "ground": 0,
+   "layers": [
+    {"field": "cloud", "colors": [0, 1], "freq": 0.5, "amount": 0.35},
+    {"shape": "points", "points": [[-3.5, -2.25], [0, 2.25], [3.5, -2.25]], "fill": 2, "alpha": 0.35},
+    {"shape": "line", "from": [-3.5, -2.25], "to": [0, 2.25], "stroke": 3, "line": 0.06},
+    {"shape": "line", "from": [0, 2.25], "to": [3.5, -2.25], "stroke": 3, "line": 0.06},
+    {"shape": "band", "h": 0.06, "fill": 3, "at": [0, -2.25]}
+   ]
+  },
+  "soapstone triangles": {
+   "size": [0.96, 0.832],
+   "palette": "redeemer-soapstone",
+   "palettes": ["marble-grey"],
+   "res": 512,
+   "_about": "a mosaic of small soapstone triangles, 12 cm a side (Christ the Redeemer's skin): rows of triangles point up and down, each stone a tone of its own, fine joints between, the whole weathered in patches (slots: stone, its weathering, the pale stones, the joints)",
+   "ground": 0,
+   "layers": [
+    {"field": "cloud", "colors": [0, 1], "freq": 1.2, "amount": 0.45},
+    {"shape": "points", "points": [[-0.06, -0.052], [0, 0.052], [0.06, -0.052]], "grid": {"n": [8, 8]}, "fill": 0, "alpha": 0.6, "vary": 0.1, "seed": 3},
+    {"shape": "points", "points": [[0, -0.052], [0.06, 0.052], [-0.06, 0.052]], "grid": {"n": [8, 8]}, "at": [0.06, 0], "fill": 2, "alpha": 0.45, "vary": 0.1, "seed": 5},
+    {"shape": "line", "from": [-0.06, -0.052], "to": [0, 0.052], "grid": {"n": [8, 8]}, "stroke": 3, "line": 0.004, "alpha": 0.7},
+    {"shape": "line", "from": [0, 0.052], "to": [0.06, -0.052], "grid": {"n": [8, 8]}, "stroke": 3, "line": 0.004, "alpha": 0.7},
+    {"shape": "band", "h": 0.004, "fill": 3, "grid": {"n": [1, 8]}, "at": [0, -0.052], "alpha": 0.7}
+   ]
+  },
   "hammered": {
    "size": [
     0.25,
@@ -157,6 +187,57 @@
     {"field": "speckle", "colors": [1, 2, 3], "grain": 0.003, "amount": 0.45, "alpha": 0.7},
     {"shape": "rect", "w": 1.2, "h": 0.6, "at": [0, 0.3], "fill": 2, "alpha": 0.12}
    ]
-  }
+  },
+  "curtain wall": {
+   "size": [1.5, 4.0],
+   "palette": "dubai-glass",
+   "palettes": ["topaz-glass"],
+   "_about": "a curtain wall of reflective glass: panes 1.5 m wide a storey tall, the sky clouded across them, a spandrel panel at every floor and the mullions bright between (slots: glass, its sky, the spandrel, the mullions)",
+   "layers": [
+    {"field": "cloud", "colors": [0, 1], "freq": 0.35, "amount": 0.9},
+    {"shape": "rect", "w": 1.5, "h": 0.9, "fill": 2, "alpha": 0.85, "at": [0, -1.55]},
+    {"shape": "rect", "w": 1.5, "h": 0.06, "fill": 3, "at": [0, -1.1]},
+    {"shape": "rect", "w": 1.5, "h": 0.08, "fill": 3, "at": [0, -2.0]},
+    {"shape": "vband", "w": 0.08, "fill": 3, "at": [0, 0]}
+   ]
+  },
+  "office windows": {
+   "size": [1.8, 3.66],
+   "palette": "chrysler-brick",
+   "_about": "a masonry office tower's face: a window to a bay and a storey, a dark spandrel panel under each so the windows run up in strips between white brick piers (slots: brick, glass, spandrel, the joints)",
+   "layers": [
+    {"field": "cloud", "colors": [0, 3], "freq": 1.2, "amount": 0.25},
+    {"shape": "rect", "w": 1.15, "h": 1.0, "fill": 2, "at": [0, -1.33]},
+    {"shape": "rect", "w": 1.15, "h": 2.0, "fill": 1, "at": [0, 0.17]},
+    {"shape": "rect", "w": 0.04, "h": 2.0, "fill": 3, "alpha": 0.6, "at": [0, 0.17]}
+   ]
+  },
+  "punched windows": {
+   "size": [3.6, 4.2],
+   "palette": "escorial-granite",
+   "palettes": ["pkin-sandstone"],
+   "_about": "a plain stone front with small windows punched in it, one to a bay and a storey, a sill under each and the coursing faint (slots: the stone, the glass, the sill, the joints)",
+   "layers": [
+    {"field": "cloud", "colors": [0, 3], "freq": 0.8, "amount": 0.3},
+    {"shape": "rect", "w": 3.6, "h": 0.03, "fill": 3, "alpha": 0.5, "at": [0, -1.4]},
+    {"shape": "rect", "w": 3.6, "h": 0.03, "fill": 3, "alpha": 0.5, "at": [0, 0.7]},
+    {"shape": "rect", "w": 1.1, "h": 1.7, "fill": 1, "at": [0, 0.15]},
+    {"shape": "rect", "w": 1.4, "h": 0.14, "fill": 2, "at": [0, -0.75]}
+   ]
+  },
+    "petronas glass": {"size": [1.35, 4.0], "palette": ["#2f4a48", "#4f7370", "#22312f", "#b9c2c4"], "_about": "the Petronas Towers' ribbon windows: grey-green glass, thin mullions", "layers": [{"field": "cloud", "colors": [0, 1], "freq": 0.5, "amount": 0.8}, {"shape": "vband", "w": 0.07, "fill": 3, "at": [0, 0]}]},
+    "petronas steel": {"size": [2.7, 2.7], "palette": ["#cfd4d8", "#dfe3e6", "#aeb4b9"], "_about": "satin stainless steel in plain sheets, fine joints", "layers": [{"field": "cloud", "colors": [0, 1], "freq": 0.4, "amount": 0.5}, {"shape": "band", "w": 0.012, "fill": 2}, {"shape": "vband", "w": 0.012, "fill": 2}]},
+    "suria front": {"size": [9.0, 31.2], "res": 1024, "palette": ["#e0d6c4", "#cbbfa9", "#3c5f63", "#ece5d8", "#a9b0b0"], "_about": "the Suria KLCC mall's stone front, a bay 9 m wide and its whole height: cream slabs in courses, three rows of windows under metal hoods, an arcade", "layers": [{"shape": "rect", "w": 1.12, "h": 0.74, "fill": 0, "grid": [8, 40], "vary": 0.03}, {"shape": "band", "w": 0.05, "fill": 1, "grid": [1, 20]}, {"shape": "band", "w": 0.5, "fill": 3, "at": [0, 5.4]}, {"shape": "band", "w": 0.35, "fill": 3, "at": [0, 12.6]}, {"shape": "band", "w": 0.4, "fill": 3, "at": [0, -5.6]}, {"shape": "band", "w": 1.2, "fill": 3, "at": [0, -0.8]}, {"shape": "rect", "w": 6.4, "h": 3.6, "fill": 2, "at": [0, 2.3]}, {"shape": "rect", "w": 0.12, "h": 3.6, "fill": 4, "at": [-1.6, 2.3]}, {"shape": "rect", "w": 0.12, "h": 3.6, "fill": 4, "at": [0.0, 2.3]}, {"shape": "rect", "w": 0.12, "h": 3.6, "fill": 4, "at": [1.6, 2.3]}, {"shape": "rect", "w": 6.9, "h": 0.3, "fill": 4, "at": [0, 4.25]}, {"shape": "rect", "w": 5.0, "h": 2.4, "fill": 2, "at": [0, 9.2]}, {"shape": "rect", "w": 0.12, "h": 2.4, "fill": 4, "at": [-1.25, 9.2]}, {"shape": "rect", "w": 0.12, "h": 2.4, "fill": 4, "at": [0.0, 9.2]}, {"shape": "rect", "w": 0.12, "h": 2.4, "fill": 4, "at": [1.25, 9.2]}, {"shape": "rect", "w": 5.5, "h": 0.3, "fill": 4, "at": [0, 10.55]}, {"shape": "rect", "w": 5.0, "h": 2.4, "fill": 2, "at": [0, -13.2]}, {"shape": "rect", "w": 0.12, "h": 2.4, "fill": 4, "at": [-1.25, -13.2]}, {"shape": "rect", "w": 0.12, "h": 2.4, "fill": 4, "at": [0.0, -13.2]}, {"shape": "rect", "w": 0.12, "h": 2.4, "fill": 4, "at": [1.25, -13.2]}, {"shape": "rect", "w": 5.5, "h": 0.3, "fill": 4, "at": [0, -11.85]}, {"shape": "rect", "w": 5.0, "h": 1.8, "fill": 2, "at": [0, -8.2]}, {"shape": "rect", "w": 0.12, "h": 1.8, "fill": 4, "at": [-1.25, -8.2]}, {"shape": "rect", "w": 0.12, "h": 1.8, "fill": 4, "at": [0.0, -8.2]}, {"shape": "rect", "w": 0.12, "h": 1.8, "fill": 4, "at": [1.25, -8.2]}, {"shape": "rect", "w": 5.5, "h": 0.3, "fill": 4, "at": [0, -7.15]}]},
+    "suria dome": {"size": [1.2, 1.2], "palette": ["#b4b8ad", "#c6cabf", "#989d92"], "_about": "ribbed metal sheet", "layers": [{"shape": "vband", "w": 0.05, "fill": 2, "grid": [4, 1]}, {"shape": "vband", "w": 0.06, "fill": 1, "at": [0.1, 0], "grid": [4, 1]}]},
+    "shop goods": {"size": [2.8, 2.2], "palette": ["#efe9dc", "#b4483a", "#3f6f8c", "#d9a441", "#4d7a55", "#6a4f7a"], "_about": "a shop's shelves, full", "layers": [{"shape": "rect", "w": 0.3, "h": 0.26, "fill": 1, "at": [-1.2, -0.9199999999999999]}, {"shape": "rect", "w": 0.3, "h": 0.36, "fill": 2, "at": [-1.2, -0.31999999999999995]}, {"shape": "rect", "w": 0.3, "h": 0.26, "fill": 3, "at": [-1.2, 0.18000000000000013]}, {"shape": "rect", "w": 0.3, "h": 0.36, "fill": 4, "at": [-1.2, 0.7800000000000001]}, {"shape": "rect", "w": 0.3, "h": 0.31, "fill": 4, "at": [-0.7999999999999999, -0.8949999999999999]}, {"shape": "rect", "w": 0.3, "h": 0.41000000000000003, "fill": 5, "at": [-0.7999999999999999, -0.29499999999999993]}, {"shape": "rect", "w": 0.3, "h": 0.31, "fill": 1, "at": [-0.7999999999999999, 0.20500000000000015]}, {"shape": "rect", "w": 0.3, "h": 0.41000000000000003, "fill": 2, "at": [-0.7999999999999999, 0.8050000000000003]}, {"shape": "rect", "w": 0.3, "h": 0.36, "fill": 2, "at": [-0.3999999999999999, -0.87]}, {"shape": "rect", "w": 0.3, "h": 0.26, "fill": 3, "at": [-0.3999999999999999, -0.3699999999999999]}, {"shape": "rect", "w": 0.3, "h": 0.36, "fill": 4, "at": [-0.3999999999999999, 0.23000000000000012]}, {"shape": "rect", "w": 0.3, "h": 0.26, "fill": 5, "at": [-0.3999999999999999, 0.7300000000000002]}, {"shape": "rect", "w": 0.3, "h": 0.41000000000000003, "fill": 5, "at": [2.220446049250313e-16, -0.8449999999999999]}, {"shape": "rect", "w": 0.3, "h": 0.31, "fill": 1, "at": [2.220446049250313e-16, -0.3449999999999999]}, {"shape": "rect", "w": 0.3, "h": 0.41000000000000003, "fill": 2, "at": [2.220446049250313e-16, 0.2550000000000001]}, {"shape": "rect", "w": 0.3, "h": 0.31, "fill": 3, "at": [2.220446049250313e-16, 0.7550000000000002]}, {"shape": "rect", "w": 0.3, "h": 0.26, "fill": 3, "at": [0.40000000000000013, -0.9199999999999999]}, {"shape": "rect", "w": 0.3, "h": 0.36, "fill": 4, "at": [0.40000000000000013, -0.31999999999999995]}, {"shape": "rect", "w": 0.3, "h": 0.26, "fill": 5, "at": [0.40000000000000013, 0.18000000000000013]}, {"shape": "rect", "w": 0.3, "h": 0.36, "fill": 1, "at": [0.40000000000000013, 0.7800000000000001]}, {"shape": "rect", "w": 0.3, "h": 0.31, "fill": 1, "at": [0.8, -0.8949999999999999]}, {"shape": "rect", "w": 0.3, "h": 0.41000000000000003, "fill": 2, "at": [0.8, -0.29499999999999993]}, {"shape": "rect", "w": 0.3, "h": 0.31, "fill": 3, "at": [0.8, 0.20500000000000015]}, {"shape": "rect", "w": 0.3, "h": 0.41000000000000003, "fill": 4, "at": [0.8, 0.8050000000000003]}, {"shape": "rect", "w": 0.3, "h": 0.36, "fill": 4, "at": [1.2000000000000004, -0.87]}, {"shape": "rect", "w": 0.3, "h": 0.26, "fill": 5, "at": [1.2000000000000004, -0.3699999999999999]}, {"shape": "rect", "w": 0.3, "h": 0.36, "fill": 1, "at": [1.2000000000000004, 0.23000000000000012]}, {"shape": "rect", "w": 0.3, "h": 0.26, "fill": 2, "at": [1.2000000000000004, 0.7300000000000002]}, {"shape": "band", "w": 0.04, "fill": "#8a7a66", "at": [0, -1.07]}, {"shape": "band", "w": 0.04, "fill": "#8a7a66", "at": [0, -0.52]}, {"shape": "band", "w": 0.04, "fill": "#8a7a66", "at": [0, 0.030000000000000027]}, {"shape": "band", "w": 0.04, "fill": "#8a7a66", "at": [0, 0.5800000000000001]}, {"shape": "band", "w": 0.04, "fill": "#8a7a66", "at": [0, 1.1300000000000001]}]},
+    "titanium shingles": {"size": [6.4, 6.0], "palette": ["#c6c4c1", "#d4c29f", "#b9bfca", "#626262", "#ecece8"], "res": 1024, "ground": 0, "_about": "thin titanium sheets .8 x .6 m, lapped, their joints hairlines: silver grey, some sheets warm with a straw-gold bloom, some cooler (Gehry's Bilbao); one palette for each of the tones it throws back", "layers": [{"shape": "rect", "w": 0.8, "h": 0.6, "fill": 0, "grid": {"n": [8, 10], "offset": 0.5}, "vary": 0.035}, {"shape": "rect", "w": 0.8, "h": 0.6, "fill": 1, "alpha": 0.55, "at": [[-2.8, -2.7], [0.4, -1.5], [3.2, -0.9], [-1.6, 0.3], [2.0, 0.9], [1.6, 1.5], [-1.2, 2.1]]}, {"shape": "rect", "w": 0.8, "h": 0.6, "fill": 1, "alpha": 0.28, "at": [[-2.0, -2.7], [3.2, -2.1], [0.0, -0.9], [-1.2, -0.3], [2.4, 0.3], [0.8, 1.5], [-2.8, 2.1]]}, {"shape": "rect", "w": 0.8, "h": 0.6, "fill": 2, "alpha": 0.5, "at": [[-0.8, -2.1], [-2.4, -0.9], [1.2, -0.3], [3.2, 0.3], [-0.4, 0.9], [2.4, 1.5], [0.4, 2.1]]}, {"shape": "rect", "w": 0.8, "h": 0.09, "fill": 4, "alpha": 0.16, "grid": {"n": [8, 10], "offset": 0.5}}, {"shape": "rect", "w": 0.8, "h": 0.012, "fill": 3, "alpha": 0.7, "grid": {"n": [8, 10], "offset": 0.5}}, {"shape": "rect", "w": 0.008, "h": 0.6, "fill": 3, "alpha": 0.55, "grid": {"n": [8, 10], "offset": 0.5}}]},
+    "limestone panels": {"size": [7.2, 3.6], "palette": ["#e6d09a", "#dcc286", "#eedcae", "#a98d58"], "res": 1024, "ground": 0, "_about": "honey limestone from Huescar in sawn slabs 1.8 x .9 m laid in courses, thin joints", "layers": [{"shape": "rect", "w": 1.79, "h": 0.89, "fill": 0, "grid": {"n": [4, 4], "offset": 0.5}, "vary": 0.04}, {"field": "cloud", "colors": [1, 2], "freq": 5, "amount": 0.4, "alpha": 0.2}, {"shape": "rect", "w": 1.8, "h": 0.018, "fill": 3, "grid": {"n": [4, 4], "offset": 0.5}, "alpha": 0.85}, {"shape": "rect", "w": 0.018, "h": 0.9, "fill": 3, "grid": {"n": [4, 4], "offset": 0.5}, "alpha": 0.85}]},
+    "black and white bands": {"size": [2.088, 2.088], "palette": ["#f2f0ea", "#1d1c1e"], "ground": 0, "_about": "upright white and black bands after Daniel Buren's 'visual tool' (his are 8.7 cm wide; three times that here, or they blur to grey across the river)", "layers": [{"shape": "rect", "w": 0.261, "h": 2.1, "fill": 1, "at": [[-0.783, 0], [-0.261, 0], [0.261, 0], [0.783, 0]]}]},
+    "flower coat": {"size": [2.4, 2.4], "palette": ["#4c7a35", "#c8447a", "#e9b93f", "#e8e4dc", "#7e4a9c", "#d5662f"], "res": 768, "ground": 0, "_about": "bedding plants in flower: patches of pink, yellow, white, violet and orange over green", "layers": [{"kind": "shards", "n": [14, 14], "jitter": 0.9, "gap": 0.008, "round": 0.02, "fills": [0, 0, 1, 2, 3, 0, 4, 5, 1], "vary": 0.15, "seed": 7}, {"field": "speckle", "colors": [0, 2, 3], "grain": 0.02, "amount": 0.3, "alpha": 0.5}]},
+    "harbour water": {"size": [24, 24], "palette": ["#4f5f5c", "#5f706b", "#42514f", "#7f908b"], "res": 1024, "ground": 0, "_about": "a tidal harbour's water, grey green, ruffled", "layers": [{"field": "cloud", "colors": [2, 1], "freq": 5, "amount": 0.9, "alpha": 0.6}, {"field": "cloud", "colors": [0, 3], "freq": 26, "amount": 0.8, "alpha": 0.35}, {"field": "grain", "colors": [2, 3], "freq": 9, "turns": 5, "amount": 0.5, "alpha": 0.28}]},
+    "printed glass": {"size": [0.6, 0.6], "palette": ["#9fb4c0", "#dde5e8", "#7e98a8"], "res": 512, "ground": 0, "_about": "glass printed with a screen of small light dots, thicker and thinner (the Elbphilharmonie's curtain wall)", "layers": [{"field": "cloud", "colors": [0, 2], "freq": 2, "amount": 0.8, "alpha": 0.5}, {"shape": "circle", "r": 0.021, "fill": 1, "grid": {"n": [10, 10], "offset": 0.5}}, {"shape": "circle", "r": 0.009, "fill": 1, "at": [[-0.24, -0.27], [-0.27, -0.21], [-0.24, -0.15], [-0.27, -0.09], [-0.24, -0.03], [-0.27, 0.03], [-0.24, 0.09], [-0.27, 0.15], [-0.24, 0.21], [-0.27, 0.27], [-0.18, -0.27], [-0.21, -0.21], [-0.18, -0.15], [-0.21, -0.09], [-0.18, -0.03], [-0.21, 0.03], [-0.18, 0.09], [-0.21, 0.15], [-0.18, 0.21], [-0.21, 0.27], [-0.12, -0.27], [-0.15, -0.21], [-0.12, -0.15], [-0.15, -0.09], [-0.12, -0.03], [-0.15, 0.03], [-0.12, 0.09], [-0.15, 0.15], [-0.12, 0.21], [-0.15, 0.27], [-0.06, -0.27], [-0.09, -0.21], [-0.06, -0.15], [-0.09, -0.09], [-0.06, -0.03], [-0.09, 0.03], [-0.06, 0.09], [-0.09, 0.15], [-0.06, 0.21], [-0.09, 0.27], [-0.0, -0.27], [-0.03, -0.21], [-0.0, -0.15], [-0.03, -0.09], [-0.0, -0.03], [-0.03, 0.03], [-0.0, 0.09], [-0.03, 0.15], [-0.0, 0.21], [-0.03, 0.27], [0.06, -0.27], [0.03, -0.21], [0.06, -0.15], [0.03, -0.09], [0.06, -0.03], [0.03, 0.03], [0.06, 0.09], [0.03, 0.15], [0.06, 0.21], [0.03, 0.27], [0.12, -0.27], [0.09, -0.21], [0.12, -0.15], [0.09, -0.09], [0.12, -0.03], [0.09, 0.03], [0.12, 0.09], [0.09, 0.15], [0.12, 0.21], [0.09, 0.27], [0.18, -0.27], [0.15, -0.21], [0.18, -0.15], [0.15, -0.09], [0.18, -0.03], [0.15, 0.03], [0.18, 0.09], [0.15, 0.15], [0.18, 0.21], [0.15, 0.27], [0.24, -0.27], [0.21, -0.21], [0.24, -0.15], [0.21, -0.09], [0.24, -0.03], [0.21, 0.03], [0.24, 0.09], [0.21, 0.15], [0.24, 0.21], [0.21, 0.27], [0.3, -0.27], [0.27, -0.21], [0.3, -0.15], [0.27, -0.09], [0.3, -0.03], [0.27, 0.03], [0.3, 0.09], [0.27, 0.15], [0.3, 0.21], [0.27, 0.27]]}]},
+    "roof discs": {"size": [9.6, 9.6], "palette": ["#dfe1df", "#f6f7f5", "#c3c7c7", "#eceeec"], "res": 1024, "ground": 0, "_about": "round white aluminium plates on a pale skin, like sequins", "layers": [{"field": "cloud", "colors": [0, 2], "freq": 4, "amount": 0.6, "alpha": 0.3}, {"shape": "circle", "r": 0.47, "fill": 1, "stroke": 2, "line": 0.035, "vary": 0.05, "grid": {"n": [8, 8], "offset": 0.5}}]},
+    "milled shells": {"size": [1.8, 1.8], "palette": ["#d9d4c9", "#ece8df", "#bdb6aa", "#f6f3ec"], "res": 1024, "ground": 0, "_about": "gypsum-fibre panels milled with shallow shells of many sizes, each with a lit and a shaded rim (the Grand Hall's white skin)", "layers": [{"kind": "shards", "n": [26, 26], "jitter": 0.85, "gap": 0.008, "round": 0.024, "fills": [1, 1, 3, 1, 0], "vary": 0.06, "seed": 11}, {"field": "speckle", "colors": [2, 3], "grain": 0.03, "amount": 0.35, "alpha": 0.25}, {"shape": "rect", "w": 1.8, "h": 0.008, "fill": 2, "alpha": 0.5, "at": [[0, 0]]}, {"shape": "rect", "w": 0.008, "h": 1.8, "fill": 2, "alpha": 0.5, "at": [[0, 0]]}]},
+    "tube sequins": {"size": [2.4, 2.4], "palette": ["#e9e7e1", "#fbfbf8", "#c9cdcd", "#f3f1ec"], "res": 1024, "ground": 0, "_about": "white plaster set with round panes of glass (the Tube)", "layers": [{"field": "cloud", "colors": [0, 3], "freq": 5, "amount": 0.5, "alpha": 0.5}, {"shape": "ellipse", "rx": 0.135, "ry": 0.1, "fill": 1, "stroke": 2, "line": 0.014, "vary": 0.05, "grid": {"n": [6, 6], "offset": 0.5}}]}
  }
 }

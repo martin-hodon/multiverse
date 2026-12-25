@@ -1,0 +1,913 @@
+# ---- towns, big and small
+city : scene "City"
+  earth water  horizon 60
+  sun: sun at -88,-68 size .7
+  far: tower-far slate+24 w 26 high 60+70*rnd(i+3) x 9 at -108+i*27,62 under ground
+  near: tower-far slate w 24 high 44+66*rnd(i+11) x 8 at -98+i*29,62 under ground
+  quay: box 260,8 stone at 0,62
+  waves: waves 3 at 0,76
+metropolis : scene "Metropolis"
+  air dusk+20  earth asphalt  horizon 74
+  far: tower-far indigo+16 w 24 high 90+80*rnd(i+5) x 11 at -118+i*24,76 under ground
+  near: tower-far navy w 28 high 60+70*rnd(i+21) x 9 at -112+i*29,76 under ground
+  spire: poly 0,-170 6,-120 14,0 both navy-6 at 14,76 under ground
+  car: car-far x 5 at -96+i*48,94 size .2 color mix(red;amber;i/4)
+small-town : scene "Small town"
+  far: hill meadow at -60,36 size 1.5 under ground
+  church: church-small at 10,44 size 1.15
+  house: house-small x 6 at -98+i*38+floor(i/3)*8,52+odd(i)*8 wall mix(cream;amber;rnd(i)) size 1.05
+  tree: tree-round x 3 at -112+i*108,70 size .6
+  path: poly -6,64 8,64 34,110 -30,110 sand
+village : scene "Village"
+  hill: hill grass-8 at -50,34 size 2 under ground
+  hill: hill meadow at 60,36 size 1.7 under ground
+  church: church-small at -6,40 size .8
+  house: house-small x 2 at -78+i*128,52 size 1.1
+  house: house-small wall cream x 2 at -52+i*140,82 size 1.1
+  field: poly -30,66 40,66 60,104 -60,104 straw
+    mark planks straw-20 9
+  tree: tree-round x 3 at -104+i*88,58 size .55
+hamlet : scene "Settlement"
+  peak: mountain at 60,34 size 1.3 under ground
+  river: limb 120,44,7 50,50,8 70,72,13 20,110,24 water
+  cabin: log-cabin x 3 at -84+i*52,62+odd(i)*14 size .42
+  smoke: line 0,0 6,-10 0,-20 7,-32 smoke 3 x 3 at -75+i*52,24+odd(i)*14
+  tree: tree-fir x 4 at -110+i*70,96-odd(i)*8 size .8
+suburb : scene "Suburb"
+  far: tower-far slate+30 w 16 high 24+30*rnd(i+4) x 7 at -40+i*17,34 under ground
+  road: poly -130,96 -130,72 130,58 130,82 asphalt
+  house: house-small x 4 at -90+i*60,50-i*2 size 1.25 roofs mix(roof_tile;slate;odd(i))
+  tree: tree-round x 4 at -62+i*60,54-i*2 size .5
+  car: motorcar sky-20 at 18,84 size .28
+  hedge: box 130,9 foliage scallop 2,26 at -56,100
+slum : scene "Slum"
+  earth mud+20  horizon 20
+  far: tower-far slate+30 w 18 high 50+40*rnd(i+4) x 5 at 20+i*21,24 under ground
+  hut: group x 9 at -96+mod(i;4)*62+floor(i/4)*26,36+floor(i/4)*26
+    walls: box 54,30 mix(rust;tan;rnd(i+1)) at 0,-15
+    door: box 11,20 coal at -12,-10
+    window: box 9,8 slate at 12,-17
+    roof: poly -31,-28 30,-36 31,-31 -30,-23 mix(tin;rust;rnd(i+6))
+  wire: line -120,-10 -40,2 40,-8 120,6 iron 1.6
+harbour-town : scene "Port town"
+  earth sea  horizon 34
+  hill: hill meadow at -30,40 size 2.2 under ground
+  house: house-small x 7 at -104+i*34,44-odd(i)*12 wall mix(rose;amber;rnd(i+2)) under quay
+  lighthouse: tower white w 14 len 60 at 100,38
+    crown: box 18,14 red at 0,-64
+    merlon: none
+  quay: box 260,12 stone at 0,46
+  boat: ship-small at -40,82
+  boat: ship-small red at 50,92 size .8
+  waves: waves 2 at 0,72
+backwater : scene "Back of beyond"
+  sun: sun at 84,-66 size .8
+  road: line -20,110 10,76 -14,56 6,34 sand 6
+  house: house-small at 30,54 size .9
+  post: group at -64,86
+    pole: box 5,50 oak at 0,-25
+    arrow: poly -18,-7 12,-7 20,0 12,7 -18,7 oak+12 at 4,-46
+  tuft: line -4,-6 0,0 4,-7 forest 2 x 14 at -110+i*17,50+40*rnd(i+2)
+# ---- the town from above; its quarters
+town-map : town-plan "Town on the map"
+district : town-plan "District"
+  @show quarter-east
+old-town : town-plan "Old town"
+  @show old-town
+town-centre : street "Town centre"
+  hall: building wide 90 high 80 floors 2 bays 5 wall sandstone at 0,44 size .9
+    clock-tower: box 24,44 sandstone at 0,-112
+    clock: oval 8 cream at 0,-112
+    roof2: poly 0,-160 15,-134 both verdigris
+  left: shopfront trade red at -80,44 size .6
+  right: shopfront trade forest at 80,44 size .6
+  tram: tram-side at 20,82 size .5
+  person: person cloth amber hairs hair_red at -70,60 size .2
+  person: person cloth teal at -52,60 size .2
+outskirts : town-plan "Outskirts"
+  @show quarter-north quarter-south fringe
+town-area : town-plan "Town area"
+  @show quarter-north quarter-south quarter-east quarter-west old-town fringe
+# ---- streets
+street : street "Street"
+  house: building wide 74 high 100+odd(i)*18 floors 3 bays 3 rise 26 wall mix(amber+12;rose+16;i/2) x 3 at -80+i*80,44
+  lamp: lamp-post at -40,56 size .8
+  lamp: lamp-post at 40,56 size .8
+  car: motorcar at -40,82 size .4
+  car: motorcar sky-20 at 60,96 size .44 flip
+main-street : street "High street"
+  shop: shopfront trade red at -78,44 size .66
+  shop: shopfront trade teal at 2,44 size .66 wall sandstone
+  shop: shopfront trade violet at 82,44 size .66
+  person: person cloth amber at -36,58 size .24
+  person: person cloth rose hairs hair_blond at 46,58 size .24
+    hair: hair-long hair_blond
+    legs: skirt navy
+  bus: bus-side at 20,88 size .5
+pavement : street "Pavement"
+  earth sandstone+8
+  wall: box 260,150 brick+10 at 0,-36 under ground
+    mark bricks brick-10 9
+  mark slab: mesh-square sandstone-24 9 on ground
+  person: person cloth teal at -30,54 size .55
+  post: lamp-post at 60,54
+  @show ground slab
+kerb : view "Kerb"                                   # between the pavement and the road
+  frame: box 240,200 concrete+8 round 22
+    mark mesh-square concrete-12 5
+  road: box 260,70 asphalt at 0,72
+    mark speckle asphalt+20 40 2.4
+  face: box 260,32 concrete-22 at 0,24
+  top: box 260,22 concrete+18 at 0,-2
+  joint: line 0,-13 0,40 concrete-50 3 x 3 at -76+i*76,0
+  drain: group at 30,62
+    rim: box 74,26 iron round 3
+    slot: box 6,18 black x 6 at -28+i*11.2,0 round 2 edge none
+  shoe: shoe-side red at -56,-34 size .5
+roadside : road-ahead "Roadside"
+  bush: bush x 3 at 74+i*18,20+i*28 size .4+i*.3
+  post: box 6,26 white x 3 at 26+i*30,12+i*34 size .4+i*.35
+  flower: oval 3 white x 9 at -110+rnd(i)*40,40+i*6
+  @show ground flower post bush
+park : scene "Park"
+  pond: blob 20,60 60,52 104,62 96,84 40,86 water
+  path: blob -130,100 -60,78 -20,56 -6,36! 4,36! -4,62 -34,92 -90,110! sand
+  tree: tree-round x 4 at -100+i*62,46+odd(i)*6 size 1.1+odd(i)*.3
+  bench: park-bench at -26,92
+  duck: group x 2 at 54+i*24,70+i*4
+    body: blob -9,0 -10,-5 0,-6 5,-12 10,-10 9,-3 4,2 white
+    bill: poly 9,-10 15,-8 9,-7 amber thick 1.4
+  lamp: lamp-post at 14,50 size .7
+lawn : scene "Lawn"
+  house: family-house at -56,32 size .6
+  tree: tree-round at 86,34 size 1.1
+  mark bands grass-10 6 on ground
+  tuft: line -4,-6 0,0 4,-7 grass-25 2 x 22 at -110+mod(i;8)*30+rnd(i)*12,50+floor(i/8)*18
+  mower: group at 40,74
+    handle: line -8,-12 -40,-40 iron 4
+    body: box 34,13 red round 4 at 6,-12
+    wheel: wheel r 7 at 16,-7 mirror
+playground : scene "Playground"
+  tree: tree-round at 104,34 size 1.1 under ground
+  tree: tree-round at -106,34 size 1 under ground
+  sand: blob -112,80 -50,66 0,76 -4,96 -60,102 -114,96 sand
+  slide: group at -56,72 size 1.2
+    ladder: ladder steel len 74 n 5 at -26,8 size .8
+    chute: limb -24,-56 -10,-52 24,-6 46,0 yellow 11
+    child: child size .34 cloth crimson skin skin4 hairs hair_black at 6,-2
+      legs: legs-sitting navy
+  swing: group at 62,66 size 1.1
+    frame: limb 0,-84 -16,6 red 5 x 2 step 80,0 at -32,0
+    frame: limb 0,-84 16,6 red 5 x 2 step 80,0 at -48,0
+    beam: limb -46,-84 46,-84 red 6
+    child: child size .36 cloth green skin skin2 hairs hair_blond at -19,2
+      legs: legs-sitting navy
+      arm-l raise 130 bend 30
+      arm-r raise 130 bend 30
+    rope: line 0,-82 0,-26 iron 1.8 x 4 at -28+floor(i/2)*38+odd(i)*17,0
+    seat: box 22,4 oak x 2 step 38,0 at -19,-25
+  bucket: poly 8,-14 6,0 both blue at -20,92
+avenue : road-ahead "Avenue"
+  tree: tree-round x 4 at 24+i*22,14+i*i*7 size .4+i*.35
+  tree2: tree-round x 4 at -24-i*22,14+i*i*7 size .4+i*.35
+boulevard : road-ahead "Boulevard"
+  earth sandstone+14
+  near 100
+  house: building wide 60 high 110 floors 4 bays 3 rise 14 roofs slate wall limestone at 100,24 mirror
+  house: building wide 40 high 70 floors 4 bays 3 rise 10 roofs slate wall sandstone at 58,10 mirror
+  arch: portico w 26 len 20 n 3 at 0,1
+  tree: tree-round x 3 at 40+i*26,24+i*24 size .5+i*.25 mirror
+  car: car-front red at -28,80 size .42
+alley : view "Alley"
+  frame: box 240,200 day round 22
+  ground: poly -40,20 40,20 130,110 -130,110 stone-14
+    mark cobbles: tiles stone-20 7 12 fade .5
+  far: building wide 60 high 90 floors 3 bays 3 wall amber+10 at 0,24 size .8
+  wall: poly -124,-104 -38,-52 -38,22 -124,104 rose+14
+  wall: poly 124,-104 38,-52 38,22 124,104 cream
+  window: poly -104,-50 -84,-42 -84,-8 -104,-10 sky
+  window: poly -68,-34 -54,-28 -54,-4 -68,-6 sky
+  door: poly 74,-14 98,-22 98,78 74,54 forest
+  window: poly 48,-30 62,-36 62,-8 48,-6 sky
+  line: line -44,-40 0,-28 44,-42 white 2
+  shirt: jersey-flat red at -16,-20 size 0.231
+  shirt: jersey-flat sky at 14,-20 size 0.231
+  lamp: lamp-post at 58,76 size .8
+square : scene "Square"
+  earth sandstone+6
+  house: building wide 60 high 84 floors 3 bays 3 rise 26 wall mix(amber+10;sky;rnd(i+3)) x 4 at -96+i*64,38 size .95
+  mark slab: mesh-square sandstone-10 10 on ground
+  basin: oval 40,12 stone at 0,76
+  water: oval 34,8 water at 0,74
+  column: column stone len 40 at 0,74
+  figure: person cloth bronze skin bronze+10 lower bronze hairs bronze shoes bronze at 0,34 size .2
+  person: person cloth red at -74,84 size .24
+  person: person cloth violet hairs hair_blond at 78,80 size .24
+    legs: skirt navy
+  pigeon: oval 5,3 slate x 5 at -30+i*18,96-odd(i)*4 thick 1.4
+path : scene "Path"
+  hill: hill grass-8 at 50,36 size 1.8 under ground
+  path: blob -36,110! 24,82 -6,62 14,46 8,32! 16,32! 28,46 14,60 52,84 26,110! sand
+  tree: tree-fir x 5 at -104+i*50,52+odd(i)*26 size 1.1
+  bush: bush at 86,90
+monument : group "Monument"
+  @stand
+  step: box 130-i*24,12 stone+i*5 x 3 step 0,-12 at 0,-6
+  block: box 60,56 granite at 0,-64 shaded
+  plate: box 34,20 brass at 0,-64
+  cap: box 70,8 granite+10 at 0,-95
+  horse: group at 0,-99
+    tail: limb -26,-36 -40,-26 -40,-10 bronze 7
+    leg: limb -20,-24 -22,-10 -18,0 bronze 7
+    leg: limb -12,-24 -8,-12 -10,0 bronze 7
+    leg: limb 18,-28 20,-12 18,0 bronze 7
+    leg: limb 24,-30 38,-26 36,-14 bronze 7
+    body: blob -30,-36 -20,-48 12,-46 24,-62 34,-72 48,-60 46,-54 36,-54 28,-28 0,-24 -24,-24 bronze
+    leg: limb 0,-46 6,-32 4,-20 bronze-14 7
+    trunk: limb 0,-48,14 0,-74,16 bronze+8
+    head: oval 8,9 bronze+8 at 1,-90
+    hat: blob -14,-94 0,-106 16,-95 0,-97 bronze-8
+    sword: limb 6,-70,5 24,-84,5 34,-112,2 bronze+8
+graffiti : street "Graffiti"
+  wall: box 260,150 brick+6 at 0,-38 under ground
+    mark bricks brick+22 9
+  tag: text "yo!" 90 magenta bold at -20,-30 turn -10
+  glow: text "yo!" 90 lemon bold at -24,-34 turn -10
+  heart: blob 0,-14 12,-24 22,-10 0,16! -22,-10 -12,-24 turquoise at 76,-50
+  can: group at 92,52
+    can: box 16,32 red round 2 at 0,-16
+    cap: box 10,8 white at 0,-36
+asphalt : view "Asphalt"
+  frame: box 240,200 day round 22
+  bed: box 260,110 gravel at 0,60
+    mark speckle gravel-30 60 3
+  layer: poly -130,-14 130,-14 130,24 -130,24 asphalt
+    mark speckle asphalt+20 60 1.4
+  dash: box 60,7 white x 2 step 120,0 at -60,-10 edge none
+  roller: group at 40,-14
+    drum: oval 30 yellow at 0,-30
+    hub: oval 7 iron at 0,-30
+    arm: limb 0,-30 40,-48 iron 7
+    body: box 60,40 yellow round 4 at 60,-56
+  steam: line 0,0 -6,-10 2,-18 -4,-28 smoke 3 x 3 at -90+i*24,-20
+cobblestone : group "Cobblestones"
+  stone: box 38,30 granite+rnd(i;-10;14) round 7 x 20 at -78+mod(i;4)*42+odd(floor(i/4))*21,-68+floor(i/4)*34 shaded
+underpass : scene "Underpass"
+  earth concrete  horizon 46
+  wall: box 260,150 concrete-8 at 0,-34 under ground
+  road: poly -130,-64 130,-64 130,-48 -130,-48 asphalt
+  car: motorcar red at -40,-62 size .4
+  car: motorcar teal at 60,-62 size .4
+  mouth: box 116,90 coal at 0,3
+  tunnel: box 70,54 lemon+14 at 0,16
+  floor: poly 58,48 35,43 both concrete+10
+  lamp: box 20,5 lemon at 0,-34
+  rail: line 58,10 120,-40 steel 4 mirror
+  person: person cloth violet at 14,62 size .34
+overpass : scene "Flyover"
+  earth grass  horizon 40
+  road: poly -40,110 -14,30 14,30 40,110 asphalt
+  dash: box 3+i,10+i*3 white x 3 at 0,44+i*22 edge none
+  pillar: box 16,70 concrete at 74,18 mirror
+  deck: box 260,16 concrete+6 at 0,-22
+  rail: box 260,4 steel at 0,-40
+  post: box 3,16 steel x 13 step 21,0 at -126,-34 thick 1.2
+  truck: lorry at -56,-28 size 0.366
+  car: motorcar amber at 66,-28 size .36
+  sign: box 40,16 blue round 2 at 0,-10
+    arrow: arrow white len 14 w 4 turn -90 at 0,7 edge none
+bazaar : scene "Bazaar"
+  air sand  earth sandstone  horizon 34
+  arch: blob 26,0! 26,-60 0,-92 both sandstone-22 x 4 at -96+i*64,40 under ground
+  stall: group x 2 at -58+i*116,74
+    post: box 4,80 walnut x 2 step 84,0 at -42,-40
+    cloth: poly 50,-64 42,-82 both mix(crimson;teal;i)
+      mark stripes cream 6
+    table: box 96,24 oak at 0,-12
+    heap: poly 0,-20 11,0 both mix(amber;red;rnd(i)) x 4 at -36+i*24,-24
+  lamp: oval 7,10 amber x 3 at -20+i*20,-60+odd(i)*10
+  seller: person skin skin3 cloth white lower tan hairs hair_black at 0,74 size .36
+city-wall : scene "City walls"
+  house: house-small x 5 at -84+i*40,14-odd(i)*10 size 1 under ground
+  church: church-small at 20,10 size .8 under ground
+  wall: box 260,50 stone at 0,24
+    mark bricks stone-22 5
+  crown: battlement w 250 n 19 at 0,2
+  tower: tower w 34 len 84 at 84,52 mirror
+  gate-tower: tower w 50 len 74 at 0,52
+  gate: blob 14,0! 14,-26 0,-40 both coal at 0,52
+  road: poly 14,52 34,110 both sand
+grounds : view "Grounds"
+  frame-land: box 240,200 grass round 22
+  fence: box 200,160 none edge iron thick 4 round 6
+  gate: box 30,10 grass at -40,80 edge none
+  drive: line -40,100 -40,20 60,20 60,-40 sand 14
+  hall: box 70,40 roof_tile at -50,-40
+  hall: box 40,56 slate at 60,-46
+  hall: box 60,26 roof_tile at 50,52
+  ridge: line -85,-40 -15,-40 roof_tile-30 2
+  ridge: line 60,-74 60,-18 slate-30 2
+  tree: oval 9 foliage scallop 2,9 x 8 at -84+mod(i;4)*18,44+floor(i/4)*20
+capital-city : scene "Capital city"
+  far: tower-far slate+24 w 20 high 30+40*rnd(i+3) x 12 at -112+i*20,44 under ground
+  parliament: portico w 96 n 6 len 42 at 0,62
+  wing: building wide 62 high 40 floors 2 bays 5 wall marble-6 at 78,62 mirror
+    no door
+    roof: roof-flat w 62 at 0,-40
+  hall: box 92,46 marble-16 at 0,38 under parliament
+  dome: roof-dome w 46 rise 34 at 0,8 under parliament
+  drum: box 44,14 marble at 0,12 under parliament
+  flag: flag red len 30 at 86,18
+  star: star 12 gold at -88,-74
+  lawn: poly 16,62 40,110 both sand
+neighbouring-country : two-countries "Neighbouring country"
+  @show neighbour neighbour-house
+# ---- where one eats and drinks
+restaurant : shopfront "Restaurant"
+  wide 150 trade wine wall cream
+  display at -34,-27
+  display-frame at -34,-27
+  sign: box 130,17 wine round 2 at 0,-64
+  fork: group at -8,-64
+    line 0,7 0,-7 silver 2
+    line -3,-7 -3,-3 0,0 3,-3 3,-7 silver 1.6
+  knife: line 0,7 0,-7 silver 3 at 8,-64
+  awning at 0,-55 size 1.2,1
+  door at 50,0
+  table: group x 2 at -58+i*36,6
+    cloth: poly 10,-20 13,-8 both white
+    leg: box 3,10 iron at 0,-5 behind
+    glass: line 0,-20 0,-28 sky 3
+  plant: planter w 20 bloom red at 80,2 size .9
+cafe : shopfront "Café"
+  trade forest wall amber+20
+  sign: none
+  cup: group at 0,-88
+    plate: oval 30 forest
+    cup: cup-far size 2 at 0,12
+    steam: line 0,0 -4,-5 2,-10 -2,-15 white 2.4 x 2 step 8,0 at -4,-13
+  windows if 0
+  parasol: parasol green at -84,8 size .95
+  table: table w 32 high 26 iron at -84,8
+  chair: chair-side at -112,8 size .75
+  cup2: cup-far at -84,-21
+ice-cream-parlour : shopfront "Ice cream parlour"
+  trade rose stripe white wall mint+10
+  sign: none
+  windows if 0
+  cone: group at 0,-66
+    waffle: poly 0,4 13,-26 -13,-26 caramel
+      mark mesh caramel-25 4
+    scoop: oval 11 mix(rose;chocolate;i) x 2 at -7+i*14,-32
+    scoop: oval 11 cream at 0,-44
+    cherry: oval 4 red at 0,-56
+pub : shopfront "Pub"
+  trade forest wall walnut+20 roofs slate awn 0
+  sign: box 108,15 forest round 2 at 0,-63
+  mark stripe: box 100,9 none edge gold thick 1.4 on sign
+  barrel: group at 76,0
+    body: blob 0,-34 13,-32 16,-17 13,0 0,0 both oak
+    hoop: line -14,-25 14,-25 iron 2.6
+    hoop: line -14,-8 14,-8 iron 2.6
+  bracket: limb 60,-88 88,-88 iron 3
+  board: box 26,28 cream round 3 at 78,-70
+  beer: beer-mug at 77,-60 size .8
+  hanging: planter w 26 bloom rose at -22,-6 size .9
+inn : building "Inn"
+  wide 140 high 80 floors 2 bays 5 rise 40 wall white
+  mark beam: line -80,-40 80,-40 walnut 5 on walls
+  mark beam: line (i-2.5)*28,0 (i-2.5)*28,-80 walnut 4 x 6 on walls
+  mark brace: line -70,-78 -42,-42 walnut 4 mirror on walls
+  chimney: chimney at 40,-108 behind
+  bracket: limb 68,-66 104,-66 iron 3
+  board: box 32,30 oak round 3 at 90,-46
+  beer: beer-mug at 89,-36 size .85
+  bench: park-bench at -48,6 size .7
+bar : room "Bar"
+  paint indigo-10  boards walnut  floor 56
+  shelf: box 190,5 oak x 2 at 0,-48+i*38
+  bottle: group x 16 at -85+mod(i;8)*24,-51+floor(i/8)*38
+    neck: box 4,10 mix(bottle;amber;rnd(i)) at 0,-24
+    body: box 9,20 mix(bottle;amber;rnd(i)) round 2 at 0,-10
+  lamp: pendant red at -60+i*60,-100 x 3 drop 8 size .8
+  barman: person cloth white hairs hair_black skin skin4 at 0,76 size .56
+    top: jacket black
+    arm-r raise 30 bend 40
+  counter: box 260,46 walnut at 0,58
+    mark planks walnut-14 12
+  counter-top: box 260,8 mahogany+12 at 0,33
+  beer: beer-mug at 50,29
+  cocktail: group at -52,29
+    glass: poly -11,-26 11,-26 0,-12 rose
+    stem: line 0,-12 0,0 ice 2.4
+    base: line -6,0 6,0 ice 2.4
+    olive: oval 3 lime at 5,-26
+  stool: group x 4 at -84+i*56,100
+    leg: limb 0,-26 0,4 iron 5
+    seat: box 28,8 crimson round 4 at 0,-30
+# ---- zoo, halls, baths
+zoo : scene "Zoo"
+  tree: tree-round at -96,44 size 1.4
+  tree: tree-palm at 104,46 size .8
+  arch: blob 80,0! 80,-46 0,-78 -80,-46 -80,0! -64,0! -60,-34 0,-58 60,-34 64,0! forest at 0,66
+  sign: text "ZOO" 34 lemon bold at -10,0
+  giraffe: group at 56,66
+    neck: limb 4,0 0,-60 6,-96 amber 13
+      mark spots brown 7 2.4
+    head: blob -4,-98 8,-104 26,-96 26,-90 6,-88 amber
+    horn: line 2,-102 0,-112 brown 3
+    eye: oval 1.8 black at 10,-97
+  elephant: group at -34,66
+    ear: oval 13,16 grey-10 at 15,-36 mirror
+    trunk: limb 0,-34,13 0,-10,8 6,-4,6 grey
+    head: oval 15,17 grey at 0,-38
+    eye: oval 1.8 black at 6,-40 mirror
+  hedge: box 200,24 foliage scallop 3,26 at 0,72
+aquarium : room "Aquarium"
+  paint navy  boards slate-10  floor 66
+  tank: view at 0,-14
+    glass: box 206,120 sea+18 round 8
+    sand: blob -110,42! -40,36 40,44 110,38! 110,70! -110,70! sand
+    weed: limb 0,0,3 -6,-20,8 4,-40,7 -2,-60,2 leaf x 4 at -88+i*56,48
+    fish: fish-far color mix(orange;lemon;rnd(i)) x 5 at -70+i*36,-34+mod(i*2;5)*14 size 0.905
+    fish: fish-far violet flip at 56,-40 size 1.5
+    bubble: oval 3 ice x 5 at 80,-46+i*15 thick 1.2
+  watcher: group at -44,104
+    body: blob 0,-34 15,-30 20,0! both red
+    hair: oval 13,14 hair_brown at 0,-46
+  watcher: group at 44,104
+    body: blob 0,-42 17,-37 23,0! both teal
+    hair: oval 14,15 hair_black at 0,-56
+arena : scene "Arena"
+  earth sandstone  horizon 0
+  wall: fused
+    foot: oval 108,24 sandstone+4 at 0,58
+    body: box 216,82 sandstone+4 at 0,17
+    rim: oval 108,24 sandstone+4 at 0,-24
+  arch: blob 9,0! 9,-14 0,-22 both coal x 7 at (i-3)*29,70-abs(i-3)*abs(i-3)*1.7 size 1-abs(i-3)*.09,1
+  arch: blob 9,0! 9,-14 0,-22 both coal x 7 at (i-3)*29,34-abs(i-3)*abs(i-3)*1.7 size 1-abs(i-3)*.09,1
+  ledge: arc 107,24 180 0 sandstone-24 3 at 0,18
+  seats: oval 100,19 sandstone-22 at 0,-25
+  row: oval 86-i*14,16-i*3 sandstone-12+i*10 x 3 at 0,-23+i
+  sand: oval 46,7 sand at 0,-20
+hall : building "Hall"
+  wide 170 high 60 bays 3 wall steel+14 roofs slate
+  roof: blob 90,2! 60,-24 0,-36 both slate
+  mark planks steel-6 14 on walls
+  windows if 0
+  window-row: box 24,14 sky x 5 step 32,0 at -64,-44
+  door: box 56,34 blue at 0,-17
+    mark bands blue-20 6 .2
+warehouse : hall "Warehouse"
+  stack: group x 3 at 78+mod(i;2)*28,-floor(i/2)*24
+    box: box 26,22 card at 0,-11
+    tape: box 6,22 card+20 at 0,-11 edge none
+  forklift: group at -82,0
+    mast: box 5,56 iron at 16,-30
+    fork: box 28,4 steel at 30,-8
+    load: box 24,22 card at 32,-21
+    body: poly -20,-8 -20,-26 10,-26 14,-8 amber
+    cage: line -14,-26 -10,-54 10,-54 12,-26 iron 3
+    wheel: wheel r 7 at 11,-7 mirror
+brewery : building "Brewery"
+  wide 120 high 70 floors 2 bays 5 wall brick roofs slate
+  mark bricks brick+20 10 on walls
+  stack: poly 6,-120 9,0 both brick-8 at 48,-20 behind
+  smoke: line 0,0 6,-8 -2,-16 8,-26 smoke 4 at 48,-144
+  kettle: group at 92,0
+    leg: box 5,14 iron at 12,-7 mirror
+    body: blob 0,-70 12,-58 24,-46 24,-20 12,-10 both copper shine
+    pipe: limb 0,-68 0,-82 -30,-82 copper-10 6
+  sign: oval 17 cream at 0,-84
+  beer: beer-mug at -1,-75 size .8
+concert-hall : auditorium "Concert hall"
+  piano: group at 34,16
+    body: poly -30,-30 26,-30 26,-20 -30,-20 black
+    lid: poly -26,-30 28,-58 30,-30 black+16
+    key: box 14,3 white at -34,-24
+    leg: line 0,-20 0,0 black 3 x 3 step 24,0 at -24,0
+  singer: person hairs hair_black skin skin4 at -34,18 size .4
+    legs: gown crimson
+    top: dress crimson
+    arm-r raise 60 bend 30
+    arm-l raise 60 bend 30
+assembly-hall : auditorium "Assembly hall"
+  cloth blue
+  desk: box 26,34 oak at 0,0
+  speaker: person skin skin2 cloth navy hairs hair_grey at 0,14 size .42 under desk
+    top: jacket navy
+  mic: line 6,-16 2,-26 iron 2
+  flag: flag red len 60 at 50,16 size .8
+sauna : room "Sauna"
+  paint pine  boards pine-20  floor 60
+  mark bands pine-22 11 .1 on frame
+  lamp: box 24,14 amber round 4 at -80,-70
+  bench: box 170,10 oak x 2 at -34,16+i*24
+  leg: box 8,32 oak-14 x 4 at -108+i*48,61
+  man: bather skin skin1 trunks white at -60,50 size .5
+    legs: legs-sitting skin1 skin1
+  woman: bather skin skin3 trunks white hairs hair_black at 0,50 size .5
+    hair: hair-bun hair_black
+    legs: legs-sitting skin3 skin3
+    towel: poly 25,-138 22,-86 both white
+  stove: box 46,46 iron at 88,56
+    mark bars: stripes iron-20 5
+  stone: oval 8 grey+rnd(i;-16;10) x 6 at 72+mod(i;4)*11+floor(i/4)*10,29-floor(i/4)*9
+  steam: line 0,0 -6,-12 6,-24 -4,-38 white 4 x 3 at 74+i*15,8
+  bucket: poly 13,-18 10,0 both oak+12 at 44,92
+indoor-pool : room "Indoor pool"
+  paint sky+24  boards sky+14  floor 10  joints 0
+  mark mesh-square sky 12 on ground
+  window: window-big w 60 h 60 x 3 at -78+i*78,-48
+  pool: poly -76,32 76,32 124,104 -124,104 water+6
+  lane: line -38+i*38,33 -62+i*62,104 mix(red;white;.3) 4 x 3
+  waves: waves white 3 at 0,58
+  swimmer: group at -44,72
+    arm: limb -8,0 -20,-12 -32,-2 skin2 6
+    cap: oval 9 red at 0,0
+    face: sector 9 180 0 skin2
+    splash: line -12,4 0,8 14,4 white 3
+  block: box 20,12 white x 3 at -52+i*52,24
+  ladder: limb 100,60 100,34 112,34 112,48 chrome 4
+outdoor-pool : scene "Outdoor pool"
+  sun: sun at -84,-62
+  tree: tree-round at 92,30 size 1.1
+  pool: blob -104,66 -60,46 40,44 104,62 90,90 -70,96 water+6 edge ice thick 7
+  waves: waves white 2 at 0,64
+  tower: limb 70,58 70,-8 steel 6
+  tower: limb 84,58 84,-8 steel 6
+  board: box 60,6 sky at 56,-12
+  diver: person skin skin3 at 38,-15 size .28
+    legs: bare-legs
+    top: bare-chest
+    neckline: none
+  ring: ring 13,7 red at -20,72 size 1,.5
+  parasol: parasol amber at -90,56 size .8
+  lounger: limb -76,56 -46,56 -34,46 white 5
+artist-studio : room "Artist's studio"
+  paint white-4  boards pine
+  window: window-big w 80 h 80 at -62,-34
+  easel: group at 26,86
+    leg: limb 0,-124 -26,0 oak 5
+    leg: limb 0,-124 26,0 oak 5
+    canvas: box 62,56 paper at 0,-76
+      mark sky: box 70,30 sky+10 at 0,-22
+      mark sun: oval 8 amber at 12,-12
+      mark hill: oval 30,18 leaf at -8,26
+    ledge: box 70,5 oak at 0,-46
+  painter: person hairs hair_red cloth blue at 84,94 size .66
+    hair: hair-bun hair_red
+    over: apron cream
+    arm-l raise 55 bend -20
+      hand.brush: limb 0,8,3 0,34,5 oak
+  pot: poly 9,-16 7,0 both tin at -40,88
+  brush: line 0,-14 -4+i*4,-34 oak 3 x 3 at -40,88
+  blot: oval 7,3 mix(red;blue;i/3) x 4 at -84+i*20,72+odd(i)*8 edge none
+law-office : room "Law firm"
+  paint forest+34  boards walnut
+  shelf: bookshelf at -76,48 size 1.2
+  shelf: bookshelf at 76,48 size 1.2
+  scales: beam-scale at 0,-58 size 0.528
+  lawyer: person cloth black lower black hairs hair_black skin skin4 at 0,84 size .62
+    top: jacket black
+    hair: hair-bob hair_black
+  desk: box 130,36 mahogany at 0,76
+  desk-top: box 142,7 mahogany+10 at 0,56
+  paper: box 26,5 paper x 3 step 0,-4 at 40,50
+police-station : building "Police station"
+  wide 130 high 84 floors 2 bays 5 wall white roofs slate
+  mark band: box 160,10 blue at 0,-43 on walls
+  door leaf_c blue-10 size 1.1
+  sign: box 40,46 blue round 6 at 0,-104
+  star: star 15 5 .5 gold at 0,-104
+  lamp: oval 5,6 blue+20 at 20,-44 mirror
+  car: police-car-side at 118,6 size .56
+  @fit 1.05
+fire-station : building "Fire station"
+  wide 150 high 74 bays 1 wall brick roofs slate
+  mark bricks brick+20 10 on walls
+  windows if 0
+  door: box 58,54 red at 0,-27
+  opening: box 60,56 coal x 2 step 70,0 at -35,-28
+  engine: truck-front red at -35,0 size .5
+  shut: box 60,56 red at 35,-28
+    mark bands red-24 6 .15
+  bell-tower: box 26,130 brick-6 at 90,-65
+  tower-roof: roof-hip w 26 rise 16 at 90,-130 eaves 4 roofs slate
+  tower-window: window x 2 step 0,-40 at 90,-50
+  helmet: group at 0,-88
+    badge: box 34,24 white round 4
+    flame: leaf 19,12 flame turn -90 at 0,10
+# ---- towers, castles, great houses
+tower-old : tower "Tower"
+  @stand
+  w 50 len 150 wall sandstone
+  slit: box 6,20 coal round 3 x 3 step 0,-40 at 0,-40
+  door: blob 10,0! 10,-18 0,-27 both walnut
+  flag: flag red len 34 at 0,-156
+palace : scene "Palace"
+  earth sandstone+10  horizon 36
+  wing: building wide 84 high 62 floors 2 bays 5 wall amber+22 roofs slate at 74,44 mirror
+    no door
+    roof: roof-flat w 84 stone white at 0,-62
+  hall: building wide 70 high 78 floors 2 bays 3 wall amber+18 at 0,44
+    roof: roof-dome w 60 rise 36 at 0,-80
+    door leaf_c white size 1.2
+  urn: oval 3,4 white x 8 at -110+i*18+floor(i/4)*94,-26
+  basin: oval 50,11 white at 0,78
+  water: oval 45,8 water at 0,77
+  jet: line 0,76 -4,44 -20,62 white 3 mirror
+  hedge: box 40,14 foliage round 4 at 88,76 mirror
+castle : castle "Castle"
+  @stand
+fortress : scene "Fortress"
+  earth moss  horizon 60
+  rock: poly -130,70 -90,10 90,10 130,70 stone-18 rough 3,40 under ground
+  wall: poly 104,20 90,-26 both sandstone-4
+    mark bricks sandstone-24 7
+  top: battlement sandstone-4 w 184 n 11 at 0,-26
+  corner: poly 122,66 126,20 104,-36 76,-36 88,20 86,66 sandstone+4 mirror
+  gate: blob 12,0! 12,-20 0,-30 both coal at 0,20
+  cannon: group x 2 at -46+i*92,-30
+    barrel: limb 0,-6 20,-12 iron 8
+    wheel: oval 6 walnut
+  keep: box 60,34 sandstone+8 at 0,-56 behind
+  keep-top: battlement sandstone+8 w 62 n 5 at 0,-72
+  flag: flag blue len 26 at 0,-74 size .8
+drawbridge : castle "Drawbridge"
+  @show drawbridge chain
+  @zoom 3
+cathedral : cathedral "Cathedral"
+  @stand
+minaret : group "Minaret"
+  @stand
+  base: box 44,40 limestone at 0,-20
+  door: blob 8,0! 8,-16 0,-26 both walnut
+  shaft: poly 11,-150 14,-40 both limestone+6 shaded
+    mark ring: box 60,4 limestone-20 x 3 step 0,-34 at 0,-60
+  gallery: balcony sandstone w 40 at 0,-110
+  gallery2: balcony sandstone w 34 at 0,-150
+  top: box 16,24 limestone+6 at 0,-162
+  roof: poly 0,-212 12,-174 both slate
+  crescent: crescent 6 .35 gold at 0,-220 turn -40
+  mosque: group at 74,0
+    hall: box 88,54 limestone at 0,-27
+    dome: roof-dome teal w 70 rise 40 at 0,-54
+    window: blob 7,0! 7,-16 0,-24 both sky x 3 step 26,0 at -26,-10
+skyscraper : group "Skyscraper"
+  @stand
+  body: poly 26,0 26,-140 18,-150 18,-196 9,-206 9,-226 both sky-24
+    mark floor: line -40,0 40,0 sky-44 1.6 x 24 step 0,-9 at 0,-6
+    mark glass: line i*9-18,0 i*9-18,-230 sky+14 2 x 5
+    mark side: box 14,240 sky-40 at 24,-110 fade .25
+  spike: limb 0,-226,4 0,-262,1.4 steel
+  low: building wide 34 high 40 floors 3 bays 3 at -52,0
+    no door
+    roof: roof-flat w 34 at 0,-40
+  low: building wide 34 high 54 floors 4 bays 3 wall rose+16 at 52,0
+    no door
+    roof: roof-flat w 34 at 0,-54
+town-hall : building "Town hall"
+  wide 150 high 80 floors 2 bays 5 rise 36 wall sandstone+8
+  tower: box 32,140 sandstone at 0,-70 under door
+  clock: oval 12 cream at 0,-124
+  hand: line 0,-132 0,-124 6,-120 black 2
+  spire: poly 0,-196 21,-138 both verdigris
+  ball: oval 3 gold at 0,-198
+  arch: poly 0,-52 16,-42 16,-38 -16,-38 -16,-42 sandstone-14
+  flag: flag red len 40 at 60,-108 size .8
+  door size 1.05
+ruin : scene "Ruin"
+  hill: hill grass-10 at 0,60 size 2.2 under ground
+  wall: poly -86,60 -86,-20 -74,-34 -62,-22 -52,-44 -44,-10 -26,2 -20,24 -6,30 -6,60 stone
+    mark bricks stone-22 8
+  window: blob 9,0! 9,-14 0,-24 both day at -62,14
+  tower: poly 30,60 30,-50 40,-40 48,-62 58,-50 66,-28 76,-22 78,60 stone-6
+    mark bricks stone-26 10
+  gap: blob 9,0! 9,-14 0,-24 both day at 52,10
+  stone: box 16,11 stone x 5 at -10+i*16,72+odd(i)*12 turn i*24
+  ivy: leaf 12,9 foliage x 9 at 34+rnd(i)*10,-24+i*9 turn 60+i*30 thick 1.2
+dome : group "Dome"
+  @stand
+  dome: roof-dome w 120 rise 84 at 0,-60
+  drum: box 110,36 marble at 0,-42
+  window: blob 6,0! 6,-14 0,-20 both sky x 6 step 17,0 at -42,-32
+  base: box 134,12 marble-10 at 0,-18
+  hall: box 150,14 marble at 0,-7
+crematorium : building "Crematorium"
+  wide 130 high 50 bays 3 wall limestone roofs slate
+  roof: roof-flat w 130 at 0,-50
+  portico: pediment w 56 at 0,-56
+  stack: poly 8,-120 11,-50 both brick at 46,0 behind
+  smoke: line 46,-124 52,-134 44,-144 54,-156 smoke 4
+  urn: group at 92,0
+    foot: box 12,4 slate at 0,-2
+    body: blob 9,-34! 15,-24 6,-5 both slate shine
+    lid: sector 9 180 180 slate+14 at 0,-34
+  door leaf_c walnut
+  cypress: leaf 60,16 conifer fat .3 turn -90 at -86,0
+maze : view "Maze"
+  frame: box 240,200 sand round 22
+  hedge: ring 90-i*22,82-i*22 foliage x 4 edge foliage-24
+  gap: box 14,14 sand x 4 at 86*cos(i*130+90)*(1-i*.255),86*sin(i*130+90)*(1-i*.255) edge none
+  bar: box 16,9 foliage x 4 at 75*cos(i*100+20)*(1-i*.3),75*sin(i*100+20)*(1-i*.3) turn i*100+20
+  goal: star 9 gold
+court-house : portico "Courthouse"
+  @stand
+  w 140 len 62 n 6 rise 34 stone limestone+8
+  hall: box 130,64 limestone-14 at 0,-32 behind
+  steps: steps n 3 w 152 limestone-14
+  scales: beam-scale at 0,-82 size .26
+  door: door walnut size 1.25 at 0,-5 under column
+# ---- building and pulling down
+building : building "Building"
+  wide 130 high 110 floors 4 bays 5 wall sandstone+14
+  roof: roof-flat w 130 at 0,-110
+  door: door blue size .85
+  mark band: box 160,4 sandstone-8 at 0,-28 on walls
+construction-site : scene "Building site"
+  earth sand-16  horizon 40
+  crane: crane-tower at -74,64 size .95
+  floor: box 96,6 concrete x 4 at 50,60-i*30
+  pillar: box 6,26 concrete-10 x 12 at 12+mod(i;4)*26,46-floor(i/4)*30
+  rebar: line 0,0 0,-14 rust 2 x 8 at 8+i*12,-32
+  heap: blob -30,0! -16,-14 0,-22 14,-12 30,0! sand-4 at -30,92
+  mixer: group at 60,96
+    drum: blob -12,-30! 10,-36 18,-22 8,-8 -8,-8 amber
+    leg: line -10,0 0,-14 12,0 iron 3
+  worker: person cloth amber lower denim at 14,96 size .3
+    hat: hard-hat at 0,-151
+    over: vest
+new-building : building "New building"
+  wide 110 high 66 floors 2 bays 3 rise 30 wall white roofs slate frames slate
+  scaffold: scaffold w 60 high 62 at 34,0
+  crane: crane-tower at -84,0 size .8 behind
+  mound: blob -20,0! -8,-10 4,-14 20,0! sand at -76,4
+renovation : building "Renovation"
+  wide 130 high 84 floors 2 bays 5 wall amber+20
+  old: box 66,82 grey+16 at -32,-42 under windows
+    mark crack: line -8,-40 0,-24 -10,-10 -2,8 grey-20 1.6
+    mark crack: line 18,38 12,20 22,6 grey-20 1.6
+    mark patch: blob -26,10 -14,4 -8,14 -18,24 brick
+  scaffold: scaffold w 62 high 90 at -32,0
+  painter: person cloth white lower white at -22,-60 size .22
+    arm-r raise 120 bend 10
+      hand.roller: limb 0,0 0,30 iron 6
+    hat: flat-cap white at 0,-151
+demolition : scene "Demolition"
+  earth sand-20  horizon 44
+  house: group at 60,60
+    walls: poly -50,0 -44,-40 -32,-56 -36,-84 -18,-76 -12,-104 46,-104 46,0 brick+10
+      mark bricks brick-6 9
+    window: window x 4 at 4+mod(i;2)*26,-80+floor(i/2)*38 size 1.05
+  digger: group at -66,62
+    track: box 60,16 iron round 8 at 0,-8
+    wheel: oval 5 steel x 3 step 18,0 at -18,-8
+    body: box 48,24 amber round 3 at -4,-28
+    cab: box 24,28 amber round 3 at 4,-50
+    glass: box 16,18 sky at 6,-52
+    arm: limb 14,-36 42,-88 66,-72 amber-10 9
+    cable: line 66,-72 72,-44 iron 2
+    ball: oval 13 iron at 74,-34 shine
+  brick: box 13,8 brick x 9 at -6+i*9,74+mod(i*7;5)*5 turn i*40
+  dust: cloud sand+10 at 10,58 size .8
+annex : house-full "Annexe"
+  annex: group at 104,0
+    walls: box 66,46 white at 0,-23
+    roof: poly -34,-46 -34,-58 40,-48 40,-42 slate
+    window: box 38,26 sky at 2,-24
+    bar: line 2,-37 2,-11 white 2.4
+  @show annex
+building-plot : scene "Building plot"
+  house: house-small x 2 at -96+i*192,44 size 1.4 under ground
+  soil: poly -56,54 56,54 90,96 -90,96 soil+22
+  peg: box 4,18 red x 4 at (odd(i)*2-1)*(56+floor(i/2)*34),50+floor(i/2)*42
+  string: line -56,46! 56,46! 90,88! -90,88! -56,46! white 1.6
+  sign: group at 0,62
+    post: box 5,30 oak at 0,0
+    board: box 60,34 white at 0,-28
+    house: house-small roofs red at 0,-14 size .55
+building-materials : group "Building materials"
+  @stand
+  brick: box 26,13 brick x 12 at -74+mod(i;3)*28+odd(floor(i/3))*8,-7-floor(i/3)*14
+  sack: blob 32,-13 34,-4 30,0! both grey+20 x 3 at 34+odd(i)*4,-i*13
+  sack-top: box 26,9 blue round 2 x 3 at 34+odd(i)*4,-8-i*13 edge none
+  plank: box 120,8 pine x 3 at 0,6+i*8
+  pipe: ring 11,7 terracotta x 3 at 78+mod(i;2)*20+floor(i/2)*10,-10-floor(i/2)*18
+escalator : room "Escalator"
+  paint marble  boards marble-20  floor 74
+  body: poly -96,80 -70,80 74,-44 118,-44 118,-20 86,-20 -56,104 -96,104 steel
+  step: box 18,10 iron+6 x 11 at -72+i*14,70-i*12
+  glass: poly -100,72 -74,72 72,-52 118,-52 118,-86 66,-86 -82,38 -100,38 glass fade .3
+  handrail: limb -102,38 -82,38 66,-88 122,-88 black 7
+  person: person cloth red at -10,18 size .42 under glass
+  person: person cloth violet hairs hair_blond at 48,-32 size .42 under glass
+    hair: hair-long hair_blond
+    legs: skirt navy
+pedestrian-zone : street "Pedestrian zone"
+  earth sandstone+10
+  no road dash kerb
+  shop: shopfront trade red at -78,40 size .66
+  shop: shopfront trade teal at 2,40 size .66
+  shop: shopfront trade violet at 82,40 size .66
+  mark slab: mesh-square sandstone-8 9 on ground
+  person: person-far cloth mix(amber;teal;i) x 2 at -50+i*66,74 size .36
+  woman: person-far cloth rose skirt 1 skin skin4 hairs hair_black at -20,86 size .36
+  sign: group at 80,96
+    pole: box 5,60 steel at 0,-28
+    disc: oval 26 blue at 0,-76
+    sign-man: walker-sign at -7,-76
+    sign-child: walker-sign at 11,-71 size .72
+address : group "Address"
+  envelope: box 170,110 paper round 3
+  sender: line -74,-36 -34,-36 ink+30 2.4 x 2 step 0,9
+  line: line 0,0 70,0 ink 3 x 3 step 0,12 at 4,16
+  stamp: box 30,34 red at 62,-30 thick 1.6
+    mark star 9 5 .5 white
+pollution : scene "Pollution"
+  air smoke+20  earth mud  horizon 40
+  works: box 110,46 brick-10 at -20,24
+  saw-roof: poly 0,0 0,-20 27,0 slate x 4 at -74+i*27,2
+  stack: poly 7,-104 11,0 both brick x 3 at -60+i*38,2 behind
+  smoke: cloud x 3 at -46+i*42,-88-odd(i)*10 rain_cloud size 1+i*.25
+  pipe: limb 20,48 66,52 iron 13 flat
+  river: poly 40,110 58,58 88,58 130,90 130,110 moss-14
+  slick: oval 14,4 violet-20 x 2 at 82+i*14,80+i*16 edge none
+  fish: group at 60,96 flipv
+    fish-small: fish-far grey at 0,0 size 0.905
+smog : metropolis "Smog"
+  air sand-20
+  haze: box 260,100 smoke+14 x 2 at 0,-26+i*50 edge none fade .25
+  no car
+  car: motorcar grey at -20,94 size .24
+  puff: cloud smoke x 2 at -60+i*80,92 size .5
+recycling : group "Recycling"
+  @stand
+  bin: bin blue at -58,0
+  bin: bin amber at 0,0
+  bin: bin green at 58,0
+  paper: box 20,26 paper x 2 at -64+i*12,-78 turn -12+i*24
+  bottle: limb 58,-70,12 58,-90,11 58,-98,5 58,-106,5 bottle
+  can: box 13,22 red round 2 at -4,-78 turn 14
+  loop: arrow-round at 0,-134 size .5
+awning : shopfront "Awning"
+  trade forest
+  @show awning
+staff-canteen : room "Canteen at work"
+  paint sky+22  boards concrete
+  hatch: box 150,50 cream+4 at -30,-28
+  menu: box 60,14 navy round 2 at -30,-66
+  cook: person cloth white hairs hair_brown skin skin4 at -34,64 size .56
+    over: apron white
+    hat: beanie-cap white at 0,-151
+  bar: box 170,70 steel at -30,39
+  bar-top: box 178,7 steel+16 at -30,4
+  pot: pan at -84+i*92,2 x 2 size 1.3
+  tray-rail: line -116,18 56,18 iron 3
+  table: table w 100 high 30 white at 50,92
+  tray: box 40,4 amber round 2 at 50,58
+  soup: sector 9 180 0 white at 42,50 size 1,.8
+  cup: cup-far at 62,56
+  guest: person cloth lime hairs hair_black at 96,76 size .5 under table
+    tray: box 60,5 amber round 2 at 0,-100
+    arm-l: arm-carry at -21,-139 flip over tray
+    arm-r: arm-carry at 21,-139 over tray
+crypt : scene "Tomb"
+  earth grass-14  horizon 44
+  tomb: portico w 70 len 50 n 4 rise 20 limestone at 0,62
+    hall: box 62,50 limestone-16 at 0,-26 behind
+    gate: blob 11,0! 11,-24 0,-36 both iron at 0,-5
+    cross: line 0,0 0,-20 stone 5 at 0,-78
+    cross: line -7,-13 7,-13 stone 5 at 0,-78
+  cypress: leaf 70,18 conifer fat .3 turn -90 at 72,64 mirror
+  slab: blob 13,0! 13,-22 0,-32 both stone at 100,86 mirror
+fairground : scene "Fair"
+  air dusk+24  earth meadow  horizon 50
+  wheel: ring 38,34 blue at -76,0 under ground
+  spoke: line 0,0 34,0 steel 2 around 8 by 0,0 at -76,0 under ground
+  gondola: oval 5 amber around 8 by 37,0 at -76,0 under ground
+  carousel: group at 18,72
+    base: box 112,10 crimson round 3 at 0,-4
+    pole: line (i-2)*22,-8 (i-2)*22,-66 gold 3 x 5
+    horse: group x 4 at -34+i*23,-26-odd(i)*12
+      leg: line -6,0 -10,9 white 2.6
+      leg: line 6,0 11,8 white 2.6
+      body: blob -10,-6 0,-7 6,-8 11,-18 18,-12 12,-8 8,2 -9,2 mix(white;tan;odd(i))
+    roof: poly 0,-108 62,-64 both red
+      mark stripes white 7
+    flounce: oval 7,6 mix(red;white;odd(i)) x 9 at (i-4)*14,-62
+    flag: flag amber len 12 at 0,-106 size .7
+  stall: group at 96,84
+    table: box 40,20 oak at 0,-10
+    cloth: poly 24,-46 18,-58 both teal
+      mark stripes white 5
+    post: line 19,-46 19,-10 walnut 3 mirror
+  child: child cloth lime at -52,92 size .24
+  balloon: oval 7,9 red at -40,40
+  string: line -41,49 -45,72 grey 1.4
+walker-sign : group                                  # the white figure of a road sign, 34 high, its middle at the origin
+  with color white
+  head: oval 3.8 color at 0,-13 edge none
+  body: line 0,-7 0,3 color 6
+  arm: line -7,2 -2,-6 2,-6 7,1 color 2.8
+  leg: line -5,16 0,3 6,16 color 3.4

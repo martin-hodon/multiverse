@@ -1,0 +1,111 @@
+songbird-singing : songbird "Songbird"
+  coat brown  belly cream
+  neck 24,-16,40 34,-36,28
+  head turn -22
+  head.beak: beak len 15 deep 6 turn -14
+    under: blob -2,0! 8,4 13,10! -2,6! horn-14 thick 1.6
+  mark speckle: speckle brown-14 22 1.6 on trunk.belly
+  perch: branch
+  note: music-note x 2 at 70+i*22,-60-i*14 size .7-i*.12
+  @stand no
+
+chick : songbird "Chick"
+  coat yellow  belly yellow+30  legs orange  shank 14  fat 1.2  tilt 14
+  trunk 34,-14 34,14 4,28 -26,18 -36,-4 -20,-20 8,-24
+  neck 20,-14,34 26,-34,30
+  head r 19
+  head.beak: beak-cone len 10 deep 9 horn orange
+  wing len 34 deep 20
+  tail len 16 spread 30 by 9,0
+
+hen : fowl "Hen"
+  coat rust  belly rust+16
+
+hen-brood : group "Hen with chicks"
+  @stand
+  hen: hen
+  chick: chick x 3 at -40+i*46,30 size .34
+  chick2: chick at 78,31 size .34 flip
+
+gander : waterfowl "Gander"
+  coat white  belly grey+40  legs orange  shank 20
+  neck 30,-10,34 46,-40,18 46,-74,17
+  head r 12
+  head.beak len 22
+
+drake : waterfowl "Drake"
+  coat silver_grey  belly silver_grey+40
+  mark breast: blob 26,-40 60,-30 56,20 22,20 20,-6 brown on skin
+  head coat green-34
+  mark collar: line 28,-32 48,-24 white 4 on neck
+  wing.mark-speculum: box 12,20 blue at -34,2 turn 14
+  tail coat black
+  curl: line -44,-2 -50,-16 -40,-20 black 3.4
+
+goshawk : raptor "Hawk"
+  coat slate+6  belly white
+  mark bars: bands slate+20 9 .4 on trunk.belly
+  head.eye: eye-wide 4 orange
+  head
+    mark brow: line -6,-8 14,-7 white 3.4 on skull
+
+sea-eagle : raptor "Sea eagle"
+  coat brown-6  belly brown+6
+  head coat tan
+  neck brown+20
+  head.beak len 23 deep 17 horn yellow cere yellow-10
+  head.eye: eye-wide 4 amber+20
+  tail coat white
+
+
+barn-owl : owl-face "Barn owl"
+  coat amber+10  belly white  face white
+  disc: blob 0,-86! 24,-94 30,-114 14,-126 0,-116! face at 0,2 mirror
+  eye: eye 5.4 black at 13,-104 mirror
+  beak beige size .8
+  mark dots: speckle grey-20 24 1.4 on belly
+  perch: branch at 0,-7
+
+eagle-owl : owl-face "Eagle owl"
+  coat brown+14  belly tan  face tan+20  iris orange
+  tuft: leaf 30,13 brown at 16,-120 turn -52 mirror behind
+  mark streak: leaf 12,4 brown-20 x 15 at -18+mod(i;5)*9,-80+floor(i/5)*20 turn 90 on belly
+  mark speck: speckle brown-24 30 2 on body
+  perch: branch at 0,-7
+
+migration : scene "Migratory birds"
+  air dusk+20  earth forest-10  horizon 74
+  sun: sun at 62,-20 size 1.1
+  bird: flying-bird x 9 at -20+abs(i-4)*-20,-52+i*14 size .5
+flying-bird : group                                  # far off, seen from the side: neck stretched, wings up and down
+  with coat slate-30
+  wing: blob 6,0! -2,-22 -18,-34! -14,-14 -10,0! coat
+  body: limb -22,1,4 -4,0,12 14,-1,5 30,-1,4 38,0,1 coat
+  wing-near: blob 6,0! 0,14 -16,24! -14,8 -10,0! coat+10
+
+cock-male : cockerel "Male animal"
+  sign: male-female at 84,-66
+hen-female : hen "Female animal"
+  sign: male-female rose male 0 at 84,-66
+cockerel : fowl "Cockerel"
+  coat rust+6  belly black  tilt 34
+  neck 26,-18,46 44,-50,22
+  neck amber
+  head coat amber
+  head.crest high 14
+  head.wattle size 1.3
+  tail: tail-sickle
+  shank 26
+
+poultry : group "Poultry"
+  @stand
+  cockerel: cockerel
+  duck: drake at -62,22 size .62 flip
+  hen: hen at 70,20 size .7
+
+bird-blue : songbird "Bird"
+  coat blue  belly orange+16
+  head.beak: beak len 14 deep 8
+  mark bib: blob 30,-34 60,-34 60,4 10,6 26,-14 orange on skin
+  perch: branch
+  @stand no

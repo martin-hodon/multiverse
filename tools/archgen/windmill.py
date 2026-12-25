@@ -16,6 +16,7 @@ shaft and the runner four times as fast).
     python3 tools/archgen/windmill.py     # -> assets/architecture/windmill.json, assets/finishes/windmill.json
 """
 import json, math, os
+from kit import write_json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PI2 = 1.5707963
 ST = [(0.0, 3.6, 3.6), (3.6, 3.4, 3.35), (7.0, 3.0, 3.1)]   # each storey: its foot, height, outer radius
@@ -119,7 +120,7 @@ parts["windows"] = {"type": "marker", "role": "window", "at": windows, "data": {
 
 doc = {"name": "Windmill", "_about": "A TOWER WINDMILL of the Middle Ages, walkable: three storeys of round stone tower under the cap -- the meal floor (the meal chute into its bin, the flour sacked), the stone floor (bedstone and runner in the tun, the hopper on its horse fed from the bin above), the bin floor under the cap (the grain bin; overhead the windshaft and its brake wheel driving the wallower on the main shaft) -- steps winding up the wall through a hatch in each floor; the sail cross (items/components/windmill-sails) and the millwork turn with the wind.",
        "params": P, "parts": parts, "build": [n for n, d in parts.items() if d["type"] != "interior"], "walked": True}
-open(os.path.join(ROOT, "assets/architecture/windmill.json"), "w").write(json.dumps(doc, indent=1) + "\n")
+write_json("assets/architecture/windmill.json", doc)
 fin = {"name": "Windmill", "building": "architecture/windmill", "_about": "the windmill: limewashed rubble, a tiled cap, boarded floors, oak bins and chutes",
        "stone": {"color": "#cfc4ae", "accent": "#b8ab92", "pat": "ashlar"},
        "rules": [{"parts": "cap", "side": "out", "pattern": "roofs/fish scale", "palette": "tile-brown"},
@@ -128,5 +129,5 @@ fin = {"name": "Windmill", "building": "architecture/windmill", "_about": "the w
                  {"parts": "ground floor", "surface": "floor", "pattern": "floors/flagstones", "palette": "stone"},
                  {"surface": "wall", "side": "in", "pattern": "stone/plaster", "palette": "plaster-white"},
                  {"pattern": "stone/rubble", "palette": "limestone"}]}
-open(os.path.join(ROOT, "assets/finishes/windmill.json"), "w").write(json.dumps(fin, indent=1) + "\n")
+write_json("assets/finishes/windmill.json", fin)
 print("windmill:", len(parts), "parts; hatches", parts["stone floor ring"]["skip"], parts["bin floor ring"]["skip"])

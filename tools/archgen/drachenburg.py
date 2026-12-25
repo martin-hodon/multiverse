@@ -9,9 +9,10 @@
 # terrace); the Vorburg (the outer bailey, 95 m down the hill to the north-east) a plain gabled hall with its gate and dormers.
 # Not built: the interiors (the stair hall, the Nibelungen hall): the doors open on plain rooms.
 import os, json, math
-from historicism import write_components, comp, block, gable, gabled, storey_row, row, crest_rect, parapets, flight, place, POINTED, ROOT, r4
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n); return n
+from kit import parts_build, write_json
+from historicism import write_components, comp, block, gable, gabled, storey_row, row, crest_rect, parapets, flight, place, turret_at, POINTED, ROOT, r4
+from geom import wall_line, clip, inside
+parts, build, add = parts_build()
 
 G = 5.0                     # the terrace's top: the ground floor of every building on it
 YK = G + 13.0               # the main house's eaves
@@ -35,12 +36,6 @@ TP = [(-55.4, 13.7), (-50.8, 13.0), (-50.5, 15.0), (-49.6, 20.2), (-17.8, 14.5),
 
 def z_at(p, q, x):          # (where the terrace's edge p-q crosses x)
     return p[1] + (q[1] - p[1]) * (x - p[0]) / (q[0] - p[0])
-def inside(x, z, poly):     # (is (x, z) within the outline)
-    c = False
-    for i in range(len(poly)):
-        (x0, z0), (x1, z1) = poly[i], poly[i - 1]
-        if (z0 > z) != (z1 > z) and x < x0 + (x1 - x0) * (z - z0) / (z1 - z0): c = not c
-    return c
 
 # THE VENUSTERRASSE: the terrace's south end is a garden a flight LOWER than the rest (the 1887 plan: a walled garden
 # beyond the house's south front, the fountain in its middle, the Freitreppe up from it to the terrace). Its frame is its
@@ -54,16 +49,6 @@ GC = (GX, (z_at(TP[19], TP[20], GX) + z_at(TP[25], TP[24], GX)) / 2)
 gat = lambda u, v: (r4(GC[0] + gu[0] * u + gv[0] * v), r4(GC[1] + gu[1] * u + gv[1] * v))   # (garden frame -> x, z)
 gof = lambda p: ((p[0] - GC[0]) * gu[0] + (p[1] - GC[1]) * gu[1], (p[0] - GC[0]) * gv[0] + (p[1] - GC[1]) * gv[1])   # (x, z -> garden frame)
 GU0 = -13.5                 # the cut: the retaining wall's face, the Freitreppe's top
-def clip(poly, f):          # (Sutherland-Hodgman: the part of the outline where f >= 0, f linear)
-    out = []
-    for i in range(len(poly)):
-        p, q = poly[i - 1], poly[i]; fp, fq = f(p), f(q)
-        cut = lambda: (r4(p[0] + (q[0] - p[0]) * fp / (fp - fq)), r4(p[1] + (q[1] - p[1]) * fp / (fp - fq)))
-        if fq >= 0:
-            if fp < 0: out.append(cut())
-            out.append(q)
-        elif fp >= 0: out.append(cut())
-    return out
 TPU = clip(TP, lambda p: GU0 - gof(p)[0])
 TPL = clip(TP, lambda p: gof(p)[0] - GU0)
 k = next(i for i in range(len(TPL)) if abs(gof(TPL[i])[0] - GU0) < 1e-3 and abs(gof(TPL[(i + 1) % len(TPL)])[0] - GU0) < 1e-3)
@@ -120,10 +105,7 @@ GATE = parapets(add, "gatehouse battlements", [(GX0, GZ0), (GX1, GZ0), (GX1, GZ1
 
 # ---- THE TURRETS of the terrace's corners, from the ground below it (components/cone-turret): slate spikes, the cone
 # capR = R + corOut at its eave and 3 (on the house's towers 3.5) times that tall
-def turret(name, x, z, y, about, **p):
-    cr = p["R"] * 1.12
-    p.setdefault("capR", r4(cr)); p.setdefault("capRise", r4(cr * p.pop("_k", 3.0)))
-    add(name, comp("cone-turret", p, [[x, y, z, p.pop("_yaw", 0)]], _about=about))
+turret = lambda *a, **p: turret_at(add, *a, **p)
 turret("terrace turret north", TP[3][0], TP[3][1], 0, "the round turret on the terrace's north-west corner, from the slope below", R=2.1, H=G + 7.5, door="no")
 turret("terrace turret east", TP[41][0], TP[41][1], 0, "the round turret on the terrace's north-east corner", R=2.1, H=G + 6.5, door="no")
 turret("terrace turret south", 53.2, 1.6, 0, "the squat turret at the terrace's south end", R=1.8, H=G + 3.5, capR=2.2, capRise=2.2, door="no", capSides=12)
@@ -276,11 +258,10 @@ SLAB = 0.3
 def iwall(name, a, b, doors, about=None, y0=G, H=13.0, n=3, t=0.25, h=2.4):
     """an inner wall from a to b (x, z), its middle on that line, n storeys of H / n: a doorway `h` high at each
     distance along it from a in `doors`, on every storey"""
-    L = math.dist(a, b); dx, dz = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+    L, mx, mz, yaw = wall_line(a, b, t)     # (its thickness lies to the right of a-b: moved half back)
     ops = [DOOR(d - L / 2, h=h) for d in doors]
     tiers = [{"h": r4(H / n), "openings": ops} for _ in range(n - 1)] + [{"openings": ops}]
-    mx, mz = (a[0] + b[0]) / 2 - t / 2 * dz, (a[1] + b[1]) / 2 + t / 2 * dx     # (its thickness lies to the right of a-b: moved half back)
-    d = {"type": "wall", "width": r4(L), "height": H, "thickness": t, "tiers": tiers, "at": [[r4(mx), y0, r4(mz), r4(math.atan2(-dz, dx))]]}
+    d = {"type": "wall", "width": r4(L), "height": H, "thickness": t, "tiers": tiers, "at": [[r4(mx), y0, r4(mz), r4(yaw)]]}
     if about: d["_about"] = about
     return add(name, d)
 def slab(name, x0, x1, z0, z1, ks=(1, 2), about=None):
@@ -368,7 +349,7 @@ add("stags", comp("standing-stag", {"S": 1.05}, [[*gat(SU, sv * (FW / 2 + 1.0))[
 doc = {"name": "Schloss Drachenburg",
        "_about": "SCHLOSS DRACHENBURG over the Rhine at Königswinter (1882-84): a historicist castle-villa on its terrace -- the main house with its gable bay and rose, the loggia, the south front's porch, oriel and gable between two round towers with tall slate cones; the Hauptturm with its clock, gables, corner turrets and steep slate spire; the Kunsthalle with its rose gable and dome; the crenellated Nordturm; the crenellated terrace on its hillside with the round bastion, its flights and corner turrets. Plan from OpenStreetMap, heights from photographs (tools/archgen/drachenburg.py).",
        "params": {"detail": 4}, "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/drachenburg.json"), "w").write(json.dumps(doc, indent=2) + "\n")
+write_json("assets/architecture/drachenburg.json", doc, indent=2)
 
 import re
 DRESS = [n for n in parts if re.search(r" gable( pinnacles| finial)?$", n)] + ["loggia balustrade", "loggia balustrade ends"]
@@ -410,7 +391,7 @@ fin = {"name": "Schloss Drachenburg", "building": "architecture/drachenburg",
            {"surface": "floor", "pattern": "floors/flagstones", "palette": "sandstone"},
            {"surface": "wall", "side": "in", "pattern": "stone/plaster", "palette": "plaster-white"},
            {"surface": "wall", "pattern": "stone/banded ashlar", "palette": "drachenburg", "_about": "buff sandstone in courses, a red band now and then"}]}
-open(os.path.join(ROOT, "assets/finishes/drachenburg.json"), "w").write(json.dumps(fin, indent=2) + "\n")
+write_json("assets/finishes/drachenburg.json", fin, indent=2)
 
 if __name__ == "__main__":
     write_components()

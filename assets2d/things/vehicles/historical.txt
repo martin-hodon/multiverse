@@ -1,0 +1,349 @@
+# DRAWN, CARRIED AND ON RUNNERS. Kinds: road-coach, draught, coachman, runner-side, hood-fold, spoked
+
+wheel : spoked "Wagon wheel"
+  @note a big wooden wagon wheel standing upright: an iron tyre bolted round a jointed felloe, fourteen spokes, a turned hub
+  @3d items/components/cart-wheel
+  r 90  n 14
+  joint: line 71,0 84,0 wood-30 2 around 7 first 13 by 0,0
+  bolt: oval 2 steel around 14 by 85,0 thick 1
+
+# ---- four wheels
+carriage : road-coach "Carriage"
+  @note a closed brougham: a compact dark body with a bowed front window and a door, the coachman's box in front, small front wheels, lamps, shafts
+  @3d items/modern/carriages/brougham
+  @stand
+  spokes navy-10
+  body: group
+    box: blob -78,-46! -78,-116! 6,-116! 12,-96 14,-62! -4,-46! navy
+      mark line: box 200,3 gold at -30,-68
+    roof: box 92,8 navy-14 round 3 at -36,-119
+    pane: box 36,36 glass round 2 at -40,-90
+    front-pane: poly 0,-108 5,-108 10,-88 8,-72 0,-72 glass
+    step: limb 10,-58 30,-76 48,-54 navy-14 7
+    man: coachman at 34,-24 size .56
+    lamp: oval 5,7 lemon at 18,-94
+stagecoach : road-coach "Stagecoach"
+  @note a Concord stagecoach: an egg-shaped red body slung on leather braces, the driver up front, luggage on the roof rail, a leather boot behind
+  @3d items/modern/carriages/stagecoach
+  @stand
+  spokes amber
+  body: group
+    boot: poly -72,-102 -52,-106 -52,-62 -64,-56 leather-20
+    strap: limb -66,-44 -30,-36 20,-36 58,-48 leather 6
+    egg: blob -56,-110! 44,-110! 50,-84 38,-50 0,-42 -40,-46 -58,-70 crimson
+      mark line: blob -48,-60 0,-50 40,-60 42,-68 0,-56 -48,-68 gold
+    pane: box 22,24 glass round 3 x 3 at -36+i*32,-90
+    rail: box 100,10 none edge iron thick 2.6 at -6,-120
+    case: box 24,17 mix(leather;navy;odd(i)) round 3 x 3 at -36+i*27,-122
+    seat: poly 44,-104 66,-104 62,-78 50,-82 leather-20
+    man: coachman at 56,-60 size .56
+      trunk.hat: hat-side brown at 1,-58
+royal-coach : road-coach "State coach"
+  @note a gilded state coach: a curved gold body with red painted panels and big windows, a crown on the roof, slung on gilt braces between red-and-gold wheels
+  @stand
+  spokes red
+  body: group
+    brace: limb -72,-52 -78,-84 -58,-108 gold 7
+    brace: limb 72,-44 74,-80 52,-108 gold 7
+    box: blob -52,-112! 52,-112! 50,-80 36,-46! -36,-46! -50,-80 gold shaded
+    cornice: box 114,9 gold+14 round 3 at 0,-114
+    pane: box 25,24 glass round 3 at 33,-92 mirror
+    panel: blob -14,-12! 14,-12! 12,8 0,14 -10,10 crimson at 32,-64 mirror
+    door: box 32,62 gold+6 round 3 at 0,-76
+    door-pane: box 25,46 glass round 2 at 0,-82
+    crown: crown at 0,-93 size 0.881
+hearse : road-coach "Horse-drawn hearse"
+  @note a Victorian horse-drawn hearse: a black carriage with tall glass sides showing the coffin and flowers, black plumes and silver scrolls on the roof, the driver's box in front
+  @stand
+  spokes black+12
+  body: group
+    box: box 116,62 black+6 round 3 at -20,-82
+    window: box 98,46 glass round 2 at -20,-84
+    coffin: poly -62,-64 22,-64 26,-72 20,-78 -62,-78 walnut
+      mark line: box 120,3 brass at -20,-70
+    wreath: ring 12,5 leaf at -20,-88
+    flower: oval 3.4 white around 5 by 8.5,0 at -20,-88 thick 1
+    roof: box 128,9 black round 3 at -20,-118
+    scroll: oval 5 silver x 9 at -72+i*13,-125 under roof thick 1
+    plume: blob 0,0! -9,-18 -5,-38 0,-44 9,-30 6,-12 black x 2 at -76+i*112,-122
+    seat: poly 40,-90 62,-90 54,-58 40,-58 black
+    man: coachman whip 0 at 50,-44 size .56
+    lamp: oval 4,6 lemon at 36,-88
+covered-wagon : road-coach "Covered wagon"
+  @note a prairie schooner: a boat-shaped blue wagon box under a white canvas bonnet on hoops, red wheels, the tongue forward
+  @stand
+  spokes red
+  body: group
+    cover: blob -76,-78! -92,-132 -70,-146 0,-148 72,-146 94,-132 78,-78! cream shaded
+      mark hoop: line -42+i*32,-160 -38+i*28,-70 cream-24 2 x 4
+    hole: oval 7,17 walnut-20 at -80,-116
+    box: blob -84,-82! 0,-72 84,-82! 72,-42! -72,-42! blue shaded
+    chest: box 30,12 oak at 4,-54
+hay-wagon : road-coach "Hay wagon"
+  @note a four-wheeled farm wagon with ladder sides, piled high with hay, a pitchfork stuck in the load
+  @3d items/components/cart-large
+  @stand
+  spokes red
+  body: group
+    hay: blob -92,-70! -98,-110 -70,-142 0,-152 64,-144 92,-110 86,-70! straw-6 shaded
+      mark stalk: line 0,0 15,-7 straw-28 2 x 36 at -90+rnd(i)*166,-80-rnd(i+50)*62 turn rnd(i+9)*80-40
+    fork: fork-hay at 44,-138 turn 24 size .55
+    box: poly -88,-72 88,-72 76,-44 -76,-44 oak
+      mark planks oak-24 17
+    rail: box 186,8 oak-10 at 0,-73
+vardo : road-coach "Gypsy wagon"
+  @note a Romani vardo: a painted wooden living wagon, wider at the top, a curved roof with a stove pipe, carved scrolls, a porch and steps at the front, shafts
+  @stand
+  spokes amber
+  body: group
+    chimney: box 9,28 iron at 22,-150
+    chimney-cap: box 15,6 iron at 22,-164
+    wall: poly -78,-112 70,-112 56,-46 -64,-46 forest
+      mark planks forest-14 12
+    roof: blob -86,-110! -78,-126 0,-136 70,-126 80,-110! red
+    lantern: box 88,9 red-10 round 4 at -8,-137
+    sill: box 128,10 red at -4,-44
+    window: box 38,30 glass at -18,-86 edge white thick 3
+    shutter: box 9,32 red at -18,-86 by -25,0
+    shutter: box 9,32 red at 7,-86
+    door: box 18,54 red-6 round 2 at 48,-76
+    door-pane: box 10,16 glass at 48,-90
+    scroll: limb -64,-102 -54,-76 -62,-58 gold 3
+    step: box 24,5 oak x 3 at 86,-18-i*10
+# ---- two wheels, a horse or an ox
+gig : draught "Gig"
+  @note a gig: a light two-wheeled trap, a small seat over tall thin wheels, a curved dash, shafts to one horse
+  @3d items/modern/carriages/gig
+  @stand
+  cart: group
+    case: box 18,24 crimson-10 round 3 at -98,-86
+    seat: box 50,15 oak round 3 at -64,-78
+    foot: limb -46,-72 -28,-66 -20,-68 oak-10 6
+    dash: limb -30,-64 -18,-74 -14,-100 black 5
+    man: coachman cloth navy at -68,-40 size .54
+    wheel: spoked r 43 n 14 at -62,-43
+    rein: line -46,-92 14,-84 88,-74 black 1.6
+hansom-cab : draught "Hansom cab"
+  @note a hansom cab: the passenger box slung between two tall wheels, folding doors in front, the driver high up behind the roof, long shafts to the horse
+  @3d items/modern/carriages/hansom
+  @stand
+  coat walnut
+  cart: group
+    seat: poly -104,-112 -88,-112 -86,-74 -100,-74 black
+    man: coachman at -94,-74 size .52
+    box: blob -84,-44! -86,-124! -32,-124! -22,-92 -20,-44! navy-10 shaded
+    roof: box 66,8 black round 3 at -58,-127
+    pane: box 20,40 glass round 2 at -38,-96
+      mark glare white soft .25
+    lamp: oval 4,6 lemon at -22,-104
+    wheel: spoked r 43 n 14 wood black+14 at -68,-43
+    rein: line -72,-124 0,-96 88,-74 black 1.6
+chariot : draught "Chariot"
+  @note a two-wheeled war chariot: an open car with a high curved front on one axle, a charioteer, the pole to a horse
+  @stand
+  coat tan+10
+  cart: group
+    man: person-side cloth cream lower cream shoes leather at -64,-52 size .58
+      trunk.arm-near raise 58 bend 30
+      trunk.arm-far raise 66 bend 26
+      trunk.hat: helmet-crest at 1,-58
+    car: blob -98,-54! -98,-78 -64,-80 -40,-118! -28,-118 -30,-54! crimson shaded
+      mark rim: line -100,-78 -64,-82 -40,-120 gold 6
+      mark band: box 200,5 gold at -50,-62
+    wheel: spoked r 38 n 6 wood oak at -66,-38
+    rein: line -32,-120 20,-92 88,-74 black 1.6
+bullock-cart : draught "Bullock cart"
+  @note an Indian bullock cart: a slatted platform with a woven hood on two tall spoked wheels, the long pole yoked to a white humped zebu with painted horns
+  @stand
+  cart: group
+    hood: blob -108,-78! -108,-118 -94,-128 -38,-128 -24,-116 -24,-78! straw-10
+      mark checks straw-34 8
+    rail: box 100,6 oak at -58,-90
+    bed: timber -112,-68 -4,-62 wide 11
+    wheel: spoked r 40 n 12 at -62,-40
+  team.beast: bovine at 54,-48 size .68 coat cream
+    hump: oval 13,11 cream at 26,-34 behind
+    horn horn red-6 size 1.5
+  no collar girth
+  yoke: limb 73,-80 80,-56 oak 7
+roman-cart : draught "Ox cart"
+  @note a two-wheeled ox cart: a slatted box on solid plank wheels, sacks in it, its pole yoked to an ox
+  @3d items/components/cart-medium
+  @stand
+  cart: group
+    sack: blob -17,0! -18,-16 -7,-27 7,-27 18,-16 17,0! linen x 3 at -86+i*26,-86-odd(i)*4
+    box: poly -110,-94 -8,-94 -16,-56 -102,-56 oak shaded
+      mark board: line -120,-74 0,-74 oak-26 2.4
+      mark board: line -90+i*22,-100 -88+i*20,-50 oak-26 2 x 4
+    rail: box 108,8 oak-8 at -59,-94
+    wheel: oval 34 oak-8 at -62,-34
+    board: box 70,11 oak-16 at -62,-34
+    split: line -9,-32 -9,32 oak-30 2 x 2 step 18,0 at -62,-34
+    hub: oval 8 oak-30 at -62,-34
+  team.beast: bovine at 54,-48 size .68 coat grey-14
+    horn size 1.5
+  no collar girth
+  yoke: limb 73,-80 80,-56 oak 7
+travois : group "Travois"
+  @fit 1.12
+  @note a Plains travois: two long poles crossing over a horse's withers, their ends dragging behind on the ground, a bundle lashed on the frame between them
+  @stand
+  far: limb -88,-4 60,-100 walnut-14 6
+  horse: equine tan mane brown at 30,-67 size .8
+  bundle: blob -66,-26 -56,-54 -20,-66 2,-56 -10,-34 -46,-16 sand-10 shaded
+    mark lash: line -50+i*24,-70 -40+i*24,-10 crimson 3 x 2
+  near: limb -98,-2 66,-106 walnut 7
+  strap: limb 48,-116 58,-86 leather 5
+howdah : group "Howdah"
+  @note an elephant carrying a howdah: a railed seat with a gilt canopy on its back over a red and gold saddle cloth
+  @stand
+  beast: elephant-like at 0,-72
+  cloth: blob -34,-124! 30,-124! 34,-92 32,-70! -36,-70! crimson
+    mark line: box 100,5 gold at 0,-80
+  fringe: line 0,0 0,7 gold 3 x 12 at -33+i*6,-69
+  seat: box 58,26 amber round 2 at -2,-134
+    mark planks amber-24 7
+  base: box 62,9 crimson round 2 at -2,-122
+  post: box 5,44 gold at -28+i*52,-160 x 2
+  canopy: blob -36,-176! -28,-192 -2,-200 24,-192 32,-176! gold shaded
+  hem: box 72,7 crimson round 2 at -2,-177
+  knob: oval 4 gold at -2,-204
+# ---- drawn, pushed, pedalled by people
+rickshaw : group "Rickshaw"
+  @fit 1.12
+  @note a pulled rickshaw: a hooded seat over two tall thin wheels, long shafts forward to the puller who runs between them
+  @stand
+  man: runner-side cloth cream lower navy at 74,0 size .62
+    trunk.arm-near raise -14 bend 26
+    trunk.arm-far raise 6 bend 26
+    trunk.hat: head-wrap at 1,-58
+  shaft: limb -30,-46 76,-62 walnut 6
+  grip: limb 70,-61 82,-63 leather 8
+  hood: hood-fold navy-14 at -48,-66
+  seat: box 48,14 red round 4 at -42,-76
+  body: blob -70,-72! -18,-72! -14,-48 -64,-44! crimson-14
+  wheel: spoked r 36 n 14 wood black+14 at -46,-36
+cycle-rickshaw : group "Cycle rickshaw"
+  @fit 1.12
+  @note a cycle rickshaw: the bicycle front with the rider's saddle and handlebar, the passenger bench under a bright folding hood over the rear axle
+  @stand
+  back: bike-wheel r 25 at -48,-25
+  front: bike-wheel r 25 at 74,-25
+  frame: line -20,-26 26,-26 40,-66 60,-74 26,-26 forest+6 6
+  frame: line 40,-66 62,-68 forest+6 6
+  fork: line 74,-25 58,-82 forest+6 6
+  bars: line 58,-82 70,-90 78,-86 black 4
+  saddle: blob 26,-76 38,-80 52,-74 38,-70 brown
+  cog: oval 7 steel at 26,-26
+  crank: line 26,-26 34,-14 steel 3.4
+  hood: hood-fold red at -54,-88
+    mark stripe: line -8,4 -34+i*24,-94 mix(gold;green;i) 5 x 2 on shell
+  seat: box 44,15 amber round 4 at -52,-88
+  body: box 58,34 blue round 3 at -52,-60
+  rim: box 64,7 amber round 2 at -52,-78
+handcart : group "Barrow cart"
+  @fit 1.12
+  @note a street vendor's barrow: a wooden tray of fruit crates on two spoked wheels under a striped awning, the handles at the back
+  @3d items/components/cart-small
+  @stand
+  post: box 6,72 walnut at 60,-104 mirror
+  cloth: poly -66,-136 66,-136 78,-114 -78,-114 red
+    mark stripes white 7
+  crate: box 38,18 oak+8 x 3 at -42+i*42,-78
+  fruit: oval 6 mix(orange;red;rnd(i+1)) x 12 at -55+i*9+floor(i/4)*6,-90 under crate
+  tray: box 144,11 oak at 0,-64
+  handle: limb -72,-66 -100,-74 oak-10 7
+  leg: box 8,58 oak-10 at 66,-29
+  wheel: spoked r 30 n 10 at -14,-30
+sedan-chair : group "Sedan chair"
+  @fit 1.12
+  @note an 18th-century sedan chair: a tall lacquered box with a domed roof, windows and a front door, carried on two long poles
+  @stand
+  box: box 86,120 crimson-16 round 3 at 0,-68
+  foot: box 10,8 crimson-30 at 36,-4 mirror
+  pane: box 46,52 glass at -14,-98 edge gold thick 3
+  pane: box 16,52 glass at 30,-98 edge gold thick 3
+  door: box 52,44 none edge gold thick 2.4 at -14,-34
+  side: box 18,44 none edge gold thick 2.4 at 30,-34
+  roof: blob -46,-136! -38,-154 0,-164 38,-154 46,-136! crimson-20 shaded
+  cornice: box 100,8 gold round 2 at 0,-134
+  knob: oval 5 gold at 0,-168
+  pole: box 200,8 walnut round 4 at 0,-60
+palanquin : group "Palanquin"
+  @fit 1.12
+  @note an Indian palki: a low curtained litter with a gilt domed canopy, hung from a long arched pole for the bearers
+  @stand
+  leg: box 9,40 walnut at 52,-20 mirror
+  inside: box 104,60 cream at 0,-70
+  cushion: box 56,18 blue round 8 at 22,-54
+  drape: poly -52,-102 -10,-102 -28,-70 -26,-42 -52,-42 crimson
+    mark stripes crimson-20 5
+  drape: poly 52,-102 30,-102 46,-70 44,-42 52,-42 crimson
+  bed: box 118,12 crimson round 2 at 0,-40
+  hang: limb 40,-112 40,-144 black 5 mirror
+  dome: blob -56,-108! -46,-128 0,-142 46,-128 56,-108! gold shaded
+  hem: box 122,8 gold-10 round 2 at 0,-106
+  pole: limb -100,-118 -50,-138 0,-144 50,-138 100,-118 bamboo 10
+  end: oval 6 gold at 100,-118 mirror
+auto-rickshaw : group "Auto rickshaw"
+  @fit 1.12
+  @note a three-wheeled motor rickshaw: a green and yellow body with an open side, a canvas roof, one front wheel under the driver's cowl
+  @stand
+  body: blob -84,-20! -84,-92! -56,-92! -54,-60! 16,-60! 18,-106! 36,-106! 44,-66 74,-54 82,-28! 60,-20! green shaded
+    mark line: box 240,5 yellow at 0,-52
+  seat: blob -46,-60! -48,-86 -38,-88 -34,-68 8,-68 8,-60! black
+  steer: limb 10,-74 26,-66 black 5
+  pane: box 18,20 glass round 2 at -70,-78
+  windscreen: poly 22,-64 24,-104 34,-104 42,-64 glass round 2
+  post: limb 38,-98 46,-66 black 5
+  roof: blob -90,-92! -88,-122 -60,-134 30,-132 50,-118! 46,-104! -84,-90 yellow edge black thick 4 shaded
+  lamp: oval 6 lemon at 80,-56
+  guard: arc 21,21 160 -170 green-14 6 at 60,-17
+  wheel: wheel r 16 at -36,-16
+  wheel: wheel r 16 at 60,-16
+# ---- on snow and rails
+sleigh : group "Sleigh"
+  @fit 1.12
+  @note a horse sleigh: a curved red body with a swan-neck dash, a padded seat and a rug, on steel runners curling up at the front, shafts
+  snow: blob -420,-2! -200,-8 0,-3 200,-8 420,-2! 420,300! -420,300! snow beyond
+  runner: limb -88,-8 60,-8 84,-20 80,-52 64,-56 steel 8
+  leg: limb -40+i*42,-12 -40+i*42,-36 iron 7 x 3
+  shaft: limb 50,-20 98,-40 walnut 6
+  body: blob -86,-90! -70,-78 -40,-66 10,-60 44,-96 58,-112! 70,-108 50,-50 10,-32 -60,-36 -80,-58 red shaded
+    mark line: line -80,-60 -40,-46 20,-44 60,-104 gold 3
+  cushion: blob -78,-86 -66,-92 -52,-70 -64,-62 navy
+  rug: blob -62,-66 -30,-78 10,-66 16,-56 -20,-50 -60,-54 forest shaded
+  knob: oval 6 gold at 64,-110
+dog-sled : group "Dog sled"
+  @fit 1.12
+  @note a wooden basket sled with its driving bow and long runners, drawn over snow by a team of huskies on a gangline
+  snow: blob -420,0! -200,-6 0,-1 200,-6 420,0! 420,300! -420,300! snow beyond
+  line: line -40,-26 40,-46 116,-54 red 2.6
+  dog: dog-like grey-10 belly white size .8 at 14+i*62,-52 x 2
+    head.ear-far: ear-cat
+    collar: limb 22,-28 34,-10 red 6
+    strap: line 4,-28 10,14 red 6
+  rail: limb -96,-56 -74,-38 -44,-34 oak 5
+  body: blob -84,-30! -80,-48 -58,-56 -40,-44 -38,-28! blue
+  basket: box 48,8 oak at -62,-26
+  leg: line -80+i*18,-24 -80+i*18,-6 oak 4 x 3
+  runner: limb -100,-4 -46,-4 -30,-14 oak 5
+  man: person-side cloth red lower navy girth 1.2 at -100,0 size .62
+    trunk.arm-near raise 40 bend 20
+    trunk.arm-far raise 50 bend 10
+    trunk.hat: hat-fur brown+10 at 1,-58
+mine-cart : group "Mine cart"
+  @fit 1.12
+  @note a riveted steel mine tub on small flanged wheels on a narrow track, heaped with ore
+  @3d architecture/components/mine-cart
+  rails: rails-side
+  ore: blob -70,-100! -50,-116 -20,-124 20,-126 50,-116 70,-100! coal
+  lump: ngon 9 6 rust+10 x 4 at -42+i*28,-108-odd(i)*6 turn i*30
+  wheel: wheel r 15 hub iron at 34,-15 mirror
+  frame: box 96,9 iron at 0,-28
+  tub: poly -74,-98 74,-98 54,-32 -54,-32 rust-8 shaded
+    mark band: box 200,9 rust-20 at 0,-70
+  rim: box 156,10 rust-14 round 2 at 0,-98
+  rivet: oval 2 rust+24 x 9 at -60+i*15,-98 thick 1
+  buffer: box 12,8 iron at 96,-40 mirror round 2
+  arm: limb 60,-40 92,-40 iron 5 mirror behind

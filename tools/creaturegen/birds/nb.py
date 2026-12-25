@@ -310,6 +310,9 @@ def bird(name, about, L, colors, **kw):
     import nbwing
     info = nbwing.wing(d, sh, P, S, Tt, Hh, u, c)   # (the folded wing's tracts, and the rig that spreads them aloft)
     if callable(P.get("post")): sh += P["post"](B, M, R, u, sh)   # (shapes laid OVER the folded wing's roots: an owl's coverts)
+    if P.get("tailBone"):   # (2026-12-19: the tail's feathers hung on the `tail` bone, not the body -- aloft they trail with it, aimed
+        for s in sh:        #  straight back by FLIGHT, not left at the standing angle a PITCHed body tips up: a macaw's, a wren's cocked tail)
+            if s.get("type") == "feathers" and s.get("id", "").startswith("tail") and "bone" not in s: s["bone"] = "tail"
     nbwing.flight(d, P)
     print("  %s: span %.2f m, fold %.3f m, hidden: fold %.4f spread %.4f" % (name, info["span"], info["Lf"], info["hideFold"], info["hideSpread"]))
     sh.sort(key=lambda s: s.get("type") == "feathers")

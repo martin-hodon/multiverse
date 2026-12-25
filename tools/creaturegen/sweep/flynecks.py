@@ -29,6 +29,8 @@ FLY = {
                       flyRot={"neck": -69, "neck2": -12.5, "head": 63}),
     "crane":     dict(bones=["body", "neck", "neck2"], knotsAt=[0.025, 0.205], spread=1.2,
                       flyRot={"neck": -71.5, "neck2": -7.5, "head": 68.5}),
+    "crowned-crane": dict(bones=["body", "neck", "neck2"], knotsAt=[0.03, 0.27], spread=1.2,   # (2026-12-19: was neck -70 / head 70 by hand -- a U-sag)
+                      flyRot={"neck": -68, "neck2": -8, "head": 65.5}),
     "stork":     dict(bones=["body", "neck", "neck2"], knotsAt=[0.025, 0.24], spread=1.2,
                       flyRot={"neck": -66.5, "neck2": -9, "head": 72.5}),
     "flamingo":  dict(bones=["body", "neck", "neck2", "neck3"], knotsAt=[0.115, 0.21, 0.82], spread=1.2,

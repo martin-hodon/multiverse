@@ -10,10 +10,10 @@
 #   The SOSEI, the small fishing pavilion, stands on piles off the west end, half over the water.
 #   East is +x, south is +z. Numbers are worked here and written as numbers.
 import os, json, math
+from kit import parts_build
 import japanese as J
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 r4 = lambda v: round(v, 4)
 
 W1, L1 = 13.6, 10.9                      # the first and second storeys (five bays by four)

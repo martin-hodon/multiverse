@@ -2,6 +2,7 @@
 # iwans (the reveal of a 5m wall IS the recess), an `iwan` component closing each at the back; on its roof a drum,
 # the onion and four `chhatri`s; on the plinth's corners four `minaret`s.
 import os, json, math
+from kit import parts_build, write_json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 W, C, T, H = 56.9, 9.5, 5.0, 29.0          # the tomb: width, chamfer, wall (= iwan depth), height to the roof
 PL, PH = 95.0, 6.7                          # the plinth
@@ -11,8 +12,7 @@ small = {"w": 4.6, "s": 9.0}                # the flanks' iwans, two storeys
 cham = {"w": 6.0, "s": 9.0}                 # the chamfers' iwans, two storeys
 TIER = H / 2
 SPREAD = 0.3
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 iw = lambda o, sill: {"at": 0, "width": o["w"], "sill": sill, "springing": sill + o["s"], "head": {"profile": "pointed", "spread": SPREAD}}
 two = lambda o: [{"h": TIER, "openings": [iw(o, 0)]}, {"openings": [iw(o, 1.2)]}]
 add("plinth", {"type": "prism", "plan": {"rect": [PL, PL]}, "height": PH, "at": [[0, 0, 0, 0]], "_about": "the marble plinth, 95m square"})
@@ -119,4 +119,4 @@ add("minarets", {"type": "component", "use": "components/minaret", "params": {"h
 doc = {"name": "Taj Mahal",
   "_about": "THE TAJ MAHAL, Agra (1632-53), from components at its real size. On a 95m plinth, the tomb: walls 5m thick round a chamfered square 57m across (`enclosure`, its main faces SPLIT into flank, great iwan and flank), every iwan an opening whose reveal is the recess and whose pointed head is its vault, closed at the back by the `iwan` component; two storeys of smaller iwans on the flanks and the chamfers (the faces' TIERS). On the roof the parapet, the pishtaq frames rising over the great iwans, the drum and the onion dome with its finial, and four `chhatri`s; on the plinth's corners the four `minaret`s, each with three balconies and a chhatri of its own. What is drawn for this building alone is its plinth, its roof slab, the drum and the dome -- the rest is components.",
   "params": {"detail": 4}, "railing": {"type": "stone"}, "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/taj-mahal.json"), "w").write(json.dumps(doc, indent=2) + "\n")
+write_json("assets/architecture/taj-mahal.json", doc, indent=2)

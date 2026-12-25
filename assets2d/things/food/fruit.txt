@@ -1,0 +1,292 @@
+# FRUIT AND NUTS: one whole, often a cut one beside it
+almonds : lying "Almonds"
+  nut: almond-one at -2,-38 turn 14 size .95
+  nut: almond-one at -30,-6 turn 50 size .95
+  nut: almond-one at 28,-6 turn 118 size .95
+  nut: almond-one at -54,24 turn 66 size .95
+  nut: almond-one at 54,22 turn 46 size .95
+  nut: almond-one at 2,30 turn 98 size .95
+apple : fruit-stood "Apple"
+  @3d items/food/apple
+  body
+    mark light: leaf 62,18 color+20 at -30,24 turn -80
+apricot : fruit-stood "Apricot"
+  color orange+18  r 46
+  no leaf
+  body
+    mark cheek: oval 30,26 orange-8 at 28,-16 edge none
+    mark seam: line 0,-44 -10,0 0,46 orange-24 2.6
+  half: fruit-half orange-4 flesh amber+16 r 36 at 54,24
+    stone: leaf 36,25 brown at -18,0 turn 0 shaded
+      mark groove: line 0,0 36,0 brown-20 2
+avocado : lying "Avocado"
+  whole: pear-shape foliage-22 at -34,0 turn -8 size 1.05
+    body
+      mark grain: speckle foliage+6 40 1.6
+    stalk: box 7,12 bark at 0,-54
+  half: pear-shape foliage-20 at 40,8 turn 6
+    body
+      mark flesh: pear-shape lime+36 size .84 at 0,1
+        body
+          no light
+      mark stone: oval 20 brown+6 at 0,18 shaded shine
+pear : pear-shape "Pear"
+  @3d items/food/pear
+  @stand
+  color mix(lime;yellow;.35)
+  body
+    mark dot: speckle olive 12 1.6
+  stalk: limb 0,-50,5 5,-68,4 bark
+  leaf: leaf-simple len 40 w 20 stalk 4 at 4,-62 turn -24
+banana : lying "Banana"
+  finger: banana-one at 0,-10 turn -28 size 1.1
+  finger: banana-one at 2,2 turn -8 size 1.1
+  finger: banana-one at -4,14 turn 14 size 1.1
+  crown: limb -92,-42,11 -78,-24,17 -64,-8,24 olive+10
+banana-one : group                                   # its stalk end near -70,-10, curving to the right
+  body: limb -66,-8,9 -40,14,26 6,22,30 48,8,20 72,-14,7 yellow shaded
+    mark ridge: line -60,0 -10,18 40,8 70,-14 yellow-24 2
+  tip: oval 5 bark at 73,-16
+blackberries : lying "Blackberries"
+  leaf: leaf-simple len 56 w 30 at -30,-54 turn -150
+  berry: berry-many purple-30 at -34,0
+  berry: berry-many purple-30 at 36,8 size .92
+blueberries : lying "Blueberries"
+  berry: berry-star x 9 at mod(i*28;112)-56+floor(i/4)*14+floor(i/8)*28,30-floor(i/4)*26+floor(i/8)*0
+berry-star : group
+  ball: oval 18 mix(indigo;blue;.4)-8 shaded shine
+  star: star 6.5 5 .5 indigo-30 at 3,-5 thick 1
+cherries : lying "Cherries"
+  @3d items/food/cherries
+  stalk: line 0,-78 -20,-30 -34,16 leaf-10 4
+  stalk: line 0,-78 20,-30 36,20 leaf-10 4
+  leaf: leaf-simple len 46 w 24 stalk 0 at 0,-78 turn -18
+  cherry: fruit-round crimson r 30 tall .96 at -36,34
+    no leaf stalk
+  cherry: fruit-round crimson r 30 tall .96 at 36,38
+    no leaf stalk
+chestnuts : lying "Chestnuts"
+  burr: oval 58,54 olive+14 at 14,-26 teeth 13,28
+  lining: oval 40,30 cream at 14,-24
+  nut: chestnut-one at 14,-28 size .84
+  nut: chestnut-one at -42,34
+  nut: chestnut-one at 26,42
+chestnut-one : group
+  tuft: line 0,-30 (i-1)*4,-40 cream-14 2 x 3
+  body: blob 0,-32! 20,-20 38,8 30,24 0,27 both mahogany-8 shaded shine
+    mark base: blob -44,14 0,9 44,14 40,40 -40,40 tan+14
+coconut : lying "Coconut"
+  whole: oval 62,58 brown-4 at -24,-8 shaded
+    mark hair: line 0,0 5,14 brown+16 2 x 22 at -56+rnd(i)*108,-54+rnd(i+30)*96
+    mark eye: oval 6 brown-30 at -14+i*14,-36+odd(i)*12 x 3
+  half: fruit-half brown flesh white r 46 tall .8 rim 7 at 46,30
+    water: oval 26,18 cream+16 at 0,2 thick 1.4
+cranberries : pile "Cranberries"
+  @stand
+  of berry-red  rows 4  dx 33  dy 25
+berry-red : group
+  oval 18,16 crimson shaded shine
+dates : lying "Dates"
+  date: date-one x 5 at -40+mod(i;2)*78-floor(i/4)*32,24-floor(i/2)*38+floor(i/4)*18 turn -8+i*13*(1-odd(i)*.4)
+date-one : group
+  body: oval 40,19 mahogany+4 shaded shine
+    mark fold: line -30,(i-1)*7 0,(i-1)*9-2 30,(i-1)*7 mahogany-14 2 x 3
+  end: oval 4 tan at -38,0
+dragon-fruit : lying "Dragon fruit"
+  scale: leaf 32,15 magenta-6 at 26*cos(i*52-120)-22,-50*sin(i*52+60)-8 x 7 turn i*52-120
+  body: oval 48,62 magenta+4 at -22,-4 shaded shine
+    mark scale: leaf 30,15 magenta+12 x 6 at -34+mod(i;3)*24,-22+floor(i/3)*38+odd(i)*10 turn -80+i*6
+    mark tip: leaf 14,7 lime x 6 at -31+mod(i;3)*24,-38+floor(i/3)*38+odd(i)*10 turn -80+i*6 edge none
+  half: fruit-half magenta flesh white r 38 at 46,30
+    seed: oval 1.6 black x 34 at 29*sqrt(rnd(i))*cos(i*137.5),29*sqrt(rnd(i))*sin(i*137.5) edge none
+durian : lying "Durian"
+  stalk: limb 0,-64,14 -2,-88,12 bark
+  body: oval 66,62 olive+14 teeth 9,38 shaded
+    mark spine: poly 0,-9 10,8 both olive+22 x 63 at -66+mod(i;9)*16.5+odd(floor(i/9))*8,-54+floor(i/9)*17 thick 1.6 edge olive-26
+fig : lying "Fig"
+  @3d items/food/fig
+  whole: fig-shape purple-22 at -34,0
+    body
+      mark rib: line 0,-50 (i-1.5)*24,10 (i-1.5)*8,50 purple+4 1.8 x 4
+    stalk: box 9,14 leaf at 0,-58
+  half: fig-shape purple-14 at 42,14 size .84
+    body
+      mark flesh: fig-shape cream-4 size .84
+      mark pulp: oval 23,26 rose at 0,16
+      mark seed: leaf 10,3 cream-10 around 14 by 10,0 at 0,16 edge none
+fig-shape : group
+  with color purple
+  body: blob 0,-56! 12,-40 42,0 36,40 0,52 both color shaded
+gooseberries : lying "Gooseberries"
+  berry: gooseberry-one at -40,22
+  berry: gooseberry-one at 42,26
+  berry: gooseberry-one at 0,-18 size 1.1
+gooseberry-one : group
+  stalk: line 0,-32 4,-46 leaf-14 5
+  end: line 0,32 2,44 bark 4
+  body: oval 33,35 lime+22 shaded shine
+    mark vein: line 0,-36 (i-2)*17,0 0,36 lime+46 1.6 x 5
+grapefruit : lying "Grapefruit"
+  whole: oval 60,57 amber+10 at -22,-8 shaded shine
+    mark blush: oval 34,28 orange+24 at 26,-22 edge none
+    mark fruit-pores amber-30
+  half: citrus-half amber+4 pulp red+22 r 47 at 42,26
+grapes : lying "Bunch of grapes"
+  @3d items/food/grapes
+  leaf: leaf-lobed size .62 at 0,-66 turn -14
+  stalk: limb 0,-64,6 -2,-84,8 bark
+  bunch: grape-bunch purple+4 r 13.6 n 21 at 0,-60 size 1.05
+jackfruit : lying "Jackfruit"
+  stalk: limb -72,14,10 -84,18,8 bark
+  body: blob -72,8 -56,-36 0,-54 54,-44 74,0 52,40 0,50 -50,40 olive+16 shaded
+    mark bump: poly 0,-5 5,4 both olive-4 x 60 at -72+mod(i;12)*13+odd(floor(i/12))*6,-40+floor(i/12)*17 edge none
+  aril: oval 23,16 amber+10 x 2 at 40+i*36,54-i*6 turn i*24-6 shaded
+    mark slit: line -10,2 6,6 amber-20 2
+kiwi : lying "Kiwi"
+  whole: oval 56,46 brown+18 at -24,-10 shaded
+    mark hair: line 0,0 4,7 brown-6 1.6 x 26 at -54+rnd(i)*102,-40+rnd(i+30)*76
+  half: fruit-half brown+16 flesh lime-6 r 42 rim 5 at 40,20
+    ray: leaf 24,6 lime+30 around 14 by 10,0 edge none
+    seed: oval 3,1.6 black around 18 by 19,0 edge none
+    core: oval 13,11 cream+6 edge none
+lemon : lying "Lemon"
+  @3d items/food/lemon
+  leaf: leaf 52,20 foliage at -14,-36 turn -72
+  leaf: leaf 50,20 foliage+6 at -14,-34 turn -38
+  body: lemon-shape yellow
+lime : lying "Lime"
+  whole: oval 54,48 foliage+18 at -22,-6 shaded shine
+    mark fruit-pores foliage-20
+  half: citrus-half foliage+18 pulp lime+16 flesh cream+20 r 42 at 42,18
+lychee : lying "Lychee"
+  twig: limb 0,-86,5 4,-50,6 -30,-8,4 bark+16
+  twig: limb 4,-50,6 34,-4,4 bark+16
+  leaf: leaf-simple len 46 w 24 stalk 0 at 2,-76 turn -22
+  fruit: lychee-one at -36,26
+  fruit: lychee-one at 26,30
+  peeled: group at 72,40
+    flesh: oval 22,24 white shaded shine
+    skin: blob -23,2! 0,10 23,2! 18,24 -18,24 crimson+6
+lychee-one : group
+  body: oval 34 crimson+8 teeth 2.4,30 shaded
+    mark bump: poly 0,-5 6,4 both crimson-10 x 35 at -32+mod(i;7)*10.6+odd(floor(i/7))*5,-26+floor(i/7)*13 edge none
+mango : lying "Mango"
+  stalk: limb -62,-16,7 -76,-26,7 bark
+  body: blob -66,-16 -40,-40 10,-50 54,-34 70,0 50,32 0,46 -44,40 -68,18 amber shaded shine
+    mark green: oval 40,64 foliage+20 at -64,6 edge none
+    mark red: oval 56,40 ember+4 at 46,-36 turn 20 edge none
+melon : lying "Melon"
+  @3d items/food/melon
+  whole: oval 72,64 olive+26 at -8,-14 shaded shine
+    mark rib: line 0,-66 (i-3)*28,0 0,66 olive+44 3 x 7
+    mark net: line 0,0 6,-8 13,-5 olive+48 1.8 x 26 at -66+rnd(i)*124,-54+rnd(i+30)*110 turn i*50
+  stalk: limb -8,-76,9 -5,-92,7 bark
+  slice: sector 58 180 0 olive+28 at 38,34 size 1,.5
+    mark flesh: sector 50 180 0 orange+26 edge none
+olives : lying "Olives"
+  twig: limb -72,-50,6 0,-34,5 72,-8,4 bark+8
+  leaf: leaf 42,14 mix(foliage;grey;.45) x 7 at -58+i*20,-46+i*5 turn -70+odd(i)*150-i*6
+  olive: olive-one mix(olive+4;black;odd(i)) x 5 at -46+i*24,34+odd(i)*18-floor(i/4)*12 
+olive-one : group
+  with color olive
+  stalk: line 0,-20 -2,-64 olive 2.6 behind
+  body: oval 18,24 color shaded shine
+orange : fruit-stood "Orange"
+  @3d items/food/orange
+  color orange  tall .98  dip 0  r 54
+  body: oval 54 color shaded shine
+    mark fruit-pores orange-30
+papaya : lying "Papaya"
+  stalk: limb -70,-30,7 -84,-34,7 olive
+  whole: blob -74,-28 -44,-58 6,-68 56,-54 78,-26 52,0 -8,8 -58,-6 amber shaded
+    mark green: blob -90,-70 -34,-70 -44,-30 -30,10 -90,10 olive+20 edge none
+    mark light: line -40,-46 -6,-56 30,-52 amber+34 7
+  half: blob -82,40 -50,14 10,8 66,18 86,40 60,64 0,71 -56,64 foliage+10
+    mark flesh: blob -72,40 -44,20 10,15 60,24 76,40 54,58 0,64 -50,58 orange+10
+    mark hollow: blob -48,40 -26,29 12,27 44,33 54,40 40,48 8,53 -28,50 orange-22
+    mark seed: oval 4.4,3.8 black x 34 at -40+mod(i;12)*7.4+rnd(i)*4,33+floor(i/12)*6.5+rnd(i+9)*4 thick 1
+      mark glint: oval 1.2 grey at -1,-1
+passion-fruit : lying "Passion fruit"
+  stalk: limb -24,-52,8 -27,-72,6 olive
+  whole: oval 54,52 purple-26 at -24,-4 shaded shine
+    mark dot: speckle purple+30 26 1.8
+  half: fruit-half purple-22 flesh cream r 42 tall .95 rim 4 at 42,24
+    pulp: oval 32,29 amber edge none
+    seed: oval 3,4.6 black x 22 at 27*sqrt((i+.5)/22)*cos(i*137.5),25*sqrt((i+.5)/22)*sin(i*137.5) turn i*50 edge yellow+10 thick 1.6
+peach : fruit-stood "Peach"
+  @3d items/food/peach
+  color orange+26  r 56  tall .86
+  body
+    mark cheek: oval 40,44 ember+18 at 30,2 edge none
+    mark seam: line 4,-44 -14,0 -4,50 ember-6 3
+peanuts : lying "Peanuts"
+  @note a nut in the kitchen (a legume in the field), so with the nuts
+  pod: peanut-shell at -26,-16 turn -20
+  open: peanut-shell at 30,22 turn 12
+    inside: limb -36,0,24 -14,2,18 6,0,18 34,-2,28 cream
+  kernel: oval 15,11 terracotta+8 x 4 at -62+i*46-floor(i/2)*8,34-odd(i)*18+floor(i/3)*24-floor(i/2)*6 turn i*16 shaded
+peanut-shell : group
+  shell: limb -40,0,42 -8,3,30 10,2,32 42,-3,48 tan+18 shaded
+    mark net: mesh tan-6 12 1.4
+persimmon : fruit-stood "Persimmon"
+  color orange-2  r 62  tall .74
+  no leaf stalk
+  calyx: leaf 38,28 olive+4 at 0,-42 turn -4 shaded thick 2
+  calyx: leaf 38,28 olive+4 at 0,-42 turn 184 shaded thick 2
+  calyx: leaf 38,28 olive+4 at 0,-42 turn 52 shaded thick 2
+  calyx: leaf 38,28 olive+4 at 0,-42 turn 128 shaded thick 2
+  hub: oval 9,6 olive-18 at 0,-43
+plum : lying "Plum"
+  @3d items/food/plum
+  back: plum-one at -30,-2
+  front: plum-one at 28,8
+  leaf: leaf-simple len 40 w 20 stalk 2 at 34,-56 turn -30
+plum-one : fruit-round
+  color mix(indigo;purple;.45)-14  r 41  tall 1.1  dip 3
+  no leaf
+  body: oval r,r*tall color shaded shine
+    mark bloom: oval 18,24 color+24 at -14,-10 edge none
+    mark seam: line 6,-44 18,0 6,46 color-14 2
+pomegranate : lying "Pomegranate"
+  @3d items/food/pomegranate
+  crown: poly -12,0 -16,-24 -7,-14 0,-28 7,-14 16,-24 12,0 crimson at -20,-52
+  whole: oval 54,52 crimson+6 at -20,-4 shaded shine
+  half: blob -34,-14 0,-32 34,-16 38,14 10,32 -28,26 crimson+4 at 46,28
+    mark pith: blob -28,-12 0,-26 28,-14 32,10 8,27 -22,22 cream
+    mark seed: oval 5.6 red-6 x 20 at -20+mod(i;5)*11+odd(floor(i/5))*5,-15+floor(i/5)*10 shine thick 1
+quince : lying "Quince"
+  leaf: leaf-simple len 40 w 22 stalk 0 at 0,-56 turn -160
+  leaf: leaf-simple len 36 w 18 stalk 0 at 0,-56 turn -34
+  stalk: limb 0,-46,6 -3,-66,6 bark
+  body: blob -2,-52 26,-48 50,-18 58,20 34,54 0,60 -38,52 -56,16 -46,-24 yellow-10 shaded
+    mark rib: line 8,-46 28,10 12,56 yellow-22 2.4 mirror
+raspberries : lying "Raspberries"
+  berry: berry-many at -30,0
+  leaf: leaf-simple len 52 w 28 stalk 0 at 36,0 turn -44
+  open: oval 34 mix(crimson;rose;.35) at 34,20
+    mark drop: oval 9 mix(crimson;rose;.35)+mod(i;3)*6 x 28 at (mod(i;6)-2.5)*14+(odd(floor(i/6))-.5)*13,-28+floor(i/6)*13 edge crimson-20 thick 1.6
+    mark glint: oval 2.6 pink x 28 at (mod(i;6)-2.5)*14+(odd(floor(i/6))-.5)*13-3,-31+floor(i/6)*13
+    mark hole: oval 11 crimson-10 edge cream thick 5
+redcurrants : lying "Redcurrants"
+  stem: line 0,-72 -26,-20 -34,66 leaf-6 3.4
+  stem: line 0,-72 26,-20 36,60 leaf-6 3.4
+  leaf: leaf-simple len 50 w 26 stalk 0 at 0,-72 turn 168
+  berry: berry red r 13 crown 0 x 16 at (odd(i)*2-1)*(12+floor(i/2)*3.6)+(mod(floor(i/2);2)-.5)*20,-40+floor(i/2)*13.5
+strawberries : lying "Strawberries"
+  @3d items/food/strawberries
+  berry: strawberry-red size 1.9 at -36,-2 turn 8
+  berry: strawberry-red size 1.9 at 36,6 turn -8
+walnuts : lying "Walnuts"
+  whole: walnut-one at -30,-10 size 1.4 turn 86
+  half: group at 46,34
+    shell: oval 40,24 tan at 0,2
+    kernel: blob -4,-16 -20,-20 -32,-4 -24,10 -6,8 caramel mirror
+      mark fold: line -26,-8 -16,-2 -20,6 caramel-20 2.4
+watermelon : lying "Watermelon"
+  whole: oval 78,60 foliage+10 at -12,-14 shaded
+    mark stripe: line -52+i*26,-70 -66+i*30,-30 -58+i*26,10 -52+i*22,60 foliage-24 9 x 5
+  slice: group at 26,20
+    rind: blob 0,-70! 66,38! 36,50 0,54 both foliage-6
+    pith: blob 0,-64! 58,31! 32,41 0,45 both cream+10 edge none
+    flesh: blob 0,-61! 52,25! 28,34 0,38 both red+4 edge none
+    seed: leaf 9,5 black x 7 at -24+mod(i;3)*24+floor(i/3)*-10+floor(i/6)*22,8+floor(i/3)*-20+floor(i/6)*6+odd(i)*6 turn 90 edge none

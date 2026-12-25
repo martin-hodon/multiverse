@@ -16,9 +16,11 @@
 #   over that, the medial moulding at the springing, the cornice and the crest of merlons along the roof's edge.
 #   North is +z. Numbers are worked here and written as numbers.
 import os, json, math
+from kit import parts_build, write_json
+from geom import rot
+from kit import door as kit_door
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 Q = math.pi / 2
 r4 = lambda v: round(v, 4)
 
@@ -32,9 +34,6 @@ add("pyramid", {"type": "crepidoma", "width": TOP, "length": TOP, "steps": N, "s
 STEPS, W = 91, 8.9
 RISE = 24.0 / STEPS
 reach = TOP / 2 + STEPS * RISE                 # a 45-degree flight: it projects from the pyramid's foot
-def rot(x, z, d):                              # a placement turned by d about the middle, as the engine turns a part
-    c, s = math.cos(d), math.sin(d)
-    return x * c + z * s, -x * s + z * c
 names = ["north", "west", "south", "east"]
 for k, nm in enumerate(names):
     d = k * Q
@@ -96,11 +95,11 @@ rise = lambda span: (span / 2 - CAP) * math.tan(math.radians(SLOPE))
 TH = hs + max(rise(v) for v in spans.values()) + CAPT        # the vaults filled flat to the roof over the widest one
 corbel = {"profile": "corbel", "cap": CAP, "slope": SLOPE}
 hd, wd = 2.6, 1.6                              # the doors
-door = [{"at": 0, "width": wd, "sill": 0, "springing": hd, "head": {"profile": "flat"}, "glass": False}]
+door = [kit_door(0, wd, hd, {"profile": "flat"})]
 CW = 0.9                                       # the serpent columns' heads
 bay = (2 * c - 2 * CW * 0.8) / 3
 add("temple", {"type": "enclosure", "plan": {"rect": [TW, TW]}, "thickness": tw, "height": r4(TH), "glass": False,
-               "openings": door, "faces": {"0": [{"at": 0, "width": r4(2 * c), "sill": 0, "springing": 3.0, "head": {"profile": "flat"}, "glass": False}]},
+               "openings": door, "faces": {"0": [kit_door(0, 2 * c, 3.0, {"profile": "flat"})]},
                "courses": [{"y": 0, "h": 0.3, "out": 0.1, "profile": "band"},
                            {"y": hs - 0.1, "h": 0.55, "out": 0.22, "profile": "string"},
                            {"y": r4(TH - 0.5), "h": 0.5, "out": 0.3, "profile": "band"}],
@@ -147,5 +146,5 @@ doc = {"name": "Chichen Itza",
        "_about": "EL CASTILLO, CHICHEN ITZA (the Temple of Kukulcan), counted out by the calendar: nine talud-and-tablero terraces (55m square, 24m to the top), 52 recessed panels on every face (the Calendar Round), four stairs of 91 steep steps (with the temple's step, the 365 days), the feathered serpent's heads at the foot of the north stair; on top the temple, its rooms as narrow as a corbel vault closes -- the gallery round three sides, the portico behind the serpent columns of the north door, the sanctuary with its two pillars -- its height worked from the springing and the widest corbel, the crest of merlons on its roof (tools/archgen/chichen_itza.py).",
        "params": {"detail": 4}, "base": {"height": 0.3, "steps": 1, "stepOut": 0.5, "margin": 3},
        "railing": {"type": "stone", "height": 1.0}, "_railing": "the stairs' balustrades: stone, a metre high, sloping with the flights", "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/chichen-itza.json"), "w").write(json.dumps(doc, indent=2) + "\n")
+write_json("assets/architecture/chichen-itza.json", doc, indent=2)
 print("chichen-itza:", len(parts), "parts; panels per terrace", count)

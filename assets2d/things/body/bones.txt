@@ -1,0 +1,104 @@
+skeleton : skeleton "Skeleton"
+skull : skull-front "Skull"
+bone : long-bone "Bone"
+  turn -40
+vertebra : vertebra "Vertebra"
+ribcage : ribcage "Rib cage"
+joint : knee-joint "Joint"
+# ---- the bones by name, shown on the skeleton
+spine : group "Spine"                                # from the side, its owner facing right: neck, chest, loin, sacrum
+  with bone bone
+  bone: group x 22 at 13*cos(t*490-60),i*8.6 turn 11*sin(t*490-60) size .55+t*.5
+    spine: limb -8,0,6 -24,5+t*3,4 bone-10
+    disc: box 19,4 sky+20 round 2 at 0,5
+    body: box 20,8 bone round 2
+  sacrum: blob -3,186! 21,184! 15,206 -2,222 -14,228 -10,208 bone-8
+    mark seam: line -14,0 24,-4 bone-34 1.6 x 3 at 0,197+i*9
+rib : skeleton "Rib"
+  ribcage.rib amber+10
+  @show ribcage.rib
+collarbone : skeleton "Collarbone"
+  ribcage.collarbone amber
+  @show ribcage.collarbone
+  @zoom 3
+shoulder-blade : skeleton "Shoulder blade"           # seen from behind
+  skull: blob 0,-37 13,-34 17,-20 11,-8 0,-5 both bone at 0,-161
+  ribcage.breastbone: none
+  spine: box 6,5.6 bone round 2 x 8 at 0,-152+i*6.4
+  blade: group mirror
+    plate: blob 6,-150! 20,-151 25,-144! 19,-134 11,-119 7,-130 amber
+    ridge: line 7,-143 16,-147 25,-149 amber-34 2
+  @show blade
+  @zoom 3
+breastbone : skeleton "Breastbone"
+  ribcage.breastbone amber
+  @show ribcage.breastbone
+  @zoom 4
+humerus : skeleton "Bone of the upper arm"
+  arm.humerus amber
+  @show arm.humerus
+  @zoom 2
+radius : skeleton "Radius"
+  arm.radius amber
+  @show arm.radius
+  @zoom 2
+ulna : skeleton "Ulna"
+  arm.ulna amber
+  @show arm.ulna
+  @zoom 2
+femur : skeleton "Thighbone"
+  leg.femur amber
+  @show leg.femur
+  @zoom 2.4
+shinbone : skeleton "Shinbone"
+  leg.shinbone amber
+  @show leg.shinbone
+  @zoom 2.4
+fibula : skeleton "Calf bone"
+  leg.fibula amber
+  @show leg.fibula
+  @zoom 2.4
+kneecap : skeleton "Kneecap"
+  leg.kneecap amber
+  @show leg.kneecap
+  @zoom 4
+jawbone : skull-front "Jaw"
+  @show jawbone teeth
+ligament : knee-joint "Ligament"
+  @show ligament
+tendon : knee-joint "Tendon"
+  @show tendon
+cartilage : knee-joint "Cartilage"
+  @show cartilage disc
+broken-bone : group "Broken bone"
+  turn -24
+  half: bone-half at -16,0
+  half: bone-half at 14,10 turn 192
+  chip: poly 0,-4 5,0 0,5 -4,0 bone at 1,16 thick 1.4
+  bolt: pain gap 20 arc_w 90 n 4 at -2,-4
+bone-marrow : group "Bone marrow"
+  turn -30
+  bone: long-bone 120 15 at -60,0
+  hollow: limb -36,0,13 0,0,12 36,0,13 blood+12
+  mark sponge: oval 1.6 amber x 24 at -40+i*3.4,rnd(i;-5;5) on hollow
+  sponge: oval 1.6 flesh x 20 at rnd(i;-9;9)*.8+(-60+120*odd(i)),rnd(i+9;-9;9) edge none
+spinal-disc : group "Disc between the vertebrae"
+  body: blob -26,-14! 26,-14! 23,0 26,14! -26,14! -23,0 bone x 3 at 0,-44+i*44 shaded 10
+  spine: limb 26,2,10 44,8,8 58,18,7 bone x 3 at 0,-44+i*44 behind
+  disc: box 56,15 sky+20 round 7 x 2 at 0,-22+i*44
+  cord: limb 33,-66 33,66 butter 7 flat behind
+muscle : group "Muscle"
+  humerus: long-bone 78 7 at -60,8 turn 8
+  forearm: long-bone 70 6 at 20,22 turn -62
+  triceps: limb -54,14,4 -20,26,17 14,26,4 meat-10
+  tendon: limb -58,0 -40,-8 ivory 6
+  tendon: limb 14,-8 30,2 ivory 6
+  biceps: blob -46,-6 -18,-34 10,-22 18,-4 -14,-2 meat shaded 12
+  fibre: line -34,-8 -14,-26+i*6 8,-10 meat-24 1.4 x 3
+
+bone-half : group                                    # broken off at the origin, its end to the left
+  with bone bone
+  whole: fused
+    shaft: poly -64,-6 -4,-9 3,-5 -3,-1 5,4 -5,9 -64,6 bone
+    knuckle: oval 9 bone at -68,-6
+    knuckle: oval 9 bone at -68,6

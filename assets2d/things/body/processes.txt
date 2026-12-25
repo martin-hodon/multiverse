@@ -1,0 +1,329 @@
+# LIVING: birth, sleep, breath, food
+living-things : group "Living things"
+  @stand
+  tree: tree-round at -50,0 size 1.7
+  dog: dog-like tan size .5 at 62,-30
+  child: person size .5 at 4,0
+    cloth yellow
+    skin skin4
+    hair: hair-curly hair_black
+  bird: line 0,0 8,-6 14,0 20,-6 28,0 black 2.4 at 20,-124
+  snail-foot: blob 16,0! 44,0! 42,-5 24,-4 tan at 6,8 size .8
+  snail-shell: oval 8 rust at 28,-1
+death : reaper "Death"
+dead-person : room "Dead person"
+  paint slate boards walnut
+  bed: in-bed at 0,86 size 1.35
+    skin fog
+    cover white
+    head: none
+    pillow: none
+  cloth: blob -78,42! -72,20 -56,14 -38,30 10,26 62,16 80,40! white shaded 8 over bed
+  candle: box 9,34 cream x 2 at -98+i*196,30
+  flame: leaf 16,9 flame x 2 at -98+i*196,13 turn -90
+birth : room "Childbirth"
+  paint rose+50 boards grey+35
+  midwife: scrubs size .78 at 44,92
+    cloth teal skin skin3
+    hair: hair-bun hair_brown
+    specs: mask-worn
+    arm-l over top raise 22 bend 78
+    arm-r over top raise 22 bend 72
+    baby: group at -2,-104 turn -8
+      baby: baby-wrapped size 1.15
+      heart: blob 0,8! 11,-1 6,-8 0,-3! both red at -34,-34
+  bed: in-bed at -30,92 size 1.3
+    cover sky
+    head: head-side skin skin at 52-len/2,-38 turn -52 size .8 over pillow
+      hair: hair-side-long hairs
+contraction : womb-pregnant "Contraction"
+  squeeze: arrow red-10 len 100 w 3.4 size .42 x 8 at 12+100*cos(i*45),4+104*sin(i*45) turn 180+i*45 edge none
+pregnancy : womb-pregnant "Pregnancy"
+growth : group "Growth"
+  soil: box 190,20 soil round 4 at 0,10
+  stem: limb 0,0,3+i 0,-14-i*22,3 leaf x 4 at -72+i*48,2
+  leaf: group x 4 at -72+i*48,2
+    pair: leaf 12+i*4,6+i*2 leaf at 0,-14-i*20 turn -30
+    pair: leaf 12+i*4,6+i*2 leaf at 0,-14-i*20 turn 210
+  leaf-low: leaf 20,9 leaf x 2 at 24+i*48,-24 turn -20
+  leaf-low: leaf 20,9 leaf x 2 at 24+i*48,-30 turn 200
+  flower: oval 6,10 yellow around 9 by 10,0 at 72,-82 thick 1.2
+  flower-middle: oval 8 brown at 72,-82
+ages : group "Ages of life"
+  baby: baby-wrapped at -92,-12 size .8
+  child: person size .5 at -46,0
+    cloth yellow
+  grown: person size .86 at 12,0
+    cloth teal
+    skin skin2
+  old: person size .8 at 78,0
+    cloth olive
+    hair: hair-bald
+    beard: beard
+    arm-r raise 14 bend 0
+      hand.held: limb 0,0 4,72 oak 5
+conception : group "Conception"
+  egg: oval 46 amber+40 at 34,0 scallop 1.6,34
+  egg-in: oval 38 amber+20 at 34,0 edge none
+  nucleus: oval 11 orange at 40,0
+  sperm: group x 4 at -30-i*12,-34+i*24 turn 16-i*11
+    tail: line -6,0 -20,-6 -34,4 -48,-3 -62,2 sky-20 2.6
+    head: oval 8,5.6 sky+20
+reproduction : cell-cut "Reproduction"
+  no net vacuole ribosome mitochondria nucleus nucleolus
+  membrane: fused
+    oval 46,42 sky at -38,0
+    oval 46,42 sky at 38,0
+  inside: oval 38,34 sky+40 at 36,0 mirror edge none
+  nucleus: oval 16 lilac at 38,0 mirror
+  thread: line 28,-4 34,4 40,-5 46,5 violet 2.4 mirror
+rot : group "Rot"
+  apple: blob 0,-34 22,-42 44,-22 40,16 16,38 0,34 both red-10
+  mark brown: blob -4,-10 20,-20 50,-10 50,40 6,44 -8,16 brown
+  mark mould: oval 13,10 mint-20 at 20,8 rough 2,12
+  mark spot: oval 2.4 white x 6 at 12+i*4,4+odd(i)*8
+  stalk: limb 0,-32 6,-52 brown 5
+  wrinkle: line -34,0 -26,10 -30,20 red-40 2
+  fly: fly-small at 34,-50 size 1.4
+  fly: fly-small at -40,-46 size 1.2
+  worm: limb -20,22,7 -30,30,8 -26,42,7 -36,50,6 cream
+carcass : scene "Carcass"
+  air dawn earth sand horizon 20
+  sun: sun at 80,-66 size .8
+  body: blob -60,60! -62,30 -30,16 20,18 52,34 56,60! brown
+  rib: line 0,34 -10,8 2,-12 16,-14 bone 5 x 6 at -34+i*13,20
+  spine: limb -56,24 -20,8 30,8 62,26 bone 6
+  skull: blob 58,20 74,14 86,30 104,44 98,54 78,46 62,38 bone
+  eye: oval 5 black at 78,29
+  horn: limb 70,16,6 64,0,4 74,-10,1 bone-14
+  fly: fly-small x 4 at -40+i*30,-20-odd(i)*16
+# ---- sleep
+sleep : face "Sleep"
+  skin skin3 cloth indigo shut 1 smile .6
+  hair: hair-bob hair_brown
+  pillow: blob -38,-34 0,-46 38,-34 40,8 0,18 -38,8 white behind
+  blanket: blob -40,8! 0,2 40,8! 42,28! -42,28! sky shaded 8
+  sleep: sleep-z size .7 at 26,-50
+nap : person-side "Nap"
+  skin skin2 cloth olive lower brown hairs hair_grey
+  lean -26
+  leg-near raise 84 bend 60
+  leg-far raise 80 bend 54
+  arm-near raise 24 bend 50
+  arm-far raise 30 bend 40
+  head shut 1 turn 14
+  armchair: group at 0,-41 behind
+    back: limb -46,-104 -20,-26 teal 24
+    seat: box 70,26 teal round 6 at 2,-14
+    foot: box 7,10 walnut at -22+i*48,2 x 2
+  sleep: sleep-z at -10,-196
+wakefulness : face "Being awake"
+  skin skin2 cloth violet worry 4
+  hair: hair-short hair_red
+  night: oval 44,44 night at 0,-22 behind
+  star: star 1.8 5 .4 moon x 6 at 38*cos(i*32-170),-24+36*sin(i*32-170) edge none under body
+  moon: crescent 6 .4 moon at 28,-46 edge none
+  head.eyes size 1.25
+tired : face "Tiredness"
+  skin skin2 cloth grey worry 10 smile -.5
+  hair: hair-short hair_brown
+  lid: blob -4.6,.4 -2,-3 2,-3 5,0 0,.4 skin2-9 at 7.6,-23 mirror thick .9
+  bag: arc 3.6,2 130 25 violet 1 at 7.6,-20.6 mirror fade .64
+exhaustion : person-side "Exhaustion"
+  skin skin4 cloth orange sleeve orange+0 lower navy hairs hair_black
+  lean 48
+  leg-near raise 26 bend 40 shorts 22
+  leg-far raise 6 bend 24 shorts 22
+  arm-near raise 24 bend -14
+  arm-far raise 34 bend -10
+  head gape 4 shut 1 turn 20
+  drop: droplet sky size .3 x 4 at 74+i*8,-126+odd(i)*16
+drowsy : face "Sleepiness"
+  skin skin4 cloth teal shut 1 turn 10
+  hair: hair-curly hair_black
+  head.mouth: mouth-open gape 1.6 w 2.4 at 0,-9
+  sleep: sleep-z size .5 at 24,-46
+yawn : face "Yawn"
+  skin skin2 cloth lilac shut 1 worry 8
+  hair: hair-wild hair_brown
+  head.mouth: mouth-open gape 6 w 4.4 at 0,-9.6
+  hand: hand-on at 5,-4
+blush : face "Blush"
+  skin skin1 cloth mint blush 1 blushes red+30 worry 10 smile .8
+  hair: hair-braids hair_red
+  flush: oval 7,5 red at 11,-14.6 mirror edge none fade .09
+# ---- breath
+breath : breather "Breath"
+  gape 2
+  cloud: cloud fog size .3 at 34,-12
+  cloud: cloud fog size .2 at 52,-20
+breathing : breather "Breathing"
+  lungs: lungs size .3 at -1,30
+  in: arrow ink len 100 w 3.4 size .36 at 56,-15 turn 180 edge none
+  out: arrow ink len 100 w 3.4 size .36 at 24,-7 edge none
+inhalation : breather "Breathing in"
+  in: arrow blue len 100 w 3.4 size .42 at 62,-20 turn 180 edge none
+  in: arrow blue len 100 w 3.4 size .42 at 62,-11 turn 180 edge none
+exhalation : breather "Breathing out"
+  gape 3
+  out: arrow red len 100 w 3.4 size .42 at 25,-10 turn -10 edge none
+  out: arrow red len 100 w 3.4 size .42 at 25,-4 turn 10 edge none
+gulp : breather "Gulp"
+  shut 1
+  glass: poly 18,-18 34,-26 40,-10 24,-3 glass
+  mark water: poly 18,-14 40,-14 44,0 20,0 sky on glass
+  forearm: limb 37,26,10 35,2,8 skin2
+  sleeve: limb 4,24,14 34,37,12 37,24,11 teal
+  hand: hand skin2 size .9 at 33,-1 turn 160
+  swallow: oval 3 sky at 7,2 edge none fade .64
+hiccup : face "Hiccup"
+  skin skin3 cloth red worry 10
+  hair: hair-tails hair_brown
+  head.mouth: mouth-open gape 1.8 w 2 at 0,-9
+  bubble: oval 13,8 white at 31,-28
+  tail: poly 21,-25 25,-21 17,-17 white under bubble
+  hic: text "hic!" 9 black bold at 31,-28
+  jolt: line 0,0 2,-5 -2,-9 0,-14 red 1.6 at 30,2 mirror
+digestion : organ-map "Digestion"
+  @show oesophagus stomach liver gallbladder pancreas gut
+chewing-gum : group "Chewing gum"
+  packet: box 80,34 mint round 3 at -20,8 turn -14
+  band: box 24,33.4 teal at -20,8 turn -14 edge none
+  stick: box 56,15 silver round 1 at 26,-22 turn -24
+  gum: box 34,13 rose round 1 at 50,-33 turn -24
+  chewed: blob -10,-6 0,-10 12,-7 14,4 4,10 -10,6 rose at 46,24
+bite : sore-arm "Bite"
+  skin skin3
+  red: oval 15,18 red+30 at 0,60 edge none fade .16
+  tooth-mark: oval 2.2,3.2 blood x 6 at 12*cos(200+i*28),60+15*sin(200+i*28) turn i*28-70 edge none
+  tooth-mark: oval 2.2,3.2 blood x 6 at 12*cos(20+i*28),60+15*sin(20+i*28) turn i*28-70 edge none
+excrement : group "Excrement"
+  @stand
+  poo: poo size 1.6
+  fly: fly-small at 40,-72 size 1.4
+  fly: fly-small at -44,-60 size 1.4
+# ---- heart and nerves
+heartbeat : heart-organ "Heartbeat"
+  beat: line -110,10 -60,10 -50,-6 -40,34 -28,-26 -18,10 -10,10 white 4
+  beat: line -10,10 28,10 36,-8 46,30 56,-20 66,10 110,10 white 4
+  beat-line: line -110,10 -60,10 -50,-6 -40,34 -28,-26 -18,10 28,10 36,-8 46,30 56,-20 66,10 110,10 red 3
+palpitations : face "Palpitations"
+  skin skin3 cloth yellow worry 14 smile -.4
+  hair: hair-bob hair_black
+  heart: heart-organ size .19 at 11,17
+  beat: arc 11+i*4,11+i*4 90 -45 red 1.6 x 2 at 11,17 mirror if side+1
+  beat: arc 11+i*4,11+i*4 90 135 red 1.6 x 2 at 11,17
+  drop: droplet sky+20 size .16 at 14.4,-26
+reflex : group "Reflex"
+  chair: box 60,14 oak round 3 at -46,26
+  thigh: limb -70,0,40 -30,2,38 22,4,30 denim
+  shin: limb 22,4,29 48,40,24 74,76,18 denim
+  shoe: blob -10,-8 8,-8 14,6 30,10 30,16! -12,16! black at 82,86 turn -36
+  hammer-handle: limb 26,-28 96,-62 steel 6
+  hammer: poly 14,-34 34,-44 34,-10 rubber round 3
+  swing: arc 70,70 40 24 red 3 at 24,6
+  jolt: pain gap 8 n 3 arc_w 90 up -150 at 16,-14
+mutation : dna "Mutation"
+  wrong: box 52,7 lime round 2 at 0,-40
+  wrong: box 44,7 lime round 2 at 0,-30
+  lens: ring 38,33 steel at 0,-36
+  handle: limb 28,-10 58,20 walnut 9
+moulting : scene "Moulting"
+  earth sand
+  slough: limb -110,44,9 -80,30,11 -50,48,12 -20,40,13 0,46,13 cream fade .64
+  mark net: line 0,0 6,14 tan 1 x 20 at -110+i*6,34 on slough
+  snake: limb -6,46,14 20,62,15 50,44,15 76,56,14 92,38,14 104,26,16 green
+  mark stripe: line 0,-10 0,10 green-24 3 x 12 at 6+i*8,50 on snake
+  eye: oval 2.4 yellow at 105,23
+  tongue: line 110,22 120,18 red 2
+ecosystem : scene "Ecosystem"
+  sun: sun at -86,-66 size .8
+  hill: hill at 60,40 size 1.4 under ground
+  tree: tree-round at -76,38 size 1.5
+  tree: tree-fir at -36,36 size .9
+  deer: cervine brown size .36 at 0,28
+  pond: blob -30,60 20,48 90,52 116,80 60,100 -20,94 water
+  duck: duck-far at 34,66 size .7
+  fish: fish-far at 64,86 size .7
+  reed: limb 0,0,4 2,-26,2 green x 5 at 88+i*6,60
+  cattail: limb 0,-24 0,-34 brown 5 x 3 at 90+i*10,60
+  butterfly: leaf 9,7 orange x 4 at -60,70 turn i*90+45 thick 1
+# ---- hunger
+hunger : face "Hunger"
+  skin skin2 cloth yellow smile -.8 worry 16
+  hair: hair-wild hair_brown
+  bubble: fused
+    oval 15,10 white at 30,-46
+    oval 8 white at 20,-46
+    oval 9 white at 40,-44
+  dot: oval 1.6 white at 20,-32
+  sausage: limb 24,-46 30,-44 38,-48 brown 6
+thirst : face "Thirst"
+  skin skin3 cloth sand worry 18 smile -.4
+  hair: hair-short hair_brown
+  sun: sun at -30,-46 size .5
+  head.mouth: mouth-open gape 3 w 3.6 at 0,-9
+  tongue: blob -2.4,-8.4! 2.4,-8.4! 2.2,-3.6 0,-2 -2.2,-3.6 flesh
+  drop: droplet sky+20 size .14 x 2 at 14.4,-30+i*8
+appetite : face "Appetite"
+  skin skin4 cloth lime smile 1.8 worry 4
+  hair: hair-curly hair_black
+  tongue: blob 1,-8.6! 5.6,-9.6! 6.4,-6.4 4,-5.4 flesh
+  plate: oval 22,5 white at 0,24
+  chicken: blob -13,22 -12,13 0,10 11,14 13,22 crust
+  leg-bone: limb 11,15 19,10 bone 3
+  steam: line 0,0 -2,-3 2,-6 0,-9 grey+20 1.2 x 2 at -6+i*10,8
+satiety : person "Fullness"
+  skin skin2 cloth white lower brown hairs hair_brown
+  belly: oval 23,19 white at 0,-104 over top
+  button: oval 1.8 grey x 2 at 0,-112+i*14
+  arm-l over belly raise 26 bend 78
+  arm-r over belly raise 26 bend 70
+  plate: oval 22,5 white at 52,-60
+  bone: long-bone 18 3 at 43,-64
+  table: box 60,6 oak at 58,-52
+  table-leg: box 6,48 oak at 58,-25
+famine : scene "Famine"
+  air dawn-6 earth clay+20 horizon 6
+  sun: sun at 70,-60
+  crack: line 0,0 14,10 8,24 26,34 clay-24 2.4 x 7 at -114+i*34,16+odd(i)*36
+  crop: group x 4 at -98+i*26,24-odd(i)*6 size 1-odd(i)*.15
+    leaf: leaf 20,5 straw-24 at 0,-18 turn 50
+    stalk: limb 0,0,3.4 2,-34,3 12,-46,2 20,-34,1.6 straw-20
+    ear: leaf 15,7 straw-30 at 20,-36 turn 84
+  bowl: blob -48,30! 48,30! 34,66 0,72 -34,66 walnut at 30,8 shaded
+  inside: oval 48,13 walnut-24 at 30,38
+feeding : group "Feeding"
+  baby: face size 1.1 at -30,20
+    skin skin2
+    cloth sky
+    hair: none
+    curl: arc 3,3 270 -90 hair_brown 1.4 at 0,-46
+    bib: blob 0,-1 11,2 10,16 0,19 both white
+    head.mouth: mouth-open gape 4 w 5.4 at 0,-9.4
+  jar: pot-small at 24,36 size .42
+    china sky  fill orange+20
+  spoon: line 26,8 -14,11 steel 3.4
+  bowl-spoon: oval 9,4.6 steel at -20,11
+  pap: oval 7,3.6 orange+20 at -20,9
+  arm: limb 40,10,12 56,22,15 skin2
+  sleeve: limb 54,20,20 78,42,24 crimson flat
+  hand: hand skin2 size 1.7 at 40,8 turn 84
+mating : scene "Mating"
+  earth water horizon -10
+  sun: sun at -80,-66 size .8
+  drake: duck-far size 1.9 at -46,46
+  duck: duck-far size 1.8 flip at 50,46
+    hood brown  collar brown+14  coat brown+14
+  heart: blob 0,16! 22,-2 13,-15 0,-7! both red at 2,-30
+  waves: waves at 0,72
+offspring : scene "Offspring"
+  earth water horizon -10
+  mother: duck-far size 1.8 at 52,34
+    hood brown  collar brown+14  coat brown+14
+  duckling: group x 4 at -96+i*30,46+odd(i)*6
+    body: blob -10,-4 0,-5 7,-3 6,3 -7,3 sun
+    head: oval 5.4 sun at 6,-9
+    beak: leaf 6,4 orange at 10,-8
+    eye: oval 1.2 black at 7.4,-10 edge none
+  waves: waves at 0,72

@@ -1,0 +1,187 @@
+# THE LARDER: spices, herbs, sauces, pulses, dairy, vegetables, fruit, sweets
+salt-pinch : group "Pinch"
+  hand: hand-pinch
+  grain: oval 2.6 white x 22 at -30+rnd(i)*(20+i*.9),46+i*2.2 edge grey thick .8
+  heap: blob -58,104! -34,94 -20,86 -4,94 20,104! white shaded
+hand-pinch : group                                   # from the side, pointing down to the left: thumb and forefinger meet at -20,38
+  with skin skin2, cloth teal
+  sleeve: limb 70,-78,56 96,-104,60 cloth flat
+  finger: limb 26,-20,17 2,2,15 14,24,12 skin x 3 at 18-i*9,4-i*3
+  back: blob 8,-52 40,-74 78,-66 84,-40 62,-12 30,2 4,-12 -6,-34 skin
+  forefinger: limb 12,-34,19 -24,-12,17 -22,34,12 skin
+  thumb: limb 34,-10,21 10,12,18 -14,36,12 skin
+  nail: oval 3.6,5.4 skin+35 at -25,30 thick 1.2
+spread : slice "Spread"
+  spread: blob -40,-20 -16,-36 14,-26 38,-32 42,-6 34,30 4,38 -32,30 pink+4
+    mark chive: line 0,0 7,-3 leaf 3 x 14 at -34+mod(i;5)*16,-20+floor(i/5)*22
+  knife: knife-flat at 74,44 turn -28
+sunflower-oil : bottle "Sunflower oil"
+  glass honey+16  label cream  cap yellow
+  flower: group at 0,-50 size .26
+    ray: leaf 50,20 yellow around 14 by 26,0
+    disc: oval 32 brown
+  bloom: group at 70,-44 size .5
+    ray: leaf 50,20 yellow around 16 by 32,0
+    disc: oval 40 brown
+      mark seeds: mesh brown-20 9 3
+herbs : group "Herbs"
+  stem: line (i-3)*3,62 (i-3)*4,24 (i-3)*17,-26+abs(i-3)*6 leaf-10 4 x 7
+  dill: line 0,0 18,-14 leaf+18 2.8 x 14 at 40+floor(i/2)*4,2-floor(i/2)*9 turn 20-odd(i)*85
+  parsley: leaf-coriander size 1.05 at 0,-26 turn -90
+  basil: leaf-simple len 40 w 27 stalk 0 leaf-8 x 3 at -34,-6 turn -190+i*42
+  rosemary: rosemary-bit at 14,-6 turn -72 size .95
+  tie: box 32,10 red round 3 at 0,32
+baking-soda : packet "Bicarbonate of soda"
+  color orange  band white
+  say: text "NaHCO₃" 17 white bold at 0,-40
+  spoon: spoon-heap at 74,18
+baking-powder : packet "Baking powder"
+  color blue+10  band white
+  cake: group at 0,-34 size .4
+    base: poly 36,0 26,40 both cream
+    top: blob -40,2 -30,-28 0,-40 30,-28 40,2 crust
+    arrow: line 0,-50 0,-84 white 8
+    head: line -15,-68 0,-86 15,-68 white 8
+  spoon: spoon-heap at 74,18
+filling : group "Filling"
+  @show fill
+  shell: blob -80,0 -56,-40 0,-52 56,-40 80,0 56,34 0,44 -56,34 crust shaded
+  fill: oval 48,24 crimson at 0,2
+    mark berry: oval 8 crimson-16 x 9 at -34+mod(i;5)*17,-10+floor(i/5)*16
+cream-cheese : tub "Cream cheese"
+  color sky+20  fill white
+  swirl: blob -28,-60 -20,-74 0,-82 14,-72 28,-62 0,-54 white over content
+  leaf: leaf 15,7 leaf at 6,-72 turn -40
+  bread: slice at 82,-22 size .55
+quark : bowl-served "Quark"
+  china sky+10  fill cream+30
+  lump: blob -11,2 -9,-7 0,-10 9,-8 13,1 4,8 -7,7 cream+30 x 24 at -52+mod(i;8)*14+floor(i/8)*8,4-floor(i/8)*12+rnd(i)*5 turn i*50 size .7+rnd(i+4)*.5 thick 1.6
+buttermilk : group "Buttermilk"
+  glass: glass cream+30 full 82 at 0,0
+  churn: group at 74,0 size .8
+    stick: line 0,-90 0,-134 oak 6
+    body: poly 18,-92 28,0 both oak shaded
+      mark hoop: box 80,7 iron x 2 at 0,-24-i*46
+    lid: box 44,8 oak-10 round 2 at 0,-94
+yolk : fried-egg "Egg yolk"
+  @show yolk
+egg-white : fried-egg "Egg white"
+  @show white
+syrup : bottle "Syrup"
+  glass mahogany+20  label cream  cap brown
+  label
+    mark berry: oval 7 crimson x 3 at -9+i*9,odd(i)*-9
+  pancake: oval 40,9 crust x 3 at 82,-8-i*9
+  puddle: blob -30,-1 -10,-7 20,-6 32,0 24,8 18,20 12,8 -8,7 -16,16 -22,5 mahogany+26 at 82,-28
+  stream: limb 74,-82,5 74,-30,7 mahogany+26 edge none
+  spoon: limb 78,-88,5 104,-94,4 140,-108,6 silver
+  bowl: sector 22 180 0 silver at 62,-90 size 1,.6
+  syrup: oval 21,4 mahogany+26 at 62,-90 thick 1.4
+tomato-paste : group "Tomato paste"
+  tube: poly -78,-22! 50,-30! 62,-12 62,12 50,30! -78,22! red shaded
+    mark band: box 26,80 white at -20,0
+  end: box 10,50 silver at -78,0 round 2
+  cap: box 20,22 white round 3 at 72,0
+  tomato: oval 11,10 red at -20,2
+  leaf: leaf 9,4 leaf x 3 at -20,-7 turn -150+i*60 thick 1.1
+  worm: limb 84,0,12 98,10,14 92,28,12 tomato
+vinegar : bottle "Vinegar"
+  glass crimson-20  label cream  cap black
+  label
+    mark grape: oval 5.4 purple x 6 at (i-floor(i/3)*3-1)*9+floor(i/3)*4,-9+floor(i/3)*9
+  bowl: pot-small porcelain crimson-20 at 72,-36 size .8
+tomato-sauce : sauce "Tomato sauce"
+  pot: pot-small steel tomato size 1.5
+  tomato: tomato-slice at 78,34 size .8
+mustard : jar "Mustard"
+  fill amber  lid red
+  label: box 60,34 cream round 3 at 0,-44
+    mark seed: oval 4 amber x 8 at -21+mod(i;4)*14,-7+floor(i/4)*14
+mayonnaise : jar "Mayonnaise"
+  fill cream+24  lid blue
+  label: box 60,34 sky+20 round 3 at 0,-44
+    mark egg: oval 11,13 white
+    mark yolk: oval 5 amber
+pesto : jar "Pesto"
+  fill leaf-4
+  mark bit: speckle lime 60 2.4 on body
+  leaf: leaf-simple len 44 w 28 stalk 0 leaf x 3 at 44,2 turn -150+i*50
+cloves : group "Cloves"
+  clove: clove-one x 5 at -56+i*28,odd(i)*22-10 turn -24+i*14
+clove-one : group
+  stem: limb 0,40,7 0,-6,11 mahogany+4
+  sepal: leaf 16,7 mahogany+4 x 4 at 0,-6 turn -160+i*46
+  bud: oval 9 caramel-10 at 0,-16
+black-pepper : pile "Pepper"
+  of bit-pepper
+bit-pepper : group
+  oval 12 black+12 shaded
+    mark wrinkle: line -8,-4 -2,1 -6,8 black-10 1.6
+    mark wrinkle: line 2,-9 4,-2 9,1 black+34 1.6
+cinnamon : group "Cinnamon"
+  stick: cinnamon-stick at 0,-16 turn -24
+  stick: cinnamon-stick at 0,18 turn -4
+  heap: blob 34,56! 48,40 66,34 84,42 96,56! rust+10
+cinnamon-stick : group
+  tube: box 150,24 rust+4 round 3 shaded
+    mark line: line -80,(i-1)*6 80,(i-1)*6 rust-14 1.8 x 3
+  curl: oval 6,12 rust-20 at 75,-3
+  curl: oval 3,6 rust+14 at 75,-4 thick 1.4
+chilli : pepper-long "Chilli"
+paprika-powder : group "Paprika"
+  bowl: pot-small oak rust+10 at -20,0 size 1.2
+    heap: blob -36,3! -18,-22 0,-30 18,-22 36,3! red-8 over content
+  pepper: pepper-long at 72,18 size .6
+sesame : pile "Sesame"
+  of bit-sesame  rows 6  dx 20  dy 12  wild 90
+bit-sesame : group
+  leaf 21,11 cream-4 at -10,0 blunt shaded
+vanilla : group "Vanilla"
+  pod: limb -70,44,5 -10,8,9 60,-54,6 mahogany-10
+  pod: limb -56,58,5 10,20,9 78,-34,6 mahogany-16
+  flower: group at -26,-28
+    petal: leaf 42,18 butter+20 around 5 by 4,0 turn -90
+    lip: blob -8,-2 -12,16 0,22 12,16 8,-2 butter shaded
+pate : group "Pâté"
+  terrine: blob 78,-10! 74,34 60,40! both terracotta shaded
+  rim: oval 78,18 terracotta+10 at 0,-10
+  pate: oval 68,13 tan-10 at 0,-10
+    mark bit: speckle tan-30 26 2
+  leaf: leaf 26,12 olive x 2 at 0,-10 turn -30+i*180
+  berry: oval 4.4 crimson x 3 at -8+i*8,-14 shine
+lentils : pile "Lentils"
+  of bit-lentil  rows 6  dx 27  dy 13
+chickpeas : pile "Chickpeas"
+  of bit-chickpea
+bit-chickpea : group
+  body: blob 0,-13 12,-8 14,4 6,13 -6,13 -14,4 -12,-8 tan+18 shaded
+  beak: line 0,-13 2,-4 tan-20 2
+beans : pile "Beans"
+  of bit-bean  rows 4  dx 38  dy 24
+peas : pile "Peas"
+  of bit-pea
+buckwheat : pile "Buckwheat"
+  of bit-buckwheat  rows 5  dx 25  dy 17
+bit-buckwheat : group
+  body: poly -13,9 0,-14 13,9 brown+8 round 2 shaded
+  ridge: line 0,-12 -2,8 brown-16 1.8
+coffee-beans : pile "Coffee beans"
+  of bit-coffee  rows 4  dx 32  dy 22  wild 90
+tofu : group "Tofu"
+  cube: tofu-cube at -40,20
+  cube: tofu-cube at 28,24
+  cube: tofu-cube at -4,-30
+  leaf: leaf 24,10 leaf x 2 at 0,-52 turn -60+i*40
+fish-oil : bottle "Fish oil"
+  glass honey  label cream  cap white
+  fish: herring at -0.503,-50 size 0.217
+  pill: oval 15,9 honey+10 x 4 at 52+mod(i;2)*30,-8-floor(i/2)*20 turn i*30 shine
+pulses : group "Pulses"
+  pea: pile size .44 at -58,24
+    of bit-pea
+  lentil: pile size .44 at 58,24
+    of bit-lentil
+  bean: pile size .44 at 0,-24
+    of bit-bean  dx 38  dy 24  rows 4
+bit-pea : bit-round
+  color leaf+6

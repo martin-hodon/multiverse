@@ -1,0 +1,120 @@
+# PAPERS AND THINGS OF THE STATE AND THE LAW.
+paper-sealed : page                                  # signed and sealed
+  h 138 lines 7
+  sign: line -34,46 -26,36 -20,48 -12,38 -4,46 8,40 blue 2
+  seal: seal at 28,40
+constitution : group "Constitution"
+  roll: box 128,150 parchment
+  title: text "We, the People" 13 ink bold serif at 0,-54
+  line: line -50,0 50,0 ink+30 2.4 x 7 at 0,-32+i*11
+  end: box 148,16 parchment-12 round 8 at 0,-78+i*156 x 2
+  knob: box 10,8 walnut round 2 at 78,-78+i*156 x 2 mirror
+  seal: seal at 34,54 size 1.2
+law-book : group "Law"                               # the code with its paragraph sign
+  @stand
+  pages: box 96,128 paper at 6,-68
+  cover: box 100,134 crimson at 0,-68 round 4 shaded 8
+  spine: box 14,134 crimson-16 at -43,-68 round 3
+  frame: box 70,112 none edge gold thick 2 at 8,-68
+  sign: text "§" 66 gold bold serif at 8,-68
+arrest-warrant : paper-sealed "Arrest warrant"
+  lines 2 ystart .1
+  photo: box 40,40 cloud at 0,-22
+  head: head at 0,-4 size .72
+  hair: hair-short hair_black at 0,-4 size .72
+treaty : group "Treaty"                              # two flags, one page signed by both
+  @stand
+  flag: pole-flag blue white blue high 150 w 56 at -20,-20 flip
+  flag: pole-flag red white red high 150 w 56 at 20,-20
+  cloth: box 170,40 green at 0,-10
+  book: poly 0,-34 62,-42 68,-14 0,-6 both crimson
+  sheet: poly 0,-38 56,-45 60,-19 0,-11 both paper
+  line: line 10,-30+i*6 50,-36+i*6 ink+30 1.8 x 3 mirror
+  pen: pen slope -45 navy at 42,-20 size 0.377
+petition : page "Petition"
+  lines 0
+  row: line -38,0 -8,0 ink+30 2 x 7 at 0,-26+i*13
+  sign: line 0,-2 5,-7 9,1 15,-6 20,0 28,-4 mix(blue;black;odd(i)) 2 x 6 at 4,-26+i*13
+  pen: pen slope -45 red at 30,50 size 0.471
+fine : group "Fine"                                  # a ticket under the wiper
+  screen: poly -76,-54 76,-54 104,50 -104,50 glass
+    mark glare: poly -40,-60 -10,-60 -50,60 -90,60 glass+50
+  hood: poly -104,50 104,50 116,82 -116,82 red
+  ticket: box 62,80 yellow+30 at 10,6 turn -8
+  title: box 44,9 ink at 6,-22 turn -8 edge none
+  line: line -20,0 22,-6 ink+30 2.2 x 3 at 10,-4+i*10
+  sum: text "€ 40" 15 red bold at 16,34 turn -8
+  wiper: limb -84,56,5 60,-14,4 black
+  arm: line -84,56 -10,20 iron 3
+bribe : group "Bribe"                                # an envelope of notes changes hands under the table
+  table: box 200,16 walnut at 0,-52 round 2
+  leg: box 12,96 walnut-12 at 88,2 mirror
+  give: arm-side sleeve navy raise 0 bend 0 at -96,20 turn -90 size 1.3
+  note: box 52,24 green+20 at 6,8 turn -8+i*7 x 3
+  envelope: box 62,34 beige at 0,18
+  flap: line -31,2 0,20 31,2 beige-35 1.8
+  take: arm-side sleeve grey raise 0 bend 0 skin skin4 at 96,24 turn 90 size 1.3 flip
+coat-of-arms : group "Coat of arms"
+  @stand no
+  mantle: blob 0,-84 40,-80 82,-50 70,-20 90,10 66,30 70,60 30,70 0,50 both red
+  shield: shield-heater blue gold size 1.7,1.9 at 0,14
+    mark upright: none
+    mark beam: none
+  chevron: poly 0,-4 40,34 40,52 0,14 both gold
+  star: star 12 5 .45 gold at 21,-14 mirror
+  lion: star 13 8 .5 gold at 0,48
+  helmet: helm steel none at 0,-40 size .9
+  crown: crown at 0,-66 size .7
+shackles : group "Shackles"
+  ring: ring 30,20 iron at 56,20 mirror
+  hinge: box 10,14 iron+12 at 56,-8 mirror round 2
+  bolt: box 14,10 iron+12 at 56,50 mirror round 2
+  link: oval 11,6.5 iron x 7 at (i-3)*14,-12+20*cos((i-3)*30)-6 turn odd(i)*60 
+  hole: oval 5.4,2.4 paper x 4 at (i-1.5)*28,-12+20*cos((i-1.5)*60)-6 edge none
+loot : group "Loot"
+  @stand
+  sack: blob -8,-84 -20,-104 22,-104 8,-84! 44,-60 54,-20 36,0! -36,0! -54,-20 -44,-60 -8,-84! tan shaded 12
+  tie: box 24,8 brown at 0,-84 round 3
+  sign: text "€" 40 walnut bold at 0,-38
+  note: box 34,17 green+20 at 60,-10 turn i*9-8 x 3
+  coin: oval 8 gold x 5 at -76+i*9,-7-odd(i)*6
+protest : protest-sign "Protest"
+  w 84 h 56
+  size 1
+  mark_t: text "NO!" 34 red bold at 0,-69
+evidence : group "Evidence"                          # the knife in its numbered bag
+  bag: box 120,150 glass round 4 fade .81
+  strip: box 120,26 red at 0,-62 round 3
+  word: text "EVIDENCE" 14 white bold at 0,-62
+  knife: group turn 38 at 0,12
+    blade: blob -6,0! -6,-44 4,-66! 8,-40 6,0! steel
+    handle: box 14,40 black round 4 at 0,20
+  tag: box 44,24 yellow at 28,56 round 2
+  number: text "12" 16 black bold at 28,56
+alarm : group "Alarm"                                # a turning blue lamp, sounding
+  @stand
+  foot: box 84,14 iron at 0,-7 round 3
+  dome: blob 32,-14! 32,-50 0,-76 both blue+10 shine
+  lamp: oval 11,16 lemon at 0,-38
+  ray: leaf 24,7 yellow around 5 by 60,0 at 0,-42 fan 150
+emergency-call : group "Emergency call"
+  phone: box 86,150 black round 12
+  screen: box 74,120 red round 4 at 0,-4
+  number: text "112" 34 white bold at 0,-36
+  cross: poly 7,-22 7,-7 22,-7 22,7 7,7 7,22 both white at 0,22 edge none
+  wave: arc 60+i*14,60+i*14 60 -30 red 4 x 2 at 0,0 mirror
+decree : paper-sealed "Decree"
+  title 0
+  lines 4 ystart -.1
+  crown: crown at 0,-2 size .8
+will : paper-sealed "Will"
+  title 0
+  word: text "Testament" 12 ink bold serif at 0,-46
+invitation : group "Invitation"                      # a card half out of its envelope
+  back: box 130,84 rose at 0,24 round 3
+  card: box 112,96 paper at 0,-14 round 2
+  border: box 100,84 none edge gold thick 2 at 0,-14
+  heart: heart r 11 at 0,-34
+  line: line -30,0 30,0 ink+30 2.4 x 3 at 0,-12+i*9
+  pocket: poly -65,-18 0,30 65,-18 65,66 -65,66 rose+14
+  seam: line -65,66 -8,24 rose-14 2 mirror

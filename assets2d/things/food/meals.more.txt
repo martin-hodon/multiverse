@@ -1,0 +1,166 @@
+# MEALS AND DISHES
+meal : plate "Meal"
+  steak: meat-served at -26,-14 size .62
+  potato: dumpling amber+34 r 13 x 4 at 26+mod(i;2)*24,-20+floor(i/2)*13
+  pea: oval 4.4 leaf x 14 at -40+mod(i;7)*10,10+floor(i/7)*8 thick 1.2
+  fork: fork-flat at -122,42
+  knife: knife-flat at 122,42
+main-course : plate "Main course"
+  schnitzel: schnitzel-piece at -14,-12 size .8
+  lemon: citrus-half rind yellow pulp yellow+20 at 40,-14 size .5
+  parsley: leaf-coriander size .5 at 40,10 turn -20
+schnitzel-piece : group
+  body: blob -76,6 -60,-24 -22,-36 28,-34 66,-18 74,10 40,28 -20,30 -58,24 crust+6 rough 2,26 shaded
+    mark crumb: speckle crust+34 40 2.2
+    mark crumb: speckle crust-16 26 2
+starter : plate "Starter"
+  toast: slice at 0,-20 size .5,.32
+  cheese: oval 22,11 white at 0,-26
+  tomato: oval 11,8 red at -8,-34 mirror shine
+  leaf: leaf 22,11 leaf x 3 at 0,-34 turn -130+i*40
+  drizzle: line -52,8 -30,14 0,10 28,16 54,6 mahogany-20 3
+side-dish : bowl-served "Side dish"
+  fill porcelain-14
+  chip: box 10,50 yellow-6 round 1.5 x 11 at -48+i*9.6,-14-rnd(i)*10 turn -24+i*5+rnd(i)*8 over rim
+  chip-front: box 10,36 yellow round 1.5 x 8 at -40+i*11.4,-1+odd(i)*3 turn 50+rnd(i)*80
+schnitzel : plate "Schnitzel"
+  schnitzel: schnitzel-piece at 0,-10 size 1.06
+  lemon: citrus-half rind yellow pulp yellow+20 at -30,-16 size .42
+  parsley: leaf-coriander size .42 at 14,0
+soup : bowl-served "Soup"
+  fill amber+6
+  carrot: oval 8,4 orange x 4 at -40+i*24,-2+odd(i)*8 thick 1.2
+  noodle: line 0,0 8,-4 16,2 26,-2 cream 3 x 5 at -44+i*17,6-odd(i)*8
+  herb: leaf 7,4 leaf x 6 at -42+i*15,-4+odd(i)*9 turn i*50 thick 1
+  steam: steam at 0,-34
+broth : bowl-served "Broth"
+  fill honey+16
+  eye: oval 5-odd(i)*2,2.4-odd(i) honey+50 x 8 at -44+i*12,-3+odd(i)*9 thick 1
+  herb: leaf 7,3 leaf x 4 at -30+i*18,3-odd(i)*6 turn i*50 thick 1
+  steam: steam at 0,-34
+porridge : bowl-served "Porridge"
+  fill cream-4
+  swirl: line -40,4 -10,-6 22,6 44,0 cream-14 2.4
+  butter: box 17,9 butter round 2 at 0,-4
+  cinnamon: speckle-heap brown at 0,2
+  spoon: spoon-flat at 86,-54 turn 214 under body
+mashed-potato : bowl-served "Mashed potato"
+  fill butter+20
+  heap: blob -60,2 -44,-26 -10,-42 26,-36 54,-14 60,4 30,14 -30,14 butter+20 over content
+    mark ridge: line -44+i*16,-30 -30+i*18,-14 -34+i*20,8 butter-8 2.4 x 5
+  butter: box 18,12 butter-10 round 2 at 4,-34 turn 12
+puree : mashed-potato "Purée"
+  fill orange+20
+  heap orange+20
+    mark ridge: line -44+i*16,-30 -30+i*18,-14 -34+i*20,8 orange 2.4 x 5
+  no butter
+  herb: leaf-coriander size .4 at -8,-32 turn -20
+curry : bowl-served "Curry"
+  fill amber-14
+  rice: blob -62,2 -50,-20 -26,-28 -8,-12 -4,8 -30,14 white
+    mark grain: speckle cream-14 24 1.8
+  piece: box 15,11 tan-10 round 4 x 5 at 12+mod(i;3)*17,-6+floor(i/3)*11 turn i*30
+  chili: leaf 20,6 red at 26,-10 turn -20 blunt
+  leaf: leaf-coriander size .34 at 0,-4
+stew-tripe : bowl-served "Tripe"
+  @note Strips of a cow's stomach, cooked in a soup.
+  fill amber-10
+  strip: limb 0,0,8 9,-5,8 18,1,8 28,-3,8 cream-8 x 7 at -52+mod(i;4)*27,-5+floor(i/4)*11 thick 1.4
+  paprika: speckle-heap red
+  steam: steam at 0,-34
+gravy : group "Gravy"
+  boat: blob -70,-28! -40,-14 30,-16 74,-34! 60,14 26,34 -26,34 -52,12 porcelain shaded
+  handle: ring 20,12 porcelain at -76,-4 under boat size .8,1
+  foot: box 60,8 porcelain-8 round 3 at 0,38
+  sauce: blob -62,-25 -30,-13 30,-15 64,-30 30,-24 -20,-24 brown
+  drop: limb 72,-34,9 88,-20,8 90,10,7 brown
+sauce : group "Sauce"
+  pot: pot-small tomato size 1.5
+  spoon: spoon-flat at 76,-64 turn 216 under pot.rim
+  herb: leaf 12,7 leaf at -10,2 turn -30
+dressing : bowl-served "Dressing"
+  fill leaf+20
+  leaf: leaf-simple len 34 w 22 stalk 0 veins 3 x 7 at 0,6 turn -190+i*33
+  bottle: bottle size .62 at 104,-122 turn -122
+    glass glass+10  drink amber  cap none
+    label: none
+  stream: line 16,-70 11,-40 10,-8 amber 5
+salad : bowl-served "Salad"
+  fill leaf
+  leaf: leaf-simple lime len 40 w 28 stalk 0 veins 3 x 9 at 0,6 turn -196+i*27
+  tomato: tomato-slice x 3 at -34+i*32,-8-odd(i)*8 size .5
+  cucumber: oval 12,9 lime+34 x 3 at -20+i*24,8 edge forest
+  onion: ring 9,6 lilac x 2 at 6+i*26,-22 thick 1.2
+potato-salad : bowl-served "Potato salad"
+  fill cream
+  potato: oval 15,10 butter-6 x 11 at -46+mod(i;6)*18+floor(i/6)*9,-6-floor(i/6)*11+odd(i)*7
+  gherkin: box 8,6 olive x 5 at -36+i*18,0-odd(i)*8 turn i*30 thick 1.2
+  chive: line 0,0 8,3 leaf 2.6 x 9 at -46+i*11,-10+odd(i)*12
+fruit-salad : bowl-served "Fruit salad"
+  fill orange+30
+  kiwi: oval 13,10 lime x 2 at -34+i*44,-6
+    mark core: oval 5,3 cream
+  berry: oval 7 red x 4 at -46+i*28,4-odd(i)*14 shine
+  orange: sector 16 180 180 orange x 3 at -18+i*28,8-odd(i)*18
+  blue: oval 5.4 indigo x 5 at -52+i*25,-6+odd(i)*10
+omelette : plate "Omelette"
+  omelette: blob -60,6! -46,-28 0,-40 46,-28 60,6! 0,16 yellow shaded
+    mark spot: oval 9,5 amber x 5 at -36+i*18,-16-odd(i)*9
+  chive: line 0,0 7,-3 leaf 2.4 x 7 at -34+i*11,-20+odd(i)*10
+fried-egg : plate "Fried egg"
+  china sky+30
+  white: blob -56,0 -40,-20 -6,-26 26,-24 54,-8 48,10 14,16 -24,17 -46,12 white
+  yolk: oval 20,14 amber at 2,-7 shine
+scrambled-eggs : plate "Scrambled eggs"
+  curd: dumpling yellow r 17 x 12 at -50+mod(i;6)*20+odd(floor(i/6))*8,6-floor(i/6)*17-odd(i)*5 turn i*40 size 1,.8
+  chive: line 0,0 8,-3 leaf 2.6 x 9 at -44+i*11,-20+odd(i)*18
+meatballs : plate "Meatballs"
+  ball: meatball-one x 7 at -36+mod(i;4)*25+floor(i/4)*13,2-floor(i/4)*17
+  sauce: blob -60,8 -20,2 30,2 60,6 30,18 -30,18 tomato under ball
+meatball-one : group
+  oval 17,15 brown+4 shaded
+    mark speck: speckle brown-16 12 1.6
+patty : plate "Meat patty"
+  patty: oval 40,17 brown-4 x 2 at -18+i*34,2-i*12 shaded
+    mark mark: line -30+i*18,-16 -36+i*18,16 brown-20 3.4 x 4
+  mustard: blob 34,16 48,8 62,13 50,22 amber
+kebab-skewer : plate "Kebab"
+  stick: line -98,18 98,-36 oak 4
+  meat: box 25,24 brown+6 round 5 x 4 at -66+i*42,10-i*12 turn -15 shaded
+  pepper: box 15,26 red round 5 x 3 at -45+i*42,4-i*12 turn -15 shaded
+  onion: ring 13,9 lilac x 2 at -30+i*60,18 size 1,.6
+doner : group "Doner kebab"
+  bread: blob -66,-22! -70,20 -30,62 30,62 70,20 66,-22! tan shaded
+    mark spot: oval 7,4 crust-10 x 8 at -50+mod(i;4)*32,10+floor(i/4)*24
+  meat: limb -52,-20,13 -40,-36,13 -28,-24,12 brown+4 x 4 at i*24,0 under bread
+  salad: leaf 34,24 lime scallop 2,8 x 5 at -44+i*22,-22 turn -110+i*10 under meat
+  cabbage: limb -50,-24,5 -38,-46,5 -30,-30,5 purple+20 x 4 at i*24,2 under bread
+  tomato: oval 13,8 red x 3 at -34+i*34,-28 under bread
+  sauce: line -56,-24 -34,-14 -10,-26 16,-14 40,-26 58,-20 white 7
+currywurst : group "Currywurst"
+  tray: poly -84,-14 84,-14 72,16 -72,16 cream-4 round 4
+  piece: sausage-round x 9 at -62+mod(i;5)*30+floor(i/5)*16,-16-floor(i/5)*22 under tray
+  sauce: blob -50,-14 -40,-40 -10,-34 14,-48 40,-36 52,-14 30,-20 10,-8 -20,-18 tomato under tray
+    mark powder: speckle amber 26 1.8
+  fork: line 40,-20 74,-66 pine 5 under tray
+sausage-round : group                                # a slice cut from a sausage
+  with skin rust
+  oval 18,15 skin
+  oval 14,11 skin+34 thick 1.2
+bratwurst-roll : group "Bratwurst"
+  sausage: sausage caramel bend 12 w 27 size 1.24 at 0,-10
+    body
+      mark grill: line -48+i*20,-20 -58+i*20,40 brown-10 4 x 6
+  roll: blob -58,2! 0,12 58,2! 50,34 0,42 -50,34 crust+10 shaded
+  mustard: line -40,-14 -26,-6 -12,-14 2,-6 16,-14 30,-6 amber 5
+frankfurter : plate "Frankfurters"
+  sausage: sausage rust+10 bend 10 w 19 at -6,-14+i*16 x 2 size .9
+  mustard: blob 48,-4 62,-12 74,-4 60,4 amber
+seafood : plate "Seafood"
+  mussel: mussel-open x 2 at -50+i*24,-2-i*12
+  prawn: prawn-one at 16,-10 size .8
+  squid: ring 13,7 cream-6 x 3 at -14+i*24,10 size 1,.7
+  lemon: citrus-half rind yellow pulp yellow+20 at 60,-10 size .42
+mussel-open : group
+  back: leaf 40,24 slate-24 turn -60 blunt
+  meat: oval 13,7 amber+10 at 9,-16 turn -60

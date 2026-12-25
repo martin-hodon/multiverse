@@ -15,11 +15,11 @@ for S, sz in (("L", 1), ("R", -1)):
     z = lambda v: [v[0], v[1], v[2] * sz]
     parts += [
         {"id": f"thigh{S}", "parent": "body", "shape": "tube", "size": cap(z(HIP), z(KNEE), .009), "pos": z(sub(HIP, BODY)), "color": "@back",
-         "anim": {"axis": "z", "deg": 30, "speed": .8, "phase": 0}},
+         "anim": {"axis": "z", "deg": 30, "speed": 1.111, "phase": 0, "amp": True}},
         {"id": f"shin{S}", "parent": f"thigh{S}", "shape": "tube", "size": cap(z(KNEE), z(ANK), .006), "pos": z(sub(KNEE, HIP)), "color": "@back"},
         {"id": f"foot{S}", "parent": f"shin{S}", "shape": "tube", "size": cap(z(ANK), z([-.0, .002, .036]), .003), "pos": z(sub(ANK, KNEE)), "color": "@back"},
         {"id": f"arm{S}", "parent": "body", "shape": "tube", "size": cap(z(SH), z([.03, .003, .022]), .005), "pos": z(sub(SH, BODY)), "color": "@back",
-         "anim": {"axis": "z", "deg": 20, "speed": .8, "phase": 3.14}},
+         "anim": {"axis": "z", "deg": 20, "speed": 1.111, "phase": 3.14, "amp": True}},
     ]
 sh = []
 def S(id, **k):
@@ -62,7 +62,9 @@ d = {
     "name": "frog",
     "_about": "SCULPTED (2026-11-05, docs/engines.md 'the sculpt overlay'): a common frog sitting, 10 cm snout to vent -- the trunk tilted up at the shoulders over a sacral hump, a wide flat head with the mouth line running back under a dark mask to the tympanum, bulging gold eyes with horizontal pupils, pale dorsolateral ridges, short forelegs with the hands turned in, the hind legs folded in a Z (thigh forward, shank back, the long foot forward again) on splayed webbed toes; dark spots over an olive-green back, a cream belly",
     "kind": "parts",
-    "flags": {"shy": 3, "shore": True, "hop": {"period": .9, "h": .16}, "print": "paw"},
+     # (2026-12-19 motion review: the hop (hopLift) now lifts the body -- skeleton.js HOP LIFT; the legs' and arms' anims beat in step with it,
+     #  speed 1 / period, and only as it goes, amp; phase pi: up as the thighs swing back, the kick)
+    "flags": {"shy": 3, "shore": True, "hopLift": {"period": .9, "h": .16, "phase": 3.1416}, "print": "paw"},
     "colors": {"back": "#5e8a3c", "side": "#7a9448", "belly": "#e6dfbc", "ridge": "#a8a466", "tymp": "#5c4426", "mask": "#4a3a22", "mouth": "#2a2216", "web": "#8a9a58", "eye": "#c89a3a", "eyeDark": "#6a5020"},
     "parts": parts,
     "sculpt": {

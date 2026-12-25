@@ -1,0 +1,114 @@
+# SIGNS AND SPEECH: speech bubbles, gestures, signs that tell something.
+
+# ---- what is said: `bubble`, its words short lines
+question : speech-bubble "Question"
+  words: text "?" 54 red bold
+answer : group "Answer"
+  question: speech-bubble sky w 80 h 54 tx -44 ty 46 at -36,-34
+    words: text "?" 40 navy bold
+  answer: speech-bubble lime+20 w 96 h 58 tx 52 ty 50 at 34,34
+    tick: tick green-10 at -0.816,1.3 size 1.3
+speech : speech-bubble "Statement"
+  words: writing 66 n 3 gap 13 wide 4 at 0,-13
+communication : group "Communication"
+  left: speech-bubble sky w 96 h 58 tx -52 ty 50 at -26,-36
+    words: writing 60 n 3 gap 12 wide 3.6 at 0,-12
+  right: speech-bubble amber+30 w 96 h 58 tx 52 ty 50 at 30,34
+    words: writing 60 n 2 gap 12 wide 3.6 at 0,-6
+agreement : speech-bubble "Agreement"
+  tick: tick green at -0.816,1.3 size 1.3
+disagreement : speech-bubble "Disagreement"
+  cross: line -14,-14 14,14 red 8
+  cross: line 14,-14 -14,14 red 8
+exclamation : speech-bubble "Exclamation"
+  color yellow w 110 h 80 tx -36 ty 72
+  words: text "!!!" 52 red bold
+swearing : speech-bubble "Swear word"
+  bolt: line -34,-14 -24,0! -34,0! -24,16 red 4
+  star: star 11 5 .45 amber at -6,0
+  swirl: line 12,6 20,10 24,0 14,-8 8,2 14,14 violet 3.4
+  words: text "!" 34 ink bold at 38,0
+quotation : speech-bubble "Quotation"
+  mark-l: text "“" 60 red bold at -34,14
+  mark-r: text "”" 60 red bold at 34,14
+  words: writing 30 n 3 gap 10 wide 3 at 0,-10
+languages : group "Languages"
+  left: speech-bubble red+20 w 74 h 54 tx -36 ty 48 at -44,-34
+    words: text "A" 36 white bold
+  middle: speech-bubble blue w 74 h 54 tx 36 ty 48 at 42,-22
+    words: text "Я" 36 white bold
+  right: speech-bubble green w 74 h 54 tx -20 ty 48 at -8,42
+    words: text "文" 34 white bold
+translation : group "Translation"
+  from: sheet w 70 h 84 at -52,-14
+    words: text "A" 46 navy bold
+  to: sheet w 70 h 84 cream at 52,14
+    words: text "文" 42 red bold
+  arrow: line -10,-52 30,-58 50,-40 blue 4
+  head: poly 42,-42 58,-42 50,-30 blue edge none
+  arrow: line 10,52 -30,58 -50,42 blue 4
+  head: poly -42,44 -58,44 -50,32 blue edge none
+
+# ---- signs
+symbols : sign-card "Symbols"
+  sign " "
+  no line
+  heart: heart red at -40,-36 size 2.1
+  star: star 26 5 .42 amber at 40,-38
+  sun: sun amber r 13 at -40,40
+  peace: ring 25,21 blue at 40,40
+  peace: line 0,-22 0,22 blue 4 at 40,40
+  peace: line 0,0 15,16 blue 4 at 40,40
+  peace: line 0,0 -15,16 blue 4 at 40,40
+information : group "Information"
+  disc: oval 80 blue
+  dot: oval 11 white at 0,-40 edge none
+  stem: poly -20,-18 12,-18 12,36 22,36 22,48 -22,48 -22,36 -12,36 -12,-6 -20,-6 white edge none
+warning : group "Warning"
+  plate: poly 0,-80 88,70 -88,70 yellow round 14
+  rim: poly 0,-60 70,60 -70,60 none edge black thick 7 round 8
+  bar: poly 9,-26 5,22 both black edge none
+  dot: oval 7 black at 0,40 edge none
+logo : group "Logo"                                  # an invented mark: a leaf in a drop, its name under it
+  card: box 170,170 white round 10
+  drop: leaf 92,72 teal turn -90 fat .36 at 0,40 blunt
+  leaf: leaf 52,28 lime at -8,24 turn -52
+  vein: line -8,24 14,-4 white 2.6
+  name: text "nolu" 30 teal bold at 0,62
+direction-sign : group "Sign"
+  @stand
+  post: box 10,170 walnut at 0,-85
+  arrow: poly -50,-18 40,-18 62,0 40,18 -50,18 oak at 6,-138 round 3
+    mark grain walnut 3
+  words: line -36,-138 34,-138 cream 6
+  arrow: poly 50,-16 -40,-16 -60,0 -40,16 50,16 oak at -6,-92 round 3
+    mark grain walnut 3
+  words: line -34,-92 34,-92 cream 6
+
+# ---- gestures: a big hand
+thumb-up : group "Praise"
+  cuff: box 34,54 navy at -62,22 round 4
+  wrist: box 26,42 skin2 at -40,22 round 6
+  thumb: limb -18,14,26 -2,-14,24 4,-48,20 skin2
+  palm: box 62,74 skin2 at 2,24 round 18
+  finger: box 50,18 skin2 round 9 x 4 at 18,-3+i*18
+gesture : group "Gesture"                            # the open V of two fingers
+  cuff: box 56,34 teal at 0,86 round 5
+  finger: limb -10,10,20 -28,-66,17 skin4
+  finger: limb 12,10,20 26,-68,17 skin4
+  palm: blob -30,2 0,-8 30,2 32,44 20,70 -20,70 -32,44 skin4
+  fold: limb 26,18,17 8,22,17 skin4
+  fold: limb 28,36,16 10,38,16 skin4
+  thumb: limb -30,44,18 -8,38,17 12,28,15 skin4
+applause : group "Applause"
+  cuff: box 40,30 red at -62,62 turn 45 round 4
+  cuff: box 40,30 blue at 62,62 turn -45 round 4
+  right: flat-hand skin4 at 40,42 turn -28
+  left: flat-hand skin2 at -40,42 turn 28 flip
+  spark: line 0,-60 0,-80 amber 5
+  spark: line 22,-58 34,-76 amber 5 mirror
+flat-hand : group                                    # a hand held flat, its wrist at the origin, the fingers up
+  with skin skin2
+  finger: limb 0,-46,14 0,-84+abs(i-1.4)*7,12 skin x 4 at -18+i*12,0
+  palm: blob -24,-52 24,-52 24,-14 14,10 -14,10 -24,-14 skin
+  thumb: limb -16,-8,15 -34,-34,13 skin

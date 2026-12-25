@@ -1,0 +1,212 @@
+# TRADES: a person in working clothes, the tool in the hand.
+
+worker : person "Worker"
+  skin skin3 cloth red lower denim shoes brown hairs hair_black
+  over: overalls denim
+  arm-r: arm-up held spanner
+  hat: hard-hat
+farmer : person "Farmer"
+  skin skin1 cloth red lower denim hairs hair_grey
+  top.collar red
+  mark checks white 6 on top.body
+  over: apron denim len 30
+  beard: beard
+  hat: straw-brim
+  arm-r raise 34 bend 0
+    hand.fork: fork-hay at 0,5 turn 34 behind
+
+craftsman : person "Craftsman"
+  cloth olive lower khaki-30 shoes brown
+  over: apron leather
+  arm-l: arm-up held hammer
+  arm-r: arm-up held screwdriver
+  beard: beard hair_brown len 8
+mechanic : person "Mechanic"
+  skin skin4 cloth navy+15 lower navy+15 hairs hair_black
+  mark smudge: oval 6,4 black fade .25 at -8,-112 on top.body
+  hair: hair-curly
+  belt: tool-belt
+  arm-l: arm-down held toolbox
+    fore.hand.thing by -6.4,36 size 0.286
+  arm-r: arm-up held spanner
+carpenter : person "Carpenter"
+  skin skin1 cloth amber lower brown shoes chocolate hairs hair_red
+  mark checks white 6 on top.body
+  belt: tool-belt
+  beard: beard hair_red len 6
+  arm-l: arm-up held saw
+    fore.hand.thing by 16.5,28 size 0.413 turn 240
+  arm-r over top raise 34 bend 0
+  beam: box 15,150 pine at 52,-75 shaded
+joiner : person "Joiner"
+  skin skin5 cloth cream lower olive-20 hairs hair_black
+  over: apron forest
+  hair: hair-bun hair_black
+  arm-l: arm-up held mallet
+  arm-r: arm-up held chisel
+    fore.hand.thing by 2.8,4.8 size 0.402 turn 150
+plumber : person "Plumber"
+  cloth sky lower navy
+  over: overalls navy
+  tash: moustache hair_brown at 0,-151
+  hat: flat-cap navy
+  arm-l: arm-up held spanner
+  arm-r: arm-up held pipe-bend
+blacksmith : person "Blacksmith"
+  skin skin3 cloth cream lower chocolate girth 1.12 hairs hair_black
+  over: apron leather
+  beard: beard hair_black len 8
+  arm-r: arm-up held hammer short 1
+  arm-l: arm-down raise 30 held horseshoe-tongs lean 118
+  anvil: anvil-block at -72,0 behind
+bricklayer : person "Bricklayer"
+  skin skin4 cloth orange lower khaki-20 shoes brown hairs hair_black
+  over: vest
+  hat: hard-hat white
+  arm-r: arm-up held trowel
+    fore.hand.thing by 9.1,13.7 size 0.276 turn 60
+  wall: box 74,56 brick at -56,-28
+    mark bricks cream 5
+  brick: box 22,11 brick+10 at -56,-61 turn -6
+barber : person "Barber"
+  skin skin3 cloth white lower black hairs hair_black
+  beard: beard hair_black len 4
+  over: vest wine band none
+  arm-l: arm-up held objects/household/comb
+    fore.hand.thing by 1,12.1 size 0.218 turn 240
+  arm-r: arm-up held scissors
+    fore.hand.thing by 5.5,11.1 size 0.284
+shoemaker : person "Shoemaker"
+  skin skin1 cloth teal lower brown hairs hair_grey
+  hair: hair-bald
+  specs: glasses
+  over: apron leather
+  arm-l: arm-up held shoe-single
+  arm-r: arm-up held hammer
+forester : person "Forester"
+  skin skin2 cloth olive lower khaki-35 shoes chocolate
+  beard: beard hair_brown len 6
+  top: jacket forest front khaki tied 0
+  sleeve forest
+  hat: felt-hat feather red
+  arm-l: arm-down held axe lean 180
+  tree: tree-fir at 66,0 size 2.1 behind
+furrier : person "Furrier"
+  skin skin2 cloth lilac lower grey-30 hairs hair_blond
+  hair: hair-bun hair_blond
+  specs: glasses
+  arm-l: arm-up held scissors
+    fore.hand.thing by 5.5,11.1 size 0.284
+  arm-r raise 50 bend 0
+  fur: fur-coat at 62,-61 size 0.598
+glassblower : person "Glassblower"
+  skin skin3 cloth blue lower brown hairs hair_black
+  specs: goggles
+  over: apron leather
+  pipe: glass-pipe at 43,-145 turn -70 size 1.1
+  arm-r over pipe raise 24 bend -165 short 1
+caretaker : person "Caretaker"
+  skin skin4 cloth grey lower grey-40 hairs hair_grey
+  top: jacket grey-8 front khaki tied 0
+  tash: moustache hair_grey at 0,-151
+  hat: flat-cap grey-30
+  arm-l: arm-down held key-ring
+  arm-r raise 34 bend 0
+    hand.held: broom at 0,5 turn 34 behind
+porter : person "Porter"
+  skin skin5 cloth crimson lower black hairs hair_black
+  top: jacket crimson front crimson tied 0 buttons 3
+  hat: peaked-cap crimson band gold
+  arm-l: arm-down held bag-tool wide 13
+  arm-r: arm-down held bag-tool wide 13
+    hand.thing color teal
+taxi-driver : person "Taxi driver"
+  skin skin4 cloth cream lower grey-35 hairs hair_black
+  over: vest leather band none
+  tash: moustache hair_black at 0,-151
+  hat: flat-cap grey-20
+  arm-r: arm-up held key-ring
+  taxi: car-front amber at -72,0 behind
+    lamp: box 30,11 lemon round 2 at 0,-87
+    word: text "TAXI" 9 black bold at 0,-87
+bus-driver : person "Bus driver"
+  skin skin3 cloth sky lower navy hairs hair_black
+  hair: hair-bob hair_black
+  over: vest navy band none
+  hat: peaked-cap navy
+  arm-l: arm-carry over wheel
+  arm-r: arm-carry over wheel
+  wheel: steering at 0,-98 size 1.25
+train-driver : person "Train driver"
+  skin skin1 cloth white lower navy hairs hair_blond
+  top: jacket navy
+  sleeve navy
+  hat: peaked-cap navy band red
+  engine: train-front red at -86,0 behind
+technician : person "Technician"
+  skin skin2 cloth white lower teal-15 hairs hair_brown
+  hair: hair-bob hair_brown
+  top: shirt teal
+  sleeve teal
+  belt: tool-belt black
+  arm-l: arm-up held screwdriver
+  arm-r: arm-front held meter lean 6 over top
+engineer : person "Engineer"
+  skin skin5 cloth sky lower navy hairs hair_black
+  hair: hair-long hair_black
+  over: vest orange
+  hat: hard-hat white
+  arm-l: arm-up held scroll-roll
+    fore.hand.thing blue+25 by 5.8,10 size 1.2 turn 60
+  arm-r: arm-front held clipboard lean 8 over over
+    fore.hand.thing by 1.1,0.475 size 0.207 turn -66
+miner : person "Miner"
+  skin skin2 cloth grey-15 lower grey-30 shoes black girth 1.05
+  mark smudge: oval 5,3 coal fade .25 at -9,-159
+  hat: hard-hat red
+    lamp: oval 6 lemon at 0,-50
+  arm-l: arm-up held pick-tool
+  coal: coal-heap at 62,0
+drudge : person "Drudgery"
+  skin skin3 cloth khaki lower brown hairs hair_black
+  head smile -.8
+  drop: leaf 9,6 sky x 2 at -32,-190+i*16 turn 60
+  sack: blob 14,-150 24,-206 40,-214! 46,-226! 58,-214! 62,-200 66,-146 40,-136 card-6 under head shaded
+    mark patch: box 18,18 card+14 at 42,-176 turn -6
+  arm-r over sack raise 60 bend -110
+  arm-l raise 40 bend 95 over top
+building-worker : worker "Building worker"
+  cloth orange
+  over: vest
+  arm-r: arm-up held shovel
+    fore.hand.thing by 2.7,4.7 size 0.45 turn 150
+inventor : person "Inventor"
+  skin skin1 cloth white lower brown hairs hair_grey
+  hair: hair-curly hair_grey
+  specs: glasses
+  top: jacket lilac-20 front white tie green
+  sleeve lilac-20
+  arm-r: arm-up held bulb
+  arm-l: arm-up held screwdriver
+guest-worker : person "Guest worker"
+  skin skin4 cloth green lower denim hairs hair_black
+  tash: moustache hair_black at 0,-151
+  hat: hard-hat
+  arm-l: arm-down held bag-tool
+  arm-r: arm-up held passport
+    fore.hand.thing by -2.2,-4.9 size 0.17
+manual-staff : group "Staff"
+  @stand
+  one: engineer at -70,-6 size .92
+  two: technician at 70,-6 size .92
+  three: clerk at 0,0
+architect : person "Architect"
+  skin skin2 cloth grey-50 lower beige-20 hairs hair_blond
+  hair: hair-bob hair_blond
+  specs: glasses
+  arm-l: arm-up held scroll-roll
+    fore.hand.thing blue+25 by 5.8,10 size 1.2 turn 60
+  arm-r raise 34 bend 78 over model
+  model: group at 26,-90 size .9
+    base: box 74,6 white at 0,3
+    house: house-small at 0,0 size 1.4

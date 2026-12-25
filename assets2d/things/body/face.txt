@@ -1,0 +1,205 @@
+# THE FACE and what is on it: each name shown on a face
+face : face "Face"
+  @show head
+expression : face "Facial expression"
+  worry 16 smile -.6 cloth lilac
+  hair: hair-long hair_red
+  mouth: mouth-open gape 3.4 w 3 at 0,-9
+head : face "Head"
+  skin skin4
+  hair: hair-curly hair_black
+  @show head hair
+eye : face "Eye"
+  @show eyes
+  @zoom 1.8
+ear : face "Ear"
+  @show ear
+  @zoom 1.4
+nose : face "Nose"
+  skin skin3
+  @show nose
+  @zoom 3
+mouth : face "Mouth"
+  @show mouth
+  @zoom 3
+lip : face "Lip"
+  skin skin5 lip rose
+  @show mouth.upper mouth.lower
+  @zoom 2
+mouth-corner : face "Corner of the mouth"
+  smile 1.6
+  @show mouth.corner
+  @zoom 2
+cheek : face "Cheek"
+  skin skin3
+  @show cheek
+  @zoom 1.9
+cheekbone : face "Cheekbone"
+  skin skin3 blush 0
+  cheekbone: limb 6.6,-17.4 11,-18 15.4,-20.5 skin3 4 mirror edge none
+  @show cheekbone
+  @zoom 1.7
+chin : face "Chin"
+  skin skin3
+  @show chin chin-dent
+  @zoom 4
+forehead : face "Forehead"
+  skin skin3
+  hair: hair-bald
+  @show forehead
+  @zoom 2
+temple : face "Temple"
+  skin skin3
+  hair: hair-bald
+  @show temple
+  @zoom 1.7
+neck : face "Neck"
+  skin skin3
+  @show neck throat
+  @zoom 2.6
+eyebrow : face "Eyebrow"
+  @show brow
+  @zoom 2
+eyelid : face "Eyelid"
+  shut 1 skin skin3
+  @show eyes.closed eyes.lash-line
+  @zoom 2
+eyelash : face "Eyelash"
+  @show eyes.eyelash
+  @zoom 2
+iris : face "Iris"
+  iris blue
+  @show eyes.ball.iris eyes.ball.pupil
+  @zoom 2
+nostril : face "Nostril"
+  skin skin3
+  @show nose.nostril
+  @zoom 5
+earlobe : face "Earlobe"
+  skin skin3
+  @show ear.earlobe
+  @zoom 1.4
+auricle : ear-cut "Auricle"
+  @show auricle fold
+dimple : face "Dimple"
+  skin skin3 smile 2 blush .1
+  hair: hair-tails hair_black
+  dimple: arc 1,2 160 -80 skin3-40 1 at 8,-11 mirror
+  @show dimple
+  @zoom 2.4
+freckles : face "Freckles"
+  skin skin1
+  hair: hair-braids hair_red
+  freckle: spots-face skin1-28
+complexion : face "Complexion"
+  skin skin3 blush .2 cloth white
+  hair: hair-bun hair_black
+  @show head neck throat ear
+adams-apple : head-side "Adam's apple"
+  skin skin3
+  hair: hair-side hair_black
+  neck: blob -15,-16 6,-6 6,2 10.5,5! 6.4,9 7,20! -17,20! -14,2 skin3
+  apple: blob 5,1.6 10.4,5 6,9.4 skin3-10 edge none
+  @show apple
+  @zoom 6
+wrinkles : face "Wrinkles"
+  cloth olive
+  hair: hair-bun hair_grey
+  wrinkle: line -8,0 -3,.8 3,-.2 8,.8 skin2-34 .7 x 3 at 0,-39+i*2.2 size 1-i*.12
+  crow-foot: line 0,0 3,(i-1)*1.2 skin2-34 .6 x 3 at 13,-22+(i-1)*.7 mirror
+  bag: arc 3.4,1.6 130 25 skin2-34 .6 at 7.6,-21 mirror
+  fold: line 3.6,-15 6.4,-12 7,-8 skin2-34 .7 mirror
+# ---- hair
+hair : face "Hair"
+  hair: hair-bob hair_red
+  @show hair
+haircut : face "Haircut"
+  skin skin3
+  hair: hair-short hair_black
+  cape: blob 7,2! 24,7 33,16 35,26! both white
+  comb: objects/household/comb at 27,-49 turn 120 size 0.109
+  scissors: scissors at -20,-36 turn 150 size 0.142
+hairstyle : face "Hairstyle"
+  skin skin4 cloth crimson
+  hair: hair-bun hair_black
+  roll: oval 5,4.6 hair_black x 5 at -15+i*7.5,-47-3*sin(i*45)
+  flower: oval 1.8 pink around 5 by 2.4,0 at 15,-46 thick .8
+  earring: oval 1.4 gold at 19.6,-14 mirror
+beard : face "Beard"
+  skin skin3 cloth olive
+  hair: hair-short hair_brown
+  beard: beard hair_brown len 18
+moustache : face "Moustache"
+  cloth brown smile .4
+  hair: hair-short hair_black
+  beard: moustache hair_black
+goatee : face "Goatee"
+  skin skin4 cloth navy
+  hair: hair-short hair_black
+  beard: beard-chin hair_black
+bald-head : face "Bald head"
+  hair: hair-bald
+  shine: limb -9,-41 -3,-43.4 skin2+45 2 edge none
+braid : face "Plait"
+  hair: hair-braids
+shock-of-hair : face "Shock of hair"
+  hair: hair-wild
+fringe : face "Fringe"
+  hair: hair-fringe hair_brown
+  @show hair.fringe
+  @zoom 2
+bun : face "Bun"
+  skin skin4
+  hair: hair-bun hair_black
+  @show hair.bun
+  @zoom 3
+curl : group "Curl"
+  with color hair_brown
+  back: limb 14,0,9 0,7,8 -14,9,9 color-16 x 5 at 0,-40+i*17
+  end: limb -14,46,8 0,56,7 12,54,2 color
+  front: limb -14,-9,7 0,-6,13 14,1,7 color x 6 at 0,-40+i*17
+  light: line -8,-9 0,-7 7,-4 color+30 1.8 x 6 at 0,-40+i*17
+  root: limb 2,-66,5 -8,-62,7 -14,-50,8 color
+lock-of-hair : group "Lock of hair"
+  strand: limb (i-2)*2,-40,5 (i-2)*5-4,-12,8 (i-2)*4+6,16,7 (i-2)*3-2,46,1 hair_blond-abs(i-2)*8 x 5
+  band: box 18,7 red round 2 at 0,-36
+crown-of-head : bather-back "Crown of the head"
+  crown: oval 8,6 hair_brown+16 at 0,-196 edge none
+  whorl: arc 2+i*2,1.4+i*1.4 280 i*60 hair_brown-30 1 x 3 at 0,-196
+  @show crown whorl
+  @zoom 5
+# ---- mouth and teeth
+open-mouth : mouth-wide "Open mouth"
+tongue : mouth-wide "Tongue"
+  @show tongue
+gum : mouth-wide "Gum"
+  @show gum jaw-gum
+palate : mouth-wide "Palate"
+  @show palate ridge soft-palate
+tonsils : mouth-wide "Tonsils"
+  @show tonsil
+molar : mouth-wide "Molar"
+  @show molar lower-molar
+incisor : mouth-wide "Incisor"
+  @show incisor lower-incisor
+canine : mouth-wide "Canine tooth"
+  @show canine lower-canine
+tooth : tooth-whole "Tooth"
+tooth-section : tooth-cut "Tooth cut through"
+enamel : tooth-cut "Enamel"
+  @show enamel
+fang : group "Fang"
+  gum: blob -26,-40 0,-46 26,-40 24,-26 0,-20 -24,-26 flesh
+  fang: limb 0,-24,30 2,0,22 -8,30,10 -20,48,1 tooth under gum shaded 14
+# ---- more
+scalp : face "Scalp"
+  skin skin3
+  hair: none
+  scalp: blob 0,-46 13,-43 18.6,-32 17,-29 12,-38 0,-41 both skin3 edge none
+  stubble: line 0,0 .4,-1.4 hair_black .5 x 26 at -15+mod(i;13)*2.5,-42.4+floor(i/13)*2.2+abs(mod(i;13)-6)*.5
+  @show scalp stubble
+  @zoom 1.6
+pupil : face "Pupil"
+  iris sky
+  @show eyes.ball.pupil
+  @zoom 2

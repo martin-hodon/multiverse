@@ -1,0 +1,307 @@
+# SPORTSPEOPLE: a sportsman from the front or an athlete-side in a pose, with the gear.
+
+# ---- ball games
+footballer : sportsman "Footballer"
+  cloth red lower white socks red skin skin4 hairs hair_black number "9"
+  legs.leg-l raise 8 bend 4
+  legs.leg-r raise 52 bend -14 foot 13
+  arm-l raise 60 bend -20
+  arm-r raise 40 bend 30
+  ball: ball-foot at 92,-26
+footballer-woman : athlete-side "Footballer (woman)"
+  cloth sky lower navy skin skin1 lean -8
+  leg-near raise 48 bend 12 toe -20
+  leg-far raise -14 bend 10
+  arm-near raise -45 bend 25
+  arm-far raise 50 bend 40
+  trunk.head.hair: hair-side-tail hair_red
+  ball: ball-foot at 80,-24
+goalkeeper : sportsman "Goalkeeper"
+  cloth lime lower black socks lime number "1" hairs hair_blond trim black
+  legs.leg-l raise 22 bend 20
+  legs.leg-r raise 26 bend 24
+  arm-l raise 160 bend -40
+    hand.glove: glove-boxing orange at 0,1
+  arm-r raise 160 bend -40
+    hand.glove: glove-boxing orange at 0,1
+  ball: ball-foot 14 at 0,-214 under arm-l
+handball-player : athlete-side "Handball player"
+  cloth orange lower black skin skin3 lean 8
+  leg-near raise 55 bend 85
+  leg-far raise -12 bend 40
+  arm-near raise 40 bend 20
+  arm-far raise -120 bend -55
+    hand.held: ball-hand 11 at 0,14
+tennis-player : athlete-side "Tennis player"
+  cloth white lower white skin skin5 lean 10
+  leg-near raise 35 bend 25
+  leg-far raise -25 bend 20
+  arm-near raise 70 bend 10
+    hand.held: racket at 0,7 turn 150
+  arm-far raise -30 bend 30
+  trunk.head.hair: hair-side hair_black
+  ball: ball-tennis 7 at 112,-150
+hockey-player : person-side "Ice hockey player"
+  cloth blue lower navy girth 1.25 lean 24
+  leg-near raise 40 bend 45
+  leg-far raise -22 bend 12
+  arm-near raise 38 bend 30
+    hand.held: hockey-stick at -1.6,58 turn 6 size 0.544 flip
+      no puck puck-top
+  arm-far raise 55 bend 10
+  trunk.hat: ice-helmet blue
+  mark band: box 60,8 white at 0,-18 on trunk.top.body
+  skate: ice-skate at leg-near.shoe by 0,0
+  skate: ice-skate at leg-far.shoe behind
+  puck: oval 9,3.4 black at 142,2
+ice-helmet : group
+  with color blue
+  shell: blob 17,-38! 12,-48 -2,-54 -17,-47 -21,-30 -15,-14! -6,-18! -6,-36! color
+  strap: line -8,-18 8,-2 black 2
+ice-skate : group
+  with metal chrome
+  blade: poly -8,10 16,10 18,14 -10,14 metal round 1.5
+
+# ---- one's own strength
+boxer : person "Boxer"
+  skin skin4 cloth skin4 hairs hair_black
+  legs: legs-posed blue shorts 1 socks white
+    leg-l raise 12
+    leg-r raise 16
+  top: shirt skin4
+    no collar
+  arm-l raise 26 bend 200 over head
+    hand over cuff
+    hand.glove: glove-boxing size 1.5
+  arm-r raise 34 bend 186 over head
+    hand over cuff
+    hand.glove: glove-boxing size 1.5
+  over: belt white
+runner : athlete-side "Runner"
+  cloth amber lower navy lean 12 skin skin5
+  leg-near raise 62 bend 78
+  leg-far raise -28 bend 62
+  arm-near raise -48 bend 85
+  arm-far raise 45 bend 90
+  trunk.head.hair: hair-side hair_black
+runner-woman : runner "Runner (woman)"
+  cloth rose skin skin2
+  trunk.head.hair: hair-side-tail hair_brown
+weightlifter : sportsman "Weightlifter"
+  cloth crimson lower crimson girth 1.15 skin skin3
+  legs.leg-l raise 24 bend 24
+  legs.leg-r raise 24 bend 24
+  arm-l raise 150 bend 0
+  arm-r raise 150 bend 0
+  over: belt leather buckle steel
+  barbell: barbell at 0,-158 size .7 under arm-l
+gymnast : person "Gymnast"
+  skin skin1 cloth violet
+  hair: hair-bun hair_brown
+  legs: legs-posed skin1 shoes skin1
+    leg-l raise 0 bend 0
+    leg-r raise 112 bend -4
+  top: shirt violet
+  arm-l raise 100 bend -6
+  arm-r raise 160 bend 6
+  leotard: poly 20,-98 14,-80 0,-74 both violet
+  beam: box 150,10 suede at 0,5 round 3
+yogi : person "Yoga"
+  skin skin4 cloth teal
+  hair: hair-bun hair_black
+  legs: legs-posed purple shoes skin4
+    leg-l raise 0 bend 0
+    leg-r raise 58 bend 142
+  top: shirt teal
+  arm-l raise 30 bend 142 over top
+  arm-r raise 30 bend 142 over top
+  mat: box 120,6 lilac at 0,3 round 3
+climber : person-side "Climber"
+  cloth orange lower denim lean -10 hairs hair_blond
+  leg-near raise 85 bend 95 toe 10
+  leg-far raise 25 bend 20
+  arm-near raise 112 bend 20
+  arm-far raise 168 bend 5
+  trunk.hat: ice-helmet red
+  cliff: poly 40,-255 95,-255 95,10 28,10 34,-40 60,-52 62,-70 44,-95 50,-140 66,-170 52,-190 48,-222 stone behind
+  rope: line 6,-96 20,-160 58,-250 yellow 2.6
+cyclist : athlete-side "Cyclist"
+  cloth yellow lower black lean 50
+  leg-near raise 24 bend 16
+  leg-far raise 67 bend 110
+  arm-near raise 97 bend 2
+  arm-far raise 97 bend 2
+  trunk.head turn -34
+  trunk.head.helmet: ice-helmet red
+  bicycle: bicycle blue at 22,2 over leg-far
+skier : person-side "Skier"
+  cloth red lower navy lean 34 hairs hair_brown
+  leg-near raise 48 bend 62
+  leg-far raise 44 bend 58
+  arm-near raise 40 bend 60
+    hand.pole: line 0,-4 0,92 steel 3 turn -120
+  arm-far raise 44 bend 60
+  trunk.head turn -24
+    helmet: ice-helmet white
+    goggles: box 12,10 amber round 3 at 14,-26
+  ski: limb -66,0,4 40,0,5 66,-2,5 78,-11,3 teal at leg-near.shoe by 0,10 level
+
+# ---- fights
+fencer : person-side "Fencer"
+  cloth white lower white shoes black lean 6
+  leg-near raise 50 bend 48
+  leg-far raise -38 bend 4
+  arm-near raise 82 bend 4
+    hand.foil: foil at 0,6 turn 180
+  arm-far raise -110 bend -60
+  trunk.head.hair: none
+  trunk.hat: fencing-mask
+foil : group
+  blade: line 0,-4 0,-78 steel 2.4
+  guard: oval 7,3 brass at 0,-4
+  handle: limb 0,-2 0,8 black 4
+fencing-mask : group
+  face: blob 0,-50 18,-42 21,-22 12,-2 0,-1 -12,-10 -18,-30 -12,-46 grey
+    mark mesh-square grey-40 7 1
+  bib: poly 14,-6 8,10 -10,8 -8,-8 white round 2
+wrestler : sportsman "Wrestler"
+  skin skin2 cloth skin2 lower red shoes white girth 1.25 hairs hair_black
+  top: shirt skin2 girth
+    no collar
+  beard: beard hair_black len 8
+  singlet: poly 9,-146 12,-128 24,-112 25,-94 both red
+  legs.leg-l raise 20 bend 26
+  legs.leg-r raise 20 bend 26
+  arm-l raise 48 bend 30
+  arm-r raise 48 bend 30
+wrestling-man : athlete-side                         # bent forward, the arms out to seize
+  with lean 48
+  shoes white
+  leg-near raise 42 bend 48
+  leg-far raise -20 bend 14
+  arm-near raise 100 bend 10
+  arm-far raise 118 bend 20
+  trunk.head turn -20
+wrestling : group "Wrestling"
+  @stand
+  mat: oval 135,16 navy at 0,-2
+  mark ring: oval 105,11 amber at 0,-2
+  left: wrestling-man skin2 cloth red lower red at -62,0
+  right: wrestling-man skin4 cloth blue lower blue at 62,0 flip
+    trunk.head.hair: hair-side hair_black
+
+# ---- those round the game
+referee : sportsman "Referee"
+  cloth lemon lower black socks black hairs hair_grey trim black
+  arm-r raise 165 bend 4
+    hand.card: card-flat red at 0,14
+  arm-l raise 35 bend 128 over head
+    hand.whistle: whistle at -3.2,8.8 size 0.1
+coach : person "Coach"
+  cloth navy lower navy shoes white skin skin3
+  hair: hair-bald
+  top: tracksuit navy
+  whistle: line 9,-146 0,-116 white 1.6 mirror
+  whistle: whistle at -1.2,-116 size 0.1
+  arm-r raise 14 bend 100 over top
+    hand.board: clipboard at 1.9,10.1 turn -86 size 0.226
+fan : person "Fan"
+  cloth red lower denim hairs hair_blond skin skin1
+  arm-l raise 150 bend 10
+  arm-r raise 150 bend 10
+  scarf: limb -46,-207 0,-198 46,-207 white wide 15 flat
+    mark stripes red 7
+  paint: box 7,3 red round 1 at 11,-165 mirror edge none
+champion : sportsman "Champion"
+  cloth sky lower white hairs hair_brown
+  arm-l raise 160 bend -40
+  arm-r raise 160 bend -40
+  medal: medal
+  cup: trophy size 1.2 at 0,-202 under arm-l
+loser : sportsman "Loser"
+  cloth olive lower white hairs hair_red skin skin1
+  head smile -2
+    eyes: line 4,-23 7.5,-21 11,-23 black 1.6 mirror
+    tear: leaf 7,4 sky turn -90 at 11,-10
+  arm-l raise 4 bend 2
+  arm-r raise 4 bend 2
+  ball: ball-foot at 34,-10
+sporting-director : person "Sporting director"
+  cloth grey-40 lower grey-40 skin skin2
+  hair: hair-short hair_grey
+  top: jacket grey-40
+  arm-l raise 14 bend 88 over top
+    hand.ball: ball-foot 13 at 2,14 level
+
+# ---- several together
+team : group "Team"                                  # two rows: the back row stands higher
+  @stand
+  back: person-far shorts 1 cloth red lower white skin mix(skin1;skin4;rnd(i)) hairs mix(hair_blond;hair_black;t) x 3 at -52+i*52,-46
+  front: sportsman cloth red lower white socks red skin mix(skin4;skin2;rnd(i+4)) hairs mix(hair_black;hair_red;t) x 4 at -78+i*52,0
+  ball: ball-foot at 0,-8
+teammates : group "Teammates"
+  @stand
+  left: sportsman cloth amber lower navy skin skin5 hairs hair_black number "4" at -32,0
+    arm-r raise 85 bend 10
+  right: sportsman cloth amber lower navy skin skin1 hairs hair_red number "8" at 32,0
+duel : group "Duel"
+  @stand
+  left: fencer at -98,0
+  right: fencer at 98,0 flip
+match : pitch-scene "Match"
+  left: footballer-woman at -45,88 size .6
+  right: athlete-side cloth amber lower black skin skin4 at 70,88 size .6 flip
+    leg-near raise 40 bend 40
+    leg-far raise -25 bend 30
+    arm-near raise -35 bend 60
+relay : scene "Relay race"
+  earth roof_tile+12
+  lane: line -130,46+i*24 130,44+i*24 white 2 x 3
+  behind: runner cloth sky lower navy at -52,90 size .62
+    arm-far raise 78 bend 6
+      hand.baton: limb 0,0 22,6 yellow 5
+  ahead: runner-woman cloth sky lower navy at 58,90 size .62
+    arm-near raise -72 bend 8
+marathon : scene "Marathon"
+  earth asphalt+25  horizon 20
+  skyline: box 34,50+30*rnd(i+3) mix(sandstone;sky-10;rnd(i)) x 8 at -119+i*34,20 under ground
+  post: box 8,86 red at 106,0 mirror
+  banner: box 232,30 red at 0,-56 round 3
+  sign: text "42 km" 22 white bold at 0,-56
+  runner: runner x 3 at -74+i*70,88 size .58 cloth mix(lime;violet;t) skin mix(skin5;skin2;t)
+    trunk.number: box 14,12 paper at 0,-26 turn -4 thick 1.2
+training : scene "Training"
+  man: footballer-woman cloth lime at -35,86 size .62
+  cone: cone-traffic x 4 at 22+i*26,72+odd(i)*14
+  goal: goal-frame w 90 h 40 at 60,34 under ground
+cone-traffic : group
+  body: poly 0,-22 8,0 both orange
+  mark band: box 30,5 white at 0,-10
+penalty-kick : pitch-scene "Penalty"
+  goal: goal-frame at 0,46
+  keeper: goalkeeper at 0,48 size .27
+    no ball
+  man: footballer at -28,96 size .4
+    no ball
+  spot: oval 7,2 white at 24,92 edge none
+  ball: ball-foot 7 at 24,86
+free-kick : pitch-scene "Free kick"
+  goal: goal-frame at 36,40
+  wall: person-far shorts 1 x 4 at 28+i*22,62 size .3 cloth blue lower white skin mix(skin2;skin4;odd(i)) hairs mix(hair_blond;hair_black;t)
+  man: footballer-woman at -72,92 size .5
+foul : pitch-scene "Foul"
+  fallen: athlete-side cloth blue lower white skin skin1 at -88,60 size .55 turn 84
+    leg-near raise 60 bend 90
+    arm-near raise 40 bend 60
+  man: referee at 55,90 size .56
+winners-podium : group "Winners' podium"
+  @stand
+  second: sportsman cloth sky lower navy skin skin3 hairs hair_black at -62,-32
+    medal: medal silver
+  third: sportsman cloth violet lower navy skin skin1 hairs hair_blond at 62,-24
+    medal: medal bronze
+  first: champion at 0,-50
+    no cup
+  step: podium-block high 32 place "2" at -62,0
+  step: podium-block high 24 place "3" at 62,0
+  step: podium-block high 50 at 0,0

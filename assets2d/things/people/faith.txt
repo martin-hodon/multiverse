@@ -1,0 +1,204 @@
+# PEOPLE OF FAITH.
+priest : robed "Priest"                              # at Mass: alb, stole and chasuble, the book
+  cloth white hairs hair_brown
+  chasuble: blob 9,-148! 34,-128 36,-88 22,-46 0,-38 both green under head
+  collar: poly 0,-136 9,-149 both white under head
+  cross: cross-latin gold 30 at 0,-98
+  arm-l raise 60 bend -60
+  arm-r raise 60 bend -60
+parish-priest : robed "Parish priest"                # in his black cassock with the white collar
+  cloth black hairs hair_grey skin skin3
+  mark buttons: oval 1.5 grey x 13 at 0,-132+i*10 on top.body edge none
+  collar: box 9,6 white at 0,-146 round 1 thick 1.4 under head
+  specs: glasses
+  arm-r over top raise 24 bend 84
+    hand.held: book-shut red at 0,8 size 0.226 level
+pastor : person "Pastor"                             # Protestant: a black gown with white bands
+  cloth black hairs hair_blond skin skin2
+  hair: hair-bob hairs
+  legs: gown cloth
+  top: coat cloth hem 6 flare 33
+  bands: poly 0,-144 7,-122 1,-122 white mirror
+  arm-r over top raise 24 bend 84
+    hand.held: book-shut black at 0,8 size 0.226 level
+bishop : priest "Bishop"
+  hairs hair_grey
+  chasuble violet
+  hat: mitre by 0,-62 size 0.313
+  arm-r raise 34 bend -34
+    hand.held: crozier at 0,5 level behind
+pope : robed "Pope"
+  cloth white hairs hair_grey skin skin1
+  cape: blob 9,-148! 31,-134 30,-108 0,-100 both white under head
+  sash: box 46,10 white-8 at 0,-92
+  hat: skullcap white 5
+  cross: pendant-cross
+  arm-r raise 34 bend -128
+  arm-l raise 40 bend -10
+monk : robed "Monk"
+  cloth brown skin skin2 hairs hair_brown
+  hair: tonsure hairs
+  hood: blob 0,-144 18,-150 27,-136 0,-124 both brown-12 under head
+  rope: box 46,5 cream at 0,-92 round 2
+  rope-end: line 10,-90 12,-60 10,-44 cream 4
+  beard: beard hairs 6
+  arm-r over top raise 22 bend 84
+  arm-l over top raise 22 bend 84
+tonsure : group                                      # a ring of hair round a shaven crown
+  with color hair_brown
+  ring: blob 0,-44 13,-43 21,-34 19,-22! 16,-33 0,-38 both color
+nun : robed "Nun"
+  cloth black skin skin4
+  hair: none
+  hat: headscarf white
+  veil: blob 0,-206 21,-200 28,-170 32,-108 18,-116 21,-160 13,-190 0,-196 both black
+  cross: pendant-cross silver by 0,6
+  arm-r over top raise 22 bend 84
+  arm-l over top raise 22 bend 84
+saint : robed "Saint"
+  cloth sky hairs hair_brown skin skin3
+  halo: halo at 0,-151 behind
+  cape: poly 12,-146 27,-138 34,-10 18,-10 crimson under head
+  hair: hair-long hairs
+  beard: beard hairs 6
+  no arm-l arm-r
+  hands: praying-hands sleeve sky
+prophet : robed "Prophet"
+  cloth sand hairs white skin skin4
+  hair: hair-long hairs
+  beard: beard hairs 34
+  band: box 46,8 brown at 0,-92
+  mantle: poly -9,-148 -28,-138 -33,-10 -14,-10 -4,-90 walnut under beard
+  arm-r raise 34 bend -34
+    hand.held: staff at 0,5 level behind
+  arm-l raise 140 bend 0
+apostle : prophet "Apostle"
+  cloth teal-10 hairs hair_brown skin skin3
+  mantle cream
+  hair: hair-short hairs
+  beard: beard hairs 10
+  arm-r over top raise 24 bend 84
+    hand.held: scroll-roll at 0,6 level turn 70
+  arm-l raise 9 bend 6
+hermit : robed "Hermit"                              # in rags before his cave
+  cloth olive-10 hairs hair_grey skin skin2
+  shoes skin2
+  cave: blob -96,6! -96,-120 -60,-215 10,-238 76,-200 98,-100 96,6! stone behind rough 3,16
+  hollow: blob -62,4! -60,-120 -20,-196 40,-190 64,-110 62,4! stone-60 behind over cave
+  hair: hair-long hairs
+  beard: beard hairs 40
+  rope: box 44,4 straw at 0,-92
+  patch: box 14,13 brown at -14,-40 turn 8 thick 1.4
+  arm-r raise 26 bend -26
+    hand.held: staff up 40 down 90 at 0,5 level behind
+pilgrim : person "Pilgrim"                           # a wide hat with the scallop shell, staff and gourd
+  cloth walnut lower tan shoes brown hairs hair_brown skin skin2
+  legs: trousers lower shoes
+  top: coat cloth hem 58 flare 28
+  cape: blob 9,-148! 29,-136 28,-112 0,-106 both walnut-15 under head
+  shell: sector 13 120 -150 cream at 12,-115 thick 1.4
+  rib: line 0,-3 0,-11 cream-35 1.2 x 3 at 12,-115 turn (i-1)*30
+  beard: beard hairs 6
+  hat: brimmed-hat walnut-15 cream 32 14
+  arm-r raise 28 bend -28
+    hand.held: staff up 78 at 0,5 level behind
+      gourd: blob 0,0 5,4 3,9 8,18 0,25 both amber at 3,-52 thick 1.6
+missionary : person "Missionary"
+  cloth cream lower cream-10 shoes brown hairs hair_blond skin skin1
+  hat: pith-helmet by 0,-36 size 0.329
+  cross: pendant-cross brown
+  arm-r raise 34 bend -120
+    hand.held: book-shut black at 0,10 size 0.226 level
+jewish-man : person "Jew"                            # kippah and prayer shawl, a prayer book
+  cloth white lower black hairs hair_brown skin skin2
+  beard: beard hairs 10
+  hat: skullcap navy
+  shawl: poly 6,-149 22,-147 27,-70 10,-70 white mirror under beard
+    mark stripes: box 60,4 navy x 3 at 0,-92+i*7
+  fringe: line 0,0 0,8 white-25 1.6 x 4 at 12+i*4,-70 mirror
+  arm-r over shawl raise 24 bend 88
+    hand.held: book-shut navy none at 0,8 size 0.226 level
+jewish-woman : person "Jewish woman"                 # lights the Sabbath candles
+  cloth navy hairs hair_brown skin skin2
+  hair: headscarf lilac
+  legs: skirt cloth len 70
+  top: dress cloth
+  arm-l raise 40 bend 30
+  arm-r raise 40 bend 30
+  table: box 120,10 white at 0,-70 round 2
+  cloth: poly 56,-65 52,-10 both white shaded 8
+  candle: candlestick x 2 at -13+i*26,-78 size 0.279
+muslim : person-side "Muslim"                        # at prayer, sitting back on his heels on the prayer rug
+  cloth white lower white hairs hair_black skin skin4
+  leg-near raise 86 bend 172 toe -70
+  leg-far raise 86 bend 172 toe -70
+  trunk
+    hat: blob -19,-34! -17,-48 0,-53 14,-47 17,-38! white at 1,-58
+    arm-near raise 40 bend 72
+    arm-far raise 48 bend 70
+    beard: poly 13,-3 17,-9 4,-12 -3,-9 4,2 hair_black at 1,-58 round 1 under arm-near
+  rug: poly -78,-90 52,-90 74,-70 -92,-70 crimson behind
+    mark edge: line -72,-87! 48,-87! 64,-74! -82,-74! -72,-87! gold 2.4
+muslim-woman : person "Muslim woman"
+  cloth teal hairs hair_brown skin skin3
+  hair: headscarf rose
+  legs: gown cloth
+  top: dress cloth
+believer : person-side "Believer"                    # kneeling, hands folded
+  cloth green lower brown hairs hair_grey skin skin2
+  leg-near raise 0 bend 88
+  leg-far raise 2 bend 88
+  trunk.head shut 1
+  trunk.arm-near raise 42 bend 78
+  trunk.arm-far raise 46 bend 76
+sermon : group "Sermon"                              # from the pulpit
+  @stand
+  preacher: pastor at 0,-52
+    head.mouth: oval 4,3 wine at 0,-10
+    arm-r raise 60 bend -90
+      hand.held: none
+    arm-l raise 60 bend -40
+  roof: poly 0,-292 30,-270 56,-258 56,-248 both walnut
+  stem: poly 12,0 16,-40 both walnut
+  tub: poly 58,-122 46,-38 both walnut-6 shaded 10
+  rim: box 128,10 walnut+10 at 0,-126 round 2
+  panel: box 26,58 walnut-20 at (i-1)*32,-82 x 3 thick 1.6
+  cross: cross-latin gold 20 at 0,-86
+  book: poly 0,-134 24,-140 24,-131 both paper
+meditation : group "Meditation"                      # cross-legged, eyes closed
+  @stand
+  with skin skin3, cloth orange, hairs hair_brown
+  mat: oval 78,10 teal at 0,-4
+  sitter: person at 0,72
+    cloth orange skin skin3 lower cream
+    hair: hair-bun hairs
+    head.eyes: arc 3.4,2 180 0 black 1.8 at 7.5,-24 mirror
+    legs: none
+    arm-l raise 34 bend -10
+    arm-r raise 34 bend -10
+  thigh: limb 12,-22,24 50,-14,20 cream mirror
+  shin: limb 48,-10,17 -16,-6,13 cream
+  shin: limb -48,-10,17 16,-6,13 cream
+  foot: oval 9,5 skin at -20,-4 mirror
+baptism : group "Baptism"
+  @stand
+  priest: parish-priest at -44,0
+    stole: stole white gold under head
+    arm-r over top raise 62 bend 14
+      hand.held: none
+    arm-l raise 9 bend 0
+  mother: mother at 48,0
+  font: blob -30,-104! 30,-104! 24,-82 8,-72 8,-20 22,0! -22,0! -8,-20 -8,-72 -24,-82 marble shaded 12
+  water: oval 28,5 water at 0,-104
+  drop: leaf 9,5 sky turn 90 fat .7 x 3 at 14+i*6,-122+i*5 thick 1.2
+astrologer : robed "Astrologer"
+  cloth indigo hairs white skin skin2
+  mark stars: star 5 5 .4 gold x 14 at -28+rnd(i)*56,-130+i*9 on top.body
+  hat: pointed-hat indigo gold
+  beard: beard hairs 26
+  arm-r raise 50 bend -90
+    hand.held: star-chart at 0,8 level
+star-chart : group
+  sheet: box 50,42 navy at 12,-10 round 2
+  sign: line 0,0 9,-9 20,-4 27,-14 gold 1.4 at -1,-6
+  star: star 4 5 .4 gold x 4 at -1+i*9,-6-odd(i)*9 thick 1

@@ -17,9 +17,10 @@
 #   CORRIDOR a roofed `range`, open between its posts both sides.
 #   East is +x, south is +z. Numbers are worked here and written as numbers.
 import os, json, math
+from kit import parts_build
+from stairs import flight_way
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 comp = lambda use, params, at, **kw: {"type": "component", "use": use, "params": params, "at": at, **kw}
 Q = math.pi / 2
 r4 = lambda v: round(v, 4)
@@ -50,7 +51,7 @@ add("longevity hill", {"type": "loft", "axis": "x", "half": True, "hill": True, 
 def flight(name, x, z, w, base, top, rise, run=.3, ground=None, about=None):
     n = max(1, round((top - base) / rise)); L = n * run
     d = {"type": "flight", "width": w, "run": run, "rise": r4((top - base) / n), "base": base, "top": top, "landing": 0,
-         "at": [[r4(x + w / 2), 0, r4(z), Q]]}
+         "at": [flight_way(x, z, "n", w)]}
     if ground is not None: d["ground"] = ground
     if about: d["_about"] = about
     add(name, d)

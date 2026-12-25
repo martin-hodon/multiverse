@@ -1,0 +1,183 @@
+mule : equine "Mule"
+  coat chocolate+12
+  head.ear-near len 27 w 9
+  head.ear-far len 27 w 9
+  head muzzle beige
+
+black-horse : equine "Black horse"
+  coat black+6  mane black-30  hoof grey-30
+  head.eye ring grey
+
+roe-deer : cervine "Roe deer"
+  coat tan-22  belly cream
+  head.ear-near len 25 w 12
+  head.ear-far len 25 w 12
+  mark rump-patch: oval 9,13 white at -48,-6 on skin
+  no tail
+
+gazelle : cervine "Gazelle"
+  coat tan  belly white  tuck .16
+  mark side-band: limb 44,12,8 0,8,9 -40,6,7 chocolate on trunk
+  mark cheek: line 6,8 20,8 white 3 on head.jaw
+  horn-far: horn at head.horns by 6,1 len 42 w 5 curl .8 horn grey-30 turn 10 tone -14 under skin
+  horn-near: horn at head.horns len 42 w 5 curl .8 horn grey-30 turn -6
+  tail coat chocolate
+
+bull : bovine "Bull"
+  coat rust-26
+  deep 68
+  neck 38,-10,66 78,-30,42
+  head r 18
+  horn len 24 w 8
+  ring: arc 5 220 -20 gold 2.4 at head.tip by 2,5
+
+calf : bovine "Calf"
+  long 88  deep 42  leg 48  limb 17  w 9  coat rust+10  belly cream
+  neck 28,-4,34 52,-32,22
+  head r 14 long 24 snout 16 muzzle rose+40 turn 24
+  no horn
+
+piglet : porcine "Piglet"
+  hoof rose-40  long 80  deep 44  leg 20  limb 15  coat pink+20
+  neck 30,-2,36 40,-6,34
+  head r 17 long 22 snout 13 drop 6
+
+lamb : caprine "Lamb"
+  long 70  deep 40  leg 34  limb 12  w 7  coat white  hoof grey-40
+  trunk scallop 3,22
+  neck 22,-8,26 38,-34,18
+  head r 12 long 18 coat ivory-6 turn 26
+
+kid : caprine "Kid"
+  long 70  deep 32  leg 38  limb 12  w 6.5  coat white  hoof grey-40
+  neck 22,-4,22 42,-34,15
+  head r 11 long 19 snout 10 turn 26
+  mark patch: blob -40,-20 -8,-22 -4,8 -30,14 -44,4 rust on trunk
+  horns: horn at head.horns len 9 w 4 curl .6
+
+lioness : cat-like "Lioness"
+  coat tan  belly cream
+  head long 17 snout 17 muzzle cream
+  head.ear-near: ear-round
+  head.ear-far: ear-round
+  tail tuft chocolate len 58
+
+polar-bear : bear-like "Polar bear"
+  coat ivory+20  belly ivory-6
+  neck 38,-6,50 74,-20,32
+
+kitten : cat-like "Kitten"
+  long 62  deep 34  leg 22  limb 13  w 9  coat orange  belly cream
+  neck 20,-6,26 32,-24,24
+  head r 20 long 17 snout 14 muzzle cream drop 8
+  mark bar: line -30+i*11,-24 -26+i*11,-6 orange-22 4 x 4 on trunk
+  tail: tail-thin at -30,-8 turn 140 len 34 w 8
+
+puppy : dog-like "Puppy"
+  long 64  deep 36  leg 22  limb 14  w 10  coat tan+10  belly cream
+  neck 20,-6,28 34,-26,26
+  head r 19 long 22 snout 16 muzzle cream drop 8
+  head.ear-near: ear-flop len 26 w 15 coat brown turn 118
+  head.ear-far: none
+  tail: tail-thin at -30,-10 turn 130 len 26 w 8
+
+ferret : rodent "Ferret"
+  long 116  deep 32  leg 14  coat cream-8  belly chocolate+14
+  neck 44,-2,30 66,-14,26
+  head long 20 snout 11 muzzle white
+  head.ear-near len 6
+  head.ear-far len 6
+  mark mask: blob 2,-8 14,-7 16,2 4,4 chocolate on head.skull
+  leg-back coat chocolate+8
+  leg-front coat chocolate+8
+  far-back coat chocolate
+  far-front coat chocolate
+  tail: tail-bushy coat chocolate+8 len 44 w 14 at -52,-6
+
+panther : big-cat "Black panther"
+  coat black+8  belly black+5  iris lime  long 116
+  mark rosettes: rosettes black+1 3 8 5.4 core black+5 wide 122 high 38 cx 0 cy -4 on skin
+  mark back-light: line -52,-20 -20,-22 20,-22 44,-26 black+24 3 on skin
+  head muzzle black+16 nose brick-6
+  head.eye: eye-wide 4.4
+  head.mouth grey
+  tail len 72
+
+marten : rodent "Marten"
+  long 100  deep 30  leg 22  limb 13  coat chocolate+14
+  neck 36,-4,28 58,-24,24
+  head r 13 long 22 snout 10 nose black
+  head.ear-near len 8
+  head.ear-far len 8
+  mark bib: blob 46,-14 62,-16 58,2 40,12 32,2 cream on skin
+  tail: tail-bushy len 62 w 22
+
+foal : equine "Foal"
+  long 78  deep 34  leg 62  limb 15  w 8  coat tan-16  mane chocolate
+  neck 24,-2,30 46,-44,17
+  head r 12 long 28 snout 12 turn 38
+  mane from 12,-20 to 34,-52
+  tail len 36
+
+mare : equine "Mare with her foal"
+  coat rust  mane chocolate-20  long 118
+  foal: foal at 26,24 size .66
+
+billy-goat : caprine "Billy goat"
+  coat grey-6  belly cream
+  horns: horn at head.horns len 44 w 9 curl 1.3 horn beige-20
+  beard: beard-goat at head.tip by -14,3 coat grey+10
+
+sow : porcine "Sow with piglets"
+  coat pink+8  hoof rose-40  leg 28
+  teat: oval 3.4,5 rose at -30+i*13,31 x 5 under skin
+  piglet: piglet x 2 at -36+i*52,40 size .4
+
+boar-pig : porcine "Boar (a male pig)"
+  coat pink-6  hoof rose-45  deep 66  leg 26
+  neck 38,-4,60 60,-10,50
+  mark bristles: line -30+i*9,-33 -33+i*9,-25 rose-30 1.8 x 11 on skin
+  tusk: tusk at head.tip by -8,8
+
+fallow-deer : cervine "Fallow deer"
+  coat rust+8  belly cream
+  mark spots cream 5 2.4 on trunk
+  antler-far: antler-palm at head.horns by 7,0 len 66 turn 34 tone -16 under skin
+  antler: antler-palm at head.horns len 66
+
+wisent : bovine "European bison"
+  coat brown-14
+  trunk 56,-36 34,-50 0,-38 -34,-30 -58,-20 -62,2 -44,18 0,28 54,26 62,-8
+  neck 46,-10,60 78,-18,40
+  head muzzle none turn 52 long 32
+  horn len 16 horn grey-40
+  mark ruff: blob 40,-60 100,-50 100,40 40,40 26,0 brown-34 on skin
+  beard: leaf 30,16 brown-40 shaggy 4,12 at head.tip by -20,0 turn 88 under skin
+
+mongrel : dog-like "Mongrel"
+  coat cream  belly white
+  mark patch: blob -52,-22 -20,-24 -18,2 -44,8 brown on trunk
+  mark patch: oval 14,11 grey-30 at 14,-10 on trunk
+  head
+    mark eye-patch: oval 9 brown at 6,-4 on skull
+  trunk shaggy 3,26
+  head.ear-near: ear-flop at -4,-10 turn 60 coat brown
+  tail tip white turn 60
+
+suckling : bovine "Mammal: a cow suckles her calf"
+  coat white  hoof black
+  mark patch: blob -58,-30 -20,-36 -14,0 -40,14 -62,4 black on skin
+  mark patch: blob 10,-36 44,-40 40,-8 16,2 black on skin
+  head
+    mark patch: oval 9,20 black at -4,-4 on skull
+  udder: blob -34,20 -4,20 -6,38 -30,38 pink under skin
+  teat: limb -26+i*8,36,5 -26+i*8,43,3 pink-8 x 3 under skin
+  calf: animals/mammals/calf at 34,22 size .66 flip
+
+dog-mother : group "Bitch with her puppies"
+  @stand
+  mother: dog-like
+    coat tan-8 belly cream
+    head.ear-near: ear-flop coat brown at -4,-8 turn 100
+    head.ear-far: none
+  puppy: puppy x 2 at -70+i*66,30 size .42

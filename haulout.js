@@ -6,6 +6,23 @@
 // the Netherlands and Spain); none in a warm one. Their bodies are the sculpted assets/creatures/sea/{seal,walrus}.json
 // (species.js makeSeal, makeWalrus), in a composite herd of their own.
 //
+// (2026-12-21) And SEA LIONS (assets/creatures/sea/sea-lion.json, species.js makeSeaLion): an eared seal of the warm
+// and the temperate seas (California, the Galapagos, South America, Australia, New Zealand) -- on a sea (never a lake)
+// one group of 4-7 cows, most often with a crested bull, where the climate is mediterranean, arid or tropical, and now
+// and then (HAULOUT["sea-lion"].temperate) where it is temperate (the Steller's, the South American, the New Zealand
+// sea lions); none where it is alpine (the walruses' cold). Placed AFTER the walruses and the seals, from a random
+// stream of its own, so the seals and walruses a world had before are the same ones in the same places: the sea lions
+// take the best stretch still free (HAULOUT.apart from the others) -- or, on a WARM shore with none left free, the
+// place of the seals' last group (so a warm world of one good stretch has sea lions there, not harbour seals; the
+// seals' other group, if any, as it was). Where there is room the harbour seals stay in the warm worlds too (they
+// share California's beaches with the sea lions; a monk seal is a seal). An otariid MOVES LIKE THE WALRUS, not the
+// seal: the asset is drawn in its land pose -- standing up on its long fore-flippers, the chest high, the hind flippers
+// already turned forward under the pelvis -- so on land it walks on all four, stepping (poseLand); lying it either sits
+// up so, the head high, or (some cycles, `lay`) sprawls flat on its belly, the fore-flippers out to the sides and the
+// hind ones turned back; in the water the body is laid level (its own `pitch`), the hind flippers turned back to trail
+// and the long fore-flippers stroke -- a sea lion flies through the water on them (poseSwim). ?sealion=N: N of them
+// whatever the climate (on a lake too).
+//
 // WHERE: a stretch of beach or low rock (sea.js SEA.shore: its points' type; never a cliff or the river's mouth) whose
 // strip inland is dry, gentle (no step over ~0.45 m a metre), free (the town's sites, the port and its quays, trees,
 // props and paths: `blocked`), with water off it deep enough to swim in, kept HAULOUT.harbour m from the port and
@@ -21,13 +38,13 @@
 // the water. The rest of the time it lies: the head up, looking about, a seal now and then in the "banana" (the head
 // and the hind flippers raised together). The poses are an.pose per bone (skeleton.js writeAnimal's held rotations).
 //
-//   const h = createHaulout(scene, { SEA, ground, blocked, harbour, climate, seed, ring, force })   // null: no open water
+//   const h = createHaulout(scene, { SEA, ground, blocked, harbour, climate, seed, ring, force, forceSealion })   // null: no open water
 //   h.update(T, t)   // T the shared sim clock (where, when), t the render clock (posing)
 //   h.list           // [{ name, an, spot, ... }]; h.groups; h.callers (calls.js: seals bark and moan, a walrus bellows)
 import * as THREE from "three";
 import { createComposite } from "./composite.js";
 import { sculptOf } from "./bodyspec.js";
-import { makeSeal, makeWalrus } from "./species.js";
+import { makeSeal, makeWalrus, makeSeaLion } from "./species.js";
 import { lcg as rng, hash2u as hash } from "./rng.js";
 import { lerp, smoothstep as ss, TAU } from "./num.js";
 
@@ -35,15 +52,24 @@ export const HAULOUT = {
   // groups (a sea's, a lake's) and their sizes; spacing m along the shore; inland: the spots' range up from the
   // waterline, m; period: of the cycle, s; goes: the share of cycles it goes in; land / swim: speeds, m/s; out: the
   // swim loop's reach from the shore, m; belly: the body's axis over the ground lying (at scale 1), float: under the
-  // surface swimming; bottle: how long it floats upright, s; hump: galumphs (steps) a second; len: its body, m
+  // surface swimming; bottle: how long it floats upright, s; hump: galumphs (steps) a second; len: its body, m; neck: its
+  // neck bone's x off the body at scale 1 (the coat's `scale` read from it)
   seal: { groups: { sea: 2, lake: 1 }, size: { sea: [4, 7], lake: [3, 4] }, spacing: 2.4, inland: [2, 5], types: ["beach", "rocky"],
-          period: [210, 330], goes: .5, land: .45, swim: 1.15, out: [12, 26], belly: .2, float: .2, bottle: [7, 14], hump: 1.5, len: .9,
+          period: [210, 330], goes: .5, land: .45, swim: 1.15, out: [12, 26], belly: .2, float: .2, bottle: [7, 14], hump: 1.5, len: .9, neck: .4,
           grey: .3 },   // (grey: the share of groups that are grey seals)
   walrus: { size: { cold: [3, 5], temperate: [1, 1] }, vagrant: .35, spacing: 3.8, inland: [2.5, 5.5], types: ["rocky", "beach"],
-            period: [300, 460], goes: .4, land: .24, swim: .8, out: [12, 22], belly: .5, float: .36, bottle: [12, 24], hump: .75, len: 1.6 },
+            period: [300, 460], goes: .4, land: .24, swim: .8, out: [12, 22], belly: .5, float: .36, bottle: [12, 24], hump: .75, len: 1.6, neck: .82 },
+  // (the sea lion's model stands on the ground at its origin, so `belly` ~0; wade: the depth scale it wades to afloat
+  //  over, m, in place of the belly's; sink: how far it settles into the water wading; pitch: the body tipped level
+  //  swimming; upright: its pitch bottling (a seal's 1.32); bull: the share of groups with a crested bull; temperate:
+  //  the share of temperate worlds with a group)
+  "sea-lion": { size: [4, 7], spacing: 2.6, inland: [2, 6], types: ["rocky", "beach"], period: [200, 320], goes: .55, land: .6, swim: 1.7,
+                out: [14, 30], belly: .03, float: .5, wade: .25, sink: .3, pitch: -.42, upright: .4, bottle: [5, 10], hump: 1.3, len: 1.6,
+                neck: .22, bull: .7, temperate: .3 },
   apart: 70,      // m between two groups
   harbour: 70,    // m kept from the port
   climate: { alpine: "cold", temperate: "temperate", grown: "temperate" },   // (arid, tropical, mediterranean: no walrus)
+  sealion: { mediterranean: "warm", arid: "warm", tropical: "warm", temperate: "temperate", "temperate, wet": "temperate", grown: "temperate" },   // (alpine: none; a landscape's temperate climate comes by its name)
 };
 
 const angTo = (a, b) => { let d = (b - a) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; return d; };
@@ -74,9 +100,9 @@ function smoothLoop(P) {
   return { len, at, pts: S };
 }
 
-export function createHaulout(scene, { SEA, ground, blocked = () => false, harbour = null, climate = null, seed = 1, ring = () => {}, force = null } = {}) {
+export function createHaulout(scene, { SEA, ground, blocked = () => false, harbour = null, climate = null, seed = 1, ring = () => {}, force = null, forceSealion = null } = {}) {
   if (!SEA || (SEA.kind !== "sea" && SEA.kind !== "lake") || !SEA.shore?.pts?.length) return null;
-  const R = rng((seed >>> 0) * 2246822519 + 0x5ea1), S = SEA.level, sea = SEA.kind === "sea", P = SEA.shore.pts;
+  let R = rng((seed >>> 0) * 2246822519 + 0x5ea1); const S = SEA.level, sea = SEA.kind === "sea", P = SEA.shore.pts;
   const list = [], groups = [];
 
   // ---- WHERE: the stretches that will do, best first ----
@@ -129,7 +155,7 @@ export function createHaulout(scene, { SEA, ground, blocked = () => false, harbo
 
   // ---- ONE ANIMAL: its spot, its way down to the water, its swim ----
   function place(name, sp, def, k, a, gi, idx) {
-    const sc = (def.parts.find((p) => p.id === "neck")?.pos?.[0] ?? 0) / (name === "seal" ? .4 : .82) || 1;   // (a coat's `scale`: the grey seal bull's 1.25)
+    const sc = (def.parts.find((p) => p.id === "neck")?.pos?.[0] ?? 0) / sp.neck || 1;   // (a coat's `scale`: the grey seal bull's 1.25)
     const q = along(k, a), d = lerp(sp.inland[0], sp.inland[1], R());
     let sx = q.x - q.nx * d + (R() - .5) * .6, sz = q.z - q.nz * d + (R() - .5) * .6;
     if (blocked(sx, sz) || list.some((o) => Math.hypot(o.spot[0] - sx, o.spot[1] - sz) < sp.len * 1.3 * sc)) return null;
@@ -140,11 +166,11 @@ export function createHaulout(scene, { SEA, ground, blocked = () => false, harbo
     for (let s = .4; s < 40; s += .4) {
       const x = sx + q.nx * s, z = sz + q.nz * s, dep = SEA.depth(x, z);
       if (!edge && dep > .05) edge = [x, z, s];
-      if (dep > sp.belly * 2.4 * sc + .1) { afloat = [x, z, s]; break; }
+      if (dep > (sp.wade ?? sp.belly) * 2.4 * sc + .1) { afloat = [x, z, s]; break; }
       ex = x; ez = z;
     }
     const s = { name, def, sp, sc, an: null, spot: [sx, sz], rest, n: [q.nx, q.nz], edge, afloat, group: gi, idx,
-                period: lerp(sp.period[0], sp.period[1], R()), off: R() * 1000, swim: null, look: R() * TAU, banana: R() < .5 };
+                period: lerp(sp.period[0], sp.period[1], R()), off: R() * 1000, swim: null, look: R() * TAU, banana: R() < .5, lay: 0 };
     // the swim: a loop out from where it floats and back, through two points out over deeper water; the farthest
     // reach that keeps it in open water 1 m deep or more (bar its first and last metres) -- or none, and it stays out
     if (afloat) {
@@ -210,11 +236,46 @@ export function createHaulout(scene, { SEA, ground, blocked = () => false, harbo
       g++;
     }
   }
+  // the sea lions (2026-12-21): after the rest, on a random stream of their own (R's draws, and so the seals' and the
+  // walruses' places, as they were); a warm sea's group, a temperate one's now and then. A warm shore with no stretch
+  // left free for them (a landscape's sea is mostly cliff: one or two stretches will do) gives them the SEALS' LAST
+  // GROUP'S place -- the sea lions there instead (the harbour seals are the northern shores' and the sea lions the
+  // warm ones'); a temperate one has room for them or none
+  {
+    const LS = HAULOUT["sea-lion"], R0 = R;
+    R = rng((seed >>> 0) * 2654435761 + 0x5ea110);
+    const warm = HAULOUT.sealion[climate ?? "grown"] ?? null;
+    const n = forceSealion ? Math.max(1, +forceSealion || 1)
+      : !sea || !warm || (warm === "temperate" && R() >= LS.temperate) ? 0 : LS.size[0] + Math.floor(R() * (LS.size[1] - LS.size[0] + 1));
+    const herdAt = () => {
+      for (const c of sites(LS).filter((c) => free(c.k))) {
+        const p = P[c.k], gi = groups.length, bull = R() < LS.bull;
+        groups.push({ name: n > 1 ? "sea lions" : "a sea lion", x: p.x, z: p.z, k: c.k, type: p.type, n: 0 });
+        for (let i = 0; i < n * 2 && groups[gi].n < n; i++) {
+          const a = (groups[gi].n - (n - 1) / 2) * LS.spacing + (R() - .5) * 1.4 + (i >= n ? (R() - .5) * 4 : 0);
+          // (the coats: the bull first -- 3; the cows wet brown or dry golden -- 0..2)
+          const coat = bull && groups[gi].n === 0 ? 3 : Math.floor(R() * 3);
+          const s = place("sea-lion", LS, makeSeaLion({ coat }), c.k, a, gi, groups[gi].n);
+          if (s) { list.push(s); groups[gi].n++; }
+        }
+        if (list.some((s) => s.group === gi && s.swim)) return true;
+        why.noswim++; list.splice(list.length - groups[gi].n); groups.pop();
+      }
+      return false;
+    };
+    if (n && !herdAt() && (warm === "warm" || forceSealion) && groups.length && groups[groups.length - 1].name.endsWith("seals")) {
+      // (the seals' last group out -- its animals the list's last -- and the sea lions tried again; none: it comes back)
+      const g = groups.pop(), seals = list.splice(list.length - g.n);
+      if (!herdAt()) { groups.push(g); list.push(...seals); }
+      else console.log(`haulout: the sea lions in the place of the ${g.name} at ${Math.round(g.x)}, ${Math.round(g.z)}`);
+    }
+    R = R0;
+  }
   if (!list.length) { console.log(`haulout: none (${SEA.kind}, ${climate ?? "river country"}) -- stretches: ${JSON.stringify(why)}`); return null; }
 
   const herd = createComposite(list.length + 2);
   scene.add(herd.mesh);
-  const BONES = ["neck", "head", "hips", "tail", "hflipL", "hflipR", "fflipL", "fflipR"];
+  const BONES = ["neck", "head", "hips", "tail", "hflipL", "hflipR", "fflipL", "fflipR", "fwristL", "fwristR"];   // (fwrist: the sea lion's only)
   for (const s of list) {
     s.an = herd.add(s.def);
     s.an.rotY = s.rest; s.an.animT = 0; s.an.amp = 0;
@@ -230,7 +291,7 @@ export function createHaulout(scene, { SEA, ground, blocked = () => false, harbo
   function plan(s, T) {
     const sp = s.sp, u = T + s.off, c = Math.floor(u / s.period), tau = u - c * s.period;
     const goes = s.swim && s.afloat && hash(s.idx * 31 + s.group * 977 + 7, c) < sp.goes;
-    if (!goes) return { st: "rest", tau, c, k: 0 };
+    if (!goes) return { st: "rest", tau, c, k: 0, stays: true };
     const dn = s.afloat[2] / (sp.land * s.sc ** .5), bottle = lerp(sp.bottle[0], sp.bottle[1], hash(s.idx + 5, c));
     const sw = s.swim.len / sp.swim + bottle, t0 = s.period * (.12 + .3 * hash(s.idx + 11, c));
     const t1 = t0 + dn, t2 = t1 + sw, t3 = t2 + dn;
@@ -253,7 +314,8 @@ export function createHaulout(scene, { SEA, ground, blocked = () => false, harbo
   // ---- THE POSES ----
   const _e = new THREE.Euler(), setB = (s, b, x, y, z) => { const h = s.bone[b]; if (h) h.q.setFromEuler(_e.set(x, y, z)); };
   const wobble = (s, t, f) => Math.sin(t * f + s.off) * .6 + Math.sin(t * f * 2.3 + s.off * 1.7) * .4;
-  function poseRest(s, t, T) {
+  function poseRest(s, t, T, c) {
+    if (s.name === "sea-lion") return poseRestSL(s, t, T, c);
     // lying: the head up and turning slowly now and then; a seal in the banana now and then (the head and the hind
     // flippers raised together), a walrus's head now and then laid down on the ground
     const isSeal = s.name === "seal", ph = T * .05 + s.look;
@@ -268,7 +330,47 @@ export function createHaulout(scene, { SEA, ground, blocked = () => false, harbo
     setB(s, "fflipL", 0, 0, 0); setB(s, "fflipR", 0, 0, 0);
     return ban;
   }
+  // A SEA LION LYING: sitting up on its fore-flippers as drawn, the head high and looking about, now and then dozing
+  // with the muzzle tipped up (as they sleep on a beach); or, in a cycle it stays out of the water (`stays`) and chosen
+  // for it, SPRAWLED flat on its belly (s.lay 0..1, over the cycle's first and last 25 s): the body let down and laid
+  // level, the fore-flippers out to the sides, the hind ones turned back, now and then the head let down on the sand
+  function poseRestSL(s, t, T, c) {
+    const ph = T * .05 + s.look, P = s.period;
+    const look = .6 * Math.sin(ph) * ss(.2, .6, Math.abs(Math.sin(ph * .37))) + .12 * Math.sin(T * .31 + s.off);
+    const flat = c.stays && hash(s.idx * 13 + s.group * 71 + 3, c.c) < .6;
+    const lay = s.lay = flat ? ss(0, 25, c.tau) * (1 - ss(P - 25, P, c.tau)) : 0;
+    const doze = ss(.4, .8, Math.sin(T * .019 + s.off * 2)) * (1 - lay);
+    // (sprawled, now and then the head let down: the neck bent down from the propped chest, the head tipped back on it
+    //  so the chin and the muzzle lie on the sand)
+    const hd = lay * ss(.3, .7, Math.sin(T * .013 + s.off * 3 + s.idx));
+    setB(s, "neck", 0, look * .5 * (1 - lay * .6) * (1 - hd), -.32 * lay + .1 * doze - 1.08 * hd);
+    setB(s, "head", 0, look * .4 * (1 - hd), -.1 * lay + .35 * doze + 1.0 * hd);
+    setB(s, "hips", 0, 0, .1 * lay);
+    setB(s, "tail", 0, .05 * Math.sin(T * .2 + s.off), .1 * lay);
+    // (the fore-flippers: the arm rolled out and down from the shoulder to the sand at the side, the WRIST turned so the
+    //  blade lies flat on it pointing back and out (fitted to its outline);
+    //  eased in by lay, the blade sweeps round over the sand, never under it; the hind ones turned back about the plumb
+    //  line -- the soles flat -- and tipped down against the body's tilt)
+    setB(s, "fflipL", -.99 * lay, -.76 * lay, -.19 * lay); setB(s, "fflipR", .99 * lay, .76 * lay, -.19 * lay);
+    setB(s, "fwristL", .56 * lay, -1.01 * lay, -.44 * lay); setB(s, "fwristR", -.56 * lay, 1.01 * lay, -.44 * lay);
+    setB(s, "hflipL", 0, -1.6 * lay, -.3 * lay); setB(s, "hflipR", 0, 1.6 * lay, -.3 * lay);
+    return 0;
+  }
   function poseLand(s, t, ph) {
+    s.lay = 0;
+    if (s.name === "sea-lion") {
+      // A SEA LION WALKS on all four, as drawn: the fore-flippers stepping in turn (swung forward, the blade lifted),
+      // the hind feet a half-step behind each, the head nodding twice a stride and the body rolling over them
+      const st = Math.sin(ph), ct = Math.sin(ph - Math.PI / 2);
+      setB(s, "neck", 0, .07 * st, .08 * Math.sin(ph * 2));
+      setB(s, "head", 0, 0, -.06 * Math.sin(ph * 2));
+      setB(s, "hips", 0, -.06 * st, .04 * Math.sin(ph * 2));
+      setB(s, "tail", 0, 0, 0);
+      setB(s, "fflipL", .12 * Math.max(0, st), 0, .32 * st); setB(s, "fflipR", -.12 * Math.max(0, -st), 0, -.32 * st);
+      setB(s, "fwristL", 0, 0, 0); setB(s, "fwristR", 0, 0, 0);
+      setB(s, "hflipL", 0, 0, .22 * Math.max(0, ct) - .1 * ct); setB(s, "hflipR", 0, 0, .22 * Math.max(0, -ct) + .1 * ct);
+      return { lift: .035 * Math.abs(st) * s.sc, pitch: .02 * Math.sin(ph * 2), roll: .05 * st };
+    }
     if (s.name === "seal") {
       // GALUMPHING: the back humped up as the hindquarters are drawn in, then the chest thrown forward, flat
       const a = .5 - .5 * Math.cos(ph);
@@ -294,6 +396,7 @@ export function createHaulout(scene, { SEA, ground, blocked = () => false, harbo
   function poseSwim(s, t, b) {
     // SWIMMING: the hind flippers sweep side to side, the hips and tail a wave behind (a seal's ~1.2 a second, a
     // walrus's slower), the fore flippers pressed back to the flanks; BOTTLING (b): upright, the head bent level
+    if (s.name === "sea-lion") return poseSwimSL(s, t, b);
     const isSeal = s.name === "seal", f = (isSeal ? 1.2 : .7) * TAU, w = 1 - b;
     setB(s, "neck", 0, .3 * b * Math.sin(t * .4 + s.off), .12 * w - .85 * b);
     setB(s, "head", 0, 0, -.05 * w - .55 * b);
@@ -304,6 +407,24 @@ export function createHaulout(scene, { SEA, ground, blocked = () => false, harbo
     else { setB(s, "fflipL", .2, -1.25 * w - .5 * b, -.5 * w); setB(s, "fflipR", -.2, 1.25 * w + .5 * b, -.5 * w); }   // (a walrus's, turned back along its sides)
   }
 
+  // A SEA LION SWIMMING: the body laid level (its `pitch`), the neck bent down along it, the hind flippers turned back
+  // to trail and steer, the long fore-flippers beating down and back together (~.8 a second) -- it flies on them;
+  // BOTTLING (b): the head up out of the water, the fore-flippers held out still, sculling
+  function poseSwimSL(s, t, b) {
+    const w = 1 - b, f = .8 * TAU, st = Math.sin(t * f + s.off);
+    setB(s, "neck", 0, .3 * b * Math.sin(t * .4 + s.off), -.32 * w + .1 * b);
+    setB(s, "head", 0, 0, -.1 * w - .2 * b);
+    setB(s, "hips", 0, .06 * w * Math.sin(t * f * .5), .08 * w);
+    setB(s, "tail", 0, .1 * w * Math.sin(t * f * .5 - .9), .1 * w);
+    // (the hind flippers turned back about the plumb line, soles flat, tipped down against the body's pitch, waving)
+    const hw = -.42 + .15 * w * Math.sin(t * f * .5 - 1.6);
+    setB(s, "hflipL", 0, -1.75, hw); setB(s, "hflipR", 0, 1.75, hw);
+    // (the UPSTROKE (st > 0) cut short and the blade feathered on it -- the wrist turned to trail it back, edge on -- so
+    //  its tip stays under the surface: ~9 cm below it at the top of the stroke, rolled)
+    const beat = w * (st > 0 ? .6 * st : st), out = -.9 - .25 * beat * w, fe = w * Math.max(0, st);
+    setB(s, "fflipL", out, 0, -.5 * w - .35 * beat + .2 * b * Math.sin(t * 1.3 + s.off)); setB(s, "fflipR", -out, 0, -.5 * w - .35 * beat + .2 * b * Math.sin(t * 1.3 + s.off));
+    setB(s, "fwristL", .4 * fe, .8 * fe, 0); setB(s, "fwristR", -.4 * fe, -.8 * fe, 0);
+  }
   // the body lying on the ground: its height there, tipped to the slope under it
   const lie = (s, x, z, h, out) => {
     const L = s.sp.len * s.sc * .6, c = Math.cos(h), n = Math.sin(h);
@@ -321,9 +442,10 @@ export function createHaulout(scene, { SEA, ground, blocked = () => false, harbo
   const api = {
     herd, list, groups,
     // (the voices: a seal in two barks and moans, the walruses' bull bellowing and grunting -- and a second walrus, if
-    //  there is one, ringing its bell)
-    callers: list.filter((s) => s.name === "walrus" ? s.idx < 2 : s.idx % 2 === 0)
-      .map((s) => ({ name: s.name === "walrus" && s.idx === 1 ? "walrusBell" : s.name, p: s.an.position, an: s.an, pitch: s.name === "seal" ? .9 + hash(s.idx, s.group) * .25 : 1 })),
+    //  there is one, ringing its bell; a sea lion in three barks, the bull's lowest)
+    callers: list.filter((s) => s.name === "walrus" ? s.idx < 2 : s.name === "sea-lion" ? s.idx % 3 === 0 : s.idx % 2 === 0)
+      .map((s) => ({ name: s.name === "walrus" && s.idx === 1 ? "walrusBell" : s.name, p: s.an.position, an: s.an,
+                     pitch: s.name === "seal" ? .9 + hash(s.idx, s.group) * .25 : s.name === "sea-lion" ? (s.sc > 1.1 ? .8 : .95 + hash(s.idx, s.group) * .2) : 1 })),
     shift: 0, T: 0, hold: null,   // (debug: seconds added to the clock; hold: a clock to stop at, for a still)
     rings: 0,
     update(T0, t) {
@@ -335,8 +457,9 @@ export function createHaulout(scene, { SEA, ground, blocked = () => false, harbo
           // (just back from a swim it has come up facing the land: it turns round to face the water over 6 s)
           const back = headingOf(-s.n[0], -s.n[1]);
           if (c.since !== undefined && c.since < 6) h = back + angTo(back, s.rest) * ss(0, 6, c.since);
-          poseRest(s, t, T);
+          poseRest(s, t, T, c);
           lie(s, x, z, h, _g); y = _g.y; pitch = _g.pitch; roll = _g.roll;
+          if (s.lay) { y -= s.lay * .14 * s.sc; pitch -= s.lay * .3; }   // (a sea lion sprawled: let down, laid level)
         } else if (c.st === "down" || c.st === "up") {
           // (the way down from its spot to where it floats, and back; the first 2 s of going down turning from where it lay)
           const k = c.st === "down" ? c.k : 1 - c.k, dist = s.afloat[2] * k;
@@ -345,9 +468,9 @@ export function createHaulout(scene, { SEA, ground, blocked = () => false, harbo
           h = c.st === "down" ? s.rest + angTo(s.rest, out) * ss(0, 2 / c.dn, c.k) : out + Math.PI;
           const ph = (c.tau * sp.hump) * TAU, P = poseLand(s, t, ph);
           lie(s, x, z, h, _g);
-          const fl = S - sp.float * s.sc, wet = ss(.6, 1, (SEA.depth(x, z) - .05) / (sp.belly * 2.2 * s.sc));
-          y = lerp(_g.y + P.lift, Math.max(fl, _g.y + P.lift - sp.belly * s.sc * .8), wet);
-          pitch = lerp(_g.pitch + P.pitch, 0, wet); roll = lerp(_g.roll + (P.roll ?? 0), 0, wet);
+          const fl = S - sp.float * s.sc, wet = ss(.6, 1, (SEA.depth(x, z) - .05) / ((sp.wade ?? sp.belly) * 2.2 * s.sc));
+          y = lerp(_g.y + P.lift, Math.max(fl, _g.y + P.lift - (sp.sink !== undefined ? sp.sink * s.sc : sp.belly * s.sc * .8)), wet);
+          pitch = lerp(_g.pitch + P.pitch, sp.pitch ?? 0, wet); roll = lerp(_g.roll + (P.roll ?? 0), 0, wet);
           if (wet > .3) poseSwim(s, t, 0);
           if (s.edge && crossed(c.tau, c.st === "down" ? c.t0 + c.dn * (s.edge[2] / s.afloat[2]) : -1, T)) { ring(s.edge[0], S, s.edge[1], .5 * s.sc); api.rings++; }
         } else {
@@ -359,7 +482,7 @@ export function createHaulout(scene, { SEA, ground, blocked = () => false, harbo
           const k2 = Math.min(1, k + .01), dv2 = ss(.12, .2, k2) * (1 - ss(.32, .4, k2)) + ss(.62, .7, k2) * (1 - ss(.82, .88, k2));
           // (bottling, tipped up: sunk a little, so the head and the top of the neck are out of the water)
           y = S - sp.float * s.sc - dive * dv - c.b * sp.len * .13 * s.sc;
-          pitch = -Math.atan2((dv2 - dv) * dive, .01 * s.swim.len) * .8 + c.b * 1.32;
+          pitch = -Math.atan2((dv2 - dv) * dive, .01 * s.swim.len) * .8 + lerp(sp.pitch ?? 0, sp.upright ?? 1.32, c.b);
           roll = .06 * Math.sin(t * .9 + s.off) * (1 - c.b);
           poseSwim(s, t, c.b);
           if (crossed(c.e, c.half + .5, T + 0) && c.b > 0) { ring(x, S, z, .6 * s.sc); api.rings++; }

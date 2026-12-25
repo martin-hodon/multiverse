@@ -14,16 +14,16 @@
 #    by its `front` wall|door|doors, a chimney on every dome by `chimney` yes, two rows back to back by `backWin` arches)
 # Every number of a component is a param or an expression over its params; the `_x` keys say what x is. Front +z.
 import os, json
+from kit import parts_build, write_json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = lambda rel, doc: open(os.path.join(ROOT, "assets/architecture", rel), "w").write(json.dumps(doc, indent=2) + "\n")
+OUT = lambda rel, doc: write_json(os.path.join("assets/architecture", rel), doc, indent=2)
 Q = 1.5707963
 POINTED = {"profile": "pointed", "spread": 0.4}            # the Ottoman arch: two centres, a low point
 TAN = lambda deg: f"(sin({deg} * 0.0174533) / cos({deg} * 0.0174533))"
 
 
 def conical_tower():
-    parts, build = {}, []
-    def add(n, d): parts[n] = d; build.append(n)
+    parts, build, add = parts_build()
     poly = {"sides": "sides", "radius": "w / 2 / cos(3.14159265 / sides)"}
     add("shaft", {"type": "prism", "plan": poly, "height": "H", "at": [[0, 0, 0, 0]], "when": {"plan": "polygon"},
                   "courses": [{"y": "beltY", "h": "beltH", "out": "beltOut", "profile": "band"}],
@@ -85,8 +85,7 @@ def conical_tower():
 
 
 def ottoman_portico():
-    parts, build = {}, []
-    def add(n, d): parts[n] = d; build.append(n)
+    parts, build, add = parts_build()
     add("columns", {"type": "colonnade", "order": "ottoman", "count": "n - 1 + endL + endR", "spacing": "B", "columnR": "colR", "height": "colH", "sides": 8,
                     "at": [["(endL - endR) * B / 2 * (0 - 1)", 0, 0, 0]],
                     "_about": "marble columns on the front line (z 0), faceted capitals; an end's column left out (endL, endR 0) where the neighbouring portico's corner column carries it"})
@@ -141,8 +140,7 @@ def ottoman_portico():
 
 
 def ottoman_kiosk():
-    parts, build = {}, []
-    def add(n, d): parts[n] = d; build.append(n)
+    parts, build, add = parts_build()
     add("platform", {"type": "box", "width": "W + 2 * G + 1.0", "length": "L + 2 * G + 1.0", "height": "plat", "walked": True, "at": [[0, 0, 0, 0]],
                      "_about": "the low marble platform the kiosk and its colonnade stand on"})
     add("steps", {"type": "flight", "width": "dW + 0.6", "run": 0.34, "rise": "plat / 3", "top": "plat", "base": 0, "landing": 0,

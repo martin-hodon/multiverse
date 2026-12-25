@@ -647,6 +647,27 @@ GALLERY = {"battle": (9.16, "#b8a57e", "meander-saltire", ["over-fallen", "duel"
            "myth": (7.4, "#a9b29a", "meander", ["centauromachy", "giants"]), "feast": (7.4, "#c9b48e", "meander-saltire", ["symposium", "thiasos"])}
 for k, (w, ground, band, sc) in GALLERY.items():
     PAINTINGS["pinakotheke-" + k] = {"name": f"Pinakotheke: {k}", "tech": "polychrome", "period": "classical", "aspect": [w / 3, 1], "ground": ground, "zones": [{"h": .05, "band": band}, {"h": .91, "scenes": sc}, {"h": .04, "solid": 1}]}
+# (2026-12-22) THE BRANDENBURG GATE's sandstone reliefs (tools/archgen/brandenburg.py), carved, unpainted: pale figures on
+#  the stone's own ground -- the 32 metopes of the centauromachy (after the Parthenon's south side, Schadow's and
+#  Eckstein's models; a tile of 8 bays, the metope .6 of a bay between triglyphs), the twenty Herakles panels in the
+#  passages, the attic's Triumph of Peace (Eirene's procession, her chariot)
+SANDSTONE_GROUND = "#c9bd9e"
+PAINTINGS["brandenburg-metopes"] = {"name": "Brandenburg Gate metopes: Lapiths and Centaurs", "tech": "relief", "period": "classical", "aspect": [13, 1],
+                                    "ground": SANDSTONE_GROUND, "zones": [{**PAINTINGS["metopes-south"]["zones"][0], "width": .6}]}
+PAINTINGS["brandenburg-herakles"] = {"name": "Brandenburg Gate: the labours of Herakles", "tech": "relief", "period": "classical", "aspect": [1.3, 1],
+                                     "ground": SANDSTONE_GROUND, "zones": [{"h": 1, "scenes": ["nemean", "herakles-club", "giants", "lion-ox", "chariot", "audience"], "single": 1, "sparse": 1, "fill": .94}]}
+PAINTINGS["brandenburg-peace"] = {"name": "Brandenburg Gate attic: the Triumph of Peace", "tech": "relief", "period": "classical", "aspect": [7.5, 1],
+                                  "ground": SANDSTONE_GROUND, "zones": [{"h": 1, "scenes": ["procession", "chariot-rite", "audience", "procession"]}]}
+# (2026-12-22) THE MAUSOLEUM AT HALICARNASSUS's friezes (tools/archgen/mausoleum.py): carved in high relief, the figures
+#  white on a BLUE painted ground (the colour traces on the British Museum's slabs) -- the AMAZONOMACHY (Greeks and
+#  Amazons, mounted and on foot, the axe and the fallen), the CENTAUROMACHY (Lapiths and Centaurs), the CHARIOT RACE
+MAUSOLEUM_GROUND = "#2c5291"
+PAINTINGS["mausoleum-amazonomachy"] = {"name": "Mausoleum: Amazonomachy", "tech": "relief", "period": "classical", "aspect": [10, 1], "ground": MAUSOLEUM_GROUND,
+                                       "zones": [{"h": 1, "scenes": ["amazon-ride", "duel", "amazon-axe", "amazon-seized", "over-fallen", "amazons", "amazon-tramples", "rout"]}]}
+PAINTINGS["mausoleum-centauromachy"] = {"name": "Mausoleum: Centauromachy", "tech": "relief", "period": "classical", "aspect": [10, 1], "ground": MAUSOLEUM_GROUND,
+                                        "zones": [{"h": 1, "scenes": ["centauromachy", "centaur-gripped", "centaur-rock", "centaur-flees", "centaur-tramples", "centaur-stab", "centaur-abducts"]}]}
+PAINTINGS["mausoleum-chariot-race"] = {"name": "Mausoleum: chariot race", "tech": "relief", "period": "classical", "aspect": [8, 1], "ground": MAUSOLEUM_GROUND,
+                                       "zones": [{"h": 1, "flow": 1, "scenes": ["chariot", "chariot", "horseman", "chariot"]}]}
 # a pot's whole surface, from the lip to the foot along its profile (items.js lathe `wrap`)
 # a pot's painting: its zones where potshapes.py says on its body (each picture the pot's own), what goes in the picture here
 BANDS = {"palmette": ["palmette", "lotus", "ivy"], "lotus": ["lotus", "palmette", "ivy"], "ivy": ["ivy", "lotus", "palmette"], "tongues": ["tongues", "egg", "dots"], "meander": ["meander", "meander-saltire", "net"], "egg": ["egg", "tongues"]}
@@ -683,6 +704,13 @@ for k, across in [("cella-frieze", 4), ("nike-frieze", 2), ("erechtheion-frieze"
     pattern(k, k, 5, 2048, across=across)
 for k, (w, *_) in GALLERY.items():
     pattern("pinakotheke-" + k, "pinakotheke-" + k, 5, 2048, W=w, H=3, across=round(w / 2.4))
+for k in (1, 2):
+    pattern(f"brandenburg-metopes-{k}", "brandenburg-metopes", 10 + k, 4096, across=4)
+for k in range(1, 5):
+    pattern(f"brandenburg-herakles-{k}", "brandenburg-herakles", k * 7 + 3)
+pattern("brandenburg-peace", "brandenburg-peace", 5, 2048, across=4)
+for k in ("amazonomachy", "centauromachy", "chariot-race"):
+    pattern("mausoleum-" + k, "mausoleum-" + k, 7, 2048, across=4)
 with open(os.path.join(ROOT, "patterns", "greek.json"), "w") as f:
     json.dump({"name": "Greek paintings", "_about": "VASE AND WALL PAINTINGS (greek.js, docs/greek.md): each pattern one painting over a W x H tile, a pot's several by seed", "patterns": pat}, f, indent=1, ensure_ascii=False)
     f.write("\n")

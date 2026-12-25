@@ -1,0 +1,60 @@
+fungi : group "Fungi"
+  @stand
+  porcino: mushroom at -46,0 size .9
+  agaric: fly-agaric at 40,0 size 1.05
+  small: mushroom amber wide 40 high 26 at 2,6 size .5
+porcino : mushroom "Porcino"
+  hat brown+4  stalk cream  wide 54  high 44  fat 20  foot 32
+  gill olive+40
+ 
+  mark net: mesh cream-14 9 1.3 on stem
+fly-agaric : mushroom "Fly agaric"
+  hat red  stalk white  gill white-6  collar 1  high 44
+  mark wart: oval 7,5 white x 12 at -44+mod(i;4)*27+odd(floor(i/4))*12,-106+floor(i/4)*13 on cap
+parasol : mushroom "Parasol mushroom"
+  hat beige-6  stalk beige  wide 66  high 24  fat 6  foot 11  collar 1
+  stem: blob 6,-76 6,-34 12,-6 8,2 both beige
+    mark band: bands tan 9 .4
+  knob: oval 10,6 brown+10 at 0,-95
+  mark flake: leaf 13,6 brown+10 blunt x 13 at -52+mod(i;5)*22+odd(floor(i/5))*10,-90+floor(i/5)*9 on cap
+oyster-mushroom : group "Oyster mushrooms"
+  log: box 60,170 bark round 8 at -56,0
+    mark crack: line -20+i*13,-90 -24+i*14,90 bark-20 2 x 4
+  shelf: group x 4 at -30,58-i*36 size 1-odd(i)*.2
+    foot: limb 0,2,16 24,8,11 cream
+    gills: blob 10,12 40,14 82,-2! 40,-2 cream-8
+      mark line: line 16,12 40+i*9,-6 cream-24 1.3 x 5
+    cap: blob 2,2 14,-18 52,-26 86,-12 86,0 48,4 16,8 grey+24
+      mark light: oval 18,5 grey+44 at 44,-17 turn 4
+chanterelle : group "Chanterelle"
+  @stand
+  body: blob 58,-88 30,-66 16,-34 10,-2! both amber
+    mark fold: line (i-3)*4,-10 (i-3)*7,-50 (i-3)*19,-94 amber-22 2 x 7
+  cap: blob 0,-84 32,-98 62,-96 66,-84 40,-78 both amber+8 wavy 2,7
+    mark hollow: oval 34,6 amber-14 at 0,-91
+russula : mushroom "Russula"
+  hat crimson+14  stalk white  gill white-4  wide 60  high 24  fat 14  foot 16
+  cap: blob 0,-86 28,-98 56,-88 60,-74 0,-70 both crimson+14
+    mark hollow: oval 24,5 crimson at 0,-92
+    mark light: oval 15,4 crimson+40 at -34,-88 turn -10
+champignon : mushroom "Button mushroom"
+  hat ivory+30  stalk white  gill rose+20  wide 46  high 34  fat 15  foot 17  collar 1
+  half: group at 92,-6 size .72
+    cap: blob 0,-88 40,-76 52,-44 34,-30! 14,-40! 14,-4 0,2 both white
+    gill: blob 38,-34! 18,-42! 15,-54 40,-52 brown+30 mirror
+mould : group "Mould"
+  bread: blob -70,-40 -40,-66 0,-58 40,-66 70,-40 58,-10! 58,60! -58,60! -58,-10! crust
+    mark crumb: blob -60,-38 -36,-56 0,-48 36,-56 60,-38 49,-8! 49,51! -49,51! -49,-8! crumb
+  patch: oval 24,18 verdigris rough 2,14 at -14,-14
+    mark ring: oval 16,11 verdigris+34 rough 2,12
+    mark dot: speckle forest 22 1.6
+  patch: oval 14,11 verdigris+10 rough 1.6,12 at 26,26
+    mark dot: speckle forest 14 1.4
+  patch: oval 8 grey+30 rough 1.4,10 at 22,-32
+mould-fungus : group "Mould fungus"
+  @note Through a microscope: threads with spores at their tips.
+  lens: oval 96 cream+40
+    mark thread: line -100,60-i*6 -20,40+i*9 40,30+i*13 100,60+i*5 verdigris+30 3 x 4
+    mark stalk: line -66+i*33,60 -70+i*34,-10+odd(i)*20 verdigris 4 x 5
+    mark head: oval 13 verdigris-14 x 5 at -70+i*34,-22+odd(i)*20
+    mark spore: oval 3.4 verdigris-24 x 40 at -70+mod(i;5)*34+cos(i*72)*18,-22+odd(mod(i;5))*20+sin(i*72)*18

@@ -1,0 +1,680 @@
+# MUSICAL INSTRUMENTS, each alone.
+
+# ---- plucked and bowed strings
+guitar : fretted "Acoustic guitar"
+  @note six strings, round sound hole and rosette, pin bridge, three-a-side head
+  @3d items/tools/guitar
+  @stand
+  wood pine-4 neck_w 15 pitch 2.1
+  body: blob 0,-40 27,-38 30,-20 24,-3 41,24 32,52 0,58 both wood edge caramel-20 shaded 10
+  rose: ring 14,10 brown at 0,-6 under hole thick 1
+  hole at 0,-6
+  guard: blob 10,2 21,4 23,16 14,22 8,16 brown thick 1.4
+ukulele : fretted "Ukulele"
+  @note small four-string guitar: rounder body, short neck with twelve frets, two-and-two pegs
+  @stand
+  strings 4 pegs 2 len 56 joint 28 low 26 pitch 2.4
+  body: blob 0,-30 18,-28 21,-14 17,-2 28,18 22,38 0,43 both wood shaded 12
+  rose: ring 13,9 cream at 0,-4 under hole thick 1
+  hole at 0,-4
+  bridge at 0,28
+electric-guitar : fretted "Electric guitar"
+  @note solid double-cutaway body, two pickups, three knobs and a switch, three-a-side head
+  @stand
+  wood red low 38 head_c black neck_w 15 pitch 2.1
+  body: blob 9,-22 16,-18! 32,-38 38,-24 32,-2 46,24 44,48 24,58 0,55 -28,56 -46,44 -44,20 -32,0 -40,-24 -34,-42 -18,-22! wood shaded 12
+    mark guard: blob -10,-18 -22,-18 -22,0 -14,10 -28,36 30,38 18,6 12,-18 white edge black thick 1.6
+  no hole
+  pickup: box 24,8 black round 2 x 2 at 0,2+i*16
+  bridge: box 24,8 silver at 0,38 round 1
+  knob: oval 3.6 black at 20,24 thick 1.2
+  knob: oval 3.6 black at 26,32 thick 1.2
+  knob: oval 3.6 black at 19,40 thick 1.2
+banjo : fretted "Banjo"
+  @note round drum body with a white head and a ring of brackets, long neck, five strings with the short fifth string's peg
+  @stand
+  strings 5 pegs 2 len 88 joint 34 low 24 head_c brown-20 neck_c brown-20
+  fifth: limb 0,-70 18,-70 grey 3 behind
+  fifth-key: oval 4.4,3.4 peg_c at 20,-70 thick 1.4 behind
+  tail: poly 5,26 4,46 both silver
+  bracket: box 5,7 silver around 20 by 42,0 thick 1.2 under body
+  body: oval 43 brown-10
+  hoop: ring 38,34 silver
+  skin: oval 34 cream shine under neck
+  no hole
+  bridge: box 22,4 oak at 0,20
+  tailpiece: poly 6,26 4,40 both silver
+balalaika : fretted "Balalaika"
+  @note Russian balalaika: triangular body, small round sound hole, three strings, long fretted neck
+  @stand
+  strings 3 pegs 2 len 74 joint 42 low 34 pitch 3 neck_c walnut
+  body: blob 0,-52 10,-44! 62,48! 0,54 both pine edge caramel-24 shaded 10
+  rose: ring 9,6 brown at 0,-10 under hole thick 1
+  hole: oval 6 black at 0,-10
+  guard: blob 8,6 24,6 28,22 18,32 6,22 brown thick 1.4
+  bridge: box 18,4 walnut at 0,34
+lute : fretted "Lute"
+  @note Renaissance lute: pear-shaped bowl, carved rose, tied frets, the pegbox bent back sharply
+  @3d items/tools/lute
+  len 60 joint 40 strings 8 pitch 1.7 frets 8 neck_c tan pegs 0 low 38
+  body: blob 0,-52 12,-42 34,-6 38,20 26,44 0,52 both pine edge caramel-24 shaded 10
+  hole: rose-carved at 0,-2
+  bridge: box 32,5 ebony at 0,38
+  no head
+  box: group at 0,-100 turn 68
+    peg: limb -11,-5 11,-5 ebony 4 x 5 step 0,-8
+    case: poly 6,2 4,-42 both walnut
+  turn -38
+oud : fretted "Oud"
+  @note fretless Arab lute: big rounder bowl, short neck, three rosettes, pegbox bent back less
+  @3d items/tools/oud
+  len 46 joint 48 strings 6 pitch 2 frets 0 neck_c brown+14 pegs 0 low 40
+  body: blob 0,-56 16,-46 42,-6 46,20 32,48 0,56 both pine edge brown shaded 10
+  hole: rose-carved at 0,-6
+  rose: rose-carved size .6 at 24,-20 mirror
+  guard: blob 10,12! 15,20 10,28! both brown thick 1.4 under string
+  bridge: box 36,6 ebony at 0,40
+  no head
+  box: group at 0,-94 turn -56
+    peg: limb -11,-5 11,-5 ebony 4 x 5 step 0,-8
+    case: poly 6,2 4,-42 both ebony+8
+  turn -18
+rose-carved : group                                  # a carved sound hole
+  disc: oval 13 brown+6
+  petal: ring 5,3.6 pine around 6 by 6,0 edge none
+  rim: ring 13,11 pine edge none
+pipa : fretted "Pipa"
+  @note Chinese pipa: pear-shaped body merging into the neck, four strings, chunky frets running onto the body, no sound hole
+  @3d items/tools/pipa
+  @stand
+  strings 4 pegs 0 len 40 joint 58 low 44 frets 0 pitch 3 
+  peg: limb 0,0 18,0 brown 5 x 2 at 4,-114-i*14 mirror
+  head: blob 8,-94! 8,-128 11,-138 6,-146 0,-138 both brown
+  body: blob 9,-96! 12,-66 38,-10 42,24 28,48 0,54 both pine edge brown shaded 10
+  no hole neck
+  fret: box 22,4 cream x 5 at 0,-90+i*9 thick 1.4 
+  fret-low: line -9-i*1.6,-42+i*7 9+i*1.6,-42+i*7 cream 2.4 x 7
+  bridge: box 40,6 brown-10 at 0,44 round 2
+shamisen : fretted "Shamisen"
+  @note Japanese shamisen: square-ish skin-covered body, long thin fretless neck, three strings, three pegs, a bachi plectrum
+  @3d items/tools/shamisen
+  @stand
+  strings 3 pegs 0 frets 0 len 100 joint 36 neck_w 9 low 24 pitch 2.4 neck_c brown
+  peg: limb 0,0 19,0 cream 5 at 2,-146
+  peg: limb 0,0 -19,0 cream 5 at -2,-152
+  peg: limb 0,0 19,0 cream 5 at 2,-159
+  head: blob 5,-132! 7,-150 5,-168 0,-172 both brown-10
+  body: blob 0,-40 38,-38 43,0 38,38 0,40 both brown shaded 10
+  skin: blob 0,-34 32,-32 37,0 32,32 0,34 both cream edge none under neck
+  no hole
+  bridge: box 16,5 cream at 0,24 thick 1.4
+  bachi: blob 34,-4! 74,-30! 70,0 90,28 84,34 64,8 cream
+  grip: limb 80,22 90,36 brown 8
+sitar : group "Sitar"
+  @note Indian sitar held aslant: big gourd with a flat wooden top and a wide flat bridge, a long wide neck with arched metal frets, main pegs at the head, a row of small sympathetic pegs down the side, the small upper gourd behind
+  @3d items/tools/sitar
+  @stand
+  gourd: oval 16,20 caramel-10 at -16,-164 shaded
+  peg: limb 0,0 16,-3 walnut 5 at 8,-190 mirror
+  peg: limb 0,0 16,-3 walnut 5 at 8,-206 mirror
+  small: limb 0,0 11,0 cream 3.4 x 8 at 8,-160+i*13
+  body: oval 38 caramel at 0,-6 shaded 12
+  rim: ring 31,28 caramel-24 at 0,-6 edge none
+  neck: poly 9,-216 10,-34 both caramel-16
+  fret: line -10,0 0,-4 10,0 silver 2.4 x 15 at 0,-176+i*9.4
+  bridge: box 24,8 cream at 0,-2 round 1
+  string: line -5+i*3.3,-184 -5+i*3.3,14 cream 1 x 4
+  turn 38
+koto : group "Koto"
+  @note long Japanese zither seen lying aslant: thirteen strings over tall movable bridges
+  @3d items/tools/koto
+  board: slab pine w 180 h 15 deep 60
+    front brown
+    side brown-10
+  end: poly -90,-15 -80,-15 -20,-51 -30,-51 brown
+  end: poly 80,-15 90,-15 150,-51 140,-51 brown
+  string: line -73+i*5.4,-18-i*3.3 87+i*5.4,-18-i*3.3 cream 1.2 x 10
+  bridge: poly -5,3 0,-9 5,3 cream x 9 at -46+i*20,-20-i*3 thick 1.4
+  turn -14
+harp : group "Harp"
+  @note concert pedal harp: straight column, curved neck, slanting soundbox, red C and dark F strings, pedals
+  @3d items/tools/harp
+  @stand
+  string: line -52+i*9.4,-172+i*2 -52+i*9.4,-18-i*13.4 pick(i;tan;tan;red;tan;tan;navy;tan) 1.6 x 12
+  box: poly -58,-6 -40,-18 66,-164 78,-160 72,-146 -26,-6 leather+14
+  neck: limb -64,-196,15 -36,-176,14 10,-168,15 50,-178,16 72,-168,16 leather+14
+  column: limb -64,-14 -64,-190 gold 13 flat
+  ring: ferrule-ring 21,7 gold x 2 at -64,-36-i*130
+  crown: blob -74,-190! -76,-204 -64,-210 -52,-202 -54,-190! gold
+  foot: box 66,16 leather at -46,-8 round 4
+  pedal: line 0,0 0,8 gold 3 x 6 at -72+i*10,-3
+lyre : group "Lyre"
+  @note Greek chelys lyre: tortoise-shell sound box, two curved horn arms, a crossbar, seven strings
+  @3d items/tools/lyre
+  @stand
+  arm: limb 30,-36,14 48,-74,15 58,-120,13 50,-166,11 34,-184,9 24,-176,7 horn_c mirror
+  with horn_c bone-10
+  bar: limb -58,-160 58,-160 walnut 9
+  peg: oval 3.4 cream x 7 at -27+i*9,-166 thick 1.2
+  shell: oval 50,38 bark-10 at 0,-38 shaded 10
+    mark plate: ngon 15 6 bark+14 around 6 by 27,0 edge bark-30 thick 1.6
+    mark plate: ngon 15 6 bark+14 edge bark-30 thick 1.6
+  string: line -27+i*9,-160 -12+i*4,-18 cream 1.4 x 7
+  bridge: box 44,5 walnut at 0,-38 
+violin : group "Violin"
+  @note violin with a bow: four strings, pegs and scroll, f-holes, chinrest; held off the ground
+  bow: bow-long at -72,88 turn -41 size 1.5
+  fiddle: bowed at 8,22 turn -22
+    chin: oval 14,10 ebony at -10,46
+cello : group "Cello"
+  @note cello standing on its spike, its bow leaning against it: pegs, deep body, long endpin
+  @stand
+  bow: bow-long at 66,-10 turn -80 size 1.25
+  fiddle: bowed shoulder 28 pin 22 len 66 size 1.1 at -14,-76 turn -4
+double-bass : bowed "Double bass"
+  @note tall double bass, upright on its spike: sloped shoulders, machine heads
+  @stand
+  wood mahogany+8 len 74 shoulder 22 pin 12 peg_c brass
+  no body
+  body: blob 0,-66! 10,-58 24,-38 24,-22 17,-10! 16,4 26,14! 38,28 36,46 18,56 0,57 both wood shaded 14 under slot
+  key: oval 4,5.4 brass x 2 at 16,-50-len-11-i*11 mirror
+hurdy-gurdy : group "Hurdy-gurdy"
+  @note crank-wheel fiddle lying as on the lap: body with a long key box over the neck (key heads in a row along its lower side), the arched wheel cover near the tail, an L-shaped crank off the tail, the pegbox ending in a scroll
+  peg: limb 0,0 0,-22 ebony 5 x 2 at -82+i*18,-6 turn -8
+  peg: limb 0,0 0,22 ebony 5 x 2 at -82+i*18,6 turn 8
+  head: limb -104,0,18 -84,0,20 -56,0,28 leather-10
+  scroll: oval 11 leather-10 at -108,0
+  curl: oval 4 leather-40 at -108,0 edge none
+  crank: line 84,-2 104,-2 104,-22 iron 5
+  crank: limb 104,-26 104,-8 walnut 8
+  body: blob -34,-38 -8,-42 16,-32 46,-44 78,-36 88,0 78,36 46,44 16,32 -8,42 -34,38 -40,0 caramel shaded 10
+  case: box 106,28 leather at -20,-4 round 2
+  lid: box 106,8 leather+14 at -20,-14 round 1
+  key: box 7,10 cream x 10 at -62+i*9,14 thick 1.4
+  wheel: blob 34,20! 34,-14 50,-26 66,-14 66,20! leather-8
+  tail: box 5,36 ebony at 76,0 round 1
+erhu : group "Erhu"
+  @note Chinese two-string fiddle: tall pole with two big pegs, a small hexagonal drum with its snakeskin face to us, the qianjin loop, the bow's hair running between the strings
+  @3d items/tools/erhu
+  @stand
+  back: ngon 25 6 mahogany at 14,-36
+  peg: limb 0,0 26,0 mahogany 7 x 2 at 0,-150-i*20
+  peg-end: oval 4,7 mahogany x 2 at 27,-150-i*20
+  pole: limb 0,-10,6 0,-178,7 6,-192,9 mahogany
+  drum: ngon 27 6 mahogany+8 at 0,-34
+  skin: ngon 21 6 olive+20 at 0,-34
+    mark tiles olive 7 6
+  bow: line -92,-46 100,-88 ivory 2
+  stick: limb -94,-54,4 0,-92,5 104,-104,3.4 bamboo
+  frog: box 9,16 mahogany at -92,-50 turn -14
+  string: line -3+i*4,-176 -3+i*4,-30 cream 1.2 x 2
+  loop: box 11,8 cream at 0,-112 round 2 thick 1.2
+  bridge: box 14,4 cream at 0,-28 thick 1.2
+  foot: box 30,8 mahogany at 0,-4 round 1
+
+# ---- wood and cane to blow
+recorder : pipe-tube "Recorder"
+  @note baroque wooden recorder, upright: beak and window at the top, turned joints, seven front holes (the low ones doubled), flared foot
+  @3d items/tools/recorder
+  @stand
+  wood pine+4 len 196 w 17 w2 13 from_h 74 gap 14 n 5
+  beak: blob -8,2! -6,-16 6,-20 9,-4 9,2! wood
+  window: poly -5,14 5,14 3,26 -3,26 wood-60 edge none
+  low-hole: oval 2 wood-60 x 2 at -2.6+i*5.2,148 edge none
+  joint: ferrule-ring 23,10 wood-14 at 0,44
+  joint: ferrule-ring 19,10 wood-14 at 0,160
+  foot: blob 8,164! 7,184 13,204! both wood shaded
+clarinet : pipe-tube "Clarinet"
+  @note black clarinet, upright: mouthpiece and ligature, barrel, two joints with silver keys and rings, flared bell
+  @stand
+  wood black+6 len 190 w 13 w2 14 n 0
+  beak: poly -3,-28 4,-28 7,0 -7,0 black
+  band: ferrule-ring 15,9 silver at 0,-4
+  joint: ferrule-ring 17,5 silver x 4 at 0,20+i*56
+  ring: ring 4.4,2.4 silver x 7 at 0,38+i*13+floor(i/3)*14 thick 1
+  key: limb 6,0 12,0 12,16 silver 3.4 x 4 at 0,44+i*34
+  bell: blob 7,186! 8,204 19,220! both wood shaded
+flute : pipe-tube "Flute"
+  @note silver Boehm flute held aslant: head joint with lip plate, body with open-hole keys on a rod, foot joint
+  @3d items/tools/flute
+  wood silver-10 len 210 w 11 w2 11 n 0
+  cap: ferrule-ring 13,8 silver at 0,2
+  plate: oval 8,14 silver+10 at 0,32
+  mouth: oval 3,5 black at 0,32 edge none
+  joint: ferrule-ring 14,6 silver x 2 at 0,60+i*112
+  rod: line 7,72 7,204 steel 2.4
+  key: oval 7 silver x 11 at 0,78+i*11.6 thick 1.6
+  heart: oval 2.6 steel-20 x 11 at 0,78+i*11.6 edge none
+  turn -112
+ney : pipe-tube "Ney"
+  @note end-blown cane flute held aslant: nine segments between nodes, six front holes, a horn cap at the blowing end, metal rings
+  @3d items/tools/ney
+  wood bamboo+10 len 200 w 15 w2 13 n 6 from_h 104 gap 14
+  node: line -7,0 7,0 wood-34 2.4 x 7 at 0,30+i*24
+  horn: blob 8,2! 7,-18 0,-26 both black
+  ring: ferrule-ring 18,8 silver at 0,4
+  ring: ferrule-ring 16,10 silver at 0,198
+  turn -34
+aulos : group "Aulos"
+  @note ancient Greek double pipe: two reed pipes splayed in a V from bulb-shaped reed sockets, finger holes, bronze rings
+  @3d items/tools/aulos
+  @stand
+  strap: limb -22,-172,4 0,-180,6 22,-172,4 brown
+  pipe: pipe-tube caramel len 130 w 10 w2 11 n 5 from_h 34 gap 18 at 12,-136 turn -18 mirror
+    ring: ferrule-ring 14,9 brass at 0,2
+    ring: ferrule-ring 14,9 brass at 0,84
+    ring: ferrule-ring 15,9 brass at 0,128
+    bulb: oval 6,9 caramel-10 x 2 at 0,-8-i*16
+    reed: poly 2.4,-46 3,-32 both straw
+didgeridoo : pipe-tube "Didgeridoo"
+  @note Australian didgeridoo: a long hollowed trunk, ochre with painted dot bands, a beeswax mouthpiece
+  @stand
+  wood rust+4 len 200 w 17 w2 32 n 0
+  band: poly -11,46 11,46 11,56 -11,56 cream edge none
+  band: poly -12,102 12,102 13,120 -13,120 black edge none
+  band: poly -13,126 13,126 13,134 -13,134 cream edge none
+  wave: line -10,72 -5,66 0,72 5,66 10,72 amber 2.6 x 2 at 0,i*82
+  dot: oval 1.5 cream x 7 at -9+i*3,84 edge none
+  dot: oval 1.5 cream x 7 at -9+i*3,111 edge none
+  dot: oval 1.5 cream x 9 at -12+i*3,176 edge none
+  dot: oval 1.5 cream x 9 at -12+i*3,186 edge none
+  mouth: box 20,9 black at 0,0 round 3
+  turn 6
+alphorn : group "Alphorn"
+  @note very long wooden alpine horn lying aslant, its up-turned bell resting on the ground, bound with cane bands
+  @stand
+  tube: limb -112,-198,7 -20,-88,15 34,-28,20 52,-20,24 caramel-10
+  bell: blob 36,-34! 60,-36 78,-60! 98,-14! 78,-2 46,-6! caramel-10 shaded
+  mouth: oval 10,26 brown at 88,-37 turn -24
+  throat: oval 6,18 brown-34 at 89,-37 turn -24 edge none
+  band: oval 7+i*.9,9+i*.8 brown x 6 at -88+i*20,-168+i*23.4 turn -40
+pan-pipes : group "Pan pipes"
+  @note raft of cane pipes, each shorter than the last, closed at the foot, bound with cord
+  pipe: box 17,146-i*11 bamboo round 3 x 10 at -78+i*17.4,(146-i*11)/2 shaded 14
+  mouth: oval 7,2.6 bamboo-50 x 10 at -78+i*17.4,1 thick 1.2
+  node: line -8,0 8,0 bamboo-30 1.8 x 10 at -78+i*17.4,(146-i*11)*.62
+  cord: limb -92,0 92,0 caramel 8 x 2 at 0,24+i*20
+    mark stripes caramel-30 20 .3
+bagpipes : group "Bagpipes"
+  @note Highland bagpipes: a tartan-covered bag, three drones with ivory mounts and a cord, the chanter below, the blowpipe
+  drone: drone-pipe len 96 at -12,-28 turn -36
+  drone: drone-pipe len 74 at 0,-30 turn -28
+  drone: drone-pipe len 58 at 12,-34 turn -20
+  blow: limb 30,-34 66,-92 black 8
+  blow-end: limb 58,-80 68,-96 ivory 6
+  blow-foot: oval 7 ivory at 32,-38
+  cord: line -58,-78 -36,-68 -14,-76 red 3
+  chanter: poly 26,50 40,48 44,84 28,84 black
+  chanter-foot: box 28,6 ivory at 36,86 round 2
+  collar: oval 8,6 ivory at 32,48
+  bag: blob -36,-22 -8,-42 32,-40 50,-14 42,24 24,46 -4,42 -28,16 crimson shaded 10
+    mark stripes forest-10 4 thickness .45 fade .7
+    mark bands forest-10 4 thickness .45 fade .7
+    mark stripes amber 4 thickness .06
+    mark bands amber 4 thickness .06
+drone-pipe : group
+  with len 80
+  pipe: limb 0,0 0,-len black 10 flat
+  ring: ferrule-ring 15,9 ivory x 2 at 0,-len*(.3+i*.42)
+  top: blob 7,-len+2! 9,-len-14 7,-len-20! both black
+  mount: ferrule-ring 17,6 ivory at 0,-len-20
+harmonica : slab "Harmonica"
+  @note mouth organ: a wooden comb with ten holes between two chrome cover plates, seen from the front and a little above
+  color silver w 170 h 58 deep 26
+  comb: box 170,18 leather at 0,-28
+  hole: box 10,9 black x 10 at -67+i*15,-28 thick 1.2
+  bolt: oval 2.6 steel at 80,-49 mirror thick 1.2
+  bolt: oval 2.6 steel at 80,-8 mirror thick 1.2
+
+# ---- brass
+trumpet : group "Trumpet"
+  @note trumpet seen from the side, bell to the right: three piston valves, lead pipe, tuning slide, flared bell
+  @3d items/tools/trumpet
+  mouth: mouthpiece-cup at -78,0
+  lead: brass-tube -80,0 0,0 
+  slide: brass-tube -10,20 -40,20 -56,6 -52,-14 -36,-20 20,-20 
+  slide: brass-tube 20,20 56,20 68,10 56,0 20,0 
+  low: brass-tube 26,24 26,40 38,40 38,24 wide 8
+  bell: horn-bell len 92 r 32 w 4.5 at 12,-20
+  valves: valve-set high 56 gap 14 at 0,8
+trombone : group "Trombone"
+  @note slide trombone from the side: the long U-shaped slide, the bell section and its tuning bow, bell to the right
+  bow: brass-tube -30,0 -80,0 -100,-8 -104,-22 -92,-34 -40,-36 wide 10
+  slide: brass-tube -52,14 88,14 98,19 98,25 88,30 -52,30 wide 7
+  stay: line 58,14 58,30 gold-28 4
+  stay: line -34,-34 -34,12 gold-28 4
+  grip: box 16,26 gold-14 round 3 at -52,20
+  mouth: mouthpiece-cup at -58,14
+  bell: horn-bell len 96 r 34 w 5 at -42,-36
+french-horn : group "French horn"
+  @note coiled orchestral horn: round coils of tubing, three rotary valves with levers, a wide bell
+  lead: brass-tube -96,-54 -60,-32 -34,-18 wide 7
+  mouth: mouthpiece-cup at -92,-50 turn 28
+  bell: horn-bell len 78 r 40 w 9 at 30,28 turn 52
+  coil: ring 74,63 gold-8 at -8,-18
+  coil: ring 58,49 gold-8 at -8,-18
+  tube: brass-tube 14+i*14,-12 14+i*14,18 26+i*14,22 28+i*14,0 x 2 at -18,8 wide 7
+  valve: oval 11 gold+2 x 3 at -8+i*21,-22 
+  valve-box: box 66,14 gold-14 round 6 at 13,-22 if 0
+  heart: oval 5 gold-28 x 3 at -8+i*21,-22 thick 1.2
+  lever: limb 0,0 -8,-20 silver 5 x 3 at -8+i*21,-30
+tuba : group "Tuba"
+  @note large upright tuba: wide bell at the top, a fat conical body down to the bow, four piston valves on the front
+  @stand
+  tube: brass-tube 26,-14,24 -10,-6,22 -34,-26,20 -30,-70,16 -24,-102,14 
+  loop: brass-tube -36,-112 -42,-132 -26,-144 -2,-138 4,-112 wide 10
+  lead: brass-tube -30,-108 -50,-136 wide 7
+  mouth: mouthpiece-cup at -50,-136 turn 60
+  low: brass-tube 0,-70 4,-46 24,-42 wide 9
+  body: blob 28,-190! 36,-150 38,-110! 40,-40 34,-10 18,-2 8,-14 16,-50 14,-110! 10,-150 -14,-190! gold-8 shaded
+  rim: oval 54,12 gold-18 at 8,-192 turn -5
+  throat: oval 42,7 gold-54 at 8,-192 turn -5 edge none
+  valves: valve-set n 4 high 38 gap 13 at -28,-88
+saxophone : group "Saxophone"
+  @note brass alto sax, upright: crook and black mouthpiece, conical body with pearl-topped key cups, the U-bow and the up-turned bell
+  @stand
+  beak: limb -80,-190 -62,-186 black 10
+  crook: brass-tube -64,-186 -48,-186 -42,-168 wide 9
+  body: limb -42,-168,12 -30,-90,17 -18,-34,24 6,-16,30 30,-34,34 34,-80,38 gold-8 shaded 12
+  bell: blob 14,-72! 14,-104 -2,-128! 70,-116! 54,-100 54,-66! gold-8 shaded
+  rim: oval 37,11 gold-16 at 34,-122 turn 8
+  throat: oval 28,6 gold-54 at 34,-122 turn 8 edge none
+  collar: ferrule-ring 18,6 gold-18 at -42,-164
+  cup: oval 7 gold+0 x 3 at -26+i*5,-94+i*22
+  pearl: oval 4 white x 8 at -46+i*3,-146+i*11 thick 1.4
+  key: limb 8,-22 32,-18 gold-22 6
+hunting-horn : group "Hunting horn"
+  @note valveless coiled hunting horn hung by its cord: one wide ring of tubing with a leather-wrapped grip, a modest bell
+  @3d items/tools/hunting-horn
+  cord: line -36,-56 0,-104 36,-56 red 3
+  nail: oval 5 brown at 0,-106
+  mouth: limb -50,8 -28,14 gold-8 6
+  cup: mouthpiece-cup at -34,12 turn 18
+  bell: horn-bell len 66 r 27 w 8 at 40,38 turn 38
+  coil: ring 66,54 gold-8
+  coil-in: ring 52,45 gold-8
+  wrap: arc 60 80 230 forest 16
+  lace: line 0,-52 0,-68 forest-24 2 x 7 spin 12 turn -36
+
+# ---- drums and bells
+drum : group "Drum"
+  @note snare drum seen a little from above: chrome shell, tension lugs, white batter head, snare strainer, a pair of sticks
+  @3d items/tools/drum
+  @stand
+  shell: drum-shell w 78 h 62 at 0,-16 skin_c white
+  strainer: limb 76,-52 86,-62 silver 7
+  stick: drumstick at -62,-114 turn 25 
+  stick: drumstick at 66,-118 turn 155
+djembe : group "Djembe"
+  @note West African goblet drum: a carved wooden bowl and foot, goatskin head, rope tuning laced in a zigzag with rings
+  @stand
+  body: blob 50,-156! 44,-124 24,-88 20,-74! 24,-40 40,0! 0,6 both leather shaded
+    mark band: box 100,3 leather-30 at 0,-44
+    mark dot: oval 2.4 amber x 7 at -24+i*8,-30
+  rope: line -46+i*9.2,-152 -20+i*4,-86 cream 2.4 x 11
+  rope: line -46+i*9.2,-152 -16+i*4,-86 cream 2.4 x 10
+  ring: limb -24,-86 0,-80 24,-86 iron 6
+  hoop: oval 54,15 iron at 0,-156
+  skin: oval 50,13 cream at 0,-162
+timpani : group "Timpani"
+  @note kettle drum: a copper bowl on a frame with a foot pedal, the head ringed by tuning handles
+  @stand
+  leg: limb 44,-60 66,-6 steel 8 mirror
+  wheel: oval 6 black at 67,-4 mirror
+  stem: box 9,30 steel at 0,-26
+  pedal: poly 14,-18 24,-4 both black
+  bowl: blob 86,-128! 78,-90 44,-54 0,-32 both copper shaded
+  hoop: oval 92,17 silver at 0,-128
+  skin: oval 84,14 cream at 0,-132
+  handle: limb 0,-6 0,14 silver 5 x 5 at -84+i*42,-122+20*sin(i*45)*.8
+  bar: limb -8,0 8,0 silver 5 x 5 at -84+i*42,-126+20*sin(i*45)*.8
+drum-kit : group "Drum kit"
+  @note rock drum kit from the front: bass drum with its pedal, two rack toms, snare, floor tom, hi-hat and a crash cymbal on stands
+  @stand
+  stand: limb 78,0 78,-168 silver 5
+  crash: oval 30,8 brass at 78,-168 turn -8
+  hat-stand: limb -86,-4 -86,-150 silver 5
+  foot: line -100,0 -86,-24 -72,0 silver 4
+  hat: oval 26,6 brass x 2 at -86,-124-i*9
+  foot: line -78,2 -64,-30 -50,2 silver 4
+  snare: drum-shell w 24 h 26 lugs 4 at -64,-52
+  floor: drum-shell blue w 28 h 50 lugs 4 at 76,-24
+  leg: limb 50,-20 46,2 silver 5
+  leg: limb 102,-20 106,2 silver 5
+  tom: drum-shell blue w 25 h 32 lugs 4 x 2 at -26+i*52,-104
+  leg: limb 40,-20 58,2 silver 5 mirror
+  bass: oval 56 blue at 0,-54
+  bass-hoop: ring 56,49 silver at 0,-54
+  skin: oval 49 white at 0,-54
+  patch: oval 24 cream at 0,-54 edge none
+bass-drum : group "Big drum"
+  @note large rope-tensioned drum on a wooden frame, its head turned to us, a padded beater
+  @3d items/tools/great-drum
+  @stand
+  back-hoop: oval 58,74 caramel-16 at -30,-118
+  shell: poly -30,-190 24,-190 24,-46 -30,-46 crimson edge none
+  shell-side: oval 53,72 crimson at -30,-118
+  shell-top: line -34,-190 24,-190 crimson-30 3
+  shell-low: line -34,-46 24,-46 crimson-30 3
+  rope: line -64,-176 -30,-160 -72,-146 -36,-126 -76,-116 -36,-100 -70,-82 -28,-74 -58,-60 cream 3.4
+  leg: limb 60,-40 82,0 walnut 13 mirror
+  leg: limb 60,-40 42,0 walnut 13 mirror
+  rail: box 164,14 walnut at 0,-42 round 2
+  hoop: oval 60,76 caramel at 24,-118
+  skin: oval 51,67 cream at 24,-118 shaded 10
+  worn: oval 20,26 cream-10 at 24,-118 edge none
+  claw: box 9,14 brass round 2 around 8 by 0,0 at 24,-118 if 0
+  beater: beater len 84 size 1.2 at 88,-104 turn 12
+taiko : group "Taiko"
+  @note Japanese nagado-daiko: a barrel-shaped drum on a wooden stand, its hide head ringed by rows of tacks, iron carrying rings, two bachi sticks
+  @stand
+  leg: box 24,60 mahogany-14 at 58,-30
+  leg: box 24,30 mahogany-14 at -62,-14
+  body: blob -4,-174 24,-168! 24,-32! -4,-28 -48,-34 -76,-66 -76,-134 -46,-168 leather shaded
+  rail: box 152,10 mahogany-6 at -2,-26 round 1
+  ring: ring 10,6 black at -44,-126
+  head: oval 54,70 pine at 24,-100
+  tack: oval 1.8 brown-20 x 34 at 24+49*cos(i*10.6),-100+65*sin(i*10.6) edge none
+  skin: oval 43,59 cream-6 at 24,-100 shine
+  stick: limb 74,-164 6,-4 pine 9
+  stick: limb 98,-150 50,2 pine 9
+tambourine : group "Tambourine"
+  @note tambourine tilted to show its frame: a skin head, pairs of brass jingles in slots round the wooden hoop
+  hoop: blob -90,-14! 90,-14! 88,20 50,50 0,58 -50,50 -88,20 caramel shaded 10
+  slot: box 24,10 brown-20 round 2 x 5 at -78+i*39,14+36*sin(i*45) turn (2-i)*18
+  jingle: oval 10,7 brass x 5 at -82+i*39,12+36*sin(i*45) turn (2-i)*18
+  jingle: oval 10,7 brass+8 x 5 at -75+i*39,15+36*sin(i*45) turn (2-i)*18
+  rim: oval 90,56 caramel at 0,-14
+  skin: oval 82,49 cream at 0,-15 shine
+cymbals : group "Cymbals"
+  @note a pair of brass hand cymbals at the moment before a clash: domed bells, turned rings, leather straps
+  strap: box 26,28 brown round 6 at 72,8 mirror
+  plate: group mirror at 46,0 turn 16
+    disc: oval 34,84 brass shaded 10
+    ring: arc 34*(.8-i*.16),84*(.8-i*.16) 360 0 brass-18 1.4 x 3
+    dome: oval 13,26 brass+8 shaded
+gong : group "Gong"
+  @note bossed bronze gong hanging on cords in a wooden frame with upswept ends, a padded beater leaning on it
+  @stand
+  post: box 14,170 crimson at 80,-88 mirror
+  foot: box 32,9 brown at 80,-4 mirror round 1
+  beam: blob -100,-186! -60,-176 60,-176 100,-186! 98,-170! 60,-164 -60,-164 -98,-170! brown
+  cord: line 26,-164 40,-140 amber 3 mirror
+  disc: oval 70 bronze+20 at 0,-90 shaded 10 shine
+  ring: arc 58 360 0 bronze 2 at 0,-90
+  ring: oval 26 bronze+10 at 0,-90 thick 1.6
+  boss: oval 12 bronze+34 at 0,-90 shine
+  beater: beater red len 58 at 56,-64 turn -10
+triangle : group "Triangle"
+  @note steel triangle hanging from a clip and a loop of cord, one corner left open, its beater
+  cord: line 0,-86 -13,-102 0,-116 13,-102 0,-86 red 3
+  bar: limb -70,36 0,-84 steel+14 10
+  bar: limb -58,48 70,48 steel+14 10
+  bar: limb 0,-84 70,48 steel+14 10
+  clip: box 12,11 black at 0,-88 round 2
+  beater: limb 34,-20 90,-62 steel-20 6
+  grip: limb 84,-58 96,-66 black 8
+xylophone : group "Xylophone"
+  @note xylophone seen a little from above: rosewood bars lying flat across a tapering frame, longest on the left, cords and pins along the rails, resonator tubes below, four legs, two mallets
+  @stand
+  leg: limb 66,-84 66,-22 brown 7
+  leg: limb -60,-84 -60,-30 brown 7
+  tube: box 9,56-i*3.6 steel+6 round 4 x 11 at -66+i*13.6,-82+(56-i*3.6)/2
+  rail: limb -62,-108 80,-100 brown 6
+  rail: limb -92,-80 88,-88 brown 6
+  bar: poly -4,0 9,0 38-i*2.4,-30+i*1.6 26-i*2.4,-30+i*1.6 rust-6+i*2 x 13 at -88+i*13.4,-76-i*.6
+  leg: limb -90,-80 -90,0 brown 8
+  leg: limb 88,-86 88,-8 brown 8
+  cord: line -84,-84 88,-92 cream 1.6
+  cord: line -64,-104 84,-100 cream 1.6
+  stick: limb -8,-108 -58,-170 bamboo 5
+  stick: limb 6,-108 54,-170 bamboo 5
+  head: oval 7 red x 2 at -8+i*14,-106
+maracas : group "Maracas"
+  @note a pair of painted gourd maracas crossed: round heads on turned handles
+  one: maraca red turn 32 at -2,70
+  two: maraca green turn -32 at 2,70 flip
+maraca : group                                       # its handle's end at the origin
+  with color red
+  stick: limb 0,0,10 0,-64,9 caramel
+  knob: ferrule-ring 15,8 caramel-12 at 0,-6
+  head: blob 0,-150 30,-134 34,-104 16,-72 0,-66 both color shine
+    mark band: box 100,16 amber at 0,-118
+    mark zig: line -36,-98 -24,-90 -12,-98 0,-90 12,-98 24,-90 36,-98 cream 3
+whistle : group "Whistle"
+  @note metal pea whistle from the side: a round barrel, the flat mouthpiece running into it, the window slot on top (its cork pea glimpsed), a lanyard ring
+  cord: line -44,16 -60,50 -56,92 -40,92 -36,50 -44,16 red 4
+  ring: ring 9,5 silver at -44,14
+  fused
+    pipe: box 110,30 silver at -20,-10
+    barrel: oval 44 silver at 40,18
+  side: oval 34 silver-14 at 44,22 edge none
+  light: leaf 40,12 white at 18,6 turn 74 blunt edge none fade .49
+  lip: box 9,34 steel at -76,-10 round 2
+  slot: poly 26,-26 54,-26 46,-14 32,-14 black
+  pea: oval 5,3 cork at 40,-15 edge none
+
+# ---- keys and works
+accordion : group "Accordion"
+  @note piano accordion from the front: treble keyboard down the left edge, pleated bellows with corner guards, the bass end with its buttons
+  @stand
+  keys: piano-keys n 18 w 150 h 20 turn -90 at -72,-82 flipv
+  body: box 48,164 crimson round 5 at -46,-84 shaded 10
+  grille: box 34,56 silver round 4 at -44,-128
+    mark bands steel-20 9 .4
+  stop: oval 2 white x 4 at -50+odd(i)*10,-80+floor(i/2)*9 edge none
+  bellows: box 74,150 black at 15,-84
+    mark stripes grey-14 9 .3
+  guard: box 74,8 silver at 15,-156
+    mark stripes steel-30 9 .3
+  guard: box 74,8 silver at 15,-12
+    mark stripes steel-30 9 .3
+  end: box 46,164 crimson round 5 at 74,-84
+  panel: box 22,132 crimson-20 at 72,-84 round 2 thick 1.6
+  button: oval 2.4 white x 36 at 66+mod(i;3)*6,-142+floor(i/3)*10.4 edge none
+  strap: box 9,148 brown-20 at 91,-84 round 3
+upright-piano : group "Upright piano"
+  @note upright piano front-on, a little turned: tall walnut case, keyboard ledge, music desk, cheeks, two pedals, castor toes
+  @3d items/furniture/upright-piano
+  @stand
+  case: slab brown w 164 h 172 deep 16 at -6,-8
+  lid: slab brown+12 w 168 h 8 deep 18 at -6,-172
+  panel: box 130,50 brown-8 at -6,-134 round 1 thick 1.6
+    mark inner: box 108,32 brown+6
+  desk: box 86,12 brown-12 at -6,-100 thick 1.6
+  keys: piano-keys n 26 w 140 h 16 at -6,-86
+  cheek: box 14,26 brown-6 at -82,-80 round 1
+  cheek: box 14,26 brown-6 at 70,-80 round 1
+  ledge: slab brown+10 w 170 h 10 deep 10 at -6,-62
+  low: box 136,38 brown-8 at -6,-32 round 1 thick 1.6
+  pedal: limb 0,0 0,7 gold 6 x 2 at -14+i*16,-6
+  foot: box 14,8 brown-14 at -78,-4
+  foot: box 14,8 brown-14 at 66,-4
+piano : group "Grand piano"
+  @note grand piano from the keyboard end, a little to the right: the wing-shaped case with its curved side, the lid hinged on the straight side and raised on its prop, the key bed, three legs and the pedal lyre
+  @stand
+  leg: poly -76,-70 -60,-70 -64,-30 -72,-30 black
+  leg: poly -30,-70 -14,-70 -18,0 -26,0 black
+  leg: poly 74,-66 90,-66 86,0 78,0 black
+  wheel: oval 5 brass at -68,-26
+  wheel: oval 5 brass at -22,2
+  wheel: oval 5 brass at 82,2
+  pedal-lyre: ring 13,8 black size 1,1.7 at 30,-36
+  pedal: limb 0,0 0,8 brass 5 x 3 at 22+i*8,-14
+  case: poly -96,-104 -30,-120 26,-116 96,-78 96,-58 -34,-58 -96,-82 black+8
+  harp-frame: poly -78,-104 -26,-114 22,-110 76,-80 -28,-78 gold
+    mark string: line 0,-60 60,-20 brown 1.2 x 14 at -100+i*12,-60 
+  lid: blob -100,-118! -100,-140! -36,-150 0,-178 40,-186 52,-180! 34,-166 20,-126 -36,-96! black+14
+  prop: line 34,-164 54,-96 black 5
+  block: poly -34,-78 92,-78 96,-58 -34,-58 black
+  keys: piano-keys n 22 w 116 h 12 at 30,-76 
+  rail: box 130,9 black+10 at 31,-58
+harpsichord : group "Harpsichord"
+  @note harpsichord seen from its side, keyboards to the left: a long narrow wing case with an angled tail on a turned-leg stand, two manuals with dark naturals, the lid's inside painted with a landscape
+  @3d items/furniture/harpsichord
+  @stand
+  leg: leg-turned brown len 70 girth 9 at -84,-86
+  leg: leg-turned brown len 70 girth 9 at 84,-84
+  rail: limb -72,-26 62,-14 brown 7
+  lid: view
+    frame: poly -96,-118 -82,-164 -10,-164 60,-148 104,-124 100,-118 day
+    hill: blob -100,-126! -50,-140 0,-128 50,-138 110,-122! 110,-100! -100,-100! meadow
+    sun: oval 6 lemon at -30,-150 edge none
+  rim: line -96,-118! -82,-164! -10,-164! 60,-148! 104,-124! gold 3
+  board: poly -100,-116 104,-116 96,-100 -76,-92 pine
+    mark string: line -60,0 100,8 brass 1.2 x 9 at 0,-118+i*3
+    mark bar: box 5,60 brown at 0,-104 turn -8
+  side: blob -72,-94! 0,-94 60,-100 104,-116! 104,-88! 50,-74 -20,-66 -72,-66! teal-20
+    mark line: limb -80,-78 0,-78 60,-88 110,-104 gold 2.4
+  end: poly -104,-112 -72,-94 -72,-66 -104,-84 teal-30
+  key-row: poly -98,-116 -86,-120 -56,-102 -70,-96 cream
+  leg: leg-turned brown len 72 girth 10 at -66,-68
+  leg: leg-turned brown len 72 girth 10 at 62,-78
+pipe-organ : group "Pipe organ"
+  @note pipe organ: a carved case with towers of silver front pipes, the console with two manuals and stop knobs, the pedalboard
+  @3d items/furniture/organ
+  @stand
+  back: poly 0,-200 92,-178 92,-60 both leather-20
+  pipe: organ-pipe x 7 at (i-3)*12,-72 high 110-abs(i-3)*14 
+  pipe: organ-pipe x 5 at 50+i*8.4,-72 high 72-abs(i-2)*14 w 8 mirror
+  shelf: box 172,10 leather-8 at 0,-70 round 1
+  console: box 112,46 leather-10 at 0,-30
+  desk: box 104,28 leather-24 at 0,-37 thick 1.4
+  keys: piano-keys n 24 w 82 h 8 at 0,-48 
+  keys: piano-keys n 24 w 82 h 8 at 0,-34 
+  knob: oval 3 mix(white;red;odd(i)) x 3 at 47,-46+i*8 mirror thick 1
+  foot: box 124,14 leather at 0,-7
+  pedal: line 0,-12 0,-3 cream 3 x 13 at -48+i*8,0
+organ-pipe : group                                   # a front pipe with its mouth
+  with high 90, w 11
+  tube: box w,high silver at 0,-high/2 shaded 14
+  mouth: poly -w*.3,-15 w*.3,-15 0,-7 steel-50 edge none
+synthesizer : group "Synthesizer"
+  @note analogue synthesizer: a three-octave keyboard, a sloped panel of knobs and sliders, pitch and mod wheels, wooden end cheeks
+  @stand
+  panel: poly 78,-84 88,-36 both black+10
+  knob: dial-knob r 6 color mix(mix(white;amber;not(mod(i;3)));red;not(mod(i;5)-1)) mark_c black x 18 at -72+mod(i;6)*15+floor(i/6)*-2,-74+floor(i/6)*13
+  slider: line 0,-7 0,7 grey 2 x 8 at 26+mod(i;4)*12,-72+floor(i/4)*20
+  grip: box 8,5 silver x 8 at 26+mod(i;4)*12,-74+floor(i/4)*20+5*rnd(i) thick 1
+  bed: poly 88,-36 94,-6 both black
+  wheel: box 6,18 iron round 2 x 2 at -80+i*9,-22 thick 1.4
+  keys: piano-keys n 21 w 146 h 21 at 12,-32
+  cheek: poly 78,-90 90,-90 104,-40 104,0 92,0 90,-36 leather mirror
+music-box : group "Music box"
+  @note wooden music box with its lid open: the pinned brass cylinder, the steel comb, a winding crank on the side
+  @stand
+  lid: poly -54,-80 -44,-168 84,-168 76,-80 leather
+  lining: poly -42,-88 -36,-160 75,-160 68,-88 wine
+  star: ngon 15 4 brass at 16,-126
+  heart: oval 5 wine at 16,-126 edge none
+  body: slab leather+4 w 136 h 62 deep 28 at -12,-4
+    top: poly -62,-62 -38,-76 78,-76 58,-62 leather-50
+  roll: limb -36,-74 40,-74 brass 13
+    mark pin: speckle brown 40 1
+  comb: box 80,9 silver at 2,-66
+    mark stripes steel-40 18 .3
+  spring: box 13,14 iron at -44,-68
+  crank: line 66,-34 78,-34 78,-52 brass 5
+  grip: limb 78,-50 80,-60 cream 9
+  foot: box 9,6 leather-20 at -72,-1
+  foot: box 9,6 leather-20 at 48,-1

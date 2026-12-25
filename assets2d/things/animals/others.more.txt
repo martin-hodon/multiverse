@@ -1,0 +1,83 @@
+toad : frog "Toad"
+  coat brown+8  belly tan+10  iris orange
+  mark wart: oval 3 brown-8 x 15 at -34+mod(i;5)*13+rnd(i)*5,-32+floor(i/5)*11 thick 1.2 on body
+  mark wart: oval 2.4 brown-6 x 6 at -32+mod(i;3)*9,-14+floor(i/3)*8 on thigh
+  gland: oval 9,4.5 brown+16 at 10,-36 turn 20
+
+tadpole : group "Tadpole"
+  with coat olive-30
+  tail-fin: blob -16,-12 -50,-20 -84,-8 -104,4! -80,12 -46,16 -14,10 coat+34
+    mark vein: line -40+i*-13,-2 -52-i*13,-14 coat+10 1.4 x 4
+  tail: limb -10,0,16 -50,1,8 -98,4,1.4 coat
+  body: blob 26,0 16,16 -8,18 -22,6 -22,-8 -6,-19 16,-15 coat shine
+  eye: eye 4.4 amber at 11,-6 ring coat+10
+  mouth: line 25,4 18,7 coat-30 2
+
+newt : lizard "Newt"
+  coat black+14  belly orange  len 78  deep 20
+  crest: blob -112,2! -80,-6 -52,-8! -34,-16 0,-26 26,-14! 10,-4! -60,2! black+20 teeth 4,22 behind
+  mark spots black-20 3 2.4 on trunk
+
+alligator : crocodilian "Alligator"
+  coat forest-8  belly beige  jaws 62  jaw 21  gape 0  n 7
+  no mouth
+  low-jaw
+    no tooth-low
+
+water-strider : group "Pond skater"
+  water: oval 98,17 water+20 at 0,33 edge none
+  ripple: oval 13,3.6 water+50 at -74,30 thick 1.2
+  ripple: oval 13,3.6 water+50 at 76,30 thick 1.2
+  ripple: oval 9,2.8 water+50 at 38,32 thick 1.2
+  leg-back: line -8,2 -44,-26 -74,30 black 2.6
+  leg-middle: line 0,2 42,-30 76,30 black 2.6
+  leg-far: line -4,0 -24,-22 -46,24 black+20 2 behind
+  leg-front: line 26,3 40,14 38,31 black 2.6
+  body: limb -42,6,3 -10,2,9 24,1,8 38,2,5 brown-20
+  eye: oval 3 red-10 at 36,0
+  feeler: line 39,0 54,-10 60,-6 black 1.8
+
+snail-shell : group "Snail shell"
+  with shell tan
+  mouth: blob 20,16! 52,8 60,34 44,46 4,44! shell+22
+  body: oval 46 shell shaded 12
+    mark growth: line 0,-50 9,-38 7,-24 shell-20 2 x 14 spin 25.7
+  heart: oval 27 shell-7 at -8,0 edge none
+  whorl: arc 46-i*8,45-i*8 180 180+i*180 shell-46 3.4 x 6 at -8*odd(i),0
+  lip: line 21,18 52,9 61,34 44,47 6,44 shell-24 3.4
+
+cobweb : group "Cobweb"
+  thread: line 0,0 0-96-odd(i)*8,0 grey+20 1.8 x 12 spin 30
+  ring: ngon 14+i*15 12 none edge grey+20 thick 1.7 x 6
+  drop: oval 2.6 sky x 9 at (30+mod(i*3;5)*14)*cos(i*40),(30+mod(i*3;5)*14)*sin(i*40)
+  spider: group at 22,16 size .5
+    leg: line 0,0 16,-14+i*8 24,-4+i*12 black 3 x 4 mirror
+    body: oval 13,16 black+8 at 0,8
+    head: oval 8 black+8 at 0,-10
+
+tapeworm : group "Tapeworm"
+  @note A parasite in the gut: a head with hooks and suckers, a body of many flat links.
+  link: box 15+i*.55,9+i*.42 cream round 2 x 34 at (17+i*2.1)*cos(i*31-i*i*.28),(17+i*2.1)*sin(i*31-i*i*.28) turn i*31-i*i*.28+90
+  head: oval 11 cream-4 at 9,-9
+  sucker: oval 4 beige-14 at 6,-5 thick 1.4
+  sucker: oval 4 beige-14 at 13,-11 thick 1.4
+  hook: leaf 6,2 brown x 6 at 8,-19 turn 220+i*18
+
+vermin : group "Vermin"
+  rat: rat at -3.1,2 size 0.999
+  roach: roach x 2 at 76+i*30,38-i*26 size .42 turn i*40
+roach : group                                        # a cockroach from above
+  with coat mahogany
+  feeler: line 4,-34 16,-64 40,-74 coat 2 mirror
+  leg: line 12,-16+i*15 34,-26+i*22 40,-20+i*30 coat-10 3 x 3 mirror
+  body: blob 0,-38 16,-22 20,10 0,44 both coat shaded
+    mark seam: line 0,-16 0,44 coat-24 2
+  neck: oval 13,9 coat+12 at 0,-27
+
+insects : group "Insects"
+  butterfly: butterfly at -54,-46 size .72 turn -14
+  beetle: beetle at 82,58 size .7 shell green
+  fly: insect at 72,-34 size .62 turn -12
+    abdomen black+16
+    head.eye crimson
+  ant: ant at -49,66 size 0.505

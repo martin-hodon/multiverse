@@ -95,6 +95,6 @@ d["sculpt"] = {
     "eyes": {"at": [.234, .276, .0245], "from": [.212, .266, 0], "r": .0065, "iris": "@eye", "pupil": "round"},
     "shape": sh,
 }
-d["flags"]["flight"].update(neck=12, head=.8)   # (2026-11-08: the neck reached straight forward, the head in line with it)
+d["flags"]["flight"].update(neck=0, head=.8)   # (2026-11-08: the neck reached straight forward, the head in line with it; 2026-12-19 12 -> 0: stretched level, not held up as swimming)
 import varB; d = varB.apply(d, "duck")   # (B 2026-11-07: its named coats)
 save("duck", d)

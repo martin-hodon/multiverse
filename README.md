@@ -119,6 +119,8 @@ textures.html     the pattern tiles as baked, alone and repeated, and the leaf a
 menagerie.html    the animal test page: chosen species in a row (default: the ones built from curved tubes)
 grove.html        the tree test page: every species twice, autumn and re-roll keys
 shapes.html       shapes from motion: curves drawn by rigs (rods, strings, wheels), solids swept, changes that are no turn or scale -- shapes.js, docs/shapes.md
+assets2d.html     the 2D pictures (5,582): each with its parts, the kinds it is made of and its text, which can be changed there to see it follow -- pic2d.js, assets2d/{parts,things}, docs/pic2d.md
+market.html       Mint Market: a small supermarket builder and manager in 2D (market/*.js, the assets2d/ pictures) -- docs/market.md
 texture/          the tiles saved as PNGs by build/textures.py -- for looking at only, the game calculates them
 docs/             architecture, engines, world, networking, items
 build/            single-file distribution build

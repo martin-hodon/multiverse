@@ -2,7 +2,7 @@
   "name": "tree-frog",
   "_about": "SCULPTED (2026-11-21, tools/creaturegen/rework/herps/treefrog.py): the EUROPEAN TREE FROG, Hyla arborea, 4.5 cm snout to vent, sitting. SLIM and smooth (no ridges, no warts), the skin glossy (wet); a short ROUND head with a blunt snout, BIG gold eyes set well out to the sides (a horizontal pupil), a small eardrum; LONG thin legs folded tight in a Z against the body, long fingers and toes each ending in a round STICKY DISC (pale pads), hardly any web; leaf-green above, a cream belly, and the DARK SIDE STRIPE (paints) from the nostril through the eye and over the eardrum along the flank to the groin, edged pale above, hooking UP into a loop at the hip. The common frog's rig and hop. Coats: green, brown phase, American green tree frog (Hyla cinerea: the stripe cream-white, x1.1).",
   "kind": "parts",
-  "flags": {"shy": 3, "shore": true, "hop": {"period": 0.8, "h": 0.12}, "print": "paw"},
+  "flags": {"shy": 3, "shore": true, "hopLift": {"period": 0.8, "h": 0.12, "phase": 3.1416}, "print": "paw"},
   "colors": {"back": "#4caa2c", "leg": "#4caa2c", "limb": "#52ac32", "toe": "#c4c07a", "belly": "#f0ead2", "tymp": "#469e28", "mouth": "#24401a", "stripe": "#3e2a18", "stripeEdge": "#ece2b0", "eye": "#c8902a", "eyeBall": "#8a6020", "eyeDark": "#3a2a10"},
   "params": {},
   "coats": [{"name": "green"}, {"name": "brown phase", "colors": {"back": "#8a7a4a", "leg": "#8a7a4a", "limb": "#8e7e4e", "tymp": "#80703f", "toe": "#c8b88a", "stripe": "#3a2a18", "stripeEdge": "#e0d6b0"}}, {"name": "American green tree frog", "scale": 1.1, "colors": {"back": "#62b830", "leg": "#62b830", "limb": "#66ba34", "tymp": "#5ab02c", "toe": "#d8d08a", "stripe": "#f2ecc8", "stripeEdge": "#f8f4dc", "belly": "#f4f0dc", "eye": "#c8a040"}}],
@@ -10,14 +10,14 @@
   "parts": [
     {"id": "body", "parent": null, "shape": "sphere", "size": {"r": 0.014}, "scale": [1.5, 0.7, 1.0], "pos": [-0.0025, 0.0135, 0.0], "color": "@back"},
     {"id": "head", "parent": "body", "shape": "sphere", "size": {"r": 0.0075}, "scale": [1.3, 0.8, 1.25], "pos": [0.0185, 0.0025, 0.0], "color": "@back"},
-    {"id": "thighL", "parent": "body", "shape": "tube", "size": {"a": [0.0, 0.0, 0.0], "c": [0.01, -0.00225, 0.00375], "b": [0.02, -0.0045, 0.0075], "r1": 0.004, "r2": 0.0032}, "pos": [-0.0155, -0.003, 0.006], "color": "@back", "anim": {"axis": "z", "deg": 30, "speed": 0.8, "phase": 0}},
+    {"id": "thighL", "parent": "body", "shape": "tube", "size": {"a": [0.0, 0.0, 0.0], "c": [0.01, -0.00225, 0.00375], "b": [0.02, -0.0045, 0.0075], "r1": 0.004, "r2": 0.0032}, "pos": [-0.0155, -0.003, 0.006], "color": "@back", "anim": {"axis": "z", "deg": 30, "speed": 1.25, "phase": 0, "amp": true}},
     {"id": "shinL", "parent": "thighL", "shape": "tube", "size": {"a": [0.0, 0.0, 0.0], "c": [-0.012, -0.00125, -0.00025], "b": [-0.024, -0.0025, -0.0005], "r1": 0.003, "r2": 0.0024}, "pos": [0.02, -0.0045, 0.0075], "color": "@back"},
     {"id": "footL", "parent": "shinL", "shape": "tube", "size": {"a": [0.0, 0.0, 0.0], "c": [0.01, -0.001, 0.002], "b": [0.02, -0.002, 0.004], "r1": 0.0015, "r2": 0.0012}, "pos": [-0.024, -0.0025, -0.0005], "color": "@back"},
-    {"id": "armL", "parent": "body", "shape": "tube", "size": {"a": [0.0, 0.0, 0.0], "c": [0.00275, -0.005, 0.00225], "b": [0.0055, -0.01, 0.0045], "r1": 0.00225, "r2": 0.0018}, "pos": [0.0135, -0.002, 0.0065], "color": "@back", "anim": {"axis": "z", "deg": 20, "speed": 0.8, "phase": 3.14}},
-    {"id": "thighR", "parent": "body", "shape": "tube", "size": {"a": [0.0, 0.0, 0.0], "c": [0.01, -0.00225, -0.00375], "b": [0.02, -0.0045, -0.0075], "r1": 0.004, "r2": 0.0032}, "pos": [-0.0155, -0.003, -0.006], "color": "@back", "anim": {"axis": "z", "deg": 30, "speed": 0.8, "phase": 0}},
+    {"id": "armL", "parent": "body", "shape": "tube", "size": {"a": [0.0, 0.0, 0.0], "c": [0.00275, -0.005, 0.00225], "b": [0.0055, -0.01, 0.0045], "r1": 0.00225, "r2": 0.0018}, "pos": [0.0135, -0.002, 0.0065], "color": "@back", "anim": {"axis": "z", "deg": 20, "speed": 1.25, "phase": 3.14, "amp": true}},
+    {"id": "thighR", "parent": "body", "shape": "tube", "size": {"a": [0.0, 0.0, 0.0], "c": [0.01, -0.00225, -0.00375], "b": [0.02, -0.0045, -0.0075], "r1": 0.004, "r2": 0.0032}, "pos": [-0.0155, -0.003, -0.006], "color": "@back", "anim": {"axis": "z", "deg": 30, "speed": 1.25, "phase": 0, "amp": true}},
     {"id": "shinR", "parent": "thighR", "shape": "tube", "size": {"a": [0.0, 0.0, 0.0], "c": [-0.012, -0.00125, 0.00025], "b": [-0.024, -0.0025, 0.0005], "r1": 0.003, "r2": 0.0024}, "pos": [0.02, -0.0045, -0.0075], "color": "@back"},
     {"id": "footR", "parent": "shinR", "shape": "tube", "size": {"a": [0.0, 0.0, 0.0], "c": [0.01, -0.001, -0.002], "b": [0.02, -0.002, -0.004], "r1": 0.0015, "r2": 0.0012}, "pos": [-0.024, -0.0025, 0.0005], "color": "@back"},
-    {"id": "armR", "parent": "body", "shape": "tube", "size": {"a": [0.0, 0.0, 0.0], "c": [0.00275, -0.005, -0.00225], "b": [0.0055, -0.01, -0.0045], "r1": 0.00225, "r2": 0.0018}, "pos": [0.0135, -0.002, -0.0065], "color": "@back", "anim": {"axis": "z", "deg": 20, "speed": 0.8, "phase": 3.14}}
+    {"id": "armR", "parent": "body", "shape": "tube", "size": {"a": [0.0, 0.0, 0.0], "c": [0.00275, -0.005, -0.00225], "b": [0.0055, -0.01, -0.0045], "r1": 0.00225, "r2": 0.0018}, "pos": [0.0135, -0.002, -0.0065], "color": "@back", "anim": {"axis": "z", "deg": 20, "speed": 1.25, "phase": 3.14, "amp": true}}
   ],
   "sculpt": {
     "keep": [],

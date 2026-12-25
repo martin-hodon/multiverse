@@ -18,11 +18,10 @@
 # the angles (Kaiserturm, Bischofsturm with its square upper stage and spire, Markgrafenturm), the Christuskapelle east of
 # the north wing and St Michael's chapel (the medieval castle's, the oldest building) east of the south range.
 import os, json, math, re
+from kit import parts_build, write_json
 from historicism import (write_components, write_castle_components, comp, parapets, flight, place, gable, POINTED, ROOT, r4)
-parts = {}; build = []
-def add(n, d):
-    assert n not in parts, n
-    parts[n] = d; build.append(n); return n
+from geom import wall_line, clip, inside
+parts, build, add = parts_build()   # (a name given twice raises)
 Q = math.pi / 2
 FLAT = {"profile": "flat"}
 SEG = {"profile": "segmental", "rise": 0.3}
@@ -36,12 +35,6 @@ def area2(pts):
 def outward(pts):
     """the outline wound as the engine keeps it (the outside on the right of every edge)"""
     return list(pts) if area2(pts) <= 0 else list(reversed(pts))
-def inside(x, z, poly):
-    c = False
-    for i in range(len(poly)):
-        (x0, z0), (x1, z1) = poly[i], poly[i - 1]
-        if (z0 > z) != (z1 > z) and x < x0 + (x1 - x0) * (z - z0) / (z1 - z0): c = not c
-    return c
 def seg_dist(p, a, b):
     dx, dz = b[0] - a[0], b[1] - a[1]; L2 = dx * dx + dz * dz
     t = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / L2)) if L2 else 0.0
@@ -73,17 +66,6 @@ def offset(poly, d):
         if abs(den) < 1e-9: out.append(q); continue
         t = ((q[0] - p[0]) * f[1] - (q[1] - p[1]) * f[0]) / den
         out.append((r4(p[0] + e[0] * t), r4(p[1] + e[1] * t)))
-    return out
-def clip(poly, f):
-    """Sutherland-Hodgman: the part of the outline where f >= 0, f linear (drachenburg.py's)"""
-    out = []
-    for i in range(len(poly)):
-        p, q = poly[i - 1], poly[i]; fp, fq = f(p), f(q)
-        cut = lambda: (r4(p[0] + (q[0] - p[0]) * fp / (fp - fq)), r4(p[1] + (q[1] - p[1]) * fp / (fp - fq)))
-        if fq >= 0:
-            if fp < 0: out.append(cut())
-            out.append(q)
-        elif fp >= 0: out.append(cut())
     return out
 def ngon(c, R, n):
     """the engine's regular polygon (planPoints `sides`): corner k at angle (k + .5) 2pi / n from +z"""
@@ -796,13 +778,12 @@ for k, (y0, h, n, a0, tn) in enumerate(WT_STAIR):
 # ---- INNER WALLS with their doorways (each storey's in its own tier)
 def iwall(name, a, b, doors, t=0.3, about=None):
     """an inner wall from a to b (x, z), through all three storeys: `doors` {storey: [metres along from a]}"""
-    L = math.dist(a, b); dx, dz = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+    L, mx, mz, yaw = wall_line(a, b, t)
     tiers = []
     for j, h in enumerate(E):
         ops = [{"at": r4(d - L / 2), "width": 1.2, "sill": 0, "springing": 2.6, "head": SEG, "glass": False} for d in doors.get(j, [])]
         tiers.append(({"h": h} if j < 2 else {}) | {"openings": ops})
-    mx, mz = (a[0] + b[0]) / 2 - t / 2 * dz, (a[1] + b[1]) / 2 + t / 2 * dx
-    d = {"type": "wall", "width": r4(L), "height": HW_, "thickness": t, "tiers": tiers, "at": [[r4(mx), G, r4(mz), r4(math.atan2(-dz, dx))]]}
+    d = {"type": "wall", "width": r4(L), "height": HW_, "thickness": t, "tiers": tiers, "at": [[r4(mx), G, r4(mz), r4(yaw)]]}
     if about: d["_about"] = about
     return add(name, d)
 COURT_V = lambda u: 19.0 + (u - 1.54) * (14.08 - 19.0) / (50.41 - 1.54)
@@ -1109,7 +1090,7 @@ doc = {"name": "Burg Hohenzollern",
        "params": {"detail": 4}, "build": build, "parts": parts}
 if __name__ == "__main__":
     write_castle_components()
-    open(os.path.join(ROOT, "assets/architecture/hohenzollern.json"), "w").write(json.dumps(doc, indent=1) + "\n")
-    open(os.path.join(ROOT, "assets/finishes/hohenzollern.json"), "w").write(json.dumps(fin, indent=1) + "\n")
-    open(os.path.join(ROOT, "assets/doors/hohenzollern.json"), "w").write(json.dumps(doors_doc, indent=1) + "\n")
+    write_json("assets/architecture/hohenzollern.json", doc)
+    write_json("assets/finishes/hohenzollern.json", fin)
+    write_json("assets/doors/hohenzollern.json", doors_doc)
     print("hohenzollern:", len(parts), "parts")

@@ -128,7 +128,8 @@ import { createPaintings, PAINTINGS } from "./paintings.js";
 import { createWeather } from "./weather.js";
 import { createSmoke } from "./smoke.js";
 import { createNightGlow, createWallLamps, createHangingLamps, createFireGlow } from "./nightglow.js";
-import { createTraffic, streetSpots } from "./driving.js";   // the modern world's cars: traffic, parked cars, the one you drive (docs/world.md "Driving")
+import { createTraffic, streetSpots, FORKLIFT, PALLET } from "./driving.js";
+import { createElevators } from "./elevators.js";   // the blocks of flats' passenger lifts: a car that carries you between floors (docs/world.md "Lifts")   // the modern world's cars: traffic, parked cars, the one you drive (docs/world.md "Driving")
 import { createSky } from "./sky.js";
 import { SKIES } from "./clouds.js";
 import { createStones } from "./stones.js";
@@ -893,6 +894,7 @@ const clearOf = (cols, x, z, r) => { for (let i = 0; i < cols.length; i++) { con
 { const sx = num("cx", 0), sz = num("cz", extent + 1), tz = num("tz", defTz), tx = num("tx", 0), L = Math.hypot(tx - sx, tz - sz) || 1, f = Math.min(1, 9 / L);
   claim("start", [[sx, sz]], 2.6); claim("start view", [[sx, sz], [sx + (tx - sx) * f, sz + (tz - sz) * f]], 1.1); }
 const clearOfStands = (x, z, r) => clearOf(treeCols, x, z, r) && clearOf(propCols, x, z, r) && !claimedAt(x, z, r);
+let elevators = null;   // (the lifts: elevators.js, once the sites are known; null in a world without them)
 let traffic = null;   // (the motor cars: driving.js, made with the carts; null in a world without them)
 function collides(x, z, feetY, duck = false) {
   // blocks whatever you can neither step over (the .5m climb limit) nor
@@ -925,6 +927,7 @@ function collides(x, z, feetY, duck = false) {
     }
   }
   if (traffic && feetY < 1.4 && traffic.hitsCar(x, z, CR)) return true;   // (a car's body: climbable from its bonnet up, as a cart's bed)
+  if (elevators?.blocked(x, z, feetY, CR)) return true;   // (a lift: its landing doors shut, its shaft, its car's walls)
   for (const tc of treeCols) {
     if (feetY > 8) break;   // above the trunks (crowns are soft banners)
     const dx = x - tc.x, dz = z - tc.z;
@@ -2728,6 +2731,16 @@ for (const s of sites) {
     seats.push({ x: s.x + q.x, z: bz + q.z, hx: q.hx, hz: q.hz, top: q.top + .01, lie: q.lie });
   for (const lf of def.lifts ?? [])
     lifts.push({ bx: s.x + lf.bx, bz: bz + lf.bz, by: lf.by, tx: s.x + lf.tx, tz: bz + lf.tz, ty: lf.ty });
+}
+// THE LIFTS (elevators.js): every shaft a building marks (a block of flats': tools/archgen/modern.py), its car and its
+// landings hung in it -- a moving floor (cartFloorsAt), walls of its own (collides), a call button and a panel
+// (findInteraction), keys 1 2 3 inside
+{
+  const ELEV = sites.flatMap((s) => (BUILDINGS[s.key].elevators ?? []).map((e) => ({ ...e, x: s.x + e.x, z: siteZ(s) + e.z })));
+  if (ELEV.length) {
+    elevators = createElevators({ scene, list: ELEV, makeItem: (path) => itemJointed(path), audio: () => AC });
+    console.log(`lifts: ${ELEV.length} (${ELEV.map((e) => e.ys.length).join(", ")} floors)`);
+  }
 }
 
 const roots = [];
@@ -4862,7 +4875,7 @@ function swingTick(t, dt) {
 let bflies = null;
 const nBfly = Math.max(0, num("butterflies", CONFIG.crowds.butterflies));
 if (nBfly) {
-  const BSPECIES = [...ASSETS].filter(([p, d]) => p.startsWith("butterflies/") && d.kind === "butterfly").map(([, d]) => ({ ...d, fly: { alt: [.5, 5], speed: [.8, 2.2], hz: 4 } }));
+  const BSPECIES = [...ASSETS.under("butterflies/")].filter(([, d]) => d.kind === "butterfly").map(([, d]) => ({ ...d, fly: { alt: [.5, 5], speed: [.8, 2.2], hz: 4 } }));
   bflies = createButterflies(scene, BSPECIES, { shapes: ASSETS.get("butterflies/shapes")?.shapes ?? {}, scale: CONFIG.crowds.butterflyScale ?? 3, cap: Math.ceil(nBfly / Math.max(1, BSPECIES.length)) * 2 + 4 });
   const br = rng(53);
   for (let i = 0; i < nBfly && BSPECIES.length; i++) {
@@ -5297,7 +5310,8 @@ if (seaLife) for (const c of seaLife.callers) callers.push(c);
 // THE SHORE'S SEALS AND WALRUSES (haulout.js): groups of seals hauled out on a sea's or a big lake's beaches and low
 // rocks, a walrus herd on a cold sea's rocky shore (a lone vagrant now and then where it is temperate) -- lying, sliding
 // in, swimming, bottling and hauling out again, a pure function of the shared clock. ?walrus=N: N walruses whatever the climate
-const haulout = createHaulout(scene, { SEA, ground: groundH, seed: townSeed, climate: MAP?.climate ?? null, force: qp.get("walrus"),
+// (2026-12-21: and a group of sea lions on a warm sea's shore, now and then a temperate one's; ?sealion=N: N of them whatever the climate)
+const haulout = createHaulout(scene, { SEA, ground: groundH, seed: townSeed, climate: MAP?.climate ?? null, force: qp.get("walrus"), forceSealion: qp.get("sealion"),
                                       blocked: (x, z) => inSites(x, z, 3) || !clearOfStands(x, z, 1.2), harbour: HARBOUR?.site?.points ?? null,
                                       ring: (x, y, z, k) => stones.ring(x, y, z, k) });
 if (haulout) for (const c of haulout.callers) callers.push(c);
@@ -5689,8 +5703,49 @@ function townLoop(F, r = 3) {
       const K = STREET[n % STREET.length], obj = itemGroup(K.path, { seed: i + 3 }); scene.add(obj);
       const p = { obj, x, z, yaw, r: K.r, mass: K.mass, top: 1, car: true, on: () => !p.down }; propCols.push(p); return p;
     });
+    // THE FORKLIFT'S YARD (2026-12-22, driving.js FORKLIFT): behind a block over the shops -- the corner shop's goods come
+    // in at the back -- the first stretch of level open ground found 4-13 m out from its back wall, clear of the lane
+    // (6 m), the streets (2 m), the sites and the churchyard; the truck parked along the wall, three pallets in a row ahead of it turned along its forks (a pallet of
+    // cartons, one of sacks, an empty one): drive up, R to lift one, F to set it down
+    const extra = [];
+    if (PERIOD.vehicles) {
+      const laneAt = []; for (let sl = 0; sl < lane.total; sl += 2) laneAt.push(lane.at(sl));
+      // (and off the town's streets, out of every site and the churchyard round the church -- its graves are no props)
+      const ch = (TOWN?.sites ?? []).find((q) => q.role === "church"), chF = ch && BUILDINGS[ch.key].footprint;
+      const inChurchyard = (x, z) => !!ch && Math.max(Math.abs(x - ch.x) - chF[0] / 2, Math.abs(z - siteZ(ch)) - chF[1] / 2) < CHURCHYARD.far + 2;
+      const offLane = (x, z) => laneAt.every(([a, b]) => Math.hypot(a - x, b - z) > 6) && (GROUND.roadAt(x, z)?.d ?? 9) > 2 && !inSites(x, z, .5) && !inChurchyard(x, z);
+      const blocks = (name) => sites.filter((st) => BUILDINGS[st.key].name === name && BUILDINGS[st.key].doors?.length);
+      const shops = [...blocks("Flats over shops"), ...blocks("Block of flats")];   // (behind a block of flats, if none over the shops has the room)
+      // (the whole strip the truck stands and works in -- from behind it to past the last pallet, 2.2 m wide -- clear of
+      //  walls, trunks and props at every point a car's box is met at: `free` looks along its middle line only, and a
+      //  truck parked with a corner in a hedge could not move)
+      const strip = (x, z, ux, uz) => { for (let a = -2.2; a <= 7.8; a += .5) for (const b of [-1.1, 0, 1.1]) { const px = x + ux * a - uz * b, pz = z + uz * a + ux * b; if (blocked(px, pz, groundH(px, pz))) return false; } return true; };
+      let yard = null;
+      for (const st of shops) {
+        const def = BUILDINGS[st.key], [nx, nz] = doorNormal(def.doors[0]), ux = -nz, uz = nx;   // (n: out of its front; u along it)
+        const cx = st.x, cz = siteZ(st), half = Math.abs(nx) * def.footprint[0] / 2 + Math.abs(nz) * def.footprint[1] / 2;
+        const h = Math.atan2(-uz, ux);   // (the truck heading along u: driving.js forward is (cos, -sin))
+        for (const back of [4, 5.5, 7, 9, 11, 13]) for (const sd of [0, -3, 3, -6, 6, -9, 9]) {
+          if (yard) break;
+          const x = cx - nx * (half + back) + ux * sd, z = cz - nz * (half + back) + uz * sd;
+          const row = [0, 1, 2].map((k) => [x + ux * (3.3 + 1.5 * k), z + uz * (3.3 + 1.5 * k)]);
+          if (free(x, z, h, 2.1) && offLane(x, z) && row.every(([a, b]) => free(a, b, h, .7) && offLane(a, b)) && strip(x, z, ux, uz)) yard = { x, z, h, row };
+        }
+        if (yard) break;
+      }
+      if (yard) {
+        extra.push({ spec: FORKLIFT, x: yard.x, z: yard.z, yaw: yard.h });
+        const LOADS = [["items/modern/cargo/pallet-cartons", PALLET.loaded, 1.35], ["items/modern/cargo/pallet-sacks", PALLET.loaded, .75], ["items/modern/cargo/pallet", PALLET.empty, .15]];
+        yard.row.forEach(([x, z], k) => {
+          const [path, mass, top] = LOADS[k], obj = itemGroup(path, { seed: townSeed + k }); scene.add(obj);
+          const p = { obj, x, z, yaw: yard.h, r: PALLET.r, mass, pallet: true, top, car: true, on: () => !p.carried };
+          propCols.push(p); props.push(p);
+        });
+        console.log(`forklift: in the yard behind the flats over the shops at ${yard.x.toFixed(1)}, ${yard.z.toFixed(1)}, 3 pallets`);
+      } else console.log("forklift: no level yard behind the flats over the shops");
+    }
     traffic = createTraffic({ scene, glowScene: glow.scene, makeCar: (path, seed) => itemJointed(path, { seed }), ground: groundH, blocked,
-      lane, parked, n: nCars, props, audio: () => AC, seed: townSeed,
+      lane, parked, n: nCars, props, audio: () => AC, seed: townSeed, extra,
       busy: (x, z) => !traffic?.driving && Math.hypot(camera.position.x - x, camera.position.z - z) < 2.6 });
     // DRIVERS: a figure sitting at the wheel of each car of the traffic (on its seat marker: people.js sitAt), placed
     // with the car every frame; a parked car stands empty. The car you get into is yours: its driver gets out (gone),
@@ -5715,7 +5770,7 @@ function townLoop(F, r = 3) {
 }
 // moving floors (cart beds, the barge deck): stand on one and it carries you (see fpsMove)
 cartFloorsAt = (x, z) => {
-  const out = [];
+  const out = elevators ? elevators.floorsAt(x, z) : [];   // (a lift's car: it carries you up and down)
   for (const k of movers) {
     const dx = x - k.body.position.x, dz = z - k.body.position.z, c = Math.cos(k.yaw), s = Math.sin(k.yaw);
     const lx = dx * c - dz * s, lz = dx * s + dz * c;   // into the mover's frame (forward = +x)
@@ -6079,11 +6134,11 @@ function weddingTick(t, dt) {
 // door; the rest at least k) -- the test findInteraction's offers shared, written out six times
 const inView = (dx, dz, d, k, strict = false) => { const c = (dx * -Math.sin(yaw) + dz * -Math.cos(yaw)) / Math.max(d, .01); return strict ? c > k : c >= k; };
 function findInteraction() {
-  if (traffic?.driving) return { label: Math.abs(traffic.speed(traffic.driving)) > 1 ? "brake to get out (S)" : "click to get out  ·  W S A D drive, Space handbrake, Q view, E horn",
+  if (traffic?.driving) return { label: Math.abs(traffic.speed(traffic.driving)) > 1 ? "brake to get out (S)" : `click to get out  ·  W S A D drive, ${traffic.driving.spec.lift ? "R F the forks, " : ""}Space handbrake, Q view, E horn`,
     act: () => { const c = traffic.driving; if (Math.abs(traffic.speed(c)) > 1) return; const [x, z] = traffic.leave(c); camera.position.x = x; camera.position.z = z; standY = supportNear(x, z, groundH(x, z) + .5); eyeH = EYE; driveView = 0; } };
   if (traffic && !mounted && !resting && !carrying) {   // beside a car, looking at it: get in
     const c = traffic.near(camera.position.x, camera.position.z, -Math.sin(yaw), -Math.cos(yaw));
-    if (c) return { label: "click to drive the car", act: () => { traffic.enter(c); yaw = c.yaw - Math.PI / 2; pitch = -.08; } };
+    if (c) return { label: `click to drive the ${c.spec.lift ? "forklift" : "car"}`, act: () => { traffic.enter(c); yaw = c.yaw - Math.PI / 2; pitch = -.08; } };
   }
   if (mounted?.flying) return { label: "hold Q to land first", act: () => {} };
   if (mounted) return { label: "click to dismount",
@@ -6110,6 +6165,8 @@ function findInteraction() {
       resting = null; eyeH = EYE;
     } };
   const fx = -Math.sin(yaw), fz = -Math.cos(yaw);
+  const lift = elevators?.interact(camera.position.x, camera.position.z, standY, fx, fz);   // a lift: call it at a landing, choose a floor in it
+  if (lift) return lift;
   if (carrying) return { label: `click to put down the ${carrying.name ?? carrying.kind}`, act: () => {
     const x = camera.position.x + fx * 1.0, z = camera.position.z + fz * 1.0;
     const y = supportNear(x, z, camera.position.y);
@@ -7058,11 +7115,12 @@ addEventListener("keydown", (e) => {
   if (e.code === "KeyT" && !e.repeat) { setGeomView(!geomView); return; }
   if (traffic?.driving && !e.repeat && e.code === "KeyQ") driveView = (driveView + 1) % 2;   // in the car / behind it
   if (traffic?.driving && !e.repeat && e.code === "KeyE") traffic.horn();
+  if (elevators && !e.repeat && /^Digit[1-9]$/.test(e.code)) elevators.press(camera.position.x, camera.position.z, standY, +e.code.slice(5) - 1);   // in a lift: that floor
   if (e.code === "KeyG" && !e.repeat && !mounted && !traffic?.driving) stones.throw();   // skip a stone: low and flat over the water
   if (e.code === "KeyX" && !e.repeat) callDog();                       // whistle up a dog (or send it off)
-  if (e.code === "KeyR" && !e.repeat && !mounted && !swimming) fishing.key(camera, yaw, clock.getElapsedTime());   // fish from the bank
+  if (e.code === "KeyR" && !e.repeat && !mounted && !swimming && !traffic?.driving) fishing.key(camera, yaw, clock.getElapsedTime());   // fish from the bank
   if (e.code === "KeyY" && !e.repeat && camMode === "fps") startTour();   // a tour flight over the sights
-  if (e.code === "KeyF" && !e.repeat) { fireworks.show(); pigeons.scare({ delay: 2.2 }); }   // (the first bangs put the roofs' pigeons up)              // a show over the town          // what the picture is made of
+  if (e.code === "KeyF" && !e.repeat && !traffic?.driving?.spec.lift) { fireworks.show(); pigeons.scare({ delay: 2.2 }); }   // (the first bangs put the roofs' pigeons up)              // a show over the town          // what the picture is made of
   if (e.code === "KeyM") { const el = document.getElementById("net"); el.style.display = el.style.display === "block" ? "none" : "block"; }
   if (!e.repeat && !e.ctrlKey && !e.shiftKey) {   // the people's speech: L language, K voice (kid/woman/man), J word
     if (e.code === "KeyL") langMode = LANG_MODES[(LANG_MODES.indexOf(langMode) + 1) % LANG_MODES.length];
@@ -7766,12 +7824,13 @@ function frameBody() {
   placeRiding();   // goods set down on those moving floors go with them
   if (freeze === null) companion.update(dt, { x: camera.position.x, z: camera.position.z, yaw });   // your dog, at heel or fetching
   mark("sim tick");
+  if (elevators && freeze === null) elevators.update(dt, camMode === "fps" ? { x: camera.position.x, z: camera.position.z, feetY: standY } : null);   // the lifts, before you step: you ride the car where it is now
   if (tourTick(clock.getElapsedTime())) { /* the tour flies the camera */ }
   else if (camMode === "fps") fpsMove(dt);
   else { moveCamera(dt); controls.update(); }
   if (traffic && freeze === null) traffic.update(dt, { dark, camera, drive: traffic.driving ? {   // the cars: yours by the keys, the traffic on its lanes
     throttle: keys.has("KeyW") ? 1 : 0, brake: keys.has("KeyS") ? 1 : 0, handbrake: keys.has("Space"),
-    steer: (keys.has("KeyA") ? 1 : 0) - (keys.has("KeyD") ? 1 : 0) } : null });
+    steer: (keys.has("KeyA") ? 1 : 0) - (keys.has("KeyD") ? 1 : 0), lift: (keys.has("KeyR") ? 1 : 0) - (keys.has("KeyF") ? 1 : 0) } : null });   // (R F: a forklift's forks up, down)
   seatCamera();
   carFolk?.place();   // (their drivers, with them)
   stepPrints(t);
@@ -8243,7 +8302,7 @@ addEventListener("resize", () => {
 
 window.__scene = scene; window.__THREE = THREE; window.__camera = camera;   // debug hooks for the headless harness
 window.__simStep = () => simTicks(simTick + 1);
-window.__dbg = Object.defineProperties({ get traffic() { return traffic; }, get villageDance() { return village.dance; }, fireworks, poolStat, get sport() { return sport; }, get town() { return TOWN; }, wallLamps, ground: GROUND, sea: SEA, get seaLife() { return seaLife; }, get haulout() { return haulout; }, get pterosaurs() { return pterosaurs; }, get harbour() { return HARBOUR_LIFE ?? HARBOUR; },get bflies() { return bflies; }, get nature() { return nature; }, get pathRoutes() { return pathRoutes; }, pickables, forest: FOREST, plants, treeCols, supportNear, storkNests, period: PERIOD_NAME, get standY() { return standY; }, get controls() { return controls; }, get jumpState() { return { airborne, vy, jumpHeld, swimming, resting: !!resting, mounted: !!mounted }; }, buildings: BUILDINGS, map: MAP, riverZ, riverLevel, waterY, VILLAGE_X, scene, camera, renderer, sky, poolMat, jetMat, herds, combat, combatNames, sword, setWeapon, archery, tableware, guards, mountables, keys, findInteraction, herd, talkers, callers, doors, carts, collides, colliderSites, goods, hands, get barge() { return bargeSt; }, get boat() { return boatSt; }, get life() { return life; }, sites, groundH, bargePose, yards, callNow: () => { for (const c of callers) c.next = 0; }, speech: () => ({ spoken, langMode, toneMode, wordMode, moodMode }),
+window.__dbg = Object.defineProperties({ get traffic() { return traffic; }, get elevators() { return elevators; }, get villageDance() { return village.dance; }, fireworks, poolStat, get sport() { return sport; }, get town() { return TOWN; }, wallLamps, ground: GROUND, sea: SEA, get seaLife() { return seaLife; }, get haulout() { return haulout; }, get pterosaurs() { return pterosaurs; }, get harbour() { return HARBOUR_LIFE ?? HARBOUR; },get bflies() { return bflies; }, get nature() { return nature; }, get pathRoutes() { return pathRoutes; }, pickables, forest: FOREST, plants, treeCols, supportNear, storkNests, period: PERIOD_NAME, get standY() { return standY; }, get controls() { return controls; }, get jumpState() { return { airborne, vy, jumpHeld, swimming, resting: !!resting, mounted: !!mounted }; }, buildings: BUILDINGS, map: MAP, riverZ, riverLevel, waterY, VILLAGE_X, scene, camera, renderer, sky, poolMat, jetMat, herds, combat, combatNames, sword, setWeapon, archery, tableware, guards, mountables, keys, findInteraction, herd, talkers, callers, doors, carts, collides, colliderSites, goods, hands, get barge() { return bargeSt; }, get boat() { return boatSt; }, get life() { return life; }, sites, groundH, bargePose, yards, callNow: () => { for (const c of callers) c.next = 0; }, speech: () => ({ spoken, langMode, toneMode, wordMode, moodMode }),
   talkNow: () => { for (const t of talkers) t.next = 0; },
   look: (x, z, down = 0) => { yaw = Math.atan2(-(x - camera.position.x), -(z - camera.position.z)); pitch = -down; },   // (down: radians below level, for checks)
   pitch: (p) => { if (p !== undefined) pitch = p; return pitch; },

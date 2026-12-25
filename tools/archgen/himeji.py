@@ -14,9 +14,9 @@
 #   East is +x, south is +z; the great keep stands at the court's south-east corner. Numbers are worked here and
 #   written as numbers.
 import os, json, math
+from kit import parts_build
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 Q = math.pi / 2
 r4 = lambda v: round(v, 4)
 KEN = 1.97

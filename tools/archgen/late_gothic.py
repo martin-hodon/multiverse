@@ -17,6 +17,8 @@
 import os, json, math, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shapes import plan_edges
+from geom import rot
+from kit import write_json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 COMP = os.path.join(ROOT, "assets/architecture/components")
 r4 = lambda v: round(v, 4)
@@ -85,7 +87,6 @@ def plain_storeys(heights, every=4.2, width=0.9):
     return tiers
 
 
-def rot(px, pz, yaw): return (px * math.cos(yaw) + pz * math.sin(yaw), -px * math.sin(yaw) + pz * math.cos(yaw))
 def rect_faces(c, w, l, yaw):
     """an enclosure's four faces on a rect plan [w, l] centred at c, yawed: in the engine's order (planPoints) +z, +x, -z, -x"""
     q = [(-w / 2, l / 2), (w / 2, l / 2), (w / 2, -l / 2), (-w / 2, -l / 2)]
@@ -245,4 +246,4 @@ def write_components(variants=()):
     components/wendelstein-n{n}-r{rows} for a tower of other counts"""
     docs = [("wendelstein", wendelstein()), ("lucarne", lucarne())] + [(f"wendelstein-n{n}-r{r}", wendelstein(n, r)) for n, r in variants]
     for nm, d in docs:
-        open(os.path.join(COMP, f"{nm}.json"), "w").write(json.dumps(d, indent=2) + "\n")
+        write_json(os.path.join(COMP, f"{nm}.json"), d, indent=2)

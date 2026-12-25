@@ -796,7 +796,7 @@ export function finishMaterial(r, side, open = false, geo = null) {   // open: a
     geo.setAttribute("aSlot", new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count).fill(finishSlot(r)), 1));
   }
   const footKnown = outside && !pud && r.align !== "part" && !r.offset && !r.map && !r.turn;   // (finishShade's grime: the pattern's v is the height)
-  const bare = BARE_OF_MOSS.test(r.pattern ?? "") || BARE_OF_MOSS.test(r.palette ?? "");   // (metal and glaze: nothing roots on them)
+  const bare = r.moss === false || BARE_OF_MOSS.test(r.pattern ?? "") || BARE_OF_MOSS.test(r.palette ?? "");   // (metal and glaze: nothing roots on them; a kept monument: cleaned -- the rule's moss: false)
   const see = r.opacity < 1 ? `|op${r.opacity}` : "";   // (see-through: a window's glass -- drawn after the solid, writing no depth)
   const key = TILE_ARRAY ? `array|${side ?? ""}${outside ? "" : "|dry"}${open ? "|open" : ""}${pud ? "|pud" : ""}${footKnown ? "|foot" : ""}${bare ? "|bare" : ""}${see}`
                          : finishKey(r) + "|" + (r.scale ?? 1) + "|" + (side ?? "") + (outside ? "" : "|dry") + (open ? "|open" : "") + (pud ? "|pud" : "") + (footKnown ? "|foot" : "") + (bare ? "|bare" : "") + see;

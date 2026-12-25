@@ -13,17 +13,19 @@
 #   x runs across the church (south +x), z along it (west +z: the entrance front; the altar east, -z), y up from the
 #   floor on the granite plinth (`base`, 1.4 m). Origin under the dome's middle.
 import os, json, math
+from kit import write_json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 parts = {}; build = []
 def add(n, d): parts[n] = d; build.append(n); return d
 Q = math.pi / 2
 def r4(v): return round(v, 4)
+from geom import wall_line
 ARCH = {"profile": "semicircular"}
 
 def iwall(name, a, b, t, ops, H, y0=0.0, about=None, glass=False, **kw):
     """a wall from a to b (x, z), its middle on that line, t thick, H high, standing at y0: its openings
     (distance from a, width, springing, sill[, arched]) -- springing and sill over the wall's foot"""
-    L = math.dist(a, b); dx, dz = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+    L, mx, mz, yaw = wall_line(a, b, t)
     # the openings in tiers, storey over storey: a cut wherever every opening under it is closed (its crown) before
     # every one over it begins (its sill) -- each tier's openings measured from its own foot
     ops = sorted([tuple(o) for o in ops], key=lambda o: o[3])
@@ -42,9 +44,8 @@ def iwall(name, a, b, t, ops, H, y0=0.0, about=None, glass=False, **kw):
         tiers.append({"h": r4(top - foot), "openings": op} if gi < len(groups) - 1 else {"openings": op})
         foot = top
     if not tiers: tiers = [{"openings": []}]
-    mx, mz = (a[0] + b[0]) / 2 - t / 2 * dz, (a[1] + b[1]) / 2 + t / 2 * dx
     d = {"type": "wall", "width": r4(L), "height": r4(H), "thickness": t, "tiers": tiers,
-         "at": [[r4(mx), r4(y0), r4(mz), r4(math.atan2(-dz, dx))]], **kw}
+         "at": [[r4(mx), r4(y0), r4(mz), r4(yaw)]], **kw}
     if about: d["_about"] = about
     return add(name, d)
 
@@ -506,7 +507,7 @@ doc = {"name": "Alexander Nevsky Cathedral",
                  "great chandelier under the dome; painted walls, mosaic vaults, the chequered marble floor.",
        "params": {"detail": 4}, "base": {"height": BASE, "steps": 4, "stepOut": 0.45, "margin": 1.5}, "railing": {"type": "stone"},
        "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/alexander-nevsky.json"), "w").write(json.dumps(doc, indent=2) + "\n")
+write_json("assets/architecture/alexander-nevsky.json", doc, indent=2)
 
 # ======================================================================================================== THE FINISH
 LIME = ["#ece6d8", "#dfd8c6", "#cfc6b0", "#f4efe3"]       # the white Vratsa limestone
@@ -564,7 +565,7 @@ fin = {"name": "Alexander Nevsky Cathedral", "building": "architecture/alexander
             "pattern": "stone/ashlar fine", "palette": ACC, "_about": "the darker cornices and arched hoods"},
            {"surface": "ceiling", "pattern": "stone/ashlar fine", "palette": LIME},
            {"surface": "wall", "pattern": "stone/ashlar fine", "palette": LIME, "_about": "the walls of pale Vratsa limestone"}]}
-open(os.path.join(ROOT, "assets/finishes/alexander-nevsky.json"), "w").write(json.dumps(fin, indent=2) + "\n")
+write_json("assets/finishes/alexander-nevsky.json", fin, indent=2)
 
 # ======================================================================================================== THE DOORS
 OAK = "#4e3220"
@@ -580,7 +581,7 @@ doors = {"name": "Alexander Nevsky Cathedral: doors", "building": "alexander-nev
                    door("arm end walls", [(XE + 0.75, 0), (-XE - 0.75, 0)], leafH=3.6, about="the transepts' great portals"),
                    door("arm end walls", [(XE + 0.75, -6), (XE + 0.75, 6), (-XE - 0.75, -6), (-XE - 0.75, 6)], about="their side doors"),
                    door("west flanks", [(XF + 0.5, 26.0), (-XF - 0.5, 26.0)], about="the side doors to the west aisles")]}
-open(os.path.join(ROOT, "assets/doors/alexander-nevsky.json"), "w").write(json.dumps(doors, indent=2) + "\n")
+write_json("assets/doors/alexander-nevsky.json", doors, indent=2)
 
 if __name__ == "__main__":
     print("alexander-nevsky:", len(parts), "parts")

@@ -1,0 +1,111 @@
+# THE OUTER BODY on one man (and his back): each name shown on him
+body : bather "Human body"
+body-part : bather "Part of the body"
+  @show arm-r
+limbs : bather "Limb"
+  @show arm-l arm-r legs.leg
+arm : bather "Arm"
+  skin skin4
+  @show arm-r
+shoulder : bather "Shoulder"
+  skin skin3
+  @show top.shoulder
+  @zoom 2.4
+upper-arm : bather "Upper arm"
+  skin skin3
+  @show arm-r.upper-arm
+  @zoom 3.4
+forearm : bather "Forearm"
+  skin skin3
+  @show arm-r.forearm
+  @zoom 3.6
+elbow : bather-back "Elbow"
+  skin skin3
+  arm-l raise 40 bend 95
+  @show arm-l.elbow
+  @zoom 9
+wrist : bather "Wrist"
+  skin skin3
+  @show arm-r.wrist
+  @zoom 7
+armpit : bather "Armpit"
+  skin skin3 hairs hair_black trunks navy
+  arm-r raise 155 bend 20
+  pit: blob -7,-6 4,-10 6,2 0,12 -5,8 skin3-10 at 22,-128 edge none
+  pit-hair: line 0,0 2,4 hair_black 1 x 7 at 19+i*1.2,-131+odd(i)*3
+  @show pit pit-hair
+  @zoom 6
+chest : bather "Chest"
+  skin skin3
+  @show top.chest
+  @zoom 2.6
+torso : bather "Trunk"
+  @show top
+belly : bather "Belly"
+  skin skin3
+  @show top.belly
+  @zoom 3.4
+navel : bather "Navel"
+  @show top.navel
+  @zoom 11
+nipple : bather "Nipple"
+  @show top.nipple
+  @zoom 2.6
+waist : bather "Waist"
+  skin skin3
+  @show top.waist
+  @zoom 2.6
+side : bather "Side"
+  skin skin3
+  @show top.side
+  @zoom 2.6
+hip : bather "Hip"
+  skin skin3
+  @show legs.hip
+  @zoom 2.6
+groin : bather "Groin"
+  skin skin2
+  @show legs.groin
+  @zoom 3
+back : bather-back "Back"
+  skin skin3
+  @show top.back
+  @zoom 2
+nape : bather-back "Nape"
+  skin skin3
+  hair: hair-back hair_brown at 0,-155
+  @show top.nape
+  @zoom 5
+bottom : bather-back "Bottom"
+  skin skin2
+  @show legs.buttock
+  @zoom 2.4
+calf-of-leg : bather-back "Calf"
+  skin skin3
+  @show legs.calf
+  @zoom 2.6
+thigh : bather "Thigh"
+  skin skin3
+  @show legs.thigh
+  @zoom 2.2
+knee : bather "Knee"
+  skin skin3
+  @show legs.knee
+  @zoom 3
+lower-leg : bather "Lower leg"
+  skin skin3
+  @show legs.shin
+  @zoom 2
+paunch : person-side "Paunch"
+  hairs hair_grey cloth sky lower brown
+  trunk
+    paunch: blob 5,-34 24,-26 30,-10 22,3 -4,4 sky over top
+    belt: line -8,3 12,4 24,2 leather 4 over paunch
+  arm-near raise -8 bend 30
+  arm-far raise 10 bend 20
+lap : sitter "Lap"
+  cloth lilac lower violet
+  head.hair: hair-side-long
+  arm-near raise -4 bend 60
+  @show leg-near.upper
+  @zoom 3

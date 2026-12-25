@@ -1,0 +1,326 @@
+# RULERS, NOBLES, THEIR SERVANTS; THE STATE'S PEOPLE; CITIZENS.
+king : robed "King"
+  cloth crimson hairs hair_brown
+  mark hem: box 90,9 white at 0,-10 on top.body
+  beard: beard hairs
+  fur: ermine under head
+  hat: crown
+  arm-r raise 34 bend -34
+    hand.held: sceptre at 1.8,4.3 turn 0 size 0.422 level behind
+  arm-l over top raise 24 bend 84
+    hand.held: orb at 13.2,17.3 turn -60 size 0.165
+queen : person "Queen"
+  cloth violet hairs hair_blond
+  hair: hair-long hairs
+  legs: gown cloth flare 46
+  top: dress cloth
+  mark sheen: poly 0,-98 14,0 both gold on legs.hem
+  collar: ermine size .9 by 0,-13 under head
+  hat: crown gem sky
+  arm-r raise 30 bend -30
+    hand.held: sceptre at 1.7,4 turn 0 size 0.422 level behind
+prince : person "Prince"
+  cloth blue lower white shoes brown hairs hair_blond
+  cape: cape crimson 104 34 behind
+  mark buttons: oval 2 gold x 5 at 0,-136+i*9 on top.body
+  shoulders: epaulettes
+  sash: sash gold under head
+  hat: circlet
+  sword: sword at -24,-92 turn 196 behind size .9
+  arm-l over top raise 28 bend 62
+princess : person "Princess"
+  cloth pink hairs hair_brown skin skin3
+  hair: hair-long hairs
+  legs: gown cloth flare 46
+  top: dress cloth
+  mark flounce: box 100,12 white at 0,-24 on legs.hem
+  hat: circlet gem rose
+  arm-r raise 34 bend -50
+  necklace: oval 1.8 white x 7 at (i-3)*3,-142+3*cos((i-3)*28) thick 1
+emperor : robed "Emperor"                            # Roman: a toga over the tunic, a laurel wreath
+  cloth white hairs hair_grey skin skin3
+  top.seam none
+  toga: blob 24,-140! 27,-100 32,-20! 4,-12! -26,-74 -4,-104! purple
+  fold: line 22,-134 14,-90 -14,-70 purple-30 1.8
+  fold: line 25,-116 20,-60 6,-26 purple-30 1.8
+  hat: laurel
+  arm-l raise 40 bend -50
+empress : robed "Empress"                            # Chinese: a phoenix crown, a wide-sleeved robe
+  cloth yellow-10 hairs hair_black skin skin2
+  hair: hair-bun hairs
+  front: poly 0,-96 9,-150 16,-146 6,-90 both red
+  sash: box 44,12 teal at 0,-94
+  medallion: oval 9 red x 2 at 0,-60+i*30
+    mark flower: star 6 6 .5 gold
+  sleeve: poly -34,-124 -12,-118 4,-92 -8,-60 -40,-70 yellow-10 round 4
+  sleeve: poly 34,-124 12,-118 -4,-92 8,-60 40,-70 yellow-10 round 4
+  hand: oval 7,5 skin2 at 0,-92
+  hat: crown gem teal high 14
+  tassel: line 22,-184 22,-160 gold 2 mirror
+  pearl: oval 2.4 red at 22,-160 mirror thick 1
+noble : person "Nobleman"                            # of about 1600: a ruff, a doublet, breeches and hose
+  cloth wine lower wine-15 shoes black hairs hair_brown
+  legs: hose wine-15 white
+  top.collar none
+  mark slashes: stripes gold 5 on top.body fade .6
+  cape: cape navy 72 34 behind
+  beard: beard hairs 6
+  ruff: ruff under head
+  chain: line -15,-140 0,-112 15,-140 gold 3
+  hat: brimmed-hat wine-25 gold 25 14
+  feather: leaf 30,8 white at 12,-193 turn -20 bend .3
+  arm-l over top raise 40 bend 80
+  sword: sword at 25,-92 turn 160 behind
+hose : group                                         # puffed breeches, stockings, shoes
+  with color wine, stocking white, shoes black
+  shoe: blob -7,0! 8,0! 9,-5 5,-10 -7,-10! shoes at 10,0 mirror
+  leg: limb 10,-52,15 10,-30,14 10,-8,9 stocking mirror
+  puff: blob 1,-92 20,-94 24,-72 18,-52 3,-52 color mirror
+    mark stripes color+30 4 lean 6
+ruff : group
+  with color white
+  oval 24,9 color at 0,-146 scallop 2,16
+  line -14,-144 -8,-150 0,-143 8,-150 14,-144 color-25 1.4
+noblewoman : person "Noblewoman"
+  cloth teal hairs hair_red skin skin1
+  hair: hair-bun hairs
+  legs: gown cloth flare 50
+  top: dress cloth
+  mark front: poly 0,-100 22,0 both gold+45 on legs.hem
+  ruff: ruff under head
+  hat: circlet gem teal
+  arm-r raise 40 bend 20
+    hand.held: fan-folding at 0,5.4 turn -20 size 0.221 level
+      no tassel tail
+servant : person "Servant"
+  cloth black lower grey-40 hairs hair_grey
+  top: jacket cloth white black
+  hair: hair-short hairs
+  arm-r raise 40 bend -48
+    hand.held: tray-with at 0,8 level
+tray-with : group
+  tray: box 62,5 silver at 8,-10 round 2
+  pot: blob -5,0! 7,0! 10,-11 5,-18 -3,-18 -8,-11 silver at 2,-13
+  spout: line 11,-24 18,-32 silver-20 3
+  lid: oval 3 silver at 3,-33
+  cup: blob -5,-7! 5,-7! 3,0 -3,0 white at 26,-13
+maid : person "Maid"
+  cloth black hairs hair_brown
+  hair: hair-bun hairs
+  cap: blob 0,-206 13,-200 15,-191 0,-194 both white scallop 1.4,9
+  legs: skirt cloth len 56
+  top: dress cloth
+  mark collar: poly 0,-134 14,-150 both white on top.body
+  over: apron white 1 1 44
+  arm-r raise 36 bend -26
+    hand.held: feather-duster at 13.2,22 turn -21 size 0.354 level
+servants : group "Servants"
+  @stand
+  man: servant at -38,0
+    arm-r raise 9 bend 6
+      hand.held: none
+  maid: maid at 38,0
+serf : person "Serf"
+  cloth tan lower brown shoes brown-20 hairs hair_brown skin skin3
+  top.collar none
+  mark patch: box 11,11 olive at -9,-112 turn 8 on top.body
+  tunic: poly 20,-98 25,-70 both tan
+  rope: box 42,4 rope_c at 0,-97
+  with rope_c straw
+  beard: beard hairs 8
+  hat: brimmed-hat straw brown 30 13
+  arm-r raise 30 bend -34
+    hand.held: hoe at -90,47 turn 0 size .95 level behind
+slave : person "Slave"
+  cloth beige lower beige-15 shoes skin2 skin skin2 hairs hair_brown
+  head smile -1 worry 2
+  top.collar none
+  arm-l short 1 raise 12 bend 10
+    hand.cuff: box 13,7 iron at 0,-6 round 2
+  arm-r short 1 raise 12 bend 10
+    hand.cuff: box 13,7 iron at 0,-6 round 2
+  chain: group
+    link: oval 4,2.6 iron x 9 at (i-4)*7.4,-84+12*cos((i-4)*22) turn (i-4)*-14
+president : person "President"                       # at the lectern, the flag behind
+  cloth navy lower navy hairs hair_grey skin skin3
+  top: jacket cloth white blue
+  sash: sash red
+  flag: pole-flag teal white teal at -66,0 behind
+  over: lectern
+  arm-r raise 60 bend 80
+president-woman : president "Woman president"
+  cloth crimson hairs hair_blond skin skin2
+  hair: hair-bob hairs
+  top: jacket cloth white none tied 0
+  sash: sash blue
+politician : person "Politician"                     # speaks, a finger raised
+  cloth grey-40 lower grey-40 hairs hair_brown
+  top: jacket cloth white red
+  head.mouth: oval 4,3 wine at 0,-10
+  over: lectern walnut none
+  arm-r raise 50 bend -115
+politician-woman : politician "Woman politician"
+  cloth teal hairs hair_black skin skin4
+  hair: hair-bob hairs
+  top: jacket cloth white tied 0
+minister : person "Minister"
+  cloth navy lower navy hairs hair_grey skin skin2
+  top: jacket cloth white crimson
+  hair: hair-bald hairs
+  specs: glasses
+  arm-r raise 9 bend 0
+    hand.held: briefcase at -5.9,45 size 0.269 level
+minister-woman : minister "Woman minister"
+  cloth violet hairs hair_red skin skin1
+  hair: hair-bob hairs
+  top: jacket cloth white tied 0
+  legs: skirt cloth
+ambassador : person "Ambassador"
+  cloth black lower black hairs hair_black skin skin5
+  top: jacket cloth white white
+  sash: sash green
+  medals: medals
+  flag: pole-flag green white navy at -62,0 behind
+  arm-r over top raise 24 bend 84
+    hand.held: scroll-roll at 0,6 level turn 70
+ambassador-woman : ambassador "Woman ambassador"
+  skin skin3 cloth white lower white hairs hair_black
+  hair: hair-bun hairs
+  legs: skirt white len 56
+  top: jacket cloth white tied 0
+  sash: sash blue
+  flag: pole-flag white blue white at -62,0 behind
+civil-servant : person "Civil servant"               # behind the desk with files and a stamp
+  cloth green lower navy hairs hair_brown
+  specs: glasses
+  arm-r raise 30 bend 70 over top
+    hand.held: rubber-stamp at 10.8,18 size 0.143 level
+      no lid pad ink
+  over: desk-front oak
+  files: box 40,6 mix(teal;red;odd(i)) x 5 at -44+rnd(i;-2;2),-100-i*6
+  paper: poly -4,-97 34,-97 28,-104 2,-104 paper under arm-r
+  arm-r over over
+civil-servant-woman : civil-servant "Woman civil servant"
+  cloth lilac hairs hair_black skin skin4
+  hair: hair-bun hairs
+  specs: none
+dictator : person "Dictator"                   # behind the balcony's rail, in a uniform full of medals
+  cloth olive-10 lower olive-20 hairs hair_grey skin skin3 girth 1.12
+  head smile -1.6 worry -2.4
+  specs: sunglasses by 0,1.5 size 1
+  top.collar red
+  shoulders: epaulettes
+  medals: medals 4
+  medals: medals 4 at 0,9
+  sash: sash red
+  hat: peaked-cap olive-20 red
+  rail: box 150,10 marble at 0,-84
+  baluster: blob 0,-80 5,-74 3,-62 9,-36 4,-14 7,-8 0,-6 both marble x 7 at (i-3)*21,0
+  foot: box 150,10 marble at 0,-4
+  arm-r raise 40 bend -120
+rich-person : person "Rich person"
+  cloth black lower grey-40 hairs hair_grey skin skin1 girth 1.25
+  top: jacket cloth white gold
+  beard: moustache hairs
+  specs: monocle
+  hat: brimmed-hat black gold 27 30
+  arm-r raise 34 bend -40
+    hand.held: sack-held at 4.8,2.6 size 0.892 level
+coronation : group "Coronation"                      # the bishop sets the crown on the kneeling king's head
+  @stand
+  king: person-side at -34,42
+    cloth crimson lower crimson hairs hair_brown
+    leg-near raise 88 bend 88
+    leg-far raise -4 bend 84
+    trunk
+      over: ermine at 0,97 size .72,1 under head
+      arm-near raise 40 bend 90
+  crown: crown at -33,-114
+  bishop: person-side at 50,0 flip
+    cloth white hairs hair_grey
+    trunk.top: skirt-side len 86
+    trunk.over: limb -4,-52 6,-30 8,76 gold wide 8
+    trunk.arm-near raise 96 bend 8
+    trunk.arm-far raise 100 bend 10
+    trunk.hat: mitre at 1,-120 size 0.313
+
+# ---- citizens
+voter : person-side "Voter"                          # puts the ballot in the box
+  cloth teal lower denim hairs hair_brown
+  trunk
+    arm-near raise 62 bend 24
+      hand.held: box 18,24 paper at 0,14 turn -78
+  box: ballot-box at 64,0 size 0.594
+demonstrator : person "Demonstrator"
+  cloth red lower denim hairs hair_black skin skin3 shoes white
+  hair: hair-curly hairs
+  head.mouth: oval 4.4,4 wine at 0,-10
+  arm-r raise 118 bend 20
+    hand.held: protest-sign at 0,5 level
+      mark: text "NO!" 26 red bold at 0,-61
+  arm-l raise 140 bend 20
+demonstration : group "Demonstration"
+  @stand
+  back: crowd-head n0 i+1 x 6 at (i-2.5)*50,-178
+  one: demonstrator at -62,0
+    arm-r raise 9 bend 6
+      hand.held: none
+  two: demonstrator at 0,0
+    cloth yellow hairs hair_blond skin skin1
+  three: woman at 84,0
+    cloth teal
+    head.mouth: oval 4.4,4 wine at 0,-10
+    arm-r raise 118 bend 20
+      hand.held: protest-sign amber-10 at 0,5 level
+        sign: heart white 12 at 0,-61
+activist : person "Activist"
+  cloth green lower denim hairs hair_red skin skin1
+  hair: hair-tails hairs green
+  legs: trousers denim shoes brown
+  arm-r over head raise 62 bend -146
+    hand.held: megaphone at 2.6,-9.8 size 0.261 level behind
+  arm-l raise 140 bend 30
+refugee : group "Refugees"
+  @stand
+  mother: person at -22,0
+    cloth grey-10 lower brown skin skin3
+    head smile -1 worry 2
+    hair: headscarf teal-15
+    legs: skirt brown len 70
+    arm-l raise 9 bend 0
+      hand.held: bundle at 0,6 turn 9
+  child: child at 40,0 size .62
+    cloth amber-15 hairs hair_black skin skin3
+    head smile -1 worry 2
+    arm-l raise 100 bend 0
+bundle : group                                       # belongings tied in a cloth
+  with color red-10
+  ear: leaf 13,6 color at 0,2 turn -40 mirror
+  cloth: blob 0,2 14,8 21,24 13,36 0,38 both color
+  mark checks white 6 on cloth
+citizen : person "Citizen"                           # shows the identity card
+  cloth sky lower navy hairs hair_brown skin skin2
+  arm-r raise 30 bend -118
+    hand.held: identity-card at 2,16 level
+identity-card : group
+  with color sky+30
+  card: box 40,27 color round 3
+  photo: box 11,14 white at -11,1 thick 1.2
+  head: oval 3 skin2 at -11,-1 thick 1
+  text: line 0,0 15,0 slate 1.8 x 3 at 0,-5+i*6
+  top: box 38,4 blue at 0,-10 edge none
+citizen-woman : citizen "Woman citizen"
+  cloth rose hairs hair_black skin skin4
+  hair: hair-long hairs
+winner : person "Winner"
+  cloth yellow lower blue shoes white hairs hair_brown skin skin3
+  head smile 2
+  arm-r raise 150 bend 10
+    hand.held: trophy at 0,-2 level
+  arm-l raise 150 bend 10
+  medal: medal
+  step: podium-block at 0,40
+slave-woman : slave "Slave (woman)"
+  hairs hair_black skin skin3
+  hair: hair-long hairs behind
+  legs: skirt beige-15 shoes skin3 len 70

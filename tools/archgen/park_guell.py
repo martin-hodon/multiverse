@@ -45,8 +45,10 @@
 #   185 m, at x -201 z -19: the height map now runs from x -290) -- its round mound and two flights estimated, the crosses
 #   1.7 and 1.5 m (es.wikipedia), the tallest the four-armed one; El Drac re-carved as a salamander on a bed of stone.
 import json, math, os, sys
+from kit import parts_build, write_json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gaudi import oval, bench_profile, leaning_portico, hypostyle, resample, r3
+from geom import seg_d
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # ---- DATA (park frame; from tools in the 2026-11-04 rework, see the header)
@@ -296,8 +298,7 @@ PATHS = [
     ["1560539364", "footway", 3.0, [[37.6,-118.8],[36.9,-112.6],[37.0,-107.7],[38.1,-103.7],[40.7,-98.5],[47.7,-93.3],[55.8,-90.4]]],
 ]
 
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 PI2 = math.pi / 2
 
 # ---------------------------------------------------------------- levels
@@ -317,11 +318,8 @@ def poly_in(P, x, z):
         (ax, az), (bx, bz) = P[i], P[(i + 1) % n]
         if (az > z) != (bz > z) and x < ax + (bx - ax) * (z - az) / (bz - az): c = not c
     return c
-def seg_d(x, z, a, b):
-    ex, ez = b[0] - a[0], b[1] - a[1]; L2 = ex * ex + ez * ez or 1e-9; t = max(0, min(1, ((x - a[0]) * ex + (z - a[1]) * ez) / L2))
-    return math.hypot(x - a[0] - t * ex, z - a[1] - t * ez)
 def poly_d(P, x, z, closed=True):
-    n = len(P); return min(seg_d(x, z, P[i], P[(i + 1) % n]) for i in range(n if closed else n - 1))
+    n = len(P); return min(seg_d((x, z), P[i], P[(i + 1) % n]) for i in range(n if closed else n - 1))
 def near(P, x, z, m): return poly_in(P, x, z) or poly_d(P, x, z) <= m
 DG = [[int(v) / 10 for v in row.split()] for row in DTM]; DNX, DNZ = len(DG[0]), len(DG)
 def bilin(G, x, z):
@@ -798,7 +796,7 @@ add("calvary cross bars", {"type": "box", "width": 0.75, "length": 0.12, "height
 def on_flight(x, z, m):
     for fx, fy, fz, yaw, n, (tx, tz) in fl_at:
         nx, nz = -math.sin(yaw), -math.cos(yaw)
-        if seg_d(x, z, (fx + nx * 0.6, fz + nz * 0.6), (tx + nx * 0.6, tz + nz * 0.6)) < 0.6 + m: return True
+        if seg_d((x, z), (fx + nx * 0.6, fz + nz * 0.6), (tx + nx * 0.6, tz + nz * 0.6)) < 0.6 + m: return True
         if math.hypot(x - (fx + nx * 0.6), z - (fz + nz * 0.6)) < 2.4 + m: return True
     return False
 cut = []
@@ -835,7 +833,7 @@ def clear_of_built(x, z):
         if poly_d(v["path"], x, z, False) < v["W"] + 5.0: return False
     for P in (WALL_SW, WALL_NE):
         if poly_d(P, x, z, False) < 2.0: return False
-    if math.dist((x, z), CALV) < 13.0 or any(seg_d(x, z, (f[0], f[2]), f[5]) < 5.5 for f in fl_at): return False   # (the Calvary stands bare, as it does)
+    if math.dist((x, z), CALV) < 13.0 or any(seg_d((x, z), (f[0], f[2]), f[5]) < 5.5 for f in fl_at): return False   # (the Calvary stands bare, as it does)
     if near_path(x, z, 2.5): return False                      # (the paths in the open, a clearing along each)
     return GX0 + 6 < x < GX1 - 6 and GZ0 + 6 < z < GZ1 and ground(x, z) > 0.3
 def hsh(k, salt): return ((k * 2654435761 + salt * 40503) % 1000003) / 1000003.0
@@ -896,7 +894,7 @@ before("hall floor", "columns")
 params = {"detail": 4}
 out = {"name": "Park Guell", "_about": "PARK GUELL, Barcelona (Antoni Gaudi, 1900-1914), on its plan (OpenStreetMap) and its ground (the IGN's 5 m terrain model): the main entrance of Eusebi Guell's garden city on the Muntanya Pelada -- the rubble wall along Carrer d'Olot with its medallions, the two gingerbread pavilions (the porter's lodge with its amanita right of the gate, the administration with its chequered hyperboloid tower and four-armed cross left of it) and the coach house, the double stair of 45 steps round the grotto, the arms and the trencadis dragon, the hypostyle room of 86 Doric columns on a 3.8 m grid under shallow white vaults and Jujol's rosettes, the Nature Square on it edged by the serpentine bench, the washerwoman's portico of leaning columns, the three viaducts on the hillside, the Casa-Museu, the Casa Larrard, and the pines. Built by tools/archgen/park_guell.py from gaudi.py's components.",
        "params": params, "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/park-guell.json"), "w").write(json.dumps(out, indent=1) + "\n")
+write_json("assets/architecture/park-guell.json", out)
 
 # ---------------------------------------------------------------- the finish: rubble and trencadis
 R = lambda parts, pattern, palette, **k: {"parts": parts, "pattern": pattern, "palette": palette, **k}
@@ -952,7 +950,7 @@ fin = {"name": "Park Guell", "building": "architecture/park-guell",
            {"surface": "ceiling", "side": "in", "pattern": "stone/plaster", "palette": "plaster-white"},
            R(["kind:prism", "kind:enclosure", "kind:column", "kind:box"], "stone/field rubble", "montjuic"),
        ]}
-open(os.path.join(ROOT, "assets/finishes/park-guell.json"), "w").write(json.dumps(fin, indent=1) + "\n")
+write_json("assets/finishes/park-guell.json", fin)
 print(f"park-guell: {len(parts)} parts, hall {H['count']} columns ({', '.join(f'{g} {len(parts[g][chr(97)+chr(116)])}' for g in COLS)}), trees {sum(len(v) for v in trunks.values())} ({', '.join(f'{k} {len(v)}' for k, v in trunks.items())})")
 print(f"  paths: {len(RUNS)} runs, {sum(path_len(r[3])[-1] for r in RUNS):.0f} m; calvary y {CALV_Y0}..{CALV_TOP}, flights {[f[4] for f in fl_at]}")
 for nm, v in VIA.items(): print(f"  {nm}: {v['len']:.0f} m, deck {v['deck'][0]:.1f}..{v['deck'][-1]:.1f}, gallery pts {v['a']}..{v['b']} of {len(v['path'])}, max clear {v['clear']:.1f}")

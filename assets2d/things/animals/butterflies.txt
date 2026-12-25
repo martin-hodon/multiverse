@@ -1,0 +1,147 @@
+# BUTTERFLIES, seen from above, wings spread: each its colours and marks (butterfly: parts/animal.txt, parts/birds.txt)
+
+blue-morpho : butterfly "Blue morpho"
+  @note seen from above, wings spread
+  @3d butterflies/blue-morpho
+  wings #2f82e0  base blue-20  border 1.4
+  fore-wing
+    mark glow: oval 15,9 sky-6 at 34,-20 turn -36
+  hind-wing
+    mark glow: oval 13,11 sky-6 at 24,18
+
+brimstone : butterfly "Brimstone"
+  @note seen from above, wings spread
+  @3d butterflies/brimstone
+  wings lemon-6  rim none  spot none  veins lemon-26  coat olive-30
+  fore-wing 0,0! 18,-26 44,-40 68,-48! 60,-18 42,4 10,6!
+    mark dot: oval 3.4 orange at 36,-20
+  hind-wing 0,2! 24,2 48,11 47,30! 35,45 18,45 7,34 2,16!
+    mark dot: oval 4 orange at 27,20
+  feeler rose
+  knob rose
+
+cabbage-white : butterfly "Large white"
+  @note seen from above, wings spread
+  @3d butterflies/cabbage-white
+  wings white  rim none  spot none  base grey+58  veins grey+62
+  fore-wing
+    mark tip: blob 40,-60! 74,-60! 74,-12! 60,-14 58,-34 48,-40 black
+    mark dot: oval 4.4 black at 38,-22
+    mark dot: oval 4 black at 40,-8
+
+common-blue : butterfly "Common blue"
+  @note seen from above, wings spread
+  @3d butterflies/common-blue
+  wings #7b8ef0  rim white  border .36  base indigo+16  veins indigo+30  spot none
+  hind-wing
+    mark dot: oval 1.7 black x 5 at 40-i*5.5,30+i*4.6-max(0;i-2)*3
+  size .9
+
+monarch : butterfly "Monarch"
+  @note seen from above, wings spread
+  @3d butterflies/monarch
+  wings orange  veins black  border 1.15  coat black
+  fore-wing
+    mark veins wide 1.9
+    mark corner: line 44,-52 66,-44 60,-24 black 17
+    mark fleck: oval 3.4,2.4 orange+14 x 3 at 47+i*5,-42+i*6 turn 40
+    mark inner-dots: oval 1.5 white x 5 at 55-i*2.6,-28+i*8
+  hind-wing
+    mark veins wide 1.9
+
+owl : butterfly "Owl butterfly"
+  @note seen from below, wings spread: the underside with its owl's eyes
+  @3d butterflies/owl
+  wings tan-24  rim brown-20  border .55  spot none  base brown-6
+  fore-wing
+    mark patch: leaf 40,17 cream at 20,-16 turn -40 blunt
+    mark eye: wing-eye 4 ring yellow pupil white at 54,-20
+    mark ripple: line 12+i*8,4 20+i*8,-8 16+i*8,-20 brown-10 1.3 x 5
+  hind-wing
+    mark ripple: line 8+i*7,6 6+i*7,22 11+i*6,40 brown-10 1.3 x 5
+    mark eye: group at 27,22
+      rim: oval 13 black
+      ring: oval 10 amber
+      pupil: oval 6 black
+      glint: oval 2.4 white at 1,-3
+
+painted-lady : butterfly "Painted lady"
+  @note seen from above, wings spread
+  @3d butterflies/painted-lady
+  wings orange+18  rim none  spot none  base brown+16
+  fore-wing
+    mark tip: line 36,-52 70,-48 66,-26 black 21
+    mark blotch: blob 28,-20 40,-26 42,-10 34,-2 30,-8 black
+    mark fleck: oval 4,2.4 white x 3 at 48+i*4,-37+i*6
+  hind-wing
+    mark dots: oval 2.7 black x 6 at 38-i*5.4,20+i*5-max(0;i-3)*3
+    mark edge: oval 1.8 black x 7 at 44-i*5,24+i*5-max(0;i-3)*3
+
+peacock : butterfly-angled "Peacock"
+  @note seen from above, wings spread
+  @3d butterflies/peacock
+  wings red-22  rim brown-34  border 1.3  spot none  base brown-24
+  fore-wing
+    mark bar: box 5,13 black x 2 at 28+i*11,-34-i*6 turn 14
+    mark corner: oval 10,9 butter at 52,-42
+    mark eye: wing-eye 8 lilac black sky at 53,-29
+  hind-wing
+    mark eye: wing-eye 11 cream black blue+16 at 28,22
+
+red-admiral : butterfly "Red admiral"
+  @note seen from above, wings spread
+  @3d butterflies/red-admiral
+  wings black+4  rim none  spot none  base brown-34
+  fore-wing
+    mark band: line 26,-44 42,-20 52,6 red+4 9
+    mark dots: oval 2.6 white x 4 at 50+i*3.4,-39+i*6-odd(i)*3
+  hind-wing
+    mark band: line 48,24 32,48 10,50 red+4 15
+    mark dots: oval 1.9 black x 4 at 39-i*6,32+i*4.4
+
+scarce-swallowtail : butterfly-tailed "Scarce swallowtail"
+  @note seen from above, wings spread
+  @3d butterflies/scarce-swallowtail
+  wings cream+20  rim slate-20  border .6  spot none
+  fore-wing
+    mark stripe: line 0,0 2-i,54-i*7 black 5 x 5 at 13+i*11,-46
+  hind-wing
+    mark edge: line 44,10 42,34 34,46 32,72 black 9
+    mark stripe: line 14,0 12,34 black 4
+    mark lunule: oval 2.4 blue+20 x 4 at 38,18+i*7
+    mark eye: wing-eye 4 orange blue+10 black at 17,40
+
+small-tortoiseshell : butterfly-angled "Small tortoiseshell"
+  @note seen from above, wings spread
+  @3d butterflies/small-tortoiseshell
+  wings ember+2  rim black  border 1.4  spot blue+20  base brown-24
+  fore-wing
+    mark bar: box 7,17 black x 3 at 25+i*12,-31-i*7 turn 12
+    mark gap: box 5,15 yellow x 2 at 32+i*12,-35-i*6 turn 12
+    mark dot: oval 3 black x 2 at 34+i*8,-14-i*5
+    mark blot: oval 6,5 black at 36,0
+    mark tip: oval 3,2 white at 56,-40
+  hind-wing
+    mark root: oval 25,21 black at 12,10
+
+swallowtail : butterfly-tailed "Swallowtail"
+  @note seen from above, wings spread
+  @3d butterflies/swallowtail
+  wings yellow  veins black  border 1.4  spot yellow+10  base black+4
+  fore-wing
+    mark bar: box 6,17 black x 3 at 22+i*11,-29-i*6 turn 20
+  hind-wing
+    mark lunule: oval 2.8 blue+14 x 4 at 36-i*1,16+i*7.4
+    mark eye: oval 4.4 red at 14,39
+    mark tail: line 34,44 34,72 black 12
+
+zebra-longwing : butterfly "Zebra longwing"
+  @note seen from above, wings spread
+  @3d butterflies/zebra-longwing
+  wings black+3  rim none  spot none  coat black
+  fore-wing size 1.12,.74
+    mark stripe: leaf 40,8 yellow+10 x 2 at 12+i*6,-3-i*13 turn -20-i*20
+    mark dots: oval 2.6 yellow+10 x 4 at 52+odd(i)*5,-34+i*4
+  hind-wing size 1.3,.66
+    mark stripe: leaf 36,9 yellow+10 at 6,12 turn 6
+    mark edge: oval 1.5 yellow+10 x 6 at 41-i*5,26+i*5-max(0;i-2)*3

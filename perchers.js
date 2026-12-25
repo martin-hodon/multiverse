@@ -38,6 +38,13 @@ export const PERCHERS = {
               fold: [[90, 0, 8], [0, 0, 0], [0, -80, 0]], squeeze: [.7, 1, .25] },
   eagle: { pitch: 50, flare: 26, foot: [-.17, .32], sites: { top: [7, 40], high: [8, 60] }, sit: [40, 140], land: .3, near: 170, fin: 14, glide: .22,
            sink: 3.5, start: .3, look: [3, 9], lookMax: 1.3, lookV: 3, fold: [[90, 0, 8], [0, 0, 0], [0, -80, 0]], squeeze: [.7, 1, .25] },
+  // (2026-12-21) the bald eagle and the harpy eagle (assets/creatures/birds/, built on the eagle's plan, so its fold and
+  //  foot): the sea eagle on the tall trees' tops and the high places by water, as the eagle; the harpy a forest eagle,
+  //  low in the canopy's boughs and on the emergent crowns, sitting long and flying little
+  "bald-eagle": { pitch: 50, flare: 26, foot: [-.17, .32], sites: { top: [7, 40], high: [8, 60] }, sit: [40, 160], land: .35, near: 170, fin: 14, glide: .22,
+                  sink: 3.5, start: .35, look: [3, 9], lookMax: 1.3, lookV: 3, fold: [[90, 0, 8], [0, 0, 0], [0, -80, 0]], squeeze: [.7, 1, .25] },
+  "harpy-eagle": { pitch: 45, flare: 26, foot: [-.17, .32], sites: { bough: [6, 25], top: [10, 45] }, sit: [60, 200], land: .6, near: 110, fin: 10, glide: .26,
+                   sink: 3, start: .5, look: [2.5, 7], lookMax: 1.5, lookV: 3, fold: [[90, 0, 8], [0, 0, 0], [0, -80, 0]], squeeze: [.7, 1, .25] },
   buzzard: { pitch: 40, flare: 26, foot: [-.1, .19], sites: { top: [6, 40], high: [8, 60], bough: [5, 20] }, sit: [30, 120], land: .35, near: 140, fin: 12, glide: .22,
              sink: 3, start: .3, look: [3, 9], lookMax: 1.3, lookV: 3, fold: [[93, -5, 8], [0, -10, 0], [15, -55, 5]], squeeze: [.8, 1, .25] },
   falcon: { pitch: 45, flare: 28, foot: [-.08, .15], sites: { high: [8, 80], top: [8, 40] }, sit: [30, 120], land: .3, near: 170, fin: 12, glide: .22,

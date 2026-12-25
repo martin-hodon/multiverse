@@ -1,0 +1,185 @@
+# ---- parts of a car, shown on it
+bonnet : motorcar "Bonnet"
+  @stand
+  @show bonnet
+bumper : car-front "Bumper"
+  @stand
+  @show bumper
+number-plate : car-front "Number plate"
+  @stand
+  mark digits: text "AB 123" 7 black bold at 0,-15
+  @show plate digits
+  @zoom 2.2
+windscreen : car-front "Windscreen"
+  @stand
+  @show windscreen
+exhaust : motorcar "Exhaust"
+  @stand
+  fumes: cloud smoke x 3 at -112-i*16,-18-i*7 size .24+i*.1 fade .8
+  @show exhaust fumes
+car-rear : motorcar "Rear of a car"
+  @stand
+  @show boot tail-lamp exhaust
+undercarriage : motorcar "Undercarriage"
+  @stand
+  axle: limb -54,-17 54,-17 iron 6
+  frame: box 130,9 iron at 0,-13
+  @show frame axle wheel
+wheel-rim : car-wheel "Wheel rim"
+  @show rim slot
+hubcap : car-wheel "Hubcap"
+  @show hubcap
+winter-tyre : car-wheel "Winter tyre"
+  snow: flake at 66,-58 size 1.4
+flat-tyre : group "Flat tyre"
+  @stand
+  body: poly -96,-150 96,-150 110,-60 -110,-60 red
+  arch: sector 74 180 180 red-50 at 0,-58
+  tyre: blob 0,-124 48,-104 60,-60 58,-22 78,-6 72,0! both rubber
+  rim: oval 38 steel at 0,-56
+  slot: oval 6,12 steel-40 around 6 by 23,0 at 0,-56 edge none
+  hub: oval 9 steel+18 at 0,-56
+  hiss: line 0,0 14,-4 22,2 34,-4 grey 3 x 3 step 4,-13 at 84,-4
+brake : group "Brake"
+  disc: oval 84 steel
+  mark ring: ring 82,46 steel+14
+  hole: oval 4 iron around 16 by 64,0
+  hub: oval 34 iron
+  bolt: ngon 6 6 steel around 5 by 21,0
+  caliper: sector 98 76 -38 inner 48 red
+steering-pedals : pedals "Pedals"
+brake-pedal : pedals "Pedal"
+  @show brake
+accelerator : pedals "Accelerator"
+  @show throttle
+clutch : pedals "Clutch"
+  @show clutch
+dashboard : dashboard "Dashboard"
+speedometer : speed-dial "Speedometer"
+  digit: text "0" 15 white bold at -50,28
+  digit: text "40" 15 white bold at -55,-17
+  digit: text "80" 15 white bold at -23,-52
+  digit: text "120" 15 white bold at 23,-52
+  digit: text "160" 15 white bold at 55,-17
+  digit: text "200" 15 white bold at 50,29
+seat-belt : person "Seat belt"
+  cloth sky hairs hair_black skin skin3
+  legs: legs-sitting navy
+  seat: box 74,112 slate round 12 at 0,-120 behind
+  rest: box 40,34 slate-8 round 8 at 0,-182 behind
+  cushion: box 82,26 slate-6 round 9 at 0,-74 under legs
+  belt: limb 24,-146 -20,-96 black 8 flat
+  lap: limb -22,-94 22,-94 black 8 flat
+  buckle: box 13,11 red round 2 at -20,-95
+gear-stick : group "Gearbox"
+  case: blob -60,10! -64,60 -30,76 40,70 64,44 60,10! steel
+    mark bands steel-20 7 .2
+  cog: oval 21 iron cogs 6,9 x 2 step 42,0 at -20,42
+  hole: oval 7 steel x 2 step 42,0 at -20,42
+  boot: poly 8,-24 34,10 both rubber
+  stick: limb 0,-20 0,-74 steel 7
+  knob: oval 17 black at 0,-84 shine
+  gears: line -9,-94 -9,-76 white 2 x 3 step 9,0
+  gears: line -9,-85 9,-85 white 2
+petrol : group "Petrol"
+  @stand
+  can: box 78,92 red round 7 at 0,-46
+    mark cross: line -46,-52 46,52 red-24 7 mirror
+  spout: limb 26,-90 44,-112 red-14 13 flat
+  cap: box 18,9 black at 48,-114 turn 40
+  handle: limb -30,-92 -26,-106 6,-106 10,-92 red-14 8
+  drop: blob 0,-15! 9,2 0,11 -9,2 amber at 66,-84
+diesel : group "Diesel"
+  @stand
+  drum: box 78,112 olive round 5 at 0,-56 shaded
+  rib: box 84,7 olive-12 round 3 x 3 step 0,-37 at 0,-19
+  top: oval 39,8 olive+14 at 0,-112
+  cap: oval 7,3 iron at -16,-113
+  drop: blob 0,-22! 13,3 0,16 -13,3 coal at 0,-54
+fuel : group "Fuel"
+  @stand
+  pump: fuel-pump
+# ---- of a bicycle, a cart
+derailleur : bicycle "Derailleur"
+  @stand
+  cassette: oval 9-i*2 steel-i*12 x 3 at -48,-31
+  arm: limb -48,-24 -44,-14 -46,-6 iron 4
+  jockey: oval 3.4 steel x 2 step -3,11 at -44,-16
+  chain-low: line -46,-5 -6,-20 grey 1.8
+  @show cassette arm jockey chain chain-low cog
+  @zoom 1.8
+cart-pole : group "Shaft of a cart"
+  @stand
+  pole: limb 30,-34,6 128,-26,5 oak-10
+  bar: limb 122,-38 124,-14 oak-20 5
+  bed: poly -86,-34 44,-34 44,-44 -86,-44 oak
+  side: poly -86,-46 44,-46 52,-78 -94,-78 oak+8
+    mark bands oak-14 3 .1
+  wheel: spoked n 8 at -58,-27 size 0.675
+  wheel: spoked n 8 at 18,-27 size 0.675
+  @show pole bar
+# ---- of a ship
+sail-yard : sailing-ship "Yard"
+  @show yard
+mast : sailing-ship "Mast"
+  @show mast
+sail : sailing-ship "Sail"
+  @show sail jib
+ship-bow : sailing-ship "Bow"
+  @show bow bowsprit
+ship-stern : sailing-ship "Stern"
+  @show stern
+ship-deck : sailing-ship "Deck"
+  @show deck
+ship-cabin : sailing-ship "Cabin"
+  @show cabin cabin-window
+  @zoom 3
+rudder : sailing-ship "Rudder"
+  @show rudder
+  @zoom 3
+mooring-rope : sailing-ship "Mooring rope"
+  quay: box 40,40 stone at -132,38
+  bollard: poly -130,18 -130,8 -134,4 -114,4 -118,8 -118,18 iron
+  @show rope bollard
+port-side : boat-plan "Port side"
+  port red
+  arrow: arrow red len 30 turn 180 at -50,0
+  @show port arrow
+starboard-side : boat-plan "Starboard"
+  starboard green
+  arrow: arrow green len 30 at 50,0
+  @show starboard arrow
+# ---- more of a car
+headlight : car-front "Headlight"
+  @stand
+  beam: oval 30 lemon+10 fade .2 edge none at 45,-36 mirror behind
+  @show headlamp beam
+fuel-tank : motorcar "Tank"
+  @stand
+  tank: box 44,22 iron round 6 at -66,-34
+  pipe: line -84,-48 -80,-40 iron 5
+  fuel: box 38,9 amber round 2 at -66,-29 edge none
+  @show tank pipe fuel
+  @zoom 2.6
+car-engine : group "Engine"
+  @stand
+  sump: poly -46,-14 46,-14 36,4 -36,4 basalt
+  block: box 116,62 iron round 5 at 0,-42 shaded
+  pipe: limb -30+i*26,-52 -34+i*20,-30 4,-18 48,-16 copper 8 x 4
+  head: box 112,20 iron+20 round 3 at 0,-82
+  cover: box 100,20 red round 7 at 0,-100
+  plug: limb 0,0 0,-14 white 7 x 4 at -36+i*24,-108
+  wire: line -36+i*24,-122 -34+i*22,-140 44,-140 62,-118 black 3.4 x 4
+  coil: box 18,28 black round 3 at 66,-104
+  fan: group at -86,-86
+    blade: leaf 34,17 steel bend .15 around 5 by 5,0
+    hub: oval 9 iron
+  crank: oval 19 iron at -70,-24
+  belt: limb -62,-88 -52,-26 -70,-6 -88,-24 -84,-60 rubber 5 behind
+  hub: oval 7 steel at -70,-24
+car-horn : group "Horn (of a car)"
+  bell: poly 6,-8 60,-42 60,42 6,8 brass
+  mouth: oval 11,42 brass-24 at 60,0
+  tube: limb -20,0 8,0 brass-10 15 flat
+  bulb: oval 27,21 black at -44,0 shine
+  sound: arc 20+i*16,20+i*16 90 -45 red 5 x 3 at 74,0

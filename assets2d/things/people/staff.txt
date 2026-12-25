@@ -1,0 +1,134 @@
+# PEOPLE WHO WORK IN AND ROUND THE SHOP. Kinds: parts/folk.txt; people/walk.txt walks the same ones.
+baker : folk "Baker"
+  @note white jacket, baker's hat, floury apron, baguettes
+  skin skin5  cloth silver+70  lower slate
+  top garb-baker  wear apron-flour  hat cook-hat
+  raiser 20  bendr 44  holdr loaves
+garb-baker : garb
+  collar_c white-8  seam_c white-22  button silver_grey
+apron-flour : apron-round
+  color cream  spot none  bib 0  strap tan
+barista : folk "Barista"
+  @note uniform polo, brown apron, a coffee cup
+  skin skin3  hairs hair_brown-20  short 1
+  trim mint
+  top garb-shop  wear apron-brown  hair bun-hair
+  raiser 14  bendr -150  holdr cup-paper
+garb-shop : garb                                      # the shop's uniform
+  collar_c mint  badge white
+apron-brown : apron-round
+  color brown
+  front.pocket: box 20,13 color-14 round 2 at 0,-84 thick 1.4
+butcher : folk "Butcher"
+  @note white coat, striped apron, paper cap
+  skin skin1  hairs hair_blond  cloth silver+70
+  wear apron-striped  hat paper-hat  hair bob-hair
+  raisel 32  bendl 100  raiser 32  bendr 100
+apron-striped : apron-round
+  color silver+70  stripe navy+10  strap navy  len 64
+  front
+    mark stripes: stripes navy+10 7 on apron.skirt
+    mark stripes: stripes navy+10 4 on apron.bib
+cashier : folk "Cashier"
+  @note the shop's uniform, at ease
+  skin skin4  hairs hair_brown-20  short 1
+  trim mint
+  top garb-shop  hair curl-hair
+  raisel 32  bendl 100  raiser 32  bendr 100
+cleaner : folk "Cleaner"
+  @note overall, holding a mop
+  skin skin4  cloth mix(teal;slate;.6)  lower cloth+0
+  top garb-overall
+  raiser 56  bendr 60  holdr mop-shop  nearside 1
+mop-shop : group                                      # upright beside one, its foot on the ground
+  shaft: limb 0,-66 0,70 blue 6
+  strand: limb (i-2)*2,66 (i-2)*6,86 silver+30 5.5 x 5
+  clamp: box 14,8 blue-20 round 2 at 0,64
+construction-worker : folk "Construction worker"
+  @note hard hat, hi-vis vest, tool belt, hammer
+  skin skin3  cloth slate-20  lower denim-14  shoes brown  short 1
+  wear vest-tools  hat helmet-hat  legs folk-boots
+  raiser 14  bendr -154  holdr hammer-up
+vest-tools : vest-bright
+  color orange  belt_c leather
+hammer-up : hammer
+  len 40
+delivery-driver : folk "Delivery driver"
+  @note cap, polo shirt, carrying a parcel
+  skin skin2  hairs hair_brown  cloth tan+22  lower brown-20  shoes chocolate  short 1
+  top garb-driver  hat hat-driver  load parcel
+  raisel 34  bendl 50  raiser 34  bendr 50
+  legs folk-trainers
+garb-driver : garb
+  collar_c brown
+hat-driver : peak-hat
+  color brown-10
+electrician : folk "Electrician"
+  @note hard hat, hi-vis vest, a coil of cable
+  skin skin2  hairs hair_brown  cloth navy+6  lower forest-45  shoes chocolate
+  wear vest-bright  hat hat-white  hair ponytail-hair  legs folk-boots
+  raisel 16  holdl cable-ring
+hat-white : helmet-hat
+  color silver+60
+fishmonger : folk "Fishmonger"
+  @note rubber apron, wellies, holding a fish
+  skin skin2  hairs hair_grey-30  cloth slate-30  shoes white
+  wear apron-rubber  legs folk-boots  face beard-full  load fish-carried
+  raisel 30  bendl 62  raiser 30  bendr 62
+apron-rubber : apron-round
+  color amber  len 62
+florist : folk "Florist"
+  @note green apron, a bunch of flowers
+  skin skin4  hairs hair_brown-20  cloth beige+20  lower bark-20  shoes chocolate
+  wear apron-green  face beard-full  holdl bunch-arm
+  raisel 26  bendl 88
+apron-green : apron-round
+  color green
+bunch-arm : flower-bunch
+  turn 30  by 9,3  size 1.12
+info-clerk : folk "Information clerk"
+  @note uniform blazer, headset, friendly
+  skin skin5
+  with inner mint
+  top garb-blazer  hair long-hair  hat headset-talk
+  raisel 20  bendl 62  holdl tablet-card
+  raiser 20  bendr -150
+garb-blazer : garb-suit
+  badge white
+headset-talk : headset-worn
+  talk 1
+kiosk-vendor : folk "Kiosk vendor"
+  @note cardigan over the uniform polo, holding a newspaper
+  skin skin3  hairs hair_grey  cloth taupe
+  with inner teal
+  top garb-cardigan  hair bun-hair  face specs-worn  load newspaper-fold
+  raisel 30  bendl 72  raiser 30  bendr 72
+office-clerk : folk "Office clerk"
+  @note cardigan, glasses, holding a folder
+  skin skin3  cloth amber-26  lower slate-20  shoes chocolate
+  with inner cream
+  top garb-cardigan  face specs-worn
+  raisel 20  bendl 66  holdl folder-held
+security-guard : folk "Security guard"
+  @note dark uniform, cap, radio
+  skin skin4  cloth navy  lower navy-20
+  wear belt-guard  hat officer-hat
+  raiser 26  bendr 140  holdr radio-held
+radio-held : group
+  size 1.1
+  aerial: line 3,-16 3,-29 black 2.6
+  body: box 12,22 black+20 round 2 at 0,-9
+  screen: box 7,5 lime at 0,-14 edge none
+shelf-stacker : folk "Shelf stacker"
+  @note uniform, carrying a carton of stock
+  skin skin1  hairs hair_red  short 1
+  trim mint
+  top garb-shop  load crate-stock
+  raisel 34  bendl 50  raiser 34  bendr 50
+store-manager : folk "Store manager"
+  @note shirt and teal tie, clipboard
+  skin skin4  hairs hair_grey-30  cloth silver+70  lower coal
+  top garb-manager
+  raisel 20  bendl 62  holdl board-clip
+garb-manager : garb-shirt
+  badge mint  tie_c teal

@@ -1,0 +1,750 @@
+# FLOWERS AND HERBS: a posy (stems with blooms) with a rosette of leaves; pot-plants; water plants; cacti and other fat ones
+acanthus : posy "Bear's breeches"
+  @3d plants/flowers/acanthus
+  leaves forest-6  n 2  spread 52  high 176  drop 8  curve 1
+  bloom: group x 2 at -26+i*52,-52 size 1,1-i*.1
+    hood: leaf 17,12 purple+10 x 9 at 0,-6-i*13.5 turn -34 mirror size 1-i*.06 thick 1.4
+    lip: leaf 17,11 white x 9 at 0,-i*13.5 turn 22 mirror size 1-i*.06 thick 1.4
+  leaf: leaf-jag leaves len 60 w 28 n 6 at 0,0 turn -50 mirror
+  low: leaf-jag leaves len 92 w 34 n 7 at 0,0 turn -8 mirror
+buttercup : posy "Buttercup"
+  @3d plants/flowers/buttercup
+  spread 96  high 130  drop 26  of bloom-round
+  bloom petals yellow+4 disc olive+20 r 17
+  leaf: leaf-hand x 4 at 0,-2 size .5 w 26 stalk 56 turn -160+i*46
+  small: leaf 22,9 leaves x 3 at 0,-50-i*5 turn -150+i*60
+bluebell : group "Bluebell"
+  @3d plants/flowers/bluebell
+  @stand
+  leaf: rosette n 6 len 84 w 11 span 100 bend .1 leaves foliage
+  bell: bloom-bell mix(blue;violet;.5)+4 x 6 at 16+i*16,-157+(i*16-32)*(i*16-32)*.013 size .72-i*.05 turn 16-i*7
+  stem: limb 0,0,5 -4,-80,4.4 12,-142,4 48,-160,3 80,-146,2.4 98,-128,2 foliage+8
+convallaria : group "Lily of the valley"
+  @3d plants/flowers/convallaria
+  @stand
+  leaf: leaf-simple foliage len 124 w 48 stalk 0 veins 0 bend .06 at -2,0 turn -110
+  leaf: leaf-simple foliage+8 len 118 w 46 stalk 0 veins 0 bend -.06 at 4,0 turn -72
+  bell: group x 7 at 7+i*15,-144+(i*15-45)*(i*15-45)*.011-(i*.7) size 1.08-i*.07
+    stalk: line 0,-14 0,2 foliage 1.8
+    bell: blob 0,0 9,5 9,14 13,19! 5,17 0,20! both white thick 1.6
+  stem: limb 0,0,5 -3,-90,4 8,-140,3.8 44,-162,3 80,-154,2.6 104,-138,2 foliage+16
+calla : posy "Calla lily"
+  @3d plants/flowers/calla
+  leaves foliage-6  n 2  spread 52  high 104  drop 0  wide 7  of bloom-spathe
+  bloom r 72 w 44
+  leaf: leaf-simple len 104 w 48 stalk 0 veins 4 x 2 at 0,-4 turn -146+i*108
+carnation : posy "Carnation"
+  @3d plants/flowers/carnation
+  leaves mix(foliage;slate;.5)  of bloom-fringe  spread 70  high 118  drop 24
+  bloom petals crimson+8 r 27 cup 10
+  leaf: rosette n 11 len 62 w 8 span 170 bend .1
+chrysanthemum : posy "Chrysanthemum"
+  @3d plants/flowers/chrysanthemum
+  leaves foliage-12  n 5  spread 116  high 116  drop 40  of bloom-double size1 .78
+  bloom petals amber disc olive+20 n 11 w 11
+    disc
+      no grain
+  leaf: leaf-jag len 78 w 32 n 7 x 6 at 0,0 turn -172+i*33 over stem
+clover : posy "Red clover"
+  @3d plants/flowers/clover
+  leaves foliage-4  spread 60  high 116  drop 22  of clover-head
+  sprig: posy n 5 spread 146 high 50 drop 24 of clover-leaf wide 3.4 leaves foliage size1 1.15
+clover-head : group
+  leaf: leaf 20,10 foliage x 2 at 0,14 turn 20+i*140
+  ball: oval 18,20 magenta-6 scallop 2.6,14
+    mark petal: leaf 11,5 pink x 15 at (mod(i;5)-2)*7.6+odd(floor(i/5))*4-2,-3+floor(i/5)*9 turn -90+(mod(i;5)-2)*12 edge none
+clover-leaf : group                                  # three round leaflets with their pale mark
+  with leaves foliage
+  leaf: leaf 19,17 leaves+i*4 blunt fat .7 around 3 by 0,0 first -90 thick 1.6
+    mark pale: line 9,-9 14,0 9,9 leaves+34 2.4
+cornflower : posy "Cornflower"
+  @3d plants/flowers/cornflower
+  leaves foliage+20  of bloom-fringe  spread 92  high 140  drop 14
+  bloom petals mix(blue;indigo;.35) r 28 cup 9
+    heart: oval 5 purple at 0,-15
+  leaf: leaf 66,9 leaves x 4 at 0,-6-i*20 turn -60-odd(i)*56 thick 1.8
+crocus : posy "Crocus"
+  @3d plants/flowers/crocus
+  spread 58  high 52  drop -4  wide 9  of bloom-goblet
+  stem: limb 0,0,9 0,-52,9 cream x 3 at -30+i*30,0
+  bloom petals violet w 24 r 46 x 3 at -30+i*30,-46+odd(i)*10
+    stigma: leaf 24,5 orange x 2 at 0,-32 turn -98+i*16 behind
+  leaf: leaf 60,6 foliage x 5 at -44+i*22,0 turn -98+i*4
+    mark line: line 0,0 60,0 white 1.4
+  soil: earth-patch
+cyclamen : group "Cyclamen"
+  @3d plants/flowers/cyclamen
+  @stand
+  pot: pot-plant at 0,-46
+  leaf: leaf-heart foliage-14 len 38 w 40 stalk 14 x 6 at 0,-48 turn -184+mod(i*5;6)*37.6
+    blade
+      mark pale: leaf 26,24 foliage+22 at 7,0
+  stem: posy mahogany+4 n 5 spread 82 high 74 drop 24 of cyclamen-head at 0,-50 size 1
+cyclamen-head : group                                # petals swept up from a hanging nose
+  with petals rose-4
+  nose: oval 7,6 petals-20 at 0,2
+  petal: leaf 38,13 petals bend .04 x 4 at 0,1 turn -122+i*21
+daffodil : group "Daffodil"
+  @3d plants/flowers/daffodil
+  @stand
+  leaf: rosette leaves mix(foliage;teal;.3) n 6 len 98 w 11 span 76
+  stem: limb 0,0,7 -6,-90,6 -14,-120,5 -30,-122,4 foliage+10
+  stem: limb 6,0,7 10,-90,6 20,-132,5 36,-134,4 foliage+10
+  bloom: daffodil-head at -36,-122 flip turn 8 size .85
+  bloom: daffodil-head at 42,-134 turn -8
+daffodil-head : group                                # from the side: a star of petals and a trumpet to the right
+  petal: leaf 32,17 yellow x 5 turn -170+i*52 thick 1.8
+  trumpet: blob 0,-9! 22,-11 34,-19! 38,0 34,19! 22,11 0,9! amber
+  mouth: oval 5,18 amber-20 at 34,0
+dahlia : flower-single "Dahlia"
+  @3d plants/flowers/dahlia
+  high 128  of bloom-pom
+  bloom petals crimson+4 r 44 n 5 m 13 disc amber
+  side: limb 0,-50,4 20,-68,3.4 44,-84,3 leaves-6
+  bud: bloom-pom rose r 15 m 10 at 46,-88
+  leaf: leaf-comb len 58 x 3 at 0,-26-i*15 turn -160+odd(i)*136
+daisy : posy "Daisy"
+  @3d plants/flowers/daisy
+  spread 92  high 104  drop 10  of bloom-rays
+  bloom petals white-2 disc amber n 15 r 32 w 9 size 1,.8 turn (t-.5)*20
+    tip: arc 28,28 170 185 pink 5 fade .64 under disc
+  leaf: rosette n 7 len 56 w 24 span 200
+dandelion : group "Dandelion"
+  @3d plants/flowers/dandelion
+  @stand
+  leaf: leaf-jag len 78 w 24 n 7 foliage-4 x 6 at 0,-2 turn -176+i*34
+  stem: limb 0,0,6 -8,-60,6 -28,-122,5 leaf+10
+  stem: limb 4,0,6 14,-70,6 32,-130,5 leaf+10
+  bloom: bloom-pom yellow r 25 n 4 m 15 at -28,-122
+  clock: group at 34,-138
+    ball: oval 31 white fade .36
+    ray: line 5,0 27,0 grey 1.3 around 18
+    tuft: star 5 6 .3 white around 14 by 28,0 thick .8
+    heart: oval 5 tan
+dill : flower-single "Dill"
+  @3d plants/flowers/dill
+  leaves mix(foliage;teal;.35)  high 120  of umbel-dome
+  bloom petals yellow-4 r 66 h 34 n 13 dot 7
+  side: line 0,-44 14,-66 34,-80 leaves 3.4
+  small: umbel-dome yellow-4 r 24 h 13 n 5 dot 6 at 34,-80
+  leaf: leaf-feather leaves len 50 x 4 at 0,-20-i*17 turn -20-odd(i)*140
+equisetum : group "Horsetail"
+  @3d plants/flowers/equisetum
+  @stand
+  with leaves foliage+12
+  stem: horsetail x 3 at -34+i*36,0 size 1,1-abs(i-1)*.14
+  cone: group at -70,0
+    stem: cane tan+20 len 70 w 8 nodes 4
+    head: oval 7,16 brown+6 at 0,-80
+      mark scale: mesh brown-20 4 1.6
+horsetail : group                                    # whorls of thin rays up a jointed stem
+  with leaves foliage
+  stem: limb 0,0,7 0,-170,4 leaves shaded
+  ray: line 0,0 14,-4 27-i*1.4,-16+i*.6 leaves-8 2.6 x 11 at 0,-18-i*13.6 mirror
+  ray2: line 0,0 8,-7 14-i*.7,-17+i*.6 leaves+8 2.4 x 11 at 0,-18-i*13.6 mirror
+  joint: box 8-i*.3,3.4 leaves-34 x 11 at 0,-18-i*13.6 edge none
+erica : group "Heather"
+  @3d plants/flowers/erica
+  @stand
+  with leaves foliage-6
+  twig: heather-twig x 11 at (i-5)*10,0 turn (i-5)*9 size 1,1.2-abs(i-5)*.08
+heather-twig : group
+  stem: line 0,0 0,-104 bark 3
+  leaf: line 9,-7 0,0 -9,-7 foliage-4 3.4 x 5 at 0,-6-i*9
+  bell: oval 5-i*.3,4.6 magenta+odd(i)*16 x 7 at odd(i)*7-3.5,-54-i*7.4 edge magenta-26 thick 1
+fennel : group "Fennel"
+  @3d plants/flowers/fennel
+  @stand
+  with leaves foliage+16
+  stem: limb 0,-24,7 (i-1.5)*24,-60,6 (i-1.5)*32,-104-odd(floor((i+1)/2))*30,4 leaves x 4
+  feather: leaf-feather len 40 x 6 at -26+mod(i;3)*26,-64-floor(i/3)*26 turn -150+mod(i;3)*56
+  head: umbel-dome yellow-4 r 28 h 12 n 5 dot 7.4 x 4 at (i-1.5)*32,-102-odd(floor((i+1)/2))*30
+  head2: umbel-dome yellow-4 r 28 h 12 n 5 dot 7.4 at 0,-146
+  bulb: blob 0,-42 20,-38 32,-14 20,2 0,4 both lime+60 shaded
+    mark rib: line (i-1.5)*8,-40 (i-1.5)*17,-14 (i-1.5)*9,4 lime 2 x 4
+fern : group "Fern"
+  @3d plants/flowers/fern
+  @stand
+  pot: pot-plant at 0,-46
+  back: frond-feather foliage-12 len 84 w 24 comb 24 bend (.5-t)*.5 x 4 at 0,-46 turn -90+(t-.5)*120
+  frond: frond-fern foliage+4 len 104 leaflet 24 bend (.5-t)*.8 x 7 at 0,-46 turn -90+(t-.5)*210
+  curl: group at -10,-46
+    stem: line 0,0 -2,-26 6,-44 leaf+20 4
+    head: ring 7,3 leaf+20 at 8,-38
+flytrap : group "Venus flytrap"
+  @3d plants/flowers/flytrap
+  @stand
+  soil: earth-patch
+  stem: line 0,0 -2,-90 4,-160 leaf 3.4
+  bloom: bloom-tiny white yellow r 10 at -9,-158
+  bloom: bloom-tiny white yellow r 10 at 17,-160
+  bloom: bloom-tiny white yellow r 10 at 4,-174
+  back-trap: trap-stalked x 2 at (i*2-1)*4,-4 turn (i*2-1)*22 len 74 tone -10
+  front-trap: trap-stalked at 0*7-10,-2 turn -74 len 66
+  front-trap: trap-stalked at 1*7-10,-2 turn -48 len 72
+  front-trap: trap-stalked at 2*7-10,-2 turn 48 len 72
+  front-trap: trap-stalked at 3*7-10,-2 turn 74 len 66
+  leaf: rosette leaf+4 n 5 len 34 w 16 span 150
+trap-leaf : group                                    # an open trap: two red halves with teeth
+  tooth: line 0,0 0,-40 leaf+10 2 x 9 at 0,-2 turn (i-4)*14
+  half: blob 0,0! 4,-26 18,-30 24,-16 14,-2 red-6 mirror
+    mark rim: line 2,-24 18,-32 26,-16 leaf+10 5
+foxglove : flower-single "Foxglove"
+  @3d plants/flowers/foxglove
+  high 176  leaves foliage
+  bloom: none
+  bell: foxglove-bell x 7 at 0,-58-i*15 flip size .95-i*.08
+  bell2: foxglove-bell x 7 at 0,-64-i*15 size .95-i*.08
+  bud: oval 4,5 leaf+10 x 4 at odd(i)*6-3,-160-i*8
+  leaf: leaf-simple len 62 w 30 x 4 at 0,-2 turn -172+i*54
+foxglove-bell : group                                # hanging outward to the right, spotted inside
+  with petals magenta+10
+  bell: blob 0,-5! 20,2 40,14! 40,26 26,31! 10,18 -2,5! petals
+    mark spot: oval 2 petals-30 x 4 at 22+mod(i;2)*8,14+floor(i/2)*8 edge none
+ghostpipe : lying "Ghost pipe"
+  @3d plants/flowers/ghostpipe
+  pipe: ghost-pipe x 5 at -52+i*26,0 turn (i-2)*5 size 1,1.06-abs(i-2)*.14-odd(i)*.05
+  soil: earth-patch
+ghost-pipe : group                                   # waxy white, its flower nodding over
+  stem: limb 0,0,8 0,-80,9 4,-116,9 20,-126,10 white-4 shaded edge grey-24
+  flower: blob 0,-6 9,0 12,24 15,34! 7,30 0,37! both white shaded at 24,-122 turn -18 edge grey-24
+    mark rib: line (i-.5)*7,0 (i-.5)*13,34 silver_grey 1.6 x 2
+  scale: leaf 14,7 white at 0,-22-i*24 turn -60-odd(i)*60 x 4 edge grey-24 thick 1.4
+gladiolus : group "Gladiolus"
+  @3d plants/flowers/gladiolus
+  @stand
+  leaf: leaf 150-i*14,18 foliage-i*4 x 5 at -8+i*5,0 turn -96+i*6-odd(i)*8
+  stem: line 2,0 0,-172 foliage 5
+  bloom: gladiolus-bloom x 6 at odd(i)*12-6,-38-i*22 size 1-i*.1
+  bud: leaf 20,11 leaf+4 at 0,-160 turn -84
+gladiolus-bloom : group
+  petal: oval 11,15 red x 5 at cos(i*72-90)*13,sin(i*72-90)*13 turn i*72
+  throat: oval 7,8 amber
+    mark deep: oval 3,4 crimson
+heliconia : group "Heliconia"
+  @3d plants/flowers/heliconia
+  @stand
+  leaf: leaf-simple foliage len 150-i*8 w 40 stalk 8 veins 0 x 4 at 0,0 turn -132+i*24+floor(i/2)*16
+  stem: limb 0,0,8 6,-60,7 -4,-90,6 14,-120,6 4,-150,5 amber
+  bract: heliconia-bract x 4 at 4+odd(i)*4,-46-i*27 flip
+  bract2: heliconia-bract x 3 at 6,-60-i*27
+heliconia-bract : group
+  leaf: blob 0,-6! 18,-14 48,-22! 34,2 10,8 red
+    mark lip: line 0,-6 20,-16 50,-24 yellow 7
+hogweed : flower-single "Giant hogweed"
+  @3d plants/flowers/hogweed
+  high 150  leaves foliage+6  wide 10
+  stem
+    mark spot: oval 2.4 crimson x 12 at -3+rnd(i)*7,-10-i*11 edge none
+  bloom: umbel-dome white r 84 h 32 n 15 dot 9 at 0,-146
+  side: line 0,-60 30,-90 58,-110 leaves 5
+  small: umbel-dome white r 32 h 12 n 7 dot 7 at 58,-110
+  leaf: leaf-jag len 96 w 50 n 7 x 3 at 0,-6-i*24 turn -160+i*140-floor(i/2)*130
+hosta : group "Hosta"
+  @3d plants/flowers/hosta
+  @stand
+  stem: line 0,0 0,-60 6,-150 leaf 4
+  bell: bloom-bell lilac x 7 at 4+odd(i)*2,-100-i*8 turn 40-odd(i)*80 size .55
+  leaf: hosta-leaf x 7 at 0,-6 turn -176+mod(i*2;7)*28.6
+hosta-leaf : group
+  blade: blob 0,0! 20,-26 50,-24 90,0! 50,24 20,26 cream-4
+    mark mid: blob 6,0! 24,-18 48,-16 78,0! 48,16 24,18 mix(foliage;teal;.45)-8
+    mark vein: line 8,0 40,(i-2)*8 74,0 mix(foliage;teal;.45)-24 1.4 x 5
+hyacinth : group "Hyacinth"
+  @3d plants/flowers/hyacinth
+  @stand
+  leaf: rosette n 6 len 92 w 16 span 100 foliage
+  stem: limb 0,0,14 0,-70,12 leaf+12
+  bloom: star 15 6 .56 mix(blue;indigo;.4)+mod(i;3)*9 x 26 at ((mod(i;4)-1.5)*15+odd(floor(i/4))*8-3)*(1-floor(i/4)*.07),-64-floor(i/4)*17 thick 1.4 size 1-floor(i/4)*.04
+    mark eye: oval 3 blue+30 edge none
+  top: star 13 6 .56 mix(blue;indigo;.4)+10 x 2 at -5+i*10,-172-i*8 thick 1.4
+iris : group "Iris"
+  @3d plants/flowers/iris
+  @stand
+  leaf: rosette n 7 len 104 w 14 span 40 mix(foliage;teal;.35) at 0,0
+  stem: limb 0,0,7 0,-112,6 foliage+14
+  standard: leaf 56,30 violet+8 blunt x 3 at 0,-116 turn -120+i*30
+  fall: blob 0,-4! 26,-10 44,14 36,40 16,34 4,14 violet-10 at 0,-116 mirror
+  mid: blob 0,-6 13,6 15,30 0,44 both violet at 0,-116
+    mark beard: line 0,-2 0,22 yellow 6
+lavender : posy "Lavender"
+  @3d plants/flowers/lavender
+  n 7  spread 150  high 118  drop 34  wide 2.6  leaves olive+14  of raceme
+  bloom petals violet back violet-10 len 50 w 15 n 5
+  leaf: rosette n 13 len 44 w 5 span 170 foliage-10
+lily : group "Lily"
+  @3d plants/flowers/lily
+  @stand
+  stem: limb 0,0,7 0,-110,6 foliage
+  arm: line 0,-104 20,-118 40,-138 foliage 4 mirror
+  leaf: leaf 38,10 foliage x 8 at 0,-14-i*11 turn -26-odd(i)*128
+  bud: leaf 46,16 orange-6 at 0,-112 turn -90
+  bloom: bloom-six orange-4 r 44 w 20 long 30 at -40,-138
+    petal
+      mark spot: oval 1.8 mahogany x 3 at 12+i*6,(odd(i)-.5)*5 edge none
+  bloom: bloom-six orange-4 r 44 w 20 long 30 at 40,-138 turn 30
+    petal
+      mark spot: oval 1.8 mahogany x 3 at 12+i*6,(odd(i)-.5)*5 edge none
+marigold : posy "Marigold"
+  @3d plants/flowers/marigold
+  leaves foliage-6  n 4  spread 100  high 104  drop 34  of bloom-pom
+  bloom petals mix(orange;yellow;odd(i)*.8) r 28 n 4 m 10
+  leaf: leaf-comb len 70 x 6 at 0,0 turn -165+i*30
+nettle : group "Stinging nettle"
+  @3d plants/flowers/nettle
+  @stand
+  stem: nettle-stem x 2 at -20+i*40,0 size 1,1-i*.1
+nettle-stem : group
+  with leaves foliage-6
+  stem: limb 0,0,8 0,-158,5 leaves
+  catkin: line 0,0 9,8 12,26 lime+20 4 x 3 at 0,-30-i*34 mirror
+  leaf: leaf-jag len 52-i*8 w 30-i*4 n 8 x 5 at 0,-16-i*32 turn -8 mirror
+  top: leaf 24,12 leaves+6 at 0,-154 turn -90
+pansy : posy "Pansy"
+  @3d plants/flowers/pansy
+  n 4  spread 84  high 100  drop 26  of bloom-face
+  bloom r 22
+  big: bloom-face r 28 at 0,-116
+  leaf: rosette n 9 len 62 w 18 span 170
+peony : posy "Peony"
+  @3d plants/flowers/peony
+  leaves foliage-12  spread 100  high 106  drop 34  of bloom-pom
+  bloom petals rose+16 r 34 n 5 m 9
+  leaf: leaf-hand foliage-8 x 7 at 0,-8 size .95 turn -176+i*28
+petunia : posy "Petunia"
+  @3d plants/flowers/petunia
+  n 5  spread 112  high 84  drop 30  of petunia-head
+  top: petunia-head at -4,-108 size 1.25
+  horn: limb 48,-90,5 66,-102,8 86,-114,30 purple flat mirror
+  leaf: rosette n 9 len 66 w 22 span 172
+petunia-head : group
+  with petals purple+4
+  body: oval 21 petals scallop 3,5
+    mark vein: line 0,0 21,0 petals-24 1.6 x 5 turn i*72-54
+  eye: oval 4 cream
+poppy : group "Poppy"
+  @3d plants/flowers/poppy
+  @stand
+  leaf: leaf-jag len 62 w 26 n 7 x 4 at 0,0 turn -170+i*53
+  stem: limb 0,0,6 4,-60,5 -8,-112,4 foliage
+  stem: line 2,-40 26,-74 46,-112 foliage 4
+  bloom: group at -8,-116
+    petal: oval 25,22 red+i*4 x 4 at cos(i*90+45)*16,sin(i*90+45)*14
+      mark blot: oval 11 black at 0-cos(i*90+45)*18,0-sin(i*90+45)*16
+    ring: star 13 12 .6 black
+    heart: oval 7 olive+16
+  pod: group at 47,-118
+    body: blob 0,14 10,4 8,-10 0,-12 both olive+26
+    lid: box 22,6 olive+10 round 2 at 0,-13
+rose : flower-single "Rose"
+  @3d plants/flowers/rose
+  leaves foliage  high 116  wide 6  of bloom-rose
+  bloom r 34
+  twig: group x 3 at 0,-28-i*20 flip if 0
+  spray: rose-spray x 2 at 0,-32-i*42 flip
+  spray2: rose-spray at 0,-60
+  side: line 0,-66 24,-90 40,-112 leaves-6 4
+  bud: bloom-goblet red r 24 w 16 at 40,-108
+  thorn: leaf 11,6 crimson x 4 at 2,-20-i*24 turn -30-odd(i)*120 thick 1.3
+rose-spray : group                                   # a twig with three leaflets, to the right
+  with leaves foliage
+  twig: line 0,0 26,-6 46,-6 leaves-10 3
+  leaf: leaf 24,14 leaves x 3 at 28+odd(i)*16,-6 turn -70+i*70
+sunflower : flower-single "Sunflower"
+  @3d plants/flowers/sunflower
+  high 134  wide 9  of bloom-rays
+  bloom petals yellow-4 disc brown n 18 r 46 w 13 eye 23
+    back: leaf 28,12 amber around 18 by 18,0 first 10 behind thick 1.6
+  leaf: leaf-heart len 52 w 48 stalk 6 x 3 at 0,-24-i*24 turn -170+odd(i)*150
+thistle : posy "Thistle"
+  @3d plants/flowers/thistle
+  leaves foliage+4  spread 96  high 116  drop -14  wide 7  of bloom-thistle
+  leaf: leaf-jag len 66 w 26 n 7 x 4 at 0,-16-i*17 turn -170+odd(i)*160
+bloom-thistle : bloom-fringe                         # a scaly ball with bristles under a purple brush
+  petals magenta-4  leaves foliage+16  r 46  span1 104  cup 19  n 15
+  cup
+    mark scale: mesh leaves-24 7 1.6
+  spine: line 14,0 26,-4 cream 1.8 x 3 at 0,-6-i*10 mirror
+tulip : flower-single "Tulip"
+  @3d plants/flowers/tulip
+  high 104  wide 7  of bloom-cup
+  bloom size 1.2 petals red
+  leaf: leaf-simple len 104 w 32 stalk 0 veins 0 x 2 at 0,0 turn -112+i*44
+wildcarrot : flower-single "Wild carrot"
+  @3d plants/flowers/wildcarrot
+  high 134  leaves foliage+8  of umbel-dome
+  bloom petals white r 56 h 24 n 13 dot 7
+  heart: oval 5 crimson-20 at 0,-164
+  side: line 0,-50 30,-88 52,-108 leaves 3.4
+  nest: oval 15,14 olive+16 at 56,-116
+    mark rib: arc 16,12 170 190 olive-14 2 x 3 at 0,-4+i*7
+  leaf: leaf-pinnate len 62 n 5 leaflet 14 w 6 x 3 at 0,-12-i*28 turn -14-odd(i)*150
+snowdrop : group "Snowdrop"
+  @3d plants/flowers/snowdrop
+  @stand
+  leaf: leaf 84,9 mix(foliage;slate;.4) x 6 at -42+floor(i/2)*42,0 turn -104+odd(i)*28 thick 1.8
+  flower: snowdrop-one x 3 at -42+i*42,0 size 1,1-odd(i+1)*.18
+snowdrop-one : group                                 # a nodding white bell on an arched stalk
+  stem: limb 0,0,5 0,-100,4 8,-124,3.4 24,-118,3 foliage+14
+  cap: oval 5 leaf at 25,-114
+  petal: leaf 40,17 white fat .6 x 3 at 25,-111 turn 124-i*34
+  inner: line 19,-84 25,-90 31,-84 leaf 2.6
+lotus : group "Lotus"
+  @3d plants/flowers/lotus
+  pond: pond at 0,0
+  pad: pad-leaf flat 1 w 34 at -70,2
+  stem: limb 0,0,6 0,-90,6 mix(foliage;teal;.4)+10 x 4 at -60+i*37+floor(i/3)*8,0 size 1,(1-mod(i;2)*-.1-odd(i+1)*.42*not(i)+floor(i/2)*-.05)
+  leaf: pad-leaf w 38 h 17 at -60,-56
+  leaf: pad-leaf w 46 h 19 at 62,-84
+  bloom: bloom-lotus pink+4 r 62 n 5 at -22,-92
+  bud: leaf 42,18 rose+10 at 18,-56 turn -84
+pad-leaf : group                                     # a round floating leaf seen from a little above, with its notch
+  with leaves mix(foliage;teal;.4), w 40, h 15, flat 0
+  body: blob 0,0! w*.3,-h w*.9,-h*.5 w*.9,h*.5 0,h -w*.9,h*.5 -w*.9,-h*.5 -w*.2,-h leaves
+    mark vein: line 0,0 w*cos(i*40+60),h*sin(i*40+60) leaves+18 1.4 x 6
+victoria : group "Victoria water lily"
+  @3d plants/flowers/victoria
+  pond: pond at 0,0 h 44 color teal-10
+  rim: oval 58,17 crimson+6 at -40,-6 size 1.03,1.1
+  pad: pad-leaf foliage+20 w 60 h 15 at -40,-11
+  rim: oval 46,14 crimson+6 at 54,18 size 1.03,1.1
+  pad: pad-leaf foliage+20 w 48 h 12 at 54,14
+  bloom: bloom-lotus white r 40 n 9 at 48,-14
+  heart: bloom-lotus pink r 26 n 5 at 48,-20
+waterlily : group "Water lily"
+  @3d plants/flowers/waterlily
+  pond: pond at 0,6 h 38 color water-14
+  pad: pad-leaf foliage+4 w 44 h 13 at -52,12
+  pad: pad-leaf foliage+4 w 48 h 14 at 48,20
+  pad: pad-leaf foliage+4 w 32 h 9 at 48,-14
+  bloom: bloom-lotus white r 56 n 9 at -4,2
+  heart: bloom-lotus cream r 34 n 5 at -4,-6
+bulrush : group "Bulrush"
+  @3d plants/flowers/bulrush
+  pond: pond at 0,4 h 24
+  leaf: rosette n 9 len 128 w 9 span 90 foliage
+  reed: group x 3 at -26+i*27,2 size 1,1-abs(i-1)*.12
+    stem: line 0,0 0,-184 olive+14 5
+    club: box 18,54 brown round 8 at 0,-138 shaded
+reed : group "Reed"
+  @3d plants/flowers/reed
+  pond: pond at 0,0 h 22
+  stem: reed-stem x 4 at -58+i*38,-2 size 1,1-abs(i-1.4)*.08
+reed-stem : group
+  stem: line 0,0 3,-130 olive+20 5
+  leaf: leaf 46,8 foliage bend -.22 x 2 at 1,-30-i*34 flip turn -34 thick 1.6
+  leaf2: leaf 46,8 foliage+6 bend -.22 x 3 at 1,-12-i*34 turn -34 thick 1.6
+  plume: limb 3,-116,5 2,-142,17 12,-168,21 32,-174,18 48,-154,4 mix(lilac;brown;.35) shaggy 4,30
+    mark strand: line 3,-120 4,-146 14,-168+i*5 32,-176+i*6 48,-156 mix(lilac;brown;.35)+20 1.8 x 3
+sugarcane : group "Sugarcane"
+  @3d plants/flowers/sugarcane
+  @stand
+  cane: group x 5 at -40+i*20,0
+    cane: cane straw-16 len 124-odd(i)*8 w 13 nodes 7
+    top: rosette foliage n 6 len 58 w 9 span 210 bend .3 at 0,-118+odd(i)*8 turn 0
+pineapple : group "Pineapple"
+  @3d plants/flowers/pineapple
+  @stand
+  back: rosette leaves mix(foliage;teal;.3) n 11 len 112 w 13 span 170 bend .08
+  fruit: group at 0,-88
+    tuft: rosette n 7 len 42 w 11 span 100 foliage-6 at 0,-32
+    body: oval 28,37 amber-6 shaded
+      mark net: mesh amber-34 6 2
+  front: rosette leaves mix(foliage;teal;.3)-6 n 6 len 84 w 14 span 190 at 0,2
+strelitzia : group "Bird of paradise flower"
+  @3d plants/flowers/strelitzia
+  @stand
+  with leaves mix(foliage;teal;.35)
+  leaf: leaf-simple leaves len 74 w 34 stalk 0 veins 0 at -26,-94 turn -122
+  leaf: leaf-simple leaves len 86 w 34 stalk 0 veins 0 at 16,-104 turn -58
+  leaf: leaf-simple leaves len 48 w 26 stalk 0 veins 0 at -10,-62 turn -150
+  stem: limb -4,0,7 -14,-60,6 -26,-96,5 leaves
+  stem: limb 0,0,7 8,-60,6 18,-106,5 leaves
+  stem: limb 4,0,8 2,-60,7 10,-92,6 leaves+10
+  sail: leaf 64,15 orange x 4 at 18,-94 turn -104+i*18
+  tongue: leaf 58,11 blue-6 x 2 at 20,-92 turn -36+i*12
+  beak: leaf 92,20 leaves at -2,-94 turn 4 fat .2
+    mark blush: line 4,5 40,7 86,2 rose 6
+
+# ---- in pots
+amaryllis : group "Amaryllis"
+  @3d plants/flowers/amaryllis
+  @stand
+  pot: pot-plant at 0,-46
+  leaf: leaf 64,17 foliage-4 bend .1 x 2 at 0,-70 turn -160 flip
+  leaf: leaf 64,17 foliage-4 bend -.1 at 0,-70 turn -20
+  leaf: leaf 64,17 foliage-4 bend .1 at 0,-70 turn -160
+  stem: limb 0,-70,10 0,-140,9 leaf+10
+  bulb: blob 0,-92 12,-80 26,-60 22,-46 0,-44 both tan+6 shaded
+    mark line: line 0,-92 (i-1)*18,-64 (i-1)*14,-44 tan-20 1.6 x 3
+  bloom: bloom-six crimson r 38 w 24 disc lime eye 5 x 2 at -44+i*88,-142
+  bloom: bloom-six crimson+6 r 46 w 28 disc lime eye 6 at 0,-162
+cactus : group "Cactus"
+  @3d plants/flowers/cactus
+  @stand
+  with color foliage-4
+  pot: pot-plant terracotta at 0,-46
+  arm: cactus-arm color out 34 high 48 w 18 at 16,-84
+  stem: cactus-arm color high 116 w 48 ribs 4 at 0,-52
+  bloom: bloom-six magenta+6 n 9 r 24 w 9 at 0,-168 size 1,.6
+chlorophytum : group "Spider plant"
+  @3d plants/flowers/chlorophytum
+  pot: pot-hung cream-4 at 0,0
+  leaf: leaf 74,10 leaf+4 bend (.5-t)*.7 x 13 at 0,-2 turn -90+(t-.5)*250
+    mark pale: line 0,0 18,(.5-t)*39 37,(.5-t)*52 56,(.5-t)*39 74,0 cream 3.4
+  runner: group x 3 at -36+i*36,4
+    stalk: line 0,0 (i-1)*16,20 (i-1)*22,56-odd(i)*14 cream-24 2.4
+    baby: rosette leaf-6 n 7 len 20 w 6 span 250 at (i-1)*22,58-odd(i)*14
+crassula : group "Jade plant"
+  @3d plants/flowers/crassula
+  @stand
+  pot: pot-plant at 0,-46
+  trunk: limb 0,-46,14 0,-80,11 0,-118,6 olive-10
+  arm: limb 0,-76,8 22,-96,6 42,-104,4 olive-10 mirror
+  tuft: group x 6 at -44+i*18-floor(i/5)*46,-104-sin(i*36)*20-floor(i/5)*34
+    leaf: oval 14,10 foliage+6 x 4 at cos(i*90+30)*13,sin(i*90+30)*8 turn i*50 edge crimson-20
+echeveria : group "Echeveria"
+  @3d plants/flowers/echeveria
+  @stand
+  with leaves mix(foliage;slate;.6)+20
+  pot: pot-plant r 46 high 44 at 0,-44
+  leaf: leaf 74-floor(i/7)*13,24-floor(i/7)*2 leaves+floor(i/7)*5 fat .7 blunt x 28 at 0,-50-floor(i/7)*10 turn -174+mod(i;7)*28+odd(floor(i/7))*6 thick 1.7
+    mark tip: oval 4 rose at 74-floor(i/7)*13,0
+monstera : group "Monstera"
+  @3d plants/flowers/monstera
+  @stand
+  with leaves foliage-14
+  pot: pot-plant cream at 0,-46
+  stem: limb 0,-44,6 (i-1)*26,-84,5 (i-1)*58,-118-odd(i)*30,4 leaves+20 x 3
+  leaf: leaf-monstera at 50,-70 turn 112 size .72 mirror
+  leaf: leaf-monstera at 62,-122 turn 62 size .92 mirror
+  leaf: leaf-monstera leaves-8 at 0,-154
+leaf-monstera : group                                # upright from its stalk (`stalk` long): a round heart with slits to the edge and holes
+  with leaves foliage-14, stalk 0
+  stem: limb 0,8+stalk,4 0,8,3.4 leaves-12 if stalk
+  blade: blob 0,-66! 18,-58 30,-46 10,-36! 36,-42 49,-24 14,-20! 53,-18 55,0 14,-4! 53,6 46,22 12,8! 38,26 18,32 0,12! both leaves
+    mark rib: line 0,14 0,-60 leaves+26 2.6
+    mark vein: line 0,8-i*15 26,0-i*17 leaves+16 1.6 mirror x 4
+    mark hole: oval 4,2.4 leaves-34 x 3 at 13,-12-i*15+3 mirror turn -20
+orchid : group "Moth orchid"
+  @3d plants/flowers/orchid
+  @stand
+  pot: pot-plant cream at 0,-46
+  leaf: leaf 66,28 foliage-8 blunt at 0,-50 turn -170
+  leaf: leaf 66,28 foliage-8 blunt at 0,-50 turn -14
+  stem: limb 0,-46,5 -4,-120,4.4 14,-172,4 56,-186,3 92,-166,2 foliage+6
+  bud: oval 7,8 pink+30 x 3 at 78+i*10,-172+i*9 size 1-i*.18
+  bloom: orchid-bloom x 4 at 72-i*24,-164+i*i*5-i*4 size .68+i*.09
+orchid-bloom : group                                 # two broad round petals over three sepals, a coloured lip
+  with petals white
+  sepal: leaf 30,18 petals-6 blunt around 3 by 0,0 first -90 edge magenta-30 thick 1.6
+  petal: oval 18,15 petals at 14,-6 mirror edge magenta-30 thick 1.6
+    mark vein: line -14,3 0,0 10,-3 pink 1.6
+  lip: blob 0,-4 8,3 6,15 0,11 both magenta
+  eye: oval 3 amber
+pelargonium : group "Geranium"
+  @3d plants/flowers/pelargonium
+  @stand
+  pot: pot-plant at 0,-46
+  leaf: group x 6 at -60+i*24,-66+abs(i-2.5)*4
+    blade: oval 24,19 foliage+4 scallop 3,8
+      mark zone: ring 15,11 mahogany+10 edge none
+  stem: posy n 3 spread 74 high 112 drop 14 of bloom-geranium at 0,-46
+bloom-geranium : group
+  bloom: bloom-tiny red+mod(i;2)*8 white r 9.4 x 11 at cos(i*137.5)*22*sqrt((i+.3)/11),sin(i*137.5)*19*sqrt((i+.3)/11)
+poinsettia : group "Poinsettia"
+  @3d plants/flowers/poinsettia
+  @stand
+  pot: pot-plant at 0,-46
+  leaf: leaf-simple foliage-10 len 72 w 38 x 4 at 0,-54 turn -176+i*57
+  head: poinsettia-head x 2 at -44+i*88,-76 size .82
+  head: poinsettia-head at 0,-96
+poinsettia-head : group
+  outer: leaf 46,20 red-10 around 7 thick 1.7
+    mark rib: line 0,0 46,0 red-26 1.4
+  inner: leaf 32,15 red+4 around 6 thick 1.7
+  eye: oval 4 yellow around 5 by 5,0
+pothos : group "Pothos"
+  @3d plants/flowers/pothos
+  pot: pot-hung at 0,0
+  leaf: pothos-leaf x 7 at 0,-4 turn -172+i*27 size .9
+  trail: trail foliage+8 len 92-abs(i-1.5)*-14 sway (i-1.5)*18 n 6 x 4 at -36+i*24,0
+    leaf
+      mark fleck: leaf 12,6 cream-14 at 7,(odd(i)-.5)*4
+pothos-leaf : group
+  with leaves foliage+8
+  leaf 44,26 leaves fat .35
+    mark fleck: leaf 14,6 cream-14 x 2 at 10+i*8,-4+i*8
+rhipsalis : group "Mistletoe cactus"
+  @3d plants/flowers/rhipsalis
+  pot: pot-hung at 0,0
+  shoot: limb 0,0,5 (i-7.5)*4,-16,5 (i-7.5)*8,4,5 (i-7.5)*8.4,60+rnd(i)*44,4 foliage+10+mod(i;3)*7 x 16 at 0,-4 thick 1.4
+  bloom: oval 4 white x 6 at -56+i*22,62+rnd(i+3)*30 thick 1.2
+rubberplant : group "Rubber plant"
+  @3d plants/flowers/rubberplant
+  @stand
+  with leaves mix(foliage;black;.5)
+  pot: pot-plant slate at 0,-46
+  stem: limb 0,-46,8 0,-180,5 olive
+  blade: rubber-leaf x 3 at 0,-66-i*38 turn -20 size 1-i*.14
+  blade2: rubber-leaf x 3 at 0,-80-i*36 turn -160 size 1-i*.14
+  tip: leaf 30,9 crimson at 0,-176 turn -88
+rubber-leaf : group
+  with leaves mix(foliage;black;.5)
+  leaf 78,40 leaves blunt fat .55 at 4,0
+    mark rib: line 0,0 62,0 leaves+40 2
+    mark shine: leaf 28,7 leaves+22 at 26,-9
+saintpaulia : group "African violet"
+  @3d plants/flowers/saintpaulia
+  @stand
+  pot: pot-plant r 30 high 34 at 0,-34
+  leaf: leaf 60,28 foliage-14 blunt fat .6 x 6 at 0,-40 turn -182+i*36.8
+    mark rib: line 0,0 60,0 foliage+10 2
+  bloom: bloom-round violet yellow r 10 x 10 at (mod(i;4)-1.5)*17+odd(floor(i/4))*8,-54-floor(i/4)*13
+sansevieria : group "Snake plant"
+  @3d plants/flowers/sansevieria
+  @stand
+  pot: pot-plant cream at 0,-46
+  blade: leaf 140-abs(i-3)*18-odd(i)*16,22 yellow-4 fat .45 bend (i-3)*.02 x 7 at -22+i*7.4,-44 turn -90+(i-3)*6
+    mark mid: leaf 134-abs(i-3)*18-odd(i)*16,16 foliage-8 fat .45 bend (i-3)*.02
+    mark band: line 0,-10 5,0 0,10 foliage+22 2 x 8 at 12+i*15,0
+schlumbergera : group "Christmas cactus"
+  @3d plants/flowers/schlumbergera
+  @stand
+  pot: pot-plant at 0,-46
+  arm: joint-arm x 5 at 0,-50 turn -174+i*42
+joint-arm : group                                    # flat links in a chain with a flower at the end
+  link: leaf 24,17 foliage+2 blunt fat .7 teeth 2.4,5 x 4 at i*20-2,0
+  bloom: group at 80,0
+    petal: leaf 24,9 magenta+4 x 5 turn -70+i*35
+    tube: leaf 26,9 rose at 6,0
+    style: line 28,0 44,0 rose 1.8
+spathiphyllum : group "Peace lily"
+  @3d plants/flowers/spathiphyllum
+  @stand
+  pot: pot-plant cream at 0,-46
+  stem: posy n 3 spread 52 high 96 drop -18 of bloom-spathe at 0,-46
+    bloom r 48 w 28 disc cream-14
+  leaf: leaf-simple foliage-10 len 62 w 28 stalk 16 veins 4 x 6 at 0,-48 turn -178+i*35.6
+tradescantia : group "Inch plant"
+  @3d plants/flowers/tradescantia
+  pot: pot-hung at 0,0
+  leaf: leaf 38,15 purple-14 x 7 at 0,-4 turn -170+i*26
+    mark band: line 2,0 34,0 silver_grey 5
+  trail: trail purple-14 len 96-odd(i)*16 sway (i-1)*30 n 6 r 28 w 14 x 3 at -34+i*34,0
+    leaf
+      mark band: line 2,0 24,0 silver_grey 4
+  bloom: bloom-tiny rose white r 7 x 3 at -30+i*28,-34+odd(i)*-10
+zamioculcas : group "ZZ plant"
+  @3d plants/flowers/zamioculcas
+  @stand
+  pot: pot-plant black+10 at 0,-46
+  stem: zz-stem x 7 at 0,-46 turn -78+i*26 size 1,1-abs(i-3)*.05
+zz-stem : group
+  stem: limb 0,0,8 0,-60,5 0,-118,3 olive
+  leaf: leaf 24,12 foliage-18 x 6 at 0,-34-i*14 turn -34 mirror thick 1.7
+  tip: leaf 22,11 foliage-14 at 0,-114 turn -90
+staghorn : group "Staghorn fern"
+  @3d plants/flowers/staghorn
+  cord: line 0,-104 30,-78 bark 2 mirror
+  nail: oval 4 iron at 0,-105
+  board: blob 0,-84 40,-76 56,-20 50,50 0,64 both walnut+8 shaded
+    mark grain walnut-8 4
+  shield: oval 42,34 tan-10 at -6,-22
+    mark vein: line 0,30 40*cos(i*24+190),-34 tan-30 1.8 x 7
+  shield: oval 36,32 olive+16 at 4,-2
+    mark vein: line 0,30 (i-3)*16,-34 olive-8 1.8 x 7
+  horn: antler-leaf x 5 at 0,18 turn 176-i*43
+antler-leaf : group                                  # forking like a stag's horn
+  with leaves mix(foliage;grey;.5)+10
+  poly 0,-8 34,-11 58,-26 88,-24 70,-12 92,-2 68,2 80,18 52,10 32,10 0,8 leaves round 3
+
+# ---- standing on dry or poor ground
+agave : group "Agave"
+  @3d plants/flowers/agave
+  @stand
+  with leaves mix(teal;grey;.55)+4
+  blade: agave-blade x 9 at 0,0 turn -178+(odd(i)*8+(1-2*odd(i))*floor(i/2))*22 size .9+.1*sin(t*180)
+agave-blade : group
+  with leaves olive
+  leaf 104,30 leaves fat .42
+    mark rib: line 0,0 100,0 leaves+20 1.8
+    mark tooth: oval 1.8 mahogany x 8 at 20+floor(i/2)*18,(odd(i)-.5)*(25-floor(i/2)*4) edge none
+    mark tip: box 12,20 mahogany at 102,0
+aloe : group "Aloe vera"
+  @3d plants/flowers/aloe
+  @stand
+  spike: group at 0,-60
+    stem: line 0,0 2,-96 olive+10 4
+    bloom: leaf 24,6 amber-4 x 8 at 2,-34-i*7 turn 116 mirror thick 1.3 size 1-i*.06
+  blade: aloe-blade x 9 at 0,0 turn -178+(odd(i)*8+(1-2*odd(i))*floor(i/2))*22
+aloe-blade : group
+  leaf 92,26 foliage+20 fat .4
+    mark dot: oval 2.6,1.5 cream x 9 at 16+i*7.6,(mod(i;3)-1)*6 edge none
+barrel : group "Barrel cactus"
+  @3d plants/flowers/barrel
+  @stand
+  soil: earth-patch sand-10 w 106
+  body: blob 0,-150 44,-144 76,-90 66,-24 36,0 0,4 both foliage-4 shaded
+    mark rib: line (i-3)*13,-150 (i-3)*25,-76 (i-3)*13,4 foliage-24 2 x 7
+    mark spine: star 13 6 .24 yellow x 42 at (mod(i;6)-2.5)*22+odd(floor(i/6))*11,-130+floor(i/6)*19 thick .8
+  crown: oval 26,9 cream at 0,-144
+  bloom: bloom-tiny yellow amber r 7 x 5 at -20+i*10,-152
+lithops : group "Living stones"
+  @3d plants/flowers/lithops
+  @stand
+  soil: earth-patch sand-20 w 106
+  stone: lithops-one mix(rose;tan;.7) at 44,-10 size .9
+  stone: lithops-one mix(rose;tan;.7) at -44,-10 size .9
+  stone: lithops-one mix(rose;tan;.8) at -74,-4 size .6
+  stone: lithops-one mix(lilac;brown;.45) at 76,-4 size .6
+  stone: lithops-one olive+30 at 0,-2
+  bloom: bloom-rays n 16 r 24 w 6 eye 6 size 1,.6 at 0,-46
+  pebble: oval 5,4 tan-6+mod(i;3)*8 x 15 at -84+i*12,3+odd(i)*4
+lithops-one : group                                  # two fat leaves like a cleft pebble
+  with color tan
+  body: blob -38,-26! -30,-6 0,4 30,-6 38,-26! color-10 shaded
+  top: oval 39,16 color+8 at 0,-28
+    mark patch: oval 11,7 color-26 at 19,0 mirror rough 2,8
+    mark cleft: line -40,-3 0,3 40,-3 color-34 3
+sarracenia : group "Pitcher plant"
+  @3d plants/flowers/sarracenia
+  @stand
+  soil: earth-patch moss
+  pipe: pitcher x 5 at -52+i*26,0 size .9+odd(i)*.1,1-abs(i-2)*.14
+  stem: line 56,0 70,-60 84,-84 78,-92 leaf 3.4
+  bloom: bloom-cup crimson at 86,-64 flipv size .55
+pitcher : group                                      # a trumpet of a leaf with its lid
+  lid: oval 17,13 amber-18 at 0,-158
+  body: blob 0,3! 5,-60 15,-146! both lime+6 shaded
+    mark blush: blob 0,-60 8,-110 18,-150 both ember
+    mark vein: line (i-1)*3,0 (i-1)*8,-150 crimson 2 x 3
+  mouth: oval 15,6 crimson-24 at 0,-146
+rafflesia : group "Rafflesia"
+  @3d plants/flowers/rafflesia
+  @stand
+  with petals mix(crimson;brown;.4)+6
+  vine: limb -100,0,8 -70,-8,8 -30,2,8 bark behind
+  soil: earth-patch w 100
+  petal: oval 38,34 petals x 5 at cos(i*72-54)*50,sin(i*72-54)*34-58 turn 0
+    mark wart: oval 4,3 cream-6 x 7 at -24+mod(i*3;7)*8,-20+i*7
+  cup: oval 38,24 petals+14 at 0,-56
+  mouth: oval 25,13 petals-34 at 0,-58
+    mark dot: oval 2.4 cream x 9 at -18+i*4.6,odd(i)*7-3
+welwitschia : group "Welwitschia"
+  @3d plants/flowers/welwitschia
+  @stand
+  soil: earth-patch sand-6 w 112
+  leaf: limb 0,0,26 34,-26+i*13,24 72,-22+i*16,13 100+odd(i)*16,-8+i*13,2 mix(foliage;olive;.45)+i*8 x 4 at 18,-24 mirror
+    mark dry: box 60,90 tan-6 at 104,0
+    mark split: line 8,0 34,-26+i*13 72,-22+i*16 112,-6+i*13 olive-24 1.6
+  frayed: line 60,-44+i*15 92,-40+i*14 124-odd(i)*10,-24+i*9 tan-14 2.4 x 4 mirror
+  crown: blob 0,-30 20,-40 42,-34 44,-14 0,-6 both bark shaded
+    mark crack: line (i-2)*16,-36 (i-2)*18,-10 bark-20 2 x 5
+  stalk: line -36+i*9,-34 -40+i*10,-52-odd(i)*9 olive 2 x 9
+  cone: oval 5,8 ember+10 x 9 at -40+i*10,-54-odd(i)*9
+trap-stalked : group                                 # a winged leaf stalk, upright, the trap at its end
+  with len 60
+  stalk: leaf len*1.05,17 leaf+8 blunt turn -90
+    mark rib: line 0,0 len,0 leaf-14 1.6
+  trap: trap-leaf at 0,0-len size 1.05

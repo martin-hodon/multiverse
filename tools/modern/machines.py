@@ -8,7 +8,7 @@ glazed operator's cab: posts, roof, glass all round, a painted sill, a door's fr
 The helpers (`ram`, `cab`, `lattice_mast`, `lattice_jib`) are the machines' recurring sub-assemblies: a hydraulic
 cylinder, the cab component placed by its box, a lattice truss."""
 import math
-from kit import item, box, rod, lathe, loft, sphere, ring, sweep, plate, use, write, across, arc, hole, ram, region, cr_at, loft_z, arches, body_arches, arch_gap, pan, steer, steer_in, hinge, piece, cut
+from kit import slide, item, box, rod, lathe, loft, sphere, ring, sweep, plate, use, write, across, arc, hole, ram, region, cr_at, loft_z, arches, body_arches, arch_gap, pan, steer, steer_in, hinge, piece, cut
 
 C = "modern/components/"
 
@@ -320,22 +320,35 @@ def forklift():
         box("slat", "dark", [0.05, 0.04, 1.0], [0, 2.17, 0], along={"n": 9, "from": [-1.05, 0, 0], "to": [0.1, 0, 0]}),
         use("lampF", C + "lamp", [0.18, 2.1, 0.52], {"shape": "round", "r": 0.06}, {"lens": "lamp", "bezel": "dark"}, mirror="z"),
         sphere("beacon", "amber", 0.06, [-0.95, 2.24, 0], sides=8),
-        # (the mast: the outer channels from the front axle, the inner pair inside them, crossheads; the lift cylinder
-        #  behind; two tilt cylinders from the frame)
-        box("outer", "mast", [0.1, 2.0, 0.12], [0.72, 1.05, 0.38], mirror="z"),
-        box("inner", "mast", [0.08, 1.95, 0.08], [0.76, 1.08, 0.29], mirror="z"),
-        box("crossTop", "mast", [0.1, 0.1, 0.88], [0.72, 2.0, 0]),
-        box("crossMid", "mast", [0.08, 0.08, 0.8], [0.72, 1.0, 0]),
-        *ram("liftRam", [0.68, 0.3, 0], [0.68, 1.95, 0], 0.05, barrel="mast", frac=0.6),
+        # (THE MAST, 2026-12-22: it LIFTS -- two `slide`s `by: "lift"`, 0..1, so a static build, lift 0, stands as it
+        #  always did. The outer channels stand on the front axle with their ties at the BACK (x .62), out of the way of
+        #  the inner pair, which run up inside them half as far as the forks (`innerMast`, 1.5 m: a two-stage mast's
+        #  inner stage is driven by the lift cylinder, the carriage by the chains over the sheaves at its head, twice as
+        #  far); the cylinder's barrel is fixed, its rod and the chains ride up with the inner stage; the fork carriage,
+        #  its backrest and the forks go up 3.0 m (`carriage`). driving.js turns it: R / F raise and lower the forks)
+        box("outer", "mast", [0.12, 2.0, 0.12], [0.72, 1.05, 0.38], mirror="z"),
+        box("crossTop", "mast", [0.08, 0.1, 0.88], [0.62, 1.86, 0]),
+        box("crossMid", "mast", [0.08, 0.08, 0.88], [0.62, 1.0, 0]),
+        box("crossLow", "mast", [0.08, 0.08, 0.88], [0.62, 0.25, 0]),
+        rod("liftRamBarrel", "mast", 0.05, [0.53, 0.3, 0], [0.53, 1.85, 0], 10),
+        slide("innerMast", [0, 1.5, 0], [
+            box("inner", "mast", [0.08, 1.95, 0.08], [0.74, 1.08, 0.27], mirror="z"),
+            box("innerTop", "mast", [0.08, 0.08, 0.62], [0.74, 2.0, 0]),
+            box("ramHead", "mast", [0.22, 0.06, 0.1], [0.635, 1.98, 0]),
+            rod("liftRamRod", "chrome", 0.028, [0.53, 0.35, 0], [0.53, 1.95, 0], 8),
+            rod("sheave", "dark", 0.05, [0.82, 2.0, 0.06], [0.82, 2.0, 0.18], 10, mirror="z"),
+            rod("chain", "dark", 0.012, [0.86, 0.62, 0.12], [0.86, 1.97, 0.12], 4, mirror="z"),
+        ], by="lift"),
         *ram("tiltRam", [0.35, 0.8, 0.45], [0.68, 1.1, 0.45], 0.04, barrel="mast", mirror="z"),
-        rod("chain", "dark", 0.012, [0.85, 0.6, 0.12], [0.8, 1.95, 0.12], 4, mirror="z"),
         # (the fork carriage, its backrest grille and the two L-shaped forks)
-        box("carriage", "mast", [0.06, 0.45, 1.05], [0.88, 0.38, 0]),
-        box("backrestFrame", "mast", [0.04, 0.05, 1.05], [[0.88, 0.62, 0], [0.88, 1.22, 0]]),
-        box("backrestBar", "mast", [0.03, 0.62, 0.03], [0.88, 0.92, 0], along={"n": 8, "from": [0, 0, -0.5], "to": [0, 0, 0.5]}),
-        box("forkShank", "fork", [0.045, 0.55, 0.12], [0.94, 0.33, 0.3], mirror="z"),
-        box("forkBlade", "fork", [1.07, 0.045, 0.12], [1.47, 0.08, 0.3], mirror="z"),
-        sphere("forkHeel", "fork", 0.05, [0.94, 0.08, 0.3], mirror="z", sides=8),
+        slide("carriage", [0, 3.0, 0], [
+            box("carriage", "mast", [0.06, 0.45, 1.05], [0.88, 0.38, 0]),
+            box("backrestFrame", "mast", [0.04, 0.05, 1.05], [[0.88, 0.62, 0], [0.88, 1.22, 0]]),
+            box("backrestBar", "mast", [0.03, 0.62, 0.03], [0.88, 0.92, 0], along={"n": 8, "from": [0, 0, -0.5], "to": [0, 0, 0.5]}),
+            box("forkShank", "fork", [0.045, 0.55, 0.12], [0.94, 0.33, 0.3], mirror="z"),
+            box("forkBlade", "fork", [1.07, 0.045, 0.12], [1.47, 0.08, 0.3], mirror="z"),
+            sphere("forkHeel", "fork", 0.05, [0.94, 0.08, 0.3], mirror="z", sides=8),
+        ], by="lift"),
         use("tail", C + "lamp", [-1.63, 0.95, 0.4, 180, 0, 0], {"shape": "square", "r": 0.05, "h": 0.07}, {"lens": "lamp-red", "bezel": "dark"}, mirror="z"),
         # (the LPG bottle lying across behind the seat on its cradle, and the step up on the left)
         rod("lpg", "lpg", 0.15, [-1.3, 1.42, -0.4], [-1.3, 1.42, 0.4], 12),
@@ -347,7 +360,7 @@ def forklift():
         "a 2.5 t counterbalanced forklift: 1.6 m wheelbase, 1.15 m wide; drive wheels in front, steered wheels under the rounded counterweight; the seat under the overhead guard 2.15 m up; the two-stage mast 2.0 m lowered with its lift and tilt cylinders, the fork carriage, the load backrest and two 1.07 m forks",
         {"paint": {"pick": ["paint-orange", "paint-yellow", "paint-red", "paint-green"]}, "mast": "#2c2c2e", "dark": "#232324", "fork": "#3a3a3a", "lpg": "#c9ccd0", "tyre": "rubber", "rim": "plastic-black",
          "glass": "glass", "chrome": "chrome", "amber": "lamp-amber", "well": "#141416"}, parts,
-        params={"steer": 0}, markers=[{"role": "seat", "at": [-0.55, 1.2, 0], "data": {"face": 0}}], era="1960-2030")
+        params={"steer": 0, "lift": 0}, markers=[{"role": "seat", "at": [-0.55, 1.2, 0], "data": {"face": 0}}], era="1960-2030")
 
 
 def tower_crane():

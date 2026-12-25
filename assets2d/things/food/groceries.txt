@@ -1,0 +1,302 @@
+# GROCERIES in their wrappings: packet, bag-stood, pouch, can, bottle, jar; what is inside is painted on them and lies in front
+breakfast-muesli : bag-stood "Muesli"
+  @note kraft-paper stand-up pouch with a window of oats and raisins, a few oats spilled
+  color card  w 54
+  window: box 66,60 cream round 10 at 0,-62
+    mark oat: oval 7,4.6 straw+mod(i;3)*8 x 24 at -26+mod(i;5)*13,-22+floor(i/5)*11 turn i*47 edge brown thick 1.2
+    mark raisin: oval 4.4,3.4 purple-24 x 7 at -24+i*8,-18+mod(i*5;7)*6 edge none
+  band: box 66,8 red at 0,-16 edge none
+  oat: oval 7,4.6 straw x 4 at 44+i*12,1-odd(i)*6 turn i*50 thick 1.3
+cereal-box : packet "Cereal box"
+  @note tall 3/4 box, yellow, a bowl of flakes as its picture, no text
+  @stand
+  color yellow  band red  w 84  high 136
+  front
+    mark foot: box 100,20 red at 0,62
+    mark field: oval 40,36 blue+8 at 0,4
+  flake: oval 8,6 amber x 7 at -21+mod(i;4)*14+floor(i/4)*7,-74-floor(i/4)*9 turn i*40 thick 1.4
+  berry: oval 4.6 crimson at 14,-94
+  bowl: sector 30 180 0 white at 0,-72 size 1,.8
+coffee-pack : packet "Coffee"
+  @note hard vacuum brick of ground coffee, dark brown with a gold band, beans in front
+  @stand
+  color chocolate  band gold  w 74  high 122
+  bean: bit-coffee at 0,-90 size .8 turn -30
+  bean: bit-coffee x 4 at 48+mod(i;2)*20,-8-floor(i/2)*15 turn i*50 size .66
+  bean: bit-coffee at -44,-4 size .6
+crisps : pouch "Crisps"
+  @note puffy yellow bag with crimped seals and a chip picture, a few chips in front
+  color yellow  seal red
+  body
+    mark top: box 140,30 red at 0,-116
+    mark foot: blob -80,-28 -30,-38 20,-24 80,-34 80,10 -80,10 red
+  chip: crisp-one at -16,-74
+  chip: crisp-one at 16,-78 turn 20
+  chip: crisp-one at 2,-56 turn -10
+  chip: crisp-one x 3 at -50+i*44,2-odd(i)*-2 turn i*30-20 size .8
+crisp-one : group
+  oval 20,13 butter-8 turn -8
+    mark curl: line -13,2 0,-4 13,1 butter-26 1.8
+dish-soap : group "Washing-up liquid"
+  @note green squeeze bottle with a push-pull cap, soap bubbles round it
+  @stand
+  with color green
+  nozzle: poly 7,-150 9,-128 both white round 2
+  cap: box 26,14 white-6 round 2 at 0,-124
+  body: blob 16,-118! 40,-104 34,-62 40,-28 34,0! both color+10 shaded
+    mark label: box 100,44 lime+36 at 0,-44
+    mark shine: line -24,-100 -22,-10 white 6 fade .25
+  apple: fruit-round lemon-10 r 13 at 0,-42
+    no stalk
+  bubble: oval 6+mod(i*5;4)*2 sky+24 x 7 at (odd(i)*2-1)*(54+mod(i;3)*9),-86-i*9 fade .64 shine
+flour-bag : bag-stood "Flour"
+  @note paper bag of flour, top folded over into a flap, red bands, ears of wheat
+  color paper  w 48
+  flap: poly -45,-128 45,-128 45,-104 30,-100 10,-106 -12,-99 -30,-105 -45,-100 color+6
+  no fold
+  side: poly 43,-128 48,0 62,-8 56,-136 color-14 behind
+  body
+    mark band: box 120,12 red at 0,-88
+    mark foot: box 120,20 red at 0,-10
+    mark field: oval 28,28 straw+16 at 0,-50
+  ear: ear-grain amber-6 n 5 len 34 halm 14 w 7 size .9 x 2 at 0,-30 turn -22+i*44
+    no blade
+  heap: blob 40,2! 60,-10 84,2! white
+frozen-peas : pouch "Frozen peas"
+  @note frosty pale blue bag of green peas, a pod as its picture
+  color ice+4  seal foliage-6
+  body
+    mark top: box 140,28 foliage-6 at 0,-116
+    mark star: star 7 4 .24 white x 8 at -40+mod(i*3;8)*12,-100+mod(i;4)*22 edge none
+  pod: limb -36,-52,10 -8,-66,24 20,-84,18 38,-98,5 foliage
+  pea: oval 7.6 foliage+26 x 5 at -23+i*12,-59-i*8 shine
+  loose: oval 7 foliage+20 x 6 at -32+i*13,-30+odd(i)*11 shine
+frozen-pizza : packet "Frozen pizza"
+  @note thin square box standing up, deep red with frost, a round pizza as its picture
+  @stand
+  color crimson  band navy  w 126  high 124
+  front
+    mark foot: box 140,14 navy at 0,56
+  crust1: oval 45 crust+10 at 0,-60
+  sauce: oval 38 ember+4 at 0,-60 edge none
+  salami: oval 8 crimson x 7 at cos(i*60)*24*min(1;6-i),sin(i*60)*24*min(1;6-i)-60 thick 1.4
+  cheese1: oval 5,3 cream x 9 at cos(i*40+20)*(14+odd(i)*16),sin(i*40+20)*(14+odd(i)*16)-60 turn i*40 edge none
+  leaf: leaf 9,5 leaf x 4 at cos(i*90+50)*14,sin(i*90+50)*14-60 turn i*80 thick 1
+  frost: star 8 4 .24 white x 6 at -52+mod(i*3;7)*17,-104+mod(i*4;7)*15 edge none
+honey-jar : group "Honey"
+  @note hexagonal jar of golden honey, a wooden honey dipper leaning on it
+  @stand
+  with color honey
+  side: poly -52,-96! -34,-104 34,-104 52,-96 52,-2 34,4 -34,4 -52,-2 color-10
+  mid: box 68,108 color+10 at 0,-50
+    mark shine: box 9,120 white at -22,0 fade .25
+  label: box 70,44 cream at 0,-48
+    mark cell: ngon 9 6 amber x 5 at -16+mod(i;3)*16+floor(i/3)*8,-7+floor(i/3)*14 edge honey-30 thick 1.6
+  lid: poly 55,-102 55,-120 38,-126 both brown+10
+    mark edge: line -60,-114 60,-114 brown-6 2
+  stick: limb 58,-92,8 74,-34,8 brown+14
+  dip: oval 14,7 honey-4 x 4 at 74+i*2,-36+i*9 turn -14
+  pool: oval 22,5 honey at 82,2
+jam-jar : jar "Jam"
+  @note squat jar of red jam, a gingham cloth over the lid tied with a string, strawberry label
+  @stand
+  fill crimson
+  body
+    fill at 0,-36
+  no lid neck
+  label: oval 24,20 cream at 0,-44 thick 1.6
+  berry: strawberry-red size .62 at 0,-43
+  cloth: blob -50,-82! -36,-106 0,-124 36,-106 50,-82! 40,-88 30,-78 18,-88 6,-78 -6,-88 -18,-78 -30,-88 -40,-80 red+10
+    mark checks white 9 .7
+  string: line -36,-98 0,-93 36,-98 tan 5
+  bow: line 34,-98 44,-88 40,-74 tan 3.4
+ketchup : group "Ketchup"
+  @note red squeeze bottle standing upside down on its white flip cap, tomato on a cream label
+  @stand
+  with color red+2
+  cap: poly 17,-34 21,0 both white round 3 shaded
+  body: blob 22,-142! 34,-134 36,-90 34,-66 18,-34! both color shaded
+    mark shine: line -24,-128 -26,-70 white 6 fade .25
+  top: oval 21,6 color+10 at 0,-142
+  label: oval 26 cream at 0,-88 thick 1.6
+  tomato: tomato-one size .24 at 0,-85
+kitchen-roll : lying "Kitchen roll"
+  @note two rolls of white paper towel, embossed and with a blue print, cores showing
+  roll: paper-roll at 36,-10
+  roll: paper-roll at -28,4 size 1,.94
+paper-roll : can                                     # paper towels on a tube
+  with color white, lid white, w 40, high 126, rim 11
+  body
+    mark row: arc 40,8 180 0 grey+40 1.8 x 5 at 0,-108+i*24
+    mark print: ngon 5 4 sky-6 x 12 at -26+mod(i;4)*17,-92+floor(i/4)*34 edge none
+  core: oval 14,4.4 brown at 0,-126 thick 1.4
+nappies : group "Nappies"
+  @note soft plastic pack of nappies, pale blue, a nappy picture, a handle slot on top
+  @stand
+  with color sky-4
+  body: blob -70,0! -72,-60 -66,-112 -40,-120 40,-120 66,-112 72,-60 70,0! color shaded
+    mark crease: line -48+i*32,-116 -52+i*35,0 color-10 3 x 4
+    mark foot: box 160,20 blue at 0,-4
+  handle: box 48,15 blue+8 round 7 at 0,-102
+  field: oval 40,34 cream+10 at 0,-48
+  nappy: blob 30,-66! 30,-54 16,-46 8,-26! both white
+  tape: box 14,9 amber round 2 at 27,-64 mirror
+  star: star 7 5 .46 yellow+16 x 4 at -50+mod(i;2)*100,-80+floor(i/2)*46 edge none
+noodles : tub "Instant noodles"
+  @note orange cup-noodle pot, foil lid peeled back over wavy noodles, a noodle bowl with chopsticks on the label, steam
+  @stand
+  color orange  fill butter-6  w 48  high 104
+  lid: blob -30,-114! -32,-144 -10,-158 24,-152 40,-128 36,-110! silver behind
+    mark patch: box 40,20 ember round 8 at 2,-134
+  noodle: line -34+i*8,-106 -28+i*8,-111 -20+i*8,-104 -12+i*8,-109 amber 3 x 6
+  body
+    mark band: box 120,34 white at 0,-60
+  bowl: sector 17 180 0 crimson at 0,-60 size 1,.8
+  worm: line -13,-62 -7,-68 0,-62 7,-68 13,-62 amber 3.4
+  stick: line 4,-62 30,-78 brown 2.4
+  steam: steam grey+34 at 60,-108 size .9
+olive-oil : bottle "Olive oil"
+  @note tall slender dark green glass bottle of golden oil, olive sprig label, gold cap
+  @stand
+  glass foliage-20  drink olive+20  label cream  cap gold  w 27
+  twig: line -10,-36 0,-50 12,-64 olive 2.4
+  leaf: leaf 14,6 leaf x 4 at -4+odd(i)*8,-44-i*5 turn -20-odd(i)*130 thick 1.2
+  olive: oval 6,7.6 olive-10 x 2 at -6+i*15,-38-i*6 shine
+pasta : group "Pasta"
+  @note clear bag of penne with a blue header, a few spaghetti lying in front
+  @stand
+  with color ice
+  body: blob -52,-108! -48,-50 -54,0! 54,0! 48,-50 52,-108! color shaded
+    mark penne: penne x 14 at -38+mod(i;4)*26+odd(floor(i/4))*8,-90+floor(i/4)*25 turn i*53
+    mark band: box 130,26 blue at 0,-44
+  head: box 118,18 blue round 2 at 0,-114
+  hole: oval 4 white at 0,-114 thick 1.4
+  wheat: ear-grain amber n 5 len 26 halm 0 w 7 at -12,-44 turn 90 size .8
+    no blade halm
+  spaghetto: limb -84,2+i*2,4 14,-8+i*3,4 straw-6 x 4 thick 1.3
+penne : group
+  tube: box 30,12 amber+4
+    mark rib: line -16,(i-.5)*5 16,(i-.5)*5 amber-20 1.2 x 2
+  end: oval 3.4,6 amber-24 at 15,0 thick 1.3
+pet-food : group "Pet food"
+  @note a bag of kibble with a paw mark and a low tin of pet food in front, kibble bits
+  @stand
+  bag: bag-stood orange-6 orange-20 w 48 high 142 at 26,-8
+    body
+      mark band: box 120,12 yellow at 0,-24
+  badge: badge at 32,-84
+  paw: paw-print brown at 32,-82
+  tin: can blue w 32 high 50 rim 8 at -42,0
+  paw2: paw-print white at -42,-22 size .56
+  bit: ngon 6 6 brown x 6 at 30+i*11,2-odd(i)*8 thick 1.3
+rice-bag : group "Rice"
+  @note cloth sack of rice tied with a string, a deep green label with a bowl of rice, grains spilling in front
+  @stand
+  with color cream
+  tuft: blob -10,-122! -28,-140 -10,-136 0,-144 12,-136 28,-140 10,-122! color+8
+  body: blob 8,-122! 40,-110 60,-70 60,-20 56,0! both color shaded
+    mark line: box 140,6 foliage at 0,-88
+    mark line: box 140,6 foliage at 0,-8
+  tie: limb -16,-120,7 0,-117,8 16,-120,7 brown
+  label: box 88,58 foliage-12 round 4 at 0,-48
+  rice: blob 24,-48! 14,-62 0,-66 both white
+  bowl: sector 24 180 0 white at 0,-50 size 1,.8
+  grain: oval 6,3 white x 9 at 24+i*7,2-odd(i)*6+floor(i/6)*2 turn i*50 thick 1.3
+salt-pack : can "Salt"
+  @note round salt canister, white with a navy top band and a metal pouring spout, a salt shaker and a heap of grains on its label
+  color white  lid navy+10  w 40  high 128
+  body
+    mark top: box 100,40 navy at 0,-118
+    mark foot: box 100,16 navy at 0,0
+  spout: poly 4,-128 14,-140 32,-144 24,-128 silver
+  field: oval 28,34 sky+30 at 0,-56 edge none
+  shaker: poly 9,-66 15,-40 both white
+  cap: sector 11 180 180 grey at 0,-66
+  heap: blob -26,-28! -8,-38 8,-38 26,-28! white
+  grain: oval 1.6 navy x 4 at -24+i*5,-88+odd(i)*7 edge none
+shampoo : group "Shampoo"
+  @note violet pump bottle with a white pump head and nozzle
+  @stand
+  with color violet-6
+  head: limb -12,-150,11 8,-151,12 34,-142,8 white flat
+  tube: box 9,28 silver at 0,-134
+  collar: box 30,14 white-6 round 2 at 0,-116
+  top: oval 38,8 color+16 at 0,-104
+  body: blob 39,-104! 41,-50 37,0! both color shaded under collar
+    mark shine: line -28,-94 -28,-10 white 6 fade .16
+  field: oval 25,32 lilac+34 at 0,-50 edge none
+  leaf: leaf 38,18 lilac at -4,-32 turn -104
+  leaf: leaf 32,15 lime+16 at 6,-28 turn -66
+spice-jars : lying "Spices"
+  @note three small glass spice jars, red paprika, yellow curry and brown cinnamon, black lids
+  jar: spice-jar red-6 at -44,0 size .84
+  jar: spice-jar brown at 46,0 size .84
+  jar: spice-jar amber at 0,2
+spice-jar : can
+  with color red, lid black, w 32, high 104, rim 8
+  body
+    mark label: box 90,32 cream at 0,-48
+    mark dot: oval 8 color at 0,-48
+    mark top: box 90,26 glass at 0,-98
+  cap: blob 34,-128! 34,-104! 0,-96 both lid
+    mark rib: line -32+i*7,-124 -32+i*7,-94 lid+16 1.6 x 10
+  top at 0,-128 size 1.06
+  inner at 0,-128
+sugar-pack : packet "Sugar"
+  @note small white box of sugar cubes, pink band, cubes stacked in front
+  @stand
+  color white  band rose  w 96  high 104  deep 26
+  front
+    mark foot: box 110,14 rose at 0,48
+  side
+    mark band: box 40,34 crimson+10 at 60,-96
+  cube: slab white w 72 h 72 deep 36 x 3 at -12+mod(i;2)*22-floor(i/2)*-11-1.6,-30-floor(i/2)*19 size 0.228
+  cube: slab white w 72 h 72 deep 36 x 3 at 62+mod(i;2)*22-floor(i/2)*-11-1.6,2-floor(i/2)*19 size 0.228
+tea-box : packet "Tea"
+  @note low green box of tea bags, a bag hangs over the front on its string
+  @stand
+  color foliage+4  band butter  w 124  high 88  deep 40
+  front
+    mark foot: box 140,12 butter at 0,40
+  field: oval 25,22 cream at -28,-42
+  leaf: leaf 28,15 foliage-20 at -38,-30 turn -50
+  leaf: leaf 24,12 foliage+10 at -28,-32 turn -20
+  string: line 32,-56 30,-86 32,-96 48,-98 cream 2
+  tag: box 16,12 red round 2 at 56,-99
+  bag: box 24,36 tan+20 round 4 at 32,-38
+    mark tea: oval 7 brown+14 at 0,5 edge none
+tinned-fish : group "Tinned fish"
+  @note flat oblong tin opened, lid rolled back on its key, sardines in oil
+  @stand
+  lid: blob 58,-46! 60,-90 40,-102 0,-104 both red+16
+    mark shine: line -50,-60 -30,-98 white 8 fade .16
+  fish: fish-far butter at 0,-76 size 1.8 flip
+  key: line 40,-46 84,-56 silver 6
+  eye: ring 8,3 silver at 86,-57
+  under: box 176,58 steel-16 round 24 at 0,-6
+  rim: box 176,58 silver round 24 at 0,-18
+  oil: box 156,44 amber round 16 at 0,-18
+  sardine: fish-in-tin x 3 at 0,-30+i*12 size 1-2*odd(i),1
+fish-in-tin : group
+  tail: poly -48,0 -70,-11 -64,0 -70,11 slate+14
+  body: leaf 112,24 mix(steel;slate;.4) at -56,0 fat .6
+    mark back: line 8,4 50,9 100,4 steel+26 4
+  eye: oval 3 black at 42,-1 edge none
+tinned-tomatoes : can "Tinned tomatoes"
+  @note short wide tin with a green label of chopped tomatoes, ring pull; unlike the tall red tin can
+  color foliage-4  w 54  high 100  rim 14
+  body
+    mark band: box 130,12 cream at 0,-82
+    mark band: box 130,12 cream at 0,-8
+  tomato: tomato-one red+4 size .34 at -8,-44
+  piece: sector 18 120 0 red+6 at 20,-46 turn -30
+  pull: ring 9,5 silver at 14,-101 size 1.3,.6
+washing-powder : packet "Washing powder"
+  @note big blue box with a carry handle on top, bubbles and a shirt
+  @stand
+  color blue+8  band blue+8  w 116  high 128  deep 28
+  front
+    mark foot: blob -70,28 -30,22 10,32 60,24 70,80 -70,80 yellow
+  shirt: poly 10,-108 24,-104 40,-86 28,-74 20,-80 20,-40 both white round 2
+  bubble: oval 7+odd(i)*3 sky+24 x 6 at (odd(i)*2-1)*(44-floor(i/2)*2),-98+i*10 shine
+  handle: limb -22,-130,12 -16,-156,12 12,-166,12 40,-156,12 46,-130,12 white flat

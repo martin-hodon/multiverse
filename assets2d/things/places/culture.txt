@@ -1,0 +1,316 @@
+# PLACES OF ART, GAMES AND NEWS: halls, stages, grounds, studios.
+
+# ---- museums
+museum : columned "Museum"
+  roofs verdigris
+  banner: box 16,46 crimson at 81,-34 mirror
+  mark face: oval 5 cream at 81,-40 mirror
+gallery : room "Gallery"
+  paint cream+20 boards oak+10
+  painting: framed-painting at -62,-36 size .5
+  painting: portrait at 14,-34 size .42
+  painting: painting-abstract at 78,-34 size .42
+  rope: line -96,56 -62,68 -28,56 6,68 40,56 crimson 3
+  post: limb 0,0 0,26 brass 4 x 3 at -96+i*68,54
+  bench: box 70,8 walnut at 62,76
+  leg: box 5,16 walnut-10 at 38+i*48,86 x 2
+exhibition : room "Exhibition"
+  paint sky+40 boards grey+20 joints 0
+  painting: framed-painting at -72,-44 size .44
+  painting: painting-abstract at 78,-44 size .44
+  plinth: box 34,40 white at 4,40
+  vase: amphora at 4,24 size 0.351
+    no sand
+  glass: box 44,58 glass at 4,-8 edge sky-20 fade .12
+  viewer: person size .52 cloth teal skin skin5 hairs hair_black at -64,88
+    head: head-back at 0,-151
+    hair: hair-back hair_black at 0,-151
+  viewer: person size .52 cloth rose skin skin1 hairs hair_blond at 66,88
+    head: head-back at 0,-151
+    hair: hair-back hair_blond at 0,-151
+painting-abstract : picture-frame
+  frames walnut w 100 h 100
+  field: box 100,100 amber
+  disc: oval 26 red at -16,-14
+  bar: box 30,56 navy at 24,14
+
+# ---- the theatre
+theatre : columned "Theatre"
+  wide 200 high 84 wall rose+45
+  masks: theatre-masks at 0,-104 size .22
+  poster: box 18,34 mix(violet;amber;i) x 2 at -58+i*116,-30
+stage : stage-scene "Stage"
+  light: light-beam at -34,0 turn -8
+  light: light-beam at 34,0 turn 8
+stage-set : stage-scene "Backdrop"                   # a painted forest and castle behind the boards
+  back_c sky
+  hill: hill lime at -30,38 size 1.2 under floor
+  castle: castle-small at 40,38 size .8 under floor
+  tree: tree-fir x 3 at -76+i*26,40 size 1 under floor
+play : stage-scene "Play"
+  hill: hill forest at 0,38 size 1.4 under floor
+  moon: oval 11 moon at 46,-46 under floor
+  man: actor at -36,82 size .5
+  woman: actress at 40,82 size .5
+performance : stage-scene "Performance"
+  light: light-beam at 0,0
+  who: singer-woman at 0,84 size .56
+  crowd: listeners at 0,112 size .8
+theatre-hall : stage-scene "Auditorium"
+  floor: poly -110,-6 110,-6 130,110 -130,110 crimson-30 edge none
+  front: box 150,12 oak at 0,-2
+  no joint
+  row: seat-row x 4 at 0,34+i*24 size .7+i*.12
+podium : group "Platform"
+  @stand
+  side: box 190,34 walnut at 0,-17
+    mark planks walnut-20 9
+  top: poly 78,-58 95,-34 both oak
+  stair: box 40,34-i*11 walnut+12 x 3 at 112+i*13,-17+i*5.5
+  mic: mic-stand at 0,-44 size .9
+audience-hall : view "Audience"
+  frame: box 240,200 navy round 22
+  row: listeners x 4 at -8+odd(i)*18,-24+i*40 size .7+i*.14 start_ i*7
+concert : stage-scene "Concert"
+  light: light-beam at -60,0 turn -10
+  light: light-beam at 60,0 turn 10
+  riser: box 74,16 iron at 62,52
+  drums: drum-kit at 62,46 size .42
+  left: rock-guitarist at -62,64 size .56
+  middle: singer at -2,66 size .56
+    no note
+  crowd: listeners at 0,120 size 1
+  arm: limb 0,0 6,-30 skin3 9 x 4 at -84+i*52,112
+orchestra : stage-scene "Orchestra"
+  back_c wine
+  row: group
+    player: violinist-far x 3 at -56+i*56,54 size .4 skin mix(skin1;skin5;rnd(i+3)) hairs mix(hair_blond;hair_black;t)
+  row: group
+    player: cellist-far x 4 at -80+i*36+floor(i/2)*52,92 size .44 skin mix(skin1;skin5;rnd(i+8)) hairs mix(hair_black;hair_red;rnd(i+5))
+  leader: person size .5 cloth black lower black skin skin1 at 0,118
+    head: head-back at 0,-151
+    hair: hair-back hair_grey at 0,-151
+    arm-l raise 112 bend -20
+    arm-r raise 118 bend -24
+      hand.baton: limb 0,2,3 0,44,1.6 white
+circus : scene "Circus"
+  tent: poly 0,-68 88,2 80,56 both red
+    mark stripes cream 7
+  wall: box 160,46 red+10 at 0,42
+    mark stripes cream 9
+  edge: box 184,12 amber at 0,8 scallop 5,18
+  gate: poly 0,12 22,64 both night
+  flap: poly 0,12 22,64 34,64 cream mirror
+  pole: line 0,-88 0,-66 ink 3
+  flag: poly 0,-90 26,-82 0,-74 sky
+  ball: oval 9 mix(red;blue;t) x 2 at -90+i*180,84
+cinema : room "Cinema"
+  paint night boards night-10 joints 0
+  no skirting
+  screen: box 190,96 white at 0,-34
+  film: landscape at 0,-34 size 1.2,.82
+  row: listeners at 0,74 size .82
+  row: listeners at 10,112 size 1 start_ 9
+
+# ---- grounds of sport
+stadium : group "Stadium"
+  bowl: oval 116,74 concrete
+  stand: oval 108,67 navy
+    mark people: speckle skin2 260 2
+  edge: oval 74,42 concrete+14
+  track: oval 70,38 roof_tile+10
+  field: box 88,42 grass round 5
+    mark stripes grass-10 6
+  half: line 0,-21 0,21 white 1.6
+  circle: ring 8,7 white edge none
+  mast: limb 100,-40 104,-92 steel 4 mirror
+  lamp: box 26,14 white at 104,-96 round 2 mirror
+stand : scene "Stand"
+  earth concrete horizon 70
+  roof: poly -110,-76 110,-88 110,-72 -100,-62 red
+  post: limb 0,0 0,140 steel 5 x 3 at -90+i*90,-70 
+  row: box 240,34 concrete+10 x 4 at 0,-14+i*30
+  fan: audience-front x 24 at -106+mod(i;8)*30,-6+floor(i/8)*30 k i
+audience-front : group                               # a spectator facing us, sitting
+  with k 0
+  body: blob 0,-14 9,-12 12,4! both mix(red;navy;rnd(k*2+1))
+  head: oval 6.4,7.4 mix(skin1;skin5;rnd(k+3)) at 0,-20
+  hair: sector 7.4 180 180 mix(hair_black;hair_blond;rnd(k+8)) at 0,-21
+sports-hall : room "Sports hall"
+  paint sky+40 boards pine joints 0
+  bar: box 4,86 pine-14 x 7 at -106+i*9,-6 thick 1.2
+  rung: line -108,-40+i*14 -50,-40+i*14 pine-20 3 x 6
+  hoop: basket-hoop at 72,40 size 1.1
+  window: window-big at -4,-58 size .6
+  ring: line -20,-100 -20,-14 ink 1.6
+  ring: line 6,-100 6,-14 ink 1.6
+  hold: ring 7,4.6 pine at -20,-8
+  hold: ring 7,4.6 pine at 6,-8
+  line: line -120,84 120,84 red 3
+  circle: arc 44,16 360 0 blue 3 at 20,72
+  horse: group at -56,82
+    leg: line 16,-20 20,0 iron 3 mirror
+    body: box 54,16 leather round 7 at 0,-28
+  ball: ball-basket 9 at 54,78
+fitness-room : room "Gym"
+  paint grey+40 boards grey-20 joints 0
+  mirror: box 200,60 ice at 0,-44
+  rack: box 80,6 iron at -64,24
+  weight: group x 3 at -92+i*28,14
+    bar: box 14,3 steel
+    plate: box 5,13 black at 7,0 mirror round 1
+  mill: group at 60,82
+    deck: box 86,9 black round 3 at 0,-4
+    post: limb 34,-8 42,-66 steel 5
+    panel: box 20,12 navy at 38,-66 turn 14
+    runner: runner-woman at -8,-8 size .5
+  man: weightlifter at -52,90 size .46
+swimming-pool : tiled-room "Swimming pool"
+  tile sky+30 paint white boards water
+  window: window-big x 3 at -76+i*76,-48 size .8
+  no skirting
+  edge: box 260,10 white at 0,38
+  lane: line -130,58+i*22 130,58+i*22 white 3 x 2
+  float: oval 3 red x 26 at -118+mod(i;13)*20,58+floor(i/13)*22 thick 1
+  waves: waves white 3 at 0,50 fade .7
+  man: group at -30,72
+    arm: limb -4,0,8 14,-16,7 32,-4,6 skin2
+    head: oval 8 skin2
+    cap: sector 8.6 200 170 red
+    splash: line -14,8 0,10 16,8 white 3
+  block: box 20,18 navy x 2 at 60+i*34,26
+race-track : scene "Track"
+  earth grass
+  track: poly -40,30! 26,30! 130,110! -130,110! roof_tile+10
+  lane: line -40+i*13.2,30 -130+i*52,110 white 2 x 6
+  start: line -112,94 112,94 white 5
+  number: text "1" 15 white bold at -78,82
+  number: text "2" 15 white bold at -38,82
+  number: text "3" 15 white bold at 0,82
+  number: text "4" 15 white bold at 38,82
+  number: text "5" 15 white bold at 78,82
+  hurdle: group x 3 at -28+i*24,50
+    bar: box 18,4 white at 0,-10 thick 1.2
+    leg: line 8,-10 8,2 ink 1.6 mirror
+race : scene "Race"
+  earth roof_tile+12  horizon 0
+  line: line -130,28+i*24 130,28+i*24 white 2.4 x 4
+  post: box 6,150 white at 84,20
+  flag: box 78,40 white at 78,-68
+    mark checks black 4 1
+  finish: poly 76,2 92,2 78,104 54,104 white
+    mark checks black 9 1
+  back: runner-woman at -70,42 size .5 cloth lime skin skin1
+  middle: runner at -34,66 size .56 cloth violet skin skin3
+  front: runner at 20,94 size .64 cloth red
+    arm-near raise -120 bend 10
+    arm-far raise 130 bend 10
+  ribbon: line 66,10 38,18 24,14 blue 5
+ski-run : scene "Ski run"
+  earth snow horizon 70
+  peak: mountain at 60,60 size 1.5 under ground
+  slope: poly -130,-30 20,40 130,84 130,110 -130,110 snow
+  shade: line -120,0 0,54 110,104 sky 2
+  tree: tree-fir x 3 at -104+i*26,-8+i*13 size .8
+  gate: group x 3 at -40+i*48,40+i*20
+    pole: line 0,0 0,-26 mix(red;blue;odd(i)) 3
+    flag: box 14,9 red at 7,-21 thick 1.2
+  man: skier at 10,50 size .34 turn 24
+casino : room "Casino"
+  paint wine boards forest-20 joints 0
+  lamp: pendant at 0,-100
+  dealer: person cloth white lower black skin skin2 hairs hair_black at 0,60 size .56
+    over: vest black band black
+    bow: tie-bow red at 0,-142
+    arm-l raise 40 bend 40
+    arm-r raise 40 bend 40
+  table: blob -112,58 -60,40 60,40 112,58 90,96 -90,96 walnut
+  cloth: blob -100,60 -56,46 56,46 100,60 80,88 -80,88 green
+  wheel: group at -48,64
+    rim: oval 32,15 walnut
+    slot: sector 28 20 i*20 mix(red;black;odd(i)) x 18 size 1,.46 thick .8
+    hub: oval 9,4 brass
+  card: playing-card at 18,64 size .22 turn -10
+  card: playing-card at 32,66 size .22 turn 14 ink black
+  chip: poker-chip mix(red;blue;t) x 3 at 56+i*14,62+odd(i)*8 size .4
+
+# ---- news, books, post
+tv-studio : room "Studio"
+  paint navy boards grey-20 joints 0
+  no skirting
+  show: tv-presenter at 30,-24 size .56
+  camera: film-camera at -78,20
+  man: person-side size .5 cloth black skin skin4 hairs hair_black at -110,96
+    arm-near raise 80 bend 10
+  light: poly -10,-100 8,-100 14,-84 -16,-84 black x 3 at -60+i*62,0
+radio-studio : room "Radio station"
+  paint violet-20 boards grey-20 joints 0
+  foam: box 24,24 violet-34 x 20 at -96+mod(i;8)*27,-82+floor(i/8)*27 thick 1.2
+  sign: box 66,22 red round 4 at 70,-66
+  words: text "ON AIR" 13 white bold at 70,-66
+  host: interpreter at -16,120 size .8
+press-conference : room "Press conference"
+  paint sky boards navy joints 0
+  man: suit x 3 at -56+i*56,54 size .46 cloth mix(navy;grey-30;odd(i)) skin mix(skin2;skin5;odd(i)) hairs mix(hair_grey;hair_black;t)
+    arm-l raise 24 bend 62
+    arm-r raise 24 bend 62
+  table: box 200,34 white at 0,42
+    mark band: box 210,6 blue at 0,-10
+  mic: mic x 5 at -64+i*32,22 size .55
+  crowd: listeners at 0,112 size .9
+  camera: camera-held at 66,74 size .7
+newsroom : room "Newsroom"
+  clock: clock-hours hour 4 x 3 at -70+i*40,-72 size 0.217
+  screen: tv-presenter at 68,-52 size .28
+  person: person size .46 cloth mix(red;teal;t) skin mix(skin4;skin1;t) hairs mix(hair_black;hair_red;t) x 3 at -72+i*72,58
+    arm-l raise 24 bend 62
+    arm-r raise 24 bend 62
+  desk: table w 68 high 30 x 3 at -72+i*72,74
+  computer: box 30,22 black round 2 x 3 at -60+i*72,30
+  foot: box 10,5 black x 3 at -60+i*72,42 thick 1
+  papers: box 18,5 white x 3 at -92+i*72,40 thick 1.2
+bookshop : building "Bookshop"
+  wide 170 high 100 floors 1 bays 0 wall forest roofs slate
+  board: box 150,20 cream at 0,-86 round 2
+  book: book-open at -52,-79 size 0.113
+  words: line -30,-86 50,-86 forest 6
+  door: door leaf_c crimson at 58,0 size 1.6
+  pane: box 104,58 lemon+40 at -24,-40
+  shelf: box 100,4 oak x 2 at -24,-40+i*27
+  row: book-row n_ 6 at -24,-42+i*27 size .3 x 2
+  row: book-row n_ 4 seed_ 5 at -58+i*66,-42 size .3 x 2
+  awning: poly -80,-74 32,-74 40,-60 -88,-60 crimson
+    mark stripes cream 8
+post-office : building "Post office"
+  wide 180 high 78 floors 1 bays 4 wall amber+20 roofs slate
+  roof: roof-flat at 0,0-high w wide
+  door: door-double
+  sign: box 66,24 navy round 3 at 0,-92
+  letter: letter-mail at 0,-92 size 0.188
+  post-box: group at 112,0
+    post: box 6,24 iron at 0,-12
+    body: box 26,34 amber round 4 at 0,-38
+    slot: box 16,3 black at 0,-46 thick 1
+    horn: ring 5,3 black at 0,-34 edge none
+violinist-far : person-far                           # in black, the violin under the chin
+  cloth black+6  lower black+6
+  no arm fist
+  arm: limb -21,-134,13 -40,-116,12 -46,-134,10 black+6
+  neck-wood: limb 4,-142,7 -50,-134,5 ebony
+  violin: limb 14,-143,24 0,-142,17 -14,-140,20 leather+10
+  bow: line -30,-104 26,-160 walnut-10 4
+  bow-arm: limb 21,-134,13 34,-112,12 16,-116,10 black+6
+  fist: oval 5.6 skin at 10,-120
+  fist-far: oval 5.6 skin at -46,-138
+cellist-far : person-far                             # in black, seated, the cello before the knees
+  cloth black+6  lower black+6
+  legs: poly 0,-70 8,-4 30,-4 32,-70 22,-96 0,-96 both lower
+  cello: group at 4,-66 turn 10
+    neck: limb 0,-30,8 0,-88,6 ebony
+    body: blob 0,-36 18,-30 16,-10 11,0 24,16 20,38 0,42 both leather+10
+      mark board: line 0,-60 0,8 ebony 7
+      mark bridge: line -8,16 8,16 pine 4
+    bow: line -40,8 30,-4 walnut-10 4
+  arm: limb 21,-134,13 32,-108,12 30,-74,10 black+6
+  arm-l: limb -21,-134,13 -34,-116,12 -12,-126,10 black+6
+  fist: oval 5.6 skin at 30,-68

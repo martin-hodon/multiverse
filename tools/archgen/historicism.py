@@ -18,8 +18,10 @@
 # PARAPETS along a terrace's outline or a bastion's arc (`parapets`), a straight FLIGHT set out by its foot and direction (`flight`).
 # Every number of a component is a param or an expression over its params; the `_x` keys say what x is. Front +z.
 import os, json, math
+from kit import parts_build, write_json
+from stairs import flight_foot
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = lambda rel, doc: open(os.path.join(ROOT, "assets/architecture", rel), "w").write(json.dumps(doc, indent=2) + "\n")
+OUT = lambda rel, doc: write_json(os.path.join("assets/architecture", rel), doc, indent=2)
 r4 = lambda v: round(v, 4)
 POINTED = {"profile": "pointed", "spread": 0.55}
 comp = lambda use, params, at, **kw: {"type": "component", "use": f"components/{use}", "params": params, "at": at, **kw}
@@ -27,8 +29,7 @@ comp = lambda use, params, at, **kw: {"type": "component", "use": f"components/{
 
 # ---------------------------------------------------------------------------------------------------------------- L1
 def cone_turret():
-    parts, build = {}, []
-    def add(n, d): parts[n] = d; build.append(n)
+    parts, build, add = parts_build()
     # (a window in every third face of every storey above the first; the door in face 0 of the first by `door` yes --
     #  the faces are counted round the polygon from +z, so for sides 12 the windows look out every 90 degrees; faces
     #  past `sides` are ignored, so any polygon up to 32 sides takes them. The shaft is written once for each count of
@@ -72,8 +73,7 @@ def cone_turret():
 
 
 def oriel():
-    parts, build = {}, []
-    def add(n, d): parts[n] = d; build.append(n)
+    parts, build, add = parts_build()
     # the plan: three faces of a half-octagon standing d out of the wall line z 0, w wide there; c is how far the
     # slanted faces come in (the front is w - 2c); face 3 is the back, on the wall, blind
     pts = lambda s, g=0: [[f"0 - (w / 2 + {g}) * {s}", 0], [f"0 - (w / 2 + {g} - c) * {s}", f"(d + {g}) * {s}"], [f"(w / 2 + {g} - c) * {s}", f"(d + {g}) * {s}"], [f"(w / 2 + {g}) * {s}", 0]]
@@ -103,8 +103,7 @@ def oriel():
 
 
 def castle_tower():
-    parts, build = {}, []
-    def add(n, d): parts[n] = d; build.append(n)
+    parts, build, add = parts_build()
     # THE SHAFT: five tiers -- the ground storey with the door in face 0, three storeys of window pairs, the clock storey
     # (blind: the dial is on it) -- each `H * share` tall
     SH = [0.24, 0.2, 0.2, 0.18]
@@ -191,6 +190,14 @@ def stepped_gable(w, h, steps=4):
         pts += [(x0 + w * 0.02, y1), (x1, y1)]
     pts += [(pts[-1][0], h), (-pts[-1][0], h)]
     return [[r4(x), r4(y)] for x, y in pts + [(-x, y) for x, y in reversed(pts[1:-2])] + [(w / 2, 0.0)]]
+
+
+def turret_at(add, name, x, z, y, about, **p):
+    """a `cone-turret` (cone_turret()) at (x, y, z) with params p: its cap R * 1.12 round and `_k` (3) times that tall
+    unless capR / capRise are given, `_yaw` its turn (drachenburg, neuschwanstein)"""
+    cr = p["R"] * 1.12
+    p.setdefault("capR", r4(cr)); p.setdefault("capRise", r4(cr * p.pop("_k", 3.0)))
+    return add(name, comp("cone-turret", p, [[r4(x), r4(y), r4(z), r4(p.pop("_yaw", 0))]], _about=about))
 
 
 def place(cx, cz, yaw, along=0.0, out=0.0, y=0.0, turn=0.0):
@@ -302,9 +309,8 @@ def parapets(add, name, pts, y, h=1.0, step=2.2, t=0.5, merlon="square", skip=0.
 
 def flight(foot, d, w, base, top, run=0.3, rise=0.17, **kw):
     """a straight flight whose foot's middle is `foot` (x, z), climbing along the unit (x, z) direction `d` from base to top"""
-    n = max(1, round((top - base) / rise)); yaw = math.atan2(-d[1], d[0])
-    s, c = math.sin(yaw), math.cos(yaw)
-    px, pz = foot[0] + w / 2 * s, foot[1] + w / 2 * c          # (a flight's width lies to its right, -z of its own frame)
+    n = max(1, round((top - base) / rise))
+    px, pz, yaw = flight_foot(foot, d, w)          # (a flight's width lies to its right, -z of its own frame)
     return {"type": "flight", "width": w, "run": run, "rise": r4((top - base) / n), "base": base, "top": top, "landing": 0, "at": [[r4(px), 0, r4(pz), r4(yaw)]], **kw}
 
 
@@ -312,8 +318,7 @@ def flight(foot, d, w, base, top, run=0.3, rise=0.17, **kw):
 # ---------------------------------------------------------------------------------------------------------------- L1 (2026-11-04)
 def round_keep():
     """components/round-keep.json -- Burg Hohenzollern's round towers (Stüler's Markgrafen- and Kaiserturm) and their kin"""
-    parts, build = {}, []
-    def add(n, d): parts[n] = d; build.append(n)
+    parts, build, add = parts_build()
     # (the shaft's storeys as cone_turret's: a window in every `every`-th face of each storey above the first, the
     #  door by name in face 0; one shaft per count of storeys, 2 to 5, drawn by `when`)
     shaft = {"type": "enclosure", "plan": {"sides": "sides", "radius": "R"}, "thickness": "t", "height": "H", "glass": True, "interior": True, "courses": True, "at": [[0, 0, 0, 0]]}

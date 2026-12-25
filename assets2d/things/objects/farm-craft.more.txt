@@ -1,0 +1,660 @@
+# FARMING: land, buildings, crops, people, gear
+#   field scenes are changes of `farmland`: `rows` its rows running to the horizon, `of` what grows in them
+
+farmland : scene                                     # a ploughed field in perspective under the sun
+  with soil bark, rowc soil-14
+  earth meadow  horizon -4
+  hill: hill grass-8 at -70,8 size 1.4 under ground
+  sun: sun at 76,-66 size .9
+  field: poly -34,4 40,4 150,110 -140,110 soil edge none
+    mark furrow: line 3+(i-4)*8,0 3+(i-4)*34,112 rowc 3+abs(i-4)*.4 x 9
+sheaf-corn : group                                   # a bound sheaf, 90 high
+  with color straw
+  ear: ear-grain color x 7 at (i-3)*3,46 turn (i-3)*11 size .62
+  halm: poly (3-i)*4,46 (3-i)*4+4,46 (i-3)*3+2,10 (i-3)*3-2,10 color-8 x 7 edge none
+  band: box 24,8 rust round 3 at 0,14
+barn-front : group                                   # a barn's gable to the front, 120 wide
+  with wood crimson, trim white
+  wall: poly 60,0 60,-52 40,-84 0,-104 both wood shaded 14
+    mark plank: line -54+i*12,-110 -54+i*12,4 wood-14 2 x 10
+  roof: line -68,-46 -44,-86 0,-108 44,-86 68,-46 slate-10 9
+  gate: box 52,50 wood-10 at 0,-25 edge trim thick 4
+    mark cross: line -26,-25 26,25 trim 4
+    mark cross: line 26,-25 -26,25 trim 4
+    mark mid: line 0,-30 0,30 trim 4
+  hatch: box 20,20 wood-30 at 0,-74 edge trim thick 3
+farming : farmland "Agriculture"
+  tractor: tractor at 16.2,62 size 0.49
+  wheat: ear-grain x 9 at -104+i*13,110 turn (i-4)*2 size .52
+  barn: barn-front at -78,14 size .5
+farm : scene "Farm"
+  earth meadow  horizon 14
+  hill: hill grass-8 at 74,24 size 1.4 under ground
+  sun: sun at -86,-68 size .8
+  barn: barn-front at -44,54 size .94
+  silo: silo-tower at 34,52 size .72
+  house: building at 82,56 size .66 bays 1 wide 60
+  fence: fence n 18 w 13 at 0,92 size 1,.62
+  hen: hen at 40,72 size 0.4
+silo-tower : group                                   # 120 high
+  with color steel
+  body: box 44,96 color at 0,-48 shaded
+    mark hoop: line -30,-10-i*14 30,-10-i*14 color-20 2.4 x 7
+  dome: sector 22 180 180 color+16 at 0,-96
+  ladder: line -12,0 -12,-96 slate 2 x 2 step 8,0
+  rung: line -12,-8-i*9 -4,-8-i*9 slate 2 x 10
+silo : group "Silo"
+  @stand
+  pipe: limb -28,-140 -22,-164 20,-164 38,-120 iron 7
+  tower: silo-tower at -28,0 size 1.3
+  tower: silo-tower at 38,0 size 1.1
+arable : farmland "Field"
+  sprout: leaf-sprout x 21 at 3+(mod(i;7)-3)*(11+floor(i/7)*9),20+floor(i/7)*32 size .3+floor(i/7)*.12
+crop-farming : farmland "Crop farming"
+  maize: maize-plant x 5 at -88+i*44,96 size .74
+  maize: maize-plant x 5 at -56+i*28,44 size .42 under maize
+maize-plant : group                                  # 130 high
+  stem: limb 0,0,7 0,-110,4 leaf-8
+  leaf: leaf 54,13 leaf bend .22 x 6 at 0,-14-i*16 turn -28-odd(i)*124
+  cob: leaf 34,15 yellow blunt at 4,-42 turn -66
+  tassel: line 0,-108 (i-2)*9,-132 straw 3 x 5
+harvest : group "Harvest"
+  crate: group at 0,34
+    back: box 130,10 oak-20 at 0,-26
+    crop: pumpkin at -34,-37 size 0.387
+    corn: corn-cob at 10,-44 size .54 turn 10
+    apple: fruit-round at 44,-34 size .6
+    carrot: carrot-one at -4,-24 size .6 turn 200
+    slat: box 140,17 oak round 2 x 3 at 0,-14+i*20
+    post: box 9,62 oak-14 x 2 at -62+i*124,6
+  sheaf: sheaf-corn at -76,-34 size .9 behind
+seed-corn : group "Seed"
+  bag: blob -40,54! -46,10 -34,-34! 34,-34! 46,10 40,54! linen shaded
+  top: oval 34,10 linen-20 at 0,-34
+  corn: bit-corn x 12 at -24+mod(i;5)*12+floor(i/5)*5,-34-floor(i/5)*8 turn i*50 size .6
+  sprout: leaf-sprout at 0,18 size .9
+  fallen: bit-corn x 5 at 56+mod(i;3)*16,50-floor(i/3)*10 turn i*40 size .6
+growing : group "Cultivation"
+  stage: group at -76,40
+    seed: oval 8,6 tan at 0,22
+    root: line 0,24 2,36 cream 2.4
+  young-plant: leaf-sprout at -28,28 size .8
+  taller-plant: group at 22,40
+    stem: line 0,0 0,-44 leaf-8 4
+    leaf: leaf 28,13 leaf x 4 at 0,-12-floor(i/2)*22 turn -150+odd(i)*120
+  grown-plant: group at 76,40
+    stem: line 0,0 0,-90 leaf-8 5
+    leaf: leaf 34,15 leaf x 6 at 0,-14-floor(i/2)*24 turn -154+odd(i)*128
+    fruit: oval 10 red shaded x 3 at -14+i*14,-34-odd(i)*26
+  soil: blob -110,44! -60,38 0,42 60,38 110,44! 104,84! -104,84! bark
+    mark stone: speckle bark-20 30 2.4
+  seed: oval 8,6 tan at -76,62
+  see-root: line -76,66 -74,78 cream 2.4
+greenhouse : scene "Greenhouse"
+  earth grass  horizon 34
+  back: poly 84,40 84,-26 0,-74 both ice fade .64
+  plant: maize-plant x 5 at -58+i*29,44 size .5
+  pot: poly 9,34 7,46 both terracotta x 5 at -58+i*29,0
+  frame: line -84,46 -84,-26 0,-74 84,-26 84,46 white 6
+  bar: line -56+i*28,-42-(2-abs(i-2))*15 -56+i*28,46 white 4 x 5
+  bar: line -84,-26 84,-26 white 4
+  bar: line -84,12 84,12 white 3
+  door: box 30,60 ice-10 fade .25 edge white thick 4 at 0,16
+  base: box 176,9 brick at 0,48
+field-square : group                                 # a square of land seen from above at a slant
+  with color meadow
+  thick: poly -96,0 0,50 96,0 96,14 0,64 -96,14 bark
+  top: poly 0,-50 96,0 0,50 -96,0 color
+hectare : group "Hectare"
+  land: field-square at 0,6
+    top
+      mark row: line -96+i*16,-8 4+i*16,-60 leaf 4 x 13
+      mark row: line -96+i*16,48+0 4+i*16,-4 leaf 4 x 13
+  side: text "100 m" 20 ink bold at -78,80
+  side: text "100 m" 20 ink bold at 78,80
+  arrow: line -100,24 -10,72 ink 3
+  arrow: line 100,24 10,72 ink 3
+plot-land : group "Plot"
+  land: field-square at 0,0
+  stake: group x 4 at 96*cos(i*90),50*sin(i*90)
+    post: box 7,34 red at 0,-14
+      mark band: box 10,8 white
+  rope: line -96,-22 0,28 cream-14 2.4 mirror
+  rope: line -96,-22 0,-72 cream-14 2.4 mirror
+  sign: group at 0,-10
+    post: box 6,34 oak at 0,6
+    board: box 62,28 white round 3 at 0,-20
+    say: text "450 m²" 14 ink bold at 0,-20
+fertility : group "Fertility"
+  soil: blob -96,20! -40,8 20,14 96,20! 70,70 0,84 -70,70 bark
+    mark rich: speckle bark-24 46 3
+    mark worm: limb -40,48,6 -24,40,7 -8,50,6 rose+20
+  plant: maize-plant at 0,16 size .62
+  wheat: ear-grain x 2 at -44+i*88,18 size .62
+  flower: flower-far at -75,17.1 size 0.5
+  flower: flower-far at 75,17.1 size 0.5
+plantation : farmland "Plantation"
+  soil rust-10
+  bush: coffee-bush x 4 at -90+i*60,100 size .8
+  bush: coffee-bush x 5 at -64+i*32,46 size .5 under bush
+  man: person skin skin4 cloth white lower khaki at 86,96 size .5
+    hat: straw-brim
+coffee-bush : group
+  bush: oval 32,28 leaf-6 at 0,-26 scallop 5,12 shaded
+  berry: oval 4 red x 9 at -20+mod(i;5)*10,-38+floor(i/5)*16+odd(i)*7 thick 1.2
+ranch : scene "Ranch"
+  earth meadow+4  horizon 6
+  hill: mountain rust at -76,10 size .8 under ground
+  hill: mountain rust+8 at -10,10 size .6 cap rust+8 under ground
+  sun: sun at 82,-66 size .8
+  house: building at 58,34 size .7 wall oak roofs bark
+  gate: group at -56,62
+    post: box 7,74 oak-14 x 2 at -34+i*68,-36
+    beam: box 92,9 oak-14 at 0,-72
+    sign: box 44,14 oak round 2 at 0,-58
+      mark star: star 5 6 2.6 cream
+  cow: cow at 44,70 size 0.44
+  cow: cow at 84,86 size 0.5
+  rail: box 260,5 oak-10 x 2 at 0,84+i*10
+  pale: box 6,28 oak-14 x 8 at -112+i*32,90
+fallow-land : farmland "Fallow land"
+  soil bark+10  rowc bark
+  weed: tuft x 22 at -96+mod(i;7)*34+odd(floor(i/7))*16,26+floor(i/7)*24 size .8+floor(i/7)*.2
+  thistle: flower-far x 5 at -84+i*42,64+odd(i)*30 size 0.44
+  poppy: flower-far x 4 at -62+i*42,86-odd(i)*30 size 0.34
+forest-gap : scene "Forest aisle"
+  earth forest  horizon 12
+  left: conifer x 5 at -100+i*17,30+i*8 size .6+i*.08
+  right: conifer x 5 at 100-i*17,30+i*8 size .6+i*.08
+  gap: poly 12,12 66,104 both meadow edge none under left
+  stump: group x 4 at -14+mod(i;2)*30,44+floor(i/2)*30
+    body: box 14,9 bark
+    top: oval 7,3 tan at 0,-5
+felling : scene "Felling"
+  earth forest+6  horizon 0
+  tree: conifer x 6 at -100+i*40,12 size .46
+  stump: group x 5 at -86+i*44,48+odd(i)*34
+    body: poly 12,-12 15,4 both bark
+    top: oval 12,5 tan at 0,-12
+      mark ring: ring 7,5.6 tan-24 size 1,.42
+  log: group at 14,66 turn -8
+    trunk: box 84,17 bark round 2
+    end: oval 6,8.5 tan at 42,0
+  axe: group at -84,34 turn 24
+    haft: box 5,44 oak at 0,-22
+    head: poly -2,-46 18,-50 20,-32 -2,-38 steel
+grain-harvest : farmland "Reaping"
+  soil straw  rowc straw-16
+  standing: ear-grain x 16 at -118+i*9,84+odd(i)*8 size .5 turn (i-8)*.8
+  combine: combine-harvester at 17.1,73 size 0.626
+sowing : farmland "Sowing"
+  sower: person skin skin2 cloth linen lower brown hairs hair_grey at -4,96 size .86
+    hat: straw-brim
+    bag: sector 22 180 0 linen-20 at -12,-104 over top
+    strap: line -30,-108 14,-142 bark 4 over top
+    arm-l raise 14 bend 88 over bag
+    arm-r raise 66 bend 0
+  seed: oval 2.6 straw+20 x 18 at 56+mod(i;6)*9,24+floor(i/6)*15+odd(i)*7 edge none
+wicker-rods : group "Wicker"
+  rod: line (i-5)*3,56 (i-5)*3,16 (i-5)*9,-66-mod(i*5;4)*8 tan-10+odd(i)*16 4.4 x 11
+  band: box 38,8 bark round 3 at 0,20
+  leaf: leaf 12,5 olive x 6 at (mod(i;3)-1)*34,-40-floor(i/3)*20 turn -60 thick 1.2
+fertiliser : group "Fertiliser"
+  bag: blob -46,60! -50,0 -44,-62! 44,-62! 50,0 46,60! white shaded
+    mark band: box 120,30 leaf at 0,-40
+  word: text "N P K" 22 ink bold at 0,2
+  sprout: leaf-sprout at 0,42 size .8
+  grain: oval 3.4 mix(white;sky;odd(i)) x 14 at 60+mod(i;5)*9,58-floor(i/5)*7
+mill : group "Mill"
+  @stand
+  tower: poly 28,-96 44,0 both plaster shaded
+  cap: blob -32,-94! -20,-122 0,-130 20,-122 32,-94! walnut
+  door: blob -11,0! -11,-24 0,-32 11,-24 11,0! oak
+  window: box 13,16 sky at 0,-62
+  sail: group at 0,-106 turn 20 over cap
+    arm: line 0,0 78,0 walnut-10 5 around 4
+    cloth: poly 16,2 76,2 76,20 16,20 cream around 4
+      mark checks: mesh walnut 9 1.8
+    hub: oval 7 iron
+miller : person "Miller"
+  skin skin2  hairs hair_grey  cloth white  lower linen-20
+  over: apron linen
+  hat: felt-cap-white
+  beard: moustache hair_grey
+  arm-l: arm-carry at -21,-139 flip over sack
+  arm-r: arm-carry at 21,-139 over sack
+  sack: group at 0,-108 over over
+    bag: blob -24,22! -27,-4 -16,-24! 16,-24! 27,-4 24,22! linen shaded
+    neck: blob -16,-24 -14,-34 0,-30 14,-34 16,-24 linen-10
+    ear: ear-grain at 0,20 size .3 n 5 halm 40
+felt-cap-white : group
+  cap: blob -22,-34! -20,-52 0,-58 20,-52 22,-34! white
+irrigation : farmland "Irrigation"
+  pipe: limb -110,52 110,52 steel 6
+  sprinkler: group x 3 at -70+i*70,52
+    post: line 0,0 0,-14 steel 5
+    jet: arc 26,22 190 350 sky 3 at 0,-12
+    jet: arc 15,14 190 350 sky 3 at 0,-12
+    drop: leaf 7,5 water x 4 at -27+i*18,-6+abs(i-1.5)*3 turn 90 blunt thick 1
+  sprout: leaf-sprout x 6 at -90+i*36,88 size .6
+manure-heap : group "Manure"
+  heap: blob -90,44! -70,4 -40,-14 -10,-42 24,-30 52,-6 90,44! bark-8 shaded
+    mark straw: line 0,0 16,-6 straw 3 x 26 at -76+rnd(i)*150,-30+rnd(i+30)*70 turn rnd(i+60)*120-60
+  fork: fork-hay at 34,-36 turn 200
+  steam: steam olive+20 at -10,-52
+  fly: oval 3 black x 4 at -60+i*36,-46-odd(i)*18
+pesticide : group "Pesticide"
+  can: bottle leaf+10 white red w 26 at -46,60 size .9
+    label
+      mark skull: oval 9,8 black at 0,-3
+      mark jaw: box 9,8 black at 0,6
+      mark eye: oval 2.6 white at 3.6,-3 mirror
+  leaf: leaf-simple len 72 w 38 stalk 8 at 14,54 turn -42
+  bug: ladybird at 51,-0.057 turn -40 size 0.346
+  strike: line 28,-20 70,24 red 7
+  spray: line 0,0 14,-6+i*6 sky 3 x 3 at 0,-34+i*6
+ploughing : farmland "Ploughing"
+  tractor: tractor blue at -24,64 size 0.545
+  plough: group at 62,66
+    beam: limb -34,-20 34,-16 red 6
+    share: poly 0,-16 9,-14 16,8 -4,8 steel x 3 at -24+i*20,0
+  clod: blob -8,0 -4,-7 6,-6 9,1 0,5 bark-14 x 6 at 40+i*13,80+odd(i)*8
+grains : pile "Grain"
+  of bit-corn  rows 5  dx 25  dy 15  wild 80
+wheat : cereal-crop "Wheat"
+cereal-crop : group                                  # three ears and a few of the grains
+  with color amber+10, awns 0, n 7
+  ear: ear-grain color n n awns awns at (i-1)*12,60 turn (i-1)*13 size .94 x 3
+  corn: bit-corn color+6 x 5 at 44+mod(i;3)*18-floor(i/3)*-8,54-floor(i/3)*11 turn i*37 size .7
+rye : group "Rye"
+  @note slender, grey-green ears, short straight bristles
+  ear: ear-grain mix(straw;leaf;.38) n 10 awns 34 w 11 len 100 at (i-1)*12,60 turn (i-1)*13 size .94 x 3
+  corn: leaf 13,5 straw-14 x 5 at 40+mod(i;3)*15-floor(i/3)*-7,56-floor(i/3)*10 turn i*37
+barley : group "Barley"
+  @note leaning ears with very long bristles
+  ear-left: barley-ear at -8,60 turn -16 flip
+  ear-right: barley-ear at 8,60 turn 14
+  ear-mid: barley-ear at 0,60 turn -10 size 1.12
+  corn: bit-corn amber+16 x 5 at 40+mod(i;3)*18-floor(i/3)*-8,58-floor(i/3)*11 turn i*37 size .7
+oats : group "Oats"
+  ear: oat-ear at (i-1)*12,64 turn (i-1)*14 x 3
+oat-ear : group                                      # a loose head of hanging grains
+  with color straw+6
+  halm: limb 0,0,4 0,-150,2 color-14
+  twig: line 0,0 14,-12 24,-4 color-14 1.8 x 5 at 0,-74-i*15 mirror size 1-i*.12
+  corn: leaf 19,9 color x 5 at 24-i*3,-78-i*14 turn 78 mirror thick 1.4
+  top: leaf 19,9 color at 0,-146 turn -90 thick 1.4
+millet : group "Millet"
+  halm: limb -10,76,5 -8,0,4 10,-50,3 leaf
+  blade: leaf 70,11 leaf bend .2 at -9,30 turn -30
+  blade: leaf 70,11 leaf bend -.2 at -9,44 turn -150
+  grain: oval 5 amber x 46 at 8+rnd(i)*(12+i*.5)*(1-odd(i)*2)*.6+i*.7,-78+i*1.5 thick 1.2
+oat-flakes : bowl-served "Oat flakes"
+  fill cream-8
+  flake: oval 9,6 cream-4 x 26 at -52+mod(i;9)*13+rnd(i)*5,2-floor(i/9)*9+rnd(i+9)*6 turn i*50 thick 1.2
+    mark cleft: line -6,0 6,0 tan 1.4
+  ear: oat-ear at 96,72 size .8 turn 8
+rapeseed : group "Rape"
+  stem: limb 0,76,6 0,-40,4 leaf-6
+  leaf: leaf-simple len 50 w 24 stalk 6 x 3 at 0,60-i*24 turn -160+odd(i)*140
+  bloom: group x 11 at (mod(i;4)-1.5)*17+odd(floor(i/4))*8,-44-floor(i/4)*17
+    petal: leaf 12,10 yellow blunt around 4 by 1,0 thick 1.2
+    eye: oval 2.6 lime
+  pod: limb 0,0,4 14,-18,3 lime-6 x 4 at 0,16-floor(i/2)*22 turn -20-odd(i)*60
+sugar-beet : group "Sugar beet"
+  beet: beet-root cream+4 at -16,6
+  cube: tofu-cube at 58,52 size .5
+  cube: tofu-cube at 86,60 size .5
+hay : group "Hay"
+  @stand
+  stack: blob -74,0! -70,-40 -40,-84 0,-104 40,-84 70,-40 74,0! straw shaded
+    mark stalk: line 0,0 14,20 straw-18 2.4 x 46 at -66+rnd(i)*126,-96+rnd(i+50)*90 turn rnd(i)*60-40
+  pole: line 0,-100 0,-122 oak 5 behind
+  fork: fork-hay at 78,-86 turn 14
+straw : group "Straw"
+  stalk: line -80,(i-6)*5+20 84,(i-6)*4.4-6 straw-odd(i)*14 5 x 13
+  stalk: line -70,(i-3)*9+30 78,(i-3)*-9-10 straw+16 4 x 7
+  band: limb -4,-28 2,46 rust 7
+hay-fever : person "Hay fever"
+  skin skin1  hairs hair_brown  cloth sky  lower denim
+  hair: hair-bob hairs
+  nose: oval 4.6 red at 0,-169 fade .49 over hair
+  tear: leaf 7,5 water at 8,-166 mirror turn 90 blunt over hair thick 1
+  arm-l: arm-up held tissue-held
+  arm-r raise 14 bend 30
+  hay: sheaf-corn at 66,-52 size .9
+  pollen: oval 3 yellow x 14 at 34+rnd(i)*50,-168+rnd(i+9)*66 thick 1
+tissue-held : group
+  sheet: poly -13,-26 -3,-20 9,-28 14,-6 2,4 -11,0 white
+sapling : group "Seedling"
+  pot: poly 36,20 26,68 both terracotta shaded
+  rim: box 82,14 terracotta+8 round 2 at 0,18
+  soil: oval 34,7 bark at 0,10
+  stem: line 0,10 0,-44 leaf-8 5
+  leaf: leaf-simple len 46 w 26 stalk 4 x 2 at 0,-14 turn -154+i*128
+  leaf: leaf-simple lime len 34 w 20 stalk 2 x 2 at 0,-42 turn -130+i*80
+malt : group "Malt"
+  sack: blob -50,56! -54,10 -40,-30! 40,-30! 54,10 50,56! linen shaded
+  roll: oval 42,12 linen-14 at 0,-30
+  corn: bit-corn caramel x 14 at -28+mod(i;6)*11+floor(i/6)*5,-32-floor(i/6)*8 turn i*50 size .62
+  germ: line 0,0 8,-6 cream 2.4 x 6 at -26+i*11,-42-odd(i)*6
+  beer: glass amber full 84 high 70 top 26 at 84,56
+    foam: blob -26,-66 -28,-80 0,-84 28,-80 26,-66 white over rim
+livestock : farmland "Livestock"
+  soil meadow  rowc meadow
+  cow: cow at -46,50 size 0.74
+  pig: porcine pink+10 at 58,60 size .5
+  sheep: sheep at 30,89 size 0.476
+  hen: hen at -72,90 size 0.5
+herd : farmland "Herd"
+  soil meadow  rowc meadow
+  cow: cow-far x 7 at -78+mod(i;3)*76+floor(i/3)*20,50+floor(i/3)*26 size .42+floor(i/3)*.08
+flock-sheep : farmland "Flock"
+  soil meadow  rowc meadow
+  sheep: sheep-far x 10 at -84+mod(i;4)*54+floor(i/4)*16+3.1,50+floor(i/4)*25 size .42+floor(i/4)*.1
+herdsman : group "Herdsman"
+  @stand
+  cow: cow at 46,-52 size 0.9 behind
+  man: person skin skin4 cloth olive lower brown hairs hair_black at -46,0 size .9
+    hat: felt-hat brown
+    arm-l raise 20 bend 6
+      hand.stick: line 0,60 0,-60 oak 4 level behind
+shepherd : group "Shepherd"
+  @stand
+  sheep: sheep at 68,-38 size 0.732 behind
+  man: person skin skin2 cloth cream-10 lower brown hairs hair_grey at -34,0 size .92
+    hat: felt-hat brown
+    beard: beard hair_grey
+    over: cape-long tan
+    arm-l raise 24 bend 6 over over
+      hand.crook: line 0,74 0,-74 10,-90 22,-80 18,-68 oak 5 level behind
+cape-long : group
+  with color tan
+  cape: blob -14,-146! -36,-120 -40,-56! -20,-52! -10,-138! color
+  cape-side: blob 14,-146! 36,-120 40,-56! 20,-52! 10,-138! color
+# ---- animals kept, stalls
+stable : group "Stable"
+  @stand
+  wall: box 190,110 brick at 0,-55 shaded 12
+    mark bricks brick-16 9
+  roof: poly 108,-108 84,-150 both roof_tile
+    mark tiles roof_tile 4 10
+  opening: box 62,96 black+20 at 34,-48 edge oak thick 6
+  half: box 62,46 oak at 34,-23
+    mark cross: line -31,-23 31,23 oak-20 5
+    mark cross: line 31,-23 -31,23 oak-20 5
+  horse: group at 34,-62 under half size .92
+    neck: limb -12,40,46 0,4,30 brown
+    head: horse-face at 0,-10
+  window: window at -52,-60 size 1.1
+  hay: sheaf-corn at -64,-34 size .7
+horse-face : group                                   # from the front
+  with coat brown, blaze white, mane black
+  ear: leaf 24,12 coat at 8,-22 turn -70 mirror
+  face: blob 0,-30 17,-22 16,4 11,30 0,38 both coat shaded
+    mark blaze: blob 0,-20 6,-10 4,20 0,26 both blaze
+  nose: blob 0,20 13,22 12,36 0,42 both coat-20
+  nostril: oval 2.4,3.4 black at 6,32 mirror
+  eye: eye 3 at 12,-6 mirror
+  fringe: leaf 24,9 mane x 3 at -4+i*4,-30 turn 70+i*20 thick 1.4
+barn : group "Barn"
+  @stand
+  barn: barn-front size 1.6
+  hay: hay-stack-small at 96,0
+hay-stack-small : group
+  bale: oval 26 straw at 0,-26
+    mark roll: ring 20-i*7,17.6-i*7 straw-20 x 3
+cowshed : group "Cowshed"
+  wall: box 200,120 plaster-10 at 0,-10
+  beam: box 210,10 oak at 0,-72
+  post: box 9,120 oak-10 x 3 at -96+i*96,-10
+  cow: group x 2 at -48+i*96,-10
+    ear: leaf 26,14 brown at 20,-14 turn -10 mirror
+    horn: limb 14,-26,7 26,-38,3 bone mirror
+    face: blob 0,-32 20,-26 18,4 14,20 0,24 both brown shaded
+      mark blaze: blob 0,-40 8,-20 6,10 0,20 both white
+    nose: blob 0,10 17,14 15,30 0,34 both rose+30
+    nostril: oval 2.6,3.4 rose-20 at 7,22 mirror
+    eye: eye 3 at 13,-8 mirror
+  trough: poly 100,26 92,56 both oak shaded
+  hay: tuft-hay x 12 at -88+i*16,28
+  floor: box 210,8 stone at 0,60
+slaughterhouse : building "Slaughterhouse"
+  wall white  roofs slate  wide 150  high 66
+  sign: group at 0,-88
+    board: box 74,34 crimson round 4
+    pig: piglet at -1,0 size .24
+beekeeper : person "Beekeeper"
+  skin skin2  hairs hair_grey  cloth white  lower white-8  sleeve white
+  veil: blob -20,2! -25,-22 -22,-46! 22,-46! 25,-22 20,2! grey+30 fade .2 at 0,-151 over hair
+  hat: straw-brim over veil
+  arm-l: arm-down held smoker
+  arm-r: arm-up held comb-frame
+  bee: bee-small x 4 at 60+odd(i)*22,-180+i*26
+smoker : group                                       # a beekeeper's, hanging from the hand
+  can: box 22,28 steel round 3 at 0,22
+  spout: poly -11,8 11,8 4,-4 -4,-4 steel-10 at -8,0 turn -20
+  puff: oval 7 grey+30 x 3 at -14-i*8,-12-i*11 fade .49 edge none
+comb-frame : group                                   # a frame of honeycomb held by its top
+  frame: box 50,44 oak at 0,-16
+  comb: box 40,34 honey at 0,-14
+    mark cell: poly 5,0 2.5,4.3 -2.5,4.3 -5,0 -2.5,-4.3 2.5,-4.3 honey-20 x 16 at -15+mod(i;4)*10,-12+floor(i/4)*9+odd(i)*4
+animal-breeding : group "Breeding"
+  mum: cow at -20,-14 size 1
+  calf: cow at 68,18 size 0.52
+  heart: heart color red at 62,-92 size 2.8
+breeder : group "Breeder"
+  @stand
+  man: person skin skin5 cloth amber lower denim hairs hair_black at -48,0 size .92
+    hair: hair-short hairs
+    arm-r raise 40 bend 0
+      hand.rope: line 0,0 26,10 62,-8 bark 4 level
+  horse: equine brown mane black at 48,-66 size .8 behind
+cattle-farming : farm "Cattle breeding"
+  silo at 70,52
+  no house
+  no hen
+  cow: cow at 26,62 size 0.5 under fence
+  cow: cow at 74,72 size 0.5 under fence
+  cow: cow at -10,82 size 0.5 under fence
+fodder : group "Fodder"
+  trough: poly 92,16 74,54 both oak shaded
+    mark plank: line -100,34 100,34 oak-16 2.4
+  heap: blob -84,16! -50,-10 0,-20 50,-10 84,16! straw under trough
+  hay: tuft-hay x 14 at -76+i*11.6,8-sin(i*13)*24 size 1.2 under trough
+  corn: bit-corn x 9 at -30+i*8,4-odd(i)*6 turn i*50 size .6 under trough
+  carrot: carrot-one at -46,-14 size .5 turn 60 under trough
+  apple: fruit-round at 46,-14 size .4 under trough
+  leg: box 10,24 oak-12 at 56,60 mirror behind
+udder : bovine "Udder"
+  @show udder
+  coat white
+  udder: group at -24,26 size .95
+    bag: blob -20,-8 20,-10 18,8 8,16 -10,16 -20,6 pink+6
+    teat: limb 0,10,5 1,22,4 pink-8 x 3 at -9+i*9,0
+rider : group "Rider"
+  @stand
+  horse: equine rust mane black at 0,-64 size 1.05
+  blanket: blob -24,-92 16,-92 18,-58 -24,-58 white
+  saddle: blob -26,-94 -18,-98 4,-95 18,-102 16,-80 -20,-80 bark
+  man: person-side skin skin1 cloth crimson lower white shoes black hairs hair_brown at 0,-24 size .86
+    leg-near raise 42 bend 50
+    leg-far: none
+    trunk.hat: helmet-ride at 1,-58
+    trunk.arm-near raise 44 bend 30
+  rein: line 22,-128 40,-134 58,-124 bark 3
+helmet-ride : group
+  dome: blob -18,-26! -17,-42 0,-50 16,-42 18,-28! black+12 shaded
+  peak: blob 14,-31 28,-26 14,-26 black
+dog-muzzled : dog-like "Muzzle"
+  @show head.basket
+  coat brown+10
+  head.basket: group at 26,6
+    band: limb -4,-14,4 -4,14,4 bark
+    bar: line -6,-12+i*8 18,-9+i*6 bark 3.4 x 4
+    front: limb 18,-10,4 20,10,4 bark
+    strap: line -6,-10 -30,-12 bark 3.4
+    strap: line -6,10 -28,16 bark 3.4
+# ---- tools of field and garden
+lash : group "Crack of the whip"
+  handle: limb -86,60,10 -46,16,9 bark
+  lash: line -46,16 -10,-34 30,-20 34,20 70,-10 bark-10 5
+  crack: star 26 9 .45 amber at 74,-20
+  spark: line 0,-32 0,-42 red 4 around 8 by 0,0 at 74,-20
+garden : scene "Garden"
+  earth grass  horizon 6
+  hedge: box 250,26 forest at 0,0 scallop 5,14
+  shed: building at 74,30 size .56 wide 74 bays 1 wall oak roofs bark
+  tree: fruit-tree at -82,34 size 0.5
+    no windfall
+  bed: blob -60,70 -20,58 40,60 70,74 30,90 -40,90 bark
+  tulip: flower-far x 5 at -44+i*22,77 size 0.4
+  cabbage: oval 10,8 leaf+10 x 4 at -30+i*22,82 scallop 2,6
+  path: poly 90,36 110,36 126,104 84,104 sand edge none
+gardener : person "Gardener"
+  skin skin4  hairs hair_black  cloth mint  lower denim  shoes green
+  over: apron leaf
+  hat: straw-brim
+  arm-l: arm-down held watering-can
+    fore.hand.thing by 10.9,38 size 0.279 flip
+  arm-r: arm-up held flower-pot-held
+flower-pot-held : group
+  pot: poly 14,-14 10,6 both terracotta
+  flower: flower-far at -0.723,-14.9 size 0.5
+nursery-garden : scene "Nursery (plants)"
+  earth sand  horizon 22
+  tent: blob -112,44! -112,-14 -70,-54 -28,-14 -28,44! ice+10 fade .81
+    mark rib: line -112+i*21,-60 -112+i*21,50 white 3 x 5
+  table: box 124,6 oak x 2 at 50,30+i*40
+  leg: box 5,26 oak-14 x 4 at -4+mod(i;2)*108,46+floor(i/2)*40
+  pot: group x 6 at 2+i*19,27
+    pot: poly 7,-12 5,0 both terracotta
+    leaf: flower-far at -0.405,-12.5 size 0.28
+  pot: group x 6 at 2+i*19,67
+    pot: poly 7,-12 5,0 both terracotta
+    leaf: leaf-sprout size .56 at 0,-18
+  tree: conifer x 3 at -96+i*26,92 size .3
+orchard : scene "Orchard"
+  earth meadow  horizon 2
+  sun: sun at 80,-66 size .8
+  back: tree-round foliage-8 x 4 at -84+i*56,38 size 1.5
+  tree: fruit-tree x 3 at -72+i*72,92 size 0.66
+    no windfall
+  basket: basket-low at -36,92 size .9
+  apple: oval 4 red x 4 at -48+i*8,70-odd(i)*4
+  ladder: ladder at 34,90 size .8 turn 8
+winegrower : person "Winegrower"
+  skin skin3  hairs hair_grey  cloth wine  lower brown
+  hat: straw-brim
+  beard: beard hairs
+  arm-l: arm-up held grapes
+    fore.hand.thing by -13.4,-18.2 size 0.298
+  arm-r: arm-up held glass-raised
+hunter : person "Hunter"
+  skin skin2  hairs hair_brown  cloth forest  lower olive  shoes bark
+  top: jacket forest
+  hat: felt-hat feather red
+  beard: beard hairs
+  gun: group at -8,-96 turn -24 behind
+    stock: poly -7,30 5,30 4,-8 -4,-8 walnut
+    barrel: box 5,86 iron at 0,-50
+  strap: line -18,-142 16,-98 bark 5 over top
+  arm-l raise 20 bend 60
+# ---- fishing
+bait : group "Bait"
+  tin: group at -36,34
+    back: oval 44,14 steel-20 at 0,-26
+    worm: limb -30,-28,8 -16,-46,8 0,-30,8 16,-48,8 30,-28,8 rose+16
+    worm: limb -20,-24,7 -4,-40,8 14,-24,7 rose
+    body: blob -44,-26! -44,20 0,32 44,20 44,-26! 0,-13 steel shaded
+  hook: line 56,-76 56,0 62,22 44,26 38,8 steel-14 5
+  barb: line 38,8 46,12 steel-14 4
+  worm: limb 56,-6,8 68,10,8 58,28,8 44,22,8 rose+16
+fishing : scene "Fishing"
+  earth water  horizon 24
+  bank: blob -130,20! -60,16 -34,34 -44,70 -60,110! -130,110! grass
+  man: angler-sit at -74,58 size .56
+  rod: line -46,8 -6,-36 44,-48 oak 3
+  line: line 44,-48 46,50 white 1.6
+  float: oval 5,7 red at 46,52
+  ring: ring 15,13.6 white size 1,.3 at 46,58
+  fish: herring at 59,83 size 0.296
+  sun: sun at 82,-70 size .7
+angler-sit : person-side
+  skin skin2  cloth olive  lower brown
+  trunk.hat: felt-hat olive at 1,-58 size .9
+  leg-near raise 88 bend 88
+  leg-far raise 84 bend 80
+  stool: box 36,8 oak at -4,-84
+  leg: line -16,-80 -20,0 iron 4 behind
+  leg: line 8,-80 12,0 iron 4 behind
+  trunk.arm-near raise 60 bend 30
+angler : person "Angler"
+  skin skin5  hairs hair_black  cloth olive  lower brown  shoes green
+  over: vest khaki band none
+  hat: felt-hat olive
+  arm-r: arm-up held fishing-rod
+    fore.hand.thing by 2.1,43 size 0.602
+  arm-l raise 34 bend 0
+    hand.fish: herring level at -1.3,26 turn -90 size 0.414
+fisherman : person "Fisherman"
+  skin skin2  hairs hair_grey  cloth navy  lower yellow  shoes yellow-10
+  over: apron yellow
+  beard: beard hairs
+  hat: rain-hat
+  net: group at 0,-100
+    fish: herring x 3 at -10+i*10,-6-i*5 turn -20+i*20 size 0.296
+    basket: poly 32,-8 24,22 both wicker round 3
+      mark checks wicker-20 8
+  arm-l: arm-carry at -21,-139 flip over net
+  arm-r: arm-carry at 21,-139 over net
+rain-hat : group                                     # a sou'wester
+  with color yellow
+  crown: blob -20,-34! -18,-52 0,-60 18,-52 20,-34! color shaded
+  brim: blob -30,-30 -20,-40 0,-38 20,-40 30,-30 0,-34 color-8
+fishing-sea : scene "Fishing (trade)"
+  earth water  horizon -6
+  boat: group at -4,34
+    hull: poly -70,-16! 78,-24! 58,22 -56,22 red round 4 shaded
+    stripe: line -68,-8 72,-14 white 4
+    cabin: box 34,30 white at -34,-32
+    pane: box 20,12 sky at -34,-34
+    mast: line 6,-18 6,-82 oak 5
+    boom: line 6,-70 66,-46 oak 4
+    net: blob 40,-56 66,-46 84,40 56,62 34,34 cream fade .72
+      mark mesh: mesh tan-16 9 2
+    fish: fish-far steel+10 x 5 at 50+odd(i)*18,8+i*11 turn i*40 size .7
+  gull: gull at -70,-64
+  gull: gull at 60,-78 size .8
+  wave: line -14,0 0,-4 14,0 white 2.4 x 8 at -96+mod(i;4)*60,64+floor(i/4)*22
+hose : group "Hose"
+  coil: ring 44-i*11,38-i*11 leaf x 3 at -20,20
+  end: limb 22,26,9 50,40,9 66,10,9 60,-30,9 leaf
+  nozzle: poly 52,-28 70,-32 68,-58 58,-56 amber
+  water: line 63,-60 (50+i*13),-96 sky 3.4 x 3
+lumberjack : person "Lumberjack"
+  skin skin2  hairs hair_red  cloth red  lower denim  shoes brown
+  mark checks black 8 on top.body
+  beard: beard hairs
+  hat: beanie-plain
+  arm-r: arm-up held axe
+    fore.hand.thing by -11.1,-23 size 1.5
+  arm-l raise 34 bend 74
+beanie-plain : group
+  with color navy
+  cap: blob -21,-32! -20,-54 0,-62 20,-54 21,-32! color
+  fold: box 44,10 color+14 round 4 at 0,-34
+reins : equine "Reins"
+  coat brown
+  @show rein bit
+  rein: line 90,-22 66,-12 40,-16 16,-24 rust 5
+  bit: ring 5,3 silver at 91,-22
+barley-ear : group                                   # its head bent over, the bristles hanging past it
+  with color amber+18
+  halm: limb 0,0,4.4 2,-90,4 20,-128,3.4 color-14
+  leaf-blade: leaf 56,8 color-6 bend .16 at 1,-40 turn -58
+  head: group at 20,-126 turn -66
+    awn: line 0,0 128-i*5,(odd(i)*2-1)*(5+i*2) color-12 1.5 x 12 at i*5,0
+    grain-up: leaf 19,9 color x 7 at i*9,-1 turn -24 thick 1.6
+    grain-low: leaf 19,9 color x 7 at i*9,1 turn 24 thick 1.6
+    top: leaf 18,9 color at 64,0 thick 1.6

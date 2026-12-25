@@ -1,0 +1,111 @@
+# SWEETS AND ICE
+box-of-chocolates : lying "Box of chocolates"
+  under: heart magenta-20 at 0,14 size 6.5,5.5
+  box: heart magenta-10 at 0,6 size 6.2,5.3
+    mark lining: heart pink+24 at 0,5 size 5.2,4.4
+  choc: choc-one x 4 at (i-1.5)*31,-28
+    drop pick(i;chocolate;chocolate;cream)
+  choc: choc-one x 3 at (i-1)*31,-1
+    drop chocolate+12
+  choc: choc-one x 2 at (i-.5)*31,24
+    drop mix(chocolate;cream;odd(i))
+choc-one : group
+  with drop chocolate
+  case: poly 14,-7 10,12 both brown+14
+  drop: oval 12,11 drop at 0,-5 shine
+  swirl: line -6,-7 0,-10 6,-6 drop+30 2
+candy-cane : group "Candy cane"
+  @stand
+  cane: limb -44,-104,24 -40,-140,24 -14,-156,24 10,-140,24 14,-104,24 14,0,24 white
+    mark stripe: line -30,14 30,-14 red 7 x 7 at 14,-108+i*18
+    mark stripe: line 0,-60 0,-16 red 7 x 6 at -15,-120 turn -100+i*34 
+chocolate-bar : lying "Chocolate bar"
+  bar: group turn -22
+    choc: box 96,70 chocolate+6 at -46,0
+      mark cell: box 18,17 chocolate+16 x 16 at -36+mod(i;4)*23,-25+floor(i/4)*17 edge chocolate-14 thick 1.6
+    foil: poly -14,-37 -8,-24 -14,-12 -8,0 -14,12 -8,24 -14,37 6,37 6,-37 silver
+    wrap: box 96,76 foliage-14 at 48,0
+      mark slash: poly -60,50 20,-50 50,-50 -30,50 amber
+    seal: oval 13 cream at 24,-14
+    dot: oval 7 brown at 24,-14 edge none
+cookies : lying "Cookies"
+  cookie: cookie-one at -6,36
+  cookie: cookie-one at 8,12 flip
+  cookie: cookie-one at -4,-14
+cookie-one : cake-disc
+  w 74  h 24  thick1 12  color crust+12
+  chip: oval 7,4.6 chocolate x 9 at 60*cos(i*137.5)*sqrt((i+.4)/9),17*sin(i*137.5)*sqrt((i+.4)/9) thick 1.4
+  side: oval 6,4 chocolate x 4 at -48+i*32,26-abs(i-1.5)*5 thick 1.4
+cupcake : group "Cupcake"
+  @stand
+  case: case-paper magenta+6 high 56 w 46
+  cake: blob 48,-56 44,-64 0,-68 both crust
+  swirl: oval 56-i*14,17-i*2 pink+24+i*3 x 4 at 0,-72-i*19
+  sprinkle: line -4,0 4,0 mix(sky;yellow;odd(i)) 3.6 x 14 at (rnd(i)-.5)*(84-floor(i/5)*24),-76-floor(i/5)*19+rnd(i+20)*10 turn i*50
+  cherry: oval 11 crimson at 0,-146 shine
+gummy-bears : lying "Gummy bears"
+  bear: gummy-one x 3 at -54+i*54,-34-odd(i)*6 size .92
+    skin mix(mix(orange;green;odd(i));red;floor(i/2))
+  bear: gummy-one x 4 at -72+i*48,28+odd(i)*6 size .92
+    skin mix(mix(yellow;red;odd(i));green+10;floor(i/3))
+gummy-one : group                                    # a little jelly bear, 70 high
+  with skin red
+  body: fused shaded
+    ear: oval 8 skin at 14,-34 mirror
+    head: oval 20,18 skin at 0,-22
+    trunk: oval 20,23 skin at 0,12
+    arm: oval 8,11 skin at 19,4 turn -30 mirror
+    leg: oval 10,12 skin at 13,32 mirror
+  light: oval 5,8 white fade .25 at -8,6 edge none
+  eye: oval 2 skin-40 at 7,-24 mirror edge none
+  nose: oval 3,2 skin-40 at 0,-17 edge none
+ice-cream-cone : group "Ice cream cone"
+  cone: poly 0,0 34,-84 both wicker+10 round 3
+    mark waffle: mesh wicker-18 6 2.4
+  scoop: blob -44,-80! -42,-112 0,-134 42,-112 44,-80! 32,-86 22,-74 10,-84 -2,-72 -14,-84 -26,-74 -34,-84 chocolate+16 shaded
+  scoop2: blob -36,-116! -34,-146 0,-164 34,-146 36,-116! 26,-122 16,-110 4,-120 -8,-109 -20,-120 pink shaded shine
+  cherry: oval 9 crimson at 0,-168 shine
+  @stand
+ice-cream-tub : tub "Ice cream tub"
+  @stand
+  color brown  fill cream+6  w 84  high 86
+  lid: oval 50,46 brown+18 at 58,-120 behind
+    mark edge: ring 44,40 brown+6 edge none
+    mark dot: oval 14 pink edge none
+  body
+    mark band: box 200,24 butter at 0,-42
+    mark dot: oval 9 pink at 0,-42 edge none
+  curl: line -50,-88 -20,-94 30,-90 butter-10 3.4
+  curl: line -30,-82 10,-86 54,-86 butter-10 3.4
+liquorice : lying "Liquorice"
+  wheel: liquorice-wheel at -40,-26
+  wheel: liquorice-wheel at 30,-10 size .9
+  sweet: group x 4 at -62+i*42,40+odd(i)*4
+    base: box 32,26 mix(yellow;pink;odd(i))+floor(i/3)*20 round 2
+      mark band: box 40,10 black
+liquorice-wheel : group
+  disc: oval 44 black
+    mark coil: ring 37-i*8,35-i*8 black+34 x 4 edge none
+  eye: oval 8 rose
+lollipop : group "Lollipop"
+  @stand
+  stick: box 9,92 white round 3 at 0,-46
+  disc: oval 52 yellow at 0,-126 shine
+    mark swirl: limb 3,0,8 5,9,11 -8,15,11 -24,0,11 -16,-27,11 19,-33,11 45,-0,11 26,45,11 -29,51,11 mix(mix(rose;blue;odd(i));mix(yellow;foliage+16;odd(i));floor(i/2)) x 4 turn i*90 edge none
+marzipan : lying "Marzipan fruits"
+  back: box 172,20 gold-20 at 0,-46
+  tray: poly -86,-46 86,-46 96,44 -96,44 gold-30
+  case: case-paper brown w 22 high 20 x 6 at -54+mod(i;3)*54,-4+floor(i/3)*44
+  pear: pear-shape lime+20 size .38 at -54,-34
+  orange: oval 15 orange+14 at 0,-28
+  apple: fruit-round red+24 r 15 at 54,-28
+  straw: strawberry-red size .7 at -54,18
+  lemon: lemon-shape yellow size .28,.32 at 0,18
+  peach: fruit-round orange+24 r 14 at 54,16
+  edge1: box 194,20 gold at 0,52
+wrapped-sweets : lying "Wrapped sweets"
+  sweet: candy-one red at -34,-22 turn -14
+  sweet: candy-one blue at 38,-24 turn 20
+  sweet: candy-one yellow at -44,28 turn 4
+  sweet: candy-one green at 48,28 turn -10
+  sweet: candy-one purple at 2,4 turn -4

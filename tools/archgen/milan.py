@@ -6,9 +6,9 @@
 # crossing, four guglie at its corners, its openwork spire and the gilded Madonnina at 108.5m. Spiral turrets up to the
 # aisles' flat roofs, which are walked on (a stair between the two terraces).
 import os, json, math
+from kit import parts_build, write_json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 P = {"detail": 4, "bays": 14, "bayLen": 9.35, "naveW": 16.4, "aisleW": 9.6, "pierT": 2.8, "aisleT": 2.0,
      "naveL": "bays * bayLen", "spring": 20.0, "arcadeH": 27.0, "clearH": 32.0, "aisleRise": 2.4,
      "crown": "spring + (bayLen - pierT) / 2 * 1.7321", "aisleTop": "crown + aisleRise + 0.6", "naveTop": "clearH + naveW / 2 * 1.7321 + 1.2",
@@ -481,4 +481,4 @@ add("organ", {"type": "zone", "zone": "organ", "w": 5, "d": 4.0, "h": 12, "at": 
 doc = {"name": "Milan Cathedral",
   "_about": "THE DUOMO OF MILAN: 158m long, the front 68m and 56.5m high, the transept 93m across, the spire 108.5m. Five aisles west of the crossing stepping down in three levels, every bay rib-vaulted, three east of it round a five-faced apse (the sacristies where the outer aisles would be); a transept with aisles of its own; two tiers of flying buttresses on every bay line, and no one kind of pinnacle (`pinnacle` parts, by turns); openwork cresting over every bay; the front a bay at a time -- portal, square window, pointed window, each under its own head -- and a broken gable, between six buttresses that set back twice, the pairs carrying three different pinnacles, the middle pair doubled; the tiburio, its four guglie, its spire and the Madonnina. Spiral turrets in the westernmost bays climb to the outer aisles' flat terraces, a stair from there to the inner ones: the aisle roofs are walked on, under the flyers.",
   "params": P, "base": {"height": 1.2, "steps": 4, "stepOut": 0.8, "margin": 3}, "railing": {"type": "stone"}, "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/milan.json"), "w").write(json.dumps(doc, indent=2) + "\n")
+write_json("assets/architecture/milan.json", doc, indent=2)

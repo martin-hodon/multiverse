@@ -1,0 +1,169 @@
+skin : skin-cut "Skin"
+red-blood-cell : red-cell "Red blood cell"
+  turn -14
+white-blood-cell : white-cell "White blood cell"
+artery : vessel "Artery"
+vein : vessel "Vein"
+  wall blue
+cell : cell-cut "Cell"
+chromosome : chromosome "Chromosome"
+neuron : neuron "Nerve cell"
+bacterium : bacterium "Bacterium"
+virus : virus "Virus"
+# ---- in the cell
+ribosome : group "Ribosome"
+  @note Two halves run along the thread of RNA and string amino acids into a protein.
+  thread: line -100,22 -60,18 60,18 100,14 blue 5
+  letter: line 0,0 0,-9 blue+20 3 x 21 at -96+i*9.6,18
+  small-half: blob -46,22 -30,14 0,16 30,14 46,22 40,40 0,48 -40,40 amber shaded
+  large-half: blob -54,10 -50,-26 -24,-40 0,-32 26,-42 52,-24 54,10 0,14 crimson+14 shaded
+  protein: oval 8 mix(teal;lime;t) x 7 at 6+i*11,-38-26*sin(i*32) thick 1.8
+  carrier: limb -12,12,8 -12,-8,8 -6,-18,5 cream
+  carrier: limb 12,12,8 12,-8,8 6,-18,5 cream
+mitochondrion : group "Mitochondrion"
+  shell: oval 60,32 orange shaded 12
+  matrix: oval 52,25 orange+45 edge none
+  fold: limb -44,0,5 -38,-14,6 -32,14,6 -22,-19,6 -12,19,6 -2,-20,6 8,20,6 18,-19,6 28,16,6 36,-13,6 44,0,5 orange-10 thick 1.6
+  grain: oval 1.8 crimson x 8 at -42+i*12,5*cos(i*180) edge none
+cell-membrane : group "Membrane"
+  outside: box 180,34 sky+30 round 6 at 0,-44 edge none
+  inside: box 180,34 sky-6 round 6 at 0,44 edge none
+  tail: line -3,0 -3,14 amber-20 2 x 15 at -84+i*12,-20
+  tail: line 3,0 3,14 amber-20 2 x 15 at -84+i*12,-20
+  tail: line -3,0 -3,-14 amber-20 2 x 15 at -84+i*12,20
+  tail: line 3,0 3,-14 amber-20 2 x 15 at -84+i*12,20
+  head: oval 6 red+20 x 15 at -84+i*12,-23
+  head: oval 6 red+20 x 15 at -84+i*12,23
+  channel: blob -14,-34 0,-30 14,-34 17,0 14,34 0,30 -14,34 -17,0 violet x 2 at -36+i*72,0
+  gate: box 6,66 violet-34 round 3 x 2 at -36+i*72,0 edge none
+gene : group "Gene"
+  dna: dna
+  gene-shade: box 62,44 sun round 6 at 0,-21 fade .25 edge none under dna
+  mark-line: line -34,-42 -40,-42 -40,0 -34,0 black 2.4
+  mark-line: line 34,-42 40,-42 40,0 34,0 black 2.4
+genome : group "Genome"
+  chromosome: chromosome mix(rose;teal;t) x 12 at (mod(i;6)-2.5)*48,(floor(i/6)-.5)*110 size .85-i*.035
+nucleotide : group "Nucleotide"
+  stick: line -52,-20 0,0 50,-6 grey-30 5
+  phosphate: atom-ball amber sign "P" r 19 at -54,-22
+  sugar: ngon 21 5 sky at -2,2
+  base: ngon 24 6 rose at 48,-6
+  letter: text "A" 22 wine bold at 48,-6
+protein : group "Protein"
+  chain: line -60,20 -50,-20 -30,-36 -16,-6 -28,24 -6,38 14,14 0,-20 20,-40 44,-26 36,4 54,26 34,44 grey-30 3
+  bead: oval 9 violet at -60,20 shaded
+  bead: oval 9 mix(teal;amber;t) x 2 at -50+i*20,-20-i*16 shaded
+  bead: oval 9 mix(rose;teal;t) x 2 at -16-i*12,-6+i*30 shaded
+  bead: oval 9 mix(amber;blue;t) x 2 at -6+i*20,38-i*24 shaded
+  bead: oval 9 mix(green;red;t) x 2 at 0+i*20,-20-i*20 shaded
+  bead: oval 9 mix(violet;amber;t) x 2 at 44-i*8,-26+i*30 shaded
+  bead: oval 9 mix(sky;rose;t) x 2 at 54-i*20,26+i*18 shaded
+hormone : vessel "Hormone"
+  no red-cell
+  gland: blob -96,-90 -60,-104 -26,-88 -34,-52 -70,-46 -98,-60 amber+15 scallop 3,12
+  hormone: ngon 8 3 violet round 1.5 x 14 at -72+i*13,-66+min(i;4)*17+12*odd(i) turn i*40
+  receiver: limb 60,50 60,70 teal 12
+  receiver-cell: oval 44,24 teal+20 at 62,86
+  receiver-cup: poly 48,40 54,48 60,42 66,48 72,40 70,56 50,56 teal
+enzyme : group "Enzyme"                              # its pocket fits one thing only, and takes it apart
+  enzyme: blob -58,14 -52,-20 -24,-36! -24,-8! 0,8! 24,-8! 24,-36! 52,-20 58,14 36,48 0,56 -36,48 green shine
+  half: group mirror
+    piece: poly -21,-70 -3,-70 -3,-14 -21,-26 mix(amber;crimson;side*.5+.5) round 2 turn -5 at -1,0
+    way: line -34,-44 -44,-54 -46,-68 grey-30 3
+    way-tip: poly -52,-64 -40,-64 -46,-75 grey-30 edge none
+glucose : sugar-ring "Glucose"
+blood-plasma : group "Blood plasma"
+  glass: limb 0,-60 0,50 glass 40
+  mark plasma: box 60,60 butter at 0,-20
+  mark buffy: box 60,6 white at 0,12
+  mark cells: box 60,70 blood at 0,50
+  rim: box 48,8 glass round 3 at 0,-80
+  shine: limb -12,-66 -12,40 white 3 edge none fade .36
+  label: line 26,-40 48,-40 grey-40 2
+blood : group "Blood"
+  drop: droplet blood size 2.2
+  cell: red-cell x 3 at -8+i*8,4+odd(i)*14-6 size .34 turn i*50
+# ---- what the body gives off
+tear : face "Tear"
+  worry 18 smile -.9 cloth navy
+  hair: hair-bob hair_brown
+  tear: droplet sky+10 size .22 at 7.4,-16
+  tear: droplet sky+10 size .17 at -8,-11
+  wet: line 7.4,-20.5 7.4,-12 sky 1.4 fade .49 under tear
+sweat : face "Sweat"
+  skin skin3 blush .7 cloth grey smile .2
+  hair: hair-short hair_black
+  drop: droplet sky+20 r 13 x 6 at -11+i*4.4,-37+2.4*odd(i) size .13
+  drop: droplet sky+20 x 2 at 14.4,-26+i*9 size .16
+  drop: droplet sky+20 x 2 at -14.6,-22+i*9 size .16
+saliva : face "Spit"
+  blush .1 cloth olive
+  hair: hair-short hair_brown
+  mouth: mouth-open gape 4.4 w 5 at 0,-9.4
+  spit: limb 2,-6,2 2.4,-1,1.4 2.2,3,2.4 sky+25 thick .8
+mucus : group "Mucus"
+  handkerchief: poly -50,-34 44,-42 52,36 -44,42 white round 6 shaded 6
+  fold: line -46,-30 -10,0 -40,38 grey+30 1.8
+  fold: line 40,-38 14,0 48,32 grey+30 1.8
+  slime: blob -18,-14 4,-20 18,-8 14,10 -2,20 -20,8 lime+25 shine
+# ---- skin and tissue
+pore : skin-cut "Pore"
+  @show pore gland.sweat-gland
+fat-tissue : skin-cut "Fat"
+  @show fat-layer
+hair-single : skin-cut "Hair (one)"
+  @show hair-out hair.hair hair.root-sheath
+melanin : skin-cut "Melanin"
+  skin skin4 hairs 0
+  pigment-cell: group x 4 at -48+i*32,8
+    ray: limb 0,0,3 0,-9,1.4 chocolate around 5 by 0,0 fan 160 thick .8
+    cell: oval 5,4 chocolate
+    grain: oval 1.4 brown x 7 at (i-3)*3,-7-3*odd(i) edge none
+skin-colours : group "Skin colours"
+  hand: hand-big skin1 size .62 at -68,26 turn -40
+  hand: hand-big skin3 size .62 at 0,0
+  hand: hand-big skin5 size .62 at 68,26 turn 40
+pigment : group "Pigment"
+  heap: blob -30,8! -14,-10 0,-20 14,-10 30,8! 0,12 mix(crimson;blue;0) at -44,0
+  heap: blob -30,8! -14,-10 0,-20 14,-10 30,8! 0,12 sun at 44,0
+  heap: blob -30,8! -14,-10 0,-20 14,-10 30,8! 0,12 blue at 0,24
+  grain: oval 1.7 crimson-20 x 9 at -70+i*6,12+3*odd(i) edge none
+  grain: oval 1.7 amber x 9 at 20+i*7,12+3*odd(i) edge none
+  grain: oval 1.7 navy x 9 at -28+i*7,37+3*odd(i) edge none
+tissue : group "Tissue"
+  cell: ngon 20 6 rose+35 round 5 x 20 at -70+mod(i;5)*35+odd(floor(i/5))*17,-46+floor(i/5)*30.4 thick 2
+    nucleus: oval 6 violet at rnd(i)*4,rnd(i+4)*4
+mucous-membrane : group "Mucous membrane"
+  slime: blob -84,-34! 84,-34! 84,-18! -84,-18! lime+45 wavy 2,8
+  cilia: line 0,0 3,-12 rose-10 1.6 x 40 at -80+i*4.1,-8
+  cell: box 24,40 rose+30 round 3 x 7 at -72+i*24,14
+    nucleus: oval 6,8 violet at 0,7
+  goblet-cell: blob -9,-20! 9,-20! 10,-6 4,12 6,20! -6,20! -4,12 -10,-6 lime+15 x 2 at -48+i*96,14
+  bed: box 168,24 flesh at 0,46
+  vessel: line -80,46 -20,42 30,50 80,44 blood 4
+flesh : group "Flesh, meat"
+  slab: blob -56,-10 -30,-38 20,-36 54,-14 50,22 10,36 -36,30 meat shaded 14
+  rind: blob -56,-10 -30,-38 20,-36 54,-14 44,-12 14,-26 -26,-28 -46,-6 fat
+  marbling: line -30,4 -10,-6 10,2 30,-6 fat 3
+  marbling: line -20,20 4,12 24,18 fat 3
+  bone: oval 11 bone at -22,-10
+  marrow: oval 5 rose at -22,-10 edge none
+pulse : hand-big "Pulse"
+  turn 90 palm 1 reach 110
+  vein: line -8,100 -9,50 -10,4 blue 2 fade .25
+  feeler: group at -12,16
+    sleeve: limb -150,-22,52 -120,-10,48 teal flat
+    palm: blob -122,-32 -92,-32 -70,-20 -66,14 -84,30 -122,16 skin4
+    thumb: limb -84,24,17 -58,42,15 -44,50,12 skin4
+    finger: limb -78,-20+i*17,18 -46,-16+i*17,18 -14,-9+i*15,15 0,-3+i*14,13 skin4 x 3
+    nail: oval 5,4 skin4+30 at -3,-4+i*14 x 3 thick 1
+  beat: line 60,-90 60,-60 60,-40 46,-32 74,-22 52,-14 60,-6 60,20 60,50 red 4
+muscle-soreness : person-side "Muscle soreness"
+  skin skin3 cloth orange lower navy hairs hair_black shoes white
+  leg-near shorts 24
+  leg-far shorts 24
+  lean 26
+  arm-near raise 50 bend 4
+  arm-far raise 30 bend 10
+  sore: oval 7,12 red at 8,-64 fade .3 edge none
+  pain: pain gap 13 up 0 at 9,-64

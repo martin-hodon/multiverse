@@ -1,0 +1,272 @@
+# ---- a part of a piece of furniture
+double-bed : bed-double "Double bed"
+  @stand
+headboard : bed "Headboard"
+  @show headboard
+bed-sheet : bed "Bed sheet"
+  @show sheet mattress
+  sheet sky+20
+  mattress sky+20
+fitted-wardrobe : room "Fitted wardrobe"
+  paint sand+10
+  wardrobe: wardrobe white at -49,45 size .84,.94
+  wardrobe: wardrobe white at 29,45 size .84,.94
+  rug: rug teal at 0,78 w 130
+drawer : drawers "Drawer"
+  @stand
+  open: box 40,13 oak+18 at 0,-17
+  front-knob: oval 2.4 brass at 0,-17
+  inside: poly 20,-24 17,-28 both walnut
+  @show open front-knob inside
+worktop : counter "Worktop"
+  @show worktop
+upholstery : armchair-full "Upholstery"
+  @show cushion seat
+armrest : armchair-full "Armrest"
+  @show armrest
+toilet-bowl : toilet "Toilet bowl"
+  @show bowl seat
+furniture : group "Furniture"
+  @stand
+  wardrobe: wardrobe at -98,-0.656 size 0.578
+  lamp: floor-lamp at 92,-3.4 size 0.441
+    no glow
+  sofa: sofa seats 2 at 34,0 size 1.1
+  table: table w 46 high 18 at 36,14
+  chair: chair-side at -38,8
+mirror-image : room "Reflection in a mirror"
+  paint mint+15  floor 90
+  mirror: view at 22,-20
+    glass: box 92,130 ice round 10
+    face: person cloth rose hairs hair_red at 0,150 size .92
+      hair: hair-long hair_red
+  frame-mirror: box 92,130 none edge gold-20 thick 7 round 10 at 22,-20
+  back: group at -66,152 size .92
+    body: blob 0,-120 25,-114 32,-60! both rose shaded 12
+    neck: box 14,20 skin2 at 0,-126
+    hair: blob 0,-202 22,-192 26,-160 20,-126! both hair_red
+# ---- floors, walls, roofs: what they are made of
+roof-tile : group "Roof tile"
+  tile: roof-tile-one x 15 at 0-74+mod(i;5)*33+odd(floor(i/5))*16,74-floor(i/5)*34
+  one: roof-tile-one at -8+16,40
+  @show one
+tile : group "Tile"
+  tile: box 120,120 white round 4 shaded 8
+    mark corner: ring 26,18 blue around 4 by 84,0 first 45
+    mark star: leaf 40,16 blue around 8 by 6,0
+    mark dot: oval 9 amber
+parquet : group "Parquet"
+  floor: box 160,120 oak round 3
+    mark board: box 56,17 oak+rnd(i;-16;14) x 40 at -84+mod(i;5)*42+odd(i)*21,-66+floor(i/5)*24 turn 45-90*odd(i) thick 1.2
+floorboard : group "Floorboard"
+  board: box 170,24 oak x 4 at 0,-38+i*25
+    mark grain walnut+10 2
+  nail: oval 2 iron x 8 at (odd(i)*2-1)*78,-38+floor(i/2)*25 edge none
+  top: box 170,24 pine at 6,-18 turn -7
+    mark grain oak 2
+  @show top
+wallpaper : group "Wallpaper"
+  sheet: box 92,130 mint+16 at 0,10
+    mark flower: group x 20 at -36+mod(i;4)*24,-46+floor(i/4)*24+odd(i)*10
+      petal: oval 3.4 rose around 5 by 4,0 edge none
+      heart: oval 2.6 amber edge none
+  curl: limb -46,78 46,78 mint-4 14 flat
+  roll: limb -54,-58 54,-58 mint+16 26 flat
+  end: oval 6,13 white at 54,-58
+  hollow: oval 3,6 card at 54,-58 thick 1.4
+rung : ladder "Rung of a ladder"
+  @stand
+  one: box 32,7 pine+8 at 0,-96
+  @show one
+pillar : column "Pillar"
+  @stand
+  color stone len 120 w 22
+cat-flap : door-full "Flap in a door"
+  no panel letter-slot
+  flap: group at 0,-26
+    frame: box 34,34 white round 4
+    hatch: box 25,26 sky-10 round 3 at 0,1
+    cat: group at 0,14
+      ear: poly 3,-14 9,-20 11,-10 amber mirror
+      head: oval 11,9 amber at 0,-8
+      eye: oval 1.6 black at 4,-9 mirror
+      nose: poly -1.6,-6 1.6,-6 0,-4 rose thick 1
+  @show flap
+  @zoom 2
+window-pane : group "Window pane"
+  frame: box 120,140 white round 3
+  pane: box 48,58 sky x 4 at (odd(i)*2-1)*27,(floor(i/2)*2-1)*32
+  glass: box 48,58 ice at 27,-32
+    mark glint: line -20,20 14,-26 white 5
+    mark glint: line -4,24 24,-14 white 3
+  sill: box 136,10 white-8 at 0,74
+  @show glass
+# ---- heating, water, waste
+boiler : group "Heating boiler"
+  @stand
+  pipe: limb 0,0 0,-40 copper 7 flat x 3 step 22,0 at -22,-128
+  pipe: limb 34,-20 62,-20 62,-150 copper 7 flat
+  body: box 84,132 white round 5 at 0,-70 shaded 10
+  door: box 60,46 iron round 4 at 0,-36
+  fire: leaf 24,15 flame turn -90 x 3 at -13+i*13,-20 size 1-abs(i-1)*.3
+  gauge: oval 13 white at -18,-104
+  hand: line -18,-104 -11,-111 red 2.6
+  switch: box 24,10 lime round 5 at 20,-104
+  foot: box 12,6 iron at 32,-2 mirror
+thermostat : group "Thermostat"
+  case: box 110,110 white round 18 shaded 8
+  ring: ring 44,34 steel
+  heat: arc 39,39 150 140 red 6
+  face: oval 33 black
+  digits: text "21°" 26 white bold
+heating-costs : group "Heating costs"
+  @stand
+  radiator: radiator at -20,0
+  coin: coin-pile n 7 at 70,0
+  coin: coin-pile n 4 at 92,0
+utility-costs : group "Utility bills"
+  bill: page w 96 h 126 lines 4 at -14,0
+  bulb: group at -44,40
+    glass: oval 11 lemon
+    cap: box 9,7 steel at 0,12
+  drop: blob 0,-15! 9,2 0,11 -9,2 water at -14,42
+  flame: leaf 28,17 flame turn -90 at 16,54
+  coins: coin-pile n 6 at 58,62
+rent : group "Rent"
+  @stand
+  house: house at -30,0 size .9
+  coins: coin-pile n 7 w 20 at 58,0
+  coins: coin-pile n 4 w 20 at 86,0
+  key: key-old at 70,-77 size 0.604
+tenancy-agreement : group "Tenancy agreement"
+  sheet: page w 112 h 146 title 0 lines 0
+  house: house at 0,-26 size .3
+  line: line -40,0 40,0 ink+20 2.4 x 5 step 0,11 at 0,-14
+  sign: line -40,60 -30,52 -26,62 -14,54 -4,58 blue 2.4
+  key: key-old at 41,55 turn -30 size 0.483
+rubbish : group "Rubbish"
+  @stand
+  bag: blob 0,-64! 12,-58 34,-36 36,0! -36,0! -34,-36 -12,-58 slate shine
+  knot: blob 0,-60! 12,-76 0,-70 -12,-76 slate+10
+  can: box 14,24 red round 3 at 54,-10 turn 70
+  peel: crescent 14 .3 lemon at -54,-8 turn 40
+  bottle: limb -66,-2 -90,-2 bottle 11
+  core: group at 32,-6
+    apple: blob 0,-10 8,-9 3,0 8,9 0,10 both red+10
+  paper: ngon 11 7 paper at 84,-8 rough 2,8
+junk : group "Junk"
+  @stand
+  box: box 60,40 card at -30,-20
+  chair: chair-side at 40,0 turn 14
+  lamp: floor-lamp at -44,-38 turn -14 size 0.22
+    no glow
+  tyre: ring 24,13 rubber at 72,-24
+  frame: box 34,26 none edge walnut thick 5 at -8,-52 turn 20
+  bucket: poly 13,-26 10,0 both tin at 4,0
+  bear: teddy at -30,-52 size .7 under box
+  ball: oval 9 red at -72,-9
+  umbrella: sector 22 180 180 violet at 20,-66 turn 30
+cigarette-end : group "Cigarette end"
+  ash: poly 20,-9 36,-6 44,0 36,7 20,9 smoke rough 1.6,14
+  paper: box 40,18 white at 0,0
+  filter: box 40,18 amber at -38,0 round 2
+    mark speckle amber-25 14 1.2
+  ember: box 5,18 ember at 20,0 edge none
+  smoke: line 40,-10 52,-24 42,-36 54,-52 smoke 3
+# ---- laundry and cleaning
+net-curtain : window-big "Net curtain"
+  w 90 h 100
+  veil: box 116,116 white fade .52 at 0,2
+  fold: line 0,-54 0,58 grey+10 1.6 x 9 step 13,0 at -52,2
+  hem: box 116,8 white scallop 2,14 at 0,60
+  rail: limb -70,-58 70,-58 brass 6
+cleaning-agent : group "Cleaning agent"
+  @stand
+  bottle: blob 9,-88! 12,-74 27,-60 28,0! both yellow shaded 12
+  cap: box 22,18 red round 3 at 0,-94
+  label: box 46,34 white round 4 at 0,-28
+  star: star 11 4 .35 blue at -8,-30
+  star: star 7 4 .35 blue at 12,-22
+  sponge: box 40,18 lime round 4 at 58,-9
+bed-linen : group "Bed linen"
+  @stand
+  sheet: box 110,16 mix(sky;white;i*.25) round 6 x 4 at 0,-8-i*16
+  pillow: blob -44,0 -40,-24 0,-30 40,-24 44,0 0,4 white at 0,-66
+    mark stripes sky 8 .3
+laundry : group "Laundry"
+  @stand
+  shirt: limb -40,-50 -28,-66 -6,-58 red 22
+  towel: limb 0,-54 20,-68 36,-50 sky 22
+  sock: limb 34,-60 48,-54 46,-40 white 11
+  basket: poly 56,-52 46,0 both cream
+    mark checks cream-20 8
+  rim: box 118,9 cream round 4 at 0,-52
+washing-line : scene "Washing"
+  tree: tree-round at -96,48 size 1.6
+  pole: limb 0,72 0,-34 oak 7 x 2 step 190,0 at -94,0
+  line: line -94,-26 0,-18 96,-26 white 2.4
+  shirt: jersey-flat red at -56,-0.057 size 0.393
+  towel: box 38,56 sky at -8,8
+    mark bands white 4 .3
+  trousers: poly -15,-20 15,-20 18,40 4,40 0,0 -4,40 -18,40 denim at 36,2
+  sock: limb 0,-10 0,8 10,12 amber 9 x 2 step 18,0 at 68,-10
+  basket: basket-low at 0,84
+decoration : room "Decoration"
+  paint sky+24
+  string: line -120,-84 -60,-58 0,-70 60,-58 120,-84 iron 2
+  pennant: poly -9,0 9,0 0,22 mix(red;amber;odd(i)) x 9 at -100+i*25,-74+14*sin(i*70+20)
+  balloon: group x 3 at -84+i*13,10-odd(i)*16
+    string: line 0,18 4,54 iron 1.6
+    ball: oval 13,16 mix(rose;blue;i/2) shine
+  table: table w 100 high 40 cloth white at 24,78
+  vase: planter w 26 bloom rose at 0,38
+  candle: box 5,18 red x 2 step 14,0 at 38,24
+  flame: leaf 10,7 flame turn -90 x 2 step 14,0 at 38,14
+stain : jersey-flat "Stain"
+  color white
+  collar: poly 0,-52 12,-64 17,-60 0,-44 white-10 mirror thick 1.4
+  spot: blob -16,-6 -4,-18 10,-14 20,-2 12,14 -4,12 -14,16 wine at 2,-4 size 1.1 edge none
+  drop: oval 4,7 wine at 22,24 edge none
+  drop: oval 4 wine at -18,20 edge none
+# ---- handles, bolts, walls, brushes
+cup-handle : cup-far "Handle of a cup"
+  color blue
+  plate: oval 11,2.4 blue+20 at 0,0 behind
+  @show handle
+tool-handle : hammer "Handle"
+  @show haft
+door-bolt : group "Bolt"
+  door: box 120,130 oak at -30,0
+    mark planks oak-22 4
+  frame: box 50,130 oak-14 at 66,0
+  plate: box 74,40 iron round 4 at -14,0
+  bolt: limb -40,0 70,0 steel 14
+  knob: limb -26,0 -26,18 steel 9
+  loop: box 14,32 iron round 3 x 3 at -4+i*24+floor(i/2)*24,0
+  screw: oval 2.4 steel x 4 at -45+odd(i)*62,-15+floor(i/2)*30
+wall-plaster : group "Plaster"
+  wall: box 170,140 brick round 3
+    mark bricks brick+26 7 1.8
+  coat: poly -85,-70 85,-70 85,10 56,2 40,22 12,8 -10,34 -40,20 -56,48 -85,40 plaster+4
+  fresh: blob 14,-40 60,-50 74,-20 50,-6 20,-14 plaster-10 edge none
+  trowel: group at 48,-26 turn 24
+    blade: box 56,24 steel round 2
+    handle: limb -18,16 18,16 walnut 9
+    neck: line 0,2 0,14 iron 5
+mattress : group "Mattress"
+  top: poly -90,0 -50,-44 110,-44 80,0 white
+    mark tuft: oval 2.6 sky-10 x 12 at -58+mod(i;4)*42-floor(i/4)*14,-34+floor(i/4)*13 edge none
+  side: poly 80,0 110,-44 110,-16 80,30 white-12
+  front: box 170,30 white round 3 at -5,15
+    mark stripes sky 17 .3
+razor : group "Razor"
+  handle: limb 0,-24,11 4,20,13 0,74,11 blue
+  grip: line -4,14 8,14 blue-30 2.4 x 6 step 0,9
+  neck: poly -5,-20 5,-20 9,-42 -9,-42 steel
+  head: box 66,24 blue+10 round 5 at 0,-52
+  blade: line -27,0 27,0 steel+20 2.6 x 3 step 0,-6 at 0,-46
+  strip: box 58,5 mint round 2 at 0,-66 edge none
+scrubbing-brush : group "Brush"
+  bristle: poly (i-7)*11-4,8 (i-7)*11+4,8 (i-7)*11.6+3,44 (i-7)*11.6-3,44 straw x 15 thick 1.4
+  body: blob -88,8! -84,-12 -40,-20 40,-20 84,-12 88,8! oak
+    mark grain walnut+16 3

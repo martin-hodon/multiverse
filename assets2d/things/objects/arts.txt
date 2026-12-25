@@ -1,0 +1,308 @@
+# THINGS OF ART, STAGE, MUSIC, FILM, GAMES AND PLAY.
+
+# ---- pictures
+framed-painting : picture-frame "Painting"
+  painting: landscape
+portrait : picture-frame "Portrait"
+  w 104 h 130
+  wall: box 104,130 forest-20 edge none
+  sitter-view: view
+    frame: box 104,130 forest-10
+    woman: person cloth wine sleeve wine skin skin1 at 0,184 size 1.12
+      hair: hair-long hair_brown
+      pearls: line -11,-143 0,-136 11,-143 white 3.4
+painting-on-easel : group "Painting on an easel"
+  @stand
+  easel: easel-stand
+  picture: landscape at 0,-122 size .84
+blank-canvas : group "Canvas"
+  @stand
+  easel: easel-stand
+  canvas: box 126,94 white at 0,-119 shaded 6
+  side: box 5,94 linen-14 at 65,-117
+sketch : sheet "Sketch"                              # light lines sought for: a vase with a flower
+  with h 130
+  guide: line 0,-54 0,54 grey+30 1.4
+  guide: arc 24,30 360 0 grey+30 1.4 at 0,24
+  vase: line -10,-8 -9,4 -23,22 -14,50 14,50 23,22 9,4 10,-8 ink 2
+  vase: line -11,-9 -7,4 -20,22 -12,48 ink 1.2
+  rim: arc 10,3 360 0 ink 1.8 at 0,-8
+  stem: line 0,-10 4,-26 ink 1.8
+  petal: arc 5,4 360 0 ink 1.6 around 6 by 8,0 at 5,-36
+  pencil: pencil slope -45 amber at 24,26 size 0.463
+drawing : sheet "Drawing"                            # a child's: house, sun, tree
+  with w 150, h 110
+  sun: sun sun r 10 at -52,-34
+  house: poly -22,34 -22,2 4,-18 30,2 30,34 none edge red thick 4
+  door: box 13,20 none edge walnut thick 3 at 4,24
+  ground: line -66,35 66,35 green 5
+  trunk: line 52,34 52,12 walnut 6
+  crown: oval 14 none edge green thick 5 at 52,2
+  smoke: line 22,-12 24,-26 18,-32 24,-42 grey 3
+  crayon: pencil slope -45 blue at 44,48 size 0.463
+watercolour : group "Watercolour"
+  sheet: sheet w 150 h 100 at -14,-26
+  sky: blob -80,-66 -20,-72 50,-62 44,-38 -30,-34 -78,-42 sky edge none fade .49
+  hill: blob -80,-28 -40,-44 0,-26 48,-40 52,-12 -20,-4 -80,-8 lime edge none fade .49
+  water: blob -78,-4 0,-10 50,-6 44,14 -30,16 -76,10 turquoise edge none fade .49
+  sun: oval 9 amber edge none fade .64 at 26,-54
+  box: box 150,38 white round 5 at 6,54
+  pan: box 18,24 mix(red;yellow;i/2) round 3 x 3 at -50+i*22,54 thick 1.6
+  pan: box 18,24 mix(green;violet;i/2) round 3 x 3 at 18+i*22,54 thick 1.6
+  brush: brush-lying at 26,4
+charcoal : group "Charcoal"
+  sheet: sheet w 150 h 110
+  shade: blob -50,24 -10,-34 40,-10 46,30 0,40 grey+20 edge none fade .64
+  stroke: line -50,30+i*3 -30+i*12,-30 -10+i*14,34 coal 3 x 3
+  stick: limb 8,30 66,-6 coal 11 flat
+  stick: limb -40,50 10,60 coal-10 10 flat
+scribble : sheet "Scribble"
+  with h 110
+  swirl: line -34,10 -20,-34 0,20 14,-34 24,14 -26,-6 34,-18 -14,28 30,24 -30,-24 blue 3
+  curl: line -36,40 -26,32 -18,42 -8,32 0,42 10,32 18,42 28,32 red 3
+mural : scene "Mural"
+  air brick+8 earth concrete horizon 66
+  mark bricks brick-14 14 1.2 on frame
+  painted: blob -104,-70! 104,-74! 100,56! -102,60! turquoise edge none
+  sun: sun r 20 at 58,-34
+  hill: blob -103,58! -96,10 -50,-18 0,24 50,4 98,30 100,56! lime edge none
+  bird: leaf 46,18 red turn -160 at -10,-26
+  bird: leaf 46,18 orange turn -30 at -12,-26
+  body: leaf 56,20 red-10 turn 14 at -34,-32
+  flower: oval 8 mix(yellow;rose;i/3) around 6 by 13,0 at -58,24
+  heart: oval 8 violet at -58,24
+  man: person-side at 74,92 size .56 cloth navy flip
+collage : group "Collage"
+  ground: sheet w 170 h 130
+  piece: poly -76,-54 -10,-60 -20,4 -72,-4 sky rough 1.4,16
+  news: poly -30,-50 40,-56 48,-10 -22,-2 paper-12 rough 1.4,16
+  words: line -18,-44+i*9 34,-47+i*9 grey 2 x 5
+  red: poly 30,-40 76,-54 78,12 36,10 red rough 1.4,16
+  photo: landscape at 34,32 size .5 turn 6
+  leaf: leaf 60,30 forest turn -40 at -62,54
+  star: star 18 5 .45 amber at 56,-28
+  strip: poly -70,10 -8,2 -4,22 -66,30 amber rough 1.4,14
+mosaic : group "Mosaic"                              # a sun of small stones
+  ground: box 170,170 slate round 4
+  stone: box 11,11 mix(sea;sky;rnd(i)) x 169 at -78+mod(i;13)*13,-78+floor(i/13)*13 thick 1 turn 8*rnd(i)-4
+  sea: oval 60 slate edge none
+  ray: poly 0,-6 20,0 0,6 amber around 12 by 36,0 thick 1.4
+  ring: box 9,9 red around 14 by 27,0 thick 1.2
+  heart: box 9,9 mix(yellow;amber;rnd(i)) around 8 by 15,0 thick 1.2
+  middle: oval 7 orange thick 1.2
+ornament : group "Ornament"                          # a band of leaves and flowers
+  band: box 200,86 navy round 3
+  edge: line -98,36 98,36 gold 4
+  edge: line -98,-36 98,-36 gold 4
+  wave: line -98,0 -75,18 -50,0 -25,-18 0,0 25,18 50,0 75,-18 98,0 gold 4
+  leaf: leaf 24,11 lime x 4 at -86+i*50,10-20*odd(i) turn -50+100*odd(i)
+  leaf: leaf 24,11 lime x 4 at -64+i*50,10-20*odd(i) turn -130+260*odd(i)
+  flower: bloom-petals petals red n 6 eye 5 x 3 at -50+i*50,0 size 0.63
+bauble : group "Decoration"
+  hook: ring 8,5 gold at 0,-74 edge none
+  cap: box 20,12 gold round 2 at 0,-62
+  ball: oval 56 red shine
+    mark band: box 130,20 gold at 0,0
+    mark star: star 8 5 .45 white x 5 at -48+i*24,0
+  bow: leaf 40,24 green blunt turn -16 at 0,-66 mirror
+
+# ---- the stage
+theatre-masks : group "Drama"
+  weeping: mask sky+10 mood -1 at 38,18 turn 12
+  laughing: mask amber+20 at -36,-14 turn -10
+comedy-mask : mask "Comedy"
+  color amber+20
+tragedy-mask : mask "Tragedy"
+  color sky+10 mood -1
+instruments : group "Musical instruments"
+  drum: group at -48,44
+    body: box 80,46 red round 3
+      mark checks amber 3
+    skin: oval 41,11 cream at 0,-24
+    rim: box 84,7 brass at 0,22 round 3
+  guitar: guitar at 39,26 turn 14 size 0.798
+  trumpet: trumpet at -50,-32 turn -12 size 0.571
+
+# ---- film
+screenplay : group "Screenplay"
+  sheet: print-page at 18,4 turn 5
+  board: clapper at -26,34 turn -8
+animation : group "Animation"                        # a strip of drawings, a ball that jumps
+  strip: box 210,84 ink round 3
+  hole: box 9,9 white round 2 x 10 at -92+i*20.5,-34 edge none
+  hole: box 9,9 white round 2 x 10 at -92+i*20.5,34 edge none
+  frame: box 46,48 white x 4 at -78+i*52,0 round 1 edge none
+  ground: line -94+i*52,20 -62+i*52,20 green 3 x 4
+  ball: oval 7 red x 4 at -90+i*52+i*8,12-24*sin(i*60)
+cartoon : tv-set "Cartoon"                           # a drawn duck in a hat on the screen
+  glass_c sky
+  hill: box 160,24 lime at 0,35 edge none
+  star: sun r 11 at -54,-24
+  duck: group at 8,2
+    foot: oval 9,4 orange at 8,42 mirror
+    body: oval 24,20 yellow at 0,24
+    wing: leaf 24,14 yellow-14 turn 20 at 10,18 mirror
+    head: oval 18 yellow at 0,-10
+    bill: oval 13,6 orange at 0,-3
+    eye: oval 5,7 white at 7,-15 mirror thick 1.4
+    pupil: oval 2.4,3.6 black at 6,-14 mirror edge none
+    hat: poly 0,-46 9,-26 both red
+    brim: oval 14,3 red at 0,-27
+video-clip : mobile "Video clip"
+  glass_c night
+  dancer: person at -2,46 size .46 cloth rose lower violet
+    @stand no
+    arm-l raise 140
+    arm-r raise 60
+  play: oval 17 white fade .72 edge none
+  mark-p: poly -5,-9 11,0 -5,9 red edge none
+  bar: line -28,54 28,54 grey 3.4
+  done: line -28,54 -6,54 red 3.4
+
+# ---- games
+ace : playing-card "Ace"
+  heart: heart red at 0,0.269 size 2.2
+jack : playing-card "Jack"
+  sign "J"
+  frame: box 44,74 none edge red thick 1.4
+  man: group at 0,34
+    body: poly 21,2 14,-22 both red
+      mark stripes amber 4
+    collar: poly 0,-12 14,-24 both white thick 1.4
+    head: head size .62 at 0,-22
+    hair: hair-bob hair_blond size .62 at 0,-22
+    hat: poly -14,-52 14,-52 17,-60 4,-66 -14,-62 navy
+    plume: leaf 20,8 amber turn -150 at 12,-62
+  heart: heart red at -26,-22 size 0.637
+poker : group "Poker"
+  card: playing-card x 3 sign "A" at (i-2)*24,-14 turn (i-2)*15 ink black
+  card: playing-card sign "K" at 24,-12 turn 15
+    heart: heart red at 0,0.205 size 1.7
+  chip: poker-chip mix(red;blue;t) x 3 at -52+i*40,56+odd(i)*8
+bet : group "Bet"
+  pile: poker-chip x 6 at -44,46-i*9 size 1.4,.6 color red
+  pile: poker-chip x 4 at 2,46-i*9 size 1.4,.6 color blue
+  pile: poker-chip x 8 at 48,46-i*9 size 1.4,.6 color green
+pawn : chess-base "Pawn"
+  head: oval 19 wood at 0,-86 shaded 14
+chess-bishop : chess-base "Bishop (chess)"
+  head: blob 0,-124! 17,-100 16,-80 0,-70 both wood shaded 14
+  cut: line 2,-96 14,-112 wood-50 4
+  ball: oval 5 wood at 0,-126
+knight : chess-base "Knight (chess)"
+  no body collar
+  head: blob -20,-22! 20,-22! 24,-60 14,-96 4,-104! 0,-94! -12,-92 -34,-66 -32,-56 -22,-54 -6,-62 -8,-48 -18,-36 wood shaded 12
+  eye: oval 2.6 black at -6,-82 edge none
+  mane: line 6,-98 14,-84 16,-62 14,-34 wood-45 3
+  nostril: oval 1.6 black at -29,-62 edge none
+lottery : group "Lottery"
+  ticket: box 150,96 yellow round 4 at 0,18 turn -4
+    mark head: box 170,20 red at 0,-42
+    mark number: box 12,12 white x 24 at -60+mod(i;8)*17,-18+floor(i/8)*20
+    mark cross: line -4,-4 4,4 blue 2.4 x 3 at -43+i*34,-18+i*20
+    mark cross: line 4,-4 -4,4 blue 2.4 x 3 at -43+i*34,-18+i*20
+  ball: lottery-ball red "7" at -50,-54
+  ball: lottery-ball green "21" at 0,-62
+  ball: lottery-ball blue "49" at 50,-54
+lottery-ball : group
+  with color red, sign "7"
+  ball: oval 22 color shaded 12
+  patch: oval 13 white edge none
+  number: text sign 14 ink bold
+bowling : group "Bowling"
+  @stand
+  pin: skittle x 3 at -4+i*30,-10 under pins
+    @stand no
+  pins: skittle x 2 at 12+i*30,0
+  ball: group at -56,-32
+    ball: oval 32 navy shine
+    hole: oval 4 black x 3 at -2+i*9,-12+odd(i)*-9 edge none
+rattle : group "Rattle"
+  ring: ring 20,12 sky at 0,72
+  stem: limb 0,56 0,0 yellow 10
+  ball: oval 40 rose at 0,-34 shine
+    mark band: box 90,16 white at 0,0
+    mark dot: oval 5 sky x 5 at -32+i*16,0
+  noise: arc 54,54 40 -60 grey 4 at 0,-34
+  noise: arc 54,54 40 200 grey 4 at 0,-34
+jersey-shirt : jersey-flat "Jersey"
+  number: text "10" 46 white bold at 0,16
+sport-balls : group "Sport"
+  ball: ball-basket 40 at -34,-22
+  ball: ball-foot 36 at 40,16
+  ball: ball-tennis 20 at -30,44
+target-hit : group "Hit"
+  board: oval 74 mix(white;red;odd(i)) x 5 size 1-i*.2
+  dart: group turn -28
+    point: line 0,0 14,0 steel 3
+    barrel: limb 14,0 44,0 ink 9
+    shaft: limb 44,0 64,0 brass 5
+    feather: poly 58,0 72,-15 92,-15 80,0 92,15 72,15 blue
+hockey-puck : group "Puck"
+  side: box 150,34 black round 8 at 0,14
+  mark notch: line -72+i*9,8 -72+i*9,26 grey-30 2 x 17
+  top: oval 75,24 black+12 at 0,-4
+starting-gun : group "Starting gun"
+  arm: limb -34,96,38 -30,46,30 navy
+  wrist: limb -30,48,24 -28,20,22 skin3
+  barrel: limb 10,-14 10,-78 iron 15 flat
+  frame: poly 0,-16 22,-16 20,14 -26,22 -30,4 iron round 3
+  guard: ring 13,9 iron at 26,-4
+  hand: blob -44,-4 -28,-14 -4,-10 6,4 0,24 -20,34 -42,24 skin3
+  finger: limb -6,2,10 22,-6,8 skin3
+  smoke: cloud at 14,-104 size .9
+rosette : group "Prize"
+  tail: poly 2,20 26,20 40,92 26,82 12,92 blue-14 mirror
+  frill: oval 50 blue scallop 5,16
+  inner: oval 34 white
+  place: text "1" 44 gold bold
+goal-post-view : group "Goal"
+  @stand
+  goal: goal-frame
+  ground: box 180,6 grass at 0,2 round 2
+goal-post : group "Post"
+  @stand
+  @show post
+  goal: goal-frame h 66
+  post: limb -75,0 -75,-69 white 9 flat
+    mark band: box 12,9 red x 4 at -75,-60+i*18
+  ground: box 190,7 grass at 0,2 round 2
+
+# ---- hand and home
+knitting : group "Handicraft"
+  piece: box 96,66 teal at -22,-26
+    mark tiles teal 6 9
+    mark band: box 110,9 cream x 2 at 0,-10+i*22
+  needle: limb -82,-66 74,-50 bamboo 5
+  needle: limb 20,-84 -70,-46 bamboo 5
+  knob: oval 6 red at -82,-66
+  knob: oval 6 red at 22,-85
+  thread: line 24,-10 50,4 20,30 50,44 teal-10 3
+  ball: ball-of-yarn teal at 50,82 size .48
+    no needle bead
+fabric-samples : group "Sample"
+  piece: box 60,96 mix(red;navy;t) x 4 at -24+i*5,6 turn -36+i*24 teeth 2.4,60
+  top: box 60,96 cream at 14,10 turn 52 teeth 2.4,60
+    mark checks crimson 5
+  pin: oval 6 steel at -34,-26
+gasket : group "Seal (gasket)"
+  ring: ring 70,46 rubber+12 shine
+  inner: ring 54,50 rubber-20 edge none
+tent-camp : scene "Camping"
+  earth meadow
+  tree: tree-fir x 4 at -100+i*66,40+4*odd(i) size 1.3
+  tent: tent-far at -30,72
+  fire: fire-logs at 62,86 size 0.512
+campsite : scene "Campsite"
+  earth meadow horizon 0
+  tree: tree-round x 5 at -104+i*52,10 size 1 under ground
+  path: blob -20,110! -8,50 -30,0! -14,0! 16,50 30,110! sand edge none
+  tent: tent-far at -76,40 size .8
+  tent: tent-far teal at 20,36 size .7
+  tent: tent-far violet at -66,92
+  van: group at 66,82
+    body: box 78,48 white round 8 at 0,-32
+    mark stripe: box 90,8 sky at 0,-22 on body
+    window: box 24,16 sky-20 round 3 at -18,-40 thick 1.6
+    leaf: box 16,34 cream round 2 at 22,-26 thick 1.6
+    wheel: oval 9 black at -14,-6

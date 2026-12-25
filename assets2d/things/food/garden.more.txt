@@ -1,0 +1,176 @@
+# FRUIT, NUTS, VEGETABLES, HERBS not yet in the old set
+fruit : group "Fruit"
+  banana: limb -66,-22,9 -34,14,28 16,20,28 58,-10,10 yellow shaded at 0,-34
+  apple: fruit-round at -44,14
+  orange: oval 32 orange at 14,18 shaded shine
+  pear: blob 0,-46 12,-30 14,-12 28,8 20,32 0,36 both lime shaded shine at 62,8
+  grape: oval 9.5 purple x 10 at -14+(i-floor((sqrt(8*i+1)-1)/2)*(floor((sqrt(8*i+1)-1)/2)+1)/2-floor((sqrt(8*i+1)-1)/2)/2)*17,74-floor((sqrt(8*i+1)-1)/2)*14 shine
+fruits-berry : group "Berries"
+  straw: strawberry-red at -44,16 size 1.4
+  blue: oval 17 indigo x 3 at 14+mod(i;2)*32,30-floor(i/2)*28+i*3 shine
+  rasp: raspberry-one at 4,-28 size 1.1
+  currant: berry red r 11 crown 0 x 3 at 54-i*6,-36+i*20
+raspberry-one : group
+  with color rose-4
+  drupe: oval 8 color x 13 at (mod(i;4)-1.5)*11+odd(floor(i/4))*5,-14+floor(i/4)*11 shine
+  leaf: leaf 15,7 leaf x 4 at 0,-20 turn -170+i*50
+cowberries : group "Cowberries"
+  twig: limb -70,30,5 0,0,5 60,-40,4 bark
+  leaf: leaf-simple leaf-10 len 34 w 20 stalk 0 x 7 at -60+i*20,24-i*10 turn -120+odd(i)*110
+  berry: berry red r 13 x 6 at -30+mod(i;3)*24,24+floor(i/3)*22-mod(i;3)*8
+currants : group "Currants"
+  stem: line 0,-74 0,0 6,64 leaf-10 3.4
+  berry: berry red r 13 x 9 at -14+odd(i)*28+floor(i/8)*-10,-50+i*13
+  leaf: leaf-lobed size .8 at 2,-66 turn -30
+honeydew : group "Honeydew melon"
+  whole: oval 62,52 yellow+6 at -20,-6 shaded shine
+  slice: group at 44,30 turn -14
+    rind: sector 50 180 0 yellow+6 at 0,-14
+    flesh: sector 43 180 0 lime+40 at 0,-14 edge none
+    seed: leaf 7,4 cream x 5 at -20+i*10,-8 turn 90 thick 1
+nut : group "Nuts"
+  walnut: walnut-one at -46,6 size .9
+  hazel: hazelnut-one at 16,22 size .8
+  almond: almond-one at 62,10 size .8
+  hazel: hazelnut-one at 8,-32 size .8
+hazelnuts : group "Hazelnuts"
+  nut: hazelnut-one at -44,8
+  nut: hazelnut-one at 22,24 turn 14
+  cracked: group at 46,-34
+    shell: sector 30 180 0 caramel
+    kernel: oval 21,20 cream-6 at 0,-4
+nutmeg : group "Nutmeg"
+  nut: blob 0,-40 28,-20 30,14 0,38 both brown+10 shaded at -36,0
+    mark wrinkle: line -22+i*11,-36 -26+i*13,0 -20+i*10,34 brown-6 2 x 5
+  half: group at 46,14
+    face: blob 0,-36 26,-18 28,12 0,34 both tan+16
+      mark vein: line 0,0 12,-6 22,-2 34,-10 brown 3 x 9 turn i*40
+  dust: speckle-heap brown at 20,58
+raisins : pile "Raisins"
+  of bit-raisin  rows 4  dx 31  dy 21  wild 90
+bit-raisin : group
+  body: blob -17,1 -12,-10 2,-12 15,-8 18,3 8,12 -8,11 mix(purple;brown;.55)-14 rough 1.6,12 shine .5
+    mark fold: line -12,-3 -2,1 10,-4 purple+4 1.8
+    mark fold: line -9,6 2,6 12,3 purple+4 1.6
+tangerine : group "Tangerine"
+  fruit: blob 0,-30 34,-26 46,4 28,32 0,34 both orange shaded shine at -30,-4
+  leaf: leaf-simple len 36 w 18 stalk 6 at -30,-32 turn -20
+  half: group at 48,24
+    pith: oval 36,32 orange
+    seg: leaf 26,14 orange+30 blunt around 9 by 6,0 thick 1.4
+sour-cherry : group "Sour cherries"
+  stalk: line 0,-72 -20,-30 -32,8 leaf-10 3.6
+  stalk: line 0,-72 20,-30 34,14 leaf-10 3.6
+  cherry: oval 27,25 crimson-14 at -34,30 shaded shine
+  cherry: oval 27,25 crimson-14 at 36,36 shaded shine
+  leaf: leaf-simple len 46 w 24 stalk 0 at 0,-70 turn 10
+pistachios : group "Pistachios"
+  nut: pistachio-one at -44,10 turn -20
+  nut: pistachio-one at 20,26 turn 16
+  nut: pistachio-one at 26,-34 turn -8
+pistachio-one : group
+  back: oval 34,24 tan+24
+  kernel: leaf 54,25 lime-10 at -27,-5 blunt shaded
+  front: blob -34,2 -16,6 16,2 33,-8 32,12 10,24 -18,22 tan+30 shaded
+pecans : group "Pecans"
+  nut: blob 0,-46 20,-26 23,10 0,46 both rust+10 shaded shine at -40,0 turn -12
+    mark streak: leaf 18,5 rust-16 x 3 at -8+i*8,-26+odd(i)*8 turn 90 edge none
+  kernel: group at 36,6 turn 16
+    lobe: blob 2,-42 18,-34 22,0 18,34 3,40 brown+12 shaded mirror
+      mark fold: line 14,-24+i*16 4,-20+i*16 brown-10 2.4 x 4
+cashews : group "Cashews"
+  nut: cashew-one at -34,-14 turn -10
+  nut: cashew-one at 36,2 turn 130
+  nut: cashew-one at -16,46 turn 40
+cashew-one : group
+  limb -26,-6,20 -8,16,26 18,10,24 28,-14,16 cream-8 shaded
+brazil-nuts : group "Brazil nuts"
+  nut: brazil-one at -40,8 turn -14
+  nut: brazil-one at 24,-20 turn 24
+  kernel: leaf 74,30 cream at 14,46 blunt shaded
+brazil-one : group
+  body: blob -40,14 -26,-14 4,-24 34,-8 40,10 6,22 brown shaded
+  ridge: line -38,12 -6,0 38,8 brown-20 2.4
+  ridge: line -6,0 4,-22 brown-20 2.4
+vegetables : group "Vegetables"
+  leek: carrot-one at -36,24 turn -24
+  pepper: pepper-bell at 40,-18
+  tomato: oval 29,26 red at -6,34 shaded shine
+  tomleaf: leaf 15,7 leaf x 5 at -6,10 turn -170+i*40
+  cucumber: limb -80,60,24 0,72,28 78,58,22 forest+10 shaded
+    mark light: line -72+i*24,55+sin(i*30)*6 -60+i*24,57+sin(i*30+15)*6 leaf+10 2.6 x 6
+gherkins : jar "Gherkins"
+  fill lime+34
+  gherkin: gherkin-one x 4 at -24+i*16,-42+odd(i)*6 turn 86+i*3 over body
+  dill: line 0,0 -8,-14 leaf 2.6 x 6 at -20+i*8,-12
+gherkin-one : group
+  body: limb -28,0,15 0,3,19 28,0,14 olive+6 shaded
+    mark wart: oval 1.8 olive+34 x 9 at -24+i*6,-3+odd(i)*7 edge none
+red-cabbage : group "Red cabbage"
+  head: oval 66,60 purple-4 shaded
+    mark leaf: blob -80,-40 -20,-50 30,-20 44,40 20,80 -80,70 purple+8 edge purple-20
+    mark vein: line -40,50 -20,0 0,-30 purple+40 4
+    mark vein: line -20,0 -46,-20 purple+40 3
+    mark vein: line -26,16 14,4 purple+40 3
+  half: group at 66,34 size .7
+    face: oval 48,46 cream
+      mark ring: ring 44-i*9,39-i*9 purple x 5
+    core: blob 7,46! 5,20 0,6 both cream+20
+sauerkraut : bowl-served "Sauerkraut"
+  fill cream-4
+  strip: line -20,4 -6,-8 8,4 22,-6 cream+10 4.4 x 16 at -38+mod(i;6)*16,2-floor(i/6)*13 turn i*47
+  strip: line -18,2 -4,-6 8,4 18,-4 butter-14 2.6 x 12 at -36+mod(i;5)*18,0-floor(i/5)*13 turn i*61
+  berry: oval 4 indigo-20 x 3 at -24+i*24,-10+odd(i)*8
+parsley : group "Parsley"
+  stem: line 0,64 0,20 (i-1)*40,-20 leaf-8 4 x 3
+  leaf: leaf-coriander size .95 x 3 at (i-1)*40,-16-odd(i)*24 turn -120+i*30
+  leaf: leaf-coriander size .7 x 2 at -30+i*60,20 turn -160+i*140
+basil : group "Basil"
+  stem: line 0,70 0,-40 leaf-8 5
+  leaf: leaf-simple leaf+4 len 58 w 38 stalk 6 x 2 at 0,36 turn -160+i*140
+  leaf: leaf-simple leaf+4 len 48 w 32 stalk 6 x 2 at 0,0 turn -150+i*120
+  leaf: leaf-simple leaf+10 len 34 w 22 stalk 0 x 3 at 0,-34 turn -130+i*40
+mint : group "Mint"
+  stem: line 0,74 0,-50 crimson-10 5
+  leaf: leaf-simple leaf len 52-i*5 w 28-i*3 stalk 2 x 4 at 0,50-i*28 turn -24
+  leaf: leaf-simple leaf len 52-i*5 w 28-i*3 stalk 2 x 4 at 0,50-i*28 turn -156
+  top: leaf-simple lime len 26 w 14 stalk 0 at 0,-46 turn -90
+rosemary : group "Rosemary"
+  twig: rosemary-bit at 0,0 size 2.4 turn -30
+  flower: oval 7,5 lilac x 5 at -34+i*18,24-i*18 turn i*40
+thyme : group "Thyme"
+  stem: line (i-1)*6,66 (i-1)*18,10 (i-1)*40,-56 bark+10 3.6 x 3
+  leaf: oval 9,5 olive+6 x 24 at (mod(i;3)-1)*(10+floor(i/3)*4.2)+odd(floor(i/3))*14-7,46-floor(i/3)*14 turn odd(floor(i/3))*80-40
+  flower: oval 6 lilac x 6 at -44+mod(i;3)*44-4+floor(i/3)*9,-60-floor(i/3)*4
+sage : group "Sage"
+  stem: line 0,72 0,-40 olive 5
+  leaf: leaf-simple olive+34 len 64 w 24 stalk 6 veins 7 x 2 at 0,42 turn -158+i*136
+  leaf: leaf-simple olive+34 len 58 w 22 stalk 6 veins 7 x 2 at 0,10 turn -140+i*100
+  leaf: leaf-simple olive+40 len 44 w 17 stalk 0 veins 6 x 3 at 0,-24 turn -116+i*26
+wild-garlic : group "Wild garlic"
+  leaf: leaf 124,30 leaf shaded at -4,66 turn -122
+  leaf: leaf 124,30 leaf+8 shaded at 4,66 turn -56
+  stem: limb 0,66,5 0,-40,4 lime
+  ray: line 0,0 26,0 lime 2 x 9 at 0,-40 turn -180+i*22
+  star: group x 9 at 28*cos(-180+i*22),-40+28*sin(-180+i*22)
+    petal: leaf 10,5 white around 6 by 1,0 thick 1
+    eye: oval 2 leaf edge none
+  bulb: oval 9,13 white at 0,72
+horseradish : group "Horseradish"
+  leaf: leaf 60,18 leaf at (i-1)*7,-44 turn -120+i*30 x 3
+  root: limb 0,-46,32 -4,0,28 4,50,16 14,84,5 tan+24 shaded
+    mark ring: line -14+odd(i)*12,-34+i*17 -2+odd(i)*12,-33+i*17 tan-6 2.4 x 6
+  side: limb 4,36,7 24,56,4 tan+20 under root
+  shaving: limb -14,0,7 0,-7,7 14,0,7 cream x 5 at 48+mod(i;2)*24,26+floor(i/2)*16 turn i*40 thick 1.4
+chives : group "Chives"
+  blade: limb (i-5)*2.6,60,5 (i-5)*4,0,5 (i-5)*9,-56-mod(i*7;4)*7,2 leaf+odd(i)*8 x 11
+  flower: group x 2 at -46+i*76,-64+i*-8 size .8
+    ball: leaf 16,6 lilac around 12 by 3,0
+  tie: box 38,8 red round 3 at 0,38
+spring-onion : group "Spring onions"
+  onion: group x 4 at -30+i*20,0 turn -9+i*6
+    leaf: limb -2,0,8 (i*2-1)*16,-80,3 leaf x 2
+    stem: limb 0,46,12 0,0,10 -1,-10,9 lime+34
+    bulb: oval 9,11 white at 0,50 shaded
+    root: line 0,60 (i-1)*5,72 cream-20 1.6 x 3
+  band: box 78,8 red round 3 at 0,14

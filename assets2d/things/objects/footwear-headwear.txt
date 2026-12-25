@@ -1,0 +1,455 @@
+# SHOES AND HATS. Kinds: parts/folk-wear.txt.
+baseball-cap : group "Baseball cap"
+  @note a plain six-panel baseball cap: a round crown with seams meeting at a button, air holes, a long curved peak with stitching -- no logo
+  @3d clothes/baseball-cap
+  @stand
+  with color blue
+  peak: blob 34,28! 66,22 106,40 104,50 60,46 -10,32! color-8 shaded
+  crown: blob -70,30! -72,-10 -46,-48 0,-58 46,-46 66,-8 64,30! 0,36 color shaded shine
+    mark seam: line 0,-60 -34,-20 -42,40 color-30 2
+    mark seam: line 0,-60 34,-20 40,40 color-30 2
+    mark hole: oval 2 color-40 at 26,-30 mirror
+  button: oval 7,4 color-14 at 0,-58
+beanie : group "Beanie"
+  @note a knitted wool beanie: a turned-up ribbed cuff, stockinette crown and a fluffy pom-pom on top
+  @3d clothes/beanie
+  @stand
+  crown: blob -58,34! -60,-10 -36,-46 0,-54 36,-46 60,-10 58,34! red+8 shaded
+    mark knit: tiles red+8 11 9
+  cuff: poly -56,16 56,16 54,50 -54,50 cream round 5
+    mark rib: stripes cream-16 15 0 .3
+  pompom: oval 21 cream at 0,-68 scallop 3,14
+    mark wool: speckle cream-16 14 1.6
+beret : group "Beret"
+  @note a color wool beret: a soft flat round crown worn tilted, a little stalk on top, a leather-bound headband
+  @stand
+  with color navy
+  band: poly -50,26 50,26 46,40 -46,40 chocolate round 6
+  crown: blob -86,6 -74,-24 -10,-44 60,-34 88,-4 74,24 10,32 -64,28 color shaded
+  gloss: oval 34,9 color+22 at -30,-18 turn -7 edge none
+  stalk: limb 4,-40 6,-52 color-10 6
+bonnet : group "Bonnet"
+  @note a Victorian poke bonnet, 3/4 front: a deep straw brim framing the face (no face shown), a soft crown behind, a silk ribbon round it tied in a bow under the chin, silk flowers at the side
+  @3d clothes/bonnet
+  @stand
+  brim: blob 0,-86 48,-74 68,-24 56,28 30,44 0,48 -30,44 -56,28 -68,-24 -48,-74 straw+20 shaded
+    mark braid: oval 60-i*8,58-i*7 none at 0,-22 x 3 edge straw-14 thick 1.6
+  lining: oval 47,52 rose+60 at 0,-22
+  hollow: oval 38,44 taupe-40 at 0,-22
+  ribbon: limb -58,22 -30,44 0,50 30,44 58,22 blue+30 9
+  bow: bow blue+30 at 0,54 size 2
+  tail: limb 4,56 14,80,9 blue+30 mirror
+  bloom: bloom-petals white amber r 9 w 9 eye 3 at -36,-78
+  bloom: bloom-petals rose amber r 9 w 9 eye 3 at -52,-62
+  bloom: bloom-petals amber red r 9 w 9 eye 3 at -62,-42
+boots : shoe-pair "Boots"
+  @note a pair of brown leather lace-up work boots over the ankle: hooks, a padded collar, a pull loop, a stitched welt, a chunky lugged sole and heel
+  @3d clothes/boots
+  shoe boot-work
+boot-work : shoe-tall
+  lugs 11
+  collar: box 58,13 color-14 round 5 at -37,-68
+  loop: ring 9,5 color-20 at -62,-78 behind
+  cap: line 46,6 40,18 42,32 color-30 2.4
+  laces: boot-laces n 6 at 0,4
+  welt: line -60,29 72,29 amber 1.6
+bowler-hat : hat-round "Bowler hat"
+  @note a black hard felt bowler (derby): a round dome crown, a narrow band and bow, a short brim rolled up at the sides
+  color black+8  band black-20  brim 74  deep 20  high 72  dent -7  lid 40  wide 47
+  crown: blob 0,-72 30,-64 45,-38 46,2! 0,12 both color shaded
+    mark band: limb -99,-6 -46,-6 0,4 46,-6 99,-6 band wide 13
+  gloss: oval 7,20 black+40 at -24,-42 turn 14 edge none
+  bow: bow black at -46,-4 size .9 turn 20
+cap : group "Flat cap"
+  @note a tweed flat cap: a flat crown sloping forward and sewn to a short stiff peak, herringbone weave, a button on top
+  @3d clothes/cap
+  @stand
+  peak: blob -34,20! 40,24! 76,6 60,30 10,38 -30,32 khaki-34 shaded
+  crown: blob -80,14 -70,-18 -20,-34 40,-28 80,2 74,14 40,24 -34,26 khaki-26 shaded
+    mark weave: mesh khaki-40 16 1
+  button: oval 5,3.4 khaki-40 at 4,-32
+chef-hat : group "Chef's hat"
+  @note a chef's toque blanche: a tall pleated white band and a puffed, mushrooming top
+  @stand
+  puff: blob 46,10! 60,-10 80,-34 66,-66 30,-68 0,-80 -36,-70 -70,-60 -78,-28 -58,-8 -46,10! silver+72 shaded
+    mark fold: line 24,0 34,-50 silver-6 2 mirror
+  band: poly 46,0 44,70 both silver+66 round 3 shaded
+    mark pleat: stripes silver-4 11 0 .2
+clogs : shoe-pair "Clogs"
+  @note a pair of Dutch klompen: whole carved willow-wood clogs painted yellow with a red tulip, a high rounded body, a raised pointed toe and a flat heel
+  shoe clog
+clog : group
+  body: blob -66,-20! -20,-16 6,-26! 40,-6 80,-4 70,28 48,46! -6,46! -14,38 -30,46! -60,46! -68,20 sun shaded
+  mouth: oval 34,7 sun-45 at -30,-17 turn 2
+  stem: line 40,32 40,16 green 3
+  leaf: leaf 14,6 green at 40,32 turn -55 
+  leaf: leaf 14,6 green at 40,32 turn -125
+  tulip: blob 0,-8! 4,-4 8,-9! 7,3 0,6 both red at 40,10
+conical-hat : group "Conical hat"
+  @note an Asian conical sun hat (non la / douli): a shallow wide cone of palm leaf over bamboo rings, the ribs radiating from the point, a cloth chin strap
+  @3d clothes/jingasa
+  @stand
+  strap: limb -30,20 -14,46 0,52 14,46 30,20 crimson 6
+  cone: blob 0,-66! 84,14! 44,28 0,32 -44,28 -84,14! straw-6 shaded
+    mark ring: line -90,14-i*17 0,30-i*17 90,14-i*17 straw-30 1.6 x 5
+    mark rib: line 0,-66 -80+i*20,34 straw-24 1.2 x 9
+cowboy-hat : group "Cowboy hat"
+  @note a tan felt western hat: a tall cattleman crown creased down the middle and pinched at the front, a wide brim curled up at the sides, a braided leather band
+  @stand
+  crown: blob -44,24! -44,-20 -32,-56 -14,-62 0,-54 14,-62 32,-56 44,-20 44,24! 0,32 tan-10 shaded
+    mark dent: blob 0,-60 10,-50 7,-22 0,-14 -7,-22 -10,-50 tan-28
+    mark band: limb -60,10 0,20 60,10 bark wide 13
+  brim: blob -88,-14! -58,18 0,22 58,18 88,-14! 66,34 0,46 -66,34 tan-4 shaded
+feather-headdress : group "War bonnet"
+  @note a Plains war bonnet, front view: a halo of eagle feathers (white for two thirds, dark brown-black tips) set side by side along a beaded browband, each with a red wrapping and a small fluffy plume at its base; beaded rosettes at the temples with long white ermine strips hanging from them
+  feather: eagle-feather around 17 by 38,0 fan 164 size 1.16
+  ermine: limb 0,0 0,38 white 11 at 34,20 mirror
+  ermine-tip: poly -5,34 5,34 0,48 black at 34,20 mirror
+  band: limb -40,10 0,0 40,10 white 15 flat
+    mark lozenge: ngon 6 4 red x 7 at -33+i*11,3+abs(i-3)*1.6
+    mark lozenge: ngon 3.6 4 blue x 6 at -27.5+i*11,3+abs(i-2.5)*1.6
+  rosette: group at 40,12 mirror
+    oval 11 blue
+    oval 7.6 white edge none
+    oval 4.4 red edge none
+eagle-feather : group                                 # pointing right, 70 long
+  vane: leaf 72,15 white blunt fat .7
+    mark tip: box 30,30 black at 62,0
+  quill: line 0,0 66,0 black+30 1.2
+  plume: oval 6 silver+60 scallop 1.4,7
+  wrap: box 12,5 red at 6,0 thick 1.2
+fez : group "Fez"
+  @note a red felt fez: a short truncated cone with a flat top and a black silk tassel on a cord from its centre
+  @3d clothes/fez
+  @stand
+  @fit .85
+  body: poly -36,-54 36,-54 50,58 -50,58 crimson shaded
+    mark gloss: box 8,150 crimson+30 at -24,0
+  foot: line -49,52 49,52 crimson-40 2
+  top: oval 36,9 crimson+10 at 0,-54
+  cord: line 0,-54 20,-60 40,-50 44,-30 black 2.6
+  tassel: tassel-silk black at 44,-32
+  button: oval 4,3 black at 0,-55
+flip-flops : group "Flip-flops"
+  @note a pair of rubber thong sandals seen from above: flat foam soles shaped to the foot, a Y strap from the post between the first two toes (the side view hides it, so they are shown from above)
+  shoe: flip-flop at -36,0 flip turn -4
+  shoe: flip-flop at 36,0 turn 4
+flip-flop : group
+  under: sole-top sea-20 at 1,5
+  sole: sole-top sea+20
+  mark tread: spots sea-10 9 1.5 on sole fade .6
+  strap: limb 16,8 6,-18 -2,-44 amber 8
+  strap: limb -20,8 -14,-18 -2,-44 amber 8
+  post: oval 5 amber+20 at -2,-45
+fur-hat : group "Fur hat (ushanka)"
+  @note a Russian ushanka, 3/4 view: a fur crown, the front flap turned up, the ear flaps down with their ties hanging
+  @3d clothes/fur-hat
+  @stand
+  flap: blob 46,0! 72,0! 74,44 62,70 48,54 brown+16 mirror shaded rough 1.4,20
+  tie: line 60,66 64,82 58,90 black 2.6 mirror
+  crown: blob -66,10! -68,-34 -36,-62 0,-66 36,-62 68,-34 66,10! chocolate shaded rough 1.4,40
+  front: blob -72,-14 -34,-26 0,-28 34,-26 72,-14 70,20 30,26 0,28 -30,26 -70,20 brown+16 rough 2.4,44
+    mark tuft: line -60+i*17,-6+odd(i)*8 -56+i*17,8+odd(i)*8 brown-20 2 x 8
+geta : group "Geta"
+  @note a pair of Japanese geta in 3/4 view from the front: flat unpainted wooden boards on two teeth, red hanao thongs in a V from the hole between the toes to two side holes a third of the way back
+  @stand
+  @fit .85
+  shoe: geta-one at -38,0
+  shoe: geta-one at 38,0
+geta-one : group
+  tooth: box 52,18 oak+4 at 0,64
+  edge: box 58,12 oak+10 round 1 at 0,50
+  board: box 54,108 pine round 9 at 0,-8
+    mark grain: line -16+i*11,-70 -14+i*10,60 pine-14 1.4 x 4
+  thong: limb 22,-16 14,10 0,28 crimson 9 mirror
+  knot: oval 5 crimson-14 at 0,29
+hard-hat : group "Hard hat"
+  @note a yellow construction hard hat: a domed shell with a raised centre ridge, a short peak at the front and a moulded rim
+  @3d clothes/hard-hat
+  @stand
+  dome: blob -76,30! -74,-14 -44,-50 0,-56 44,-46 66,-10 72,20 78,30! sun-4 shaded
+    mark ridge: line 6,-70 14,-20 26,40 sun-28 2 
+    mark ridge: line -14,-70 -10,-20 -4,40 sun-28 2
+    mark gloss: limb -60,20 -56,-18 -36,-40 white 5 fade .36
+  rim: limb -80,32 0,36 66,34 92,28 sun-8 10
+hat : hat-round "Felt hat"
+  @note a grey felt fedora: a teardrop-pinched crown with a centre dent, a grosgrain band and bow, the brim snapped down at the front and up at the back
+  @3d clothes/felt-hat
+  color grey-20  dent 14  high 74  wide 46  lid 38  brim 82  deep 24
+  crease: blob 0,-64 14,-56 10,-34 0,-24 -10,-34 -14,-56 color-22 edge none
+  bow: bow black at -44,-6 size .9 turn 20
+headband : group "Headband"
+  @note an Alice band seen from the front: a padded fabric arch, polka-dot cotton, tapering to its ends, with a knot on top
+  @3d items/jewelry/head/headband
+  @fit .8
+  band: limb -66,62,9 -70,0,17 -44,-52,22 0,-70,24 44,-52,22 70,0,17 66,62,9 teal shaded
+    mark dots: spots white 12 2.2
+  bow: bow teal+4 at 0,-70 size 2.3
+headscarf : group "Headscarf"
+  @note a printed cotton headscarf tied under the chin, 3/4 view: the folded front edge round the face, the knot and its two hanging ends; no face shown
+  @3d clothes/headscarf
+  @stand
+  scarf: blob 0,-84 48,-68 66,-20 54,30 20,52 0,54 -20,52 -54,30 -66,-20 -48,-68 red+8 shaded
+    mark dots: spots cream 11 3
+  hollow: oval 36,50 wine-24 at 0,-20
+  fold: limb 26,28 38,-18 24,-60 0,-70 red+16 9 mirror
+  end: leaf 40,24 red+8 at 4,50 turn 58 mirror
+  knot: oval 9 red+16 at 0,48
+hennin : group "Hennin"
+  @note a 15th-century Burgundian hennin, side view facing right: a tall brocade cone worn tilted back, a black velvet band and frontlet loop at the brow, a sheer veil falling from its point behind it
+  @3d clothes/hennin
+  @stand
+  veil: blob -14,-88! 0,-86! 12,-20 16,60 -4,84 -50,84 -44,20 silver+60 fade .64
+    mark fold: line -8,-84 -40+i*18,84 silver-10 1.6 x 3
+  cone: poly -10,-88 -2,-90 76,38 28,66 wine+24 round 2 shaded
+    mark weave: spots amber 10 1.4
+  band: poly 80,34 88,46 30,78 24,66 black+10 round 2
+  loop: ring 9,5 black at 62,72
+  knob: oval 5 silver+40 at -6,-89
+high-heels : shoe-pair "High heels"
+  @note a pair of red patent stiletto court shoes: a pointed toe, a low cut vamp, a slim stiletto heel
+  shoe heel-court
+ice-skates : shoe-tall "Ice skates"
+  @note a white leather figure skate: a laced boot with hooks and a heel, screwed to a steel blade with a toothed toe pick
+  @stand
+  color silver+66  sole brown  up -74
+  blade: limb -66,70 40,70 74,66 84,58 steel 7
+  post: poly 34,46 50,46 46,68 38,68 steel
+  post: poly -52,46 -36,46 -40,68 -48,68 steel
+  toe: line 46,8 40,20 44,32 color-20 2
+  collar: box 56,9 color-14 round 2 at -36,-72
+  laces: boot-laces slate n 7 at 0,8
+kokoshnik : group "Kokoshnik"
+  @note a Russian kokoshnik, front view: a tall crescent (halo) of red velvet embroidered in gold thread and seed pearls, a pearl net (podzor) fringe over the brow, ribbons at the back
+  @3d clothes/kokoshnik
+  @fit .85
+  ribbon: poly 52,36 70,36 60,84 crimson-10 mirror
+  body: blob -72,38! -76,-10 -52,-54 0,-76 52,-54 76,-10 72,38! crimson-4 shaded
+    mark scroll: line 14,20 34,8 50,-14 30,-24 24,-8 40,2 60,14 gold 2.6 mirror
+  pearl: pearl r 4 x 17 at 67*cos(196+i*9.25),4+72*sin(196+i*9.25)
+  stone: stone-set green r 12 tall 1.25 at 0,-14
+  stone: stone-set blue r 6 tall 1.3 at 46,-34 mirror
+  net: group x 3 at 0,52+i*7
+    pearl: pearl r 3.4 x 17-i*2 at (i-(16-2*j)/2)*7,0
+    with j i
+  band: box 146,12 gold round 2 at 0,40
+mitre : group "Mitre"
+  @note a bishop's mitre, front view: two stiff pointed shields of white damask joined at the sides, gold orphrey bands up the middle and round the base set with stones, two lappets hanging behind
+  with color silver+70
+  lappet: limb 24,50 24,86 silver+60 11 flat mirror
+  end: box 17,10 gold at 24,80 mirror
+  fringe: fringe gold 16 5 9 at 24,84 mirror
+  body: blob 0,-86! 34,-54 52,-22 50,54! both color shaded
+    mark weave: mesh silver+20 9 1
+    mark stripe: box 18,200 gold at 0,0
+    mark band: box 140,20 gold at 0,44
+  stone: stone-set crimson gold-20 r 5 at 0,-52
+  stone: stone-set green gold-20 r 5 at 0,-22
+  stone: stone-set blue gold-20 r 5 at 0,8
+  gem: stone-set crimson gold-20 r 5 at 30,44 mirror
+  gem: stone-set blue gold-20 r 5 at 0,44
+moccasins : shoe-pair "Moccasins"
+  @note a pair of soft smoke-tanned moccasins: one-piece sole and sides gathered round a beaded U-shaped vamp (geometric beadwork), a turned-down ankle cuff with a short fringe
+  shoe moccasin
+moccasin : group
+  body: blob -66,40! -70,-4 -40,-10 0,-2 40,-6 72,12 80,34 66,44! tan shaded
+    mark stitch: line -66,36 70,38 cream 1.4
+  vamp: blob 2,4 30,-8 60,2 74,18 50,24 20,20 cream
+    mark bead: ngon 8 4 red x 3 at 22+i*18,8+i*3
+    mark bead: ngon 4 4 blue x 3 at 31+i*18,9+i*3
+  cuff: poly -70,-14 -2,-12 -6,12 -68,12 tan-16 round 4
+  fringe: fringe tan-16 58 11 13 at -37,11
+  dots: oval 2.4 sky-20 x 6 at -60+i*10,-1 edge none
+mortarboard : group "Mortarboard"
+  @note a graduate's mortarboard: a stiff square board on a skullcap, a button at the centre and a tassel hanging over the edge
+  @stand
+  cap: blob -44,-10! 44,-10! 44,22 30,40 0,44 -30,40 -44,22 slate-44 shaded
+  board: poly 0,-54 84,-24 0,6 -84,-24 slate-50 round 2
+  edge: poly -84,-24 0,6 84,-24 84,-18 0,12 -84,-18 slate-60
+  cord: line 0,-26 50,-24 72,-18 74,14 gold 3
+  tassel: tassel-silk gold at 74,16 size 1.1
+  button: oval 6,3.4 gold at 0,-26
+nemes : group "Nemes headdress"
+  @note the ancient Egyptian royal nemes, front view: a striped gold and lapis-blue headcloth with a gold brow band, wide side wings behind the ears, two striped lappets on the chest and the rearing uraeus cobra at the brow; no face shown
+  @3d clothes/pharaoh-crown
+  lappet: poly 22,20 44,20 42,80 24,80 gold mirror
+    mark stripe: bands blue-24 9
+  wing: poly 26,-56 46,-46 76,36 34,36 gold mirror round 2
+    mark stripe: bands blue-24 9
+  crown: blob 0,-84 34,-74 50,-34 44,2 30,34 0,38 both gold
+    mark stripe: line 4+i*9,-86 26+i*7,40 blue-24 5 x 6 mirror
+  hollow: blob 0,-34 32,-30 34,0 24,30 0,40 both bark-40
+  band: limb -38,-26 0,-42 38,-26 gold+10 10
+  cobra: limb 0,-36,7 -2,-52,10 2,-64,12 0,-74,6 gold shaded
+  hood-mark: oval 3,6 blue at 0,-58
+pith-helmet : hat-round "Pith helmet"
+  @note a khaki pith sun helmet: a tall domed crown, a brim sloping down all round (longer at the back), a cloth band and a vent button on top
+  color mix(sand;khaki;.45)+16  band khaki-10  brim 88  deep 20  wide 60  lid 44  high 80  dent -6  bandw 18
+  mark seam: line 0,-90 -30,-40 -34,20 color-16 2 on crown
+  mark seam: line 0,-90 30,-40 34,20 color-16 2 on crown
+  gloss: oval 8,20 white at -28,-52 turn 16 edge none fade .25
+  vent: box 14,10 color-10 round 3 at 0,-88
+pointed-hat : hat-round "Wizard's hat"
+  @note a wizard's hat: a tall blue cone with a soft bent tip, a wide brim, scattered gold stars and a crescent moon
+  @3d clothes/pointed-hat
+  color indigo+4  band indigo-14  brim 84  deep 20  wide 40
+  crown: blob -40,2! -20,-44 12,-88 36,-112! 38,-94 30,-60 36,-30 40,2! 0,12 color shaded
+  star: star 7 5 .45 sun at -16,-20
+  star: star 5 5 .45 sun at 12,-44
+  star: star 5 5 .45 sun at 22,-10
+  star: star 4.4 5 .45 sun at 22,-86
+  moon: crescent 8 .3 sun at 0,-8 turn 160
+poulaines : shoe-pair "Poulaines"
+  @note a pair of 14th-15th century poulaines (crakows): soft black leather shoes with very long pointed toes stuffed with moss, a buckled strap over the instep
+  shoe poulaine
+poulaine : group
+  body: blob -58,-14! -16,-8 14,8 60,26 138,2! 104,32 40,42 -50,42! -62,20 leather shaded
+    mark seam: line -60,34 40,35 110,24 leather-26 2
+    mark toe: line 30,24 70,31 112,18 leather-18 2
+  mouth: oval 30,6 leather-46 at -32,-11 turn 6
+  strap: line -8,-10 -2,14 -4,42 leather-26 7
+  buckle: box 12,12 none round 1 at -3,16 edge brass thick 3
+roman-sandals : group "Roman sandals"
+  @note a Roman caliga (soldier's sandal-boot), side view: a heavy hobnailed sole and an open-work upper of broad leather straps with rows of large openings, laced up the front to the ankle
+  @stand
+  with color leather+6, under_c brown-35
+  sole: poly -66,32 74,32 78,40 74,47 -66,47 under_c round 3
+  nail: oval 2.6 steel x 12 at -58+i*11.5,48 edge none
+  inside: blob -56,34! -58,-46! -18,-46! -10,-14 20,0 58,12 72,34! under_c
+  heel: limb -56,32 -57,-46 color 10 flat
+  ankle: limb -60,-46 -14,-46 color 11 flat
+  middle: limb -58,-14 -8,-18 color 9
+  foot-strap: limb -52+i*22,32 -30+i*23,-14+i*7+max(0;i-1)*3 color 8 x 5
+  cross-strap: limb -30+i*22,32 -54+i*22,-12+max(0;i-1)*8 color 8 x 5
+  shin-strap: limb -50+i*16,-16 -34+i*16,-44 color 7 x 2
+  shin-cross: limb -34+i*16,-16 -50+i*16,-44 color 7 x 2
+  instep: limb -14,-46 -8,-16 18,0 58,12 74,32 color 9
+  knot: bow brown at -10,-52 size 1.2
+sandals : shoe-pair "Sandals"
+  @note a pair of brown leather sandals: a contoured footbed, two crossing straps over the toes, an ankle strap with a buckle and a heel strap
+  @3d clothes/sandals
+  shoe sandal-strap
+sandal-strap : sandal-sole
+  strap: limb 12,32 30,2 60,34 leather 10
+  strap: limb 32,34 40,2 20,32 leather-10 10
+  back: limb -58,32 -54,-10 -44,-36 leather 10
+  ankle: limb -58,-20 -34,-30 -10,-22 leather 11
+  side: limb -16,-22 -8,32 leather 10
+  buckle: box 13,14 none round 2 at -28,-29 edge brass thick 3
+shoehorn : group "Shoehorn"
+  @note a long brass shoehorn: a tapered handle with a hanging hole widening into a curved trough with a rounded, lipped end
+  @fit .95
+  turn 14
+  body: blob -7,-92 7,-92 6,-30 14,20 22,66 14,88 -14,88 -22,66 -14,20 -6,-30 brass shaded
+    mark trough: blob 0,0 10,40 12,80 -4,86 -8,40 brass-26
+  hole: oval 3 cream at 0,-84
+shoes : shoe-pair "Shoes"
+  @note a pair of brown leather derby shoes: laced over a tongue, toe caps, a stitched welt and stacked heels
+  @3d clothes/shoes
+  shoe shoe-derby  size 1,.86
+shoe-derby : shoe-side
+  color brown  sole bark-30
+  upper: blob -64,32! -67,6 -60,-14! -20,-20 -8,-12 20,4 56,10 74,30! color shaded
+  tongue: blob -24,-14 -18,-32 -4,-30 6,-6 color-10 behind
+  opening: oval 21,5 color-30 at -41,-16 turn -6
+  facing: blob -22,-18! -8,-13 20,3 10,14 -16,10 color+8 thick 2
+  lace: line -12+i*9,-6+i*5 -2+i*9,-15+i*6 cream 3 x 3
+  cap: line 46,6 40,16 43,32 color-30 2.2
+  counter: line -34,-12 -38,10 -34,32 color-30 2.2
+  welt: line -62,29 72,29 tan 1.6
+slippers : shoe-pair "Slippers"
+  @note a pair of grey felt house slippers: a rounded closed toe, a turned-down tartan cuff, a soft sole
+  shoe slipper
+slipper : group
+  sole: box 142,8 bark-30 round 3 at 4,42
+  body: blob -66,38! -70,0 -40,-6! 10,-6! 40,4 70,16 76,38! grey shaded
+  cuff: poly -72,-12 14,-14 18,2 -70,6 crimson-10 round 4
+    mark plaid: checks navy 3
+  stitch: line -60,32 70,32 grey+40 1.4
+sombrero : hat-round "Sombrero"
+  @note a Mexican charro sombrero: a very wide brim rolled up at the edge, a tall conical crown, gold embroidered bands and a cord round the crown
+  color chocolate  band chocolate-30  brim 94  deep 26  wide 38  lid 20  high 96
+  rolled: oval 94,26 none at 0,0 edge brown thick 7 under crown
+  trim: oval 78,18 none at 0,1 edge amber thick 2.4 under crown
+  crown: blob 0-wide,2! -24,-60 -14,-94 0,-98 14,-94 24,-60 wide,2! 0,12 brown-20 shaded
+    mark band: limb -60,-8 0,2 60,-8 chocolate-30 wide 12
+    mark line: line -50,-36 0,-28 50,-36 amber 3
+    mark line: line -50,-66 0,-60 50,-66 amber 3
+    mark cord: line -50,-14 0,-4 50,-14 amber 4
+  star: star 5 8 .5 amber x 3 at -16+i*16,-46+odd(i)*3
+straw-hat : hat-tall "Straw hat"
+  @note a straw boater: a flat-topped cylinder crown and a flat stiff brim of plaited straw, a striped ribbon band
+  @3d clothes/straw-hat
+  color straw+8  band navy  brim 86  deep 24  wide 46  lid 46  high 46  bandw 22
+  mark ribbon: line -99,-6 -46,-6 0,4 46,-6 99,-6 red 6 on crown
+  braid: oval 46-i*12,10-i*2.6 none at 0,-46 x 3 edge straw-16 thick 1.4
+top-hat : hat-tall "Top hat"
+  @note a black silk top hat: a tall straight crown flaring slightly to a flat top, a grosgrain band, a narrow brim curled up at the sides
+  @3d clothes/top-hat
+  color black+12  band black-30  brim 76  deep 20  wide 38  lid 44  high 98  bandw 20
+  mark gloss: box 8,200 black+40 at -24,-40 on crown
+trainers : shoe-pair "Trainers"
+  @note a pair of running shoes: a cushioned two-tone sole, a mesh toe, padded collar and heel, laces -- plain colour blocks, no maker's marks
+  @3d clothes/sneakers
+  shoe trainer
+trainer : group
+  sole: poly -68,34 76,34 74,48 -66,48 orange+4 round 5
+  foam: poly -68,24 30,26 78,34 76,38 -68,38 cream+40 round 3
+  upper: blob -64,28! -70,-20 -56,-32 -14,-22! 4,-6 40,8 72,16 78,32! silver+60 shaded
+    mark heel: blob -80,-50 -44,-40 -34,0 -50,40 -80,40 teal
+    mark side: poly -20,-30 14,6 26,40 -8,40 teal
+  collar: limb -62,-28 -38,-20 -16,-24 teal-20 9
+  tongue: leaf 26,14 silver+30 blunt at -8,-14 turn -110 behind
+  lace: line -10+i*9,-16+i*6 4+i*9,-24+i*7 slate 3 x 5
+tricorne : group "Tricorne"
+  @note an 18th-century black felt tricorne: the brim cocked up on three sides into a triangle, one point to the front, gold lace along the edge and a cockade
+  @stand
+  dome: blob -36,-24! -28,-48 0,-54 28,-48 36,-24! black+14
+  body: blob -90,-18! -40,-30 0,-34 40,-30 90,-18! 56,18 0,64! -56,18 black+8 shaded
+    mark inside: blob -90,-18 -40,-30 0,-34 40,-30 90,-18 0,-4 black-20
+  lace: line -88,-17 -40,-29 0,-33 40,-29 88,-17 gold 5
+  lace: line -88,-17 -40,6 0,56! 40,6 88,-17 gold 6
+  cockade: oval 12 navy+10 at -46,4
+  eye: oval 4.4 gold at -46,4
+turban : group "Turban"
+  @note a wrapped turban in 3/4 front view: a smooth rounded crown of navy cloth, broad bands wound up from both sides crossing in one V at the front just above the forehead
+  @3d clothes/turban
+  @stand
+  body: blob -70,44! -80,0 -60,-44 0,-60 60,-44 80,0 70,44! 0,52 navy+10 shaded
+    mark wrap: limb 100,-60+i*30 50,-34+i*28 -4,24+i*22 navy+(18-i*6) 34 x 3 mirror edge navy-20 thick 2
+  brow: limb -72,40 0,48 72,40 navy+20 14
+  jewel: oval 7,9 gold at 0,14
+veil : group "Veil"
+  @note a bridal veil of sheer tulle gathered full under a pearl comb, falling in soft folds to a curved scalloped lace hem
+  body: blob -20,-62! 20,-62! 44,0 74,82! 0,94 -74,82! silver+66 fade .72 scallop 2,60
+    mark fold: line -14+i*5.6,-62 -56+i*22,96 silver-8 2 x 6
+  hem: scallop-lace silver+80 150 20 at 0,86
+  comb: blob -24,-60! -20,-76 0,-82 20,-76 24,-60! cream-10
+  pearl: pearl r 5 x 5 at (i-2)*10,-78+abs(i-2)*3
+wellington-boots : shoe-pair "Wellington boots"
+  @note a pair of green rubber wellington boots: tall glossy shafts, a top notch at the back, a thick cleated sole and heel
+  shoe boot-wellington
+boot-wellington : shoe-tall
+  color green-16  sole black  up -92  lugs 11
+  rim: box 56,11 color-14 at -37,-86
+  notch: line -62,-92 -52,-80 color-34 2
+  welt: limb -62,28 74,28 color-10 7
+  gloss: limb 28,10 58,16 color+40 3
+wig : group "Wig"
+  @note an 18th-century powdered tie-wig, front view on an invisible head: hair combed back from the forehead, two rows of rolled curls (buckles) over each ear, a black silk ribbon at the nape; the hollow inside shown dark
+  @fit .85
+  hair: blob 0,-72 40,-60 54,-20 50,30 30,54 0,56 both cream-6 shaded
+    mark comb: line 0,-20 -48+i*16,-76 cream-26 1.6 x 7
+  hollow: blob 0,-30 28,-24 34,10 28,42 0,48 both taupe-30
+  curl: group x 2 at 46,-8+i*24 mirror
+    roll: box 38,22 cream round 11
+    end: oval 11 cream-8 at 12,0
+    turn: line 12,0 15,-3 11,-6 7,0 12,6 18,1 cream-34 1.4
+  bow: bow black at -58,42 size 1.7 turn 30
+witch-hat : hat-round "Witch's hat"
+  @note a witch's hat: a black cone crumpled and bent near the tip, a wide floppy brim, a purple band with a square silver buckle
+  color black+12  band violet  brim 88  deep 22  wide 38  bandw 18
+  crown: blob -38,2! -30,-40 -40,-74 -62,-108 -50,-112! -26,-92 6,-64 26,-28 38,2! 0,12 color shaded
+    mark band: limb -99,-6 -38,-6 0,4 38,-6 99,-6 band wide bandw
+    mark crumple: line -44,-66 -26,-60 -14,-68 color-50 2.4
+  buckle: box 17,17 none round 2 at 0,0 edge silver thick 4

@@ -49,7 +49,7 @@ export function stairClearance(asm, { head = 2.0 } = {}) {
           // (the ray is moved a hair off the point: one passing exactly through an edge two triangles share -- a ridge,
           //  a hip -- would count it twice and call the point inside)
           const count = new Map(), rx = x + 1.37e-4, rz = z + 2.71e-4;
-          for (const t of near(x, z)) {
+          for (const t of near(rx, rz)) {   // the cell the ray passes through, not the point's: at x = -1e-16 they differ
             if (t.part.shell || mine(t)) continue;
             const h = heightOver(t, rx, rz);
             if (h !== null && h > y + .1) count.set(t.part, (count.get(t.part) ?? 0) + 1);
@@ -171,7 +171,17 @@ export function floating(asm, { tol = .03 } = {}) {
       // (a sample of its corners, strewn by the golden ratio: an even stride falls in step with a mesh built of
       //  repeated sections -- every eighth corner of a rib is on its outer face -- and misses all that touch)
       const every = V.length <= 600 ? V : Array.from({ length: 600 }, (_, i) => V[Math.floor(((i * .6180339887) % 1) * V.length)]);
-      nodes.push({ key: p.name + "#" + inst, part: p.name, inst, kind: p.kind, ground: lo <= tol, lo, span: hi - lo, every,
+      // (its centre of mass, as a shell of even thickness: its surface's area-weighted centroid -- OVERHANG, below)
+      let ma = 0; const com = [0, 0, 0];
+      for (let k = 0; k < I.length; k += 3) {
+        const a = V[I[k]], b = V[I[k + 1]], d = V[I[k + 2]];
+        const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = d[0] - a[0], vy = d[1] - a[1], vz = d[2] - a[2];
+        const ar = Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx);
+        ma += ar; for (let q = 0; q < 3; q++) com[q] += ar * (a[q] + b[q] + d[q]) / 3;
+      }
+      if (ma > 0) for (let q = 0; q < 3; q++) com[q] /= ma; else V.forEach((v) => { for (let q = 0; q < 3; q++) com[q] += v[q] / V.length; });
+      nodes.push({ key: p.name + "#" + inst, part: p.name, inst, kind: p.kind, shell: !!p.shell, ground: lo <= tol, lo, span: hi - lo, every, com, area: ma,
+                   cantilever: p.cantilever ?? null,
                    bottom: face((y) => y < lo + .05), top: face((y) => y > hi - .05) });
     });
   }
@@ -186,20 +196,24 @@ export function floating(asm, { tol = .03 } = {}) {
       const h = heightOver(t, x, z);
       if (h !== null && (Math.abs(h - y) <= tol || (t.part.shell && h > y && h < y + span))) out.add(k);
       const hr = heightOver(t, x + 1.37e-4, z + 2.71e-4);
-      if (hr !== null && hr > y && !t.part.shell && t.part.name !== self.split("#")[0]) count.set(t.part.name, (count.get(t.part.name) ?? 0) + 1);
+      if (hr !== null && hr > y && !t.part.shell && t.part.name !== self.split("#")[0]) {
+        const c = count.get(t.part.name) ?? { n: 0, insts: new Set() }; c.n++; c.insts.add(t.inst); count.set(t.part.name, c); }
     }
     // (inside a part is counted over ALL its copies: a ring's bays are open slices, closed only together -- so the
-    //  holder is the part, any copy of it: "name#*")
-    for (const [k, n] of count) if (n % 2) out.add(k + "#*");
+    //  holders are the copies whose faces closed it round the point. Not "any copy of it" (2026-12-21): that let one
+    //  chhatri set into a parapet carry all forty of its kind standing on air -- their own columns, a part of 40 copies,
+    //  held each platform, and one copy of it was carried)
+    for (const [k, c] of count) if (c.n % 2) { if (globalThis.__floatAnyCopy) out.add(k + "#*"); else for (const i of c.insts) out.add(k + "#" + i); }   // (__floatAnyCopy: the old rule, to compare)
     return out;
   };
   const kindOf = new Map(asm.parts.map((p) => [p.name, p.kind])), roofy = (k) => kindOf.get(k.slice(0, k.lastIndexOf("#"))) === "roof";
   for (const n of nodes) {
-    n.by = new Set(); n.soft = 0; n.hard = 0;
+    n.by = new Set(); n.soft = 0; n.hard = 0; n.held = [];
     if (n.ground) continue;
     for (const [x, y, z] of n.bottom) {
       const hs = [...holders(x, y, z, n.key, n.span), ...holders(x, y - tol / 2, z, n.key)];
       for (const k of hs) n.by.add(k);
+      if (hs.length) n.held.push([x, z, [...new Set(hs)], "bear"]);
       // (what this point of its foot bears on: masonry, or only a roof -- unless masonry stands right under the roof
       //  there, a flat roof's slab laid on its walls, which carries the parapet over them down onto them)
       if (hs.length) {
@@ -210,21 +224,27 @@ export function floating(asm, { tol = .03 } = {}) {
         if (hs.every(roofy) && !through) n.soft++; else n.hard++;
       }
     }
-    for (const [x, y, z] of n.top) for (const k of [...holders(x, y, z, n.key), ...holders(x, y + tol / 2, z, n.key)]) n.by.add(k);
+    for (const [x, y, z] of n.top) { const hs = [...holders(x, y, z, n.key), ...holders(x, y + tol / 2, z, n.key)];
+      for (const k of hs) n.by.add(k);
+      if (hs.length) n.held.push([x, z, hs, "hang"]); }
     // ...or it is fixed to one at the side: a flyer against its pier and its wall, a landing against the walls round
     // it, a rib on its vault -- some corner of it lies on another part's surface
-    for (const v of n.every) for (const t of near(v[0], v[2])) {
-      const k = t.part.name + "#" + t.inst;
-      if (k !== n.key && !n.by.has(k) && pointTri(v, t) <= tol) n.by.add(k);
-    }
+    // (where it touches at the side is kept only for a part that neither bears nor hangs -- OVERHANG weighs it by those)
+    const sideOnly = !n.held.length;
+    for (const v of n.every) { const at = new Set();
+      for (const t of near(v[0], v[2])) {
+        const k = t.part.name + "#" + t.inst;
+        if (k !== n.key && !at.has(k) && (sideOnly || !n.by.has(k)) && pointTri(v, t) <= tol) { n.by.add(k); at.add(k); }
+      }
+      if (at.size && sideOnly) n.held.push([v[0], v[2], [...at], "side"]); }
   }
   // ...and a part RESTS ON whatever reaches up to it from below: another's top lying on its surface or set into its
   // solid. A roof's own lowest band is its eave, out in the air; what carries it are the beams of its bracket sets,
   // whose tops meet its soffit somewhere up the slope. (Contact is contact: seen from the beam, the roof hangs from it.)
   const byKey = new Map(nodes.map((n) => [n.key, n]));
   for (const b of nodes) for (const [x, y, z] of b.top) for (const k of holders(x, y, z, b.key)) {
-    if (k.endsWith("#*")) { for (const n of nodes) if (n.part + "#*" === k && n.key !== b.key) n.by.add(b.key); }
-    else byKey.get(k)?.by.add(b.key);
+    if (k.endsWith("#*")) { for (const n of nodes) if (n.part + "#*" === k && n.key !== b.key) { n.by.add(b.key); n.held?.push([x, z, [b.key], "bear"]); } }
+    else { const n = byKey.get(k); if (n) { n.by.add(b.key); n.held?.push([x, z, [b.key], "bear"]); } }
   }
   // carried: on the ground, or held by something carried -- to a fixed point
   const carried = new Set(nodes.filter((n) => n.ground).map((n) => n.key));
@@ -235,7 +255,17 @@ export function floating(asm, { tol = .03 } = {}) {
       carried.add(n.key); any.add(n.part + "#*"); changed = true;
     }
   }
+  if (globalThis.__floatDebug) globalThis.__floatDebug = { nodes, carried };
   const out = [];
+  // (where a part that would stand out also touches carried parts at its side -- a ceiling against its wall, a finger on
+  //  its hand -- those points carry it too: looked for only then, it is the slow part)
+  const sideOf = (n) => { const pts = [];
+    for (const v of n.every) for (const t of near(v[0], v[2])) {
+      const k = t.part.name + "#" + t.inst;
+      if (k !== n.key && (carried.has(k) || any.has(t.part.name + "#*")) && pointTri(v, t) <= tol) { pts.push([v[0], v[2]]); break; }
+    }
+    return pts; };
+  out.push(...overhang(nodes, carried, any, sideOf));
   // BUILT FROM THE GROUND UP: the parts are raised in their build order, and each must be carried by what stands
   // already -- the ground, or a part built before it -- as a mason cannot set a lantern before the dome it stands on.
   // A part carried in the end, but only by one built after it, is reported "before support", with the part it
@@ -328,6 +358,60 @@ export function floating(asm, { tol = .03 } = {}) {
     out.push({ part: n.part, inst: n.inst, kind: "floating", at: n.bottom[0].map((v) => +v.toFixed(2)), gap: gap === null ? null : +gap.toFixed(2) });
   }
   return out;
+}
+
+// OVERHANG (2026-12-21): touching is not carrying. The contact check above lets a part be held by ANY point of it that
+// touches a carried part -- a corner grazing a parapet's face held up a whole chhatri standing 1.6 m out past the roof's
+// edge over the Golden Temple's walkway. Here a part is weighed: its centre of mass (its surface's centroid) must lie,
+// seen from above, over what carries it -- inside the outline (convex hull) of the points where it BEARS on a carried
+// part, or HANGS from one -- give or take `reach`. A part held only at its SIDE (fixed to a wall's face) may stand out
+// from it by `side` (a cornice, an eave board, a corbelled string course); further it needs a bracket or a corbel under it.
+// Roofs (their eaves overhang by design), glass and markers are not weighed; a part may say how far it is MEANT to stand
+// out -- `"cantilever": 2.5` on a balcony slab, a hoarding, a corbelled turret (its corbels are drawn: the cone under it).
+// Findings: { kind: "overhang", part, inst, at: its centre of mass, gap: how far out past its support, by: what holds it }.
+export const OVERHANG = { reach: .35, side: .9, minArea: 1 };   // (minArea m2 of surface: a finger, a flag's tassel not weighed)
+// NOT WEIGHED: roofs (their eaves overhang by design), glass, markers; railings (fixed along their stair's edge) and
+// stairs (the stair checks walk them: carried at their foot, their head and along their wall); and the SHELLS laid on a
+// wall's face -- courses, surrounds, tracery, wimpergs: cladding, fixed all over
+const UNWEIGHED = new Set(["roof", "glass", "marker", "railing", "flight", "stair", "stairs", "spiral-stair", "staircase", "moulding", "tracery", "wimperg"]);
+function overhang(nodes, carried, any, sideOf) {
+  const out = [], ok = (k) => carried.has(k) || any.has(k) || (k.endsWith("#*") && any.has(k));
+  const seen = new Set();
+  for (const n of nodes) {
+    if (n.ground || !carried.has(n.key) || n.area < OVERHANG.minArea || UNWEIGHED.has(n.kind) || n.shell || /railing$/.test(n.part)) continue;
+    if (n.cantilever === true || seen.has(n.part)) continue;
+    const pts = [], sides = [];
+    for (const [x, z, hs, how] of n.held) if (hs.some(ok)) (how === "side" ? sides : pts).push([x, z]);
+    const [cx, , cz] = n.com;
+    const allow = typeof n.cantilever === "number" ? n.cantilever : OVERHANG.reach;
+    let gap, how = "bear";
+    if (pts.length) {
+      gap = hullGap(pts, cx, cz);
+      if (gap > allow) { const s = sideOf(n); if (s.length) { gap = Math.min(gap, hullGap([...pts, ...s], cx, cz)); how = "bear+side"; } }
+    } else if (sides.length) { gap = hullGap(sides, cx, cz) - OVERHANG.side + OVERHANG.reach; how = "side"; }
+    else continue;
+    if (gap <= allow) continue;
+    seen.add(n.part);   // (one line a part: its copies are alike)
+    const by = [...new Set(n.held.filter(([, , hs]) => hs.some(ok)).flatMap(([, , hs]) => hs).map((k) => k.slice(0, k.lastIndexOf("#"))))].slice(0, 3).join(", ");
+    out.push({ part: n.part, inst: n.inst, kind: "overhang", at: n.com.map((v) => +v.toFixed(2)), gap: +gap.toFixed(2), by: `${how}: ${by}` });
+  }
+  return out;
+}
+// how far (x, z) lies outside the convex hull of `pts` (0 inside; a hull of one point or a line: the distance to it)
+export function hullGap(pts, x, z) {
+  const P = pts.length > 3000 ? pts.filter((_, i) => i % Math.ceil(pts.length / 3000) === 0) : pts;
+  const s = [...P].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo = [], hi = [];
+  for (const p of s) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+  for (let i = s.length - 1; i >= 0; i--) { const p = s[i]; while (hi.length >= 2 && cr(hi[hi.length - 2], hi[hi.length - 1], p) <= 0) hi.pop(); hi.push(p); }
+  const H = [...lo.slice(0, -1), ...hi.slice(0, -1)];
+  if (H.length === 0) return 0;
+  if (H.length >= 3) { let inside = true; for (let i = 0; i < H.length; i++) if (cr(H[i], H[(i + 1) % H.length], [x, z]) < 0) { inside = false; break; } if (inside) return 0; }
+  let d = Infinity;
+  for (let i = 0; i < H.length; i++) { const a = H[i], b = H[(i + 1) % H.length], ux = b[0] - a[0], uz = b[1] - a[1], L = ux * ux + uz * uz;
+    const t = L ? Math.max(0, Math.min(1, ((x - a[0]) * ux + (z - a[1]) * uz) / L)) : 0; d = Math.min(d, Math.hypot(a[0] + ux * t - x, a[1] + uz * t - z)); }
+  return d;
 }
 
 // A VAULT IS ABUTTED: an arch pushes out at its feet as well as down, and what it springs from must take that push --

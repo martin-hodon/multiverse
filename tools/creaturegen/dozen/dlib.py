@@ -126,6 +126,14 @@ def scale_shape(s, f):
         for k in ("o", "r"):
             if k in s["frame"]: s["frame"][k] = _mul(s["frame"][k], f)
     if t == "membrane" and "r" in s: s["r"] = _mul(s["r"], f)
+    if t == "feathers":   # (2026-12-21: its rows' at/to are world points, w/len lengths; the fan's lift/stagger/stack lengths)
+        for r in s.get("rows", []):
+            for k in ("at", "to"):
+                if isinstance(r.get(k), list) and isinstance(r[k][0], (int, float)): r[k] = [v * f for v in r[k][:3]] + r[k][3:]
+            for k in ("w", "len"):
+                if isinstance(r.get(k), (int, float)): r[k] = r[k] * f
+        for k in ("lift", "stagger", "stack"):
+            if isinstance(s.get(k), (int, float)): s[k] = s[k] * f
 
 def scale_sculpt(sc, f):
     for s in sc.get("shape", []): scale_shape(s, f)
@@ -219,6 +227,10 @@ def move(d, id, dx=0, dy=0, dz=0):
         if k in s: s[k] = [[p[i] + v[i] if i < 3 else p[i] for i in range(len(p))] for p in s[k]]
     if "strands" in s: s["strands"] = [[[p[i] + v[i] if i < 3 else p[i] for i in range(len(p))] for p in q] for q in s["strands"]]
     if s.get("type") == "whiskers" and "at" in s: s["at"] = [s["at"][i] + v[i] for i in range(3)]
+    if s.get("type") == "feathers":   # (2026-12-21: its rows' at/to, world points)
+        for r in s.get("rows", []):
+            for k in ("at", "to"):
+                if isinstance(r.get(k), list) and isinstance(r[k][0], (int, float)): r[k] = [r[k][i] + v[i] for i in range(3)] + r[k][3:]
     return s
 def move_all(d, pat, dx=0, dy=0, dz=0):
     import re

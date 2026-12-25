@@ -1,0 +1,555 @@
+# THINGS OF FAITH, CEREMONY, FEAST AND LAW.
+
+# ---- crosses
+cross : group "Cross"
+  @note a plain wooden cross standing in a mound of earth
+  @stand
+  foot: slab stone+4 w 116 h 18 deep 14 at -6,0
+  foot: slab stone+14 w 72 h 16 deep 12 at -6,-20
+  beam: beam-cross oak at -4,-36
+beam-cross : group                                   # a cross of two beams, seen from its corner, standing on the origin
+  with color oak, h 168, w 134, wide 34, arm 108
+  post: slab color w wide h h deep 10
+  bar: slab color w w h wide-4 deep 10 at 0,0-arm
+  grain: line w*-.4,8-arm-wide*.7 w*.4,4-arm-wide*.7 color-16 1.6
+  grain: line -4,0-arm+16 -2,-10 color-16 1.6
+crucifix : group "Crucifix"
+  @note a dark wooden standing cross on a stepped base, a small brass figure
+  @stand
+  foot: slab brown w 96 h 18 deep 12 at -6,0
+  foot: slab brown+8 w 62 h 16 deep 10 at -6,-20
+  beam: beam-cross brown-14 h 174 w 108 wide 26 arm 128 at -4,-36
+  sign: box 20,10 cream at -4,-196 thick 1.4
+  arm: limb -4,-154,8 -28,-166,6 -46,-182,5 brass
+  arm: limb -4,-154,8 20,-166,6 38,-182,5 brass
+  leg: limb -7,-116,9 -8,-90,7 -5,-62,5 brass
+  leg: limb -1,-116,9 0,-90,7 -3,-62,5 brass
+  body: blob -4,-164! 8,-160 4,-138 6,-114 -4,-108 -14,-114 -12,-138 -16,-160 brass
+  cloth: blob -15,-122! 7,-122! 9,-100 -2,-106 -14,-100 cream thick 1.8
+  hair: blob -12,-170! -12,-184 4,-184 3,-170! -4,-180 brass-34
+  head: oval 6,8 brass+8 at -5,-172
+ankh : group "Ankh"
+  @note the looped cross of ancient Egypt in gold, front view
+  @stand
+  loop: blob 0,-190! 26,-186 34,-160 24,-132 10,-108! 0,-100! both gold shaded
+  hole: blob 0,-174! 14,-170 17,-154 10,-132 0,-112! both paper
+  arm: poly 0,-114 66,-122 74,-104 66,-86 10,-94 24,0 0,0 both gold shaded
+  light: line -60,-106 60,-106 gold+34 2.6
+
+# ---- vessels and ornaments of the rite
+chalice : group "Chalice"
+  @note a gold chalice: a wide cup, a jewelled knop, a broad foot
+  @stand
+  foot: blob 0,-52! 14,-48 34,-22 58,-14 60,-2 0,4 both gold shaded
+  stem: box 18,50 gold at 0,-74 shaded
+  knop: oval 20,13 gold at 0,-80
+  gem: oval 4 mix(crimson;blue;odd(i)) x 3 at (i-1)*12,-80 thick 1.4
+  cup: blob 0,-102! 14,-106 44,-128 52,-160 50,-186! both gold shaded
+  gem: oval 5 mix(blue;crimson;odd(i)) x 3 at (i-1)*28,-146+abs(i-1)*-1 thick 1.4
+  rim: oval 51,12 gold-14 at 0,-186
+  wine: oval 43,8 crimson-10 at 0,-183
+censer : group "Censer"
+  @note a thurible swinging on three chains, smoke from its pierced lid
+  ring: ring 9,5 gold at 0,-108
+  cap: blob -18,-92! -10,-102 0,-104 10,-102 18,-92! gold
+  smoke: smoke-curl at 42,-10 size 1.3 flip
+  smoke: smoke-curl at -48,-10 size 1.3
+  swing: group at 0,-94 turn -9
+    chain: chain-one len 98 at -13,0 turn 10
+    chain: chain-one len 78 at 0,0
+    chain: chain-one len 98 at 13,0 turn -10
+    foot: poly -20,176 20,176 14,162 -14,162 brass-10
+    bowl: blob -42,116! 42,116! 34,150 0,170 -34,150 brass shaded
+    lid: blob -42,116! -34,86 0,76 34,86 42,116! brass+6 shaded
+      mark hole: ngon 6 3 black x 7 at -30+i*10,104-odd(i)*14 edge none
+    band: box 90,9 brass+18 at 0,117 round 4
+    knob: oval 7 brass at 0,76
+menorah : group "Menorah"
+  @note a seven-branched lampstand, front view, its cups lit
+  @stand
+  foot: blob 0,-26! 14,-22 38,-6 42,0! both gold shaded
+  arm: sector 77-i*24 180 0 gold inner 67-i*24 x 3 at 0,-112
+  post: limb 0,-20 0,-112 gold 10
+  knop: oval 8,6 gold x 4 at 0,-34-i*24 thick 1.8
+  cup: poly -9,-124 9,-124 5,-110 -5,-110 gold x 7 at (i-3)*24,0
+  flame: flame-candle len 24 glow_r 0 x 7 at (i-3)*24,-124
+reliquary : group "Reliquary"
+  @note a gilded house-shaped shrine box with enamel panels, gems and a crest
+  @stand
+  leg: box 11,16 gold-10 x 4 at -66+mod(i;2)*118+floor(i/2)*34,-6-floor(i/2)*16
+  side: poly 58,-14 62,-84 49,-150 94,-108 90,-34 gold-20
+  round: oval 9 blue at 76,-76 thick 1.6
+  front: box 128,72 gold at -6,-50
+  roof: poly -78,-84 66,-84 48,-150 -58,-150 gold+8
+  crest: line -58,-152 48,-152 gold 5
+  knob: oval 5 gold x 5 at -40+i*18,-157 thick 1.6
+  knob: oval 8 gold at -60,-158
+  knob: oval 8 gold at 52,-158
+  gem: oval 5 pick(i;crimson;green;blue;green) x 5 at -52+i*24,-118 thick 1.4
+  niche: group x 4 at -53+i*31,-20
+    arch: blob -11,0! -11,-32! 0,-44 11,-32! 11,0! blue edge gold-24
+    man: blob -6,-1! -5,-18 5,-18 6,-1! crimson edge none
+    head: oval 4 crimson at 0,-22 edge none
+orb : group "Orb"
+  @note a royal orb: a gold globe banded with jewels, a plain cross on top
+  @stand
+  ball: oval 70 gold at 0,-70 shaded 16
+    mark shine: oval 13,9 white at -28,-34 turn -40 fade .36
+  up: box 18,70 gold+20 at 0,-104 thick 1.6
+  band: blob -70,-76! 70,-76! 69,-60! -69,-60! gold+20
+  gem: oval 6 pick(i;crimson;blue;green;blue) x 5 at (i-2)*28,-68 thick 1.4
+  gem: oval 6 mix(blue;crimson;i) x 2 at 0,-94-i*26 thick 1.4
+  cross: poly -6,-138 6,-138 6,-164 20,-164 20,-178 6,-178 6,-196 -6,-196 -6,-178 -20,-178 -20,-164 -6,-164 gold
+  gem: oval 4 crimson at 0,-171 thick 1.4
+sceptre : group "Sceptre"
+  @note a jewelled gold staff with banded knops, a great gem in a crown of claws on top
+  rod: limb 0,96,9 0,-70,11 gold
+  knob: oval 9 gold at 0,100
+  ring: oval 9,12 gold x 4 at 0,72-i*42
+  gem: oval 4 crimson x 3 at 0,72-i*42 thick 1.4
+  ball: oval 19,21 violet at 0,-92 shine
+  claw: limb 0,-66 14,-74 21,-92 14,-106 gold 5 mirror
+  claw: limb 0,-66 0,-90 gold 4
+  tip: ngon 8 4 gold at 0,-120
+  turn 40
+buddha-statue : group "Buddha statue"
+  @note a seated gilt figure in meditation on a lotus base, a halo behind
+  @stand
+  halo: oval 54 gold+34 at 0,-150 edge gold-10
+  ring: oval 46 none edge gold thick 1.6 at 0,-150
+  base: box 146,14 gold-10 at 0,-7 round 3
+  petal: blob -10,-10! -11,8 0,18 11,8 10,-10! gold x 7 at (i-3)*20,-32
+  petal: blob -10,-8! -11,8 0,16 11,8 10,-8! gold+16 x 6 at (i-2.5)*20,-24
+  leg: blob 0,-66! 40,-64 72,-52 70,-38 40,-34 0,-36! both gold shaded
+  body: blob 0,-112! 28,-110 42,-90 40,-46! 0,-44! both gold shaded
+  fold: blob -14,-110! 30,-100 38,-60 6,-48 14,-80 gold-10 edge gold-34 thick 1.6
+  hand: blob -24,-52 0,-60 24,-52 0,-44 gold+22
+  neck: box 20,14 gold-10 at 0,-114
+  ear: oval 5,14 gold at 23,-140 mirror
+  head: blob 0,-170 22,-164 24,-142 14,-122 0,-118 both gold+8
+  hair: blob 0,-184 20,-178 26,-154! 12,-164 0,-166 both navy
+  knot: oval 9 navy at 0,-188
+  dot: oval 2 amber at 0,-154 edge none
+  eye: line 5,-144 10,-142 16,-145 brown 2 mirror
+  brow: line 4,-151 11,-154 18,-150 brown 1.8 mirror
+  nose: line 0,-146 -2,-136 2,-136 brown 1.6
+  mouth: line -6,-129 0,-127 6,-129 brown 2
+prayer-wheel : group "Prayer wheel"
+  @note a hand prayer wheel: an embossed drum spinning on a wooden handle, a weight on a chain
+  @stand
+  handle: limb 0,-90 0,-6 rust 13
+  chain: chain-one len 36 at 36,-122 turn -58
+  ball: oval 8 iron at 68,-104
+  drum: blob -36,-176! 36,-176! 36,-84! 0,-74 -36,-84! copper+10 shaded
+    mark band: box 100,8 brass at 0,-160
+    mark band: box 100,22 brass at 0,-94
+    mark dot: oval 1.6 brown x 9 at -32+i*8,-94 edge none
+    mark gem: ngon 7 4 gold x 7 at -36+i*12,-128 thick 1.4
+    mark eye: oval 2.4 red x 7 at -36+i*12,-128 edge none
+  top: oval 36,10 brass at 0,-176
+  hub: oval 12,4 gold at 0,-178
+  pin: limb 0,-178,6 0,-204,3 gold
+  tip: oval 4 gold at 0,-204
+
+# ---- beads, wreaths and charms
+rosary : group "Rosary"
+  @note five decades of ten beads with a larger bead between, a centre medal, the pendant and a small cross
+  bead: oval 3.4 rust+8 x 56 at 72*cos(i*6.43+90),-52+54*sin(i*6.43+90) thick 1.2
+  bead: oval 5.6 silver x 4 at 72*cos(i*72+162),-52+54*sin(i*72+162) thick 1.4
+  bead: oval 3.6 rust+8 x 9 at 0,16+i*7 thick 1.2
+  bead: oval 5.4 silver x 2 at 0,20+i*34 thick 1.4
+  medal: oval 9 silver at 0,4 thick 1.8
+  cross: poly -3.6,70 3.6,70 3.6,78 11,78 11,86 3.6,86 3.6,104 -3.6,104 -3.6,86 -11,86 -11,78 -3.6,78 silver
+prayer-beads : group "Prayer beads"
+  @note a tasbih: a string of round beads with marker beads and a tassel
+  cord: line -22,46 0,56 22,46 straw 2
+  bead: oval 6.6 teal-14 shine x 37 at 68*sin(i*8.7-156.6),-20-66*cos(i*8.7-156.6)*1 thick 1.6
+  mark-bead: oval 7.6 gold at -46,-68 thick 1.6
+  mark-bead: oval 7.6 gold at 46,-68 thick 1.6
+  long: limb 0,54,8 0,76,14 teal-14
+  tail: tassel-silk gold at 0,76
+dreamcatcher : group "Dreamcatcher"
+  @note a wrapped willow hoop with a woven web, a bead, and feathers on hanging strings
+  loop: ring 7,4 brown at 0,-68
+  web: oval 52 paper edge none
+  strand: line 0,-50 24,-34 24,-12 6,-6 tan-14 1.5 x 9 spin 40
+  strand: line 0,-50 -24,-34 -24,-12 -6,-6 tan-14 1.5 x 9 spin 40
+  hoop: ring 60,49 rust
+  stitch: line 0,-59 3,-50 brown-10 1.4 x 36 spin 10
+  bead: oval 5 teal thick 1.6
+  bead: oval 4 red at 18,-10 thick 1.4
+  string: line 0,58 0,96 brown 1.6
+  bead: oval 5 red at 0,66 thick 1.4 x 2 step 0,10
+  feather: feather-hung amber-6 at 0,92 size 1.4
+  string: line -38,46 -40,64 brown 1.6 mirror
+  bead: oval 5 teal at -38,50 thick 1.4 mirror
+  feather: feather-hung white-4 at -40,58 turn 6 size 1.3 mirror
+feather-hung : group                                 # hanging from the origin, 62 long, its tip dark
+  with color white
+  vane: blob 0,0! 9,12 13,30 9,46 0,62! both color
+    mark tip: poly -20,46 0,50 20,46 20,70 -20,70 color-26
+    mark barb: line 0,8+i*7 12,1+i*7 color-24 1.2 x 9 
+  shaft: line 0,0 0,58 color-34 1.6
+wreath : group "Wreath"
+  @note a round wreath of laurel leaves with red berries and a ribbon bow
+  leaf: leaf 34,15 leaf-12 around 22 by 62,0 turn 60 
+  leaf: leaf 30,14 leaf around 22 by 56,0 turn 128 spin 0 
+  berry: oval 5 red around 8 by 60,0 thick 1.6
+  bow: bow red at 0,62 size 2.4
+  tail: poly 2,64 12,62 30,100 18,96 14,106 red-8 mirror
+advent-wreath : group "Advent wreath"
+  @note a fir wreath lying flat with four candles, red berries and ribbons
+  @stand
+  candle: candle-advent violet at 45,-66
+  candle: candle-advent violet at -42,-66
+  ring: oval 96,38 forest at 0,-40
+  hole: oval 50,15 grey+24 at 0,-46
+  twig: leaf 28,10 conifer+14 x 26 at 74*cos(i*13.85),-42+27*sin(i*13.85) turn i*13.85+100+20*odd(i) thick 1.4
+  berry: oval 5 red x 9 at 84*cos(i*40+20),-40+32*sin(i*40+20) thick 1.6
+  candle: candle-advent violet at -54,-30
+  candle: candle-advent pink at 56,-30
+  bow: bow red at 0,-10 size 2
+  tail: poly 1,-8 8,-9 15,10 8,6 3,12 red-8 mirror
+candle-advent : group                                # 60 high, lit
+  with color violet
+  body: box 19,62 color at 0,-31 round 2 shaded
+  flame: flame-candle len 26 glow_r 0 at 0,-64
+
+# ---- the altar and its cloths
+altar-candles : group "Altar"
+  @note an altar draped in white with a coloured frontal, two candles
+  @3d items/furniture/altar-table
+  @stand
+  body: slab stone+14 w 162 h 80 deep 26 at -12,0
+  top: poly -96,-84 72,-84 100,-104 -68,-104 white
+  cloth: poly -96,-84 72,-84 72,-52 -96,-52 white
+  side: poly 72,-84 100,-104 100,-72 72,-52 white-12
+  front: box 70,50 green-14 edge gold thick 3 at -10,-26
+  fringe: line 0,-6 0,3 gold 3 x 12 at -42+i*5.8,0
+  sign: ngon 12 4 gold at -10,-22
+  book: poly -24,-88 0,-91 24,-88 17,-99 0,-102 -17,-99 crimson
+  page: poly -18,-91 0,-94 18,-91 13,-98 0,-100 -13,-98 paper thick 1.2
+  stick: candlestick at -50,-95 size 0.488
+  stick: candlestick at 52,-95 size 0.488
+banner : group "Banner"
+  @note a processional banner hanging from a crossbar on a pole, a generic star emblem, tassels
+  @stand
+  pole: limb 0,-196 0,-4 brown+6 9
+  tip: leaf 20,10 gold blunt turn -90 at 0,-196
+  cloth: poly -52,-168 52,-168 52,-50 30,-38 0,-52 -30,-38 -52,-50 crimson edge gold-10 thick 5
+  disc: oval 28 gold at 0,-112
+  star: star 22 9 .55 crimson at 0,-112
+  bar: limb -64,-172 64,-172 brown+6 9
+  end: oval 6 gold at 66,-172 mirror
+  tuft: tassel-silk gold at 50,-50 size .7 mirror
+  tuft: tassel-silk gold at 28,-38 size .7 mirror
+prayer-rug : group "Prayer rug"
+  @note a knotted rug with a pointed-arch niche, borders and fringes
+  fringe: line -58+i*6,-100 -60+i*6,-88 straw 3 x 21
+  fringe: line -58+i*6,88 -60+i*6,100 straw 3 x 21
+  rug: box 130,180 navy
+  dash: box 114,164 none edge cream thick 2.4 
+  dot: oval 2 navy around 1 by 0,0 edge none
+  gem: ngon 5 4 amber x 26 at (floor(i/13)*2-1)*57,-78+mod(i;13)*13 edge none
+  field: box 98,150 crimson edge amber thick 2
+  niche: blob -38,66! -38,-30! -24,-46 0,-66! 24,-46 38,-30! 38,66! red-4 edge amber thick 2.4
+  lamp: line 0,-64 0,-34 amber 1.6
+  lamp: poly -8,-34 8,-34 5,-16 -5,-16 amber
+  flower: ngon 6 4 mix(cream;amber;odd(i)) x 15 at -24+mod(i;3)*24,0+floor(i/3)*14+odd(i)*3 edge none
+icon : group "Icon"
+  @note a gilded panel painting: a haloed figure on gold leaf, a raised frame
+  @stand
+  body: slab brown+6 w 124 h 178 deep 10 at -6,0
+  panel: view at -6,-89
+    frame: box 96,150 gold
+    halo: oval 38 gold+30 at 0,-32 edge gold-24
+    robe: blob 0,-68! 24,-54 30,-20 46,20 50,90! 0,90! both crimson
+    dress: blob 0,0! 22,10 28,90! 0,90! both blue
+    line: line -46,40 -26,4 0,-2 26,4 46,40 gold 2
+    head: oval 17,24 skin3+8 at 0,-28
+    hood: line -19,-10 -20,-38 0,-54 20,-38 19,-10 crimson-14 5
+    brow: line 3,-34 12,-35 brown 1.8 mirror
+    eye: oval 3,1.8 white at 7,-29 thick 1.2 mirror
+    dot: oval 1.4 black at 7,-29 edge none mirror
+    nose: line 0,-30 -2,-20 2,-20 brown 1.4
+    mouth: line -4,-14 4,-14 crimson 2
+    star: ngon 4 4 gold at 30,22 mirror edge none
+torah-scroll : group "Torah scroll"
+  @note a scroll wound on two upright wooden rollers, open on a column of writing
+  @stand
+  sheet: box 44,104 paper-4 at 0,-88 
+  words: writing brown w 32 n 16 gap 6 wide 1.8 last .9 at 0,-134
+  roller: group at 46,0 mirror
+    stick: limb 0,-190 0,-8 walnut 12
+    knob: oval 8 walnut at 0,-188
+    knob: oval 8 walnut at 0,-8
+    roll: box 50,110 straw+22 at 0,-88 shaded 10
+    plate: oval 32,7 walnut at 0,-146
+    plate: oval 32,7 walnut at 0,-30
+
+# ---- idols and tombs
+idol : group "Idol"
+  @note an ancient Cycladic-style marble figurine: lyre-shaped head, folded arms, on a museum mount
+  @stand
+  foot: slab black+6 w 66 h 12 deep 10 at -4,0
+  pin: limb 0,-14 0,-34 iron 7
+  legs: blob 0,-92! 22,-88 24,-66 14,-24 0,-22! both marble shaded
+  split: line 0,-80 0,-26 marble-30 2
+  body: blob 0,-146! 14,-144 38,-134 36,-120 22,-106 20,-86! 0,-78! both marble shaded
+  arm: line -28,-118 26,-118 marble-30 2
+  arm: line -24,-109 26,-109 marble-30 2
+  neck: blob 0,-164! 9,-164! 10,-142! 0,-138! both marble
+  head: blob 0,-196 20,-194 17,-174 10,-158 0,-155 both marble shaded
+  nose: poly 0,-188 5,-172 -5,-172 marble+20 thick 1.6
+totem-pole : group "Totem pole"
+  @note a carved cedar pole in Northwest Coast style: a thunderbird with spread wings over a bear and a human figure, formline ovoid eyes
+  @stand
+  foot: slab brown w 78 h 14 deep 10 at -4,0
+  wing: poly 26,-166 92,-188 84,-168 88,-160 78,-150 80,-142 26,-134 teal mirror
+  feather: line 60,-172 74,-148 teal-30 2.4 x 2 step 11,-3 mirror
+  eye-wing: ovoid at 42,-155 size .9 mirror
+  man: box 58,50 rust+10 at 0,-39 round 2
+  bear: box 58,60 rust+4 at 0,-92 round 2
+  brow: poly -28,-60 -4,-56 -4,-50 -28,-52 teal mirror thick 1.6
+  eye: ovoid at 13,-44 size .62 mirror
+  nose: poly 0,-46 7,-32 -7,-32 rust-8 thick 1.6
+  lip: box 26,7 red at 0,-25 round 3 thick 1.6
+  hand: limb 24,-16 24,-26 rust 8 mirror
+  ear: box 14,10 red at 21,-120 mirror round 3 thick 1.6
+  brow: limb 8,-110 24,-112 black 5 mirror
+  eye: ovoid at 14,-102 size .8 mirror
+  nose: blob 0,-104 9,-88 0,-84 both rust+14
+  mouth: oval 25,8 red at 0,-74
+  gap: line -18,-74 18,-74 brown-20 3
+  head: blob 0,-192 24,-184 28,-164 28,-128! 0,-124! both rust+8
+  cap: blob 0,-194 20,-188 26,-172! 0,-180 both black
+  eye: ovoid at 14,-164 size .8 mirror
+  beak: poly -16,-152 16,-152 6,-134 0,-116 -6,-134 red
+  beak-line: line -12,-146 0,-138 12,-146 brown-20 2.4
+ovoid : group                                        # the eye of the Northwest Coast: a black round-cornered oval, white, its pupil
+  rim: blob -14,6 -10,-7 10,-7 14,6 0,8 black
+  white: leaf 20,9 white at -10,1 edge none
+  dot: oval 4 black at 0,1 edge none
+sarcophagus : group "Sarcophagus"
+  @note an Egyptian painted mummy case: gold face, striped headdress, collar and bands
+  @3d items/furniture/sarcophagus
+  @stand
+  body: blob 0,-194! 26,-190 40,-168 44,-122 42,-96 34,-40 30,-12 38,0! 0,0! both gold-16 shaded 10
+    mark cloth: box 100,9 blue x 6 at 0,-190+i*17
+    mark band: line 0,-90 60,-104 teal 8 mirror
+    mark band: line 0,-80 60,-94 crimson 5 mirror
+    mark stripe: box 26,6 blue x 6 at 32,-70+i*11 mirror
+  side: poly 20,-160 36,-150 38,-112 22,-106 gold-16 mirror
+    mark stripe: box 60,5 blue x 4 at 30,-152+i*12
+  face: blob 0,-172! 17,-170 18,-148 10,-130 0,-126 both gold+14
+  cloth-top: blob 0,-184 18,-180 21,-160! 0,-170 both gold-10
+  brow: line 3,-158 14,-159 black 2 mirror
+  eye: leaf 11,5 white at 3,-152 mirror thick 1.4
+  dot: oval 1.8 black at 8,-152 mirror edge none
+  nose: line 0,-152 -2,-143 2,-143 brown 1.6
+  mouth: line -5,-136 5,-136 crimson 2.4
+  beard: poly -4,-126 4,-126 3,-110 -3,-110 blue thick 1.6
+  arm: limb -34,-96 0,-86 26,-102 gold-6 9
+  arm: limb 34,-96 0,-86 -26,-102 gold-6 9
+  text: box 30,46 cream at 0,-38 thick 1.6
+  sign: line -8,0 -2,-4 4,0 ink 2 x 4 at 4*odd(i)-1,-52+i*10
+coffin : group "Coffin"
+  @note a six-sided wooden coffin standing upright, its lid panelled, brass handles
+  @stand
+  side: poly 26,0 58,-150 34,-196 48,-200 76,-154 46,-4 leather-20
+  body: poly -28,0 -58,-150 -34,-196 34,-196 58,-150 26,0 leather shaded 6
+  panel: poly -18,-14 -44,-148 -26,-182 26,-182 44,-148 16,-14 leather+8 thick 1.8
+  handle: limb 62,-118 57,-96 gold 6
+  handle: limb 52,-64 47,-42 gold 6
+urn : group "Funerary urn"
+  @note a bronze urn on a pedestal foot, its lid crowned with a finial
+  @stand
+  with pot_c mix(brass;brown;.6)
+  handle: ring 18,11 pot_c+8 at 48,-140 mirror
+  foot: blob 0,-34! 10,-32 18,-20 40,-8 42,0 0,3 both pot_c+12 shaded
+  body: blob 0,-158! 26,-156 56,-140 62,-108 44,-66 14,-28! 0,-28! both pot_c+12 shaded shine
+    mark line: box 200,4 gold at 0,-126
+    mark line: box 200,4 gold at 0,-90
+    mark leaf: leaf 14,6 gold x 13 at -62+i*10,-104 turn -60 edge none
+  lid: blob 0,-178! 16,-176 34,-164 38,-154! 0,-150! both pot_c+16 shaded
+  neck: box 9,10 pot_c+8 at 0,-181
+  knob: oval 7 gold at 0,-191
+gravestone : group "Gravestone"
+  @note a rounded granite headstone on its plinth, grass and flowers at its foot
+  @stand
+  back: blob -38,0! -38,-140! -26,-168 14,-176 54,-164 66,-136! 66,0! stone-22
+  stone: blob -56,-14! -56,-130! -44,-156 0,-168 44,-156 52,-130! 52,-14! stone-4 shaded 6
+    mark speck: speckle stone-20 12 1.6
+  edge: blob -42,-20! -42,-124! -32,-142 -2,-150 30,-142 38,-124! 38,-20! none edge stone-20 thick 1.8
+  words: line 0-24+8*odd(i),-98+i*20 20-8*odd(i),-98+i*20 stone-36 4 x 4
+  foot: slab stone-10 w 136 h 24 deep 16 at -8,0
+  tuft: tuft at -68+i*17,4 x 9 size 1.1
+  flower: bloom-petals petals red+16 n 6 eye 5 at -44,-26 size 0.504
+  flower: bloom-petals petals pink n 6 eye 5 at -32,-22 size 0.504
+
+# ---- masks and feasts
+carnival-mask : group "Carnival mask"
+  @note a Venetian half-mask in gold and purple, feathers at one side, ribbons
+  ribbon: line -72,-6 -80,20 -70,40 -84,72 crimson 4.4
+  ribbon: line 72,-6 80,20 70,40 84,72 crimson 4.4
+  feather: leaf 78,26 teal turn -52 at 40,-34
+  feather: leaf 84,26 amber turn -74 at 42,-34
+  feather: leaf 80,28 violet turn -98 at 42,-34
+  mask: blob 0,-18! 24,-40 60,-40 80,-22 74,10 46,32 20,24 0,8! both white
+    mark half: box 200,200 violet+4 at 100,0
+  rim: blob 14,-4 26,-22 50,-20 58,-4 40,12 22,10 none edge gold thick 5 mirror
+  eye: blob 22,-4 32,-14 46,-13 50,-4 38,4 26,4 paper mirror
+  gem: ngon 5 4 gold x 4 at -56+mod(i*17;40),-28+floor(i/2)*44 edge none
+  swirl: line 6,-20 24,-34 50,-36 gold 3
+  boss: oval 7 gold at 42,-34
+noh-mask : group "Noh mask"
+  @note a white young woman's Noh mask: high painted brows, narrow eyes, parted hair, small red lips
+  cord: line 50,-64 62,-60 54,-30 64,8 red 4 mirror
+  face: blob 0,-116 34,-108 50,-70 46,-10 28,40 0,66 both cream+14 shaded 10
+  hair: blob 0,-112! 8,-104 30,-90 47,-62! 46,-86 30,-112 0,-122 both black
+  strand: line 8,-104 32,-84 45,-58 black 1.6 mirror
+  brow: oval 10,6 grey at 26,-70 edge none mirror fade .64
+  eye: leaf 30,8 white at 10,-36 mirror thick 2
+  dot: oval 6,4.4 black at 25,-36 edge none mirror
+  lid: line 9,-36 24,-43 41,-35 black 3 mirror
+  nose: line 4,-34 7,-12 0,-6 -6,-8 cream-24 2
+  mouth: blob -14,18! -6,13 0,16 6,13 14,18! 6,26 -6,26 red
+  gap: line -9,18.6 9,18.6 brown 2
+easter-egg : group "Easter egg"
+  @note a painted egg with zigzag, dotted and wavy bands
+  @stand
+  egg: blob 0,-190 36,-172 60,-122 66,-72 52,-24 0,0 both sky-4 shaded
+    mark dot: ngon 5 4 white x 7 at (i-3)*17,-166 edge none
+    mark band: box 200,28 amber at 0,-138 edge none
+    mark zig: line -80+i*20,-132 -70+i*20,-145 -60+i*20,-132 red 3.4 x 8
+    mark band: box 200,28 pink at 0,-90 edge none
+    mark spot: oval 3 white x 11 at (i-5)*13,-90 edge none
+    mark band: box 200,22 green+6 at 0,-46 edge none
+    mark wave: line -80,-46 80,-46 white 3 wavy 5,8
+christmas-tree : group "Christmas tree"
+  @note a decorated fir: a star on top, baubles, tinsel, in a red pot
+  @stand
+  pot: poly -26,-30 26,-30 20,0 -20,0 crimson+4 shaded
+  rim: box 60,8 red at 0,-31 round 1
+  tier: blob 0,-62! 22,-30 46,-8 62,0! 44,6 22,2 0,8! both conifer x 4 at 0,-44-i*31 size 1.4-i*.28,1.15-i*.08 shaded
+  chain: line (i-3)*24,-50-i*32 0,-44-i*32 (3-i)*20,-66-i*32 amber+20 3 x 3
+  ball: oval 7 pick(i;amber;blue;red;amber;red;blue) shine x 11 at (mod(i*3;5)-2)*(24-i*2),-54-i*11 thick 1.6
+  star: star 20 5 .45 lemon at 0,-192
+maypole : group "Maypole"
+  @note a tall pole with a flower crown and ribbons streaming out to the ground
+  @3d items/furniture/maypole
+  @stand
+  ribbon: limb 0,-164 (i-3.5)*16,-80 (i-3.5)*27,-2 pick(i;crimson;blue;amber;violet) 6 x 8 
+  pole: box 13,188 white at 0,-94
+    mark twist: line -20,-84+i*20 20,-100+i*20 blue 6 x 10
+  ring: oval 32,9 forest at 0,-164
+  flower: oval 4.4 pick(i;white;red;amber) x 12 at 31*cos(i*30),-165+8*sin(i*30) thick 1.4
+  tip: poly 0,-204 6,-187 both gold
+firecracker : group "Firecracker"
+  @note a red string of crackers on a braided fuse, a gold knot and tassel on top
+  loop: ring 5,3 red at 0,-118
+  gem: ngon 13 4 gold at 0,-96
+  bell: poly -4,-86 4,-86 9,-74 -9,-74 gold
+  cord: line 0,-74 0,92 amber 3
+  bang: group x 11 at 0,-58+i*14 
+    body: limb 4,0 32,-14 red 11 flat mirror
+    end: limb 28,-12 34,-15 amber 11 flat mirror
+  spark: star 9 8 .3 orange at 0,96 edge none
+firework-rocket : group "Firework rocket"
+  @note a paper rocket on its guide stick, fuse fizzing, stuck in the ground
+  @stand
+  soil: blob -34,0! -20,-14 10,-18 34,0! brown
+  stick: limb 14,-138 14,-10 oak 7
+  tube: box 38,104 white at -10,-108
+    mark twist: line -30,-50+i*20 30,-74+i*20 red 9 x 8
+  cone: poly -34,-162 14,-162 -10,-208 blue
+  ring: box 46,8 gold at -10,-161 round 2
+  ring: box 42,7 cream at -10,-54 round 2
+  tie: box 16,7 cream at 14,-136 round 2 x 2 step 0,64
+  fuse: line -12,-50 -16,-42 -8,-34 iron 2
+  spark: star 13 8 .4 amber at -8,-28 edge none
+magic-wand : group "Magic wand"
+  @note a slim wand topped with a star, ribbons and twinkles
+  ribbon: line 16,-18 30,0 14,18 24,34 14,46 sky-6 5
+  ribbon: line 16,-18 14,4 34,20 26,34 38,46 pink 5
+  stick: limb -58,84 12,-14 navy 10
+  end: limb -58,84 -48,70 white 10
+  star: star 40 5 .5 amber+10 at 28,-40 turn 10 shaded
+  knot: oval 6 pink at 12,-16
+  twinkle: star 9 4 .3 lemon at -28,-52
+  twinkle: star 7 4 .3 lemon at -8,-78
+  twinkle: star 11 4 .3 lemon at 80,-68
+  twinkle: star 6 4 .3 lemon at 90,-26
+  twinkle: star 8 4 .3 lemon at 74,4
+crystal-ball : group "Crystal ball"
+  @note a clear glass sphere with a misty glow, on a carved stand
+  @stand
+  foot: blob 0,-40! 48,-38 58,-20 74,-10 76,0! 0,0! both brown shaded
+  ball: oval 68 lilac at 0,-116 shine
+    mark mist: blob -30,10 0,-30 50,-40 64,10 40,50 0,60 -30,40 violet+16
+    mark mist: blob -34,10 -10,0 6,10 30,-12 26,20 4,34 -16,24 lilac+24
+  claw: blob -40,-36! -44,-62 -34,-70 -20,-54 -14,-70 -8,-54 8,-54 14,-70 20,-54 34,-70 44,-62 40,-36! gold
+
+# ---- bells, law and voting
+church-bell : group "Church bell"
+  @note bronze church bell hung from its wooden headstock: crown, waist, flared sound bow with raised bands, the clapper inside
+  @3d items/tools/bell
+  @stand
+  clapper: oval 11 iron at 0,-10
+  strap: box 11,34 iron at 23,-180 mirror
+  mouth: oval 98,12 brown-20 at 0,-24
+  bell: blob 0,-168! 40,-166 52,-140 54,-92 74,-50 98,-26! 60,-16 0,-13 both bronze_c shaded shine
+    mark ring: line -100,-140 100,-140 bronze_c-24 2.4
+    mark ring: line -100,-132 100,-132 bronze_c-24 2.4
+    mark ring: line -80,-52 0,-44 80,-52 bronze_c-24 2.4
+  crown: box 34,14 bronze_c at 0,-172 round 3
+  beam: slab rust-8 w 144 h 22 deep 5 at -2,-180
+  strap: limb 23,-200 23,-168 iron 8 mirror
+  axle: box 14,8 iron at 78,-190 mirror
+  with bronze_c mix(brass;leather;.35)
+gavel : group "Gavel"
+  @note a judge's wooden gavel lying on the ground in front of its round sound block
+  @stand
+  side: blob -34,-46! -34,-30 20,-12 74,-30 74,-46! rust-12
+  top: oval 54,18 rust+6 at 20,-46
+  ring: oval 42,13 none edge rust-20 thick 1.6 at 20,-47
+  handle: limb -40,-24,8 60,-8,10 90,-4,13 rust
+  head: box 46,52 rust-4 at -58,-26 round 6 shaded
+  band: box 5,52 gold at -70,-26
+  band: box 5,52 gold at -44,-26
+handcuffs : group "Handcuffs"
+  @note a pair of steel cuffs joined by a short chain, front view
+  chain: chain-one silver len 60 at 30,-52 turn 90
+  cuff: group at 52,14 mirror
+    ring: ring 44,31 steel-6
+    teeth: line 0,33 0,37 steel-34 1.6 x 12 spin 12 turn -150
+    stud: oval 5 steel at 0,42
+    lock: box 27,36 steel+4 at -20,-38 round 3
+    link: ring 7,4 steel at -20,-60
+    hole: oval 3.6 black at -20,-42 edge none
+    hole: box 3,10 black at -20,-37 edge none
+stocks : group "Stocks"
+  @note two oak posts holding a pair of boards with holes for the ankles, an iron hasp
+  @3d items/furniture/stocks
+  @stand
+  post: limb 74,-150 74,-4 oak-24 26 flat mirror
+  cap: oval 13,5 oak-10 at 74,-150 mirror
+  sill: box 200,8 oak-30 at 0,-4
+  low: slab oak-20 w 180 h 30 deep 8 at -4,-42
+  up: slab oak-14 w 180 h 32 deep 8 at -4,-74
+  hole: oval 17,14 black at 42,-73 mirror
+  grain: line -88+i*110,-96 -40+i*110,-94 oak-34 1.6 x 2
+  nail: oval 2.4 iron x 4 at (odd(i)*2-1)*78-4,-58-floor(i/2)*32 edge none
+  hasp: box 12,30 black at 0,-74 round 2
+  ring: arc 8 0 180 iron 3 at 0,-58
+ballot-box : group "Ballot box"
+  @note a sealed box with a slot on top, a folded ballot paper going in
+  @stand
+  body: slab blue w 128 h 108 deep 34 at -14,0
+  band: poly -78,-20 50,-20 84,-40 84,-50 50,-30 -78,-30 red thick 1.8
+  slot: poly -20,-118 34,-118 40,-122 -14,-122 black thick 1.4
+  paper: poly -6,-120 30,-120 36,-176 -2,-176 white
+  tick: line 8,-150 14,-142 26,-160 blue 3.4
+  label: box 72,36 white at -14,-68 round 2
+  star: star 11 5 .45 blue at -14,-67 edge none
+  lock: box 14,20 iron at -14,-27 round 3

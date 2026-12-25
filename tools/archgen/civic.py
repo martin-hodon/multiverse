@@ -28,7 +28,7 @@ def bakehouse():
     win = lambda pat, **k: opening(0.8, 2.1, sill=1.1, glass=True, pattern=pat, gap=1.4, **k)
     P = {
         "sill": box(7.5, 5.5, 0.3, (0, 0, 0)),
-        "walls": about(enclosure([7.25, 5.25], 0.25, 3.0, {"0": win(2, middle={"width": 1.1, "sill": 0, "springing": 2.2, "glass": False}), "1": win(1), "3": win(1)}, (0, 0.3, 0)),
+        "walls": about(enclosure([7.25, 5.25], 0.25, 3.0, {"0": win(3, middle={"width": 1.1, "sill": 0, "springing": 2.2, "glass": False}), "1": win(1), "3": win(1)}, (0, 0.3, 0)),
                        "face 0 the front (+z) with its door, 1 +x and 3 -x a window each, 2 the back blind behind the oven"),
         "floor": box(7.0, 5.0, 0.1, (0, 0.3, 0), walked=True),
         "oven": about(box(3.0, 2.0, 1.0, (0, 0.4, -1.35)), "the oven's masonry body against the back wall, its hearth at 1.4 m"),

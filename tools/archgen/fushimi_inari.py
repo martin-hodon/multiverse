@@ -9,9 +9,9 @@
 #   lower with no roof of its own, its passage through the middle; the halls one storey each.
 #   East is +x, south is +z. Numbers are worked here and written as numbers.
 import os, json, math
+from kit import parts_build
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 r4 = lambda v: round(v, 4)
 
 ROOF = {"pitch": 26, "overhang": 2.0, "lo": .35, "hi": 1.0, "upturn": .25, "flare": .2}

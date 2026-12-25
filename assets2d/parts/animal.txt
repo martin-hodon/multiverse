@@ -1,0 +1,513 @@
+# ANIMALS, side on, facing right. The body's middle is the origin; the feet are the lowest thing (they stand by @stand).
+#
+#   BIRD                                          BEAST (four legs)
+#   blackbird : songbird "Blackbird"              cow : hoofed "Cow"
+#     coat black                                    head: head-cow     another head
+#     beak horn amber                               tail: tail-tuft    another tail
+#     head.eye ring amber                           leg-near.foot ...  the legs: leg-near (two), leg-far (two)
+#
+# A bird is tail, legs, skin (trunk, neck, head run into one outline), wing; the head has skull, eye, beak, crest.
+# A beast is tail, legs, skin (trunk, neck, head and the near legs in one outline); the head has skull, snout, ears, eye, nose.
+# `neck` is a limb: its last point is where the head sits, so `neck p p p` gives another posture.
+# Markings: `mark ... on trunk` / `on head.skull` / `on skin` (over all of it).
+
+# ================================================ BIRDS ================================================
+bird : group
+  @stand
+  with coat brown, belly coat+25, wings coat-14, legs tan, horn amber, tilt 22, shank 24, fat 1, lift 6
+  with cap none, mask none, brow none, cheek none, bib none, breast none, vent none, bar none   # the usual field marks, each a colour
+  skin: fused
+    trunk: blob 10,-24*fat -26,-17*fat -48,-2 -28,15*fat 4,27*fat 34,18*fat 42,-8 coat turn 0-tilt
+      point rump -42,-3 turn 0
+      point hip -4,18*fat
+      point shoulder 27,-7 turn 0
+      mark belly: blob 50,2 34,8 0,14 -34,8 -30,40 40,40 belly
+    neck: limb 24,-16,40 36,-34,28 coat
+    head: bird-head at neck.tip melt cap cap mask mask brow brow cheek cheek
+    mark breast: oval 24,21 breast at neck.foot by 14,12 if breast
+    mark bib: oval 15,13 bib at neck.tip by 9,17 if bib
+    mark vent: oval 22,16 vent at trunk.rump by 0,10 if vent
+  tail: bird-tail coat wings at trunk.rump turn lift behind
+  leg-far: bird-leg shank shank at trunk.hip by 9,-1 level behind tone -18
+  leg-near: bird-leg shank shank at trunk.hip level behind
+  perch: none at leg-near.foot
+  wing: wing at trunk.shoulder bar bar
+
+bird-head : group                                    # its origin the middle of the skull
+  with coat brown, r 15, horn amber, iris black
+  with cap none, mask none, brow none, cheek none    # the crown, a stripe through the eye, one over it, a patch below it
+  skull: oval r*1.1,r coat
+    mark cap: box r*3,r cap at 0,-r*.85 if cap
+    mark mask: limb r*1.2,r*.15,r*.3 r*.4,-r*.15,r*.75 -r*.9,r*.05,r*.3 mask if mask
+    mark cheek: oval r*.5,r*.4 cheek at -r*.1,r*.5 if cheek
+    mark brow: line r*1.1,-r*.3 r*.3,-r*.62 -r*.9,-r*.35 brow r*.2 if brow
+  beak: beak at r*.95,r*.14
+  crest: none at -r*.2,-r*.8
+  eye: eye r*.2 at r*.42,-r*.2
+
+eye-wide : eye                                       # a coloured iris round a black pupil
+  pupil: oval r*.5 black edge none under glint
+# ---- beaks: from the head to the right
+beak : group                                         # a slender one; `drop`: how far the tip bends down
+  with horn amber, len 20, deep 9, drop 1
+  lower: blob -2,0! -2,deep*.55 len*.5,deep*.32+drop*.32 len*.9,drop*.9+.6! horn-14 thick 1.6
+  upper: blob -3,-deep*.55 len*.5,drop*.3-deep*.36 len,drop+1! len*.5,deep*.1+drop*.26 -3,deep*.12! horn thick 1.8
+beak-cone : beak                                     # seed eaters, hens
+  len 12  deep 11  drop 2
+beak-dagger : beak                                   # herons, storks, terns
+  len 44  deep 9
+beak-curved : beak                                   # ibis, curlew, hoopoe
+  len 40  deep 8  drop 14
+beak-hook : group                                    # birds of prey, with the yellow cere
+  with horn slate-20, cere yellow, len 17, deep 14
+  lower: blob -2,2! len*.35,deep*.5 -2,deep*.6! horn-20 thick 1.4
+  upper: blob -3,-deep*.5 len*.6,-deep*.42 len,deep*.1 len*.86,deep*.75! len*.62,deep*.22 -3,deep*.25! horn
+  cere: blob -3,-deep*.52! len*.24,-deep*.5 len*.28,deep*.2 -3,deep*.24! cere thick 1.4
+beak-parrot : beak-hook
+  with cere grey+20
+  len 18  deep 22
+beak-gull : beak
+  len 24  deep 9  drop 3
+  spot: oval 2.2 red at len*.7,drop+1 edge none if spot
+  with spot 1
+beak-duck : group
+  with horn amber, len 26
+  lower: blob -2,2! len*.9,5 -2,6! horn-18 thick 1.4
+  upper: blob -3,-8! len*.3,-4 len*.75,-2 len,-1 len*.98,4 -3,4! horn
+  nostril: oval 1.6,.9 black edge none at len*.3,-1.5
+
+# ---- crests, combs
+crest : group                                        # n feathers on the crown, leaning back
+  with plume coat, coat brown, n 3, len 20
+  feather: leaf len,5 plume x n at 0,2 turn 0-150+i*16 thick 1.4
+comb : group                                         # a hen's, a cock's
+  with red red, high 9
+  lobe: oval high*.42,high*.62 red x 4 at -9+i*6,0-high*.35 size 1-abs(i-1.3)*.16 thick 1.2
+wattle : group
+  with red red
+  oval 4,7 red
+
+# ---- wings. Folded, the shoulder at the origin, the tip back to the left
+wing : group
+  with wings brown-14, len 66, deep 27, tips wings-16
+  quills: blob 4,2 -len*.4,deep*.5 -len,deep*.2! -len*.55,-deep*.42 0,-deep*.4 tips
+    mark vane: line 0-len*.3,deep*.02+i*4 0-len,deep*.04+i*2 tips-22 1.3 x 3
+  coverts: blob 6,2 -len*.18,deep*.62 -len*.56,deep*.42 -len*.5,-deep*.2 -len*.2,-deep*.46 2,-deep*.4 wings
+    mark row: line -len*.12,deep*.7 -len*.3,deep*.1 -len*.24,-deep*.6 wings-14 1.4
+    mark bar: box broad,deep*1.6 bar at -len*.42,0 turn 14 if bar
+  with bar none, broad 5
+wing-open : group                                    # spread: the shoulder at the origin, the tip to the right; feathers hang down
+  with wings brown, tips wings-18, len 90, n 9
+  quill: leaf len*.62,len*.17 tips blunt x n at len*(.1+.075*i),len*.03 turn 96-t*t*88 thick 1.6
+  second: leaf len*.36,len*.16 wings-9 blunt x n-1 at len*(.05+.08*i),0 turn 98-t*74 thick 1.4
+  arm: blob -2,-8 len*.35,-len*.12 len*.72,-len*.05 len*.8,len*.04 len*.4,len*.12 0,len*.16 wings
+
+# ---- tails: from the rump to the left
+bird-tail : group                                    # n feathers, `spread` degrees between the outer two
+  with coat brown, len 46, w 13, n 3, spread 8, tip none, bars none
+  feather: leaf 0-len,w coat blunt fat .75 x n turn (t-.5)*spread thick 1.8
+    mark bars: stripes bars 5 thickness .4 if bars
+    mark tip: box len*.4,w*2 tip at 0-len,0 if tip
+tail-fork : bird-tail
+  n 2  spread 26  len 54  w 9
+tail-fan : bird-tail
+  n 6  spread 70  len 40
+tail-sickle : group                                  # a cock's curved plumes
+  with coat green-40
+  plume: limb 0,0,9 -20-i*4,-34+i*9,10 -40-i*5,-24+i*14,8 -46-i*2,0+i*13,0 coat+i*7 x 4 at 0,2-i
+
+# ---- legs: the hip at the origin
+bird-leg : group
+  with coat brown, legs tan, shank 24, w 4.4, thigh 1
+  foot: foot-toes at 0,shank
+  shank: limb 0,0,w*1.1 -3,shank*.45,w*.9 0,shank,w*.95 legs
+  thigh: leaf 20,15 coat blunt at -1,-9 turn 88 if thigh
+foot-toes : group                                    # its origin the ankle on the ground
+  with legs tan, long 13
+  toe: limb 0,0,4 -long*.6,1.5,2.4 legs
+  toe: limb 0,0,4.4 long*.5,-.6,3.6 long,2,2.2 legs
+  toe: limb 0,0,4.4 long*.36,2,3.6 long*.75,4,2.2 legs
+foot-web : group
+  with legs orange
+  web: poly -3,-2 16,2 11,5 -4,4 legs round 1.5
+foot-talon : group
+  with legs yellow, claw black
+  claw: limb 12,1,3.4 16,3,2.4 15,7,.6 claw x 2 at 0-i*5,i*2.4 thick 1.2
+  claw: limb -7,2,3 -10,5,1 claw thick 1.2
+  toe: limb 0,-1,6 -8,2,4 legs
+  toe: limb 0,-1,6.5 8,-2,5.6 14,2,3.6 legs x 2 at 0-i*5,i*2.4
+
+# ---- the families
+songbird : bird
+raptor : bird
+  @stand no
+  tilt 52  legs yellow  horn slate-10  shank 18
+  perch: branch
+  neck 24,-26,42 30,-44,34
+  head.beak: beak-hook
+  leg-near.foot: foot-talon
+  leg-far.foot: foot-talon
+  tail len 52 w 15
+  wing len 84 deep 34
+waterfowl : bird
+  tilt 6  legs orange  shank 15
+  neck 32,-8,30 42,-30,20 46,-46,18
+  head.beak: beak-duck
+  leg-near.foot: foot-web
+  leg-far.foot: foot-web
+  tail len 24 n 2 w 15
+branch : group                                       # to sit on: the feet at the origin
+  with wood bark
+  limb -60,9,9 0,6,12 62,2,8 wood
+  twig: limb 34,3,6 52,-14,3.4 wood
+wader : bird                                         # heron, stork, crane: a long neck, bill and legs
+  tilt 34  shank 74  legs red
+  neck 28,-14,28 48,-30,14 34,-56,11 44,-80,12
+  head r 11
+  head.beak: beak-dagger
+  tail len 26
+fowl : bird                                          # hen, pheasant, turkey
+  tilt 26  fat 1.16  shank 20  legs amber
+  neck 26,-18,44 42,-42,24
+  head r 13
+  head.beak: beak-cone len 10 deep 9
+  head.crest: comb
+  head.wattle: wattle at 11,12 under beak
+  tail: tail-fan len 40
+  lift 50
+
+# ================================================ BEASTS ================================================
+beast : group
+  @stand
+  with coat brown, belly coat, hoof black, long 104, deep 46, leg 48, limb 20, w 9, tuck .06, iris black, sock none, claw none, hump 0, drop 0
+  point rump -long*.46,-deep*(.34-drop*.8) turn 0    # hump: the shoulders higher; drop: the rump lower (parts of deep)
+  skin: fused
+    trunk: blob long*.3,-deep*(.54+hump) 0,-deep*(.46+hump*.5-drop*.4) -long*.3,-deep*(.52-drop) -long*.48,-deep*(.36-drop*.8) -long*.52,deep*.1 -long*.34,deep*(.4-tuck) 0,deep*(.52-tuck*.5) long*.42,deep*.4 long*.5,-deep*.1 coat
+      mark belly: blob long*.6,deep*.24 0,deep*.2 -long*.44,deep*.16 -long*.4,deep 0,deep long*.5,deep belly if belly
+    neck: limb long*.3,-deep*.04,deep*.8 long*.62,-deep*.8,deep*.44 coat
+    leg-back: leg-hind at -long*.36,-deep*.04 melt len leg+deep*.54 limb limb w w sock sock
+    leg-front: leg-fore at long*.34,deep*.1 melt len leg+deep*.4 limb limb w w sock sock
+    head: beast-head at neck.tip melt
+    mark haunch: line -long*.2,-deep*.2 -long*.13,deep*.14 -long*.24,deep*.44 coat-22 1.8
+    mark shoulder: line long*.2,-deep*.2 long*.17,deep*.12 long*.24,deep*.46 coat-22 1.8
+  tail: tail-thin at rump behind
+  far-back: leg-hind at -long*.26,-deep*.04 len leg+deep*.54-3 limb limb w w sock sock behind tone -20
+  far-front: leg-fore at long*.24,deep*.1 len leg+deep*.4-3 limb limb w w sock sock behind tone -20
+
+# ---- legs: the hip or shoulder at the origin, the foot at 0,len
+leg-hind : group                                     # knee forward, hock back
+  with coat brown, len 74, limb 20, w 9, sock none
+  foot: hoof at 0,len w w
+  leg: limb 0,0,limb*1.5 limb*.16,len*.28,limb*1.15 -limb*.36,len*.62,w*1.15 0,len-w*.8,w*.92 coat
+    mark sock: box limb*3,len*.5 sock at 0,len*.86 if sock
+leg-fore : group
+  with coat brown, len 66, limb 20, w 9, sock none
+  foot: hoof at 0,len w w
+  leg: limb 0,0,limb*1.15 -limb*.06,len*.4,limb*.62 0,len*.62,w*1.05 0,len-w*.8,w*.92 coat
+    mark sock: box limb*3,len*.5 sock at 0,len*.86 if sock
+hoof : group
+  with hoof black, w 9
+  nail: poly -w*.55,-w*.7 w*.45,-w*.7 w*.8,0 -w*.6,0 hoof
+paw : group
+  with coat brown, w 9, toes 3, claw none
+  nail: limb w*1.05,-w*.3+i,w*.34 w*1.7,w*.1+i*w*.12,w*.1 claw x 3 at 0-i*w*.3,0 thick 1 if claw
+  pad: blob -w*.6,-w*.7 w*.5,-w*.8 w*1.25,-w*.35 w*1.2,0! -w*.6,0! coat
+  toe: line 0,0 -1,-w*.36 coat-32 1.4 x toes-1 at w*.5+i*w*.36,0
+
+# ---- the head: the back of the skull at the origin; it looks along `turn` (nose down)
+beast-head : group
+  with coat brown, r 13, long 34, snout 12, nose black, iris black, muzzle none, drop 5, smile 1
+  ear-far: ear at -r*.1,-r*.7 turn -66 behind tone -14
+  skull: oval r*1.12,r coat
+  jaw: limb 2,2,r*1.7 long*.55,drop*.8,snout*1.25 long,drop,snout coat
+    mark muzzle: oval long*.34,snout*.95 muzzle at long,drop+2 if muzzle
+  tip: nose-pad at long+snout*.3,drop-snout*.16
+  point horns -2,-r*.8
+  mouth: line long+snout*.3,drop+snout*.18 long*.72,drop+snout*.3 long*.56,drop+snout*.08 coat-40 1.6 if smile
+  eye: eye r*.2 at r*.55,-r*.24
+  ear-near: ear at -r*.45,-r*.62 turn -100
+nose-pad : group                                     # a dog's, a cat's, a deer's
+  with nose black, snout 12
+  blob 0,-snout*.3 snout*.24,-snout*.1 snout*.1,snout*.2 -snout*.2,0 nose thick 1
+nose-hole : group                                    # a horse's, a cow's, a goat's nostril
+  with coat brown, snout 12
+  oval snout*.15,snout*.11 coat-55 edge none at -snout*.18,-snout*.02 turn -30
+snout-pig : group
+  with coat pink, snout 15
+  disc: oval snout*.28,snout*.56 coat-10 thick 1.6
+  hole: oval snout*.07,snout*.12 coat-50 edge none at 0,-snout*.2
+  hole: oval snout*.07,snout*.12 coat-50 edge none at 0,snout*.16
+ear : group                                          # a leaf-shaped one: from the head to the right, turned up
+  with coat brown, inner mix(flesh;coat;.35)+12, len 20, w 11, blunt 0
+  flap: leaf len,w coat blunt blunt
+    mark inside: leaf len*.8,w*.5 inner at len*.08,w*.06
+tusk : group
+  with horn ivory, len 12
+  tooth: limb 0,0,5 len*.4,-len*.3,4 len*.4,-len,1 horn
+beard-goat : group                                       # a goat's beard, under the chin
+  with coat white, len 18
+  hair: leaf len,9 coat-8 turn 100
+ear-cat : ear                                        # a triangle
+  len 17  w 15
+  flap: poly 0,-w*.5 len,0 0,w*.5 coat round 2
+    mark inside: poly 0,-w*.24 len*.7,0 0,w*.26 inner at 0,1
+whiskers : group
+  with whisker black
+  line 0,0 -18,-3+i*5 whisker 1.1 x 3 at 0,i*1.5
+ear-round : group
+  with coat brown, inner mix(flesh;coat;.35)+12, len 9
+  flap: oval len coat at len*.6,0
+    mark inside: oval len*.6 inner at len*.1,0
+ear-flop : group                                     # hanging: a dog's, a goat's
+  with coat brown, len 22, w 12
+  flap: leaf len,w coat-16 blunt bend .18
+
+# ---- horns and antlers: from the crown up (the origin its root)
+horn : group                                         # curved back; `curl` how much
+  with horn beige, len 30, w 7, curl 1
+  bone: limb 0,0,w 2*curl,-len*.5,w*.7 -len*.4*curl,-len,1 horn
+horn-cow : group                                     # out, then up
+  with horn beige, len 18, w 6
+  bone: limb 0,0,w len*.5,-len*.1,w*.8 len*.8,-len*.7,1 horn
+antler-palm : group                                  # flattened, its points along the back edge: fallow deer
+  with horn tan, len 60, w 6
+  tine: limb 0,-len*.1,w*.6 len*.2,-len*.16,w*.5 len*.28,-len*.36,1 horn
+  beam: limb 0,0,w -len*.08,-len*.2,w -len*.1,-len*.5,w*1.4 horn
+  palm: blob -len*.16,-len*.36! -len*.02,-len*.44 len*.06,-len*.8 -len*.02,-len*1.14! -len*.14,-len -len*.28,-len*1.12! -len*.3,-len*.92 -len*.48,-len*.94! -len*.4,-len*.76 -len*.54,-len*.68! -len*.36,-len*.58 -len*.44,-len*.44! horn
+antler : group                                       # a beam with n tines
+  with horn tan+8, len 60, n 3, w 7
+  tine: limb 0,0,w*.7 len*.12,-len*.1,w*.5 len*.16,-len*.3,1 horn x n at -len*min(.34;(.16+.62*t)*.48),-len*(.16+.62*t) turn -8*i
+  beam: limb 0,0,w -len*.1,-len*.3,w -len*.38,-len*.68,w*.8 -len*.3,-len,1.4 horn
+
+# ---- tails: from the rump to the left, hanging
+tail-thin : group
+  with coat brown, len 46, w 6, tuft none
+  strand: limb 4,0,w*1.2 -len*.24,len*.28,w -len*.26,len,w*.6 coat
+  tuft: leaf 16,9 tuft at -len*.26,len*.94 turn 92 blunt if tuft
+tail-hair : group                                    # a horse's
+  with mane black, len 62
+  hair: blob 6,-3 -10,1 -20,len*.4 -18,len -10,len*.86! -4,len*.98 -3,len*.3 mane
+  strand: line -5,6 -12,len*.4 -13,len*.8 mane+16 1.4
+tail-bushy : group                                   # a fox's, a dog's
+  with coat brown, len 56, w 20, tip none
+  brush: limb 4,0,w*.5 -len*.45,len*.24,w -len*.9,len*.62,2 coat
+    mark tip: box len*.5,len tip at -len*.96,len*.7 turn 30 if tip
+tail-stub : group                                    # a deer's, a goat's, a rabbit's
+  with coat brown, len 14
+  leaf len,9 coat blunt turn 150
+tail-curl : group                                    # a pig's
+  with coat pink
+  line 4,2 -8,0 -10,-9 -3,-8 -6,1 -16,-3 coat-20 4.5
+
+mane-horse : group                                   # from the withers to the poll, falling on the neck
+  with mane black, len 60
+  hair: blob -8,-1 len*.4,5 len*.8,-1 len*1.06,-7 len*1.14,4 len,14! len*.86,10 len*.76,19! len*.62,14 len*.5,21! len*.38,14 len*.26,18! len*.14,9 -8,5! mane
+
+# ---- the families
+hoofed : beast                                       # horse, cow, sheep, goat, deer
+  head.tip: nose-hole
+equine : hoofed                                      # horse, donkey, mule, zebra
+  with mane black
+  long 122  deep 48  leg 58  limb 19  w 8.4
+  neck 40,-4,44 74,-50,21
+  head turn 40 r 13 long 44 snout 15 drop 3
+  head.ear-near len 17 w 8 turn -110
+  head.ear-far len 17 w 8 turn -84
+  tail: tail-hair
+  mane: mane-horse from long*.18,-deep*.55 to 60,-62
+bovine : hoofed                                      # cow, bull, buffalo
+  long 122  deep 60  leg 40  limb 22  w 11
+  neck 40,-4,50 74,-26,30
+  head turn 36 r 15 long 38 snout 21 drop 3 muzzle flesh+24
+  head.ear-near turn -176 at -10,-6 len 20
+  head.ear-far: none
+  tail tuft coat-30
+  horn: horn-cow at head.horns
+cervine : hoofed                                     # deer, antelopes, gazelles
+  long 108  deep 38  leg 58  limb 15  w 6  tuck .12
+  neck 34,-2,32 60,-54,16
+  head turn 22 r 11 long 28 snout 10 drop 4
+  head.tip: nose-pad
+  tail: tail-stub
+caprine : hoofed                                     # goat, sheep
+  long 92  deep 48  leg 36  limb 16  w 8
+  neck 30,-6,34 56,-40,22
+  head turn 34 r 12 long 28 snout 12 drop 3
+  head.ear-near: ear-flop at -7,-4 turn 150 len 18 w 9
+  head.ear-far: none
+  tail: tail-stub
+porcine : hoofed                                     # pigs, boars
+  long 112  deep 60  leg 24  limb 20  w 10
+  neck 40,-2,52 58,-8,44
+  head turn 16 r 18 long 32 snout 15 drop 8
+  head.tip: snout-pig
+  head.ear-near: ear at -6,-13 turn -30 len 20 w 15
+  head.ear-far: ear at 6,-14 turn -40 len 18 w 14
+  tail: tail-curl
+cat-like : beast
+  long 104  deep 38  leg 38  limb 17  w 11
+  neck long*.32,-deep*.1,deep*.8 long*.56,-deep*.56,deep*.6
+  leg-back.foot: paw claw claw
+  leg-front.foot: paw claw claw
+  far-back.foot: paw claw claw
+  far-front.foot: paw claw claw
+  head r 17 long 13 snout 15 drop 6 nose mix(brick;flesh;.5)
+  head.tip size .7
+  head.ear-near: ear-cat
+  head.ear-far: ear-cat
+  head.whiskers: whiskers at 20,9
+  tail: tail-thin len 54 w 8
+dog-like : cat-like
+  leg 42  w 9
+  neck long*.32,-deep*.1,deep*.8 long*.58,-deep*.78,deep*.6
+  head r 13 long 32 snout 11 drop 6 nose black
+  head.tip size 1
+  head.ear-near: ear
+  head.ear-far: ear
+  head.whiskers: none
+  tail: tail-bushy
+bear-like : cat-like                                 # bears: heavy, a hump at the shoulder, no tail to speak of
+  long 112  deep 60  leg 30  limb 28  w 16
+  neck 38,-6,54 66,-16,40
+  head r 18 long 28 snout 16 drop 6 nose black
+  head.tip size 1
+  head.ear-near: ear-round len 7
+  head.ear-far: ear-round len 7
+  head.whiskers: none
+  tail: tail-stub
+rodent : cat-like                                    # mice, rats, martens low on the ground
+  long 88  deep 42  leg 12  limb 13  w 7
+  neck 30,2,34 44,-2,30
+  head r 14 long 22 snout 9 drop 6 nose mix(brick;flesh;.6)
+  head.tip size .85
+  head.ear-near: ear-round
+  head.ear-far: ear-round
+  tail: tail-thin turn 50 len 70 w 5
+
+# ================================================ FISH ================================================
+fish : group                                         # `len` nose to tail root, `deep` its depth
+  with coat steel, belly coat+30, fins coat-14, len 120, deep 44, iris black
+  tail: fish-tail at -len*.48,0 behind size deep/44
+  back-fin: blob len*.16,0! 0,-deep*.42 -len*.2,-deep*.4! -len*.16,0! fins at 0,-deep*.36 behind
+    mark ray: line len*.12-i*8,0 len*.02-i*9,-deep*.5 fins-22 1.2 x 5
+  anal-fin: blob 6,0! -4,deep*.3 -18,deep*.28! -14,0! fins at -len*.24,deep*.24 behind
+  belly-fin: blob 6,0! -2,deep*.32 -14,deep*.3! -8,0! fins at len*.04,deep*.42 behind
+  body: blob len*.5,2 len*.3,-deep*.4 0,-deep*.5 -len*.32,-deep*.22 -len*.5,-deep*.13 -len*.5,deep*.13 -len*.32,deep*.22 0,deep*.5 len*.3,deep*.42 coat
+    mark belly: blob len*.6,deep*.12 0,deep*.12 -len*.6,deep*.04 -len*.5,deep len*.5,deep belly
+  gill: line len*.27,-deep*.3 len*.21,0 len*.26,deep*.3 coat-30 2
+  side-fin: leaf 24,14 fins at len*.17,deep*.14 turn 155 blunt
+  mouth: line len*.485,deep*.12 len*.42,deep*.16 coat-45 1.8
+  eye: eye deep*.075 at len*.38,-deep*.1 ring coat+45
+fish-tail : group                                    # forked: `fork` how deep
+  with fins steel, fork 14
+  fin: blob 6,-5! -30,-26! fork-32,0 -30,26! 6,5! fins
+    mark ray: line 4,0 -36,-24+i*8 fins-22 1.2 x 7
+
+# ================================================ INSECTS ================================================
+insect : group                                       # side on: abdomen, thorax, head, six legs, wings
+  @stand
+  with coat black, belly coat, legs coat, wings glass, iris black, len 52, deep 24
+  leg-far: insect-leg x 3 at -7+i*11,6 out i*27-22 tone 14
+  abdomen: blob 0,-deep*.4 -len*.5,-deep*.5 -len,2 -len*.5,deep*.5 0,deep*.4 belly at -10,0
+  thorax: oval 17,14 coat
+  head: insect-head at 24,1
+  leg-near: insect-leg x 3 at -12+i*11,9 out i*30-36+mod(i;2)*-4
+  wing: leaf 58,22 wings blunt fat .65 at -2,-10 turn 200 fade .72
+insect-head : group
+  with coat black, r 11, iris black
+  feeler: line 4,-r*.8 r*.9,-r*2 r*1.9,-r*2.1 coat 2.2
+  face: oval r,r*1.08 coat
+  eye: oval r*.42,r*.56 iris+14 at r*.32,-r*.16 thick 1.2 shine
+insect-leg : group                                   # the hip at the origin; `out`: how far the foot stands before (or, less than 0, behind) it
+  with legs black, high 26, out 14, knee -6, w 5.4   # knee: how far it rises over the hip
+  foot: line out,high out+max(-8;min(8;out)),high+1.4 legs w*.55
+  shin: limb out*.5,0-knee,w*.72 out*.76,high*.5-knee*.35,w*.62 out,high,w*.45 legs
+  thigh: limb 0,0,w out*.5,0-knee,w*.85 legs
+beetle : insect                                      # hard wing cases over the back
+  with shell coat
+  no wing abdomen
+  leg-far x 3 at -18+i*15,8 out i*24-22
+  leg-near x 3 at -28+i*20,10 out i*25-28
+  underside: blob 22,4 18,13 -20,17 -50,13 -60,4 coat+8 over leg-near
+  head: insect-head at 28,2 r 8
+    eye r*.32,r*.42
+  thorax: blob 24,8! 27,-4 19,-15 6,-20 2,-18 3,9! coat shaded over head
+  case: blob 5,8! 3,-20 -22,-27 -50,-20 -67,2 -58,9! -28,12 shell shaded
+    mark seam: line 6,5 -30,8 -62,5 shell-25 2
+  case-shine: line -8,-17 -24,-20 -42,-15 shell+40 4 fade .49
+butterfly : group                                    # from above, wings spread
+  with wings orange, rim black, coat brown-44, spot white
+  with hind wings, base none, veins none, border 1   # the hind wings, a shade next to the body, the veins, how broad the rim
+  hind-wing: blob 0,2! 22,1 45,9 50,27 37,45 20,46 8,34 2,16! hind mirror size 1.14,1.16
+    mark base: oval 13,22 base at 6,14 if base
+    mark veins: line 6,8 6+58*cos(6+i*13),8+58*sin(6+i*13) veins 1.4 x 6 if veins
+    mark rim: line 46,3 53,28 38,48 19,50 5,37 rim 17*border if rim
+    mark spots: oval 1.7 spot x 7 at 27+20*cos(i*24-20),26+18.5*sin(i*24-20) if spot
+  fore-wing: blob 0,0! 20,-26 50,-46 66,-42 60,-14 40,4 10,6! wings mirror
+    mark base: oval 19,15 base at 6,-4 if base
+    mark veins: line 4,-4 4+76*cos(4-i*8),-4+76*sin(4-i*8) veins 1.4 x 6 if veins
+    mark rim: line 34,-46 68,-47 64,-10 40,10 rim 17*border if rim
+    mark spots: oval 1.9 spot x 6 at 61-i*3.2,-38+i*8 if spot
+  body: limb 0,-14,8 0,-6,9.4 0,3,6.4 0,12,8 0,34,2 coat
+  head: oval 5 coat at 0,-18
+  feeler: line 1,-20 9,-35 19,-47 coat 1.6 mirror
+  knob: oval 1.8,3.2 coat at 19,-47 turn 38 mirror
+
+# ================================================ SCALED AND SLIMY ================================================
+lizard : group                                       # low, a long tail, legs bent out: lizards, newts, crocodiles
+  @stand
+  with coat green, belly coat+35, len 88, deep 24, w 7, iris amber
+  leg-far: lizard-leg x 2 at -len*.3+i*len*.56,deep*.1 behind tone -18
+  skin: fused
+    tail: limb -len*.36,0,deep*.8 -len*.85,deep*.34,deep*.42 -len*1.3,deep*.5,deep*.2 -len*1.66,deep*.1,1 coat
+    trunk: limb -len*.4,0,deep*.9 0,-deep*.06,deep*1.15 len*.36,-deep*.06,deep*.84 coat
+    head: group at len*.5,-deep*.2 melt
+      skull: limb -8,2,deep*.76 8,0,deep*.82 27,3,deep*.4 coat
+    mark belly: blob len*.8,deep*.16 0,deep*.3 -len*.5,deep*.24 -len*1.6,deep*.5 -len,deep*2 len,deep*2 belly
+  mouth: line len*.5+30,-deep*.04 len*.5+12,deep*.0 len*.5+4,-deep*.06 coat-40 1.8
+  eye: eye-wide 4 at len*.5+10,-deep*.42 ring coat-20
+  leg-near: lizard-leg x 2 at -len*.36+i*len*.6,deep*.2
+lizard-leg : group
+  with coat green, w 7
+  toe: limb 0,0,w*.36 w*1.3,-w*.3+i*w*.3,w*.2 coat x 4 at w*.8,20
+  leg: limb 0,0,w*1.4 -w,9,w -w*.1,19,w*.7 w,20,w*.6 coat
+frog : group                                         # sitting
+  @stand
+  with coat green, belly cream, iris amber
+  body: blob 40,-26 30,-46 8,-46 -26,-26 -44,-4 -26,2 20,0 36,-10 coat
+    mark belly: blob 44,-22 20,-18 6,2 40,4 belly
+  mouth: line 40,-26 26,-25 12,-31 coat-40 2
+  bulge: oval 9 coat at 22,-46
+  eye: eye-wide 6 at 23,-47
+  arm: limb 14,-14,10 20,-4,7 17,3,6 coat
+  hand: limb 0,0,4 11,-2+i*2.4,3 coat x 3 at 16,3
+  thigh: blob -6,-16 -14,-26 -36,-18 -42,-2 -22,2 -8,-4 coat+5
+  toe: limb -6,3,4 10,1+i*3,3 coat x 3
+  foot: limb -38,1,7 -14,3,6 0,4,5 coat
+
+# ================================================ HOMES AND EGGS ================================================
+nest-cup : group                                     # a cup of twigs, 120 wide, its rim at y 0
+  with straw straw-24, n 3
+  back: oval 56,15 straw-22
+  egg: oval 12,15 sky+20 x n at (i-(n-1)/2)*24,-3 turn (i-(n-1)/2)*14 shine
+  cup: blob -62,-2! -40,10 0,14 40,10 62,-2! 52,30 22,44 -22,44 -52,30 straw shaggy 3,34
+    mark twig: line -60+rnd(i)*30,rnd(i+5)*40 10+rnd(i+9)*50,6+rnd(i+2)*36 straw+20-odd(i)*44 2.4 x 22
+anthill-heap : group                                 # needles and earth, 130 wide, its foot at y 0
+  with needles soil+14
+  heap: blob -68,2! -44,-26 -20,-62 4,-74 26,-60 48,-26 70,2! needles shaggy 3,46
+    mark needle: line 0,0 9,odd(i)*6-3 needles+26-odd(i)*50 1.8 x 60 at -60+rnd(i)*120,-68+rnd(i+40)*70
+  hole: oval 7,5 black at 6,-40 edge none
+honeycomb-cells : group                              # wax cells, n in a row
+  with wax honey, n 6
+  row: group x 5 at odd(i)*13-66,-45+i*22.5
+    cell: ngon 15 6 wax-12 x n at i*26,0
+      mark honey: ngon 11 6 wax+14
+      mark glint: line -5,-6 -7,0 wax+50 2
+bee-small : group                                    # 17 long, flying to the right
+  wing: leaf 11,7 ice at 0,-3 turn -120+i*60 thick 1 x 2
+  body: oval 8,5.4 amber
+    mark band: box 3,14 black x 2 at -1+i*5,0
+paw-print : group                                    # 50 wide
+  with color teal
+  pad: blob 0,-4 12,2 18,16 8,20 0,17 both color
+  toe: oval 6,8.4 color x 4 at -20+i*13.3,-9-abs(abs(i-1.5)-1.5)*9 turn -24+i*16

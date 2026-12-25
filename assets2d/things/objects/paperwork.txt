@@ -1,0 +1,105 @@
+# PAPERS OF OFFICE AND WORK, and the times of work on a clock.
+
+contract : page "Contract"
+  seal: stamp-mark size .8 at 28,44
+  sign: sign-off at -40,48 size .8
+  pen: pen slope -45 at 8,46 size 0.471
+  lines 5
+cv : cv-sheet "CV"
+  w 100 h 130
+job-application : group "Job application"
+  letter: cv-sheet w 92 h 116 at 6,-28 turn 4
+  back: poly -66,-14 0,34 66,-14 66,58 -66,58 beige under letter
+  pocket: poly -66,-14 0,30 66,-14 66,58 -66,58 beige+10
+  fold: line -66,58 0,16 66,58 beige-20 2
+notice : page "Notice"
+  lines 6
+  stamp: cross size 1.5 at 0,18
+sick-note : page "Sick note"
+  lines 5
+  disc: oval 15 white at -30,-44
+  cross: group at -30,-44
+    a: box 7,22 red edge none
+    b: box 22,7 red edge none
+  title at 22,-48
+  thermometer: group at 40,30 turn 24
+    tube: limb 0,-44,9 0,22,9 white
+    red: line 0,-14 0,24 red 3
+    ball: oval 8 red at 0,28
+minutes : page "Minutes"
+  lines 7
+  mark margin: line -34,-60 -34,60 red+30 1.6
+  bullet: oval 2.6 ink x 3 at -42,-30+i*26 edge none
+  pen: pen slope -45 at 14,50 size 0.471
+agenda : page "Agenda"
+  lines 0
+  hour: text "9:00" 10 red bold at -31,-26
+  hour: text "10:00" 10 red bold at -31,-2
+  hour: text "12:00" 10 red bold at -31,22
+  hour: text "14:00" 10 red bold at -31,46
+  item: line -8,-26 40-odd(i)*12,-26 ink+20 3 x 4 step 0,24
+schedule : group "Schedule"
+  sheet: box 170,120 paper round 3
+  mark head: box 180,22 teal at 0,-50
+  rule: line -85,-39+i*20 85,-39+i*20 grey 1.4 x 5
+  rule: line -40+i*25,-60 -40+i*25,60 grey 1.4 x 5
+  name: line -76,-29+i*20 -52,-29+i*20 ink+20 3 x 5
+  task: box 46,11 red round 3 at -14,-29
+  task: box 60,11 amber round 3 at 14,-9
+  task: box 34,11 green round 3 at 28,11
+  task: box 50,11 blue round 3 at 48,31
+instructions : group "Instructions"
+  left: page w 78 h 112 lines 0 title 0 at -40,0
+  right: page w 78 h 112 lines 7 title 0 at 40,0
+  spine: line 0,-56 0,56 grey 2
+  bolt: group at -40,-26
+    head: ngon 11 6 steel at -18,0
+    nut: ngon 11 6 brass at 18,0
+    arrow: arrow red len 16 w 3 at -5,0
+  number: text "1" 14 red bold at -68,-42
+  number: text "2" 14 red bold at -68,12
+  done: group at -40,28
+    leg: box 5,20 oak at -14,8 x 2 step 28,0 thick 1.4
+    top: box 42,6 oak at 0,-4 thick 1.4
+order-form : page "Order"
+  lines 0
+  row: group x 4 at 0,-26+i*18
+    good: box 11,11 mix(red;blue;i/3) at -36,0 thick 1.4 round 2
+    word: line -22,0 12,0 ink+20 2.4
+    count: box 14,11 white at 32,0 thick 1.4
+    mark: line 29,0 35,0 blue 2
+note-slip : group "Note"
+  sheet: poly -44,-44 44,-44 44,24 24,44 -44,44 lemon turn -5
+    mark line: line -30,-22 28,-22 ink+20 2.6 x 4 step 0,14
+  curl: poly 47,20 24,46 21,24 lemon-14
+  pin: oval 7 red at 0,-42 shine
+writing-pad : group "Pad"
+  under: box 96,124 paper-12 x 3 at 6-i*2,6-i*2
+  page: page w 96 h 124 title 0 lines 7
+  loop: line 0,6 -3,-3 0,-10 3,-3 2,6 iron 2.4 x 9 at -40+i*10,-60
+sticker : group "Sticker"
+  back: oval 52 paper-6
+  face: oval 46 lemon edge none
+  smile: arc 26,24 140 20 black 4 at 0,2
+  eye: oval 5,8 black at 15,-12 mirror edge none
+  curl: blob 52,8! 40,16 24,24 8,52! 30,54 48,36 paper-14
+working-hours : clock-hours "Working hours"
+  begin 9 hours 8 hour 9
+full-time : clock-hours "Full-time work"
+  begin 8 hours 8 hour 4 slice green
+part-time : clock-hours "Part-time work"
+  begin 8 hours 4 hour 12 slice green
+overtime : clock-hours "Overtime"
+  begin 5 hours 3 hour 8 slice red
+  plus: text "+3" 30 red bold at 52,-58
+lunch-break : clock-hours "Lunch break"
+  hour 12 minute 30 begin 12 hours 1
+  fork: group at -86,0
+    stem: limb 0,-10,6 0,58,8 steel
+    head: poly -10,-56 -10,-20 0,-8 10,-20 10,-56 5,-56 5,-28 2,-28 2,-56 -2,-56 -2,-28 -5,-28 -5,-56 steel
+  knife: group at 86,0
+    grip: limb 0,4,8 0,58,9 steel
+    blade: blob -6,4! -6,-56! 8,-40 7,4! steel+10
+day-off : calendar-leaf "Day of leave"
+  day-free: box 28,28 sky at 7,10 round 3
+  sun: sun r 7 at 7,10

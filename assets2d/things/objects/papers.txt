@@ -1,0 +1,332 @@
+# PAPERS AND BOOKS: sheets with print or handwriting on them, books shut and open.
+
+# ---- books
+novel : book-shut "Novel"
+  title: box 60,34 trim at 6,-32 thick 1.4
+  words: line -12,-38 24,-38 ink 4
+  words: line -4,-26 16,-26 ink 3
+  rose: heart trim at 6,28 size 1.9
+textbook : book-shut "Textbook"
+  cover sky-10
+  title: box 70,20 white at 6,-46 round 2
+  words: line -18,-46 30,-46 navy 5
+  ruler: triangle-ruler at 6,26
+triangle-ruler : group
+  shape: poly -28,24 30,24 -28,-26 amber
+  hole: poly -16,14 6,14 -16,-6 sky-10
+  mark-line: line -22+i*8,24 -22+i*8,20 ink 1.4 x 6
+reader : book-shut "Reader"
+  cover green
+  words: text "ABC" 26 cream bold at 6,-42
+  sun: sun r 12 at 26,-2
+  hill: hill meadow at 6,38 size .7
+  house: house at 6,40 size .3
+    @stand no
+biography : book-shut "Biography"
+  cover teal
+  portrait: portrait-oval at 6,-14
+  words: line -22,42 34,42 trim 5
+  words: line -10,54 22,54 trim 3
+portrait-oval : view                                 # a head in an oval, 50 by 64
+  with skin skin2, cloth navy, hairs hair_grey
+  frame: oval 27,34 parchment
+  man: person skin skin cloth cloth hairs hairs at 0,174
+detective-story : book-shut "Detective story"
+  cover ink trim red
+  words: line -20,-50 32,-50 trim 5
+  step: oval 5,9 grey+30 x 4 at -14+odd(i)*18,-24+i*17 turn 14
+  lens: magnifying-glass at 17.3,25 size 0.323
+fable : book-open "Fable"
+  crow: bird-small black at -46,-74 size 1.1
+  branch: limb -88,-52,5 -50,-54,4 -10,-58,2 bark
+  cheese: poly -20,-82 -8,-76 -20,-72 cheese thick 1.4
+  fox: fox-sitting at 48,-20
+  words: writing 60 n 3 gap 9 at -48,-30
+bird-small : group
+  with color black
+  tail: leaf 24,9 color blunt turn 160 at -10,4
+  body: blob -18,4 -4,-10 10,-14 16,-6 8,10 -6,12 color
+  head: oval 9 color at 13,-14
+  beak: poly 20,-18 32,-12 20,-10 grey-20 thick 1.4
+  eye: eye 1.8 iris white at 15,-16
+fox-sitting : group                                  # on the origin, 70 high, looking up to the left
+  with color orange
+  tail: leaf 46,20 color turn -34 at 8,-6 bend -.2
+  tip: leaf 16,12 white turn -50 at 36,-28 blunt
+  body: blob -10,0! 14,0! 20,-18 6,-42 -10,-40 -12,-20 color
+  chest: blob -12,-36 -4,-34 -6,-10 -12,-14 white edge none
+  head: poly -34,-52 -16,-62 -14,-74 -4,-64 2,-74 6,-54 -6,-42 -16,-44 color round 2
+  muzzle: poly -34,-52 -18,-54 -16,-45 white edge none
+  nose: oval 2.6 black at -34,-52
+  eye: eye 2 at -14,-56
+fairy-tale : book-open "Fairy tale"
+  hill: hill grass at 0,-44 size 1.3
+  tower: castle-small at 0,-54
+  star: star 6 5 .4 sun at -60,-100
+  star: star 5 5 .4 sun x 2 at 52+i*18,-96+i*10
+  words: writing 62 n 4 gap 9 at -48,-30
+  words: writing 62 n 4 gap 9 at 48,-30
+literature : group "Literature"
+  row: book-row n_ 7 at 0,0
+  shelf: box 140,8 walnut at 0,4
+  stack: box 74,13 mix(teal;crimson;t) round 2 x 3 at 0+odd(i)*6,17+i*13
+volumes : group "Volumes"                            # one work in several books
+  book: group x 4 at -57+i*38,0
+    spine: box 35,116 crimson round 3
+    band: box 38,6 gold thick 1 at 0,-42
+    band: box 38,6 gold thick 1 at 0,42
+    label: box 24,26 parchment thick 1.4 at 0,-16
+  number: text "I" 13 ink serif bold at -57,-16
+  number: text "II" 13 ink serif bold at -19,-16
+  number: text "III" 13 ink serif bold at 19,-16
+  number: text "IV" 13 ink serif bold at 57,-16
+chapter : book-open "Chapter"
+  number: text "3" 40 crimson serif bold at -48,-92
+  rule: line -70,-68 -26,-68 ink 2.4
+  words: writing 66 n 5 gap 9 at -48,-52
+  words: writing 66 n 10 gap 9 at 48,-102
+book-index : book-open "Index"
+  tab: box 16,16 mix(red;blue;t) x 6 at 104,-110+i*20 round 2 behind
+  letter: text "A" 16 crimson bold at -84,-106
+  letter: text "B" 16 crimson bold at 12,-106
+  words: writing 44 n 9 gap 11 last 1 at -52,-92
+  words: writing 44 n 9 gap 11 last 1 at 44,-92
+  page: line -18,-92+i*11 -12,-92+i*11 ink 2.4 x 9
+  page: line 78,-92+i*11 84,-92+i*11 ink 2.4 x 9
+dedication : book-open "Dedication"
+  words: text "Pre Evu" 22 blue script at 48,-80
+  heart: heart red r 13 at 48,-50
+  words: scrawl blue 40 n 1 at 60,-20
+exercise-book : book-shut "Exercise book"
+  cover sky-10
+  label: box 62,42 paper round 3 at 6,-26 thick 1.6
+  words: line -18,-34+i*9 30,-34+i*9 grey 1.8 x 3
+  words: scrawl navy 34 n 1 last 1 at 2,-37
+dissertation : book-shut "Dissertation"
+  cover navy
+  words: line -26,-40 38,-40 trim 5
+  words: line -18,-26 30,-26 trim 5
+  crest: seal gold at 6,14
+  words: line -10,54 22,54 trim 3
+catalogue : book-shut "Catalogue"
+  cover white
+  head: box 87,24 red at 6.5,-50 edge none
+  words: line -20,-50 34,-50 white 7
+  thing: box 36,32 mix(sky;lime;rnd(i)) x 4 at -14+mod(i;2)*42,-12+floor(i/2)*42 round 2 thick 1.4
+  chair: chair-side at -14,2 size .42
+  lamp: floor-lamp at 28,0.985 size 0.132
+    no glow
+  sofa: sofa seats 2 at -14,44 size .38
+  plant: house-plant at 28,44 size .5
+
+# ---- one's own hand
+handwriting : sheet "Handwriting"
+  rule: line -44,-46+i*16 44,-46+i*16 sky 1.4 x 8
+  words: scrawl navy 80 n 6 gap 16 wide 2.6 at 0,-50
+essay : handwriting "Essay"
+  title: line -24,-60 24,-60 navy 5
+  margin: line -36,-68 -36,68 red+30 1.6
+  words w 66
+  pen: pen slope -45 tip_c brass crimson at 22,46 size 0.501
+draft : handwriting "Draft"
+  strike: line -36,-18 30,-14 red 4
+  strike: line -36,30 10,32 red 4
+  added: scrawl red 40 n 1 gap 10 at 18,4
+  arrow: line 38,8 46,18 34,30 red 2.6
+poem : sheet "Poem"
+  title: line -20,-56 20,-56 crimson 4
+  verse: line -30,(i-4)*10+floor(i/4)*12 18+10*odd(i),(i-4)*10+floor(i/4)*12 ink 2.6 x 8
+  quill: leaf 80,20 sky+30 bend .12 at 14,56 turn -62
+  shaft: line 14,56 26,32 50,-14 ink 1.8
+verse : poem "Verse"
+  @show line quill shaft
+  line: line -30,-10 28,-10 crimson 4
+rhyme : poem "Rhyme"
+  end: box 14,9 mix(red;blue;odd(i)) round 2 x 8 at 16+10*odd(i),(i-4)*10+floor(i/4)*12 thick 1
+signature : sheet "Signature"
+  print: writing 76 n 6 gap 11 at 0,-54
+  rule: line -36,44 40,44 ink 1.6
+  name: line -30,40 -22,16 -14,40 -6,28 2,40 8,28 14,40 22,30 34,36 blue 3
+  pen: pen slope -45 tip_c brass crimson at 36,36 size 0.501
+contract-signature : signature "Signed name"
+  @show name
+sheet-music : sheet "Sheet music"
+  title: line -22,-60 22,-60 ink 4
+  stave: stave w 84 x 3 at 0,-34+i*40 size 1,.6
+  clef: clef x 3 at -34,-34+i*40 size .5
+  head: oval 3.6,2.8 ink turn -20 edge none x 15 at -18+mod(i;5)*14,-34+floor(i/5)*40+(rnd(i)-.5)*20
+  stem: line 3,0 3,-14 ink 1.4 x 15 at -18+mod(i;5)*14,-34+floor(i/5)*40+(rnd(i)-.5)*20
+lyrics : sheet "Lyrics"
+  title: line -20,-56 20,-56 violet 4
+  words: line -30,-36+i*10+floor(i/3)*10 22+8*odd(i),-36+i*10+floor(i/3)*10 ink 2.6 x 9
+  note: music-note violet n 2 at 18,62 size .7
+
+# ---- print
+text-page : print-page "Text"
+heading : print-page "Heading"
+  @show heading
+paragraph : print-page "Paragraph"
+  @show second
+text-line : print-page "Line"
+  reading: line -38,14 38,14 red 4
+  @show reading
+cover-page : book-shut "Title page"
+  cover forest
+  title: group
+    words: text "MESTO" 21 trim bold at 6,-34
+  subtitle: group
+    words: line -20,-14 32,-14 trim 3
+    words: line -10,-6 22,-6 trim 3
+  houses: house-small mix(cream;rose;i*.4) x 3 at -20+i*27,44 size 0.689,(.42+odd(i)*.16)*2
+  author: line -14,58 26,58 trim 3
+title : cover-page "Title"
+  @show title
+subtitle : cover-page "Subtitle"
+  @show subtitle
+news-page : sheet "Newspaper page"
+  with h 146
+  masthead: box 88,14 ink at 0,-60
+  headline: group
+    words: line -42,-42 42,-42 ink 7
+    words: line -42,-31 18,-31 ink 7
+  article: group
+    words: writing 38 n 9 gap 7.5 wide 2 at -22,-16
+    words: writing 38 n 3 gap 7.5 wide 2 at 22,30
+  photo: landscape at 22,2 size .27
+  other: writing 84 n 2 gap 7.5 wide 2 at 0,58
+headline : news-page "Headline"
+  @show headline
+article : news-page "Article"
+  @show article headline
+notice : group "Notice"
+  board: box 170,150 cork edge oak thick 7
+  mark speckle cork-20 40 1.4 on board
+  sheet: sheet w 84 h 104 at -10,2 turn -3
+    head: line -28,-34 28,-34 red 7
+    words: writing 64 n 5 gap 11 at 0,-16
+  pin: oval 5 red at -12,-44
+  slip: sheet w 34 h 34 yellow at 58,-40 turn 6
+  pin: oval 4 blue at 58,-54
+memo : sheet "Memorandum"
+  with color yellow, h 104
+  curl: poly 50,52 30,52 50,34 color-18
+  words: scrawl navy 74 n 4 gap 16 wide 3 at -4,-28
+leaflet : group "Leaflet"                            # folded in three
+  left: poly -84,-50 -30,-62 -30,58 -84,70 lime+10
+  middle: poly -30,-62 28,-50 28,70 -30,58 white
+  right: poly 28,-50 82,-62 82,58 28,70 lime+10
+  sun: oval 15 sun at -57,-20
+  words: line -74,12+i*12 -42,6+i*12 forest 4 x 3
+  words: line -20,-40+i*12 18,-32+i*12 ink 3 x 8
+  words: line 38,14+i*12 72,7+i*12 forest 3 x 4
+  picture: poly 38,-38 72,-46 72,-10 38,-2 sky
+
+# ---- papers that count
+document : print-page "Document"
+  seal: seal at 32,48
+certificate : group "Certificate"
+  sheet: box 190,130 parchment
+  border: box 172,112 none edge brass thick 3
+  title: line -46,-36 46,-36 crimson 8
+  words: writing 110 n 3 gap 13 wide 2.6 at 0,-14
+  name: line -60,42 -10,42 ink 1.6
+  sign: scrawl blue 36 n 1 at -36,37
+  seal: seal at 58,34
+diploma : group "Diploma"                            # rolled, with its ribbon
+  roll: box 160,34 parchment round 4 shaded 14
+  end: oval 8,17 parchment-10 at 80,0
+  curl: oval 3.6,9 parchment-30 at 81,0 thick 1.4
+  band: box 14,36 red at -4,0
+  tail: poly -4,6 8,6 16,48 6,40 0,48 red-12 turn -16 at 2,8
+  tail: poly -8,6 4,6 0,48 -6,40 -16,48 red-12 turn 16 at -10,8
+  bow: leaf 32,20 red blunt turn -24 at -4,0
+  bow: leaf 32,20 red blunt turn 204 at -4,0
+  knot: oval 8 red-10 at -4,0
+school-report : group "School report"
+  sheet: box 120,156 parchment
+  title: line -30,-60 30,-60 navy 7
+  subject: line -46,-34+i*18 4+10*rnd(i),-34+i*18 ink 3 x 5
+  mark-box: box 20,14 white x 5 at 38,-34+i*18 thick 1.4
+  grade: text "1" 13 red bold at 38,-34
+  grade: text "2" 13 red bold at 38,-16
+  grade: text "1" 13 red bold at 38,2
+  grade: text "1" 13 red bold at 38,20
+  grade: text "3" 13 red bold at 38,38
+  sign: scrawl blue 34 n 1 at -26,62
+  stamp: ring 11,8 blue at 34,62 edge none
+form : sheet "Form"
+  title: line -34,-56 10,-56 ink 6
+  field: line -36,-38+i*20 -16,-38+i*20 ink 2.4 x 4
+  field: box 48,13 white x 4 at 14,-38+i*20 thick 1.4
+  filled: scrawl blue 34 n 1 last 1 at 10,-38
+  filled: scrawl blue 28 n 1 last 1 at 6,-18
+  choice: box 9,9 white x 3 at -30+i*26,48 thick 1.4
+  cross: line -34,44 -26,52 blue 2.4
+  cross: line -26,44 -34,52 blue 2.4
+exam-paper : form "Test"
+  title: line -34,-56 -4,-56 ink 6
+  mark-ring: ring 13,10.5 red at 32,-56 edge none
+  mark-n: text "1" 17 red bold at 32,-56
+  no field field filled filled cross cross choice
+  answer: box 9,9 white x 5 at -36,-30+i*19 thick 1.4
+  words: line -22,-30+i*19 16+16*rnd(i),-30+i*19 ink 2.6 x 5
+  tick: tick green x 5 at -34,-33+i*19 size 0.553
+survey : group "Survey"
+  board: clipboard at 0,6.4 turn 0 size 0.767
+  no-words: box 90,96 paper at 0,14 edge none
+  row: box 10,10 white x 4 at -36,-22+i*22 thick 1.6
+  tick: tick green at -34,-26 size 0.658
+  tick: tick green at -34,18 size 0.658
+  bar: box 60,11 sky at 6,-22 thick 1.4
+  bar: box 26,11 sky at -11,0 thick 1.4
+  bar: box 48,11 sky at 0,22 thick 1.4
+  bar: box 16,11 sky at -16,44 thick 1.4
+list : sheet "List"
+  dot: oval 3 red x 7 at -34,-50+i*16 edge none
+  words: line -22,-50+i*16 10+24*rnd(i+2),-50+i*16 ink 3 x 7
+official-decision : print-page "Official decision"
+  crest: seal gold at 32,-46 size .8
+  stamp: group at 14,44 turn -12
+    ring: ring 24,21 red edge none
+    ring: ring 16,14.5 red edge none
+    bar: box 58,13 paper edge red thick 2.4
+    words: line -20,0 20,0 red 4
+copy : group "Copy"
+  back: print-page at 24,-16
+  front: print-page at -16,14
+name-card : group "Name"
+  card: box 190,110 white round 8
+  band: box 190,26 red at 0,-42 round 8
+  first-name: text "Eva" 34 navy script bold at -46,12
+  surname: text "Malá" 34 navy script bold at 38,12
+first-name : name-card "First name"
+  @show first-name
+surname : name-card "Surname"
+  @show surname
+addressed-envelope : group "Address"
+  envelope: box 190,120 parchment round 3
+  stamp: box 28,34 red at 74,-36 thick 1.4
+  crown: star 8 5 .45 gold at 74,-36 thick 1
+  postmark: arc 17,17 360 0 ink 1.8 at 46,-36
+  address: line -8,-2+i*17 64-i*8,-2+i*17 ink 4 x 2
+  postcode: group
+    box: box 14,18 white x 5 at -6+i*16,38 thick 1.4
+    digit: text "8" 14 navy bold at -6,38
+    digit: text "1" 14 navy bold at 10,38
+    digit: text "1" 14 navy bold at 26,38
+    digit: text "0" 14 navy bold at 42,38
+    digit: text "2" 14 navy bold at 58,38
+postcode : addressed-envelope "Postcode"
+  @show postcode
+mail : group "Mail"
+  parcel: box 100,72 card at 26,10
+  tape: box 14,72 card+25 at 26,10 thick 1.4
+  letter: addressed-envelope size .55 at -40,40 turn -8
+  letter: addressed-envelope size .55 at -20,-38 turn 10
+binders : group "Documentation"
+  binder: group x 4 at -66+i*44,0
+    back: box 40,130 mix(red;blue;t) round 3
+    label: box 26,50 paper at 0,-26 thick 1.4
+    words: line -8,-38+i*10 8,-38+i*10 ink 2 x 3
+    hole: oval 7 steel at 0,42
+    eye: oval 3.6 black at 0,42 edge none

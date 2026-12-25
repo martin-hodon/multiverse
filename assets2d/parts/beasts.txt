@@ -1,0 +1,678 @@
+# BEASTS, DINOSAURS AND SEA CREATURES: what parts/animal.txt (beast, fish, lizard ...) is given for the single species.
+
+# ================================================ MARKINGS ================================================
+# They fill what they are laid on; `wide high cx cy` name another field: `on skin`, 104 wide, for a trunk with its haunches.
+wedges : group                                       # tapering stripes from the back down: tiger, zebra, thylacine
+  with color black, n 9, len .8, w 5, lean 0, wide width, high height, cx (left+right)/2, cy (top+bottom)/2
+  leaf high*len*(1-odd(i)*.14),w color x n step wide/n at cx-wide/2+wide/n*.5,cy-high/2-2 turn 90+lean edge none fat .2
+leg-bars : group                                     # level bars across a leg, from `from-top` (a part of its height) down
+  with color black, n 6, start .4, thickness .4
+  box width*1.4,height*(1-start)/n*thickness color x n step 0,height*(1-start)/n at (left+right)/2,top+height*start edge none
+rosettes : group                                     # rings of a big cat, n rows of m, every other row shifted; `core`: what is inside
+  with color black, n 3, m 7, r 5, dot 0, core tan-14, wide width, high height, cx (left+right)/2, cy (top+bottom)/2
+  row: group x n at cx-wide/2+odd(i)*wide/m*.5,cy-high/2+high/n*(i+.5)
+    core: oval r*.8,r*.7 core x m+1 step wide/m edge none
+    rose: group x m+1 step wide/m turn i*47+odd(j)*30
+      rim: arc r*.85,r*.75 95 i*120 color r*.42 x 3
+      dot: oval r*.24 color edge none if dot
+scales : group                                       # overlapping scales by their lower rims: n rows of m
+  with color brown, n 6, m 10, wide 1.6
+  row: group x n at left+odd(i)*width/m*.5,top+height/n*i
+    arc width/m*.52,height/n*.9 180 0 color wide x m+1 step width/m
+patches : group                                      # a giraffe's: blocks with pale lanes between
+  with color rust, n 4, m 5
+  row: group x n at left+odd(i)*width/m*.5,top+height/n*(i+.5)
+    block: ngon min(width/m;height/n*1.1)*.53 6 color round 2 x m+1 step width/m turn i*23 edge none
+dapples : speckle                                    # dark uneven spots
+  color black  n 40  r 2.2
+# ================================================ HORNS AND ANTLERS (more in animal.txt) ================================================
+horn-ringed : horn                                   # ibex, sable, impala: ridges across
+  with rings 9
+  bone
+    mark ridge: bands horn-26 rings thickness .3
+horn-lyre : group                                    # back, out and up again: impala, springbok
+  with horn grey-40, len 46, w 6, rings 6
+  bone: limb 0,0,w -len*.2,-len*.35,w*.9 -len*.16,-len*.7,w*.6 len*.06,-len,1 horn
+    mark ridge: bands horn+34 rings thickness .22
+horn-spiral : group                                  # kudu, blackbuck, addax: `turns` waves, `wave` wide
+  with horn brown-20, len 70, w 6, wave 7
+  bone: limb 0,0,w -wave-len*.05,-len*.2,w wave-len*.12,-len*.4,w*.85 -wave-len*.2,-len*.6,w*.7 wave*.7-len*.26,-len*.8,w*.5 -len*.34,-len,1 horn
+    mark ridge: bands horn-24 9 thickness .25
+horn-hook : group                                    # chamois: straight up, the tip hooked back
+  with horn black, len 30, w 4.5
+  bone: limb 0,0,w 2,-len*.55,w*.9 0,-len*.92,w*.8 -len*.24,-len,w*.6 -len*.34,-len*.74,1 horn
+horn-prong : group                                   # pronghorn
+  with horn black, len 34, w 6
+  prong: limb 0,-len*.4,w*.8 len*.24,-len*.6,1 horn
+  bone: limb 0,0,w 1,-len*.5,w -2,-len*.86,w*.6 -len*.24,-len,1 horn
+horn-ram : group                                     # a full curl beside the cheek
+  with horn beige, r 14
+  coil: limb 2,-4,11 -r*.7,-r*.75,12 -r*1.5,-r*.1,11 -r*1.2,r*.9,9 -r*.2,r*1.05,7 r*.5,r*.4,4 r*.7,-r*.1,1 horn
+    mark ridge: line 0,0 r*.8,0 horn-26 1.6 x 14 at -r*.45,r*.2 turn i*25.7 by r*.6*cos(i*25.7),r*.6*sin(i*25.7)
+horn-boss : group                                    # buffalo, gnu, muskox: a broad base, down, out and up
+  with horn grey-30, len 30, w 13, dip .4
+  bone: limb len*.24,-len*.06,w*.7 -len*.1,-len*.2,w -len*.42,len*.1,w*.9 -len*.56,len*dip,w*.7 -len*.84,len*dip*.9,w*.5 -len*.98,-len*.1,1 horn
+antler-moose : group                                 # a broad shovel with tines on its upper rim
+  with horn tan+10, len 74, w 7
+  shovel: blob 0,-6 -len*.2,-len*.3 -len*.62,-len*.42 -len*1.08,-len*.62! -len*.9,-len*.66 -len*.86,-len*.86! -len*.7,-len*.74 -len*.6,-len*.96! -len*.48,-len*.8 -len*.34,-len! -len*.26,-len*.8 -len*.08,-len*.94! -len*.06,-len*.7 len*.14,-len*.72! len*.1,-len*.4 horn
+  brow: limb -2,-8,w*.8 len*.26,-len*.26,w*.6 len*.36,-len*.44,1 horn
+  beam: limb 2,2,w 0,-12,w*1.1 -len*.16,-len*.34,w horn
+
+# ================================================ PARTS OF BEASTS ================================================
+tail-switch : tail-thin                              # up in the air: warthog, goat, dog, cat
+  strand: limb 2,2,w*1.2 -len*.22,-len*.3,w -len*.2,-len*.7,w*.9 -len*.3,-len,w*.6 coat
+  tuft: leaf 16,9 tuft at -len*.3,-len*.94 turn 262 blunt if tuft
+udder : group                                        # its origin the middle of its foot
+  with pink pink
+  teat: limb -9+i*8,-3,5 -9+i*8,6,3.4 pink-8 x 3
+  bag: blob -17,-18 17,-18 13,0 -12,0 pink
+hair-skirt : fused                                  # long hair hanging from the flanks: yak, muskox; its origin the middle of its upper rim
+  with coat brown, w 100, high 34, n 9
+  root: blob -w*.5,-high*.4 0,-high*.5 w*.5,-high*.4 w*.5,high*.3 0,high*.4 -w*.5,high*.3 coat
+  lock: leaf high*(1.1+rnd(i)*.24),w/n*1.7 coat fat .3 x n at (i-(n-1)/2)*w/n,-high*.3 turn 94
+    mark strand: line high*.1,0 high,0 coat+16 1.6
+mane-upright : group                                 # short, standing: zebra, giraffe, donkey, hyena; laid `from` the withers `to` the poll
+  with mane black, len 50, high 9, stretch yes
+  hair: blob 0,3! len*.06,-high*.8 len*.5,-high len*.94,-high*.8 len,3! mane teeth 2,14
+
+# ================================================ HOOFED ANIMALS ================================================
+antelope : cervine                                   # `horns: KIND` another pair; the far one stands a little forward
+  with horn grey-40
+  horns: horn x 2 at head.horns by 5-i*5,0 turn 4-i*10 tone i*18-18
+goat-kin : caprine
+  with horn mix(beige-20;grey;.4)
+  head.tip: nose-hole
+  horns: horn-ringed x 2 at head.horns by 5-i*5,0 turn 4-i*10 tone i*18-18
+buffalo : bovine                                     # black cattle, gnu, muskox: a boss over the brow
+  with horn grey-30, inner coat-16
+  no horn
+  horns: horn-boss at head.horns level
+bison-like : bovine                                  # the hump, the shaggy front half, the low bearded head
+  with ruff brown+4, inner coat-10
+  coat brown-20  hump .62  drop .06  deep 60
+  neck 46,-12,62 80,-10,42
+  head muzzle none turn 58 long 32 r 18 coat brown-32
+  horn len 18 horn grey-40
+  mark ruff: blob 14,-90 80,-70 88,-34 70,-4 66,20 44,44 18,30 26,0 ruff on skin
+  beard: leaf 30,18 coat-14 shaggy 4,12 at head.tip by -21,-8 turn 88 under skin
+camel-like : hoofed                                  # camels, llama: a long swan's neck, cloven pads
+  long 104  deep 46  leg 62  limb 18  w 8.6  tuck .14
+  coat tan  hoof tan-40
+  neck 40,0,36 62,10,24 74,-20,15 80,-58,14
+  head turn 14 r 11 long 28 snout 13 drop 5
+  head.ear-near: ear-round len 5
+  head.ear-far: ear-round len 5
+  tail: tail-thin len 36 w 4
+swine : porcine                                      # wild pigs: a ridge of bristles, tusks
+  with mane coat-20, inner coat-16
+  coat brown-20  leg 34  hump .08
+  neck 38,-4,50 62,-6,38
+  head turn 24 r 17 long 42 snout 13 drop 6
+  bristles: mane-upright high 12 from -long*.34,-deep*.5 to 52,-deep*.48 under skin
+  tail: tail-thin tuft coat-30 len 30 w 4
+antler-reindeer : group                              # a long beam swept back and up, a shovel over the brow
+  with horn tan-6, len 80, w 6
+  brow: limb 0,-4,w*.8 len*.14,-len*.12,w*.7 len*.34,-len*.1,w*1.1 len*.4,-len*.2,1 horn
+  tine: limb 0,0,w*.7 len*.1,-len*.1,1 horn x 4 at -len*.5+i*len*.1,-len*(.74+.09*i)
+  beam: limb 0,0,w -len*.36,-len*.24,w -len*.52,-len*.6,w*.9 -len*.2,-len,1.6 horn
+
+# ================================================ BEASTS OF PREY ================================================
+big-cat : cat-like                                   # lion, tiger, leopard ...: round ears, a heavy muzzle
+  with inner coat-24
+  coat tawny  belly cream  long 112
+  head long 17 snout 17 muzzle cream
+  head.ear-near: ear-round len 7
+  head.ear-far: ear-round len 7
+  tail len 62 w 8
+spotted-cat : big-cat                                # rosettes on the body, spots on legs, head, tail
+  with spot sable-6, core coat-16
+  mark rosettes: rosettes spot 3 8 5.4 core wide 122 high 38 cx 0 cy -4 on skin
+  leg-back
+    mark spots: dapples spot 14 2.2 wide 26 high 48 cx 0 cy 48 on leg
+  leg-front
+    mark spots: dapples spot 13 2.2 wide 24 high 44 cx 0 cy 38 on leg
+  head
+    mark spots: dapples spot 20 1.5 on skull
+  mark neck-spots: dapples spot 18 2.6 on neck
+  tail
+    mark bands: bands spot 7 thickness .35 on strand
+sabre-cat : big-cat                                  # heavy in front, the long upper canines
+  with fang 26
+  hump .1  drop .06  limb 20
+  sabre: limb 0,0,7 1,fang*.5,6 -5,fang,1 ivory at head by 23,11 level
+ear-tufted : ear-cat                                 # lynx, caracal
+  with tuft black
+  len 24  w 14
+  tuft: leaf 20,3 tuft at len*.86,0
+tail-ringed : tail-bushy                             # raccoon, red panda, coati: dark rings
+  with ring black, rings 6
+  brush: limb 4,0,w*.6 -len*.4,len*.2,w -len*.78,len*.52,w*.86 -len*.94,len*.72,w*.3 coat
+    mark ringed: box len*.075,w*3 ring edge none x rings at -len*.86+i*len*.76/rings,len*.6-i*len*.55/rings turn -34
+tail-plume : group                                   # held up in an arch: skunk, coati, numbat
+  with coat brown, len 80, w 24, ring none, rings 6, stripe none
+  brush: limb 4,2,w*.5 -len*.16,-len*.36,w*.9 -len*.2,-len*.72,w -len*.04,-len,w*.4 coat
+    mark ringed: bands ring rings thickness .45 if ring
+    mark stripe: limb 2,2,w*.24 -len*.18,-len*.36,w*.5 -len*.22,-len*.72,w*.5 -len*.04,-len*1.06,w*.24 stripe if stripe
+canid : dog-like                                     # wild dogs: upright ears, dark inside
+  with inner coat-22
+bruin : bear-like
+  with inner coat-16
+  coat brown  claw ivory-10
+fox-like : canid                                     # a pointed muzzle, white cheeks and throat
+  with bib white, paws coat
+  leg-back.foot coat paws
+  leg-front.foot coat paws
+  far-back.foot coat paws
+  far-front.foot coat paws
+  long 98  deep 30  leg 40  limb 13  w 8
+  neck 32,-4,26 56,-24,22
+  head r 14 long 32 snout 7 drop 6
+    mark cheek: limb -4,13,10 16,9,9 40,8,5 bib on skull
+    mark lip: limb 6,11,9 40,9,5 bib on jaw
+  head.ear-near len 23 w 15
+  head.ear-far len 23 w 15
+  mark bib: oval 9,12 bib at 48,-4 on skin
+  tail len 60 w 22 turn -24
+mustelid : rodent                                    # long and low: weasel, mink, otter, mongoose
+  with inner coat-16
+  long 108  deep 36  leg 21  limb 15  w 9
+  neck 40,-3,28 62,-18,24
+  head r 13 long 20 snout 10 nose black
+  head.ear-near len 6
+  head.ear-far len 6
+  tail: tail-bushy len 50 w 16 turn 18
+badger-like : mustelid                               # heavier: badger, ratel, wolverine, skunk
+  long 104  deep 50  leg 21  limb 21  w 12
+  neck 40,0,40 62,-10,30
+  head r 15 long 28 snout 11
+
+# ================================================ HEAVY BEASTS ================================================
+leg-pillar : group                                   # elephant, rhino, hippo: a column with toenails
+  with coat grey, len 60, limb 20, w 16, nails coat+34
+  leg: limb 0,0,limb*1.3 0,len*.4,w*1.3 0,len*.7,w*1.15 0,len-3,w*1.3 coat flat
+  nail: oval w*.15,w*.12 nails x 3 at -w*.28+i*w*.4,len-3.4 thick .8
+leg-column : leg-pillar                              # the same laid on a body, not run into it: a round hip (dinosaurs)
+  leg: fused
+    hip: oval limb*.65 coat
+    column: limb 0,0,limb*1.3 0,len*.4,w*1.3 0,len*.7,w*1.15 0,len-3,w*1.3 coat flat
+  thigh: oval limb*.65+3.2 coat edge none at 0,-2 over leg
+pillared : beast                                     # `horned` heads and trunks are the species' own
+  with inner coat-14
+  coat taupe  leg 34  limb 30  w 21  long 120  deep 66
+  leg-back: leg-pillar len leg+deep*.54 limb limb w w
+  leg-front: leg-pillar len leg+deep*.4 limb limb w w
+  far-back: leg-pillar len leg+deep*.54-3 limb limb w w
+  far-front: leg-pillar len leg+deep*.4-3 limb limb w w
+  head.tip: nose-hole
+  tail: tail-thin len 34 w 5 tuft coat-24
+rhino : pillared
+  coat mix(granite;taupe;.5)  deep 78  leg 28  limb 32
+  neck 42,-6,68 66,4,46
+  head turn 18 r 20 long 46 snout 19 drop 6
+  head.ear-near len 18 w 11
+  head.ear-far len 18 w 11
+  horn: horn at head.tip by -7,-6 turn 26 len 34 w 14 curl -.4 horn coat+24
+elephant-like : pillared                             # `trunk-nose` its trunk, `ear-flap` its ear, `tusk` its tusk
+  with tusks ivory
+  coat mix(granite;taupe;.5)  leg 50  deep 72  long 112  w 22
+  neck 36,-20,58 58,-32,50
+  head r 26 long 14 snout 26 drop 6 smile 0
+  head.tip: none
+  head.ear-near: none
+  head.ear-far: none
+  tusk-far: tusk-long tusks len 32 at head by 26,16 tone -14
+  head.eye: none
+  trunk-nose: limb 22,4,25 31,20,20 32,44,15 30,70,11 38,80,9 coat at head
+    mark ring: line -14,0 18,2 coat-18 1.4 x 7 at 28,20+i*8
+  eye: eye 3.6 at head by 13,-9
+  tusk: tusk-long tusks len 32 at head by 20,18
+  ear-flap: blob -2,-20 -22,-26 -32,-6 -24,22 -8,44 2,24 6,-2 coat-5 at head
+tusk-long : group                                    # forward and up
+  with tusks ivory, len 40, w 8, rise 1
+  tooth: limb 0,0,w len*.34,len*.3,w*.9 len*.8,len*(.34-rise*.2),w*.6 len*1.05,len*(.1-rise*.4),1 tusks
+river-horse : pillared                               # hippos
+  coat mix(taupe;violet;.24)  belly flesh+14  leg 16  w 20  long 126  deep 84
+  neck 44,-2,62 62,-8,50
+  head turn 6 r 23 long 42 snout 42 drop 9
+    mark jowl: limb 0,34,18 36,34,18 66,26,14 flesh+14 on jaw
+  head.ear-near: ear-round len 6 at -10,-20
+  head.ear-far: ear-round len 6 at 2,-22
+  head.eye at 8,-15 ring coat+16
+  tail len 18
+diprotodont : bruin                                  # wombats, great and small
+  coat taupe-6  long 104
+  head r 22 long 26 snout 19 smile 0
+  tail: none
+
+# ================================================ SMALL BEASTS ================================================
+mouse-like : rodent                                  # a round back, a pointed nose, whiskers
+  with paws flesh+28, inner flesh+24
+  long 78  deep 46  leg 9  limb 13  w 6.5
+  trunk long*.46,-deep*.2 long*.2,-deep*.5 -long*.12,-deep*.58 -long*.4,-deep*.36 -long*.5,deep*.06 -long*.36,deep*.4 0,deep*.48 long*.4,deep*.4
+  neck 24,4,38 38,2,30
+  head r 15 long 24 snout 7 drop 7
+  head.whiskers: whiskers at 24,7
+  leg-back.foot coat paws
+  leg-front.foot coat paws
+  far-back.foot coat paws
+  far-front.foot coat paws
+  tail: tail-naked at -34,14 turn 0
+tail-naked : group
+  with paws flesh+28, len 70, w 5
+  strand: limb 4,0,w -len*.4,8,w*.8 -len*.75,4,w*.5 -len,-6,1 paws
+plump : mouse-like                                    # no tail, no neck: guinea pig, pika, vole, hamster, hyrax
+  deep 52  leg 6
+  neck 22,2,46 34,2,40
+  head r 18 long 16 snout 13
+  head.whiskers at 18,8
+  no tail
+mole-like : plump                                     # a cylinder with spades for hands
+  coat sable-10  long 104  deep 42  leg 5
+  neck 40,3,36 56,6,28
+  head r 13 long 30 snout 6 drop 3
+  head.ear-near: none
+  head.ear-far: none
+  head.eye r 1.4
+  head.jaw
+    mark bare: limb 24,3,20 44,4,20 paws
+  far-front: none
+  spade: group at 34,14
+    claw: leaf 9,4 ivory x 5 at 2+i*4,13+i*.8 turn 78-i*12 thick 1
+    palm: blob -8,-8 8,-10 22,8 12,16 -2,12 paws
+  tail: tail-naked len 26 w 6 at -50,2
+quilled : plump                                       # hedgehog, echidna: a dome of spines in rows; `spine`: its kind of spine
+  with spines cream, tips umber, spike 18
+  long 88  leg 9
+  neck 36,8,34 50,10,24
+  head r 14 long 24 snout 6 drop 6 nose black
+  dome: blob -58,20 -54,-8 -34,-34 0,-44 30,-32 46,-8 40,8 0,22 tips
+  spines: group x 6 at 0,16 size 1-i*.14
+    row: leaf spike,4.6 spines size 1+j*.25 x 18 at -cos(i*10+odd(j)*5-14)*54-4,-sin(i*10+odd(j)*5-14)*54 turn 156+i*8 thick 1.1
+hopper : plump                                        # hare, rabbit: great haunches, long hind feet
+  coat taupe  belly white  paws coat+8  long 78  deep 48  leg 20  limb 12  w 7.5
+  neck 24,-4,34 42,-18,26
+  head r 15 long 18 snout 12
+  head.ear-near: ear len 44 w 13 turn -108
+  head.ear-far: ear len 44 w 13 turn -90
+  no leg-back far-back
+  tail: oval 9,8 white at -42,4
+  foot: limb -30,36,9 0,39,8 8,40,7 coat
+  thigh: blob -40,30 -44,6 -28,-14 -8,-6 0,16 -8,34 -26,38 coat
+haunched : group                                       # upright on its haunches: souslik, meerkat, kangaroo, squirrel, jerboa
+  @stand
+  with coat tan, belly cream, iris black, high 78, w 36, claw none, foot 26, tailw 9
+  tail: limb 4,-8,tailw -20,-4,tailw*.8 -44,-3,tailw*.6 -60,-6,2 coat behind
+  arm-far: haunched-arm at w*.3,-high*.72 behind tone -32
+  skin: fused
+    trunk: blob -w*.1,-high*.94 -w*.36,-high*.7 -w*.58,-high*.3 -w*.5,-3 0,0 w*.42,-6 w*.5,-high*.36 w*.36,-high*.76 w*.2,-high*.94 coat
+      mark belly: blob w*.24,-high w*.6,-high w*.8,0 w*.1,-2 w*.22,-high*.5 belly
+    neck: limb 0,-high*.8,w*.66 w*.12,-high-6,w*.6 coat
+    head: beast-head at neck.tip melt
+  foot: limb -4,-4,8 foot*.6,-3,7 foot,-3,5 coat
+  haunch: oval w*.42,high*.2 coat at -w*.16,-high*.21
+  arm: haunched-arm at w*.16,-high*.7
+haunched-arm : group                                   # held before the chest
+  with coat tan, len 24, w 7, claw none
+  hand: limb 0,0,2.4 5,3+i,1 claw x 3 at len*.7,len*.62-i*2 if claw
+  limb: limb 0,0,w*1.3 len*.1,len*.55,w len*.72,len*.6,w*.7 coat
+honey-plates : group                                 # small six-sided plates in rows: glyptodon
+  with color taupe, n 8, m 8
+  row: group x n at left+odd(i)*width/m*.5,top+height/n*i
+    plate: ring width/m*.58,width/m*.42 color x m+1 step width/m edge none
+    boss: oval width/m*.13 color x m+1 step width/m edge none
+# ================================================ MONKEYS AND APES ================================================
+monkey-head : group                                  # side on: a bare face, the ear on the side; `long`: how far the muzzle stands out
+  with coat brown, face skin3, r 16, long 8, iris black, earin coat+20
+  skull: oval r,r*.98 coat
+    mark face: oval r*.6,r*.78 face at r*.66,r*.08
+  jaw: limb r*.3,r*.42,r*.95 r*.7+long,r*.5,r*.66 face
+    mark mouth: line r*.7,r*.8 r*1.1+long,r*.66 face-40 1.6
+    mark nostril: oval 1.6,1.1 face-50 at r*.92+long,r*.3 edge none
+  brow: line r*.4,-r*.34 r*.98,-r*.24 face-30 2
+  eye: eye r*.17 at r*.66,-r*.1
+  ear-side: ear-round coat face len r*.24 inner face-16 at -r*.3,r*.02
+monkey : cat-like                                    # on all fours, the rump high, a long tail
+  coat taupe  belly none  long 78  deep 36  leg 44  limb 17  w 10  drop -.08
+  neck 28,-8,26 44,-18,22
+  head: monkey-head at neck.tip by 4,-4 melt
+  leg-back.foot coat sable
+  leg-front.foot coat sable
+  far-back.foot coat sable
+  far-front.foot coat sable
+  tail len 62 w 7
+ape : monkey                                         # high shoulders, long arms on the knuckles, no tail
+  coat sable-8  long 82  deep 54  leg 26  limb 26  w 15  hump .26  drop .28
+  neck 30,-24,44 50,-34,32
+  leg-back at -long*.34,deep*.16 len leg+deep*.34
+  far-back at -long*.24,deep*.16 len leg+deep*.34-3
+  head r 19 long 9
+  tail: none
+face-front : group                                   # a small beast's head from the front; `mask`: another colour round the eyes
+  with coat grey, face coat+20, inner flesh+24, r 20, iris amber-10, eyes 6, ears 9, nose flesh-10, mask none
+  ear: ear-round coat coat len ears at r*.72,-r*.6 turn -40 mirror
+  skull: oval r,r*.92 coat
+    mark cheeks: oval r*.7,r*.56 face at 0,r*.46
+    mark mask: oval eyes*1.5,eyes*1.6 mask at r*.42,0 mirror if mask
+  eye: eye-wide eyes iris at r*.42,0 mirror
+    pupil size 1.4
+  nose: blob -3,-1.6 3,-1.6 0,2.6 nose at 0,r*.44
+  mouth: arc r*.2,r*.12 160 10 coat-50 1.5 at 0,r*.62
+climber : group                                      # hanging, sitting, reaching: each limb by its own points; the body's middle the origin
+  with coat brown, belly coat, face flesh-20, hand coat-24, wide 17, high 27, w 9, iris black
+  leg-far: limb 6,20,w*1.4 20,32,w*1.1 16,48,w*.8 coat behind tone -28
+  arm-far: limb 8,-18,w*1.2 24,-30,w 30,-54,w*.7 coat behind tone -28
+  foot-far: oval 6 hand at leg-far.tip behind
+  hand-far: oval 5 hand at arm-far.tip behind
+  body: blob 0,-high wide*.8,-high*.7 wide,high*.3 wide*.7,high*.92 0,high coat both
+    mark belly: oval wide*.62,high*.8 belly at wide*.3,high*.2
+  head: monkey-head at 4,-high-10 r 14 long 5
+  leg-near: limb -6,20,w*1.5 -14,36,w*1.1 -8,52,w*.8 coat
+  arm-near: limb -10,-18,w*1.3 -24,-32,w -28,-56,w*.7 coat
+  foot-near: oval 6 hand at leg-near.tip
+  hand-near: oval 5 hand at arm-near.tip
+glider : group                                       # from above, the skin stretched between the paws
+  with coat grey, belly coat+16, hand coat-34
+  tail: limb 0,34,14 0,60,24 0,92,8 coat-6
+  skin: blob 0,-34! 26,-34 60,-56! 38,-12 38,10 56,42! 22,38 0,44! coat both
+    mark body: oval 22,46 belly at 0,2
+  toe: line 0,0 7,0 hand 2 x 3 at 58,-54 turn -70+i*30 mirror
+  toe-hind: line 0,0 7,0 hand 2 x 3 at 54,40 turn 10+i*30 mirror
+  head: face-front at 0,-50 r 18 iris black eyes 5.4 ears 7
+bough : branch                                       # a level one, long
+  limb -240,4,9 0,0,10 240,-7,8 wood beyond
+
+# ================================================ DINOSAURS AND THEIR LIKE ================================================
+# The hips are the origin's height; tail, trunk and neck are strands run into one outline, so a species is its strands' points.
+dino-leg : group                                     # a bird's leg, heavy: thigh, shin, foot; the hip the origin, the ground at `len`
+  with coat brown, claw sable, len 78, stout 1
+  nail: limb 0,0,4 8,3,1 claw x 2 at 15-i*7,len-4+i*2
+  leg: limb 0,0,len*.42*stout len*.12,len*.3,len*.27*stout -len*.1,len*.6,len*.14*stout 0,len-6,len*.1*stout coat
+  thigh: oval len*.21*stout+3.2 coat edge none at -1,-3
+  foot: limb -4,len-6,len*.1 6,len-5,len*.1 18,len-3,len*.06 coat
+dino-arm : group                                     # n claws
+  with coat brown, claw sable, len 24, w 8, n 3, claws 7
+  nail: limb 0,0,claws*.4 claws*.7,claws*.2,claws*.3 claws,claws*.9,.6 claw x n at len*.9-i*3,len*.55+i*2 turn i*16 thick 1.2
+  arm: limb 0,0,w*1.4 len*.1,len*.5,w len*.9,len*.55,w*.7 coat
+dino-head : group                                    # origin the back of the skull; `long` to the snout's tip
+  with coat brown, r 15, long 46, snout 14, drop 3, iris amber, fangs 0, eyer 3.4
+  skull: oval r*1.15,r coat
+  jaw: limb 2,3,r*1.6 long*.5,drop,snout*1.2 long,drop+1,snout coat
+  mouth: line long+snout*.4,drop+snout*.16 long*.6,drop+snout*.26 r*.6,drop+snout*.34 coat-44 1.8
+  tooth: poly -1.6,0 1.6,0 0,4.4 ivory thick .8 x fangs at long+snout*.2-i*(long*.8/max(fangs;1)),drop+snout*.2
+  nostril: oval 1.6,1.1 coat-50 edge none at long+snout*.14,drop-snout*.24
+  eye: eye-wide eyer at r*.6,-r*.36
+biped : group                                        # on two legs, level, the tail stretched out behind: the meat eaters and others
+  @stand
+  with coat brown, belly mix(dun;cream;.6), stripe none, claw sable, iris amber, leg 78, arm 24, stout 1
+  leg-far: dino-leg stout stout len leg-3 at 8,2 tone -18 behind
+  arm-far: dino-arm len arm at 46,10 tone -18 behind
+  skin: fused
+    tail: limb -10,-8,44 -58,-13,26 -124,-20,2 coat
+    trunk: limb -12,-4,48 18,-4,55 44,-8,38 coat
+    neck: limb 40,-10,34 62,-34,24 coat
+    head: dino-head at neck.tip melt
+    mark belly: blob 130,30 84,-8 60,-6 24,4 -20,4 -70,-8 -150,-16 -140,40 60,60 belly
+    mark stripes: wedges stripe 13 .5 5 wide 150 high 40 cx -36 cy -8 if stripe
+  leg-near: dino-leg stout stout len leg at -4,4
+  arm-near: dino-arm len arm at 40,10
+feathered : biped                                    # raptors: feathered arms and tail, the sickle claw raised
+  with plume coat-14
+  stout .76
+  tail-fan: leaf 32,10 plume x 10 at -20-i*9.6,-25+i*.6 turn 206-i*2 under skin
+  tail-under: leaf 30,10 plume x 8 at -42-i*9,-4-i*1.6 turn 156+i*2 under skin
+  wing-far: none
+  wing: leaf 34-i*3,9 plume blunt x 5 at 46+i*2,14+i*2 turn 150-i*18 under arm-near
+  sickle: limb 0,0,6 2,-11,5.4 11,-17,1 claw at 5,leg-5 thick 1.2
+duckbill : biped                                     # hadrosaurs and iguanodon: on all fours, a beaked mouth
+  with beak umber
+  coat leaf-24  leg 74
+  trunk -12,-6,54 18,-10,60 44,-8,44
+  arm-far: leg-column len 66 limb 12 w 8 at 52,10 tone -18 behind
+  arm-near: leg-column len 68 limb 12 w 8 at 44,10
+  head r 12 long 38 snout 13 drop 5
+  head
+    beak: blob -4,-5 5,-4 9,4 6,9 -2,6 beak at long+5,drop
+sauropod : group                                     # a long neck, a long whip of a tail, columns for legs
+  @stand
+  with coat taupe, belly mix(dun;cream;.6), iris black, leg 70, legw 18, stripe none
+  leg-far: leg-column len leg-4 limb legw*1.1 w legw*.9 at -24+i*70,4 x 2 tone -20 behind
+  skin: fused
+    tail: limb -40,-10,48 -88,-2,24 -142,12,9 -190,6,1.6 coat
+    trunk: limb -42,-6,54 0,-10,66 42,-8,54 coat
+    neck: limb 36,-14,46 80,-40,24 124,-78,14 coat
+    head: dino-head at neck.tip r 10 long 20 snout 10 drop 2 eyer 2.8 turn 14 melt
+    mark belly: blob 66,-10 44,2 0,6 -46,4 -90,8 -190,20 -100,60 60,60 124,-20 126,-66 88,-26 belly
+    mark stripes: wedges stripe 11 .55 6 wide 170 high 44 cx -24 cy -18 if stripe
+  leg-near: leg-column len leg limb legw*1.2 w legw at -40+i*74,8 x 2
+horned-dino : group                                  # the frill, brow horns and nose horn of a big-headed four-legged beast
+  @stand
+  with coat brown+6, belly mix(dun;cream;.6), veil rust, horn ivory-6, beak umber-14, iris amber, leg 54, brow 40, nose 16, frill 40, frillw 31, lean 0
+  leg-far: leg-column len leg-3 limb 26 w 18 at -26+i*58,10 x 2 tone -18 behind
+  skin: fused
+    tail: limb -30,-8,52 -66,2,26 -100,16,2 coat
+    trunk: limb -34,-6,58 0,-14,76 38,-6,62 coat
+    mark belly: blob 60,8 0,10 -60,6 -120,16 -80,60 80,60 belly
+  leg-near: leg-column len leg limb 28 w 18 at -36+i*62,10 x 2
+  frill: oval frillw,frill coat at 54,-38 turn lean
+    mark panel: oval frillw*.68,frill*.7 veil
+  brow-far: horn-brow len brow horn at 78,-22 tone -14
+  head: horned-head nose nose at 66,-4 size 1.12
+  brow-near: horn-brow len brow horn at 72,-18
+horned-head : group
+  with coat brown, horn ivory, beak umber, nose 14, iris amber
+  nose-horn: limb 0,0,9 nose*.3,-nose*.55,6 nose*.55,-nose,1 horn at 36,-4 if nose
+  skull: blob -20,-14 0,-20 22,-14 40,-2 46,10 34,20 10,22 -14,18 -22,2 coat
+  beak: blob 34,-6! 46,0 52,14 48,26! 40,18 30,20! beak
+  mouth: line 40,18 22,16 8,8 coat-40 1.8
+  nostril: oval 2,1.6 coat-50 edge none at 32,3
+  eye: eye-wide 3.6 at 10,-5
+horn-brow : group                                    # forward and up
+  with horn ivory, len 34, w 10
+  bone: limb 0,0,w len*.5,-len*.35,w*.7 len*.9,-len*.9,1 horn
+sprawler : lizard                                    # low, legs bent out: crocodile kin, sail-backs
+  with claw sable
+  coat brown  len 92  deep 40  w 11
+  tail: limb -len*.36,0,deep*.86 -len*.7,deep*.16,deep*.5 -len*1.16,deep*.42,1 coat
+  eye size .75
+  leg-far size 1.4
+  leg-near size 1.4
+back-sail : group                                    # a skin sail on spines; the origin the middle of its foot
+  with color rust, wide 70, high 70, n 7
+  sail: blob -wide/2,6! -wide*.42,-high*.5 -wide*.16,-high*.96 wide*.16,-high*.96 wide*.42,-high*.5 wide/2,6! color
+    mark spine: line 0,8 (i-(n-1)/2)*2,-high color-26 2 x n at (i-(n-1)/2)*wide/n,0
+wing-skin : group                                    # a pterosaur's wing from above: the shoulder the origin, the tip up
+  with wings taupe, coat ivory, len 116
+  skin: blob 16,0! 12,-len*.3 2,-len*.5 -34,-len! -22,-len*.62 -18,-len*.3 -26,0! wings
+    mark ray: line -4,-8 -30,-len*.96 wings-14 1.4 x 3 at i*-6,i*4
+  arm: limb 14,2,9 14,-len*.3,7 2,-len*.52,5 -34,-len,1.4 coat
+
+# ================================================ WHALES, SHARKS, FISH ================================================
+whale : group                                        # `len` head to tail root; the body's points make the species
+  with coat slate, belly coat+40, fins coat-8, len 150, deep 50, iris black
+  fluke: blob 8,2! -14,-6 -34,-20! -26,2 -36,14! -14,10 8,6! fins at -len*.5,-4 behind
+  flipper-far: none
+  dorsal: none
+  body: blob len*.5,deep*.06 len*.4,-deep*.34 len*.16,-deep*.5 -len*.2,-deep*.32 -len*.5,-deep*.1 -len*.5,deep*.06 -len*.2,deep*.32 len*.2,deep*.48 len*.42,deep*.34 coat
+    mark belly: blob len*.6,deep*.14 len*.2,deep*.2 -len*.2,deep*.16 -len*.56,deep*.02 -len*.5,deep len*.6,deep belly
+  mouth: line len*.49,deep*.12 len*.4,deep*.18 len*.32,deep*.12 coat-34 1.8
+  eye: eye deep*.055 at len*.31,-deep*.02
+  flipper: leaf deep*.62,deep*.28 fins at len*.17,deep*.3 turn 118 blunt
+dolphin-like : whale                                 # a back fin
+  coat slate+6  len 132  deep 44
+  dorsal: blob 14,4! 2,-16 -14,-28! -10,-12 -12,4! fins at -4,-deep*.4 behind
+shark-like : fish                                    # the high tail, gill slits, the mouth under the snout
+  coat slate  belly porcelain  fins slate-10  len 142  deep 54
+  tail: shark-tail at -len*.48,0
+  back-fin: blob 16,4! 0,-20 -16,-36! -12,-14 -14,4! fins at 2,-deep*.4 behind
+  second-fin: blob 6,2! -8,-11! -6,2! fins at -46,-deep*.24 behind
+  anal-fin size .8
+  belly-fin at -26,deep*.3
+  side-fin: blob -4,-4! 14,-2 6,18 -20,34! -8,14 -12,2! fins at len*.12,deep*.2 turn 0
+  gill: line 0,-9 -2,0 1,9 coat-30 1.8 x 5 at len*.24-i*5,0
+  mouth: blob 0,0! -10,3 -22,10! -12,10 2,6! meat at len*.45,deep*.1
+    mark tooth: poly -2,-1 2,-1 0,4 white x 6 at -2-i*3.8,1.4+i*1.5
+  eye r 3.2 ring none
+shark-tail : group
+  with fins slate
+  fin: blob 8,-5! -14,-16 -34,-42! -24,-8 -26,18! -12,8 8,5! fins
+fin-soft : group                                     # a fin on a back or belly (flipv): `wide` along the body, `high`; `spiny`
+  with fins steel, wide 34, high 18, spiny 0, n 6
+  fin: blob wide*.5,3! wide*.24,-high*.8 -wide*.1,-high -wide*.5,-high*.7! -wide*.42,3! fins
+    mark ray: line wide*.44-i*wide/n,2 wide*.3-i*wide/n,-high fins-22 1.2 x n
+  spine: limb 0,0,3 -4,-high*1.25,.8 fins-16 x n if spiny at wide*.4-i*wide/n*.95,2 thick 1
+river-fish : fish                                    # bigger eye, soft back fin, scales
+  back-fin: fin-soft wide 34 high 19 at -2,-deep*.42 behind
+  anal-fin: fin-soft wide 18 high 13 flipv at -len*.26,deep*.24 behind
+  belly-fin: fin-soft wide 13 high 13 flipv at -2,deep*.42 behind
+  eye r 4.6
+trout-like : river-fish                              # salmon kin: slim, a small fat fin before the tail
+  len 134  deep 40
+  fat-fin: leaf 12,7 fins at -len*.3,-deep*.24 turn 212 behind
+  tail: fish-tail at -len*.48,0 fork 5 size .9
+barbels : group                                      # n whiskers under the mouth
+  with coat brown, n 2, len 12
+  line 0,0 2,len*.5 -1-i*3,len coat 2.2 x n at 0-i*7,i
+eel-like : group                                     # a waving strand with a fin seam
+  with coat olive, belly coat+40, iris amber
+  fin: limb -88,24,6 -54,-14,14 -8,14,22 40,-16,24 74,-14,18 coat-16 by 0,-5
+  body: limb -90,26,3 -54,-10,14 -8,18,22 40,-10,25 78,-10,17 coat
+    mark belly: limb -90,36,8 -54,-1,8 -8,29,10 40,3,12 88,3,12 belly
+  mouth: line 86,-7 72,-5 coat-40 1.8
+  eye: eye-wide 3.2 at 72,-14
+sea-reptile : group                                  # plesiosaur, pliosaur, mosasaur: four long paddles
+  with coat mix(olive;slate;.6)-10, belly mix(dun;cream;.7), iris amber, fins coat-8
+  paddle-far: leaf 62,20 coat-20 x 2 at -44+i*66,8 turn 142-i*14 bend .12 behind
+  skin: fused
+    tail: limb -30,0,36 -72,2,16 -112,-6,2 coat
+    trunk: limb -36,0,46 0,-5,66 36,-3,50 coat
+    neck: limb 30,-6,42 66,-26,22 90,-60,14 coat
+    head: dino-head at neck.tip r 8 long 22 snout 7 drop 2 eyer 2.8 fangs 4 melt
+    mark belly: blob 82,-26 48,2 0,10 -50,6 -120,2 -60,50 50,40 belly
+    mark dapple: oval 5,3.4 coat+14 x 9 at -52+i*11,-22+odd(i)*9+abs(i-5)*2
+  paddle: leaf 70,24 fins x 2 at -38+i*68,8 turn 124-i*12 bend .14
+    mark ray: line 8,0 64,-4+i*4 fins-18 1.4 x 3
+pinniped : group                                     # seals, sea lion, walrus hauled out on a rock
+  with coat grey-8, belly coat+24, iris black, rocks stone-10
+  rock: blob -84,60! -80,34 -50,22 40,20 78,32 86,60! rocks shaded
+    mark crack: line -46,28 -38,38 -44,46 rocks-24 1.6
+    mark crack: line 38,28 46,40 rocks-24 1.6
+  hind-flipper: leaf 34,16 coat-14 x 2 at -58,12 turn 176+i*18 blunt
+  skin: fused
+    trunk: limb -66,12,14 -34,2,38 10,0,44 38,-4,36 coat
+    neck: limb 30,-6,34 56,-16,26 coat
+    head: beast-head at neck.tip r 15 long 16 snout 14 drop 5 melt
+      ear-near: none
+      ear-far: none
+      whiskers: whiskers whisker ivory at 18,8
+    mark belly: blob 60,8 20,10 -30,14 -80,16 -60,40 60,40 belly
+  flipper: leaf 34,17 coat-12 at 24,10 turn 112 blunt
+
+# ================================================ SHELLS, TENTACLES, JELLIES ================================================
+tentacles : group                                    # n arms from a point to the right, waving
+  with coat rose, n 6, len 26, w 6, spread 70
+  arm: limb 0,0,w len*.4,odd(i)*5-2,w*.8 len*.8,3-odd(i)*6,w*.5 len,odd(i)*8-4,1.4 coat x n turn (t-.5)*spread
+coiled-shell : group                                 # ammonite, nautilus: a spiral of half turns, the mouth lower right
+  with shell sand-10, rib shell-24, ribs 26, whorls 7, pitch 6.4
+  body: fused
+    mouth-rim: limb 34,0,34 40,26,36 38,44,38 shell flat
+    whorl: oval 48 shell
+    mark rib: line 0,0 90,0 rib 1.8 x ribs turn i*360/ribs
+  coil: arc 46-i*pitch 180 180-odd(i)*180 shell-46 2.6 x whorls at -odd(i)*pitch,0
+cuttle-head : group                                  # eye and arms of a squid's kin, looking right
+  with coat rose, n 7, len 26, r 13, iris amber
+  arms: tentacles at r*.7,2 n n len len w 5.4
+  skull: oval r*1.1,r coat
+  eye: eye-wide r*.36 at r*.1,-r*.2 ring coat+40
+seabed : group                                       # a strip of sand to stand on
+  with sands sand
+  strip: blob -84,14! -80,2 -30,-3 20,1 70,-3 84,4 84,14! sands
+    mark grain: oval 2,1.2 sands-16 x 9 at -70+i*17,6+odd(i)*4
+staghorn : group                                     # staghorn: a stem forking, pale tips; its foot the origin, upward
+  with coat tan
+  twig: limb 0,0,10 12,-16,9 14,-34,7 coat at 0,-34 mirror
+  twig-high: limb 0,0,9 9,-13,8 11,-28,6 coat at 0,-62 mirror
+  stem: limb 0,0,14 2,-40,12 -1,-100,8 coat
+  tip: oval 3 coat+34 edge none at 14,-68 mirror
+  tip-high: oval 3 coat+34 edge none at 11,-90 mirror
+  tip-top: oval 3 coat+34 edge none at -1,-101
+fan-tail : group                                     # rounded: clownfish, puffer, monkfish
+  with fins orange
+  fin: blob 8,-8! -16,-26 -40,-22 -46,0 -40,22 -16,26 8,8! fins
+    mark ray: line 4,0 -50,-24+i*8 fins-22 1.4 x 7
+veil-fin : group                                     # the fighting fish's: wide, hemmed; to the right
+  with fins red, hem blue
+  veil: blob 0,-5! 30,-34 58,-40 66,0 58,40 30,34 0,5! hem scallop 2,10
+    mark field: blob 0,-4 28,-28 52,-32 59,0 52,32 28,28 0,4 fins
+    mark ray: line 0,0 70,-42+i*12 fins-24 1.4 x 8
+striped-spine : group                                # the lionfish's banded fin rays, to the right
+  with fins brick, len 52
+  ray: leaf len,8 cream blunt thick 1.4
+    mark band: box len*.09,14 fins edge none x 5 at len*(.12+.19*i),0
+crab-claw : group                                    # pincers, pointing right
+  with coat rust
+  thumb: blob 6,4! 20,14 40,6! 26,5 14,0! coat-8
+  palm: blob -2,0 6,-13 24,-15 46,-2! 30,-3 18,4 6,9 coat
+tuna-tail : group                                    # a thin crescent
+  with fins navy
+  moon: blob 6,-4! -10,-20 -24,-42! -12,-14 -12,14 -24,42! -10,20 6,4! fins
+
+# ================================================ CROCODILES ================================================
+croc-leg : group                                     # bent out: the elbow high and back, the foot flat; the ground at y 38
+  with coat olive, claw ivory-10
+  toe: limb 0,0,5 9,-3+i*3,3 coat x 4 at 13,33
+  leg: limb 0,0,20 -12,14,14 -6,26,11 10,34,9 coat
+crocodilian : group                                  # the jaws stand open; `jaws` their length, `jaw` the snout's thickness at its tip
+  @stand
+  with coat olive, belly beige, iris yellow, meat brick+14, tooth ivory, claw ivory-10, jaws 74, jaw 13, gape 11, n 7
+  leg-far: croc-leg x 2 at -40+i*82,2 tone -20 behind
+  skin: fused
+    tail: limb -40,0,40 -84,12,27 -132,22,14 -176,12,2 coat
+    trunk: limb -42,0,42 0,-5,52 42,-3,42 coat
+    skull: limb 44,-6,36 72,-8,30 coat
+    mark belly: blob 90,8 40,9 0,10 -50,10 -90,18 -180,24 -150,70 60,60 belly
+    mark bars: stripes coat-18 13 .4 on trunk
+    mark tail-bars: stripes coat-18 9 .4 on tail
+  scute: poly -7,3 0,-9 7,3 coat-14 x 17 at -132+i*10.6,-28+.0027*(i*10.6-132)*(i*10.6-132) behind
+  mouth: poly 62,-4 62+jaws,-4 60+jaws,2+gape 62,8 meat edge none
+  low-jaw: group at 66,4 turn gape
+    tooth-low: poly -3,0 3,0 0,-8 tooth thick 1 x n-1 at 20+i*(jaws-22)/(n-2),-2
+    low-bone: limb -4,2,16 jaws*.5,3,jaw*.75 jaws-2,2,jaw*.55 belly
+  top-jaw: group at 66,-4
+    tooth-top: poly -3,0 3,0 0,9 tooth thick 1 x n at 12+i*(jaws-14)/(n-1),2+jaw*.2
+    top-bone: limb -4,-4,28 jaws*.45,-1,jaw*1.3 jaws,-2,jaw coat
+    nostril: oval 3,1.8 coat-44 edge none at jaws+2,-jaw*.36
+  brow: oval 11,8 coat-8 at 72,-22
+  eye: eye-wide 5 at 74,-22
+  leg-near: croc-leg x 2 at -46+i*84,4
+
+# ================================================ FAR OFF, MANY OF THEM: few shapes, standing on the origin ================================================
+sheep-far : group                                    # 110 long
+  with coat black+6, fleece_c cream
+  leg: limb 0,-34,9 0,-3,8 coat x 4 at -36+i*13+floor(i/2)*22,0
+  body: oval 48,31 fleece_c at -6,-56 scallop 7,12
+    mark shade: blob -70,-44 -10,-32 50,-50 60,0 -70,0 fleece_c-12
+    mark curl: arc 6 250 -20 fleece_c-22 2.4 x 5 at -34+i*14,-68+odd(i)*18
+  head: limb 40,-74,20 58,-62,14 coat
+  ear: leaf 15,8 coat at 36,-78 turn 160
+  cap: oval 13,9 fleece_c at 38,-86 scallop 3,8
+  eye: oval 2.4 cream at 46,-76 edge none
+cow-far : group                                      # 170 long
+  with coat white, patch black, horn beige
+  tail: limb -66,-92,5 -76,-70,5 -74,-40,4 coat
+  tuft: oval 5,8 patch at -74,-36
+  leg: limb -52,-50,17 -50,-4,10 coat
+  leg: limb -34,-50,15 -32,-4,9 coat-16
+  leg: limb 30,-50,15 32,-4,9 coat-16
+  leg: limb 48,-50,17 48,-4,10 coat
+  udder: oval 13,10 pink at -20,-44
+  body: blob -66,-88 -40,-102 10,-96 52,-104 66,-84 58,-54 20,-44 -40,-46 -66,-60 coat
+    mark blotch: oval 20,22 patch at -44,-84
+    mark blotch: oval 18,16 patch at 12,-92
+    mark blotch: oval 14,18 patch at 50,-66
+  horn: limb 82,-124,5 90,-130,4 90,-140,1 horn
+  neck: limb 50,-86,34 76,-108,26 coat edge none
+  head: limb 74,-112,26 98,-94,18 coat
+    mark ear-patch: oval 14,16 patch at 72,-122
+    mark muzzle: oval 11,13 pink at 104,-90
+  ear: leaf 18,10 patch at 68,-118 turn 176
+  eye: oval 2.8 black at 84,-110 edge none

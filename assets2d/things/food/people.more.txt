@@ -1,0 +1,235 @@
+# PEOPLE OF KITCHEN AND TABLE; meals of the day
+waiter : person "Waiter"
+  skin skin4  hairs hair_black  cloth white  lower black
+  over: vest-dark
+  bow: tie-bow at 0,-140
+  apron: poly -20,-96 20,-96 24,-40 -24,-40 white round 3 over top
+  arm-r: arm-up held tray-wine
+  arm-l raise 12 bend 70 over apron
+    hand.cloth: poly -9,-2 9,-2 11,34 -11,34 white-6 level at 0,6 behind
+tray-wine : tray-round
+  thing: glass-wine wine size .5 x 2 at -14+i*26,-7
+tray-cups : tray-round
+  thing: cup size .4 x 2 at -16+i*26,-7
+vest-dark : group
+  with color black
+  body: poly -21,-143 -9,-143 0,-112 9,-143 21,-143 21,-92 -21,-92 color+8 round 3
+  button: oval 1.8 silver x 3 at 0,-108+i*7
+waitress : person "Waitress"
+  skin skin2  hairs hair_red  cloth white  lower black
+  hair: hair-bun hairs
+  legs: skirt black len 58
+  over: apron white
+  arm-r: arm-up held tray-cups
+  arm-l raise 14 bend 88 over over
+    hand.pad: box 16,22 paper level at 2,-8
+      mark line: line -5,-5+i*5 5,-5+i*5 ink 1.4 x 3
+cook-man : person "Cook"
+  skin skin5  hairs hair_black  cloth white  lower grey-20
+  hat: chef-cap
+  beard: moustache hair_black
+  button: oval 2 grey x 6 at -6+odd(i)*12,-134+floor(i/2)*12 over top
+  over: apron white
+  arm-r: arm-up held ladle
+    fore.hand.thing by 3.1,-11.7 size 0.331
+  arm-l: arm-up held pan-up
+pan-up : group                                       # held up by its handle, its inside to us
+  handle: limb 0,14,6 0,-26,6 black+10
+  pan: oval 27 iron at 0,-50
+  well: oval 21 iron-14 at 0,-50 thick 1.4
+cook-woman : person "Cook"
+  skin skin3  hairs hair_brown  cloth white  lower navy
+  hair: hair-bun hairs
+  hat: chef-cap
+  scarf: poly -10,-144 10,-144 0,-130 red over top
+  over: apron white
+  bowl: group at 0,-104
+    dough: blob -24,-10 -10,-19 8,-18 24,-10 cream
+    bowl: sector 28 180 0 sky size 1,.75 at 0,-10
+  spoon: spoon-flat at 18,-150 turn 196 size .7 under bowl
+  arm-l: arm-carry at -21,-139 flip over bowl
+  arm-r: arm-carry at 21,-139 over bowl
+vegetarian : person "Vegetarian"
+  skin skin1  hairs hair_blond  cloth leaf+10  lower denim
+  hair: hair-short hairs
+  arm-r: arm-up held carrot-one
+    fore.hand.thing by 11,19.1 size 0.9
+  arm-l raise 14 bend 88 over top
+    hand.bowl: group at 2,-6 level
+      leaf: leaf 18,10 lime x 5 at 0,-6 turn -160+i*35
+      tomato: oval 5 red x 2 at -6+i*12,-12
+      bowl: sector 20 180 0 white size 1,.7 at 0,-6
+vegetarian-woman : person "Vegetarian"
+  skin skin5  hairs hair_black  cloth amber  lower leaf-10
+  hair: hair-long hairs
+  basket: group at 0,-104
+    leek: leaf 44,10 leaf x 4 at -16,-8 turn -110+i*14
+    tomato: oval 8 red x 2 at 2+i*14,-14
+    carrot: carrot-one at -4,-16 size .5 turn 200
+    basket: poly 30,-12 22,14 both wicker round 3
+      mark checks wicker-20 8
+  arm-l: arm-carry at -21,-139 flip over basket
+  arm-r: arm-carry at 21,-139 over basket
+vegan : person "Vegan"
+  skin skin3  hairs hair_brown  cloth white  lower forest
+  hair: hair-curly hairs
+  badge: group at 0,-118 over top
+    ring: ring 13,11 leaf
+    leaf: leaf 17,8 leaf at -4,8 turn -56
+  arm-r: arm-up held leaf-sprout
+  arm-l: arm-up held food/fruit/apple
+    fore.hand.thing by 7,12.1 size 0.42
+breakfast : group "Breakfast"
+  table: table-laid w 104 high 44
+    cloth sky+20
+  egg: group at -64,-6
+    egg: oval 11,14 cream+16 at 0,-22
+    cup: poly 13,-20 8,0 both white round 3 shaded
+  bread: slice at -30,-26 size .42 turn -8
+  butter: box 14,9 butter at -30,-24 turn -8 round 2
+  mug: cup red size .62 at 18,0
+  steam: steam at 18,-44 size .6
+  juice: glass orange full 74 size .5 at 66,0
+  sun: group at -70,-78
+    disc: oval 16 yellow
+    ray: line 21,0 28,0 yellow 4 around 10
+lunch : group "Lunch"
+  table: table-laid w 104 high 44
+  soup: bowl-served amber size .5 at 0,-28
+  steam: steam at 0,-58 size .7
+  spoon: spoon-flat at 56,2 size .7
+  bread: loaf-round w 28 high 20 at -68,-2
+  glass: glass water full 66 size .5 at 80,-4
+  clock: clock-hours hour 12 at -60,-78 size 0.367
+dinner : group "Dinner"
+  night: box 74,54 navy round 4 at -44,-78 edge walnut
+    mark moon: oval 11 butter at 12,-6
+    mark dark: oval 9 navy at 17,-9
+    mark star: oval 1.6 white x 6 at -28+i*9,-16+odd(i)*16
+  table: table-laid w 104 high 44
+  plate: plate size .5 at 0,-8
+  steak: meat-served size .26 at -8,-14
+  veg: oval 5 leaf x 5 at 12+mod(i;3)*8,-16+floor(i/3)*7 thick 1.2
+  fork: fork-flat at -62,8 size .5
+  knife: knife-flat at 60,8 size .5
+  wine: glass-wine size .55 at 80,-4
+  candle: group at 34,-24
+    stick: box 7,38 cream at 0,-14
+    flame: leaf 14,8 flame at 0,-34 turn -90
+snack-afternoon : group "Afternoon snack"
+  table: table-laid mint+20 w 104 high 44
+  cup: cup amber-10 size .6 at -46,-2
+  cake: group at 22,-14
+    plate: oval 42,14 white at 0,8
+    slice: poly -26,-4 24,2 24,-18 -26,-24 cream
+      mark layer: box 70,5 chocolate at 0,-10 turn 6
+    top: poly -26,-24 24,-18 12,-32 pink
+    berry: oval 6 red at 8,-32 shine
+  fork: fork-flat at 80,6 size .5
+  clock: clock-hours hour 12 hour 4 at -56,-80 size 0.367
+guest-half : person                                  # a diner behind the table
+  arm-l raise 34 bend 62
+  arm-r: arm-up held glass-raised
+feast : group "Feast"
+  guest: guest-half skin2 cloth crimson hairs hair_brown at -72,84 size .78
+    hair: hair-long hairs
+  guest: guest-half skin5 cloth navy hairs hair_black at 0,84 size .78
+  guest: guest-half skin1 cloth forest hairs hair_grey at 72,84 size .78
+    beard: beard hairs
+  table: table-laid w 124 high 56 at 0,20
+  roast: group at 0,8 size .5
+    dish: oval 78,14 silver
+    bird: blob -50,-4 -46,-34 -14,-50 24,-44 50,-18 46,-4 caramel shaded
+    leg: limb 30,-22,20 58,-34,12 70,-42,6 caramel+6
+  fruit: fruit-bowl at -68,14 size 1.2
+  pie: group at 66,8
+    pie: sector 24 180 180 crust size 1,.6
+    dish: box 54,8 white round 3 at 0,3
+banquet : room "Banquet"
+  paint wine+10  boards wine-20  floor 40  joints 0
+  chandelier: chandelier at 0,-54 size .42
+  guest: guest-half skin2 cloth black hairs hair_brown at -84,70 size .62
+    hair: hair-long hairs
+  guest: guest-half skin5 cloth navy hairs hair_black at -28,70 size .62
+  guest: guest-half skin1 cloth black hairs hair_grey at 28,70 size .62
+    beard: beard hairs
+  guest: guest-half skin4 cloth crimson hairs hair_black at 84,70 size .62
+  cloth: poly -112,34 112,34 124,90 -124,90 white
+    mark fold: line -104+i*26,44 -110+i*27.5,90 silver_grey+20 2 x 9
+  top: poly -104,22 104,22 114,36 -114,36 cream thick 1.6
+  plate: oval 15,4.4 white x 4 at -84+i*56,30 thick 1.4
+  roast: group at 0,24 size .34
+    dish: oval 70,13 silver
+    bird: blob -50,-4 -46,-34 -14,-50 24,-44 50,-18 46,-4 caramel shaded
+    leg: limb 30,-22,20 58,-34,12 70,-42,6 caramel+6
+  candles: group at 56,22 mirror size .7
+    stem: line 0,6 0,-22 gold 4
+    arm: arc 13,13 180 0 gold 3 at 0,-24
+    candle: box 5,14 cream x 3 at -13+i*13,-31
+    flame: leaf 10,6 flame x 3 at -13+i*13,-37 turn -90 thick 1
+buffet : group "Buffet"
+  table: table-laid w 116 high 62
+  dome: group at -72,-6
+    dome: sector 28 180 180 silver
+    knob: oval 4 gold at 0,-30
+    base: box 62,5 silver-10 round 2
+  salad: group at -10,-10 size .5
+    bowl: bowl-served leaf at 0,-10
+    tomato: oval 11 red x 4 at -30+i*20,-14-odd(i)*7
+  cakes: group at 46,-4
+    stand: line 0,0 0,-60 silver 4
+    dish: oval 30-i*8,5 silver x 3 at 0,-2-i*24
+    cake: box 11,9 mix(pink;chocolate;odd(i)) round 2 x 3 at -14+i*14,-10
+    cake: box 11,9 mix(butter;pink;odd(i)) round 2 x 2 at -7+i*14,-34
+    cherry: oval 5 red at 0,-56
+  plates: oval 20,4 white x 5 at 94,-2-i*4
+food : group "Food"
+  bread: loaf-round w 60 high 46 at -34,-22
+  cheese: group at 44,-30
+    side: poly -36,-2 36,8 36,32 -36,24 cheese
+      mark hole: oval 5 cheese-16 x 3 at -20+i*18,12+odd(i)*8
+    top: poly -36,-2 36,8 10,-20 cheese+20
+  egg: oval 14,17 cream+16 at 78,30 shaded
+  fish: herring at 4.7,57 size 0.542
+  apple: fruit-round at -62,32 size .78
+  carrot: carrot-one at 28,30 size .62 turn 70
+groceries : group "Groceries"
+  milk: group at -26,-44
+    box: box 34,60 white at 0,0
+      mark band: box 40,18 blue at 0,6
+    roof: poly -17,-30 17,-30 11,-46 -11,-46 white-6
+  bread: limb 34,0,20 48,-62,22 54,-80,16 crust shaded
+  leek: leaf 60,14 leaf x 4 at 6,-10 turn -100+i*12
+  apple: fruit-round at 14,-28 size .5
+  bag: poly 58,-14 50,80 both tan+14
+    mark fold: line -30,-14 -30,80 brown 2 fade .16
+    mark fold: line 30,-14 30,80 brown 2 fade .16
+  tin: group at 74,58
+    body: box 34,42 red
+      mark lab: box 40,18 cream
+    top: oval 17,5 steel at 0,-21
+refreshments : group "Refreshments"
+  drink: glass orange full 74 at -52,40 size .9
+  straw: line -50,20 -38,-62 red 5
+  sandwich: burger-half at 36,14
+  cake: tartlet pink at 64,56 size .8
+cake-shop : shopfront "Cake shop"
+  trade pink stripe white wall cream
+  sign: none
+  windows if 0
+  cake: group at 0,-60
+    tier: box 44-i*14,14 mix(pink;white;odd(i)) round 2 x 3 at 0,0-i*14
+    cherry: oval 5 red at 0,-40
+    plate: box 58,4 silver at 0,9 round 2
+dairy-works : building "Dairy"
+  wide 150  bays 5
+  board: box 74,44 white round 5 at 0,-86
+    bottle: blob -6,-17! 6,-17! 6,-8 10,0 10,16! -10,16! -10,0 -6,-8 sky+30 at -18,1
+    mark milk: box 40,22 white at -18,14 on bottle
+    cheese: poly -14,8 16,8 16,-3 -2,-10 -14,-2 cheese at 16,2
+  can: milk-churn x 2 at 52+i*24,4-i*2-2 size 0.182
+freshness : group "Freshness"
+  lettuce: leaf-simple lime len 60 w 40 stalk 0 x 7 at 0,40 turn -160+i*24
+  drop: leaf 15,10 water+20 x 6 at -44+i*18,-30+odd(i)*26 turn 90 blunt
+  spark: line 0,-8 0,8 sky 3 x 3 at -60+i*60,-56+odd(i)*-16
+  spark: line -8,0 8,0 sky 3 x 3 at -60+i*60,-56+odd(i)*-16

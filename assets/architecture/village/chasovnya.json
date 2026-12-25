@@ -1,11 +1,28 @@
 {
  "name": "Chapel",
- "_about": "THE CHASOVNYA (2026-12-01): a Russian town's wooden chapel, its second civic building after the banya (periods.json town `civic`; town.js) -- a log cell under a steep gable (a `tiered` storey, its door on the south, +z, as the banya's), astride its ridge a drum with its onion dome and the eight-pointed cross; no altar, no priest of its own: the icon on the east wall, the candle stand before it, the townsfolk coming in to light a candle and cross themselves, as in Kizhi's and Vologda's villages",
- "era": "1400-1920",
- "region": "Russia, the Russian North",
+ "_about": "THE CHASOVNYA (2026-12-01): a Russian town's wooden chapel, its second civic building after the banya (periods.json town `civic`; town.js) -- a log cell under a steep gable (a `tiered` storey, its door on the south, +z, as the banya's), its log ends crossing out at the corners, astride its ridge the aspen-shingle onion on its drum with the eight-pointed cross (wooden.py, as Kizhi's); no altar, no priest of its own: the icon on the east wall, the candle stand before it, the townsfolk coming in to light a candle and cross themselves, as in Kizhi's and Vologda's villages. (tools/archgen/chasovnya.py)",
  "params": {
   "detail": 4
  },
+ "era": "1400-1920",
+ "region": "Russia, the Russian North",
+ "build": [
+  "cell",
+  "cell log ends",
+  "floor",
+  "icon",
+  "candles",
+  "dome drums",
+  "dome collars",
+  "dome onions",
+  "dome crosses",
+  "dome cross bars",
+  "dome cross titles",
+  "dome cross feet",
+  "door",
+  "praying",
+  "keeper"
+ ],
  "parts": {
   "cell": {
    "type": "tiered",
@@ -39,6 +56,39 @@
      0
     ]
    ]
+  },
+  "cell log ends": {
+   "type": "box",
+   "width": 0.3,
+   "length": 0.3,
+   "height": 3.0,
+   "at": [
+    [
+     -1.8488,
+     0,
+     -2.2596,
+     -2.4559
+    ],
+    [
+     1.8488,
+     0,
+     -2.2596,
+     2.4559
+    ],
+    [
+     1.8488,
+     0,
+     2.2596,
+     0.6857
+    ],
+    [
+     -1.8488,
+     0,
+     2.2596,
+     -0.6857
+    ]
+   ],
+   "_about": "the log ends crossing out at the cell's four corners"
   },
   "floor": {
    "type": "box",
@@ -84,82 +134,108 @@
     ]
    ]
   },
-  "drum": {
+  "dome drums": {
    "type": "column",
-   "radius": 0.42,
-   "height": 0.9,
-   "sides": 8,
+   "radius": 0.38,
+   "height": 1.25,
+   "sides": 16,
    "at": [
     [
      0,
-     4.6,
+     4.55,
+     0,
+     0
+    ]
+   ],
+   "_about": "astride the ridge: the onion in aspen shingles on its drum, the eight-pointed cross on it"
+  },
+  "dome collars": {
+   "type": "column",
+   "radius": 0.458,
+   "height": 0.12,
+   "sides": 16,
+   "at": [
+    [
+     0,
+     5.68,
      0,
      0
     ]
    ]
   },
-  "dome": {
+  "dome onions": {
    "type": "dome",
+   "radius": 0.5,
+   "thickness": 0,
    "sides": 16,
-   "radius": 0.55,
-   "thickness": 0.06,
    "head": {
-    "profile": "onion"
+    "profile": "onion",
+    "bulge": 1.45,
+    "neck": 1.15,
+    "seg": 12
    },
    "at": [
     [
      0,
-     5.5,
+     5.8,
      0,
      0
     ]
    ]
   },
-  "cross": {
+  "dome crosses": {
    "type": "box",
-   "width": 0.06,
-   "length": 0.06,
-   "height": 1.2,
+   "width": 0.0625,
+   "length": 0.0625,
+   "height": 1.25,
    "at": [
     [
      0,
-     7.0,
+     7.4159,
      0,
      0
     ]
    ]
   },
-  "cross arms": {
+  "dome cross bars": {
    "type": "box",
-   "width": 0.5,
-   "length": 0.05,
-   "height": 0.05,
+   "width": 0.625,
+   "length": 0.0562,
+   "height": 0.0562,
    "at": [
     [
      0,
-     7.9,
+     8.2409,
      0,
-     0
+     0.0
     ]
    ]
   },
-  "cross bars": {
+  "dome cross titles": {
    "type": "box",
-   "width": 0.3,
-   "length": 0.05,
-   "height": 0.05,
+   "width": 0.35,
+   "length": 0.0562,
+   "height": 0.0562,
    "at": [
     [
      0,
-     8.1,
+     8.4909,
      0,
-     0
-    ],
+     0.0
+    ]
+   ]
+  },
+  "dome cross feet": {
+   "type": "box",
+   "width": 0.425,
+   "length": 0.0562,
+   "height": 0.0562,
+   "at": [
     [
      0,
-     7.45,
+     7.7659,
      0,
-     0.4
+     0.35
     ]
    ]
   },
@@ -216,19 +292,5 @@
     "work": 1
    }
   }
- },
- "build": [
-  "cell",
-  "floor",
-  "icon",
-  "candles",
-  "drum",
-  "dome",
-  "cross",
-  "cross arms",
-  "cross bars",
-  "door",
-  "praying",
-  "keeper"
- ]
+ }
 }

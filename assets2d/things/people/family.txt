@@ -1,0 +1,600 @@
+# PEOPLE BY AGE, AND FAMILIES.
+
+# ---- one alone
+man : person "Man"
+  cloth teal lower denim shoes brown
+woman : person "Woman"
+  cloth amber lower navy hairs hair_black skin skin3
+  hair: hair-long hairs
+  legs: skirt navy
+young-man : person "Young man"
+  skin skin5 cloth yellow lower navy shoes white hairs hair_black
+  hair: hair-curly
+  head smile 2
+girl : child "Girl"
+  cloth pink
+  hair: hair-tails
+  legs: skirt pink
+boy : child "Boy"
+  cloth red lower denim shoes white hairs hair_brown
+  mark bands white 6 on top.body
+grandma : person "Grandmother"
+  cloth lilac hairs hair_grey
+  hair: hair-bun
+  specs: glasses
+  legs: skirt lilac-30 len 60
+  arm-r over top raise 20 bend 80
+grandpa : person "Grandfather"
+  cloth olive lower brown hairs hair_grey
+  hair: hair-bald
+  beard: moustache hair_grey
+  specs: glasses
+  over: vest olive-25 band none
+  arm-r raise 14 bend -14
+    hand.held: walking-stick at -20,37 size 0.417 level behind
+toddler : child "Toddler"
+  cloth mint lower mint-25 girth 1.3 size .5
+  head size 1.9
+    skull: oval 20,21.5 skin at 0,-23
+  hair: hair-wisp size 1.9
+  arm-l raise 60
+  arm-r raise 60
+hair-wisp : group                                    # a baby's few hairs
+  with color hair_brown
+  cap: blob 0,-49 11,-46 17,-37 0,-42 both color
+  curl: limb 0,-47,2.6 4,-52,2.4 0,-54,1.8 color
+baby : group "Baby"                                  # sitting in a romper, its soles to us
+  @stand
+  with skin skin2, cloth sky, hairs hair_brown
+  arm: limb 17,-40,12 31,-27,10 cloth mirror
+  hand: oval 6 skin at 33,-23 mirror
+  body: blob 0,-50 17,-46 24,-20 18,-2 both cloth
+  button: oval 1.8 white x 3 at 0,-38+i*11
+  leg: limb 12,-9,15 34,-6,14 cloth mirror
+  foot: oval 7,9 skin at 41,-8 mirror
+  head: head at 0,-45 size 1.35
+    skull: oval 20,21.5 skin at 0,-23
+  hair: hair-wisp hairs at 0,-45 size 1.35
+newborn : group "Newborn baby"
+  swaddle: swaddle turn 72
+gentleman : person "Gentleman"
+  cloth black lower grey-40 hairs hair_grey
+  top: jacket cloth white crimson
+  beard: moustache hairs
+  hat: brimmed-hat black grey high 30
+  arm-r raise 14 bend -14
+    hand.held: walking-stick black at -20,37 size 0.417 level behind
+lady : person "Lady"
+  cloth wine hairs hair_red
+  hair: hair-bun hairs
+  legs: gown cloth
+  top: dress cloth
+  necklace: line -8,-146 0,-138 8,-146 white 2.6
+  arm-l over top raise 20 bend 80
+    hand.bag: handbag at -29,-8.6 turn 180 size 0.208 level
+pregnant-woman : person "Pregnant woman"
+  cloth teal hairs hair_brown
+  hair: hair-bob hairs
+  legs: skirt cloth len 56
+  top: dress cloth
+  belly: oval 25,24 cloth at 0,-104 shaded 14
+  arm-l over belly raise 22 bend 66
+  arm-r over belly raise 34 bend 100
+scout : child "Scout"
+  cloth khaki lower khaki-35 shoes brown hairs hair_blond
+  scarf: poly 0,-124 12,-147 0,-138 both green
+  knot: oval 3 brown at 0,-126
+  badge: oval 3.6 red at 13,-122 thick 1.2
+  hat: brimmed-hat khaki-20 brown 27 16
+  arm-r raise 20 bend -30
+    hand.held: staff up 60 down 78 at 0,5 level behind
+strongman : person "Strongman"
+  girth 1.25 skin skin3 cloth red lower red hairs hair_black
+  legs: trousers red
+  top: shirt red girth open skin
+  mark spots gold 4 3 on top.body
+  beard: moustache hairs size 1.3 by 0,5
+  arm-l raise 164 bend 6 wide 20 sleeve skin3
+  arm-r raise 164 bend 6 wide 20 sleeve skin3
+  bar: line -85,-203 85,-203 iron 5 under arm-l
+  weight: oval 11,24 iron at 78,-203 mirror
+swot : child "Swot"
+  cloth white lower grey-35 hairs hair_brown
+  over: vest navy band none
+  specs: glasses
+  arm-r over over raise 24 bend 92
+  arm-l over over raise 24 bend 92
+  book: box 44,7 mix(red;teal;i*.5) x 3 at rnd(i;-2;2),-104-i*7
+widow : person "Widow"
+  cloth black lower black hairs hair_grey
+  head smile -2 worry 2
+  hair: hair-bun hairs
+  veil: veil black 60 at 0,-151
+  legs: skirt black len 66
+  top: dress black
+widower : person "Widower"
+  cloth grey-55 lower grey-55 hairs hair_grey
+  head smile -2 worry 2
+  top: jacket cloth white black
+  band: poly -34,-126 -18,-124 -19,-116 -35,-118 black
+orphan : child "Orphan"
+  cloth brown+20 lower grey-30 hairs hair_blond
+  head smile -2 worry 2
+  patch: box 11,10 olive at -9,-62 turn 8 thick 1.4
+  arm-r over top raise 20 bend 90
+  teddy: teddy at 2,-102 size .75 under arm-r
+
+# ---- the wedding
+bride : person "Bride"
+  cloth white hairs hair_brown
+  hair: hair-bun hairs
+  veil: veil white 96 at 0,-151
+  wreath: oval 2.6 rose+30 x 7 at (i-3)*5.4,-192-6*cos((i-3)*28) thick 1.2
+  legs: gown white flare 44
+  top: dress white
+  arm-l over top raise 18 bend 80
+  arm-r over top raise 18 bend 80
+  bouquet: bouquet at 0,-100
+groom : person "Bridegroom"
+  cloth black lower black hairs hair_black skin skin3
+  top: jacket black white silver_grey
+  flower: oval 3.6 white at 13,-131 scallop 1,6 thick 1.2
+bridesmaid : person "Bridesmaid"
+  cloth lilac hairs hair_black skin skin4
+  hair: hair-bob hairs
+  legs: gown lilac
+  top: dress lilac
+  arm-r over top raise 18 bend 92
+  bouquet: bouquet violet white at 6,-106 size .8 under arm-r
+wedding : group "Wedding"
+  @stand
+  groom: groom at -36,0
+    arm-r raise 14 bend 4
+  bride: bride at 36,0
+couple : group "Couple"                        # hand in hand
+  @stand
+  heart: heart r 14 at 0,-214
+  him: man at -35,0
+    arm-r raise 14 bend 0
+  her: woman at 35,0
+    arm-l raise 14 bend 0
+
+# ---- several
+parents : group "Parents"
+  @stand
+  father: man at -40,0
+  mother: woman at 40,0
+    skin skin2 hairs hair_brown
+  child: toddler at 0,0
+    arm-l raise 140
+    arm-r raise 140
+family : group "Family"
+  @stand
+  father: man at -40,0
+  mother: woman at 32,0
+    skin skin2 hairs hair_red
+  son: boy at -78,8
+  daughter: girl at 76,8
+    hairs hair_red
+    hair: hair-tails hairs
+  baby: baby at -2,12 size .5
+grandparents : group "Grandparents"
+  @stand
+  grandfather: grandpa at -36,0
+    arm-l raise 14 bend -14
+    arm-r raise 14 bend 0
+      hand.held: none
+  grandmother: grandma at 36,0
+siblings : group "Siblings"
+  @stand
+  brother: boy at -26,0
+    arm-r raise 14 bend 0
+  sister: girl at 26,0
+    hairs hair_brown
+    hair: hair-tails hairs
+    arm-l raise 14 bend 0
+brother : siblings "Brother"
+  @show brother
+sister : siblings "Sister"
+  @show sister
+twins : group "Twins"
+  @stand
+  twin: girl cloth sky x 2 at -26+i*52,0
+    hairs hair_red
+    hair: hair-tails hairs yellow
+    legs: skirt cloth
+father : group "Father"
+  @stand
+  man: man at -20,0
+    beard: beard hair_brown 8
+    arm-r raise 18 bend 0
+  child: girl at 64,0 size .62
+    arm-l raise 104 bend 0
+mother : woman "Mother"
+  skin skin2 hairs hair_brown cloth sky-20
+  arm-r over top raise 24 bend 78
+  arm-l over top raise 30 bend 88
+  baby: swaddle at 4,-116 size .95 turn -14 under arm-l
+babysitter : group "Babysitter"
+  @stand
+  sitter: young-man at -20,0
+    skin skin4 cloth green
+    arm-r raise 18 bend 0
+  child: toddler at 26,0
+    arm-l raise 145 bend 0
+    arm-r raise 20 bend 0
+      hand.held: teddy at 2,30 size .6 level
+friends : group "Friends"                            # an arm round the other's shoulders
+  @stand
+  two: man at 27,0
+    hairs hair_blond cloth green
+    head smile 2
+    arm-l raise 88 bend 0
+  one: man at -27,0
+    skin skin4 hairs hair_black cloth orange
+    head smile 2
+    arm-l raise 140 bend -10
+  hand: hand skin2 at -38,-146 turn 62
+girlfriends : friends "Women friends"
+  two: woman at 27,0
+    skin skin2 cloth teal hairs hair_red
+    hair: hair-bob hairs
+    arm-l raise 88 bend 0
+  one: woman at -27,0
+    skin skin5 cloth yellow hairs hair_black
+    hair: hair-curly hairs
+    arm-l raise 140 bend -10
+
+# ---- relatives, on a family tree: the golden one is oneself
+uncle : kin-up "Uncle"
+  @show uncle me
+aunt : kin-up "Aunt"
+  @show aunt me
+cousin : kin-up "Cousin (boy)"
+  @show cousin-boy me
+cousin-girl : kin-up "Cousin (girl)"
+  @show cousin-girl me
+nephew : kin-side "Nephew"
+  @show nephew me
+niece : kin-side "Niece"
+  @show niece me
+brother-in-law : kin-side "Brother-in-law"
+  @show brother-in-law me
+sister-in-law : kin-side "Sister-in-law"
+  @show sister-in-law me
+father-in-law : kin-down "Father-in-law"
+  @show father-in-law me
+mother-in-law : kin-down "Mother-in-law"
+  @show mother-in-law me
+parents-in-law : kin-down "Parents-in-law"
+  @show father-in-law mother-in-law me
+son : kin-down "Son"
+  @show son me
+daughter : kin-down "Daughter"
+  @show daughter me
+son-in-law : kin-down "Son-in-law"
+  @show son-in-law me
+daughter-in-law : kin-down "Daughter-in-law"
+  @show daughter-in-law me
+grandson : kin-down "Grandson"
+  @show grandson me
+granddaughter : kin-down "Granddaughter"
+  @show granddaughter me
+great-grandfather : kin-line "Great-grandfather"
+  @show great-grandfather me
+great-grandmother : kin-line "Great-grandmother"
+  @show great-grandmother me
+ancestors : kin-line "Ancestors"
+  @show great-grandfather great-grandmother grandfather grandmother me
+relatives : kin-up "Relatives"
+
+# ---- together
+kiss : group "Kiss"
+  @stand
+  heart: heart r 11 at 0,-220
+  her: person-side at 22,0 flip
+    cloth rose lower rose-20 hairs hair_red
+    trunk.top: skirt-side len 40
+    trunk.head
+      hair: hair-side-long hairs
+      shut 1
+    leg-far shorts 30 lower skin2
+    leg-near shorts 30 lower skin2
+    trunk.arm-near raise 50 bend 50
+  him: person-side at -22,0
+    cloth navy lower grey-30 hairs hair_black
+    trunk.head shut 1
+    trunk.arm-near raise 42 bend 20
+hug : group "Hug"
+  @stand
+  one: person-side at -13,0
+    cloth orange hairs hair_brown lean 3
+    trunk.head shut 1
+    trunk.arm-near raise 44 bend 0
+  two: person-side at 15,0 flip behind
+    cloth violet skin skin4 hairs hair_black lean 3
+    trunk.head shut 1
+    trunk.arm-near raise 44 bend 0
+    trunk.arm-far raise 62 bend 0
+handshake : group "Handshake"
+  @stand
+  one: person-side at -47,0
+    cloth navy lower navy hairs hair_grey
+    trunk.arm-near raise 32 bend 42
+  two: person-side at 47,0 flip
+    cloth teal lower grey-35 skin skin5 hairs hair_black
+    trunk.arm-near raise 32 bend 42
+proposal : group "Engagement"
+  @stand
+  heart: heart r 11 at -4,-190
+  her: person-side at 48,0 flip
+    cloth yellow hairs hair_brown lower skin2
+    trunk.top: skirt-side len 44
+    trunk.head.hair: hair-side-long hairs
+    trunk.arm-near raise 42 bend 116
+  him: person-side at -40,42
+    cloth navy lower navy hairs hair_black skin skin3
+    leg-near raise 88 bend 88
+    leg-far raise -4 bend 84
+    trunk.arm-near raise 62 bend 42
+      hand.held: ring-box at 0,8 turn -104
+ring-box : group                                     # open, a ring in it
+  lid: box 16,10 crimson at -2,-13 round 2
+  ring: ring 5,3.4 gold at -2,-9 thick 1.4
+  stone: star 3.4 4 .5 sky+40 at -2,-15 thick 1.2
+  box: box 18,9 crimson-10 at -2,-2 round 2
+quarrel : group "Quarrel"
+  @stand
+  bolt: poly 4,-205 -8,-180 1,-182 -4,-162 10,-188 1,-186 9,-205 amber
+  one: person-side at -46,0
+    cloth red hairs hair_brown lean 6
+    trunk.head gape 7
+      brow: line 10,-32 13,-30 17,-27 hair_brown-15 2
+    trunk.arm-near raise 28 bend 112
+    trunk.arm-far raise -30 bend 100
+  two: person-side at 46,0 flip
+    cloth green skin skin4 hairs hair_black lean 6
+    trunk.head gape 7
+      hair: hair-side-bun hairs
+      brow: line 10,-32 13,-30 17,-27 hair_black 2
+    trunk.arm-near raise 28 bend 112
+    trunk.arm-far raise -30 bend 100
+caress : group "Caress"                              # a mother's hand on a child's hair
+  @stand
+  child: person-side at 26,0 flip size .62
+    cloth yellow hairs hair_blond
+    trunk.head shut 1
+  mother: person-side at -34,0
+    cloth teal hairs hair_brown lean 5
+    trunk.head.hair: hair-side-bun hairs
+    trunk.arm-near raise 74 bend 14
+greeting : young-man "Greeting"
+  arm-r raise 128 bend -20
+farewell : group "Farewell"                          # one walks off with a suitcase and waves back
+  @stand
+  stays: person at -52,0
+    cloth lilac hairs hair_grey
+    hair: hair-bun hairs
+    legs: skirt lilac-30 len 56
+    arm-l raise 128 bend -20
+  goes: person-side at 48,0
+    cloth orange hairs hair_brown
+    leg-near raise 22 bend 4
+    leg-far raise -20 bend 14
+    trunk.arm-far raise 20 bend 0
+      hand.held: briefcase at 12.2,42 turn -20 size 0.256
+    trunk.arm-near raise -125 bend 0
+visit : group "Visit"                                # at the open door: the host, and a guest with flowers
+  @stand
+  wall: box 170,250 plaster at -40,-125
+  doorway: box 92,226 dusk+45 at -48,-113
+  leaf: poly -94,-226 -122,-238 -122,8 -94,0 oak
+  knob: oval 4 brass at -116,-108
+  step: box 190,10 stone at -30,1
+  host: person at -48,-4
+    cloth green lower denim hairs hair_red
+    beard: beard hairs 6
+    head smile 2
+    arm-r raise 62 bend -20
+    arm-l raise 40 bend -20
+  guest: person-side at 62,6 flip
+    cloth amber hairs hair_black skin skin4 lower navy
+    trunk.head.hair: hair-side-bun hairs
+    trunk.arm-near raise 35 bend 60
+      hand.held: bouquet at 0,6 level turn -10
+host : visit "Host"
+  @show host
+guest : visit "Guest"
+  @show guest
+neighbours : group "Neighbours"                      # across the garden fence
+  @stand
+  one: woman at -52,0
+    cloth green
+    arm-l raise 128 bend -10
+  two: grandpa at 52,0
+    arm-l raise 45 bend 30
+  fence: group at 0,0
+    rail: box 200,8 white at 0,-68+i*42 x 2
+    pale: poly -7,0 -7,-78 0,-88 7,-78 7,0 white x 9 at (i-4)*23,0
+party-hat : group
+  with color teal
+  cone: poly 0,-82 15,-42 both color
+    mark bands yellow 4
+  pom: oval 4 red at 0,-82 scallop 1.5,6
+party : group "Party"
+  @stand
+  balloon: balloon len 70 color mix(red;yellow;i*.5) x 3 at -86+i*8,-150 turn (i-1)*16 behind
+  one: woman at -54,0
+    cloth magenta hairs hair_black
+    head smile 2
+    hat: party-hat teal
+    arm-l raise 130 bend 10
+  two: young-man at 0,0
+    hair: hair-short hairs
+    hat: party-hat yellow-10
+    arm-r over top raise 30 bend 95
+      hand.held: glass-wine full 70 at 6.3,8.9 size 0.217 level
+  three: man at 54,0
+    head smile 2
+    cloth green skin skin1 hairs hair_red
+    hat: party-hat violet
+    arm-r raise 130 bend 10
+  confetti: box 5,3 mix(red;yellow;rnd(i)) x 14 at -70+rnd(i+3)*170,-250+rnd(i+8)*46 turn i*50 thick .8
+messenger : person-side "Messenger"
+  cloth red lower khaki shoes brown hairs hair_brown lean 14
+  leg-near raise 48 bend 62
+  leg-far raise -30 bend 58
+  trunk
+    hat: cap-side navy at 1,-58
+    strap: line -10,-50 11,-10 brown 3.4 under arm-near
+    bag: box 24,20 leather at -10,-4 round 3 under arm-near
+    arm-near raise 62 bend 24
+      hand.held: letter-mail at 2,12 turn -80 size 0.231
+        seal: oval 10 red
+    arm-far raise -40 bend 60
+innkeeper : person "Innkeeper"
+  girth 1.25 cloth white lower brown hairs hair_red skin skin1
+  hair: hair-bald hairs
+  beard: moustache hairs
+  over: apron forest 1 1.25
+  arm-r raise 55 bend -60
+    hand.held: beer-mug at -17.9,11.1 size 1.1 level flip
+dandy : person "Dandy"
+  cloth violet lower grey+10 hairs hair_black skin skin2
+  top: jacket cloth white magenta
+  beard: moustache hairs
+  specs: monocle
+  hat: brimmed-hat violet-30 gold 26 30
+  flower: oval 4 pink at 14,-131 scallop 1,6 thick 1.2
+  arm-r raise 14 bend -14
+    hand.held: walking-stick black at -20,37 size 0.417 level behind
+volunteer : person "Volunteer"
+  cloth white lower denim hairs hair_brown skin skin3
+  hair: hair-bob hairs
+  over: vest red band none
+  heart: heart white 5 at 12,-124
+  arm-r raise 128 bend -10
+
+# ---- many: heads and shoulders in rows, each its own colours
+crowd : group "Crowd"
+  person: crowd-head n0 i at (mod(i;5)-2)*52+odd(floor(i/5))*26-13,floor(i/5)*40 x 15
+
+queue : group "Queue"                                # waiting before a ticket window
+  @stand
+  booth: group at 118,0
+    wall: box 74,190 brick+10 at 8,-95 shaded
+    roof: poly -40,-190 56,-190 50,-214 -30,-214 brick-16
+    sign: box 58,20 cream at 8,-172 round 2
+    sign-line: text "1 2 3" 11 ink bold at 8,-172
+    window: box 46,56 sky+30 at 6,-122
+    clerk: oval 11,13 skin3 at 6,-122
+    clerk-hair: sector 11.6 200 170 hair_black at 6,-123
+    clerk-chest: blob 0,-108 14,-104 18,-94! both navy at 6,0
+    sill: box 60,9 oak at 2,-90 round 2
+  person: person-side x 4 at 46-i*52,0
+    cloth pick(i;crimson;amber;teal;violet) lower pick(i;navy;brown;denim;navy) hairs pick(i;hair_black;hair_blond;hair_brown;hair_red) skin pick(i;skin4;skin1;skin3;skin2)
+    leg-near raise 2 bend 0
+    leg-far raise -4 bend 0
+    trunk.arm-near raise 10 bend 24
+    trunk.arm-far raise 6 bend 10
+ring-of-people : group "Circle of people"            # seen from above, hand in hand
+  person: from-above around 10 by 80,0
+    cloth mix(red;teal;t) hairs mix(hair_black;hair_blond;odd(i)*.8)
+from-above : group
+  with cloth blue, hairs hair_brown, skin skin2
+  arm: limb 0,14,10 -4,27,8 cloth
+  arm: limb 0,-14,10 -4,-27,8 cloth
+  hand: oval 4 skin at -5,-27
+  chest: oval 9,20 cloth
+  head: oval 10 hairs at -1,0
+  nose: oval 2 skin at -11,0 behind
+cheering : group "Cheering"
+  @stand
+  back: crowd-head n0 i+4 x 6 at (i-2.5)*48,-176
+  one: young-man at -56,0
+    head.mouth: laugh at 0,-14
+    arm-l raise 150 bend 10
+    arm-r raise 160 bend -10
+  two: woman at 0,0
+    head.mouth: laugh at 0,-14
+    arm-l raise 160 bend -10
+    arm-r raise 150 bend 10
+  three: man at 56,0
+    cloth green hairs hair_red skin skin1
+    head.mouth: laugh at 0,-14
+    arm-l raise 160 bend -10
+    arm-r raise 150 bend 10
+blind-person : person-side "Blindness"               # feels the way with the white cane
+  cloth teal lower grey-30 hairs hair_grey skin skin2
+  leg-near raise 18 bend 4
+  leg-far raise -14 bend 10
+  trunk
+    glasses: blob 8,-28! 18,-28! 17,-20 9,-20 black at 1,-58
+    side: line -1,-26 9,-27 black 1.8 at 1,-58
+    arm-near raise 44 bend 22
+  cane: limb 49,-107,4 92,-2,3 white
+  tip: limb 86,-17,3.4 92,-2,3 red
+miser : person "Miser"                               # hugs his money
+  cloth brown-10 lower grey-40 hairs hair_grey skin skin1
+  hair: hair-bald hairs
+  specs: glasses
+  head smile 2 worry -3
+  sack: loot at 0,-88 size .62
+  arm-l over sack raise 40 bend 92
+  arm-r over sack raise 40 bend 92
+explorer : missionary "Explorer"                     # a map, field glasses round the neck
+  skin skin3 hairs hair_brown
+  cloth khaki lower khaki-14
+  cross: none
+  strap: line -9,-146 0,-118 9,-146 brown 2.4
+  glasses: box 9,13 black at 6,-112 mirror round 2
+  beard: beard hairs 4
+  arm-r raise 34 bend -100
+    hand.held: map-sheet at 0,10 level size 1.3
+observer : person "Observer"
+  cloth sky lower khaki shoes brown hairs hair_brown skin skin4
+  specs: field-glasses
+  hat: brimmed-hat khaki brown
+  arm-l over hat raise 110 bend -125
+  arm-r over hat raise 110 bend -125
+relaxation : scene "Relaxation"                      # in a hammock between two trees
+  sun: sun at -20,-66 size .8
+  tree: tree-round at 98,64 size 1.9
+  tree: tree-round at -98,64 size 1.9
+  man: group at 0,34 turn -78
+    body: person at 0,62 size .66
+      cloth orange lower navy hairs hair_brown
+      specs: sunglasses by 0,1.5 size 1
+      arm-l raise 140 bend 100
+      arm-r raise 140 bend 100
+  net: blob -92,6! -40,42 10,48 92,6! 44,66 0,74 -44,66 cream
+    mark weave: mesh cream-35 12
+  rope: line -92,6 -98,0 cream 3 mirror
+eldest : group "Eldest"                              # of three children
+  @stand
+  @show eldest
+  eldest: boy at -50,0 size .84
+    cloth green
+  middle: girl at 4,0 size .64
+  youngest: toddler at 48,0 size .42
+loneliness : group "Loneliness"                      # alone at the end of a long bench under a bare tree
+  @stand
+  tree: tree-bare at 74,-4 size 1.9
+  back: box 190,12 walnut at 0,-74+i*17 x 2
+  one: person-side at -56,44
+    cloth slate lower grey-40 hairs hair_brown lean 10
+    leg-far raise 84 bend 84
+    leg-near raise 86 bend 84
+    trunk
+      head turn 18
+      arm-near raise 34 bend 40
+  seat: box 194,9 walnut+10 at 0,-36 under one
+  leg: box 8,34 iron at 78,-16 mirror under one
+single-file : group "Single file"                    # one behind another
+  @stand
+  person: person-side x 4 at (i-1.5)*56,0
+    cloth mix(amber;teal;t) lower mix(navy;brown;odd(i)) hairs mix(hair_blond;hair_black;t) skin mix(skin1;skin4;rnd(i))
+    leg-near raise 20 bend 4
+    leg-far raise -18 bend 14
+    trunk.arm-near raise -20
+    trunk.arm-far raise 24

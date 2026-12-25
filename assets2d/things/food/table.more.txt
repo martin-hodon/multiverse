@@ -1,0 +1,81 @@
+# EATING AND COOKING: tables, people, tools
+menu-card : group "Menu"
+  card: box 112,150 crimson-6 round 4 turn -4
+  page: box 98,136 paper turn -4
+  word: text "MENU" 20 crimson bold at -4,-48 turn -4
+  line: line -38,0 (18-mod(i;3)*10),0 ink+20 3 x 6 at 2,-24+i*15 turn -4
+  price: line 0,0 12,0 crimson 3 x 6 at 36,-26+i*15 turn -4
+  fork: fork-flat at -84,48 size 1
+  knife: knife-flat at 86,48 size 1
+recipe-card : group "Recipe"
+  card: box 150,112 paper round 4 turn -3
+    mark band: box 170,24 red at 0,-46
+  egg: group at -46,-6
+    white: oval 14,17 cream shaded
+  milk: fruit-round at -44,30 size .4
+  line: line -8,0 (52-mod(i;3)*14),0 ink+20 3 x 6 at 0,-22+i*13 turn -3
+  spoon: spoon-flat at 88,64 turn 18 size 1.1
+ingredients : group "Ingredients"
+  flour: packet paper amber w 48 high 70 at -52,30
+  milk: bottle white cream blue w 22 at 6,24 size .62
+  egg: oval 12,15 cream+10 x 2 at 38+i*22,18-i*3 shaded
+  butter: group at -20,48
+    side: box 44,17 butter round 2 at 0,2
+    top: poly -22,-6 22,-6 30,-15 -14,-15 butter+20 round 2
+  tomato: oval 14,12 red at 34,48 shaded shine
+  carrot: carrot-one at 72,46 size .42 turn 40
+mixture : group "Mixture"
+  bowl: bowl-served sky dough at 0,20
+    content
+      mark swirl: line -46,0 -20,-9 12,-8 34,2 10,9 -14,5 0,0 dough-14 3
+  whisk: whisk at 49,-44 turn 24 size 0.658 under bowl.foot
+food-prep : group "Preparation"
+  board: board-wood at 0,30
+  carrot: limb -64,16,20 -20,18,24 orange shaded
+  slice: oval 9,11 orange+10 x 5 at 2+i*13,20+odd(i)*6
+    mark core: oval 3.4,4.4 orange+34
+  leaf: leaf 30,8 leaf x 3 at -64,16 turn 160+i*20
+  knife: kitchen-knife at 10.8,9.9 turn -62 size 0.708
+brine : jar "Brine"
+  fill sky+24
+  lid: none
+  mark dill: line 0,0 10,-14 leaf 2.6 x 6 at -20+mod(i;3)*18,-10-floor(i/3)*38 on body
+  mark pepper: oval 4 black x 6 at -26+i*10,-14-odd(i)*30 on body
+  mark cucumber: limb -26,-14,14 -10,-20,16 24,-60,13 olive+6 on body
+  hand: spoon-heap at -62,-120 turn 20
+tablespoon : group "Tablespoon"
+  spoon: spoon-heap at 0,0 size 2.4
+lid : group "Lid"
+  dome: blob -70,16! -58,-12 -30,-26 0,-30 30,-26 58,-12 70,16! 0,24 steel shaded
+  rim: box 148,9 steel-14 round 4 at 0,18
+  knob: blob -14,-40 0,-48 14,-40 6,-28! -6,-28! black+14
+cork : group "Corks"
+  cork: cork-one at -34,10 turn -20
+  cork: cork-one at 36,-6 turn 70
+cork-one : group
+  body: box 44,72 tan round 5 shaded
+    mark pore: speckle brown 26 2
+  end: oval 22,7 tan+16 at 0,-35
+paper-cup : group "Paper cup"
+  body: poly 34,-44 24,56 both red round 3 shaded
+    mark dot: oval 5 white x 12 at -24+mod(i;4)*16+odd(floor(i/4))*8,-20+floor(i/4)*26
+  hole: oval 34,9 paper-14 at 0,-44
+  rim: ring 36,33 white at 0,-44 size 1,.28
+taste : group "Taste"
+  mouth: blob -62,-20 -30,-36 0,-28 30,-36 62,-20 40,4 0,12 -40,4 rose-6
+    mark inside: blob -46,-18 0,-14 46,-18 30,0 -30,0 crimson-40
+    mark teeth: box 66,9 white at 0,-18 round 3
+  tongue: blob -26,-10! -30,26 -16,54 0,60 16,54 30,26 26,-10! pink shaded
+    mark line: line 0,-6 0,40 rose 3
+  spot: oval 5.5 mix(yellow;red;i/4) x 5 at -52+i*26,-62-sin(i*45)*14 shine
+  sweet: candy-one at 62,40 size .5
+  lemon: citrus-half rind yellow pulp yellow+20 at -62,40 size .5
+acid : group "Acid"
+  lemon: citrus-half rind yellow pulp yellow+20 at -44,-26 size 1.1
+  glass: blob 18,-64! 18,30 34,48 50,30 50,-64! ice fade .9
+    mark liquid: box 60,70 lime at 34,20
+    mark bubble: oval 3 white x 5 at 26+odd(i)*14,34-i*10
+  lip: box 42,8 ice+10 round 4 at 34,-66
+  sign: group at -40,48
+    tri: poly 0,-26 28,22 -28,22 yellow round 4
+    mark-say: text "!" 28 ink bold at 0,6

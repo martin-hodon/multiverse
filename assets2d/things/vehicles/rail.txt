@@ -1,0 +1,303 @@
+# ON RAILS AND CABLES, facing right. Kinds: wagon, wagon-roofed, fast-train, steam-engine, bogie, rails-side, wire-over
+
+# ---- engines
+steam-locomotive : steam-engine "Steam locomotive"
+  @3d items/modern/rail/steam-locomotive
+wild-west-locomotive : steam-engine "Wild West locomotive"
+  color red
+  boiler navy+10
+  funnel: poly 6,0 6,-26 15,-48 13,-54 both iron
+  collar: box 16,6 brass at 90,-90
+  coal: log-end r 7 x 5 at -96+i*11,-70-odd(i)*3
+  catcher: poly 96,-26 104,-26 122,0 92,0 red
+    mark bar: line 98+i*2,-30 92+i*7,4 red-24 2 x 5
+  lamp: poly 98,-86 110,-92 110,-74 98,-80 brass at 0,0
+  second-dome: blob 8,0! 8,-12 0,-16 both brass at 64,-73
+streamliner-steam : steam-engine "Streamlined steam locomotive"
+  color blue-6
+  no boiler smokebox funnel dome whistle cab roof frame lamp cylinder
+  tender: blob -104,-24! -104,-92 -44,-94! -44,-24! color at 0,0
+    mark line: box 120,5 silver at -70,-50
+  coal: none
+  body: blob -40,-30! -40,-96! 20,-94 66,-80 100,-40 104,-26! 60,-28 color under rod
+    mark line: limb -50,-50 50,-50 110,-34 silver 5
+  pane at -24,-78 over body
+  door: line 20,-92 26,-52 color-24 2
+early-steam-locomotive : group "Early steam locomotive"
+  rails: rails-side
+  cart: box 58,9 oak at -72,-26
+  cask: box 42,50 oak round 9 at -72,-56 shaded
+    mark hoop: bands iron 3 .2
+  cart-wheel: spoked r 12 n 8 wood yellow at -72,-12 mirror size 1 by 0,0
+  cart-wheel2: spoked r 12 n 8 wood yellow at -90,-12
+  cart-wheel3: spoked r 12 n 8 wood yellow at -54,-12
+  boiler: box 84,38 yellow round 5 at 28,-56 shaded
+    mark hoop: stripes black 4 .1
+  firebox: blob -18,-34! -20,-70 -8,-80 2,-76! 2,-34! copper
+  funnel: limb 74,-44,14 74,-138,12 black flat
+  crown: poly 14,-150 8,-136 both black teeth 2,8 at 74,0
+  back-wheel: spoked r 15 n 8 wood yellow at -10,-15
+  wheel: spoked r 28 n 14 wood yellow at 58,-28
+  barrel: limb 2,-78 34,-52 amber 14 flat
+  rod: limb 34,-52 58,-34 steel 5
+diesel-locomotive : wagon "Diesel locomotive"
+  @3d items/modern/rail/diesel-locomotive
+  color crimson
+  bogie hub iron
+  no body
+  hood: box 104,48 color round 3 at -36,-54
+    mark vent: box 16,28 color-20 x 5 at -40+i*20,-4 edge none
+  cab: box 38,68 color round 3 at 36,-64
+  nose: box 34,36 color round 3 at 72,-48
+  pane: box 13,26 glass round 2 x 2 at 27+i*17,-80
+    mark glare white soft .25
+  stripe: box 176,7 cream at 0,-38
+  roof-box: box 9,6 iron x 3 at -74+i*24,-81
+  tank: box 50,14 black round 3 at 0,-14
+  lamp: oval 4 lemon at 88,-52
+  plough: poly 86,-22 100,-22 106,-4 90,-4 black
+electric-locomotive : wagon "Electric locomotive"
+  @3d items/modern/rail/electric-locomotive
+  color green-14
+  body
+    mark stripe: box 220,7 cream at 0,20
+  grille: box 21,26 color-24 round 2 x 4 at -38+i*25,-74
+    mark bands color+4 5 .4
+  door: box 13,44 color-14 round 2 at 64,-68 mirror
+  pane: box 15,22 glass round 2 at 82,-78 mirror
+    mark glare white soft .25
+  roof: blob 95,-96! 88,-104 0,-107 both color-20
+  bow: engine-electric at 40,-105
+  low: line -56,-108! -28,-112! -56,-116! iron 4
+  wire: wire-over at 0,-141
+  lamp: oval 4 lemon at 90,-44
+
+# ---- carriages
+passenger-carriage : wagon-roofed "Passenger carriage"
+  @3d items/modern/rail/carriage
+  color blue-6
+  roof_c cream
+  h 20
+  body
+    mark top: box 220,38 cream at 0,-20
+    mark line: box 220,3 amber at 0,2
+  door: box 15,56 cream-6 round 2 at 84,-60 mirror
+  door-pane: box 9,18 glass at 84,-74 mirror
+    mark glare white soft .25
+sleeping-car : wagon-roofed "Sleeping car"
+  color navy
+  w 13
+  body
+    mark line: box 220,2.4 gold x 2 at 0,-22+i*42
+  plate: box 50,8 gold round 2 at 0,-52
+  door: box 16,60 navy+10 round 2 at 82,-62 mirror
+  door-pane: box 9,16 glass at 82,-78 mirror
+  bunk: box 13,6 cream x 6 at (i-2.5)*18,-67 edge none
+old-carriage : wagon-roofed "Compartment carriage"
+  color rust+6
+  n 0
+  no bogie
+  wheel: spoked r 13 wood iron+10 x 3 at -62+i*62,-13 behind
+  body
+    mark planks color-16 24
+  door: box 24,56 color-6 round 3 x 5 at -72+i*36,-62
+  pane2: box 18,24 glass round 5 x 5 at -72+i*36,-74
+  slot: box 7,24 glass round 3 x 4 at -54+i*36,-74
+  board: box 170,5 oak at 0,-14
+  lamp: box 10,7 iron round 2 x 4 at -66+i*44,-111
+metro : wagon-roofed "Metro train"
+  color silver
+  roof_c silver-12
+  n 0
+  body
+    mark sill: box 220,8 grey at 0,32
+  door: box 13,60 red round 2 x 6 at -68+floor(i/2)*52+odd(i)*14,-62
+  door-pane: box 7,26 glass round 1 x 6 at -68+floor(i/2)*52+odd(i)*14,-72
+  pane2: box 17,24 glass round 4 x 3 at -86+i*52,-74
+    mark glare white soft .25
+  front: poly 74,-94 91,-94 97,-60 97,-34 84,-34 color-14 round 3
+  windscreen: poly 80,-90 89,-90 95,-60 82,-60 slate round 2
+    mark glare white soft .25
+  lamp: oval 4 lemon at 92,-46
+caboose : wagon "Caboose"
+  color red-4
+  body: box 134,56 color round 2 at 0,-58
+    mark planks color-16 18
+  roof: box 148,8 iron round 2 at 0,-89
+  lookout: box 40,24 color round 2 at 0,-104
+  cap: box 50,7 iron round 2 at 0,-118
+  pane: box 13,14 glass round 2 at 8,-104 mirror
+  pane: box 17,18 glass round 2 at 42,-66 mirror
+  door: box 18,40 color-20 round 2 at 0,-52
+  door-pane: box 10,14 glass at 0,-62
+  rail: line 70,-58! 90,-58! 90,-28! yellow 4 mirror
+  bar: line 80,-58 80,-28 yellow 3 mirror
+  lamp: oval 5 red at 90,-66
+
+# ---- goods
+box-wagon : wagon-roofed "Goods wagon"
+  @3d items/modern/rail/box-wagon
+  color rust-6
+  roof_c grey-10
+  n 0
+  bogie: wheel r 14 hub grey at 54,-14 mirror
+  body
+    mark planks color-18 20
+  door: box 62,64 color+4 round 1 at 0,-62
+    mark cross: line -30,-32 30,32 color-24 4
+    mark cross: line 30,-32 -30,32 color-24 4
+    mark frame: box 62,64 none edge color-24 thick 6
+  bar: line 38,-34 76,-34 iron 3 mirror
+  post: box 7,66 color-16 at 34,-62 mirror
+flat-wagon : wagon "Flat wagon"
+  @3d items/modern/rail/flat-wagon
+  no body
+  log: box 150,20 walnut+6 round 6 at -4+odd(floor(i/1))*6,-42-i*19 x 3
+    mark grain walnut-14 2
+  end: oval 6,10 pine at 72+odd(i)*6,-42-i*19 x 3
+  post: box 6,62 oak at 88,-60 mirror
+  strap: line -40+i*80,-32 -34+i*68,-90 steel 3 x 2
+tank-wagon : wagon "Tank wagon"
+  no body
+  saddle: poly 14,-28 9,-44 both iron at 52,0 mirror
+  tank: box 176,56 silver round 25 at 0,-66 shaded
+    mark stripe: box 200,7 orange at 0,-2
+    mark seam: line 60,-40 60,40 silver-20 2 mirror
+  hatch: box 32,9 steel round 2 at 0,-97
+  rail: line -34,-95 34,-95 iron 2.4
+  rung: line 14,-36-i*8 24,-36-i*8 iron 2.4 x 8
+  rail2: line 14,-94 14,-30 iron 2.4 x 2 step 10,0
+
+# ---- fast ones
+high-speed-train : fast-train "High-speed train"
+  body
+    mark stripe: limb -110,-32 40,-32 110,-52 crimson 22
+  bow: engine-electric at -50,-84
+  wire: wire-over at 0,-119
+bullet-train : fast-train "Bullet train"
+  windscreen at 0,0 size 1
+  body
+    mark line: limb -110,-34 20,-34 100,-16 blue+10 4
+  hood: box 26,7 white-10 round 3 at -60,-88
+maglev : fast-train "Maglev train"
+  trim teal
+  no rails bogie
+  guide: box 900,14 stone at 0,-8 beyond
+  rail: box 900,4 steel at 0,-14 beyond
+  pier: poly 9,-2 14,14 both stone-10 at 56,0 mirror behind
+  foot: box 34,7 stone at 56,16 mirror
+  body
+    mark sill: box 240,9 teal at 0,-14
+monorail : group "Monorail"
+  @stand
+  beam: box 900,24 stone at 0,-36 beyond
+  neck: poly 26,-24 12,-14 12,0 both stone-10
+  foot: box 50,8 stone at 0,0
+  body: blob -90,-26! -92,-70 -78,-104 70,-104! 92,-74 90,-26! white shaded 8
+    mark low: box 220,50 red at 0,-30
+    mark sill: box 220,12 red-16 at 0,-24
+  window: poly -84,-64 -78,-97 68,-97 84,-64 navy round 4
+    mark bar: line 0,-110 0,-60 white 6 x 4 at -48+i*34,0
+    mark glare white soft .25 size .35,1 at -34,0
+  door: line -26,-56 -26,-26 red-20 2 x 2 step 54,0
+  lamp: oval 4 lemon at 84,-54
+
+# ---- in town
+tram : wagon-roofed "Tram"
+  @3d items/modern/rail/tram
+  color blue
+  roof_c silver
+  no buffer coupling frame
+  n 0
+  body: box 188,80 color round 6 at 0,-58
+    mark top: box 220,40 silver at 0,-20
+    mark sill: box 220,9 navy at 0,38
+  bogie at 60,0 by 0,3 behind
+  glass: box 184,34 slate round 3 at 1,-76
+    mark glare white soft .25 x 3 at (i-1)*60,0 size .3,1
+  door: box 22,66 slate-10 round 2 edge navy x 3 at -54+i*54,-60
+    mark pane: box 7,54 glass-10 round 2 at 5,0 mirror
+  joint: box 6,70 slate x 2 at -28+i*56,-64
+  bow: engine-electric at 6,-108
+  wire: wire-over at 0,-145
+  lamp: oval 4.4 lemon at 89,-36
+old-tram : group "Vintage tram"
+  rails: rails-side
+  wheel: wheel r 14 at 22,-14 mirror
+  truck: box 74,7 iron at 0,-20
+  step: box 26,4 iron at 76,-16 mirror
+  dash: box 13,34 crimson round 2 at 86,-40 mirror
+  low: box 170,32 crimson round 2 at 0,-38
+    mark line: box 104,18 none edge gold thick 2
+  post: box 5,52 oak x 2 at 62+i*20,-72 mirror
+  cabin: box 110,48 cream at 0,-74
+  pane: box 17,34 glass round 6 x 5 at (i-2)*21,-72
+    mark glare white soft .25
+  roof: box 180,9 cream-8 round 4 at 0,-101
+  lantern: box 96,10 cream round 3 at 0,-110
+  skylight: box 12,4 glass x 6 at (i-2.5)*15,-110 thick 1
+  pole: line 6,-114 -52,-156 iron 4
+  wire: line -450,-156 450,-156 iron 2.4 beyond
+  lamp: oval 5 lemon at 80,-40
+horse-tram : group "Horse tram"
+  rails: rails-side
+  wheel: spoked r 15 wood oak x 2 at -84+i*44,-15
+  low: box 112,40 walnut round 2 at -62,-40
+    mark line: box 74,24 none edge gold thick 2
+  cabin: box 80,46 amber at -62,-82
+  pane: box 19,32 glass round 6 x 3 at -86+i*24,-81
+    mark glare white soft .25
+  post: box 4,42 cream at -100,-78
+  roof: box 124,9 amber+14 round 3 at -62,-108
+  lantern: box 72,9 amber round 3 at -62,-117
+  horse: equine walnut mane black at 50,-57 size .69
+  collar: limb 71,-91 80,-67 leather-20 6
+  trace: line -8,-42 46,-58 78,-70 leather-20 4
+handcar : group "Handcar"
+  rails: rails-side
+  wheel: spoked r 13 n 8 wood red at 44,-13 mirror
+  frame: box 112,9 iron at 0,-22
+  deck: box 150,9 oak at 0,-31
+  cog: cog-wheel r 15 at -22,-50
+  rod: line -22,-50 -14,-80 steel 5
+  post: poly 5,-100 12,-36 both iron
+  arm: limb -50,-86 54,-112 oak 9 flat
+  grip: limb -55,-98 -48,-72 oak 9
+  grip: limb 50,-124 57,-100 oak 9
+  pin: oval 5 steel at 0,-99
+
+# ---- up the mountain
+funicular : group "Funicular"
+  ground: poly -400,212 400,-156 400,600 -400,600 leaf+6 beyond
+  bed: limb -400,203 400,-165 gravel 14 beyond
+  sleeper: line 0,-6 5,5 walnut 5 x 40 at -330+i*17,166.8-i*7.82 beyond
+  rail: line -400,196 400,-172 steel 5 beyond
+  wheel: wheel r 10 at -54,29
+  wheel: wheel r 10 at 40,-14
+  frame: poly -82,46 62,-18 62,-28 -82,36 iron
+  car: poly -82,-20! -46,-20 -46,-37 -10,-37 -10,-54 26,-54 26,-71 62,-71 62,-24 -82,42 red
+    mark sill: line -90,42 70,-32 red-20 18
+  pane: box 24,22 glass round 2 x 4 at -64+i*36,0-i*17
+    mark glare white soft .25
+  roof: box 40,7 cream round 2 x 4 at -64+i*36,-22-i*17
+cable-car : group "Cable car"
+  cable: line -440,-146 440,-34 iron 4 beyond
+  cable: line -440,-134 440,-22 iron 2 beyond
+  carriage: box 46,13 iron round 5 at 0,-90 turn 7
+  wheel: oval 6 steel at -14+i*28,-93+i*3 x 2
+  arm: limb 6,-86 6,-62 0,-44 iron 8
+  body: blob -62,62! -70,30 -60,-42! 60,-42! 70,30 62,62! red shaded
+    mark sill: box 160,20 red-18 at 0,58
+  roof: blob 66,-40! 54,-50 0,-52 both silver
+  pane: poly 5,-30 49,-30 57,22 5,22 glass round 3 mirror
+    mark glare white soft .25
+  bar: line -54,0 54,0 red-10 3
+  door: line -28,24 -28,46 red-30 2 mirror
+chairlift : group "Chairlift"
+  cable: line -440,-139 440,-36 iron 4 beyond
+  clamp: box 20,14 iron round 4 at 0,-88 turn 7
+  arm: limb 0,-84 0,-26 -10,-16 -34,-2 -38,50 -30,58 14,58 steel 7
+  arm: limb 0,-26 46,-6 46,68 steel 7
+  rest: box 38,8 iron round 3 at 38,70
+  back: poly -34,2 -18,0 -12,48 -28,50 blue round 3
+  seat: poly -26,42 38,36 40,50 -26,56 blue round 3

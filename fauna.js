@@ -20,7 +20,9 @@ export function faunaCast(species, table, period, seed, inCatalogue = () => fals
   const cap = { ...table.cap, ...(p.cap ?? {}) }, r = rng1((seed ^ 0x5fa17a) >>> 0);
   const known = new Set(species.map((s) => s.name)), names = new Set(), missing = [], lazy = [];
   const take = (list) => { for (const nm of list) {
-    if (!known.has(nm) && !table.deep?.includes(nm)) (inCatalogue(nm) ? lazy : missing).push(nm);
+    // (a deep-time beast only the catalogue has -- the 2026-12-21 extinct ones -- is cast lazily too; one in neither is
+    //  no warning, as before: the deep list names some only species.js builds)
+    if (!known.has(nm)) { if (inCatalogue(nm)) lazy.push(nm); else if (!table.deep?.includes(nm)) missing.push(nm); }
     names.add(nm);
   } };
   take(reg.farm ?? []);

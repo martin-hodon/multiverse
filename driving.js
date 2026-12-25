@@ -17,7 +17,16 @@
 //   shines at night is drawn in the night's own glow scene (after the darkening, nightglow.js), the brake lamps' halo by
 //   day in the world's.
 //
-//   const traffic = createTraffic({ scene, glowScene, makeCar, ground, blocked, lane, parked, n, audio })
+//   THE FORKLIFT (2026-12-22, FORKLIFT): a car with a spec of its own -- 4 t, slow, gentle, and steered by its REAR
+//   wheels: the bicycle model with the steered axle behind, so it turns about its FRONT (drive) axle, whose wheels
+//   hold it sideways; its tail swings out. R / F raise and lower the forks (drive.lift +1 / -1: its `lift`, 0..1, the
+//   item's `by: "lift"` slides). PALLETS are props of their own kind (`pallet`): heavy, never toppled, met by the
+//   truck's body only behind its fork carriage (the forks slide under one); raised with one sitting on the forks --
+//   its middle between them, turned along them -- it rides on them, goes where the truck goes and as high as the
+//   forks; lowered to the ground it is set down where it is.
+//
+//   const traffic = createTraffic({ scene, glowScene, makeCar, ground, blocked, lane, parked, n, audio, extra })
+//     extra: [{ spec, x, z, yaw }] -- cars of a spec of their own standing there (the forklift in its yard)
 //     makeCar(path, seed) -> an Object3D built with its joints (architecture.js itemJointed: doors, steering)
 //     ground(x, z) -> y; blocked(x, z, y) -> true where a car cannot be (walls, trees, deep water); lane: a closed
 //     paths.js lane the traffic drives round (or null); parked: [[x, z, yaw], ...] where cars stand
@@ -47,6 +56,23 @@ export const FLEET = [
   { path: "items/modern/vehicles/taxi", mass: 1500, wheelbase: 2.85 },
   { path: "items/modern/vehicles/van", mass: 2000, wheelbase: 3.25 },
 ];
+
+// THE FORKLIFT (items/modern/machines/forklift): its spec over the car's DRIVE numbers -- `accel` m/s^2, `top` m/s
+// (and `reverseTop`), `steerMax` radians at a crawl (60 degrees, its wheels' full lock), `steerFade` (it hardly fades:
+// a forklift is slow), `pivot`: where along it (the item's x) the UNSTEERED axle is -- the front axle under the mast,
+// about which it turns (a car's pivot is its rear axle, taken as its middle: none given). `lift`: how high the forks
+// go (h, m) and how fast (rate, of the way a second); `forks`: their blades' top over the ground at lift 0 (y), how
+// far ahead of its origin they reach (x0, x1), how far ahead of it the carriage's face stands (face) -- what a pallet
+// meets; `pick`: where a pallet's middle must be to be lifted (ahead x0..x1, across within z, turned within `turn`
+// radians of the forks, either way round).
+export const FORKLIFT = {
+  path: "items/modern/machines/forklift", mass: 4000, wheelbase: 1.55, accel: 1.4, brake: 4, top: 5, reverseTop: 3,
+  steerMax: 1.05, steerFade: 40, steerRate: 2.2, pivot: .45,
+  lift: { h: 3.0, rate: .3 },
+  forks: { y: .1025, x0: .94, x1: 2.01, face: .91 },
+  pick: { x0: 1.25, x1: 1.85, z: .22, turn: .3 },
+};
+export const PALLET = { pocket: .1, r: .5, empty: 25, loaded: 400 };   // the deck's underside over its foot (where the forks lift it); its disc; kg
 
 // THE STREET'S SPOTS along a lane (a closed loop: paths.js laneFrom): where the parked cars stand, the street lamps (an
 // asphalt road's) and the loose things on the verges -- picked here, built by index.html. `free(x, z, heading, half)`: is
@@ -78,7 +104,7 @@ export function streetSpots({ lane, free, sides = [1], park = 2.85, bin = 4.05, 
 
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
-export function createTraffic({ scene, glowScene, makeCar, ground, blocked, lane = null, parked = [], n = 6, props = [], audio = () => null, busy = () => false, seed = 1 }) {
+export function createTraffic({ scene, glowScene, makeCar, ground, blocked, lane = null, parked = [], n = 6, props = [], audio = () => null, busy = () => false, seed = 1, extra = [] }) {
   const cars = [], all = [];
   let rs = seed * 7919 + 13;
   const rnd = () => ((rs = (rs * 16807) % 2147483647) / 2147483647);
@@ -88,7 +114,8 @@ export function createTraffic({ scene, glowScene, makeCar, ground, blocked, lane
     const obj = makeCar(spec.path, 1 + Math.floor(rnd() * 999));
     scene.add(obj);
     const b = obj.userData.built.bounds, L = (b.hi[0] - b.lo[0]) / 2, W = (b.hi[2] - b.lo[2]) / 2, cx = (b.hi[0] + b.lo[0]) / 2;
-    const seat = obj.userData.built.markers.find((m) => m.role === "seat" && m.at[2] < 0) ?? { at: [-.3, .6, -.37] };
+    const seats = obj.userData.built.markers.filter((m) => m.role === "seat");
+    const seat = seats.find((m) => m.at[2] < 0) ?? seats[0] ?? { at: [-.3, .6, -.37] };   // (the driver's, on the left; a forklift's one seat on its middle line)
     // its lamps: the meshes drawn in a lamp's paint (items.js roles), where they are, and a lit copy of each over it
     const lamps = { head: [], tail: [], lit: [] };
     obj.traverse((m) => {
@@ -108,7 +135,7 @@ export function createTraffic({ scene, glowScene, makeCar, ground, blocked, lane
     const c = { kind: "car", obj, spec, L, W, cx, rad: Math.hypot(L, W) + Math.abs(cx), mass: spec.mass, I: spec.mass * ((2 * L) ** 2 + (2 * W) ** 2) / 12,
       x, z, y: ground(x, z), yaw, vx: 0, vz: 0, w: 0, steer: 0, mode, s: 0, still: 0, lamps,
       lights: false, braking: false, engine: mode === "lane", seat: seat.at, dyaw: 0, pitch: 0, roll: 0, hit: 0,
-      spin: 0, wheelR: obj.userData.joints?.find((j) => j.by === "roll")?.pivot[1] ?? .32 };
+      spin: 0, wheelR: obj.userData.joints?.find((j) => j.by === "roll")?.pivot[1] ?? .32, ...(spec.lift ? { lift: 0, liftV: 0, load: null } : {}) };
     cars.push(c); all.push(c);
     return c;
   }
@@ -117,29 +144,87 @@ export function createTraffic({ scene, glowScene, makeCar, ground, blocked, lane
     c.s = i * lane.total / n; const [x, z] = lane.at(c.s); c.x = x; c.z = z; c.yaw = lane.heading(c.s);
   }
   for (const [i, [x, z, yaw]] of parked.entries()) addCar(FLEET[(i + 1) % FLEET.length], x, z, yaw, "free");
-  for (const p of props) all.push(Object.assign(p, { kind: "prop", vx: 0, vz: 0, w: 0, yaw: p.yaw ?? 0, I: p.mass * p.r * p.r / 2, down: false }));
+  for (const q of extra) addCar(q.spec, q.x, q.z, q.yaw ?? 0, "free");
+  for (const p of props) all.push(Object.assign(p, { kind: "prop", vx: 0, vz: 0, w: 0, yaw: p.yaw ?? 0, I: p.mass * p.r * p.r / 2, down: false, lift: 0 }));
 
   // ---- the forces on a free car, one step -------------------------------------------------------------------------
   function driveStep(c, dt, inp) {
-    const [fx, fz] = fwd(c), [sx, sz] = side(c);
+    const [fx, fz] = fwd(c), [sx, sz] = side(c), S = c.spec;   // (S: a spec's own numbers over DRIVE's -- the forklift's)
     let vf = c.vx * fx + c.vz * fz, vs = c.vx * sx + c.vz * sz;
     const thr = inp?.throttle ?? 0, brk = inp?.brake ?? 0, hb = !inp || inp.handbrake;
+    const accel = S.accel ?? DRIVE.accel, brake = S.brake ?? DRIVE.brake, revTop = S.reverseTop ?? DRIVE.reverseTop;
     c.braking = false;
-    if (thr && vf > -.5) vf += DRIVE.accel * thr * dt;
-    else if (thr) { vf = Math.min(0, vf + DRIVE.brake * dt); c.braking = true; }
-    if (brk && vf > .5) { vf = Math.max(0, vf - DRIVE.brake * brk * dt); c.braking = true; }
-    else if (brk) vf = Math.max(-DRIVE.reverseTop, vf - DRIVE.reverse * brk * dt);
+    if (thr && vf > -.5) vf += accel * thr * dt;
+    else if (thr) { vf = Math.min(0, vf + brake * dt); c.braking = true; }
+    if (brk && vf > .5) { vf = Math.max(0, vf - brake * brk * dt); c.braking = true; }
+    else if (brk) vf = Math.max(-revTop, vf - Math.min(DRIVE.reverse, accel * 1.5) * brk * dt);
+    if (S.top) vf = Math.min(vf, S.top);   // (a governed top speed)
     const slow = (DRIVE.drag * vf * vf + DRIVE.roll + (hb ? 6 : 0)) * dt;   // (parked or handbrake: the wheels locked)
     vf = Math.abs(vf) <= slow ? 0 : vf - Math.sign(vf) * slow;
     // downhill: the ground's fall along the car (pitch: +nose up)
     vf -= 9.81 * Math.sin(c.pitch) * dt * (hb && Math.abs(vf) < .5 ? 0 : 1);
-    vs *= Math.exp(-(hb && inp ? DRIVE.slide : DRIVE.grip) * dt);
-    // the wheel turns toward the steer asked, less at speed; the car turns by the bicycle model, the tyres pulling its turn rate to it
-    c.steer += Math.max(-DRIVE.steerRate * dt, Math.min(DRIVE.steerRate * dt, (inp?.steer ?? 0) - c.steer));
-    const delta = c.steer * DRIVE.steerMax / (1 + Math.abs(vf) / DRIVE.steerFade);
+    // the tyres pull the sideways speed to what the unsteered axle allows: none at a car's middle; for the forklift,
+    // turning about its front axle (`pivot` ahead of its origin), the origin's own share of the turn -- w x pivot to its
+    // right while it turns left (rigid2d.js: a point r ahead moves by -w r sideways): its tail swings out
+    const vsT = S.pivot !== undefined ? c.w * S.pivot : 0;
+    vs = vsT + (vs - vsT) * Math.exp(-(hb && inp ? DRIVE.slide : DRIVE.grip) * dt);
+    // the wheel turns toward the steer asked, less at speed; the car turns by the bicycle model, the tyres pulling its
+    // turn rate to it (steered at the rear the formula is the same: the turn's middle lies on the unsteered axle's line,
+    // and the steered wheels point the other way -- the item's hinge turns them so, `max` -60)
+    const rate = S.steerRate ?? DRIVE.steerRate;
+    c.steer += Math.max(-rate * dt, Math.min(rate * dt, (inp?.steer ?? 0) - c.steer));
+    const delta = c.steer * (S.steerMax ?? DRIVE.steerMax) / (1 + Math.abs(vf) / (S.steerFade ?? DRIVE.steerFade));
     const wT = vf * Math.tan(delta) / c.spec.wheelbase;
     c.w += (wT - c.w) * Math.min(1, dt * (hb && inp ? 2.5 : 9));
+    // THE FORKS: R / F move them at the spec's rate, eased in and out (a hydraulic valve opened, not a switch)
+    if (S.lift) {
+      const want = (inp?.lift ?? 0) * S.lift.rate;
+      c.liftV += Math.max(-dt * 1.2, Math.min(dt * 1.2, want - c.liftV));
+      const was = c.lift;
+      c.lift = Math.max(0, Math.min(1, c.lift + c.liftV * dt));
+      if (c.lift === 0 || c.lift === 1) c.liftV = 0;
+      forkLoad(c, c.lift - was);
+    }
     c.vx = fx * vf + sx * vs; c.vz = fz * vf + sz * vs;
+  }
+  // A PALLET ON THE FORKS: picked up as the forks rise under one sitting on them, set down once they lower it to the
+  // ground. The forks' top over the ground is forks.y + lift x lift.h; a pallet rides with its deck's underside
+  // (PALLET.pocket over its foot) on them.
+  const forkTop = (c) => c.spec.forks.y + c.lift * c.spec.lift.h;
+  function forkLoad(c, dLift) {
+    const S = c.spec, [fx, fz] = fwd(c), [sx, sz] = side(c);
+    if (c.load) {
+      const p = c.load.p;
+      p.lift = Math.max(0, forkTop(c) - PALLET.pocket);
+      if (dLift < 0 && p.lift <= .01) { p.lift = 0; p.carried = null; c.load = null; return; }   // (down on the ground: set down)
+      p.x = c.x + fx * c.load.lx + sx * c.load.lz; p.z = c.z + fz * c.load.lx + sz * c.load.lz; p.yaw = c.yaw + c.load.dyaw;
+      p.vx = p.vz = p.w = 0;
+      return;
+    }
+    if (dLift <= 0 || forkTop(c) < PALLET.pocket || forkTop(c) > PALLET.pocket + .08) return;   // (rising, just come up under a pallet's deck)
+    for (const p of all) {
+      if (!p.pallet || p.carried || p.lift > .01) continue;
+      const dx = p.x - c.x, dz = p.z - c.z, lx = dx * fx + dz * fz, lz = dx * sx + dz * sz;
+      const turn = Math.abs(Math.sin(p.yaw - c.yaw));   // (its length along the forks, either way round)
+      if (lx < S.pick.x0 || lx > S.pick.x1 || Math.abs(lz) > S.pick.z || turn > Math.sin(S.pick.turn)) continue;
+      c.load = { p, lx, lz, dyaw: p.yaw - c.yaw }; p.carried = c; p.vx = p.vz = p.w = 0;
+      p.lift = forkTop(c) - PALLET.pocket;
+      return;
+    }
+  }
+  // a pallet in front of a forklift, low enough for the forks to go under it: only the carriage's face meets it -- it is
+  // pushed ahead (never knocked aside by the forks' box) when the truck drives in further than its length allows.
+  // True: handled here, the box test passed over.
+  function forkFace(c, p) {
+    const S = c.spec, [fx, fz] = fwd(c), [sx, sz] = side(c), dx = p.x - c.x, dz = p.z - c.z, lx = dx * fx + dz * fz, lz = dx * sx + dz * sz;
+    if (lx < S.forks.face || Math.abs(lz) > .75 || forkTop(c) > PALLET.pocket + .1) return false;   // (forks up: it is a body in the way)
+    const half = Math.abs(Math.cos(p.yaw - c.yaw)) * .6 + Math.abs(Math.sin(p.yaw - c.yaw)) * .4, depth = S.forks.face + half - lx;   // (its half length along the truck)
+    if (depth > 0) {   // (shoved along by the carriage's face)
+      p.x += fx * depth; p.z += fz * depth;
+      const vf = c.vx * fx + c.vz * fz, pv = p.vx * fx + p.vz * fz;
+      if (vf > pv) { p.vx += fx * (vf - pv); p.vz += fz * (vf - pv); }
+    }
+    return true;
   }
   // a knocked prop: slides and spins to a stop
   function propStep(p, dt) {
@@ -294,11 +379,11 @@ export function createTraffic({ scene, glowScene, makeCar, ground, blocked, lane
       else if (c.mode === "remote") remoteCar(c, dt);
       else { driveStep(c, dt, c === you ? drive : null); c.thr = c === you ? drive?.throttle ?? 0 : 0; }
     }
-    for (const b of all) if (b.kind === "prop" && (b.vx || b.vz || b.w)) propStep(b, dt);
+    for (const b of all) if (b.kind === "prop" && !b.carried && (b.vx || b.vz || b.w)) propStep(b, dt);
     // move the free bodies; a car that meets the world is put back and bounced off it
     for (const b of all) {
       if (b.kind === "car" && (b.mode === "lane" || b.mode === "remote")) continue;
-      if (!b.vx && !b.vz && !b.w) continue;
+      if (b.carried || (!b.vx && !b.vz && !b.w)) continue;   // (a pallet on the forks: where the truck puts it, below)
       const ox = b.x, oz = b.z, oy = b.yaw;
       b.x += b.vx * dt; b.z += b.vz * dt; b.yaw += b.w * dt;
       if (b === you) dyawAcc += b.w * dt;
@@ -315,15 +400,18 @@ export function createTraffic({ scene, glowScene, makeCar, ground, blocked, lane
         if (b.kind === "car") { b.vx *= .85; b.vz *= .85; b.w *= .5; if (k > 2.5) { b.hit = Math.max(b.hit, k); bang(k); } }
       }
     }
+    for (const c of cars) if (c.load) forkLoad(c, 0);   // (the pallet on the forks: carried where the truck went)
     // body against body
     for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
       const a = all[i], b = all[j];
       if (a.kind === "prop" && b.kind === "prop") continue;
+      if (a.carried || b.carried) continue;   // (a pallet up on the forks: over the others' heads)
       if (Math.abs(a.x - b.x) > 9 || Math.abs(a.z - b.z) > 9) continue;
       const car = a.kind === "car" ? a : b, other = car === a ? b : a;
       // (two lane cars queued nose to tail: neither moves the other -- skipped before their boxes are built)
       if (fixed(car) && fixed(other)) continue;
       if (other.kind === "car") { const R = car.rad + other.rad, dx = car.x - other.x, dz = car.z - other.z; if (dx * dx + dz * dz > R * R) continue; }
+      if (other.pallet && car.spec.forks && forkFace(car, other)) continue;   // (a pallet ahead of a forklift: the forks slide under it)
       const hit = other.kind === "car" ? boxes(other, car) : boxDisc(car, other);   // (normal: from car toward other / from other's partner)
       if (!hit) continue;
       // the bodies apart (by their masses: a lane car stands firm until it is knocked free)
@@ -336,7 +424,7 @@ export function createTraffic({ scene, glowScene, makeCar, ground, blocked, lane
       if (car.mode === "lane" && rel > 1.2) free(car);
       if (other.mode === "lane" && rel > 1.2) free(other);
       const k = impulse(other, car, n, hit.p, other.kind === "car" ? DRIVE.e : .5, fixed(other), fixed(car));   // (a lane car: immovable, left as it is)
-      if (other.kind === "prop" && !other.down && k > DRIVE.prop.topple) { other.down = true; other.fall = Math.atan2(other.vz, other.vx); }
+      if (other.kind === "prop" && !other.down && !other.pallet && k > DRIVE.prop.topple) { other.down = true; other.fall = Math.atan2(other.vz, other.vx); }
       if (other.kind === "car" && k > 2.5) { car.hit = other.hit = k; bang(k); }
     }
   }
@@ -347,7 +435,7 @@ export function createTraffic({ scene, glowScene, makeCar, ground, blocked, lane
   //  which keeps V8's heap the larger. One whose place, heading and steering are as they were when it last came to rest
   //  stands where it stood.)
   function place(c, dt) {
-    if (c._rest && c.x === c._px && c.z === c._pz && c.yaw === c._pyaw && c.steer === c._pst) {
+    if (c._rest && c.x === c._px && c.z === c._pz && c.yaw === c._pyaw && c.steer === c._pst && c.lift === c._plift) {
       if (c.kind === "car" && c.mode === "free" && c !== you) c.still += dt;   // (as below: it stands still)
       return;
     }
@@ -367,10 +455,11 @@ export function createTraffic({ scene, glowScene, makeCar, ground, blocked, lane
     for (const a of [-1, -.5, 0, .5, 1]) for (const s of [-1, 0, 1]) lift = Math.max(lift, over(c.L * a, c.W * .8 * s, under));
     yT += Math.max(0, lift);
     c.y = yT > c.y ? yT : c.y + (yT - c.y) * Math.min(1, dt * 20);   // (up at once -- never into a rise -- down eased)
-    c._rest = Math.abs(yT - c.y) < 1e-4 && Math.hypot(c.vx, c.vz) < 1e-6; c._px = c.x; c._pz = c.z; c._pyaw = c.yaw; c._pst = c.steer;
+    c._rest = Math.abs(yT - c.y) < 1e-4 && Math.hypot(c.vx, c.vz) < 1e-6; c._px = c.x; c._pz = c.z; c._pyaw = c.yaw; c._pst = c.steer; c._plift = c.lift;
     c.obj.position.set(c.x, c.y - c.cx * tp, c.z);   // (the plane is at c.y under the footprint's middle, cx ahead of the origin)
     c.obj.quaternion.copy(_q.setFromEuler(_e.set(c.roll, c.yaw, c.pitch, "YZX")));   // (turned, then pitched, then rolled about its own length)
     c.obj.userData.setDrive?.("steer", c.steer);
+    if (c.lift !== undefined) c.obj.userData.setDrive?.("lift", c.lift);   // (the forklift's mast and forks)
     // the wheels ROLL by the way gone along the car (a half turn either way of the `roll` param: wrapped -1..1)
     c.spin -= (c.vx * fx + c.vz * fz) * dt / c.wheelR;
     c.obj.userData.setDrive?.("roll", ((c.spin / Math.PI + 1) % 2 + 2) % 2 - 1);
@@ -379,6 +468,9 @@ export function createTraffic({ scene, glowScene, makeCar, ground, blocked, lane
     }
   }
   function placeProp(p, dt) {
+    if (p.carried) {   // (on the forks: as high as they are over the ground under the truck)
+      p.obj.position.set(p.x, p.carried.y + p.lift, p.z); p.obj.rotation.set(0, p.yaw, 0); return;
+    }
     p.obj.position.set(p.x, ground(p.x, p.z) + (p.down ? p.r * .9 : 0), p.z);
     if (p.down) { p.tip = Math.min(Math.PI / 2, (p.tip ?? 0) + dt * 6); p.obj.rotation.set(0, 0, 0); p.obj.rotateY(-p.fall); p.obj.rotateZ(-p.tip); p.obj.position.y = ground(p.x, p.z) + p.r * Math.sin(p.tip); }
     else p.obj.rotation.set(0, p.yaw, 0);

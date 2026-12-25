@@ -1,0 +1,132 @@
+# DRINKS
+drink : glass "Drink"
+  drink orange  full 72
+  straw: line 4,-20 18,-118 34,-124 red 5 under rim
+  slice: citrus-half rind orange pulp orange+20 at -34,-92 size .55
+soft-drink : glass "Soft drink"
+  drink amber+10  full 74
+  mark bubble: oval 2.2 white x 12 at -22+mod(i*7;12)*4,-10-i*5 on wall
+  ice: box 17,17 ice+20 round 3 x 2 at -10+i*20,-58-i*6 turn 14+i*20 fade .56
+  straw: line 6,-20 16,-118 red 5 under rim
+apple-juice : glass "Apple juice"
+  drink honey+14  full 78
+  apple: fruit-round at 62,-26 size .72
+lemon-juice : glass "Lemon juice"
+  drink yellow+34  full 62
+  half: group at 6,-132 turn 14                      # squeezed over the glass
+    rind: sector 25 180 180 yellow
+    flesh: oval 25,7 lemon
+    mark seg: line 0,0 25,0 white 1.4 x 8 spin 45
+  drop: droplet lemon size .4 at 0,-104
+  lemon: citrus-half rind yellow pulp yellow+20 at 54,-24 size .7
+milkshake : glass-tall "Milkshake"
+  drink pink+16  full 90
+  cream: blob -26,-124 -30,-140 -14,-152 0,-166 14,-152 30,-140 26,-124 0,-120 white over rim
+  straw: line 8,-130 24,-178 red 6 under cream
+  berry: strawberry-red at -6,-160 size .5
+espresso : group "Espresso"
+  saucer: saucer size 1.1
+  cup: cup drink mahogany-20 high 40 w 30 at -2,2
+    drink
+      mark crema: ring 27,20 amber-10 size 1,.28 fade .64
+  spoon: spoon-flat at 58,-10 turn 246 size .7 over saucer
+  steam: steam at 0,-50 size .8
+cocoa : group "Cocoa"
+  mug: cup red drink chocolate high 66
+  marsh: box 13,9 white round 3 x 4 at -20+i*13,-65-odd(i)*4 turn i*25
+  bean: cocoa-bean at 60,-10
+  bean: cocoa-bean at 80,0 turn 40
+  steam: steam at -4,-80
+cocoa-bean : group
+  oval 14,9 mahogany+6 shaded
+    mark cleft: line -10,-2 0,1 10,-1 mahogany-14 1.6
+mineral-water : bottle "Mineral water"
+  glass sky+24  label white  cap blue  wrote "AQUA"  script blue  words_on 1
+  mark bubble: oval 2.6 white x 9 at -14+mod(i*5;9)*4,-20-i*13 on body
+  glass2: glass drink sky+30 full 60 at 72,0 size .9
+white-wine : group "White wine"
+  bottle: bottle olive+16 cream honey at -46,0
+  glass: glass-wine drink butter+6 at 34,0
+cider : group "Cider"
+  bottle: bottle olive cream gold at -40,0
+    label
+      mark apple: oval 11 red
+      mark leaf: leaf 10,5 leaf at 0,-11 turn -30
+  glass: glass amber+20 full 80 at 32,0
+  apple: fruit-round at 84,-20 size .56
+vodka : group "Vodka"
+  bottle: bottle ice white red wrote "VODKA" script red words_on 1 at -30,0
+  shot: glass-shot at 34,0
+glass-shot : glass
+  high 40  top 17  foot 12  drink sky+34  full 74
+whisky : group "Whisky"
+  bottle: bottle amber-6 cream black w 32 at -46,0
+  glass: glass amber full 44 high 60 at 40,0
+    ice: box 19,19 ice+20 round 3 x 2 at -9+i*18,-20-i*5 turn 10+i*22 fade .64
+rum : group "Rum"
+  bottle: bottle mahogany sand gold wrote "RUM" script mahogany words_on 1 at -40,0
+  glass: glass rust full 40 high 60 at 40,0
+  cane: limb 78,0,10 70,-60,10 64,-108,9 lime-6 under glass
+schnapps : group "Schnapps"
+  bottle: bottle ice+20 cream silver at -34,0
+    label
+      mark plum: oval 11,13 purple
+  shot: glass-shot x 2 at 22+i*38,0
+liqueur : group "Liqueur"
+  bottle: blob 9,-140! 9,-100 34,-78 40,-30 30,0! both crimson-10 shaded at -36,0
+    mark shine: line -24,-70 -28,-20 crimson+50 4 fade .49
+  stopper: blob 6,-138! 14,-152 0,-164 both gold at -36,0
+  label: oval 24,18 cream at -36,-38
+  glass: glass-wine crimson w 20 deep 32 stem 38 full 60 at 42,0
+alcohol : group "Alcohol"
+  wine: bottle bottle cream crimson at -58,0
+  spirit: bottle amber-6 cream black w 30 at 0,0 size .9
+  beer: glass amber full 84 high 84 at 58,0
+    foam: blob -32,-76 -36,-90 -18,-98 0,-94 18,-99 36,-90 32,-76 white over rim
+spirits : group "Spirits"
+  bottle: bottle ice+20 cream silver at -56,0
+  bottle: bottle amber-6 cream black w 32 at 2,0 size .92
+  bottle: bottle leaf+20 cream gold at 58,0
+  shot: glass-shot at 30,8
+cocktail : glass-cocktail "Cocktail"
+  drink orange
+  slice: citrus-half rind orange pulp orange+20 at 44,-112 size .5
+  cherry: oval 7 red at -10,-98 shine
+  stick: line -30,-124 -2,-88 oak 2.4 under cherry
+  umbrella: group at -30,-124 turn -34
+    top: sector 30 180 180 pink at 0,8
+      mark rib: line 0,8 (i-1)*18,-26 pink-24 2 x 3
+clinking : group "Toast (clinking glasses)"
+  left: glass-flute honey+16 at -44,20 turn 10
+  right: glass-flute honey+16 at 44,20 turn -10
+  spark: line 0,-10 0,-22 gold 4 x 5 at 0,-126 turn -60+i*30
+swill : group "Slops"
+  mug: cup grey drink olive-6 high 60 w 40
+  drip: limb -34,-54,8 -36,-30,9 olive-6
+  bit: box 7,5 brown x 4 at -20+i*12,-59+odd(i)*4 turn i*40 thick 1.2
+  fly: wasp-line at 44,-96
+  smell: line 0,0 7,-10 0,-20 7,-30 olive+16 3.4 x 3 at -24+i*22,-74
+wasp-line : group                                    # a fly buzzing about
+  wing: leaf 13,8 ice at 0,-2 turn -130 fade .64
+  wing: leaf 13,8 ice at 0,-2 turn -50 fade .64
+  body: oval 8,5 black+10
+  way: line -40,20 -26,4 -14,10 -10,2 grey 1.8
+mead : group "Mead"
+  bottle: bottle honey-6 cream bark at -44,0
+    label
+      mark comb: poly 11,0 5.5,9.5 -5.5,9.5 -11,0 -5.5,-9.5 5.5,-9.5 honey
+  horn: glass honey+6 full 74 high 70 at 34,0
+  dip: group at 76,0 turn 20
+    stick: line 0,-30 0,-96 oak 4
+    head: oval 13,4.6 oak x 5 at 0,-6-i*7
+yeast : group "Yeast"
+  cube: poly -44,-10 8,-10 8,34 -44,34 tan+20 round 2
+  top: poly -44,-10 8,-10 30,-30 -22,-30 tan+34 round 2
+  side: poly 8,-10 30,-30 30,14 8,34 tan+6 round 2
+  crumb: blob -9,0 -4,-8 7,-6 10,3 0,8 tan+20 x 6 at 42+mod(i;3)*17,6+floor(i/3)*17 turn i*50 size .6+odd(i)*.4
+  foil: poly -52,40 -44,4 -26,18 -12,4 8,20 24,2 36,24 32,42 silver round 2 fade .9
+fermentation : jar "Fermentation"
+  fill crimson-6
+  mark bubble: oval 3+rnd(i)*4 white x 18 at -30+mod(i*7;18)*3.6,-4-i*4.4 on body fade .36
+  lock: line 0,-118 0,-140 14,-150 26,-140 26,-128 ice-20 5
+  bubble: ring 5,3.6 ice-30 x 3 at 26+i*7,-146-i*13

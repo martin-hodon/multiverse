@@ -1,0 +1,358 @@
+# BUILDINGS, seen from the front (their right side in shade), standing on the origin: x the middle, y 0 the ground, up is minus.
+#
+#   school : building "School"   wide 180 high 80 floors 2 bays 7
+#     roof: roof-hip   door: door-double   sign: ...
+
+building : group
+  @stand
+  with wall plaster, roofs roof_tile, frames white, pane sky, wide 100, high 60, floors 1, bays 3, rise 34, bay wide/bays, storey high/floors
+  walls: box wide,high wall at 0,0-high/2
+    mark shade: box wide*.1,high*1.1 wall-14 at wide*.47,0
+  roof: roof-gable at 0,0-high
+    w wide  rise rise
+  windows: group x bays*floors at (mod(i;bays)-(bays-1)/2)*bay,0-storey*(floor(i/bays)+.56) if i-(bays-1)/2
+    window: window at 0,0 size min(bay/34;storey/40)
+  door: door at 0,0
+roof-gable : group                                   # the ridge along the front: a slope of tiles
+  with roofs roof_tile, w 100, rise 34, eaves 7
+  slope: poly w/2+eaves,2 w/2-w*.08,0-rise both roofs
+    mark tiles roofs 4 10 fade .6
+roof-front : group                                   # the gable end to the front: a triangle of wall under two slopes
+  with roofs roof_tile, wall plaster, w 100, rise 40, eaves 7
+  gable: poly 0,0-rise w/2,1 both wall
+  slope: poly 0,-5-rise w/2+eaves,eaves-4 w/2+eaves-3,eaves+4 0,4-rise both roofs
+roof-flat : group
+  with stone concrete, w 100, rise 6
+  ledge: box w+8,rise stone at 0,0-rise/2
+window : group                                       # 16 by 22, its middle at the origin
+  with frames white, pane sky, bars 1, shutters none, lintel none
+  lintel: box 24,4 lintel at 0,-15 if lintel
+  shutter: box 8,24 shutters at 14,0 mirror if shutters
+    mark bands shutters-20 6
+  frame: box 18,24 frames
+  glass: box 13,19 pane edge none
+  bar: line 0,-10 0,10 frames 1.8 if bars
+  bar: line -7,0 7,0 frames 1.8 if bars
+  sill: box 22,3.4 frames-8 at 0,13
+door : group                                         # 20 by 36, standing on the origin
+  with leaf_c oak, frames white
+  frame: box 24,40 frames at 0,-19
+  leaf: box 18,35 leaf_c at 0,-17.5
+  panel: box 11,12 leaf_c-12 at 0,-26 thick 1.2
+  panel: box 11,12 leaf_c-12 at 0,-10 thick 1.2
+  knob: oval 1.6 brass at 6,-18
+chimney : group
+  with color brick
+  stack: box 11,24 color at 0,-12
+  top: box 15,4 color-14 at 0,-24
+column : group                                       # a round shaft with its base and capital, `len` high
+  with color marble, len 60, w 9
+  shaft: poly w*.42,0-len w/2,0 both color shaded 14
+  foot: box w*1.45,4 color at 0,-2
+  cap: box w*1.5,4 color at 0,1-len
+tower : group                                        # 30 wide unless told, with battlements
+  with wall stone, w 30, len 100
+  shaft: box w,len wall at 0,0-len/2 shaded 14
+    mark bricks wall-22 len/9 1
+  crown: box w*1.24,8 wall at 0,1-len
+  merlon: box w*.2,7 wall x 4 at (i-1.5)*w*.34,0-len-6
+roof-hip : group                                     # sloping in at both ends, higher than a gable's slope
+  with roofs roof_tile, w 100, rise 34, eaves 7
+  slope: poly w/2+eaves,2 w*.2,0-rise both roofs
+    mark tiles roofs 5 12 fade .6
+roof-thatch : group
+  with straws straw, w 100, rise 44, eaves 10
+  slope: blob w/2+eaves,4! w*.36,3-rise w*.2,0-rise both straws
+    mark thatch: line 0,0 3,12 straws-25 1.4 x 40 at left+width*rnd(i+.4),top+height*(.1+rnd(i+.8)*.8)
+  ridge: box w*.7,7 straws-15 round 3 at 0,1-rise
+roof-dome : group                                    # a cupola; `lantern` its little tower on top
+  with roofs verdigris, w 60, rise 40, knob gold
+  spike: limb 0,0-rise,4 0,0-rise-20,1 knob
+  shell: blob w/2,0! w*.46,0-rise*.45 w*.24,0-rise*.88 0,0-rise both roofs shaded 14
+  rib: blob w*.17,0! w*.15,0-rise*.6 0,3-rise 0-w*.15,0-rise*.6 0-w*.17,0! none edge roofs-22 thick 1.4
+  ring: box w+6,5 stone at 0,0
+dormer : group                                       # a small window house on a slope, 26 wide, its foot at the origin
+  with roofs roof_tile, wall plaster, frames white
+  wall: box 24,22 wall at 0,-11
+  window: window at 0,-10 size .7 frames frames
+  roof: poly 0,-34 17,-20 both roofs-8
+gutter : group                                       # along the eaves, `w` wide, with its pipe down `len`
+  with color zinc, w 100, len 60
+  pipe: limb w/2-1,3 w/2-6,12 w/2-6,len color 4 flat
+  trough: box w,5 color round 2.5 at 0,1
+steps : group                                        # n steps up to a door, seen from the front; the origin on their top
+  with color stone, n 3, w 30
+  step: box w+i*8,5 color-i*4 x n step 0,5 at 0,2.5
+balcony : group                                      # `w` wide, its floor at the origin
+  with color iron, w 34, slab concrete
+  bar: line 0,-17 0,0 color 1.6 x floor(w/4) step 4,0 at 2-w/2,0
+  rail: box w,3 color at 0,-17 thick 1.4
+  floor: box w+4,4 slab at 0,1
+pediment : group                                     # a temple's gable over columns
+  with stone marble, w 60, rise 18
+  gable: poly 0,0-rise w/2+4,0 both stone
+  mark field: poly 0,6-rise w/2-7,-2 both stone-14
+portico : pediment                                   # n columns `len` high under it, standing on the origin
+  with n 4, len 50
+  floor: box w+12,5 stone-8 at 0,-2.5
+  column: column stone len len-8 x n at (i-(n-1)/2)*(w-8)/(n-1),-5
+  beam: box w+6,7 stone at 0,-1-len
+  gable at 0,-4-len
+  field at 0,-4-len
+flag : group                                         # on its pole, `len` high, blowing to the right
+  with color red, len 40
+  cloth: blob 0,0-len! 12,-3-len 24,2-len 34,-1-len! 34,16-len! 24,19-len 12,14-len 0,17-len! color
+  pole: limb 0,0 0,-3-len steel 3
+battlement : group                                   # merlons along a wall's top, `w` wide
+  with wall stone, w 60, n 5
+  ledge: box w,5 wall at 0,-2
+  merlon: box w/n*.6,9 wall x n at (i-(n-1)/2)*w/n,-8
+# HOUSES in full: a house with all its parts, one cut open, its door, its stairs
+house-full : building                                # a house with everything a house has: its parts are pictures too
+  with shut forest
+  wide 130 high 62 rise 46
+  chimney: chimney at 40,-92 behind size 1.2
+  ridge: box 122,5 roofs-14 round 2 at 0,0-high-rise
+  skylight: box 16,18 sky at 36,-88 skew -12
+  dormer: dormer at -26,-68
+  windows.window shutters shut size .95
+  gutter: gutter w 144 len 58 at 0,-61
+  foundation: box 134,8 stone at 0,-4 under door
+  steps: steps n 1 w 26 at 0,-3
+  door at 0,-3
+  canopy: poly -20,-46 20,-46 24,-39 -24,-39 roofs-8
+  lamp: oval 3 lemon at 17,-31
+house-cut : group                                    # a house cut open: attic, upper floor, ground floor, cellar
+  with roofs roof_tile
+  earth: box 220,58 soil at 0,29
+  turf: box 220,6 grass at 0,1
+  cellar: group
+    walls: box 136,44 stone at 0,23
+    mark bricks stone-20 5 on walls
+    barrel: oval 11,9 oak x 3 at -46+mod(i;2)*24+floor(i/2)*12,36-floor(i/2)*16
+    shelf: box 44,3 oak x 2 step 0,16 at 36,20
+    bottle: box 4,9 bottle x 6 step 7,0 at 19,14 thick 1
+    boiler: drawers wood red n 1 w 18 high 26 at 0,44
+  ground-floor: group
+    walls: box 136,46 cream at 0,-23
+    sofa: sofa at -36,-1 size .55
+    lamp: floor-lamp at -6,-2.4 size 0.185
+      no glow
+    kitchen: counter w 46 n 2 at 38,-1 size .8
+    pan: pan at 40,-31 size .7
+    door: door at 8,-1 size .75
+  upper-floor: group
+    walls: box 136,44 sky+18 at 0,-68
+    bed: bed at -34,-47 size .5
+    wardrobe: wardrobe at 11.8,-47 size 0.22
+    basin: basin at 50,-47 size .5
+    partition: box 7,44 brick+14 at 30,-68
+  attic: group
+    walls: poly 0,-138 72,-90 both pine
+    box: box 15,11 card x 3 at -14+i*14-floor(i/2)*22,-96-floor(i/2)*12
+    trunk: drawers n 1 w 22 high 14 at 28,-90
+    window: oval 6 sky at 0,-120
+  storey: box 140,4 walnut x 3 step 0,-45 at 0,0
+  wall: box 5,92 plaster at 70,-46 mirror
+  roof: poly 0,-146 88,-87 84,-79 0,-136 both roofs
+house-small : group                                  # a house of a village or suburb, 40 wide
+  with wall plaster, roofs roof_tile
+  chimney: box 5,12 brick at 9,-42
+  walls: box 34,22 wall at 0,-11
+  roof: poly 20,-21 12,-40 both roofs
+  door: box 7,13 walnut at 0,-6.5
+  window: box 7,7 sky at 10,-13 mirror thick 1.4
+door-full : group                                    # a front door near by: 60 wide, 120 high, on its threshold
+  with leaf_c forest, frames white, wall brick+20
+  wall: box 120,150 wall round 3 at 0,-72
+    mark bricks wall+22 12
+  jamb: box 72,132 frames at 0,-64
+  leaf: box 58,122 leaf_c at 0,-60
+  panel: box 20,34 leaf_c-12 at 14,-88 mirror thick 1.6
+  panel: box 20,38 leaf_c-12 at 14,-26 mirror thick 1.6
+  hinge: box 6,12 brass x 3 step 0,-46 at -28,-14 thick 1.6
+  letter-slot: box 22,6 brass at 0,-52 round 2
+  peephole: oval 3.6 brass at 0,-90
+    lens: oval 1.8 black edge none
+  number: box 18,14 navy round 2 at 48,-92
+    digits: text "12" 11 white bold at 0,0
+  bell: oval 3 white at 48,-66
+  handle: limb 22,-60 22,-56 11,-56 chrome 5
+  lock: oval 2.4 chrome at 22,-47
+  threshold: box 84,8 stone at 0,2
+door-double : group
+  with leaf_c oak
+  frame: box 40,44 white at 0,-22
+  leaf: box 17,38 leaf_c at 9,-19 mirror
+  pane: box 10,14 sky at 9,-27 mirror thick 1.4
+  knob: oval 1.6 brass at 3,-16 mirror
+  step: box 50,5 stone at 0,-1
+stairs : group                                       # from the side, rising to the right from the origin
+  with color stone, n 6, w 18, h 13, rail walnut, open 0
+  stringer: limb 2,-2 w*n-2,2-h*n color-14 9 flat if open
+  step: box w+2,5 color x n at i*w+w/2,2-(i+1)*h if open
+  step: box w,(i+1)*h color-i x n at i*w+w/2,0-(i+1)*h/2 if not(open)
+  baluster: line 0,0 0,-34 rail 2.4 x n at i*w+w/2,0-(i+1)*h
+  handrail: limb 0,-h-34 w*n,0-h*n-h*.5-34 rail 6
+staircase : room                                     # two flights with a landing between them
+  floor 60  paint cream
+  upper: group flip at 40,-6
+    flight: stairs n 7 w 15 h 12 color oak open 1
+  landing: box 78,8 oak-8 at 78,-10
+  post: box 7,68 oak-8 at 48,28
+  lower: stairs n 6 w 15 h 11.4 color oak open 1 at -50,64
+lift : group                                         # two steel doors, `ajar` apart, its call button beside
+  with ajar 0, metal steel
+  frame: box 76,104 metal-20 at 0,-52
+  car: box 60,94 cream at 0,-47
+  leaf: box 30-ajar,94 metal at 15+ajar/2,-47 mirror
+  display: box 24,10 coal at 0,-111 round 2
+    arrow: ngon 4 3 amber edge none at 0,.5
+  panel: box 12,22 metal at 52,-54 round 2
+    button: ngon 3.4 3 lemon at 0,-5
+    button: ngon 3.4 3 white at 0,5 flipv
+facade : building                                    # a town house's rich front: cornices, pilasters, a pediment
+  with trim white
+  wide 132 high 150 floors 3 bays 5 wall amber+16
+  roof: none
+  windows.window lintel trim
+  plinth: box 140,10 stone at 0,-5 under door
+  band: box 138,5 trim at 0,-50
+  pilaster: box 8,140 trim-4 at 62,-80 mirror
+  cornice: group
+    ledge: box 156,8 trim at 0,-156
+    lower: box 146,6 trim-6 at 0,-149
+    bracket: box 6,7 trim-10 x 9 step 16,0 at -64,-142 thick 1.4
+  gable: pediment stone trim w 60 rise 24 at 0,-160
+  door: door leaf_c forest size 1.05
+tower-far : group                                    # a high-rise in a skyline, `w` by `high`, standing on the origin
+  with color slate, w 24, high 90, pane lemon
+  body: box w,high color at 0,0-high/2 shaded 10
+  pane: box w*.14,4 mix(pane;color;rnd(i+high;0;.8)) x floor(high/10)*4-4 at (mod(i;4)-1.5)*w*.22,8-high+floor(i/4)*10 edge none
+church-small : group                                 # a village church: its nave and its spire, 100 high
+  with wall white, roofs roof_tile
+  nave: box 50,30 wall at 22,-15
+  nave-roof: poly -6,-30 50,-30 44,-50 -6,-50 roofs
+  window: poly 0,-14 4,-9 4,0 both sky x 3 step 13,0 at 10,-8 thick 1.4
+  tower: box 22,58 wall at -12,-29
+  spire: poly 0,-98 13,-57 both roofs at -12,0
+  clock: oval 5 cream at -12,-48 thick 1.4
+  door: poly 0,-18 5,-12 5,0 both walnut at -12,0
+  cross: line 0,0 0,-12 gold 2.4 at -12,-94
+  cross: line -4,-9 4,-9 gold 2.4 at -12,-94
+castle : group                                       # walls, a gatehouse and its towers; drawbridge down
+  with wall stone, roofs slate
+  keep: tower wall w 50 len 150 at 0,0
+  keep-window: poly 0,-10 4,-5 4,6 both coal x 3 step 0,-28 at 0,-76
+  back-tower: tower wall w 26 len 126 at 44,0 mirror
+  roof: poly 0,-34 21,0 both roofs at 44,-132 mirror
+  curtain: box 190,56 wall-4 at 0,-28
+    mark bricks wall-24 5
+  battlement: battlement wall-4 w 190 n 13 at 0,-56
+  tower: tower wall w 34 len 88 at 88,0 mirror
+  slit: box 4,16 coal round 2 at 88,-54 mirror
+  gatehouse: tower wall w 48 len 76 at 0,0
+  gate: blob 15,0! 15,-30 0,-46 both coal
+  portcullis: mesh-gate at 0,-22
+  drawbridge: poly 15,0 24,26 both oak
+    mark bands oak-22 4 .2
+  chain: line 15,-40 23,22 iron 2.4 mirror
+  flag: flag red len 22 at 0,-160
+castle-small : group
+  keep: box 40,34 lilac at 0,-17
+  tower: box 14,54 lilac at 24,-27 mirror
+  roof: poly 0,-26 11,0 both rose at 24,-52 mirror
+  mid: box 16,24 lilac at 0,-44
+  roof: poly 0,-28 13,0 both rose at 0,-54
+  gate: poly 0,-20 7,-13 7,0 both walnut round 3
+  window: oval 2.6,4 navy at 24,-34 mirror thick 1
+  window: oval 2.6,4 navy at 0,-44 thick 1
+  flag: poly 0,-94 14,-89 0,-84 red thick 1.4
+  pole: line 0,-94 0,-80 ink 1.6
+cathedral : group                                    # a Gothic front: two towers, a rose window, three doors
+  with wall limestone, roofs slate
+  tower: box 40,140 wall at 48,-70 mirror shaded 10
+  spire: poly 0,-66 23,0 both roofs at 48,-138 mirror
+  cross: line 0,8 0,-12 gold 3 at 48,-206 mirror
+  cross: line -5,-7 5,-7 gold 3 at 48,-206 mirror
+  belfry: poly 0,-20 6,-10 6,16 both slate-20 at 48,-112 mirror
+  lancet: poly 0,-20 5,-10 5,14 both sky-20 at 48,-66 mirror
+  nave: box 58,112 wall+6 at 0,-56
+  gable: poly 0,-150 32,-110 both wall+6
+  rose: oval 17 navy at 0,-82
+  petal: leaf 14,6 mix(red;sky;odd(i)) around 8 by 2,0 at 0,-82 edge none
+  door: poly 0,-44 13,-26 13,0 both walnut at 0,0
+  hood: poly 0,-54 18,-28 18,0 13,0 13,-27 0,-45 both wall-14
+  side-door: poly 0,-34 9,-20 9,0 both walnut at 48,0 mirror
+office-block : group                                 # a tall office house from the front, standing on the origin
+  with wall slate+18, pane sky, w 90, floors 9, high floors*20+24
+  body: box w,high wall at 0,0-high/2 shaded 10
+  pane: box w*.19,12 pane x floors*4 at (mod(i;4)-1.5)*w*.24,-38-floor(i/4)*20 thick 1.6
+  door: box w*.36,24 pane-35 at 0,-12
+  split: line 0,-24 0,0 white 2
+factory-hall : group                                 # a works with a saw-tooth roof, 150 wide, standing on the origin
+  with wall brick, n 3
+  tooth: poly -25,0 -25,-30 25,0 slate x n at -50+i*50,-50
+  pane: poly -21,-5 -21,-22 -2,-5 sky x n at -50+i*50,-50 thick 1.4
+  walls: box 150,52 wall at 0,-25 shaded 10
+  window: box 17,15 sky x 5 at -60+i*30,-34 thick 1.6
+  gate: box 34,24 blue-20 at 0,-12
+    mark bands blue+6 4 .2
+roof-tile-one : group                                # hung by its upper edge, 33 wide
+  tile: poly 16,0 16,34 0,44 both roof_tile round 5
+  mark lip: box 40,6 roof_tile+16 at 0,3
+  mark shade: box 5,60 roof_tile-14 at 13,20
+columned : building                                  # a museum, theatre, university: steps, columns, a gable
+  with wide 190, high 76, bays 5, wall limestone, n_ 6
+  roof: roof-pediment at 0,0-high w wide stone wall
+  column: column wall+20 high w 11 x n_ at (i-(n_-1)/2)*(wide-24)/(n_-1),0
+  step: box wide+16+i*14,7 wall-10-i*6 x 3 at 0,3+i*7
+roof-pediment : group
+  with stone limestone, w 190
+  gable: poly 0,-40 w/2+8,0 both stone+8
+  field: poly 0,-31 w/2-18,-5 both stone-14 thick 1.6
+  beam: box w+14,9 stone at 0,2
+city-line : group                                    # houses of a city far off, the width of a scene
+  with color slate+20
+  house: box 26,30+50*rnd(i*3+2) color x 9 at -104+i*26,-10-25*rnd(i*3+2) thick 2
+  window: box 5,6 sun+10 x 14 at -108+i*16.5,-14-14*odd(i) edge none
+fence : group                                        # n pointed pales, its middle at the origin
+  with color white, n 6, w 12
+  rail: box n*w,5 color-8 x 2 step 0,-26 at 0,-14
+  pale: poly 0,-56 3.6,-49 3.6,0 both color x n at (i-(n-1)/2)*w,0
+mesh-gate : group
+  bar: line 0,-20 0,16 steel 2 x 5 step 6,0 at -12,0
+  bar: line -14,0 14,0 steel 2 x 3 step 0,11 at 0,-10
+emblem-cleaver : group
+  blade: blob -20,-9! 6,-9! 6,9! -16,9! steel
+  grip: limb 6,-5 22,-5 walnut 6
+emblem-pretzel : group
+  ring 9,5.4 crust at 6,-2 mirror
+  limb -12,3 -4,10 6,-2 crust 4.4
+  limb 12,3 4,10 -6,-2 crust 4.4
+goods-shop : shopfront                               # a shop with a round sign: the emblem at 0,-88, the goods in the window on y -8, x -50 to 6
+  sign: none
+  windows if 0
+  disc: oval 28 trade at 0,-88
+  plate: oval 23 white at 0,-88 edge none
+shopfront : building                                 # a shop, café, inn: its window and door below, a sign over them
+  with trade red, stripe white, awn 1, board trade
+  wide 120 high 104 floors 2 bays 3 wall cream roofs slate rise 22
+  windows if floor(i/bays)
+  display: box 62,40 pane at -22,-27
+    mark glint: line -18,16 4,-16 white 3
+  display-frame: box 62,40 none edge frames-30 thick 4 at -22,-27
+  door size 1.15 leaf_c trade at 38,0
+  sign: box 104,15 board round 2 at 0,-63 if board
+  awning: group at 0,-55 if awn
+    cloth: poly 56,0 64,17 both trade scallop 0,9 if 0
+    cloth: poly 56,0 64,16 both trade
+    mark stripes stripe 6 .5
+    flounce: oval 5.4,5 mix(trade;stripe;odd(i)) x 12 at (i-5.5)*10.7,17
+trade-booth : group                                 # a stall with an awning: a table 96 wide with what lies on it, standing on the origin
+  with trade crimson
+  post: box 4,80 walnut at 42,-40 mirror
+  cloth: poly 50,-64 42,-84 both trade
+    mark stripes cream 6
+  table: box 96,26 oak at 0,-13
+    mark planks oak-20 7

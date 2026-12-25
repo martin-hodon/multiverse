@@ -1,0 +1,151 @@
+gerbera : flower "Gerbera"
+  petals rose  disc chocolate+10
+  leaf: none
+  foot-leaf: leaf-simple len 60 w 24 stalk 0 x 3 at 0,-2 turn -150+i*60
+  bloom n 20 r 36 w 9 eye 11
+  bloom.row: leaf 17,6 rose+16 blunt around 18 by 5,0 thick 1.3 under disc
+aster : flower "Aster"
+  petals violet+20  disc amber
+  bloom n 24 r 30 w 6 eye 9
+  bloom2: bloom-rays n 20 r 22 w 6 eye 7 at -36,-78
+  bloom3: bloom-rays n 20 r 20 w 6 eye 6 at 36,-86
+  stalk: line 3,-44 20,-62 36,-86 leaf-10 3.4 under stem
+  stalk: line 3,-34 -18,-54 -36,-78 leaf-10 3.4 under stem
+  leaf w 9
+chamomile : flower "Chamomile"
+  petals white  disc yellow
+  leaf: none
+  feather: line 0,0 14,-10 26,-26 leaf-6 1.8 x 7 at 1,-20-i*10 mirror
+  bloom n 13 r 26 w 9 eye 10
+  bloom2: bloom-rays n 13 r 22 w 8 eye 9 at -38,-74
+  bloom3: bloom-rays n 13 r 20 w 8 eye 8 at 38,-66
+  stalk: line 2,-26 22,-44 38,-66 leaf-10 3 under stem
+  stalk: line 2,-22 -22,-42 -38,-74 leaf-10 3 under stem
+coltsfoot : flower "Coltsfoot"
+  petals yellow  disc amber
+  leaf: none
+  scale: leaf 14,8 mahogany+20 x 5 at 2,-22-i*17 turn -90+(odd(i)*2-1)*24 thick 1.4
+  bloom n 30 r 30 w 5 eye 9
+  bloom2: flower at -44,0 size .7
+    leaf: none
+    bloom n 26 r 28 w 5
+  foot-leaf: leaf-heart len 40 w 54 stalk 10 at 14,-14 turn -14
+bellflower : flower "Bellflower"
+  petals violet+8
+  leaf w 10
+  bloom: none
+  bell: bloom-bell x 4 at 3-odd(i)*22+11,-60-i*17 size .78-i*.1 turn 20-odd(i)*40
+  bell-top: bloom-bell at 0,-112 size .5 flipv
+forget-me-not : flower "Forget-me-not"
+  petals sky-6  disc yellow
+  bloom: bloom-petals r 17 w 18
+  bloom2: bloom-petals r 17 w 18 x 4 at -30+i*20,-92-odd(i)*-20 size .85
+mallow : flower "Mallow"
+  petals lilac-14  disc cream
+  bloom: bloom-petals r 34 w 28 eye 6
+    petal
+      mark vein: line 4,(i-1)*2 32,(i-1)*8 purple+10 1.5 x 3
+  leaf: leaf-heart len 28 w 38 stalk 8
+violet : group "Violet"
+  @stand
+  with leaves foliage, petals violet
+  leaf: leaf-heart len 48 w 50 stalk 26 at 0,-2 turn -16
+  leaf: leaf-heart len 48 w 50 stalk 26 at 0,-2 turn -164
+  stem: line 0,0 -5,-54 6,-88 18,-90 leaves-10 4.4
+  head: group at 18,-76
+    upper: leaf 34,22 petals blunt at 0,-4 turn -62 mirror
+    side: leaf 33,20 petals+8 blunt turn 14 mirror
+      mark line: line 4,(i-1)*2 20,(i-1)*4 ink 1.3 x 3
+    lower: leaf 32,28 petals+8 blunt turn 90
+      mark line: line 4,(i-1)*3 22,(i-1)*6 ink 1.3 x 3
+    throat: oval 5 amber
+primrose : group "Primrose"
+  @stand
+  leaf: leaf-simple len 66 w 28 stalk 2 veins 6 x 5 at 0,-4 turn -170+i*40
+  stalk: line 0,-6 (i-1)*22,-60-odd(i)*22 leaf+10 3.4 x 3
+  bloom: bloom-petals lemon disc orange r 26 w 25 eye 7 x 3 at (i-1)*32,-66-odd(i)*28
+agrimony : flower "Agrimony"
+  petals yellow
+  bloom: bloom-spike n 13 len 90 disc amber at 1,-78
+  leaf: leaf-pinnate len 50 n 4 w 11 leaflet 19 x 2 at 2,-20-i*22 turn -30-i*120
+deadnettle : flower "Dead nettle"
+  petals rose+10
+  leaf: none
+  pair: leaf-heart len 32 w 28 stalk 2 x 3 at 2,-20-i*24 mirror turn 14 size 1-i*.16 under stem
+  bloom: bloom-hooded n 3 len 66 at 1,-62 size 1.25 petals rose+10
+  tip: leaf-heart len 18 w 16 stalk 0 at 0,-120 turn -90
+comfrey : flower "Comfrey"
+  petals purple+12
+  leaf len 62 w 22
+  bloom: none
+  branch: line 0,0 14,-14 34,-10 44,6 leaf-10 3.4 at 0,-104 mirror
+  bell: bloom-bell purple+12 x 4 at 14+i*11,-116+i*i*2.6 size .62 mirror
+burdock : flower "Burdock"
+  foot-leaf: leaf-heart len 58 w 62 stalk 8 at 0,-2 turn -20 mirror
+  leaf: none
+  stalk: line 3,-50 24,-72 34,-84 leaf-12 3.4 mirror
+  bur: group x 3 at (i-1)*36,-84-odd(i)*28
+    ball: oval 14 olive+10 teeth 6,24
+    tuft: leaf 17,5 magenta x 7 at 0,-8 turn -140+i*17 thick 1.3
+  bloom: none
+plantain : group "Plantain"
+  @stand
+  leaf: leaf-simple len 74 w 34 stalk 8 veins 0 x 5 at 0,-4 turn -172+i*41
+    blade
+      mark nerve: line 0,0 33,(i-1.5)*13 74,0 leaf-20 1.5 x 4
+  spike: group x 3 at (i-1)*9,-6 turn (i-1)*14
+    stalk: line 0,0 0,-90 leaf-8 3
+    ear: blob 0,-136 6.5,-126 6.5,-92 0,-84 both olive-6
+      mark grain: speckle cream-10 26 1.5
+umbel-caraway : flower "Caraway"
+  petals white
+  leaf: leaf-feather x 2 at 2,-24-i*20 turn -30-i*120
+  bloom: bloom-umbel n 9 r 40
+  bloom2: bloom-umbel n 7 r 28 at 34,-72 size .8 turn 16
+  stalk: line 3,-44 20,-54 34,-72 leaf-10 3 under stem
+  seeds: seed-caraway x 3 at 40+i*13,-14-odd(i)*7 turn i*40
+seed-caraway : group                                 # curved, ribbed: caraway, cumin, anise; 22 long
+  with color brown+8
+  leaf 22,8 color bend .16 at -11,0
+  line -9,0 0,3.4 9,0 color+30 1.2
+umbel-anise : umbel-caraway "Anise"
+  leaf: leaf-heart len 26 w 26 stalk 4
+    blade teeth 2,14
+  seeds
+    leaf 18,11 olive bend 0
+umbel-lovage : umbel-caraway "Lovage"
+  petals lemon-10
+  leaf: leaf-lobed size .42
+  no seeds
+coriander : sprig "Coriander"
+  len 116  n 3
+  pair.leaf: leaf-coriander size .62 turn -34
+  top: leaf-coriander size .62 at 0,-108 turn -90
+  seed: oval 6.4 tan x 4 at 48+odd(i)*13,-4-i*7 shaded
+lemon-balm : sprig "Lemon balm"
+  leaves leaf+10  n 4  leaflen 42  w 30
+  pair.leaf.blade teeth 2,18
+marjoram : sprig "Marjoram"
+  leaves foliage+22  n 6  leaflen 24  w 16  veins 0
+  bloom: marjoram-head at 0,-128
+marjoram-head : group                                # a tight knot of tiny flowers
+  with petals white, disc cream
+  bud: oval 6 leaf+24 x 7 at (mod(i;3)-1)*9*not(floor(i/6)),-floor(i/3)*8 thick 1.3
+  flower: bloom-petals size .3 x 7 at (mod(i;3)-1)*11*not(floor(i/6)),-4-floor(i/3)*9
+oregano : sprig "Oregano"
+  leaves foliage+4  n 5  leaflen 30  w 21
+  bloom: marjoram-head lilac at 0,-128 size 1.2
+dracaena : group "Dracaena"
+  @stand
+  with leaves foliage
+  pot: poly 26,-36 19,0 both porcelain round 3 shaded
+  rim: box 60,9 porcelain-6 round 3 at 0,-38
+  trunk: limb 0,-40,10 3,-80,9 0,-112,8 tan
+    mark ring: line -9,-50-i*9 9,-48-i*9 tan-20 1.6 x 7
+  leaf: leaf 66-abs(i-6)*2,9 leaves bend (i-6)*.045 x 13 at 0,-112 turn -200+i*18.4
+    mark edge: line 0,0 64,(i-6)*5 lime+20 2.4
+star-anise : group "Star anise"
+  carpel: leaf 46,22 mahogany fat .55 around 8 by 8,0
+    mark slit: leaf 26,7 mahogany-20 at 13,0
+    mark seed: oval 6,4.4 amber-14 at 24,0
+  hub: oval 9 mahogany+10

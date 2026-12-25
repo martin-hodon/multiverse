@@ -301,6 +301,8 @@ elif OX:
     for i in range(5): S.sph(f"hornRing{i}", lerp(hf0, ht, 0.06 + 0.06 * i) + [0], (0.031 - 0.0015 * i) * s, bone="head", k=0.004, kc=0.002, color="@hornc", mirror=True) if False else None
     cols["hornc"] = "#2a2420"
     extras = []
+# (2026-12-19: the CERVICAPRA json is finished downstream and then softened by cervicapra_soft.py -- finer mesh, softer
+#  shade and inner-leg paints; run it after a re-run of this for the blackbuck)
 sc = {"_about": about, "keep": keep, "mesh": {"tris": {"reindeer": [5900, 2000], "deer": [5900, 2000]}.get(name, [6800, 2200])}, "shape": S.shapes,
       # (a blackbuck's white: chest to groin and up the lower flank to one crisp level edge, the legs dark again below it)
       **({"shade": {"on": B, "back": B, "belly": "@belly", "low": B, "mode": "mix", "tol": 0.04, "k": 0.012,

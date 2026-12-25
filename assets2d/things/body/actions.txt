@@ -1,0 +1,340 @@
+# MOVING AND DOING
+sprinter : person-side "Sprinter"
+  skin skin5 cloth yellow sleeve skin+0 hairs hair_black shoes red
+  lean 22
+  leg-near raise 84 bend 92 shorts 18
+  leg-far raise -34 bend 12 toe -30 shorts 18
+  arm-near raise -62 bend 82
+  arm-far raise 62 bend 80
+  number: box 13,11 white at 4,-116 turn 22 thick 1
+  speed: line -46-i*6,-150+i*30 -76-i*6,-150+i*30 grey+20 2.6 x 4
+walker : person-side "Step"
+  cloth red lower denim
+  leg-near raise 24 bend 4 toe 12
+  leg-far raise -22 bend 20 toe -14
+  arm-near raise -22 bend 14
+  arm-far raise 24 bend 20
+  print: group x 4 at -112+i*24,6
+    oval 7,3 grey+10 edge none
+    oval 2.6,2.6 grey+10 edge none at -9.6,0
+  @show leg-near leg-far print
+walk-couple : scene "Walk"
+  sun: sun at -80,-60 size .8
+  path: poly -130,96 130,96 130,62 -130,62 sand
+  tree: tree-round at 78,44 size 1.5
+  tree: tree-round at -40,40 size 1.1
+  man: person-side size .6 at 26,84
+    skin skin4 cloth olive hairs hair_black
+    leg-near raise 20 bend 4
+    leg-far raise -18 bend 16
+    arm-near raise -16 bend 10
+  woman: person-side size .56 at -28,86
+    cloth crimson lower grey
+    head.hair: hair-side-long hair_brown
+    leg-near raise -16 bend 14
+    leg-far raise 20 bend 4
+    arm-near raise 18 bend 12
+hiker : person-side "Hiker"
+  skin skin2 cloth red lower khaki hairs hair_brown shoes leather
+  leg-near raise 30 bend 24 toe 4
+  leg-far raise -18 bend 14
+  arm-near raise 34 bend 52
+    hand.held: limb 0,-6 0,80 oak 4 level
+  pack: rucksack at -14,-34
+  hat: hat-side at 2,-58
+hike : scene "Hike"
+  peak: mountain at -60,48 size 1.2 under ground
+  peak: mountain at 26,50 size 1.5 under ground
+  trail: limb -30,110,26 20,70,18 -10,46,9 14,32,4 sand
+  fir: tree-fir at 96,60
+  fir: tree-fir at -98,52 size .8
+  walker: hiker at -33,91 size 0.493
+  walker: hiker at 41,74 size 0.455
+    cloth yellow lower navy
+    head.hair: hair-side-long hair_blond
+swimmer : scene "Swimmer"
+  air day earth water horizon 0
+  swimmer: group at 6,16
+    arm-far: limb 14,4,11 46,-6,10 74,2,8 skin2-14
+    back: blob -70,14! -50,2 -14,-6 12,-2 20,12 12,24! skin2
+    trunks: blob -70,16! -58,4 -40,0 -36,18! red
+    head: head-side skin2 at 24,14 turn 28 size 1.05
+      hair: hair-side none
+      cap: blob 16,-36 11,-47 -2,-51 -17,-44 -22,-28 -14,-20 2,-31 yellow
+      goggles: oval 5,3.6 navy at 13,-25
+      strap: line 8,-26 -18,-24 navy 2
+    arm: limb -8,2,13 6,-34,12 40,-46,8 skin2
+    hand: oval 7,5 skin2 at 44,-46 turn 30
+  splash: droplet white size .34 x 4 at 70+i*11,-8-odd(i)*12
+  water: blob -130,30! -60,24 -20,32 20,24 60,30 130,26! 130,110! -130,110! water-8
+  waves: waves at 0,54
+diver : scene "Diver"
+  air water-10 earth sand-10 horizon 78
+  light: poly -60,-110 -20,-110 30,90 -40,90 white fade .03 edge none
+  diver: group at 4,-4 turn 14
+    fin: leaf 38,16 yellow-6 blunt at -82,10 turn 172
+    fin: leaf 38,16 yellow blunt at -78,-4 turn 190
+    leg: limb -10,6,18 -44,12,14 -80,8,10 black
+    leg: limb -10,2,18 -46,-2,14 -78,-4,10 black+10
+    body: blob -16,-8 10,-14 32,-10 34,8 8,14 -16,12 black+10
+    arm: limb 26,6,12 40,26,10 62,30,8 black+10
+    hand: oval 6 skin3 at 66,30
+    tank: limb -14,-20 18,-22 yellow 15
+    head: head-side skin3 at 32,10 turn 62 size .95
+      hair: hair-side hair_black
+      mask: blob 8,-31 18,-31 24,-20 18,-15 9,-19 sky
+      strap: line 8,-26 -17,-26 black 3
+      regulator: box 9,8 black round 2 at 20,-10
+    hose: line 16,-24 40,-26 58,-4 58,6 black 3
+  bubble: oval 4+i white x 5 at 78+odd(i)*8,-22-i*15 fade .36
+  fish: fish-far at -80,-58
+  fish: fish-far at -50,-76 size .8
+  weed: limb 0,0,6 -6,-24,5 4,-46,2 green x 4 at -96+i*12,96 size 1-odd(i)*.3
+pilot : person "Pilot"
+  skin skin3 cloth white lower navy
+  hair: hair-short hair_black
+  top: jacket navy front white tie black
+  sleeve navy+0
+  hat: peaked-cap at 0,-151
+  wings: leaf 9,5 gold at 12,-126 mirror thick 1 if side+1
+  stripe: box 13,2 gold x 3 at 29,-100+i*4 turn -9 edge none
+  arm-l raise 14 bend 0
+    hand.held: group at 0,6 level
+      box 30,24 leather round 3 at 0,16
+      arc 6,6 180 180 leather-20 3 at 0,4
+bow-deep : person-side "Bow"
+  skin skin2 cloth black lower black hairs hair_black
+  lean 62
+  arm-near raise 40 bend 8
+  arm-far raise 40 bend 8
+jump : person-side "Jump"
+  @stand no
+  skin skin3 cloth orange lower denim
+  head.hair: hair-side-tail hair_black
+  leg-near raise 74 bend 104
+  leg-far raise -20 bend 62
+  arm-near raise 128 bend 14
+  arm-far raise 100 bend 10
+  ground: line -80,10 70,10 grass 5
+  shadow: oval 30,4 grey fade .16 edge none at 0,8
+  up: line -72-i*9,-20+i*10 -72-i*9,-50+i*10 grey+20 2.6 x 3
+balance : person "Balance"
+  skin skin4 cloth pink lower violet shoes white
+  hair: hair-bun hair_black
+  arm-l raise 88 bend 0
+  arm-r raise 92 bend 0
+  legs: group
+    lifted: limb 9,-90,18 26,-58,15 6,-42,11 violet
+    foot: blob -10,-4 6,-5 8,3 -10,3 white at 0,-40
+    standing: limb -8,-90,18 -7,-46,14 -5,-6,10 violet
+    shoe: blob -7,0! 7,0! 6,-8 -6,-8 white at -5,1
+  beam: box 150,10 oak at 0,7
+  beam-foot: poly -8,0 8,0 13,26 -13,26 oak-14 x 2 at -56+i*112,12
+posture : group "Posture"
+  good: person-side cloth green at -44,0
+    hairs hair_brown
+  bad: person-side cloth red at 44,0
+    hairs hair_brown
+    lean 16
+    head turn 16 by 7,4
+    leg-near raise 10 bend 18
+    leg-far raise 4 bend 14
+    arm-near raise 24 bend 6
+  straight: line -46,-196 -46,2 forest 2 fade .49
+  bent: line 66,-190 74,-156 54,-130 46,-92 50,-50 38,2 crimson 2 fade .49
+  yes: tick size .5 at -44,-214
+  no-sign: cross size .5 at 60,-214
+carrier : person-side "Carrier"
+  skin skin4 cloth teal lower khaki hairs hair_black
+  lean 24
+  leg-near raise 24 bend 20
+  leg-far raise -14 bend 20
+  arm-near raise 64 bend 118
+  arm-far raise 40 bend 60
+  load: group at -34,-128 turn 24
+    box: box 40,38 card round 2
+    box: box 34,26 tan round 2 at 0,-32
+    rope: line 0,-45 0,19 brown 2.4
+    strap: line 20,-14 40,-6 44,18 leather 4
+thrower : person-side "Throw"
+  skin skin2 cloth blue lower grey hairs hair_red
+  lean 14
+  leg-near raise 34 bend 10 toe 6
+  leg-far raise -30 bend 16
+  arm-near raise 128 bend -30
+  arm-far raise 60 bend 10
+  ball: oval 9 red at 84,-176 shaded
+  path: line 34,-186 50,-190 66,-186 grey+10 2.4
+  path: line 34,-176 50,-180 66,-176 grey+10 2.4
+catch-fish : person "Catch"
+  skin skin2 cloth red lower olive shoes forest hairs hair_brown
+  mark checks black 5 fade .3 on top.body
+  hat: brimmed-hat khaki at 0,-151
+  arm-r raise 78 bend 60
+    hand.held: fish-caught at 0,2 level
+kicker : person-side "Kick"
+  skin skin4 cloth green sleeve green+0 lower white hairs hair_black
+  lean -14
+  leg-near raise 76 bend 8 toe 0 shorts 20
+  leg-far raise -10 bend 6 shorts 20
+  arm-near raise -40 bend 30
+  arm-far raise 60 bend 20
+  ball: ball-foot at 124,-84 size 1.1
+  puff: star 9 8 .5 sun at 110,-78 behind
+blow : group "Blow"
+  sleeve: limb -110,18,44 -56,6,38 blue flat
+  star: star 46 9 .55 sun at 52,-2
+  star-in: star 28 9 .55 white at 52,-2 edge none
+  fist: group at -14,0 turn 90 flipv
+    hand: blob -26,-22 -20,-32 0,-34 20,-30 26,-16 24,14 0,24 -24,14 skin3
+    finger: blob -6,-12 0,-15 6,-12 7,5 5,12 -5,12 -7,5 skin3 x 4 at -19.5+i*13,-20
+    thumb: limb 24,4,13 6,8,13 -8,8,11 skin3
+brawl : group "Brawl"
+  dust: fused
+    oval 34 fog at -34,8
+    oval 38 fog at 6,-10
+    oval 34 fog at 42,8
+    oval 34 fog at 2,24
+  fist: fist skin2 size .42 at -62,-34 turn -50
+  fist: fist skin4 size .42 at 70,-30 turn 48
+  boot: blob -12,10! 12,10! 14,2 2,-4 1,-16! -11,-16! black at 58,46 turn -30
+  shin: limb 40,30 52,38 denim 13 under boot
+  head: head-side size .8 gape 5 at -26,18 turn -16
+    hair: hair-side hair_red
+  star: star 9 5 .45 sun x 4 at -70+i*48,-58+odd(i)*-10-i*2
+  swirl: arc 9,8 250 40 grey-20 2.4 at 24,6
+slap : face "Slap"
+  skin skin1 cloth olive smile -.8 worry 14
+  hair: hair-short hair_brown
+  mark-red: oval 6,5 red at 12,-13 edge none fade .25
+  hand: group at 17,-14 turn 14
+    arm: limb 44,16,14 24,8,11 crimson flat
+    palm: blob 26,12 22,1 12,-3 8,5 12,14 21,15 skin4
+    finger: limb 13,-1+i*3.6 5,-4+i*3.8 -1,-5+i*4 skin4 3.6 x 4
+    thumb: limb 18,1,4 15,-6,3.4 skin4
+  star: star 3.4 5 .45 sun x 3 at 20+i*5,-36+i*4
+push : group "Push"
+  pushed: person-side cloth yellow at 60,0
+    hairs hair_blond
+    lean 32
+    leg-near raise 34 bend 14
+    leg-far raise -14 bend 4
+    arm-near raise 70 bend 10
+    arm-far raise 100 bend 10
+  pusher: person-side cloth red skin skin3 at -14,0
+    hairs hair_black
+    lean 16
+    leg-near raise 34 bend 26
+    leg-far raise -26 bend 12
+    arm-near raise 66 bend 8
+    arm-far raise 74 bend 6
+flick : group "Flick"
+  sleeve: limb -112,34,40 -72,24,36 teal flat
+  hand: blob -80,10 -46,-8 -22,-10 -12,6 -20,26 -48,38 -78,38 skin2
+  finger: limb -26,18,13 -8,24,12 -18,32,11 skin2 x 3 at -i*12,i*3-2
+  thumb: limb -34,-4,13 -14,4,12 4,2,10 skin2
+  index-finger: limb -26,-8,13 0,-18,12 32,-10,10 skin2
+  crumb: oval 7 crumb at 70,-34
+  path: line 40,-14+i*7 58,-26+i*7 grey+10 2.2 x 2
+shrug : person "Shrug"
+  skin skin3 cloth yellow lower denim
+  hair: hair-short hair_black
+  head smile -.3
+  head.mouth: line -4,-9.6 4,-9.6 lip-25 1.8
+  arm-l raise 34 bend -76 by 0,-5
+  arm-r raise 34 bend -76 by 0,-5
+  up: line 0,0 0,-10 grey 2.4 at 34,-150 mirror
+  question: text "?" 26 blue bold at 40,-190
+shiver : person "Shivering"
+  skin mix(skin2;sky;.35) cloth sky lower navy hairs hair_brown
+  head.mouth: mouth-teeth smile -.4 size .9 at 0,-10.5
+  arm-l over top raise 26 bend 100
+  arm-r over top raise 26 bend 92
+  shake: arc 6,14 80 -40 blue 2.4 x 2 at 44+i*7,-120 mirror
+  shake: arc 6,14 80 -40 blue 2.4 x 2 at 30+i*7,-40 mirror
+  flake: star 6 6 .2 sky-20 x 3 at -56+i*56,-190-odd(i)*18 edge none
+swinging : group "Swinging to and fro"
+  beam: box 90,8 oak at 0,-70
+  thread: line 0,-66 48,34 grey-30 2
+  thread-ghost: line 0,-66 -48,34 grey+30 1.6
+  thread-ghost: line 0,-66 0,46 grey+30 1.6
+  ghost: oval 12 brass fade .09 at -48,38
+  ghost: oval 12 brass fade .09 at 0,50
+  bob: oval 13 brass at 48,38 shaded
+  path: arc 114,114 44 68 blue 2 at 0,-66
+hunt : scene "Hunt"
+  earth meadow
+  tree: tree-fir x 5 at -100+i*30,44+odd(i)*6 size 1.1
+  deer: cervine brown size .5 at 62,50
+  hunter: person-side size .6 at -50,92
+    cloth forest lower brown hairs hair_grey
+    arm-near raise 88 bend 4
+    arm-far raise 80 bend 12
+    hat: hat-side forest at 2,-58
+    trunk
+      rifle: limb -4,-50,8 18,-50,6 104,-52,4 walnut over arm-near
+gallop : scene "Gallop"
+  earth meadow
+  horse: equine brown size .85 at -4,30
+    leg-front turn -52
+    far-front turn -34
+    leg-back turn 52
+    far-back turn 34
+  dust: cloud sand size .5 at -90,72
+  clod: oval 3 soil x 4 at -80+i*10,60-odd(i)*12
+trot : scene "Trot"
+  earth meadow
+  horse: equine tan size .85 at -4,28
+    leg-front turn -26
+    far-front turn 16
+    leg-back turn 20
+    far-back turn -20
+scratch-mark : sore-arm "Scratch"
+  red: oval 14,28 red+30 at 0,62 edge none fade .16
+  scratch: line -10+i*8,38+i*3 -7+i*8,60 -11+i*8,84-i*2 blood 2.4 x 3
+incision : sore-arm "Cut"
+  cut: line 0,30 1,58 blood 3
+  cut-open: blob 0,28 3,42 1,60 -2,44 blood thick 1
+  guide: line 1,62 0,92 blue 1.4
+  scalpel: scalpel at 29,84 turn -56 size 0.475
+deletion : group "Crossing out"
+  sheet: box 130,90 paper round 2
+  words: writing 100 n 5 gap 14 wide 3 at 0,-28
+  strike: line -54,1 -20,-2 20,3 54,-1 red 4
+  strike: line -54,-13 50,-14 red 4
+  pen: pen slope -45 red at 54,-3 size 0.471
+snapshot : group "Snapshot"
+  turn -6
+  card: box 104,122 white round 2 shaded 6
+  view: box 86,82 day at 0,-12
+  mark sea: box 100,40 sea at 0,14
+  mark sand: box 100,20 sand at 0,28
+  face: head size .92 at 10,26
+    skin skin2
+  hair: hair-wild hair_blond size .92 at 10,26
+  gull: line 0,0 5,-4 10,0 15,-4 20,0 black 1.6 at -38,-38
+advertisement : group "Advertisement"
+  page: box 120,150 paper-6 round 1
+  title: box 100,12 ink at 0,-60 edge none
+  column: writing 44 n 10 gap 7 at -28,-42
+  column: writing 44 n 4 gap 7 at 28,-42
+  ad: box 52,56 sun at 27,14 edge red
+  car: car-front red size .34 at 27,24
+  price: text "€ 900" 11 red bold at 27,33
+  small: writing 44 n 4 gap 7 at -28,38
+  small: writing 44 n 3 gap 7 at 28,52
+information-board : group "Information board"
+  @stand
+  post: box 7,120 oak at 48,-60 mirror
+  roof: poly 0,-140 68,-116 68,-108 0,-131 both walnut
+  board: box 104,70 white at 0,-78 round 2
+  sign: oval 11 blue at -34,-94
+  letter: text "i" 15 white bold serif at -34,-94
+  map: box 42,54 meadow at 24,-78 thick 1.4
+  mark river: line 0,-110 20,-86 14,-70 40,-50 water 5 on map
+  mark path: line 8,-54 30,-74 28,-100 red 1.6 on map
+  text: writing 38 n 4 gap 8 at -30,-74
+seat : chair-side "Seat"
+  @show seat
+backrest : chair-side "Backrest"
+  @show back

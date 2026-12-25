@@ -1,0 +1,377 @@
+# PEOPLE OF OFFICE AND FIRM, and what happens to them there.
+
+clerk : person "Clerk"
+  skin skin4 cloth navy lower navy hairs hair_black
+  top: jacket navy
+  hair: hair-curly hair_black
+  arm-r: arm-front held folder-held lean 6 over top
+boss : suit "Boss"
+  skin skin2 cloth grey-45 tie crimson hairs hair_grey girth 1.08
+  arm-l raise 48 bend 100 over top
+  arm-r raise 48 bend 100 over top
+boss-woman : costume "Boss (woman)"
+  skin skin3 cloth wine hairs hair_black
+  hair: hair-bob hair_black
+  arm-l raise 48 bend 100 over top
+  arm-r raise 48 bend 100 over top
+director : suit "Director"
+  skin skin1 cloth grey-55 tie gold hairs hair_grey
+  specs: glasses
+  arm-l: arm-down held bag-tool
+  tower: office-block size .62 at 72,0 behind
+director-woman : costume "Director (woman)"
+  skin skin5 cloth teal-20 hairs hair_black
+  hair: hair-bun hair_black
+  arm-l: arm-down held bag-tool
+  tower: office-block size .62 at 72,0 behind
+secretary : costume "Secretary"
+  skin skin1 cloth lilac-30 hairs hair_red
+  hair: hair-bob hair_red
+  specs: glasses
+  arm-l: arm-up held mobile
+    fore.hand.thing by 4,6.9 size 0.172
+  arm-r: arm-front held clipboard lean 8 over top
+    fore.hand.thing by 1.1,0.475 size 0.207 turn -66
+secretary-man : person "Secretary (man)"
+  skin skin4 cloth sky lower grey-30 hairs hair_black
+  specs: glasses
+  tie: poly 0,-142 4,-108 0,-100 both navy
+  arm-l: arm-up held mobile
+    fore.hand.thing by 4,6.9 size 0.172
+  arm-r: arm-front held clipboard lean 8 over tie
+    fore.hand.thing by 1.1,0.475 size 0.207 turn -66
+assistant : person "Assistant"
+  skin skin5 cloth mint lower navy hairs hair_black
+  hair: hair-curly hair_black
+  arm-l: arm-up held objects/kitchen/mug
+    fore.hand.thing by -0.758,-2.2 size 0.16
+  arm-r: arm-front held folder-held lean 6 over top
+    hand.thing color amber
+intern : person "Intern"
+  skin skin2 cloth lemon lower denim hairs hair_blond
+  hair: hair-long hair_blond
+  badge: line 0,-120 0,-145 blue 2
+  card: box 13,16 white round 2 at 0,-116
+  face: oval 3 blue at 0,-118 edge none
+  arm-l: arm-carry over load
+  arm-r: arm-carry over load
+  load: group at 0,-92
+    folder: box 48-i*3,8 mix(blue;red;i/3) x 4 at rnd(i;-2;2),0-i*8
+expert : person "Expert"
+  skin skin3 cloth sky lower navy hairs hair_grey
+  hair: hair-bob hair_grey
+  specs: glasses
+  top: coat white hem 60 flare 26
+  sleeve white
+  arm-l: arm-up held magnifying-glass
+    fore.hand.thing by 10.2,13.3 size 0.256 turn 195
+  arm-r: arm-front held book-shut lean 8 over top
+    fore.hand.thing cover blue label_c paper by -1.1,0.507 size 0.257
+layman : person "Layman"
+  skin skin1 cloth green lower khaki-20 hairs hair_brown
+  head smile -.2
+  arm-l raise 40 bend -95
+  arm-r raise 40 bend -95
+  ask: text "?" 46 red bold at -46,-190
+  ask: text "?" 34 blue bold at 44,-196
+founder : suit "Founder"
+  skin skin4 cloth navy tie sky hairs hair_black
+  beard: beard hair_black len 2
+  arm-r: arm-up held scissors
+    fore.hand.thing by 5.5,11.1 size 0.284
+  ribbon: limb -95,-70 0,-60 95,-70 red 9 flat
+  bow: leaf 24,14 red+10 turn -20 mirror at 0,-62 
+  post: limb 95,0 95,-84 brass 6 mirror
+founder-woman : costume "Founder (woman)"
+  skin skin2 cloth green-10 hairs hair_brown
+  hair: hair-long hair_brown
+  arm-r: arm-up held scissors
+    fore.hand.thing by 5.5,11.1 size 0.284
+  ribbon: limb -95,-70 0,-60 95,-70 red 9 flat
+  bow: leaf 24,14 red+10 turn -20 mirror at 0,-62 
+  post: limb 95,0 95,-84 brass 6 mirror
+businessman : suit "Businessman"
+  skin skin3 cloth slate-15 tie teal hairs hair_black
+  arm-l: arm-down held bag-tool
+  arm-r: arm-up held mobile
+    fore.hand.thing by 4,6.9 size 0.172
+freelancer : person "Freelancer"
+  skin skin2 cloth orange lower denim hairs hair_brown
+  hair: hair-bun hair_brown
+  arm-l: arm-carry over laptop
+  arm-r: arm-carry over laptop
+  laptop: laptop-back at 0,-90 size .75
+notary : robed "Notary"
+  skin skin1 cloth black hairs hair_grey
+  hair: hair-bald
+  specs: glasses
+  band: poly 0,-146 6,-122 1,-122 both white
+  arm-l: arm-up held stamp-held
+  arm-r: arm-front held deed over band
+tax-adviser : person "Tax adviser"
+  skin skin3 cloth white lower grey-40 hairs hair_black
+  over: vest grey-40 band none
+  specs: glasses
+  arm-l: arm-up held calculator-held
+  arm-r: arm-front held folder-held lean 6 over over
+    hand.thing color crimson
+accountant : person "Accountant"
+  skin skin2 cloth lilac lower navy hairs hair_brown
+  hair: hair-bun hair_brown
+  specs: glasses
+  arm-l: arm-up held calculator-held
+  arm-r: arm-front held book-shut over top
+    fore.hand.thing forest label_c paper by -1.1,0.754 size 0.297
+analyst : person "Analyst"
+  skin skin5 cloth sky lower grey-40 hairs hair_black
+  specs: glasses
+  arm-r raise 78 bend 0
+    hand.stick: limb 0,0 0,40 oak 3 behind
+  board: chart-board at 122,-150 behind
+economist : analyst "Economist"
+  skin skin1 cloth white hairs hair_grey
+  hair: hair-bob hair_grey
+  over: vest grey-40 band none
+colleagues : group "Colleagues"
+  @stand
+  left: person at -34,0 cloth teal lower grey-40 skin skin4 hairs hair_black
+    arm-l: arm-up held objects/kitchen/mug
+      fore.hand.thing by -0.758,-2.2 size 0.16
+  right: person at 34,0 cloth amber lower navy skin skin1 hairs hair_red
+    arm-r: arm-up held objects/kitchen/mug
+      fore.hand.thing by -0.758,-2.2 size 0.16
+      hand.thing color blue
+colleagues-women : group "Colleagues (women)"
+  @stand
+  left: person at -34,0 cloth rose lower grey-40 skin skin2 hairs hair_blond
+    hair: hair-bob hair_blond
+    arm-l: arm-up held objects/kitchen/mug
+      fore.hand.thing by -0.758,-2.2 size 0.16
+  right: person at 34,0 cloth forest lower navy skin skin5 hairs hair_black
+    hair: hair-curly
+    arm-r: arm-up held objects/kitchen/mug
+      fore.hand.thing by -0.758,-2.2 size 0.16
+      hand.thing color blue
+social-worker : group "Social worker"
+  @stand
+  old: person at 36,0 skin skin1 cloth lilac-20 hairs hair_grey size .92
+    hair: hair-bun
+    legs: skirt lilac-40 len 60
+    arm-r raise 24 bend 0
+      hand.stick: limb 0,0 0,82 walnut 4.5 at 0,5 turn 24 behind
+  helper: person at -34,0 skin skin4 cloth teal lower denim hairs hair_black
+    hair: hair-bob hair_black
+    arm-l: arm-front held folder-held lean 6 over top
+childcare : group "Childcare"
+  @stand
+  woman: person at 0,0 skin skin3 cloth mint-10 lower navy hairs hair_black
+    hair: hair-bun hair_black
+    arm-l raise 32 bend 4
+    arm-r raise 32 bend 4
+  girl: child at 72,0 skin skin2 cloth rose size .62 hairs hair_blond
+    hair: hair-tails
+    legs: skirt rose
+    arm-l raise 140 bend 10
+  boy: child at -72,0 skin skin5 cloth amber size .62 hairs hair_black
+    arm-r raise 140 bend 10
+parental-leave : person "Parental leave"
+  skin skin2 cloth green lower denim hairs hair_brown
+  beard: beard hair_brown len 2
+  baby: group at 2,-120 turn -20
+    wrap: blob -30,0 -14,-13 20,-10 32,4 20,15 -14,14 sky shaded
+    face: oval 12 skin1 at -20,-3
+    eye: line -4,0 0,2 4,0 black 1.6 x 2 step 9,0 at -25,-4 size .7
+    curl: line 0,-12 4,-9 1,-7 hair_brown 2 at -21,-3
+  arm-l raise 16 bend 66 over baby
+  arm-r raise 20 bend 66 over baby
+unemployed : person "Unemployed person"              # looks through the offers of work
+  skin skin1 cloth grey lower grey-35 hairs hair_brown
+  head smile -.7
+  arm-l raise 50 bend 64 over paper
+  arm-r raise 50 bend 64 over paper
+  paper: newspaper-open at 0,-96
+  ring: ring 12,9.6 red at 26,-88 edge none
+job-loser : person "Dismissal"
+  skin skin3 cloth sky lower navy hairs hair_black
+  head smile -.8
+  arm-l: arm-carry over box
+  arm-r: arm-carry over box
+  box: case-box at 0,-102
+burnout : person "Burnout"
+  skin skin2 cloth grey+12 lower navy hairs hair_brown
+  head smile -.7
+    lid: oval 5,3.4 skin2-10 at 7.5,-24.5 mirror edge none
+    shadow: arc 5,3 180 0 skin2-35 1.6 at 7.5,-20 mirror
+  arm-l raise 40 bend -138 over hair
+  arm-r raise 40 bend -138 over hair
+  battery: group at 66,-190
+    body: box 44,24 white round 3
+    pole: box 5,10 grey at 25,0
+    charge: box 7,17 red at -15,0 edge none
+applicant : person "Applicant"
+  skin skin4 cloth white lower grey-40 hairs hair_black
+  hair: hair-long hair_black
+  arm-l: arm-front held cv-sheet lean 6 over top
+  arm-r: arm-down held bag-tool
+retired : person "Pensioner"
+  skin skin1 cloth olive lower khaki-20 hairs hair_grey
+  hair: hair-bald
+  specs: glasses
+  top: jacket olive front sky tied 0
+  arm-r raise 24 bend 0
+    hand.stick: walking-stick at -18.9,37 turn 24 size 0.426
+pension : retired "Pension"
+  arm-l: arm-up held wad-held
+
+# ---- together: `behind-table` seats people at an office-table
+meeting : group "Meeting"
+  @stand
+  man: clerk at -62,-14 size .9
+    no arm-l arm-r
+  woman: boss-woman at 0,-14 size .9
+    no arm-l arm-r
+  other: person at 62,-14 size .9 skin skin1 cloth amber hairs hair_red
+    no arm-l arm-r
+  table: office-table w 220
+  paper: page w 30 h 9 lines 2 title 0 x 3 step 62,0 at -62,-84
+  mug: objects/kitchen/mug at -32,-80 size 0.128
+  mug: objects/kitchen/mug color blue at 36,-80 size 0.128
+board-meeting : room "Board"
+  paint teal+44  boards walnut+20  floor 44  joints 0
+  screen: box 104,58 white round 3 at 0,-58 edge slate thick 4
+  bar: box 11,12+i*8 pick(i;teal;amber;crimson;green) x 5 at -34+i*17,-36-i*4 edge none
+  rise: line -38,-56 -10,-62 12,-66 38,-78 navy 3
+  chair: person cloth navy skin skin3 hairs hair_grey at 0,104 size .62
+    top: jacket navy
+    no arm-l arm-r
+  left: talker-side cloth crimson hairs hair_black skin skin4 at -84,112 size .7
+  left: talker-side cloth forest hairs hair_grey skin skin1 at -50,98 size .6
+  right: talker-side cloth amber hairs hair_red skin skin1 at 84,112 size .7 flip
+  right: talker-side cloth violet hairs hair_brown skin skin4 at 50,98 size .6 flip
+  table: poly -40,44 40,44 74,104 -74,104 oak thick 2.4
+    mark gloss: line -20,50 -34,100 oak+24 6
+  paper: poly -7,0 7,0 9,9 -9,9 white at 0,48 thick 1.2
+  paper: poly -7,0 7,0 9,9 -9,9 white at -34,60 thick 1.2
+  paper: poly -7,0 7,0 9,9 -9,9 white at 34,60 thick 1.2
+  paper: poly -7,0 7,0 9,9 -9,9 white at -46,80 thick 1.2
+  paper: poly -7,0 7,0 9,9 -9,9 white at 46,80 thick 1.2
+interview : group "Job interview"
+  @stand
+  chief: boss-woman at -52,-14 size .9
+    arm-l: arm none
+    arm-r: arm-front held cv-sheet over top
+  applicant: person at 54,-14 size .9 skin skin2 cloth sky hairs hair_brown
+    no arm-l arm-r
+    tie: poly 0,-142 4,-108 0,-100 both navy
+  say: speech-bubble w 60 h 40 tx -22 ty 35 at -4,-196 size 0.796
+    ask: text "?" 26 navy bold
+  table: office-table w 200
+negotiation : group "Negotiation"
+  @stand
+  left: suit at -56,-14 size .9 skin skin4 cloth navy hairs hair_black
+    no arm-l arm-r
+  right: costume at 56,-14 size .9 skin skin1 cloth green-15 hairs hair_blond
+    hair: hair-bob hair_blond
+    no arm-l arm-r
+  say: speech-bubble w 60 h 40 tx -22 ty 35 at -26,-206 size 0.746
+    sum: text "80" 24 navy bold
+  say: speech-bubble w 60 h 40 tx -22 ty 35 at 30,-206 size 0.746 flip
+    sum: text "100" 22 green-15 bold flip
+  table: office-table w 200
+  paper: page w 40 h 9 lines 2 title 0 at 0,-84
+presentation : analyst "Presentation"
+  skin skin3 cloth rose hairs hair_brown
+  hair: hair-bob hair_brown
+  no specs
+  listener: listener-one k i x 3 step 62,0 at 0,12
+assembly : group "General meeting"
+  @stand
+  stage: box 260,14 walnut at 0,-50
+  speaker: suit at 0,-56 size .8 skin skin3 cloth navy hairs hair_grey
+  desk: group at 0,-56
+    front: poly 28,-68 22,0 both oak
+    top: box 66,6 oak+10 at 0,-70
+    mic: line 0,-72 0,-96 black 3
+    head: oval 4 black at 0,-98
+  row: listener-one k i x 5 step 52,0 at -104,-2
+  row: listener-one k i+5 x 4 step 52,0 at -78,28
+strike : group "Strike"
+  @stand
+  left: worker at -64,-4 size .92
+    arm-l: arm-sign held protest-sign
+      fore.hand.thing ink red by 2.5,2.5
+    arm-r: arm
+  right: person at 64,-4 size .92 skin skin1 cloth green lower denim hairs hair_blond
+    hair: hair-bob hair_blond
+    head.mouth: oval 4,3 lip-30 at 0,-10
+    arm-r: arm-sign held protest-sign
+      fore.hand.thing ink red by 2.5,2.5
+  middle: person skin skin4 cloth orange lower grey-30 hairs hair_black
+    hair: hair-curly
+    arm-l raise 48 bend 100
+    arm-r raise 160 bend 8
+    head.mouth: oval 4,3 lip-30 at 0,-10
+union : group "Trade union"
+  @stand
+  banner: box 190,52 red at 0,-222 round 2
+  cog: oval 18 white cogs 4,10 edge none at 0,-222
+  hole: oval 8 red edge none at 0,-222
+  line: box 44,8 white edge none at 60,-222 mirror
+  pole: limb 98,0 98,-256 oak 5 mirror
+  left: mechanic at -56,-4 size .88
+    no arm-l arm-r
+  right: technician at 56,-4 size .88
+    no arm-l arm-r
+  middle: worker size .92
+    no arm-r arm-l
+delegation : group "Delegation"
+  @stand
+  left: businessman at -64,-10 size .9
+    arm-r: arm none
+  right: director-woman at 64,-10 size .9
+    no tower arm-l
+  head: boss at 0,0
+    arm-l: arm none
+    arm-r: arm-down held bag-tool
+      hand.thing color black
+selection : group "Selection process"
+  @stand
+  left: person at -70,0 size .8 skin skin3 cloth grey+10 hairs hair_black fade .55
+  right: person at 70,0 size .8 skin skin1 cloth grey+10 hairs hair_grey fade .55
+    hair: hair-bob hair_grey
+  chosen: applicant at 0,0 size .8
+  glass: group at 0,-126 size 3
+    grip: limb 11,11 26,28 brown 6
+    rim: ring 16,13 iron
+promotion : steps-person "Promotion"
+  arrow: arrow green len 90 turn -38 at -100,-110
+demotion : steps-person "Demotion"
+  man at -64,-26
+  man.head smile -.8
+  arrow: arrow red len 90 turn 142 at 88,-190
+career : group "Career"
+  @note one person's way up: apprentice, clerk, head
+  @stand
+  step: box 74,40*(i+1) mix(sky;blue;i/2) x 3 at -74+i*74,-20*(i+1)
+  apprentice: person size .5 at -74,-40 cloth sun lower denim skin skin3 hairs hair_black
+    hat: hard-hat amber
+  clerk: person size .56 at 0,-80 cloth white lower slate skin skin3 hairs hair_black
+    over: vest teal band teal
+  head-of-firm: suit size .64 at 74,-120 cloth navy skin skin3 hairs hair_grey
+    arm-r raise 150 bend 4
+  star: star 12 5 .5 gold at 98,-252
+  arrow: arrow green len 116 turn -44 at -98,-150
+staff-bosses : org-chart "Management"
+  hot 0
+subordinate : org-chart "Subordinate"
+  hot 1
+department : org-chart "Department"
+  hot 1
+  low hot 1
+  frame: box 220,66 amber+35 round 8 at 0,62 behind
+branch : group "Branch"                              # the head office and two houses that belong to it
+  @stand
+  way: line -40,-104 88,-104! 88,-60 ink 4
+  way: line 22,-104 22,-60 ink 4
+  main: office-block at -84,0 size .9
+  small: office-block floors 2 w 76 x 2 at 22+i*66,0 size .72

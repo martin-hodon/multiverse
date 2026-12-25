@@ -1,0 +1,484 @@
+# ROOMS, FURNITURE AND HOUSEHOLD THINGS. A `room` is a framed view of the size of a `scene` (240 by 200, its middle at 0,0); furniture
+# stands on the origin.
+
+room : view
+  with paint cream, boards oak, floor 42, joints 1
+  frame: box 240,200 paint round 22
+  ground: box 260,140 boards at 0,floor+70
+  joint: line (i-5)*28,floor (i-5)*46,102 boards-22 1.4 x 11 if joints
+  skirting: box 260,6 white at 0,floor-2 thick 1.5
+tiled-room : room                                    # a bath, a kitchen, a cellar for washing: tiles on wall and floor
+  with tile white, joints 0
+  mark mesh-square paint-14 10 on frame
+  mark mesh-square boards-14 10 on ground
+room-deep : view                                     # an empty room, seen into its depth
+  with paint cream, boards oak
+  wall: box 240,200 paint round 22
+  ceiling: poly 124,-104 80,-58 both mix(paint;white;.6)
+  floor: poly 124,104 80,40 both boards
+    mark board: line (i-5)*17,40 (i-5)*27,104 boards-22 1.4 x 11
+  side-wall: poly 124,-104 80,-58 80,40 124,104 paint-9 mirror
+  lamp: pendant at 0,-82 drop 14
+  window: window-big w 44 h 48 at -30,-10
+  door: door at 42,40 size 1.7
+window-big : group                                   # a window with curtains, 60 wide, its middle at the origin
+  with drape none, frames white, pane sky, w 54, h 60
+  frame: box w,h frames
+  glass: box w-8,h-8 pane edge none
+  bar: box 4,h-6 frames edge none
+  bar: box w-6,4 frames at 0,0-h*.12 edge none
+  sill: box w+10,5 frames-6 at 0,h/2+2
+  curtain: poly w*.28,0-h*.56 w*.66,0-h*.56 w*.7,h*.75 w*.4,h*.75 drape mirror if drape
+    mark stripes drape-16 4
+  rod: limb 0-w*.75,0-h*.58 w*.75,0-h*.58 brass 4 if drape
+bed : group                                          # a bed from its side, its head on the left; 110 long
+  with wood oak, sheets white, cover blue, len 110
+  leg: box 6,18 wood-10 at len/2-6,-9 mirror
+  mattress: box len-8,14 sheets round 5 at 0,-24
+  headboard: box 7,54 wood round 3 at 0-len/2,-28
+  footboard: box 7,34 wood round 3 at len/2,-18
+  rail: box len,9 wood at 0,-14
+  pillow: blob -15,2 -13,-6 0,-9 13,-6 15,2 0,5 sheets-4 at 22-len/2,-34
+  blanket: blob 44-len/2,-34! 0,-37 len/2-5,-34! len/2-5,-12! 44-len/2,-12! cover shaded 10
+  sheet: box 10,24 sheets at 44-len/2,-23 round 3
+bed-double : group                                   # a double bed from its foot, 84 wide
+  with wood oak, sheets white, cover rose, w 84
+  leg: box 6,12 wood-15 at w/2-6,-6 mirror
+  headboard: poly 0,-62 w*.4,-60 w/2+3,-52 w/2+3,-8 both wood round 6
+  pillow: box w*.44,16 sheets round 7 at w*.23,-40 mirror
+  sheet: box w,12 sheets round 4 at 0,-31
+  blanket: poly w/2,-30 w/2+4,-6 both cover round 5 shaded 10
+sofa : group                                         # `seats` places wide; one is an armchair
+  with cloth teal, seats 3, each 28, w seats*each
+  leg: box 5,8 walnut at w/2+4,-3 mirror
+  back: box w+8,44 cloth-8 round 9 at 0,-32
+  cushion: box each,20 cloth+8 round 5 x seats at (i-(seats-1)/2)*each,-36
+  seat: box each,12 cloth+4 round 4 x seats at (i-(seats-1)/2)*each,-20
+  base: box w+4,11 cloth-6 at 0,-11
+  armrest: box 13,28 cloth round 6 at w/2+7,-19 mirror
+table : group                                        # `w` wide, `high` to its top
+  with wood oak, w 80, high 34, cloth none
+  leg: box 5,high wood-12 at w/2-8,0-high/2 mirror
+  apron: box w-14,6 wood-8 at 0,5-high
+  top: box w,5 wood round 2 at 0,0-high
+  cover: poly w/2+1,-3-high w/2+3,14-high both cloth if cloth
+chair-side : group                                   # a chair from its side, facing right; `flip` turns it
+  with wood oak, seat_c wood+12
+  leg: limb -11,-22 -13,0 wood-10 4
+  leg: limb 11,-22 12,0 wood-10 4
+  back: limb -11,-20 -15,-56 wood 5
+  seat: box 28,5 seat_c round 2 at 0,-23
+chair-front : group                                  # a chair from its back
+  with wood oak
+  leg: box 4,26 wood-12 at 11,-13 mirror
+  post: box 4,34 wood at 12,-40 mirror
+  slat: box 24,5 wood x 3 step 0,-9 at 0,-34
+  seat: box 30,5 wood+8 at 0,-25 round 2
+drawers : group                                      # a chest of n drawers
+  with wood oak, w 46, high 44, n 3, knobs brass
+  foot: box 5,5 wood-20 at w/2-5,-2 mirror
+  body: box w,high-4 wood at 0,-2-high/2
+  drawer: box w-7,(high-10)/n-3 wood+9 x n at 0,0-6-(high-9)/n*(i+.5) thick 1.6
+  knob: oval 2 knobs x n at 0,0-6-(high-9)/n*(i+.5)
+bookshelf : group                                    # `rows` shelves of books
+  with wood walnut, w 56, high 92, rows 4, row high/rows
+  body: box w,high wood at 0,0-high/2
+  inside: box w-7,high-7 wood-22 at 0,0-high/2 edge none
+  book: box 5.4,row*rnd(i+3;.5;.72) mix(crimson;teal;rnd(i+1)) x rows*7 at (mod(i;7)-3)*6.6,0-4-floor(i/7)*(row-1) by 0,0-row*.3 thick 1
+  shelf: box w-3,3.4 wood+6 x rows step 0,1-row at 0,-3 thick 1.4
+pendant : group                                      # a lamp hanging from the ceiling: the origin its hook
+  with shade_c amber, drop 30
+  cord: line 0,0 0,drop black 1.6
+  bulb: oval 5 lemon at 0,drop+13
+  shade: poly 5,drop 17,drop+14 both shade_c
+rug : group                                          # lying on the floor
+  with color crimson, w 100
+  body: oval w/2,w*.12 color
+  mark ring: ring w*.4,w*.35 color+30 size 1,.24
+picture : group                                      # hanging, its middle at the origin
+  with frames walnut, w 34, h 26
+  frame: box w,h frames
+  mark sky: box w-7,h-7 sky edge none
+  mark hill: oval w*.36,h*.4 leaf at 0-w*.1,h*.36
+  mark ledge: ring w,w*.42 frames size 1,h/w edge none
+house-plant : group
+  with pot terracotta, leaves foliage
+  leaf: leaf 34,10 leaves-rnd(i;0;12) bend .12 around 7 fan 150 first -90 at 0,-15 size .8+rnd(i)*.3
+  pot: poly 11,-17 8,0 both pot
+  rim: box 26,5 pot+8 at 0,-17
+bath : group                                         # a bathtub from its side
+  with enamel white, w 92
+  foot: limb w*.36,-6 w*.4,0 brass 5 mirror
+  body: blob w/2,-32! w*.45,-10 w*.3,-4 both enamel shaded 10
+  rim: box w+8,5 enamel round 2.5 at 0,-32
+  tap: limb w*.42,-34 w*.42,-46 w*.32,-46 w*.32,-41 chrome 4
+basin : group                                        # a washbasin on its foot
+  with enamel white
+  foot: poly 5,-26 8,0 both enamel-8
+  bowl: blob 21,-38! 17,-28 8,-24 both enamel
+  rim: box 46,4 enamel round 2 at 0,-38
+  tap: limb 0,-39 0,-48 5,-48 chrome 4
+toilet : group                                       # from the front
+  with enamel white
+  tank: box 32,20 enamel round 3 at 0,-40
+  flush: box 9,3 chrome at 0,-51 thick 1
+  foot: poly 11,-20 9,0 both enamel-8
+  bowl: blob 0,-32 17,-30 17,-20 10,-12 0,-10 both enamel
+  seat: oval 17,5 enamel-6 at 0,-29
+counter : group                                      # a kitchen unit: `n` doors, a worktop; `w` wide
+  with fronts mint-12, worktop walnut, w 90, n 3, high 38
+  body: box w,high fronts at 0,0-high/2
+  leaf: box w/n-5,high-12 fronts+10 x n at (i-(n-1)/2)*w/n,0-high/2+2 thick 1.5
+  handle: box 8,2.4 chrome x n at (i-(n-1)/2)*w/n,6-high thick 1
+  worktop: box w+5,5 worktop at 0,0-high
+cooker : group
+  with enamel white
+  body: box 34,40 enamel at 0,-20
+  oven: box 25,17 basalt round 2 at 0,-14
+  knob: oval 1.8 basalt x 4 step 7,0 at -10.5,-30
+  hob: box 36,4 basalt at 0,-41
+pan : group                                          # a cooking pot, standing
+  with metal steel
+  handle: ring 5,3 metal-15 at 13,-8 mirror
+  body: box 24,14 metal round 2 at 0,-7
+  lid: sector 12 180 180 metal+8 at 0,-13 size 1,.35
+mirror-wall : group                                  # its middle at the origin
+  with frames chrome, w 30, h 36
+  frame: box w,h frames round 4
+  glass: box w-5,h-5 ice round 3 edge none
+  glint: line -6,4 5,-10 white 3
+fruit-bowl : group
+  with color white
+  apple: oval 7 red at -7,-15
+  apple: oval 7 lime at 8,-15
+  orange: oval 7 orange at 0,-19
+  bowl: sector 18 180 0 color at 0,-13 size 1,.72
+basket-low : group
+  with color wicker
+  handle: ring 21,17 color at 0,-23
+  body: poly 27,-22 21,0 both color round 3
+    mark checks color-20 9
+desk : table
+  with w 90, high 46
+  drawer: box 26,high-6 wood+4 at w/2-17,0-high/2+1
+  front: box 20,10 wood+14 x 3 step 0,12 at w/2-17,12-high thick 1.4
+  knob: oval 1.6 brass x 3 step 0,12 at w/2-17,12-high
+cup-far : group
+  with color white
+  handle: ring 4,2.4 color at 6,-6
+  body: poly 6,-11 4,0 both color round 1.5
+teddy : group
+  with fur caramel
+  ear: oval 5 fur at 9,-42 mirror
+  leg: oval 7,9 fur at 11,-5 mirror
+  arm: leaf 18,9 fur blunt turn 40 at 9,-25 mirror
+  body: oval 13,14 fur at 0,-15
+  belly: oval 8,9 fur+20 at 0,-14 edge none
+  face: oval 13,12 fur at 0,-34
+  snout: oval 6,4.6 fur+24 at 0,-30 thick 1.4
+  nose: oval 2 black at 0,-32
+  eye: oval 1.6 black at 5,-36 mirror
+armchair-full : sofa                                 # one seat, near by
+  @stand
+  seats 1  cloth crimson  each 40
+radiator : group                                     # 90 wide, on its feet
+  with color white
+  pipe: limb 48,-10 62,-10 62,0 color 5
+  rib: box 11,54 color round 4 x 8 at -39+i*11,-34
+  valve: oval 7 red at 52,-14
+  foot: box 6,8 color-10 at 36,-4 mirror
+  wave: line 0,0 -5,-8 5,-16 0,-24 red 3 x 3 step 26,0 at -26,-68
+planter : group                                      # a box of plants, `w` wide
+  with w 40, leaves foliage, bloom none, color terracotta
+  green: box w,14 leaves round 5 scallop 3,14 at 0,-18
+  bloom: oval 3 bloom x 5 at (i-2)*w*.2,-21+odd(i)*5 thick 1.2 if bloom
+  body: poly w/2+2,-14 w/2-1,0 both color
+ladder : group                                       # `n` rungs, leaning by `turn`
+  with color pine, n 7, len 150
+  rung: box 32,6 color+8 x n at 0,0-len*(i+.6)/n
+  rail: box 7,len color at 17,0-len/2 mirror
+case : slab                                          # a piece of furniture made of boards: feet, a board on top; what is on its front is drawn after it
+  @stand
+  with foot_h 8, board 7, w 100, h 110, deep 26
+  foot: box 9,foot_h+4 color-20 at w/2-6,foot_h/2-1 mirror behind if foot_h
+  foot-far: box 9,foot_h+4 color-34 at w/2+deep-7,foot_h/2-2-deep*.55 behind if foot_h
+  cornice: slab color+6 w w+9 h board deep deep+2 at -1,3-h if board
+doors : group                                        # n panelled doors side by side, w by h together, their middle at the origin
+  with color oak, n 2, w 88, h 90, knobs brass, panel 1, arch 0
+  leaf: box w/n-3,h color+8 round 1 x n at (i-(n-1)/2)*w/n,0 thick 2
+    mark panel: box w/n-17,h-15 color edge color-30 thick 1.6 if panel
+    mark arched: blob 0,10-h/2 (w/n-17)*.3,13-h/2 w/n/2-8,30-h/2! w/n/2-8,h/2-8! both color-10 edge color-34 thick 1.6 if arch
+  knob: oval 3.2 knobs x n at (i-(n-1)/2)*w/n+(w/n/2-6)*(1-2*odd(i)),0
+drawer-fronts : group                                # n rows of m drawers, w by h together, their middle at the origin
+  with color oak, n 3, m 1, w 88, h 80, knobs brass
+  front: box w/m-4,h/n-4 color+10 round 1 x n*m at (mod(i;m)-(m-1)/2)*w/m,(floor(i/m)-(n-1)/2)*h/n thick 2
+  knob: oval 3.2 knobs x n at w*.25,(i-(n-1)/2)*h/n mirror if floor(1/m)
+  knob-one: oval 3.2 knobs x n*m at (mod(i;m)-(m-1)/2)*w/m,(floor(i/m)-(n-1)/2)*h/n if m-1
+leg-square : group                                   # a leg: from the origin down
+  with wood oak, len 70, girth 10
+  box girth,len wood at 0,len/2
+leg-turned : group
+  with wood oak, len 70, girth 10
+  limb 0,0,girth*1.1 0,len*.2,girth 0,len*.28,girth*.5 0,len*.42,girth*1.2 0,len*.75,girth*.6 0,len*.84,girth 0,len*.9,girth*.6 0,len,girth*.9 wood
+leg-curved : group                                   # a cabriole leg, its knee to the left
+  with wood oak, len 70, girth 10
+  limb 0,0,girth*1.3 -girth*.7,len*.25,girth*1.1 -girth*.2,len*.6,girth*.7 girth*.2,len*.85,girth*.6 -girth*.5,len,girth wood
+table-corner : group                                 # a table: `w` wide, `high`; `legs` the kind of its legs; what lies on it at 0,-high-deep*.3
+  @stand
+  with wood oak, w 140, high 70, deep 44, board 8, inset 10, girth 10, legs leg-square, apron 9
+  leg-far: legs wood-22 len high-6 x 2 step w-inset*2,0 at inset-w/2+deep-10,4-high-deep*.45
+  shelf: none
+  leg: legs wood-4 len high-4 x 2 step w-inset*2,0 at inset-w/2,4-high
+  apron: box w-inset*2-girth,apron wood-12 at 0,board+apron/2-high if apron
+  top: slab wood w w h board deep deep at 0,board-high
+    mark grain wood-14 3 on front
+chair-corner : group                                 # a chair turned a little: `back` high above the seat, `slats` across it
+  @stand
+  with wood oak, seat_c wood+10, w 56, high 50, back 62, deep 22, slats 2, girth 8, legs leg-square
+  leg-far: legs wood-22 len high-3 x 2 step w-girth,0 at girth/2-w/2+deep,-high-deep*.6 girth girth
+  post: box girth,back wood-6 x 2 step w-girth,0 at girth/2-w/2+deep,-high-deep*.6-back/2+4
+  rest: box w-girth-2,11 wood+6 round 2 x slats step 0,18 at deep,-high-deep*.6-back+10 if slats
+  leg: legs wood len high-3 girth girth x 2 step w-girth,0 at girth/2-w/2,3-high
+  rung: box w-girth*2,5 wood-8 at 0,-14
+  seat: slab seat_c w w h 7 deep deep at 0,5-high
+bed-corner : group                                   # a bed, its side to us, the head on the left; frame at `low`
+  @stand
+  with wood oak, sheets white, cover blue, len 140, deep 46, head_h 90, foot_h 54, low 14, top low+32
+  leg-far: box 8,20 wood-24 at len/2+deep-6,-deep*.6-6
+  headboard: poly -len/2,-low -len/2,0-head_h -len/2+deep,-head_h-deep*.6 -len/2+deep,-low-deep*.6 wood-12
+  mattress: slab sheets w len-4 h 16 deep deep at 0,16-top
+  pillow: blob -20,8 -18,-6 -4,-14 14,-18 24,-10 20,2 4,8 sheets shaded 8 at -len/2+34,-top-deep*.3
+  frame: box len,18 wood at 0,-low-8
+  blanket: poly -len*.12,-low-6 len/2-2,-low-6 len/2-2,-top len/2-2+deep*.9,-top-deep*.56 -len*.12+deep*.9,-top-deep*.56 -len*.12,-top cover round 4
+    mark side: box len,40 cover-12 at 20,20-top
+  fold: poly -len*.12-8,-low-9 -len*.12+4,-low-9 -len*.12+4,-top -len*.12+4+deep*.9,-top-deep*.56 -len*.12-8+deep*.9,-top-deep*.56 -len*.12-8,-top cover+34 round 3
+  footboard: poly len/2,-low+4 len/2,0-foot_h len/2+deep,-foot_h-deep*.6 len/2+deep,-low-deep*.6+4 wood-8
+  post: box 9,head_h wood at -len/2,-head_h/2
+  post-foot: box 9,foot_h wood at len/2,-foot_h/2
+glow : group                                         # light round a lamp
+  with shine_c lemon, r 40
+  oval r shine_c edge none fade .08
+flame-candle : group                                 # standing on its wick, 26 high
+  with len 26, glow_r 30
+  glow: glow r glow_r at 0,-len*.5 if glow_r
+  outer: leaf len,len*.42 flame turn -90 fat .32 thick 1.4
+  inner: leaf len*.6,len*.22 lemon turn -90 fat .35 edge none at 0,-1
+candle-burning : group                                   # `len` high, `w` wide, standing on the origin
+  with wax wax, len 40, w 12, glow_r 30, flame_h 24
+  body: box w,len wax round 2 at 0,-len/2 shaded 10
+  wick: line 0,-len 0,-len-5 coal 2
+  flame: flame-candle len flame_h glow_r glow_r at 0,-len-3
+fire-logs : group                                    # a fire on two logs, 70 wide, on the origin
+  log: limb -34,-2 30,-12 bark 10
+  flame: flame x 3 at (i-1)*17,-6 size 1-abs(i-1)*.35
+  log: limb -30,-12 34,-2 brown 10
+vessel-round : group                                       # a round pot from a little above: `body` its half outline from the rim down, `mouth` half its opening
+  with color porcelain, mouth 40, dip .26, high 90, lip 5, fill none, inside_c color-26, gloss 1
+  body: blob mouth,-high! mouth,-high*.5 mouth*.9,-2 0,mouth*dip*.6 both color shaded
+    mark light: box mouth*.16,high*1.6 color+36 at -mouth*.68,-high*.5 edge none fade .36 if gloss
+  rim: oval mouth,mouth*dip color+10 at 0,-high
+  hollow: oval mouth-lip,(mouth-lip)*dip inside_c at 0,-high thick 1.8
+    mark fill: oval mouth,(mouth-lip)*dip fill at 0,lip if fill
+drum : vessel-round                                  # an upright cylinder, closed on top
+  no hollow
+  body mouth,-high! mouth,0! mouth*.72,mouth*dip*.7 0,mouth*dip
+ear-handle : group                                   # a pot's handle on the right, from its upper end at the origin: `out` wide, `h` high
+  with color porcelain, out 26, h 50, girth 10
+  limb -4,0 out*.8,-2 out,h*.4 out*.7,h*.85 -6,h color girth
+handle-arch : group                                  # a handle over the top, its ends at the origin's level: w wide, h high
+  with color iron, w 70, h 46, girth 9
+  limb -w/2,0 -w/2,-h*.55 -w*.3,-h w*.3,-h w/2,-h*.55 w/2,0 color girth
+lid-dome : group                                     # a lid on a pot's rim, its middle at the origin
+  with color steel, r 60, h 20, knob_c black
+  dome: blob r,0! r*.86,-h*.6 r*.3,-h 0,-h*1.04 both color shaded
+    mark foot: oval r,r*.2 color-14 at 0,r*.06
+  knob: blob 9,-h-13 12,-h-6 6,-h+2! both knob_c
+glass-pane : group                                   # a mark: light on glass, two slanting strips
+  with color white, w 12
+  poly 0,-90 w,-90 -w*2,90 -w*3,90 color fade .25 at -w*.5,0
+  poly 0,-90 w*.4,-90 -w*2.6,90 -w*3,90 color fade .25 at w*1.4,0
+folded : group                                       # a cloth, a blanket folded up: `layers` on each other, w wide, the front's foot at the origin
+  @stand
+  with color red, w 120, h 60, deep 50, layers 2
+  side: poly w/2-6,0 w/2-6,-h w/2+deep,-h-deep*.5 w/2+deep,-deep*.5 color-16 round 9
+  top: poly 6-w/2,6-h w/2,6-h w/2+deep,-h-deep*.5 deep-w/2,-h-deep*.5 color+10 round 9
+  front: box w,h/layers+1 color round h/layers*.4 x layers at 0,-h/layers*(i+.5)
+key-cut : group                                      # a flat key hanging from its bow's hole at the origin, 120 long
+  with metal steel+10
+  shaft: poly -7,24 8,24 8,56 12,62 6,70 12,78 6,86 12,94 0,118 -7,108 metal
+    mark groove: line -2,24 -2,106 metal-24 2.4
+  bow: oval 22 metal at 0,10
+  hole: oval 6 white at 0,0
+key-old : group                                      # a key with a bit, hanging from its bow at the origin, 100 long
+  with metal gold
+  shaft: limb 0,10 0,92 metal 8
+  bit: poly 0,64 22,64 22,72 14,72 14,78 22,78 22,88 0,88 metal
+  bow: ring 17,9 metal
+smoke-curl : line                                    # a thread of smoke rising from the origin, 60 high
+  pts 0,0 9,-14 -3,-28 8,-44 2,-60
+  color smoke+20 wide 4
+bubble : group                                       # a soap bubble
+  with r 8
+  ball: oval r glass+30 fade .72 thick 1.6
+  glint: oval r*.25 white edge none at -r*.35,-r*.35
+wickerwork : group                                   # a mark: woven rods, n rows of m
+  with color wicker, n 8, m 12
+  row: group x n at left+odd(i)*width/m/2,top+height*(i+.5)/n
+    rod: box width/m*.96,height/n*.9 color+8 round 2.5 edge color-34 thick 1.2 x m+1 step width/m
+barrel-stand : group                                 # staves and iron hoops, 116 wide, `high`; its top open or closed (`head_c`)
+  @stand
+  with wood oak-6, hoop_c iron+6, high 156, head_c oak-16
+  body: blob 46,-high! 58,-high*.5 46,0! 32,9 0,12 both wood shaded
+    mark stave: line (i-3.5)*13,-high-8 (i-3.5)*17,-high/2 (i-3.5)*13,14 wood-28 1.8 x 8
+    mark hoop: arc 48,12 180 0 hoop_c 10 at 0,-high+14
+    mark hoop: arc 56,13 180 0 hoop_c 10 at 0,-high*.68
+    mark hoop: arc 56,13 180 0 hoop_c 10 at 0,-high*.33
+    mark hoop: arc 48,12 180 0 hoop_c 10 at 0,-10
+  rim: oval 46,12 wood+10 at 0,-high
+  head: oval 39,8.6 head_c at 0,1-high thick 1.8
+pail-wood : vessel-round                             # a wooden bucket, 84 high
+  color oak-6 mouth 46 high 80 fill water+10 dip .22 gloss 0
+  body 46,-80! 36,0! 26,7 0,9
+    mark stave: line (i-3)*13,-84 (i-3)*10,12 color-30 1.8 x 7
+    mark hoop: arc 45,10 180 0 iron 7 at 0,-62
+    mark hoop: arc 39,9 180 0 iron 7 at 0,-16
+sack-tied : group                                    # a full bag tied at the neck, 110 high, on the origin
+  @stand
+  with color sand-10, tie_c brown, w 62
+  frill: blob -12,-88! -30,-112! -12,-106 -4,-116! 8,-106 28,-114! 12,-88! color+6
+  body: blob 0,-92 14,-88 w*.72,-60 w,-20 w*.8,2 0,5 both color shaded
+    mark fold: line 4,-88 14,-66 18,-46 color-20 2 mirror
+  tie: limb -15,-90 15,-90 tie_c 8
+plinth : group                                       # a small wooden stand under a thing shown upright, its top at the origin
+  with wood walnut, w 46
+  step: box w*.72,8 wood+8 round 2 at 0,4
+  foot: box w,10 wood round 2 at 0,12
+slat-box : group                                     # an open wooden box of slats seen from its corner, 110 wide: compost, fruit
+  with wood oak, n 5, w 100, h 88, deep 34, fill bark
+  inside: poly -w/2,-h -w/2+deep,-h-deep*.5 w/2+deep,-h-deep*.5 w/2,-h fill
+  gap: poly -w/2,-h w/2,-h w/2+deep,-h-deep*.5 w/2+deep,-deep*.5 w/2,0 -w/2,0 wood-40
+  side: poly w/2,0 w/2+deep,-deep*.5 w/2+deep,-deep*.5-h/n*.72 w/2,-h/n*.72 wood-16 x n step 0,-h/n at 0,-2
+  front: box w,h/n*.72 wood x n step 0,-h/n at 0,-h/n*.36-2
+  post: box 9,h+6 wood-10 at w/2-4,-h/2 mirror
+office-table : group                                 # a table from the front to sit behind, its top 78 high
+  with wood oak, w 200
+  leg: box 9,72 wood-14 at w/2-12,-36 mirror
+  board: box w-24,44 wood-6 at 0,-50
+  top: box w,9 wood+6 round 2 at 0,-76
+picture-frame : group                                # w by h, a picture inside in place of `picture`
+  with frames gold, w 150, h 110, wide 11
+  frame: box w+wide*2,h+wide*2 frames round 2
+  inner: box w+wide*.8,h+wide*.8 frames-14 thick 1.6
+bucket-held : group
+  with color red
+  handle: arc 13,14 180 180 iron 2 at 0,14
+  body: poly 14,14 10,42 both color
+key-ring : group
+  ring: ring 9,7 steel at 0,4
+  key: group at 0,12 around 3 by 0,0 fan 60 first 0
+    shaft: line 0,4 0,24 brass-10 3.4
+    bit: line 0,22 5,22 brass-10 3
+    bow: oval 4 brass at 0,4
+bulb : group                                         # a light bulb, its cap at the grip
+  with color lemon
+  cap: box 11,12 steel round 2 at 0,-2
+  glass: blob 0,-46 14,-38 16,-26 7,-13 6,-8! both color
+  wire: line -4,-10 -5,-24 0,-20 5,-24 4,-10 orange 1.6
+mug-broken : mug
+  crack: line -20,-102 5,-68 -15,-46 10,0 black 9
+  gap: poly 8,-120 50,-120 50,-56 20,-80 paper edge none
+salt-shaker : group                                  # stands on the origin, 60 high
+  body: poly 11,-44 16,0 both glass round 4
+  salt: poly 13,-28 15,-2 both white edge none
+  cap: blob -12,-44! -8,-56 8,-56 12,-44! steel
+  hole: oval 1.4 black x 3 at -5+i*5,-50 edge none
+steel-pot : group                                    # 100 wide, its rim about y -30
+  with color steel
+  ear: limb 48,-16,8 62,-16,8 62,0,8 48,0,8 color-20 mirror
+  body: poly 50,-28 47,34 both color shaded 14 round 6
+  rim: oval 50,8 color-14 at 0,-28
+  liquid: oval 43,5 water at 0,-27
+water-tap : group                                    # its mouth at the origin, water running down
+  stream: limb 0,-4,8 0,60,8 water+10 edge none flat
+  pipe: limb 64,-28,16 20,-28,16 2,-24,15 0,-2,14 chrome flat
+  handle: box 34,8 chrome-12 round 3 at 24,-50
+  stem: box 8,16 chrome-20 at 24,-42 behind
+open-box : group                                     # an empty cardboard box, 100 wide, its mouth up
+  with color card
+  inside: poly -50,-20 -26,-44 50,-44 28,-20 color-26
+  thing: none at 0,-30
+  front: poly -50,-20 28,-20 28,44 -50,44 color
+  side: poly 28,-20 50,-44 50,20 28,44 color-14
+desk-front : group                                   # a big desk hides the legs, 150 wide
+  with color walnut, w 150
+  top: box w,9 color+8 at 0,-92 round 2
+  body: box w-14,88 color at 0,-44 shaded 8
+  panel: box w-44,58 color-12 at 0,-46 round 2 thick 1.6
+lectern : group                                      # a speaker's desk with two microphones, hides the legs
+  with color oak, emblem gold
+  mic: limb 7,-104,2 5,-120,2 0,-128,2 iron mirror
+  head: oval 3,4 iron at 0,-130 mirror
+  desk: poly 40,-108 34,-94 both color
+  body: poly 31,-94 26,0 both color shaded 12
+  emblem: star 13 5 .45 emblem at 0,-56
+  foot: box 66,8 color-15 at 0,-4
+umbrella-inside-out : group                          # blown over; held at the origin, its stick up
+  stick: line 0,0 0,-74 walnut 4
+  cloth: poly 0,-66 14,-78 30,-84 46,-104 60,-108 40,-70 20,-54 0,-50 both red
+  rib: line 0,-52 54,-104 red-20 2 mirror
+crate-shelf : group                                  # an angled crate for fruit, 60 wide; its lip's upper edge at y 0
+  with color oak, w 60
+  back: poly w*-.42,-20 w*.42,-20 w*.5,0 w*-.5,0 color-22
+  front: box w,17 color round 1 at 0,8.5
+  line: line w*-.5+3,8 w*.5-3,8 color-16 1.6
+carton-shut : group                                  # a taped cardboard carton, its foot's middle at the origin
+  with color card, w 60, h 40
+  box: box w,h color round 1.5 at 0,h*-.5
+  tape: box w*.16,h*.34 color+20 edge none at 0,h*-.83
+  line: line w*-.5+2,h*-.98 w*.5-2,h*-.98 color+16 1.6
+jar-sweets : group                                   # a clear bin of sweets, 32 wide, 28 high, its foot's middle at the origin
+  with color red
+  glass: blob -15,0! -15,-22 -11,-26! 11,-26! 15,-22 15,0! glass+26
+    mark sweet: oval 4.6 color x 10 at -11+mod(i;4)*8-odd(floor(i/4))*4,-3-floor(i/4)*6.4 edge color-30 thick 1
+  lid: box 24,4 color+10 round 1 at 0,-27 thick 1.4
+flower-pail : group                                  # a pail of flowers, 60 high, its foot at the origin
+  with color red, metal steel
+  leaf: leaf 26,6 leaf-14 x 6 at 0,-16 turn -150+i*24 thick 1.4
+  stem: line 0,-14 -14+i*7,-44 leaf-20 2 x 5
+  bloom: fused at 0,-48
+    oval 7 color at -13,3
+    oval 7.4 color at -5,-3
+    oval 7.4 color at 5,-3
+    oval 7 color at 13,3
+  heart: oval 1.8 color+34 x 6 at -13+i*5.2,-49+3*odd(i) edge none
+  pail: poly -10,-18 10,-18 7,0 -7,0 metal
+plant-money : group                                  # a seedling with a coin for its flower, in a pot
+  stem: line 0,-14 0,-44 leaf 3
+  leaf: leaf 18,9 leaf turn -30 mirror at 0,-24
+  coin: coin size .55 at 0,-52
+  pot: poly 11,-16 8,4 both terracotta
+bouquet : group                                      # held at the origin by its stalks
+  with flower rose, other white, paper_c paper
+  leaf: leaf 20,5 leaf around 7 by 3,-14 fan 170
+  bloom: group x 7 at (mod(i;4)-1.5)*8+floor(i/4)*4,-18-floor(i/4)*8-3*sin(60*mod(i;4))
+    oval 5.4 mix(flower;other;odd(i)) scallop 1.2,6
+    oval 1.8 yellow edge none
+  wrap: poly 3,8 13,-12 0,-16 both paper_c thick 2
+gift : group                                     # tied with a ribbon, its middle at the origin
+  with color teal, ribbon red, w 34, h 26
+  box: box w,h color
+  band: box 6,h ribbon
+  lid: box w+5,8 color+10 at 0,-h/2
+  tie: box 6,8 ribbon at 0,-h/2 edge none
+  bow: bow ribbon at 0,-h/2-5
+balloon : group                                      # on its string, the hand at the origin
+  with color red, len 60
+  string: line 0,0 3,-len*.4 0,-len slate 1.4
+  bag: blob 0,-len 10,-len-6 17,-len-24 11,-len-41 0,-len-46 both color shine
+  knot: poly 0,-len-1 3,-len+4 both color thick 1.4
+bell-far : group                                     # 50 wide, 54 high
+  with color bronze
+  clapper: oval 5 color-30 at 0,28
+  body: blob 5,-26! 14,-16 17,8 27,24! 0,27 both color shaded 12
+  band: line -17,8 0,11 17,8 color-24 2.4
+  ear: ring 7,3.5 color at 0,-30

@@ -39,7 +39,7 @@ globalThis.createImageBitmap = async () => ({ width: 1, height: 1, close() {} })
 globalThis.window = globalThis;
 globalThis.document = { createElement: canvas, addEventListener() {}, getElementById: () => null, querySelector: () => null, body: { appendChild() {} } };
 globalThis.navigator ??= {};
-globalThis.location = { search: "", href: "http://localhost/" };
+globalThis.location = { search: process.env.SEARCH ?? "", href: "http://localhost/" };
 globalThis.addEventListener = () => {};
 const answer = (b) => ({ ok: !!b, status: b ? 200 : 404, json: async () => (b ? JSON.parse(b) : {}), text: async () => (b ? b.toString() : ""),
                          arrayBuffer: async () => (b ? b.buffer.slice(b.byteOffset, b.byteOffset + b.length) : new ArrayBuffer(0)) });

@@ -1,0 +1,224 @@
+# WEAPONS WITH POWDER, AND WHAT THEY SHOOT.
+rifle-gun : rifle "Rifle"
+  strap: line -36,14 -10,28 30,2 leather 3 behind
+gun-barrel : rifle "Barrel of a gun"
+  @show barrel
+gun-sight : rifle "Telescopic sight"
+  scope: scope-tube at 6,-15
+  @show scope
+scope-tube : group
+  mount: box 5,7 iron at 8,6 mirror
+  tube: box 44,8 black round 2
+  end: poly 18,-4 30,-7 30,7 18,4 black
+  eyepiece: poly -18,-4 -26,-6 -26,6 -18,4 black
+  dial: box 7,6 iron at 0,-6 round 1
+  lens: oval 2,6 sky at 30,0
+air-rifle : rifle "Air rifle"
+  wood oak metal iron-10
+  lever: line 10,2 40,1 iron+20 3
+  scope: scope-tube size .7 at 4,-14
+  tin: tin-can blue at 104,40 size .3
+  pellet: oval 2.4,1.6 lead x 5 at -20+i*8,26-odd(i)*4
+shotgun : group "Shotgun"                            # broken open? no: two barrels side by side
+  stock: blob -62,2! -60,22! -46,20 -20,6 0,5! 0,-6! -16,-4 walnut
+  action: box 22,14 steel at 8,0 round 2
+  trigger: line 2,7 5,14 13,13 14,7 iron 2
+  fore-end: blob 20,1! 56,1! 52,9 24,9 walnut
+  barrel: box 104,4.6 iron at 70,-4 round 1
+  barrel: box 104,4.6 iron+14 at 70,.6 round 1
+  shell: shotgun-shell at 0,40 size .8 turn 80
+  shell: shotgun-shell at 34,38 size .8 turn 100
+shotgun-shell : group
+  case: box 11,26 red round 2 at 0,-4
+  base: box 13,9 brass at 0,10 round 1
+submachine-gun : group "Submachine gun"
+  butt: line -20,-6 -58,-6 -58,14 -52,14 iron 5
+  body: box 56,14 iron at 6,-4 round 2
+  shroud: box 30,9 iron+10 at 48,-5 round 1
+  hole: oval 1.8 black x 4 at 38+i*7,-5 edge none
+  muzzle: box 9,6 iron at 67,-5
+  grip: poly -14,2 -4,2 -8,24 -18,23 black round 2
+  magazine: poly 14,3 24,3 28,42 18,43 iron-20 round 1
+  trigger: line -4,3 -1,10 8,9 9,3 iron 2
+  sight: box 4,6 iron at -14,-14
+  sight: box 3,6 iron at 60,-12
+machine-gun : group "Machine gun"                    # on its tripod, a belt of cartridges running in
+  @stand
+  leg: limb 6,-52 -46,0 iron wide 6
+  leg: limb 6,-52 40,0 iron wide 6
+  leg: limb 6,-52 8,0 iron-14 wide 6 behind
+  body: box 62,20 iron at -6,-64 round 2
+  jacket: box 62,13 olive at 54,-66 round 5
+  rib: line 0,-6 0,6 olive-28 2 x 5 at 32+i*11,-66
+  muzzle: poly 84,-69 98,-73 98,-59 84,-63 iron
+  handle: ring 9,6 walnut at -44,-62 
+  sight: box 4,12 iron at 4,-79
+  cartridge: cartridge-one x 7 at -14+i*1.5,-50+i*7 turn 90 size .28
+  box: box 34,26 olive at -14,-13 round 2
+cartridge-one : group                                # upright, 80 high, its middle at the origin
+  with case_c brass, tip_c copper
+  bullet: blob 0,-44! 7,-28 9,-10! both tip_c
+  case: poly 9,-12 10,-6 13,0 13,34 both case_c shine
+  rim: box 28,5 case_c-12 at 0,37 round 1
+cartridge : cartridge-one "Cartridge"
+bullet : group "Bullet"
+  shape: blob 0,-50! 13,-30 18,0 18,34! both copper shine
+  ring: box 37,5 copper-20 at 0,14 round 1
+  ring: box 37,5 copper-20 at 0,24 round 1
+ammunition : group "Ammunition"
+  @stand
+  box: box 110,54 olive at 0,-27 round 3
+  lid: poly -55,-54 55,-54 66,-84 -44,-84 olive+10
+  stripe: box 110,9 yellow at 0,-14 edge none
+  word: text "7.62" 20 white bold at 0,-33
+  shell: cartridge-one x 7 at -42+i*14,-60 size .5 under box
+  loose: cartridge-one x 2 at 76+i*4,-7-i*0 turn 90 size .5
+grenade : group "Hand grenade"
+  @stand no
+  body: blob 0,-34 26,-28 34,4 24,34 0,42 both olive shaded 16
+    mark rib: line -40,0 40,0 olive-35 3 x 4 at 0,-18+i*15
+    mark rib: line 0,-40 0,50 olive-35 3 x 4 at -24+i*16,0
+  neck: box 22,14 iron at 0,-39 round 1
+  top: box 28,8 iron+10 at 0,-49 round 2
+  lever: limb -4,-53,6 30,-50,6 42,-28,6 42,10,5 steel
+  pin: line -14,-49 -24,-49 steel 3
+  ring: ring 12,8.6 steel at -35,-47
+bomb : group "Bomb"                                  # falling from an aeroplane
+  body: blob 0,58 20,38 24,4 12,-36! -12,-36! -24,4 -20,38 olive-10 shine
+  band: poly -23,10 23,10 22,18 -22,18 yellow
+  fin: poly 8,-26 34,-44 34,-70 8,-54 olive-24 mirror
+  fin: box 8,40 olive-24 at 0,-50
+  ring: box 74,9 olive-24 at 0,-68 round 2
+nuclear-bomb : group "Nuclear weapon"
+  @stand
+  smoke: fused
+    stem: blob -16,0! -10,-40 -13,-90 13,-90 10,-40 16,0! smoke+30
+    foot: oval 60,14 smoke+30 at 0,-4
+    cap: oval 44,30 smoke+30 at -28,-116
+    cap: oval 44,30 smoke+30 at 28,-116
+    cap: oval 48,34 smoke+30 at 0,-134
+    skirt: oval 34,9 smoke+30 at 0,-74
+  glow: oval 48,13 flame at 0,-98
+  glow: oval 24,9 lemon at 0,-98 edge none
+  sign: oval 24 yellow at 74,-30
+  blade: sector 17 60 -30 black x 3 spin 120 at 74,-30 edge none
+  hub: oval 5 yellow at 74,-30 edge none
+  hub: oval 3 black at 74,-30 edge none
+land-mine : view "Mine"                              # buried just under the grass
+  frame: box 220,150 day round 20
+  soil: box 240,120 soil at 0,45
+  turf: blob -120,-12! 120,-12! 120,6! 40,2 0,6 -40,2 -120,6! grass
+  body: box 96,34 olive at 0,24 round 6
+  lid: box 74,9 olive+12 at 0,4 round 3
+  plate: box 34,8 black at 0,-4 round 2
+  spring: line -8,8 8,11 -8,14 8,17 steel 2
+  stone: oval 7,5 stone x 6 at -90+i*36,56+odd(i)*12
+  sign: group at 74,-24
+    stick: box 4,40 walnut at 0,6
+    board: poly 0,-40 22,-6 -22,-6 red round 2
+    skull: oval 6,5.4 white at 0,-20 thick 1
+    jaw: box 6,5 white at 0,-14 thick 1
+torpedo : group "Torpedo"
+  body: blob -70,-6! -40,-14 60,-14 84,-8 92,0 84,8 60,14 -40,14 -70,6! steel shine
+  nose: blob 62,-14! 84,-8 92,0 84,8 62,14! red
+  band: box 7,28 yellow at 30,0
+  fin: poly -40,-13 -66,-30 -74,-30 -68,-6 steel-20
+  fin: poly -40,13 -66,30 -74,30 -68,6 steel-20
+  shaft: box 14,6 iron at -76,0
+  blade: leaf 24,9 brass turn 90 at -82,0 blunt
+  blade: leaf 24,9 brass turn -90 at -82,0 blunt
+  bubble: oval 3+rnd(i)*3 sky+30 x 7 at -96-i*7,rnd(i+2)*30-15
+rocket-launcher : group "Rocket launcher"
+  tube: box 124,17 olive at 0,0 round 2
+  mouth: box 9,23 olive-20 at 62,0 round 2
+  back: poly -60,-8 -78,-16 -78,16 -60,8 olive-20
+  rocket: poly 66,-10 92,-14 112,0 92,14 66,10 olive+20
+  tip: poly 98,-10 112,0 98,10 red
+  grip: poly 10,8 20,8 16,34 6,33 black round 2
+  grip: poly 36,8 45,8 43,30 34,30 black round 2
+  rest: box 34,9 walnut at -24,10 round 3
+  sight: scope-tube at 14,-20 size .8
+flamethrower : group "Flamethrower"
+  tank: box 24,74 olive round 11 at -78+i*27,8 x 2
+  strap: line -90,-8 -40,-8 brown 5
+  cap: box 9,9 brass at -78+i*27,-33 x 2
+  hose: limb -52,40,5 -30,60,5 -6,40,5 -4,4,5 black
+  pipe: limb -14,0 48,-8 iron wide 8
+  grip: poly -8,3 2,2 0,24 -10,24 black
+  nozzle: poly 44,-13 58,-14 58,-3 46,-3 iron-14
+  fire: blob 58,-9! 78,-26 104,-24 100,-36 136,-20! 120,-8 138,8! 106,6 82,4 flame
+  heart: blob 60,-9! 82,-17 112,-12! 84,-3 lemon edge none
+howitzer : group "Howitzer"
+  @stand
+  trail: limb -80,-6,9 -4,-34,12 olive-14
+  spade: poly -88,-14 -74,-12 -76,4 -92,2 olive-24
+  barrel: group at 0,-46 turn -32
+    tube: box 112,11 olive at 50,0 round 2
+    brake: box 16,17 olive-14 at 108,0 round 2
+    slide: box 58,8 olive-20 at 24,9 round 2
+    breech: box 24,19 olive-24 at -8,0 round 2
+  shield: poly 6,-82 18,-84 24,-22 10,-20 olive+8
+  wheel: oval 25 rubber at 0,-25
+  rim: oval 15 olive at 0,-25
+  hub: oval 5 olive-24 at 0,-25
+  bolt: oval 1.8 olive-40 around 6 by 9.5,0 at 0,-25 edge none
+artillery : group "Artillery"
+  @stand
+  gun: howitzer x 3 at (i-1)*-46,(i-1)*30 size .9
+  shell: cartridge-one x 4 at 72+i*15,38 size .5
+explosion : explosion-shape "Explosion"
+gunshot : group "Shot"
+  gun: pistol size 1.5
+  flash: star 30 9 .45 flame at 74,-3
+  heart: star 17 9 .5 lemon at 74,-3 edge none
+  bullet: blob 16,0! 6,-5 -8,-5! -8,5! 6,5 copper at 128,-3
+  speed: line 0,0 -18,0 grey 2 x 3 at 116,-9+i*6
+squadron : group "Squadron"
+  jet: jet-above x 5 at (i-2)*46,abs(i-2)*40 size .8
+  trail: line 0,34 0,70 cloud 5 x 5 at (i-2)*46,abs(i-2)*40 behind
+jet-above : group                                    # from above, its nose up
+  wing: poly 0,-14 40,22 40,30 0,22 both steel-10
+  tail: poly 0,24 18,40 18,46 0,42 both steel-10
+  body: blob 0,-50! 6,-26 7,30 4,44 0,46 both steel
+  cockpit: blob 0,-30 3.6,-18 0,-8 both navy
+  badge: star 6 5 .45 gold at 27,20 mirror thick 1.2
+fighter-jet : jet-above "Fighter aircraft"
+  missile: box 3,20 white at 34,12 mirror thick 1.2
+fleet : sea-scene "Fleet"
+  ship: warship-side x 2 at -52+i*104,24 size .62
+  ship: warship-side at 0,66 size 1.05
+warship-side : group                                 # the waterline at the origin, the bow right
+  mast: line 0,-44 0,-76 iron 3
+  dish: line -8,-66 8,-66 iron 3
+  bridge: poly -24,-18 -18,-46 14,-46 22,-18 steel
+  window: box 5,4 navy x 4 at -10+i*7,-38 thick 1
+  funnel: box 13,22 steel-14 at -34,-28
+  turret: box 20,9 steel-10 at 44,-20 round 3
+  gun: line 52,-22 74,-26 iron 3.4
+  turret: box 18,8 steel-10 at -62,-20 round 3
+  gun: line -70,-22 -88,-26 iron 3.4
+  hull: poly -92,-16 100,-20 84,8 -84,8 steel-6
+  foot: poly -88,1 88,1 84,8 -84,8 red-20
+arsenal : room "Arsenal"
+  paint stone+10  boards concrete
+  rack: box 150,10 walnut at -28,38
+  rail: box 150,8 walnut at -28,-34
+  gun: rifle x 5 at -86+i*27,-4 turn -90 size .85
+  shelf: box 60,6 walnut at 82,-20+i*36 x 2
+  grenade: grenade x 3 at 64+i*18,-34 size .24
+  shell: cartridge-one x 5 at 62+i*10,-3 size .36
+  crate: box 58,34 olive at 78,72 round 2
+  word: text "TNT" 18 yellow bold at 78,72
+  crate: ammunition at -10,92 size .6
+armament : group "Weapons"                           # crossed: a sword, a rifle, the shield before them
+  sword: sword len 130 at -52,64 turn 40 size 1.1
+  rifle: rifle at 40,38 turn -128 flipv size 1.2
+  shield: shield-heater red gold size 1.5
+bombing : scene "Bombing"
+  air smoke+10  earth concrete-20  horizon 62
+  plane: jet-above x 2 at -50+i*84,-66+i*8 turn 90 size .8
+  bomb: bomb x 3 at -78+i*46,-26+i*18 size .2 turn -20
+  house: building wide 40 high 46 floors 2 bays 2 rise 16 at -84,74
+  house: building wide 40 high 60 floors 3 bays 2 rise 14 wall brick at 92,72
+  blast: explosion-shape at 34,52 size .62
+  smoke: cloud smoke-14 at 40,2 size 1.1 under blast

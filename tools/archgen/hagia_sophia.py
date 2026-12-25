@@ -7,9 +7,9 @@
 #   x runs across the church (north +x), z along it (east +z). Numbers are worked here and written as numbers.
 #   (A `wall`'s thickness lies on the -z side of its placement -- the -x side, turned a quarter.)
 import os, json, math
+from kit import parts_build, write_json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 Q = math.pi / 2
 
 S, PIER, SPRING = 31.0, 5.0, 24.0                  # the square, its piers, the great arches' springing
@@ -163,4 +163,4 @@ add("minarets", {"type": "component", "use": "components/minaret", "params": {"h
 doc = {"name": "Hagia Sophia",
        "_about": "HAGIA SOPHIA, Constantinople (532-37), at its real size and from the Byzantine kit (elements/byzantine.json): the 31m square between four piers and four great arches; PENDENTIVES turning it into the circle of forty windows the ribbed dome stands on, 55m up; east and west the SEMIDOMES on their own half rings of windows, each over a two-storey half-ring arcade opening into the space behind; the TYMPANUM walls closing the north and south arches, arcaded below and full of windows above; aisles and over them the GALLERIES, walked on, reached by a stair along each outer wall; the NARTHEX with nine doors into the nave and its own gallery; the APSE; the great BUTTRESSES; and the four Ottoman `minaret`s.",
        "params": {"detail": 4}, "base": {"height": 0.6, "steps": 2, "stepOut": 0.5, "margin": 3}, "railing": {"type": "stone"}, "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/hagia-sophia.json"), "w").write(json.dumps(doc, indent=2) + "\n")
+write_json("assets/architecture/hagia-sophia.json", doc, indent=2)

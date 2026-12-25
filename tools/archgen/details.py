@@ -1,9 +1,9 @@
 import os
+from kit import parts_build
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import json
 A = os.path.join(ROOT, 'assets/architecture/elements/')
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 g = 16
 # ---- battlements
 add("curtain wall", {"type": "box", "width": 14, "length": 1.4, "height": 7, "at": [[0, 0, 0, 0]]})
@@ -50,7 +50,7 @@ add("facade", {"type": "wall", "width": 6, "height": 5, "thickness": 0.6,
                "openings": [{"at": 3, "width": 1.4, "sill": 1.0, "springing": 3.2, "head": {"profile": "flat"}}], "at": [[0, 0, 3 * g, 0]]})
 add("aedicula pilasters", {"type": "colonnade", "order": "tuscan", "shaft": "square", "count": 2, "spacing": 2.1, "columnR": 0.15, "height": 3.0,
                            "entablature": {"h": 0.35, "depth": 0.36}, "at": [[0, 0.8, 3 * g + 0.12, 0]]})
-add("aedicula pediment", {"type": "roof", "form": "gable", "width": 0.5, "length": 2.8, "pitch": 24, "at": [[0, 4.15, 3 * g + 0.12, 1.5707963]],
+add("aedicula pediment", {"type": "roof", "form": "gable", "width": 2.8, "length": 0.5, "pitch": 24, "at": [[0, 4.15, 3 * g + 0.12, 0]],
                           "_about": "a WINDOW AEDICULA: pilasters either side, their entablature, and a pediment over it -- the frame of a classical window or door"})
 # ---- Romanesque portal: recessed orders
 for i, (w, z) in enumerate([(4.4, 0.0), (3.6, -0.5), (2.8, -1.0)]):

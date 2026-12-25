@@ -1,0 +1,233 @@
+# WORKS: factories, mines, building, power.
+
+factory : factory-hall "Factory"
+  @stand
+  stack: smokestack at 52,-46 behind
+industry : scene "Industry"
+  earth grass-14
+  stack: smokestack at -78,40 size .9
+  stack: smokestack at -46,40 size .8
+  hall: factory-hall at -30,58 size .9
+  tank: group at 78,60
+    body: box 50,50 white at 0,-25 shaded
+    top: oval 25,7 white-8 at 0,-50
+  pipe: limb 36,34 56,34 steel 6
+  lorry: lorry at 6,92 size 0.384
+company : office-block "Company"
+  @stand
+  sign: box 76,17 red round 2 at 0,-208
+  word: line -24,-208 24,-208 white 5
+corporation : group "Corporation"
+  @stand
+  left: office-block floors 6 wall teal at -78,0
+  right: office-block floors 7 wall violet at 78,0
+  middle: office-block floors 11 at 0,0
+  sign: ring 16,8 gold at 0,-262
+job-centre : building "Job centre"
+  wide 150 high 84 floors 2 bays 4 wall limestone
+  roof: roof-flat w 150 at 0,-84
+  board: box 110,20 blue round 2 at 0,-90
+  case: bag-tool leather size .7 at 0,-104
+  door size 1.1
+  queue: person at 98,4 size .36 cloth green hairs hair_brown
+  queue: person at 122,4 size .36 cloth rose skin skin4 hairs hair_black
+insurance-company : building "Insurance company"
+  wide 120 high 110 floors 3 bays 4 wall slate+30
+  roof: roof-flat w 120 at 0,-110
+  shade: umbrella at 0,-141 size 0.652
+central-bank : building "Central bank"
+  wide 190 high 78 bays 0 wall limestone
+  roof: roof-flat w 194 at 0,-78
+  dome: sector 38 180 180 verdigris at 0,-84
+  flag: line 0,-122 0,-146 iron 2.4
+  cloth: poly 0,-146 22,-140 0,-132 blue
+  column: column len 62 w 9 limestone+8 x 8 at -84+i*24,-6
+  step: box 206,8 limestone-10 at 0,-3
+  gable: poly 0,-112 58,-84 both limestone+6
+  coin: coin r 11 at 0,-94
+savings-bank : building "Savings bank"
+  wide 120 high 72 floors 1 bays 2 wall cream roofs crimson
+  roof: roof-flat w 120 at 0,-72
+  board: box 100,20 crimson at 0,-60
+  word: line -30,-60 30,-60 white 5
+  pig: piggy size 1.7 at 0,-103
+  windows by 0,10 
+stock-exchange : room "Stock exchange"
+  paint navy boards slate joints 0
+  board: box 206,84 black round 4 at 0,-44
+  curve: line -94,-20 -70,-38 -48,-26 -20,-56 2,-46 30,-72 52,-60 lime 3.4
+  row: line 0,0 14,0 white 2.4 x 6 at 62,-76+i*13
+  up: poly 0,-5 5,4 -5,4 mix(lime;red;odd(i)) x 6 at 88,-76+i*13 edge none
+  left: broker at -52,92 size .5
+  right: caller at 50,92 size .5
+construction-crane : crane-tower "Crane"
+  @stand
+  load: group at 84,-70
+    rope: line -22,12 0,-14 22,12 iron 2
+    beam: box 54,8 steel at 0,14
+scaffolding : building "Scaffolding"
+  wide 110 high 110 floors 3 bays 3 wall brick+16
+  scaffold: scaffold w 126 high 112
+workshop : room "Workshop"
+  paint sand boards concrete joints 0
+  board: box 150,60 oak at -20,-50
+  tool: hammer size .9 at -76,-42
+  tool: saw at -44,-54 turn 90 size 0.33
+  tool: spanner size .9 at -14,-44
+  tool: screwdriver size .9 at 12,-42
+  tool: scissors at 38,-46 turn 0 size .26
+  bench: table w 150 high 46 oak at -20,86
+  vice: group at 32,40
+    jaw: box 13,20 iron at 11,-12 mirror
+    screw: line -24,-9 24,-9 steel 4
+  plank: box 70,8 pine at -52,36
+  stool: group at 86,88
+    leg: line -8,0 -5,-28 oak-14 4 mirror
+    seat: oval 14,4 oak at 0,-29
+  lamp: pendant drop 14 at 72,-100
+forge : room "Forge"
+  paint brick-20 boards soil joints 0
+  mark bricks brick-34 9 1.4 on frame
+  hood: poly 20,-100 50,-22 both stone-14 at -64,0
+  hearth: box 96,54 stone at -64,56
+  coal: heap coal w 80 high 14 at -64,30
+  fire: leaf 34-i*5,14 mix(flame;lemon;i/3) turn -90 x 3 at -76+i*12,28
+  anvil: anvil-block at 26,92 size 1
+  smith: blacksmith at 78,92 size .62
+    no anvil
+production : scene "Production"
+  air plastic-6 earth concrete horizon 40
+  lamp: box 40,6 lemon x 3 at -74+i*74,-84
+  belt: conveyor-belt at 0,64 
+    no arrow
+  left: worker at -62,96 size .5
+    no arm-r
+  right: technician at 62,96 size .5
+  arm: automation size .7 at 6,24 behind
+    no belt parcel
+mine : scene "Mine"
+  earth soil+10
+  heap: heap coal+12 w 110 high 44 at 74,56
+  hall: house-small brick size 2 at -78,56
+  leg: limb -14,-50 -44,56 iron 6
+  leg: limb -8,-50 -8,56 iron 6
+  leg: limb 6,-50 22,56 iron 6
+  brace: line -30,8 16,8 iron 4
+  brace: line -20,-20 12,-20 iron 4
+  wheel: ring 20,15 iron at -4,-56
+  spoke: line -18,0 18,0 iron 2.4 x 3 spin 60 at -4,-56
+  rope: line -20,-46 -70,18 iron 2
+  cart: group at 34,86
+    coal: coal-heap size .6 at 0,-20
+    tub: poly 24,-26 17,-6 both rust
+    wheel: oval 6 iron at 11,-4 mirror
+  rail: line -110,90 110,90 iron 3
+mining : view "Mining"
+  frame: box 240,200 soil-20 round 22
+  mark speckle soil-30 40 6
+  tunnel: blob -96,100! -96,-20 -60,-66 0,-78 60,-66 96,-20 96,100! soil+16
+  floor: box 200,30 soil-6 at 0,86 edge none
+  seam: blob 40,-60 96,-30 104,70 60,70 52,20 coal+10
+  beam: box 200,14 oak-10 at 0,-56
+  prop: box 13,140 oak-10 at 82,18 mirror
+  lamp: oval 9 lemon at 0,-38
+  miner: miner at -12,84 size .66
+shaft : view "Shaft"
+  frame: box 240,200 day round 22
+  earth: box 260,150 soil at 0,50
+    mark layer: box 260,22 mix(sand;stone;i/2) x 3 at 0,-34+i*48 edge none
+  hole: box 56,190 black at 0,60
+  timber: box 7,150 oak at 30,40 mirror
+  rung: box 60,5 oak x 4 at 0,-20+i*36
+  rope: line 0,-70 0,38 steel 2.4
+  cage: box 38,44 iron+16 at 0,58
+  man: person size .19 cloth orange at 0,78
+  frame-l: limb -26,-26 0,-74 26,-26 iron 5 flat
+  wheel: ring 13,9 iron at 0,-76
+quarry : view "Quarry"
+  frame: box 240,200 day round 22
+  back: poly -120,-56 10,-56 24,-14 60,-14 72,28 120,28 120,100 -120,100 stone
+  mark layer: line -130,-34+i*21 130,-34+i*21 stone-18 2 x 6 on back
+  floor: box 260,60 sand-14 at 0,82
+  digger: excavator at 14.5,84 size 0.433
+  block: ngon 15 5 stone+8 x 4 at -92+i*20,72-odd(i)*10
+  dust: cloud stone+26 at -60,40 size .7
+refinery : scene "Refinery"
+  earth concrete
+  tower: group x 3 at -84+i*34,56
+    body: box 18,96-i*16 steel round 8 at 0,0-(96-i*16)/2 shaded
+    ring: box 24,4 steel-24 x 3 at 0,-20-i*20
+  flare: line -100,56 -100,-60 iron 3
+  flame: leaf 28,12 flame turn -80 at -100,-60
+  tank: group x 2 at 44+i*44,62
+    body: box 40,42 white at 0,-21 shaded
+    top: oval 20,6 white-8 at 0,-42
+  pipe: limb -100,72 110,72 copper 6 flat
+  pipe: limb -100,82 110,82 steel 6 flat
+  stand: box 5,22 iron x 5 at -90+i*46,82
+pipeline : scene "Pipeline"
+  earth sand
+  hill: hill sand-12 at 60,40 size 1.4 under ground
+  pipe: limb -130,60,30 40,26,16 130,14,9 steel flat
+  shine: line -126,52 40,21 steel+26 3
+  ring: box 7,36-i*8 steel-24 x 3 at -84+i*56,51-i*11 turn -11
+  stand: poly 9-i*2,0 12-i*2,34-i*7 both concrete x 3 at -56+i*56,62-i*13
+nuclear-power : scene "Nuclear power station"
+  tower: group x 2 at -62+i*66,52
+    steam: cloud white at 10,-100 size 1.2
+    body: blob 21,-84! 17,-50 30,0! both concrete+10 shaded
+  dome: group at 78,52
+    walls: box 44,40 white at 0,-20
+    top: sector 22 180 180 white at 0,-40
+  sign: group at 78,34
+    disc: oval 12 lemon
+    blade: sector 10 60 -120 black around 3 by 0,0 edge none
+  water: box 260,40 water at 0,92 edge none
+export-goods : scene "Export"
+  ship: container-ship at 13.1,54 size 0.877
+    no water
+  earth water
+  arrow: arrow green len 70 w 16 at 26,-66
+import-goods : export-goods "Import"
+  arrow turn 180 at 96,-66
+  arrow color blue
+  ship flip at -10,60
+tax-haven : beach-island "Tax haven"
+  chest: group at 34,40
+    coin: oval 6,4 gold x 7 at -18+i*6,-24-odd(i)*4
+    body: box 46,24 oak at 0,-10
+    band: box 5,24 iron at 15,-10 mirror
+    lock: box 8,9 gold at 0,-16
+supply-chain : group "Supply chain"
+  factory: factory at -100,-30 size .6
+  lorry: lorry at 14,40 size 0.458
+  shop: shop at 118,-34 size .62
+  arrow: arrow red len 44 w 9 turn 45 at -92,-10
+  arrow: arrow red len 44 w 9 turn -45 at 74,20
+bottleneck : group "Bottleneck"
+  @note many want through, one at a time gets out
+  glass: bottle w 44 glass sky+30 size 1.1
+    no label
+    no cap
+  ball: oval 9.5 orange x 4 at -30+i*20,-16 shine
+  ball: oval 9.5 orange x 3 at -20+i*20,-33 shine
+  ball: oval 9.5 orange x 4 at -30+i*20,-50 shine
+  ball: oval 9.5 orange x 3 at -20+i*20,-67 shine
+  ball: oval 9.5 orange x 4 at -30+i*20,-84 shine
+  ball: oval 9.5 orange x 3 at -20+i*20,-101 shine
+  ball: oval 9.5 orange x 2 at -10+i*20,-118 shine
+  one: oval 8 red at 0,-150 shine
+  way: arrow green len 40 w 11 at 0,-184 turn -90
+used-car : group "Used car"
+  @stand
+  car: motorcar color teal at 0,0 size 0.869
+  rust: blob -66,-30 -56,-36 -48,-28 -56,-20 rust edge none
+  tag: price-tag size .5 word "€" at 46,-84
+property : group "Property"
+  @stand
+  house: house-small at -20,0 size 3.4
+  post: box 6,84 white at 76,-42
+  arm: box 54,6 white at 62,-82
+  sign: box 44,30 red at 56,-60
+  key: line -10,0 8,0 white 4 at 60,-60
+  bow: ring 7,3.4 white at 46,-60 edge none

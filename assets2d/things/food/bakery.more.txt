@@ -1,0 +1,194 @@
+# BREAD, DOUGH AND PASTRY
+bread-butter : slice "Bread and butter"
+  butter: blob -42,-18 -20,-36 14,-26 38,-32 42,-6 34,30 4,36 -30,32 butter
+    mark curl: line -30,-10 -4,-2 24,-12 butter-14 3
+    mark curl: line -26,14 4,20 28,10 butter-14 3
+  knife: knife-flat at 74,44 turn -28
+wholemeal-bread : group "Wholemeal bread"
+  loaf: loaf-round brown w 84 high 62 at 0,20
+    body
+      mark seed: leaf 8,4 cream-8 x 26 at -76+rnd(i)*150,-60+rnd(i+30)*52 turn rnd(i+9)*180
+  slice: slice brown+18 brown-6 at 66,24 size .8
+    edge
+      mark seed: leaf 7,3 cream-8 x 16 at -36+rnd(i)*70,-34+rnd(i+30)*70 turn rnd(i+9)*180
+toast : slice "Toast"
+  crumb caramel+24  crust brown+8
+  edge
+    mark grill: line -34+i*17,-52 -34+i*17,60 brown+20 4 x 5
+  butter: box 34,28 butter round 4 at 4,2 turn 14 shaded
+  steam: steam at 0,-66
+rusk : group "Rusks"
+  rusk: slice amber+20 crust-8 x 3 at -40+i*36,(i-1)*4 turn 6 size .8
+open-sandwich : slice "Open sandwich"
+  crumb brown+22  crust brown-6
+  ham: blob -46,-22 -10,-38 40,-28 48,4 40,34 -6,28 -44,36 -36,4 pink+10
+  egg: group x 3 at -26+i*26,-14+odd(i)*24
+    white: oval 13,11 white
+    yolk: oval 6 amber edge none
+  gherkin: oval 9,7 lime+10 x 2 at -24+i*44,20 edge forest
+  parsley: leaf-coriander size .4 at 14,-22
+sandwich : group "Sandwich"
+  bottom: poly -80,44 66,44 80,26 -66,26 crumb round 3 edge crust-24
+  ham: blob -74,28 -40,18 0,26 40,18 78,24 40,32 -20,34 pink+10
+  tomato: box 60,9 red round 3 x 2 at -34+i*66,14
+  cheese: poly -70,2! 72,2! 50,18! 30,6! -4,18! -26,6! cheese
+  salad: blob -80,0 -50,-10 0,-6 50,-10 80,-2 40,8 -20,6 -60,8 lime wavy 2,12
+  top: poly -78,-10 66,-10 0,-70 crumb round 4 edge crust-24 shaded
+burger : group "Burger"
+  bottom: blob -66,34! 0,30 66,34! 58,56 0,60 -58,56 crust+6 shaded
+  patty: box 142,22 brown-12 round 10 at 0,24
+    mark speck: speckle brown-30 24 2
+  cheese: poly -70,10! 70,10! 40,30! 16,12! -10,28! -36,12! cheese
+  tomato: box 54,9 red round 4 x 2 at -32+i*64,4
+  salad: blob -76,-4 -40,-10 0,-6 40,-10 76,-4 50,6 20,1 -20,6 -56,2 lime wavy 2,14
+  bun: blob -70,-10! -66,-42 -36,-66 0,-72 36,-66 66,-42 70,-10! crust shaded
+    mark sesame: leaf 8,5 cream blunt x 13 at -44+mod(i;5)*22+odd(floor(i/5))*10,-60+floor(i/5)*14+abs(mod(i;5)-2)*4 turn i*50
+bread-crust : slice "Crust"
+  @show edge
+crumbs : group "Crumbs"
+  crumb: blob -5,0 -2,-5 4,-4 6,2 0,5 crust+mod(i;3)*12 x 22 at -70+rnd(i)*140,-24+rnd(i+20)*70 turn i*50 size .6+rnd(i+5)
+  roll: blob -40,-34 -30,-62 10,-70 40,-50 36,-30 22,-36! 10,-24! -6,-34! -20,-24! crust shaded
+rozok : group "Bread roll (rožok)"
+  @note The Slovak and Czech rolled stick of white dough.
+  roll: limb -90,26,16 -40,6,38 0,0,42 40,6,38 90,26,16 crust+6 shaded
+    mark turn: line -40+i*22,-28 -56+i*22,34 crust-16 3 x 5
+    mark salt: oval 2.4 white x 14 at -50+i*8,-10+odd(i)*8
+christmas-braid : group "Braided sweet loaf"
+  strand: limb -88+i*24,16,22 -66+i*24,-14,28 -44+i*24,8,22 caramel shaded x 6
+  strand: limb -88+i*24,-10,20 -70+i*24,18,26 -46+i*24,-4,20 caramel+12 x 6
+  almond: leaf 12,6 cream x 10 at -72+i*16,-14+odd(i)*22 turn i*50 thick 1.2
+yeast-dough : bowl-served "Yeast dough"
+  fill dough
+  china terracotta+30
+  dough: blob -64,4 -54,-32 -20,-54 22,-52 56,-28 64,4 30,14 -30,14 dough over content shaded
+    mark bubble: oval 6,4 dough-10 x 6 at -36+i*14,-30+odd(i)*16
+  arrow: arrow len 60 w 7 amber at -94,41 turn -90 size 0.724 mirror
+dough : group "Dough"
+  board: board-wood at 0,20
+  dough: blob -58,30 -56,-4 -28,-26 14,-28 50,-10 56,22 20,36 -30,38 dough shaded
+    mark fold: line -30,4 0,-8 30,4 dough-16 3
+  pin: roller at 6,-52 turn -14
+roller : group                                       # a rolling pin lying
+  grip: box 176,11 oak-14 round 5
+  roll: box 120,28 oak round 5 shaded
+sourdough : jar "Sourdough"
+  fill dough
+  body
+    mark hole: oval 5+rnd(i)*5,4+rnd(i)*4 dough-14 x 14 at -32+mod(i;4)*20,-68+floor(i/4)*18
+  lid: box 76,10 linen round 3
+  cloth: poly 36,-114 46,-92 both linen-6 round 4
+  band: box 74,4 red at 0,-104
+puff-pastry : group "Puff pastry"
+  layer: box 150-odd(i)*8,8 crust+34-odd(i)*18 round 3 x 9 at odd(i)*3,36-i*8
+  top: poly -76,-34 76,-34 60,-54 -60,-54 crust shaded round 3
+    mark cut: line -50+i*24,-34 -36+i*24,-54 crust-14 3 x 5
+dumplings-bread : plate "Dumpling"
+  slice: oval 26,19 cream x 5 at -44+i*21,-8-odd(i)*4 shaded
+    mark pore: speckle cream-16 12 1.8
+dumplings-potato : bowl-served "Halušky"
+  @note Small potato dumplings with sheep's cheese and bacon.
+  fill cream
+  piece: dumpling cream-4 r 9 x 20 at -52+mod(i;8)*15+floor(i/8)*8,4-floor(i/8)*12+odd(i)*3
+  cheese: oval 7,4 white x 7 at -40+i*13,-10+odd(i)*9 thick 1.2
+  bacon: box 8,6 crimson+10 round 1 x 7 at -42+i*14,-4-odd(i)*14 turn i*30 thick 1.2
+gnocchi : plate "Gnocchi"
+  piece: gnocco x 14 at -48+mod(i;6)*19+floor(i/6)*9,8-floor(i/6)*13 turn i*37
+  sage: leaf 24,10 olive+30 x 2 at -6+i*18,-26 turn -40+i*70
+gnocco : group
+  oval 13,9 butter+20 shaded
+    mark rib: line (i-1.5)*6,-8 (i-1.5)*6,8 butter-14 1.6 x 4
+potato-noodles : plate "Potato noodles with poppy seeds"
+  noodle: limb -15,0,4 0,0,11 15,0,4 butter+16 x 12 at -44+mod(i;5)*22+floor(i/5)*10,8-floor(i/5)*13 turn i*50
+  poppy: speckle-heap slate-30 at 0,-10 size 1.1
+  poppy2: speckle-heap slate-30 at 0,2 size -1,1
+pasta-elbow : pile "Elbow pasta"
+  of bit-elbow  rows 4  dx 32  dy 20  wild 80
+bit-elbow : group
+  limb -14,8,12 -9,-7,12 9,-7,12 14,8,12 amber+20 flat
+  end: oval 6,3 amber-24 at 14,8 thick 1.2
+pancake : plate "Pancakes"
+  cake: oval 56-i*1.4,18 crust+16 x 5 at 0,8-i*8
+  top: oval 46,13 crust at 0,-25 edge none
+  butter: box 20,11 butter round 2 at 0,-28
+  syrup: blob -34,-28 0,-20 34,-28 40,-6 30,-2 24,-16 4,-14 0,4 -8,4 -12,-15 -36,-18 caramel-10 fade .81 under butter
+pastry-cream : group "Cream slice"
+  bottom: box 130,16 crust round 3 at 0,42
+  custard: box 122,38 butter at 0,16
+  cream: box 122,18 white at 0,-12
+  top: box 130,14 crust round 3 at 0,-28
+  sugar: speckle-sugar at 0,-36
+speckle-sugar : group
+  oval 2.6,1.6 white x 26 at -60+rnd(i)*120,-2+rnd(i+9)*6 edge grey thick .6
+topping : group "Topping"
+  @show glaze
+  cake: blob -70,46! 0,58 70,46! 70,-12! -70,-12! crust shaded
+  glaze: blob -74,-14 -50,-32 0,-38 50,-32 74,-14 72,8 62,10 56,-4 40,-2 36,20 26,20 22,0 4,2 -2,14 -12,14 -16,0 -34,0 -40,24 -50,24 -54,-2 -66,2 chocolate
+  cherry: oval 11 red x 3 at -34+i*34,-36 shine
+gateau : group "Gateau"
+  @stand
+  stand: oval 92,14 porcelain at 0,-6
+  body: box 150,58 cream at 0,-40
+    mark layer: box 150,8 chocolate x 2 at 0,-52+i*22
+  bottom: oval 75,12 cream at 0,-12 under body
+  top: oval 75,17 white at 0,-68
+  cream: oval 9,8 white x 7 at -60+i*20,-74-4*(1-abs(i-3)/3)*-1
+  cherry: oval 7.5 red x 7 at -60+i*20,-83 shine
+cheesecake : group "Cheesecake"
+  side: poly -76,-10! 70,2! 70,44! -76,34! butter+30
+    mark base: box 200,12 crust-10 at 0,38 turn 4
+  top: poly -76,-10 70,2 30,-40 butter+14 round 2
+    mark brown: poly -76,-10 70,2 76,-10 28,-46 crust+14 fade .25
+  berry: berry crimson r 9 crown 0 x 3 at 14+i*16,-24-odd(i)*10
+gingerbread : group "Gingerbread"
+  man: fused
+    head: oval 24 caramel-10 at 0,-60
+    arm: limb 0,-24,24 52,-32,22 caramel-10 mirror
+    leg: limb 0,10,28 28,64,26 caramel-10 mirror
+    body: oval 26,36 caramel-10 at 0,-4
+  icing: line 44,-42 54,-22 white 4 mirror
+  icing: line 18,68 40,58 white 4 mirror
+  eye: oval 3.4 white at 8,-64 mirror edge none
+  smile: arc 11,8 140 20 white 3 at 0,-58
+  button: oval 4.4 red x 3 at 0,-24+i*17
+wafer : group "Wafers"
+  wafer: wafer-one x 3 at (i-1)*22,(i-1)*-26 turn -8
+wafer-one : group
+  back: box 130,34 brown round 2 at 0,9
+  layer: box 130,9 chocolate at 0,14 edge none
+  front: box 130,36 amber+26 round 3
+    mark checks: mesh crust 5 2.4
+cracker : group "Crackers"
+  cracker: cracker-one x 3 at -44+i*44,24-odd(i)*44 turn -12+i*14
+cracker-one : group
+  body: box 78,78 amber+30 round 5 teeth 3,28 shaded
+    mark hole: oval 3 crust-20 x 9 at -22+mod(i;3)*22,-22+floor(i/3)*22
+  salt: oval 2 white x 9 at -30+rnd(i)*60,-30+rnd(i+9)*60 edge grey thick .5
+chimney-cake : group "Trdelník"
+  back: oval 38,15 caramel-24 at 0,-74
+  body: poly 40,-74 40,66 both caramel
+    mark turn: limb -50,-60+i*24,22 50,-76+i*24,22 caramel+14 x 7 flat
+    mark sugar: speckle white 90 1.8
+  bottom: blob -40,66! -26,78 26,78 40,66! caramel-8 under body
+  hole: oval 27,9 caramel-50 at 0,-75
+  rim: oval 40,15 none edge caramel-40 at 0,-74
+choux-ring : group "Choux ring"
+  bottom: oval 78,42 crust at 0,16 shaded
+  cream: oval 72,36 white at 0,2 scallop 5,16
+  top: oval 74,36 crust+10 at 0,-14 scallop 2,14
+    mark glaze: oval 62,27 white at 0,-3 scallop 4,12
+    mark top: oval 24,9 crust+10 at 0,-2
+  hole: oval 21,8 crust-34 at 0,-14
+bundt-cake : group "Bundt cake"
+  body: blob -84,40! -80,-10 -52,-46 0,-54 52,-46 80,-10 84,40! 0,56 caramel shaded
+    mark flute: line (i-3)*8,-50 (i-3)*21,-10 (i-3)*27,56 caramel-20 4 x 7
+    mark sugar: blob -70,-20 -50,-60 50,-60 70,-20 50,-26 34,-10 18,-28 0,-12 -18,-28 -34,-10 -50,-26 white
+  hole: oval 17,6 caramel-50 at 0,-46
+pizza : group "Pizza"
+  crust: oval 100,64 crust shaded
+  sauce: oval 86,53 tomato at 0,-2
+  cheese: oval 80,48 cheese at 0,-3 rough 4,24
+  salami: oval 14,9 crimson+6 x 7 at 52*cos(i*60)*(1-floor(i/6)),-3+30*sin(i*60)*(1-floor(i/6))
+  olive: ring 6,2.6 black x 6 at 30*cos(i*60+30),-3+17*sin(i*60+30) size 1,.7
+  basil: leaf 17,9 leaf x 5 at 60*cos(i*72+20),-3+34*sin(i*72+20) turn i*70
+  cut: line -98,-14 98,10 crust-24 2.6
+  cut: line -40,-58 40,56 crust-24 2.6

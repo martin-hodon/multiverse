@@ -13,29 +13,21 @@
 #   The MINARETS are components/omani-minaret (square, then octagonal, balconies, a lantern under a small dome).
 #   Everything stands on the platform (PH), the flights up to it on three sides.
 #   East is +x, south is +z. Numbers are worked here and written as numbers.
-import os, json, math
+import os, json, math, functools
+from kit import parts_build
 import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from kit import tiles
+from kit import tiles, onion_h, finial as kit_finial, door as kit_door
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
+finial = functools.partial(kit_finial, add)
 comp = lambda use, params, at, **kw: {"type": "component", "use": use, "params": params, "at": at, **kw}
 Q = math.pi / 2
 r4 = lambda v: round(v, 4)
 
 # the onion's height over its springing (profiles.js onion): the bulb R1 = bulge a about a centre on the axis, the neck
 # R2 = neck a turning it up to the tip
-def onion_h(a, bulge, neck):
-    R1, R2 = a * bulge, a * neck
-    return math.sqrt(R1 * R1 - a * a) + math.sqrt(R1 * R1 + 2 * R1 * R2)
 BULGE, NECK = 1.08, .45
 ON = {"profile": "onion", "bulge": BULGE, "neck": NECK}
-def finial(name, x, y, z, h, about=None):
-    """the gold finial on a crown: a spike, a ball, the crescent's stem"""
-    d = {"type": "column", "radius": r4(h * .045), "height": h, "sides": 8, "taper": .3, "at": [[r4(x), r4(y), r4(z), 0]]}
-    if about: d["_about"] = about
-    add(name, d)
-    add(name + " ball", {"type": "column", "radius": r4(h * .1), "height": r4(h * .14), "sides": 10, "taper": .5, "at": [[r4(x), r4(y + h * .4), r4(z), 0]]})
 def domed(name, x, y, z, R, dt, H, n, about, fin):
     """a dome on a drum (components/drum-dome on the onion section), its finial on the crown"""
     add(name, comp("components/drum-dome", {"R": R, "dt": dt, "H": H, "n": n, "every": 1, "winW": r4(R * .22), "winSill": r4(H * .2),
@@ -60,7 +52,7 @@ HL = 2 * EZ                                  # its length, north to south: the r
 HH, HT, RS = 20.0, 2.0, .8                   # its walls' height and thickness, the roof slab
 # (a row of pointed windows `ev` apart that fits its face; a door in its middle)
 win = lambda ev, sp=12.0, ww=3.0: {"every": ev, "width": ww, "end": 4.0, "sill": 3.0, "springing": sp, "head": {"profile": "pointed", "spread": .5}}
-withdoor = lambda ev, dw, ds: {**win(ev), "with": [{"at": 0, "width": dw, "sill": 0, "springing": ds, "head": {"profile": "pointed", "spread": .5}}]}
+withdoor = lambda ev, dw, ds: {**win(ev), "with": [kit_door(0, dw, ds, {"profile": "pointed", "spread": .5}, glass=None)]}
 add("prayer hall", {"type": "enclosure", "plan": {"rect": [r4(HW), r4(HL)]}, "thickness": HT, "height": HH, "interior": True,
                     "faces": {"1": withdoor(14.4, 6.0, 9.0), "0": withdoor(12.0, 4.0, 6.0), "2": withdoor(12.0, 4.0, 6.0), "3": win(14.4)},
                     "at": [[r4(HC), 0, 0, 0]],

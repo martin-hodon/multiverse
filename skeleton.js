@@ -90,15 +90,19 @@ export const PERCH = { fold: [[80, -15, 10], [0, 0, 0], [15, -50, 0]], squeeze: 
 // swings it). Before, the neck's share was a turn about the neck's own axis -- a pill spun about its length, which shows
 // nothing -- so the head turned alone, as if on a pin, and the neck never followed
 export const LOOK = { head: .6, neck: .4 };
+// PITCH (2026-12-19): a bird modelled STANDING with its trunk tipped up (a songbird's 20 degrees, an owl's 60) flew with it
+// so tipped -- tail hanging, the body near upright under level wings. `pitch` (degrees, + nose up) turns the root part aloft
+// about its own origin, and keeps level what should stay so: each wing's root is turned back (its stroke about a level axis,
+// as built), the head too, and the tail's and neck's aims above are taken against the level, not the tipped body
 export const FLIGHT = { neck: 22, head: .9, tail: 174, straight: .55, front: [-75, 140, 70], hind: [-95, 25, -65],
-                        arm: 74, hand: 8, beat: 1.9, handK: .25, wave: 0, bob: .06, ease: 1.2 };
+                        arm: 74, hand: 8, beat: 1.9, handK: .25, wave: 0, bob: .06, ease: 1.2, pitch: 0 };
 function flightPose(def, parts, index) {
   const F = def.flight && typeof def.flight === "object" ? { ...FLIGHT, ...def.flight } : FLIGHT;   // (a species' own numbers: `flight` in its definition)
   const deg = Math.PI / 180, wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
   const dirOf = (p) => new THREE.Vector3(0, 1, 0).applyEuler(new THREE.Euler(...p.baseRot));
-  const neckI = index.get("neck");
+  const neckI = index.get("neck"), pitch = (F.pitch || 0) * deg;
   let neck = 0;
-  if (neckI !== undefined) { const d = dirOf(parts[neckI]); if (d.x > .05) neck = wrap(F.neck * deg - Math.atan2(d.y, d.x)); }
+  if (neckI !== undefined) { const d = dirOf(parts[neckI]); if (d.x > .05) neck = wrap(F.neck * deg - pitch - Math.atan2(d.y, d.x)); }
   const legs = parts.filter((p) => p.ik && !p.ik.follow);
   const isFront = (p) => legs.length >= 4 && p.ik.leg < 2;
   let speed = 0;
@@ -106,9 +110,11 @@ function flightPose(def, parts, index) {
     const id = def.parts[i].id, f = {};
     if (p.nod && neck) f.neck = neck;
     if (id === "head" && neck) f.rz = -neck * F.head;
+    if (id === "head" && pitch) f.rz = (f.rz ?? 0) - pitch;   // (PITCH: the head kept level)
+    if (p.parentIdx < 0 && pitch) f.pitch = pitch;   // (PITCH: the root tipped)
     if (id === "tail" && p.parentIdx >= 0) {
       const d = dirOf(p);
-      if (d.x < 0) f.pre = { c: new THREE.Vector3(...p.pos), a: wrap(F.tail * deg - Math.atan2(d.y, d.x)) };
+      if (d.x < 0) f.pre = { c: new THREE.Vector3(...p.pos), a: wrap(F.tail * deg - (parts[p.parentIdx].parentIdx < 0 ? pitch : 0) - Math.atan2(d.y, d.x)) };
     }
     if (/^tail\d+$/.test(id)) f.rz = -p.baseRot[2] * F.straight;
     const wk = /^tail\d*$/.test(id) ? (+id.slice(4) || 0) : def.parts[i].waveAt;
@@ -134,11 +140,16 @@ function flightPose(def, parts, index) {
       f.rx = sg * (hand ? F.hand : F.arm) * deg - p.baseRot[0];
       f.beat = hand ? 1 + (F.beat - 1) * F.handK : F.beat;   // (the hand follows the arm: a deeper beat of its own folds the tip straight up)
       if (!hand) speed = p.anim.speed;
+      if (!hand && pitch && p.parentIdx >= 0 && parts[p.parentIdx].parentIdx < 0) f.pre = { c: new THREE.Vector3(...p.pos), a: -pitch };   // (PITCH: its stroke kept level)
     }
     // (and any part's own turn aloft, `flyRot` [x, y, z] degrees added as it takes off: a wing folded along the flank at
     //  rest swept out to its spread, a dragon's fingers fanned)
     const fr = def.parts[i].flyRot;
     if (fr) { f.rx = (f.rx ?? 0) + fr[0] * deg; f.ry = (f.ry ?? 0) + fr[1] * deg; f.rz = (f.rz ?? 0) + fr[2] * deg; }
+    // (PITCH: a leg on the root keeps the line it was tucked to -- laid back under the tail, trailing -- not swung up with the body)
+    if (pitch && p.parentIdx >= 0 && parts[p.parentIdx].parentIdx < 0 && ((p.ik && !p.ik.follow) || /^(leg|thigh)[LR]?$/.test(id))) {
+      if (f.to !== undefined) f.to -= pitch; else f.rz = (f.rz ?? 0) - pitch;
+    }
     const fs = def.parts[i].flyScale;
     if (fs) f.sc = fs;
     const fu = def.parts[i].flyUp;
@@ -297,7 +308,15 @@ export function compileDef(def) {
   // their frame from it); `forwardFrom` names the part whose frame turns it instead -- a person's chest, so a trunk
   // turned at the waist faces where it turns (that frame is the root's own at rest)
   parts.forwardFrom = def.forwardFrom ? index.get(def.forwardFrom) ?? -1 : -1;
+  // HOP LIFT (2026-12-19): a hopper's own `hopLift` { period, h, phase } -- the body lifted h metres at the top of each
+  // hop, a period (gait-clock units: a part anim on that clock in step has speed 1 / period) from one to the next, its
+  // lift the sine's crest from phase (so a frog's legs kicking back on the same beat throw it up); faded with the
+  // stride. Opt-in under its own name: the older `hop` some mammals carry (jerboa, mink...) stays unread -- it is not
+  // in step with IK legs
+  const HL = def.hopLift;
+  parts.hop = HL && HL.h > 0 && HL.period > 0 ? { period: HL.period, h: HL.h, phase: HL.phase ?? 0 } : null;
   parts.flight = def.flight !== false && (def.mount?.fly || def.flight) ? flightPose(def, parts, index) : null;   // (`flight: false`: a flying mount with no FLIGHT pose -- a sky steed, folding its wings by PERCH and tucking its legs by skysteeds.js tuckLegs)
+  if (parts.flight) parts.flight.own = typeof def.flight === "object";   // (a FLIGHT pose of its own -- a bird's flags.flight; not a mount's)
   // (PERCHED: each wing part's place in its chain -- 0 the arm on the body, 1, 2 out along it -- and its side, the arm's)
   if (!parts.flight) for (const [i, p] of parts.entries()) {
     const id = def.parts[i].id, dp = def.parts[i];
@@ -512,6 +531,7 @@ export function writeAnimal(an, t, fA, fB, fC) {
   const U = parts.upright, up = U && an.upright > 1e-3 && !an.down && !fly ? U.a * an.upright : 0;
   _root.setPosition(an.position.x, an.position.y - rest - (fit ? fit.drop : 0), an.position.z);   // (an.rest: lying down, the body this much lower)
   if (fly) _root.elements[13] -= fly * parts.flight.bob * Math.sin(tw * parts.flight.speed * Math.PI * 2 + .6);   // (rising on the downstroke: FLIGHT)
+  if (parts.hop && !fly && !an.down) { const H = parts.hop, s = Math.max(0, Math.sin(tt / H.period * Math.PI * 2 + H.phase)); _root.elements[13] += H.h * amp * s * s; }   // (HOP: off the ground with the kick)
   let thighs = 0, nThighs = 0;   // (the legs' swing forward, summed: a skirt over them follows -- DRAPE)
   const swing = parts.follows ? (_swing.length < parts.length ? (_swing = new Float32Array(parts.length * 2)) : _swing) : null;   // (each part's forward swing: a panel follows its arm's -- LIFT)
   let trailK = 0, twist = 0;
@@ -553,12 +573,19 @@ export function writeAnimal(an, t, fA, fB, fC) {
       // (the idle parts each animal on its own beat -- a herd does not look about in step -- and a.flick: that power of
       //  the sine's crest only, a quick twitch now and then -- an ear)
       const ph = (a.wing ? tw : p.idle ? tm : a.amp ? tg : tt) * a.speed * Math.PI * 2 + (a.phase || 0) + (p.idle ? (an.idx ?? 0) * 2.39 : 0);
-      const d = an.down && a.wing ? 0 : (a.deg * Math.PI / 180) * (a.flick ? Math.pow(Math.max(0, Math.sin(ph)), a.flick) : Math.sin(ph)) * (a.amp ? amp : 1) * (a.wing && perch ? 1 - perch : 1)
+      // (a.bias, 2026-12-19: degrees added to the swing -- the beat's middle moved off the drawn pose. A SKY STEED's wings
+      //  are drawn spread ~30 degrees up and have no FLIGHT pose to lower them: the beat went from level to near upright,
+      //  never below the body; its bias centres the stroke. Faded with the swing: none when the wing is folded or still)
+      const d = an.down && a.wing ? 0 : (a.deg * (a.flick ? Math.pow(Math.max(0, Math.sin(ph)), a.flick) : Math.sin(ph)) + (a.bias || 0)) * Math.PI / 180 * (a.amp ? amp : 1) * (a.wing && perch ? 1 - perch : 1)
         * (fly && p.fl?.beat ? 1 + fly * (p.fl.beat - 1) : 1);
       // (2026-11-08) ALOFT THE HEAD HOLDS ITS LINE: the head's and neck's up-and-down swing (about z) fades out with an.fly --
       //  a pegasus or a griffin no longer nods as it flies; it still looks left and right (about y)
       const dz = fly && !a.wing && p.headish ? d * (1 - fly) : d;
-      if (p.sway) swayA = d; else if (a.axis === "x") rx += d; else if (a.axis === "y") ry += d; else rz += dz;
+      // (2026-12-19) A BIRD'S HEAD IS STEADY ALOFT: its look left and right (about y) fades to a fifth as it takes off -- a
+      //  flock of storks wagging their heads read wrong. Only a FLIGHT pose of its own (flags.flight, a bird's): a griffin
+      //  or a pegasus (mount.fly) still looks about
+      const dy = fly && !a.wing && p.headish && parts.flight.own ? d * (1 - .8 * fly) : d;
+      if (p.sway) swayA = d; else if (a.axis === "x") rx += d; else if (a.axis === "y") ry += dy; else rz += dz;
       // a.sway: side to side (about x) once a stride, with the legs -- a skirt swinging as the hips carry it from one
       // foot to the other (degrees; fades with the stride as the swing does)
       if (a.sway) rx += a.sway * Math.PI / 180 * Math.sin(phase + 1.2) * amp;
@@ -652,9 +679,13 @@ export function writeAnimal(an, t, fA, fB, fC) {
       _nod.makeTranslation(p.nod.x, p.nod.y, p.nod.z).multiply(_nodT.makeRotationY(an.look * LOOK.neck)).multiply(_nodT.makeTranslation(-p.nod.x, -p.nod.y, -p.nod.z));
       _local.premultiply(_nod);
     }
-    if (fly && p.fl?.pre && !held) {   // (aloft: the tail's root swung straight back about where it joins)
+    if (fly && p.fl?.pre && !held) {   // (aloft: the tail's root swung straight back about where it joins; a wing's root turned back against PITCH)
       const c = p.fl.pre.c;
       _nod.makeTranslation(c.x, c.y, c.z).multiply(_nodT.makeRotationZ(p.fl.pre.a * fly)).multiply(_nodT.makeTranslation(-c.x, -c.y, -c.z));
+      _local.premultiply(_nod);
+    }
+    if (fly && p.fl?.pitch && !held) {   // (PITCH: the root tipped about its own origin)
+      _nod.makeTranslation(p.pos[0], p.pos[1], p.pos[2]).multiply(_nodT.makeRotationZ(p.fl.pitch * fly)).multiply(_nodT.makeTranslation(-p.pos[0], -p.pos[1], -p.pos[2]));
       _local.premultiply(_nod);
     }
     const world = _mats[i] ?? (_mats[i] = new THREE.Matrix4());

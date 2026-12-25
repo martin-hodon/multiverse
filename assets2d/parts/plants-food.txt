@@ -1,0 +1,150 @@
+# FRUIT, VEGETABLES, GROCERIES, further kinds (on top of food.txt and plant.txt). Things lie or stand on the ground (@stand).
+#
+#   FRUIT = fruit-round (its colour, r, tall) + a cut one beside it (fruit-half: rind, flesh, what is in it)
+#   ROOT  = root-top (its body) + leaves on stalks      LONG = limb-shaped vegetables: pod-long
+#   SHOP  = packet, carton, pouch, can, bottle, bottle-pet, tub: the wrapping; what is painted on it is a `mark` or a part
+
+lying : group                                        # a heap or a pair of things on the ground
+  @stand
+fruit-stood : fruit-round
+  @stand
+fruit-half : group                                   # cut in two, its face to us
+  with rind orange, flesh cream, r 40, tall 1, rim 4
+  skin: oval r,r*tall rind
+  face: oval r-rim,(r-rim)*tall flesh thick 1.6
+citrus-half : fruit-half                             # with its wedges
+  with rind orange, pulp orange+10, flesh cream+10, n 9
+  wedge: sector r*.78 360/n-8 color pulp around n by r*.07,0 thick 1.1 edge pulp-18
+fruit-pores : group                                  # the pitted skin of an orange or lemon, a `mark`
+  with color black
+  oval 1.3 color fade .08 x 30 at left+width*rnd(i+.3),top+height*rnd(i+.7) edge none
+berry-many : group                                   # blackberry, raspberry: drops in rows, green sepals, its middle at the origin
+  with color mix(crimson;rose;.35), leaves leaf, w 34, high 46
+  body: blob 0,0-high w*.8,-high*.8 w,-high*.1 w*.62,high*.74 0,high both color
+    mark drop: oval w*.25,w*.24 color+mod(i;3)*6 x 30 at (mod(i;5)-2)*w*.44+(odd(floor(i/5))-.5)*w*.44,-high*.9+floor(i/5)*w*.42 edge color-30 thick 1.6
+    mark glint: oval w*.07 color+44 x 30 at (mod(i;5)-2)*w*.44+(odd(floor(i/5))-.5)*w*.44-w*.08,-high*.9+floor(i/5)*w*.42-w*.09
+  leaf: leaf w*.6,w*.24 leaves x 6 at 0,4-high turn -186+i*38 thick 1.6
+  stalk: limb 0,2-high,4 3,-high-16,3 leaves
+pod-long : group                                     # bean, okra, pea: `len` long, its stalk at the left end, lying
+  with color foliage+10, len 130, w 18, bend 6
+  stalk: limb -10,-2,4 6,0,6 color-14
+  body: limb 0,0,w*.6 len*.25,bend*.8,w len*.7,bend,w len,0,3 color shaded
+    mark light: line len*.1,-w*.12 len*.45,bend-w*.2 len*.8,bend*.6-w*.16 color+26 2
+root-top : group                                     # beet, turnip, radish, kohlrabi: a round root with leaves on long stalks
+  @stand
+  with color crimson, leaves leaf, stems leaves+10, r 36, tall 1, n 3, spread 74, stalk 40, len 40, w 26, tail 18
+  stem: line 0,0 stalk,0 stems 5 x n at 0,0-r*tall*.8 turn -90+(t-.5)*spread
+    leaf: leaf len,w leaves fat .4 at stalk-2,0
+      mark rib: line 0,0 len*.8,0 stems 2
+  body: blob 0,0-r*tall r*.7,-r*tall*.86 r,-r*tall*.1 r*.62,r*tall*.72 0,r*tall both color shaded shine
+  tail: line 0,r*tall-2 3,r*tall+tail*.5 0,r*tall+tail color+14 2.4
+bulb-dry : group                                     # onion, garlic
+  @stand
+  with color tan, w 52, high 50, neck 34
+  root: line 0,high-4 (i-2)*4,high+7 cream-30 1.6 x 5
+  body: blob 0,0-high-neck! 5,-high-neck*.35 w*.26,-high*.9 w*.8,-high*.56 w,high*.04 w*.62,high*.84 0,high both color shaded shine
+    mark rib: line 0,0-high-neck*.5 (i-2)*w*.38,0 (i-2)*w*.14,high color-20 1.8 x 5
+# ================================================ WRAPPINGS ================================================
+carton : packet                                      # a gable-topped drinks carton
+  @stand
+  with deep 26, high 104, w 66
+  roof-side: poly w/2,0-high w/2+deep,-high-deep*.38 w/2+deep*.5,-high-30 color-20 under lid
+  lid: poly 0-w/2,0-high w/2,0-high w/2+deep*.4,-high-30 deep*.4-w/2,-high-30 color+8
+  crimp: box w,9 color+14 at deep*.4,0-high-34
+pouch : group                                        # a puffed bag with crimped ends: crisps, frozen peas
+  @stand
+  with color yellow, seal red, w 58, high 124
+  body: blob w*.86,2-high! w,-high*.6 w,-high*.3 w*.86,-2! both color shaded
+    mark shine: box 8,high*.8 white at -w*.68,-high*.5 fade .16
+  crimp: box w*1.8,12 seal at 0,-4-(high-8)*i x 2 teeth 1.6,30
+bag-stood : group                                    # a paper bag standing: flour, muesli, pet food
+  @stand
+  with color card, band red, w 50, high 128
+  body: poly w,0 w*.88,0-high both color shaded round 3
+    mark crease: line w*.5,0-high w*.6,0 color-12 2
+  fold: box w*1.8,14 color-10 at 0,6-high
+badge : group                                        # the round or oval picture field on a packet
+  with color cream, w 24, h 24
+  field: oval w,h color thick 1.6
+can : group                                          # a round tin: drinks, tomatoes, spices, salt
+  @stand
+  with color red, metal silver, w 34, high 100, rim 9, lid metal
+  body: blob w,0-high! w,-high*.5 w,-rim*.5 w*.74,rim*.5 0,rim*.9 both color shaded
+    mark shine: box w*.16,high*1.2 white at -w*.62,-high*.5 fade .2
+  top: oval w,rim lid at 0,0-high
+  inner: oval w*.84,rim*.72 lid-10 at 0,0-high thick 1.4
+bottle-pet : group                                   # a plastic bottle: water, lemonade, cola
+  @stand
+  with color ice, label sky, cap blue
+  body: blob 10,-156! 11,-144 27,-122 32,-98 29,-56 32,-20 28,0! both color shaded
+    mark shine: line -20,-116 -22,-14 white 5 fade .25
+    mark wave: line -36,-26+i*9 0,-21+i*9 36,-26+i*9 color+24 2 x 2
+  label: box 60,38 label at 0,-70 thick 2
+  cap: box 24,14 cap round 3 at 0,-160
+  ring: box 27,5 cap-10 round 2 at 0,-150
+cake-round : group                                   # a round cake or cheese with a wedge cut out; its top's middle at the origin
+  @stand
+  with color pink, inside cream, w 84, h 26, high 54
+  body: blob 0-w,0! -w,high -w*.6,high+h*.8 0,high+h w*.6,high+h*.8 w,high! w,0! color shaded
+  top: oval w,h color+12
+  cut-l: poly 0,2 -30,h*.95 -30,high+h*.95 0,high+6 inside
+  cut-r: poly 0,2 38,h*.9 38,high+h*.9 0,high+6 inside-10
+case-paper : group                                   # a pleated paper case: muffin, cupcake, chocolate
+  with color blue, w 40, high 50
+  body: poly w,0-high w*.72,0 both color shaded round 2
+    mark pleat: line (i-3)*w*.3,0-high (i-3)*w*.21,0 color-22 2.4 x 7
+cake-disc : group                                    # flat and round, seen from above aslant: a bun, a biscuit, a flat bread
+  @stand
+  with color crust, w 76, h 44, thick1 16
+  under: oval w,h color-16 at 0,thick1
+  top: oval w,h color
+strawberry-red : group
+  body: blob 0,24 -22,0 -16,-18 0,-14 16,-18 22,0 red shaded
+    mark seed: leaf 4,3 yellow x 8 at -12+mod(i;4)*8,-8+floor(i/4)*12 turn 90 edge none
+  leaf: leaf 14,8 leaf x 5 at 0,-16 turn -170+i*40
+lemon-shape : group
+  with color yellow
+  body: blob -76,16! -58,6 -44,-26 0,-42 44,-32 62,-14 76,-14! 66,6 44,32 0,44 -44,32 color shaded shine
+    mark fruit-pores color-34
+pear-shape : group                                   # 104 high: pear, avocado
+  with color lime+10
+  body: blob 0,-52 15,-46 20,-22 38,8 32,40 0,52 both color shaded
+    mark light: leaf 44,12 color+24 at -22,30 turn -82
+almond-one : group
+  body: leaf 72,42 caramel+8 at 0,34 turn -90 blunt shaded
+    mark line: line 0,(i-2)*6 80,(i-2)*4 caramel-14 1.8 x 5
+carrot-one : group                                   # its tip down
+  green: leaf 46,12 leaf x 5 at 0,-40 turn -130+i*20
+  body: limb 0,-34,34 0,0,26 0,56,5 orange shaded
+    mark ring: line -12+odd(i)*14,-24+i*16 -2+odd(i)*14,-23+i*16 orange-20 2.4 x 5
+hazelnut-one : group
+  body: blob 0,-32 24,-14 28,10 14,30 0,33 both caramel shaded shine
+  cap: blob -26,14 0,20 26,14 14,31 0,34 -14,31 tan+16
+pepper-bell : group
+  with color yellow-4
+  body: blob 0,-34 22,-42 42,-22 38,20 24,42 12,36 0,42 both color shaded shine
+  crease: line (i*2-1)*10,-34 (i*2-1)*15,0 (i*2-1)*11,34 color-14 2.4 x 2
+  stalk: limb 0,-32,12 4,-56,9 leaf
+walnut-one : group
+  shell: oval 38,33 tan shaded
+    mark wrinkle: line -30+i*15,-26 -36+i*18,-6 -28+i*14,14 -32+i*16,30 tan-20 2.4 x 5
+  seam: line -38,0 0,4 38,0 tan-30 3
+pepper-long : group
+  with color red
+  body: limb -46,-24,34 -20,0,30 20,20,20 70,16,5 color shaded shine
+  cap: blob -66,-30 -58,-48 -42,-46 -34,-32 -50,-34 leaf
+  stalk: limb -54,-40,7 -64,-62,6 leaf-8
+tomato-slice : group
+  skin: oval 30 red
+    mark seg: leaf 20,13 red+36 blunt around 5 by 6,0
+tomato-one : fruit-round
+  color red+4  r 62  tall .88  dip 8
+  no leaf stalk
+  calyx: leaf 30,11 leaf-6 x 6 at 0,-46 turn -176+i*38+floor(i/5)*-20
+potato-raw : group                                   # 100 wide, lying
+  with color tan
+  body: blob -50,4 -38,-26 -4,-34 34,-28 52,0 40,28 4,34 -36,28 color shaded
+  eye: line -5,0 0,3 5,0 color-26 2.4 x 6 at -30+i*13,-16+mod(i*3;4)*10
+bit-coffee : group
+  oval 19,13 mahogany-4 shaded
+    mark cleft: line -18,0 -6,3 6,-3 18,0 mahogany-28 3

@@ -1,0 +1,246 @@
+# VEGETABLES
+artichoke : lying "Artichoke"
+  stalk: limb 0,50,24 0,86,22 olive+10
+  row: group x 5 at 0,-66+i*28 size 1-abs(i-2.4)*.2,1
+    scale: blob 0,-34! 18,-20 20,10 0,24 both mix(foliage;grey;.3)+10 x 4 at (i-1.5)*34,0 turn (i-1.5)*9
+      mark tip: oval 18,13 purple+24 at 0,-32 edge none
+asparagus : lying "Asparagus"
+  spear: asparagus-one x 4 at -36+i*24,-6 turn (i-1.5)*3
+  spear: asparagus-one x 3 at -24+i*24,4 turn (i-1)*3
+  tie: limb -52,38,15 0,42,15 52,38,15 red
+asparagus-one : group
+  body: limb 0,-56,16 0,84,19 foliage+16 flat
+  scale: poly 0,-10 7,8 both olive x 4 at odd(i)*5-2,-40+i*24 thick 1.4
+  tip: leaf 42,20 olive-4 at 0,-46 turn -90 fat .4
+    mark scale: line -4,-7+i*2 8,0 olive-24 1.6 x 1 at 14,0
+aubergine : lying "Aubergine"
+  body: limb -42,-34,44 -8,-6,56 44,34,84 purple-30 shaded
+    mark light: line -30,-34 0,-16 32,4 purple+20 9
+  cap: leaf 42,17 leaf-14 x 5 at -52,-46 turn -26+i*32
+  stalk: limb -52,-46,13 -68,-66,11 leaf-14
+bean-pods : lying "Bean pods"
+  @3d items/food/bean-pods
+  closed: limb -72,-20,16 -20,-28,32 40,-28,30 84,-24,8 foliage+8 shaded
+  open: limb -78,18,18 -20,26,50 40,24,48 88,8,10 foliage+4
+    mark inside: limb -70,16,8 -20,22,36 40,20,34 80,8,6 cream+10
+  bean: oval 18,13 lime+18 x 4 at -44+i*33,19-i*1.4 shaded
+    mark eye: arc 6,4 180 0 lime-20 2 at 0,-10
+  stalk: limb -90,-30+i*42,5 -72,-20+i*38,8 leaf-10 x 2
+beetroot : root-top "Beetroot"
+  @3d items/food/beetroot
+  color crimson-24  stems crimson-6  r 44  stalk 44  len 44  w 34  tail 26
+bell-pepper : lying "Bell pepper"
+  back: pepper-bell yellow-6 at 58,-2 size 1.2
+  front: pepper-bell red at -20,0 size 1.7
+broccoli : lying "Broccoli"
+  leaf: leaf 38,18 leaf at 0,52 turn 160
+  leaf: leaf 38,18 leaf at 0,52 turn 20
+  stem: limb 0,84,28 0,40,26 0,0,34 lime+10 flat
+  branch: limb 0,30,18 34,-12,16 lime+10 mirror
+  head: floret x 4 at -48+i*32,-22-odd(floor((i+1)/2))*20
+  head: floret at 0,-14
+floret : group
+  oval 35,31 foliage-14 scallop 4,9
+    mark bud: arc 6,5 180 180 foliage-40 2.2 x 15 at -28+mod(i;5)*13+odd(floor(i/5))*6,-18+floor(i/5)*13
+brussels-sprouts : pile "Brussels sprouts"
+  @stand
+  of sprout  rows 2  dx 58  dy 46  wild 20
+sprout : group
+  base: oval 9,6 cream at 0,28
+  body: oval 29 foliage+18 shaded
+    mark leaf: blob -34,10 -10,-24 8,-6 2,34 -30,40 foliage+30 edge foliage-30
+    mark leaf: blob 34,-6 16,-14 4,4 6,36 40,30 foliage+10 edge foliage-30
+cabbage : lying "Cabbage"
+  @3d items/food/cabbage
+  head: oval 58 lime+20 at 0,-10 shaded
+    mark leaf: blob -70,-30 -20,-62 10,-20 0,50 -70,40 lime+30 edge lime-10
+    mark vein: line 0,54 (i-1)*14,0 (i-1)*40,-40 lime+50 3 x 3
+  outer: blob 0,58! 20,16 58,-8 76,10! 62,48 30,56 foliage+4 mirror
+    mark vein: line 0,56 34,30 62,10 foliage+26 2.6
+carrot : lying "Carrot"
+  @3d items/food/carrot
+  carrot: carrot-one at 24,2 turn -52 size 1.3
+    no green
+  carrot: carrot-one at 0,16 turn -60 size 1.3
+    no green
+  green: leaf-comb foliage n 4 len 72 w 14 leaflet 22 x 5 at -40,-18 turn -150+i*24
+cassava : lying "Cassava"
+  root: cassava-root at 0,-22 turn 6
+  root: cassava-root at 0,24 turn 6 tone -8
+cassava-root : group
+  body: limb -70,0,44 0,-2,36 80,4,14 brown+6 shaded
+    mark ring: line -50+i*20,-24 -48+i*20,0 -50+i*20,24 brown-14 2 x 7
+  cut: oval 10,23 white at -76,0 edge brown-10
+    mark core: oval 3 cream-20
+cauliflower : lying "Cauliflower"
+  leaf: leaf 74,32 foliage x 6 at 0,58 turn -172+i*32.8
+  curd: blob 0,-58 42,-48 66,-8 56,26 0,38 both cream scallop 4,16 shaded
+    mark bud: arc 9,8 190 170 cream-26 1.8 x 35 at -56+mod(i;7)*18+odd(floor(i/7))*9,-38+floor(i/7)*16
+  front: leaf 62,40 foliage+10 at 0,76 turn -90
+    mark rib: line 0,0 60,0 foliage+34 3
+  front: leaf 74,30 foliage+4 at 8,68 turn -26 mirror
+    mark rib: line 0,0 74,0 foliage+34 3
+celery : lying "Celery"
+  leaf: leaf 32,24 leaf x 9 at -52+i*13,-58+odd(i)*-8 turn -150+i*15 teeth 3,7
+  stalk: limb (i-2)*24,-56,17 (i-2)*20,20,24 (i-2)*15,82,22 lime+18 x 5
+    mark rib: line -48,-60 -32,84 lime 1.8 x 11 step 9,0
+  heart: oval 18,7 cream at 0,82
+chili-pepper : lying "Chili pepper"
+  pepper: pepper-long red at 8,-12 size 1.1,.72
+  pepper: pepper-long red-10 at -4,12 size 1.1,.72
+corn : lying "Ear of maize"
+  @3d items/food/corn
+  cob: corn-cob size 1.05 turn 34
+    husk size 1.1,1
+  silk: line 0,0 8,-14 18,-12-i*7 tan 2 x 4 at 48,-70
+courgette : lying "Courgette"
+  back: courgette-one at 6,-24 turn 2
+    flower: leaf 36,18 amber x 4 at 74,-4 turn -64+i*36 behind
+  front: courgette-one at 22,22 turn 4
+    face: oval 7,21 tan+14 at 76,0
+courgette-one : group
+  stalk: box 20,16 olive+6 at -82,0
+  body: limb -72,0,38 0,-3,42 76,0,42 foliage-12 flat shaded
+    mark fleck: oval 4,1.8 foliage+24 x 26 at -66+rnd(i)*136,-15+rnd(i+30)*30 edge none
+cucumber : lying "Cucumber"
+  @3d items/food/cucumber
+  body: limb -80,-34,32 0,-22,44 82,-2,32 foliage-14 shaded
+    mark band: line -84,-40+i*11 0,-28+i*11 86,-8+i*11 foliage+12 3 x 3
+    mark wart: oval 1.8 cream x 26 at -76+mod(i;9)*18,-44+floor(i/9)*16+mod(i;9)*4 edge none
+  slice: fruit-half foliage-16 flesh lime+38 r 25 tall .74 x 3 at -52+i*52,48
+    seed: oval 4,1.8 cream-14 around 6 by 9,0 size 1,.74 thick 1
+fennel-bulb : lying "Fennel bulb"
+  green: leaf-comb foliage n 3 len 30 w 12 leaflet 16 x 9 at -44+floor(i/3)*44,-52-odd(floor(i/3))*8 turn -130+mod(i;3)*40
+  stalk: limb (i-1)*14,0,20 (i-1)*46,-58-odd(i)*6,14 lime+18 x 3 flat
+  bulb: blob 0,-18 42,-10 58,36 40,72 0,78 both lime+54 shaded
+    mark layer: blob (i*2-1)*10,-14! (i*2-1)*44,20 (i*2-1)*20,76! (i*2-1)*16,30 lime+40 x 2 edge lime-10
+garlic : lying "Garlic"
+  @3d items/food/garlic
+  bulb: bulb-dry ivory w 50 at -10,0
+    body
+      mark blush: line (i-1.5)*24,6 (i-1.5)*20,34 lilac 4 x 4 fade .49
+  clove: leaf 60,30 ivory-4 fat .36 at 62,52 turn -84 shaded
+ginger : lying "Ginger"
+  root: fused
+    piece: limb -70,24,36 -20,36,50 60,40,44 tan+6
+    piece: limb -14,30,40 -26,-10,34 -44,-44,26 tan+6
+    piece: limb 40,34,40 48,-6,34 78,-36,24 tan+6
+    mark ring: arc 18,8 160 10 tan-14 2 x 9 at -52+mod(i;5)*28,20+floor(i/5)*-38+odd(i)*8
+  cut: oval 13,12 cream-6 at -82,24
+  cut: oval 12,10 cream-6 at -46,-52 turn -20
+  cut: oval 11,10 cream-6 at 84,-42 turn 40
+green-beans : lying "Green beans"
+  bean: pod-long foliage+4 len 150 w 17 bend 8+mod(i;3)*5 x 6 at -74+mod(i*3;5)*4,34-i*11 turn mod(i*5;4)*5-8
+kale : lying "Kale"
+  leaf: kale-leaf x 5 at 0,60 turn -90+(odd(i)*2-1)*floor((i+1)/2)*30 size 1-floor((i+1)/2)*.09
+  front: kale-leaf at 0,60 turn -90 size .96
+kale-leaf : group
+  blade: leaf 136,62 mix(foliage;slate;.5)-10 fat .62 blunt scallop 6,14
+    mark rib: limb 0,0,8 70,0,5 130,0,2 lime+44
+    mark vein: line 0,0 24,-22 lime+30 2 x 4 at 36+i*22,0
+    mark vein: line 0,0 24,22 lime+30 2 x 4 at 36+i*22,0
+kohlrabi : root-top "Kohlrabi"
+  color lime+10  stems lime+10  r 44  n 5  spread 120  stalk 46  len 34  w 26  tail 8
+leek : lying "Leek"
+  @3d items/food/leek
+  leaf: leaf 66,22 foliage-10+i*4 x 4 at 26,-26 turn -84+i*18
+  shaft: limb -56,58,28 -10,8,32 34,-36,40 mix(ivory;lime;.3) flat
+    mark green: oval 30 foliage+30 at 44,-44 edge none fade .49
+    mark line: line -52,64 40,-32 lime 1.8
+  root: line -60,62 -70-i*2,60+i*5 cream-24 1.8 x 5
+lettuce : lying "Lettuce"
+  leaf: blob 0,60! -4,10 26,-32 60,-30 84,10 70,52 leaf+10 scallop 3,16 mirror
+  mid: blob 0,58! -10,0 14,-48 40,-44 56,0 40,50 leaf+24 scallop 2,14 mirror
+    mark vein: line 4,54 26,0 32,-34 lime+40 3
+  heart: blob 0,-56! 18,-38 12,10 0,40 both lime+16
+marrow : lying "Marrow"
+  @3d items/food/marrow
+  stalk: box 22,18 olive at 84,-8
+  body: box 160,80 foliage-6 round 30 shaded
+    mark stripe: line -84,(i-1.5)*18 0,(i-1.5)*22 84,(i-1.5)*18 lime+20 5 x 4
+okra : lying "Okra"
+  pod: pod-long foliage+8 len 136 w 30 bend 0 at -62,-30+i*30 turn 6-i*3 x 2
+    body
+      mark rib: line 0,3 130,3 foliage-14 1.8
+  cut: group at -50,40
+    pod: leaf 120,34 foliage+8 at 0,0 turn -2 fat .2
+    star: ngon 20 5 lime+20 round 5
+    seed: oval 3.6 white around 5 by 9,0 thick 1.2
+onion : bulb-dry "Onion"
+  @3d items/food/onion
+  color caramel  w 58  high 54  neck 40
+parsnip : lying "Parsnip"
+  @3d items/food/parsnip
+  stalk: limb -44,-58,9 -50+i*16,-88,7 leaf x 2
+  body: limb -42,-52,52 -10,-2,40 48,70,6 cream-6 shaded
+    mark ring: line -58+i*18,-24+i*18 -44+i*18,-28+i*18 cream-34 2 x 5
+  top: oval 16,8 olive+30 at -44,-60 turn -30
+  tail: line 48,70 62,80 76,80 cream-24 2.4
+pea-pods : lying "Pea pods"
+  @3d items/food/pea-pods
+  back: limb -66,-8,12 0,-22,26 82,-24,6 foliage+8 shaded
+  open: limb -72,16,14 0,24,48 86,-2,6 foliage+14
+    mark inside: limb -60,16,8 0,21,32 74,2,4 lime+16
+  pea: oval 9.5 foliage+22 x 7 at -40+i*15,17+sin(i*30)*4-i*1.6 shine
+  curl: line -66,-8+i*22 -82,-14+i*22 -90,-26+i*22 -80,-32+i*22 -78,-22+i*22 leaf-10 2.6 x 2
+potatoes : lying "Potatoes"
+  @3d items/food/potatoes
+  potato: potato-raw at -40,22 turn -4 size .94
+  potato: potato-raw at 46,26 turn 160 size .94
+  potato: potato-raw at 0,-26 turn 20 size .94
+pumpkin : lying "Pumpkin"
+  @3d items/food/pumpkin
+  leaf: leaf-simple len 50 w 26 stalk 4 at 4,-62 turn -30
+  stalk: limb 0,-44,16 -4,-72,14 olive
+  side: oval 40,54 orange-20 at 52,2 mirror
+  side: oval 42,58 orange-10 at 28,4 mirror
+  mid: oval 36,60 orange shaded shine at 0,6
+radish : lying "Radish"
+  @3d items/food/radish
+  one: radish-one at -32,0 turn -6
+  one: radish-one at 32,10 turn 6
+radish-one : root-top
+  color red+6  r 30  n 2  spread 60  stalk 34  len 38  w 24  tail 24
+  body
+    mark white: box 80,30 white at 0,28 edge none
+rhubarb : lying "Rhubarb"
+  leaf: blob -20,-54 -50,-64 -46,-90 -14,-104 20,-100 48,-88 50,-60 20,-52 foliage scallop 5,12 x 3 at -26+i*26,odd(i)*-8
+    mark vein: line 0,-52 0,-94 crimson+10 2.4
+  stalk: limb -30+i*21,-58,17 -40+i*27,20,20 -46+i*31,88,24 crimson+4 x 4
+    mark light: line -33+i*21,-44 -47+i*30,60 lime 3
+soybeans : lying "Soybeans"
+  pod: soy-pod at 34,-22 turn 14
+  pod: soy-pod at -26,6 turn -10
+  bean: oval 13,10 straw+16 x 4 at 6+i*25,38+odd(i)*-7 shaded
+    mark eye: oval 3,2 brown edge none
+soy-pod : group                                      # three beans show through the hairy skin
+  stalk: line -58,-2 -44,0 olive 5
+  pod: fused
+    bean: oval 20,16 foliage+20 x 3 at -34+i*33,0 shaded
+    link: box 60,14 foliage+20
+spinach : lying "Spinach"
+  leaf: leaf-simple foliage-10 len 84-abs(i-2)*8 w 44 stalk 34 veins 4 x 5 at 0,64 turn -160+i*35
+  leaf: leaf-simple foliage len 62 w 36 stalk 34 veins 4 x 2 at 0,64 turn -112+i*44
+  root: box 14,10 tan+10 at 0,64
+sweet-potato : lying "Sweet potato"
+  body: blob -82,-24! -40,-38 10,-34 50,-12 84,4! 40,20 0,28 -44,14 mix(terracotta;crimson;.3) shaded
+    mark line: line 0,0 9,-4 terracotta-30 2 x 6 at -56+i*20,-18+odd(i)*20
+  half: group at 26,30
+    skin: limb -42,0,30 0,-2,34 32,0,32 mix(terracotta;crimson;.3) flat shaded
+    face: oval 9,17 orange+10 at 34,0
+taro : lying "Taro"
+  stalk: limb -28,-60,16 -22,-78,14 purple+20
+  whole: blob -28,-64 -58,-50 -76,0 -60,50 -28,62 6,50 20,0 0,-50 brown-10 shaded
+    mark ring: arc 56,13 160 10 brown-28 2.6 x 7 at -28,-54+i*17
+    mark hair: line 0,0 3,8 tan 1.6 x 16 at -72+rnd(i)*84,-50+rnd(i+30)*96
+  half: fruit-half brown-8 flesh mix(lilac;white;.75) r 40 tall .9 at 44,28
+    dot: oval 1.5 purple+20 x 26 at 31*sqrt(rnd(i))*cos(i*137.5),28*sqrt(rnd(i))*sin(i*137.5) edge none
+tomato : lying "Tomato"
+  @3d items/food/tomato
+  back: tomato-one at 60,24 size .62
+  front: tomato-one at -10,0
+turnip : root-top "Turnip"
+  @3d items/food/turnip
+  color purple+6  stems leaf+6  r 46  tall .96  len 40  w 24  stalk 34  tail 18
+  body
+    mark white: blob -60,8 -24,0 10,9 40,2 60,8 60,60 -60,60 ivory

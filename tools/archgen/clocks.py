@@ -5,8 +5,9 @@
 # Colours by finish, by part name: <part>/dial, /ring, /marks, /hub, /hands (gilt marks and hands on a painted or copper plate),
 # or by kind (the plate and ring are `screen`s, marks and hands `bars`). After Drachenburg's castle-tower clock screens.
 import os, json, math
+from kit import parts_build, write_json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = lambda rel, doc: open(os.path.join(ROOT, "assets/architecture", rel), "w").write(json.dumps(doc, indent=2) + "\n")
+OUT = lambda rel, doc: write_json(os.path.join("assets/architecture", rel), doc, indent=2)
 N = 24                                     # the disc's sides
 
 
@@ -15,8 +16,7 @@ def disc(r):
 
 
 def dial():
-    parts, build = {}, []
-    def add(n, d): parts[n] = d; build.append(n)
+    parts, build, add = parts_build()
     add("dial", {"type": "screen", "outline": disc("R"), "t": "t", "at": [[0, 0, "t", 0]],
                  "_about": "the dial plate, R in radius, its back on the wall's face"})
     add("ring", {"type": "screen", "outline": disc("R * 0.92"), "t": "t * 0.3", "at": [[0, 0, "t * 1.3", 0]], "standsOn": ["dial"],

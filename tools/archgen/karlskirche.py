@@ -5,9 +5,9 @@
 # gate PAVILION at each end, its arch walked through, under a curved roof.
 #   The front faces +z. Numbers are worked here and written as numbers.
 import os, json, math
+from kit import parts_build, write_json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 comp = lambda use, params, at, **kw: {"type": "component", "use": use, "params": params, "at": at, **kw}
 Q = math.pi / 2
 
@@ -239,4 +239,4 @@ doc = {"name": "Karlskirche",
        "_about": "THE KARLSKIRCHE, Vienna (1716-37), from components: the church round in plan (an `enclosure` of sixteen faces standing for its oval), a drum of eight windows and the tall dome with its lantern (`domed-tower`); before it a Corinthian PORTICO, six columns under a pediment, on its steps; either side of the portico a GIANT COLUMN after Trajan's, a relief band wound up its shaft, a lantern on its capital; and the front running out to a gate PAVILION at each end, arches through it, under a bell roof.",
        "params": {"detail": 4},
        "base": {"height": 0.6, "steps": 2, "stepOut": 0.5, "margin": 3}, "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/karlskirche.json"), "w").write(json.dumps(doc, indent=2) + "\n")
+write_json("assets/architecture/karlskirche.json", doc, indent=2)

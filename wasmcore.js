@@ -1,5 +1,5 @@
 // THE GAME'S NUMERIC CORES IN WEBASSEMBLY (2026-11-25): wasm/ (Rust) built to mvcore.wasm by wasm/build.sh, as the map
-// app does (../map/wasm): no bindings generator, memory handed over by alloc/dealloc, typed arrays over it. Loaded per
+// app does (../welle/code/rust/mapgeo): no bindings generator, memory handed over by alloc/dealloc, typed arrays over it. Loaded per
 // thread -- each body worker instantiates its own (a worker's memory is its own: no SharedArrayBuffer, which would need
 // the page served cross-origin isolated). `?wasm=0` (the page's query, handed on to the workers) keeps the JS; so does
 // a missing file or a browser without WebAssembly. Both give the very same bits (build/wasmcheck.html compares them).

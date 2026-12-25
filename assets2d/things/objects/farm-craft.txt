@@ -1,0 +1,597 @@
+# FARM AND CRAFT, the older pictures. Kinds: haft, timber, spoked, slat-box, frame-loom ...
+
+# ---- working the land
+pitchfork : haft "Pitchfork"
+  @note hay fork: a long ash handle and three long slender curved tines
+  @3d items/tools/pitchfork
+  turn 34  len 112  w 9
+  tine: limb 0,0,6 24,-14,6 20,-60,3 steel mirror at 0,-len-4
+  tine: limb 0,2,6 0,-62,3 steel at 0,-len-4
+  socket: poly 4,-20 6,4 both iron at 0,-len+8
+scythe : group "Scythe"
+  @note long curved blade on a tall bent snath with two hand nibs
+  @3d items/tools/scythe
+  snath: limb 40,-150,10 30,-96,11 10,-50,11 0,0,11 oak
+  nib: limb 26,-84,9 4,-94,8 -4,-104,8 oak+8
+  nib: limb 6,-36,9 -14,-42,8 -20,-52,8 oak+8
+  blade: blob 6,-5! -50,-12 -122,14! -50,3 8,9! steel
+    mark edge: line -122,17 -50,6 8,11 steel+50 5
+  collar: box 18,14 iron at 1,0
+sickle : group "Sickle"
+  @note a hand sickle: a crescent blade with a toothed inner edge on a short wooden handle
+  @3d items/tools/sickle
+  grip: limb 2,26,15 -8,84,18 oak shaded
+  blade: blob 0,-6! 26,-34 34,-76 4,-112 -40,-104 -58,-56! -38,-86 -8,-92 14,-70 10,-36 -7,-6! steel shaded
+  tooth: poly -3,0 0,6 3,0 steel-10 x 8 at 12-i*7,-76-sin(i*24)*14 thick 1
+  neck: limb -3,-8 1,20 iron 9
+  ferrule: box 17,8 brass at 1,24 turn 8
+flail : haft "Flail"
+  @note threshing flail: a long handle and a shorter heavy swingle joined by a leather thong
+  @3d items/tools/threshing-flail
+  turn 34  len 130  w 9
+  swingle: limb 14,-4,14 74,72,18 walnut at 0,-len turn -34
+  thong: limb 2,10 4,-12 16,-12 20,6 leather 6 at 0,-len
+ard : group "Ard (scratch plough)"
+  @note the old wooden scratch plough: a crooked draught pole, one stilt, a hooked wooden share with an iron tip, no wheel or mouldboard
+  @stand
+  sole: blob -66,-2! -60,-16 10,-16 60,-10! 58,-2! walnut
+  tip: poly 40,-13 82,-6 40,0 iron
+  beam: limb -18,-10,14 30,-54,12 106,-104,11 oak
+  stilt: limb -34,-8,15 -44,-70,14 -62,-124,13 oak-10
+  grip: limb -76,-126,13 -50,-126,13 oak-10
+  peg: oval 3 walnut x 2 at 78+i*18,-85-i*12
+plough : group "Plough"
+  @note iron mouldboard plough: a beam on a land wheel, coulter, share and a curved mouldboard, two handles
+  @3d items/tools/plough
+  @stand
+  handle: limb -24,-34,9 -104,-122,10 walnut
+  handle: limb -4,-40,9 -84,-136,10 walnut
+  beam: limb -44,-66,11 86,-68,11 oak
+  coulter: poly 26,-72 40,-72 36,-14 26,-24 iron+14
+  share: poly -20,-28 52,-4 66,-2 24,2 iron
+  board: blob -36,-54! 0,-58! 4,-28 36,0! -6,0 -26,-24 steel shaded
+  post: box 10,58 iron at 78,-52
+  wheel: spoked r 20 n 6 wood iron+10 hub iron at 78,-20
+  hook: ring 6,3.5 iron at 98,-68
+harrow : group "Harrow"
+  @note wooden frame harrow lying on the ground, rows of iron teeth under its bars, a chain to pull it
+  @stand
+  tooth: poly -4,-8 4,-8 0,14 iron x 20 at -58+mod(i;5)*34+floor(i/5)*7,-6-floor(i/5)*20
+  bar: timber -68+i*7,-10-i*20 86+i*6,-10-i*20 wide 9 x 4
+  rail: timber (i-2)*34,-2 (i-2)*34+26,-82 oak-14 wide 8 x 5
+  chain: ring 6,3.4 iron x 6 at -76-i*2,-14-i*10 size .8,1.2
+animal-trap : group "Trap"
+  @note a steel leg-hold trap lying open, seen from above: round jaws with teeth, the pan in the middle, a long spring each side, a chain
+  spring: limb 44,0,20 78,0,17 108,0,12 iron+26 mirror
+    mark leaf-seam: line 40,0 110,0 iron-10 2
+  link: ring 8,4.6 iron+10 x 6 at 116+i*3,4+i*11
+  peg: ring 14,8 iron at 136,76
+  frame: ring 62,54 iron+8
+  bar: box 116,10 iron+20
+  jaw: ring 52,42 iron+44
+  tooth: poly 0,-6 0,6 -14,0 iron+54 around 16 by 44,0
+  hinge: box 14,24 iron round 3 at 52,0 mirror
+  pan: oval 19 rust shaded
+    mark rim: ring 15,12 rust-20
+  trigger: box 6,26 iron at 0,30
+threshing-sledge : group "Threshing board"
+  @note the threshing sledge tipped up to show its underside: planks studded with rows of flint chips, the front curving up
+  @3d items/tools/threshing-sledge
+  @stand
+  straw: line 0,0 14,-5 straw 3 x 12 at -88+i*15,-4-odd(i)*4
+  tooth: poly -3,0 3,0 0,9 stone-20 x 14 at -72+i*9,-18+i*.4
+  side: poly -84,-34 40,-20 40,-12 -84,-24 oak-16
+  curl: blob 40,-20! 58,-40 78,-64! 82,-54 64,-26 40,-10! oak-10
+  top: poly -84,-34 -52,-68 78,-64 40,-20 oak
+    mark board: line -78+i*30,-24 -46+i*32,-76 oak-22 2 x 5
+  stone: oval 12,7 stone+rnd(i;-12;8) x 3 at -26+i*24,-46+odd(i)*8 shine
+  ring: ring 6,3.6 iron at 80,-74
+  rope: line 82,-78 88,-96 96,-108 straw-20 5
+shaduf : group "Shaduf"
+  @note the shaduf: a long sweep pole on a forked post, a mud counterweight on its short end, a bucket on a rope over the water
+  @3d items/tools/shaduf
+  @stand
+  pool: box 74,22 sand at 74,-11 round 3
+  water: oval 28,8 water at 74,-14
+  post: timber -14,-104 -22,0 wide 11
+  post: timber 0,-104 6,0 wide 11 color oak-12
+  bar: box 38,9 oak at -7,-102
+  sweep: limb -54,-76,12 104,-144,7 oak
+  weight: blob -78,-92 -52,-88 -42,-60 -64,-44 -84,-64 soil+10
+  rope: line 100,-142 92,-66 straw 3
+  bucket: bucket at 92,-19.3 size 0.246
+  hub: oval 5 iron at -8,-96
+scarecrow : person "Scarecrow"
+  @note a cross of sticks dressed in a patched coat and a straw hat, straw at the cuffs, a crow on its arm
+  @3d items/tools/scarecrow
+  cloth forest  skin linen  sleeve forest
+  post: box 11,60 walnut at 0,-26
+  legs: none
+  tuft: tuft-hay size 1.3 x 5 at -18+i*9,-60 flipv
+  top: coat forest+6 hem 58 flare 38
+  patch: box 15,15 red-6 at 12,-82
+  stitch: box 11,11 none edge red+40 thick 1.4 at 12,-82
+  button: oval 2.4 oak x 3 at 0,-122+i*16
+  head: head sand at 0,-151 size 1.1
+    no eyes brow nose mouth cheek ear
+    eye: oval 3 ink at 7,-25 mirror
+    nose: poly 0,-21 3.4,-15 -3.4,-15 orange
+    mouth: line -9,-12 -5,-8.6 0,-7.6 5,-8.6 9,-12 ink 2
+  hat: straw-brim size 1.15 at 0,-150
+  hair: none
+  hand: tuft-hay size 1.4 at 70,-134 turn 90 mirror
+  no arm-l arm-r
+  arms: limb -66,-135 0,-138 66,-135 forest 18 flat under top
+  crow: group at -56,-150
+    tail: poly -8,2 -24,8 -20,0 black
+    body: blob -10,4 -2,-8 10,-14 16,-10 10,2 0,8 black+8
+    bill: poly 15,-12 25,-8 14,-7 iron
+    eye: oval 1.4 white at 11,-10
+
+# ---- the harvest and the yard
+sheaf : group "Sheaf"
+  @note a sheaf of wheat standing: stalks fanned below a twisted straw band, the ears fanned above
+  @3d items/tools/sheaf
+  @stand
+  ear: ear-grain straw-8 x 9 at (i-4)*3,-70 turn (i-4)*13 size .5
+  stalk: line (i-4)*2,-62 (i-4)*7,-96 straw-14 3 x 9 under ear
+  skirt: blob 9,-78! 14,-60 40,-2! 0,2 both straw shaded
+    mark halm: line (i-5)*2,-80 (i-5)*8,4 straw-26 2 x 11
+  band: box 30,12 straw-20 round 5 at 0,-74
+    mark thread straw-45 3
+hay-bale : slab "Hay bale"
+  @note a small rectangular bale of hay in 3/4 view, two bands of twine
+  @3d items/tools/bale
+  @stand
+  w 130  h 78  deep 62  color straw-6
+  loose: line 0,0 9,-6 straw-10 3 x 26 at -66+rnd(i)*132,-rnd(i+7)*4-odd(i)*74 turn odd(i)*-50+rnd(i+3)*60 behind
+  straw: line 0,0 17,-3 straw-26+mod(i;3)*24 2.6 x 66 at -63+mod(i;11)*11+rnd(i)*4,-6-floor(i/11)*12.4-rnd(i+40)*5 turn rnd(i+9)*60-30
+  straw-top: line 0,0 14,-5 straw+(mod(i;3)*14-10) 2.4 x 18 at -50+mod(i;6)*22+floor(i/6)*17,-82-floor(i/6)*11 turn rnd(i+5)*50-25
+  straw-side: line 0,0 9,-6 straw-34+odd(i)*18 2.4 x 14 at 68+odd(i)*20+rnd(i)*8,-14-floor(i/2)*9-odd(i)*14 turn rnd(i+2)*50-25
+  twine: line -30+i*56,0 -30+i*56,-78! 22+i*56,-115 brick 4 x 2
+woodpile : group "Woodpile"
+  @note split logs stacked end-on, and a chopping block with an axe in it
+  @3d items/furniture/woodpile
+  @stand
+  log: log-end r 13 at -88+mod(i;5)*27+odd(floor(i/5))*13,-13-floor(i/5)*24 x 15
+  top: log-end r 13 x 3 at -62+i*27,-85
+  block: box 50,50 bark at 82,-25
+    mark planks bark-18 5
+  face: oval 25,8 pine at 82,-50
+  haft: limb 84,-60,8 54,-112,9 oak
+  head: poly 74,-66 96,-76 100,-52 84,-46 iron
+trough : group "Trough"
+  @note a long wooden water trough of planks in 3/4 view, iron bands, on short legs, water inside
+  @3d items/tableware/trough
+  @stand
+  leg: box 11,34 oak-20 at -58,-20 
+  leg: box 11,34 oak-20 at 82,-34 
+  back: poly -72,-98 92,-98 84,-74 -72,-74 oak-26
+  water: poly -80,-80 72,-80 88,-94 -68,-94 water
+  end: poly 78,-86 96,-104 90,-52 66,-28 oak-14
+  front: poly -96,-84 78,-84 66,-28 -84,-28 oak
+    mark grain oak-18 3
+  strap: box 9,56 iron x 2 at -50+i*84,-56
+  rim: timber -98,-84 80,-84 oak+6 wide 7
+  leg: box 13,32 oak-10 x 2 at -74+i*132,-14
+kennel : group "Kennel"
+  @note a wooden dog house, front view: a red gabled roof, plank walls, an arched doorway, a bowl and a bone
+  @3d items/furniture/kennel
+  @stand
+  wall: poly 0,-128 60,-78 60,0 both oak
+    mark planks oak-20 9
+  door: blob 26,0! 26,-40 0,-66 both coal edge oak-10 thick 5
+  roof: poly 0,-146 84,-78 76,-64 0,-126 both red
+  sign: box 28,12 cream round 3 at 0,-98
+  bowl: poly -20,-14 20,-14 15,0 -15,0 blue at 64,2 round 2
+  bone: group at -66,0 turn -12
+    end: oval 5 bone x 4 at -13+floor(i/2)*26,-4+mod(i;2)*8
+    shaft: box 28,7 bone
+dovecote : group "Dovecote"
+  @note a white pole dovecote: a little house on a tall post, tiers of arched holes with landing ledges, a pointed roof, doves
+  @3d architecture/village/dovecote
+  @stand
+  post: box 13,100 oak-10 at 0,-46
+  foot: poly 8,-14 24,0 both oak-14
+  brace: timber 0,-60 34,-88 oak-10 wide 8 mirror
+  house: box 100,64 cream at 0,-126 shaded
+  hole: blob 9,9! 9,-7 0,-13 both coal x 6 at -31+mod(i;3)*31,-138+floor(i/3)*30
+  ledge: box 112,7 oak x 2 at 0,-124+i*31
+  roof: poly 0,-212 70,-156 both brick shaded
+    mark tiles brick-22 6 9
+  knob: oval 5 gold at 0,-213
+  dove: dove-far white at 40,-188 size 1.2
+  dove: dove-far white at -24,-128 size 1.2 flip
+  dove: dove-far white at 44,-97 size 1.2
+beehive-box : group "Beehive"
+  @note a modern box hive: stacked painted wooden supers under a flat roof, a landing board at the entrance, on a stand
+  @stand
+  leg: box 10,24 oak-14 at 48,-12 mirror
+  board: slab color oak w 126 h 9 deep 22 at -8,-22
+  body: slab color mix(straw;white;i*.6) w 104 h 34-i*3 deep 20 at -8,-32-i*33 x 2
+  body: slab color sky-10 w 104 h 28 deep 20 at -8,-96
+  slot: box 24,6 oak at -8,(i*-31)-50 round 3 x 3
+  gate: box 60,7 coal at -8,-36
+  roof: slab color steel w 118 h 20 deep 24 at -9,-124
+  bee: bee-small at 58-mod(i*47;140),-30-i*24 x 4 size 1.1
+beehive-skep : group "Skep"
+  @note the old woven straw dome hive: coils of straw bound round, a small entrance at the foot, on a wooden board
+  @3d items/tools/skep
+  @stand
+  leg: box 10,16 oak-14 at 52,-8 mirror
+  dome: blob 60,-22! 58,-60 38,-110 0,-128 both straw shaded
+    mark coil: line -70,0 0,5 70,0 straw-34 2.4 x 11 at 0,-128+i*10
+    mark bind: line 0,0 3,9 straw-34 2 x 90 at -62+mod(i;10)*13+odd(floor(i/10))*6,-126+floor(i/10)*10+4
+  gate: blob 12,-22! 12,-32 0,-38 both coal
+  board: box 140,11 oak at 0,-19
+  bee: bee-small at 74-mod(i*53;148),-40-i*21 x 4 size 1.1
+
+# ---- water
+water-wheel : group "Water wheel"
+  @note an overshot wooden water wheel: water pouring from a wooden chute onto its paddles, the axle on a stone pier, the tail race below
+  @stand
+  chute: timber -98,-168 20,-162 wide 12
+  post: box 9,160 oak-10 at -92,-86
+  pier: poly 12,-86 20,0 both stone
+  wheel: mill-wheel r 74 at 0,-86
+  fall: limb 16,-164,12 54,-146,20 74,-96,18 66,-30,16 66,-6,18 water+20 fade .56 flat
+  pool: box 196,18 water at 0,-4 round 5
+  foam: oval 8,5 white x 4 at 46+i*12,-12-odd(i)*3 thick 1
+watermill : building "Watermill"
+  @note a stone mill house with a tiled roof, its undershot water wheel turning in the mill stream at the side
+  @3d architecture/village/watermill
+  @fit 1.12
+  wall stone+10  roofs roof_tile  wide 116  high 84  floors 1  bays 0  rise 56
+  mark bricks stone-14 7 on walls
+  roof: roof-hip roofs w 116 rise 56 at 0,-84
+  chimney: chimney stone at 34,-134 behind
+  pane: window at 14+i*24,-54 size .8 x 2
+  door: door at -28,0 size 1.1
+  stream: box 78,18 water at 92,-4 round 5
+  wheel: mill-wheel r 40 at 74,-42 under stream
+well : group "Well"
+  @note a round stone well with a little shingled roof on two posts, a windlass with a crank, the rope down to a bucket on the rim
+  @3d architecture/village/well
+  @stand
+  back: oval 66,17 stone-10 at 0,-64
+  dark: oval 54,12 coal at 0,-64
+  post: box 9,90 oak-10 at 50,-104 mirror
+  drum: limb -46,-100 46,-100 oak 11 flat
+  coil: box 34,15 straw at 0,-100 round 3
+  crank: line 46,-100! 66,-100! 66,-84! 76,-84! iron 5
+  rope: line 2,-94 2,-76 straw 3
+  bucket: bucket at 2,-49 size 0.218
+  wall: blob 66,-64! 64,0! 0,8 -64,0! -66,-64! 0,-46 stone shaded
+    mark bricks stone-22 5
+  roof: poly 0,-160 78,-126 72,-116 0,-146 both walnut
+village-pump : group "Hand pump"
+  @note a cast-iron village pump: a fluted column with a cap and knob, a long curved lever handle, the spout running into a stone trough
+  @3d items/furniture/village-pump
+  @fit 1.12
+  @stand
+  trough: slab stone w 88 h 26 deep 12 at 46,0
+  water: poly 8,-28 84,-28 90,-32 14,-32 water
+  jet: line 42,-82 42,-32 water+10 5
+  lever: limb -24,-118,9 -56,-130,9 -92,-118,8 -100,-84,9 forest-14
+  spout: limb -18,-92,14 32,-94,14 42,-84,14 forest-14 flat
+  body: poly 15,-120 20,-10 both forest-14 at -22,0
+    mark planks forest-34 6
+  foot: box 60,11 forest-20 round 2 at -22,-4
+  collar: box 44,12 forest-20 round 3 at -22,-116
+  cap: blob 14,-122! 12,-140 0,-146 both forest-14 at -22,0
+  knob: oval 5 forest at -22,-150
+windmill : group "Windmill"
+  @note a post mill: a weatherboarded body with a gabled roof on a central post and trestle, four lattice sails, the tail pole and ladder at the back
+  @3d architecture/windmill
+  @stand
+  ladder: ladder at -56,0 size .5 len 130 turn 24
+  brace: timber 0,-60 44,-8 wide 9 mirror
+  post: box 12,60 oak-10 at 0,-30
+  sill: box 108,9 oak-14 at 0,-6
+  body: box 66,58 cream at 0,-84
+    mark bands cream-16 6 .1
+  side: box 14,58 cream-14 at 26,-84
+  door: box 16,26 oak at -16,-68
+  roof: poly 0,-140 42,-110 both walnut
+  sail: group around 4 first -45 by 0,0 at 0,-112
+    cloth: poly 20,-1 82,-1 82,-22 20,-22 cream+8
+      mark bar: line 20+i*9,-30 20+i*9,0 walnut 2 x 7
+      mark lath: line 10,-11 90,-11 walnut 2
+    arm: line 0,0 84,0 walnut 6
+  hub: oval 8 iron at 0,-112
+
+# ---- beasts' gear
+bridle : group "Bridle"
+  @note a leather bridle hanging from a peg: crownpiece, browband and noseband, cheekpieces to the snaffle bit rings, the reins looped below
+  peg: box 34,13 walnut at 0,-96 round 2
+  crown: limb -40,-46 -28,-74 0,-88 28,-74 40,-46 leather 8
+  rein: limb -42,34 -34,74 0,88 34,74 42,34 leather 7
+  cheek: limb 40,-46 42,30 leather 7 mirror
+  brow: limb -42,-44 0,-40 42,-44 red-14 9
+  nose: limb -44,6 0,10 44,6 leather+8 9
+  buckle: box 10,10 none edge steel thick 2.6 at 42,-26+i*28 mirror x 2
+  ring: ring 12,7.5 steel at 44,34 mirror
+  bit: limb -36,36,5 0,42,8 36,36,5 steel
+horse-collar : group "Horse collar"
+  @note a padded draught collar, front view: a thick leather ring with iron-tipped wooden hames along its sides and trace hooks
+  @stand
+  pad: ring 58,32 chocolate size 1,1.36 at 0,-80
+  lining: ring 38,32 leather size 1,1.46 at 0,-80
+  hame: limb 26,-160,11 50,-112,12 60,-70,12 46,-8,10 oak mirror
+  knob: oval 7 brass at 26,-164 mirror
+  tie: line -26,-148 26,-148 amber 5
+  hook: line 58,-70 74,-74 78,-62 70,-56 iron 5 mirror
+horseshoe : group "Horseshoe"
+  @note forged iron horseshoe, heels down: a groove of nail holes round it, two nails
+  shoe: limb -36,66,24 -54,12,30 -44,-40,32 0,-66,34 44,-40,32 54,12,30 36,66,24 iron flat shaded
+    mark groove: line -46,34 -54,0 -40,-42 0,-62 40,-42 54,0 46,34 iron-24 7
+    mark hole: box 6,5 black x 4 mirror at 52-i*3-abs(i-1)*2,20-i*22 edge none
+  nail: limb 46,22,8 56,46,3 steel mirror
+saddle : group "Saddle"
+  @note an English leather riding saddle, side view facing right: seat, cantle and pommel, the flap, a stirrup hanging
+  @stand
+  under: blob -66,-104! -70,-84 -30,-70 40,-76 60,-104! 0,-86 leather-10
+  strap: line 4,-60 4,-24 leather-24 7
+  flap: blob -28,-92! 34,-96! 40,-44 22,-30 -26,-32 -36,-54 leather shaded
+  seat: blob -82,-134! -74,-134 -50,-112 0,-106 50,-116 72,-130! 76,-120 52,-90 0,-82 -54,-88 -78,-108 leather+8 shaded
+  leather: box 9,64 leather-20 at 4,-60
+  buckle: box 13,13 none edge steel thick 2.6 at 4,-78
+  iron: stirrup-iron size .42 at 4,0
+stirrup : stirrup-iron "Stirrup"
+  @note a steel stirrup iron: an arch over a broad tread with a rubber pad, its leather through the eye at the top
+  @stand
+  strap: box 28,52 leather at 0,-154
+  buckle: box 34,16 none edge steel thick 3.4 at 0,-150
+spur : group "Spur"
+  @note a rowel spur: a curved heel band with a strap, the neck reaching back to a spiked rowel wheel
+  strap: limb -72,-30,12 -92,0,14 -72,30,12 leather
+  buckle: box 18,20 none edge amber thick 3.4 at -92,0
+  band: limb -70,-30,13 -30,-48,14 10,-46,15 42,-28,17 52,0,19 42,28,17 10,46,15 -30,48,14 -70,30,13 steel shaded
+  rivet: oval 5.5 iron at -70,-30+i*60 x 2
+  neck: limb 50,0,13 76,0,9 steel
+  rowel: star 26 9 .45 gold at 84,0
+  pin: oval 5 iron at 84,0
+whip : group "Whip"
+  @note a riding crop: a long slim black shaft with a leather keeper at the tip and a knobbed grip with a wrist loop
+  turn 42
+  loop: ring 16,11 leather size .8,1.4 at 0,88
+  keeper: box 16,18 leather at 0,-112 round 3
+  shaft: poly 2.4,-104 5,20 both black
+  ferrule: box 9,8 steel at 0,-100
+  grip: limb 0,18,12 0,62,14 walnut flat
+    mark thread walnut-30 9
+  knob: oval 9 brass at 0,68
+  ring: box 15,6 brass at 0,18
+yoke : group "Ox yoke"
+  @note a double neck yoke: a carved beam with two U-shaped bows pinned through it and an iron ring in the middle
+  bow: limb -70,-8 -72,24 -64,48 -46,58 -28,48 -20,24 -22,-8 oak 12 mirror
+  beam: blob 0,-26 22,-24 46,-14 72,-28 94,-24! 92,4! 66,4 50,20 28,14 14,4 0,6 both oak-6 shaded
+    mark grain oak-24 3
+  pin: limb 14,0 34,0 walnut 7 at -2,-26+i*0 mirror x 1
+  pin: limb 0,0 20,0 walnut 7 at 60,-28 mirror
+  plate: box 14,14 iron at 0,6
+  ring: ring 12,8 iron+10 at 0,24
+cowbell : group "Cowbell"
+  @note a big Alpine cow bell of hammered brass on a broad embroidered leather strap with a buckle
+  @stand
+  strap: ring 34,18 crimson size 1,1.24 at 0,-132
+    mark stitch: ring 27,25 cream
+  buckle: box 20,18 none edge gold thick 3.4 at -26,-140
+  loop: box 36,14 bronze at 0,-96 round 3
+  body: blob 26,-92! 36,-80 42,-34 58,-10! both brass shaded shine
+  mouth: oval 58,9 brass-40 at 0,-9
+  clapper: oval 9,7 iron at 0,-6
+dog-collar : group "Dog collar and lead"
+  @note a studded red leather dog collar, buckled, with a lead clipped to its ring and looping up to a hand loop
+  @stand
+  inside: ring 66,48 crimson-14 size 1,.42 at 0,-46
+  lead: limb 0,-22 -30,-70 -30,-112 0,-134 blue-10 11
+  loop: ring 22,14 blue-10 at 8,-152
+  band: limb -66,-44 -46,-24 0,-15 46,-24 66,-44 red 20 flat
+  stud: oval 3.6 steel+20 x 7 at (i-3)*17,-17-abs(i-3)*(i-3)*0-(i-3)*(i-3)*1.9 thick 1.2
+  buckle: box 18,24 none edge gold thick 3.4 at -52,-30 turn 20
+  ring: ring 8,5 steel at 0,-4
+
+# ---- fish
+fish-hook : group "Fish hook"
+  @note a big steel fish hook upright: the eye, a long shank, the J bend, the point and its barb, a knot of line
+  line: line 6,-92 30,-100 58,-88 86,-96 blue 2.4
+  hook: limb 0,-66,8 4,20,10 -4,52,12 -28,62,12 -50,44,11 -54,12,4 steel
+  eye: ring 11,6 steel at 0,-76
+  barb: poly -56,-6 -34,26 -50,24 steel
+  knot: box 10,8 blue at 2,-88 round 2
+fishing-rod : group "Fishing rod"
+  @note a long tapered rod bending a little, a cork handle and a round reel, line through the rings to a float
+  @3d items/tools/fishing-rod
+  rod: limb -86,80,7 0,0,6 80,-92,2.4 navy+10
+  grip: limb -96,90 -62,56 cork 13
+  ring: ring 4,2.4 steel x 4 at -42+i*30,42-i*33
+  line: line 80,-92 90,-40 88,22 grey 1.8
+  reel: oval 14 steel at -62,74
+  hub: oval 5 iron at -62,74
+  crank: limb -62,74 -52,84 iron 5
+  float: oval 7,11 white at 88,32
+    mark top: box 20,12 red at 0,-7
+fishing-net : group "Fishing net"
+  @note a fishing net hung from its float line: cork floats along the top, diamond mesh, lead sinkers along the foot
+  @stand
+  net: blob -72,-124! 72,-124! 66,-60 40,-26 0,-16 -40,-26 -66,-60 teal+44 fade .81
+    mark mesh teal 15 2
+  foot: limb -72,-110 -66,-60 -40,-26 0,-16 40,-26 66,-60 72,-110 teal-10 5
+  lead: box 11,9 iron x 5 at (i-2)*30,-18-(i-2)*(i-2)*9 round 2
+  rope: limb -76,-124 0,-116 76,-124 oak 6
+  float: oval 9,6 mix(red;amber;odd(i)) x 6 at -60+i*24,-119
+  pole: limb 78,-138 78,2 oak-10 11 flat mirror
+
+# ---- wool, cloth, clothing
+distaff : group "Distaff and spindle"
+  @note a distaff dressed with a cloud of wool, ribbon tied, and a drop spindle hanging from the thread, a cop of yarn on it
+  @3d items/tools/distaff
+  @stand
+  stick: limb -34,-128,8 -52,-2,10 oak-10
+  wool: blob -28,-156 -12,-140 -16,-100 -30,-84 -46,-98 -48,-136 cream
+    mark tie: line -52,-134+i*24 -8,-112+i*24 red 2.6 x 2
+    mark tie: line -8,-134+i*24 -52,-112+i*24 red 2.6 x 2
+  thread: line -16,-116 20,-116 40,-100 cream-14 2
+  spindle: limb 40,-94,4 40,-8,5 walnut
+  yarn: oval 12,24 cream-6 at 40,-56
+    mark thread cream-26 9
+  whorl: box 28,8 walnut at 40,-24 round 3
+  foot: oval 13,5 walnut at -52,-3
+spinning-wheel : group "Spinning wheel"
+  @note a treadle spinning wheel: a slanted bench on turned legs, the big spoked wheel, the drive band to the flyer and bobbin, a treadle
+  @3d items/furniture/spinning-wheel
+  @stand
+  leg: limb -66,-54,10 -84,0,8 walnut
+  leg: limb 58,-66,10 80,0,8 walnut
+  leg: limb 20,-60,9 24,-6,7 walnut-12
+  post: limb 30,-62 30,-106 walnut 8
+  wheel: spoked r 50 n 12 tyre walnut-14 at 30,-108
+  band: line -46,-104 28,-158 cream 1.8
+  band: line -46,-98 28,-58 cream 1.8
+  bench: timber -92,-52 82,-70 wide 13
+  post: box 8,44 walnut x 2 at -76+i*32,-78
+  bar: box 48,9 oak at -60,-100
+  bobbin: blob -80,-108 -60,-118 -40,-108 -60,-102 cream-6
+  rod: limb -96,-106 -32,-106 iron 4
+  wool: oval 9,10 cream at -102,-94
+  treadle: timber -40,-10 36,-16 oak-10 wide 8
+  crank: limb 30,-108 30,-20 iron 3
+floor-loom : group "Floor loom"
+  @note a treadle floor loom from the front: a box frame, the castle with two heddle shafts, the beater with its reed, striped cloth on the breast beam, treadles below
+  @3d items/furniture/floor-loom
+  @stand
+  back: box 150,120 none edge none at 0,-90
+  post: timber 74,0 74,-162 wide 11 mirror
+  shaft: box 126,16 cream x 2 at 0,-138+i*22 edge oak thick 3
+    mark heddle: stripes cream-24 30 .3
+  reed: box 126,20 steel+20 at 0,-74 edge oak-10 thick 3
+    mark wire: stripes steel-10 34 .3
+  warp: poly -60,-64 60,-64 60,-44 -60,-44 cream
+    mark thread: stripes cream-24 30 .3
+  cloth: box 122,22 blue at 0,-40
+    mark bands red 2 .3
+  cord: line 24,-116 24,-14 iron 2.4 mirror
+  beam: timber -82,-162 82,-162 wide 12
+  beam: timber -78,-96 78,-96 wide 10
+  beam: timber -78,-24 78,-24 wide 12
+  arm: box 13,82 oak-8 at 82,-42 mirror
+  base: timber -84,-6 84,-6 wide 10
+  treadle: box 13,10 oak x 4 at -27+i*18,-10
+upright-loom : group "Warp-weighted loom"
+  @note the ancient upright loom: two leaning posts and a cloth beam, the warp hanging in bunches to rows of clay loom weights
+  @3d items/furniture/upright-loom
+  @stand
+  post: limb 48,-168 64,0 oak-12 11 flat mirror
+  cloth: box 96,42 rust at 0,-138
+    mark weft: box 110,6 mix(amber;blue;odd(i)) x 3 at 0,-12+i*11 edge none
+  warp: poly -4,0 4,0 0,40 cream x 8 at -44+i*12.6,-70 thick 1.4
+  warp: line -46+i*6.1,-118 -46+i*6.1,-68 cream-10 1.6 x 16
+  weight: ring 7,2.4 terracotta x 8 at -44+i*12.6,-24
+  bar: box 116,8 oak x 2 at 0,-94+i*22
+  beam: box 124,13 oak at 0,-164
+  peg: limb 46,-172 60,-182 walnut 10 mirror
+dress-form : group "Dressmaker's dummy"
+  @note a padded linen torso with seam lines and a neck cap, on a turned pole and a three-footed stand
+  @3d items/furniture/dress-form
+  @stand
+  foot: limb 0,-34,9 46,-4,9 walnut mirror
+  foot: limb 0,-34 14,-6 walnut-12 9
+  pole: box 9,38 walnut at 0,-48
+  collar: box 14,8 brass at 0,-62
+  body: blob 12,-184! 16,-172 46,-164 44,-132 30,-104 40,-66! both linen shaded
+    mark seam: line 18,-176 14,-104 22,-60 linen-20 1.8 mirror
+    mark seam: line 0,-190 0,-60 linen-20 1.8
+    mark waist: line -40,-100 0,-96 40,-100 red 2
+  tape: limb 14,-176 34,-160 32,-126 amber 6
+  neck: box 24,9 linen-14 at 0,-184 round 3
+  knob: oval 7 brass at 0,-194
+
+# ---- potters, painters, glass, oil
+kiln : group "Pottery kiln"
+  @note a domed brick pottery kiln, front view: the arched fire mouth glowing, a vent at the crown, smoke; pots drying beside it
+  @stand
+  puff: plume at -2.2,-146 size 0.545
+  dome: blob 68,0! 66,-64 42,-112 0,-132 both brick shaded
+    mark bricks brick+20 11
+  vent: oval 17,6 coal at 0,-130
+  arch: blob 36,0! 36,-34 0,-60 both brick-14
+  mouth: blob 27,0! 27,-30 0,-50 both coal
+  fire: flame at 0,-2 size .8
+  pot: blob 6,-32! 5,-26 15,-14 9,0! both terracotta at 78,0 mirror
+potters-wheel : group "Potter's wheel"
+  @note a wooden kick wheel: a heavy flywheel near the floor, the shaft up to the wheel head with a wet clay pot on it, the seat at the back
+  @3d items/furniture/kick-wheel
+  @stand
+  back: box 9,70 oak-14 at -74,-38
+  bench: box 60,12 oak at -56,-76
+  fly: oval 66,16 stone-6 at 0,-26
+  shaft: box 9,64 iron at 0,-56
+  table: poly 54,-80 42,-68 both oak-10
+  head: oval 56,10 oak at 0,-82
+  plate: oval 28,5 steel at 0,-84
+  pot: blob 12,-124! 9,-116 21,-100 13,-85! both clay-14 shaded
+    mark groove: line -30,0 0,3 30,0 clay-34 1.8 x 3 at 0,-108+i*7
+  rim: oval 13,4 clay-24 at 0,-124
+  post: box 9,72 oak at 76,-38
+  base: box 166,10 oak at 0,-5
+easel : easel-stand "Easel"
+  @note a wooden tripod easel holding a canvas with a painted landscape on its ledge, the back leg behind
+  leg
+  board: picture-frame frames pine w 128 h 96 wide 5 at 0,-118
+  view: landscape size .88 at 0,-118
+  brush: limb 50,-72,4 60,-94,2 red
+  brush: limb 42,-72,4 45,-92,2 navy
+paintbrush : group "Paintbrush"
+  @note an artist's round brush: a long slim lacquered handle, a crimped metal ferrule and a pointed tuft dipped in paint
+  turn 42
+  shaft: limb 0,-30,14 0,10,12 0,96,6 red shine
+  end: limb 0,86,8 0,98,7 black
+  tuft: blob 0,-86! 9,-68 8,-52! both bark
+    mark paint: box 40,26 blue at 0,-78
+  ferrule: poly 8,-56 7,-26 both steel
+    mark bands steel-24 4 .3
+palette : group "Palette"
+  @note a painter's kidney-shaped wooden palette with a thumb hole, dabs of paint round its edge, two brushes
+  board: blob -10,-62 44,-58 80,-20 76,30 40,58 -4,56 -20,30 -46,26 -74,20 -80,-14 -56,-48 oak+14 shaded
+  hole: oval 13,9 white at -44,6 turn -20
+  dab: oval 9,7 mix(yellow;orange;i) x 2 at -12+i*28,-42
+  dab: oval 9,7 mix(red;violet;i) x 2 at 46+i*12,-26+i*28
+  dab: oval 9,7 mix(blue;leaf;i) x 2 at 44-i*28,28+i*14
+  dab: oval 9,7 brown at -8,42
+  dab: oval 14,9 sky-14 at 20,-2
+  brush: limb -86,70,4 16,-4,5 red-10 
+  brush: limb -94,56,4 6,-16,5 black
+  tuft: leaf 16,8 steel x 2 at 6+i*10,-16+i*12 turn -36
+glassblowing-pipe : group "Glassblower's pipe"
+  @note the long steel blowpipe: a wooden grip at the mouth end, a glowing bulb of molten glass gathered on the far end
+  turn 45
+  glow: oval 46 lemon fade .12 at 0,-104 edge none
+  pipe: limb 0,-70 0,96 steel 8
+  grip: limb 0,34 0,82 walnut 14 shaded
+  mouth: limb 0,90 0,100 iron 11
+  glass: blob 0,-136 24,-116 22,-90 0,-70 both flame shine
+  heart: oval 11,14 amber+20 at 2,-108 edge none
+oil-press : group "Olive press"
+  @note a wooden screw press: a heavy frame, the big screw turned by a bar, the plate pressing a stack of mats, oil running from the stone basin into a jar
+  @3d items/tools/olive-press
+  @stand
+  post: box 13,118 oak-14 at 58,-80 mirror
+  jar: blob 13,-34! 9,-28 17,-12 9,0! both terracotta at 88,4
+  spout: poly 64,-44 84,-42 84,-34 64,-32 stone-10
+  oil: line 84,-37 88,-30 amber 5
+  mat: oval 34,7 straw-10 x 6 at 0,-52-i*9
+  oil-in: oval 70,12 amber-6 at 0,-52 under mat
+  basin: blob -74,-52! -30,-40 30,-40 74,-52! 70,-8! 0,2 -70,-8! stone shaded
+  plate: box 78,11 oak at 0,-106
+  screw: box 16,44 pine at 0,-130
+    mark thread oak-30 6
+  beam: box 146,20 oak at 0,-150
+  post2: box 14,18 pine at 0,-166
+  bar: timber -60,-172 62,-178 wide 9 color pine
+shepherds-crook : group "Shepherd's crook"
+  @note a tall hazel staff with a carved horn crook curling at its top
+  @3d items/tools/crook
+  shaft: limb 0,96,10 0,-40,10 walnut
+  hook: limb 0,-34,15 -3,-70,16 14,-104,16 46,-104,15 60,-76,14 44,-54,12 28,-64,10 bone
+  tie: box 16,9 bone-20 at 0,-32

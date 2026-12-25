@@ -1,0 +1,343 @@
+# BOOKS, WRITING AND WHAT IT IS WRITTEN WITH.
+
+# ---- shut books
+book : book-stood "Book"
+  @note closed hardback in 3/4: cover, fore-edge, head
+  @3d items/tools/book
+  @stand
+  ribbon: poly 24,-6 34,-6 34,16 29,10 24,16 amber behind
+  mark-line: line -50,-14 50,-14 trim 4
+  mark-line: line -50,-128 50,-128 trim 4
+  label: box 60,34 cover-10 edge trim thick 2 at 4,-86 round 2
+  words: line -14,-91 22,-91 trim 2.4
+  words: line -10,-80 18,-80 trim 2.4
+atlas : book-stood "Atlas"
+  @note large book with a globe on its cover
+  @stand
+  cover navy w 160 h 130 deep 24
+  bar: line -68,-14 68,-14 trim 3 x 2 step 0,-102
+  ball: globe-lines at 2,-65 size 1.06
+bible : book-stood "Bible"
+  @note black leather book with a plain cross, gilt edges and a ribbon
+  @stand
+  cover black w 98 h 150 deep 20 pages_c gold+10
+  ribbon: poly 14,-4 24,-4 24,16 19,10 14,16 red behind
+  frame: box 82,136 none edge gold thick 1.6 at 4,-75 round 3
+  cross: poly -5,-108 5,-108 5,-90 22,-90 22,-80 5,-80 5,-46 -5,-46 -5,-80 -22,-80 -22,-90 -5,-90 gold at 4,0
+dictionary : book-stood "Dictionary"
+  @note thick book with thumb-index tabs on the fore-edge
+  @stand
+  cover forest w 94 h 134 deep 42
+  band: box 94,16 cover-12 at 0,-110 thick 1.6
+  band: box 94,16 cover-12 at 0,-24 thick 1.6
+  label: box 56,32 cream at 3,-66 thick 1.8 edge gold-20
+  words: line -14,-71+i*9 20,-71+i*9 brown 2.2 x 2
+  tab: box 8,9 black round 3 x 9 at 47+i*3.6,-126+i*11 edge gold thick 1.4
+diary : book-stood "Diary"
+  @note a padded little book shut with a strap and a tiny lock
+  @stand
+  cover violet w 100 h 136 deep 20
+  flower: group x 11 at -36+mod(i*31;80),-14-i*11.2 size .8
+    petal: oval 3 lilac around 5 by 4,0 edge none
+    eye: oval 2 lemon edge none
+  strap: poly 24,-76 52,-76 70,-90 70,-72 52,-58 24,-58 brown
+  lock: box 20,26 gold round 3 at 12,-67
+  keyhole: oval 3 black at 12,-70 edge none
+  keyhole: box 3,8 black at 12,-65 edge none
+codex : book-stood "Codex"
+  @note medieval book: leather over thick boards, brass corners and boss, two clasps
+  @stand
+  cover leather w 118 h 140 deep 30 pages_c straw+20
+  field: box 90,112 leather-6 at 4,-70 thick 1.8
+    mark mesh leather-22 6 1.6
+  corner: poly -59,0 -34,0 -59,-26 brass mirror
+  corner: poly -59,-140 -34,-140 -59,-114 brass mirror
+  boss: ngon 19 8 brass at 2,-70
+  gem: oval 8 crimson at 2,-70 shine
+  clasp: clasp-strap at 50,-100 size 1
+  clasp: clasp-strap at 50,-38 size 1
+encyclopedia : group "Encyclopedia"
+  @note a row of matching volumes between bookends
+  @stand
+  shelf: box 206,8 oak at 0,-3 round 1
+  end: box 12,126 iron at 95,-70 mirror
+  volume: group x 7 at -78+i*26,-7
+    back: box 26,132 crimson-10 round 3 at 0,-66 shaded 10
+    band: line -12,-18 12,-18 gold 3 x 2 step 0,-12
+    band: line -12,-106 12,-106 gold 3 x 2 step 0,-12
+    label: box 15,22 crimson-24 edge gold thick 1.6 at 0,-78
+    mark-one: ngon 4 4 gold at 0,-78 edge none
+bookmark : group "Bookmark"
+  @note a woven ribbon bookmark with a pointed end and a tassel
+  strap: poly -22,-84 22,-84 22,74 0,92 -22,74 blue-6
+    mark side: box 5,300 gold at 17,0 mirror
+    mark sign: ngon 9 4 gold+14 x 6 at 0,-56+i*24 thick 1
+    mark eye: oval 3 red x 6 at 0,-56+i*24 edge none
+  hole: oval 4 white at 0,-74 thick 1.4
+  cord: line 0,-74 -2,-104 crimson 4
+  tuft: poly -6,0 6,0 12,34 -12,34 crimson turn 20 at -2,-102
+  knot: oval 6 gold at -2,-106
+  turn 14
+
+# ---- open and loose
+open-book : book-open "Open book"
+  @note pages spread, front view from a little above
+  @stand
+  text: scrawl grey-14 w 66 n 9 gap 10 wide 1.8 last .9 at 50,-106 turn -3 
+  text: scrawl grey-14 w 66 n 9 gap 10 wide 1.8 last .9 at -50,-106 turn 3
+cookbook : book-open "Cookbook"
+  @note an open recipe book: a dish pictured, the steps, a stain on the page
+  @stand
+  cover rust+10
+  photo: box 62,52 orange+40 at -48,-86 turn 3 thick 1.6
+  soup: blob -24,0! 24,0! 16,18 0,22 -16,18 red at -48,-86
+  soup-top: oval 24,6 amber at -48,-86
+  steam: line -10,-10 -6,-16 -10,-22 -6,-28 grey 2.2 x 3 at -52+i*9,-84
+  text: scrawl grey-14 wide 1.8 w 62 n 3 gap 10 at -49,-48 turn 3
+  dot: oval 2.6 orange x 4 at 22,-108+i*11 edge none
+  list: scrawl grey-14 w 46 n 4 gap 11 at 54,-109 turn -3
+  text: scrawl grey-14 wide 1.8 w 62 n 4 gap 10 at 50,-62 turn -3
+  stain: ring 18,15 leather+20 at 54,-60 edge none fade .25
+newspaper : group "Newspaper"
+  @note a folded broadsheet: masthead bar, headline bars, columns, a photo
+  under: box 146,176 white-14 at 6,5
+  sheet: box 146,176 white-4
+  bar: box 126,17 black at 0,-70 edge none
+  rule: line -63,-57 63,-57 ink 1.8
+  head: box 104,8 iron at -11,-45 edge none
+  head: box 70,8 iron at -28,-31 edge none
+  photo: view at -26,8
+    frame: box 74,56 grey+10
+    sun: oval 7 white at 18,-12 edge none
+    hill: blob -50,30! -20,-10 0,8 14,2 50,30! grey-24 edge none
+  column: writing grey w 44 n 15 gap 6.6 wide 1.8 last .9 at 40,-18
+  text: writing grey w 30 n 5 gap 6.6 wide 1.8 at -47,48
+  text: writing grey w 30 n 5 gap 6.6 wide 1.8 at -8,48
+  fold: line -73,82 73,82 ink 1.8
+  turn -4
+magazine : group "Magazine"
+  @note a glossy cover: a portrait photo, a bold masthead block, cover lines
+  under: box 124,176 white-10 at 7,-5
+  cover: view
+    frame: box 124,176 teal+22
+    top: box 140,38 red at 0,-72 edge none
+    title: box 94,17 white at 3,-70 edge none
+    shirt: blob -50,100! -38,42 -10,28 24,28 48,42 58,100! red
+    neck: box 24,30 skin2 at 8,24 edge none
+    head: oval 29,36 skin2 at 8,-8
+    hair: blob -23,-6! -24,-34 0,-52 28,-46 40,-24 39,-4! 28,-22 -10,-22 hair_brown
+    words: line -54,26+i*9 -26-odd(i)*5,26+i*9 white 5 x 2
+    words: line -54,62 -30,62 white 5
+    burst: star 17 14 .75 amber at 42,34 edge none
+    gleam: poly -40,-90 -28,-90 -56,0 -68,0 white fade .09 edge none
+  turn 4
+comic : group "Comic"
+  @note a comic book: bold panels, an empty speech balloon, a caped hero flying, halftone dots
+  under: box 128,176 cream at 8,-4
+  sheet: box 128,176 paper edge ink-10
+  top: box 116,26 red at 0,-70
+  title: box 68,15 amber at -12,-70 thick 1.6 round 1
+  first: view at -30,-24
+    frame: box 54,58 sky
+    dot: dots-print blue
+    say: speech-bubble w 44 h 28 tx -14 ty 24 at 0,-4
+      words: line -11,-4+i*7 10-i*5,-4+i*7 grey 2 x 2
+  second: view at 30,-24
+    frame: box 54,58 pink
+    dot: dots-print rose
+    man: limb -20,-12 -14,14 0,22 violet 11
+    man: limb 20,-12 14,14 0,22 violet 11
+    fist: oval 6 skin2 at 20,-16 mirror
+    body: blob 0,6 16,14 20,40! both violet
+    head: oval 11,13 skin2 at 0,-4
+    hair: blob -12,-6! -10,-18 10,-18 12,-6! 0,-12 hair_brown
+    mouth: oval 3,4 crimson at 0,2 thick 1
+  third: view at 0,46
+    frame: box 116,72 leaf+20
+    dot: dots-print leaf
+    burst: star 36 12 .7 lemon at 22,0 edge none
+    cape: blob 6,-12! -28,-16 -52,2 -46,20 -20,12! red
+    leg: limb -10,8 -44,28 blue 11
+    boot: limb -36,25 -46,30 red 11
+    body: limb 14,-6,20 -8,8,14 blue
+    arm: limb 18,-10 48,-22 blue 9
+    fist: oval 6 skin2 at 52,-24
+    head: oval 9,10 skin2 at 20,-20
+    hair: blob 11,-22! 12,-32 26,-32 29,-22! 20,-26 hair_brown
+  turn -4
+dots-print : group                                   # the dots of cheap printing over a panel
+  with color blue
+  dot: oval 1.5 color x 80 at -56+mod(i;10)*12+6*odd(floor(i/10)),-35+floor(i/10)*10 edge none
+poster : group "Poster"
+  @note a printed poster half unrolled from its roll, its top corner curling
+  @stand
+  sheet: view at 0,-98
+    frame: box 146,148 navy
+    sun: oval 42 amber at 0,-14 edge none
+    bar: box 200,6 mix(orange;red;odd(i)) x 7 at 0,2+i*11 edge none
+    hill: blob -90,80! -76,50 -44,14 -14,46 10,10 26,4 60,46 90,80! navy-12 edge none
+    word: box 116,10 white at 0,58 edge none
+  curl: poly 40,-174 75,-174 75,-138 58,-150 white shaded
+  roll: box 160,26 white-8 at 0,-14 round 6 shaded
+  end: oval 6,13 white-16 at 80,-14
+  spiral: arc 3.4,8 340 40 grey 1.6 at 80,-14
+paper-sheet : group "Sheet of paper"
+  @note a wrapped ream of paper, one loose sheet on top
+  @stand
+  body: slab paper w 146 h 66 deep 44 at -18,0
+  leaf: line -90,-8-i*8 54,-8-i*8 paper-16 1.2 x 7
+  band: poly -91,-18 55,-18 99,-44 99,-74 55,-48 -91,-48 blue
+  fold: line 55,-18 55,-48 blue-20 2
+  label: box 66,18 white at -20,-33 round 3 thick 1.6
+  words: line -40,-36+i*6 -4,-36+i*6 grey 1.8 x 2
+  loose: poly -44,-74 -6,-112 96,-98 46,-66 white
+letter-strip : group                                 # a strip of ticker tape with printed words
+  with w 130
+  tape: box w,11 white thick 1.2 at w*.5,0
+  word: line 5,0 11+rnd(i*3)*3,0 ink 3 x w/16-1 step 16,0
+telegram : group "Telegram"
+  @note a telegram form with printed strips of tape pasted on
+  sheet: box 184,136 straw+20
+  frame: box 172,124 none edge straw-24 thick 1.6
+  rule: line -86,-34 86,-34 brown 1.6
+  head: box 54,8 leather at -50,-52 edge none
+  line: line -76,-40 -34,-40 leather 2
+  box: box 22,18 none edge brown thick 1.6 x 3 at 26+i*25,-49
+  strip: letter-strip w 156 at -80,-18
+  strip: letter-strip w 156 at -80,2
+  strip: letter-strip w 156 at -80,22
+  strip: letter-strip w 92 at -80,42
+  box: box 40,12 none edge brown thick 1.6 at 60,46
+  turn -5
+
+# ---- old writing
+scroll : group "Scroll"
+  @note a parchment sheet between two rolls on ivory-knobbed rods
+  @3d items/tools/scroll
+  sheet: poly -58,-62 58,-62 62,62 -62,62 cream-6 shaded 10
+  text: scrawl brown+10 w 92 n 8 gap 12 last .4 at 0,-40
+  top: roll-rod cream-14 len 142 at 0,-66
+  low: roll-rod cream-14 len 142 at 0,66 r 13
+  turn -8
+papyrus : group "Papyrus sheet"
+  @note a ragged-edged papyrus with its criss-cross fibres and columns of generic pictographs
+  sheet: poly -74,-84 74,-80 70,0 72,84 -72,80 -70,-20 straw+16 rough 2,40
+    mark fibre: line -90+i*9,-90 -90+i*9,90 straw-10 1 x 20
+    mark fibre: line -90,-90+i*9 90,-90+i*9 straw-10 1 x 20
+  column: group x 6 at -55+i*22,-62
+    sign: line -6,2 -3,-3 0,2 3,-3 6,2 pick(i;red;ink) 2.2 x 2 step 0,64
+    dot: oval 3.4 ink x 2 at 0,14+i*54 edge none
+    eye: oval 6,3.4 none edge ink thick 1.8 at 0,30
+    pupil: oval 1.6 ink at 0,30 edge none
+    flag: line -2,50 -2,38! 5,41 -2,44 ink 2.2
+    loop: oval 3.4 none edge red thick 2 at 0,82
+    foot: line -5,88 5,88 red 2.2
+    bird: blob -7,106! -2,100 1,94 6,95 4,102 2,106 ink edge none
+    leg: line 0,106 0,112 3,112 ink 1.6
+    wave: line -6,124 -3,120 0,124 3,120 6,124 ink 2.2
+  turn 3
+clay-tablet : group "Clay tablet"
+  @note a sun-dried clay tablet, front view, cuneiform pressed in as wedge marks
+  @stand
+  side: blob -50,-170 50,-166 64,-150 62,-10 50,4 -44,2 fawn-26 at 5,2
+  face: blob -46,-172 44,-172 58,-162 56,-80 58,-12 46,0 -46,0 -58,-12 -56,-90 -58,-162 fawn-2 shaded 8
+    mark speck: speckle fawn-16 14 1.4
+  row: group x 11 at -40,-150+i*13.4
+    wedge: poly 0,-3 3,0 9,0 3,1.4 0,3 brown x 7 at i*12,rnd(i*3)*2 thick .8 edge none
+  rule: line -44,-143.5+i*13.4 44,-143.5+i*13.4 fawn-22 1 x 10
+wax-tablet : group "Wax tablet"
+  @note two hinged wooden boards of dark wax, scratched writing, a stylus across
+  board: group x 2 at -50+i*100,0
+    wood: box 94,124 leather+10 round 5 shaded 6
+    wax: box 72,96 brown-32
+    text: scrawl leather+30 w 54 n 7 gap 12 wide 2 last .6 at 0,-36
+  ring: arc 7,8 200 -190 brown-10 4 at 0,-36+i*70 x 2
+  pen: limb -90,58,5 74,18,7 grey
+  blade: poly 72,14 82,8 90,14 76,24 grey
+palm-leaf-manuscript : group "Palm-leaf manuscript"
+  @note dried palm-leaf strips on a cord between wooden covers
+  @stand
+  board: blob -96,-30! 96,-30! 104,-20 98,-8 -98,-8 -104,-20 rust
+  leaf: box 184,13 straw-4 round 6 x 6 at odd(i)*4-2,-36-i*9
+  top: box 194,24 straw+6 round 9 at 0,-94
+  text: letter-print brown at -78,-101
+  hole: oval 4 straw-24 at 36,-94 thick 1.4
+  cord: line -38,-94 -44,-60 -30,-14 -8,12 12,14 56,14 crimson-6 4.4
+  bead: oval 6 brown at 12,14
+  end: oval 4 crimson at -38,-94
+letter-print : group                                 # three lines of close writing, 156 wide
+  with color brown
+  word: line 0,0 9,0 color 2.2 x 11 step 14.6,0
+  word: line 4,7 13,7 color 2.2 x 10 step 14.6,0
+  word: line 0,14 9,14 color 2.2 x 11 step 14.6,0
+wax-seal : group "Wax seal"
+  @note a poured red wax disc pressed with a signet, two ribbon tails
+  ribbon: poly -30,40 10,50 -22,108 -36,92 -56,96 gold mirror
+  wax: blob 4,-92 34,-72 50,-44 78,-14 70,20 52,44 28,64 -10,70 -40,58 -56,30 -78,4 -66,-30 -34,-54 -16,-80 crimson+4 shaded 14 shine
+  ring: oval 48 crimson-6 at 0,0 thick 1.8
+  flower: leaf 26,14 red+14 around 6 by 5,0 thick 1.6
+  heart: oval 7 red at 0,0 thick 1.6
+
+# ---- pens, ink and seals
+quill : group "Quill pen"
+  @note a goose feather cut to a nib, laid diagonally
+  feather: blob 78,-92! 80,-66 66,-50 64,-26 46,-14 34,8 10,18 -14,40 -34,38! -38,14 -20,-6 -14,-30 8,-46 26,-70 54,-84 white-4
+    mark barb: line 0,0 26,-3 grey 1.4 x 14 at -28+i*7,28-i*8 
+    mark barb: line 0,0 -4,-26 grey 1.4 x 14 at -28+i*7,28-i*8
+  shaft: line -46,54 0,2 40,-46 76,-90 cream-20 3
+  quill: limb -30,34,8 -52,62,6 cream
+  nib: poly -50,56 -58,64 -84,92 -46,60 black
+  drop: oval 3 navy at -88,96 edge none
+inkwell : group "Inkwell"
+  @note a squat glass ink pot, dark ink inside, a dip pen standing in it
+  @stand
+  body: blob 26,-120! 46,-106 60,-80 58,-20 48,-2! 0,3 both glass+10 shaded
+    mark ink: box 200,80 navy at 0,-24
+    mark shine: poly -40,-110 -28,-110 -34,10 -46,10 white fade .25
+  ink-top: oval 58,14 navy+14 at 0,-64
+  mouth: oval 22,8 black at 0,-134
+  pen: limb 4,-128,8 42,-198,12 brown+4 shine
+  collar: poly -23,-134 23,-134 23,-120 -23,-120 gold round 2
+  lip: arc 22,8 180 0 gold+20 3 at 0,-134
+ink-stone : group "Ink stone"
+  @note a carved stone slab with its ink well, an ink stick resting on it
+  @stand
+  body: slab slate-14 w 146 h 32 deep 50 at -20,0
+  well: blob -52,-50 -20,-58 40,-58 60,-50 40,-40 -30,-40 black thick 1.6
+  pool: blob -40,-52 0,-56 40,-54 30,-46 -20,-46 navy-30 edge none
+  stick: group at 14,-68 turn -26
+    side: box 104,26 black round 3
+    label: box 60,14 black+8 edge gold thick 1.6 at 6,0
+    sign: line -14,3 -6,-4 4,3 14,-4 24,3 gold 2
+seal-stamp : group "Seal"
+  @note a carved stone seal, its red paste pot and a square red print
+  with sage_c mix(green;stone;.55)
+  @note a carved stone seal, its red paste pot and a square red print
+  @stand
+  stone: slab sage_c+6  w 50 h 104 deep 18 at -30,-22
+  top: blob -55,-126! -52,-154 -30,-164 -6,-152 4,-138! -5,-126! sage_c+10
+  hole: oval 9 forest-10 at -28,-142
+  face: slab crimson w 50 h 8 deep 18 at -30,-14
+  strip: poly -90,-14 20,-20 24,-2 -86,4 paper
+  print: box 24,18 red at -50,-8 turn -3
+    mark sign: line -6,-4 6,-4 -6,4 6,4 white 2
+  pot: blob 26,-32! 26,-8 56,0 86,-8 86,-32! sky-20
+  rim: oval 30,11 sky at 56,-32
+  paste: oval 24,8 red at 56,-32
+writing-brush : group "Calligraphy brush"
+  @note a big Chinese brush hanging by its loop from a wooden brush stand
+  @stand
+  foot: slab brown+8 w 148 h 14 deep 12 at -10,0
+  post: limb 58,-14 58,-176 brown 13 flat
+  arm: limb -78,-178 66,-178 brown 14 flat
+  joint: oval 8 brown+10 at 58,-178
+  brush: brush-hung at -34,-170
+  brush: brush-hung at 24,-170 size .62
+brush-hung : group                                   # hanging by its loop from the origin, 146 long
+  loop: line 0,0 0,8 red 2
+  loop: oval 4,6 none edge red thick 3 at 0,13
+  stem: box 17,64 bamboo at 0,50 shaded
+  joint: line -8,38 8,38 bamboo-24 2 x 2 step 0,24
+  ring: box 20,14 brown-10 at 0,87 round 2
+  hair: blob 0,94 11,96 14,116 0,150! both white-4
+  tip: blob 0,126 12,124 0,150! both black

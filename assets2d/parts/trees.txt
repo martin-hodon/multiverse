@@ -1,0 +1,154 @@
+# TREES: trunks, crowns, palms. A tree stands on the origin and is about 200 high.
+#
+#   TREE = trunk (tree, tree-forked, shrub) + crown (crown-round, -dome, -flat, -puffs) + fruit (`strewn` over it)
+#   PALM = trunk + n fronds (frond-feather, -fan, -blade) from its top     SPIRE = a mast with pairs of boughs up to its tip
+
+# ================================================ TREES ================================================
+tree : group                                         # 200 high
+  @stand
+  with leaves foliage, wood bark, girth 1
+  bough: limb 0,-62,13 20,-94,10 44,-124,6 wood mirror
+  trunk: blob 5*girth,-122 9*girth,-94 11*girth,-40 15*girth,-10 26*girth,2! 8*girth,-2 0,2 both wood
+    mark shade: blob 3*girth,-126 5*girth,-30 12*girth,6 40,6 40,-126 wood-14
+    mark cleft: line -3,-10-i*26 -5+i*3,-28-i*26 wood-22 2 x 3
+  crown: crown-round leaves wide 1.12 at 0,-134
+  fruit: none
+crown-round : group                                  # its middle at the origin, 150 wide
+  with leaves foliage, wide 1
+  mass: blob 0,-70! 18*wide,-70 38*wide,-54 58*wide,-42 62*wide,-16 78*wide,8 68*wide,36 42*wide,40 24*wide,46 0,44! both leaves scallop 4.5,25
+    mark clump: puff leaves-9 edge leaves-30 r 46*wide h 32 at 42*wide,8
+    mark clump: puff leaves edge leaves-30 r 50*wide h 36 at -2*wide,-34
+    mark clump: puff leaves-3 edge leaves-30 r 48*wide h 28 at -28*wide,18
+conifer : group                                      # spruce, fir: 200 high, n tiers of boughs
+  @stand
+  with leaves conifer, wood bark, n 6, wide 62
+  trunk: box 15,40 wood at 0,-18
+  tier: poly 0,-58 wide*.4,-26 wide*.7,-12 wide,2! wide*.66,-2 wide*.4,8! wide*.2,2 0,10! both leaves+i*3 round 4 x n at 0,-30-i*(150/n) size 1-i*(.78/n)
+    mark shade: poly 4,-70 90,-20 90,20 10,20 leaves-10+i*3
+bush-leafy : group                                   # 110 wide, 70 high
+  @stand
+  with leaves foliage, wood bark
+  stem: limb 0,0,5 (i-1.5)*12,-16,4 (i-1.5)*22,-34,3 wood x 4
+  mass: blob 0,-66! 16,-70 36,-60 52,-46 58,-26 48,-8 26,-6 0,-7! both leaves scallop 3.5,20
+    mark shade: blob -60,-14 0,-20 40,-40 70,-50 70,10 -60,10 leaves-15
+    mark light: oval 10,6 leaves+16 at -22+i*28,-54+i*4 x 2
+
+# ================================================ CROWNS (their middle at the origin) ================================================
+puff : group                                         # one clump of leaves
+  with leaves foliage, r 28, h 22
+  body: oval r,h leaves scallop min(4;h*.2),7
+    mark shade: blob 0-r*1.4,h*.7 0,h*.5 r*.8,-h*.5 r*1.5,-h r*1.5,h*1.6 -r*1.4,h*1.6 leaves-15
+    mark light: oval r*.34,h*.26 leaves+16 at -r*.36,-h*.46 turn -14
+crown-dome : group                                   # one round or egg-shaped mass: `low` where it is widest, 0 the middle
+  with leaves foliage, w 72, h 62, low 0, fringe 4
+  mass: blob 0,0-h w*(.62-low*.3),-h*.8 w*(1-low*.12),-h*.1+h*low*.5 w*.66,h*.82 0,h both leaves scallop fringe,floor((w+h)*.2)
+    mark clump: puff leaves-9 edge leaves-30 r w*.62 h h*.5 at w*.5,h*.1 if floor(w/42)
+    mark clump: puff leaves edge leaves-30 r w*.7 h h*.5 at -w*.2,-h*.42 if floor(w/42)
+    mark clump: puff leaves-3 edge leaves-30 r w*.72 h h*.42 at -w*.2,h*.52 if floor(w/42)
+    mark shade: blob w*.2,h*1.4 w*.3,h*.7 w*.66,0 w*.5,-h*1.1 w*1.5,-h w*1.5,h*1.4 leaves-15 if not(floor(w/42))
+    mark light: oval w*.2,h*.24 leaves+16 at -w*.4,-h*.4 turn 24 if not(floor(w/42))
+crown-flat : group                                   # an umbrella, its flat underside at the origin
+  with leaves foliage, w 100, h 40, fringe 4
+  mass: blob 0,0-h w*.45,-h*.95 w*.86,-h*.66 w,-h*.2 w*.8,h*.06 0,h*.1 both leaves-9 scallop fringe,34
+    mark clump: puff leaves+(i-2)*2 edge leaves-26 r w*.34 h h*.4 x 5 at (i-2)*w*.4,-h*.6+abs(i-2)*h*.11
+crown-puffs : group                                  # separate clumps at the ends of the boughs, and `mid` one in front
+  with leaves foliage, n 5, w 58, h 46, r 28, tall 22, span 220, mid 1
+  puff: puff r r h tall x n at sin((t-.5)*span)*w,0-cos((t-.5)*span)*h
+  mid: puff r r*1.1 h tall*1.05 at 0,4 if mid
+strewn : group                                       # n things of one kind over a crown whose middle is `up` high
+  with of fruit-drop, n 9, w 58, h 40, up 138
+  thing: of x n at cos(i*137.5)*w*sqrt((i+.6)/n),sin(i*137.5)*h*sqrt((i+.6)/n)-up
+crown-leaves : group                                 # n single leaves peeping out round a crown
+  with of leaf-simple, n 7, w 74, h 58, up 138, spread 250, size1 .5
+  leaf: of x n at sin((t-.5)*spread)*w,0-cos((t-.5)*spread)*h-up turn (t-.5)*spread-90 size size1
+# ---- what hangs or sits on a tree
+fruit-drop : group                                   # pear, avocado, mango, date: hanging from the origin
+  with color lime, len 22, w 13
+  line: line 0,-5 0,2 color-40 2
+  body: blob 0,0 w*.24,len*.12 w*.32,len*.4 w*.5,len*.7 w*.28,len*.96 0,len both color shine
+cone-small : group                                   # a cone, hanging
+  with color brown, len 15, w 8
+  body: blob 0,0-2 w*.5,len*.3 w*.34,len*.8 0,len both color
+    mark scale: line 0-w,(i+.7)*len*.27 0,(i+1.1)*len*.27 w,(i+.7)*len*.27 color-24 1.3 x 3
+bloom-tiny : group                                   # a flower far away: one outline and its eye
+  with petals white, disc yellow, r 6
+  body: star r*1.2 5 .62 petals thick 1.3
+  eye: oval r*.34 disc edge none
+bloom-truss : group                                  # a tight head of small flowers: elder, rhododendron, hydrangea
+  with petals white, disc yellow, r 13, h 10, n 7
+  body: star r*1.08 9 .84 petals size 1,h/r thick 1.6
+    mark dot: oval r*.15 disc edge none x n at cos(i*137.5)*r*.8*sqrt((i+.3)/n),sin(i*137.5)*r*.8*sqrt((i+.3)/n)
+raceme : group                                       # a tapering bunch of small flowers: up (lilac), or hanging with flipv (wisteria)
+  with petals lilac, len 34, w 13, n 4, back petals-10
+  body: blob 0,2 w*.5,-len*.1 w*.46,-len*.4 w*.26,-len*.8 0,0-len both back scallop w*.14,n*4 thick 1.5
+    mark flower: oval w*.18 petals+16 x n*2 at (odd(i)-.5)*w*(.5-i*.17/n),0-len*(.06+i*.44/n) edge none
+keys : group                                         # a hanging bunch of winged seeds: ash, tree of heaven, hornbeam
+  with color straw, n 6, len 17
+  leaf len,5 color x n at 0,0 turn 90+(t-.5)*96 thick 1.2
+
+# ================================================ TRUNKS ================================================
+trunk-fork : group                                   # a trunk 0..`fork` high that parts into n boughs up to `top`, `spread` to a side
+  with wood bark, girth 1, n 4, spread 62, fork 46, top 112
+  body: fused
+    bough: limb 0,0-fork*.7,13*girth (t*2-1)*spread*.42,-fork-(top-fork)*.42,10*girth (t*2-1)*spread,0-top,6 wood x n
+    stock: blob 9*girth,0-fork-6 10*girth,-fork*.5 13*girth,-8 21*girth,2! 0,3 both wood
+    mark shade: blob 5*girth,0-fork 6*girth,-20 10*girth,8 60,8 60,-fork wood-14
+    mark cleft: line -4,-6-i*16 -3+i*3,-20-i*16 wood-22 2 x 3
+tree-forked : tree                                   # its spreading boughs to be seen under a high crown
+  with spread 62, n 4, top 112, fork 46
+  no bough
+  trunk: trunk-fork girth girth n n spread spread top top fork fork
+shrub : tree                                         # many stems from the ground, a broad low crown
+  with stems 5, w 82, h 56
+  no bough
+  trunk: limb (i-(stems-1)/2)*7,2,8 (i-(stems-1)/2)*13,-36,6 (i-(stems-1)/2)*22,-70,4 wood x stems
+  crown: crown-round leaves size w/75,h/62 at 0,-26-h
+conifer-lined : conifer                              # spruce, fir, larch: sharp drooping tiers
+  with leaves mix(conifer;foliage-14;.5), drop 8
+  tier: poly 0,-58 wide*.3,-32 wide*.62,-14 wide,drop! wide*.72,2 wide*.62,10! wide*.4,3 wide*.24,11! 0,5 both leaves+i*3 round 2
+    mark shade: poly 6,-70 -5,-30 8,-8 0,20 wide*1.2,20 wide*1.2,-70 leaves-11+i*3
+spire : group                                        # a mast with n pairs of boughs of the kind `of`, shorter to the tip
+  @stand
+  with leaves conifer, wood bark, of frond-feather, n 8, high 190, len 70, low 22, taper .8, lift 0, girth 9
+  mast: limb 0,2,girth*2.2 0,0-high*.5,girth*1.4 0,0-high,2 wood shaded flat
+  bough: of len len*(1-t*taper) x n at 0,0-low-(high-low-6)*t turn 0-lift mirror
+  tip: none at 0,0-high
+
+# ================================================ PALMS ================================================
+frond-feather : group                                # an arching feather: date palm, cycad, fern
+  with leaves foliage, len 84, w 17, bend 0, comb 44
+  tip: leaf len*.3,w*.6 leaves at len*.84,bend*len*.5 turn 0-bend*130 thick 1.5
+  blade: leaf len*.97,w leaves bend bend fat .4 teeth w*.4,comb thick 1.5
+  rib: line 0,0 len*.25,bend*len*.75 len*.5,bend*len len*.75,bend*len*.75 len*.96,bend*len*.15 leaves+16 1.6
+frond-fern : group                                   # single leaflets along an arching rib: a fern
+  with leaves foliage, len 84, bend 0, n 12, leaflet 15
+  rim: line 0,0 leaflet*(1.05-t*.75),0 leaves-34 8.6 x n*2 at len*(.06+t*.88),bend*len*4*(.06+t*.88)*(.94-t*.88) turn (odd(i)*2-1)*74+bend*140*(1-t*2)
+  leaflet: line 0,0 leaflet*(1.05-t*.75),0 leaves+odd(i)*8 5.6 x n*2 at len*(.06+t*.88),bend*len*4*(.06+t*.88)*(.94-t*.88) turn (odd(i)*2-1)*74+bend*140*(1-t*2)
+  rib: line 0,0 len*.25,bend*len*.75 len*.5,bend*len len*.75,bend*len*.75 len,0 leaves-18 2.4
+frond-blade : group                                  # a broad undivided blade: banana, bird of paradise
+  with leaves leaf, len 84, w 28, bend .2, slits 3
+  blade: leaf len,w leaves bend bend fat .5
+    mark rib: line 0,0 len*.25,bend*len*.75 len*.5,bend*len len*.75,bend*len*.75 len*.96,bend*len*.15 leaves+30 2.6
+    mark slit: line len*(.34+i*.17),bend*len*.8 len*(.44+i*.17),bend*len*.8+w leaves-26 1.8 x slits
+frond-fan : group                                    # a round fan on its stalk
+  with leaves foliage, len 60, r 18, bend 0
+  stalk: line 0,0 len-r*.6,0 leaves+20 3
+  disc: sector r*1.15 r*1.15 span 260 start -130 color leaves teeth r*.6,15 thick 1.6 at len-r*.6,0
+    mark rib: line 0,0 r*1.2,0 leaves-20 1.4 x 7 turn i*36-108
+palm : group                                         # `high` to the crown, `lean` to the side
+  @stand
+  with leaves foliage-8, wood mix(tan;stone;.5)-22, of frond-feather, high 124, lean 0, girth 9, n 11, span 230, len 82, w 17, droop .34, rings 9
+  back: of leaves-14 len len*.7 x 3 at lean,0-high turn -90+(i-1)*50 bend (1-i)*.12 if max(n-9;0)
+  trunk: limb 0,2,girth*2.5 lean*.24,-high*.5,girth*1.9 lean,0-high,girth*1.6 wood flat shaded
+    mark ring: line -40,-high*(i+.4)/rings+4 lean*.5,-high*(i+.4)/rings lean+40,-high*(i+.4)/rings+4 wood-20 2 x rings
+  skirt: none at lean,0-high
+  fruit: none at lean,0-high
+  frond: of len len x n at lean,0-high turn -90+(t-.5)*span bend (.5-t)*droop*2
+rosette : group                                      # n stiff blades from one point: yucca, agave, pineapple
+  with leaves foliage, n 11, len 40, w 9, span 200, bend 0, flat 1
+  blade: leaf len*(1-abs(t-.5)*(1-flat)*2),w leaves+(mod(i;3)-1)*5 bend (.5-(odd(i)*(n-1)+(1-2*odd(i))*floor(i/2))/(n-1))*bend*2 x n turn -90-span/2+(odd(i)*(n-1)+(1-2*odd(i))*floor(i/2))/(n-1)*span thick 1.8
+fan-spiky : group                                    # a stiff palm leaf, its fingers parted to half their length, on a thorny stalk
+  with leaves foliage, len 46, r 24
+  stalk: line 0,0 len-4,0 leaves+22 3.6
+  fan: leaf r,7 leaves+odd(i)*5 x 7 at len-6,0 turn i*34-102 thick 1.5
+  heart: sector r*.56 r*.56 span 230 start -115 color leaves edge none at len-6,0

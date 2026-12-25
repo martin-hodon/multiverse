@@ -1,0 +1,746 @@
+# ARMS AND ARMOUR. Kinds: sword, sword-curved, staff, axe, pole-arm, flintlock, round-board
+
+# ---- swords, straight
+sword : sword "Sword"
+  @note a straight double-edged arming sword, cruciform hilt, lying at a slant
+  @3d items/weapons/sword
+  turn 45  len 112  w 6  taper 16  cross 44  hold 26
+  hilt steel
+  pommel size 1.6
+longsword : sword "Longsword"
+  @note hand-and-a-half sword standing upright on a plinth: long cross, long grip, wheel pommel
+  @3d items/weapons/longsword
+  len 120  w 6  taper 14  cross 52  hold 34  hilt steel  grip walnut
+  pommel size 1.7
+  plinth: plinth at 0,36
+claymore : sword "Claymore"
+  @note Scottish two-handed sword: quillons sloping towards the blade, ending in quatrefoils, langets, long grip
+  @3d items/weapons/claymore
+  turn 45  len 126  w 6.6  taper 16  hold 40  hilt steel  grip walnut
+  guard: limb 0,-4,8 26,-16,5 hilt mirror
+  leaf: oval 4 hilt around 4 by 3.6,0 at 29,-18 mirror
+  langet: box 7,20 hilt at 0,-16 round 2
+  pommel size 1.6
+zweihander : sword "Zweihänder"
+  @note huge two-hander: a leather-wrapped ricasso with parrying hooks, a wide cross, a long grip and pear pommel
+  @3d items/weapons/zweihander
+  turn 45  len 138  w 6.4  taper 14  hold 46  hilt steel  grip walnut
+  ricasso: box 9,24 crimson at 0,-24 round 2
+  parry: limb 2,-34,7 12,-38,6 18,-50,2 metal mirror
+  guard: limb 0,-6,8 24,-2,6 36,-9,7 hilt mirror
+  end: oval 5 hilt at 36,-9 mirror
+  waist: oval 6,5 grip-14 at 0,18
+  pommel size 1.7
+gladius : sword "Gladius"
+  @note short Roman sword: parallel edges, long point, bone grip with finger ridges, round guard and ball pommel
+  @3d items/weapons/gladius
+  turn 45  len 84  w 8  taper 20  hold 24  cross 30  hilt brass  grip bone
+  guard: oval 17,7 hilt at 0,-5
+  groove: line -3,0 3,0 grip-30 1.6 x 4 at 0,3+i*4
+  pommel size 2.2 bone
+xiphos : sword "Xiphos"
+  @note Greek leaf-bladed short sword: the blade swells towards the point, a small bar guard, a disc pommel
+  @3d items/weapons/xiphos
+  turn 45  len 88  hold 26  hilt bronze  grip walnut
+  blade: blob 0,-len! 8,-len+20 10,-len*.62 6,-len*.3 7,-6! both metal
+  guard: box 32,8 hilt at 0,-5 round 3
+  pommel: oval 10,5 hilt at 0,25
+viking-sword : sword "Viking sword"
+  @note a broad, near-parallel blade with a rounded point and a wide fuller, a short thick lower guard, a short grip and a lobed pommel on its upper guard bar
+  @3d items/weapons/viking-sword
+  turn 45  len 116  w 8  taper 12  cross 34  hold 22  hilt iron  grip walnut
+  ridge: limb 0,-len+20 0,-8 metal-14 6
+  guard size 1,1.7
+  upper: box 24,6 hilt at 0,20 round 2
+  pommel: fused at 0,25
+    lobe: oval 5,5 hilt x 3 step 7,0 at -7,0
+rapier : sword "Rapier"
+  @note a long thin blade with a swept hilt: straight quillons, a knuckle bow to the pommel, two small rings on the ricasso and a sweep bar
+  @3d items/weapons/rapier
+  turn 45  len 140  w 3  taper 12  cross 42  hold 26  hilt steel  grip iron
+  ring: ring 8,5 hilt at 8,-16 mirror
+  bow: line 20,-6 22,10 14,24 0,28 hilt 3.6
+  sweep: line 18,-8 0,-26 -18,-8 hilt 3
+  pommel size 1.6 at 0,28
+jian : sword "Jian"
+  @note Chinese straight sword: a slim double-edged ridged blade, a winged guard, a red tassel on the pommel
+  @3d items/weapons/jian
+  turn 45  len 124  w 4.6  taper 12  hold 28  grip black
+  guard: blob 0,-4 10,-6 16,-13! 14,-1 0,1 both hilt
+  tassel: line 0,30 (i-1.5)*4,48 red 3 x 4
+  pommel size 1.5
+dagger : sword "Dagger"
+  @note a double-edged dagger standing upright on a plinth: ridged blade, ball-ended cross, wire grip
+  @3d items/weapons/dagger
+  len 74  w 8  taper 60  cross 38  hold 26  hilt steel  grip iron
+  end: oval 4.6 hilt at 20,-6 mirror
+  wire: line -3,0 3,-2 grip+30 1.4 x 5 at 0,0+i*4
+  pommel size 2.2
+  plinth: plinth at 0,28
+kris : sword "Kris"
+  @note Malay dagger upright on a plinth: the evenly waved blade (nine waves) with faint pamor, the wide asymmetric base with its notch, a ring collar and a forward-bent carved hilt
+  len 92  hold 26  hilt brass
+  blade: limb 0,-6,15 6,-16,11 -5,-28,11 5,-40,10 -4,-52,9 4,-63,8 -3,-74,7 3,-84,5 0,-94,1 metal-10
+  no light
+  guard: poly -9,-10 24,-12 14,-2 6,2 -9,0 metal-14
+  handle: blob -5,2! 6,2! 5,12 12,26 4,30! -4,24 -7,12 walnut
+  pommel: none
+  ring: oval 7,3 hilt at 0,2
+  plinth: plinth at 2,28
+khopesh : group "Khopesh"
+  @note Egyptian bronze sickle-sword standing upright on a plinth: a straight shank, the sharp outer curve of the hook
+  blade: blob -11,0! -11,-50 -14,-84 4,-122 42,-132 74,-108 82,-68! 60,-94 34,-102 17,-84 12,-50 11,0! bronze shaded
+  ridge: line -3,-48 -4,-84 10,-112 42,-119 66,-102 bronze-30 2
+  grip: box 18,44 walnut at 0,20 round 3
+  pin: oval 2.4 brass x 3 at 0,8+i*12
+  collar: box 24,8 bronze-10 at 0,-2 round 2
+  end: box 24,8 bronze-10 at 0,42 round 2
+  plinth: plinth at 0,44
+macuahuitl : group "Macuahuitl"
+  @note Aztec wooden club-sword: a flat paddle edged on both sides with set obsidian blades
+  turn 42
+  flint: poly 0,-8 14,-6 12,6 0,8 black x 7 mirror at 12,-96+i*18
+  body: blob 14,-108! 16,-40 14,20! 6,34! both oak+6 shaded
+    mark grain oak-16 3
+  grip: box 14,40 crimson at 0,50 round 5
+    mark thread crimson-30 8
+  knob: oval 9,6 oak at 0,72
+scabbard : sword "Scabbard"
+  @note a sword in its leather scabbard with brass locket and chape, the hilt showing
+  turn 45  hold 28  cross 46  hilt steel
+  len 100
+  blade: poly 0,-122 8,-112 11,-10 both leather shaded
+  no light
+  ridge: line 0,-104 0,-34 leather-24 1.6
+  locket: box 25,22 brass at 0,-20 round 2
+  band: box 22,8 brass at 0,-58
+  chape: blob 0,-128! 9,-116 9,-98! both brass
+  pommel size 1.6
+
+# ---- swords, curved, with one edge
+sabre : sword-curved "Sabre"
+  @note a curved single-edged cavalry sword with a brass stirrup guard (knuckle bow), a wire-bound grip
+  @3d items/weapons/sabre
+  turn 45  len 116  w 6  bend 22  hold 26  cross 26  grip black
+  bow: line -13,-6 -20,8 -12,22 0,25 hilt 4.4
+cutlass : sword-curved "Cutlass"
+  @note a short broad naval sabre with a black iron cup (shell) guard round the grip
+  turn 45  len 96  w 10  bend 16  hold 26  hilt iron
+  bowl: blob -8,-8! -26,0 -24,20 -6,28! 12,4 12,-8! hilt+6 over handle shine
+scimitar : sword-curved "Scimitar"
+  @note a strongly curved, slender Persian blade (shamshir) with a cross guard and a hooked pistol-grip pommel
+  @3d items/weapons/shamshir
+  turn 38  len 118  w 6  bend 44  hold 24  cross 34  grip walnut
+  end: oval 4 hilt at 17,-6 mirror
+  pommel: limb 0,-4,9 -4,3,8 -13,5,5 grip
+katana : sword-curved "Katana"
+  @note Japanese sword: a gently curved blade with its temper line, the round iron guard (tsuba), a long braided grip
+  @3d items/weapons/katana
+  turn 45  len 124  w 5  bend 14  hold 42  grip navy
+  ridge: line -1,-10 bend*.12-3,-len*.36 bend*.5-4,-len*.76 bend-5,-len+10 metal+40 2.4
+  wrap: line -3,0 0,3 3,0 white 1.6 x 7 at 0,2+i*5
+  guard: oval 12,4.4 iron at 0,-6
+  collar: box 9,6 brass at 0,-11
+  pommel: box 9,5 iron at 0,40 round 2
+tanto : katana "Tanto"
+  @note Japanese knife upright on a plinth: a short single-edged blade with temper line, a small tsuba and braided grip
+  @3d items/weapons/tanto
+  turn 0  len 74  w 6.4  bend 6  hold 40  grip crimson
+  plinth: plinth at 0,42
+dao : sword-curved "Dao"
+  @note Chinese sabre standing upright on a plinth: a broad single-edged blade swelling towards the point, a disc guard, a cord-wrapped grip
+  @3d items/weapons/dao
+  len 104  w 8  bend 14  hold 36  grip crimson
+  blade: blob -7,-6! -8,-40 -12,-84 14,-len! 11,-78 7,-40 6,-6! metal shaded 12
+  ridge: line 2,-10 4,-46 9,-88 metal-20 1.4
+  guard: oval 16,5 hilt at 0,-6
+  pommel: oval 6,4 hilt at 0,34
+  plinth: plinth at 0,38
+seax : group "Seax"
+  @note Saxon single-edged knife: a broken-back blade angling down to the point, a long wooden grip, no guard
+  @3d items/weapons/seax
+  turn 45
+  blade: poly -9,0 -9,-86 -4,-108 11,-72 11,0 steel shaded round 1
+  back: line 6,-6 6,-68 steel-24 1.6
+  grip: blob -8,2! 9,2! 8,30 10,50! -8,50! -6,30 oak shaded
+pocket-knife : group "Pocket knife"
+  @note a red folding multi-tool knife lying open: the main blade, a corkscrew and a small blade unfolded
+  turn -14
+  blade: blob 40,-10! 66,-34 104,-44! 96,-22 56,2! steel shaded
+  small: blob -40,-8! -62,-22 -88,-20! -70,0 -46,8! steel
+  screw: line -46,-12 -52,-22 -42,-28 -54,-36 -44,-42 -56,-50 steel-10 5
+  body: box 112,34 red round 17 shaded
+  rivet: oval 3.4 steel at 44,-4 mirror
+  cross: box 5,16 white edge none at -8,0
+  cross: box 16,5 white edge none at -8,0
+
+# ---- on a shaft
+spear : pole-arm "Spear"
+  @note a leaf-headed spear standing upright on its butt: iron head with a midrib, socket, ash shaft
+  @3d items/weapons/spear
+  turn 0  wide 8  wood oak
+  head: blob 0,-60! 13,-34 7,-8 5,10! both steel at tip
+    mark light: box 20,100 steel+45 at -10,-20
+  ridge: line 0,-44 0,4 steel-24 1.4 at tip
+pike : pole-arm "Pike"
+  @note a very long infantry spear: a small narrow head with long iron langets down the shaft
+  @3d items/weapons/pike
+  up 110  down 110  wide 7  wood oak
+  shoe: none
+  collar: box 9,34 iron at 0,-100
+  head: blob 0,-34! 8,-18 5,2! both steel at tip
+pilum : pole-arm "Pilum"
+  @note Roman heavy javelin: a small pyramidal point on a long thin iron shank, socketed into a wooden shaft
+  @3d items/weapons/pilum
+  up 40  down 90
+  shank: box 4,60 iron at 0,-76
+  collar: poly 3,-54 8,-34 both iron
+  head: poly 0,-20 6,-4 both steel at 0,-104
+  wrap: box 9,26 leather at 0,10
+  mark thread leather-30 5 on wrap
+halberd : pole-arm "Halberd"
+  @note a long polearm whose head combines a spike, an axe blade and a back hook
+  @3d items/weapons/halberd
+  spike: blob 0,-52! 6,-34 4,-6! both steel at tip
+  blade: blob 4,-24! -18,-32 -36,-36! -44,-14 -36,8! -18,0 4,2! steel at tip
+    mark edge: limb -38,-40 -46,-14 -38,12 steel+60 8
+  hook: blob 4,-22! 20,-22 32,-8! 20,-12 4,-6! steel at tip
+  collar: box 11,44 iron at 0,-90 round 2
+guandao : pole-arm "Guandao"
+  @note Chinese glaive: a heavy, broad single-edged blade continuing the shaft, widening to a swept-back point, a notch and spike on the spine, a brass dragon-mouth collar and red tassel, on a red shaft
+  @3d items/weapons/guandao
+  wood crimson  up 60  down 90
+  blade: blob -8,0! -20,-34 -26,-72 6,-110! 16,-70 14,-48! 25,-45! 13,-32 8,0! steel shaded at tip
+    mark light: line -8,0 -20,-34 -26,-72 6,-110 steel+45 14
+  collar: blob 9,-10! 12,2 7,12! both brass at tip
+  tassel: line 3,-46 14+i*3,-28+i*3 red 3 x 3
+naginata : pole-arm "Naginata"
+  @note Japanese polearm: a long curved blade on a black lacquered shaft with metal collars and a butt cap
+  @3d items/weapons/naginata
+  wood black  up 56  down 100
+  blade: blob -6,0! -7,-38 6,-80! 14,-78! 10,-36 6,0! steel shaded at tip
+    mark light: line -6,0 -7,-38 6,-80 steel+45 8
+  guard: oval 11,4 iron at 0,-52
+  collar: box 10,12 brass at tip
+  band: box 9,5 brass x 2 at 0,-38+i*10
+  shoe: limb 0,86 0,102 brass 10
+trident : pole-arm "Trident"
+  @note a three-pronged barbed spear standing upright on its butt
+  @3d items/tools/trident
+  turn 0  up 70
+  prong: limb 0,0,8 22,-4,7 21,-52,5 steel mirror at tip
+  prong: limb 0,4,8 0,-54,5 steel at tip
+  barb: poly 0,-70 7,-44 0,-52 -7,-44 steel x 3 step 21.5,0 at -21.5,-70 size .9
+  collar at 0,-66
+lance : pole-arm "Lance"
+  @note a knight's tilting lance: a painted, spiralled conical shaft, the crowned blunt tip, a steel vamplate over the grip
+  shoe: none
+  collar: none
+  pole: poly 4,-112 12,40 both white
+    mark thread blue 6 10
+  crown: poly -7,0 7,0 9,-12 3,-7 0,-13 -3,-7 -9,-12 steel at 0,-112
+  grip: limb 0,48,12 0,80,12 leather
+  end: limb 0,84,15 0,106,19 blue
+  plate: poly 12,18 32,52 both steel shaded
+arrow : staff "Arrow"
+  @note a fletched wooden arrow shown upright: a steel broadhead, binding, three feathers, a nock
+  @3d items/weapons/arrow
+  up 88  down 86  wide 6  wood oak
+  feather: poly 2,40 13,54 13,78 2,72 red mirror
+  mid: box 4,34 white at 0,57
+  head: poly 0,-30 11,0 5,4 both steel at tip
+  bind: box 8,12 iron at 0,-80
+  nock: box 8,9 black at 0,86 round 2
+mace : haft "Mace"
+  @note a knight's mace: an iron head of radiating flanges on an iron haft with a leather grip
+  @3d items/weapons/flanged-mace
+  turn 42  wood iron+8  len 78  w 8
+  grip: box 13,50 leather at 0,14 round 5
+    mark thread leather-30 8
+  knob: oval 9 iron at 0,42
+  flange: blob 0,-22 20,-14 26,6 8,24 0,24 both steel at 0,-len-8
+  rib: blob 0,-24 9,-14 11,6 4,24 0,25 both steel+12 at 0,-len-8
+  tip: oval 5 steel at 0,-len-32
+morning-star : haft "Morning star"
+  @note a spiked iron ball fixed on a wooden shaft
+  @3d items/weapons/morning-star
+  turn 38  wood walnut  len 104  w 9
+  spike: poly 0,-6 17,0 0,6 steel around 12 by 21,0 at 0,-len-10
+  ball: oval 23 iron at 0,-len-10 shine
+  stud: poly 0,-8 5,3 -5,3 steel around 5 by 11,0 at 0,-len-10
+  collar: box 14,14 iron at 0,-len+18 round 2
+  ring: box 12,8 iron at 0,-2 round 2
+war-hammer : haft "War hammer"
+  @note a late-medieval war hammer: a toothed hammer face, a curved back beak, a top spike and long langets
+  @3d items/weapons/war-hammer
+  turn 40  wood walnut  len 118  w 8
+  spike: poly 0,-34 5,-6 both steel at 0,-len
+  beak: blob 4,-11! 26,-8 40,14! 22,6 4,9! steel at 0,-len
+  face: poly -4,-7 -18,-9 -30,-14 -30,14 -18,9 -4,8 steel at 0,-len
+  tooth: line -31,-9 -31,9 steel-30 3 at 0,-len
+  langet: box 6,40 iron at 0,-len+26
+  eye: box 15,24 iron at 0,-len round 2
+  shoe: box 12,12 iron at 0,12 round 2
+club : group "Club"
+  @note a heavy knobbed wooden club tapering to a grip
+  @3d items/weapons/club
+  turn 40
+  body: blob 0,-84 20,-74 23,-46 12,0 8,50 0,60 both walnut+16 shaded
+    mark grain: line -14+i*9,-70 -6+i*4,40 walnut+4 2 x 4
+  knot: oval 4.6 walnut+34 x 7 at (odd(i)*2-1)*(19-i*.8),-72+i*11
+  wrap: box 19,26 walnut-20 at 0,30 round 3
+battle-axe : axe "Battle axe"
+  @note a long-hafted battle axe with a broad crescent blade
+  @3d items/weapons/battle-axe
+  turn 38  len 128  w 10
+  head: blob -8,-10! 10,-10! 30,-34! 40,0 26,36! 10,10! -8,10! steel at 0,14-len
+    mark limb 28,-38 38,0 24,40 steel+60 8
+  eye: box 14,54 iron at 0,16-len round 2
+  shoe: box 14,14 iron at 0,8 round 3
+bearded-axe : axe "Bearded axe"
+  @note a Viking axe whose blade hooks down below the eye into a long 'beard'
+  @3d items/weapons/bearded-axe
+  turn 38  len 122  w 10
+  head: blob -8,-10! 8,-10! 32,-18! 36,12 28,42! 18,14 8,10! -8,10! steel at 0,16-len
+    mark limb 34,-22 36,12 26,48 steel+60 8
+  eye: box 16,26 iron at 0,16-len round 3
+tomahawk : axe "Tomahawk"
+  @note a small throwing axe with a straight wooden haft, a leather wrap and hanging thongs
+  turn 34  len 92  w 9
+  head size 1.4
+  poll: box 14,16 iron at -10,3-len round 4
+  wrap: box 12,28 leather at 0,-12 round 3
+    mark thread leather-30 6
+  thong: line 4,2 12,14+i*8 16,28+i*8 leather 2.6 x 2
+
+# ---- bows and what is thrown
+bow : group "Longbow"
+  @note a tall plain yew longbow standing braced, string straight, a leather grip in the middle
+  @3d items/weapons/longbow
+  string: line -30,-92 -30,92 cream-14 2
+  stave: limb -32,-94,4 -10,-50,8 0,0,11 -10,50,8 -32,94,4 oak shine
+  grip: box 14,32 leather at -1,0 round 4
+    mark thread leather-30 7
+  nock: oval 4 bone at -31,(i*2-1)*93 x 2
+recurve-bow : group "Recurve bow"
+  @note a short composite bow whose tips curve away from the archer, a bound grip, the string resting on the recurves
+  @3d items/weapons/recurve-bow
+  string: line -20,-60 -20,60 cream-14 2
+  stave: limb -6,-88,6 -20,-72,6 -12,-44,9 6,0,12 -12,44,9 -20,72,6 -6,88,6 walnut
+  grip: box 15,34 straw at 5,0 round 4
+    mark thread straw-30 7
+  nock: oval 5 bone at -4,(i*2-1)*90 x 2
+crossbow : group "Crossbow"
+  @note a medieval crossbow lying on its back, seen from above: wooden tiller, steel prod with its string, the foot stirrup
+  @3d items/weapons/crossbow
+  turn 32
+  stirrup: ring 13,8 iron at 0,-72
+  tiller: poly 7,-64 10,0 8,40 15,84 both walnut+18 shaded
+  string: line -80,-14 0,-2 80,-14 cream-14 2.4
+  prod: limb -82,-16,5 -48,-46,9 0,-54,12 48,-46,9 82,-16,5 steel
+  bind: box 26,14 iron at 0,-52 round 3
+  nut: oval 5 bone at 0,-3
+  trigger: oval 2.4 brass x 2 at 0,18+i*14
+quiver : group "Quiver"
+  @note a leather quiver holding fletched arrows, with a carrying strap
+  turn 12
+  strap: ring 40,34 leather-10 size .8,1.3 at -26,18
+  arrow: group x 5 at -20+i*10,-70-odd(i)*8
+    shaft: line 0,20 0,-8 oak 3
+    feather: blob 0,10! 6,2 4,-16! 0,-20 both mix(red;white;odd(i))
+  body: poly 28,-64 19,78 both leather shaded round 5
+  lip: box 64,14 leather-20 at 0,-62 round 4
+  band: box 50,8 leather-20 at 0,-28
+  seam: line -20,56 20,56 leather+30 1.6
+boomerang : group "Boomerang"
+  @note bent wooden throwing stick, flat
+  body: limb -84,46,20 -40,4,24 0,-34,32 40,4,24 84,46,20 walnut+26 shaded
+  grain: line -74,40 -36,2 0,-32 30,-4 walnut-8 1.8
+sling : group "Sling"
+  @note a shepherd's cord sling lying open: a woven leather pouch holding a stone, a finger loop and a release knot
+  cord: line -84,-34 -62,-32 -34,-6 -12,14 straw-10 5
+  cord: line 88,-62 62,-20 36,2 12,14 straw-10 5
+  loop: ring 9,5 straw at -90,-36
+  knot: oval 5 straw at 90,-66
+  pouch: blob -20,6 20,6 14,28 0,36 -14,28 leather
+  stone: oval 11,10 stone at 0,16 shine
+slingshot : group "Slingshot"
+  @note a wooden Y-fork catapult with a rubber band and leather pouch hanging slack
+  fork: limb 0,24,14 -12,-4,13 -34,-80,11 oak+8 shaded 12
+  fork: limb 0,24,14 12,-4,13 34,-80,11 oak
+  stick: limb 0,10,16 0,86,15 oak
+  tie: box 16,9 red-10 at 34,-72 mirror round 2
+  wrap: box 21,40 leather at 0,46 round 4
+    mark thread leather-30 8
+  band: limb -34,-72 -26,-38 -10,-14 red 6
+  band: limb 34,-72 26,-38 10,-14 red 6
+  pouch: box 26,15 leather at 0,-12 round 6
+
+# ---- with powder
+musket : flintlock "Musket"
+  @note an 18th-century flintlock musket shown lying at a slant, muzzle up: walnut full stock with comb and brass butt plate, a big flintlock (cock, flint, frizzen over the pan), trigger guard, barrel bands, ramrod in its pipes
+  @3d items/weapons/musket
+  turn -52  len 150
+  butt: poly -20,-7 -20,10 -58,30 -80,30 -80,-6 wood shaded round 2
+  plate-end: box 7,38 trim at -80,12
+  rod: line 26,8 128,6 wood+20 3
+blunderbuss : flintlock "Blunderbuss"
+  @note a short brass-barrelled flintlock with a flared bell muzzle, standing upright on its butt
+  turn -66  len 86  w 13
+  butt: poly -20,-7 -20,10 -58,32 -84,32 -84,-6 wood shaded round 2
+  plate-end: box 7,40 trim at -84,13
+  barrel trim
+  muzzle: poly -16,-8 14,-20 14,20 -16,8 trim
+flintlock-pistol : flintlock "Flintlock pistol"
+  @note an 18th-century flintlock pistol stood muzzle up: the lock on the side of the wrist behind the breech (cock behind, frizzen over the pan), a curved walnut butt with a bulbous brass cap, brass trigger guard
+  @3d items/weapons/pistol
+  turn -66  len 84  w 10
+  butt: blob -18,-7! -34,-4 -52,12 -66,36! -46,42! -34,20 -18,11! wood shaded
+  cap: oval 13,10 trim at -57,40 turn 24
+  band x 1
+powder-horn : group "Powder horn"
+  @note a cow-horn gunpowder flask: a wooden plug at the wide end, a stoppered spout, a carrying cord
+  cord: line -58,-22 -30,-50 10,-54 50,-30 72,14 leather 5
+  horn: blob -70,-24! -20,-30 30,-22 74,18! 70,28! 24,10 -20,8 -64,30! bone-10 shaded
+  crack: line 0,-22 6,-8 bone-36 1.6
+  plug: oval 9,28 walnut at -68,3 turn 4
+  tip: box 14,13 walnut at 76,24 turn 40 round 3
+cannon : group "Cannon"
+  @note a bronze muzzle-loading cannon on a wooden field carriage with spoked wheels, side view facing right
+  @3d items/components/cannon
+  @stand
+  trail: poly -100,-14 -94,0 -76,0 10,-46 -6,-66 walnut
+  barrel: poly -56,-78 -56,-52 84,-58 84,-74 bronze shaded round 2
+  band: box 6,28-i*4 bronze-12 x 3 at -48+i*40,-65
+  muzzle: box 12,24 bronze round 3 at 84,-66
+  knob: oval 8 bronze at -66,-65
+  wheel: spoked r 40 n 12 at 0,-40
+
+# ---- siege
+trebuchet : group "Trebuchet"
+  @note a counterweight trebuchet at rest, side view: the timber frame, the long throwing arm with its sling, the weight box hanging
+  @3d items/siege/trebuchet
+  @stand
+  base: timber -84,-4 84,-4 wide 12
+  leg: timber -40,-8 4,-96 color oak-12
+  leg: timber 46,-8 4,-96
+  cross: timber -20,-46 34,-46 wide 8
+  rope: line -62,-142 -66,-96 straw 2.4
+  rope: line -62,-142 -54,-96 straw 2.4
+  sling: oval 10,8 leather at -60,-92
+  arm: limb -64,-144,7 4,-98,12 44,-72,12 oak
+  strap: line 40,-74 40,-58 iron 5
+  weight: box 46,40 walnut at 42,-44
+    mark planks walnut-20 4
+  hub: oval 7 iron at 4,-98
+catapult : group "Catapult"
+  @note a Roman torsion catapult (onager), side view: the low frame, the twisted rope skein, the upright arm with its sling against the padded crossbeam
+  @3d items/siege/onager
+  @stand
+  brace: timber 30,-20 48,-88 
+  brace: timber 78,-20 54,-88 color oak-10
+  arm: limb -36,-26,12 28,-120,9 oak
+  pad: box 34,14 leather at 50,-92 round 4
+  rope: line 28,-118 20,-70 straw 2.6
+  pouch: oval 8,7 leather at 20,-64
+  base: timber -86,-18 92,-18 wide 13
+  skein: oval 15 straw at -36,-28
+    mark thread straw-30 6
+  wheel: spoked n 6 r 17 tyre oak at -58,-12
+  wheel: spoked n 6 r 17 tyre oak at 66,-12
+ballista : group "Ballista"
+  @note a Roman ballista, side view: the torsion frame with its two twisted rope skeins, straight rigid arms, the string to the slider, the bolt in the trough and the windlass at the rear, on a column-and-tripod mount
+  @3d items/siege/ballista
+  @stand
+  leg: timber 0,-50 (i*2-1)*50,0 wide 9 x 2
+  post: timber 0,-84 0,0 wide 12
+  arm: limb 44,-98,8 -4,-128,6 oak-14 behind
+  arm: limb 44,-84,8 12,-46,6 oak-14
+  string: line -4,-128 -62,-86 12,-46 cream-10 2.4
+  slide: timber -86,-82 66,-98 wide 15
+  bolt: line -56,-92 84,-107 iron 4
+  tip: poly 98,-109 82,-114 82,-101 iron
+  skein: box 13,30 straw x 2 at 44,-116+i*42 turn -6
+  frame: box 9,82 walnut x 2 at 34+i*21,-97+i*(-2) turn -6
+  cap: box 34,9 iron x 2 at 40+i*9,-138+i*82 turn -6
+  winch: timber -90,-94+i*22 -74,-72-i*22 wide 6 x 2
+  hub: oval 6 iron at -82,-83
+battering-ram : group "Battering ram"
+  @note a siege ram: a roofed timber shed on wheels, the iron-capped log slung inside on chains, side view facing right
+  @3d items/siege/battering-ram
+  @stand
+  back-post: box 9,84 oak-24 x 2 at -38+i*76,-64
+  log: limb -106,-66,28 90,-66,28 bark+8 flat
+    mark grain: line -110,-72+i*7 90,-73+i*7 bark-12 1.8 x 3
+  cuff: box 7,31 iron x 3 at -48+i*62,-66
+  chain: line -48+i*96,-106 -48+i*96,-68 iron 3.6 x 2
+  head: blob 84,-84! 112,-84 130,-72 132,-58 116,-46 84,-48! iron+14 shaded
+  curl: horn-ram horn iron+40 r 13 at 102,-66
+  eye: oval 2.6 black at 116,-73 edge none
+  post: box 11,84 oak-4 at 76,-64 mirror
+  base: box 186,13 oak at 0,-26 shaded
+  roof: poly 74,-150 104,-100 both straw-12 shaded
+    mark thatch: line 0,0 -2,13 straw-32 2 x 36 at -88+mod(i;12)*16+floor(i/12)*5,-146+floor(i/12)*17
+  ridge: limb -78,-150,11 78,-150,11 oak-14
+  wheel: spoked r 24 n 8 at 58,-24 mirror
+
+# ---- shields, from the front
+shield : round-board "Shield"
+  @note a plain round shield, front view: a leather-faced face in one colour, a steel rim with rivets, a small domed boss
+  @3d items/shields/shield
+aspis : round-board "Hoplon"
+  @note the Greek hoplite's round shield (aspis), front view: a broad bronze-faced dish with a wide flat rim and a painted black scorpion device
+  @3d items/shields/aspis
+  color red  rim_c brass  wide 13  boss_c none
+  rivet if 0
+  scorpion: group size 1.1 at 0,4
+    claw: limb 4,-22 18,-34 13,-46 black 6 mirror
+    leg: line 6,-12+i*7 20,-16+i*9 25,-8+i*9 black 3 mirror x 3
+    body: oval 9,18 black at 0,-10
+    tail: limb 0,6,10 4,28,9 20,32,8 24,18,7 14,12,3 black
+round-shield : round-board "Viking round shield"
+  @note a Viking round shield, front view: painted lime-wood boards, a domed iron boss, a rawhide rim with clench nails
+  @3d items/shields/round
+  color cream-6  rim_c oak-20  boss_c iron
+  mark quarter: sector 90 84 -90+i*180 red x 2 on face
+  mark planks oak-10 7 on face
+kite-shield : group "Kite shield"
+  @note a Norman kite shield standing on its point: rounded top tapering to a point, painted in two plain halves, iron rim and studs, a small boss
+  @3d items/shields/kite
+  board: blob 0,-84 40,-76 56,-42 40,14 0,88! both cream-6 edge iron thick 7
+    mark half: box 100,200 forest at -50,0
+  stud: oval 2.6 steel x 3 at 38-i*8,-50+i*38 mirror thick 1
+  boss: oval 13 iron at 0,-40 shine
+heater-shield : shield-heater "Heater shield"
+  @note a knight's heater shield, front view: flat top, curved sides to a point, painted with a plain heraldic chevron
+  @3d items/shields/heater
+  board red edge steel thick 6 shaded 14
+    no upright beam
+    mark chevron: line -34,14! 0,-12! 34,14! cream 8
+pavise : group "Pavise"
+  @note a tall crossbowman's pavise standing on the ground on its prop, 3/4 view: a raised central ridge, painted per pale with a small generic escutcheon
+  @3d items/shields/pavise
+  @stand
+  prop: limb 40,-70 66,0 walnut 7 flat
+  board: poly 0,-170 56,-160 54,-2 both cream-8 edge walnut thick 6
+    mark half: box 80,200 blue at -52,-80
+    mark ridge: box 22,200 cream+6 at 0,-80 edge cream-36 thick 2
+  arms: shield-heater color forest at 0,-88 size .74
+    board
+      no upright beam
+  disc: oval 4 gold x 3 at (mod(i;2)*2-1)*8*not(floor(i/2)),-96+floor(i/2)*16 thick 1
+scutum : group "Scutum"
+  @note a Roman legionary scutum in 3/4 view showing its curve: a red curved rectangle, brass edging, a central iron boss and a painted wing-and-bolt device
+  @3d items/shields/scutum
+  side: blob -58,-80! -70,0 -58,80! -46,84! -46,-84! brass-20
+  board: blob 50,-80! 55,0 50,80! 0,88 both red edge brass thick 6 shaded
+    mark spine: box 18,190 red-14
+  wing: blob 12,-20! 34,-30 40,-60! 18,-52 8,-34! gold mirror
+  wing: blob 12,20! 34,30 40,60! 18,52 8,34! gold mirror
+  bolt: line 20,0! 30,-7! 32,5! 46,-4! gold 5 mirror
+  boss: oval 19 iron-10
+  dome: oval 13 iron+10 shine
+
+# ---- helmets
+helmet : group "Helmet"
+  @note a plain round-topped steel helmet with a brow band and a nose guard (Norman nasal helm), front view
+  @stand
+  shell: blob 0,-132 40,-108 54,-40! both steel shaded
+  band: box 112,20 steel-12 at 0,-34 round 2
+  rivet: oval 3 steel+40 x 4 step 28,0 at -42,-34
+  nose: poly 7,-44 7,-6 0,0 both steel-4 round 2
+great-helm : group "Great helm"
+  @note a 13th-century flat-topped great helm, front view: the eye slits split by a cross-shaped reinforcing strap, breathing holes
+  @stand
+  shell: poly 0,-152 38,-146 50,-134 50,-4 0,2 both steel shaded
+  slit: box 38,7 black at 26,-88 mirror
+  upright: box 12,150 steel+14 at 0,-76
+  bar: box 104,11 steel+14 at 0,-99
+  rivet: oval 2.6 steel-30 x 4 at 0,-136+i*38
+  hole: oval 3 black x 9 at 18+mod(i;3)*11,-62+floor(i/3)*12 edge none
+corinthian-helmet : group "Corinthian helmet"
+  @note Greek bronze helmet, front view: the closed face with almond eye openings, the nose guard and the open slit down to the chin
+  @stand
+  shell: blob 0,-150 40,-134 56,-84 50,-2! 0,2! both bronze shaded
+  opening: blob 10,-80! 34,-88 46,-72 30,-62 8,-64! 9,0! 0,0! both bronze-55
+  nose: poly 5,-86 7,-46 0,-38 both bronze+8
+  brow: line -40,-98 -20,-106 0,-96 20,-106 40,-98 bronze-24 2.6
+viking-helmet : group "Viking helmet"
+  @note a rounded iron helmet (Gjermundbu type) front view: cross bands, the spectacle guard round eyes and nose, a mail curtain
+  @3d clothes/conical-helmet
+  @stand
+  face: box 60,60 coal at 0,-28
+  mail: poly 24,-60 56,-60 58,-6 50,0 26,0 steel mirror
+    mark mail n 9 m 6
+  shell: blob 0,-150 40,-134 56,-64! both iron+8 shaded
+  upright: box 13,84 iron at 0,-104
+  band: box 116,14 iron at 0,-62
+  guard: blob 0,-60! 36,-60! 40,-42 26,-28 8,-34 5,-14! 0,-12! both iron
+  eye: oval 11,8 coal at 19,-45 mirror
+  rivet: oval 2.4 steel+20 x 4 step 28,0 at -42,-62
+  knob: oval 6 iron at 0,-150
+bascinet : group "Bascinet with visor"
+  @note a 14th-century bascinet in side view on a museum stand: the pointed skull, the beaked 'pig-face' visor with sights and breaths, a mail aventail
+  @stand
+  plinth: plinth at -10,-20
+  mail: blob -56,-70! -60,-36 -44,-24 24,-20 28,-60! steel
+    mark mail
+  shell: blob -56,-66! -54,-110 -14,-166! 18,-130 30,-60! steel shaded
+  visor: blob 6,-122! 34,-118 82,-84! 36,-50 10,-52! steel+16 shaded
+  slit: line 20,-100 48,-94 black 6
+  hole: oval 2.4 black x 6 at 28+mod(i;3)*9,-76+floor(i/3)*10 edge none
+  hinge: oval 5 brass at 8,-106
+roman-helmet : group "Roman legionary helmet"
+  @note the galea in side view facing right: the steel bowl with its brow ridge, a wide neck guard, a hinged bronze cheek piece and a red crest
+  @3d clothes/crested-helmet
+  @stand
+  crest: blob -40,-124! -34,-150 10,-156 50,-140 62,-108! 44,-112 10,-130 -24,-124! red
+    mark stripe: line 6,-90 (i-4)*16,-170 red-24 2 x 10
+  post: box 10,20 brass at 6,-118
+  neck: blob -46,-56! -56,-22 -78,-2! -36,-10 -10,-40! steel-10
+  shell: blob -52,-46! -46,-96 0,-114 44,-90 52,-40! steel shaded
+  brow: limb 12,-62,9 40,-70,11 62,-56,9 steel+14
+  cheek: blob 0,-42! 36,-42! 34,-14 18,12! 4,-4 bronze shaded
+  hinge: box 30,9 brass at 18,-42
+  stud: oval 3 brass x 2 at -34+i*18,-58-i*14
+pickelhaube : group "Spiked helmet"
+  @note a black leather spiked helmet (pickelhaube), side view facing right: brass spike and base, front and rear peaks, a plain brass front plate, scaled chin strap
+  @stand
+  peak: poly 36,-30 92,-10 88,-2 40,-12 black
+  peak: poly -50,-30 -70,-6 -40,-8 black
+  shell: blob -56,-18! -54,-62 -20,-92 14,-92 48,-62 54,-18! black+8 shine
+  band: box 112,12 black+18 at 0,-22
+  spike: poly 0,-142 6,-104 14,-92 both brass
+  base: box 40,9 brass round 3 at -2,-92
+  plate: blob 34,-74 50,-64 54,-36 40,-24 30,-44 brass
+  star: star 9 8 .5 brass+30 at 42,-50 thick 1.4
+  chain: oval 6,4 brass x 9 at -40+i*10,-14+sin(i*20)*9
+steel-helmet : group "Steel helmet"
+  @note a First World War 'brodie' steel helmet: a shallow bowl with a flat brim, olive drab, leather chin strap
+  @3d clothes/steel-cap
+  @stand
+  strap: line -62,-26 -46,2 0,14 46,2 62,-26 leather 6
+  buckle: box 12,13 brass at 26,10 turn -14
+  brim: blob 0,-34 70,-34 104,-22 88,-10 40,-4 0,-3 both olive-6 shaded
+  dome: blob 0,-88 40,-80 66,-52 72,-24! 36,-16 0,-15 both olive+3 shaded
+    mark light: line -50,-46 -36,-66 -16,-76 olive+36 6
+  rim: line -72,-24 -36,-16 0,-15 36,-16 72,-24 olive-24 2.4
+  rivet: oval 2.6 olive-26 at 57,-34 mirror edge none
+kabuto : group "Kabuto"
+  @note a Japanese samurai helmet, front view: riveted black lacquer bowl, gilt horn crest (kuwagata), turned-back wings and the laced, flared neck guard
+  @stand
+  horn: limb 4,-108,13 24,-140,11 42,-176,3 gold mirror
+  row: group x 5 at 0,-14-i*13
+    lame: blob 82-i*9,0 78-i*9,-15 0,-19 both navy+6
+    lace: line -74+i*8,-4 74-i*8,-4 gold 2
+  wing: blob 44,-70! 62,-94 76,-96 72,-68 58,-58! gold mirror
+  shell: blob 0,-142 38,-130 54,-78! both black shaded
+    mark rib: line 0,-146 (i-4)*16,-70 grey 1.6 x 9
+  brow: blob 0,-94 56,-80 54,-66! 0,-78 both gold
+  crest: blob 0,-116! 9,-98 7,-82! both gold+16
+  knob: oval 5 gold at 0,-142
+gauntlet : group "Gauntlet"
+  @note a plate gauntlet standing upright on a plinth, back of the hand: flared cuff, hand plate, knuckle lames, jointed fingers and thumb
+  @stand
+  plinth: plinth w 60 at 0,-20
+  thumb: limb -20,-84,16 -40,-100,14 -48,-124,11 steel-8
+  finger: group x 4 at -21+i*14,-112
+    joint: box 13,19 steel round 5 x 3 at 0,0-i*14
+  hand: blob 28,-112! 30,-84 20,-66! both steel shaded
+  knuckle: box 60,9 steel+12 round 3 x 2 step 0,-9 at 0,-104
+  cuff: blob 18,-70! 22,-48 34,-20! both steel shaded
+  rim: box 40,6 steel+16 at 0,-68 round 2
+  stud: oval 3 brass at 19,-88 mirror
+
+# ---- on the body, shown on a stand
+cuirass : group "Cuirass"
+  @note a steel cuirass, front view: the shaped breastplate with a rolled neck and scooped armholes, central ridge, flutes and lames at the waist, leather straps and buckles
+  @3d clothes/cuirass
+  @stand
+  back: blob 20,-150! 42,-146! 50,-110 56,-60 0,-50 both steel-34
+  strap: limb 30,-150,15 30,-122,15 leather flat mirror
+  skirt: blob 40,-40! 58,-2! 0,8 both steel-8
+    mark lame: line -70,-24+i*12 0,-16+i*12 70,-24+i*12 steel-34 2.2 x 3
+  body: blob 18,-130! 40,-134! 45,-104 58,-92! 56,-66 42,-34! 0,-26 both steel+4 shaded 14
+    mark flute: line 0,-30 (i-3)*9,-70 (i-3)*17,-112 steel-20 2 x 7
+    mark light: line -44,-84 -40,-60 -33,-42 steel+40 5
+  neck: line -19,-130 0,-106 19,-130 steel+24 6
+  arm-rim: line 41,-134 45,-104 58,-92 steel+24 5 mirror
+  waist: line -42,-34 0,-26 42,-34 brass 5
+  buckle: ring 9,5 brass at 30,-126 mirror
+  rivet: oval 2.4 brass edge none x 5 at (i-2)*14,-37+abs(i-2)*-1.6
+chain-mail : group "Chain mail"
+  @note a knee-length mail hauberk with elbow sleeves and a slit hem, interlinked riveted rings, shown on a wooden display stand
+  @3d clothes/mail
+  @stand
+  post: box 11,40 walnut at 0,-156
+  knob: oval 9 walnut at 0,-178
+  leg: box 11,40 walnut at 0,-24
+  plinth: plinth w 84 at 0,0
+  neck: oval 24,8 steel-34 at 0,-146
+  body: blob 22,-146! 52,-138 88,-92! 62,-72! 46,-96! 52,-24! 5,-24! 0,-52! both steel-4 shaded 10
+    mark mail: scales steel-34 17 15 1.8
+    mark hem: line -52,-27 52,-27 brass-10 5
+  collar: line -22,-146 0,-138 22,-146 brass 4
+  belt: line -46,-82 0,-78 46,-82 leather-10 7
+  buckle: box 13,11 brass at 0,-79
+lorica : group "Lorica segmentata"
+  @note Roman banded armour on a display stand, front view: overlapping iron girth hoops, nested curved shoulder bands like a cap over each shoulder, brass hinges and buckles
+  @stand
+  post: box 12,40 walnut at 0,-140
+  plinth: plinth w 60 at 0,-18
+  chest: box 74,32 steel at 0,-112 round 3
+    mark split: line 0,-20 0,20 steel-34 2.4
+  hoop: blob -46+i,-7! 46-i,-7! 48-i,7! 0,11 -48+i,7! steel x 6 at 0,-92+i*13 
+  shoulder: limb 28,-134-i*1,9 52,-130+i*3,9 62-i*4,-100+i*5,8 steel+i*5 mirror x 4 at i*-4,i*8 
+  buckle: box 9,7 brass at 14,-112 mirror
+  stud: oval 2.4 brass x 5 at 7,-86+i*13 mirror thick 1
+suit-of-armour : armoured "Suit of armour"
+  @note a full suit of 15th-century plate armour on a display stand, front view: armet with visor slit, pauldrons, breastplate and fauld with tassets, arms close to the body, long leg harness with pointed sabatons
+  girth 1.25  plume none
+  arm-l wide 19
+  arm-r wide 19
+  belt: none
+  no tasset
+  tasset: blob 2,-88! 29,-90! 31,-62 16,-52 4,-60! steel+4 mirror shaded
+    mark lame: line 0,-78+i*10 34,-80+i*10 steel-30 2 x 2
+  fauld: poly 27,-106 31,-86 both steel+10
+    mark lame: line -40,-97 40,-97 steel-26 2
+  plastron: blob 0,-144 22,-140 28,-122 25,-104! both steel+14 shaded
+    mark ridge: line 0,-146 0,-100 steel-26 2
+  gorget: poly 13,-153 17,-141 both steel-4 round 2
+  elbow: oval 10,8 steel+16 at 34,-108 mirror
+  cuff: blob 0,-8 11,-6 8,10 0,12 both steel+12 at 35,-92 mirror
+  knee: oval 12,9 steel+18 at 14,-48 mirror
+    mark fold: line 0,-10 0,10 steel-24 2
+  greave: line 15,-36 15,-12 steel+40 4 mirror
+  pauldron: blob -13,8! -12,-8 0,-15 13,-7 17,12! 4,9 steel+14 shaded at 29,-134 mirror
+    mark lame: line -14,1 16,3 steel-26 2
+  hat: group at 0,-151
+    shell: blob 0,-52 20,-42 23,-20 14,2! both steel+8 shaded
+    visor: blob 0,-34 22,-32 21,-14 0,0 both steel+20
+      mark slit: box 32,4.4 black at 0,-24
+      mark breath: oval 1.6 black x 6 at (i-2.5)*4.4,-12
+    comb: box 5,22 steel-6 at 0,-42 round 2
+    hinge: oval 3 brass at 20,-28 mirror
+  plinth: plinth w 84
+samurai-armour : group "Samurai armour"
+  @note a samurai's o-yoroi displayed seated on its armour box: kabuto with gilt crest over a dark lacquer half-mask, throat guard, square laced shoulder boards hanging angled out, laced body narrowing to the waist, five flaring skirt panels
+  @stand
+  box: box 84,40 black round 2 at 0,-20
+  frame: box 66,24 none edge gold thick 2 at 0,-20
+  skirt: poly -10,0 10,0 13,34 -13,34 navy+6 x 5 at (i-2)*20,-72 turn (i-2)*-6
+    mark bands gold 4 .16
+  body: poly 34,-122 30,-66 both navy+6
+    mark bands gold 6 .16
+  chest: box 60,18 leather at 0,-116 round 3
+  sash: box 62,8 red at 0,-74
+  sleeve: poly -16,0 16,0 20,62 -20,62 navy+6 at 54,-126 turn -14 mirror
+    mark bands gold 6 .16
+    mark lace: stripes red 5 0 .12
+  neck: box 30,12 black at 0,-122
+  face: oval 15,17 chocolate at 0,-136
+  eye: line 4,-139 11,-141 cream 2.6 mirror
+  mouth: line -6,-128 0,-130 6,-128 crimson 2.6
+  helm: kabuto at 0,-99 size .56
+    row if 0

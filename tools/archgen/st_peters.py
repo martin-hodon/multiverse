@@ -17,13 +17,13 @@
 # columns 15 m (sourced), its widest 58.9 m (sourced); the front 114.7 m wide and 45.5 m high (sourced); the obelisk 25.5 m
 # (sourced), 41 m to the cross's top (sourced); the colonnade's 13 m columns, 18 m top and 3.1 m saints (estimated).
 import os, sys, json, math
+from kit import parts_build, write_json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from roman_baroque import arc_points, obelisk, fountain, giant_front, opening as op, write_components
 from neoclassical import Balusters
 from statuary import statue, capped, FACE_PZ
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 comp = lambda use, params, at, **kw: {"type": "component", "use": use, "params": params, "at": at, **kw}
 r3 = lambda v: round(v, 3)
 Q = math.pi / 2
@@ -287,5 +287,5 @@ doc = {"name": "St. Peter's Basilica",
                  "Written by tools/archgen/st_peters.py.",
        "params": {"detail": 4}, "build": build, "parts": parts}
 write_components()                                   # the square's components first (roman_baroque.py)
-open(os.path.join(ROOT, "assets/architecture/st-peters.json"), "w").write(json.dumps(doc, indent=2) + "\n")
+write_json("assets/architecture/st-peters.json", doc, indent=2)
 print(len(parts), "parts;", sum(1 for v in parts.values() if v.get("role") == "statue"), "statues")

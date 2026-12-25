@@ -1,0 +1,209 @@
+# SHOPS AND MARKETS: a shop is a goods-shop with its emblem and its goods in the window.
+
+shop : goods-shop "Shop"
+  trade teal
+  bag: bag-shop size .62 at 0,-104
+  thing: bag-shop size .4 at -8,-28
+    color lemon
+  tin: tin-can size .28 at -28,-8 label_c green
+  box: box 13,13 blue at -46,-14
+grocer : goods-shop "Grocer's"
+  trade leaf stripe cream wall cream
+  apple: group at 0,-84
+    fruit: blob 0,-10! 9,-13 15,-3 9,13 0,11 both red
+    leaf: leaf 12,6 leaf turn -30 at 0,-11
+  crate: group x 3 at -42+i*20,-8
+    fruit: oval 4.4 mix(red;amber;i/2) x 3 at -6+i*6,-12
+    box: box 18,9 pine at 0,-4.5
+  out: group x 2 at -78+i*-26,6
+    fruit: oval 5 mix(leaf;orange;i) x 4 at -8+i*5.4,-22-odd(i)*3
+    box: box 24,18 pine at 0,-9
+bakery : goods-shop "Bakery"
+  trade caramel stripe cream wall butter
+  pretzel: emblem-pretzel at 0,-89 size 1.05
+  loaf: oval 10,6 crust x 3 at -42+i*20,-14
+  cut: line -3,-3 3,-1 crumb 2 x 6 at -45+i*10,-14
+  roll: oval 6,4.4 crust+12 x 2 at -32+i*20,-25
+butcher : goods-shop "Butcher's"
+  trade crimson wall white
+  cleaver: emblem-cleaver at 0,-88 size .95
+  rail: line -50,-32 6,-32 steel 2
+  sausage: arc 5,9 180 0 meat 5 x 4 at -44+i*13,-29
+  ham: blob -9,0 -4,-9 8,-8 11,0 4,6 -6,5 flesh x 2 at -36+i*26,-13
+toy-shop : goods-shop "Toy shop"
+  trade violet stripe lemon wall sky+16
+  teddy: teddy at 0,-69 size .74
+  ball: ball-foot at -44,-17 size .8 color red
+  bear: teddy at -22,-8 size .5
+  brick: box 9,9 mix(blue;lime;i/2) x 3 at -6+mod(i;2)*10,-12.5-floor(i/2)*9
+furniture-shop : goods-shop "Furniture shop"
+  trade walnut wall sand
+  chair: armchair-full oak at 0,-74 size .5
+    cloth red
+  sofa: sofa teal at -30,-8 size .36
+  lamp: floor-lamp at 0,-9.2 size 0.15
+    no glow
+drugstore : goods-shop "Drugstore"
+  trade rose wall white
+  bottle: bottle sky white w 29 at -7,-68 size 0.263
+  tube: box 9,22 mint round 2 at 9,-84
+  cap: box 9,7 white at 9,-71
+  soap: bottle mix(lime;violet;i/3) white w 32 x 4 at -44+i*11,-8 size 0.132
+  roll: oval 6,7 white x 2 at -2,-14-i*0
+  roll: oval 2,2.4 grey at -2,-14 edge none
+discount-store : goods-shop "Discount store"
+  trade red stripe lemon wall concrete
+  plate lemon
+  percent: text "%" 36 red bold at 0,-87
+  poster: box 24,28 lemon at -36,-22
+  poster: box 24,28 lemon at -8,-22
+  word: text "-50" 11 red bold x 2 at -36+i*28,-22
+closed-shop : shopfront "Bankruptcy"
+  trade grey awn 0 wall concrete
+  windows if 0
+  sign: box 104,18 grey-20 at 0,-66
+  crack: line -30,-96 -22,-86 -28,-78 -18,-72 black 1.8
+  board: box 74,9 pine x 2 at -22,-34+i*15 turn 14-i*28
+  notice: box 17,13 white at 38,-26 thick 1.4
+  cross: cross size .25 at 38,-26
+shop-window : group "Shop window"
+  @stand
+  wall: box 200,130 teal-10 at 0,-65
+  glass: box 176,96 beige at 0,-66 edge none
+  dummy: group x 2 at -56+i*50,-24
+    stand: line 0,-26 0,4 iron 3
+    foot: oval 12,3 iron at 0,4
+    dress: blob 0,-70 8,-72! 13,-64 7,-46 20,-12! 0,-8 both mix(crimson;blue;i) shaded
+    neck: limb 0,-70 0,-78 oak 7
+  bag: bag-shop lemon size .8 at 38,-60
+  shoe: shoe-single size .8 at 58,-26
+  glint: line -80,-60 -40,-108 white 4 fade .64
+  frame: box 176,96 none edge white thick 6 at 0,-66
+  awning: poly 104,-112 92,-134 both crimson
+    mark stripes cream 9
+opening-hours : group "Opening hours"
+  string: line -50,-34 0,-78 50,-34 brown 3
+  nail: oval 5 iron at 0,-78
+  board: box 160,96 forest round 8 at 0,12
+  clock: clock-hours size .55 at -40,12
+    hour 9
+  from: text "9:00" 22 white bold at 38,0
+  to: text "18:00" 22 white bold at 38,28
+counter-shop : room "Counter"
+  paint mint+8
+  shelf: box 170,5 oak x 2 at 0,-64+i*36
+  jar: jar mix(red;amber;rnd(i)) x 12 at -70+mod(i;6)*28,-67+floor(i/6)*36 size 0.175
+  seller: shop-assistant at 10,84 size .62
+    no arm-l
+  body: box 190,54 oak at 0,72
+    mark planks oak-18 8
+  top: box 204,9 oak+14 round 2 at 0,42
+  till: group at -64,38
+    body: poly 14,-20 22,0 both grey-20
+    show: box 24,13 mint at 0,-27 thick 1.6
+  scale: group at 66,38
+    body: poly 10,-14 16,0 both red
+    pan: box 38,5 steel at 0,-18
+service-window : room "Counter window"
+  joints 0 boards navy-10 paint cream
+  floor 60
+  frame-w: box 170,120 oak at 0,-18
+  dark: box 154,104 beige-20 at 0,-18 edge none
+  clerk: clerk at 0,116 size .8
+    no arm-r arm-l
+  glass: box 154,104 glass edge none fade .06 at 0,-18
+  glint: line -66,-20 -30,-62 white 4 fade .64
+  below: box 240,70 cream-10 at 0,72
+  sill: box 190,13 oak+12 round 2 at 0,40
+  number: box 40,24 red round 3 at 0,-84
+  digit: text "3" 20 white bold at 0,-83
+department-store : building "Department store"
+  wide 190 high 130 floors 3 bays 6 wall limestone rise 8
+  roof: roof-flat w 190 at 0,-130
+  windows.window size 1.05
+  display: box 50,34 sky x 2 at -62+i*124,-20
+  awning: group x 2 at -62+i*124,-42
+    cloth: poly 28,0 32,11 both crimson
+    mark stripes white 5
+  door: box 40,38 navy at 0,-19
+  split: line 0,-38 0,0 white 2
+  board: box 80,16 crimson round 2 at 0,-50
+  word: line -28,-50 28,-50 gold 5
+  flag: group x 3 at -60+i*60,-136
+    pole: line 0,0 0,-32 iron 2.4
+    cloth: poly 0,-32 22,-26 0,-18 mix(crimson;gold;i/2)
+shopping-centre : building "Shopping centre"
+  wide 220 high 64 bays 0 wall cream
+  roof: roof-flat w 220 at 0,-64
+  arch: sector 44 180 180 sky at 0,-62
+  rib: line 0,0 0,-44 white 2.4 x 5 at 0,-62 turn -60+i*30
+  hall: box 88,62 sky at 0,-31
+  bar: line -44+i*22,-62 -44+i*22,0 white 2.4 x 5
+  door: box 38,30 navy at 0,-15
+  split: line 0,-30 0,0 white 2
+  shop: group x 2 at -77+i*154,0
+    sign: box 52,13 mix(red;violet;i) round 2 at 0,-49
+    window: box 48,28 sky at 0,-20
+    awning: box 54,7 mix(rose;lilac;i) at 0,-37
+  bag: group at 0,-104
+    bag: bag-shop size .8 at 0,-28
+supermarket : building "Supermarket"
+  wide 210 high 62 bays 0 wall white
+  roof: roof-flat w 210 at 0,-62
+  board: box 120,28 leaf round 4 at 0,-66
+  apple: blob 0,-6! 6,-8 10,-1 6,9 0,8 both red at -38,-66
+  word: line -14,-66 44,-66 white 7
+  display: box 50,34 sky x 2 at -70+i*140,-22
+  goods: box 9,12 mix(red;amber;rnd(i)) x 8 at -87+mod(i;4)*11+floor(i/4)*140,-11 thick 1.2
+  door: box 62,40 sky+10 at 0,-20
+  split: line 0,-40 0,0 steel 3
+  trolley: group x 2 at 118+i*14,2
+    basket: poly -16,-30 16,-28 12,-14 -12,-14 steel
+    mark mesh steel-30 5 1
+    leg: line -10,-14 -12,-4 12,-4 steel-10 2.4
+    handle: line -15,-30 -22,-34 red 4
+    wheel: oval 3 black at 10,-2 mirror
+market : scene "Market"
+  earth sandstone-6
+  house: house-small wall mix(cream;rose;i/4) size 1.7 x 5 at -96+i*48,36 under ground
+  stall: trade-booth crimson at -58,66 size 1
+  stall2: trade-booth forest at 58,66 size 1
+  fruit: oval 6 mix(red;orange;rnd(i)) x 14 at -98+mod(i;7)*13,34-floor(i/7)*8
+  green: oval 6 mix(leaf;lemon;rnd(i)) x 14 at 18+mod(i;7)*13,34-floor(i/7)*8
+  seller: vendor at 0,84 size .42
+    no stall
+  buyer: customer-woman at 92,94 size .42
+flea-market : scene "Flea market"
+  tree: tree-round at -92,40 size 1.1
+  tree: tree-round at 96,40 size 1.2
+  cloth: poly -96,48 14,48 26,84 -110,84 crimson
+  table: group at 52,82
+    top: box 100,6 oak at 0,-34
+    leg: box 5,32 oak-14 at 42,-16 mirror
+  lamp: table-lamp at 18,44 size 0.177
+    no glow
+  clock: clock-hours size .22 at 46,31
+  vase: blob -4,-26! 4,-26! 3,-20 10,-10 6,0! -6,0! -10,-10 -3,-20 blue at 70,45
+  painting: picture size .7 at 90,34
+  teddy: teddy at -84,74 size .62
+  shoe: shoe-single at -58,70 size .8
+  book: box 18,5 mix(blue;amber;i/2) x 3 at -8,74-i*5 thick 1.4
+  jug: teapot at -34,59 size 0.203
+  seller: retired at 50,82 size .62 under table
+    no arm-r
+gastronomy : group "Gastronomy"
+  @stand
+  plate: oval 90,16 white at 0,-14
+  dome: sector 70 180 180 silver at 0,-20 shine
+  rim: box 150,9 silver-12 round 4 at 0,-20
+  knob: oval 9 silver at 0,-96
+product-shelf : group "Range of goods"
+  @stand
+  back: box 190,170 cream-14 at 0,-86
+  board: box 190,7 steel x 4 at 0,-4-i*54
+  tin: tin-can size .42 label_c mix(red;leaf;i/3) x 4 at -72+i*36,-7
+  bottle: bottle mix(sky;lime;i/3) white w 29 x 4 at -76+i*22,-61 size 0.263
+  pack: box 22,38 mix(orange;violet;i/2) x 3 at 22+i*28,-81
+  jar: jar mix(red;amber;i/5) x 3 at -70+i*27,-115 size 0.262
+  roll: box 30,34 white round 6 x 2 at 28+i*36,-133
+  side: box 7,176 steel-14 at 97,-88 mirror

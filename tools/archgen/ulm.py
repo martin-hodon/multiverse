@@ -12,6 +12,7 @@
 #     components/gothic-octagon-stage.json the octagonal storey over a square tower, tall openings in every face
 #     components/gothic-spire.json         the octagonal spire: ribs on its edges, gables at its foot, pinnacles round it
 import os, json, math
+from kit import parts_build, write_json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 COMP = os.path.join(ROOT, "assets/architecture/components")
 PI = 3.14159265
@@ -136,8 +137,7 @@ for nm, doc in (("gothic-tower-stage", STAGE), ("gothic-octagon-stage", OCT), ("
     open(os.path.join(COMP, nm + ".json"), "w").write(json.dumps(doc, indent=2) + "\n")
 
 # ================================================================ the minster
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 comp = lambda use, params, at, **kw: {"type": "component", "use": use, "params": params, "at": at, **kw}
 
 BAYS, BAY = 8, 8.5
@@ -303,5 +303,5 @@ add("viewing gallery parapet", {"type": "ring", "count": 10, "rOuter": GAL_R, "r
 doc = {"name": "Ulm Minster",
        "_about": "ULM MINSTER (Ulmer Münster, 1377-1890), from components: the ONE WEST TOWER, 161.5m -- the porch hall with its triple portal, three more square `gothic-tower-stage`s of tall traceried windows (each climbed by its own `tower-stair` turret) to the first gallery at 70m, the openwork `gothic-octagon-stage` to 100m and the ribbed `gothic-spire` with its gables and pinnacles, a round stair (`round-stair-tower`) up the middle of both to the VIEWING GALLERY at 143m and the belvedere and stone cap over it; the FIVE-AISLED basilica -- the `basilica` nave with its rib vault 42m up, double aisles split by slender columns under rib vaults of their own, `flying-buttress`es over them -- and the choir with its polygonal `apse` flanked by the TWO EAST TOWERS, square stages, an octagon and a spire to 86m; pale sandstone under steep grey-tiled roofs.",
        "params": P, "base": {"height": 0.6, "steps": 2, "stepOut": 0.5, "margin": 4}, "railing": {"type": "stone"}, "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/ulm.json"), "w").write(json.dumps(doc, indent=2) + "\n")
+write_json("assets/architecture/ulm.json", doc, indent=2)
 print(f"spire virtual rise {V_RISE:.2f}; nave top {NAVE_TOP:.2f}, aisle top {AISLE_TOP:.2f}")

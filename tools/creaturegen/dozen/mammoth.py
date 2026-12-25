@@ -80,10 +80,16 @@ d["tail"]["path"] = [[x, T0 + (y - T0) * 0.68] for x, y in d["tail"]["path"]]
 d["sculpt"]["mesh"]["focus"] = {"head": 4, "tail": 6}
 recolor(d, body="#4a2e1c", skin="#4a2e1c", muzzle="#4a2e1c", back="#3b2415", belly="#5a3a24", leg="#3a2416", dust="#33200f", trunk="#4a2e1c", dark="#2a1a10",
         ear="#4a2e1c", earIn="#6a4a38", tail="#3a2416", tuft="#24160c", tusk="#e6dcc4", nail="#8a8070", lid="#2e1e14")
+# (2026-12-21) the LONG COAT: ilib.wool strands (a sculpt `coat`) on the hump, neck, chest, belly and skirt shapes -- the
+# numbers live in rework/icemam/coat_try.py (COATS["mammoth"]), shared with the trial that chose them
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rework", "icemam"))
+from coat_try import apply as _coat
+_coat("mammoth", d)
 d["_about"] = ("THE WOOLLY MAMMOTH (2026-11-09, tools/creaturegen/dozen/mammoth.py): the elephant at .95, then a mammoth's build -- the head "
                "raised and domed, a steep shoulder hump sloping down the back to a lower rump, small ears (the fin at .45), tusks 3 m long curving out, "
                "down, forward and back up, a thick shaggy coat (coarse hair everywhere, a skirt of locks under the belly and off the flanks and chest), a short "
-               "tail with a brush; dark reddish brown, cream tusks. Written whole by its script; nothing patches it after.")
+               "tail with a brush; dark reddish brown, cream tusks; long coarse strands over it all (a sculpt `coat`, 2026-12-21, icemam/coat_try.py). "
+               "Written whole by its script; nothing patches it after.")
 save("mammals/mammoth", d)
 index_add("creatures/mammals/mammoth", "Mammals")
 if "--shot" in sys.argv: render("creatures/mammals/mammoth", "mammoth", views=tuple(sys.argv[sys.argv.index("--shot") + 1].split(",")) if len(sys.argv) > sys.argv.index("--shot") + 1 else ("side", "front", "q", "rear", "head"))

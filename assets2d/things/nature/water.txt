@@ -1,0 +1,572 @@
+# WATERS: seas, lakes, rivers, shores, waves, and water in its other shapes
+
+# ---- running water
+waterfall : scene "Waterfall"
+  rock: poly -130,-56 -30,-56 -34,-10 -26,40 -40,64 -130,70 stone-14 under ground
+  rock: poly 130,-62 32,-56 28,-12 36,30 44,64 130,70 stone-14 under ground
+  earth water-8  horizon 58
+  turf: poly -130,-70 -32,-66 -28,-52 -130,-46 grass
+  turf: poly 130,-74 34,-66 30,-52 130,-48 grass
+  back: box 74,20 water-16 at 0,-56 under fall
+  fall: poly -32,-58 32,-58 34,60 -36,60 water+16
+  mark streak: line 0,-60 -2,0 2,70 white 5 x 5 at -26+i*13,0
+  foam: fused at 0,66
+    oval 14+4*odd(i),10 white x 7 at -48+i*16,3*odd(i)
+  tree: tree-fir x 2 at 60+i*34,-64 size .5 mirror
+river : scene "River"
+  earth grass  horizon -14
+  far: hill grass+10 x 2 at -60+i*110,0 size 1.6,.8 under ground
+  river: blob 24,-14! 36,-13! 30,8 -20,26 -10,50 80,70 110,110! -50,110! -30,86 -86,56 -76,22 16,6 water
+  wave: line -8,0 0,-3 8,0 white 2 x 5 at -44+i*22,30+i*15 fade .64
+  tree: tree-round x 3 at 54+i*24,14+i*12 size .7
+  tree: tree-fir x 3 at -104+i*20,18+i*4 size .8
+  reeds: reeds at -94,92 size .8
+stream : scene "Stream"
+  horizon -30  earth meadow
+  brook: limb 60,-30,4 30,-6,8 44,18,12 -10,44,20 6,74,28 -50,114,40 water
+  wave: line -8,0 0,-3 8,0 white 1.8 x 4 at 30-i*18,26+i*18
+  stone: oval 9,6 stone x 8 at 74-i*16-12*odd(i),2+i*13+odd(i)*8
+  tuft: tuft x 5 at -96+i*18,-4+i*16
+  tree: tree-round at 92,-8 size .8
+torrent : scene "Mountain stream"
+  horizon -10  earth moss
+  peak: mountain x 2 at -50+i*96,2 size 1.1+.2*i under ground
+  brook: limb 10,-14,6 -10,14,14 20,40,24 -10,72,36 20,120,54 water
+  foam: fused x 3 at 0+odd(i)*8,18+i*30
+    oval 12+i*4,5 white
+    oval 7,5 white at -10-i*3,2
+  rock: rock x 8 at -34-floor(i/2)*9+odd(i)*(74+floor(i/2)*16),20+floor(i/2)*26 size .4+.1*odd(i)
+  tree: tree-fir x 3 at 66+i*22,16+i*10 size .9 mirror
+tributary : lookdown "Tributary"
+  deep meadow
+  no waves
+  joining: limb 112,-104,12 70,-60,14 40,-30,16 2,16,18 water+14
+  river: limb -130,-60,24 -70,-30,26 -30,-20,28 0,20,32 40,40,34 70,90,38 80,120,40 water
+  arrow: arrow len 58 at 104,-40 turn 134
+  tree: tree-round x 5 at -100+i*28,34+22*odd(i) size .7
+  tree: tree-fir x 2 at -10+i*36,-56 size .8
+riverbed : scene "Riverbed"
+  earth water  horizon 6
+  far: hill grass x 2 at -64+i*128,12 size 1.6,.7 under ground
+  bed: blob -130,10! -96,20 -60,64 0,80 60,66 98,20 130,10! 130,110! -130,110! sand-26
+  stone: oval 9+4*rnd(i),6+3*rnd(i) stone x 11 at -72+i*14.4,86-abs(i-5)*abs(i-5)*.9
+  fish: fish-far at -16,40
+  weed: tuft x 3 at -46+i*44,72 size 1.3
+  wave: waves white 1 at 0,16
+  arrow: arrow len 34 at 92,64 turn 160
+riverbank : scene "Riverbank"
+  earth water  horizon -30
+  far: hill grass+6 x 3 at -84+i*84,-24 size 1.2,.7 under ground
+  waves: waves white 3 at 40,-8
+  bank: blob -130,-30! -70,-26 -40,10 0,40 30,80 46,110! -130,110! grass edge none
+  mark edge: line -80,-40 -70,-26 -40,10 0,40 30,80 46,116 soil+8 16
+  willow: tree-round at -76,30 size 1.3
+  reeds: reeds x 3 at 6+i*18,58+i*18 size .9
+meander : lookdown "Meander"
+  deep meadow
+  no waves
+  river: limb -140,-20 -96,-26 -76,30 -40,60 -14,20 -30,-40 0,-76 36,-40 26,30 56,62 88,28 96,-20 140,-24 water wide 22
+  tree: tree-round x 3 at -72+i*66,-26+odd(i)*70 size .6
+ford : scene "Ford"
+  horizon -34
+  river: poly -130,0 130,-10 130,60 -130,70 water
+  path: poly 0,-32 14,-33 30,-4 -10,-3 sand-12
+  path: poly -26,68 40,64 74,110 -60,110 sand-12
+  shallow: poly -10,-1 30,-3 42,62 -28,66 water+24 edge none
+  stone: oval 13,8 stone-6 x 5 at 12-odd(i)*14,2+i*14
+  wave: waves white 3 at 0,14 fade .5
+  tree: tree-round x 2 at -88+i*170,-8 size .8
+rapids : scene "Rapids"
+  earth water  horizon -30
+  far: tree-fir x 9 at -112+i*28,-24 size .9 under ground
+  rock: rock slate+10 x 4 at -92+mod(i;2)*180+floor(i/2)*6,6+floor(i/2)*62 size 1.1
+  foam: fused x 4 at -92+mod(i;2)*180+floor(i/2)*6,12+floor(i/2)*62
+    oval 28,8 white
+    oval 12,9 white at 24,-3
+    oval 11,8 white at -22,-3
+  streak: line -34,0 -10,-8 10,5 36,-3 white 4 x 4 at -10+odd(i)*24,-14+i*32
+  paddler: person cloth yellow lower navy at 6,76 size .5
+    hat: hard-dome red
+    legs: none
+  paddle: line -46,20 60,-12 oak 5
+  blade: oval 9,5 orange turn -17 at -52,22
+  blade: oval 9,5 orange turn -17 at 66,-14
+  boat: blob -66,8! -30,20 40,20 78,4! 50,40 -36,42 orange at 0,14
+  splash: oval 6+3*odd(i) white x 6 at -60+i*26,38-odd(i)*4 thick 1.6 under boat
+delta : lookdown "Delta"
+  deep sea
+  land: isle -130,-120 130,-120 130,-10 96,16 60,40 0,52 -60,42 -96,16 -130,-6
+  trunk: limb 0,-110,20 -8,-70,18 0,-36,16 sea edge none
+  arm: limb 0,-40,13 (i-2)*22,-6,9 (i-2)*36,56-abs(i-2)*8,12 sea edge none x 5
+  waves: waves white 2 at 0,74 fade .7 under trunk
+estuary : lookdown "River mouth"
+  deep sea
+  land: isle -130,-120 130,-120 130,20 80,14 -80,14 -130,20
+  river: limb -30,-120,16 -10,-86,20 -20,-50,30 0,-14,54 0,26,96 sea edge none flat
+  waves: waves white 4 at 0,40 under river
+  arrow: arrow white len 60 at -10,-40 turn 84
+  tree: tree-round x 2 at -92+i*34,-46 size .7
+  tree: tree-round x 2 at 58+i*36,-40 size .7
+
+# ---- standing water
+lake : scene "Lake"
+  horizon 0
+  far: mountain x 3 at -76+i*76,8 size 1+.3*odd(i) under ground
+  shore: tree-fir x 12 at -116+i*21,8 size .5
+  lake: blob -100,44 -60,18 20,14 96,24 108,50 60,80 -40,84 water
+  mark sheen: oval 60,4 water+20 x 3 at -20+i*20,30+i*16
+  boat: sail at 34,44 size .7
+  tuft: tuft x 4 at -104+i*20,72+i*8
+pond : scene "Pond"
+  horizon -30
+  pond: blob -88,26 -50,-2 30,-8 90,16 80,56 10,74 -70,62 water
+  lily: sector 11 310 -70 leaf-10 x 4 at -44+i*28,40-odd(i)*14 size 1,.55
+  bloom: star 6 7 .5 pink at -14,20 size 1,.8
+  duck: duck-far at 38,14
+  reeds: reeds x 3 at -88+i*17,20-i*9
+  reeds: reeds at 84,60
+  tree: tree-round at 74,-14
+pool-of-water : scene "Small pool"
+  horizon -40  earth moss
+  pool: blob -56,30 -20,8 30,10 60,32 30,54 -30,56 water-24
+  mark green: oval 13,5 lime-6 x 5 at -40+i*20,24+odd(i)*18
+  rock: rock x 3 at -64+i*58,20-odd(i)*14 size .5
+  frog-reed: reeds at 60,30
+  tuft: tuft x 5 at -90+i*42,76+odd(i)*8
+reservoir : scene "Reservoir"
+  horizon -34  earth water
+  far: hill conifer+14 x 3 at -88+i*90,-26 size 1.3 under ground
+  waves: waves white 2 at 0,-14
+  dam: poly -104,10 104,10 70,110 -70,110 concrete
+  mark shade: poly 40,0 110,0 90,110 30,110 concrete-14
+  top: box 236,14 concrete+8 at 0,8
+  gate: box 15,20 slate x 3 at -34+i*34,36
+  jet: limb 0,0,9 2,30,14 0,78,22 water+20 x 3 at -34+i*34,44
+dam : scene "Dam"
+  air day  earth grass-10  horizon 74
+  bank: poly 130,-70 96,-40 74,30 60,86 130,96 stone-14 mirror
+  water: poly -98,-40 98,-40 90,-20 -90,-20 water
+  wall: blob -96,-28! 0,-14 96,-28! 72,30 58,84! 0,92 -58,84! -72,30 concrete
+  mark rib: line 0,-20 0,96 concrete-14 2 x 7 at -66+i*22,0
+  jet: limb 0,0,8 10,22,12 12,52,22 water+20 at 0,34
+  crest: line -96,-28 0,-14 96,-28 concrete+20 6
+  tree: tree-fir x 2 at 100+i*18,-46-i*18 size .5 mirror
+water-lock : scene "Lock"
+  @note a chamber with gates that lifts a boat from one water to another
+  earth stone-6  horizon -16
+  tree: tree-round x 4 at -96+i*64,-10 size .7 under ground
+  high: poly -130,20 -40,20 -40,110 -130,110 water
+  low: poly -40,66 130,66 130,110 -40,110 water
+  side: box 84,50 stone-26 at 2,42 edge none
+  gate: box 11,72 oak at -40,44
+  gate: box 11,72 oak at 46,44
+  mark rail: box 14,5 iron x 3 at 46,24+i*22
+  arm: line -40,8 -84,0 oak-20 6
+  arm: line 46,8 90,0 oak-20 6
+  boat: sail hull red-10 at 2,70 size 1.1
+  arrow: arrow len 40 at 88,56 turn -90
+oasis : scene "Oasis"
+  earth sand
+  sun: sun at 76,-62 size .9
+  dune: hill sand-10 x 2 at -76+i*150,42 size 1.5 under ground
+  green: oval 84,22 grass at 0,60
+  pool: oval 54,13 water at 4,64
+  palm: tree-palm at -50,56 size 1.2
+  palm: tree-palm at -20,48 size 1.5 flip
+  palm: tree-palm at 60,54 size 1.1
+  tuft: tuft x 5 at -70+i*34,78+4*odd(i)
+marsh : scene "Marshland"
+  earth moss+8  horizon -20
+  creek: poly -130,34 -60,24 -10,34 30,14 24,-20 40,-20 48,18 10,52 40,80 50,110 -30,110 -24,80 -60,50 -130,54 water-6 round 14
+  glint: line -10,0 10,0 water+18 2 x 4 at -86+i*32,38+i*14-odd(i)*4
+  reeds: reeds x 8 at -104+mod(i;4)*70,14+floor(i/4)*72-odd(i)*14 size .9 if abs(i-5)*abs(i-2)
+  gull: gull x 3 at -60+i*50,-60+odd(i)*18
+wetland : scene "Wetland"
+  earth water-6  horizon -10
+  far: tree-round x 8 at -112+i*32,-2 size .7 under ground
+  island: oval 40+10*odd(i),10 moss x 6 at -80+mod(i;3)*84,20+floor(i/3)*48
+  reeds: reeds x 6 at -90+mod(i;3)*84,20+floor(i/3)*48
+  heron: heron-far at 22,64
+
+# ---- seas and shores
+sea : sea-scene "Sea"
+  cloud: cloud x 2 at -66+i*120,-64+i*10 size .9
+  gull: gull x 3 at -20+i*24,-36-odd(i)*12
+  boat: sail at 30,18 size 1.3
+ocean : sea-scene "Ocean"
+  earth deep_sea  horizon -20
+  swell: line -130,0+i*26 -90,-10+i*26 -50,0+i*26 -10,-10+i*26 30,0+i*26 70,-10+i*26 130,2+i*26 sea+8 4 x 4 at 10*odd(i),6
+  whale: whale-tail at -30,52 size 1.2
+  ship: sail at 78,-14 size .4
+strait : lookdown "Strait"
+  deep sea
+  land: isle -130,-120 -14,-120 -30,-60 -10,-20 -32,30 -16,70 -30,120 -130,120
+  land2: isle 130,-120 44,-120 26,-64 46,-20 24,20 44,70 30,120 130,120
+  ship: ship-above at 6,30 turn -88
+  tree: tree-round x 3 at -90,-50+i*52 size .8
+  tree: tree-fir x 3 at 84,-40+i*52 size .8
+bay : lookdown "Bay"
+  deep sea
+  land: isle -130,-120 130,-120 130,52 90,40 74,-6 40,-44 -10,-52 -56,-34 -78,14 -86,52 -130,60
+  boat: ship-above at 0,14 turn 30 size .7
+  tree: tree-round x 5 at -84+i*42,-66-odd(i)*16 size .7
+gulf : lookdown "Gulf"
+  deep sea
+  land: isle -130,-120 130,-120 130,120 66,120 58,70 34,20 14,-40 -14,-66 -30,-40 -34,10 -50,60 -46,120 -130,120
+  tree: tree-fir x 3 at -92,-40+i*60 size .8
+  tree: tree-fir x 3 at 94,-50+i*60 size .8
+lagoon : lookdown "Lagoon"
+  deep deep_sea
+  reef: isle -90,-10 -60,-58 0,-76 62,-56 90,-4 60,56 0,74 -62,50 thick 11 color turquoise+14
+  land: isle -86,-34 -50,-72 10,-84 70,-64 60,-54 0,-66 -46,-54 -74,-20
+  land: isle 100,6 84,46 40,78 20,76 64,46 86,4
+  palm: tree-palm x 3 at -46+i*46,-52-odd(i)*14 size .6
+  waves: waves white 2 at 40,-6
+cape : lookdown "Cape"
+  deep sea
+  land: isle -130,-120 130,-120 130,-60 60,-44 36,0 14,56 -2,74 -16,50 -30,0 -60,-40 -130,-50
+  lighthouse: lighthouse-far at 0,58 size .9
+  tree: tree-round x 5 at -96+i*48,-66 size .7
+spit : lookdown "Spit"
+  @note a narrow tongue of sand built out into the sea by the waves
+  deep sea
+  land: isle -130,-120 -30,-120 -40,-76 -58,-46 -30,-20 20,6 60,36 72,62 60,68 34,44 -10,22 -60,0 -84,20 -96,70 -90,120 -130,120 sand-4 thick 6
+  mark grass: blob -130,-130 -50,-130 -60,-80 -86,-40 -92,0 -110,120 -140,120 meadow
+  tuft: tuft x 4 at -30+i*24,0+i*14 size .6
+coast : lookdown "Coast"
+  deep sea
+  land: isle -130,-120 40,-120 10,-84 26,-50 -8,-26 0,10 -36,34 -20,70 -50,90 -40,120 -130,120 thick 12
+  tree: tree-round x 6 at -106+mod(i;2)*42,-54+floor(i/2)*50 size .7
+  surf: line 60,-120 32,-84 46,-48 12,-22 20,14 -14,38 2,72 -28,96 -20,120 white 3 fade .64
+island : sea-scene "Island"
+  isle: blob -84,52 -60,34 0,24 64,34 88,52 40,66 -40,66 sand
+  green: blob -58,42! -36,16 6,6 44,18 62,42! 0,48 grass-6
+  palm: tree-palm at 28,28 size 1.35
+  hut: cabin at -26,36 size .34
+archipelago : lookdown "Archipelago"
+  deep sea
+  isle: islet at -72,-46 size 1.1
+  isle: islet at 6,2 size 1.4
+  isle: islet at 70,-54 size .8 flip
+  isle: islet at -72,40 size .9 flip
+  isle: islet at 80,30
+  isle: islet at 10,74 size .7
+  isle: islet at 0,-66 size .55
+    no palm
+peninsula : lookdown "Peninsula"
+  deep sea
+  land: isle -130,-120 130,-120 130,-74 50,-62 26,-46 54,-10 62,34 36,66 0,72 -30,50 -44,10 -22,-46 -50,-62 -130,-70
+  tree: tree-round x 5 at 0+odd(i)*26,-54+i*28 size .7
+fjord : sea-scene "Fjord"
+  horizon -6
+  far: mountain slate+18 at 0,2 size .9 under ground
+  side: fjord-wall mirror
+  ship: sail at 10,34 size 1
+fjord-wall : group
+  rock: poly 14,-4 34,-50 52,-88 78,-74 100,-100 130,-90 130,110 84,110 46,40 slate
+  mark light: poly 34,-50 52,-88 60,-40 50,30 30,20 slate+14
+  mark snow: poly 40,-64 52,-90 78,-76 100,-104 130,-94 130,-66 104,-80 80,-54 56,-68 48,-54 snow
+  mark green: poly 18,0 40,-4 70,30 130,40 130,120 80,120 conifer
+sea-level : sea-scene "Sea level"
+  @note the height that all heights are counted from: 0 metres
+  horizon 20
+  land: poly -130,-30 -90,-36 -50,-10 -24,20 10,50 60,110 -130,110 sandstone
+  mark grass: poly -130,-40 -90,-46 -50,-20 -30,4 -48,2 -90,-24 -130,-18 grass
+  gauge: box 18,120 white at 30,20
+  mark scale: bands navy 8 .5
+  level: line -130,20 130,20 red 4
+  zero: text "0 m" 28 red bold at 80,2
+beach : lookdown "Beach"
+  deep sand
+  no waves
+  sea: blob -130,-120! 130,-120! 130,0! 80,-14 30,6 -30,-10 -80,8 -130,-6! sea edge white thick 7
+  waves: waves white 5 at 0,-86
+  parasol: ngon 34 10 red at -46,44
+  mark wedge: sector 40 36 white x 5 at -46,44 spin 72
+  towel: box 30,58 yellow at 14,50 turn 14
+  mark stripe: bands orange 5 on towel
+  ball: oval 11 white at 64,72
+  mark wedge: sector 12 60 blue x 3 at 64,72 spin 120
+  starfish: star 9 5 .45 orange at 88,30
+shore : sea-scene "Shore"
+  horizon -26
+  sand: blob -130,40! -60,32 0,48 60,40 130,60! 130,110! -130,110! sand edge white thick 6
+  shell: sector 9 200 170 rose+20 at -40,86
+  shell: sector 7 200 170 cream-10 at 40,80
+  weed: tuft moss at 78,92
+  log: limb -90,72,9 -52,66,8 oak-10
+  gull: gull x 2 at 20+i*34,-60+i*8
+reef : sea-scene "Coral reef"
+  horizon -70  earth water
+  waves: waves white 1 at 0,-54
+  coral: coral-branch red+6 at -72,96 size 1.3
+  coral: coral-branch amber at 66,98 size 1.1
+  brain: oval 26,20 rose at -14,92 scallop 2,14
+  tube: limb 0,0,13 0,-44+i*8,15 violet+10 x 3 at 12+i*13,98
+  floor: blob -130,90! -40,82 60,88 130,80! 130,110! -130,110! sand
+  fish: fish-far x 3 at -44+i*52,-16+odd(i)*36
+  fish: fish-far yellow at 60,-30 flip
+geyser : scene "Geyser"
+  @note hot water that shoots up out of the ground
+  air sky+14  earth sandstone+10  horizon 40
+  far: hill conifer x 3 at -80+i*84,48 size 1 under ground
+  steam: plume white-4 at 30,40 size 1.7,1.7
+  steam: plume white-8 at -44,30 size 1.3,1.3
+  jet: blob 6,62! 9,20 12,-30 26,-62 20,-84 0,-92 both water+30 scallop 3,16
+    mark core: line 0,60 0,-60 white 7
+    mark strand: line (i*2-1)*4,50 (i*2-1)*6,-20 (i*2-1)*15,-66 white 3 x 2
+  fall: line 0,0 12,14 16,40 water+30 5 x 2 at 18+i*6,-50+i*20 mirror
+  mound: blob -58,84! -20,58 20,58 58,84! 0,94 sandstone-10
+    mark layer: line -70,76 0,70 70,76 sandstone-26 3
+  mouth: oval 19,5 water at 0,62
+  spray: line -18,0 -12,-14 -4,-4 4,-16 12,-4 18,-12 water+34 5 at 0,60
+  drop: waterdrop at -46,-24 size .42
+  drop: waterdrop at -36,14 size .42
+  drop: waterdrop at -58,40 size .42
+  drop: waterdrop at 44,-18 size .42
+  drop: waterdrop at 36,22 size .42
+  drop: waterdrop at 58,44 size .42
+glacier : scene "Glacier"
+  @note a river of ice creeping down between the mountains
+  earth slate+14  horizon 60
+  peak: mountain at -78,66 size 1.9 under ground
+  peak: mountain at 84,66 size 1.9 flip under ground
+  snow: mountain snow snow at 4,-20 size 1.1,.8 under peak
+  ice: blob -20,-34! 22,-34! 30,-10 4,18 20,44 72,86! -78,86! -50,48 -34,16 -10,-10 ice
+    mark crack: line -80,-22+i*17 0,-10+i*17 80,-24+i*17 ice-26 3 x 7
+    mark moraine: line 2,-40 10,-10 -16,20 -14,50 -4,90 slate+26 5
+    mark front: poly -90,74 90,74 90,90 -90,90 ice-16
+  pool: oval 86,12 water-6 at 0,92
+iceberg : sea-scene "Iceberg"
+  @note most of it is under the water
+  horizon -20
+  under: poly -78,-20 80,-20 62,30 20,84 -30,70 -66,20 ice-22
+  mark side: poly 20,-30 90,-30 30,90 0,80 ice-32
+  top: poly -52,-20 -44,-50 -14,-84 10,-60 24,-70 54,-20 snow
+  mark side: poly -14,-90 0,-50 -8,-16 60,-16 60,-80 ice-6
+  waves: waves white 1 at 10,-10
+flood : scene "Flood"
+  air rain_cloud+16  earth water-6  horizon 26
+  tree: tree-round at -86,44 under ground size 1.3
+  house: cabin at 20,74 size 1.05 under ground
+  sign: box 30,18 yellow at 96,14 under ground
+  waves: waves white 5 at 0,44
+  roof-person: person at 6,-14 size .24 cloth red under ground
+    arm-r raise 150 bend 10
+  crate: box 20,14 oak at -40,66 turn 14
+  rain: rain-lines 14 at 0,-60
+tsunami : sea-scene "Tsunami"
+  horizon 30
+  wave: wave-crest at -26,96 size 1.9
+  sand: poly 30,110 60,80 130,74 130,110 sand
+  palm: tree-palm at 84,88 size .8
+  house: cabin at 108,92 size .22
+  person: person at 62,96 size .13 cloth red
+mediterranean-sea : lookdown "Mediterranean Sea"
+  deep sea
+  no waves
+  map: europe shore 4 at -90,268 size 6.1,7.1
+north-sea : lookdown "North Sea"
+  deep sea
+  no waves
+  map: europe at -40,940 size 10.4,16.8
+baltic-sea : lookdown "Baltic Sea"
+  deep sea
+  no waves
+  map: europe at -190,840 size 9.6,14
+atlantic-ocean : lookdown "Atlantic Ocean"
+  deep sea
+  no waves
+  americas: poly -140,-75 -80,-73 -62,-60 -56,-52 -66,-46 -75,-38 -81,-30 -80,-25 -84,-30 -96,-28 -96,-19 -88,-21 -84,-10
+  ... -76,-8 -62,-10 -50,0 -35,6 -39,18 -48,27 -58,38 -66,46 -68,54 -75,52 -72,20 -81,4 -80,-8 -100,-17 -140,-40
+  ... meadow edge sand thick 5 round 2 at 62,8 size 1.7
+  greenland: poly -55,-82 -20,-80 -22,-70 -43,-60 -53,-67 snow edge sand thick 4 round 2 at 62,8 size 1.7
+  old-world: poly 5,-62 8,-57 3,-51 -4,-48 -1,-44 -9,-43 -9,-37 -6,-36 -10,-30 -17,-21 -17,-14 -8,-4.5 4,-6 9,-4 9,1 13,10 12,18
+  ... 18,34 26,34 60,20 60,-75 20,-71 meadow edge sand thick 5 round 2 at 62,8 size 1.7
+  isles: poly -5,-50 1,-52 -3,-58 -6,-56 meadow edge sand thick 3 at 62,8 size 1.7
+  iceland: poly -23,-64 -15,-64 -15,-66 -22,-66 meadow edge sand thick 3 at 62,8 size 1.7
+
+# ---- waves and tides
+wave : sea-scene "Wave"
+  horizon 34
+  wave: wave-crest at -6,100 size 1.7
+tide : sea-scene "Tide"
+  @note the sea rises to the upper line and falls to the lower one, twice a day
+  horizon 24
+  land: poly -130,-50 -80,-52 -50,-36 -30,10 0,40 60,70 130,84 130,110 -130,110 sand-6
+  mark wet: poly -44,-24 -30,10 0,40 60,70 130,84 130,64 60,50 10,20 -10,-24 sand-26
+  high: line -44,-24 130,-24 navy 3
+  low: line -8,34 130,34 navy 3
+  rise: arrow blue len 48 w 10 at 50,30 turn -90
+  fall: arrow red len 48 w 10 at 92,-20 turn 90
+low-tide : sea-scene "Low tide"
+  horizon -22
+  sand: blob -130,2! -50,-6 40,4 130,-4! 130,110! -130,110! sand-10
+  pool: oval 26,6 water x 3 at -60+i*66,26+odd(i)*40
+  boat: sail at -10,52 turn 18 size 1.3
+  post: box 9,70 oak-14 x 2 at 78+i*26,34
+  mark weed: box 12,36 conifer at 0,24
+  shell: sector 7 200 170 rose+16 at -76,78
+  starfish: star 8 5 .45 orange at 34,84
+high-tide : sea-scene "High tide"
+  horizon -22
+  boat: sail at -10,34 size 1.3
+  post: box 9,34 oak-14 x 2 at 78+i*26,16
+  sand: blob -130,84! -50,76 40,86 130,78! 130,110! -130,110! sand edge white thick 6
+swell : sea-scene "Swell"
+  horizon -30
+  roll: blob -140,30 -100,-6 -60,14 -20,-8 20,12 60,-10 100,12 140,0 140,120! -140,120! sea-8 at 0,0
+  boat: sail at -20,-4 turn -9 size 1.1
+  roll2: blob -140,20 -90,44 -40,22 10,46 60,24 110,46 140,30 140,120! -140,120! sea+4
+  roll3: blob -140,74 -100,56 -50,78 0,56 50,78 100,58 140,74 140,120! -140,120! sea+16
+surf : sea-scene "Surf"
+  horizon -40
+  wave: wave-crest x 3 at -84+i*76,22-odd(i)*12 size .8
+  wash: blob -130,20! -60,16 0,24 60,14 130,20! 130,60! 70,54 10,66 -50,54 -130,64! white scallop 4,30
+  sand: blob -130,64 -50,54 10,66 70,54 130,60! 130,110! -130,110! sand under wash
+  surfer: person at 24,24 size .24 cloth red
+    legs: none
+current : lookdown "Current"
+  @note water that moves
+  no waves
+  bank: isle -130,-120 130,-120 130,-66 40,-74 -40,-58 -130,-70 thick 6
+  bank2: isle -130,120 130,120 130,66 50,58 -40,72 -130,62 thick 6
+  flow: arrow white len 80 w 9 x 5 at -104+mod(i;3)*74-floor(i/3)*20,-34+odd(i)*34+floor(i/3)*16
+  leaf: leaf 18,9 autumn at 60,30 turn 20
+ripples : lookdown "Ripples"
+  no waves
+  ring: oval 104-i*24,56-i*13 water+6+i*6 x 4 at 0,16 under drop edge water-22
+  drop: waterdrop at 0,-60 size 1.4
+  glint: line 0,-12 0,-26 white 3 x 2 at -8+i*16,-10
+whirlpool : lookdown "Whirlpool"
+  deep sea
+  no waves
+  swirl: oval 108-i*19,76-i*14 sea-26+odd(i)*22 x 6 at i*2,i*4 edge none
+  arm: line 104,-6 78,46 0,66 -72,40 -84,-6 -44,-42 16,-44 56,-20 54,16 12,36 -28,24 -34,0 -8,-14 14,-4 10,10 white 4 fade .72 at 4,6
+  boat: ship-above at -78,-60 turn -30 size .9
+immersion : group "Immersion"
+  @note a biscuit dipped into tea
+  sleeve: limb 30,-176,36 20,-146,32 blue flat
+  hand: limb 20,-148,24 8,-108,24 skin2
+  biscuit: oval 32 crust at 0,-40 scallop 2,20
+    mark hole: oval 2.4 crust-24 x 7 at 15*cos(i*60)*min(1;i),-40+15*sin(i*60)*min(1;i) edge none
+  thumb: limb 0,-112,11 -10,-86,10 -8,-60,9 skin2
+  finger: limb 12,-112,11 17,-86,10 11,-62,9 skin2
+  cup: poly 56,-20 42,56 both porcelain round 10 shaded
+  tea: oval 56,11 amber-20 at 0,-20 fade .67
+  rim: oval 57,12 none edge porcelain-24 thick 4 at 0,-20
+  handle: arc 20,18 210 -100 porcelain-14 9 at 56,12 under cup
+
+# ---- drops, ice, vapour
+water : waterdrop "Water"
+  splash: oval 26,6 water+16 at 0,26 behind
+  ring: oval 40,10 water at 0,26 behind
+  small: waterdrop size .3 at 22,4
+  small: waterdrop size .24 at -21,8
+water-drop : waterdrop "Drop"
+drinking-water : group "Drinking water"
+  glass: glass at 0,67 size 1.4
+  tap: water-tap at 0,-60
+salt-water : group "Salt water"
+  glass: glass at 0,67 size 1.4
+  shaker: salt-shaker at 58,-62 turn -130
+  grain: box 3.4 white x 9 at 8+mod(i*5;7)*4-10,-40+i*5 turn i*31 thick 1
+foam : group "Foam"
+  heap: blob 0,-42 26,-34 46,-14 66,6 66,24! both white scallop 5,16
+  bubble: air-bubble size .2+.24*rnd(i) x 20 at 56*cos(i*137.5)*sqrt((i+.5)/20),2+24*sin(i*137.5)*sqrt((i+.5)/20)
+  over: air-bubble x 3 at -40+i*42,-46+odd(i)*-16 size .3+.1*odd(i)
+bubbles : group "Bubbles"
+  bubble: air-bubble size 1.5
+  bubble: air-bubble size .9 at 44,-26
+  bubble: air-bubble size .6 at -34,-36
+  bubble: air-bubble size .7 at 38,30
+  bubble: air-bubble size .4 at -40,20
+ice : group "Ice"
+  block: ice-block size 1.4,1
+  piece: ice-block at 58,26 size .5
+  crack: line -26,-20 -14,-4 -20,12 white 2.4
+  puddle: oval 76,9 water+10 at 0,36 behind
+ice-cube : ice-block "Ice cube"
+  drip: waterdrop at 38,30 size .4
+ice-age : scene "Ice age"
+  air ice-4  earth snow-3  horizon 34
+  far: mountain ice-30 x 3 at -80+i*80,42 size 1+.3*odd(i) under ground
+  beast: mammoth at -2.3,23 size 0.779
+  snow: oval 2.6 white x 20 at -112+224*rnd(i+4),-92+170*rnd(i+9) edge none
+steam : group "Steam"
+  pot: steel-pot
+  puff: smoke-curl wide 6 x 3 at -24+i*24-4,-34 size 0.92
+puddle : group "Puddle"
+  puddle: blob -70,6 -40,-14 10,-10 50,-18 78,4 40,18 -20,16 water
+  mark sheen: line -44,-2 -20,-6 10,-2 water+24 4
+  mark sky: oval 22,4 water+20 at 36,2
+  ring: arc 14,5 360 0 white 2 at -18,6
+  boot: boot red at 26,-2 size 1
+water-spray : group "Spray"
+  nozzle: poly 0,-9 22,-14 22,14 0,9 brass at -84,0
+  hose: limb -130,34,13 -110,8,13 -84,0,13 green-10 behind
+  jet: poly -62,-6 60,-60 70,-20 74,20 60,62 -62,6 water+24 edge none fade .36
+  drop: oval 2+4*rnd(i) water x 44 at -56+i*3,(rnd(i+3)-.5)*(12+i*2.7) thick 1.2
+mist : scene "Mist"
+  air fog+4  earth moss+20  horizon 20
+  tree: tree-fir x 6 at -100+i*40,20+odd(i)*10 size 1.4 fade .45
+  near: tree-fir at 70,74 size 1.6 fade .8
+  veil: limb -130,0,16 -40,-6,20 60,4,16 130,-2,14 white x 4 at odd(i)*26,-20+i*28 edge none fade .56
+condensation : group "Condensation"
+  glass: glass drink ice-14 at 0,67 size 1.4
+  ice: box 20 ice round 3 x 2 at -14+i*24,-22-i*8 turn 14-i*34 fade .64
+  bead: waterdrop x 15 at -40+mod(i;5)*20+odd(floor(i/5))*8,-44+floor(i/5)*34+8*rnd(i) size .22+.16*rnd(i+2)
+  ring: oval 52,8 water+12 at 0,64 behind
+sewage : scene "Sewage"
+  earth moss  horizon -30
+  wall: box 240,70 concrete at 0,-4
+  mark joint: bricks concrete-14 3 on wall
+  mouth: oval 34,32 concrete-10 at -30,-4
+  hole: oval 25,24 black at -30,-4
+  river: poly -130,40 130,40 130,110 -130,110 olive-10
+  flow: poly -52,4 -8,4 6,62 -64,62 olive-18
+  foam: fused at -30,60
+    oval 16,7 olive+26 x 5 at -34+i*17,3*odd(i)
+  scum: oval 16,4 olive+14 x 5 at -90+i*46,74+odd(i)*18 thick 1.4
+  tin: box 14,18 red at 60,64 turn 70
+sewage-works : lookdown "Sewage works"
+  deep grass
+  no waves
+  road: line -20,-120 -20,120 concrete 14
+  tank: clarifier olive-6 at -72,-44
+  tank: clarifier water-10 at -72,50
+  tank: clarifier water at 56,-44
+  basin: box 104,34 concrete round 3 x 2 at 56,38+i*42
+  water: box 94,24 water x 2 at 56,38+i*42 thick 1.6
+  bubble: oval 3 white x 10 at 14+mod(i;5)*20,38+floor(i/5)*42 thick 1
+swimming-pool : lookdown "Swimming pool"
+  deep sand+6
+  no waves
+  pool: box 170,110 turquoise+16 round 6 at 0,10 edge white thick 9
+  mark lane: line -90,0 90,0 navy 3 x 3 at 0,-28+i*28 fade .36
+  mark ripple: waves white 8 at 10,-60
+  ladder: line 0,0 0,26 steel 4 x 2 at 60+i*14,-56
+  board: box 40,13 blue at -88,10 round 2
+  ring: ring 15,8 red at 24,30
+  chair: box 18,44 yellow x 4 at -86+i*44,-78 round 3
+wellspring : scene "Spring"
+  @note where water comes out of the ground
+  horizon 0  earth meadow
+  rock: rock at 0,30 size 2
+  hole: oval 11,9 black at -6,4
+  jet: limb -6,6,12 -4,24,15 2,38,18 water edge none
+  pool: oval 50,14 water at 4,44
+  brook: limb 20,50,16 40,72,22 10,120,34 water edge none
+  stone: rock x 4 at -60+i*38,54-odd(i)*-8 size .3
+  tuft: tuft x 5 at -96+i*46,74+6*odd(i)
+leak : group "Leak"
+  @note a hole through which something escapes
+  pipe: box 180,40 copper at 0,-20 shaded 12
+  collar: box 14,50 copper-14 round 2 at 74,-20 mirror
+  hole: poly -8,-6 0,-12 9,-7 6,4 -5,5 black at 0,-10
+  jet: limb 0,-8,7 4,20,9 2,60,10 water
+  drop: waterdrop x 4 at -20+i*14,24+odd(i)*18 size .4 if i-1.5
+  pool: oval 50,10 water at 2,66
+islet : group                                        # a small island from above with its palm, 50 across
+  land: isle -24,-8 4,-18 26,-4 18,16 -16,16
+  palm: tree-palm at 0,6 size .55

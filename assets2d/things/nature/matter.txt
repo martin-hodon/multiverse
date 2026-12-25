@@ -1,0 +1,601 @@
+# STUFFS: metals, stones, elements, gases; fire and light; the forces
+
+# ---- elements: a card of the periodic table with a sample of the stuff
+hydrogen : element-card "Hydrogen" "H" "1"
+  sample: gas-flask ice+4
+helium : element-card "Helium" "He" "2" lilac+18
+  sample: balloon red len 26 at 0,82 size 1.2
+lithium : element-card "Lithium" "Li" "3" rose+30
+  sample: lump silver
+carbon : element-card "Carbon" "C" "6"
+  sample: lump coal
+nitrogen : element-card "Nitrogen" "N" "7"
+  sample: gas-flask sky+14
+oxygen : element-card "Oxygen" "O" "8"
+  sample: gas-flask sky
+    bubble: air-bubble x 4 at -10+i*7,-12-odd(i)*10 size .16
+fluorine : element-card "Fluorine" "F" "9" lemon
+  sample: gas-flask lemon+8
+sodium : element-card "Sodium" "Na" "11" rose+30
+  sample: lump silver-6
+magnesium : element-card "Magnesium" "Mg" "12" pink+16
+  sample: magnesium-strip
+silicon : element-card "Silicon" "Si" "14"
+  sample: lump slate shine 1
+phosphorus : element-card "Phosphorus" "P" "15"
+  sample: heap rust w 84 high 34
+sulphur : element-card "Sulphur" "S" "16"
+  sample: heap lemon w 84 high 34
+chlorine : element-card "Chlorine" "Cl" "17" lemon
+  sample: gas-flask lime+10
+potassium : element-card "Potassium" "K" "19" rose+30
+  sample: lump zinc
+titanium : element-card "Titanium" "Ti" "22" ice
+  sample: ingot grey+6 size .9
+chromium : element-card "Chromium" "Cr" "24" ice
+  sample: lump chrome+4 shine 1
+manganese : element-card "Manganese" "Mn" "25" ice
+  sample: lump rose-34
+iron : element-card "Iron" "Fe" "26" ice
+  sample: ingot iron size .9
+cobalt : element-card "Cobalt" "Co" "27" ice
+  sample: heap blue-6 w 84 high 34
+nickel : element-card "Nickel" "Ni" "28" ice
+  sample: coin sign _ tin size 1.3
+copper : element-card "Copper" "Cu" "29" ice
+  sample: copper-wire
+zinc : element-card "Zinc" "Zn" "30" ice
+  sample: ingot zinc size .9
+arsenic : element-card "Arsenic" "As" "33"
+  sample: poison-jar
+silver : element-card "Silver" "Ag" "47" ice
+  sample: ingot silver size .9
+platinum : element-card "Platinum" "Pt" "78" ice
+  sample: ring 26,19 chrome
+gold : element-card "Gold" "Au" "79" ice
+  sample: ingot gold size .9
+mercury : element-card "Mercury" "Hg" "80" ice
+  sample: group
+    pool: blob -34,2 -20,-8 8,-10 32,-4 36,6 10,12 -24,10 chrome shine
+    ball: oval 6 chrome shine at -30,-16
+    ball: oval 4 chrome at 34,-14
+lead : element-card "Lead" "Pb" "82" ice
+  sample: ingot lead-16 size .9
+uranium : element-card "Uranium" "U" "92" violet+30
+  sample: group
+    lump: lump olive+16
+    sign: trefoil at 26,-20 size .24
+
+# ---- metals and stones
+metal : group "Metal"
+  bar: ingot steel at -50,20
+  bar: ingot copper at 42,20
+  bar: ingot gold at -4,-14
+bronze : group "Bronze"
+  bell: bell-far bronze size 1.5 at -10,-34
+  bar: ingot bronze at 0,70
+brass : group "Brass"
+  tap: brass-horn at 0,-30
+  bar: ingot brass at 0,70
+rust : group "Rust"
+  plate: box 150,90 iron round 4
+  mark patch: blob -80,-50 -20,-50 -30,-20 -50,0 -40,30 -80,30 rust
+  mark patch: blob 0,50 20,10 50,0 60,-20 90,-10 90,60 rust
+  mark patch: blob -10,-8 10,-20 24,-6 10,8 rust-8
+  mark grain: speckle rust+18 40 1.8
+  bolt: ngon 8 6 rust-14 x 4 at -62+mod(i;2)*124,-32+floor(i/2)*64
+  nail: limb -60,72,5 40,72,5 rust
+  head: box 5,16 rust at -62,72 round 1
+coal : group "Coal"
+  lump: lump coal at -36,20 size 1.2
+  lump: lump coal+5 at 34,22 size 1.1 flip
+  lump: lump coal+3 at 0,-16 size 1.1
+charred-wood : group "Charcoal"
+  @note wood burnt without air
+  stick: char-stick at -10,24 turn -8
+  stick: char-stick at 14,0 turn 14
+  stick: char-stick at -4,-22 turn -4
+crude-oil : group "Crude oil"
+  barrel: oil-barrel at -20,0
+  puddle: blob -10,58 30,48 80,54 92,66 40,74 -6,70 black
+  mark sheen: line 30,58 50,55 70,59 violet+10 3
+  drop: droplet black size 1.6 at 66,12
+crystal : group "Crystal"
+  prism: crystal-prism lilac len 110 w 34
+  prism: crystal-prism lilac-6 len 74 w 26 turn -32 at -14,0 behind
+  prism: crystal-prism lilac+6 len 80 w 28 turn 30 at 14,0 behind
+  prism: crystal-prism lilac len 44 w 20 turn -56 at -22,4
+  base: blob -56,10 -40,-8 0,2 40,-8 56,10 30,20 -30,20 stone-10
+diamond : cut-gem "Diamond"
+emerald : group "Emerald"
+  gem: poly 34,-52 56,-30 56,30 34,52 both green+4
+  mark table: poly 22,-34 36,-20 36,20 22,34 both green+22
+  mark side: poly 60,-34 36,-20 36,20 60,34 green-10
+  mark side: poly 40,56 22,34 -22,34 -40,56 green-14
+  glint: line -20,-10 -8,-24 white 4
+gemstones : group "Gemstones"
+  gem: cut-gem crimson at -46,-20 size .8
+  gem: cut-gem blue at 46,-20 size .8
+  gem: cut-gem green at 0,40 size .9
+amber : group "Amber"
+  stone: blob -58,6 -40,-34 6,-46 50,-26 60,12 28,42 -30,40 amber shine
+  mark glow: oval 34,24 sun at 6,4 fade .49
+  fly: oval 5,12 black at 6,4 turn 30
+  wing: leaf 18,7 cream fade .64 turn 150 at 6,0
+  wing: leaf 18,7 cream fade .64 turn 90 at 6,2
+  leg: line 0,0 9,5 14,2 black 1.6 x 3 at 8,-2+i*5
+mineral : group "Mineral"
+  @note a hollow stone lined with crystals
+  stone: blob -64,4 -44,-40 6,-50 52,-32 66,10 36,44 -30,46 stone-12
+  band: blob -50,4 -34,-28 6,-36 40,-22 50,8 28,32 -24,34 cream
+  hollow: blob -40,4 -26,-20 6,-27 32,-16 40,7 22,24 -18,25 violet-18
+  crystal: poly -7,0 0,-18 7,0 violet+14 x 12 at 34*cos(i*30),2+22*sin(i*30) turn i*30-90 thick 1.6
+marble : group "Marble"
+  block: slab marble w 110 h 60 deep 40 at -20,40
+  mark vein: line -70,-10 -30,4 -10,-14 24,10 40,40 grey 3 on block.front
+  mark vein: line -64,30 -30,18 -16,40 grey+14 2.4 on block.front
+granite : group "Granite"
+  block: slab granite+16 w 110 h 60 deep 40 at -20,40
+  mark grain: speckle black 50 2.2 on block.front
+  mark grain: speckle rose+10 36 2.4 on block.front at 3,2
+  mark grain: speckle white 40 2 on block.front at -4,3
+quartz : group "Quartz"
+  prism: crystal-prism glass+4 len 100 w 36
+  prism: crystal-prism glass-4 len 60 w 26 turn 34 at 18,0 behind
+  prism: crystal-prism glass len 66 w 24 turn -34 at -16,0 behind
+  base: blob -46,8 -30,-8 0,2 34,-8 48,8 24,18 -26,18 white-10
+ore : group "Ore"
+  @note stone with metal in it
+  stone: lump stone-20 size 2
+  mark vein: limb -80,10,10 -30,-14,18 10,8,16 80,-30,14 copper+6 on stone.body
+  mark vein: limb -20,-70,8 -4,-34,15 10,8,12 copper+6 on stone.body
+  mark vein: limb -60,34,8 -10,30,14 30,60,8 copper+6 on stone.body
+  mark glint: star 7 4 .3 cream x 4 at -34+i*24,-12+odd(i)*18 on stone.body
+tar : group "Tar"
+  pot: steel-pot iron
+  tar: oval 43,6 black at 0,-27
+  brush: limb 0,-120,9 0,-60,9 oak
+  bristle: poly -14,-60 14,-60 17,-28 -17,-28 black
+  drip: blob 24,-28! 40,-28! 38,4 33,14 28,4 26,-10 black
+wax : group "Wax"
+  comb: ngon 12 6 honey edge amber-20 x 7 at -44+mod(i;4)*22+floor(i/4)*11,-20-floor(i/4)*19
+  block: slab wax w 100 h 34 deep 34 at -14,50
+  candle: box 20,64 wax-6 round 3 at 58,-20
+  wick: line 58,-52 58,-62 black 3
+  drip: blob 50,-53! 68,-53! 67,-36 63,-40 58,-30 54,-42 wax+6
+shard : group "Shard"
+  piece: poly -44,20 -30,-34 16,-44 50,6 18,14 6,38 porcelain
+  mark band: line -60,-14 -10,-30 60,-16 blue 9
+  mark flower: ngon 9 5 blue at 0,0
+  piece: poly 34,40 58,24 70,44 48,54 porcelain
+  piece: poly -58,44 -40,34 -30,50 blue+6
+  edge: line -44,20 6,38 18,14 50,6 terracotta+10 3
+fragment : group "Fragment"
+  @note a small piece broken off a bigger one
+  stone: rock size 1.5 at -10,30
+  mark gap: poly 14,-40 26,-14 60,-10 60,-50 stone-26 on stone.body
+  chip: poly 40,-10 66,-22 74,-2 54,8 stone+4
+  line: line 46,-32 58,-44 grey 3
+  line: line 62,-34 76,-42 grey 3
+powder : group "Powder"
+  dish: blob -70,0! 70,0! 44,34 0,42 -44,34 porcelain
+  heap: heap cream w 120 high 44 at 0,0 behind
+  grain: oval 2 cream x 8 at -60+i*17,48+odd(i)*5 thick 1
+rock-boulder : scene "Boulder"
+  horizon 40
+  boulder: rock at 0,82 size 2.6
+  moss: tuft x 5 at -90+i*44,90
+  person: person at 92,78 size .32 cloth red
+stone : group "Stone"
+  stone: rock size 1.6
+pebbles : group "Pebble"
+  stone: oval 24,16 stone at -30,10 turn -8 shine .3
+  stone: oval 20,14 grey+10 at 14,18 turn 10 shine .3
+  stone: oval 17,12 tan+10 at 44,4 turn -14 shine .3
+  stone: oval 19,13 white-4 at 0,-10 turn 6 shine .3
+sand : group "Sand"
+  heap: heap sand high 66
+  mark grain: speckle sand-24 60 1.6 on heap.pile
+  spade: spade-stuck at 36,-26 turn 18 size .8 behind
+mud : group "Mud"
+  pool: blob -80,8 -40,-16 20,-12 70,-14 84,12 40,26 -30,26 mud
+  mark sheen: line -40,-4 0,-8 mud+24 4
+  boot: boot-mark x 2 at -24+i*46,4-i*2
+  blob: oval 7,5 mud at 74,-26
+  boot-worn: boot green-10 at -60,6 size .9
+  mark dirt: box 80,26 mud+6 at 10,-4 on boot-worn.shaft
+dust : group "Dust"
+  cloud: fused at 34,20
+    oval 20,12 tan+22 at -20,4
+    oval 24,16 tan+22 at 6,-4
+    oval 17,12 tan+22 at 30,4
+  broom: objects/household/broom at -30,20 turn 24 size .85
+  speck: oval 2.4 tan x 14 at 4+80*rnd(i+1),-40+50*rnd(i+6) edge none
+clay : group "Clay"
+  lump: blob -76,30! -74,-6 -50,-34 -14,-44 20,-28 38,4 34,30! clay shine
+  mark dent: oval 12,8 clay-14 x 3 at -52+i*28,0-odd(i)*12
+  pot: blob -16,-20! -20,0 -14,22! 14,22! 20,0 16,-20! clay+8 at 58,16
+  mouth: oval 16,5 clay-22 at 58,-4
+gravel : group "Gravel"
+  heap: heap gravel-10 high 60
+  stone: oval 7+3*rnd(i),5+2*rnd(i) gravel+14*rnd(i+3)-6 x 40 at (rnd(i+2)-.5)*(20+110*rnd(i+7)),-4-46*rnd(i+7*0)*(1-rnd(i+7)) thick 1.6
+  stone: oval 7,5 gravel x 5 at -70+i*36,6 thick 1.6
+lava : scene "Lava"
+  air night+6  earth basalt-4  horizon -10
+  volcano: volcano-shape glow lava at 0,-6 size .7 under ground
+  flow: limb 0,-12,16 -20,20,30 14,54,44 -10,112,70 lava edge ember-20
+  mark hot: limb 0,-12,6 -20,20,12 14,54,18 -10,112,30 sun
+  crust: blob -14,0 0,-6 14,0 0,6 basalt x 5 at -10+odd(i)*20,20+i*18 size .8
+mica : group "Mica"
+  @note splits into thin clear leaves
+  leaf: poly -50,0 -26,-22 36,-24 56,-2 28,20 -32,20 silver+10 x 5 at i*3-6,30-i*13 fade .72
+  glint: star 9 4 .25 white at 14,-30
+  glint: star 6 4 .25 white at -20,-14
+slag : group "Slag"
+  heap: heap basalt high 70 w 160
+  lump: rock basalt+8 x 6 at -56+i*22,0-abs(i-2.5)*-4-14 size .42
+  hot: lump lava at 6,-34 size .5
+  hole: oval 3 black x 8 at -44+i*13,-12-12*odd(i) edge none
+peat : group "Peat"
+  sod: slab peat w 90 h 26 deep 34 at -14,40
+  sod: slab peat+6 w 90 h 26 deep 34 at -8,8
+  mark root: line 0,0 10,-6 18,2 tan 2 x 4 at -44+i*22,28
+  moss: tuft moss x 5 at -30+i*20,-26
+limestone : group "Limestone"
+  block: slab limestone w 110 h 64 deep 40 at -20,40
+  mark layer: line -80,-6 40,-4 limestone-16 2.4 on block.front
+  mark layer: line -80,18 40,20 limestone-16 2.4 on block.front
+  shell: ammonite at -41,1.8 size 0.304
+  shell: sector 9 200 170 limestone-12 at 8,30
+sandstone : group "Sandstone"
+  block: slab sandstone w 110 h 64 deep 40 at -20,40
+  mark layer: line -80,-16+i*13 -40,-20+i*13 0,-12+i*13 40,-17+i*13 sandstone-9-9*odd(i) 6 x 5 on block.front
+  mark grain: speckle sandstone-24 40 1.4 on block.front
+alabaster : group "Alabaster"
+  vase: blob 14,-62! 12,-48 34,-24 34,4 16,34 20,46! both marble+4 shaded 8
+  mark vein: line -40,-20 -10,-14 10,-26 40,-14 tan+24 3
+  mark vein: line -40,10 0,18 40,6 tan+24 3
+  lip: oval 16,5 marble-14 at 0,-62
+
+# ---- gases, particles, smoke
+gas : group "Gas"
+  @note its particles fly about freely and fill the whole vessel
+  vessel: box 130,130 ice+4 round 10
+  ball: oval 8 lilac shine x 9 at -44+mod(i;3)*42+10*rnd(i),-44+floor(i/3)*42+14*rnd(i+4)
+  dash: line 0,0 -10,-6 lilac-30 2 x 9 at -54+mod(i;3)*42+10*rnd(i),-52+floor(i/3)*42+14*rnd(i+4)
+liquid : group "Liquid"
+  glass: beaker water
+solid : group "Solid"
+  @note it keeps its shape: its particles sit fast in rows
+  block: slab steel+10 w 100 h 80 deep 40 at -20,50
+  ball: oval 8 lilac shine x 12 at -58+mod(i;4)*25,-16+floor(i/4)*26
+air : group "Air"
+  @note blown into a balloon, it holds it tight
+  balloon: balloon sky len 26 at 20,86 size 2.3
+  wind: wind-line sky at -70,-10 size .7
+  wind: wind-line sky at -70,28 size .6
+natural-gas : group "Natural gas"
+  ring: oval 60,14 iron at 0,34
+  flame: flame blue sky+20 x 7 at -48+i*16,34-sin(i*30)*6 size .8,1
+  top: oval 40,8 iron+14 at 0,36
+  leg: limb -84,46,9 84,46,9 iron-10 behind
+carbon-dioxide : group "Carbon dioxide"
+  oxygen: atom-ball red sign "O" size 3.2 at 58,0 mirror
+  bond: line -30,-6 30,-6 grey-20 5 behind
+  bond: line -30,6 30,6 grey-20 5 behind
+  carbon: atom-ball grey-20 sign "C" size 2.8
+molecule : group "Molecule"
+  @note water: one oxygen and two hydrogen atoms
+  bond: line 0,0 48,40 grey-20 9 mirror
+  hydrogen: atom-ball white sign "H" size 2.4 at -52,42
+  hydrogen: atom-ball white sign "H" size 2.4 at 52,42
+  oxygen: atom-ball red sign "O" size 3.8 at 0,-12
+electron : atom "Particle"
+  @show electron
+smoke : group "Smoke"
+  chimney: chimney at 0,70 size 2.4
+  smoke: plume at 0,8 size 1.4
+emission : scene "Emission"
+  earth moss  horizon 60  air dawn-6
+  works: box 110,44 brick at 34,60
+  roof: poly 0,0 0,-22 36,0 brick-14 x 3 at -20+i*36,38
+  stack: poly 7,-90 10,0 both concrete at -56,72
+  stack: poly 7,-74 10,0 both concrete at -30,76
+  smoke: plume smoke-20 at -54,-14 size 1.1,.9
+  smoke: plume smoke-20 at -28,4 size .9,.8
+  window: box 14,12 sun x 4 at -4+i*25,60
+soot : group "Soot"
+  hood: box 130,20 brick at 0,-70
+  back: box 100,110 brick-20 at 0,-6
+  mark soot: blob -40,60 -34,-10 -44,-70 40,-70 30,-14 44,60 black
+  side: box 22,112 brick at 60,-6 mirror
+  flake: rock coal+4 x 5 at -36+i*18,56-odd(i)*4 size .3
+  brush: line 14,-120 14,-24 oak 5
+  head: oval 24,10 black at 14,-22 shaggy 7,20
+ash : group "Ash"
+  heap: heap smoke+16 w 130 high 40
+  ember: rock ember x 3 at -24+i*24,-4-odd(i)*8 size .22
+  coal: rock coal+6 x 4 at -40+i*28,0 size .26
+  smoke: smoke-curl smoke wide 6 x 2 at -10+i*22-3.3,-44 size 0.767
+atom-bomb : group "Atom bomb"
+  fin: poly -96,-26 -66,-14 -66,14 -96,26 olive-16
+  body: blob -84,0 -50,-30 20,-34 62,-22 78,0 62,22 20,34 -50,30 olive
+  mark band: box 12,90 lemon at -24,0
+  sign: trefoil at 22,-1 size .3
+power-station : scene "Power station"
+  horizon 56  earth gravel
+  stack: poly 6,-116 10,0 both concrete at -84,72
+  mark band: bands red 5 .4 on stack
+  smoke: plume white-10 size .8,.5 at -82,-44 under ground
+  tower: cooling-tower at -36,74 size .9
+  hall: box 90,46 sandstone at 44,52
+  window: box 12,12 sky x 5 at 10+i*17,44
+  pylon: pylon-far at 98,78 size 1.1
+  cable: line 98,16 130,8 black 2
+
+# ---- melting, dissolving, drying
+melting : group "Melting"
+  puddle: blob -80,34 -50,20 20,16 70,22 86,36 50,50 -50,50 water
+  cube: ice-block size 1.1,.9 at 0,4
+  mark drip: blob -36,20! -26,50 -14,24 0,50 14,24 30,50 60,20! water+14 on cube.front
+  drop: waterdrop size .5 at 62,2
+  sun: sun at -76,-56 size .8
+dissolving : group "Dissolving"
+  glass: glass at 0,67 size 1.4
+  cube: box 24 white round 2 at -8,40 turn 12
+  mark side: box 8,40 white-14 at 14,0
+  grain: oval 2.6 white x 14 at -30+i*4.4,24-50*rnd(i+2) thick 1
+  bubble: oval 3 water+30 x 6 at -24+i*10,-8+24*odd(i) thick 1
+  spoon: limb 24,-90,5 -4,10,5 steel behind
+evaporation : scene "Evaporation"
+  sun: sun at 66,-62 size 1.1
+  puddle: oval 84,20 water at 0,66
+  steam: smoke-curl water+30 wide 6 x 5 at -56+i*28-3.6,50 size 0.843
+  arrow: arrow white len 44 w 8 x 2 at -44+i*60,-10 turn -90
+solvent : group "Solvent"
+  @note it takes paint off a brush
+  bottle: bottle plastic white blue 32 at -10,60 size 0.774
+  drop: droplet sky at -10,18 size 1.1
+  jar: poly 32,-14 32,40 both glass round 5 fade .49 at 66,22
+  liquid: poly 30,6 30,38 both rose+20 round 4 at 66,22 fade .64
+  brush: paintbrush at 88,-4.8 turn 14 size 0.656
+  cloud: oval 17,9 rose at 66,50 edge none
+lye : group "Lye"
+  @note corrosive: it eats into the skin
+  bottle: bottle white cap red w 32 at 0,64 size 0.851
+    no label
+  sign: poly 0,-34 34,0 0,34 -34,0 white edge red thick 6 at 0,18
+  tube: limb -12,2,5 2,8,5 ice flat
+  drop: droplet lime-10 size .35 at 4,18
+  plate: box 26,5 slate at 4,32
+smudge : group "Smudge"
+  paper: box 160,120 paper round 3
+  smear: blob -50,-10 -20,-24 20,-14 56,-6 50,4 10,6 -30,14 blue+10 edge none fade .3
+  smear: blob -52,-8 -30,-16 0,-6 -20,6 -40,8 blue edge none fade .64
+  finger: limb 90,60,26 58,14,22 skin2
+  nail: oval 7,8 skin2+14 at 60,18 turn -30 thick 1.4
+density : group "Density"
+  @note the same size, but more stuff packed in
+  box: box 76,76 ice+4 round 3 at -46,0
+  box: box 76,76 ice+4 round 3 at 46,0
+  dot: oval 5 navy x 9 at -70+mod(i;3)*24,-24+floor(i/3)*24
+  dot: oval 5 navy x 36 at 16+mod(i;6)*12,-30+floor(i/6)*12
+elasticity : group "Elasticity"
+  band: ring 60,52 red size 1.4,.42
+  hand: fist-far at -86,0 flip
+  hand: fist-far at 86,0
+  arrow: arrow navy len 34 at 28,-46
+  arrow: arrow navy len 34 at -28,-46 turn 180
+
+# ---- fire and light
+blaze : scene "Fire"
+  air night+8  horizon 60  earth moss-14
+  flame: flame x 5 at -56+i*28,34-abs(i-2)*6 size 1.4 under house
+  house: cabin at 0,76 size 1
+  flame: flame x 2 at -31+i*62,48 size .55
+  smoke: plume smoke-16 size 1.4,1 at 30,-40 under house
+  spark: oval 2 sun x 8 at -80+i*22,-60+60*rnd(i) edge none
+fire : flame "Fire"
+  low: flame at -20,2 size .6
+  low: flame at 20,2 size .55
+campfire : group "Campfire"
+  @stand
+  log: limb -44,0,13 34,-16,12 oak
+  log: limb 44,0,13 -34,-16,12 oak-10
+  flame: flame size 1.4 at 0,-10
+  stone: oval 10,7 stone x 7 at -54+i*18,2+4*sin(i*30)
+flame-of-candle : group "Flame"
+  flame: blob 0,30 -14,16 -10,-10 0,-44! 10,-10 14,16 flame
+  mark heart: blob 0,34 -8,20 0,-14! 8,20 sun
+  wick: line 0,46 0,22 black 3
+wick : group "Wick"
+  @show wick
+  candle: candle at 0,51 size 0.683
+    no wick flame
+  wick: limb 0,-22,5 2,-46,4 black
+  flame: blob 2,-42 -10,-56 -6,-76 2,-98! 9,-76 13,-56 flame
+  mark heart: blob 2,-42 -4,-54 2,-74! 8,-54 sun
+spark : group "Spark"
+  wheel: oval 44 grey at -50,20 cogs 2,30
+  hub: oval 14 slate at -50,20
+  steel: box 80,12 steel at 36,2 turn -6
+  spark: line 0,0 26+30*rnd(i),0 sun-6*odd(i) 4 x 11 at -4,12 turn -30+i*15
+  star: star 7 4 .3 sun x 7 at 40+i*7,20+50*rnd(i+3) thick 1.2
+ember : group "Ember"
+  coal: lump coal at -34,18
+  mark hot: poly -20,-6 0,-24 24,-10 10,14 -10,10 ember on coal.body
+  mark core: poly -6,-6 6,-14 14,-4 0,6 sun on coal.body
+  coal2: lump coal+4 at 34,20 flip
+  mark hot: poly -20,-6 0,-24 24,-10 10,14 -10,10 ember on coal2.body
+  coal3: lump coal+2 at 0,-14
+  mark hot: poly -24,-6 0,-20 28,-6 10,18 -10,14 ember on coal3.body
+  mark core: poly -10,-2 4,-12 14,0 0,8 sun on coal3.body
+  glow: line 0,0 -4,-10 4,-20 ember 3 x 3 at -28+i*28,-52
+light : view "Light"
+  frame: box 220,200 night+4 round 16
+  beam: poly 26,-46 100,100 both sun edge none fade .3
+  pool: oval 100,16 sun+20 at 0,92 edge none fade .64
+  shade: poly 14,-78 38,-44 both red
+  cord: line 0,-100 0,-78 black 3
+  bulb: oval 11 white at 0,-42
+shadow : scene "Shadow"
+  horizon -10
+  sun: sun at -84,-66 size .9
+  cast: person at 6,58 size .55,-.3 skew -40 fade .55 tone -70
+  person: person at 6,58 size .6 cloth red
+  dark-spot: oval 20,5 black at 6,60 edge none fade .16 under person
+darkness : view "Darkness"
+  frame: box 240,200 black round 22
+  eye: oval 9,11 sun at 14,-6 mirror edge none
+  pupil: oval 3,8 black at 14,-6 mirror edge none
+reflection : scene "Reflection"
+  horizon -6  earth water
+  far: mountain at -10,-2 size 1,1 under ground
+  tree: tree-fir x 4 at -96+i*20,-4 size .8
+  tree: tree-round at 78,-4 size .8
+  mirror-far: mountain at -10,0 size 1,-.9 fade .5
+  mirror-tree: tree-fir x 4 at -96+i*20,-2 size .8,-.8 fade .5
+  mirror-tree: tree-round at 78,-2 size .8,-.8 fade .5
+  ripple: line -30,0 30,0 white 2 x 5 at -70+i*36,24+odd(i)*40+i*4 fade .49
+flash : group "Flash"
+  ring: objects/jewellery/ring at 0,40 size .62
+  gem: cut-gem at 0,-8 size .5
+  glint: star 44 4 .16 white edge sun-20 at 26,-34
+  glint: star 18 4 .2 white edge sun-20 at -36,-44
+burning : group "Burning"
+  match: limb -70,50,9 -8,-4,9 pine
+  burnt: limb -28,14,9 4,-14,8 black
+  flame: flame at 6,-2 size 1.2
+spectrum : view "Spectrum"
+  @note a prism parts white light into its colours
+  frame: box 240,180 night-6 round 16
+  ray: line -120,30 -20,6 white 6
+  red: poly 14,-8 14,-4 124,-30 124,-12 red edge none
+  orange: poly 14,-4 14,0 124,-12 124,6 orange edge none
+  yellow: poly 14,0 14,4 124,6 124,24 yellow edge none
+  green: poly 14,4 14,8 124,24 124,42 green edge none
+  blue: poly 14,8 14,12 124,42 124,60 blue edge none
+  violet: poly 14,12 14,16 124,60 124,78 violet edge none
+  prism: poly 0,-54 54,40 -54,40 glass edge white thick 4 fade .64
+
+# ---- forces and current
+gravity : scene "Gravity"
+  tree: tree-round at -40,64 size 2
+  apple: oval 5 red x 5 at -74+70*rnd(i+4),-50+44*rnd(i+1) thick 1.4
+  apple: oval 11 red shine at 54,20
+  stalk: line 54,10 57,3 bark 2.4
+  arrow: arrow navy len 38 w 8 at 84,2 turn 90
+  trace: line 0,0 0,-20 white 3 x 3 at 46+i*8,-4-odd(i)*4
+pressure : group "Pressure"
+  @note a pressure gauge
+  pipe: box 26,40 brass at 0,80
+  case: oval 66 steel
+  dial: oval 55 paper
+  high: arc 44 70 -60 red 9
+  tick: line 0,-42 0,-50 slate 3 around 9 by 0,0 fan 240
+  hand: poly 0,-42 5,8 -5,8 black turn 52
+  pin: oval 6 brass
+  figure: text "bar" 17 slate at 0,30
+radiation : trefoil "Radiation"
+impulse : group "Impulse"
+  @note the blow runs through the row of balls, the last one flies off
+  frame: line -124,66 -124,-70! 124,-70! 124,66 steel 8
+  foot: box 280,12 oak at 0,70 round 3
+  line: line 0,0 0,82 grey 2 x 4 at -48+i*24,-68
+  ball: oval 12 chrome shine x 4 at -48+i*24,24
+  line: line 48,-68 100,-4 grey 2
+  ball: oval 12 chrome shine at 106,4
+  arrow: arrow len 34 w 6 at 88,34 turn -50
+electricity : group "Electric current"
+  sign: poly 0,-76 84,64 -84,64 sun edge black thick 8 round 10
+  bolt: bolt at 0,-34 size 1.05 color black
+power-cut : view "Power failure"
+  frame: box 240,200 night-4 round 22
+  house: city-line black at 0,40
+    no window
+  star: stars 10
+  sill: box 240,60 night+8 at 0,72 edge none
+  cord: line -40,-104 -40,-72 grey 3
+  bulb: bulb slate-10 at -40,-50 turn 180 size 1.2
+  cross: poly 0,-5 24,-28 28,-24 5,0 28,24 24,28 0,5 both red at -40,-24 thick 1.6
+  glow: oval 44 sun at 44,16 edge none fade .09
+  candle: candle at 44,103 size 0.547
+    no wick flame
+  flame: flame at 44,30 size .6
+energy-transition : scene "Energy transition"
+  horizon 30
+  turbine: turbine-far at -72,44 size 1.1
+  turbine: turbine-far at -24,36 size .8
+  sun: sun at 84,-68 size .8
+  panel: solar-far x 3 at 34+i*30,52+i*8
+  stack: poly 6,-50 9,0 both concrete-20 at 96,26 under ground
+  cross: line -14,-14 14,14 red 5 at 96,-6
+  cross: line 14,-14 -14,14 red 5 at 96,-6
+wind-swing : group "Centrifugal force"
+  @note what whirls round is drawn outward: a chain carousel
+  mast: box 12,130 white at 0,10
+  mark band: stripes red 2
+  roof: poly 0,-80 70,-54 60,-42 both red
+  mark wedge: poly 0,-80 20,-40 -20,-40 white
+  chain: line 60,-44 104,14 grey-20 2.4 mirror
+  chain: line 30,-44 52,18 grey-20 2.4 mirror
+  rider: person at 118,56 size .3 cloth green turn -36
+  rider: person at -118,56 size .3 cloth orange turn 36
+  rider: person at 60,62 size .3 cloth blue turn -18
+  rider: person at -60,62 size .3 cloth yellow turn 18
+  foot: box 80,14 navy at 0,80 round 3
+electric-charge : group "Electric charge"
+  plus: oval 40 red shine at -48,0
+  minus: oval 40 blue shine at 48,0
+  bar: box 36,9 white at -48,0 edge none
+  bar: box 9,36 white at -48,0 edge none
+  bar: box 36,9 white at 48,0 edge none
+charging : group "Charging"
+  cell: battery-charge full .7
+  bolt: bolt at 0,-40 color white
+  cable: line 0,54 0,84 40,92 90,84 black 6
+discharge : group "Discharge"
+  cell: battery-charge full .14 color red
+  arrow: arrow red len 60 w 12 at 60,-30 turn 90
+
+# ---- sound
+sound : group "Sound"
+  box: box 74,120 walnut round 5 at -40,0
+  cone: oval 28 black at -40,22
+  cone: oval 11 slate at -40,22
+  tweeter: oval 13 black at -40,-34
+  wave: arc 26+i*20 90 -45 navy 6 x 3 at 4,0
+vibration : group "Vibration"
+  @note a tuning fork
+  handle: limb 0,10,12 0,84,14 steel
+  fork: limb -18,-80,10 -18,-10,11 0,12,13 18,-10,11 18,-80,10 steel
+  wave: arc 12+i*10 80 -40 navy 4 x 3 at 26,-60
+  wave: arc 12+i*10 80 140 navy 4 x 3 at -26,-60
+crash : group "Crash"
+  burst: star 90 13 .62 sun size 1.1,.85
+  burst: star 62 13 .62 orange size 1.1,.85 edge none
+  pot: rock slate at 0,18 size .9
+  bit: poly 0,0 14,4 6,14 slate x 6 at 46*cos(i*60),-6+36*sin(i*60)
+silence : group "Silence"
+  @note a finger on the lips: hush
+  face: person skin skin4 cloth lilac hairs hair_black size 2
+    no legs arm-r
+    hair: hair-curly hair_black
+  finger: limb 4,-250,17 2,-300,16 1,-334,14 skin4
+  fist: box 52,46 skin4 round 16 at 12,-236
+  fold: line -6+i*13,-254 -6+i*13,-226 skin4-24 2.6 x 3
+  thumb: limb -14,-226,16 4,-222,15 14,-232,13 skin4
+  sleeve: limb 26,-226,30 70,-196,34 46,-268,36 lilac under fist
+echo : scene "Echo"
+  cliff: poly 40,60 52,10 44,-30 62,-84 130,-100 130,60 slate under ground
+  person: person at -78,82 size .6 cloth red
+  wave: arc 20+i*20 60 -30 navy 5 x 3 at -66,0
+  back: arc 20+i*20 60 150 red 5 x 3 at 50,-26 fade .64
+loud-noise : person "Noise"
+  @note so loud that the ears are covered
+  skin skin2 cloth green
+  head smile -2 worry 3
+  arm-l over hair raise 106 bend -126
+  arm-r over hair raise 106 bend -126
+  wave: arc 20+i*16 80 -40 red 6 x 3 at 74,-172
+  wave: arc 20+i*16 80 140 red 6 x 3 at -74,-172

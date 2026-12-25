@@ -13,13 +13,13 @@
 #   the Treasury and Baptistery stand on its south side, so the west half reads as a rectangle and only the transept and chancel stand out as a cross.
 #   Not on a survey: the sizes are the published ones, the positions (the Campanile's among them) worked from them. Numbers are worked here.
 import os, json, math, sys
+from kit import parts_build
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import tiles
 from shapes import onion_height
 from statuary import statue, FACE_NZ
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 comp = lambda use, params, at, **kw: {"type": "component", "use": use, "params": params, "at": at, **kw}
 Q, PI = math.pi / 2, math.pi
 r3 = lambda v: round(v, 3)

@@ -1,0 +1,297 @@
+# PEOPLE OF SCHOOL AND SCIENCE.
+
+# ---- pupils and students
+schoolboy : pupil "Pupil"
+  cloth lime lower denim skin skin4 hairs hair_black
+  arm-l raise 40 bend 118
+  arm-r: arm-front held book-shut lean 0 over top
+    fore.hand.thing cover blue label_c paper by -0.987,0.651 size 0.257
+schoolgirl : pupil "Pupil (girl)"
+  cloth amber skin skin2 hairs hair_brown
+  legs: skirt navy
+  hair: hair-tails hair_brown
+  arm-l raise 30 bend 6
+  arm-r: arm-front held book-shut lean 0 over top
+    fore.hand.thing cover blue label_c paper by -0.987,0.651 size 0.257
+classmates : group "Classmates"
+  @stand
+  boy: schoolboy at -34,0
+  girl: schoolgirl at 34,0
+university-student : person "University student"
+  cloth teal lower denim shoes white skin skin3 hairs hair_brown
+  hair: hair-bob hair_brown
+  scarf: limb -13,-147,9 0,-140,11 13,-147,9 amber
+  scarf: limb 7,-142,9 10,-112,11 amber flat
+  strap: line -14,-142 16,-98 brown 5
+  bag: box 26,32 brown round 4 at 30,-88
+  arm-l: arm-front held books-held over top
+books-held : group
+  book: box 30,38 crimson round 2 at 3,-2
+  book: box 30,38 sky-10 round 2 at -2,2
+graduate : gown-academic "Graduate"
+  skin skin5 hairs hair_black
+  hair: hair-long hair_black
+  hat: mortarboard by 0,-44 size 0.396
+  arm-r raise 150 bend 4
+    hand.roll: diploma at 0,10 size .4 turn 90
+studying : group "Studying"
+  @stand
+  man: person cloth crimson skin skin4 hairs hair_black at 0,-8
+    hair: hair-curly hair_black
+    arm-l raise 22 bend 62
+    arm-r raise 40 bend 170
+  table: office-table w 180
+  book: book-open at 0,-70 size 0.369
+  pile: box 44,9 mix(green;navy;i/3) round 1 x 4 at -62+odd(i)*3,-85-i*9
+  lamp: desk-lamp at 76,-81 size 0.303
+    no light
+
+# ---- teachers
+teacher : person "Teacher"
+  cloth olive lower brown skin skin2 hairs hair_brown
+  specs: glasses
+  over: vest olive-20 band olive-20
+  board: chalkboard at 96,-146 size .7 behind
+  sum: text "2 + 2 = 4" 20 white at 100,-150 over board
+  arm-r raise 74 bend 6
+    hand.pointer: limb 0,2,3 0,34,2 walnut
+  arm-l: arm-front held book-shut lean 0 over top
+    fore.hand.thing cover blue label_c paper by -0.987,0.651 size 0.257
+teacher-woman : person "Teacher (woman)"
+  cloth rose skin skin4 hairs hair_black
+  legs: skirt navy len 54
+  hair: hair-bun hair_black
+  board: chalkboard at 96,-146 size .7 behind
+  sum: text "A B C" 28 white at 100,-150 over board
+  arm-r raise 74 bend 6
+    hand.chalk: box 5,10 white at 0,12
+  arm-l: arm-front held book-shut lean 0 over top
+    fore.hand.thing cover blue label_c paper by -0.987,0.651 size 0.257
+headteacher : suit "Headteacher"
+  cloth navy skin skin1 hairs hair_grey
+  hair: hair-bald
+  specs: glasses
+  arm-l raise 60 bend 0
+    hand.bell: hand-bell at 0,8
+  arm-r: arm-front held folder-held over top
+hand-bell : group
+  handle: limb 0,-6 0,8 walnut 5
+  bell: blob -5,8 5,8 9,20 13,28! -13,28! -9,20 brass
+  clapper: oval 3 iron at 0,30
+professor : suit "Professor"
+  cloth brown skin skin2 hairs hair_grey tie green
+  hair: hair-curly hair_grey
+  beard: beard hair_grey
+  specs: glasses
+  arm-r raise 28 bend -122
+    hand.chalk: box 4,11 white at 0,12
+  arm-l: arm-front held books-held over top
+dean : gown-academic "Dean"
+  cloth crimson skin skin1 hairs hair_grey
+  hair: hair-bob hair_grey
+  hat: mortarboard by 0,-44 size 0.396
+  chain: line 16,-140 10,-122 0,-114 gold 4 mirror
+  medal: oval 7 gold at 0,-110
+  arm-l raise 16 bend 80 over top
+  arm-r raise 16 bend 80 over top
+examiner : costume "Examiner"
+  cloth grey-30 skin skin3 hairs hair_black
+  hair: hair-bun hair_black
+  specs: glasses
+  arm-l: arm-front held clipboard over top
+    fore.hand.thing by 1.1,0.322 size 0.207 turn -74
+  arm-r: arm-up held pen
+    fore.hand.thing crimson slope 90 tip_c brass by 13.5,23 size 0.333
+tutor : group "Tutor"
+  @stand
+  woman: person cloth violet skin skin5 hairs hair_black at -36,-8
+    hair: hair-bob hair_black
+    arm-r raise 34 bend 40
+  boy: child cloth lime skin skin2 hairs hair_blond at 36,-22
+    arm-l raise 30 bend 60
+    arm-r raise 30 bend 60
+  table: office-table w 180
+  book: book-open at 20,-68 size 0.369
+apprentice : person "Apprentice"
+  cloth sky lower navy skin skin2 hairs hair_red
+  hat: flat-cap navy
+  over: overalls navy
+  arm-r: arm-up held spanner
+  arm-l: arm-front held toolbox over over
+    fore.hand.thing by 35,10.1 size 0.286
+
+# ---- science
+scientist : lab-coat "Scientist"
+  skin skin2 hairs hair_grey
+  hair: hair-curly hair_grey
+  specs: goggles
+  arm-r: arm-up held flask-lab
+    fore.hand.thing by -3,-5.1 size 0.201
+  arm-l: arm-up held tube-lab
+    fore.hand.thing by 3.1,5.4 size 0.288
+researcher : lab-coat "Researcher"
+  skin skin4 hairs hair_black
+  hair: hair-bun hair_black
+  specs: glasses
+  arm-r: arm-up held magnifying-glass
+    fore.hand.thing by 10.2,13.3 size 0.256 turn 195
+  arm-l: arm-front held clipboard over top
+    fore.hand.thing by 1.1,0.322 size 0.207 turn -74
+chemist : lab-coat "Chemist"
+  skin skin3 hairs hair_brown
+  specs: goggles
+  arm-r: arm-up held flask-lab
+    fore.hand.thing by -3,-5.1 size 0.201
+  arm-l: arm-up held flask-lab
+    fore.hand.thing drink blue by -3,-5.1 size 0.201
+physicist : lab-coat "Physicist"
+  skin skin5 hairs hair_black
+  hair: hair-short hair_black
+  arm-l: arm-front held clipboard over top
+    fore.hand.thing by 1.1,0.322 size 0.207 turn -74
+  arm-r raise 60 bend -70
+  specs: glasses
+  atom: symbols/diagrams/atom at 78,-196 size .4
+biologist : lab-coat "Biologist"
+  skin skin1 hairs hair_red
+  hair: hair-long hair_red
+  specs: none
+  arm-r: arm-up held seedling-held
+  arm-l: arm-front held magnifying-glass over top
+    fore.hand.thing by -16.6,-2.5 size 0.256 turn -29
+seedling-held : group
+  leaf: leaf 22,11 leaf turn -30 mirror at 0,-20
+  stem: line 0,-6 0,-26 leaf 3
+  pot: poly 12,-8 8,12 both terracotta
+mathematician : person "Mathematician"
+  cloth teal lower black skin skin4 hairs hair_black
+  hair: hair-bob hair_black
+  specs: glasses
+  arm-r raise 78 bend 0
+    hand.chalk: box 4,10 white at 0,12
+  board: chalkboard at 96,-150 size .7 behind
+  sum: text "x² + y² = r²" 20 white at 100,-152 over board
+  arm-l raise 12 bend 4
+astronomer : person "Astronomer"
+  cloth navy lower grey-40 skin skin3 hairs hair_grey
+  hair: hair-short hair_grey
+  beard: beard hair_grey
+  scope: group at 76,-128 turn -34
+    tube: limb -40,0,12 0,0,14 44,0,20 brass flat
+    glass: limb 44,0 50,0 walnut 24 flat
+    eye-end: box 8,9 black at -43,0
+  leg: limb 76,-122 104,0 walnut 5
+  leg: limb 76,-122 50,0 walnut 5
+  leg: limb 76,-122 78,0 walnut-10 5
+  arm-r raise 50 bend 4
+  star: star 7 5 .4 amber at 92,-216
+  star: star 5 5 .4 amber at 48,-226
+archaeologist : person "Archaeologist"
+  cloth khaki lower brown shoes leather skin skin2 hairs hair_brown
+  hat: brimmed-hat tan band brown
+  over: belt
+  arm-r: arm-up held trowel
+    fore.hand.thing by 9.1,13.7 size 0.276 turn 60
+  arm-l: arm-front held amphora over top
+    fore.hand.thing by 21,5.9 size 0.293
+      no sand
+historian : person "Historian"
+  cloth brown lower grey-40 skin skin1 hairs hair_grey
+  hair: hair-bald
+  beard: beard hair_grey len 18
+  specs: glasses
+  top: jacket brown front cream tie green
+  arm-r: arm-up held magnifying-glass
+    fore.hand.thing by 10.2,13.3 size 0.256 turn 195
+  scroll: scroll at 0,-100 turn 8 size 0.312
+  arm-l raise 18 bend 66 over scroll
+philosopher : person "Philosopher"                   # an ancient one, in thought
+  cloth cream skin skin3 hairs hair_grey
+  legs: gown cream shoes tan
+  top: coat cream hem 12 flare 32
+    no seam collar
+  hair: hair-curly hair_grey
+  beard: beard hair_grey len 22
+  drape: limb -20,-140,14 4,-118,24 22,-88,26 26,-40,18 sky-20
+  arm-r raise 34 bend 152 over beard
+  arm-l raise 16 bend 78 over drape
+psychologist : group "Psychologist"
+  @stand
+  couch: group
+    leg: box 7,16 walnut x 2 at -146+i*132,-8
+    seat: box 168,24 crimson round 9 at -76,-28 shaded
+    head-end: blob -164,-20! -172,-72 -148,-78 -118,-38! crimson-10
+  man: group at -30,-50 turn -80
+    figure: person-side size .82 cloth lime lower denim skin skin4 hairs hair_black
+      @stand no
+      trunk.arm-near raise 24 bend 60
+  chair: armchair-full cloth teal at 82,0 size 1.7
+  woman: person cloth violet lower navy skin skin2 hairs hair_brown at 82,14 size 1
+    legs: legs-sitting navy
+    hair: hair-bob hair_brown
+    specs: glasses
+    arm-l raise 16 bend 72 over top
+      hand.pad: page at 0,6 turn 84 size .3
+  thought: speech-bubble w 60 h 34 tx -14 ty 34 at -104,-126 size 1
+    heart: heart red r 8 at -14,0
+    mark: text "?" 24 slate bold at 12,0
+librarian : person "Librarian"
+  cloth green skin skin2 hairs hair_red
+  legs: skirt brown len 54
+  hair: hair-bun hair_red
+  specs: glasses
+  shelf: bookshelf size 1.95 at 72,0 behind
+  arm-l: arm-front held books-held over top
+  arm-r raise 84 bend -14
+bookseller : person "Bookseller"
+  cloth cream lower brown skin skin3 hairs hair_black
+  over: apron forest
+  arm-l: arm-front held books-held over over
+  arm-r: arm-up held book-shut
+    fore.hand.thing cover blue label_c paper by 1.2,0.218 size 0.257
+  stack: box 60,12 mix(red;navy;rnd(i)) round 1.5 x 7 at 72+4*odd(i),-6-i*12
+reader-man : person "Reader"
+  cloth amber lower navy skin skin5 hairs hair_grey
+  legs: legs-sitting navy
+  hair: hair-short hair_grey
+  specs: glasses
+  chair: armchair-full cloth green at 0,-30 size 1.9 under legs
+  arm-l raise 24 bend 70 over top
+  arm-r raise 24 bend 70 over top
+  book: book-held at 0,-114 size 1.1 over top
+translator : group "Translator"
+  @stand
+  woman: person cloth sky skin skin3 hairs hair_black at 0,-8
+    hair: hair-long hair_black
+    arm-l raise 22 bend 62
+    arm-r raise 26 bend 62
+  table: office-table w 190
+  left: sheet w 50 h 58 at -58,-112
+    words: text "A" 32 navy bold
+  right: sheet w 50 h 58 cream at 58,-112
+    words: text "文" 30 red bold
+  book: box 44,10 crimson round 1 at 0,-86
+interpreter : person "Interpreter"
+  cloth grey-40 skin skin4 hairs hair_brown
+  hair: hair-bob hair_brown
+  legs: none
+  top: jacket grey-40 front white tied 0
+  phones: headphones at 0,-159 size 0.271
+  arm-l raise 24 bend 62
+  arm-r raise 24 bend 62
+  @stand no
+  booth: poly -90,-60 90,-60 90,-90 -90,-90 pine
+  mic: limb 34,-88 30,-112 12,-126 iron 3
+  mic-head: oval 5,4 iron at 11,-127
+  plate: placard-name at -44,-75
+scribe : group "Scribe"
+  @stand
+  monk: robed cloth brown skin skin1 hairs hair_grey at -10,0
+    hair: hair-bald
+    arm-r raise 78 bend 2
+      hand.quill: quill at 15.7,13.2 turn 51 size 0.244
+    arm-l raise 18 bend 60 over top
+  desk: poly 14,-96 88,-120 92,-110 18,-84 walnut
+  post: box 12,96 walnut-10 at 52,-50
+  foot: box 54,8 walnut-10 at 52,-4
+  leaf: poly 22,-101 78,-119 80,-114 24,-96 parchment

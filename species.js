@@ -93,7 +93,7 @@ export { batWing, birdWing } from "./mammals.js";   // (the wing lives with the 
 // sees a world that is ready (a module with a top-level await is awaited by whoever imports it).
 const built = new Map();
 // (by the NAME the definition gives itself, not by its file: a frame is called horse too, and is not a horse)
-const byName = new Map([...ASSETS.values()].filter((d) => d?.name).map((d) => [d.name, d]));
+const byName = new Map([...ASSETS.besides("architecture/")].filter(([, d]) => d?.name).map(([, d]) => [d.name, d]));
 // (a creature, not a person: drawn sculpted -- composite.js converts it when it joins a herd. The winged people are people.)
 export const beast = (d, def) => (d?.kind === "winged" ? def : markSculpt(def));   // (assets.html marks what it builds the same way)
 // THE LOOKS OF A SPECIES (bodyspec.js lookFamily): its base, each coat, each variant and its young, made as the world
@@ -162,7 +162,7 @@ export function makeFish({ seed = 1 } = {}) {
 // keys are the ones a load asks for. `onError(path, e)` hears of a look that cannot be made (none: it is skipped)
 export function allLooks(onError = () => {}) {
   const out = [], add = (path, f) => { try { const x = f(); if (x && !out.includes(x)) out.push(x); } catch (e) { onError(path, e); } };
-  for (const [path, d] of ASSETS) {
+  for (const [path, d] of ASSETS.besides("architecture/")) {
     if (!path.startsWith("creatures/") || path.includes("/frames/") || !d?.name || d.kind === "winged" || byName.get(d.name) !== d) continue;
     if (d.name === "fish") { add(path, () => (fishLooks(), null)); for (const f of FISH.values()) add(path, () => f); continue; }
     add(path, () => A(d.name));
@@ -219,6 +219,9 @@ export const variantDef = (species, name) => {
 // harbour seals silver grey, dark, brown; 4 a grey seal bull at 1.25x, 5 a grey seal cow at 1.1x), by `coat` or by seed
 export const makeSeal = ({ seed = 1, coat = null } = {}) => coatDef("seal", coat ?? ((seed * 2654435761) >>> 0));
 export const makeWalrus = () => A("walrus");
+// (2026-12-21: assets/creatures/sea/sea-lion.json) a California sea lion in one of its coats (0, 1 a wet cow, 2 a dry
+// golden one, 3 the crested bull at 1.3x) -- an eared seal: haulout.js stands and walks it on all four flippers
+export const makeSeaLion = ({ coat = 0 } = {}) => coatDef("sea-lion", coat);
 // THE YOUNG of a species that declares them (its asset's `young`: { s, n, side, hop, name } -- a lamb, a foal, a calf):
 // the species at `s` of its size (geom.js scaleDef), no grazing, resting or coming to you of its own -- it
 // follows its mother (index.html, in spring). null for a species without young.

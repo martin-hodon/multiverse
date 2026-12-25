@@ -1,0 +1,585 @@
+# ON THE WATER, the bow to the right, the waterline at y 0. Kinds: afloat (rig, crew, hull, over, water), hull-wood, hull-steel,
+# mast-square, mast-lateen, mast-junk, cabin-ship, funnel-ship, oars, paddle, sailing-ship
+
+# ---- three masts
+clipper : sailing-ship "Clipper"
+  @fit 1
+  @stand .01
+  color black+8
+  no rudder rope cabin cabin-window yard sail mast stern deck bow
+  rig: group under hull
+    mast: mast-square n 4 h 168-abs(i-1)*12 w 52 x 3 at -52+i*50,-20
+  jib2: poly 96,-48 124,-62 62,-140 cream under hull
+  water: sea-strip at 0,6
+frigate : clipper "Frigate"
+  @fit 1
+  @3d items/ships/frigate
+  rig: group under hull
+    mast: mast-square n 3 h 158-abs(i-1)*16 w 52 x 3 at -52+i*50,-20
+  hull
+    mark gun-band: line -96,-20 0,-9 98,-26 amber 13
+    mark port: box 7,7 black x 11 at -80+i*15,-18+7*sin(i*18)
+ship-of-the-line : afloat "Ship of the line"
+  @fit 1
+  @3d items/ships/ship-of-the-line
+  rig: group
+    mast: mast-square n 3 h 142-abs(i-1)*14 w 54 x 3 at -52+i*50,-40
+    jib: poly 92,-70 120,-84 66,-150 cream
+    sprit: limb 76,-58 122,-86 walnut 6
+  hull: blob -98,-90! -50,-70 0,-62 60,-64 96,-74! 86,0 70,24! -74,24! -88,0 black+8 shaded
+    mark band: line -110,-68+i*24 0,-46+i*22 110,-56+i*23 amber 12 x 3
+    mark port: box 7,7 black x 33 at -80+mod(i;11)*16,-64+floor(i/11)*23+18*sin(mod(i;11)*16)
+galleon : afloat "Galleon"
+  @fit 1
+  @3d items/ships/galleon
+  rig: group
+    lateen: mast-lateen h 96 w 60 at -68,-50
+    mast: mast-square n 3 h 160 w 62 at -12,-20
+    mast2: mast-square n 2 h 132 w 48 at 46,-20
+    flag: flag-long at -12,-172
+    sprit: limb 80,-48 118,-70 walnut 6
+  hull: blob -98,-98! -62,-92! -50,-56 0,-36 60,-36 98,-58! 86,2 66,24! -70,24! -86,0 walnut-8 shaded
+    mark wale: line -110,-66+i*26 -40,-34+i*22 30,-20+i*20 110,-42+i*22 gold 4 x 2
+    mark port: box 7,7 black x 8 at -62+i*18,-26+12*sin(i*22)
+  over: group
+    stern: box 34,22 crimson at -82,-84
+    pane: box 7,11 lemon x 3 at -92+i*10,-84 thick 1.4
+    lantern: oval 5 lemon at -100,-106
+carrack : afloat "Carrack"
+  @fit 1
+  @3d items/ships/carrack
+  rig: group
+    lateen: mast-lateen h 90 w 60 at -64,-50
+    mast: mast-square n 2 h 156 w 82 at -4,-20
+    mast2: mast-square n 1 h 104 w 50 at 58,-40
+    flag: flag-long at -4,-168
+    sprit: limb 84,-64 116,-92 walnut 6
+  hull: blob -92,-84! -48,-80! -46,-44! 46,-44! 48,-66! 98,-74! 84,-30 78,4 58,26! -58,26! -84,0 walnut shaded
+    mark wale: line -110,-34+i*20 0,-26+i*20 110,-36+i*20 gold-6 3.6 x 2
+    mark castle: line -110,-78 -40,-74 red 6
+  over: group
+    pane: box 7,9 lemon x 3 at -80+i*11,-60 thick 1.4
+pirate-ship : afloat "Pirate ship"
+  @fit 1
+  rig: group
+    mast: mast-square n 2 h 150 w 76 sheet grey-24 at -44,-24
+    mast2: mast-square n 3 h 158 w 62 sheet grey-24 at 34,-24
+    jib: poly 88,-46 122,-62 70,-120 grey-24
+    sprit: limb 76,-40 122,-62 walnut 6
+    flag: box 32,22 black at -28,-178
+    pole: line -44,-170 -44,-190 walnut 4
+    bone: line -36,-184+i*9 -20,-175-i*9 white 2.6 x 2
+    skull: skull-front size .3 at -28,-171
+  hull: hull-wood color black+8 trim red
+  over: group
+    port: box 7,7 red x 7 at -60+i*18,-24+6*sin(i*26)
+    pane: box 7,9 lemon x 2 at -84+i*11,-46 thick 1.4
+# ---- lateen and square sails
+caravel : afloat "Caravel"
+  @fit 1
+  @3d items/ships/caravel
+  rig: group
+    mast: mast-lateen h 92 w 88 at -56,-34
+    mast2: mast-lateen h 122 w 124 at 8,-30
+    flag: flag-long x 2 at -56+i*64,-124-i*28
+  hull: hull-wood color oak
+dhow : afloat "Dhow"
+  @fit 1
+  @3d items/ships/dhow
+  rig: group
+    mast: mast-lateen h 84 w 80 at -52,-30
+    mast2: mast-lateen h 122 w 134 at 14,-26
+  hull: blob -90,-56! -50,-28 20,-24 108,-66! 84,-6 52,24! -70,24! -84,0 walnut-10
+    mark plank: line -110,-32+i*12 0,-10+i*10 110,-32+i*12 walnut-24 2 x 2
+    mark low: box 240,40 cream at 0,18
+  over: group
+    house: box 40,26 oak at -76,-58
+    roof: box 48,6 walnut at -76,-73
+    arch: box 8,14 black round 4 x 3 at -88+i*12,-57
+felucca : afloat "Felucca"
+  @fit 1
+  @3d items/ships/felucca
+  rig: group
+    mast: mast-lateen h 128 w 156 at 14,-14
+  hull: blob -76,-22! 0,-16 92,-34! 64,10 48,18! -60,18! white
+    mark line: line -90,-12 0,-6 100,-24 blue 5
+    mark line2: line -90,-2 0,2 100,-12 amber 4
+galley : afloat "Galley"
+  @fit 1
+  @3d items/ships/galley
+  rig: group
+    mast: mast-lateen h 104 w 96 at -36,-26
+    mast2: mast-lateen h 122 w 110 at 36,-26
+    tent: sector 24 180 180 white at -80,-34 size 1,1
+      mark stripes red 6
+  hull: blob -100,-38! -40,-24 60,-24 112,-40! 82,-4 62,18! -74,18! -90,0 crimson-16
+    mark line: line -110,-26 0,-14 110,-26 gold 4
+  water
+  oars: oars n 13 gap 11 at -56,-14 len 34
+cog : afloat "Cog"
+  @fit 1
+  @3d items/ships/cog
+  rig: group
+    mast: mast-square n 1 h 134 w 104 sheet linen at 0,-30
+    nest: box 20,12 oak at 0,-158
+  hull: blob -80,-50! 0,-40 80,-52! 68,4 54,24! -58,24! -74,0 walnut+6 shaded
+    mark plank: line -110,-32+i*14 0,-24+i*14 110,-32+i*14 walnut-12 2.4 x 4
+  over: group
+    castle: box 42,20 oak at 68,-64 mirror
+    tooth: box 8,9 oak x 4 at 52+i*11,-77 mirror
+    rudder: box 9,60 walnut-14 at -80,-2
+longship : afloat "Longship"
+  @3d items/ships/longship
+  rig: group
+    mast: mast-square n 1 h 158 w 118 sheet white at 0,-20
+      sail
+        mark stripes red 7
+  hull: blob -98,-92! -84,-40 -50,-20 0,-14 50,-20 84,-40 96,-96! 104,-96! 98,-30 60,14 0,22 -60,14 -100,-30 -108,-84! walnut+4
+    mark plank: line -110,-50+i*13 -50,-6+i*11 50,-6+i*11 110,-50+i*13 walnut-14 2 x 2
+  over: group
+    curl: spiral-end at -96,-94
+    crest: leaf 20,9 crimson x 4 at 92+i*1,-92-i*11 turn 200+i*14 behind
+    tongue: line 126,-112 142,-110 crimson 4
+    head: blob 92,-88! 90,-114 102,-130 118,-126 142,-118! 124,-113! 136,-102! 114,-102 108,-88! gold shaded
+    horn: leaf 20,8 bone at 102,-126 turn -120
+    eye: oval 2.8 black at 111,-118
+    shield: round-board color mix(red;blue;odd(i)) rim_c gold size .16 x 9 at -56+i*14,-18+4*cos(i*22)-6
+  water
+  oars: oars n 7 gap 16 at -44,-6 len 38
+egyptian-boat : afloat "Egyptian boat"
+  @3d items/ships/egyptian-boat
+  rig: group
+    mast: mast-square n 1 h 140 w 112 sheet linen at 4,-20
+    boom: limb -54,-54 62,-54 walnut 5
+  hull: blob -106,-80! -80,-36 0,-14 80,-36 104,-76! 112,-70! 88,-10 40,18 -40,18 -88,-10 -114,-74! amber shaded
+    mark band: limb -116,-66+i*16 -70,-16+i*13 0,-2+i*11 70,-16+i*13 116,-66+i*16 mix(blue;leaf;i) 7 x 2
+  over: group
+    lotus: leaf 30,18 leaf blunt turn -118 at -106,-72
+    lotus2: leaf 30,18 leaf blunt turn -62 at 106,-70
+    booth: box 36,24 cream at -44,-34 behind
+      mark stripes red 6
+  water
+  steer: paddle size 1.2 turn 16 at -78,-56
+trireme : afloat "Trireme"
+  @3d items/ships/trireme
+  rig: group
+    mast: mast-square n 1 h 132 w 92 sheet linen at 0,-20
+      sail size 1,.7
+  hull: blob -96,-96! -92,-40 -60,-30 60,-30 90,-32! 92,-4! 116,-2! 118,8! 70,18! -70,18! -98,-10 -108,-60 -104,-92! walnut+10
+    mark line: line -110,-26 110,-26 red 6
+    mark low: box 240,16 walnut-10 at 0,14
+  over: group
+    eye: leaf 20,10 white blunt at 72,-15
+    pupil: oval 3.4 black at 82,-15
+  water
+  oars: oars n 12 gap 11 at -58,-14 len 36
+# ---- in the East
+junk : afloat "Junk"
+  @fit 1
+  @3d items/ships/junk
+  rig: group
+    mast: mast-junk h 92 w 50 at -62,-40
+    mast2: mast-junk h 148 w 92 at -2,-26
+    mast3: mast-junk h 104 w 56 at 62,-34
+  hull: hull-wood trim walnut-14
+  over: group
+    rail: limb -98,-66 -56,-56 red 8
+    rudder: box 14,50 walnut-16 at -92,4
+    eye: leaf 20,11 white blunt at 66,-28
+    pupil: oval 3.6 black at 76,-28
+treasure-ship : afloat "Chinese treasure ship"
+  @fit 1
+  @3d items/ships/treasure-ship
+  rig: group
+    mast: mast-junk h 112+30*sin(i*36) w 48 x 6 at -72+i*30,-44
+  hull: blob -98,-72! -40,-46 40,-46 100,-72! 88,0 66,24! -70,24! -86,0 walnut-10 shaded
+    mark line: line -110,-46+i*20 0,-26+i*20 110,-50+i*22 gold 4 x 2
+    mark rail: line -110,-68 -40,-42 40,-42 110,-68 red 8
+  over: group
+    house: box 40,24 red at -84,-82
+    pane: box 7,14 lemon x 4 at -97+i*9,-82 thick 1.2
+    roof: poly -112,-92 -100,-106 -68,-106 -56,-92 teal-14
+    eye: leaf 20,11 white blunt at 68,-32
+    pupil: oval 3.6 black at 78,-32
+sampan : afloat "Sampan"
+  @3d items/ships/sampan
+  crew: boatman cloth blue-10 lower navy down 100 slant 14 at -66,-20 size .5
+    trunk.hat: hat-reed at 1,-58
+  hull: blob -96,-34! -40,-16 40,-18 100,-42! 78,-4 50,14! -72,14! walnut+6
+    mark plank: line -110,-14 0,0 110,-20 walnut-10 2.4
+  hood: blob -16,-14! -18,-46 -6,-54 48,-54 60,-46 58,-16! straw-10 under hull
+    mark bands straw-26 9 .2
+  water
+  oar: limb -55,-42 -76,24 oak 4.5
+  blade: leaf 34,12 oak blunt at -72,10 turn 108
+# ---- paddled, poled, rowed
+canoe : afloat "Canoe"
+  @3d items/ships/birchbark-canoe
+  crew: rower cloth red at 16,-4
+  hull: blob -104,-64! -86,-34 0,-20 86,-34 104,-64! 112,-46 92,-2 50,14 -50,14 -92,-2 -112,-46 cream shaded
+    mark bark: line 0,0 12,0 walnut 2 x 14 at -90+rnd(i)*170,-20+rnd(i+30)*28
+    mark rim: line -106,-62 -84,-30 0,-16 84,-30 106,-62 oak 8
+  paddle: paddle turn 344 at 35,-62
+kayak : afloat "Kayak"
+  @3d items/ships/kayak
+  crew: rower cloth red helm blue at 4,4
+    far-arm: limb -9,-36 -20,-32 -17,-43 cloth 9 over body
+    far-hand: oval 4.2 skin at -17,-46 over far-arm
+  hull: blob -108,-16! -40,-18 40,-18 108,-18! 50,6 -50,8 yellow shaded
+  hole: oval 20,4 black at 0,-17
+  paddle: group at 12,-34 turn 22
+    shaft: line -62,0 62,0 iron 4.4
+    blade: leaf 26,13 blue blunt at 58,0 mirror
+coracle : afloat "Coracle"
+  @3d items/ships/coracle
+  crew: rower cloth leaf hairs rust at -6,-24
+  back: oval 74,14 walnut-20 at 0,-34 under crew
+  hull: blob -74,-34! -40,-22 0,-20 40,-22 74,-34! 66,0 36,20 -36,20 -66,0 walnut
+    mark weave: line -80+i*16,-40 -56+i*16,24 oak-10 2.4 x 10
+    mark weave: line -56+i*16,-40 -80+i*16,24 oak-10 2.4 x 10
+  rim: limb -74,-34 -40,-22 0,-19 40,-22 74,-34 oak 7
+  paddle: paddle turn 330 at 14,-80 size 1.1
+dugout : afloat "Dugout canoe"
+  @3d items/ships/dugout
+  crew: group
+    blade: leaf 44,13 oak blunt at 40,-38
+    shaft: limb -70,-26 44,-38 oak 6
+  hull: blob -96,-28! 0,-22 98,-30! 78,2 50,14! -84,14! walnut shaded
+    mark grain: line -90,-14+i*10 70,-14+i*10 walnut-14 2.4 x 2
+  over: group
+    end: oval 7,19 oak at -94,-8
+rowing-boat : afloat "Rowing boat"
+  @3d items/ships/skiff
+  hull: blob -90,-38! 0,-26 92,-46! 72,2 46,16! -66,16! blue shaded
+    mark plank: line -110,-18+i*13 0,-6+i*12 110,-26+i*14 blue-16 2.4 x 2
+  over: group
+    rim: limb -92,-39 0,-27 94,-47 oak 7
+  water
+  oar: limb -34,-50 26,-6 oak 5.4
+  blade: leaf 36,14 oak blunt turn 38 at 22,-9
+gondola : afloat "Gondola"
+  @3d items/ships/gondola
+  crew: boatman cloth white lower black down 115 slant -14 at -56,-22 size .52
+    trunk.top
+      mark stripe: box 60,5 navy x 5 at 0,-46+i*11
+    trunk.hat: hat-side straw at 1,-58
+  hull: blob -102,-74! -80,-40 -20,-22 50,-26 86,-50 98,-102! 106,-104! 100,-36 60,6 -20,14 -76,-6 black+8 shaded
+  over: group
+    comb: poly 92,-60 88,-112 110,-122 106,-108 100,-104 102,-52 silver
+    tooth: box 9,4 silver x 5 at 107,-96+i*9
+    seat: box 42,15 red round 5 at 22,-30
+    back: box 8,20 gold round 3 at 0,-34
+  water
+  oar: limb -18.4,-35 -7,29 oak 4.7
+  blade: leaf 34,12 oak blunt at -9,16 turn 80
+punt : afloat "Punt"
+  @3d items/ships/punt-ship
+  crew: boatman cloth white lower navy wood straw-14 down 98 slant 9 at -64,-20 size .56
+    trunk.hat: hat-side straw at 1,-58
+  pillow: box 34,12 red round 5 x 2 at 0+i*44,-28 under hull
+  hull: poly -98,-24 98,-24 84,8 -84,8 oak shaded
+    mark line: line -110,-8 110,-8 oak-20 2.4
+  water
+  pole: limb -47,-44 -65,34 straw-14 5
+raft : afloat "Raft"
+  @fit 1
+  rig: group
+    mast: mast-square n 1 h 130 w 84 sheet linen at 0,-20
+    stay: line 0,-124 84,-26 bark 1.8 mirror
+  hull: none
+  log: limb -90,0 88,0 walnut+6 13 x 4 at -6+i*4,-34+i*12
+  end: oval 6.5 pine x 4 at 84+i*4,-34+i*12
+  lash: line 0,-42 6,10 straw 4 x 3 at -60+i*58,0
+  water
+reed-boat : afloat "Reed boat"
+  @3d items/ships/reed-boat
+  crew: boatman cloth red lower slate hairs straw-30 wood walnut down 90 slant -8 at -8,-14 size .56
+  hull: blob -108,-78! -70,-40 0,-24 70,-40 108,-78! 84,-18 40,12 -40,12 -84,-18 straw-12 shaded
+    mark reed: line -110,-70+i*9 -50,-24+i*9 50,-24+i*9 110,-70+i*9 straw-28 2 x 3
+    mark lash: box 7,120 oak-14 x 5 at -60+i*30,-14
+  water
+  pole: limb 24.8,-42 30,34 walnut 5
+outrigger-canoe : afloat "Outrigger canoe"
+  @fit 1
+  @3d items/ships/outrigger-canoe
+  rig: group
+    stay: line -84,-32 -10,-90 bark 2
+    stay: line 84,-32 14,-90 bark 2
+    sail: blob 0,-26! -40,-88 -72,-140! 0,-112 76,-136! 42,-84 sand-14 shaded
+      mark seam: line 0,-26 -44+i*22,-160 sand-34 2 x 5
+    spar: limb 4,-22,8 -36,-84,7 -76,-144,5 walnut
+    spar: limb -4,-22,8 40,-82,7 80,-140,5 walnut
+  crew: rower cloth teal hairs hair_black at 44,-8
+  hull: blob -104,-44! -84,-26 -40,-18 40,-18 86,-28 106,-46! 90,0 56,12 -56,12 -90,0 walnut+6 shaded
+    mark edge: line -110,-32 -50,-10 50,-10 110,-34 red 6
+    mark carving: line -84+i*14,-8 -78+i*14,0 -72+i*14,-8 cream 2 x 13
+  over: group
+    deck: poly -34,-22 30,-22 38,-14 -40,-14 bamboo
+  water
+  arm: limb -34+i*62,-18,7 -30+i*62,2,7 -12+i*62,20,6 oak x 2
+  float: limb -76,20,8 -60,24,12 70,24,12 90,18,7 oak
+  paddle: paddle turn 344 at 63,-66 size .9
+# ---- small sails
+sailing-boat : afloat "Sailing boat"
+  @fit 1
+  rig: group
+    mast: limb 0,-24 0,-150 walnut 5
+    main: blob -4,-144! -46,-92 -72,-38! -4,-38! white
+      mark seam: line -80,-60-i*28 0,-66-i*28 white-20 2 x 3
+    jib: blob 6,-134! 28,-84 80,-34! 6,-38! white
+    flag: flag-long at 0,-148
+  boom: limb -74,-36 0,-34 walnut 4
+  hull: blob -76,-32! 0,-26 86,-38! 66,0 46,10! -66,10! blue shaded
+    mark rail: line -90,-28 0,-22 100,-34 white 4
+  over: group
+    keel: poly -14,8 18,8 12,38 -4,38 blue-14
+yacht : afloat "Yacht"
+  @fit 1
+  rig: group
+    mast: limb 0,-20 0,-154 steel 5
+    main: blob -4,-148! -46,-88 -74,-30! -4,-32! white
+      mark batten: line -80,-50-i*24 -30+i*6,-52-i*24 white-24 2.4 x 4
+    kite: blob 4,-150! 60,-144 94,-94 84,-34! 50,-44 24,-30! red
+      mark band: poly 14+i*26,-160 34+i*28,-160 42+i*30,-20 28+i*28,-20 mix(yellow;blue;i) x 2
+  hull: blob -86,-26! 0,-20 92,-30! 70,2 44,8! -76,8! navy
+    mark line: line -100,-16 0,-10 100,-20 gold 3.4
+  over: group
+    keel: poly -12,6 12,6 6,38 -6,38 navy
+    bulb: oval 16,6 navy at 0,38
+catamaran : afloat "Catamaran"
+  @fit 1
+  rig: group
+    mast: limb 8,-30 8,-160 steel 5
+    main: blob 4,-158! -42,-142! -64,-80 -62,-42! 4,-44! white
+      mark batten: line -80,-62-i*28 10,-66-i*28 white-20 2 x 4
+    jib: blob 12,-140! 30,-86 72,-36! 12,-42! white-6
+    far: blob -40,-36! 104,-42! 90,-20 -40,-20! teal
+    net: poly -76,-14 -40,-34 90,-34 60,-14 sand
+      mark mesh grey-20 16
+    beam: limb -76,-16 -38,-36 steel 6
+    beam: limb 56,-18 88,-36 steel 6
+  hull: blob -96,-18! 0,-16 74,-22! 60,6 -86,10! white
+    mark line: box 240,6 teal at 0,-2
+speedboat : afloat "Speedboat"
+  crew: group
+    motor: box 24,32 black round 5 at -92,-42
+    leg: box 10,34 black at -92,-14
+    seat: box 12,24 navy round 4 at -36,-40
+    man: rower cloth white hairs black at -14,-10
+      no far-arm far-hand
+    glass: poly 8,-32 22,-60 34,-60 42,-34 glass
+  hull: blob -88,-32! 0,-34 104,-54! 70,-12 30,8! -80,12! white shaded
+    mark line: line -100,-18 0,-18 110,-44 red 9
+  over: group
+    foam: blob -112,6! -112,-14 -96,-22 -86,-8 -70,-2 -60,8! white edge water-30
+    foam2: blob 26,8! 40,-6 54,-16 72,-22! 64,-6 72,8! white edge water-30
+  water
+  wake: line -30,0 -14,-3 4,0 20,-3 white 3 x 3 at -60+i*46,14+odd(i)*8
+# ---- engines
+steamship : afloat "Steamship"
+  @fit 1
+  rig: group
+    mast: limb 0,-30 0,-150 walnut 6 at 62,0 mirror
+    boom: limb 58,-40 44,-100 walnut 5 mirror
+    stay: line -96,-40 -62,-148! 62,-148! 96,-44 bark 1.8
+    funnel: funnel-ship color amber h 70 w 19 at -4,-60
+    house: cabin-ship w 66 h 26 n 6 at 0,-36
+    bridge: cabin-ship w 32 h 16 n 3 at 18,-62
+  hull: hull-steel color black+8 h 40
+  over: group
+    port: oval 2.6 cream x 11 at -72+i*14,-22 thick 1
+ocean-liner : afloat "Ocean liner"
+  @fit 1
+  rig: group
+    mast: limb 0,-30 0,-152 walnut 5 at 88,0 mirror
+    stay: line -88,-150 88,-150 bark 1.8
+    funnel: funnel-ship color amber h 46 w 18 x 4 at -44+i*32,-88
+    deck: cabin-ship w 156 h 20 n 15 r 3 at 0,-54
+    deck2: cabin-ship w 116 h 16 n 11 r 3 at -4,-74
+  hull: hull-steel color black+8 h 58
+  over: group
+    port: oval 2.6 sky x 28 at -80+mod(i;14)*12,-40+floor(i/14)*16 thick 1
+cruise-ship : afloat "Cruise ship"
+  @fit 1
+  rig: group
+    funnel: funnel-ship color blue top white h 34 w 26 at -54,-134
+    deck: cabin-ship w 176-i*12 h 21 n 17-i r 4 pane sky-14 x 5 at -4-i*3,-34-i*21
+  hull: hull-steel color white low blue-14 h 36
+  over: group
+    port: oval 2.6 navy x 14 at -78+i*12,-18 thick 1
+    boat: box 17,8 orange round 4 x 7 at -66+i*22,-38
+ferry : afloat "Ferry"
+  rig: group
+    funnel: funnel-ship color teal top white h 36 w 22 at -48,-94
+    deck2: cabin-ship w 108 h 20 n 8 at -14,-74
+    deck: cabin-ship w 150 h 22 n 11 at -8,-54
+    bridge: cabin-ship w 36 h 16 n 3 at 38,-76
+  hull: hull-steel color white low navy h 54
+    shape
+      mark line: box 240,9 teal at 0,-3
+  over: group
+    door: box 142,34 slate-10 round 5 at -8,-27
+    car: motorcar size .23 color pick(i;red;amber;blue) x 3 at -53+i*45,-13
+container-ship : afloat "Container ship"
+  @3d items/modern/sea/container-ship
+  rig: group
+    box: box 15,12 mix(mix(red;amber;rnd(i));blue;rnd(i+40)*1.2-.2) x 32 at -40+mod(i;8)*16,-40-floor(i/8)*12 thick 1.4
+    house: cabin-ship w 28 h 78 n 2 at -72,-36
+    funnel: funnel-ship h 26 w 13 at -92,-62
+  hull: hull-steel h 38
+tanker : afloat "Oil tanker"
+  rig: group
+    house: cabin-ship w 28 h 60 n 2 at -66,-30
+    funnel: funnel-ship h 24 w 15 color red at -90,-34
+    pipe: line -46,-42 78,-42 grey 4
+    post: line 0,-44 0,-32 grey 2.4 x 8 step 16,0 at -36,0
+    crane: line 16,-34 16,-66! 44,-52 amber 5
+    dome: oval 8,5 silver x 2 at -14+i*70,-39
+  hull: hull-steel color slate-14 h 32
+barge : afloat "Barge"
+  @3d items/ships/barge
+  rig: group
+    heap: blob -28,0! -12,-20 0,-28 12,-20 28,0! sand-14 x 3 at -24+i*44,-34
+    house: cabin-ship w 38 h 42 n 1 r 11 at -76,-32
+    mast: line -76,-74 -76,-96 grey 3.4
+  hull: hull-steel color navy-10 h 30
+    shape
+      mark line: box 240,4 amber at 0,-20
+  over: group
+    tyre: ring 7,3 black x 3 at -40+i*56,-10
+fishing-boat : afloat "Fishing boat"
+  @3d items/ships/fishing-boat
+  rig: group
+    gantry: limb -78,-32 -72,-94 -50,-94 -44,-32 orange 7
+    mast: limb -10,-32 -10,-126 steel 5
+    boom: limb -58,-92 -10,-120 42,-92 orange 5
+    net: blob -52,-34! -50,-56 -30,-58 -22,-34! leaf-10
+      mark checks leaf-26 6
+    house: cabin-ship w 50 h 48 n 2 r 8 at 36,-34
+    ring: ring 6,3 red at 22,-46
+  hull: blob -92,-40! 0,-32 104,-58! 80,2 62,22! -84,22! blue shaded
+    mark rail: line -110,-36 0,-28 110,-54 white 4
+    mark boot: box 240,24 red at 0,16
+tugboat : afloat "Tugboat"
+  rig: group
+    funnel: funnel-ship color black top red h 66 w 20 at -26,-46
+    house: cabin-ship w 92 h 22 n 5 at 0,-32
+    bridge: cabin-ship w 48 h 36 n 3 r 6 at 26,-54
+    mast: line 26,-92 26,-122 grey 3.4
+    lamp: oval 4 amber at 26,-122
+  hull: blob -92,-34! 0,-28 92,-44! 82,0 64,16! -74,16! red shaded
+  over: group
+    rail: limb -92,-36 0,-29 92,-46 black 10
+    tyre: ring 9,4 black x 4 at -56+i*36,-12
+    nose: box 14,34 black round 5 at 90,-26
+narrowboat : afloat "Narrowboat"
+  rig: group
+    pipe: limb 56,-44 56,-72 black 8
+    pot: poly -7,-12 7,-12 4,0 -4,0 rust x 3 at -34+i*30,-50
+    flower: oval 6 red x 3 at -34+i*30,-66
+    house: box 148,34 leaf-24 round 2 at -6,-32
+    roof: box 156,6 red at -6,-50
+    panel: box 26,20 red round 2 at -34+i*50,-34 x 2
+    pane: oval 7 glass edge gold thick 2.4 x 4 at -62+i*17+floor(i/2)*66,-34
+    tiller: limb -92,-22 -94,-50 -82,-54 gold 5
+  hull: blob -100,-20! 60,-20 106,-28! 88,4 70,10! -92,10! black+8
+    mark line: line -110,-14 60,-14 110,-22 red 4
+paddle-steamer : afloat "Paddle steamer"
+  @fit 1
+  rig: group
+    stack: limb -26,-60 -26,-148 black 12 flat x 2 step 42,0
+    crown: poly 7,0 10,-10 both black teeth 2,4 at -26,-148 x 2 step 42,0
+    deck: cabin-ship w 158 h 26 n 11 at 0,-28
+    deck2: cabin-ship w 124 h 22 n 9 at 0,-54
+    bridge: cabin-ship w 30 h 18 n 2 at 4,-76
+  hull: hull-steel color white low blue h 28
+  over: group
+    wheel: oval 34 none edge crimson-10 thick 5 at 0,-14
+    box: sector 36 180 180 white at 0,-14
+    ray: line 0,-8 0,-33 red 5 x 7 turn (i-3)*26 at 0,-14
+    hub: oval 7 gold at 0,-14
+hovercraft : afloat "Hovercraft"
+  rig: group
+    fan: box 20,66 grey round 9 x 2 at -76+i*20,-70
+    fan2: box 8,52 iron round 4 x 2 at -76+i*20,-70
+    fin: box 9,46 red at -94,-74
+    cabin: blob -46,-34! -46,-76! 52,-76! 74,-60 92,-34! white
+    pane: box 14,14 glass round 2 x 5 at -32+i*17,-60
+    window: poly 56,-68 68,-60 78,-48 56,-48 glass
+  hull: box 200,18 white round 3 at 0,-32
+    mark line: box 240,6 red at 0,2
+  over: group
+    skirt: blob -100,-22! 98,-22! 104,-6 98,8! -96,8! -104,-6 black
+      mark fold: line -90+i*13,-22 -90+i*13,10 black+24 2.4 x 15
+  water
+  spray: blob -15,10! -9,-2 0,-14 9,-2 15,10! white edge water-30 x 4 at -84+i*56,-1
+# ---- of war, and under water
+battleship : afloat "Battleship"
+  rig: group
+    mast: line 14,-120 14,-146 iron 4
+    mast2: line 6,-134 22,-134 iron 3
+    tower: poly 0,-66 4,-120 26,-120 30,-66 steel-14
+    funnel: funnel-ship color steel-20 h 42 w 17 at -20,-62
+    house: box 62,30 steel-20 round 2 at 4,-52
+    port: oval 2.4 cream x 6 at -18+i*9,-54 thick 1
+    turret: group at 54,-42 mirror
+      gun: line 6,-10-i*7 46,-10-i*7 steel-24 5 x 2
+      house: poly -16,0 -12,-22 8,-22 14,0 steel-10
+  hull: hull-steel color steel-6 h 38
+aircraft-carrier : afloat "Aircraft carrier"
+  rig: group
+    tower: poly 28,-52 30,-100 58,-100 62,-52 steel-14
+    pane: box 24,6 sky at 44,-92
+    mast: line 44,-100 44,-130 iron 4
+    radar: line 32,-120 56,-124 iron 4
+    dish: box 14,8 silver at 44,-108
+    plane: jet size .19 color steel+12 trim iron gear 0 x 3 at -80+i*42+floor(i/2)*78,-64
+  hull: poly -98,-52 106,-56 80,20 -80,20 steel-6 shaded
+    mark boot: box 240,24 red at 0,16
+    mark bay: box 24,12 black x 3 at -58+i*32,-34
+  over: group
+    deck: poly -106,-56 110,-62 104,-48 -100,-44 steel-24
+submarine : afloat "Submarine"
+  hull: blob -104,4 -60,-14 20,-20 80,-16 104,4 84,24 20,28 -60,22 slate-14 shaded
+  rig: group
+    fin: poly -88,-2 -100,-28 -86,-28 -66,-2 slate-14
+    mast: line 24,-56 24,-76 black 4.4 x 2 step 9,0
+    plane: box 56,5 slate-20 at 28,-40
+    tower: blob 6,-14! 10,-54 20,-60 40,-60 48,-50 52,-14! slate-14
+early-submarine : afloat "Early submarine"
+  rig: group
+    tower: blob -10,-32! -10,-58 8,-68 26,-58 26,-32! brass
+    port: oval 5 glass x 2 at 0+i*16,-52
+  hull: blob -76,-10 -50,-32 20,-36 70,-20 104,-2! 70,14 0,24 -56,18 walnut+6 shaded
+    mark seam: line -110,-8 110,-8 walnut-20 2.4
+    mark rivet: oval 1.8 cream x 32 at -72+mod(i;16)*11,-14+floor(i/16)*12 edge none
+  over: group
+    fin: poly -72,-14 -98,-38 -86,-42 -60,-20 walnut-10 behind
+    screw: leaf 20,9 brass blunt turn 90+i*180 at -90,-4 x 2
+    shaft: line -92,-4 -72,-4 iron 5
+# ---- parts and marks
+anchor : group "Anchor"
+  @3d items/components/anchor
+  @stand
+  rope: limb 6,-148 36,-152 46,-128 34,-112 66,-104 straw-10 5
+  stock: limb -56,-112 56,-112 iron 9
+  knob: oval 7 iron at 58,-112 mirror
+  shank: limb 0,-128,9 0,-14,13 iron
+  arm: limb 0,-10,13 40,-20,10 68,-50,8 iron mirror
+  fluke: poly 78,-66 88,-34 56,-40 iron mirror
+  ring: ring 14,8 iron at 0,-138
+  foot: oval 9 iron at 0,-10
+buoy : afloat "Buoy"
+  @fit 1
+  hull: poly -52,-30 52,-30 40,14 -40,14 red round 4 shaded
+    mark band: box 200,10 white at 0,-14
+  rig: group
+    leg: limb -34,-30 -18,-106 red 7 mirror
+    cross: line -28,-44-i*32 22,-72-i*28 red-10 4 x 2 mirror
+    deck: box 46,7 red at 0,-110
+    lamp: box 16,18 lemon at 0,-122
+    cap: poly -14,-131 0,-154 14,-131 red
+ships-wheel : group "Ship's wheel"
+  @stand
+  wheel: ship-wheel color oak-8 size 2.1 at 0,-110
+    inner: ring 27,25 brass edge none

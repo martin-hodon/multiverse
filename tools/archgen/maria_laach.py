@@ -9,9 +9,9 @@
 # RHENISH HELM (helm.js) -- a gable on every side and rhombi between them, nothing chosen but the gables' pitch.
 #   The west front faces +z. Numbers are worked here and written as numbers.
 import os, json, math
+from kit import parts_build, write_json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 comp = lambda use, params, at, **kw: {"type": "component", "use": use, "params": params, "at": at, **kw}
 Q = math.pi / 2
 C8 = math.cos(math.pi / 8)
@@ -279,7 +279,7 @@ doc = {"name": "Maria Laach Abbey",
        "_about": "MARIA LAACH ABBEY CHURCH (1093-1216) on the Laacher See: Rhenish Romanesque, a double-choir basilica with SIX TOWERS, in buff tuff with dark basalt dressings. The nave is the `basilica` definition under groin vaults over oblong bays, the Lombard band -- lesenes and arched corbel tables -- on every wall; the EAST end the crossing under an octagonal tower on a square stage, the transept arms with their apsidioles and rising friezes up their gables, the choir bay, the apse with its dwarf gallery, and the two slender square towers flanking it; the WEST end the westwork, a bay under the great square tower, the west apse, and the two ROUND STAIR TOWERS from the aisles up to the tower's floor; before it the PARADISE, open arcades round a court. Every tower wears a RHENISH HELM (helm.js).",
        "params": {"detail": 4}, "base": {"height": 0.5, "steps": 3, "stepOut": 0.5, "margin": 3}, "railing": {"type": "stone"},
        "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/maria-laach.json"), "w").write(json.dumps(doc, indent=2) + "\n")
+write_json("assets/architecture/maria-laach.json", doc, indent=2)
 
 # ---------------------------------------------------------------- the component: an apse with a dwarf gallery
 HALF16 = [0, 1, 2, 3, 12, 13, 14, 15]
@@ -316,4 +316,4 @@ GALLERY_APSE = {
                  "_about": "the apse's space up to the dwarf gallery's floor (the gallery is the open air's)"}
   }
 }
-open(os.path.join(ROOT, "assets/architecture/components/gallery-apse.json"), "w").write(json.dumps(GALLERY_APSE, indent=2) + "\n")
+write_json("assets/architecture/components/gallery-apse.json", GALLERY_APSE, indent=2)

@@ -15,13 +15,13 @@
 #   ESTIMATED (from photographs): the storey heights, the cornice at 24.6m, the bay of 5.5m, windows, piers, pinnacles,
 #   dormer gables, the arcade's depth, the drum's and the dome's detail, the porch and the stair.
 import os, sys, json, math
+from kit import parts_build, write_json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from neogothic import (Rect, facade_block, turret, gothic_tower, flyer_ring, gothic_dome, arcade, great_gable, risalit, STOREYS,
                        POINTED, ROUND, r4, Q, MIRROR)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 comp = lambda use, params, at, **kw: {"type": "component", "use": use, "params": params, "at": at, **kw}
 
 H = 24.6                                   # the ranges' cornice
@@ -210,7 +210,7 @@ doc = {"name": "Hungarian Parliament",
        "_about": "THE HUNGARIAN PARLIAMENT, Budapest (Imre Steindl, 1885-1904, Gothic Revival), 268m along the Danube, on its OSM plan, from the Gothic Revival library (tools/archgen/neogothic.py): the long RANGES of three storeys in bays between buttress-piers, each pier rising through the openwork cresting to a pinnacle and every bay crowned by a stone dormer gable under its own red roof; the ARCADE along the river; the sixteen-sided DOME (96m) ringed by flying buttresses and pinnacles -- the traceried drum under its gables, the band of small windows, the ribbed pointed dome, the lantern and its spire; the two CHAMBERS rising over the ranges under steep roofs, copper-spired turrets on their corners; the END PAVILIONS with their turrets and great gables; the river centre's seven gables between its two openwork towers; the land wing with the stair hall and its towers; the LAND FRONT on Kossuth Square with the frontispiece, the porch of three arches under the great gable and the broad stair; all on the plinth of the river terrace. +z is the river.",
        "params": {"detail": 4}, "base": {"height": BASE_H, "steps": 5, "stepOut": 0.4, "margin": 3, "plan": {"points": BP}}, "railing": {"type": "stone"},
        "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/parliament.json"), "w").write(json.dumps(doc, indent=2) + "\n")
+write_json("assets/architecture/parliament.json", doc, indent=2)
 
 # ---- the finish (by the photographs): white limestone; the roofs and the dome in dark maroon patterned tile (roofs/patterned
 # tile: the lozenges of Budapest's glazed roofs), the dome's ribs, its lantern and spire and the turrets' spires dark lead,
@@ -234,5 +234,5 @@ fin = {"name": "Hungarian Parliament", "building": "architecture/parliament",
            {"surface": "floor", "pattern": "floors/flagstones", "palette": "limestone"},
            {"surface": "wall", "side": "in", "pattern": "painted/faux marble", "palette": "baroque"},
            {"surface": "wall", "pattern": "stone/ashlar fine", "palette": "limestone"}]}
-open(os.path.join(ROOT, "assets/finishes/parliament.json"), "w").write(json.dumps(fin, indent=2) + "\n")
+write_json("assets/finishes/parliament.json", fin, indent=2)
 print(len(parts), "parts")

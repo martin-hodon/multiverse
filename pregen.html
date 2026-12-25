@@ -63,7 +63,7 @@ const PARTS = {
     const t = performance.now(), { ASSETS } = await import("./catalogue.js"), B = await import("./butterflies.js");
     const shapes = ASSETS.get("butterflies/shapes")?.shapes ?? {};
     let n = 0;
-    for (const [p, d] of ASSETS) if (p.startsWith("butterflies/") && d.kind === "butterfly") { try { B.speciesAtlas(B.resolveSpecies(d, shapes)); n++; } catch (e) { log(`${p}: FAILED ${e.message}`); } }
+    for (const [p, d] of ASSETS.under("butterflies/")) if (d.kind === "butterfly") { try { B.speciesAtlas(B.resolveSpecies(d, shapes)); n++; } catch (e) { log(`${p}: FAILED ${e.message}`); } }
     log(`wings: ${n} species in ${ms(t)}`);
   },
   // THE FACES: people drawn at random as the world draws them -- every style of dress, every kind, many seeds -- and the

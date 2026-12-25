@@ -72,7 +72,9 @@ for i, x in enumerate(TX):
     p = [x, ty(x), 0]
     parts.append({"id": f"caud{i + 1}", "parent": prev, "shape": "tube", "size": tube([0, 0, 0], [xe - x, ty(xe) - ty(x), 0], tr(x), tr(xe)),
                   "pos": sub(p, at), "color": "@back",
-                  "anim": {"axis": "y", "deg": [11, 13, 15, 17][i], "speed": .9, "phase": round(PI + .75 * (i + 1), 3), "amp": True}})
+                  # (2026-12-19 motion review: [11, 13, 15, 17] -> [11, 11, 9, 7] -- swinging most at the tip, the 3.6 cm last
+                  #  segment kinked off the rest at its root like a hook)
+                  "anim": {"axis": "y", "deg": [11, 11, 9, 7][i], "speed": .9, "phase": round(PI + .75 * (i + 1), 3), "amp": True}})
     prev = f"caud{i + 1}"; at = p
 for S_, sz in (("L", 1), ("R", -1)):
     z = lambda v: [v[0], v[1], v[2] * sz]

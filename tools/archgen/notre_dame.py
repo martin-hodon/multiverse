@@ -3,12 +3,12 @@
 # roofs all worked out from the plan -- and round it the west front in three tiers with its two towers and a
 # `domed-tower` flèche on the crossing.
 import os, json, math
+from kit import parts_build, write_json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 def gothic(file, name, about, P, spire=None, fleche=True, frontTiers=None, kings=False, more=None):
   """`more(add, P, A)`: a church's own parts besides (Regensburg's porch and Eselsturm), added before the file is written;
   A: the anchors of the layout, as expressions (side, towerZ, towerTop, front, bodyW, zCross, crossW)"""
-  parts = {}; build = []
-  def add(n, d): parts[n] = d; build.append(n)
+  parts, build, add = parts_build()
   return _gothic(file, name, about, P, spire, fleche, parts, build, add, kings, more)
 
 NOTRE_DAME = {"detail": 4, "bays": 9, "bayLen": 6.6, "naveW": 12.5, "aisleW": 10.5, "pierT": 1.4, "aisleT": 1.4,
@@ -207,6 +207,6 @@ def _gothic(file, name, about, P, spire, fleche, parts, build, add, kings=False,
   if more: more(add, P, {"side": f"({side})", "towerZ": "naveL / 2 + 3 - towerD / 2", "towerTop": "frontH + towerH", "front": "naveL / 2 + 3",
                          "bodyW": "bodyW", "zCross": "zCross", "crossW": "naveL / 2 - crossA * bayLen"})
   doc = {"name": name, "_about": about, "params": P, "base": {"height": 0.9, "steps": 3, "stepOut": 0.6, "margin": 4}, "railing": {"type": "stone"}, "build": build, "parts": parts}
-  open(os.path.join(ROOT, f"assets/architecture/{file}.json"), "w").write(json.dumps(doc, indent=2) + "\n")
+  write_json(f"assets/architecture/{file}.json", doc, indent=2)
 
 if __name__ == "__main__": gothic("notre-dame", "Notre-Dame de Paris", "NOTRE-DAME DE PARIS, the Gothic cathedral as its structure: the `basilica` part lays out the arcade and the aisle wall as two lines down the nave and round the five-sided apse, stands a compound pier at every node, vaults every bay -- nave, crossing, transept arms, aisles, the trapezoids of the ambulatory and the apse's fan -- on ribs springing from vaulting shafts, and props the high vault with a flying buttress and pinnacle at every node of the aisle wall, round the chevet as down the flanks; the west front in three TIERS (three portals, the great rose between lancets, the gallery) under its two flat-topped towers; the transept's ends with their roses over portals; and on the crossing the flèche, the `domed-tower` component with a 28m tent; across the west front above the portals, the Gallery of Kings: twenty-eight limestone kings of Judah on their ledge under a canopy.", NOTRE_DAME, kings=True)

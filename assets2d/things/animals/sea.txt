@@ -1,0 +1,650 @@
+# THE SEA AND RIVERS. Kinds: parts/animal.txt (fish), parts/beasts.txt (whale, shark, seal, shells ...)
+
+# ================================================ WHALES AND SEA COWS ================================================
+blue-whale : whale "Blue whale"
+  @3d creatures/sea/blue-whale
+  coat mix(slate;sky;.3)  belly coat+16  len 164  deep 40
+  dorsal: leaf 12,8 fins at -52,-9 turn 206 behind
+  mark mottle: dapples coat+16 30 2.4 wide 130 high 24 cx 0 cy -6 on body
+  mark groove: line 90,8+i*4 0,8+i*4 coat-12 1.3 x 4 on body
+humpback : whale "Humpback whale"
+  @3d creatures/sea/humpback
+  coat mix(navy;black;.5)+4  belly porcelain  len 146  deep 50
+  dorsal: leaf 14,9 fins at -36,-12 turn 206 behind
+  mark groove: line 80,14+i*4 -10,12+i*4 grey 1.3 x 4 on body
+  bump: oval 2 coat+16 x 6 at 44+i*5,-15+i*2.6
+  flipper: leaf 62,16 porcelain at 24,14 turn 122 blunt
+sperm-whale : whale "Sperm whale"
+  @3d creatures/sea/sperm-whale
+  coat slate-22  belly none  len 150
+  body 74,-22 78,-10 75,12! 60,20 30,24 -20,16 -76,4 -76,-6 -30,-16 20,-26 60,-27
+  hump: oval 4,3 fins x 6 at -20-i*7,-18+i*1.8 behind
+  jaw: limb 30,16,8 50,18,6 68,15,3 coat+14 behind by 0,4
+  mouth: line 72,14 50,19 28,14 coat-24 1.8
+  mark wrinkle: line 0,0 -14,2 coat-14 1.6 x 9 at 10-mod(i*17;60),-10+mod(i*7;20) on body
+  eye at 30,6
+beluga : whale "Beluga whale"
+  @3d creatures/sea/beluga
+  coat porcelain  belly none  fins porcelain-6  len 130  deep 48
+  body 63,8 62,-6 54,-16! 44,-24 14,-26 -26,-16 -66,-5 -66,3 -26,14 20,24 50,22
+  mouth: line 63,6 54,11 48,8 grey-20 1.8
+narwhal : whale "Narwhal"
+  @3d creatures/sea/narwhal
+  coat grey+10  belly porcelain  len 128  deep 48
+  body 62,6 58,-14 40,-24 10,-25 -26,-16 -64,-5 -64,3 -26,14 20,24 50,20
+  tusk: limb 58,-2,5 124,-26,1 ivory behind
+    mark twist: line -3,-4 3,4 ivory-34 1.4 x 14 at 60+i*4.6,-2-i*1.7
+  mark spots: dapples slate-20 50 2.4 wide 124 high 34 cx 0 cy -14 on body
+orca : dolphin-like "Orca"
+  @3d creatures/sea/orca
+  coat black-4  belly white  fins black-4  deep 52
+  dorsal: blob 14,4! 6,-22 -4,-46! -10,-14 -14,4! fins at 6,-20 behind
+  mark eye-patch: oval 9,5 white at 46,-10 turn -14 on body
+  mark saddle: oval 11,5 grey at -16,-18 turn 20 on body
+  eye at 44,-3 ring black+20
+  flipper size 1.2
+porpoise : dolphin-like "Harbour porpoise"
+  @3d creatures/sea/porpoise
+  coat slate-4  belly porcelain-4  len 112  deep 46
+  dorsal: blob 14,3! 0,-16! -14,3! fins at -4,-18 behind
+dolphin : dolphin-like "Bottlenose dolphin"
+  @3d creatures/sea/dolphin
+  belly porcelain-6
+  beak: limb 0,0,13 14,0,9 24,1,7 coat at 58,2 under body
+    mark lip: limb 0,6,8 26,6,6 belly
+  mouth: line 82,3 62,5 54,2 coat-34 1.8
+river-dolphin : dolphin-like "Amazon river dolphin"
+  @3d creatures/sea/river-dolphin
+  coat flesh+22  belly flesh+40  deep 46
+  dorsal: blob 26,3! 4,-9 -18,-6 -26,4! fins at -4,-18 behind
+  beak: limb 0,0,11 20,2,7 40,2,5 coat at 56,2 under body
+    mark lip: limb 0,5,6 40,6,5 belly
+  mouth: line 95,5 66,6 54,3 coat-34 1.8
+  flipper size 1.3
+basilosaurus : eel-like "Basilosaurus"
+  @note the early whale: eel-long, toothed jaws, tiny hind legs
+  @3d creatures/sea/basilosaurus
+  coat slate-4  belly dun+30  iris black
+  no fin
+  fluke: blob 6,-3! -10,-12 -22,-20! -16,0 -26,12! -10,8 6,5! coat-8 at -88,22 behind turn -20
+  body: limb -92,20,7 -54,4,24 -8,14,38 36,-2,38 58,-10,28 coat
+    mark belly: limb -92,28,8 -54,15,14 -8,32,24 36,17,22 64,6,14 belly
+  head: dino-head at 60,-14 r 12 long 40 snout 9 drop 4 fangs 8 iris black eyer 2.6 under eye
+  no mouth eye
+  flipper: leaf 26,14 coat-10 at 40,2 turn 124 blunt
+  hind-leg: leaf 14,6 coat-10 at -48,2 turn 116
+manatee : whale "Manatee"
+  @3d creatures/sea/manatee
+  coat taupe+4  belly none  fins coat-10  len 130  deep 58
+  fluke: blob 6,-8! -14,-18 -34,-14 -40,2 -34,18 -14,20 6,10! fins
+  body 68,6 60,-16 40,-22 10,-30 -30,-22 -64,-9 -64,7 -30,20 14,28 48,22 62,20
+  muzzle: oval 11,12 coat-8 at 62,8
+    mark bristle: oval 1.1 coat-40 x 8 at -4+mod(i;3)*4,-4+floor(i/3)*4
+  mark wrinkle: line 0,0 -12,2 coat-14 1.6 x 10 at 36-mod(i*17;80),-12+mod(i*7;22) on body
+  mouth: line 72,16 62,16 coat-34 1.8
+  eye at 46,-6
+steller-sea-cow : whale "Steller's sea cow"
+  @note extinct; reconstructed from the 1741 accounts and skeletons
+  @3d creatures/sea/steller-sea-cow
+  coat umber-10  belly none  len 140  deep 72
+  body 66,-4 54,-18 26,-36 -10,-34 -44,-18 -70,-6 -70,4 -40,20 0,34 34,30 56,16 66,10
+  mark bark: line 0,0 -10,3 -18,1 coat-16 1.8 x 26 at 44-mod(i*31;100),-26+mod(i*13;52) on body
+  muzzle: oval 10,12 coat+20 at 64,6
+    mark bristle: line 0,-6 0,10 ivory-10 1.4 x 5 at -6+i*3,0
+  mouth: none
+  eye at 52,-10
+  flipper at 34,24 size .8
+# ================================================ SEALS ================================================
+seal : pinniped "Harbour seal"
+  @3d creatures/sea/seal
+  mark spots: dapples slate-30 40 2 wide 130 high 30 cx 0 cy -8 on skin
+sea-lion : pinniped "California sea lion"
+  @3d creatures/sea/sea-lion
+  coat brown-20  belly none
+  hind-flipper at -60,16
+  trunk -62,14,20 -34,4,36 6,-4,42 26,-22,38
+  neck 20,-16,38 36,-54,22 44,-78,18
+  head r 11 long 20 snout 9 turn -8
+    ear: leaf 9,5 coat-10 at -4,-3 turn 160
+  flipper at 26,-6 size 1.2 turn 96
+walrus : pinniped "Walrus"
+  @3d creatures/sea/walrus
+  coat mix(rust;flesh;.5)-4  belly none
+  trunk -66,8,28 -36,-8,64 8,-16,76 36,-24,62
+  neck 28,-32,58 48,-52,40
+  head r 17 long 13 snout 20 drop 8  nose umber
+    muzzle: oval 11,11 coat+22 at 17,9
+      mark bristle: oval 1 umber x 9 at -4+mod(i;3)*4,-4+floor(i/3)*4
+    whiskers: none
+  tusk: limb 0,0,7 2,18,6 0,44,1.6 ivory x 2 at 60+i*9,-34
+  mark wrinkle: line 0,0 -12,3 coat-16 1.8 x 12 at 36-mod(i;4)*26+floor(i/4)*8,-26+floor(i/4)*16+odd(i)*6 on skin
+  flipper at 30,6 size 1.1
+# ================================================ SHARKS, SEA MONSTERS OF OLD ================================================
+shark : shark-like "Great white shark"
+  @3d creatures/sea/shark
+megalodon : shark-like "Megalodon"
+  @note restored as a giant great white-like shark
+  @3d creatures/sea/megalodon
+  coat slate-10  deep 66
+  mouth size 1.5 by 2,-2
+  back-fin size 1.2
+  side-fin size 1.2
+dunkleosteus : shark-like "Dunkleosteus"
+  @note the armoured head plates of the fossils; the body behind them shark-like (soft parts not preserved)
+  @3d creatures/sea/dunkleosteus
+  coat mix(slate;olive;.4)-10  deep 62  len 130
+  no mouth gill eye
+  jaw: blob 20,14! 50,18 66,14! 60,30 30,34 14,26! dun-26
+    mark gape: blob 40,12 70,8 70,22 48,24 meat-30
+  mask: blob 10,-34! 34,-34 58,-22 68,-2 64,14! 44,12 30,20 26,34! 12,33! dun-18
+    mark seam: line 24,-40 28,-10 16,30 dun-40 2
+    mark seam: line 28,-10 64,-6 dun-40 2
+  fang: poly -4,-2 4,-2 1,12 ivory x 2 at 58-i*10,13
+  eye: eye-wide 5 at 50,-10 iris amber ring dun-40
+ichthyosaur : shark-like "Ichthyosaur"
+  @3d creatures/sea/ichthyosaur
+  coat slate-10  len 118  deep 48
+  no gill second-fin mouth anal-fin
+  belly-fin: leaf 20,10 fins at -30,12 turn 116 behind
+  tail: tuna-tail at -56,0
+  snout: limb 0,0,15 22,3,8 46,5,2 coat at 48,0 behind
+  mouth: line 92,6 62,5 48,6 coat-34 1.8
+  tooth: poly -1.6,0 1.6,0 0,4 ivory x 8 at 88-i*4,5 thick .8
+  eye: eye-wide 6 at 44,-5 iris amber ring coat-20
+mosasaurus : sea-reptile "Mosasaurus"
+  @3d creatures/sea/mosasaurus
+  mark belly: blob 90,4 40,6 0,10 -50,8 -110,14 -60,50 50,40 mix(dun;cream;.7)
+  trunk -36,0,40 0,-4,52 34,-3,42
+  tail: limb -30,0,32 -70,2,18 -104,4,8 coat
+  tail-fin: blob 6,-4! -12,-16 -26,-26! -20,-2 -34,22! -12,12 6,6! fins at -98,4 behind
+  neck 30,-4,34 54,-6,24
+  head r 13 long 46 snout 10 drop 4 fangs 9
+plesiosaurus : sea-reptile "Plesiosaurus"
+  @3d creatures/sea/plesiosaurus
+  neck 30,-8,46 62,-24,22 88,-62,14 112,-104,11
+  head r 10 long 24 snout 7 drop 3
+pliosaur : sea-reptile "Pliosaur"
+  @3d creatures/sea/pliosaur
+  mark belly: blob 90,6 40,8 0,12 -50,8 -110,14 -60,50 50,40 mix(dun;cream;.7)
+  trunk -36,0,46 0,-5,66 38,-3,52
+  neck 32,-4,48 60,-6,34
+  head r 17 long 66 snout 13 drop 5 fangs 9 eyer 4
+# ================================================ FRESHWATER AND SEA FISH ================================================
+fish : river-fish "Fish"
+  @3d creatures/sea/fish
+  coat mix(steel;teal;.3)  belly silver  fins red+6
+  mark scale: scales coat-18 6 12 1.2 on body
+  eye ring red
+anchovy : river-fish "Anchovy"
+  @3d creatures/sea/anchovy
+  coat teal-20  belly silver+30  fins steel  len 134  deep 32
+  mark back-line: limb -70,-4,3 0,-5,4 60,-3,3 sky on body
+  mouth: line 64,3 48,9 coat-45 1.8
+  eye r 5
+herring : river-fish "Herring"
+  @3d creatures/sea/herring
+  coat steel+6  belly silver+30  len 128  deep 38
+  mark back: blob -70,-30 70,-30 60,-6 0,-9 -66,-4 slate on body
+  mark scale: scales steel-8 6 14 1.1 on body
+sprat : river-fish "Sprat"
+  @3d creatures/sea/sprat
+  coat teal-6  belly silver+30  fins steel  len 106  deep 38
+  mark keel: line -40+i*8,17 -36+i*8,21 steel-30 2 x 9 on body
+  eye r 5.4
+carp : river-fish "Carp"
+  @3d creatures/sea/carp
+  coat mix(olive;taupe;.35)+4  belly tawny+20  fins mix(olive;brown;.5)  len 120  deep 60
+  back-fin wide 58 high 18
+  mark scale: scales olive-22 7 11 1.4 on body
+  barbel: barbels coat olive at 58,10 len 8
+barbel : river-fish "Barbel"
+  @3d creatures/sea/barbel
+  coat mix(olive;taupe;.35)-4  belly cream  fins rust-6  len 136  deep 42
+  back-fin fins olive-14
+  tail fins olive-14
+  mark scale: scales olive-24 6 15 1.2 on body
+  barbel: barbels coat tan n 3 len 14 at 64,8
+trout : trout-like "Brown trout"
+  @3d creatures/sea/trout
+  coat mix(olive;taupe;.35)-16  belly cream  fins brown  deep 42
+  mark spots: dapples umber-10 26 2 wide 110 high 20 cx 0 cy -10 on body
+  mark red-spots: oval 2.6 red x 6 at -44+i*15,odd(i)*5-1 edge white thick 1.4 on body
+huchen : trout-like "Huchen"
+  @3d creatures/sea/huchen
+  coat mix(rust;taupe;.5)  belly mix(rust;cream;.6)  fins brown  len 144  deep 36
+  mark spots: dapples umber-14 34 1.7 wide 124 high 22 cx 0 cy -6 on body
+grayling : trout-like "Grayling"
+  @3d creatures/sea/grayling
+  coat slate+4  belly silver+20  fins mix(slate;purple;.4)
+  back-fin: fin-soft fins purple wide 48 high 34 n 9 at 0,-15 behind
+    mark dot: oval 2.4 red x 6 at -14+mod(i;3)*12,-10-floor(i/3)*12
+  mark spots: dapples black 9 1.6 wide 40 high 16 cx 30 cy -6 on body
+cod : river-fish "Atlantic cod"
+  @3d creatures/sea/cod
+  coat mix(olive;taupe;.35)+4  belly cream  fins olive-10  len 128  deep 44
+  tail fork 0
+  back-fin wide 24 high 17 x 3 at 34-i*32,-20+i*4
+  anal-fin wide 22 high 14 x 2 at -10-i*28,17-i*4
+  belly-fin at 26,18
+  mark mottle: dapples olive-20 26 2.6 wide 120 high 24 cx 0 cy -8 on body
+  mark side-line: line 40,-6 10,-9 -10,-2 -64,-1 cream 2.6 on body
+  barbel: barbels coat olive n 1 len 9 at 54,14
+mackerel : river-fish "Atlantic mackerel"
+  @3d creatures/sea/mackerel
+  coat teal-4  belly silver+30  fins teal-24  len 138  deep 38
+  mark waves: limb 0,-24,3 -4,-14,4 2,-8,3 -2,-1,1.4 teal-46 x 14 at 46-i*8.6,2 edge none on body
+  back-fin: fin-soft wide 22 high 17 spiny 1 n 5 at 18,-16 behind
+  finlet: poly 4,0 -5,-6 -5,0 fins x 5 at -32-i*7,-11+i*1.5 behind
+perch : river-fish "European perch"
+  @3d creatures/sea/perch
+  coat mix(olive;taupe;.35)-12  belly cream  fins olive  len 120  deep 52
+  mark bars: wedges forest-34 6 .9 9 wide 96 high 44 cx -8 cy -2 on body
+  back-fin: fin-soft wide 34 high 22 spiny 1 at 12,-22 behind
+  second-fin: fin-soft wide 26 high 18 at -24,-17 behind
+  anal-fin fins red
+  belly-fin fins red
+  tail fins red-6
+zander : perch "Zander"
+  @3d creatures/sea/zander
+  coat mix(olive;slate;.6)  fins mix(olive;grey;.6)  len 138  deep 40
+  bars color mix(forest;slate;.5)-24
+  back-fin at 14,-17
+  second-fin at -26,-13
+  anal-fin fins grey-20
+  belly-fin fins grey-20
+  tail fins mix(olive;grey;.6)
+pike : river-fish "Northern pike"
+  @3d creatures/sea/pike
+  coat mix(forest;olive;.4)-4  belly cream  fins mix(olive;brown;.5)  len 146  deep 36
+  body 76,4 56,-8 30,-17 0,-18 -40,-12 -72,-6 -72,6 -40,12 0,18 30,17 54,12
+  mark spots: oval 4,1.7 lemon-6 x 24 at -58+mod(i*13;108),-12+mod(i*7;22) on body
+  back-fin wide 24 high 20 at -46,-9
+  anal-fin wide 22 high 17 at -46,8
+  belly-fin at 4,15
+  mouth: line 76,5 54,6 coat-45 1.8
+  eye at 46,-6
+barracuda : pike "Barracuda"
+  @3d creatures/sea/barracuda
+  coat slate  belly silver+30  fins slate-20
+  no spots
+  mark bars: wedges slate-26 14 .4 4 on body
+  mark blots: oval 3,2.4 black x 5 at -50+i*17,6+odd(i)*3 on body
+  back-fin wide 16 high 16 x 2 at -32+i*40,-11-i*5
+  anal-fin wide 18 high 13 at -34,10
+  tooth: poly -1.4,0 1.4,0 0,3.6 ivory x 5 at 72-i*4,5 thick .8
+catfish : river-fish "Wels catfish"
+  @3d creatures/sea/catfish
+  coat mix(olive;slate;.5)-10  belly cream-6  fins coat-10  len 134  deep 44
+  body 68,8 60,-10 40,-20 10,-21 -30,-14 -66,-7 -66,7 -30,14 10,22 46,22
+  mark spots: dapples black 30 2.8 wide 124 high 24 cx 0 cy -8 on body
+  tail fork -14 size .7
+  back-fin wide 12 high 15 at 18,-19
+  anal-fin wide 72 high 12 n 14 at -32,14
+  mouth: line 68,7 54,11 48,8 coat-45 1.8
+  eye r 3 at 50,-8
+  whisker: line 0,0 10,14 -2+i*4,36 -30+i*6,42+i*8 coat 2.6 x 2 at 62-i*3,4
+  barbel: barbels coat olive n 2 len 12 at 56,16
+loach : river-fish "Stone loach"
+  @3d creatures/sea/loach
+  coat tawny-10  belly cream  fins tawny-20  len 142  deep 26
+  tail fork 0 size .56
+  back-fin wide 18 high 13 at -4,-10
+  mark blotch: dapples umber 26 3.4 wide 136 high 16 cx 0 cy -4 on body
+  barbel: barbels coat tawny n 3 len 11 at 69,4
+sturgeon : river-fish "Sturgeon"
+  @3d creatures/sea/sturgeon
+  coat mix(olive;taupe;.35)-20  belly cream  fins olive-26  len 142  deep 36
+  tail: shark-tail at -66,0 size .72
+  body 86,2! 64,-8 40,-15 10,-18 -30,-11 -70,-5 -70,5 -30,11 10,17 46,14 64,8
+  back-fin wide 18 high 17 at -44,-9
+  scute: poly -4,3 4,3 0,-5 ivory-10 x 14 at 38-i*7,-16+max(i-4;0)*.9 thick 1.2
+  side-scute: poly -4,0 0,-3 4,0 0,3 ivory-10 x 16 at 38-i*6.4,1 thick 1
+  mouth: none
+  barbel: barbels coat ivory-20 n 4 len 9 at 74,5
+  eye r 3 at 56,-4
+beluga-sturgeon : sturgeon "Beluga sturgeon"
+  @3d creatures/sea/beluga-sturgeon
+  coat slate-6  belly silver+20  fins slate-20  deep 40
+  body 82,0! 64,-10 40,-18 10,-20 -30,-12 -70,-5 -70,5 -30,12 10,20 46,18 72,12
+piranha : river-fish "Red-bellied piranha"
+  @3d creatures/sea/piranha
+  coat slate-4  belly red  fins slate-24  len 104  deep 66
+  body
+    mark belly: blob 70,6 20,4 -30,8 -60,6 -50,60 60,60 red
+  mark glitter: dapples silver 40 1.4 wide 90 high 40 cx 0 cy -14 on body
+  anal-fin fins red-10 wide 30 high 16
+  jaw: blob 34,14! 52,8! 54,18 40,24 30,20! slate+20
+  tooth: poly -2,1 2,1 0,-5 white x 4 at 51-i*4.4,9+i*1.4 thick .8
+  mouth: none
+  eye r 5 ring red-10
+clownfish : river-fish "Clownfish"
+  @3d creatures/sea/clownfish
+  coat orange  belly none  fins orange  len 100  deep 54
+  back-fin wide 64 high 15
+  tail: fan-tail at -46,0 fins orange size .8
+  mark band: limb 26-i*30+i*i*1,-40,11-i*1.6 30-i*30+i*i*1,0,14-i*3 26-i*30+i*i*1,40,11-i*1.6 white edge black x 3 on body
+  gill: none
+  eye r 5
+tetra : river-fish "Neon tetra"
+  @3d creatures/sea/tetra
+  coat slate+10  belly silver  fins silver+10  len 100  deep 42
+  mark neon: limb -50,-6,6 0,-8,9 54,-6,8 turquoise+10 on body
+  mark red: blob 8,2 -20,2 -60,-2 -60,12 -10,24 6,16 red on body
+  eye r 7 ring turquoise
+betta : river-fish "Siamese fighting fish"
+  @3d creatures/sea/betta
+  coat blue-8  belly none  fins red-6  len 84  deep 32
+  mark scale: scales blue+26 5 10 1.3 on body
+  tail: veil-fin fins red-6 hem blue at -36,0 turn 180 size 1.3
+  back-fin: veil-fin fins red-6 hem blue at -4,-10 turn 232 behind
+  anal-fin: veil-fin fins red-6 hem blue at -4,10 turn 122 size 1.2 behind
+  belly-fin: leaf 36,9 red-14 at 18,12 turn 104 behind
+  eye ring red
+lionfish : river-fish "Lionfish"
+  @3d creatures/sea/lionfish
+  coat brick-14  belly none  fins brick+10  len 84  deep 46
+  mark bars: stripes cream 9 lean 8 thickness .36 on body
+  tail: fan-tail at -38,0 fins brick+20 size .9
+  back-fin: striped-spine x 11 at 22-i*5,-16+abs(i-4)*1 turn -72-i*5 behind
+  anal-fin: striped-spine x 9 at 20-i*5,14 turn 76+i*10 len 44 behind
+  side-fin: striped-spine x 4 at 12-i*2,8 turn 100+i*14 len 34
+  horn: leaf 12,5 brick at 28,-14 turn -70 behind
+  eye r 4.4 ring cream
+monkfish : river-fish "Monkfish"
+  @3d creatures/sea/monkfish
+  coat brown-8  belly tan  fins brown-20  len 120  deep 62
+  body 56,-20! 30,-30 0,-28 -36,-14 -62,-7 -62,7 -36,14 0,28 34,34 60,26!
+  gape: blob 58,-20! 40,-6 18,-4! 30,14 58,24! wine-40
+  tooth: poly -2,0 2,0 0,8 ivory x 5 at 54-i*8,-17+i*3 thick .8
+  low-tooth: poly -2,0 2,0 0,-8 ivory x 5 at 56-i*7,21-i*4 thick .8
+  mark mottle: dapples umber 18 4 wide 100 high 36 cx -10 cy -8 on body
+  fringe: leaf 8,5 brown-20 x 9 at -30+i*9,17+min(i*2.4;14) turn 100
+  lure: line 26,-26 32,-48 46,-54 coat-20 2.6
+  bait: oval 5,6 cream at 48,-54
+  tail: fan-tail at -58,0 size .6
+  back-fin: fan-tail at -28,-14 turn 58 size .5 behind
+  mouth: none
+  gill: none
+  belly-fin: none
+  eye r 4 at 24,-22 ring sand
+pufferfish : river-fish "Porcupine pufferfish"
+  @note puffed up
+  @3d creatures/sea/pufferfish
+  @fit .92
+  coat sand-8  belly ivory  fins tan  len 100  deep 96
+  spine: leaf 15,4 ivory-6 around 40 by 47,0 behind
+  body: oval 50 coat
+    mark belly: blob 60,14 0,18 -60,14 -60,60 60,60 belly
+  mark spots: dapples umber 16 4 wide 80 high 44 cx -6 cy -20 on body
+  tail: fan-tail at -46,0 size .55
+  no back-fin anal-fin belly-fin gill
+  mouth: oval 4,6 flesh-14 at 49,6
+  eye r 8 at 28,-14 ring turquoise-10 iris black
+sunfish : river-fish "Ocean sunfish"
+  @3d creatures/sea/sunfish
+  coat mix(grey;slate;.3)  belly silver+10  fins slate+6  len 100  deep 84
+  body 66,2 58,-26 28,-46 -10,-46 -38,-32 -42,0 -38,32 -10,46 28,46 58,28
+  tail: blob -26,-34! -46,-30 -56,0 -46,30 -26,34! fins scallop 3,6 behind at 0,0 size 1
+  back-fin: blob 6,4! 4,-40 -8,-60! -20,-26 -22,4! fins at -18,-30 behind
+  anal-fin: blob 6,4! 4,-40 -8,-60! -20,-26 -22,4! fins at -18,30 behind
+  belly-fin: none
+  gill: none
+  side-fin size .6 at 14,2
+  mouth: oval 2.6,3.6 slate-20 at 65,2
+  mark mottle: dapples coat+18 20 3 on body
+  eye at 44,-12 r 5
+swordfish : river-fish "Swordfish"
+  @3d creatures/sea/swordfish
+  coat navy+10  belly silver+20  fins navy  len 118  deep 40
+  bill: limb 50,1,9 80,1,5 122,2,1 coat-8 behind
+  tail: tuna-tail at -56,0
+  back-fin: blob 16,4! 4,-22 -14,-44! -10,-12 -8,4! fins at 26,-14 behind
+  belly-fin: none
+  side-fin: leaf 34,10 fins at 26,8 turn 124
+  eye r 6
+flounder : animals/sea/plaice "Flounder"
+  @note seen from above, the eyed side up, as a flatfish is known
+  @3d creatures/sea/flounder
+  fringe color brown-16
+  tail fins brown-16
+  body color mix(brown;taupe;.4)
+  body.spot color umber+10
+eel : eel-like "European eel"
+  @3d creatures/sea/eel
+  coat mix(olive;forest;.5)-14  belly mix(lemon;tan;.45)+10
+moray : eel-like "Moray eel"
+  @3d creatures/sea/moray
+  coat umber-16  belly none
+  fin: limb -88,18,8 -54,0,24 -14,24,36 28,-6,40 58,-36,36 coat-10 by -3,-6
+  body: limb -90,20,4 -54,4,24 -14,28,36 28,0,40 60,-34,42 82,-36,30 coat
+    mark spots: speckle amber 170 2.2
+  mouth: blob 99,-42! 84,-34 72,-28! 84,-22 94,-24! wine-30
+  tooth: poly -1.8,0 1.8,0 0,6 ivory x 4 at 94-i*5,-39+i*2.6 thick .8
+  low-tooth: poly -1.8,0 1.8,0 0,-5 ivory x 3 at 90-i*5,-24-i thick .8
+  hole: oval 3,4 sable at 48,-28
+  eye size 1.2 at 78,-46
+seahorse : group "Seahorse"
+  @note upright, as it swims
+  @3d creatures/sea/seahorse
+  with coat amber-6, belly coat+24, iris black
+  fin: fin-soft fins coat+10 wide 26 high 14 n 5 at -20,2 turn -90
+  tail: limb 0,34,24 -6,58,17 6,80,12 24,76,9 22,62,6 13,64,3 coat
+    mark ring: line -14,0 14,4 coat-24 1.8 x 6 at -4+i,42+i*6
+  body: blob 6,-44 -10,-34 -18,-8 -16,20 -10,40 10,42 26,16 28,-10 18,-32 coat
+    mark belly: blob 40,-40 12,-30 14,0 6,40 40,40 belly
+    mark ring: line -24,0 8,-3 30,4 coat-24 2 x 7 at 0,-26+i*10
+  crown: poly -8,2 -10,-12 -2,-5 2,-15 6,-5 13,-10 10,2 coat-10 round 1 at 4,-68
+  neck: fused
+    nape: limb 0,-34,26 2,-52,22 coat
+    head: oval 16,14 coat at 6,-56
+    snout: limb 14,-54,13 34,-50,8 44,-49,12 coat
+  eye: eye 4 at 10,-59 ring coat+40
+ray : group "Common stingray"
+  @note seen from above, head to the right
+  @3d creatures/sea/ray
+  with coat taupe-4, iris black
+  tail: limb -36,0,7 -70,3,4 -112,-8,1 coat-10
+  disc: blob 64,0! 34,-26 2,-72! -26,-30 -40,0 -26,30 2,72! 34,26 coat
+    mark middle: oval 38,14 coat+10 at 8,0
+  eye: eye 3.6 ring coat+34 x 2 at 32,-9+i*18
+  hole: oval 3,2 coat-34 x 2 at 23,-9+i*18 edge none
+# ================================================ SHELLS AND TENTACLES ================================================
+ammonite : group "Ammonite"
+  @3d creatures/sea/ammonite
+  head: cuttle-head at 58,44 turn 34 coat flesh-10
+  shell: coiled-shell mix(sand;taupe;.45)
+nautilus : group "Nautilus"
+  @3d creatures/sea/nautilus
+  head: cuttle-head at 58,44 turn 34 coat mix(rust;brown;.4) n 9 len 22 r 16
+  shell: coiled-shell ivory ribs 0 whorls 5 pitch 9
+    coil ivory-50
+    body
+      mark flame: leaf 30,12 rust x 11 at 48*cos(150+i*22),48*sin(150+i*22) turn 330+i*22
+orthoceras : group "Orthoceras"
+  @3d creatures/sea/orthoceras
+  head: cuttle-head at 68,0 coat flesh-10 r 17
+  shell: poly 58,-32 68,-26 66,26 56,32 -84,4 -84,-4 sand-6 round 4
+    mark band: limb -70+i*14,-34,3 -66+i*14,0,4 -70+i*14,34,3 brown edge none x 10
+octopus : group "Common octopus"
+  @3d creatures/sea/octopus
+  with coat mix(rust;flesh;.5)
+  back-arm: limb 12,18,18 36,34,13 58,20,9 62,2,4 coat-14 mirror
+  arm: limb 18,16,19 44,26,15 70,16,10 72,-6,5 60,-12,3 coat mirror
+  front-arm: limb 7,20,18 22,48,14 14,66,9 4,56,4 coat-6 mirror
+  mid-arm: limb 14,18,18 40,44,14 50,60,9 38,70,4 coat-9 mirror under front-arm
+  sucker: oval 2 coat+40 edge none x 5 at 40+i*7,30-i*i*1.6 mirror
+  mantle: blob 0,-70 24,-60 31,-34 24,-4 28,20 0,34 coat both
+    mark spots: dapples coat+22 18 2 wide 50 high 60 cx 0 cy -36
+    mark gleam: oval 8,13 coat+26 at -13,-48 turn 14
+  eye: eye-wide 5 at 14,6 iris amber ring coat+34 mirror
+squid : group "European squid"
+  @3d creatures/sea/squid
+  with coat mix(flesh;rose;.2)+10
+  arm: tentacles at 38,0 coat coat n 6 len 34 w 6 spread 26
+  long-arm: limb 38,0,4 66,-4+i*8,3 88,-12+i*24,8 98,-14+i*28,2 coat-8 x 2
+  fin: poly -84,0 -50,-26 -26,-4 -26,4 -50,26 coat-10 round 6
+  mantle: blob 34,-13! 0,-14 -50,-10 -86,0! -50,10 0,14 34,13! coat
+    mark spots: dapples coat-26 34 2
+  head: oval 12,11 coat+6 at 36,0
+  eye: eye-wide 5 at 38,-1 iris lemon ring coat+30
+cuttlefish : group "Cuttlefish"
+  @3d creatures/sea/cuttlefish
+  with coat taupe+10
+  arm: tentacles at 54,0 coat coat n 8 len 28 w 7 spread 46
+  hem: blob 44,-22 0,-32 -60,-24 -80,0 -60,24 0,32 44,22 coat+18
+  mantle: blob 46,-17 0,-25 -56,-18 -72,0 -56,18 0,25 46,17 coat
+    mark wave: limb 0,-20,3 4,-7,5 -4,6,5 2,20,3 umber edge none x 10 at -56+i*11,0
+  head: oval 15,14 coat-6 at 54,0
+  eye: eye-wide 5 at 56,-3 iris lemon ring coat+30
+jellyfish : group "Moon jelly"
+  @note seen from the side, the bell up
+  @3d creatures/sea/jellyfish
+  with bell mix(sky;white;.4), arms mix(lilac;white;.2)
+  thread: line 0,0 3,30 -2,66 bell-24 1.4 x 10 at -54+i*12,4
+  arm: limb 0,0,16 6-i*4,36,15 -4+i*3,66,10 3-i,88,2 arms x 4 at -24+i*16,2 thick 1.4
+  hood: blob 0,-54 42,-40 60,2! 40,8 20,3 0,8 bell both shine
+    mark ring: arc 7,8 280 -230 violet 4 x 4 at -34+i*23,-18
+    mark rim: line -62,-2 0,1 62,-2 bell-16 2
+man-o-war : group "Portuguese man o' war"
+  @3d creatures/sea/man-o-war
+  with float mix(blue;sky;.5)
+  tentacle: line 0,0 -5+odd(i)*10,26 5-odd(i)*10,54 -4+i*2,92 blue 3 x 8 at -24+i*7,18
+  curl: limb 0,0,9 -4,16,7 3,30,4 blue+10 x 5 at -20+i*10,16
+  crest: blob -44,-10! -34,-34 0,-44 34,-36 46,-10! magenta+30
+    mark pleat: line 0,-50 2,0 magenta 1.6 x 8 at -36+i*10,0
+  float: blob -66,2 -40,-18 0,-22 44,-18 68,-2 40,18 0,24 -44,20 float shine
+sea-anemone : group "Beadlet anemone"
+  @3d creatures/sea/sea-anemone
+  with coat red-4
+  ground: seabed at 0,70
+  stone: blob -44,70! -42,46 0,40 42,46 44,70! stone-16
+  petal: leaf 48,13 coat-10 blunt fat .8 x 13 at 0,-6 turn -174+i*14
+  column: blob -28,-4 28,-4 38,46! -38,46! coat shaded
+  front-petal: leaf 34,12 coat blunt fat .8 x 11 at 0,-4 turn -164+i*14.8
+  bead: oval 3.4 sky-10 x 9 at -26+i*6.5,-2+sin(i*22.5)*5
+sea-urchin : group "Sea urchin"
+  @3d creatures/sea/sea-urchin
+  with coat purple
+  ground: seabed at 0,34
+  spine: leaf 70-odd(i)*14,5 coat+10-odd(i)*24 x 31 at 0,14 turn -186+i*6.4
+  dome: blob -40,30! -38,-2 -22,-22 0,-28 22,-22 38,-2 40,30! coat-10
+    mark bead: oval 1.8 lilac x 30 at -30+mod(i;6)*12,-16+floor(i/6)*10
+starfish : group "Common starfish"
+  @note seen from above
+  @3d creatures/sea/starfish
+  with coat orange
+  body: fused
+    arm: limb 0,0,46 34,0,32 72,0,17 coat x 5 turn i*72-90
+    mark middle: oval 13 coat-14
+  bead: group x 5 turn i*72-90
+    dot: oval 2.4 cream+10 edge none x 14 at 14+floor(i/2)*8,(odd(i)-.5)*(18-floor(i/2)*1.6)
+coral : group "Staghorn coral"
+  @3d creatures/sea/coral
+  with coat tan+14
+  ground: seabed at 0,64
+  stem: staghorn x 5 at -34+i*17,64 turn -34+i*17
+crab : group "Edible crab"
+  @note seen from the front, on the seabed
+  @3d creatures/sea/crab
+  with coat rust+4
+  ground: seabed at 0,46
+  leg: limb 40,-14+i*4,8 66+i*3,-30+i*8,7 80-i*4,10+i*4,5 76-i*8,44,1.6 coat-12 x 4 mirror
+  arm: limb 34,0,11 54,10,11 48,24,10 coat mirror
+  claw: crab-claw at 58,28 turn 180 size 1.1 flipv mirror
+  shell: blob 0,-34 40,-30 56,-12 44,8 0,14 coat both scallop 2,30 shine
+    mark dent: arc 12,8 140 20 coat-20 2 at 0,-14
+  stalk: line 10,8 12,0 coat-20 4 mirror
+  eye: eye 3.4 at 12,-1 mirror
+  mouth: box 16,7 coat-20 round 2 at 0,11
+hermit-crab : group "Hermit crab"
+  @3d creatures/sea/hermit-crab
+  with coat orange-14, shell sand
+  ground: seabed at 0,56
+  whorl: oval 13-i*2.4,11-i*2 shell x 4 at -34-i*10,-30-i*13 turn -40
+  spire: oval 24,21 shell at -22,-10 turn -36
+  feeler: line 0,0 22,-24 40,-28+i*14 coat-10 1.6 x 2 at 46,16
+  leg: limb 30,30,8 46+i*8,28,7 54+i*8,56,1.8 coat-8 x 3
+  claw-far: crab-claw at 48,26 turn 20 size .8 tone -14
+  head: oval 14,13 coat at 38,24
+  claw: crab-claw at 42,36 turn 34
+  stalk: line 40,16 46,4 coat-10 3 x 2 at i*7,1
+  eye: oval 3 black x 2 at 46+i*7,3 shine
+  shell: blob 34,18 30,46 0,54 -26,44 -34,18 -20,-6 6,-14 28,-2 shell shaded
+    mark line: line 0,0 14,8 shell-22 2 x 5 at -20+i*8,2+i
+  hole: oval 9,17 umber at 28,28 turn 14
+lobster : group "European lobster"
+  @note seen from above, head to the right
+  @3d creatures/sea/lobster
+  animal: animals/sea/crayfish coat navy turn 90
+    feeler: line 6,-52 36,-40 50,10 rust 2 mirror
+    claw size 1.3
+horseshoe-crab : group "Horseshoe crab"
+  @note seen from above, head to the right
+  @3d creatures/sea/horseshoe-crab
+  with coat mix(olive;tan;.45)-14
+  tail: limb -40,0,8 -104,0,2 coat-10
+  abdomen: poly 0,-30 -40,-20 -46,-8 -46,8 -40,20 0,30 coat-6 round 4 teeth 3,8
+  shield: blob 50,0 42,-40 10,-62 -22,-60! -4,-24 -4,24 -22,60! 10,62 42,40 coat shaded
+    mark ridge: oval 24,18 coat+14 at 18,0
+  eye: oval 5,2.6 coat-34 x 2 at 14,-30+i*60 turn 16-i*32
+trilobite : group "Trilobite"
+  @note seen from above, head to the right
+  @3d creatures/sea/trilobite
+  with coat taupe-10
+  spine: limb 20,-34,9 -10,-44,6 -44,-46,1 coat-12
+  spine-low: limb 20,34,9 -10,44,6 -44,46,1 coat-12
+  tail: blob -36,-24! -58,-20 -70,0 -58,20 -36,24! coat-4
+  rib: box 9,66-i*3 coat-odd(i)*10 round 4 x 9 at 14-i*7.4,0
+  head: blob 14,-40! 44,-34 60,0 44,34 14,40! coat
+  axis: blob 14,-14 -40,-11 -62,0 -40,11 14,14 coat+12
+    mark ring: line 0,-16 -2,0 0,16 coat-20 1.8 x 9 at 6-i*7,0
+  brow: oval 18,14 coat+12 at 34,0
+  eye: oval 8,4.4 black at 26,-22 turn 24 shine
+  eye-low: oval 8,4.4 black at 26,22 turn -24 shine
+sea-scorpion : group "Sea scorpion (eurypterid)"
+  @note Eurypterus, extinct; seen from above, head to the right
+  @3d creatures/sea/sea-scorpion
+  with coat dun-24
+  paddle: limb 36,-14,8 14,-36,7 0,-50,12 -20,-56,4 coat-10
+  paddle-low: limb 36,14,8 14,36,7 0,50,12 -20,56,4 coat-10
+  leg: limb 48+i*8,-16,5 54+i*10,-32,4 66+i*11,-38,1.4 coat-10 x 3
+  leg-low: limb 48+i*8,16,5 54+i*10,32,4 66+i*11,38,1.4 coat-10 x 3
+  sting: limb -76,0,7 -112,0,1 coat-16
+  ring: box 13,48-i*3.6 coat-odd(i)*10 round 4 x 11 at 26-i*10,0
+  head: box 36,46 coat+6 round 12 at 48,0
+  eye: oval 5,3.4 black at 52,-10 turn 20
+  eye-low: oval 5,3.4 black at 52,10 turn -20
+anomalocaris : group "Anomalocaris"
+  @note seen from above, as it is reconstructed, head to the right
+  @3d creatures/sea/anomalocaris
+  with coat mix(rust;flesh;.4)
+  lobe: leaf 38-abs(i-5)*1.4,13 coat+18 blunt x 13 at 34-i*8,-8 turn -100-i*1
+  lobe-low: leaf 38-abs(i-5)*1.4,13 coat+18 blunt x 13 at 34-i*8,8 turn 100+i*1
+  fan: leaf 30,11 coat-14 x 6 at -60,0 turn 140+i*16
+  body: blob 44,-14 10,-26 -40,-20 -68,0 -40,20 10,26 44,14 coat
+    mark seam: line 0,-20 -3,0 0,20 coat-20 1.8 x 7 at 24-i*13,0
+  arm: limb 50,-8,10 72,-20,9 84,-8,6 74,-2,2 coat+18
+    mark ring: line 0,-9 0,9 coat-14 1.6 x 6 at 54+i*6,-14
+  arm-low: limb 50,8,10 72,20,9 84,8,6 74,2,2 coat+18
+    mark ring: line 0,-9 0,9 coat-14 1.6 x 6 at 54+i*6,14
+  head: oval 17,18 coat at 44,0
+  stalk: line 48,-14 54,-26 coat-14 5
+  stalk-low: line 48,14 54,26 coat-14 5
+  eye: oval 6.5 black x 2 at 56,-28+i*56 shine
+sea-turtle : group "Green sea turtle"
+  @note seen from above, swimming, head to the right
+  @3d creatures/sea/sea-turtle
+  with coat olive-4, shell mix(olive;brown;.4)-14
+  flipper: blob 22,-26! 34,-50 22,-84! 8,-60 0,-34! coat
+  flipper-low: blob 22,26! 34,50 22,84! 8,60 0,34! coat
+  hind: leaf 30,16 coat blunt at -40,-24 turn 212
+  hind-low: leaf 30,16 coat blunt at -40,24 turn 148
+  tail: leaf 14,8 coat at -54,0 turn 180
+  neck: limb 46,0,22 66,0,18 coat
+  head: blob 58,-12 76,-12 92,0! 76,12 58,12 coat
+    mark plate: dapples coat+26 10 3
+  eye: eye 3 x 2 at 78,-9+i*18
+  carapace: blob 56,0 40,-34 0,-46 -40,-34 -60,0 -40,34 0,46 40,34 shell+16
+  back: blob 50,0 36,-28 0,-39 -36,-28 -53,0 -36,28 0,39 36,28 shell
+    mark plates: line 0,-50 0,50 shell+30 2.2 x 4 at -36+i*24,0
+    mark spine-plate: ngon 15 6 shell-8 edge shell+30 x 4 at -40+i*25,0

@@ -1,0 +1,78 @@
+# HAND AND FOOT close up, each part named on them
+hand : hand-big "Hand"
+back-of-hand : hand-big "Back of the hand"
+  skin skin3
+  @show hand-back sinew knuckle
+palm : hand-big "Palm"
+  skin skin3 palm 1
+  @show hand-back ball heart-line head-line
+fist : fist "Fist"
+finger : hand-big "Finger"
+  skin skin3
+  @show index-finger
+thumb : hand-big "Thumb"
+  skin skin3
+  @show thumb
+index-finger : hand-big "Index finger"
+  skin skin3
+  index-finger len 50
+  middle-finger len 16
+  ring-finger len 16
+  little-finger len 14
+  spread 0
+  @show index-finger
+middle-finger : hand-big "Middle finger"
+  skin skin3
+  @show middle-finger
+ring-finger : hand-big "Ring finger"
+  skin skin3
+  ring: band-ring at -20,-86 turn -7
+  @show ring-finger
+knuckle : hand-big "Knuckle"
+  @show knuckle-pad knuckle
+  knuckle-pad: oval 8,6.5 skin-10 x 4 at 14-i*16,-62+i*i*1.1 edge none under knuckle
+fingertip : hand-big "Fingertip"
+  skin skin3 palm 1
+  @show index-finger.fingertip middle-finger.fingertip ring-finger.fingertip little-finger.fingertip thumb.fingertip
+fingernail : hand-big "Fingernail"
+  skin skin3
+  @show index-finger.fingernail middle-finger.fingernail ring-finger.fingernail little-finger.fingernail thumb.fingernail
+leg : bather "Leg"
+  skin skin3
+  @show legs.leg
+foot : foot-top "Foot"
+toe : foot-top "Toe"
+  skin skin3
+  @show toe big-toe toenail big-toenail
+sole : foot-top "Sole"
+  sole 1 skin skin3
+heel : leg-big "Heel"
+  skin skin3
+  @show heel
+  @zoom 4
+ankle : leg-big "Ankle"
+  skin skin3
+  @show ankle ankle-bone
+  @zoom 5
+hangnail : group "Hangnail"
+  finger: limb 0,90,64 0,20,62 0,-20,54 skin2
+  quick: blob -21,-6 -20,-34 0,-46 20,-34 21,-6 0,8 rose+30
+  nail: blob -21,-10 -20,-40 0,-54 20,-40 21,-10 0,2 skin2+40 shine
+  sore: oval 6,9 meat+20 at 25,2 edge none fade .49
+  hangnail: leaf 20,7 skin2+20 at 24,12 turn -68 bend .15
+  joint: line -14,60 0,64 14,60 skin2-26 2
+fingerprint : group "Fingerprint"
+  finger: oval 44,58 paper-6 edge none
+  ridge: arc 5+i*4.7,7+i*6.4 205-i*5 170+i*3 ink 2.6 x 9 at 0,4
+  ridge: line -34+i*3,30+i*5 0,14+i*7 36-i*3,28+i*5 ink 2.6 x 5
+goose-pimples : skin-cut "Goose pimples"
+  bump: blob -12,1 -5,-3 0,-8 6,-7 12,1 skin x 2 at -35+i*62,0 over epidermis
+  shiver: arc 5,8 90 -45 sky-20 1.8 x 2 at 72+i*6,-26
+  shiver: arc 5,8 90 135 sky-20 1.8 x 2 at -72-i*6,-26
+tattoo : hand-big "Tattoo"
+  reach 120
+  rose: oval 13 crimson at 0,56 scallop 2.4,8 thick 1
+  rose-turn: arc 7-i*2.4,7-i*2.4 280 i*80 crimson-40 1.4 x 3 at 0,56
+  leaf: leaf 20,9 forest at 0,67 turn 30+i*120 x 2 thick 1
+  star: star 5 5 .4 navy at 0,32 edge none
+  wave: line -18,98 -9,91 0,98 9,91 18,98 navy 2.4

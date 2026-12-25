@@ -1,0 +1,559 @@
+# TOYS AND GAMES.
+
+# ---- balls, balloons, things that fly and spin
+ball : group "Ball"
+  @note striped beach ball
+  @3d items/tools/ball
+  @stand
+  body: oval 70 white at 0,-70 shaded 10
+    mark stripe: blob -14,-68! 10,-64 34,-20 32,40 18,72! -10,72! -8,20 blue
+    mark stripe: blob -20,-68! -54,-50 -76,-10 -70,40 -40,66! -60,20 -50,-30 red
+    mark stripe: blob 4,-70! 40,-52 66,-14 66,40! 90,30 90,-70! amber
+    mark stripe: blob -90,-60! -60,-50! -76,0 -66,50! -90,60! amber
+  cap: oval 13,5 white at -10,-136 turn -12
+balloon : group "Balloon"
+  @note balloon on a string, floating
+  string: line 0,30 8,46 -6,62 4,80 0,96 grey 2.4
+  body: blob 0,-110 44,-94 54,-54 36,-8 8,18 0,20 both red shaded shine
+  knot: poly 0,16 9,30 both red
+kite : group "Kite"
+  @note diamond kite with a bow tail, flying
+  @3d items/toys/kite
+  string: line 18,10 60,50 84,100 grey 1.6
+  tail: line 0,52 -4,70 -16,86 -30,110 grey 1.8
+  bow: bow pick(i;blue;green;red) x 3 at -4-i*12,70+i*18 turn i*12
+  sail: poly 0,-108 60,-46 0,56 -60,-46 red
+    mark half: poly 0,-108 90,-108 90,-46 0,-46 amber
+    mark half: poly -90,-46 0,-46 0,60 -90,60 amber
+  spar: line 0,-108 0,56 brown 2.4
+  spar: line -60,-46 60,-46 brown 2.4
+spinning-top : group "Spinning top"
+  @note striped tin top on its point, front view
+  @3d items/toys/spinning-top
+  @stand
+  whirl: arc 98,90 40 -20 grey 2.4 at 0,-96
+  whirl: arc 98,90 40 160 grey 2.4 at 0,-96
+  pin: box 11,36 steel at 0,-168
+  knob: oval 9 red at 0,-188
+  tip: box 9,12 iron at 0,-6
+  body: blob 0,-150 32,-146 74,-118 78,-92 46,-46 6,-10! both red shaded shine
+    mark wave: limb -90,-124 -40,-112 0,-126 40,-112 90,-124 amber 17
+    mark wave: limb -90,-92 -40,-80 0,-94 40,-80 90,-92 blue 18
+    mark wave: limb -90,-68 -40,-60 0,-70 40,-60 90,-68 amber 12
+    mark low: box 200,40 green at 0,-20
+  collar: oval 30,8 steel at 0,-148
+yo-yo : group "Yo-yo"
+  @note yo-yo hanging on its string, a finger loop at the top
+  loop: ring 9,7 tan at 0,-110 size .8,1.1 thick 1
+  string: line 0,-101 0,20 tan 2.4
+  back: oval 48,52 red-30 at 22,22
+  axle: oval 48,52 black at 14,22
+  disc: oval 52 red at 0,22 shine
+  inner: oval 38 red+16 at 0,22 thick 1.4
+  hub: oval 13 white at 0,22
+  pin: oval 4 grey at 0,22 edge none
+hoop : group "Hoop and stick"
+  @note wooden hoop rolling, its driving stick
+  @3d items/toys/hoop
+  @stand
+  hoop: ring 90,80 oak-14 at 0,-90
+  shade: arc 85 360 0 oak+6 2 at 0,-90
+  stick: limb 74,-120 118,-2 brown+10 11
+marbles : group "Marbles"
+  @note glass marbles with coloured twists
+  @stand
+  big: marble r 34 color ice at 6,-34 twist blue
+  left: marble r 26 color sky at -48,-26 twist amber
+  right: marble r 24 color mint-10 at 56,-24 twist red
+  small: marble r 12 color pink at -78,-10 twist crimson
+  small: marble r 11 color lilac at -18,-8 twist violet
+  small: marble r 10 color white at 36,-7 twist orange
+  small: marble r 11 color lemon at 88,-10 twist blue
+marble : group
+  with r 20, color sky, twist blue
+  ball: oval r color shine
+    mark swirl: leaf r*.8,r*.46 twist around 5 by r*.1,0 bend .3
+skipping-rope : group "Skipping rope"
+  @note rope with wooden handles
+  rope: limb -48,-62 -72,0 -78,46 -50,76 0,82 52,74 78,44 72,0 48,-62 red 9
+  handle: group mirror at 42,-74 turn 18
+    grip: poly 6,-34 9,24 both pine shaded
+    band: box 19,10 blue x 2 at 0,-38+i*62 round 2
+stilts : group "Stilts"
+  @note a pair of wooden stilts with foot blocks, front view
+  @stand
+  stilt: group mirror at 32,0
+    pole: limb 4,-184 0,0 pine-10 13
+    wrap: box 16,26 black at 3,-154 round 2
+    block: poly 4,-74 22,-74 6,-44 brown
+    step: box 30,10 brown at 14,-76 round 2
+    foot: box 16,10 black at 0,-6 round 2
+
+# ---- playground
+seesaw : group "Seesaw"
+  @note plank on a pivot with handles, one end down
+  @3d items/toys/seesaw
+  @stand
+  leg: poly -8,-66 4,-66 -10,0 -24,0 red mirror 
+  board: group at 0,-70 turn -14
+    seat: box 32,12 blue round 3 at 84,-10 mirror
+    post: line 52,-6 52,-32 steel 5 mirror
+    bar: limb 34,-34 70,-34 navy 9 mirror
+    plank: box 224,15 pine round 5
+    bolt: oval 4 steel
+slide : group "Slide"
+  @note playground slide, side view: ladder, platform, chute
+  @3d items/toys/slide
+  @stand
+  rail: arc 14,24 180 180 steel 8 at -46,-150
+  post: limb -34,-148 -34,0 steel 8
+  leg: limb 58,-24 58,0 steel 7
+  rung: limb -86,-14-i*23 -64,-14-i*23 steel 6 x 6 at i*4,0
+  side: limb -96,0 -72,-148 steel 7
+  side: limb -74,0 -56,-148 steel 7
+  top: box 44,10 green at -48,-148 round 2
+  chute: blob -30,-154! -10,-150 26,-90 62,-32 104,-12! 104,0! 62,-8 44,-22 8,-80 -20,-132 -30,-142! orange
+swing : group "Swing"
+  @note seat on two ropes from an A-frame, front view
+  @3d items/modern/garden/swing-set
+  @stand
+  leg: limb 70,-170 88,0 blue 9 mirror
+  leg: limb 70,-170 52,0 blue 9 mirror
+  bar: limb -82,-172 82,-172 blue 11
+  joint: oval 9 blue-14 at 70,-172 mirror
+  chain: line 23,-168 23,-52 tan 3 mirror
+  ring: oval 4 steel at 23,-166 mirror thick 1.2
+  seat: box 72,11 red round 5 at 0,-50
+
+# ---- dolls and puppets
+doll : child "Doll"
+  @note dressed doll, front view
+  cloth rose lower white shoes black hairs hair_brown skin skin2
+  head size 1.75
+  hair: hair-long hairs size 1.75
+  legs: skirt rose len 62 flare 42 skin white
+  mark dot: oval 2 white x 14 at -24+mod(i;5)*12,-82+floor(i/5)*13 on legs.hem edge none
+  hem: blob 42,-37! 44,-28 0,-22 both white scallop 3,12
+  sash: box 40,7 white at 0,-97
+  collar: blob 0,-147 14,-145 12,-134 0,-138 both white
+  sleeve: oval 11,10 rose at 23,-133 mirror
+  arm-l short 1
+  arm-r short 1
+  bow: bow red at 30,-228 size 1.8
+rag-doll : child "Rag doll"
+  @note cloth doll, front view
+  @3d items/toys/rag-doll
+  cloth cream lower denim+8 shoes navy hairs hair_red skin skin1+4
+  head size 1.7
+  hair: none
+  wool: oval 5 hair_red x 28 at 38*cos(i*9.2+146)*(1+.12*odd(i)),-188+44*sin(i*9.2+146)*(1+.12*odd(i)) size 1.5
+  curl: oval 5 hair_red x 8 at -28+i*8,-220-7*sin(i*25) size 1.5 over head
+  legs: skirt denim+8 len 62 flare 44 skin white
+  stripe: box 8,4 red x 8 at (odd(i)-.5)*16,-32+floor(i/2)*7 edge none
+  bib: box 26,28 white round 2 at 0,-122
+  strap: line 12,-146 11,-108 denim+8 5 mirror
+  waist: box 40,16 denim+8 at 0,-102 edge none
+  patch: box 13,13 amber at 14,-70
+  head.eyes: oval 3 black at 7.5,-23 mirror
+  head.nose: none
+  stitch: line -17,-170 0,-161 17,-170 red 2.4
+  arm-l raise 24
+  arm-r raise 24
+teddy-bear : animals/mammals/teddy-bear "Teddy bear"
+  @note plush bear, front view
+puppet : group "Hand puppet"
+  @note glove puppet on a hand, front view
+  @stand
+  wrist: box 38,40 skin2 round 3 at 0,-18
+  arm: limb 14,-104,24 40,-116,22 forest+8 mirror
+  hand: oval 10 skin2 at 52,-122 mirror
+  gown: blob 12,-124! 26,-92 34,-40! 0,-34 -34,-40! -26,-92 -12,-124! forest+8 shaded 12
+    mark line: line -40,-66+i*14 40,-70+i*14 forest+30 2 x 2
+  hem: box 72,14 amber at 0,-36 teeth 7,10
+  button: oval 3 amber x 3 at 0,-104+i*15 thick 1.2
+  collar: poly 0,-108 10,-112 18,-104 28,-116 14,-128 both white
+  head: group at 0,-124
+    face: oval 24 skin2 at 0,-24
+    cheek: oval 5,3.6 pink at 14,-18 mirror edge none
+    eye: oval 2.4 black at 8,-28 mirror edge none
+    nose: oval 6,5 red at 0,-22
+    mouth: line -6,-12 0,-9 6,-12 black 1.8
+    cap: blob -25,-38! -20,-62 4,-74 28,-66 40,-52! 26,-50 24,-38! red
+    band: box 56,10 amber at 0,-37 round 4
+    bobble: oval 7 white at 42,-50
+marionette : person "Marionette"
+  @note string puppet hanging from its wooden cross
+  @stand no
+  cloth blue lower navy skin caramel+20 shoes brown hairs brown
+  hair: none
+  hat: flat-cap red
+  head.nose: oval 3,2.6 red at 0,-17 thick 1.2
+  button: oval 2 amber x 4 at 0,-136+i*11
+  legs: legs-posed navy
+    leg-r raise 26 bend 40
+  arm-l raise 62 bend -12
+  arm-r raise 62 bend -12
+  string: line 0,-212 0,-258 grey 1.6 behind
+  string: line 58,-104 48,-256 grey 1.6 mirror
+  string: line 12,-60 22,-256 grey 1.6 mirror behind
+  bar: limb -62,-258 62,-258 brown+8 11
+  bar: limb 0,-278 0,-244 brown+8 11
+matryoshka : group "Nesting dolls"
+  @note painted wooden dolls
+  @stand
+  big: nest-doll red scarf crimson at -46,0 size 1.7
+  middle: nest-doll amber scarf orange at 34,0 size 1.2
+  small: nest-doll blue scarf teal at 88,0 size .8
+tin-soldier : person "Toy soldier"
+  @note painted tin soldier with shouldered rifle, front view
+  cloth red lower navy shoes black skin skin2 girth 1.2
+  base: oval 46,12 green-10 at 0,8 behind
+  base: oval 46,12 green at 0,2 behind
+  stripe: line 16,-90 14,-14 red 2.6 mirror
+  cross: line 14,-144 -16,-100 white 7
+  cross: line -14,-144 16,-100 white 7
+  belt: belt white
+  shoulders: epaulettes
+  hair: none
+  hat: group at 0,-151
+    fur: blob 0,-88 16,-84 21,-62 20,-34! 0,-32 both black shaggy 1,30
+    strap: line 17,-34 13,-8 0,-3 gold 2 mirror
+    plume: limb 15,-68,4 14,-84,8 white
+  rifle: limb 26,-92 28,-214 brown 6
+  barrel: line 28,-214 28,-228 steel 4
+  arm-r raise 14 bend 150
+
+# ---- boards and tables
+chessboard : board-lying "Chess set"
+  @note board in perspective with pieces
+  dark caramel-14 far 78 near 100
+  rook: chess-rook wood black at -62,-88 size .24
+  king: chess-king wood black at 6,-86 size .28
+  knight: objects/arts/knight wood black at 22,-78 size .24
+  king: chess-king at -13,-14 size .34
+  pawn: pawn at 8,-14 size .36
+  knight: objects/arts/knight at 30,-34 size .28
+  rook: chess-rook at 76,-14 size .26
+chess-rook : chess-base
+  head: poly -24,-66 -24,-100 -12,-100 -12,-90 -6,-90 -6,-100 6,-100 6,-90 12,-90 12,-100 24,-100 24,-66 wood
+chess-king : chess-base
+  head: poly 14,-66 22,-108 0,-114 both wood
+  cross: line 0,-114 0,-134 wood-30 7
+  cross: line -8,-126 8,-126 wood-30 7
+draughts : board-lying "Draughts"
+  @note checkered board with red and white counters
+  dark black far 78 near 100
+  piece: counter-flat red x 8 at -60+mod(i;4)*36+odd(floor(i/4))*-14,-90+floor(i/4)*12
+  piece: counter-flat red x 3 at 4,-52-i*6
+  piece: counter-flat red at -30,-66
+  piece: counter-flat cream x 4 at -72+i*46,-10
+  piece: counter-flat cream x 3 at -14+i*36,-34+odd(i)*10
+backgammon : group "Backgammon"
+  @note open board: points, bar, checkers and dice
+  @stand
+  front: poly -108,-14 108,-14 107,0 -107,0 brown-10
+  frame: poly 88,-136 108,-14 both brown
+  field: poly 78,-126 96,-20 both forest+4
+    mark point: poly -7,0 7,0 1,46 mix(red;cream;odd(i)) x 12 at -71+i*13,-126
+    mark point: poly -8,0 8,0 0,-46 mix(cream;red;odd(i)) x 12 at -86+i*15.6,-20
+  bar: poly -6,-136 6,-136 7,-14 -7,-14 brown
+  piece: counter-flat black x 4 at -70,-122+i*6 size .7
+  piece: counter-flat black x 4 at 76,-122+i*6 size .7
+  piece: counter-flat black x 5 at 14,-68+i*8 size .7
+  piece: counter-flat black x 4 at -26,-50+i*7 size .7
+  piece: counter-flat x 5 at -86,-60+i*8 size .7
+  piece: counter-flat x 4 at -22,-122+i*7 size .7
+  piece: counter-flat x 5 at 24,-122+i*7 size .7
+  piece: counter-flat x 3 at 84,-36+i*7 size .7
+  die: die at 32,-76 size .32
+  die: die front_n 3 at 54,-66 size .32 turn 14
+board-game : group "Board game"
+  @note race board with a track, die and pawns
+  @3d items/games/board-game
+  @stand
+  side: poly -104,-12 104,-12 103,0 -103,0 blue-10
+  frame: poly 76,-116 104,-12 both white
+  field: poly 70,-110 95,-18 both cream
+    mark track: box 240,16 green at 0,-104
+    mark track: box 240,18 red at 0,-26
+    mark track: poly -74,-110 -58,-110 -76,-18 -98,-18 blue
+    mark track: poly 74,-110 58,-110 76,-18 98,-18 amber
+    mark step: line -56+i*14,-112 -56+i*14,-96 ink 1.4 x 9
+    mark step: line -70+i*18,-35 -72+i*18.4,-18 ink 1.4 x 9
+    mark step: line -100,0 -56,0 ink 1.4 x 5 step 0,13 at 0,-88
+    mark step: line 56,0 100,0 ink 1.4 x 5 step 0,13 at 0,-88
+  sun: star 32 12 .5 amber size 1.2,.75 at -4,-68
+  heart: oval 10,7 orange at -4,-68
+  man: cone-man red at -78,-30
+  man: cone-man blue at -40,-24
+  man: cone-man green at 70,-60 size .85
+  die: die front_n 4 top_n 2 at 32,-34 size .6
+go-board : group "Go board"
+  @note goban on feet, 13 x 13 grid, black and white stones on the points
+  @stand
+  foot: poly 60,-34 88,-34 82,0 68,0 caramel mirror
+  front: box 192,30 caramel+20 at 0,-38 shaded 8
+  top: poly 66,-134 96,-52 both pine+6
+  line: line (i/6-1)*60,-128 (i/6-1)*82,-58 brown 1.2 x 13
+  line: line -60-i*1.83,-128+i*5.83 60+i*1.83,-128+i*5.83 brown 1.2 x 13
+  stone: oval 6,4 mix(black;white;odd(i+floor(i/5))) x 22 at -52+mod(i*37;104),-114+mod(i*23;48) thick 1.2
+senet : group "Senet"
+  @note Egyptian game box: 3 x 10 squares, cone and spool pieces, throw sticks
+  @stand
+  foot: box 20,34 bamboo at -86,-15
+  foot: box 20,34 bamboo at 44,-15
+  box: slab leather+6 w 160 h 52 deep 34 at -20,-30
+    top: poly -80,-52 -44,-90 130,-90 80,-52 pine+12
+  drawer: box 124,26 leather-6 at -20,-56 round 1 thick 1.6
+  knob: oval 4 cream at -20,-56 thick 1.4
+  line: line -88+i*12,-107 -50+i*11.5,-117 brown 1.6 x 0
+  row: line -100+i*16.4,-83 -62+i*17,-119 brown 1.6 x 10
+  row: line -88+i*12,-94-i*12 68+i*16,-94-i*12 brown 1.6 x 2
+  cone: poly 0,-20 7,0 both teal x 4 at -76+i*34,-86-odd(i)*18
+  spool: poly -7,-20 7,-20 3,-10 7,0 -7,0 -3,-10 cream x 3 at -52+i*44,-86-i*10
+  stick: limb 0,0 92,-14+i*8 mix(bamboo;brown;odd(i)) 6 x 4 at 2,-14
+dartboard : group "Dartboard"
+  @note board with segments and rings, three darts in it
+  @3d items/games/dartboard
+  back: oval 104 black
+  field: oval 82 black+8
+  piece: sector 78 18 -99+i*36 cream x 10 edge none
+  ring: sector r_o 18 -99+i*36 green inner r_o-6 x 10 edge none
+  ring: sector r_o 18 -81+i*36 red inner r_o-6 x 10 edge none
+  ring: sector r_i 18 -99+i*36 green inner r_i-6 x 10 edge none
+  ring: sector r_i 18 -81+i*36 red inner r_i-6 x 10 edge none
+  with r_o 80, r_i 52
+  wire: arc 80 360 0 silver 1.2
+  wire: arc 52 360 0 silver 1.2
+  bull: oval 9 green thick 1.4
+  eye: oval 4 red thick 1
+  dart: dart red at 26,-34 turn 24
+  dart: dart blue at -30,12 turn 26
+  dart: dart amber at 12,12 turn 28
+dart : group                                         # its point at the origin, the flight to the right
+  with color red
+  pin: line 0,0 16,0 grey 2.4
+  body: limb 16,0 40,0 silver 6
+  flight: poly 38,0 50,-11 66,-9 60,0 66,9 50,11 color
+pinball : group "Pinball machine"
+  @note machine on legs: lit back box, sloping playfield, flippers
+  @stand
+  leg: limb 40,-70 38,-10 steel 7 mirror
+  leg: limb 58,-40 62,0 steel 7 mirror
+  foot: box 14,5 iron at 62,0 mirror
+  box: poly 48,-196 44,-124 both navy
+  crown: box 104,9 gold at 0,-198 round 3
+  glass: box 82,54 night at 0,-160 round 2
+    mark sun: star 24 14 .5 amber
+    mark heart: oval 11 orange
+    mark lamp: oval 1.8 lemon x 9 at -36+i*9,-23
+    mark lamp: oval 1.8 lemon x 9 at -36+i*9,23
+  body: poly 46,-122 64,-62 60,-38 both navy+6
+  field: poly 40,-116 56,-68 both sky
+    mark sand: box 140,30 cream at 0,-74
+  bumper: oval 8,5 red x 3 at -20+i*20,-108
+  bumper-in: oval 4,2.4 white x 3 at -20+i*20,-108 edge none
+  star: star 13 8 .5 orange at 0,-90 thick 1.2
+  flipper: limb 22,-80 8,-74 white 5 mirror
+  door: box 32,16 black at 0,-50 round 2
+  coin: box 6,9 red at 7,-50 mirror thick 1
+dice : group "Dice"
+  @note a pair of dice
+  @stand
+  one: die size 1.25 at -36,0
+  two: die red dot white front_n 6 top_n 2 side_n 5 size 1.05 at 46,-8 turn -14
+dominoes : group "Dominoes"
+  @note domino tiles, front view
+  @stand
+  tile: domino a 6 b 4 at -52,-66 turn -8
+  tile: domino a 3 b 5 at 0,-72
+  tile: domino a 1 b 6 at 52,-66 turn 10
+  tile: domino a 1 b 1 turn 90 at 0,-20
+mahjong : group "Mahjong tiles"
+  @note carved tiles standing in a wall, two more on top: dots, bamboo, white dragon, flower
+  @stand
+  dots: tile-mahjong at -78,0
+    ring: mahjong-dot pick(i;blue;blue;blue;blue;red) x 5 at -13*(1-2*odd(i))*min(4-i;1),-32+16*(floor(i/2)*2-1)*min(4-i;1)
+  sticks: tile-mahjong at -26,0
+    stick: mahjong-stick pick(i;green;red;green) x 6 at (mod(i;3)-1)*13,-46+floor(i/3)*27
+  dragon: tile-mahjong at 26,0
+    frame: box 24,42 none edge blue thick 5 at 0,-32
+  flower: tile-mahjong at 78,0
+    stem: line 0,-34 0,-8 green 2.6
+    leaf: leaf 12,6 green at 0,-14 turn -30 thick 1.2
+    bloom: oval 4 red around 6 by 6,0 at 0,-42 thick 1.2
+    heart: oval 3 amber at 0,-42 thick 1
+  dots: tile-mahjong at -28,-68
+    ring: mahjong-dot pick(i;blue;red;green) x 3 at (i-1)*12,-32+(i-1)*17
+  sticks: tile-mahjong at 24,-68
+    stick: mahjong-stick size 1,.66 pick(i;green;red;green) x 9 at (mod(i;3)-1)*13,-51+floor(i/3)*19
+mahjong-dot : group
+  with color blue
+  oval 7 color thick 1.2
+  oval 3 white edge none
+mahjong-stick : group
+  with color green
+  limb 0,-9,8 0,0,6 0,9,8 color
+playing-cards : group "Playing cards"
+  @note a fan of cards with pips (no court cards)
+  @stand
+  card: card-pips sign "4" ink black pip club-sign at -66,-58 turn -40
+  card: card-pips sign "9" pip diamond-sign at -40,-76 turn -22
+  card: card-pips sign "6" ink black pip spade-sign at -8,-84 turn -4
+  card: card-pips sign "2" pip diamond-sign at 24,-78 turn 14
+  card: card-pips sign "7" pip heart-sign at 54,-60 turn 32
+    middle: heart-sign size .9 at 4,-14
+jigsaw : group "Jigsaw puzzle"
+  @note four interlocking pieces of a picture, one lifted out
+  piece: jigsaw-bit at 26,-46 up 0 knob 0
+    sun: oval 20 amber at 6,2 edge none
+  piece: jigsaw-bit leaf at -46,26 knob 0
+    grass: box 90,40 leaf-14 at 0,26 edge none
+  piece: jigsaw-bit at -46,-46 up 0
+    tree: tree-fir x 3 at -20+i*20,32 size .5
+  bay: oval 11 paper at -20,26
+  loose: jigsaw-bit leaf at 58,58 turn 18 flip
+    grass: box 90,40 leaf-14 at 0,26 edge none
+puzzle-cube : group "Puzzle cube"
+  @note a scrambled 3 x 3 rotating cube (non-standard colours)
+  @stand
+  cube: slab black w 108 h 108 deep 50 at -24,0
+    top black
+    side black
+  front: bright 28,28 round 4 k i*4+floor(i/3)*3+1 x 9 at -59+mod(i;3)*35,-19-floor(i/3)*35 thick 1.4
+  top: poly 0,0 29,0 41,-7 12,-7 white x 0
+  roof: cube-tile k i*2+floor(i/3)+1 x 9 at -71+mod(i;3)*35+floor(i/3)*16.4,-110-floor(i/3)*9.8
+  side: cube-wall k i*5+floor(i/3)*2 x 9 at 33+mod(i;3)*16,-8-floor(i/3)*35.4-mod(i;3)*9.6
+cube-tile : group                                    # a sticker on the cube's top; on its side
+  with k 0
+  tile: bright 26,8 k k round 1 skew -58 at 20,-5 thick 1.2
+cube-wall : group
+  with k 0
+  tile: poly 0,0 11,-6.6 11,-35 0,-28 pick(k;teal;orange;magenta;blue) round 1 thick 1.2
+
+# ---- blocks and boxes
+building-blocks : group "Building blocks"
+  @note stacked wooden blocks with raised shapes (no letters)
+  @stand
+  one: toy-block red at -48,0
+    star: star 15 5 .45 red+34 at 0,-28
+  two: toy-block blue at 12,0
+    disc: oval 13 blue+34 at 0,-28
+  three: toy-block green at 72,-4 turn 14
+    heart: heart green+34 at 0,-28 size 1.2
+  top: toy-block amber at -18,-58
+    cone: ngon 17 3 amber+34 at 0,-24
+toy-block : group                                    # 56 wide
+  with color red
+  body: slab pine w 56 h 56 deep 18
+  top: poly -22,-58 -10,-65 36,-65 26,-58 color thick 1.4
+  side: poly 31,-6 41,-13 41,-58 31,-51 color-14 thick 1.4
+  front: box 42,42 color at 0,-28 thick 1.6
+jack-in-the-box : group "Jack-in-the-box"
+  @note clown popping out of a box on its spring
+  @stand
+  lid: poly -28,-78 -24,-134 62,-134 60,-78 blue
+  lining: box 54,34 red at 20,-108 thick 1.6
+  box: slab blue w 104 h 72 deep 34 at -8,0
+    top: poly -52,-72 -20,-90 84,-90 52,-72 navy
+  panel: box 78,48 amber at -8,-36 thick 1.6
+  star: star 19 5 .45 red at -8,-35
+  crank: limb 58,-44 80,-50 silver 5
+  knob: box 9,18 red at 82,-54 round 3
+  axle: oval 7,10 red at 56,-44
+  spring: arc 13,4 360 0 steel 4 x 5 at 2,-80-i*7
+  ruff: blob 0,-122 24,-120 28,-108 0,-104 both white scallop 4,12 at 0,4
+  head: group at 0,-116
+    hair: oval 10,12 orange at 20,-20 mirror
+    face: oval 20 white at 2,-18
+    cheek: oval 4 pink at 12,-12 mirror edge none
+    eye: oval 2.4 black at 8,-24 mirror edge none
+    nose: oval 5 red at 1,-17
+    mouth: arc 9,7 180 0 red 3 at 1,-11
+    hat: poly -17,-34 18,-34 2,-72 green
+    dot: oval 2 lemon x 4 at -6+i*4,-40-i*7 edge none
+    bobble: oval 6 red at 2,-74
+
+# ---- wooden toys
+rocking-horse : group "Rocking horse"
+  @note dapple-grey horse on bow rockers, side view facing right
+  @stand
+  rocker: limb -104,-44,10 -60,-12,13 0,0,14 60,-12,13 104,-44,10 crimson at 0,-14
+  horse: toy-horse silver mane_c iron legs_x 14 at -4,-22
+    mark spot: dapples grey+24 26 3 on body
+  bar: box 32,8 brown at 58,-24 turn -14
+  bar: box 32,8 brown at -72,-26 turn 14
+  saddle: blob -30,-118 -6,-112 14,-116 16,-94! -30,-94! red
+  stirrup: limb -6,-96 -6,-76 amber 9 flat
+  bridle: line 66,-136 78,-124 74,-116 red 3
+pull-horse : group "Pull-along horse"
+  @note wooden horse on a wheeled board, pull string
+  @3d items/toys/pull-horse
+  @stand
+  cord: line 72,-28 98,-14 100,-44 94,-64 red 2.4
+  ball: oval 7 red at 94,-68
+  horse: toy-horse legs_x -8 at -8,-36
+  blanket: box 34,30 blue at -18,-108 round 2
+    mark dot: oval 1.6 amber x 9 at -9+mod(i;3)*9,-8+floor(i/3)*8
+  board: box 150,13 brown at 0,-32 round 2
+  wheel: wheel-toy r 16 at 54,-16 mirror
+toy-train : group "Toy train"
+  @note wooden engine pulling two wagons, side view facing right
+  @stand
+  link: line -100,-22 60,-22 iron 4
+  wagon: box 58,32 green at -76,-34 round 2
+  load: bright 17,18 k i x 3 at -94+i*18,-58
+  bed: box 60,8 iron at -76,-18
+  wagon: box 56,24 amber at -14,-32 round 2
+  log: limb -36,0 10,0 pine 9 x 4 at 0,-46-i*8
+  post: box 6,38 brown at -34,-58 round 1
+  post: box 6,38 brown at 8,-58 round 1
+  bed: box 58,8 iron at -14,-18
+  cab: box 38,62 red at 38,-56
+  pane: box 20,20 sky at 40,-68 round 2
+  roof: box 46,10 navy at 38,-90 round 3
+  funnel: poly 72,-96 88,-96 84,-60 76,-60 navy
+  boiler: box 48,34 blue at 80,-48 round 12 shaded
+  dome: oval 7,8 gold at 64,-66 
+  lamp: oval 5 lemon at 104,-48
+  base: box 86,20 blue at 62,-26 round 2
+  wheel: wheel-toy navy r 12 x 4 at -92+i*31,-12
+  wheel: wheel-toy red r 15 x 2 at 44+i*40,-14
+
+# ---- small games
+skittles : group "Skittles"
+  @note wooden pins and a wooden ball
+  @3d items/games/skittles
+  @stand
+  back: pin-skittle x 3 at -34+i*38,-30
+  middle: pin-skittle x 4 at -56+i*36,-18
+  front: pin-skittle x 2 at -20+i*42,0
+  ball: oval 26 brown at -78,-26 shaded
+    mark ring: arc 14,9 360 0 brown-24 2
+knucklebones : group "Knucklebones"
+  @note five sheep's knucklebones on the ground, each showing a different face
+  @3d items/games/knucklebones
+  @stand
+  bone: knuckle at -30,-62 size .9,.75
+  bone: knuckle at 46,-58 size .55,.8
+  bone: knuckle bone-10 at -66,-20 size 1
+    dent: oval 10,7 bone-34 at 0,0 thick 1.2
+  bone: knuckle at 14,-20 size 1.1,1
+  bone: knuckle crimson at 82,-16 size .75
+knuckle : group                                      # a sheep's ankle bone, 70 wide
+  with color bone
+  body: blob -36,-6 -28,-20 -10,-14 8,-14 28,-20 36,-6 34,14 18,16 0,11 -18,17 -34,14 color shaded 12
+  seam: line -18,2 -4,-4 10,3 22,-3 color-28 2
+dummy : group "Dummy"
+  @note baby soother: shield, button and ring, front view
+  shield: blob 0,-34 26,-44 62,-40 70,-14 58,12 26,12 0,2 both sky shaded 10
+  hole: oval 8,6 blue at 40,-14 mirror
+  ring: ring 34,25 pink at 0,50
+  loop: box 10,14 pink round 3 at 0,16
+  button: oval 21 pink at 0,-12
+  dome: oval 13 pink+24 at 0,-14 edge none
+card-pips : playing-card                             # its sign under the number, and six in two columns on its face
+  with pip heart-sign
+  card size 1.1
+  corner-pip: pip color ink size .6 at -26,-20
+  pips: pip color ink x 6 at -9+mod(i;2)*26,-29+floor(i/2)*29 size .9

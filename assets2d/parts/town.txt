@@ -1,0 +1,277 @@
+# STREET, SHOP, TRAFFIC AND WORKS: what stands in a town (houses: building.txt; vehicles: vehicles.txt).
+
+# STREETS AND TOWNS
+street : scene                                       # houses stand at y 44 on the pavement, a road before them
+  with stones concrete  earth concrete  horizon 38
+  kerb: box 260,6 concrete-22 at 0,60
+  road: box 260,50 asphalt at 0,88
+  dash: box 24,4 white x 6 step 46,0 at -114,82 edge none
+road-ahead : scene                                   # a road running away from us to the horizon; `near` its width here
+  with near 90, far 7, middle 1, vanish 0
+  horizon 0
+  road: poly vanish+far,-1 near,104 -near,104 vanish-far,-1 asphalt
+  verge: line vanish+far*.9,0 near*.93,104 white 2.4
+  verge: line vanish-far*.9,0 -near*.93,104 white 2.4
+  dash: box 1.4+i*1.5,4+i*4 white x 5 at vanish*(1-(i+.6)/5.2),4+i*i*4.6 edge none if middle
+road-plan : view                                     # a map-like view of roads; cars on it: car-above
+  with land grass
+  frame: box 240,200 land round 22
+route-arc : group                                    # an arrow on a roundabout
+  arc 49,49 80 200 white 4
+  arrow-head white at 49*cos(280),49*sin(280) turn 10 size .6 edge none
+track : group                                        # rails running away from us, 96 wide near by
+  with near 60, top 0, low 104
+  bed: poly 8,top near*1.35,low both gravel
+  sleeper: box (20+i*i*3)*near/60,3+i*1.4 walnut x 7 at 0,top+4+i*i*2.3
+  rail: poly 3,top 5,top near,low near-8,low steel mirror
+lamp-post : group                                    # an old street lamp, 90 high
+  with color iron
+  foot: poly 3,-12 7,0 both color
+  pole: limb 0,-6 0,-74 color 3.6
+  glass: poly 5,-74 8,-90 both lemon
+  hat: poly 0,-98 11,-90 both color
+park-bench : group                                   # 60 wide
+  with wood oak
+  leg: limb -20,-14 -24,0 iron 4 mirror
+  back: box 60,5 wood x 3 step 0,-7 at 0,-20
+  seat: box 64,6 wood+8 at 0,-13
+bin : group                                          # a wheeled dustbin, its lid
+  with color green, badge white
+  wheel: oval 6 rubber at 14,-5
+  body: poly 20,-54 16,-3 both color round 3 shaded
+  lid: box 46,8 color-12 round 3 at 0,-57
+  badge: ring 8,4.5 badge at 0,-32 edge none
+parasol : group
+  with color red
+  foot: box 20,5 concrete at 0,-2
+  pole: box 3,84 white at 0,-44
+  canopy: poly 0,-98 46,-74 both color
+  mark stripe: poly -8,-98 8,-98 16,-70 -16,-70 white on canopy
+crane-tower : group                                  # a building crane, 170 high, its arm to the right
+  with color yellow
+  foot: box 34,8 concrete at 0,-4
+  mast: box 12,150 color at 0,-80
+    mark mesh color-40 3 1.6
+  arm: box 150,9 color at 36,-150
+    mark mesh color-40 26 1.2
+  weight: box 20,18 concrete at -34,-144
+  tie: line -34,-154 0,-176 104,-154 color-40 2
+  top: poly 0,-178 6,-154 both color
+  cab: box 14,14 white at 12,-138
+  rope: line 84,-146 84,-96 iron 2
+  hook: arc 5,5 230 270 iron 3 at 84,-91
+harbour-crane : group                                # on four legs over the quay, 110 high
+  with color amber
+  leg: limb 14,-60 18,0 color 6 mirror
+  brace: line -16,-30 16,-30 color 4
+  cab: box 40,16 color round 2 at 0,-66
+  arm: limb -30,-72 70,-96 color 6
+  tie: line -20,-70 0,-104 60,-92 color-30 2
+  rope: line 56,-92 56,-44 iron 1.8
+  load: box 30,14 blue at 56,-38
+scaffold : group                                     # poles and boards before a wall, `w` by `high`
+  with w 130, high 110
+  pole: box 4,high steel x 4 at (i-1.5)*w/3.1,0-high/2 thick 1.4
+  brace: line 0-w*.48,0 0-w*.16,0-high*.33 steel 2.4 x 3 step w*.32,0-high*.33
+  board: box w+8,5 oak x 3 at 0,0-high*.32*(i+1) thick 1.4
+smokestack : group                                   # a tall chimney with its smoke, 110 high
+  with color brick, smoke_c smoke+20
+  smoke: cloud smoke_c at 26,-126 size .8
+  smoke: cloud smoke_c+8 at 52,-144 size 1
+  stack: poly 6,-112 10,0 both color shaded
+  band: box 13,7 white x 2 at 0,-104+i*18 thick 1.4
+bridge-arch : group                                  # 220 wide, its road at the origin's level
+  with stone stone, n 3
+  arch: group x n at (i-(n-1)/2)*220/n,0
+    span: poly 110/n,0 110/n,64 96/n,64 90/n,44 60/n,24 0,16 both stone
+  road: box 230,14 stone+8 at 0,4
+  rail: box 230,6 stone-10 at 0,-6
+fuel-pump : group
+  with color red
+  foot: box 62,8 concrete at 0,-4
+  hose: line 26,-86 44,-70 40,-20 50,-40 50,-66 black 5
+  body: box 50,110 color round 5 at 0,-62 shaded
+  display: box 36,24 white round 2 at 0,-96
+  digit: line -12,0 12,0 black 2.4 x 2 step 0,8 at 0,-100
+  nozzle: limb 50,-66,8 46,-78,9 32,-78,5 iron
+  drop: blob 0,-15! 9,2 0,11 -9,2 amber at 0,-46
+road-sign-post : group                               # a traffic sign on its post: its plate is the part `plate`, its middle at 0,-120
+  post: box 6,104 steel at 0,-50
+  plate: oval 34 white at 0,-120
+    mark rim: ring 34,26 red
+sign-crossing : road-sign-post
+  plate: box 60,60 blue round 4 at 0,-126
+    mark tri: poly 0,-24 26,22 both white
+    mark walker: person-side cloth black skin black lower black hairs black at 0,21 size .2 on tri
+warning-triangle : group
+  tri: poly 0,-70 42,0 both red round 5
+  field: poly 0,-52 27,-9 both white
+pole-sign : group                                    # the striped pole that marks the Earth's end, 90 high
+  pole: box 10,80 white at 0,-40
+  mark band: bands red 6 .5
+  ball: oval 11 silver shine at 0,-88
+awning : group                                       # striped, hanging from y 0 down: w wide, h high, n stripes; `lean` pushes its upper edge to the right, `drop` is the length of its laps
+  with color red, other cream, w 236, h 20, n 9, lean 0, drop .36
+  stripe: poly i*w/n-w/2,h i*w/n-w/2+lean,0 (i+1)*w/n-w/2+lean,0 (i+1)*w/n-w/2,h mix(color;other;odd(i)) x n thick 1.8
+  lap: blob w/n*-.5,-1! w/n*.5,-1! w/n*.5,w/n*drop*.62 0,w/n*drop w/n*-.5,w/n*drop*.62 mix(color;other;odd(i)) x n at (i+.5)*w/n-w/2,h thick 1.8
+fixture : group                                      # the tile, unseen: every part is drawn at its place in it; its shadow from `from_x` over `wide_x`
+  @fit 1.17647
+  with from_x 4, wide_x 248, foot_y 240
+  tile: box 256,256 white fade 0 edge none at 128,128
+  shade: oval wide_x/2,6 black fade .03 edge none at from_x+wide_x/2,foot_y
+counter-shop : fixture                               # a counter to be served at: its top at y 150, a lit window y 165..225 for goods, a pane on it, an awning
+  with color oak, top_c pine, foot_c brown, roof_c red, roof2 cream, awn 1, pane 1, window 1, inside_c cream+10
+  roof: awning roof_c other roof2 w 244 h 4 drop .9 n 9 at 128,8 if awn
+  pane: box 232,42 white fade .05 edge none at 128,129 if pane
+  pane-frame: line 12,150! 12,108! 244,108! 244,150! steel 2.6 if pane
+  foot: box 232,16 foot_c at 128,232
+  body: box 244,68 color at 128,194
+  window: box 214,60 inside_c round 2 at 128,195 if window
+  board: box 208,4 white at 128,195 thick 1.2 if window
+  top: box 250,11 top_c round 2 at 128,155.5
+window-gleam : group                                 # light over the window of a counter, after its goods
+  poly 60,167 74,167 40,223 26,223 white fade .09 edge none
+  poly 176,167 182,167 148,223 142,223 white fade .09 edge none
+town-plan : view                                     # a town seen from above, its quarters
+  frame: box 240,200 meadow round 22
+  river: limb -130,60,16 -60,40,18 -10,58,18 60,30,16 130,50,18 water
+  fringe: group
+    house: box 9,7 roof_tile x 16 around 16 by 104,0 size 1,.8 thick 1.4
+  quarter-north: group
+    ground: blob -70,-66 0,-80 70,-64 34,-32 -34,-32 sand
+    house: box 12,8 roof_tile x 12 at -46+mod(i;6)*18,-64+floor(i/6)*16 thick 1.4
+  quarter-east: group
+    ground: blob 74,-60 98,-10 84,22 40,24 38,-28 amber+16
+    house: box 10,10 roof_tile+10 x 12 at 52+mod(i;3)*14,-34+floor(i/3)*14 thick 1.4
+  quarter-west: group
+    ground: blob -74,-62 -98,-10 -86,28 -40,26 -38,-28 lilac+10
+    house: box 10,10 roof_tile+10 x 12 at -80+mod(i;3)*14,-34+floor(i/3)*14 thick 1.4
+  quarter-south: group
+    ground: blob -60,66 0,72 62,54 50,84 0,92 -52,86 sand
+    house: box 12,8 roof_tile x 7 at -42+i*14,78-odd(i)*4 thick 1.4
+  old-town: group
+    ground: blob 0,-30 34,-24 34,20 0,36 -34,20 -34,-24 rose+30
+    house: box 8,7 crimson x 10 around 10 by 22,0 thick 1.4
+    square: oval 9 sand
+    church: poly 0,-6 5,0 0,6 -5,0 gold
+  road: line -120,-20 -36,-4 36,-4 120,-24 white 3
+plan-house : group                                   # a roof from above, 40 wide
+  roof: box 40,28 roof_tile
+  ridge: line -20,0 20,0 roof_tile-26 2
+two-countries : view                                 # a map of two lands and the border between them
+  frame: box 240,200 water round 22
+  land: blob -100,-50 -50,-78 6,-66! -4,-20 14,20 0,72! -60,70 -104,30 leaf+14
+  neighbour: blob 6,-66! 60,-80 104,-40 96,30 50,76 0,72! 14,20 -4,-20 amber
+  border: line 6,-66 -4,-20 14,20 0,72 white 4
+  neighbour-house: house-small at 54,16
+  own-house: house-small at -50,16
+map-pin : group                                      # its point at the origin
+  with color red
+  pin: blob 0,0! 6,-16 16,-30 13,-46 0,-52 both color shine
+  hole: oval 6 white at 0,-35
+platform-scene : scene                               # a train at a platform
+  earth concrete  horizon 60
+  roof: box 260,12 slate at 0,-92
+  pillar: box 8,150 iron at -20,-14
+  clock: oval 12 cream at -20,-66
+  hand: line -20,-73 -20,-66 -15,-63 black 2
+  train: train-side at 24,62 size .86
+  edge: box 260,5 white at 0,70 edge none
+  bench: park-bench at 60,92 size .8
+boarding-scene : room                                # the open door of a carriage, near by
+  paint red  floor 72  joints 0
+  boards concrete
+  no skirting
+  mark stripe: box 260,16 white at 0,30 on frame
+  window: box 60,54 glass round 8 at 88,-26
+  opening: box 74,140 slate round 6 at 0,2
+  inside: box 58,124 cream round 4 at 0,6
+  pole: limb 0,-56 0,66 amber 5
+  door: box 30,140 red-14 round 4 at 51,2
+  step: box 84,10 iron at 0,76
+border-scene : scene                                 # a barrier between two lands
+  earth asphalt  horizon 34
+  booth: box 40,60 white at 10,30
+  pane: box 28,24 sky at 10,18
+  booth-roof: box 52,8 slate at 10,-2
+  flag: flag blue len 60 at 50,50
+  bar: box 90,8 white at 76,54
+    mark stripes red 8
+  guard: person cloth forest lower forest at 6,72 size .42
+    hat: peaked-cap forest at 0,-151
+take-off-scene : scene
+  earth asphalt  horizon 60
+  hill: hill leaf at 60,60 size 1.6 under ground
+  dash: box 24,4 white x 6 step 46,0 at -114,82 edge none
+  cloud: cloud at -80,-70
+world-route : lookdown                               # two shores and the sea between, a way drawn over it
+  isle: isle -130,-50 -96,-40 -76,0 -86,40 -130,60 meadow
+  isle2: isle 130,-60 94,-44 74,-4 88,38 130,50 meadow
+  town: oval 6 red at -84,10
+  town: oval 6 red at 84,10
+control-tower : group                                # 110 high
+  shaft: poly 8,-76 12,0 both concrete
+  room: poly 24,-98 16,-76 both sky
+  bar: line (i-1)*12,-97 (i-1)*9,-77 white 2 x 3
+  roof: box 54,7 white round 2 at 0,-101
+  mast: line 0,-104 0,-124 red 2.4
+departure-board : group                              # rows of trains or flights
+  frame: box 190,120 navy-10 round 5
+  row: group x 5 at 0,-42+i*21
+    place: box 52+26*rnd(i+3),8 white round 2 at 4,0 edge none
+    number: box 12,10 white round 2 at 70,0 edge none
+  time: text "12:05" 13 lemon bold at -64,-42
+  time: text "12:20" 13 lemon bold at -64,-21
+  time: text "12:45" 13 lemon bold at -64,0
+  time: text "13:05" 13 lemon bold at -64,21
+  time: text "13:30" 13 lemon bold at -64,42
+cooling-tower : group                                # 60 wide, 86 high, on the origin
+  body: blob 20,-86! 16,-56 21,-24 30,0! both concrete+6 shaded 12
+  rim: oval 20,4 concrete-24 at 0,-86
+pylon-far : group                                    # 60 high, on the origin
+  leg: line 10,0 3,-60 iron 2.6 mirror
+  arm: line -14,-46 14,-46 iron 2.6
+  arm: line -11,-56 11,-56 iron 2.6
+  brace: line -9,0 6,-24 -4,-46 iron 1.6
+  brace: line 9,0 -6,-24 4,-46 iron 1.6
+turbine-far : group                                  # a wind turbine, 100 high, on the origin
+  mast: poly 1.6,-70 3,0 both white
+  blade: leaf 38,7 white around 3 by 0,0 first -80 at 0,-72
+  hub: oval 4 grey+20 at 0,-72
+solar-far : group                                    # a solar panel on its stand
+  leg: line 0,0 0,-10 iron 3
+  panel: poly -20,-8 -10,-34 24,-34 14,-8 navy
+  line: line -15,-21 19,-21 sky 1.6
+  line: line -8,-8 2,-34 sky 1.6
+  line: line 4,-8 14,-34 sky 1.6
+beer-mug : group
+  handle: ring 7,4.4 ice at 11,-13
+  glass: box 18,24 beer round 2 at 0,-12
+  shine: line -4,-18 -4,-5 beer+25 2
+  foam: fused at 0,-25
+    oval 6,5 white at -6,0
+    oval 6,5 white at 6,0
+    oval 6,6 white at 0,-2
+sleeping-cat : group                                 # curled up
+  with fur amber
+  body: oval 18,10 fur at 0,-9
+  tail: limb 14,-4 4,-1 -10,-2 fur-14 5
+  ear: poly -3,0 3,0 0,-7 fur x 2 step 8,0 at -17,-17
+  head: oval 9,7.5 fur at -13,-12
+  eye: arc 2,1.4 180 0 1.2 x 2 step 6,0 at -16,-12
+pole-flag : group                                    # its foot at the origin; three bands
+  with a white, b blue, c red, wood walnut, high 190, w 74
+  flag: blob 0,-high+4! w*.35,-high-3 w*.7,-high+8 w,-high+2! w,-high+48! w*.7,-high+54 w*.35,-high+43 0,-high+50! a
+    mark band: box w*2.2,16 b at 0,-high+27
+    mark band: box w*2.2,16 c at 0,-high+44
+  pole: limb 0,0,5 0,-high-4,5 wood
+  ball: oval 4.6 gold at 0,-high-7
+protest-sign : group                                  # held by its stick at the origin
+  with board white, w 64, h 42, ink none
+  stick: limb 0,16,5 0,-40,5 pine
+  board: box w,h board at 0,-40-h/2 round 2
+  line: line -w*.34,0 w*.34,0 ink 4 x 2 step 0,12 at 0,-46-h/2 if ink
+bicycle-mark : group                                 # the bicycle painted on a lane
+  wheel: ring 22,17 white at 28,-22 mirror edge none
+  frame: line -28,-22 -10,-54 22,-54 0,-22 -28,-22 white 5
+  bar: line 28,-22 18,-66 32,-68 white 5

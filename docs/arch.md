@@ -62,7 +62,7 @@ is not an arch but a hole shaped like one.
 | `semicircular` | — | one centre on the springing line: the Roman arch |
 | `segmental` | `rise` | the centre below the line: a shallow arc through the same springing points |
 | `horseshoe` | `over` | the centre above the line: the curve turns back in under itself |
-| `pointed` | `spread` | two centres, `spread` half-widths apart: equilateral at 1, lancet above, drop below |
+| `pointed` | `spread`, `over` | two centres, `spread` half-widths apart: equilateral at 1, lancet above, drop below; `over` raises both centres that many half-widths over the springing -- the Maghreb's POINTED HORSESHOE (2026-12-22, Hassan II Mosque) |
 | `trigonal` | `rise` | two straight chamfers to a point |
 | `flat` | — | a square head, so a window needs no special case |
 
@@ -523,7 +523,7 @@ shared by three triangles, none wound inward, at detail 4 and 8.
 **A building may use another building.** A `component` part names a definition (`use`, a path under
 `assets/architecture`), gives it params as expressions over the caller's own, may pick some of its parts
 (`build`), and places everything it makes at each of its own placements (`at`, `repeat`, `spiral`). The
-definitions live in a library: `registerDocs` fills it (the game imports the JSON -- Florence's `iwan`), and
+definitions live in a library: `registerSource` stands it on the game's catalogue, each read when first built from (creatures.js `Bank`) (the JSON -- Florence's `iwan`), and
 `loadUses` fetches what a definition asks for, all the way down (assets.html, arch_lab.html). Components nest: a
 minaret carries a chhatri. `assets/architecture/components/` holds them, each written once:
 
@@ -2868,6 +2868,8 @@ and `spire=` (octagon, gables, pinnacles and open spire in one); `shapes.py` gai
 
 **L0, new or extended (additive; buildings that don't set the new keys build as before):**
 - `sweep` (arch/sweep.js): a profile swept along a curve (Park Guell's serpentine bench, its pavilions' lobed roofs).
+  (`sharp: true`, 2026-12-22: the path kept as its polyline, every point a mitred corner -- the Pharos's battered square
+  shell, plumb inside, and its ramp wound round the square core with level landings at the corners.)
 - `column.twist` (build.js `twistedShaft`): rope and Solomonic shafts, rings by detail level, capped at 240. `court.arcade` places its own buttresses and
   walk vaults (Jeronimos' cloister).
 - `lean.each` / `lean.local`: one lean per instance, about its own foot (Park Guell's leaning columns).
@@ -3806,3 +3808,239 @@ clear it (~8 m). **Not built**: the dadoes of tiles under the plaster (a finish 
 muqarnas as more than a lining of cells, the Lions' pavilions on their clustered columns (walled qubbas stand for
 them), the medina's real street plan (unmapped; a grid of courtyard houses stands for it), the Dar al-Arusa and the
 Alijares (beyond the frame), the path across the ravine to the Generalife.
+
+## The curtain: a fortification along any line, and Carcassonne on its survey (2026-12-22)
+
+`ward` (arch/castle.js) sets a castle out round a CONVEX plan inside the engine. A town wall is not convex -- Carcassonne's
+rings are shield-shaped, Malbork's follow a river bend, a caponniere runs down a hillside -- so the general case is a
+generator library, **tools/archgen/curtain.py**, that sets a fortification out along any polyline and writes the engine's
+own parts (sweep, wall, enclosure, prism, spiral-stair, flight, roof, column). No engine change: the walk is exactly the
+geometry written, and the checks see it as they see any part. It keeps ward's rules and adds what ward lacks.
+
+- **The wall** is a `sweep` of its section along the line: the body from `sink` under its ground to the WALK (`walked`),
+  a breastwork `breast` high on the outer edge; MERLONS every `step` on it, one instanced `box` part for every curtain
+  that shares their size (`Works.group`). The line may be the wall's centre, its outer or inner face (`ref`) -- a survey's
+  line is a face; despiked (a point where the line turns back on itself, past `spike` = 155 degrees, dropped -- right angles and
+  acute salients stay; a rough survey may pass `spike=(100, 75)` for the line and its offset) and offset to the middle,
+  the offset cleaned of the knots where a short segment inverts (`offset_clean`); every point dropped is reported on stderr. `ground` is a
+  number or a function of (x, z): the walk follows it, so a wall down a slope has its head as a ramp (Carcassonne's
+  caponniere). `inside` says which side is the ward on an open line; a closed one is wound so the ward is on its right.
+- **Towers** (`tower(name, at, R, kind, e, w, over, roof, stair, size, base, low, spur, upper)`) are set out in their own
+  frame -- u along the line, v outward from its middle -- from the centre's offset `e` (read from `at`, clamped so the
+  walk's line crosses the room): `round`, `D` (the drum cut flat a wall's thickness inside the curtain: its back is a face
+  to the ward), `square` (`size`: along the line, and how far it stands out past the outer face), `open` (OPEN-GORGE: a
+  half drum swept round from the curtain's inner face, open to the ward, floored at the walk; its breastwork only where
+  the field is, so the walk comes in over its ends). `spur` gives a drum or a square a PROW to the field (the Narbonnaise's
+  becs).
+- **The walk runs through every tower.** The curtain ends where its middle line leaves the tower's wall-middle outline
+  (found by search along the line, any shape); a floor at the walk's height fills the room; a doorway opens on the face
+  the walk's middle line meets on each side a run comes in -- found by casting that line against the faces -- widened
+  where the walk comes in aslant (a doorway is cut square through its face: its clear way kept at 1.2 m). Below the walk,
+  storeys every `storeyH` snapped to the stair's rise; above it `upper` more; a NEWEL STAIR (`stair`) from the ground
+  storey's door (the back face, to the ward) through a well in every floor to the top one, set against the field-side
+  wall so its well is clear of the walk's line, arriving on the floor round its well (`landing: 0`: a landing slab
+  continuing the turn in a small tower lay 1.5 m over the treads a turn below -- the reach check found it). Loops on the
+  field faces, staggered by storey; windows to the ward above the walk; the faces a curtain covers blind. A PLINTH from
+  `low` to the ground storey carries a tower whose floor stands above the ground outside (a town tower over the lists).
+  Tops: `cone` (a witch's hat, slate; one `column` part per size, shared), `low` (a shallow cone, tile), `pyramid` (square
+  towers, a `roof` hip or pyramid), `deck` (a walked deck behind a crenellated parapet, as ward's).
+- **Doors and stairs that meet the walk** (2026-12-22, from Malbork): a drum's sides and their phase are chosen (when
+  `sides` is not given) so the walk's line comes in through the middle of a face on both sides, not at a corner -- among
+  counts within 0.2 of a face's middle, first those whose faces are 2 m or more (a small drum's 12 faces of 1.2 m left
+  doorways narrower than the walk: Malbork's river tower 2, now 9 faces; a shorter face is warned of); and the
+  walk's doorways are cut along a band 1.4 m wide round its line -- every face the band crosses near where the walk meets
+  the wall is opened where it crosses (widened by the wall's half-thickness times the slant), so an oblique entry is not
+  left a 0.4 m slot (and not beside the newel, whose treads would be left open to a drop). The newel stair keeps its
+  plain placement (28 degrees a step, its foot toward the field) wherever every floor it arrives at -- the walk's among
+  them -- has floor beside the well; where one does not, its turn a step (within 1.9 m headroom and a 20 cm tread) and
+  its yaw are searched for the most floor beside the well at every arrival. `flights_auto(n)`
+  places at most one flight per long-enough run and says so when n is more.
+- **Gates**: `gate` -- a straight stretch of the curtain as a `wall` with an arched passage, the walk and its parapet going
+  on over it; `gatehouse(name, ta, tb, back, front, top)` -- the run between two towers replaced by a block: the passage
+  through its ground storey (front and back), a hall at the walk's height entered from both towers by doors on their
+  common axis, its own gable roof with the ridge from town to field.
+- **Stairs up from the ward**: `flight(at, way)` -- a straight flight against the inner face, its landing beside the walk;
+  `flights_auto(n)` puts n of them in the longest runs, spread round the curtain (a run must hold the flight and its
+  approach). On a tight concave arc a straight flight cuts into the wall: give such a curtain (a barbican) no flight.
+- **On a slope** each run's walk follows its ground and ramps over its last metres (1:8, at least 2 m) to the walk height of
+  the tower or gate it ends in (set at that station's middle; `Curtain.ys(s)` gives the walk's height), so there is no
+  step at a door; the merlons follow. The ramp is made long enough that, with the ground's own fall under it, the walk
+  climbs no more than 1:5 (the reach check would walk steeper -- any face within ~69 degrees of level, .5 m a cell -- but
+  a wall walk should not); where the run is too short for that it warns. A flight's foot stands on the ground where it lands (its steps counted from
+  there), it is kept inside its run (left out, with a warning, if the run is too short), slides along it to where the
+  face is straightest and is laid on the face's chord. A run too short to build, a newel well that reaches into the
+  walk's way, a face that bows into a flight, two flights overlapping on one face, a gate or gatehouse whose passage (or
+  the ground 2-4 m before or behind it) lies inside any curtain's tower: all reported on stderr.
+- **Hoardings** (`hoard(at0, at1)`, drawn as a SOLID timber box, not a walkable gallery): the timber gallery over the parapet on the outer face and its pent roof, sweeps along
+  the run, `cantilever`ed (they stand out on their beams).
+- **Curtains meet**: an open curtain may begin and end inside another curtain's towers (`start`, `end`): its line is
+  trimmed where it leaves their wall-middle outline and their walk doors are opened for it (`Works.flush` has every
+  curtain plan its runs and doors first, then emit). The build order is the Works' phases: ground, plinths, walls,
+  towers, floors, stairs, parapets, roofs.
+
+**Carcassonne** (tools/archgen/carcassonne.py) is the first built on it, from its OpenStreetMap extract
+(tools/archgen/osm/carcassonne.json). The `citywalls` multipolygon's two rings are the OUTER FACES of the two walls with
+every tower's bump traced into them; `strip` keeps, where the ring runs round a tower, only the two points where it meets
+it -- the curtain's face. Every named tower (45) is fitted from its own outline in the curtain's frame: its width along
+the wall the drum's diameter, its far point the drum's front. The inner ring: D towers (slate cones; the Gallo-Roman
+north front's low tile), ten with newel stairs, the Narbonnaise's two prowed towers (R 6.6, two storeys over the walk)
+and its gate block; the outer ring: open-gorge towers, the big ones (Vade, Peyre, Brulas, Benazet) closed with stairs,
+l'Eveque and Saint-Nazaire square; on the inner ring the Tour du Treseau square under a steep hipped roof between two corner
+turrets, and the TOUR PINTE, the counts' slender watch tower, ~27 m over the court (four storeys over the walk, a shallow roof); the Narbonnaise barbican's half moon put into the outer ring's gap, bulging to the field, its outer gate on its south-east
+side over a dry ditch and bridge (in, then a turn to the gate between the towers). The Chateau Comtal's curtain runs from the Tour Pinte (in the town wall) round its south, east and north to the
+Tour de la Chapelle (in the town wall), with its four towers, its twin-towered gate, hoardings, the moat (the town's
+platform cut round it), the bridge and its barbican's half moon (OSM tags it "Grande Barbacane"; the real one was the lost barbican by the Aude, of
+which a stump stands at the caponniere's foot). The town stands on a platform 3 m over the
+lists (its edge under the inner wall: a 4 m terrain cell straddling the wall made the street at a tower's door a slope,
+and the door unreachable); 199 of OSM's 290 houses on their oriented rectangles, as `sweep` `paths` grouped by width and
+height (walls and roofs: ~100 parts for all), kept clear of a lane inside the wall, the towers and the flights. Checks:
+archcheck 0, supportcheck 0, accesscheck (CELL=.5) every floor reached -- both wall walks continuous and reached by 17
+flights (8 inner, 7 outer, 2 in the chateau) and the tower stairs. ~171k triangles (the old oval: 38k), most of them the 49 towers' walls and stairs.
+
+**Ridge walls** (2026-12-22, the Great Wall at Badaling): options of `Curtain`, all off by default (Carcassonne, Malbork,
+Neuschwanstein regenerate byte-identical): `batter` (the OUTER face leans out, metres a metre down; the inner face stays
+plumb so flights stand against it), `inner=(h, t)` (a low inner parapet, the Ming yuqiang, cut open where a flight lands --
+the flights are set out before the runs), `treads={"grade", "rise"}` (where the walk climbs steeper than `grade`, steps a
+`rise` each between the parapets, the walk a ramp under them; not in the last 1.5 m of a run, where it ramps into the
+tower's door), `merlon_slope` (each merlon level-topped, its foot down to the breastwork's lower end: stepped battlements),
+`holes=(w, h)` (a shot hole in each merlon's outer face). `tower(..., back=, build=)`: a square tower's projection past the
+inner face, and a function that draws the tower instead of the curtain's own (the runs, their ends and `_doors` stay the
+curtain's) -- the Ming dilou solid to the walk. `flight(..., railing=False)`. Lessons: a tower astride a sharp corner of
+the line takes the walk in through a corner of its room (a 9.5 m doorway was asked for) -- set it a few metres along a
+leg; a flight's foot must stand on the ground AS DRAWN (a coarse terrain grid lies a metre and more under the analytic
+crest: the flight hung over it and nothing reached the walk); a 1.3 km site does not fit the reach check at a .5 m cell --
+the generator writes a stretch alone (`GW_CHECK=s0,s1`, a stair up to it) and the stretches are checked in turn; at a
+.5 m cell the walker's reach spans ~.7 m and takes in TWO risers, so a tread rise over ~.22 m stops it on a steep
+stretch (the game's own walker climbs them) -- the Great Wall's treads rise .2 m. On an 18 m terrain grid a ridge wall shows 12-16 m on steep flanks (the nodes either side lie far down the slope): grade the flanks gently (.2 m a metre for 4-10 m out, then blend to the DEM) and keep any levelled court from pulling the wall's flanks down -- the wall then shows 11 m at most.
+
+## Bridges: a library of types and 37 bridges (2026-12-22)
+
+**tools/archgen/bridges.py** is a generator library of bridge TYPES; **tools/archgen/bridge_assets.py** builds the bridges in
+`assets/architecture/bridges/` from it (`python3 tools/archgen/bridge_assets.py [word ...]` rebuilds those whose name
+holds a word, all without one; each writes its JSON, its finish `assets/finishes/<name>.json`, and registers both in the
+catalogue's **Bridges** category through `kit.index_add`). The library writes only the engine's own parts (box, prism,
+screen, sweep, loft, column, bars, wall, roof, terrain, marker, flight): no engine change. x runs along every bridge
+(a curved or kinked one: its runs each in a frame), z across, y up; the deck's top is the number most functions take.
+
+**The frame of a bridge.** `Bridge(name, title, era, region, about, mats, facts)` collects the parts; `B.add` marks
+every part that is not walked `flatRoof` (a bar's or a cable's top is no floor the walk must reach); `B.last(names)`
+moves parts to the end of the build (what rests on parts made later: a promenade on its truss, a deck on its masts);
+`with B.frame(x, z, yaw):` builds the parts made inside turned and moved (a kinked or curved bridge's straight runs, one
+of Hohenzollern's three bridges); `B.view(...)` names camera views; `B.write()` writes the asset, its finish (one rule a
+material group: stone, voussoirs, steel, cable, timber, roads... palettes added to `assets/patterns/palettes.json` by
+`ensure_setup`) and the catalogue entries. `site(B, x0, x1, profile, zh, water, cell, z_profile, zc)` lays the ground (a
+`terrain`) and the river (a water box at 0): `banks(xl, xr, top, slope)` makes the usual profile -- land at the deck's
+level beyond both ends, coming down at a slope the access walk can climb (.45 at CELL 1; .9 at .5) -- `gentle(pts, smax)`
+raises a profile where it is steeper; `z_profile(x, z, y)` lets a curved bridge's valley be a function of both.
+
+**The types: one call a bridge** (the end of bridges.py). Each builds the whole structure of its type over a laid
+site -- foundations, piers, abutments, what spans, the walked deck with its railings -- and works out the offsets between
+them itself (the deck's depth, the truss or girder under it, the hangers' feet, the bearings), so a bridge of another
+size is a different number, not new code; each returns the levels it set out. `girder_viaduct(stations, deck_y, girder
+box|plate, depth, haunch, pier kind)`; `viaduct_arches(n, span, pier, deck_y, width, radius=None|R, per_run)` (straight
+or curved masonry); `truss_bridge(stations, yb, h|f(t), zh, pattern, through|deck, deck=True, pier={kind masonry|column|
+trestle})`; `cantilever(main, arm, anchor, susp, deck_y, top)` with `cantilever_unit` (the arm toward the river by its
+sign, the anchor arm toward its pier) and `forth_unit`; `arch_bridge(span, rise, deck_y, kind deck|through, rib
+box|truss)`; `suspension_bridge(main, side, tower_top, sag, deck_y, stiffen truss|box)`; `cable_stayed(main, side,
+deck_y, top, pylon_kind, planes, arrangement, n, spacing)` with `stayed_deck` (n, spacing, first worked out from the main span unless given); `movable(span, deck_y, kind
+bascule|swing|lift, open_deg | turn | lift)`; `covered(span, deck_y, truss, walls)`; `timber_arch(spans, pier, deck_y,
+rise_deck, rise_arch)`; `trestle(x0, x1, deck_y, every)`. The 15 generic-* assets are each one call of these with a few
+numbers. The famous bridges call the low-level helpers (`masonry`, `suspension`, `pylon`, `truss_span`...) directly, by
+design: each has details of its own (Brooklyn's promenade and stays, the Forth's tubes, Sydney's pylons, Hohenzollern's
+three bridges) that a type builder's few numbers do not describe. **They raise ValueError** where the numbers make no bridge: a main cable's lowest point under `min_hanger` over
+the deck (`suspension` itself checks this too), a through truss (or cantilever tip, or tied arch) leaving less than
+HEADROOM over the deck (5 m road, 6.5 m rail, 2.6 m foot), stays reaching past mid-span or landing off the deck, 2 x arm +
+suspended span not the main span, a walk over a timber arch steeper than .62, a bascule past 85 degrees, an unknown pier, pylon, girder or stay arrangement kind, a lift higher
+than its towers allow, and, given `clearance`, a span's underside lower than it over the water. `site(..., rock="all" |
+slope)` gives bare rock (the "rock" material) everywhere or wherever the ground is steeper than `slope` (a second terrain
+sheet a little over the first there, under it elsewhere: Landwasser's cliff). `B.write()` writes camera views to
+$BRIDGE_VIEWS only when that is set (the render scripts' file).
+
+**Shared parts.** `deck` (slab walked, kerbs, footways, ballast and rails, railing, lamps); `railing` (parapet,
+balustrade, iron, lattice, mesh, glass, timber; following `yfn` on a humped deck); `lamps`; `pier_masonry` (cutwater
+plans), `pier_column` (single, twin, wall, hollow: a tapering box with a flared head, split: one shaft parting into two near the top; cross head); `abutment`; `bearings` (blocks set 5 cm into what carries
+and what is carried); `anchorage` (a block with HOUSINGS the cables end in); `Lines` + `truss_face` (pratt, howe,
+warren, warren-v, x, k, lattice, n) + `truss_span` (through or deck, inclined ends, a Parker/camelback/bowstring top
+chord as a function); `lattice_pier` (four battered legs and X bracing: Garabit's pylons, Duluth's towers);
+`arch_ribs` (truss or box ribs, parabolic or circular, crescent depth, splay; returns the chords' heights); `cable`,
+`cable_path`, `suspension` (main cables from anchorage to saddle to saddle, hangers meeting cable and deck chord, Roebling's
+stays, side spans hung or not); `portal_tower`, `pylon` (H, A, inverted Y, diamond, single, bent) + `stays` (harp, fan, semi-fan);
+`bascule_leaf` (hinged, an angle; cantilevered, or hung from balance beams); `masonry` (one screen body with an arch notch
+each, voussoir rings, cutwaters with hip caps, paving and parapets with coping); `curved_masonry` (straight runs of
+`masonry` on an arc, joint blocks where two meet); `masonry_tower`, `gate_tower`; `box_girder`, `i_girders`;
+`trestle_bents`; `covered_house` (boarded or open sides, a boarded ceiling on the ties -- without it the walk counts as a roof space and accesscheck skips it --, roof, gabled portals).
+
+**Engineering sense, held by the checks.** Every bridge passes build/supportcheck.mjs: a hanger's top is inside its
+cable and its foot in the deck's chord; a main cable's ends are inside the anchorage housings and its top inside the
+saddle; stays end inside the pylon and the deck box; arch ribs end in springing blocks or abutment towers (Sydney's
+bearing pins on the towers' faces); a cantilever arm's suspended span overlaps the arm's tip; Duluth's counterweights hang
+from solid ropes into the sheave houses (a bar is a shell: nothing hangs from it). `cantilever` is set only on a raised
+bascule leaf (generic-bascule, Erasmusbrug's, Tower Bridge's); Amsterdam's leaves are hung, not cantilevered. Moving
+parts do not move (the engine has no hinge for architecture): bascules are built closed or at a fixed angle, Duluth's
+span lowered, the swing span closed. The access walk sets out from the site's edge at the ground near 0 and climbs
+.5 m a cell: where the banks are quays or a gorge too steep for it, `banks(..., fall=True)` (or a profile's own end
+points) lets the land fall gently to .3 m at the margins so it comes in from there; a ballast bed stands only 10 cm
+proud of the deck. build/accesscheck.mjs takes **CELL** now (the walk's grid, .25 m by default): a long
+bridge at CELL=1 or .5 so it fits in memory -- a step is still .5 m up, so a coarser cell climbs slopes up to .5/CELL.
+Checked (2026-12-22): every floor reached in all 37 -- at the default .25 the 13 small ones (the generic covered, timber
+arch, bascule, swing, lift, masonry, truss and trestle bridges, Stari Most, Kapellbrücke, Ponte Vecchio, Magere Brug,
+Kintai-kyo), at .5 the middle-sized, at 1 the long suspension, cable-stayed and cantilever ones. A raised lift span's
+deck is not walked (out of reach). A deck must not run through masonry: inside a `wall` tower its top is a floor the
+walk cannot reach (Széchenyi's deck and footways stop at the towers' faces, only the road passing under the arch;
+Brooklyn's roadways run inside the arches' width; Stari Most's Tara tower has a solid core).
+
+**The bridges** (SOURCED figures from Wikipedia; the rest ESTIMATED, said so in each `_about`):
+
+| asset | type | key dimensions |
+|---|---|---|
+| charles-bridge | masonry, statues, towers | 16 segmental arches 16.6-23.4 m, 9.5 m wide, 30 statues, Old Town and Lesser Town towers |
+| ponte-vecchio | masonry with houses | arches 27 + 30 + 27 m (rise 3.5-4.4 m), shops on brackets, Vasari Corridor |
+| stari-most | humped single arch | 28.7 m span, crown ~21 m over the river (hump eased to .6), Halebija and Tara towers (Tara's body solid) |
+| generic-masonry | masonry | 5 arches 14-18 m |
+| generic-viaduct | curved masonry viaduct | 9 x 14 m arches, R 160 m, 32 m high |
+| glenfinnan-viaduct | curved viaduct | 21 x 15.24 m arches, R 241 m, 380 m, 30 m high |
+| landwasser-viaduct | curved viaduct into a tunnel | 6 x 20 m arches, R 100 m, 65 m high |
+| europabruecke | box girder, tall piers | main span 198 m, deck 190 m up, piers to 146.5 m |
+| generic-girder | haunched box girder | 5 x 40 m, twin columns |
+| hohenzollern-bridge | tied arch trusses x 3 | 118.6 + 167.8 + 118.6 m, equestrian statues |
+| river-kwai-bridge | truss spans | 11 x 22 m: curved-chord spans and the two angular ones |
+| generic-truss | Pratt through truss | 3 spans 65/70/65 m |
+| forth-bridge | cantilever | 2 x 521.3 m spans, towers 110 m, arms 207.3 m, suspended spans 106.7 m, rail 47.8 m |
+| quebec-bridge | cantilever | 549 m span, arms 177 m, suspended 195 m, anchor arms 157 m |
+| generic-cantilever | cantilever | 300 m main span |
+| sydney-harbour-bridge | steel through arch | 503 m span, top 134 m, deck 48.8 m wide, pylons 89 m |
+| garabit-viaduct | iron crescent deck arch | 165 m span, 52 m rise, rail 122 m up, 565 m long |
+| generic-arch | concrete deck arch | 140 m span, 35 m rise, box ribs |
+| generic-through-arch | steel tied arch | 110 m span, 18 m rise, lattice ribs |
+| brooklyn-bridge | suspension + stays | 486.3 m span, towers 84.3 m, 41 m clearance, promenade over the roadways |
+| akashi-kaikyo | suspension | 1,991 m span, towers 298.3 m, stiffening truss |
+| szechenyi-chain-bridge | chain suspension | 202 m span, two chains a side, lions |
+| generic-suspension | suspension | 400 m span, towers 110 m, sag 46 m |
+| millau-viaduct | multi-span cable-stayed | 204 + 6 x 342 + 204 m, masts 87 m over the deck, 3 % fall |
+| russky-bridge | cable-stayed, A pylons | 1,104 m span, pylons 320.9 m |
+| erasmusbrug | cable-stayed bent pylon + bascule | 139 m bent pylon, 52 m bascule |
+| generic-cable-stayed | cable-stayed, H pylons, harp | 300 m span, pylons 130 m |
+| magere-brug | timber double bascule | balance beams on gantries, timber arches |
+| aerial-lift-bridge | lift | 118 m span, towers 69 m |
+| generic-bascule | trunnion bascule, raised 72 deg | 30 m leaf |
+| generic-swing | swing | 72 m truss on a pivot pier |
+| generic-lift | vertical lift, raised 18 m | 60 m span |
+| kapellbruecke | covered timber, kinked | 204.7 m, Wasserturm 34.5 m |
+| kintaikyo | Japanese timber arches | 5 spans, 3 arches of 35.1 m, 193.3 m |
+| generic-covered | covered, Town lattice | 46 m |
+| generic-timber-arch | Japanese timber arches | 18 + 22 + 18 m |
+| generic-trestle | timber trestle | 150 m, 32 m high |
+
+The older Tower Bridge and Golden Gate Bridge (assets/architecture/) are kept as they were; they were not rebuilt with the library.
+
+## The coffered barrel and the triumphal arch (2026-12-22)
+
+**`coffered-barrel`** (assemble.js `part_cofferedBarrel`): a half-round vault SHELL, `radius` inside, `thickness` to its
+back, `length` along local z, placed by the middle of its springing line; its soffit cut into `nu` coffers round by `nv`
+along (build.js `cofferedSurface`, `ku` facets across each, `steps` rings, `depth`, `frame`); `nu: 0` a plain soffit of
+`ku` facets. It LINES a round-headed opening cut `thickness` wider: its back meets the opening's reveal (hidden), its
+ends sit in the opening's hole on the faces, its feet are the impost ledge seen from below -- so a wall keeps its
+passages as openings and they get coffered vaults without being rebuilt as piers and barrels. Kind "ceiling".
+**tools/archgen/triumphal.py** builds a Roman triumphal arch from the pieces (body + lined passages, archivolts, keystones,
+the order on pedestals, ressauts, attic hollow or solid with plinths and panels, a newel stair in an end pier to the
+attic); the Arch of Constantine is the first built on it (constantine.py: 25.9 x 7.4 x 21 m, OSM orientation and fence).

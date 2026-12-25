@@ -1,0 +1,919 @@
+# ELECTRIC AND ELECTRONIC THINGS, their forerunners, and other small machines.
+
+# ---- power and light
+antenna : group "TV aerial"
+  @note rooftop yagi aerial on its mast, front view
+  @stand
+  mast: limb 0,0 0,-150 steel 11 flat
+  clamp: box 17,5 silver x 3 at 0,-34+i*-36 thick 1.2
+  rod: limb -10,-13 10,13 steel 5 x 9 at -72+i*20,-134
+  rod: limb -17,-19 17,19 steel 5 x 2 at -100+i*14,-134
+  boom: limb -92,-134 90,-134 steel 9 flat
+  joint: box 18,20 iron at 0,-134
+  joint: box 13,13 black at -44,-134
+battery : group "Battery"
+  @note cylinder cell standing up, its plus cap on top
+  @stand
+  body: blob 40,-160! 40,-8 26,2 0,5 both green shaded
+    mark head: box 100,46 black at 0,-138
+    mark line: box 100,4 amber at 0,-113
+    mark light: box 12,200 green+40 at -26,-60 fade .36
+  plus: text "+" 62 white bold at 0,-64
+  top: oval 40,11 steel at 0,-160
+  cap: blob 13,-172! 13,-162 0,-157 both silver
+  cap-top: oval 13,4.5 white at 0,-172
+charger : group "Charger"
+  @note plug-in charger block with its cable and connector
+  @stand
+  cable: limb 40,-14 78,-6 92,-26 122,-30 128,-12 104,-6 78,-24 grey-55 8
+  end: box 24,13 black at 72,-20 turn 25 round 3
+  pins: plug-pins gap 12 len 30 at 14,-98
+  body: box-soft black w 84 h 92 deep 18
+  lamp: oval 3 lime at -28,-76 edge none
+  mark-it: box 16,12 black+20 at 24,-22 round 2 thick 1.4
+extension-lead : group "Extension lead"
+  @note four-way socket strip with a lit switch, seen from above
+  cable: limb 94,8 112,24 98,48 40,60 0,62 white-12 6
+  plug: cable-end at -26,62
+  body: box 208,50 white round 9 shaded 10
+  well: socket-round r 17 x 4 at -80+i*40,0
+  switch: box 24,27 red round 3 at 82,0
+  light: box 18,8 red+45 at 82,-6 edge none round 2
+fuse : group "Fuse"
+  @note glass cartridge fuse with its wire, lying at a slant
+  glass: box 130,48 glass
+  wire: line -60,2 -20,-6 0,6 20,-6 60,2 iron 2.4
+  bead: oval 6,4 lead at 0,2 thick 1.2
+  light: box 110,6 white at 0,-14 edge none fade .64
+  cap: box 34,58 steel+20 round 5 at 66,0 mirror shaded
+  turn -14
+light-switch : group "Light switch"
+  @note rocker wall switch, front view
+  plate: box 150,150 white round 10 shaded 10
+  frame: box 64,96 white-14 round 5
+  rocker: box 52,84 white round 4
+    mark low: box 80,44 white-10 at 0,22
+plug : group "Plug"
+  @note round two-pin plug and its cable
+  cable: limb 0,34 4,62 -20,70 -62,76 -88,84 white-6 11
+  pins: plug-pins gap 18 len 58 at 0,-34
+  neck: poly 14,28 8,52 both white-10 round 2
+  body: blob 54,-30! 52,14 34,32 0,36 both white shaded
+  face: oval 54,17 white-8 at 0,-30
+  hole: oval 7,3 grey at 18,-31 mirror thick 1.2
+socket : group "Socket"
+  @note earthed wall socket (two holes, two earth clips), front view
+  plate: box 150,150 white round 10 shaded 10
+  well: socket-round r 50
+solar-panel : group "Solar panel"
+  @note a panel of blue cells tilted on its frame
+  @stand
+  leg: limb 0,-24 -14,4 iron 7 x 2 at -58+i*22,-4
+  leg: limb 0,-34 16,4 iron 7 x 2 at 54+i*24,-4
+  panel: view
+    frame: poly -104,-22 -46,-140 104,-130 46,-14 blue-8
+    line: line -104+i*30,-22 -46+i*30,-140 sky 2.4 x 6
+    line: line -104+i*14.5,-22-i*29 46+i*14.5,-14-i*29 sky 2.4 x 5
+    shine: poly -30,-10 26,-140 62,-140 6,-10 white fade .03 edge none
+  rim: line -104,-22! -46,-140! 104,-130! 46,-14! -104,-22! steel 5
+generator : group "Generator"
+  @note portable petrol generator in a tube frame
+  @stand
+  body: slab iron w 128 h 74 deep 14 at -5,-18
+  tank: box 122,30 red round 14 at 2,-112 shaded
+  cap: box 18,16 black round 3 at 24,-128
+  vent: box 48,62 iron+16 round 2 at -38,-54 thick 1.6
+    mark bands black 9 .4
+  engine: box 50,40 red round 2 at 28,-66 
+    mark bands red-30 5 .3
+  panel: box 50,18 black at 28,-30 round 2 thick 1.6
+  hole: socket-round r 7 x 2 at 17+i*22,-30
+  tube: limb -78,-8 -78,-128 -64,-146 64,-146 78,-128 78,-8! -78,-8! black 9
+  wheel: oval 13 black at 56,-8 mirror
+  hub: oval 5 steel at 56,-8 mirror thick 1.2
+
+# ---- cameras and film
+camera-front : group                                 # a camera from the front, 150 by 96, its foot on y 0; the lens a little right
+  @stand
+  with color silver, top_c color+14, r 34
+  body: box-soft color w 150 h 96
+  lens: lens-eye r r at 16,-46
+digital-camera : camera-front "Digital camera"
+  @note pocket digital compact: flat silver body, small zoom lens, flash
+  grip: box 18,92 color-20 round 6 at -64,-48 thick 1.6
+  button: box 24,7 color-10 at 38,-106 behind
+  flash: box 28,14 cream at -34,-76 round 2 thick 1.6
+  lamp: oval 3 amber at -8,-80 thick 1
+slr-camera : group "SLR camera"
+  @note film SLR: chrome top, prism hump, big lens
+  @stand
+  dial: box 26,18 steel round 2 at 58,-104 mirror
+    mark stripes steel-30 6
+  lever: limb 60,-104 82,-122 black 6
+  body: box 170,84 black round 8 at 0,-42
+    mark grain: speckle grey-30 60 1
+  plate: poly -84,-96 -76,-104 76,-104 84,-96 84,-80 -84,-80 steel+14 round 3
+  hump: poly 30,-88 18,-128 both steel+20 round 3
+  window: box 26,12 navy at 0,-106 round 2 thick 1.4
+  button: oval 5 red at 70,-70
+  lens: lens-eye r 47 metal iron at 0,-44
+box-camera : group "Box camera"
+  @note early 1900s box: a simple lens, a winding knob, a carry strap
+  @stand
+  strap: limb -24,-158 -16,-174 36,-174 44,-160 brown 11
+  body: slab black+8 w 108 h 140 deep 38
+    mark grain: speckle grey-40 40 1.2 on front
+  lens: lens-eye r 28 metal iron at 0,-64
+  finder: box 20,14 silver at -36,-122 round 1
+  pane: box 12,7 navy at -36,-122 edge none
+  plate: box 16,7 silver at 36,-18 thick 1.2
+  winder: oval 6,8 steel at 74,-72
+instant-camera : group "Instant camera"
+  @note instant camera pushing out a square print
+  @stand
+  body: box 160,152 silver round 8 at 0,-78 shaded 10
+    mark low: box 200,70 blue at 0,40
+  lens: lens-eye r 32 metal iron at 0,-82
+  flash: box 36,22 sky+20 at -48,-130 round 2
+  finder: box 28,16 navy at 52,-134 round 2
+  button: oval 8 red at 58,-90
+  slot: box 106,7 black at 0,-30 round 2
+  print: poly -42,-28 42,-28 52,8 -52,8 white
+  photo: landscape at 0,-12 size .5,.24
+bellows-camera : group "Plate camera"
+  @note field camera on a tripod: wooden back, pleated bellows, brass lens
+  @stand
+  leg: limb 0,-96 0,0 leather-6 7
+  leg: limb 12,-94 62,-4 leather+8 8 mirror
+  head: box 62,10 walnut at 0,-98
+  bed: slab leather+16 w 138 h 9 deep 8 at 2,-104
+  bellows: poly -36,-176 34,-160 34,-118 -36,-114 black
+    mark stripes black+30 9 .3
+  back: slab leather+8 w 28 h 70 deep 8 at -52,-114
+  screen: box 18,54 glass-8 at -53,-149 thick 1.6
+  front: box 14,54 leather+12 at 40,-140
+  lens: box 24,26 brass at 58,-140 round 2 shaded
+  hood: box 11,34 black at 74,-140 round 4
+webcam : group "Webcam"
+  @note small round camera on a monitor clip, its cable
+  @stand
+  cable: limb 26,-20 54,-6 90,-6 black 7
+  neck: box 18,24 iron at 0,-60
+  clip: poly 36,-50 24,-2 both black round 4
+  jaw: box 78,14 black+10 round 5 at 0,-46
+  head: box 136,66 black round 32 at 0,-100
+  lens: lens-eye r 24 metal iron at 0,-100
+  lamp: oval 3 sky at 42,-100 edge none
+video-camera : group "Video camera"
+  @note shoulder camcorder in profile: lens and hood to the right, eyepiece at the back
+  @stand
+  handle: limb -52,-78 -46,-108 34,-114 38,-76 black+8 13
+  mic: limb 24,-116 72,-116 black 13
+  eyepiece: limb -92,-82 -44,-82 black+10 15
+  cup: oval 6,11 black at -94,-82
+  body: poly -72,-60 -58,-74 50,-78 62,-66 62,-10 -66,-2 -80,-20 black round 6 shaded 12
+  panel: box 52,34 black+16 at -26,-36 round 3
+  door: box 30,20 iron at -26,-36 round 2 thick 1.6
+  lamp: oval 3 red at 44,-66 edge none
+  barrel: box 32,48 iron at 76,-40 round 2
+    mark stripes black 6 .4
+  hood: poly 90,-62 114,-80 114,0 90,-18 black round 3
+  glass: oval 5,38 indigo at 115,-40
+film-projector : group "Film projector"
+  @note reel-to-reel cine projector, lens to the right
+  @stand
+  light: poly 86,-48 122,-68 122,-16 86,-34 lemon fade .25 edge none
+  arm: limb -42,-80 -56,-130 forest 11
+  arm: limb 34,-80 46,-120 forest 9
+  film: line -88,-122 -52,-82 brown 2
+  film: line 66,-110 30,-82 brown 2
+  reel: reel-tape r 42 holes 5 at -58,-142
+  reel: reel-tape r 32 holes 5 at 46,-122 wound paper-10
+  foot: box 16,10 black x 2 at -50+i*78,2
+  body: slab teal-14 w 132 h 66 deep 14 at -12,0
+  grille: reel-grille w 42 n 7 color teal-40 at -46,-34
+  knob: dial-knob r 12 at 18,-36
+  lens: box 24,20 black at 66,-40 round 2
+  lens: box 11,28 iron at 82,-40 round 3
+  glass: oval 3,12 sky at 88,-40
+film-roll : group "Film roll"
+  @note 35 mm film cassette with its tongue pulled out
+  @stand
+  film: poly 30,-128 104,-128 104,-92 84,-84 66,-48 30,-48 orange-26 round 5
+    mark hole: box 6,6 paper x 9 at 42+i*8,-121 round 1 
+    mark hole: box 6,6 paper x 4 at 42+i*8,-54 round 1
+  pin: box 16,24 black at -12,-170 round 3
+  body: box 88,130 blue at -12,-88 shaded
+    mark label: box 120,32 silver 
+    mark light: box 10,200 white at -30,0 fade .09
+  cap: oval 48,16 black at -12,-150
+  cap: oval 48,16 black at -12,-20
+floppy-disk : group "Floppy disk"
+  @note 3.5-inch disk: sliding metal shutter, plain label
+  @stand
+  case: poly -88,-178 76,-178 88,-166 88,0 -88,0 navy round 3
+  shutter: box 90,62 steel at 4,-147 shaded 10
+  slot: box 22,48 navy at 22,-147
+  label: box 140,94 white at 0,-47
+    mark head: box 200,14 red at 0,-41
+    mark line: line -56,0 56,0 grey+20 2 x 4 at 0,-20+i*18
+  notch: box 8,12 black at 80,-16 mirror edge none
+cassette : cassette-tape "Cassette tape"
+  @note compact cassette, front view (1970s-90s)
+  words: line -58,-34 26,-34 orange 2.4
+cd : group "Compact disc"
+  @note silver disc with its jewel case (1980s-2000s)
+  case: box 130,124 sky+30 at -30,0
+    mark art: box 130,124 blue+16
+    mark sun: oval 30 amber at 18,40
+  hinge: box 14,124 black at -90,0
+  disc: oval 72 silver at 32,0
+    mark gloss: sector 74 26 210 pink fade .36
+    mark gloss: sector 74 18 238 sky fade .49
+    mark gloss: sector 74 26 30 mint fade .36
+    mark gloss: sector 74 18 14 lemon fade .36
+  hub: ring 22,14 steel at 32,0 thick 1.4
+  hole: oval 7 paper at 32,0 thick 1.4
+vinyl-record : group "Vinyl record"
+  @note black disc with a plain label, sliding out of its sleeve
+  sleeve: box 130,140 blue at -36,0
+    mark sun: oval 42 amber at -2,20
+    mark sea: box 200,40 blue-20 at 0,62
+  disc: record-disc at 30,0 r 74
+
+# ---- telephones
+phone-block : group                                  # a mobile of keys 60 by 160, standing upright, its middle at the origin
+  with color iron, show olive+30
+  aerial: limb 16,-70 20,-112 black 9
+  case: box 62,160 color round 8 shaded 14
+  ear: reel-grille w 22 n 3 at 0,-62
+  screen: box 40,24 show round 2 at 0,-38 thick 1.6
+  keys: key-grid color white n 3 m 6 at 0,30 w 13 h 9 dx 17 dy 14
+  mouth: reel-grille w 14 n 1 at 0,73
+brick-phone : phone-block "Brick mobile phone"
+  @note 1980s handset: a big block, stub antenna, tiny display
+  word: line -14,-41 8,-41 ink 2
+  word: line -14,-35 14,-35 ink 2
+  turn 8
+flip-phone : group "Flip phone"
+  @note clamshell (late 1990s-2000s), open, front view
+  lid: box 74,92 steel round 12 at 0,-50 shaded 10
+  ear: line -14,-88 14,-88 iron 4
+  screen: screen-view w 48 h 60 at 0,-46
+  frame: box 50,62 none edge black thick 4 at 0,-46
+  hinge: box 60,12 steel-16 round 4 at 0,0
+  case: box 78,98 steel+8 round 10 at 0,52 shaded 12
+  ring: ring 12,6 steel at 0,22 thick 1.4
+  call: box 13,6 green round 2 at -25,20 thick 1.2
+  end: box 13,6 red round 2 at 25,20 thick 1.2
+  keys: key-grid color white-6 n 3 m 4 w 16 h 9 dx 21 dy 14 at 0,66
+smartphone : mobile "Smartphone"
+  @note glass slab with app tiles (2010s-)
+  @3d items/modern/electronics/smartphone
+  glass_c white
+  sky: box 74,46 sky at 0,-50 edge none under lens
+  hill: box 74,22 leaf at 0,-24 edge none under lens
+  card: box 62,26 white round 4 at 0,-38 thick 1 edge sky-20
+  sun: oval 5 amber at -22,-38 edge none
+  words: line -10,-42 22,-42 grey 3 x 2 step 0,8
+  tile: box 28,28 mix(blue;orange;i) round 5 x 2 at -16+i*32,8 thick 1.4
+  app: oval 6 mix(green;violet;i/3) x 4 at -25+i*16.6,42 edge none
+  turn 7
+mobile-dial : group                                  # a finger dial with ten holes
+  with r 38
+  plate: oval r steel+10
+  hole: oval r*.17 white around 10 by r*.74,0 fan 290 first 180 thick 1.4
+  hub: oval r*.42 cream
+  pin: oval r*.12 grey thick 1.2
+rotary-phone : group "Rotary telephone"
+  @note black desk set with a finger dial (1930s-1970s)
+  @stand
+  cord: coil-cord n 6 dx -3 at -66,-34
+  cradle: box 20,24 black at 32,-94 round 4 mirror
+  body: blob -46,-88! 46,-88! 58,-60 72,0! -72,0! -58,-60 black+4 shaded 10
+  dial: mobile-dial at 0,-40
+  stop: limb 26,-24 36,-10 steel 4
+  handset: handset at 0,-112 size 1.3,1.2
+push-button-phone : group "Push-button phone"
+  @note desk phone with a keypad (1970s-2000s)
+  @3d items/modern/electronics/desk-phone
+  @stand
+  top: poly -66,-34 -50,-104 64,-104 80,-34 cream+4
+  cord: coil-cord cream-30 n 9 at 80,-94 dx -.6
+  display: box 28,11 mint-10 at -44,-60 thick 1.4 skew -12
+  keys: key-grid n 3 m 4 w 22 h 7 dx 27 dy 10 at 14,-58 skew -10
+  red-key: box 14,7 red at 62,-70 round 2 thick 1.2
+  front: box 150,34 cream round 4 at 7,-17 shaded 8
+  handset: handset cream at 7,-104 size 1.15,1.1
+candlestick-phone : group "Candlestick telephone"
+  @note 1900s-1920s upright stand, earpiece on its hook
+  @stand
+  cord: limb -34,-60 -56,-40 -48,-18 -20,-10 brown-20 7
+  foot: blob 0,-26 22,-22 44,-6 40,3 0,5 both black
+  ring: box 24,7 silver at 0,-32 round 2
+  post: box 15,122 black at 0,-88
+  hook: limb 0,-112 -28,-112 silver 6
+  ear: limb -30,-110,13 -30,-54,7 black
+  ear-cup: poly -44,-122 -16,-122 -22,-106 -38,-106 black round 2
+  band: box 24,6 silver at 0,-126 round 2
+  neck: box 9,20 black at 0,-150
+  horn: poly 19,-184 10,-158 both black
+  mouth: oval 19,8 black+16 at 0,-184
+  hole: oval 11,4 black-30 at 0,-184 edge none
+wall-crank-phone : group "Wall telephone (crank)"
+  @note wooden wall set: two bells, crank, hanging receiver
+  bell: blob 0,0! 26,0! 24,-14 13,-18 2,-14 brass at 2,-92 mirror shine
+  box: box 88,98 leather at 0,-44 round 2
+  panel: box 70,64 leather+16 at 0,-32 thick 1.6
+  arm: box 13,30 black at 0,-46
+  horn: poly 9,-34 16,-18 both black
+  mouth: oval 16,6 iron at 0,-18
+  hook: limb -44,-62 -62,-70 silver 6
+  cord: limb -62,-12 -62,4 -48,12 -40,6 black 5
+  ear: limb -62,-72,16 -62,-52,8 -60,-12,14 black
+  ear-cup: oval 13,5 iron at -62,-78
+  crank: limb 44,-46 64,-34 black 7
+  grip: limb 66,-34 70,-10 black 11
+  ledge: poly -52,6 54,6 62,16 -58,16 leather+18
+  low: box 92,72 leather at 0,54 round 2
+  door: box 72,52 leather+16 at 0,54 thick 1.6
+  knob: oval 3.4 brass at 0,54 thick 1.2
+
+# ---- sound
+loudspeaker : box-machine "Loudspeaker"
+  @note speaker box: tweeter, woofer and a bass port
+  @3d items/modern/electronics/loudspeaker
+  color leather+8 w 96 h 176 deep 16
+  no foot
+  front: box 96,176 black at 0,-88
+  tweeter: speaker-cone color black cone_c iron r 21 at 0,-136
+  woofer: speaker-cone color black cone_c iron r 38 at 0,-68
+  port: oval 15,6 black-30 at 0,-16 edge grey
+boombox : group "Boombox"
+  @note portable stereo: two speakers, a tape deck, handle (1980s)
+  @stand
+  aerial: limb 60,-120 86,-162 silver 4
+  tip: oval 4 silver at 87,-164
+  handle: grip-bow w 124 h 26 wide 10 at 0,-120
+  body: box-soft silver w 190 h 122 deep 10 corner_r 6
+  scale: box 120,13 black round 3 at 0,-106 thick 1.6
+    mark tick: line -50+i*8,-4 -50+i*8,3 white 1.2 x 13
+    mark needle: box 2.4,20 red at 10,0
+  speaker: speaker-cone r 34 at 58,-54 mirror
+  deck: box 44,34 iron at 0,-72 round 3
+  tape: cassette-tape size .22 at 0,-72
+  keys: key-grid black n 5 m 1 w 7 h 9 dx 8.4 at 0,-46
+  knob: dial-knob r 7 at 13,-24 mirror
+  lamp: oval 2.4 red at 0,-28 edge none
+personal-cassette-player : group "Portable cassette player"
+  @note pocket tape player with headphones (1980s-90s)
+  @stand
+  cord: limb -8,-14 0,-50 20,-104 34,-104 black 4
+  band: arc 40,58 180 180 steel 6 at -48,-16
+  pad: oval 14,11 black at -88,-10
+  pad: oval 14,11 black at -8,-10
+  key: box 14,10 mix(red;silver;min(i;1)) x 4 at 18+i*18,-104 thick 1.4
+  body: slab iron w 92 h 100 deep 10 at 48,0
+  window: box 72,50 iron+18 round 3 at 48,-64
+  tape: cassette-tape silver size .36 at 48,-64
+  stripe: box 34,9 red at 28,-20 round 2 thick 1.2
+  words: line 56,-22 82,-22 grey 2 x 2 step 0,6
+headphones : group "Headphones"
+  @note over-ear headphones, front view
+  @stand
+  band: arc 74,86 180 180 black 17 at 0,-90
+  pad: arc 66,78 120 210 brown 6 at 0,-90
+  rod: box 10,34 steel at 74,-84 mirror
+  shell: box 24,70 black round 11 at 80,-36 mirror
+  cushion: box 18,62 iron round 9 at 62,-36 mirror
+  @fit 1
+gramophone : group "Gramophone"
+  @note wind-up disc player: wooden case, turntable, brass flower horn
+  @stand
+  crank: limb 74,-30 90,-26 92,-8 iron 7
+  grip: limb 92,-14 94,-2 black 10
+  horn: horn-flower at 66,-74 size 1.2,1.12
+  body: slab leather+8 w 134 h 54 deep 22 at -6,0
+  panel: box 108,30 leather+16 at -6,-28 round 2 thick 1.6
+  lock: oval 3.4 brass at -6,-28 thick 1.2
+  disc: oval 52,13 black at -2,-64
+  label: oval 14,4 red at -2,-65 thick 1
+  arm: limb 66,-76 50,-66 26,-67 silver 6
+phonograph : group "Phonograph cylinder player"
+  @note Edison type: a wax cylinder on a mandrel, a long horn
+  @stand
+  body: slab leather-2 w 128 h 52 deep 20 at -14,0
+  panel: box 100,32 leather+14 at -14,-26 round 2 thick 1.6
+  holder: box 10,24 black at 34,-72 mirror by -6,0
+  roll: box 66,22 brown-10 at -6,-74 round 3
+    mark stripes brown-34 14 .3
+  bar: limb -44,-92 36,-92 silver 5
+  stay: limb 62,-56 58,-126 iron 5
+  joint: oval 9 brass at -8,-102
+  horn: poly -8,-104 -6,-98 104,-134 86,-172 black round 3
+  bell: oval 11,22 brass at 95,-153 turn -28
+  throat: oval 7,16 black-20 at 96,-153 turn -28 edge none
+record-player : group "Record player"
+  @note turntable with a raised smoked lid (1960s-80s)
+  @stand
+  lid: poly -62,-90 -54,-172 102,-172 88,-90 grey+16 fade .64
+  body: slab leather+16 w 176 h 26 deep 44 at -10,0
+    top: poly -88,-26 -44,-90 132,-90 88,-26 silver by 10,0
+  hinge: box 14,6 black at -36,-90
+  hinge: box 14,6 black at 70,-90
+  disc: oval 62,22 black at -8,-58
+  groove: arc 50-i*10,17-i*3.6 360 0 grey-30 1.2 x 3 at -8,-58
+  label: oval 16,6 blue at -8,-58 thick 1.2
+  arm: limb 70,-76 70,-56 38,-42 silver 6
+  base: oval 10,6 iron at 70,-76
+  key: box 9,8 silver x 3 at -80+i*88-floor(i/2)*66,-13 thick 1.2
+  lamp: oval 3 red at 62,-13 thick 1
+reel-to-reel : box-machine "Reel-to-reel tape recorder"
+  @note open reels on an upright deck (1950s-70s)
+  color silver w 160 h 170 deep 12
+  no foot
+  low: box 160,62 black at 0,-31
+  tape: line -72,-104 -30,-74 30,-74 72,-104 brown 2.4
+  reel: reel-tape r 37 at -40,-126
+  reel: reel-tape r 37 at 40,-126 wound silver-14
+  head: box 56,14 iron round 3 at 0,-76 thick 1.6
+  meter: box 36,20 cream round 2 x 2 at -48+i*46,-46 thick 1.6
+  needle: line 0,7 -4,-6 red 2 x 2 at -48+i*46,-46
+  knob: dial-knob r 8 x 2 at 40+i*22,-46 color iron
+  key: box 10,9 white x 5 at -62+i*14,-16 thick 1.2
+  rec: oval 7 red at 52,-16
+radio : group "Radio"
+  @note modern kitchen radio: digital display, one big knob
+  @3d items/modern/electronics/radio
+  @stand
+  handle: grip-bow slate+10 w 118 h 24 wide 11 at 8,-134
+  body: box-soft linen w 160 h 126 deep 16 corner_r 12
+  grille: box 82,96 slate+20 round 8 at -32,-63
+    mark mesh slate-10 16 1.2
+  display: box 44,22 black round 2 at 44,-100
+  time: line -12,0 10,0 sky 3 at 44,-104 x 2 step 0,8
+  knob: dial-knob r 20 color silver mark_c iron at 44,-58
+  key: box 11,8 silver round 2 x 3 at 28+i*17,-22 thick 1.2
+transistor-radio : group "Transistor radio"
+  @note 1960s pocket portable: perforated grille, thumb-wheel dial, strap
+  @stand
+  strap: limb -40,-146 -56,-170 -44,-188 -28,-176 -36,-148 brown 7
+  wheel: box 9,56 silver round 3 at 66,-86
+  body: box-soft teal+10 w 108 h 146 deep 8
+  grille: box 92,80 silver round 4 at 0,-94
+    mark spots teal-30 9 2.4
+  dial: box 94,26 cream round 3 at 0,-26
+    mark tick: line -36+i*8,-6 -36+i*8,1 ink 1.4 x 10
+    mark needle: box 2.4,40 red at 2,0
+valve-radio : group "Valve radio"
+  @note 1930s cathedral set: arched wooden cabinet, cloth grille, tuning dial
+  @stand
+  body: blob 0,-190 36,-182 62,-150 70,-100 70,0! both leather shaded
+  cloth: view
+    arch: blob 0,-172 32,-162 50,-136 54,-76! both cream-14
+    weave: box 120,3 cream-34 at 0,-168+i*7 x 14 edge none fade .36
+    rib: limb 0,-190 0,-70 leather-6 7 at -34+i*17,0 x 5
+  foot: box 146,9 leather-18 at 0,-4 round 2
+  dial: sector 28 180 180 cream at 0,-46
+  tick: line 0,-25 0,-19 ink 1.4 x 7 at 0,-46 turn -72+i*24
+  needle: line 0,-46 12,-66 red 2
+  knob: dial-knob r 9 color brown-30 at 40,-26 mirror
+  knob-mid: dial-knob r 8 color brown-30 at 0,-20
+microphone : group "Microphone"
+  @note studio microphone in a ring mount on a desk stand
+  @stand
+  cable: limb -10,-4 -50,-10 -92,-4 black 6
+  foot: oval 42,8 black at 0,-6
+  pole: box 9,62 steel at 0,-36
+  body: box 30,72 steel at 0,-100 round 6 shaded
+  head: blob 0,-184 18,-174 20,-140! both steel+8
+    mark mesh iron 6 1.2
+  band: box 42,8 iron at 0,-138 round 2
+  hoop: arc 40,10 360 0 black 6 x 2 at 0,-104+i*26
+  hoop-side: limb 40,-104 34,-78 black 6 mirror
+  cord: line 40,-104 16,-116 red 2 mirror
+megaphone : group "Megaphone"
+  @note battery loudhailer with a pistol grip, its bell turned to the viewer
+  @stand
+  grip: limb -18,-52,20 -10,-4,24 black
+  back: box 28,30 red round 6 at -76,-78
+  body: box 42,40 white at -44,-78 shaded 10
+  bell: poly -26,-98 58,-156 58,0 -26,-58 white shaded 10
+    mark ring: box 13,200 red at 10,0
+  mouth: oval 21,79 white-14 at 60,-78
+  inside: oval 16,68 black at 62,-78
+    mark mesh grey-30 6 1.4
+
+# ---- screens and computers
+crt-box : group                                      # a tube's deep case from the front, a little to the right: 150 wide, its foot at 0
+  with color linen, w 150, h 130
+  back: poly -w/2+14,-h -w/2+26,-h-15 w/2+20,-h-12 w/2+26,-h+4 w/2+20,-20 w/2-6,-4 color-14 round 6
+  case: box w,h color round 8 at 0,-h/2 shaded 8
+crt-monitor : group "CRT monitor"
+  @note 1990s beige monitor: deep back, bowed glass, swivel foot
+  @stand
+  foot: oval 52,10 linen-14 at 0,-8
+  neck: poly 20,-30 26,-14 both linen-14
+  case: crt-box at 0,-26
+  rim: blob -60,-146! 0,-150 60,-146! 62,-95 60,-44! 0,-41 -60,-44! -62,-95 linen-26
+  glass: blob -54,-140! 0,-144 54,-140! 56,-95 54,-50! 0,-47 -54,-50! -56,-95 blue-6
+    mark glare
+    mark word: box 100,14 sky+20 at 2,-124 edge none
+    mark word: box 54,9 white at -20,-98 edge none
+    mark word: box 66,9 white at -14,-80 edge none
+  key: box 7,5 linen-20 x 3 at -56+i*10,-33 thick 1.2
+  lamp: oval 2.6 lime at 60,-34 thick 1
+crt-tv : group "CRT television"
+  @note 1960s-80s set: a deep box, bowed screen, knobs, rabbit-ear aerial
+  @stand
+  aerial: limb 0,-146 -38,-184 steel 4
+  aerial: limb 6,-146 50,-180 steel 4
+  tip: oval 4 silver at -39,-185
+  tip: oval 4 silver at 51,-181
+  foot: poly 58,-10 72,-10 66,6 58,6 black mirror
+  body: slab leather+8 w 178 h 134 deep 18 at -8,-8
+  rim: box 118,112 black round 14 at -28,-74
+  screen: view at -28,-74
+    glass: blob -52,-46! 0,-50 52,-46! 54,0 52,46! 0,50 -52,46! -54,0 day
+    picture: landscape size .78,.96
+    glare: box 24,240 white turn 28 edge none fade .05
+  panel: box 36,112 leather-2 at 56,-74 round 3 thick 1.6
+  knob: dial-knob r 11 x 2 at 56,-112+i*27
+  grille: reel-grille w 24 n 8 at 56,-40 
+flat-tv : tv-set "Flat-screen TV"
+  @note thin wide screen on a pedestal (2000s-)
+  @3d items/modern/electronics/television
+  screen: screen-view w 160 h 94
+  lamp: oval 1.6 red at 0,51 edge none
+desktop-computer : group "Desktop computer"
+  @note tower, flat monitor, keyboard and mouse (2000s-)
+  @3d items/modern/electronics/desktop-computer
+  @stand
+  tower: slab black w 44 h 124 deep 12 at 74,-2
+  slot: box 32,9 iron x 2 at 74,-108+i*15 thick 1.2
+  power: oval 4 sky at 74,-70
+  vent: line 58,-30+i*7 90,-30+i*7 iron+10 2 x 4
+  screen: tv-set glass_c white at -34,-92 size .76
+    mark-top: box 160,10 sky-6 at 0,-42 edge none
+    row: line -70,-22+i*13 20+20*odd(i),-22+i*13 grey+20 5 x 5
+    photo: box 44,28 sky at 50,-6 edge none
+  keys: poly -98,-20 14,-20 22,0 -106,0 white round 2
+  row: line -96-i*2,-15+i*5 12+i*2,-15+i*5 grey+16 2.4 x 3
+  mouse: oval 9,6 white at 36,-6
+laptop : group "Laptop"
+  @note open laptop seen from the front and a little above
+  @3d items/modern/electronics/laptop
+  @stand
+  lid: box 160,114 black round 6 at 0,-108
+  screen: screen-view w 146 h 98 at 0,-107
+  base: poly 80,-52 98,-6 both silver
+  lip: poly 98,-6 95,2 both silver-20
+  key: box 9.6-.0,6 black round 1 x 48 at (mod(i;12)-5.5)*(11.6+floor(i/12)*.7),-46+floor(i/12)*8 thick 1
+  pad: poly 24,-15 26,-8 both silver-12 thick 1.4
+tablet : group "Tablet"
+  @note tablet computer turned sideways, its pen beside it
+  case: box 190,134 black round 12 at 0,-10 turn -4
+  screen: screen-view w 168 h 112 at 0,-10 turn -4
+  pen: limb -62,84 58,74 silver 7
+  tip: poly 58,70 70,73 58,78 iron
+home-computer : group "Home computer (1980s)"
+  @note the computer inside a wedge keyboard, a small monitor on it
+  @stand
+  foot: poly 16,-66 22,-52 both linen-14
+  case: crt-box w 104 h 94 at 0,-60
+  rim: box 86,74 linen-24 round 8 at 0,-110
+  glass: box 76,64 forest-34 round 7 at 0,-110
+    mark row: line -30,-22+i*10 -30+44*rnd(i+4;.4;1.2),-22+i*10 mint 3.4 x 5
+    mark glare
+  body: poly -82,-54 82,-54 94,-10 -94,-10 brown-34 round 3
+  front: box 190,12 brown-44 round 3 at 0,-6
+  key: box 9,6 black+8 round 1 x 48 at (mod(i;12)-5.5)*(11.4+floor(i/12)*.6),-44+floor(i/12)*8 thick 1
+  special: box 14,6 amber round 1 at 74,-46 thick 1
+  bar: box 72,6 black+8 round 1 at -8,-14 thick 1
+keyboard : group "Keyboard"
+  @note computer keyboard seen a little from above
+  cable: limb 0,-48 4,-76 18,-86 46,-92 black 7
+  body: poly 98,-48 106,40 both plastic round 4
+  lip: box 212,9 plastic-20 at 0,42 round 3
+  key: box 9.4,11 white round 1 x 48 at -92+mod(i;12)*12.2-floor(i/12)*1.3+odd(floor(i/12))*2,-37+floor(i/12)*17 thick 1.1
+  low: box 14,11 white round 1 x 2 at -90+i*18,31 thick 1.1
+  space-bar: box 76,11 white round 1 at -32,31 thick 1.1
+  low: box 14,11 white round 1 x 2 at 18+i*18,31 thick 1.1
+  pad: key-grid n 3 m 4 w 9 h 10 dx 12 dy 16 at 78,-1 
+  lamp: oval 1.6 lime x 2 at 72+i*10,-40 edge none
+mouse : group "Computer mouse"
+  @note two-button mouse with a scroll wheel and its cable
+  @stand
+  cable: limb 0,-150 4,-182 40,-190 70,-172 66,-140 black 9
+  body: blob 0,-152 30,-144 44,-100 46,-44 26,-6 0,0 both cloud shaded
+  seam: line -45,-90 0,-82 45,-90 grey 2
+  seam: line 0,-150 0,-82 grey 2
+  wheel: box 11,26 iron round 5 at 0,-122
+games-console : group "Games console"
+  @note console box with its gamepad
+  @stand
+  cable: limb 0,-64 -4,-46 -40,-40 -46,-28 black 7
+  body: slab iron-6 w 160 h 34 deep 34 at -12,-66
+  line: line -72,-84 0,-84 black 2
+  lamp: oval 3 sky at 58,-82 edge none
+  drive: box 24,7 black at 32,-82 edge none
+  pad: gamepad at 6,-30 size 1.15
+handheld-console : group "Handheld game console"
+  @note handheld held sideways: wide screen, cross pad, four buttons
+  body: blob -96,-40! -60,-44 60,-44 96,-40! 104,0 100,38 70,40 0,32 -70,40 -100,38 -104,0 teal shaded 10
+  glass: box 94,68 black round 5 at 0,-8
+  screen: screen-view w 80 h 54 at 0,-8
+  cross-pad: box 28,9 black round 2 at -74,-10
+  cross-pad: box 9,28 black round 2 at -74,-10 edge none
+  stick: oval 8 black at -72,20
+  stick: oval 8 black at 72,20
+  button: oval 6 red around 4 by 12,0 at 74,-10 thick 1.4
+  slit: box 10,3 black at 7,31 mirror edge none
+hard-disk : group "Hard disk"
+  @note opened drive: platter, read arm, cast case
+  @stand
+  case: slab steel-14 w 140 h 150 deep 14
+  rim: box 128,138 steel-6 round 5 at 0,-75 thick 1.6
+  disc: oval 54 silver at -4,-90
+    mark gloss: sector 56 30 200 white fade .36
+    mark gloss: sector 56 30 20 white fade .16
+  ring: arc 40 360 0 silver-16 1.4 at -4,-90
+  hub: oval 13 steel at -4,-90
+  screw: oval 1.6 iron around 6 by 8,0 at -4,-90 edge none
+  heel: poly 36,-40 60,-48 64,-24 48,-14 black round 4
+  arm: poly 44,-34 52,-40 14,-100 6,-94 steel+14
+  chip: box 28,10 forest at -44,-16 thick 1.2
+  bolt: oval 3.4 iron at 60,-138 mirror thick 1.2
+  bolt: oval 3.4 iron at 60,-12 mirror thick 1.2
+mainframe : group "Mainframe computer"
+  @note 1960s-70s room computer: tape-drive cabinets and a light panel
+  @stand
+  side: poly 100,0 100,-166 110,-172 110,-8 linen-24
+  cabinet: group x 3 at (i-1)*67,0
+    body: box 67,156 linen-6 at 0,-78
+    head: box 67,12 blue at 0,-160
+  drive: group mirror at 67,0
+    glass: box 54,84 black round 5 at 0,-108
+    reel: reel-tape r 18 x 2 at 0,-128+i*40 wound black+20
+    door: box 50,16 linen-16 round 1 at 0,-48 thick 1.4
+    vent: reel-grille w 50 n 4 gap 7 color linen-34 at 0,-20
+  lights: box 54,78 black round 3 at 0,-110
+  lamp: oval 2.6 mix(red;lime;rnd(i)) x 30 at -20+mod(i;5)*10,-140+floor(i/5)*12 edge none
+  key: box 7,12 red x 6 at -25+i*10,-60 thick 1.2
+  key: box 7,10 white x 6 at -25+i*10,-44 thick 1.2
+  plate: box 52,26 linen-16 at 0,-18 round 1 thick 1.4
+printer : group "Printer"
+  @note inkjet printer, paper in and out
+  @3d items/modern/electronics/printer
+  @stand
+  paper: poly -44,-196 44,-196 50,-140 -50,-140 white
+  tray: poly 50,-150 62,-112 both black
+  body: box-soft cloud w 180 h 78 deep 24 at -8,-28
+  foot: box 40,26 cloud-14 round 5 at -80,-16
+  foot: box 40,26 cloud-14 round 5 at 64,-16
+  slot: box 132,13 black at -8,-56 round 2
+  sheet: poly -50,-50 34,-50 50,0 -66,0 white
+  row: line -44-i*3,-40+i*9 28+i*3,-40+i*9 grey+20 2 x 3
+  photo: poly 6,-22 38,-22 42,-8 8,-8 sky edge none
+  display: box 32,12 black at 54,-86 round 1
+  lamp: oval 2.6 lime at 26,-86 edge none
+scanner : group "Flatbed scanner"
+  @note flat scanner with its lid raised, a sheet on the glass
+  @stand
+  lid: poly -84,-86 -70,-180 90,-180 76,-86 silver
+  white: poly -70,-94 -58,-170 76,-170 64,-94 white thick 1.6
+  body: slab cloud w 176 h 18 deep 46 at -12,0
+    top: poly -88,-18 -68,-82 112,-82 88,-18 silver+10
+  glass: poly -84,-26 -66,-74 82,-74 64,-26 sky
+  sheet: poly -72,-34 -56,-72 20,-72 8,-34 white
+  row: line -54-i*3,-64+i*8 8-i*2,-64+i*8 grey+20 2 x 4
+  key: box 18,7 black at 56,-9 round 1
+  lamp: oval 2.4 lime at 40,-9 edge none
+router : group "Router"
+  @note wireless router: low box, three aerials, a row of lights
+  aerial: limb 78,-8 100,-92 black 12 mirror
+  aerial: limb 0,-8 0,-92 black 12
+  body: slab black+6 w 184 h 46 deep 14 at -6,42
+  lamp: oval 3 lime x 7 at -60+i*18,20 edge none
+usb-stick : group "USB stick"
+  @note memory stick with its metal plug and a key loop
+  loop: ring 18,13 silver at -92,0
+  plug: box 40,34 steel+16 round 1 at 82,0
+  hole: box 7,8 black x 2 at 86,-8+i*16 edge none
+  body: box 144,54 red round 9 at -8,0 shaded
+  panel: box 64,30 red+10 round 3 at -4,0 thick 1.6
+  lamp: oval 3 lime at -50,0 thick 1
+smartwatch : group "Smartwatch"
+  @note square watch screen with soft rings, a crown, a band
+  band: poly 22,-104 26,-48 both slate-14 round 3
+  band: poly 26,48 20,106 both slate-14 round 4
+  hole: oval 2 black x 3 at 0,72+i*11 edge none
+  buckle: box 60,16 none edge steel thick 5 at 0,-90 round 3
+  link: box 54,10 steel at 0,-52
+  link: box 54,10 steel at 0,52
+  crown: box 8,24 steel round 3 at 52,-16
+  crown: box 8,20 steel round 3 at 52,18
+  case: box 100,100 steel+10 round 18
+  glass: box 82,82 black round 9
+  tick: line 0,-34 0,-28 white 2.4 x 12 spin 30
+  hand: limb 0,0 16,-16 white 4
+  hand: limb 0,0 -6,-28 white 3.4
+  hand: line 0,0 6,26 red 1.8
+  pin: oval 3 red edge none
+remote-control : group "Remote control"
+  @note TV remote: power key, number pad, arrow ring
+  eye: box 34,10 wine at 0,-97 round 2
+  case: box 56,190 black+8 round 12 shaded 10
+  power: oval 6 red at -15,-78
+  keys: key-grid silver n 3 m 4 w 12 h 7 dx 16 dy 12 at 0,-46
+  ring: ring 19,8 iron+8 at 0,4
+  ok: oval 7 silver at 0,4 thick 1.2
+  low: key-grid iron+14 n 2 m 3 w 15 h 8 dx 26 dy 14 at 0,48
+  colours: box 9,5 mix(red;lime;i/3) x 4 at -17+i*11.4,80 round 1 thick 1
+  turn 14
+video-recorder : group "Video recorder"
+  @note VHS deck with a tape in front of its slot (1980s-90s)
+  @stand
+  foot: box 14,8 black x 2 at -78+i*140,-54
+  body: slab iron-10 w 190 h 50 deep 20 at -10,-58
+  slot: box 84,24 black round 2 at -52,-88 thick 1.6
+  flap: line -88,-88 -16,-88 iron 1.6
+  display: box 46,20 forest-34 at 28,-90 round 1 thick 1.4
+  time: line 10,-94 40,-94 lime 2.4 x 2 step -3,7
+  key: box 7,6 silver x 5 at 10+i*10,-70 thick 1
+  key: box 12,7 iron+14 x 2 at -86+i*16,-67 thick 1
+  lamp: oval 3 red at 68,-90 edge none
+  tape: cassette-tape size .46,.44 at -62,-22
+
+# ---- machines of house, shop and street
+atm : group "Cash machine"
+  @note wall cash machine: screen, keypad, card and cash slots
+  wall: box 170,196 sand-10 round 4
+    mark bricks sand-30 9
+  case: poly -62,-86 62,-86 62,86 -62,86 slate+20
+  hood: poly 62,-86 50,-72 both slate
+  frame: box 96,64 black round 3 at 0,-38
+  screen: box 84,52 blue at 0,-38
+    mark word: box 60,7 sky+20 at -4,-14 edge none
+    mark word: box 40,5 white at -14,0 edge none
+    mark word: box 48,5 white at -10,12 edge none
+  side-key: box 8,6 silver round 1 x 3 at 55,-54+i*15 mirror thick 1.2
+  board: poly 54,4 64,40 both slate+34
+  keys: key-grid n 3 m 4 w 13 h 6 dx 16 dy 8.6 at -20,21
+  key: box 16,6 mix(red;lime;i/2) round 1 x 3 at 30,9+i*9 thick 1.2
+  card: box 34,10 black round 2 at 30,52
+  lamp: oval 2.4 lime at 53,52 edge none
+  slot: box 96,12 black round 2 at -2,70
+  slit: line -40,70 36,70 iron 2
+cash-register : group "Cash register"
+  @note ornate brass till (1900s): key rows, sign flags, a crank, cash drawer
+  @stand
+  crank: limb 84,-86 98,-82 104,-74 iron 8
+  grip: limb 104,-78 108,-54 leather+8 11
+  crest: blob 0,-190! 14,-184 22,-164! both brass
+  crown: blob 44,-168! 52,-150 56,-130! both brass shaded 10
+  window: box 78,22 white at 0,-150 round 1
+  flag: box 14,14 white x 4 at -27+i*18,-150 thick 1.2
+  body: blob 66,-134! 76,-110 80,-70 86,-38! both brass shaded
+  scroll: arc 9,16 200 60 brass-26 2 at 66,-60 mirror
+  stem: line -48+mod(i;8)*13.8,-114+floor(i/8)*16 -48+mod(i;8)*13.8,-104+floor(i/8)*16 brass-34 1.6 x 32
+  key: oval 5 white x 32 at -48+mod(i;8)*13.8,-116+floor(i/8)*16 thick 1.6
+  drawer: box 180,38 leather at 0,-19 round 2
+  front: box 156,24 leather+14 at 0,-19 thick 1.6
+  knob: oval 4 brass at 0,-19 thick 1.2
+ceiling-fan : group "Ceiling fan"
+  @note four wooden blades round a motor, a light bowl below
+  @3d items/modern/household/ceiling-fan
+  blade: poly 20,-6 98,2 102,10 60,8 leather+8 
+  blade: poly -20,-6 -100,-14 -102,-6 -60,4 leather+8
+  blade: poly 16,-14 28,-24 54,-26 46,-18 leather-2
+  blade: poly -14,8 -44,24 -58,24 -34,8 leather+16
+  arm: line 94,4 12,-2 brass 4
+  arm: line -94,-10 -12,-2 brass 4
+  plate: box 28,8 brass at 0,-98
+  rod: box 10,70 brass at 0,-62 shaded
+  motor: blob 14,-26! 28,-18 28,4! 18,12! both brass shaded
+  bowl: blob 20,12! 16,30 0,44 both cream shaded
+  chain: line 18,38 18,80 brass 2
+  pull: oval 3.4 brass at 18,84 thick 1.2
+electric-fan : group "Electric fan"
+  @note desk fan: wire guard, blades, round foot
+  @3d items/modern/household/standing-fan
+  @stand
+  foot: poly 34,-22 46,0 both blue+14 round 3
+  key: box 8,5 white x 3 at -12+i*12,-13 thick 1
+  pole: box 14,50 steel at 0,-44 shaded
+  joint: box 20,9 blue at 0,-58 round 2
+  blades: group at 0,-132
+    blade: blob 0,-6! -14,-30 0,-62 26,-52 18,-24 sky x 3 spin 120
+  guard: wire-guard at 0,-132
+  hub: oval 14 blue at 0,-132
+mangle : group "Mangle"
+  @note wringer: two wooden rollers on a cast-iron stand, a big hand wheel
+  @stand
+  screw: limb 0,-140 0,-172 iron 9
+  bar: box 34,10 iron at 0,-174 round 4
+  roll: box 108,22 caramel round 7 x 2 at 0,-108+i*24 shaded
+  post: limb 58,-134,14 54,-70,12 58,-44,10 72,0,14 iron mirror
+  top: box 128,14 iron at 0,-140 round 2
+  low: box 108,9 iron at 0,-42 round 2
+  wheel: group at 88,-108
+    spoke: line 0,0 0,-34 iron 4 x 6 spin 60
+    rim: ring 38,31 iron
+    hub: oval 8 iron+14
+  grip: limb 114,-132 122,-156 leather+8 9
+robot : group "Robot"
+  @note toy-like robot: box head, round eyes, claw hands
+  @stand
+  aerial: line 0,-178 0,-200 steel 4
+  bulb: oval 6 red at 0,-202
+  ear: box 12,20 steel-20 round 2 at 44,-158 mirror
+  leg: box 18,46 steel-10 at 20,-36 mirror
+    mark bands steel-34 5 .2
+  shoe: box 34,20 slate round 5 at 20,-10 mirror
+  arm: limb 40,-118 58,-104 60,-68 steel-14 14 mirror
+  claw: line 56,-44 52,-58 60,-68 68,-58 64,-44 slate 6 mirror
+  body: box 86,80 steel round 5 at 0,-96 shaded
+  panel: box 60,38 black round 3 at 0,-106 thick 1.6
+  lamp: oval 4 mix(amber;red;i/2) x 3 at -14+i*14,-112 edge none
+  line: line -22,-98 22,-98 sky-10 3
+  bolt: oval 5 slate at 18,-72 mirror
+  neck: box 26,10 steel-20 at 0,-138
+  head: box 78,46 steel+8 round 6 at 0,-162 shaded
+  eye: oval 11 black at 17,-168 mirror
+  iris: oval 6 sky at 17,-168 mirror edge none
+  mouth: box 34,5 slate at 0,-148 round 2
+telegraph-key : group "Telegraph key"
+  @note a morse key: brass lever on a wooden base
+  @stand
+  board: slab leather+18 w 176 h 28 deep 16 at -8,0
+  wire: limb -72,-40 -96,-22 -98,-2 wine 6
+  wire: limb -58,-40 -82,-18 -84,-2 navy 6
+  post: oval 7,4 brass x 2 at -72+i*18,-40
+  post: box 10,14 brass at -58,-36
+  tower: poly 8,-68 14,-34 both brass at -16,0
+  screw: box 6,20 steel at 28,-48 round 1
+    mark thread steel-30 6
+  stop: box 10,18 brass at 58,-40
+  lever: limb -28,-72 74,-60 brass 9 flat
+  joint: oval 6 brass-14 at -16,-70
+  neck: box 9,12 brass at 72,-66
+  knob: blob 54,-78! 58,-90 72,-93 88,-90 92,-78! 72,-70 black shine
+typewriter : group "Typewriter"
+  @note black manual typewriter: round keys, platen with a sheet, return lever
+  @stand
+  paper: poly 40,-172 42,-120 both white
+  row: line -28,-160+i*9 28-12*floor(i/2),-160+i*9 grey+20 2 x 3
+  roll: box 172,20 black round 3 at 0,-122
+  end: oval 9,10 silver at 88,-122 mirror
+  lever: limb -88,-122 -96,-142 -112,-146 silver 7
+  body: poly 72,-112 84,-4 both black round 6 shaded 10
+  basket: blob 0,-114 44,-112 60,-98 40,-84 0,-80 both black-30
+  bar: line 0,-84 34*cos(i*12+210)*1.4,-84+30*sin(i*12+210) steel 1.4 x 11
+  trim: line -62,-72 62,-72 brass 2.4
+  key: oval 5 white x 44 at (mod(i;11)-5)*(12+floor(i/11)*.4)+odd(floor(i/11))*4-2,-62+floor(i/11)*13 thick 1.5
+  space-bar: box 60,6 silver round 2 at 0,-11 thick 1.2
+drum-machine : box-machine                           # washer, dryer: a round door below a panel
+  color cloud w 126 h 176 deep 14
+  seam: line -62,-146 62,-146 grey+20 1.8
+  dial: dial-knob r 9 color silver mark_c iron at 44,-160
+tumble-dryer : drum-machine "Tumble dryer"
+  @note dryer: big round door with dry laundry, lint filter, vent grille
+  dial at -44,-160
+  key: box 9,8 silver x 4 at -16+i*13,-160 thick 1.2
+  lamp: oval 2.6 amber at 46,-160 thick 1
+  door: porthole r 54 fill slate-20 at 0,-84
+    glass
+      hole: oval 3 black around 9 by 28,0 edge none
+      cloth: blob -40,16! -24,6 -6,14 14,4 40,14! 30,40 -30,40 orange-6
+      cloth: blob -40,24! -14,22 0,30 18,20 40,26! 30,44 -30,44 blue
+      light: box 16,120 white turn 28 at 8,-8 edge none fade .04
+  vent: box 88,12 silver round 1 at 0,-14 thick 1.4
+    mark stripes grey 18
+washing-machine : drum-machine "Washing machine"
+  @note front-loader: round door with water and suds, a soap drawer
+  @3d items/modern/electronics/washing-machine
+  drawer: box 38,18 silver round 2 at -38,-160 thick 1.4
+  display: box 24,11 black at 8,-162 thick 1.2
+  hinge: box 7,20 steel round 2 at 46,-78
+  door: porthole r 46 fill sky at -2,-78
+    glass
+      cloth: oval 14,9 red at -6,10 edge none
+      cloth: oval 13,9 amber at 12,16 edge none
+      water: box 80,40 blue at 0,22 edge none fade .2
+      foam: oval 4+2*rnd(i) white x 8 at -26+i*7.4,-2+3*sin(i*80) edge none
+      light: box 12,120 white turn 28 at 8,-8 edge none fade .06
+vending-machine : box-machine "Vending machine"
+  @note snack machine: glass front with spiral rows, keypad, coin slot
+  color red w 138 h 200 deep 14
+  glass: box 90,142 black round 2 at -18,-118
+  shelf: line -60,-164+i*28 24,-164+i*28 silver 2.4 x 5
+  pack: bright 15,20 round 3 k i*5+floor(i/4) x 20 at -51+mod(i;4)*22,-176+floor(i/4)*28 thick 1.4
+  gloss: poly -30,-46 0,-46 26,-120 26,-188 white fade .02 edge none
+  tray: box 86,22 black round 2 at -18,-22
+  flap: box 74,12 iron at -18,-22 thick 1.4
+  display: box 20,10 forest-30 at 50,-176 thick 1.4
+  keys: key-grid n 3 m 4 w 5 h 6 dx 7.4 dy 8 at 50,-146
+  coin: box 10,18 black round 2 at 50,-112
+  slit: line 50,-116 50,-108 silver 2
+  change: box 18,9 black at 50,-90

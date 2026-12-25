@@ -1,0 +1,849 @@
+# TREES AND SHRUBS: tree / tree-forked / shrub / conifer-lined / spire / palm with their crown, their fruit and one telling thing each
+# ---- broad-leaved trees
+acacia : tree-forked "Umbrella thorn acacia"
+  @3d plants/trees/acacia
+  leaves olive+10  wood bark-7  spread 74  top 128
+  crown: crown-flat w 112 h 46 at 0,-122
+ailanthus : tree "Tree of heaven"
+  @3d plants/trees/ailanthus
+  wood stone-8
+  crown: crown-puffs n 3 w 54 h 34 r 33 span 180 at 0,-134
+  leaf: crown-leaves leaf-comb n 5 spread 260 size1 .48 w 72 h 44 behind
+  keys: keys rust+10 n 7 len 22 x 4 at -50+i*33,-126+abs(i-1.5)*8
+albizia : tree-forked "Persian silk tree"
+  @3d plants/trees/albizia
+  wood stone-16  n 3  spread 66  top 124
+  crown: crown-flat w 108 h 60 at 0,-116
+  silk: group x 11 at -90+i*18,-128-sin(i*18)*46+odd(i)*14
+    tuft: sector 11 180 pink+4 teeth 2.4,9
+    base: oval 3.4,2.4 rose thick 1
+alder : tree "Alder"
+  @3d plants/trees/alder
+  leaves foliage-15  wood stone-34
+  crown: crown-round leaves size .84,1.16
+  cone: strewn cone-small n 9 w 50 h 48
+    thing brown-10 len 9 w 7
+  catkin: strewn fruit-drop n 5 w 40 h 40 up 124
+    thing brown+10 len 20 w 5
+apple : tree "Apple tree"
+  @3d plants/trees/apple
+  leaves foliage+4
+  fruit: strewn berry n 12 w 52 h 38 up 142
+    thing color red r 8.4 crown 0
+ash : tree "Ash"
+  @3d plants/trees/ash
+  leaves foliage+8  wood stone
+  crown: crown-puffs n 5 w 56 h 38 r 33 h tall 28
+  leaf: crown-leaves leaf-comb n 5 size1 .41 w 74 h 50 behind
+  keys: keys straw-14 len 22 x 5 at -56+i*28,-110+abs(i-2)*-9
+avocado : tree "Avocado tree"
+  @3d plants/trees/avocado
+  leaves foliage-15
+  crown: crown-big h 40 at 0,-138
+  fruit: group x 6 at -58+i*23,-112+abs(i-2.5)*-8
+    pear: fruit-drop olive+16 len 25 w 17
+beech : tree "Beech"
+  @3d plants/trees/beech
+  leaves foliage+8  wood stone  girth 1.5
+  crown: crown-big w 78 h 38 r 42 at 0,-128
+birch : tree "Silver birch"
+  @3d plants/trees/birch
+  leaves lime-24  wood white-6  girth .7
+  bough: limb 0,-70,7 14,-104,5 40,-140,2.4 wood mirror
+  crown: crown-dome w 48 h 50 at 0,-150
+  strand: birch-twig x 11 at (i-5)*13,-150-(25-(i-5)*(i-5))*1.1 leaves leaves+odd(i)*10-4 len 50+rnd(i)*22+(25-(i-5)*(i-5))*.6
+  mark band: limb 0,0,3 9+odd(i)*6,1,2 black x 9 at -13+odd(i)*13,-10-i*11 on trunk
+birch-twig : group                                   # a thin twig hanging down with small leaves by turns
+  with leaves leaf, len 60
+  twig: line 0,0 2,len bark 1.6
+  leaf: leaf 14,9 leaves x 6 at 1,i*len/6 turn 90+(odd(i)*2-1)*42 thick 1.2
+bougainvillea : tree "Bougainvillea"
+  @3d plants/trees/bougainvillea
+  leaves magenta  wood brown  girth .7
+  wall: group behind at 40,0
+    face: box 100,96 sandstone+14 at 6,-48
+      mark bricks sandstone-6 4
+  crown wide 1.15 at 4,-124
+  bloom: strewn bloom-tiny n 14 w 66 h 42 up 132
+    thing magenta+40 cream r 5.5
+  leaf: strewn leaf-bare n 7 w 78 h 52 up 130
+    thing 14,8 foliage turn i*70
+cacao : tree "Cacao tree"
+  @3d plants/trees/cacao
+  leaves foliage-17
+  crown: crown-puffs n 5 w 60 h 26 r 30 span 200 at 0,-140
+  pod: leaf 27,14 mix(ember;amber;odd(i)) shaded x 5 at -10+odd(i)*18,-94+i*15 turn 70+odd(i)*40
+    mark rib: line 0,0 14,0 27,0 ember-24 1.4
+ceiba : tree "Silk floss tree"
+  @3d plants/trees/ceiba
+  leaves foliage+10  wood olive+6  girth 1.35
+  crown: crown-puffs n 5 w 62 h 34 r 32 at 0,-140
+  bloom: strewn bloom-tiny n 13 w 66 h 36
+    thing rose+10 white r 7
+  thorn: poly 0,-6 4,2 both wood+20 thick 1.3 x 8 at -8+odd(i)*13+rnd(i)*4,-12-i*10
+cherry : tree "Cherry tree"
+  @3d plants/trees/cherry
+  leaves mix(pink;white;.6)  wood mahogany-10
+  mark ring: line -20,0 20,0 wood+30 2 x 5 at 0,-18-i*13 on trunk
+  blossom: strewn bloom-tiny n 20 w 64 h 46
+    thing white rose r 7
+  leaf: strewn leaf-bare n 5 w 80 h 60 up 134
+    thing 13,8 leaf turn i*70
+chestnut : tree "Horse chestnut"
+  @3d plants/trees/chestnut
+  leaves foliage-4  girth 1.3
+  crown wide 1.2 size 1.05
+  leaf: crown-leaves leaf-hand n 9 w 86 h 62 size1 .5 behind
+  candle: raceme x 9 at -64+mod(i;5)*32+floor(i/5)*16,-126+floor(i/5)*34-(2-abs(mod(i;5)-2))*18*not(floor(i/5)) cream+10 back cream-6 len 30 w 15 n 3
+citrus : tree "Orange tree"
+  @3d plants/trees/citrus
+  leaves foliage-12  wood stone-20
+  crown: crown-dome w 76 h 66 at 0,-122
+  fruit: strewn of oval n 13 w 60 h 52 up 122
+    thing 8 orange shine
+delonix : tree-forked "Flame tree"
+  @3d plants/trees/delonix
+  wood stone-14  spread 70  top 122
+  base: crown-flat w 108 h 30 at 0,-112 under crown
+  crown: crown-puffs leaves red+14 n 5 w 78 h 26 r 32 span 190 at 0,-132
+  bloom: strewn bloom-tiny n 12 w 84 h 24
+    thing orange yellow r 5.5
+dragon : tree-forked "Dragon's blood tree"
+  @3d plants/trees/dragon
+  leaves foliage-11  wood stone-16  spread 74  n 6  top 126  fork 66
+  crown: crown-flat w 106 h 56 at 0,-120
+    mass teeth 7,40
+      clump
+        body teeth 5,16
+elm : tree-forked "Elm"
+  @3d plants/trees/elm
+  leaves foliage-2  wood bark-5  spread 74  top 128  girth 1.1  fork 30
+  crown: crown-puffs n 7 w 80 h 26 r 30 span 190 at 0,-142
+    mid at 0,2
+eucalyptus : tree "Eucalyptus"
+  @3d plants/trees/eucalyptus
+  leaves mix(foliage;slate;.55)+14  wood beige
+  trunk: limb -4,2,30 0,-60,22 4,-120,16 -4,-176,8 wood flat shaded
+  no bough
+  low: limb 2,-66,10 26,-82,9 54,-86,5 wood under crown
+  right: limb 0,-92,11 28,-124,9 60,-134,5 wood under crown
+  left: limb 0,-96,10 -24,-122,8 -52,-130,5 wood under crown
+  crown: group at 0,0
+    clump: puff r 26 h 20 at 58,-88
+    clump: puff r 35 h 24 at 54,-142
+    clump: puff r 36 h 25 at -52,-140
+    clump: puff r 32 h 22 at -4,-184
+  leaf: leaf 20,6 leaves-6 x 12 at -78+mod(i;4)*18+floor(i/4)*54+floor(i/8)*8,-124-mod(floor(i/4);2)*38+floor(i/8)*56-odd(i)*4 turn 80+odd(i)*18 thick 1.3
+  mark patch: oval 5,9 tan-8 x 6 at -8+odd(i)*13,-12-i*14 on trunk
+fig : tree "Fig tree"
+  @3d plants/trees/fig
+  wood stone  girth 1.2
+  crown wide 1.15
+  leaf: crown-leaves leaf-vine n 7 size1 .24 w 78 h 58 behind
+  leaf2: strewn leaf-vine n 3 w 40 h 26
+    thing foliage+20 size .26 turn -90
+  fruit: strewn fruit-drop n 8 w 66 h 42 up 142
+    thing purple-6 len 18 w 14
+ginkgo : tree "Ginkgo"
+  @3d plants/trees/ginkgo
+  leaves yellow-14  wood stone-16
+  crown: crown-puffs n 7 w 54 h 58 r 26 span 260
+    mid r 38 h 34 at 2,2
+  leaf: crown-leaves leaf-ginkgo n 8 w 80 h 80 size1 .3 spread 270
+  fall: leaf-ginkgo size .34 x 5 at -52+i*26,-24-odd(i)*24+abs(i-2)*-10 turn i*70
+hawthorn : tree "Hawthorn"
+  @3d plants/trees/hawthorn
+  leaves foliage-8
+  crown: crown-dome w 84 h 52 low .3 at 0,-122
+  blossom: strewn bloom-tiny n 26 w 72 h 42 up 122
+    thing white rose r 5.6
+hornbeam : tree "Hornbeam"
+  @3d plants/trees/hornbeam
+  leaves foliage+2  wood stone  girth 1.1
+  crown: crown-dome w 54 h 70 at 0,-128
+  crown2: puff r 34 h 30 at -6,-166
+  keys: strewn keys n 7 w 44 h 40 up 118
+    thing lime+16 n 5 len 21
+jacaranda : tree-forked "Jacaranda"
+  @3d plants/trees/jacaranda
+  leaves foliage  n 3  spread 64  top 120  wood bark-5
+  base: crown-flat w 100 h 34 at 0,-108 under crown
+  crown: crown-puffs leaves violet+30 n 5 w 70 h 28 r 32 span 190 at 0,-134
+  bloom: strewn bloom-tiny n 14 w 78 h 28 up 132
+    thing violet white r 5
+jackfruit : tree "Jackfruit tree"
+  @3d plants/trees/jackfruit
+  leaves foliage-16
+  crown: crown-big h 38 at 0,-146
+  fruit: group x 4 at -34+i*25,-110+abs(i-1.5)*-9+odd(i)*32
+    stalk: line 0,-14 0,2 wood 3
+    body: oval 11+odd(i)*3,17+odd(i)*3 olive+18 at 0,18 shaded
+      mark mesh olive-6 5
+juniper : tree "Greek juniper"
+  @3d plants/trees/juniper
+  leaves mix(foliage;slate;.5)-6  wood rust-6
+  trunk: limb 6,2,26 -8,-30,20 10,-58,17 0,-84,14 wood flat shaded
+    mark fibre: line -10+i*7,0 -16+i*7,-30 2+i*7,-58 -6+i*7,-84 wood-20 1.8 x 4
+  bough: limb 4,-50,11 34,-78,7 50,-92,5 wood
+  crown: crown-puffs n 5 w 46 h 46 r 30 tall 26 span 250 at 0,-120
+  berry: strewn of oval n 14 w 52 h 48 up 124
+    thing 4 indigo+16 shine
+laburnum : tree "Laburnum"
+  @3d plants/trees/laburnum
+  leaves foliage+18  wood olive-10
+  crown at 0,-146
+  bunch: raceme yellow back yellow-10 len 56 w 17 flipv x 9 at -68+i*17,-122+odd(i)*12-sin(i*22)*-12
+laurel : tree "Bay laurel"
+  @3d plants/trees/laurel
+  leaves foliage-18
+  crown: crown-dome w 50 h 84 low .3 at 0,-108
+  leaf: crown-leaves leaf-bare n 12 w 48 h 78 spread 290 up 106 size1 1
+    leaf 16,8 leaves+8
+  berry: strewn of oval n 9 w 38 h 64 up 104
+    thing 4.6 black+10 shine
+linden : tree "Lime (linden)"
+  @3d plants/trees/linden
+  leaves foliage+12  wood stone-16
+  crown: crown-dome w 68 h 78 low .3 at 0,-126
+  leaf: crown-leaves leaf-bare n 11 w 64 h 74 spread 290 up 124 size1 1
+    leaf 5,1 leaves+4
+  bloom: strewn linden-bloom n 7 w 48 h 50 up 122
+linden-bloom : group                                 # the pale wing with its little hanging flowers
+  wing: leaf 20,6 lime+40 turn 50 blunt thick 1.2
+  stalk: line 8,8 6,18 lime+20 1.3
+  bud: oval 3 cream x 3 at 1+i*5,18+odd(i)*4 thick 1
+magnolia : tree "Southern magnolia"
+  @3d plants/trees/magnolia
+  leaves foliage-15  wood stone-8
+  crown: crown-dome w 72 h 80 low .8 at 0,-120
+  leaf: crown-leaves leaf-bare n 11 w 68 h 78 spread 280 up 118 size1 1
+    leaf 18,9 brown+8
+  bloom: strewn bloom-lotus n 7 w 54 h 54 up 106
+    thing cream n 3 r 18 w .5
+mango : tree "Mango tree"
+  @3d plants/trees/mango
+  leaves foliage-16
+  crown: crown-big w 68 h 38 at 0,-138
+  leaf: crown-leaves leaf-bare n 11 w 86 h 58 spread 270 up 134 size1 1
+    leaf 18,8 rust-8
+  fruit: group x 6 at -56+i*22,-104+abs(i-2.5)*-7
+    mango: fruit-drop amber len 25 w 15
+      body
+        mark blush: oval 6,14 ember at 6,8
+maple : tree "Norway maple"
+  @3d plants/trees/maple
+  leaves autumn-4  wood stone-26
+  crown: crown-big h 42 r 42 at 0,-130 size 1.1
+  leaf: crown-leaves leaf-vine n 13 w 90 h 78 spread 260 size1 .16 behind
+    leaf ember
+  bright: strewn leaf-vine n 8 w 74 h 54
+    thing amber+odd(i)*-14 size .15 turn i*66
+mulberry : tree "Mulberry"
+  @3d plants/trees/mulberry
+  leaves foliage+8
+  crown: crown-big w 66 h 36 at 0,-138
+  fruit: strewn of oval n 11 w 72 h 46
+    thing 5,8 purple-22 scallop 1.6,9
+oak : tree "Oak"
+  @3d plants/trees/oak
+  leaves mix(foliage;olive;.5)  wood bark-3  girth 1.6
+  bough: limb 0,-50,20 30,-80,14 62,-104,8 wood mirror
+  crown: crown-big w 80 h 32 at 0,-134
+  leaf: crown-leaves leaf-oak n 7 w 94 h 50 size1 .34 spread 230
+  acorn: group x 6 at -72+i*29,-104+abs(i-2.5)*-9
+    nut: oval 5,8 tan at 0,7
+    cup: sector 6.4 180 180 brown at 0,3
+olive : tree "Olive tree"
+  @3d plants/trees/olive
+  leaves mix(olive;grey;.35)  wood stone-14
+  trunk: limb -10,2,34 6,-30,24 -6,-58,22 0,-80,18 wood flat shaded
+    mark hollow: leaf 28,13 wood-34 at 4,-16 turn -80
+    mark twist: line -16,0 0,-34 -12,-70 wood-20 2
+  bough: limb -2,-60,14 20,-88,10 48,-116,6 wood mirror
+  crown: crown-puffs n 5 w 60 h 38 r 32 at 0,-134
+  fruit: strewn of oval n 13 w 72 h 42 up 136
+    thing 4.4,5.4 mix(lime-20;black;odd(i)) shine
+paulownia : tree "Foxglove tree"
+  @3d plants/trees/paulownia
+  wood stone-6
+  crown wide 1.1 at 0,-134
+  leaf: crown-leaves leaf-bare n 7 w 82 h 56 size1 1 behind
+    leaf 29,21 leaves+4
+  candle: raceme violet+16 back violet len 34 w 15 x 8 at -70+i*20,-118-sin(i*25)*28+odd(i)*16
+pear : tree "Pear tree"
+  @3d plants/trees/pear
+  wood stone-24
+  crown: crown-dome w 58 h 84 low .4 at 0,-122
+  fruit: strewn fruit-drop n 10 w 44 h 62 up 126
+    thing lime+14 len 21 w 15
+persimmon : tree-winter "Persimmon"
+  @3d plants/trees/persimmon
+  fruit: persimmon-far at -38,-60
+  fruit: persimmon-far at 38,-58
+  fruit: persimmon-far at -62,-86
+  fruit: persimmon-far at 62,-84
+  fruit: persimmon-far at -80,-74
+  fruit: persimmon-far at 82,-76
+  fruit: persimmon-far at -98,-90
+  fruit: persimmon-far at 98,-90
+  fruit: persimmon-far at -78,-114
+  fruit: persimmon-far at 78,-116
+  fruit: persimmon-far at -28,-98
+  fruit: persimmon-far at 30,-100
+  fruit: persimmon-far at 3,-124
+  leaf: leaf 15,8 amber-20 at -46,-150 turn 0*70+40 thick 1.3
+  leaf: leaf 15,8 amber-20 at 44,-152 turn 1*70+40 thick 1.3
+  leaf: leaf 15,8 amber-20 at 84,-138 turn 2*70+40 thick 1.3
+  leaf: leaf 15,8 amber-20 at -4,-148 turn 3*70+40 thick 1.3
+  leaf: leaf 15,8 amber-20 at 22,-74 turn 4*70+40 thick 1.3
+  leaf: leaf 15,8 amber-20 at -90,-130 turn 5*70+40 thick 1.3
+tree-winter : tree                                    # without its leaves: boughs and their forks
+  with wood bark-12
+  no bough crown
+  trunk: fused
+    stem: limb 0,2,26 0,-40,18 0,-90,12 4,-150,6 wood flat
+    bough: limb 0,-40,15 34,-72,10 72,-116,6 80,-140,3 wood mirror
+    twig: limb 0,-66,10 24,-104,7 44,-152,3 wood mirror
+    twig: limb 46,-84,7 72,-88,5 96,-104,3 wood mirror
+plane : tree "London plane"
+  @3d plants/trees/plane
+  wood olive+34  girth 1.1
+  crown: crown-puffs n 5 w 68 h 36 r 34 at 0,-140
+  mark patch: oval 6,9 cream-8 x 6 at -8+rnd(i)*17,-12-i*15 on trunk
+  leaf: crown-leaves leaf-vine n 7 w 86 h 60 size1 .2 behind
+  ball: group x 5 at -60+i*30,-110+odd(i)*-8+abs(i-2)*-3
+    stalk: line 0,-10 0,14 wood-40 1.8
+    bur: oval 7 brown teeth 1.4,16 at 0,18
+plum : tree "Plum tree"
+  @3d plants/trees/plum
+  leaves foliage-6  wood mahogany-20
+  crown: crown-big h 36 at 0,-138
+  fruit: strewn of oval n 11 w 60 h 46
+    thing 7,9 indigo shine
+podocarpus : tree "Yellowwood"
+  @3d plants/trees/podocarpus
+  leaves foliage-16
+  crown: crown-dome w 46 h 84 at 0,-116
+  clump: puff r 40 h 26 x 2 at 4,-112+i*48 over crown
+  fruit: strewn of group n 8 w 38 h 66 up 116
+    thing
+      stalk: oval 5 crimson at 0,5 shine
+      seed: oval 5 olive at 0,-3
+pomegranate : tree-forked "Pomegranate"
+  @3d plants/trees/pomegranate
+  n 3  spread 46  top 100  fork 14  girth .8
+  crown: crown-round leaves wide 1.08 at 0,-130
+  fruit: strewn of group n 8 w 66 h 44 up 130
+    thing
+      crown: star 6 5 .4 crimson at 0,-10
+      ball: oval 10 crimson+6 shine
+  bloom: strewn bloom-tiny n 5 w 84 h 56 up 128
+    thing ember yellow r 6.5
+poplar : tree "Lombardy poplar"
+  @3d plants/trees/poplar
+  leaves foliage+6
+  trunk: box 13,40 wood at 0,-16
+  no bough
+  crown: crown-dome w 28 h 92 at 0,-114
+robinia : tree "Black locust"
+  @3d plants/trees/robinia
+  leaves foliage+10  wood bark-7
+  crown: crown-puffs n 5 w 58 h 36 r 28 at 0,-138
+  mark net: mesh wood-22 5 2 on trunk
+  leaf: crown-leaves leaf-comb n 5 size1 .41 w 76 h 46 behind
+  bunch: raceme white back cream-8 len 34 w 13 n 3 flipv x 7 at -60+i*20,-128+odd(i)*-16
+rowan : tree "Rowan"
+  @3d plants/trees/rowan
+  leaves foliage+4  wood stone-10  girth .9
+  crown: crown-puffs n 5 w 58 h 36 r 30 at 0,-138
+  leaf: crown-leaves leaf-comb n 5 size1 .41 w 76 h 48 behind
+  berries: strewn of group n 8 w 62 h 38 up 134
+    thing
+      truss: star 12 8 .8 ember size 1,.7
+        mark dot: oval 1.6 red-20 x 6 at -8+i*3.2,odd(i)*5-2.5 edge none
+tea : shrub "Tea bush"
+  @3d plants/trees/tea
+  leaves foliage-15
+  no fruit
+  crown: group at 0,-64
+    hedge: blob 0,-46 70,-46 96,-34 100,0 84,24 0,28 both leaves scallop 3,44
+      mark top: blob -110,-60 -70,-22 -40,-32 0,-16 40,-32 74,-22 110,-60 leaves+20
+    shoot: group x 9 at -80+i*20,-46
+      leaf: leaf 13,5 lime turn -60 mirror thick 1.2
+    bloom: bloom-tiny white yellow r 8 x 4 at -62+i*40,-6+odd(i)*14
+teak : tree "Teak"
+  @3d plants/trees/teak
+  wood bark+12  girth 1.1
+  crown: crown-round leaves size 1.1,.8 at 0,-134
+  leaf: crown-leaves leaf-simple n 7 w 78 h 44 size1 .5 behind
+  spray: raceme white back cream-8 len 38 w 17 x 3 at -40+i*40,-138-odd(i)*18
+tuliptree : tree "Tulip tree"
+  @3d plants/trees/tuliptree
+  leaves foliage+12  wood stone-10
+  crown: crown-dome w 62 h 80 low .2 at 0,-126
+  leaf: crown-leaves leaf-vine n 9 w 58 h 76 spread 290 up 124 size1 .2
+  bloom: strewn bloom-cup n 9 w 46 h 56 up 116
+    thing lime+30 size .32
+walnut : tree "Walnut"
+  @3d plants/trees/walnut
+  leaves foliage-6  wood stone-4  girth 1.4
+  crown: crown-puffs n 5 w 66 h 34 r 33 at 0,-132
+  leaf: crown-leaves leaf-comb n 5 size1 .41 w 82 h 46 behind
+  fruit: strewn of oval n 10 w 72 h 34 up 120
+    thing 6.6 lime-10 shine
+willow : tree "Weeping willow"
+  @3d plants/trees/willow
+  leaves mix(foliage+20;olive;.3)  wood bark-5  girth 1.4
+  crown: crown-dome w 82 h 40 low .4 at 0,-154
+  strand: leaf 104+rnd(i)*34-abs(i-8)*3,13 leaves+(mod(i;3)-1)*9 fat .6 x 17 at -88+i*11,-160+abs(i-8)*abs(i-8)*.45 turn 90-(i-8)*.6
+yew : tree "Yew"
+  @3d plants/trees/yew
+  leaves foliage-21  wood rust-8  girth 1.6
+  crown wide 1.2 size 1.05
+  fruit: strewn of oval n 14 w 78 h 48
+    thing 4.8 red shine
+
+# ---- shrubs
+box : group "Box (topiary)"
+  @3d plants/trees/box
+  @stand
+  with leaves foliage-6
+  cone: blob 0,-150 18,-96 34,-34 38,-6 24,2 0,3 both leaves scallop 2.4,40 at -44,0
+    mark light: oval 9,28 leaves+16 at -12,-60 turn 12
+    mark leaf: speckle leaves-20 12 1.8
+  ball: oval 50 leaves scallop 2.4,42 at 42,-48 shaded
+    mark light: oval 15,12 leaves+16 at -18,-20
+    mark leaf: speckle leaves-20 16 1.8
+cotton : shrub "Cotton plant"
+  @3d plants/trees/cotton
+  leaves foliage-4  wood rust-10  stems 5
+  no crown
+  leaf: leaf-vine leaves+odd(i)*8 size .42 x 11 at (mod(i;4)-1.5)*24,-46-floor(i/4)*32-mod(i*3;4)*5 turn -90+(mod(i;4)-1.5)*48
+  boll: group x 11 at (mod(i;4)-1.5)*42+odd(floor(i/4))*18,-56-floor(i/4)*38-odd(i)*14
+    husk: leaf 14,8 tan-24 x 4 at 0,3 turn 12+i*52
+    wool: oval 10,9 white scallop 3,5
+elder : shrub "Elder"
+  @3d plants/trees/elder
+  leaves foliage-6
+  crown wide 1.1
+  leaf: crown-leaves leaf-comb n 5 w 80 h 38 up 92 size1 .32 behind
+  bloom: strewn bloom-truss n 8 w 64 h 38 up 88
+    thing cream butter r 15 h 8
+hazel : shrub "Hazel"
+  @3d plants/trees/hazel
+  leaves foliage+4  stems 7
+  crown at 0,-94
+  leaf: crown-leaves leaf-bare n 9 w 80 h 52 up 94 size1 1
+    leaf 5,1 leaves+4
+  nuts: strewn of group n 6 w 60 h 32 up 84
+    thing
+      nut: oval 6,7.4 tan at (i-.5)*12,4 x 2
+      frill: leaf 11,8 lime x 4 at 0,0 turn 200+i*46 thick 1.3
+hibiscus : shrub "Hibiscus"
+  @3d plants/trees/hibiscus
+  leaves foliage-4
+  crown at 0,-78
+  leaf: crown-leaves leaf-bare n 11 w 80 h 54 spread 270 up 78 size1 1
+    leaf 20,14 leaves+4
+  bloom: strewn of group n 5 w 62 h 40 up 80
+    thing
+      petal: bloom-round red crimson-10
+      tongue: limb 0,0,3 14,-10,4 butter
+hydrangea : shrub "Hydrangea"
+  @3d plants/trees/hydrangea
+  leaves foliage
+  crown: crown-dome w 90 h 60 low .2 at 0,-60
+  leaf: crown-leaves leaf-bare n 13 w 84 h 56 spread 250 up 58 size1 1
+    leaf 23,16 leaves+4
+  head: strewn bloom-truss n 6 w 58 h 34 up 66
+    thing mix(violet+16;blue+18;odd(i)) blue+48 r 27 h 23 n 11
+lilac : shrub "Lilac"
+  @3d plants/trees/lilac
+  leaves foliage-2
+  crown at 0,-84
+  leaf: crown-leaves leaf-bare n 11 w 80 h 56 up 82 size1 1
+    leaf 5,1 leaves+4
+  bloom: raceme violet+30 back violet+14 len 36 w 16 x 9 at -66+i*16.5,-76-sin(i*22)*42+odd(i)*24
+oleander : shrub "Oleander"
+  @3d plants/trees/oleander
+  leaves foliage-10
+  crown: crown-dome w 82 h 74 at 0,-86
+  leaf: crown-leaves leaf-bare n 13 w 78 h 68 spread 270 up 86 size1 1
+    leaf 22,7 leaves+6
+  bloom: strewn bloom-truss n 7 w 56 h 48 up 88
+    thing rose+16 white r 17 h 14
+rhododendron : shrub "Rhododendron"
+  @3d plants/trees/rhododendron
+  leaves foliage-18
+  crown: crown-dome w 90 h 66 low .4 at 0,-74
+  leaf: crown-leaves leaf-bare n 13 w 86 h 60 spread 250 up 72 size1 1
+    leaf 20,9 leaves+4
+  bloom: strewn bloom-truss n 9 w 66 h 42 up 72
+    thing mix(violet;magenta;.5)+24 purple+20 r 18 h 15
+
+# ---- on posts and wires
+grape : group "Grapevine"
+  @3d plants/trees/grape
+  @stand
+  with leaves foliage+4, wood bark-5
+  post: box 6,170 oak at 0,-85 x 2 step 170,0 by -85,0
+  wire: line -85,0 85,0 grey-20 1.6 x 3 at 0,-108-i*26
+  stem: limb 0,2,18 8,-40,14 -4,-80,14 0,-104,14 wood shaded
+  arm: limb 0,-100,12 34,-108,10 74,-104,7 wood mirror
+  leaf: leaf-vine leaves+(mod(i;3)-1)*7 size .4 x 14 at -72+mod(i;7)*24,-124-floor(i/7)*32-odd(i)*9 turn -90+(odd(i)*2-1)*36
+  bunch: grape-bunch purple x 4 at -60+i*40,-103 size 0.529
+kiwi : group "Kiwi vine"
+  @3d plants/trees/kiwi
+  @stand
+  with leaves foliage-2, wood bark-5
+  post: box 6,130 oak at -76+i*152,-65 x 2
+  stem: limb 0,2,17 8,-36,13 -5,-76,13 2,-128,11 wood shaded
+  crown: crown-puffs n 7 w 82 h 26 r 27 span 190 at 0,-126
+  beam: box 176,5 oak at 0,-100
+  leaf: crown-leaves leaf-bare n 9 w 100 h 40 up 124 size1 1
+    leaf 23,16 leaves+4
+  fruit: oval 7.6,9.6 brown+10 x 7 at -66+i*22,-86+odd(i)*5 shaded
+
+# ---- conifers
+baldcypress : tree "Bald cypress"
+  @3d plants/trees/baldcypress
+  leaves foliage+8  wood brown+4  girth 1
+  pool: group behind at 0,0
+    water: oval 118,18 water-14
+      mark glint: line 0,0 30,0 water+20 2 x 4 at -80+i*44,-4+odd(i)*10
+  trunk: blob 11,-120 16,-60 34,-6 38,4 0,6 both wood shaded
+    mark groove: line (i-2)*4,-110 (i-2)*7,-50 (i-2)*15,4 wood-20 2 x 5
+  crown: crown-puffs n 5 w 66 h 30 r 34 tall 20 at 0,-142
+  moss: limb 0,0,4 4,12,4 -2,24,3 2,38,1.6 silver_grey x 10 at -84+i*19,-124+odd(i)*10-sin(i*20)*-8 thick 1.3
+  knee: blob 6,2! 4,-10 0,-20 both wood x 6 at -76+i*20+floor(i/3)*54,4+odd(i)*3
+cedar : tree "Cedar of Lebanon"
+  @3d plants/trees/cedar
+  leaves mix(teal;foliage-20;.65)  wood stone-32  girth 1.4
+  bough: limb 0,-46,14 40,-62,9 74,-66,5 wood mirror
+  leader: limb 0,-80,18 2,-120,12 6,-176,6 wood under trunk
+  crown: group at 0,0
+    plate: cedar-plate x 2 at -78+i*150,-64+i*-4 size .74
+    plate: cedar-plate x 3 at -72+i*72,-106+odd(i)*4
+    plate: cedar-plate x 2 at -28+i*62,-146+i*2 size .84
+    plate: cedar-plate at 8,-178 size .66
+cedar-plate : group                                  # a level shelf of needles with a cone standing on it
+  with leaves mix(conifer;foliage-14;.5), cones 1
+  cone: oval 4.4,6.4 tan-20 at 14,-17 if cones
+  shelf: blob -44,4! -34,-10 -8,-17 22,-14 44,2! 26,11 -10,12 -32,10 leaves rough 2,16
+    mark light: blob -34,-2 -24,-10 -4,-12 4,-6 -14,0 leaves+16
+cryptomeria : tree "Japanese cedar"
+  @3d plants/trees/cryptomeria
+  leaves foliage-6  wood rust-4
+  no bough
+  trunk: limb 0,2,30 0,-90,20 0,-176,6 wood shaded flat
+    mark fibre: line (i-1.5)*6,0 (i-1.5)*3,-150 wood-18 1.8 x 4
+  crown: group at 0,0
+    clump: puff r 34-i*4 h 24-i*2 mirror x 5 at 38-i*6,-36-i*33
+    tip: puff r 16 h 18 at 0,-188
+    cone: oval 4.6 brown+10 x 6 at -34+odd(i)*66-i*(odd(i)*2-1)*5,-46-i*22
+cypress : tree "Italian cypress"
+  @3d plants/trees/cypress
+  leaves foliage-16
+  no bough
+  trunk: box 13,30 wood at 0,-13
+  crown: crown-dome w 24 h 98 low .1 at 0,-112
+  cone: strewn of oval n 7 w 15 h 76 up 108
+    thing 3.8 brown+10
+douglas : conifer-lined "Douglas fir"
+  @3d plants/trees/douglas
+  leaves mix(conifer;foliage-14;.5)+4  wood rust-8  n 8  wide 66  drop 14
+  cone: cone-small tan-14 len 17 x 6 at -36+odd(i)*66-i*(odd(i)*2-1)*4,-46-i*21
+fir : conifer-lined "Silver fir"
+  @3d plants/trees/fir
+  leaves mix(conifer;foliage-14;.5)-4  wood stone  n 8  wide 56
+  cone: oval 3.6,7 purple x 5 at (i-2)*7,-164-abs(i-2)*-9
+hemlock : conifer-lined "Eastern hemlock"
+  @3d plants/trees/hemlock
+  leaves mix(conifer;foliage-14;.5)-6  wood brown  n 9  wide 66  drop 16
+  top: limb 0,-176,14 2,-196,10 14,-208,7 24,-200,3 leaves
+  cone: cone-small tan len 9 w 7 x 8 at -44+odd(i)*84-i*(odd(i)*2-1)*4,-36-i*17
+larch : conifer-lined "Larch"
+  @3d plants/trees/larch
+  leaves mix(foliage;lime;.45)  wood rust-6  n 9  wide 58  drop 12
+  cone: cone-small mahogany+14 len 10 w 8 x 6 at -34+odd(i)*62-i*(odd(i)*2-1)*4,-44-i*22
+metasequoia : conifer-high "Dawn redwood"
+  @3d plants/trees/metasequoia
+  leaves foliage+16  n 10  wide 60  low 44  drop 12  size1 .86
+  trunk size 1.3,1
+pine : tree "Scots pine"
+  @3d plants/trees/pine
+  leaves mix(conifer;foliage-20;.6)  wood orange-24  girth .9
+  trunk: limb 2,2,24 -2,-60,17 4,-120,13 0,-160,8 wood flat shaded
+    mark low: box 60,58 grey-22 at 0,-26
+    mark plate: line -10+odd(i)*8,-i*15 -4+odd(i)*8,-10-i*15 wood-30 2 x 9
+  bough: limb 0,-96,10 26,-112,8 44,-118,5 wood mirror
+  crown: group at 0,0
+    pad: cedar-plate x 2 at -48+i*102,-116-i*6 size .8,1.1
+    pad: cedar-plate x 3 at -50+i*50,-146-odd(i)*24 size 1.05,1.5
+  cone: cone-small tan-20 len 9 w 7 x 4 at -44+i*32,-136+odd(i)*14
+redwood : conifer-high "Coast redwood"
+  @3d plants/trees/redwood
+sequoia : tree "Giant sequoia"
+  @3d plants/trees/sequoia
+  leaves mix(teal;grey-20;.45)  wood rust+4
+  no bough
+  trunk: blob 15,-120 20,-60 38,-4! 0,3 both wood shaded
+    mark groove: line (i-2)*5,-116 (i-2)*7,-50 (i-2)*14,4 wood-22 2.4 x 5
+  crown: crown-puffs n 7 w 38 h 38 r 24 tall 20 span 250 at 0,-138
+    mid r 30 h 26 at 0,-6
+spruce : conifer-lined "Norway spruce"
+  @3d plants/trees/spruce
+  leaves mix(conifer;foliage-14;.5)  wood bark-3  n 8  wide 66  drop 12
+  cone: cone-small brown+14 len 20 w 9 x 6 at -36+odd(i)*66-i*(odd(i)*2-1)*4,-52-i*19
+thuja : tree "Arborvitae"
+  @3d plants/trees/thuja
+  leaves foliage-8
+  no trunk bough
+  crown: crown-dome w 44 h 98 low 1 at 0,-98
+  cone: strewn of oval n 7 w 30 h 60 up 74
+    thing 3.4,5 tan-16
+araucaria : spire "Monkey puzzle tree"
+  @3d plants/trees/araucaria
+  leaves foliage-18  wood stone-16  n 7  low 86  len 82  of bough-up  taper .72  girth 9  high 196
+  mast
+    mark ring: line -30,-10-i*13 0,-7-i*13 30,-10-i*13 wood-20 1.8 x 7
+  cone: oval 7,8 olive+10 x 4 at -56+odd(i)*92+floor(i/2)*10,-104-i*18
+bough-up : group                                     # a scaly bough turned up at its end
+  with leaves mix(conifer;foliage-14;.5), len 60
+  arm: limb 0,0,11 len*.55,5,11 len*.94,-6,10 len,-24,9 leaves teeth 2,26
+archaeopteris : spire "Archaeopteris"
+  @3d plants/trees/archaeopteris
+  leaves foliage-10  n 9  len 74  low 22  taper .84  lift -14  girth 11
+  bough bend -.1 w 20
+  tip: leaf 16,9 leaves turn -90
+calamites : spire "Calamites"
+  @3d plants/trees/calamites
+  leaves foliage-6  wood olive-14  n 7  len 66  low 66  of bough-whorl  taper .45  girth 9  high 196
+  mast
+    mark ring: line -20,-10-i*14 20,-10-i*14 wood-22 2 x 13
+bough-whorl : group                                  # a thin bough with whorls of needles
+  with leaves mix(conifer;foliage-14;.5), len 60
+  arm: line 0,0 len,4 leaves-6 3
+  whorl: leaf len*.4,5 leaves x 3 at len*(.16+i*.24),-2+i thick 1.4
+  whorl: leaf len*.4,5 leaves+8 x 3 at len*(.16+i*.24),5+i turn 8 thick 1.4
+wollemia : group "Wollemi pine"
+  @3d plants/trees/wollemia
+  @stand
+  with leaves foliage-8, wood bark-7
+  stem: spire of frond-comb n 8 len 30 low 40 taper .3 girth 7 lift 6 x 3 at -50+i*50,0 size 1,1-abs(i-1)*.22
+  cone: oval 5,6 olive+10 x 4 at -70+i*44,-66-odd(i)*44
+frond-comb : group                                   # a level bough with lime tips
+  with leaves mix(conifer;foliage-14;.5), len 60
+  blade: limb 0,0,9 len*.9,0,7 leaves teeth 3,9
+  tip: oval 5,4 lime+4 at len*.92,0
+
+# ---- palms and their like
+banana : palm "Banana plant"
+  @3d plants/trees/banana
+  leaves foliage+10  wood olive+16  of frond-blade  high 104  girth 10  n 7  len 96  w 34  droop .5  span 220  rings 0
+  frond w 30
+  mark spot: oval 5,8 brown+10 x 4 at -5+odd(i)*9,-18-i*22 on trunk
+  bunch: group at 16,-92
+    stalk: limb -10,-6,6 8,-2,6 12,30,5 12,62,4 leaves-10
+    hand: limb -19,-9,6 -6,2,11 12,2,10 24,-9,5 yellow x 5 at 12,6+i*11 size 1-i*.08
+    bud: leaf 30,18 purple fat .5 at 12,58 turn 90 shaded
+chamaerops : group "Dwarf fan palm"
+  @3d plants/trees/chamaerops
+  @stand
+  with leaves mix(foliage;teal;.3)+4, wood brown+2
+  left: fan-tuft at -32,0 turn -16 size .9
+  right: fan-tuft at 34,0 turn 16 size .9
+  middle: fan-tuft
+coconut : palm "Coconut palm"
+  @3d plants/trees/coconut
+  lean 56  high 146  n 11  len 80  droop .5  girth 8  span 250
+  fruit: group at 56,-140
+    nut: oval 10 lime-14 shaded x 4 at -14+i*10,4+odd(i)*8
+cycad : palm "Sago cycad"
+  @3d plants/trees/cycad
+  high 52  girth 20  n 13  len 92  w 16  droop .2  span 214  rings 7
+  cone: blob 0,-88 12,-74 13,-56 0,-48 both amber-14
+    mark scale: mesh amber-34 5 1.6
+fanpalm : palm "California fan palm"
+  @3d plants/trees/fanpalm
+  leaves foliage+16  of frond-fan  high 108  girth 15  n 11  len 62  span 250  rings 5
+  skirt: blob 24,0 25,50 20,60! 12,52! 6,62! 0,54! both tan-6
+    mark straw: line (i-4)*5,2 (i-4)*6,58 tan-26 1.8 x 9
+fishtail : palm "Fishtail palm"
+  @3d plants/trees/fishtail
+  leaves foliage-6  of frond-fish  high 134  girth 11  n 9  len 86  span 230  droop .3
+  fruit: group
+    string: line 0,0 0,74 brown 1.6 x 5 at -20+i*10,0
+    bead: oval 3.4 crimson x 30 at -20+floor(i/6)*10+odd(i)*3-1.5,16+mod(i;6)*11 thick 1
+frond-fish : group                                   # leaflets like a fish's tail, ragged at the end
+  with leaves foliage, len 80, bend .2
+  rib: line 0,0 len*.5,bend*len*.6 len*.96,bend*len*.4 leaves+20 2
+  tail: poly 0,0 14,-7 24,-9 20,-2 25,4 14,5 leaves thick 1.4 x 5 at len*(.12+i*.19),bend*len*sin(i*36+18)*.6 turn -50
+  tail: poly 0,0 14,-7 24,-9 20,-2 25,4 14,5 leaves thick 1.4 x 5 at len*(.12+i*.19),bend*len*sin(i*36+18)*.6 turn 60
+palm : palm "Date palm"
+  @3d plants/trees/palm
+  lean 14  high 130  n 11  len 90  droop .24  girth 11
+  trunk
+    mark scale: mesh wood-22 6 2
+  fruit: group
+    bunch: fused x 2 at -16+i*30,18
+      dates: oval 11,13 orange-10 scallop 3,11
+papaya : palm "Papaya"
+  @3d plants/trees/papaya
+  wood olive+20  leaves foliage-2  of frond-hand  high 128  girth 10  n 9  len 78  span 250  rings 8
+  inner: frond-hand leaves leaves+7 len 48 x 3 at 0,-132 turn -90+(i-1)*42 under fruit
+  no fruit
+  papaya: fruit-drop color mix(lime-10;amber;0) len 38 w 26 at -25,-132
+  papaya: fruit-drop color mix(lime-10;amber;1) len 38 w 26 at 25,-132
+  papaya: fruit-drop color mix(lime-10;amber;0) len 38 w 26 at -13,-122
+  papaya: fruit-drop color mix(lime-10;amber;1) len 38 w 26 at 13,-122
+  papaya: fruit-drop color mix(lime-10;amber;0) len 38 w 26 at 0,-112
+frond-hand : group                                   # a deeply cut round leaf on a long stalk: papaya
+  with leaves foliage, len 70, bend 0
+  stalk: line 0,0 len*.7,0 lime 3.4
+  finger: leaf 36-abs(i-3)*3,12 leaves+odd(i)*6 x 7 at len*.62,0 turn i*40-120 thick 1.5
+ponytail : palm "Ponytail palm"
+  @3d plants/trees/ponytail
+  wood stone+4  leaves foliage+4  high 118  n 0  rings 0
+  trunk: blob 5,-120 8,-66 30,-46 44,-16 40,2! 0,4 both wood shaded
+    mark crack: line (i-2)*10,-36 (i-2)*14,-6 wood-20 2 x 5
+  frond: limb 0,0,5 (i-7)*5,-14,5 (i-7)*9.4,12+abs(i-7)*2,5 (i-7)*9.8,40+rnd(i)*26,2 leaves+mod(i;3)*6 x 15 at 0,-118 turn 0 thick 1.5
+trachycarpus : palm "Windmill palm"
+  @3d plants/trees/trachycarpus
+  leaves foliage-2  of frond-fan  high 122  girth 11  n 11  len 56  wood brown  rings 0
+  trunk teeth 3,34
+    mark hair: line 0,0 4,-8 wood-22 1.8 x 16 at -10+mod(i;3)*8,-6-i*7
+treefern : palm "Tree fern"
+  @3d plants/trees/treefern
+  leaves foliage-4  wood bark-10  high 128  girth 10  n 9  len 100  w 22  droop .34
+  curl: ring 7,3 lime-6 x 3 at -10+i*10,-134+odd(i)*-8
+washingtonia : palm "Mexican fan palm"
+  @3d plants/trees/washingtonia
+  leaves foliage+12  wood tan-20  of frond-fan  high 158  girth 8  n 9  len 38  span 260  rings 12
+  frond r 14
+  skirt: blob 13,2 14,58 12,70! 5,62! 0,72! both tan-6
+    mark straw: line (i-3)*4,2 (i-3)*4,68 tan-26 1.6 x 7
+lepidodendron : tree-forked "Lepidodendron"
+  @3d plants/trees/lepidodendron
+  leaves foliage-2  wood olive-6  spread 52  n 3  top 146  fork 100  girth 1
+  trunk
+    mark scale: mesh wood-22 7 1.8
+  crown: group at 0,0
+    tuft: rosette n 9 len 40 w 8 span 230 x 5 at -64+i*32,-150-(2-abs(i-2))*8
+    cone: oval 4.4,9 tan-14 x 4 at -42+i*28,-190+abs(i-1.5)*8
+joshua : group "Joshua tree"
+  @3d plants/trees/joshua
+  @stand
+  with leaves mix(foliage;grey;.3), wood taupe-10
+  body: fused
+    trunk: limb 0,4,34 -2,-40,24 2,-84,20 wood flat
+    left-arm: limb 0,-58,17 -34,-76,14 -52,-112,12 wood
+    left-twig: limb -38,-82,12 -66,-84,10 -86,-96,9 wood
+    top-arm: limb 0,-78,17 -2,-110,14 -6,-150,12 wood
+    right-arm: limb 0,-70,17 34,-88,14 44,-126,12 wood
+    right-twig: limb 36,-92,12 66,-86,10 92,-98,9 wood
+    mark shade: line 13,6 9,-40 12,-70 wood-13 8
+    mark thatch: line 0,0 6,-8 wood-22 2 x 60 at -84+mod(i;12)*15+odd(floor(i/12))*7,0-floor(i/12)*30-6
+  head: joshua-head at -96,-98 turn -50
+  head: joshua-head at 100,-102 turn 50
+  head: joshua-head at -56,-122 turn -12
+  head: joshua-head at 48,-136 turn 10
+  head: joshua-head at -7,-160
+  bloom: raceme cream back cream-14 len 34 w 20 at -59,-140 turn -10
+  bloom: raceme cream back cream-14 len 34 w 20 at 51,-154 turn 10
+  bloom: raceme cream back cream-14 len 34 w 20 at -7,-179 turn 0
+yucca : tree-forked "Giant yucca"
+  @3d plants/trees/yucca
+  leaves foliage-4  wood stone-20  spread 50  n 3  top 118  fork 60
+  crown: group at 0,0
+    head: rosette n 11 len 44 w 11 span 230 x 3 at -52+i*52,-120-odd(i)*12
+    bloom: raceme white back cream-8 len 44 w 16 at 0,-148
+
+# ---- cacti, canes, fat stems
+alluaudia : group "Alluaudia (octopus tree)"
+  @3d plants/trees/alluaudia
+  @stand
+  with leaves foliage, wood stone-4
+  stem: alluaudia-stem x 5 at (i-2)*8,0 turn (i-2)*16 size 1,1-abs(i-1.9)*.11
+alluaudia-stem : group
+  with leaves foliage, wood stone-4
+  stem: limb 0,0,17 0,-100,13 0,-196,9 wood shaded
+    mark thorn: line -3,0 4,-5 wood+34 2 x 9 at odd(i)*5-3,-14-i*20
+  leaf: oval 5,3.6 leaves x 10 at (odd(i)*2-1)*(9-i*.25),-16-i*17.5 turn odd(i)*50-25 thick 1.3
+bamboo : group "Bamboo"
+  @3d plants/trees/bamboo
+  @stand
+  with leaves foliage+4, color lime-16
+  cane: bamboo-cane color+odd(i)*10 len 184-mod(i*3;5)*14 w 15 x 6 at -40+i*16,0 turn (i-2.5)*5
+bamboo-cane : cane
+  with leaves foliage+4
+  spray: group x 3 at 0,0-len*(.98-i*.2)
+    leaf: leaf 36,10 leaves+i*6 x 2 at 5,0 turn i*44-14 mirror thick 1.5
+baobab : tree "Baobab"
+  @3d plants/trees/baobab
+  leaves foliage  wood mix(stone;brown;.35)+8
+  bough: limb 0,-80,30 30,-122,17 72,-150,8 wood mirror
+  bough2: limb 6,-90,24 16,-130,14 36,-164,7 wood mirror under trunk
+  trunk: blob 20,-128 32,-74 50,-6! 0,4 both wood shaded
+    mark fold: line (i-2)*8,-90 (i-2)*13,-6 wood-14 2.4 x 5
+  crown: group at 0,0
+    pad: puff r 21 h 13 x 6 at -88+i*35,-150-sin(i*36)*24+floor(i/3)*2
+  pod: group x 4 at -76+i*50,-142+odd(i)*-6
+    stalk: line 0,0 0,18 wood-30 2
+    fruit: oval 5.6,9 olive+24 at 0,26
+cardon : group "Cardón cactus"
+  @3d plants/trees/cardon
+  @stand
+  with color mix(foliage;slate;.4)
+  arm: cactus-arm color-6 out 78-i*24 high 128+i*30 w 26 ribs 2 mirror x 3 at 0,-12
+  stem: cactus-arm color high 192 w 30
+  bloom: bloom-tiny white yellow r 6 x 5 at -54+i*27,-190+abs(i-2)*13
+saguaro : group "Saguaro"
+  @3d plants/trees/saguaro
+  @stand
+  with color foliage-2
+  arm: cactus-arm color out 50 high 84 w 26 at 0,-70
+  arm: cactus-arm color out 50 high 86 w 25 at 0,-52 flip
+  stem: cactus-arm color high 196 w 40 ribs 4
+  bloom: bloom-tiny white yellow r 8 x 3 at -12+i*12,-194-odd(i)*4
+  bloom: bloom-tiny white yellow r 7 x 2 at -50+i*100,-138-i*18
+oldman : group "Old man cactus"
+  @3d plants/trees/oldman
+  @stand
+  with color white-6
+  stem: group x 3 at -36+i*36,0 size 1,1-abs(i-1)*.34+i*.06
+    body: limb 0,2,34 0,-168,28 color shaggy 5,40 flat shaded
+      mark hair: line 0,0 -3+rnd(i)*6,14 color-24 1.8 x 34 at -13+mod(i;4)*8.6,-160+floor(i/4)*20+odd(i)*8
+    cap: oval 14,9 straw+16 at 0,-170
+  bloom: bloom-tiny rose+10 white r 7 x 2 at -11+i*22,-162
+opuntia : group "Prickly pear"
+  @3d plants/trees/opuntia
+  @stand
+  with color foliage+6
+  pad: cactus-pad color len 62 w 50 at 0,2
+  pad: cactus-pad color-5 len 56 w 42 at -20,-44 turn -46
+  pad: cactus-pad color-5 len 58 w 44 at 20,-44 turn 48
+  pad: cactus-pad color len 58 w 42 at 0,-54
+  pad: cactus-pad color len 48 w 36 at -52,-76 turn -34
+  pad: cactus-pad color len 48 w 36 at 54,-76 turn 36
+  pad: cactus-pad color+5 len 50 w 34 at -8,-104 turn -28
+  pad: cactus-pad color+5 len 46 w 34 at 10,-104 turn 30
+  fruit: oval 6,8.4 crimson x 4 at -84+i*56,-120-(1.5-abs(i-1.5))*32
+  bloom: bloom-tiny yellow orange r 8 x 3 at -58+i*52,-116-odd(i)*32
+cactus-pad : group
+  with color foliage, len 50, w 40
+  pad: oval w*.5,len*.5 color at 0,0-len*.5 shaded
+  dot: oval 1.7 cream+10 x 9 at (mod(i;3)-1)*w*.26,-len*(.28+floor(i/3)*.24) edge none
+persimmon-far : group
+  fruit: oval 10.4,9 orange-2 shine
+  calyx: poly -6,-7 0,-10 6,-7 3,-4 -3,-4 olive-10 thick 1.2
+fan-tuft : group                                     # a short shaggy trunk and its fans
+  with leaves foliage, wood brown
+  back-fan: fan-spiky leaves leaves-12 x 4 at 0,-54 turn -90+(i-1.5)*50
+  trunk: limb 0,4,24 0,-30,23 0,-56,17 wood flat shaggy 4,20
+    mark thatch: line 0,0 6,-9 wood-22 2 x 12 at -9+mod(i;3)*8,-4-floor(i/3)*14
+  fan: fan-spiky x 5 at 0,-54 turn -90+(i-2)*52 len 42-odd(i)*8
+joshua-head : group                                  # a ball of daggers over its dead brown ones
+  with leaves foliage
+  skirt: rosette leaves tan-14 n 5 len 20 w 7 span 130 turn 180
+  dagger: rosette leaves n 11 len 32 w 9 span 230

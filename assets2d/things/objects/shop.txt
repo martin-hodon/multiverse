@@ -1,0 +1,569 @@
+# THE FIXTURES OF A SHOP, for the game market.html: all but the small things keep the places of a 256 by 256 tile (kind `fixture`).
+
+# ---- counters: tops at y 150, room for a head above between x 70 and 186
+bakery-counter : counter-shop "Bakery counter"
+  @note counter top y 150; breads and cakes in the glass front y 165..225; bread baskets on the side walls only (x < 60, x > 196)
+  roof_c rust roof2 cream
+  wall: box 46,92 cream-6 edge none x 2 step 194,0 at 31,90 under roof
+  basket: basket-bread x 2 step 194,0 at 31,90
+  basket: basket-bread sticks 0 x 2 step 194,0 at 31,134
+  loaf: loaf-round crust size .24 at 48,192
+  loaf: loaf-round crust-10 size .2 at 86,192
+  roll: croissant size .19 at 146,183
+  cake: cake-piece pink at 200,193
+  stick: baguette size .42 at 66,214
+  bun: cake-disc size .16 x 3 at 126+i*17,216
+  cake: cake-piece brown at 200,223
+  gleam: window-gleam
+basket-bread : group                                 # a wicker basket of bread, 44 wide, its foot at the origin
+  with sticks 1
+  stick: limb -8+i*7,-12 2+i*7,-46 crust 8 x 3 at -4,0 if sticks
+  bun: oval 9,8 crust x 3 at -13+i*13,-24 if not(sticks)
+  body: poly -22,-24 22,-24 17,0 -17,0 wicker
+    mark checks wicker-20 9
+cake-piece : group                                   # a piece of cake with cream and a cherry, 36 wide, its foot at the origin
+  with color pink
+  low: box 36,8 color-10 at 0,-4 round 1
+  mid: box 36,5 cream at 0,-10 thick 1.4
+  top: box 36,6 color at 0,-15 round 2
+  cherry: oval 3.6 red at 0,-21 thick 1.4
+cheese-counter : counter-shop "Cheese counter"
+  @note counter top y 150; drum wheels (wax rinds, one cut) and wedges in the glass front y 165..225; wheels stacked on side shelves
+  color brown+6 foot_c brown-14 top_c pine-6 roof_c wine roof2 amber
+  board: box 44,5 oak x 2 step 194,0 at 31,102
+  wheel: wheel-wax red at 29,99
+  wheel: wheel-wax brown at 29,80
+  wheel: wheel-wax amber at 29,148
+  wheel: wheel-wax brown at 29,128
+  wheel: wheel-wax amber at 223,99
+  wheel: wheel-wax brown at 223,80
+  wheel: wheel-wax red at 223,148
+  wheel: wheel-wax brown at 223,128
+  low: wheel-wax red at 50,192 size 1.15
+  cut: wedge-cheese at 56,191
+  wedge: wedge-cheese rind amber at 98,192 size 1.2
+  low: wheel-wax brown at 150,192 size 1.1
+  wedge: wedge-cheese rind red at 204,192 size 1.2
+  wedge: wedge-cheese rind brown at 48,223
+  low: wheel-wax amber at 100,223 size 1.25
+  block: box 30,16 lemon+20 at 150,215 x 2 step 24,2
+  wedge: wedge-cheese rind amber at 212,223 size 1.1
+  gleam: window-gleam
+wheel-wax : group                                    # a wheel of cheese in its wax, 44 wide, its foot at the origin
+  with color red
+  body: blob -22,-17! -22,-4 0,2 22,-4 22,-17! color shaded
+  mark band: line -22,-9 0,-4 22,-9 color+30 2 on body
+  top: oval 22,6 color+12 at 0,-17
+wedge-cheese : group                                 # 36 wide, its foot at the origin
+  with rind amber
+  side: poly -18,0 18,0 18,-20 yellow
+  hole: oval 2.4,2 amber x 3 at 2+i*5,-5-odd(i)*4 thick 1
+  back: line 18,0 18,-20 rind-10 4
+deli-counter : counter-shop "Meat counter"
+  @note counter top y 150; meats on trays in the glass front y 165..225; sausages hang only at the sides
+  color cloud foot_c stone-14 top_c silver awn 0 inside_c cloud
+  rail: box 240,15 red round 3 at 128,17
+  bar: line 10,27 246,27 steel 3
+  sausage: limb 0,28 -5,56 1,94 rust-4 11 x 4 at 18+i*12,0
+  sausage: limb 0,28 5,56 -1,94 rust-4 11 x 4 at 202+i*12,0
+  trim: box 244,4 red at 128,164 edge none
+  meat: steak size .18 at 46,183
+  meat: steak size .18 at 80,183
+  slice: ham size .2 at 146,181
+  slice: salami-slice x 2 step 20,0 at 186,182 size 0.661
+  link: limb 26,204 40,214 60,212 78,218 100,208 114,210 rust-4 13
+  slice: oval 10,6 rose x 2 step 22,0 at 138,216
+  slice: salami-slice at 184,214 size 0.661
+  green: leaf 14,8 leaf x 3 at 204,222 turn -130+i*40
+  gleam: window-gleam
+fish-counter : counter-shop "Fish counter"
+  @note counter top y 150; fish on crushed ice in the glass front y 165..225
+  color blue+8 foot_c blue-8 top_c silver roof_c blue roof2 white inside_c cloud
+  net: net-hung x 2 step 194,0 at 31,26 under roof
+  float: oval 7 orange x 2 step 194,0 at 31,98
+  ice: ngon 4 5 white x 24 at 28+mod(i*37;200),176+mod(i*19;46) turn i*31 thick .8 edge sky
+  fish: fish-carried slate at 60,181 size 0.987
+  fish: fish-carried red+10 at 129,184 size 0.839
+  fish: fish-carried sage_c at 198,181 size 0.987
+  fish: fish-carried slate+14 at 94,213 size 0.987
+  fish: fish-carried slate+4 at 174,213 size 0.987
+  prawn: arc 8 200 200 coral_c 7 at 38,212
+  prawn: arc 8 200 200 coral_c 7 at 222,212
+  lemon: oval 5 lemon x 2 step 104,0 at 128,212 thick 1.4
+  gleam: window-gleam
+  with sage_c mix(green;stone;.55), coral_c red+20
+net-hung : group                                     # a fishing net's end, 40 wide, 70 high, from the origin down
+  cord: line -18+i*9,0 -14+i*7,68 tan 1.6 x 5
+  cord: line -18+i*.7,6+i*13 18-i*.7,6+i*13 tan 1.6 x 5
+flower-kiosk : counter-shop "Flower kiosk"
+  @note buckets of flowers at the sides and in the front shelf y 165..225; x 70..186 above y 150 empty
+  color leaf-4 foot_c forest-6 roof_c green-10 roof2 cream pane 0 inside_c leaf-26
+  stool: group x 2 step 188,0 at 34,110
+    leg: limb 14,0 14,38 rust-14 6 mirror
+    seat: box 46,7 rust-8 round 1
+  pail: flower-pail red at 24,107
+  pail: flower-pail amber at 46,107 size 1.05
+  pail: flower-pail pink at 210,107
+  pail: flower-pail violet at 232,107 size 1.05
+  board: box 208,6 rust-8 at 128,222
+  pail: flower-pail red at 38,219 size .8
+  pail: flower-pail amber at 68,219 size .8
+  pail: flower-pail pink at 98,219 size .8
+  pail: flower-pail white at 128,219 size .8
+  pail: flower-pail violet at 158,219 size .8
+  pail: flower-pail orange at 188,219 size .8
+  pail: flower-pail rose at 218,219 size .8
+  gleam: window-gleam
+pick-and-mix : counter-shop "Pick and mix"
+  @note counter top y 150; clear sweet bins in the front y 165..225; scoops and bags at the sides; x 70..186 above y 150 empty
+  color violet foot_c violet-16 top_c lilac roof_c pink-8 roof2 white pane 0 window 0
+  jar: jar-sweets x 6 at 40+i*35.5,193 color pick(i;red;amber;green;orange;pink;blue)
+  jar: jar-sweets x 6 at 40+i*35.5,224 color pick(i;brown;white;red;amber;green;orange)
+  jar: jar-sweets x 3 at 29,150-i*28 color pick(i;blue;green;white)
+  jar: jar-sweets x 3 at 227,150-i*28 color pick(i;amber;brown;orange)
+  lid: box 38,6 violet-10 round 1 x 2 step 198,0 at 29,64
+  scoop: limb 56,148 62,126 silver 4
+  scoop: oval 5,8 silver at 64,122 turn 20
+  bag: box 14,34 tan+14 round 1 at 200,132
+  bag: line 196,120 196,146 tan-10 1.6
+coffee-kiosk : counter-shop "Coffee kiosk"
+  @note coffee bar: big espresso machine (x > 186), grinder and cup stack at the left, solid wooden front with a cup emblem, small pastry window; x 70..186 above y 150 empty
+  color brown+2 foot_c brown-16 top_c tan awn 0 pane 0 window 0
+  sign: box 240,26 black+6 round 4 at 128,16
+  mug: cup size .16 x 3 at 38+i*79,21
+  words: line 52+i*79,13 78+i*79,13 grey 2.4 x 3
+  words: line 52+i*79,20 72+i*79,20 grey 2.4 x 3
+  plank: line 8,176+i*18 248,176+i*18 brown-12 1.6 x 3
+  emblem: oval 25 tan+20 at 90,194
+  cup: cup white size .42 at 88,207
+  steam: line 80+i*8,176 83+i*8,171 80+i*8,166 brown 2 x 3
+  hopper: poly 16,82 48,82 42,106 22,106 glass+20
+    mark bean: oval 3 brown x 14 at 20+mod(i;5)*6,88+floor(i/5)*6 thick .8
+  grinder: box 26,38 black round 3 at 32,130
+  spout: box 14,8 iron at 32,122
+  cups: poly 48,104+i*6 66,104+i*6 64,112+i*6 50,112+i*6 cream x 7 thick 1.6
+  machine: box 60,76 silver round 3 at 219,112
+  red-band: box 54,20 red-4 at 219,90
+  gauge: oval 6 white at 219,90 thick 1.4
+  head: box 60,8 iron at 219,76 round 2
+  cup-top: box 13,12 white round 2 x 3 at 205+i*14,66
+  group-head: box 16,9 black x 2 step 28,0 at 205,110 round 2
+  handle: limb 197,113 187,111 black 5
+  tray: box 52,7 black at 219,140
+  cup: box 11,11 white round 2 at 206,130
+  pane: box 64,54 cream round 3 at 206,196
+  sweet: croissant size .15 at 206,186
+  sweet: muffin size .1 x 2 step 22,0 at 195,210
+news-kiosk : counter-shop "News kiosk"
+  @note indoor booth: roof y < 32, magazine racks on the side columns, newspapers and sweets in the counter front; x 70..186 above y 150 empty
+  color teal-20 foot_c blue top_c teal-14 awn 0 pane 0 inside_c cloud
+  board: none
+  cover: box 248,20 teal-20 round 2 at 128,17
+  cover-line: line 8,27 248,27 mint 2.4
+  rack: group x 2 step 192,0 at 32,88
+    box: box 54,122 teal-28
+    paper: bright 13,27 x 9 at -16+mod(i;3)*16,-43+floor(i/3)*37 k i+floor(i/3) thick 1.4
+    title: line -4,0 4,0 white 3 x 9 at -16+mod(i;3)*16,-51+floor(i/3)*37
+    ledge: box 54,5 stone x 3 at 0,-26+i*37 thick 1.4
+  news: group x 5 at 38+i*26,195
+    sheet: box 23,46 paper thick 1.6
+    head: box 18,5 ink at 0,-17 edge none
+    photo: box 10,12 grey at -4,-5 edge none
+    line: line 4,-9+i*4 9,-9+i*4 grey 1.4 x 3
+    line: line -9,6+i*4 9,6+i*4 grey 1.4 x 4
+  sweet: bright 22,16 x 6 at 174+mod(i;3)*25,182+floor(i/3)*27 k i thick 1.4
+  line: line 0,0 14,0 white 2 x 6 at 167+mod(i;3)*25,182+floor(i/3)*27
+  gleam: window-gleam
+checkout-counter : fixture "Checkout"
+  @note conveyor belt from the left to the till; counter top y 150; x 70..186 above it empty for the cashier
+  with color teal-22
+  foot: box 230,14 iron at 128,231
+  body: box 180,72 color at 97,192
+  side: box 62,72 color-10 at 217,192
+  panel: box 138,40 color+18 round 5 at 86,190
+  line: line 8,162 248,162 mint 2.4
+  top: box 246,9 stone+16 round 2 at 128,154
+  belt: box 134,9 black round 4 at 75,152
+  slat: line 0,-3 0,3 iron+10 1.6 x 14 at 14+i*9.4,152
+  end: box 34,8 iron round 3 at 34,146
+  glass: box 34,8 steel at 160,152
+  ray: line 150,152 170,152 red 2
+  base: box 58,16 silver round 2 at 219,142
+  pole: box 7,54 steel at 226,110
+  screen: box 44,36 black round 3 at 226,65 turn -5
+  pane: box 34,25 teal at 226,65 turn -5 thick 1.4
+  reader: box 18,30 iron round 2 at 200,111 turn -6
+  show: box 12,8 mint at 199,103 turn -6 thick 1
+  key: key-grid n 3 m 3 w 3 h 3 dx 4.4 dy 4.6 soft_r 0 at 201,117 turn -6
+info-desk : fixture "Information desk"
+  @note curved desk, top y 150; the white 'i' on blue sign hangs at y 6..52; x 70..186 above y 150 empty
+  cord: line 116,0 116,8 grey 1.8 x 2 step 24,0
+  sign: box 48,46 blue round 6 at 128,29
+  dot: oval 4.4 white at 128,15 edge none
+  stem: poly 121,24 132,24 132,40 136,40 136,44 121,44 121,40 124,40 124,28 121,28 white edge none
+  foot: blob 14,222! 128,236 242,222! 242,230! 128,244 14,230! iron
+  body: blob 8,154! 248,154! 242,224! 128,240 14,224! teal-22 shaded 8
+    mark line: line 0,184 60,192 190,192 mint 4
+    mark join: line 60,150 60,250 teal-34 1.8
+  top: blob 2,148! 254,148! 252,156! 128,168 4,156! cloud
+  card: box 26,24 white at 32,137 turn 2
+  card-in: box 16,7 blue at 32,132 edge none
+  card-line: line 24,140 40,140 grey 2
+  bell: blob 204,148! 206,138 214,135 222,138 224,148! brass
+  knob: oval 2.6 brass at 214,133 thick 1.4
+office-desk : fixture "Office desk"
+  @note desk top y 150; monitor at the right, papers left, knee space open (the person sits behind); x 70..186 above y 150 empty
+  back: box 122,34 leather-14 at 128,176
+  chest: group x 2 step 184,0 at 36,196
+    box: box 60,82 leather+10
+    drawer: box 48,21 leather+18 x 3 at 0,-27+i*26
+    pull: box 16,5 silver round 2 x 3 at 0,-27+i*26 thick 1.4
+  top: box 248,11 oak+6 round 2 at 128,155.5
+  sheet: poly 8,149 44,149 50,137 18,137 paper
+  sheet: poly 8,145 40,143 48,133 18,135 paper
+  pencil: limb 52,130 49,110 red 4
+  pencil: limb 57,130 60,108 orange 4
+  pot: box 14,24 blue at 55,138
+  screen: monitor-flat blue size .35,.63 at 220,152
+    gleam: poly -60,-128 -20,-128 -50,-40 -78,-40 white fade .06 edge none
+
+# ---- shelves, freezers, stands
+shop-shelf : fixture "Shop shelf"
+  @note EMPTY gondola, front view. Boards' top surfaces y 100/160/220 (x 22..234), header y 18..44 with a blank panel centred at (128,31), plinth y 226..240
+  back: box 214,184 stone+14 at 128,136
+    mark dots: oval 1.2 stone-6 x 130 at -100+mod(i;13)*16.6,-88+floor(i/13)*18 edge none
+  post: box 14,206 cloud at 14,136 x 2 step 228,0
+  slot: line 14,48+i*10 14,53+i*10 grey 2 x 18
+  slot: line 242,48+i*10 242,53+i*10 grey 2 x 18
+  board: box 212,8 stone+22 x 3 at 128,104+i*60
+  edge: line 23,107+i*60 233,107+i*60 white 2 x 3
+  plinth: box 214,14 iron at 128,233
+  head: box 248,26 teal-20 round 4 at 128,31
+  light: line 10,22 246,22 mint 2
+  sign: box 52,20 mint+18 round 3 at 128,31 thick 1.4
+multideck-chiller : fixture "Multideck chiller"
+  @note open front, no doors. Boards' top surfaces y 100/160/220 (x 22..234), canopy y 6..40, grille y 226..240
+  back: box 214,190 sky+22 at 128,133
+    mark gleam: poly 10,-100 50,-100 -30,100 -70,100 white fade .09
+  under: line 22,111+i*60 234,111+i*60 sky-4 3 x 2
+  board: box 212,7 cloud x 3 at 128,103.5+i*60
+  post: box 15,200 cloud at 14,128 x 2 step 228,0
+  foot: box 246,14 black at 128,233
+  grille: line 10,229+i*4 246,229+i*4 slate 1.6 x 3
+  head: box 246,34 cloud round 4 at 128,23
+  band: box 246,8 teal-20 at 128,16 edge none
+  lamp: box 240,6 lemon+24 at 128,41 thick 1.4
+chest-freezer : fixture "Chest freezer"
+  @note low island freezer; front panel top edge y 176 (x 10..246), glass-lid rim y 170..178; goods heaped with bottoms at y 178; y < 170 empty
+  foot: box 230,9 iron at 128,234
+  body: box 232,54 cloud at 128,203
+  line: line 14,190 242,190 stone 3
+  band: box 230,13 teal-22 at 128,208
+  flake: line -5,0 5,0 white 1.8 x 3 spin 60 at 40,208
+  flake: line -5,0 5,0 white 1.8 x 3 spin 60 at 202,208
+  corner: box 17,62 silver+6 round 6 x 2 step 228,0 at 14,206
+  plate: box 11,9 teal-22 x 2 step 228,0 at 14,209 edge none
+  rim: box 240,8 cloud round 2 at 128,174
+  glass: poly 8,174 248,174 244,169 12,169 glass+10 thick 1.4
+produce-stand : fixture "Produce stand"
+  @note empty angled crates; front lips y 150 (upper, x 38..218) and y 214 (lower, x 12..244); fruit bottoms go at y 148 / 212
+  post: box 9,204 leather-10 at 44,138 x 2 step 168,0
+  leg: box 9,64 leather-10 at 62,190 x 2 step 132,0
+  sign: box 142,32 forest-20 edge pine thick 4 round 2 at 128,45
+  apple: blob 0,-6 7,-9 11,-2 7,9 0,8 none both edge white thick 2 at 128,47
+  stalk: line 128,40 131,33 white 2
+  crate: crate-shelf leather+10 w 59 x 3 at 68+i*60,150
+  crate: crate-shelf leather+10 w 57 x 4 at 41+i*58,214
+  foot: box 8,10 leather-10 x 5 at 16+i*56,235
+egg-stand : fixture "Egg stand"
+  @note 1 tile (x 40..216): a wooden stand of stacked pulp egg trays
+  with from_x 36, wide_x 184
+  post: box 11,204 leather at 50,136 x 2 step 156,0
+  shelf: group x 3 at 128,112+i*60
+    egg: oval 8.6,11 pick(i;tan+16;cream+6;cream+6) x 7 at -54+i*18,-21 thick 1.6
+    tray: poly -68,-19 -57,-12 -45,-18 -34,-12 -22,-18 -11,-12 0,-18 11,-12 22,-18 34,-12 45,-18 57,-12 68,-19 62,-3 -62,-3 tan+22 round 2
+    fold: line -62,-8 62,-8 tan 1.4
+    board: box 150,8 leather+12 at 0,2
+  roof: poly 30,30 128,7 226,30 rust+4
+  beam: box 178,14 leather+12 at 128,33
+staff-lockers : fixture "Staff lockers"
+  @note 1 tile (x 40..216): a row of three metal lockers on a plinth
+  with from_x 34, wide_x 188, blue_g mix(blue;steel;.6)
+  foot: box 174,16 iron at 128,230
+  top: box 178,7 slate at 128,24
+  door: group x 3 at 69+i*59,125
+    leaf: box 58,196 blue_g
+      mark side: box 14,300 blue_g-10 at 28,0
+    vent: line -16,0 16,0 blue_g-26 2.6 x 4 at 0,-80+i*7
+    vent: line -16,0 16,0 blue_g-26 2.6 x 4 at 0,58+i*7
+    plate: box 26,14 white at -5,-30 thick 1.6
+    pull: box 7,28 silver round 3 at 16,3
+sliding-doors : fixture "Automatic doors"
+  @note wall piece 2 tiles wide: frame x 8..248, y 20..240, two glass panels slightly open, sensor box on top
+  side: box 10,218 steel at 13,134 x 2 step 230,0
+  door: group x 2 step 130,0 at 63,146
+    frame: box 92,186 steel-6
+    glass: box 74,166 sky+24
+      mark gleam: poly 26,-20 36,-20 -14,83 -24,83 white fade .64
+      mark gleam: poly 42,-20 46,-20 -2,83 -6,83 white fade .64
+      mark bar: box 100,3 white at 0,8 edge none
+  pull: box 6,44 iron round 2 at 108,140 x 2 step 40,0
+  sill: box 20,5 amber at 128,238 thick 1.4
+  beam: box 246,28 steel+4 at 128,34
+  eye: box 20,14 iron round 3 at 128,12
+  dot: oval 3 red at 128,12 edge none
+
+# ---- one-tile machines
+bottle-return : fixture "Bottle return machine"
+  @note 1 tile: reverse vending machine with a round bottle hole and a crate hatch
+  with from_x 36, wide_x 184
+  body: box 170,222 cloud round 5 at 128,128
+    mark side: box 28,300 stone+16 at 72,0
+    mark top: box 142,46 green at -14,-88
+    mark line: box 142,5 mint at -14,-63
+  bottle: poly 98,52 98,40 101,36 101,27 107,27 107,36 110,40 110,52 white edge none
+  turn-arrow: arc 11 250 -150 white 4 at 130,41
+  turn-tip: poly 8,0 -4,-7 -4,7 white edge none at 125,51 turn 195
+  ring: oval 31 steel at 101,114
+  ring-in: oval 25 sky at 101,114 thick 1.6
+  hole: oval 20 black at 101,114
+    mark flap: box 60,8 green-20 turn -25
+  screen: box 32,22 black round 2 at 162,89
+  show: box 14,6 mint at 157,85 edge none
+  slit: box 32,10 black round 2 at 162,115
+  button: oval 10 silver at 162,138
+  button: oval 6 green at 162,138 thick 1.4
+  hatch: box 114,54 stone round 3 at 117,194
+  hatch: box 98,40 iron-8 at 117,194
+self-checkout : fixture "Self-checkout"
+  @note 1 tile (x 40..216): kiosk with a screen of abstract tiles, scanner glass, card reader and a bagging shelf
+  with from_x 34, wide_x 188
+  post: box 9,96 steel at 180,184
+  foot: box 38,8 iron at 180,235
+  shelf: box 60,8 silver at 185,137
+  bag: poly 158,92 206,92 200,130 166,130 white fade .49
+  rail: line 156,130! 156,92! 208,92! 208,130! steel 3
+  body: box 112,120 teal-22 round 3 at 97,178
+    mark side: box 20,300 teal-32 at 48,0
+    mark line: box 200,3 mint at 0,-32
+  top: poly 40,120 48,112 146,112 154,120 154,126 40,126 silver
+  glass: box 48,7 black at 98,119 round 1
+  ray: line 82,119 114,119 red 2
+  neck: box 14,28 steel at 98,100
+  screen: box 94,66 black round 5 at 98,57 turn -3
+  pane: box 80,52 white at 98,57 turn -3 thick 1.4
+  field: box 30,16 pick(i;teal-10;orange;teal+16;amber) round 3 x 4 at 80+mod(i;2)*36,46+floor(i/2)*21 turn -3 thick 1.2
+  bar: box 32,5 green round 2 at 118,80 turn -3 edge none
+  reader: box 26,34 iron round 3 at 76,182
+  show: box 18,9 mint at 76,172 thick 1.2
+  key: key-grid n 3 m 3 w 5 h 4 dx 7 dy 6 soft_r 1 at 76,187
+  slit: box 26,8 black round 1 at 112,179 
+  slit: box 30,10 black round 1 at 112,212
+queue-barrier : fixture "Queue barrier"
+  @note 1 tile: two chrome posts on round bases with a teal retractable belt
+  with from_x 34, wide_x 188
+  belt: box 130,12 teal-18 at 128,51
+  belt-line: line 66,49 190,49 mint 2
+  post: group x 2 step 136,0 at 60,0
+    foot: oval 23,8 iron at 0,232
+    post: box 13,176 silver at 0,142
+      mark light: box 4,300 white at -2,0
+    head: box 19,24 steel round 2 at 0,50
+    top: oval 9.5,3.4 silver at 0,38
+wet-floor-sign : fixture "Wet floor sign"
+  @note 1 tile: yellow A-frame with a slipping-figure pictogram
+  with from_x 44, wide_x 168
+  back: poly 108,22 150,22 208,236 190,238 amber-16
+  leaf: poly 104,26 148,26 196,238 54,238 yellow-4 shaded 5
+  hole: box 28,9 brown round 4 at 126,44
+  sign: poly 126,79 172,167 80,167 none edge black thick 6
+  pool: oval 34,4 black at 127,161 edge none
+  head: oval 6 black at 116,111 edge none
+  man: line 120,119 130,137 146,145 black 6
+  man: line 130,137 124,149 134,157 black 5
+  man: line 122,123 138,121 146,111 black 4.4
+  man: line 120,121 112,131 104,127 black 4.4
+  words: line 86,193 164,193 amber-14 6
+  words: line 92,209 158,209 amber-14 6
+
+# ---- on wheels, in the store room and on the building side
+roll-cage : fixture "Roll cage"
+  @note 1 tile (x 40..216): a wheeled wire cage with cartons, front view
+  with from_x 36, wide_x 184
+  carton: carton-shut w 66 h 48 at 82,224
+  carton: carton-shut card-6 w 78 h 52 at 162,224
+  carton: carton-shut card+4 w 60 h 52 at 84,176
+  carton: carton-shut w 54 h 36 at 156,172
+  carton: carton-shut card-4 w 48 h 34 at 82,124
+  net: box 160,196 none edge none at 128,128
+    mark mesh-square steel 11 2
+  frame: box 162,198 none edge steel-14 thick 6 round 2 at 128,127
+  bar: box 162,6 steel at 128,128 thick 1.8
+  castor: castor x 2 step 142,0 at 57,233
+stock-pallet : fixture "Stock pallet"
+  @note 1 tile (x 40..216): cartons stretch-wrapped on a wooden pallet
+  with from_x 36, wide_x 184
+  carton: carton-shut w 60 h 56 at 73,212
+  carton: carton-shut card+5 w 62 h 56 at 134,212
+  carton: carton-shut card-4 w 46 h 56 at 188,212
+  carton: carton-shut card-3 w 84 h 56 at 86,156
+  carton: carton-shut card+3 w 80 h 56 at 170,156
+  carton: carton-shut card+4 w 56 h 46 at 76,100
+  carton: carton-shut w 58 h 50 at 134,100
+  carton: carton-shut card+7 w 48 h 38 at 188,100
+  film: poly 42,54 212,54 214,212 42,212 white fade .03 edge none
+  band: line 42,74 212,66 white 3 fade .49
+  band: line 42,122 212,146 white 3 fade .49
+  band: line 42,186 212,170 white 3 fade .49
+  deck: pallet-front at 128,240
+pallet-front : group                                 # a wooden pallet from its front, 176 wide, 26 high
+  with w 176
+  top: box w,8 pine at 0,-22
+  block: box w*.12,10 oak at (i-1)*w*.43,-13 x 3
+  foot: box w,7 pine at 0,-4
+cement-bags : fixture "Cement bags"
+  @note 1 tile: flat paper sacks in brick bond (3 + 2 + 1) on a low pallet, the top one torn open with grey powder spilling
+  with from_x 30, wide_x 200
+  bag: sack-cement x 3 at 68+i*60,220
+  bag: sack-cement x 2 at 98+i*60,188
+  bag: sack-cement at 126,157
+  dust: poly 148,134 156,140 166,156 180,164 148,162 154,152 stone
+  dust: blob 188,240! 200,230 212,228 226,236 234,240! stone
+  deck: pallet-front w 186 size 1,.8 at 126,240 behind
+sack-cement : group                                  # a full paper sack lying, 58 wide, its foot at the origin
+  body: blob -26,-30! 0,-34 26,-30! 29,-16 26,0! 0,2 -26,0! -29,-16 straw+14 shaded 8
+  seam: line -21,-29 -21,-1 straw-14 1.8 mirror
+  label: box 18,20 blue at 0,-16 thick 1.4
+  mark-in: box 8,7 cloud at 0,-16 edge none
+cleaning-trolley : fixture "Cleaning trolley"
+  @note 1 tile: janitor cart with a bucket and wringer, mop, bottles, bin bag
+  with from_x 34, wide_x 186
+  mop: limb 90,92 72,34 steel 6
+  bottle: bottle-spray x 3 at 135+i*23,95 color pick(i;sky-6;leaf+8;pink-8)
+  frame: limb 122,98 122,222 blue-14 7
+  frame: limb 206,98 206,222 blue-14 7
+  shelf: box 94,8 blue-10 at 164,99
+  shelf: box 94,8 blue-10 at 164,161
+  shelf: box 150,8 blue-10 at 134,224
+  push: limb 120,98 98,122 black 8
+  bin: blob 130,166! 200,166! 204,206 196,218 134,218 128,206 amber
+    mark fold: line 150,170 146,200 amber-20 2
+    mark fold: line 180,170 186,200 amber-20 2
+  bucket: poly 46,150 114,150 106,216 54,216 yellow-8 shaded 8
+  rim: box 74,10 yellow round 3 at 80,150
+  wringer: box 40,26 iron round 3 at 80,133
+  mop-hair: limb 82,120 78,132 grey+20 5
+  mop-hair: limb 84,120 90,132 grey+20 5
+  castor: castor x 3 at 52+i*76,234
+bottle-spray : group                                 # a cleaner's bottle, 46 high, its foot at the origin
+  with color sky
+  neck: box 9,10 white at 0,-41
+  body: box 16,36 color round 3 at 0,-18
+  band: box 13,11 white at 0,-16 edge none fade .36
+floor-scrubber : fixture "Floor scrubber"
+  @note walk-behind scrubber dryer, side view facing right, handle at the left
+  with from_x 26, wide_x 212
+  tile at 116,128
+  squeegee: box 34,10 black at 48,234 round 2
+  arm: line 50,200 50,228 steel 5
+  handle: limb 48,132 26,68 slate 10 flat
+  grip: box 34,18 black round 4 at 26,64
+  show: box 12,7 green+10 at 24,63 thick 1
+  brush: box 88,14 amber-14 round 2 at 152,223
+  hair: line 0,0 0,7 brown 2 x 18 at 112+i*4.8,229
+  body: blob 42,212! 42,120! 60,108 170,100 192,112 200,160 198,204 190,212! blue shaded
+    mark low: box 300,60 blue-10 at 100,206
+  lid: oval 25,6 blue+20 at 126,107
+  wheel: castor r 14 at 82,213
+pallet-jack : fixture "Pallet jack"
+  @note hand pallet truck, side view, forks to the right, tiller handle at the left
+  with from_x 26, wide_x 200, jack_c mix(red;orange;.35)
+  tile at 114,128
+  loop: blob 20,24 34,12 52,20 50,38 32,42 20,40 none edge black thick 8 at 0,0
+  arm: limb 38,44 68,120 jack_c 9
+  post: box 17,42 silver at 67,139
+  body: poly 52,150 82,150 90,222 48,222 jack_c round 3 shaded
+  fork: poly 76,204 204,204 206,216 76,216 jack_c round 2
+  wheel: castor r 14 at 66,224
+  roller: oval 7 iron x 2 step 15,0 at 172,229
+scaffold-tower : fixture "Scaffold tower"
+  @note 1 tile: mobile aluminium scaffold tower with planks, guard rails and castors
+  with from_x 36, wide_x 184
+  brace: limb 52,160 206,44 steel+6 6
+  brace: limb 52,212 206,112 steel+6 6
+  rung: line 50,28 206,28 steel 5
+  rung: line 50,46 206,46 steel 5
+  rung: line 50,60 206,60 steel 5
+  rung: line 50,140 206,140 steel 5
+  rung: line 50,224 206,224 steel 5
+  plank: box 154,12 orange at 128,96
+  plank-low: box 154,6 pine at 128,105
+  plank: box 154,8 pine-4 at 128,186
+  post: box 9,218 steel+8 at 50,122 x 2 step 156,0
+  castor: castor x 2 step 156,0 at 50,234
+construction-fence : fixture "Construction fence"
+  @note 2 tiles: two mesh fence panels on concrete feet with a red-white board across
+  panel: group x 2 step 121,0 at 67.5,130
+    net: box 116,190 none edge none
+      mark mesh-square steel 9 1.8
+    frame: box 117,192 none edge steel-8 thick 6 round 4
+  clip: box 11,14 steel at 128,76 x 2 step 0,100 thick 1.8
+  board: box 222,24 white at 128,118
+    mark stripe: poly -130+i*32,20 -114+i*32,20 -94+i*32,-20 -110+i*32,-20 red x 9
+  foot: box 34,17 stone at 13,231 x 3 step 115,0
+trolley-bay : fixture "Trolley bay"
+  @note a row of six nested shopping trolleys (side view, facing right) under a teal shelter with a sign plate
+  post: box 7,206 steel at 14,136 x 2 step 228,0
+  rail: line 16,226 240,226 steel 4
+  trolley: trolley-side x 6 at 180-i*21,238 size .64,.94
+  sign: box 136,20 teal-22 round 3 at 128,52
+  cart: line 114,46! 119,46! 123,56! 137,56! 141,48! 120,48 white 2.4
+  wheel: oval 2 white x 2 step 11,0 at 125,60 edge none
+  roof: poly 22,14 234,14 250,34 6,34 teal-20
+  edge: line 6,34 250,34 mint 3
+basket-stack : fixture "Basket stack"
+  @note 1 tile: a stack of nested plastic shopping baskets on a little base
+  with from_x 40, wide_x 176
+  foot: box 154,13 iron round 3 at 128,232
+  handle: arc 28,42 180 180 iron 9 at 92,62
+  handle: arc 28,42 180 180 iron 9 at 164,62
+  body: poly 58,166 198,166 184,226 72,226 red
+    mark slot: box 6,12 crimson-16 x 36 at 64+mod(i;12)*12,176+floor(i/12)*18 edge none
+  under: box 146,96 crimson-14 at 128,118
+  slot: box 7,5 crimson-24 x 77 at 70+mod(i;11)*11.6,70+floor(i/11)*16 edge none
+  rim: box 164,9 red round 3 x 7 at 128,62+i*16
+  label: box 36,13 white round 2 at 128,191 thick 1.6
+
+# ---- small things
+shop-scale : group "Shop scale"
+  @note countertop digital scale: steel pan on a flat body, a raised display
+  @stand
+  body: slab cloud w 160 h 36 deep 28 at -14,0
+  post: box 9,76 steel at 58,-86
+  top: slab cloud w 62 h 34 deep 10 at 54,-122
+  pane: box 44,18 black round 2 at 54,-139
+  digit: line 38,-139 70,-139 mint-10 4
+  plate: poly -98,-46 60,-46 84,-62 -74,-62 silver-6
+  plate-edge: box 158,6 steel-6 at -19,-43
+  pane: box 54,20 black round 3 at -14,-18
+  digit: line -34,-18 6,-18 mint-10 4
+  key: box 14,7 teal at -80,-20 edge none
+  key: box 14,7 orange at 44,-20 edge none
+loyalty-card : card-plastic "Loyalty card"
+  @note the shop's own plastic loyalty card: teal with a mint star, no text
+  color teal-22
+  mark wave: blob -100,30! -50,14 0,26 50,20 100,-16! 100,70! -100,70! teal on face
+  mark line: line -100,26 100,26 mint 3 on face
+  mark line: line -100,38 100,38 mint 3 on face
+  star: star 25 5 .45 mint at -42,-16 edge white
+  words: line 6,-26 60,-26 mint-10 7
+  words: line 6,-10 42,-10 mint-10 7
+  turn -11
+shopping-list : group "Shopping list"
+  @note a paper slip with tick boxes and scribbles (no text), a little pencil
+  sheet: poly -62,-86 62,-86 62,84 52,76 42,86 32,76 22,86 12,76 2,86 -8,76 -18,86 -28,76 -38,86 -48,76 -62,86 paper
+  top: box 124,14 pink at 0,-81
+  row: tick-box x 6 at -44,-54+i*24 ticked not(mod(i;3)-0)*1 w 0
+  words: line -26,-54+i*24 6+mod(i*3;4)*12,-54+i*24 blue 2.6 wavy 1.8,3 x 6
+  pencil: pen amber tip_c pine w 13 slope -62 at 42,72 size .66
+  turn -5

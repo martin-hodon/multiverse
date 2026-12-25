@@ -1,0 +1,5578 @@
+{
+ "name": "Tower Bridge",
+ "_about": "TOWER BRIDGE, London (Horace Jones and John Wolfe Barry, 1886-94; x along it, z down the Thames): the two Gothic TOWERS, 65 m, on their piers in the river -- four octagonal corner turrets with spirelets, three storeys of pointed windows over the road's arch, the steep slate pavilion roof; between them the two BASCULES (lowered) and, 44 m over high water, the two HIGH-LEVEL WALKWAYS on their lattice girders; the SIDE SPANS hung from stiffened lattice CHAINS sweeping down from the towers to the deck and up to the SHORE TOWERS on the abutments. Cornish granite and Portland stone over the steel; the steel blue and white. (tools/archgen/tower_bridge.py)",
+ "params": {
+  "detail": 4
+ },
+ "era": "1894-today",
+ "region": "England",
+ "build": [
+  "north pier",
+  "south pier",
+  "north abutment",
+  "south abutment",
+  "north tower turrets",
+  "north tower road walls",
+  "north tower body",
+  "north tower arch",
+  "north tower parapet",
+  "north tower roof",
+  "north tower spirelets",
+  "north tower finial",
+  "north turret finials",
+  "north dormers",
+  "south tower turrets",
+  "south tower road walls",
+  "south tower body",
+  "south tower arch",
+  "south tower parapet",
+  "south tower roof",
+  "south tower spirelets",
+  "south tower finial",
+  "south turret finials",
+  "south dormers",
+  "north bascule",
+  "north side span",
+  "south bascule",
+  "south side span",
+  "north bascule parapets",
+  "north side span parapets",
+  "south bascule parapets",
+  "south side span parapets",
+  "east walkway",
+  "east walkway floor",
+  "east walkway roof",
+  "east walkway bracket n",
+  "east walkway bracket s",
+  "west walkway",
+  "west walkway floor",
+  "west walkway roof",
+  "west walkway bracket n",
+  "west walkway bracket s",
+  "north chain e",
+  "north chain w",
+  "north hangers",
+  "south chain e",
+  "south chain w",
+  "south hangers",
+  "north shore tower legs",
+  "north shore tower arch",
+  "north shore tower turrets",
+  "north shore tower spirelets",
+  "north shore tower parapet",
+  "south shore tower legs",
+  "south shore tower arch",
+  "south shore tower turrets",
+  "south shore tower spirelets",
+  "south shore tower parapet"
+ ],
+ "parts": {
+  "north pier": {
+   "type": "prism",
+   "plan": {
+    "points": [
+     [
+      -10.5,
+      -23.0
+     ],
+     [
+      0.0,
+      -28.0
+     ],
+     [
+      10.5,
+      -23.0
+     ],
+     [
+      10.5,
+      23.0
+     ],
+     [
+      0.0,
+      28.0
+     ],
+     [
+      -10.5,
+      23.0
+     ]
+    ]
+   },
+   "height": 9.5,
+   "walked": true,
+   "batter": {
+    "out": 0.6
+   },
+   "at": [
+    [
+     40.0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "_about": "the PIERS in the river, 56 m long with cutwaters both ends, granite"
+  },
+  "south pier": {
+   "type": "prism",
+   "plan": {
+    "points": [
+     [
+      -10.5,
+      -23.0
+     ],
+     [
+      0.0,
+      -28.0
+     ],
+     [
+      10.5,
+      -23.0
+     ],
+     [
+      10.5,
+      23.0
+     ],
+     [
+      0.0,
+      28.0
+     ],
+     [
+      -10.5,
+      23.0
+     ]
+    ]
+   },
+   "height": 9.5,
+   "walked": true,
+   "batter": {
+    "out": 0.6
+   },
+   "at": [
+    [
+     -40.0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  "north tower turrets": {
+   "type": "prism",
+   "plan": {
+    "sides": 8,
+    "radius": 3.1
+   },
+   "height": 40.5,
+   "at": [
+    [
+     33.6,
+     9.5,
+     -8.9,
+     0
+    ],
+    [
+     33.6,
+     9.5,
+     8.9,
+     0
+    ],
+    [
+     46.4,
+     9.5,
+     -8.9,
+     0
+    ],
+    [
+     46.4,
+     9.5,
+     8.9,
+     0
+    ]
+   ],
+   "_about": "each tower's four octagonal corner turrets"
+  },
+  "north tower road walls": {
+   "type": "box",
+   "width": 12.6,
+   "length": 2.6,
+   "height": 9.5,
+   "at": [
+    [
+     40.0,
+     9.5,
+     -8.9,
+     0
+    ],
+    [
+     40.0,
+     9.5,
+     8.9,
+     0
+    ]
+   ],
+   "_about": "the walls either side of the road through the tower"
+  },
+  "north tower body": {
+   "type": "enclosure",
+   "plan": {
+    "rect": [
+     16.0,
+     19.0
+    ]
+   },
+   "thickness": 1.2,
+   "height": 27.0,
+   "interior": false,
+   "tiers": [
+    {
+     "openings": []
+    }
+   ],
+   "faces": {
+    "0": [
+     {
+      "h": 9.0,
+      "openings": [
+       {
+        "at": -4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 0.0,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       }
+      ]
+     },
+     {
+      "h": 9.0,
+      "openings": [
+       {
+        "at": -4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 0.0,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       }
+      ]
+     },
+     {
+      "openings": [
+       {
+        "at": -4.2,
+        "width": 1.7,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 0.0,
+        "width": 1.7,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 4.2,
+        "width": 1.7,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       }
+      ]
+     }
+    ],
+    "1": [
+     {
+      "h": 9.0,
+      "openings": [
+       {
+        "at": -4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 0.0,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       }
+      ]
+     },
+     {
+      "h": 9.0,
+      "openings": [
+       {
+        "at": -4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 0.0,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       }
+      ]
+     },
+     {
+      "openings": [
+       {
+        "at": -4.2,
+        "width": 1.7,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 0.0,
+        "width": 1.7,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 4.2,
+        "width": 1.7,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       }
+      ]
+     }
+    ],
+    "2": [
+     {
+      "h": 9.0,
+      "openings": [
+       {
+        "at": -4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 0.0,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       }
+      ]
+     },
+     {
+      "h": 9.0,
+      "openings": [
+       {
+        "at": -4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 0.0,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       }
+      ]
+     },
+     {
+      "openings": [
+       {
+        "at": -4.2,
+        "width": 1.7,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 0.0,
+        "width": 1.7,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 4.2,
+        "width": 1.7,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       }
+      ]
+     }
+    ],
+    "3": [
+     {
+      "h": 9.0,
+      "openings": [
+       {
+        "at": -4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 0.0,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       }
+      ]
+     },
+     {
+      "h": 9.0,
+      "openings": [
+       {
+        "at": -4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 0.0,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       }
+      ]
+     },
+     {
+      "openings": [
+       {
+        "at": -4.2,
+        "width": 1.7,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 0.0,
+        "width": 1.7,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 4.2,
+        "width": 1.7,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "courses": true,
+   "at": [
+    [
+     40.0,
+     19.0,
+     0,
+     0
+    ]
+   ],
+   "_about": "the tower's body over the road arch: three storeys of pointed Gothic windows between the turrets"
+  },
+  "north tower arch": {
+   "type": "box",
+   "width": 16.0,
+   "length": 19.0,
+   "height": 1.2,
+   "at": [
+    [
+     40.0,
+     17.8,
+     0,
+     0
+    ]
+   ],
+   "_about": "the vault over the road through the tower"
+  },
+  "north tower parapet": {
+   "type": "box",
+   "width": 17.0,
+   "length": 20.0,
+   "height": 1.4,
+   "at": [
+    [
+     40.0,
+     46.0,
+     0,
+     0
+    ]
+   ]
+  },
+  "north tower roof": {
+   "type": "roof",
+   "form": "hip",
+   "width": 19.0,
+   "length": 16.0,
+   "pitch": 64,
+   "overhang": 0.2,
+   "at": [
+    [
+     40.0,
+     47.4,
+     0,
+     1.5707963267948966
+    ]
+   ],
+   "_about": "the steep pavilion roof, slate"
+  },
+  "north tower spirelets": {
+   "type": "pinnacle",
+   "w": 6.2,
+   "h": 0.8,
+   "s": 7.5,
+   "sides": 8,
+   "at": [
+    [
+     33.6,
+     50.0,
+     -8.9,
+     0
+    ],
+    [
+     33.6,
+     50.0,
+     8.9,
+     0
+    ],
+    [
+     46.4,
+     50.0,
+     -8.9,
+     0
+    ],
+    [
+     46.4,
+     50.0,
+     8.9,
+     0
+    ]
+   ],
+   "_about": "the turrets' spirelets"
+  },
+  "north tower finial": {
+   "type": "pinnacle",
+   "w": 1.0,
+   "h": 0.4,
+   "s": 3.6,
+   "sides": 8,
+   "at": [
+    [
+     40.0,
+     63.2024,
+     0,
+     0
+    ]
+   ]
+  },
+  "north turret finials": {
+   "type": "pinnacle",
+   "w": 0.5,
+   "h": 0.2,
+   "s": 2.4,
+   "sides": 6,
+   "at": [
+    [
+     33.6,
+     58.1,
+     -8.9,
+     0
+    ],
+    [
+     33.6,
+     58.1,
+     8.9,
+     0
+    ],
+    [
+     46.4,
+     58.1,
+     -8.9,
+     0
+    ],
+    [
+     46.4,
+     58.1,
+     8.9,
+     0
+    ]
+   ]
+  },
+  "north dormers": {
+   "type": "screen",
+   "outline": [
+    [
+     -1.4,
+     0
+    ],
+    [
+     1.4,
+     0
+    ],
+    [
+     1.4,
+     2.6
+    ],
+    [
+     0,
+     4.4
+    ],
+    [
+     -1.4,
+     2.6
+    ]
+   ],
+   "t": 1.4,
+   "at": [
+    [
+     40.0,
+     47.4,
+     -8.5,
+     3.1416
+    ],
+    [
+     40.0,
+     47.4,
+     8.5,
+     0
+    ]
+   ],
+   "_about": "the gabled dormers in the roof's long sides"
+  },
+  "south tower turrets": {
+   "type": "prism",
+   "plan": {
+    "sides": 8,
+    "radius": 3.1
+   },
+   "height": 40.5,
+   "at": [
+    [
+     -46.4,
+     9.5,
+     -8.9,
+     0
+    ],
+    [
+     -46.4,
+     9.5,
+     8.9,
+     0
+    ],
+    [
+     -33.6,
+     9.5,
+     -8.9,
+     0
+    ],
+    [
+     -33.6,
+     9.5,
+     8.9,
+     0
+    ]
+   ]
+  },
+  "south tower road walls": {
+   "type": "box",
+   "width": 12.6,
+   "length": 2.6,
+   "height": 9.5,
+   "at": [
+    [
+     -40.0,
+     9.5,
+     -8.9,
+     0
+    ],
+    [
+     -40.0,
+     9.5,
+     8.9,
+     0
+    ]
+   ]
+  },
+  "south tower body": {
+   "type": "enclosure",
+   "plan": {
+    "rect": [
+     16.0,
+     19.0
+    ]
+   },
+   "thickness": 1.2,
+   "height": 27.0,
+   "interior": false,
+   "tiers": [
+    {
+     "openings": []
+    }
+   ],
+   "faces": {
+    "0": [
+     {
+      "h": 9.0,
+      "openings": [
+       {
+        "at": -4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 0.0,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       }
+      ]
+     },
+     {
+      "h": 9.0,
+      "openings": [
+       {
+        "at": -4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 0.0,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       }
+      ]
+     },
+     {
+      "openings": [
+       {
+        "at": -4.2,
+        "width": 1.7,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 0.0,
+        "width": 1.7,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 4.2,
+        "width": 1.7,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       }
+      ]
+     }
+    ],
+    "1": [
+     {
+      "h": 9.0,
+      "openings": [
+       {
+        "at": -4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 0.0,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       }
+      ]
+     },
+     {
+      "h": 9.0,
+      "openings": [
+       {
+        "at": -4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 0.0,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       }
+      ]
+     },
+     {
+      "openings": [
+       {
+        "at": -4.2,
+        "width": 1.7,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 0.0,
+        "width": 1.7,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 4.2,
+        "width": 1.7,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       }
+      ]
+     }
+    ],
+    "2": [
+     {
+      "h": 9.0,
+      "openings": [
+       {
+        "at": -4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 0.0,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       }
+      ]
+     },
+     {
+      "h": 9.0,
+      "openings": [
+       {
+        "at": -4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 0.0,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       }
+      ]
+     },
+     {
+      "openings": [
+       {
+        "at": -4.2,
+        "width": 1.7,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 0.0,
+        "width": 1.7,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 4.2,
+        "width": 1.7,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       }
+      ]
+     }
+    ],
+    "3": [
+     {
+      "h": 9.0,
+      "openings": [
+       {
+        "at": -4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 0.0,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       }
+      ]
+     },
+     {
+      "h": 9.0,
+      "openings": [
+       {
+        "at": -4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 0.0,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 4.2,
+        "width": 1.9,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       }
+      ]
+     },
+     {
+      "openings": [
+       {
+        "at": -4.2,
+        "width": 1.7,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 0.0,
+        "width": 1.7,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       },
+       {
+        "at": 4.2,
+        "width": 1.7,
+        "sill": 1.8,
+        "springing": 5.4,
+        "head": {
+         "profile": "pointed",
+         "spread": 1.0
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "courses": true,
+   "at": [
+    [
+     -40.0,
+     19.0,
+     0,
+     0
+    ]
+   ]
+  },
+  "south tower arch": {
+   "type": "box",
+   "width": 16.0,
+   "length": 19.0,
+   "height": 1.2,
+   "at": [
+    [
+     -40.0,
+     17.8,
+     0,
+     0
+    ]
+   ]
+  },
+  "south tower parapet": {
+   "type": "box",
+   "width": 17.0,
+   "length": 20.0,
+   "height": 1.4,
+   "at": [
+    [
+     -40.0,
+     46.0,
+     0,
+     0
+    ]
+   ]
+  },
+  "south tower roof": {
+   "type": "roof",
+   "form": "hip",
+   "width": 19.0,
+   "length": 16.0,
+   "pitch": 64,
+   "overhang": 0.2,
+   "at": [
+    [
+     -40.0,
+     47.4,
+     0,
+     1.5707963267948966
+    ]
+   ]
+  },
+  "south tower spirelets": {
+   "type": "pinnacle",
+   "w": 6.2,
+   "h": 0.8,
+   "s": 7.5,
+   "sides": 8,
+   "at": [
+    [
+     -46.4,
+     50.0,
+     -8.9,
+     0
+    ],
+    [
+     -46.4,
+     50.0,
+     8.9,
+     0
+    ],
+    [
+     -33.6,
+     50.0,
+     -8.9,
+     0
+    ],
+    [
+     -33.6,
+     50.0,
+     8.9,
+     0
+    ]
+   ]
+  },
+  "south tower finial": {
+   "type": "pinnacle",
+   "w": 1.0,
+   "h": 0.4,
+   "s": 3.6,
+   "sides": 8,
+   "at": [
+    [
+     -40.0,
+     63.2024,
+     0,
+     0
+    ]
+   ]
+  },
+  "south turret finials": {
+   "type": "pinnacle",
+   "w": 0.5,
+   "h": 0.2,
+   "s": 2.4,
+   "sides": 6,
+   "at": [
+    [
+     -46.4,
+     58.1,
+     -8.9,
+     0
+    ],
+    [
+     -46.4,
+     58.1,
+     8.9,
+     0
+    ],
+    [
+     -33.6,
+     58.1,
+     -8.9,
+     0
+    ],
+    [
+     -33.6,
+     58.1,
+     8.9,
+     0
+    ]
+   ]
+  },
+  "south dormers": {
+   "type": "screen",
+   "outline": [
+    [
+     -1.4,
+     0
+    ],
+    [
+     1.4,
+     0
+    ],
+    [
+     1.4,
+     2.6
+    ],
+    [
+     0,
+     4.4
+    ],
+    [
+     -1.4,
+     2.6
+    ]
+   ],
+   "t": 1.4,
+   "at": [
+    [
+     -40.0,
+     47.4,
+     -8.5,
+     3.1416
+    ],
+    [
+     -40.0,
+     47.4,
+     8.5,
+     0
+    ]
+   ]
+  },
+  "north bascule": {
+   "type": "box",
+   "width": 31.58,
+   "length": 18.0,
+   "height": 1.8,
+   "at": [
+    [
+     15.91,
+     8.2,
+     0,
+     0
+    ]
+   ],
+   "walked": true,
+   "_about": "the BASCULES: two leaves of 30 m, lowered (they rise to let ships through)"
+  },
+  "north side span": {
+   "type": "box",
+   "width": 84.0,
+   "length": 18.0,
+   "height": 1.8,
+   "at": [
+    [
+     90.0,
+     8.2,
+     0,
+     0
+    ]
+   ],
+   "walked": true,
+   "_about": "the side spans' decks, 82 m, hung from the chains"
+  },
+  "south bascule": {
+   "type": "box",
+   "width": 31.58,
+   "length": 18.0,
+   "height": 1.8,
+   "at": [
+    [
+     -15.91,
+     8.2,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "south side span": {
+   "type": "box",
+   "width": 84.0,
+   "length": 18.0,
+   "height": 1.8,
+   "at": [
+    [
+     -90.0,
+     8.2,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "north bascule parapets": {
+   "type": "box",
+   "width": 30.38,
+   "length": 0.35,
+   "height": 1.1,
+   "at": [
+    [
+     15.31,
+     10.0,
+     -8.6,
+     0
+    ],
+    [
+     15.31,
+     10.0,
+     8.6,
+     0
+    ]
+   ],
+   "_about": "the lattice parapets along the road, painted"
+  },
+  "north side span parapets": {
+   "type": "box",
+   "width": 81.0,
+   "length": 0.35,
+   "height": 1.1,
+   "at": [
+    [
+     90.0,
+     10.0,
+     -8.6,
+     0
+    ],
+    [
+     90.0,
+     10.0,
+     8.6,
+     0
+    ]
+   ]
+  },
+  "south bascule parapets": {
+   "type": "box",
+   "width": 30.38,
+   "length": 0.35,
+   "height": 1.1,
+   "at": [
+    [
+     -15.31,
+     10.0,
+     -8.6,
+     0
+    ],
+    [
+     -15.31,
+     10.0,
+     8.6,
+     0
+    ]
+   ]
+  },
+  "south side span parapets": {
+   "type": "box",
+   "width": 81.0,
+   "length": 0.35,
+   "height": 1.1,
+   "at": [
+    [
+     -90.0,
+     10.0,
+     -8.6,
+     0
+    ],
+    [
+     -90.0,
+     10.0,
+     8.6,
+     0
+    ]
+   ]
+  },
+  "east walkway": {
+   "type": "truss",
+   "bracing": "x",
+   "chord": 0.45,
+   "strut": 0.25,
+   "brace": 0.18,
+   "caps": false,
+   "stations": [
+    [
+     [
+      -32.9,
+      44.0,
+      5.4
+     ],
+     [
+      -32.9,
+      44.0,
+      8.6
+     ],
+     [
+      -32.9,
+      47.4,
+      8.6
+     ],
+     [
+      -32.9,
+      47.4,
+      5.4
+     ]
+    ],
+    [
+     [
+      -29.61,
+      44.0,
+      5.4
+     ],
+     [
+      -29.61,
+      44.0,
+      8.6
+     ],
+     [
+      -29.61,
+      47.4,
+      8.6
+     ],
+     [
+      -29.61,
+      47.4,
+      5.4
+     ]
+    ],
+    [
+     [
+      -26.32,
+      44.0,
+      5.4
+     ],
+     [
+      -26.32,
+      44.0,
+      8.6
+     ],
+     [
+      -26.32,
+      47.4,
+      8.6
+     ],
+     [
+      -26.32,
+      47.4,
+      5.4
+     ]
+    ],
+    [
+     [
+      -23.03,
+      44.0,
+      5.4
+     ],
+     [
+      -23.03,
+      44.0,
+      8.6
+     ],
+     [
+      -23.03,
+      47.4,
+      8.6
+     ],
+     [
+      -23.03,
+      47.4,
+      5.4
+     ]
+    ],
+    [
+     [
+      -19.74,
+      44.0,
+      5.4
+     ],
+     [
+      -19.74,
+      44.0,
+      8.6
+     ],
+     [
+      -19.74,
+      47.4,
+      8.6
+     ],
+     [
+      -19.74,
+      47.4,
+      5.4
+     ]
+    ],
+    [
+     [
+      -16.45,
+      44.0,
+      5.4
+     ],
+     [
+      -16.45,
+      44.0,
+      8.6
+     ],
+     [
+      -16.45,
+      47.4,
+      8.6
+     ],
+     [
+      -16.45,
+      47.4,
+      5.4
+     ]
+    ],
+    [
+     [
+      -13.16,
+      44.0,
+      5.4
+     ],
+     [
+      -13.16,
+      44.0,
+      8.6
+     ],
+     [
+      -13.16,
+      47.4,
+      8.6
+     ],
+     [
+      -13.16,
+      47.4,
+      5.4
+     ]
+    ],
+    [
+     [
+      -9.87,
+      44.0,
+      5.4
+     ],
+     [
+      -9.87,
+      44.0,
+      8.6
+     ],
+     [
+      -9.87,
+      47.4,
+      8.6
+     ],
+     [
+      -9.87,
+      47.4,
+      5.4
+     ]
+    ],
+    [
+     [
+      -6.58,
+      44.0,
+      5.4
+     ],
+     [
+      -6.58,
+      44.0,
+      8.6
+     ],
+     [
+      -6.58,
+      47.4,
+      8.6
+     ],
+     [
+      -6.58,
+      47.4,
+      5.4
+     ]
+    ],
+    [
+     [
+      -3.29,
+      44.0,
+      5.4
+     ],
+     [
+      -3.29,
+      44.0,
+      8.6
+     ],
+     [
+      -3.29,
+      47.4,
+      8.6
+     ],
+     [
+      -3.29,
+      47.4,
+      5.4
+     ]
+    ],
+    [
+     [
+      0.0,
+      44.0,
+      5.4
+     ],
+     [
+      0.0,
+      44.0,
+      8.6
+     ],
+     [
+      0.0,
+      47.4,
+      8.6
+     ],
+     [
+      0.0,
+      47.4,
+      5.4
+     ]
+    ],
+    [
+     [
+      3.29,
+      44.0,
+      5.4
+     ],
+     [
+      3.29,
+      44.0,
+      8.6
+     ],
+     [
+      3.29,
+      47.4,
+      8.6
+     ],
+     [
+      3.29,
+      47.4,
+      5.4
+     ]
+    ],
+    [
+     [
+      6.58,
+      44.0,
+      5.4
+     ],
+     [
+      6.58,
+      44.0,
+      8.6
+     ],
+     [
+      6.58,
+      47.4,
+      8.6
+     ],
+     [
+      6.58,
+      47.4,
+      5.4
+     ]
+    ],
+    [
+     [
+      9.87,
+      44.0,
+      5.4
+     ],
+     [
+      9.87,
+      44.0,
+      8.6
+     ],
+     [
+      9.87,
+      47.4,
+      8.6
+     ],
+     [
+      9.87,
+      47.4,
+      5.4
+     ]
+    ],
+    [
+     [
+      13.16,
+      44.0,
+      5.4
+     ],
+     [
+      13.16,
+      44.0,
+      8.6
+     ],
+     [
+      13.16,
+      47.4,
+      8.6
+     ],
+     [
+      13.16,
+      47.4,
+      5.4
+     ]
+    ],
+    [
+     [
+      16.45,
+      44.0,
+      5.4
+     ],
+     [
+      16.45,
+      44.0,
+      8.6
+     ],
+     [
+      16.45,
+      47.4,
+      8.6
+     ],
+     [
+      16.45,
+      47.4,
+      5.4
+     ]
+    ],
+    [
+     [
+      19.74,
+      44.0,
+      5.4
+     ],
+     [
+      19.74,
+      44.0,
+      8.6
+     ],
+     [
+      19.74,
+      47.4,
+      8.6
+     ],
+     [
+      19.74,
+      47.4,
+      5.4
+     ]
+    ],
+    [
+     [
+      23.03,
+      44.0,
+      5.4
+     ],
+     [
+      23.03,
+      44.0,
+      8.6
+     ],
+     [
+      23.03,
+      47.4,
+      8.6
+     ],
+     [
+      23.03,
+      47.4,
+      5.4
+     ]
+    ],
+    [
+     [
+      26.32,
+      44.0,
+      5.4
+     ],
+     [
+      26.32,
+      44.0,
+      8.6
+     ],
+     [
+      26.32,
+      47.4,
+      8.6
+     ],
+     [
+      26.32,
+      47.4,
+      5.4
+     ]
+    ],
+    [
+     [
+      29.61,
+      44.0,
+      5.4
+     ],
+     [
+      29.61,
+      44.0,
+      8.6
+     ],
+     [
+      29.61,
+      47.4,
+      8.6
+     ],
+     [
+      29.61,
+      47.4,
+      5.4
+     ]
+    ],
+    [
+     [
+      32.9,
+      44.0,
+      5.4
+     ],
+     [
+      32.9,
+      44.0,
+      8.6
+     ],
+     [
+      32.9,
+      47.4,
+      8.6
+     ],
+     [
+      32.9,
+      47.4,
+      5.4
+     ]
+    ]
+   ],
+   "_about": "the HIGH-LEVEL WALKWAYS, 44 m over the water: lattice girders spanning the 61 m between the towers, blue and white"
+  },
+  "east walkway floor": {
+   "type": "box",
+   "width": 65.8,
+   "length": 3.2,
+   "height": 0.35,
+   "at": [
+    [
+     0,
+     43.8,
+     7.0,
+     0
+    ]
+   ]
+  },
+  "east walkway roof": {
+   "type": "box",
+   "width": 65.8,
+   "length": 3.6,
+   "height": 0.3,
+   "at": [
+    [
+     0,
+     47.4,
+     7.0,
+     0
+    ]
+   ]
+  },
+  "east walkway bracket n": {
+   "type": "loft",
+   "axis": "x",
+   "sides": 4,
+   "at": [
+    [
+     0,
+     0,
+     7.0,
+     0
+    ]
+   ],
+   "sections": [
+    {
+     "s": 24.5,
+     "v": 43.6,
+     "a": 0.4,
+     "b": 0.25
+    },
+    {
+     "s": 27.5,
+     "v": 42.8,
+     "a": 0.4,
+     "b": 1.0
+    },
+    {
+     "s": 32.6,
+     "v": 40.8,
+     "a": 0.4,
+     "b": 3.0
+    }
+   ],
+   "_about": "the curved brackets carrying the walkways off the towers"
+  },
+  "east walkway bracket s": {
+   "type": "loft",
+   "axis": "x",
+   "sides": 4,
+   "at": [
+    [
+     0,
+     0,
+     7.0,
+     0
+    ]
+   ],
+   "sections": [
+    {
+     "s": -32.6,
+     "v": 40.8,
+     "a": 0.4,
+     "b": 3.0
+    },
+    {
+     "s": -27.5,
+     "v": 42.8,
+     "a": 0.4,
+     "b": 1.0
+    },
+    {
+     "s": -24.5,
+     "v": 43.6,
+     "a": 0.4,
+     "b": 0.25
+    }
+   ]
+  },
+  "west walkway": {
+   "type": "truss",
+   "bracing": "x",
+   "chord": 0.45,
+   "strut": 0.25,
+   "brace": 0.18,
+   "caps": false,
+   "stations": [
+    [
+     [
+      -32.9,
+      44.0,
+      -8.6
+     ],
+     [
+      -32.9,
+      44.0,
+      -5.4
+     ],
+     [
+      -32.9,
+      47.4,
+      -5.4
+     ],
+     [
+      -32.9,
+      47.4,
+      -8.6
+     ]
+    ],
+    [
+     [
+      -29.61,
+      44.0,
+      -8.6
+     ],
+     [
+      -29.61,
+      44.0,
+      -5.4
+     ],
+     [
+      -29.61,
+      47.4,
+      -5.4
+     ],
+     [
+      -29.61,
+      47.4,
+      -8.6
+     ]
+    ],
+    [
+     [
+      -26.32,
+      44.0,
+      -8.6
+     ],
+     [
+      -26.32,
+      44.0,
+      -5.4
+     ],
+     [
+      -26.32,
+      47.4,
+      -5.4
+     ],
+     [
+      -26.32,
+      47.4,
+      -8.6
+     ]
+    ],
+    [
+     [
+      -23.03,
+      44.0,
+      -8.6
+     ],
+     [
+      -23.03,
+      44.0,
+      -5.4
+     ],
+     [
+      -23.03,
+      47.4,
+      -5.4
+     ],
+     [
+      -23.03,
+      47.4,
+      -8.6
+     ]
+    ],
+    [
+     [
+      -19.74,
+      44.0,
+      -8.6
+     ],
+     [
+      -19.74,
+      44.0,
+      -5.4
+     ],
+     [
+      -19.74,
+      47.4,
+      -5.4
+     ],
+     [
+      -19.74,
+      47.4,
+      -8.6
+     ]
+    ],
+    [
+     [
+      -16.45,
+      44.0,
+      -8.6
+     ],
+     [
+      -16.45,
+      44.0,
+      -5.4
+     ],
+     [
+      -16.45,
+      47.4,
+      -5.4
+     ],
+     [
+      -16.45,
+      47.4,
+      -8.6
+     ]
+    ],
+    [
+     [
+      -13.16,
+      44.0,
+      -8.6
+     ],
+     [
+      -13.16,
+      44.0,
+      -5.4
+     ],
+     [
+      -13.16,
+      47.4,
+      -5.4
+     ],
+     [
+      -13.16,
+      47.4,
+      -8.6
+     ]
+    ],
+    [
+     [
+      -9.87,
+      44.0,
+      -8.6
+     ],
+     [
+      -9.87,
+      44.0,
+      -5.4
+     ],
+     [
+      -9.87,
+      47.4,
+      -5.4
+     ],
+     [
+      -9.87,
+      47.4,
+      -8.6
+     ]
+    ],
+    [
+     [
+      -6.58,
+      44.0,
+      -8.6
+     ],
+     [
+      -6.58,
+      44.0,
+      -5.4
+     ],
+     [
+      -6.58,
+      47.4,
+      -5.4
+     ],
+     [
+      -6.58,
+      47.4,
+      -8.6
+     ]
+    ],
+    [
+     [
+      -3.29,
+      44.0,
+      -8.6
+     ],
+     [
+      -3.29,
+      44.0,
+      -5.4
+     ],
+     [
+      -3.29,
+      47.4,
+      -5.4
+     ],
+     [
+      -3.29,
+      47.4,
+      -8.6
+     ]
+    ],
+    [
+     [
+      0.0,
+      44.0,
+      -8.6
+     ],
+     [
+      0.0,
+      44.0,
+      -5.4
+     ],
+     [
+      0.0,
+      47.4,
+      -5.4
+     ],
+     [
+      0.0,
+      47.4,
+      -8.6
+     ]
+    ],
+    [
+     [
+      3.29,
+      44.0,
+      -8.6
+     ],
+     [
+      3.29,
+      44.0,
+      -5.4
+     ],
+     [
+      3.29,
+      47.4,
+      -5.4
+     ],
+     [
+      3.29,
+      47.4,
+      -8.6
+     ]
+    ],
+    [
+     [
+      6.58,
+      44.0,
+      -8.6
+     ],
+     [
+      6.58,
+      44.0,
+      -5.4
+     ],
+     [
+      6.58,
+      47.4,
+      -5.4
+     ],
+     [
+      6.58,
+      47.4,
+      -8.6
+     ]
+    ],
+    [
+     [
+      9.87,
+      44.0,
+      -8.6
+     ],
+     [
+      9.87,
+      44.0,
+      -5.4
+     ],
+     [
+      9.87,
+      47.4,
+      -5.4
+     ],
+     [
+      9.87,
+      47.4,
+      -8.6
+     ]
+    ],
+    [
+     [
+      13.16,
+      44.0,
+      -8.6
+     ],
+     [
+      13.16,
+      44.0,
+      -5.4
+     ],
+     [
+      13.16,
+      47.4,
+      -5.4
+     ],
+     [
+      13.16,
+      47.4,
+      -8.6
+     ]
+    ],
+    [
+     [
+      16.45,
+      44.0,
+      -8.6
+     ],
+     [
+      16.45,
+      44.0,
+      -5.4
+     ],
+     [
+      16.45,
+      47.4,
+      -5.4
+     ],
+     [
+      16.45,
+      47.4,
+      -8.6
+     ]
+    ],
+    [
+     [
+      19.74,
+      44.0,
+      -8.6
+     ],
+     [
+      19.74,
+      44.0,
+      -5.4
+     ],
+     [
+      19.74,
+      47.4,
+      -5.4
+     ],
+     [
+      19.74,
+      47.4,
+      -8.6
+     ]
+    ],
+    [
+     [
+      23.03,
+      44.0,
+      -8.6
+     ],
+     [
+      23.03,
+      44.0,
+      -5.4
+     ],
+     [
+      23.03,
+      47.4,
+      -5.4
+     ],
+     [
+      23.03,
+      47.4,
+      -8.6
+     ]
+    ],
+    [
+     [
+      26.32,
+      44.0,
+      -8.6
+     ],
+     [
+      26.32,
+      44.0,
+      -5.4
+     ],
+     [
+      26.32,
+      47.4,
+      -5.4
+     ],
+     [
+      26.32,
+      47.4,
+      -8.6
+     ]
+    ],
+    [
+     [
+      29.61,
+      44.0,
+      -8.6
+     ],
+     [
+      29.61,
+      44.0,
+      -5.4
+     ],
+     [
+      29.61,
+      47.4,
+      -5.4
+     ],
+     [
+      29.61,
+      47.4,
+      -8.6
+     ]
+    ],
+    [
+     [
+      32.9,
+      44.0,
+      -8.6
+     ],
+     [
+      32.9,
+      44.0,
+      -5.4
+     ],
+     [
+      32.9,
+      47.4,
+      -5.4
+     ],
+     [
+      32.9,
+      47.4,
+      -8.6
+     ]
+    ]
+   ]
+  },
+  "west walkway floor": {
+   "type": "box",
+   "width": 65.8,
+   "length": 3.2,
+   "height": 0.35,
+   "at": [
+    [
+     0,
+     43.8,
+     -7.0,
+     0
+    ]
+   ]
+  },
+  "west walkway roof": {
+   "type": "box",
+   "width": 65.8,
+   "length": 3.6,
+   "height": 0.3,
+   "at": [
+    [
+     0,
+     47.4,
+     -7.0,
+     0
+    ]
+   ]
+  },
+  "west walkway bracket n": {
+   "type": "loft",
+   "axis": "x",
+   "sides": 4,
+   "at": [
+    [
+     0,
+     0,
+     -7.0,
+     0
+    ]
+   ],
+   "sections": [
+    {
+     "s": 24.5,
+     "v": 43.6,
+     "a": 0.4,
+     "b": 0.25
+    },
+    {
+     "s": 27.5,
+     "v": 42.8,
+     "a": 0.4,
+     "b": 1.0
+    },
+    {
+     "s": 32.6,
+     "v": 40.8,
+     "a": 0.4,
+     "b": 3.0
+    }
+   ]
+  },
+  "west walkway bracket s": {
+   "type": "loft",
+   "axis": "x",
+   "sides": 4,
+   "at": [
+    [
+     0,
+     0,
+     -7.0,
+     0
+    ]
+   ],
+   "sections": [
+    {
+     "s": -32.6,
+     "v": 40.8,
+     "a": 0.4,
+     "b": 3.0
+    },
+    {
+     "s": -27.5,
+     "v": 42.8,
+     "a": 0.4,
+     "b": 1.0
+    },
+    {
+     "s": -24.5,
+     "v": 43.6,
+     "a": 0.4,
+     "b": 0.25
+    }
+   ]
+  },
+  "north chain e": {
+   "type": "truss",
+   "bracing": "n",
+   "chord": 0.5,
+   "strut": 0.3,
+   "brace": 0.22,
+   "caps": false,
+   "stations": [
+    [
+     [
+      48.5,
+      44.3,
+      8.65
+     ],
+     [
+      48.5,
+      44.3,
+      9.35
+     ],
+     [
+      48.5,
+      41.7,
+      9.35
+     ],
+     [
+      48.5,
+      41.7,
+      8.65
+     ]
+    ],
+    [
+     [
+      52.2727,
+      39.7544,
+      8.65
+     ],
+     [
+      52.2727,
+      39.7544,
+      9.35
+     ],
+     [
+      52.2727,
+      37.1544,
+      9.35
+     ],
+     [
+      52.2727,
+      37.1544,
+      8.65
+     ]
+    ],
+    [
+     [
+      56.0455,
+      35.5768,
+      8.65
+     ],
+     [
+      56.0455,
+      35.5768,
+      9.35
+     ],
+     [
+      56.0455,
+      32.9768,
+      9.35
+     ],
+     [
+      56.0455,
+      32.9768,
+      8.65
+     ]
+    ],
+    [
+     [
+      59.8182,
+      31.767,
+      8.65
+     ],
+     [
+      59.8182,
+      31.767,
+      9.35
+     ],
+     [
+      59.8182,
+      29.167,
+      9.35
+     ],
+     [
+      59.8182,
+      29.167,
+      8.65
+     ]
+    ],
+    [
+     [
+      63.5909,
+      28.3251,
+      8.65
+     ],
+     [
+      63.5909,
+      28.3251,
+      9.35
+     ],
+     [
+      63.5909,
+      25.7251,
+      9.35
+     ],
+     [
+      63.5909,
+      25.7251,
+      8.65
+     ]
+    ],
+    [
+     [
+      67.3636,
+      25.2512,
+      8.65
+     ],
+     [
+      67.3636,
+      25.2512,
+      9.35
+     ],
+     [
+      67.3636,
+      22.6512,
+      9.35
+     ],
+     [
+      67.3636,
+      22.6512,
+      8.65
+     ]
+    ],
+    [
+     [
+      71.1364,
+      22.5451,
+      8.65
+     ],
+     [
+      71.1364,
+      22.5451,
+      9.35
+     ],
+     [
+      71.1364,
+      19.9451,
+      9.35
+     ],
+     [
+      71.1364,
+      19.9451,
+      8.65
+     ]
+    ],
+    [
+     [
+      74.9091,
+      20.2069,
+      8.65
+     ],
+     [
+      74.9091,
+      20.2069,
+      9.35
+     ],
+     [
+      74.9091,
+      17.6069,
+      9.35
+     ],
+     [
+      74.9091,
+      17.6069,
+      8.65
+     ]
+    ],
+    [
+     [
+      78.6818,
+      18.2367,
+      8.65
+     ],
+     [
+      78.6818,
+      18.2367,
+      9.35
+     ],
+     [
+      78.6818,
+      15.6367,
+      9.35
+     ],
+     [
+      78.6818,
+      15.6367,
+      8.65
+     ]
+    ],
+    [
+     [
+      82.4545,
+      16.6343,
+      8.65
+     ],
+     [
+      82.4545,
+      16.6343,
+      9.35
+     ],
+     [
+      82.4545,
+      14.0343,
+      9.35
+     ],
+     [
+      82.4545,
+      14.0343,
+      8.65
+     ]
+    ],
+    [
+     [
+      86.2273,
+      15.3998,
+      8.65
+     ],
+     [
+      86.2273,
+      15.3998,
+      9.35
+     ],
+     [
+      86.2273,
+      12.7998,
+      9.35
+     ],
+     [
+      86.2273,
+      12.7998,
+      8.65
+     ]
+    ],
+    [
+     [
+      90.0,
+      14.5333,
+      8.65
+     ],
+     [
+      90.0,
+      14.5333,
+      9.35
+     ],
+     [
+      90.0,
+      11.9333,
+      9.35
+     ],
+     [
+      90.0,
+      11.9333,
+      8.65
+     ]
+    ],
+    [
+     [
+      93.7727,
+      14.0346,
+      8.65
+     ],
+     [
+      93.7727,
+      14.0346,
+      9.35
+     ],
+     [
+      93.7727,
+      11.4346,
+      9.35
+     ],
+     [
+      93.7727,
+      11.4346,
+      8.65
+     ]
+    ],
+    [
+     [
+      97.5455,
+      13.9038,
+      8.65
+     ],
+     [
+      97.5455,
+      13.9038,
+      9.35
+     ],
+     [
+      97.5455,
+      11.3038,
+      9.35
+     ],
+     [
+      97.5455,
+      11.3038,
+      8.65
+     ]
+    ],
+    [
+     [
+      101.3182,
+      14.141,
+      8.65
+     ],
+     [
+      101.3182,
+      14.141,
+      9.35
+     ],
+     [
+      101.3182,
+      11.541,
+      9.35
+     ],
+     [
+      101.3182,
+      11.541,
+      8.65
+     ]
+    ],
+    [
+     [
+      105.0909,
+      14.746,
+      8.65
+     ],
+     [
+      105.0909,
+      14.746,
+      9.35
+     ],
+     [
+      105.0909,
+      12.146,
+      9.35
+     ],
+     [
+      105.0909,
+      12.146,
+      8.65
+     ]
+    ],
+    [
+     [
+      108.8636,
+      15.719,
+      8.65
+     ],
+     [
+      108.8636,
+      15.719,
+      9.35
+     ],
+     [
+      108.8636,
+      13.119,
+      9.35
+     ],
+     [
+      108.8636,
+      13.119,
+      8.65
+     ]
+    ],
+    [
+     [
+      112.6364,
+      17.0598,
+      8.65
+     ],
+     [
+      112.6364,
+      17.0598,
+      9.35
+     ],
+     [
+      112.6364,
+      14.4598,
+      9.35
+     ],
+     [
+      112.6364,
+      14.4598,
+      8.65
+     ]
+    ],
+    [
+     [
+      116.4091,
+      18.7686,
+      8.65
+     ],
+     [
+      116.4091,
+      18.7686,
+      9.35
+     ],
+     [
+      116.4091,
+      16.1686,
+      9.35
+     ],
+     [
+      116.4091,
+      16.1686,
+      8.65
+     ]
+    ],
+    [
+     [
+      120.1818,
+      20.8452,
+      8.65
+     ],
+     [
+      120.1818,
+      20.8452,
+      9.35
+     ],
+     [
+      120.1818,
+      18.2452,
+      9.35
+     ],
+     [
+      120.1818,
+      18.2452,
+      8.65
+     ]
+    ],
+    [
+     [
+      123.9545,
+      23.2898,
+      8.65
+     ],
+     [
+      123.9545,
+      23.2898,
+      9.35
+     ],
+     [
+      123.9545,
+      20.6898,
+      9.35
+     ],
+     [
+      123.9545,
+      20.6898,
+      8.65
+     ]
+    ],
+    [
+     [
+      127.7273,
+      26.1022,
+      8.65
+     ],
+     [
+      127.7273,
+      26.1022,
+      9.35
+     ],
+     [
+      127.7273,
+      23.5022,
+      9.35
+     ],
+     [
+      127.7273,
+      23.5022,
+      8.65
+     ]
+    ],
+    [
+     [
+      131.5,
+      29.2825,
+      8.65
+     ],
+     [
+      131.5,
+      29.2825,
+      9.35
+     ],
+     [
+      131.5,
+      26.6825,
+      9.35
+     ],
+     [
+      131.5,
+      26.6825,
+      8.65
+     ]
+    ]
+   ],
+   "_about": "the SUSPENSION CHAINS: stiffened lattice girders sweeping from high on the main tower down to the deck and up to the shore tower"
+  },
+  "north chain w": {
+   "type": "truss",
+   "bracing": "n",
+   "chord": 0.5,
+   "strut": 0.3,
+   "brace": 0.22,
+   "caps": false,
+   "stations": [
+    [
+     [
+      48.5,
+      44.3,
+      -9.35
+     ],
+     [
+      48.5,
+      44.3,
+      -8.65
+     ],
+     [
+      48.5,
+      41.7,
+      -8.65
+     ],
+     [
+      48.5,
+      41.7,
+      -9.35
+     ]
+    ],
+    [
+     [
+      52.2727,
+      39.7544,
+      -9.35
+     ],
+     [
+      52.2727,
+      39.7544,
+      -8.65
+     ],
+     [
+      52.2727,
+      37.1544,
+      -8.65
+     ],
+     [
+      52.2727,
+      37.1544,
+      -9.35
+     ]
+    ],
+    [
+     [
+      56.0455,
+      35.5768,
+      -9.35
+     ],
+     [
+      56.0455,
+      35.5768,
+      -8.65
+     ],
+     [
+      56.0455,
+      32.9768,
+      -8.65
+     ],
+     [
+      56.0455,
+      32.9768,
+      -9.35
+     ]
+    ],
+    [
+     [
+      59.8182,
+      31.767,
+      -9.35
+     ],
+     [
+      59.8182,
+      31.767,
+      -8.65
+     ],
+     [
+      59.8182,
+      29.167,
+      -8.65
+     ],
+     [
+      59.8182,
+      29.167,
+      -9.35
+     ]
+    ],
+    [
+     [
+      63.5909,
+      28.3251,
+      -9.35
+     ],
+     [
+      63.5909,
+      28.3251,
+      -8.65
+     ],
+     [
+      63.5909,
+      25.7251,
+      -8.65
+     ],
+     [
+      63.5909,
+      25.7251,
+      -9.35
+     ]
+    ],
+    [
+     [
+      67.3636,
+      25.2512,
+      -9.35
+     ],
+     [
+      67.3636,
+      25.2512,
+      -8.65
+     ],
+     [
+      67.3636,
+      22.6512,
+      -8.65
+     ],
+     [
+      67.3636,
+      22.6512,
+      -9.35
+     ]
+    ],
+    [
+     [
+      71.1364,
+      22.5451,
+      -9.35
+     ],
+     [
+      71.1364,
+      22.5451,
+      -8.65
+     ],
+     [
+      71.1364,
+      19.9451,
+      -8.65
+     ],
+     [
+      71.1364,
+      19.9451,
+      -9.35
+     ]
+    ],
+    [
+     [
+      74.9091,
+      20.2069,
+      -9.35
+     ],
+     [
+      74.9091,
+      20.2069,
+      -8.65
+     ],
+     [
+      74.9091,
+      17.6069,
+      -8.65
+     ],
+     [
+      74.9091,
+      17.6069,
+      -9.35
+     ]
+    ],
+    [
+     [
+      78.6818,
+      18.2367,
+      -9.35
+     ],
+     [
+      78.6818,
+      18.2367,
+      -8.65
+     ],
+     [
+      78.6818,
+      15.6367,
+      -8.65
+     ],
+     [
+      78.6818,
+      15.6367,
+      -9.35
+     ]
+    ],
+    [
+     [
+      82.4545,
+      16.6343,
+      -9.35
+     ],
+     [
+      82.4545,
+      16.6343,
+      -8.65
+     ],
+     [
+      82.4545,
+      14.0343,
+      -8.65
+     ],
+     [
+      82.4545,
+      14.0343,
+      -9.35
+     ]
+    ],
+    [
+     [
+      86.2273,
+      15.3998,
+      -9.35
+     ],
+     [
+      86.2273,
+      15.3998,
+      -8.65
+     ],
+     [
+      86.2273,
+      12.7998,
+      -8.65
+     ],
+     [
+      86.2273,
+      12.7998,
+      -9.35
+     ]
+    ],
+    [
+     [
+      90.0,
+      14.5333,
+      -9.35
+     ],
+     [
+      90.0,
+      14.5333,
+      -8.65
+     ],
+     [
+      90.0,
+      11.9333,
+      -8.65
+     ],
+     [
+      90.0,
+      11.9333,
+      -9.35
+     ]
+    ],
+    [
+     [
+      93.7727,
+      14.0346,
+      -9.35
+     ],
+     [
+      93.7727,
+      14.0346,
+      -8.65
+     ],
+     [
+      93.7727,
+      11.4346,
+      -8.65
+     ],
+     [
+      93.7727,
+      11.4346,
+      -9.35
+     ]
+    ],
+    [
+     [
+      97.5455,
+      13.9038,
+      -9.35
+     ],
+     [
+      97.5455,
+      13.9038,
+      -8.65
+     ],
+     [
+      97.5455,
+      11.3038,
+      -8.65
+     ],
+     [
+      97.5455,
+      11.3038,
+      -9.35
+     ]
+    ],
+    [
+     [
+      101.3182,
+      14.141,
+      -9.35
+     ],
+     [
+      101.3182,
+      14.141,
+      -8.65
+     ],
+     [
+      101.3182,
+      11.541,
+      -8.65
+     ],
+     [
+      101.3182,
+      11.541,
+      -9.35
+     ]
+    ],
+    [
+     [
+      105.0909,
+      14.746,
+      -9.35
+     ],
+     [
+      105.0909,
+      14.746,
+      -8.65
+     ],
+     [
+      105.0909,
+      12.146,
+      -8.65
+     ],
+     [
+      105.0909,
+      12.146,
+      -9.35
+     ]
+    ],
+    [
+     [
+      108.8636,
+      15.719,
+      -9.35
+     ],
+     [
+      108.8636,
+      15.719,
+      -8.65
+     ],
+     [
+      108.8636,
+      13.119,
+      -8.65
+     ],
+     [
+      108.8636,
+      13.119,
+      -9.35
+     ]
+    ],
+    [
+     [
+      112.6364,
+      17.0598,
+      -9.35
+     ],
+     [
+      112.6364,
+      17.0598,
+      -8.65
+     ],
+     [
+      112.6364,
+      14.4598,
+      -8.65
+     ],
+     [
+      112.6364,
+      14.4598,
+      -9.35
+     ]
+    ],
+    [
+     [
+      116.4091,
+      18.7686,
+      -9.35
+     ],
+     [
+      116.4091,
+      18.7686,
+      -8.65
+     ],
+     [
+      116.4091,
+      16.1686,
+      -8.65
+     ],
+     [
+      116.4091,
+      16.1686,
+      -9.35
+     ]
+    ],
+    [
+     [
+      120.1818,
+      20.8452,
+      -9.35
+     ],
+     [
+      120.1818,
+      20.8452,
+      -8.65
+     ],
+     [
+      120.1818,
+      18.2452,
+      -8.65
+     ],
+     [
+      120.1818,
+      18.2452,
+      -9.35
+     ]
+    ],
+    [
+     [
+      123.9545,
+      23.2898,
+      -9.35
+     ],
+     [
+      123.9545,
+      23.2898,
+      -8.65
+     ],
+     [
+      123.9545,
+      20.6898,
+      -8.65
+     ],
+     [
+      123.9545,
+      20.6898,
+      -9.35
+     ]
+    ],
+    [
+     [
+      127.7273,
+      26.1022,
+      -9.35
+     ],
+     [
+      127.7273,
+      26.1022,
+      -8.65
+     ],
+     [
+      127.7273,
+      23.5022,
+      -8.65
+     ],
+     [
+      127.7273,
+      23.5022,
+      -9.35
+     ]
+    ],
+    [
+     [
+      131.5,
+      29.2825,
+      -9.35
+     ],
+     [
+      131.5,
+      29.2825,
+      -8.65
+     ],
+     [
+      131.5,
+      26.6825,
+      -8.65
+     ],
+     [
+      131.5,
+      26.6825,
+      -9.35
+     ]
+    ]
+   ]
+  },
+  "north hangers": {
+   "type": "bars",
+   "w": 0.28,
+   "h": 0.28,
+   "lines": [
+    [
+     56.9,
+     10.0,
+     9.0,
+     56.9,
+     32.3816,
+     9.0
+    ],
+    [
+     56.9,
+     10.0,
+     -9.0,
+     56.9,
+     32.3816,
+     -9.0
+    ],
+    [
+     62.3,
+     10.0,
+     9.0,
+     62.3,
+     27.1614,
+     9.0
+    ],
+    [
+     62.3,
+     10.0,
+     -9.0,
+     62.3,
+     27.1614,
+     -9.0
+    ],
+    [
+     67.7,
+     10.0,
+     9.0,
+     67.7,
+     22.6949,
+     9.0
+    ],
+    [
+     67.7,
+     10.0,
+     -9.0,
+     67.7,
+     22.6949,
+     -9.0
+    ],
+    [
+     73.1,
+     10.0,
+     9.0,
+     73.1,
+     18.9822,
+     9.0
+    ],
+    [
+     73.1,
+     10.0,
+     -9.0,
+     73.1,
+     18.9822,
+     -9.0
+    ],
+    [
+     78.5,
+     10.0,
+     9.0,
+     78.5,
+     16.0232,
+     9.0
+    ],
+    [
+     78.5,
+     10.0,
+     -9.0,
+     78.5,
+     16.0232,
+     -9.0
+    ],
+    [
+     83.9,
+     10.0,
+     9.0,
+     83.9,
+     13.8179,
+     9.0
+    ],
+    [
+     83.9,
+     10.0,
+     -9.0,
+     83.9,
+     13.8179,
+     -9.0
+    ],
+    [
+     89.3,
+     10.0,
+     9.0,
+     89.3,
+     12.3663,
+     9.0
+    ],
+    [
+     89.3,
+     10.0,
+     -9.0,
+     89.3,
+     12.3663,
+     -9.0
+    ],
+    [
+     94.7,
+     10.0,
+     9.0,
+     94.7,
+     11.6684,
+     9.0
+    ],
+    [
+     94.7,
+     10.0,
+     -9.0,
+     94.7,
+     11.6684,
+     -9.0
+    ],
+    [
+     100.1,
+     10.0,
+     9.0,
+     100.1,
+     11.7242,
+     9.0
+    ],
+    [
+     100.1,
+     10.0,
+     -9.0,
+     100.1,
+     11.7242,
+     -9.0
+    ],
+    [
+     105.5,
+     10.0,
+     9.0,
+     105.5,
+     12.5337,
+     9.0
+    ],
+    [
+     105.5,
+     10.0,
+     -9.0,
+     105.5,
+     12.5337,
+     -9.0
+    ],
+    [
+     110.9,
+     10.0,
+     9.0,
+     110.9,
+     14.097,
+     9.0
+    ],
+    [
+     110.9,
+     10.0,
+     -9.0,
+     110.9,
+     14.097,
+     -9.0
+    ],
+    [
+     116.3,
+     10.0,
+     9.0,
+     116.3,
+     16.414,
+     9.0
+    ],
+    [
+     116.3,
+     10.0,
+     -9.0,
+     116.3,
+     16.414,
+     -9.0
+    ],
+    [
+     121.7,
+     10.0,
+     9.0,
+     121.7,
+     19.4847,
+     9.0
+    ],
+    [
+     121.7,
+     10.0,
+     -9.0,
+     121.7,
+     19.4847,
+     -9.0
+    ],
+    [
+     127.1,
+     10.0,
+     9.0,
+     127.1,
+     23.3091,
+     9.0
+    ],
+    [
+     127.1,
+     10.0,
+     -9.0,
+     127.1,
+     23.3091,
+     -9.0
+    ]
+   ],
+   "kind": "iron",
+   "_about": "the hangers from the chains to the deck"
+  },
+  "south chain e": {
+   "type": "truss",
+   "bracing": "n",
+   "chord": 0.5,
+   "strut": 0.3,
+   "brace": 0.22,
+   "caps": false,
+   "stations": [
+    [
+     [
+      -48.5,
+      44.3,
+      8.65
+     ],
+     [
+      -48.5,
+      44.3,
+      9.35
+     ],
+     [
+      -48.5,
+      41.7,
+      9.35
+     ],
+     [
+      -48.5,
+      41.7,
+      8.65
+     ]
+    ],
+    [
+     [
+      -52.2727,
+      39.7544,
+      8.65
+     ],
+     [
+      -52.2727,
+      39.7544,
+      9.35
+     ],
+     [
+      -52.2727,
+      37.1544,
+      9.35
+     ],
+     [
+      -52.2727,
+      37.1544,
+      8.65
+     ]
+    ],
+    [
+     [
+      -56.0455,
+      35.5768,
+      8.65
+     ],
+     [
+      -56.0455,
+      35.5768,
+      9.35
+     ],
+     [
+      -56.0455,
+      32.9768,
+      9.35
+     ],
+     [
+      -56.0455,
+      32.9768,
+      8.65
+     ]
+    ],
+    [
+     [
+      -59.8182,
+      31.767,
+      8.65
+     ],
+     [
+      -59.8182,
+      31.767,
+      9.35
+     ],
+     [
+      -59.8182,
+      29.167,
+      9.35
+     ],
+     [
+      -59.8182,
+      29.167,
+      8.65
+     ]
+    ],
+    [
+     [
+      -63.5909,
+      28.3251,
+      8.65
+     ],
+     [
+      -63.5909,
+      28.3251,
+      9.35
+     ],
+     [
+      -63.5909,
+      25.7251,
+      9.35
+     ],
+     [
+      -63.5909,
+      25.7251,
+      8.65
+     ]
+    ],
+    [
+     [
+      -67.3636,
+      25.2512,
+      8.65
+     ],
+     [
+      -67.3636,
+      25.2512,
+      9.35
+     ],
+     [
+      -67.3636,
+      22.6512,
+      9.35
+     ],
+     [
+      -67.3636,
+      22.6512,
+      8.65
+     ]
+    ],
+    [
+     [
+      -71.1364,
+      22.5451,
+      8.65
+     ],
+     [
+      -71.1364,
+      22.5451,
+      9.35
+     ],
+     [
+      -71.1364,
+      19.9451,
+      9.35
+     ],
+     [
+      -71.1364,
+      19.9451,
+      8.65
+     ]
+    ],
+    [
+     [
+      -74.9091,
+      20.2069,
+      8.65
+     ],
+     [
+      -74.9091,
+      20.2069,
+      9.35
+     ],
+     [
+      -74.9091,
+      17.6069,
+      9.35
+     ],
+     [
+      -74.9091,
+      17.6069,
+      8.65
+     ]
+    ],
+    [
+     [
+      -78.6818,
+      18.2367,
+      8.65
+     ],
+     [
+      -78.6818,
+      18.2367,
+      9.35
+     ],
+     [
+      -78.6818,
+      15.6367,
+      9.35
+     ],
+     [
+      -78.6818,
+      15.6367,
+      8.65
+     ]
+    ],
+    [
+     [
+      -82.4545,
+      16.6343,
+      8.65
+     ],
+     [
+      -82.4545,
+      16.6343,
+      9.35
+     ],
+     [
+      -82.4545,
+      14.0343,
+      9.35
+     ],
+     [
+      -82.4545,
+      14.0343,
+      8.65
+     ]
+    ],
+    [
+     [
+      -86.2273,
+      15.3998,
+      8.65
+     ],
+     [
+      -86.2273,
+      15.3998,
+      9.35
+     ],
+     [
+      -86.2273,
+      12.7998,
+      9.35
+     ],
+     [
+      -86.2273,
+      12.7998,
+      8.65
+     ]
+    ],
+    [
+     [
+      -90.0,
+      14.5333,
+      8.65
+     ],
+     [
+      -90.0,
+      14.5333,
+      9.35
+     ],
+     [
+      -90.0,
+      11.9333,
+      9.35
+     ],
+     [
+      -90.0,
+      11.9333,
+      8.65
+     ]
+    ],
+    [
+     [
+      -93.7727,
+      14.0346,
+      8.65
+     ],
+     [
+      -93.7727,
+      14.0346,
+      9.35
+     ],
+     [
+      -93.7727,
+      11.4346,
+      9.35
+     ],
+     [
+      -93.7727,
+      11.4346,
+      8.65
+     ]
+    ],
+    [
+     [
+      -97.5455,
+      13.9038,
+      8.65
+     ],
+     [
+      -97.5455,
+      13.9038,
+      9.35
+     ],
+     [
+      -97.5455,
+      11.3038,
+      9.35
+     ],
+     [
+      -97.5455,
+      11.3038,
+      8.65
+     ]
+    ],
+    [
+     [
+      -101.3182,
+      14.141,
+      8.65
+     ],
+     [
+      -101.3182,
+      14.141,
+      9.35
+     ],
+     [
+      -101.3182,
+      11.541,
+      9.35
+     ],
+     [
+      -101.3182,
+      11.541,
+      8.65
+     ]
+    ],
+    [
+     [
+      -105.0909,
+      14.746,
+      8.65
+     ],
+     [
+      -105.0909,
+      14.746,
+      9.35
+     ],
+     [
+      -105.0909,
+      12.146,
+      9.35
+     ],
+     [
+      -105.0909,
+      12.146,
+      8.65
+     ]
+    ],
+    [
+     [
+      -108.8636,
+      15.719,
+      8.65
+     ],
+     [
+      -108.8636,
+      15.719,
+      9.35
+     ],
+     [
+      -108.8636,
+      13.119,
+      9.35
+     ],
+     [
+      -108.8636,
+      13.119,
+      8.65
+     ]
+    ],
+    [
+     [
+      -112.6364,
+      17.0598,
+      8.65
+     ],
+     [
+      -112.6364,
+      17.0598,
+      9.35
+     ],
+     [
+      -112.6364,
+      14.4598,
+      9.35
+     ],
+     [
+      -112.6364,
+      14.4598,
+      8.65
+     ]
+    ],
+    [
+     [
+      -116.4091,
+      18.7686,
+      8.65
+     ],
+     [
+      -116.4091,
+      18.7686,
+      9.35
+     ],
+     [
+      -116.4091,
+      16.1686,
+      9.35
+     ],
+     [
+      -116.4091,
+      16.1686,
+      8.65
+     ]
+    ],
+    [
+     [
+      -120.1818,
+      20.8452,
+      8.65
+     ],
+     [
+      -120.1818,
+      20.8452,
+      9.35
+     ],
+     [
+      -120.1818,
+      18.2452,
+      9.35
+     ],
+     [
+      -120.1818,
+      18.2452,
+      8.65
+     ]
+    ],
+    [
+     [
+      -123.9545,
+      23.2898,
+      8.65
+     ],
+     [
+      -123.9545,
+      23.2898,
+      9.35
+     ],
+     [
+      -123.9545,
+      20.6898,
+      9.35
+     ],
+     [
+      -123.9545,
+      20.6898,
+      8.65
+     ]
+    ],
+    [
+     [
+      -127.7273,
+      26.1022,
+      8.65
+     ],
+     [
+      -127.7273,
+      26.1022,
+      9.35
+     ],
+     [
+      -127.7273,
+      23.5022,
+      9.35
+     ],
+     [
+      -127.7273,
+      23.5022,
+      8.65
+     ]
+    ],
+    [
+     [
+      -131.5,
+      29.2825,
+      8.65
+     ],
+     [
+      -131.5,
+      29.2825,
+      9.35
+     ],
+     [
+      -131.5,
+      26.6825,
+      9.35
+     ],
+     [
+      -131.5,
+      26.6825,
+      8.65
+     ]
+    ]
+   ]
+  },
+  "south chain w": {
+   "type": "truss",
+   "bracing": "n",
+   "chord": 0.5,
+   "strut": 0.3,
+   "brace": 0.22,
+   "caps": false,
+   "stations": [
+    [
+     [
+      -48.5,
+      44.3,
+      -9.35
+     ],
+     [
+      -48.5,
+      44.3,
+      -8.65
+     ],
+     [
+      -48.5,
+      41.7,
+      -8.65
+     ],
+     [
+      -48.5,
+      41.7,
+      -9.35
+     ]
+    ],
+    [
+     [
+      -52.2727,
+      39.7544,
+      -9.35
+     ],
+     [
+      -52.2727,
+      39.7544,
+      -8.65
+     ],
+     [
+      -52.2727,
+      37.1544,
+      -8.65
+     ],
+     [
+      -52.2727,
+      37.1544,
+      -9.35
+     ]
+    ],
+    [
+     [
+      -56.0455,
+      35.5768,
+      -9.35
+     ],
+     [
+      -56.0455,
+      35.5768,
+      -8.65
+     ],
+     [
+      -56.0455,
+      32.9768,
+      -8.65
+     ],
+     [
+      -56.0455,
+      32.9768,
+      -9.35
+     ]
+    ],
+    [
+     [
+      -59.8182,
+      31.767,
+      -9.35
+     ],
+     [
+      -59.8182,
+      31.767,
+      -8.65
+     ],
+     [
+      -59.8182,
+      29.167,
+      -8.65
+     ],
+     [
+      -59.8182,
+      29.167,
+      -9.35
+     ]
+    ],
+    [
+     [
+      -63.5909,
+      28.3251,
+      -9.35
+     ],
+     [
+      -63.5909,
+      28.3251,
+      -8.65
+     ],
+     [
+      -63.5909,
+      25.7251,
+      -8.65
+     ],
+     [
+      -63.5909,
+      25.7251,
+      -9.35
+     ]
+    ],
+    [
+     [
+      -67.3636,
+      25.2512,
+      -9.35
+     ],
+     [
+      -67.3636,
+      25.2512,
+      -8.65
+     ],
+     [
+      -67.3636,
+      22.6512,
+      -8.65
+     ],
+     [
+      -67.3636,
+      22.6512,
+      -9.35
+     ]
+    ],
+    [
+     [
+      -71.1364,
+      22.5451,
+      -9.35
+     ],
+     [
+      -71.1364,
+      22.5451,
+      -8.65
+     ],
+     [
+      -71.1364,
+      19.9451,
+      -8.65
+     ],
+     [
+      -71.1364,
+      19.9451,
+      -9.35
+     ]
+    ],
+    [
+     [
+      -74.9091,
+      20.2069,
+      -9.35
+     ],
+     [
+      -74.9091,
+      20.2069,
+      -8.65
+     ],
+     [
+      -74.9091,
+      17.6069,
+      -8.65
+     ],
+     [
+      -74.9091,
+      17.6069,
+      -9.35
+     ]
+    ],
+    [
+     [
+      -78.6818,
+      18.2367,
+      -9.35
+     ],
+     [
+      -78.6818,
+      18.2367,
+      -8.65
+     ],
+     [
+      -78.6818,
+      15.6367,
+      -8.65
+     ],
+     [
+      -78.6818,
+      15.6367,
+      -9.35
+     ]
+    ],
+    [
+     [
+      -82.4545,
+      16.6343,
+      -9.35
+     ],
+     [
+      -82.4545,
+      16.6343,
+      -8.65
+     ],
+     [
+      -82.4545,
+      14.0343,
+      -8.65
+     ],
+     [
+      -82.4545,
+      14.0343,
+      -9.35
+     ]
+    ],
+    [
+     [
+      -86.2273,
+      15.3998,
+      -9.35
+     ],
+     [
+      -86.2273,
+      15.3998,
+      -8.65
+     ],
+     [
+      -86.2273,
+      12.7998,
+      -8.65
+     ],
+     [
+      -86.2273,
+      12.7998,
+      -9.35
+     ]
+    ],
+    [
+     [
+      -90.0,
+      14.5333,
+      -9.35
+     ],
+     [
+      -90.0,
+      14.5333,
+      -8.65
+     ],
+     [
+      -90.0,
+      11.9333,
+      -8.65
+     ],
+     [
+      -90.0,
+      11.9333,
+      -9.35
+     ]
+    ],
+    [
+     [
+      -93.7727,
+      14.0346,
+      -9.35
+     ],
+     [
+      -93.7727,
+      14.0346,
+      -8.65
+     ],
+     [
+      -93.7727,
+      11.4346,
+      -8.65
+     ],
+     [
+      -93.7727,
+      11.4346,
+      -9.35
+     ]
+    ],
+    [
+     [
+      -97.5455,
+      13.9038,
+      -9.35
+     ],
+     [
+      -97.5455,
+      13.9038,
+      -8.65
+     ],
+     [
+      -97.5455,
+      11.3038,
+      -8.65
+     ],
+     [
+      -97.5455,
+      11.3038,
+      -9.35
+     ]
+    ],
+    [
+     [
+      -101.3182,
+      14.141,
+      -9.35
+     ],
+     [
+      -101.3182,
+      14.141,
+      -8.65
+     ],
+     [
+      -101.3182,
+      11.541,
+      -8.65
+     ],
+     [
+      -101.3182,
+      11.541,
+      -9.35
+     ]
+    ],
+    [
+     [
+      -105.0909,
+      14.746,
+      -9.35
+     ],
+     [
+      -105.0909,
+      14.746,
+      -8.65
+     ],
+     [
+      -105.0909,
+      12.146,
+      -8.65
+     ],
+     [
+      -105.0909,
+      12.146,
+      -9.35
+     ]
+    ],
+    [
+     [
+      -108.8636,
+      15.719,
+      -9.35
+     ],
+     [
+      -108.8636,
+      15.719,
+      -8.65
+     ],
+     [
+      -108.8636,
+      13.119,
+      -8.65
+     ],
+     [
+      -108.8636,
+      13.119,
+      -9.35
+     ]
+    ],
+    [
+     [
+      -112.6364,
+      17.0598,
+      -9.35
+     ],
+     [
+      -112.6364,
+      17.0598,
+      -8.65
+     ],
+     [
+      -112.6364,
+      14.4598,
+      -8.65
+     ],
+     [
+      -112.6364,
+      14.4598,
+      -9.35
+     ]
+    ],
+    [
+     [
+      -116.4091,
+      18.7686,
+      -9.35
+     ],
+     [
+      -116.4091,
+      18.7686,
+      -8.65
+     ],
+     [
+      -116.4091,
+      16.1686,
+      -8.65
+     ],
+     [
+      -116.4091,
+      16.1686,
+      -9.35
+     ]
+    ],
+    [
+     [
+      -120.1818,
+      20.8452,
+      -9.35
+     ],
+     [
+      -120.1818,
+      20.8452,
+      -8.65
+     ],
+     [
+      -120.1818,
+      18.2452,
+      -8.65
+     ],
+     [
+      -120.1818,
+      18.2452,
+      -9.35
+     ]
+    ],
+    [
+     [
+      -123.9545,
+      23.2898,
+      -9.35
+     ],
+     [
+      -123.9545,
+      23.2898,
+      -8.65
+     ],
+     [
+      -123.9545,
+      20.6898,
+      -8.65
+     ],
+     [
+      -123.9545,
+      20.6898,
+      -9.35
+     ]
+    ],
+    [
+     [
+      -127.7273,
+      26.1022,
+      -9.35
+     ],
+     [
+      -127.7273,
+      26.1022,
+      -8.65
+     ],
+     [
+      -127.7273,
+      23.5022,
+      -8.65
+     ],
+     [
+      -127.7273,
+      23.5022,
+      -9.35
+     ]
+    ],
+    [
+     [
+      -131.5,
+      29.2825,
+      -9.35
+     ],
+     [
+      -131.5,
+      29.2825,
+      -8.65
+     ],
+     [
+      -131.5,
+      26.6825,
+      -8.65
+     ],
+     [
+      -131.5,
+      26.6825,
+      -9.35
+     ]
+    ]
+   ]
+  },
+  "south hangers": {
+   "type": "bars",
+   "w": 0.28,
+   "h": 0.28,
+   "lines": [
+    [
+     -56.9,
+     10.0,
+     9.0,
+     -56.9,
+     32.3816,
+     9.0
+    ],
+    [
+     -56.9,
+     10.0,
+     -9.0,
+     -56.9,
+     32.3816,
+     -9.0
+    ],
+    [
+     -62.3,
+     10.0,
+     9.0,
+     -62.3,
+     27.1614,
+     9.0
+    ],
+    [
+     -62.3,
+     10.0,
+     -9.0,
+     -62.3,
+     27.1614,
+     -9.0
+    ],
+    [
+     -67.7,
+     10.0,
+     9.0,
+     -67.7,
+     22.6949,
+     9.0
+    ],
+    [
+     -67.7,
+     10.0,
+     -9.0,
+     -67.7,
+     22.6949,
+     -9.0
+    ],
+    [
+     -73.1,
+     10.0,
+     9.0,
+     -73.1,
+     18.9822,
+     9.0
+    ],
+    [
+     -73.1,
+     10.0,
+     -9.0,
+     -73.1,
+     18.9822,
+     -9.0
+    ],
+    [
+     -78.5,
+     10.0,
+     9.0,
+     -78.5,
+     16.0232,
+     9.0
+    ],
+    [
+     -78.5,
+     10.0,
+     -9.0,
+     -78.5,
+     16.0232,
+     -9.0
+    ],
+    [
+     -83.9,
+     10.0,
+     9.0,
+     -83.9,
+     13.8179,
+     9.0
+    ],
+    [
+     -83.9,
+     10.0,
+     -9.0,
+     -83.9,
+     13.8179,
+     -9.0
+    ],
+    [
+     -89.3,
+     10.0,
+     9.0,
+     -89.3,
+     12.3663,
+     9.0
+    ],
+    [
+     -89.3,
+     10.0,
+     -9.0,
+     -89.3,
+     12.3663,
+     -9.0
+    ],
+    [
+     -94.7,
+     10.0,
+     9.0,
+     -94.7,
+     11.6684,
+     9.0
+    ],
+    [
+     -94.7,
+     10.0,
+     -9.0,
+     -94.7,
+     11.6684,
+     -9.0
+    ],
+    [
+     -100.1,
+     10.0,
+     9.0,
+     -100.1,
+     11.7242,
+     9.0
+    ],
+    [
+     -100.1,
+     10.0,
+     -9.0,
+     -100.1,
+     11.7242,
+     -9.0
+    ],
+    [
+     -105.5,
+     10.0,
+     9.0,
+     -105.5,
+     12.5337,
+     9.0
+    ],
+    [
+     -105.5,
+     10.0,
+     -9.0,
+     -105.5,
+     12.5337,
+     -9.0
+    ],
+    [
+     -110.9,
+     10.0,
+     9.0,
+     -110.9,
+     14.097,
+     9.0
+    ],
+    [
+     -110.9,
+     10.0,
+     -9.0,
+     -110.9,
+     14.097,
+     -9.0
+    ],
+    [
+     -116.3,
+     10.0,
+     9.0,
+     -116.3,
+     16.414,
+     9.0
+    ],
+    [
+     -116.3,
+     10.0,
+     -9.0,
+     -116.3,
+     16.414,
+     -9.0
+    ],
+    [
+     -121.7,
+     10.0,
+     9.0,
+     -121.7,
+     19.4847,
+     9.0
+    ],
+    [
+     -121.7,
+     10.0,
+     -9.0,
+     -121.7,
+     19.4847,
+     -9.0
+    ],
+    [
+     -127.1,
+     10.0,
+     9.0,
+     -127.1,
+     23.3091,
+     9.0
+    ],
+    [
+     -127.1,
+     10.0,
+     -9.0,
+     -127.1,
+     23.3091,
+     -9.0
+    ]
+   ],
+   "kind": "iron"
+  },
+  "north abutment": {
+   "type": "box",
+   "width": 30.0,
+   "length": 24.0,
+   "height": 10.0,
+   "at": [
+    [
+     145.5,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true,
+   "_about": "the abutments on the banks"
+  },
+  "north shore tower legs": {
+   "type": "box",
+   "width": 8.0,
+   "length": 4.0,
+   "height": 17.0,
+   "at": [
+    [
+     134.5,
+     10.0,
+     -10.0,
+     0
+    ],
+    [
+     134.5,
+     10.0,
+     10.0,
+     0
+    ]
+   ],
+   "_about": "the SHORE TOWERS at the abutments, where the chains come down: their two legs either side of the road"
+  },
+  "north shore tower arch": {
+   "type": "box",
+   "width": 8.0,
+   "length": 24.0,
+   "height": 3.0,
+   "at": [
+    [
+     134.5,
+     24.0,
+     0,
+     0
+    ]
+   ]
+  },
+  "north shore tower turrets": {
+   "type": "prism",
+   "plan": {
+    "sides": 8,
+    "radius": 1.6
+   },
+   "height": 4.0,
+   "at": [
+    [
+     131.9,
+     27.0,
+     -10.6,
+     0
+    ],
+    [
+     131.9,
+     27.0,
+     10.6,
+     0
+    ],
+    [
+     137.1,
+     27.0,
+     -10.6,
+     0
+    ],
+    [
+     137.1,
+     27.0,
+     10.6,
+     0
+    ]
+   ]
+  },
+  "north shore tower spirelets": {
+   "type": "pinnacle",
+   "w": 3.2,
+   "h": 0.4,
+   "s": 4.5,
+   "sides": 8,
+   "at": [
+    [
+     131.9,
+     31.0,
+     -10.6,
+     0
+    ],
+    [
+     131.9,
+     31.0,
+     10.6,
+     0
+    ],
+    [
+     137.1,
+     31.0,
+     -10.6,
+     0
+    ],
+    [
+     137.1,
+     31.0,
+     10.6,
+     0
+    ]
+   ]
+  },
+  "north shore tower parapet": {
+   "type": "box",
+   "width": 6.0,
+   "length": 21.0,
+   "height": 1.2,
+   "at": [
+    [
+     134.5,
+     27.0,
+     0,
+     0
+    ]
+   ]
+  },
+  "south abutment": {
+   "type": "box",
+   "width": 30.0,
+   "length": 24.0,
+   "height": 10.0,
+   "at": [
+    [
+     -145.5,
+     0,
+     0,
+     0
+    ]
+   ],
+   "walked": true
+  },
+  "south shore tower legs": {
+   "type": "box",
+   "width": 8.0,
+   "length": 4.0,
+   "height": 17.0,
+   "at": [
+    [
+     -134.5,
+     10.0,
+     -10.0,
+     0
+    ],
+    [
+     -134.5,
+     10.0,
+     10.0,
+     0
+    ]
+   ]
+  },
+  "south shore tower arch": {
+   "type": "box",
+   "width": 8.0,
+   "length": 24.0,
+   "height": 3.0,
+   "at": [
+    [
+     -134.5,
+     24.0,
+     0,
+     0
+    ]
+   ]
+  },
+  "south shore tower turrets": {
+   "type": "prism",
+   "plan": {
+    "sides": 8,
+    "radius": 1.6
+   },
+   "height": 4.0,
+   "at": [
+    [
+     -137.1,
+     27.0,
+     -10.6,
+     0
+    ],
+    [
+     -137.1,
+     27.0,
+     10.6,
+     0
+    ],
+    [
+     -131.9,
+     27.0,
+     -10.6,
+     0
+    ],
+    [
+     -131.9,
+     27.0,
+     10.6,
+     0
+    ]
+   ]
+  },
+  "south shore tower spirelets": {
+   "type": "pinnacle",
+   "w": 3.2,
+   "h": 0.4,
+   "s": 4.5,
+   "sides": 8,
+   "at": [
+    [
+     -137.1,
+     31.0,
+     -10.6,
+     0
+    ],
+    [
+     -137.1,
+     31.0,
+     10.6,
+     0
+    ],
+    [
+     -131.9,
+     31.0,
+     -10.6,
+     0
+    ],
+    [
+     -131.9,
+     31.0,
+     10.6,
+     0
+    ]
+   ]
+  },
+  "south shore tower parapet": {
+   "type": "box",
+   "width": 6.0,
+   "length": 21.0,
+   "height": 1.2,
+   "at": [
+    [
+     -134.5,
+     27.0,
+     0,
+     0
+    ]
+   ]
+  }
+ }
+}

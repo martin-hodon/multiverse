@@ -1,0 +1,805 @@
+# THINGS OF THE ADDED WORDS: Chinese food and feasts, medals, events, school, gadgets
+# ---- food
+noodle-mark : group
+  line -16,-4 -8,-8 0,-4 8,-8 16,-4 amber 3
+  line -16,3 -8,-1 0,3 8,-1 16,3 amber 3
+chopstick-pair : group                               # their tips at the origin's foot, up
+  with color oak
+  stick: limb -3,40,3 -7,-70,6 color
+  stick: limb 3,40,3 7,-70,6 color
+fries-box : group
+  chip: box 7,46 yellow-6 round 1.5 x 9 at -24+i*6,-24-rnd(i)*12 turn -12+i*3
+  box: blob -30,-18! 0,-8 30,-18! 24,40! -24,40! red shaded
+fast-food : group "Fast food"
+  burger: burger-half at -36,24 size 1.1
+  fries: fries-box at 46,14
+  cup: group at 6,-32 behind
+    body: poly 21,-30 15,40 both sky
+    lid: box 48,8 white round 3 at 0,-32
+    straw: line 0,-34 4,-60 16,-64 red 4
+takeaway : group "Takeaway"
+  bag: group at -34,4
+    handle: ring 17,13 tan-6 at 0,-46
+    body: poly 40,-44 36,56 both tan+10 shaded
+      mark fold: line -24,-50 -22,60 tan-8 2.4
+    leaf: leaf 30,16 leaf at -12,16 turn -40
+  box: food-carton at 44,26 size .9
+food-carton : group                                  # the folded paper pail
+  handle: arc 28,26 180 360 iron 2.6 at 0,-18
+  body: poly 34,-20 26,36 both white shaded
+  flap: poly -34,-20 34,-20 24,-36 -24,-36 white-8
+  mark-sign: noodle-mark at 0,8
+    size 1.2
+chinese-food : group "Chinese food"
+  rice: bowl-served red white at -46,14 size .56
+    heap: blob -62,2! -40,-34 0,-46 40,-34 62,2! white over content
+      mark grain: speckle cream-14 40 2.4
+  dish: plate china white at 48,26 size .52
+    dumpling: pleat-dumpling x 5 at -44+mod(i;3)*40+floor(i/3)*20,4-floor(i/3)*22
+  sticks: chopstick-pair red-10 at 8,-46 turn 62
+  pot: pot-small white mahogany at 60,-22 size .4
+pleat-dumpling : group
+  body: blob -22,8! -20,-6 0,-16 20,-6 22,8! 0,14 cream shaded
+    mark pleat: line (i-2)*8,-18 (i-2)*7,-4 cream-20 2 x 5
+steamed-bun : group "Steamed bun (mantou)"
+  basket: steamer-basket at 0,34
+  bun: bun-white x 3 at -40+i*40,10 under basket.front
+  bun: bun-white at -20,-18
+  bun: bun-white at 22,-18
+  steam: steam at 0,-56
+steamer-basket : group                               # of bamboo, 170 wide; `front` its near wall
+  back: oval 84,24 tan+10 at 0,-20
+  front: blob -84,-20! -62,-4 -30,3 0,4 30,3 62,-4 84,-20! 84,16! 62,32 30,39 0,40 -30,39 -62,32 -84,16! tan shaded
+    mark band: line -90,-6 -62,14 -30,21 0,22 30,21 62,14 90,-6 tan-26 4
+bun-white : group
+  body: blob -27,14! -25,-8 0,-20 25,-8 27,14! 0,18 white shaded
+filled-bun : group "Bun (filled)"
+  bun: pleat-bun at -34,6 size 1.3
+  half: group at 52,18
+    dough: sector 44 180 180 white at 0,20
+    fill: sector 28 180 180 crimson-10 at 0,18
+pleat-bun : group
+  body: blob -36,24! -36,-6 -16,-24 0,-30 16,-24 36,-6 36,24! 0,30 white shaded
+    mark pleat: line 0,-28 (i-3)*7,-12 (i-3)*8,-2 white-20 2.4 x 7
+  knot: oval 6,4 white-6 at 0,-29
+moon-cake : group "Mooncake"
+  cake: moon-cake-one at -22,-6
+  half: group at 58,34 size .62
+    side: blob -40,-18! 40,-18! 40,18! 0,26 -40,18! caramel shaded
+      mark fill: box 66,30 mahogany at 0,4
+      mark yolk: oval 11 amber at 0,3
+moon-cake-one : group
+  side: oval 62 caramel-10 scallop 4,16 at 0,8
+  top: oval 62 caramel+10 scallop 4,16
+    mark ring: ring 47,43 caramel-20
+    mark petal: leaf 26,16 caramel-16 blunt around 8 by 8,0
+roast-duck : group "Roast duck"
+  dish: oval 100,24 white at 0,40
+  body: blob -66,26! -72,-2 -40,-34 10,-38 52,-18 60,20! 0,36 rust shaded shine
+  leg: limb -34,6,26 -62,-14,16 -84,-30,8 rust-6
+  bone: limb -84,-30,7 -96,-38,7 bone
+  neck: limb 46,-6,24 74,-30,16 70,-56,15 rust
+  head: oval 12,10 rust at 72,-62
+  beak: beak-duck at 82,-60 len 20
+  wing: leaf 48,26 rust-8 at 22,-4 turn 160
+  leaf: leaf-simple len 30 w 18 stalk 0 leaf x 4 at -70+i*46,38 turn -20-i*40
+chinese-cabbage : group "Chinese cabbage"
+  back: leaf 130,50 lime+14 scallop 4,12 x 3 at -6+i*6,70 turn -106+i*16
+  rib: leaf 100,40 white x 3 at -10+i*10,74 turn -112+i*22 blunt
+  front: leaf 104,46 lime+24 scallop 4,12 at 0,74 turn -90
+  frib: leaf 78,30 white at 0,76 turn -90 blunt
+    mark vein: line 0,0 90,0 lime+30 3
+bento : group "Boxed lunch"
+  box: box 176,120 crimson round 10
+  inside: box 160,104 black+6 round 6
+  rice: box 74,96 white round 5 at -39,0
+    mark grain: speckle cream-14 60 2
+  plum: oval 9 red at -39,0
+  roll: maki-roll x 4 at 22+mod(i;2)*36,-30+floor(i/2)*26 size .8
+  salmon: box 68,34 orange+10 round 6 at 41,32
+    mark strip: line -28+i*14,-20 -38+i*14,20 orange+44 3 x 5
+  sticks: chopstick-pair at 0,76 turn 90 size 1.2
+soy-sauce : group "Soy sauce"
+  body: blob 12,-82! 13,-62 32,-34 40,30 34,50! both mahogany-24 shaded at -30,0
+  cap: blob -16,-80! -14,-98 14,-98 16,-80! red at -30,0
+  spout: limb -14,-90,8 6,-98,6 red
+  label: box 56,42 cream round 3 at -30,12
+  word: text "酱油" 22 crimson bold at -30,12
+  dish: pot-small white mahogany-24 at 58,16 size .8
+soya-products : group "Soya products"
+  tofu: tofu-cube at -46,26 size 1.1
+  milk: glass cream full 80 at 44,52 size .9
+  bean: oval 9,8 butter-10 shaded x 7 at -30+mod(i;4)*20+floor(i/4)*10,74-floor(i/4)*13
+  pod: limb -10,-34,16 24,-50,18 60,-46,8 leaf shaded
+    mark bump: oval 7 leaf+16 x 3 at 0+i*19,-41-odd(i)*4
+milk-powder : group "Milk powder"
+  tin: group at -20,10
+    body: box 88,104 sky round 3 shaded
+      mark band: box 100,34 white at 0,6
+    top: oval 45,11 steel at 0,-52
+    drop: leaf 26,18 sky+20 at 0,20 turn -90
+  spoon: spoon-heap at 62,48 size 1.3
+milk-products : group "Dairy products"
+  milk: group at -56,0
+    body: box 40,80 white at 0,10
+      mark band: box 60,24 blue at 0,16
+    roof: poly -20,-30 20,-30 13,-50 -13,-50 white-6
+  cheese: group at 32,-8
+    side: poly -36,-2 36,8 36,36 -36,26 cheese
+      mark hole: oval 5.4 cheese-16 x 3 at -20+i*18,14+odd(i)*8
+    top: poly -36,-2 36,8 10,-24 cheese+20
+  pot: tub at 0,64 size .7
+    color pink
+  butter: group at 62,54
+    side: box 46,18 butter round 2
+    top: poly -23,-9 23,-9 31,-19 -15,-19 butter+20 round 2
+farm-products : group "Farm products"
+  sack: blob -34,44! -38,4 -28,-24! 28,-24! 38,4 34,44! linen shaded at -50,10
+  grain: bit-corn x 8 at -70+mod(i;5)*11,-18-floor(i/5)*8 turn i*50 size .6
+  milk: bottle white cream blue at 12,54 size .6
+  egg: oval 11,14 cream+14 x 3 at 38+i*20,44 shaded
+  apple: fruit-round at 62,2 size .6
+  carrot: carrot-one at 30,-34 size .6 turn 30
+tea-glass : group                                    # a glass cup of tea on its saucer; `drink` its colour
+  with drink amber
+  saucer: saucer size 1.1 at 0,50
+  wall: blob 44,-30! 42,20 24,46! both glass+20 fade .9
+    mark tea: box 120,70 drink at 0,16
+    mark surface: oval 42,6 drink+18 at 0,-18
+    mark shine: line -32,-20 -28,20 white 5 fade .25
+  rim: oval 44,8 none edge glass-24 at 0,-30 thick 2
+  handle: ring 18,12 glass+20 at 50,0 behind
+  steam: steam at 0,-46
+green-tea : tea-glass "Green tea"
+  drink lime+10
+  leaf: leaf 34,14 leaf x 3 at -80,60 turn -80+i*40
+black-tea : tea-glass "Black tea"
+  drink rust-10
+  leaf: limb 0,0,4 8,-4,5 16,2,3 mahogany-24 x 6 at -96+mod(i;3)*12,56-floor(i/3)*9 turn i*40 thick 1.2
+milk-tea : glass-tall "Milk tea"
+  drink tan+16  full 82
+  pearl: oval 6 mahogany-20 shaded x 9 at -14+mod(i;4)*9+floor(i/4)*3,-8-floor(i/4)*10
+  lid: blob -34,-124! -28,-146 0,-154 28,-146 34,-124! glass+26 fade .64
+  straw: line 2,-20 10,-176 rose 9 under lid
+hot-water : group "Boiling water"
+  kettle: group at -8,6
+    handle: arc 34,38 180 360 black 8 at 0,-22
+    spout: limb 36,14,16 60,-14,10 66,-22,9 steel
+    body: blob -40,-20! -48,24 -40,44! 40,44! 48,24 40,-20! steel shaded
+    lid: blob -36,-20! 0,-36 36,-20! steel+10
+    knob: oval 5 black at 0,-34
+  steam: steam at 78,-34
+  flame: leaf 24,12 blue blunt x 6 at -40+i*13,70 turn -90
+cold-water : glass "Cold water"
+  drink sky+20  full 74
+  ice: box 20,20 ice+24 round 3 x 3 at -12+i*13,-50-odd(i)*14 turn i*24 fade .64
+  drop: leaf 9,6 water x 4 at -40+i*4,-60+i*16 turn 90 blunt thick 1.2
+  flake: text "❄" 34 sky bold at 58,-66
+liquid-medicine : group "Liquid medicine"
+  bottle: blob 13,-70! 14,-52 36,-34 36,50! both mahogany+16 shaded at -26,0
+  cap: box 32,18 white round 3 at -26,-78
+  label: box 72,46 white at -26,10
+    mark cross: box 9,30 red
+    mark cross: box 30,9 red
+  spoon: spoon-flat at 92,-24 turn 262 size 1.1
+  drop: leaf 16,12 crimson at 30,-38 turn 90 blunt
+red-envelope : group "Red envelope"
+  note: box 54,60 rose+20 round 2 at 14,-46 turn 12
+  body: box 90,140 red round 5 shaded
+  flap: blob -45,-66! 45,-66! 30,-40 0,-28 -30,-40 red-8
+  seal: oval 15 gold at 0,-34
+  sign: text "福" 44 gold bold at 0,20
+# ---- feasts, sport, stage
+lunar-new-year : group "Chinese New Year"
+  lantern: lantern-red at -60,-20
+  lantern: lantern-red at 60,-20
+  sign: poly 0,-52 44,-8 0,36 -44,-8 red edge gold
+  word: text "福" 44 gold bold at 0,-8
+  string: line -60,40 -40,48 gold 3
+  cracker: limb -26,54+i*10,8 -10,58+i*10,8 red x 4
+  cracker: limb 26,54+i*10,8 10,58+i*10,8 red x 4
+  fuse: line 0,46 0,96 gold 3
+lantern-red : group
+  hang: line 0,-34 0,-60 gold 3
+  body: oval 34,28 red shaded
+    mark rib: ring 22-i*12,20-i*12 red-14 size 1,1.5 x 2
+  cap: box 28,7 gold round 2 at 0,-28
+  cap: box 28,7 gold round 2 at 0,28
+  tassel: line (i-1)*4,32 (i-1)*6,56 gold 3 x 3
+mid-autumn : night-scene "Mid-Autumn Festival"
+  moon: oval 34 moon at 40,-46
+  lantern: lantern-red at -70,-34 size .8
+  table: table w 130 high 32 at 0,94
+  cake: moon-cake-one x 3 at -40+i*22,54-odd(i)*10 size .22
+  pot: teapot at 38,61 size 0.203
+dragon-boat : scene "Dragon Boat Festival"
+  earth water  horizon -4
+  sun: sun at -80,-66 size .8
+  boat: blob -96,34! -60,44 60,44 90,30! 76,64 -76,64 crimson shaded
+    mark scale: spots gold 11 3
+  neck: limb 84,44,18 100,16,16 88,-6,15 crimson
+  head: beast-head at 92,-12 size .8 coat leaf
+  tail: limb -88,40,12 -108,18,9 -96,4,5 leaf
+  man: person-side skin skin2 cloth amber at -58+i*32,74 size .46 x 4 lean 14 under boat
+  oar: line -44+i*32,24 -60+i*32,82 oak 4 x 4
+  drum: oval 11,6 red at 62,22 under boat
+  wave: line -14,0 0,-4 14,0 white 2.4 x 5 at -90+i*44,84
+beijing-opera : group "Peking opera"
+  crown: blob -52,-34! -62,-66 -30,-74 0,-92 30,-74 62,-66 52,-34! gold shaded
+  gem: oval 7 red x 5 at -40+i*20,-56-(2-abs(i-2))*7
+  pompom: oval 9 rose x 2 at -62+i*124,-76
+  face: blob -48,-36! -48,10 -28,54 0,68 28,54 48,10 48,-36! white shaded
+    mark brow: leaf 44,18 black at 4,-14 turn -34 mirror
+    mark red: blob 4,-10 40,-12 44,20 20,34 6,14 red mirror
+    mark front: leaf 34,12 red at 0,-6 turn -90
+  eye: oval 9,5 white at 21,0 mirror
+  iris: oval 4 black at 21,0 mirror
+  nose: line 0,4 -4,22 4,24 slate 2.4
+  mouth: blob -12,42 0,38 12,42 0,50 red
+chinese-opera : beijing-opera "Chinese opera"
+  crown: blob -52,-34! -50,-70 0,-84 50,-70 52,-34! teal shaded
+  pompom: oval 8 amber x 2 at -52+i*104,-60
+  face
+    mark brow: leaf 34,8 black at 8,-14 turn -30 mirror
+    mark red: oval 18,20 rose at 26,16 mirror fade .36
+    mark front: none
+crosstalk : group "Xiangsheng (comic dialogue)"
+  @stand
+  left: person skin skin1 cloth navy lower navy hairs hair_black at -50,0 size .9
+    legs: skirt navy len 76
+    arm-l raise 40 bend -80
+      hand.fan: fan-folding at -0.093,8.1 turn -140 size 0.275 behind
+        no tassel tail
+    arm-r raise 60 bend 20
+  right: person skin skin2 cloth grey-14 lower grey-14 hairs hair_grey at 50,0 size .9
+    legs: skirt grey-14 len 76
+    head.laugh: blob -6,-11! 6,-11! 0,-4 wine
+    arm-r raise 40 bend 100 over top
+  laugh: line 0,-10 0,-20 amber 4 x 5 at 0,-172 turn -60+i*30
+kung-fu : person "Kung fu"
+  skin skin2  hairs hair_black  cloth black+8  lower black+8  shoes white
+  legs: legs-posed black+8 shoes white
+    leg-l raise 34 bend 34
+    leg-r raise 40 bend 0
+  belt: box 44,7 red at 0,-96 over top
+  end: limb 4,-94,5 10,-74,5 red over top
+  arm-l raise 100 bend 0
+  arm-r raise 64 bend -90
+martial-art : person "Martial art"
+  skin skin4  hairs hair_black  cloth white  lower white  shoes skin4
+  hair: hair-bun hairs
+  legs: legs-posed white shoes skin4
+    leg-l raise 0 bend 0
+    leg-r raise 88 bend 0
+  belt: box 44,7 black at 0,-96 over top
+  lapel: line -10,-143 8,-98 white-24 3 over top
+  arm-l raise 56 bend -80
+  arm-r raise 40 bend -110
+medal-place : group                                  # a medal on its ribbon; `place` the figure on it
+  with metal gold, band crimson, place "1"
+  ribbon: poly 12,-88 40,-88 8,-10 -10,-10 band mirror
+    mark strip: line 26,-92 0,-6 white 5
+  disc: oval 46 metal at 0,30 shaded
+    mark ring: ring 39,36 metal-20
+  number: text place 48 metal-40 bold at 0,30
+gold-medal : medal-place "Gold medal"
+silver-medal : medal-place "Silver medal"
+  metal silver  band blue  place "2"
+bronze-medal : medal-place "Bronze medal"
+  metal bronze  band leaf  place "3"
+first-place : group "First place"
+  podium: podium-steps at 0,60
+  cup: trophy at 0,-4 size 1.2
+podium-steps : group                                 # the winners' steps, the foot at y 40
+  step: box 62,50 bronze at 64,15
+  step: box 62,64 silver at -64,8
+  step: box 66,86 gold at 0,-3
+  number: text "1" 40 white bold at 0,-6
+  number: text "2" 30 white bold at -64,10
+  number: text "3" 26 white bold at 64,17
+second-place : first-place "Second place"
+  cup: medal-place silver blue at -64,-26 size .5
+    place "2"
+high-jump : scene "High jump"
+  earth leaf  horizon 34
+  post: box 5,94 white at 56,22 mirror
+  bar: line -56,-12 56,-20 red 5
+  mat: box 110,24 blue round 6 at 30,80
+  man: person-side skin skin5 cloth amber lower navy hairs hair_black at 64,-10 size .56 turn -84
+    leg-near raise 60 bend 70
+    leg-far raise 50 bend 60
+    arm-near raise 160 bend 10
+long-jump : scene "Long jump"
+  earth rust  horizon 34
+  sand: blob 0,58! 130,54! 130,110! -20,110! sand
+  board: box 16,8 white at -34,62
+  man: person-side skin skin2 cloth crimson lower navy hairs hair_brown at 14,64 size .62 lean 26
+    leg-near raise 86 bend 10
+    leg-far raise 70 bend 16
+    arm-near raise 100 bend 0
+    arm-far raise 120 bend 0
+  way: arc 70,60 200 330 white 3 at 20,30
+distance-run : scene "Long-distance race"
+  earth rust  horizon 20
+  lane: line -130,46+i*24 130,42+i*26 white 2.4 x 3
+  man: runner x 3 at -66+i*62,82-odd(i)*10 size .56
+athletics : group "Athletics"
+  track: oval 100,62 rust at 0,24
+    mark lane: ring 88-i*12,86-i*12 white size 1,.6 x 3
+  field: oval 58,32 meadow at 0,24
+  man: runner at -36,54 size .6
+  hurdle: group at 50,46
+    leg: box 4,34 white at 16,-14 mirror
+    bar: box 42,9 red at 0,-32
+      mark strip: box 8,12 white x 2 at -8+i*18,0
+doubles : group "Doubles"
+  court: poly -70,-60 70,-60 104,70 -104,70 teal edge white thick 4
+  line: line 0,-60 0,70 white 3
+  net: box 190,22 white fade .64 at 0,0
+    mark mesh: mesh slate 6 1.4
+  man: ball-player at -30+i*60,-22 size .36 x 2
+  man: ball-player at -40+i*80,74 size .46 x 2
+ball-player : person
+  cloth white  lower white
+  arm-r raise 60 bend -60
+    hand.racket: racket at 0,4 turn 150
+singles : doubles "Singles"
+  man: ball-player at 24,-22 size .36
+  man: ball-player at -36,74 size .46
+opening-ceremony : night-scene "Opening ceremony"
+  earth rust-10  horizon 30
+  moon: none
+  burst: line 14,0 30,0 mix(amber;rose;odd(i)) 3.4 x 12 at -56,-46 turn i*30
+  burst2: line 12,0 26,0 mix(teal;yellow;odd(i)) 3.4 x 12 at 56,-54 turn i*30
+  bowl: group at 0,30
+    leg: poly 6,-14 16,20 both steel
+    bowl: sector 32 180 0 gold size 1,.6 at 0,-18
+    flame: leaf 44,26 flame at 0,-16 turn -90
+    core: leaf 26,14 yellow at 0,-16 turn -90 edge none
+  crowd: oval 6 mix(skin1;skin5;rnd(i)) x 20 at -110+i*11.6,86+odd(i)*9 thick 1.2
+closing-ceremony : opening-ceremony "Closing ceremony"
+  bowl
+    flame: line -6,-22 4,-32 -4,-42 6,-54 grey 4
+    core: none
+  podium: podium-steps at 0,64 size .5
+music-band : group "Band"
+  @stand
+  drummer: person at 0,-26 size .8 skin skin2 cloth amber lower navy hairs hair_blond
+    arm-l raise 52 bend 58
+      hand.stick: limb 0,-4 0,28 oak 3 turn -30 behind
+    arm-r raise 52 bend 58
+      hand.stick: limb 0,-4 0,28 oak 3 turn -30 behind
+  drums: group at 0,-2
+    stand: line 46,-90 40,0 iron 2.4 mirror
+    cymbal: oval 20,4 brass at 46,-92 mirror
+    tom: group at 18,-62 mirror
+      shell: box 30,20 red round 2
+      skin: oval 15,4 white at 0,-10
+    bass: oval 29 red at 0,-30
+    head: oval 24 cream at 0,-30
+  left: guitarist at -88,6 size .8
+  right: singer-woman at 88,6 size .8
+# ---- school, office, media
+dictation : group "Dictation"
+  page: page w 100 h 124 lines 6 at 20,16
+  pen: pen slope -45 at 50,34 size 0.471
+  mouth: group at -74,-36
+    lips: blob -22,-4 -8,-12 0,-8 8,-12 22,-4 0,12 rose
+    in: blob -15,-4 0,-2 15,-4 0,5 crimson-34 edge none
+  wave: arc 16+i*12,16+i*12 -40 40 ink 3.4 x 3 at -56,-36
+class-president : person "Class president"
+  skin skin2  hairs hair_black  cloth white  lower navy
+  hair: hair-bob hairs
+  tie: poly -4,-140 4,-140 5,-112 0,-106 -5,-112 red over top
+  badge: star 9 5 .45 gold at 12,-122 over top
+  arm-l raise 14 bend 88 over top
+    hand.book: box 34,42 blue round 2 level at 0,-8 behind
+  arm-r raise 160 bend 0
+high-school-mark : group "Grade"
+  page: page w 104 h 132 lines 7
+  mark: text "A+" 44 red bold at 22,-34 turn -10
+  ring: oval 36,28 none edge red thick 4 at 22,-34 turn -10
+chinese-character : group "Chinese character"
+  field: box 150,150 paper edge red thick 5
+    mark cross: line -75,0 75,0 red+50 2
+    mark cross: line 0,-75 0,75 red+50 2
+    mark cross: line -75,-75 75,75 red+50 1.6
+    mark cross: line 75,-75 -75,75 red+50 1.6
+  sign: text "字" 120 ink bold at 0,2
+new-word : group "New word"
+  card: box 168,96 paper round 6 turn -4
+  word: text "???" 48 ink bold at 0,-6 turn -4
+  line: line -58,30 58,22 ink+30 3
+  lens: ring 34,28 iron at 52,38
+  grip: limb 76,62,8 98,84,10 walnut
+fax : group "Fax"
+  paper: poly -34,-80 34,-80 34,-14 -34,-14 paper
+    mark line: line -24,-66+i*11 24,-66+i*11 ink+20 2.6 x 5
+  body: blob -80,-20! 80,-20! 90,44! -90,44! grey+24 shaded
+  phone: limb -74,-26,16 -68,8,12 -74,40,16 slate
+  key: box 11,8 white round 2 x 9 at -4+mod(i;3)*15,0+floor(i/3)*13 thick 1.2
+  pane: box 32,18 lime+30 round 2 at 62,2
+qr-code : group "QR code"
+  field: box 150,150 white round 6
+  dot: box 10,10 black x 60 at -50+mod(i;11)*10,-50+mod(i*7+floor(i/11)*3;11)*10 edge none
+  eye: group x 3 at -46+mod(i;2)*92,-46+floor(i/2)*92
+    back: box 42,42 white edge none
+    outer: box 34,34 black edge none
+    ring: box 24,24 white edge none
+    in: box 14,14 black edge none
+greeting-card : group "Greeting card"
+  back: poly -60,-60 6,-74 6,66 -60,54 rose-10
+  front: poly 6,-74 76,-60 76,54 6,66 cream
+  heart: heart color red at 42,-13.7 size 2.2
+  line: line 20,26+i*10 62,22+i*10 ink+20 2.6 x 3
+  flower: flower-far at -29,45 size 0.8
+prose : group "Prose"
+  book: poly -92,-52 0,-40 0,64 -92,52 paper mirror
+  line: line -80,-34+i*13 -12,-24+i*13 ink+20 2.8 x 6 mirror
+  spine: line 0,-40 0,64 ink 3
+web-address : group "Web address"
+  window: box 190,120 white round 8
+  bar: box 190,34 slate round 8 at 0,-43
+  field: box 160,22 white round 11 at 0,-43 thick 1.6
+  word: text "www." 16 blue bold at -40,-43
+  dots: line 0,0 60,0 ink+20 4 at -16,-41
+  globe: group at 0,24
+    disc: oval 28 sky
+    line: line -28,0 28,0 blue 2.4
+    line: line 0,-28 0,28 blue 2.4
+    ring: ring 28,25.6 blue size .5,1
+ranking : group "Rankings"
+  card: box 150,150 paper round 5
+  row: group x 4 at 0,-50+i*34
+    disc: oval 12 mix(gold;grey+20;min(1;i/2)) at -50,0
+    bar: box 82-i*14,14 mix(blue;sky;i/3) round 3 at 18-i*7,0
+  number: text "1" 15 ink bold at -50,-50
+  number: text "2" 15 ink bold at -50,-16
+  number: text "3" 15 ink bold at -50,18
+  number: text "4" 15 ink bold at -50,52
+high-price : group "High price"
+  tag: price-tag word "999 €" tall 34
+  pile: coin-pile x 3 at -34+i*42,136 n 6+i*2
+low-price : group "Low price"
+  tag: price-tag word "1 €"
+  coin: coin at 14,76 r 20 sign "1"
+sale-price : group "Special offer"
+  tag: price-tag tag_c amber word "10 €" tall 36
+    word by 0,18
+  old: text "20 €" 26 ink bold at 12,-28
+  strike: line -26,-20 50,-38 red 5
+tape-recorder : group "Tape recorder"
+  body: box 180,110 slate round 8 shaded
+  handle: box 120,14 slate-14 round 6 at 0,-64
+  deck: box 96,54 glass round 4 at 0,-14
+  reel: ring 16,6 white at 22,-14 mirror
+  tape: line -22,2 22,2 mahogany 3
+  key: box 20,13 white round 2 x 5 at -48+i*24,36 thick 1.4
+  speaker: oval 15 black+20 at 68,-14 mirror
+    mark mesh: mesh grey 5 1.4
+rice-cooker : group "Rice cooker"
+  body: blob -72,-10! -74,40 -58,62! 58,62! 74,40 72,-10! white shaded
+  lid: blob -74,-10! -64,-44 0,-56 64,-44 74,-10! white-8
+  handle: arc 24,16 180 360 slate 7 at 0,-50
+  panel: box 58,34 slate round 6 at 0,28
+  light: oval 4 red at -16,20
+  light: oval 4 lime at 16,20
+  key: box 40,10 white round 4 at 0,34
+  steam: steam at 40,-58
+water-heater : group "Water heater"
+  tank: box 88,136 white round 30 at 0,-14 shaded
+  dial: oval 14 grey+30 at 0,16
+  hand: line 0,16 8,8 red 3
+  pipe: limb -24,54,8 -24,88,8 blue
+  pipe: limb 24,54,8 24,88,8 red
+  flame: leaf 24,12 flame at 0,-14 turn -90
+  drop: leaf 14,10 red+10 at 24,102 turn 90 blunt
+camera-lens : group "Lens"
+  body: limb -50,0,100 40,0,86 black+14 flat
+    mark ring: line -34+i*22,-60 -34+i*22,60 black+34 5 x 4
+  face: oval 17,43 slate-10 at 42,0
+  glass: oval 13,34 blue at 43,0
+    mark shine: oval 5,12 sky+20 at -2,-12
+  mount: box 12,80 steel at -54,0
+electric-source : group "Power source"
+  battery: group at -44,8
+    body: box 60,96 slate round 6 shaded
+      mark band: box 80,34 amber at 0,-30
+    cap: box 22,10 steel at 0,-53
+    plus: text "+" 34 white bold at 0,16
+  bolt: poly 10,-60 -20,6 0,6 -10,60 24,-14 4,-14 yellow at 44,0 round 2
+electric-car : group "Electric vehicle"
+  @stand
+  body: blob -92,-18! -90,-40 -56,-46 -30,-74! 34,-74! 62,-46 90,-40 94,-18! mint shaded
+  pane: poly -48,-46 -26,-68 0,-68 0,-46 ice
+  pane: poly 6,-46 6,-68 32,-68 52,-46 ice
+  wheel: oval 19 rubber x 2 at -54+i*108,-18
+  hub: oval 9 steel x 2 at -54+i*108,-18
+  bolt: poly 5,-18 -8,3 0,3 -5,18 10,-5 2,-5 yellow at 2,-30 round 1
+  post: box 26,84 white round 4 at 122,-42
+  light: box 16,12 lime at 122,-66
+  cable: line 108,-50 100,-20 92,-28 slate 4
+solar-energy : group "Solar energy"
+  sun: sun at -56,-56 size 1.4
+  panel: poly -40,-10 70,-30 96,50 -20,70 navy edge silver thick 5
+    mark cell: line -60,8+i*20 110,-24+i*20 sky 2.4 x 4
+    mark cell: line -20+i*24,-40 6+i*24,90 sky 2.4 x 5
+  leg: line 38,60 44,92 iron 6
+  bolt: poly 5,-18 -8,3 0,3 -5,18 10,-5 2,-5 yellow at 84,-60 size 1.4
+peach-blossom : group "Peach blossom"
+  twig: limb -80,50,10 -20,10,8 70,-46,4 bark
+  bloom: bloom-petals pink size .46 x 5 at -56+i*30,28-i*20+odd(i)*14
+  bud: oval 7 rose x 3 at 40+i*18,-40+odd(i)*18
+plum-blossom : peach-blossom "Plum blossom"
+  bloom: bloom-petals rose-6 size .44 x 5 at -60+i*26,30-i*18-odd(i)*16
+  snow: oval 13,5 white x 4 at -56+i*32,30-i*21 thick 1.2
+peach-tree : tree "Peach tree"
+  fruit: strewn berry n 12 w 52 h 38 up 142
+    thing color orange+20 r 9 crown 0
+down-jacket : group "Down jacket"
+  arm: limb 42,-44,40 60,6,36 66,50,30 red-6 shaded mirror
+    mark quilt: line 20,-30+i*20 100,-24+i*20 red-24 3 x 5
+  body: blob -26,-62! -52,-48 -50,62! 50,62! 52,-48 26,-62! red shaded
+    mark quilt: line -60,-40+i*20 0,-34+i*20 60,-40+i*20 red-20 3.4 x 6
+  collar: limb -24,-64,20 0,-58,20 24,-64,20 red-10
+  zip: line 0,-54 0,62 silver 4
+  feather: leaf 24,9 white x 3 at -84+i*82,-60+odd(i)*-22 turn -50+i*30
+outerwear : group "Outerwear"
+  coat: group at -44,0
+    arm: limb 26,-46,20 38,0,18 40,40,16 navy shaded mirror
+    body: blob -14,-62! -30,-50 -34,76! 34,76! 30,-50 14,-62! navy shaded
+    lapel: poly 0,-20 16,-60 26,-40 navy+16 mirror
+    button: oval 3 gold x 3 at 0,-6+i*18
+  jacket: down-jacket size .66 at 54,16
+sea-floor : scene "Seabed"
+  air water-6  earth sand  horizon 48
+  weed: leaf 60,11 leaf bend .16 x 5 at -92+i*10,62 turn -110+i*10
+  coral: group at 70,60
+    limb 0,0,12 0,-24,10 (i-1)*22,-48,7 rose x 3
+  fish: herring x 3 at -30+i*44,-40+odd(i)*36 size 0.296
+  star: star 13 5 .5 orange at 6,76
+  shell: sector 9 180 180 pink at -34,84
+  ray: poly -60+i*50,-110 -40+i*50,-110 -70+i*56,60 -110+i*56,60 white fade .01 edge none x 3
+disaster-area : scene "Disaster area"
+  earth earth-4  horizon 26
+  house: building at -50,52 size .7 turn -10
+  crack: line -16,-18 -6,-4 -14,8 -2,22 ink 4 at -46,18
+  crack: blob -120,84 -50,72 0,88 60,74 120,88 60,94 -10,98 -60,86 black+16
+  rubble: poly -10,6 -6,-8 6,-6 10,6 brick x 8 at 20+mod(i;4)*20,56-floor(i/4)*11 turn i*30
+  tent: poly 0,-34 34,8 -34,8 white at 72,34 round 2 under rubble
+    mark cross: box 6,18 red at 0,-6
+    mark cross: box 18,6 red at 0,-6
+mountain-area : scene "Mountain region"
+  hill: mountain at -60,40 size 1.2 under ground
+  hill: mountain slate+10 at 60,40 size 1.3 under ground
+  hill: mountain slate-6 at 0,40 size 1.05 under ground
+  tree: conifer x 6 at -96+i*38,62+odd(i)*14 size .28
+  house: building at 20,88 size .4 wall oak
+sleeping-berth : group "Sleeping berth"
+  wall: box 200,180 sand round 8
+  window: box 50,56 sky round 6 at 0,-40 edge steel thick 5
+  bunk: group x 2 at -58+i*116,-24
+    bed: box 78,12 steel round 3
+    mat: box 74,12 white round 4 at 0,-11
+    pillow: box 20,12 sky round 5 at -24+i*48,-20
+  bunk: group x 2 at -58+i*116,56
+    bed: box 78,12 steel round 3
+    mat: box 74,14 blue round 4 at 0,-12
+    pillow: box 20,12 white round 5 at -24+i*48,-22
+  ladder: line -8,-80 -8,84 steel-14 4 x 2 step 16,0
+  rung: line -8,-60+i*24 8,-60+i*24 steel-14 4 x 6
+office-block : building "Office building"
+  wide 130  high 150  floors 6  bays 5  wall steel  frames slate  rise 0
+  roof: box 138,8 slate at 0,-152
+  sign: box 40,10 navy at 0,-34 round 2
+heart-disease : group "Heart disease"
+  heart: heart at 0,2.7 size 5.7
+  crack: line 6,-22 -8,-6 8,10 -4,34 white 6
+  pulse: line -96,64! -40,64! -26,40! -8,88! 8,50! 16,64! 96,64! ink 4
+explosive : group "Explosive"
+  stick: box 26,100 red round 3 x 3 at -28+i*28,16
+  band: box 92,12 black x 2 at 0,-6+i*46
+  fuse: line 0,-34 10,-56 34,-60 40,-76 oak 5
+  spark: star 20 8 .4 yellow at 42,-84
+daily-things : group "Everyday items"
+  soap: box 60,34 pink round 14 at -50,44 shaded
+  brush: group at 20,-14 turn 30
+    handle: limb 0,60,8 0,-40,8 teal
+    hair: box 18,26 white at 8,-34
+  towel: blob -90,-56! -34,-56! -34,8 -62,14 -90,8 sky shaded
+    mark strip: box 80,7 white at -60,-8
+  roll: group at 66,44
+    body: box 44,40 white
+    top: oval 22,9 white-4 at 0,-20
+    core: oval 8,3.4 card at 0,-20
+hanging-tap : group "Tap water"
+  tap: group at -8,-30
+    pipe: limb -80,0,22 0,0,24 26,4,22 32,24,20 chrome flat
+    stem: box 12,20 chrome-10 at -10,-20
+    grip: box 48,12 chrome round 6 at -10,-34
+  stream: limb 24,-4,12 24,40,14 water
+  glass: glass water full 60 size .7 at 24,84
+smile-face : group "Smiling face"
+  face: oval 78 yellow shaded
+  eye: oval 8,12 black at 27,-18 mirror
+  smile: arc 44,38 160 20 black 7 at 0,6
+  cheek: oval 11,7 orange fade .36 at 50,14 mirror edge none
+# ---- people together, the rest
+yin-yang : group "Taoism"
+  disc: oval 80 white
+    mark half: box 100,200 black at 50,0
+    mark top: oval 40 black at 0,40
+    mark low: oval 40 white at 0,-40
+    mark dot: oval 12 black at 0,-40
+    mark dot: oval 12 white at 0,40
+father-daughter : father "Father and daughter"
+father-son : father "Father and son"
+  man: man skin skin5 hairs hair_black cloth amber at -20,0
+    arm-r raise 18 bend 0
+  child: boy skin skin5 hairs hair_black cloth teal at 64,0 size .62
+    arm-l raise 104 bend 0
+mother-daughter : father "Mother and daughter"
+  man: woman skin skin2 hairs hair_red cloth leaf at -20,0
+    arm-r raise 18 bend 0
+  child: girl skin skin2 hairs hair_red at 64,0 size .62
+    arm-l raise 104 bend 0
+mother-child : mother "Mother and child"
+  skin skin4  hairs hair_black  cloth rose
+state-flag : group "National flag"
+  flag: pole-flag teal white purple at -34,90 w 100
+  ball: oval 5 gold at -34,-106
+national-day : group "National holiday"
+  flag: pole-flag teal white purple at -40,90 w 84
+  burst: line 14,0 30,0 mix(amber;rose;odd(i)) 4 x 12 at 74,40 turn i*30
+  burst2: line 9,0 18,0 mix(teal;red;odd(i)) 4 x 12 at 74,40 turn i*30+15
+  burst: line 10,0 22,0 mix(amber;teal;odd(i)) 4 x 10 at 40,76 turn i*36
+oral-exam : group "Oral exam"
+  desk: box 200,40 oak at 0,70
+  top: box 212,8 oak-10 at 0,48
+  him: person-side skin skin4 cloth navy hairs hair_black at -62,96 size .86 behind
+    arm-near raise 70 bend 40
+  her: person-side skin skin2 cloth amber hairs hair_brown at 62,96 size .86 flip behind
+    arm-near raise 40 bend 60
+  question: group at -26,-92
+    bubble: blob -18,-16 18,-16 18,10 0,12 -10,22! -12,11 -18,8 white
+    sign: text "?" 22 ink bold at 0,-3
+  tell: group at 26,-92
+    bubble: blob 18,-16 -18,-16 -18,10 0,12 10,22! 12,11 18,8 white
+    dot: oval 2.6 ink x 3 at -8+i*8,-3
+  sheet: box 30,5 paper at -20,41
+aluminium : group "Aluminium"
+  roll: group at -20,10
+    foil: poly -50,0 60,0 84,60 -30,60 silver+10
+      mark crease: line -30+i*24,4 -16+i*24,60 silver-14 2 x 5
+    tube: box 124,30 silver round 14 shaded
+    core: oval 6,12 card at 62,0
+  can: group at 60,-46
+    body: box 38,62 silver round 6 shaded
+      mark band: box 50,24 sky
+    top: oval 17,5 silver-14 at 0,-31
+  sign: text "Al" 34 ink bold at -60,-50
+calcium : group "Calcium"
+  milk: glass white full 80 at -52,56
+  bone: bone at 9.4,53 turn -40 size 1.5
+  sign: text "Ca" 40 ink bold at 40,-54
+urine-sample : group "Urine sample"
+  cup: poly 44,-40 34,50 both glass+24 round 4
+    mark fill: box 120,60 yellow+20 at 0,26
+    mark line: line 14,-20+i*14 34,-20+i*14 slate 2 x 5
+  lid: box 100,18 amber round 4 at 0,-50
+  label: box 50,28 white round 2 at -8,12
+    mark line: line -18,-6+i*7 18,-6+i*7 ink+20 2 x 3
+string-guitar : guitar "String"
+  @show string
+  string color gold wide 1.6
+both-hands : group "Both hands"
+  left: hand-big at -46,30
+  right: hand-big at 46,30 size -1,1
+reading-room : room "Reading room"
+  paint moss+34
+  shelf: bookshelf at -74,40 size 1.1
+  shelf: bookshelf at 74,40 size 1.1
+  reader: person skin skin5 cloth amber hairs hair_black at -44,106 size .62
+  reader: person skin skin2 cloth teal hairs hair_red at 44,106 size .62
+    hair: hair-long hairs
+  table: box 210,34 oak at 0,84
+  top: box 220,7 oak-12 at 0,66
+  book: book-open x 2 at -44+i*88,72 size 0.267
+air-ticket : group "Air ticket"
+  card: box 188,92 white round 8 turn -6
+    mark band: box 200,26 blue at 0,-36
+    mark stub: line 46,-50 46,50 grey 3
+    mark line: line -80,12+i*14 -20,12+i*14 ink+20 3 x 2
+    mark bar: line 58+i*6,0 58+i*6,30 ink 3 x 5
+  plane: group at 0,-2 turn 60
+    body: limb 0,-26,4 0,-10,9 0,24,4 sky
+    wing: poly 0,-6 30,12 30,17 0,7 sky mirror
+    tail: poly 0,16 12,24 12,28 0,24 sky mirror
+motor-show : group "Motor show"
+  light: poly -6,-96 6,-96 70,40 -70,40 yellow+30 fade .25 edge none x 2 at -40+i*80,0
+  stand: oval 100,20 slate at 0,62
+  stand: oval 100,20 grey+30 at 0,54
+  car: group at 0,54
+    body: blob -84,-16! -80,-32 -44,-40 -18,-60! 26,-60! 52,-38 82,-30 86,-16! red shaded
+    pane: poly -34,-40 -14,-55 4,-55 4,-40 ice
+    pane: poly 10,-40 10,-55 24,-55 42,-40 ice
+    wheel: oval 17 rubber x 2 at -48+i*98,-14
+    hub: oval 9 silver x 2 at -48+i*98,-14
+folk-song : group "Folk song"
+  @stand
+  her: person skin skin2 cloth white lower crimson hairs hair_blond at -20,0
+    hair: hair-long hairs
+    legs: skirt crimson len 66
+    over: vest crimson band gold
+    arm-l raise 44 bend 96
+    arm-r raise 60 bend -40
+    head.gape: oval 4.4,5 wine at 0,-9.5
+  note: music-note violet n 2 at 52,-150
+  note: music-note teal n 1 at 74,-104
+tv-series : group "TV series"
+  tv: box 180,112 black round 6 at 0,-16
+  screen: box 164,96 navy at 0,-16
+    mark light: oval 60,40 rose fade .16
+  him: head skin4 at -34,18 size 1.2
+  man-hair: hair-short hair_black at -34,18 size 1.2
+  her: head skin1 at 34,18 size 1.2
+  woman-hair: hair-bob hair_red at 34,18 size 1.2
+  foot: box 60,8 black at 0,52
+  part: group x 4 at -54+i*36,76
+    box: box 28,22 mix(amber;sky;i/3) round 3
+    play: poly -4,-6 6,0 -4,6 white
+evolution : group "Evolution"
+  fish: herring at -85,21 size 0.395
+  newt: lizard leaf at -30,24 size .3
+  ape: group at 22,14
+    leg: limb -8,10,12 0,20,11 -4,32,9 brown-10
+    body: limb -8,8,22 4,-10,24 brown
+    arm: limb 6,-12,10 16,8,9 14,30,8 brown
+    head: oval 11 brown at 14,-26
+    face: oval 7,8 tan at 18,-24
+    eye: eye 1.6 at 19,-27
+  man: person skin skin3 cloth amber at 74,48 size .52
+  arrow: line -96,68 70,68 ink 4
+  tip: poly 66,58 86,68 66,78 ink
+traffic-police : police-officer "Traffic police officer"
+  arm-l raise 90 bend 0
+  arm-r: arm-up held stop-disc
+  over: vest lime
+stop-disc : group
+  stick: limb 0,12,5 0,-20,5 white
+  disc: oval 18 red at 0,-36
+    mark ring: ring 15,12 white
+teacher-pupils : group "Teacher and pupils"
+  @stand
+  board: box 210,96 forest at 0,-126 edge oak thick 7
+    mark sum: text "2 + 3 = 5" 26 white at 26,-14
+  teacher: person skin skin4 cloth crimson lower navy hairs hair_black at -62,0 size .9
+    hair: hair-bun hairs
+    arm-r raise 120 bend 0
+  child: girl at 8,0 size .56
+  child: boy skin skin5 hairs hair_black at 46,0 size .56
+  child: girl skin skin1 cloth teal at 84,0 size .56
+internet-cafe : room "Internet café"
+  paint lilac+10
+  sign: text "@" 48 ink bold at 0,-62
+  screen: group x 3 at -74+i*74,2 size 1.15
+    case: box 54,40 black round 3
+    pane: box 46,32 sky
+    foot: box 16,10 black at 0,24
+  desk: box 230,8 oak at 0,36
+  leg: box 8,58 oak-14 x 4 at -111+i*74,69
+  user: group x 2 at -74+i*148,84
+    hair: hair-short mix(hair_red;hair_black;i) at 0,-30 size 1.15
+    head: oval 21,24 mix(hair_red;hair_black;i) at 0,-56
+    neck: box 13,16 mix(skin2;skin5;i) at 0,-30
+    back: blob 10,-26! 32,-16 36,30! both mix(amber;teal;i)
+    chair: box 58,46 navy round 8 at 0,16
+  cup: cup-far at 40,30 size 1.2
+gender : group "Sex, gender"
+  @stand
+  him: person skin skin4 cloth blue hairs hair_black at -34,0
+  her: person skin skin2 cloth rose lower violet hairs hair_brown at 34,0
+    hair: hair-long hairs
+    legs: skirt violet
+  sign: male-female at -34,-222
+  sign: male-female rose male 0 at 34,-236

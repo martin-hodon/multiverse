@@ -1,0 +1,223 @@
+# TIME: the clock, the day, the week, the months, the year
+
+# ---- the clock
+clock-time : clock-hours "Time" hour 10 minute 10
+second : stop-watch "Second"
+  hour-hand: none
+  minute-hand: none
+  slice: sector 48 6 -90 red edge none
+  sweep: line 0,10 0,-48 red 2.6 turn 6 under pin
+minute : clock-hours "Minute" hour 12 minute 1 begin 0 hours .2
+hour : clock-hours "Hour" hour 1 begin 0 hours 1
+quarter-hour : clock-hours "Quarter of an hour" hour 12 minute 15 begin 0 hours 3
+noon : sun-hill "Noon" up 1 x_ 0 hour 12
+midnight : night-scene "Midnight"
+  clock: clock-hours hour 12 at 0,4 size 1.1
+time-span : clock-hours "Time span" hour 9 begin 9 hours 5
+point-in-time : group "Point in time"
+  line: arrow navy len 180 w 6 at -90,20
+  tick: line 0,12 0,28 navy 3 x 6 at -76+i*28,0
+  dot: oval 9 red at 8,20
+  arrow: arrow len 46 w 8 at 8,-42 turn 90
+  clock: clock-hours hour 3 at 8,-78 size .5
+local-time : group "Local time"
+  globe: globe-lines size 1.5
+  clock: clock-hours hour 7 at -62,-52 size .5
+  clock: clock-hours hour 1 at 2,58 size .5
+  clock: clock-hours hour 9 minute 30 at 66,-40 size .5
+clock-change : group "Clock change"
+  clock: clock-hours hour 2
+  ghost: limb 0,0 0,-25 red 5.4 turn 90 on clock
+  ring: arc 72 34 -34 red 6
+  tip: poly 72,14 60,-4 84,-4 red turn 0
+  figure: text "+1" 30 red bold at 100,-22
+frequency : group "Frequency"
+  axis: line -90,0 90,0 grey 3
+  slow: line -90,-40 -68,-66 -45,-40 -22,-14 0,-40 22,-66 45,-40 68,-14 90,-40 navy 5
+  fast: line 0,40 7,16 15,40 22,64 30,40 red 5 x 6 at -90+i*30,0
+interval : group "Interval"
+  line: line -90,10 90,10 navy 4
+  dot: oval 11 navy at -56,10
+  dot: oval 11 navy at 56,10
+  rule: rule-line red len 88 at 0,-18
+pause : group "Break"
+  disc: oval 60 blue
+  bar: box 16,58 white round 3 at 16,0 mirror edge none
+half-time : group "Half-time"
+  field: box 180,112 grass round 3
+  mark stripe: stripes grass-7 5
+  mark half: line 0,-60 0,60 white 3
+  mark ring: arc 20 360 0 white 3
+  clock: stop-watch hour 12 minute 45 slice red size .7 at 0,-10
+cycle : group "Cycle"
+  arrow: arc 60 84 -84+i*120 leaf 14 x 3
+  tip: poly 0,-20 24,0 0,20 leaf turn i*120+4 x 3 at 60*cos(i*120+0),60*sin(i*120+0) size .8
+infinity : group "The infinity sign"
+  loop: arc 30 270 45 navy 13 at -42.4,0
+  loop: arc 30 270 -135 navy 13 at 42.4,0
+  cross: line -21.2,-21.2 21.2,21.2 navy 13
+  cross: line -21.2,21.2 21.2,-21.2 navy 13
+deadline : calendar-leaf "Deadline"
+  ring-spot: oval 11 none edge red thick 5 at 14,18
+  bell: bell-far gold at 60,50 size .9
+appointment : calendar-leaf "Appointment"
+  spot: box 13,13 red round 2 at 14,0
+  clock: clock-hours hour 3 at 54,54 size .55
+
+# ---- the day
+day : sun-hill "Day" up .85 x_ 40 hour 1
+night : night-scene "Night"
+  house: cabin pane sun at -50,70 size .6
+  tree: tree-fir conifer-14 x 3 at 30+i*30,60+odd(i)*10 size 1.2
+times-of-day : view "Time of day"
+  frame: box 240,150 day round 16
+  part: box 60,150 dawn at -90,0 edge none
+  part: box 60,150 dusk at 30,0 edge none
+  part: box 60,150 night at 90,0 edge none
+  sun: sun at -90,20 size .7
+  sun: sun at -30,-34 size .9
+  sun: sun orange at 30,24 size .7
+  moon: moon-ball lit .25 at 90,-30 size .45
+  ground: box 240,40 grass-6 at 0,56
+early-morning : sun-hill "Early morning" up .02 x_ -40 hour 5
+  air navy+30
+  star: star 5 5 .42 white x 3 at 20+i*34,-78+odd(i)*16 edge none
+morning : sun-hill "Morning" up .25 x_ -70 hour 7
+  air dawn+6
+mid-morning : sun-hill "Mid-morning" up .65 x_ -50 hour 10
+afternoon : sun-hill "Afternoon" up .6 x_ 56 hour 4
+evening : sun-hill "Evening" up .12 x_ 74 hour 7 disc_c orange
+  air dusk
+end-of-work : group "End of the working day"
+  door: box 80,140 white at -44,-10
+  way: box 64,130 dusk+16 at -44,-6
+  sun: half-sun orange at -44,37 size .42
+  ground: box 64,24 meadow at -44,48 thick 1.6
+  person: person at 14,66 size .78 cloth teal skin skin3
+    bag: box 40,30 leather round 4 at 34,-58 behind
+  clock: clock-hours hour 5 at 66,-70 size .5
+
+# ---- the week: Monday first
+week : week-strip "Week" 1 7
+weekday : week-strip "Weekday" 1 5
+weekend : week-strip "Weekend" 6 2
+monday : week-strip "Monday" 1
+tuesday : week-strip "Tuesday" 2
+wednesday : week-strip "Wednesday" 3
+thursday : week-strip "Thursday" 4
+friday : week-strip "Friday" 5
+saturday : week-strip "Saturday" 6
+sunday : week-strip "Sunday" 7
+previous-day : week-strip "Previous day" 3
+  now: box 27,34 none edge navy thick 4 at 0,4
+  arrow: arrow len 30 w 6 at 0,52 turn 180
+next-day : week-strip "Next day" 5
+  now: box 27,34 none edge navy thick 4 at 0,4
+  arrow: arrow len 30 w 6 at 0,52
+previous-week : calendar-leaf "Previous week"
+  mark row: box 104,15 red fade .36 at 0,0 on sheet
+  now: box 104,16 none edge navy thick 4 at 0,18
+  arrow: arrow len 24 w 6 at 66,20 turn -90
+date : calendar-leaf "Date"
+  spot: oval 11 none edge red thick 4 at 0,18
+  figure: text "24" 16 white bold at 0,-40.5
+ten-days : calendar-leaf "Ten days"
+  spot: box 12,12 red round 2 x 10 at -42+mod(i;7)*14,-18+floor(i/7)*18 edge none
+
+# ---- the months, by their number and what they bring
+month : calendar-leaf "Month"
+january : month-leaf "January" "1"
+  thing: snowman at 0,64 size .85
+february : month-leaf "February" "2" violet lilac+20
+  thing: carnival-half-mask at 0,22
+march : month-leaf "March" "3" green meadow+24
+  thing: crocus-far x 3 at -30+i*30,62 size 2.2
+april : month-leaf "April" "4" teal rain_cloud+24
+  thing: group at 0,0
+    umbrella: umbrella red at 0,44 size 0.491
+    drop: waterdrop x 6 at -44+i*18,-8-odd(i)*8 size .32
+may : month-leaf "May" "5" pink day
+  thing: tree-round pink+10 at 0,66 size 1.35
+june : month-leaf "June" "6" red meadow+20
+  thing: strawberry-red at 0,25 size 1.4
+july : month-leaf "July" "7" orange sky+10
+  thing: sun at 0,22 size 1.3
+august : month-leaf "August" "8" amber sky
+  thing: group at 0,0
+    sea: box 114,34 sea at 0,30 edge none
+    sand: box 112,24 sand at 0,56 edge none
+    parasol: umbrella red at 4,39 size 0.511
+september : month-leaf "September" "9" crimson cream
+  thing: food/fruit/apple at 0,29 size 0.625
+october : month-leaf "October" "10" orange-10 dawn
+  thing: pumpkin at 0,28 size 0.456
+november : month-leaf "November" "11" grey fog
+  thing: group at 0,0
+    tree: tree-bare at 0,66 size 1.15
+    leaf: leaf 12,7 autumn x 4 at -44+i*24,56-odd(i)*16 turn i*60 thick 1.2
+december : month-leaf "December" "12" forest night+20
+  thing: christmas-tree at 0,64 size 0.439
+previous-month : group "Previous month"
+  leaf: calendar-leaf size .7 fade .6 at 46,14
+  leaf: calendar-leaf size .8 at -40,-6
+  arrow: arrow len 60 w 8 at 40,76 turn 180
+
+# ---- the year
+year : year-ring "Year" far 12
+half-year : year-ring "Half-year" far 6
+quarter-year : year-ring "Quarter of a year" far 3
+solstice : group "Solstice"
+  @note the longest day and the shortest: the sun's highest and lowest way over the sky
+  ground: box 210,14 grass at 0,60
+  high: arc 90,116 180 180 sun-10 5 at 0,53
+  low: arc 60,34 180 180 sky-10 5 at 0,53
+  sun: sun at 0,-63 size .9
+  sun: sun straw at 0,19 size .6
+equinox : group "Equinox"
+  @note day and night are of one length
+  day: sector 70 180 180 day
+  night: sector 70 180 0 night
+  sun: sun at 0,-34 size .9
+  moon: moon-ball lit .25 at 0,34 size .4
+new-year : night-scene "Turn of the year"
+  no moon star
+  burst: burst red at -62,-46 size 0.678
+  burst: burst sun at 58,-56 size 0.813
+  burst: burst lime at 0,-20 size 0.475
+  clock: clock-hours hour 12 at 0,54 size .75
+year-start : calendar-leaf "Start of the year"
+  spot: box 13,13 red round 2 at -42,-18
+  figure: text "1. 1." 16 white bold at 0,-40.5
+year-end : calendar-leaf "End of the year"
+  spot: box 13,13 red round 2 at 42,36
+  figure: text "31. 12." 16 white bold at 0,-40.5
+leap-year : calendar-leaf "Leap year"
+  spot: box 13,13 red round 2 at 42,36
+  figure: text "29. 2." 16 white bold at 0,-40.5
+century : group "Century"
+  ring: oval 66 gold
+  dial: oval 54 paper
+  figure: text "100" 44 navy bold
+decade : group "Decade"
+  ring: oval 66 silver
+  dial: oval 54 paper
+  figure: text "10" 54 navy bold
+millennium : group "Millennium"
+  ring: oval 66 bronze
+  dial: oval 54 paper
+  figure: text "1000" 36 navy bold
+prehistory : cave-wall "Prehistory"
+  beast: mammoth rust at -22,-12.6 size 0.623
+  hunter: line 0,0 0,-26 soil 4 x 2 at 62+i*20,34
+  head: oval 5 soil x 2 at 62+i*20,2 edge none
+  spear: line -14,-10 12,-22 soil 2.6 x 2 at 62+i*20,30
+  leg: line 0,0 -6,16 soil 3 x 2 at 62+i*20,34
+  leg: line 0,0 6,16 soil 3 x 2 at 62+i*20,34
+  hand: hand-print at -82,-52
+antiquity : group "Antiquity"
+  step: box 190,12 marble at 0,70
+  step: box 174,12 marble at 0,58
+  column: column len 74 x 5 at -66+i*33,52
+  beam: box 164,14 marble at 0,-28
+  roof: poly 0,-74 92,-35 both marble
+  mark inner: poly 0,-62 60,-41 both marble-14

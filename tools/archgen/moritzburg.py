@@ -17,14 +17,16 @@
 # the princely gallery; the apartments in the ranges and wings (the Federzimmer in the west wing), round rooms in the
 # towers; two dog-leg stairs where the light wells are. Room walls where the plans' halls and the windows' axes put them.
 import os, sys, json, math
+from kit import parts_build, write_json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shapes import bell_y_at
 from historicism import comp, flight
 from statuary import statue, capped
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n); return n
+parts, build, add = parts_build()
 r4 = lambda v: round(v, 4)
+from geom import wall_line
+from stairs import dogleg as dogleg_part
 Q, PI = math.pi / 2, math.pi
 
 # ---- THE LEVELS
@@ -343,13 +345,13 @@ add("tower passages", {"type": "interior", "plan": {"rect": [1.6, 2.2]}, "height
 # ---- THE INSIDE
 def iwall(name, a, b, doors, about=None, y0=TT, tiers=HS, t=IT):
     """an inner wall from a to b (x, z), its middle on the line: `doors` [(distance from a, storeys, width)]"""
-    L = math.dist(a, b); dx, dz = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+    L, mx, mz, yaw = wall_line(a, b, t)
     ts = []
     for j, h in enumerate(tiers):
         ops = [DOOR(d - L / 2, w, 2.9 if w > 1.5 else 2.6) for d, js, w in doors if j in js]
         ts.append({"h": h, "openings": ops} if j < len(tiers) - 1 else {"openings": ops})
     d = {"type": "wall", "width": r4(L), "height": r4(sum(tiers)), "thickness": t, "tiers": ts, "glass": False,
-         "at": [[r4((a[0] + b[0]) / 2 - t / 2 * dz), y0, r4((a[1] + b[1]) / 2 + t / 2 * dx), r4(math.atan2(-dz, dx))]]}   # (a wall's `at` is its face: its middle on the line)
+         "at": [[r4(mx), y0, r4(mz), r4(yaw)]]}   # (a wall's `at` is its face: its middle on the line)
     if about: d["_about"] = about
     return add(name, d)
 ALL, NO2 = (0, 1, 2, 3), (0, 1, 3)
@@ -406,10 +408,8 @@ add("chapel gallery balustrade", {"type": "wall", "width": r4(CZ1 - CZ0 - 2 * T)
 def dogleg(name, x0, z0, W, run, gap, about):
     for k in range(3):
         n = {0: 30, 1: 34, 2: 28}[k]
-        add(f"{name} {k + 1}", {"type": "staircase", "rise": r4(HS[k] / n), "run": run, "soffit": 0.3, "flight": n // 2, "width": W,
-                                "landing": {"depth": 2.0, "width": r4(2 * W + gap), "shift": r4(-(W / 2 + gap / 2)),
-                                            "then": [{"from": "back", "at": r4(-(W / 2 + gap / 2)), "flight": n // 2, "width": W, "landing": {"depth": 1.0, "width": W}}]},
-                                "at": [[x0, LV[k], z0, Q]], "_about": about if k == 0 else f"the {['', 'second', 'third'][k]} storey's"})
+        add(f"{name} {k + 1}", {**dogleg_part(r4(HS[k] / n), run, n // 2, W, gap, 2.0, -(W / 2 + gap / 2), [x0, LV[k], z0, Q]),
+                                "_about": about if k == 0 else f"the {['', 'second', 'third'][k]} storey's"})
 dogleg("great stair", 13.1, 3.4, 2.4, 0.3, 0.4, "the great stair in the east light well's place: up the hall toward the north, a landing, back up beside itself -- every storey")
 dogleg("west stair", -10.95, 3.4, 1.9, 0.28, 0.3, "the west stair, in the west light well's place")
 
@@ -718,7 +718,7 @@ doc = {"name": "Schloss Moritzburg",
        "site": {"origin": True},
        "_moat": MOAT,
        "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/moritzburg.json"), "w").write(json.dumps(doc, indent=1) + "\n")
+write_json("assets/architecture/moritzburg.json", doc)
 
 # ---- THE FINISH
 TOWER_PARTS = [f"tower {k}" for k in TOWERS]
@@ -790,7 +790,7 @@ fin = {"name": "Schloss Moritzburg", "building": "architecture/moritzburg",
            {"surface": "wall", "pattern": "stone/plaster", "palette": "plaster-ochre", "_about": "the ochre walls"},
            {"surface": "ceiling", "side": "in", "pattern": "stone/plaster", "palette": "plaster-white", "_about": "the ceilings (2026-12-01: no rule took them -- finishcheck --bare)"},
            {"pattern": "stone/plaster", "palette": "plaster-ochre", "_about": "what no rule above took: the walls' tops and the towers' floor edges, the ochre's"}]}
-open(os.path.join(ROOT, "assets/finishes/moritzburg.json"), "w").write(json.dumps(fin, indent=1) + "\n")
+write_json("assets/finishes/moritzburg.json", fin)
 
 if __name__ == "__main__":
     nst = sum(1 for v in parts.values() if v.get("role") == "statue")

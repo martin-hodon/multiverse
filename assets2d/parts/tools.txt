@@ -1,0 +1,307 @@
+# TOOLS, ARMS AND MACHINES: what is held to work or to fight, and the parts machines are built of. A thing `held` has the hand at its origin.
+
+timber : limb                                        # a squared beam from point to point
+  color oak  flat  wide 11
+haft : group                                         # a wooden handle, up from the grip
+  with wood oak, len 44, w 5
+  haft: limb 0,12,w 0,0-len,w*.85 wood+14 shaded 13
+hammer : haft
+  with metal steel
+  head: blob -12,-6! 3,-7! 7,-6 19,-1 8,3 3,5! -12,5! metal at 0,0-len shaded
+mallet : haft
+  head: box 30,17 wood-14 round 2 at 0,0-len
+axe : haft
+  with metal steel
+  head: blob -6,-7! 4,-6! 20,-13! 22,0 20,13! 4,5! -6,6! metal at 0,3-len
+    mark limb 20,-14 22,0 20,14 metal+60 6
+spanner : group
+  with metal steel, len 34
+  shaft: limb 0,16 0,0-len metal 6
+  jaw: sector 10 260 -40 inner 4 metal at 0,0-len
+screwdriver : group
+  with grip red
+  blade: limb 0,-8,3 0,-34,3 0,-38,5 steel flat
+  grip: limb 0,14,9 0,-8,7 grip
+broom : group
+  stick: limb 0,-46 0,68 oak 4.5
+  brush: poly -14,92 -9,68 9,68 14,92 straw
+    mark stripes straw-25 6
+anvil-block : group                                  # an anvil on its log, standing on the origin
+  log: box 40,34 bark at 0,-17
+    mark planks bark-25 5
+  anvil: blob -24,-60! 20,-60! 40,-58 20,-48 12,-44 14,-33! -16,-33! -12,-44 -24,-50! iron shaded
+glass-pipe : group                                   # a glassblower's pipe, the hot glass at its end
+  pipe: limb 0,-44 0,44 iron 4
+  glass: blob 0,40 12,52 14,66 0,76 both flame shaded 12
+  glow: oval 6,8 lemon at -3,60 edge none
+horseshoe-tongs : group                              # tongs with a hot iron in them
+  jaw: line 2,14 -2,-12 3,-34 iron 3 mirror
+  iron: box 12,18 flame at 0,-44 round 2
+pick-tool : haft
+  head: blob -30,10 -14,-3 0,-7 14,-3 30,10! 14,4 0,2 -14,4 iron at 0,0-len
+fork-hay : group                                     # a hayfork standing on the ground beside the hand
+  stick: limb 0,90 0,-46 oak 4.5
+  tines: line -10,-78 -10,-54 0,-46 10,-54 10,-78 iron 3.4
+  tine: line 0,-46 0,-78 iron 3.4
+haft-d : haft                                        # a D grip at its foot: spade, fork
+  len 74  w 8
+  loop: limb 0,9,8 -13,20,8 -15,38,8 wood+6 mirror
+  grip: limb -17,39 17,39 wood+10 9
+  socket: poly 4,-24 6,0 both iron at 0,-len+20
+hand-tool : group                                    # a short grip below, the steel above it: chisel, file, trowel
+  with grip oak, metal steel, hold 54, w 17
+  turn 40
+  shank: limb 0,4 0,-50 metal 7
+  grip: blob w*.34,-4! w*.5,8 w*.4,hold*.5 w*.52,hold-4 w*.3,hold both grip shaded 12
+  ferrule: box w*.8,9 metal-14 at 0,-4
+crossed : group                                      # two levers crossed at a pivot: `jaw` above, the grips below
+  with metal steel, grip red, len 74, spread 22, w 14
+  turn 40
+  grip: limb 5,10,w*.6 spread,len*.5,w spread*1.1,len,w*.9 grip mirror
+  jaw: none mirror
+  pivot: oval 6.5 metal-16
+    slot: line -3,-3 3,3 metal-45 1.6
+thread : group                                       # a mark: the turns of a screw across it
+  with color steel-30, n 9, bold 2
+  line left-4,top+(i+.6)*height/n right+4,top+(i+.1)*height/n color bold x n
+screw-shape : group                                  # a wood screw, point up
+  with color brass
+  shaft: poly 11,58 11,30 9,-60 0,-90 both color shaded 14
+  turn-line: limb -15,4 15,-4 color+8 6 x 9 at 0,22-i*12 size 1-i*.06
+  head: poly 26,76 11,54 both color shaded 14
+  slot: poly -5,78 -5,68 5,68 5,78 color-45
+pole-arm : staff                                     # a shaft at a slant with a `head` at its tip and an iron foot
+  up 96  down 84  wide 7
+  turn 42
+  shoe: limb 0,72 0,86 iron 8 flat
+  collar: box 11,16 iron at 0,-88 round 2
+flintlock : group                                    # a gun with its lock, its muzzle to the right: `len` the barrel, `w` its width
+  with wood walnut, metal iron, trim brass, len 120, w 9
+  butt: none
+  stock: poly -22,-6 len*.86,-6 len*.86,4 18,8 -22,12 wood round 2
+  barrel: box len,w metal at len/2-8,-7
+  muzzle: none at len-8,-7
+  band: box 7,w+11 trim x 2 step len*.3,0 at len*.42,-3
+  guard: arc 13,10 180 0 trim 4 at 2,10
+  trigger: line 2,10 0,17 metal 3
+  plate: blob -20,-3 -4,-9 20,-7 24,1 4,6 -16,5 steel
+  cock: limb -8,-2,6 -15,-12,6 -8,-22,5 -1,-18,4 steel
+  frizzen: limb 8,-6,6 14,-10,5 10,-21,5 steel
+round-board : group                                 # a round shield from the front, 160 wide: rim, face, boss
+  with color blue, rim_c steel, boss_c steel, wide 8
+  rim: oval 80 rim_c
+  face: oval 80-wide*1.4 color shine
+  rivet: oval 2.6 rim_c+30 around 12 by 80-wide*.7,0 thick 1
+  boss: group if boss_c
+    ring: oval 24 boss_c-10
+    dome: oval 16 boss_c+6 shine
+stirrup-iron : group                                 # its tread on the origin, 130 high
+  eye: box 32,20 steel round 4 at 0,-118
+  slot: box 20,8 black at 0,-120 round 2
+  arch: limb 60,-14,13 58,-54,13 36,-88,14 12,-112,16 steel mirror
+  tread: box 138,20 steel round 5 at 0,-10
+  pad: box 118,10 black at 0,-18 round 2
+steel-tool : hand-tool                               # kitchen tools: the grip with a hole at its end
+  hold 78  w 15  metal steel-2
+  shank 0,4 0,-60
+  hole: oval 2.6 white at 0,68 thick 1.4
+sword : group                                        # its grip at the origin, the point up; `w` half the blade's width, `taper` its point, `cross` the guard, `hold` the grip
+  with metal steel, hilt brass, grip leather, len 62, w 3.6, taper 8, cross 21, hold 13
+  blade: poly 0,-len w,-len+taper w,-6 both metal
+  mark light: poly w*-2,-len-5 0,-len-5 0,0 w*-2,0 metal+45 on blade
+  ridge: line 0,-len+8 0,-8 metal-25 1.2
+  guard: box cross,4.5 hilt at 0,-6 round 2
+  handle: limb 0,-4 0,hold-4 grip wide max(4.6;w*1.28)
+  pommel: oval 3.6 hilt at 0,hold-2
+sword-curved : sword                                 # a blade with one edge, its point swept back by `bend`
+  with bend 14
+  blade: blob -w,-6! bend*.06-w*1.05,-len*.35 bend*.36-w,-len*.7 bend,-len! bend*.46+w*.7,-len*.72 bend*.1+w,-len*.36 w,-6! metal
+  mark light: line w*.5,0 bend*.1+w*.6,-len*.36 bend*.46+w*.4,-len*.72 bend,-len metal+48 w*.8 on blade
+  ridge: line w*.3,-8 bend*.1+w*.3,-len*.36 bend*.44,-len*.74 metal-25 1.2
+pistol : group
+  with metal iron, grip black
+  handle: poly -5,2 4,2 1,18 -9,17 grip round 2
+  guard: line 3,3 5,9 11,8 11,2 metal 2
+  body: poly -8,-6 30,-6 30,2 -8,2 metal round 1
+  slide: line -4,-2 26,-2 metal+30 1.2
+  sight: box 3,3 metal at 27,-7 thick 1.2
+rifle : group                                        # 112 long: butt, stock, barrel, sight
+  with metal iron, wood walnut
+  stock: blob -44,-4! -44,14! -34,13 -14,4 6,4 34,1! 34,-4! -8,-5 -20,-2 wood
+  barrel: box 78,3.6 metal at 34,-6
+  bolt: line -4,-5 -1,3 metal+20 2.6
+  guard: line -7,4 -5,10 3,10 5,4 metal 1.8
+  sight: box 3,5 metal at 70,-9 thick 1.2
+shield-heater : group                                # a knight's; its middle at the origin, a cross on it
+  with color white, mark_c red
+  board: blob 0,-30 24,-30! 22,2 0,36! both color
+    mark upright: box 9,90 mark_c
+    mark beam: box 70,9 mark_c at 0,-8
+headsman-axe : staff
+  up 40 down 96 wood walnut wide 6
+  blade: blob 2,-up-6! 14,-up-10 34,-up-22! 40,-up+4 34,-up+30! 14,-up+16 2,-up+12! steel
+longbow : group                                      # drawn, the string `pull` to the left
+  with pull 46
+  bow: limb -16,-72,2.6 0,-34,5 4,0,6 0,34,5 -16,72,2.6 oak
+  string: line -16,-72 -pull,0! -16,72 grey 1.8
+  shaft: line -pull,0 24,0 walnut 2.4
+  tip: poly 22,-4 32,0 22,4 steel
+ice-axe : group                                     # held by the middle of its shaft
+  shaft: line 0,-24 0,36 oak 5
+  pick: poly -24,6 0,-4 12,-6 12,2 0,3 steel at 0,-26
+spade-stuck : group                               # a spade stuck in the ground at the origin
+  shaft: line 0,-16 0,-62 oak 5
+  grip: line -8,-62 8,-62 oak-20 5
+  blade: poly -11,-22 11,-22 10,-2 0,2 -10,-2 steel
+pipe-bend : group
+  pipe: limb 0,14 0,-24 20,-24 copper 9 flat
+  nut: box 13,6 brass at 0,-10
+  nut: box 6,13 brass at 20,-24
+cog-wheel : group                                    # a cogwheel with its hole
+  with color steel, r 30, n 10
+  rim: oval r color cogs r*.2,n
+  dish: oval r*.62 color-10 thick 1.4
+  hole: oval r*.24 color-45 edge none
+i-beam : group                                       # a steel girder from its end, going back to the right
+  with metal steel, deep 90
+  top: poly -30,-60 deep-30,-60-deep*.6 deep+30,-60-deep*.6 30,-60 metal+14
+  low: poly 30,0 30,-12 30+deep,-12-deep*.6 30+deep,deep*-.6 metal-16
+  web: poly 7,-12 7,-48 7+deep,-48-deep*.6 7+deep*.8,-12-deep*.48 metal-24
+  lip: poly 30,-48 30,-60 30+deep,-60-deep*.6 30+deep,-48-deep*.6 metal-10
+  end: poly -30,-60 30,-60 30,-48 7,-48 7,-12 30,-12 30,0 -30,0 -30,-12 -7,-12 -7,-48 -30,-48 metal
+ingot : group                                        # a cast bar, 80 wide
+  with color tin
+  side: poly 30,-26 40,0 58,-10 48,-34 color-18
+  top: poly -30,-26 -14,-34 48,-34 30,-26 color+18
+  front: poly 30,-26 40,0 both color
+meter : group                                        # a measuring device, its middle at the origin
+  with color amber
+  wire: line -6,20 -14,40 -2,52 red 2
+  wire: line 6,20 14,38 6,54 black 2
+  case: box 28,42 color round 4
+  display: box 20,11 mint at 0,-11 thick 1.4
+  dial: oval 7 black at 0,7
+  hand: line 0,7 3,2 white 1.8
+mill-wheel : group                                   # a water wheel with its paddles, its middle at the origin
+  with r 70
+  paddle: box r*.2,r*.13 oak-16 around 24 by r*1.04,0
+  spoke: limb r*.1,0 r*.86,0 oak-6 r*.08 around 10 by 0,0
+  rim: ring r,r*.84 oak
+  inner: ring r*.62,r*.52 oak
+  hub: oval r*.14 iron
+box-soft : group                                     # a box of plastic with round corners, its foot's middle at the origin
+  with color silver, w 120, h 90, deep 12, corner_r 10
+  back: box w,h color-18 round corner_r at deep,-h/2-deep*.6
+  front: box w,h color round corner_r at 0,-h/2 shaded 8
+bright : box                                         # one of six bright colours, by its number k: goods, toys, books in rows
+  with k 0
+  color pick(k;red;amber;green;blue;violet;sky)
+glare : group                                        # a mark: light slanting across a pane
+  with color white, soft .08
+  box width*(.2-i*.12),height*3 color x 2 at left+width*(.5+i*.22),(top+bottom)/2 turn 28 edge none fade soft
+lens-eye : group                                     # a camera's lens from the front
+  with r 26, metal steel, glass_c navy
+  barrel: oval r metal
+  tube: oval r*.84 black
+  ring-in: ring r*.7,r*.6 iron edge none
+  glass: oval r*.52 glass_c edge none
+  deep: oval r*.3 indigo+12 edge none
+  glint: oval r*.17,r*.12 white edge none at -r*.2,-r*.24 turn -30
+dial-knob : group                                    # a knob with its pointer
+  with r 9, color black, mark_c white, pointed -40
+  cap: oval r color
+  pointer: line 0,-r*.2 0,-r*.75 mark_c 1.6 turn pointed
+round-dial : group                                   # a white dial with n marks round it over `span` degrees, its hand
+  with r 50, rim_c steel, face_c white, n 36, span 360, from_a -90, pointed 0, hand_c red, long .8
+  case: oval r rim_c
+  face: oval r*.85 face_c thick 1.6
+  tick: line r*.78*cos(from_a+i*span/n),r*.78*sin(from_a+i*span/n) r*(.7-.08*not(mod(i;3)))*cos(from_a+i*span/n),r*(.7-.08*not(mod(i;3)))*sin(from_a+i*span/n) ink 1.3 x n
+  hand: limb 0,r*.12,r*.07 0,-r*long*.85,r*.03 hand_c turn pointed
+  pin: oval r*.08 hand_c-20 thick 1
+grip-bow : group                                     # a carrying handle over a box, w wide, its feet at the origin's level
+  with color black, w 90, h 20, wide 9
+  bow: limb w/-2,0 w/-2,-h*.7 -w/2+8,-h w/2-8,-h w/2,-h*.7 w/2,0 color wide
+castor : group                                       # a small wheel under a cage or trolley, its middle at the origin
+  with r 7
+  fork: box r*1.1,r*1.2 steel at 0,-r
+  tyre: oval r iron-10
+  hub: oval r*.4 silver thick 1.2
+porthole : group                                     # a drum's round door, what is behind the glass: `fill`
+  with r 42, rim_c steel, fill sky
+  rim: oval r rim_c+16
+  seal: oval r*.8 rim_c-10
+  glass: view
+    pane: oval r*.68 fill
+wire-guard : group                                   # a fan's round cage
+  with r 70, color steel
+  spoke: line 0,0 0,-r color 1.2 x 24 spin 15
+  ring: arc r*(.45+i*.25) 360 0 color 1.2 x 2
+  rim: ring r,r*.94 color thick 1.4
+plug-pins : group                                    # a plug's two pins, up from the origin
+  with metal steel, gap 9, len 26
+  pin: limb gap,0 gap,-len metal+10 6 mirror
+cable-end : group                                    # a flat plug lying at a cable's end, pointing left
+  with color white
+  pin: limb -34,-6 -12,-6 steel 5
+  pin: limb -34,6 -12,6 steel 5
+  body: blob -14,-14! -14,14! 10,12 26,5 26,-5 10,-12 color
+coil-cord : group                                    # n turns of a telephone's cord, hanging from the origin
+  with color black, n 7, dx 0
+  turn-one: arc 5,3.4 330 20 color 3 at dx*i,4+i*6 x n
+socket-round : group                                 # a socket's round well with its two holes and two clips
+  with r 40, color white-12
+  well: oval r color shaded 8
+  clip: box r*.34,r*.14 steel round 1 at 0,-r*.84 thick 1.4
+  clip: box r*.34,r*.14 steel round 1 at 0,r*.84 thick 1.4
+  hole: oval r*.13 black at r*.36,0 mirror edge none
+copper-wire : group                                  # a coil of it
+  coil: oval 28,24 none edge copper thick 6 x 3 at -6+i*5,-4+i*2
+  end: line 26,10 40,24 copper 6
+arrow-shot : group                                   # its point at the origin, its feathers to the right
+  with wood walnut, feather red, len 60
+  shaft: line 0,0 len,0 wood 4
+  vane: poly len-6,0 len-18,-7 len+4,-7 len+12,0 len+4,7 len-18,7 feather thick 1.6
+chain-one : group                                    # small links hanging from the origin, `len` long
+  with color gold, len 60
+  link: oval 3.2,5 none edge color-34 thick 2 x len/7 step 0,7 at 0,4
+clasp-strap : group                                  # a strap from the back board over the pages, its brass plate at the origin
+  with color brown, metal brass
+  strap: poly 6,-7 44,-26 44,-14 6,7 color
+  plate: box 22,16 metal round 2
+  rivet: oval 2 metal-30 at 5,0 edge none
+strap-buckle : group                                 # a strap hanging down `len` from the origin, a buckle on it
+  with strap_c brown, metal brass, len 40, girth 9
+  strap: box girth,len strap_c round 2 at 0,len/2
+  frame: box girth+7,girth+3 none edge metal thick 3.4 round 2 at 0,len*.66
+  prong: line -girth/2,len*.66 girth/2,len*.66 metal 2
+iron-post : group                                    # a turned cast-iron post from the origin up, `high`
+  with color forest-20, high 120
+  foot: blob 9,-34! 20,-16 27,0! 0,6 both color shaded
+  shaft: poly 6,-high 8,-30 both color shaded
+  ring: box 22,6 color+10 round 2 x 3 at 0,-36-i*(high-44)/2
+sign-pole : group                                    # a steel tube up from the origin, a clamp at its foot
+  @stand
+  with metal steel, high 120, girth 10
+  post: box girth,high metal round 2 at 0,-high/2 shaded
+  foot: box girth*1.7,12 metal-40 round 2 at 0,-8
+face-panel : group                                   # a sheet of print: a head line and lines of writing, w by h
+  with w 40, h 56, paper_c cream, head_c forest, lines 7
+  sheet: box w,h paper_c round 1
+  head: box w*.84,h*.12 head_c at 0,-h*.38 edge none
+  line: line -w*.36,0 w*(.36-.2*odd(i)),0 grey 1.8 x lines at 0,-h*.22+i*h*.66/lines
+box-machine : group                                  # a big appliance: a box with feet, 100 wide unless told
+  @stand
+  with color cloud, w 110, h 140, deep 14, foot_c iron
+  foot: box 12,8 foot_c at w/2-12,2 mirror behind
+  body: slab color w w h h deep deep
+lantern-hand : group
+  handle: arc 6,7 180 180 at 0,7 iron 1.8
+  roof: poly 0,3 9,12 both iron
+  glass: box 15,18 yellow+20 at 0,21
+  flame: leaf 10,6 flame turn -90 at 0,28 fat .35 thick 1.2
+  foot: box 18,4 iron at 0,31
+steering : group                                     # a steering wheel in the hands
+  with color black
+  rim: ring 23,18 color
+  spoke: limb 0,0 0,-19 color-10 5 around 3 first 90
+  hub: oval 7 color+14

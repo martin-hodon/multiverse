@@ -1,0 +1,202 @@
+bedroom : room "Bedroom"
+  paint sky+22
+  window: window-big drape rose at -62,-32
+  picture: picture at 48,-52
+  table: drawers w 24 high 28 n 2 at -26,64
+  lamp: table-lamp at -26,35 size 0.197
+    no glow
+  bed: bed-double at 44,86 size 1.35
+living-room : room "Living room"
+  paint sand+8
+  picture: picture at 0,-52 size 1.3
+  lamp: floor-lamp at -92,55 size 0.441
+    no glow
+  shelf: bookshelf at 88,56
+  sofa: sofa at -12,66
+  rug: rug at 0,84 w 150
+  table: table w 60 high 18 at 0,88
+dining-room : room "Dining room"
+  paint mint+12
+  lamp: pendant at 0,-100 size 1.4
+  window: window-big drape cream-12 at 66,-30
+  picture: picture at -62,-34 size 1.3
+  chair: chair-side at -66,82 size 1.4
+  chair: chair-side at 66,82 size 1.4 flip
+  table: table w 100 high 44 at 0,86 cloth white
+  bowl: fruit-bowl at 0,39
+nursery : room "Child's room"
+  paint lemon+18  boards pine
+  window: window-big drape blue at -66,-32
+  picture: picture at 40,-56
+  rug: rug sky at -10,82 w 130
+  cot: cot at 51,68 size 0.539
+  bear: teddy at -66,80
+  blocks: box 13,13 mix(red;blue;i/2) x 3 at -14+mod(i;2)*15+floor(i/2)*7,78-floor(i/2)*14
+guest-room : room "Guest room"
+  paint lilac+18
+  window: window-big drape lilac at 56,-32
+  picture: picture at -44,-46
+  bed: bed cover lilac at -22,72 size 1.2
+  table: drawers w 26 high 30 n 2 at 70,66
+  flowers: house-plant at 70,37 size .6
+  towels: box 26,5 mix(white;violet;i/3) x 3 step 0,-5 at 16,26 round 2
+bathroom : tiled-room "Bathroom"
+  paint ice  boards sky-10
+  mirror: mirror-wall at -70,-38
+  basin: basin at -70,66 size 1.25
+  bath: bath at 40,82 size 1.35
+  towel: box 26,40 rose at 24,-30
+  rod: box 36,4 chrome at 24,-50
+  rug: rug mint at -62,86 w 60
+toilet-room : tiled-room "Toilet"
+  paint mint+15
+  window: window-big w 36 h 34 at 0,-62
+  toilet: toilet at 0,82 size 1.6
+  paper: group at 60,8
+    sheet: box 16,24 white at 0,10
+    roll: oval 8,10 white
+    core: oval 3,4 card
+  brush: limb -52,50 -52,72 white 4
+  pot: box 14,18 white at -52,74 round 2
+kitchen : tiled-room "Kitchen"
+  paint cream  boards terracotta
+  window: window-big w 60 h 46 at -10,-32
+  cupboard: counter n 2 w 50 worktop white at 86,-34
+  cupboard: counter n 1 w 34 worktop white at -92,-34
+  counter: counter n 4 w 150 at -46,72 size 1.05
+  tap: limb -30,30 -30,12 -16,12 -16,18 chrome 5
+  cooker: cooker at 60,72 size 1.1
+  pan: pan at 60,26
+  bowl: fruit-bowl at -90,30 size .8
+pantry : room "Pantry"
+  paint plaster  boards stone
+  shelf: box 190,6 oak x 3 at 0,-46+i*44
+  jar: jar mix(red;amber;rnd(i)) x 8 at -82+i*23,-50 size 0.175
+  loaf: oval 17,9 crust x 2 step 38,0 at -68,-10
+  cheese: sector 20 180 180 cheese at 14,-2
+  pot: pan at 64,-3 size 1.3
+  tin: box 15,20 mix(steel;red;odd(i)) x 9 at -80+i*20,31
+  sack: blob 0,-46 8,-40 22,-20 20,0 both linen at -60,88
+  basket: basket-low at 40,88
+study : room "Study"
+  paint moss+30
+  window: window-big drape moss at -56,-34
+  shelf: bookshelf at 74,60 size 1.25
+  chair: chair-front walnut at -40,72 size 1.3
+  desk: desk at -40,88
+  lamp: desk-lamp at -74,45 size 0.253
+    no light
+  book: box 24,5 navy at -28,43
+  book: box 22,5 crimson at -29,38
+hallway : room "Hallway"
+  paint cream-6  boards terracotta
+  door: door at 0,46 size 2.1
+  mirror: mirror-wall at -78,-28 w 34 h 50 frames walnut
+  drawers: drawers at -78,64 n 2 high 34
+  hooks: box 50,5 walnut at 80,-48
+  coat: poly 5,-18 13,-6 15,40 both navy round 3 at 68,-26
+  coat: poly 5,-18 12,-6 13,30 both red round 3 at 96,-26
+  rug: rug teal at 0,76 w 90
+parlour : room "Parlour"
+  paint crimson-8  boards walnut
+  picture: picture at 0,-56 frames gold size 1.5
+  window: window-big drape gold at -80,-26 size .95
+  window: window-big drape gold at 80,-26 size .95
+  chair: sofa seats 1 cloth gold-10 at -72,72 size 1.05
+  chair: sofa seats 1 cloth gold-10 at 72,72 size 1.05
+  sofa: sofa seats 2 cloth gold-10 at 0,64 size 1.05
+  table: table w 44 high 20 walnut at 0,88
+  cup: cup-far at 10,66
+  pot: teapot at -7.8,65 size 0.169
+ceiling : room-deep "Ceiling"
+  ceiling sky+8
+  @show ceiling
+inner-wall : room-deep "Wall"
+  @show wall side-wall
+floor : room-deep "Floor"
+  @show floor
+shower-room : tiled-room "Shower"
+  paint ice-4  boards sky-12
+  tray: box 110,12 white round 4 at 10,76
+  glass: box 6,140 ice at 66,2
+  pipe: limb -30,20 -30,-64 -8,-64 chrome 6
+  rose: poly -20,-58 4,-58 8,-50 -24,-50 chrome
+  mixer: box 26,8 chrome round 4 at -30,20
+  drop: line 0,0 0,9 water 2.6 x 28 at -22+mod(i;5)*7,-42+floor(i/5)*20+odd(i)*8
+  shelf: box 26,4 chrome at 34,4
+  bottle: box 9,20 mix(rose;amber;i) round 3 x 2 at 28+i*12,-8
+  towel: box 22,50 rose at 94,0
+studio-flat : room "One-room flat"
+  paint sky+20
+  bed: bed cover amber at -60,72 size .95
+  window: window-big drape amber at -58,-36 size .9
+  counter: counter n 2 w 58 at 78,56
+  cooker: cooker at 30,56
+  cupboard: counter n 2 w 58 worktop white at 78,-28
+  pan: pan at 30,14 size .9
+  table: table w 40 high 26 at 14,90
+  cup: cup-far at 14,61
+lobby : room "Foyer"
+  paint sand+8  boards marble
+  lamp: chandelier at 34,-66 size .33
+  picture: picture at 86,-40 size 1.2
+  desk: box 100,44 walnut at -42,38
+  desk-top: box 110,7 marble at -42,14
+  clerk: person cloth navy at -42,62 size .5 under desk
+    top: jacket navy
+    hair: hair-bob hair_black
+  keys: box 60,30 oak at -42,-66
+  key: oval 2.6 brass x 12 at -64+mod(i;6)*9,-72+floor(i/6)*12
+  rug: rug crimson at 20,82 w 150
+  chair: sofa seats 1 cloth crimson at 84,66 size 1.05
+  bell: sector 6 180 180 brass at -10,10
+store-room : room "Storeroom"
+  paint concrete+8  boards stone
+  shelf: box 120,5 pine x 3 at -44,-46+i*42
+  post: box 6,140 pine-10 x 2 step 116,0 at -102,2
+  box: box 26,18 card-4*odd(i) x 9 at -78+mod(i;3)*34,-58+floor(i/3)*42
+  tape: box 6,18 card+20 x 9 at -78+mod(i;3)*34,-58+floor(i/3)*42 edge none
+  ladder: ladder at 44,78 size .9 turn 8
+  broom: limb 92,72 86,-34 oak 5
+  bristle: poly 84,68 102,68 106,86 82,86 straw
+messy-room : bedroom "Untidy room"
+  bed at 44,82
+  shirt: poly 5,-10 18,-6 15,2 9,0 10,14 both red at -80,72 turn 24
+  sock: limb 0,-9 0,3 9,6 white 7 x 3 at -40+i*38,84-odd(i)*4 turn i*70
+  paper: box 14,18 paper x 5 at -96+i*26,58+30*rnd(i+2) turn i*37
+  book: box 22,15 mix(navy;amber;i/2) x 3 at -86+i*46,88-i*3 turn i*50-20
+  picture turn 14
+  trousers: poly -10,-8 10,-8 14,16 4,16 0,0 -4,16 -14,16 denim at 58,44 turn 60
+  can: box 9,15 steel at 8,90 turn 80
+cosy-room : room "Cosiness"
+  paint wine+14  boards walnut
+  hearth: box 84,86 brick at -56,2
+    mark bricks brick-22 8
+  mantel: box 98,8 oak at -56,-42
+  mouth: box 48,46 coal at -56,20 round 3
+  flame: leaf 32,20 flame turn -90 x 3 at -68+i*12,42 size 1-abs(i-1)*.3
+  log: limb -76,40 -36,40 bark 9
+  candle: box 5,14 cream x 2 step 60,0 at -86,-53
+  picture: picture at -56,-68 size .9
+  lamp: floor-lamp at 98,55 size 0.441
+    no glow
+  chair: sofa seats 1 cloth moss at 50,72 size 1.6
+  blanket: poly 40,30 62,30 66,64 38,64 cream
+    mark checks red 4
+  rug: rug amber-10 at -26,84 w 120
+  cat: sleeping-cat at -30,84
+moving-house : scene "Moving house"
+  house: family-house at -40,36 size .8
+  van: box 84,66 white at 70,34
+  cab: poly 4,0 24,0 30,24 30,40 4,40 blue at 108,27
+  wheel: oval 11 rubber x 1 at 54,72
+  hub: oval 5 steel at 54,72
+  dark: box 62,54 slate at 66,32
+  box: box 20,17 card x 3 at 48+i*19-floor(i/2)*28,50-floor(i/2)*17
+  lamp: floor-lamp at 96,56 size 0.22
+    no glow
+  man: person skin skin4 cloth amber lower denim hairs hair_black at -30,92 size .5
+    load: box 50,38 card at 0,-116
+    mark tape: box 10,40 card+22 on load
+    arm-l: arm-carry at -21,-139 flip over load
+    arm-r: arm-carry at 21,-139 over load

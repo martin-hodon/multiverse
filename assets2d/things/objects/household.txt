@@ -1,0 +1,753 @@
+# HOUSEHOLD THINGS. Kinds: folded, key-cut, key-old, spectacles, vessel-round, drum, clock-hours
+
+# ---- clocks and watches
+alarm-clock : group "Alarm clock"
+  @note a twin-bell wind-up alarm clock
+  @stand
+  leg: limb 30,-24 46,0 red 12 mirror
+  stem: limb 30,-128 40,-146 steel 8 mirror
+  bell: sector 30 180 180 brass at 44,-146 turn 28 mirror shine
+  hammer: limb 0,-128 0,-158 steel 7
+  head: box 14,8 steel at 0,-160 round 2
+  clock: clock-hours rim red r 62 hour 10 minute 9 at 0,-72
+  alarm: line 0,0 22,18 amber 3 at 0,-72
+wall-clock : group "Wall clock"
+  @note a round wall clock hanging from a nail
+  cord: line -26,-66 0,-92 26,-66 brown 2.4
+  nail: oval 4 steel at 0,-92
+  clock: clock-hours rim black+14 r 76 hour 1 minute 53
+    second: line 0,16 0,-56 red 2.4 turn 150
+wristwatch : group "Wristwatch"
+  @note a round steel watch on a tapering leather strap with a buckle
+  strap: poly 17,-34 13,-80 -13,-80 -17,-34 brown
+  tail: poly -17,34 17,34 13,82 0,96 -13,82 brown
+    mark stitch: line -11,30 -9,86 brown+34 1.4 mirror
+  hole: oval 2 black x 5 step 0,9 at 0,42 edge none
+  buckle: box 36,15 none edge steel thick 5 round 3 at 0,-88
+  loop: box 30,7 brown-14 round 2 at 0,-70
+  lug: limb 24,-20,7 17,-46,6 steel mirror
+  lug: limb 24,20,7 17,46,6 steel mirror
+  crown: box 9,12 steel round 2 at 42,0
+  clock: clock-hours rim steel r 38 hour 10 minute 9
+pocket-watch : group "Pocket watch"
+  @note a gold hunter-case watch, lid open, on its chain
+  @stand
+  cover: oval 22,56 gold at -72,-56
+    mark ring: ring 46,42 gold-20 size .4,1
+  chain: ring 6,3 gold x 26 at 8+58*sin(i*8.6),-70-58*cos(i*8.6) thick 1.4
+  bow: ring 13,8 gold at -6,-122
+  stem: box 13,12 gold-10 at -6,-106
+  clock: clock-hours rim gold r 50 hour 10 minute 9 at -6,-52
+  small: oval 9 cream at -6,-34 thick 1.2
+cuckoo-clock : group "Cuckoo clock"
+  @note a carved Black Forest chalet with its bird, a leaf pendulum and pine-cone weights
+  weight-cord: line -24,40 -24,70 gold 2
+  weight-cord: line 24,40 24,56 gold 2
+  rod: line 0,40 0,74 gold 3
+  bob: leaf 32,24 oak-6 turn 90 at 0,64
+  cone: blob 0,-14 8,-6 8,8 0,20 both bark at -24,80
+    mark scale: tiles bark-20 5 3
+  cone: blob 0,-14 8,-6 8,8 0,20 both bark at 24,64
+    mark scale: tiles bark-20 5 3
+  house: poly 0,-70 58,-30 58,30 both walnut+6
+    mark planks: planks walnut-20 7
+  floor: box 128,10 walnut-20 at 0,34
+  carving: box 116,10 walnut+4 at 0,40 scallop 5,9 behind
+  roof: poly 0,-84 84,-28 74,-18 0,-68 walnut-24 mirror
+  leaf: leaf 36,13 forest around 5 by 0,0 fan 200 at 0,-80
+  hatch: box 26,20 black at 0,-40 round 2
+  bird: group at -2,-40
+    body: blob -10,4 -4,-7 6,-8 9,0 2,7 bark+10
+    bill: poly 8,-6 17,-3 8,0 amber
+  clock: clock-hours rim walnut+24 r 24 hour 4 at 0,-2
+hourglass : group "Hourglass"
+  @note sand running through two glass bulbs in a turned wooden frame
+  @stand
+  post: limb 0,-8 0,-150 oak-16 8 x 2 step 100,0 at -50,0
+  bead: oval 7,5 oak-16 x 6 at (odd(i)*2-1)*50,-34-floor(i/2)*45
+  glass: blob 36,-148! 34,-116 5,-80 34,-42 36,-10! both glass
+    mark sand: box 100,40 honey+16 at 0,-98
+    mark heap: blob 0,-46 14,-28 40,-8 both honey+16
+    mark thread: line 0,-90 0,-20 honey+16 3
+    mark light: line -22,-140 -20,-118 white 5
+  plate: drum oak-10 mouth 58 high 9 dip .2 at 0,0
+  plate: drum oak-10 mouth 58 high 9 dip .2 at 0,-150
+sundial : group "Sundial"
+  @note a bronze dial plate with a triangular gnomon on a stone baluster
+  @3d items/furniture/sundial
+  @stand
+  foot: slab stone w 92 h 16 deep 14
+  post: blob 30,-116! 18,-104 13,-70 26,-34 30,-16! both stone+8 shaded
+  collar: box 52,10 stone at 4,-116
+  edge: oval 74,22 bronze-14 at 4,-126
+  dial: oval 74,22 bronze at 4,-134
+    mark ring: ring 60,56 bronze-34 size 1,.3
+    mark hour: line 26,0 54,0 bronze-40 2 around 16 by 0,0 size 1,.3
+    mark patina: oval 12,6 verdigris x 3 at -50+i*50,8-odd(i)*12 edge none
+  gnomon: poly -22,-136 26,-140 28,-184 bronze-6
+
+# ---- keys, locks, doors
+key : key-cut "Key"
+  @fit .95
+  turn -34
+bunch-of-keys : group "Bunch of keys"
+  key: key-old size .9 turn -58 at 24,30
+  key: key-cut gold turn 46 at -24,32
+  bow-red: oval 24 red at -30,38
+  key: key-cut turn 14 at -8,42
+  key: key-cut turn -14 at 10,42
+    bow color blue
+  ring: ring 36,30 steel+14
+padlock : group "Padlock"
+  @stand
+  shackle: limb wide 18 -36,-84 -36,-126 -27,-150 0,-162 27,-150 36,-126 36,-84 steel+14
+  body: box 128,100 brass round 9 at 0,-50 shaded shine
+  plate: oval 24,28 brass-6 at 0,-52 thick 2
+  hole: oval 9 black at 0,-58
+  slot: poly 4,-54 8,-32 both black
+doorbell : group "Doorbell"
+  plate: box 84,152 brass round 8 at 0,0 shaded
+  screw: oval 3.4 brass-20 x 2 step 0,136 at 0,-68
+  card: box 58,26 white at 0,-42 edge brass-40 thick 4
+  ring: oval 28 brass-26 at 0,26
+  button: oval 19 cream at 0,26 shine
+  wave: arc 10+i*10,14+i*10 90 -45 amber 4 x 3 at 48,26
+door-handle : group "Door handle"
+  plate: box 44,170 steel+14 round 14 at -40,0 shaded
+  screw: oval 3.4 steel-20 x 2 step 0,148 at -40,-74
+  hole: oval 6 black at -40,46
+  slot: poly 3,48 6,62 both black by -40,0
+  lever: limb -40,-34,17 30,-34,20 94,-32,22 steel+24
+  hub: oval 16 steel+14 at -40,-34
+    mark rim: ring 13,10 steel-10
+doorknob : group "Doorknob"
+  rose: oval 24,58 brass at -48,0 shaded
+  rose-in: oval 14,42 brass+10 at -52,0
+  neck: poly -46,-14 -10,-9 -10,9 -46,14 brass-10
+  knob: oval 44,46 brass at 28,0 shaded 20
+  glint: oval 11,8 brass+60 at 14,-20 edge none turn -30
+doormat : slab "Doormat" wicker w 180 h 9 deep 0
+  @stand
+  top: poly -90,-9 -58,-82 58,-82 90,-9 wicker
+    mark frame: poly -68,-18 -44,-73 44,-73 68,-18 brown+4
+    mark field: poly -52,-25 -36,-66 36,-66 52,-25 wicker
+    mark star: ngon 22 4 brown+4 size 1,.5 at 0,-45
+    mark bristle: speckle wicker-20 50 1.3
+rug : group "Rug"
+  @3d items/furniture/rug
+  @stand
+  fringe: line (i-15)*5.8,0 (i-15)*6,12 cream-10 3 x 31
+  fringe: line (i-10)*6,-94 (i-10)*6,-104 cream-10 3 x 21
+  cloth: poly -92,2 -66,-94 66,-94 92,2 navy
+    mark dot: oval 1.8 cream x 15 at (i-7)*12,-3 edge none
+    mark dot: oval 1.8 cream x 12 at (i-5.5)*11,-90 edge none
+    mark line: poly -78,-8 -57,-84 57,-84 78,-8 cream
+    mark field: poly -73,-11 -54,-81 54,-81 73,-11 crimson
+    mark star: ngon 38 4 navy size 1,.8 at 0,-47
+    mark star: ngon 28 4 cream size 1,.8 at 0,-47
+    mark star: ngon 14 4 crimson size 1,.8 at 0,-47
+    mark corner: ngon 22 4 navy x 4 at (odd(i)*2-1)*64,-14-floor(i/2)*66
+
+# ---- cloth
+blanket : folded "Blanket" crimson w 130 h 60 deep 50
+  mark tartan: line -40+i*40,-56 10+i*40,-90 crimson-24 9 x 4 on top
+  mark tartan: line -40+i*40,-56 10+i*40,-90 amber 2 x 4 on top
+  hang: poly -30,-56 38,-56 36,-6 -28,-6 crimson-6
+    mark stripes: stripes crimson-26 3 .5
+    mark line: line -30,-32 40,-32 amber 2
+  fringe: line -26+i*5,-6 -26+i*5,4 crimson-30 2.6 x 13
+duvet : folded "Duvet" cloud w 138 h 72 deep 40 layers 3
+  @note a quilted duvet folded in three
+  mark quilt: line -70+i*38,-66 -30+i*38,-92 sky-10 1.6 x 5 on top
+  mark quilt: line -60,-80 110,-80 sky-10 1.6 on top
+  dot: oval 1.6 sky-20 x 9 at (mod(i;3)-1)*44,-12-floor(i/3)*24 edge none
+towel : folded "Towel" teal+8 w 134 h 50 deep 50
+  mark band: poly -46+i*70,-40 -38+i*70,-40 4+i*70,-80 -4+i*70,-80 white x 2 on top
+  mark band: poly -32+i*70,-40 -28+i*70,-40 14+i*70,-80 10+i*70,-80 white x 2 on top
+  band: box 8,49 white x 2 step 70,0 at -44,-25 edge none
+  band: box 4,49 white x 2 step 70,0 at -30,-25 edge none
+duster-cloth : folded "Duster cloth" yellow w 126 h 14 deep 74 layers 2
+  @fit .95
+  turn 6
+  hem: line -44,-14! 4,-46! 124,-46! 72,-14! -44,-14! tomato 2.4 wavy 1.6,40
+cushion : group "Cushion"
+  with color teal, cord_c gold
+  body: blob -74,-76! 0,-64 74,-76! 64,0 74,76! 0,64 -74,76! -64,0 color edge cord_c-20 thick 5 shaded
+    mark star: ngon 44 4 none edge color+34 thick 3
+    mark star: ngon 26 4 none edge color+34 thick 2
+    mark fold: line 74,-76 10,-10 color-26 2 mirror
+    mark fold: line 74,76 10,10 color-26 2 mirror
+  button: oval 6 color+14
+  tassel: group x 4 at (odd(i)*2-1)*76,(floor(i/2)*2-1)*78
+    head: oval 6 cord_c
+    tail: poly 3,4 7,20 both cord_c
+pillow : group "Pillow"
+  @stand
+  body: blob -88,-112! -40,-98 0,-100 40,-98 88,-112! 78,-56 86,0! 40,-6 0,-4 -40,-6 -86,0! -78,-56 mix(white;sky;.15) shaded 10
+    mark fold: line 86,-110 58,-78 sky-10 2 mirror
+    mark fold: line 86,0 56,-26 sky-10 2 mirror
+    mark light: oval 46,24 white at -8,-60
+patchwork-quilt : group "Patchwork quilt"
+  @stand
+  under: poly -80,0 72,0 80,6 72,12 -80,12 brown+10
+  sheet: group skew -16
+    ground: box 152,108 cream at -4,-52
+    patch: box 30,21 pink x 5 at mod(2*i;5)*30-64,-10-i*21
+    patch: box 30,21 orange+10 x 5 at mod(2*i+1;5)*30-64,-10-i*21
+    patch: box 30,21 blue+16 x 5 at mod(2*i+2;5)*30-64,-10-i*21
+    patch: box 30,21 tomato+14 x 5 at mod(2*i+3;5)*30-64,-10-i*21
+    patch: box 30,21 green+16 x 5 at mod(2*i+4;5)*30-64,-10-i*21
+    star: ngon 6 4 cream x 12 at mod(i*2;5)*30-64,-10-floor(i*2/5)*21 edge none
+  corner: poly 76,0 34,0 44,-30 86,-34 cream-8
+curtain : group "Curtain"
+  @stand
+  rod: limb -90,-164 90,-164 oak-14 9
+  knob: oval 8 oak-20 at 94,-164 mirror
+  ring: ring 5,3 gold x 14 at (i-6.5)*12.6,-158 thick 1.2
+  drape: blob -86,-154! -16,-154! -24,-104 -56,-62! -24,-14 -20,0! -36,-5 -52,0 -68,-5 -86,0! green-22 mirror
+    mark fold: line -72+i*14,-156 -76+i*8,-60 -76+i*15,4 green-40 3 x 4
+  tie: limb -86,-66 -48,-64 gold 10 mirror
+  tassel: poly -84,-60 -92,-40 -78,-40 gold mirror
+tea-towel : group "Tea towel"
+  @note a striped linen tea towel hanging from a wall hook
+  hook: limb 0,-96 0,-76 10,-72 brass 7
+  loop: ring 9,5 crimson at 0,-74
+  cloth: blob -50,-68! 0,-64 50,-68! 47,0 50,70! 26,66 0,72 -26,66 -50,70! -47,0 linen+14 shaded 10
+    mark band: box 120,5 red x 2 step 0,100 at 0,-52
+    mark band: box 120,3 red x 2 step 0,100 at 0,-43
+    mark fold: line -20+i*20,-30 -22+i*22,60 linen-10 2 x 3
+
+# ---- washing and cleaning
+broom : group "Broom"
+  @3d items/tools/broom
+  @stand
+  stick: limb 0,-84,11 0,-172,11 oak-8
+  brush: poly 16,-92 52,-6 both straw-6 round 3
+    mark straw: line (i-5)*2.6,-92 (i-5)*10,10 straw-34 2 x 11
+    mark band: box 100,6 red x 2 step 0,12 at 0,-76
+  fringe: poly (i-5)*9.4-5,-8 (i-5)*9.4+5,-8 (i-5)*9.4,3 straw-6 x 11 behind
+mop : group "Mop"
+  @stand
+  handle: limb 6,-74,11 28,-186,11 blue+14
+  strand: limb 0,-64 (i-5)*7,-40 (i-5)*12,-6+abs(i-5) cream-odd(i)*12 12 x 11
+  head: box 30,16 steel round 3 at 2,-70
+dustpan-brush : group "Dustpan and brush"
+  @stand
+  handle: limb 14,-94,16 32,-150,18 blue
+  back: poly -62,-60 -52,-98 40,-104 64,-60 blue-10 round 12
+  pan: poly -66,-62 68,-62 92,-6 -92,-6 blue+30 round 2
+  lip: box 186,8 blue at 0,-4
+  brush: group turn -18 at -8,-38
+    hair: box 84,24 black+14 at -30,8
+      mark hair: stripes black 12 .3
+    wood: limb -76,-8,17 10,-8,17 100,-8,13 oak
+feather-duster : group "Feather duster"
+  @stand
+  grip: limb -66,0 -28,-44 oak-8 13
+  end: oval 9 brass at -68,2
+  feather: leaf 76,34 taupe+rnd(i;-14;24) blunt x 9 at -14+rnd(i)*8,-58+rnd(i+4)*10 turn -118+i*15
+    mark quill: line 0,0 60,0 taupe-30 1.8
+  ferrule: limb -34,-38 -16,-60 brass 19
+dustbin : vessel-round "Dustbin" steel mouth 58 high 118 gloss 1
+  @stand
+  ear: limb 56,-104 76,-104 76,-86 60,-86 steel-14 9 mirror behind
+  body 58,-118! 48,0! 34,9 0,11
+    mark rib: arc 62,11 180 0 steel+40 5 x 3 step 0,32 at 0,-92
+  no hollow
+  rim: oval 70,16 steel-6 at 0,-118
+  lid: blob 68,-122! 30,-146 0,-150 both steel shaded
+  grip: limb -16,-146 -14,-162 14,-162 16,-146 steel-14 8
+pedal-bin : vessel-round "Pedal bin" ivory-4 mouth 56 high 120
+  @3d items/modern/household/pedal-bin
+  @stand
+  body 56,-120! 48,0! 34,10 0,12
+    mark foot: box 140,22 slate at 0,2
+  no hollow
+  rim: blob 58,-118! 56,-128 0,-138 both steel+20 at 0,0
+  under: arc 58,16 180 0 steel-34 3 at 0,-120
+  pedal: box 48,14 black round 5 at 0,-2
+sponge : slab "Sponge" yellow w 128 h 62 deep 36
+  @stand
+  scrub: slab green w 128 h 16 deep 36 at 0,-62
+  mark pore: speckle amber-6 22 2 on front
+  bubble: bubble r 7+i*2 x 3 at 36+i*14,-124+odd(i)*14
+soap : group "Bar of soap"
+  @stand
+  body: poly -62,-8 -62,-40 -28,-74 72,-74 78,-66 72,-34 40,0 -54,0 pink-10 round 10
+  top: poly -60,-42 -28,-74 72,-74 42,-42 pink+16 round 8
+  mark-in: oval 34,8 pink-4 at 8,-58 turn -4
+  front: box 104,42 pink round 10 at -10,-21
+  bubble: bubble r 6+odd(i)*5 x 6 at -66+i*28,-62-abs(i-2.5)*8-odd(i)*8
+spray-bottle : group "Spray bottle"
+  @stand
+  trigger: blob 22,-126! 34,-124 38,-90 30,-78 22,-100 red
+  nozzle: box 14,13 red at 56,-138
+  head: poly -26,-108 -26,-146 50,-146 50,-130 22,-128 14,-108 white round 7
+  collar: box 38,16 white-8 round 2 at -6,-102
+  bottle: blob 14,-94! 38,-78 42,-60 42,0! both glass shaded at -6,0
+    mark drink: box 120,66 water at 0,-30
+    mark light: box 7,90 white at -26,-50 fade .25
+  mist: oval 2.4 water edge none x 9 at 70+mod(i;3)*11,-138+(floor(i/3)-1)*(6+mod(i;3)*5)
+washboard : group "Washboard"
+  @stand
+  leg: box 13,172 oak at 48,-86 mirror
+  sheet: box 86,96 steel+16 at 0,-74
+    mark rib: bands steel-16 11 .4
+  top: box 108,46 oak+4 round 5 at 0,-146
+  panel: box 78,24 oak-10 round 4 at 0,-146
+  rail: box 104,12 oak+4 at 0,-20
+washtub : vessel-round "Washtub" oak-8 mouth 78 high 108 fill water+14 dip .28 gloss 0
+  @3d items/furniture/washtub
+  @stand
+  ear: box 18,56 oak-14 round 4 at 74,-116 mirror behind
+  body 78,-108! 64,0! 46,13 0,18
+    mark stave: line (i-5)*15,-110 (i-5)*12.6,20 oak-34 1.8 x 11
+    mark hoop: arc 82,18 180 0 iron 8 at 0,-84
+    mark hoop: arc 72,17 180 0 iron 8 at 0,-22
+  foam: bubble r 6 x 6 at -26+i*12,-96+odd(i)*6
+laundry-basket : vessel-round "Laundry basket" wicker mouth 80 high 96 dip .2 gloss 0
+  @3d items/modern/household/laundry-basket
+  @stand
+  body 80,-96! 62,0! 44,10 0,13
+    mark weave: wickerwork 9 11
+  no hollow
+  inside: oval 74,14 brown-20 at 0,-96
+  sheet: blob -60,-94 -46,-124 0,-130 50,-128 66,-94 0,-86 white
+  cloth: blob -46,-94 -38,-114 -14,-122 8,-108 10,-92 -20,-86 blue
+  cloth: blob -6,-96 4,-124 32,-130 56,-112 58,-94 24,-88 tomato+10
+  lip: arc 80,16 180 0 wicker-20 6 at 0,-96
+clothes-airer : group "Clothes airer"
+  @3d items/modern/household/clothes-airer
+  @stand
+  leg: limb -62,0 62,-96 grey+20 8
+  leg: limb 62,0 -62,-96 grey+34 8
+  frame: box 150,56 none edge grey+10 thick 7 round 4 at 0,-126
+  rail: line -72,0 72,0 grey+20 5 x 4 step 0,11 at 0,-146
+  towel: poly -60,-148 -22,-148 -24,-64 -58,-68 turquoise-10
+    mark band: box 60,5 white x 2 step 0,9 at -40,-86
+  shirt: jersey-flat tomato at 26,-90 size 0.555
+  sock: poly 66,-148 76,-148 76,-124 84,-118 78,-112 66,-120 violet round 3
+  peg: box 7,16 oak round 2 x 5 at -52+i*28-odd(i)*4,-152
+clothes-peg : group "Clothes peg"
+  arm: limb -78,34,17 -20,16,19 88,-6,19 oak+6
+  arm: limb -82,16,17 -20,-6,19 74,-54,19 oak+18
+  gap: oval 11 white at -46,14 edge oak-40
+  spring: limb -22,-22 -10,34 steel-6 5 x 5 step 6,-2.4 at -4,0
+coat-hanger : group "Coat hanger"
+  hook: line 0,-34 0,-56 16,-72 20,-88 6,-100 -10,-92 steel-20 7
+  bar: limb -72,24 72,24 oak-10 9
+  arm: limb -84,22,14 -40,0,17 0,-24,20 40,0,17 84,22,14 oak-6
+ironing-board : group "Ironing board"
+  @3d items/modern/household/ironing-board
+  @stand
+  leg: limb -44,0 42,-84 grey-10 8
+  leg: limb 44,0 -42,-84 grey+10 8
+  foot: limb -14,0 14,0 black 9 at 46,0 mirror
+  rest: ring 16,10 grey at 86,-102 size 1,.8
+  side: blob -98,-98! -50,-86 86,-84! 86,-94! blue-10
+  top: blob -98,-98 -60,-110 86,-114! 90,-92! -50,-88 sky-4
+    mark dot: speckle white 24 2.4
+electric-iron : group "Electric iron"
+  @note a plastic steam iron with a cord
+  @stand
+  cord: line -58,-14 -78,-30 -72,-54 iron 6
+  cord: line -58,-14 -34,-2 iron 6
+  handle: limb -40,-70,16 -36,-116,17 18,-132,18 54,-114,17 56,-42,17 teal
+  body: blob -58,-16! -54,-62 -30,-78! 20,-66 84,-18! white shaded
+    mark side: blob -34,-10! -30,-46 -6,-62 40,-50 78,-14! teal
+  tank: oval 13 sky at -32,-42
+  dial: oval 7 amber at 8,-62
+  sole: poly -58,-16 84,-16 96,-2 -58,-2 steel+14
+  steam: bubble r 5+i*2 x 3 at 84+i*5,-22-i*9
+flat-iron : group "Sad iron (flat iron)"
+  @note the solid cast-iron iron heated on the stove
+  @stand
+  with metal iron-6
+  handle: limb -44,-50,17 -42,-104,17 24,-104,17 36,-96,17 38,-40,17 metal
+  body: blob -76,-8! -74,-38 -60,-54! 10,-54 50,-34 92,-8! metal shaded
+    mark light: oval 50,5 metal+30 at -8,-44
+  sole: box 172,8 steel-20 at 8,-4 round 2
+vacuum-cleaner : group "Vacuum cleaner"
+  @3d items/modern/household/vacuum-cleaner
+  @stand
+  tube: limb -72,-20,9 -32,-112,9 steel+10
+  bend: box 24,18 slate round 4 at -28,-116
+  hose: limb -18,-112,14 2,-138,14 22,-120,14 20,-50,14 grey
+    mark rib: bands grey-24 16 .4
+  nozzle: blob -100,-2! -94,-16 -70,-22 -44,-16 -38,-2! black+12
+  handle: limb 40,-66 50,-88 70,-88 80,-66 black 10
+  body: blob 8,-2! 10,-52 30,-72 68,-76 90,-48 98,-22 96,-2! red shaded shine
+    mark low: box 120,24 red-20 at 50,-2
+  wheel: wheel r 19 at 60,-16
+  wheel: wheel r 8 at 18,-6
+  joint: oval 9 slate at 12,-50
+watering-can : group "Watering can"
+  @note a galvanised can with a long spout and rose
+  @3d items/tools/watering-can
+  @stand
+  with metal steel
+  back: limb -44,-104 -62,-98 -58,-40 -44,-16 metal-10 9
+  spout: limb 40,-20,20 80,-90,12 metal-8
+  rose: poly 66,-104 98,-90 84,-76 74,-82 metal-4 round 2
+  face: oval 20,8 metal+14 at 84,-100 turn 24
+    mark hole: speckle metal-50 14 1.4
+  body: drum metal mouth 46 high 104 dip .22 color metal
+    body
+      mark band: arc 46,10 180 0 metal-30 7 at 0,-48
+  opening: oval 20,5 iron at -18,-104
+  handle: handle-arch metal+8 w 60 h 50 girth 10 at 4,-102
+
+# ---- smoking, writing, reading
+ashtray : vessel-round "Ashtray" glass-8 mouth 86 high 34 dip .3 lip 14 inside_c glass-24 gloss 0
+  @stand
+  body 86,-34! 78,-4 50,12 0,15
+  ash: speckle smoke-20 26 2.6 on hollow
+  butt: group at 14,-34 turn -12
+    tip: box 20,10 orange-10 at 0,0
+    paper: box 42,10 white at 31,0
+    ember: box 13,10 smoke-10 at 58,0
+  smoke: smoke-curl at 78,-52
+cigarette : group "Cigarette"
+  body: group turn -26
+    filter: box 40,19 orange-8 round 2 at -62,0
+      mark speckle amber+20 12 1.4
+    paper: box 96,19 white at 6,0
+    ember: box 7,19 ember at 57,0
+    ash: box 14,18 smoke-14 round 5 at 67,0
+  smoke: smoke-curl at 64,-42 size 1.2
+lighter : group "Lighter"
+  @stand
+  with metal steel+16
+  lid: poly 36,-94 66,-104 72,-162 42,-154 metal+10
+  hinge: box 8,12 metal-20 at 38,-92
+  flame: flame at -8,-128 size .84
+  cage: box 48,38 metal at -8,-108
+    mark hole: oval 3 black x 8 at (mod(i;4)-1.5)*11,(floor(i/4)-.5)*14
+  wheel: oval 8 iron cogs 1.6,14 at 22,-120
+  body: box 82,88 metal round 5 at 0,-44 shaded
+matches : group "Box of matches"
+  @stand
+  tray: slab cream w 96 h 38 deep 30 at -44,-8
+  stick: line 0,0 60,0 straw 3 x 7 at -84+i*4,-50-i*2.6
+  head: oval 4,3.4 red x 7 at -84+i*4,-50-i*2.6
+  sleeve: slab red w 92 h 42 deep 34 at 30,-6
+    mark label: poly -20,-48 34,-48 52,-60 -2,-60 amber on top
+  badge: oval 13 amber at 30,-27
+  star: ngon 8 5 red at 30,-27
+  loose: limb -90,20 -6,2 straw 6
+  loose-head: oval 7,5.6 red at -90,20 turn -12
+tobacco-pipe : group "Tobacco pipe"
+  smoke: smoke-curl at 52,-54
+  stem: limb -96,-42,12 -66,-20,13 -34,4,15 black
+  neck: limb -30,4,15 30,22,22 mahogany
+  ring: box 9,17 steel at -26,5 turn 12
+  bowl: blob 26,-46! 28,0 16,34 0,38 both mahogany shaded shine at 52,0
+    mark grain: line -14,-50 -10,40 mahogany-30 2 x 3
+  rim: oval 26,7 mahogany-16 at 52,-46
+  ember: oval 20,4.6 ember at 52,-46
+  leaf: speckle amber 8 1.4 on ember
+glasses : spectacles "Glasses"
+  @note round wire spectacles, front view
+sunglasses : spectacles "Sunglasses" rim_c chocolate lens_c brown+14 wide 7 r 36
+  @note sunglasses with soft square brown lenses in a thin frame, front view
+  lens: box 72,60 lens_c edge rim_c round 20 thick wide at 44,4 mirror
+    mark light: glass-pane w 7 fade .5
+  bridge -8,-10 0,-18 8,-10
+magnifying-glass : group "Magnifying glass"
+  grip: limb 40,30,18 92,84,22 black+8
+  collar: limb 30,20,17 46,36,19 brass
+  rim: oval 58 brass-6 at -16,-28
+  glass: oval 49 ice at -16,-28
+    mark shade: oval 44 ice-10 at 14,14
+    mark glint: arc 38,38 70 190 white 8
+binoculars : group "Binoculars"
+  @note porro-prism binoculars seen from the front, a centre focus wheel
+  @stand
+  eyecup: box 30,24 black round 5 at 25,-154 mirror
+  barrel: blob 8,-146! 40,-146! 52,-126 82,-60 70,-14 26,-14 12,-60! iron-22 mirror
+  bridge: box 26,28 iron+6 round 3 at 0,-122
+    mark rib: stripes iron-30 6 .4
+  axle: box 32,13 steel-10 round 4 at 0,-96
+  ring: oval 40 steel at 46,-42 mirror
+  lens: oval 32 navy at 46,-42 mirror
+    mark light: line -18,6 2,-22 sky+30 6
+    mark light: line -4,12 12,-10 sky+30 4
+
+# ---- sewing and making
+ball-of-yarn : group "Ball of yarn"
+  with color tomato
+  @stand
+  needle: limb -72,-190 30,-60 steel 7
+  bead: oval 9 brass at -72,-190
+  needle: limb 78,-184 -30,-60 steel 7
+  bead: oval 9 brass at 78,-184
+  tail: limb 44,-14 66,-20 80,2 104,0 color-10 6
+  ball: oval 74 color at 0,-72 shaded 10
+    mark wind: line -80,-44+i*13 0,-62+i*13 80,-30+i*13 color-24 2 x 6
+    mark wind: line -50+i*12,-80 -66+i*14,0 -36+i*12,80 color+26 2 x 5
+    mark wind: line 20+i*11,-80 46+i*10,0 14+i*12,80 color-24 2 x 4
+button : group "Button"
+  disc: oval 80 blue shaded
+    mark ring: ring 62,59 blue-24
+    mark glint: arc 71,71 50 195 blue+50 5
+  hole: oval 7 navy x 4 at (odd(i)*2-1)*14,(floor(i/2)*2-1)*14
+  thread: line -14,-14 14,14 white 5 mirror
+pin-cushion : group "Pin cushion"
+  @stand
+  pin: group x 7 at (i-3)*20,-84+abs(i-3)*8 turn (i-3)*18+odd(i)*8
+    needle: line 0,14 0,-56 steel 3
+    bead: oval 7 mix(amber;blue;odd(i)) at 0,-60
+  body: blob 0,-108! 30,-114 72,-96 82,-54 58,-10 0,0 both red shaded
+    mark seam: line 0,-108 (i-2)*26,-60 (i-2)*16,4 red-26 2.4 x 5
+  leaf: leaf 24,12 green around 5 by 0,0 at 0,-104 size 1,.6
+  cord: line 74,-74 86,-50 84,-36 green-20 2
+  berry: blob 0,-12! 10,-8 8,6 0,16! both red at 84,-24
+sewing-needle : group "Needle and thread"
+  needle: limb -64,88,1 36,-60,9 48,-78,12 steel+10
+  eye: line 34,-58 45,-74 slate 4
+  thread: line 4,-84 20,-78 40,-66 60,-50 64,0 30,44 -8,72 6,94 40,92 68,82 red 5
+spool-of-thread : group "Spool of thread"
+  @stand
+  tail: line 50,-36 74,-30 84,-6 104,-2 blue 5
+  foot: drum oak+6 mouth 66 high 14 dip .3 at 0,-6
+  thread: drum blue mouth 52 high 104 dip .2 at 0,-22
+    body
+      mark turn: arc 52,10 180 0 blue-20 1.8 x 12 at 0,-98+i*9
+  head: drum oak+6 mouth 66 high 14 dip .3 at 0,-128
+  ring: oval 36,10 oak-10 at 0,-142 edge none
+  hole: oval 10,4 oak-60 at 0,-142
+scissors : group "Scissors"
+  with metal steel+10, grip orange
+  turn 31
+  blade: poly -7,10 -6,-20 14,-112 14,-10 6,14 metal turn -7
+  blade: poly 7,10 6,-20 -8,-112 -12,-10 -6,14 metal+16 turn 7
+  shank: limb 1.4,-5.5,14 5.5,36,12 grip
+  shank: limb -5.5,-1.4,14 -24,38,12 grip
+  loop: ring 24,12 grip size .8,1 at 20,49 turn -11
+  loop: ring 24,12 grip size .8,1 at -27,56 turn 29
+  screw: oval 5 metal-30 at 0,-6
+thimble : group "Thimble"
+  @stand
+  body: blob 0,-150 34,-140 48,-104 58,-22! 58,-6! 0,4 both steel+10 shaded
+    mark dimple: oval 3.4 steel-24 x 72 at (mod(i;8)-3.5)*14+odd(floor(i/8))*7-3,-134+floor(i/8)*12 edge none
+    mark band: box 140,26 steel+16 at 0,-8
+    mark line: line -70,-22 70,-22 steel-40 3
+sewing-machine : group "Treadle sewing machine"
+  @note the old treadle machine on its iron stand (the 3-D one is a modern electric machine)
+  @3d items/modern/household/sewing-machine
+  @stand
+  with metal black+6
+  leg: poly -8,-86 8,-86 14,-6 20,0 -20,0 -14,-6 metal at 54,0 mirror
+    mark cross: line -10,-80 10,-14 grey 2 mirror
+  bar: box 90,9 metal at 0,-18
+  treadle: box 70,9 metal+20 at 0,-16 turn -4
+  flywheel: spoked r 28 n 6 wood metal hub metal at 54,-48
+  top: slab mahogany+14 w 160 h 11 deep 16 at -2,-86
+  base: box 116,11 metal round 2 at 6,-108
+  body: blob -44,-160! 58,-160 66,-150 64,-112! 32,-112! 26,-134 -18,-136! -18,-114! -44,-120! metal
+    mark scroll: line -30,-148 -10,-144 10,-152 40,-144 50,-126 gold 2.6
+  needle: line -31,-120 -31,-104 steel 3
+  wheel: oval 8,18 steel at 72,-140
+  pin: line 20,-160 20,-172 steel 3
+  spool: box 14,12 red at 20,-176
+fan-folding : group "Folding fan"
+  @note a pleated paper fan spread open
+  with paper_c skin1, wood walnut
+  rib: limb 0,0,3 0,-60,9 wood x 11 turn (i-5)*13.4
+  sheet: sector 112 146 -163 paper_c inner 56
+    mark fold: sector 130 7 -163 paper_c-12 x 11 spin 14
+    mark twig: line -90,-40 -40,-72 10,-84 70,-86 walnut 4
+    mark petal: bloom-tiny pink size 1.6 x 4 at -70+i*34,-52-i*12+odd(i)*10
+  guard: limb 0,0,7 106,-34,11 wood mirror
+  pin: oval 5 gold
+  tassel: line 0,4 6,24 0,34 red 3
+  tail: poly 4,34 8,58 both crimson
+
+# ---- to wash, comb and dress with
+comb : group "Comb"
+  turn -8
+  tooth: box 6,46 brown+4 x 11 at -76+i*8.6,18 thick 1.6
+  tooth: box 3,46 brown+4 x 14 at 18+i*4.9,18 thick 1.2
+  back: box 172,26 brown+10 round 8 at 0,-8
+    mark light: line -80,-7 80,-7 brown+40 3
+hairbrush : steel-tool "Hairbrush" oak
+  no shank ferrule hole
+  neck: limb 0,4 0,-20 oak 15
+  back: oval 44,58 oak at 0,-68
+  pad: oval 34,48 black+10 at 0,-68
+    mark pin: oval 2 grey+30 x 60 at (mod(i;7)-3)*10+odd(floor(i/7))*5,(floor(i/7)-4)*11 edge none
+hair-dryer : group "Hair dryer"
+  @stand
+  cord: limb -26,-12,8 -8,-2,8 30,-8,8 80,-6,8 iron
+  handle: poly -34,-74 -8,-74 -14,-14 -42,-18 magenta+4 round 5
+  switch: box 9,14 white round 2 at -18,-64
+  body: box 136,64 magenta+14 round 28 at -2,-104 shaded shine
+  intake: oval 13,29 slate at -68,-104
+    mark rib: bands slate-30 7 .4
+  nozzle: poly 56,-124 88,-130 88,-78 56,-84 slate round 3
+  air: line 98,0 108,-4 114,2 sky 3 x 3 step 0,16 at 0,-120
+hot-water-bottle : group "Hot-water bottle"
+  @stand
+  body: blob -16,-118! -18,-108 -44,-98 -60,-88 -56,-40 -58,0! 58,0! 56,-40 60,-88 44,-98 18,-108 16,-118! red shaded
+    mark rib: line -40,-66+i*14 0,-78+i*14 40,-66+i*14 red-24 3 x 5
+  neck: box 40,14 red+16 round 4 at 0,-122
+  cap: box 34,26 black round 3 at 0,-140
+    mark rib: stripes black+30 7 .4
+toothbrush : steel-tool "Toothbrush" blue
+  no shank ferrule hole grip
+  hair: box 13,9 white x 4 step 0,-11 at -12,-96
+  hair: box 13,5 sky x 4 step 0,-11 at -12,-96
+  body: limb 0,78,16 0,20,17 0,-60,9 0,-138,13 blue+6
+  grip-in: limb 0,60,7 0,20,8 0,-10,5 sky+30
+toothpaste : group "Tube of toothpaste"
+  turn -28
+  body: blob -74,-32! -20,-26 34,-24! 40,0! 34,24! -20,26 -74,32! white shaded
+    mark label: poly -14,-40 40,-40 40,40 -26,40 blue
+    mark wave: limb -30,34,14 0,6,16 28,-34,14 red
+  crimp: box 14,68 silver_grey at -80,0
+    mark rib: bands grey 12 .3
+  neck: box 9,24 white-10 at 44,0
+  cap: box 30,34 blue-6 round 4 at 62,0
+    mark rib: bands blue-30 6 .4
+tweezers : group "Tweezers"
+  @note slanted steel tweezers
+  arm: limb -6,86,3 -14,0,16 -2,-80,18 steel-10 turn 36
+  arm: limb -2,88,3 4,0,17 2,-80,20 steel+16 turn 36
+    mark rib: line -14,0 14,0 steel-30 1.8 x 10 step 2.6,-3.6 at -4,2
+  end: limb 50,-68 58,-78 steel+4 22
+straight-razor : group "Straight razor"
+  handle: limb -76,60,18 -50,20,18 -18,-18,17 black+8
+    mark light: line -76,52 -24,-22 black+40 2
+  tang: poly -26,-28 -6,-36 8,-14 -10,-8 steel
+  blade: poly 2,-36 72,-64 84,-38 78,-32 10,-8 steel+8 round 2
+    mark edge: line 6,-6 86,-32 steel+50 9
+  pin: oval 5 brass at -14,-20
+shower-head : group "Shower head"
+  hose: limb -52,54,14 -64,76,14 -30,90,14 8,78,14 40,80,14 80,96,14 steel-14
+    mark rib: stripes steel-40 26 .3
+  handle: limb -42,40,22 20,-34,26 steel+24
+  joint: limb -54,58,24 -44,42,24 steel+4
+  head: oval 52,54 steel+18 at 34,-60
+  plate: oval 41,43 steel+44 at 34,-60
+    mark hole: oval 2.6 slate x 48 at (mod(i;8)-3.5)*10+odd(floor(i/8))*5-2,(floor(i/8)-2.5)*12 edge none
+toilet-roll : drum "Toilet roll" white mouth 62 high 130 dip .3
+  @stand
+  sheet: poly 40,-106 98,-104 94,-60 98,8 40,8 white-6 behind
+  body
+    mark dot: speckle white-10 24 1.6
+  ring: ring 46-i*10,44-i*10 white-14 size 1,.3 x 2 at 0,-130 edge none
+  core: oval 22,6.6 card at 0,-130
+  hole: oval 16,4.4 card-50 at 0,-130
+chamber-pot : vessel-round "Chamber pot" white mouth 78 high 88 dip .3 inside_c silver_grey
+  @stand
+  ear: ear-handle white-4 h 36 out 26 girth 10 at 74,-68 behind
+  body 78,-88! 74,-72 86,-44 62,-10 40,0! 0,6
+    mark foot: box 200,8 blue at 0,2
+  rim color blue
+make-up : group "Make-up set"
+  @note lipstick, an open powder compact and a powder brush
+  @stand
+  mirror: group at -30,-90
+    rim: oval 48 brass
+    glass: oval 39 ice
+      mark light: glass-pane
+  compact: drum brass mouth 50 high 14 dip .3 at -28,-18
+  powder: oval 40,10 skin2 at -28,-32
+  tube: box 30,62 brass at 58,-31 shaded
+  collar: box 24,26 steel at 58,-74
+  stick: poly -9,0 -9,-34 8,-46 9,0 crimson at 58,-86
+  handle: limb -92,-2,10 -14,-16,11 black
+  ferrule: limb -14,-16 6,-20 steel 12
+  hair: blob 4,-28! 28,-32 52,-20 34,-10 8,-10! tan-10
+perfume-bottle : group "Perfume bottle"
+  @stand
+  body: poly 34,-98 52,-80 52,-20 34,0 both pink shaded
+    mark facet: poly 26,-80 36,-70 36,-28 26,-18 both pink+40
+    mark light: line -44,-70 -30,-88 white 5
+  collar: box 26,20 brass at 0,-108 round 2
+  tube: line 8,-118 30,-132 60,-132 78,-110 80,-94 brass 7
+  bulb: oval 21,27 crimson at 82,-64
+    mark net: mesh amber 8 1.4
+  tassel: poly 4,-38 12,-6 both brass at 82,0
+umbrella : group "Umbrella"                          # the middle of its stick at the origin
+  with color red
+  stick: line 0,16 0,-60 walnut 7
+  crook: limb 0,10 0,28 -10,36 -20,28 -20,20 walnut 7
+  cloth: blob 0,-108 52,-92 88,-44! 72,-50 60,-34! 40,-46 22,-32! 0,-42 both color shaded 8
+    mark gore: blob 0,-112! 34,-78 60,-30! 40,-30 22,-30! 14,-80 color-24 mirror
+  tip: line 0,-108 0,-122 walnut 4
+walking-stick : group "Walking stick"
+  with color brown
+  stick: limb 24,94,13 24,-60,15 12,-90,16 -12,-94,16 -28,-76,16 -30,-50,17 color
+  ferrule: box 15,12 black at 24,94 round 2
+  ring: box 15,4 steel at 24,82
+
+# ---- to look at
+birdcage : group "Birdcage"
+  @note a domed brass cage with a canary on its perch
+  @stand
+  hook: ring 9,5 brass at 0,-190
+  bar-far: line 0,-176 (i-2.5)*12,-150 (i-2.5)*22,-96 (i-2.5)*22,-20 brass-30 2 x 6
+  perch: limb -54,-66 54,-66 oak 6
+  bird: group at -2,-82
+    tail: leaf 30,11 yellow-12 turn 138 at -6,8
+    body: blob -14,8 -8,-10 2,-22 14,-20 14,-6 4,12 yellow
+    wing: leaf 24,12 yellow-16 turn 120 at 6,-8
+    bill: poly 13,-20 24,-16 13,-13 orange
+    eye: oval 1.8 black at 8,-17
+  bar: line 0,-178 (i-3)*12,-152 (i-3)*20,-100 (i-3)*20,-18 brass 3 x 7
+  hoop: arc 60,7 180 0 brass 4 at 0,-104
+  hoop: arc 61,7 180 0 brass 4 at 0,-60
+  base: drum brass-6 mouth 68 high 14 dip .18 color brass-6 at 0,-6
+  knob: oval 7 brass at 0,-178
+picture-frame : group "Picture frame"
+  @note a gilt frame hanging from a nail
+  cord: line -40,-66 0,-92 40,-66 brown 2.4
+  nail: oval 4 steel at 0,-92
+  picture: picture-frame w 132 h 92 wide 20
+    frame shaded
+  view: landscape size .84 at 0,0
+  boss: oval 8 gold+14 x 4 at (odd(i)*2-1)*78,(floor(i/2)*2-1)*58
+  boss: oval 16,6 gold+14 x 2 step 0,122 at 0,-61
+flowerpot : vessel-round "Flowerpot" terracotta mouth 50 high 74 dip .2 inside_c soil
+  @note a terracotta pot with a flowering geranium
+  @3d items/tools/flowerpot
+  @stand
+  dish: drum terracotta-6 mouth 58 high 8 dip .2 at 0,2 behind
+  body 50,-74! 50,-54! 44,-52! 34,0! 22,6 0,8
+    mark rim: box 120,24 terracotta+12 at 0,-64
+    mark under: arc 48,8 180 0 terracotta-30 3 at 0,-52
+  stalk: limb 0,-70 (i-1)*28,-160+abs(i-1)*14 green-10 5 x 3
+  truss: bloom-truss red disc pink r 17 h 14 n 9 x 3 at (i-1)*32,-164+abs(i-1)*16
+  leaf: group x 6 at (mod(i;3)-1)*32+floor(i/3)*8-4,-102+floor(i/3)*18+abs(mod(i;3)-1)*6
+    blade: oval 23,19 foliage-4 scallop 3,8
+    ring: arc 13,10 200 170 foliage-24 2.4
+vase : vessel-round "Vase" blue+6 mouth 18 high 104 dip .3 inside_c navy
+  @note a tall glazed vase with tulips and daisies
+  @stand
+  stalk: limb 0,-100 (i-1)*22,-130 (i-1)*36,-156-odd(i)*14 green 5 x 3 behind
+  stalk: limb 0,-100 34,-112 56,-130 green 4 mirror behind
+  leaf: leaf 60,17 leaf turn -28 at 4,-104 behind mirror
+  tulip: bloom-cup mix(red;orange;1-abs(i-1)) size .62 x 3 at (i-1)*36,-150-odd(i)*14
+  daisy: group at 58,-134 mirror
+    petal: oval 7 white around 9 by 9,0 thick 1.4
+    heart: oval 6 amber
+  body 18,-104! 14,-94 34,-66 36,-34 22,-8 24,0! 0,5
+    mark band: arc 40,8 180 0 blue+44 4 at 0,-70
+    mark band: arc 30,7 180 0 blue+44 4 at 0,-20
+    mark diamond: ngon 9 4 none edge blue+44 thick 2 x 3 step 24,0 at -24,-46
+window-blind : group "Window blind"
+  @note a roller blind half drawn in a window
+  frame: box 164,166 white at 0,-4
+  view: view at 0,-2
+    frame: box 146,146 day
+    cloud: oval 22,11 white at 46,26 edge none
+    hill: blob -80,48! -40,34 0,50 40,36 80,48! 80,90! -80,90! meadow
+  mullion: box 9,146 white at 0,-2
+  blind: box 148,82 beige at 0,-40
+    mark slat: line -80,0 80,0 beige-14 2 x 7 step 0,11 at 0,-34
+  roll: box 166,15 beige-10 round 7 at 0,-84
+  rail: box 156,9 oak-6 round 3 at 0,2
+  cord: line 0,6 0,22 cream-20 2
+  pull: oval 5,8 oak at 0,30
+  sill: box 184,13 white round 3 at 0,84

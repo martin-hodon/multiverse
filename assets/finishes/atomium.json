@@ -1,0 +1,135 @@
+{
+ "name": "Atomium",
+ "building": "architecture/atomium",
+ "_about": "The Atomium (tools/archgen/atomium.py): the spheres clad in big stainless triangles, the tubes brushed steel, the panorama band and portholes dark glass, the entrance glazed; inside pale floors.",
+ "stone": {
+  "color": "#c9ced3",
+  "accent": "#9aa1a8",
+  "pat": "plaster"
+ },
+ "rules": [
+  {
+   "parts": [
+    "portholes",
+    "panorama glass"
+   ],
+   "pattern": "materials/curtain wall",
+   "palette": "dubai-glass",
+   "_about": "the windows"
+  },
+  {
+   "parts": [
+    "entrance",
+    "pavilion"
+   ],
+   "side": "out",
+   "pattern": "materials/curtain wall",
+   "palette": "dubai-glass",
+   "_about": "the glazed ground buildings"
+  },
+  {
+   "parts": [
+    "base sphere",
+    "lower sphere",
+    "centre sphere",
+    "upper sphere",
+    "top sphere"
+   ],
+   "side": "out",
+   "map": "revolve",
+   "count": 8,
+   "pattern": "materials/triangle panels",
+   "palette": [
+    "#d6dade",
+    "#a9afb5",
+    "#f3f5f7",
+    "#6c7379"
+   ],
+   "moss": false,
+   "_about": "the spheres' stainless triangles, eight round"
+  },
+  {
+   "parts": [
+    "base sphere",
+    "lower sphere",
+    "centre sphere",
+    "upper sphere",
+    "top sphere"
+   ],
+   "color": "#e8e6e1",
+   "accent": "#d6d3cc",
+   "pat": "plaster",
+   "_about": "inside the spheres: white"
+  },
+  {
+   "parts": [
+    "base floor",
+    "centre floor",
+    "emergency floor",
+    "lower floor",
+    "top floor",
+    "base stair",
+    "lower stair",
+    "escalators base-lower",
+    "stairs lower-centre",
+    "centre stair",
+    "stairs centre-upper",
+    "emergency stair",
+    "stairs upper-top",
+    "top stair",
+    "base stair railing",
+    "lower stair railing",
+    "lower stair newel",
+    "centre stair railing",
+    "emergency stair railing",
+    "emergency stair newel",
+    "top stair railing",
+    "top stair newel",
+    "shaft",
+    "shaft top",
+    "shaft cap"
+   ],
+   "color": "#d3d5d6",
+   "accent": "#bfc2c4",
+   "pat": "plaster",
+   "_about": "inside: plain pale floors, stairs and the lift's core"
+  },
+  {
+   "parts": [
+    "tubes base-lower",
+    "tubes lower-centre",
+    "tubes lower-upper",
+    "tubes centre-upper",
+    "tubes upper-top",
+    "bipods",
+    "collar",
+    "panorama mullions",
+    "bulkheads",
+    "shaft flange",
+    "collars base-lower",
+    "collars lower-centre",
+    "collars lower-upper",
+    "collars centre-upper",
+    "collars upper-top"
+   ],
+   "pattern": "materials/metal",
+   "palette": "chrysler-steel",
+   "moss": false,
+   "_about": "the tubes' steel"
+  },
+  {
+   "surface": "floor",
+   "parts": [
+    "plaza"
+   ],
+   "pattern": "floors/flagstones",
+   "palette": "granite",
+   "_about": "the plaza"
+  },
+  {
+   "pattern": "materials/metal",
+   "palette": "chrysler-steel",
+   "moss": false
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+# ANIMALS TOGETHER, AND WHERE THEY LIVE
+
+animals : group "Animals"
+  @stand
+  horse: mule at -64,-34 size .8
+    coat rust mane black
+    head muzzle rust
+  cat: kitten at 78,24 size .8
+  bird: songbird at 60,-96 size .55
+    coat blue
+  fish: goldfish at -100,-128 size .42
+
+pets : group "Pets"
+  @stand
+  dog: puppy at -46,-6
+  cat: kitten at 46,12 size .8 flip
+  budgie: songbird at 6,-88 size .5
+    coat lime
+    head coat yellow
+  perch: line -30,-68 44,-68 oak 5
+
+farm-animals : group "Farm animals"
+  @stand
+  cow: suckling at -20,-40
+    calf: none
+  pig: sow at 74,20 size .6 flip
+    piglet: none
+  sheep: lamb at -84,24 size .66
+  hen: hen at 0,36 size .4
+
+wild-animals : scene "Wild animals"
+  air amber+44  earth straw+4  horizon 14
+  far: acacia at -84,24 size .34 under ground
+  giraffe: giraffe at -62,58 size .74
+  elephant: elephant at 44,46 size .66 flip
+  lion: lion at 2,84 size .56
+  grass: tuft-hay size 1 x 4 at -96+i*64,96
+
+game : scene "Game (animals hunted)"
+  earth grass-6  horizon 0
+  trees: tree-fir x 6 at -100+i*40,10 size 1.1
+  stag: fallow-deer at -50,24 size .66
+  boar: boar-pig at 58,34 size .5 flip
+    coat chocolate-6 hoof black
+  hare: hare at 8.4,69 size 0.463
+
+prey : scene "Prey"
+  earth meadow  horizon 40
+  fox: dog-like at -44,30 size .8
+    coat orange-8 belly white
+    leg-front turn -34
+    far-front turn -44
+    leg-back turn 26
+    far-back turn 34
+    tail tip white
+    head turn 14
+  hare: hare at 71,57 size 0.53
+    leg-front turn -40
+    far-front turn -50
+  dust: oval 7-i*2,4-i cream x 3 at 36-i*12,76 edge none
+
+beast-monster : bear-like "Beast"
+  coat coal+14  belly coal+20  hoof black  leg 40
+  trunk shaggy 7,30
+  neck shaggy 5,16
+  head r 21 long 32 snout 19 turn 6
+  head.ear-near: ear-cat len 24
+  head.ear-far: ear-cat len 24
+  head.eye: eye-wide 5 red
+  head
+    maw: blob 12,10! 30,9 40,14! 32,26 18,24 crimson
+      mark fang: poly -3,-2 3,-2 0,9 tooth x 4 at 16+i*6.4,11
+  leg-front.foot
+    claw: leaf 9,4 bone x 3 at 8+i*4,-2 turn 40 thick 1.2
+  leg-back.foot
+    claw: leaf 9,4 bone x 3 at 8+i*4,-2 turn 40 thick 1.2
+  tail: tail-bushy coat coal+14 len 70
+
+shelter-animal : building "Animal shelter"
+  wall cream  roofs teal  wide 170 high 70 bays 4 floors 1
+  no door
+  windows.window pane sky-30
+  board: box 74,40 white round 5 at 0,-92
+    paw: paw-print at 0,2 size .62
+  dog: puppy at -44,-26 size .62
+  cat: kitten at 50,-20 size .48 flip
+
+paddock : scene "Enclosure"
+  horizon -10
+  tree: tree-round at -80,0 size 1.2
+  pony: mule at -14,18 size .56
+    coat rust mane black
+  goat: billy-goat at 60,32 size .46 flip
+  rail: box 240,7 oak x 2 at 0,48+i*18
+  post: box 9,48 oak-10 round 2 x 6 at -100+i*40,58
+
+breeds : group "Breeds"
+  @stand
+  hound: dog-like at -96,-14 size .8
+    coat white long 96 leg 52
+    mark patch: blob -40,-20 10,-24 10,4 -30,6 rust on trunk
+    head.ear-near: ear-flop coat rust at -4,-8 turn 100
+    head.ear-far: none
+    tail: tail-thin turn 90 len 40
+  sausage: dog-like at 4,20 size .62
+    coat rust-10 long 128 deep 36 leg 14 limb 14
+    head.ear-near: ear-flop coat rust-30 at -4,-6 turn 100 len 26 w 14
+    head.ear-far: none
+    tail: tail-thin turn 60 len 46
+  poodle: dog-like at 92,-6 size .72
+    coat ivory leg 46
+    trunk scallop 4,18
+    head.crest: oval 13,11 ivory scallop 4,9 at 0,-13
+    head.ear-near: ear-flop coat ivory-10 at -8,-4 turn 100 len 24 w 14
+    head.ear-far: none
+    tail: oval 9 ivory scallop 3,8 at -52,-30
+
+cattle : scene "Cattle"
+  horizon -20
+  back: bovine x 2 at -50+i*96,-6 size .5
+    coat rust-10
+  cow: suckling at -30,46 size .66
+    calf: none
+  bull: bull at 74,56 size .5 flip
+
+nest : group "Nest"
+  branch: limb -96,52,10 -20,40,15 96,46,8 bark
+  branch: limb 20,42,9 56,20,6 84,-14,3 bark
+  leaf: leaf 22,11 leaf x 4 at 58+i*9,20-i*13 turn -20-odd(i)*100
+  nest: nest-cup
+clutch : group "Clutch of eggs"
+  straw: blob -92,20 -50,2 50,2 92,20 60,40 -60,40 straw shaggy 6,40
+  egg: oval 17,22 ivory-4 x 4 at -45+i*30,2 turn (i-1.5)*8 shaded
+  egg: oval 18,23 ivory x 3 at -32+i*32,16 turn (i-1)*12 shaded
+    mark speck: speckle brown 10 1.6
+
+pack : night-scene "Pack"
+  earth snow-14  horizon 30
+  wolf: wolf-grey x 3 at -74+i*66,26-odd(i)*14 size .5
+  wolf-front: wolf-grey at 0,58 size .68
+wolf-grey : dog-like
+  coat grey-6  belly cream  iris amber
+swarm : group "Swarm"                                # thick in the middle, looser outside
+  bee: bee-small x 26 at 27*sqrt(i+.4)*cos(i*137.5),23*sqrt(i+.4)*sin(i*137.5) size 1.7 turn rnd(i+7)*70-35
+leash : group "Lead"
+  @stand
+  dog: puppy at 20,0
+  collar: line 24,-14 32,-8 44,-12 red 5
+  lead: line 28,-12 4,-60 -44,-88 -66,-104 red 4
+  loop: ring 15,11 red at -76,-114
+
+burrow : scene "Burrow"
+  earth soil  horizon -30
+  turf: blob -130,-30! -60,-34 40,-26 130,-31! 130,-20! 40,-15 -60,-22 -130,-19! grass
+  tunnel: limb -76,-34,24 -50,0,24 10,24,26 soil-40
+  chamber: oval 56,34 soil-40 at 34,36 edge none
+  bed: blob -6,58 34,48 74,58 60,70 6,70 straw shaggy 3,22
+  rabbit: hare at 34,43 size 0.463
+    coat grey+6
+  stone: oval 6,4 soil+16 x 5 at -96+i*22,64+odd(i)*14
+  tuft: tuft x 4 at -20+i*34,-26
+
+den : scene "Den"
+  earth forest+6  horizon 20
+  trees: tree-fir x 6 at -104+i*42,24 size 1.2
+  mound: blob -100,74! -84,0 -20,-34 60,-24 98,20 106,74! stone rough 3,16
+  mouth: blob -50,74! -46,26 -6,4 40,24 48,74! coal
+  bear: bear-like at -6,48 size .42
+    coat brown+8
+  grass: tuft x 5 at -96+i*46,80
+
+spawn : group "Spawn"
+  egg: oval 16 sky+34 x 19 at 15*sqrt(i)*cos(i*137.5),14*sqrt(i)*sin(i*137.5) thick 2 fade .81
+    mark embryo: blob -6,-1 0,-6 6,0 2,5 -5,4 black
+    mark glint: oval 3,2 white at -6,-8
+
+anthill : scene "Anthill"
+  earth forest+8  horizon 40
+  trees: tree-fir x 5 at -100+i*50,44 size 1.3
+  heap: anthill-heap at 0,74 size 1.15
+  ant: ant x 5 at -86+i*42,84-odd(i)*8 size 0.18
+termite-mound : scene "Termite mound"
+  air dawn  earth sand-10  horizon 44
+  tree: tree-acacia at 78,46
+  mound: blob -52,80! -44,40 -30,30 -32,-20 -18,-34 -12,-72 2,-80 12,-50 24,-40 26,10 38,24 44,80! clay
+    mark ridge: line -20+i*13,-60+abs(i-1)*20 -26+i*17,80 clay-16 3 x 4
+  hole: oval 3,4 clay-40 x 5 at -20+i*9,40-odd(i)*22 edge none
+  grass: tuft x 5 at -96+i*48,82
+    leaves straw-20
+
+rut : scene "Rut: two stags fight"
+  air dawn  earth moss  horizon 40
+  stag: stag-lowered at -62,20 size .84
+  rival: stag-lowered at 62,20 size .84 flip
+stag-lowered : cervine
+  coat rust-16  belly tan
+  neck 34,-4,34 56,-20,20
+  neck shaggy 2,16
+  head turn 48
+  antler: antler at head.horns len 50 turn 58
+honeycomb : group "Honeycomb"
+  frame: view
+    face: blob -74,-60 0,-68 72,-62 78,0 60,60 -10,66 -72,56 honey-10
+    cells: honeycomb-cells size 1.1
+  drip: leaf 34,15 honey+6 at 20,60 turn 90 fat .75 blunt
+

@@ -11,6 +11,7 @@
 # small dome and portal; the great minaret and four smaller ones on the complex's corners.
 #   The courtyard front faces +z; the hall stands at the -z end. This script writes the components too.
 import os, json, math
+from kit import parts_build
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 COMP = os.path.join(ROOT, "assets/architecture/components")
 Q = math.pi / 2
@@ -272,8 +273,7 @@ write(os.path.join(COMP, "omani-minaret.json"), {
     "finial": {"type": "column", "radius": "r * 0.05 + 0.06", "height": "fin", "sides": 6, "taper": 0.4, "at": [[0, -0.05, 0, 0]], "atop": "cap", "standsOn": ["cap"]}}})
 
 # ================================================================= the mosque
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 
 # ---- the sahn and its riwaq: four arcade walks round the complex, their backs its outer wall
 CX, CZ = 160.0, 200.0                       # the complex, outside

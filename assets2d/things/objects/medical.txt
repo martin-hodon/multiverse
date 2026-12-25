@@ -1,0 +1,260 @@
+# THINGS OF SICK-ROOM AND SURGERY.
+bandage : group "Bandage"
+  @note roll of gauze bandage, its end unrolled along the ground
+  @stand
+  end: poly 20,34 88,48 88,60 10,56 white-6 round 1
+    mark weave: mesh silver 5 1
+  body: box 90,84 white-4 round 10 at 0,14 shaded
+    mark weave: mesh silver 9 1
+  roll: oval 21,42 white at -45,14
+  turn: oval 15-i*4.4,31-i*9 none x 3 at -45,14 edge silver-20 thick 1.6
+crutch : group "Crutch"
+  @note wooden underarm crutch, front view
+  @3d items/tools/crutch
+  @stand
+  pad: box 82,18 grey-10 round 8 at 0,-84
+  side: limb 32,-76 30,-20 8,32 oak+16 11 flat mirror
+  grip: box 64,12 black+10 round 5 at 0,-14
+  foot: box 13,52 steel at 0,58
+  hole: oval 2 slate x 3 at 0,48+i*10
+  clamp: box 20,22 oak round 3 at 0,34
+  bolt: oval 2.6 steel at 0,34
+  tip: poly -10,80 10,80 12,92 -12,92 black round 3
+dentist-chair : group "Dentist's chair"
+  @note reclining chair on a pillar, an overhead lamp and an instrument tray
+  @stand
+  foot: oval 48,7 steel-10 at 0,82
+  post: box 24,62 silver at 0,52 shaded
+  arm: poly -56,20 -56,-88 28,-88 28,-70 20,-70 20,-80 -48,-80 -48,20 steel round 2
+  lamp: poly 6,-70 42,-70 36,-54 12,-54 silver round 2
+  light: oval 12,3 sun at 24,-54
+  tray-arm: box 98,7 steel at -4,-26
+  tray: poly 40,-32 90,-32 80,-22 44,-22 silver round 2
+  tool: line 54+i*8,-34 60+i*8,-40 steel-30 2 x 3
+  leg: limb 28,8 58,20 82,44 turquoise-6 15
+  back: limb -60,-46 -30,4 turquoise-6 20 shaded
+  seat: box 66,18 turquoise-6 round 8 at 2,12 shaded
+  head: box 24,18 turquoise-14 round 7 at -68,-64 turn -30
+  rest: limb -28,-6 8,-6 silver 7
+  plate: box 20,8 silver round 3 at 88,50
+face-mask : group "Face mask"
+  @note pleated surgical mask with ear loops, front view
+  loop: limb 64,-28 84,-24 92,0 84,24 64,26 silver+40 5.5 mirror
+  mask: blob -66,-32! 0,-42 66,-32! 64,30! 0,42 -64,30! sky shaded
+    mark pleat: line -80,-18+i*14 0,-22+i*15 80,-18+i*14 sky-22 5 x 4
+  wire: line -30,-35 0,-38 30,-35 silver+50 3
+false-teeth : group "Dentures"
+  @note a set of false teeth, pink gums, upper and lower, front view
+  @fit .85
+  gum: blob -72,-22! -56,-46 0,-56 56,-46 72,-22! 0,-28 rose+20 shaded
+  gum: blob -66,30! 0,36 66,30! 54,54 0,64 -54,54 rose+20 shaded
+  tooth: box 16-abs(i-3.5)*1,34-abs(i-3.5)*2.4 tooth round 4 x 8 at (i-3.5)*15,-15-abs(i-3.5)*1.6
+  tooth: box 14.6-abs(i-3.5)*.8,28-abs(i-3.5)*1.6 tooth round 4 x 8 at (i-3.5)*14.4,18+abs(i-3.5)*1.2
+first-aid-kit : group "First aid kit"
+  @note green box with a white cross and a carrying handle
+  @stand
+  handle: arc 18,14 180 180 black 8 at 0,-52
+  side: poly 60,-36 82,-52 82,42 60,60 green-34
+  lid: poly -76,-36 -52,-52 82,-52 60,-36 green+20
+  body: box 136,96 green-6 round 2 at -8,12
+    mark lid: box 200,18 green+8 at 0,-30
+    mark seam: line -90,2 90,2 green-34 2
+  latch: box 10,14 silver round 2 at 40,4
+  latch: box 10,14 silver round 2 at -56,4
+  cross: cross-plain white 46 at -8,8
+cross-plain : group                                   # w wide
+  with color white, w 40
+  poly 0-w*.17,-w/2 w*.17,-w/2 w*.17,-w*.17 w/2,-w*.17 w/2,w*.17 w*.17,w*.17 w*.17,w/2 0-w*.17,w/2 0-w*.17,w*.17 -w/2,w*.17 -w/2,-w*.17 0-w*.17,-w*.17 color thick 1.6
+gas-mask : group "Gas mask"
+  @note rubber face piece, two round eye glasses, a filter canister at the mouth
+  strap: limb 50,-26 84,-40 black+10 11 mirror
+  strap: limb 50,24 84,36 black+10 11 mirror
+  face: blob 0,-84 40,-72 62,-28 54,20 28,60 0,66 both olive-34 shaded
+    mark gloss: line -30,-66 0,-74 30,-66 olive+10 4
+  eye: group at 25,-22 mirror
+    rim: oval 20 grey+10
+    glass: oval 14 sky+30 shine
+  mount: oval 34 olive-44 at 0,40
+  filter: oval 26 olive at 0,40
+  ring: oval 17 none at 0,40 edge olive-30 thick 1.8
+  hole: oval 1.7 olive-50 around 10 by 12,0 at 0,40 edge none
+  hole: oval 1.7 olive-50 around 5 by 5,0 at 0,40 edge none
+hearing-trumpet : group "Ear trumpet"
+  @note Victorian horn hearing aid: a brass bell, a curved tube to an ear piece
+  tube: limb -26,20,12 -52,18,12 -66,-4,11 -62,-26,10 brass
+  ear: box 16,18 black round 5 at -60,-34 turn 20
+  horn: blob -30,14! 0,8 30,-8 58,-34! 58,42! 30,24 0,24 -30,26! brass shaded
+    mark ring: box 5,90 brass-26 at 2,16
+    mark ring: box 5,90 brass-26 at 30,8
+  bell: oval 14,42 brass+10 at 58,4
+  hollow: oval 8,33 brass-50 at 59,4
+hospital-bed : group "Hospital bed"
+  @note adjustable bed: thick mattress, head section raised at a hinge, blanket, side rail, castors
+  @stand
+  wheel: group x 2 at -66+i*122,66
+    fork: box 9,24 steel at 0,-14
+    tyre: oval 11 rubber
+    hub: oval 5 silver
+  board: box 24,94 blue+34 round 5 at -80,-2
+  board: box 22,60 blue+34 round 5 at 80,14
+  lift: line -40,52 10,40 60,52 steel 4
+  head: limb -52,-30 -14,28 silver+76 30 flat
+  pillow: box 44,24 white round 10 at -46,-26 turn 57
+  rail: box 146,9 silver at 0,42
+  mattress: box 86,20 silver+70 round 5 at 26,28
+  blanket: blob -14,-4! 66,-2! 68,36! -14,36! green+44 shaded
+    mark fold: line 0,12 40,6 70,12 green+10 2
+  turned: box 18,42 green+58 round 5 at -8,16
+  guard: limb x 2 -18,22+i*18 42,22+i*18 steel 6
+  guard-end: limb -18,22 -18,40 steel 6 x 2 step 60,0
+  hinge: oval 4 steel-20 at -24,36
+leech-jar : group "Apothecary jar"
+  @note maiolica albarello: waisted jar, blue and yellow bands, a blank label scroll, parchment tied over
+  @stand
+  body: blob 0,-60 40,-56! 42,-44 32,-24 32,24 42,50 40,74! 0,80 both cream+20 shaded
+    mark band: box 120,12 blue-10 at 0,-42
+    mark band: box 120,10 blue-10 at 0,62
+    mark band: box 120,6 amber at 0,-30
+    mark band: box 120,6 amber at 0,48
+    mark wave: zigzag blue 90 9 5 at 0,-20
+    mark wave: zigzag blue 90 9 5 at 0,34
+  label: box 58,38 cream+60 round 3 at 0,8
+    mark edge: line 24,-20 24,20 blue 3 mirror
+  cloth: blob -44,-50 -42,-72 -20,-82 0,-84 20,-82 42,-72 44,-50 20,-56 0,-52 -20,-56 beige wavy 1.4,10 shaded
+  string: line -40,-62 0,-58 40,-62 red-20 3
+medicine-bottle : group "Medicine bottle"
+  @note brown glass bottle with a white cap and a paper label
+  @stand
+  body: blob 0,-46 14,-44! 18,-34 44,-22 48,-4 48,70 42,78! 0,80 both brown-4 shaded
+    mark gloss: box 8,120 brown+26 at -34,20
+  neck: box 32,14 brown-10 round 2 at 0,-46
+  label: box 96,64 paper at 0,28
+    mark top: box 120,13 green-6 at 0,-24
+    mark line: line -34,-6+i*12 34-i*8,-6+i*12 tan 3 x 3
+  cap: box 48,34 white-3 round 4 at 0,-68
+    mark rib: stripes grey+30 11 0 .25
+pills : group "Pills"
+  @note blister pack of tablets, one pushed out, a capsule beside
+  under: box 124,140 grey-20 round 6 at 4,5 turn -10
+  card: box 124,140 silver round 6 turn -10 shaded
+  blister: group turn -10
+    bed: oval 23,13 silver+40 x 8 at -28+odd(i)*56,-50+floor(i/2)*32
+    pill: oval 15,7.6 silver+80 x 8 at -28+odd(i)*56,-50+floor(i/2)*32
+    torn: star 13 7 .55 slate at 28,-18
+  capsule: limb 58,34 84,18 red 17
+    mark half: box 40,60 amber at 88,14 turn -32
+  tablet: oval 16,7 white+20 at 74,54
+    mark score: line -4,-10 4,10 grey 2
+plague-doctor-mask : group "Plague doctor's mask"
+  @note 17th-century beaked leather mask with glass eyes, three-quarter view
+  head: blob -30,-76 14,-74 46,-40 40,0 30,44 -10,64 -50,40 -76,0 -66,-52 chocolate shaded
+    mark gloss: line -48,-54 -20,-64 6,-62 chocolate+30 4
+  strap: limb -72,14 -44,12 -20,-14 leather 7
+  buckle: oval 5 brass at -72,14
+  beak: blob -2,-2! 20,-16 52,-10 76,30 98,68! 56,56 22,38 0,24 brown-10 shaded
+    mark stitch: line 4,14 40,22 66,42 92,64 cream-10 1.8
+    mark seam: line 6,-4 48,4 92,62 brown-34 2
+  eye: group at -6,-28
+    rim: oval 18 brass
+    glass: oval 12 sky+20 shine
+  eye: group at 30,-30 size .78,1
+    rim: oval 18 brass
+    glass: oval 12 sky+20 shine
+plaster : group "Sticking plaster"
+  @note two adhesive bandage strips crossed
+  strip: plaster-tape mix(tan;skin2;.6)-8 turn 32
+  strip: plaster-tape mix(tan;skin2;.6) turn -32
+plaster-tape : group                                  # a sticking plaster, 160 long
+  with color tan
+  body: box 160,46 color round 22 shaded
+    mark hole: oval 1.8 color-20 x 12 at (mod(i;6)-2.5)*26,(floor(i/6)*2-1)*10 edge none
+  pad: box 46,36 color+44 round 3
+    mark hole: spots color+10 4 1.4
+plaster-cast : group "Plaster cast"
+  @note white plaster cast on a lower leg, toes showing, a walking heel
+  @stand
+  toe: oval 13,9 skin2 at 84,46
+  toe: oval 8,5 skin2-6 x 3 at 82+i*2,40+i*5 thick 1.4
+  leg: box 44,24 skin2 at 0,-52 edge skin2-50
+  trouser: poly -34,-88 26,-88 32,-62 26,-54 -30,-54 -36,-62 denim round 3 shaded
+  cast: blob -30,-46! 28,-46! 26,0 28,24 52,34 74,34! 74,60! -26,60! -34,40 -28,0 silver+66 shaded
+    mark wrap: line -50,-34+i*13 40,-40+i*13 silver-2 2 x 8
+  heel: box 26,10 black round 3 at 24,64
+  heart: heart red r 7 at -6,-10 fade .85
+  smile: group at 10,16
+    oval 7 none edge blue thick 1.8
+    arc 3.6,3 140 20 blue 1.6
+    oval 1 blue at 2.4,-1.6 mirror edge none
+scalpel : group "Scalpel"
+  @note surgical knife with a curved blade, front view at a slant
+  turn 40
+  handle: poly -9,-8 9,-8 8,84 0,92 -9,88 steel round 3 shaded
+    mark grip: mesh steel-34 6 1.4
+  smooth: box 18,44 steel round 2 at 0,62 edge none
+  blade: blob -7,-8! 7,-8! 8,-40 2,-68 -6,-84! -8,-40 silver+20
+    mark edge: line 8,-10 9,-42 2,-76 silver-24 3
+stethoscope : group "Stethoscope"
+  @note ear tubes, rubber tubing and a chest piece, laid flat
+  @stand
+  tube: limb -8,-14 -8,20 -26,54 0,78 40,60 54,34 navy+10 12
+  arm: limb -8,-22 -36,-40 -36,-74 -22,-88 silver 8
+  arm: limb -8,-22 20,-40 20,-74 6,-88 silver 8
+  spring: arc 28,14 180 0 steel 5 at -8,-52
+  fork: limb -22,-28 -8,-14 6,-28 navy+10 12
+  tip: oval 7,6 black at -20,-89
+  tip: oval 7,6 black at 4,-89
+  rim: oval 30 silver at 60,24
+  disc: oval 23 silver+50 at 60,24
+  mid: oval 5 steel at 60,24
+stretcher : group "Stretcher"
+  @note canvas stretcher: two poles with bare handle ends, spreader bars, small steel feet
+  @stand
+  pole: limb -94,-20 94,-20 oak-10 8
+  cloth: blob -64,-20! 64,-20! 74,4 50,16 0,20 -50,16 -74,4 khaki shaded
+  leg: poly 44,-24 52,-24 50,24 56,24 58,-2 66,-2 64,32 41,32 iron mirror
+  pole: limb -102,4 102,4 oak 10
+  sleeve: box 134,9 khaki-14 round 2 at 0,4
+syringe : group "Syringe"
+  with drink red+30
+  @note glass barrel with a measured dose, a needle, shown diagonally, needle up
+  turn 45
+  needle: line 0,-54 0,-104 steel-20 3
+  drop: oval 3 sky at 0,-108
+  hub: poly -7,-54 7,-54 4,-66 -4,-66 green+30
+  rod: box 10,54 silver at 0,52
+  thumb: box 40,11 silver+20 round 4 at 0,80
+  barrel: box 32,86 glass round 3 at 0,-10
+    mark drink: box 60,46 drink at 0,-32
+    mark stopper: box 60,11 black at 0,-4
+    mark gloss: line -9,-60 -9,60 white 4 fade .64
+  scale: line 6,0 15,0 slate 1.8 x 8 at 0,-44+i*9
+  flange: box 54,11 silver+20 round 4 at 0,36
+thermometer : group "Clinical thermometer"
+  @note glass mercury thermometer, front view at a slant
+  turn 34
+  tip: poly -11,58 11,58 5,86 0,92 -5,86 steel+10 round 3
+  body: box 22,140 glass round 8 at 0,-12 shaded
+    mark column: line 0,-46 0,70 red 3.4
+    mark gloss: line -7,-80 -7,60 white 3
+  scale: line 4,0 10,0 slate 1.6 x 14 at 0,-62+i*8
+x-ray : group "X-ray image"
+  @note film of a hand: bones pale on dark, held by a clip
+  turn -4
+  film: box 140,164 night-10 round 4 at 0,8
+  flesh: group fade .5
+    finger: limb -24+i*17,20 -34+i*24,-42-9*sin(30+i*45) slate+10 17 x 4
+    thumb: limb -24,44 -54,14 -60,2 slate+10 17
+    palm: blob -34,14 36,14 32,50 22,62 24,90! -20,90! -22,62 slate+10
+  ray: bone-chain at -22,46 turn -9 size .95
+  ray: bone-chain at -7,42 turn -2
+  ray: bone-chain at 9,42 turn 4 size .97
+  ray: bone-chain at 24,46 turn 11 size .86
+  ray: bone-chain at -26,54 turn -46 size .6
+  wrist: oval 6,5 silver+50 x 6 at -12+mod(i;3)*12,58+floor(i/3)*10 thick 1
+  arm: box 11,20 silver+50 round 3 at -8,86 thick 1.2
+  arm: box 11,20 silver+50 round 3 at 9,86 thick 1.2
+  clip: box 38,20 silver round 3 at 0,-76
+  hole: oval 3 steel-20 at 0,-78
+bone-chain : group                                    # a finger's bones, upward from the origin
+  with color silver+50
+  bone: limb 0,0,10-i 0,-11+i*1.2,6.5-i*.7 0,-22+i*2.6,9-i color x 4 at 0,i*-28+i*i*1.8 thick 1.2

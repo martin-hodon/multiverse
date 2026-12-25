@@ -1,0 +1,368 @@
+# NUMBERS, parts of a whole, measures and weights, heaps and sets
+
+# ---- parts of a whole
+half : pie "Half" 2 1
+third : pie "Third" 3 1
+quarter : pie "Quarter" 4 1
+fifth : pie "Fifth" 5 1
+majority : pie "Majority" 10 7
+minority : pie "Minority" 10 3
+part : pie "Part" 6 1
+whole : pie "Whole" 6 6
+share : group "Share"
+  cake: pie lit 0
+  piece: sector 70 90 -90 red at 14,-14
+rest : group "Rest"
+  plate: oval 84 porcelain
+  dish: oval 62 porcelain-6 thick 1.6
+  cake: sector 48 80 -80 caramel at -8,8
+  mark berry: oval 6 red x 3 at 10+i*9,-16+i*8
+  crumb: oval 3 caramel x 9 at -44+i*8,20+18*rnd(i) thick 1
+fraction : fraction-sign "Fraction"
+numerator : fraction-sign "Numerator" top_c red
+denominator : fraction-sign "Denominator" low_c red
+per-cent : percent "Per cent"
+per-mille : percent "Per mille"
+  dot3: ring 17,8 color at 60,24
+percentage-point : group "Percentage point"
+  bar: box 34,50 blue at -44,35
+  bar: box 34,74 blue at 6,23
+  step: rule-line red len 24 at 44,-2 turn 90
+  figure: text "+1 pp" 26 red bold at 104,-2
+unit : ruler-plain "Unit" 6
+  lit: box 29,30 red at -71,0 fade .49
+subset : group "Subset"
+  set: oval 84,62 sky
+  sub: oval 38,30 red+10 at 20,10
+  dot: oval 5 white x 4 at 4+i*11,10+odd(i)*8-4
+  dot: oval 5 navy x 5 at -58+i*16,-20-abs(i-2)*-4-10
+superset : group "Superset"
+  set: oval 84,62 red+10
+  sub: oval 38,30 sky at 20,10
+  dot: oval 5 navy x 4 at 4+i*11,10+odd(i)*8-4
+  dot: oval 5 white x 5 at -58+i*16,-20-abs(i-2)*-4-10
+
+# ---- sums
+plus : group "Plus"
+  sign: poly -15,-56 15,-56 15,-15 56,-15 56,15 15,15 15,56 -15,56 -15,15 -56,15 -56,-15 -15,-15 green
+number : number-card "Number" "7"
+million : number-card "Million" "1 000 000" tall 22
+billion : number-card "Billion" "1 000 000 000" tall 16
+trillion : number-card "Trillion" "1 000 000 000 000" tall 12.5
+prime-number : group "Prime number"
+  @note it can be shared out by no other number: 2, 3, 5, 7
+  tile: box 50,60 red round 6 x 4 at -84+i*56,0
+  figure: text "2" 38 white bold at -84,0
+  figure: text "3" 38 white bold at -28,0
+  figure: text "5" 38 white bold at 28,0
+  figure: text "7" 38 white bold at 84,0
+power : group "Power"
+  base: text "2" 100 navy bold
+  exponent: text "3" 54 red bold at 56,-50
+sum : sum-line "Sum" pick 2
+addend : sum-line "Addend" pick 0
+minuend : sum-line "Minuend" "9" "−" "4" "5" pick 0
+subtrahend : sum-line "Subtrahend" "9" "−" "4" "5" pick 1
+dividend : sum-line "Dividend" "6" ":" "3" "2" pick 0
+divisor : sum-line "Divisor" "6" ":" "3" "2" pick 1
+calculation : sum-line "Calculation"
+  no lit
+average : group "Average"
+  bar: box 26,40+rnd(i+4)*80 blue x 5 at -72+i*36,60-(40+rnd(i+4)*80)/2
+  line: line -96,-18 96,-18 red 5
+maximum : group "Maximum"
+  bar: box 26,40+60*sin(20+i*35) blue x 5 at -72+i*36,60-(40+60*sin(20+i*35))/2
+  line: line -96,-41 96,-41 red 5
+  arrow: arrow len 34 w 7 at 0,-86 turn 90
+minimum : group "Minimum"
+  bar: box 26,100-60*sin(20+i*35) blue x 5 at -72+i*36,60-(100-60*sin(20+i*35))/2
+  line: line -96,19 96,19 red 5
+  arrow: arrow len 34 w 7 at 0,-26 turn 90
+
+# ---- measures
+metre : group "Metre"
+  rule: ruler-plain 10
+  unit: unit-plate "1 m" at 0,42
+centimetre : group "Centimetre"
+  rule: ruler-plain 6
+  lit: rule-line red len 28.7 at -71.7,-30
+  unit: unit-plate "1 cm" at 0,42
+millimetre : group "Millimetre"
+  rule: ruler-plain 30 size 1.3
+  lit: arrow len 30 w 6 at -108,-56 turn 90
+  unit: unit-plate "1 mm" at 0,46
+kilometre : group "Kilometre"
+  @stand
+  stone: blob -40,0! -40,-70 0,-100 40,-70 40,0! stone+14
+  mark cap: box 100,44 red at 0,-90
+  figure: text "1" 42 ink bold at 0,-44
+  figure: text "km" 24 ink bold at 0,-14
+mile : group "Mile"
+  @stand
+  stone: poly 30,-96 36,0 both stone round 8
+  figure: text "I" 40 ink serif bold at 0,-66
+  figure: text "MILE" 19 ink serif bold at 0,-28
+inch : group "Inch"
+  thumb: blob -20,50! -22,0 -18,-34 0,-46 18,-34 22,0 20,50! skin2
+  nail: blob -11,-14 -11,-32 0,-38 11,-32 11,-14 0,-10 skin2+16
+  rule: rule-line red len 42 at 0,66
+  unit: unit-plate "1 in" at 0,96
+square-metre : group "Square metre"
+  field: box 110,110 meadow
+  rule: rule-line red len 110 at 0,72
+  rule: rule-line red len 110 at -72,0 turn 90
+  figure: text "1 m²" 32 ink bold
+cubic-metre : cube "Cubic metre"
+  figure: text "1 m³" 24 ink bold at 0,-36
+  rule: rule-line red len 72 at 0,16
+gram : group "Gram"
+  @note a one-gram weight outweighs a paper clip and a feather by nothing: they balance
+  @stand
+  foot: blob 0,-14 26,-10 44,0! both brass-10
+  post: box 8,120 brass at 0,-68
+  beam: limb -84,-120,7 0,-126,10 84,-120,7 brass
+  pivot: oval 8 brass+16 at 0,-126
+  cord: line 0,-120 -30,-56 grey 1.8 x 2 at -84+i*168,0
+  cord: line 0,-120 30,-56 grey 1.8 x 2 at -84+i*168,0
+  weight: iron-weight brass-4 "1 g" size .56 at -84,-54
+  clip: line 0,0 26,0 32,-6 26,-12 -4,-12 -10,-4 -4,4 20,4 steel-20 3.4 at 72,-62
+  feather: leaf 50,13 white at 58,-66 turn -34
+    mark rib: line 4,0 46,0 silver_grey 1.6
+  pan: sector 38 180 0 brass+6 size 1,.44 x 2 at -84+i*168,-56
+kilogram : iron-weight "Kilogram"
+tonne : iron-weight "Tonne" "1 t" tall 30
+weight : group "Weight"
+  weight: iron-weight brass "5" size 1 at -40,40
+  weight: iron-weight brass "2" size .7 at 26,40
+  weight: iron-weight brass "1" size .5 at 72,40
+heaviness : group "Weight"
+  scale: box 130,20 red round 4 at 0,60
+  dial: sector 40 180 180 white at 0,60 under scale
+  plate: box 100,8 steel at 0,14
+  weight: iron-weight at 0,10 size .8
+  hand: line 0,56 20,34 red 3
+litre : group "Litre"
+  jug: measuring-jug liquid water full .8 at 1.8,44 size 0.685
+  unit: unit-plate "1 l" at 0,76
+volume : group "Volume"
+  jug: measuring-jug full .45 liquid water at 1.8,44 size 0.685
+  jug2: cube size .5 at 79,49
+capacity : group "Capacity"
+  jug: measuring-jug full .96 liquid water at -60,44 size 0.685
+  jug2: measuring-jug full .2 liquid water at 68,44 size 0.685
+measurement : group "Measurement"
+  board: box 170,30 oak at 0,30
+  rule: ruler-plain 20 size .95,.8 at 0,2
+  hand: fist-far at 92,2 size .8
+degree : group "Degree"
+  half: arc 80 180 180 navy 6
+  base: line -80,0 80,0 navy 6
+  tick: line 0,-68 0,-78 navy 3 x 13 at 0,0 turn -90+i*15
+  hand: line 0,0 40,-69 red 5
+  figure: text "60°" 26 red bold at 70,-84
+scale-of-map : group "Scale"
+  map: box 170,110 meadow round 3
+  mark river: line -90,-30 -20,-10 20,20 90,10 water 7
+  bar: box 25,10 black x 2 at -50+i*50,38
+  bar: box 25,10 white x 2 at -25+i*50,38
+  figure: text "1 : 50 000" 18 ink bold at 0,-32
+graduated-scale : group "Graduated scale"
+  tube: warm-scale
+limit : group "Limit"
+  @note the most that is allowed
+  sign: oval 60 white edge red thick 14
+  figure: text "50" 52 ink bold
+
+# ---- amounts, heaps and sets
+pair : group "Pair"
+  sock: sock-side x 2 at -26+i*56+0.307,odd(i)*6-2.3 size 0.761
+dozen : group "Dozen"
+  box: box 150,96 card round 6 at 0,26
+  egg: oval 11,14 beige shine x 12 at -58+mod(i;6)*23,8+floor(i/6)*36
+handful : group "Handful"
+  hand: cupped-hand
+  bean: oval 7,5 brown+10 x 13 at -34+mod(i;7)*11,-14-floor(i/7)*8-6*rnd(i) turn i*40 thick 1.4
+heap-of-stones : group "Heap"
+  ground: oval 90,12 sand at 0,46
+  stone: rock stone+mod(i*7;3)*8-6 x 4 at -60+i*40,48 size .75
+  stone: rock stone+mod(i*5;3)*8-4 x 3 at -40+i*40,22 size .72
+  stone: rock stone+i*10-4 x 2 at -19+i*38,-4 size .7
+  stone: rock stone+4 at 1,-28 size .66
+stack : group "Pile"
+  book: box 110-10*odd(i),18 mix(red;blue;i/5) round 3 at odd(i)*8-4,50-i*19 x 6
+  page: box 6,12 paper at 49-odd(i)*2,50-i*19 x 6 thick 1.2
+bunch : group "Bunch"
+  carrot: leaf 90,20 orange turn 66+i*12 at 0,-6 x 5 fat .2
+  green: leaf 60,14 leaf turn -120+i*15 at 0,-6 x 5
+  band: box 34,10 red round 3 at 0,0
+batch : group "Batch"
+  tray: box 170,110 steel round 6
+  bun: oval 19,17 crust shine x 12 at -60+mod(i;4)*40,-34+floor(i/3.99)*34
+abundance : group "Abundance"
+  horn: blob -96,-30! -70,-16 -30,-40 10,-44 14,40 -40,36 -80,14 wicker
+  mark weave: mesh wicker-24 9 2
+  apple: food/fruit/apple at 24,-11.2 size 0.375
+  pumpkin: pumpkin at 66,12.5 size 0.319
+  apple: food/fruit/apple at 30,31 size 0.344
+  grape: oval 7 violet shine x 9 at 48+mod(i;4)*9,-32+floor(i/4)*9+odd(i)*4
+  pear: food/fruit/apple at 88,44 size 0.281
+large-number : dot-set "Large number" 100 across 10 gap 16 at 0,-72
+surplus : group "Surplus"
+  glass: glass full 100 at 0,67 size 1.4
+  spill: limb 46,-58,10 56,-30,11 54,40,12 70,64,18 water+8
+  pool: oval 74,10 water at 14,68 behind
+shortage : group "Shortage"
+  shelf: box 180,8 oak x 2 at 0,-14+i*56
+  side: box 8,120 oak-10 at 90,0 mirror
+  can: box 20,32 red round 2 at -56,-34
+  ghost: box 20,32 white edge grey thick 1.6 x 4 at -22+i*32,-34 fade .25
+  ghost: box 20,32 white edge grey thick 1.6 x 5 at -56+i*32,22 fade .25
+piece : group "Piece"
+  @note a square of chocolate off the bar
+  bar: box 34,34 chocolate+6 round 3 x 6 at -66+mod(i;3)*36,-18+floor(i/3)*36
+  one: box 34,34 chocolate+10 round 3 at 62,-14 turn 16
+portion : group "Portion"
+  plate: oval 84 porcelain
+  dish: oval 62 porcelain-6 thick 1.6
+  meat: blob -40,-20 -10,-34 14,-16 -4,10 -34,8 crust-8
+  pea: oval 6 green x 9 at 14+mod(i;3)*11,-24+floor(i/3)*11 thick 1.4
+  mash: blob -30,30 0,20 26,30 14,46 -18,48 butter
+dose : group "Dose"
+  spoon: limb 40,0,9 120,-34,8 steel
+  bowl: oval 40,22 steel at 0,8
+  syrup: oval 32,15 crimson at 0,5
+  bottle: bottle amber-30 white white 32 at -86,50 size 0.696
+total-number : group "Total number"
+  dots: dot-set 12 across 4 lit 12 at 0,-56
+  line: line -60,16 60,16 slate 5
+  figure: text "12" 44 navy bold at 0,46
+
+# ---- how things stand to one another
+equality : group "Equality"
+  bar: box 90,20 green round 3 at 0,-20
+  bar: box 90,20 green round 3 at 0,20
+balance : group "Balance"
+  scale: beam-scale
+  ball: sign-ball at -60,-6
+  ball: sign-ball at 60,-6
+comparison : group "Comparison"
+  scale: beam-scale tip_ 12
+  ball: sign-ball blue at -57,-26 size .8
+  ball: sign-ball at 61,-4 size 1.4
+difference : group "Difference"
+  apple: food/fruit/apple at -50,5.6 size 0.75
+  pear: food/fruit/pear at 48,3 size 0.78
+similarity : group "Similarity"
+  apple: food/fruit/apple at -46,4.6 size 0.625
+  apple: food/fruit/apple at 46,4.6 size 0.625
+contrast : group "Contrast"
+  left: sector 64 180 90 white
+  right: sector 64 180 -90 black
+  dot: oval 18 black at -32,0 edge none
+  dot: oval 18 white at 32,0 edge none
+opposite : group "Opposite"
+  arrow: arrow len 84 w 16 at 6,0
+  arrow: arrow blue len 84 w 16 at -6,0 turn 180
+exception : dot-set "Exception" 12
+  dot if i-6
+  odd-one: star 16 5 .45 red at 13,26
+group-of-people : group "Group"
+  person: person cloth red at -52,0
+  person: person cloth teal skin skin4 hairs hair_black at 52,0
+  person: person cloth amber skin skin1 hairs hair_red at 0,14
+series : group "Series"
+  doll: nest-doll x 5 at -84+i*42+i*i*1.5,0 size .5+i*.13
+order : group "Order"
+  @note sorted by size
+  pencil: box 16,40+i*20 mix(sun;violet;i/5) round 2 x 6 at -65+i*26,60-(40+i*20)/2
+levels : group "Level"
+  step: slab mix(sky;navy;i/3) w 110-i*30 h 24 deep 40 at -20+i*6,60-i*30 x 3
+variety : group "Variety"
+  a: star 24 5 .45 sun at -52,-30
+  b: oval 20 red at 4,-32
+  c: box 36,36 blue at 56,-30
+  d: poly 0,-22 24,18 -24,18 green at -50,30
+  e: ngon 22 6 violet at 4,30
+  f: flake sky-6 at 56,30 size 1.1
+jigsaw-part : group "Component"
+  piece: jigsaw-bit blue at -28,-1.5 size 0.736
+  piece: jigsaw-bit red at 50,-21 turn 12 size 0.736
+connection : group "Connection"
+  ring: ring 34,24 steel at -28,0
+  ring: ring 34,24 brass at 28,0
+  over: arc 29 60 -80 steel 9.5 at -28,0
+separation : group "Separation"
+  road: limb 0,90,34 0,20,34 asphalt flat
+  arm: limb 0,30,34 24,-10,30 70,-60,28 asphalt mirror edge none
+  mark: line 0,84 0,56 white 4
+  sign: arrow len 40 w 8 at 34,-20 turn -48 mirror
+collection : group "Collection"
+  @note stamps in an album
+  album: box 180,120 navy round 4
+  page: box 82,108 paper at 43,0 mirror
+  stamp: box 20,26 mix(red;green;rnd(i)) teeth 1.5,18 x 9 at -68+mod(i;3)*25,-34+floor(i/3)*34 thick 1.2
+  stamp: box 20,26 mix(blue;amber;rnd(i)) teeth 1.5,18 x 9 at 18+mod(i;3)*25,-34+floor(i/3)*34 thick 1.2
+cause-and-effect : group "Effect"
+  domino: box 12,64 ivory round 2 x 3 at 24+i*32,0
+  domino: box 12,64 ivory round 2 at -14,2 turn 24
+  domino: box 12,64 ivory round 2 at -50,8 turn 44
+  hand: arrow len 34 w 8 at -112,-20
+  floor: line -100,34 110,34 slate 4
+chaos : group "Chaos"
+  thread: line -70,10 -30,-44 30,30 60,-30 10,-50 -40,30 20,50 70,10 0,-10 -60,-30 -20,46 50,40 40,-46 -10,20 -50,50 -74,-10 20,-20 74,34 navy 4
+core : group "Core"
+  half: blob 0,-46 30,-56 58,-24 52,26 20,56 0,50 both red
+  flesh: blob 0,-38 28,-46 48,-20 43,22 18,46 0,42 both cream edge none
+  heart: blob 0,-20 14,-8 12,14 0,24 both amber+14 thick 1.6
+  pip: leaf 14,7 chocolate turn 90 at 5,-6 mirror
+  stalk: line 0,-46 4,-66 bark 5
+  arrow: arrow len 46 w 7 at 74,-40 turn 150
+detail : group "Detail"
+  leaf: leaf 170,90 leaf at -90,50 turn -24
+  mark vein: line -90,50 80,-24 leaf-20 4
+  glass: oval 38 glass edge iron thick 8 at 26,-4
+  mark near: line -50,24 50,-20 leaf-24 8
+  mark near: line 0,0 24,-34 leaf-24 5 x 3 at -20+i*18,8-i*8
+  grip: limb 54,24,14 90,62,14 oak
+threat : scene "Danger"
+  @note a warning sign where the edge breaks away
+  air amber+36  earth sand  horizon 110
+  far: mountain color mix(brick;amber;.5) cap none high 60 x 3 at -70+i*80,110 size 1.2
+  cliff: poly -130,30 38,30 52,46 34,58 44,80 26,110 -130,110 sandstone
+    mark crack: line -30,30 -22,48 -34,66 -24,90 sandstone-26 3
+    mark crack: line 14,30 8,46 16,62 sandstone-26 3
+  stone: poly -9,-6 4,-9 10,2 0,9 -9,5 sandstone-8 at 66,44 turn 0*40 size 1-0*.12
+  stone: poly -9,-6 4,-9 10,2 0,9 -9,5 sandstone-8 at 84,62 turn 1*40 size 1-1*.12
+  stone: poly -9,-6 4,-9 10,2 0,9 -9,5 sandstone-8 at 62,78 turn 2*40 size 1-2*.12
+  stone: poly -9,-6 4,-9 10,2 0,9 -9,5 sandstone-8 at 92,90 turn 3*40 size 1-3*.12
+  sign: group at -34,-26 size 1
+    post: box 9,70 walnut at 0,30
+    board: poly 0,-60 60,42 both sun edge black thick 9 round 8 at 0,-6
+    bar: poly 8,-30 4,10 both black at 0,-4
+    dot: oval 6 black at 0,22
+outsider : group "Outsider"
+  person: person cloth blue at -110,0
+  person: person cloth teal skin skin4 hairs hair_black at -64,0
+  person: person cloth green skin skin3 hairs hair_grey at -18,0
+  person: person cloth grey skin skin1 hairs hair_blond at 96,0
+burden : group "Burden"
+  @note a load so heavy that it bends the back
+  @stand
+  leg: limb -6,-74,20 -22,-40,17 -10,-6,14 navy-8
+  leg: limb -4,-74,20 14,-40,17 6,-6,14 navy
+  shoe: box 26,9 black round 4 x 2 at -6+i*16,-4
+  back: limb -4,-78,30 6,-104,34 34,-124,30 olive
+  sack: blob -34,-116 -44,-168 -8,-202 40,-196 54,-160 30,-134 0,-116 linen-10 shaded 14
+  mark seam: line 20,-196 8,-160 14,-122 linen-28 3 on sack
+  neck: limb 40,-126,14 54,-128,13 skin3
+  face: head skin skin3 smile -1 worry 3 at 52,-116 turn 24 size .95
+  hair: hair-short hair_grey at 52,-116 turn 24 size .95
+  arm: limb 32,-120,15 48,-90,13 olive
+  forearm: limb 48,-90,11 56,-130,9 50,-150,9 skin3
+  sweat: droplet sky x 2 at 84,-150+i*24 size .28
+sender : person "Sender"
+  skin skin4 cloth amber hairs hair_black
+  hair: hair-curly hair_black
+  arm-r raise 62 bend 14
+    hand.letter: box 34,24 white at 4,16
+    hand.stamp: box 7,8 red at 15,10 thick 1

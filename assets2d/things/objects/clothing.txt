@@ -1,0 +1,827 @@
+# CLOTHES of all times and lands, laid flat or on an unseen body. Kinds: parts/folk-wear.txt.
+abaya : garment "Abaya"
+  @note a plain matte black abaya laid flat: floor length, loose and straight, long wide sleeves, edge-to-edge front with a thin tone-on-tone trim
+  @3d clothes/abaya
+  color black+7  arms arm-wide  reach 92  neck 11  waist 38  wy 20  flare 50  hem 112
+  mark folds: folds color+12 on body
+  seam: line 0,-54 0,114 color+22 2
+  trim: line 3,-54 4,114 color+22 1.4
+apron : group "Apron"
+  @note striped canvas bib apron: neck loop, waist ties, a front pocket
+  @3d clothes/apron
+  loop: arc 20,22 180 180 blue-20 8 at 0,-58
+  tie: limb 40,2 58,16 60,46 blue-20 8 mirror
+  body: poly 21,-60 26,-28 44,-2 48,76 both cream+30 round 3 shaded
+    mark lines: stripes blue 11
+  hem: line -21,-58 21,-58 blue 4
+  pocket: box 46,28 cream+30 round 2 at 0,22
+    mark lines: stripes blue 6
+belt : group "Belt"
+  @note leather belt with a brass buckle, coiled
+  @3d clothes/belt
+  loop: ring 80,63 leather size 1,.66 at 0,-10
+    mark stitch: arc 74,56 360 0 cream-20 1.2 fade .49
+  strap: limb -74,-2 -60,32 -20,42 58,42 leather 20 shaded flat
+  hole: oval 2 bark-30 x 4 at -28+i*12,43 edge none
+  buckle: box 26,30 brass round 4 at 58,42
+  middle: box 13,18 leather round 2 at 58,42
+  pin: line 47,42 66,42 brass-20 3.4
+  tip: box 9,24 leather-8 round 2 at 78,42
+bikini : group "Bikini"
+  @note two-piece: triangle top with ties, tie-side briefs
+  cord: arc 40,46 180 180 red-14 4 at 0,-28
+  string: limb 44,-14 64,-14 62,4 red 4 mirror
+  cup: poly 4,-14 26,-52 46,-14 red+10 round 5 mirror
+    mark dots: spots white 5 2.2
+  clasp: box 9,7 brass at 0,-15
+  briefs: poly 40,22 20,40 9,62 both red+10 round 4
+    mark dots: spots white 5 2.2
+  tie: limb 40,24 54,30 52,50 red 4 mirror
+  bow: bow red at 41,23 size .7 mirror
+blouse : garment "Blouse"
+  @note frilled front and collar, puffed sleeves gathered at the cuff
+  color pink+45  arms arm-puff  reach 74  cuff pink+30  waist 34  flare 38
+  frill: box 24,52 color+20 round 5 at 0,-26 rough 1.2,40
+  seam: line 0,-52 0,66 color-20 1.6
+  collar: collar-shirt color+10 size 1,.9 at 0,-6
+  button: row-of white 6 19 at 0,-42
+bow-tie : bow-tied "Bow tie"
+  @note silk bow tie, tied, with its neckband
+  color crimson
+  wing: blob 0,-8! 30,-24 50,-26 52,0 50,26 30,24 0,8! color shaded mirror
+    mark dots: spots pink+40 6 1.7
+  band: arc 44,16 170 5 color-20 6 behind
+braces : group "Braces"
+  @note elastic trouser braces: Y back, adjusters, leather button tabs
+  strap: limb 0,-44 18,-10 32,30 33,64 red-6 9 flat mirror
+    mark rib: line 0,-40 19,-8 33,32 33,66 red+25 1.4
+  tail: limb 0,-44 0,-66 red-6 9 flat
+  joint: poly 0,-34 8,-48 -8,-48 silver round 2
+  slide: box 16,10 silver round 2 at 26,12 turn -12 mirror
+  tab: strap-bag leather-10 at 33,72 mirror
+  tab: strap-bag leather-10 at 0,-76
+bra : group "Bra"
+  @note underwired cups with a lace trim, adjustable straps, a hook band
+  strap: limb 38,-18,5 46,-44,5 52,-62,5 rose+20 flat mirror
+  ring: box 9,7 silver at 47,-44 turn -15 mirror
+  wing: poly 30,10 78,12 78,30 24,34 rose+14 mirror round 2
+    mark rib: stripes rose 9
+  cup: blob 2,12 6,-4 38,-20! 52,4 44,28 20,34 4,26 rose+26 shaded mirror
+  lace: line 6,-2 22,-13 38,-18 white 3.4 mirror
+  bow: bow rose+40 at 0,14 size .8
+cardigan : garment "Cardigan"
+  @note V-neck, buttoned front bands, ribbed cuffs and pockets
+  color amber-10  cuff color-14  flare 38  dip 30  neck 13
+  mark knit: tiles color 9 7 on body
+  hem: box 80,11 color-14 round 2 at 0,64
+  band: limb 14,-66 1,-14 1,68 color-8 8 flat mirror
+  button: row-of bark 4 18 at 0,-2
+  pocket: patch-pocket color-8 at 22,38 mirror
+chiton : garment "Chiton"
+  @note Greek linen chiton, ankle length, fine pleats, pinned along the arms, a high girdle
+  @3d clothes/chiton
+  color linen+30  arms arm-tee  reach 22  neck 17  dip 14  waist 30  wy 0  flare 38  hem 106
+  mark pleats: stripes color-10 9 0 .16 on body
+  girdle: box 66,7 blue-20 round 2 at 0,-4
+  pin: oval 3 brass x 3 at 21+i*10,-62+i*3 mirror
+cloak : group "Cloak"
+  @note a full hooded wool cloak laid flat, a clasp at the throat
+  @3d clothes/cloak
+  lining: poly -30,-30 30,-30 36,90 -36,90 wine
+  side: blob 0,-34! 22,-40 60,10 78,90! 26,90! 20,20 forest shaded mirror
+    mark fold: line 30,-10 50,86 forest-20 2
+  hood: blob 0,-84 26,-78 36,-54 24,-34! -24,-34! -36,-54 -26,-78 forest shaded
+  hollow: blob 0,-72 18,-66 24,-50 0,-40 -24,-50 -18,-66 forest-40
+  clasp: oval 6 brass at 8,-30 mirror
+  chain: line -5,-30 5,-30 brass 3
+coat : garment "Coat"
+  @note knee-length wool overcoat, notch lapels, flap pockets
+  color slate-10  cuff color-10  waist 36  flare 48  hem 84
+  collar: collar-notch color+8 crimson -6
+  seam: line 0,0 0,86 color-30 2
+  button: row-of black 3 22 3.6 at 5,8
+  pocket: flap-pocket color+8 at 27,38 mirror
+  slot: line 18,-26 30,-28 color-34 3
+corset : group "Corset"
+  @note boned satin corset laced up the front, with lace edging
+  body: blob 0,-42! 6,-52 18,-58 34,-48! 32,-30 21,2 27,26 36,42! 18,50 0,64 both violet-50 shaded
+    mark bone: line 14,-60 10,0 17,62 violet-20 2 mirror
+    mark bone: line 25,-62 16,0 27,56 violet-20 2 mirror
+  lace: line 0,-41 6,-51 18,-57 33,-47 cream 5 mirror
+  gap: box 7,88 cream at 0,7 thick 1.2
+  cord: lacing white 9 10 7 at 0,-34
+crinoline : frock "Crinoline dress"
+  @note 1860s gown over a hooped crinoline: off-shoulder bodice, a huge bell skirt with flounces
+  color indigo+48  straps indigo+40  waist 18  wy -8  flare 84  hem 70  bust 28
+  skirt: blob waist,wy-1! 48,8 74,36 84,70! 0,78 -84,70! -74,36 -48,8 0-waist,wy-1! color shaded
+  no strap
+  tier: line -46-i*17,14+i*21 0,21+i*21 46+i*17,14+i*21 color-30 2.4 x 3
+  tier: line -46-i*17,18+i*21 0,25+i*21 46+i*17,18+i*21 white 2 x 3
+  puff: blob 20,-50 38,-50 42,-32 28,-28 20,-34 color mirror
+  lace: scallop-lace white 50 9 at 0,-46
+  bow: bow color-26 at 0,-8 size 1.2
+dhoti : group "Dhoti"
+  @note a white cotton dhoti on an invisible body: one unstitched cloth wrapped at the waist, a fan of pleats tucked at the centre front, curved drapes to the inside of the knees, uneven hems, a gold border
+  @3d clothes/dhoti
+  body: blob 32,-56! 42,-20 40,20 32,48! 12,60! 0,-10! both cream+20 shaded
+  drape: line 34,-44 30,-10+i*12 6,4+i*14 cream-22 2 x 3 mirror
+  edge: limb 38,44 14,56 brass 6 flat mirror
+  pleat: poly -10,-52 10,-52 18,66 -16,60 cream+36
+    mark lines: stripes cream-16 5 0 .16
+    mark gold: box 60,10 brass at 0,60
+  band: box 68,12 cream+30 round 5 at 0,-58
+  knot: oval 8 cream+20 at 0,-56
+dirndl : frock "Dirndl"
+  @note Alpine dress: laced bodice over a puff-sleeved blouse, full skirt and apron
+  color forest  straps white  wy -6  flare 62  hem 84  bust 23
+  skirt crimson+4
+  sleeve: blob 18,-56 36,-54 44,-34 28,-24 20,-34 white shaded mirror
+  blouse: blob 0,-34 16,-34! 20,-60 12,-66! 4,-46 0,-44 both white behind
+  bodice: blob 0,-30 12,-50! 22,-52! 23,-26 waist,wy! 0,wy+2 both color
+  lace: lacing amber+30 4 8 7 at 0,-30
+  apron: blob -16,0! 16,0! 28,62! 0,66 -28,62! cream-6
+  band: box 44,8 cream-14 at 0,-3
+  bow: bow cream-14 at 18,-3 size 1.2
+diving-suit : group "Diving suit (helmet)"
+  @note a standard (hard-hat) diving dress: brass helmet with round ports, canvas suit, lead boots; standing empty
+  boot: box 34,24 lead round 6 at 20,84 mirror
+  toe: box 36,8 brass round 2 at 20,95 mirror
+  leg: limb 17,20 20,76 khaki+14 30 flat mirror shaded
+  arm: limb 34,-28,28 54,6,25 58,30,21 khaki+14 shaded mirror
+  cuff: box 22,9 iron round 3 at 58,34 mirror
+  hand: oval 10,12 leather at 58,46 mirror
+  body: blob 0,-46 34,-44 38,-10 36,30! 0,32 both khaki+14 shaded
+  belt: belt-worn leather-20 74 12 at 0,24
+  collar: blob 0,-52 34,-46 48,-20 24,-8 0,-6 both brass shaded
+  stud: oval 2.6 brass-30 x 5 at (i-2)*18,-16-abs(i-2)*4
+  dome: oval 37 brass shine at 0,-68
+  valve: box 14,9 brass at 32,-94
+  port: group x 3 at (i-1)*25,-62 size 1-.3*abs(i-1),1
+    rim: oval 15 brass-20
+    pane: oval 10 sea shine
+doublet : garment "Doublet"
+  @note Renaissance padded doublet: high collar, a pointed waist, slashed puffed sleeves, a row of small buttons, short tabs
+  @3d clothes/doublet
+  color wine  cuff color-12  arms arm-puff  reach 88  neck 11  dip 4  waist 30  flare 28  hem 46
+  tab: box 12,18 color-10 round 2 x 7 at (i-3)*13,50 under body
+  slash: limb 40,-36 58,16 cream-6 3 mirror
+  slash: limb 48,-38 66,12 cream-6 3 mirror
+  roll: oval 14,11 color+6 at 38,-54 mirror
+  peak: poly 0,62 28,38 0,30 -28,38 color thick 1.6
+  point: line -28,40 0,61 0,61 28,40 gold 3
+  button: row-of gold 12 9 2.2 at 0,-52
+  collar: collar-stand color+6
+  ruffle: box 34,7 cream round 3 at 0,-74 scallop 3,16
+dress : frock "Dress"
+  @note summer sundress: thin straps, fitted bodice, flared polka-dot skirt
+  @3d clothes/dress
+  color red+12
+  mark dots: spots white 8 3 on skirt
+  mark dots: spots white 4 2.6 on bodice
+  belt: box 42,7 color-18 at 0,0
+  bow: bow color-18 at 0,0 size 1.1
+dress-shirt : garment "Dress shirt with tie"
+  @3d clothes/dress-shirt
+  color silver+70  cuff silver+40
+  placket: line 0,-50 0,68 color-20 1.8
+  button: row-of silver 1 1 at 0,58
+  collar: collar-shirt color
+  tie: tie-worn crimson stripe brass at 0,-52
+tie-worn : group                                      # its knot at the origin
+  with color crimson, stripe none
+  tail: poly 5,6 14,74 0,90 both color
+    mark bars: line -20,12+i*13 20,-4+i*13 stripe 4 x 7 if stripe
+  knot: poly 9,-7 5,8 both color+6 round 2
+dressing-gown : garment "Dressing gown"
+  @note plush robe: shawl collar, piped edges, a tied sash with hanging ends
+  color wine+6  cuff color-14  flare 48  hem 84  waist 38
+  collar: collar-shawl color+14 color-30 4
+  pocket: patch-pocket color+14 at 28,46 mirror
+  seam: line 2,16 4,86 color-30 2
+  sash: sash-tied color+14 84 at 0,12
+evening-gown : group "Evening gown"
+  @note floor-length satin gown: V neck, thin straps, fitted to the knee, flared hem
+  with color teal-6
+  strap: limb 14,-52 10,-82 color 4 mirror
+  body: blob 0,-40 12,-56! 24,-48! 16,-16 26,14 18,46 54,84! 0,93 both color shaded shine
+  fold: line 10,20 7,50 26,86 color-25 2 mirror
+  jewel: star 7 8 .6 ice at 13,-12
+flapper-dress : group "Flapper dress"
+  @note 1920s drop-waist shift: sleeveless, beaded, rows of swinging fringe
+  strap: limb 14,-54 9,-76 brass 4 mirror
+  body: blob 0,-46 14,-58! 28,-50! 26,-10 29,30 31,82! both black+10 shaded
+    mark beads: spots brass 11 1.4
+  fringe: fringe brass-6 58 20 26 at 0,24+i*22 x 3
+  belt: box 60,10 brass at 0,22
+  jewel: star 9 8 .7 ice at 0,22
+frock-coat : garment "Frock coat"
+  @note 19th-c. frock coat: fitted waist seam, knee-length full skirts, double-breasted, velvet collar
+  @3d clothes/frock-coat
+  color night  cuff color-10  arms arm-straight  waist 27  wy 0  flare 44  hem 98  neck 12
+  mark folds: folds color+14 on body
+  collar: collar-notch chocolate-20 white -18
+  tie: poly 0,-62 5,-54 0,-24 -5,-54 violet-20
+  seam: line 0,-10 0,98 color+18 2
+  line: line -27,4 0,7 27,4 color+18 2
+  button: row-of slate+10 3 12 3 at 9,-14 mirror
+fur-coat : garment "Fur coat"
+  @note long fur coat with a deep shawl collar and fur cuffs
+  color brown  waist 40  flare 48  hem 84  inside color-20
+  mark tufts: tiles color 9 6 on body
+  hem: limb -46,84 0,88 46,84 color+8 14 wavy 2.5,16
+  cuff: limb 60,34 76,28 color+8 18 mirror wavy 2.5,9
+  collar: limb 4,16,12 24,-26,26 14,-66,20 color+8 mirror wavy 2.5,14
+  seam: line 0,18 0,82 color-34 2.4
+  button: row-of black 2 24 4 at 3,24
+gloves : group "Gloves"
+  @note a pair of leather gloves with stitched backs and a press-stud cuff
+  hand: glove-flat leather-10 at -46,0 turn -14 size .82,1.12
+  hand: glove-flat leather-10 at 46,0 turn 14 flip size .82,1.12
+glove-flat : group                                    # a left hand's back, fingers up
+  with color leather
+  thumb: limb -16,34,20 -40,12,15 -48,-10,12 color
+  finger: limb -20+i*14,8 -24+i*16,-44-9*sin(40+i*45) color 15 x 4
+  palm: blob -28,2 28,2 27,38 18,58! -20,58! -28,30 color edge none
+  side: line -28,6 -28,30 -20,58 color-45 2.4
+  side: line 28,4 27,38 18,58 color-45 2.4
+  ray: line -12+i*13,-6 -9+i*10,24 color-34 1.8 x 3
+  cuff: box 42,22 color-14 round 2 at -1,66
+  stud: oval 3 brass at 10,66
+hanbok : garment "Hanbok"
+  @note Korean hanbok: a short jeogori jacket with curved sleeves, white collar band and a long tie ribbon, over a full high-waisted chima skirt
+  color crimson  sleeve amber+24  arms arm-straight  reach 0
+  skirt: blob -26,-26! 26,-26! 68,92! 0,100 -68,92! color shaded
+    mark folds: folds color-14 5 .9
+  sleeve: blob 24,-62! 78,-34 88,-26! 84,6! 44,2 24,-18! sleeve shaded mirror
+  cuff: poly 78,-36 92,-28 87,8 74,2 blue+16 mirror
+  body: blob 0,-54 14,-66! 30,-60 32,-20! 0,-12 both sleeve
+  band: limb -14,-66 4,-30 white 8 flat
+  band: limb 14,-66 2,-36 violet 9 flat
+  ribbon: sash-tied wine 1 10 62 at 2,-28
+  loop: bow wine at 2,-28 size 1.9
+handkerchief : group "Handkerchief"
+  @note a folded cotton handkerchief with a hemmed, embroidered corner
+  under: box 112,112 silver+40 round 5 at 0,8
+  cloth: box 112,112 silver+74 round 5
+  hem: box 96,96 none round 2 edge blue thick 2.6
+  mark weave: mesh sky+50 22 1 on cloth
+  fold: line 0,-55 0,55 sky+20 1.4
+  flower: bloom-petals red amber r 9 w 9 eye 3 at 30,30
+hanfu : garment "Hanfu"
+  @note Chinese ruqun-style hanfu: a cross-collared top with wide flowing sleeves and broad borders, a high-tied long skirt and a sash
+  @3d clothes/ruqun
+  color sky+40  dip 40  hem 20  waist 30  wy 0  flare 28  arms none
+  skirt: blob -28,-10! 28,-10! 52,92! 0,98 -52,92! pink shaded
+    mark folds: folds pink-14 5 .9
+  wing: blob 28,-62! 66,-46 86,0 74,46 50,40! 24,-14! color shaded mirror
+  edge: line 68,-46 86,0 74,46 navy 5 mirror
+  cross: limb 13,-66 -14,-12 navy+6 9 flat
+  cross: limb -13,-66 14,-12 navy+6 9 flat
+  sash: sash-tied wine 64 12 66 at 0,-8
+hood : group "Hood"
+  @note medieval chaperon hood with a shoulder cape: red wool, a long liripipe tail from the point, the face opening, a dagged hem round the cape
+  @3d clothes/hood
+  tail: limb 14,-72,24 52,-70,16 58,-30,11 60,10,8 red-10 shaded
+  cape: blob -30,0! 30,0! 66,54! -66,54! red-6 shaded
+  dag: hem-dags red-6 130 9 9 at 0,58
+  hood: blob -4,-84 28,-74 40,-42 30,4! -30,4! -38,-40 -26,-74 red-6 shaded
+  rim: oval 26,32 cream at -2,-36
+  hollow: oval 20,26 wine-34 at -2,-36
+hoodie : garment "Hoodie"
+  @note hood behind the neck, drawstrings, kangaroo pocket
+  @3d clothes/hoodie
+  color grey  cuff color-14  flare 38
+  hood: blob 0,-92 30,-84 36,-58 22,-44 0,-40 both color shaded
+  hollow: blob 0,-80 20,-74 24,-58 0,-46 both color-30
+  hem: box 80,11 color-14 round 2 at 0,64
+  pouch: poly 24,14 34,34 36,56 both color-8 round 3
+  string: limb 8,-46 10,-8 white 3.4 mirror
+hose-breeches : group "Breeches and hose"
+  @note 18th-c. knee breeches with a fall front and buttoned knee bands, over white stockings
+  @3d clothes/breeches
+  stocking: limb 20,24,20 19,50,18 17,80,11 cream+30 flat mirror
+  shoe: box 22,12 black round 4 at 18,84 mirror
+  buckle: box 8,7 brass at 18,80 mirror
+  breeches: legwear navy+16 foot 34 gap 9 hem 28 crotch -12
+  knee: box 27,8 navy+4 round 2 at 21,28 mirror
+  flap: poly 27,-56 23,-22 both navy+24 round 3
+  button: oval 3 silver at 20,-48 mirror
+  button: oval 2 silver x 3 at 30,8+i*7 mirror
+houppelande : garment "Houppelande"
+  @note a late-medieval gown: a high collar, a belt high on the chest, huge funnel sleeves with dagged edges, fur trim
+  @3d clothes/houppelande
+  color blue-14  arms none  waist 26  wy -22  flare 54  hem 88  neck 10  dip 2
+  sleeve: blob 24,-62! 52,-44 82,40 80,66! 44,62! 26,-6 color-8 shaded mirror
+  dag: hem-dags color-8 38 6 6 at 62,68 turn 4 mirror
+  mark folds: folds color-16 6 .8 on body
+  fur: limb -53,88 0,94 53,88 cream 12 shaggy 3,26
+  collar: box 30,18 cream round 6 at 0,-72 shaggy 2,18
+  belt: belt-worn wine 54 8 at 0,-24
+huipil : group "Huipil"
+  @note Maya-style huipil: a loose square tunic of white backstrap-woven cotton, a square embroidered yoke round the neck opening with flowers and birds' zigzags, embroidered bands down the seams and at the hem
+  @3d clothes/huipil
+  body: poly -72,-56 72,-56 68,-4 58,-4 58,58 -58,58 -58,-4 -68,-4 cream+30 round 3 shaded
+    mark edge: box 8,54 red at 70,-30 mirror
+    mark hem: box 140,12 blue at 0,50
+    mark zig: zigzag amber 120 9 7 at 0,50
+  yoke: box 76,62 red round 2 at 0,-24
+  cloth: box 66,52 cream+40 round 1 at 0,-24
+  bloom: star 6 8 .6 blue+10 at 22,-30 mirror
+  bloom: star 6 8 .6 orange at 22,-6 mirror
+  bloom: star 6 8 .6 violet at 0,-6
+  zig: zigzag green 20 2 6 at 22,-18 mirror
+  neck: sector 13 180 0 cream-30 at 0,-56
+jacket : garment "Jacket"
+  @note zipped bomber: ribbed collar, cuffs and hem, slanted pockets, satin sheen
+  color green-34  cuff black+18  flare 36  hem 58
+  hem: box 78,14 black+18 round 3 at 0,60
+  gloss: line 28,-40 26,30 color+30 5 mirror fade .25
+  zip: box 5,112 silver at 0,0 thick 1.2
+  teeth: line -2,0 2,0 iron 1.4 x 22 at 0,-52+i*5
+  collar: collar-stand black+18
+  pocket: limb 14,34 24,8 color-30 4 mirror
+  pull: box 5,10 silver at 0,-54
+jeans : legwear "Jeans"
+  @note blue denim: orange top stitching, coin pocket, copper rivets
+  @3d clothes/jeans
+  fly: line 0,-56 0,-24 -7,-16 amber 1.6
+  pocket: line 14,-56 18,-44 34,-40 color-30 2.4 mirror
+  stitch: line 14,-53 16,-41 34,-36 amber 1.2 mirror
+  crease: line 26,-14 22,70 color+18 5 fade .36 mirror
+  loop: box 4,13 color-14 x 5 at (i-2)*15,-62
+  button: oval 3 copper at 0,-62
+  rivet: oval 1.6 copper at 15,-55 mirror
+  hem: seam-dots amber 24 at 20,72 mirror
+kaftan : garment "Kaftan"
+  @note a long, loose kaftan laid flat to the ankles: long wide sleeves, an embroidered neck slit, embroidered cuffs and hem
+  @3d clothes/kaftan
+  color teal-6  cuff amber  arms arm-wide  reach 84  flare 46  hem 102  waist 38  wy 20
+  mark folds: folds color-14 on body
+  hem: box 92,12 amber at 0,98
+  dots: oval 1.7 red x 9 at (i-4)*9.6,98 edge none
+  slit: poly 0,-8 9,-66 -9,-66 night
+  edge: limb 0,-6 9,-66 amber 6 mirror flat
+kilt : group "Kilt"
+  @note a pleated wool kilt in a made-up tartan: a flat front apron with a fringed edge, pleats round the side, a kilt pin, a leather strap
+  @3d clothes/kilt
+  @fit .82
+  body: poly -46,-52 46,-52 58,62 -58,62 forest shaded
+    mark plaid: stripes navy 5 0 .45 fade .8
+    mark plaid: bands navy 4 .45 fade .8
+    mark thread: stripes red 5 0 .07
+    mark thread: bands red 4 .07
+    mark thread: stripes amber 6 0 .05
+    mark thread: bands amber 5 .05
+    mark pleat: line 6+i*10,-52 8+i*13,62 forest-40 1.6 x 5
+  edge: line -14,-46 -18,62 forest-45 2.6
+  fringe: fringe amber-10 104 24 7 at -16,8 turn 91
+  strap: box 96,9 leather round 2 at 0,-54
+  buckle: box 10,13 silver round 2 at 38,-54
+  pin: limb 8,24 14,46 silver 3.4
+  eye: oval 4 silver at 7,22
+kimono : garment "Kimono"
+  @note a T-shaped silk kimono, left panel over the right, long hanging sleeves, a wide obi with a cord
+  color navy+10  arms arm-hung  reach 62  waist 38  flare 38  hem 98  neck 11  dip 30  shoulder 41
+  bloom: blossom-small x 3 at 56+mod(i*19;30),-48+i*23 mirror
+  bloom: blossom-small x 6 at -26+mod(i*23;54),36+i*10
+  edge: line 4,34 0,98 color-34 3
+  cross: limb 12,-66 -14,-10 red 7 flat
+  cross: limb -12,-66 16,-8 color-26 9 flat
+  obi: box 82,34 amber-6 round 2 at 0,8
+    mark weave: mesh amber+30 12 1.2
+  cord: box 82,6 wine at 0,8
+  knot: oval 7,5 wine at 0,8
+blossom-small : bloom-petals
+  petals pink+30  disc rose  r 5.5  w 5.5  eye 1.7
+kirtle : garment "Kirtle"
+  @note medieval kirtle: a fitted wool gown laced up the front over a linen shift, long close sleeves, a round neck and a full skirt to the floor
+  @3d clothes/kirtle
+  color forest+10  waist 26  wy 0  flare 58  hem 94  neck 12  dip 6  reach 84
+  mark folds: folds color-16 5 .55 on body
+  shift: ring 16,11 cream size 1,.7 at 0,-62
+  gap: poly 5,-56 2,0 both cream
+  lace: lacing cream 6 9 6 at 0,-54
+  belt: line -26,2 0,8 26,2 leather 4
+  end: limb 2,8 8,30 4,48 leather 5
+lederhosen : group "Lederhosen"
+  @note Alpine leather shorts with a drop front and braces with a breast bar
+  strap: limb 31,2 27,-86 leather-10 13 flat mirror
+  bar: box 58,17 leather+10 round 3 at 0,-56
+  star: star 5 6 .3 cream x 3 at (i-1)*13,-56 edge none
+  shorts: legwear leather-16 wide 40 hip 46 foot 50 gap 13 hem 66 crotch 14 at 0,44 size 1,.86
+  flap: poly 24,-4 18,28 both leather+4 round 3
+  heart: line 0,18 -12,8 -8,3 0,8 8,3 12,8 0,18 cream 1.8
+  button: oval 3 cream at 27,-2 mirror
+  hem: line 15,97 48,95 leather+20 2 mirror
+loincloth : group "Loincloth"
+  @note a strip of linen wrapped round the hips: a knotted waist cord and a front flap, laid flat
+  @3d clothes/loincloth
+  @fit .82
+  hip: blob -50,-36! 50,-36! 40,-8 16,0 -16,0 -40,-8 tan+30 shaded
+  cord: limb -52,-36 0,-32 52,-36 leather 9
+  end: limb 54,-34 66,-22 60,0 leather 8 mirror
+  knot: oval 8 leather-8 at 54,-36 mirror
+  flap: blob -30,-36! 30,-36! 25,10 30,60! -30,60! -25,10 linen shaded
+    mark folds: folds linen-20 3 .8
+  fringe: fringe linen-12 60 15 10 at 0,60
+mittens : group "Mittens"
+  @note knitted mittens with a snowflake band, ribbed cuffs and a joining cord
+  cord: line -34,74 -10,92 14,92 36,72 red-10 3
+  hand: mitten-flat red at -40,6 turn -8 flip
+  hand: mitten-flat red at 40,6 turn 8
+mitten-flat : group                                   # fingers up, the thumb on the right
+  with color red, band_c cream
+  thumb: limb 14,30,24 34,8,18 40,-10,15 color-6
+  hand: blob -26,40! -30,0 -24,-48 0,-62 24,-48 28,0 24,40! color shaded
+    mark knit: tiles color 9 5
+    mark band: box 90,26 band_c at 0,-14
+    mark flakes: group x 3 at -15+i*15,-14
+      line -5.5,0 5.5,0 color 2 x 3 spin 60
+  cuff: box 54,26 band_c round 4 at -1,52
+    mark rib: stripes band_c-16 9
+nappy : group "Nappy"
+  @note a disposable baby nappy, opened flat: tabs, leg cuffs, a padded core
+  tab: box 30,18 mint round 4 at 58,-46 mirror
+  tape: box 14,10 white round 2 at 62,-46 mirror
+  body: blob -52,-60! 52,-60! 48,-32! 30,-8 28,24 48,62! 0,72 -48,62! -28,24 -30,-8 -48,-32! white+30 shaded
+    mark frill: line 40,-34 22,0 32,58 sky 3 mirror
+  core: blob -22,-46 22,-46 18,0 24,44 -24,44 -18,0 sky+44
+    mark dots: spots sky 8 1.2
+  band: box 62,11 mint+20 round 4 at 0,50
+nightdress : garment "Nightdress"
+  @note long cotton nightgown: lace yoke, little sleeves, buttoned placket
+  color lilac+50  arms arm-tee  reach 20  shoulder 36  waist 34  wy -10  flare 64  hem 92  neck 13
+  mark folds: folds color-18 5 .75 on body
+  yoke: blob 0,-54 13,-65! 30,-60 28,-34! 0,-26 both white
+    mark dots: spots lilac 5 1
+  lace: scallop-lace white 58 10 at 0,-32
+  button: row-of violet 3 10 2 at 0,-52
+  hem: scallop-lace white 126 18 at 0,94
+overalls : group "Overalls"
+  @note bib and brace: denim with a bib pocket and buckled straps
+  strap: limb 20,-44 34,-92 denim-8 13 flat mirror
+  legs: legwear denim+10 at 0,20 wide 36 hip 42 foot 36 hem 74
+  bib: poly 25,-50 30,-2 both denim+10 round 3 shaded
+  pocket: patch-pocket denim-6 at 0,-28 size 1.3
+  buckle: box 12,10 brass round 2 at 21,-48 mirror
+  side: line 14,2 18,16 36,20 denim-30 2.4 mirror
+  fly: line 0,0 0,34 denim-26 1.8
+  hem: seam-dots amber 26 at 21,88 mirror
+peplos : group "Peplos"
+  @note Greek woollen peplos: a folded-over top (apoptygma) belted at the waist, two shoulder pins, a woven border
+  @3d clothes/peplos
+  skirt: poly 32,0 38,90 both oak+8 shaded
+    mark folds: folds oak-20 4 .9
+    mark hem: box 100,8 chocolate at 0,82
+    mark key: zigzag amber 90 12 5 at 0,82
+  top: poly 11,-52 32,-66 38,0 both oak+16 round 2 shaded
+    mark hem: box 100,8 chocolate at 0,-6
+    mark key: zigzag amber 90 12 5 at 0,-6
+  neck: blob -22,-62! 0,-48 22,-62! 0,-58 oak-45
+  belt: limb -31,-20 0,-16 31,-20 chocolate 6
+  pin: line 25,-68 31,-52 gold 4 mirror
+  head: oval 4 gold at 25,-68 mirror
+poncho : group "Poncho"
+  @note Andean-style woven wool poncho: a slit neck with a bound edge, bold woven stripes, fringed sides
+  fringe: fringe cream-20 142 26 14 at 0,46
+  body: blob 0,-54 16,-60! 58,-38 76,-8 74,44! 0,56 -74,44! -76,-8 -58,-38 -16,-60! red-6 shaded
+    mark stripe: box 9,140 navy at 28,0 mirror
+    mark stripe: box 6,140 amber at 17,0 mirror
+    mark band: box 13,140 cream at 44,0 mirror
+    mark stripe: box 7,140 amber at 56,0 mirror
+    mark stripe: box 7,140 forest at 65,0 mirror
+    mark lozenge: ngon 5 4 red x 9 at 44,-52+i*12 mirror
+  neck: poly -13,-59 13,-59 0,-34 black+10
+  edge: line -13,-59 0,-33 13,-59 amber 4
+pyjamas : group "Pyjamas"
+  @note striped pyjama set: piped collar top over drawstring trousers
+  legs: legwear silver+70 at 0,54 size .98,.84 hem 68 foot 35
+    mark lines: stripes blue 9 0 .35 on legs
+  top: garment silver+70 size 1.06,.92 at 0,-34 reach 96 cuff blue hem 52 flare 40 waist 38 arms arm-striped
+    mark lines: stripes blue 9 0 .35 on body
+    collar: collar-shirt silver+76 at 0,2
+    front: line 3,-46 3,54 blue 2.4
+    button: row-of white 4 22 at -3,-30
+    pocket: patch-pocket silver+76 at 21,-14
+qipao : group "Qipao"
+  @note a fitted silk qipao: mandarin collar, a curved flap opening with frog fastenings, cap sleeves, side slits
+  sleeve: blob 20,-68 34,-62 36,-44 26,-40 crimson-8 mirror
+  body: blob 10,-72! 27,-64 27,-46 19,-14 28,16 26,84! 0,87 both crimson shaded shine
+    mark flower: bloom-petals amber crimson r 8 w 7 eye 2.4 x 5 at -16+odd(i)*28,-42+i*27
+  flap: line 0,-70 16,-54 26,-44 amber 3
+  collar: collar-stand crimson at 0,-10 size .8,1
+  frog: limb 4,0 16,-4 amber 4 x 3 at 4+i*7,-66+i*11
+  side: line 26,46 25,82 amber 2.4 mirror
+raincoat : garment "Raincoat"
+  @note yellow oilskin: hood, press studs, storm flaps, a wet sheen
+  color amber+4  cuff color-12  flare 46  hem 78
+  hood: blob 0,-96 28,-88 34,-62 0,-44 both color shaded
+  hollow: blob 0,-84 18,-78 21,-62 0,-50 both color-40
+  collar: collar-shirt color+10 at 0,4
+  storm: box 14,122 color+8 round 2 at 0,18
+  stud: row-of silver 5 24 3 at 0,-32
+  flap: box 30,12 color+10 round 2 at 25,28 mirror
+  pocket: box 28,24 color-6 round 2 at 25,42 mirror under flap
+  gloss: line 31,-38 29,16 white 4 mirror fade .36
+ruff : group "Ruff"
+  @note a starched, pleated linen neck ruff seen from a little above: a tilted ring of deep figure-of-eight pleats round a small neck opening
+  ring: oval 82,38 silver+70 scallop 6,30
+  fold: line 34*cos(i*12),14*sin(i*12) 78*cos(i*12),35*sin(i*12) silver-10 2 x 30
+  shade: oval 40,17 silver+20
+  loop: oval 5,4 white x 18 at 36*cos(i*20),14*sin(i*20)
+  hollow: oval 28,10 slate-20 at 0,1
+  rim: oval 7,6.5 silver+80 x 26 at 79*cos(i*13.85),37*sin(i*13.85)
+  eye: oval 2.6,3.4 slate+10 x 26 at 79*cos(i*13.85),37*sin(i*13.85) edge none
+salwar-kameez : group "Salwar kameez"
+  @note a long kameez tunic with side slits and an embroidered neck, over loose salwar trousers gathered at the ankle; a dupatta over the shoulders
+  @3d clothes/salwar
+  leg: blob 4,58! 30,58! 34,76 24,90! 8,90! cream-8 shaded mirror
+  dress: garment teal-6 cuff amber reach 70 hem 66 flare 36
+    mark hem: box 100,9 amber at 0,60 on body
+    slit: poly 0,-14 8,-66 -8,-66 night
+    edge: limb 0,-12 9,-66 amber 5 mirror
+  shawl: limb -46,24,14 -36,-20,17 -24,-56,15 rose+14 flat
+  shawl: limb 46,24,14 36,-20,17 24,-56,15 rose+14 flat
+  shawl: limb -26,-58,13 -14,-36,17 0,-28,18 14,-36,17 26,-58,13 rose+14
+  fringe: fringe amber 13 5 8 at 46,24 mirror
+sarafan : group "Sarafan"
+  @note Russian sarafan: a long red trapezoid pinafore on shoulder straps over a white rubakha blouse with full sleeves and embroidered shoulders, gold braid and buttons down the front, a braided hem
+  @3d clothes/sarafan
+  sleeve: blob 18,-66! 44,-58 66,-14 62,8! 46,8! 24,-20 white shaded mirror
+  stitch: line 26,-62 42,-52 50,-38 red 4 mirror
+  cuff: box 20,8 cream at 55,9 mirror turn -8
+  blouse: blob 0,-60 12,-68! 24,-62 24,-30! both white
+  neck: ring 13,9 red size 1,.7 at 0,-66
+  strap: limb 20,-66 21,-34 red-10 7 flat mirror
+  dress: blob 27,-36! 64,82! 0,90 -64,82! -27,-36! red-8 shaded
+    mark hem: limb -64,72 0,80 64,72 amber 9
+    mark zig: zigzag red 122 12 6 at 0,76
+  band: box 14,122 amber at 0,24
+  button: row-of gold 6 19 3.4 at 0,-22
+  braid: box 56,7 amber at 0,-34
+sari : group "Sari"
+  @note a silk sari on an invisible body: pleats tucked at the front, the pallu drawn across and over the left shoulder, a short-sleeved choli, gold borders
+  @3d clothes/sari
+  choli: garment violet-30 arms arm-tee reach 12 size .8 at 0,-24 hem 0 flare 32 shoulder 36
+  belly: box 44,16 skin3 at 0,-20 edge none
+  skirt: blob -26,-12! 26,-14! 34,90! -36,90! magenta-6 shaded
+    mark gold: box 100,9 amber at 0,84
+    mark pleat: line -20+i*7,-6 -26+i*8,90 magenta-34 2 x 4
+  drape: blob -28,-10! 0,-34 24,-76! 40,-74 48,-40 56,54! 38,60! 28,-20 0,4 -26,8! magenta+8 shaded
+    mark gold: limb -30,-8 0,-30 26,-76 amber 6
+    mark gold: limb 54,-30 50,60 amber 9
+  fold: line -20,2 4,-10 30,-60 magenta-26 2
+scarf : group "Scarf"
+  @note striped wool scarf, looped once, fringed ends
+  loop: ring 52,38 navy+14 size 1,.72 at 0,-46
+    mark bar: box 10,30 amber+20 around 8 by 45,0
+  end: limb -4,-14 -12,30 -16,64 navy+14 25 flat shaded
+    mark bar: box 40,6 amber+20 x 4 at -10,0+i*18
+  end: limb 12,-14 22,20 24,46 navy+14 25 flat shaded
+    mark bar: box 40,6 amber+20 x 3 at 22,2+i*17
+  knot: oval 18,14 navy+22 at 2,-14
+  fringe: fringe amber+20 24 7 13 at -17,64 turn 4
+  fringe: fringe amber+20 24 7 13 at 24,46
+shirt : garment "Shirt"
+  @3d clothes/shirt
+  color sky-10  cuff color+20
+  mark plaid: checks white 8 .4 on body
+  placket: box 11,120 color+20 at 0,8 thick 1.6
+  button: row-of white 5 22 at 0,-34
+  pocket: patch-pocket color+20 at 21,-14
+  collar: collar-shirt color+20
+shorts : legwear "Shorts"
+  @note chino shorts with turned-up hems
+  @3d clothes/shorts
+  @fit .82
+  color khaki+14  wide 38  hip 44  foot 50  gap 8  crotch -4  hem 34
+  cuff: poly 7,24 48,24 50,36 6,36 color+14 round 1 mirror
+  loop: box 4,13 color-14 x 5 at (i-2)*17,-62
+  pocket: line 16,-56 22,-44 38,-40 color-30 2.2 mirror
+  fly: line 0,-56 0,-20 -6,-12 color-26 1.8
+  button: oval 3 bark at 0,-62
+skirt : skirt-wear "Skirt"
+  @note A-line skirt with a waistband and a side button
+  @3d clothes/a-line-skirt
+  mark folds: folds color-14 4 .85 on body
+  gloss: line 14,-46 30,60 color+24 4 mirror fade .36
+  button: oval 3 cream at 20,-61
+socks : group "Socks"
+  @note a pair of striped wool socks: ribbed cuffs, contrast heels and toes
+  sock: sock-side green-24 at -26,-12
+  sock: sock-side red-6 at 20,8
+spacesuit : group "Spacesuit"
+  @note a white EVA suit standing empty: helmet with a gold visor, backpack, chest unit, joints
+  pack: box 84,74 silver+20 round 8 at 0,-22
+  boot: box 30,20 grey round 6 at 19,86 mirror
+  leg: limb 17,30 19,74 silver+76 30 flat mirror shaded
+  joint: box 32,5 silver round 2 x 2 at 18,48+i*16 mirror
+  arm: limb 38,-34,28 54,-2,26 58,26,24 silver+76 shaded mirror
+  ring: box 26,6 silver round 2 at 58,24 mirror
+  hand: oval 12 grey at 58,38 mirror
+  body: blob 0,-46 34,-44 40,-14 34,34! 0,36 both silver+76 shaded
+  belt: box 70,8 silver round 2 at 0,32
+  chest: box 48,30 silver+30 round 3 at 0,-6
+  key: box 9,8 blue at -13,-12
+  key: box 9,8 red at 0,-12
+  key: box 9,8 amber at 13,-12
+  slot: box 34,5 slate at 0,1
+  helm: oval 33 silver+76 at 0,-70 shaded
+  visor: blob 0,-90 20,-84 24,-68 16,-54 0,-50 both amber shine
+  neck: box 54,7 silver round 3 at 0,-42
+stockings : group "Stockings"
+  @note a pair of sheer, seamed thigh-high stockings: lace welts, a back seam ending in a reinforced heel
+  leg: stocking-leg at -14,-4
+  leg: stocking-leg at 18,0
+stocking-leg : group
+  with color tan
+  body: blob -15,-72! 17,-72! 14,-20 11,0 12,24 4,62 14,70 34,76 38,84 24,87 -6,86! -9,60 -13,20 -10,-6 color fade .85 shaded
+    mark seam: line -11,-60 -9,-6 -12,20 -8,70 color-34 1.8
+    mark heel: oval 12,14 color-20 at -6,86
+    mark toe: oval 9,14 color-14 at 38,82
+  welt: box 35,17 cream round 2 at 1,-73
+    mark dots: spots tan 3 1.2
+suit : group "Suit"
+  @note single-breasted pinstripe jacket and trousers, on an invisible body
+  @3d clothes/suit-jacket
+  legs: legwear mix(navy;slate;.5)-20 at 0,56 size .94,.84 hem 66 foot 32
+    mark lines: stripes slate+10 11 0 .12 on legs
+  top: garment mix(navy;slate;.5)-20 size 1.02,.92 at 0,-34 reach 94 hem 46 flare 38
+    mark lines: stripes slate+10 11 0 .12 on body
+    collar: collar-notch mix(navy;slate;.5)-6 white -10
+    tie: tie-worn blue at 0,-58 size .7,.52
+    lapel: poly 0,-6 12,-70 19,-66 26,-44 19,-42 26,-34 mix(navy;slate;.5)-6 round 1 mirror
+    button: row-of black 2 16 3 at 0,4
+    pocket: line 16,24 32,22 slate-20 3 mirror
+    hanky: poly 15,-26 28,-28 26,-36 white
+surcoat : group "Surcoat"
+  @note a knight's long sleeveless surcoat with a made-up chevron charge, belted over a mail shirt (mail sleeves and hem show)
+  @3d clothes/surcoat
+  mail: garment steel-8 arms arm-straight reach 72 hem 72 flare 32
+    mark rings: mail steel-30 22 16 on body
+  coat: poly 12,-64 32,-58 30,0 46,86 10,86 0,34 both cream+20 round 2 shaded
+    mark folds: folds cream-16 4 .4
+  neck: blob -12,-64! 0,-50 12,-64! steel-30
+  charge: poly 0,-34 24,-8 24,8 0,-16 -24,8 -24,-8 blue-10
+  belt: belt-worn leather 64 8 silver at 0,16
+sweater : garment "Jumper"
+  @note knitted pullover, crew neck, ribbed cuffs and hem
+  @3d clothes/sweater
+  color crimson+4  cuff color-14  flare 40  hem 62
+  mark knit: tiles color 10 8 on body
+  cable: line 0,-44 4,-30 0,-16 4,-2 0,12 4,26 0,44 color+24 2.4 at 16,4 mirror
+  hem: box 84,13 color-14 round 3 at 0,60
+    mark rib: stripes color-26 14 0 .3
+  crew: crew color-10
+swimming-trunks : legwear "Swimming trunks"
+  @note swim shorts: drawstring waist, side stripe, mesh-lined legs
+  @fit .82
+  color orange  wide 44  hip 48  foot 52  gap 10  crotch 4  hem 36
+  mark side: box 10,140 navy at 48,0 on legs
+  mark side: box 10,140 navy at -48,0 on legs
+  mark mesh: line 0,0 0,8 color-20 1.4 x 12 at (i-5.5)*7,-52 on legs
+  cord: limb 0,-56 9,-42 8,-24 white 3.4 mirror
+  knot: oval 4 white at 0,-56
+swimsuit : group "Swimsuit"
+  @note one-piece: scoop neck, racer straps, high-cut legs, a side panel
+  body: blob 0,-34 14,-44 18,-74! 28,-74! 28,-34 24,-4 40,34 22,48 10,66! 0,68 both blue shaded shine
+    mark panel: blob 40,-60 24,-24 20,0 32,40 60,40 turquoise+10 mirror
+  edge: line 18,-73 14,-44 0,-34 -14,-44 -18,-73 blue-30 3
+tabard : group "Tabard"
+  @note a herald's tabard: front panel and short cape sleeves in made-up quartered arms (no real coat of arms)
+  @3d clothes/tabard
+  sleeve: poly 30,-66 58,-58 66,-16 34,-12 red mirror round 3
+  sleeve: poly 30,-66 58,-58 66,-16 34,-12 amber round 3
+  charge: ngon 7 5 red at 48,-36
+  charge: ngon 7 5 amber at -48,-36
+  body: box 66,150 red round 3 at 0,8
+    mark quarter: box 33,75 amber at 16.5,45
+    mark quarter: box 33,75 amber at -16.5,-29.5
+    mark quarter: box 33,75 red at -16.5,45
+  chevron: line -7,6 0,-6! 7,6 red 5 x 2 at -16+i*33,-26+i*70
+  chevron: line -7,6 0,-6! 7,6 amber 5 x 2 at 16-i*33,-26+i*70
+  edge: box 60,144 none round 2 at 0,8 edge brass thick 1.8
+  neck: sector 13 180 0 wine-30 at 0,-67
+tie : group "Tie"
+  @note silk necktie, knotted, diagonal stripes
+  @3d clothes/tie
+  loop: ring 26,19 navy+6 size 1,.4 at 0,-76
+  tie: tie-worn navy+6 stripe brass at 0,-60 size 1.45,1.5
+tights : legwear "Tights"
+  @note sheer knit tights laid flat: darker at the edges, lighter down the shins, a wide waistband, reinforced toes
+  color violet-34  wide 34  hip 38  foot 22  gap 8  crotch 0  hem 66
+  foot: blob 7,60 22,60 26,78 18,86 6,84 4,74 color-14 mirror
+  gloss: line 24,-20 16,54 color+22 7 mirror fade .36
+  gusset: ngon 8 4 color-16 at 0,-22
+  mark rib: stripes color-30 18 0 .3 on band
+toga : group "Toga"
+  @note Roman toga on an invisible body: white wool over a tunic, the right arm free, a great curved sinus fold across the front up to the left shoulder, a small umbo at the waist, a purple border along the sinus edge
+  @3d clothes/toga
+  tunic: garment beige+20 arms arm-tee reach 20 hem 30 shoulder 36 at -4,0
+  body: blob -30,-6 30,-10 38,40 32,88! -30,88! -36,40 silver+70 shaded
+    mark folds: folds silver-14 5 .5
+  arm: blob 14,-70! 34,-70 44,-40 46,50! 30,52! 24,0 silver+70 shaded
+  sinus: blob 26,-72! 40,-50 34,10 0,42 -30,28 -36,-10! -4,-24 silver+80 shaded
+    mark hem: line 26,-72 -4,-24 -38,-10 violet 8
+    mark fold: line 28-i*2,-44+i*14 6-i*4,0+i*12 -30,0+i*9 silver-14 2 x 3
+  umbo: blob -6,-6 8,-8 8,8 -4,10 silver+70
+trench-coat : garment "Trench coat"
+  @note double-breasted, belted, epaulettes, storm flap
+  @3d clothes/trench-coat
+  color tan+8  cuff color-14  waist 34  wy 10  flare 50  hem 92
+  collar: collar-notch color+12 chocolate -14 1.2
+  flap: poly -30,-54 -4,-20 -32,-16 color-8 round 3 under collar
+  loop: box 17,7 color-14 round 2 at 31,-58 turn 12 mirror
+  seam: line 4,-10 4,94 color-30 2
+  button: row-of bark 2 22 3.6 at 14,-2 mirror
+  button: row-of bark 1 1 3.6 at 14,44 mirror
+  pocket: limb 24,34 32,60 color-16 6 flat mirror
+  belt: belt-worn color-16 74 10 color-34 at 0,20
+  end: limb 10,22 18,34 16,50 color-16 9 flat
+trousers : legwear "Trousers"
+  @note pleated wool trousers with pressed creases, belt loops
+  @3d clothes/trousers
+  color slate+6
+  crease: line 24,-48 20,76 color-26 2 mirror
+  loop: box 4,13 color-14 x 5 at (i-2)*15,-62
+  pocket: line 16,-56 24,-34 color-34 2.6 mirror
+  fly: line 0,-56 0,-24 -6,-16 color-30 1.8
+t-shirt : garment "T-shirt"
+  @3d clothes/t-shirt
+  color sea+14  arms arm-tee  reach 38  cuff color-10
+  crew: crew color-14
+  crease: line 20,20 26,50 color-20 1.8
+  hem: line -39,60 0,64 39,60 color-20 1.6
+tunic : garment "Tunic"
+  @note a plain wool T-shaped tunic to the knee, short sleeves, a leather belt
+  @3d clothes/tunic
+  color rust+6  arms arm-tee  reach 40  waist 34  wy 10  flare 50  hem 76
+  mark folds: folds color-18 4 .45 on body
+  slit: poly 0,-36 7,-66 -7,-66 color-45
+  belt: belt-worn leather 74 9 silver at 0,12
+  end: limb 6,14 10,30 6,44 leather 7 flat
+tuxedo : group "Dinner jacket"
+  @note black tie: satin shawl lapels, bow tie, braided trousers
+  legs: legwear black+10 at 0,56 size .94,.84 hem 66 foot 32
+    mark braid: line 36,-60 33,80 black+34 4 on legs mirror
+  top: garment black+10 size 1.02,.92 at 0,-34 reach 94 hem 46 flare 38
+    shirt: poly 0,4 14,-68 -14,-68 white
+    stud: row-of black 3 12 1.8 at 0,-40
+    lapel: limb 1,6,7 20,-34,15 12,-68,9 black+36 mirror
+    bow: bow-tied black+14 at 0,-60 size .36
+    button: oval 3 black+40 at 0,12
+    pocket: line 16,24 32,22 black+36 3 mirror
+    hanky: poly 20,-22 32,-24 29,-32 white
+underpants : group "Underpants"
+  @note cotton briefs with an elastic waistband
+  @fit .82
+  body: poly 53,-34 49,-6 22,18 13,42 both silver+66 round 3 shaded
+    mark seam: line 10,-30 5,12 12,42 silver-10 2 mirror
+    mark hem: line 53,-8 22,18 13,44 silver-6 2 mirror
+  band: box 108,14 navy+8 round 3 at 0,-34
+    mark line: line -56,0 56,0 white 2.4
+uniform : garment "Uniform"
+  @note a generic military parade tunic: stand collar, epaulettes, braid, brass buttons; no insignia of a real army
+  color navy+4  cuff crimson  flare 42  hem 72  waist 34
+  collar: collar-stand crimson
+  seam: line 0,-60 0,74 color-30 1.8
+  button: row-of gold 6 15 3 at 0,-50
+  pocket: patch-pocket color+10 at 21,-26 mirror
+  plate: box 22,9 gold round 3 at 31,-58 turn 12 mirror
+  fringe: fringe gold 16 5 11 at 37,-54 mirror
+  cord: line 24,-54 12,-30 26,-20 32,-46 gold 2.6
+  belt: belt-worn cream 78 10 gold at 0,26
+waistcoat : group "Waistcoat"
+  @note buttoned vest with welt pockets and a watch chain
+  @3d clothes/waistcoat
+  back: blob 0,-60 14,-66! 32,-58 30,-20 34,40! both khaki+20
+  side: poly 3,8 13,-66 30,-60 28,-26 38,-4 38,52 18,70 0,62 wine shaded mirror round 2
+  button: row-of gold 5 11 2.8 at 0,14
+  pocket: limb 14,34 30,32 wine-30 5 flat mirror
+  pocket: limb 14,0 26,-3 wine-30 4 flat mirror
+  chain: line 0,24 10,38 22,33 gold 2.4
+wedding-dress : group "Wedding dress"
+  @note a white gown with a full tulle skirt, lace bodice, veil and a bouquet, on an invisible body
+  with cloth white, trim silver_grey+20
+  veil: blob 0,-112 22,-104 52,-20 92,100! 0,112 both ice+20 edge silver_grey+10 fade .7
+  skirt: blob 19,-14! 46,30 86,100! 44,110 0,112 both cloth edge silver_grey-10 scallop 4,26
+    mark layer: blob 0,-20! 30,40 50,120! 0,120 both silver_grey+34
+    mark fold: line (i-3)*5,-12 (i-3)*15,40 (i-3)*28,120 trim 2 x 7
+    mark lace: oval 3.4 trim x 18 at -85+i*10,97+abs(i-8.5)*-.9
+  bodice: blob 0,-58 16,-66! 27,-54! 25,-34 19,-12! 0,-8 both cloth edge silver_grey-10
+    mark lace: spots trim 6 1.8
+    mark seam: line 9,-60 7,-10 trim 1.8 mirror
+  strap: limb 16,-64,5 13,-86,4 cloth edge silver_grey-10 mirror
+  sash: box 42,9 rose+44 at 0,-13 round 2
+  crown: oval 5 cream x 5 at (i-2)*9,-108+abs(i-2)*3 thick 1.4
+  flower: bloom-tiny pick(i;white;rose+40;white;rose+30;white;rose+40) amber r 9 x 6 at -11+mod(i;3)*11,2+floor(i/3)*10
+  greens: leaf 18,8 leaf x 5 at 0,14 turn 20+i*35 under flower
+zip : group "Zip"
+  @note a metal zip half open: two fabric tapes, the teeth meshed below the slider and parted above it, the slider with its pull tab
+  tape: limb 9,82 9,10 30,-30 50,-84 blue-6 24 flat shaded mirror
+  tooth: box 9,5 silver round 1 x 9 at (odd(i)*2-1)*2,84-i*8 thick 1
+  tooth: box 9,5 silver round 1 x 8 at 8+i*4.4,-8-i*9.4 turn 24 mirror thick 1
+  slide: poly 15,-18 12,14 both steel round 4
+  gap: poly 0,-18 6,-18 0,-6 -6,-18 blue-30
+  pull: poly -7,6 7,6 9,52 -9,52 silver round 5
+  hole: box 6,14 steel-34 round 3 at 0,38

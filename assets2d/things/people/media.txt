@@ -1,0 +1,189 @@
+# SPEAKING, NEWS AND POST: those who talk, listen, report, bring letters.
+
+# ---- talking
+conversation : group "Conversation"
+  left: talker-side cloth crimson skin skin4 hairs hair_black at -56,60
+  right: talker-side cloth teal skin skin1 hairs hair_red at 56,60 flip
+    trunk.head.hair: hair-side-bun hair_red
+  say: speech-bubble w 62 h 40 tx -10 ty 40 at -24,-158
+    words: writing 40 n 2 gap 11 wide 3 at 0,-6
+  say: speech-bubble sky+30 w 62 h 40 tx 8 ty 56 at 30,-196
+    words: writing 40 n 2 gap 11 wide 3 at 0,-6
+voice : group "Voice"
+  who: talker-side cloth violet skin skin3 hairs hair_brown gape 7 at -40,60
+  wave: arc 16+i*14,20+i*14 90 -45 red 5 x 4 at -22,-100
+shout : group "Shout"
+  who: talker-side cloth red skin skin1 hairs hair_blond gape 11 at -46,60
+  hand: limb -46,-52,14 -30,-66,12 -24,-88,11 skin1
+  bolt: poly 0,0 60,-9 60,9 red turn -34+i*34 x 3 at -8,-100
+whisper : group "Gossip"
+  left: talker-side cloth green skin skin2 hairs hair_brown gape 2 at -34,60
+    trunk.head.hair: hair-side-bun hair_brown
+  right: talker-side cloth amber skin skin4 hairs hair_black at 16,60
+    trunk.head.hair: hair-side-long hair_black
+  hand: limb -40,-50,14 -18,-66,12 -10,-94,10 skin2
+phone-call : person "Phone call"
+  cloth amber lower denim skin skin4 hairs hair_black
+  hair: hair-curly hair_black
+  arm-l raise 20 bend 60 over top
+  arm-r: arm-phone over hair
+  say: speech-bubble w 60 h 40 tx -34 ty 30 at 84,-206
+    words: writing 38 n 2 gap 11 wide 3 at 0,-6
+listener : person "Listener"
+  cloth teal lower grey-40 skin skin2 hairs hair_grey
+  hair: hair-bun
+  arm-r raise 96 bend -118 over hair
+  arm-l raise 10 bend 8
+  wave: arc 12+i*11,18+i*11 80 -40 sky-20 4 x 3 at 48,-176
+spectator : person "Spectator"
+  cloth green lower brown skin skin5 hairs hair_black
+  arm-l raise 100 bend 224 over head
+  arm-r raise 100 bend 224 over head
+  glasses-far: group at 0,-174
+    tube: box 14,16 black round 3 at 9,0 mirror
+    lens: oval 5.4 sky-20 at 9,0 mirror
+    bridge: box 7,6 black
+liar : person "Liar"                                 # the long nose of the tale, crossed fingers
+  cloth violet lower black skin skin1 hairs hair_red
+  head.nose: limb 0,-17,6 26,-20,5 44,-22,4 skin1
+  arm-r raise 28 bend -122
+    hand.finger: limb -3,8,4.4 4,22,4 skin1
+    hand.finger: limb 3,8,4.4 -4,22,4 skin1
+  arm-l raise 34 bend 150 over top
+public-speaker : suit "Speaker"
+  cloth navy skin skin3 hairs hair_grey
+  head.gape: oval 4,3.4 wine at 0,-9.5
+  arm-l raise 60 bend -60
+  arm-r raise 30 bend 50
+  desk: lectern at 0,0
+spokesman : suit "Spokesman"
+  cloth grey-40 skin skin2 hairs hair_brown tie blue
+  wall: box 190,120 sky+20 round 4 at 0,-160 behind
+  mark logo: checks white 6 1 on wall
+  arm-l raise 26 bend 56
+  arm-r raise 26 bend 56
+  desk: lectern at 0,0
+  mic: limb 16,-104,2 12,-122,2 8,-130,2 iron mirror
+  head-mic: oval 4,5 mix(red;blue;i) x 2 at -16+i*32,-128
+spokeswoman : spokesman "Spokeswoman"
+  cloth crimson skin skin5 hairs hair_black
+  hair: hair-bob hair_black
+  top: jacket crimson front white tied 0
+discussion : group "Discussion"
+  @stand
+  man: person cloth mix(red;blue;t) skin mix(skin1;skin5;t) hairs mix(hair_grey;hair_black;t) size .8 x 3 at -76+i*76,-14
+    arm-l raise 24 bend 62
+    arm-r raise 24 bend 62
+  table: office-table w 250 at 0,0 size 1,.8
+  say: speech-bubble w 56 h 36 tx 2 ty 30 at -70,-206
+    words: writing 36 n 2 gap 10 wide 3 at 0,-5
+  say: speech-bubble amber+30 w 56 h 36 tx 2 ty 30 at 6,-214
+    words: text "?" 26 ink bold
+  say: speech-bubble w 56 h 36 tx 2 ty 30 at 80,-206
+    words: writing 36 n 2 gap 10 wide 3 at 0,-5
+adviser : group "Adviser"
+  @stand
+  left: suit cloth navy skin skin4 hairs hair_black at -46,-10
+    arm-r raise 40 bend 30
+  right: person cloth lime skin skin2 hairs hair_blond at 48,-10
+    hair: hair-long hair_blond
+    arm-l raise 24 bend 62
+    arm-r raise 24 bend 62
+  table: office-table w 210
+  sheet: poly -16,-81 24,-81 30,-74 -20,-74 white
+  sign: information at -46,-238 size .22
+
+# ---- news
+reporter : person "Reporter"
+  cloth khaki lower navy skin skin2 hairs hair_brown
+  over: vest khaki-20 band khaki-20
+  arm-r raise 62 bend 0
+    hand.mic: mic at 0,6 turn 200
+  arm-l: arm-front held notepad over over
+notepad : group
+  leaf: box 24,34 paper round 1
+  words: writing 16 n 4 gap 6 wide 1.4 at 0,-6
+  wire: line -9+i*6,-19 -9+i*6,-14 iron 1.6 x 4
+reporter-woman : reporter "Reporter (woman)"
+  cloth crimson skin skin4 hairs hair_black
+  over: none
+  arm-l: arm-front held notepad over top
+  hair: hair-bob hair_black
+interview : group "Interview"
+  @stand
+  guest: suit cloth navy skin skin1 hairs hair_grey at 62,0
+    head.gape: oval 4,3 wine at 0,-9.5
+  asker: person cloth crimson lower navy skin skin4 hairs hair_black at -50,0
+    hair: hair-bob hair_black
+    arm-r raise 82 bend -10
+      hand.mic: mic at 0,6 turn 190
+editor : group "Editor"
+  @stand
+  woman: person cloth green skin skin2 hairs hair_brown at -8,-8
+    hair: hair-bun hair_brown
+    specs: glasses
+    arm-l raise 22 bend 62
+    arm-r raise 26 bend 62
+  table: office-table w 190
+  page: news-page at 58,-120 size .5 turn 6
+  strike: line 40,-122 76,-114 red 4
+  pen: pen slope -45 tip_c brass red at 13.8,-82 size 0.25
+  screen: box 56,42 black round 3 at -62,-108
+  foot: box 20,8 black at -62,-84
+tv-presenter : group "Presenter"
+  @stand no
+  set: box 230,170 blue-20 round 6
+    mark globe: oval 60 sky fade .16 at 60,-20
+    mark bands sky 6 .1
+  man: suit cloth grey-40 skin skin3 hairs hair_black tie red at -20,140
+    no legs
+    arm-l raise 24 bend 62
+    arm-r raise 24 bend 62
+  photo: landscape at 68,-34 size .48
+  desk: poly 112,48 98,88 both white
+    mark band: box 240,8 red at 0,60
+  sheet: poly -40,42 0,42 4,48 -44,48 paper
+tv-presenter-woman : tv-presenter "Presenter (woman)"
+  man skin skin1 cloth rose hairs hair_blond
+    hair: hair-long hair_blond
+    top: jacket rose front white tied 0
+news-screen : tv-set "News"
+  programme: tv-presenter size .55 at 0,0
+director : person "Film director"
+  cloth black lower denim skin skin1 hairs hair_brown
+  legs: legs-sitting denim
+  hat: baseball-cap navy by 3.3,-43 size 0.309
+  beard: beard hair_brown len 4
+  seat: box 70,10 crimson at 0,-76 under legs
+  back: box 80,26 crimson round 3 at 0,-122 under legs
+  leg: limb 34,-74 -34,-30 walnut 5 mirror under legs
+  post: limb 38,-74 38,-140 walnut 5 mirror under legs
+  arm-r: arm-up held megaphone-held lean -110
+  arm-l raise 16 bend 70 over top
+megaphone-held : group                               # its mouthpiece near the origin, opening down
+  cone: poly -4,-10 4,-10 15,28 -15,28 white
+  rim: oval 15,4 red at 0,28
+filming : room "Filming"
+  paint grey-20 boards grey-10 joints 0
+  wall: box 110,90 sky at 48,-14 
+  plant: house-plant at 92,58 size 1
+  star: person size .5 cloth red skin skin4 hairs hair_black at 50,72
+    legs: gown red
+    top: dress red
+    hair: hair-long hair_black
+  lamp: poly -30,-90 -6,-80 -14,-62 -38,-72 black
+  beam: poly -10,-80 76,-20 40,66 -18,-62 lemon edge none fade .09
+  stand: limb -24,-66 -30,76 iron 4
+  man: person-side size .5 cloth navy skin skin1 at -84,84
+    arm-near raise 80 bend 10
+  camera: film-camera at -48,2
+postman : person "Postman"
+  cloth blue lower navy skin skin4 hairs hair_black
+  hat: peaked-cap navy band amber
+  strap: line -16,-142 16,-94 leather 5
+  bag: group at 28,-82
+    letters: box 24,24 paper at -2,-16 turn -8
+    body: box 42,36 leather round 5
+    flap: box 42,14 leather-12 round 4 at 0,-11
+  arm-l: arm-front held letter-mail over top
+    fore.hand.thing by 0,0 size 0.313

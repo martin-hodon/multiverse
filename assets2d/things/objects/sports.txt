@@ -1,0 +1,398 @@
+# SPORTS GEAR AND BALLS.
+
+# ---- balls
+football : ball-foot "Football"
+  @note black-and-white panelled ball (truncated icosahedron)
+  @stand
+  @fit .8
+  r 70
+basketball : ball-basket "Basketball"
+  @note orange ball with its black ribs
+  @stand
+  @fit .8
+  r 70
+  turn -20
+volleyball : group "Volleyball"
+  @note three groups of curved panels
+  @stand
+  @fit .8
+  ball: oval 70 white shaded 10
+    mark group: group x 3 spin 120                  # three panels side by side, each group leaning on the next
+      side: blob 0,0! 14,-30 14,-62 6,-90! 40,-90! 44,-50 36,-14 10,13! white edge ink thick 2.4
+      middle: blob 10,13! 36,-14 44,-50 40,-90! 90,-60! 70,-20 58,8 19,27! blue edge ink thick 2.4
+      outer: blob 19,27! 58,8 70,-20 90,-60! 110,40! 75,50! 47,43 amber edge ink thick 2.4
+rugby-ball : group "Rugby ball"
+  @note oval ball with four seams and the lace
+  @stand
+  body: blob -94,24 -76,-24 -30,-54 40,-60 94,-38! 88,6 50,40 -20,56 -70,50 white shaded
+    mark band: line -74,-50 -62,0 -40,70 red 9
+    mark band: line -84,-46 -74,0 -52,70 blue 14
+    mark band: line 62,-80 74,-30 82,20 red 9
+    mark band: line 50,-80 60,-30 70,30 blue 14
+  seam: line -92,24 -40,-14 30,-34 92,-37 grey 2
+  seam: line -90,30 -30,32 40,14 92,-34 grey 2
+  lace: line -14,-28 22,-39 white-30 3
+  hole: line 0,-6 3,6 white-30 2.4 x 5 at -14+i*9,-28-i*2.8
+
+# ---- bats, clubs, rackets
+tennis-racket : group "Tennis racket"
+  @note racket with a string bed, a tennis ball
+  frame: group turn -38 at 0,0
+    strings: oval 42,54 white fade .49 edge none at 0,-52
+      mark mesh-square grey 14 1.4
+    rim: ring 58,50 navy at 0,-52 size .78,1
+    throat: limb 24,-6 7,34 navy 7 mirror
+    grip: limb 0,34 0,52 navy 12 flat
+    handle: box 17,64 cream at 0,84 round 5
+      mark wrap: line -14,-26+i*10 14,-34+i*10 tan 2 x 8
+  ball: ball-tennis hivis-10 at -56,78 r 21
+badminton : group "Badminton racket and shuttlecock"
+  @note light racket on a thin shaft, a feathered shuttle
+  frame: group turn -32 at -4,-10
+    strings: oval 26,33 white fade .49 edge none at 0,-64
+      mark mesh-square grey 12 1.2
+    rim: ring 36,30 crimson at 0,-64 size .84,1.06
+    shaft: limb 0,-26 0,40 crimson 5 flat
+    handle: limb 0,38 0,100 black 11
+  shuttle: group turn -64 at -74,72 
+    skirt: poly 8,-4 32,52 22,47 11,56 0,50 both white
+    quill: line 3,0 11,54 grey 1.6 mirror
+    quill: line 6,0 22,47 grey 1.6 mirror
+    band: line -18,24 18,24 red 2.4
+    band: line -21,31 21,31 red 2.4
+    ring: box 22,7 navy at 0,-3 round 2
+    cork: blob -11,-6! 11,-6! 10,-14 0,-20 -10,-14 white
+table-tennis : group "Table tennis bat"
+  @note red-rubber paddle and a ball
+  bat: group turn -30 at 0,-8
+    handle: poly 11,42 15,98 both leather+14 round 3 shaded
+    blade: oval 58,62 pine at 0,-6
+    face: oval 52,56 red at 0,-8 shine
+  ball: oval 13 white at 78,74 shaded
+baseball-bat : group "Baseball bat and ball"
+  @note ash bat and a stitched ball
+  bat: limb -88,86,10 -56,46,12 -10,-14,22 42,-78,30 58,-98,28 ash_wood shaded
+  grip: limb -84,80,12 -52,40,13 black
+  knob: oval 11,7 ash_wood at -90,90 turn 38
+  ball: oval 26 white at 56,66 shaded 10
+    mark seam: arc 24 130 -60 red 2.4 at -30,-4
+    mark seam: arc 24 130 120 red 2.4 at 30,4
+cricket-bat : group "Cricket bat"
+  @note flat willow blade with a sprung handle, a red ball
+  bat: group turn 28 at -10,0
+    handle: limb 0,-96 0,-42 black 15
+      mark bands grey-20 9 .3
+    blade: poly -10,-50 10,-50 24,-34 26,90 -26,90 -24,-34 ash_wood round 3 shaded
+      mark grain: line -14+i*9,-30 -14+i*9,90 ash_wood-14 1.4 x 4
+      mark band: box 60,12 navy at 0,-16
+  ball: oval 19 crimson at 78,72 shine
+    mark seam: line -20,-8 20,8 white 2
+    mark seam: line -21,-3 18,14 white 2
+golf-club : group "Golf club"
+  @note iron leaning to a ball on a tee
+  shaft: limb -46,-60 30,76 steel 5
+  grip: limb -68,-100 -42,-54 black 13
+  head: blob 24,72! 32,66! 58,78 84,92 82,104! 34,104! 26,92 steel shaded
+    mark groove: line 44,84+i*5 78,88+i*5 steel-24 1.6 x 4
+  tee: poly 9,0 2,26 both pine at 100,82
+  ball: oval 13 white at 100,72
+    mark dimple: speckle grey+20 16 1.2
+hockey-stick : group "Hockey stick"
+  @note ice hockey stick with taped blade, a puck
+  blade: limb 30,74,17 48,84,17 94,90,15 white
+    mark tape: line 42+i*9,70 42+i*9,104 grey 2 x 6
+  shaft: limb -46,-98 34,80 navy 13 flat
+  tape: limb -46,-98 -34,-70 black 14 flat
+  puck: blob -88,72! -30,72! -30,86 -59,94 -88,86! black
+  puck-top: oval 29,8 iron at -59,72
+fencing-foil : group "Fencing foil"
+  @note foil with bell guard, a mesh mask with its bib
+  bib: blob -90,30 -86,62 -50,80 -14,62 -10,30 white shaded
+  shell: oval 46,58 white at -50,-26
+  face: oval 38,49 iron at -50,-26
+    mark mesh-square black 14 1.6
+  blade: limb 90,-108,3 44,30,6 silver
+  tip: oval 3.4 black at 91,-110 edge none
+  guard: poly -20,-2 0,-16 22,0 24,8 -22,8 silver turn 18 at 42,30 shaded
+  grip: limb 36,44 20,76 black 13
+  pommel: oval 7 silver at 16,84
+
+# ---- strength
+barbell : group "Barbell"
+  @note long bar with bumper plates and collars, 3/4 view
+  @stand
+  bar: limb -104,-60 104,-60 steel 8 
+  plate: weight-plate blue r 60 at 54,-60 mirror
+  plate: weight-plate red r 60 at 66,-60 mirror
+  plate: weight-plate amber r 46 at 78,-60 mirror
+  collar: box 11,18 iron at 42,-60 mirror round 2
+  end: oval 3.4,6 silver at 96,-60 mirror
+dumbbell : group "Dumbbell"
+  @note hex dumbbell lying, side view: rubber hex heads, knurled chrome grip
+  @stand
+  grip: limb -44,-48 0,-46 44,-48 silver 17
+    mark mesh steel-20 16 1
+  head: poly 36,-92 86,-92 104,-74 104,-22 86,-4 36,-4 black mirror
+  side: poly 36,-92 86,-92 86,-4 36,-4 black+12 mirror
+  collar: box 9,84 steel at 38,-48 mirror
+exercise-mat : group "Exercise mat"
+  @note foam mat, rolled up, partly unrolled, side view
+  @stand
+  flat: poly -40,-28 90,-28 106,-10 -40,-10 violet+6
+  edge: box 146,10 violet-14 at 33,-5
+  roll: oval 56 violet+16 at -50,-56
+  coil: arc 47-i*9 340 20 violet-22 2.4 x 5 at -50,-56
+  tab: box 22,102 violet at -14,-58 round 2 under edge
+  strap: box 9,112 black at -32,-56 round 2
+boxing-gloves : group "Boxing gloves"
+  @note a pair of red gloves: one standing on its cuff, one lying with its opening toward the viewer
+  @stand
+  cuff: poly 14,-34 56,-34 50,0 18,0 white
+  back: blob 12,-30! 4,-70 10,-104 46,-114 82,-98 86,-60 62,-28! red-16 shaded shine
+  thumb-far: blob 10,-60 -4,-78 0,-98 18,-98 24,-80 red-16
+  open: oval 11,24 white at -86,-46 turn -10
+  hole: oval 6,16 black at -88,-46 turn -10
+  glove: blob -80,-70! -40,-70 -6,-60 30,-54 42,-30 30,-6 -10,0 -50,-14 -76,-24! red shine
+  thumb: blob -34,-64 -20,-84 10,-84 22,-66 6,-54 -20,-54 red
+baseball-glove : group "Baseball glove"
+  @note leather mitt, pocket toward the viewer, laced web
+  @stand
+  web: poly -82,-156 -40,-176 -20,-120 -56,-104 leather-14 round 6
+    mark mesh leather+24 4 5
+  finger: limb 40,-100,36 58,-160,30 fawn-14
+  finger: limb 18,-100,38 26,-184,30 fawn-14
+  finger: limb -8,-100,38 -6,-190,30 fawn-14
+  finger: limb -34,-90,38 -42,-176,30 fawn-14
+  thumb: limb -62,-60,44 -92,-126,30 fawn-14
+  palm: blob -78,-104 -40,-114 20,-112 56,-118 66,-70 50,-22 0,-8 -44,-20 -78,-60 fawn-14
+  pocket: oval 42,36 fawn-34 at 2,-64 edge none
+  seam: line 34+i*-26,-116 36+i*-26,-136 fawn-40 2 x 3
+  strap: box 78,22 leather-10 at 0,-14 round 5
+  buckle: box 24,18 brown-10 at 20,-14 round 3
+  stud: oval 3 brass at 20,-14
+trophy : trophy "Trophy"
+  @note gold two-handled cup on a plinth, side view
+  @stand
+  star: star 6 5 .45 gold+30 at 0,-37
+  plate: box 13,5 brass at 0,-4 thick 1.4
+medal : group "Medal"
+  @note gold medal on a ribbon
+  ribbon: poly 60,-106 24,-106 -14,-4 14,-4 blue
+    mark stripe: line 42,-110 0,0 red 10
+  ribbon: poly -60,-106 -24,-106 14,-4 -14,-4 blue-8
+    mark stripe: line -42,-110 0,0 red 10
+  disc: oval 52 gold at 0,52 shaded
+  rim: ring 52,45 gold-10 at 0,52 thick 1.4
+  star: star 27 5 .45 gold+30 at 0,54
+stopwatch : group "Stopwatch"
+  @note round stopwatch: crown with button and ring, side button, plain dial
+  @stand
+  ring: ring 20,13 steel at 0,-186 size 1,.8
+  crown: box 26,12 iron at 0,-168 round 2
+  neck: box 18,14 steel at 0,-156
+  button: box 18,14 steel-14 at 60,-142 turn 40
+  dial: round-dial r 80 n 60 at 0,-76
+  small: oval 15 white at 0,-46 thick 1.4
+  small-hand: line 0,-46 7,-55 ink 2
+
+# ---- fields and targets
+basketball-hoop : group "Basketball hoop"
+  @note backboard, orange rim and net on a pole
+  @stand
+  pole: limb 70,-150 70,0 iron 13 flat
+  foot: box 24,8 iron at 70,-4 round 2
+  board: box 160,106 glass+24 at -10,-150
+    mark rim: box 160,106 none edge white thick 8
+  square: box 56,42 none edge red thick 5 at -10,-132
+  net: poly 34,0 20,60 both white fade .2 edge none at -10,-104
+  cord: line -34+i*9.7,0 -20+i*5.7,60 grey+24 1.4 x 8 at -10,-104
+  cord: line -34+i*3.4,i*14 34-i*3.4,i*14 grey+24 1.4 x 5 at -10,-102
+  rim: oval 36,9 none edge orange thick 6 at -10,-106
+goal : group "Football goal"
+  @note posts, crossbar and net, 3/4 view
+  @stand
+  back: box 126,80 cloud at 14,-62 edge none fade .36
+    mark mesh-square grey 9 1.4
+  roof: poly -84,-144 84,-144 77,-102 -49,-102 cloud edge none fade .36
+    mark mesh-square grey 14 1.4
+  side: poly 84,-144 100,-104 100,-22 84,0 cloud edge none fade .36
+    mark mesh-square grey 4 1.4
+  left: poly -84,-144 -49,-102 -49,-22 -84,0 cloud edge none fade .36
+  tube: line -49,-22! -49,-102! 77,-102! 77,-22! grey 2.4
+  tube: line -84,-144! -49,-102! grey 2.4
+  tube: line -84,0! -49,-22! 100,-22! 84,0! grey 2.4
+  bar: limb -86,-144 86,-144 cloud 10
+  post: limb 86,-142 86,0 cloud 10 mirror
+bow-archery : group "Archery bow and target"
+  @note ringed target on an easel with arrows, a recurve bow
+  @stand
+  leg: limb 4,-60 -26,0 oak 8
+  leg: limb 56,-60 86,0 oak 8
+  leg: limb 34,-60 42,-14 oak-14 8
+  disc: oval 74 straw+20 at 30,-112
+  ring: oval 66-i*13.2 pick(i;white;ink;sky-10;red) x 4 at 30,-112 thick 1.2
+  gold-ring: oval 14 amber at 30,-112 thick 1.2
+  arrow: arrow-shot at 30,-112 turn -30 len 46
+  arrow: arrow-shot at 14,-104 turn -18 len 42
+  arrow: arrow-shot at 44,-88 turn -6 len 42
+  string: line -76,-176 -76,-12 grey 1.6
+  bow: limb -78,-180,6 -68,-166,8 -60,-136,10 -58,-94,12 -60,-52,10 -68,-22,8 -78,-8,6 black
+  hold: limb -58,-112 -58,-76 brown+8 13
+
+# ---- winter
+skis : group "Skis"
+  @note a pair of skis standing, two poles
+  @stand
+  ski: group x 2 at -52+i*30,0
+    board: blob 0,-190! 9,-172 9.5,-150! 9.5,0! both red
+      mark band: box 40,15 white at 0,-124
+      mark band: box 40,5 black at 0,-112
+    binding: box 22,28 black at 0,-66 round 3
+    clip: box 13,8 silver at 0,-70 thick 1.2
+  pole: limb 16,-176 28,-4 slate 5
+  pole: limb 62,-176 48,-4 slate 5
+  grip: limb 15,-184 18,-146 black 11
+  grip: limb 63,-184 60,-146 black 11
+  basket: oval 14,4 black at 27,-20
+  basket: oval 14,4 black at 49,-20
+snowboard : group "Snowboard"
+  @note board seen from above, two bindings
+  board: board-ride at 0,0
+    mark band: box 90,8 pink at 0,-52 turn 8
+    mark band: box 90,8 amber at 0,-68 turn 8
+    mark band: box 90,8 pink at 0,54 turn 8
+    mark band: box 90,8 amber at 0,70 turn 8
+  boot: group x 2 at 0,-26+i*52 turn 12
+    base: oval 25,18 black
+    strap: box 13,40 steel round 3 x 2 at -8+i*15,0 thick 1.6
+  turn 52
+sledge : group "Sledge"
+  @note wooden sledge with curled runners, side view facing right
+  @stand
+  cord: line 88,-40 100,-60 96,-84 84,-92 red 3
+  runner: limb -100,-6 40,-6 74,-12 94,-28 90,-42 78,-38 oak-16 10
+  iron: line -100,0 44,0 80,-6 98,-26 steel 4
+  post: poly 5,-54 8,-12 both oak-8 x 3 at -70+i*54,0
+  seat: box 166,14 oak at -6,-60 round 3
+    mark grain oak-14 2
+bobsleigh : group "Bobsleigh"
+  @note streamlined bob on runners, push bars, side view facing right
+  @stand
+  strut: box 12,20 iron x 2 at -58+i*130,-18
+  runner: limb -28,0 28,0 steel 9 x 2 at -58+i*130,-6
+  bar: limb -84,-68 -104,-70 -106,-88 steel 7
+  body: blob -100,-34 -98,-64 -78,-80 -20,-86 50,-82 92,-60 108,-38 98,-24 -90,-22 red shaded 12
+    mark band: limb -110,-46 0,-52 60,-50 120,-40 white 11
+  hole: blob -78,-78! -40,-86 20,-86 44,-74! black
+  visor: blob 42,-78! 66,-78 92,-60! 64,-62! sky
+  bar: limb 14,-70 30,-94 46,-96 steel 7
+
+# ---- water, wind and rock
+surfboard : group "Surfboard"
+  fin: poly 2,96 20,122 -4,114 black
+  board: blob 0,-112 26,-70 33,0 24,64 8,104! both amber+12 shaded 12
+    mark band: box 90,14 red at 0,-58 turn 6
+    mark band: box 90,5 white at 0,-44 turn 6
+    mark side: blob -40,-30! -26,-20 -28,40 -40,60! teal
+    mark tail: box 90,60 cream at 0,96 turn -8
+  stringer: line 0,-108 0,100 amber-20 2
+  turn -24
+paddle : group "Canoe paddle"
+  shaft: limb 0,-98 0,30 fawn 11
+  grip: box 40,15 fawn at 0,-104 round 3
+  blade: blob 0,16! 10,24! 25,64 22,104 0,120 both fawn shaded 10
+    mark grain: line 0,20 0,120 fawn-20 2
+  turn -40
+rowing-oar : group "Rowing oar"
+  @3d items/tools/oar
+  shaft: limb 0,-116 0,58 pine 11
+  grip: limb 0,-124 0,-104 oak 13
+  sleeve: box 17,30 brown at 0,-56 round 3
+  collar: box 25,8 brown-14 at 0,-72 round 2
+  blade: blob 0,48! 8,56! 18,84 16,114 0,126 both pine shaded 10
+    mark end: box 60,60 blue at 0,112
+  turn -42
+snorkel-mask : group "Snorkel and mask"
+  tube: limb 70,-88 72,40 56,62 30,62 orange 15
+  end: box 18,16 black at 70,-92 round 3
+  bite: box 18,16 black at 26,62 round 4
+  strap: limb -58,2 -88,-10 -92,-40 -70,-34 blue-8 10
+  strap: limb 60,-26 84,-26 blue-8 10
+  frame: blob 0,-42 48,-40 66,-20 58,16 34,38 12,32 0,22 both teal
+  inner: blob 0,-34 42,-32 56,-16 48,12 30,28 12,24 0,14 both black
+  glass: blob 5,-26! 38,-26 46,-14 40,8 26,20 10,14 5,4! sky+24 mirror
+  light: line 18,8 28,-18 white 5 mirror
+life-ring : group "Lifebuoy"
+  rope: ring 94,89 rope_c thick 1.4
+  with rope_c straw+20
+  ring: ring 86,48 white
+    mark red-part: sector 100 40 25+i*90 red x 4 edge none
+  tie: box 11,50 rope_c round 3 around 4 by 68,0 turn 90 thick 1.8
+skateboard : group "Skateboard"
+  @note side view from a little above: kicked nose and tail, plywood deck, trucks, wheels
+  @stand
+  wheel: oval 15 straw-10 at 58,-18 mirror
+  truck: box 40,8 steel at 50,-32 mirror round 2
+  wheel: oval 17 cream at 44,-17 mirror
+  hub: oval 6 steel at 44,-17 mirror
+  deck: limb -98,-66,9 -84,-48,14 -60,-42,15 60,-42,15 84,-48,14 98,-66,9 oak
+  top: limb -98,-71,7 -84,-54,11 -60,-49,12 60,-49,12 84,-54,11 98,-71,7 black
+fishing-reel : group "Fishing reel"
+  @note a spinning reel under a rod butt: the foot on the reel seat, body and crank handle, the spool of line and the wire bail
+  rod: limb -96,-32 -10,-52 cork 22
+    mark speckle cork-30 20 1.4
+  seat: limb -14,-52 42,-64 black 25 flat
+  ring: limb 0,-55 8,-57 steel 27 flat
+  ring: limb 34,-62 42,-64 steel 27 flat
+  tip: limb 42,-64 100,-76 navy+6 17
+  foot: limb 18,-50 26,-30 20,-6 iron 13
+  spool-back: box 12,60 amber at 72,16 round 3
+  spool: box 40,44 white at 52,14
+    mark line: line -30,-22+i*4 30,-22+i*4 grey+24 1.4 x 12
+  lip: box 9,54 amber at 34,14 round 3
+  bail: arc 26,42 200 -100 steel 4 at 66,8
+  body: oval 34 iron at 4,16 shaded
+  rotor: box 22,46 steel at 36,14 round 3
+  hub: oval 14 steel at 0,16
+  crank: limb 0,16 -24,46 -30,64 steel 8
+  grip: box 15,24 black at -32,74 round 5
+climbing-gear : group "Climbing harness and carabiner"
+  @note harness lying on the ground: padded waist belt, leg loops, belay loop and carabiner; a rope coil
+  @stand
+  coil: ring 54,38 teal at 56,-62
+  strand: arc 50-i*4 360 0 teal-24 1.6 x 3 at 56,-62
+  end: limb 20,-26 40,-10 96,-12 teal 9
+  waist: oval 62,20 red at -32,-126
+  waist-in: oval 54,13 paper at -32,-129 
+  pad: limb -92,-122 -70,-106 -32,-100 6,-106 28,-122 iron 15
+  piping: line -92,-122 -70,-106 -32,-100 6,-106 28,-122 red 3
+  strap: limb -54,-100 -68,-34 red 9
+  strap: limb -10,-100 4,-34 red 9
+  loop: oval 32,13 none edge crimson thick 9 at -64,-24
+  loop: oval 32,13 none edge crimson thick 9 at 2,-24
+  belay: limb -38,-104 -42,-76 -32,-66 -22,-76 -26,-104 amber 8
+  clip: box 24,54 none edge violet thick 8 round 11 at -32,-48
+  screw: box 9,18 steel at -43,-46 round 2
+tent : group "Tent"
+  @note ridge tent, 3/4 view: door flap, front and rear poles, guy ropes, pegs
+  @3d architecture/dwellings/wedge-tent
+  @stand
+  rope: line -42,-104 -96,-4 grey 1.8
+  rope: line 62,-122 104,-30 grey 1.8
+  pole: limb 60,-130 60,-100 steel 6
+  side: poly -42,-104 60,-122 102,-18 -8,0 orange
+    mark seam: line -42+i*34,-108-i*6 -8+i*37,4-i*6 orange-18 2 x 4
+  front: poly -42,-104 -80,0 -8,0 orange-20
+  gap: poly -42,-90 -58,0 -18,0 brown-20
+  flap: poly -42,-104 -30,0 -8,0 amber+16
+  pole: limb -42,-110 -42,0 steel 7
+  peg: limb 0,-4 3,4 iron 5 at -98,-4
+  peg: limb 0,-4 3,4 iron 5 at 104,-28
+discus : group "Discus"
+  @note throwing disc tilted toward the viewer: metal rim, centre plate
+  @stand
+  side: blob -90,-54! -88,-30 -50,-6 0,2 50,-6 88,-30 90,-54! steel-14
+  rim: oval 90,50 steel at 0,-58
+  body: oval 76,40 navy at 0,-60 shine
+  plate: oval 27,14 silver at 0,-60
+  middle: oval 15,8 silver-14 at 0,-60 thick 1.4

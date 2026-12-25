@@ -9,10 +9,11 @@
 #   weighs on the back wall; its front once carried the king enthroned between scrolls, of which a shadow remains.
 #   The front (real: west, to the plaza) is +z here. Numbers are worked here and written as numbers.
 import os, json, math
+from kit import parts_build, write_json
+from kit import door as kit_door
 from statuary import statue, FACE_PZ
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 r4 = lambda v: round(v, 4)
 Q = math.pi / 2
 corbel = {"profile": "corbel", "cap": 0.15, "slope": 74}
@@ -56,7 +57,7 @@ RW = SW - 2 * T                            # a room's length across
 ROOMS = [(1.5, 0.0), (1.5, 0.2), (1.5, 0.4)]    # each room's width along the axis, its floor over the shrine's
 WALL = (SD - sum(w for w, _ in ROOMS)) / 4       # the front, the back, and the two cross walls between the rooms
 HS, TH = 3.0, 6.4                          # the springing, the shrine's height to the roof
-door = lambda w, h: [{"at": 0, "width": w, "sill": 0, "springing": h, "head": {"profile": "flat"}, "glass": False}]
+door = lambda w, h: [kit_door(0, w, h, {"profile": "flat"})]
 add("shrine", {"type": "enclosure", "plan": {"rect": [SW, SD]}, "thickness": T, "height": TH, "glass": False, "openings": [],
                "faces": {"0": door(2.0, 2.9)},
                "courses": [{"y": 0, "h": 0.25, "out": 0.1, "profile": "band"}, {"y": 3.7, "h": 0.5, "out": 0.25, "profile": "string"}, {"y": 5.9, "h": 0.5, "out": 0.3, "profile": "band"}],
@@ -101,7 +102,7 @@ doc = {"name": "Tikal Temple I",
        "_about": "TIKAL TEMPLE I, the Temple of the Great Jaguar: nine steep terraces with recessed corners (36 x 34m at the foot, 27.6m), one stair of a hundred steps up the front to the shrine's platform at 30.6m, the shrine of three narrow corbel-vaulted rooms one behind another, the two-walled roof comb to 47m with the king enthroned on its front (tools/archgen/tikal.py).",
        "params": {"detail": 4}, "base": {"height": 0.3, "steps": 1, "stepOut": 1.0, "margin": 2},
        "railing": {"type": "stone", "height": 1.0}, "_railing": "the stair's balustrades", "build": build, "parts": parts}
-open(os.path.join(ROOT, "assets/architecture/tikal.json"), "w").write(json.dumps(doc, indent=1) + "\n")
+write_json("assets/architecture/tikal.json", doc)
 fin = {"name": "Tikal Temple I", "building": "architecture/tikal",
        "_about": "Grey-white Peten limestone gone dark with weather: the terraces and comb in rough courses, the stair and shrine dressed, the wood of the lintel.",
        "stone": {"color": "#c9c4b2", "accent": "#9c9786", "pat": "ashlar"},
@@ -109,5 +110,5 @@ fin = {"name": "Tikal Temple I", "building": "architecture/tikal",
                  {"surface": "floor", "pattern": "floors/flagstones", "palette": "maya"},
                  {"parts": ["stair", "shrine", "kind:moulding"], "pattern": "stone/ashlar", "palette": "maya"},
                  {"surface": "wall", "pattern": "stone/rubble long", "palette": "maya"}]}
-open(os.path.join(ROOT, "assets/finishes/tikal.json"), "w").write(json.dumps(fin, indent=1) + "\n")
+write_json("assets/finishes/tikal.json", fin)
 print("tikal:", len(parts), "parts; top", round(TOPY, 2), "stair run", round(L, 1), "steps", STEPS)

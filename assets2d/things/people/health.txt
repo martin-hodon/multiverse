@@ -1,0 +1,586 @@
+# DOCTORS, NURSES, PATIENTS
+doctor : medic "Doctor"
+  skin skin3 hairs hair_grey cloth sky lower navy
+  specs: glasses
+  arm-r over steth raise 20 bend 96
+    hand.held: clipboard at 1,-3.7 turn 0 size 0.126 level
+doctor-woman : medic "Doctor (woman)"
+  skin skin4 cloth crimson lower black
+  hair: hair-bun hair_black
+gp : medic "General practitioner"
+  skin skin2 cloth brown coat_c tan lower brown
+  hair: hair-bald
+  beard: moustache hair_grey
+  arm-r raise 8 bend 0
+    hand.held: doctor-bag at 0,8
+nurse : scrubs "Nurse"
+  cloth sky-10
+  hair: hair-bun hair_blond
+  watch: group at 10,-128
+    line 0,-6 0,0 steel 1.6
+    oval 3 white at 0,2
+  arm-r raise 30 bend 70
+    hand.held: thermometer-stick at 0,4 turn 40
+carer : scrubs "Carer"
+  skin skin4 cloth lilac-10
+  hair: hair-curly hair_black
+  arm-r raise 40 bend 40
+    hand.held: folded-towels at 0,8 level
+surgeon : scrubs "Surgeon"
+  skin skin3 cloth teal
+  hat: surgeon-cap teal-8 at 0,-151
+  specs: mask-worn at 0,-151
+  hair: none
+  arm-r over top raise 26 bend 128
+    hand sky+30
+    hand.held: scalpel at -0.5,14.1 turn 180 size 0.237
+  arm-l over top raise 26 bend 128
+    hand sky+30
+emergency-doctor : person "Emergency doctor"
+  cloth red lower navy shoes black skin skin2
+  hair: hair-short hair_red
+  top: shirt red
+  over: vest hivis
+  badge: cross-sign red size .28 at 10,-132
+  tube: stethoscope-worn
+  arm-r raise 6 bend 0
+    hand.held: first-aid-case at 0,10
+paramedic : person "Paramedic"
+  skin skin5 cloth red lower red shoes black
+  hair: hair-tails hair_black
+  stripe: box 40,5 silver at 0,-110 edge none
+  shin-stripe: box 16,5 silver at 10,-30 mirror edge none
+  badge: cross-sign red size .26 at 10,-128
+  arm-r raise 6 bend 0
+    hand.held: first-aid-case at 0,10
+midwife : scrubs "Midwife"
+  cloth pink skin skin3
+  hair: hair-bob hair_brown
+  arm-l over top raise 24 bend 84
+  arm-r over top raise 24 bend 76
+  baby: baby-wrapped at 0,-108 turn -14
+psychiatrist : person "Psychiatrist"
+  skin skin2 cloth olive lower brown
+  hair: hair-bald
+  beard: beard hair_grey len 8
+  specs: glasses
+  top: jacket brown front white tied 0
+  sleeve brown+0
+  arm-l raise 14 bend 86
+    hand.held: clipboard at 0,2.9 turn 0 size 0.113
+  thought: thought-head at 58,-184
+vet : medic "Vet"
+  skin skin2 cloth green lower brown
+  hair: hair-tails hair_red
+  arm-l raise 34 bend 80 over steth
+  arm-r raise 34 bend 74 over steth
+  dog: dog-like tan size .42 at 0,-112
+pharmacist : medic "Pharmacist"
+  skin skin4 cloth navy
+  hair: hair-short hair_black
+  no steth
+  badge: cross-sign green size .24 at -11,-126
+  arm-r over over raise 34 bend 100
+    hand.held: bottle-pills size .5 at -2,16 level
+pharmacist-woman : medic "Pharmacist (woman)"
+  skin skin1 cloth lilac
+  hair: hair-long hair_blond
+  no steth
+  badge: cross-sign green size .24 at -11,-126
+  arm-r over over raise 34 bend 100
+    hand.held: bottle-pills size .5 at -2,16 level
+specialist : medic "Specialist"
+  skin skin3 cloth white
+  hair: hair-short hair_grey
+  mirror: group at 0,-190
+    band: line -19,3 0,-1 19,3 black 2.4
+    disc: oval 7 silver shine
+    hole: oval 1.6 black
+  arm-r raise 60 bend 70
+    hand.held: ear-funnel at 0,6 level
+paediatrician : medic "Paediatrician"
+  skin skin4 cloth yellow
+  hair: hair-bob hair_black
+  arm-l raise 34 bend 80 over steth
+  arm-r raise 34 bend 74 over steth
+  teddy: teddy at 0,-88 size .9 under arm-l
+therapist : scrubs "Therapist"
+  cloth white skin skin2 lower grey
+  hair: hair-short hair_blond
+  arm-r raise 70 bend 20
+    hand.held: line 0,0 -60,10 -120,0 rose 4 at 0,8 level
+  arm-l raise 70 bend 20
+quack : person "Quack"
+  skin skin2 cloth purple lower black
+  hair: hair-short hair_black
+  beard: moustache hair_black
+  top: jacket purple front yellow tie red
+  hat: brimmed-hat black high 28 at 0,-151
+  arm-r raise 120 bend 40
+    hand.held: potion at 0,12 level
+# ---- the sick and the hurt
+patient : gown-sick "Patient"
+  skin skin3 hairs hair_black
+  head.mouth: line -4,-10 4,-10 lip-25 1.8
+  drip: drip at 44,0
+  drip-line: line 22,-54 29,-86 sky-20 1.6 over drip
+patient-woman : gown-sick "Patient (woman)"
+  cloth lilac skin skin2
+  hair: hair-long hair_brown
+  head.mouth: line -4,-10 4,-10 lip-25 1.8
+  arm-r over top raise 20 bend 84
+    cast: limb 0,0,14 0,26,13 white flat
+  sling: line -10,-146 13,-100 white 5 over top
+sick-in-bed : room "Sick person"
+  bed: in-bed at 0,86 size 1.35
+    head shut 0
+    thermometer: thermometer-stick at -11,-55 turn 30 size .6
+  shelf: box 40,5 oak at 66,-10
+  medicine: bottle-pills at 58,-13 size .5
+  glass: box 10,15 glass at 76,-20
+injured : person "Injured person"
+  skin skin2 cloth green lower denim hairs hair_red
+  head smile -.8
+  bandage: limb -18,-190,9 0,-193,9 18,-190,9 white
+  spot: oval 3.4,2.6 blood at 9,-192 edge none
+  arm-l over top raise 20 bend 84
+    cast: limb 0,0,16 0,26,15 white flat
+  sling: line 10,-146 -13,-104 white 6 over top
+  plaster: box 10,4 card round 2 at 12,-58 turn 20
+convalescent : gown-sick "Convalescent"
+  skin skin4 hairs hair_black cloth sky
+  arm-l raise 146 bend 10
+  arm-r raise 146 bend 10
+  sun: sun at 74,-150 size .8
+  crutch: group at 34,-6 turn 90
+    stick: limb 0,0 0,-84 oak 5
+    rest: limb -11,-86 11,-86 oak-20 7
+blood-donor : person-side "Donor"
+  skin skin3 cloth yellow lower denim hairs hair_black
+  leg-near raise 80 bend 60
+  leg-far raise 76 bend 56
+  lean -30
+  couch: limb -36,-150 -10,-82 40,-84 74,-46 teal-10 12 behind
+  couch-foot: limb 6,-76 6,-22 steel 7 behind
+  couch-base: limb -20,-22 34,-22 steel 6 behind
+  arm-near raise 46 bend 16 short 1
+  bag-stand: limb 88,-22 88,-140 steel 3.4 behind
+  bag: box 20,28 blood+10 round 4 at 88,-124
+  tube: line 88,-110 74,-96 40,-108 10,-125 blood 2.4
+  plaster: box 8,8 white round 2 at 8,-126 turn -16 thick 1.2
+organ-donor : person "Organ donor"
+  skin skin5 cloth white lower teal
+  hair: hair-curly hair_black
+  heart: heart-organ size .3 at 8,-124
+  arm-l raise 40 bend 110
+    hand.held: card-heart at -2,-4 level
+smoker : face "Smoker"
+  skin skin2 cloth brown smile .2
+  hair: hair-short hair_brown
+  cigarette: limb 2.4,-9 12,-7,2.2 white 2.2 thick .8 flat
+  filter: limb 2.4,-9 5,-8.4 amber 2.2 thick .8 flat
+  ember: oval 1.1 ember at 12.4,-6.9 edge none
+  hand: hand-on at 7,-7
+  smoke: line 13,-9 19,-16 14,-24 23,-33 18,-42 26,-52 smoke 1.8 fade .49
+non-smoker : person "Non-smoker"
+  skin skin4 cloth green lower navy
+  hair: hair-bob hair_black
+  arm-l raise 36 bend 100
+  sign: no-smoking size .62 at 30,-112
+gourmet : face "Gourmet"
+  skin skin3 cloth white shut 1 smile 1.4
+  hair: hair-short hair_grey
+  beard: moustache hair_grey
+  napkin: poly 0,1 14,3 0,24 both red+16 round 1
+  fork: limb 30,14 14,-3 steel 1.6
+  tine: line 14,-3 8.6,-6.6+i*2.2 steel .8 x 3
+  bite: blob 5,-8 9,-9 11,-5 8,-2 5,-4 brown
+  delight: arc 3+i*3,3+i*3 70 -35-i*4 sun 1 x 3 at 22,-34
+# ---- ills seen in a face
+fever : face "Fever"
+  skin skin2 blush 1 smile -.6 worry 14 cloth sky blushes red+10
+  hair: hair-bob hair_brown
+  flush: oval 9,3 red edge none fade .05 at 0,-34
+  cloth-wet: limb -13,-38,7 0,-40,7 13,-38,7 white
+  thermometer: thermometer-stick at 1.4,-9 turn 58 size .5
+  sweat: droplet sky+20 size .15 at 14.4,-24+i*8 x 2
+cold-sick : face "Cold"
+  skin skin1 cloth wool worry 14
+  hair: hair-short hair_blond
+  red-nose: oval 3.4,3 red fade .36 edge none at 0,-15.6
+  scarf: blob -11,-2 0,2 11,-2 14,6 0,11 -14,6 crimson
+  scarf-end: poly 4,6 13,5 14,22 6,22 crimson-10 round 1
+  mark stripe: box 14,2.6 cream x 2 at 10,14+i*4 on scarf-end
+  hand: hand-on at 2,-14
+  handkerchief: handkerchief at 0,-10
+runny-nose : face "Runny nose"
+  skin skin3 cloth orange worry 12 smile -.5
+  hair: hair-tails hair_black
+  red-nose: oval 3.4,3 red fade .25 edge none at 0,-15.6
+  drop: droplet lime+45 size .17 at 1.6,-12.4
+  drop: droplet lime+45 size .11 at -1.6,-13.4
+cough : head-side "Cough"
+  skin skin2 gape 6 shut 1
+  body: blob -20,34! -17,14 -6,6 6,6 14,16 18,34! blue
+  neck: blob -14,-14 6,-6 5,8 -14,8 skin2-8
+  hair: hair-side hair_brown
+  burst: line 0,0 12,0 red 1.6 around 3 by 6,0 fan 60 first -24 at 19,-9
+  forearm: limb 14,34,13 32,24,12 34,14,10 blue
+  fist: fist size .22 at 34,8
+  droplet: oval 2-i*.15 sky x 7 at 38+i*3.6,-20+mod(i*5;7)*4 edge sky-30
+flu : face "Flu"
+  skin skin4 cloth olive worry 16 smile -.8 blush .8
+  hair: hair-curly hair_black
+  blanket: blob 9,-4! 20,-2 34,14 37,27! 6,27! 9,10 teal mirror
+  red-nose: oval 3.4,3 red fade .25 edge none at 0,-15.6
+  thermometer: thermometer-stick at 1.4,-9 turn 58 size .5
+  sick-virus: virus size .11 at 27,-34
+  sick-virus: virus lime-10 size .09 at -27,-24
+allergy : face "Allergy"
+  skin skin2 cloth pink worry 14 smile -.4
+  hair: hair-braids hair_brown
+  eye-red: oval 5.4,3.6 red fade .08 edge none at 7.6,-22 mirror
+  red-nose: oval 3.4,3 red fade .25 edge none at 0,-15.6
+  tear: droplet sky+10 size .13 at 8,-17 mirror
+  flower: group at -27,-2
+    stem: line 0,6 0,26 leaf 1.8
+    petal: leaf 9,5 yellow around 9 thick .9
+    middle: oval 3.4 amber-10
+  pollen: oval .8 amber x 14 at -24+i*2.2,-14+rnd(i)*12 edge none
+headache : face "Headache"
+  skin skin3 cloth violet shut 1 worry 18 smile -1
+  hair: hair-long hair_black
+  hand: hand-on at 11,-34
+  pain: pain gap 24 n 6 arc_w 130 up -90 at 0,-32 size 1.1
+migraine : face "Migraine"
+  skin skin1 cloth grey shut 1 worry 18 smile -1
+  hair: hair-bob hair_red
+  half-pain: blob 1,-45 13,-43 19,-31 17,-17 2,-20 red fade .1 edge none
+  zigzag: line 18,-52 23,-46 19,-43 26,-37 21,-33 28,-26 sun 1.8
+  zigzag: line 22,-56 28,-49 24,-46 31,-39 27,-35 33,-28 violet 1.4
+  hand: hand-on at 11,-33
+toothache : face "Toothache"
+  skin skin4 cloth red worry 18 smile -1
+  hair: hair-short hair_black
+  cloth-band: limb 0,-51,6 19,-42,5 21,-22,5 13,-3,5 0,1,6 white mirror
+  knot: leaf 10,5 white at 0,-53 turn -40 mirror
+  swelling: oval 7,6 skin4+6 at 12,-10 edge none
+  red: oval 4,3.4 red at 13,-10 edge none fade .25
+  hand: hand-on at 13,-10
+  pain: pain gap 9 up -10 n 4 at 19,-18
+sore-throat : face "Sore throat"
+  skin skin2 cloth teal worry 18 smile -1
+  hair: hair-bun hair_brown
+  red: oval 6,5 red at 0,2 edge none fade .3
+  hand: hand-on at 5,1
+  pain: pain gap 15 up 180 arc_w 70 n 3 at -4,4
+dizziness : face "Dizziness"
+  skin skin3 cloth sky smile -.4 worry 10
+  hair: hair-short hair_brown
+  turn 8
+  head.eyes: spiral-eye at 7.6,-23 mirror
+  stars: dizzy-stars at 0,-52
+nausea : face "Nausea"
+  skin mix(skin1;lime;.38) cloth brown worry 16 smile -1 blush 0
+  hair: hair-short hair_brown
+  hand: hand-on skin mix(skin1;lime;.38) cloth brown at 0,-10
+  swirl: line -30,-30 -26,-34 -22,-30 -26,-26 -32,-28 olive 1.4
+  swirl: line 24,-40 28,-44 32,-40 28,-36 22,-38 olive 1.4
+stroke : face "Stroke"
+  skin skin3 cloth navy hairs hair_grey worry 8
+  head.mouth: blob -5.4,-10 -2,-11 0,-10.4 5.6,-6.6! 0,-7.6 -3,-8 lip
+  droop: blob -4.4,.8 -1.8,-2.4 2,-2.4 4.7,.6 0,.6 skin3-9 edge none at 7.6,-22.6
+  brain: brain-side at 26,-46 size .22
+  clot: oval 3 blood+10 at 28,-48
+depression : face "Depression"
+  skin skin2 cloth grey worry 16 smile -1 blush 0
+  hair: hair-long hair_brown
+  cloud: cloud rain_cloud at 0,-62 size .9
+  rain: line 0,0 -1.4,5 blue 1.1 x 8 at -22+i*6.4,-50+3*odd(i)
+jaundice : face "Jaundice"
+  skin mix(skin2;sun;.6) cloth white smile -.4 worry 10 blush 0
+  hair: hair-short hair_brown
+  head.eyes white yellow
+measles : face "Measles"
+  skin skin2 cloth sky worry 12 smile -.4
+  hair: hair-tails hair_blond
+  spots: spots-face red+8 r .9 n 13
+  spot: oval .9 red+8 x 8 at -12+i*3.4,-36+2.4*odd(i) edge none
+smallpox : face "Smallpox"
+  skin skin3 cloth cream worry 12 smile -.6
+  hair: hair-short hair_black
+  spots: spots-face butter r 1.2 n 11
+  ring: spots-face red r .5 n 11
+  blister: oval 1.2 butter x 7 at -11+i*3.6,-35+2.6*odd(i) thick .7 edge red-20
+acne : face "Acne"
+  skin skin2 cloth yellow worry 8 smile -.2
+  hair: hair-wild hair_brown size 1,.96
+  pimple: spots-face red+14 r 1 n 9
+  head-white: spots-face cream r .38 n 9
+  chin-pimple: oval .9 red+14 x 3 at -3+i*3,-4.6+odd(i) edge none
+paralysis : person-side "Paralysis"
+  skin skin4 cloth blue lower grey hairs hair_black
+  leg-near raise 86 bend 80
+  leg-far raise 84 bend 76
+  arm-near raise 20 bend 60
+  wheelchair: wheelchair at 1.6,-44 size 0.589
+faint : person-side "Faint"
+  skin skin2 cloth rose lower navy
+  @stand no
+  head shut 1
+  head.hair: hair-side-long hair_red
+  turn -90
+  leg-near raise 12 bend 30
+  arm-near raise 150 bend 20
+  arm-far raise 20 bend 10
+  stars: dizzy-stars at 40,-196 size .9 turn 90
+seizure : person-side "Fit, seizure"
+  @stand no
+  skin skin3 cloth green lower brown
+  head shut 1 gape 3
+  turn -90
+  lean 14
+  leg-near raise 50 bend 80
+  leg-far raise 24 bend 50
+  arm-near raise 60 bend 110
+  arm-far raise 100 bend 60
+  floor: line -30,-210 -30,20 grey 4 behind
+  cushion: oval 11,28 violet at -12,-172 behind
+  bolt: poly 0,-5 12,-1 9,3 26,7 11,8 14,3 0,3 sun x 3 at 44,-204+i*22 turn (i-1)*24
+stomach-ache : person "Stomach ache"
+  skin skin3 cloth yellow lower denim hairs hair_black
+  head smile -1
+  red: oval 12,11 red at 0,-106 fade .25 edge none
+  arm-l over top raise 24 bend 84
+  arm-r over top raise 24 bend 78
+  pain: pain gap 30 n 5 arc_w 130 up -90 at 0,-104
+back-pain : person-side "Back pain"
+  skin skin2 cloth sky lower brown hairs hair_grey
+  lean 30
+  arm-near raise -50 bend -70
+  leg-near raise 8 bend 12
+  leg-far raise -4 bend 6
+  sore: oval 8,13 red at -9,-104 turn 30 fade .3 edge none
+  pain: pain gap 18 up 180 n 5 at -10,-104
+lumbago : back-pain "Lumbago"
+  skin skin4 cloth crimson hairs hair_black
+  lean 62
+  arm-far raise 60 bend 0
+  sore at 0,-98 turn 60
+  pain at -4,-98 up -130
+  box: box 34,28 card at 74,-15
+heartburn : person "Heartburn"
+  skin skin2 cloth white lower grey hairs hair_brown
+  head smile -.9
+  stomach: stomach size .34 at 2,-104
+  gullet: limb 0,-150 0,-122 rose 6
+  flame: leaf 26,12 flame at 0,-116 turn -90
+  flame: leaf 16,7 sun at 0,-116 turn -90
+heart-attack : person "Heart attack"
+  skin skin3 cloth sky lower navy hairs hair_grey
+  head smile -1
+  heart: heart-organ size .26 at 7,-124
+  arm-l over heart raise 26 bend 116
+  pain: pain gap 17 n 6 arc_w 230 up -40 at 7,-124
+asthma : head-side "Asthma"
+  skin skin4 gape 3
+  body: blob -20,34! -17,14 -6,6 6,6 14,16 18,34! orange
+  neck: blob -14,-14 6,-6 5,8 -14,8 skin4-8
+  hair: hair-side-tail hair_black
+  inhaler: inhaler at 17,-11
+  forearm: limb 40,36,10 31,2,8 skin4
+  hand: hand turn 190 at 31,3 size .9
+obesity : person "Obesity"
+  skin skin2 cloth teal lower denim hairs hair_brown girth 1.7
+overweight : person-side "Overweight"
+  skin skin4 cloth yellow lower navy hairs hair_black
+  trunk
+    belly: blob 4,-40 20,-32 25,-14 19,3 -6,4 yellow over top
+  arm-near raise 12 bend 30
+  scale-body: box 62,8 silver round 2 at 4,4
+  dial: oval 10,7 white at 24,-1
+insomnia : room "Insomnia"
+  paint night+18 boards navy
+  window: window-big at 60,-46 size .9
+  bed: in-bed at 0,86 size 1.35
+    cover violet
+    head shut 0
+  clock: group at -70,-50
+    oval 19 white
+    line 0,-13 0,0 5,8 black 2.6
+coma : room "Coma"
+  paint mint+30 boards grey+30
+  bed: in-bed at 6,86 size 1.35
+    cover sky
+    mask: blob 0,0 9,-4 15,2 12,12 2,12 glass at -30,-58 turn -10
+  tube: line -34,16 -56,0 -74,-10 sky-20 2.4
+  monitor: monitor at -76,-36 size .9
+  drip: drip at 92,84 size .95
+concussion : face "Concussion"
+  skin skin1 cloth green worry 12 smile -.8
+  hair: hair-short hair_blond
+  lump: oval 6,5 red+30 at 10,-47
+  brain-shake: arc 5+i*3,5+i*3 90 -90 red 1.3 x 3 at 16,-46
+  stars: dizzy-stars at 0,-58 size .8
+swelling : face "Swelling"
+  skin skin3 cloth olive worry 12 smile -.7
+  hair: hair-tails hair_black
+  swelling: oval 8.6,7.4 skin3+8 at 14.6,-11
+  red: oval 5,4 red at 15,-11 edge none fade .16
+  head.ear at 18.6,-22
+diabetes : person "Diabetes"
+  skin skin5 cloth white lower teal
+  hair: hair-bob hair_black
+  arm-l over top raise 30 bend 86
+  arm-r over top raise 34 bend 80
+  meter: glucose-meter at 0,-112
+# ---- what is done for them
+injection-given : group "Vaccination"
+  with skin skin4, cloth yellow, glove teal
+  arm: limb -62,-70,66 -60,0,56 -56,90,46 skin flat
+  sleeve: limb -64,-112,78 -60,-48,74 cloth flat
+    mark hem: box 100,8 cloth-20 at -60,-42
+  sore: oval 9,8 red at -34,6 fade .16 edge none
+  needle: group at -34,6 turn -16 size 1.4
+    cuff: limb 86,32,30 126,54,34 white flat
+    palm: blob 38,16 76,8 100,18 98,42 64,44 40,32 glove
+    syringe: syringe drink sky at 52,0 turn -90 size 0.467
+    finger: limb 44+i*12,30,12 43+i*12,8,11 46+i*12,-4,10 glove x 3
+    thumb: limb 94,32,12 104,14,11 97,1,10 glove
+massage : scene "Massage"
+  air rose+45 earth pine horizon 50
+  masseur: scrubs skin2 at 4,110 size .98
+    cloth white
+    arm-l raise 20 bend 34
+    arm-r raise 20 bend 34
+  table-leg: box 9,60 oak at 84,76 mirror
+  table: box 216,14 teal at 0,52 round 4
+  lying: group at 0,30
+    head: head-side skin4 shut 1 turn -90 flip size .8 at -56,2
+      hair: hair-side-bun hair_black
+    leg: limb 40,2,26 78,4,18 104,8,12 skin4
+    back: limb -56,2,24 -30,0,32 20,2,30 skin4
+    arm: limb -44,4,13 -20,12,11 6,10,9 skin4-6
+  towel: blob 14,14! 34,10 66,16! 68,46! 14,46! white shaded
+  hand: hand skin2 size 1.3 at -14,6 turn 10 mirror
+examination : room "Examination"
+  paint sky+45 boards grey+35
+  patient: sitter size .84 at 34,98
+    skin skin2 cloth orange lower navy hairs hair_brown
+    flip
+  doctor: person-side size .84 at -52,96
+    skin skin4 cloth white lower grey hairs hair_black
+    lean 10
+    arm-near raise 74 bend 6
+    trunk
+      coat-tail: poly -12,-4 13,-4 17,36 -16,36 white over top
+      tube: line 6,-54 4,-36 14,-30 26,-44 50,-46 black 2.6
+check-up : objects/office-school/clipboard "Check-up"
+  no words task
+  tick: tick size .8 x 4 at -34,-36+i*32
+  row: line 0,0 56,0 ink 6 x 4 at -8,-32+i*32
+  lens: stethoscope-worn black at 74,600 size 4.2
+care : room "Nursing care"
+  paint butter+30
+  bed: in-bed at 14,88 size 1.1
+    cover lilac
+    hairs hair_grey
+    head shut 0
+  nurse: scrubs size .74 at -86,96
+    cloth sky-10
+    hair: hair-bun hair_red
+    arm-r raise 62 bend 0
+      hand.held: cup-far at 6,4 level
+home-care : group "Home care"
+  carer: scrubs cloth lilac-10 skin skin4 at -30,0
+    hair: hair-bob hair_black
+    arm-r raise 34 bend 20
+  old-woman: person size .9 at 32,0
+    hair: hair-bun hair_grey
+    specs: glasses
+    legs: skirt violet len 60
+    top: shirt wool
+    sleeve wool+0
+    arm-r raise 16 bend 0
+      hand.held: limb 0,0 6,74 oak 5
+  house: line -100,-206 0,-262 100,-206 roof_tile 9
+  wall-line: line -84,-212 -84,0 roof_tile 5 mirror
+rehabilitation : scene "Rehabilitation"
+  air mint+40 earth pine horizon 60
+  bar: line -110,16 110,16 steel 6
+  bar-post: line -90,16 -90,78 steel 5 mirror
+  patient: person-side size .84 at 0,92
+    skin skin3 cloth blue lower grey hairs hair_grey
+    leg-near raise 22 bend 6
+    leg-far raise -16 bend 14
+    arm-near raise 20 bend 26
+    arm-far raise 34 bend 10
+  bar-near: line -110,30 110,30 steel-10 7
+  post-near: line -100,30 -100,92 steel-10 6 mirror
+spa : scene "Spa treatment"
+  air dawn earth marble horizon 30
+  column: column x 4 at -96+i*64,30 len 90 w 14
+  lintel: box 250,14 marble at 0,-66
+  pool: blob -104,56! 104,56! 112,110! -112,110! turquoise
+  steam: line 0,0 -5,-10 5,-20 0,-32 white 3 x 4 at -78+i*52,48 fade .64
+  bather: face size .95 at -36,76
+    skin skin2 cloth skin2+0 shut 1 smile 1.4
+    hat: towel-turban at 0,0
+  bather: face size .95 at 46,82
+    skin skin4 cloth skin4+0 smile 1.4
+    hair: hair-bald
+  water: blob -112,84! -60,80 -20,86 20,80 70,86 112,82! 112,110! -112,110! turquoise+10
+alms : palm-out "Alms"
+  coin: coin size .5 x 3 at -8+i*13,6-odd(i)*8
+  coin: coin size .5 at 6,-40
+  fall: line -6+i*12,-66 -6+i*12,-54 grey 2 x 2
+epidemic : group "Epidemic"
+  sick: person-far size .5 x 5 at -92+i*46,0 cloth red skin mix(skin1;skin4;rnd(i)) hairs mix(hair_black;hair_blond;rnd(i+3)) sad 1
+  healthy: person-far size .5 x 4 at -69+i*46,-62 cloth sky skin mix(skin1;skin4;rnd(i+6)) hairs mix(hair_black;hair_red;rnd(i+9)) under sick
+  germ: virus size .26 x 5 at -84+i*44,-128+odd(i)*20
+pandemic : group "Pandemic"
+  globe: oval 62 sea shaded
+  mark land: blob -50,-30 -30,-50 -8,-44 -14,-22 -26,-10 -30,14 -44,0 meadow
+  mark land: blob -20,8 -4,6 2,22 -10,50 -20,34 meadow
+  mark land: blob 12,-40 44,-44 60,-20 48,4 30,-4 36,30 20,34 14,10 6,-10 meadow
+  germ: virus size .3 at -30,-18
+  germ: virus size .24 at 32,-20
+  germ: virus size .2 at -8,34
+  germ: virus size .34 at 66,-46
+  germ: virus size .3 at -68,40
+contagion : group "Contagion"
+  sick: head-side size 1 at -36,0 gape 5 shut 1 skin skin2
+    hair: hair-side hair_brown
+  body: blob -58,34! -54,14 -42,4 -32,4 -22,14 -18,34! blue
+  healthy: head-side skin skin4 at 40,0 flip
+    hair: hair-side-long hair_black
+  body: blob 58,34! 54,14 46,4 36,4 26,14 22,34! orange
+  germ: virus size .1+.03*odd(i) x 5 at -12+i*7,-10+odd(i)*8-4
+pain-face : face "Pain"
+  skin skin4 cloth blue shut 1 worry -14 smile -1
+  hair: hair-short hair_black
+  head.mouth: mouth-teeth smile -.8 at 0,-10
+  pain: pain gap 27 n 8 arc_w 200 up -90 at 0,-26
+  tear: droplet sky+10 size .13 at 11,-19
+diarrhoea : person-side "Diarrhoea"
+  skin skin2 cloth yellow lower denim hairs hair_brown
+  lean 22
+  leg-near raise 86 bend 84
+  leg-far raise 82 bend 78
+  arm-near raise 12 bend 84
+  arm-far raise 10 bend 80
+  bowl: blob -26,-80! 24,-80! 18,-62 4,-52 6,-41! -18,-41! -16,-54 white behind
+  tank: box 16,50 white round 2 at -34,-104 behind
+  roll: oval 9 white at 52,-120
+  roll-hole: oval 3 card at 52,-120
+  sheet: box 9,18 white at 57,-110 behind
+dentist : scrubs "Dentist"
+  skin skin3 cloth mint-10
+  hair: hair-tails hair_brown
+  specs: mask-worn at 0,-151
+  arm-r over top raise 34 bend 100
+    hand sky+30
+    hand.held: group at 0,8 level
+      stem: limb 0,8 6,-24 steel 3
+      mirror: oval 6 glass at 8,-29
+  tooth: tooth-whole size .5 at -44,-128

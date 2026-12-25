@@ -1,0 +1,493 @@
+# TOOLS, one by one. Kinds: haft, axe, hammer ..., haft-d, hand-tool, crossed
+
+# ---- struck and swung
+hammer : hammer "Hammer"
+  @note claw hammer, shown diagonally, working end up
+  @3d items/tools/hammer
+  len 88  w 13  turn 35
+  head: group at 0,-len
+    claw: limb -4,-4,20 -26,-8,14 -46,6,7 -54,22,3 steel shaded
+    split: line -30,-8 -44,4 -52,18 steel-34 2
+    neck: box 24,24 steel round 3
+    neck: box 22,16 steel-8 at 18,0
+    face: box 12,30 steel+14 round 3 at 32,0
+sledgehammer : haft "Sledgehammer"
+  @note long handle, heavy head
+  len 118  w 14  turn 40
+  head: box 60,36 iron round 5 at 0,-len shaded
+    mark face: box 8,40 iron+22 at 28,0 mirror
+    mark light: box 80,5 iron+22 at 0,-12
+  wedge: box 12,6 oak+16 at 0,-len-20 round 2
+mallet : mallet "Mallet"
+  @note wooden mallet, shown diagonally, working end up
+  @3d items/tools/mallet
+  len 88  w 13  turn 35
+  head: box 66,40 wood+4 round 5 at 0,-len shaded
+    mark grain wood-14 3
+  wedge: box 11,8 wood+20 at 0,-len-22 round 2
+axe : axe "Axe"
+  @note felling axe with a long helve
+  @3d items/tools/felling-axe
+  len 116  w 12  metal iron  turn 30
+  head: blob -9,-14! 8,-13! 34,-24! 40,0 34,26! 8,11! -9,12! metal at 0,6-len shaded 12
+    mark limb 32,-26 40,0 32,28 metal+60 9
+hatchet : axe "Hatchet"
+  @note small one-hand axe
+  @3d items/tools/hatchet
+  len 70  w 13  turn 30
+  head: blob -10,-14! 9,-13! 38,-26! 46,0 38,30! 9,12! -10,12! metal at 0,8-len shaded 12
+    mark limb 36,-28 46,0 36,32 metal+40 9
+  loop: ring 8,4.5 leather at 0,20
+adze : haft "Adze"
+  @note blade set across the handle (its edge square to the handle), unlike an axe's
+  len 110  w 13  turn 22
+  head: blob 14,-12! -12,-17 -40,-8 -58,20! -46,26! -30,6 -10,7 14,13! iron at 0,-len
+    mark edge: line -60,18 -46,28 steel+20 9
+  eye: box 22,30 iron-10 round 3 at 0,-len
+pickaxe : pick-tool "Pickaxe"
+  @note pointed pick head: a point one end, a narrow chisel the other
+  @3d items/tools/pickaxe
+  len 110  w 13  turn 30
+  head size 2.1 iron
+  eye: box 17,22 iron-12 round 3 at 0,-len
+crowbar : group "Crowbar"
+  @note curved iron bar: a gooseneck nail claw at one end, a flat chisel at the other
+  turn 25
+  bar: limb 0,78 0,-46 8,-68 28,-74 42,-60 43,-48 red 12 flat
+  claw: poly 36,-50 50,-50 52,-30 45,-34 38,-22 steel
+  foot: poly -6,76 6,76 8,96 -8,96 steel
+tongs : crossed "Blacksmith's tongs"
+  @note long iron tongs gripping a glowing bar
+  @3d items/tools/tongs
+  metal iron  len 104  spread 14  w 9
+  grip iron
+  bar: box 62,17 ember round 3 at 0,-54
+    mark hot: box 44,7 amber
+  jaw: limb 0,0,10 -16,-20,10 -14,-42,9 -3,-52,7 iron mirror
+
+# ---- cutting, boring, filing
+chisel : hand-tool "Chisel"
+  @note wood chisel, shown diagonally, working end up
+  shank: poly 5,0 5,-22 9,-34 9,-86 both metal shaded 12
+  mark bevel: box 24,12 metal+24 at 0,-82 on shank
+file : hand-tool "File"
+  @note steel file with a cross-cut face and a bare tang
+  shank: poly 10,10 8,-96 both metal-14 round 2
+    mark thread metal-40 26
+    mark group size -1,1
+      thread metal-40 26
+  grip: poly 9,8 2,50 both metal-6
+  no ferrule
+screwdriver : hand-tool "Screwdriver"
+  @note flat-blade screwdriver, shown diagonally, working end up
+  w 22  hold 60
+  grip red
+  shank: poly 3.6,0 3.6,-66 6,-74 4,-90 both metal
+  mark rib: box 7,46 black at 0,30 on grip
+saw : group "Handsaw"
+  @note toothed blade, wooden grip
+  @3d items/tools/saw
+  turn -8
+  tooth: poly -4,-2 0,7 4,-2 steel-10 x 19 step 6.7,-1.35 at -22,33 thick 1.2
+  blade: poly -30,-34 106,-20 106,6 -30,36 steel shaded
+    mark back: line -30,-28 106,-14 steel+34 4
+  hang-hole: oval 3 steel-45 at 98,-10 edge none
+  grip: limb -26,-32,20 -50,-36,17 -70,-22,18 -72,4,18 -70,30,18 -50,36,17 -30,30,18 oak shaded 12
+  front: limb -28,-34,20 -36,0,18 -30,32,20 oak shaded 12
+  rivet: oval 3.4 brass x 3 at -30-odd(i)*5,-24+i*24
+pit-saw : group "Pit saw"
+  @note long two-man saw: a T tiller handle at the top, a box handle below
+  @3d items/tools/pit-saw
+  turn 45
+  neck: line 0,-102 0,-80 iron 7
+  top: limb -28,-104 28,-104 oak 13
+  tooth: poly 2,-7 -12,2 2,7 steel-10 x 12 step .4,13.4 at -15,-76
+  blade: poly -16,-86 16,-86 11,84 -10,84 steel shaded
+    mark light: box 6,200 steel+24 at 8,0
+  bolt: box 24,10 iron at 0,84
+  foot: box 46,30 none edge oak thick 11 at 0,104 round 5
+power-drill : group "Power drill"
+  @note cordless drill, shown diagonally, working end up
+  bit: limb 70,-44,8 108,-44,8 118,-44,3 steel
+    mark twist: line -6,-8 6,8 steel-40 2.4 x 6 at 76+i*8,-44
+  chuck: poly 46,-60 62,-60 78,-50 78,-38 62,-28 46,-28 iron
+  grip: poly -26,-26 10,-26 -4,40 -40,40 black round 5
+  battery: box 62,24 black+10 round 5 at -26,50
+  body: blob -56,-60 -40,-76 40,-70! 50,-44 40,-22! -40,-20 -58,-36 amber shaded
+    mark line: line -70,-34 60,-32 amber-26 3
+  switch: box 14,7 black round 3 at 22,-73
+  vent: line 0,0 0,18 amber-45 3.4 x 4 step 8,0 at -44,-54
+  trigger: blob 10,-24! 24,-24! 16,-4 6,-4! red
+brace-drill : group "Brace and bit"
+  @note cranked hand drill: a wooden head pad, the crank's wooden grip, a chuck and an auger bit
+  bit: limb 0,60,9 0,100,4 steel
+    mark thread n 6
+  crank: limb 0,-62! 0,-40! 30,-28! 30,16! 0,30! 0,46! steel 8
+  pad: sector 24 180 180 walnut at 0,-62 size 1,.8
+  grip: box 17,34 oak round 6 at 30,-6 shaded
+  chuck: poly 8,40 10,52 6,68 both steel-14
+chainsaw : group "Chainsaw"
+  @note motor body, chain bar
+  @stand
+  chain: box 124,31 black round 15 at 78,-26 cogs 3.4,30
+  bar: box 114,19 steel round 9 at 74,-26
+    mark groove: line 20,-26 124,-26 steel-20 2
+  back: limb -36,-36 -68,-38 -70,-6 -34,-6 black+8 11
+  hoop: limb -26,-52 -20,-86 16,-92 26,-50 black+8 10
+  guard: blob 24,-56! 34,-94 46,-96 50,-90 42,-56 36,-48! black+16
+  body: blob -44,-2! -46,-44 -30,-60 22,-60 32,-46 32,-2! orange+4 shaded
+    mark stripe: line -50,-14 40,-14 orange+44 4
+  cover: blob -2,-42 32,-42 40,-28 36,-6 -2,-6 black+16
+  nut: oval 4 steel x 2 at 12+i*13,-24
+  vent: line 0,0 15,0 orange-40 3.4 x 4 step 0,7 at -36,-46
+  cap: box 14,7 black at -30,-61 round 2
+wood-plane : slab "Hand plane"
+  @note wooden smoothing plane: coffin body, iron and wedge in the mouth, a shaving
+  @stand
+  w 130  h 42  deep 36  color oak
+  mark grain oak-18 3 on front
+  shaving: limb 26,-52,7 44,-74,9 64,-72,10 66,-58,8 54,-58,5 pine+16
+  mouth: poly -14,-46 26,-46 30,-60 -4,-60 oak-45
+  iron: poly -8,-50 4,-50 -20,-104 -32,-100 steel
+  wedge: blob 4,-50! 16,-50! -2,-104 -20,-110 -20,-96! oak+8
+screw : screw-shape "Screw"
+  @note brass wood screw, shown diagonally, point up
+  turn 40
+nail : group "Nail"
+  @note iron nail, shown diagonally, point up
+  turn 40
+  shaft: poly 6,70 5,-70 0,-96 both steel shaded
+  head: box 34,9 steel-8 round 3 at 0,74
+
+# ---- holding
+spanner : spanner "Spanner"
+  @note open-ended spanner, shown diagonally, working end up
+  turn 40  metal steel+10
+  shaft: limb 0,52 0,-52 metal wide 17
+    mark hollow: box 6,74 metal-18 round 3
+  jaw: blob -9,8! -26,-10 -24,-34 -12,-42! -12,-20! 0,-14 12,-20! 12,-42! 24,-34 26,-10 9,8! metal shaded 12 at 0,-56 turn 15
+  jaw2: blob -8,8! -21,-8 -19,-26 -10,-33! -10,-16! 0,-11 10,-16! 10,-33! 19,-26 21,-8 8,8! metal shaded 12 at 0,58 turn 195
+pliers : crossed "Pliers"
+  @note combination pliers, shown diagonally, working end up
+  jaw: blob 1,8! 15,0 13,-26 4,-58! 1,-58! metal mirror
+  mark grip-teeth: line -5,0 5,0 metal-40 2 x 6 at 0,-34-i*4 on jaw
+  pivot
+secateurs : crossed "Secateurs"
+  @note bypass pruning shears with red handles and a spring, shown diagonally, blades up
+  w 19  spread 24
+  spring: line -9,22 9,26 -9,31 9,36 steel-20 3
+  hook: blob -12,10! -20,-10 -24,-34 -14,-54! -12,-32 0,-10 10,10! iron
+  jaw: blob -9,8! 0,-14 10,-40 6,-66! 28,-44 26,-12 12,10! metal+8 shaded
+    mark edge: limb 6,-66 10,-40 0,-14 -9,8 metal+50 6
+  grip: limb 6,6,13 26,36,18 20,84,15 grip mirror shaded 12
+shears : crossed "Hedge shears"
+  @note long straight wavy-edged blades, wooden handles, shown diagonally, blades up
+  @3d items/tools/shears
+  w 15  spread 21  len 88
+  grip pine-6
+  jaw: poly 1,6 9,-2 12,-104 3,-108 metal shaded mirror turn 5
+  collar: box 13,14 iron at 9,18 mirror turn -16
+clamp : group "G-clamp"
+  @note C-shaped clamp, shown diagonally, working end up
+  turn 24
+  screw: box 9,96 steel at 34,34
+    mark thread n 16
+  bow: limb 38,-54 0,-56 -34,-32 -40,0 -34,32 0,56 38,54 red 19 flat shaded 14
+  jaw: box 20,20 red-10 round 2 at 34,-46
+  nut: box 26,24 red-10 round 2 at 34,52
+  shoe: box 28,9 steel round 2 at 34,-16
+  bar: limb 12,82 56,82 steel 7
+vice : group "Vice"
+  @note bench vice in cast iron: jaws with steel plates, a T-bar screw handle
+  @stand
+  bar: box 130,16 blue-20 at -4,-46
+  bolt: limb -92,-32 -50,-32 steel 10
+  handle: limb -92,-66 -92,2 steel 6
+  knob: oval 6 steel at -92,-32+(i*2-1)*34 x 2
+  jaw: blob -56,-88! -22,-88! -22,-30! -44,-22 -58,-48 blue shaded
+  foot: box 110,12 blue-24 round 3 at 20,-4
+  block: blob -10,-88! 26,-88! 30,-74 62,-74! 60,-56 44,-52 50,-10! -10,-10! blue shaded
+  plate: box 9,26 steel-8 x 2 step 21,0 at -26,-78
+    mark bands steel-40 6 .4
+nut-bolt : group "Nut and bolt"
+  @note hex bolt with a nut run onto its thread
+  turn 40
+  shaft: box 18,136 steel at 0,-20
+    mark thread n 22
+  head: box 40,20 steel+6 round 3 at 0,60
+    mark face: line -9,-20 -9,20 steel-26 2 mirror
+  nut: box 42,24 steel+6 round 3 at 0,-34
+    mark face: line -10,-20 -10,20 steel-26 2 mirror
+lock-pick : group "Lock pick"
+  @note a set of picks and a tension wrench on a leather roll
+  roll: box 164,82 leather round 8 turn -5
+  seam: box 150,68 none round 5 edge leather+30 thick 1.6 turn -5
+  pick: group x 5 at -58+i*25,14-i*2.4 turn -4
+    grip: box 10,36 black round 4 at 0,4
+    stem: line 0,-12 0,-62 steel 4
+  tip: line -58,-46 -52,-54 steel 4
+  tip: line -36,-54 -28,-46 -35,-44 steel 4
+  tip: line -10,-50 -5,-55 -11,-59 -6,-64 steel 4
+  tip: oval 5 steel at 14,-58
+  tip: line 38,-58 48,-64 steel 4
+  wrench: line 66,34 64,-22 74,-24 steel 4.4
+
+# ---- garden and ground
+spade : haft-d "Spade"
+  @note flat-blade digging spade with a wooden D grip, standing on its blade
+  @3d items/tools/spade
+  blade: blob -23,-34! 23,-34! 21,20! 0,28 -21,20! steel shaded at 0,-len-6
+  turn 180
+shovel : haft-d "Shovel"
+  @note scoop shovel with turned-up sides and a D grip, shown diagonally, working end up
+  turn 40  len 84
+  blade: blob -27,-24 0,-36 27,-24 23,24! -23,24! slate+30 shaded at 0,-len-14
+    mark trough: blob -14,-20 14,-20 10,30 -10,30 slate+16
+garden-fork : haft-d "Garden fork"
+  @note four-tined digging fork with a D grip, shown diagonally, tines up
+  turn 40  len 84
+  tine: limb 0,2,8 (i-1.5)*3,-60,3 steel x 4 at (i-1.5)*15,-len-10
+  bar: limb -23,-12 -15,-2 0,2 15,-2 23,-12 steel 10 at 0,-len
+rake : haft "Rake"
+  @note toothed garden rake, shown diagonally, teeth up
+  @3d items/tools/rake
+  turn 38  len 118  w 11
+  tine: limb 0,0,6 0,-24,4 iron x 8 step 9.4,0 at -33,-len-28
+  stay: line 0,-len+8 26,-len-26 iron 5 mirror
+  bar: box 80,10 iron round 3 at 0,-len-26
+  socket: box 13,18 iron at 0,-len+6
+hoe : haft "Hoe"
+  @note flat blade set at a right angle to the handle
+  @3d items/tools/hoe
+  turn 30  len 118  w 11
+  neck: limb 0,-len+10,11 0,-len-6,10 14,-len-14,9 iron
+  blade: poly 6,-24 48,-24 54,8 12,4 iron+16 at 0,-len shaded
+trowel : group "Trowel"
+  @note mason's pointing trowel: a diamond steel blade, cranked shank, wooden handle
+  turn -8
+  neck: limb -50,-14,9 -30,-22,9 -18,-14,9 -14,6,10 iron
+  blade: poly -26,-2! -2,34! 112,4 -4,-10 steel shaded round 2
+    mark rib: line -14,6 60,6 steel-24 2.4
+    mark light: poly -26,-2 112,4 -4,-14 steel+22
+  ferrule: box 12,18 brass at -52,-13 turn -20
+  grip: limb -58,-11,18 -78,-3,23 -102,7,21 walnut shaded 14
+wheelbarrow : group "Wheelbarrow"
+  @note single wooden wheel, wooden tray on two shafts, side view facing right
+  @3d items/tools/wheelbarrow
+  @stand
+  leg: poly -34,-34 -22,-34 -20,0 -30,0 oak-16 x 2 step 14,0
+  back: limb -92,-70 20,-34 oak-20 9 flat
+  tray: poly -66,-92 72,-104 38,-30 -28,-40 oak shaded
+    mark board: line -80,-70 90,-76 oak-18 2 x 2 step 0,20
+  rim: limb -68,-94 74,-106 oak+8 8 flat
+  strap: line -22,-94 -10,-38 iron 6
+  strap: line 30,-98 16,-34 iron 6
+  wheel: spoked r 28 n 8 at 62,-28
+  shaft: limb -104,-60 62,-28 oak 9 flat
+  hub: oval 5 iron at 62,-28
+lawnmower : group "Lawnmower"
+  @note petrol rotary mower, side view facing right
+  @3d items/modern/garden/lawnmower
+  @stand
+  bag: poly -86,-66 -36,-62 -36,-12 -74,-10 green-14 round 4
+    mark mesh green-34 8
+  bar: limb -84,-118 -26,-20 black 8 flat
+  grip: limb -92,-114 -74,-124 black 12
+  deck: blob -38,-20! -38,-42 -10,-52 60,-50 76,-36 80,-16! red shaded
+  engine: box 48,30 black+10 round 5 at 20,-64
+  fin: line 0,0 36,0 grey-20 2.4 x 3 step 0,7 at 2,-70
+  cap: box 24,12 black round 4 at 20,-84
+  fuel: oval 5 amber at 40,-82
+  wheel: wheel r 20 hub red at -30,-20
+  wheel: wheel r 16 hub red at 60,-16
+compost-bin : slat-box "Compost bin"
+  @note slatted wooden bin, compost and peelings on top
+  @3d items/modern/garden/compost-bin
+  @stand
+  mould: blob -50,-90! -20,-100 30,-108 78,-102! 50,-86! bark-10
+  peel: leaf 16,9 mix(leaf;orange;odd(i)) x 7 at -28+i*14,-95-odd(i)*4 turn i*50 thick 1.4
+hose-reel : group "Garden hose"
+  @note green hose wound on a reel cart
+  @3d items/modern/garden/hose-reel
+  @stand
+  leg: limb 0,-150 -46,-14 steel 8 mirror
+  bar: limb -24,-154 24,-154 black 10
+  wheel: wheel r 14 at 48,-14 mirror
+  drum: oval 58 amber at 0,-82
+  coil: ring 52-i*11,42-i*11 green x 4 at 0,-82
+  end: limb -30,-46,11 -28,-16,11 10,-8,11 60,-10,11 green
+  nozzle: box 24,13 orange round 3 at 72,-10
+  hub: oval 9 steel at 0,-82
+  crank: limb 0,-82 26,-70 steel 6
+  knob: limb 26,-70 42,-62 black 9
+
+# ---- lifting, measuring, painting, the workshop
+anvil : anvil-block "Anvil"
+  @note horned anvil on a stump
+  @3d items/furniture/anvil
+  @stand
+  log: poly -22,-34 22,-34 20,0 -20,0 bark at 0,0 round 2 shaded
+    mark planks bark-25 5
+  top: oval 22,4 pine at 0,-34 under anvil
+  anvil iron flip
+  @fit .95
+  mark face: box 90,5 iron+30 at 0,-60 on anvil
+bellows : group "Bellows"
+  @note leather bellows with handles
+  @3d items/furniture/bellows
+  @stand
+  low: limb -50,-14,8 62,-6,11 104,-2,8 oak-12 flat
+  bag: blob -50,-20! 10,-42 62,-70! 78,-40 68,-6! 10,-8 -50,-12! leather
+    mark pleat: line -60,-14 90,-62+i*13 leather-24 2.4 x 5
+  top: blob -52,-26! -6,-62 44,-82 74,-66! 20,-40 -50,-14! oak shaded
+  handle: limb 58,-74,9 104,-94,9 oak
+  nozzle: poly -46,-28 -100,-14 -100,-7 -46,-6 brass
+  stud: oval 2.4 brass x 5 at -28+i*22,-25-i*9.5
+grindstone : group "Grindstone"
+  @note sandstone wheel in a wooden frame, a crank and a water trough
+  @3d items/tools/grindstone
+  @stand
+  back: limb 42,-62 66,0 oak-20 9 flat mirror
+  stone: oval 58 sand-16 at 8,-86
+  stone: oval 58 sand at 0,-86
+  mark ring: ring 50,48 sand-14 at 0,-86 on stone
+  trough: poly 46,-42 38,-14 both oak-10
+  water: box 90,6 water at 0,-42
+  leg: limb 58,-60 80,0 oak 9 flat mirror
+  rail: box 172,11 oak at 0,-60
+  crank: limb 0,-86 38,-60 iron 8
+  hub: oval 9 iron at 0,-86
+  knob: limb 38,-60 52,-50 pine 11
+pulley : group "Pulley"
+  @note block and tackle: two wooden blocks seen from the cheek, rope over the sheaves, a hook below
+  @fit 1.05
+  beam: box 150,17 walnut round 2 at 0,-124
+  rope: limb -31,-66 -31,84 straw 8
+  rope: limb 31,-66 24,44 straw 8
+  rope: limb -12,-60 -12,40 straw 8
+  rope: limb 12,-60 12,40 straw 8
+  hook: limb 0,72,9 0,88,10 16,100,10 6,118,10 -12,112,8 -15,100,4 iron
+  eye: ring 12,6 iron at 0,-108
+  block: group x 2 at 0,-66+i*112 size 1-i*.12
+    sheave: ring 35,24 straw
+    cheek: oval 27,35 oak shaded
+      mark grain oak-18 3
+    strap: box 9,72 iron round 3
+    pin: oval 7 steel
+chain : group "Chain"
+  @note iron chain links, flat and edge-on in turn
+  @3d items/tools/chain
+  turn -45
+  link: ring 21,12 iron size 1.35,.82 x 3 step 70,0 at -70,0
+  side: box 54,11 iron-12 round 5 x 2 step 70,0 at -35,0
+rope-coil : group "Coil of rope"
+  @note coiled hemp rope, its end whipped
+  @3d items/tools/rope-coil
+  @stand
+  coil: group at 0,-32 size 1,.44
+    ring: ring 78-i*10,58-i*10 sand-20 x 4 at 0,-i*9
+    lay: line 70,-6 77,4 sand-45 2 around 40 by 0,0
+  end: limb 34,-10,14 70,-8,14 88,6,13 sand-20
+  whip: limb 78,-3 88,6 red 14 flat
+ladder : ladder "Ladder"
+  @note wooden ladder leaning, its rails closing a little to the top
+  @3d items/tools/ladder
+  @stand
+  turn 12  n 8  color oak+8
+  rail: box 10,len color at 19,0-len/2 mirror shaded 12
+stepladder : group "Stepladder"
+  @note aluminium A-frame step ladder
+  @3d items/modern/household/stepladder
+  @stand
+  back: limb 14,-140 72,0 steel-20 7 flat
+  back: limb 2,-140 46,0 steel-20 7 flat
+  brace: line 20,-52 56,-48 steel-30 4
+  step: box 38+i*8,10 steel-6 x 4 at -8,-108+i*30
+  rail: limb -24,-140 -52,0 steel 8 flat
+  rail: limb 12,-140 24,0 steel 8 flat
+  foot: box 13,8 black x 4 at -52+i*41+floor(i/2)*(-4),-2
+  top: box 64,14 blue-10 round 3 at 0,-142
+spirit-level : group "Spirit level"
+  @note aluminium bar with bubble vials
+  @stand
+  bar: box 190,46 steel shaded
+  cap: box 18,48 iron round 2 at 88,0 mirror
+  edge: line -78,-16 78,-16 steel-24 2
+  frame: box 58,28 black round 6 at 0,2
+  vial: box 46,16 lime round 8 at 0,2
+  bubble: oval 10,6 lime+45 at 0,1 thick 1.2
+  line: line -13,-6 -13,10 black 2 mirror
+  frame: oval 14 black at -52,2
+  vial: box 9,20 lime round 4 at -52,2
+  frame: oval 9 black at 52,2
+tape-measure : group "Tape measure"
+  @note retractable tape, shown diagonally, working end up
+  @stand
+  tape: poly 34,-20 50,-20 98,-128 84,-134 yellow
+  mark tick: line 0,0 9,4 ink 2 x 12 at 40+i*4.3,-22-i*9.6 on tape
+  hook: limb 80,-134 102,-126 100,-118 steel 6 flat
+  case: blob -52,0! -52,-76 -42,-88 24,-88 44,-70 48,-22! 48,0! black+12 shaded
+  dial: oval 32 steel at -6,-44 shaded 12
+  hub: oval 9 steel-24 at -6,-44
+  lock: box 28,9 black round 3 at -22,-90
+paintbrush-house : hand-tool "Paint brush"
+  @note decorator's brush, shown diagonally, bristles up, paint on the tips
+  hold 74  w 25  metal steel
+  shank: blob 24,-4! 27,-40 24,-80! both cream shaded 10
+    mark paint: blob -40,-70 -14,-54 0,-60 14,-50 40,-62 40,-100 -40,-100 blue
+    mark hair: line -18+i*9,-90 -16+i*8,0 cream-26 1.6 x 5
+  ferrule: box 50,20 metal at 0,-6
+  hole: oval 3 grip-45 at 0,66 edge none
+sandpaper : group "Sandpaper"
+  @note sheets of sandpaper, a corner curled to show the paper back
+  @stand
+  low: poly -84,-34 -36,-6 70,-22 30,-60 iron
+  sheet: poly -90,-60 14,-88 82,-48 70,-14 -28,-16 caramel
+    mark speckle rust-14 60 1.4
+  curl: blob 82,-48! 56,-44 44,-14! 70,-14 cream shaded
+brick : group "Bricks"
+  @note stack of red bricks with a trowel of mortar
+  @stand
+  brick: slab brick w 72 h 28 deep 26 at -40,0
+  brick: slab brick w 72 h 28 deep 26 at 44,0
+  mortar: blob 0,-34! 22,-46 70,-44 94,-36 40,-28 concrete
+  brick: slab brick w 72 h 28 deep 26 at -24,-34
+  trowel: objects/tools/trowel at 34,-62 size .62 turn 6
+cogwheel : group "Cogwheel"
+  @note a brass gear with spokes meshing with a smaller steel one
+  big: gear-spoked r 62 n 18 color brass at -20,14
+  small: gear-spoked r 34 n 10 spokes 4 color steel at 60,-50 turn 12
+fire-extinguisher : group "Fire extinguisher"
+  @note red cylinder with a hose, a gauge and a squeeze handle
+  @stand
+  hose: limb 8,-134,9 38,-130,10 46,-90,10 42,-40,10 black
+  horn: poly 34,-44 48,-44 54,-10 32,-10 black
+  body: box 64,116 red round 16 at 0,-58 shaded
+  label: box 62,42 white at 0,-62
+  word: line -18,0 18,0 grey 4 x 3 step 0,10 at 0,-72
+  neck: box 20,16 steel at 0,-122
+  lever: limb -10,-134 34,-146 black 8 flat
+  lever: limb -4,-126 30,-126 black 8 flat
+  dial: oval 10 white at -20,-134
+  hand: line -20,-134 -16,-139 red 2
+toolbox : group "Toolbox"
+  @note red steel box, lid open, tools standing in it
+  @stand
+  lid: poly -80,-70 80,-70 74,-124 -74,-124 crimson-6
+    mark inside: box 138,44 crimson-24 round 3 at 0,-96
+  hammer: hammer size 1.6 turn -12 at -14,-56
+  spanner: spanner size 1.7 turn 24 at 34,-70
+  driver: screwdriver grip amber size 1.4 turn 166 at -52,-92
+  body: box 168,76 red round 4 at 0,-38 shaded
+    mark light: line -76,-60 -76,-10 red+34 5
+  ledge: box 174,12 red+14 round 2 at 0,-72
+  clasp: box 17,24 steel round 2 at 50,-58 mirror
+  clasp-pin: box 9,5 steel-24 at 50,-54 mirror
+  handle: limb -26,-36,8 -22,-26,8 22,-26,8 26,-36,8 black+10
+gear-spoked : group                                  # one can look through between its spokes
+  with color brass, r 62, n 18, spokes 5
+  spoke: box r*.5,r*.18 color-10 around spokes by r*.42,0
+  tooth: poly -r*.05,-r*.11 r*.16,-r*.06 r*.16,r*.06 -r*.05,r*.11 color around n by r*.92,0
+  rim: ring r*.95,r*.66 color
+    mark groove: ring r*.8,r*.75 color-22
+  hub: ring r*.3,r*.13 color+14

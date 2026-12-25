@@ -1,0 +1,1868 @@
+# THE BIRDS, each a short change of its family (parts/animal.txt, parts/birds.txt): colours, field marks, bill, tail, stance.
+
+albatross : bird-gliding "Wandering albatross"
+  @note shown gliding, seen from above: the long narrow wings
+  @3d creatures/birds/albatross
+  span 128  chord 40  sweep 14  horn pink
+  wing
+    mark trailing: line 14,8 52,8 90,12 124,18 black 14
+    mark arm-line: line 14,-14 60,-18 108,-12 grey+30 2
+  beak len 26 deep 11
+  hook: oval 3,4 pink-14 at 0,-83
+  foot: limb 0,0,6 0,18,5 pink x 2 at -5+i*10,52 behind
+
+avocet : wader "Avocet"
+  @3d creatures/birds/avocet
+  coat white  belly white  legs sky-25  shank 62  tilt 12  horn black
+  neck 28,-16,28 46,-32,16 40,-52,12 46,-72,13
+  mark nape: line 48,-84 34,-64 36,-46 black 11 on neck
+  head
+    mark hood: crown-nape on skull
+  head.beak: beak len 54 deep 7 drop -13
+  wing wings white tips black len 70 deep 30
+  wing.coverts
+    mark band: line -4,-16 -36,8 black 8
+  tail coat white len 22 n 2
+  leg-near w 6
+  leg-far w 6
+
+bald-eagle : raptor "Bald eagle"
+  @3d creatures/birds/bald-eagle
+  coat brown-8  belly brown-4  horn amber
+  neck white
+  head coat white
+  head.beak len 24 deep 19 cere amber+10
+  head.eye: eye-wide 4 lemon
+  tail coat white
+
+bearded-vulture : raptor "Bearded vulture"
+  @3d creatures/birds/bearded-vulture
+  coat orange-8  belly orange  mask black  cap cream  horn slate-20
+  neck orange
+  head coat cream
+  head.eye: eye-wide 4 lemon ring red
+  head.beak cere slate-10
+  head.beard: leaf 15,8 black at 14,7 turn 74 shaggy 2,8
+  wing wings slate tips slate-20 len 92
+  wing.coverts
+    mark shaft: streaks slate+40 18 12
+  tail coat slate-14 len 70
+  perch: boulder under tail
+
+bee-eater : percher "European bee-eater"
+  @3d creatures/birds/bee-eater
+  coat rust  belly turquoise  bib yellow  mask black  horn black  legs brown
+  mark necklace: line 28,-14 42,-14 54,-24 black 3.4 on skin
+  head.beak: beak-curved len 34 deep 7 drop 7
+  wing wings amber tips teal
+  wing.coverts amber
+  tail coat teal len 60 w 11
+  pin: leaf 0-84,5 teal-14 at trunk.rump turn 7 behind
+
+bird-of-paradise : percher "Greater bird-of-paradise"
+  @note the cock in display: the golden plumes raised in a fountain
+  @3d creatures/birds/bird-of-paradise
+  coat mahogany-20  belly mahogany-10  cap yellow  bib green  horn sky-10
+  neck amber+10
+  head coat amber+10
+  head
+    mark face: oval 12,10 green-10 at 12,7 on skull
+  plumes: leaf 112-abs(i-4)*5,17 yellow+i*5-10 x 9 at -14,-14 turn 186+i*11 bend -.12 behind
+  wire: line 0,0 -36,30 -30,74 brown-20 2 x 2 at -34-i*12,8 behind
+  tail len 34
+
+black-grouse : fowl "Black grouse"
+  @3d creatures/birds/black-grouse
+  coat navy-55  belly navy-50  legs slate-30  horn slate-20  bar white
+  wing wings navy-40 tips slate-40
+  head.crest: oval 8,4.5 red at 2,-9
+  head.wattle: none
+  tail: group at trunk.rump turn 92 behind
+    lyre: limb 0,0,14 -44,4,17 -72,24,12 -62,42,10 -48,34,7 navy-55 at 0,8
+    lyre: limb 0,0,14 -44,-4,17 -72,-24,12 -62,-42,10 -48,-34,7 navy-55 at 0,-8
+    under: leaf 0-44,36 white blunt
+
+blackbird : songbird "Blackbird"
+  @3d creatures/birds/blackbird
+  coat black  belly black+4  wings black+8  legs brown-10
+  head.beak len 24
+  head.eye ring amber
+  tail len 58
+
+blue-footed-booby : songbird "Blue-footed booby"
+  @note one foot raised, as in its strutting dance
+  @3d creatures/birds/blue-footed-booby
+  coat beige  belly white  legs turquoise+5  horn slate+20  shank 26  tilt 36
+  neck 24,-20,38 36,-46,26
+  mark streaks brown 24 6 on neck
+  head.beak: beak-dagger len 40 deep 13
+  head.eye: eye-wide 3.4 lemon
+  wing wings brown-8 len 78
+  wing.coverts
+    mark edges: plume-edges tan 5 5
+  tail coat brown-14 len 40
+  leg-near.foot: foot-web size 1.3
+  leg-far at trunk.hip by 20,-8 turn -34
+  leg-far.foot: foot-web size 1.3 turn 24
+
+blue-jay : percher "Blue jay"
+  @3d creatures/birds/blue-jay
+  coat blue+8  belly grey+50  horn black  legs black
+  mark face: oval 15,14 grey+60 at 46,-32 on skin
+  mark necklace: line 26,-46 32,-24 50,-14 black 3.6 on skin
+  head.crest: crest-point len 26
+  wing wings blue+4 tips blue-10 bar white
+  wing.quills
+    mark barring: stripes black 11 thickness .2
+  tail coat blue+8 bars black tip white len 64
+
+budgie : parrot-like "Budgerigar"
+  @3d creatures/birds/budgie
+  coat grass+4  belly grass+10  horn olive+30  cap yellow
+  neck yellow
+  head coat yellow
+  mark barring: bands black 7 .3 on neck
+  head
+    mark brow: bands black 9 .3 at -10,-1 on skull
+    mark face: blob 6,-18 26,-10 24,18 4,18 0,2 yellow on skull
+    patch: oval 4,3 violet at 5,11 edge none
+    dot: oval 1.8 black x 3 at 1+i*6,17-i edge none
+  head.beak size .7 cere blue
+  wing.coverts yellow-4
+    mark scale: plume-edges black 6 6
+  wing tips black
+  tail coat blue-10 len 96 w 11 n 2
+
+bullfinch : finch "Bullfinch"
+  @3d creatures/birds/bullfinch
+  coat grey  belly tomato+24  breast tomato+24  cap black  horn black  legs brown
+  neck 24,-18,48 33,-34,38
+  mark cheek: oval 15,14 tomato+24 at neck.tip by 0,14 on skin
+  head
+    mark chin: oval 8,10 black at 17,4 on skull
+  mark rump: oval 14,12 white at trunk.rump by 6,8 on trunk
+  wing wings black bar grey+50 broad 11
+  tail coat black
+
+bunting : songbird "Yellowhammer"
+  @3d creatures/birds/bunting
+  coat yellow  belly lemon  breast rust+30  horn slate+20  legs tan-10
+  head
+    mark crown: line 8,-13 -6,-10 -15,-2 olive-10 2.6 on skull
+    mark cheek: line 2,4 -8,6 -15,2 olive-10 2.4 on skull
+  wing wings rust+6 tips brown-24
+  wing.coverts
+    mark streaks brown-30 18
+  mark flank: streaks rust 18 6 on trunk.belly
+  tail: tail-fork coat brown-24 spread 12
+
+bustard : fowl "Great bustard"
+  @3d creatures/birds/bustard
+  coat tan  belly white  legs grey-10  horn grey-20  shank 30  tilt 18  bib grey+10
+  neck 28,-18,40 46,-48,24
+  neck grey+10
+  head coat grey+10 r 13
+  mark collar: limb 20,-30,14 36,-20,16 48,-8,14 rust on skin
+  head.crest: none
+  head.wattle: none
+  wing tips slate-20
+  wing.quills white
+  wing.coverts tan-6
+    mark barring: stripes brown-20 8 .3
+  head.whisker: line 0,0 -14,7 -26,5+i*4 white 2.4 x 3 at 8,8
+  lift 14
+  tail bars brown-20 len 34
+
+buzzard : raptor "Common buzzard"
+  @3d creatures/birds/buzzard
+  coat brown  belly tan+10  breast tan+20
+  mark flecks: streaks brown-14 24 8 2.4 on trunk
+  tail bars brown-30 tip brown-20
+  perch: post-seat
+
+canary : finch "Canary"
+  @3d creatures/birds/canary
+  coat yellow  belly yellow+16  wings yellow-8  legs flesh+8  horn pink
+  wing tips yellow-20
+  tail: tail-fork coat yellow-12 spread 14
+
+capercaillie : fowl "Capercaillie"
+  @note the cock displaying: the tail fanned and raised, the head stretched up
+  @3d creatures/birds/capercaillie
+  coat slate-35  belly black+6  legs slate-30  breast forest-10  horn ivory-6  tilt 32
+  neck 26,-20,42 42,-54,28
+  mark flecks: speckle white 22 1.8 on trunk.belly
+  head r 15
+  head.beak: beak-hook horn ivory-6 cere ivory-12 len 18
+  head.crest: oval 8,4.5 red at 5,-8
+  head.wattle: leaf 20,15 slate-45 at 7,6 turn 82 shaggy 3,12
+  wing wings brown tips brown-16
+  shoulder: oval 4 white at trunk.shoulder by -8,4
+  lift 150
+  tail: tail-lifted coat black spread 80 len 88
+    feather
+      mark flecks: oval 2.2 white x 3 at -46-i*13,9
+
+caracara : raptor "Crested caracara"
+  @3d creatures/birds/caracara
+  @stand
+  coat black  belly black+8  legs yellow  tilt 34  shank 40  cap black  horn sky+30
+  neck cream
+  neck 26,-20,40 40,-46,28
+  mark bars: bands black 9 .35 on neck
+  head coat cream r 15
+    mark face: blob 6,-6! 24,-8 24,12 6,8! orange-10 on skull
+  head.crest: leaf 24,12 black at 8,-10 turn 184
+  head.beak cere orange-10 len 24 deep 17
+  wing wings black+6 bar cream
+  tail coat white bars black tip black
+  leg-near.foot: foot-talon legs yellow
+  leg-far turn -10
+  no perch
+
+cardinal : finch "Northern cardinal"
+  @3d creatures/birds/cardinal
+  coat red  belly red+8  wings red-22  horn orange-6  legs brown
+  head
+    mark mask: oval 11,13 black at 15,3 on skull
+  head.crest: crest-point len 34
+  head.beak len 17 deep 16
+  tail coat red-20 len 62
+
+cassowary : ratite "Southern cassowary"
+  @3d creatures/birds/cassowary
+  coat black  belly black  legs grey-40  horn black
+  neck blue
+  neck 30,-18,32 46,-44,16 52,-72,13
+  mark nape: line 34,-24 34,-44 44,-66 purple+10 9 on neck
+  head coat blue+6
+  head.crest: blob -9,4! -4,-16 4,-30 12,-16 10,3! brown-6 at 0,-7
+  wattle: leaf 20,8 red blunt x 2 at 54+i*5,-56 turn 86
+
+chaffinch : songbird "Chaffinch"
+  @3d creatures/birds/chaffinch
+  coat rust+30  belly rust+46  cap slate+24  horn slate+20  legs brown+10
+  mark nape: line 18,-46 18,-32 22,-22 slate+24 12 on skin
+  mark back: line 16,-20 -8,-20 -40,4 brown 18 on trunk
+  head.beak: beak-cone len 13 deep 10
+  wing wings black bar white broad 12
+  shoulder: oval 9,5 white at trunk.shoulder by -11,1 turn -30
+  tail coat black tip white
+
+chicken : fowl "Chicken"
+  @note a brown hen
+  @3d creatures/birds/chicken
+  coat rust  belly rust+10  wings rust-14
+  neck caramel+14
+  mark hackle: streaks rust 24 9 on neck
+  head coat caramel+4
+    mark lobe: oval 4,5 cream at -5,5 on skull
+    mark face: oval 8 red at 9,0 on skull
+  lift 84
+  tail coat brown-20
+
+cock-of-the-rock : finch "Andean cock-of-the-rock"
+  @3d creatures/birds/cock-of-the-rock
+  coat ember+4  belly ember+10  legs amber  horn amber
+  head.eye ring amber
+  head.crest: sector 32 190 170 ember+8 at 3,-2 behind
+  head.beak len 11 deep 9
+  wing wings black bar grey+30 broad 14
+  tail coat black len 38
+
+cockatiel : parrot-like "Cockatiel"
+  @3d creatures/birds/cockatiel
+  coat grey  belly grey+12  cheek orange  bar white  horn grey-10
+  neck grey+4
+  head coat yellow r 17
+  head.crest: crest len 38 n 4 plume yellow at 0,-10
+  head.crest turn 30
+  head.beak size .75
+  head.eye: eye 3.2 at 6,-3
+  wing wings grey-8 broad 16 deep 26
+  tail coat grey-20 len 92 n 2
+
+cockatoo : parrot-like "Sulphur-crested cockatoo"
+  @3d creatures/birds/cockatoo
+  coat white  belly white  wings ivory  horn black+8  cheek lemon
+  head.crest: crest-fan plume yellow tip yellow+20 n 5 len 34 w 11 turn 6
+  head.eye: eye 3.6 at 6,-3 ring sky+40
+  tail coat white w 17 len 62
+
+condor : raptor "Andean condor"
+  @3d creatures/birds/condor
+  coat black+4  belly black+8  legs grey  bar white  wings black+8
+  neck mahogany+6
+  neck 30,-26,22 44,-48,20
+  ruff: neck-ruff at 34,-26 turn 40
+  head coat mahogany+6 r 12 iris red
+  head.crest: blob -9,3! -6,-7 5,-8 9,1! mahogany-24
+  wing broad 22
+  head.beak cere slate-20 horn ivory
+  wing tips black len 92
+  tail coat black
+  perch: boulder under tail
+
+coot : waterfowl "Eurasian coot"
+  @3d creatures/birds/coot
+  coat slate-34  belly slate-28  legs olive+10  fat 1.1
+  neck 30,-10,36 42,-30,26
+  neck black
+  head coat black r 15 iris red
+  head.beak: beak horn white len 17 deep 10
+  head.shield: leaf 20,8 white blunt at 14,2 turn -112
+  leg-near.foot: foot-toes size 1.4
+  leg-far.foot: foot-toes size 1.4
+  tail len 18
+
+cormorant : upright-bird "Great cormorant"
+  @3d creatures/birds/cormorant
+  @stand no
+  tilt 72  belly black+6  bib white  legs black+10
+  neck 12,-32,44 34,-54,20 36,-80,17
+  head r 13 iris green
+    mark chin: oval 9,6 yellow at 12,8 on skull
+  head.beak: beak len 34 deep 9 drop 3 horn tan-10
+  wing: wing wings bronze-20 tips black at -2,-26 turn -62 len 80
+    coverts
+      mark scales: plume-edges black 6 6
+  tail len 52 w 16
+  perch: post-seat
+
+crane : wader "Common crane"
+  @3d creatures/birds/crane
+  coat grey+18  belly grey+18  legs black  shank 66  horn olive+20
+  neck black
+  neck 28,-16,28 46,-40,14 50,-78,12
+  mark stripe: line 44,-88 42,-66 34,-42 white 9 on neck
+  head coat black
+    mark crown: box 16,7 red at 0,-9 on skull
+    mark cheek: line -16,6 2,3 white 8 on skull
+  head.beak len 32 deep 8
+  wing tips grey-30
+  bustle: tail-fan coat slate-20 len 44 n 5 spread 50 at trunk.rump turn -34 behind
+
+crossbill : finch "Red crossbill"
+  @3d creatures/birds/crossbill
+  coat brick  belly brick+16  wings brown-24  legs brown
+  head r 18
+  head.beak: beak horn grey-20 len 19 deep 12 drop 8
+    lower: blob -2,0! 8,5 17,-1 21,-8! 14,8 -2,7! horn-14
+  tail: tail-fork coat brown-24 spread 18
+  perch: branch
+    needle: line 0,0 12,-9+odd(i)*18 forest 2 x 22 at -56+floor(i/2)*11,6 behind
+    cone: cone-small size 1.8 at 44,24
+
+crow : crow-like "Carrion crow"
+  @3d creatures/birds/crow
+  shank 26
+  leg-far turn -16
+
+crowned-crane : crane "Grey crowned crane"
+  @3d creatures/birds/crowned-crane
+  coat slate+20  belly slate+30
+  neck grey+36
+  no stripe
+  head coat black
+    mark cheek: oval 8,6 white at -2,4 on skull
+  head.beak len 18 deep 9 horn black
+  head.crest: leaf 34,4 amber x 13 at -2,-6 turn -160+i*10 behind
+  wattle: leaf 13,8 red blunt at 58,-68 turn 86
+  wing wings white tips slate
+  bustle coat amber n 4 len 52 at trunk.rump by 14,-6
+
+crowned-pigeon : songbird "Victoria crowned pigeon"
+  @3d creatures/birds/crowned-pigeon
+  coat slate+26  belly slate+14  mask black  legs wine  breast wine  shank 28  fat 1.14
+  head iris red
+  head.beak len 15 deep 7 horn slate-20
+  head.crest: crest-fan plume slate+34 tip sky+20 n 9 len 38 w 7 behind
+  wing wings slate+12 bar wine broad 12
+  tail len 48 w 17 tip sky+10
+
+cuckoo : percher "Common cuckoo"
+  @3d creatures/birds/cuckoo
+  coat slate+16  belly white  tilt 12  legs yellow
+  neck 26,-12,34 42,-22,27
+  mark bars: bands slate 9 .3 on trunk.belly
+  head r 14
+  head.eye: eye-wide 3.4 yellow
+  head.beak len 16 deep 7 drop 3 horn slate-10
+  wing len 84 deep 20 tips slate-24
+  tail coat slate-24 len 84 w 13 tip white
+  tail.feather
+    mark flecks: spots white 2 1.7
+
+dodo : fowl "Dodo"
+  @note extinct since about 1681: as reconstructed from the bones and the old drawings
+  @3d creatures/birds/dodo
+  coat grey  belly grey+20  legs yellow-10  fat 1.44  tilt 20  shank 16
+  neck 28,-24,54 40,-54,38
+  head coat grey+18 r 19
+  head.beak: beak-hook len 40 deep 24 horn olive+46 cere olive+36
+  head.eye: eye-wide 3.6 lemon
+  head.crest: none
+  head.wattle: none
+  wing len 38 deep 20 tips cream
+  lift 96
+  tail: tail-plumes coat cream len 34 n 4 w 12
+    plume turn (t-.5)*60 bend -.3
+
+dove : songbird "Turtle dove"
+  @3d creatures/birds/dove
+  coat mix(pink;tan;.5)  belly mix(pink;cream;.6)  legs flesh+8  horn slate-20
+  head coat slate+34 r 13
+  head.eye: eye 3 ring red
+  head.beak len 14 deep 6
+  collar: group at 24,-26 turn -16
+    stripe: line -7,0 7,-2 black 3 x 3 at 0,i*6
+    stripe: line -7,0 7,-2 white 3 x 2 at 0,3+i*6
+  wing wings rust+10 tips slate-14
+  wing.coverts
+    mark scales: spots black 5 3.4
+  tail coat slate-20 tip white len 56
+
+duck : waterfowl "Mallard"
+  @note the drake
+  @3d creatures/birds/duck
+  coat silver_grey+10  belly silver_grey+30  horn yellow-12  shank 18
+  mark chest: blob 24,-36 60,-34 56,20 20,16 18,-6 mahogany on skin
+  head coat green-34 r 16
+  mark collar: line 24,-24 38,-14 52,-16 white 5 on skin
+  wing wings grey+4 tips slate+16
+  speculum: box 17,9 blue at trunk.shoulder by -34,14 turn 6 round 2
+  tail coat white
+  curl: limb -42,-4,8 -54,-14,6 -52,-26,5 -44,-24,4 black
+
+eagle : raptor "Golden eagle"
+  @3d creatures/birds/eagle
+  coat brown-24  belly brown-16  horn slate-30
+  neck tan-6
+  head coat tan
+    mark brow: line 16,-7 4,-10 -4,-7 brown-20 3 on skull
+  head.beak len 22 deep 17
+  mark hackle: streaks brown-6 14 9 on neck
+  wing wings brown-10
+  tail coat brown-6 len 58 bars brown-30
+  perch: boulder under tail
+
+egyptian-vulture : raptor "Egyptian vulture"
+  @3d creatures/birds/egyptian-vulture
+  @stand
+  coat ivory-6  belly ivory  legs flesh+8  horn black  tilt 28  shank 34  wings ivory-10
+  neck 26,-20,40 42,-42,24
+  mark hackle: streaks tan 12 10 on neck
+  head coat amber+14 r 13
+  head.beak len 24 deep 10 cere amber+6
+  wing tips black
+  tail coat white
+  no perch
+
+elephant-bird : ratite "Elephant bird"
+  @note extinct about a thousand years ago: a reconstruction
+  @3d creatures/birds/elephant-bird
+  coat mix(brown;grey;.35)-14  shank 60  horn tan-20  size 1.2
+  neck 34,-20,40 50,-52,22 54,-84,18
+  leg-near w 14
+  leg-far w 14
+
+emu : ratite "Emu"
+  @3d creatures/birds/emu
+  coat mix(brown;grey;.35)-6  horn black  legs grey-40
+  mark bare: line 44,-54 48,-84 slate+30 30 on neck
+  head coat brown-40
+    mark cheek: oval 8,6 slate+26 at -2,5 on skull
+
+falcon : raptor "Peregrine falcon"
+  @3d creatures/birds/falcon
+  coat slate-6  belly ivory  cap slate-34
+  neck ivory
+  mark bars: bands slate-10 12 .3 on trunk.belly
+  head coat ivory
+    mark hood: crown-nape slate-34 on skull
+    mark moustache: leaf 20,11 slate-34 at 5,-4 turn 84 on skull
+  head.eye ring yellow
+  head.beak len 15 deep 13 horn slate-20
+  mark nape: line 14,-54 16,-34 slate-20 14 on skin
+  wing wings slate+4 tips slate-24 len 94 deep 30
+  tail bars slate-30 len 46
+  perch: boulder under tail
+
+flamingo : wader "Greater flamingo"
+  @3d creatures/birds/flamingo
+  coat pink+10  belly pink+20  wings rose+16  legs rose+6  shank 96  tilt 14
+  neck 28,-12,20 50,-40,12 40,-74,11 50,-98,11 66,-90,12
+  head r 11 turn 44
+  head.beak: beak horn pink+20 len 28 deep 11 drop 9
+    mark tip: box 24,40 black at 26,8 on upper
+    nib: blob 15,0! 28,9! 20,9 14,5! black thick 1.4
+  wing tips black
+
+frigatebird : percher "Magnificent frigatebird"
+  @note the cock with his red throat pouch inflated
+  @3d creatures/birds/frigatebird
+  coat black+6  belly black+8  wings black+18  legs black+20  horn slate+40  tilt 44
+  neck 22,-24,42 28,-46,30
+  head r 16
+  head.beak: beak len 44 deep 11 drop 8
+  pouch: oval 25,29 red at 48,-8 shine
+  pouch-seam: line 34,-32 40,-8 36,16 red-24 1.8
+  wing len 104 deep 32 tips black
+  tail: tail-fork coat black+4 len 74 w 14 spread 24
+  perch: branch
+    twig-leaf: leaf 22,11 leaf at 52,2 turn 40
+
+gannet : songbird "Northern gannet"
+  @3d creatures/birds/gannet
+  @stand no
+  coat white  belly white  wings white  horn slate+40  legs black+10  tilt 34  shank 14
+  neck mix(amber;cream;.55)
+  neck 24,-18,38 40,-46,26
+  head coat mix(amber;cream;.45) r 16
+    mark lores: oval 7,6 slate-30 at 15,0 on skull
+  head.eye: eye-wide 3.6 sky+30
+  head.beak: beak-dagger len 38 deep 12
+  wing tips black len 84
+  tail coat white
+  leg-near.foot: foot-web
+  leg-far.foot: foot-web
+  perch: boulder under tail
+
+golden-pheasant : fowl "Golden pheasant"
+  @3d creatures/birds/golden-pheasant
+  coat red  belly red+6  legs yellow-10  horn yellow-10
+  mark nape: line 10,-26 24,-10 green-10 16 on skin
+  mark back: line 16,-22 -10,-24 -40,-10 amber+10 13 on trunk
+  neck orange
+  mark cape: bands navy-20 5 .24 on neck
+  head coat amber+20
+  head.crest: leaf 36,17 yellow blunt at 10,-10 turn 196 bend -.12
+  head.wattle: none
+  wing wings brown bar navy broad 12
+  tail: tail-plumes coat amber-20 len 104 n 1 w 20
+    plume
+      mark flecks: spots brown-30 4 2.4
+  lift 12
+
+goldfinch : finch "Goldfinch"
+  @3d creatures/birds/goldfinch
+  coat tan-6  belly ivory  horn ivory-12  legs flesh+8  breast tan+10
+  head coat white
+    mark crown: blob -6,-20! 4,-20 0,-4 -4,8 -20,10 black on skull
+    mark face: blob 6,-20! 24,-10 24,20 2,14 crimson+6 on skull
+  head.beak len 17 deep 11
+  wing wings black bar yellow broad 15
+  tail coat black
+  tail.feather
+    mark spot: oval 3 white at -34,0
+
+goose : waterfowl "Greylag goose"
+  @3d creatures/birds/goose
+  coat grey-14  belly grey+14  horn orange  legs flesh+8  shank 22
+  neck 30,-10,36 46,-40,22 47,-72,19
+  head r 13
+  head.beak len 24
+  mark edges: plume-edges beige 5 7 on trunk
+  wing wings grey-24 tips grey-40
+  wing.coverts
+    mark edges: plume-edges beige 5 5
+  tail coat white
+
+great-auk : upright-bird "Great auk"
+  @note extinct since 1844: the flightless 'first penguin' of the North Atlantic
+  @3d creatures/birds/great-auk
+  @stand no
+  head
+    mark patch: oval 7,5 white at 6,-3 on skull
+  head.eye: none
+  head.beak: beak-hook horn black+4 cere black len 25 deep 17
+    mark groove: line 11,-9 12,6 white 1.4 x 3 step 4,0 on upper
+  head.eye: eye 2.2 brown at 7,-4 ring black+30
+  perch: boulder under tail
+
+great-crested-grebe : bird-afloat "Great crested grebe"
+  @note riding low on the water
+  @3d creatures/birds/great-crested-grebe
+  coat brown  belly rust+20  cap black  horn rose-14
+  neck 34,-4,26 42,-34,13 44,-64,13
+  neck white
+  mark nape: line 28,-14 34,-40 36,-66 brown-10 9 on neck
+  tippet: leaf 26-i*2,12 rust x 4 at 40,-64 turn 176-i*22 thick 1.4
+    mark tip: box 14,20 black at 26,0
+  head coat white r 11 iris red
+  head.crest: leaf 19,8 black x 2 at -5+i*5,-7 turn -118+i*22
+  head.beak: beak-dagger len 25 deep 6
+  wing wings brown-10
+  tail len 16
+
+grey-parrot : parrot-like "Grey parrot"
+  @3d creatures/birds/grey-parrot
+  coat grey  belly grey+20  wings grey-8  horn black
+  mark edges: plume-edges grey+40 8 7 on skin
+  head
+    mark face: oval 13,12 white at 11,0 on skull
+  head.eye: eye-wide 3.6 yellow
+  head.beak cere black
+  wing tips grey-30
+  tail coat red len 44 w 18
+
+guineafowl : fowl "Helmeted guineafowl"
+  @3d creatures/birds/guineafowl
+  coat slate-36  belly slate-30  legs slate-10  horn orange-6  fat 1.34  wings slate-30
+  neck 28,-22,38 44,-46,13
+  neck slate+20
+  mark pearls: spots white 13 1.8 on trunk
+  head coat sky-14 r 10
+  head.crest: leaf 14,10 brown+20 at -1,-6 turn -100
+  head.wattle red red
+  wing.coverts
+    mark pearls: spots white 5 1.8
+  tail: bird-tail len 30 w 20
+  lift -14
+
+gull : waterfowl "Herring gull"
+  @3d creatures/birds/gull
+  coat white  belly white  legs flesh+8  shank 24  tilt 14  wings silver_grey  horn yellow-6
+  neck 26,-16,38 40,-38,28
+  head r 15
+  head.eye: eye-wide 3.4 lemon ring orange
+  head.beak: beak-gull
+  wing tips black len 80
+  wing.quills
+    mark tipdot: oval 2.6 white x 3 at -60+i*11,3
+  tail coat white len 34
+
+haasts-eagle : raptor "Haast's eagle"
+  @note extinct (about 1400): a reconstruction after the golden eagle, its kin
+  @3d creatures/birds/haasts-eagle
+  coat brown-30  belly brown-20  horn amber+16
+  neck 24,-26,50 32,-46,38
+  neck caramel
+  mark hackle: streaks brown-30 18 9 on neck
+  head coat caramel r 17
+    mark brow: line 16,-8 4,-11 -4,-8 brown-30 3.4 on skull
+  head.beak len 32 deep 25 cere amber+30
+  leg-near.foot size 1.4
+  leg-far.foot size 1.4
+  tail len 66 w 18
+  perch: boulder under tail
+
+hammerkop : songbird "Hammerkop"
+  @3d creatures/birds/hammerkop
+  coat brown  belly brown+10  legs black+10  horn black  shank 32
+  head.crest: leaf 36,17 brown at 5,-8 turn 190
+  head.beak len 32 deep 10 drop 3
+  tail bars brown-24
+
+harpy-eagle : raptor "Harpy eagle"
+  @3d creatures/birds/harpy-eagle
+  coat slate-30  belly white  wings slate-34  horn black
+  neck grey+24
+  mark chest: line 14,-24 54,-22 slate-34 15 on skin
+  head coat grey+26 r 17
+  head.crest: leaf 30,9 slate x 5 at -6,-10 turn 200+i*17 behind
+  head.beak len 22 deep 18 cere slate-20
+  leg-near.foot size 1.3
+  leg-far.foot size 1.3
+  tail coat grey bars black len 74
+
+harrier : raptor "Hen harrier"
+  @3d creatures/birds/harrier
+  @stand
+  coat silver_grey-4  belly white  tilt 40  shank 34  wings silver_grey-8
+  neck 24,-24,36 32,-46,28
+  head r 14
+    mark disc: arc 11,12 190 80 grey-14 2 on skull
+  head.beak len 14 deep 12
+  head.eye: eye-wide 3.6 yellow
+  leg-near thigh 0
+  leg-far thigh 0
+  wing tips black len 90 deep 27
+  tail coat silver_grey-8 bars grey-6 len 66
+  no perch
+  blade: leaf 30,5 moss+odd(i)*10 x 13 at 54+i*4-24-40,64 turn i*7-132 thick 1.2
+  tussock: blob -54,16! -36,2 0,-3 36,2 54,16! moss at leg-near.foot
+
+hawfinch : finch "Hawfinch"
+  @3d creatures/birds/hawfinch
+  coat brown+10  belly tan+26  horn slate+14  legs flesh+8  breast tan+20
+  head coat orange-20 r 19
+    mark lores: oval 8,9 black at 20,8 on skull
+  head.beak len 23 deep 22
+  mark collar: line 8,-34 22,-20 36,-18 grey 9 on skin
+  wing wings navy-20 bar white broad 15
+  tail coat rust tip white len 32
+
+heron : wader "Grey heron"
+  @3d creatures/birds/heron
+  coat silver_grey-8  belly white  legs olive+14  horn amber  tilt 44  shank 60  wings slate+30
+  neck white
+  neck 26,-24,30 48,-42,15 34,-64,12 46,-88,12
+  mark streak: line 44,-40 40,-58 slate-30 2.4 on neck
+  head coat white
+    mark stripe: line 8,-6 -14,-5 black 6 on skull
+  head.crest: leaf 34,5 black x 2 at -4,-5 turn 170+i*10
+  head.beak len 40 deep 10
+  breast-plume: leaf 30,6 white x 3 at 44-i*6,-22+i*5 turn 84+i*8 thick 1.3
+  wing tips slate-20 len 82
+
+hoatzin : percher "Hoatzin"
+  @3d creatures/birds/hoatzin
+  coat brown-8  belly rust  bib tan+30  breast tan+20  legs slate  horn slate
+  neck tan+16
+  head coat sky-12 r 13 iris red
+  head.crest: leaf 32,6 rust x 6 at -4,-7 turn 190+i*18 behind
+  head.beak len 13 deep 11
+  wing wings brown-16 tips rust
+  wing.coverts
+    mark shaft: streaks cream 12 12
+  tail coat brown-20 tip cream len 72 w 17
+
+hoopoe : songbird "Hoopoe"
+  @3d creatures/birds/hoopoe
+  coat tan+14  belly tan+34  horn slate-30  legs slate-20
+  head r 13
+  head.crest: crest-fan plume tan+4 tip black n 8 len 34 w 10 turn -16
+  head.beak: beak-curved len 38 deep 6 drop 8
+  wing wings white tips black
+  wing.quills
+    mark bars: stripes white 7 .4
+  wing.coverts
+    mark bars: stripes black 5 .5
+  tail coat black
+  tail.feather
+    mark band: box 9,30 white at -26,0
+
+hornbill : percher "Great hornbill"
+  @3d creatures/birds/hornbill
+  coat black  belly white  tilt 40  wings black+6  bar white  legs slate-10  horn amber+10
+  neck cream
+  neck 24,-20,40 38,-50,28
+  head coat cream iris red
+    mark face: oval 10,12 black at 14,2 on skull
+  head.beak: beak len 58 deep 17 drop 16
+  head.casque: blob 0,-6! -2,-20 16,-25 44,-18! 40,-9 20,-7! amber+24 over beak
+  tail coat white len 76 w 19
+  tail.feather
+    mark band: box 16,40 black at -48,0
+
+hummingbird : songbird "Ruby-throated hummingbird"
+  @note hovering at a flower, the wings a blur
+  @3d creatures/birds/hummingbird
+  @stand no
+  coat green  belly ivory  horn black  tilt 36
+  head r 14
+    mark gorget: blob 0,8 16,2! 20,16 4,18 crimson on skull
+  mark gorget: oval 13,9 crimson at neck.tip by 9,14 on skin
+  head.beak: beak len 46 deep 4 drop 0
+  no leg-near leg-far
+  wing: wing-raised wings green-26 tips green-34 w 28 at 16,-12 turn -112
+  wing-far: wing-raised wings green-40 tips green-46 w 26 at 20,-14 turn -88 behind
+  tail: tail-fork coat black+10 len 38
+  flower: group at 108,-40
+    stem: limb 14,8,3 20,60,4 14,128,5 green-10
+    leaf: leaf 24,12 green at 18,66 turn -30
+    bell: blob -10,-6! 4,-5 26,-14! 22,0 28,16! 4,8 -10,6! red+4 shaded
+
+ibis : wader "Scarlet ibis"
+  @3d creatures/birds/ibis
+  coat red+8  belly red+16  wings red+4  legs red  horn slate-30
+  neck 28,-14,26 48,-34,15 54,-62,13
+  head.beak: beak-curved len 48 deep 8 drop 18
+  wing tips black
+  shank 60
+
+jacana : wader "African jacana"
+  @3d creatures/birds/jacana
+  coat rust-14  belly rust-20  legs slate+20  horn sky  shank 42  wings rust-8
+  neck white
+  neck 28,-14,28 42,-34,17 48,-52,14
+  mark nape: line 24,-24 35,-38 42,-58 black 9 on neck
+  mark gold: line 30,-4 52,-26 amber 12 on neck
+  head coat white r 12
+    mark hood: crown-nape size .8 on skull
+  head.shield: leaf 14,8 sky blunt at 12,0 turn -120
+  head.beak len 22 deep 7
+  leg-near.foot size 2
+  leg-far.foot size 2
+  tail len 20
+  water: oval 104,16 water at leg-near.foot by 6,7 behind
+  pad: oval 74,9 leaf at leg-near.foot by 6,5 behind
+
+jackdaw : crow-like "Jackdaw"
+  @3d creatures/birds/jackdaw
+  neck grey-4
+  head coat grey r 16
+    mark cap: blob 24,-20 -8,-20 0,-4 10,10 24,10 black on skull
+  head.eye: eye-wide 3.6 white
+  head.beak len 18 deep 12
+
+jay : percher "Eurasian jay"
+  @3d creatures/birds/jay
+  coat mix(tan;rose;.35)  belly mix(tan;pink;.3)+20  horn black  legs brown+10
+  head
+    mark crown: streaks black 8 5 1.6 on skull
+    mark throat: oval 8,8 white at 12,14 on skull
+    mark moustache: leaf 14,8 black at 12,4 turn 100 on skull
+  wing wings black tips black+6 bar white broad 9
+  wing.coverts
+    mark blue: blob -44,-20 0,-20 -10,2 -50,4 sky-24
+    mark bars: line -8-i*7,-18 -12-i*7,2 navy 1.8 x 6
+  tail coat black len 60
+
+kagu : wader "Kagu"
+  @3d creatures/birds/kagu
+  coat silver_grey-10  belly silver_grey+20  legs orange-14  horn orange-10  shank 42  tilt 16  wings silver_grey-16
+  neck 26,-16,38 44,-40,24
+  head r 14 iris red
+  head.crest: leaf 40-i*4,8 silver_grey-20 x 4 at 2,-9 turn 196-i*13
+  head.beak: beak len 24 deep 9
+  wing.quills
+    mark bars: stripes slate 10 .3
+  tail len 38
+
+kakapo : parrot-like "Kakapo"
+  @3d creatures/birds/kakapo
+  @stand
+  coat moss-6  belly lime+16  tilt 18  shank 10  fat 1.3  horn beige-10  wings moss-10
+  neck 24,-16,52 38,-34,40
+  mark flecks: streaks black 34 7 2 on trunk
+  head coat moss
+    mark disc: oval 15,15 lime+30 at 8,3 on skull
+  head.whisker: line 0,0 9,5+i*3 olive-10 1.6 x 3 at 12,8
+  wing.coverts
+    mark flecks: streaks black 20 6
+  tail coat moss-14 len 38
+  no perch
+
+kea : parrot-like "Kea"
+  @3d creatures/birds/kea
+  coat olive-6  belly olive  wings olive-12  horn slate-20
+  mark edges: plume-edges olive-50 9 7 on skin
+  mark rump: oval 18,13 orange-14 at trunk.rump by 8,10 on trunk
+  head.beak: beak-hook len 32 deep 14 horn slate-10 cere slate-24
+  wing tips teal-16
+  wing.coverts
+    mark edges: plume-edges olive-50 5 5
+  tail coat olive-10 tip yellow-20 len 48
+  perch: boulder under tail
+
+king-vulture : raptor "King vulture"
+  @3d creatures/birds/king-vulture
+  coat cream  belly ivory  legs grey  horn orange-10  wings cream-6
+  neck purple+14
+  neck 28,-26,24 42,-48,20
+  ruff: neck-ruff grey-14 at 34,-28 turn 34
+  head coat purple+14 r 13
+    mark crown: box 30,13 orange-14 at 0,-9 on skull
+    mark cheek: oval 7,5 yellow-4 at 8,9 on skull
+  head.eye: eye-wide 3.6 white ring red
+  head.beak cere orange
+  head.caruncle: oval 6,5 orange at 16,-9 over beak
+  wing tips black len 88
+  tail coat black
+
+kingfisher : percher "Common kingfisher"
+  @3d creatures/birds/kingfisher
+  coat blue+4  belly orange  breast orange  horn black  legs red  shank 6
+  mark back: line 14,-20 -34,-14 turquoise+20 8 on trunk
+  head r 18
+    mark cheek: oval 11,6 orange at 10,7 on skull
+    mark ear: oval 7,6 white at -9,9 on skull
+    mark flecks: speckle sky+20 14 1.2 on skull
+  mark throat: oval 11,7 white at neck.tip by 10,17 on skin
+  head.beak: beak-dagger len 46 deep 11
+  wing wings teal tips blue-10
+  wing.coverts
+    mark flecks: speckle sky+30 16 1.6
+  tail coat blue-10 len 24 n 2
+
+kiwi : bird "Brown kiwi"
+  @3d creatures/birds/kiwi
+  coat brown  belly brown+4  tilt 14  legs grey-10  shank 32  horn beige-6
+  trunk 34,-22 8,-42 -26,-36 -50,-6 -40,24 -6,34 26,26 40,2
+  trunk shaggy 3,34
+  mark strand: streaks brown-26 84 11 2 on trunk
+  mark light: streaks brown+22 42 9 1.6 on trunk
+  neck 28,-14,36 48,-18,26
+  head r 14 turn 36
+  head.beak: beak len 56 deep 8 drop 4
+  head.whisker: line 0,0 14,-9+i*5 brown-20 1.4 x 4 at 10,4
+  leg-near w 8
+  leg-near.foot size 1.5
+  leg-far w 8
+  leg-far.foot size 1.5
+  no wing tail
+
+kookaburra : percher "Laughing kookaburra"
+  @3d creatures/birds/kookaburra
+  coat ivory-6  belly ivory  cap brown+30  mask brown-10  legs grey  horn slate-30  tilt 34
+  head r 19
+    mark crown: oval 20,6 ivory at 0,-15 on skull
+  head.beak: beak len 38 deep 17
+    lower tan
+  mark back: line 10,-24 -36,-6 brown 14 on trunk
+  wing wings brown-14 tips brown-24
+  wing.coverts
+    mark flecks: speckle sky 12 2
+  tail coat orange-20 bars black len 62
+
+lapwing : songbird "Northern lapwing"
+  @3d creatures/birds/lapwing
+  coat forest-14  belly white  legs flesh+8  horn black  vent orange+14  shank 28
+  neck white
+  mark chest: line 20,-12 48,-6 black 18 on skin
+  head coat white cap black
+    mark face: line 4,0 6,14 black 4 on skull
+  head.crest: limb 6,0,6 -12,-6,5 -24,-22,3.4 -20,-40,1 black at 0,-10
+  head.beak len 16 deep 7
+  wing wings forest-4 tips black
+  wing.coverts
+    mark gloss: oval 15,8 purple at -24,-2
+  tail coat white tip black len 40
+
+lark : songbird "Skylark"
+  @3d creatures/birds/lark
+  coat tan  belly ivory  brow cream  horn brown  legs flesh+8
+  mark streaks brown 20 6 on skin
+  head.crest: crest-point len 17
+  head.beak len 15 deep 8
+  wing wings tan-14 tips brown
+  wing.coverts
+    mark edges: plume-edges cream 4 5
+  tail: tail-fork coat brown len 44 spread 12
+
+little-owl : owl-face "Little owl"
+  @3d creatures/birds/little-owl
+  coat brown  belly cream  face tan+20  iris yellow
+  size 1,.88
+  mark flecks: speckle cream 30 2.6 on body
+  mark streak: leaf 10,5 brown x 12 at -15+mod(i;4)*10,-76+floor(i/4)*20 turn 90 on belly
+  brow: line 4,-114 12,-121 26,-118 white 4 mirror
+  wing brown-10
+    mark flecks: spots cream 6 2
+  seat: post-seat size 1.7,1
+
+long-eared-owl : owl-face "Long-eared owl"
+  @3d creatures/birds/long-eared-owl
+  coat tan-6  belly tan+16  face orange  iris orange-10
+  size .84,1.1
+  tuft: leaf 38,14 brown-20 at 12,-120 turn -72 mirror behind
+  vee: line 1,-98 9,-119 white 3.4 mirror
+  mark streak: leaf 14,4.6 brown-20 x 15 at -18+mod(i;5)*9,-80+floor(i/5)*20 turn 90 on belly
+  mark bars: streaks brown-10 24 8 on body
+  perch: twig-leafy at 0,-7
+
+loon : bird-afloat "Common loon"
+  @note in summer plumage, riding low in the water
+  @3d creatures/birds/loon
+  coat black  belly white  wings black  horn black+10
+  neck 36,-4,34 50,-28,24
+  neck black
+  mark necklace: line 0,-6 0,6 white 2 x 7 at 34+i*4,-14+i on neck
+  head coat forest-50 iris red
+  head.beak: beak-dagger len 36 deep 10
+  trunk 48,-16 14,-22 -30,-16 -56,4 -28,18 10,24 40,16
+  wing: none
+  mark checker: spots white 9 1.9 on trunk
+
+lovebird : parrot-like "Rosy-faced lovebird"
+  @3d creatures/birds/lovebird
+  coat grass  belly grass+12  horn beige  wings grass-14  bib rose+30  vent sky-20  legs grey
+  head
+    mark face: blob 0,-22! 26,-14 24,22 2,18 -3,2 rose+30 on skull
+    mark brow: oval 13,7 red at 13,-15 on skull
+  head.eye: eye 3.4 at 6,-3 ring white
+  tail coat grass-10 tip blue len 36 w 16
+
+lyrebird : fowl "Superb lyrebird"
+  @note the cock with its tail raised in display
+  @3d creatures/birds/lyrebird
+  coat brown-14  belly brown  legs slate-20  shank 32  horn slate-30  bib rust  tilt 18
+  head.crest: none
+  head.wattle: none
+  head.beak: beak len 17 deep 8
+  lift 0
+  tail: group at trunk.rump turn 84 behind
+    lace: line 0,0 -70,(i-4)*6 -124,(i-4)*13 beige 1.8 x 9
+    outer-near: limb 0,0,10 -70,-20,13 -118,-22,15 -130,-40,12 -112,-50,8 brown+20
+      mark bars: stripes brown-20 14 .3
+    outer-far: limb 0,0,10 -70,20,13 -118,22,15 -130,40,12 -112,50,8 brown+20
+      mark bars: stripes brown-20 14 .3
+
+macaw : parrot-like "Scarlet macaw"
+  @3d creatures/birds/macaw
+  coat red  belly red+4  wings red-6  horn ivory-6
+  head
+    mark face: oval 13,13 white at 10,2 on skull
+    mark lines: line -2,6+i*3 12,4+i*3.4 red 1 x 3 on skull
+  head.eye: eye-wide 3.4 lemon
+  head.beak cere black size 1.1
+    lower black
+  wing tips blue len 86
+  wing.coverts
+    mark band: box 13,60 yellow at -34,0 turn 14
+    mark green: box 9,60 green at -46,0 turn 14
+  tail coat red tip blue len 112 w 15
+
+magpie : songbird "Eurasian magpie"
+  @3d creatures/birds/magpie
+  coat black  belly white  legs black  horn black  wings navy-10
+  head.beak len 20 deep 10
+  wing wings navy-10 tips navy-30
+  scapular: leaf 52,23 white blunt at trunk.shoulder by 2,-4 turn 158
+  tail coat teal-50 tip violet-50 len 98 w 14
+  tail n 4
+
+marabou : wader "Marabou stork"
+  @3d creatures/birds/marabou
+  coat white  belly white  wings slate-10  legs grey+30  horn beige-14  shank 62  tilt 24
+  neck flesh+10
+  neck 28,-16,28 46,-36,17 48,-58,15
+  ruff: neck-ruff at 36,-26 turn 30
+  head coat flesh+10 r 12
+    mark scab: speckle brown 9 1.4 on skull
+  head.beak: beak len 50 deep 20 drop 5
+  sac: leaf 38,17 flesh+4 blunt at 50,-44 turn 86
+  wing tips slate-24
+  tail coat slate-20
+
+moa : ratite "Giant moa"
+  @note extinct (about 1445): a reconstruction
+  @3d creatures/birds/moa
+  coat brown+6  legs grey-20  horn brown-20
+  neck 34,-18,38 60,-46,22 92,-62,16
+  head.beak: beak len 14 deep 9 drop 4
+  leg-near w 15
+  leg-far w 15
+
+nightingale : percher "Common nightingale"
+  @note singing
+  @3d creatures/birds/nightingale
+  coat brown+14  belly beige  legs tan-10  horn brown-20
+  head turn -14
+  head.eye: eye 3.8 at 6,-3 ring cream
+  head.beak: beak len 16 deep 6 turn -12
+    under: blob -2,0! 8,4 13,11! -2,6! horn+10 thick 1.4
+  wing wings rust-10
+  tail coat rust len 56
+  note: music-note x 2 at 78+i*20,-62-i*12 size .7-i*.12
+
+nuthatch : group "Eurasian nuthatch"
+  @note head-down on a tree trunk, as it climbs
+  @3d creatures/birds/nuthatch
+  tree: bark-wall turn 180 at -24,0
+    frame: box 60,196 wood at 32,0
+  leg-far: limb 10,-44,6 -18,-36,5 brown-14
+  foot-far: foot-toes legs brown-14 size 1.1 at -20,-36 turn 80
+  leg-near: limb 6,-16,6 -18,0,5 brown
+  foot-near: foot-toes legs brown size 1.1 at -20,0 turn 80
+  bird: songbird at 24,-10 turn 62
+    @stand no
+    coat mix(slate;sky;.45)+6  belly tan+30  mask black  bib white  vent rust  horn slate-20  legs brown  wings mix(slate;sky;.4)
+    tilt 6
+    leg-near: none
+    leg-far: none
+    neck 26,-12,40 42,-20,30
+    head turn -34
+      mark cheek: oval 13,7 white at 6,10 on skull
+    head.beak: beak-dagger len 27 deep 8
+    wing tips slate-16
+    tail len 32 tip white
+
+oriole : percher "Eurasian golden oriole"
+  @3d creatures/birds/oriole
+  coat yellow  belly yellow+10  horn rust+6  legs slate
+  head iris red
+    mark lores: limb 18,1,3 8,-2,7 -2,-2,2 black on skull
+  wing wings black tips black+8 bar yellow
+  tail coat black tip yellow
+
+osprey : raptor "Osprey"
+  @note with a fish in its talons
+  @3d creatures/birds/osprey
+  coat brown-20  belly white  mask brown-20  legs grey+14  horn black
+  neck white
+  mark band: line 26,-26 54,-16 tan-14 6 on skin
+  head coat white
+  head.eye: eye-wide 3.6 yellow
+  head.beak cere slate
+  wing wings brown-22 len 92
+  tail bars cream
+  perch: branch
+    fish: fish steel size .56 at 22,12
+
+ostrich : ratite "Common ostrich"
+  @3d creatures/birds/ostrich
+  coat black  belly black  legs flesh+8  horn flesh  shank 84
+  neck flesh+14
+  neck 30,-16,26 48,-52,12 50,-106,11
+  no lock
+  head coat flesh+12 r 10
+  head.eye: eye 3.4 at 4,-2 ring white
+  head.beak len 19 deep 8
+  leg-near.thigh flesh+12
+  leg-far.thigh flesh+12
+  leg-far turn -14
+  tail: leaf 40,17 white blunt x 6 at -42,-10 turn 152+i*15 behind
+  plume: leaf 42,17 white blunt x 4 at -4-i*9,-6+i*6 turn 172-i*9
+
+owl : owl-face "Eurasian eagle-owl"
+  @3d creatures/birds/owl
+  coat caramel-14  belly caramel+20  face tan+4  iris orange
+  size 1.08,1
+  tuft: leaf 40,15 brown-20 at 17,-119 turn -40 mirror behind
+  brow: limb 3,-101,3 16,-117,6 34,-128,2 brown-30 mirror
+  throat: blob -14,-85! 0,-82 14,-85! 8,-74 -8,-74 white
+  mark streak: leaf 15,6 brown-34 x 10 at -18+mod(i;5)*9,-72+floor(i/5)*16 turn 90 on belly
+  mark bars: bands brown-10 14 .18 on belly
+  mark speck: streaks brown-34 34 8 2.6 on body
+  wing caramel-24
+    mark speck: streaks brown-36 18 9 3
+  seat: boulder size .8
+
+oystercatcher : wader "Eurasian oystercatcher"
+  @3d creatures/birds/oystercatcher
+  coat black  belly white  legs flesh+8  horn orange-14  shank 40  tilt 18  bar white
+  neck 26,-16,40 42,-38,26
+  trunk.belly 52,-6 34,0 0,8 -34,2 -34,40 40,40
+  head r 15 iris red
+  head.eye ring orange
+  head.beak len 46 deep 9
+  tail coat white tip black
+
+palm-cockatoo : parrot-like "Palm cockatoo"
+  @3d creatures/birds/palm-cockatoo
+  coat slate-36  belly slate-30  wings slate-40  horn black+4
+  head
+    mark patch: oval 10,9 red at 8,9 on skull
+  head.crest: leaf 48,8 slate-34 x 6 at -4,-12 turn 206+i*13 behind
+  head.beak len 27 deep 32 cere black
+  tail len 70 w 18
+
+parrot : parrot-like "Parrot"
+  @note a scarlet macaw in flight
+  @3d creatures/birds/parrot
+  coat red  belly red+4  horn ivory-6  tilt 14
+  neck 26,-10,36 44,-20,30
+  no perch leg-near leg-far
+  head
+    mark face: oval 12,12 white at 10,2 on skull
+  head.beak cere black
+    lower black
+  tail coat red tip blue len 110 w 14 n 2
+  wing: wing-raised wings red tips blue band yellow len 104 at 10,2 turn 104
+  wing-far: wing-raised wings red tips blue band yellow len 112 at 12,-12 turn -124 flipv behind
+
+partridge : fowl "Grey partridge"
+  @3d creatures/birds/partridge
+  coat brown+20  belly grey+16  breast grey+8  legs grey  horn grey-10  shank 14
+  neck grey+10
+  neck 26,-16,42 38,-36,28
+  head coat orange+6
+    mark cap: blob 4,-20 -20,-20 -20,12 -6,2 0,-8 brown+14 on skull
+  head.crest: none
+  head.wattle: none
+  mark horseshoe: oval 12,11 rust-24 at 34,12 on skin
+  mark flank: stripes rust-10 11 .3 on trunk.belly
+  wing.coverts
+    mark shaft: streaks cream 14 10
+  tail: bird-tail coat rust len 24 w 16
+
+passenger-pigeon : percher "Passenger pigeon"
+  @note extinct (1914): the cock
+  @3d creatures/birds/passenger-pigeon
+  coat slate+18  belly pink+34  breast mix(rust;pink;.6)  legs red  horn black
+  neck mix(rust;pink;.6)
+  mark sheen: oval 9,8 violet at 26,-34 on skin
+  head r 14 iris red
+  head.beak len 13 deep 6
+  wing wings slate+14 tips slate-14
+  wing.coverts
+    mark dot: oval 2.4 black x 5 at -14-i*7,-4+odd(i)*8
+  tail coat slate-6 len 82 w 10
+
+peacock : fowl "Indian peafowl"
+  @note the cock, the train trailing
+  @3d creatures/birds/peacock
+  coat mix(blue;indigo;.4)-4  belly mix(blue;indigo;.4)-14  legs grey-10  horn beige-10  tilt 24  shank 30
+  neck 26,-18,40 44,-52,18 52,-82,14
+  head r 12
+    mark stripe: line -8,-6+i*8 12,-5+i*8 white 3 x 2 on skull
+  head.crest: group at -3,-8
+    stem: line 0,0 0,-24 blue-20 1.6 x 6 turn i*11-40
+    fan: leaf 9,6 blue x 6 turn 0 around 6 by 23,0 fan 56 first -102 thick 1.2
+  head.wattle: none
+  wing wings tan+20 tips rust
+  wing.coverts
+    mark bars: stripes brown 12 .35
+  tail: peacock-train at trunk.rump by 6,-2 turn 19 behind
+peacock-train : group                                        # a peacock's folded train, trailing to the ground
+  with train green-30
+  fold: blob 28,-20 -30,-26 -92,-8 -138,24 -146,44! -80,46 -10,36 20,16 train scallop 2,30
+    mark barb: line 0,0 -26,7 train+18 1.6 x 20 at 8-mod(i;5)*28,-18+floor(i/5)*13+mod(i;5)*7
+    mark eye: group x 13 at -4-i*10.4,9+i*2.1+(mod(i*2;3)-1)*(19-i*.9) size 1.05+t*.25
+      halo: oval 9,8 bronze+30
+      ring: oval 6.6,6 turquoise+10
+      pupil: oval 3.8 navy at -1,0
+
+pelican : waterfowl "Great white pelican"
+  @3d creatures/birds/pelican
+  coat mix(pink;white;.75)  belly mix(pink;white;.5)  legs amber-6  horn mix(pink;amber;.5)  shank 18  tilt 14  wings white  fat 1.16
+  neck 32,-12,38 42,-40,22 48,-64,20
+  head r 15
+    mark skin: oval 7,6 yellow+20 at 9,-1 on skull
+  head.beak: beak len 70 deep 11 drop 5
+    pouch: blob -6,2! 6,32 32,38 56,20 67,6! amber+34 behind
+      mark fold: line 4,10 28,24 60,12 amber+10 1.8
+  wing tips black len 76
+
+penguin : upright-bird "King penguin"
+  @3d creatures/birds/penguin
+  coat slate+20  wings slate-20  fat .96  shank 8
+  neck black
+  mark gold: oval 15,22 amber+16 at 22,-28 on skin
+  mark side: line 8,-34 6,0 12,34 black 4 on skin
+  head coat black r 15
+    mark patch: limb -4,-2,9 -6,12,8 4,20,5 orange on skull
+  mark ear: limb 4,-50,9 6,-40,9 16,-32,5 orange on skin
+  head.beak: beak-curved len 34 deep 6 drop 3 horn black
+    stripe: line 4,2 20,3 orange 2.4
+
+pheasant : fowl "Common pheasant"
+  @3d creatures/birds/pheasant
+  coat rust+4  belly rust-14  legs grey  horn beige-14  tilt 28
+  neck forest-14
+  neck 26,-20,38 42,-46,22
+  mark edges: plume-edges brown-30 7 8 on trunk
+  mark collar: line 20,-34 34,-22 48,-24 white 6 on skin
+  head coat forest-20
+    mark face: oval 8,9 red at 6,2 on skull
+  head.crest: leaf 13,6 forest-20 at -6,-8 turn -140
+  head.wattle: none
+  wing wings amber-20 tips tan-14
+  lift 14
+  tail: tail-plumes coat tan len 106 n 1 w 17
+    plume
+      mark bars: stripes brown-20 15 .25
+
+pigeon : songbird "Feral pigeon"
+  @3d creatures/birds/pigeon
+  coat slate+24  belly slate+34  wings slate+40  legs red-6  horn slate-30  fat 1.12
+  neck slate+4
+  mark gloss: oval 13,8 green at neck.tip by -4,20 on skin
+  mark gloss2: oval 13,8 violet at neck.tip by 0,31 on skin
+  head coat slate+8 r 14
+  head.eye: eye-wide 3 orange
+  head.beak len 14 deep 7
+    cere: oval 4,3 white at 2,-4 thick 1.2
+  wing tips slate
+  wing.coverts
+    mark bars: box 5,60 black x 2 at -14-i*13,0 turn 14
+  tail coat slate+10 tip slate-34 w 16
+
+pipit : songbird "Meadow pipit"
+  @3d creatures/birds/pipit
+  coat mix(olive;tan;.6)  belly cream  breast cream  bib cream  brow cream  legs flesh+8  horn brown  wings mix(olive;tan;.4)
+  mark streaks olive-40 34 6 on skin
+  head r 13
+  head.beak len 15 deep 6
+  wing tips olive-20
+  wing.coverts
+    mark edges: plume-edges cream 4 5
+  tail coat olive-10 len 56
+
+plover : songbird "Ringed plover"
+  @3d creatures/birds/plover
+  coat tan  belly white  mask black  bib white  legs orange  horn orange  fat 1.08
+  mark band: line 20,-22 36,-14 58,-16 black 10 on skin
+  head r 16
+    mark front: box 14,5 white at 14,-7 on skull
+    mark crown: line 2,-9 20,-13 black 5 on skull
+  head.beak len 14 deep 7
+    tip: blob 7,-2! 15,1.6! 7,3! black
+  wing wings tan-14 tips brown-10
+  tail len 34
+
+potoo : upright-bird "Common potoo"
+  @note by day, posing bolt upright as a stump on a broken branch
+  @3d creatures/birds/potoo
+  @stand no
+  coat mix(brown;grey;.5)  belly mix(brown;grey;.5)+10  horn black  tilt 84
+  mark flecks: streaks brown-40 40 9 on skin
+  head r 18 turn -34
+  head.eye: eye-wide 6 yellow at 6,-4
+  head.beak: beak-cone len 11 deep 10 horn black
+  no leg-near leg-far
+  wing: wing wings mix(brown;grey;.4)-10 tips brown-20 at 0,-26 turn -84 len 78
+    coverts
+      mark flecks: streaks brown-40 18 8
+  tail len 74 w 20 bars brown-30
+  stump: post-seat at -8,38 size 1.35,1.3 under tail
+    splinter: poly -21,3 -19,-13 -10,-4 -4,-9 3,3 wood round 1
+
+puffin : upright-bird "Atlantic puffin"
+  @3d creatures/birds/puffin
+  @stand no
+  tilt 66  legs orange
+  neck 12,-32,48 26,-52,34
+  head r 18
+    mark face: oval 14,14 silver_grey+40 at 7,1 on skull
+  head.eye: eye 3 at 8,-4 ring red
+  head.beak: blob -4,-13! 14,-10 26,6! 10,13 -4,12! red+6 at 17,2
+    mark root: box 13,40 slate at -2,0
+    mark ridge: line 6,-16 4,18 yellow 3
+  perch: boulder under tail
+
+quail : fowl "Common quail"
+  @3d creatures/birds/quail
+  coat tan-10  belly tan+20  breast tan+4  brow cream  legs flesh+8  horn brown  shank 8  tilt 14  fat 1.24
+  neck 28,-16,44 40,-28,30
+  mark shaft: streaks cream 24 9 1.8 on trunk
+  head r 15
+    mark crown: line 10,-14 -14,-10 brown-10 4 on skull
+    mark throat: line 12,6 4,14 -8,12 brown-20 3 on skull
+  head.crest: none
+  head.wattle: none
+  head.beak len 9 deep 8
+  wing.coverts tan-16
+    mark shaft: streaks cream 12 9 1.8
+  tail: bird-tail len 18 w 14
+
+quetzal : percher "Resplendent quetzal"
+  @note the cock, his long tail plumes hanging below the branch
+  @3d creatures/birds/quetzal
+  with lush mix(green;teal;.35), coat lush
+  belly red-4  tilt 62  wings lush-8  horn yellow  legs brown
+  neck 22,-28,46 26,-48,38
+  trunk.belly 50,6 30,8 0,8 -40,6 -40,50 50,50
+  head r 19
+  head.crest: oval 17,8 lush+10 scallop 2,14 at 2,-13
+  head.beak len 14 deep 11
+  wing tips black len 60 deep 30
+  tail coat white w 20 len 46 bars grey+20 spread 14
+  plume: limb 0,0,10 -6,40,12 4+i*4,84,10 -4+i*22,132,1 lush-8+i*8 x 2 at trunk.rump by 4+i*6,-2 turn 42 behind
+    mark spine: line 0,0 -6,40 4+i*4,84 -4+i*22,132 lush-26 1.4
+  perch: branch
+    twig-leaf: leaf 22,11 leaf at 52,2 turn 40
+
+rail : wader "Water rail"
+  @3d creatures/birds/rail
+  coat olive-10  belly slate+10  breast slate+20  legs flesh+8  horn red-6  shank 34  tilt 14
+  neck slate+20
+  neck 26,-12,38 44,-28,24
+  mark back: streaks black 26 8 on trunk
+  mark flank: stripes white 15 .4 on trunk.belly
+  head coat slate+20 r 13 cap olive-10 iris red
+  head.beak: beak len 34 deep 7 drop 4
+  leg-near.foot size 1.4
+  wing wings olive-4 tips olive-24
+  wing.coverts
+    mark flecks: streaks black 14 8
+  tail coat olive-20 len 24
+  lift 34
+  reed: leaf 128,6 olive x 4 at -92+i*20+max(0;i-1)*68,58 turn -92+i*2 thick 1.4 behind
+
+raven : crow-like "Common raven"
+  @3d creatures/birds/raven
+  shank 26
+  neck shaggy 3,14
+  mark sheen: line -30,-14 20,-24 navy 7 on trunk
+  head r 17
+  head.beak: beak len 34 deep 19 drop 7
+  hackle: leaf 16,6 black x 4 at 44-i*6,-20+i*3 turn 96 thick 1.2
+  tail len 56 w 19 spread 22
+
+rhea : ratite "Greater rhea"
+  @3d creatures/birds/rhea
+  coat mix(grey;brown;.3)-6  belly mix(grey;brown;.3)-6  legs grey-14  horn grey-10  shank 70
+  neck 28,-16,34 44,-54,15 54,-98,13
+  mark base: oval 20,20 black+8 at 36,-24 on neck
+  wing: leaf 66,36 mix(grey;brown;.3)+4 at 20,-14 turn 172 blunt
+  head coat grey+6
+  head.beak len 20 deep 8
+
+roadrunner : songbird "Greater roadrunner"
+  @note running
+  @3d creatures/birds/roadrunner
+  coat tan+4  belly cream  breast tan+24  legs slate+34  wings brown-24  horn slate-14  tilt 8  shank 32
+  neck tan+14
+  neck 26,-14,34 46,-34,24
+  mark streaks brown-34 30 8 on skin
+  head r 14
+    mark skin: line -8,1 2,0 sky 4 on skull
+    mark skin2: line -14,2 -8,1 red 4 on skull
+  head.crest: crest-point len 18 plume brown-14
+  head.beak len 32 deep 8 drop 4
+  leg-near turn 24
+  leg-far turn -34
+  wing.coverts
+    mark flecks: streaks cream 18 8
+  lift 30
+  tail coat brown-34 tip white len 70 w 15
+
+robin : songbird "European robin"
+  @3d creatures/birds/robin
+  coat mix(olive;brown;.5)+6  belly white  breast orange-6  bib orange-6  horn brown-30  legs brown  fat 1.16
+  head r 18
+    mark face: blob 0,-14 24,-18 24,24 -8,24 -6,4 orange-6 on skull
+  mark edge: line 14,-44 14,-22 24,0 slate+36 5 on skin
+  head.beak len 13 deep 6
+  wing wings olive-24 tips brown-24
+  tail coat brown-20 len 42
+
+rockhopper-penguin : upright-bird "Southern rockhopper penguin"
+  @3d creatures/birds/rockhopper-penguin
+  @stand no
+  coat black+4  wings slate-34  legs pink  shank 8
+  head r 18 iris red
+  head.beak: beak-cone len 18 deep 12 horn orange-20
+  head.spike: leaf 13,5 black x 5 at -8+i*4,-13 turn 222+i*10 behind
+  head.brow: limb 15,-4,3 4,-11,6 -8,-9,5 yellow
+  head.crest: leaf 44-i*5,5 yellow x 4 at -4,-9 turn 194-i*16 bend -.1 thick 1.2
+  perch: boulder under tail
+
+roller : percher "European roller"
+  @3d creatures/birds/roller
+  coat turquoise+10  belly turquoise+20  horn black  legs tan
+  back: leaf 52,20 caramel blunt at trunk.shoulder by 4,-4 turn 152
+  head r 18
+    mark line: line 18,0 -6,0 slate-10 2.6 on skull
+  head.beak len 22 deep 11 drop 3
+  wing wings sky-6 tips indigo-6
+  tail coat blue
+
+rooster : fowl "Rooster"
+  @3d creatures/birds/rooster
+  coat crimson-24  belly black  legs yellow-10  shank 28  tilt 32  wings mahogany-10
+  neck 26,-18,46 44,-54,22
+  neck orange+4
+  mark hackle: streaks amber+20 24 10 on neck
+  head coat orange+4
+    mark face: oval 8,9 red at 9,0 on skull
+    mark lobe: oval 4,5 white at -4,6 on skull
+  head.crest high 15
+  head.wattle size 1.4
+  saddle: leaf 32,8 orange x 5 at -26+i*4,-14+i*4 turn 150-i*8
+  wing tips green-50
+  lift 58
+  tail: tail-sickle coat green-50 size 1.35
+
+saddle-billed-stork : wader "Saddle-billed stork"
+  @3d creatures/birds/saddle-billed-stork
+  coat white  belly white  wings black  legs black+6  horn red  shank 84  tilt 18
+  neck black
+  neck 28,-14,26 46,-42,13 56,-80,12
+  head coat black
+  head.eye: eye-wide 2.8 yellow
+  head.beak: beak-dagger len 52 deep 11
+    mark band: box 12,40 black at 16,0 on upper
+    saddle: blob -3,-6! 6,-10 14,-3! yellow
+  leg-near.foot legs pink
+  leg-near
+    knee: oval 4.6 pink at -3,38
+  wing tips black+10 len 78
+  wing.quills
+    mark edge: line -20,14 -78,8 white 5
+  tail coat black
+
+sage-grouse : fowl "Greater sage-grouse"
+  @note the cock displaying at the lek
+  @3d creatures/birds/sage-grouse
+  coat brown+4  belly black  legs brown  horn black  tilt 50  shank 22  fat 1.1  wings brown+10
+  neck 22,-26,50 26,-56,32
+  neck brown-20
+  chest: oval 27,33 white scallop 2,22 at 36,-14
+    mark sac: oval 7,9 yellow at 9,-14+i*24 x 2 edge olive
+  head coat brown-24
+  head.crest: oval 8,4.5 yellow at 4,-10
+  head.wattle: none
+  head.plume: line 0,0 -14,-10+i*5 black 1.6 x 4 at -8,-10
+  wing.coverts
+    mark flecks: spots cream 6 1.8
+  lift 146
+  tail: tail-lifted coat brown-24 spread 120 n 13 w 11
+    feather blunt no fat .4
+
+secretary-bird : raptor "Secretary bird"
+  @note striding through the grass
+  @3d creatures/birds/secretary-bird
+  @stand
+  coat silver_grey  belly silver_grey+20  tilt 14  shank 70  legs flesh+8  horn slate+20  wings silver_grey-8
+  neck 26,-14,32 44,-36,22
+  head r 13
+    mark face: oval 10,9 orange at 8,1 on skull
+  head.crest: leaf 34,7 black x 6 at -6,-6 turn 150+i*13 behind
+  leg-near turn 14
+    stocking: limb 0,-4,16 -3,34,7 black over shank
+  leg-far turn -20
+    stocking: limb 0,-4,16 -3,34,7 black over shank
+  leg-near.foot: foot-toes
+  leg-far.foot: foot-toes
+  wing wings silver_grey-8 tips black len 70
+  tail len 80 tip black
+  no perch
+
+shoebill : wader "Shoebill"
+  @3d creatures/birds/shoebill
+  coat slate+22  belly slate+30  legs slate-30  horn tan+14  tilt 30  shank 58  wings slate+14
+  neck 26,-20,34 40,-48,24
+  head r 16
+  head.eye: eye-wide 3.6 lemon
+  head.crest: leaf 14,8 slate+22 at -12,-8 turn 206
+  head.beak: beak-hook len 46 deep 32 cere tan+14 turn 14
+    mark blotch: speckle grey-20 9 2.4 on upper
+  tail len 34 w 18
+
+shrike : finch "Red-backed shrike"
+  @3d creatures/birds/shrike
+  coat rust-6  belly pink+44  breast pink+40  bib white  mask black  legs black  horn black
+  neck grey+10
+  head coat grey+12
+  head.beak: beak-hook len 15 deep 12 horn black cere black
+  wing wings rust-10 tips brown-34
+  tail coat black tip white
+  perch: branch
+    thorn: leaf 9,4 wood x 5 at -44+i*22,5 turn -70 behind
+
+sparrow : songbird "House sparrow"
+  @3d creatures/birds/sparrow
+  coat brown+16  belly grey+34  breast grey+20  bib black  cap grey-4  horn slate-24  legs flesh+8
+  mark nape: line 20,-52 20,-34 26,-24 rust-12 12 on skin
+  mark back: streaks black 14 9 2.4 on trunk
+  head coat grey+30
+    mark stripe: line 6,-4 -18,2 rust-12 8 on skull
+    mark lores: line 18,3 7,1 black 4 on skull
+  head.beak: beak-cone len 14 deep 12
+  wing wings rust-8 bar white tips brown-16
+  wing.coverts
+    mark streaks black 14 8 2.2
+  tail coat brown-16
+
+spoonbill : wader "Eurasian spoonbill"
+  @3d creatures/birds/spoonbill
+  coat white  belly white  wings white  legs black+4  horn black+6  shank 60  tilt 18
+  neck 28,-14,24 44,-38,15 50,-64,14
+  mark wash: oval 14,8 amber+34 at 42,-26 on neck
+  head.crest: leaf 34,4 white x 5 at -4,-6 turn 150+i*13 thick 1.2
+  head.beak: limb 0,0,9 28,6,6 40,9,8 50,12,17 horn turn 10
+    mark tip: oval 7,9 yellow at 56,13
+  wing tips ivory
+
+starling : songbird "Common starling"
+  @3d creatures/birds/starling
+  coat black+4  belly violet-50  breast violet-40  legs flesh+8  horn yellow-6  tilt 38
+  neck violet-40
+  mark gloss: oval 30,9 green-50 at -4,-22 on trunk
+  mark specks: speckle cream 44 1.7 on skin
+  head.beak: beak-dagger len 24 deep 8
+  wing wings black+8
+  wing.coverts
+    mark edges: plume-edges tan 5 5
+  tail len 34
+
+stork : wader "White stork"
+  @3d creatures/birds/stork
+  coat white  belly white  wings white  horn red  legs red  shank 78  tilt 14
+  neck 28,-14,26 48,-38,15 54,-70,13
+  head.beak: beak-dagger len 48 deep 9
+  wing tips black len 80
+  tail coat white
+
+swallow : percher "Barn swallow"
+  @3d creatures/birds/swallow
+  coat navy-10  belly cream  legs brown-20  horn black  tilt 26  shank 7
+  mark band: line 24,-20 38,-10 56,-14 navy-10 9 on skin
+  head r 14
+    mark face: blob 6,-18! 24,-14 24,20 2,18 6,2 brick on skull
+  mark throat: oval 10,7 brick at neck.tip by 9,15 on skin
+  head.beak: beak-cone len 8 deep 6
+  wing wings navy-6 tips navy-30 len 92 deep 22
+  tail: tail-fork coat navy-20 len 92 w 6 spread 16
+
+swan : bird-afloat "Mute swan"
+  @note afloat
+  @3d creatures/birds/swan
+  coat white  belly white  wings white  horn orange-6
+  trunk 48,-10 24,-24 -20,-30 -60,-18 -44,14 0,26 40,20
+  neck 38,-4,26 50,-34,16 38,-68,14 48,-94,14
+  head r 12 turn 24
+    mark lores: blob 4,-6! 20,-8 20,8 8,2! black on skull
+  head.beak len 24
+  head.knob: oval 4.5 black at 13,-6
+  wing wings white tips white-5 len 86 deep 40 at trunk.shoulder by 0,-4 turn 6
+  tail coat white len 22
+
+swift : bird-gliding "Common swift"
+  @note in flight, seen from below: it hardly ever lands
+  @3d creatures/birds/swift
+  coat mix(brown;black;.75)  wings mix(brown;black;.8)  tips black  span 104  chord 30  sweep 54  horn black
+  mark chin: oval 7,5 grey+20 at 0,-56 on skull
+  beak size .4
+  tail: tail-fork coat mix(brown;black;.8) len 40 spread 26
+
+tawny-owl : owl-face "Tawny owl"
+  @note facing us, as owls are known
+  @3d creatures/birds/tawny-owl
+  coat caramel-24  belly tan+16  face tan+10  iris black
+  body 0,-134 32,-128 46,-104 48,-60 32,-16 0,-8
+  eye: eye 7.6 black at 14,-104 mirror
+  brow: line 4,-108 9,-124 24,-128 cream 4 mirror
+  mark flecks: streaks brown-30 32 8 on body
+  mark streak: leaf 13,4.4 brown-20 x 15 at -18+mod(i;5)*9,-80+floor(i/5)*20 turn 90 on belly
+  wing caramel-34
+    mark dot: oval 2.8 cream x 4 at 36-i*.6,-82+i*11
+  perch: twig-leafy at 0,-7
+
+tern : waterfowl "Common tern"
+  @3d creatures/birds/tern
+  coat silver_grey+24  belly white  legs red  shank 9  tilt 10  wings silver_grey+4  cap black
+  neck 26,-10,32 42,-24,22
+  neck white
+  head coat white r 13
+  head.beak: beak-dagger len 27 deep 7 horn red
+    tip: blob 19,-1.4! 28,1! 19,2.6! black
+  wing tips grey-10 len 94 deep 21
+  tail: tail-fork coat white len 74 w 8 spread 18
+  @stand no
+  perch: post-seat
+
+terror-bird : ratite "Terror bird"
+  @note Phorusrhacos, extinct: reconstruction
+  @3d creatures/birds/terror-bird
+  coat mix(grey;brown;.5)-8  belly mix(grey;tan;.6)+8  horn beige  legs taupe-6  shank 60
+  trunk 40,-26 10,-40 -30,-34 -58,-14 -40,18 0,32 34,20
+  neck 26,-20,48 46,-54,30 50,-88,30
+  mark flecks: streaks coat-22 40 9 2 on trunk
+  mark neck-flecks: streaks coat-22 14 8 2 on neck
+  mark brow-plume: line 30,-106 46,-112 62,-104 coat-24 5 on skin
+  head r 20
+  head.eye: eye-wide 4.6 amber ring grey-40 at 7,-5
+  head.beak: group at 15,2
+    lower: blob -3,6! 26,8 40,11 28,17 -3,16! horn-16
+    upper: blob -4,-17! 20,-20 46,-12 56,8 52,24! 44,10 24,7 -4,7! horn
+      mark ridge: line -4,-9 24,-12 44,-3 horn+20 3
+    nostril: oval 3.4,1.8 horn-50 edge none at 9,-7
+  leg-near w 11
+  leg-near.foot: foot-talon legs taupe-6 size 1.7
+  leg-far w 11
+  leg-far.foot: foot-talon legs taupe-6 size 1.7
+  wing: wing wings coat-12 tips coat-24 at trunk.shoulder by -8,4 len 48 deep 28
+  tail: bird-tail len 32 w 20 spread 30 at trunk.rump turn lift behind
+
+thrush : songbird "Song thrush"
+  @3d creatures/birds/thrush
+  coat brown+12  belly cream  breast tan+34  bib cream  legs flesh+8  horn brown-10
+  mark spots: poly 0,-3.4 3,3 -3,3 brown-34 x 18 at 48-mod(i;6)*10-odd(floor(i/6))*5,-14+floor(i/6)*11+mod(i;6)*2 on skin
+  head
+    mark cheek: oval 6,5 cream at 8,8 on skull
+  head.beak len 17 deep 7
+  wing bar tan+20 broad 3
+  tail coat brown+4
+
+tit : finch "Great tit"
+  @3d creatures/birds/tit
+  coat olive+10  belly yellow  breast yellow  cheek white  cap black  horn black  legs slate+10  wings slate+16
+  neck olive+10
+  mark stripe: limb 42,-28,15 37,-8,12 14,16,8 black on skin
+  head coat black r 18
+    mark cheek: oval 12,8 white at -3,5 on skull
+  head.beak len 11 deep 7
+  wing bar white tips slate
+  tail coat slate+14 len 54
+
+toucan : percher "Keel-billed toucan"
+  @3d creatures/birds/toucan
+  coat black+4  belly black+8  bib yellow  vent red  legs sky-30  tilt 62  shank 12
+  neck 20,-28,44 24,-52,36
+  mark chest: blob 14,-54! 48,-54 48,-14 26,-14 6,-32 yellow on skin
+  mark rim: line 4,-24 26,-14 50,-22 red 5 on skin
+  head r 20 coat black+4
+    mark face: blob 2,14 0,-4 10,-10 30,-14 30,26 yellow on skull
+    mark patch: oval 10,10 lime+10 at 9,-4 on skull
+  head.eye: eye 4 at 8,-5
+  head.beak: group at 15,0 size 1.1
+    lower: blob -2,4! 40,5 64,6 54,16 26,18 -2,15! sky-14
+    upper: blob -4,-17! 22,-23 54,-19 74,-4 74,12! 62,5 30,6 -4,6! lime-4
+      mark flame: leaf 56,19 orange at 2,-5 blunt fat .55
+      mark tip: box 30,60 red at 79,0 turn 12
+  wing len 78 deep 34 wings black+16 tips black
+  tail coat black+4 len 64 w 20
+  perch: branch
+    twig-leaf: leaf 22,11 leaf at 52,2 turn 40
+
+tropicbird : bird-gliding "Red-billed tropicbird"
+  @note in flight, seen from below: they only come ashore to nest
+  @3d creatures/birds/tropicbird
+  coat white  tips black  span 122  chord 30  sweep 26  horn red
+  mark bars: line -9,-20+i*7 9,-20+i*7 black 1.8 x 6 on body
+  mark mask: line 5,-46 8,-54 black 3 mirror on skull
+  tail len 30
+  wing
+    mark bars: line 16,-22+i*7 46,-25+i*7 black 1.8 x 3
+  streamer: limb 0,0,5 2,60,4 6,130,1 white x 2 at -3+i*6,50 turn 6-i*12 behind
+
+turaco : percher "Green turaco"
+  @3d creatures/birds/turaco
+  coat green  belly green-14  tilt 44  horn orange-20  legs slate-20
+  neck 24,-22,40 32,-46,32
+  head r 16
+    mark line: line 18,4 6,6 -8,4 white 2.6 on skull
+  head.crest: blob 13,3! 14,-22 6,-36 -10,-34 -17,-12 -14,3! green behind
+    mark tip: blob 14,-24 8,-34 -10,-32 -16,-46 20,-46 white
+  head.eye: eye 3.2 at 6,-3 ring red
+  head.beak: beak-cone len 12 deep 11
+  wing wings teal-30 tips crimson
+  tail coat teal-40 len 80 w 18
+
+turkey : fowl "Wild turkey"
+  @note the gobbler displaying, the tail fanned
+  @3d creatures/birds/turkey
+  coat brown-20  belly brown-10  legs flesh+8  horn beige  tilt 22  fat 1.36  shank 24
+  neck 30,-24,44 46,-50,14
+  mark edges: plume-edges bronze 9 8 on trunk
+  neck red-4
+  head coat sky-8 r 11
+  head.crest: none
+  head.beak len 11 deep 8
+  head.wattle size 1.5
+  snood: limb 0,0,4 9,4,5 9,18,5 red at 54,-54
+  beard: leaf 34,6 black at 46,-4 turn 82
+  wing wings brown-24 tips brown-34
+  wing.quills
+    mark bars: stripes white 12 .3
+  lift 118
+  tail: tail-lifted coat brown-14 tip tan+14 spread 160 n 12 len 86 w 28
+    feather
+      mark band: box 7,60 black at 0-48,0
+
+umbrellabird : percher "Amazonian umbrellabird"
+  @3d creatures/birds/umbrellabird
+  coat black  belly black+4  wings black+7  horn slate-20  legs black+10
+  head.eye: eye-wide 3 white
+  head.crest: blob -20,2! -17,-20 8,-31 36,-21 49,10! 32,-1 8,-7! black+7 shaggy 3,26
+  wattle: limb 0,0,6 4,30,8 4,66,11 black at 48,-14
+  tail len 62 w 18
+
+vulture : raptor "Griffon vulture"
+  @3d creatures/birds/vulture
+  coat tan  belly tan+8  wings tan-6  legs grey  horn beige-10  tilt 40
+  neck ivory
+  neck 30,-24,22 48,-46,17 62,-52,17
+  mark streak: streaks tan+30 18 12 on trunk
+  ruff: neck-ruff ivory h 11 at 32,-28 turn 30
+  head coat ivory r 13 turn 14
+  head.beak cere slate-14 len 20
+  wing wings tan-6 tips brown-30 len 90
+  tail coat brown-34 len 46
+  perch: boulder under tail
+
+vulturine-guineafowl : guineafowl "Vulturine guineafowl"
+  @3d creatures/birds/vulturine-guineafowl
+  coat black+4  belly blue  wings black+8  shank 34  legs slate-30  fat 1.1  horn grey
+  neck black
+  neck 28,-18,36 46,-50,17 50,-76,12
+  mark hackle: line 0,0 22,18 blue x 7 wide 3 at 14+i*5,-62+i*8 on skin
+  mark hackle2: line 0,0 22,18 white x 7 wide 2 at 12+i*5,-58+i*8 on skin
+  head coat slate+30
+    mark nape: oval 8,6 rust-10 at -9,3 on skull
+  head.eye: eye 2.8 at 4,-2 ring red
+  head.crest: none
+  head.wattle: none
+  tail len 70 w 13
+
+wagtail : songbird "White wagtail"
+  @3d creatures/birds/wagtail
+  coat grey+10  belly white  bib black  cap black  horn black  legs black  tilt 14
+  neck white
+  mark nape: line 18,-46 18,-32 black 14 on skin
+  mark breast-band: oval 14,10 black at 42,-18 on skin
+  head coat white r 14
+  head.beak len 13 deep 6
+  wing wings black bar white tips black+8
+  wing.quills
+    mark edge: line -10,8 -60,8 white 3
+  lift 22
+  tail coat black len 82 w 11
+
+wallcreeper : songbird "Wallcreeper"
+  @note on a cliff face, flicking open a wing
+  @3d creatures/birds/wallcreeper
+  @stand no
+  turn -48
+  coat grey  belly grey-14  bib black  horn black  legs black
+  neck 26,-12,36 46,-22,25
+  head r 13
+  head.beak: beak-curved len 34 deep 5 drop 8
+  wing: wing-raised wings crimson tips black at 14,-8 turn 236 len 96 w 58
+    mark dot: oval 4.5 white x 2 at 72,-8+i*18 on vane
+  tail len 30 tip white
+  cliff: poly -30,-96 44,-90 50,90 -6,96 -20,50 -6,10 -26,-40 stone-20 round 8 at 66,24 turn 48 behind
+
+woodcock : wader "Eurasian woodcock"
+  @3d creatures/birds/woodcock
+  coat tan-14  belly tan+20  legs flesh+8  horn brown+20  shank 16  fat 1.2  tilt 16
+  neck 26,-14,48 42,-30,32
+  mark flank: bands brown 12 .16 on trunk.belly
+  mark flecks: streaks brown-30 22 10 2.6 on trunk
+  head r 17 coat tan
+    mark bars: line -4-i*6,-20 -6-i*6,-6 brown-30 3.4 x 3 on skull
+  head.eye: eye 4 at 1,-5
+  head.beak: beak len 52 deep 7 drop 2
+  wing wings rust-16 tips brown-20
+  wing.coverts
+    mark flecks: plume-edges black 5 5
+  tail coat brown-24 len 24
+
+woodpecker : songbird "Great spotted woodpecker"
+  @note clinging to a tree trunk, propped on its tail
+  @3d creatures/birds/woodpecker
+  @stand no
+  tilt 72  coat black  belly cream  vent red  horn slate-10  legs slate
+  neck white
+  neck 20,-28,36 24,-50,30
+  mark nape: line 6,-62 4,-44 8,-24 black 14 on skin
+  mark moustache: line 36,-44 24,-34 10,-32 black 6 on skin
+  head r 17 cap black
+    mark nape: oval 7,8 red at -17,-3 on skull
+  head coat white
+  head.beak: beak-dagger len 25 deep 10
+  wing wings black tips black
+  wing.quills
+    mark dot: spots white 5 2.2
+  shoulder: oval 13,6.5 white at trunk.shoulder by -2,16 turn 98
+  leg-near turn -56 shank 20
+  leg-far turn -76 shank 20
+  leg-near.foot: foot-talon legs slate
+  leg-far.foot: foot-talon legs slate
+  tail coat black len 52
+  tree: bark-wall at 47,-10 behind
+
+wren : songbird "Wren"
+  @3d creatures/birds/wren
+  coat brown+10  belly tan+20  brow cream  legs flesh+8  horn brown-14  fat 1.2  shank 10
+  mark bars: bands brown-24 13 .2 on trunk
+  head r 17
+  head.beak: beak len 17 deep 6 drop 3
+  wing.coverts
+    mark bars: stripes brown-30 9 .3
+  lift 104
+  tail len 34 w 14 bars brown-30
+  @stand no
+  log: box 128,30 bark round 5 at leg-near.foot by -4,17
+    mark moss: oval 26,6 moss x 2 at -26+i*56,-16
+    mark grain: line -50,0 50,2 bark-20 2
+
+zebra-finch : finch "Zebra finch"
+  @3d creatures/birds/zebra-finch
+  coat grey-4  belly white  legs orange  horn red  cheek orange
+  neck grey+6
+  mark bars: bands black 11 .4 on neck
+  mark band: line 34,-14 54,-8 black 6 on skin
+  mark flank: oval 26,7 rust-4 at -6,14 on trunk
+    speck: speckle white 9 1.8
+  head r 18 coat grey+6
+    mark tear: line 11,-1 11,14 black 2.6 on skull
+    mark tear2: line 14.5,-1 14.5,14 white 3 on skull
+  wing wings grey-12
+  tail coat black bars white len 40

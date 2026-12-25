@@ -1,0 +1,92 @@
+{
+ "name": "Ziggurat of Ur",
+ "building": "architecture/ur",
+ "_about": "The Ziggurat of Ur today (written by tools/archgen/ur.py): warm ochre baked brick of the restored casing, its recesses a shade darker, dark weeper holes, the darker rough mud brick of the upper stages and the excavated walls, the dusty plain.",
+ "stone": {
+  "color": "#c69a5e",
+  "accent": "#b2864c",
+  "pat": "ashlar"
+ },
+ "rules": [
+  {
+   "parts": [
+    "ground"
+   ],
+   "pattern": "stone/sand",
+   "palette": "dust",
+   "_about": "the dusty plain of the tell"
+  },
+  {
+   "parts": [
+    "weeper holes +z",
+    "weeper holes -z",
+    "weeper holes +x",
+    "weeper holes -x"
+   ],
+   "color": "#2a211a",
+   "accent": "#1f1813",
+   "_about": "the weeper holes' dark slots"
+  },
+  {
+   "parts": [
+    "rubble",
+    "stage 2",
+    "gatehouse stubs",
+    "buttresses 2 +z",
+    "buttresses 2 -z",
+    "buttresses 2 +x",
+    "buttresses 2 -x"
+   ],
+   "pattern": "stone/rubble",
+   "palette": "ur-mudbrick",
+   "scale": 0.8,
+   "_about": "the unrestored upper stages and the gatehouse: darker, rougher crude mud brick in uneven courses"
+  },
+  {
+   "parts": [
+    "spoil heap 1",
+    "spoil heap 2",
+    "spoil heap 3"
+   ],
+   "pattern": "stone/rock face",
+   "palette": "mudbrick",
+   "_about": "the spoil heaps' dumped earth"
+  },
+  {
+   "parts": [
+    "terrace walls",
+    "gipar walls",
+    "enunmah walls",
+    "ehursag walls",
+    "ruins walls",
+    "cemetery walls",
+    "mausolea"
+   ],
+   "pattern": "stone/brick",
+   "palette": "mudbrick",
+   "scale": 1.3,
+   "_about": "the excavated walls' worn mud brick"
+  },
+  {
+   "surface": "floor",
+   "pattern": "stone/brick",
+   "palette": "ur-ochre",
+   "scale": 0.8,
+   "_about": "the terraces' and stairs' paving of Ur III bricks (~30 cm)"
+  },
+  {
+   "parts": [
+    "stage 1"
+   ],
+   "pattern": "stone/brick",
+   "palette": "ur-ochre-shade",
+   "_about": "the recessed panels between the buttresses, a shade darker (in shadow from the buttresses)"
+  },
+  {
+   "pattern": "stone/brick",
+   "palette": "ur-ochre",
+   "scale": 1.0,
+   "_about": "the restored baked-brick casing, warm ochre; Ur-Nammu's bricks were near 30 cm"
+  }
+ ]
+}

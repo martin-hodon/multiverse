@@ -1,0 +1,248 @@
+# FOOD AND DRINK. Dishes are seen from a little above: a plate is a flat oval, a bowl or a glass shows its opening.
+#
+#   lentils : pile "Lentils"          a heap of one thing: `of` names its kind, `rows` how high
+#     of bit-lentil
+#   soup : bowl-served "Soup"         fill tomato        what is in the bowl; more parts lie on it
+#   whisky : glass "Whisky"           drink amber full 30
+#   vinegar : bottle "Vinegar"        glass, drink, label, words
+#   beef : meat-cut "Beef"            lean, fat
+#
+# The middle of what is served is the origin: y 0 is the surface of the food.
+
+# ---- what it is served on
+plate : group                                        # 200 wide; the food goes on it from y -6 up
+  with china porcelain, band none
+  rim: oval 100,44 china
+    mark band: ring 95,89 band size 1,.44 edge none if band
+    mark foot: blob -110,20 0,40 110,10 110,60 -110,60 china-10
+  well: oval 70,28 china-5 at 0,-2 thick 1.6
+bowl-served : group                                  # 150 wide, `fill` its content
+  with china porcelain, fill tomato, band none
+  body: blob 74,0! 66,30 40,56 26,62! both china shaded
+    mark band: box 200,6 band at 0,16 if band
+  foot: box 54,8 china-8 round 3 at 0,62
+  rim: oval 75,24 china+4
+  content: oval 66,18 fill at 0,3 thick 1.6
+pot-small : group                                    # a round little pot, a dip bowl, 90 wide
+  with china porcelain, fill amber
+  body: blob 45,0! 42,26 26,36! both china shaded
+  rim: oval 45,14 china+4
+  content: oval 38,9.5 fill at 0,2 thick 1.4
+board-wood : group                                   # a chopping board from a little above
+  with wood oak
+  top: poly -96,28 -70,-26 70,-26 96,28 wood+10 round 6
+    mark grain wood-6 4
+  edge: poly -96,28 96,28 94,40 -94,40 wood-10 round 4
+fork-flat : group                                    # lying: its handle's end at the origin, the tines up
+  with metal silver
+  handle: limb 0,0,7 0,-40,5 0,-54,6 metal
+  head: blob 10.5,-78! 10,-66 5,-54 0,-52 both metal
+  tine: limb (i-1.5)*5.4,-74,3.8 (i-1.5)*5.4,-100,2.6 metal x 4
+knife-flat : group
+  with metal silver
+  handle: limb 0,0,8 0,-44,7 metal-6
+  blade: blob -4,-44! -5,-70 -4,-98 3,-104 5,-90 5,-44! metal+6
+spoon-flat : group
+  with metal silver
+  handle: limb 0,0,7 0,-40,4.6 0,-64,5 metal
+  bowl: oval 11,16 metal at 0,-80
+    mark hollow: oval 7,11 metal-12 at 0,1
+steam : group                                        # over something hot
+  with color grey+34
+  line 0,0 6,-9 0,-18 6,-28 color 3 x 3 at -22+i*22,0
+
+# ---- glasses: standing on the origin, `full` how full (of 100)
+glass : group                                        # a tumbler
+  with drink water, full 60, high 90, top 34, foot 27, pane glass+20
+  wall: poly top,0-high foot,0 both pane round 3 fade .9
+    mark drink: box 120,high*1 drink at 0,high*(.5-full/100)
+    mark surface: oval top*.96,5 drink+18 at 0,0-high*full/100
+    mark shine: box 5,high*.7 white at -top*.62,-high*.5 fade .25 turn -3
+  rim: oval top,6 none edge pane-34 at 0,0-high thick 1.8
+glass-wine : group                                   # a bowl on a stem
+  with drink wine, full 50, pane glass+20, w 34, deep 60, stem 46
+  foot: oval w*.86,7 pane at 0,-4
+  stem: limb 0,-6,6 0,0-stem,5 pane
+  bowl: blob 0,0-stem w*.7,-stem-deep*.2 w,-stem-deep*.6 w*.82,-stem-deep! both pane
+    mark drink: box 120,deep drink at 0,-stem+deep*(.5-full/100)
+    mark surface: oval w*1.1,4.6 drink+18 at 0,-stem-deep*full/100
+    mark shine: leaf 26,7 white at -w*.55,-stem-deep*.35 turn -96 fade .25
+glass-flute : glass-wine
+  w 19  deep 86  full 74
+  mark bubble: oval 1.8 white x 9 at (mod(i*5;4)-1.5)*6,-stem-14-i*6 on bowl
+glass-cocktail : group                               # a wide triangle on a stem
+  with drink orange, pane glass+20
+  foot: oval 28,6 pane at 0,-4
+  stem: limb 0,-6,5 0,-54,5 pane
+  bowl: poly 0,-54 46,-108 both pane
+    mark drink: box 120,40 drink at 0,-76
+    mark surface: oval 44,4 drink+18 at 0,-96
+cup : group                                          # a cup with a handle, its opening to be seen; 80 wide
+  with china porcelain, drink coffee, high 56, w 38
+  handle: ring 20,12 china at w+4,-high*.52 size .8,1
+  body: blob w,0-high! w*.96,-high*.3 w*.72,0! both china shaded
+  rim: oval w,11 china+4 at 0,0-high
+  drink: oval w*.84,7.6 drink at 0,1.4-high thick 1.4
+saucer : group
+  with china porcelain
+  oval 62,14 china at 0,2
+  oval 36,7 china-7 at 0,-1 thick 1.4
+
+# ---- bottles, jars, tubs: standing on the origin
+bottle : group                                       # 170 high
+  with glass bottle, label cream, cap red, w 27, script black, wrote " "
+  body: blob 9,-160! 9.5,-128 w*.9,-108 w,-90 w,-10 w*.92,0! both glass shaded
+    mark drink: blob 7,-120 w-3,-86 w-3,-6 0,-3 both drink if drink
+  cap: box 22,16 cap round 2 at 0,-160
+  label: box w*1.9,46 label round 2 at 0,-50
+  say: text wrote 13 script bold at 0,-50 if words_on
+  shine: line 0-w*.7,-92 0-w*.72,-22 glass+50 3.4 fade .49
+  with drink none, words_on 0
+jar : group                                          # a preserving jar: 84 wide, 110 high, its `fill` seen
+  with fill red, lid brass, pane glass
+  body: blob 30,-100! 40,-90 41,-10 34,0! both pane
+    mark fill: box 200,86 fill at 0,-36
+    mark shine: box 6,70 white at -28,-48 fade .25
+  neck: box 64,8 pane+20 at 0,-102
+  lid: box 72,16 lid round 3 at 0,-111
+    mark rib: line -34+i*8,-120 -34+i*8,-100 lid-16 1.4 x 9
+tub : group                                          # a plastic or paper pot: yoghurt, cream cheese
+  with color white, fill milk, w 46, high 60
+  body: blob w,0-high! w*.84,-5 w*.72,w*.05 w*.35,w*.12 0,w*.13 both color shaded
+  rim: oval w+2,11 color+4 at 0,0-high
+  content: oval w-5,7 fill at 0,1.5-high thick 1.4
+packet : group                                       # a small paper box or bag with a flat front
+  with color paper, band red, w 80, high 110, deep 16   # deep: how far it goes back
+  side: poly w/2,0 w/2+deep,-deep*.62 w/2+deep,-high-deep*.38 w/2,0-high color-16
+  lid: poly 0-w/2,0-high deep-w/2,-high-deep*.38 w/2+deep,-high-deep*.38 w/2,0-high color+8
+  front: box w,high color at 0,0-high/2
+    mark band: box w*1.2,high*.24 band at 0,-high*.36
+
+# ---- a heap of one thing
+pile : group                                         # `rows` high, each row one shorter; dx, dy apart
+  with of bit-round, rows 5, dx 24, dy 15, wild 24
+  row: group x rows at 0,0-i*dy
+    piece: of x rows+2-i at (i-(n-1)/2)*dx+rnd(i+n*3)*6-3,rnd(i*3+n)*5 turn (rnd(i*7+n)-.5)*wild*2
+bit-round : group                                    # pea, peppercorn, chickpea ...
+  with color green, r 13
+  oval r color shaded shine
+bit-lentil : group
+  with color olive+10
+  oval 17,9 color shaded
+    mark rim: line -13,3 0,6 13,3 color-16 1.5
+bit-bean : group                                     # a kidney; with its eye
+  with color crimson-20
+  body: blob -24,2 -16,-11 4,-13 22,-6 22,7 8,12 0,7 -12,12 color shaded shine
+  eye: oval 4,2 color+60 at 1,6 thick 1
+bit-corn : group                                     # a grain: wheat, barley, malt
+  with color straw
+  body: leaf 34,17 color at -17,0 blunt fat .5 shaded
+  cleft: line -11,0 12,0 color-24 1.8
+
+# ---- bread and pastry
+slice : group                                        # a slice of a tin loaf, 120 wide
+  with crumb crumb, crust crust
+  edge: blob -58,-34 -34,-56 0,-49 34,-56 58,-34 49,-10! 49,52! -49,52! -49,-10! crust
+    mark face: blob -49,-32 -30,-47 0,-40 30,-47 49,-32 41,-8! 41,44! -41,44! -41,-8! crumb
+    mark pore: oval 2.6,2 crumb-12 x 16 at -34+rnd(i)*68,-34+rnd(i+20)*70
+loaf-round : group                                   # a round or long loaf, 180 wide
+  with crust crust, w 90, high 68
+  body: blob 0,-high*1.06 w*.5,-high w*.95,-high*.5 w,-high*.1 w*.86,0 0,1 both crust shaded
+    mark base: blob -w*1.1,-high*.2 0,-high*.12 w*1.1,-high*.2 w*1.1,high -w*1.1,high crust-14
+    mark sheen: oval w*.4,high*.12 crust+22 at -w*.3,-high*.86 turn -10
+    mark cut: leaf 44,12 crust+34 x 4 at -w*.7+i*w*.42,-high*.36 turn -58
+    mark flour: speckle white 24 1.6
+dumpling : group                                     # a round one with its shade
+  with color dough, r 26
+  oval r,r*.88 color shaded
+    mark light: oval r*.4,r*.2 color+30 at -r*.3,-r*.4 turn -20
+
+# ---- meat
+meat-cut : group                                     # a slab with its rim of fat, 160 wide
+  with lean meat, fat fat, rib 0
+  thick: blob -78,18 -70,-22 -30,-46 20,-44 70,-26 82,10 54,42 0,48 -50,44 lean-18 at 0,9
+  slab: blob -78,14 -70,-24 -30,-48 20,-46 70,-28 82,6 54,34 0,40 -50,36 fat
+    mark lean: blob -68,12 -60,-18 -26,-38 20,-36 60,-22 72,4 48,26 0,31 -46,28 lean
+    mark marble: line -46+i*19,-22+odd(i)*18 -34+i*19,-12+odd(i)*16 -28+i*19,-16+odd(i)*18 fat 2.4 x 6
+  bone: group at 34,-12 if rib
+    oval 14,11 bone
+    oval 7,5 bone-24 edge none
+sausage : group                                      # curved, tied at its ends; 160 long
+  with skin meat, bend 26, w 34
+  knot: leaf 13,8 skin-14 at -74,-2 turn 200
+  knot: leaf 13,8 skin-14 at 74,-2 turn -20
+  body: limb -72,0,w*.8 0,bend,w 72,0,w*.8 skin
+    mark light: line -56,2-w*.2 0,bend-w*.26 56,2-w*.2 skin+34 4
+
+# ---- at table: people behind a laid table, seen from the front; the dishes stand on `top`
+table-laid : group                                   # `w` half its width; its top's middle at the origin
+  with cloth white, w 100, high 70
+  front: blob 0-w,6! w,6! w*.98,high! w*.5,high-6 0,high -w*.5,high-6 -w*.98,high! cloth-4
+    mark fold: line -w*.7+i*w*.35,20 -w*.72+i*w*.36,high+10 cloth-16 2.4 x 5
+  top: poly 0-w,8 w,8 w*.9,-16 -w*.9,-16 cloth+8 round 3
+tray-round : group                                   # a waiter's silver tray on the raised hand
+  tray: oval 34,6 silver at 0,-6
+  thing: none at 0,-9
+loaf : group                                         # a long loaf in the hand
+  bread: limb 0,16,9 0,-14,15 0,-46,10 crust shaded
+  cut: line -4,0 4,-5 crumb 2.6 x 4 step 0,-11 at 0,0
+spoon-heap : group                                   # a spoon from its side with a heap of powder
+  with powder white
+  heap: blob -20,-2! -10,-15 4,-17 20,-2! powder
+  spoon: limb 20,-1,5 44,-6,4 74,-16,6 silver
+  bowl: sector 21 180 0 silver at 0,-3 size 1,.6
+tofu-cube : group
+  front: box 50,42 cream+20 round 3 at 0,8
+    mark pore: speckle cream-6 12 1.6
+  top: poly -25,-13 25,-13 42,-29 -8,-29 cream+34 round 2
+  side: poly 25,-13 42,-29 42,13 25,29 cream round 2
+meat-served : meat-cut                               # fried: brown, with grill marks
+  lean brown+6  fat brown+20
+  slab
+    mark grill: line -50+i*30,-50 -76+i*30,50 brown-18 6 x 6
+prawn-one : group
+  with color orange+24
+  feeler: line 34,-16 50,-36+i*12 74,-38+i*18 color-16 1.8 x 2
+  leg: line 4,-4 11,4 9,11 color-16 1.8 x 5 at -9+i*7,(i-2)*-2-2 turn 40-i*14
+  tail: leaf 19,11 color-10 x 3 at -4,25 turn -24+i*32
+  body: limb 38,-10,7 26,-17,23 6,-27,27 -17,-19,26 -26,2,20 -15,20,11 -3,26,7 color shaded
+    mark band: line 0,0 44,0 color-20 2 x 5 at 2,-2 turn 142+i*31
+    mark light: arc 30,24 70 205 color+26 2.6 at 2,-4
+  eye: eye 2.4 at 31,-20
+speckle-heap : group
+  with color brown
+  dot: oval 1.8 color x 18 at -46+rnd(i)*92,-8+rnd(i+9)*18 edge none
+maki-roll : group
+  side: box 34,20 forest-34 at 0,8 round 3
+  top: oval 17,10 forest-34 at 0,-2
+  rice: oval 14,7.6 white at 0,-2 edge none
+  fill: oval 5.4,3 red+10 at 0,-2 edge none
+salami-slice : group
+  oval 17,13 crimson-10
+    mark lean: oval 14,10 crimson+12
+    mark fat: speckle cream 14 1.8
+burger-half : group                                  # a filled roll
+  bottom: blob -44,12! 44,12! 38,26 -38,26 crust+6
+  salad: blob -48,8 0,2 48,8 30,16 -30,16 lime wavy 2,10
+  ham: box 84,6 pink round 3 at 0,3
+  top: blob -44,0! -38,-24 0,-34 38,-24 44,0! crust shaded
+    mark seed: leaf 6,4 cream x 5 at -24+i*12,-20-odd(i)*4 turn i*50 edge none
+glass-raised : group
+  glass: glass-wine size .55 at 0,12
+candy-one : group                                    # a wrapped sweet
+  with color teal
+  end: poly 18,0 42,-18 36,0 42,18 color+16 round 2 mirror
+  body: oval 24,18 color shaded shine
+    mark stripe: line -12+i*12,-24 -18+i*12,24 white 4 x 3
+tartlet : group                                      # a small cake in its paper case
+  with cream white
+  swirl: blob -27,0 -26,-14 -14,-20 -12,-30 0,-42 12,-30 14,-20 26,-14 27,0 cream shaded
+  cherry: oval 7 red at 0,-42 shine
+  case: poly 30,-4 20,28 both paper-8
+    mark fold: line (i-3)*8,-6 (i-3)*6,30 paper-24 2 x 7
+glass-tall : glass
+  high 124  top 33  foot 22
+rosemary-bit : group                                 # a twig of rosemary, 60 long
+  stem: line -30,6 30,-6 bark+20 2.6
+  needle: leaf 15,4 olive-10 x 8 at -26+i*7,5-i*1.4 turn -60 thick 1.1
+  needle: leaf 15,4 olive-10 x 8 at -26+i*7,5-i*1.4 turn 40 thick 1.1

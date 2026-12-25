@@ -493,7 +493,7 @@ export function createHeads(scene, { cap = 48, bank = ASSETS, lib = bank.get("it
     if (sh.missing) return null;
     if (sh.pending) return null;
     const painted = !f.stone || PAINTED.has(f.stone);   // (a living face, or a statue's painted: in its own colours)
-    const key = `${sh.key}|${painted ? (SH.skin ? "" : f.skin) + "|" + f.hair : ""}`;
+    const key = `${sh.key}|${painted ? (SH.skin ? "" : f.skin) + "|" + f.hair : ""}${f.mono ? "|mono" + f.mono : ""}`;
     if (kinds.has(key)) return kinds.get(key);
     // (a STATUE's head -- `stone`, its material: statues.js -- is carved: the stone's own material, not skin and hair; its
     //  hollows and its hair's locks cut in)
@@ -501,6 +501,8 @@ export function createHeads(scene, { cap = 48, bank = ASSETS, lib = bank.get("it
     const hs = bank.get("items/hair/" + f.style), curls = hs?.carve === "curls" || !!hs?.parts?.some((q) => q.carved?.carve === "curls");   // (its own, or what it is carved as: hair.js)
     const recolor = painted ? { [SKIN0]: f.skin, [HAIR0]: f.hair, [BROW0]: browOf(f.hair), [STUB0]: stubbleOf(SH.skin ?? f.skin, f.hair), [LIP0]: lipOf(SH.skin ?? f.skin) } : null;
     const geo = f.stone ? stoneFaceGeometry(sh.built, { curls, recolor }) : faceGeometry(sh.built, recolor);
+    // (`mono`: a statue of one colour throughout -- copper gone green, statues.js paint `all` -- its eyes and lips too)
+    if (f.mono != null) { const c = new THREE.Color(f.mono), col = geo.attributes.color.array; for (let i = 0; i < col.length; i += 3) { col[i] = c.r; col[i + 1] = c.g; col[i + 2] = c.b; } }
     const ig = indexedGeometry(geo, sh.built, true), k = { pool, shape: pool.add(ig), n: 0, far };   // (near and far INDEXED: 2026-11-25 -- the near pool held 1.9M vertices for 109 heads, 104 MB)
     // (both copied into the pool: their arrays let go now, not at V8's next full collection -- but not the shape's
     //  smoothed normals, kept for its other colourings; gpuonly.js drop, 2026-12-02)

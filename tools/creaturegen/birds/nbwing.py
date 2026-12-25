@@ -251,7 +251,7 @@ def aloft(d, sh, P, S, u, c, fold, W, size, up, step, Lf, tk=None, fold_bands=Tr
         feathers[feathers.index(q)] = q[:4] + (round(min(w, .3 * q[3]), 4),) + q[5:]
     # primary coverts: a band along the hand's leading edge
     ang = 90 - math.degrees(math.atan2(hs, zT - zW))   # (along the hand's swept-back leading edge)
-    band("pcov", NS["pcov"], zW - .02 * b, zW + .55 * (zT - zW), .16, .13, 3 * hL, ang)
+    band("pcov", NS["pcov"], zW - .02 * b, zW + .55 * (zT - zW), .24, .13, 3 * hL, ang)   # (x0f .16 -> .24, 2026-12-19: ahead of the primaries' roots with sky between -- pcovfix.py)
     # STRIPS: bars of a colour of their own laid across the spread wing (a band like the coverts', at x of the chord
     #  behind the leading edge, w its half-width): along the arm, or (hand) the hand's swept edge out to `to` of it
     SL = {}
@@ -379,6 +379,17 @@ TUCK = {   # (aloft, degrees about z added to the leg, the tarsus and the toes)
     "trail": dict(leg=-86, tars=0, foot=-90),      # (a stork's, a crane's: trailing straight back)
 }
 
+def flight_pitch(tilt):
+    """(2026-12-19) the body's turn aloft (skeleton.js FLIGHT pitch, degrees): a trunk drawn tipped up `tilt` degrees for
+       standing flies all but level -- a few degrees nose up kept; a trunk within 8 degrees of level is left as it is"""
+    return 0 if tilt is None or abs(tilt) <= 8 else -round(tilt - 4)
+
+def flight_beat(semispan):
+    """(2026-12-19) the stroke's depth (skeleton.js FLIGHT beat: the wing swings beat x .5 degrees each way of its mid
+       line): a small wing's +-25, a soaring one's shallower, +-15 from a semi-span of 1.2 m up"""
+    f = max(0.0, min(1.0, (semispan - .2) / 1.0))
+    return int(round(50 - 20 * f))
+
 def flight(d, P):
     if P.get("flightless"): return   # (never the flight pose: no flags.flight, no flyRot)
     fl = P["flight"]; tk = P.get("tuck", "up"); T_ = TUCK[tk] if isinstance(tk, str) else tk
@@ -391,6 +402,8 @@ def flight(d, P):
     f = {"arm": 0, "hand": 0, "beat": fl["beat"], "bob": .03}
     if fl.get("hind"): f["hind"] = fl["hind"]
     if fl.get("neck") is not None: f["neck"] = fl["neck"]
+    pt = fl.get("pitch", flight_pitch(P.get("tilt")))
+    if pt: f["pitch"] = pt
     d.setdefault("flags", {})["flight"] = f
 
 def paint(sh, id, frm, dirn, rt, rz, rn, col, bone="head", k=None, side=False, spin=0, mirror=False, kc=None, decal=False):

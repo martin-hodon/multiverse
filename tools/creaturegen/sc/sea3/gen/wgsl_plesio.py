@@ -14,7 +14,9 @@ const plesioOf = wgslFn(`
     // rests angled down)
     let yc = 0.22 * pow(clamp((p.x - 0.05) / 1.41, 0.0, 1.0), 1.5) - 0.03;
     let bw = 0.58 * sqrt(max(0.0, 1.0 - pow((p.x + 0.36) / 0.75, 2.0)));
-    let onf = smoothstep(bw * 0.8, bw * 0.8 + 0.05, abs(p.z)) * step(p.x, 0.25);
+    // (2026-12-19: the flipper's line faded out ahead of the shoulder, and never inside the chest's real width -- it was
+    //  cut at x 0.25 by a step, a straight vertical edge in the colour on the flank before the fore flipper)
+    let onf = smoothstep(max(bw * 0.8, 0.36), max(bw * 0.8, 0.36) + 0.05, abs(p.z)) * (1.0 - smoothstep(0.02, 0.2, p.x));
     let lv = mix(yc, -0.11 - 0.18 * max(0.0, abs(p.z) - 0.35), onf);
     let cut = p.y - lv + n1 * 0.02 + n2 * 0.006;
     let up = smoothstep(-aa - 0.006, aa + 0.006, cut);

@@ -1,0 +1,472 @@
+# CLOTHES, STUFFS, SEWING
+clothes : group "Clothes"
+  rail: box 200,6 iron at 0,-84
+  post: box 6,180 iron at 96,2 mirror
+  foot: box 40,6 iron at 96,92 mirror
+  item: group at -58,-62
+    hook: line 0,0 0,-22 iron 3
+    dress: blob -12,0! -20,14! -12,40 -28,104! 28,104! 12,40 20,14! 12,0! 0,14 red shaded
+  item: group at -6,-62
+    hook: line 0,0 0,-22 iron 3
+    shirt: garment-top sky size .56 at 0,34
+  item: group at 48,-62
+    hook: line 0,0 0,-22 iron 3
+    trousers: poly -18,2 18,2 24,104 6,104 0,40 -6,104 -24,104 denim round 2 shaded
+  shoe: shoe-side size .28 at -40+i*36,82 x 2
+garment-top : group                                  # a long-sleeved top, flat: neck at 0,-60
+  with color sky, sleeve color
+  arm: limb 34,-46,30 60,4,26 70,52,22 sleeve shaded mirror
+  body: blob -20,-62! -46,-50 -44,60! 44,60! 46,-50 20,-62! 0,-48 color shaded
+  cuff: box 25,8 sleeve-16 at 71,54 turn -12 mirror
+garment-item : garment-top "Item of clothing"
+  color amber
+  stripe: box 90,12 white at 0,-8 over body edge none
+  stripe: box 90,12 white at 0,18 over body edge none
+  tag: group at 74,-56 turn 20
+    tag: box 24,34 cream round 3
+    hole: oval 3 grey at 0,-12
+    string: line 0,-14 -30,-14 grey 2
+cloakroom : room "Cloakroom"
+  paint mint+16  boards oak
+  rail: box 196,6 iron at 0,-40
+  coat: coat-hung mix(red;navy;rnd(i+1)) x 7 at -84+i*28,-34
+  bench: box 200,8 pine at 0,60
+  leg: box 8,30 pine-14 x 3 at -80+i*80,78
+  shoe: shoe-side size .26 x 4 at -78+i*50,92
+  hat: felt-hat brown at -50,-24 size .7
+  number: text "12" 13 ink bold at 84,-60
+coat-hung : group
+  with color red
+  hook: line 0,-2 0,-8 iron 2.6
+  body: blob -5,0! -12,8 -13,70! 13,70! 12,8 5,0! color shaded
+  line: line 0,6 0,70 color-20 2
+vest-top : group "Vest"
+  body: blob -30,-66! -24,-28 -44,-10! -44,66! 44,66! 44,-10! 24,-28 30,-66! 18,-66! 0,-24 -18,-66! white shaded
+  hem: line -44,60 44,60 grey 2
+work-shoes : group "Heavy boots"
+  shoe: boot-lug at -20,-10 size .92 behind
+  shoe: boot-lug at 14,10
+boot-lug : group                                     # an ankle boot on a thick lugged sole
+  with color black+14
+  sole: box 142,16 black round 4 at 4,42
+    mark lug: box 8,10 black+40 x 9 at -64+i*16,6
+  upper: blob -60,36! -62,-60! -14,-60! -8,-18 24,-4 64,8 74,36! color shaded
+  collar: box 54,12 color+16 round 5 at -38,-62
+  lace: line -18+i*3,-50+i*12 0+i*6,-54+i*12 amber 4 x 5
+leggings : group "Leggings"
+  leg: limb 14,-60,34 20,0,26 18,66,17 purple shaded mirror
+  top: box 66,18 purple round 6 at 0,-66
+  hip: blob -33,-66! 33,-66! 32,-44 0,-26 -32,-44 purple
+  band: line -33,-62 33,-62 purple-20 3
+underwear : group "Underwear"
+  vest: vest-top size .7 at -44,-14
+  pants: group at 50,24
+    body: poly -40,-34 40,-34 44,4 10,22 0,12 -10,22 -44,4 sky round 4 shaded
+    band: box 82,11 white round 2 at 0,-33
+      mark stripe: line -50,0 50,0 blue 2.6
+  sock: limb 34,-74,18 34,-46,18 38,-30,18 58,-28,16 grey+20 shaded
+panties : group "Knickers"
+  body: blob -62,-30! -56,-12 -16,16 -12,36! 12,36! 16,16 56,-12 62,-30! pink shaded
+  band: box 126,12 pink+20 round 4 at 0,-32
+  bow: tie-bow at 0,-28
+    color rose
+  lace: line -56,-14 -18,14 -12,34 white 2.6 mirror
+suspender-belt : group "Suspender belt"
+  band: blob -60,-40! 60,-40! 58,-12 0,2 -58,-12 black+10 scallop 2,7
+  strap: line 40-i*28,-8 42-i*28,40 black 5 mirror x 2
+  clip: box 9,12 silver round 2 at 42-i*28,44 mirror x 2
+  bow: tie-bow at 0,-34
+    color rose
+jacket-sport : jacket-flat "Jacket"
+jacket-flat : group                                  # a man's jacket on its hanger
+  with color navy, lapel color+14, inner white, tie red
+  hook: line 0,-68 0,-82 9,-86 6,-96 -4,-94 iron 4
+  shirt: blob -20,-66! 0,-58 20,-66! 14,6! -14,6! inner
+  neck: poly -5,-58 5,-58 7,-20 0,-8 -7,-20 tie
+  arm: limb 40,-46,32 56,6,28 60,56,24 color-6 shaded mirror
+  body: blob 18,-68! 50,-54 46,66! 0,70! 0,4! color shaded mirror
+  collar: poly 16,-68 30,-50 22,-44 30,-34 2,4 lapel mirror round 2
+  button: oval 3.6 color-30 x 2 at -5,16+i*16
+  pocket: box 26,6 color-14 at 26,32 mirror
+  hanky: poly 18,-26 32,-28 30,-20 20,-20 inner
+fur-coat-hung : group "Sheepskin coat"
+  arm: limb 40,-46,38 60,6,34 66,54,32 tan shaded mirror
+  body: blob -20,-66! -50,-52 -52,76! 52,76! 50,-52 20,-66! tan shaded
+  hem: box 108,18 cream round 8 at 0,76 shaggy 5,30
+  fur: limb 15,-66,20 9,-20,20 8,70,18 cream mirror shaggy 5,26
+  cuff: box 40,20 cream round 9 at 67,60 mirror shaggy 5,14
+  button: oval 4.6 bark x 3 at -26,-10+i*26
+work-clothes : group "Work clothes"
+  leg: poly 2,24 34,24 36,92 8,92 blue shaded mirror
+  top: poly -34,-30 34,-30 36,30 -36,30 blue round 3 shaded
+  bib: box 48,40 blue round 4 at 0,-44
+  strap: line 20,-60 28,-84 blue-14 8 mirror
+  buckle: oval 4.5 brass at 19,-56 mirror
+  pocket: box 28,20 blue+14 round 2 at 0,-42
+  pen: line 6,-58 6,-46 amber 4
+  helmet: group at 74,-54
+    dome: sector 28 180 180 amber
+    brim: box 66,7 amber-10 round 3 at 0,2
+  glove: box 26,34 amber+20 round 8 at 74,50
+outfit : group "Outfit"
+  hat: straw-brim at -4,-14 size 1
+  top: garment-top white size .62 at 0,-10
+    stripe: box 88,8 navy x 5 at 0,-32+i*18 over body edge none
+  skirt: blob -26,30! 26,30! 46,92 -46,92 red shaded
+  shoe: shoe-side sole white color white size .32 x 2 at 72,64+i*24
+  bag: group at -74,48
+    handle: ring 18,14 bark at 0,-18
+    bag: box 42,34 bark+14 round 5
+disguise : group "Disguise"
+  hat: felt-hat brown at 0,14 size 1.5
+  specs: ring 21,15.5 black at 25,-4 mirror
+  bridge: line -6,-6 6,-6 black 5
+  nose: blob 0,-8 9,8 15,24 0,32 both skin2
+  tash: blob 0,34 16,30 44,42 26,52 0,46 both hair_black
+sole-shoe : shoe-side "Sole"
+  @show sole
+lace-shoe : shoe-side "Shoelaces"
+  @show lace bow
+  bow: group at -8,-34
+    loop: ring 13,10 lace at 14,-6 size 1.2,.8 mirror
+    end: line 0,0 14,18 lace 3.6 mirror
+pumps : group "Court shoes"
+  shoe: heel-court red at -15.8,-9.7 size 0.92 behind
+  shoe: heel-court red at 12,23 size 1
+heel-shoe : heel-court "Heel"
+  @show heel
+trouser-pocket : jeans-front "Trouser pocket"
+  @show pocket
+jeans-front : group                                  # the top of a pair of jeans, close to
+  body: poly -76,-60 76,-60 92,80 6,80 0,30 -6,80 -92,80 denim round 3 shaded
+  band: box 156,20 denim-8 round 3 at 0,-60
+  loop: box 8,26 denim-14 x 3 at -46+i*46,-60
+  pocket: group at 48,-26
+    bag: blob -30,-22! 28,-22! 34,20! -16,16 -28,2 denim+14
+    seam: line -28,-20 -24,0 -12,12 32,16 amber 2.6
+    rivet: oval 3 brass at 28,-16
+  left-pocket: line -20,-48 -30,-24 -78,-12 amber 2.6
+  fly: line 0,-50 0,16 -14,28 amber 2.6
+  button: oval 7 brass at 0,-60
+fly-trousers : jeans-front "Fly"
+  @show fly zip
+  zip: line 4,-46 4,14 brass 4
+buttonhole : group "Buttonhole"
+  cloth: box 170,130 sky round 4
+    mark weave: mesh sky-6 6 1.4
+  edge: line 40,-70 40,70 sky-14 4
+  hole: group at 0,0
+    stitch: box 70,18 navy round 8
+    slit: line -26,0 26,0 black+20 4
+    mark-thread: line -30+i*6,-8 -30+i*6,-4 white 1.6 x 11
+  button: group at -56,-34
+    disc: oval 20 white shaded
+    hole: oval 3 slate x 4 at -5+mod(i;2)*10,-5+floor(i/2)*10
+sleeve : garment-top "Sleeve"
+  @show arm cuff
+  color teal
+lace-trim : group "Lace"
+  band: poly -96,-34 96,-34 96,16 -96,16 white scallop 8,24
+  hole: oval 5 rose+20 x 8 at -84+i*24,-20 thick 1
+  flower: group x 4 at -72+i*48,4
+    petal: oval 6,4 rose+20 around 6 by 9,0 thick 1
+    eye: oval 3 rose+20 thick 1
+  small: oval 3 rose+20 x 15 at -84+i*12,26-odd(i)*4 thick 1
+strap : group "Strap"
+  body: limb -86,24,20 -20,-10,20 50,-8,20 88,20,20 bark shaded
+    mark stitch: line -80+i*12,16-sin(i*13)*30 -74+i*12,14-sin(i*13)*30 amber 2 x 14 fade .64
+  hole: oval 3 black x 4 at 30+i*13,-8+i*i*1.5
+  buckle: ring 19,14 brass at -72,16 size 1,1.2
+  prong: line -84,20 -56,8 brass 4
+hem : group "Hem"
+  @show fold stitch
+  cloth: box 180,120 teal
+  fold: box 180,36 teal+20 at 0,46
+  stitch: line -84+i*14,32 -76+i*14,32 white 3.4 x 13
+buckle : group "Buckle"
+  belt: box 200,44 bark round 3 at 0,0
+    mark stitch: line -100,-16 100,-16 bark+24 2
+    mark stitch: line -100,16 100,16 bark+24 2
+  hole: oval 4 black x 3 at 48+i*20,0
+  frame: box 72,72 none edge brass thick 11 round 10 at -14,0
+  prong: limb -46,0,8 22,0,7 brass+10
+patch : swatch "Patch"
+  hole: none
+  patch: box 66,60 red turn 8
+    mark checks: checks white 9 fade .6
+  stitch: line 0,-4 0,4 cream 3 x 9 at -30+i*7.5,-32+i*1 turn 8
+  stitch: line 0,-4 0,4 cream 3 x 9 at -38+i*7.5,27+i*1 turn 8
+  stitch: line -4,0 4,0 cream 3 x 8 at -30-i*1,-26+i*7.4 turn 8
+  stitch: line -4,0 4,0 cream 3 x 8 at 38-i*1,-18+i*7.4 turn 8
+ribbon-bow : group "Bow"
+  tail: poly 0,4 10,4 44,64 26,60 16,70 rose-10 mirror
+  loop: blob 4,0! 30,-36 66,-38 74,0 66,32 30,24 rose shaded mirror
+  inner: blob 14,-2 40,-18 58,-14 58,10 38,12 rose-20 mirror
+  knot: box 28,30 rose+14 round 8
+neckline : dress-top "Neckline"
+  @show edge skin
+dress-top : group                                    # the top of a dress on its wearer's neck and shoulders
+  skin: blob -16,-84! -18,-56 -66,-40! -60,20! 60,20! 66,-40! 18,-56 16,-84! skin2
+  body: blob -58,-44! -36,-48! -26,-10 0,14 26,-10 36,-48! 58,-44! 62,60! -62,60! crimson shaded
+  edge: line -36,-48 -26,-10 0,14 26,-10 36,-48 gold 5
+tassel-one : group "Tassel"
+  cord: line 0,-52 -14,-90 14,-94 0,-56 gold 5
+  head: oval 17 gold at 0,-38 shaded
+  neck: box 24,9 crimson round 3 at 0,-20
+  fringe: limb (i-4)*3,-16,5 (i-4)*4.6,20,5 (i-4)*5.4,68,4 gold-odd(i)*14 x 9
+lining : jacket-open "Lining"
+  @show lining
+jacket-open : group                                  # a jacket spread open
+  lining: blob -30,-60! 30,-60! 50,70! -50,70! crimson
+    mark strip: line -40+i*20,-70 -40+i*20,80 crimson+20 4 x 5
+  side: blob 16,-66! 46,-54 74,70! 40,76! 30,10 navy shaded mirror
+  collar: blob -24,-62 0,-72 24,-62 16,-52 0,-58 -16,-52 navy+14
+pocket : group "Pocket"
+  cloth: box 170,150 olive round 3
+  pocket: blob -46,-36! 46,-36! 46,34 0,60 -46,34 olive+10
+  flap: blob -50,-48! 50,-48! 50,-22 0,-6 -50,-22 olive+20
+  button: oval 6 bark at 0,-20
+  stitch: line -40,-26 -40,30 0,52 40,30 40,-26 olive-20 2.4 under flap
+material : group "Material"
+  fold: box 150,22 mix(teal;amber;i/3) round 9 x 4 at 0,48-i*24
+    mark check: line -80+i*0,4 80,4 white 2 fade .25
+  drape: blob 20,-46! 74,-46! 84,40 66,72 44,56 24,70 14,30 rose shaded
+    mark dot: spots white 13 2.6
+wiping-cloth : group "Cloth"
+  cloth: blob -62,-20 -30,-50 10,-40 56,-54 66,-8 54,40 10,34 -34,52 -70,26 yellow shaded
+    mark weave: mesh yellow-10 9 2
+  drop: leaf 13,8 water at 50,64+0 turn 90 blunt x 1
+shawl : person "Shawl"
+  @show shawl
+  @zoom 1.4
+  cloth cream  lower navy  hairs hair_grey  skin skin2
+  hair: hair-bun hairs
+  legs: skirt navy
+  shawl: group at 0,0
+    wrap: blob -14,-148 -40,-130 -46,-92! 0,-62! 46,-92! 40,-130 14,-148 0,-134 crimson
+      mark check: checks gold 9 fade .35
+    fringe: line 0,0 0,12 crimson 3 x 13 at -42+i*7,-90+(6-abs(i-6))*4.6
+neckerchief : person "Neckerchief"
+  @show kerchief
+  @zoom 2.6
+  cloth white  lower brown  hairs hair_brown  skin skin3
+  kerchief: group at 0,-144
+    cloth: poly -17,-4 17,-4 0,30 red round 3
+      mark dot: spots white 7 1.6
+    knot: oval 5 red at 14,-2
+  hat: straw-brim
+silk : cloth-roll "Silk"
+  color rose  sheen 1
+  mulberry: leaf 84,44 leaf at 22,88 turn -6
+    vein: line 4,0 76,0 leaf-20 2
+  worm: limb 62,72,13 78,64,15 94,74,14 104,70,12 white shaded
+    mark joint: line 66+i*9,56 66+i*9,86 white-24 1.6 x 5
+  cocoon: oval 20,13 white at 34,78 shaded
+    mark thread: arc 22,9 180 0 white-20 1.6 x 3 at 0,-12+i*8
+linen-cloth : cloth-roll "Linen"
+  color linen  weave 1
+  flower: flax-flower x 2 at 74+i*22,92 size .8-i*.15 turn i*14
+leather : group "Leather"
+  hide: blob -20,-74 -10,-60 10,-60 20,-74 34,-56 78,-62! 64,-30 56,0 66,34 80,62! 36,52 0,66 -36,52 -80,62! -66,34 -56,0 -64,-30 -78,-62! -34,-56 rust shaded
+    mark grain: speckle rust-14 60 2
+seam : group "Seam"
+  @show stitch line
+  left: box 86,140 denim at -43,0
+  right: box 86,140 denim+16 at 43,0
+  line: line 0,-68 0,68 denim-20 4
+  stitch: line -10,-62+i*14 -10,-54+i*14 amber 4 x 10
+  stitch: line 10,-62+i*14 10,-54+i*14 amber 4 x 10
+embroidery : group "Embroidery"
+  hoop: oval 78 oak
+  cloth: oval 69 cream
+    mark weave: mesh cream-6 6 1.2
+  flower: group at 0,-12
+    petal: leaf 26,16 red blunt around 6 by 9,0
+    eye: oval 9 amber
+  stem: line 0,8 -4,30 0,48 leaf 5
+  leaf: leaf 24,11 leaf x 2 at -2,30 turn -30-i*120
+  bird: heart color red x 2 at -42+i*84,14.1 size 1.1
+  screw: box 14,12 brass round 2 at 0,-82
+  needle: needle-one at 74,52 turn 40
+textile : group "Textiles"
+  roll: cloth-roll size .62 at -40,-20
+    color teal
+  roll: cloth-roll size .62 at 44,-6 weave 1
+    color amber
+  roll: cloth-roll size .62 at 0,44
+    color crimson
+denim : cloth-roll "Denim"
+  color denim  weave 1
+  stitch: line -54+i*12,46 -47+i*12,46 amber 3 x 10
+nylon : group "Nylon"
+  @note sheer stockings and a reel of the thread they are knitted of
+  leg: stocking-leg at -34,-4
+  leg: stocking-leg at -2,0
+  reel: group at 70,40
+    core: box 34,60 rose+34 shaded
+      mark thread: line -20,-28+i*7 20,-32+i*7 rose+6 2 x 10
+    rim: box 50,10 cream round 3 x 2 at 0,-34+i*68
+  thread: line 86,20 104,-10 84,-40 60,-60 30,-52 rose+6 2.4
+fleece : group "Fleece"
+  @note a fluffy fleece jacket with a zip
+  @stand
+  with color mint-6
+  sleeve: limb 38,-118,32 58,-74,28 62,-34,26 color scallop 2.4,30 mirror
+  cuff: limb 62,-34,24 63,-24,24 color-24 flat mirror
+  body: blob 0,-134 30,-132 48,-114 42,-60 46,-8! 0,-6 both color scallop 2.4,60
+    mark curl: arc 5,4 200 150 color-16 2 x 48 at -44+mod(i;8)*12+odd(floor(i/8))*6,-118+floor(i/8)*20
+  hem: box 92,12 color-24 at 0,-6 round 3
+  collar: blob -26,-126! -22,-148 0,-152 22,-148 26,-126! 0,-112 color+12 scallop 2,22
+  zip: line 0,-138 0,-4 silver-30 5
+  zip-teeth: line -2,0 2,0 white 1.4 x 22 at 0,-134+i*6
+  pull: box 7,13 silver-10 round 2 at 0,-118
+  pocket: line 16,-40 34,-60 color-30 4 mirror
+velvet : cloth-roll "Velvet"
+  color purple-10
+  mark pile: line -60+i*22,-30 -50+i*22,60 purple+16 10 x 6 on hang fade .25
+satin : cloth-roll "Satin"
+  color rose+6  sheen 1
+  hang: blob -62,-34! 62,-34! 60,10 72,44 50,62 24,50 2,64 -24,52 -50,64 -72,46 -58,10 color shaded
+    mark gloss: blob -40+i*40,-40! -28+i*40,-40! -34+i*40,10 -22+i*40,70! -40+i*40,70! -48+i*40,14 color+46 x 3 fade .6
+    mark fold: line -22+i*40,-20 -26+i*40,20 -14+i*40,66 color-18 5 x 2
+  bow: group at 0,-20
+    tail: leaf 44,14 color-6 blunt turn 62 mirror
+    loop: blob 0,0! 18,-20 44,-18 42,8 18,10 color+6 mirror
+      mark gloss: line 14,-6 34,-10 color+44 5
+    knot: oval 9,10 color+10
+cashmere : group "Cashmere"
+  goat: billy-goat white belly white size .72 at -52,-6
+    @stand no
+  jumper: garment-top tan+20 size .74 at 56,18
+    mark rib: bands tan+4 9 .16 on body
+flannel : cloth-roll "Flannel"
+  color red
+  mark check: checks navy 13 fade .5 on hang
+  mark check: checks navy 13 fade .5 on roll
+plush : group "Plush"
+  bear: teddy at 0,60 size 2.2
+tailor : person "Tailor"
+  skin skin3  hairs hair_grey  cloth white  lower grey-20
+  over: vest navy
+  specs: glasses
+  tape: line -12,-142 -16,-104 amber 6 over over
+  tape: line 12,-142 15,-92 amber 6 over over
+  arm-r: arm-up held objects/household/scissors
+    fore.hand.thing by 5.8,11.7 size 0.276
+  arm-l raise 14 bend 88 over over
+    hand.cloth: poly -12,-8 14,-8 16,30 -10,34 teal level at 0,2 behind
+snippet : group "Offcut"
+  piece: poly -60,-20 -20,-40 0,-24 24,-44 30,0 0,14 -40,10 teal turn -6
+  piece: poly 10,20 50,10 66,40 30,54 amber
+  piece: poly -50,34 -20,30 -26,60 -56,56 rose
+  scissors: objects/household/scissors at 44,-29 turn -60 size 0.359
+spindle : group "Spindle"
+  shaft: limb 0,-90,3 0,20,7 0,80,3 oak
+  thread: blob 0,-30 16,-10 22,16 12,40 0,46 both cream shaded behind
+    mark wind: line -30,-24+i*9 30,-30+i*9 cream-14 2.4 x 9
+  whorl: oval 28,9 walnut at 0,50
+  line: line 0,-88 20,-70 50,-96 cream 3
+rag : swatch "Tatters"
+  color brown+10
+  thread: line -36+i*26,30 -34+i*26,64 -39+i*26,76+odd(i)*8 brown 2.4 x 4 behind
+  cloth: poly -60,-56 54,-52 48,-4 62,16 40,30 46,58 -34,58 -36,20 -62,10 brown+14 rough 9,16
+    mark weave: mesh brown 8 1.6
+  corner: none
+  hole: blob -12,-10 4,-20 16,-6 6,6 -8,4 black+30
+fibre : group "Fibre"
+  strand: line -90,-40+i*8 -30,-46+i*13 30,-30+i*7 90,-44+i*13 mix(cream-10;tan;odd(i)) 5 x 8
+  lens: group at 20,6
+    ring: ring 44,37 iron
+    glass: oval 37 ice+20
+      mark strand: limb -50,-14+i*26,13 0,-4+i*20,13 50,-18+i*26,13 tan+16 x 2
+      mark scale: line -34+i*14,-30 -28+i*14,40 tan-10 2 x 6
+  grip: limb 52,38,11 80,66,13 walnut
+pilling : garment-top "Pilling"
+  color grey+10
+  bobble: group x 12 at -30+mod(i;4)*20,-24+floor(i/4)*24+odd(i)*6 over body
+    ball: oval 4.6 grey+26 rough 1,8
+fashion : group "Fashion"
+  model: person skin skin5 cloth crimson lower crimson hairs hair_black shoes gold at 0,74 size .8
+    hair: hair-bun hairs
+    legs: skirt crimson len 74
+    over: none
+    arm-l raise 44 bend 96
+    arm-r raise 14 bend 0
+  runway: poly -30,60 30,60 96,92 -96,92 white-8 behind
+  light: light-beam yellow+20 fade .25 size 1,.92 at 40,-6 turn 12 mirror behind
+elegance : group "Elegance"
+  @stand
+  him: person skin skin2 cloth black+10 lower black+10 hairs hair_black at -28,0
+    top: jacket black+10 tie black
+  her: person skin skin4 cloth navy lower navy hairs hair_brown at 32,0 size .97
+    hair: hair-bun hairs
+    legs: skirt navy len 80
+    pearls: oval 2.4 white x 7 at -9+i*3,-139+sin(i*30)*6 over top
+jewel : group "Jewel"
+  gem: poly -34,-24 34,-24 56,0 0,56 -56,0 teal round 2
+    mark facet: poly -34,-24 -16,0 0,-24 teal+30
+    mark facet: poly 34,-24 16,0 0,-24 teal+30
+    mark facet: poly -16,0 16,0 0,56 teal+20
+    mark line: line -60,0 60,0 white 2.4
+  spark: line 0,-10 0,10 gold 4 x 3 at -70+i*66,-52+odd(i)*-16
+  spark: line -10,0 10,0 gold 4 x 3 at -70+i*66,-52+odd(i)*-16
+jeweller : person "Jeweller"
+  skin skin1  hairs hair_grey  cloth navy  lower grey-20
+  over: vest walnut
+  loupe: group at 7,-174 over hair
+    ring: ring 7,4.6 black
+  arm-r: arm-up held ring-held
+  arm-l raise 14 bend 88 over over
+ring-held : group
+  band: ring 11,8 gold at 0,-12
+  stone: poly -7,-28 7,-28 10,-23 0,-13 -10,-23 teal
+make-up : group "Make-up"
+  face: head skin3 at 0,60 size 2.6
+  hair: hair-bob hair_brown at 0,60 size 2.6
+  brush: group at 66,-2 turn -115
+    handle: limb 0,10,6 0,60,5 black
+    ferrule: box 9,14 gold at 0,4
+    hair: blob -5,-3! -11,-18 0,-32 11,-18 5,-3! rose
+  lipstick: group at -82,60
+    base: box 18,28 black round 2
+    tube: box 14,14 gold at 0,-18
+    stick: poly -5,-24 5,-24 5,-42 -5,-36 red
+shoe-leather : group "Shoe"
+  shoe: shoe-side size 1
+glove-one : group "Glove"
+  body: blob -30,60! -34,10 -34,-14 30,-14 32,10 28,60! forest shaded
+  finger: limb -26+i*17.5,-6,17 -30+i*20,-52-sin(40+i*36)*18,15 forest x 4 under body
+  thumb: limb 26,22,18 52,2,17 60,-20,15 forest under body
+  cuff: box 66,16 forest+16 round 4 at 0,62
+  stitch: line (i-1)*14,-8 (i-1)*12,20 forest-14 3 x 3
+collar : shirt-close "Collar"
+  @show collar
+shirt-close : group                                  # the top of a shirt, close to
+  body: blob -26,-50! -86,-24 -90,70! 90,70! 86,-24 26,-50! sky shaded
+  placket: box 18,120 sky+14 at 0,14
+  button: oval 5 white x 3 at 0,-4+i*30
+  collar: poly 0,-30 34,-66 58,-44 34,2 sky+24 round 3 mirror
+  back: oval 32,10 sky-14 at 0,-56 under collar
+cuff : group "Cuff"
+  @show cuff button
+  hand: hand-big at 0,62 turn 180 size .74 reach 20
+  sleeve: poly -40,-90 40,-90 36,30 -36,30 sky shaded
+  cuff: box 86,44 sky+24 round 4 at 0,44
+  button: oval 6 white at 26,44
+jewellery : group "Jewellery"
+  chain: line -70,-50 -50,20 0,46 50,20 70,-50 gold 5
+  pearl: oval 7 white x 9 at 62*sin((i-4)*18),-36+84*cos((i-4)*18) shaded
+  drop: jewel size .3 at 0,74
+  ring: ring-held at -72,70 size 1.4
+  ear: oval 7 white x 2 at 60+i*22,62
+  hook: arc 6,6 180 360 gold 3 x 2 at 60+i*22,54
+slip-briefs : group "Briefs"
+  body: poly -64,-34 64,-34 60,-4 18,30 12,46 -12,46 -18,30 -60,-4 navy round 4 shaded
+  band: box 130,14 white round 3 at 0,-34
+    mark strip: line -70,0 70,0 navy 3
+  seam: line -18,-26 -10,20 0,40 navy+24 3 mirror
+flax-flower : group                                  # flax: a thin stem, five blue petals; 74 high
+  stem: line 0,0 0,-60 leaf 4
+  leaf: leaf 20,5 leaf x 4 at 0,-14-floor(i/2)*16 turn -150+odd(i)*120
+  petal: leaf 20,19 blue+20 blunt around 5 by 3,0 at 0,-66
+  eye: oval 5 yellow at 0,-66

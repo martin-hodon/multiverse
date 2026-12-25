@@ -374,7 +374,7 @@ def elasmotherium():
         P = [[b[0] + (p[0] - b[0]) * f, b[1] + (p[1] - b[1]) * f, 0, p[3] * (0.7 + 0.3 * f)] for p in P0]
         return gate(curve_horn(id, P, "@horn", fair={"r": 0.1, "skin": 0.4}, tip="@hornTip", tipAt=0.55, up=[1, 0, 0], aspect=0.85), when)
     horns = [horn("horn", 1.0, ["bull"]), horn("hornCow", 0.6, ["cow"])]
-    ear = ear_from_rhino(J["earL"], s=1.05, tilt=10, out=48, yaw=40, shift=(0.0, 0.1, 0.11), pat="coarse")   # (2026-11-09: larger, stood out from the head and higher -- it lay flat on it, half in the crest)
+    ear = ear_from_rhino(J["earL"], s=1.05, tilt=10, out=48, yaw=40, shift=(0.09, -0.08, -0.045), pat="coarse")   # (2026-11-09: larger, stood out from the head and higher -- it lay flat on it, half in the crest) (2026-12-19 motion review: its root was 8 cm above and 10 cm outside the skull, on the hump: from the front three-quarter the far ear stood off in the air, the near one lay flat on the hump. Now ON the skull's back, behind and above the eye)
     sharp = horns + sharp + [ear]
     finish(d, S, sharp, J, horn_ids=[h["id"] for h in horns])
     d["coats"] = [{"name": "brown"},

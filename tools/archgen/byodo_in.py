@@ -31,10 +31,10 @@
 #   41 m north to south, the ridge about 12.5 m over the platform; the bay widths; the pond's size and shape (far smaller than the real).
 #   East is +x (the front), south is +z. Numbers are worked here and written as numbers.
 import os, json, math
+from kit import parts_build
 import japanese as J
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-parts = {}; build = []
-def add(n, d): parts[n] = d; build.append(n)
+parts, build, add = parts_build()
 r4 = lambda v: round(v, 4)
 Q = math.pi / 2
 

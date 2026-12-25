@@ -10,14 +10,34 @@
 //            length s -- the concave and convex bays of a serpentine bench -- before the rings are set square to the result
 //   round    true: the profile's corners smoothed (shared vertices); else each of its edges is a flat face along the curve
 //   caps     the two ends closed (not on a loop; default true)
+//   sharp    true: the path taken as a polyline (its corners kept, mitred), not smoothed into a curve
+//   pitch    true: the profile square to the path in 3D -- tipped up and down with it, not kept upright -- so a tube that
+//            climbs keeps its round section and its ends are cut square to it (the Atomium's tubes, 2026-12-22); v is then
+//            "up" square to the path, u still level and to its right
+//   scale    [[y, k], ...]: the profile scaled by k about its origin, k read off this table (linear between its rows,
+//            held past its ends) at each ring's own height y -- a section that shrinks as it rises: the Gateway Arch's
+//            triangle, 54 ft a side at the feet and 17 ft at the crown, its area in proportion to the height (2026-12-22)
 import { earClip } from "./build.js";
 
 const crPoint = (p0, p1, p2, p3, t) => p1.map((_, k) => .5 * (2 * p1[k] + (p2[k] - p0[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t * t + (3 * p1[k] - p0[k] - 3 * p2[k] + p3[k]) * t * t * t));
 
 // the path as a dense polyline on its spline, then laid out at a uniform step along its length
-export function sweepPath(path, { closed = false, step = .5 } = {}) {
+export function sweepPath(path, { closed = false, step = .5, sharp = false } = {}) {
   const q = path.map((p) => (p.length === 2 ? [p[0], 0, p[1]] : [p[0], p[1], p[2]]));
   if (q.length < 2) throw new Error("a sweep's path has two points at least");
+  // (`sharp`, 2026-12-22: the path is its polyline, not a curve -- every point a corner kept, each span cut every `step`:
+  //  a square tower's battered shell, a ramp wound round a square core with its landings flat at the corners)
+  if (sharp) {
+    const out = [], spans = closed ? q.length : q.length - 1;
+    let s = 0;
+    for (let i = 0; i < spans; i++) {
+      const a = q[i], b = q[(i + 1) % q.length], L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), k = Math.max(1, Math.ceil(L / step - 1e-9));
+      for (let j = 0; j < k; j++) out.push({ p: a.map((v, c) => v + (b[c] - v) * j / k), s: s + L * j / k });
+      s += L;
+    }
+    if (!closed) out.push({ p: q[q.length - 1], s });
+    return { pts: out, length: s };
+  }
   const n = q.length, at = (i) => (closed ? q[(i + n) % n] : q[Math.max(0, Math.min(n - 1, i))]), dense = [];
   const spans = closed ? n : n - 1, K = 12;
   for (let i = 0; i < spans; i++) for (let j = 0; j < K; j++) dense.push(crPoint(at(i - 1), at(i), at(i + 1), at(i + 2), j / K));
@@ -42,6 +62,8 @@ function normals(P, closed) {
     const a = P[i], b = P[(i + 1) % n], dx = b[0] - a[0], dz = b[2] - a[2], l = Math.hypot(dx, dz) || 1;
     seg.push([-dz / l, dx / l]);
   }
+  // a plumb path (no run in plan anywhere) has no plan normal: lay its profile's u along +x, not on a point
+  if (seg.length && seg.every((s) => !s[0] && !s[1])) return P.map(() => [1, 0]);
   return P.map((_, i) => {
     const s0 = closed ? seg[(i - 1 + n) % n] : seg[Math.max(0, i - 1)], s1 = closed ? seg[i % n] : seg[Math.min(seg.length - 1, i)];
     const mx = s0[0] + s1[0], mz = s0[1] + s1[1], ml = Math.hypot(mx, mz) || 1, ux = mx / ml, uz = mz / ml;
@@ -50,8 +72,15 @@ function normals(P, closed) {
   });
 }
 
-export function sweepMesh(m, { path, profile, closed = false, step = .5, wave = null, round = false, caps = true }) {
-  const { pts } = sweepPath(path, { closed, step: wave ? Math.min(step, wave.length / 12) : step });
+export function sweepScale(table, y) {
+  if (!table || !table.length) return 1;
+  if (y <= table[0][0]) return table[0][1];
+  for (let i = 1; i < table.length; i++) if (y <= table[i][0]) { const [y0, k0] = table[i - 1], [y1, k1] = table[i]; return k0 + (k1 - k0) * (y - y0) / ((y1 - y0) || 1); }
+  return table[table.length - 1][1];
+}
+
+export function sweepMesh(m, { path, profile, closed = false, step = .5, wave = null, round = false, caps = true, pitch = false, scale = null, sharp = false }) {
+  const { pts } = sweepPath(path, { closed, sharp, step: wave ? Math.min(step, wave.length / 12) : step });
   let P = pts.map((q) => q.p);
   if (wave && wave.amp) {
     const N0 = normals(P, closed), w = (s) => wave.amp * Math.sin(2 * Math.PI * s / wave.length + (wave.phase ?? 0));
@@ -62,8 +91,17 @@ export function sweepMesh(m, { path, profile, closed = false, step = .5, wave = 
   let prof = profile.map(([u, v]) => [u, v]);
   const area = prof.reduce((s, p, i) => { const q = prof[(i + 1) % prof.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0);
   if (area < 0) prof = prof.reverse();
-  const np = prof.length, rings = P.length;
-  const at = (i, k) => { const [u, v] = prof[k], p = P[i], nn = N[i]; return [p[0] + nn[0] * u, p[1] + v, p[2] + nn[1] * u]; };
+  const np = prof.length, rings = P.length, rings0 = rings;
+  // (pitch: v along the up square to the path's own tangent and its level right-hand normal)
+  const UP = pitch ? P.map((p, i) => {
+    const a = P[closed ? (i - 1 + rings0) % rings0 : Math.max(0, i - 1)], b = P[closed ? (i + 1) % rings0 : Math.min(rings0 - 1, i + 1)];
+    const t = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], nl = Math.hypot(N[i][0], N[i][1]) || 1, r = [N[i][0] / nl, 0, N[i][1] / nl];
+    const up = [r[1] * t[2] - r[2] * t[1], r[2] * t[0] - r[0] * t[2], r[0] * t[1] - r[1] * t[0]], l = Math.hypot(...up) || 1;
+    return up.map((q) => q / l);
+  }) : null;
+  const K = scale ? P.map((p) => sweepScale(scale, p[1])) : null, uv = (i, k) => (K ? [prof[k][0] * K[i], prof[k][1] * K[i]] : prof[k]);
+  const at = pitch ? (i, k) => { const [u, v] = uv(i, k), p = P[i], nn = N[i], w = UP[i]; return [p[0] + nn[0] * u + w[0] * v, p[1] + w[1] * v, p[2] + nn[1] * u + w[2] * v]; }
+                   : (i, k) => { const [u, v] = uv(i, k), p = P[i], nn = N[i]; return [p[0] + nn[0] * u, p[1] + v, p[2] + nn[1] * u]; };
   // along the path: a quad per profile edge per span. Viewed along the way the path runs, u to the right and v up is a
   // left-handed frame, so a counter-clockwise profile's edge (k -> k+1) faces out with the rings taken (i+1, i)
   const spans = closed ? rings : rings - 1;

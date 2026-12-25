@@ -14,8 +14,9 @@
 # gateway, and six `ottoman-minaret`s (four of three balconies at the hall's corners, two of two at the court's).
 #   The qibla is +z; the forecourt lies -z of the hall. Everything is metres. Run: python3 tools/archgen/blue_mosque.py
 import os, json, math
+from kit import parts_build, write_json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = lambda rel, doc: open(os.path.join(ROOT, "assets/architecture", rel), "w").write(json.dumps(doc, indent=2) + "\n")
+OUT = lambda rel, doc: write_json(os.path.join("assets/architecture", rel), doc, indent=2)
 Q = math.pi / 2
 f = lambda v: f"{v:.6f}".rstrip("0").rstrip(".")                     # a number inside an expression
 POINTED = {"profile": "pointed", "spread": 0.4}                       # the Ottoman arch: two centres, a low point
@@ -35,8 +36,7 @@ YAWS = [0, Q, math.pi, -Q]                                            # the four
 # dome-cascade
 # =================================================================================================================
 def dome_cascade():
-    parts, build = {}, []
-    def add(n, d): parts[n] = d; build.append(n)
+    parts, build, add = parts_build()
     RN = 18                                           # the half rings' polygon: a bay on the axis, edges at 90
     HALF = [0, 1, 2, 3, 4, 14, 15, 16, 17]            # the bays facing away from the middle (bay k centred at 20k deg)
     EX = [2, 16]                                      # the bays the exedrae open from (+-40 deg)
@@ -188,8 +188,7 @@ def dome_cascade():
 # domed-arcade: a straight row of domed bays
 # =================================================================================================================
 def domed_arcade():
-    parts, build = {}, []
-    def add(n, d): parts[n] = d; build.append(n)
+    parts, build, add = parts_build()
     rep = lambda count, dx="B": {"count": count, "step": [dx, 0, 0, 0]}
     add("arcade", {"type": "wall", "width": "arcL", "height": "crown", "thickness": "p", "at": [[0, 0, "p / 2", 0]], "glass": False,
                    "openings": {"pattern": "n", "width": "ow", "gap": "B - ow", "end": "(arcL - n * B + B - ow) / 2", "sill": 0, "springing": "os", "head": POINTED},
@@ -265,8 +264,7 @@ def domed_arcade():
 # riwaq: four rows of domed bays round a court
 # =================================================================================================================
 def riwaq():
-    parts, build = {}, []
-    def add(n, d): parts[n] = d; build.append(n)
+    parts, build, add = parts_build()
     common = {k: k for k in ("B", "p", "SP", "ow", "os", "cw", "cs", "wW", "wSill", "wSpr", "gW", "gS", "dk", "dh", "dt", "cn")}
     row = lambda n, arcL, ends, back, at, flag, about: {
         "type": "component", "use": "components/domed-arcade", "params": {**common, "n": n, "arcL": arcL, "ends": ends, "back": back},
@@ -291,8 +289,7 @@ def riwaq():
 # ottoman-minaret
 # =================================================================================================================
 def ottoman_minaret():
-    parts, build = {}, []
-    def add(n, d): parts[n] = d; build.append(n)
+    parts, build, add = parts_build()
     add("pedestal", {"type": "prism", "plan": {"sides": 8, "radius": "r * 1.55"}, "height": "foot", "at": [[0, 0, 0, 0]], "flatRoof": True,
                      "_about": "the tall polygonal base, up to the roofs"})
     add("minaret", {"type": "component", "use": "components/minaret",
@@ -314,8 +311,7 @@ def ottoman_minaret():
 # the Blue Mosque
 # =================================================================================================================
 def blue_mosque():
-    parts, build = {}, []
-    def add(n, d): parts[n] = d; build.append(n)
+    parts, build, add = parts_build()
     comp = lambda use, params, at, **kw: {"type": "component", "use": use, "params": params, "at": at, **kw}
     R, P, G, T = 11.75, 5.0, 2.0, 2.5
     W = 2 * R + P + G
