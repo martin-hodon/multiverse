@@ -1,0 +1,307 @@
+# bigA_lib.py (2026-11-21, rework/bigmam): a COPY of rework/small/slib.py (the quadruped template: rig + sculpt from numbers) for the armadillo, aardvark, sloth and teddy bear -- copied so the small-mammal rework can change its own freely
+# (hamster, gerbil, vole, shrew, dormouse, ground squirrel, marmot, guinea pig, mole, muskrat, hyrax, platypus ...).
+# Each species is a script that writes a RIG (the rat's kind: rear/front/neck/head/muzzle/nose/ears/eyes/legs/tail, all
+# metres, from the species' own numbers) and then its SCULPT laid on that rig's joints (read back from node: t_joints),
+# in the manner of sc/carn/gen/small.py (the rat, squirrel, beaver, hare) but with the later passes' finish built in:
+# cupped `fin` ears with a faired root, `whiskers` strands, a `sweep` tail (one smooth tube with bands), toes, set-in
+# eyes, countershading. Nothing here is shared with other families: the generators it borrows from are only imported.
+#
+#   from slib import *
+#   R = rig(...); S, eyes = [], {...}; S += trunk(...) ...; finish("vole", R, cols, S, eyes, about, coats)
+import sys, os, math, copy, json
+HERE = os.path.dirname(os.path.abspath(__file__))
+CG = os.path.normpath(os.path.join(HERE, "..", ".."))
+sys.path.insert(0, os.path.join(CG, "dozen"))
+import dlib                                   # noqa: E402  (save: one shape a line; render: cshot.py)
+import re, subprocess
+
+def joints(name):
+    """the rig's joints by name (node t_joints.mjs reads the species as saved)"""
+    out = subprocess.run(["node", os.path.join(CG, "t_joints.mjs"), name], capture_output=True, text=True, cwd=CG)
+    if out.returncode: raise SystemExit(out.stderr[-2000:])
+    J = {}
+    for line in out.stdout.splitlines():
+        m = re.match(r"(\S+)\s+\[(.*)\]", line)
+        if m: J[m.group(1)] = [float(x) for x in m.group(2).split(",")]
+    return J
+OUT = "/tmp/claude-1000/-home-martin-store-apps-multiverse/f1a44e89-f94a-4575-b194-571b4be2af73/scratchpad/rework/bigmam"
+
+def add(a, d): return [a[i] + (d[i] if i < len(d) else 0) for i in range(3)]
+def sub(a, b): return [a[i] - b[i] for i in range(3)]
+def lerp(a, b, t): return [a[i] + (b[i] - a[i]) * t for i in range(3)]
+def nrm(v): l = math.sqrt(sum(x * x for x in v)) or 1; return [x / l for x in v]
+def mul(a, f): return [x * f for x in a]
+def r4(v):
+    if isinstance(v, float): return round(v, 5)
+    if isinstance(v, list): return [r4(x) for x in v]
+    if isinstance(v, dict): return {k: r4(x) for k, x in v.items()}
+    return v
+
+# ---- shape makers ------------------------------------------------------------------------------------------------
+def ell(id, c, r, color, k=None, bone=None, rot=None, mirror=False, **kw):
+    s = {"id": id, "type": "ell"}
+    if bone: s["bone"] = bone
+    s.update(c=c, r=r, k=k if k is not None else min(r) * 0.4, color=color)
+    if rot: s["rot"] = rot
+    if mirror: s["mirror"] = True
+    s.update(kw); return s
+def sph(id, c, r, color, k=None, bone=None, mirror=False, **kw):
+    s = {"id": id, "type": "sphere"}
+    if bone: s["bone"] = bone
+    s.update(c=c, r=r, k=k if k is not None else r * 0.4, color=color)
+    if mirror: s["mirror"] = True
+    s.update(kw); return s
+def cone(id, a, b, ra, rb, color, k=None, bone=None, mirror=False, **kw):
+    s = {"id": id, "type": "cone"}
+    if bone: s["bone"] = bone
+    s.update(a=a, b=b, ra=ra, rb=rb, k=k if k is not None else min(ra, rb) * 0.5, color=color)
+    if mirror: s["mirror"] = True
+    s.update(kw); return s
+def paint(id, c, r, color, kc, bone=None, rot=None, mirror=False, **kw):
+    s = {"id": id, "type": "ell", "op": "paint"}
+    if bone: s["bone"] = bone
+    s.update(c=c, r=r, kc=kc, color=color)
+    if rot: s["rot"] = rot
+    if mirror: s["mirror"] = True
+    s.update(kw); return s
+def horn(id, pts, color, bone, mirror=True, **kw):
+    s = {"id": id, "type": "horn", "bone": bone, "pts": pts, "color": color}
+    if mirror: s["mirror"] = True
+    s.update(kw); return s
+
+# ---- the rig -------------------------------------------------------------------------------------------------------
+def tail_arc(start, phi, turn, length):
+    """a rig tail arc from `start` [x, y] leaving at direction phi (degrees: 180 straight back, 200 back and down),
+    turning `turn` degrees over its `length` (+ curls DOWN, - curls UP): {c, R, a0, a1}"""
+    t = math.radians(abs(turn) if abs(turn) > 0.5 else 0.5)
+    R = length / t
+    p = math.radians(phi)
+    if turn >= 0:   # counter-clockwise: the centre on the tangent's left
+        c = [start[0] + R * math.cos(p + math.pi / 2), start[1] + R * math.sin(p + math.pi / 2)]
+        a0 = p - math.pi / 2; a1 = a0 + t
+    else:
+        c = [start[0] + R * math.cos(p - math.pi / 2), start[1] + R * math.sin(p - math.pi / 2)]
+        a0 = p + math.pi / 2; a1 = a0 - t
+    return {"c": c, "R": R, "a0": a0, "a1": a1}
+
+def tail_bones(T):
+    nS = max(1, math.ceil(abs(T["a1"] - T["a0"]) / 1.2))
+    return ["tail"] + [f"tail{i}" for i in range(1, nS)]
+
+def tail_pts(T, n, rad, z=0.0, lead=0.0):
+    """n+1 points down the rig's arc, rad(t) the radius at t (0 root .. 1 tip); lead: metres added before the root,
+    along the arc's tangent backwards (into the rump)"""
+    cx, cy = T["c"]; R = T["R"]; a0, a1 = T["a0"], T["a1"]
+    out = []
+    if lead:
+        s = 1 if a1 > a0 else -1
+        tg = [-math.sin(a0) * s, math.cos(a0) * s]
+        P = [cx + R * math.cos(a0), cy + R * math.sin(a0)]
+        out.append([P[0] - tg[0] * lead, P[1] - tg[1] * lead, z, rad(0)])
+    for i in range(n + 1):
+        t = i / n; a = a0 + (a1 - a0) * t
+        out.append([cx + R * math.cos(a), cy + R * math.sin(a), z, rad(t)])
+    return out
+
+def sweep_tail(T, n, rad, color, bands=None, k=0.004, kc=0.001, end="point", id="tail", lead=0.0, **kw):
+    s = {"id": id, "type": "sweep", "bones": tail_bones(T), "pts": tail_pts(T, n, rad, lead=lead), "k": k, "kc": kc, "color": color}
+    if bands: s["bands"] = bands
+    if end: s["end"] = end
+    s.update(kw); return s
+
+# ---- the ears: a cupped round sheet (sharp.js fin) ---------------------------------------------------------------
+def ear_fin(id, root_c, up, along, L, W, face, color, inner, thick, bone="earL", cup=0.6, tipness=1.0, root_half=0.85, n=15,
+            fair=None, innerRim=None, corners=None, **kw):
+    """an ear: its root centred at root_c (sunk a little in the skull), the blade reaching L along `up` (unit-ish),
+    W its half width along `along`; the hollow looking to `face`"""
+    b = dlib.fin_blade(root_c, along, up, L, W, n=n, tipness=tipness, root_half=root_half)
+    s = {"id": id, "type": "fin", "bone": bone, "root": b["root"], "edge": b["edge"], "thick": thick, "slope": 0.3, "face": nrm(face),
+         "cup": cup, "color": color, "inner": inner, "innerRim": innerRim if innerRim is not None else thick * 1.1, "mirror": True,
+         "fair": fair if fair is not None else {"r": thick * 3.5, "sink": 3}}
+    if corners: s["corners"] = corners
+    s.update(kw); return s
+
+# ---- the whiskers -------------------------------------------------------------------------------------------------
+def whiskers(at, lens, color, rows=4, per=4, gap=None, r=0.0004, normal=(-0.1, -0.05, 1), id="whiskers", **kw):
+    g = gap or [lens[0] * 0.09, lens[0] * 0.07]
+    s = {"id": id, "type": "whiskers", "bone": "head", "at": at, "dir": [-0.2, -0.05, 1], "rows": rows, "per": per, "gap": g,
+         "fan": [16, -18], "sweep": [-8, 30], "len": list(lens), "rowLen": [1, 0.75], "droop": 0.1, "curl": 0.04, "r": r,
+         "color": color, "seed": 7, "normal": nrm(list(normal))}
+    s.update(kw); return s
+
+# ---- toes: thin cones fanned off a foot's front ------------------------------------------------------------------
+def toes(pre, bone, P, base, n, L, r0, spread, color, y=None, claw=None, clawL=None, mirror=True):
+    out = []
+    for i in range(n):
+        u = (i - (n - 1) / 2) / max(1, (n - 1) / 2)
+        a = [P[0] + base, (y if y is not None else r0 * 2.2), P[2] + u * spread * 0.55]
+        Lu = L * (1 - 0.2 * abs(u))
+        b = [a[0] + Lu, a[1] - r0 * 0.6, P[2] + u * spread]
+        out.append(cone(f"{pre}{i}", a, b, r0, r0 * 0.75, color, k=r0 * 0.5, kc=r0 * 0.2, bone=bone, mirror=mirror))
+        if claw:
+            cl = clawL or r0 * 2.5
+            d = nrm(sub(b, a))
+            out.append(horn(f"{pre}{i}c", [add(b, mul(d, -r0 * 0.6)) + [r0 * 0.7], add(b, mul(d, cl * 0.5)) + [r0 * 0.45],
+                                          add(add(b, mul(d, cl)), [0, -r0 * 0.9, 0]) + [0.0]], claw, bone, mirror=mirror))
+    return out
+
+# ---- the build ----------------------------------------------------------------------------------------------------
+def save_rig(name, R, cols):
+    d = {"name": name, "_about": "(rig, being rebuilt by tools/creaturegen/rework/small)", **copy.deepcopy(R), "c": cols}
+    dlib.save("mammals/" + name, d)
+
+def finish(name, R, cols, S, eyes, about, coats=None, mesh=None, shade=None, keep=None, extra=None, path=None, scx=None):
+    ids = [s["id"] for s in S]
+    dup = {i for i in ids if ids.count(i) > 1}
+    if dup: raise SystemExit("duplicate ids " + str(dup))
+    sc = {"keep": keep or [], "mesh": mesh or {"tris": [5200, 1400], "focus": {"head": 6, "footFL": 2, "footHL": 2}}, "shape": r4(S)}
+    if eyes: sc["eyes"] = r4(eyes)
+    if shade: sc["shade"] = shade
+    if scx: sc.update(scx)
+    d = {"name": name, "_about": about, **copy.deepcopy(R), **(extra or {})}
+    if coats: d["coats"] = coats
+    d["c"] = cols; d["sculpt"] = sc
+    dlib.save(path or ("mammals/" + name), r4(d))
+
+def shot(name, views="side,q,head,front", out=None, dirn="mammals", dress=None):
+    import subprocess
+    args = [sys.executable, os.path.join(CG, "dozen", "cshot.py"), f"creatures/{dirn}/{name}", name, out or OUT, views]
+    if dress: args += ["--dress", json.dumps(dress)]
+    r = subprocess.run(args, capture_output=True, text=True, timeout=900)
+    print(r.stdout[-1500:]); print(r.stderr[-1500:])
+
+def cross(a, b): return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+
+# ======================================================================================================================
+# THE QUADRUPED TEMPLATE: a species given as numbers (metres) --
+#   rear, front: [x, y, rx, ry, rz] the trunk's two masses (rig + shapes); hind, fore: [x, y, z, upper length] the hips
+#   and shoulders; radii [hip, knee, ankle]; foot [half length, half height, half width]; H [x, y] the head's pivot,
+#   N [x, y] the nose tip; skull, cheek, snout radii; eye [x, y, z, r]; ear {...}; tail {phi, turn, len, r: [root, tip]}
+# The trunk can be given whole as `trunk` (shapes), else made from rear/front. `set` {id: fields} and `drop` retouch.
+def quad(P, J=None):
+    rr, ff = P["rear"], P["front"]
+    hr = P["skull"][0]
+    H, N = P["H"], P["N"]
+    nr = P.get("nr", hr * 0.15)
+    R = {"kind": "mammal", "headForm": P.get("headForm", "rodent"), "shy": P.get("shy", 4), "print": "paw", "headTurn": P.get("headTurn", 30),
+         "rear": [rr[0], rr[1], 0, rr[2], rr[3], rr[4]], "front": [ff[0], ff[1], 0, ff[2], ff[3], ff[4]]}
+    nk = P.get("neck") or [ff[0] + ff[2] * 0.6, ff[1] + ff[3] * 0.1, 0, H[0] - hr * 0.6, H[1] - hr * 0.2, 0, min(ff[3], ff[4]) * 0.75, hr * 0.8]
+    R["neck"] = nk
+    R["head"] = [H[0], H[1], 0, hr]
+    mz = P.get("muzzleRig") or [lerp(H + [0], N + [0], 0.62)[0], lerp(H + [0], N + [0], 0.62)[1], 0, P["snout"][0], P["snout"][0] * 0.9, P["snout"][0] * 0.9]
+    R["muzzle"] = mz
+    R["nose"] = [N[0], N[1], 0, nr]
+    ea = P["ear"]
+    R["ears"] = ea["rig"]
+    e = P["eye"]
+    R["eyes"] = [e[0], e[1], e[2], e[3]]
+    R["legs"] = {"front": P["fore"], "hind": P["hind"], "radii": P["radii"], "foot": P["foot"], "ankle": P.get("ankle", P["foot"][1] * 1.4)}
+    if P.get("legsX"): R["legs"].update(P["legsX"])
+    if P.get("tail"):
+        T = P["tail"]
+        start = T.get("start") or [rr[0] - rr[2] * 0.95, rr[1] + rr[3] * T.get("up", 0.0)]
+        A = tail_arc(start, T["phi"], T["turn"], T["len"])
+        R["tail"] = {**A, "r1": T["r"][0], "r2": T["r"][1], "n": T.get("n", 6), "sway": T.get("sway", 20), "speed": T.get("speed", 0.8)}
+    R.update(P.get("rigX", {}))
+    if J is None: return R, None, None
+    # ---------------------------------------------------------------- the shapes
+    S = []
+    hair = P.get("hair", 0)
+    kb = min(rr[3], ff[3]) * P.get("kb", 0.5)
+    if P.get("trunk"): S += P["trunk"]
+    else:
+        S += [ell("rump", [rr[0], rr[1], 0], [rr[2], rr[3], rr[4]], "@body", k=kb, hair=hair),
+              ell("loin", lerp([rr[0], rr[1], 0], [ff[0], ff[1], 0], 0.5), [(ff[0] - rr[0]) * 0.6, (rr[3] + ff[3]) * 0.47, (rr[4] + ff[4]) * 0.48], "@body", k=kb, hair=hair),
+              ell("chest", [ff[0], ff[1], 0], [ff[2], ff[3], ff[4]], "@front", k=kb, hair=hair),
+              ell("belly", [(rr[0] + ff[0]) / 2, min(rr[1], ff[1]) - min(rr[3], ff[3]) * 0.45, 0], [(ff[0] - rr[0]) * 0.75, min(rr[3], ff[3]) * 0.45, min(rr[4], ff[4]) * 0.72],
+                  "@belly", k=kb * 0.6, kc=kb * 0.3)]
+    # ---- forelegs
+    rH, rK, rA = P["radii"]; ft = P["foot"]; fl = P.get("fleg", 1.0)
+    F, E, Pw = J["legFLu"], J["legFLl"], J["footFL"]
+    S += [cone("arm", add(F, [0.3 * rH, 0.6 * rH]), E, rH * 1.1 * fl, rK * fl, "@front", k=rK * 0.8, bone="legFLu", mirror=True, hair=hair),
+          cone("forearm", E, add(Pw, [0, ft[1] * 1.6]), rK * fl, rA * 0.9 * fl, "@leg", k=rA * 0.5, bone="legFLl", mirror=True),
+          ell("paw", [Pw[0] + ft[0] * 0.3 * P.get("fpaw", 1), ft[1] * 1.05, Pw[2]], [ft[0] * 0.7 * P.get("fpaw", 1), ft[1], ft[2] * 0.8], "@foot", k=rA * 0.4, bone="footFL", mirror=True)]
+    fT = P.get("ftoes", {})
+    if fT.get("n", 4):
+        S += toes("toeF", "footFL", Pw, ft[0] * 0.55 * P.get("fpaw", 1), fT.get("n", 4), fT.get("L", ft[0] * 0.55), fT.get("r", ft[1] * 0.28), fT.get("spread", ft[2] * 0.75),
+                  fT.get("color", "@hand"), y=ft[1] * 0.65, claw=fT.get("claw"), clawL=fT.get("clawL"))
+    # ---- hind legs
+    Hh, K, Q = J["legHLu"], J["legHLl"], J["footHL"]
+    up = Hh[1] - K[1]; th = P.get("thigh", 1.0)
+    S += [ell("thigh", add(Hh, [0.05 * up, -0.25 * up]), [up * 0.75 * th, up * 0.9 * th, rH * 1.05 * th], "@body", k=kb * 0.8, rot=[0, 0, 20], bone="legHLu", mirror=True, hair=hair),
+          cone("shin", add(K, [0.01 * up, 0.05 * up]), add(Q, [-0.3 * ft[0], ft[1] * 1.4]), rK * 1.1, rA, "@leg", k=rA * 0.5, bone="legHLl", mirror=True)]
+    hl = P.get("hfoot", 2.0) * ft[0]
+    S += [ell("hfoot", [Q[0] + hl * 0.55 - ft[0] * 0.5, ft[1] * 1.0, Q[2]], [hl, ft[1] * 1.05, ft[2] * P.get("hfootW", 0.8)], "@foot", k=rA * 0.4, bone="footHL", mirror=True)]
+    hT = P.get("htoes", {})
+    if hT.get("n", 5):
+        S += toes("toeH", "footHL", Q, hl * 1.05 - ft[0] * 0.5, hT.get("n", 5), hT.get("L", ft[0] * 0.6), hT.get("r", ft[1] * 0.32), hT.get("spread", ft[2] * P.get("hfootW", 0.8) * 1.05),
+                  hT.get("color", "@foot"), y=ft[1] * 0.7, claw=hT.get("claw"), clawL=hT.get("clawL"))
+    # ---- the neck
+    Nk, Hd = J["neck"], J["head"]
+    S += [ell("neck", lerp(Nk, Hd, 0.4), [hr * 1.05, hr * 0.92, hr * 0.92 * P.get("neckZ", 1)], "@body", k=hr * 0.4, bone="neck", hair=hair),
+          ell("throat", add(lerp(Nk, Hd, 0.55), [0, -hr * 0.45]), [hr * 0.8, hr * 0.5, hr * 0.7], "@belly", k=hr * 0.3, kc=hr * 0.15, bone="neck")]
+    # ---- the head
+    sk = P["skull"]; Hc = [H[0], H[1], 0]; Nc = [N[0], N[1], 0]
+    sra, srb = P["snout"]
+    a = add(Hc, P.get("snA", [sk[0] * 0.3, -sk[1] * 0.1])); b = add(Nc, [-nr * 1.1, -nr * 0.1])
+    ln = math.dist(a, b); ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+    ck = P.get("cheek", [sk[0] * 0.6, sk[1] * 0.6, sk[2] * 0.48])
+    S += [ell("skull", add(Hc, P.get("skc", [-0.05 * hr, 0.08 * hr])), list(sk), "@head", k=hr * 0.3, bone="head", hair=hair),
+          ell("cheek", add(Hc, P.get("ckc", [0.3 * hr, -0.3 * hr, 0.45 * sk[2]])), ck, "@cheek", k=hr * 0.25, bone="head", mirror=True),
+          cone("snout", a, b, sra, srb, "@muzzle", k=srb * 0.7, kc=srb * 0.25, bone="head"),
+          ell("bridge", add(lerp(a, b, 0.45), [0, sra * 0.38]), [ln * 0.5, sra * 0.5, sra * 0.62], "@head", k=srb * 0.5, kc=srb * 0.2, rot=[0, 0, ang], bone="head"),
+          ell("whiskerPad", add(Nc, [-nr * 2.0 - srb * 0.6, -srb * 0.35, srb * 0.7]), [srb * 1.35, srb * 1.0, srb * 0.95], "@pad", k=srb * 0.3, kc=srb * 0.12, bone="head", mirror=True),
+          ell("noseTip", Nc, [nr * 0.75, nr * 0.68, nr * 0.85], "@nose", k=nr * 0.35, kc=nr * 0.15, bone="head", wet=P.get("wet", 0.25)),
+          ell("lip", add(Nc, [-nr * 1.9, -srb * 0.95, 0]), [srb * 0.95, srb * 0.55, srb * 1.05], "@pad", k=srb * 0.17, kc=srb * 0.08, bone="head"),
+          ell("jaw", add(lerp(a, b, 0.48), [0, -sra * 0.62, 0]), [ln * 0.42, sra * 0.38, sra * 0.55], "@chin", k=srb * 0.4, kc=srb * 0.15, rot=[0, 0, ang * 0.5], bone="head")]
+    tw = P.get("tw", srb * 0.7); tl = P.get("tl", srb * 0.6)
+    if tl > 0:
+        S += [ell("tooth", add(Nc, [-nr * 1.55, -srb * 1.05 - tl * 0.45, tw * 0.29]), [max(tw * 0.22, 0.0004), tl * 0.5, tw * 0.2], "@tooth", k=0.0003, kc=0.0001, rot=[0, 0, -10], bone="head", mirror=True)]
+    wk = P.get("whisk")
+    if wk:
+        pc = add(Nc, [-nr * 2.0 - srb * 0.6, -srb * 0.35, srb * 0.7])
+        S += [whiskers(add(pc, [0, 0, srb * 0.85]), wk["len"], "@whisker", rows=wk.get("rows", 4), per=wk.get("per", 4), r=wk.get("r", max(0.00025, srb * 0.06)))]
+    # ---- the ears
+    if ea.get("L"):
+        E0 = J["earL"]; upv = nrm(ea.get("up") or sub(ea["rig"][3:6], ea["rig"][0:3])); face = nrm(ea.get("face", [0.85, 0.05, 0.52]))
+        along = nrm(cross(upv, face))
+        rc = add(E0, ea.get("off", [0, -ea["L"] * 0.12, -ea["W"] * 0.25]))
+        S += [ear_fin("ear", rc, upv, along, ea["L"], ea["W"], face, "@ear", "@earIn", ea.get("thick", ea["W"] * 0.08), cup=ea.get("cup", 0.6),
+                      tipness=ea.get("tipness", 1.0), root_half=ea.get("rootHalf", 0.85), corners=ea.get("corners"))]
+    # ---- the tail
+    if P.get("tail"):
+        T = P["tail"]; TA = R["tail"]
+        r0, r1 = T["r"]; pw = T.get("pow", 1.0)
+        rad = T.get("rad") or (lambda t: r1 + (r0 - r1) * (1 - t) ** pw)
+        S += [sweep_tail(TA, T.get("pts", 16), rad, "@tail", bands=T.get("bands"), k=T.get("k", r0 * 0.4), kc=T.get("kc", r0 * 0.1),
+                         end=T.get("end", "point"), lead=T.get("lead", r0 * 1.2), **T.get("x", {}))]
+    # ---- the eyes
+    eyes = {"at": [e[0], e[1], e[2]], "from": add(Hc, [0.1 * hr, 0.05 * hr, 0]), "r": e[3], "iris": "@eye", "pupil": "round", "lid": "@lid",
+            "sink": P.get("sink", 0.55), "socket": P.get("socket", 1.12), "color": P.get("eyeBall", "#0a0706")}
+    # ---- retouches
+    S = [q for q in S if q["id"] not in P.get("drop", ())]
+    for q in S:
+        if q["id"] in P.get("set", {}): q.update(P["set"][q["id"]])
+    return R, S, eyes
+
+def build_quad(name, P, cols, extra_fn=None, about="", coats=None, mesh=None, shade=None, extra=None, scx=None):
+    R, _, _ = quad(P)
+    save_rig(name, R, cols)
+    J = joints(name)
+    R, S, eyes = quad(P, J)
+    if extra_fn: S += extra_fn(J, R, eyes)
+    finish(name, R, cols, S, eyes, about, coats=coats, mesh=mesh, shade=shade if shade is not None else {"back": 0.9, "belly": 1.12, "on": "@body"}, extra=extra, scx=scx)
+    return J, R, S
+
+def bushy_tail(T, rad, color, fleece=None, n=8, k=None, kc=None, id="tail", **kw):
+    """a BUSHY tail: one tube a tail bone down the rig's arc (overlapping a point at each joint), lumped by `fleece`
+    ({amp, size}: sculpt.js lumps -- a fringe of hair tips, as the skunk's) -- a sweep is too smooth for fur"""
+    bones = tail_bones(T); nb = len(bones); pts = tail_pts(T, n * nb, rad)
+    out = []
+    for i, b in enumerate(bones):
+        seg = pts[max(0, i * n - 1): (i + 1) * n + 1]
+        s = {"id": id if i == 0 else f"{id}{i}", "type": "tube", "bone": b, "pts": seg, "k": k if k is not None else rad(0.5) * 0.5,
+             "kc": kc if kc is not None else rad(0.5) * 0.08, "color": color}
+        if fleece: s["fleece"] = fleece
+        s.update(kw); out.append(s)
+    return out
