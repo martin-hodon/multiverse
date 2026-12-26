@@ -188,3 +188,7 @@ three.
 it's a panel; what can be asked of it (seed, palette, texels, its params) goes through **Regenerate**, and it's edited
 live (the palettes are a sheet of their own; `drawSheet` still draws a whole family, for the check harness); **Finishes** -- a finish on its building; a building in its finish
 when it has one (the **finish** box), or in plain stone.
+
+A tall light's picture (`glass/saint ...`, `medallion stack`, `medallion story`, `window ...`: 3 by 1) lies on its side in its tile, so its rule wants
+`"map": "opening", "turn": 90`. Without the turn it hangs sideways: Sacre-Coeur, St Isaac's, one light of the Stephansdom and Pena did until
+2026-12-26. `build/finishcheck.mjs` fails such a rule now.

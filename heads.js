@@ -302,12 +302,15 @@ export function faceVariety(s, bank) {
   return out;
 }
 // (the definitions a face is made of: its key carries them, so an edited face, hairstyle or jewel is not found)
+// (named one by one, so that a Bank reads these and not every building it holds -- 3.5 s of the asset viewer: creatures.js Bank)
+const FACE_DOCS = ["items/faces/", "items/hair/", "items/jewelry/", "items/flowers/blooms/", "items/materials"];
+const faceDocs = (bank) => (bank.under ? [...bank.under(...FACE_DOCS)] : [...bank]).filter(([p]) => p === "items/materials" || FACE_DOCS.some((o) => o.endsWith("/") && p.startsWith(o)));
 const contentOf = new WeakMap();
 function faceContent(bank) {
   let c = contentOf.get(bank);
   if (!c) {
     const h = hasher().str("face-content");
-    for (const [p, d] of [...bank].filter(([p]) => /^items\/(faces|hair|jewelry|flowers\/blooms)\//.test(p) || p === "items/materials").sort((a, b) => (a[0] < b[0] ? -1 : 1))) h.str(p).json(d);
+    for (const [p, d] of faceDocs(bank).sort((a, b) => (a[0] < b[0] ? -1 : 1))) h.str(p).json(d);
     contentOf.set(bank, c = h.hex());
   }
   return c;
@@ -438,7 +441,7 @@ export function createHeads(scene, { cap = 48, bank = ASSETS, lib = bank.get("it
     if (!noWorker && !worker) {
       try {
         worker = new Worker(new URL("./faceworker.js", import.meta.url), { type: "module" });
-        worker.postMessage({ bank: [...bank].filter(([p]) => /^items\/(faces|hair|jewelry|flowers\/blooms)\//.test(p) || p === "items/materials") });
+        worker.postMessage({ bank: faceDocs(bank) });
         worker.onmessage = ({ data }) => {
           const job = waiting.get(data.id);
           if (!job) return;

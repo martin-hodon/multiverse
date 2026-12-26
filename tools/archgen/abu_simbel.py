@@ -157,3 +157,4 @@ fin = {"name": "Abu Simbel", "building": "architecture/abu-simbel",
                  {"parts": ["baboon heads", "fallen crown"], "pattern": "stone/ashlar fine", "palette": "nubian sandstone"}]}   # (the domes -- the baboons' heads, the fallen crown -- that the wall rule does not take)
 write_json("assets/finishes/abu-simbel.json", fin)
 print("abu simbel:", len(parts), "parts")
+import interiors; interiors.apply("abu-simbel")   # inside (interiors.py)

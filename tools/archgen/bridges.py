@@ -184,6 +184,8 @@ PALETTES = {
     "charles-stone": ["#8f8370", "#7c7160", "#a39782", "#5e5548"],
     "mostar-stone": ["#d8d0bc", "#c8bfa9", "#e6dfcd", "#a8a08c"],
     "ochre-render": ["#d3a25c", "#c08f4c", "#e0b472", "#9a7038"],
+    "istrian-stone": ["#e2ddd0", "#d5cfc0", "#ece8dd", "#b9b2a2"],
+    "statuary-white": ["#e9e6df", "#dcd8cf", "#f3f1ec", "#bdb8ad"],
     "magere-white": ["#efeee8", "#dddcd4", "#f8f8f4", "#b8b6ac"],
     "river-green": ["#3e6a66", "#345c58", "#4c7a74", "#254440"],
     "brooklyn-tan": ["#b9a98c", "#a8987c", "#c8b99e", "#857760"],

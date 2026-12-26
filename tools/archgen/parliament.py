@@ -236,3 +236,41 @@ fin = {"name": "Hungarian Parliament", "building": "architecture/parliament",
            {"surface": "wall", "pattern": "stone/ashlar fine", "palette": "limestone"}]}
 write_json("assets/finishes/parliament.json", fin, indent=2)
 print(len(parts), "parts")
+# the chambers' corner turrets stand in the halls: the pair away from the rostrum lets the galleries through (a door on
+# each of its inner faces at both levels), so it is a part of its own
+_p = "assets/architecture/parliament.json"; _d = json.load(open(os.path.join(ROOT, _p))); _P = _d["parts"]
+DOME_DOORS = (3, 7, 11, 15)
+r4_ = lambda v: round(v, 4)
+for _n, _x in (("north", -60.0), ("south", 60.0)):
+    _k = f"{_n} chamber towers shafts"; _t = _P[_k]; _at = _t["at"]
+    _door = lambda y: {"at": 0, "width": 1.0, "sill": y, "springing": y + 2.3, "head": {"profile": "flat"}, "glass": False}
+    _g, _up = _t["tiers"]; _in = [{**_g, "h": 10.0, "openings": [_door(6.3)]}, {**_g, "h": r4_(_g["h"] - 10.0), "openings": [_door(1.7)]}, _up]
+    _P[_k + " 2"] = {**{k: v for k, v in _t.items() if k != "tiers"}, "tiers": _t["tiers"], "faces": {"0": _in, "1": _in},
+                     "at": [[a[0], a[1], a[2], 1.5707963 if a[0] < _x else 3.1415927] for a in _at if a[2] > 0]}
+    _t["at"] = [a for a in _at if a[2] < 0]; _d["build"].insert(_d["build"].index(_k) + 1, _k + " 2")
+# THE WAY THROUGH: no wall inside had a door, so no room could be walked into. A door where two rooms' walls meet, cut in
+# each of them: the porch, the stair hall, the dome hall, the river front in one line; the dome hall and both chambers
+# in the other; the ranges and the end pavilions round them
+def _cut(name, face, x, z, w=2.6, spr=4.0):
+    v = _P[name]; cx, _, cz, _y = v["at"][0]; along = {"0": x - cx, "1": -(z - cz), "2": -(x - cx), "3": z - cz}[face]
+    o = {"at": r4_(along), "width": w, "sill": 0, "springing": spr, "head": {"profile": "pointed", "spread": .6}, "glass": False}
+    f = v.setdefault("faces", {}); cur = f.get(face)
+    if cur is None: cur = json.loads(json.dumps(v.get("tiers") or [{"openings": v.get("openings", [])}]))
+    _far = lambda p: abs(p["at"] - o["at"]) > (p["width"] + w) / 2 + .3                       # (a window onto an inner room gives way to the door)
+    if cur and "openings" in cur[0]: cur[0]["openings"] = [*filter(_far, cur[0]["openings"]), o]
+    else: cur = [*cur, o]
+    f[face] = cur
+for _n, _f, _x, _z in (("river centre walls", "2", 0, 0), ("river link walls", "0", 0, 0), ("river link walls", "2", 0, 0), ("land link walls", "0", 0, 0), ("land link walls", "2", 0, 0),
+                       ("stair hall walls", "0", 0, 0), ("stair hall walls", "2", 0, 0), ("land front walls", "0", 0, 0), ("land front walls", "2", 0, 0), ("porch walls", "0", -5.74, 0), ("porch walls", "0", 0, 0), ("porch walls", "0", 5.74, 0), ("frontispiece walls", "0", 0, 0)): _cut(_n, _f, _x, _z)
+for _n, _s, _in, _out in (("north", -1, "1", "3"), ("south", 1, "3", "1")):      # (toward the dome, away from it)
+    _cut(f"{_n} spine walls", _in, 0, 0); _cut(f"{_n} spine walls", _out, 0, 0); _cut(f"{_n} chamber walls", _in, 0, 0)
+    for _r, _z in (("river", 18.9), ("land", -18.9)):
+        _cut(f"{_r} link walls", _out, 0, _z, 2.2, 3.4); _cut(f"{_n} {_r} range walls", _in, 0, _z, 2.2, 3.4); _cut(f"{_n} {_r} range walls", _out, 0, _z, 2.2, 3.4); _cut(f"{_n} end pavilion walls", _in, 0, _z, 2.2, 3.4)
+        _cut(f"{_n} {_r} range walls", "2" if _r == "river" else "0", _s * 77.7, 0, 2.0, 3.4); _cut(f"{_n} cross range walls", "0" if _r == "river" else "2", _s * 77.7, 0, 2.0, 3.4)
+for _k in ("land front piers", "land front pinnacles"): _P[_k]["at"] = [a for a in _P[_k]["at"] if not (abs(a[0]) < 14 and a[2] < -75)]        # (the ones that stood inside the frontispiece)
+_b = _P["river centre loggia back"]; _P["river centre loggia back"] = {"type": "wall", "width": 31.2, "height": _b["height"], "thickness": _b["length"], "at": [[_b["at"][0][0], _b["at"][0][1], r4_(_b["at"][0][2] + _b["length"] / 2), 0]],
+    "tiers": [{"openings": [{"at": 0, "width": 2.6, "sill": 0, "springing": 4.0, "head": {"profile": "pointed", "spread": .6}, "glass": False}]}], **({"_about": _b["_about"]} if "_about" in _b else {})}
+_o = lambda: [{"at": 0, "width": 2.6, "sill": 0, "springing": 4.0, "head": {"profile": "pointed", "spread": .6}, "glass": False}]
+_P["dome hall"]["faces"] = {**_P["dome hall"].get("faces", {}), **{str(k): _o() for k in DOME_DOORS}}
+write_json(_p, _d, indent=2)
+import interiors; interiors.apply("parliament")   # inside (interiors.py)

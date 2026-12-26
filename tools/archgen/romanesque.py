@@ -1,339 +1,286 @@
-"""ROMANESQUE REVIVAL KIT (2026-12-22, for Neuschwanstein; docs/arch-fidelity.md 2.3): the pieces the historicist
-castle of Ludwig II's kind is put together from, written as the engine's own parts by a generator -- with the plan
-arithmetic of brickgothic.py (faces of an outline, ccw winding) and the newel tower of curtain.py, free of a curtain.
+"""romanesque.py -- THE ROMANESQUE CATHEDRALS OF THE RHINE AND MOSELLE (2026-12-26): Speyer, Worms, Trier. One builder, `Church`, after
+maria_laach.py (its nave is the `basilica` definition, its apse `components/gallery-apse`), told by each cathedral what its ends are:
 
-  lights(at, n, w, sill, spring, gap)        an ARCADED WINDOW: n round-arched lights side by side (1 a single window,
-                                             2 a biforium, 3 a triforium) on a narrow colonnette's gap, centred `at`
-  light_row(L, every, n, w, sill, spring, end, clear)   such groups every `every` metres along a face L long, centred,
-                                             kept `end` from its corners and off the `clear` stretches [(a, b)]
-  facade(P, splits, per_face)                an enclosure's `faces` from per_face(i, mid, e, n, L) -> [ops of tier 0, ...]
-  polygon(c, R, n, out)                      a regular n-gon round c (x, z), R to its corners, a FACE (not a corner)
-                                             looking along the unit `out`; its faces' indices then follow ccw()
-  newel_tower(add, name, pts, y0, top, levels, doors, ...)   A STAIR TOWER on any plan: walls from y0 to top with a
-                                             door at each level where asked, a spiral (newel) stair from y0 to the
-                                             highest level, a floor round its well at every level -- its turn and yaw
-                                             searched so every floor is stepped onto where it is wide (curtain.py's rule)
-  corbel_turret(add, name, places, R, H, rise, ...)   BARTIZANS: round turrets corbelled out of a wall's corner -- three
-                                             corbel courses under the foot, a solid shaft with belts, a cornice, a
-                                             tall slate cone and a gilt finial (one part each for every copy);
-                                             `cantilever`ed (they hang on the corbels)
-  crag(add, name, f, box, cell, fine, ...)   a MOUNTAIN from a height function as `terrain` sheets: the slopes and the
-                                             bare ROCK (steep cells where allowed, no lone patches, broken into ledges),
-                                             a fine grid near the building inside a coarse one (seamless); -> Crag
-                                             (its y(x, z) and rock(x, z))
-  spruces(add, name, pts, ...)               conifers on a slope: a dark cone each, sunk into the ground
+    C = Church(key, dims); C.nave(); C.crossing(...); C.arms(...); C.choir(...); C.octagon(...); C.square_tower / C.round_tower(...)
 
-Frame: x east, z south, y up. Outlines as [(x, z), ...]."""
-import math
-from brickgothic import ccw, faces, area2
-from curtain import inset_world
-
-r4 = lambda v: round(v, 4)
-ROUND = {"profile": "semicircular"}
+The west front faces +z. Dimensions: MEASURED, WELL KNOWN and ESTIMATED are told in each building's _about.
+    python3 tools/archgen/romanesque.py [speyer-cathedral worms-cathedral trier-cathedral]"""
+import math, sys
+from kit import at, r4
+from meshkit import Mesh
+from monument import Site
+from interiors import comp as thing, zone, altar, retable, PAINT, ALTAR, RED, GILT
+PI = math.pi; Q = PI / 2; C8 = math.cos(PI / 8)
+SEMI = {"profile": "semicircular"}; ROM1 = {"style": "romanesque", "orders": 1}; ROM3 = {"style": "romanesque", "orders": 3}
+arch = lambda w, spring, at=0, sill=0, **kw: {"at": r4(at), "width": r4(w), "sill": r4(sill), "springing": r4(spring), "head": SEMI, **kw}
+rose = lambda w, y, at=0, **kw: {"at": r4(at), "width": w, "sill": r4(y), "springing": r4(y), "head": SEMI, "foot": SEMI, **kw}      # y: its middle
+bays = lambda L, w, gap, sill, spr, **kw: {"pattern": str(max(1, int((L - 1.2 + gap) / (w + gap)))), "pier": .4, "width": w, "gap": gap, "sill": sill, "springing": r4(spr), "head": SEMI, **kw}
+comp = lambda use, params, places, **kw: {"type": "component", "use": use, "params": params, "at": places, **kw}
 
 
-# ---------------------------------------------------------------------------------------------------- openings
-def lights(at, n, w, sill, spring, gap=0.3, head=ROUND, **kw):
-    """n round-arched lights w wide on colonnettes `gap` wide, the group centred `at` along the face"""
-    span = n * w + (n - 1) * gap
-    return [{"at": r4(at - span / 2 + w / 2 + k * (w + gap)), "width": r4(w), "sill": r4(sill), "springing": r4(spring), "head": head, **kw}
-            for k in range(n)]
+class Church:
+    def __init__(self, key, name, **p):
+        self.S = Site(key, name); self.add = self.S.D.add; self.__dict__.update(p); s = self
+        s.NL = s.BAYS * s.BAY; s.HB = s.NW / 2 + s.PT; s.SQ = 2 * s.HB; s.AWT = s.AW + s.AT; s.BW = s.SQ + 2 * s.AWT
+        s.CROWN = s.SPRING + s.OPEN / 2; s.AISLE_TOP = s.CROWN + s.AW / 2 + .6; s.EAVE = s.AISLE_TOP + 1.2; s.ROOF = s.TOP + s.GAL
+        s.RIDGE = s.ROOF + (s.HB + .3) * math.tan(math.radians(s.PITCH)); s.LOM = {"arch": s.LA, "bay": s.BAY, "lesene": .6}; s.big = arch(s.NW - .6, s.CLEAR)
+
+    def nave(self, ribs=False, about=None, nm="nave", zc=0, bays=None):
+        """the nave; or, given a name, its middle zc and its bays, another such body (a choir with aisles)"""
+        s = self; add = s.add; n_, NL = bays or s.BAYS, (bays or s.BAYS) * s.BAY; pre = "" if nm == "nave" else nm + " "; b = s.VB * s.BAY / 2; A = s.NW / 2
+        add(nm, comp("basilica", {"bays": n_, "bayLen": s.BAY, "naveW": s.NW, "aisleW": s.AW, "pierT": s.PT, "aisleT": s.AT, "openW": s.OPEN, "spring": s.SPRING, "crown": r4(s.CROWN), "arcadeH": s.ARC,
+                                      "clearH": s.CLEAR, "naveTop": s.TOP, "aisleSpring": r4(s.CROWN), "aisleTop": r4(s.AISLE_TOP), "arch": "semicircular", "winW": s.WIN[0], "winSill": s.WIN[1], "clearWinW": s.CWIN[0],
+                                      "clearSill": s.CWIN[1], "clearSpring": s.CWIN[2], "lombard": s.__dict__.get("LOMB", 1), "lombardArch": s.LA, **({"aisleAlongArch": "segmental", "aisleAlongRise": r4(s.AW / 2)} if s.BAY > s.AW else {})}, [[0, 0, r4(zc), 0]], build=["arcade", "clerestory", "aisle wall", "aisle vault"]), about)
+        sp = lambda a, c: r4((a * a - c * c) / (2 * c * c)) if a > c else 0
+        across, along = (SEMI, {"profile": "pointed", "spread": sp(A, b)}) if b < A else (SEMI, {"profile": "segmental", "rise": r4(A)}) if b > A + .05 else (SEMI, SEMI)
+        if s.CLEAR + A > s.TOP - .1: raise ValueError("the nave's vault stands over its walls' top")
+        add(nm + " vault", {"type": "groin", "width": s.NW, "length": r4(2 * b), "springing": s.CLEAR, "top": s.TOP, "clears": r4(s.CROWN), "across": across, "along": along,
+                           "at": [[0, 0, r4(zc - NL / 2 + b), 0]], "repeat": {"count": round(n_ / s.VB), "step": [0, 0, r4(2 * b), 0]}}, "the nave's groin vaults, each over two bays of the arcade" if s.VB == 2 else "the nave's vaults, one to a bay")
+        if ribs: add(nm + " ribs", {"type": "ribs", "on": nm + " vault", "width": .5, "depth": .35, "wall": {"width": .7, "depth": .3}}, "the heavy ribs of the nave's vaults")
+        else:
+            m = Mesh(); n = 20
+            for k in range(1, round(n_ / s.VB)):
+                z = zc - NL / 2 + 2 * b * k
+                m.rings([[(r * math.cos(PI * i / n), s.CLEAR + r * math.sin(PI * i / n), z + e) for r, e in ((A + .02, -.75), (A + .02, .75), (A - .45, .75), (A - .45, -.75))] for i in range(n + 1)])
+            add(pre + "transverse arches", m.part(), "the broad arches across the nave between its vaults")
+        for i, (sn, rad, ks) in enumerate((("great shafts", s.SH, range(0, n_ + 1, 2)), ("lesser shafts", s.SH * .68, range(1, n_, 2)))):
+            at_ = [[r4(q * A), 0, r4(zc - NL / 2 + k * s.BAY), 0] for k in ks for q in (-1, 1) if 0 < k < n_]
+            if not at_: continue
+            h = s.CLEAR; add(pre + sn, {"type": "column", "radius": r4(rad), "height": h, "sides": 14, "at": at_}, "the shafts up the piers' faces, a strong one under every arch of the vault and a slighter one between" if i == 0 else None)
+            c = Mesh(); c.lathe([(rad * 1.02, h - 1.5), (rad * 1.5, h - .5), (rad * 1.6, h - .4), (rad * 1.6, h)], 8); c.lathe([(rad * 1.5, 0), (rad * 1.5, .5), (rad * 1.25, .7), (rad * 1.02, .85)], 14); add(pre + sn + "' capitals", c.part(at=at_))
+        add(pre + "aisle roofs", {"type": "roof", "form": "shed", "width": r4(s.AWT), "length": r4(NL), "pitch": s.SHED, "at": [[r4(-(s.BW / 2 + s.HB) / 2), r4(s.EAVE), r4(zc), 0], [r4((s.BW / 2 + s.HB) / 2), r4(s.EAVE), r4(zc), PI]]})
+        s.gallery(nm, s.SQ, NL, 0, zc); add(nm + " roof", {"type": "roof", "form": "gable", "width": r4(s.SQ + .6), "length": r4(NL), "pitch": s.PITCH, "at": [[0, r4(s.ROOF), r4(zc), 0]]})
+
+    def gallery(self, nm, w, l, x, z):
+        """the DWARF GALLERY under the eaves: an open arcade on the walls' outer edge, the wall behind it"""
+        s = self
+        if not s.GAL: return
+        first = "gallery" not in s.__dict__.setdefault("said", {}); s.said["gallery"] = 1; e = {"type": "enclosure", "height": s.GAL, "at": [at(x, s.TOP, z)]}
+        s.add(f"{nm} gallery", {**e, "plan": {"rect": [r4(w), r4(l)]}, "thickness": .42, "glass": False, "openings": [], "faces": {str(i): bays((w, l)[i % 2], .85, .62, .55, s.GAL - .95) for i in range(4)}}, "THE DWARF GALLERY: the open arcade that runs round the whole cathedral under its eaves" if first else None)
+        s.add(f"{nm} gallery wall", {**e, "plan": {"rect": [r4(w - 2.4), r4(l - 2.4)]}, "thickness": .5, "openings": []})
+
+    def vault(self, nm, x, z, w, l):
+        s = self; a = {"profile": "segmental", "rise": r4(min(w, s.NW) / 2)}; f = lambda d: SEMI if abs(d - s.NW) < .05 else ({"profile": "segmental", "rise": r4(s.NW / 2)} if d > s.NW else {"profile": "pointed", "spread": r4(((s.NW / 2) ** 2 - (d / 2) ** 2) / (2 * (d / 2) ** 2))})
+        s.add(nm, {"type": "groin", "width": r4(w), "length": r4(l), "springing": s.CLEAR, "top": s.TOP, "across": f(w), "along": f(l), "at": [at(x, 0, z)]})
+
+    def crossing(self):
+        s = self; s.EZ = -s.NL / 2 - s.HB
+        s.add("crossing", {"type": "enclosure", "plan": {"rect": [r4(s.SQ), r4(s.SQ)]}, "thickness": s.PT, "height": s.TOP, "openings": [s.big], "interior": True, "at": [at(0, 0, s.EZ)]}, "the crossing: a great arch in each face"); s.vault("crossing vault", 0, s.EZ, s.NW, s.NW)
+
+    def arms(self, TL, storeys, front, h1):
+        """the transept's arms: `storeys` the windows of a plain bay in the tiers over h1, `front` the end walls' foot"""
+        s = self; add = s.add; TX = s.HB + TL / 2; a = s.HB + s.AW / 2 - TX; hi = {"openings": storeys, "lombard": s.LOM}
+        for q, nm in ((1, "south"), (-1, "north")):
+            add(f"{nm} transept", {"type": "enclosure", "plan": {"rect": [r4(TL), r4(s.SQ)]}, "thickness": s.PT, "height": s.TOP, "openings": [], "interior": True, "at": [at(q * TX, 0, s.EZ)], "tiers": [{"h": h1, "openings": []}, hi],
+                                   "faces": {("3" if q > 0 else "1"): [s.big], "0": [{"h": h1, "openings": [arch(s.OPEN, s.SPRING, q * a)]}, hi], ("1" if q > 0 else "3"): [{"h": h1, "openings": front[0 if q > 0 else 1]}, hi]}}, "the transept's arms" if q > 0 else None)
+            s.vault(f"{nm} transept vault", q * (TX - s.PT / 2), s.EZ, TL - s.PT, s.NW); s.gallery(f"{nm} transept", TL, s.SQ, q * TX, s.EZ)
+            add(f"{nm} transept roof", {"type": "roof", "form": "gable", "width": r4(s.SQ + .6), "length": TL, "pitch": s.PITCH, "frieze": {"arch": s.LA, "ends": [1]}, "at": [at(q * TX, s.ROOF, s.EZ, q * Q)]})
+
+    def choir(self, L, spring, gal=3.2, rise=6.0, windows=(), win=(1.6, 5.0, 10.0), about=None, z0=None):
+        s = self; z0 = s.EZ - s.HB if z0 is None else z0; z = z0 - L / 2; s.CZ, s.AZ = z, z0 - L; side = [{"h": r4(s.TOP * .5), "openings": []}, {"openings": list(windows), "lombard": s.LOM}]
+        s.add("choir", {"type": "enclosure", "plan": {"rect": [r4(s.SQ), r4(L)]}, "thickness": s.PT, "height": s.TOP, "openings": [], "interior": True, "at": [at(0, 0, z)], "faces": {"0": [s.big], "2": [arch(s.NW - .6, spring)], "1": side, "3": side}}, "the choir's bay before the apse")
+        s.vault("choir vault", 0, z, s.NW, L - 2 * s.PT); s.gallery("choir", s.SQ, L, 0, z)
+        s.add("choir roof", {"type": "roof", "form": "gable", "width": r4(s.SQ + .6), "length": L, "pitch": s.PITCH, "frieze": {"arch": s.LA, "ends": [0]}, "at": [at(0, s.ROOF, z)]})
+        s.add("apse", comp("components/gallery-apse", {"R": r4(s.HB), "T": s.PT, "spring": spring, "galH": gal, "roofRise": rise, "winW": win[0], "winSill": win[1], "winSpring": win[2]}, [at(0, 0, s.AZ, PI)], build=["walls", "conch", "gallery", "gallery wall"]), about or "the apse: round-arched windows, the conch, the dwarf gallery under the eaves and the half cone")
+        cr, rp = s.NW / 2 + .9, s.HB - .45 - .7; top = spring + math.sqrt(max(0, cr * cr - rp * rp)) + .1 + gal   # (gallery-apse's own sums; its roof has a flat underside, which a conch this tall would stand through)
+        for r in (0, 2, 4, 6, cr - .1):
+            if spring + math.sqrt(cr * cr - r * r) > top + rise * (1 - r / (s.HB + .3)) - .1: raise ValueError(f"the conch stands through the apse's roof at {r}")
+        s.add("apse roof", {"type": "dome", "sweep": .5, "sides": 16, "radius": r4(s.HB + .3), "thickness": 0, "cap": False, "head": {"profile": "trigonal", "rise": rise}, "at": [at(0, top, s.AZ, PI)], "standsOn": ["apse"]})
+
+    def octagon(self, nm, z, r_in, h, gal, roof, about=None, cross=True, depth=None):
+        """a tower of eight sides over a vaulted square, rising out of the roofs that cross round it: `h` its height over their ridge up to its dwarf gallery"""
+        s = self; add = s.add; SL = .4; R = r4(r_in / C8); H = r4(s.RIDGE - s.TOP - SL); L = r4(depth or s.SQ)
+        if cross:
+            for k, yaw in ((1, 0), (2, Q)): add(f"{nm} roof over the square {k}", {"type": "roof", "form": "gable", "width": r4(s.SQ + .6), "length": r4(s.SQ), "pitch": s.PITCH, "at": [at(0, s.ROOF, z, yaw)]})
+            if s.GAL: s.gallery(nm, s.SQ, s.SQ, 0, z)
+        add(f"{nm} floor", {"type": "box", "width": r4(s.SQ), "length": L, "height": SL, "at": [at(0, s.TOP, z)], "flatRoof": True}); y = s.TOP + SL
+        add(f"{nm} tower", {"type": "enclosure", "plan": {"sides": 8, "radius": R}, "thickness": 1.1, "height": r4(H + h), "glass": False, "at": [at(0, y, z)], "standsOn": [f"{nm} floor"],
+                            "tiers": [{"h": H, "openings": []}, {"openings": {"pattern": "2", "width": 1.3, "gap": 1.1, "pier": .9, "sill": r4(h - 4.6), "springing": r4(h - 2.0), "head": SEMI, "surround": ROM1}, "lombard": {**s.LOM, "arch": .6}}]}, about); y += H + h
+        add(f"{nm} dwarf gallery", {"type": "enclosure", "plan": {"sides": 8, "radius": R}, "thickness": .42, "height": gal, "glass": False, "openings": bays(2 * R * math.sin(PI / 8), .8, .55, .5, gal - .9), "at": [at(0, y, z)], "standsOn": [f"{nm} tower"]})
+        add(f"{nm} dwarf gallery wall", {"type": "enclosure", "plan": {"sides": 8, "radius": r4(R - 1.15)}, "thickness": .5, "height": gal, "openings": [], "at": [at(0, y, z)], "standsOn": [f"{nm} tower"]}); y += gal
+        add(f"{nm} roof", {"type": "dome", "sides": 8, "radius": r4(R + .35), "thickness": 0, "head": roof, "at": [at(0, y, z)], "standsOn": [f"{nm} dwarf gallery"]})
+        add(f"{nm} finial", {"type": "column", "radius": .12, "height": 2.4, "sides": 6, "at": [at(0, 0, z)], "atop": f"{nm} roof", "standsOn": [f"{nm} roof"]})
+
+    def square_tower(self, nm, places, w, y, top, n, pitch=60, blind=2, about=None, on=None, helm=True):
+        s = self; H = top - y - (w * math.tan(math.radians(pitch)) if helm else 0); h = H / n; T = []
+        for i in range(n):
+            wd = r4(w * .125); o = [] if i < blind else {"pattern": "2" if i < n - 2 else "3", "width": wd, "gap": .5, "pier": .7, "sill": r4(h * .3), "springing": r4(h * .8 - wd / 2 - .3), "head": SEMI, "surround": ROM1}
+            T.append({**({"h": r4(h)} if i < n - 1 else {}), "openings": o, "lombard": {**s.LOM, "arch": .55, "bay": w * 2}})
+        kw = {"standsOn": on} if on else {}
+        s.add(nm, {"type": "enclosure", "plan": {"rect": [r4(w), r4(w)]}, "thickness": 1.2, "height": r4(H), "glass": False, "tiers": T, "at": [at(x, y, z) for x, z in places], **kw}, about)
+        if helm:
+            s.add(f"{nm} helms", {"type": "helm", "sides": 4, "width": r4(w), "pitch": pitch, "frieze": {"arch": .5}, "at": [at(x, y + H, z) for x, z in places], "standsOn": [nm]}, "their RHENISH HELMS: a gable on every side, a rhombus over every corner")
+            s.add(f"{nm} finials", {"type": "column", "radius": .1, "height": 2.0, "sides": 6, "at": [at(x, 0, z) for x, z in places], "atop": f"{nm} helms", "standsOn": [f"{nm} helms"]})
+        return y + H
+
+    def spired(self, nm, places, w, y, top, n, rise, blind=2, about=None, on=None, sides=4):
+        """a square tower with a slender spire `rise` high instead of a helm, spirelets at its corners"""
+        s = self; y1 = s.square_tower(nm, places, w, y, top - rise, n, blind=blind, about=about, on=on, helm=False); m = Mesh(); R = w / 2 / math.cos(PI / sides) * .97
+        m.box(0, 0, w + .5, w + .5, y1, y1 + .4); m.lathe([(R, y1 + .4), (R * .78, y1 + rise * .16), (.05, y1 + rise), (.0, y1 + rise + .02)], sides)
+        if sides != 4: [m.lathe([(w * .13, y1 + .4), (w * .13, y1 + 1.8), (.0, y1 + 1.8 + rise * .2)], 6, p * w * .38, q * w * .38) for p in (-1, 1) for q in (-1, 1)]
+        s.add(f"{nm} spires", m.part(at=[at(x, 0, z) for x, z in places], standsOn=[nm])); return y1
+
+    def polygon(self, nm, z, yaw, H, win, about=None, rise=6.0, spr=None):
+        """a choir's end of five sides, a tall window in each: win (width, sill, springing); its wall H high, its roof"""
+        s = self; ro, ri = r4(s.HB / math.cos(PI / 10)), r4(s.NW / 2); ring = {"type": "ring", "count": 10, "at": [8, 9, 0, 1, 2], "rOuter": ro, "rInner": ri, "place": [at(0, 0, z, yaw)]}
+        s.add(nm, {**ring, "height": r4(H - .5), "opening": {"width": win[0], "sill": win[1], "springing": win[2], "head": {"profile": "pointed", "spread": .8} if spr else SEMI, "surround": ROM1}, "lombard": {"arch": .5, "lesene": .3, "bay": 9}}, about)
+        s.add(f"{nm} ceiling", {**ring, "rInner": .02, "y": r4(H - .5), "height": .5, "solid": True, "standsOn": [nm]}); s.S.D.parts[f"{nm} interior"] = {"type": "interior", "plan": {"sides": 20, "radius": r4((ro + ri) / 2)}, "arc": [-90, 90], "height": r4(H - .5), "at": [at(0, 0, z, yaw)]}
+        s.add(f"{nm} roof", {"type": "dome", "sweep": .5, "sides": 10, "radius": r4(ro + .35), "thickness": 0, "head": {"profile": "trigonal", "rise": rise}, "at": [at(0, H, z - .3 * math.cos(yaw), yaw)], "standsOn": [f"{nm} ceiling"]})
+
+    def round_tower(self, nm, places, R, storeys, cone, y=0, wall=.9, n=12, about=None, on=None):
+        """a round tower: storeys [(height, opening width or 0)], a ring moulding on each, a cone"""
+        s = self; M = Mesh()
+        for i, (h, w) in enumerate(storeys):
+            d = {"type": "ring", "count": n, "rOuter": R, "rInner": r4(R - wall), "height": r4(h), "y": r4(y), "place": [at(x, 0, z) for x, z in places], "glass": False, **({"standsOn": on} if on else {})}
+            d.update({"opening": {"width": w, "sill": r4(h * .28), "springing": r4(h * .78 - w / 2), "head": SEMI}} if w else {"solid": True}); s.add(f"{nm} {i + 1}", d, about if i == 0 else None); y += h; on = [f"{nm} {i + 1}"]
+            M.lathe([(R - .1, y - .5), (R + .04, y - .45), (R + .2, y - .2), (R + .2, y), (R - .1, y)], 24)
+        s.add(f"{nm} cornices", M.part(at=[at(x, 0, z) for x, z in places])); s.add(f"{nm} caps", {"type": "dome", "sides": 16, "radius": r4(R + .35), "thickness": 0, "head": {"profile": "trigonal", "rise": cone}, "at": [at(x, y, z) for x, z in places], "standsOn": on})
+        s.add(f"{nm} finials", {"type": "column", "radius": .1, "height": 1.8, "sides": 6, "at": [at(x, 0, z) for x, z in places], "atop": f"{nm} caps", "standsOn": [f"{nm} caps"]}); return y
+
+    def inside(self, steps=6, pews=True, crown=0, z_pews=None, stalls=True):
+        """the sanctuary raised on steps, the high altar with its cross and candles, stalls, benches, lamps, the hanging crown"""
+        s = self; add = s.add; m = Mesh(); z1 = s.EZ + s.HB - s.PT - .6; z0 = s.AZ - .2; w = s.NW - .7
+        for k in range(steps): add("sanctuary" if k == 0 else f"sanctuary step {k + 1}", {"type": "box", "width": r4(w), "length": r4(z1 - k * .42 - z0), "height": .16, "walked": True, "at": [at(0, k * .16, (z1 - k * .42 + z0) / 2)]}, "the sanctuary, raised on its steps" if k == 0 else None)
+        Y = steps * .16; Z = s.AZ + 1.6; m.box(0, Z, 3.0, 1.3, Y, Y + 1.0); m.box(0, Z, 3.3, 1.55, Y + 1.0, Y + 1.14); add("high altar", m.part(), "the high altar")
+        g, c = Mesh(), Mesh()
+        for x in (-1.2, -.85, .85, 1.2): g.lathe([(.12, Y + 1.14), (.03, Y + 1.25), (.03, Y + 1.7), (.09, Y + 1.75), (.0, Y + 1.76)], 8, x, Z); c.lathe([(.035, Y + 1.76), (.035, Y + 2.2), (.0, Y + 2.24)], 6, x, Z)
+        g.box(0, Z, .5, .3, Y + 1.14, Y + 1.24); g.box(0, Z, .1, .06, Y + 1.24, Y + 3.0); g.box(0, Z, .95, .06, Y + 2.3, Y + 2.42)
+        if crown:
+            y, r, zc = s.CROWN + 2.0, crown, s.EZ; prof = [(r, y - .35), (r + .06, y - .35), (r + .06, y + .35), (r, y + .35)]
+            g.rings([[(a * math.cos(2 * PI * i / 40), b, zc + a * math.sin(2 * PI * i / 40)) for a, b in prof] for i in range(40)], caps=False, loop=True); h = s.TOP - s.NW * .02 - .35
+            for i in range(12):
+                t = PI / 6 * i; x, z = (r + .03) * math.cos(t), zc + (r + .03) * math.sin(t); g.box(x, z, .5, .5, y - .5, y + .8); g.lathe([(.36, y + .8), (.0, y + 1.5)], 4, x, z)
+                if i % 3 == 0: g.rings([[(x * q + .03 * e, yy, zc + (z - zc) * q + .03 * f) for e, f in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for q, yy in ((1, y + .3), (.02, y + r * 1.3))])
+                for j in range(3): u = t + PI / 24 * (j + 1); c.lathe([(.05, y + .35), (.05, y + .75), (.0, y + .8)], 6, r * math.cos(u), zc + r * math.sin(u))
+            g.box(0, zc, .07, .07, y + r * 1.3 - .1, h)
+        add("altar gilt", g.part(), "candlesticks and cross" + (", and the great hanging crown of the crossing" if crown else "")); add("candles", c.part())
+        if stalls: add("choir stalls", thing("choir-stall", [[r4(q * (s.NW / 2 - 1.3)), r4(Y), r4(s.EZ + 1.6 - .72 * k), r4(-q * Q)] for q in (-1, 1) for k in range(8)]))
+        if pews: L = s.NL * .72; zp = z_pews if z_pews is not None else -s.NL / 2 + 3 + L / 2; add("seating", zone("seating", r4(s.NW - 2 * s.SH - 1.2), r4(L), [0, 0, r4(zp), r4(Q)]))
 
 
-def light_row(L, every, n, w, sill, spring, end=1.6, clear=(), gap=0.3, **kw):
-    """groups of n lights every `every` metres along a face L long, centred; none within `end` of a corner or within half
-    a metre of a `clear` stretch (a door, a tower against the face)"""
-    span = n * w + (n - 1) * gap
-    k = max(0, int((L - 2 * end - span) // every) + 1) if L - 2 * end >= span else 0
-    out = []
-    for j in range(k):
-        a = (j - (k - 1) / 2) * every
-        if any(a + span / 2 > c0 - .5 and a - span / 2 < c1 + .5 for c0, c1 in clear): continue
-        out += lights(a, n, w, sill, spring, gap, **kw)
-    return out
+def finish(stone, inside, vaults, roof, first=(), palette_glass="chartres", dark=None, floor=("floors/flagstones", "sandstone-grey"), trim=None, stalls=True):
+    g = lambda **k: {"parts": ["kind:glass"], "map": "opening", "palette": palette_glass, **k}; tall = ["grisaille lattice", "saint peter", "grisaille strap", "saint bishop", "medallion stack", "saint king"]
+    return [*first, {"parts": ["altar gilt"], **GILT}, {"parts": ["candles"], "color": "#eee4c9", "accent": "#dccfae"}, {"parts": ["high altar"], "pattern": "stone/marble", "palette": ["#b9a58c", "#a08a70", "#cfbea6", "#7d6a54"]},
+            *([{"parts": ["choir stall oak", "choir stall desk"], "color": "#5b3d25", "accent": "#3b2616", "pat": "wood"}] if stalls else []),
+            g(opening="round", pattern="glass/rose chartres"), g(opening="head", pattern="glass/tracery white", palette="grisaille"), *[g(opening="tall", nth=[6, i], turn=90, pattern=f"glass/{p}") for i, p in enumerate(tall)],
+            *[g(opening="short", nth=[2, i], pattern=f"glass/{p}") for i, p in enumerate(("medallion majesty", "medallion annunciation"))], {"parts": ["kind:glass"], "pattern": "painted/stained glass", "palette": "stained"},
+            {"parts": ["kind:roof", "kind:dome"], "surface": "roof", "pattern": roof[0], "palette": roof[1]}, {"parts": ["kind:vault", "kind:groin"], "pattern": "stone/plaster", "palette": vaults},
+            {"surface": "floor", "side": "in", "pattern": floor[0], "palette": floor[1]}, {"surface": "floor", "pattern": "floors/flagstones", "palette": "granite"}, {"parts": ["kind:moulding"], "pattern": "stone/ashlar fine", "palette": trim or stone},
+            {"side": "in", "pattern": "stone/ashlar", "palette": inside}, {"pattern": "stone/ashlar", "palette": stone}]
 
 
-def facade(P, splits, per_face):
-    """the `faces` of an enclosure on outline P (already ccw()): per_face(i, mid, e, n, L) returns one list of openings
-    per tier (len(splits) + 1 of them; the tiers are `splits` high, the last the rest)"""
-    out = {}
-    for i, (m, e, n, L) in enumerate(faces(P)):
-        o = per_face(i, m, e, n, L)
-        out[str(i)] = [{"h": r4(h), "openings": o[k]} for k, h in enumerate(splits)] + [{"openings": o[len(splits)]}]
-    return out
+BASE = lambda m, h=.5, n=3: dict(base={"height": h, "steps": n, "stepOut": .5, "margin": m}, railing={"type": "stone"})
 
 
-def along(P, i, q):
-    """how far along face i of P (from its middle, toward P[i+1]) the point q lies"""
-    m, e, n, L = faces(P)[i]
-    return (q[0] - m[0]) * e[0] + (q[1] - m[1]) * e[1]
+# ================================================================ SPEYER
+def speyer():
+    s = Church("speyer-cathedral", "Speyer Cathedral", BAYS=12, BAY=5.9, VB=2, NW=14.0, PT=2.2, AW=7.9, AT=1.7, OPEN=3.5, SPRING=8.2, ARC=18.4, CLEAR=26.0, TOP=33.2, GAL=3.0, PITCH=32, SHED=16, LA=.85, SH=.62, WIN=(2.0, 4.6), CWIN=(2.1, 2.3, 5.0))
+    s.nave(about="the nave of 1030-61, the greatest of its time: twelve arches a side on piers with tall shafts, the clerestory over a broad field of wall, groin-vaulted aisles")
+    s.crossing(); hi = {"pattern": "2", "width": 2.2, "gap": 3.0, "pier": 2.0, "sill": 4.0, "springing": 10.0, "head": SEMI, "surround": ROM1}
+    s.arms(18.3, hi, [[arch(2.2, 9.5, -4.0, 4.5, surround=ROM1), arch(2.2, 9.5, 4.0, 4.5, surround=ROM1)]] * 2, 16.0)
+    s.choir(10.4, 17.5, gal=3.4, rise=6.5, win=(1.8, 6.5, 12.0), about="the APSE of about 1090: tall blind arches with windows, the dwarf gallery under the eaves, the half cone")
+    s.octagon("crossing", s.EZ, 7.6, 7.2, 3.2, {"profile": "semicircular"}, "the octagon over the crossing with its own dwarf gallery and a domed roof")
+    w = 8.4; s.square_tower("east towers", [(q * (s.HB + w / 2), s.EZ - s.HB - w / 2) for q in (-1, 1)], w, 0, 71.2, 8, 58, 3, "the two EAST TOWERS in the angles of transept and choir, 71.2 m")
+    # the westwork (Heinrich Huebsch, 1854-58): a block as wide as the church, a gable with the rose, the octagon and two towers behind it
+    D = 15.0; WZ = s.NL / 2 + D / 2; HW = 21.0; a = s.HB + s.AWT / 2
+    s.add("westwork", {"type": "enclosure", "plan": {"rect": [r4(s.SQ), D]}, "thickness": s.PT, "height": s.TOP, "openings": [], "interior": True, "at": [at(0, 0, WZ)],
+                       "faces": {"0": [{"h": 17.0, "openings": [arch(5.2, 7.4, surround=ROM3)]}, {"openings": [rose(7.4, 7.2)], "lombard": s.LOM}], "2": [{"h": 17.0, "openings": [arch(4.6, 7.4, surround=ROM3)]}, {"openings": []}],
+                                 "1": [{"h": HW, "openings": [arch(3.0, 5.0)]}, {"openings": []}], "3": [{"h": HW, "openings": [arch(3.0, 5.0)]}, {"openings": []}]}}, "the WESTWORK of 1854-58 in bands of yellow and red stone: the great portal, the rose over it, the hall of the emperors inside")
+    s.vault("westwork vault", 0, WZ, s.NW, D - 2 * s.PT); s.gallery("westwork", s.SQ, D, 0, WZ)
+    s.add("westwork roof", {"type": "roof", "form": "gable", "width": r4(s.SQ + .6), "length": D, "pitch": s.PITCH, "frieze": {"arch": .85, "ends": [1]}, "at": [at(0, s.ROOF, WZ)]})
+    side = {"0": [{"h": 11.5, "openings": [arch(3.4, 5.2, surround=ROM3)]}, {"openings": {"pattern": "2", "width": 1.4, "gap": 1.0, "pier": 1.0, "sill": 2.0, "springing": 5.4, "head": SEMI, "surround": ROM1}, "lombard": s.LOM}]}
+    for q, nm in ((1, "south"), (-1, "north")):
+        s.add(f"{nm} hall", {"type": "enclosure", "plan": {"rect": [r4(s.AWT), D]}, "thickness": 1.4, "height": HW, "interior": True, "at": [at(q * a, 0, WZ)], "tiers": [{"h": 11.5, "openings": [arch(1.6, 7.0, 0, 4.0)]}, {"openings": [arch(1.4, 5.0, 0, 2.0)], "lombard": s.LOM}],
+                             "faces": {**side, "2": [{"h": 11.5, "openings": [arch(3.0, 5.0)]}, {"openings": []}], ("3" if q > 0 else "1"): [{"h": 11.5, "openings": [arch(3.0, 5.0)]}, {"openings": []}]}}, "the halls beside it, a portal in each" if q > 0 else None)
+    s.add("halls' tops", {"type": "box", "width": r4(s.AWT), "length": D, "height": .5, "flatRoof": True, "at": [at(q * a, HW, WZ) for q in (-1, 1)]}); tz = s.NL / 2 + 4.6
+    s.square_tower("west towers", [(q * a, tz) for q in (-1, 1)], 8.2, HW + .5, 65.6, 5, 56, 1, "the two WEST TOWERS, 65.6 m", on=["halls' tops"])
+    s.add("halls' roofs", {"type": "roof", "form": "shed", "width": r4(s.AWT + .3), "length": 6.0, "pitch": 14, "at": [at(-a, HW + .5, s.NL / 2 + D - 2.9, 0), at(a, HW + .5, s.NL / 2 + D - 2.9, PI)], "standsOn": ["halls' tops"]})
+    s.octagon("west", s.NL / 2 + 6.9, 6.3, 5.4, 3.0, {"profile": "trigonal", "rise": 7.0}, "the western octagon between the towers, behind the gable", cross=False, depth=13.8)
+    f, g = Mesh(), Mesh(); f.box(0, 0, 3.45, .12, 0, 4.2); [g.box(x, .02, w, .2, y0, y1) for x, w, y0, y1 in ((-1.8, .16, -.16, 4.36), (1.8, .16, -.16, 4.36), (0, 3.45, -.16, 0), (0, 3.45, 4.2, 4.36))]
+    P = [at(q * (s.NW / 2 - .05), 12.7, -s.NL / 2 + (k + .5) * s.BAY, -q * Q) for q in (-1, 1) for k in range(s.BAYS)]; s.add("paintings' frames", g.part(at=P), "the PAINTINGS between arcade and clerestory (Johann Schraudolph, 1846-53): twenty-four scenes, types here")
+    for k in range(3): s.add(f"paintings {k + 1}", f.part(at=P[k::3]))
+    s.inside(crown=3.0, steps=7); b = Mesh(); z = s.NL / 2 + D + 17
+    b.lathe([(1.5, .0), (1.5, .25), (.8, .4), (.55, .7), (.6, 1.0), (1.2, 1.35), (1.75, 1.75), (1.95, 2.15), (2.0, 2.2), (1.85, 2.2), (1.5, 1.75), (.9, 1.5), (.0, 1.42)], 24, 0, z); s.add("Domnapf", b.part(), "the DOMNAPF (1490), the great stone bowl before the west front, filled with wine when a new bishop came")
+    red, yel = ["#b98a74", "#c79c84", "#a87762", "#d5b196"], ["#c9a982", "#b78068", "#d6bb95", "#a86f5a"]
+    s.S.write("SPEYER CATHEDRAL (St Mary and St Stephen, begun by Conrad II in 1030, vaulted by Henry IV about 1080-1106), the largest Romanesque church standing, burial place of eight emperors and kings; World Heritage. MEASURED (Wikipedia): 134 m long, 37.62 m across the nave and aisles, the nave 14 m wide and 33 m high to its vaults' crowns, the east towers 71.2 m, the west towers 65.6 m. WELL KNOWN: twelve arches a side with shafts alternately strong and slight, groin vaults over double bays, the dwarf gallery round the whole building, two octagons and four towers, the westwork of 1854-58 in striped stone, Schraudolph's paintings (1846-53) between arcade and clerestory. ESTIMATED: the bays (5.9 m), the storeys, the windows. NOT BUILT: the crypt with its forty-two vaults and the imperial tombs, the open dome over the crossing (a vault closes it here), the chapels of St Afra and St Emmeram, the statues of the portal.",
+              finish(red, ["#d3bfa6", "#c6b096", "#dfcfb9", "#b39c82"], ["#e8dfcd", "#dcd2be", "#f0e9da", "#cfc4ae"], ("roofs/sheet metal", "copper"), floor=("floors/flagstones", ["#b98f7c", "#a87e6b", "#c7a08d", "#8f6857"]),
+                     first=[{"parts": ["Domnapf"], "pattern": "stone/granite", "palette": ["#a9897a", "#977767", "#b99a8b", "#7d6052"]}, {"parts": ["great shafts", "lesser shafts", "transverse arches"], "pattern": "stone/banded ashlar", "palette": ["#c9a78c", "#b4836c", "#d8bda4", "#a3745e"]},
+                            {"parts": ["paintings' frames"], **GILT}, *[{"parts": [f"paintings {k + 1}"], "pattern": "panels/retable saint" + ("" if k == 0 else f" {k + 1}"), "align": "part", "scale": 3, "whole": True} for k in range(3)],
+                            *[{"parts": [p], "side": "out", "pattern": "stone/striped courses", "palette": yel, "_about": "the westwork's bands"} for p in ("westwork", "south hall", "north hall", "westwork gallery")]]),
+              {"color": red[0], "accent": red[2], "pat": "ashlar"}, "Speyer Cathedral (tools/archgen/romanesque.py)", **BASE(5))
 
 
-def face_toward(P, d):
-    """the index of the face of P whose outward normal is nearest the unit direction d"""
-    return max(range(len(P)), key=lambda i: faces(P)[i][2][0] * d[0] + faces(P)[i][2][1] * d[1])
+# ================================================================ WORMS
+def worms():
+    s = Church("worms-cathedral", "Worms Cathedral", BAYS=10, BAY=5.4, VB=2, NW=10.8, PT=1.8, AW=6.0, AT=1.3, OPEN=3.2, SPRING=6.4, ARC=14.0, CLEAR=20.6, TOP=26.4, GAL=0, PITCH=45, SHED=17, LA=.75, SH=.5, WIN=(1.8, 3.8), CWIN=(1.8, 2.2, 5.2))
+    s.nave(ribs=True, about="the nave (about 1110-81): ten arches a side on piers, the wall between arcade and clerestory cut with blind arches, groin-vaulted aisles")
+    s.crossing(); hi = {"pattern": "2", "width": 1.6, "gap": 2.6, "pier": 1.6, "sill": 3.0, "springing": 7.6, "head": SEMI, "surround": ROM1}
+    s.arms(10.9, hi, [[arch(2.6, 4.4, surround=ROM3)], [arch(1.8, 8.0, 0, 4.0, surround=ROM1)]], 12.6)
+    s.choir(9.0, 13.5, gal=3.0, rise=5.0, win=(1.6, 5.0, 9.6), windows=[arch(1.8, 8.0, 0, 3.0, surround=ROM1)], about="the EAST CHOIR's apse (about 1130) with its dwarf gallery")
+    s.octagon("crossing", s.EZ, 5.7, 7.4, 3.0, {"profile": "trigonal", "rise": 7.2}, "the octagon over the crossing with its dwarf gallery")
+    R = 3.6; s.round_tower("east stair towers", [(q * (s.HB + R - .5), s.AZ - 1.2) for q in (-1, 1)], R, [(9.5, 0), (9.0, 0), (9.0, 0), (8.0, .8), (8.0, 1.0), (7.0, 1.0)], 8.0, about="the two round EAST TOWERS either side of the apse")
+    # the west choir (dedicated 1181): a bay under the western octagon, a choir of five sides with its rose windows, two round towers
+    WZ = s.NL / 2 + s.HB; w8 = arch(1.6, 7.4, 0, 3.2, surround=ROM1); up = {"openings": [], "lombard": s.LOM}; e = {"h": 12.6}
+    s.add("west bay", {"type": "enclosure", "plan": {"rect": [r4(s.SQ), r4(s.SQ)]}, "thickness": s.PT, "height": s.TOP, "openings": [], "interior": True, "at": [at(0, 0, WZ)], "faces": {"2": [s.big], "0": [arch(s.NW - .6, 14.0)], "1": [{**e, "openings": []}, up], "3": [{**e, "openings": []}, up]}}, "the west choir's bay under the western octagon")
+    s.vault("west vault", 0, WZ, s.NW, s.NW); s.octagon("west", WZ, 5.7, 6.4, 3.0, {"profile": "trigonal", "rise": 7.2}, "the octagon over the west choir")
+    RO = r4(s.HB / math.cos(PI / 10)); ri = r4(s.NW / 2); Z = WZ + s.HB; ring = {"type": "ring", "count": 10, "at": [8, 9, 0, 1, 2], "rOuter": RO, "rInner": ri, "place": [at(0, 0, Z)]}
+    s.add("west choir foot", {**ring, "height": 8.6, "opening": {"width": 1.4, "sill": 3.0, "springing": 6.2, "head": SEMI, "surround": ROM1}, "lombard": {"arch": .5, "lesene": .3, "bay": 9}}, "the WEST CHOIR of five sides: blind arches and windows at its foot")
+    s.add("west choir roses", {**ring, "y": 8.6, "height": 8.4, "opening": {"width": 3.0, "sill": 4.2, "springing": 4.2, "head": SEMI, "foot": SEMI, "surround": ROM1}, "standsOn": ["west choir foot"]}, "...over them its ROSE WINDOWS")
+    s.add("west choir gallery", {**ring, "count": 30, "at": [23, 24, 25, 26, 27, 28, 29, 0, 1, 2, 3, 4, 5, 6, 7], "y": 17.0, "height": 3.0, "rInner": r4(RO - .5), "glass": False, "outside": True, "opening": {"width": .85, "sill": .5, "springing": 2.0, "head": SEMI}, "standsOn": ["west choir roses"]}, "...and the dwarf gallery")
+    s.add("west choir gallery wall", {**ring, "y": 17.0, "height": 3.0, "rOuter": r4(ri + .5), "solid": True, "standsOn": ["west choir roses"]})
+    s.add("west choir ceiling", {"type": "ring", "count": 10, "at": [8, 9, 0, 1, 2], "rOuter": r4(ri + .5), "rInner": .02, "y": 19.6, "height": .4, "solid": True, "place": [at(0, 0, Z)]}); s.S.D.parts["west choir interior"] = {"type": "interior", "plan": {"sides": 20, "radius": r4((RO + ri) / 2)}, "arc": [-90, 90], "height": 19.6, "at": [at(0, 0, Z)]}
+    s.add("west choir roof", {"type": "dome", "sweep": .5, "sides": 10, "radius": r4(RO + .35), "thickness": 0, "head": {"profile": "trigonal", "rise": 6.0}, "at": [at(0, 20.0, Z)], "standsOn": ["west choir gallery"]})
+    s.round_tower("west stair towers", [(q * (s.HB + R - .3), WZ + s.HB - 2.6) for q in (-1, 1)], R, [(9.5, 0), (9.0, 0), (9.0, 0), (7.0, .8), (7.0, 1.0), (7.0, 1.0)], 8.4, about="the two round WEST TOWERS")
+    s.add("aisles' west ends", {"type": "wall", "width": r4(s.AWT), "height": r4(s.EAVE), "thickness": s.AT, "openings": [arch(1.6, 6.2, s.AWT / 2, 3.8, surround=ROM1)], "lombard": {**s.LOM, "lesenes": False}, "at": [at(q * (s.HB + s.AWT / 2), 0, s.NL / 2 + s.AT) for q in (-1, 1)]})
+    s.inside(crown=2.2, steps=7); altar(lambda n, d: s.add(n, d), "west altar", at(0, 0, Z + ri * .72, PI), 5.0, 8.0)
+    red, ins = ["#b5806a", "#a5705b", "#c39280", "#8f5d4a"], ["#cda48e", "#bf947d", "#dab6a2", "#a87e69"]
+    s.S.write("WORMS CATHEDRAL (St Peter, about 1110-81), the smallest and most of a piece of the three imperial cathedrals of the Rhine, in red sandstone. WELL KNOWN: two choirs, two octagons, four round stair towers, a dwarf gallery on every one of its high parts, rose windows in the west choir's five sides, ribbed vaults over the nave and groins over the aisles, Balthasar Neumann's high altar (1742), the quarrel of Kriemhild and Brunhild before its doors. MEASURED (from the plan's proportions, to about a metre): 110 m long, the nave 27 m high, the transept 36 m. ESTIMATED: the bays (5.4 m), the storeys, the towers' 58 m. NOT BUILT: the Gothic chapels and south portal, the crypt, Neumann's altar (a plain one stands in the east, a baroque type in the west), the blind arches of the nave's walls.",
+              finish(red, ins, ["#e3cfbf", "#d6c0ae", "#ecdccf", "#c3aa97"], ("roofs/slate", "slate"), floor=("floors/flagstones", ["#b48d7b", "#a47d6b", "#c39e8c", "#8d6857"]), first=[*ALTAR("west altar", RED), {"parts": ["nave ribs"], "pattern": "stone/ashlar fine", "palette": red}]),
+              {"color": red[0], "accent": red[1], "pat": "ashlar"}, "Worms Cathedral (tools/archgen/romanesque.py)", **BASE(5))
 
 
-# ---------------------------------------------------------------------------------------------------- plans
-def polygon(c, R, n, out=(0.0, 1.0)):
-    """a regular n-gon about c, R to its corners, one face's middle looking along `out`; ccw() winding"""
-    a0 = math.atan2(out[0], out[1])
-    pts = [(c[0] + R * math.sin(a0 + (k + .5) * 2 * math.pi / n), c[1] + R * math.cos(a0 + (k + .5) * 2 * math.pi / n)) for k in range(n)]
-    return ccw(pts)
+# ================================================================ TRIER
+def trier():
+    s = Church("trier-cathedral", "Trier Cathedral", BAYS=5, BAY=11.6, VB=1, NW=12.6, PT=2.6, AW=9.4, AT=2.2, OPEN=8.4, SPRING=7.4, ARC=19.4, CLEAR=21.4, TOP=28.2, GAL=0, PITCH=42, SHED=14, LA=.9, SH=.6, WIN=(2.4, 5.6), CWIN=(2.4, 1.6, 4.4))
+    s.nave(ribs=True, about="the nave: the square Roman hall of about 340 in its three eastern bays, carried west by Archbishop Poppo after 1037, vaulted about 1200")
+    z0 = -s.NL / 2; L = 12.0; s.EZ = z0 + s.HB
+    # the east choir (1196) with its two towers, and behind it the round chapel of the Holy Robe
+    s.choir(L, 14.0, gal=3.0, rise=5.4, win=(1.8, 5.0, 9.6), windows=[arch(2.0, 8.4, 0, 3.0, surround=ROM1)], z0=z0, about="the EAST CHOIR's apse (1196) with its dwarf gallery")
+    s.add("aisles' east ends", {"type": "wall", "width": r4(s.AWT), "height": r4(s.EAVE), "thickness": s.AT, "openings": [arch(2.2, 9.0, s.AWT / 2, 5.0, surround=ROM1)], "lombard": {**s.LOM, "lesenes": False}, "at": [at(q * (s.HB + s.AWT / 2), 0, z0 - s.AT, PI) for q in (-1, 1)]})
+    s.square_tower("east towers", [(q * (s.HB + 3.3), s.AZ + 3.3) for q in (-1, 1)], 6.6, 0, 58.0, 6, 62, 3, "the two slender towers beside the east choir")
+    # the westwork (Poppo and Eberhard, 1037-66): the apse between two arched bays with a gallery each, two square towers over them, two round stair towers at the corners
+    D = 10.4; WZ = s.NL / 2 + D / 2; HW = 24.0; a = s.HB + s.AWT / 2; ap = 13.0
+    s.add("westwork", {"type": "enclosure", "plan": {"rect": [r4(s.SQ), D]}, "thickness": s.PT, "height": s.TOP, "openings": [], "interior": True, "at": [at(0, 0, WZ)], "faces": {"2": [s.big], "0": [{"h": 21.4, "openings": [arch(s.NW - .6, ap)]}, {"openings": [], "lombard": s.LOM}], "1": [{"h": HW, "openings": []}, {"openings": []}], "3": [{"h": HW, "openings": []}, {"openings": []}]}}, "the WESTWORK of 1037-66: the west choir between two towers")
+    s.vault("westwork vault", 0, WZ, s.NW, D - 2 * s.PT); s.add("westwork roof", {"type": "roof", "form": "gable", "width": r4(s.SQ + .6), "length": D, "pitch": s.PITCH, "frieze": {"arch": .9, "ends": [1]}, "at": [at(0, s.ROOF, WZ)]})
+    Z = s.NL / 2 + D; ring = {"type": "ring", "count": 16, "turn": .5, "at": [0, 1, 2, 3, 12, 13, 14, 15], "rOuter": r4(s.HB), "rInner": r4(s.NW / 2), "place": [at(0, 0, Z)]}
+    s.add("west apse", {**ring, "height": 11.0, "opening": {"width": 1.5, "sill": 4.4, "springing": 8.0, "head": SEMI, "surround": ROM1}, "lombard": {"arch": .5, "lesene": .3, "bay": 9}}, "the round WEST APSE")
+    s.add("west apse, upper", {**ring, "y": 11.0, "height": 10.6, "opening": {"width": 1.3, "sill": 3.0, "springing": 6.0, "head": SEMI, "surround": ROM1}, "lombard": {"arch": .5, "lesene": .3, "bay": 9}, "standsOn": ["west apse"]})
+    s.add("west apse conch", {"type": "dome", "sweep": .5, "sides": 16, "radius": r4(s.NW / 2 + .5), "thickness": .5, "head": SEMI, "at": [at(0, ap + 1, Z)]}); s.S.D.parts["west apse interior"] = {"type": "interior", "plan": {"sides": 16, "radius": r4((s.HB + s.NW / 2) / 2)}, "arc": [-90, 90], "height": ap + 1, "at": [at(0, 0, Z)]}
+    s.add("west apse roof", {"type": "dome", "sweep": .5, "sides": 16, "radius": r4(s.HB + .35), "thickness": 0, "head": {"profile": "trigonal", "rise": 6.0}, "at": [at(0, 21.6, Z)], "standsOn": ["west apse, upper"]})
+    arc = lambda n, w, h: {"pattern": str(n), "width": w, "gap": .8, "pier": 1.2, "sill": .9, "springing": h, "head": SEMI, "surround": ROM1}
+    for q, nm in ((1, "south"), (-1, "north")):
+        s.add(f"{nm} tower foot", {"type": "enclosure", "plan": {"rect": [r4(s.AWT), D]}, "thickness": 1.8, "height": HW, "interior": True, "at": [at(q * a, 0, WZ)], "tiers": [{"h": 10.6, "openings": []}, {"h": 6.6, "openings": []}, {"openings": []}],
+                                   "faces": {"0": [{"h": 10.6, "openings": [arch(4.0, 5.4, surround=ROM3)], "lombard": s.LOM}, {"h": 6.6, "openings": arc(4, 1.3, 3.8)}, {"openings": arc(4, 1.3, 3.8), "lombard": s.LOM}], "2": [{"h": 10.6, "openings": [arch(3.6, 5.4)]}, {"h": 6.6, "openings": []}, {"openings": []}]}}, "a great portal at the foot of each tower, two arcaded galleries over it" if q > 0 else None)
+    s.add("tower floors", {"type": "box", "width": r4(s.AWT), "length": D, "height": .5, "flatRoof": True, "at": [at(q * a, HW, WZ) for q in (-1, 1)]})
+    s.square_tower("north tower", [(-a, WZ)], 9.6, HW + .5, 56.0, 3, 62, 0, "the north tower", on=["tower floors"]); yt = s.square_tower("south tower", [(a, WZ)], 9.6, HW + .5, 53.0, 4, 60, 0, "the SOUTH TOWER, heightened about 1515 so as to overtop the citizens' tower of St Gangolf: 'you know not at what hour the Lord shall come' is written over its clock", on=["tower floors"], helm=False)
+    s.add("south tower spire", {"type": "roof", "form": "pyramid", "width": 10.0, "length": 10.0, "pitch": 68, "at": [at(a, yt, WZ)], "standsOn": ["south tower"]}); g, h = Mesh(), Mesh(); g.lathe([(1.7, 0), (1.7, .14), (0, .14)], 32); ck = at(a, yt - 5.2, WZ + 4.9)
+    m = Mesh(); m.V = [(x, z, y) for x, y, z in g.V]; m.F = [f[::-1] for f in g.F]; s.add("clock face", m.part(at=[at(a, yt - 1.9, WZ + 4.75)]), "the clock"); 
+    for k in range(12): t = PI / 6 * k; h.box(1.42 * math.sin(t), .17, .12, .06, 1.42 * math.cos(t) - .14, 1.42 * math.cos(t) + .14)
+    h.box(0, .19, .1, .05, -.2, 1.2); h.box(.35, .19, .8, .05, -.05, .07); s.add("clock hands", h.part(at=[at(a, yt - 1.9, WZ + 4.75)]))
+    s.round_tower("stair towers", [(q * (s.BW / 2 + 1.4), WZ + .8) for q in (-1, 1)], 3.4, [(10.6, 0), (6.6, 0), (6.8, .8), (6.0, .9), (5.0, .9)], 4.6, about="the two round STAIR TOWERS at the westwork's corners")
+    # the chapel of the Holy Robe (Johann Wolfgang Froehlicher, 1687-1716)
+    RZ = s.AZ - s.HB - 6.4; RR = 6.6
+    s.add("robe chapel", {"type": "ring", "count": 8, "turn": .5, "rOuter": RR, "rInner": RR - 1.0, "height": 15.0, "place": [at(0, 0, RZ)], "opening": {"width": 2.0, "sill": 6.0, "springing": 10.6, "head": SEMI}}, "the baroque CHAPEL OF THE HOLY ROBE (1687-1716) behind the choir, where the seamless robe is kept")
+    s.S.D.parts["robe chapel interior"] = {"type": "interior", "plan": {"sides": 8, "radius": RR - .5}, "height": 15.0, "at": [at(0, 0, RZ)]}
+    s.add("robe chapel dome", {"type": "dome", "sides": 16, "radius": RR + .3, "thickness": .4, "head": SEMI, "at": [at(0, 15.0, RZ)], "standsOn": ["robe chapel"]}); s.add("robe chapel lantern", {"type": "column", "radius": 1.0, "height": 2.6, "sides": 8, "at": [at(0, 0, RZ)], "atop": "robe chapel dome", "standsOn": ["robe chapel dome"]})
+    s.EZ = z0 + 6.0; s.inside(steps=6, crown=0, z_pews=4.0, stalls=False); altar(lambda n, d: s.add(n, d), "west altar", at(0, 0, Z + s.NW / 2 * .75, PI), 6.0, 10.0)
+    stone, ins = ["#b7a184", "#a68f73", "#c6b297", "#94806a"], ["#cfbda3", "#c0ad92", "#dccdb6", "#a99579"]
+    s.S.write("TRIER CATHEDRAL (St Peter), the oldest church in Germany: a square Roman hall of about 340 stands to its eaves inside it; the westwork is of 1037-66, the east choir of 1196, the chapel of the Holy Robe of 1687-1716; World Heritage. MEASURED (Wikipedia): 112.5 by 41 m inside. WELL KNOWN: the round west apse between two portals with arcaded galleries, two square towers and two round ones, the south tower heightened about 1515, the wide low nave of unequal bays, Gothic vaults. ESTIMATED: five equal bays of 11.6 m, the storeys, the towers' heights (53-60 m). NOT BUILT: the cloister and the Church of Our Lady beside it, the Roman brickwork's traces on the north side, the swallow's-nest organ, the archbishops' tombs, the bays' uneven widths.",
+              finish(stone, ins, ["#e6dccb", "#d9cebb", "#efe7d9", "#c8bba5"], ("roofs/slate", "slate"), floor=("floors/flagstones", ["#a39a8c", "#948b7d", "#b3ab9e", "#7d7568"]),
+                     first=[*ALTAR("west altar", RED), {"parts": ["clock face"], "color": "#1f2b44", "accent": "#18223a"}, {"parts": ["clock hands"], **GILT}, {"parts": ["nave ribs"], "pattern": "stone/ashlar fine", "palette": ["#b98f78", "#a87e68", "#c8a28c", "#956d58"]}, {"parts": ["robe chapel dome"], "surface": "roof", "pattern": "roofs/slate", "palette": "slate"}]),
+              {"color": stone[0], "accent": stone[1], "pat": "ashlar"}, "Trier Cathedral (tools/archgen/romanesque.py)", **BASE(5))
 
 
-def centroid(P):
-    a = area2(P); cx = cz = 0.0
-    for i in range(len(P)):
-        (x0, z0), (x1, z1) = P[i], P[(i + 1) % len(P)]
-        k = x0 * z1 - x1 * z0; cx += (x0 + x1) * k; cz += (z0 + z1) * k
-    return (cx / (3 * a), cz / (3 * a))
-
-
-# ---------------------------------------------------------------------------------------------------- the stair tower
-def _ray_room(inner, so, ph):
-    """from so toward the world angle ph ((sin, cos)): how far to the inner wall"""
-    dx, dz = math.sin(ph), math.cos(ph); best = 1e9; n = len(inner)
-    for i in range(n):
-        (ax, az), (bx, bz) = inner[i], inner[(i + 1) % n]; ex, ez = bx - ax, bz - az
-        den = dx * ez - dz * ex
-        if abs(den) < 1e-12: continue
-        lam = ((ax - so[0]) * ez - (az - so[1]) * ex) / den; mu = ((ax - so[0]) * dz - (az - so[1]) * dx) / den
-        if lam > 0 and -1e-6 <= mu <= 1 + 1e-6: best = min(best, lam)
-    return best
-
-
-def newel_tower(add, name, pts, y0, top, levels, doors=(), t=0.7, sr=1.2, rise=0.18, win=None, slit=(0.35, 1.6),
-                deck=False, stair_at=None, warn=print, about=None, **kw):
-    """A STAIR TOWER on the plan `pts` (any polygon; polygon() for a round one): walls `t` thick from y0 to `top`; a
-    SPIRAL STAIR (radius sr, on its centroid or `stair_at`) from y0 up to max(levels), and a floor round its well at
-    every one of `levels` (and a walked DECK at `top`, the stair arriving through it, when deck: then `top` is among the
-    stair's arrivals); `doors` [(y, (dx, dz), w, h[, (x, z)])]: a doorway at height y in the face looking along (dx, dz), at its middle or
-    centred at the point given -- the door through to the building the tower stands against, or the ground door; slits (w, h) in the other faces, one a
-    storey, every other face. Returns the tower's outline (ccw) and the names of its parts."""
-    P = ccw(pts); F = faces(P); c = stair_at or centroid(P)
-    arrive = sorted(set([r4(y) for y in levels] + ([r4(top)] if deck else [])))
-    splits = [r4(b - a) for a, b in zip([y0] + arrive, arrive)]               # (a tier a storey: y0 -> level 1 -> ...)
-    if deck: splits = splits[:-1]
-    H = top - y0
-    door_at = {}
-    for dd in doors:                                       # (y, direction, w, h[, a point on the face the door is centred at])
-        y, d, w, h = dd[:4]; i = face_toward(P, d)
-        door_at.setdefault((i, r4(y)), []).append((w, h, r4(along(P, i, dd[4])) if len(dd) > 4 else 0))
-    bases = [y0] + arrive[:len(splits)]
-    def per_face(i, m, e, n, L):
-        out = []
-        for k, b in enumerate(bases):
-            ops = [{"at": a, "width": w, "sill": 0, "springing": r4(h - w / 2), "head": ROUND, "glass": False} for w, h, a in door_at.get((i, r4(b)), [])]
-            hh = (splits[k] if k < len(splits) else top - b)
-            if not ops and i % 2 == 0 and hh > slit[1] + 1.2 and L > slit[0] + .6:
-                s = win or slit
-                ops = [{"at": 0, "width": s[0], "sill": r4(min(1.4, hh * .4)), "springing": r4(min(1.4, hh * .4) + s[1]), "head": ROUND}]
-            out.append(ops)
-        return out
-    names = []
-    tw = {"type": "enclosure", "plan": {"points": [[r4(x), r4(z)] for x, z in P]}, "thickness": t, "height": r4(H), "glass": True, "interior": True,
-          "courses": True, "faces": facade(P, splits, per_face), "at": [[0, r4(y0), 0, 0]], **kw}
-    if about: tw["_about"] = about
-    names.append(add(name, tw))
-    inner = inset_world(P, t)
-    hi = max(arrive)
-    # the newel's turn a step and its yaw: every floor met where it is wide (curtain.py _newel_turn)
-    n_ = max(1, round((hi - y0) / rise)); rise = (hi - y0) / n_
-    ms = [round((y - y0) / rise) for y in arrive]
-    rArc = (sr + .15) / 2; lo = max(18.0, math.degrees(.21 / rArc)); hi_t = 360.0 / ((2.12 + rise) / rise)
-    room = lambda ph: _ray_room(inner, c, ph) - sr - .1
-    best = None
-    for tdeg in [lo + k * .5 for k in range(int((hi_t - lo) / .5) + 1)]:
-        tr = math.radians(tdeg)
-        for j in range(72):
-            yw = j * math.pi / 36
-            score = min([room(yw)] + [room(yw + (m - .5) * tr) for m in ms])
-            key = (min(score, .9), -abs(tdeg - 28))
-            if best is None or key > best[0]: best = (key, tdeg, yw, score)
-    _, tdeg, yw, score = best
-    if score < .6: warn(f"{name}: its newel stair meets a floor where only {max(0, score):.2f} m is beside the well")
-    names.append(add(f"{name} stair", {"type": "spiral-stair", "radius": r4(sr), "newel": .15, "turn": r4(tdeg), "top": r4(hi - y0), "steps": n_,
-                                        "soffit": .2, "landing": 0, "railing": False, "at": [[r4(c[0]), r4(y0), r4(c[1]), r4(yw)]]}))
-    rel = [[r4(x - c[0]), r4(z - c[1])] for x, z in inner]
-    well = {"well": {"radius": r4(sr + .1), "sides": 12, "at": [0, 0]}}
-    for j, y in enumerate(arrive):
-        last = deck and abs(y - top) < 1e-6
-        pl = [[r4(x - c[0]), r4(z - c[1])] for x, z in (P if last else inner)]
-        names.append(add(f"{name} {'deck' if last else 'floor ' + str(j + 1)}", {"type": "prism", "plan": {"points": pl, **well}, "height": .3, "walked": True,
-                                                                               **({"flatRoof": True} if last else {}), "at": [[r4(c[0]), r4(y - .3), r4(c[1]), 0]]}))
-    return P, names
-
-
-# ---------------------------------------------------------------------------------------------------- bartizans
-def corbel_turret(add, name, places, R, H, rise, sides=8, corbel=1.6, belts=2, cornice=0.35, finial=1.6, about=None):
-    """corbelled round turrets at `places` [(x, y, z)]: y the foot of the shaft, the corbel courses hanging under it
-    `corbel` deep, a solid shaft R across its corners and H tall with `belts` belt courses, a cornice, a slate cone
-    `rise` tall and a gilt finial -- the parts '<name> shafts', '<name> corbels', '<name> cones', '<name> finials'"""
-    at = lambda dy=0.0: [[r4(x), r4(y + dy), r4(z), 0] for x, y, z in places]
-    pl = lambda r: {"sides": sides, "radius": r4(r)}
-    for k, f in enumerate((.35, .65, .9)):
-        add(f"{name} corbel {k + 1}", {"type": "prism", "plan": pl(R * f), "height": r4(corbel / 3), "flatRoof": True,
-                                       "at": at(-corbel + corbel / 3 * k), "cantilever": True,
-                                       **({"_about": "the corbel courses it is carried out on, widening upward"} if k == 0 else {})})
-    d = {"type": "prism", "plan": pl(R), "height": r4(H), "flatRoof": True, "at": at(), "cantilever": True}
-    if about: d["_about"] = about
-    add(f"{name} shafts", d)
-    if belts:
-        add(f"{name} belts", {"type": "prism", "plan": pl(R + .08), "height": .18, "flatRoof": True, "cantilever": True,
-                              "at": [[r4(x), r4(y + H * (b + 1) / (belts + 1)), r4(z), 0] for x, y, z in places for b in range(belts)]})
-    add(f"{name} cornices", {"type": "prism", "plan": pl(R + .18), "height": cornice, "flatRoof": True, "at": at(H), "cantilever": True})
-    add(f"{name} cones", {"type": "dome", "radius": r4(R + .28), "thickness": 0, "sides": max(8, sides), "head": {"profile": "trigonal", "rise": r4(rise)},
-                          "at": at(H + cornice), "cantilever": True})
-    if finial:
-        add(f"{name} finials", {"type": "column", "radius": r4(max(.05, R * .045)), "height": finial, "sides": 6, "taper": .3,
-                                "at": at(H + cornice + rise - .1), "cantilever": True})
-    return [f"{name} shafts", f"{name} cones", f"{name} finials"]
-
-
-# ---------------------------------------------------------------------------------------------------- ground
-class Crag:
-    """what crag() built: the ground's height where the engine draws it (`y(x, z)`) and whether a point is on bare rock
-    (`rock(x, z)`) -- for setting things on it (trees off the rock, a socle down to it)"""
-    def __init__(s, grids):
-        s.grids = grids                       # [(x0, z0, cell, H, rock cells, box or None)], the fine one first
-
-    def _grid(s, x, z):
-        for g in s.grids:
-            x0, z0, cell, H, _, box = g
-            if box is None or (box[0] <= x <= box[2] and box[1] <= z <= box[3]): return g
-        return s.grids[-1]
-
-    def y(s, x, z):
-        x0, z0, cell, H, _, _ = s._grid(x, z)
-        return terrain_y(H, x0, z0, cell, x, z)
-
-    def rock(s, x, z, pad=0.0):
-        """on a rock cell (or within `pad` metres of one)"""
-        for dx, dz in ((0, 0),) + (((pad, 0), (-pad, 0), (0, pad), (0, -pad)) if pad else ()):
-            x0, z0, cell, H, rk, _ = s._grid(x + dx, z + dz)
-            if (int((x + dx - x0) // cell), int((z + dz - z0) // cell)) in rk: return True
-        return False
-
-
-def crag(add, name, f, box, cell, fine=None, fine_cell=None, steep=1.2, ledge=2.6, rock_ok=None, rock_at=None, coarse_rock=True, base=-1.0, seed=1,
-         about=None, rock_about=None, keep=None):
-    """a MOUNTAIN from a height function f(x, z) (metres) over box (x0, z0, x1, z1), as `terrain` sheets: '<name>' the
-    slopes and '<name> rock' the bare rock, in `cell`-metre cells -- and, where `fine` (a box on the same grid lines) is
-    given, '<name> near' and '<name> near rock' in `fine_cell` cells (the ground by a building is seen close; far out a
-    coarse grid serves). The fine sheet's edge takes the coarse one's heights along it (its extra points on the coarse
-    edges' straight lines), so the two meet without a crack.
-      ROCK is a cell steeper than `steep` (rise over run, wavering a little cell to cell so its edge is ragged) where
-    `rock_ok(x, z)` allows (the cliffs under the walls, a gorge's flanks: not a lone grey patch out in the wood), and
-    every cell where `rock_at(x, z)` says (a wall's foot: no strip of grass against the masonry); a rock cell with fewer
-    than two rock neighbours is grass again, a grass cell with three or more rock ones rock, and the sheet's outermost
-    ring is never rock (the block's sides stay green); with `coarse_rock` False the coarse sheet is all grass (its big
-    cells make big flat grey triangles: bare rock only where the fine grid can break it into ledges). Rock is broken into LEDGES: every point inside the rock pulled toward a terrace `ledge` metres
-    apart and jittered, so a cliff is steps and faces, not one flat slab.
-    `keep(x, z)` (2026-12-22, Mont-Saint-Michel): a cell whose middle it refuses is left out of both sheets -- an island's
-    rock drawn without the sea floor round it (the flat a part of its own).
-    Returns a Crag (its y(x, z) and rock(x, z))."""
-    import random
-    R = random.Random(seed)
-    def make(x0, z0, x1, z1, c, edge=None):
-        NX, NZ = int(round((x1 - x0) / c)) + 1, int(round((z1 - z0) / c)) + 1
-        H = [[f(x0 + i * c, z0 + j * c) for i in range(NX)] for j in range(NZ)]
-        if edge:                                    # (the fine sheet's rim on the coarse sheet's edges)
-            for j in range(NZ):
-                for i in range(NX):
-                    if i in (0, NX - 1) or j in (0, NZ - 1): H[j][i] = edge(x0 + i * c, z0 + j * c)
-        return NX, NZ, H
-    def classify(NX, NZ, H, x0, z0, c, skip=None, ring=True):
-        def is_steep(i, j):
-            hs = (H[j][i], H[j][i + 1], H[j + 1][i], H[j + 1][i + 1])
-            return (max(hs) - min(hs)) / c > steep * (1 + .22 * math.sin(i * 1.7 + j * 2.3))
-        cells = {(i, j) for j in range(NZ - 1) for i in range(NX - 1) if not (skip and skip(i, j))
-                 and (keep is None or keep(x0 + (i + .5) * c, z0 + (j + .5) * c))}
-        inner = lambda i, j: not ring or 0 < i < NX - 2 and 0 < j < NZ - 2
-        ok = lambda i, j: rock_ok is None or rock_ok(x0 + (i + .5) * c, z0 + (j + .5) * c)
-        rock = {(i, j) for i, j in cells if is_steep(i, j) and inner(i, j) and ok(i, j)}
-        if rock_at: rock |= {(i, j) for i, j in cells if inner(i, j) and rock_at(x0 + (i + .5) * c, z0 + (j + .5) * c)}
-        nb = lambda i, j: sum((i + a, j + b) in rock for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-        for _ in range(2):
-            rock = {(i, j) for i, j in rock if nb(i, j) >= 2} | {(i, j) for i, j in cells - rock if nb(i, j) >= 3 and inner(i, j) and ok(i, j)}
-        return cells, rock
-    def ledges(NX, NZ, H, rock, keep_rim):
-        for j in range(NZ):
-            for i in range(NX):
-                if keep_rim and (i in (0, NX - 1) or j in (0, NZ - 1)): continue
-                if all((i + a, j + b) in rock for a in (-1, 0) for b in (-1, 0)):
-                    h = H[j][i]; t = round(h / ledge) * ledge
-                    H[j][i] = .4 * h + .6 * t + R.uniform(-.35, .35) * ledge
-    def grid(NX, NZ, H, cells):
-        keep = {(i + a, j + b) for i, j in cells for a in (0, 1) for b in (0, 1)}
-        return [" ".join(str(round(H[j][i] * 10)) if (i, j) in keep else "-" for i in range(NX)) for j in range(NZ)]
-    def emit(nm, x0, z0, c, NX, NZ, H, cells, rock, ab, rab):
-        add(nm, {"type": "terrain", "origin": [r4(x0), r4(z0)], "cell": c, "scale": .1, "base": base, "bottom": False, "walked": True,
-                 "heights": grid(NX, NZ, H, cells - rock), **({"_about": ab} if ab else {})})
-        if rock:
-            add(f"{nm} rock", {"type": "terrain", "origin": [r4(x0), r4(z0)], "cell": c, "scale": .1, "base": base, "bottom": False, "walked": True,
-                               "heights": grid(NX, NZ, H, rock), **({"_about": rab} if rab else {})})
-    X0, Z0, X1, Z1 = box
-    NX, NZ, H = make(X0, Z0, X1, Z1, cell)
-    if fine:
-        fi0, fj0 = int(round((fine[0] - X0) / cell)), int(round((fine[1] - Z0) / cell))
-        fi1, fj1 = int(round((fine[2] - X0) / cell)), int(round((fine[3] - Z0) / cell))
-        inside = lambda i, j: fi0 <= i < fi1 and fj0 <= j < fj1
-    else:
-        inside = None
-    cells, rock = classify(NX, NZ, H, X0, Z0, cell, skip=inside)
-    if fine and not coarse_rock: rock = set()
-    ledges(NX, NZ, H, rock, False) if not fine else None
-    if fine:
-        # (ledges on the coarse sheet only where no point is shared with the fine one's rim)
-        rim = lambda i, j: fi0 <= i <= fi1 and fj0 <= j <= fj1
-        for j in range(NZ):
-            for i in range(NX):
-                if not rim(i, j) and all((i + a, j + b) in rock for a in (-1, 0) for b in (-1, 0)):
-                    h = H[j][i]; t = round(h / ledge) * ledge; H[j][i] = .4 * h + .6 * t + R.uniform(-.35, .35) * ledge
-    grids = []
-    if fine:
-        def edge(x, z):                             # (the coarse sheet's surface along its grid lines: straight between its points)
-            fi, fj = (x - X0) / cell, (z - Z0) / cell
-            i, j = min(int(fi), NX - 2), min(int(fj), NZ - 2); u, v = fi - i, fj - j
-            if abs(v) < 1e-6 or abs(v - 1) < 1e-6:
-                jj = j + round(v); return H[jj][i] + (H[jj][i + 1] - H[jj][i]) * u
-            ii = i + round(u); return H[j][ii] + (H[j + 1][ii] - H[j][ii]) * v
-        fx0, fz0 = X0 + fi0 * cell, Z0 + fj0 * cell
-        fNX, fNZ, fH = make(fx0, fz0, X0 + fi1 * cell, Z0 + fj1 * cell, fine_cell, edge)
-        fcells, frock = classify(fNX, fNZ, fH, fx0, fz0, fine_cell, ring=False)
-        ledges(fNX, fNZ, fH, frock, True)
-        emit(f"{name} near", fx0, fz0, fine_cell, fNX, fNZ, fH, fcells, frock, None, None)
-        grids.append((fx0, fz0, fine_cell, fH, frock, (fx0, fz0, X0 + fi1 * cell, Z0 + fj1 * cell)))
-    emit(name, X0, Z0, cell, NX, NZ, H, cells, rock, about, rock_about)
-    grids.append((X0, Z0, cell, H, rock, None))
-    return Crag(grids)
-
-
-def terrain_y(H, x0, z0, cell, x, z):
-    """the ground as the engine draws it (each cell split along its shorter diagonal), for things set on it"""
-    NZ, NX = len(H), len(H[0])
-    fi, fj = (x - x0) / cell, (z - z0) / cell
-    i, j = max(0, min(NX - 2, int(fi))), max(0, min(NZ - 2, int(fj))); u, v = fi - i, fj - j
-    h00, h10, h01, h11 = H[j][i], H[j][i + 1], H[j + 1][i], H[j + 1][i + 1]
-    if abs(h00 - h11) <= abs(h10 - h01):
-        return h00 + (h10 - h00) * u + (h11 - h10) * v if u >= v else h00 + (h11 - h01) * u + (h01 - h00) * v
-    return h00 + (h10 - h00) * u + (h01 - h00) * v if u + v <= 1 else h11 + (h01 - h11) * (1 - u) + (h10 - h11) * (1 - v)
-
-
-def spruces(add, name, pts, R=2.4, h=13.0, sides=6, about=None):
-    """conifers at pts [(x, y, z, scale)]: a short trunk from under the ground and a dark cone on it, its skirt 1.2 m up
-    (one can walk under the branches' edge; a cone down on the ground closes a patch of floor no one reaches); grouped
-    by scale into parts '<name>' (the crowns) and '<name> trunks'"""
-    groups = {}
-    for x, y, z, s in pts:
-        groups.setdefault(round(s, 1), []).append((x, y, z))
-    names = []
-    for k, (s, P) in enumerate(sorted(groups.items())):
-        nm = name if k == 0 else f"{name} {k + 1}"
-        yaw = lambda x, z: r4((x * 7.3 + z * 3.1) % 6.283)
-        add(f"{nm} trunks", {"type": "column", "radius": r4(.28 * s), "height": 2.2, "sides": 3, "taper": .8, "at": [[r4(x), r4(y - .8), r4(z), 0] for x, y, z in P]})
-        add(nm, {"type": "column", "radius": r4(R * s), "height": r4(h * s), "sides": sides, "taper": .04, "standsOn": [f"{nm} trunks"],
-                 "at": [[r4(x), r4(y + 1.2), r4(z), yaw(x, z)] for x, y, z in P], **({"_about": about} if about and k == 0 else {})})
-        names.append(nm)
-    return names
+ALL = {"speyer-cathedral": speyer, "worms-cathedral": worms, "trier-cathedral": trier}
+if __name__ == "__main__":
+    for k in sys.argv[1:] or ALL: ALL[k]()

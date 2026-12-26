@@ -1,27 +1,254 @@
 {
-  "name": "Ulm Minster",
-  "building": "architecture/ulm",
-  "_about": "Ulm Minster: grey-white limestone, the roofs in slate, the spires in stone tracery; stained glass; a grey chequered floor.",
-  "stone": {
-    "color": "#cfc5b0",
-    "accent": "#b9ae98",
-    "pat": "ashlar"
+ "name": "Ulm Minster",
+ "building": "architecture/ulm",
+ "_about": "Ulm Minster: grey-white limestone, the roofs in slate, the spires in stone tracery; stained glass; a grey chequered floor.",
+ "stone": {
+  "color": "#cfc5b0",
+  "accent": "#b9ae98",
+  "pat": "ashlar"
+ },
+ "rules": [
+  {
+   "parts": [
+    "winged altar panels"
+   ],
+   "pattern": "panels/retable saint",
+   "align": "part",
+   "_about": "THE CHURCH'S FURNISHING (tools/archgen/church.py), its own materials: the painted wings"
   },
-  "rules": [
-    {"parts": "kind:glass", "opening": "round", "map": "opening", "pattern": "glass/rose chartres", "palette": "cologne"},
-    {"parts": "kind:glass", "opening": "head", "map": "opening", "pattern": "glass/tracery white", "palette": "grisaille"},
-    {"parts": "kind:glass", "opening": "tall", "nth": [4, 0], "map": "opening", "turn": 90, "pattern": "glass/saint bishop", "palette": "cologne"},
-    {"parts": "kind:glass", "opening": "tall", "nth": [4, 1], "map": "opening", "turn": 90, "pattern": "glass/saint virgin", "palette": "cologne"},
-    {"parts": "kind:glass", "opening": "tall", "nth": [4, 2], "map": "opening", "turn": 90, "pattern": "glass/medallion story", "palette": "cologne"},
-    {"parts": "kind:glass", "opening": "tall", "nth": [4, 3], "map": "opening", "pattern": "glass/grisaille lattice", "palette": "grisaille"},
-    {"parts": "kind:glass", "opening": "short", "nth": [2, 0], "map": "opening", "pattern": "glass/grisaille lattice", "palette": "grisaille"},
-    {"parts": "kind:glass", "opening": "short", "nth": [2, 1], "map": "opening", "pattern": "glass/medallion annunciation", "palette": "cologne"},
-    {"parts": "kind:glass", "pattern": "painted/stained glass", "palette": "stained", "_about": "the windows' stained glass"},
-    {"parts": ["kind:roof", "half dome"], "surface": "roof", "pattern": "roofs/slate", "palette": "slate"},
-    {"parts": "kind:dome", "surface": "roof", "pattern": "stone/ashlar", "palette": "limestone"},
-    {"parts": "kind:groin", "pattern": "stone/plaster", "palette": "plaster-white"},
-    {"surface": "floor", "side": "in", "pattern": "floors/checker", "palette": "marble-grey"},
-    {"surface": "floor", "pattern": "floors/flagstones", "palette": "granite"},
-    {"surface": "wall", "pattern": "stone/ashlar", "palette": "limestone"}
-  ]
+  {
+   "parts": [
+    "winged altar gilt",
+    "triumph cross gilt"
+   ],
+   "color": "#b98a35",
+   "accent": "#7e5a1c",
+   "pat": "metal",
+   "_about": "gilt carving"
+  },
+  {
+   "parts": [
+    "winged altar case",
+    "choir stall oak",
+    "choir stall desk",
+    "pulpit sounding board",
+    "font cover",
+    "triumph cross beam",
+    "triumph cross oak"
+   ],
+   "color": "#5b3d25",
+   "accent": "#3b2616",
+   "pat": "wood",
+   "_about": "dark oak"
+  },
+  {
+   "parts": [
+    "winged altar ground"
+   ],
+   "color": "#24365e",
+   "accent": "#182544",
+   "pat": "plain",
+   "_about": "the shrine's back, azurite blue behind the gilt figures"
+  },
+  {
+   "parts": [
+    "triumph cross figures"
+   ],
+   "color": "#c9a88a",
+   "accent": "#8d6a50",
+   "pat": "plain",
+   "_about": "painted limewood"
+  },
+  {
+   "parts": [
+    "winged altar mensa",
+    "pulpit stone",
+    "font stone",
+    "statue corbels"
+   ],
+   "pattern": "stone/ashlar fine",
+   "palette": "limestone"
+  },
+  {
+   "parts": [
+    "crown light ring",
+    "crown light chain"
+   ],
+   "color": "#8b6b34",
+   "accent": "#5c4521",
+   "pat": "metal",
+   "_about": "brass"
+  },
+  {
+   "parts": [
+    "crown light candles"
+   ],
+   "color": "#ece3c8",
+   "accent": "#d8cba6",
+   "pat": "plain"
+  },
+  {
+   "parts": [
+    "nave vault",
+    "aisle vaults",
+    "choir vault"
+   ],
+   "pattern": "stone/plaster",
+   "palette": [
+    "#e4dac4",
+    "#d8cdb4",
+    "#ece4d2",
+    "#c3b69a"
+   ],
+   "_about": "the vaults' webs, plastered"
+  },
+  {
+   "parts": [
+    "aisle ribs",
+    "nave ribs",
+    "choir ribs",
+    "aisle columns"
+   ],
+   "pattern": "stone/ashlar fine",
+   "palette": [
+    "#b08a68",
+    "#a07b5a",
+    "#bd9977",
+    "#8a6848"
+   ],
+   "_about": "ribs and capitals, cut stone"
+  },
+  {
+   "surface": "floor",
+   "side": "in",
+   "pattern": "floors/flagstones",
+   "palette": "sandstone"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "round",
+   "map": "opening",
+   "pattern": "glass/rose chartres",
+   "palette": "cologne"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "head",
+   "map": "opening",
+   "pattern": "glass/tracery white",
+   "palette": "grisaille"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "tall",
+   "nth": [
+    4,
+    0
+   ],
+   "map": "opening",
+   "turn": 90,
+   "pattern": "glass/saint bishop",
+   "palette": "cologne"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "tall",
+   "nth": [
+    4,
+    1
+   ],
+   "map": "opening",
+   "turn": 90,
+   "pattern": "glass/saint virgin",
+   "palette": "cologne"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "tall",
+   "nth": [
+    4,
+    2
+   ],
+   "map": "opening",
+   "turn": 90,
+   "pattern": "glass/medallion story",
+   "palette": "cologne"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "tall",
+   "nth": [
+    4,
+    3
+   ],
+   "map": "opening",
+   "pattern": "glass/grisaille lattice",
+   "palette": "grisaille"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "short",
+   "nth": [
+    2,
+    0
+   ],
+   "map": "opening",
+   "pattern": "glass/grisaille lattice",
+   "palette": "grisaille"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "short",
+   "nth": [
+    2,
+    1
+   ],
+   "map": "opening",
+   "pattern": "glass/medallion annunciation",
+   "palette": "cologne"
+  },
+  {
+   "parts": "kind:glass",
+   "pattern": "painted/stained glass",
+   "palette": "stained",
+   "_about": "the windows' stained glass"
+  },
+  {
+   "parts": [
+    "kind:roof",
+    "half dome"
+   ],
+   "surface": "roof",
+   "pattern": "roofs/slate",
+   "palette": "slate"
+  },
+  {
+   "parts": "kind:dome",
+   "surface": "roof",
+   "pattern": "stone/ashlar",
+   "palette": "limestone"
+  },
+  {
+   "parts": "kind:groin",
+   "pattern": "stone/plaster",
+   "palette": "plaster-white"
+  },
+  {
+   "surface": "floor",
+   "side": "in",
+   "pattern": "floors/checker",
+   "palette": "marble-grey"
+  },
+  {
+   "surface": "floor",
+   "pattern": "floors/flagstones",
+   "palette": "granite"
+  },
+  {
+   "surface": "wall",
+   "pattern": "stone/ashlar",
+   "palette": "limestone"
+  }
+ ],
+ "_church": 11
 }

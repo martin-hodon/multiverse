@@ -1,21 +1,196 @@
 {
-  "name": "Fisherman's Bastion",
-  "building": "architecture/fishermans-bastion",
-  "_about": "The Fisherman's Bastion: white limestone throughout, its seven tent caps in dark tiles, the finials gilt; the Matthias Church behind it under its roof of glazed Zsolnay tiles, its windows stained glass.",
-  "stone": {
-    "color": "#eae5d8",
-    "accent": "#d3cdbd",
-    "pat": "ashlar"
+ "name": "Fisherman's Bastion",
+ "building": "architecture/fishermans-bastion",
+ "_about": "The Fisherman's Bastion: white limestone throughout, its seven tent caps in dark tiles, the finials gilt; the Matthias Church behind it under its roof of glazed Zsolnay tiles, its windows stained glass.",
+ "stone": {
+  "color": "#eae5d8",
+  "accent": "#d3cdbd",
+  "pat": "ashlar"
+ },
+ "rules": [
+  {
+   "parts": [
+    "winged altar panels"
+   ],
+   "pattern": "panels/retable saint",
+   "align": "part",
+   "_about": "THE CHURCH'S FURNISHING (tools/archgen/church.py), its own materials: the painted wings"
   },
-  "rules": [
-    {"parts": "kind:glass", "pattern": "painted/stained glass", "palette": "stained", "_about": "the church's stained glass"},
-    {"parts": ["church/high roof", "church north chapel roofs", "church south chapel roofs"], "surface": "roof", "pattern": "roofs/glazed diamonds", "palette": "zsolnay", "scale": 2.0,
-     "_about": "the Matthias Church's roofs in Zsolnay's glazed tiles, diamonds of yellow, green, red and white"},
-    {"parts": ["finial"], "pattern": "roofs/gold leaf"},
-    {"parts": "cap", "pattern": "roofs/fish scale", "palette": "slate"},
-    {"parts": "kind:roof", "color": "#d3cdbd", "accent": "#bdb7a8"},
-    {"surface": "floor", "pattern": "floors/flagstones", "palette": "limestone"},
-    {"surface": "wall", "pattern": "stone/ashlar", "palette": "limestone"},
-    {"parts": ["spire", "ribs", "high ribs", "aisle ribs"], "pattern": "stone/ashlar", "palette": "limestone", "_about": "the towers' stone spires and pinnacles, the ribs (2026-12-01: no rule took them -- finishcheck --bare)"}
-  ]
+  {
+   "parts": [
+    "winged altar gilt",
+    "triumph cross gilt"
+   ],
+   "color": "#b98a35",
+   "accent": "#7e5a1c",
+   "pat": "metal",
+   "_about": "gilt carving"
+  },
+  {
+   "parts": [
+    "winged altar case",
+    "choir stall oak",
+    "choir stall desk",
+    "pulpit sounding board",
+    "font cover",
+    "triumph cross beam",
+    "triumph cross oak"
+   ],
+   "color": "#5b3d25",
+   "accent": "#3b2616",
+   "pat": "wood",
+   "_about": "dark oak"
+  },
+  {
+   "parts": [
+    "winged altar ground"
+   ],
+   "color": "#24365e",
+   "accent": "#182544",
+   "pat": "plain",
+   "_about": "the shrine's back, azurite blue behind the gilt figures"
+  },
+  {
+   "parts": [
+    "triumph cross figures"
+   ],
+   "color": "#c9a88a",
+   "accent": "#8d6a50",
+   "pat": "plain",
+   "_about": "painted limewood"
+  },
+  {
+   "parts": [
+    "winged altar mensa",
+    "pulpit stone",
+    "font stone",
+    "statue corbels"
+   ],
+   "pattern": "stone/ashlar fine",
+   "palette": "limestone"
+  },
+  {
+   "parts": [
+    "crown light ring",
+    "crown light chain"
+   ],
+   "color": "#8b6b34",
+   "accent": "#5c4521",
+   "pat": "metal",
+   "_about": "brass"
+  },
+  {
+   "parts": [
+    "crown light candles"
+   ],
+   "color": "#ece3c8",
+   "accent": "#d8cba6",
+   "pat": "plain"
+  },
+  {
+   "parts": [
+    "church/aisle wall",
+    "church/arcade",
+    "church west front"
+   ],
+   "surface": "wall",
+   "side": "in",
+   "pattern": "panels/matthias wall",
+   "align": "part",
+   "_about": "Szekely's and Lotz's painted walls: ornament in ochre, red and green over every stone"
+  },
+  {
+   "parts": [
+    "church/piers",
+    "church/pier",
+    "church/arcade piers",
+    "church/shafts"
+   ],
+   "pattern": "panels/matthias pier"
+  },
+  {
+   "parts": [
+    "church/high vault",
+    "church/aisle vault",
+    "church/vault",
+    "church/webs",
+    "church/high webs",
+    "church/aisle webs"
+   ],
+   "surface": "ceiling",
+   "pattern": "panels/matthias vault"
+  },
+  {
+   "surface": "ceiling",
+   "side": "in",
+   "pattern": "panels/matthias vault"
+  },
+  {
+   "surface": "floor",
+   "side": "in",
+   "pattern": "floors/octagon and dot",
+   "palette": [
+    "#c9b48e",
+    "#7a3a2c",
+    "#d8c7a4",
+    "#3f5a4a"
+   ]
+  },
+  {
+   "parts": "kind:glass",
+   "pattern": "painted/stained glass",
+   "palette": "stained",
+   "_about": "the church's stained glass"
+  },
+  {
+   "parts": [
+    "church/high roof",
+    "church north chapel roofs",
+    "church south chapel roofs"
+   ],
+   "surface": "roof",
+   "pattern": "roofs/glazed diamonds",
+   "palette": "zsolnay",
+   "scale": 2.0,
+   "_about": "the Matthias Church's roofs in Zsolnay's glazed tiles, diamonds of yellow, green, red and white"
+  },
+  {
+   "parts": [
+    "finial"
+   ],
+   "pattern": "roofs/gold leaf"
+  },
+  {
+   "parts": "cap",
+   "pattern": "roofs/fish scale",
+   "palette": "slate"
+  },
+  {
+   "parts": "kind:roof",
+   "color": "#d3cdbd",
+   "accent": "#bdb7a8"
+  },
+  {
+   "surface": "floor",
+   "pattern": "floors/flagstones",
+   "palette": "limestone"
+  },
+  {
+   "surface": "wall",
+   "pattern": "stone/ashlar",
+   "palette": "limestone"
+  },
+  {
+   "parts": [
+    "spire",
+    "ribs",
+    "high ribs",
+    "aisle ribs"
+   ],
+   "pattern": "stone/ashlar",
+   "palette": "limestone",
+   "_about": "the towers' stone spires and pinnacles, the ribs (2026-12-01: no rule took them -- finishcheck --bare)"
+  }
+ ],
+ "_inside": 13
 }

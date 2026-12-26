@@ -1,19 +1,234 @@
 {
-  "name": "Stephansdom",
-  "building": "architecture/stephansdom",
-  "_about": "The Stephansdom: weathered sandstone, the great roof in its glazed zigzags of yellow, green, black and white, the north tower's cap in copper; stained glass; inside, grey stone and a chequered floor.",
-  "stone": {
-    "color": "#c9c0aa",
-    "accent": "#b2a893",
-    "pat": "ashlar"
+ "name": "Stephansdom",
+ "building": "architecture/stephansdom",
+ "_about": "The Stephansdom: weathered sandstone, the great roof in its glazed zigzags of yellow, green, black and white, the north tower's cap in copper; stained glass; inside, grey stone and a chequered floor.",
+ "stone": {
+  "color": "#c9c0aa",
+  "accent": "#b2a893",
+  "pat": "ashlar"
+ },
+ "rules": [
+  {
+   "parts": [
+    "winged altar panels"
+   ],
+   "pattern": "panels/retable saint",
+   "align": "part",
+   "_about": "THE CHURCH'S FURNISHING (tools/archgen/church.py), its own materials: the painted wings"
   },
-  "rules": [
-    {"parts": "kind:glass", "pattern": "painted/stained glass", "palette": "stained", "_about": "the windows' stained glass"},
-    {"parts": "church/high roof", "surface": "roof", "pattern": "roofs/glazed chevrons", "palette": "stephansdom", "scale": 2.5, "_about": "the zigzags a few metres tall, as the real ones are"},
-    {"parts": "north tower cap/cap", "pattern": "roofs/sheet metal", "palette": "copper"},
-    {"parts": ["kind:dome", "kind:roof"], "surface": "roof", "pattern": "stone/ashlar", "palette": "sandstone-grey"},
-    {"surface": "floor", "side": "in", "pattern": "floors/checker", "palette": "marble-grey"},
-    {"surface": "floor", "pattern": "floors/flagstones", "palette": "granite"},
-    {"surface": "wall", "pattern": "stone/ashlar", "palette": "sandstone-grey"}
-  ]
+  {
+   "parts": [
+    "winged altar gilt",
+    "triumph cross gilt"
+   ],
+   "color": "#b98a35",
+   "accent": "#7e5a1c",
+   "pat": "metal",
+   "_about": "gilt carving"
+  },
+  {
+   "parts": [
+    "winged altar case",
+    "choir stall oak",
+    "choir stall desk",
+    "pulpit sounding board",
+    "font cover",
+    "triumph cross beam",
+    "triumph cross oak"
+   ],
+   "color": "#5b3d25",
+   "accent": "#3b2616",
+   "pat": "wood",
+   "_about": "dark oak"
+  },
+  {
+   "parts": [
+    "winged altar ground"
+   ],
+   "color": "#24365e",
+   "accent": "#182544",
+   "pat": "plain",
+   "_about": "the shrine's back, azurite blue behind the gilt figures"
+  },
+  {
+   "parts": [
+    "triumph cross figures"
+   ],
+   "color": "#c9a88a",
+   "accent": "#8d6a50",
+   "pat": "plain",
+   "_about": "painted limewood"
+  },
+  {
+   "parts": [
+    "winged altar mensa",
+    "pulpit stone",
+    "font stone",
+    "statue corbels"
+   ],
+   "pattern": "stone/ashlar fine",
+   "palette": "limestone"
+  },
+  {
+   "parts": [
+    "crown light ring",
+    "crown light chain"
+   ],
+   "color": "#8b6b34",
+   "accent": "#5c4521",
+   "pat": "metal",
+   "_about": "brass"
+  },
+  {
+   "parts": [
+    "crown light candles"
+   ],
+   "color": "#ece3c8",
+   "accent": "#d8cba6",
+   "pat": "plain"
+  },
+  {
+   "parts": [
+    "high vault",
+    "aisle vault"
+   ],
+   "pattern": "stone/plaster",
+   "palette": [
+    "#c9b997",
+    "#bbaa87",
+    "#d4c6a6",
+    "#a39270"
+   ],
+   "_about": "the vaults' webs, plastered"
+  },
+  {
+   "parts": [
+    "high ribs",
+    "aisle ribs",
+    "capitals"
+   ],
+   "pattern": "stone/ashlar fine",
+   "palette": [
+    "#9a8f7c",
+    "#8a7f6c",
+    "#a99e8b",
+    "#71675a"
+   ],
+   "_about": "ribs and capitals, cut stone"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "round",
+   "map": "opening",
+   "pattern": "glass/rose chartres",
+   "palette": "cologne"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "head",
+   "map": "opening",
+   "pattern": "glass/tracery white",
+   "palette": "grisaille"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "tall",
+   "map": "opening",
+   "pattern": "glass/saint bishop",
+   "palette": "cologne",
+   "nth": [
+    4,
+    0
+   ],
+   "turn": 90
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "tall",
+   "map": "opening",
+   "pattern": "glass/medallion story",
+   "palette": "cologne",
+   "nth": [
+    4,
+    1
+   ],
+   "turn": 90
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "tall",
+   "map": "opening",
+   "pattern": "glass/saint virgin",
+   "palette": "cologne",
+   "nth": [
+    4,
+    2
+   ],
+   "turn": 90
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "tall",
+   "map": "opening",
+   "turn": 90,
+   "pattern": "glass/medallion story",
+   "palette": "cologne",
+   "nth": [
+    4,
+    3
+   ]
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "short",
+   "map": "opening",
+   "pattern": "glass/medallion annunciation",
+   "palette": "cologne"
+  },
+  {
+   "parts": "kind:glass",
+   "pattern": "painted/stained glass",
+   "palette": "stained",
+   "_about": "the windows' stained glass"
+  },
+  {
+   "parts": "church/high roof",
+   "surface": "roof",
+   "pattern": "roofs/glazed chevrons",
+   "palette": "stephansdom",
+   "scale": 2.5,
+   "_about": "the zigzags a few metres tall, as the real ones are"
+  },
+  {
+   "parts": "north tower cap/cap",
+   "pattern": "roofs/sheet metal",
+   "palette": "copper"
+  },
+  {
+   "parts": [
+    "kind:dome",
+    "kind:roof"
+   ],
+   "surface": "roof",
+   "pattern": "stone/ashlar",
+   "palette": "sandstone-grey"
+  },
+  {
+   "surface": "floor",
+   "side": "in",
+   "pattern": "floors/checker",
+   "palette": "marble-grey"
+  },
+  {
+   "surface": "floor",
+   "pattern": "floors/flagstones",
+   "palette": "granite"
+  },
+  {
+   "surface": "wall",
+   "pattern": "stone/ashlar",
+   "palette": "sandstone-grey"
+  }
+ ],
+ "_church": 17
 }

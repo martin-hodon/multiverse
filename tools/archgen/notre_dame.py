@@ -11,7 +11,7 @@ def gothic(file, name, about, P, spire=None, fleche=True, frontTiers=None, kings
   parts, build, add = parts_build()
   return _gothic(file, name, about, P, spire, fleche, parts, build, add, kings, more)
 
-NOTRE_DAME = {"detail": 4, "bays": 9, "bayLen": 6.6, "naveW": 12.5, "aisleW": 10.5, "pierT": 1.4, "aisleT": 1.4,
+NOTRE_DAME = {"detail": 4, "vaultY": 31.4, "bays": 9, "bayLen": 6.6, "naveW": 12.5, "aisleW": 10.5, "pierT": 1.4, "aisleT": 1.4,
      "naveL": "bays * bayLen", "bodyW": "naveW + 2 * pierT + 2 * aisleW + 2 * aisleT",
      "_naveW": "the nave's and the aisles' clear widths, between the walls' faces", "spring": 7.0,
      "arcadeH": 18.0, "clearH": 26.0, "_arcadeH": "the heights the furnishing is laid out to (the organ, the gallery)",
@@ -38,13 +38,16 @@ def _gothic(file, name, about, P, spire, fleche, parts, build, add, kings=False,
   # the bays and on round the apse, a compound pier at every node, every bay rib-vaulted -- nave, crossing, transept,
   # aisles, ambulatory, the apse's fan -- a flying buttress at every node of the aisle wall, round the chevet as down
   # the flanks, and the roofs on the same lines. Its heights are worked out from the springing and the aisle roof.
-  add("church", {"type": "basilica", "bays": "bays", "bayLen": "bayLen", "naveW": "naveW + pierT", "aisleW": "(aisleW + (pierT + aisleT) / 2) / 2", "aisles": 2, "flyerStages": "flyerStages",
+  # (`aisles` 1: a single aisle either side, Reims's, Amiens's -- Notre-Dame and Cologne have two)
+  # (`noTransept`: Bourges has none; `westTowers` False: a front with no towers behind it, a screen -- Salisbury's, Lincoln's)
+  nA = P.pop("aisles", 2); noT, WT = P.pop("noTransept", False), P.pop("westTowers", True)
+  add("church", {"type": "basilica", "bays": "bays", "bayLen": "bayLen", "naveW": "naveW + pierT", "aisleW": f"(aisleW + (pierT + aisleT) / 2) / {nA}", "aisles": nA, "flyerStages": "flyerStages",
                  "t": "pierT", "aisleT": "aisleT", "apse": "apse", "spring": "spring", "pierR": "pierR", "shaft": "shaft",
-                 "clerSpring": "clerSpring", "pitch": "roofPitch", "aislePitch": 18, "aisleWin": 3.0, "aisleSill": 4.0,
-                 "skipAisle": [[0, "towerBays - 1"]], "transept": ["crossA", "crossA + 1"], "arm": "arm", "transeptT": 2.0,
+                 "clerSpring": "clerSpring", "pitch": "roofPitch", "aislePitch": 18, "aisleWin": P.pop("aisleWin", 3.0), "aisleSill": 4.0,
+                 "skipAisle": [[0, "towerBays - 1"]], "transept": None if noT else ["crossA", "crossA + 1"], "arm": "arm", "transeptT": 2.0,
                  "pinnacleKinds": P.pop("pinnacleKinds", []),
                  # (the staggered chevet, no ambulatory: `ambulatory` false, `chancelBays`, `sideApse` -- gothic.js; Regensburg's)
-                 **{k: P.pop(k) for k in ("ambulatory", "chancelBays", "sideApse", "transeptRose", "choirWin", "choirButtress", "sideApsePitch") if k in P},
+                 **{k: P.pop(k) for k in ("ambulatory", "chancelBays", "sideApse", "transeptRose", "choirWin", "choirButtress", "sideApsePitch", "eastWindow") if k in P},
                  "at": [[0, 0, 0, 0]],
                  "_about": "nave, crossing, transept, apse and ambulatory as one vaulted skeleton: piers, arches, rib vaults, buttresses, flyers, roofs"})
   # ---- the west front, in three tiers, and its two towers
@@ -63,16 +66,17 @@ def _gothic(file, name, about, P, spire, fleche, parts, build, add, kings=False,
   H0, H1 = F.get("h", [15, 12]); pw, ps = F.get("portal", [6.0, 7.5]); sw, ss = F.get("sidePortal", [5.0, 6.8])
   MID = F.get("mid", {"at": 0, "width": 9.6, "sill": 5.9, "springing": 5.9, "head": {"profile": "semicircular"}, "foot": {"profile": "semicircular"}, "tracery": True})
   add("west front", {"type": "wall", "width": f"2 * ({side}) - towerW", "height": "frontH", "thickness": 3.0, "at": [[0, 0, "naveL / 2 + 3", 0]],
-                     "tiers": [{"h": H0, "openings": [pa(pw, 0, ps, g=True)]}, {"h": H1, "openings": [MID]},
+                     "tiers": F["wall"] if "wall" in F else [{"h": H0, "openings": [pa(pw, 0, ps, g=True)]}, {"h": H1, "openings": [MID]},    # (`wall`: the tiers between the towers given whole -- Chartres's three doors)
                                {"openings": F.get("gallery", {"pattern": "4", "width": 1.3, "gap": 1.25, "pier": 1.25, "sill": 3.0, "springing": 10.5, "head": {"profile": "pointed", "spread": 1.4}}), "glass": False}],
                      "_about": "the west front between the towers, in three tiers: the central portal; the great rose; the open gallery"})
   # (inside behind it, up to the rose's tier: the nave's last stretch, from the west bay's piers to the middle of the
   #  front -- a wall stands back from its placement, its face there)
   add("west interior", {"type": "interior", "plan": {"rect": [f"2 * ({side}) - towerW", 3]}, "height": H0 + H1, "at": [[0, 0, "naveL / 2", 0]]})
+  TM = F.get("towerMid", pa(2.6, 2.5, 8.0))
   twr = lambda sx: [f"{sx} * ({side})", 0, "naveL / 2 + 3 - towerD / 2", 0]
-  add("towers", {"type": "enclosure", "plan": {"rect": ["towerW", "towerD"]}, "thickness": 1.6, "height": "frontH + towerH",
+  if WT: add("towers", {"type": "enclosure", "plan": {"rect": ["towerW", "towerD"]}, "thickness": 1.6, "height": "frontH + towerH",
                  "tiers": [{"h": H0, "openings": []}, {"h": H1, "openings": []}, {"h": f"frontH - {H0 + H1}", **({"openings": F["towerSide"]} if "towerSide" in F else {"openings": []})}, belfry],
-                 "faces": {"0": [{"h": H0, "openings": [pa(sw, 0, ss, g=True)]}, {"h": H1, "openings": [F.get("towerMid", pa(2.6, 2.5, 8.0))]},
+                 "faces": {"0": [{"h": H0, "openings": [pa(sw, 0, ss, g=True)] if sw else F.get("towerFoot", [])}, {"h": H1, "openings": TM if "pattern" in TM else [TM]},
                                  {"h": f"frontH - {H0 + H1}", **({"openings": F["towerGallery"], "glass": False} if "towerGallery" in F else {"openings": []})}, belfry],
                            "2": [{"h": H0, "openings": [pa("towerW - 5.2", 0, f"{H0} - 1.1 - (towerW - 5.2) / 2 * 1.7321")]}, {"h": H1, "openings": []}, {"h": f"frontH - {H0 + H1}", "openings": []}, belfry]},
                  "at": [twr(-1), twr(1)], "interior": "frontH + towerH - 1",
@@ -83,11 +87,11 @@ def _gothic(file, name, about, P, spire, fleche, parts, build, add, kings=False,
   # nearly the tower's width -- so a spire stage on the tower (Cologne's) stands over the stair's head, not on it.
   turretR = 2.1                                    # (treads 1.4m clear: a walker passes on either side of the grid)
   off = P["towerW"] / 2 - 2.6 - turretR           # its shaft a metre clear of the flank wall (the aisle wall runs on inside it)
-  add("tower stairs", {"type": "component", "use": "components/tower-stair",
+  if WT: add("tower stairs", {"type": "component", "use": "components/tower-stair",
                        "params": {"W": "towerW - 3.2", "H": "frontH + towerH", "tR": turretR, "tx": round(off, 4), "tz": 0, "hand": "left"},
                        "at": [[f"{sx} * ({side})", 0, "naveL / 2 + 3 - towerD / 2", 0 if sx > 0 else 3.14159265] for sx in (-1, 1)],
                        "_about": "the stair up each tower (`tower-stair`): the spiral turret against the outer flank, from the aisle to the terrace on top, which is the floor round its head"})
-  add("tower parapets", {"type": "enclosure", "plan": {"rect": ["towerW + 0.4", "towerD + 0.4"]}, "thickness": 0.4, "height": 1.4, "openings": [],
+  if WT and F.get("parapets", True): add("tower parapets", {"type": "enclosure", "plan": {"rect": ["towerW + 0.4", "towerD + 0.4"]}, "thickness": 0.4, "height": 1.4, "openings": [],
                          "at": [[a[0], "frontH + towerH", a[2], 0] for a in (twr(-1), twr(1))]})
   # ---- THE FRONT'S RELIEF: four great buttresses going up the towers' faces in stages (they are what divides it into three
   # bays; without them it was a sheet of stone), and the string courses that run across it all, towers and all
@@ -155,6 +159,16 @@ def _gothic(file, name, about, P, spire, fleche, parts, build, add, kings=False,
   add("altar", {"type": "zone", "zone": "altar", "w": "naveW - 2", "d": 3.2, "h": "arcadeH", "at": [[0, 0, "zCross - bayLen - 2.5", 1.5707963]], "_about": "the high altar just east of the crossing"})
   add("organ", {"type": "zone", "zone": "organ", "w": "min(naveW - 2, 10)", "d": "bayLen * 0.6", "h": f"(clearH - {gal}) * 0.6",
                 "at": [[0, gal, "naveL / 2 - bayLen / 2 + 0.6", 1.5707963]], "_about": "the great organ on the west gallery, its pipes facing east down the nave"})
+  # THE CHOIR AND THE NAVE FURNISHED (church.py, 2026-12-26), in numbers: the winged high altar at the choir's end, the stalls
+  # before it, pulpit, font, crowns of light, the triumphal cross on its beam at the crossing's east piers
+  n_ = lambda k: float(P[k]); NL_ = n_("bays") * n_("bayLen"); zc = NL_ / 2 - (P["crossA"] + 1) * n_("bayLen"); bl, nw = n_("bayLen"), n_("naveW")
+  xp = nw / 2 + n_("pierT") / 2
+  import church
+  church.furnish(add, lambda use, params, at, **kw: {"type": "component", "use": use, "params": params, "at": at, **kw}, naveW=nw, zAltar=round(-NL_ / 2 + 1.6, 3),
+                 stalls=(-NL_ / 2 + 6.5, zc - bl - 7.0, nw / 2 - 0.45), pulpit=(round(-nw / 2 + 1.5, 3), round(zc + bl - 0.2, 3), 0), font=(round(nw / 2 + 3.6, 3), round(NL_ / 2 - (P["towerBays"] + 1.5) * bl, 3)),
+                 lights=([NL_ / 2 - (k + .5) * bl for k in range(2, P["crossA"], 1)], 9.5, P["vaultY"] + .14), cross=(round(zc - bl, 3), round(n_("spring") - 1.2, 3), round(2 * xp - 1.0, 3)),
+                 saints=[(s * (xp - 1.05), n_("spring") - 3.2, NL_ / 2 - k * bl, 3.1415927 if s > 0 else 0.0) for k in range(P["towerBays"] + 1, P["crossA"] + 1) for s in (-1, 1)] if P.get("pierSaints") else None)
+  church.finish(file)
   if kings:
     # THE GALLERY OF KINGS (c. 1220): twenty-eight kings of Judah standing in a row across the whole west front -- towers
     # and all -- above the portals, on their ledge under a canopy: limestone, crowned and robed, looking out over the square
@@ -193,8 +207,8 @@ def _gothic(file, name, about, P, spire, fleche, parts, build, add, kings=False,
       top = arc(w, sp); inner_w = w - 0.1; lint = sp - L["below"]; tz = fz - dep
       half_outline = [(x_, y_) for x_, y_ in arc(inner_w, sp)]
       tym = [(inner_w / 2, lint)] + half_outline[0:] + [(-a, b) for a, b in reversed(half_outline[:-1])] + [(-inner_w / 2, lint)]
+      add(f"{nm} lintel", {"type": "box", "width": round(w + 0.2, 3), "length": 0.5, "height": 0.7, "at": [[round(x, 3), round(lint - 0.5, 3), round(tz + 0.05, 3), 0]]})
       add(f"{nm} tympanum", {"type": "screen", "outline": [[round(a, 3), round(b, 3)] for a, b in tym], "t": 0.4, "at": [[round(x, 3), 0, round(tz, 3), 0]], "_about": "the tympanum filling the arch's head, carved in the real one, over its lintel"})
-      add(f"{nm} lintel", {"type": "box", "width": round(inner_w, 3), "length": 0.5, "height": 0.7, "at": [[round(x, 3), round(lint - 0.5, 3), round(tz + 0.05, 3), 0]]})
       add(f"{nm} trumeau", {"type": "column", "radius": 0.34, "height": round(lint - 0.5, 3), "sides": 8, "at": [[round(x, 3), 0, round(tz + 0.12, 3), 0]], "_about": "the pier parting the doorway"}) if shut else None
       # (three archivolt rings: each a band following the arch, stepped forward of the last)
       for k in range(3):

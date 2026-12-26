@@ -13,6 +13,7 @@ hood. Numbers are rounded to 0.1 mm (`r4`) as they are written, so a definition 
     D.write("assets/architecture/x.json", name="X", about="...")
 """
 import os, json, math
+import solids
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 Q = math.pi / 2
@@ -110,6 +111,7 @@ def parts_build():
 
 def write_json(rel, obj, indent=1, ensure_ascii=True):
     """obj as JSON at `rel` (from the repo's root, or absolute), indented, a newline at its end"""
+    if solids.brief(rel): solids.write(os.path.join(ROOT, rel), obj); return   # (a building: said briefly, a line to a part)
     with open(os.path.join(ROOT, rel), "w") as f:
         json.dump(obj, f, indent=indent, ensure_ascii=ensure_ascii)
         f.write("\n")

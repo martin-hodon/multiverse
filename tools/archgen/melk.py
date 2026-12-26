@@ -733,3 +733,5 @@ DOORS = {"name": "Stift Melk: doors", "building": "melk",
          ]}
 write_json("assets/doors/melk.json", DOORS, indent=2)
 print(len(parts), "parts")
+
+import interiors; interiors.apply("melk")   # the inside: walls in storeys, the furniture

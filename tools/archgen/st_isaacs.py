@@ -335,7 +335,7 @@ fin = {"name": "St Isaac's Cathedral", "building": "architecture/st-isaacs",
                  "the stained-glass Resurrection in the apse window.",
        "stone": {"color": "#a8a59d", "accent": "#94918a", "pat": "ashlar"},
        "rules": [
-           {"parts": "kind:glass", "within": [-4, -46, 4, -42], "map": "opening", "pattern": "glass/window passion", "palette": "chartres",
+           {"parts": "kind:glass", "within": [-4, -46, 4, -42], "map": "opening", "turn": 90, "pattern": "glass/window passion", "palette": "chartres",
             "_about": "the stained-glass Resurrection in the apse window"},
            {"parts": STATUES, "pattern": "materials/metal", "palette": BRONZE, "_about": "the bronze apostles and angels"},
            {"parts": ["portico south/pediment", "portico north/pediment", "portico west/pediment", "portico east/pediment"], "surface": "wall",

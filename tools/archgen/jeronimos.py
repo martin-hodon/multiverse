@@ -286,3 +286,4 @@ fin = {"name": "Jeronimos Monastery", "building": "architecture/jeronimos",
        ]}
 open(os.path.join(ROOT, "assets/finishes/jeronimos.json"), "w").write(json.dumps(fin, indent=1) + "\n")
 print(len(parts), "parts")
+import interiors; interiors.apply("jeronimos")   # inside (interiors.py)

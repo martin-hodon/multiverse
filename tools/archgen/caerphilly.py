@@ -62,7 +62,7 @@ parts["onager"] = {"type": "item", "item": "items/siege/onager", "seed": 2, "at"
 parts["battering ram"] = {"type": "item", "item": "items/siege/battering-ram", "seed": 3, "at": [[-10.5, Y0, -19.0, 0]]}
 
 write("architecture", "caerphilly", {"name": "Caerphilly Castle",
-      "_about": "CAERPHILLY CASTLE: the concentric water castle (1268-71) -- the island plinth, a low outer curtain with turrets on its corners and a gate front and back between two more, the high inner ward with its crenellated wall walk running through four drum towers on its corners, each projecting to flank both curtains, with loops staggered storey by storey and a newel stair from the ward to its deck; the twin-towered gatehouse, the great hall against the rear wall with a table and chairs, and the timber bridge over the moat. Its own origin is the island's middle; `site.moat` is the water the game carves round it.",
+      "_about": "CAERPHILLY CASTLE: the concentric water castle (1268-71) -- the island plinth, a low outer curtain with turrets on its corners and a gate front and back between two more, the high inner ward with its crenellated wall walk running through four drum towers on its corners, each projecting to flank both curtains, with loops staggered storey by storey and a newel stair from the ward to its deck; the twin-towered gatehouse, the great hall against the rear wall with a table and chairs, and the timber bridge over the moat. Its own origin is the island's middle; `site.moat` is the water the game carves round it. SIEGE ENGINES (2026-12-01, tools/archgen/caerphilly.py writes them too): a trebuchet in the east outer ward, an onager in the west, a ram drawn up in the south, clear of the gate path.",
       "site": {"origin": True, "moat": {"hw": HW, "hd": HD, "w": MW, "depth": 4.4}},
       "params": {"detail": 4, "footW": 2 * (HW + MW) + 4, "footD": 2 * (HD + MW) + 4}, "railing": {"type": "stone", "height": 1.0},
       "parts": parts, "build": list(parts)})
@@ -73,3 +73,4 @@ write("finishes", "caerphilly", {"name": "Caerphilly Castle", "building": "archi
                 {"parts": "island", "surface": "floor", "pattern": "stone/sand", "palette": "gravel"},
                 {"pattern": "stone/ashlar", "palette": "pennant-sandstone"}]})
 print("caerphilly:", len(parts), "parts")
+import interiors; interiors.apply("caerphilly")   # inside (interiors.py)

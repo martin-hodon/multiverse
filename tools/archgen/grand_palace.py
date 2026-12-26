@@ -855,3 +855,4 @@ write_json("assets/doors/grand-palace.json", DOORS)
 if __name__ == "__main__":
     write_components()
     print("grand-palace:", len(parts), "parts")
+    import interiors; interiors.apply("grand-palace")   # inside (interiors.py)

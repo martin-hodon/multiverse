@@ -242,7 +242,7 @@ def tholos(D, p, cx, y, cz, R, colR, H, ent, roof, angles, urn=3.2, knob=1.2, ce
     D.add(p + " cella", {"type": "column", "radius": r4(cr), "height": r4(H), "sides": 24, "at": [[r4(cx), r4(y), r4(cz), 0]]},
           about="the tholos's round cella between its columns")
     cols = [[r4(cx + R * math.sin(math.radians(a))), r4(y), r4(cz + R * math.cos(math.radians(a))), r4(math.radians(a))] for a in angles]
-    D.add(p + " columns", {"type": "colonnade", "order": "corinthian", "count": 1, "spacing": 1, "columnR": colR, "height": H, "taper": .88,
+    D.add(p + " columns", {"type": "colonnade", "order": "corinthian", "carved": False, "count": 1, "spacing": 1, "columnR": colR, "height": H, "taper": .88,
                            "at": cols}, about=about or "the tholos's Corinthian columns")
     floral_capital(D, p + " capital", cols, colR, H, arc=95)
     yE = y + H
@@ -261,7 +261,7 @@ def tholos(D, p, cx, y, cz, R, colR, H, ent, roof, angles, urn=3.2, knob=1.2, ce
     kR = knob / CAP; kH = knob + .55 * kR + .25
     ky = yR + roof - .3
     tip = [[r4(cx), r4(ky), r4(cz), 0]]
-    D.add(p + " knob", {"type": "colonnade", "order": "corinthian", "count": 1, "spacing": 1, "columnR": r4(kR), "height": r4(kH), "taper": .9, "at": tip},
+    D.add(p + " knob", {"type": "colonnade", "order": "corinthian", "carved": False, "count": 1, "spacing": 1, "columnR": r4(kR), "height": r4(kH), "taper": .9, "at": tip},
           about="the floral capital on the cone's tip, the urn's stand")
     floral_capital(D, p + " knob capital", tip, kR, kH, taper=.9)
     uy = ky + kH

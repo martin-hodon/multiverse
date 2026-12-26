@@ -16,7 +16,7 @@ scripts write those JSON files under `assets/architecture/`:
     taj_mahal.py  taj-mahal.json            the tomb's iwans, chhatris and minarets
     bridges.py (a library)                  bridge TYPES: masonry (+ curved runs), girder, truss, cantilever, arch, suspension,
                                             cable-stayed, bascule, timber; shared decks, railings, piers, anchorages (docs/arch.md "Bridges")
-    bridge_assets.py  bridges/*.json        33 bridges from it, famous ones at true size and a generic-<type> each; finishes, catalogue
+    bridge_assets.py  bridges/*.json        36 bridges from it, famous ones at true size and a generic-<type> each; finishes, catalogue
     frauenkirche.py frauenkirche.json       the stone bell on its drum, corner towers
     zwinger.py    zwinger.json              OSM plan: court, Langgalerie, Bogengalerien with walked roof terraces, corner/Wall/Glockenspiel pavilions with stairs, Kronentor + bridge, Nymphenbad, Sempergalerie halls, Zwingergraben pool (site.moat)
     notre_dame.py notre-dame.json           `gothic()`: the basilica as its nave, flying buttresses, west front, towers
@@ -403,6 +403,11 @@ scripts write those JSON files under `assets/architecture/`:
                                             Tour des Marques on the forecourt island; Diane's + Catherine's parterres; the Cher as a
                                             site.moat pool (OSM river + canal shore, islands). Writes its finish, doors and the new
                                             components/loire-turret, loire-dormer, oculus-dormer
+    church.py     furniture/ (six pieces)   a Gothic church's furnishing (2026-12-26): winged altar, stalls, pulpit, font, crowns of light, triumphal cross;
+                                            `furnish` sets them out, `finish`/`dress` put their rules before a building's own finish
+    interiors.py  (a library, and a script) the older churches' insides: walls in storeys, ceilings, altarpieces; `apply(name)` last in their generators
+    lettering.py, paintkit.py (libraries)   raised inscriptions as `bars`; a building's own patterns written into a family's file (`add_patterns`)
+    pantheon_paint.py                       the Pantheon's marbles and finish
     kit.py        (a library)               what the generators share: `Doc` (parts, components, slabs, write), `at`, `wall_at`
                                             (a `wall` CENTRED on its line -- a wall stands behind its face, local z -t..0, unlike
                                             a box or an arch), arch heads (`horseshoe`, `lobed`), `tiles`/`split` (paving cut round
@@ -769,6 +774,13 @@ scripts write those JSON files under `assets/architecture/`:
                                             Round Towers, ledge rooms, pinyon and juniper
     venetian.py   (a library)               Venetian Gothic parts: arcade() (columns, ogee/pointed arches; quatre={'ring': True} -> lace(): pierced
                                             tracery of rings and quatrefoils, open balustrade), merlons, rope corners, balcony-windows, covered_bridge (doges_palace.py)
+    monument.py   (a library)               Site: one landmark's building, finish and index entry; box(), heightfield(), lines(), pattern shorthands
+    antiquity.py, arches.py, greek_west.py, washington.py, passage_tombs.py, roman_works.py,
+    ravenna.py, belem.py, cathedrals.py, dahshur.py, pula.py, lion_gate.py, towers.py,
+    memorials.py, obelisks.py, greek_ruins.py, cathedrals_more.py,
+    amphitheatres.py, roman_temples.py, ottoman_mosques.py, eastern_domes.py, towers_east.py, maya_nile.py, bridges_more.py, cathedrals_gothic.py, romanesque.py, romanesque_late.py, tuscan.py, early_mosques.py, paris_domes.py
+                                            landmarks added from 2026-12-26 on, two to four a file (docs/arch.md); each runs all of its
+                                            own, or the names given
 
 To look at a building's statues in the lab, `arch_lab.html?statues=1` draws its `statue` markers (without them it leaves them out).
 

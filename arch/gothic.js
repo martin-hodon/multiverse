@@ -288,7 +288,7 @@ const wallRise = (L, crownY, springY) => Math.min(crownY - springY, L / 2 * 2.4)
 // ---- the building ---------------------------------------------------------------------------------------------------
 // def: { bays, bayLen, naveW (between the arcade's centre lines), aisleW (pier line to pier line), aisles (1, or 2: a line of
 // free-standing piers between them), flyerStages (over double aisles: 2, an intermediate pier, or 1, one leap), apse (sides of the
-// half polygon; 0: a flat east end), t (the arcade and clerestory walls), aisleT, spring (the arcade's capitals),
+// half polygon; 0: a flat east end, `eastWindow` its windows), t (the arcade and clerestory walls), aisleT, spring (the arcade's capitals),
 // skipAisle: [[from, to]] (bays from the west with no aisle vault, wall, buttress or roof: a tower stands there),
 // skipOuter: [[from, to]] (no outer wall, buttress or aisle roof, the vault kept: a transept), pitch, aislePitch,
 // flyers (true), pinnacles (true), wimpergs (false: gables over the aisle windows and transept portals), lights (triforium openings a bay), hall (a HALL CHURCH: aisles vaulted to the nave's
@@ -418,7 +418,17 @@ export function basilica(d, per90) {
     }
     const Lc = dist2(arc[i], arc[i + 1]);
     if (chancel(i)) { arcadeFaces.push(null); continue; }   // (the staggered choir's wall: its own, from the ground, below)
-    if (!arcadeBay(i)) { arcadeFaces.push([{ h: 0, openings: [] }]); continue; }
+    if (!arcadeBay(i)) {
+      // (`eastWindow`: the flat east wall over the arcade's springing in storeys from the ground up, each { to: its top (the last
+      //  has none), openings } -- `at` from the wall's middle, every height from the floor; the wall under the springing, and
+      //  the aisles' ends, are the caller's)
+      let y0 = spring;
+      arcadeFaces.push((d.eastWindow ?? [{ openings: [] }]).map((q) => {
+        const b = y0; y0 = q.to ?? b;
+        return { h: q.to ? q.to - b : 0, openings: q.openings.map((o) => ({ ...o, at: Lc / 2 + (o.at ?? 0), sill: o.sill - b, springing: o.springing - b })) };
+      }));
+      continue;
+    }
     const ow = Lc - 2 * ha, tiers = [];
     const arcH = arcadeCrown - spring + .4;
     tiers.push({ h: arcH, openings: [{ at: Lc / 2, width: ow, sill: 0, springing: 0, head: crownHead(ow / 2, arcadeCrown - spring, per90), glass: false }] });

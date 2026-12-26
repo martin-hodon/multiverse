@@ -257,3 +257,5 @@ ew = [FACE["east"].p, FACE["east"].q, FACE["link"].p, FACE["link"].q]
 lb = [fr.at(sa * LW / 2, sb) for sa in (-1, 1) for sb in (0, LD)]
 print("loggia within", [round(min(a for a, _ in lb), 1), round(min(b for _, b in lb), 1), round(max(a for a, _ in lb), 1), round(max(b for _, b in lb), 1)])
 print("brick within", [round(min(a for a, _ in ew) - 1, 1), round(min(b for _, b in ew) - 1, 1), round(max(a for a, _ in ew) + 1, 1), round(max(b for _, b in ew) + 1, 1)], [r4(v) for v in FACE["east"].m])
+
+import interiors; interiors.apply("schwerin")   # the rooms' walls, ceilings and floors

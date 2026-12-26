@@ -276,9 +276,7 @@ one bound twice, a missing file: FAIL; 183 of 192 also run clean). The species b
   ring false or a timber palisade; still wanting its own dress and guard (people's garments), a shrine (a stone circle,
   a village asset) and two civic buildings (a granary on posts, a smithy-hall). Not added in the loop: a period is one
   more draw in periods.json's weights, so every world seed's period after it would change.
-  LANDMARKS STILL MISSING (surveyed 2026-12-01; for the owner to take up): Stonehenge (the only prehistoric one), the
-  Great Wall, Petra, Machu Picchu, Sagrada Familia, the Statue of Liberty, Neuschwanstein, Mont-Saint-Michel, Tower
-  Bridge, the Sydney Opera House, the Potala. (Present under other names: giza, pisa, kinkakuji, parliament.) Not
+  LANDMARKS (surveyed 2026-12-01; those missing then have since been built, more follow: docs/arch.md, 2026-12-26). Not
   added in the improvement loop: a landmark's definition comes from the catalogue by itself (since 2026-12-25); it is listed in architecture.js (FINISHES,
   LANDMARKS, its style), which is hashed into pregen -- adding one changes that hash.
   THE ASSETS ON DISK (build/nodeenv.mjs, 2026-12-01): assetKeys(sub, { deep }), readAsset(key), assetBank(sub) -- the

@@ -351,3 +351,4 @@ doc = {"name": "Fisherman's Bastion",
        "params": {"detail": 4}, "base": {"height": 0.4, "steps": 2, "stepOut": 0.5, "margin": 4}, "railing": {"type": "balusters"},
        "build": build, "parts": parts}
 write_json("assets/architecture/fishermans-bastion.json", doc, indent=2)
+import interiors; interiors.apply("fishermans-bastion")   # inside (interiors.py)

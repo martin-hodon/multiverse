@@ -112,3 +112,4 @@ fin = {"name": "Tikal Temple I", "building": "architecture/tikal",
                  {"surface": "wall", "pattern": "stone/rubble long", "palette": "maya"}]}
 write_json("assets/finishes/tikal.json", fin)
 print("tikal:", len(parts), "parts; top", round(TOPY, 2), "stair run", round(L, 1), "steps", STEPS)
+import interiors; interiors.apply("tikal")   # inside (interiors.py)

@@ -659,3 +659,5 @@ fin = {"name": "St Paul's Cathedral", "building": "architecture/st-pauls",
        ]}
 write_json("assets/finishes/st-pauls.json", fin)
 print("st-pauls:", len(parts), "parts")
+
+import interiors; interiors.apply("st-pauls")   # the inside: walls in storeys, the furniture

@@ -249,3 +249,4 @@ fin = {"name": "Frauenkirche (Munich)", "building": "architecture/frauenkirche-m
            {"surface": ["wall", "ceiling", "roof"], "pattern": "stone/brick monk bond", "palette": "munich-brick"}]}
 write_json("assets/finishes/frauenkirche-munich.json", fin, indent=2)
 print("towers", TX, TZ, FRONT, "walltop", WALLTOP, "ridge", round(RIDGE, 2), "YW", round(YW, 2), "dormers", len(dorm))
+import interiors; interiors.apply("frauenkirche-munich")   # inside (interiors.py)

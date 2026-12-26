@@ -391,8 +391,8 @@ fin = {"name": "Sacre-Coeur", "building": "architecture/sacre-coeur",
             "_about": "the apse's mosaic, Christ in Majesty with the Virgin and Saint Michael at his sides (Luc-Olivier Merson, 475 m2): the library's Deesis, one picture over the whole half dome (its inner radius 8 m: half round 25.1 m, up the meridian 12.6 m)"},
            {"parts": ["apse upper wall", "choir barrel"], "side": "in", "pattern": "mosaic/gold ground", "scale": 3.0, "_about": "gold mosaic round it"},
            {"parts": "kind:glass", "opening": "round", "map": "opening", "pattern": "glass/rose wheel", "palette": "chartres", "_about": "the transepts' roses"},
-           {"parts": "kind:glass", "below": 22, "map": "opening", "pattern": "glass/saint any", "palette": "chartres", "_about": "stained glass, a saint in each light"},
-           {"parts": "kind:glass", "map": "opening", "pattern": "glass/medallion stack", "palette": "chartres"},
+           {"parts": "kind:glass", "below": 22, "map": "opening", "turn": 90, "pattern": "glass/saint any", "palette": "chartres", "_about": "stained glass, a saint in each light"},
+           {"parts": "kind:glass", "map": "opening", "turn": 90, "pattern": "glass/medallion stack", "palette": "chartres"},
            {"parts": ["kind:dome", "kind:roof", "kind:ribs"], "pattern": "stone/ashlar fine", "palette": "carrara", "_about": "the domes and the roofs in the white stone"},
            {"surface": ["floor", "top", "roof"], "side": "out", "pattern": "stone/ashlar fine", "palette": "carrara", "_about": "the terraces, the roofs and the parvis: the same white stone"},
            {"surface": "floor", "side": "in", "below": 1.0, "pattern": "floors/flagstones", "palette": "limestone", "_about": "the crypt's floor"},
@@ -402,3 +402,5 @@ fin = {"name": "Sacre-Coeur", "building": "architecture/sacre-coeur",
            {"surface": "wall", "pattern": "stone/ashlar fine", "palette": "carrara", "_about": "Chateau-Landon travertine: it whitens as it weathers"}]}
 write_json("assets/finishes/sacre-coeur.json", fin, indent=2)
 print("sacre-coeur:", len(parts), "parts")
+
+import interiors; interiors.apply("sacre-coeur")   # the inside: walls in storeys, the furniture

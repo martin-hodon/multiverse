@@ -15,19 +15,28 @@ import "./medieval.js";
 import "./glass.js";
 import { registerGreek } from "./greek.js";   // (a pattern may hold a Greek painting, an emblema's figures among them)
 
+import { bc1Levels } from "./bc1.js";
+import { take, keep, SLOW } from "./tilestore.js";   // (a slow tile kept between visits: the job says under what, `keep`)
+
 let R = 512, cv = null;
-self.onmessage = (e) => {
+const buffers = (t) => (t.px ? [t.px.buffer] : [...new Set(t.levels.flat().map((l) => l.data.buffer))]);
+self.onmessage = async (e) => {
   const m = e.data;
   if (m.library) { registerPatterns(m.library.families); registerGlyphs(m.library.glyphs); registerMurals(m.library.murals); registerGreek(m.library.greek); R = m.res; return; }
   try {
-    const tile = renderPattern(m.pattern, { palette: m.palette, params: m.params, res: m.res });
+    const had = m.keep ? await take(m.keep) : null;
+    if (had) { self.postMessage({ key: m.key, ...had }, buffers(had)); return; }
+    const t0 = performance.now(), tile = renderPattern(m.pattern, { palette: m.palette, params: m.params, res: m.res });
     const cx = (cv ??= new OffscreenCanvas(R, R)).getContext("2d", { willReadFrequently: true }), n = tile.across, row = R * 4, out = new Uint8Array(n * R * row), W = tile.canvas.width, H = tile.canvas.height;
     for (let k = 0; k < n; k++) {
       cx.clearRect(0, 0, R, R); cx.drawImage(tile.canvas, k * W / n, 0, W / n, H, 0, 0, R, R);
       const px = cx.getImageData(0, 0, R, R).data, base = k * R * row;
       for (let y = 0; y < R; y++) out.set(px.subarray(y * row, (y + 1) * row), base + (R - 1 - y) * row);
     }
-    self.postMessage({ key: m.key, size: tile.size, repeat: tile.repeat, across: n, px: out }, [out.buffer]);
+    // (`bc`: its layers compressed here as the page's array has them -- archmat.js compressLayer -- so the page has only to hand them to the GPU)
+    const done = { size: tile.size, repeat: tile.repeat, across: n, ...(m.bc ? { levels: Array.from({ length: n }, (_, k) => bc1Levels(out.subarray(k * R * row, (k + 1) * R * row), R)) } : { px: out }) };
+    if (m.keep && performance.now() - t0 > SLOW) await keep(m.keep, done);
+    self.postMessage({ key: m.key, ...done }, buffers(done));
   } catch (err) {
     self.postMessage({ key: m.key, err: String(err?.message ?? err) });
   }

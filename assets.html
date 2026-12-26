@@ -167,6 +167,8 @@
     <div id="err"></div>
   </aside>
 
+<script>globalThis.BODY_HELPERS = Math.max(0, Math.min(6, (navigator.hardwareConcurrency || 2) - 2));   // (bodies.js: an animal built on several processors)
+globalThis.BUILDINGS_WHEN_ASKED = true;   // (creatures.js: a building's file is fetched when it is opened)</script>
 <script type="importmap">
 { "imports": {
     "three": "https://unpkg.com/three@0.185.1/build/three.webgpu.js",
@@ -193,7 +195,8 @@
 import * as THREE from "three";
 import { createNav } from "./cursornav.js";   // the view turns and zooms about the point under the pointer, as the atlas's
 import { createComposite, figureDetail, figureGrids } from "./composite.js";
-import { buildCreature, loadCatalogue, fetchAsset, ASSET_BASE, dressed } from "./creatures.js";
+import { CATALOGUE as index, ASSETS as bank } from "./catalogue.js";   // (the one catalogue every module reads: loading it here again was the whole of it fetched twice)
+import { buildCreature, fetchAsset, ASSET_BASE, dressed } from "./creatures.js";
 import { variantList, variantPanel, pickKey, pickOf, pickValid, dressArgs } from "./assetvariants.js";   // a creature's COATS and VARIANTS: one picked, shown, edited
 import { chain, merge } from "./defs.js";
 import { makePerson, setPeriodDress } from "./people.js";
@@ -202,17 +205,17 @@ import { createGame, GAMES, GAME_FOR, createWatchers } from "./sports.js";
 import { createFireworks, FIREWORK_KINDS } from "./fireworks.js";
 import { playerKind, sportKit, goalsMesh, ballMesh, propMesh, linesMesh, LEISURE, rollBall } from "./activities.js";
 import { setClothesNow } from "./clothes.js";   // CLOTHES: a garment or a component shown on the body it is cut for
-import { archAssembly, archMesh, plainStone, itemObject, paintGeometry } from "./architecture.js";
+import { archMesh, archReady, PATTERN_LIBRARY, plainStone, itemObject, paintGeometry } from "./architecture.js";
 import { buildItem, pickKit } from "./items.js";   // ITEMS: a sword, a shield, a tool, a chair -- built from its definition, its grip shown
 import { createTools, handIndex } from "./tools.js";   // KITS: what a kind of person carries, in their hands as the game puts it there
 import { faceGeometry, faceMaterial, hairFaceParams, SHADE, HAIR_SHEEN } from "./heads.js";
 import { buildForm } from "./assetform.js";   // the definition as a FORM, beside its JSON
-import { createBodies, restBox } from "./bodies.js";
-import { lookFamily } from "./bodyspec.js";   // (a creature's looks told to its body: its coats share one shape build)   // a sculpted creature's one skinned surface (every creature), as the game draws it
+import { createBodies, restBox, builtBody } from "./bodies.js";
+import { lookFamily, sculptPart } from "./bodyspec.js";   // (a creature's looks told to its body: its coats share one shape build)   // a sculpted creature's one skinned surface (every creature), as the game draws it
 import { createManes } from "./manes.js";     // a creature's mane of thorns (a lion's), as the game draws it
 import { placeStatues } from "./statues.js";  // a building's STATUES, carved, as the game stands them
 import { doorGroup } from "./doors.js";        // its DOORS, shut, as the game hangs them (assets/doors)
-import { woodMaterial, archMaterial } from "./archmat.js";
+import { woodMaterial, archMaterial, dropTileWorkers, setTileLayers } from "./archmat.js";
 import { createHeads } from "./heads.js";
 import { createJewels } from "./jewels.js";
 import { lifeOf, doorsOf } from "./architecture.js";   // FACES: shown as the game draws them (half-Lambert under the sun), with sliders
@@ -248,8 +251,15 @@ const qp = new URLSearchParams(location.search);
 if (qp.get("embed")) { document.body.classList.add("embed"); $("spin").checked = true; }
 
 // ---- the world to show it in --------------------------------------------------------------------------------
-const renderer = new THREE.WebGPURenderer({ antialias: true });
+// (as many layers in a texture array as the GPU has, as in index.html: every finish tile is a layer of one, and with the
+// 256 a page gets unasked the third or fourth building opened was drawn in the wrong patterns)
+const gpuLimits = await (async () => {
+  const layers = Math.min((await navigator.gpu?.requestAdapter().catch(() => null))?.limits?.maxTextureArrayLayers ?? 256, 2048);
+  return layers > 256 ? { maxTextureArrayLayers: layers } : undefined;
+})();
+const renderer = new THREE.WebGPURenderer({ antialias: true, requiredLimits: gpuLimits });
 await renderer.init();
+setTileLayers(renderer.backend?.device?.limits?.maxTextureArrayLayers ?? 256, renderer);
 bakeTiles(renderer);   // (as the game does: without it every `pat` a finish names is drawn black)
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 $("view").appendChild(renderer.domElement);
@@ -278,17 +288,20 @@ addEventListener("resize", resize);
 new ResizeObserver(resize).observe($("view"));
 
 // ---- the catalogue ------------------------------------------------------------------------------------------
-const { index, bank } = await loadCatalogue();
-const source = new Map();                     // path -> the text in the editor (what is not saved yet)
-for (const [path, def] of bank) source.set(path, JSON.stringify(def, null, 2));
+// path -> the text in the editor (what is not saved yet) -- written out when first asked for: all of the catalogue read
+// and written out again at the start was 100 MB of text nobody had opened
+const source = new (class extends Map {
+  get(path) { if (!super.has(path) && bank.has(path)) super.set(path, JSON.stringify(bank.get(path), null, 2)); return super.get(path); }
+  has(path) { return super.has(path) || bank.has(path); }
+})();
 const kindOf = new Map();
 for (const c of index.categories) for (const p of c.paths) kindOf.set(p, c.kind);
 // the pattern library as the catalogue has it (a family being edited is registered again as it is typed)
-const patternFamilies = () => Object.fromEntries([...bank].filter(([p]) => kindOf.get(p) === "pattern").map(([p, d]) => [p.split("/").pop(), d]));
+const patternFamilies = () => Object.fromEntries([...bank.keys()].filter((p) => kindOf.get(p) === "pattern").map((p) => [p.split("/").pop(), bank.get(p)]));
 registerPatterns(patternFamilies());
 // the hieroglyphs' library, as the catalogue has it (a document being edited is registered again as it is typed)
 const glyphKinds = ["glyphs", "glyph-texture"];
-registerGlyphs(Object.fromEntries([...bank].filter(([p]) => glyphKinds.includes(kindOf.get(p)))));
+registerGlyphs(Object.fromEntries([...bank.keys()].filter((p) => glyphKinds.includes(kindOf.get(p))).map((p) => [p, bank.get(p)])));
 const glyphModes = () => ["", ...Object.keys(JSON.parse(source.get("glyphs/colors") ?? "{}").modes ?? {})];   // (polychrome, then colors.json's modes)
 
 // ---- the list: the catalogue in GROUPS by what the assets are, each category folding, a big one split by its
@@ -646,7 +659,20 @@ function buildFireworks(path, def) {
 }
 
 // the asset, built from the TEXT in the editor: what you are looking at is what you have written
-function build(path, text) {
+// (a pattern, a glyph, a painting as it is typed: the workers that draw the buildings' tiles are to have it so too)
+function library(part, key, def) { if (PATTERN_LIBRARY[part][key] !== def) { PATTERN_LIBRARY[part][key] = def; dropTileWorkers(); } }
+// A BUILDING IN VIEW -- a building, its finish or its doors: which building it is, and in which finish
+//    a FINISH is shown on its building; a building in its finish if it has one (and the box is ticked), else in the
+//    lab's plain stone -- the shape alone. Its DOORS always (assets/doors/<its name>, shut as the game hangs them); a
+//    DOORS file is shown on its building, the doors as the editor has them
+const ARCH_KINDS = ["building", "finish", "doors"];
+function buildingIn(path, def) {
+  const kind = kindOf.get(path), bpath = kind === "building" ? path : kind === "finish" ? def.building : "architecture/" + def.building;
+  const fin = kind === "finish" ? def : $("finish").checked ? finishOf(bpath) : null, bdef = kind === "building" ? def : bank.get(bpath);
+  if (!bdef) throw new Error(`the ${kind} names no building in the catalogue ("building": "${def.building}")`);
+  return { bpath, fin, bdef };
+}
+function build(path, text, ready = null) {
   const def = JSON.parse(text);
   front = def._view === "front";
   const kind = kindOf.get(path) ?? "creature";
@@ -657,7 +683,7 @@ function build(path, text) {
   flat(kind === "pattern" || glyphKinds.includes(kind) || kind === "butterfly" || kind === "butterfly-shapes" || kind === "mural" || kind === "greek");
   if (kind === "activity") return buildActivity(path, def);
   if (kind === "greek") {
-    registerGreek({ [path]: def });
+    registerGreek({ [path]: def }); library("greek", path, def);
     const S = pick(path, Object.entries(def.paintings).map(([k, P]) => [k, P.name ?? k]), (k) => [
       { key: "seed", own: 1 }, { key: "px", label: "width px", own: picked().auto },
       { key: "tech", label: "style", own: def.paintings[k].tech, options: Object.keys(TECHNIQUES).map((t) => [t, t]) },
@@ -674,7 +700,7 @@ function build(path, text) {
     // the murals' three documents drawn together (the figures use the parts, the paintings the figures): the one being
     // edited from its text, the others as they stand
     const docs = Object.fromEntries(["murals/parts", "murals/figures", "murals/paintings"].map((p) => [p, p === path ? def : JSON.parse(source.get(p) ?? "{}")]));
-    registerMurals(docs);
+    registerMurals(docs); for (const p in docs) library("murals", p, docs[p]);
     if (def.paintings) {
       const S = pick(path, Object.entries(def.paintings).map(([k, P]) => [k, P.name ?? k]), () => [{ key: "seed", own: 1 }, { key: "px", label: "width px", own: picked().auto }]);
       const seed = asked(S, "seed") ?? 1, px = asked(S, "px") ?? picked().auto, t0 = performance.now(), c = renderMural(S.key, { px, seed }), ms = performance.now() - t0;
@@ -702,7 +728,7 @@ function build(path, text) {
   }
   if (glyphKinds.includes(kind)) {
     // a category's signs (each with its mirror), the parts, the palette, or the texts -- drawn from the text being edited
-    registerGlyphs({ [path]: def });
+    registerGlyphs({ [path]: def }); library("glyphs", path, def);
     const cv = $("sheet");
     cv.width = Math.max(600, $("view").clientWidth - 20); cv.height = 10;
     const errs = drawGlyphSheet(cv, def, { cell: 132, mode: glyphModes()[glyphMode] || null, seed: itemSeed });
@@ -712,7 +738,7 @@ function build(path, text) {
   }
   if (kind === "pattern") {
     // a family of patterns (or the palettes): each pattern a swatch, two tiles across, with its other colourings under it
-    registerPatterns({ [path.split("/").pop()]: def });
+    registerPatterns({ [path.split("/").pop()]: def }); library("families", path.split("/").pop(), def);
     if (Object.keys(def.patterns ?? {}).length) {
       const S = pick(path, Object.keys(def.patterns).map((k) => [k, k]), (k) => {
         const P = def.patterns[k], own = P.palette, pals = [...new Set([...(own && typeof own === "string" ? [own] : []), ...(P.palettes ?? []).filter((q) => typeof q === "string")])];
@@ -744,18 +770,12 @@ function build(path, text) {
     doorsOn = doorGroup(doorsOf("", { doors: [], doorways: [] }, 0, 0, { spec, styles: def }), doorMats()); stand.add(doorsOn);
     return { label: def.name ?? path, stats: `${names.length} styles, in rows of ${cols} from the top left: ${names.join(", ")}` };
   }
-  if (kind === "building" || kind === "finish" || kind === "doors") {
-    // a FINISH is shown on its building; a building in its finish if it has one (and the box is ticked), else in the
-    // lab's plain stone -- the shape alone. Its DOORS always (assets/doors/<its name>, shut as the game hangs them); a
-    // DOORS file is shown on its building, the doors as the editor has them
-    const bpath = kind === "building" ? path : kind === "finish" ? def.building : "architecture/" + def.building;
-    const fin = kind === "finish" ? def : $("finish").checked ? finishOf(bpath) : null;
-    const bdef = kind === "building" ? def : bank.get(bpath);
-    if (!bdef) throw new Error(`the ${kind} names no building in the catalogue ("building": "${def.building}")`);
-    const m = archMesh(bdef, { params: { detail: archDetail }, side: "double", finish: fin });
+  if (ARCH_KINDS.includes(kind)) {   // (made ready first, off this thread: apply)
+    const { bpath, fin, bdef } = ready;
+    const m = archMesh(bdef, { params: { detail: archDetail }, side: "double", finish: fin, ready });
     if (!fin) m.material = plainStone();
     mesh = new THREE.Group(); mesh.add(m); stand.add(mesh);   // (in a group of its own: archview.js puts the building's parts beside its meshes)
-    const asm = archAssembly(bdef, { detail: archDetail });
+    const asm = ready.asm;
     shownArch = { asm, def: bdef };
     let tris = 0; for (const p of asm.parts) tris += (p.geometry.index.length / 3) * p.instances.length;
     const life = lifeOf(asm, 0, 0), dname = bpath.replace(/^architecture\//, "");   // (its path under architecture/: doors/dwellings/tipi as doors/acropolis)
@@ -820,7 +840,7 @@ function build(path, text) {
   if (kind === "item") {
     // AN ITEM: the definition as it is written, through the builder the world uses (items.js), its materials from the
     // library; its GRIP a red dot with the handle's line out of it, its markers (a seat, a bed) as green ones
-    const local = new Map(bank); local.set(path, def);
+    const local = bank.copy(); local.set(path, def);
     const lib = JSON.parse(source.get("items/materials") ?? "{}").materials ?? bank.get("items/materials")?.materials ?? {};
     // (a HAIRSTYLE on a head -- the face the game would wear it on, built with it -- or alone with the head off; either
     //  way through the faces' material: half-Lambert and the hair's Kajiya-Kay sheen)
@@ -898,7 +918,7 @@ function build(path, text) {
   if (kind === "item-kit") {
     // A KIT on the people who carry it: a row of eight, each armed out of it by a seed (S: another row) -- every item
     // put in the hand by its own hold, through the same tools.js the game places them with
-    const local = new Map(bank); local.set(path, def);
+    const local = bank.copy(); local.set(path, def);
     const lib = JSON.parse(source.get("items/materials") ?? "{}").materials ?? bank.get("items/materials")?.materials ?? {};
     herd = createComposite(2000); stand.add(herd.mesh);
     tools = createTools(stand, { bank: local, lib, cap: 16 });
@@ -919,7 +939,7 @@ function build(path, text) {
   if (kind === "item-materials") {
     // THE MATERIALS an item may name, each on a sphere in a row: the library as the builder will read it
     const names = Object.keys(def.materials ?? {}), cols = Math.ceil(Math.sqrt(names.length));
-    const local = new Map(bank);
+    const local = bank.copy();
     mesh = new THREE.Group();
     names.forEach((n, i) => {
       local.set("__swatch", { name: n, materials: {}, parts: [{ id: "ball", type: "sphere", material: n, r: .12, sides: 24, at: [0, .12, 0] }] });
@@ -932,7 +952,7 @@ function build(path, text) {
   }
   // a creature: the definition, on whatever frame it stands on, through the engine the world uses -- in the coat or the
   // variant picked in the bar (creatures.js dressed, as the world dresses it)
-  const local = new Map(bank); local.set(path, def);
+  const local = bank.copy(); local.set(path, def);
   if (!pickValid(def, dress)) dress = null;
   const made = lookFamily(beast(def, buildCreature(dress ? dressed(def, dressArgs(dress)) : def, local)), looksOf(def, local));
   herd = createComposite(200); stand.add(herd.mesh);
@@ -1171,13 +1191,24 @@ function skyFrame() {
 }
 
 let dirty = null;
+let applying = 0;      // (the last one asked for: a building still being made ready when another is asked for is let go)
 let fitBody = false;   // (a creature just shown: framed again once its sculpted surface is built -- the bones alone frame it short)
 async function apply(path, text, { refit = false } = {}) {
+  const turn = ++applying;
+  document.body.dataset.busy = path;
   try {
     if (kindOf.get(path) === "building") await loadUses(JSON.parse(text), (p) => fetchAsset("architecture/" + p));
     if (kindOf.get(path) === "finish") { const b = bank.get(JSON.parse(text).building); if (b) await loadUses(b, (p) => fetchAsset("architecture/" + p)); }
     if (kindOf.get(path) === "doors") { const b = bank.get("architecture/" + JSON.parse(text).building); if (b) await loadUses(b, (p) => fetchAsset("architecture/" + p)); }
-    const out = build(path, text);
+    let ready = null;
+    if (ARCH_KINDS.includes(kindOf.get(path)) && path !== "doors/styles") {
+      if (turn !== applying) return false;
+      if (refit) { $("what").innerHTML = "<b>…</b>"; $("stats").textContent = "being built"; await new Promise((ok) => setTimeout(ok, 0)); }   // (said before it starts)
+      const b = buildingIn(path, JSON.parse(text));
+      ready = { ...b, ...await archReady(b.bdef, { params: { detail: archDetail }, finish: b.fin }) };
+      if (turn !== applying) return false;
+    }
+    const out = build(path, text, ready);
     variantBar(path, text);
     $("what").innerHTML = `<b>${out.label}</b> <span style="color:var(--dim)">${path}.json</span>`;
     $("stats").textContent = out.stats;
@@ -1190,9 +1221,9 @@ async function apply(path, text, { refit = false } = {}) {
     view.attach(renderer.domElement.style.display === "none" ? null : { path, root: mesh ?? doorsOn, doors: doorsOn, ...(shownArch ?? {}) });
     return true;
   } catch (e) {
-    $("err").textContent = String(e.message ?? e);
+    if (turn === applying) $("err").textContent = String(e.message ?? e);
     return false;
-  }
+  } finally { if (turn === applying) delete document.body.dataset.busy; }
 }
 // a building's own files -- the building, its finish, its doors: one click each, the one open in bold
 function kin(path) {
@@ -1219,6 +1250,22 @@ function show(path) {
   apply(path, $("json").value, { refit: true });
   history.replaceState(null, "", "?a=" + encodeURIComponent(path) + dressQuery());
   notesOf(path);
+  ahead(path);
+}
+// THE NEXT ANIMALS MADE READY (2026-12-26): a creature looked at for a moment, its neighbours in the list are built behind
+// it -- the one after, then the one before -- and kept as every body is (bodies.js: IndexedDB): stepping on shows them at once
+let aheadTimer = 0;
+function ahead(path) {
+  clearTimeout(aheadTimer);
+  if (kindOf.get(path) !== "creature" || !globalThis.BODY_HELPERS) return;
+  aheadTimer = setTimeout(async () => {
+    const L = index.categories.find((c) => c.paths.includes(path))?.paths ?? [], i = L.indexOf(path);
+    for (const p of [L[i + 1], L[i - 1]]) {
+      if (!p || current !== path) continue;
+      try { const def = editedDoc(p), body = sculptPart(lookFamily(beast(def, buildCreature(def, bank)), looksOf(def, bank)))?.body; if (body) await builtBody(body); }
+      catch { /* (one that cannot be made says so when it is opened) */ }
+    }
+  }, 1500);
 }
 // the notes' lines naming it (../welle's back.json): a list in the bar, one chosen opens welle at it
 function notesOf(path) {
@@ -1439,7 +1486,7 @@ renderer.setAnimationLoop(() => {
   plantField?.update(camera);
   if (skyLook) { const sk = skyView.update(camera, skyDark, 0, 0, { t: performance.now() / 1000 }); scene.background = sk.horizon; skyView.render(renderer, camera); }
   renderer.render(scene, camera);
-  if (++frames > 3) window.__ready = true;   // (a headless shot waits for it: tools/pshot.py)
+  if (!document.body.dataset.busy && ++frames > 3) window.__ready = true;   // (a headless shot waits for it: tools/pshot.py)
 });
 resize();
 if (qp.get("season")) $("plantSeason").value = qp.get("season");   // (?season=leaf|flower|fruit|both: a plant shown so)

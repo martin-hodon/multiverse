@@ -129,7 +129,7 @@ for s, nm in ((1, "south"), (-1, "north")):
     x = s * (CW / 2 + ARM_L / 2)
     add(f"{nm} arm", {"type": "enclosure", "plan": {"rect": [ARM_L, ARM_W]}, "thickness": PT, "height": ARM_H, "glass": True, "lombard": LOMBARD,
                       "openings": [],
-                      "faces": {("3" if s > 0 else "1"): [arch(10.5, 13.0)], ("1" if s > 0 else "3"): [arch(10.5, 13.0)],
+                      "faces": {("3" if s > 0 else "1"): [{**arch(10.5, 13.0), "glass": False}], ("1" if s > 0 else "3"): [{**arch(10.5, 13.0), "glass": False}],
                                 "0": [arch(1.8, 13, at=-5, sill=7), arch(1.8, 13, at=0, sill=7), arch(1.8, 13, at=5, sill=7)], "2": [arch(1.8, 13, at=-5, sill=7), arch(1.8, 13, at=0, sill=7), arch(1.8, 13, at=5, sill=7)]},
                       "at": [[r4(x), 0, r4(ZC), 0]], "_about": "a transept arm, three windows a side, open to the crossing and to its apse"})
     add(f"{nm} arm ceiling", {"type": "box", "width": ARM_L, "length": ARM_W, "height": 0.4, "flatRoof": True, "at": [[r4(x), ARM_H, r4(ZC), 0]]})
@@ -138,7 +138,7 @@ for s, nm in ((1, "south"), (-1, "north")):
                                                         "winW": 1.6, "winSill": 5.0, "winSpring": 10.0, "galW": 0.8, "galSill": 1.0},
                            [[r4(s * (CW / 2 + ARM_L)), 0, r4(ZC), r4(s * Q)]]))
 add("choir", {"type": "enclosure", "plan": {"rect": [CW, CH_L]}, "thickness": PT, "height": ARM_H, "glass": True, "lombard": LOMBARD, "openings": [],
-              "faces": {"0": [arch(10.5, 13.0)], "2": [arch(10.5, 13.0)]}, "at": [[0, 0, r4(ZCH), 0]], "_about": "the choir, open to the crossing and the apse"})
+              "faces": {"0": [{**arch(10.5, 13.0), "glass": False}], "2": [{**arch(10.5, 13.0), "glass": False}]}, "at": [[0, 0, r4(ZCH), 0]], "_about": "the choir, open to the crossing and the apse"})
 add("choir ceiling", {"type": "box", "width": CW, "length": CH_L, "height": 0.4, "flatRoof": True, "at": [[0, ARM_H, r4(ZCH), 0]]})
 add("choir roof", {"type": "roof", "form": "gable", "width": CW + 0.5, "length": CH_L, "pitch": 27, "at": [[0, ARM_H + 0.4, r4(ZCH), 0]]})
 add("east apse", comp("components/gallery-apse", {"R": HB, "T": PT, "spring": 16.0, "conchT": 0.8, "arcT": 0.4, "pass": 0.7, "galH": 3.0, "roofRise": 3.6,
@@ -211,3 +211,5 @@ fin = {"name": "Pisa", "building": "architecture/pisa",
                 [{"pattern": "stone/marble", "palette": "carrara"}]}
 write_json(os.path.join("assets", "finishes", "pisa.json"), fin)
 print("pisa:", len(parts), "parts; top offset", round(chain[-1][0], 2), "height", round(chain[-1][1], 2))
+
+import interiors; interiors.apply("pisa")   # the inside: walls in storeys, the furniture

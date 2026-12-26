@@ -25,7 +25,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return
         body = self.rfile.read(int(self.headers.get("content-length", 0)))
         try:
-            text = json.dumps(json.loads(body.decode("utf-8")), indent=2) + "\n"   # (also checks it is JSON)
+            doc = json.loads(body.decode("utf-8"))   # (also checks it is JSON)
+            sys.path.insert(0, os.path.join(ROOT, "tools", "archgen")); import solids
+            text = solids.lines(solids.slim(doc)) if solids.brief(path) else json.dumps(doc, indent=2) + "\n"   # (a building in its short form)
         except Exception as e:
             self.send_error(400, f"not JSON: {e}")
             return

@@ -116,6 +116,71 @@ add("chhatris", {"type": "component", "use": "components/chhatri", "params": {"r
 add("minarets", {"type": "component", "use": "components/minaret", "params": {"h": 33, "r": 2.6, "balconies": 3},
                  "at": [[s * (PL / 2 - 4), PH, t * (PL / 2 - 4), 0] for s, t in ((1, 1), (1, -1), (-1, -1), (-1, 1))],
                  "_about": "the four minarets on the plinth's corners, three balconies each and a chhatri on top"})
+# ---- INSIDE (2026-12-26): it was one empty hall 47 m across. Now its plan: the OCTAGON of the cenotaphs in the middle, 17.7 m
+# across, arches in two storeys and an inner dome of its own; round it four halls on the axes and four rooms in the corners,
+# parted by walls from the octagon's corners, a doorway in each. Measures: the octagon's from the survey, the rest ESTIMATED
+from church import M
+from kit import wall_at
+from paintkit import add_patterns, R, veins
+HI, T8 = H - 1.5, math.cos(math.pi / 8)          # the height under the roof; an octagon's apothem over its corner radius
+OI, OO = round(8.85 / T8, 3), round(10.65 / T8, 3)
+arch = lambda w, s: {"width": w, "sill": 0, "springing": s, "head": {"profile": "pointed", "spread": SPREAD}}
+OY1, OY2 = 9.2, 16.6
+add("octagon lower", {"type": "ring", "count": 8, "rOuter": OO, "rInner": OI, "height": OY1, "y": PH, "opening": arch(4.2, 4.8), "place": [[0, 0, 0, 0]], "_about": "the octagon round the cenotaphs: eight arches, onto the halls and the corner rooms"})
+add("octagon band", {"type": "ring", "count": 8, "rOuter": OO, "rInner": OI - .18, "height": .55, "y": PH + OY1, "solid": True, "place": [[0, 0, 0, 0]], "_about": "the band of inscription between the storeys"})
+add("octagon upper", {"type": "ring", "count": 8, "rOuter": OO, "rInner": OI, "height": round(OY2 - OY1 - .55, 3), "y": round(PH + OY1 + .55, 3), "opening": arch(3.4, 3.2), "place": [[0, 0, 0, 0]], "_about": "the upper storey's arches"})
+add("octagon cornice", {"type": "ring", "count": 8, "rOuter": OO, "rInner": OI - .3, "height": .4, "y": PH + OY2, "solid": True, "place": [[0, 0, 0, 0]], "_about": "the cornice the inner dome springs from"})
+add("inner dome", {"type": "dome", "radius": OI + .2, "thickness": .4, "head": {"profile": "semicircular"}, "at": [[0, PH + OY2 + .4, 0, 0]], "_about": "the inner dome, far under the great bulb"})
+rad = [math.pi / 8 + k * math.pi / 4 for k in range(8)]; r0, r1 = OO - .35, (a - T) / T8 + .25
+add("room walls", {"type": "wall", "width": round(r1 - r0, 3), "height": HI, "thickness": 1.0, "tiers": [{"openings": [{"at": 0, **arch(2.4, 3.0)}]}],
+                   "at": [wall_at((r0 + r1) / 2 * math.sin(q), PH, (r0 + r1) / 2 * math.cos(q), q - math.pi / 2, 1.0) for q in rad], "_about": "the walls between the halls and the corner rooms, a doorway in each"})
+# the screen of pierced marble round the cenotaphs, its gate to the south
+SR = round(3.7 / T8, 3)
+add("screen foot", {"type": "ring", "count": 8, "rOuter": SR + .06, "rInner": SR - .2, "height": .3, "y": PH, "at": list(range(1, 8)), "solid": True, "place": [[0, 0, 0, 0]], "_about": "the screen Shah Jahan had carved in place of one of gold (1643)"})
+add("screen jali", {"type": "ring", "count": 8, "rOuter": SR - .03, "rInner": SR - .11, "height": 1.55, "y": PH + .3, "at": list(range(1, 8)), "solid": True, "place": [[0, 0, 0, 0]]})
+add("screen rail", {"type": "ring", "count": 8, "rOuter": SR + .04, "rInner": SR - .18, "height": .2, "y": PH + 1.85, "at": list(range(1, 8)), "solid": True, "place": [[0, 0, 0, 0]]})
+post = M(); post.box(-.13, .13, 0, 2.12, -.13, .13).lathe([(.15, 2.12), (.15, 2.18), (.08, 2.22), (.12, 2.32), (.02, 2.48)], 8)
+add("screen posts", post.part(at=[[round((SR - .07) * math.sin(q), 3), PH, round((SR - .07) * math.cos(q), 3), round(q, 6)] for q in rad]))
+def cenotaph(w, l, h):
+    """steps, a die drawn in and out, the coffer with its ridge: its head to the north (-z)"""
+    m = M(); y = 0
+    for out, up in ((.55, .14), (.38, .14)): m.box(-w / 2 - out, w / 2 + out, y, y + up, -l / 2 - out, l / 2 + out); y += up
+    rg = lambda k, y: [(-w / 2 * k, y, -l / 2 * k), (w / 2 * k, y, -l / 2 * k), (w / 2 * k, y, l / 2 * k), (-w / 2 * k, y, l / 2 * k)]
+    return m.rings([rg(1.16, y), rg(1.16, y + .1), rg(.98, y + .2), rg(.98, y + h * .5), rg(1.14, y + h * .6), rg(1.14, y + h * .68), rg(.86, y + h * .74), rg(.84, y + h)])
+add("cenotaph of Mumtaz Mahal", cenotaph(1.1, 2.2, 1.0).part(at=[[0, PH, -.2, 0]]), )
+add("cenotaph of Shah Jahan", cenotaph(1.3, 2.5, 1.25).part(at=[[-2.1, PH, -.2, 0]]))
+lamp = M(); lamp.lathe([(.05, 0), (.34, .2), (.46, .5), (.4, .8), (.2, 1.05), (.3, 1.15), (.06, 1.4)], 12)
+lt = PH + 6.0; crown = PH + OY2 + .4 + OI + .2
+add("lamp chain", {"type": "box", "width": .04, "length": .04, "height": round(crown - lt - 1.35 + .2, 3), "at": [[0, lt + 1.35, 0, 0]]})
+add("lamp", lamp.part(at=[[0, lt, 0, 0]], _about="the bronze lamp over the cenotaphs, on its chain from the inner dome"))
+MU = ["#f1ece2", "#d9d2c5", "#8f2f2a", "#4c7048", "#c8963e", "#33312e", "#6d4f7d", "#e4ddd0"]
+def plant(x, y0, h, f1, f2):
+    """a flowering plant inlaid: a stem, leaves by pairs, three blooms"""
+    ln = lambda a, b: {"shape": "line", "from": a, "to": b, "stroke": 3, "line": .016}
+    lf = lambda px, py, rot: {"shape": "lens", "r": .1, "w": .036, "fill": 3, "at": [px, py], "rot": rot}
+    bl = lambda px, py, f: [{"shape": "petals", "n": 6, "r": .085, "inner": .012, "w": .034, "fill": f, "at": [px, py]}, {"shape": "circle", "r": .02, "fill": 4, "at": [px, py]}]
+    return [ln([x, y0], [x, y0 + h]), ln([x, y0 + h * .35], [x - .2, y0 + h * .72]), ln([x, y0 + h * .35], [x + .2, y0 + h * .72]), *[lf(x + s * .09, y0 + h * k, 90 - s * 50) for s in (-1, 1) for k in (.12, .28, .55)],
+            *bl(x, y0 + h, f1), *bl(x - .22, y0 + h * .76, f2), *bl(x + .22, y0 + h * .76, f2)]
+fr = lambda w, h, x, y, t, f: {"shape": "frame", "w": w, "h": h, "t": t, "at": [x, y], "fill": f}
+add_patterns("panels", {
+    "taj dado": {"size": [1.1, 1.7], "palette": MU, "ground": 0, "res": 1024, "_about": "the Taj's dado: a flowering plant in each panel, a border of inlaid scroll round it",
+                 "layers": [veins(0, 1, 1, .15), fr(1.1, 1.7, 0, 0, .1, 7), *[{"shape": "petals", "n": 4, "r": .03, "inner": .005, "w": .014, "fill": 2 if (i + j) % 2 else 6, "at": [x, y]} for i, x in enumerate((-.5, .5)) for j, y in enumerate([k * .17 - .765 for k in range(10)])],
+                            *[{"shape": "petals", "n": 4, "r": .03, "inner": .005, "w": .014, "fill": 4, "at": [k * .17 - .34, y]} for k in range(5) for y in (-.8, .8)], fr(.9, 1.5, 0, 0, .014, 5), fr(.82, 1.42, 0, 0, .008, 5), *plant(0, -.62, 1.1, 2, 6)]},
+    "taj wall": {"size": [2.2, 3.2], "palette": MU, "ground": 0, "res": 1024, "_about": "the Taj's walls inside: tall marble panels framed in black inlay, a sprig at each corner",
+                 "layers": [veins(0, 1, .7, .35), fr(2.06, 3.06, 0, 0, .03, 5), fr(1.9, 2.9, 0, 0, .012, 4), *[{"shape": "petals", "n": 6, "r": .1, "inner": .012, "w": .04, "fill": 2, "at": [sx * .8, sy * 1.3]} for sx in (-1, 1) for sy in (-1, 1)]]},
+    "taj inscription": {"size": [1.6, .55], "palette": MU, "ground": 0, "res": 1024, "_about": "a band of black script on white between two fillets: the look of its lines, no text",
+                        "layers": [R(1.6, .03, 0, .24, 5), R(1.6, .03, 0, -.24, 5), *[R(.022, h, x, y, 5) for x, h, y in ((-.7, .3, .02), (-.6, .3, .02), (-.33, .28, .03), (-.1, .32, .02), (-.03, .3, .02), (.28, .3, .02), (.5, .3, .02), (.6, .28, .03))],
+                                   *[{"shape": "circle", "r": r, "line": .024, "stroke": 5, "at": [x, y]} for x, y, r in ((-.48, -.08, .06), (-.2, -.06, .07), (.1, -.08, .065), (.38, -.05, .07), (.72, -.08, .05))], R(.5, .022, -.45, -.13, 5), R(.6, .022, .22, -.13, 5)]}})
+f = os.path.join(ROOT, "assets/finishes/taj-mahal.json"); fd = json.load(open(f))
+own = [{"parts": ["screen jali"], "pattern": "panels/jali", "palette": "mughal", "_about": "INSIDE: the pierced screen"},
+       {"parts": ["cenotaph of Mumtaz Mahal", "cenotaph of Shah Jahan", "screen foot", "screen rail", "screen posts"], "pattern": "panels/pietra dura", "palette": "mughal", "scale": .4, "_about": "the finest of the inlay"},
+       {"parts": ["lamp", "lamp chain"], "color": "#7a5a2e", "accent": "#4f3a1d", "pat": "metal"},
+       {"parts": ["octagon band"], "pattern": "panels/taj inscription", "align": "part"},
+       {"parts": ["octagon lower", "octagon upper", "room walls", "tomb"], "surface": "wall", "side": "in", "below": round(PH + 1.7, 2), "pattern": "panels/taj dado", "align": "part", "_about": "the dado of flowering plants"},
+       {"parts": ["inner dome"], "pattern": "stone/marble", "palette": "carrara"},
+       {"parts": ["octagon lower", "octagon upper", "room walls", "tomb", "octagon cornice"], "surface": "wall", "side": "in", "pattern": "panels/taj wall"}]
+fd["rules"] = [*own, *fd["rules"][fd.get("_inside", 0):]]; fd["_inside"] = len(own); write_json("assets/finishes/taj-mahal.json", fd)
+
 doc = {"name": "Taj Mahal",
   "_about": "THE TAJ MAHAL, Agra (1632-53), from components at its real size. On a 95m plinth, the tomb: walls 5m thick round a chamfered square 57m across (`enclosure`, its main faces SPLIT into flank, great iwan and flank), every iwan an opening whose reveal is the recess and whose pointed head is its vault, closed at the back by the `iwan` component; two storeys of smaller iwans on the flanks and the chamfers (the faces' TIERS). On the roof the parapet, the pishtaq frames rising over the great iwans, the drum and the onion dome with its finial, and four `chhatri`s; on the plinth's corners the four `minaret`s, each with three balconies and a chhatri of its own. What is drawn for this building alone is its plinth, its roof slab, the drum and the dome -- the rest is components.",
   "params": {"detail": 4}, "railing": {"type": "stone"}, "build": build, "parts": parts}

@@ -24,13 +24,15 @@ export const fetchAsset = async (path) => (await fetch(ASSET_BASE + path + ".jso
 // A BANK whose definitions may be kept as TEXT and read when they are first asked for (2026-12-25): a world stands on a few
 // dozen of the catalogue's five hundred buildings, and all of them read at the start cost their time and their memory. A
 // Map in every other way; whoever goes through all of it names what it wants -- under("species/") -- so as not to read the rest.
-class Unread { constructor(read) { this.read = read; } }
+class Unread { constructor(make) { this.make = make; } read() { return this.v ??= this.make(); } }   // (read once, whoever asks: a copy of the bank shares it)
 export class Bank extends Map {
   get(k) { let v = super.get(k); if (v instanceof Unread) { v = v.read(); super.set(k, v); } return v; }
   *entries() { for (const k of this.keys()) yield [k, this.get(k)]; }
   *values() { for (const k of this.keys()) yield this.get(k); }
   [Symbol.iterator]() { return this.entries(); }
   forEach(f) { for (const [k, v] of this) f(v, k, this); }
+  // (the same bank with some definitions of one's own over it -- the viewer's, as its editor has them -- nothing read for it)
+  copy() { const b = new Bank(); for (const k of this.keys()) b.set(k, super.get(k)); return b; }
   *under(...paths) { for (const k of this.keys()) if (paths.some((p) => k.startsWith(p))) yield [k, this.get(k)]; }
   *besides(...paths) { for (const k of this.keys()) if (!paths.some((p) => k.startsWith(p))) yield [k, this.get(k)]; }
 }
@@ -42,7 +44,17 @@ async function fetchBuilding(path) {
   const t = await text(".arch"), d = /[\s,|>[]@\w/.test(t) ? await text(".data") : "";
   return new Unread(() => { try { return readArch(t, readData(d)); } catch (e) { throw new Error(`${path}.arch: ${e.message}`); } });
 }
-const fetchKept = (path) => path.startsWith("architecture/") ? fetchBuilding(path) : fetchAsset(path);
+// THE ASSET VIEWER'S BUILDINGS (assets.html says so before anything loads: globalThis.BUILDINGS_WHEN_ASKED): 96 of the
+// catalogue's 125 MB, of which it shows one -- each file fetched only when its definition is first read. The reading is
+// within a plain call (Map.get), so the file is asked for there and waited for: a few ms from a local server or the disk
+const buildingWhenAsked = (path) => new Unread(() => {
+  const x = new XMLHttpRequest();
+  x.open("GET", ASSET_BASE + path + ".json", false); x.send();
+  if (x.status && x.status !== 200) throw new Error(`${path}.json: ${x.status}`);   // (0: a page opened from the disk)
+  return JSON.parse(x.responseText);
+});
+const fetchKept = (path) => path.startsWith("architecture/") && globalThis.BUILDINGS_WHEN_ASKED && !ARCH_TEXT ? buildingWhenAsked(path)
+  : path.startsWith("architecture/") ? fetchBuilding(path) : fetchAsset(path);
 
 // (a few dozen fetches in flight, not all at once: with 1300 assets in the catalogue (2026-11-10) Chromium refused the last
 //  of them -- net::ERR_INSUFFICIENT_RESOURCES, its cap on requests in flight -- and the page never came up)

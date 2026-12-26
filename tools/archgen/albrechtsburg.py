@@ -310,3 +310,4 @@ fin = {"name": "Albrechtsburg", "building": "architecture/albrechtsburg",
        "stone": {"color": "#ece6da", "accent": "#d8d0c0", "pat": "ashlar"}, "rules": rules}
 write_json("assets/finishes/albrechtsburg.json", fin, indent=2)
 print("parts", len(parts), "rules", len(rules))
+import interiors; interiors.apply("albrechtsburg")   # inside (interiors.py)

@@ -40,14 +40,17 @@ import { halfOf } from "./bodyhalf.js";   // (the coats: a tiger's stripes, a le
 // (ONE, 2026-12-02: with the rest of the load slimmer -- BC1 tiles, arrays freed at once -- the second worker's heap
 //  and wasm memory showed: modern total peak (page + GPU) 2579 MB mean against 2751 with two, lower in each of five
 //  pairs, and the animals dressed ~3 s later (15.5 s after __ready against 12.4))
-const WORKERS = (typeof location !== "undefined" && +new URLSearchParams(location.search).get("bodyworkers")) || 1;
+const WORKERS = (typeof location !== "undefined" && +new URLSearchParams(location.search).get("bodyworkers")) || (globalThis.BODY_HELPERS ? 2 : 1);   // (two in the asset viewer: the quick look and the whole)
+// (the asset viewer shows one animal and has the machine to itself: globalThis.BODY_HELPERS threads more share the field's
+//  points of the one being built -- bodyworker.js HELPERS -- and stay for the next; ?bodyhelpers=N says how many)
+const HELPERS = (typeof location !== "undefined" && new URLSearchParams(location.search).has("bodyhelpers") ? +new URLSearchParams(location.search).get("bodyhelpers") : globalThis.BODY_HELPERS) || 0;
 let pool = null, jobs = 0, idleTimer = 0;
 const waiting = new Map();
 // THE WORKERS CLOSED WHEN IDLE (2026-11-25): a worker's heap -- the sculpting's working arrays -- stayed as large as
 // its biggest job long after the load (V8 gives a worker's heap back slowly or never): the page's peak, ~450 MB over
 // its settled size, came after __ready while the animals were dressed. 3 s with nothing queued or running and the
 // pool is closed, all of it at once; a later job (a species called up in play) makes it again.
-const IDLE_MS = 3000;
+const IDLE_MS = HELPERS ? 60000 : 3000;
 function idleCheck() {
   clearTimeout(idleTimer);
   if (!pool?.length || queue.length || waiting.size) return;
@@ -58,7 +61,8 @@ function idleCheck() {
   }, IDLE_MS);
 }
 function newWorker() {
-  const w = new Worker(new URL("./bodyworker.js" + (typeof location !== "undefined" && /[?&]wasm=0/.test(location.search) ? "?wasm=0" : ""), import.meta.url), { type: "module" });
+  const q = [typeof location !== "undefined" && /[?&]wasm=0/.test(location.search) ? "wasm=0" : "", HELPERS ? "helpers=" + HELPERS : ""].filter(Boolean).join("&");
+  const w = new Worker(new URL("./bodyworker.js" + (q ? "?" + q : ""), import.meta.url), { type: "module" });
   w.onmessage = ({ data }) => {
     const job = waiting.get(data.id); waiting.delete(data.id); w.busy = 0;
     pump(); data.error ? job.no(new Error(data.error)) : job.ok(data.B); idleCheck();
@@ -224,10 +228,15 @@ async function shapeJob(body) {
 // THE SHAPE ALONE, for the bake (pregen.html's part "bodies"): { key, shape } -- built as a load would build it
 export async function shapeOf(body) { const { job, key } = await shapeJob(body); return { key, shape: await job }; }
 export const mesherCode = () => mesher();
-async function built(body) {
+// A QUICK LOOK FIRST (2026-12-26, where there are helpers: the asset viewer): the body on a grid QUICK.cell times as coarse,
+// its colours' edges not held -- a fraction of a second -- drawn until the whole one is there. Not kept, not cached.
+const QUICK = { cell: 2, tris: [6000, 1500] };
+const quickOf = (body) => ({ ...body, mesh: { ...body.mesh, cell: body.mesh.cell * QUICK.cell, tris: body.mesh.tris.map((t, i) => Math.min(t, QUICK.tris[i] ?? t)), anchor: 0, focus: undefined }, coat: null });
+async function built(body, quick = null) {
   const mh = await mesher(), key = body.name + ":" + fnv(JSON.stringify(body, replacer)) + ":" + mh;
   const hit = await idb("readonly", (s) => s.get(key));
   if (hit?.vfar) { BUILDS.cached++; return { ...hit, cached: true }; }   // (one kept before the very far mesh: dressed again -- bodyfar.js)
+  if (quick && HELPERS && !HALFDRAW) inWorker({ op: "body", body: quickOf(body), pack: true }).then(quick, () => {});   // (one that cannot be made so coarse: none)
   const { job, how, family } = await shapeJob(body);
   const S = await job;
   const B = await inWorker({ op: "dress", body, shape: S, pack: !HALFDRAW });   // (packed: bodypack.js -- ?halfdraw halves the raw arrays)
@@ -256,8 +265,15 @@ function kindOf(body) {
   k = { body, geos: null, nb: body.bones.length, stats: null, failed: false };
   kinds.set(body, k);
   const t0 = performance.now();
-  built(body).then((B) => {
+  let first = null;   // (the quick look's geometries, dropped when the whole one is there)
+  built(body, (B) => {
+    if (k.geos || k.failed) return;
+    first = B.lods.map((L) => lodGeometry(L, B.nb)); first.forEach((g, lod) => { g.userData.lod = lod; });
+    k.R = (first[1] ?? first[0]).boundingSphere.radius; k.nb = B.nb; k.geos = first;
+    console.info(`bodies: ${body.name} -- a quick look (${Math.round(performance.now() - t0)} ms to hand)`);
+  }).then((B) => {
     const t1 = performance.now();
+    if (first) setTimeout(() => { for (const g of first) g.dispose(); for (const [key, G] of geoms) if (first.some((g) => g.getAttribute("position")?.data === G.ib)) geoms.delete(key); }, 1000);
     k.geos = B.lods.map((L, lod) => (lod === 0 && B.lods.length > 1 && LAZY_NEAR ? null : lodGeometry(L, B.nb)));
     if (!k.geos[0]) dropLevels(B, [B.lods[0]], B.lods.slice(1));
     k.geos.forEach((g, lod) => { if (g) g.userData.lod = lod; });   // (its level: the draw census reads it)
@@ -294,7 +310,7 @@ function lodGeometry(L, nb) {
 // once, the town's ~90 looks ~150 MB of arrays, most of them never that close to the eye. Now kindOf makes the far
 // levels, and the near one is read again (built: the IndexedDB copy, dressed afresh if there is none) the first time
 // place() wants it; until it comes the body is drawn at the far level. (Not with ?halfdraw: its mirror is the near's.)
-const LAZY_NEAR = !HALFDRAW && !(typeof location !== "undefined" && /[?&]lazynear=0/.test(location.search));   // (?lazynear=0: every level at once, as before)
+const LAZY_NEAR = !HALFDRAW && !HELPERS && !(typeof location !== "undefined" && /[?&]lazynear=0/.test(location.search));   // (?lazynear=0: every level at once, as before)
 function nearOf(k) {
   if (k.geos[0] || k.nearP) return k.geos[0];
   k.nearP = built(k.body).then((B) => { const g = lodGeometry(B.lods[0], B.nb); g.userData.lod = 0; k.geos[0] = g; dropLevels(B, B.lods.slice(1), [B.lods[0]]); })

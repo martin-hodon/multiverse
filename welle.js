@@ -1,4 +1,4 @@
-// welle.js -- the NOTES that name a thing: ../welle's data/back.json (its build/links.py writes it from the same matches
+// welle.js -- the NOTES that name a thing: ../welle's generated/welle/back.json (its build/links.py writes it from the same matches
 // welle shows the map and the atlas with), read once when first needed. Without welle beside the app (another server,
 // a copy of the app alone) there are none. (The same file in map/js, atlas/js and multiverse: each app draws them its way.)
 let back = null;                                                    // (a promise of back.json, once it has come)
@@ -8,7 +8,7 @@ let back = null;                                                    // (a promis
 // first few lines (12), and how many there are in all. (key: one, or a list of them tried in turn -- the first found)
 export function welleLines(kind, key) {
   // (a failed read -- offline, no welle -- is not kept: the next thing asked for tries again)
-  back ??= fetch("../welle/data/welle/back.json").then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+  back ??= fetch("../welle/generated/welle/back.json").then((r) => { if (r.ok) return r.json(); back = null; return {}; })
     .catch(() => { back = null; return {}; });
   return back.then((b) => {
     const found = [key].flat().map((k) => b[kind]?.[k]).find(Boolean);

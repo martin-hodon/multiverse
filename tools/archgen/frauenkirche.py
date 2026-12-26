@@ -79,3 +79,5 @@ doc = {"name": "Frauenkirche, Dresden",
              "_CT": "the corner towers stand on the chamfers' middles"},
   "base": {"height": 1.0, "steps": 4, "stepOut": 0.5, "margin": 5}, "build": build, "parts": parts}
 write_json("assets/architecture/frauenkirche.json", doc, indent=2)
+
+import interiors; interiors.apply("frauenkirche")   # the inside: walls in storeys, the furniture

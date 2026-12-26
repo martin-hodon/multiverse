@@ -127,10 +127,32 @@ function cutPoly(poly, axis, c) {
   }
   return [lo, hi].filter((q) => q.length >= 3);
 }
+// the lines that may cross a box, in the list's own order (a cut's order decides the pieces): the list is sorted once by
+// place on each axis, and only the stretch between the box's two sides is looked at
+const sortedLines = new WeakMap(), NO_LINES = [];
+function linesIn(lines, lo, hi) {
+  let by = sortedLines.get(lines);
+  if (!by) {
+    by = [0, 1, 2].map((a) => { const l = lines.map((q, i) => [q[1], i]).filter(([, i]) => lines[i][0] === a).sort((p, q) => p[0] - q[0]); return { c: Float64Array.from(l, (q) => q[0]), i: Int32Array.from(l, (q) => q[1]) }; });
+    sortedLines.set(lines, by);
+  }
+  let out = NO_LINES;
+  for (let a = 0; a < 3; a++) {
+    const { c, i } = by[a], from = lo[a] + 5e-7, to = hi[a] - 5e-7;
+    let p = 0, q = c.length;
+    while (p < q) { const m = (p + q) >> 1; if (c[m] > from) q = m; else p = m + 1; }
+    for (; p < c.length && c[p] < to; p++) { if (out === NO_LINES) out = []; out.push(i[p]); }
+  }
+  return out.length > 1 ? out.sort((p, q) => p - q) : out;
+}
 // every cut a polygon crosses: `lines` is [[axis, c], ...]
 function cutAll(poly, lines) {
   let polys = [poly];
-  for (const [axis, c] of lines) {
+  // (its box first: a line that misses it misses every piece of it -- a finish of a hundred regions is two hundred lines)
+  const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  for (const v of poly) for (let a = 0; a < 3; a++) { if (v[a] < lo[a]) lo[a] = v[a]; if (v[a] > hi[a]) hi[a] = v[a]; }
+  for (const i of linesIn(lines, lo, hi)) {
+    const axis = lines[i][0], c = lines[i][1];
     const next = [];
     for (const q of polys) {
       let mn = Infinity, mx = -Infinity;
@@ -398,7 +420,7 @@ function coverIndex(asm) {
     });
   });
   const byN = new Map();
-  for (const t of tris) { const key = `${Math.round(t.n0 * 100)},${Math.round(t.n1 * 100)},${Math.round(t.n2 * 100)}`; (byN.get(key) ?? byN.set(key, []).get(key)).push(t); }
+  for (const t of tris) { const key = ((Math.round(t.n0 * 100) + 100) * 201 + Math.round(t.n1 * 100) + 100) * 201 + Math.round(t.n2 * 100) + 100; (byN.get(key) ?? byN.set(key, []).get(key)).push(t); }
   const losers = new Map();   // "pi#inst#k" -> [{ ax, poly2 }]
   const axisOf = (n) => (Math.abs(n[0]) > Math.abs(n[1]) ? (Math.abs(n[0]) > Math.abs(n[2]) ? 0 : 2) : (Math.abs(n[1]) > Math.abs(n[2]) ? 1 : 2));
   const test = (A, B) => {
@@ -521,15 +543,66 @@ function hitAt(T, i, o, d) {                                           // (how f
   if (v < 0 || u + v > 1) return -1;
   return (bx * qx + by * qy + bz * qz) / det;
 }
+// THE MASS AS A TREE (2026-12-26): every ray went through every triangle -- 6.7 of Aachen's 10.5 s. The triangles in the
+// order of a curve through space (Morton), four to a leaf, and a complete binary tree of boxes over the leaves; a ray goes
+// only where it meets a box. The boxes stand 1 mm out, so nothing hitAt would take is missed: the answers are the same.
+const treeOf = new WeakMap(), LEAF = 4;
+function massTree(T) {
+  let t = treeOf.get(T);
+  if (t) return t;
+  const n = T.length / 9, lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < T.length; i++) { const a = i % 3, v = T[i]; if (v < lo[a]) lo[a] = v; if (v > hi[a]) hi[a] = v; }
+  const k = [0, 1, 2].map((a) => 1023 / (hi[a] - lo[a] || 1)), spread = (v) => { v = (v | v << 16) & 0x30000ff; v = (v | v << 8) & 0x300f00f; v = (v | v << 4) & 0x30c30c3; return (v | v << 2) & 0x9249249; };
+  const keys = new Float64Array(n);                                     // (the code and the triangle in one number: sorted by code, then by number)
+  for (let i = 0; i < n; i++) {
+    const j = i * 9, c = (a) => spread(((T[j + a] + T[j + a + 3] + T[j + a + 6]) / 3 - lo[a]) * k[a] | 0);
+    keys[i] = (c(0) + c(1) * 2 + c(2) * 4) * 4194304 + i;
+  }
+  keys.sort();
+  const leaves = Math.max(1, Math.ceil(n / LEAF)), size = 2 ** Math.ceil(Math.log2(leaves)), order = new Uint32Array(n), B = new Float64Array(size * 2 * 6);
+  for (let i = 0; i < size * 2; i++) for (let a = 0; a < 3; a++) { B[i * 6 + a] = Infinity; B[i * 6 + a + 3] = -Infinity; }
+  for (let i = 0; i < n; i++) {
+    const j = order[i] = keys[i] % 4194304 * 9, b = (size + (i / LEAF | 0)) * 6;
+    for (let v = 0; v < 9; v++) { const a = v % 3, x = T[j + v]; if (x - .001 < B[b + a]) B[b + a] = x - .001; if (x + .001 > B[b + a + 3]) B[b + a + 3] = x + .001; }
+  }
+  for (let i = size - 1; i > 0; i--) for (let a = 0; a < 3; a++) {
+    B[i * 6 + a] = Math.min(B[i * 12 + a], B[i * 12 + 6 + a]); B[i * 6 + a + 3] = Math.max(B[i * 12 + a + 3], B[i * 12 + 6 + a + 3]);
+  }
+  treeOf.set(T, t = { B, order, size, n, stack: new Int32Array(64) });
+  return t;
+}
+// (every triangle the ray o + t d may meet for t in (0, far()), by its place in T; `each` gives true to stop)
+function alongRay(T, o, d, far, each) {
+  if (!T.length) return;
+  const { B, order, size, n, stack } = massTree(T);
+  let top = 0; stack[top++] = 1;
+  while (top) {
+    const i = stack[--top], b = i * 6;
+    let t0 = 0, t1 = far();
+    for (let a = 0; a < 3 && t0 <= t1; a++) {
+      const p = o[a], v = d[a];
+      if (v === 0) { if (p < B[b + a] || p > B[b + a + 3]) t1 = -1; continue; }
+      let q = (B[b + a] - p) / v, w = (B[b + a + 3] - p) / v;
+      if (q > w) { const x = q; q = w; w = x; }
+      if (q > t0) t0 = q; if (w < t1) t1 = w;
+    }
+    if (!(t0 <= t1)) continue;
+    if (i < size) { stack[top++] = i * 2 + 1; stack[top++] = i * 2; continue; }
+    const e = Math.min(n, (i - size + 1) * LEAF);
+    for (let j = (i - size) * LEAF; j < e; j++) if (each(order[j])) return;
+  }
+}
+const FAR = () => Infinity;
 function blocked(T, o, d) {                                            // (does a ray from the pane meet the building?)
-  for (let i = 0; i < T.length; i += 9) if (hitAt(T, i, o, d) > .5) return true;
-  return false;
+  let hit = false;
+  alongRay(T, o, d, FAR, (i) => (hit = hitAt(T, i, o, d) > .5));
+  return hit;
 }
 const DOWN = [0, -1, 0];
 function groundBelow(T, x, y, z, reach) {                              // (the height of what's under a point within reach, or Infinity)
   let t = reach;
   const o = [x, y, z];   // (one ray for all the triangles: two arrays a triangle were 4 GB of a town's load churn)
-  for (let i = 0; i < T.length; i += 9) { const h = hitAt(T, i, o, DOWN); if (h > 0 && h < t) t = h; }
+  alongRay(T, o, DOWN, () => t, (i) => { const h = hitAt(T, i, o, DOWN); if (h > 0 && h < t) t = h; });
   return t < reach ? y - t : Infinity;
 }
 function skyAlong(T, o, m) {                                           // (of a fan of rays, level to steep, how many get out)
@@ -567,14 +640,14 @@ function rowsOf(y0, y1, w) {
 
 // THE LIGHT A WINDOW CASTS (docs/glass.md): its panes that face the sun, carried down the sun's rays to the level face they meet, as a group of their own (`cast`) with the glass's own uvs.
 // A ray a couple of metres of window: what the building shades casts nothing, and what meets a wall or a pier first is lost with it. Each pane falls in thirds, and a third that's left its floor is dropped
-function castLight(groups, asm, sun) {
+export function castLight(groups, asm, sun) {
   const T = massOf(asm), lit = new Map(), lands = new Map(), under = new Map(), out = [], down = sun.map((v) => -v);
   const memo = (m, c, size, f) => { const k = c.map((v) => Math.round(v / size)).join(); if (!m.has(k)) m.set(k, f()); return m.get(k); };
   const open = (c) => memo(lit, c, 2, () => !blocked(T, c.map((v, i) => v + sun[i] * 2), sun));   // (from just past the wall's depth, each way: a reveal doesn't count)
   const landing = (c) => memo(lands, c, 2, () => {
     const o = c.map((v, i) => v + down[i] * 2);
     let t = Infinity, at = -1;
-    for (let i = 0; i < T.length; i += 9) { const h = hitAt(T, i, o, down); if (h > .01 && h < t) { t = h; at = i; } }
+    alongRay(T, o, down, () => t, (i) => { const h = hitAt(T, i, o, down); if (h > .01 && (h < t || h === t && i < at)) { t = h; at = i; } });
     if (at < 0) return null;
     const ax = T[at + 3] - T[at], ay = T[at + 4] - T[at + 1], az = T[at + 5] - T[at + 2], bx = T[at + 6] - T[at], by = T[at + 7] - T[at + 1], bz = T[at + 8] - T[at + 2], nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
     return Math.abs(ny) > .9 * Math.hypot(nx, ny, nz) ? o[1] + down[1] * t : null;
@@ -613,9 +686,11 @@ const put2 = (b, x, y) => { room(b, 2); b.a[b.n++] = x; b.a[b.n++] = y; };
 const done = (b) => { const o = b.a.slice(0, b.n); free(b.a); return o; };
 
 // mix: work out `mixed` (the faces in more than one finish: archcheck.html) -- the game asks for the groups alone
-export function finishPieces(asm, finish, { sizeOf = () => [1, 1], sun = null, mix: wantMix = true } = {}) {
-  const t0 = performance.now();
-  const covered = coverIndex(asm);   // (where another part's face takes this one's place in a plane)
+// from, to: only the parts in that stretch of the list (finishpool.js: a building shared out over the processors)
+const coverOf = new WeakMap();
+export function finishPieces(asm, finish, { sizeOf = () => [1, 1], sun = null, mix: wantMix = true, from = 0, to = Infinity } = {}) {
+  const t0 = performance.now(), share = from > 0 || to < asm.parts.length;
+  const covered = coverOf.get(asm) ?? coverIndex(asm); if (share) coverOf.set(asm, covered);   // (where another part's face takes this one's place in a plane)
   const rules = (finish?.rules ?? []).map((r) => compile(r, sizeOf));
   const needSide = rules.some((r) => r.needsSide), pictures = rules.some((r) => r.rule.map === "opening");
   const vols = needSide ? interiorsOf(asm) : null, planes = vols ? interiorPlanes(vols) : [];
@@ -709,7 +784,7 @@ export function finishPieces(asm, finish, { sizeOf = () => [1, 1], sun = null, m
     return h1 === h2 && s1 === s2;
   };
   for (const [pi, p] of asm.parts.entries()) {
-    if (p.kind === "item") continue;   // (a piece of furniture: its box is the walk's, the item draws itself -- architecture.js itemMeshes)
+    if (pi < from || pi >= to || p.kind === "item") continue;   // (a piece of furniture: its box is the walk's, the item draws itself -- architecture.js itemMeshes)
     const P = p.geometry.position, I = p.geometry.index, names = partNames(p), glass = p.kind === "glass";
     mine = rules.filter((r) => r.mayMatch(names));                  // (the rules this part can meet at all)
     const info = infoOf(p);

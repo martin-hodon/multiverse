@@ -426,3 +426,4 @@ fin = {"name": "Great Mosque of Djenne", "building": "architecture/djenne",
 write_json("assets/finishes/djenne.json", fin)
 changed = index_add(("Architecture", "architecture/djenne"), ("Finishes", "finishes/djenne"))
 print("djenne: parts", len(D.parts), "torons", len(TOR), "vents", len(VENTS), "east buttresses", len(EAST), "index", "added" if changed else "unchanged")
+import interiors; interiors.apply("djenne")   # inside (interiors.py)

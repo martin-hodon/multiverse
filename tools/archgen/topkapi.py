@@ -537,7 +537,13 @@ add("treasury rear", comp("domed-arcade", {**tre, "front": "wall", "back": 0, "b
                           _about="its back row, opening into the first through the spine's arches: eight domes in all"))
 HAL = OSM['halberdiers']
 solid("halberdiers", HAL, PT, 9.0, about="the dormitory of the halberdiers with tresses and the range along the palace's north-west wall over the stables (OSM way 32396154)")
-add("carriage gate", {"type": "box", "width": 3.2, "length": 0.1, "height": 4.0, "at": [[111.3, PT, -44.0, 0]], "_about": "the Carriage Gate into the Harem, by the Tower of Justice"})
+# the Carriage Gate is open: a passage behind it through the halberdiers' range and the eunuchs' block to the Golden Road
+_i = next(i for i, p in enumerate(HAL) if abs(p[0] - 115.7) < .3 and abs(p[1] + 44.1) < .3)
+parts["halberdiers"]["plan"] = {"points": [*HAL[:_i], [109.9, -44.17], [109.9, -49.5], [115.94, -49.5], *HAL[_i + 1:]]}
+parts["halberdiers windows"]["at"] = [w for w in parts["halberdiers windows"]["at"] if not (108 < w[0] < 116.5 and -50.5 < w[2] < -43)]
+add("halberdiers 2", {"type": "prism", "plan": {"points": [[112.7, -44.13], [115.7, -44.1], [115.83, -46.9], [112.7, -46.9]]}, "height": 9.0, "at": [[0, PT, 0, 0]], "flatRoof": True, "_about": "the range's end beside the Carriage Gate"})
+add("carriage gate", {"type": "wall", "width": 2.8, "height": 9.0, "thickness": 0.8, "at": [[111.3, PT, -44.15, 0]], "tiers": [{"openings": [{"at": 0, "width": 2.0, "sill": 0, "springing": 2.6, "head": {"profile": "pointed", "spread": .6}, "glass": False}]}],
+                      "_about": "the Carriage Gate into the Harem, by the Tower of Justice"})
 
 # =====================================================================================================================
 # THE HAREM: OSM's outline and its three courts (relation 4743322; OSM leaves the courts unnamed -- named here from the
@@ -545,7 +551,7 @@ add("carriage gate", {"type": "box", "width": 3.2, "length": 0.1, "height": 4.0,
 # Sultan's in the middle). Seven ranges of different heights (8.5 to 15 m), split where the plans' blocks meet, each court
 # a well in its range; the Golden Road (Altın Yol) a lane between the Harem's body and its range along the Third Court;
 # the roofscape: the great domes of its halls, sixty small domes of rooms and baths, forty chimneys, raised rooms,
-# a tower -- walled up as massing, not walked (the courts and the lane paved, seen from above)
+# a tower. Walked: the lane, the Valide Sultan's court and hall, the Imperial Hall, the Privy Chamber; the rest is massing
 # =====================================================================================================================
 HA = OSM['harem']
 def court_well(c):
@@ -561,25 +567,55 @@ HAREM = [  # name, plan, height, court, what
     ("harem privy", clip(HA, -1, 0, -234.0), 10.5, None, "Murad III's Privy Chamber, the Twin Kiosk, the Favourites' court"),
     ("harem road range", clips(HA, (-1, 0, -160.0), (1, 0, 234.0), (0, -1, -GR[1])), 8.5, None, "the range along the Golden Road's south side, against the Third Court"),
 ]
+_eu = HAREM[0]                                              # the lane's west end was closed by the Black Eunuchs' block: a gate there now
+HAREM[0] = (_eu[0], clips(_eu[1], (0, 1, GR[0])), *_eu[2:])
+HAREM.append(("harem lane lodge", clips(_eu[1], (0, -1, -GR[1])), 8.5, None, "the lodge beside the Golden Road's gate"))
 HRANGES = []
 for nm, pts, H, court, what in HAREM:
     if court:
         (cw, cl), (cx_, cz_) = court_well(OSM[court])
         plan = {"points": [[r3(x - cx_), r3(z - cz_)] for x, z in pts], "well": {"rect": [cw, cl], "at": [0, 0]}}; at = [cx_, PT, cz_, 0]
     else: plan = {"points": pts}; at = [0, PT, 0, 0]
+    if nm == "harem imperial hall":                            # the hall itself is open, a room notched into the block on the Golden Road
+        i = next(i for i, p in enumerate(pts) if abs(p[0] - 234.0) < .01 and abs(p[1] - GR[0]) < .01); plan = {"points": [*pts[:i + 1], [232.8, GR[0]], [232.8, -61.0], [213.2, -61.0], [213.2, GR[0]], *pts[i + 1:]]}
+    if nm == "harem valide":                                   # her court is walked into from the Golden Road, her hall beside it: one notch round both
+        x0, x1, z0, z1 = r3(cx_ - cw / 2), r3(cx_ + cw / 2), r3(cz_ - cl / 2), r3(cz_ + cl / 2)
+        i = next(i for i, p in enumerate(pts) if abs(p[0] - 212.0) < .01 and abs(p[1] - GR[0]) < .01)
+        plan = {"points": [*pts[:i + 1], [210.8, GR[0]], [210.8, -58.0], [198.5, -58.0], [198.5, GR[0]], [190.5, GR[0]], [190.5, z1], [x1, z1], [x1, z0], [x0, z0], [x0, z1], [187.5, z1], [187.5, GR[0]], *pts[i + 1:]]}; at = [0, PT, 0, 0]
+    if nm == "harem privy":                                    # Murad III's chamber at the Golden Road's end
+        i = next(i for i, p in enumerate(pts) if abs(p[0] - 234.0) < .01 and p[1] > -35)
+        plan = {"points": [*pts[:i + 1], [234.0, -35.2], [249.5, -35.2], [249.5, -45.2], [234.0, -45.2], *pts[i + 1:]]}
     add(nm, {"type": "prism", "plan": plan, "height": H, "at": [at], "flatRoof": True, "railing": False,
              "courses": [{"y": r3(H - 0.6), "h": 0.6, "out": 0.35, "profile": "cornice"}], "_about": ("THE HAREM: " if nm == "harem eunuchs" else "") + what})
     HRANGES.append((nm, pts, H, court))
 for court, about in (('harem court a', "the Valide Sultan's court"), ('harem court b', "the Black Eunuchs' court"), ('harem court c', "the Concubines' court")):
     (cw, cl), (cx_, cz_) = court_well(OSM[court])
     add(court, {"type": "prism", "plan": {"rect": [cw, cl]}, "height": 0.1, "flatRoof": True, "at": [[cx_, PT, cz_, 0]], "standsOn": ["plateau"],
-                "_about": about + ", paved (the Harem is built as its massing: its courts are seen, not walked into)"})
+                "_about": about + ", paved"})
+_e = parts["harem eunuchs"]; _ex, _ez = _e["at"][0][0], _e["at"][0][2]; _pp = [[p[0] + _ex, p[1] + _ez] for p in _e["plan"]["points"]]
+_pp = [p for p in _pp if not (115.0 < p[0] < 125.0 and p[1] > -47.0)]; _j = next(i for i, p in enumerate(_pp) if abs(p[0] - 137.9) < .6 and abs(p[1] + 44.5) < .1)
+_e["plan"]["points"] = [[r3(x - _ex), r3(z - _ez)] for x, z in [*_pp[:_j + 1], [128.0, -44.5], [128.0, -49.5], [115.9, -49.5], *_pp[_j + 1:]]]
+add("harem eunuchs 2", {"type": "prism", "plan": {"points": [[115.85, -46.0], [124.4, -46.0], [124.5, -44.5], [125.4, -44.5], [125.4, -46.9], [115.85, -46.9]]}, "height": 11.0, "at": [[0, PT, 0, 0]], "flatRoof": True, "railing": False, "_about": "the passage's south wall"})
+add("harem eunuchs 3", {"type": "prism", "plan": {"points": [[115.9, -49.5], [115.9, -46.9], [125.4, -46.9], [125.4, -44.5], [128.0, -44.5], [128.0, -49.5]]}, "height": 6.4, "at": [[0, r3(PT + 4.6), 0, 0]], "flatRoof": True, "railing": False, "_about": "the rooms over the passage from the Carriage Gate"})
+add("harem lane gate", {"type": "wall", "width": 3.0, "height": 6.5, "thickness": 1.0, "at": [[158.4, PT, r3((GR[0] + GR[1]) / 2), 1.5707963]], "tiers": [{"openings": [{"at": 0, "width": 2.0, "sill": 0, "springing": 2.8, "head": {"profile": "pointed", "spread": .6}, "glass": False}]}],
+                        "_about": "the gate into the Golden Road"})
+add("harem hall front", {"type": "wall", "width": 19.6, "height": 15.0, "thickness": 1.0, "at": [[223.0, PT, GR[0], 0]], "tiers": [{"openings": [{"at": 0, "width": 2.4, "sill": 0, "springing": 3.0, "head": {"profile": "pointed", "spread": .6}, "glass": False}]}],
+                         "_about": "the Imperial Hall's wall on the Golden Road, its door"})
+add("harem hall ceiling", {"type": "prism", "plan": {"rect": [19.6, 15.5], "well": {"radius": 5.6, "sides": 24, "at": [0, 0]}}, "height": 4.0, "at": [[223.0, r3(PT + 11.0), -53.25, 0]], "flatRoof": True, "railing": False, "_about": "the hall's ceiling and roof round the dome"})
+add("harem hall dome", {"type": "dome", "radius": 6.0, "thickness": 0.4, "sides": 24, "head": {"profile": "semicircular"}, "at": [[223.0, r3(PT + 15.0), -53.25, 0]], "_about": "the Imperial Hall's dome"})
+_dr = lambda at, w=2.0: {"at": at, "width": w, "sill": 0, "springing": 2.6, "head": {"profile": "pointed", "spread": .6}, "glass": False}
+add("harem valide front", {"type": "wall", "width": 12.3, "height": 12.0, "thickness": 1.0, "at": [[204.65, PT, GR[0], 0]], "tiers": [{"openings": [_dr(0)]}], "_about": "the Valide Sultan's hall's wall on the Golden Road, its door"})
+add("harem valide hall ceiling", {"type": "prism", "plan": {"rect": [12.3, 12.5]}, "height": 4.0, "at": [[204.65, r3(PT + 8.0), -51.75, 0]], "flatRoof": True, "railing": False})
+add("harem valide gate", {"type": "wall", "width": 3.0, "height": 12.0, "thickness": 1.0, "at": [[189.0, PT, GR[0], 0]], "tiers": [{"openings": [_dr(0)]}], "_about": "the gate from the Golden Road into the Valide Sultan's court"})
+add("harem valide gate rooms", {"type": "box", "width": 3.0, "length": 2.5, "height": 7.6, "at": [[189.0, r3(PT + 4.4), -46.75, 0]], "flatRoof": True, "_about": "the rooms over the passage"})
+add("harem privy front", {"type": "wall", "width": 10.0, "height": 10.5, "thickness": 1.0, "at": [[235.0, PT, -40.2, 1.5707963]], "tiers": [{"openings": [_dr(2.8, 1.8)]}], "_about": "the Privy Chamber's wall at the end of the Golden Road, its door"})
+add("harem privy chamber ceiling", {"type": "prism", "plan": {"rect": [14.5, 10.0]}, "height": 3.5, "at": [[242.25, r3(PT + 7.0), -40.2, 0]], "flatRoof": True, "railing": False})
 add("harem garden court", {"type": "prism", "plan": {"points": [[166.8, -124.4], [162.7, -94.6], [171.3, -93.7], [172.2, -99.8], [188.3, -98.3], [189.7, -108.8], [198.1, -108.0],
                                                              [199.5, -120.6], [209.2, -119.5]]}, "height": 0.1, "flatRoof": True, "at": [[0, PT, 0, 0]], "standsOn": ["plateau"],
                           "_about": "the court the Harem's ranges close against the outer wall (outside OSM's Harem, inside the palace's), paved"})
 add("golden road", {"type": "prism", "plan": {"points": clips(HA, (-1, 0, -160.0), (1, 0, 234.0), (0, 1, GR[1]), (0, -1, -GR[0]))}, "height": 0.1, "flatRoof": True,
                     "at": [[0, PT, 0, 0]], "standsOn": ["plateau"], "_about": "the Golden Road (Altın Yol), the Harem's lane from its gate to the Third Court, paved"})
-add("harem windows", {"type": "box", "width": 1.0, "length": 0.08, "height": 1.6, "at": marks(HA, 3.6, PT + 2.0, 1.0, 1.6) + marks(HA, 3.6, PT + 6.0, 1.0, 1.6),
+add("harem windows", {"type": "box", "width": 1.0, "length": 0.08, "height": 1.6, "at": [w for w in marks(HA, 3.6, PT + 2.0, 1.0, 1.6) + marks(HA, 3.6, PT + 6.0, 1.0, 1.6) if not (w[0] < 160 and GR[0] - .6 < w[2] < GR[1] + .6 or w[0] < 130 and -50.5 < w[2] < -40)],
                       "_about": "the Harem's windows, two storeys, on its outer faces"})
 def roof_at(x, z, clear):
     """the Harem's roof height at (x, z) if a dome or chimney `clear` m across fits there (away from courts, the lane, the ranges' edges)"""
@@ -826,7 +862,7 @@ fin = {"name": "Topkapı Palace", "building": "architecture/topkapi",
            {"parts": ["sofa kiosk"], "surface": "wall", "side": "out", "pattern": "timber/boards", "palette": "walnut", "_about": "the Sofa Kiosk's timber"},
            {"parts": ["mecidiye kiosk"], "surface": "wall", "side": "out", "pattern": "stone/plaster", "palette": "plaster-white", "_about": "the Mecidiye's white plaster"},
            {"parts": [n for n in parts if n.startswith("irene")], "surface": "wall", "pattern": "stone/brick", "palette": "roman-brick", "_about": "Hagia Irene's brick"},
-           {"parts": [n for n in parts if n.endswith("windows")] + ["carriage gate"], "color": "#2c2f31", "accent": "#1f2224", "_about": "the windows' dark panes"},
+           {"parts": [n for n in parts if n.endswith("windows")], "color": "#2c2f31", "accent": "#1f2224", "_about": "the windows' dark panes"},
            {"parts": ["first court", "hillside"] + [f"lower garden {i + 1}" for i in range(len(LOW))], "surface": "floor", "pattern": "materials/grass", "palette": "lawn",
             "_about": "the First Court's and the gardens' lawns"},
            {"parts": ["plateau"], "surface": "floor", "within": [27.0, -46.0, 158.0, 57.0], "pattern": "materials/grass", "palette": "lawn", "_about": "the Second Court's lawn"},
@@ -869,3 +905,4 @@ if __name__ == "__main__":
     write_json("assets/doors/topkapi.json", DOORS)
     xs = [p[0] for p in PAL + RAMP]; zs = [p[1] for p in PAL + RAMP]
     print("topkapi:", len(parts), "parts,", len(TREES) + len(CYPRESS), "trees; plan x %.0f..%.0f z %.0f..%.0f" % (min(xs), max(xs), min(zs), max(zs)))
+    import interiors; interiors.apply("topkapi")   # inside (interiors.py)

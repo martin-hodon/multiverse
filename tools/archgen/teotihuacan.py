@@ -288,7 +288,7 @@ add("quetzalpapalotl platform", {"type": "prism", "plan": {"points": [[r4(x), r4
                                  "at": [[0, r4(qlo), 0, 0]]},
     "the PALACE OF QUETZALPAPALOTL on its platform at the plaza's south-west corner (OSM outline), a simpler mass")
 stair(add, "quetzalpapalotl stair", -96.0, gtop(-80, -670), -670.0, E_, QY - gtop(-80, -670), 12.0, 10.0, rise=.2, run=.3, steep=False)
-PX, PZ, PS, PT, PH = -121.5, -676.0, 29.0, .9, 5.2         # the palace block round its patio: its middle, side, walls, height
+PX, PZ, PS, PT, PH = -122.5, -677.5, 29.0, .9, 5.2         # the palace block round its patio: its middle, side, walls, height
 add("quetzalpapalotl walls", {"type": "enclosure", "plan": {"rect": [PS, PS]}, "thickness": PT, "height": PH, "glass": False,
                               "faces": {"0": [], "1": [door(0, 3.2, 3.2, FLAT)], "2": [], "3": []},
                               "at": [[PX, r4(QY), PZ, 0]]}, "its walls round the patio, the door from the plaza")
@@ -470,12 +470,13 @@ write_json(f"assets/finishes/{NAME}.json", {
               "grass; the Feathered Serpent's carved heads in a paler stone.",
     "stone": {"color": "#7d7064", "accent": "#6b5f55", "pat": "rubble"},
     "rules": [
-        {"parts": [n for n in D.build if n.startswith("ground")], "pattern": "materials/grass", "palette": "earth", "_about": "the dry valley grass"},
+        {"parts": [n for n in D.build if n.startswith("ground")], "pattern": "materials/grass", "palette": ["#81764f", "#8c8058", "#766f49", "#948862"], "_about": "the dry valley grass"},
         {"parts": [n for n in D.build if n.startswith(("avenue", "sunken plaza", "moon plaza", "sun plaza", "ciudadela plaza"))], "surface": "floor",
-         "pattern": "stone/sand", "palette": "gravel", "_about": "the avenue's and plazas' packed earth and gravel"},
+         "pattern": "stone/sand", "palette": ["#b39f80", "#a08c6e", "#c2b092", "#8e7b60"], "_about": "the avenue's and plazas' packed earth and gravel"},
         {"parts": [n for n in D.build if n.startswith(("serpent heads", "headdresses", "alfarda heads"))], "pattern": "stone/plaster",
-         "palette": "ur-ochre", "moss": False, "_about": "the carved heads, a light ochre stone against the grey walls"},
-        {"parts": TABLERO, "pattern": "stone/plaster", "palette": "teotihuacan-stone", "moss": False, "_about": "the tableros' frames, once plastered"},
-        {"pattern": "stone/rubble", "palette": "teotihuacan-stone", "moss": False, "_about": "the volcanic stone set in clay"}]})
+         "palette": ["#b7a68a", "#a08d70", "#c6b89d", "#a8604a"], "moss": False, "_about": "the carved heads, a paler stone than the walls, a trace of their red"},
+        {"parts": TABLERO, "pattern": "stone/plaster", "palette": ["#a99b86", "#93866f", "#bbae99", "#7d705d"], "moss": False, "_about": "the tableros' frames, once plastered"},
+        {"pattern": "panels/teotihuacan rubble", "moss": False, "_about": "the volcanic stone set in clay"}]})
 print(NAME, "sun %.1f moon %.1f platforms %d" % (SUN_TOP - YS, MOON_TOP - YM, NPLAT), "parts", len(D.parts),
       "index", "added" if index_add(("Architecture", f"architecture/{NAME}"), ("Finishes", f"finishes/{NAME}")) else "unchanged")
+import interiors; interiors.apply("teotihuacan")   # the Palace of Quetzalpapalotl's painted patio (interiors.py)

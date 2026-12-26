@@ -16,6 +16,8 @@
 import os, sys, json, math, fcntl
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import Doc, r4, Q, ROOT, write_json
+from church import M
+from stairs import switchback
 
 D = Doc()
 A = D.add
@@ -35,24 +37,68 @@ pier = [[-10.5, -23.0], [0.0, -28.0], [10.5, -23.0], [10.5, 23.0], [0.0, 28.0], 
 for s, nm in SIDES:
     A(f"{nm} pier", {"type": "prism", "plan": {"points": pier}, "height": PY, "walked": True, "batter": {"out": 0.6}, "at": [[r4(s * TX), 0, 0, 0]]},
       about="the PIERS in the river, 56 m long with cutwaters both ends, granite" if s > 0 else None)
+WZ = 4.0                                        # the walkways' middles, clear of the corner turrets
+WX = (2.63, 4.65, 7.6)                          # the stair's well in a tower: half its length, its two sides (z)
+
+
+def slab(m, x0, x1, z0, z1, y0, y1, cx):
+    """a floor with the stair's well left out"""
+    for a, b, c, d in ((x0, x1, z0, WX[1]), (x0, x1, WX[2], z1), (x0, cx - WX[0], WX[1], WX[2]), (cx + WX[0], x1, WX[1], WX[2])):
+        if d - c > .01: m.box(a, b, y0, y1, c, d)
+    return m
+
+
+holed = lambda x0, x1, z0, z1, y0, y1, cx: slab(M(), x0, x1, z0, z1, y0, y1, cx).part()
+
+
+def ring(cx, y, w, l, h, t):
+    m = M(); m.box(cx - w / 2, cx + w / 2, y, y + h, -l / 2, -l / 2 + t).box(cx - w / 2, cx + w / 2, y, y + h, l / 2 - t, l / 2)
+    for q in (-1, 1): m.box(min(cx + q * w / 2, cx + q * (w / 2 - t)), max(cx + q * w / 2, cx + q * (w / 2 - t)), y, y + h, -l / 2 + t, l / 2 - t)
+    return m.box(cx - w / 2 + t, cx + w / 2 - t, y + h - .3, y + h, -l / 2 + t, l / 2 - t).part()
+
+
+def tower_inside(nm, x0):
+    """a tower's inside: the stair from the road to the walkways, 34 m, the floors on their steel frame"""
+    A(f"{nm} tower stair", switchback([10] * 19, .18, .27, 1.3, .2, 1.3, [r4(x0 - 1.35), DY, r4(WX[1] + .7), 0.0]), about="the stair from the road up to the high walkways" if x0 > 0 else None)
+    w = M(); a, b = x0 - WX[0], x0 + WX[0]                      # its walls beside the road, the door at its foot
+    w.box(a - .2, b + .2, DY, 17.8, WX[1] - .25, WX[1] - .02).box(b, b + .2, DY, 17.8, WX[1] - .02, WX[2]).box(a - .2, a, DY + 2.2, 17.8, WX[1] - .02, WX[2]).box(a - .2, a, DY, DY + 2.2, WX[1] + 1.5, WX[2])
+    A(f"{nm} tower stair walls", w.part())
+    f = M()
+    for y in (28.0, 37.0, 44.2): slab(f, x0 - 6.8, x0 + 6.8, -8.3, 8.3, y - .3, y, x0)
+    A(f"{nm} tower floors", f.part())
+    k = M()
+    for y0, y1 in ((19.0, 27.7), (28.0, 36.7), (37.0, 43.9)):
+        for i in (-1, 1):
+            for z in (-6.2, -1.4, 3.6): k.box(x0 + i * 5.0 - .22, x0 + i * 5.0 + .22, y0, y1, z - .22, z + .22).box(x0 + i * 5.0 - .4, x0 + i * 5.0 + .4, y1 - .5, y1, z - .4, z + .4)
+            k.box(x0 + i * 5.0 - .15, x0 + i * 5.0 + .15, y1 - .4, y1, -8.3, 4.4)
+        for z in (-6.2, -1.4, 3.6): k.box(x0 - 6.8, x0 + 6.8, y1 - .3, y1, z - .15, z + .15)
+    for y in (28.0, 37.0, 44.2):                                # the rails round the well, open at the landings' ends
+        k.box(a, b, y + .95, y + 1.02, WX[1] - .06, WX[1])
+        for i in range(12): x = a + (b - a) * i / 11; k.box(x - .025, x + .025, y, y + .95, WX[1] - .06, WX[1])
+    A(f"{nm} tower frame", k.part(), about="the steel frame the stone is hung on" if x0 > 0 else None)
+
+
 TUR = [(i * 6.4, j * 8.9) for i in (-1, 1) for j in (-1, 1)]
 TH = 50.0
 for s, nm in SIDES:
     x0 = s * TX
     A(f"{nm} tower turrets", {"type": "prism", "plan": {"sides": 8, "radius": 3.1}, "height": r4(TH - PY), "at": [[r4(x0 + a), PY, r4(b), 0] for a, b in TUR]},
       about="each tower's four octagonal corner turrets" if s > 0 else None)
+    A(f"{nm} tower road", box(16.3, 15.2, r4(DY - PY), [[r4(s * 39.85), PY, 0, 0]], walked=True), about="the road through the tower" if s > 0 else None)
     A(f"{nm} tower road walls", box(12.6, 2.6, r4(19.0 - PY), [[r4(x0), PY, r4(j * 8.9), 0] for j in (-1, 1)]),
       about="the walls either side of the road through the tower" if s > 0 else None)
     win = lambda n, w: [{"at": r4(a), "width": w, "sill": 1.8, "springing": 5.4, "head": {"profile": "pointed", "spread": 1.0}} for a in
                         [(-(n - 1) / 2 + i) * 4.2 for i in range(n)]]
-    A(f"{nm} tower body", {"type": "enclosure", "plan": {"rect": [TW - 3.0, TD - 3.0]}, "thickness": 1.2, "height": r4(TH - 4.0 - 19.0), "interior": False,
+    A(f"{nm} tower body", {"type": "enclosure", "plan": {"rect": [TW - 3.0, TD - 3.0]}, "thickness": 1.2, "height": r4(TH - 2.9 - 19.0), "interior": True,
                            "tiers": [{"openings": []}],
                            "faces": {f: [{"h": 9.0, "openings": win(3, 1.9)}, {"h": 9.0, "openings": win(3, 1.9)},
-                                         {"openings": win(3, 1.7)}] for f in ("0", "1", "2", "3")},
+                                         {"openings": win(3, 1.7)}] for f in ("0", "1", "2", "3")} | {"3" if s > 0 else "1": [{"h": 9.0, "openings": win(3, 1.9)}, {"h": 9.0, "openings": win(3, 1.9)},
+                                         {"openings": [win(3, 1.7)[1]] + [{"at": q * WZ, "width": 1.9, "sill": r4(WY + .15 - 37.0), "springing": r4(WY + 2.4 - 37.0), "head": {"profile": "flat"}, "glass": False} for q in (-1, 1)]}]},
                            "courses": True, "at": [[r4(x0), 19.0, 0, 0]]},
       about="the tower's body over the road arch: three storeys of pointed Gothic windows between the turrets" if s > 0 else None)
-    A(f"{nm} tower arch", box(TW - 3.0, TD - 3.0, 1.2, [[r4(x0), 17.8, 0, 0]]), about="the vault over the road through the tower" if s > 0 else None)
-    A(f"{nm} tower parapet", box(TW - 2.0, TD - 2.0, 1.4, [[r4(x0), r4(TH - 4.0), 0, 0]]))
+    A(f"{nm} tower arch", holed(x0 - 8.0, x0 + 8.0, -9.5, 9.5, 17.8, 19.0, x0), about="the vault over the road through the tower" if s > 0 else None)
+    tower_inside(nm, x0)
+    A(f"{nm} tower parapet", ring(x0, r4(TH - 4.0), TW - 2.0, TD - 2.0, 1.4, .5))
     A(f"{nm} tower roof", {"type": "roof", "form": "hip", "width": r4(TD - 3.0), "length": r4(TW - 3.0), "pitch": 64, "overhang": 0.2,
                            "at": [[r4(x0), r4(TH - 2.6), 0, Q]]}, about="the steep pavilion roof, slate" if s > 0 else None)
     A(f"{nm} tower spirelets", {"type": "pinnacle", "w": 6.2, "h": 0.8, "s": 7.5, "sides": 8, "at": [[r4(x0 + a), TH, r4(b), 0] for a, b in TUR]},
@@ -81,7 +127,7 @@ WD, WH = 3.2, 3.4
 xa, xb = TX - (TW - 3.0) / 2 + 0.9, -(TX - (TW - 3.0) / 2 + 0.9)   # (their ends in the towers' walls)
 n = 20
 for j, nm in ((1, "east"), (-1, "west")):
-    z = j * 7.0
+    z = j * WZ
     st = []
     for i in range(n + 1):
         x = xb + (xa - xb) * i / n
@@ -147,12 +193,15 @@ D.write("assets/architecture/tower-bridge.json", name="Tower Bridge", about=ABOU
 IRON = [f"{nm} {w}" for _, nm in SIDES for w in ("chain e", "chain w", "hangers")] + ["east walkway", "west walkway"] + \
        [f"{a} walkway bracket {b}" for a in ("east", "west") for b in ("n", "s")]
 WHITE = [f"{nm} {p} parapets" for _, nm in SIDES for p in ("bascule", "side span")] + ["east walkway roof", "west walkway roof", "east walkway floor", "west walkway floor"]
-GRANITE = [f"{nm} {p}" for _, nm in SIDES for p in ("pier", "tower road walls", "abutment", "tower arch")]
+GRANITE = [f"{nm} {p}" for _, nm in SIDES for p in ("pier", "tower road walls", "tower stair walls", "tower stair", "abutment", "tower arch")]
 rules = [
     {"parts": IRON, "pattern": "materials/paint", "palette": "tower-blue", "_about": "the steel: the chains, hangers and walkways painted pale blue"},
     {"parts": WHITE, "pattern": "materials/paint", "palette": "iron-white", "_about": "the white of the scheme: parapets, the walkways' decks"},
     {"parts": [f"{nm} {p}" for _, nm in SIDES for p in ("tower finial", "turret finials")], "pattern": "roofs/gold leaf", "palette": "gold", "_about": "the gilded finials"},
     {"surface": "roof", "pattern": "roofs/slate", "palette": "slate"},
+    {"parts": [f"{nm} tower frame" for _, nm in SIDES], "pattern": "materials/paint", "palette": "tower-blue", "_about": "INSIDE: the steel frame, painted"},
+    {"parts": [f"{nm} tower floors" for _, nm in SIDES], "pattern": "timber/planks", "palette": "oak"},
+    {"parts": [f"{nm} tower body" for _, nm in SIDES], "surface": "wall", "side": "in", "pattern": "stone/brick", "palette": "brick", "_about": "the brick lining behind the stone"},
     {"parts": [f"{nm} {p}" for _, nm in SIDES for p in ("tower spirelets", "shore tower spirelets")], "pattern": "roofs/slate", "palette": "slate"},
     {"surface": "floor", "pattern": "floors/flagstones", "palette": "granite", "_about": "the roadway"},
     {"parts": GRANITE, "pattern": "stone/ashlar", "palette": "granite", "_about": "the Cornish granite of the piers and the towers' feet"},

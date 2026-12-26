@@ -128,26 +128,39 @@ function shapePath(L, P, tile) {
 // gradient (Perlin) noise on a lattice that wraps with the tile -- so the field repeats with it -- in [0, 1]
 // (a lattice point's gradient is worked out once, when first wanted, and kept: hashing it and its cos and sin at every
 // corner of every texel's every octave was most of a world's startup -- 59 of 85 s cold, 2026-10-28)
-function noise2(gx, gy, seed) {
-  const C = new Float64Array(gx * gy).fill(NaN), S = new Float64Array(gx * gy);
-  const dot = (i, j, dx, dy) => {
-    i = ((i % gx) + gx) % gx; j = ((j % gy) + gy) % gy;
-    const k = j * gx + i;
-    if (C[k] !== C[k]) { const a = TAU * hash(i, j, seed); C[k] = Math.cos(a); S[k] = Math.sin(a); }
-    return C[k] * dx + S[k] * dy;
+// THE WHOLE GRID AT ONCE (2026-12-26): a tile's texels stand in rows and columns, so where a column falls in the lattice,
+// how far into its cell, and its fade are the same down the whole of it -- worked out once a column and once a row, not
+// for every texel. `out` += the noise at (us[x] * gx, vs[y] * gy) / div, sample for sample what the point by point sum gave
+// (Firefox spent 45 of the 56 s it took to open Aachen's cathedral here, most of it dividing to wrap the lattice)
+function addNoise(out, gx, gy, seed, us, vs, div) {
+  const W = us.length, H = vs.length, C = new Float64Array(gx * gy), S = new Float64Array(gx * gy), known = new Uint8Array(gy);
+  const along = (q, g) => {
+    const n = q.length, a = new Int32Array(n), b = new Int32Array(n), f = new Float64Array(n), u = new Float64Array(n);
+    for (let k = 0; k < n; k++) {
+      const x = q[k] * g, i = Math.floor(x), t = f[k] = x - i;
+      a[k] = ((i % g) + g) % g; b[k] = a[k] + 1 === g ? 0 : a[k] + 1; u[k] = t * t * t * (t * (t * 6 - 15) + 10);
+    }
+    return { a, b, f, u };
   };
-  const fade = (t) => t * t * t * (t * (t * 6 - 15) + 10);
-  return (x, y) => {
-    const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j;
-    const d00 = dot(i, j, fx, fy), d10 = dot(i + 1, j, fx - 1, fy), d01 = dot(i, j + 1, fx, fy - 1), d11 = dot(i + 1, j + 1, fx - 1, fy - 1);
-    const u = fade(fx), v = fade(fy);
-    const a = d00 + (d10 - d00) * u, b = d01 + (d11 - d01) * u;
-    return .5 + .7 * (a + (b - a) * v);
-  };
+  const X = along(us, gx), Y = along(vs, gy), xa = X.a, xb = X.b, xf = X.f, xu = X.u, cols = [...new Set([...xa, ...xb])];
+  const row = (j) => { if (known[j]) return; known[j] = 1; for (const i of cols) { const a = TAU * hash(i, j, seed); C[j * gx + i] = Math.cos(a); S[j * gx + i] = Math.sin(a); } };
+  for (let y = 0; y < H; y++) {
+    const ja = Y.a[y], jb = Y.b[y], fy = Y.f[y], gy1 = fy - 1, v = Y.u[y], ra = ja * gx, rb = jb * gx, at = y * W;
+    row(ja); row(jb);
+    for (let x = 0; x < W; x++) {
+      const i0 = xa[x], i1 = xb[x], fx = xf[x], fx1 = fx - 1, u = xu[x];
+      const d00 = C[ra + i0] * fx + S[ra + i0] * fy, d10 = C[ra + i1] * fx1 + S[ra + i1] * fy;
+      const d01 = C[rb + i0] * fx + S[rb + i0] * gy1, d11 = C[rb + i1] * fx1 + S[rb + i1] * gy1;
+      const a = d00 + (d10 - d00) * u, b = d01 + (d11 - d01) * u;
+      out[at + x] += (.5 + .7 * (a + (b - a) * v)) / div;
+    }
+  }
+  return out;
 }
 // A FIELD'S VALUES, texel by texel, are the same in any colours: the last few are kept, and the next tile with the same
 // field in other colours only colours them (the items' paints are one brushing in sixty colours -- 4.8 of a world's
 // 6.6 s of item tiles, 2026-10-28; the woods one grain in their several)
+const frac = (v) => v - Math.floor(v);
 const FIELDS = new Map(), FIELDS_KEPT = 8;
 export function fieldImage(L, P, tile, W, H, pal) {
   const kind = L.field, sc = numOf(L.freq, P, 3), amount = numOf(L.amount, P, 1), seed = numOf(L.seed, P, 7);
@@ -165,39 +178,45 @@ export function fieldImage(L, P, tile, W, H, pal) {
   else {
     // the field: per texel t -- or, speckled, the grain's n and the mottle's fbm, side by side
     F = new Float64Array(W * H * (kind === "speckle" ? 2 : 1));
-    const oct = [0, 1, 2, 3].map((o) => noise2(gx << o, gy << o, seed + o));
-    const [f0, f1, f2, f3] = oct;
-    const fbm = (u, v) => (((0 + f0(u * gx, v * gy) / 2) + f1(u * (gx << 1), v * (gy << 1)) / 4) + f2(u * (gx << 2), v * (gy << 2)) / 8
-      + f3(u * (gx << 3), v * (gy << 3)) / 16) / .9375;
-    const grains = kind === "speckle" ? noise2(ggx, ggy, seed + 11) : null;
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const u = (x + .5) / W, v = 1 - (y + .5) / H, i = y * W + x;   // (tile coordinates, 0..1, y up)
-      if (kind === "veins") {                                     // marble: thin wandering veins, a soft cloud between
-        const s = Math.sin(TAU * (turns * (u + v) + 1.6 * fbm(u, v)));
-        F[i] = Math.pow(1 - Math.abs(s), sharp) * .9 + .12 * fbm(u * 2 % 1, v * 2 % 1);
-      } else if (kind === "speckle") { F[i * 2] = grains(u * ggx, v * ggy); F[i * 2 + 1] = fbm(u, v); }   // granite: grains in a mottled ground
-      else if (kind === "cloud") F[i] = fbm(u, v) - .5;           // plaster, weathering: a soft mottle
-      else {                                                      // wood: rings stretched along u
-        const s = Math.sin(TAU * (turns * v + 1.2 * fbm(u, v) + .3 * fbm(u * 4 % 1, v)));
-        F[i] = .5 + .5 * s;
+    const us = Float64Array.from({ length: W }, (_, x) => (x + .5) / W), vs = Float64Array.from({ length: H }, (_, y) => 1 - (y + .5) / H);   // (tile coordinates, 0..1, y up)
+    const fbm = (us, vs) => {   // (four octaves, each half as strong)
+      const out = new Float64Array(W * H);
+      for (let o = 0; o < 4; o++) addNoise(out, gx << o, gy << o, seed + o, us, vs, 2 << o);
+      for (let i = 0; i < out.length; i++) out[i] /= .9375;
+      return out;
+    };
+    const A = fbm(us, vs);
+    if (kind === "veins") {                                       // marble: thin wandering veins, a soft cloud between
+      const B = fbm(us.map((u) => frac(u * 2)), vs.map((v) => frac(v * 2)));
+      for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) {
+        const s = Math.sin(TAU * (turns * (us[x] + vs[y]) + 1.6 * A[i]));
+        F[i] = Math.pow(1 - Math.abs(s), sharp) * .9 + .12 * B[i];
       }
+    } else if (kind === "speckle") {                              // granite: grains in a mottled ground
+      const G = addNoise(new Float64Array(W * H), ggx, ggy, seed + 11, us, vs, 1);
+      for (let i = 0; i < A.length; i++) { F[i * 2] = G[i]; F[i * 2 + 1] = A[i]; }
+    } else if (kind === "cloud") for (let i = 0; i < A.length; i++) F[i] = A[i] - .5;   // plaster, weathering: a soft mottle
+    else {                                                        // wood: rings stretched along u
+      const B = fbm(us.map((u) => frac(u * 4)), vs);
+      for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) F[i] = .5 + .5 * Math.sin(TAU * (turns * vs[y] + 1.2 * A[i] + .3 * B[i]));
     }
     FIELDS.set(key, F);
     if (FIELDS.size > FIELDS_KEPT) FIELDS.delete(FIELDS.keys().next().value);
   }
   // ...coloured
   const img = new ImageData(W, H), d = img.data;
-  for (let j = 0, n = W * H; j < n; j++) {
-    const i = j * 4;
-    if (kind === "speckle") {                                   // dark grains and pale ones
+  const n = W * H, [r0, g0, b0] = c0, r1 = c1[0] - r0, g1 = c1[1] - g0, b1 = c1[2] - b0;
+  if (kind === "speckle") {                                     // dark grains and pale ones
+    for (let j = 0, i = 0; j < n; j++, i += 4) {
       const g = F[j * 2], k = Math.max(0, Math.min(1, (g - .66) * 9)) * amount;
       const q = Math.max(0, Math.min(1, (.3 - g) * 9)) * amount, m = 1 + .12 * (F[j * 2 + 1] - .5);
-      for (let c = 0; c < 3; c++) d[i + c] = (c0[c] * (1 - k - q) + c1[c] * k + c2[c] * q) * m;
+      const p = 1 - k - q;
+      d[i] = (r0 * p + c1[0] * k + c2[0] * q) * m; d[i + 1] = (g0 * p + c1[1] * k + c2[1] * q) * m; d[i + 2] = (b0 * p + c1[2] * k + c2[2] * q) * m;
       d[i + 3] = alpha;
-      continue;
     }
+  } else for (let j = 0, i = 0; j < n; j++, i += 4) {
     const k = Math.max(0, Math.min(1, F[j] * amount));
-    d[i] = c0[0] + (c1[0] - c0[0]) * k; d[i + 1] = c0[1] + (c1[1] - c0[1]) * k; d[i + 2] = c0[2] + (c1[2] - c0[2]) * k;
+    d[i] = r0 + r1 * k; d[i + 1] = g0 + g1 * k; d[i + 2] = b0 + b1 * k;
     d[i + 3] = alpha;
   }
   const cv = mkCanvas(W, H);

@@ -358,3 +358,5 @@ doc = {"name": "Colosseum",
 write_json("assets/architecture/colosseum.json", doc)
 print(len(build), "parts; oval c=%.3f d=%.3f K=%.3f RO=%.3f, facade bays %.2f / %.2f" % (C_, D_, K, RO, bw(0, 0), bw(20, 0)),
       "| rows: run %.3f, rises %.3f %.3f %.3f | arena %.1f x %.1f" % (RUN, R1, R2, R3, 2 * AREND, 2 * (RO - S_AR + K - D_)))
+
+import interiors; interiors.apply("colosseum")   # its own ground (interiors.py)

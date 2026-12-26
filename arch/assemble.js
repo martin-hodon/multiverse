@@ -26,6 +26,7 @@ import { gableFriezeMesh, rakeCorniceMesh } from "./lombard.js";
 import { helmMesh } from "./helm.js";
 import { pinnacleMesh, crestingMesh, openSpireMesh } from "./pinnacle.js";
 import { barsMesh } from "./tracery.js";
+import { carving, atticBase, shaft as shaftMesh, echinus, bolster, acanthus, hollowAbacus } from "./capital.js";   // THE COLUMN'S CARVING: base, entasis, echinus, scrolls, acanthus
 import { barMesh, trussBars } from "./truss.js";   // IRON IN THE AIR: bars between any two points, and trusses of them
 import { sweepMesh } from "./sweep.js";   // A PROFILE ALONG A CURVE: a serpentine bench, a coping, a kerb, a battered wall on a bend
 import { sphereShellMesh } from "./sphereshell.js";   // A SPHERICAL SHELL TRIANGLE: a fan of great-circle ribs off one sphere (the Sydney Opera House)
@@ -33,6 +34,7 @@ import { shikharaMesh, shikharaHeight, samvaranaMesh, samvaranaHeight } from "./
 import { evalNum, evalValue } from "../expr.js";
 import { rng } from "../rng.js";
 import { buildItem } from "../items.js";   // FURNITURE: the rooms' chairs, tables, beds and chests are items (assets/items/furniture)
+import { addSolids, rowsOf, heightsOf } from "./solids.js";
 import FURNISHING from "../assets/architecture/furnishing.json" with { type: "json" };   // what a `zone` is filled with
 
 // ---- expressions: one parser for every definition in the project (expr.js) ---------------------------------
@@ -650,6 +652,7 @@ function basilicaOf(def, P, params) {
   if (def.pent) d.pent = Object.fromEntries(Object.entries(def.pent).map(([k, v]) => [k, P(v)]));
   if (def.aisleDoors) d.aisleDoors = def.aisleDoors.map((q) => Object.fromEntries(Object.entries(q).map(([k, v]) => [k, k === "head" ? v : P(v)])));
   if (def.ambulatory !== undefined) d.ambulatory = flagOf(def.ambulatory, params);   // (false: the staggered chevet -- gothic.js)
+  if (def.eastWindow) d.eastWindow = def.eastWindow;   // (a flat east end's windows, in numbers: gothic.js)
   if (def.transeptRose !== undefined) d.transeptRose = flagOf(def.transeptRose, params);   // (false: a pointed window in the transept fronts)
   if (def.transept) d.transept = def.transept.map((v) => P(v));
   d.flyers = def.flyers === undefined ? true : flagOf(def.flyers, params);
@@ -1580,7 +1583,9 @@ function part_flight(name, def, defs, params, P) {
   const landing = (def.rising ?? "out") === "out" ? P(def.landing, Math.max(1.2, width)) : 0;
   // `soffit`: an OPEN stair -- its underside a sloping soffit that far under the nosings (build.js flightFace, as a
   // spiral's), room beneath it: a cellar's flight under the house's stair. Without it the flight is solid to its base.
-  const soff = def.soffit !== undefined ? P(def.soffit) : null;
+  // (0: none -- solid, as without it. Taken for an open stair 0 m thick, its steps had no body at all and only the railing showed: Walhalla)
+  const soff = def.soffit !== undefined && P(def.soffit) > 0 ? P(def.soffit) : null;
+  if (soff !== null && soff < .04) throw new Error(`its soffit is ${(soff * 100).toFixed(1)}cm under the nosings -- a stair with no body`);
   // `ground`: carried on its own masonry down to that height -- an outside stair against a wall, a flight up from a
   // landing that is itself built up from the ground -- not a solid only as deep as its first riser
   const sink = def.ground !== undefined && soff === null ? Math.max(0, base - P(def.ground)) : 0;
@@ -1830,13 +1835,16 @@ function part_colonnade(name, def, defs, params, P) {
   const cols = compose(local);
   const out = [];
   const abH = ch * O.abacus;                      // the abacus's share of the capital; the rest is echinus or bell
+  // THE CARVING (capital.js), of the classical orders: by detail and size; `carved: false` the plain drums (a building with
+  // leaves of its own, a rough shaft)
+  const lod = def.carved === false || !["doric", "tuscan", "ionic", "corinthian"].includes(order) ? 0 : carving(detailOf(params), r);
   if (def.shaft === "square") {                   // pilasters and piers: square throughout
     if (bh > 0) out.push({ name: name + " bases", geometry: box(mesh(), -br, br, 0, bh, -br, br).arrays(), instances: cols, kind: "box" });
     out.push({ name: name + " shafts", geometry: box(mesh(), -r, r, bh, H - ch, -r, r).arrays(), instances: cols, kind: "box" });
     out.push({ name: name + " capitals", geometry: box(mesh(), -cr, cr, H - ch, H, -cr, cr).arrays(), instances: cols, kind: "box" });
   } else {
-    if (bh > 0) out.push({ name: name + " bases", geometry: drum(mesh(), br, br, 0, bh, sides).arrays(), instances: cols, kind: "column" });
-    out.push({ name: name + " shafts", geometry: drum(mesh(), r, r * taper, bh, H - ch, sides).arrays(), instances: cols, kind: "column" });
+    if (bh > 0) out.push({ name: name + " bases", geometry: (lod ? atticBase(mesh(), r, br * .96, bh, sides, lod) : drum(mesh(), br, br, 0, bh, sides)).arrays(), instances: cols, kind: "column" });
+    out.push({ name: name + " shafts", geometry: (lod ? shaftMesh(mesh(), r, taper, bh, H - ch, sides, lod, bh > 0) : drum(mesh(), r, r * taper, bh, H - ch, sides)).arrays(), instances: cols, kind: "column" });
   }
   if (def.shaft !== "square" && O.hathor) {
     // the Hathor block, the sistrum's shrine over it with its lip, the abacus: each a share of the capital's height
@@ -1873,14 +1881,16 @@ function part_colonnade(name, def, defs, params, P) {
     out.push({ name: name + " abaci", geometry: box(mesh(), -ar, ar, yb, H, -ar, ar).arrays(), instances: cols, kind: "box" });
   } else if (def.shaft !== "square") {
     // the echinus (Doric, Tuscan) or the bell (Corinthian): a flare from the shaft's top toward the abacus
-    out.push({ name: name + " capitals", geometry: drum(mesh(), r * taper, cr * O.flare, H - ch, H - abH, sides).arrays(), instances: cols, kind: "column" });
-    out.push({ name: name + " abaci", geometry: box(mesh(), -cr, cr, H - abH, H, -cr, cr).arrays(), instances: cols, kind: "box" });
+    const leafy = lod && order === "corinthian";
+    out.push({ name: name + " capitals", geometry: (leafy ? acanthus(mesh(), r * taper, cr, H - ch, H - abH, sides, lod) : lod ? echinus(mesh(), r * taper, cr * O.flare, H - ch, H - abH, sides, lod)
+                                                   : drum(mesh(), r * taper, cr * O.flare, H - ch, H - abH, sides)).arrays(), instances: cols, kind: "column" });
+    out.push({ name: name + " abaci", geometry: (leafy ? hollowAbacus(mesh(), cr * 1.08, H - abH, H, lod) : box(mesh(), -cr, cr, H - abH, H, -cr, cr)).arrays(), instances: cols, kind: "box" });
     if (O.volutes) {
       // the Ionic volutes: two scrolls either side of the capital, their axes front to back
       const vr = cr * .32, vy = H - abH - vr * .9, vx = cr - vr * .6;
-      const scroll = drum(mesh(), vr, vr, -cr * .85, cr * .85, 8).arrays();
+      const scroll = (lod ? bolster(mesh(), vr, cr * .85, lod > 1 ? 16 : 10, lod) : drum(mesh(), vr, vr, -cr * .85, cr * .85, 8)).arrays();
       const p = scroll.position;                // turned on its side: (x, y, z) -> (x, -z, y), a rotation about x
-      for (let i = 0; i < p.length; i += 3) { const y = p[i + 1], z = p[i + 2]; p[i + 1] = -z; p[i + 2] = y; }
+      if (!lod) for (let i = 0; i < p.length; i += 3) { const y = p[i + 1], z = p[i + 2]; p[i + 1] = -z; p[i + 2] = y; }
       out.push({ name: name + " volutes", geometry: scroll, kind: "column",
                  instances: cols.flatMap(([a, x, y, z]) => [-1, 1].map((sx) => [a, x + Math.cos(a) * sx * vx, y + vy, z - Math.sin(a) * sx * vx])) });
     }
@@ -2083,7 +2093,7 @@ function part_bars_truss(name, def, defs, params, P) {
   const m = mesh(), caps = def.caps !== false, pt = (q) => q.map((v) => P(v));
   if (def.type === "bars") {
     const w = P(def.w), h = P(def.h, w);
-    for (const l of def.lines ?? []) { const v = pt(l); barMesh(m, v.slice(0, 3), v.slice(3, 6), w, h, caps); }
+    for (const l of rowsOf(def.lines) ?? []) { const v = pt(l); barMesh(m, v.slice(0, 3), v.slice(3, 6), w, h, caps); }
     for (const path of def.paths ?? []) {
       const q = path.map(pt);
       q.forEach((a, i) => { if (i + 1 < q.length) barMesh(m, a, q[i + 1], w, h, caps); else if (def.closed) barMesh(m, a, q[0], w, h, caps); });
@@ -2147,7 +2157,9 @@ function part_mesh(name, def, defs, params, P) {
   // A MESH AS GIVEN (2026-12-22): `verts` [x, y, z, x, y, z, ...] and `faces` [a, b, c, ...] (indices, wound outward) --
   // a piece a generator computes whole and no other type draws (the Sydney Opera House's glass walls, hung from the
   // shells' mouths down to the podium or the shell in front). Welded like every mesh; kind prism unless the part says.
-  const v = def.verts, f = def.faces, m = mesh(), ix = [];
+  // `solids` (2026-12-26, arch/solids.js): the same said as what it is made of, each with the places it stands at.
+  const v = def.verts ?? [], f = def.faces ?? [], m = mesh(), ix = [];
+  if (def.solids) addSolids(m, def.solids);
   for (let i = 0; i + 2 < v.length; i += 3) ix.push(m.vert(v[i], v[i + 1], v[i + 2]));
   for (let i = 0; i + 2 < f.length; i += 3) m.tri(ix[f[i]], ix[f[i + 1]], ix[f[i + 2]]);
   return { name, geometry: m.arrays(), instances: def.at ? placements(def, P, params) : [[0, 0, 0, 0]], kind: def.kind ?? "prism",
@@ -2163,7 +2175,7 @@ function part_terrain(name, def, defs, params, P) {
   // the underside flat (`bottom: false` leaves it off: ground that stands on the world's own, never seen from below).
   // Kind prism (the ground's finish rules take it); walked only if it says so.
   const cell = P(def.cell, 5), [ox, oz] = (def.origin ?? [0, 0]).map((v) => P(v)), sc = P(def.scale, 1), base = P(def.base, 0);
-  const H = def.heights.map((row) => (typeof row === "string" ? row.trim().split(/\s+/) : row).map((v) => v === null || v === "-" ? null : Number(v) * sc));
+  const H = heightsOf(def.heights).map((row) => (typeof row === "string" ? row.trim().split(/\s+/) : row).map((v) => v === null || v === "-" ? null : Number(v) * sc));
   const nz = H.length, nx = Math.max(...H.map((r) => r.length));
   const at = (i, j) => H[j]?.[i] ?? null, land = (i, j) => i >= 0 && j >= 0 && i < nx - 1 && j < nz - 1 && [at(i, j), at(i + 1, j), at(i, j + 1), at(i + 1, j + 1)].every((v) => v !== null);
   const m = mesh(), X = (i) => ox + i * cell, Z = (j) => oz + j * cell;

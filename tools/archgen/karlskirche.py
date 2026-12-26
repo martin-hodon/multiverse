@@ -240,3 +240,5 @@ doc = {"name": "Karlskirche",
        "params": {"detail": 4},
        "base": {"height": 0.6, "steps": 2, "stepOut": 0.5, "margin": 3}, "build": build, "parts": parts}
 write_json("assets/architecture/karlskirche.json", doc, indent=2)
+
+import interiors; interiors.apply("karlskirche")   # the inside: walls in storeys, the furniture

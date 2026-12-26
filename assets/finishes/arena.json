@@ -1,15 +1,84 @@
 {
-  "name": "Arena -- Verona, ground and second storey",
-  "building": "architecture/arena",
-  "_about": "The arena at Verona: pink and white Veronese limestone, the seats in the same stone.",
-  "stone": {
-    "color": "#d9b8a0",
-    "accent": "#c9a488",
-    "pat": "ashlar"
+ "name": "Arena -- Verona, ground and second storey",
+ "building": "architecture/arena",
+ "_about": "The arena at Verona: pink and white Veronese limestone, the seats in the same stone.",
+ "stone": {
+  "color": "#d9b8a0",
+  "accent": "#c9a488",
+  "pat": "ashlar"
+ },
+ "rules": [
+  {
+   "parts": [
+    "ambulatory vault",
+    "ambulatory vault II",
+    "vomitorium tunnel",
+    "vomitorium tunnel, level",
+    "upper vomitorium tunnel",
+    "upper vomitorium tunnel, level",
+    "stair tunnel",
+    "stair tunnel, second half"
+   ],
+   "surface": [
+    "wall",
+    "ceiling"
+   ],
+   "pattern": "stone/brick",
+   "palette": [
+    "#a9654a",
+    "#93533b",
+    "#b97a5c",
+    "#d8c3ac"
+   ],
+   "_about": "the vaults and passages in brick and rubble concrete"
   },
-  "rules": [
-    {"parts": "kind:steps", "surface": "floor", "pattern": "stone/ashlar", "palette": "verona"},
-    {"surface": "floor", "pattern": "floors/flagstones", "palette": "verona"},
-    {"surface": "wall", "pattern": "stone/ashlar", "palette": "verona"}
-  ]
+  {
+   "parts": [
+    "podium wall"
+   ],
+   "surface": "wall",
+   "pattern": "stone/marble",
+   "palette": "marble-rose"
+  },
+  {
+   "parts": "kind:steps",
+   "surface": "floor",
+   "pattern": "stone/ashlar",
+   "palette": [
+    "#dccab8",
+    "#cdb7a3",
+    "#e8dac9",
+    "#b79f8b"
+   ],
+   "_about": "the seats, worn pale"
+  },
+  {
+   "parts": "kind:steps",
+   "surface": "wall",
+   "pattern": "stone/ashlar fine",
+   "palette": [
+    "#c79c86",
+    "#b68a74",
+    "#d3ad98",
+    "#9f7663"
+   ]
+  },
+  {
+   "parts": "kind:steps",
+   "surface": "floor",
+   "pattern": "stone/ashlar",
+   "palette": "verona"
+  },
+  {
+   "surface": "floor",
+   "pattern": "floors/flagstones",
+   "palette": "verona"
+  },
+  {
+   "surface": "wall",
+   "pattern": "stone/ashlar",
+   "palette": "verona"
+  }
+ ],
+ "_inside": 4
 }

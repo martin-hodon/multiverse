@@ -343,6 +343,8 @@ for b in BLOCKS:
 CHX, CHZ, CHW, CHL, CHH = -60.0, 44.0, 18.0, 42.0, 25.0
 tall = {"every": 5.2, "width": 3.0, "end": 2.6, "sill": 9.5, "springing": 18.5, "head": {"profile": "semicircular"}}
 parts["chapel"] = {"type": "enclosure", "plan": {"rect": [CHW, CHL]}, "thickness": 1.2, "height": CHH, "interior": True, "glass": False, "openings": tall,
+                   # (its door toward the palace, under the end windows: it had none)
+                   "faces": {"2": [{"h": 9.0, "openings": [{"at": 0, "width": 2.4, "sill": 0, "springing": 3.4, "head": {"profile": "semicircular"}}]}, {"openings": [{"at": s * 4.6, "width": 2.6, "sill": .5, "springing": 9.5, "head": {"profile": "semicircular"}} for s in (-1, 1)]}]},
                    "at": [[CHX, 0, CHZ, 0]], "_about": "the chapel's tall body"}
 parts["chapel roof"] = {"type": "roof", "form": "gable", "width": CHW + .6, "length": CHL + .6, "pitch": 50, "at": [[CHX, CHH, CHZ, 0]], "_about": "its steep slate"}
 # THE ROYAL COURT, its paving and the gilded grille across it; the Marble Court's checker; the two great water parterres on the garden side
@@ -384,3 +386,16 @@ write("finishes", "versailles", {"name": "Palace of Versailles", "building": "ar
                 {"surface": "wall", "side": "in", "pattern": "stone/plaster", "palette": "plaster-white"},
                 {"pattern": "stone/ashlar fine", "palette": "limestone"}]})
 print("versailles:", len(parts), "parts;", len(doors), "doors,", sum(len(v) for v in wins.values()), "windows,", len(mirrors), "mirrors")
+# ENFILADES: the two upper storeys of every block, joined over the ground floor's doors (only the corps and the two wings have
+# stairs, and no door led from them into the arms, the court wings or the ministers' wings)
+import interiors
+from kit import write_json
+_p = os.path.join(ROOT, "assets/architecture/versailles.json"); _d = json.load(open(_p)); _P = _d["parts"]
+for _y, _h in ((5.5, 3.2), (13.3, 2.6)):
+    for _s, _n in ((-1, "north"), (1, "south")):
+        _i, _o = ("1", "3") if _s < 0 else ("3", "1")                                # (toward the middle, away from it)
+        for _a, _fa, _b, _fb, _x, _z in (("corps", "0", f"{_n} arm", "2", 41, -9), ("corps", "0", f"{_n} court wing", "2", 22, -9), (f"{_n} arm", "0", f"{_n} ministers", "2", 41, 33),
+                                         (f"{_n} arm", _i, f"{_n} court wing", _o, 31, 10.9), (f"{_n} wing", _i, f"{_n} arm", _o, 51, 16)):
+            for _k, _f in ((_a, _fa), (_b, _fb)): interiors.doorway(_P, _k, _f, _s * _x, _z, _y, 2.2, _h)
+write_json(_p, _d, indent=1)
+interiors.apply("versailles")   # the Hall of Mirrors' vault and lights, the chapel inside

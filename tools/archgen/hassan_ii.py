@@ -604,3 +604,4 @@ write_json(f"assets/finishes/{NAME}.json", {
         {"parts": [n for n in D.parts if n.startswith(("lotus", "fountain"))], "pattern": "stone/marble", "palette": "travertine", "moss": False, "_about": "the fountains' marble"},
         {"pattern": "stone/ashlar", "palette": "casablanca-stone", "moss": False, "_about": "pale stone and marble"}]})
 print(NAME, "parts", len(D.parts), "index", "added" if index_add(("Architecture", f"architecture/{NAME}"), ("Finishes", f"finishes/{NAME}")) else "unchanged")
+import interiors; interiors.apply("hassan-ii-mosque")   # its carving and lights (interiors.py)

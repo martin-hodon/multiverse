@@ -682,3 +682,4 @@ fin = {"name": "Zwinger, Dresden", "building": "architecture/zwinger",
            {"surface": "wall", "pattern": "stone/ashlar", "palette": "meissen-sandstone", "_about": "the warm Elbe sandstone, ashlar"}]}
 write_json("assets/finishes/zwinger.json", fin, indent=2)
 print(f"zwinger: {len(parts)} parts")
+import interiors; interiors.apply("zwinger")   # inside (interiors.py)

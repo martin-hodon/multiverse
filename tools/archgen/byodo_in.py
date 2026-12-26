@@ -233,3 +233,4 @@ with open(os.path.join(ROOT, "assets", "finishes", "byodo-in.json"), "w") as f:
     json.dump(fin, f, indent=1)
     f.write("\n")
 print("byodo-in:", len(parts), "parts; towers at z", r4(ZT), "wing ends x", r4(XF))
+import interiors; interiors.apply("byodo-in")   # inside (interiors.py)

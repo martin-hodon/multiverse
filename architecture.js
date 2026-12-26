@@ -18,6 +18,7 @@ import { wgslFn, uniform, attribute, positionGeometry, vec3 } from "three/tsl";
 import { SNOW } from "./foliage.js";
 import { registerPatterns, patternOf, sizeOf as patternSize } from "./patterns.js";
 import { PREGEN, pregenOn, pregenMiss, tileKey, groupsKey, wallsKey, recordFor, packGroups, packWalls } from "./pregen.js";   // what build/pregen.py made once (tiles, finished geometry, wall fields)
+import { piecesOf } from "./finishpool.js";   // (a building's finishing shared out over the processors: archReady)
 import { finishPieces, ruleParams, partNames, withUses } from "./arch/finish.js";
 import PAT_PALETTES from "./assets/patterns/palettes.json" with { type: "json" };
 import PAT_SHAPES from "./assets/patterns/shapes.json" with { type: "json" };
@@ -128,7 +129,7 @@ import { assemble, registerSource, docOf, itemOf, itemSplitOf, ovalOf } from "./
 // the VILLAGE (tools/archgen/village.py): its buildings and the furniture that carries their life (beds, seats, work places)
 import { archCurve } from "./arch/profiles.js";   // how far a given arch profile rises over its span; its outline
 import { LIGHT } from "./light.js";
-import { glassMat, archMaterial, placedMaterial, finishTilesOf, finishMaterial, glassFinishMaterial, castLightMaterial, woodMaterial, plainStone } from "./archmat.js";   // how its surfaces are shaded (kept apart: the startup cache files geometry by this file's code)
+import { drawTilesNow, glassMat, archMaterial, placedMaterial, finishTilesOf, finishMaterial, glassFinishMaterial, castLightMaterial, woodMaterial, plainStone } from "./archmat.js";   // how its surfaces are shaded (kept apart: the startup cache files geometry by this file's code)
 export { placedMaterial, finishTilesOf, woodMaterial, plainStone };
 
 
@@ -174,13 +175,13 @@ export const finishRuleSize = (r) => patternSize(patternOf(r.pattern), ruleParam
 // kept and cleaned: no moss on its roofs (the user, 2026-12-20); the windmill is any old mill, mossy as the houses
 const monument = (finish) => /^architecture\/[^/]+$/.test(finish.building ?? "") && finish.building !== "architecture/windmill";
 const hexOf = (c, d) => c === undefined ? d : typeof c === "number" ? c : parseInt(String(c).replace("#", ""), 16);
-function finishMeshes(asm, finish, { side, glassColor = 0x4d5f7a } = {}) {
+function finishMeshes(asm, finish, { side, glassColor = 0x4d5f7a, pieces = null } = {}) {
   // (the pieces pregenerated, if pregen/ has them for exactly this assembly and finish -- they are most of a
   //  building's cost: every surface told inside from outside by rays)
-  const pk = pregenOn() ? groupsKey(asm, finish, finishRuleSize, LIGHT.dir) : null;
+  const pk = !pieces && pregenOn() ? groupsKey(asm, finish, finishRuleSize, LIGHT.dir) : null;
   const cached = pk && PREGEN.groups.get(pk);
   const groups = cached ? cached.map((g) => ({ ...g, rule: g.rule >= 0 ? finish.rules[g.rule] : null }))
-                        : finishPieces(asm, finish, { sizeOf: finishRuleSize, sun: LIGHT.dir, mix: false }).groups;
+                        : pieces ?? finishPieces(asm, finish, { sizeOf: finishRuleSize, sun: LIGHT.dir, mix: false }).groups;
   if (pk && !cached && PREGEN.record) recordFor("groups", pk, packGroups(groups, finish));
   // (the generator notes every tile this building's rules draw with -- a material shared with a building made
   //  earlier never asks for its tile again, and the game fetches a building's tiles by this list)
@@ -665,13 +666,26 @@ export function lifeOf(asm, cx, cz) {   // (exported: the asset viewer reads a b
 }
 // `glass: true` makes the building's GLASS instead -- its windows' panes (the definition's "... glass" parts) in the
 // shared window material; the stone mesh leaves them out. null when it has none.
+// A BUILDING MADE READY for archMesh (`ready`), off the page's thread: its assembly (once), its tiles and its furniture's
+// drawn and its surfaces cut and matched, each over several processors at once (archmat.js drawTilesNow, finishpool.js).
+export async function archReady(name, { params = {}, build = null, finish = null } = {}) {
+  const t0 = performance.now(), took = { assembled: 0 }, timed = (k, p) => p.then((v) => { took[k] = performance.now() - t0; return v; });
+  const asm = archAssembly(name, params, build);
+  took.assembled = performance.now() - t0;
+  const fin = finish && withUses(finish, typeof name === "string" ? docOf(name) : name, { finishes: FINISHES, docOf });
+  const items = [...new Set(asm.parts.filter((p) => p.kind === "item").flatMap((p) => itemOf(p.item).groups.map((g) => g.material)))];
+  const [pieces] = await Promise.all([fin ? timed("surfaces", piecesOf(asm, fin, { sizeOf: finishRuleSize, sun: LIGHT.dir })) : null,
+                                      timed("tiles", drawTilesNow([...(fin?.rules ?? []), ...items.map(({ pattern, palette, params: P }) => ({ pattern, palette, params: P }))], PATTERN_LIBRARY))]);
+  console.info(`${typeof name === "string" ? name : name.name}: ready after ` + Object.entries(took).map(([k, v]) => `${k} ${(v / 1000).toFixed(2)} s`).join(", "));
+  return { asm, pieces };
+}
 export function archMesh(name, { params = {}, build = null, color = 0xd9cdb4, accent = 0xc2b598, pat = "ashlar", side,
-                          colors = null, glass = false, glassColor = 0x4d5f7a, floor = null, finish = null } = {}) {
-  const asm0 = archAssembly(name, params, build);
+                          colors = null, glass = false, glassColor = 0x4d5f7a, floor = null, finish = null, ready = null } = {}) {
+  const asm0 = ready?.asm ?? archAssembly(name, params, build);
   // A FINISHED building is every surface as its rules say, glass and all, in one call (the glass variant is empty) --
   // its components' own finishes used where it says (arch/finish.js withUses: the viewer's finish comes as written)
   if (finish) finish = withUses(finish, typeof name === "string" ? docOf(name) : name, { finishes: FINISHES, docOf });
-  if (finish) return glass ? null : withItems(finishMeshes(asm0, finish, { side, glassColor }), asm0, !!finish.open);   // (open: an open-air site -- finish.open: its surfaces and items snow at any height)
+  if (finish) return glass ? null : withItems(finishMeshes(asm0, finish, { side, glassColor, pieces: ready?.pieces }), asm0, !!finish.open);   // (open: an open-air site -- finish.open: its surfaces and items snow at any height)
   const asm = { ...asm0, parts: asm0.parts.filter((p) => (p.kind === "glass") === glass && p.kind !== "item") };
   if (glass) {
     if (!asm.parts.length) return null;

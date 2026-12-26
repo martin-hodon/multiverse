@@ -1,34 +1,73 @@
 {
-  "name": "Chichen Itza",
-  "building": "architecture/chichen-itza",
-  "_about": "El Castillo: the terraces' taluds and the stairs limestone in rough courses, weathered; the tablero bands, the serpents and the temple dressed stone, so the recessed panels and the mouldings read.",
-  "stone": {
-    "color": "#cfc3a3",
-    "accent": "#b6a888",
-    "pat": "ashlar"
+ "name": "Chichen Itza",
+ "building": "architecture/chichen-itza",
+ "_about": "El Castillo: the terraces' taluds and the stairs limestone in rough courses, weathered; the tablero bands, the serpents and the temple dressed stone, so the recessed panels and the mouldings read.",
+ "stone": {
+  "color": "#cfc3a3",
+  "accent": "#b6a888",
+  "pat": "ashlar"
+ },
+ "rules": [
+  {
+   "parts": [
+    "jaguar throne"
+   ],
+   "color": "#a8321f",
+   "accent": "#7d2416"
   },
-  "rules": [
-    {
-      "surface": "floor",
-      "pattern": "floors/flagstones",
-      "palette": "maya"
-    },
-    {
-      "parts": [
-        "tablero long",
-        "tablero short",
-        "serpent heads",
-        "serpent columns",
-        "temple",
-        "kind:moulding"
-      ],
-      "pattern": "stone/ashlar",
-      "palette": "maya"
-    },
-    {
-      "surface": "wall",
-      "pattern": "stone/rubble",
-      "palette": "maya"
-    }
-  ]
+  {
+   "parts": [
+    "jaguar jade"
+   ],
+   "color": "#5f9a78",
+   "accent": "#dfe6cf"
+  },
+  {
+   "parts": [
+    "chac mool"
+   ],
+   "pattern": "stone/ashlar fine",
+   "palette": "maya"
+  },
+  {
+   "surface": [
+    "wall",
+    "ceiling"
+   ],
+   "within": [
+    -6.05,
+    -6.05,
+    6.05,
+    6.05
+   ],
+   "above": 24.35,
+   "below": 31.2,
+   "pattern": "panels/maya stucco",
+   "align": "above",
+   "_about": "INSIDE: lime stucco over a red dado"
+  },
+  {
+   "surface": "floor",
+   "pattern": "floors/flagstones",
+   "palette": "maya"
+  },
+  {
+   "parts": [
+    "tablero long",
+    "tablero short",
+    "serpent heads",
+    "serpent columns",
+    "temple",
+    "kind:moulding"
+   ],
+   "pattern": "stone/ashlar",
+   "palette": "maya"
+  },
+  {
+   "surface": "wall",
+   "pattern": "stone/rubble",
+   "palette": "maya"
+  }
+ ],
+ "_inside": 4
 }

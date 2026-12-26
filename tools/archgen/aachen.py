@@ -2,7 +2,7 @@
 
 aachen_kit      the frame, vaults over any plan, tracery, pinnacles, OpenStreetMap's outlines      aachen_core     octagon, ambulatory, gallery, dome
 aachen_west     porch, hall, stairs, tower, bridge        aachen_choir   the Gothic choir           aachen_chapels  the five chapels
-aachen_furnish  chandelier, throne, altar, shrines, chairs, statues     aachen_site   squares, houses, cloister     aachen_paint  pictures, colours, files"""
+aachen_furnish  chandelier, throne, altar, shrines, chairs, statues     aachen_site   squares, cloister, baptistery     aachen_paint  pictures, colours, files"""
 import sys; sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from aachen_kit import *
 import aachen_chapels, aachen_choir, aachen_core, aachen_furnish, aachen_paint, aachen_site, aachen_west

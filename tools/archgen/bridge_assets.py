@@ -11,6 +11,7 @@ from kit import r4, Q
 from bridges import *
 from statuary import statue, FACE_PZ, FACE_NZ
 from stairs import top_flight
+from historicism import flight
 
 BRIDGES = {}
 def bridge(fn): BRIDGES[fn.__name__.replace("_", "-")] = fn; return fn
@@ -1229,6 +1230,193 @@ def stari_most():
                "deck's ribbed steps, the bazaar streets.")
     B.view(c=[0, 12, 0], L=90, deck=[-XE - 4, 13.5, 0], deck_to=[0, 22.0, 0], side=[[0, 8, 70], [0, 12, 0]])
     B.write()
+
+
+@bridge
+def anji_bridge():
+    """ANJI BRIDGE, Zhao County, Hebei (Li Chun, 595-605): the oldest open-spandrel stone arch"""
+    B = Bridge("bridges/anji-bridge", "Anji Bridge (\u5b89\u6d4e\u6865)", "605-today", "China", "",
+               mats={"stone": "limestone", "voussoir": "limestone", "paving": "limestone", "carved": {"pattern": "panels/balustrade", "palette": "limestone", "align": "part"},
+                     "water": {"color": "#55705a", "accent": "#4b6450", "pat": "plaster"}},
+               stone_color="#b9b2a0", facts={"length": {"value": 64, "src": "Wikipedia"}, "span": {"value": 37.37, "src": "Wikipedia"}, "rise": {"value": 7.3, "src": "Wikipedia"}, "width": {"value": 9, "src": "Wikipedia"}})
+    SP, RI, R, W, YS, XE, RT = 37.37, 7.3, 27.27, 9.0, 1.2, 32.0, 1.03
+    cy = YS + RI - R
+    f = lambda x: 10.3 - 2.6 * (x / XE) ** 2                                      # (the deck, slightly humped)
+    ext = lambda x: cy + math.sqrt((R + RT) ** 2 - x * x)
+    g = site(B, -92, 92, banks(-XE, XE, f(XE) - .2, slope=.45, margin=60, inset=1.0), 50.0, cell=1.0, wobble=.6, about="the Xiaohe and its banks, the deck reached from the roads at both ends")
+    n = 28; a0 = math.asin(SP / 2 / R)
+    arc = lambda r, a, b, m: [(r * math.sin(a + (b - a) * i / m), cy + r * math.cos(a + (b - a) * i / m)) for i in range(m + 1)]
+    aa = math.asin((SP / 2 + .55) / (R + RT))
+    B.add("great arch", screen(arc(R, -a0, a0, n) + arc(R + RT, aa, -aa, n), W, [at1(0, 0, W / 2)]), "voussoir",
+          "THE GREAT ARCH: 37.37 m across and only 7.3 m high, a flat piece of a 27.27 m circle; twenty-eight thin rings of stone side by side, tied with iron")
+    small = [(10.2, 2.85, .95, 7.75), (14.35, 3.8, 1.75, 6.15)]                   # (inner and outer: from, span, rise, springing)
+    def notch(x0, s, r, y, m=12):
+        c = arch_curve("segmental", s, r, m); return [(x0, ext(x0) - .02), (x0, y)] + [(x0 + s / 2 + u, y + v) for u, v in c[1:-1]] + [(x0 + s, y), (x0 + s, ext(x0 + s) - .02)]
+    right = []; x = 0.0
+    for q in small: right += [(x + (q[0] - x) * i / 5, ext(x + (q[0] - x) * i / 5) - .02) for i in range(5)] + notch(*q); x = q[0] + q[1]
+    xe = SP / 2 + .55
+    right += [(xe, ext(xe) - .02), (xe, -2.5), (XE, -2.5)]
+    under = [(-a, b) for a, b in right[:0:-1]] + right
+    top = [(XE - 2 * XE * i / 40, f(XE - 2 * XE * i / 40) - .25) for i in range(41)]
+    B.add("spandrels", screen(under + top, W, [at1(0, 0, W / 2)], walked=True), "stone",
+          "the spandrels, OPENED BY FOUR SMALL ARCHES, two over each haunch: they lighten the bridge by some 700 tons and let a flood through -- a thousand years before Europe did the same; the abutments")
+    for k, (x0, s, r, y) in enumerate(small):
+        c = arch_curve("segmental", s, r, 12); e = arch_curve("segmental", s + 1.1, r + .45, 12)
+        band = [(x0 + s / 2 + u, y + v) for u, v in c] + [(x0 + s / 2 + u, y + v + .05) for u, v in e[::-1]]
+        for m, sg in enumerate((1, -1)):
+            b2 = band if sg > 0 else [(-u, v) for u, v in band[::-1]]
+            B.add(f"small arch ring {2 * k + m + 1}", screen(b2, .1, [at1(0, 0, W / 2 + .1), at1(0, 0, -W / 2)]), "voussoir")
+    hood = arc(R + RT, -aa, aa, n) + arc(R + RT + .22, aa, -aa, n)
+    B.add("hood course", screen(hood, .16, [at1(0, 0, W / 2 + .16), at1(0, 0, -W / 2)]), "stone", "the thin hood stones over the arch")
+    B.add("keystone beasts", box(.7, .3, .8, [at1(0, YS + RI + .1, s * (W / 2 + .13)) for s in (-1, 1)]), "stone", "the water beast (taotie) on the keystone of each face")
+    xs = [-XE + 2 * XE * i / 40 for i in range(41)]; inn = W - .7
+    B.add("paving", screen([(x, f(x) - .27) for x in xs] + [(x, f(x)) for x in xs[::-1]], inn, [at1(0, 0, inn / 2)], walked=True), "paving")
+    B.add("kerb", screen([(x, f(x) - .27) for x in xs] + [(x, f(x) + .06) for x in xs[::-1]], .55, [at1(0, 0, W / 2 + .12), at1(0, 0, -W / 2 + .43)]), "stone")
+    m = 40; w = 2 * XE / m; zs = (W / 2 - .16, -W / 2 + .16)
+    B.add("balustrade panels", {"type": "sweep", "paths": [[[r4(x), r4(f(x)), z] for x in xs] for z in zs], "profile": rect_profile(.16, .85), "step": 2.0}, "carved", "THE BALUSTRADE: carved slabs (dragons, on the best) between posts like jointed bamboo")
+    ps = [at1(-XE + w * i, f(-XE + w * i) - .02, z) for i in range(m + 1) for z in zs]
+    B.add("balustrade posts", box(.24, .24, 1.15, ps), "stone")
+    B.add("post knobs", {"type": "dome", "radius": .13, "rise": .22, "at": [[q[0], r4(q[1] + 1.15), q[2], 0] for q in ps]}, "stone")
+    B.about = ("ANJI BRIDGE (Zhaozhou Bridge), Zhao County, Hebei (the mason Li Chun, 595-605, under the Sui; x along it): SOURCED -- about 64 m long, 9 m wide, the arch's span 37.37 m, "
+               "rise 7.3 m, radius 27.27 m, twenty-eight parallel rings of limestone joined by iron keys, two small arches in each spandrel. WELL KNOWN: the small arches' "
+               "spans (3.8 and 2.85 m), the arch's 1.03 m depth, the carved balustrade. ESTIMATED: the deck's hump, the banks. NOT BUILT: the slabs' own dragons (a plain carved panel "
+               "stands for them), the wheel and hoof marks shown to visitors.")
+    B.view(c=[0, 6, 0], L=80, deck=[-XE - 4, f(XE) + 1.7, 0], deck_to=[0, f(0) + 1, 0], side=[[6, 5, 48], [0, 5, 0]]); B.write()
+
+
+@bridge
+def ponte_di_rialto():
+    """PONTE DI RIALTO, Venice (Antonio da Ponte, 1588-91): one arch, three stairs, twenty-four shops"""
+    B = Bridge("bridges/ponte-di-rialto", "Ponte di Rialto", "1591-today", "Italy", "",
+               mats={"stone": {"pattern": "stone/ashlar fine", "palette": "istrian-stone"}, "voussoir": {"pattern": "stone/voussoirs", "palette": "istrian-stone"}, "paving": {"pattern": "floors/flagstones", "palette": "marble-grey"},
+                     "rustic": {"pattern": "stone/rusticated", "palette": "istrian-stone"}, "lead": {"pattern": "roofs/sheet metal", "palette": "lead"}, "shutters": {"pattern": "timber/boards", "palette": "walnut"},
+                     "plastered": {"pattern": "stone/plaster", "palette": "plaster-white"}, "water": {"color": "#3d7268", "accent": "#33635a", "pat": "plaster"}, "ground": {"pattern": "floors/flagstones", "palette": "granite"}},
+               stone_color="#ded9cc", facts={"span": {"value": 28, "src": "it.wikipedia"}, "arch height": {"value": 7.5, "src": "it.wikipedia"}, "length": {"value": 48, "src": "it.wikipedia"}, "width": {"value": 22, "src": "it.wikipedia"}, "shops": {"value": 24, "src": "it.wikipedia"}})
+    SP, W, XE, XT, Y0, YT = 28.0, 22.0, 24.0, 3.7, 1.3, 9.1
+    N = 48; ris = (YT - Y0) / N; run = (XE - XT) / N
+    line = lambda x: YT if abs(x) <= XT else max(Y0, YT - (abs(x) - XT) * (YT - Y0) / (XE - XT))
+    g = site(B, -52, 52, [(-52, .3), (-40, Y0), (-SP / 2 - .6, Y0), (-SP / 2 - .2, -2.0), (SP / 2 + .2, -2.0), (SP / 2 + .6, Y0), (40, Y0), (52, .3)], 36.0, cell=.5, wobble=0.0, about="the Grand Canal between its paved quays (the Riva del Vin and the Riva del Ferro)")
+    curve = arch_curve("segmental", SP, 7.4, 28); ys = .1
+    body = [(-XE, -2.5), (-SP / 2, -2.5), (-SP / 2, ys)] + [(u, ys + v) for u, v in curve[1:-1]] + [(SP / 2, ys), (SP / 2, -2.5), (XE, -2.5), (XE, Y0 - .3), (XT, YT - .3), (-XT, YT - .3), (-XE, Y0 - .3)]
+    B.add("bridge", screen(body, W, [at1(0, 0, W / 2)], walked=True), "stone", "THE BRIDGE: a single arch of 28 m, 7.5 m high in the middle so that a galley could pass, on twelve thousand elm piles")
+    ring = [(u, ys + v) for u, v in curve] + [(u * 1.075, ys + v + .95) for u, v in curve[::-1]]
+    B.add("arch ring", screen(ring, .14, [at1(0, 0, W / 2 + .14), at1(0, 0, -W / 2)]), "voussoir")
+    C, SH, L_ = 6.4, 4.5, 3.3                                                     # the lanes: the middle stair, the shops, the outer stairs (6.4 + 2 x 4.5 + 2 x 3.3 = 22)
+    zs = C / 2 + SH / 2; zl = C / 2 + SH + L_ / 2 - .15
+    B.add("crown floor", box(2 * XT + .1, W - .4, .32, [at1(0, YT - .32, 0)], walked=True), "paving", "the platform at the crown, crossing from lane to lane under the portico")
+    for i, s in enumerate((-1, 1)):
+        for j, (z, w) in enumerate(((0, C), (zl, L_ - .3), (-zl, L_ - .3))):
+            B.add(f"stairs {2 * i + 1 + 6 * j}", {**flight((s * XE, z), (-s, 0), w, Y0, YT, run=r4(run), rise=ris), "soffit": .32}, "paving", "THE THREE STAIRS: a broad one between the shops, a narrow one along each balustrade" if i + j == 0 else None)
+    # the shops
+    k = 0; bays = [XT + .35 + 3.2 * (i + .5) for i in range(6)]; H = 3.5; DN = 1.0
+    for x in bays:
+        k += 1; y = line(x); op = {"at": 0, "width": 1.9, "sill": DN + .02, "springing": DN + 2.1, "head": {"profile": "semicircular"}}
+        B.add(f"shops {k}", {"type": "enclosure", "plan": {"rect": [3.2, SH]}, "thickness": .35, "height": r4(H + DN), "glass": False, "openings": [], "faces": {"0": [op], "2": [op]},
+                             "at": [at1(sx * x, y - DN, sz * zs) for sx in (-1, 1) for sz in (-1, 1)]}, "rustic", "THE TWENTY-FOUR SHOPS, six on each side of each ramp, three metres wide, open to the middle stair and to the outer one through rusticated arches" if k == 1 else None)
+        B.add(f"shop floors {k}", box(2.6, SH, .3, [at1(sx * x, y - .28, sz * zs) for sx in (-1, 1) for sz in (-1, 1)], walked=True), "paving")
+        B.add(f"shop counters {k}", box(.5, SH - 1.6, .95, [at1(sx * (x + 1.0), y, sz * zs) for sx in (-1, 1) for sz in (-1, 1)]), "shutters", "a counter in each" if k == 1 else None)
+        B.add(f"shop shelves {k}", box(.3, SH - 1.4, 2.4, [at1(sx * (x - 1.08), y, sz * zs) for sx in (-1, 1) for sz in (-1, 1)]), "shutters")
+        B.add(f"shop pilasters {k}", box(.36, .16, H, [at1(sx * (x + d), y - .02, sz * zs + e * (SH / 2 + .06)) for sx in (-1, 1) for sz in (-1, 1) for d in (-1.4, 1.4) for e in (-1, 1)]), "stone")
+    sl = (YT - Y0) / (XE - XT); xa, xb = XT + .35, XT + .35 + 19.2
+    low = []
+    for x in bays: y = line(x) + H - .02; low += [(x - 1.6, y), (x + 1.6, y)]
+    lid = lambda x: YT - (x - XT) * sl + H + 1.6 * sl
+    fascia = [(a, b) for a, b in low] + [(xb, lid(xb)), (xa, lid(xa))]
+    fl = [(-a, b) for a, b in fascia[::-1]]
+    zf = [sz * zs + e * (SH / 2 - .02) + .18 for sz in (-1, 1) for e in (-1, 1)]
+    B.add("shop fascias", screen(fascia, .36, [at1(0, 0, z) for z in zf]), "stone", "the wall over the shops, its top along the ramp")
+    B.add("shop fascias west", screen(fl, .36, [at1(0, 0, z) for z in zf]), "stone")
+    ends = lambda y_off, x1=xa - .02, x2=xb + .25: [[[r4(s * x1), r4(lid(x1) + y_off), r4(sz * zs)], [r4(s * x2), r4(lid(x2) + y_off), r4(sz * zs)]] for s in (-1, 1) for sz in (-1, 1)]
+    B.add("shop cornices", {"type": "sweep", "paths": ends(-.02), "profile": rect_profile(SH + .75, .3), "step": 30.0}, "stone", "the cornice climbing with the stairs")
+    B.add("shop roofs", {"type": "sweep", "paths": ends(.26), "profile": [[-SH / 2 - .3, 0], [SH / 2 + .3, 0], [0, 1.15]], "step": 30.0}, "lead", "the lead roofs")
+    # the portico at the crown
+    PH = 7.0; xp = 3.95
+    arc = arch_curve("semicircular", 4.4, None, 18); ya = YT + 3.4
+    por = [(-xp, YT - .1), (-2.2, YT - .1), (-2.2, ya)] + [(u, ya + v) for u, v in arc[1:-1]] + [(2.2, ya), (2.2, YT - .1), (xp, YT - .1), (xp, YT + PH), (-xp, YT + PH)]
+    B.add("portico", screen(por, SH, [at1(0, 0, sz * zs + SH / 2) for sz in (-1, 1)]), "rustic", "THE PORTICO at the crown: a great arch in each row, through which the three stairs meet")
+    pr = [(u, ya + v) for u, v in arc] + [(u * 1.24, ya + v * 1.24) for u, v in arc[::-1]]
+    fz = [sz * zs + e for sz in (-1, 1) for e in (SH / 2 + .1, -SH / 2)]
+    B.add("portico arch rings", screen(pr, .1, [at1(0, 0, z) for z in fz]), "voussoir")
+    B.add("portico keystones", box(.6, .26, .95, [at1(0, ya + 2.1, sz * zs + e * (SH / 2 + .08)) for sz in (-1, 1) for e in (-1, 1)]), "stone")
+    B.add("portico pilasters", box(.7, .2, PH - .1, [at1(sx * 3.45, YT - .05, sz * zs + e * (SH / 2 + .07)) for sx in (-1, 1) for sz in (-1, 1) for e in (-1, 1)]), "stone")
+    B.add("portico cornice", box(2 * xp + .9, SH + .9, .45, [at1(0, YT + PH, sz * zs) for sz in (-1, 1)]), "stone")
+    B.add("portico pediments", {"type": "sweep", "paths": [[[0, r4(YT + PH + .43), r4(sz * zs - SH / 2 - .25)], [0, r4(YT + PH + .43), r4(sz * zs + SH / 2 + .25)]] for sz in (-1, 1)], "profile": [[-xp - .2, 0], [xp + .2, 0], [0, 2.0]], "step": 30.0}, "stone")
+    B.add("portico roofs", {"type": "sweep", "paths": [[[0, r4(YT + PH + .46), r4(sz * zs - SH / 2 - .45)], [0, r4(YT + PH + .46), r4(sz * zs + SH / 2 + .45)]] for sz in (-1, 1)], "profile": [[-xp - .45, 0], [-xp - .1, 0], [0, 2.02], [xp + .1, 0], [xp + .45, 0], [0, 2.3]], "step": 30.0}, "lead")
+    # the balustrades over the water, their cornice on consoles
+    yf = lambda x: line(x)
+    railing(B, "balustrade", -XE + .3, XE - .3, 0, [W / 2 - .2, -W / 2 + .2], "balustrade", 1.05, mat="stone", yfn=lambda x: line(x) + .12)
+    knots = [-XE, -XT, XT, XE]
+    B.add("balustrade kerb", {"type": "sweep", "paths": [[[x, r4(line(x) - .3), s * (W / 2 - .08)] for x in knots] for s in (-1, 1)], "profile": rect_profile(.75, .43), "step": 1.0}, "stone", "the cornice under the balustrades")
+    B.add("balustrade dies", box(.5, .5, 1.25, [at1(x, line(x) - .1, s * (W / 2 - .2)) for x in (-XE + .3, -17.4, -10.6, -XT, XT, 10.6, 17.4, XE - .3) for s in (-1, 1)]), "stone")
+    cs = [x for i in range(48) for x in [-XE + .5 + i * (2 * XE - 1) / 47] if line(x) - 1.0 > ys + 0]
+    B.last(["balustrade balusters", "balustrade rail"])
+    B.add("consoles", box(.26, .42, .4, [at1(x, line(x) - .68 - (.09 if abs(x) > XT else 0), s * (W / 2 + .16)) for x in cs for s in (-1, 1)]), "stone")
+    # the reliefs in the spandrels: the Annunciation on the south face, St Mark and St Theodore on the north
+    for i, (x, z, d) in enumerate(((-10.2, 1, dict(kind="man", pose="blessing", wings="raised")), (10.2, 1, dict(kind="woman", pose="prayer")), (-10.2, -1, dict(kind="man", pose="orator", hold={"R": "items/tools/book"})), (10.2, -1, dict(kind="man", pose="stand", hold={"R": "items/weapons/spear"})))):
+        B.D.add(f"relief {i + 1}", statue((x, 3.55 + .35, z * (W / 2 + .3)), style="roman", stone="marble", scale=1.05, seed=1588 + i, face=FACE_PZ if z > 0 else FACE_NZ, **d),
+                "THE ANNUNCIATION (Agostino Rubini) on the south face: Gabriel left, Mary right, the dove at the keystone; St Mark and St Theodore on the north" if i == 0 else None); B.mat[f"relief {i + 1}"] = "stone"
+    B.add("relief corbels", box(1.3, .95, .35, [at1(x, 3.55, z * (W / 2 + .2)) for x in (-10.2, 10.2) for z in (-1, 1)]), "stone")
+    B.add("relief panels", box(1.9, .1, 2.6, [at1(x, 3.7, z * (W / 2 + .04)) for x in (-10.2, 10.2) for z in (-1, 1)]), "plastered")
+    B.add("keystone dove", box(.8, .3, 1.0, [at1(0, ys + 7.3, s * (W / 2 + .1)) for s in (-1, 1)]), "stone")
+    B.about = ("PONTE DI RIALTO, Venice (Antonio da Ponte, 1588-91; x along it, +x west to San Polo and the market, +z south): SOURCED (it.wikipedia) -- one arch of 28 m, 7.5 m high, 48 m long, 22 m wide, "
+               "twenty-four shops, six a side on each ramp, three metres wide; the Annunciation on the south face. WELL KNOWN: the three stairs, the rusticated shop arches under climbing lead roofs, the portico "
+               "with its two great arches and pediments, the balustrades. ESTIMATED: the lanes' widths (6.4 and 3.3 m), the shops' depth and height, the portico's height, the stairs' count (48 a side; the real "
+               "ones broken by landings). The reliefs are figures on corbels. NOT BUILT: the houses at both ends, the shops' shutters and wares.")
+    B.view(c=[0, 6, 0], L=70, deck=[-26, 3.0, 0], deck_to=[0, 11, 0], side=[[8, 5, 48], [0, 7, 0]]); B.write()
+
+
+@bridge
+def ponte_sant_angelo():
+    """PONTE SANT'ANGELO, Rome (Hadrian's Pons Aelius, 134): the way to his mausoleum, Bernini's angels on its parapets"""
+    B = Bridge("bridges/ponte-sant-angelo", "Ponte Sant'Angelo", "134-today", "Italy", "",
+               mats={"stone": {"pattern": "stone/ashlar", "palette": "travertine"}, "voussoir": "travertine", "paving": {"pattern": "floors/sampietrini", "palette": "granite"}, "marble": {"pattern": "stone/marble", "palette": "statuary-white"},
+                     "water": {"color": "#5d6a4a", "accent": "#525f41", "pat": "plaster"}},
+               stone_color="#cfc5ae", facts={"length": {"value": 135, "src": "Wikipedia"}, "completed": {"value": 134, "src": "Wikipedia"}, "angels": {"value": 10, "src": "Wikipedia"}})
+    SPAN, PW, YS, DY, W = 18.39, 7.3, 2.6, 13.4, 10.9
+    ends = (135 - 5 * SPAN - 4 * PW) / 2; X0 = -67.5
+    g = site(B, X0 - 60, -X0 + 60, banks(X0, -X0, DY - .2, slope=2.0, margin=58, inset=ends - 1.0, fall=True), 46.0, cell=1.0, wobble=0.0, about="the Tiber between its embankments (the Lungotevere, 1892)")
+    sp, pm, x1, cr = masonry(B, "bridge", X0, [SPAN] * 5, [PW] * 4, YS, "semicircular", None, W, DY, found=-2.5, ends=ends, g=g, ring=1.15, parapet=0, cutwaters=dict(w=PW - 1.2, nose=3.6, h=3.4, back="round"),
+                             about="THE BRIDGE: five round arches of 18.39 m, the middle three Hadrian's own (134), the outer two of 1892 where his ramps stood")
+    B.add("pier niches", box(2.0, .5, 4.6, [at1(x, YS + 4.4, s * (W / 2 + .1)) for x in pm for s in (-1, 1)]), "stone", "the shallow piers standing up from the cutwaters to the parapet")
+    B.add("string course", box(x1 - X0, .35, .45, [at1(0, DY - .5, s * (W / 2 + .1)) for s in (-1, 1)]), "stone")
+    # the parapet: travertine dies and plinth with iron grilles between, the angels' pedestals over the piers and the crowns
+    zp = W / 2 - .3; stops = sorted([X0 + 3.0, -X0 - 3.0] + [-41.1, -20.55, 0, 20.55, 41.1])
+    B.add("parapet plinth", box(x1 - X0, .55, .35, [at1(0, DY - .02, s * zp) for s in (-1, 1)]), "stone")
+    B.add("pedestals", box(1.5, 1.35, 2.1, [at1(x, DY - .02, s * zp) for x in stops for s in (-1, 1)]), "marble", "THE PEDESTALS, white marble with a grey panel, over each arch")
+    B.add("pedestal cornices", box(1.75, 1.6, .22, [at1(x, DY + 2.06, s * zp) for x in stops for s in (-1, 1)]), "marble")
+    dies, bays, bl = [], [], []
+    for a, b in zip(stops, stops[1:]):
+        n = 4; q = (b - a - 1.5) / n
+        for i in range(1, n): dies.append(a + .75 + q * i)
+        for i in range(n):
+            xa, xb = a + .75 + q * i + (.35 if i else 0), a + .75 + q * (i + 1) - (.35 if i < n - 1 else 0)
+            bays += [[xa, DY + h, s * zp, xb, DY + h, s * zp] for s in (-1, 1) for h in (.42, 1.28)]
+            m = max(2, int((xb - xa) / .28)); xx = [xa + (xb - xa) * j / m for j in range(m + 1)]
+            bl += [[u, DY + .42, s * zp, v, DY + 1.28, s * zp] for u, v in zip(xx, xx[1:]) for s in (-1, 1)] + [[v, DY + .42, s * zp, u, DY + 1.28, s * zp] for u, v in zip(xx, xx[1:]) for s in (-1, 1)]
+    B.add("parapet dies", box(.7, .5, 1.15, [at1(x, DY + .3, s * zp) for x in dies for s in (-1, 1)]), "stone")
+    B.add("parapet coping", box(.85, .62, .14, [at1(x, DY + 1.43, s * zp) for x in dies for s in (-1, 1)]), "stone")
+    B.add("grille rails", bars(bays, .07), "rail", "the iron grilles between, that the water be seen from the bridge (Bernini's wish)"); B.add("grilles", bars(bl, .035), "rail")
+    yt = DY + 2.28; names = [("the Column", "the Scourges"), ("the Crown of Thorns", "the Sudarium"), ("the Garment and Dice", "the Nails"), ("the Cross", "the Superscription"), ("the Sponge", "the Lance")]
+    for s, nm, h, sd in ((-1, "St Peter", "items/tools/book", 1), (1, "St Paul", "items/weapons/sword", 2)):
+        B.D.add(nm, statue((stops[0], yt, -s * zp), kind="man", pose="stand", style="roman", stone="marble", scale=1.5, seed=sd, face=math.pi, hold={"R": h}), f"{nm}, at the city's end of the bridge"); B.mat[nm] = "marble"
+    # (the angels: x from the city; the first of each pair on the walker's left, -z)
+    AX = [stops[1], stops[2], stops[3], stops[4], stops[5]]
+    for i, (pair, x) in enumerate(zip(names, AX)):
+        for s, what in zip((-1, 1), pair):
+            B.D.add(f"angel {what.replace('the ', '')}", statue((x, yt + .35, s * zp), kind="woman", pose=("offering", "contrapposto", "blessing", "prayer")[(i + (s > 0)) % 4], style="roman", stone="marble", scale=1.6, seed=1669 + 2 * i + (s > 0), wings="raised",
+                    face=FACE_NZ if s > 0 else FACE_PZ, **({"hold": {"R": "items/weapons/spear"}} if what == "the Lance" else {})),
+                    f"the angel with {what}" + (" -- BERNINI'S TEN ANGELS (1668-71) carry the instruments of the Passion" if i == 0 and s < 0 else "")); B.mat[f"angel {what.replace('the ', '')}"] = "marble"
+    B.add("angel clouds", {"type": "dome", "radius": .72, "rise": .42, "at": [at1(x, yt - .03, s * zp) for x in AX for s in (-1, 1)]}, "marble", "the clouds they stand on")
+    Z = lambda s, o=0: s * zp + o
+    B.add("instrument column", {"type": "column", "radius": .17, "height": 1.9, "sides": 12, "taper": .85, "at": [at1(AX[0] + .62, yt, Z(-1))]}, "marble", "the instruments, in marble beside each angel: the column")
+    B.add("instrument staves", bars([[AX[3] + .62, yt, Z(-1), AX[3] + .75, yt + 4.0, Z(-1)], [AX[3] + .05, yt + 3.0, Z(-1), AX[3] + 1.4, yt + 2.96, Z(-1)], [AX[4] + .62, yt, Z(-1), AX[4] + .7, yt + 3.9, Z(-1)], [AX[0] + .6, yt, Z(1), AX[0] + .7, yt + 1.7, Z(1)]], .13), "marble", "the cross, the sponge's reed, the scourge")
+    B.add("instrument tablets", box(.75, .08, .5, [at1(AX[3] + .62, yt + 1.9, Z(1))]), "marble", "INRI"); B.add("instrument tablet post", box(.1, .1, 1.95, [at1(AX[3] + .62, yt, Z(1))]), "marble")
+    B.last(["instrument tablets"])
+    B.add("instrument sponge", {"type": "dome", "radius": .17, "rise": .3, "at": [at1(AX[4] + .7, yt + 3.6, Z(-1))]}, "marble")
+    B.about = ("PONTE SANT'ANGELO, Rome (the Pons Aelius of the emperor Hadrian, finished 134; x along it, +x to the Castel Sant'Angelo, -x to the city; +z downstream): SOURCED -- 135 m long, five arches, three of them "
+               "Roman, the outer two rebuilt in 1892; the statues of Peter and Paul (1535) at the city's end, ten angels with the instruments of the Passion to Bernini's design (1668-71). WELL KNOWN: the 18.39 m spans, the angels' order. "
+               "ESTIMATED: the piers (7.3 m), the springing and the deck's height, the width (10.9 m), the parapet's bays. The angels are the figure kit's, their instruments simplified (no crown, nails, garment or sudarium in their hands). NOT BUILT: the inscriptions, the castle (an asset of its own to come).")
+    B.view(c=[0, 8, 0], L=170, deck=[X0 - 3, DY + 1.7, 0], deck_to=[0, DY + 3, 0], side=[[20, 9, 90], [0, 9, 0]]); B.write()
 
 
 if __name__ == "__main__":

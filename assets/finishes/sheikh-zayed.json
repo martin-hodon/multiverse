@@ -1,23 +1,203 @@
 {
-  "name": "Sheikh Zayed Grand Mosque",
-  "building": "architecture/sheikh-zayed",
-  "_about": "The Sheikh Zayed Grand Mosque's surfaces: white marble everywhere, the domes too; gold leaf on every finial; the sahn's floor a floral inlay of coloured marble in the white; the prayer hall's floor one great carpet, wall to wall; marble inlaid with flowers on the hall's lower walls and the portico's piers; the pools' water.",
-  "stone": { "color": "#f3f1ec", "accent": "#e2ded5", "pat": "marble" },
-  "rules": [
-    { "parts": ["finial", "finial ball", "roof dome finials", "main dome finial", "main dome finial ball", "north dome finial", "north dome finial ball",
-                "south dome finial", "south dome finial ball", "entrance dome finial", "entrance dome finial ball", "entrance hall dome finial", "entrance hall dome finial ball"],
-      "pattern": "roofs/gold leaf" },
-    { "parts": ["pools", "east pools"], "color": "#4f9fb5", "accent": "#3f8ca1", "_about": "the reflecting pools' water" },
-    { "parts": "kind:dome", "surface": "roof", "pattern": "stone/marble", "palette": "carrara" },
-    { "parts": "kind:dome", "side": "in", "pattern": "painted/gold mosaic", "_about": "the domes within" },
-    { "surface": "floor", "side": "in", "fit": [-147, -28, -77.9, 28], "pattern": "carpets/medallion", "palette": "carpet-green", "_about": "the prayer hall's carpet, wall to wall: here in three, one under each dome" },
-    { "surface": "floor", "side": "in", "fit": [-147, -83.9, -77.9, -28], "pattern": "carpets/medallion", "palette": "carpet-green" },
-    { "surface": "floor", "side": "in", "fit": [-147, 28, -77.9, 83.9], "pattern": "carpets/medallion", "palette": "carpet-green" },
-    { "surface": "floor", "within": [-55, -75, 55, 75], "pattern": "panels/pietra dura", "palette": "mughal", "scale": 3, "_about": "the sahn: flowers inlaid in white marble" },
-    { "parts": ["prayer hall", "portico", "hall columns"], "surface": "wall", "below": 3.5, "pattern": "panels/pietra dura", "palette": "carrara", "_about": "flowers inlaid in the marble at the foot of the walls and piers" },
-    { "surface": "floor", "side": "in", "pattern": "floors/star and cross", "palette": "marble-bw" },
-    { "surface": "floor", "pattern": "stone/marble", "palette": "carrara" },
-    { "surface": "wall", "pattern": "stone/marble", "palette": "carrara" },
-    { "parts": "hood", "pattern": "stone/marble", "palette": "carrara", "_about": "the entrance iwan's hood (2026-12-01: no rule took them -- finishcheck --bare)" }
-  ]
+ "name": "Sheikh Zayed Grand Mosque",
+ "building": "architecture/sheikh-zayed",
+ "_about": "The Sheikh Zayed Grand Mosque's surfaces: white marble everywhere, the domes too; gold leaf on every finial; the sahn's floor a floral inlay of coloured marble in the white; the prayer hall's floor one great carpet, wall to wall; marble inlaid with flowers on the hall's lower walls and the portico's piers; the pools' water.",
+ "stone": {
+  "color": "#f3f1ec",
+  "accent": "#e2ded5",
+  "pat": "marble"
+ },
+ "rules": [
+  {
+   "parts": [
+    "hall capitals",
+    "main chandelier chain",
+    "main chandelier frame",
+    "north chandelier chain",
+    "north chandelier frame",
+    "south chandelier chain",
+    "south chandelier frame",
+    "mihrab gold"
+   ],
+   "pattern": "roofs/gold leaf",
+   "_about": "INSIDE: gilding"
+  },
+  {
+   "parts": [
+    "main chandelier crystal",
+    "north chandelier crystal",
+    "south chandelier crystal"
+   ],
+   "color": "#e9e3cf",
+   "accent": "#cfd9d6",
+   "pat": "plain"
+  },
+  {
+   "parts": [
+    "main chandelier drops",
+    "north chandelier drops",
+    "south chandelier drops"
+   ],
+   "color": "#a8323a",
+   "accent": "#2f7a55",
+   "pat": "plain"
+  },
+  {
+   "parts": [
+    "hall columns"
+   ],
+   "surface": "wall",
+   "pattern": "panels/zayed column",
+   "_about": "the columns' inlay"
+  },
+  {
+   "parts": [
+    "prayer hall"
+   ],
+   "surface": "wall",
+   "side": "in",
+   "within": [
+    -147.6,
+    -90,
+    -146.4,
+    90
+   ],
+   "above": 3.5,
+   "pattern": "panels/zayed qibla",
+   "_about": "the qibla wall"
+  },
+  {
+   "parts": [
+    "mihrab frame",
+    "minbar",
+    "hall bases"
+   ],
+   "pattern": "stone/marble",
+   "palette": "carrara"
+  },
+  {
+   "parts": [
+    "finial",
+    "finial ball",
+    "roof dome finials",
+    "main dome finial",
+    "main dome finial ball",
+    "north dome finial",
+    "north dome finial ball",
+    "south dome finial",
+    "south dome finial ball",
+    "entrance dome finial",
+    "entrance dome finial ball",
+    "entrance hall dome finial",
+    "entrance hall dome finial ball"
+   ],
+   "pattern": "roofs/gold leaf"
+  },
+  {
+   "parts": [
+    "pools",
+    "east pools"
+   ],
+   "color": "#4f9fb5",
+   "accent": "#3f8ca1",
+   "_about": "the reflecting pools' water"
+  },
+  {
+   "parts": "kind:dome",
+   "surface": "roof",
+   "pattern": "stone/marble",
+   "palette": "carrara"
+  },
+  {
+   "parts": "kind:dome",
+   "side": "in",
+   "pattern": "painted/gold mosaic",
+   "_about": "the domes within"
+  },
+  {
+   "surface": "floor",
+   "side": "in",
+   "fit": [
+    -147,
+    -28,
+    -77.9,
+    28
+   ],
+   "pattern": "carpets/medallion",
+   "palette": "carpet-green",
+   "_about": "the prayer hall's carpet, wall to wall: here in three, one under each dome"
+  },
+  {
+   "surface": "floor",
+   "side": "in",
+   "fit": [
+    -147,
+    -83.9,
+    -77.9,
+    -28
+   ],
+   "pattern": "carpets/medallion",
+   "palette": "carpet-green"
+  },
+  {
+   "surface": "floor",
+   "side": "in",
+   "fit": [
+    -147,
+    28,
+    -77.9,
+    83.9
+   ],
+   "pattern": "carpets/medallion",
+   "palette": "carpet-green"
+  },
+  {
+   "surface": "floor",
+   "within": [
+    -55,
+    -75,
+    55,
+    75
+   ],
+   "pattern": "panels/pietra dura",
+   "palette": "mughal",
+   "scale": 3,
+   "_about": "the sahn: flowers inlaid in white marble"
+  },
+  {
+   "parts": [
+    "prayer hall",
+    "portico",
+    "hall columns"
+   ],
+   "surface": "wall",
+   "below": 3.5,
+   "pattern": "panels/pietra dura",
+   "palette": "carrara",
+   "_about": "flowers inlaid in the marble at the foot of the walls and piers"
+  },
+  {
+   "surface": "floor",
+   "side": "in",
+   "pattern": "floors/star and cross",
+   "palette": "marble-bw"
+  },
+  {
+   "surface": "floor",
+   "pattern": "stone/marble",
+   "palette": "carrara"
+  },
+  {
+   "surface": "wall",
+   "pattern": "stone/marble",
+   "palette": "carrara"
+  },
+  {
+   "parts": "hood",
+   "pattern": "stone/marble",
+   "palette": "carrara",
+   "_about": "the entrance iwan's hood (2026-12-01: no rule took them -- finishcheck --bare)"
+  }
+ ],
+ "_inside": 6
 }

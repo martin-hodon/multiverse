@@ -69,7 +69,7 @@ open(os.path.join(COMP, "triangle-porch.json"), "w").write(json.dumps(TRIANGLE_P
 
 # ================================================================ L3: Regensburg's numbers
 tall = lambda w, sill, spring, lights, **k: {"at": 0, "width": w, "sill": sill, "springing": spring, "head": {"profile": "pointed", "spread": 0.9}, "tracery": lights, **k}
-P = {**NOTRE_DAME, "bays": 9, "bayLen": 8.5, "naveW": 14.0, "aisleW": 8.8, "pierT": 1.6, "aisleT": 1.6,
+P = {**NOTRE_DAME, "vaultY": 32.4, "pierSaints": 1, "bays": 9, "bayLen": 8.5, "naveW": 14.0, "aisleW": 8.8, "pierT": 1.6, "aisleT": 1.6,
      "spring": 7.0, "arcadeH": 17.0, "clearH": 31.85, "frontH": 38.0, "towerW": 12.4, "towerH": 14.0, "roofPitch": 58,
      "towerBays": 1, "crossA": 5, "arm": 0.0, "clerSpring": 3.7, "flyerStages": 1, "portalGables": True,
      # THE THREE CHOIRS: the main choir one bay past the side choirs and closed in five sides of an octagon, its windows
@@ -144,3 +144,4 @@ FINISH = {
             {"side": "in", "pattern": "stone/ashlar", "palette": "limestone", "_about": "the vaults' webs and ribs inside"},
             {"pattern": "stone/ashlar two stones", "palette": "regensburg", "_about": "the rest -- pinnacles, mouldings, spires -- in the same two stones"}]}
 write_json("assets/finishes/regensburg.json", FINISH, indent=2)
+import church; church.finish("regensburg")   # the furnishing's own materials and the vaults', before these

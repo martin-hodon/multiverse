@@ -1,33 +1,237 @@
 {
-  "name": "Maria Laach Abbey",
-  "building": "architecture/maria-laach",
-  "_about": "Maria Laach: walls of buff tuff, the articulation -- lesenes, arched friezes, the openings' orders -- in dark basalt lava; the roofs and helms slate; inside the walls limewashed, the vaults white, a flagstone floor.",
-  "stone": {
-    "color": "#c4b89c",
-    "accent": "#6f6a60",
-    "pat": "ashlar"
+ "name": "Maria Laach Abbey",
+ "building": "architecture/maria-laach",
+ "_about": "Maria Laach: walls of buff tuff, the articulation -- lesenes, arched friezes, the openings' orders -- in dark basalt lava; the roofs and helms slate; inside the walls limewashed, the vaults white, a flagstone floor.",
+ "stone": {
+  "color": "#c4b89c",
+  "accent": "#6f6a60",
+  "pat": "ashlar"
+ },
+ "rules": [
+  {
+   "parts": [
+    "ciborium gilt"
+   ],
+   "pattern": "roofs/gold leaf"
   },
-  "rules": [
-    {"parts": "kind:glass", "opening": "round", "map": "opening", "pattern": "glass/rose chartres", "palette": "chartres"},
-    {"parts": "kind:glass", "opening": "head", "map": "opening", "pattern": "glass/tracery white", "palette": "grisaille"},
-    {"parts": "kind:glass", "opening": "tall", "nth": [3, 0], "map": "opening", "pattern": "glass/grisaille lattice", "palette": "grisaille"},
-    {"parts": "kind:glass", "opening": "tall", "nth": [3, 1], "map": "opening", "turn": 90, "pattern": "glass/saint peter", "palette": "chartres"},
-    {"parts": "kind:glass", "opening": "tall", "nth": [3, 2], "map": "opening", "pattern": "glass/grisaille strap", "palette": "grisaille"},
-    {"parts": "kind:glass", "opening": "short", "nth": [3, 0], "map": "opening", "pattern": "glass/grisaille lattice", "palette": "grisaille"},
-    {"parts": "kind:glass", "opening": "short", "nth": [3, 1], "map": "opening", "pattern": "glass/grisaille strap", "palette": "grisaille"},
-    {"parts": "kind:glass", "opening": "short", "nth": [3, 2], "map": "opening", "pattern": "glass/medallion majesty", "palette": "chartres"},
-    {"parts": "kind:glass", "pattern": "painted/stained glass", "palette": "stained", "_about": "the windows' glass"},
-    {"parts": ["crossing finial", "west tower finial"], "pattern": "roofs/gold leaf"},
-    {"parts": ["kind:roof", "kind:dome"], "surface": "roof", "pattern": "roofs/slate", "palette": "slate"},
-    {"parts": ["kind:vault", "kind:groin"], "pattern": "stone/plaster", "palette": "plaster-white"},
-    {"surface": "floor", "side": "in", "pattern": "floors/flagstones", "palette": "sandstone-grey"},
-    {"surface": "floor", "pattern": "floors/flagstones", "palette": "trachyte"},
-    {"parts": "kind:moulding", "pattern": "stone/ashlar fine", "palette": "trachyte", "_about": "the articulation in dark basalt"},
-    {"parts": "apse/gallery", "pattern": "stone/ashlar fine", "palette": "trachyte", "_about": "and the dwarf gallery's arcade, dark against the wall of its passage"},
-    {"parts": ["west tower", "east towers", "crossing stage", "crossing tower", "south stair tower/belvedere", "north stair tower/belvedere", "south stair tower/belvedere door", "north stair tower/belvedere door"], "pattern": "stone/ashlar", "palette": "sandstone-grey", "_about": "the towers' belfries and the stair towers' belvederes bare tuff inside, never limewashed: the openings' reveals and sills seen from outside are stone"},
-    {"surface": "wall", "side": "in", "above": 3.2, "below": 3.8, "pattern": "ornament/celtic border", "palette": "zellige", "scale": 3, "align": "above", "_about": "a painted band"},
-    {"surface": "wall", "side": "in", "pattern": "stone/plaster", "palette": "plaster-white"},
-    {"surface": "wall", "pattern": "stone/ashlar", "palette": "sandstone-grey"},
-    {"pattern": "stone/ashlar", "palette": "sandstone-grey", "_about": "and whatever else is stone: the sills, the soffits"}
-  ]
+  {
+   "parts": [
+    "ciborium"
+   ],
+   "pattern": "stone/marble",
+   "palette": [
+    "#b9b2a4",
+    "#978f80",
+    "#d0c9ba",
+    "#7c7466"
+   ]
+  },
+  {
+   "parts": [
+    "choir stall oak",
+    "choir stall desk"
+   ],
+   "color": "#5b3d25",
+   "accent": "#3b2616",
+   "pat": "wood"
+  },
+  {
+   "parts": [
+    "apse"
+   ],
+   "surface": "wall",
+   "side": "in",
+   "above": 9.5,
+   "pattern": "painted/gold mosaic",
+   "_about": "the apse's gold mosaic (1911)"
+  },
+  {
+   "parts": [
+    "nave"
+   ],
+   "surface": "wall",
+   "side": "in",
+   "below": 3.2,
+   "pattern": "stone/ashlar fine",
+   "palette": "sandstone-grey",
+   "_about": "the piers' tufa and basalt"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "round",
+   "map": "opening",
+   "pattern": "glass/rose chartres",
+   "palette": "chartres"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "head",
+   "map": "opening",
+   "pattern": "glass/tracery white",
+   "palette": "grisaille"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "tall",
+   "nth": [
+    3,
+    0
+   ],
+   "map": "opening",
+   "pattern": "glass/grisaille lattice",
+   "palette": "grisaille"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "tall",
+   "nth": [
+    3,
+    1
+   ],
+   "map": "opening",
+   "turn": 90,
+   "pattern": "glass/saint peter",
+   "palette": "chartres"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "tall",
+   "nth": [
+    3,
+    2
+   ],
+   "map": "opening",
+   "pattern": "glass/grisaille strap",
+   "palette": "grisaille"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "short",
+   "nth": [
+    3,
+    0
+   ],
+   "map": "opening",
+   "pattern": "glass/grisaille lattice",
+   "palette": "grisaille"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "short",
+   "nth": [
+    3,
+    1
+   ],
+   "map": "opening",
+   "pattern": "glass/grisaille strap",
+   "palette": "grisaille"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "short",
+   "nth": [
+    3,
+    2
+   ],
+   "map": "opening",
+   "pattern": "glass/medallion majesty",
+   "palette": "chartres"
+  },
+  {
+   "parts": "kind:glass",
+   "pattern": "painted/stained glass",
+   "palette": "stained",
+   "_about": "the windows' glass"
+  },
+  {
+   "parts": [
+    "crossing finial",
+    "west tower finial"
+   ],
+   "pattern": "roofs/gold leaf"
+  },
+  {
+   "parts": [
+    "kind:roof",
+    "kind:dome"
+   ],
+   "surface": "roof",
+   "pattern": "roofs/slate",
+   "palette": "slate"
+  },
+  {
+   "parts": [
+    "kind:vault",
+    "kind:groin"
+   ],
+   "pattern": "stone/plaster",
+   "palette": "plaster-white"
+  },
+  {
+   "surface": "floor",
+   "side": "in",
+   "pattern": "floors/flagstones",
+   "palette": "sandstone-grey"
+  },
+  {
+   "surface": "floor",
+   "pattern": "floors/flagstones",
+   "palette": "trachyte"
+  },
+  {
+   "parts": "kind:moulding",
+   "pattern": "stone/ashlar fine",
+   "palette": "trachyte",
+   "_about": "the articulation in dark basalt"
+  },
+  {
+   "parts": "apse/gallery",
+   "pattern": "stone/ashlar fine",
+   "palette": "trachyte",
+   "_about": "and the dwarf gallery's arcade, dark against the wall of its passage"
+  },
+  {
+   "parts": [
+    "west tower",
+    "east towers",
+    "crossing stage",
+    "crossing tower",
+    "south stair tower/belvedere",
+    "north stair tower/belvedere",
+    "south stair tower/belvedere door",
+    "north stair tower/belvedere door"
+   ],
+   "pattern": "stone/ashlar",
+   "palette": "sandstone-grey",
+   "_about": "the towers' belfries and the stair towers' belvederes bare tuff inside, never limewashed: the openings' reveals and sills seen from outside are stone"
+  },
+  {
+   "surface": "wall",
+   "side": "in",
+   "above": 3.2,
+   "below": 3.8,
+   "pattern": "ornament/celtic border",
+   "palette": "zellige",
+   "scale": 3,
+   "align": "above",
+   "_about": "a painted band"
+  },
+  {
+   "surface": "wall",
+   "side": "in",
+   "pattern": "stone/plaster",
+   "palette": "plaster-white"
+  },
+  {
+   "surface": "wall",
+   "pattern": "stone/ashlar",
+   "palette": "sandstone-grey"
+  },
+  {
+   "pattern": "stone/ashlar",
+   "palette": "sandstone-grey",
+   "_about": "and whatever else is stone: the sills, the soffits"
+  }
+ ],
+ "_inside": 5
 }

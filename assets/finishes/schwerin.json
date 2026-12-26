@@ -1,22 +1,178 @@
 {
-  "name": "Schloss Schwerin",
-  "building": "architecture/schwerin",
-  "_about": "Schloss Schwerin: pale sandstone-yellow fronts, the east wing's old red brick and terracotta under its stepped gables, slate tents and mansards, the town dome gilt, the west dome green copper; inside, chequered marble and plaster.",
-  "stone": {"color": "#e0cc9c", "accent": "#b9793f", "pat": "ashlar"},
-  "rules": [
-    {"parts": ["gold tower/cap", "gold lantern/lantern cap", "gold figure"], "pattern": "roofs/gold leaf"},
-    {"parts": ["copper tower/cap", "copper lantern/lantern cap"], "pattern": "roofs/sheet metal", "palette": "copper"},
-    {"parts": ["spike"], "pattern": "roofs/sheet metal", "palette": "lead"},
-    {"parts": ["niche back"], "color": "#3a3128", "accent": "#2c251f", "pat": "ashlar", "_about": "the niches read dark, as they do from the square"},
-    {"surface": "wall", "side": "in", "within": [-8.5, -39.1, 18.5, -31.1], "color": "#7a6a4e", "accent": "#6a5b42", "pat": "ashlar", "_about": "under the loggia"},
-    {"parts": ["great gable"], "pattern": "stone/brick", "palette": "brick"},
-    {"parts": ["ring/outer walls", "ring/outer walls/courses"], "surface": "wall", "side": "out", "within": [16.6, 13.7, 49.3, 54.1], "pattern": "stone/brick", "palette": "brick"},
-    {"parts": ["tent", "lantern cap", "kind:roof", "kind:dome"], "surface": "roof", "pattern": "roofs/slate", "palette": "slate"},
-    {"parts": ["tent"], "pattern": "roofs/slate", "palette": "slate"},
-    {"parts": "kind:moulding", "pattern": "stone/ashlar fine", "palette": "sandstone", "_about": "the mouldings in dressed sandstone, finer than the walling"},
-    {"surface": "floor", "side": "in", "pattern": "floors/checker", "palette": "marble-bw"},
-    {"surface": "floor", "pattern": "floors/flagstones", "palette": "granite"},
-    {"surface": "wall", "side": "in", "pattern": "stone/plaster", "palette": "plaster-white"},
-    {"surface": "wall", "pattern": "stone/ashlar", "palette": "sandstone"}
-  ]
+ "name": "Schloss Schwerin",
+ "building": "architecture/schwerin",
+ "_about": "Schloss Schwerin: pale sandstone-yellow fronts, the east wing's old red brick and terracotta under its stepped gables, slate tents and mansards, the town dome gilt, the west dome green copper; inside, chequered marble and plaster.",
+ "stone": {
+  "color": "#e0cc9c",
+  "accent": "#b9793f",
+  "pat": "ashlar"
+ },
+ "rules": [
+  {
+   "parts": [
+    "ring/outer walls",
+    "ring/court walls"
+   ],
+   "surface": "wall",
+   "side": "in",
+   "pattern": "panels/schwerin state",
+   "align": "part",
+   "above": 5.0,
+   "below": 9.4,
+   "_about": "INSIDE (tools/archgen/interiors.py): the state floor, crimson and gilding"
+  },
+  {
+   "parts": [
+    "ring/outer walls",
+    "ring/court walls",
+    "front top storey",
+    "west top storey",
+    "south top storey"
+   ],
+   "surface": "wall",
+   "side": "in",
+   "pattern": "panels/schwerin room",
+   "align": "part"
+  },
+  {
+   "parts": [
+    "ring/floor 1",
+    "ring/floor 2",
+    "ring/floor 3",
+    "ring/floor 4",
+    "ring/floor 5",
+    "ring/floor 6",
+    "ring/floor 7",
+    "ring/floor 8",
+    "ring/floor 9"
+   ],
+   "surface": "ceiling",
+   "pattern": "panels/schwerin coffers",
+   "_about": "gilt coffered ceilings"
+  },
+  {
+   "surface": "floor",
+   "side": "in",
+   "above": 4.0,
+   "pattern": "timber/basket parquet",
+   "palette": "oak",
+   "_about": "inlaid parquet upstairs"
+  },
+  {
+   "parts": [
+    "gold tower/cap",
+    "gold lantern/lantern cap",
+    "gold figure"
+   ],
+   "pattern": "roofs/gold leaf"
+  },
+  {
+   "parts": [
+    "copper tower/cap",
+    "copper lantern/lantern cap"
+   ],
+   "pattern": "roofs/sheet metal",
+   "palette": "copper"
+  },
+  {
+   "parts": [
+    "spike"
+   ],
+   "pattern": "roofs/sheet metal",
+   "palette": "lead"
+  },
+  {
+   "parts": [
+    "niche back"
+   ],
+   "color": "#3a3128",
+   "accent": "#2c251f",
+   "pat": "ashlar",
+   "_about": "the niches read dark, as they do from the square"
+  },
+  {
+   "surface": "wall",
+   "side": "in",
+   "within": [
+    -8.5,
+    -39.1,
+    18.5,
+    -31.1
+   ],
+   "color": "#7a6a4e",
+   "accent": "#6a5b42",
+   "pat": "ashlar",
+   "_about": "under the loggia"
+  },
+  {
+   "parts": [
+    "great gable"
+   ],
+   "pattern": "stone/brick",
+   "palette": "brick"
+  },
+  {
+   "parts": [
+    "ring/outer walls",
+    "ring/outer walls/courses"
+   ],
+   "surface": "wall",
+   "side": "out",
+   "within": [
+    16.6,
+    13.7,
+    49.3,
+    54.1
+   ],
+   "pattern": "stone/brick",
+   "palette": "brick"
+  },
+  {
+   "parts": [
+    "tent",
+    "lantern cap",
+    "kind:roof",
+    "kind:dome"
+   ],
+   "surface": "roof",
+   "pattern": "roofs/slate",
+   "palette": "slate"
+  },
+  {
+   "parts": [
+    "tent"
+   ],
+   "pattern": "roofs/slate",
+   "palette": "slate"
+  },
+  {
+   "parts": "kind:moulding",
+   "pattern": "stone/ashlar fine",
+   "palette": "sandstone",
+   "_about": "the mouldings in dressed sandstone, finer than the walling"
+  },
+  {
+   "surface": "floor",
+   "side": "in",
+   "pattern": "floors/checker",
+   "palette": "marble-bw"
+  },
+  {
+   "surface": "floor",
+   "pattern": "floors/flagstones",
+   "palette": "granite"
+  },
+  {
+   "surface": "wall",
+   "side": "in",
+   "pattern": "stone/plaster",
+   "palette": "plaster-white"
+  },
+  {
+   "surface": "wall",
+   "pattern": "stone/ashlar",
+   "palette": "sandstone"
+  }
+ ],
+ "_inside": 4
 }

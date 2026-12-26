@@ -317,3 +317,4 @@ GALLERY_APSE = {
   }
 }
 write_json("assets/architecture/components/gallery-apse.json", GALLERY_APSE, indent=2)
+import interiors; interiors.apply("maria-laach")   # inside (interiors.py)

@@ -160,12 +160,13 @@ tiersN = lambda L, k: [{"h": 20.0, "openings": {"pattern": str(k), "width": 3.6,
                                                  "surround": {"head": "pediment", "pediment": "alternate"}}},
                         {"h": G0 + G1 - 20.0, "openings": {"pattern": str(k), "width": 3.0, "gap": r3(L / k - 3.6), "sill": 3.0, "springing": 9.0, "head": {"profile": "semicircular"}}},
                         {"openings": {"pattern": str(k), "width": 2.4, "gap": r3(L / k - 3.0), "sill": 2.2, "springing": 5.0, "head": {"profile": "flat"}}}]
-NARCH = {"at": 0.0, "width": 22.0, "sill": 0, "springing": 21.0, "head": {"profile": "semicircular"}, "glass": False}
+NARCH = {"at": 0.0, "width": 25.0, "sill": 0, "springing": 30.0,   # (as wide and high as the nave's vault: interiors.py)
+         "head": {"profile": "semicircular"}, "glass": False}
 for nm, w, z0, z1, about in (("nave", NW, NZ0, NZ1, "the nave's east block: the nave and its aisles, Maderno's lengthening of Michelangelo's cross"),
                              ("nave chapels", NW2, NZ1, NZ2, "...its west block, wider by the great side chapels")):
     L = z0 - z1
     add(nm, {"type": "enclosure", "plan": {"rect": [w, r3(L)]}, "thickness": 2.4, "height": WT, "tiers": tiersN(L, max(1, round(L / 12))),
-             "faces": {"0": [{"h": G0 + G1, "openings": [NARCH]}, {"openings": []}], "2": [{"h": G0 + G1, "openings": [NARCH]}, {"openings": []}]},
+             "faces": {"0": [{"openings": [NARCH]}], "2": [{"openings": [NARCH]}]},
              "orders": [{"tier": 0, "kind": "corinthian", "span": 2}], "courses": {"skip": [0, 2]}, "interior": True,
              "at": [[0, F, r3((z0 + z1) / 2), 0]], "_about": about})
     add(f"{nm} roof", {"type": "prism", "plan": {"rect": [w, r3(L)]}, "height": 0.6, "flatRoof": True, "at": [[0, r3(F + WT), r3((z0 + z1) / 2), 0]]})
@@ -192,12 +193,13 @@ cross_pts = [(-CA - KO, CB)] + [f(s_, n) for s0, f in SIDES for s_, n in side(s0
 winC = lambda ped: [{"h": 20.0, "openings": [op(0.0, 3.6, 6.0, 8.0, False, surround={"head": "pediment", "pediment": ped})]},
                     {"h": G0 + G1 - 20.0, "openings": [op(0.0, 3.0, 3.0, 7.0, True)]}, {"openings": [op(0.0, 2.6, 2.0, 3.2, False)]}]
 blank = [{"h": 20.0, "openings": []}, {"h": G0 + G1 - 20.0, "openings": []}, {"openings": []}]
-facesC = {"0": [{"h": G0 + G1, "openings": [NARCH]}, {"openings": []}]}
+facesC = {"0": [{"openings": [NARCH]}]}
+for k in range(3): facesC[str(1 + 9 * k + 4)] = [{"openings": [{**NARCH, "width": 36.0, "springing": 25.0}]}]   # (open to its apse: a blank wall stood there)
 for k in range(3):
     for j, ped in ((0, "segmental"), (2, "triangular"), (3, "segmental"), (5, "segmental"), (6, "triangular"), (8, "segmental")):
         facesC[str(1 + 9 * k + j)] = winC(ped)
 add("cross", {"type": "enclosure", "plan": {"points": [[r3(x), r3(z)] for x, z in cross_pts]}, "thickness": 3.0, "height": WT, "tiers": blank,
-              "faces": facesC, "orders": [{"tier": 0, "kind": "corinthian", "span": 2}], "courses": {"skip": [0]}, "interior": True,
+              "faces": facesC, "orders": [{"tier": 0, "kind": "corinthian", "span": 2}], "courses": {"skip": [0, 5, 14, 23]}, "interior": True,
               "at": [[0, F, CZ, 0]], "_about": "Michelangelo's Greek cross round the crossing: its corners standing out, chamfered to the apses; "
                                                "the giant Corinthian order, two rows of windows between its pilasters, the attic"})
 add("cross roof", {"type": "prism", "plan": {"points": [[r3(x), r3(z)] for x, z in cross_pts], "well": {"radius": 20.4, "sides": 32}}, "height": 0.6, "flatRoof": True,
@@ -289,3 +291,4 @@ doc = {"name": "St. Peter's Basilica",
 write_components()                                   # the square's components first (roman_baroque.py)
 write_json("assets/architecture/st-peters.json", doc, indent=2)
 print(len(parts), "parts;", sum(1 for v in parts.values() if v.get("role") == "statue"), "statues")
+import interiors; interiors.apply("st-peters")   # inside (interiors.py)

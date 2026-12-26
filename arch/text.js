@@ -58,7 +58,7 @@ class Reader {
     if (s[0] === '"') return [JSON.parse(s).replace(/\$(\w+)/g, (all, n) => n in this.vars ? this.vars[n] : all)];
     if (s === "yes") return [true]; if (s === "no") return [false]; if (s === "null") return [null];
     if (/^\$\w+$/.test(s)) return [this.shared(s.slice(1))];
-    const m = /^(-?[\d.]+?)\.\.(-?[\d.]+)\/(\d+)$/.exec(s); if (m) { const a = +m[1], b = +m[2], n = +m[3]; return Array.from({ length: n }, (_, i) => r4(a + (b - a) * i / (n - 1))); }
+    const m = /^(-?[\d.]+?)\.\.(-?[\d.]+)\/(\d+)$/.exec(s); if (m) { const a = +m[1], b = +m[2], n = +m[3]; return Array.from({ length: n }, (_, i) => r4(a + (b - a) * (i / (n - 1)))); }
     if (!s.includes("$")) return [s];
     const w = s.replace(/\$(\w+)/g, (_, n) => { const v = this.shared(n); return v < 0 ? `(0${v})` : v; });        // $y+3.2: a sum with a shared number
     return [/^[-\d.+*/() ]+$/.test(w) ? r4(evalExpr(w, {})) : w];

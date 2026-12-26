@@ -1,112 +1,238 @@
 {
-  "name": "Hungarian Parliament",
-  "building": "architecture/parliament",
-  "_about": "The Hungarian Parliament: white limestone (S\u00f3sk\u00fat), the roofs in dark maroon patterned tile -- a lattice of darker glazed lozenges -- the dome the same between dark lead ribs, the lantern, its spire and the turrets' spires dark, their tips copper; inside, Zsolnay-tiled floors and faux marble.",
-  "stone": {
-    "color": "#ece5d3",
-    "accent": "#d6cdb8",
-    "pat": "ashlar"
+ "name": "Hungarian Parliament",
+ "building": "architecture/parliament",
+ "_about": "The Hungarian Parliament: white limestone (S\u00f3sk\u00fat), the roofs in dark maroon patterned tile -- a lattice of darker glazed lozenges -- the dome the same between dark lead ribs, the lantern, its spire and the turrets' spires dark, their tips copper; inside, Zsolnay-tiled floors and faux marble.",
+ "stone": {
+  "color": "#ece5d3",
+  "accent": "#d6cdb8",
+  "pat": "ashlar"
+ },
+ "rules": [
+  {
+   "parts": [
+    "dome hall gilt",
+    "dome hall ribs",
+    "chamber gilt",
+    "holy crown",
+    "stair hall gilt"
+   ],
+   "pattern": "roofs/gold leaf"
   },
-  "rules": [
-    {
-      "parts": "kind:moulding",
-      "pattern": "stone/ashlar fine",
-      "palette": "limestone",
-      "_about": "the courses in the walls' own limestone: relief, not colour"
-    },
-    {
-      "parts": "kind:ribs",
-      "color": "#3f4640",
-      "_about": "the dome's ribs: lead"
-    },
-    {
-      "parts": "river centre loggia back",
-      "color": "#6b645a",
-      "_about": "the loggia's back wall, in its shadow"
-    },
-    {
-      "parts": [
-        "south chamber towers tips",
-        "south end turrets tips",
-        "south land towers tips",
-        "south frontispiece tower tips",
-        "north chamber towers tips",
-        "north end turrets tips",
-        "north land towers tips",
-        "north frontispiece tower tips"
-      ],
-      "pattern": "roofs/sheet metal",
-      "palette": "copper",
-      "_about": "the copper tips of the turrets' spires"
-    },
-    {
-      "parts": [
-        "dome spire",
-        "dome lantern",
-        "south chamber towers spires",
-        "south end turrets spires",
-        "south land towers spires",
-        "south frontispiece tower spires",
-        "north chamber towers spires",
-        "north end turrets spires",
-        "north land towers spires",
-        "north frontispiece tower spires"
-      ],
-      "pattern": "roofs/fish scale",
-      "palette": "slate",
-      "_about": "the dark spires: the turrets', the lantern's"
-    },
-    {
-      "parts": [
-        "dome drum pinnacles",
-        "dome foot pinnacles",
-        "dome buttresses",
-        "south river tower spire",
-        "south river tower stage 2",
-        "south river tower octagon",
-        "north river tower spire",
-        "north river tower stage 2",
-        "north river tower octagon"
-      ],
-      "pattern": "stone/ashlar fine",
-      "palette": "limestone",
-      "_about": "the stone spires and pinnacles: the river towers', the dome's rings"
-    },
-    {
-      "parts": [
-        "kind:roof",
-        "kind:dome"
-      ],
-      "surface": "roof",
-      "pattern": "roofs/patterned tile",
-      "palette": "parliament-tile"
-    },
-    {
-      "parts": "kind:dome",
-      "pattern": "roofs/patterned tile",
-      "palette": "parliament-tile"
-    },
-    {
-      "surface": "floor",
-      "side": "in",
-      "pattern": "floors/octagon and dot",
-      "palette": "marble-rose"
-    },
-    {
-      "surface": "floor",
-      "pattern": "floors/flagstones",
-      "palette": "limestone"
-    },
-    {
-      "surface": "wall",
-      "side": "in",
-      "pattern": "painted/faux marble",
-      "palette": "baroque"
-    },
-    {
-      "surface": "wall",
-      "pattern": "stone/ashlar fine",
-      "palette": "limestone"
-    }
-  ]
+  {
+   "parts": [
+    "stair hall carpet"
+   ],
+   "color": "#8c1f26",
+   "accent": "#c79a45"
+  },
+  {
+   "parts": [
+    "stair hall roof",
+    "land front roof",
+    "land link roof",
+    "river link roof"
+   ],
+   "surface": "ceiling",
+   "pattern": "painted/starry vault"
+  },
+  {
+   "parts": [
+    "dome hall pillars",
+    "crown stand",
+    "stair hall columns"
+   ],
+   "pattern": "stone/marble",
+   "palette": [
+    "#cdb596",
+    "#b0967a",
+    "#e2d0b6",
+    "#8d7158"
+   ]
+  },
+  {
+   "parts": [
+    "chamber desks"
+   ],
+   "color": "#6a4526",
+   "accent": "#402813",
+   "pat": "wood"
+  },
+  {
+   "parts": [
+    "chamber seats"
+   ],
+   "color": "#6e2a28",
+   "accent": "#521d1c",
+   "pat": "plain"
+  },
+  {
+   "parts": [
+    "chamber galleries"
+   ],
+   "pattern": "stone/marble",
+   "palette": [
+    "#8d463c",
+    "#74352f",
+    "#a35a4d",
+    "#d2b7a4"
+   ]
+  },
+  {
+   "parts": [
+    "dome hall",
+    "dome hall roof"
+   ],
+   "surface": "ceiling",
+   "pattern": "panels/parliament stars",
+   "_about": "blue and gold star vault"
+  },
+  {
+   "parts": [
+    "south chamber roof",
+    "north chamber roof"
+   ],
+   "surface": "ceiling",
+   "pattern": "panels/schwerin coffers"
+  },
+  {
+   "parts": [
+    "dome hall"
+   ],
+   "surface": "wall",
+   "side": "in",
+   "pattern": "panels/parliament hall",
+   "align": "part"
+  },
+  {
+   "parts": [
+    "south chamber walls",
+    "north chamber walls"
+   ],
+   "surface": "wall",
+   "side": "in",
+   "pattern": "panels/parliament chamber",
+   "align": "part"
+  },
+  {
+   "parts": [
+    "south river range walls",
+    "south river risalit walls",
+    "south land range walls",
+    "south spine walls",
+    "south cross range walls",
+    "north river range walls",
+    "north river risalit walls",
+    "north land range walls",
+    "north spine walls",
+    "north cross range walls",
+    "south end pavilion walls",
+    "north end pavilion walls"
+   ],
+   "surface": "wall",
+   "side": "in",
+   "pattern": "panels/parliament hall",
+   "align": "part"
+  },
+  {
+   "parts": "kind:moulding",
+   "pattern": "stone/ashlar fine",
+   "palette": "limestone",
+   "_about": "the courses in the walls' own limestone: relief, not colour"
+  },
+  {
+   "parts": "kind:ribs",
+   "color": "#3f4640",
+   "_about": "the dome's ribs: lead"
+  },
+  {
+   "parts": "river centre loggia back",
+   "color": "#6b645a",
+   "_about": "the loggia's back wall, in its shadow"
+  },
+  {
+   "parts": [
+    "south chamber towers tips",
+    "south end turrets tips",
+    "south land towers tips",
+    "south frontispiece tower tips",
+    "north chamber towers tips",
+    "north end turrets tips",
+    "north land towers tips",
+    "north frontispiece tower tips"
+   ],
+   "pattern": "roofs/sheet metal",
+   "palette": "copper",
+   "_about": "the copper tips of the turrets' spires"
+  },
+  {
+   "parts": [
+    "dome spire",
+    "dome lantern",
+    "south chamber towers spires",
+    "south end turrets spires",
+    "south land towers spires",
+    "south frontispiece tower spires",
+    "north chamber towers spires",
+    "north end turrets spires",
+    "north land towers spires",
+    "north frontispiece tower spires"
+   ],
+   "pattern": "roofs/fish scale",
+   "palette": "slate",
+   "_about": "the dark spires: the turrets', the lantern's"
+  },
+  {
+   "parts": [
+    "dome drum pinnacles",
+    "dome foot pinnacles",
+    "dome buttresses",
+    "south river tower spire",
+    "south river tower stage 2",
+    "south river tower octagon",
+    "north river tower spire",
+    "north river tower stage 2",
+    "north river tower octagon"
+   ],
+   "pattern": "stone/ashlar fine",
+   "palette": "limestone",
+   "_about": "the stone spires and pinnacles: the river towers', the dome's rings"
+  },
+  {
+   "parts": [
+    "kind:roof",
+    "kind:dome"
+   ],
+   "surface": "roof",
+   "pattern": "roofs/patterned tile",
+   "palette": "parliament-tile"
+  },
+  {
+   "parts": "kind:dome",
+   "pattern": "roofs/patterned tile",
+   "palette": "parliament-tile"
+  },
+  {
+   "surface": "floor",
+   "side": "in",
+   "pattern": "floors/octagon and dot",
+   "palette": "marble-rose"
+  },
+  {
+   "surface": "floor",
+   "pattern": "floors/flagstones",
+   "palette": "limestone"
+  },
+  {
+   "surface": "wall",
+   "side": "in",
+   "pattern": "painted/faux marble",
+   "palette": "baroque"
+  },
+  {
+   "surface": "wall",
+   "pattern": "stone/ashlar fine",
+   "palette": "limestone"
+  }
+ ],
+ "_inside": 12
 }

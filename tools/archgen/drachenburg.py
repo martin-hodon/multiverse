@@ -396,3 +396,4 @@ write_json("assets/finishes/drachenburg.json", fin, indent=2)
 if __name__ == "__main__":
     write_components()
     print("drachenburg:", len(parts), "parts")
+    import interiors; interiors.apply("drachenburg")   # inside (interiors.py)

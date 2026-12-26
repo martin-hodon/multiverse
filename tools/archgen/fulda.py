@@ -209,3 +209,4 @@ FINISH = {
     ]}
 write_json("assets/finishes/fulda.json", FINISH, indent=2)
 print(len(parts), "parts")
+import interiors; interiors.apply("fulda")   # inside (interiors.py)

@@ -201,7 +201,7 @@ door_aedicula(D, "great door", 0.0, FL, 0.0, DW, MF + DH - FL, pil=.55, depth=.4
 
 # ---------------------------------------------------------------- THE LOWER ORDER
 cols1 = [[s * x, FL, CZ, 0] for x in XS for s in (-1, 1)]
-A("portico", {"type": "colonnade", "order": "corinthian", "count": 1, "spacing": 1, "columnR": C1R, "height": C1H, "taper": .88, "at": cols1},
+A("portico", {"type": "colonnade", "order": "corinthian", "carved": False, "count": 1, "spacing": 1, "columnR": C1R, "height": C1H, "taper": .88, "at": cols1},
   about="the PORTICO: six Corinthian columns 12.5 m high -- the middle two free, the next at the vestibule's end walls, the end ones before the outer bays")
 floral_capital(D, "portico capital", cols1, C1R, C1H, about="the floral capitals: two rows of acanthus, volutes at the corners")
 A("architrave", box(-HW, HW, Y1, Y1 + AR, CZ - 0.9, CZ + 0.75), about="the lower entablature: the architrave over all six columns...")
@@ -243,7 +243,7 @@ for s, nm in ((1, "east"), (-1, "west")):
     hp, htop = pediment(D, f"half pediment {nm}", *o(PEX, HW + 0.25), Y4, 0.0, PZ + 0.9, pitch=22.0, half="left" if s > 0 else "right",
                         frame=(.45, .4), about="the HALF PEDIMENT over the pavilion, rising toward the tholos: the broken pediment" if s > 0 else None)
 cols2 = [[s * x, Y3, z, 0] for x, z in ((PXO, PZ), (PXI, PZ), (PXI, 0.55)) for s in (-1, 1)]
-A("pavilion columns", {"type": "colonnade", "order": "corinthian", "count": 1, "spacing": 1, "columnR": C2R, "height": C2H, "taper": .88, "at": cols2},
+A("pavilion columns", {"type": "colonnade", "order": "corinthian", "carved": False, "count": 1, "spacing": 1, "columnR": C2R, "height": C2H, "taper": .88, "at": cols2},
   about="the PAVILIONS' columns: two at the front, one at the inner corner")
 floral_capital(D, "pavilion capital", cols2, C2R, C2H, arc=120)
 ytop = tholos(D, "tholos", 0.0, Y3, TZ, TR, C2R, C2H, (2.0, .4), 2.6, (-105, -67.5, -22.5, 22.5, 67.5, 105), urn=3.2, knob=1.2, cella=1.9,

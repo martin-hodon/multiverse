@@ -4,13 +4,15 @@
 //     node build/supportcheck.mjs                  # every landmark (not components/, village/, dwellings/)
 //     node build/supportcheck.mjs golden-temple    # those whose path holds one of these
 //     ALL=1 node build/supportcheck.mjs            # components, village and dwellings too
+//     DETAIL=2 node build/supportcheck.mjs pantheon   # at another detail: 2 gives columns as plain drums of the same heights and reach
+//                                                  (arch/capital.js), many times faster where there are many carved capitals
 import { load, archNames, argWords } from "./nodeenv.mjs";
 const { archAssembly } = await load("architecture.js"), { floating } = await load("arch/check.js");
 const which = argWords();
 let n = 0, bad = 0, found = 0;
 for (const b of archNames({ which })) {
   if (!process.env.ALL && !which.length && /^(components|village|dwellings|elements|furniture|harbour)\//.test(b)) continue;
-  let A; try { A = archAssembly(b, {}); } catch { continue; }
+  let A; try { A = archAssembly(b, process.env.DETAIL ? { detail: +process.env.DETAIL } : {}); } catch (e) { console.log(`${b}: NOT CHECKED, it does not assemble: ${e.message}`); continue; }
   if (!A?.parts?.length) continue;
   n++;
   const t = Date.now(), f = floating(A);

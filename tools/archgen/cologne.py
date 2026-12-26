@@ -5,7 +5,7 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from notre_dame import gothic, NOTRE_DAME
-P = {**NOTRE_DAME, "bays": 11, "bayLen": 7.6, "naveW": 14.0, "aisleW": 12.0, "pierT": 1.6, "aisleT": 1.6,
+P = {**NOTRE_DAME, "vaultY": 37.0, "pierSaints": 1, "bays": 11, "bayLen": 7.6, "naveW": 14.0, "aisleW": 12.0, "pierT": 1.6, "aisleT": 1.6,
      "spring": 9.0, "arcadeH": 21.0, "clearH": 31.0, "frontH": 55.0, "towerW": 19.5, "towerH": 45.0, "roofPitch": 55,
      "towerBays": 2, "crossA": 5, "clerSpring": 6.0, "flyerStages": 2, "portalGables": True,
      "pinnacleKinds": [{"sides": 8, "h": 2.6, "s": 4.6, "gablets": 0.55, "crockets": 3, "attendants": 0.25}, {"h": 2.2, "s": 4.0, "gablets": 0.5, "crockets": 2}, {"h": 2.5, "s": 3.4, "gablets": 0.6, "crockets": 3, "attendants": 0.3}],

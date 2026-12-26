@@ -89,10 +89,10 @@ for sx, nm in ((1, "senate"), (-1, "house")):
 
 # ---- the rotunda: its wall from the principal floor up through the roof, where the skirt and the drum go on with it
 RR, DT = 14.6, 1.8
-add("rotunda", {"type": "ring", "count": 16, "rOuter": RR + DT, "rInner": RR, "height": R3(ST[1] + ST[2] + 0.4), "y": R3(Y1), "turn": 0.5,
-                "every": 4, "only": 4, "opening": {"width": 3.0, "sill": 0, "springing": 4.6, "head": {"profile": "semicircular"}},
-                "place": [[0, 0, 0, 0]], "_about": "the rotunda's wall, 96 ft across, four doors into it"})
-add("rotunda interior", {"type": "interior", "of": ["rotunda"], "plan": {"sides": 36, "radius": RR + DT / 2}, "height": R3(ST[1] + ST[2] + 0.4),
+ROT = {"type": "ring", "count": 16, "rOuter": RR + DT, "rInner": RR, "height": R3(ST[1] + ST[2] + 0.4), "y": R3(Y1), "turn": 0.5, "every": 4, "place": [[0, 0, 0, 0]]}
+add("rotunda", {**ROT, "solid": True, "_about": "the rotunda's wall, 96 ft across"})
+add("rotunda doors", {**ROT, "only": "every", "opening": {"width": 3.0, "sill": 0, "springing": 4.6, "head": {"profile": "semicircular"}}, "_about": "...and its four doors (these four bays were left out of the wall, and all the others had arches)"})
+add("rotunda interior", {"type": "interior", "of": ["rotunda", "rotunda doors"], "plan": {"sides": 36, "radius": RR + DT / 2}, "height": R3(ST[1] + ST[2] + 0.4),
                          "at": [[0, R3(Y1), 0, 0]], "_about": "the rotunda's space up to the drum"})
 
 # ---- the dome. The tholos's height is the one number left free: it is what sets Freedom's crest 87.8 m over the plaza
@@ -124,3 +124,13 @@ doc = {"name": "United States Capitol",
 write_json("assets/architecture/us-capitol.json", doc, indent=2)
 print("statue at", R3(FOOT), "scale", R3(scale), "| deck", R3(D["deck"]), "spring", R3(D["spring"]), "crown", R3(D["crown"]),
       "tholos", R3(D["tholos"]), "lanternH", R3(LH), "| parts", len(parts))
+# FROM BLOCK TO BLOCK: the connectors had no door at either end, the west front none upstairs; and the front doors were glazed
+import interiors
+_p = os.path.join(ROOT, "assets/architecture/us-capitol.json"); _d = json.load(open(_p)); _P = _d["parts"]
+for _y in (0, 6.5):                                                                  # (over the shells' foot at 6)
+    for _s, _n in ((1, "senate"), (-1, "house")):
+        _i, _o = ("3", "1") if _s > 0 else ("1", "3")
+        for _k, _f, _x in (("central block", _o, 42), (f"{_n} connector", _i, 42), (f"{_n} connector", _o, 61), (f"{_n} extension", _i, 61)): interiors.doorway(_P, _k, _f, _s * _x, 2, _y, 2.4, 3.2)
+    for _k, _f in (("central block", "2"), ("west projection", "0")): interiors.doorway(_P, _k, _f, 0, -22, _y, 2.4, 2.8, "semicircular")
+interiors.unpaned(_P); write_json(_p, _d, indent=2)
+interiors.apply("us-capitol")   # inside (interiors.py)

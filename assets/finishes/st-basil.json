@@ -1,42 +1,229 @@
 {
-  "name": "St Basil's Cathedral",
-  "building": "architecture/st-basil",
-  "_about": "St Basil's: red brick with white stone trim, the walls inside painted with vines and flowers, and no two onions alike -- spirals, diamonds, stripes, chevrons and scales, each in its own colours, the lanterns gilt; the Kremlin in the same red brick, its tents in green glazed tiles, the Spasskaya's star ruby, the mausoleum red granite.",
-  "stone": {
-    "color": "#a9442f",
-    "accent": "#e6ddd0",
-    "pat": "brick"
+ "name": "St Basil's Cathedral",
+ "building": "architecture/st-basil",
+ "_about": "St Basil's: red brick with white stone trim, the walls inside painted with vines and flowers, and no two onions alike -- spirals, diamonds, stripes, chevrons and scales, each in its own colours, the lanterns gilt; the Kremlin in the same red brick, its tents in green glazed tiles, the Spasskaya's star ruby, the mausoleum red granite.",
+ "stone": {
+  "color": "#a9442f",
+  "accent": "#e6ddd0",
+  "pat": "brick"
+ },
+ "rules": [
+  {
+   "parts": [
+    "minin pedestal"
+   ],
+   "pattern": "stone/granite",
+   "palette": "granite-rose"
   },
-  "rules": [
-    {"parts": "kind:ribs", "color": "#f0d58a"},
-    {"parts": "kokoshniki", "color": "#e8e0d0", "accent": "#a9442f", "pat": "ashlar"},
-    {"parts": "drum", "color": "#e6ddd0", "accent": "#a9442f", "pat": "ornament"},
-    {"parts": "central tower/cap", "color": "#a9442f", "accent": "#e8e0d0", "pat": "ornament", "_about": "the tent: red with a net of white diamonds, its tiles picked out"},
-    {"parts": ["central bands", "north bands", "east bands", "south bands", "west bands", "northeast bands", "southeast bands", "southwest bands", "northwest bands"], "color": "#e8e0d0", "accent": "#d6cbb8", "pat": "ashlar"},
-    {"parts": ["central kokoshniki 2", "central kokoshniki 3", "north kokoshniki 2", "east kokoshniki 2", "south kokoshniki 2", "west kokoshniki 2"], "color": "#e8e0d0", "accent": "#a9442f", "pat": "ashlar"},
-    {"parts": "gallery roof", "pattern": "roofs/fish scale", "palette": "glazed-green"},
-    {"parts": ["northwest porch tent", "northeast porch tent"], "pattern": "roofs/fish scale", "palette": "glazed-green"},
-    {"parts": "finial", "pattern": "roofs/gold leaf", "_about": "the crosses, gilt"},
-    {"parts": ["central lantern/cap", "belfry onion/cap"], "pattern": "roofs/gold leaf"},
-    {"parts": "north chapel/cap", "pattern": "roofs/onion spiral", "palette": "st-basil"},
-    {"parts": "east chapel/cap", "pattern": "roofs/onion diamonds", "palette": "onion-blue"},
-    {"parts": "south chapel/cap", "pattern": "roofs/onion spiral", "palette": "onion-gold"},
-    {"parts": "west chapel/cap", "pattern": "roofs/onion stripes", "palette": "onion-green"},
-    {"parts": "northeast chapel/cap", "pattern": "roofs/onion diamonds", "palette": "onion-teal"},
-    {"parts": "southeast chapel/cap", "pattern": "roofs/onion spiral", "palette": "onion-red"},
-    {"parts": "southwest chapel/cap", "pattern": "roofs/glazed chevrons", "palette": "st-basil"},
-    {"parts": "northwest chapel/cap", "pattern": "roofs/onion stripes", "palette": "onion-gold"},
-    {"parts": "belfry/cap", "pattern": "roofs/fish scale", "palette": "glazed-green"},
-    {"parts": "spasskaya tent/finial", "color": "#b3122e", "_about": "the Spasskaya's ruby star"},
-    {"parts": ["tent/finial"], "pattern": "roofs/gold leaf", "_about": "the towers' gilt weathervanes"},
-    {"parts": ["tent/spire", "spasskaya tent/spire", "spasskaya tent/ribs"], "pattern": "roofs/fish scale", "palette": "glazed-green", "_about": "the Kremlin towers' tents in green glazed tiles"},
-    {"parts": ["corner pinnacles"], "color": "#e6ddd0", "accent": "#a9442f", "pat": "ashlar", "_about": "the white-stone pinnacles of Galloway's tiers"},
-    {"parts": ["mausoleum", "mausoleum step 2", "mausoleum step 3", "mausoleum step 4", "mausoleum colonnade", "mausoleum top", "mausoleum tribunes"],
-     "pattern": "stone/granite", "palette": "granite-red", "_about": "the mausoleum's red granite"},
-    {"parts": ["lobnoye mesto", "lobnoye mesto stair"], "pattern": "stone/ashlar", "palette": "limestone", "_about": "the Lobnoye Mesto's white stone"},
-    {"surface": "floor", "pattern": "floors/basketweave", "palette": "brick"},
-    {"surface": "wall", "side": "in", "pattern": "painted/russian floral", "palette": "russian"},
-    {"surface": "wall", "pattern": "stone/brick", "palette": "brick"},
-    {"parts": ["corner pinnacles/spire"], "color": "#e6ddd0", "accent": "#a9442f", "pat": "ashlar", "_about": "the corner pinnacles' own spires, as the pinnacles (a nested part's names skip its middle: `corner pinnacles` does not take them) (2026-12-01: finishcheck --bare)"}
-  ]
+  {
+   "parts": [
+    "minin relief"
+   ],
+   "color": "#5a4a33",
+   "accent": "#7a6238",
+   "pat": "metal"
+  },
+  {
+   "parts": "kind:ribs",
+   "color": "#f0d58a"
+  },
+  {
+   "parts": "kokoshniki",
+   "color": "#e8e0d0",
+   "accent": "#a9442f",
+   "pat": "ashlar"
+  },
+  {
+   "parts": "drum",
+   "color": "#e6ddd0",
+   "accent": "#a9442f",
+   "pat": "ornament"
+  },
+  {
+   "parts": "central tower/cap",
+   "color": "#a9442f",
+   "accent": "#e8e0d0",
+   "pat": "ornament",
+   "_about": "the tent: red with a net of white diamonds, its tiles picked out"
+  },
+  {
+   "parts": [
+    "central bands",
+    "north bands",
+    "east bands",
+    "south bands",
+    "west bands",
+    "northeast bands",
+    "southeast bands",
+    "southwest bands",
+    "northwest bands"
+   ],
+   "color": "#e8e0d0",
+   "accent": "#d6cbb8",
+   "pat": "ashlar"
+  },
+  {
+   "parts": [
+    "central kokoshniki 2",
+    "central kokoshniki 3",
+    "north kokoshniki 2",
+    "east kokoshniki 2",
+    "south kokoshniki 2",
+    "west kokoshniki 2"
+   ],
+   "color": "#e8e0d0",
+   "accent": "#a9442f",
+   "pat": "ashlar"
+  },
+  {
+   "parts": "gallery roof",
+   "pattern": "roofs/fish scale",
+   "palette": "glazed-green"
+  },
+  {
+   "parts": [
+    "northwest porch tent",
+    "northeast porch tent"
+   ],
+   "pattern": "roofs/fish scale",
+   "palette": "glazed-green"
+  },
+  {
+   "parts": "finial",
+   "pattern": "roofs/gold leaf",
+   "_about": "the crosses, gilt"
+  },
+  {
+   "parts": [
+    "central lantern/cap",
+    "belfry onion/cap"
+   ],
+   "pattern": "roofs/gold leaf"
+  },
+  {
+   "parts": "north chapel/cap",
+   "pattern": "roofs/onion spiral",
+   "palette": "st-basil"
+  },
+  {
+   "parts": "east chapel/cap",
+   "pattern": "roofs/onion diamonds",
+   "palette": "onion-blue"
+  },
+  {
+   "parts": "south chapel/cap",
+   "pattern": "roofs/onion spiral",
+   "palette": "onion-gold"
+  },
+  {
+   "parts": "west chapel/cap",
+   "pattern": "roofs/onion stripes",
+   "palette": "onion-green"
+  },
+  {
+   "parts": "northeast chapel/cap",
+   "pattern": "roofs/onion diamonds",
+   "palette": "onion-teal"
+  },
+  {
+   "parts": "southeast chapel/cap",
+   "pattern": "roofs/onion spiral",
+   "palette": "onion-red"
+  },
+  {
+   "parts": "southwest chapel/cap",
+   "pattern": "roofs/glazed chevrons",
+   "palette": "st-basil"
+  },
+  {
+   "parts": "northwest chapel/cap",
+   "pattern": "roofs/onion stripes",
+   "palette": "onion-gold"
+  },
+  {
+   "parts": "belfry/cap",
+   "pattern": "roofs/fish scale",
+   "palette": "glazed-green"
+  },
+  {
+   "parts": "spasskaya tent/finial",
+   "color": "#b3122e",
+   "_about": "the Spasskaya's ruby star"
+  },
+  {
+   "parts": [
+    "tent/finial"
+   ],
+   "pattern": "roofs/gold leaf",
+   "_about": "the towers' gilt weathervanes"
+  },
+  {
+   "parts": [
+    "tent/spire",
+    "spasskaya tent/spire",
+    "spasskaya tent/ribs"
+   ],
+   "pattern": "roofs/fish scale",
+   "palette": "glazed-green",
+   "_about": "the Kremlin towers' tents in green glazed tiles"
+  },
+  {
+   "parts": [
+    "corner pinnacles"
+   ],
+   "color": "#e6ddd0",
+   "accent": "#a9442f",
+   "pat": "ashlar",
+   "_about": "the white-stone pinnacles of Galloway's tiers"
+  },
+  {
+   "parts": [
+    "mausoleum",
+    "mausoleum step 2",
+    "mausoleum step 3",
+    "mausoleum step 4",
+    "mausoleum colonnade",
+    "mausoleum top",
+    "mausoleum tribunes"
+   ],
+   "pattern": "stone/granite",
+   "palette": "granite-red",
+   "_about": "the mausoleum's red granite"
+  },
+  {
+   "parts": [
+    "lobnoye mesto",
+    "lobnoye mesto stair"
+   ],
+   "pattern": "stone/ashlar",
+   "palette": "limestone",
+   "_about": "the Lobnoye Mesto's white stone"
+  },
+  {
+   "surface": "floor",
+   "pattern": "floors/basketweave",
+   "palette": "brick"
+  },
+  {
+   "surface": "wall",
+   "side": "in",
+   "pattern": "painted/russian floral",
+   "palette": "russian"
+  },
+  {
+   "surface": "wall",
+   "pattern": "stone/brick",
+   "palette": "brick"
+  },
+  {
+   "parts": [
+    "corner pinnacles/spire"
+   ],
+   "color": "#e6ddd0",
+   "accent": "#a9442f",
+   "pat": "ashlar",
+   "_about": "the corner pinnacles' own spires, as the pinnacles (a nested part's names skip its middle: `corner pinnacles` does not take them) (2026-12-01: finishcheck --bare)"
+  }
+ ],
+ "_inside": 2
 }

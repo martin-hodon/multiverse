@@ -407,3 +407,4 @@ doc = {"name": "Sultan Qaboos Grand Mosque",
        "params": {"detail": 4}, "railing": {"type": "stone"},
        "build": build, "parts": parts}
 write(os.path.join(ROOT, "assets/architecture/sultan-qaboos.json"), doc)
+import interiors; interiors.apply("sultan-qaboos")   # its carving and lights (interiors.py)

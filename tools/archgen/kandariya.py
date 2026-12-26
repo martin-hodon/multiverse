@@ -193,3 +193,4 @@ doc = {"name": "Kandariya Mahadeva Temple",
        "build": build, "parts": parts}
 write_json("assets/architecture/kandariya.json", doc, indent=2)
 print(len(build), "parts")
+import interiors; interiors.apply("kandariya")   # inside (interiors.py)

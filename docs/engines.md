@@ -2050,6 +2050,11 @@ from a person (centaur, sphinx...) and statues are not marked; the instanced dra
 with `"sculpt": false`. `"sculpt": false` on a
 definition opts it out, and `?sculpt=0` draws everything the old way for comparison.
 
+**In the asset viewer** (2026-12-26) a body is built on several processors: `globalThis.BODY_HELPERS` (assets.html; `?bodyhelpers=N`)
+threads share the reading of the field, the patterns and the details (bodymesh.js `shapeSteps`, `dressSteps`: generators that ask for
+JOBS; `fieldJob` does one), the same numbers whoever does them. A QUICK LOOK on a grid twice as coarse is drawn first (bodies.js QUICK),
+and the neighbours in the list are built behind the one shown (assets.html `ahead`). The game has none of this: one worker, for its memory.
+After a change to sculpt.js or bodymesh.js the shapes must stay the same to the bit, or every kept body is built again.
 **Building** happens in module workers (bodyworker.js, up to 4) and is cached in IndexedDB under the body's hash and
 the mesher's source hash, so a change to either rebuilds (`?bodycache=0` skips the cache). An animal is not drawn
 until its mesh arrives: about 1-1.5 s per species on a worker (0.7-5 s; the longest are the long-necked birds and

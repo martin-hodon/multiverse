@@ -210,3 +210,4 @@ def main():
 if __name__ == "__main__":
   orders()
   main()
+  import interiors; interiors.apply("hephaestus"); interiors.apply("didyma")   # the altar, the paint (interiors.py)

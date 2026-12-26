@@ -1,34 +1,339 @@
 {
-  "name": "Cologne Cathedral",
-  "building": "architecture/cologne",
-  "_about": "Cologne Cathedral: dark trachyte and sandstone, the roofs in slate, the spires in stone; stained glass; inside, pale stone and a chequered floor.",
-  "stone": {
-    "color": "#6f6a60",
-    "accent": "#5a554c",
-    "pat": "ashlar"
+ "name": "Cologne Cathedral",
+ "building": "architecture/cologne",
+ "_about": "Cologne Cathedral: dark trachyte and sandstone, the roofs in slate, the spires in stone; stained glass; inside, pale stone and a chequered floor.",
+ "stone": {
+  "color": "#6f6a60",
+  "accent": "#5a554c",
+  "pat": "ashlar"
+ },
+ "rules": [
+  {
+   "parts": [
+    "winged altar panels"
+   ],
+   "pattern": "panels/retable saint",
+   "align": "part",
+   "_about": "THE CHURCH'S FURNISHING (tools/archgen/church.py), its own materials: the painted wings"
   },
-  "rules": [
-    {"parts": "kind:glass", "opening": "round", "map": "opening", "pattern": "glass/rose stone 16", "palette": "cologne"},
-    {"parts": "kind:glass", "opening": "head", "map": "opening", "pattern": "glass/tracery diaper", "palette": "cologne"},
-    {"parts": "kind:glass", "opening": "tall", "nth": [8, 0], "map": "opening", "turn": 90, "pattern": "glass/saint peter", "palette": "cologne"},
-    {"parts": "kind:glass", "opening": "tall", "nth": [8, 1], "map": "opening", "turn": 90, "pattern": "glass/saint bishop", "palette": "cologne"},
-    {"parts": "kind:glass", "opening": "tall", "nth": [8, 2], "map": "opening", "turn": 90, "pattern": "glass/saint virgin", "palette": "cologne"},
-    {"parts": "kind:glass", "opening": "tall", "nth": [8, 3], "map": "opening", "turn": 90, "pattern": "glass/saint paul", "palette": "cologne"},
-    {"parts": "kind:glass", "opening": "tall", "nth": [8, 4], "map": "opening", "turn": 90, "pattern": "glass/saint king", "palette": "cologne"},
-    {"parts": "kind:glass", "opening": "tall", "nth": [8, 5], "map": "opening", "turn": 90, "pattern": "glass/saint martyr", "palette": "cologne"},
-    {"parts": "kind:glass", "opening": "tall", "nth": [8, 6], "map": "opening", "turn": 90, "pattern": "glass/medallion stack", "palette": "cologne"},
-    {"parts": "kind:glass", "opening": "tall", "nth": [8, 7], "map": "opening", "turn": 90, "pattern": "glass/medallion story", "palette": "cologne"},
-    {"parts": "kind:glass", "opening": "short", "nth": [4, 0], "map": "opening", "pattern": "glass/medallion ship", "palette": "cologne"},
-    {"parts": "kind:glass", "opening": "short", "nth": [4, 1], "map": "opening", "pattern": "glass/medallion annunciation", "palette": "cologne"},
-    {"parts": "kind:glass", "opening": "short", "nth": [4, 2], "map": "opening", "pattern": "glass/medallion kings", "palette": "cologne"},
-    {"parts": "kind:glass", "opening": "short", "nth": [4, 3], "map": "opening", "pattern": "glass/medallion majesty", "palette": "cologne"},
-    {"parts": "kind:glass", "pattern": "painted/stained glass", "palette": "stained", "_about": "the windows' stained glass"},
-    {"parts": "kind:roof", "surface": "roof", "pattern": "roofs/slate", "palette": "slate"},
-    {"parts": "kind:dome", "surface": "roof", "pattern": "stone/ashlar", "palette": "trachyte"},
-    {"surface": "floor", "side": "in", "pattern": "floors/checker", "palette": "marble-grey"},
-    {"surface": "floor", "pattern": "floors/flagstones", "palette": "granite"},
-    {"parts": ["towers", "west front", "tower parapets", "tower stairs", "spires"], "surface": "wall", "pattern": "stone/ashlar", "palette": "trachyte", "_about": "the towers' belfry reveals and the portals: the same dark stone as outside, not the nave's pale sandstone"},
-    {"surface": "wall", "side": "in", "pattern": "stone/ashlar", "palette": "sandstone-grey"},
-    {"surface": "wall", "pattern": "stone/ashlar", "palette": "trachyte"}
-  ]
+  {
+   "parts": [
+    "winged altar gilt",
+    "triumph cross gilt"
+   ],
+   "color": "#b98a35",
+   "accent": "#7e5a1c",
+   "pat": "metal",
+   "_about": "gilt carving"
+  },
+  {
+   "parts": [
+    "winged altar case",
+    "choir stall oak",
+    "choir stall desk",
+    "pulpit sounding board",
+    "font cover",
+    "triumph cross beam",
+    "triumph cross oak"
+   ],
+   "color": "#5b3d25",
+   "accent": "#3b2616",
+   "pat": "wood",
+   "_about": "dark oak"
+  },
+  {
+   "parts": [
+    "winged altar ground"
+   ],
+   "color": "#24365e",
+   "accent": "#182544",
+   "pat": "plain",
+   "_about": "the shrine's back, azurite blue behind the gilt figures"
+  },
+  {
+   "parts": [
+    "triumph cross figures"
+   ],
+   "color": "#c9a88a",
+   "accent": "#8d6a50",
+   "pat": "plain",
+   "_about": "painted limewood"
+  },
+  {
+   "parts": [
+    "winged altar mensa",
+    "pulpit stone",
+    "font stone",
+    "statue corbels"
+   ],
+   "pattern": "stone/ashlar fine",
+   "palette": "limestone"
+  },
+  {
+   "parts": [
+    "crown light ring",
+    "crown light chain"
+   ],
+   "color": "#8b6b34",
+   "accent": "#5c4521",
+   "pat": "metal",
+   "_about": "brass"
+  },
+  {
+   "parts": [
+    "crown light candles"
+   ],
+   "color": "#ece3c8",
+   "accent": "#d8cba6",
+   "pat": "plain"
+  },
+  {
+   "parts": [
+    "high vault",
+    "aisle vault"
+   ],
+   "pattern": "stone/plaster",
+   "palette": [
+    "#cfc3a6",
+    "#c2b597",
+    "#d8cdb2",
+    "#ad9f82"
+   ],
+   "_about": "the vaults' webs, plastered"
+  },
+  {
+   "parts": [
+    "high ribs",
+    "aisle ribs",
+    "capitals"
+   ],
+   "pattern": "stone/ashlar fine",
+   "palette": [
+    "#9c927f",
+    "#8b8170",
+    "#aaa08d",
+    "#756c5d"
+   ],
+   "_about": "ribs and capitals, cut stone"
+  },
+  {
+   "surface": "floor",
+   "side": "in",
+   "pattern": "floors/octagon and dot",
+   "palette": [
+    "#c9bfa8",
+    "#7c3f33",
+    "#e0d8c6",
+    "#4b4a47"
+   ]
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "round",
+   "map": "opening",
+   "pattern": "glass/rose stone 16",
+   "palette": "cologne"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "head",
+   "map": "opening",
+   "pattern": "glass/tracery diaper",
+   "palette": "cologne"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "tall",
+   "nth": [
+    8,
+    0
+   ],
+   "map": "opening",
+   "turn": 90,
+   "pattern": "glass/saint peter",
+   "palette": "cologne"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "tall",
+   "nth": [
+    8,
+    1
+   ],
+   "map": "opening",
+   "turn": 90,
+   "pattern": "glass/saint bishop",
+   "palette": "cologne"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "tall",
+   "nth": [
+    8,
+    2
+   ],
+   "map": "opening",
+   "turn": 90,
+   "pattern": "glass/saint virgin",
+   "palette": "cologne"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "tall",
+   "nth": [
+    8,
+    3
+   ],
+   "map": "opening",
+   "turn": 90,
+   "pattern": "glass/saint paul",
+   "palette": "cologne"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "tall",
+   "nth": [
+    8,
+    4
+   ],
+   "map": "opening",
+   "turn": 90,
+   "pattern": "glass/saint king",
+   "palette": "cologne"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "tall",
+   "nth": [
+    8,
+    5
+   ],
+   "map": "opening",
+   "turn": 90,
+   "pattern": "glass/saint martyr",
+   "palette": "cologne"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "tall",
+   "nth": [
+    8,
+    6
+   ],
+   "map": "opening",
+   "turn": 90,
+   "pattern": "glass/medallion stack",
+   "palette": "cologne"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "tall",
+   "nth": [
+    8,
+    7
+   ],
+   "map": "opening",
+   "turn": 90,
+   "pattern": "glass/medallion story",
+   "palette": "cologne"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "short",
+   "nth": [
+    4,
+    0
+   ],
+   "map": "opening",
+   "pattern": "glass/medallion ship",
+   "palette": "cologne"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "short",
+   "nth": [
+    4,
+    1
+   ],
+   "map": "opening",
+   "pattern": "glass/medallion annunciation",
+   "palette": "cologne"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "short",
+   "nth": [
+    4,
+    2
+   ],
+   "map": "opening",
+   "pattern": "glass/medallion kings",
+   "palette": "cologne"
+  },
+  {
+   "parts": "kind:glass",
+   "opening": "short",
+   "nth": [
+    4,
+    3
+   ],
+   "map": "opening",
+   "pattern": "glass/medallion majesty",
+   "palette": "cologne"
+  },
+  {
+   "parts": "kind:glass",
+   "pattern": "painted/stained glass",
+   "palette": "stained",
+   "_about": "the windows' stained glass"
+  },
+  {
+   "parts": "kind:roof",
+   "surface": "roof",
+   "pattern": "roofs/slate",
+   "palette": "slate"
+  },
+  {
+   "parts": "kind:dome",
+   "surface": "roof",
+   "pattern": "stone/ashlar",
+   "palette": "trachyte"
+  },
+  {
+   "surface": "floor",
+   "side": "in",
+   "pattern": "floors/checker",
+   "palette": "marble-grey"
+  },
+  {
+   "surface": "floor",
+   "pattern": "floors/flagstones",
+   "palette": "granite"
+  },
+  {
+   "parts": [
+    "towers",
+    "west front",
+    "tower parapets",
+    "tower stairs",
+    "spires"
+   ],
+   "surface": "wall",
+   "pattern": "stone/ashlar",
+   "palette": "trachyte",
+   "_about": "the towers' belfry reveals and the portals: the same dark stone as outside, not the nave's pale sandstone"
+  },
+  {
+   "surface": "wall",
+   "side": "in",
+   "pattern": "stone/ashlar",
+   "palette": "sandstone-grey"
+  },
+  {
+   "surface": "wall",
+   "pattern": "stone/ashlar",
+   "palette": "trachyte"
+  }
+ ],
+ "_church": 11
 }

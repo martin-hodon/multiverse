@@ -49,6 +49,8 @@ export async function runFinishCheck(argv) {
     if (N instanceof Error) { no(who, `its building ${building} does not assemble (${N.message.slice(0, 80)})`); return; }
     for (const r of finish.rules ?? []) {
       if (r.pattern && !pattern(r.pattern)) no(who, `no pattern "${r.pattern}"`);
+      // (a tall light's picture lies on its side in its tile: a rule without the quarter turn hangs it sideways, 2026-12-26)
+      if (r.pattern?.startsWith("glass/") && pattern(r.pattern)) { const [w, h] = pattern(r.pattern).size ?? [1, 1]; if (w > 1.5 * h && Math.abs(r.turn ?? 0) % 180 !== 90) no(who, `"${r.pattern}" hung sideways: a tall picture wants "turn": 90`); }
       if (typeof r.palette === "string" && !r.palette.startsWith("#") && !PAL[r.palette]) no(who, `no palette "${r.palette}"`);   // (or its own colours: "#..,#..")
       if (N && !r.in && !r.use) for (const n of list(r.parts)) if (!N.has(n)) (dead[who] ??= []).push(n);
     }

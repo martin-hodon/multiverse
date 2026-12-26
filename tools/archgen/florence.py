@@ -452,3 +452,4 @@ for k in ("domeT", "domeOculus", "tribOpenW", "stepRun", "stepRise", "flightRise
           "stairFlightRise", "domeFlightRise", "galleryFlightRise", "campStorey", "flightW"):
     P.pop(k, None)
 open(p, "w").write(json.dumps(d, indent=2) + "\n")
+import interiors; interiors.apply("florence")   # inside (interiors.py)

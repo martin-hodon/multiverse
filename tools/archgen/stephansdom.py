@@ -76,6 +76,14 @@ add("heathen towers", comp("components/domed-tower", {"sides": 8, "R": 3.4, "H":
                            [[sx * 6.6, 0, L / 2 + 3.0 + 3.2, 0] for sx in (-1, 1)], build=["tower", "kokoshniki", "drum", "cap", "finial"],
                            _about="the two Heathen Towers either side of the Giant's Door, octagons under stone spires"))
 
+# ---- INSIDE (church.py): pews to the choir's step, the winged altar, stalls, pulpit, font, crowns of light, the piers' saints
+import church
+add("seating", {"type": "zone", "zone": "seating", "w": 9.0, "d": 34.0, "h": 15, "at": [[0, 0, 15.5, round(Q, 7)]], "_about": "the nave's pews either side of a middle aisle"})
+church.furnish(add, comp, naveW=NW, zAltar=-L / 2 + 1.5, stalls=(-39.0, -15.5, 5.0), pulpit=(-3.7, -4.6, 0), font=(10.5, 32.2),
+               lights=([round(L / 2 - (k + .5) * BAY, 3) for k in (1, 2, 3, 4, 7)], 9.5, 28.4), cross=(-9.2, 13.0, 10.6),
+               saints=[(s * 5.05, 7.0, round(L / 2 - k * BAY, 3), math.pi if s > 0 else 0.0) for k in range(1, 6) for s in (-1, 1)])
+church.finish("stephansdom")
+
 doc = {"name": "Stephansdom",
        "_about": "THE STEPHANSDOM, Vienna, from components: a HALL CHURCH -- nave and aisles one height, groin-vaulted on two rows of piers -- under the great steep roof of patterned tiles; the choir and its polygonal apse under a half cone; the SOUTH TOWER, square in two stages, then the gabled octagon and the spire to 136m (`domed-tower`), a `tower-stair` up its square foot; the unfinished NORTH TOWER under its Renaissance cap, climbed the same way; and the west front with the Giant's Door and the great window between the two octagonal HEATHEN TOWERS.",
        "params": {"detail": 4}, "base": {"height": 0.6, "steps": 2, "stepOut": 0.5, "margin": 3}, "railing": {"type": "stone"}, "build": build, "parts": parts}

@@ -116,7 +116,7 @@ def stair(name, L, R, y0, rise, soffit, about=None):
 
 
 def order(name, pts, y0, y1, r, sides=16, about=None, kind="corinthian"):
-    A(name, {"type": "colonnade", "order": kind, "count": 1, "spacing": 1, "columnR": r, "height": r4(y1 - y0), "sides": sides, "at": [[r4(x), r4(y0), r4(z), 0] for x, z in pts]}, about)
+    A(name, {"type": "colonnade", "order": kind, "carved": kind != "corinthian", "count": 1, "spacing": 1, "columnR": r, "height": r4(y1 - y0), "sides": sides, "at": [[r4(x), r4(y0), r4(z), 0] for x, z in pts]}, about)
 
 
 LEAVES = {}

@@ -98,6 +98,7 @@ for i in range(6):
     for j in range(15):
         z = -EZ + 6.0 + j * (HL - 12.0) / 14
         if any(h[0] - 1.5 < x < h[2] + 1.5 and h[1] - 1.5 < z < h[3] + 1.5 for h in holes): continue
+        if i == 0 and j == 7: continue       # (none before the mihrab)
         cols.append([r4(x), 0, r4(z), 0])
 add("hall columns", {"type": "column", "radius": .9, "height": HH, "sides": 12, "at": cols,
                      "_about": "the hall's columns under its flat roofs, white marble"})
@@ -116,6 +117,69 @@ add("roof dome finials", {"type": "column", "radius": .09, "height": 1.6, "sides
 add("portico", comp("components/arcade-walk", {"L": r4(HL), "D": PD, "H": 15.0, "t": 1.0, "bay": 7.2, "pw": 1.4, "spread": .5, "slab": .7},
                     [[r4(-EX - PD / 2), 0, 0, Q]], build=["front", "roof"],
                     _about="the hall's portico toward the court: tall pointed arches on piers along its whole front"))
+
+# ---- the hall FURNISHED (2026-12-26): gilt palm capitals, the three great chandeliers, the qibla wall's mihrab and minbar.
+# The main chandelier 10 m across and 15 m high, the sides' 7 m; the rest ESTIMATED
+from church import M, annulus, dress
+from paintkit import add_patterns, R as Rct, veins
+cp = M(); cp.lathe([(.92, 16.6), (1.0, 16.7), (1.0, 16.95), (.93, 17.05), (1.02, 17.6), (1.35, 18.6), (1.95, 19.55), (2.0, 19.75), (1.9, 20.0)], 16)
+for k in range(12):                          # (the palm's leaves: ribs up the flare)
+    q = 2 * math.pi * k / 12; u = lambda r, w, y: [(r * math.cos(q) - w * math.sin(q), y, r * math.sin(q) + w * math.cos(q)), (r * math.cos(q) + w * math.sin(q), y, r * math.sin(q) - w * math.cos(q)),
+                                                   ((r + .14) * math.cos(q) + w * .4 * math.sin(q), y, (r + .14) * math.sin(q) - w * .4 * math.cos(q)), ((r + .14) * math.cos(q) - w * .4 * math.sin(q), y, (r + .14) * math.sin(q) + w * .4 * math.cos(q))]
+    cp.rings([u(.95, .1, 17.1), u(1.0, .2, 17.7), u(1.33, .26, 18.6), u(1.92, .1, 19.5)])
+add("hall capitals", cp.part(at=[list(c) for c in cols], _about="the columns' gilt capitals, palm crowns"))
+cb = M(); cb.lathe([(1.3, 0), (1.3, .35), (1.1, .5), (1.05, .8), (.92, .95)], 16); add("hall bases", cb.part(at=[list(c) for c in cols]))
+def chandelier(nm, x, z, R, y, top):
+    g, c, d = M(), M(), M(); H = R * 2.6     # tiers narrowing upward: a gilt rim, a skirt of crystal under each, coloured drops on it
+    for i, (r, h) in enumerate(((.34, .0), (.62, .2), (.85, .42), (1.0, .68), (.8, .98), (.55, 1.25), (.3, 1.5))):
+        r_, y_ = R * r, R * h; annulus(g, r_ * .86, r_, y_ + R * .16, y_ + R * .2, 24); annulus(c, r_ * .88, r_ * .96, y_, y_ + R * .16, 24)
+        n = max(8, int(24 * r))
+        for k in range(n): q = 2 * math.pi * (k + .5) / n; d.lathe([(0, y_ - R * .02), (R * .032, y_ + R * .05), (R * .02, y_ + R * .16)], 6, r_ * .99 * math.cos(q), r_ * .99 * math.sin(q))
+    for k in range(8):                       # the ribs from tier to tier, to the crown
+        q = 2 * math.pi * k / 8; pr = [(R * a, R * b) for a, b in ((.31, .18), (.59, .38), (.82, .6), (.95, .86), (.76, 1.16), (.51, 1.43), (.27, 1.68), (.05, 2.4))]
+        for (a, b), (a2, b2) in zip(pr, pr[1:]):
+            w = R * .012; f = lambda r, yy: [(r * math.cos(q) - w * math.sin(q) - w * math.cos(q), yy, r * math.sin(q) + w * math.cos(q) - w * math.sin(q)), (r * math.cos(q) + w * math.sin(q) - w * math.cos(q), yy, r * math.sin(q) - w * math.cos(q) - w * math.sin(q)),
+                                             (r * math.cos(q) + w * math.sin(q) + w * math.cos(q), yy, r * math.sin(q) - w * math.cos(q) + w * math.sin(q)), (r * math.cos(q) - w * math.sin(q) + w * math.cos(q), yy, r * math.sin(q) + w * math.cos(q) + w * math.sin(q))]
+            g.rings([f(a, b), f(a2, b2)])
+    g.lathe([(.02, R * 2.25), (R * .1, R * 2.35), (R * .12, R * 2.45), (.05, R * 2.6)], 12)
+    add(nm + " chain", {"type": "box", "width": .16, "length": .16, "height": r4(top - y - R * 2.4), "at": [[x, r4(y + R * 2.4), z, 0]]})
+    add(nm + " frame", g.part(at=[[x, y, z, 0]], _about="gilt brass"))
+    add(nm + " crystal", c.part(at=[[x, y, z, 0]])); add(nm + " drops", d.part(at=[[x, y, z, 0]], _about="red, green and amber crystal"))
+chandelier("main chandelier", -120.0, 0.0, 5.0, 13.0, 76.5)
+chandelier("north chandelier", -116.0, -46.0, 3.5, 11.0, 57.5); chandelier("south chandelier", -116.0, 46.0, 3.5, 11.0, 57.5)
+QX = X0 + HT                                 # the qibla wall's face
+mf, mb = M(), M(); mf.box(-3.4, -2.3, 0, 8.6, 0, .55).box(2.3, 3.4, 0, 8.6, 0, .55).box(-3.4, 3.4, 8.6, 9.8, 0, .55).box(-3.6, 3.6, 9.8, 10.2, 0, .7)
+arcp = [(2.3 * math.cos(t), 5.6 + 2.6 * math.sin(t)) for t in [math.pi * k / 12 for k in range(13)]]
+for (xa, ya), (xb, yb) in zip(arcp, arcp[1:]): mf.rings([[(xa, ya, z), (xb, yb, z), (xb, 8.6, z), (xa, 8.6, z)] for z in (0, .5)]) if abs(xa - xb) > 1e-6 else None
+mb.box(-2.3, 2.3, 0, 8.4, 0, .12)
+for k in range(9): xk = -2.05 + k * .5125; mb.lathe([(.16, 0), (.16, 5.0 + 2.2 * math.sqrt(max(0, 1 - (xk / 2.3) ** 2))), (.02, 5.4 + 2.4 * math.sqrt(max(0, 1 - (xk / 2.3) ** 2)))], 8, xk, .16)
+add("mihrab gold", mb.part(at=[[QX, 0, 0, Q]], _about="the mihrab's back, reeded gold like honey running down")); add("mihrab frame", mf.part(at=[[QX, 0, 0, Q]], _about="the mihrab's frame of white marble"))
+mn = M()
+for k in range(11): mn.box(-.7, .7, 0, .24 * (k + 1), 3.9 - .3 * (k + 1), 3.9 - .3 * k)
+mn.box(-.7, .7, 0, 2.64, 0, .6)
+for s_ in (-1, 1): mn.rings([[(s_ * .7, 0, .0), (s_ * .82, 0, .0), (s_ * .82, 0, 3.95), (s_ * .7, 0, 3.95)], [(s_ * .7, 3.7, .0), (s_ * .82, 3.7, .0), (s_ * .82, 1.0, 3.95), (s_ * .7, 1.0, 3.95)]])
+for sx_ in (-1, 1):
+    for z_ in (.12, 1.0): mn.box(sx_ * .76 - .06, sx_ * .76 + .06, 3.0, 5.6, z_ - .06, z_ + .06)
+mn.box(-.95, .95, 5.6, 5.85, -.0, 1.25).lathe([(.8, 5.85), (.86, 6.2), (.7, 6.7), (.3, 7.2), (.06, 7.5), (.09, 7.6), (.02, 8.2)], 12, 0, .6)
+add("minbar", mn.part(at=[[QX, 0, -5.4, Q]], _about="the minbar: eleven steps, a canopy under its small dome"))
+ZP = ["#f4efe4", "#e2d9c6", "#c49a4a", "#9c7430", "#7f9a6a", "#a9566a", "#6f86a8", "#fbf8f1"]
+_vine = [{"shape": "spline", "points": [[-3.1, y], [-1.5, y + .55], [0, y], [1.5, y - .55], [3.1, y]], "line": .05, "stroke": 2} for y in (-2.4, 0, 2.4)]
+_med = lambda x, y: [{"shape": "petals", "n": 8, "r": .62, "inner": .1, "w": .24, "fill": 7, "at": [x, y]}, {"shape": "circle", "r": .4, "line": .045, "stroke": 2, "at": [x, y]}, {"shape": "petals", "n": 5, "r": .26, "inner": .03, "w": .1, "fill": 3, "at": [x, y]}]
+add_patterns("panels", {
+    "zayed qibla": {"size": [6.2, 7.2], "palette": ZP, "ground": 0, "res": 1536, "_about": "the qibla wall: gilt vines over white marble carrying flowers, each a name of God in Kufic on the real one -- here only its flower",
+                    "layers": [*_vine, *[q for x, y in ((-1.5, -1.85), (1.5, -2.95), (-1.5, .55), (1.5, -.55), (-1.5, 2.95), (1.5, 1.85)) for q in _med(x, y)],
+                               *[{"shape": "lens", "r": .2, "w": .08, "fill": 2, "at": [x, y], "rot": r} for x, y, r in ((-2.4, -2.1, 60), (.7, -2.6, -40), (2.4, -2.5, 30), (-.7, .3, 30), (-2.4, .25, 60), (.7, -.2, -40), (2.4, -.1, 30), (-2.4, 2.65, 60), (.7, 2.2, -40), (2.4, 2.3, 30))]]},
+    "zayed column": {"size": [1.9, 3.2], "palette": ZP, "ground": 7, "res": 1024, "_about": "the hall's columns: white marble inlaid with a climbing vine of coloured stones and mother-of-pearl",
+                     "layers": [veins(7, 1, 1, .3), {"shape": "spline", "points": [[-.3, -1.6], [.35, -.8], [-.3, 0], [.35, .8], [-.3, 1.6]], "line": .045, "stroke": 4},
+                                *[q for x, y, f in ((.35, -.8, 5), (-.3, 0, 6), (.35, .8, 5)) for q in ({"shape": "petals", "n": 6, "r": .2, "inner": .02, "w": .08, "fill": f, "at": [x, y]}, {"shape": "circle", "r": .045, "fill": 2, "at": [x, y]})],
+                                *[{"shape": "lens", "r": .15, "w": .055, "fill": 4, "at": [x, y], "rot": r} for x, y, r in ((-.12, -1.2, 70), (.2, -.4, 10), (-.1, .4, 70), (.2, 1.2, 10))]]}})
+dress("sheikh-zayed", [
+    {"parts": ["hall capitals", "main chandelier chain", "main chandelier frame", "north chandelier chain", "north chandelier frame", "south chandelier chain", "south chandelier frame", "mihrab gold"], "pattern": "roofs/gold leaf", "_about": "INSIDE: gilding"},
+    {"parts": ["main chandelier crystal", "north chandelier crystal", "south chandelier crystal"], "color": "#e9e3cf", "accent": "#cfd9d6", "pat": "plain"},
+    {"parts": ["main chandelier drops", "north chandelier drops", "south chandelier drops"], "color": "#a8323a", "accent": "#2f7a55", "pat": "plain"},
+    {"parts": ["hall columns"], "surface": "wall", "pattern": "panels/zayed column", "_about": "the columns' inlay"},
+    {"parts": ["prayer hall"], "surface": "wall", "side": "in", "within": [r4(X0 + HT - .6), -90, r4(X0 + HT + .6), 90], "above": 3.5, "pattern": "panels/zayed qibla", "_about": "the qibla wall"},
+    {"parts": ["mihrab frame", "minbar", "hall bases"], "pattern": "stone/marble", "palette": "carrara"}])
 
 # ---- the entrance: the hall through the riwaq's east gate, its dome, its portal ------------------------------------
 EW, EL, EH = 16.0, 22.0, 14.0

@@ -10,7 +10,8 @@ thin    a carved figure's triangles brought down to a number
 band    a moulding carried round a contour whose corners move with it: contour(e) -> the corners at `e` out; profile [(e, y), ...] a closed loop
 """
 import heapq, math
-import numpy as np
+try: import numpy as np
+except ImportError: np = None   # (only the carving -- sdf fields, thin -- needs it; the plain solids below do without)
 
 r3 = lambda v: round(float(v), 3)
 
@@ -27,6 +28,7 @@ class Solid:
     def part(self, **kw):
         cs = [sorted({p[a] for lo, hi, _ in self.ops for p in (lo, hi)}) for a in range(3)]
         ix = [{v: i for i, v in enumerate(c)} for c in cs]
+        if np is None: return self._plain(cs, ix, **kw)
         G = np.zeros([len(c) + 1 for c in cs], bool)                      # (a rim of air on every side: cell i lies between lines i - 1 and i)
         for lo, hi, on in self.ops: G[tuple(slice(ix[a][lo[a]] + 1, ix[a][hi[a]] + 1) for a in range(3))] = on
         V, F, seen = [], [], {}
@@ -56,6 +58,40 @@ class Solid:
                         F += [q[0], q[1], q[2], q[0], q[2], q[3]]
         return {"type": "mesh", "verts": V, "faces": F, **kw}
 
+    def _plain(self, cs, ix, **kw):
+        """part() without numpy: the same cells, the same faces in the same order, slower"""
+        n = [len(c) + 1 for c in cs]; on_ = set()
+        for lo, hi, on in self.ops:
+            r = [range(ix[a][lo[a]] + 1, ix[a][hi[a]] + 1) for a in range(3)]; cells = {(x, y, z) for x in r[0] for y in r[1] for z in r[2]}
+            on_ = on_ | cells if on else on_ - cells
+        V, F, seen = [], [], {}
+
+        def vert(p):
+            if p not in seen: seen[p] = len(seen); V.extend(p)
+            return seen[p]
+        for a in range(3):
+            u, v = (a + 1) % 3, (a + 2) % 3; layers = [set() for _ in range(n[a])]
+            for c in on_: layers[c[a]].add((c[u], c[v]))
+            for i in range(n[a] - 1):
+                for up in (True, False):
+                    m = layers[i] - layers[i + 1] if up else layers[i + 1] - layers[i]
+                    for j, k in sorted(m):
+                        if (j, k) not in m: continue
+                        k1 = k
+                        while (j, k1 + 1) in m: k1 += 1
+                        j1 = j
+                        while all((j1 + 1, t) in m for t in range(k, k1 + 1)): j1 += 1
+                        m -= {(s, t) for s in range(j, j1 + 1) for t in range(k, k1 + 1)}
+                        q = []
+                        for s, t in ((j - 1, k - 1), (j1, k - 1), (j1, k1), (j - 1, k1)):
+                            p = [0, 0, 0]; p[a], p[u], p[v] = cs[a][i], cs[u][s], cs[v][t]; q.append(vert(tuple(p)))
+                        if not up: q = q[::-1]
+                        F += [q[0], q[1], q[2], q[0], q[2], q[3]]
+        return {"type": "mesh", "verts": V, "faces": F, **kw}
+
+
+_det = lambda a, b, c: a[0] * (b[1] * c[2] - b[2] * c[1]) + a[1] * (b[2] * c[0] - b[0] * c[2]) + a[2] * (b[0] * c[1] - b[1] * c[0])
+
 
 class Mesh:
     def __init__(self): self.V, self.F = [], []
@@ -76,7 +112,7 @@ class Mesh:
                 if n == 4: q = [o + r * n + j for j in range(4)][::-s]; T += [(q[0], q[1], q[2]), (q[0], q[2], q[3])]; continue
                 self.V.append(tuple(sum(p[c] for p in R[r]) / n for c in range(3))); m = len(self.V) - 1
                 T += [(m, o + r * n + (j + 1) % n, o + r * n + j)[::s] for j in range(n)]
-        vol = sum(np.dot(self.V[a], np.cross(self.V[b], self.V[c])) for a, b, c in T)
+        vol = sum(_det(self.V[a], self.V[b], self.V[c]) for a, b, c in T)
         ok = lambda t: len({tuple(round(c, 4) for c in self.V[i]) for i in t}) == 3
         self.F += [t if vol > 0 else t[::-1] for t in T if ok(t)]
         return self
@@ -105,7 +141,7 @@ class Mesh:
 
     def put(self, V, T, f=lambda p: p):
         o = len(self.V); self.V += [tuple(map(float, f(p))) for p in V]
-        T = np.asarray(T).reshape(-1, 3); self.F += [tuple(int(i) + o for i in t) for t in T]
+        T = [int(i) for t in T for i in (t if hasattr(t, '__len__') else (t,))]; self.F += [tuple(i + o for i in T[k:k + 3]) for k in range(0, len(T), 3)]
         return self
 
     def part(self, **kw):

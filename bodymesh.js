@@ -15,7 +15,7 @@
 //      surface, each kept only when no quill already stands within a gap of it -- where the coat attribute holds and
 //      the coat's rule (its skirt, the rump's drop, the face's rise) allows. Each quill a thin pyramid leaning back, its
 //      skin its root's: it rides the body exactly where it stands.
-import { field, surfaceNets, simplify, finish, gradient, onSurface, mirrorOf, mirrorMesh, sweepCurve, layDabs, scaleDabs } from "./sculpt.js";
+import { field, surfaceNets, simplify, finish, gradient, onSurface, mirrorOf, mirrorMesh, sweepCurve, layDabs, scaleDabs, netGrid, sampleLayers, settle } from "./sculpt.js";
 import { hornMesh, finMesh, sweepMesh } from "./sharp.js";
 import { rng1 as rng } from "./rng.js";
 
@@ -103,6 +103,8 @@ function ready(body) {
   let shapeDist = null;
   const dabDist = () => shapeDist ?? (shapeDist = field(prims.filter((p) => p.op !== "paint"), 0).dist);
   //  (laid once a body: its shape and its dress both ask)
+  //  (the skin they lie on found now, whether these are laid already or not: later it would have the eyes' sockets in it)
+  if (prims.some((p) => p.type === "dabs")) dabDist();
   if (prims.some((p) => p.type === "dabs")) prims = prims.map((p, i) => {
     if (p.type !== "dabs") return p;
     const src = body.prims[i], laid = LAID.get(src) ?? layDabs(p, dabDist(), M.cell);
@@ -129,30 +131,67 @@ function ready(body) {
 // `family`: the paint of the OTHER looks that share this shape (bodies.js: its coats and variants, each paintSpec at
 // cell 1) -- its colour boundaries anchored as well as this body's own, so the one mesh draws every coat's edges (a
 // bay's black legs and a chestnut's white socks); without it, this body's alone, as before.
-export function buildShape(body, { seed = 11, family = null } = {}) {
+// (in STEPS, 2026-12-26: what is read from the field at many points -- the grid's layers, the attributes at the fine
+//  mesh's vertices, the points settled on the surface -- is asked for as a list of JOBS, each a stretch of them, and
+//  their answers come back in order. buildShape does them itself, one after another; bodyworker.js hands them to
+//  helpers. fieldJob is what either of them runs: the numbers are the same to the bit)
+const LAYERS = 2, POINTS = 1500;
+const cuts = (n, by) => { const out = []; for (let a = 0; a < n; a += by) out.push([a, Math.min(n, a + by)]); return out; };
+export function jobRoom(body, family) {   // (a body as the jobs need it: made once by each who does them)
+  const R = ready(body), looks = [];
+  return { R, body, look: (i) => looks[i] ?? (looks[i] = field(paintPrims(R, family[i], R.M.cell), 3, { sharp: 3 })) };
+}
+export function fieldJob(room, j) {
+  if (j.op === "layers") return sampleLayers(room.R.F.dist, j.G, j.a, j.b);
+  if (j.op === "settle") return settle(room.R.F, j.pos, j.mid);
+  if (j.op === "detail" || j.op === "patterns") {
+    const D = room.dress ?? (room.dress = dressKit(room.body, room.R));
+    PAT_S = room.body.patScale ?? 1;
+    if (j.op === "patterns") { const out = patRoom(j.nv); patternsMesh(D.patterned, j.pos, j.tri, j.nv, j.K, out); return out; }
+    return detailMesh(D.details[j.i], j.li, room.R.bi, D.details[j.i].fair || D.details[j.i].type === "sweep" ? D.fairCtx : null);
+  }
+  return netAttrs(j.look < 0 ? room.R.F : room.look(j.look), j, j.A);
+}
+function runHere(steps, room) {
+  let s = steps.next();
+  while (!s.done) s = steps.next(s.value.map((j) => fieldJob(room(), j)));
+  return s.value;
+}
+const joined = (parts, Kind = Float32Array) => { const out = new Kind(parts.reduce((n, p) => n + p.length, 0)); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; } return out; };
+const attrJobs = (pos, A, look = -1) => cuts(pos.length / 3, POINTS).map(([a, b]) => ({ op: "attrs", look, A, pos: pos.slice(3 * a, 3 * b) }));
+export function buildShape(body, opts = {}) {
+  let room = null;
+  return runHere(shapeSteps(body, opts), () => room ?? (room = jobRoom(body, opts.family)));
+}
+export function* shapeSteps(body, { seed = 11, family = null } = {}) {
   const t0 = Date.now(), R = ready(body), { F, A, M, nb } = R;
   // ---- the mesh ----
   // (a body that is its own mirror image -- sculpt.js mirrorOf; mesh.symmetric true or false says outright -- meshed as
   //  its +z half, simplified to half the budget with its midline held in the plane, and reflected: exactly symmetric,
   //  about half the time. The anchors and the focus are each side's at once: the half keeps what either side needs)
   const sym = M.symmetric ?? mirrorOf(F, M.cell).ok;
-  const half = surfaceNets(F.dist, F.box, M.cell, { half: sym }), nets = sym ? mirrorMesh(half) : half;
+  const G = netGrid(F.box, M.cell, sym), sxy = G.n[0] * G.n[1], samples = new Float32Array(sxy * G.n[2]);
+  { const slabs = cuts(G.n[2] - G.k0, LAYERS).map(([a, b]) => ({ op: "layers", G, a: a + G.k0, b: b + G.k0 })), got = yield slabs; got.forEach((f, i) => samples.set(f, sxy * slabs[i].a)); }
+  const half = surfaceNets(F.dist, F.box, M.cell, { half: sym, f: samples }), nets = sym ? mirrorMesh(half) : half;
   const t1 = Date.now();
   const lods = [], halves = [], tris = M.tris;
   let prev = half;
   // (its COLOUR BOUNDARIES anchored: a vertex whose paint differs from its neighbours' keeps its place, so the edge of a
   //  muzzle or a sock is still drawn by the coarse mesh -- what lies between is coarsened instead)
-  const at = M.anchor !== 0 || M.focus ? netAttrs(F, half, A) : null;
   const flipped = sym ? { pos: half.pos.map((v, i) => (i % 3 === 2 ? -v : v)) } : null;
-  const atM = at && sym ? netAttrs(F, flipped, A) : null;   // (the other side's)
+  // (this body's attributes there, the other side's, and every other look's paint: all asked for at once)
+  const own = M.anchor !== 0 || M.focus, sides = sym ? [half, flipped] : [half], others = M.anchor !== 0 && family?.length ? family.length : 0;
+  const asks = own ? [...sides.map((P) => attrJobs(P.pos, A)), ...Array.from({ length: others }, (_, i) => sides.map((P) => attrJobs(P.pos, 3, i))).flat()] : [];
+  const read = [];
+  if (own) { const got = yield asks.flat(); let o = 0; for (const a of asks) { read.push(joined(got.slice(o, o + a.length))); o += a.length; } }
+  const at = own ? read[0] : null, atM = own && sym ? read[1] : null;   // (atM: the other side's)
   const both = (f) => { const u = f(at); if (atM) { const w = f(atM); for (let i = 0; i < u.length; i++) u[i] = Math.max(u[i], w[i]); } return u; };
   let anchor = M.anchor === 0 ? null : both((a) => paintAnchors(a, half, A, M.cell, M.anchor ?? PAINT_ANCHOR));
   // (...and every other look's that shares this shape: each one's paint read where these vertices are, its boundaries
   //  held as firmly as its own coat would have held them)
-  if (anchor && family?.length) for (const look of family) {
-    const Fm = field(paintPrims(R, look, M.cell), 3, { sharp: 3 });
-    for (const P of sym ? [half, flipped] : [half]) {
-      const w = paintAnchors(netAttrs(Fm, P, 3), half, 3, M.cell, M.anchor ?? PAINT_ANCHOR);
+  if (anchor) for (let l = 0; l < others; l++) {
+    for (let s = 0; s < sides.length; s++) {
+      const w = paintAnchors(read[(l + 1) * sides.length + s], half, 3, M.cell, M.anchor ?? PAINT_ANCHOR);
       for (let i = 0; i < w.length; i++) if (w[i] > anchor[i]) anchor[i] = w[i];
     }
   }
@@ -166,7 +205,11 @@ export function buildShape(body, { seed = 11, family = null } = {}) {
     prev = simplify(prev, sym ? Math.ceil(target / 2) : target, { anchor, scale, maxEdge });
     if (anchor) anchor = Float64Array.from(prev.src, (v) => anchor[v]);
     if (scale) scale = Float64Array.from(prev.src, (v) => scale[v]);
-    const mm = sym ? mirrorMesh(prev) : prev, L = finish(F, mm, 0);
+    const mm = sym ? mirrorMesh(prev) : prev, nm = mm.pos.length / 3, tw = mm.twin ?? null;
+    // (its points settled on the surface: the reflections are not asked for -- mirrorMesh puts them after their twins)
+    const ns = tw ? prev.mid.length : nm, mids = tw ? Uint8Array.from({ length: ns }, (_, v) => (tw[v] === v ? 1 : 0)) : null;
+    const got = yield cuts(ns, POINTS).map(([a, b]) => ({ op: "settle", pos: mm.pos.slice(3 * a, 3 * b), mid: mids?.slice(a, b) ?? null }));
+    const L = finish(F, mm, 0, { pos: joined(got.map((g) => g.pos)), nor: joined(got.map((g) => g.nor)) });
     lods.push({ pos: L.pos, nor: L.nor, tri: L.tri, half: sym ? { n: prev.mid.length, t: prev.tri.length / 3, twin: mm.twin } : null });   // (bodies.js draws the half twice: halfdraw)
   }
   const t2 = Date.now();
@@ -195,21 +238,26 @@ function paintPrims(R, look, cell) {
 // THE DRESS: the shape (buildShape; built for this body or another look of it, at its own size) painted as this body
 // is -- every vertex's attributes read from this body's field where it stands, then the eyes, the details, the coat and
 // the patterns as buildBody always laid them. Cheap: no sampling, no simplifying.
-export function dressBody(body, shape, { seed = 11 } = {}) {
+export function dressBody(body, shape, opts = {}) {
+  let room = null;
+  return runHere(dressSteps(body, shape, opts), () => room ?? (room = jobRoom(body, null)));
+}
+export function* dressSteps(body, shape, { seed = 11 } = {}) {
   const t0 = Date.now(), R = ready(body), { F, A, nb, PO, bi, M, eyes } = R, f = M.cell / shape.cell;
   PAT_S = body.patScale ?? 1;
   const sc = (a) => (Math.abs(f - 1) < 1e-12 ? a : a.map((v) => v * f));
-  const lods = shape.lods.map((L) => {
-    const pos = sc(L.pos), nv = pos.length / 3, attr = new Float32Array(nv * A), tmp = new Float64Array(A);
-    for (let v = 0; v < nv; v++) { tmp.fill(0); F.at(pos[3 * v], pos[3 * v + 1], pos[3 * v + 2], tmp); attr.set(tmp, v * A); }
-    return { pos, nor: L.nor, attr, tri: L.tri };
-  });
+  const at = shape.lods.map((L) => sc(L.pos)), asks = at.map((pos) => attrJobs(pos, A)), got = yield asks.flat();
+  let o = 0;
+  const lods = shape.lods.map((L, i) => ({ pos: at[i], nor: L.nor, attr: joined(got.slice(o, o += asks[i].length)), tri: L.tri }));
   const coats = shape.quills.map((q) => q && (Math.abs(f - 1) < 1e-12 ? q : { ...q, pos: sc(q.pos), uv: q.uv.map((v, i) => (i % 2 ? v * f : v)) }));
-  const pats = R.prims.some((p) => p.pat) || (body.details ?? []).some((p) => p.pat && p.type !== "feathers");
-  const shade = body.shade ? shadeSpec(body.shade, body.prims) : null;
-  const MO = { ...MOTTLE, ...(body.mottle ?? {}) };
-  const fairCtx = (body.details ?? []).some((q) => q.fair || q.type === "sweep") ? fairContext(F, A, nb, M.cell, shade, MO) : null;
-  const out = lods.map((m, li) => assemble(m, A, nb, eyes, coats[Math.min(li, 1)], li, body.details ?? [], pats ? F : null, bi, PO, shade, MO, fairCtx));
+  const { pats, shade, MO, details, patterned } = dressKit(body, R);
+  // (the details' meshes and the patterns' slots, each a job of its own)
+  const own = lods.flatMap((m, li) => [
+    ...(patterned ? [{ op: "patterns", nv: m.pos.length / 3, pos: m.pos.slice(), tri: m.tri.slice(), K: Float64Array.from({ length: m.pos.length / 3 }, (_, v) => m.attr[v * A + PO]) }] : []),
+    ...details.map((_, i) => ({ op: "detail", li, i }))]);
+  const done = own.length ? yield own : [], per = details.length + (patterned ? 1 : 0);
+  const out = lods.map((m, li) => { const mine = done.slice(per * li, per * li + per);
+    return assemble(m, A, nb, eyes, coats[Math.min(li, 1)], li, details, pats ? F : null, bi, PO, shade, MO, patterned ? mine.shift() : null, mine); });
   // (a mirrored LOD says where its half is: its first n vertices (the midline's among them, twin[v] === v) and first t
   //  triangles; the rest of its surface are their reflections, twin[] pairing them)
   out.forEach((o, li) => { if (shape.lods[li].half) o.half = shape.lods[li].half; });
@@ -303,6 +351,9 @@ export const FOCUS_EDGE = 6;
 // the field's attributes at every vertex of the fine mesh (once: the anchors and the focus both read them)
 function netAttrs(F, nets, A) {
   const nv = nets.pos.length / 3, out = new Float32Array(nv * A), tmp = new Float64Array(A);
+  // (a sweep keeps where along it its last distance was nearest, and its paint may read that for a point it did not
+  //  measure -- set here from the first point, so a stretch gives the same whoever does it and whatever came before)
+  if (nv) for (const q of F.prims) if (!q.paint) q.d(nets.pos[0], nets.pos[1], nets.pos[2]);
   for (let v = 0; v < nv; v++) { tmp.fill(0); F.at(nets.pos[3 * v], nets.pos[3 * v + 1], nets.pos[3 * v + 2], tmp); out.set(tmp, v * A); }
   return out;
 }
@@ -567,17 +618,20 @@ function patternsMesh(patterned, P, tri, nv, K, out) {
     for (let k = 0; k < NS; k++) if (q0[k] !== q1[k] || q1[k] !== q2[k]) t += kx * Math.max(q0[NS + k], q1[NS + k], q2[NS + k]);
     return t;
   };
+  const still = new Uint8Array(nv);   // (looked at, and nothing beside it changed since: it would choose the same)
+  const stir = (v) => { still[v] = 0; for (const u of nbr[v]) still[u] = 0; };
   const single = () => {
     let any = false;
     for (let pass = 0, moved = true; moved && pass < 12; pass++) {
       moved = false;
       for (let v = 0; v < nv; v++) {
-        if (!need[v]) continue;
+        if (!need[v] || still[v]) continue;
+        still[v] = 1;
         const here = (c) => tris[v].reduce((t, f) => t + torn(f, v, c), 0);
         let best = cfg[v], bc = here(best) - 1e-9;
         if (bc <= 0) continue;
         for (const c of cand(v)) { const t = here(c); if (t < bc) { bc = t; best = c; } }
-        if (best !== cfg[v]) { cfg[v] = best; moved = any = true; }
+        if (best !== cfg[v]) { cfg[v] = best; moved = any = true; stir(v); }
       }
     }
     return any;
@@ -607,12 +661,13 @@ function patternsMesh(patterned, P, tri, nv, K, out) {
       const total = () => F.reduce((t, f) => t + torn(f, -1, null), 0);
       const keep = all.map((v) => cfg[v]);
       let best = total() - 1e-9, bp = null;
+      if (best <= 0) continue;   // (nothing torn there: no order of the slots tears less)
       for (const p of PERMS) {
         all.forEach((v, i) => { const c = keep[i]; cfg[v] = [c[p[0]], c[p[1]], c[p[2]], c[NS + p[0]], c[NS + p[1]], c[NS + p[2]]]; });
         const t = total();
         if (t < best) { best = t; bp = p; }
       }
-      if (bp) { any = true; all.forEach((v, i) => { const c = keep[i]; cfg[v] = [c[bp[0]], c[bp[1]], c[bp[2]], c[NS + bp[0]], c[NS + bp[1]], c[NS + bp[2]]]; }); }
+      if (bp) { any = true; all.forEach((v, i) => { const c = keep[i]; cfg[v] = [c[bp[0]], c[bp[1]], c[bp[2]], c[NS + bp[0]], c[NS + bp[1]], c[NS + bp[2]]]; stir(v); }); }
       else all.forEach((v, i) => { cfg[v] = keep[i]; });
     }
     return any;
@@ -858,17 +913,14 @@ function eyeMesh(e, li) {
   return { P, N, C, T };
 }
 
-function assemble(m, A, nb, eyes, coat, li, details, F, bi, PO, shade, MO = MOTTLE, fairCtx = null) {
-  const nv = m.pos.length / 3;
-  const em = eyes.map((e) => eyeMesh(e, li)), dm = details.map((q) => detailMesh(q, li, bi, q.fair || q.type === "sweep" ? fairCtx : null));
-  const ev = em.reduce((s, e) => s + e.P.length / 3, 0), et = em.reduce((s, e) => s + e.T.length / 3, 0);
-  const dv = dm.reduce((s, e) => s + e.P.length / 3, 0), dt = dm.reduce((s, e) => s + e.T.length / 3, 0);
-  const qv = coat ? coat.pos.length / 3 : 0;
-  const V = nv + ev + dv + qv, T = m.tri.length / 3 + et + dt + (coat ? coat.tri.length / 3 : 0);
-  const pos = new Float32Array(V * 3), nor = new Float32Array(V * 3), col = new Float32Array(V * 3), wet = new Float32Array(V), hair = new Float32Array(V);
-  const uv = new Float32Array(V * 2), si = new Uint16Array(V * 4), sw = new Float32Array(V * 4), index = new Uint32Array(T * 3);
-  const pat = { id: new Float32Array(V * 3), kt: new Float32Array(V * 3), p: new Float32Array(V * 4), q: new Float32Array(V * 4), r: new Float32Array(V * 4) };   // (always there: one material draws them all)
-  const patterned = F ? patternGroups(F.prims.filter((q) => !q.sub && !q.paint && q.src.pat)) : null;
+// what the dress draws with, besides the field: its patterned shapes in their groups, its details with their frames
+const patRoom = (n) => ({ id: new Float32Array(n * 3), kt: new Float32Array(n * 3), p: new Float32Array(n * 4), q: new Float32Array(n * 4), r: new Float32Array(n * 4) });
+function dressKit(body, R) {
+  const { F, A, nb, M } = R, details = body.details ?? [];
+  const pats = R.prims.some((p) => p.pat) || details.some((p) => p.pat && p.type !== "feathers");
+  const shade = body.shade ? shadeSpec(body.shade, body.prims) : null, MO = { ...MOTTLE, ...(body.mottle ?? {}) };
+  const fairCtx = details.some((q) => q.fair || q.type === "sweep") ? fairContext(F, A, nb, M.cell, shade, MO) : null;
+  const patterned = pats ? patternGroups(F.prims.filter((q) => !q.sub && !q.paint && q.src.pat)) : null;
   // (a DETAIL with a coat pattern and no frame of its own -- a fin sheet, a horn -- takes the frame of the nearest field
   //  shape painted with the same pattern: the spots on a whale shark's tail fin as big as those on its tail stock, and
   //  continuous across the seam; a membrane's own `r` is its thickness, not a girth)
@@ -879,6 +931,18 @@ function assemble(m, A, nb, eyes, coat, li, details, F, bi, PO, shade, MO = MOTT
     if (at) for (const r of patterned) if (r.src.pat === q.pat) { const d = r.d(at[0], at[1], at[2]); if (d < bd) { bd = d; best = r.src; } }
     if (best) q._frame = best._frame ?? patFrame(best);
   }
+  return { pats, shade, MO, fairCtx, patterned, details };
+}
+function assemble(m, A, nb, eyes, coat, li, details, F, bi, PO, shade, MO, slots, dm) {
+  const nv = m.pos.length / 3;
+  const em = eyes.map((e) => eyeMesh(e, li));
+  const ev = em.reduce((s, e) => s + e.P.length / 3, 0), et = em.reduce((s, e) => s + e.T.length / 3, 0);
+  const dv = dm.reduce((s, e) => s + e.P.length / 3, 0), dt = dm.reduce((s, e) => s + e.T.length / 3, 0);
+  const qv = coat ? coat.pos.length / 3 : 0;
+  const V = nv + ev + dv + qv, T = m.tri.length / 3 + et + dt + (coat ? coat.tri.length / 3 : 0);
+  const pos = new Float32Array(V * 3), nor = new Float32Array(V * 3), col = new Float32Array(V * 3), wet = new Float32Array(V), hair = new Float32Array(V);
+  const uv = new Float32Array(V * 2), si = new Uint16Array(V * 4), sw = new Float32Array(V * 4), index = new Uint32Array(T * 3);
+  const pat = { id: new Float32Array(V * 3), kt: new Float32Array(V * 3), p: new Float32Array(V * 4), q: new Float32Array(V * 4), r: new Float32Array(V * 4) };   // (always there: one material draws them all)
   const w = new Float64Array(nb), sc = [0, 0, 0];
   // the body
   for (let v = 0; v < nv; v++) {
@@ -892,7 +956,7 @@ function assemble(m, A, nb, eyes, coat, li, details, F, bi, PO, shade, MO = MOTT
     top4(w, nb, si, sw, 4 * v);
   }
   // (the patterns: the three groups each vertex needs, chosen over the whole mesh so its triangles agree -- patternsMesh)
-  if (patterned) patternsMesh(patterned, m.pos, m.tri, nv, Float64Array.from({ length: nv }, (_, v) => m.attr[v * A + PO]), pat);
+  if (slots) for (const k of ["id", "kt", "p", "q", "r"]) pat[k].set(slots[k]);
   index.set(m.tri, 0);
   let vo = nv, to = m.tri.length;
   const put = (G, colour, bone, src) => {

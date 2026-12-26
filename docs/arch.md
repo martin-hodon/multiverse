@@ -4044,3 +4044,125 @@ passages as openings and they get coffered vaults without being rebuilt as piers
 **tools/archgen/triumphal.py** builds a Roman triumphal arch from the pieces (body + lined passages, archivolts, keystones,
 the order on pedestals, ressauts, attic hollow or solid with plinths and panels, a newel stair in an end pier to the
 attic); the Arch of Constantine is the first built on it (constantine.py: 25.9 x 7.4 x 21 m, OSM orientation and fence).
+
+## The older landmarks brought up to the newer ones (2026-12-26)
+
+The first generation's landmarks were shells: right outside, one wallpaper or bare white inside. What was shared first, then
+building by building.
+
+- **Carved columns** (`arch/capital.js`): `colonnade` of the four orders draws a real Attic base, a shaft with entasis, the Ionic
+  scroll and the Corinthian bell with its two rows of leaves, from `detail` 4 and radius .15 up (`carving`). The parts' names are as
+  before, so finishes hold. `"carved": false` keeps the plain drum -- for the buildings whose leaves are made by hand
+  (khazneh, palais-garnier).
+- **A church's furnishing** (`tools/archgen/church.py`): six pieces in `assets/architecture/furniture/` (winged-altar, choir-stall,
+  pulpit, font, crown-light, triumph-cross), `furnish` to set them out on a z axis, `finish` to put their materials and the vaults'
+  before a church's own rules. Used by cologne, notre-dame, regensburg (through `gothic`), stephansdom and ulm (whose choir had no
+  vault: it has now). They are the KIND such a church has, not copies of its own pieces.
+- `church.dress(name, rules)` puts a building's inside rules before the finish it had; the finish counts them (`_inside`, `_church`),
+  so a generator run again replaces its own and leaves the rest.
+- `tools/archgen/lettering.py`: inscriptions in raised letters, as `bars`. `tools/archgen/paintkit.py`: `add_patterns`, which writes
+  a building's own patterns into a family's file and leaves every other line as it was.
+- **Pantheon**: round walls set out in 72 bays, the entablature in its members, niche pilasters, alternating pediments, Agrippa's
+  inscription, dentils, its marbles (`pantheon_paint.py`), its forecourt. **Taj Mahal**: it was one hall 47 m across; now the octagon
+  and its inner dome, eight rooms, the screen and the two cenotaphs. **Sheikh Zayed**: chandeliers, palm capitals, qibla wall,
+  mihrab, minbar. **Berliner Dom**: altar, pulpit, organ, pews, columns before the piers, its walls. Interiors' measures are
+  ESTIMATED where the generator says so.
+- **Pisa's cathedral, Sacre-Coeur, Karlskirche, Frauenkirche, Melk, St Paul's**: `tools/archgen/interiors.py`, called last by each
+  generator (`interiors.apply(name)`): `storey` designs a wall bay (dado, pilaster, panels, entablature) as one pattern from a
+  palette, `coffers` and `sky` a ceiling, `retable` a columned altarpiece. Pisa's transept and choir arches were glazed shut: open now.
+- **St Peter's** was one white hall 44 m high: now the nave's arcades and coffered barrel vault, four piers and their pendentives
+  under the dome, the arms open to their apses (a blank wall stood there), the baldachin, the Chair's altar. **US Capitol**: the
+  rotunda (its ring left out four bays where the doors belong; whole now), the Senate's and House's chambers. **Parliament**: the
+  dome hall, two chambers, its rooms marked as interiors. **Versailles**: the Hall of Mirrors' vault, the royal chapel (it had no
+  floor and no door). **Schwerin**, **Fulda**, **Munich's Frauenkirche**, **Jeronimos**, **Meissen** beside the Albrechtsburg: walls,
+  altars, pulpits, pews. All in `interiors.py`; a building with a `base.height` counts y from its floor, not from the ground.
+- **Surroundings**: only real parts of the monument (its court, precinct, pool, causeway) or a small monument that stands by it;
+  no ordinary buildings round it. Done so: the Pantheon's forecourt, the Temple of Heaven's court, the Forbidden City's court with its
+  walls and two gates, the Colosseum's pavement, boundary stones and Meta Sudans, the altar of Hephaestus, Minin and Pozharsky.
+- **Topkapi** (the Holy Mantle's and the Treasury's domed rooms, the pages' halls, and in the Harem, reached from the Second Court through the Carriage Gate and along the Golden Road,
+  the Imperial Hall, the Valide Sultan's court and hall and Murad III's Privy Chamber), **Drachenburg**, the
+  **Zwinger**, the **Grand Palace**: shells marked as rooms (`rooms_of`) and finished. **Milan**: choir, altars, pulpit. By finish alone:
+  the **Hassan II** hall's zellige and plaster, **Borobudur**'s and **Angkor**'s reliefs, **Didyma**'s paint. **Sultan Qaboos**: the chandelier.
+- **Florence** (the dome's Last Judgement, the octagonal choir, pietra forte), **Maria Laach** (the ciborium, stalls, the apse's mosaic), **St Mark's**
+  (the iconostasis, the Pala d'Oro, the pavement), the **Matthias Church** in Fisherman's Bastion (its painted walls, vaults, altar), **Byodo-in**
+  (the Amida, the bodhisattvas on clouds), **Caerphilly**'s hall, **Djenne** (mats, the mihrab), the **Erechtheion** (Callimachus' lamp, the
+  altars, coffers). The **Potala**'s top storey is hollow now (`potala.py`): the hall of the tomb stupas; and so is
+  the White Palace's great east hall (sixty-four pillars, the throne), its door on the stair tower's landing at 78.8, and the
+  entrance hall on its porch.
+- Looked at and left as they were: Notre-Dame de la Garde, Chenonceau, the Belvedere, Cordoba, Moritzburg, Hohenzollern, Hagia Sophia, St Isaac's,
+  El Pilar, the Imam Mosque, Alexander Nevsky, Dendera, Prambanan (its cellas stand open, the gods in them).
+- **Abu Simbel** (its halls' painted walls), **Kandariya** (the linga, ceiling, lamps), **Tikal** and **Chichen Itza** (stucco rooms; the jaguar throne and the
+  chac mool shown from the older temple inside), the arena's stonework. **Teotihuacan**: chinked volcanic stone instead of one grey, the Palace of
+  Quetzalpapalotl's painted patio (its pillars stand on multiples of 5 m: a pattern is laid from the building's zero, not from each pillar).
+- **Ways through**: every block had walls of its own and often no door in them, so rooms nobody could enter. `interiors.doorway(parts, name, face, x, z, y)`
+  cuts one (call it in the generator, before `apply`, once for each of the two walls that touch); `interiors.unpaned(parts)` takes the glass out of
+  doors in a wall with `glass`. Done for the Parliament (porch, ceremonial hall, dome hall, chambers and their galleries), Versailles (both upper
+  storeys, its gallery stair) and the US Capitol. `accesscheck` lists what is not reached; at a coarse `CELL` steep old stairs count as blocked, look
+  again at .22. Stairs that must be walked: riser .135, run .245 (`interiors.steps`).
+- Seen as open sites and left: Knossos, Djoser, Ur, Samarra, Park Guell, the Eiffel Tower, the Pont du Gard.
+- **Tower Bridge**: a stair in each tower from the road to the high walkways (34 m), three floors on a steel frame, brick lining; the walkways stand at z +-4 now,
+  clear of the corner turrets that shut their ends. `accesscheck` starts at the river and cannot reach the deck, so it lists the whole bridge.
+- Massing still, by choice: the Harem's service ranges, and the Potala's hundreds of small rooms round its three halls.
+- A palette name that isn't in `palettes.json` stops the WHOLE building from loading ("no palette"): `finishcheck` and `asmcheck` catch it, run them after a new rule.
+- `acropolis.py` rewrites `acropolis.json` without its hand-placed offerings: `git checkout` that file after running it.
+- `temples.py` rewrites `parthenon.json` without the `corner` triglyphs that file has: restore the file after running it.
+
+`DETAIL=2 node build/supportcheck.mjs <name>` checks a building with plain columns, many times faster (it can report floating finials that full detail does not, and it
+names a building whose shallow domes it cannot build).
+
+## Loading a building faster, and landmarks added (2026-12-26)
+
+**Where the time went** (Firefox, `assets.html`): one processor did the finishing (which rule each triangle takes), drew the patterns'
+tiles and built the meshes, and the page's start read every building's JSON to make its list. Before -> after: the page 9.4 -> 4.2 s; Aachen 51.5 -> ~9 s, Trevi
+33.2 -> 4.7, Versailles 13.6 -> 3.8, Cologne 3.0, St Basil .8.
+- `finishpool.js` + `finish_worker.js`: a building's parts are shared out among up to eight workers and joined in the parts' order: the same groups, float for
+  float. A small building (< 15,000 triangles) is done on the page; so is all of it in node, or when a worker fails (it says so on the console).
+- `archmat.js` `drawTilesNow` / `dropTileWorkers`: the tiles a finish names are drawn by workers too. `architecture.js` `archReady`: a building shown once
+  its finish is there, not twice.
+- `creatures.js` `BUILDINGS_WHEN_ASKED`: `assets.html` reads a building's JSON when it is picked. The game still reads what it needs at its start.
+- `patterns.js` tests a point only against the shapes near it.
+- Checked: `build/archtextcheck.mjs` (557 buildings), `asmcheck`, `linkcheck`, `materialcheck`, and the game's page started in Firefox.
+
+**The generators** (`tools/archgen/monument.py` is what they share: `Site(key, name)` writes building, finish and index in one):
+`antiquity.py` (tomb-of-cyrus, pyramid-of-cestius, samanid-mausoleum), `arches.py` (arch-of-titus, arch-of-septimius-severus, arc-du-carrousel),
+`greek_west.py` (temple-of-concordia, -segesta, -hera-ii, -poseidon, as they stand), `washington.py` (lincoln-memorial, jefferson-memorial,
+washington-monument), `passage_tombs.py` (newgrange, treasury-of-atreus), `roman_works.py` (maison-carree, library-of-celsus, porta-nigra).
+`ravenna.py` (mausoleum-of-theodoric, san-vitale, basilica-cistern), `belem.py` (belem-tower), `cathedrals.py` (reims, amiens, chartres, strasbourg: `gothic()`
+of `notre_dame.py` with their measures), `bridge_assets.py` (anji-bridge, ponte-di-rialto, ponte-sant-angelo), `dahshur.py` (bent-pyramid, red-pyramid,
+full size, their passages 2 m high so that they can be walked), `pula.py` (pula-arena, on the Colosseum's four-centre oval), `lion_gate.py` (lion-gate), `towers.py` (flatiron-building, empire-state-building,
+transamerica-pyramid, the-gherkin, turning-torso: a hall, a lift, storeys high up to walk), `memorials.py` (walhalla, mazar-e-quaid, niteroi-museum),
+`obelisks.py` (the four of Rome's squares and the Pantheon's, Paris, London, New York, Istanbul; `shaft()` draws one with its signs).
+`greek_ruins.py` (temple-of-aphaia, olympian-zeus, temple-of-apollo-bassae, tholos-of-delphi, meroe-pyramids; `column`, `beams`, `rubble` for any ruin),
+`cathedrals_more.py` (burgos, leon, st-vitus), `amphitheatres.py` (verona-, nimes-, arles-arena: `arena()`, whole seats with ways through them and two ring galleries),
+`roman_temples.py` (temple-of-hercules-victor, -portunus, -saturn, -vespasian, -antoninus-and-faustina, -vesta, -venus-genetrix, -venus-and-roma, and temple-of-vesta-tivoli),
+`ottoman_mosques.py` (selimiye, suleymaniye, sehzade, fatih-mosque, bayezid-mosque, mihrimah-edirnekapi, nuruosmaniye: `Mosque.hall`, a half dome or a wall of windows on any side).
+`eastern_domes.py` (ahmad-sanjar, gur-e-amir, bibi-khanym, itimad-ud-daulah, badshahi-mosque, humayun-tomb, bibi-ka-maqbara, qutb-minar, giralda: `onion(A, name, R, y, H)` finds the neck that gives a bulbous dome its height, `drum`, `well` a slab with a round opening).
+`towers_east.py` (oriental-pearl, tokyo-skytree, shanghai-tower, burj-al-arab, marina-bay-sands, einstein-tower: `turned` a closed outline turned round the axis -- a body with the lift's well up its middle --, `tube` along a path, `order` the parts by their lowest corner).
+`maya_nile.py` (temple-of-edfu, luxor-temple, temple-of-the-inscriptions, pyramid-of-the-magician: `pylon`, `cols` papyrus columns, masonry and stair tunnels cut out of a `meshkit.Solid`).
+`bridges_more.py` (32 famous bridges on `bridges.py`: `susp` and `stayed` build one from a table row, `half_through` an arch through its deck; Most SNP's saucer, Alamillo, Rio-Antirrio, Royal Albert, Gateshead by hand; walk check with `CELL=1`, the spans are kilometres).
+`cathedrals_gothic.py` (bourges, laon, rouen, salisbury, lincoln, york-minster, votivkirche, st-patricks, zagreb on `notre_dame.gothic`: `noTransept`, `westTowers: False`, `crossing_tower`, `east_end`). A `basilica` with `apse: 0` leaves the wall under the arcade's springing and the aisles' ends OPEN: the caller closes them (`east_end`), and `eastWindow` [{to, openings}] puts the great window in the wall above. A `flight` with `soffit: 0` is solid.
+`romanesque.py` (speyer-cathedral, worms-cathedral, trier-cathedral: class `Church` -- `nave`, `crossing`, `arms`, `choir`, `octagon`, `square_tower`, `round_tower`, `gallery` the dwarf gallery, `inside`; `finish(...)` its rules).
+`tuscan.py` (siena-cathedral on `Church`, orvieto-cathedral on round pillars; `front` the three-gabled front with mosaics). `early_mosques.py` (ibn-tulun, umayyad-mosque: `row` an arcade, `crest`, `mihrab`, `minbar`, `lamps`; pattern `mosaic/barada`).
+`paris_domes.py` (pantheon-paris: one arm placed four times by `turn`; invalides: rotunda, four arms, four round chapels, the open crypt).
+`romanesque_late.py` (bamberg-cathedral, naumburg-cathedral, durham-cathedral: `figure` a robed standing figure, `choir_bay`, `tower_feet`; `Church.spired`, `Church.polygon` a choir's end of five sides).
+
+THE SLOW TILES KEPT (2026-12-26, `tilestore.js`): in the asset viewer a pattern that took over .25 s to draw (a mosaic laid stone by stone, a story window) stays in the browser's IndexedDB, compressed for the GPU, under a hash of its definition and of all the code that draws it: Aachen opens in 13 s the first time and in 4-5 s after. `?tilestore=0` skips it.
+
+THE SHORT FORM (2026-12-26, the user: a building short in its file, large only when drawn). The buildings and the bridges are kept a line to a part, their meshes as `solids` -- `round`, `loft`, `rings`, or carved points packed as text -- each with the places it stands at (`tools/archgen/solids.py` says the format and writes it, `arch/solids.js` draws it); long `lines` of bars and `heights` of ground are packed too. 153 MB became 38. `kit.write_json` does it for every generator that uses it; after one that writes its file itself: `python3 tools/archgen/solids.py NAME`. The old form (`verts`, `faces`, indented) still loads. Nothing moves by more than about a millimetre, a repeated solid by 4 at most.
+A `dome` of `thickness` 0 has a flat disc across its foot: over an inner dome or a tall conch whose crown stands higher give it `cap: false`, or the disc cuts the crown off (seen from below as a hole). A `gallery-apse` whose spring + R - T passes floor + galH needs its roof made so (`Church.choir`).
+AACHEN's houses, shops and cafes and Saint Foillan's were taken away on 2026-12-26 at the user's wish; the cloister, the baptistery and the fountains stayed.
+Each has over it what is MEASURED (and by whom), ESTIMATED and NOT BUILT. Around a monument only what belongs to it stands, no ordinary buildings.
+- Not faults: the Tomb of Cyrus's steps cannot be climbed (a metre each); `accesscheck` lists wall and parapet tops wide enough to stand on
+  (Lincoln, Jefferson, Celsus); Severus's attic is reached at the default `CELL` only.
+- A semidome's (`sweep` .5) `cap: false` leaves its foot open to the room below; it opens toward -z, so `yaw` pi for an apse at the -z end.
+- A wall opening that ends less than a hand under the wall's top leaves a lintel nobody passes under: build a parapet with gaps from boxes.
+- `gothic()` takes `aisles`, `aisleWin` and, in `front`, `wall` (whole storeys between the towers), `sidePortal`, `towerFoot`, `towerMid`, `parapets`.
+- `accesscheck` lists the cathedrals' organ lofts and Pula's podium ends and tower floors (no stair is built to them): not faults.
+- An `oval` ring's openings are glazed unless the ring says `"glass": false`.
+- `towers.py` `Tower`: `slab` (a solid storey with the lift's well through it), `room` (a walked storey), `elevator(stops, speed)`; in its `write` a rule's part
+  name stands for its numbered fellows too. A roof of type `roof` has a flat ceiling at its foot: a hall going up under it needs slopes of its own (walhalla).
+- `meshkit.Solid` works without numpy as well (the same faces, slower).
+- `gothic()`: the vault's height comes from `spring`, `clerSpring` and the nave's width, not from `vaultY` (which hangs the lamps): compare the two (`leon` at first stood 1.7 m too high).
+- A `wall`'s openings are measured from its left end, but from its middle when they stand in `tiers`.
+- `tiers` of an `enclosure` take no `faces`: a storey with a door on one side only is an enclosure of its own under them (`giralda`, "shaft foot").
+- The coarse access grid misses a door 2.4 m wide through a wall 4 m thick now and then: walk it in .1 m cells before calling the room shut (`bibi-khanym`).

@@ -1,7 +1,7 @@
 {
  "name": "Pantheon",
  "building": "architecture/pantheon",
- "_about": "The Pantheon: brick-faced concrete outside, the portico in marble on columns of grey granite (red behind), lead on the dome and the portico roof; inside, walls revetted in coloured marbles, the coffered dome grey, the floor its opus sectile of porphyry discs and green squares in giallo antico.",
+ "_about": "The Pantheon in Hadrian's marbles: brick-faced concrete outside with its relieving arches, the portico in white marble on columns of grey granite (rose behind), bronze letters on its frieze; inside, a revetment of giallo antico, pavonazzetto, porphyry and serpentine by zones, fluted giallo columns, the coffered dome grey, the floor its discs and squares.",
  "stone": {
   "color": "#d9d0bd",
   "accent": "#c4b596",
@@ -11,12 +11,77 @@
   {
    "parts": "inner columns shafts",
    "pattern": "stone/granite",
-   "palette": "granite-red"
+   "palette": "granite-red",
+   "_about": "rose granite of Aswan"
   },
   {
    "parts": "front columns shafts",
    "pattern": "stone/granite",
-   "palette": "granite"
+   "palette": "granite",
+   "_about": "grey granite of Mons Claudianus"
+  },
+  {
+   "parts": "inscription",
+   "color": "#8a6a34",
+   "accent": "#5f4722",
+   "pat": "plain",
+   "_about": "the letters of gilt bronze"
+  },
+  {
+   "parts": [
+    "niche columns shafts",
+    "niche pilasters"
+   ],
+   "pattern": "stone/fluted",
+   "palette": [
+    "#cf9f58",
+    "#a8743a",
+    "#a8743a",
+    "#cf9f58"
+   ],
+   "_about": "fluted giallo antico"
+  },
+  {
+   "parts": "aedicula columns shafts",
+   "pattern": "stone/granite",
+   "palette": [
+    "#6b2e35",
+    "#5a262d",
+    "#7d3b42",
+    "#4b1f26"
+   ],
+   "_about": "porphyry"
+  },
+  {
+   "parts": [
+    "niche columns bases",
+    "niche columns capitals",
+    "niche columns abaci",
+    "aedicula columns bases",
+    "aedicula columns capitals",
+    "aedicula columns abaci",
+    "aedicula columns entablature",
+    "attic inner surrounds",
+    "aedicula pediments",
+    "aedicula round pediments",
+    "interior architrave",
+    "interior cornice",
+    "attic cornice"
+   ],
+   "pattern": "stone/marble",
+   "palette": "carrara",
+   "_about": "white marble: bases, capitals, the entablature, the aediculae"
+  },
+  {
+   "parts": "aediculae",
+   "pattern": "stone/revetment",
+   "palette": "marble-rose"
+  },
+  {
+   "parts": "interior frieze",
+   "align": "part",
+   "pattern": "panels/pantheon frieze",
+   "_about": "the porphyry frieze"
   },
   {
    "parts": [
@@ -32,17 +97,33 @@
    "parts": "dome",
    "pattern": "stone/plaster",
    "palette": "marble-grey",
-   "_about": "the coffered dome inside"
+   "_about": "the coffered dome inside: bare concrete"
   },
   {
-   "parts": "kind:moulding",
+   "parts": [
+    "pediment rake",
+    "upper pediment rake",
+    "kind:moulding"
+   ],
    "pattern": "stone/ashlar fine",
    "palette": "carrara",
-   "_about": "the cornices banding the drum: marble, on the brick"
+   "_about": "the cornices: marble, on the brick"
   },
   {
    "parts": [
     "outer wall",
+    "entrance"
+   ],
+   "surface": "wall",
+   "side": "out",
+   "above": 12.4,
+   "pattern": "panels/pantheon drum",
+   "_about": "the brick with its relieving arches"
+  },
+  {
+   "parts": [
+    "outer wall",
+    "entrance",
     "drum",
     "step",
     "intermediate block"
@@ -51,6 +132,39 @@
    "side": "out",
    "pattern": "stone/brick",
    "palette": "roman-brick"
+  },
+  {
+   "parts": "square",
+   "pattern": "floors/flagstones",
+   "palette": "travertine"
+  },
+  {
+   "parts": "attic back",
+   "surface": "wall",
+   "side": "in",
+   "pattern": "stone/marble",
+   "palette": "marble-grey",
+   "_about": "the blind windows' backs"
+  },
+  {
+   "parts": "attic inner",
+   "surface": "wall",
+   "side": "in",
+   "align": "part",
+   "pattern": "panels/pantheon attic",
+   "_about": "the attic's panels and pilasters"
+  },
+  {
+   "parts": [
+    "niches",
+    "niche piers",
+    "entrance and apse"
+   ],
+   "surface": "wall",
+   "side": "in",
+   "align": "part",
+   "pattern": "panels/pantheon wall",
+   "_about": "the revetment of the lower zone"
   },
   {
    "surface": "ceiling",
@@ -73,18 +187,12 @@
    "surface": "wall",
    "side": "in",
    "pattern": "stone/revetment",
-   "palette": "porphyry"
+   "palette": "marble-rose"
   },
   {
    "surface": "wall",
    "pattern": "stone/ashlar fine",
    "palette": "carrara"
-  },
-  {
-   "parts": "aedicula pediments",
-   "pattern": "stone/ashlar fine",
-   "palette": "carrara",
-   "_about": "the aediculae's pediments round the rotunda (2026-12-01: no rule took them -- finishcheck --bare)"
   }
  ]
 }

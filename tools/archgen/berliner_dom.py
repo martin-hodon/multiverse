@@ -159,6 +159,50 @@ for s, n in ((1, "south"), (-1, "north")):
     add(n + " wing parapet", {"type": "enclosure", "plan": {"rect": [WW, WL]}, "thickness": 0.5, "height": 1.0, "at": [[x0 + s * WW / 2, WH + 0.6, 0, 0]],
                               "_about": "its parapet"})
 
+# ---- INSIDE, FURNISHED (2026-12-26): giant gilt-capped columns before the piers, the altar under its aedicula at the back,
+# the pulpit, the great organ in the west arm, pews. The real plan's apses are not built: ESTIMATED, after its kind
+from church import M, dress
+from paintkit import add_patterns, R, veins, slab
+CH, CR = SPR - 1.6, .62
+pc = [(sx * a, sz * b) for sx in (-1, 1) for sz in (-1, 1) for a, b in ((S / 2 - .85, S / 2 + 1.5), (S / 2 + 1.5, S / 2 - .85))]
+add("pier columns", {"type": "colonnade", "order": "corinthian", "count": 1, "spacing": 1, "columnR": CR, "height": CH, "at": [[x, 0, z, 0] for x, z in pc], "_about": "giant Corinthian columns before the piers"})
+add("pier entablature", {"type": "box", "width": 1.75, "length": 1.75, "height": 1.6, "at": [[x, CH, z, 0] for x, z in pc], "_about": "a block of entablature over each, the arches springing beside it"})
+AZ = -IZ + 2.6
+al, ag, st = M(), M(), M()
+for k in range(5): st.box(-9 + .4 * k, 9 - .4 * k, .15 * k, .15 * (k + 1), -2.6, 5.0 - .4 * k)
+al.box(-4.6, 4.6, .75, 2.6, -2.5, -.5).box(-4.2, 4.2, 2.6, 10.6, -2.5, -1.7).box(-4.8, 4.8, 10.6, 11.2, -2.5, -.35).box(-4.9, 4.9, 11.7, 12.0, -2.5, -.2)
+al.plate([(-4.9, 12.0), (4.9, 12.0), (0, 14.3)], -2.4, -.5); al.box(-1.9, 1.9, .75, 1.75, .3, 1.5)
+ag.box(-4.7, 4.7, 11.2, 11.7, -2.45, -.4).box(-2.1, 2.1, 1.75, 1.9, .2, 1.6)
+for x0, x1, y0, y1 in ((-2.5, -2.2, 3.0, 9.6), (2.2, 2.5, 3.0, 9.6), (-2.5, 2.5, 9.6, 9.9), (-2.5, 2.5, 2.7, 3.0)): ag.box(x0, x1, y0, y1, -1.7, -1.5)
+ag.box(-.07, .07, 14.3, 16.0, -1.5, -1.36).box(-.5, .5, 15.2, 15.34, -1.5, -1.36)
+add("altar steps", st.part(at=[[0, 0, AZ, 0]], walked=True)); add("altar aedicula", al.part(at=[[0, 0, AZ, 0]], _about="the altar and the columned frame over it")); add("altar gilt", ag.part(at=[[0, 0, AZ, 0]]))
+add("altar columns", {"type": "colonnade", "order": "corinthian", "count": 1, "spacing": 1, "columnR": .38, "height": 8.0, "at": [[x, 2.6, round(AZ - 1.05, 3), 0] for x in (-3.9, -3.0, 3.0, 3.9)]})
+add("altar painting", {"type": "box", "width": 4.4, "length": .08, "height": 6.6, "at": [[0, 3.0, round(AZ - 1.66, 3), 0]], "_about": "the altarpiece"})
+add("pulpit", comp("furniture/pulpit", {}, [[12.6, 0, -12.6, round(-math.pi / 4, 6)]], _about="the pulpit by the crossing's pier"))
+add("font", comp("furniture/font", {}, [[-10.5, 0, -14.5, 0]]))
+add("seating", {"type": "zone", "zone": "seating", "w": 26.0, "d": 24.0, "h": 12, "at": [[0, 0, 5.0, round(Q, 7)]], "_about": "the preaching church's pews"})
+add("organ", {"type": "zone", "zone": "organ", "w": 12.0, "d": 3.0, "h": 17.0, "at": [[round(-IX + 2.0, 3), 0, 0, 0]], "_about": "the great organ (Sauer, 1905)"})
+DP = ["#e8dcc2", "#cdbb97", "#8a3f38", "#6d2c2a", "#c39a48", "#50665a", "#f2ead8", "#b9a582"]
+add_patterns("panels", {
+    "dom wall": {"size": [6.4, 15.0], "palette": DP, "ground": 0, "res": 2048, "_about": "a wall of a Wilhelmine church: a dado of green marble, red marble pilasters with gilt capitals, stucco panels, a gilt cornice at each storey",
+                 "layers": [veins(0, 7, .5, .35), R(6.4, 1.5, 0, -6.75, 5), R(6.4, .16, 0, -5.95, 6), *slab(.7, 11.0, -2.85, -.4, 2, 3, .9, .7, edge=6, t=.07), R(1.0, .8, -2.85, 5.5, 4), R(1.0, .35, -2.85, -5.7, 6),
+                            *slab(4.2, 6.0, .35, -1.9, 6, 7, .5, .5, edge=4, t=.08), *slab(3.6, 5.4, .35, -1.9, 2, 3, .5, .6, edge=6, t=.05), *slab(4.2, 2.8, .35, 3.2, 6, 1, .5, .5, edge=4, t=.08),
+                            {"shape": "petals", "n": 8, "r": .8, "inner": .1, "w": .3, "fill": 4, "at": [.35, 3.2]}, {"shape": "circle", "r": .2, "fill": 2, "at": [.35, 3.2]}, R(6.4, .5, 0, 6.35, 6), R(6.4, .14, 0, 6.75, 4), R(6.4, .5, 0, 7.15, 1), *[R(.2, .22, k * .4 - 3.0, 6.98, 6) for k in range(16)]]},
+    "dom altarpiece": {"size": [4.4, 6.6], "palette": ["#2c3a52", "#b98f3f", "#d8b98f", "#7d2f2b", "#e9dfc6", "#4a5a44", "#54402c", "#9fb0bd"], "ground": 0, "res": 1024, "_about": "an altarpiece: Christ standing in light between two kneeling figures (the kind, no one painting)",
+                       "layers": [{"shape": "ellipse", "rx": 2.0, "ry": 2.7, "at": [0, .6], "fill": 7}, {"shape": "ellipse", "rx": 1.4, "ry": 2.1, "at": [0, .7], "fill": 1}, {"shape": "ellipse", "rx": .95, "ry": 1.6, "at": [0, .8], "fill": 4}, R(4.4, 1.3, 0, -2.65, 5),
+                                  {"shape": "points", "points": [[-.62, -2.1], [.62, -2.1], [.42, 1.0], [.3, 1.5], [-.3, 1.5], [-.42, 1.0]], "fill": 3}, {"shape": "points", "points": [[-.3, -2.1], [.35, -2.1], [.2, 1.45], [-.15, 1.45]], "fill": 4}, {"shape": "circle", "r": .27, "at": [0, 1.8], "fill": 2}, {"shape": "circle", "r": .42, "line": .05, "at": [0, 1.85], "stroke": 1},
+                                  *[q for s in (-1, 1) for q in ({"shape": "points", "points": [[s * .95, -2.6], [s * 1.9, -2.6], [s * 1.75, -1.2], [s * 1.3, -.7], [s * 1.0, -1.2]], "fill": 5 if s > 0 else 0}, {"shape": "circle", "r": .2, "at": [s * 1.3, -.45], "fill": 2})]]}})
+dress("berliner-dom", [
+    {"parts": ["altar painting"], "pattern": "panels/dom altarpiece", "align": "part", "_about": "INSIDE: the altarpiece"},
+    {"parts": ["altar gilt", "pier columns capitals", "altar columns capitals", "pier columns bases", "altar columns bases", "pier columns abaci", "altar columns abaci"], "pattern": "roofs/gold leaf", "_about": "gilt"},
+    {"parts": ["pier columns shafts", "altar columns shafts"], "pattern": "stone/marble", "palette": ["#7d3a34", "#6a2e2a", "#8f4a42", "#c9b3a0"], "_about": "red marble"},
+    {"parts": ["pulpit sounding board", "font cover"], "color": "#4f3420", "accent": "#b48a3c", "pat": "wood"},
+    {"parts": ["altar aedicula", "altar steps", "pier entablature", "pulpit stone", "font stone"], "pattern": "stone/marble", "palette": "carrara"},
+    {"parts": ["pendentives", "great arches"], "side": "in", "pattern": "painted/gold mosaic", "_about": "mosaic on the pendentives and arches"},
+    {"surface": "ceiling", "side": "in", "pattern": "stone/stucco lines", "palette": ["#eee4cd", "#d9cba9", "#c39a48", "#cbbd9c"], "_about": "the flat ceilings of the arms"},
+    {"parts": ["body", "piers", *[f"corner tower {u} {v}" for u in ("front", "back") for v in ("east", "west")]], "surface": "wall", "side": "in", "pattern": "panels/dom wall", "align": "part", "_about": "the walls, storey by storey"},
+    {"surface": "floor", "side": "in", "pattern": "floors/octagon and dot", "palette": ["#d9cfba", "#6d3a34", "#efe7d6", "#4b5a52"]}])
+
 doc = {"name": "Berliner Dom",
        "_about": "BERLINER DOM, Berlin (1894-1905), neo-Renaissance/Baroque Revival, from components: the square preaching church under a flat roof walked on; inside, four piers and great arches carrying pendentives; over the roof a round stylobate, and on it the `drum-dome` -- a PERISTYLE of 32 columns round the tall drum, the green copper dome with its ribs, the lantern and the cross (~97m); four corner tower stages on the roof, each under a small copper dome on a colonnaded drum; the Lustgarten front with its deep round-arched portal niche between paired giant Corinthian columns, the attic, pediment and statues; the lower side wings. A `tower-stair` in the +x +z corner tower climbs to the roof, and a flight on to the gallery round the drum.",
        "params": {"detail": 4}, "base": {"height": 0.8, "steps": 4, "stepOut": 0.5, "margin": 4}, "railing": {"type": "balusters"}, "build": build, "parts": parts}

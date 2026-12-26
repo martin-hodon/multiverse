@@ -1,22 +1,155 @@
 {
-  "name": "Taj Mahal",
-  "building": "architecture/taj-mahal",
-  "_about": "The Taj Mahal: white Makrana marble, its panels framed in black inlay and flowering in pietra dura, the windows jalis; the minarets' blocks outlined in black; floors in stars and crosses; the finials gilt.",
-  "stone": {
-    "color": "#eeeae2",
-    "accent": "#d9d2c4",
-    "pat": "marble"
+ "name": "Taj Mahal",
+ "building": "architecture/taj-mahal",
+ "_about": "The Taj Mahal: white Makrana marble, its panels framed in black inlay and flowering in pietra dura, the windows jalis; the minarets' blocks outlined in black; floors in stars and crosses; the finials gilt.",
+ "stone": {
+  "color": "#eeeae2",
+  "accent": "#d9d2c4",
+  "pat": "marble"
+ },
+ "rules": [
+  {
+   "parts": [
+    "screen jali"
+   ],
+   "pattern": "panels/jali",
+   "palette": "mughal",
+   "_about": "INSIDE: the pierced screen"
   },
-  "rules": [
-    {"parts": ["finial"], "pattern": "roofs/gold leaf"},
-    {"parts": ["dome", "chhatris"], "surface": "roof", "pattern": "stone/marble", "palette": "carrara"},
-    {"parts": "minarets", "surface": "wall", "pattern": "stone/ashlar fine", "palette": "marble-inlay"},
-    {"parts": "plinth", "surface": "wall", "pattern": "stone/ashlar fine", "palette": "marble-inlay"},
-    {"surface": "floor", "side": "in", "pattern": "floors/star and cross", "palette": "mughal"},
-    {"surface": "floor", "pattern": "floors/star and cross", "palette": "marble-bw"},
-    {"parts": ["pishtaq crowns", "drum"], "surface": "wall", "pattern": "panels/pietra dura", "palette": "mughal", "_about": "the inlay where it is thick"},
-    {"parts": ["iwan frame 1", "iwan frame 2", "iwan frame 3", "iwan frame 4"], "color": "#67625a", "accent": "#efe9dd", "pat": "ornament", "_about": "the black calligraphy on its white band"},
-    {"surface": "wall", "pattern": "stone/marble", "palette": "carrara", "_about": "the white marble"},
-    {"parts": "hood", "pattern": "stone/marble", "palette": "carrara", "_about": "the iwans' half-dome hoods (2026-12-01: no rule took them -- finishcheck --bare)"}
-  ]
+  {
+   "parts": [
+    "cenotaph of Mumtaz Mahal",
+    "cenotaph of Shah Jahan",
+    "screen foot",
+    "screen rail",
+    "screen posts"
+   ],
+   "pattern": "panels/pietra dura",
+   "palette": "mughal",
+   "scale": 0.4,
+   "_about": "the finest of the inlay"
+  },
+  {
+   "parts": [
+    "lamp",
+    "lamp chain"
+   ],
+   "color": "#7a5a2e",
+   "accent": "#4f3a1d",
+   "pat": "metal"
+  },
+  {
+   "parts": [
+    "octagon band"
+   ],
+   "pattern": "panels/taj inscription",
+   "align": "part"
+  },
+  {
+   "parts": [
+    "octagon lower",
+    "octagon upper",
+    "room walls",
+    "tomb"
+   ],
+   "surface": "wall",
+   "side": "in",
+   "below": 8.4,
+   "pattern": "panels/taj dado",
+   "align": "part",
+   "_about": "the dado of flowering plants"
+  },
+  {
+   "parts": [
+    "inner dome"
+   ],
+   "pattern": "stone/marble",
+   "palette": "carrara"
+  },
+  {
+   "parts": [
+    "octagon lower",
+    "octagon upper",
+    "room walls",
+    "tomb",
+    "octagon cornice"
+   ],
+   "surface": "wall",
+   "side": "in",
+   "pattern": "panels/taj wall"
+  },
+  {
+   "parts": [
+    "finial"
+   ],
+   "pattern": "roofs/gold leaf"
+  },
+  {
+   "parts": [
+    "dome",
+    "chhatris"
+   ],
+   "surface": "roof",
+   "pattern": "stone/marble",
+   "palette": "carrara"
+  },
+  {
+   "parts": "minarets",
+   "surface": "wall",
+   "pattern": "stone/ashlar fine",
+   "palette": "marble-inlay"
+  },
+  {
+   "parts": "plinth",
+   "surface": "wall",
+   "pattern": "stone/ashlar fine",
+   "palette": "marble-inlay"
+  },
+  {
+   "surface": "floor",
+   "side": "in",
+   "pattern": "floors/star and cross",
+   "palette": "mughal"
+  },
+  {
+   "surface": "floor",
+   "pattern": "floors/star and cross",
+   "palette": "marble-bw"
+  },
+  {
+   "parts": [
+    "pishtaq crowns",
+    "drum"
+   ],
+   "surface": "wall",
+   "pattern": "panels/pietra dura",
+   "palette": "mughal",
+   "_about": "the inlay where it is thick"
+  },
+  {
+   "parts": [
+    "iwan frame 1",
+    "iwan frame 2",
+    "iwan frame 3",
+    "iwan frame 4"
+   ],
+   "color": "#67625a",
+   "accent": "#efe9dd",
+   "pat": "ornament",
+   "_about": "the black calligraphy on its white band"
+  },
+  {
+   "surface": "wall",
+   "pattern": "stone/marble",
+   "palette": "carrara",
+   "_about": "the white marble"
+  },
+  {
+   "parts": "hood",
+   "pattern": "stone/marble",
+   "palette": "carrara",
+   "_about": "the iwans' half-dome hoods (2026-12-01: no rule took them -- finishcheck --bare)"
+  }
+ ],
+ "_inside": 7
 }

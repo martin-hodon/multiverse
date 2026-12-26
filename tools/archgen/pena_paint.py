@@ -98,7 +98,7 @@ def rules(role):
     add("copper", "materials/metal", ["#b8683c", "#a5582f", "#cf8555", "#7d4022"]); add("brass", "materials/metal", ["#b8924a", "#a37f3c", "#d1ac64", "#7d5f2a"]); add("mantel stone", "stone/marble", "carrara"); add("soot", "stone/plaster", ["#26221f", "#1e1b18", "#332e2a", "#141210"]); add("porcelain", "tiles/iznik rumi", ["#edeae2", "#2f5a94", "#7f9ccc", "#c9b06a"], scale=.4); add("flowers", "stone/plaster", ["#c9566a", "#e0a0a8", "#e8d9c0", "#8a3a4a"], scale=.2); add("lamp shade", "fabrics/plain", ["#e6d3a4", "#d8c28f", "#f0e2bf"]); add("tile stove", p("green tile")); add("plate", p("blue tile"), scale=.55)
     add("curtain red", "fabrics/damask", ["#8c3532", "#97403b", "#b98a52"], scale=1.5); add("curtain green", "fabrics/damask", ["#566b4c", "#617757", "#a3a46e"], scale=1.5)
     for k in ("landscape", "seapiece", "portrait", "still life"): add(f"picture {k}", p(k), whole=True, align="part")
-    add("stained glass", "glass/saint virgin", None, align="part", whole=True)
+    add("stained glass", "glass/saint virgin", None, map="opening", turn=90)   # (a tall light lies on its side in its tile)
     return R
 
 

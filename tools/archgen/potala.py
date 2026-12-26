@@ -214,6 +214,10 @@ A("red palace curtains", {"type": "box", "width": 19.0, "length": .5, "height": 
 pR = penbu(D, "red palace penbu", RP, h=3.2, mirrors="s", every=6.0, gaps={"e": [(-55.6, -51.6)], "s": [(-14.4, 6.4)]})   # (behind the centre bay: its roof one with this)
 pRC = penbu(D, "red palace centre penbu", RPC, h=3.2, mirrors="s", every=5.0, coping=0, gaps={"n": [(-16.0, 8.0)]})
 RT = mass("red palace top storey", -30.0, 22.0, -56.0, -16.0, 105.5, .0, y0=100.0, about="its top storey over the roof terrace, carrying the gilt roofs", walked=True)
+# the top storey is hollow: the chapel hall, its door on the south between two windows, its flat roof a slab
+D.parts["red palace top storey"] = {"type": "enclosure", "plan": {"rect": [52.0, 40.0]}, "thickness": 1.1, "height": 5.0, "glass": False, "interior": True, "at": [[-4.0, 100.0, -36.0, 0]],
+    "faces": {"0": [{"at": -1.915, "width": 2.0, "sill": 0, "springing": 2.8, "head": {"profile": "flat"}, "glass": False}]}, "_about": "its top storey over the roof terrace, carrying the gilt roofs: the chapel hall inside"}
+A("red palace top roof", {"type": "box", "width": 52.0, "length": 40.0, "height": .5, "at": [[-4.0, 105.0, -36.0, 0]], "walked": True}, about="the top storey's flat roof")
 WIN += RT.windows([102.0], every=3.6, faces="sew", blank={"w": [(-35.0, -28.0)]})
 penbu(D, "red palace top penbu", RT, h=1.6, mirrors="s", every=5.0, gaps={"w": [(-33.6, -29.8)]})
 # the white base under the Red Palace: its lower storeys whitewashed, stepping down to the rock
@@ -239,6 +243,21 @@ WINL += WP.windows(rows(47.5, 83.0), every=3.6, faces="s", margin=3.0, keep=rhyt
 WIN += WP.windows(rows(47.5, 76.0), every=3.8, faces="e", margin=3.0, blank={"e": [(-47.0, -16.0)]}, keep=rhythm(4))
 WIN += WP.windows(rows(62.0, 83.0, 4.0), every=4.2, faces="n", margin=3.0)
 pW = penbu(D, "white palace penbu", WP, h=2.6, mirrors="se", every=6.0, gaps={"e": [(-41.6, -38.0)]})
+# THE GREAT EAST HALL (Tsomchen Shar) in its top storeys: the mass stops at the hall's floor, the walls go on round the hall with
+# the same batter, a slab over them; its door from the stair tower's landing
+from church import M
+HF, HC, HX0, HX1, HZ0, HZ1, HD = 78.8, 85.2, 82.0, 110.4, -53.8, -25.8, -39.8          # (floor, ceiling, the hall's sides, its door's middle)
+_o = lambda y: WP.off(y); _full = D.parts["white palace"]
+D.parts["white palace"] = {**_full, "plan": {"rect": [r4(66.0 + 2 * _o(HF)), r4(52.0 + 2 * _o(HF))]}, "height": r4(HF - WP.y0), "batter": {"out": r4(_o(WP.y0) - _o(HF))}}
+_w = M()
+def _wall(x0, x1, z0, z1, y0=HF, y1=HC, lean=""):
+    """a piece of the walls, the sides named in `lean` on the outer face"""
+    _w.rings([[(x0 - (_o(y) if "w" in lean else 0), y, z0 - (_o(y) if "n" in lean else 0)), (x1 + (_o(y) if "e" in lean else 0), y, z0 - (_o(y) if "n" in lean else 0)),
+               (x1 + (_o(y) if "e" in lean else 0), y, z1 + (_o(y) if "s" in lean else 0)), (x0 - (_o(y) if "w" in lean else 0), y, z1 + (_o(y) if "s" in lean else 0))] for y in (y0, y1)])
+_wall(46.0, HX0, -60.0, -8.0, lean="wns"); _wall(HX0, 112.0, -60.0, HZ0, lean="en"); _wall(HX0, 112.0, HZ1, -8.0, lean="es")
+_wall(HX1, 112.0, HZ0, HD - 1.0, lean="e"); _wall(HX1, 112.0, HD + 1.0, HZ1, lean="e"); _wall(HX1, 112.0, HD - 1.0, HD + 1.0, HF + 2.4, HC, "e")
+A("white palace hall walls", _w.part(), about="the White Palace's top storeys round the great east hall")
+A("white palace hall roof", {"type": "box", "width": 66.0, "length": 52.0, "height": .8, "at": [[79.0, HC, -34.0, 0]], "walked": True})
 T44 = mass("white palace terrace", 40.0, 118.0, -5.6, 13.0, 44.0, .08,
            about="the terrace before the White Palace, on the great white walls the zigzag stairways climb", walked=True)
 WIN += T44.windows(rows(T44.y0 + 6.0, 40.0, 4.0), every=6.0, faces="s", margin=6.0, blank={"s": [(86.0, 100.0)]})
@@ -265,13 +284,16 @@ PO = mass("white palace porch", 112.0, 124.0, -45.6, -18.0, 53.6, .0, y0=44.0, a
 WIN += PO.windows([47.5, 50.5], every=3.0, faces="s", margin=1.8)
 A("white palace porch columns", {"type": "column", "radius": .32, "height": 9.6, "sides": 8, "at": [[124.3, 44.0, r4(z), 0] for z in (-41.0, -37.5, -22.5, -19.0)]})
 POR = 53.6
-A("white palace sunlight gallery", {"type": "box", "width": .7, "length": 30.0, "height": 6.4, "at": [[112.35, 77.6, -31.0, 0]]},
+A("white palace sunlight gallery", {"type": "box", "width": .7, "length": 21.4, "height": 6.4, "at": [[112.35, 77.6, -26.7, 0]]},
   about="the White Palace's top storeys over the court: the Sunlight Halls' gallery, dark under its curtains")
 A("white palace sunlight gallery trim", {"type": "box", "width": .9, "length": 31.0, "height": .5, "at": [[112.4, 84.0, -31.0, 0]]})
 PH = mass("white palace porch hall", 112.0, 119.0, -35.0, -21.0, 60.6, .0, y0=POR, about="the entrance hall on the porch, two storeys, its front on red columns behind a black curtain")
+D.parts["white palace porch hall"] = {"type": "enclosure", "plan": {"rect": [7.0, 14.0]}, "thickness": .8, "height": 7.0, "glass": False, "interior": True, "at": [[115.5, POR, -28.0, 0]],
+    "faces": {"0": [], "2": [], "3": [], "1": [{"at": 0, "width": 2.4, "sill": 0, "springing": 2.5, "head": {"profile": "flat"}, "glass": False}]}, "_about": "the entrance hall on the porch, two storeys, its front on red columns behind a black curtain: hollow, painted"}
+A("white palace porch hall roof", {"type": "box", "width": 5.4, "length": 12.4, "height": .5, "at": [[115.5, POR + 6.5, -28.0, 0]], "walked": True})
 A("white palace porch hall columns", {"type": "column", "radius": .3, "height": 7.0, "sides": 8, "at": [[119.7, POR, r4(z), 0] for z in (-34.4, -30.2, -25.8, -21.6)]})
 penbu(D, "white palace porch hall penbu", PH, h=1.2, mirrors="e", every=3.5, coping=.2)
-A("white palace porch curtain", {"type": "box", "width": .4, "length": 12.0, "height": 4.8, "at": [[119.25, 54.6, -28.0, 0]]})
+A("white palace porch curtain", {"type": "box", "width": .4, "length": 12.0, "height": 2.9, "at": [[119.25, 56.5, -28.0, 0]]})
 TRI = []
 nT = round((POR - 44.0) / .2); rT = (POR - 44.0) / nT; runT = .28
 for z in (-35.0, -30.0, -25.0):
@@ -289,12 +311,17 @@ assert len(FL) % 2 == 0, FL                      # (an even count arrives at the
 lane = TX0 + .45 + SD
 A("white palace stair tower", {"type": "enclosure", "plan": {"rect": [r4(TX1 - TX0), r4(TZ1 - TZ0)]}, "thickness": .45, "height": r4(86.0 - POR),
                                "at": [[r4((TX0 + TX1) / 2), POR, r4((TZ0 + TZ1) / 2), 0]],
-                               "faces": {"0": [{"at": -2.4, "width": 1.4, "sill": 0, "springing": 2.3, "head": {"profile": "flat"}}]}},
+                               "faces": {"0": [{"at": -2.4, "width": 1.4, "sill": 0, "springing": 2.3, "head": {"profile": "flat"}}],
+                                         "3": [{"at": 0, "width": 1.5, "sill": r4(HF - POR), "springing": r4(HF - POR + 2.2), "head": {"profile": "flat"}, "glass": False}]}},   # (3: into the great east hall)
   about="the stair tower in the court's corner, up the White Palace's east face to its roof (its walls' heads level with the roof: stepped over onto it)")
 TB = Block(TX0, TX1, TZ0, TZ1, POR, 86.0 - POR, 0.0)
 WIN += TB.windows(rows(62.6, 81.0, 4.6), every=2.4, faces="es", margin=1.4)
 penbu(D, "white palace stair tower penbu", TB, h=1.6, t=.55, mirrors=None, gaps={"w": [(-43.0, -37.0)]})
 A("white palace stair", switchback(FL, RZ, SR, SW, SG, SD, [r4(lane), POR, r4(TZ0 + .45 + SW / 2 + .05), 0.0]))
+_v = M()
+_v.box(111.9, TX0 + .05, HF - .4, HF, HD - 1.3, HD + 1.3).box(111.9, TX0, HF + 2.4, HF + 2.8, HD - 1.3, HD + 1.3)
+for _q in (-1, 1): _v.box(111.9, TX0, HF, HF + 2.4, min(HD + _q, HD + _q * 1.3), max(HD + _q, HD + _q * 1.3))
+A("white palace hall passage", _v.part(), about="the covered way from the stair's landing into the great east hall")
 A("white palace stair bridge", {"type": "box", "width": 4.0, "length": 2.8, "height": 1.0, "at": [[112.9, 85.0, -39.8, 0]], "walked": True})
 
 # ================================================================ WEST: the monks' quarters, the west wing, the bastion
@@ -643,3 +670,4 @@ write_json("assets/finishes/potala.json", {"name": "Potala Palace", "building": 
            "stone": {"color": "#f3eee2", "accent": "#e4ddcd", "pat": "plaster"}, "rules": rules})
 index_add(("Architecture", "architecture/potala"), ("Finishes", "finishes/potala"))
 print(f"windows {len(WIN)} + {len(WINL)} with lintels")
+import interiors; interiors.apply("potala")   # the chapel hall in the top storey (interiors.py)

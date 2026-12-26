@@ -790,24 +790,35 @@ function prepareDabs(p, q) {
 // layer of cells straddles z = 0 (samples at z = +-cell/2, +-3cell/2 ...), the layer at -cell/2 a copy of the one at
 // +cell/2 -- so no grid edge crosses the plane, every face lies on the +z side, and the vertices of that middle layer
 // lie exactly ON the plane (z = 0, flagged in `mid`): the half's open boundary, along the midline. mirrorMesh makes it whole.
-export function surfaceNets(dist, box, cell, { half = false } = {}) {
+// (the GRID and its SAMPLES are their own functions, 2026-12-26: the layers may be sampled in slabs by several workers at
+//  once -- bodyworker.js, the asset viewer's -- and handed in as `f`: the same numbers)
+export function netGrid(box, cell, half) {
   const lo = box.lo.slice(), hi = box.hi.slice();
   if (half) { hi[2] = Math.max(hi[2], -lo[2]); lo[2] = 0; }
   const o = lo.map((v) => v - 2 * cell), n = hi.map((v, k) => Math.ceil((v + 2 * cell - o[k]) / cell) + 1);
   if (half) { o[2] = -cell / 2; n[2] = Math.ceil((hi[2] + 2 * cell - o[2]) / cell) + 1; }
-  const [nx, ny, nz] = n, sxy = nx * ny, f = new Float32Array(nx * ny * nz), k0 = half ? 1 : 0;
+  return { o, n, cell, k0: half ? 1 : 0 };
+}
+export function sampleLayers(dist, { o, n, cell, k0 }, kA, kB) {   // the layers kA .. kB - 1
+  const [nx, ny, nz] = n, sxy = nx * ny, f = new Float32Array(sxy * (kB - kA));
   // (a NARROW BAND: the field first every S cells; a sample whose nearest coarse one is further from the surface than
   //  it can be from that sample -- the field's slope is about one -- takes that one's value: only the sign matters there)
   // (the half: its coarse grid from the layer at +cell/2 up, and the layer below it -- at -cell/2 -- that layer's copy)
   const S = 4, mx = Math.ceil((nx - 1) / S) + 1, my = Math.ceil((ny - 1) / S) + 1, mz = Math.ceil((nz - 1 - k0) / S) + 1, g = new Float32Array(mx * my * mz);
-  for (let k = 0; k < mz; k++) for (let j = 0; j < my; j++) for (let i = 0; i < mx; i++)
+  const mA = Math.round((kA - k0) / S), mB = Math.round((kB - 1 - k0) / S);
+  for (let k = mA; k <= mB; k++) for (let j = 0; j < my; j++) for (let i = 0; i < mx; i++)
     g[i + mx * (j + my * k)] = dist(o[0] + i * S * cell, o[1] + j * S * cell, o[2] + (k * S + k0) * cell);
   const band = S * cell * 1.25;
   const ri = Int32Array.from({ length: nx }, (_, i) => Math.round(i / S)), rj = Int32Array.from({ length: ny }, (_, j) => mx * Math.round(j / S));
-  for (let k = k0; k < nz; k++) { const rk = mx * my * Math.round((k - k0) / S); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+  for (let k = kA; k < kB; k++) { const rk = mx * my * Math.round((k - k0) / S); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
     const c = g[ri[i] + rj[j] + rk];
-    f[i + nx * j + sxy * k] = Math.abs(c) > band ? c : dist(o[0] + i * cell, o[1] + j * cell, o[2] + k * cell);
+    f[i + nx * j + sxy * (k - kA)] = Math.abs(c) > band ? c : dist(o[0] + i * cell, o[1] + j * cell, o[2] + k * cell);
   } }
+  return f;
+}
+export function surfaceNets(dist, box, cell, { half = false, f = null } = {}) {
+  const G = netGrid(box, cell, half), { o, n, k0 } = G, [nx, ny, nz] = n, sxy = nx * ny;
+  if (!f) { f = new Float32Array(sxy * nz); f.set(sampleLayers(dist, G, k0, nz), sxy * k0); }
   if (half) f.copyWithin(0, sxy, 2 * sxy);
   // (2026-11-08: the same vertices and faces in the same order as ever, found faster -- each cell's corners read by
   //  their offsets, and the faces looked for only along the stretch of each row that has cells with vertices)
@@ -1001,14 +1012,14 @@ export function simplify({ pos: P0, tri: T0, mid: M0 = null }, target, { minQ = 
   const qerr = (x, y, z) => q[0] * x * x + 2 * q[1] * x * y + 2 * q[2] * x * z + 2 * q[3] * x + q[4] * y * y + 2 * q[5] * y * z + 2 * q[6] * y + q[7] * z * z + 2 * q[8] * z + q[9];
   // the best place for the joined vertex: where the summed quadric is least (solved), else the better of the ends and
   // the middle -- into bC (its cost) and bX, bY, bZ; bOK false when there is none
-  let bC = 0, bX = 0, bY = 0, bZ = 0, bOK = false;
+  let bC = 0, bX = 0, bY = 0, bZ = 0, bOK = false, bE = Infinity;
+  const cand = (x, y, z) => { if (mid !== null && !(z > 0)) return; const e = qerr(x, y, z); if (e < bE) { bE = e; bX = x; bY = y; bZ = z; bOK = true; } };   // (a half's: none across the plane)
   const best = (a, b) => {
     for (let k = 0; k < 10; k++) q[k] = Q[10 * a + k] + Q[10 * b + k];
     if (mid && (mid[a] || mid[b])) return bestOnPlane(a, b);
     const ax = P[3 * a], ay = P[3 * a + 1], az = P[3 * a + 2], bx = P[3 * b], by = P[3 * b + 1], bz = P[3 * b + 2];
     const mx = (ax + bx) / 2, my = (ay + by) / 2, mz = (az + bz) / 2;
-    let bc = Infinity; bOK = false;
-    const cand = (x, y, z) => { if (mid && !(z > 0)) return; const e = qerr(x, y, z); if (e < bc) { bc = e; bX = x; bY = y; bZ = z; bOK = true; } };   // (a half's: none across the plane)
+    bE = Infinity; bOK = false;
     cand(ax, ay, az); cand(bx, by, bz); cand(mx, my, mz);
     const A0 = q[0], A1 = q[1], A2 = q[2], A3 = q[1], A4 = q[4], A5 = q[5], A6 = q[2], A7 = q[5], A8 = q[7], r0 = -q[3], r1 = -q[6], r2 = -q[8];
     const det = A0 * (A4 * A8 - A5 * A7) - A1 * (A3 * A8 - A5 * A6) + A2 * (A3 * A7 - A4 * A6);
@@ -1020,7 +1031,7 @@ export function simplify({ pos: P0, tri: T0, mid: M0 = null }, target, { minQ = 
       const el = hyp3(ax - bx, ay - by, az - bz);
       if (hyp3(s0 - mx, s1 - my, s2 - mz) < el) cand(s0, s1, s2);
     }
-    bC = Math.max(0, bc);
+    bC = Math.max(0, bE);
   };
   // (on the plane: the ends that are on it, the middle of the two brought onto it, and the least of the quadric there --
   //  z = 0, a 2x2 solve; its cost twice the half's)
@@ -1041,33 +1052,33 @@ export function simplify({ pos: P0, tri: T0, mid: M0 = null }, target, { minQ = 
   };
   // a binary heap of (cost, a, b, ver a, ver b, x, y, z): the entries in typed arrays by SLOT (a popped entry's slot
   // used again), the heap itself of slots -- the very order of the heap of arrays it replaced, each step moving one int
-  let cap = 1024, H = 0, nSlot = 0, nFree = 0, heap = new Int32Array(cap), free = new Int32Array(cap);
-  let ec = new Float64Array(cap), ei = new Int32Array(4 * cap), ep = new Float64Array(3 * cap);
+  let cap = 1024, H = 0, nSlot = 0, nFree = 0, heap = new Int32Array(cap), hc = new Float64Array(cap), free = new Int32Array(cap);   // (hc: the cost of what is at each place of the heap -- read there, not through the slot)
+  let ei = new Int32Array(4 * cap), ep = new Float64Array(3 * cap);
   const grow = () => {
     cap *= 2;
     const h2 = new Int32Array(cap), f2 = new Int32Array(cap), c2 = new Float64Array(cap), i2 = new Int32Array(4 * cap), p2 = new Float64Array(3 * cap);
-    h2.set(heap); f2.set(free); c2.set(ec); i2.set(ei); p2.set(ep); heap = h2; free = f2; ec = c2; ei = i2; ep = p2;
+    h2.set(heap); f2.set(free); c2.set(hc); i2.set(ei); p2.set(ep); heap = h2; free = f2; hc = c2; ei = i2; ep = p2;
   };
-  const up = (i) => { const s = heap[i], c = ec[s]; while (i > 0) { const j = (i - 1) >> 1, t = heap[j]; if (ec[t] <= c) break; heap[i] = t; i = j; } heap[i] = s; };
+  const up = (i) => { const s = heap[i], c = hc[i]; while (i > 0) { const j = (i - 1) >> 1; if (hc[j] <= c) break; heap[i] = heap[j]; hc[i] = hc[j]; i = j; } heap[i] = s; hc[i] = c; };
   const down = (i) => {
-    const s = heap[i], c = ec[s];
+    const s = heap[i], c = hc[i];
     for (;;) {
       const l = 2 * i + 1, r = l + 1;
       let m = -1, mc = c;
-      if (l < H && ec[heap[l]] < mc) { m = l; mc = ec[heap[l]]; }
-      if (r < H && ec[heap[r]] < mc) m = r;
+      if (l < H && hc[l] < mc) { m = l; mc = hc[l]; }
+      if (r < H && hc[r] < mc) m = r;
       if (m < 0) break;
-      heap[i] = heap[m]; i = m;
+      heap[i] = heap[m]; hc[i] = hc[m]; i = m;
     }
-    heap[i] = s;
+    heap[i] = s; hc[i] = c;
   };
   const push = (a, b) => {
     best(a, b);
     if (!bOK) return;
     if (H === cap || nSlot === cap) grow();
     const s = nFree ? free[--nFree] : nSlot++;
-    ec[s] = bC; ei[4 * s] = a; ei[4 * s + 1] = b; ei[4 * s + 2] = ver[a]; ei[4 * s + 3] = ver[b]; ep[3 * s] = bX; ep[3 * s + 1] = bY; ep[3 * s + 2] = bZ;
-    heap[H++] = s; up(H - 1);
+    ei[4 * s] = a; ei[4 * s + 1] = b; ei[4 * s + 2] = ver[a]; ei[4 * s + 3] = ver[b]; ep[3 * s] = bX; ep[3 * s + 1] = bY; ep[3 * s + 2] = bZ;
+    heap[H] = s; hc[H] = bC; up(H++);
   };
   let pa = 0, pb = 0, pva = 0, pvb = 0, px = 0, py = 0, pz = 0;
   const pop = () => {   // (the top into pa..pz, its slot freed; the last moved to the top and sifted down)
@@ -1075,24 +1086,29 @@ export function simplify({ pos: P0, tri: T0, mid: M0 = null }, target, { minQ = 
     pa = ei[4 * s]; pb = ei[4 * s + 1]; pva = ei[4 * s + 2]; pvb = ei[4 * s + 3]; px = ep[3 * s]; py = ep[3 * s + 1]; pz = ep[3 * s + 2];
     free[nFree++] = s;
     H--;
-    if (H) { heap[0] = heap[H]; down(0); }
+    if (H) { heap[0] = heap[H]; hc[0] = hc[H]; down(0); }
   };
-  { const seen = new Set();
-    for (let f = 0; f < nf0; f++) for (let c = 0; c < 3; c++) {
-      const a = T[3 * f + c], b = T[3 * f + (c + 1) % 3], key = Math.min(a, b) * nv + Math.max(a, b);
-      if (!seen.has(key)) { seen.add(key); push(Math.min(a, b), Math.max(a, b)); }
-    } }
+  // (each edge once, when it is first met: not if an earlier side of this face, or an earlier face at its end, has it)
+  const has = (g, b) => T[3 * g] === b || T[3 * g + 1] === b || T[3 * g + 2] === b;
+  for (let f = 0; f < nf0; f++) edges: for (let c = 0; c < 3; c++) {
+    const a = T[3 * f + c], b = T[3 * f + (c + 1) % 3], lo = Math.min(a, b), hi = Math.max(a, b);
+    for (let e = 0; e < c; e++) { const p = T[3 * f + e], r = T[3 * f + (e + 1) % 3]; if ((p === a && r === b) || (p === b && r === a)) continue edges; }
+    const L = vf[lo];
+    for (let i = 0; i < L.length && L[i] < f; i++) if (has(L[i], hi)) continue edges;
+    push(lo, hi);
+  }
   // a vertex's ring: its live faces' other corners, each once, in the order they are first met (as a Set kept them)
   const stamp = new Int32Array(nv), stampB = new Int32Array(nv);
   let st = 0, stB = 0;
   const ringInto = (v, out, S, s) => {
     let n = 0;
     S[v] = s;
-    for (const f of vf[v]) if (fAlive[f]) for (let c = 0; c < 3; c++) { const u = T[3 * f + c]; if (S[u] !== s) { S[u] = s; out[n++] = u; } }
+    const L = vf[v];
+    for (let i = 0; i < L.length; i++) { const f = L[i]; if (fAlive[f]) for (let k = 3 * f; k < 3 * f + 3; k++) { const u = T[k]; if (S[u] !== s) { S[u] = s; out[n++] = u; } } }
     return n;
   };
   let RA = new Int32Array(64), RB = new Int32Array(64);
-  const fit = (v) => { let m = 0; for (const f of vf[v]) if (fAlive[f]) m += 3; return m; };
+  const fit = (v) => 3 * vf[v].length;   // (room enough: every face there, live or not)
   const qual = (ax, ay, az, bx, by, bz, cx, cy, cz) => {
     const ux = bx - ax, uy = by - ay, uz = bz - az, vx = cx - ax, vy = cy - ay, vz = cz - az;
     const A2 = hyp3(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx);
@@ -1199,7 +1215,19 @@ export function simplify({ pos: P0, tri: T0, mid: M0 = null }, target, { minQ = 
 // every vertex back on the surface, its normal the field's gradient, its L attributes the field's there.
 // A mirrored mesh (mirrorMesh: its `twin`): each pair placed once and reflected, the midline's kept on the plane (its
 // normal along it) -- exactly symmetric still; the attributes read at every vertex where it is (a left leg's bones).
-export function finish(F, mesh, L) {
+// (`settled`: { pos, nor } of every vertex as settle() gives them, where workers have done it -- the reflections left out)
+export function settle(F, P, mid) {
+  const nv = P.length / 3, pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3);
+  for (let v = 0; v < nv; v++) {
+    const p = onSurface(F.dist, [P[3 * v], P[3 * v + 1], P[3 * v + 2]]);
+    if (mid?.[v]) p[2] = 0;
+    let g = gradient(F.dist, p[0], p[1], p[2]);
+    if (mid?.[v]) { const l = Math.hypot(g[0], g[1]); g = l > 1e-6 ? [g[0] / l, g[1] / l, 0] : [0, 1, 0]; }
+    pos.set(p, 3 * v); nor.set(g, 3 * v);
+  }
+  return { pos, nor };
+}
+export function finish(F, mesh, L, settled = null) {
   const nv = mesh.pos.length / 3, pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), attr = new Float32Array(nv * L), tmp = new Float64Array(L);
   const tw = mesh.twin ?? null;
   for (let v = 0; v < nv; v++) {
@@ -1207,6 +1235,8 @@ export function finish(F, mesh, L) {
     if (tw && tw[v] < v) {   // (a reflection: its twin's, already placed)
       const u = tw[v];
       p = [pos[3 * u], pos[3 * u + 1], -pos[3 * u + 2]]; g = [nor[3 * u], nor[3 * u + 1], -nor[3 * u + 2]];
+    } else if (settled) {
+      p = settled.pos.subarray(3 * v, 3 * v + 3); g = settled.nor.subarray(3 * v, 3 * v + 3);
     } else {
       p = onSurface(F.dist, [mesh.pos[3 * v], mesh.pos[3 * v + 1], mesh.pos[3 * v + 2]]);
       if (tw && tw[v] === v) p[2] = 0;

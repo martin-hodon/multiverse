@@ -21,7 +21,18 @@ def form(raw):
         for asc in (False, True):
             if json.dumps(d, indent=ind, ensure_ascii=asc) + nl == raw:
                 return ind, asc, nl
-    return None
+    return ("lines", False, "") if isinstance(d, dict) and brief_lines(d) == raw else None
+
+
+def brief_lines(d):
+    """a building in its short form, a line to a part (tools/archgen/solids.py)"""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "archgen"))
+    from solids import lines
+    return lines(d)
+
+
+def dump(d, f):
+    return brief_lines(d) if f[0] == "lines" else json.dumps(d, indent=f[0], ensure_ascii=f[1]) + f[2]
 
 
 def write_back(path, raw, doc):
@@ -30,8 +41,7 @@ def write_back(path, raw, doc):
     f = form(raw)
     if f is None:
         return False
-    ind, asc, nl = f
-    open(path, "w", encoding="utf-8").write(json.dumps(doc, indent=ind, ensure_ascii=asc) + nl)
+    open(path, "w", encoding="utf-8").write(dump(doc, f))
     return True
 
 
@@ -79,7 +89,7 @@ def main():
     else:
         sys.exit(f"unknown op {op}: get, set, append, remove")
     ind, asc, nl = f
-    out = json.dumps(doc, indent=ind, ensure_ascii=asc) + nl
+    out = dump(doc, f)
     json.loads(out)
     open(path, "w", encoding="utf-8").write(out)
     print(f"{path}: {where} {op} {sys.argv[4]}")

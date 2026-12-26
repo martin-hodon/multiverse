@@ -275,3 +275,4 @@ def acropolis():
 
 if __name__ == "__main__":
     erechtheion(); propylaia(); athena_nike(); acropolis()
+    import interiors; interiors.apply("erechtheion")   # inside (interiors.py)

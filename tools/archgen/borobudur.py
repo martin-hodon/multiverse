@@ -207,3 +207,4 @@ with open(out, "w") as f:
     json.dump(doc, f, indent=1)
     f.write("\n")
 print("wrote", os.path.relpath(out, ROOT), len(parts), "parts,", len(small), "niches,", len(buddhas), "buddhas")
+import interiors; interiors.apply("borobudur")   # its carving and lights (interiors.py)

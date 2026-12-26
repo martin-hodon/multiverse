@@ -18,11 +18,12 @@ import { patternTile } from "./textures_wgsl.js";
 import { FOLIAGE_T, SNOW, HARVEST } from "./foliage.js";   // the one wind clock: leaves and grain sway together
 import { landShade, valueNoise, WET, PUDDLE, puddleShade } from "./cloudshadow.js";
 import { renderPattern, patternOf, sizeOf as patternSize } from "./patterns.js";
-import { PREGEN, pregenOn, pregenMiss, tileKey, recordFor } from "./pregen.js";
+import { PREGEN, pregenOn, pregenMiss, tileKey, recordFor, hasher } from "./pregen.js";
 import { ruleParams } from "./arch/finish.js";
 import { lightWGSL, LIGHT } from "./light.js";
 import { retire } from "./gpuonly.js";   // (a grown array's old texture let go for good)
 import { bc1Levels, bc1Bytes } from "./bc1.js";
+import { drawnBy, trim as trimTiles } from "./tilestore.js";
 import { compress } from "./bcpool.js";   // (its workers)   // (the array compressed: an eighth of the GPU memory)
 
 // GLASS: one material for every window in the world. Its colour used to be baked into a material of its own
@@ -427,7 +428,7 @@ export function finishTile(r) {
   if (!t && AHEAD.has(key)) {   // (drawn in a worker while the map grew: its layer's pixels, ready for the array)
     const a = AHEAD.get(key); AHEAD.delete(key);
     if (pk) pregenMiss("tile", r.pattern, pk);
-    finishTiles.set(key, t = { size: a.size, canvas: null, px: a.px, repeat: a.repeat, across: a.across });
+    finishTiles.set(key, t = { size: a.size, canvas: null, px: a.px, levels: a.levels, repeat: a.repeat, across: a.across });
   }
   if (!t && pk && TILE_ARRAY && (patternOf(r.pattern).across ?? 1) === 1) {   // (a pregen tile the array's size: its file decoded straight into the layer's form -- pregen_tiles.js, no canvas)
     const px = PREGEN.tiles.pixels?.(pk, TILE_RES), def = patternOf(r.pattern);
@@ -483,6 +484,45 @@ export function drawTilesAhead(finishes, library) {
     next();
   }
 }
+// THE TILES OF ONE BUILDING, drawn now by as many processors as there are to spare (the asset viewer: assets.html), and
+// waited for: the rules' tiles not drawn yet, each by whichever worker is free (tile_worker.js), left in AHEAD for the
+// finish that asks. The workers stay for the next building and close after 20 s; what fails is drawn on the page.
+const NOW = { workers: [], idle: null, busy: Promise.resolve() };
+export function drawTilesNow(rules, library, most = Math.max(1, Math.min(12, (globalThis.navigator?.hardwareConcurrency ?? 2) - 2))) {
+  if (!TILE_ARRAY || typeof Worker === "undefined") return Promise.resolve();
+  return NOW.busy = NOW.busy.then(drawnBy).then((code) => new Promise((ok) => {
+    const bc = bcArray(gpuOf());   // (the array compressed: the workers do it)
+    const more = code && hasher().str(code).json([library.glyphs, library.murals, library.greek].map((d) => Object.entries(d ?? {}).sort((x, y) => (x[0] < y[0] ? -1 : 1)))).str(String(TILE_RES) + bc).hex();   // (tilestore.js: what a kept tile was drawn by; sorted: the files come in any order)
+    const jobs = new Map();
+    for (const r of rules) {
+      if (typeof r?.pattern !== "string" || !patternOf(r.pattern)) continue;
+      const key = finishKey(r);
+      if (!finishTiles.has(key) && !AHEAD.has(key) && !jobs.has(key)) jobs.set(key, { key, pattern: r.pattern, palette: r.palette, params: ruleParams(r), res: r.res, bc, keep: more && more + tileKey(r.pattern, r.palette, ruleParams(r), r.res) });
+    }
+    // (one pattern in its several colours to one worker, after one another: it keeps the pattern's noise and only colours it)
+    const like = new Map();
+    for (const j of jobs.values()) { const k = j.pattern + JSON.stringify(j.params); (like.get(k) ?? like.set(k, []).get(k)).push(j); }
+    const many = Math.max(4, Math.ceil(jobs.size / most / 2));   // (...but not so many that the others wait for it)
+    const queue = [...like.values()].flatMap((l) => Array.from({ length: Math.ceil(l.length / many) }, (_, i) => l.slice(i * many, (i + 1) * many))).sort((a, b) => b.length - a.length);
+    if (!queue.length) return ok();
+    clearTimeout(NOW.idle);
+    while (NOW.workers.length < Math.min(most, queue.length)) {
+      const w = new Worker(new URL("./tile_worker.js", import.meta.url), { type: "module" });
+      w.postMessage({ library, res: TILE_RES }); NOW.workers.push(w);
+    }
+    let left = NOW.workers.length;
+    const rest = () => { if (--left) return; NOW.idle = setTimeout(() => { dropTileWorkers(); trimTiles(); }, 20000); ok(); };
+    for (const w of [...NOW.workers]) {
+      let mine = [];
+      const next = () => { if (!mine.length) mine = queue.shift() ?? []; const j = mine.shift(); if (j) w.postMessage(j); else rest(); };
+      w.onmessage = ({ data: m }) => { if (!m.err) AHEAD.set(m.key, { size: m.size, repeat: m.repeat, px: m.px, levels: m.levels, across: m.across }); next(); };
+      w.onerror = (e) => { e.preventDefault(); console.warn("tiles: a worker failed (" + (e.message || "?") + ")"); w.terminate(); NOW.workers.splice(NOW.workers.indexOf(w), 1); rest(); };
+      next();
+    }
+  }));
+}
+// (the pattern library edited: the next tiles are drawn by workers that have it as it is now)
+export function dropTileWorkers() { clearTimeout(NOW.idle); NOW.busy = NOW.busy.then(() => { for (const w of NOW.workers.splice(0)) w.terminate(); }); }
 // (the world built: whatever was drawn for it and not asked for is let go, and any worker still drawing stopped)
 export function tilesAheadDone() {
   if (TA.planned) console.log(`finish tiles: ${TA.n} layers in an array of ${TA.cap} (${TA.planned} finishes planned ahead)`);
@@ -536,7 +576,7 @@ function tileArray(cap) {   // (grown: a new texture, the same node -- a materia
   const be = gpuOf(), old = TA.node?.value, R = TILE_RES;
   TA.cap = cap;
   let t;
-  TA.bc = !!be && BC_TILES && be.device.features.has("texture-compression-bc");
+  TA.bc = bcArray(be);
   if (TA.bc) {   // (BC1: the levels made by bc1.js, none by the GPU -- a compressed texture cannot be drawn into)
     const mips = []; for (let w = R; w >= 1; w >>= 1) mips.push({ data: null, width: w, height: w });
     t = new THREE.CompressedArrayTexture(mips, R, R, cap, THREE.RGBA_S3TC_DXT1_Format);
@@ -578,6 +618,7 @@ function tileArray(cap) {   // (grown: a new texture, the same node -- a materia
 // into whatever array is current then (one grown meanwhile has copied the layer still blank, and gets it now). Without
 // workers (node) at once.
 const BC_TILES = typeof location === "undefined" || new URLSearchParams(location.search).get("tilebc") !== "0";
+const bcArray = (be) => !!be && BC_TILES && be.device.features.has("texture-compression-bc");
 function putBC(L, levels, tex = TA.node.value) {
   const be = gpuOf(), gt = be?.get(tex).texture;
   if (!gt) return;
@@ -609,7 +650,8 @@ function tileLayer(t) {   // the tile's first layer, drawn into the array the fi
   const at = (k) => be ? 0 : (L + k) * R * row;
   // (compressed: a layer's own pixels go to the worker as they are -- handed over, not copied -- never through dst:
   //  the copies were a megabyte a layer, ~260 MB of ArrayBuffers a load waiting on the collector)
-  if (t.px && TA.bc && n === 1 && t.px.byteOffset === 0 && t.px.byteLength === R * row) { compressLayer(L, t.px); t.px = null; }
+  if (t.levels) { t.levels.forEach((l, k) => putBC(L + k, l)); t.levels = null; }   // (compressed where it was drawn: tile_worker.js)
+  else if (t.px && TA.bc && n === 1 && t.px.byteOffset === 0 && t.px.byteLength === R * row) { compressLayer(L, t.px); t.px = null; }
   else if (t.px) {   // (drawn ahead: the layers as they are made below, made in a worker)
     for (let k = 0; k < n; k++) { dst.set(t.px.subarray(k * R * row, (k + 1) * R * row), at(k)); put(k); }
     t.px = null;

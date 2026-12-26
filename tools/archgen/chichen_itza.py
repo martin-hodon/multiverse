@@ -148,3 +148,4 @@ doc = {"name": "Chichen Itza",
        "railing": {"type": "stone", "height": 1.0}, "_railing": "the stairs' balustrades: stone, a metre high, sloping with the flights", "build": build, "parts": parts}
 write_json("assets/architecture/chichen-itza.json", doc, indent=2)
 print("chichen-itza:", len(parts), "parts; panels per terrace", count)
+import interiors; interiors.apply("chichen-itza")   # inside (interiors.py)

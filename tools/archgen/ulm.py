@@ -300,6 +300,20 @@ add("viewing gallery", {"type": "ring", "count": 10, "rOuter": GAL_R, "rInner": 
 add("viewing gallery parapet", {"type": "ring", "count": 10, "rOuter": GAL_R, "rInner": GAL_R - 0.3, "height": 1.1, "y": GAL,
                                 "place": [[0, 0, TZ, 0]], "solid": True})
 
+add("body interior", {"type": "interior", "plan": {"rect": [r4(2 * HA), NL]}, "height": 20.0, "at": [[0, 0, 0, 0]], "_about": "the room of the nave and its double aisles: paved and finished as an inside"})
+add("choir interior", {"type": "interior", "plan": {"rect": [CW - 2 * CT, CL]}, "height": 20.0, "at": [[0, 0, CZ, 0]]})
+# ---- INSIDE (church.py, 2026-12-26). The choir had no vault of its own: rib vaults over its four bays
+VS, VT = 16.5, CH - 0.05
+add("choir vault", {"type": "groin", "width": NW + 0.8, "length": CL / 4 - 0.4, "springing": VS, "top": VT, "across": pointed(0.2), "along": pointed(round(along((CL - 1.6) / 8, 1), 4)),
+                    "at": [[0, 0, r4(CZ + (k - 1.5) * (CL / 4 - 0.4)), 0] for k in range(4)], "_about": "the choir's rib vault, four bays"})
+add("choir ribs", {"type": "ribs", "on": "choir vault", "width": 0.35, "depth": 0.3, "wall": {"width": 0.4, "depth": 0.3}})
+import church
+add("seating", {"type": "zone", "zone": "seating", "w": NW - 1.6, "d": 52.0, "h": 15, "at": [[0, 0, 3.0, round(Q, 7)]], "_about": "the nave's pews either side of a middle aisle"})
+church.furnish(add, comp, naveW=NW, zAltar=-Z0 - CL + 0.6, stalls=(-56.0, -38.0, CW / 2 - CT), pulpit=(-5.9, -26.0, 0), font=(13.2, 26.0),
+               lights=([r4(Z0 - (k + .5) * BAY) for k in range(1, 7, 1)], 10.0, 42.4), cross=(-Z0 + 0.0 - 0.8, 13.0, 14.4), side=[(s * 13.0, -Z0 + 1.15, 0) for s in (-1, 1)],
+               saints=[(s * (NW / 2 - .3), 6.5, r4(Z0 - k * BAY), math.pi if s > 0 else 0.0) for k in range(1, BAYS) for s in (-1, 1)])
+church.finish("ulm")
+
 doc = {"name": "Ulm Minster",
        "_about": "ULM MINSTER (Ulmer Münster, 1377-1890), from components: the ONE WEST TOWER, 161.5m -- the porch hall with its triple portal, three more square `gothic-tower-stage`s of tall traceried windows (each climbed by its own `tower-stair` turret) to the first gallery at 70m, the openwork `gothic-octagon-stage` to 100m and the ribbed `gothic-spire` with its gables and pinnacles, a round stair (`round-stair-tower`) up the middle of both to the VIEWING GALLERY at 143m and the belvedere and stone cap over it; the FIVE-AISLED basilica -- the `basilica` nave with its rib vault 42m up, double aisles split by slender columns under rib vaults of their own, `flying-buttress`es over them -- and the choir with its polygonal `apse` flanked by the TWO EAST TOWERS, square stages, an octagon and a spire to 86m; pale sandstone under steep grey-tiled roofs.",
        "params": P, "base": {"height": 0.6, "steps": 2, "stepOut": 0.5, "margin": 4}, "railing": {"type": "stone"}, "build": build, "parts": parts}
