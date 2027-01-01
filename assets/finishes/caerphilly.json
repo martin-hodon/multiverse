@@ -1,7 +1,7 @@
 {
  "name": "Caerphilly Castle",
  "building": "architecture/caerphilly",
- "_about": "Pennant sandstone ashlar, a slate roof on the hall, oak on the bridge, the ward gravelled",
+ "_about": "Pennant sandstone, grey-brown, coursed; stone slates on the halls, oak on the bridges, gravel in the wards and grass on the western island.",
  "stone": {
   "color": "#a9a294",
   "accent": "#8e887b",
@@ -10,91 +10,89 @@
  "rules": [
   {
    "parts": [
-    "hall tables"
+    "great hall roof",
+    "state apartments roof",
+    "chapel range roof",
+    "corn mill roof"
    ],
-   "pattern": "timber/planks",
-   "palette": "walnut"
-  },
-  {
-   "parts": [
-    "hearth logs"
-   ],
-   "color": "#3a2a20",
-   "accent": "#d0622a",
-   "pat": "wood"
-  },
-  {
-   "parts": [
-    "hall dais"
-   ],
-   "pattern": "stone/ashlar fine",
-   "palette": "sandstone-grey"
-  },
-  {
-   "parts": [
-    "hall roof"
-   ],
-   "surface": "ceiling",
-   "pattern": "timber/boards",
-   "palette": "walnut"
-  },
-  {
-   "surface": "floor",
-   "within": [
-    -8.05,
-    -12.6,
-    6.05,
-    -5.95
-   ],
-   "above": 0.3,
-   "below": 0.5,
-   "pattern": "floors/terracotta",
-   "palette": "terracotta"
-  },
-  {
-   "parts": [
-    "hall front",
-    "hall ends",
-    "inner ward"
-   ],
-   "surface": "wall",
-   "within": [
-    -8.05,
-    -12.6,
-    6.05,
-    -5.95
-   ],
-   "below": 6.0,
-   "pattern": "panels/hall limewash",
-   "align": "part",
-   "_about": "limewash lined out as stones in red, a hanging's frieze above: how a 13th-century hall was painted"
-  },
-  {
-   "parts": "hall roof",
    "surface": "roof",
    "pattern": "roofs/slate",
    "palette": "slate"
   },
   {
    "parts": [
-    "bridge deck",
-    "bridge apron",
-    "bridge rails",
-    "bridge piers"
+    "great hall roof",
+    "state apartments roof",
+    "chapel range roof",
+    "corn mill roof"
+   ],
+   "surface": "ceiling",
+   "pattern": "timber/boards",
+   "palette": "walnut"
+  },
+  {
+   "parts": [
+    "outer bridge",
+    "outer bridge rails",
+    "outer bridge posts",
+    "outer bridge trestles",
+    "middle bridge",
+    "middle bridge rails",
+    "middle bridge posts",
+    "middle bridge trestles",
+    "west bridge",
+    "west bridge rails",
+    "west bridge posts",
+    "west bridge trestles",
+    "far bridge",
+    "far bridge rails",
+    "far bridge posts",
+    "far bridge trestles",
+    "hall logs"
    ],
    "pattern": "timber/boards",
    "palette": "oak"
   },
   {
-   "parts": "island",
+   "parts": [
+    "western island"
+   ],
+   "surface": "floor",
+   "pattern": "materials/grass",
+   "palette": "carcassonne-grass"
+  },
+  {
+   "parts": [
+    "central island",
+    "dam platform",
+    "north dam"
+   ],
    "surface": "floor",
    "pattern": "stone/sand",
    "palette": "gravel"
   },
   {
+   "parts": [
+    "great hall north wall",
+    "great hall south wall",
+    "great hall west wall",
+    "great hall east wall",
+    "state apartments north wall",
+    "state apartments south wall",
+    "state apartments west wall",
+    "state apartments east wall"
+   ],
+   "side": "in",
+   "surface": "wall",
+   "pat": "plaster",
+   "color": "#e6dfcd",
+   "accent": "#d6cdb8",
+   "_about": "limewashed inside"
+  },
+  {
    "pattern": "stone/ashlar",
-   "palette": "pennant-sandstone"
+   "palette": "pennant-sandstone",
+   "moss": true
   }
- ],
- "_inside": 6
+ ]
 }

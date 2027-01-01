@@ -272,9 +272,10 @@
    "params": {
     "w": "B * 0.5",
     "d": "L * 0.13",
-    "h": 1.7,
+    "h": 2.05,
     "roof": "pitched",
-    "windows": 1
+    "windows": 1,
+    "door": 1
    },
    "materials": {
     "wood": "planks",
@@ -438,6 +439,32 @@
     "L * 0.06",
     "D * 0.86",
     0
+   ]
+  },
+  {
+   "id": "entry steps starboard",
+   "use": "items/components/ladder",
+   "params": {
+    "h": "(D + 0.06) - (D * 0.86)"
+   },
+   "at": [
+    "L * 0.5",
+    "D * 0.86",
+    "((B * 0.5) * 0.82) * 1",
+    -90
+   ]
+  },
+  {
+   "id": "entry steps port",
+   "use": "items/components/ladder",
+   "params": {
+    "h": "(D + 0.06) - (D * 0.86)"
+   },
+   "at": [
+    "L * 0.5",
+    "D * 0.86",
+    "((B * 0.5) * 0.82) * -1",
+    90
    ]
   },
   {

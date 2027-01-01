@@ -13,16 +13,16 @@ opening, centimetres of water of lung pressure, milliseconds of how fast a tongu
 
 | file | what it is |
 | --- | --- |
-| `tract/anatomy.js` | the head in mid-sagittal section: fixed palate and throat wall; jaw, tongue body (a circle), tongue tip, lips, velum, larynx. Widths across the airway along fixed measuring lines → areas (`α·d^β` per region) → the area function. Also the reverse for consonants: "bring this organ to this place with this opening". |
-| `tract/acoustics.js` | the tube: a Kelly–Lochbaum waveguide with the things speech needs — flow-separation loss at every widening joint, slit friction at near-closures, yielding walls, a nasal branch, lip radiation, turbulence, and a fractional delay at each end so the length changes smoothly. |
-| `tract/glottis.js` | the folds: an area that swings about a rest opening when there is pressure across it. One number, `rest`, runs pressed → modal → breathy → voiceless. |
-| `tract/measure.js` | knocks on the tube and reads its resonances — the formants shown and fitted are the ones the synthesiser really has. |
-| `tract/inversion.js` | acoustic-to-articulatory: formant targets → the most relaxed posture that makes them. |
-| `tract/vowels.js`, `tract/postures.json` | each vowel's formant targets, and the postures the inversion found for them (what is actually used; yours to edit). |
-| `tract/phonemes.js` | consonants as constrictions (organ, place, area, voicing, timing), and the IPA reader. |
-| `tract/planner.js` | sounds → movement: vowels as one slow gesture of the whole tract, consonants as quick gestures of one organ laid over it, the folds' gestures, lung pressure, pitch; every track lagged by its organ's time constant. |
-| `tract/synth.js` | movement → sound, and the voices (a head's scale, a larynx's size). |
-| `tract/config.js` | every number of all of the above as one JSON document (`bannerfield-tract/1`). |
+| `code/js/sound/tract/anatomy.js` | the head in mid-sagittal section: fixed palate and throat wall; jaw, tongue body (a circle), tongue tip, lips, velum, larynx. Widths across the airway along fixed measuring lines → areas (`α·d^β` per region) → the area function. Also the reverse for consonants: "bring this organ to this place with this opening". |
+| `code/js/sound/tract/acoustics.js` | the tube: a Kelly–Lochbaum waveguide with the things speech needs — flow-separation loss at every widening joint, slit friction at near-closures, yielding walls, a nasal branch, lip radiation, turbulence, and a fractional delay at each end so the length changes smoothly. |
+| `code/js/sound/tract/glottis.js` | the folds: an area that swings about a rest opening when there is pressure across it. One number, `rest`, runs pressed → modal → breathy → voiceless. |
+| `code/js/sound/tract/measure.js` | knocks on the tube and reads its resonances — the formants shown and fitted are the ones the synthesiser really has. |
+| `code/js/sound/tract/inversion.js` | acoustic-to-articulatory: formant targets → the most relaxed posture that makes them. |
+| `code/js/sound/tract/vowels.js`, `code/js/sound/tract/postures.json` | each vowel's formant targets, and the postures the inversion found for them (what is actually used; yours to edit). |
+| `code/js/sound/tract/phonemes.js` | consonants as constrictions (organ, place, area, voicing, timing), and the IPA reader. |
+| `code/js/sound/tract/planner.js` | sounds → movement: vowels as one slow gesture of the whole tract, consonants as quick gestures of one organ laid over it, the folds' gestures, lung pressure, pitch; every track lagged by its organ's time constant. |
+| `code/js/sound/tract/synth.js` | movement → sound, and the voices (a head's scale, a larynx's size). |
+| `code/js/sound/tract/config.js` | every number of all of the above as one JSON document (`bannerfield-tract/1`). |
 | `tract_worklet.js` | the same tube running live in an AudioWorklet for the lab's "Hold sound". |
 
 ## What comes out of the physics by itself
@@ -539,7 +539,7 @@ and the mouth opens with it; clamp the jaw for an /s/ (`jawMax` 3°) and the lip
 area still gets it exactly — the solver takes the jaw's share off first. A closure is asked for 0.25 cm BEYOND contact in the
 lips' own coordinate, not at −0.25 flat, or a /b/ after an open jaw would not have closed.
 
-`tract/postures.json` was compensated in the same move (every vowel's `lipH` less `jawShare` × its own jaw's ride), so the vowels
+`code/js/sound/tract/postures.json` was compensated in the same move (every vowel's `lipH` less `jawShare` × its own jaw's ride), so the vowels
 are **exactly** what they were: through the tube as it stands now, all 21 are within 0.004 octaves of the formants the fit
 recorded. No re-fit was needed.
 

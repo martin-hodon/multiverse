@@ -1,0 +1,53 @@
+{
+ "name": "Hanbok",
+ "kind": "garment",
+ "type": "dress",
+ "period": "Korea",
+ "layer": 3,
+ "_about": "the Korean dress: a short jacket and a high full skirt let fall from the breast in a bell",
+ "thick": 0.003,
+ "wear": 0,
+ "fabrics": {
+  "main": {
+   "pattern": "fabrics/plain",
+   "palette": "silk-white"
+  },
+  "trim": {
+   "pattern": "fabrics/plain",
+   "palette": "silk-red"
+  },
+  "skirt": {
+   "pattern": "fabrics/plain",
+   "palette": "silk-red"
+  }
+ },
+ "params": {
+  "neckline": "v",
+  "neckFront": 0.06,
+  "neckWidth": 26,
+  "sleeves": "long",
+  "sleeve": "bishop",
+  "fit": "close",
+  "waistline": "empire",
+  "skirt": "bell",
+  "flare": 0.5,
+  "curve": 0.7,
+  "length": "floor"
+ },
+ "use": [
+  {
+   "use": "clothes/components/frock",
+   "pass": true
+  },
+  {
+   "use": "clothes/components/strip",
+   "params": {
+    "from": "collar",
+    "to": "chest",
+    "centre": -14,
+    "span": 10
+   }
+  }
+ ],
+ "skirted": true
+}

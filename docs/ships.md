@@ -1,15 +1,15 @@
 # Ships
 
-The vessels are items (`assets/items/ships/`, the item language in docs/items.md), written by `tools/shipgen.py`
+The vessels are items (`assets/items/ships/`, the item language in docs/items.md), written by `code/tools/shipgen.py`
 with their components (`assets/items/components/`), and the world's choice of them is data:
-`assets/world/ships.json`, written by the same script. `python3 tools/shipgen.py` rewrites the ships, the components
+`assets/world/ships.json`, written by the same script. `python3 code/tools/shipgen.py` rewrites the ships, the components
 and ships.json; it never rewrites `assets/index.json` (it prints what the catalogue lacks; `--index` only appends)
 and adds a material to `assets/items/materials.json` only when the library has none of that name.
 
 ## The frame
 
 The stern at x = 0, the bow at +x (the hull's length `L`), y up from the keel's lowest point, z across (starboard
-+z). The two propgen boats (`barge`, `fisher-boat`, tools/propgen.py) are the exception: their origin is the
++z). The two propgen boats (`barge`, `fisher-boat`, code/tools/propgen.py) are the exception: their origin is the
 waterline amidships (ships.json says `frame: "centre"`).
 
 ## The catalogue (40 + 2)
@@ -64,7 +64,7 @@ shrouds of every upright mast (n a side from the masthead to the rail, and three
 hint of ratlines where there are three shrouds or more (five rungs a side, about 120 triangles a mast).
 A FIT entry may put the gangplanks elsewhere than the rail (`plankY`, `plankZ`, `plankDeck`): the atakebune's are at
 the gates in its shield box, on the hull's deck inside.
-The propgen boats (tools/propgen.py) carry the same roles in their centred frame: the `barge` `hold` x 10, `plank`
+The propgen boats (code/tools/propgen.py) carry the same roles in their centred frame: the `barge` `hold` x 10, `plank`
 (the gangplank's foot on the quay), `waterline`, `moor` x 2 (its bollards), `gangplank` x 2, `helm`; the
 `fisher-boat` `waterline`, `moor` x 2, `gangplank` x 2, `hold`, `helm`.
 
@@ -78,8 +78,10 @@ The propgen boats (tools/propgen.py) carry the same roles in their centred frame
                    crew: [min, max], length: [min, max] (hull m), beam (m), draught (m, keel to waterline, at the
                    middle size; null for the propgen boats), cargo: { tons, holds }, era, region,
                    frame: stern|centre, params: ["set", "oars"] } },
-  cultures: { period: { merchant: [[id, weight]...], war: [...], small: [...] } } }
+  cultures: { period: { merchant: [[id, weight]...], war: [...], small: [...]
 ```
+
+`giants` { id: { item, name, length, beam, draught } } are the ships too large for a berth: a sea world of a culture with `roads` has one at anchor (land/roadstead.js, 2026-12-30).
 
 `cultures` is keyed like `assets/world/goods.json` (freight.js `goodsCulture`): the world's period, else its
 dress's first style that has an entry, else `default` -- greek, roman, egyptian, chinese, japanese, indian, maya,
@@ -101,6 +103,34 @@ each ship's `_about`, with the sources of the sizes).
   counter with knees and a rail (it was a board floating behind the transom); the galleon's beakhead pointed forward
   (it stood across the bow) and its spritsail slung under the bowsprit and sheeted to the beakhead (it hung off it
   like a flag); the barge and the fisher's boat given the anchors.
+
+## Fixed 2026-12-27 (seen by the user: parts there from one side only, hanging parts)
+
+- THE INSIDE OF A HULL: 29 of the 43 ships had none -- from the deck the far bulwark was not there, an open boat was
+  a hole. items.js `hull` draws the skin from within too, but for what a deck from end to end covers.
+- A deck went to .97 of the length and left a hole before a transom: it goes on to the end; a transom's top is closed.
+- CASTLES, QUARTERDECKS, STERN CABINS were boxes, wider than the stern they stood on, their boards apart, posts in the
+  air beside the bow. They are `houses` of the hull now (`house()` in shipgen.py, `shiphouses.js`): their sides go on
+  where the hull's end, a wider one spreads on a counter; a stern with windows, a bulkhead with a door, two flights of
+  steps up from the deck, a rail.
+- `node test/sidecheck.mjs [path words]` finds surfaces seen from the side they are not drawn on, for any item.
+- `node test/joincheck.mjs ships/` finds what hangs in the air beside a ship (a flight of steps without its strings, a yard end off the side). In code/tools/shipgen.py `beside(plan, ts, y)` gives places along the hull's side and `on_bowsprit(x, foot, y, steeve)` one on the bowsprit: use them for what stands or is made fast there.
+
+## Walked on (2026-12-29)
+
+A ship was one flat box at its main deck's height: no quarterdeck, no cabin, and a wall of air round the rail. Now one
+stands on what is drawn.
+
+- `shipdecks.js` reads the decks from the item's triangles: a grid of .2 x .1 m, the level places with room for a head
+  over them, those reached from the gangplank by steps of half a metre. `decksOf` for a check, `footingOf` for the game:
+  `harbour.js` makes it when you come within `PORT_LIFE.aboard` of the ship (1 to 100 ms, once), `index.html` `collides`
+  and `bedsOf` ask it instead of the box. Sails and ropes are walked through. Freight hands and arrows keep the box.
+- `node test/deckcheck.mjs [ship ...]` walks every ship from its plank as the player does, and fails for 3 m2 of deck
+  nobody gets to. When written it found: all castles and poops above the first without steps, the doors only painted
+  on, a hatch across the galleon's bulkhead, the ship of the line's boat before its cabin door.
+- For a new ship: a raised deck wants `house()` (its steps and its door come with it; the door from 1.72 m of room up),
+  the `castle` or a `ladder`; a `cabin` with `"door": 1` is a room, without it a closed box. Keep hatches and boats
+  .7 m from a door. A decked ship gets steps inside its bulwark at the plank by itself (`fit_out`).
 
 ## Not there yet
 

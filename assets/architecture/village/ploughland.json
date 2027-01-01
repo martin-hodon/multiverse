@@ -1,0 +1,75 @@
+{
+ "name": "Ploughland",
+ "_about": "A strip of ploughed earth, the plough left standing in the furrow",
+ "params": {
+  "lift": 0,
+  "_lift": "the height of the land it lies on"
+ },
+ "era": "-500-1900",
+ "region": "any",
+ "site": {
+  "origin": true
+ },
+ "fit": false,
+ "build": [
+  "ploughed",
+  "plough 1",
+  "sack standing 1",
+  "wheelbarrow 1"
+ ],
+ "parts": {
+  "ploughed": {
+   "type": "box",
+   "width": 18,
+   "length": 12,
+   "height": 0.04,
+   "at": [
+    [
+     0.0,
+     "lift",
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "plough 1": {
+   "type": "item",
+   "item": "items/tools/plough",
+   "at": [
+    [
+     0,
+     "lift + 0.04",
+     0.6,
+     0
+    ]
+   ],
+   "seed": 1
+  },
+  "sack standing 1": {
+   "type": "item",
+   "item": "items/tools/sack-standing",
+   "at": [
+    [
+     -8,
+     "lift",
+     5.4,
+     0.0
+    ]
+   ],
+   "seed": 1
+  },
+  "wheelbarrow 1": {
+   "type": "item",
+   "item": "items/tools/wheelbarrow",
+   "at": [
+    [
+     7.4,
+     "lift",
+     5,
+     0.4
+    ]
+   ],
+   "seed": 1
+  }
+ }
+}

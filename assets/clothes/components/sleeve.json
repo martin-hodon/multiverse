@@ -1,22 +1,135 @@
 {
-  "name": "Sleeve",
-  "kind": "component",
-  "_about": "A SHEET ROUND THE ARM from the shoulder seam down to the elbow or the wrist, following it (a fitted sleeve: it bends with the elbow), with a CUFF band at its end if `cuff` is given. Both arms unless `side` says.",
-  "params": {
-    "to": "wrist",
-    "cuff": 0
+ "name": "Sleeve",
+ "kind": "component",
+ "_about": "A SHEET ROUND THE ARM from the shoulder seam down to the elbow or the wrist, bending with it, with a CUFF band at its end if `cuff` is given. How far it stands off the arm: `head` half way down its upper part (a puffed or a leg-of-mutton sleeve), `elbowLoose` at the elbow, `mouth` at its end (a T-shirt's, a bell; none: gathered to the arm). `bell`: it hangs open from `bellFrom` on, that much wider a metre (a houppelande's, a kimono's), past the hand if `to` is -- the sleeve round the arm ends at the wrist. `sleeve` names whole shapes. Both arms.",
+ "params": {
+  "to": "wrist",
+  "cuff": 0,
+  "head": 0,
+  "mouth": 0,
+  "elbowLoose": 0,
+  "bell": 0,
+  "bellFrom": "elbow - 0.02",
+  "dags": 0
+ },
+ "pieces": [
+  {
+   "name": "sleeve",
+   "on": "arm",
+   "from": "shoulder",
+   "to": "min(to, wrist + 0.01)",
+   "fabric": "main",
+   "hem": {
+    "width": "cuff",
+    "fabric": "trim"
+   },
+   "slack": [
+    [
+     "shoulder",
+     0
+    ],
+    [
+     "min(to, elbow) * 0.5",
+     "head"
+    ],
+    [
+     "elbow",
+     "elbowLoose"
+    ],
+    [
+     "to",
+     "mouth"
+    ]
+   ]
   },
-  "pieces": [
-    {
-      "name": "sleeve",
-      "on": "arm",
-      "from": "shoulder",
-      "to": "to",
-      "fabric": "main",
-      "hem": {
-        "width": "cuff",
-        "fabric": "trim"
-      }
-    }
-  ]
+  {
+   "name": "bell",
+   "if": "bell",
+   "kind": "hang",
+   "on": "arm",
+   "from": "bellFrom",
+   "to": "to",
+   "flare": "bell",
+   "dags": "dags",
+   "fabric": "main",
+   "hem": {
+    "width": "cuff",
+    "fabric": "trim"
+   },
+   "pleats": 9
+  }
+ ],
+ "choices": {
+  "sleeve": {
+   "close": {
+    "head": 0,
+    "elbowLoose": 0,
+    "mouth": 0,
+    "bell": 0
+   },
+   "straight": {
+    "head": 0.006,
+    "elbowLoose": 0.01,
+    "mouth": 0.01,
+    "bell": 0
+   },
+   "loose": {
+    "head": 0.014,
+    "elbowLoose": 0.022,
+    "mouth": 0.022,
+    "bell": 0
+   },
+   "gathered": {
+    "head": 0.012,
+    "elbowLoose": 0.03,
+    "mouth": 0,
+    "bell": 0
+   },
+   "puff": {
+    "head": 0.045,
+    "elbowLoose": 0,
+    "mouth": 0,
+    "bell": 0
+   },
+   "leg-of-mutton": {
+    "head": 0.055,
+    "elbowLoose": 0.012,
+    "mouth": 0,
+    "bell": 0
+   },
+   "bishop": {
+    "head": 0.008,
+    "elbowLoose": 0.038,
+    "mouth": 0.002,
+    "bell": 0
+   },
+   "bell": {
+    "head": 0.004,
+    "elbowLoose": 0.016,
+    "mouth": 0.05,
+    "bell": 0
+   },
+   "trumpet": {
+    "head": 0,
+    "elbowLoose": 0,
+    "mouth": 0,
+    "bell": 0.34,
+    "bellFrom": "elbow - 0.03"
+   },
+   "kimono": {
+    "head": 0.01,
+    "elbowLoose": 0.012,
+    "mouth": 0,
+    "bell": 0.3,
+    "bellFrom": "biceps"
+   },
+   "angel": {
+    "head": 0,
+    "elbowLoose": 0,
+    "mouth": 0,
+    "bell": 0.6,
+    "bellFrom": "elbow - 0.05"
+   }
+  }
+ }
 }

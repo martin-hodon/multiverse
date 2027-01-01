@@ -385,7 +385,7 @@ country as before); `?geology=canyon&climate=alpine` asks for it directly (`any`
   world's 2 m grid with a little noise between (`detail .45`), then settled: the places built on eased to 0.
 - THE TOWN on it (index.html, town.js `fits`): a house, farm or plot stands only where every 3 m of its footprint is
   dry and within 2 m of level (FLOOR_DELTA); where it is not, it is left out -- more houses where there is room.
-- THE GROUND'S COLOUR: `surface` -- the scene's surface on the world's grid, its colour (landscape/colour.js, as the
+- THE GROUND'S COLOUR: `surface` -- the scene's surface on the world's grid, its colour (code/js/land/landscape/colour.js, as the
   lab draws it) and how bare (rock, scree, sand, snow 1; soil under plants .3; grass, forest 0; none where the land was settled to build on,
   fading back over 30 m). terrain_data.js lays
   that colour over the lawn's as bare as it is; grass.js GROUND_BARE keeps the lawn's blades and the grass fringe off it.

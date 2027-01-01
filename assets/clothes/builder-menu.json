@@ -1,0 +1,491 @@
+{
+ "name": "Clothing builder's menus",
+ "kind": "clothes-menu",
+ "_about": "THE CLOTHING BUILDER'S MENUS (clothesbuilder.js): what its choices are called and in which order they stand, the numbers it gives a slider (from, to, step), the kinds of garment (one worn at a time where `one` says so), the slots' names, the cloths and dyes offered, the figures, and outfits to start from. The choices themselves are the components' own (`choices`, `type` and `period` in their files).",
+ "types": {
+  "dress": {
+   "label": "Dresses & robes",
+   "one": true
+  },
+  "top": {
+   "label": "Tops"
+  },
+  "trousers": {
+   "label": "Trousers",
+   "one": true
+  },
+  "skirt": {
+   "label": "Skirts",
+   "one": true
+  },
+  "coat": {
+   "label": "Jackets & coats",
+   "one": true
+  },
+  "cloak": {
+   "label": "Cloaks & wraps",
+   "one": true
+  },
+  "underwear": {
+   "label": "Underneath"
+  },
+  "headwear": {
+   "label": "Headwear",
+   "one": true
+  },
+  "footwear": {
+   "label": "Footwear",
+   "one": true
+  },
+  "accessory": {
+   "label": "Accessories"
+  },
+  "armour": {
+   "label": "Armour"
+  }
+ },
+ "periods": [
+  "antiquity",
+  "Byzantium",
+  "Middle Ages",
+  "12th century",
+  "16th century",
+  "18th century",
+  "1810s",
+  "1850s",
+  "19th century",
+  "1880s",
+  "1900s",
+  "1920s",
+  "1930s",
+  "1950s",
+  "1970s",
+  "modern",
+  "folk",
+  "France",
+  "Scotland",
+  "Russia",
+  "Ottoman",
+  "Africa",
+  "India",
+  "China",
+  "Southeast Asia",
+  "Vietnam",
+  "Korea",
+  "Japan",
+  "Americas"
+ ],
+ "choices": {
+  "neckline": "Neckline",
+  "collar": "Collar",
+  "lapels": "Lapels",
+  "sleeves": "Sleeve length",
+  "sleeve": "Sleeve shape",
+  "fit": "Fit",
+  "waistline": "Waistline",
+  "sash": "Sash",
+  "belt": "Belt",
+  "front": "Front",
+  "skirt": "Skirt",
+  "legs": "Legs",
+  "rise": "Waist height",
+  "length": "Length"
+ },
+ "sliders": {
+  "flare": [
+   "Fullness",
+   0,
+   1,
+   0.02
+  ],
+  "pleats": [
+   "Folds",
+   0,
+   40,
+   1
+  ],
+  "train": [
+   "Train",
+   0,
+   3,
+   0.1
+  ],
+  "neckFront": [
+   "Neck depth",
+   0,
+   0.28,
+   0.005
+  ],
+  "loose": [
+   "Ease",
+   0,
+   0.06,
+   0.002
+  ],
+  "hem": [
+   "Hem border",
+   0,
+   0.12,
+   0.005
+  ],
+  "cuff": [
+   "Cuff",
+   0,
+   0.12,
+   0.005
+  ]
+ },
+ "slots": {
+  "main": "Cloth",
+  "skirt": "Skirt",
+  "trim": "Trim",
+  "collar": "Collar",
+  "facing": "Facing",
+  "belt": "Belt",
+  "lacing": "Lacing",
+  "buckle": "Buckle",
+  "pouch": "Pouch"
+ },
+ "extraSlots": {
+  "collar": "collar",
+  "skirt": "skirt",
+  "lapels": "facing"
+ },
+ "patterns": [
+  "plain",
+  "linen",
+  "twill",
+  "herringbone",
+  "pinstripe",
+  "stripes",
+  "hoops",
+  "checks",
+  "tartan",
+  "lozenge",
+  "dots",
+  "damask",
+  "brocade",
+  "songket",
+  "meander",
+  "clouds",
+  "quilted",
+  "leather",
+  "fur"
+ ],
+ "palettes": [
+  "cotton-white",
+  "linen",
+  "undyed",
+  "wool-grey",
+  "heather-grey",
+  "suit-grey",
+  "charcoal",
+  "black",
+  "navy",
+  "indigo",
+  "woad",
+  "shirt-blue",
+  "denim",
+  "denim-light",
+  "teal",
+  "green",
+  "olive",
+  "khaki",
+  "weld",
+  "mustard",
+  "saffron",
+  "trench",
+  "camel",
+  "leather",
+  "leather-dark",
+  "russet",
+  "madder",
+  "scarlet",
+  "tee-red",
+  "burgundy",
+  "murrey",
+  "rose",
+  "tyrian",
+  "silk-white",
+  "silk-red",
+  "silk-plum",
+  "silk-azure",
+  "silk-jade",
+  "silk-black",
+  "damask-red",
+  "damask-blue",
+  "damask-green",
+  "stripe-woad",
+  "stripe-madder",
+  "stripe-green",
+  "check-russet",
+  "tartan-red",
+  "tartan-green",
+  "gold-braid",
+  "blue-braid",
+  "green-braid",
+  "fur-brown",
+  "fur-white"
+ ],
+ "who": {
+  "woman": "Woman",
+  "man": "Man",
+  "girl": "Girl",
+  "boy": "Boy"
+ },
+ "outfits": {
+  "Summer dress": {
+   "who": "woman",
+   "wear": [
+    {
+     "garment": "sun-dress"
+    },
+    {
+     "garment": "sandals"
+    },
+    {
+     "garment": "straw-hat"
+    }
+   ]
+  },
+  "Office": {
+   "who": "woman",
+   "wear": [
+    {
+     "garment": "blouse"
+    },
+    {
+     "garment": "pencil-skirt"
+    },
+    {
+     "garment": "shoes"
+    }
+   ]
+  },
+  "Suit and tie": {
+   "who": "man",
+   "wear": [
+    {
+     "garment": "dress-shirt"
+    },
+    {
+     "garment": "tie"
+    },
+    {
+     "garment": "suit-jacket"
+    },
+    {
+     "garment": "suit-trousers"
+    },
+    {
+     "garment": "shoes"
+    }
+   ]
+  },
+  "Weekend": {
+   "who": "man",
+   "wear": [
+    {
+     "garment": "t-shirt"
+    },
+    {
+     "garment": "denim-jacket"
+    },
+    {
+     "garment": "jeans"
+    },
+    {
+     "garment": "sneakers"
+    }
+   ]
+  },
+  "Evening gown": {
+   "who": "woman",
+   "wear": [
+    {
+     "garment": "evening-gown"
+    },
+    {
+     "garment": "shoes"
+    }
+   ]
+  },
+  "Twenties": {
+   "who": "woman",
+   "wear": [
+    {
+     "garment": "flapper-dress"
+    },
+    {
+     "garment": "shoes"
+    }
+   ]
+  },
+  "Jane Austen": {
+   "who": "woman",
+   "wear": [
+    {
+     "garment": "regency-dress"
+    },
+    {
+     "garment": "bonnet"
+    },
+    {
+     "garment": "shoes"
+    }
+   ]
+  },
+  "Versailles": {
+   "who": "man",
+   "wear": [
+    {
+     "garment": "dress-shirt"
+    },
+    {
+     "garment": "waistcoat"
+    },
+    {
+     "garment": "justaucorps"
+    },
+    {
+     "garment": "breeches"
+    },
+    {
+     "garment": "shoes"
+    }
+   ]
+  },
+  "Medieval lady": {
+   "who": "woman",
+   "wear": [
+    {
+     "garment": "chemise"
+    },
+    {
+     "garment": "kirtle"
+    },
+    {
+     "garment": "hennin"
+    },
+    {
+     "garment": "shoes"
+    }
+   ]
+  },
+  "Roman matron": {
+   "who": "woman",
+   "wear": [
+    {
+     "garment": "tunica",
+     "params": {
+      "length": "ankle"
+     }
+    },
+    {
+     "garment": "stola"
+    },
+    {
+     "garment": "sandals"
+    }
+   ]
+  },
+  "Kimono": {
+   "who": "woman",
+   "wear": [
+    {
+     "garment": "kimono"
+    },
+    {
+     "garment": "sandals"
+    }
+   ]
+  },
+  "Dungarees": {
+   "who": "woman",
+   "wear": [
+    {
+     "garment": "t-shirt"
+    },
+    {
+     "garment": "dungarees"
+    },
+    {
+     "garment": "sneakers"
+    }
+   ]
+  },
+  "Elizabethan": {
+   "who": "woman",
+   "wear": [
+    {
+     "garment": "ruff-gown"
+    },
+    {
+     "garment": "slippers"
+    }
+   ]
+  },
+  "Lagos wedding": {
+   "who": "man",
+   "wear": [
+    {
+     "garment": "trousers"
+    },
+    {
+     "garment": "boubou"
+    },
+    {
+     "garment": "sandals"
+    }
+   ]
+  },
+  "Lehenga": {
+   "who": "woman",
+   "wear": [
+    {
+     "garment": "choli"
+    },
+    {
+     "garment": "lehenga"
+    },
+    {
+     "garment": "slippers"
+    }
+   ]
+  },
+  "Hanoi": {
+   "who": "woman",
+   "wear": [
+    {
+     "garment": "wide-trousers"
+    },
+    {
+     "garment": "ao-dai"
+    },
+    {
+     "garment": "slippers"
+    }
+   ]
+  },
+  "Cowboy": {
+   "who": "man",
+   "wear": [
+    {
+     "garment": "shirt"
+    },
+    {
+     "garment": "waistcoat"
+    },
+    {
+     "garment": "jeans"
+    },
+    {
+     "garment": "riding-boots"
+    },
+    {
+     "garment": "cowboy-hat"
+    }
+   ]
+  }
+ }
+}

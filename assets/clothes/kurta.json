@@ -1,0 +1,50 @@
+{
+ "name": "Kurta",
+ "kind": "garment",
+ "type": "top",
+ "period": "India",
+ "layer": 3,
+ "_about": "the kurta: a loose straight cotton shirt to the knee's height or above, a band collar and a slit at the neck (South Asia)",
+ "wear": 0,
+ "fabrics": {
+  "main": {
+   "pattern": "fabrics/plain",
+   "palette": "cotton-white"
+  },
+  "trim": {
+   "pattern": "fabrics/braid",
+   "palette": "gold-braid"
+  },
+  "collar": {
+   "pattern": "fabrics/plain",
+   "palette": "cotton-white"
+  }
+ },
+ "params": {
+  "neckline": "keyhole",
+  "collar": "band",
+  "sleeves": "long",
+  "sleeve": "straight",
+  "fit": "easy",
+  "waistline": "natural",
+  "skirt": "column",
+  "pleats": 4,
+  "length": "knee - 0.1"
+ },
+ "use": [
+  {
+   "use": "clothes/components/frock",
+   "pass": true
+  },
+  {
+   "use": "clothes/components/strip",
+   "params": {
+    "from": "collar",
+    "to": "chest + 0.06",
+    "centre": 0,
+    "span": 8
+   }
+  }
+ ],
+ "skirted": true
+}

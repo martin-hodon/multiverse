@@ -1,168 +1,149 @@
 {
-  "headForm": "bovid",
-  "name": "macrauchenia",
-  "graze": 0.9,
-  "rest": 0.8,
-  "kind": "mammal",
-  "pupil": "bar",
-  "mount": {
-    "h": 1.7,
-    "speed": 1.6
-  },
-  "rear": [-0.4896, 1.4362, 0.0, 0.5984, 0.457, 0.359],
-  "front": [0.3808, 1.4688, 0.0, 0.5984, 0.4678, 0.3699],
-  "neck": [0.704, 1.632, 0.0, 0.96, 2.656, 0.0, 0.176, 0.144],
-  "head": [1.056, 2.816, 0.0, 0.152],
-  "muzzle": [1.0963, 2.8062, 0.0, 1.4554, 2.6539, 0.0, 0.1142, 0.0925],
-  "ears": [1.0176, 2.904, 0.0832, 0.992, 3.136, 0.136, 0.0448, 0.016],
-  "eyes": [1.1507, 2.8933, 0.1306, 0.0326],
-  "legs": {
-    "front": [0.5984, 1.2512, 0.2394, 0.5984],
-    "hind": [-0.7072, 1.273, 0.2502, 0.6528],
-    "radii": [0.1155, 0.077, 0.0642],
-    "foot": [0.1088, 0.0544, 0.0979]
-  },
-  "tail": {
-    "c": [-0.992, 1.568],
-    "R": 0.192,
-    "a0": 0.9,
-    "a1": 1.7,
-    "r1": 0.048,
-    "r2": 0.032,
-    "n": 3,
-    "tuft": 0.0,
-    "sway": 12,
-    "speed": 0.7
-  },
-  "gaits": {
-    "walk": {
-      "offsets": [0, 3.1416, 0.4, 3.5416]
-    }
-  },
-  "c": {
-    "body": "#8a6c4c",
-    "muzzle": "#6e5640",
-    "ear": "#7a5e44",
-    "leg": "#7a5e44",
-    "foot": "#3a2e24",
-    "tail": "#7a5e44",
-    "eye": "#1a120c",
-    "pad": "#5a4636",
-    "nose": "#2a2018",
-    "nail": "#2e261e",
-    "tuft": "#6a5038",
-    "earIn": "#a08470",
-    "belly": "#a88c6c"
-  },
-  "print": "pad",
-  "sculpt": {
-    "keep": [],
-    "mesh": {
-      "tris": [8000, 2400],
-      "cell": 0.0174,
-      "focus": {
-        "head": 2,
-        "legFLu": 1.6,
-        "legFRu": 1.6,
-        "legHLu": 1.6,
-        "legHRu": 1.6
-      }
-    },
-    "shape": [
-      {"id": "chest", "type": "ell", "c": [0.3917, 1.5994, 0.0], "r": [0.4352, 0.3851, 0.2856], "k": 0.1088, "color": "@body", "pat": "agouti", "hair": 0.12, "lumps": {"amp": 0.012, "size": 0.096}},
-      {"id": "withers", "type": "ell", "c": [0.4352, 1.8061, 0.0], "r": [0.3482, 0.1306, 0.1523], "rot": [0, 0, -8], "k": 0.087, "color": "@body", "pat": "agouti"},
-      {"id": "barrel", "type": "ell", "c": [-0.1088, 1.5565, 0.0], "r": [0.7083, 0.4467, 0.4211], "k": 0.1088, "color": "@body", "pat": "agouti", "hair": 0.12, "lumps": {"amp": 0.012, "size": 0.096}},
-      {"id": "back", "type": "ell", "c": [-0.08, 1.648, 0.0], "r": [0.576, 0.144, 0.272], "k": 0.16, "color": "@body", "pat": "agouti", "hair": 0.12},
-      {"id": "belly", "type": "ell", "c": [-0.1632, 1.3024, 0.0], "r": [0.4896, 0.1556, 0.3394], "rot": [0, 0, -6], "k": 0.087, "color": "@body", "pat": "agouti", "hair": 0.12},
-      {"id": "rump", "type": "ell", "c": [-0.608, 1.6, 0.0], "r": [0.3482, 0.2502, 0.2627], "rot": [0, 0, -10], "k": 0.0979, "color": "@body", "pat": "agouti", "hair": 0.12, "lumps": {"amp": 0.012, "size": 0.096}},
-      {"id": "haunch", "type": "ell", "c": [-0.6854, 1.5014, 0.1197], "r": [0.2938, 0.2992, 0.1197], "k": 0.0653, "color": "@body", "mirror": true, "pat": "agouti", "hair": 0.12},
-      {"id": "scapula", "type": "ell", "c": [0.544, 1.632, 0.185], "r": [0.0979, 0.2829, 0.087], "rot": [0, 0, 22], "k": 0.0653, "color": "@body", "mirror": true, "pat": "agouti", "hair": 0.12},
-      {"id": "dock", "type": "ell", "c": [-0.96, 1.648, 0.0], "r": [0.1306, 0.0653, 0.0653], "rot": [0, 0, 25], "k": 0.0762, "color": "@body", "pat": "agouti", "hair": 0.12},
-      {"id": "neckBase", "type": "ell", "c": [0.64, 1.6, 0.0], "r": [0.288, 0.32, 0.24], "rot": [0, 0, -10], "k": 0.1088, "color": "@body", "pat": "agouti", "hair": 0.12},
-      {"id": "neck0", "type": "ell", "bone": "neck", "c": [0.695, 1.687, 0.0], "r": [0.272, 0.24, 0.208], "rot": [0, 0, 75.17], "k": 0.087, "color": "@body", "pat": "agouti", "hair": 0.12},
-      {"id": "neck1", "type": "ell", "bone": "neck", "c": [0.7526, 1.9046, 0.0], "r": [0.256, 0.2, 0.176], "rot": [0, 0, 75.17], "k": 0.087, "color": "@body", "pat": "agouti", "hair": 0.12, "lumps": {"amp": 0.012, "size": 0.096}},
-      {"id": "neck2", "type": "ell", "bone": "neck", "c": [0.8102, 2.1222, 0.0], "r": [0.256, 0.176, 0.16], "rot": [0, 0, 75.17], "k": 0.087, "color": "@body", "pat": "agouti", "hair": 0.12, "lumps": {"amp": 0.012, "size": 0.096}},
-      {"id": "neck3", "type": "ell", "bone": "neck", "c": [0.8678, 2.3398, 0.0], "r": [0.24, 0.16, 0.144], "rot": [0, 0, 75.17], "k": 0.087, "color": "@body", "pat": "agouti", "hair": 0.12, "lumps": {"amp": 0.012, "size": 0.096}},
-      {"id": "neck4", "type": "ell", "bone": "neck", "c": [0.9254, 2.5574, 0.0], "r": [0.224, 0.152, 0.136], "rot": [0, 0, 75.17], "k": 0.087, "color": "@body", "pat": "agouti", "hair": 0.12},
-      {"id": "cranium", "type": "ell", "bone": "head", "c": [1.056, 2.816, 0.0], "r": [0.1414, 0.1485, 0.1414], "rot": [0, 0, -22.62], "k": 0.0435, "color": "@body", "pat": "agouti"},
-      {"id": "brow", "type": "ell", "bone": "head", "c": [1.1643, 2.8552, 0.0778], "r": [0.0707, 0.0424, 0.0424], "rot": [0, 0, -22.62], "k": 0.0272, "color": "@body", "mirror": true, "pat": "agouti"},
-      {"id": "face", "type": "cone", "bone": "head", "a": [1.1398, 2.7965, 0.0], "b": [1.4608, 2.6474, 0.0], "ra": 0.1061, "rb": 0.0778, "k": 0.0435, "color": "@body", "pat": "agouti"},
-      {"id": "trunk", "type": "tube", "bone": "head", "pts": [[1.4427, 2.6774, 0, 0.0739], [1.5127, 2.6574, 0, 0.0622], [1.5727, 2.5974, 0, 0.0513], [1.6027, 2.5174, 0, 0.0435], [1.6027, 2.4574, 0, 0.0389]], "k": 0.02, "color": "@muzzle", "pat": "agouti"},
-      {"id": "trunkTip", "type": "ell", "bone": "head", "c": [1.6077, 2.4374, 0], "r": [0.04, 0.025, 0.04], "k": 0.01, "color": "@nose"},
-      {"id": "jaw", "type": "ell", "bone": "head", "c": [1.167, 2.6778, 0.0424], "r": [0.1698, 0.0778, 0.0424], "rot": [0, 0, -27.62], "k": 0.0326, "color": "@body", "mirror": true, "pat": "agouti"},
-      {"id": "lipU", "type": "ell", "bone": "head", "c": [1.5125, 2.5875, 0.0248], "r": [0.0848, 0.0778, 0.0424], "rot": [0, 0, -34.62], "k": 0.0218, "kc": 0.0086, "color": "@muzzle", "mirror": true, "pat": "agouti"},
-      {"id": "lipL", "type": "ell", "bone": "head", "c": [1.3931, 2.5554, 0.0], "r": [0.072, 0.04, 0.048], "rot": [0, 0, -38.62], "k": 0.0272, "color": "@muzzle", "pat": "agouti"},
-      {"id": "nostril", "type": "ell", "bone": "head", "c": [1.1698, 2.8665, 0.025], "r": [0.0424, 0.0085, 0.0141], "rot": [0, 0, 12.38], "k": 0.0043, "kc": 0.0022, "color": "@nose", "mirror": true},
-      {"id": "ear", "type": "fin", "bone": "earL", "root": [[1.0501, 2.904, 0.1157], [1.0176, 2.904, 0.0832], [0.9851, 2.904, 0.0507]], "edge": [[1.0583, 2.904, 0.1239], [1.0485, 2.9424, 0.1278], [1.0373, 2.9783, 0.1295], [1.026, 3.009, 0.1292], [1.0156, 3.0326, 0.1272], [1.0065, 3.0474, 0.1234], [0.9989, 3.0525, 0.1176], [0.9925, 3.0474, 0.1094], [0.9872, 3.0326, 0.0988], [0.9827, 3.009, 0.0859], [0.9791, 2.9783, 0.0713], [0.977, 2.9424, 0.0563], [0.9769, 2.904, 0.0425]], "thick": 0.0067, "slope": 0.3, "face": [0.6, 0.3, 0.5], "cup": 0.4, "color": "@ear", "mirror": true, "fair": {"r": 0.0115, "sink": 3}, "corners": [6], "inner": "@earIn", "innerRim": 0.0064},
-      {"id": "arm", "type": "ell", "bone": "legFLu", "c": [0.5549, 1.3056, 0.2106], "r": [0.1306, 0.185, 0.1088], "rot": [0, 0, -15], "k": 0.087, "color": "@body", "mirror": true, "pat": "agouti", "hair": 0.12},
-      {"id": "forearm", "type": "tube", "bone": "legFLu", "pts": [[0.5658, 1.1968, 0.2394, 0.0925], [0.5821, 1.001, 0.2394, 0.0739], [0.5984, 0.7181, 0.2394, 0.0544], [0.5984, 0.6637, 0.2394, 0.0512]], "k": 0.0544, "color": "@leg", "mirror": true, "pat": "agouti"},
-      {"id": "knee", "type": "ell", "bone": "legFLl", "c": [0.6038, 0.6419, 0.2394], "r": [0.0621, 0.0653, 0.0566], "k": 0.0381, "kc": 0.0131, "color": "@pad", "mirror": true},
-      {"id": "cannon", "type": "cone", "bone": "legFLl", "a": [0.5984, 0.631, 0.2394], "b": [0.6093, 0.1741, 0.2394], "ra": 0.0478, "rb": 0.0403, "k": 0.0326, "color": "@leg", "mirror": true, "pat": "agouti"},
-      {"id": "fetlock", "type": "ell", "bone": "legFLl", "c": [0.6093, 0.1632, 0.2394], "r": [0.0512, 0.0458, 0.0458], "k": 0.0326, "color": "@leg", "mirror": true, "pat": "agouti"},
-      {"id": "pastern", "type": "cone", "bone": "legFLl", "a": [0.6093, 0.1578, 0.2394], "b": [0.6637, 0.0653, 0.2394], "ra": 0.0403, "rb": 0.0435, "k": 0.0272, "color": "@leg", "mirror": true, "pat": "agouti"},
-      {"id": "thigh", "type": "ell", "bone": "legHLu", "c": [-0.6746, 1.273, 0.2202], "r": [0.185, 0.2829, 0.136], "rot": [0, 0, -10], "k": 0.1088, "color": "@body", "mirror": true, "pat": "agouti", "hair": 0.12},
-      {"id": "gaskin", "type": "tube", "bone": "legHLu", "pts": [[-0.6528, 1.175, 0.2378, 0.1088], [-0.6963, 0.9792, 0.2502, 0.087], [-0.7398, 0.7725, 0.2502, 0.063], [-0.7398, 0.6419, 0.2502, 0.0544]], "k": 0.0653, "color": "@leg", "mirror": true, "pat": "agouti"},
-      {"id": "ham", "type": "tube", "bone": "legHLu", "pts": [[-0.9093, 1.273, 0.2378, 0.1034], [-0.8493, 1.0989, 0.2378, 0.087], [-0.7893, 0.9248, 0.2378, 0.0707], [-0.7291, 0.7507, 0.2378, 0.0544]], "k": 0.0762, "color": "@body", "mirror": true, "pat": "agouti"},
-      {"id": "hock", "type": "ell", "bone": "legHLl", "c": [-0.7344, 0.6202, 0.2502], "r": [0.061, 0.0653, 0.0544], "k": 0.0381, "color": "@leg", "mirror": true, "pat": "agouti"},
-      {"id": "hockPt", "type": "sphere", "bone": "legHLl", "c": [-0.7725, 0.6474, 0.2502], "r": 0.0349, "k": 0.0381, "color": "@leg", "mirror": true, "pat": "agouti"},
-      {"id": "hcannon", "type": "cone", "bone": "legHLl", "a": [-0.7312, 0.5984, 0.2502], "b": [-0.6963, 0.1741, 0.2502], "ra": 0.0478, "rb": 0.0403, "k": 0.0326, "color": "@leg", "mirror": true, "pat": "agouti"},
-      {"id": "hfetlock", "type": "ell", "bone": "legHLl", "c": [-0.6963, 0.1632, 0.2502], "r": [0.0512, 0.0458, 0.0458], "k": 0.0326, "color": "@leg", "mirror": true, "pat": "agouti"},
-      {"id": "hpastern", "type": "cone", "bone": "legHLl", "a": [-0.6963, 0.1578, 0.2502], "b": [-0.6419, 0.0653, 0.2502], "ra": 0.0403, "rb": 0.0435, "k": 0.0272, "color": "@leg", "mirror": true, "pat": "agouti"},
-      {"id": "sole", "type": "ell", "bone": "footFL", "c": [0.6637, 0.049, 0.2394], "r": [0.1034, 0.049, 0.0979], "k": 0.0218, "kc": 0.0066, "color": "@foot", "mirror": true},
-      {"id": "toeo", "type": "ell", "bone": "footFL", "c": [0.729, 0.0544, 0.2851], "r": [0.0544, 0.0413, 0.0435], "k": 0.0131, "kc": 0.0043, "color": "@foot", "mirror": true},
-      {"id": "nailo", "type": "horn", "bone": "footFL", "pts": [[0.7627, 0.0528, 0.2774, 0.0133], [0.7763, 0.0493, 0.2843, 0.0157], [0.7864, 0.0467, 0.2893, 0.0144], [0.7914, 0.0456, 0.2917, 0.0093], [0.7931, 0.0451, 0.2926, 0.0]], "color": "@nail", "mirror": true, "up": [0, 1, 0], "aspect": 0.55, "flat": 0.7},
-      {"id": "naili", "type": "horn", "bone": "footFL", "pts": [[0.7627, 0.0528, 0.2013, 0.0133], [0.7763, 0.0493, 0.1944, 0.0157], [0.7864, 0.0467, 0.1894, 0.0144], [0.7914, 0.0456, 0.187, 0.0093], [0.7931, 0.0451, 0.1861, 0.0]], "color": "@nail", "mirror": true, "up": [0, 1, 0], "aspect": 0.55, "flat": 0.7},
-      {"id": "hnailo", "type": "horn", "bone": "footHL", "pts": [[-0.5429, 0.0528, 0.2883, 0.0133], [-0.5293, 0.0493, 0.2952, 0.0157], [-0.5192, 0.0467, 0.3002, 0.0144], [-0.5142, 0.0456, 0.3026, 0.0093], [-0.5125, 0.0451, 0.3035, 0.0]], "color": "@nail", "mirror": true, "up": [0, 1, 0], "aspect": 0.55, "flat": 0.7},
-      {"id": "hnaili", "type": "horn", "bone": "footHL", "pts": [[-0.5429, 0.0528, 0.2122, 0.0133], [-0.5293, 0.0493, 0.2053, 0.0157], [-0.5192, 0.0467, 0.2003, 0.0144], [-0.5142, 0.0456, 0.1979, 0.0093], [-0.5125, 0.0451, 0.197, 0.0]], "color": "@nail", "mirror": true, "up": [0, 1, 0], "aspect": 0.55, "flat": 0.7},
-      {"id": "toei", "type": "ell", "bone": "footFL", "c": [0.729, 0.0544, 0.1936], "r": [0.0544, 0.0413, 0.0435], "k": 0.0131, "kc": 0.0043, "color": "@foot", "mirror": true},
-      {"id": "toem", "type": "ell", "bone": "footFL", "c": [0.749, 0.0544, 0.2394], "r": [0.0626, 0.0413, 0.0435], "k": 0.0131, "kc": 0.0043, "color": "@foot", "mirror": true},
-      {"id": "nailm", "type": "horn", "bone": "footFL", "pts": [[0.7877, 0.0528, 0.2394, 0.0146], [0.8013, 0.0493, 0.2462, 0.0172], [0.8114, 0.0467, 0.2512, 0.0158], [0.8164, 0.0456, 0.2536, 0.0102], [0.8181, 0.0451, 0.2546, 0.0]], "color": "@nail", "mirror": true, "up": [0, 1, 0], "aspect": 0.55},
-      {"id": "hsole", "type": "ell", "bone": "footHL", "c": [-0.6419, 0.049, 0.2502], "r": [0.1034, 0.049, 0.0979], "k": 0.0218, "kc": 0.0066, "color": "@foot", "mirror": true},
-      {"id": "htoeo", "type": "ell", "bone": "footHL", "c": [-0.5766, 0.0544, 0.296], "r": [0.0544, 0.0413, 0.0435], "k": 0.0131, "kc": 0.0043, "color": "@foot", "mirror": true},
-      {"id": "htoei", "type": "ell", "bone": "footHL", "c": [-0.5766, 0.0544, 0.2045], "r": [0.0544, 0.0413, 0.0435], "k": 0.0131, "kc": 0.0043, "color": "@foot", "mirror": true},
-      {"id": "htoem", "type": "ell", "bone": "footHL", "c": [-0.5566, 0.0544, 0.2502], "r": [0.0626, 0.0413, 0.0435], "k": 0.0131, "kc": 0.0043, "color": "@foot", "mirror": true},
-      {"id": "hnailm", "type": "horn", "bone": "footHL", "pts": [[-0.5179, 0.0528, 0.2502, 0.0146], [-0.5043, 0.0493, 0.2571, 0.0172], [-0.4942, 0.0467, 0.2621, 0.0158], [-0.4892, 0.0456, 0.2645, 0.0102], [-0.4875, 0.0451, 0.2654, 0.0]], "color": "@nail", "mirror": true, "up": [0, 1, 0], "aspect": 0.55},
-      {"id": "tailDock", "type": "cone", "bone": "tail", "a": [-0.992, 1.648, 0.0], "b": [-1.088, 1.696, 0.0], "ra": 0.056, "rb": 0.0448, "k": 0.0435, "color": "@body", "pat": "agouti"},
-      {"id": "tailBrush", "type": "ell", "bone": "tail", "c": [-1.12, 1.712, 0.0], "r": [0.072, 0.12, 0.064], "rot": [0, 0, 55], "k": 0.04, "color": "@tuft", "hair": 0.12}
-    ],
-    "eyes": {
-      "at": [1.1562, 2.8355, 0.1061],
-      "from": [1.1398, 2.7965, 0.0],
-      "r": 0.0261,
-      "iris": "@eye",
-      "pupil": "bar",
-      "lid": "#3a2a1c",
-      "sink": 0.45
-    }
-  },
-  "_about": "MACRAUCHENIA patachonica (2026-12-21, tools/creaturegen/rework/icemam/macrauchenia.py, ilib.py): EXTINCT -- a litoptern, one of South America's native hoofed mammals, of the Pleistocene pampas and Patagonia, ~2 million to ~10,000 years ago (described by Owen from Darwin's Beagle bones); ~3 m long, ~1.7 m at the shoulder. Built from the llama at 1.6: a camel-like body with a long neck and long slender legs, the fleece taken down to short brown hair, smaller ears, the nostrils set high on the face and a SHORT TRUNK hanging from the muzzle (the usual reconstruction), and THREE-TOED feet (a middle toe and nail added). Coats: brown, sandy, dark; young (the calf). Region: none (extinct; South America).",
-  "coats": [
-    {
-      "name": "brown"
-    },
-    {
-      "name": "brown"
-    },
-    {
-      "name": "sandy",
-      "body": "#a88a62",
-      "leg": "#987a56",
-      "ear": "#987a56"
-    },
-    {
-      "name": "dark",
-      "body": "#6a5240",
-      "leg": "#5e4838",
-      "ear": "#5e4838",
-      "muzzle": "#4e3e30"
-    }
-  ],
-  "_coats": "COATS: brown; sandy; dark",
-  "young": {
-    "s": 0.35,
-    "n": 1,
-    "side": 1.3,
-    "hop": 0.03,
-    "name": "macrauchenia calf"
-  }
+ "headForm":"bovid",
+ "name":"macrauchenia",
+ "graze":0.9,
+ "rest":0.8,
+ "kind":"mammal",
+ "pupil":"bar",
+ "mount":{"h":1.7,"speed":1.6},
+ "rear":[-0.4896,1.4362,0.0,0.5984,0.457,0.359],
+ "front":[0.3808,1.4688,0.0,0.5984,0.4678,0.3699],
+ "neck":[0.704,1.632,0.0,0.96,2.656,0.0,0.176,0.144],
+ "head":[1.056,2.816,0.0,0.152],
+ "muzzle":[1.0963,2.8062,0.0,1.4554,2.6539,0.0,0.1142,0.0925],
+ "ears":[1.0176,2.904,0.0832,0.992,3.136,0.136,0.0448,0.016],
+ "eyes":[1.1507,2.8933,0.1306,0.0326],
+ "legs":{"front":[0.5984,1.2512,0.2394,0.5984],"hind":[-0.7072,1.273,0.2502,0.6528],"radii":[0.1155,0.077,0.0642],"foot":[0.1088,0.0544,0.0979]},
+ "tail":{"c":[-0.992,1.568],"R":0.192,"a0":0.9,"a1":1.7,"r1":0.048,"r2":0.032,"n":3,"tuft":0.0,"sway":12,"speed":0.7},
+ "gaits":{"walk":{"offsets":[0,3.1416,0.4,3.5416]}},
+ "c":{
+"body":"#8a6c4c",
+"muzzle":"#6e5640",
+"ear":"#7a5e44",
+"leg":"#7a5e44",
+"foot":"#3a2e24",
+"tail":"#7a5e44",
+"eye":"#1a120c",
+"pad":"#5a4636",
+"nose":"#2a2018",
+"nail":"#2e261e",
+"tuft":"#6a5038",
+"earIn":"#a08470",
+"belly":"#a88c6c"
+},
+ "print":"pad",
+ "sculpt":{
+"keep":[],
+"mesh":{"tris":[8000,2400],"cell":0.0287,"focus":{"head":2,"legFLu":1.6,"legFRu":1.6,"legHLu":1.6,"legHRu":1.6}},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"pat":"agouti",
+"each":"id hair rot= bone lumps mirror",
+"columns":{
+"c":{
+"packed":"Uy'xu3##se'}s1##Uv)uh(##lo)mb'##tU%]`(##qk'ya*##_n'T{'ZY%vz0y]&X<w~>{V%[g&koBe@[w%o]3Qa%##X%S_%#6fD[6##z-hX&lF",
+"row":3,
+"per":10000,
+"back":1
+},
+"r":{
+"packed":"e_(Xv'|v&oJUi&[`%Sk'hV'go&u_%i~&]g%cJX)}Awc%SNTFX<u9jd%S|%[+i2j2qW&n-}j%Zi&or%U+jGZ2U+t5Z2##o.U+U+U+U+U+j'j'qHj%d&dCWS%~O",
+"row":3,
+"per":10000,
+"back":0
+},
+"k":{"packed":"bT%p-q-t:eDx(g2##x(h2p-#*`7[+","row":1,"per":10000,"back":0,"flat":1},
+"rot":{"packed":"#&jz+#&z}%#&t|'#&[mC#&a}&#&jkF#&aVy%#>ZlW&#(","row":3,"per":1000,"back":0}
+},
+"rows":[
+["chest",0.12,null,null,{"amp":0.012,"size":0.096}],
+["withers",null,0],
+["barrel",0.12,null,null,{"amp":0.012,"size":0.096}],
+["back",0.12],
+["belly",0.12,0],
+["rump",0.12,0,null,{"amp":0.012,"size":0.096}],
+["haunch",0.12,null,null,null,true],
+["scapula",0.12,0,null,null,true],
+["dock",0.12,0],
+["neckBase",0.12,0],
+["neck0",0.12,0,"neck"],
+["+",0.12,0,"",{"amp":0.012,"size":0.096}],
+["+",0.12,0,"",{"amp":0.012,"size":0.096}],
+["+",0.12,0,"",{"amp":0.012,"size":0.096}],
+["+",0.12,0,""],
+["cranium",null,0,"head"],
+["brow",null,0,"",null,true]
+]
+},
+{
+"bone":"head",
+"each":"id type k color pat c r= rot mirror a b ra rb pts|4|10000|0 kc",
+"columns":{"r":{"packed":"u5V/u5q^%g;T%tI#&p)u4h&","row":3,"per":10000,"back":0}},
+"rows":[
+["face","cone",0.0435,"@body","agouti",null,null,null,null,[1.1398,2.7965,0.0],[1.4608,2.6474,0.0],0.1061,0.0778],
+["trunk","tube",0.02,"@muzzle","",null,null,null,null,null,null,null,null,"Z]2}e>##xDVCy,##Y)p>o>##w(a1jG##f'##o>##R&"],
+["trunkTip","ell",0.01,"@nose",null,[1.6077,2.4374,0],0],
+["jaw","",0.0326,"@body","agouti",[1.167,2.6778,0.0424],0,[0,0,-27.62],true],
+["lipU","",0.0218,"@muzzle","",[1.5125,2.5875,0.0248],0,[0,0,-34.62],true,null,null,null,null,null,0.0086],
+["lipL","",0.0272,"","",[1.3931,2.5554,0.0],0,[0,0,-38.62]]
+]
+},
+{
+"mirror":true,
+"each":"id type bone color k= c= r pat pts|4|10000|0 kc up aspect a= b= ra rb flat rot hair root|3|10000|0 edge|3|10000|1 thick slope face cup fair corners inner innerRim",
+"columns":{
+"k":{"packed":"pJg2[+e&##c&^H`7x({4##e&##c&c&x'#&y'x'#&","row":1,"per":10000,"back":0,"flat":1},
+"c":{"packed":"ng)^z0mT&s9}j*v0f&sr(##mp0]}.i,YT*ca7]u%oJTw*u0eCe&##TV>~T0s'm[%jh*~*|4T0oL}<Zu(b8mX?bT%m-#&&#,%","row":3,"per":10000,"back":4},
+"a":{"packed":"}z)f[*db&x(_p(##t[1wa(v(i3va(##","row":3,"per":10000,"back":0},
+"b":{"packed":"vQ*cr%db&Y<aT%##[f7QAl]&#(","row":3,"per":10000,"back":2}
+},
+"rows":[
+["ear","fin","earL","@ear",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"rb.pp@eW%e2##e2e2##e2","bf.pp@T[%qj.l_@`Y%?U%O%_&K6W'E>z'GB_(K<i(S%:_(S%4z'Q%6W'EB_&+LU%<",0.0067,0.3,[0.6,0.3,0.5],0.4,{"r":0.0115,"sink":3},[6],"@earIn",0.0064],
+["arm","ell","legFLu","@body",0,0,[0.1306,0.185,0.1088],"agouti",null,null,null,null,null,null,null,null,null,[0,0,-15],0.12],
+["forearm","tube","","@leg",0,null,null,"","gl){v/db&VM]+Q|%##],]+ru&##o,##X<##d%"],
+["knee","ell","legFLl","@pad",0,0,[0.0621,0.0653,0.0566],null,null,0.0131],
+["cannon","cone","","@leg",0,null,null,"agouti",null,null,null,null,0,0,0.0478,0.0403],
+["fetlock","ell","","",0,0,[0.0512,0.0458,0.0458],""],
+["pastern","cone","","",0,null,null,"",null,null,null,null,0,0,0.0403,0.0435],
+["thigh","ell","legHLu","@body",0,0,[0.185,0.2829,0.136],"",null,null,null,null,null,null,null,null,null,[0,0,-10],0.12],
+["gaskin","tube","","@leg",0,null,null,"","Vf*[m/qa&bT%`7Q|%i)p-`7xR&##o.##R_%##v'"],
+["ham","","","@body",0,null,null,"","V~,uk0qa&}Q%p>br%##^+p>br%##[+t>br%##[+"],
+["hock","ell","legHLl","@leg",0,0,[0.061,0.0653,0.0544],""],
+["hockPt","sphere","","",0,0,0.0349,""],
+["hcannon","cone","","",0,null,null,"",null,null,null,null,0,0,0.0478,0.0403],
+["hfetlock","ell","","",0,0,[0.0512,0.0458,0.0458],""],
+["hpastern","cone","","",0,null,null,"",null,null,null,null,0,0,0.0403,0.0435],
+["sole","ell","footFL","@foot",0,0,[0.1034,0.049,0.0979],null,null,0.0066],
+["toeo","","","",0,0,[0.0544,0.0413,0.0435],null,null,0.0043],
+["nailo","horn","","@nail",null,null,null,null,"~i+g;_s&{)S*j%T'T%h(W%[&=[&9T%]&F-6V(",null,[0,1,0],0.55,null,null,null,null,0.7],
+["naili","","","",null,null,null,null,"~i+g;g~%{)S*j%S'T%h(W%Z&=[&9S%]&F-5V(",null,[0,1,0],0.55,null,null,null,null,0.7],
+["hnailo","","footHL","",null,null,null,null,"^b)g;Wx&{)S*j%T'T%h(W%[&=[&9T%]&F-6V(",null,[0,1,0],0.55,null,null,null,null,0.7],
+["hnaili","","","",null,null,null,null,"^b)g;`U&{)S*j%S'T%h(W%Z&=[&9S%]&F-5V(",null,[0,1,0],0.55,null,null,null,null,0.7],
+["toei","ell","footFL","@foot",0,0,[0.0544,0.0413,0.0435],null,null,0.0043],
+["toem","","","",0,0,[0.0626,0.0413,0.0435],null,null,0.0043],
+["nailm","horn","","@nail",null,null,null,null,"Uu+g;db&h*S*j%R'X%h(W%[&?[&9T%g&F-8i(",null,[0,1,0],0.55],
+["hsole","ell","footHL","@foot",0,0,[0.1034,0.049,0.0979],null,null,0.0066],
+["htoeo","","","",0,0,[0.0544,0.0413,0.0435],null,null,0.0043],
+["htoei","","","",0,0,[0.0544,0.0413,0.0435],null,null,0.0043],
+["htoem","","","",0,0,[0.0626,0.0413,0.0435],null,null,0.0043],
+["hnailm","horn","","@nail",null,null,null,null,"XV)g;Zg&h*S*j%T'X%h(W%[&?[&9T%g&F-6i(",null,[0,1,0],0.55]
+]
+},
+{
+"bone":"tail",
+"each":"id type k color a b ra rb pat c r rot hair",
+"rows":[
+["tailDock","cone",0.0435,"@body",[-0.992,1.648,0.0],[-1.088,1.696,0.0],0.056,0.0448,"agouti"],
+["tailBrush","ell",0.04,"@tuft",null,null,null,null,null,[-1.12,1.712,0.0],[0.072,0.12,0.064],[0,0,55],0.12]
+]
+}
+],
+"eyes":{"at":[1.1562,2.8355,0.1061],"from":[1.1398,2.7965,0.0],"r":0.0261,"iris":"@eye","pupil":"bar","lid":"#3a2a1c","sink":0.45}
+},
+ "_about":"MACRAUCHENIA patachonica (2026-12-21, tools/creaturegen/rework/icemam/macrauchenia.py, ilib.py): EXTINCT -- a litoptern, one of South America's native hoofed mammals, of the Pleistocene pampas and Patagonia, ~2 million to ~10,000 years ago (described by Owen from Darwin's Beagle bones); ~3 m long, ~1.7 m at the shoulder. Built from the llama at 1.6: a camel-like body with a long neck and long slender legs, the fleece taken down to short brown hair, smaller ears, the nostrils set high on the face and a SHORT TRUNK hanging from the muzzle (the usual reconstruction), and THREE-TOED feet (a middle toe and nail added). Coats: brown, sandy, dark; young (the calf). Region: none (extinct; South America).",
+ "coats":[{"each":"name body leg ear muzzle","rows":[["brown"],[""],["sandy","#a88a62","#987a56","#987a56"],["dark","#6a5240","#5e4838","#5e4838","#4e3e30"]]}],
+ "_coats":"COATS: brown; sandy; dark",
+ "young":{"s":0.35,"n":1,"side":1.3,"hop":0.03,"name":"macrauchenia calf"}
 }

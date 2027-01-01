@@ -1,226 +1,204 @@
 {
-  "name": "sage-grouse",
-  "kind": "parts",
-  "_about": "a greater sage-grouse cock (Centrocercus urophasianus) displaying on a spring lek in the sagebrush plains of western North America (~70 cm): upright, the spiky tail fan of stiff pointed feathers raised and spread behind him, the white ruff of the breast puffed round the neck, the two olive-yellow air sacs of bare skin bulging out of it, the wings drooped; the throat and bib black edged white, the yellow comb over the eye, black filoplumes on the nape; the back mottled grey-brown, the belly black. Variant: hen (~55 cm, mottled grey-brown, the belly black, the tail down). Coat: Gunnison sage-grouse (Centrocercus minimus: a third smaller, the filoplumes long and thick, the tail barred whiter). (rework/showbirds/showbirds.py)",
-  "flags": {"print": "bird", "shy": 5, "peck": 1.0, "flight": {"arm": 0, "hand": 0, "beat": 44, "bob": 0.03, "hind": [-80, 10, -40], "pitch": -20}},
-  "colors": {
-    "back": "#7a7060",
-    "under": "#3a3632",
-    "rump": "#6e665a",
-    "vent": "#2a2622",
-    "neck": "#5a5248",
-    "head": "#5a5248",
-    "crown": "#5a5248",
-    "cheek": "#4a443c",
-    "throat": "#1e1c1a",
-    "bill": "#2a2622",
-    "billLo": "#2a2622",
-    "thigh": "#6a6256",
-    "leg": "#8a8070",
-    "tail": "#4a4238",
-    "tailTip": "#2a2622",
-    "cov": "#7a7060",
-    "covTip": "#a89c84",
-    "gcov": "#6e6658",
-    "gcovTip": "#a09480",
-    "sec": "#6a6254",
-    "secTip": "#9a907c",
-    "prim": "#5e574c",
-    "primTip": "#4a443a",
-    "eye": "#3a2414",
-    "wpad": "#766c5c",
-    "wht": "#f4f2ec",
-    "ruffT": "#e8e6de",
-    "sac": "#c8b84a",
-    "comb": "#e8c83a",
-    "blk": "#1a1816",
-    "plume": "#1a1816",
-    "lid": "#5a5248",
-    "talon": "#3a342c",
-    "tert": "#6a6254",
-    "tertTip": "#9a907c"
-  },
-  "parts": [
-    {"id": "body", "parent": null, "shape": "capsule", "size": {"r": 0.105, "len": 0.35}, "geomRot": [0, 0, 90], "pos": [0.0, 0.2035, 0.0], "color": "@back"},
-    {"id": "wpadL", "parent": "body", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.0136, 0.0072, 0.1075], "flyScale": [0.08, 0.08, 0.08], "fold": [0, 0, 0]},
-    {"id": "wpadR", "parent": "body", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.0136, 0.0072, -0.1075], "flyScale": [0.08, 0.08, 0.08], "fold": [0, 0, 0]},
-    {"id": "tail", "parent": "body", "shape": "cone", "size": {"r": 0.035, "h": 0.154}, "pos": [-0.175, 0.0, 0.0], "rot": [0, 0, 100], "color": "@tail"},
-    {"id": "wingL", "parent": "body", "shape": "sphere", "size": {"r": 0.035}, "pos": [0.0597, 0.0315, 0.1042], "color": "@cov", "anim": {"axis": "x", "deg": 0.5, "speed": 1.3, "phase": 0, "wing": true}, "fold": [0, 0, 0], "flyRot": [-5, 0, 0]},
-    {"id": "wssec0yL", "parent": "wingL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0874, 0.0016, -0.0417], "flyRot": [0, -154.0, 0], "fold": [0, 0, 0]},
-    {"id": "wssec0xL", "parent": "wssec0yL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0169, -0.0304, -0.0321], "flyRot": [90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wssec1yL", "parent": "wingL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0882, 0.0016, -0.026], "flyRot": [0, -152.4, 0], "fold": [0, 0, 0]},
-    {"id": "wssec1xL", "parent": "wssec1yL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0146, -0.03, -0.0481], "flyRot": [90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wssec2yL", "parent": "wingL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0894, 0.0016, -0.0102], "flyRot": [0, -150.8, 0], "fold": [0, 0, 0]},
-    {"id": "wssec2xL", "parent": "wssec2yL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0118, -0.0297, -0.0642], "flyRot": [90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wssec3yL", "parent": "wingL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0911, 0.0016, 0.0056], "flyRot": [0, -149.2, 0], "fold": [0, 0, 0]},
-    {"id": "wssec3xL", "parent": "wssec3yL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0086, -0.0294, -0.0804], "flyRot": [90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wssec4yL", "parent": "wingL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0845, 0.0016, 0.0189], "flyRot": [0, -147.6, 0], "fold": [0, 0, 0]},
-    {"id": "wssec4xL", "parent": "wssec4yL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.0038, -0.0212, -0.1019], "flyRot": [90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wssec5yL", "parent": "wingL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0845, 0.0016, 0.0344], "flyRot": [0, -146.0, 0], "fold": [0, 0, 0]},
-    {"id": "wssec5xL", "parent": "wssec5yL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.009, -0.02, -0.1186], "flyRot": [90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wscov6yL", "parent": "wingL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.0337, 0.0048, -0.0434], "flyRot": [0, 110.0, 0], "fold": [0, 0, 0]},
-    {"id": "wscov6xL", "parent": "wscov6yL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0091, 0.0046, -0.0654], "flyRot": [90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wscov7yL", "parent": "wingL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.0437, 0.0048, -0.0312], "flyRot": [0, 110.0, 0], "fold": [0, 0, 0]},
-    {"id": "wscov7xL", "parent": "wscov7yL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0192, 0.0046, -0.0775], "flyRot": [90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wsgcov8yL", "parent": "wingL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.0164, 0.0032, -0.0374], "flyRot": [0, 111.0, 0], "fold": [0, 0, 0]},
-    {"id": "wsgcov8xL", "parent": "wsgcov8yL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.0006, -0.0002, -0.0666], "flyRot": [90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wsgcov9yL", "parent": "wingL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.0305, 0.0032, -0.0213], "flyRot": [0, 111.0, 0], "fold": [0, 0, 0]},
-    {"id": "wsgcov9xL", "parent": "wsgcov9yL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0134, -0.0002, -0.0827], "flyRot": [90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wsgcov10yL", "parent": "wingL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.0459, 0.0032, -0.0062], "flyRot": [0, 111.0, 0], "fold": [0, 0, 0]},
-    {"id": "wsgcov10xL", "parent": "wsgcov10yL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0288, -0.0002, -0.0978], "flyRot": [90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wsprim11yL", "parent": "wingL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.1741, 0.0, 0.0576], "flyRot": [0, 67.55, 0], "fold": [0, 0, 0]},
-    {"id": "wsprim11xL", "parent": "wsprim11yL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.1564, 0.0016, -0.1633], "flyRot": [90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wsprim12yL", "parent": "wingL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.1442, 0.0, 0.0434], "flyRot": [0, -108.88, 0], "fold": [0, 0, 0]},
-    {"id": "wsprim12xL", "parent": "wsprim12yL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.0734, -0.0181, -0.1295], "flyRot": [90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wsprim13yL", "parent": "wingL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.1659, 0.0, 0.0578], "flyRot": [0, -101.91, 0], "fold": [0, 0, 0]},
-    {"id": "wsprim13xL", "parent": "wsprim13yL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.0918, -0.0189, -0.1431], "flyRot": [90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wsprim14yL", "parent": "wingL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.1968, 0.0, 0.0734], "flyRot": [0, -92.95, 0], "fold": [0, 0, 0]},
-    {"id": "wsprim14xL", "parent": "wsprim14yL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.119, -0.0197, -0.1578], "flyRot": [90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wsprim15yL", "parent": "wingL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.2373, 0.0, 0.0895], "flyRot": [0, -82.78, 0], "fold": [0, 0, 0]},
-    {"id": "wsprim15xL", "parent": "wsprim15yL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.1578, -0.0201, -0.1736], "flyRot": [90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wsprim16yL", "parent": "wingL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.2974, 0.0, 0.1041], "flyRot": [0, -69.94, 0], "fold": [0, 0, 0]},
-    {"id": "wsprim16xL", "parent": "wsprim16yL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.2229, -0.019, -0.1893], "flyRot": [90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wspcov17yL", "parent": "wingL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.2969, 0.0048, 0.0914], "flyRot": [0, -51.66, 0], "fold": [0, 0, 0]},
-    {"id": "wspcov17xL", "parent": "wspcov17yL", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.2171, -0.0454, -0.1501], "flyRot": [90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wingR", "parent": "body", "shape": "sphere", "size": {"r": 0.035}, "pos": [0.0597, 0.0315, -0.1042], "color": "@cov", "anim": {"axis": "x", "deg": -0.5, "speed": 1.3, "phase": 0, "wing": true}, "fold": [0, 0, 0], "flyRot": [5, 0, 0]},
-    {"id": "wssec0yR", "parent": "wingR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0874, 0.0016, 0.0417], "flyRot": [0, 154.0, 0], "fold": [0, 0, 0]},
-    {"id": "wssec0xR", "parent": "wssec0yR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0169, -0.0304, 0.0321], "flyRot": [-90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wssec1yR", "parent": "wingR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0882, 0.0016, 0.026], "flyRot": [0, 152.4, 0], "fold": [0, 0, 0]},
-    {"id": "wssec1xR", "parent": "wssec1yR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0146, -0.03, 0.0481], "flyRot": [-90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wssec2yR", "parent": "wingR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0894, 0.0016, 0.0102], "flyRot": [0, 150.8, 0], "fold": [0, 0, 0]},
-    {"id": "wssec2xR", "parent": "wssec2yR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0118, -0.0297, 0.0642], "flyRot": [-90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wssec3yR", "parent": "wingR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0911, 0.0016, -0.0056], "flyRot": [0, 149.2, 0], "fold": [0, 0, 0]},
-    {"id": "wssec3xR", "parent": "wssec3yR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0086, -0.0294, 0.0804], "flyRot": [-90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wssec4yR", "parent": "wingR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0845, 0.0016, -0.0189], "flyRot": [0, 147.6, 0], "fold": [0, 0, 0]},
-    {"id": "wssec4xR", "parent": "wssec4yR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.0038, -0.0212, 0.1019], "flyRot": [-90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wssec5yR", "parent": "wingR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0845, 0.0016, -0.0344], "flyRot": [0, 146.0, 0], "fold": [0, 0, 0]},
-    {"id": "wssec5xR", "parent": "wssec5yR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.009, -0.02, 0.1186], "flyRot": [-90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wscov6yR", "parent": "wingR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.0337, 0.0048, 0.0434], "flyRot": [0, -110.0, 0], "fold": [0, 0, 0]},
-    {"id": "wscov6xR", "parent": "wscov6yR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0091, 0.0046, 0.0654], "flyRot": [-90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wscov7yR", "parent": "wingR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.0437, 0.0048, 0.0312], "flyRot": [0, -110.0, 0], "fold": [0, 0, 0]},
-    {"id": "wscov7xR", "parent": "wscov7yR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0192, 0.0046, 0.0775], "flyRot": [-90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wsgcov8yR", "parent": "wingR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.0164, 0.0032, 0.0374], "flyRot": [0, -111.0, 0], "fold": [0, 0, 0]},
-    {"id": "wsgcov8xR", "parent": "wsgcov8yR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.0006, -0.0002, 0.0666], "flyRot": [-90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wsgcov9yR", "parent": "wingR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.0305, 0.0032, 0.0213], "flyRot": [0, -111.0, 0], "fold": [0, 0, 0]},
-    {"id": "wsgcov9xR", "parent": "wsgcov9yR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0134, -0.0002, 0.0827], "flyRot": [-90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wsgcov10yR", "parent": "wingR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.0459, 0.0032, 0.0062], "flyRot": [0, -111.0, 0], "fold": [0, 0, 0]},
-    {"id": "wsgcov10xR", "parent": "wsgcov10yR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.0288, -0.0002, 0.0978], "flyRot": [-90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wsprim11yR", "parent": "wingR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.1741, 0.0, -0.0576], "flyRot": [0, -67.55, 0], "fold": [0, 0, 0]},
-    {"id": "wsprim11xR", "parent": "wsprim11yR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.1564, 0.0016, 0.1633], "flyRot": [-90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wsprim12yR", "parent": "wingR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.1442, 0.0, -0.0434], "flyRot": [0, 108.88, 0], "fold": [0, 0, 0]},
-    {"id": "wsprim12xR", "parent": "wsprim12yR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.0734, -0.0181, 0.1295], "flyRot": [-90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wsprim13yR", "parent": "wingR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.1659, 0.0, -0.0578], "flyRot": [0, 101.91, 0], "fold": [0, 0, 0]},
-    {"id": "wsprim13xR", "parent": "wsprim13yR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.0918, -0.0189, 0.1431], "flyRot": [-90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wsprim14yR", "parent": "wingR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.1968, 0.0, -0.0734], "flyRot": [0, 92.95, 0], "fold": [0, 0, 0]},
-    {"id": "wsprim14xR", "parent": "wsprim14yR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.119, -0.0197, 0.1578], "flyRot": [-90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wsprim15yR", "parent": "wingR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.2373, 0.0, -0.0895], "flyRot": [0, 82.78, 0], "fold": [0, 0, 0]},
-    {"id": "wsprim15xR", "parent": "wsprim15yR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.1578, -0.0201, 0.1736], "flyRot": [-90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wsprim16yR", "parent": "wingR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.2974, 0.0, -0.1041], "flyRot": [0, 69.94, 0], "fold": [0, 0, 0]},
-    {"id": "wsprim16xR", "parent": "wsprim16yR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.2229, -0.019, 0.1893], "flyRot": [-90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "wspcov17yR", "parent": "wingR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [-0.2969, 0.0048, -0.0914], "flyRot": [0, 51.66, 0], "fold": [0, 0, 0]},
-    {"id": "wspcov17xR", "parent": "wspcov17yR", "shape": "sphere", "size": {"r": 0.004}, "color": "@cov", "pos": [0.2171, -0.0454, 0.1501], "flyRot": [-90.0, 0, 0], "fold": [0, 0, 0]},
-    {"id": "neck", "parent": "body", "shape": "sphere", "size": {"r": 0.0525}, "pos": [0.105, 0.07, 0.0], "color": "@neck", "anim": {"axis": "z", "deg": 6, "speed": 0.35, "phase": 0}, "flyRot": [0, 0, -40]},
-    {"id": "neck2", "parent": "neck", "shape": "sphere", "size": {"r": 0.0406}, "pos": [0.035, 0.07, 0.0], "color": "@neck", "anim": {"axis": "z", "deg": 6, "speed": 0.35, "phase": 1}},
-    {"id": "head", "parent": "neck2", "shape": "sphere", "size": {"r": 0.0308}, "pos": [0.0245, 0.049, 0.0], "color": "@head", "anim": {"axis": "y", "deg": 22, "speed": 0.6, "phase": 0}, "flyRot": [0, 0, 35]},
-    {"id": "beak", "parent": "head", "shape": "cone", "size": {"r": 0.0126, "h": 0.028}, "pos": [0.035, -0.007, 0.0], "rot": [0, 0, -100], "color": "@bill"},
-    {"id": "eyeL", "parent": "head", "shape": "sphere", "size": {"r": 0.0054}, "pos": [0.0147, 0.0037, 0.0229], "color": "#141210", "edge": 0, "dot": {"iris": "#3a2414", "pupil": "round", "round": true, "role": "eye"}},
-    {"id": "eyeR", "parent": "head", "shape": "sphere", "size": {"r": 0.0054}, "pos": [0.0147, 0.0037, -0.0229], "color": "#141210", "edge": 0, "dot": {"iris": "#3a2414", "pupil": "round", "round": true, "role": "eye"}},
-    {"id": "legL", "parent": "body", "shape": "capsule", "size": {"r": 0.0098, "len": 0.1357}, "pos": [0.007, -0.0578, 0.035], "color": "@leg", "anim": {"axis": "z", "deg": 22, "speed": 1.0, "phase": 0, "amp": true}, "pivot": [0, -0.0678, 0], "flyRot": [0, 0, -75]},
-    {"id": "legR", "parent": "body", "shape": "capsule", "size": {"r": 0.0098, "len": 0.1357}, "pos": [0.007, -0.0578, -0.035], "color": "@leg", "anim": {"axis": "z", "deg": 22, "speed": 1.0, "phase": 3.14, "amp": true}, "pivot": [0, -0.0678, 0], "flyRot": [0, 0, -75]},
-    {"id": "tarsL", "parent": "legL", "shape": "sphere", "size": {"r": 0.008}, "pos": [0, -0.0967, 0], "color": "@leg", "anim": {"axis": "z", "deg": -22, "speed": 1.0, "phase": 1.571, "flick": 1, "amp": true}, "flyRot": [0, 0, -20]},
-    {"id": "footL", "parent": "tarsL", "shape": "sphere", "size": {"r": 0.008}, "pos": [0, -0.0406, 0], "color": "@leg", "anim": {"axis": "z", "deg": -22, "speed": 1.0, "phase": 0, "amp": true}, "flyRot": [0, 0, -90]},
-    {"id": "tarsR", "parent": "legR", "shape": "sphere", "size": {"r": 0.008}, "pos": [0, -0.0967, 0], "color": "@leg", "anim": {"axis": "z", "deg": -22, "speed": 1.0, "phase": 4.711, "flick": 1, "amp": true}, "flyRot": [0, 0, -20]},
-    {"id": "footR", "parent": "tarsR", "shape": "sphere", "size": {"r": 0.008}, "pos": [0, -0.0406, 0], "color": "@leg", "anim": {"axis": "z", "deg": -22, "speed": 1.0, "phase": 3.14, "amp": true}, "flyRot": [0, 0, -90]}
-  ],
-  "sculpt": {
-    "_about": "x forward, y up, z left, metres; built by nb.py from the body plan",
-    "mesh": {"tris": [6400, 1500], "focus": {"head": 3, "neck": 2}},
-    "shade": {
-      "back": 0.85,
-      "belly": 1.08,
-      "k": 0.035,
-      "on": "@back"
-    },
-    "eyes": {"at": [0.1792, 0.3962, 0.0229], "from": [0.168, 0.3949, 0.0], "r": 0.0054, "iris": "@eye", "pupil": "round", "lid": "@lid", "sink": 0.7, "socket": 1.08},
-    "shape": [
-      {"id": "trunk", "type": "ell", "c": [0.0, 0.2035, 0.0], "r": [0.175, 0.105, 0.105], "rot": [0, 0, 24], "k": 0.042, "color": "@back"},
-      {"id": "breast", "type": "ell", "c": [0.054, 0.2198, 0.0], "r": [0.119, 0.112, 0.112], "rot": [0, 0, 24], "k": 0.042, "color": "@under"},
-      {"id": "belly", "type": "ell", "c": [-0.0085, 0.1537, 0.0], "r": [0.1225, 0.063, 0.084], "rot": [0, 0, 24], "k": 0.042, "color": "@under"},
-      {"id": "back", "type": "ell", "c": [-0.0427, 0.2477, 0.0], "r": [0.1487, 0.0473, 0.084], "rot": [0, 0, 24], "k": 0.035, "color": "@back", "pat": "mottle", "frame": {"o": "$body", "u": [0, 1, 0], "r": 0.02}},
-      {"id": "rump", "type": "ell", "c": [-0.1343, 0.1609, 0.0], "r": [0.07, 0.07, 0.077], "rot": [0, 0, 14], "k": 0.035, "color": "@rump", "pat": "mottle", "frame": {"o": "$body", "u": [0, 1, 0], "r": 0.02}},
-      {"id": "vent", "type": "ell", "c": [-0.097, 0.1201, 0.0], "r": [0.056, 0.056, 0.063], "rot": [0, 0, 24], "k": 0.028, "color": "@vent"},
-      {"id": "neckA", "type": "tube", "bone": "neck", "pts": [[0.105, 0.2735, 0.0, 0.0525], [0.14, 0.3435, 0.0, 0.0406]], "k": 0.028, "color": "@neck"},
-      {"id": "neckB", "type": "tube", "bone": "neck2", "pts": [[0.14, 0.3435, 0.0, 0.0406], [0.1575, 0.375, 0.0, 0.0336]], "k": 0.021, "color": "@neck"},
-      {"id": "skull", "type": "ell", "bone": "head", "c": [0.1645, 0.3925, 0.0], "r": [0.035, 0.0308, 0.0294], "k": 0.0245, "color": "@head"},
-      {"id": "crown", "type": "ell", "bone": "head", "c": [0.161, 0.4063, 0.0], "r": [0.0263, 0.0154, 0.0221], "k": 0.021, "kc": 0.014, "color": "@crown"},
-      {"id": "cheek", "type": "ell", "bone": "head", "c": [0.1697, 0.3863, 0.0088], "r": [0.021, 0.0169, 0.0162], "k": 0.014, "kc": 0.0105, "color": "@cheek", "mirror": true},
-      {"id": "throat", "type": "ell", "bone": "head", "c": [0.1715, 0.3709, 0.0], "r": [0.021, 0.0139, 0.0176], "k": 0.014, "kc": 0.0105, "color": "@throat"},
-      {"id": "upperBill", "type": "horn", "bone": "head", "pts": [[0.1912, 0.3913, 0.0, 0.0107, 1.132], [0.1961, 0.3891, 0.0, 0.0107, 1.132], [0.1992, 0.3877, 0.0, 0.0095, 1.132], [0.2037, 0.3855, 0.0, 0.0078, 1.132], [0.2086, 0.3827, 0.0, 0.0057, 1.132], [0.2131, 0.3793, 0.0, 0.0036, 1.132], [0.2164, 0.376, 0.0, 0.0021, 1.132], [0.2188, 0.3726, 0.0, 0.003, 1.0], [0.2188, 0.371, 0.0, 0.0021, 1.0], [0.2182, 0.3699, 0.0, 0.0012, 1.0], [0.2173, 0.3695, 0.0, 0.0, 1.0]], "color": "@bill", "up": [0.4095, 0.9123, 0.0], "flat": 1, "keel": 0.06, "sides": 14},
-      {"id": "lowerBill", "type": "horn", "bone": "head", "pts": [[0.1959, 0.3885, 0.0, 0.0107, 0.918], [0.1985, 0.3874, 0.0, 0.0095, 0.918], [0.2024, 0.3855, 0.0, 0.0078, 0.918], [0.2066, 0.3833, 0.0, 0.0057, 0.918], [0.2105, 0.3807, 0.0, 0.0036, 0.918], [0.2135, 0.3782, 0.0, 0.0021, 0.918], [0.2159, 0.3757, 0.0, 0.0, 1.0]], "color": "@billLo", "up": [-0.4087, -0.9127, -0.0], "flat": 1, "sides": 14},
-      {"id": "thigh", "type": "ell", "bone": "legL", "c": [0.007, 0.1597, 0.035], "r": [0.049, 0.0525, 0.042], "k": 0.021, "color": "@thigh", "mirror": true, "pat": "mottle", "frame": {"o": "$body", "u": [0, 1, 0], "r": 0.02}},
-      {"id": "tibia", "type": "cone", "bone": "legL", "a": [0.007, 0.1457, 0.035], "b": [0.007, 0.049, 0.035], "ra": 0.0123, "rb": 0.0098, "k": 0.0028, "color": "@thigh", "mirror": true},
-      {"id": "ankle", "type": "sphere", "bone": "tarsL", "c": [0.007, 0.049, 0.035], "r": 0.0103, "k": 0.0028, "color": "@leg", "mirror": true},
-      {"id": "tarsus", "type": "cone", "bone": "tarsL", "a": [0.007, 0.049, 0.035], "b": [0.014, 0.0084, 0.035], "ra": 0.0098, "rb": 0.0083, "k": 0.0021, "pat": "scales", "frame": {"o": "$tarsL", "u": [0, -1, 0], "r": 0.02}, "color": "@leg", "mirror": true},
-      {"id": "toeM", "type": "cone", "bone": "footL", "a": [0.014, 0.0084, 0.035], "b": [0.0628, 0.0035, 0.035], "ra": 0.0069, "rb": 0.0034, "k": 0.0021, "color": "@leg", "mirror": true},
-      {"id": "toeMCl", "type": "cone", "bone": "footL", "a": [0.06, 0.0038, 0.035], "b": [0.0683, -0.0001, 0.035], "ra": 0.0034, "rb": 0.0006, "k": 0.001, "kc": 0.0003, "color": "@talon", "mirror": true},
-      {"id": "toeO", "type": "cone", "bone": "footL", "a": [0.014, 0.0084, 0.035], "b": [0.0511, 0.0047, 0.0536], "ra": 0.0069, "rb": 0.0034, "k": 0.0021, "color": "@leg", "mirror": true},
-      {"id": "toeOCl", "type": "cone", "bone": "footL", "a": [0.0486, 0.0049, 0.0523], "b": [0.0561, 0.0011, 0.056], "ra": 0.0034, "rb": 0.0006, "k": 0.001, "kc": 0.0003, "color": "@talon", "mirror": true},
-      {"id": "toeI", "type": "cone", "bone": "footL", "a": [0.014, 0.0084, 0.035], "b": [0.0489, 0.0049, 0.0175], "ra": 0.0069, "rb": 0.0034, "k": 0.0021, "color": "@leg", "mirror": true},
-      {"id": "toeICl", "type": "cone", "bone": "footL", "a": [0.0464, 0.0052, 0.0188], "b": [0.0539, 0.0013, 0.015], "ra": 0.0034, "rb": 0.0006, "k": 0.001, "kc": 0.0003, "color": "@talon", "mirror": true},
-      {"id": "hallux", "type": "cone", "bone": "footL", "a": [0.014, 0.0084, 0.035], "b": [-0.013, 0.0042, 0.035], "ra": 0.0054, "rb": 0.0029, "k": 0.0014, "color": "@leg", "mirror": true},
-      {"id": "belly", "type": "ell", "c": [0.0285, 0.1395, 0.0], "r": [0.14, 0.042, 0.084], "rot": [0, 0, 24], "k": 0.0084, "kc": 0.007, "op": "paint", "color": "@under"},
-      {"id": "breastW", "type": "ell", "c": [0.1222, 0.2732, 0.0], "r": [0.07, 0.105, 0.112], "rot": [0, 0, 24], "k": 0.0056, "kc": 0.0042, "op": "paint", "color": "@wht"},
-      {"id": "bib", "type": "ell", "bone": "head", "c": [0.1785, 0.3575, 0.0], "r": [0.028, 0.0315, 0.0315], "k": 0.0028, "kc": 0.0028, "op": "paint", "color": "@throat"},
-      {"id": "bibW", "type": "ell", "bone": "head", "c": [0.1645, 0.375, 0.0294], "r": [0.0245, 0.0056, 0.0105], "rot": [0, 0, -30], "k": 0.001, "kc": 0.0007, "op": "paint", "color": "@wht", "mirror": true},
-      {"id": "comb", "type": "ell", "bone": "head", "c": [0.1729, 0.4079, 0.0252], "r": [0.0154, 0.0056, 0.0098], "rot": [0, 0, -5], "k": 0.001, "kc": 0.0007, "op": "paint", "color": "@comb", "mirror": true},
-      {"id": "airSac", "type": "ell", "bone": "neck", "c": [0.1645, 0.3155, 0.0294], "r": [0.0231, 0.0266, 0.021], "k": 0.0042, "kc": 0.0021, "color": "@sac", "mirror": true, "when": "cock"},
-      {"id": "wing", "type": "ell", "c": [0.0136, 0.2107, 0.1103], "r": [0.1344, 0.0546, 0.0238], "rot": [-8, 0, 18], "k": 0.021, "kc": 0.0056, "color": "@wpad", "mirror": true, "pat": "mottle", "frame": {"o": "$body", "u": [0, 1, 0], "r": 0.02}, "bone": "wpadL"},
-      {"id": "wingTip", "type": "ell", "c": [-0.0496, 0.1358, 0.0966], "r": [0.0717, 0.0237, 0.0167], "rot": [-8, 0, 22], "k": 0.0315, "kc": 0.0056, "color": "@primTip", "mirror": true, "bone": "wpadL"},
-      {"id": "ruff", "type": "feathers", "bone": "neck", "rows": [{"at": [0.105, 0.3365, 0.0], "to": [0.1488, 0.2488, 0.0], "w": 0.0238, "up": [-0.9635, 0.2676, 0.0]}, {"at": [0.1071, 0.3365, 0.0118], "to": [0.1509, 0.244, 0.0353], "w": 0.0238, "up": [-0.8956, 0.2644, 0.3578]}, {"at": [0.113, 0.3365, 0.0223], "to": [0.1531, 0.2354, 0.0706], "w": 0.0238, "up": [-0.7121, 0.2566, 0.6535]}, {"at": [0.1221, 0.3365, 0.0301], "to": [0.1526, 0.2277, 0.1003], "w": 0.0238, "up": [-0.4561, 0.2484, 0.8546]}, {"at": [0.1334, 0.3365, 0.0344], "to": [0.1485, 0.2244, 0.1169], "w": 0.0238, "up": [-0.1655, 0.2433, 0.9557]}, {"at": [0.1454, 0.3365, 0.0346], "to": [0.1432, 0.224, 0.1179], "w": 0.0238, "up": [0.1352, 0.2431, 0.9605]}, {"at": [0.1568, 0.3365, 0.0307], "to": [0.1376, 0.2206, 0.1069], "w": 0.0238, "up": [0.4277, 0.2477, 0.8693]}, {"at": [0.1662, 0.3365, 0.0232], "to": [0.1331, 0.2211, 0.0806], "w": 0.0238, "up": [0.6888, 0.2557, 0.6784]}, {"at": [0.1725, 0.3365, 0.013], "to": [0.1304, 0.222, 0.0448], "w": 0.0238, "up": [0.8816, 0.2637, 0.3914]}, {"at": [0.175, 0.3365, 0.0012], "to": [0.1308, 0.226, 0.0041], "w": 0.0238, "up": [0.9628, 0.2676, 0.0374]}], "n": 48, "outline": "round", "camber": 0.08, "curve": 0.1, "seed": 63, "vary": 0.2, "jitter": 0.2, "lift": 0.002, "color": "@wht", "tip": "@ruffT", "mirror": true, "when": "cock"},
-      {"id": "plume", "type": "feathers", "bone": "head", "rows": [{"at": [0.1435, 0.3925, 0.021], "to": [0.0829, 0.3575, 0.021], "w": 0.0042, "up": [-0.0, 0.0, 1.0]}, {"at": [0.1365, 0.3841, 0.021], "to": [0.0703, 0.3323, 0.021], "w": 0.0042, "up": [-0.0, 0.0, 1.0]}, {"at": [0.1295, 0.3757, 0.021], "to": [0.0711, 0.3152, 0.021], "w": 0.0042, "up": [-0.0, 0.0, 1.0]}, {"at": [0.1225, 0.3673, 0.021], "to": [0.0814, 0.3106, 0.021], "w": 0.0042, "up": [-0.0, 0.0, 1.0]}], "n": 10, "outline": "flight", "camber": 0, "curve": 0.1, "seed": 64, "vary": 0.3, "jitter": 0.4, "color": "@plume", "tip": "@plume", "mirror": true, "when": "cock"},
-      {"id": "fan", "type": "feathers", "rows": [{"at": [-0.1421, 0.1785, 0.0], "to": [-0.2115, 0.1854, -0.1981], "w": 0.0115, "up": [1, 0, 0]}, {"at": [-0.1421, 0.1785, 0.0], "to": [-0.2161, 0.2645, -0.1931], "w": 0.0115, "up": [1, 0, 0]}, {"at": [-0.1421, 0.1785, 0.0], "to": [-0.2207, 0.3401, -0.156], "w": 0.0115, "up": [1, 0, 0]}, {"at": [-0.1421, 0.1785, 0.0], "to": [-0.223, 0.3929, -0.0866], "w": 0.0115, "up": [1, 0, 0]}, {"at": [-0.1421, 0.1785, 0.0], "to": [-0.2253, 0.4164, 0.0], "w": 0.0115, "up": [1, 0, 0]}, {"at": [-0.1421, 0.1785, 0.0], "to": [-0.223, 0.3929, 0.0866], "w": 0.0115, "up": [1, 0, 0]}, {"at": [-0.1421, 0.1785, 0.0], "to": [-0.2207, 0.3401, 0.156], "w": 0.0115, "up": [1, 0, 0]}, {"at": [-0.1421, 0.1785, 0.0], "to": [-0.2161, 0.2645, 0.1931], "w": 0.0115, "up": [1, 0, 0]}, {"at": [-0.1421, 0.1785, 0.0], "to": [-0.2115, 0.1854, 0.1981], "w": 0.0115, "up": [1, 0, 0]}], "n": 20, "outline": "flight", "seed": 73, "camber": 0.04, "curve": 0.015, "vary": 0.06, "jitter": 0.05, "color": "@tail", "tip": "@tailTip", "when": "cock"},
-      {"id": "tail", "type": "feathers", "rows": [{"at": [-0.1984, 0.2008, 0.0336], "to": [-0.2454, 0.0656, 0.0712], "w": 0.042}, {"at": [-0.2017, 0.2045, 0.0168], "to": [-0.2597, 0.0527, 0.0385], "w": 0.042}, {"at": [-0.2024, 0.2052, 0.0], "to": [-0.2666, 0.0465, 0.0], "w": 0.042}, {"at": [-0.2017, 0.2045, -0.0168], "to": [-0.2597, 0.0527, -0.0385], "w": 0.042}, {"at": [-0.1984, 0.2008, -0.0336], "to": [-0.2454, 0.0656, -0.0712], "w": 0.042}], "n": 12, "outline": "flight", "up": [-0.669, 0.743, 0], "camber": 0.12, "curve": 0.02, "seed": 5, "bars": {"n": 4, "dark": 0.45}, "color": "@tail", "tip": "@tailTip", "when": "hen"},
-      {"id": "spsec", "type": "feathers", "rows": [{"at": [-0.0446, 0.1759, 0], "to": [0.0796, 0.2311, 0.0], "w": 0.0282, "bone": "wssec0xL", "up": [0, 0, -1]}, {"at": [-0.0431, 0.1765, 0], "to": [0.0781, 0.2305, 0.0], "w": 0.0282, "bone": "wssec1xL", "up": [0, 0, -1]}, {"at": [-0.0416, 0.1772, 0], "to": [0.0766, 0.2298, 0.0], "w": 0.0282, "bone": "wssec2xL", "up": [0, 0, -1]}, {"at": [-0.0401, 0.1779, 0], "to": [0.0751, 0.2291, 0.0], "w": 0.0282, "bone": "wssec3xL", "up": [0, 0, -1]}, {"at": [-0.0211, 0.1943, 0], "to": [0.0911, 0.2442, 0.0], "w": 0.0282, "bone": "wssec4xL", "up": [0, 0, -1]}, {"at": [-0.0158, 0.1966, 0], "to": [0.0858, 0.2419, 0.0], "w": 0.0282, "bone": "wssec5xL", "up": [0, 0, -1]}], "n": 6, "outline": "round", "up": [0, 0, -1], "camber": 0, "curve": 0, "stagger": 0.0007, "seed": 52, "color": "@sec", "tip": "@secTip", "mirror": true},
-      {"id": "spcov", "type": "feathers", "rows": [{"at": [0.0842, 0.249, 0], "to": [-0.0492, 0.1895, 0.0], "w": 0.0259, "bone": "wscov6xL", "up": [0, 0, -1]}, {"at": [0.0842, 0.249, 0], "to": [-0.0492, 0.1895, 0.0], "w": 0.0259, "bone": "wscov7xL", "up": [0, 0, -1]}], "n": 2, "outline": "round", "up": [0, 0, -1], "camber": 0, "curve": 0, "stagger": 0.0007, "seed": 54, "color": "@cov", "tip": "@covTip", "mirror": true},
-      {"id": "spgcov", "type": "feathers", "rows": [{"at": [0.0768, 0.2378, 0], "to": [-0.0068, 0.2007, 0.0], "w": 0.024, "bone": "wsgcov8xL", "up": [0, 0, -1]}, {"at": [0.0768, 0.2378, 0], "to": [-0.0068, 0.2007, 0.0], "w": 0.024, "bone": "wsgcov9xL", "up": [0, 0, -1]}, {"at": [0.0768, 0.2378, 0], "to": [-0.0068, 0.2007, 0.0], "w": 0.024, "bone": "wsgcov10xL", "up": [0, 0, -1]}], "n": 3, "outline": "round", "up": [0, 0, -1], "camber": 0, "curve": 0, "stagger": 0.0007, "seed": 53, "color": "@gcov", "tip": "@gcovTip", "mirror": true},
-      {"id": "spprim", "type": "feathers", "rows": [{"at": [0.0774, 0.2381, 0], "to": [-0.0074, 0.2004, 0.0], "w": 0.0279, "bone": "wsprim11xL", "up": [0, 0, -1]}, {"at": [-0.0111, 0.1987, 0], "to": [0.0811, 0.2398, 0.0], "w": 0.0302, "bone": "wsprim12xL", "up": [0, 0, -1]}, {"at": [-0.0144, 0.1973, 0], "to": [0.0844, 0.2412, 0.0], "w": 0.0324, "bone": "wsprim13xL", "up": [0, 0, -1]}, {"at": [-0.018, 0.1956, 0], "to": [0.088, 0.2429, 0.0], "w": 0.0348, "bone": "wsprim14xL", "up": [0, 0, -1]}, {"at": [-0.0198, 0.1949, 0], "to": [0.0898, 0.2436, 0.0], "w": 0.036, "bone": "wsprim15xL", "up": [0, 0, -1]}, {"at": [-0.0148, 0.1971, 0], "to": [0.0848, 0.2414, 0.0], "w": 0.0327, "bone": "wsprim16xL", "up": [0, 0, -1]}], "n": 6, "outline": "flight", "up": [0, 0, -1], "camber": 0, "curve": 0, "stagger": 0.0007, "seed": 51, "color": "@prim", "tip": "@primTip", "mirror": true},
-      {"id": "sppcov", "type": "feathers", "rows": [{"at": [-0.0202, 0.149, 0], "to": [0.1252, 0.2895, 0.0], "w": 0.024, "bone": "wspcov17xL", "up": [0, 0, -1]}], "n": 1, "outline": "round", "up": [0, 0, -1], "camber": 0, "curve": 0, "stagger": 0.0007, "seed": 54, "color": "@cov", "tip": "@covTip", "mirror": true}
-    ],
-    "patScale": 0.08
-  },
-  "coats": [
-    {
-      "name": "greater sage-grouse"
-    },
-    {
-      "name": "Gunnison sage-grouse",
-      "scale": 0.7,
-      "tailTip": "#d8d4c8"
-    }
-  ],
-  "variants": {
-    "hen": {
-      "scale": 0.78,
-      "params": {
-        "cock": false,
-        "hen": true
-      },
-      "colors": {
-        "throat": "#8a7e6a",
-        "neck": "#7a7060",
-        "head": "#7a7060",
-        "cheek": "#8a8070",
-        "crown": "#6a6050",
-        "tail": "#6a6050",
-        "tailTip": "#4a4238",
-        "blk": "#7a7060",
-        "wht": "#827868",
-        "comb": "#7a7060"
-      }
-    }
-  },
-  "params": {
-    "cock": true,
-    "hen": false
-  }
+ "name":"sage-grouse",
+ "kind":"parts",
+ "_about":"a greater sage-grouse cock (Centrocercus urophasianus) displaying on a spring lek in the sagebrush plains of western North America (~70 cm): upright, the spiky tail fan of stiff pointed feathers raised and spread behind him, the white ruff of the breast puffed round the neck, the two olive-yellow air sacs of bare skin bulging out of it, the wings drooped; the throat and bib black edged white, the yellow comb over the eye, black filoplumes on the nape; the back mottled grey-brown, the belly black. Variant: hen (~55 cm, mottled grey-brown, the belly black, the tail down). Coat: Gunnison sage-grouse (Centrocercus minimus: a third smaller, the filoplumes long and thick, the tail barred whiter). (rework/showbirds/showbirds.py)",
+ "flags":{"print":"bird","shy":5,"peck":1.0,"flight":{"arm":0,"hand":0,"beat":44,"bob":0.03,"hind":[-80,10,-40],"pitch":-20}},
+ "colors":{
+"back":"#7a7060",
+"under":"#3a3632",
+"rump":"#6e665a",
+"vent":"#2a2622",
+"neck":"#5a5248",
+"head":"#5a5248",
+"crown":"#5a5248",
+"cheek":"#4a443c",
+"throat":"#1e1c1a",
+"bill":"#2a2622",
+"billLo":"#2a2622",
+"thigh":"#6a6256",
+"leg":"#8a8070",
+"tail":"#4a4238",
+"tailTip":"#2a2622",
+"cov":"#7a7060",
+"covTip":"#a89c84",
+"gcov":"#6e6658",
+"gcovTip":"#a09480",
+"sec":"#6a6254",
+"secTip":"#9a907c",
+"prim":"#5e574c",
+"primTip":"#4a443a",
+"eye":"#3a2414",
+"wpad":"#766c5c",
+"wht":"#f4f2ec",
+"ruffT":"#e8e6de",
+"sac":"#c8b84a",
+"comb":"#e8c83a",
+"blk":"#1a1816",
+"plume":"#1a1816",
+"lid":"#5a5248",
+"talon":"#3a342c",
+"tert":"#6a6254",
+"tertTip":"#9a907c"
+},
+ "parts":[
+{"id":"body","parent":null,"shape":"capsule","size":{"r":0.105,"len":0.35},"geomRot":[0,0,90],"pos":[0.0,0.2035,0.0],"color":"@back"},
+{
+"both":[
+{"id":"wpadL","parent":"body","shape":"sphere","size":{"r":0.004},"color":"@cov","pos":[0.0136,0.0072,0.1075],"flyScale":[0.08,0.08,0.08],"fold":[0,0,0]}
+]
+},
+{"id":"tail","parent":"body","shape":"cone","size":{"r":0.035,"h":0.154},"pos":[-0.175,0.0,0.0],"rot":[0,0,100],"color":"@tail"},
+{
+"both":[
+{"id":"wingL","parent":"body","shape":"sphere","size":{"r":0.035},"pos":[0.0597,0.0315,0.1042],"color":"@cov","anim":{"axis":"x","deg":0.5,"speed":1.3,"phase":0,"wing":true},"fold":[0,0,0],"flyRot":[-5,0,0]},
+{
+"opens":["sec0","sec1","sec2","sec3","sec4","sec5","cov6","cov7","gcov8","gcov9","gcov10","prim11","prim12","prim13","prim14","prim15","prim16","pcov17"],
+"on":"wingL",
+"by":{
+"packed":"g]&DrLkuq)mS&[%vz%Xu%AgPe~a)pk%V%u~%g&%V%##h&%U%R&%R%##S&&S%Y&&[2##m)i'r5p)##W5##t'z'T9sY(e%`[%pv`4f[(e%{Y%}~'d%af%tmp4`~'Kce%k4CX,fy-_1V&[.d6D{-ey-Q3W&~/>##7##?##8WV%d%o9UWj-xU%Hc:jY%e%~=uc`.|Z%7b>e*##FVlE^*%Ao&&&fo7v&&'h%'5u|/D+>z'&[%pb>LA{%t'Y&|;urY%};U.y1",
+"row":7,
+"per":10000,
+"back":1
+}
+}
+]
+},
+{
+"each":"pos id parent shape size color anim flyRot rot",
+"rows":[
+[[0.105,0.07,0],"neck","body","sphere",{"r":0.0525},"@neck",{"axis":"z","deg":6,"speed":0.35,"phase":0},[0,0,-40]],
+[[0.035,0.07,0],"neck2","neck","",{"r":0.0406},"",{"axis":"z","deg":6,"speed":0.35,"phase":1}],
+[[0.0245,0.049,0],"head","neck2","",{"r":0.0308},"@head",{"axis":"y","deg":22,"speed":0.6,"phase":0},[0,0,35]],
+[[0.035,-0.007,0],"beak","head","cone",{"r":0.0126,"h":0.028},"@bill",null,null,[0,0,-100]]
+]
+},
+{
+"both":[
+{"id":"eyeL","parent":"head","shape":"sphere","size":{"r":0.0054},"pos":[0.0147,0.0037,0.0229],"color":"#141210","edge":0,"dot":{"iris":"#3a2414","pupil":"round","round":true,"role":"eye"}}
+]
+},
+{
+"both":[
+{"id":"legL","parent":"body","shape":"capsule","size":{"r":0.0098,"len":0.1357},"pos":[0.007,-0.0578,0.035],"color":"@leg","anim":{"axis":"z","deg":22,"speed":1.0,"phase":0,"amp":true},"pivot":[0,-0.0678,0],"flyRot":[0,0,-75]}
+],
+"but":{"0":{"anim":{"axis":"z","deg":22,"speed":1.0,"phase":3.14,"amp":true}}}
+},
+{
+"both":[
+{
+"shape":"sphere",
+"size":{"r":0.008},
+"color":"@leg",
+"each":"id parent pos anim flyRot",
+"rows":[
+["tarsL","legL",[0,-0.0967,0],{"axis":"z","deg":-22,"speed":1.0,"phase":1.571,"flick":1,"amp":true},[0,0,-20]],
+["footL","tarsL",[0,-0.0406,0],{"axis":"z","deg":-22,"speed":1.0,"phase":0,"amp":true},[0,0,-90]]
+]
+}
+],
+"but":{
+"0":{"anim":{"axis":"z","deg":-22,"speed":1.0,"phase":4.711,"flick":1,"amp":true}},
+"1":{"anim":{"axis":"z","deg":-22,"speed":1.0,"phase":3.14,"amp":true}}
+}
+}
+],
+ "sculpt":{
+"_about":"x forward, y up, z left, metres; built by nb.py from the body plan",
+"mesh":{"tris":[6400,1500],"focus":{"head":3,"neck":2}},
+"shade":{"back":0.85,"belly":1.08,"k":0.035,"on":"@back"},
+"eyes":{"at":[0.1792,0.3962,0.0229],"from":[0.168,0.3949,0.0],"r":0.0054,"iris":"@eye","pupil":"round","lid":"@lid","sink":0.7,"socket":1.08},
+"shape":[
+{
+"each":"id type color k c= r= bone rot pat frame pts|4|10000|0 mirror up flat sides a b ra rb kc keel",
+"columns":{
+"c":{"packed":"##fQ&##Q<]+##t?bA##Y3uM##qLkJ##l4V6##[l&nB##j=U%##oLZu%k3","row":3,"per":10000,"back":6},
+"r":{"packed":"ur%pR%pR%y<V'V'k%t9e0o/}*##}FU.U'Z*Z*Z*`-Y/{2x'w*['U.h4x,","row":3,"per":10000,"back":0}
+},
+"rows":[
+["trunk","ell","@back",0.042,0,0,null,[0,0,24]],
+["breast","","@under",0.042,0,0,null,[0,0,24]],
+["belly","","",0.042,0,0,null,[0,0,24]],
+["back","","@back",0.035,0,0,null,[0,0,24],"mottle",{"o":"$body","u":[0,1,0],"r":0.02}],
+["rump","","@rump",0.035,0,0,null,[0,0,14],"",{"o":"$body","u":[0,1,0],"r":0.02}],
+["vent","","@vent",0.028,0,0,null,[0,0,24]],
+["neckA","tube","@neck",0.028,null,null,"neck",null,null,null,"pR%kq&##a;k3VC##^)"],
+["neckB","","",0.021,null,null,"neck2",null,null,null,"[c%pc'##S6u+Q2##U'"],
+["skull","ell","@head",0.0245,0,0,"head"],
+["crown","","@crown",0.021,0,0,"",null,null,null,null,null,null,null,null,null,null,null,null,0.014],
+["upperBill","horn","@bill",null,null,null,"",null,null,null,[[0.1912,0.3913,0.0,0.0107,1.132],[0.1961,0.3891,0.0,0.0107,1.132],[0.1992,0.3877,0.0,0.0095,1.132],[0.2037,0.3855,0.0,0.0078,1.132],[0.2086,0.3827,0.0,0.0057,1.132],[0.2131,0.3793,0.0,0.0036,1.132],[0.2164,0.376,0.0,0.0021,1.132],[0.2188,0.3726,0.0,0.003,1.0],[0.2188,0.371,0.0,0.0021,1.0],[0.2182,0.3699,0.0,0.0012,1.0],[0.2173,0.3695,0.0,0.0,1.0]],null,[0.4095,0.9123,0.0],1,14,null,null,null,null,null,0.06],
+["lowerBill","","@billLo",null,null,null,"",null,null,null,[[0.1959,0.3885,0.0,0.0107,0.918],[0.1985,0.3874,0.0,0.0095,0.918],[0.2024,0.3855,0.0,0.0078,0.918],[0.2066,0.3833,0.0,0.0057,0.918],[0.2105,0.3807,0.0,0.0036,0.918],[0.2135,0.3782,0.0,0.0021,0.918],[0.2159,0.3757,0.0,0.0,1.0]],null,[-0.4087,-0.9127,-0.0],1,14],
+["thigh","ell","@thigh",0.021,0,0,"legL",null,"mottle",{"o":"$body","u":[0,1,0],"r":0.02},null,true],
+["tibia","cone","",0.0028,null,null,"",null,null,null,null,true,null,null,null,[0.007,0.1457,0.035],[0.007,0.049,0.035],0.0123,0.0098],
+["tarsus","","@leg",0.0021,null,null,"tarsL",null,"scales",{"o":"$tarsL","u":[0,-1,0],"r":0.02},null,true,null,null,null,[0.007,0.049,0.035],[0.014,0.0084,0.035],0.0098,0.0083]
+]
+},
+{
+"type":"cone",
+"bone":"footL",
+"mirror":true,
+"each":"id ra rb k color kc",
+"columns":{
+"a":{"packed":"[*s'k3f8R&##o>p%j3S):q+T)9p+O*y2P)z2","row":3,"per":10000,"back":2},
+"b":{"packed":"{?k%k3f&l%##jG>^+-##T%f(7b=#&X&i>5Q>","row":3,"per":10000,"back":2}
+},
+"rows":[
+["toeM",0.0069,0.0034,0.0021,"@leg"],
+["toeMCl",0.0034,0.0006,0.001,"@talon",0.0003],
+["toeO",0.0069,0.0034,0.0021,"@leg"],
+["toeOCl",0.0034,0.0006,0.001,"@talon",0.0003],
+["toeI",0.0069,0.0034,0.0021,"@leg"],
+["toeICl",0.0034,0.0006,0.001,"@talon",0.0003],
+["hallux",0.0054,0.0029,0.0014,"@leg"]
+]
+},
+{
+"type":"ell",
+"each":"id k kc color rot bone op mirror when pat frame",
+"columns":{
+"c":{"packed":"p0Qc%##~@k&##m4|9##[CpAT1}-x*{2f+p[%s'`d%h)UF~J_1RN","row":3,"per":10000,"back":1},
+"r":{"packed":"[c%p6aIUCQ@f0o6oDtGj%h/`-R(##1e'a-~(s0Z*TH]'rMl3","row":3,"per":10000,"back":6}
+},
+"rows":[
+["belly",0.0084,0.007,"@under",[0,0,24],null,"paint"],
+["breastW",0.0056,0.0042,"@wht",[0,0,24],null,""],
+["bib",0.0028,0.0028,"@throat",null,"head",""],
+["bibW",0.001,0.0007,"@wht",[0,0,-30],"","",true],
+["comb",0.001,0.0007,"@comb",[0,0,-5],"","",true],
+["airSac",0.0042,0.0021,"@sac",null,"neck",null,true,"cock"],
+["wing",0.021,0.0056,"@wpad",[-8,0,18],"wpadL",null,true,null,"mottle",{"o":"$body","u":[0,1,0],"r":0.02}],
+["wingTip",0.0315,0.0056,"@primTip",[-8,0,22],"",null,true]
+]
+},
+{"id":"ruff","type":"feathers","bone":"neck","rows":[{"w":0.0238,"each":"","columns":{"at":{"packed":"pR%k`'##rQ%j`'])q%##=e%##Y%P##j%2##v%/##v%K##l%b%##Y%p%##C","row":3,"per":10000,"back":1},"to":{"packed":"Wg%lf&##NV&q3Pv'q3-d'Z1v%f%c+a&+8g&h%y(~%.p/Y%6z3,u%T6","row":3,"per":10000,"back":0},"up":{"packed":"Zi-|n&##dY.ap&Rj'cW%R&l?[D+RNc3c%ePh(Y&uNn'W&oN|1i%_PaB##qNlU%v%tA","row":3,"per":10000,"back":1}},"rows":[[],[],[],[],[],[],[],[],[],[]]}],"n":48,"outline":"round","camber":0.08,"curve":0.1,"seed":63,"vary":0.2,"jitter":0.2,"lift":0.002,"color":"@wht","tip":"@ruffT","mirror":true,"when":"cock"},
+{"id":"plume","type":"feathers","bone":"head","rows":[{"w":0.0042,"up":[-0.0,0.0,1.0],"each":"","columns":{"at":{"packed":"ud%fy'a-yg%X}'`-#.","row":3,"per":10000,"back":1},"to":{"packed":"xHzi'a-l)Y/##4l+##l(R&##","row":3,"per":10000,"back":0}},"rows":[[],[],[],[]]}],"n":10,"outline":"flight","camber":0,"curve":0.1,"seed":64,"vary":0.3,"jitter":0.4,"color":"@plume","tip":"@plume","mirror":true,"when":"cock"},
+{"id":"fan","type":"feathers","rows":[{"at":[-0.1421,0.1785,0.0],"w":0.0115,"up":[1,0,0],"each":"","columns":{"to":{"packed":"~T&dw%R}%R&XG[&R&mEh4Q%g;xBQ%f.hJR%e.hJR%f;xBS&lEh4S&WG[&","row":3,"per":10000,"back":0}},"rows":[[],[],[],[],[],[],[],[],[]]}],"n":20,"outline":"flight","seed":73,"camber":0.04,"curve":0.015,"vary":0.06,"jitter":0.05,"color":"@tail","tip":"@tailTip","when":"cock"},
+{"id":"tail","type":"feathers","rows":[{"w":0.042,"each":"","columns":{"at":{"packed":"X}%]~%|2f%o%f+12f+21f+g%n%f+","row":3,"per":10000,"back":0},"to":{"packed":"Se&XAoCa*r)i2S's&U5T't&U5b*s)i2","row":3,"per":10000,"back":0}},"rows":[[],[],[],[],[]]}],"n":12,"outline":"flight","up":[-0.669,0.743,0],"camber":0.12,"curve":0.02,"seed":5,"bars":{"n":4,"dark":0.45},"color":"@tail","tip":"@tailTip","when":"hen"},
+{"id":"spsec","type":"feathers","rows":[{"w":0.0282,"up":[0,0,-1],"each":"bone","columns":{"at":{"packed":"cGr^&##RH}^&#&%#*u+R+##f-r+##","row":3,"per":10000,"back":1},"to":{"packed":"v7Ys%##h8zr%#&&#*u+~*##T*]*##","row":3,"per":10000,"back":1}},"rows":[["wssec0xL"],["wssec1xL"],["wssec2xL"],["wssec3xL"],["wssec4xL"],["wssec5xL"]]}],"n":6,"outline":"round","up":[0,0,-1],"camber":0,"curve":0,"stagger":0.0007,"seed":52,"color":"@sec","tip":"@secTip","mirror":true},
+{"id":"spcov","type":"feathers","rows":[{"at":[0.0842,0.249,0],"to":[-0.0492,0.1895,0.0],"w":0.0259,"up":[0,0,-1],"each":"bone","rows":[["wscov6xL"],["wscov7xL"]]}],"n":2,"outline":"round","up":[0,0,-1],"camber":0,"curve":0,"stagger":0.0007,"seed":54,"color":"@cov","tip":"@covTip","mirror":true},
+{"id":"spgcov","type":"feathers","rows":[{"at":[0.0768,0.2378,0],"to":[-0.0068,0.2007,0.0],"w":0.024,"up":[0,0,-1],"each":"bone","rows":[["wsgcov8xL"],["wsgcov9xL"],["wsgcov10xL"]]}],"n":3,"outline":"round","up":[0,0,-1],"camber":0,"curve":0,"stagger":0.0007,"seed":53,"color":"@gcov","tip":"@gcovTip","mirror":true},
+{"id":"spprim","type":"feathers","rows":[{"up":[0,0,-1],"each":"w bone","columns":{"at":{"packed":"dFwa&##o%F##g%@##m%F##H2##Z&O##","row":3,"per":10000,"back":0},"to":{"packed":"^'T~%##n%E##f%?##l%E##G1##[&P##","row":3,"per":10000,"back":0}},"rows":[[0.0279,"wsprim11xL"],[0.0302,"wsprim12xL"],[0.0324,"wsprim13xL"],[0.0348,"wsprim14xL"],[0.036,"wsprim15xL"],[0.0327,"wsprim16xL"]]}],"n":6,"outline":"flight","up":[0,0,-1],"camber":0,"curve":0,"stagger":0.0007,"seed":51,"color":"@prim","tip":"@primTip","mirror":true},
+{"id":"sppcov","type":"feathers","rows":[{"at":[0.1252,0.2895,0],"to":[-0.0202,0.149,0.0],"w":0.024,"bone":"wspcov17xL","up":[0,0,-1]}],"n":1,"outline":"round","up":[0,0,-1],"camber":0,"curve":0,"stagger":0.0007,"seed":54,"color":"@cov","tip":"@covTip","mirror":true}
+],
+"patScale":0.08
+},
+ "coats":[{"name":"greater sage-grouse"},{"name":"Gunnison sage-grouse","scale":0.7,"tailTip":"#d8d4c8"}],
+ "variants":{
+"hen":{
+"scale":0.78,
+"params":{"cock":false,"hen":true},
+"colors":{
+"throat":"#8a7e6a",
+"neck":"#7a7060",
+"head":"#7a7060",
+"cheek":"#8a8070",
+"crown":"#6a6050",
+"tail":"#6a6050",
+"tailTip":"#4a4238",
+"blk":"#7a7060",
+"wht":"#827868",
+"comb":"#7a7060"
+}
+}
+},
+ "params":{"cock":true,"hen":false}
 }

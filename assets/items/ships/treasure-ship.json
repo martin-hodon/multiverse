@@ -117,6 +117,19 @@
     }
    ],
    "rail": 0.12,
+   "houses": [
+    {
+     "from": 0,
+     "to": 0.22,
+     "y": "D * 0.9",
+     "h": "D * 0.55",
+     "rail": 0.8,
+     "open": "to",
+     "windows": 4,
+     "side": 4,
+     "material": "trim"
+    }
+   ],
    "lean": true
   },
   {
@@ -406,33 +419,15 @@
    "mirror": "z"
   },
   {
-   "id": "stern cabins",
-   "use": "items/components/cabin",
-   "params": {
-    "w": "B * 0.92",
-    "d": "L * 0.2",
-    "h": "D * 0.55",
-    "windows": 4
-   },
-   "materials": {
-    "wood": "trim",
-    "roofm": "planks-tarred"
-   },
-   "at": [
-    "L * 0.02",
-    "D * 0.9",
-    0
-   ]
-  },
-  {
    "id": "upper cabin",
    "use": "items/components/cabin",
    "params": {
-    "w": "B * 0.7",
+    "w": "B * 0.48",
     "d": "L * 0.12",
     "h": "D * 0.45",
     "roof": "pitched",
-    "windows": 3
+    "windows": 3,
+    "door": 1
    },
    "materials": {
     "wood": "trim",
@@ -738,6 +733,32 @@
     "L * 0.24",
     "D * 0.9",
     0
+   ]
+  },
+  {
+   "id": "entry steps starboard",
+   "use": "items/components/ladder",
+   "params": {
+    "h": "(D * 1.004 + 0.06) - (D * 0.9)"
+   },
+   "at": [
+    "L * 0.48",
+    "D * 0.9",
+    "((B * 0.5) * 0.9886) * 1",
+    -90
+   ]
+  },
+  {
+   "id": "entry steps port",
+   "use": "items/components/ladder",
+   "params": {
+    "h": "(D * 1.004 + 0.06) - (D * 0.9)"
+   },
+   "at": [
+    "L * 0.48",
+    "D * 0.9",
+    "((B * 0.5) * 0.9886) * -1",
+    90
    ]
   },
   {

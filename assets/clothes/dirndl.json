@@ -1,0 +1,46 @@
+{
+ "name": "Dirndl",
+ "kind": "garment",
+ "type": "dress",
+ "period": "folk",
+ "layer": 2,
+ "_about": "the Alpine dress: a laced bodice, a square neck, a gathered skirt under an apron",
+ "thick": 0.003,
+ "wear": 0,
+ "fabrics": {
+  "main": {
+   "pattern": "fabrics/plain",
+   "palette": "green"
+  },
+  "skirt": {
+   "pattern": "fabrics/checks",
+   "palette": "tartan-red"
+  },
+  "lacing": {
+   "pattern": "fabrics/lacing",
+   "palette": "cotton-white"
+  }
+ },
+ "params": {
+  "neckline": "square",
+  "neckFront": 0.11,
+  "sleeves": "straps",
+  "lacing": true,
+  "skirt": "gathered",
+  "length": "midi"
+ },
+ "use": [
+  {
+   "use": "clothes/components/frock",
+   "pass": true
+  },
+  {
+   "use": "clothes/components/apron",
+   "params": {
+    "to": "calf - 0.05",
+    "span": 100
+   }
+  }
+ ],
+ "skirted": true
+}

@@ -1,0 +1,32 @@
+{
+ "name": "Lapels",
+ "kind": "component",
+ "_about": "A COAT'S LAPELS: the front turned back along its v, a sheet lying on the chest -- widest under the notch, where the collar meets it, narrowing to where the coat closes; `shape` notch or shawl. The v (`neckFront`, `neckBack`, `neckWidth`) is the coat's own.",
+ "params": {
+  "width": 0.075,
+  "shape": "notch",
+  "neckFront": 0.24,
+  "neckBack": 0.004,
+  "neckWidth": 30,
+  "thick": 0.004
+ },
+ "pieces": [
+  {
+   "name": "lapel",
+   "on": "torso",
+   "from": "collar",
+   "to": "waist + 0.05",
+   "fabric": "facing",
+   "band": "width",
+   "lapel": "shape",
+   "thick": "thick",
+   "opening": {
+    "neckline": "v",
+    "front": "neckFront",
+    "back": "neckBack",
+    "width": "neckWidth"
+   },
+   "if": "width"
+  }
+ ]
+}

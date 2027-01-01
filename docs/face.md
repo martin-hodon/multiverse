@@ -163,15 +163,15 @@ lips take the light as the skin does). The params are the attributes; the form e
   face changed at 10 m after all. The manifest's face entries now say their `seed` (pregen.html, the world
   fragments), and heads.js `cachedKey` takes one seed for both forms: the face's own where the cache has it near and
   far, else one of the seeds it has in both, by the face's seed. Old entries without a seed are taken as before.
-  FAR.seeds stays 16 (measured 2026-11-22, after build/pregen.py): pregen/ holds 855 far shapes in 370 families (33 MB
+  FAR.seeds stays 16 (measured 2026-11-22, after code/build/pregen.py): pregen/ holds 855 far shapes in 370 families (33 MB
   of its 91 MB of faces; most families have one seed, the most 16). In a recorded world no far head is built at all;
   in another (medieval seed 7) 27 are, 1.3 s in the worker, against 170 and 5.0 s with the cache stale. FAR.seeds 1
   would keep 370 far shapes (~14 MB, 19 MB less) and build at most one a missing family (4 in seed 7, ~0.2 s, off the
   main thread) -- and every member of a family would wear one face past 10 m. Neither number is felt in play; the
   faces telling apart is, so 16.
   Medieval seed 7: of 125 heads drawn at the walk's end 106 were far; 170 far shapes, ~5 s of
-  worker time, done ~5 s after the world is ready (re-running build/pregen.py makes that 0).
-- The kinds (`tools/facegen.py`, then `tools/hairgen.py` for their hair) are ranges over the attributes: the man's
+  worker time, done ~5 s after the world is ready (re-running code/build/pregen.py makes that 0).
+- The kinds (`code/tools/facegen.py`, then `code/tools/hairgen.py` for their hair) are ranges over the attributes: the man's
   lower jaw angle and brow, the woman's arched brows and obtuse nasolabial angle, the child's small face in a large
   cranium, the elder's hollow cheeks (`chubCheek` below 0) and deep eyes, the beast-man's massive jaw.
 - Seen to work: the brows follow `eyeDistance` (they are placed from the eye); the jawline is one unbroken line from
@@ -198,7 +198,7 @@ lips take the light as the skin does). The params are the attributes; the form e
   the flutter running down the hair -- the tips most, the crown not at all; each head on its own phase by where the
   batch placed it (positionLocal is already the world's in a positionNode after batching). ~4 cm at the tips of
   long hair in a full wind.
-- **Beards** (`face.js BEARDS`, the `beard` attribute; tools/facegen.py picks by kind -- men 5 in 8, elders 4 in 5,
+- **Beards** (`face.js BEARDS`, the `beard` attribute; code/tools/facegen.py picks by kind -- men 5 in 8, elders 4 in 5,
   beast-men always): soft regions on the lattice's domain (the moustache, the chin, the cheeks and jaw with sideburns,
   under the jaw), `beardWeight(B, u, v)`; a triangle more than half in is the `beard` role (the brows' colour), and
   every point stands out by `thick` times its weight -- skin and beard welded, no step; a full beard falls below the
@@ -208,12 +208,12 @@ lips take the light as the skin does). The params are the attributes; the form e
 - **Old men wear the elder's face** (people.js `faceOf`: `old` and not a woman or a child -> kind `elder`): hollow
   cheeks under the cheekbones, deep-set eyes, jowls, and mostly a beard (grey with the hair) -- they had a young man's
   face under grey hair.
-- **Old women** (tools/facegen.py `old-woman`): a woman's face aged -- the cheek pads gone, deeper eyes under heavier
+- **Old women** (code/tools/facegen.py `old-woman`): a woman's face aged -- the cheek pads gone, deeper eyes under heavier
   lids, thinner lips, the nose and ears grown, softer jaw -- grey or white hair; people.js gives it to every old woman
   (a girl keeps the woman's face, as before).
 - **A girl wears the child's face** (people.js `faceOf`): `female` is set for girls too, and she was given the grown
   woman's face (the kind was tested before the child).
-- **Fuller tails** (tools/hairgen.py, hair.js rope): the ponytail 7.5 cm (was 5), fuller below the tie than at it; the
+- **Fuller tails** (code/tools/hairgen.py, hair.js rope): the ponytail 7.5 cm (was 5), fuller below the tie than at it; the
   braid 6.8 cm, the two plaits 5.8 cm (were 5 and 4.5) -- they read as strings from behind.
 - (heads.js `browOf` reads the hair's grey in sRGB, as the eye does: in linear light a mid grey's lightness is .32, so
   grey hair failed the "light grey" test and its beard went dark.) Freckles were tried and dropped: the face's vertices
@@ -232,7 +232,7 @@ vertical -- every profile a protruding chin, where the soft-tissue norm (Legan) 
 ~4 mm (women) BEHIND it.
 
 - **The chin set back**: canon `chinProjection` -4.5 mm (was 0), the man's range [-5.5, -2] mm, the woman's [-6.5, -3.5].
-- **Dimorphism in the ranges** (tools/facegen.py, man.json / woman.json): the woman's lower face narrower (`lowerWidth`
+- **Dimorphism in the ranges** (code/tools/facegen.py, man.json / woman.json): the woman's lower face narrower (`lowerWidth`
   .088-.094 against .096-.11: about .7 of her cheekbones' breadth against his .74 -- at .08 it was .65, a gaunt V with the
   neck as wide behind it), her chin narrower, the jaw angle more open (124-130 against 112-124), almost no brow
   ridge (0-1.5 mm against 3.5-7.5), thinner, more arched brows, shallower-set eyes, a smaller, finer nose, fuller lips,
@@ -263,8 +263,25 @@ vertical -- every profile a protruding chin, where the soft-tissue norm (Legan) 
   (`faceShape`, `faceFamily`), so only four shapes of fullness exist per face seed.
 - `kinds`: a child takes half the shapes and fullness, a beast-man none; carved heads (`stone`) none -- the sculptor's ideal.
 - **16 seeds a kind** (`SEEDS`, was 5). The pregen faces section (docs/pregen.md) is keyed by these and its code hash
-  covers heads.js and face.js: run build/pregen.py again for the cache to hold the new faces (until then they are built
+  covers heads.js and face.js: run code/build/pregen.py again for the cache to hold the new faces (until then they are built
   at startup). Beware when judging a face change by eye: while the section is current, a face whose key the cache lacks
   takes a cached face of its FAMILY (heads.js shapeOf) -- an edit to a face's JSON alone shows nothing.
 - Seen (wardrobe.html with `?specs`, 8 men and 8 women, front and profile): men's faces from narrow to broad-jawed,
   noses straight to hooked, chins behind the lips in profile; women's faces finer, narrower-jawed, fuller-lipped.
+
+## Hair as one body, softer faces (2026-12-30)
+
+- **The cap** (hair.js `CAP`): its edge follows a hairline that is one monotone curve from forehead to nape, its surface
+  is parted into broad locks (`lock`, near heads only: far ones have 5 rows and no locks; a style's `lockless` leaves
+  them out, `flat` under a hat). `cap.fringe` lets that same edge down to the brows when the face has a fringe -- the
+  loose fringe strands were sticks. `cap.flow` (every long style: hairgen.py `FLOW`) runs the cap on into the sheet that
+  hangs from it, with no rim tucked in between. Long hair falls before or behind the shoulders (`offBody`).
+- **Faces** (facegen.py): a woman's mouth and lips smaller, her jaw and chin a little wider, brows lower and flatter,
+  cheeks fuller; a man's mouth narrower, cheeks fuller. The beard's edge is cut through the triangles at half weight
+  (face.js), not along them; the neck's foot is round and wider and meets the collar.
+- Far heads take `detail` through to their hair (face.json passes it on): they had the near head's cap.
+- Head triangles near / far: short 5306 / 1884, long 8886 / 5544, bun 5670 / 2328 (before: 4014 / 1776, 7902 / 5664,
+  4562 / 2324).
+- **The throat inside the neck** (heads.js `NECK_IN` -> face.js `neckIn`): on a figure the head's own neck narrows to a stub
+  inside the figure's; as wide as that, it broke out through the throat in shards. A woman's neck is `neckRadius.female`
+  .43 of her head's radius (body.json): at .38 the stub was the neck one saw.

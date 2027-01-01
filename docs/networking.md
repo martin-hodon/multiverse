@@ -92,5 +92,5 @@ props are not synchronized: each client's own, like the herds.
 Press **M** for the panel (bottom right). Host: *create invite* → send the
 code → paste the reply → *apply*. Guest: paste the invite → *apply* → send
 back the reply code. The status line shows `hosting/joined · N online`.
-Everything works in the single-file `dist/bannerfield.html` too — WebRTC
+Everything works in the single-file `local/dist/app/bannerfield.html` too — WebRTC
 needs no server, only a way to exchange the codes.

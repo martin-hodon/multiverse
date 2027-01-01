@@ -1,32 +1,130 @@
 {
-  "name": "Collar",
-  "kind": "component",
-  "_about": "A COLLAR round the neck: a short cone HUNG from `height` metres above the collar point down to just under it, its ring the neck's own (`fromRadius` 0: the tailor takes the neck's radius and its ease), flaring out by `flare` a metre -- a shirt's turned-down collar, a polo's, a coat's stand collar zipped up (flare low), a trench coat's turned out (flare high). Open at the front over `gap` degrees. Stiff: no folds, no sway.",
-  "params": {
-    "height": 0.04,
-    "drop": 0.012,
-    "flare": 0.8,
-    "gap": 30,
-    "fabric": "main"
-  },
-  "pieces": [
-    {
-      "name": "collar",
-      "kind": "hang",
-      "on": "torso",
-      "from": "collar - height",
-      "to": "collar + drop",
-      "fromRadius": 0,
-      "flare": "flare",
-      "wrap": [
-        180,
-        "360 - gap"
-      ],
-      "fabric": "main",
-      "pleats": 0,
-      "swing": false,
-      "lid": false,
-      "open": true
-    }
-  ]
+ "name": "Collar",
+ "kind": "component",
+ "_about": "A COLLAR round the neck, one folded sheet: up it by `stand`, over and down `fall` onto the shoulders, its edge `spread` out from the neck, open `gap` degrees at the front with its points `tip` further down; no `fall`: a band stood up (a mandarin collar, a clerical one; leaning out by `spread`; its edge set in `setts` waves `sett` high, a ruff). A roll-neck: a high stand turned well over, no gap. Its cloth the garment's `collar` slot, or its main one.",
+ "params": {
+  "stand": 0.032,
+  "fall": 0.05,
+  "spread": 0.028,
+  "tip": 0.02,
+  "gap": 24,
+  "seat": "collar + 0.004",
+  "fabric": "main",
+  "on": true,
+  "pleats": 0,
+  "setts": 0,
+  "sett": 0.02
+ },
+ "pieces": [
+  {
+   "name": "collar",
+   "kind": "collar",
+   "from": "seat",
+   "stand": "stand",
+   "fall": "fall",
+   "spread": "spread",
+   "tip": "tip",
+   "wrap": [
+    180,
+    "360 - gap"
+   ],
+   "fabric": "collar",
+   "if": "on",
+   "pleats": "pleats",
+   "setts": "setts",
+   "sett": "sett"
+  }
+ ],
+ "choices": {
+  "collar": {
+   "none": {
+    "on": false
+   },
+   "shirt": {
+    "on": true,
+    "stand": 0.018,
+    "fall": 0.044,
+    "spread": 0.024,
+    "tip": 0.026,
+    "gap": 16
+   },
+   "wide": {
+    "on": true,
+    "stand": 0.022,
+    "fall": 0.085,
+    "spread": 0.06,
+    "tip": 0.03,
+    "gap": 46
+   },
+   "peter-pan": {
+    "on": true,
+    "stand": 0.008,
+    "fall": 0.06,
+    "spread": 0.055,
+    "tip": 0,
+    "gap": 14
+   },
+   "band": {
+    "on": true,
+    "stand": 0.05,
+    "fall": 0,
+    "spread": 0.004,
+    "tip": 0,
+    "gap": 14,
+    "seat": "collar + 0.022"
+   },
+   "roll": {
+    "on": true,
+    "stand": 0.048,
+    "fall": 0.044,
+    "spread": 0.012,
+    "tip": 0,
+    "gap": 0
+   },
+   "cowl": {
+    "on": true,
+    "stand": 0.03,
+    "fall": 0.075,
+    "spread": 0.055,
+    "tip": 0.03,
+    "gap": 0
+   },
+   "ruff": {
+    "on": true,
+    "stand": 0.035,
+    "fall": 0,
+    "spread": 0.115,
+    "tip": 0,
+    "gap": 0,
+    "setts": 20,
+    "sett": 0.026,
+    "seat": "collar + 0.012"
+   },
+   "storm": {
+    "on": true,
+    "stand": 0.058,
+    "fall": 0,
+    "spread": 0.016,
+    "tip": 0,
+    "gap": 10,
+    "seat": "collar + 0.02"
+   },
+   "tailored": {
+    "on": true,
+    "stand": 0.026,
+    "fall": 0.046,
+    "spread": 0.028,
+    "tip": 0.012,
+    "gap": 90
+   },
+   "greatcoat": {
+    "on": true,
+    "stand": 0.03,
+    "fall": 0.075,
+    "spread": 0.036,
+    "tip": 0.02,
+    "gap": 50
+   }
+  }
+ }
 }

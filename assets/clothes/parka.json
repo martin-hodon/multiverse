@@ -1,0 +1,42 @@
+{
+ "name": "Parka",
+ "kind": "garment",
+ "type": "coat",
+ "period": "modern",
+ "layer": 5,
+ "_about": "a parka: a long loose padded coat zipped to a high collar",
+ "wear": 0,
+ "thick": 0.012,
+ "fabrics": {
+  "main": {
+   "pattern": "fabrics/plain",
+   "palette": "olive"
+  },
+  "collar": {
+   "pattern": "fabrics/fur",
+   "palette": "fur-brown"
+  }
+ },
+ "params": {
+  "neckline": "high",
+  "collar": "storm",
+  "lapels": "none",
+  "fit": "loose",
+  "length": "thigh"
+ },
+ "use": [
+  {
+   "use": "clothes/components/coat",
+   "pass": true
+  },
+  {
+   "use": "clothes/components/strip",
+   "params": {
+    "from": "collar",
+    "to": "waist",
+    "centre": 0,
+    "span": 4
+   }
+  }
+ ]
+}

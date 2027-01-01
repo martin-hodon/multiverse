@@ -4,9 +4,9 @@
  "category": "infrastructure",
  "era": "1880-2030",
  "region": "everywhere",
- "_about": "a level crossing's half barrier: a post with its red-and-white boom 4.2 m long (lowered across the lane toward +z, or raised: `down`), the counterweight, a St Andrew's cross on the mast and twin red flashers facing the traffic (+x).",
+ "_about": "a level crossing's half barrier: a post with its red-and-white boom 4.2 m long (lowered across the lane toward +z; `open` 1: swung up), the counterweight, a St Andrew's cross on the mast and twin red flashers facing the traffic (+x).",
  "params": {
-  "down": 1
+  "open": 0
  },
  "materials": {
   "postGrey": "paint-grey",
@@ -213,140 +213,85 @@
    ]
   },
   {
-   "id": "boomR",
-   "type": "box",
-   "material": "crossRed",
-   "size": [
-    0.08,
-    0.1,
-    0.5
+   "id": "boom",
+   "type": "hinge",
+   "pivot": [
+    0,
+    1.0,
+    0.2
    ],
-   "at": [
-    [
-     0,
-     1.0,
-     0.55
-    ],
-    [
-     0,
-     1.0,
-     1.55
-    ],
-    [
-     0,
-     1.0,
-     2.55
-    ],
-    [
-     0,
-     1.0,
-     3.55
-    ]
+   "axis": [
+    1,
+    0,
+    0
    ],
-   "when": "down"
-  },
-  {
-   "id": "boomW",
-   "type": "box",
-   "material": "crossWhite",
-   "size": [
-    0.08,
-    0.1,
-    0.5
-   ],
-   "at": [
-    [
-     0,
-     1.0,
-     1.05
-    ],
-    [
-     0,
-     1.0,
-     2.05
-    ],
-    [
-     0,
-     1.0,
-     3.05
-    ],
-    [
-     0,
-     1.0,
-     4.05
-    ]
-   ],
-   "when": "down"
-  },
-  {
-   "id": "boomRU",
-   "type": "box",
-   "material": "crossRed",
-   "size": [
-    0.08,
-    0.5,
-    0.1
-   ],
-   "at": [
-    [
-     0,
-     1.55,
-     0.22
-    ],
-    [
-     0,
-     2.55,
-     0.22
-    ],
-    [
-     0,
-     3.55,
-     0.22
-    ],
-    [
-     0,
-     4.55,
-     0.22
-    ]
-   ],
-   "when": {
-    "down": 0
-   }
-  },
-  {
-   "id": "boomWU",
-   "type": "box",
-   "material": "crossWhite",
-   "size": [
-    0.08,
-    0.5,
-    0.1
-   ],
-   "at": [
-    [
-     0,
-     2.05,
-     0.22
-    ],
-    [
-     0,
-     3.05,
-     0.22
-    ],
-    [
-     0,
-     4.05,
-     0.22
-    ],
-    [
-     0,
-     5.05,
-     0.22
-    ]
-   ],
-   "when": {
-    "down": 0
-   }
+   "max": -84,
+   "parts": [
+    {
+     "id": "boomR",
+     "type": "box",
+     "material": "crossRed",
+     "size": [
+      0.08,
+      0.1,
+      0.5
+     ],
+     "at": [
+      [
+       0,
+       1.0,
+       0.55
+      ],
+      [
+       0,
+       1.0,
+       1.55
+      ],
+      [
+       0,
+       1.0,
+       2.55
+      ],
+      [
+       0,
+       1.0,
+       3.55
+      ]
+     ]
+    },
+    {
+     "id": "boomW",
+     "type": "box",
+     "material": "crossWhite",
+     "size": [
+      0.08,
+      0.1,
+      0.5
+     ],
+     "at": [
+      [
+       0,
+       1.0,
+       1.05
+      ],
+      [
+       0,
+       1.0,
+       2.05
+      ],
+      [
+       0,
+       1.0,
+       3.05
+      ],
+      [
+       0,
+       1.0,
+       4.05
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "pivotBox",

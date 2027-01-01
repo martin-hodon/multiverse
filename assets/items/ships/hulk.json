@@ -127,72 +127,52 @@
     }
    ],
    "rail": 0.1,
+   "houses": [
+    {
+     "from": 0.01,
+     "to": 0.27,
+     "y": "D * 0.86",
+     "h": "D * 0.55",
+     "rail": 1.1,
+     "open": "to",
+     "crenels": 1,
+     "least": [
+      [
+       0,
+       0.5
+      ],
+      [
+       0.5,
+       0.75
+      ]
+     ],
+     "windows": 2
+    },
+    {
+     "from": 0.84,
+     "to": 1.03,
+     "y": "D * 0.86",
+     "h": "D * 0.72",
+     "rail": 1.0,
+     "open": "from",
+     "crenels": 1,
+     "least": [
+      [
+       0,
+       0.7
+      ],
+      [
+       0.6,
+       0.56
+      ],
+      [
+       1,
+       0.34
+      ]
+     ]
+    }
+   ],
    "lean": true
-  },
-  {
-   "id": "aftcastle",
-   "use": "items/components/castle",
-   "params": {
-    "w": "B * 0.85",
-    "d": "L * 0.24",
-    "h": "D * 0.48",
-    "rail": 1.1,
-    "crenels": 1,
-    "posts": 0
-   },
-   "at": [
-    "L * 0.03",
-    "D * 0.86",
-    0
-   ]
-  },
-  {
-   "id": "aftcastle wall",
-   "type": "box",
-   "material": "planks",
-   "size": [
-    "L * 0.24",
-    "D * 0.48",
-    0.1
-   ],
-   "at": [
-    "L * 0.15",
-    "D * 1.1",
-    "B * 0.42"
-   ],
-   "mirror": "z"
-  },
-  {
-   "id": "stern wall",
-   "type": "box",
-   "material": "planks",
-   "size": [
-    0.1,
-    "D * 0.6",
-    "B * 0.85"
-   ],
-   "at": [
-    "L * 0.03",
-    "D * 1.16",
-    0
-   ]
-  },
-  {
-   "id": "forecastle",
-   "use": "items/components/castle",
-   "params": {
-    "w": "B * 0.7",
-    "d": "L * 0.16",
-    "h": "D * 0.4",
-    "rail": 1.0,
-    "crenels": 1,
-    "posts": 1
-   },
-   "at": [
-    "L * 0.84",
-    "D * 0.95",
-    0
-   ]
   },
   {
    "id": "rudder",
@@ -412,6 +392,32 @@
     "L * 0.08",
     "D * 0.86",
     0
+   ]
+  },
+  {
+   "id": "entry steps starboard",
+   "use": "items/components/ladder",
+   "params": {
+    "h": "(D + 0.06) - (D * 0.86)"
+   },
+   "at": [
+    "L * 0.5",
+    "D * 0.86",
+    "((B * 0.5) * 0.9) * 1",
+    -90
+   ]
+  },
+  {
+   "id": "entry steps port",
+   "use": "items/components/ladder",
+   "params": {
+    "h": "(D + 0.06) - (D * 0.86)"
+   },
+   "at": [
+    "L * 0.5",
+    "D * 0.86",
+    "((B * 0.5) * 0.9) * -1",
+    90
    ]
   },
   {

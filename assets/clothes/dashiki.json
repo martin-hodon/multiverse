@@ -1,0 +1,43 @@
+{
+ "name": "Dashiki",
+ "kind": "garment",
+ "type": "top",
+ "period": "Africa",
+ "layer": 3,
+ "_about": "the dashiki: a loose bright cotton shirt to the hip, embroidered down from a round neck, its short sleeves wide (West Africa)",
+ "wear": 0,
+ "fabrics": {
+  "main": {
+   "pattern": "fabrics/lozenge",
+   "palette": "saffron"
+  },
+  "trim": {
+   "pattern": "fabrics/braid",
+   "palette": "blue-braid"
+  }
+ },
+ "params": {
+  "neckline": "keyhole",
+  "sleeves": "elbow",
+  "sleeve": "kimono",
+  "fit": "boxy",
+  "length": "hip + 0.03",
+  "hem": 0.03,
+  "cuff": 0.03
+ },
+ "use": [
+  {
+   "use": "clothes/components/top",
+   "pass": true
+  },
+  {
+   "use": "clothes/components/strip",
+   "params": {
+    "from": "collar",
+    "to": "chest + 0.08",
+    "centre": 0,
+    "span": 16
+   }
+  }
+ ]
+}

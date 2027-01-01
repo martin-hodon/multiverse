@@ -1,0 +1,65 @@
+{
+ "name": "Top",
+ "kind": "component",
+ "_about": "A TOP's cut: a bodice, its sleeves and its collar, all it is asked for handed on to them -- the neckline and the fit (bodice), how long the sleeves are and their shape (sleeve), a collar. `length` where it ends.",
+ "params": {
+  "length": "hip + 0.04",
+  "sleeves": "wrist",
+  "armhole": 0,
+  "collar": "none",
+  "neckline": "round"
+ },
+ "choices": {
+  "sleeves": {
+   "none": {
+    "sleeves": 0,
+    "armhole": 0.125
+   },
+   "straps": {
+    "sleeves": 0,
+    "armhole": 0.12
+   },
+   "cap": "0.07",
+   "short": "biceps + 0.01",
+   "elbow": "elbow - 0.01",
+   "three-quarter": "(elbow + wrist) / 2",
+   "long": "wrist",
+   "over-hand": "wrist + 0.04",
+   "strapless": {
+    "sleeves": 0,
+    "armhole": 0.13,
+    "neckline": "square",
+    "cut": "boat",
+    "neckFront": 0.13,
+    "neckBack": 0.13
+   }
+  },
+  "length": {
+   "cropped": "waist - 0.02",
+   "waist": "waist + 0.04",
+   "hip": "hip + 0.04",
+   "long": "crotch + 0.04"
+  }
+ },
+ "use": [
+  {
+   "use": "clothes/components/bodice",
+   "pass": true,
+   "params": {
+    "to": "length",
+    "armhole": "armhole"
+   }
+  },
+  {
+   "use": "clothes/components/sleeve",
+   "pass": true,
+   "params": {
+    "to": "sleeves"
+   }
+  },
+  {
+   "use": "clothes/components/collar",
+   "pass": true
+  }
+ ]
+}

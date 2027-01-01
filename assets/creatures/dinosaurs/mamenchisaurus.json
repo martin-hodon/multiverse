@@ -1,227 +1,183 @@
 {
-  "headForm": "reptile",
-  "name": "mamenchisaurus",
-  "kind": "mammal",
-  "headTurn": 6,
-  "mount": {
-    "h": 4.6,
-    "speed": 1.0
-  },
-  "rear": [-1.35, 3.6, 0.0, 1.62, 0.9, 1.125],
-  "front": [0.9, 3.42, 0.0, 1.44, 0.855, 1.125],
-  "neck": null,
-  "head": null,
-  "legs": {
-    "front": [1.53, 2.925, 0.72, 1.5368],
-    "hind": [-1.71, 3.24, 0.675, 1.8164],
-    "radii": [0.378, 0.297, 0.261],
-    "foot": [0.36, 0.135, 0.342],
-    "kneeH": 1,
-    "kneeF": -1
-  },
-  "tail": {
-    "c": [-2.7, -55.53],
-    "R": 59.22,
-    "a0": 1.5708,
-    "a1": 1.7083,
-    "r1": 0.675,
-    "r2": 0.045,
-    "n": 8,
-    "sway": 6,
-    "speed": 0.25
-  },
-  "extras": [
-    {
-      "id": "neck",
-      "parent": "front",
-      "color": "#6a6a55",
-      "k": 0.12,
-      "pat": "scales",
-      "arc": {
-        "c": [19.4124, -25.098],
-        "R": 33.48,
-        "a0": 2.1118,
-        "a1": 1.8292,
-        "r1": 0.63,
-        "r2": 0.198,
-        "n": 6,
-        "tuft": 0.22,
-        "tuftColor": "#757560",
-        "sway": 6,
-        "speed": 0.25,
-        "axis": "y"
-      }
-    },
-    {
-      "raw": {
-        "id": "snout",
-        "parent": "neckTuft",
-        "shape": "capsule",
-        "size": {
-          "r": 0.17,
-          "len": 0.34
-        },
-        "pos": [0.3, 0.1, 0],
-        "rot": [0, 0, 90],
-        "color": "#8a8a70",
-        "k": 0.05
-      }
-    },
-    {
-      "raw": {
-        "id": "eyeL",
-        "parent": "neckTuft",
-        "shape": "sphere",
-        "size": {
-          "r": 0.055
-        },
-        "pos": [0.02, 0.14, 0.2],
-        "color": "#2a2014"
-      }
-    },
-    {
-      "raw": {
-        "id": "eyeR",
-        "parent": "neckTuft",
-        "shape": "sphere",
-        "size": {
-          "r": 0.055
-        },
-        "pos": [0.02, 0.14, -0.2],
-        "color": "#2a2014"
-      }
-    }
-  ],
-  "dinosaur": true,
-  "c": {
-    "body": "#6e6650",
-    "front": "#6e6650",
-    "neck": "#6e6650",
-    "head": "#72694f",
-    "leg": "#5e5644",
-    "foot": "#3e3a30",
-    "tail": "#6e6650",
-    "eye": "#2a2014",
-    "back": "#4a4232",
-    "belly": "#c4b898",
-    "claw": "#2e2c24",
-    "spine": "#3a3428",
-    "lid": "#3a3428",
-    "mouth": "#3a2e26"
-  },
-  "print": "pad",
-  "_about": "MAMENCHISAURUS (2026-12-21, tools/creaturegen/rework/extinct2/mamenchisaurus.py) -- EXTINCT: a mamenchisaurid sauropod of the Late Jurassic of China (Oxfordian-Tithonian, ~160-145 million years ago; the Shaximiao Formation, Sichuan; M. hochuanensis, M. sinocanadorum). ~22 m. Built on the diplodocus, scaled 0.9: a VERY LONG slender NECK (~10 m, half the animal; the diplodocus's drawn out 1.55x about its root, the rig's arc with it, slimmer, raised 10 degrees); a short deep body; a SHORTER TAIL (0.72 of the diplodocus's) ending in a small bony CLUB (as in its kin Omeisaurus and Shunosaurus; the notes: 'very long neck, club on tail'); a small boxy head, short-snouted and deep. Dun with a dark back; grey with a banded neck; rusty. Region: none (extinct; Asia). Written whole by its script; nothing patches it after.",
-  "sculpt": {
-    "_about": "x forward, y up, z left, metres; each shape rides the bone it names; `mirror` makes the right one from the left SHARP PASS 2 (2026-11-08): the pointed parts -- claw (3 in all) -- are the engine's sharp `horn`s (sharp.js), made from the field shapes they replaced by tools/creaturegen/sharp/ (claws.py, teeth.py, spikes.py, antlers.py, bills.py): rooted in the body, tips pointed; RE-RUN those after this species' generator.",
-    "keep": [],
-    "mesh": {
-      "cell": 0.054,
-      "tris": [9500, 3000]
-    },
-    "shape": [
-      {"id": "torso", "type": "ell", "c": [-0.27, 3.465, 0.0], "r": [2.1996, 1.0483, 0.99], "k": 0.198, "color": "@body", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.72}},
-      {"id": "hips", "type": "ell", "c": [-1.53, 3.735, 0.0], "r": [1.08, 0.63, 0.855], "k": 0.18, "kc": 0.135, "color": "@back", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.72}},
-      {"id": "chest", "type": "ell", "c": [1.215, 3.285, 0.0], "r": [1.08, 0.855, 0.855], "k": 0.18, "color": "@body", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.72}},
-      {"id": "spine", "type": "ell", "c": [-0.36, 4.095, 0.0], "r": [2.16, 0.27, 0.45], "k": 0.18, "kc": 0.135, "color": "@back", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.72}},
-      {"id": "belly", "type": "ell", "c": [0.0, 2.655, 0.0], "r": [1.7766, 0.4082, 0.81], "k": 0.162, "kc": 0.126, "color": "@belly", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.72}},
-      {"id": "neck", "type": "tube", "bone": "neck", "pts": [[1.5537, 2.992, 0.0, 1.17], [3.1846, 4.1862, 0.0, 0.765], [4.8721, 5.0595, 0.0, 0.54], [6.5786, 5.8245, 0.0, 0.405], [8.3036, 6.4852, 0.0, 0.306], [9.9117, 7.0056, 0.0, 0.216], [10.7841, 7.2797, 0.0, 0.135]], "k": 0.144, "color": "@body", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.72}},
-      {"id": "neckBelly", "type": "tube", "bone": "neck", "pts": [[1.6439, 2.4797, 0.0, 0.81], [3.247, 3.8317, 0.0, 0.495], [4.9182, 4.7972, 0.0, 0.342], [6.6136, 5.626, 0.0, 0.261], [8.3299, 6.3363, 0.0, 0.198], [9.9304, 6.8992, 0.0, 0.153]], "k": 0.126, "kc": 0.09, "color": "@belly", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.72}},
-      {"id": "neckTop", "type": "tube", "bone": "neck", "k": 0.126, "kc": 0.09, "color": "@back", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.72}, "pts": [[1.427, 3.7099, 0.0, 0.576], [3.1063, 4.6293, 0.0, 0.36], [4.8142, 5.3875, 0.0, 0.261], [6.5348, 6.0727, 0.0, 0.207], [8.2707, 6.6713, 0.0, 0.162], [9.8882, 7.1385, 0.0, 0.117]]},
-      {"id": "skull", "type": "ell", "bone": "neckTuft", "c": [10.9842, 7.3498, 0.0], "r": [0.162, 0.1485, 0.1287], "k": 0.054, "color": "@head", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.72}, "rot": [0, 0, 10.0]},
-      {"id": "nares", "type": "ell", "bone": "neckTuft", "c": [11.0637, 7.4808, 0.0], "r": [0.1089, 0.0772, 0.0926], "k": 0.045, "color": "@head", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.72}, "rot": [0, 0, 10.0]},
-      {"id": "snout", "type": "box", "bone": "neckTuft", "c": [11.2351, 7.3466, 0.0], "r": [0.2142, 0.1002, 0.1252], "rot": [0, 0, 1.0], "k": 0.045, "color": "@head", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.72}, "round": 0.036},
-      {"id": "muzzleTip", "type": "box", "bone": "neckTuft", "c": [11.4367, 7.3384, 0.0], "r": [0.0585, 0.0965, 0.1351], "k": 0.045, "color": "@head", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.72}, "round": 0.0315, "rot": [0, 0, 10.0]},
-      {"id": "jaw", "type": "box", "bone": "neckTuft", "c": [11.1811, 7.2127, 0.0], "r": [0.2592, 0.0554, 0.1091], "rot": [0, 0, 4.0], "k": 0.036, "color": "@head", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.72}, "round": 0.027},
-      {"id": "cheek", "type": "ell", "bone": "neckTuft", "c": [11.09, 7.2598, 0.099], "r": [0.126, 0.0693, 0.0396], "rot": [0, 0, 2.0], "k": 0.045, "color": "@head", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.72}, "mirror": true},
-      {"id": "mouth", "type": "box", "bone": "neckTuft", "c": [11.2292, 7.2542, 0.104], "r": [0.27, 0.0129, 0.0347], "k": 0.0072, "color": "@mouth", "op": "sub", "round": 0.0054, "rot": [0, 0, 5.0], "mirror": true},
-      {"id": "mouthFront", "type": "box", "bone": "neckTuft", "c": [11.5111, 7.2918, 0.0], "r": [0.027, 0.0129, 0.1287], "k": 0.0072, "color": "@mouth", "op": "sub", "round": 0.0054, "rot": [0, 0, 10.0]},
-      {"id": "brow", "type": "ell", "bone": "neckTuft", "c": [10.9991, 7.4281, 0.099], "r": [0.063, 0.0297, 0.0396], "k": 0.018, "color": "@head", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.72}, "mirror": true, "rot": [0, 0, 10.0]},
-      {"id": "nostril", "type": "ell", "bone": "neckTuft", "c": [11.0814, 7.5416, 0.0347], "r": [0.0315, 0.0119, 0.0178], "k": 0.0054, "color": "@mouth", "mirror": true, "rot": [0, 0, 10.0]},
-      {"id": "peg0", "type": "cone", "bone": "neckTuft", "a": [11.4566, 7.3185, 0.0277], "b": [11.5015, 7.2829, 0.0277], "ra": 0.0109, "rb": 0.0045, "k": 0.0018, "color": "#d8d0b4", "mirror": true},
-      {"id": "peg1", "type": "cone", "bone": "neckTuft", "a": [11.4566, 7.3185, 0.0554], "b": [11.5015, 7.2829, 0.0554], "ra": 0.0109, "rb": 0.0045, "k": 0.0018, "color": "#d8d0b4", "mirror": true},
-      {"id": "peg2", "type": "cone", "bone": "neckTuft", "a": [11.4566, 7.3185, 0.0832], "b": [11.5015, 7.2829, 0.0832], "ra": 0.0109, "rb": 0.0045, "k": 0.0018, "color": "#d8d0b4", "mirror": true},
-      {"id": "peg3", "type": "cone", "bone": "neckTuft", "a": [11.4566, 7.3185, 0.1069], "b": [11.5015, 7.2829, 0.1069], "ra": 0.0109, "rb": 0.0045, "k": 0.0018, "color": "#d8d0b4", "mirror": true},
-      {"id": "tail", "type": "tube", "bone": "tail", "pts": [[-2.0521, 3.6851, 0.0, 0.765], [-3.0889, 3.6883, 0.0, 0.594], [-4.2553, 3.6616, 0.0, 0.45], [-5.4217, 3.603, 0.0, 0.324], [-6.5881, 3.5124, 0.0, 0.234], [-7.8841, 3.3737, 0.0, 0.18], [-9.1801, 3.1947, 0.0, 0.153], [-10.4761, 2.9749, 0.0, 0.135]], "k": 0.144, "color": "@body", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.72}},
-      {"id": "tailBelly", "type": "tube", "bone": "tail", "pts": [[-2.0521, 3.4648, 0.0, 0.4973], [-3.0889, 3.5172, 0.0, 0.3861], [-4.2553, 3.5372, 0.0, 0.2808], [-5.4217, 3.5175, 0.0, 0.193], [-6.5881, 3.4605, 0.0, 0.117]], "k": 0.126, "kc": 0.09, "color": "@belly", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.72}},
-      {"id": "tailTop", "type": "tube", "bone": "tail", "pts": [[-2.0521, 3.9329, 0.0, 0.3825], [-3.0889, 3.8807, 0.0, 0.297], [-4.2553, 3.8016, 0.0, 0.216], [-5.4217, 3.6993, 0.0, 0.1485], [-6.5881, 3.5707, 0.0, 0.09]], "k": 0.126, "kc": 0.09, "color": "@back", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.72}},
-      {"id": "nspine0", "type": "tri", "bone": "neck", "c": [2.1208, 4.7563, 0.0], "a": [2.4343, 4.585, 0.0], "b": [2.1046, 4.5268, 0.0], "r": 0.0135, "k": 0.009, "color": "@spine"},
-      {"id": "nspine1", "type": "tri", "bone": "neck", "c": [3.4278, 5.3774, 0.0], "a": [3.7413, 5.2061, 0.0], "b": [3.4116, 5.1479, 0.0], "r": 0.0135, "k": 0.009, "color": "@spine"},
-      {"id": "nspine2", "type": "tri", "bone": "neck", "c": [4.7465, 5.932, 0.0], "a": [5.0601, 5.7606, 0.0], "b": [4.7303, 5.7025, 0.0], "r": 0.0135, "k": 0.009, "color": "@spine"},
-      {"id": "nspine3", "type": "tri", "bone": "neck", "c": [6.0765, 6.4226, 0.0], "a": [6.3901, 6.2512, 0.0], "b": [6.0603, 6.1931, 0.0], "r": 0.0135, "k": 0.009, "color": "@spine"},
-      {"id": "nspine4", "type": "tri", "bone": "neck", "c": [7.4175, 6.8511, 0.0], "a": [7.731, 6.6797, 0.0], "b": [7.4013, 6.6216, 0.0], "r": 0.0135, "k": 0.009, "color": "@spine"},
-      {"id": "nspine5", "type": "tri", "bone": "neck", "c": [8.7691, 7.2194, 0.0], "a": [9.0826, 7.0481, 0.0], "b": [8.7529, 6.9899, 0.0], "r": 0.0135, "k": 0.009, "color": "@spine"},
-      {"id": "bspine0", "type": "tri", "c": [0.81, 4.437, 0.0], "a": [1.026, 4.275, 0.0], "b": [0.774, 4.275, 0.0], "r": 0.0135, "k": 0.009, "color": "@spine"},
-      {"id": "bspine1", "type": "tri", "c": [0.09, 4.5, 0.0], "a": [0.306, 4.338, 0.0], "b": [0.054, 4.338, 0.0], "r": 0.0135, "k": 0.009, "color": "@spine"},
-      {"id": "bspine2", "type": "tri", "c": [-0.63, 4.5, 0.0], "a": [-0.414, 4.338, 0.0], "b": [-0.666, 4.338, 0.0], "r": 0.0135, "k": 0.009, "color": "@spine"},
-      {"id": "bspine3", "type": "tri", "c": [-1.35, 4.5, 0.0], "a": [-1.134, 4.338, 0.0], "b": [-1.386, 4.338, 0.0], "r": 0.0135, "k": 0.009, "color": "@spine"},
-      {"id": "tspine0", "type": "tri", "bone": "tail", "c": [-2.5057, 4.189, 0.0], "a": [-2.3566, 4.0594, 0.0], "b": [-2.5251, 4.0594, 0.0], "r": 0.0135, "k": 0.009, "color": "@spine"},
-      {"id": "tspine1", "type": "tri", "bone": "tail", "c": [-3.1537, 4.1295, 0.0], "a": [-3.0046, 4.0143, 0.0], "b": [-3.1731, 4.0143, 0.0], "r": 0.0135, "k": 0.009, "color": "@spine"},
-      {"id": "tspine2", "type": "tri", "bone": "tail", "c": [-3.8017, 4.0602, 0.0], "a": [-3.6526, 3.9594, 0.0], "b": [-3.8211, 3.9594, 0.0], "r": 0.0135, "k": 0.009, "color": "@spine"},
-      {"id": "tspine3", "type": "tri", "bone": "tail", "c": [-4.4497, 3.981, 0.0], "a": [-4.3006, 3.8946, 0.0], "b": [-4.4691, 3.8946, 0.0], "r": 0.0135, "k": 0.009, "color": "@spine"},
-      {"id": "tspine4", "type": "tri", "bone": "tail", "c": [-5.0977, 3.892, 0.0], "a": [-4.9486, 3.82, 0.0], "b": [-5.1171, 3.82, 0.0], "r": 0.0135, "k": 0.009, "color": "@spine"},
-      {"id": "tspine5", "type": "tri", "bone": "tail", "c": [-5.7457, 3.7931, 0.0], "a": [-5.5966, 3.7355, 0.0], "b": [-5.7651, 3.7355, 0.0], "r": 0.0135, "k": 0.009, "color": "@spine"},
-      {"id": "tspine6", "type": "tri", "bone": "tail", "c": [-6.3937, 3.6842, 0.0], "a": [-6.2446, 3.6411, 0.0], "b": [-6.4131, 3.6411, 0.0], "r": 0.0135, "k": 0.009, "color": "@spine"},
-      {"id": "scapula", "type": "ell", "bone": "legFLu", "c": [1.44, 3.33, 0.648], "r": [0.405, 0.675, 0.225], "rot": [0, 0, 20], "k": 0.144, "color": "@body", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.72}, "mirror": true},
-      {"id": "humerus", "type": "cone", "bone": "legFLu", "a": [1.53, 2.8677, 0.72], "b": [1.512, 1.3994, 0.738], "ra": 0.414, "rb": 0.306, "k": 0.09, "color": "@leg", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.72}, "mirror": true},
-      {"id": "forearm", "type": "cone", "bone": "legFLl", "a": [1.512, 1.3994, 0.738], "b": [1.548, 0.2294, 0.72], "ra": 0.306, "rb": 0.261, "k": 0.072, "color": "@leg", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.72}, "mirror": true},
-      {"id": "manus", "type": "cone", "bone": "footFL", "a": [1.548, 0.225, 0.72], "b": [1.566, 0.0, 0.72], "ra": 0.27, "rb": 0.297, "k": 0.045, "color": "@foot", "mirror": true},
-      {"id": "thumb", "type": "cone", "bone": "footFL", "a": [1.728, 0.108, 0.81], "b": [1.845, 0.027, 0.864], "ra": 0.054, "rb": 0.0135, "k": 0.009, "color": "@claw", "mirror": true},
-      {"id": "thigh", "type": "ell", "bone": "legHLu", "c": [-1.665, 2.4579, 0.648], "r": [0.63, 1.1173, 0.432], "rot": [0, 0, 6], "k": 0.162, "color": "@body", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.72}, "mirror": true},
-      {"id": "knee", "type": "ell", "bone": "legHLu", "c": [-1.665, 1.5083, 0.675], "r": [0.378, 0.3799, 0.36], "k": 0.09, "color": "@leg", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.72}, "mirror": true},
-      {"id": "shank", "type": "cone", "bone": "legHLl", "a": [-1.692, 1.4524, 0.675], "b": [-1.728, 0.2681, 0.675], "ra": 0.36, "rb": 0.297, "k": 0.072, "color": "@leg", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.72}, "mirror": true},
-      {"id": "pes", "type": "ell", "bone": "footHL", "c": [-1.638, 0.117, 0.675], "r": [0.432, 0.135, 0.36], "k": 0.054, "color": "@foot", "mirror": true},
-      {"id": "claw0", "type": "horn", "bone": "footHL", "pts": [[-1.3251, 0.0928, 0.6354, 0.0293], [-1.2775, 0.0896, 0.627, 0.0335], [-1.2436, 0.0873, 0.6211, 0.0346], [-1.2051, 0.0758, 0.6142, 0.0248], [-1.1715, 0.0557, 0.6084, 0.0142], [-1.1417, 0.027, 0.6031, 0.0]], "color": "#191813", "mirror": true, "up": [0.3947, 0.9162, -0.0696], "aspect": 1.3, "fair": {"r": 0.0121, "skin": 0.15}, "tip": "@claw", "tipAt": 0.404},
-      {"id": "claw1", "type": "horn", "bone": "footHL", "pts": [[-1.3297, 0.0927, 0.7342, 0.0292], [-1.2834, 0.0896, 0.7467, 0.0333], [-1.2503, 0.0872, 0.7556, 0.0344], [-1.2134, 0.0758, 0.7655, 0.0248], [-1.1804, 0.0557, 0.7744, 0.0142], [-1.1512, 0.027, 0.7822, 0.0]], "color": "#191813", "mirror": true, "up": [0.3871, 0.9161, 0.104], "aspect": 1.3, "fair": {"r": 0.0121, "skin": 0.15}, "tip": "@claw", "tipAt": 0.405},
-      {"id": "claw2", "type": "horn", "bone": "footHL", "pts": [[-1.3825, 0.1078, 0.8314, 0.0277], [-1.349, 0.0946, 0.8596, 0.0316], [-1.3252, 0.0851, 0.8797, 0.0326], [-1.3013, 0.0758, 0.8997, 0.0248], [-1.2751, 0.0557, 0.9216, 0.0142], [-1.2519, 0.027, 0.9411, 0.0]], "color": "#191813", "mirror": true, "up": [0.3069, 0.9162, 0.2576], "aspect": 1.3, "fair": {"r": 0.0114, "skin": 0.15}, "tip": "@claw", "tipAt": 0.407},
-      {"id": "club", "type": "ell", "bone": "tail", "c": [-10.4311, 2.9569, 0.0], "r": [0.45, 0.288, 0.297], "rot": [0, 0, 4], "k": 0.108, "color": "@back", "pat": "scales", "frame": {"o": [0.0, 0.0, 0.0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.54}},
-      {"id": "clubKnob", "type": "ell", "bone": "tail", "c": [-10.5211, 2.9929, 0.153], "r": [0.144, 0.108, 0.108], "k": 0.045, "color": "@spine", "mirror": true}
-    ],
-    "eyes": {
-      "at": [10.9965, 7.3874, 0.1238],
-      "from": [10.9464, 7.3576, 0.0],
-      "r": 0.0347,
-      "iris": "@eye",
-      "pupil": "round",
-      "lid": "@lid",
-      "bone": "neckTuft"
-    },
-    "shade": {
-      "back": 0.8,
-      "belly": 1.12,
-      "low": 0.96,
-      "on": "@body"
-    }
-  },
-  "coats": [
-    {
-      "name": "dun, dark back"
-    },
-    {
-      "name": "dun, dark back"
-    },
-    {
-      "name": "grey, banded neck",
-      "body": "#64666a",
-      "front": "#64666a",
-      "neck": "#64666a",
-      "head": "#686a6c",
-      "leg": "#585a5c",
-      "tail": "#64666a",
-      "back": "#3e4044",
-      "belly": "#b8b8b0",
-      "spine": "#2e3034"
-    },
-    {
-      "name": "rusty, pale belly",
-      "body": "#86604a",
-      "front": "#86604a",
-      "neck": "#86604a",
-      "head": "#8a644c",
-      "leg": "#74523e",
-      "tail": "#86604a",
-      "back": "#5a3e2c",
-      "belly": "#d6c0a0",
-      "spine": "#4a3022"
-    }
-  ]
+ "headForm":"reptile",
+ "name":"mamenchisaurus",
+ "kind":"mammal",
+ "headTurn":6,
+ "mount":{"h":4.6,"speed":1.0},
+ "rear":[-1.35,3.6,0.0,1.62,0.9,1.125],
+ "front":[0.9,3.42,0.0,1.44,0.855,1.125],
+ "neck":null,
+ "head":null,
+ "legs":{"front":[1.53,2.925,0.72,1.5368],"hind":[-1.71,3.24,0.675,1.8164],"radii":[0.378,0.297,0.261],"foot":[0.36,0.135,0.342],"kneeH":1,"kneeF":-1},
+ "tail":{"c":[-2.7,-55.53],"R":59.22,"a0":1.5708,"a1":1.7083,"r1":0.675,"r2":0.045,"n":8,"sway":6,"speed":0.25},
+ "extras":[
+{
+"each":"raw id parent color k pat arc",
+"rows":[
+[null,"neck","front","#6a6a55",0.12,"scales",{"c":[19.4124,-25.098],"R":33.48,"a0":2.1118,"a1":1.8292,"r1":0.63,"r2":0.198,"n":6,"tuft":0.22,"tuftColor":"#757560","sway":6,"speed":0.25,"axis":"y"}],
+[{"id":"snout","parent":"neckTuft","shape":"capsule","size":{"r":0.17,"len":0.34},"pos":[0.3,0.1,0],"rot":[0,0,90],"color":"#8a8a70","k":0.05}],
+[{"id":"eyeL","parent":"neckTuft","shape":"sphere","size":{"r":0.055},"pos":[0.02,0.14,0.2],"color":"#2a2014"}],
+[{"id":"eyeR","parent":"neckTuft","shape":"sphere","size":{"r":0.055},"pos":[0.02,0.14,-0.2],"color":"#2a2014"}]
+]
+}
+],
+ "dinosaur":true,
+ "c":{
+"body":"#6e6650",
+"front":"#6e6650",
+"neck":"#6e6650",
+"head":"#72694f",
+"leg":"#5e5644",
+"foot":"#3e3a30",
+"tail":"#6e6650",
+"eye":"#2a2014",
+"back":"#4a4232",
+"belly":"#c4b898",
+"claw":"#2e2c24",
+"spine":"#3a3428",
+"lid":"#3a3428",
+"mouth":"#3a2e26"
+},
+ "print":"pad",
+ "_about":"MAMENCHISAURUS (2026-12-21, tools/creaturegen/rework/extinct2/mamenchisaurus.py) -- EXTINCT: a mamenchisaurid sauropod of the Late Jurassic of China (Oxfordian-Tithonian, ~160-145 million years ago; the Shaximiao Formation, Sichuan; M. hochuanensis, M. sinocanadorum). ~22 m. Built on the diplodocus, scaled 0.9: a VERY LONG slender NECK (~10 m, half the animal; the diplodocus's drawn out 1.55x about its root, the rig's arc with it, slimmer, raised 10 degrees); a short deep body; a SHORTER TAIL (0.72 of the diplodocus's) ending in a small bony CLUB (as in its kin Omeisaurus and Shunosaurus; the notes: 'very long neck, club on tail'); a small boxy head, short-snouted and deep. Dun with a dark back; grey with a banded neck; rusty. Region: none (extinct; Asia). Written whole by its script; nothing patches it after.",
+ "sculpt":{
+"_about":"x forward, y up, z left, metres; each shape rides the bone it names; `mirror` makes the right one from the left SHARP PASS 2 (2026-11-08): the pointed parts -- claw (3 in all) -- are the engine's sharp `horn`s (sharp.js), made from the field shapes they replaced by tools/creaturegen/sharp/ (claws.py, teeth.py, spikes.py, antlers.py, bills.py): rooted in the body, tips pointed; RE-RUN those after this species' generator.",
+"keep":[],
+"mesh":{"cell":0.0756,"tris":[9500,3000]},
+"shape":[
+{
+"pat":"scales",
+"frame":{"o":[0.0,0.0,0.0],"u":[1,0,0],"v":[0,1,0],"r":0.72},
+"each":"id type color c= r= bone rot kc pts|4|10000|1 round mirror",
+"columns":{
+"k":{"packed":"v,G#&GGG##Y'5#&56","row":1,"per":1000,"back":0,"flat":1},
+"c":{"packed":"~o&Q[F##~e0Qp&##QV?~e(##~j3QQ,##Qk'~Z2##ygd&lbR%##aG[_%##Yq%n`%##m~%n'##li&x[%##gL|8QP","row":3,"per":10000,"back":0},
+"r":{"packed":"mr9{a.Qu-lS/zV(~`%##Q[&##Qp.~t)~~'cu'eb%Qk'l|3dk&ur*l;pCR4vR%[.h2Yj%n%d(Z~%]6j/Y`%Y*yB","row":3,"per":10000,"back":0}
+},
+"rows":[
+["torso","ell","@body",0,0],
+["hips","","@back",0,0,null,null,0.135],
+["chest","","@body",0,0],
+["spine","","@back",0,0,null,null,0.135],
+["belly","","@belly",0,0,null,null,0.126],
+["neck","tube","@body",null,null,"neck",null,null,"ja3ujA##Qk/`FQt5##~j3X=mX'##Qu%f,VT%##QL[,aR%##Q4|W%ac%##Q(}]+fe&##Q("],
+["neckBelly","","@belly",null,null,"",null,0.09,"n[4Uh<##QQ,V6YW/##~U/^Btv'##Qm%t.sa%##QD_-oX%##Q,fW%hf%##Q,"],
+["neckTop","","@back",null,null,"",null,0.09,"[U2xnH##Qq)Wh&Zk?##~v+r0nl%##QX%o)eD##Q8v*gJ##Q(mX%c_%#&"],
+["skull","ell","@head",0,0,"neckTuft",[0,0,10.0]],
+["nares","","",0,0,"",[0,0,10.0]],
+["snout","box","",0,0,"",[0,0,1.0],null,null,0.036],
+["muzzleTip","","",0,0,"",[0,0,10.0],null,null,0.0315],
+["jaw","","",0,0,"",[0,0,4.0],null,null,0.027],
+["cheek","ell","",0,0,"",[0,0,2.0],null,null,null,true]
+]
+},
+{
+"bone":"neckTuft",
+"each":"id type k color rot mirror op round pat frame",
+"columns":{
+"c":{"packed":"tzf&Uol%[R%_u&r4ZR%jS)la%QPlHfV%k@","row":3,"per":10000,"back":0},
+"r":{"packed":"Qp&s)e3~c&##uMQ4g+lK~1z+p-","row":3,"per":10000,"back":0}
+},
+"rows":[
+["mouth","box",0.0072,"@mouth",[0,0,5.0],true,"sub",0.0054],
+["mouthFront","",0.0072,"",[0,0,10.0],null,"",0.0054],
+["brow","ell",0.018,"@head",[0,0,10.0],true,null,null,"scales",{"o":[0.0,0.0,0.0],"u":[1,0,0],"v":[0,1,0],"r":0.72}],
+["nostril","",0.0054,"@mouth",[0,0,10.0],true]
+]
+},
+{
+"type":"cone",
+"bone":"neckTuft",
+"ra":0.0109,
+"rb":0.0045,
+"k":0.0018,
+"color":"#d8d0b4",
+"mirror":true,
+"each":"id",
+"columns":{"a":{"packed":"wWi&p^m%`0#&`0#&b0#&j.","row":3,"per":10000,"back":0},"b":{"packed":"uli&x{l%`0#&`0#&b0#&j.","row":3,"per":10000,"back":0}},
+"rows":[["peg0"],["+"],["+"],["+"]]
+},
+{
+"type":"tube",
+"bone":"tail",
+"pat":"scales",
+"frame":{"o":[0.0,0.0,0.0],"u":[1,0,0],"v":[0,1,0],"r":0.72},
+"each":"id pts|4|10000|1 k color kc",
+"rows":[
+["tail","R^8wcH##Qk+]R.cbH##~[-l^%^1##Q0##X2##Q,##Z2##Q4l^%b9##Q4##z5##Q0##V6##Q(",0.144,"@body"],
+["tailBelly","R^8{ZF##R{(]R.mqE##eQ*l^%c2##n&##n5##u+##k4##])",0.126,"@belly",0.09],
+["tailTop","R^8}wJ##Qu']R.WbK##~m(l^%|/##Q&##_.##Q*##p/##Q(",0.126,"@back",0.09]
+]
+},
+{
+"type":"tri",
+"r":0.0135,
+"k":0.009,
+"color":"@spine",
+"each":"id bone",
+"columns":{
+"c":{"packed":"l|8{}R%##pR,xwL##Z)jA##R)e@##z(l?##r(s>##T}R&_VC##chl%nU@#&~?#*n_(ZT'##oQ)ug&#&a(#&c(#&a(#&c(#&e(##","row":3,"per":10000,"back":1},
+"a":{"packed":"{R<u^Q%##QW/rWK##])lA##~(c@##x(l?##t(q>##d{S&ZRC##rfm%hQ@#&~?#*b}(vs&##cp)u_&#&a(#&c(#&a(#&c(#&c(##","row":3,"per":10000,"back":1},
+"b":{"packed":"cu8{qP##gy+xkJ##Z)jA##R)e@##z(l?##r(s>##yWS&_fB##Yql%ne?#&~?#*]W(vs&##^x(u_&#&a(#&c(#&a(#&c(#&c(##","row":3,"per":10000,"back":1}
+},
+"rows":[
+["nspine0","neck"],
+["+",""],
+["+",""],
+["+",""],
+["+",""],
+["+",""],
+["bspine0"],
+["+"],
+["+"],
+["+"],
+["tspine0","tail"],
+["+",""],
+["+",""],
+["+",""],
+["+",""],
+["+",""],
+["+",""]
+]
+},
+{
+"pat":"scales",
+"frame":{"o":[0.0,0.0,0.0],"u":[1,0,0],"v":[0,1,0],"r":0.72},
+"mirror":true,
+"each":"id type bone k color a b ra rb c r rot",
+"rows":[
+["scapula","ell","legFLu",0.144,"@body",null,null,null,null,[1.44,3.33,0.648],[0.405,0.675,0.225],[0,0,20]],
+["humerus","cone","",0.09,"@leg",[1.53,2.8677,0.72],[1.512,1.3994,0.738],0.414,0.306],
+["forearm","","legFLl",0.072,"",[1.512,1.3994,0.738],[1.548,0.2294,0.72],0.306,0.261]
+]
+},
+{
+"each":"id type bone color mirror k c r pat frame pts|4|10000|0 up aspect fair tip tipAt a b ra rb rot",
+"rows":[
+["manus","cone","footFL","@foot",true,0.045,null,null,null,null,null,null,null,null,null,null,[1.548,0.225,0.72],[1.566,0.0,0.72],0.27,0.297],
+["thigh","ell","legHLu","@body",true,0.162,[-1.665,2.4579,0.648],[0.63,1.1173,0.432],"scales",{"o":[0.0,0.0,0.0],"u":[1,0,0],"v":[0,1,0],"r":0.72},null,null,null,null,null,null,null,null,null,null,[0,0,6]],
+["knee","","","@leg",true,0.09,[-1.665,1.5083,0.675],[0.378,0.3799,0.36],"",{"o":[0.0,0.0,0.0],"u":[1,0,0],"v":[0,1,0],"r":0.72}],
+["shank","cone","legHLl","",true,0.072,null,null,"",{"o":[0.0,0.0,0.0],"u":[1,0,0],"v":[0,1,0],"r":0.72},null,null,null,null,null,null,[-1.692,1.4524,0.675],[-1.728,0.2681,0.675],0.36,0.297],
+["pes","ell","footHL","@foot",true,0.054,[-1.638,0.117,0.675],[0.432,0.135,0.36]],
+["claw0","horn","","#191813",true,null,null,null,null,null,"{T1]Md^*R1X9d%r'y%T3Q%m&:V5U)S'a(|2{,k&q(]1s0a&_*",[0.3947,0.9162,-0.0696],1.3,{"r":0.0121,"skin":0.15},"@claw",0.404],
+["+","","","",true,null,null,null,null,null,"}V1ZM`]+~0l8b%k)w%r2S%}':d4S)d(](p2{,}'q(~0s0g'_*",[0.3871,0.9161,0.104],1.3,{"r":0.0121,"skin":0.15},"",0.405],
+["+","","","",true,null,null,null,null,null,"eo1{S%iZ,`0z2x)j0s%l.Z(|,8n.V(z,f'o/{,s-q(`.s0p,_*",[0.3069,0.9162,0.2576],1.3,{"r":0.0114,"skin":0.15},"",0.407],
+["club","ell","tail","@back",null,0.108,[-10.4311,2.9569,0.0],[0.45,0.288,0.297],"scales",{"o":[0.0,0.0,0.0],"u":[1,0,0],"v":[0,1,0],"r":0.54},null,null,null,null,null,null,null,null,null,null,[0,0,4]]
+]
+}
+],
+"eyes":{"at":[10.9965,7.3874,0.1238],"from":[10.9464,7.3576,0.0],"r":0.0347,"iris":"@eye","pupil":"round","lid":"@lid","bone":"neckTuft"},
+"shade":{"back":0.8,"belly":1.12,"low":0.96,"on":"@body"}
+},
+ "coats":[
+{
+"each":"name body front neck head leg tail back belly spine",
+"rows":[
+["dun, dark back"],
+[""],
+["grey, banded neck","#64666a","#64666a","#64666a","#686a6c","#585a5c","#64666a","#3e4044","#b8b8b0","#2e3034"],
+["rusty, pale belly","#86604a","#86604a","#86604a","#8a644c","#74523e","#86604a","#5a3e2c","#d6c0a0","#4a3022"]
+]
+}
+]
 }

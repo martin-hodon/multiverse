@@ -299,6 +299,18 @@ held level behind swings about the vertical, and either way the whole tail sweep
 starts. A tail laid out sideways (the chord along z) keeps the old axis. writeAnimal applies it as a turn about that
 axis at the root link's origin (`swayA`), as the nod and the flight pose are applied, instead of an Euler term.
 
+**Where it turns (2026-12-29).** A tail is drawn starting well inside the rump, so turning it at its root swung the part
+that shows sideways at its very base. bodyspec.js `tailExit` follows the tail's own centre line out to where it leaves the
+body drawn without it, and the sway turns about that point (`swayAt` on the tail's root part).
+
+**A joint in the air (2026-12-29).** `node test/jointcheck.mjs` (in the suite: `joint`): no bone that moves may turn about a point
+outside the body by more than 3% of the animal's length. It found tails (wildebeest, musk ox, four bears), trunks, heads
+and thighs whose joints had stayed behind when the drawing was scaled or moved.
+
+**A wing opens one way (2026-12-29).** The spread wing's feathers wait inside the standing bird (engines.md, "The SPREAD wing"). Each
+could lie there pointing forward or back, whichever hid better, so half of them swung out against the others. nbwing.py lays
+every one pointing back now; `birds/foldback.py` turned those of the birds already made, their spread wing left as it was.
+
 ## A ridden mount does not bob (2026-11-08)
 
 The gait's body bob (`gaits.walk.bob`, twice a stride) is skipped for a figure with `an.ridden` (the mount you ride,

@@ -83,9 +83,9 @@ in the passage, painted scenes in the chamber.
 
 ## The pyramids (landmark `giza`)
 
-`tools/pyramidgen.py` writes `assets/architecture/giza.json`, its finish and the `murals` pattern family. Khufu's,
+`code/tools/pyramidgen.py` writes `assets/architecture/giza.json`, its finish and the `murals` pattern family. Khufu's,
 Khafre's and Menkaure's pyramids at a quarter of their size, in their line across the plateau, each an arch-engine
-part of type `pyramid` (arch/assemble.js):
+part of type `pyramid` (code/js/arch/assemble.js):
 
 - `base`, `height`; the faces in bands -- `core` (plain limestone), `casing` from `casing` metres up (the white Tura
   limestone near the top; Khafre's keeps the most), `cap` the last `cap` metres (the gilded pyramidion);

@@ -1,0 +1,170 @@
+{
+ "headForm":"plain",
+ "name":"asian-elephant",
+ "kind":"mammal",
+ "headScale":0.78,
+ "headTurn":8,
+ "fur":false,
+ "mount":{"h":3.33,"speed":1.3},
+ "rear":[-0.675,1.908,0.0,0.9,0.702,0.702],
+ "front":[0.648,1.98,0.0,0.855,0.738,0.72],
+ "neck":null,
+ "head":[1.8,2.25,0.0,0.54],
+ "muzzle":[2.115,1.98,0.0,0.27,0.27,0.27],
+ "ears":null,
+ "eyes":[1.908,2.295,0.324,0.0315],
+ "legs":{"front":[1.008,1.8,0.432,1.305],"hind":[-0.918,1.755,0.387,0.855],"radii":[0.27,0.225,0.198],"foot":[0.27,0.108,0.252],"kneeH":0.9},
+ "tail":{"path":[[-1.17,2.223],[-1.467,2.124],[-1.521,1.755],[-1.4985,1.215]],"r1":0.081,"r2":0.036,"tuft":0,"sway":10,"speed":0.7},
+ "extras":[
+{
+"each":"raw _about id parent color k arc from to r1 r2 mirror",
+"rows":[
+[{"parent":"head","shape":"tri","pos":[0,0,0],"color":"#8a847e","k":0.1,"id":"earL","size":{"a":[0.0,0.324,0.306],"b":[-1.125,0.243,1.08],"c":[-0.36,-0.99,0.945],"r":0.045},"edge":0},"the ear's outer lobe: from its root on the head to its two outer corners (2026-11-08) The TUSKS are a sharp `horn` (sharp.js), pointed at the tip and buried in the sheath."],
+[{"parent":"head","shape":"tri","pos":[0,0,0],"color":"#8a847e","k":0.1,"id":"earL2","size":{"a":[0.0,0.324,0.306],"b":[-0.36,-0.99,0.945],"c":[-0.108,-0.108,0.378],"r":0.045},"edge":0},"the ear's inner lobe, sharing the lobe's edge root-to-lower-corner: the ear meets the head along an edge (r1-r2, inside it), not at one corner standing off it"],
+[{"parent":"head","shape":"tri","pos":[0,0,0],"color":"#8a847e","k":0.1,"id":"earR","size":{"a":[0.0,0.324,-0.306],"b":[-1.125,0.243,-1.08],"c":[-0.36,-0.99,-0.945],"r":0.045},"edge":0},"the ear's outer lobe: from its root on the head to its two outer corners"],
+[{"parent":"head","shape":"tri","pos":[0,0,0],"color":"#8a847e","k":0.1,"id":"earR2","size":{"a":[0.0,0.324,-0.306],"b":[-0.36,-0.99,-0.945],"c":[-0.108,-0.108,-0.378],"r":0.045},"edge":0},"the ear's inner lobe, sharing the lobe's edge root-to-lower-corner: the ear meets the head along an edge (r1-r2, inside it), not at one corner standing off it"],
+[null,null,"trunk","head","#9a938c",0.1,{"c":[3.618,1.89],"R":1.44,"a0":3.1416,"a1":3.9916,"r1":0.153,"r2":0.081,"n":5,"sway":9,"speed":0.4,"axis":"z"}],
+[null,null,"tusk","","#e8e2d2",null,null,[2.124,1.782,0.198],[2.79,1.422,0.306],0.054,0.018,true]
+]
+}
+],
+ "c":{
+"body":"#74706c",
+"muzzle":"#74706c",
+"leg":"#625d59",
+"tail":"#68615b",
+"eye":"#3a2616",
+"skin":"#716c68",
+"back":"#625c58",
+"dark":"#8a7068",
+"belly":"#7d7570",
+"dust":"#7b716a",
+"ear":"#7a6a63",
+"earIn":"#a3857b",
+"nail":"#8f887c",
+"tusk":"#ddd0b0",
+"trunk":"#776a64",
+"lid":"#3e3732",
+"tuft":"#2a241e"
+},
+ "print":"pad",
+ "_about":"ASIAN ELEPHANT, a bull 2.75 m at the shoulder: the back arched, highest in its middle, the rump falling away; the head the highest point, with two domes and a furrow between them; small ears that reach no higher than the head, their upper edge folded over; slim tusks; one finger at the trunk's tip; five nails to a fore foot and four to a hind one; the trunk, the face and the ears' rims paling to pink. The rest is the African elephant's (elephant.json). (code/tools/creaturegen/giants/gen_asian_elephant.py)",
+ "sculpt":{
+"_about":"x forward, y up, z left, metres; each shape rides the bone it names; `mirror` makes the right one from the left",
+"keep":[],
+"mesh":{"cell":0.0475,"tris":[8500,2700],"focus":{"head":4,"earL":4,"earR":4,"tail":6}},
+"shape":[
+{
+"type":"ell",
+"each":"id color k rot bone mirror",
+"columns":{
+"c":{"packed":"v@Q}%##uDu0##QDd:##YCd&##~CY3##Zn%Z+Q8~r%~3Y'vW&Z7u4Z'Y5##","row":3,"per":1000,"back":0},
+"r":{"packed":"dFQDmAv,Y+Q(u4~+Y/m1m)m)c.#&l1d&l5Q(##m%l%c&m-c&c.u(","row":3,"per":1000,"back":0}
+},
+"rows":[
+["chest","@skin",0.162],
+["belly","@belly",0.18],
+["withers","@back",0.144],
+["back","",0.234],
+["rump","@skin",0.162,[0,0,32]],
+["scapula","",0.108,[0,0,15],"legFLu",true],
+["haunch","",0.126,[0,0,-6],"legHLu",true],
+["neck","",0.144],
+["dewlap","",0.126]
+]
+},
+{
+"mirror":true,
+"each":"type id color k bone pat c r a b ra rb pts|4|10000|0",
+"rows":[
+["tube","arm","@skin",0.09,"legFLu","bark",null,null,null,null,null,null,"Qu-Qu5Q^(Q|&Q,~j'##~/~+~o&##~5"],
+["ell","elbow","",0.072,"",null,[0.855,1.197,0.423],[0.144,0.135,0.153]],
+["cone","forearm","@leg",0.063,"","bark",null,null,[0.99,1.17,0.432],[1.017,0.54,0.432],0.225,0.1845],
+["","wrist","@dust",0.054,"legFLl","",null,null,[1.017,0.558,0.432],[1.035,0.18,0.432],0.1845,0.216],
+["ell","foot","",0.045,"footFL",null,[1.053,0.117,0.432],[0.261,0.117,0.243]]
+]
+},
+{
+"type":"ell",
+"color":"@nail",
+"k":0.0135,
+"bone":"footFL",
+"r":[0.045,0.045,0.0495],
+"mirror":true,
+"kc":0.0036,
+"each":"id rot",
+"columns":{"c":{"packed":"Qi/Q<lf&bq.~;Xq%[;##n0s>##%[;##i0","row":3,"per":10000,"back":1}},
+"rows":[["nail0",[0,60.0,0]],["+",[0,30.0,0]],["+",[0,-0.0,0]],["+",[0,-30.0,0]],["+",[0,-60.0,0]]]
+},
+{
+"mirror":true,
+"each":"type id color k bone c r pat a b ra rb",
+"rows":[
+["ell","knee","@skin",0.09,"legHLu",[-0.81,0.972,0.396],[0.243,0.216,0.225]],
+["cone","thigh","",0.108,"",null,null,"bark",[-0.9,1.71,0.387],[-0.828,0.972,0.387],0.324,0.234],
+["","shank","@dust",0.063,"legHLl",null,null,"",[-0.837,0.945,0.387],[-0.9,0.18,0.387],0.2205,0.1935],
+["ell","hfoot","",0.045,"footHL",[-0.873,0.108,0.387],[0.252,0.108,0.207]]
+]
+},
+{
+"type":"ell",
+"color":"@nail",
+"k":0.0135,
+"bone":"footHL",
+"r":[0.0405,0.0405,0.045],
+"mirror":true,
+"kc":0.0036,
+"each":"id rot",
+"columns":{"c":{"packed":"eX+Q:Ze&YD##_K#&RS%XD##_K","row":3,"per":10000,"back":0}},
+"rows":[["hnail0",[0,50.0,0]],["+",[0,16.6667,0]],["+",[0,-16.6667,0]],["+",[0,-50.0,0]]]
+},
+{
+"color":"@skin",
+"bone":"head",
+"each":"type id k c= r= mirror rot a b ra rb",
+"columns":{
+"c":{"packed":"Qs%dY&##Q.d&##Y-Q2Q,G~%~+##u@v,Q4Y)5","row":3,"per":1000,"back":0},
+"r":{"packed":"Z;Q<Q8cFYC~;d2Z'~%u(HQ(v&d*m'c.u.u*","row":3,"per":1000,"back":1}
+},
+"rows":[
+["ell","skull",0.144,0,0,null,[0,0,-12]],
+["","forehead",0.108,0,0,null,[0,0,-10]],
+["","temple",0.09,0,0,true],
+["","furrow",0.072,0,0],
+["","cheek",0.09,0,0,true],
+["cone","trunkRoot",0.09,null,null,null,null,[2.07,2.205,0.0],[2.187,1.845,0.0],0.27,0.198],
+["ell","sheath",0.063,0,0,true]
+]
+},
+{
+"each":"type id color bone k c r pts|4|10000|1 rot mirror fair up aspect tip tipAt kc root|3|10000|0 edge thick slope face cup inner curl curlAt innerRim pat",
+"rows":[
+["ell","lip","@dark","head",0.063,[1.908,1.647,0.0],[0.216,0.108,0.162],null,[0,0,-15]],
+["horn","tusk","@tusk","",null,null,null,"Qv8Qq5Qy%Z=cv6cm7lb%~?d*ZGc*U%~CZ`%Q3=Y7m-|%Z&u@~+4=",null,true,0.0608,[0,1,0],0.95,"#e4d9bc",0.7],
+["tube","trunk","@trunk","trunk",0.054,null,null,"Qi9Qx6##Qy%~u8~c:##~X&~7~3##~%~3Q4##Q(Q8Q4##Z'QLQu%##m'"],
+["ell","trunkTip","@dark","",0.027,[2.484,0.36,0.0],[0.0495,0.0315,0.027],null,null,null,null,null,null,null,null,0.009],
+["fin","ear","@skin","earL",null,null,null,null,null,true,{"r":0.036,"sink":3},null,null,null,null,null,"zs3}Z8m^'t.|y'W%",[[1.5944,1.956,0.3428],[1.6005,1.7431,0.3843,4],[1.6073,1.5956,0.3803,4],[1.5635,1.4664,0.4057,4],[1.5147,1.3789,0.461,4],[1.4572,1.3342,0.5613,4],[1.3443,1.3723,0.632,4],[1.2575,1.5145,0.6821,4],[1.1701,1.6434,0.7326,4],[1.0876,1.7785,0.7802,4],[1.0438,1.9364,0.8055,4],[1.0286,2.1048,0.8143,4],[1.0321,2.2628,0.8122,4],[1.0619,2.3687,0.795,4],[1.1191,2.4615,0.762,4],[1.1937,2.5313,0.719,4],[1.2906,2.583,0.663,4],[1.3949,2.6016,0.6028,4],[1.4968,2.5826,0.544,4],[1.5632,2.5319,0.4494,4],[1.6151,2.4398,0.3356]],0.0315,0.3,[-0.5,0.0,-0.866],0.3,"@earIn",-0.2,0.72,0.045],
+["ell","tailDock","",null,0.072,[-1.278,2.169,0.0],[0.117,0.099,0.099],null,[0,0,35]],
+["tube","tail","@tail","tail",0.0225,null,null,"~r/Q}9##vHQh.~_:##uL##~?##GZ;~C#&mG~'##m%6Q,##Hc&Q0##H",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"bark"]
+]
+},
+{
+"type":"tube",
+"bone":"tail",
+"color":"@tuft",
+"hair":1,
+"each":"id pts|4|10000|0 k",
+"rows":[
+["tailBrush","~u2Qx2##v4##~O##Q*Z%~O##u&m%~G##Y+Z%~?##~+",0.0225],
+["tailLock0","Xn2Ql2m%Z/T-~[%s%##q&~W%MY'|%~G?u(",0.0126],
+["tailLock2","lw2Ql2w+Z/`%~[%p,##|&~W%q(Y'w%c>W'u(",0.0126],
+["tailLock4","v}2Ql2l%Z/],~[%r%##r*~W%NY'b(YC@u(",0.0126],
+["+","ez2Ql2o*Z/e(~[%`+##p(~W%Q(Y'|&c>p&u(",0.0126],
+["+","ct2Ql2v+Z/W&~[%o,##T%~W%r(Y'>~GX'u(",0.0126]
+]
+}
+],
+"eyes":{"at":[1.98,2.178,0.36],"from":[1.8,2.178,0.0],"r":0.0306,"iris":"@eye","pupil":"round","lid":"@lid"},
+"shade":{"back":0.85,"belly":1.08,"low":0.96,"on":"@skin"}
+}
+}

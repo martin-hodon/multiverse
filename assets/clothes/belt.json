@@ -1,33 +1,35 @@
 {
-  "name": "Belt",
-  "kind": "garment",
-  "layer": 5,
-  "_about": "a leather belt with a brass buckle, and a leather pouch at the left hip",
-  "fabrics": {
-    "main": {
-      "pattern": "fabrics/leather",
-      "palette": "leather-dark"
-    },
-    "buckle": {
-      "pattern": "fabrics/buckle",
-      "palette": "brass"
-    },
-    "pouch": {
-      "pattern": "fabrics/leather",
-      "palette": "leather-dark"
-    }
+ "name": "Belt",
+ "kind": "garment",
+ "type": "accessory",
+ "period": "Middle Ages",
+ "layer": 5,
+ "_about": "a leather belt with a brass buckle, and a leather pouch at the left hip",
+ "fabrics": {
+  "main": {
+   "pattern": "fabrics/leather",
+   "palette": "leather-dark"
   },
-  "params": {
-    "at": "waist",
-    "pouch": 1
+  "buckle": {
+   "pattern": "fabrics/buckle",
+   "palette": "brass"
   },
-  "use": [
-    {
-      "use": "clothes/components/belt",
-      "params": {
-        "at": "at",
-        "pouch": "pouch"
-      }
-    }
-  ]
+  "pouch": {
+   "pattern": "fabrics/leather",
+   "palette": "leather-dark"
+  }
+ },
+ "params": {
+  "at": "waist",
+  "pouch": 1
+ },
+ "use": [
+  {
+   "use": "clothes/components/belt",
+   "params": {
+    "at": "at",
+    "pouch": "pouch"
+   }
+  }
+ ]
 }

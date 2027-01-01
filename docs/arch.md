@@ -6,9 +6,9 @@ the creatures -- `use`, params, expressions, merging -- is described in docs/ass
 A separate engine from the game's `architecture.js`: buildings described in JSON, assembled from named parts
 down to arch profiles, and turned into triangles that meet **exactly**. `arch_lab.html` is its viewer.
 
-    arch/profiles.js   the curve an opening's head follows, as mathematics
-    arch/build.js      wall faces and extrusion -- where "exactly" is enforced
-    arch/assemble.js   the JSON layer: params, expressions, patterns, parts
+    code/js/arch/profiles.js   the curve an opening's head follows, as mathematics
+    code/js/arch/build.js      wall faces and extrusion -- where "exactly" is enforced
+    code/js/arch/assemble.js   the JSON layer: params, expressions, patterns, parts
     assets/architecture/*.json   the buildings
     arch_lab.html      the viewer and the geometry's self-check
 
@@ -161,7 +161,7 @@ straight runs, so it climbs in four flights a storey, turning at every wall -- t
 
 Two buildings are built by this engine now, through `architecture.js`:
 
-- **The Colosseum** (`colosseum.json`, tools/archgen/colosseum.py) is the whole building: `BUILDINGS.colosseum`, on
+- **The Colosseum** (`colosseum.json`, code/tools/archgen/colosseum.py) is the whole building: `BUILDINGS.colosseum`, on
   its four-centred oval at its real size (`arena.json`, the earlier circular amphitheatre, is kept as an example).
 - **Santa Maria del Fiore** (`florence.json`) is the whole church: `BUILDINGS.florence`. Real dimensions --
   four 20.3m nave bays, an octagon 45.5m across the flats, the dome springing at 54.8m to a crown at 91m --
@@ -614,7 +614,7 @@ one (the game asks Florence without it -- `base: false` -- since it lays its own
 
 **`atop`**: a part stands on another part's top -- a dome's crown (its placement plus its meridian's rise) or
 anything with a height. The finials of `domed-tower` and `chhatri` are set this way; St Basil's lanterns on the
-tents' tips are set where the tent has narrowed to their width (tools/archgen/shapes.py: the profiles' arithmetic).
+tents' tips are set where the tent has narrowed to their width (code/tools/archgen/shapes.py: the profiles' arithmetic).
 
 **What is walked, building by building:**
 - Zwinger: each `pavilion` has a dog-leg stair to its upper floor, level with the gallery terraces, and doors
@@ -624,7 +624,7 @@ tents' tips are set where the tent has narrowed to their width (tools/archgen/sh
 - St Basil's: the platform's flight and gallery doors; every `domed-tower` has a door at its foot (a lower tier).
 - Frauenkirche: the galleries (Emporen) round the inside -- the `enclosure` again, deep and thin -- and a flight
   up to them.
-- Notre-Dame and Cologne (one generator, `tools/archgen/notre_dame.py gothic`): a spiral turret in each tower from
+- Notre-Dame and Cologne (one generator, `code/tools/archgen/notre_dame.py gothic`): a spiral turret in each tower from
   the aisle to the tower's terrace, which is a floor round the turret's hatch; Cologne's spires stand on it.
 - Milan: spiral turrets inside the facade to the outer aisles' flat terraces, a flight on up to the inner ones -- its aisle roofs are walked, under the flyers.
 - Karlskirche: a flight up the back wall of each side hall to its gate pavilion's belfry floor, a door through both
@@ -644,7 +644,7 @@ Checked: forty-three architecture assets and components, 804 parts, clean at det
 
 ## Stairs checked, glass, and five more buildings (2026-09-26, late)
 
-**Every stair is checked** (`arch/check.js stairClearance`): each stair part carries its walking PATH (every tread's
+**Every stair is checked** (`code/js/arch/check.js stairClearance`): each stair part carries its walking PATH (every tread's
 middle and every landing's, with its width) and its FOOT; against every other part -- and every other COPY of
 itself, so a stair repeated storey over storey stands on the one below -- it must have 2m clear over every tread,
 no tread inside another part's solid (an odd count of crossings up from it), and a floor under its foot. A flight
@@ -705,7 +705,7 @@ and pinnacles climb with the slope) and the flank rows stop a bay short of it (t
 
 ## Nothing on air, courts, and three more buildings (2026-09-26, later still)
 
-**Everything is carried to the ground** (`arch/check.js floating`). Every copy of every part must stand on the
+**Everything is carried to the ground** (`code/js/arch/check.js floating`). Every copy of every part must stand on the
 ground or be held -- resting on another part (a point of its underside, sampled every 40cm, lies on that part's
 surface or inside its solid), hanging from one (the same for its top), or fixed to one at the side (a corner of it
 touches its surface: a flyer against its pier) -- by something that is itself carried, all the way down. Two parts
@@ -721,7 +721,7 @@ and a cornice round the drum's top carries a cap wider than its drum.
 **`atopR`**: a part set `atop` a dome stands where the dome has narrowed to that radius -- a lantern on a pointed or
 onion dome sits on its surface, not on its tip (the Python generators no longer work this out themselves).
 
-**Statues** (2026-10-04, `statues.js`, `tools/archgen/statuary.py`): a `statue` marker -- { kind, pose, style (greek |
+**Statues** (2026-10-04, `statues.js`, `code/tools/archgen/statuary.py`): a `statue` marker -- { kind, pose, style (greek |
 roman | gothic | chinese) or outfit, hold { R, L } (items, carved too), grip { R, L } (a grip for that hand over its pose's), wings, stone (marble | bronze | gold | limestone), scale
 (x a person), seed, face, head (a lying one's) } -- is a carved FIGURE. Its POSE (2026-10-29, `assets/people/statuary.json`) is a body position
 of `assets/people/positions.json` held by the figure's joints (joints.js: a rig attached once, the angles set, the body
@@ -765,7 +765,7 @@ its way, not across a lip or a lid -- the face's field is creased along its guid
 hard-lit stone a low-poly mask of planes over the cheeks and the jaw; `DETAIL.stone` its own subdivision, 1.5 (twice:
 some twenty thousand triangles a head where the game's are five; at once, with the smoothing, the mouth was a smudge
 and a ledge from cheek to cheek, twice its lips have their shape -- statues are few, and a face family shares one shape;
-a recorded world's pregen holds them at the old detail until it is recorded again, build/pregen.py);
+a recorded world's pregen holds them at the old detail until it is recorded again, code/build/pregen.py);
 a beard carved in CURLS, and a Buddha's hair (`ushnisha`) in snail curls, each with its spiral (docs/items.md: carved); its strands
 grown as solid LOCKS, shorter and tighter, the face kept clear of them (hair.js `CARVE`, docs/items.md: a curly fringe
 had hung over the eyes in shards). Carved cloth is FULL: every
@@ -923,7 +923,7 @@ river loggias, pinnacles, the entrance porch).
 
 Not yet: St Paul's stair to its galleries round the dome; the Parliament's two chambers and its many smaller towers.
 
-**Two more checks** (`arch/check.js floating`, printed on the check page): a WALL STANDING ALONE -- a wall or an
+**Two more checks** (`code/js/arch/check.js floating`, printed on the check page): a WALL STANDING ALONE -- a wall or an
 enclosure touching nothing of the building but its platform (`ALONE`; element and component sheets are exempt, they
 show pieces alone) -- found Hagia Sophia's narthex front 1.5m off its walls: a `wall`'s thickness lies on the -z side
 of its placement (-x turned a quarter), and three generators had assumed +z (Hagia Sophia's narthex and tympana,
@@ -1038,7 +1038,7 @@ doors and windows front and back, the ends blind, architrave, dougong rows, a cu
 and ridge beasts; `backSill` 0 makes it a gate hall walked through), `palace-wall` (a red wall under a tiled coping).
 `elements/chinese.json` shows the roofs side by side and a row of brackets.
 
-**The Temple of Heaven** (`temple-of-heaven.json`, tools/archgen/temple_of_heaven.py): the Hall of Prayer for Good
+**The Temple of Heaven** (`temple-of-heaven.json`, code/tools/archgen/temple_of_heaven.py): the Hall of Prayer for Good
 Harvests on the Altar of Prayer -- three round marble tiers as the building's `base` (91, 80 and 68m across), a
 balustrade of posts and panels round every tier, stairs on four sides (to the south and north two flights either side
 of the carved imperial way, a `shed` roof as its wedge) -- the hall in three tiers (twelve bays of lattice between the
@@ -1054,7 +1054,7 @@ below (another part's top lying on its surface or set into its solid).
 ## Surfaces: patterns and finishes (2026-09-26, later still)
 
 Every building has a FINISH now -- its floors, walls inside and out, ceilings, vaults and roofs as rules over its parts
-(assets/finishes/, arch/finish.js), patterned from a library of patterns written as mathematics (assets/patterns/,
+(assets/finishes/, code/js/arch/finish.js), patterned from a library of patterns written as mathematics (assets/patterns/,
 patterns.js). docs/patterns.md has the language, the rules, how inside and outside are told, and the mapping. The
 buildings' colours, which were code in architecture.js, are in their finishes.
 
@@ -1071,7 +1071,7 @@ railing"), so they meet the flights' railings end to end rather than welding int
 
 ## The village: town houses, longhouses, the wall and the church (2026-09-27)
 
-`tools/archgen/village.py` writes the village's definitions (`assets/architecture/village`, `.../furniture`), and
+`code/tools/archgen/village.py` writes the village's definitions (`assets/architecture/village`, `.../furniture`), and
 `town.js` builds a whole town of them (docs/world.md "The town"). What they added to the engine and its conventions:
 
 - **Four kinds of town house** from one generator: the GABLE house (narrow and deep, its gable to the street), the
@@ -1110,7 +1110,7 @@ railing"), so they meet the flights' railings end to end rather than welding int
   tailor, carpenter, cooper, butcher) with its worker's place and a customer's. The movables in them are ITEMS
   (a part of `type: "item"`: a bedstead, a trestle table and benches, casks, a settle for a pew -- docs/items.md):
   the building keeps the item's box and takes its markers, `architecture.js` draws the item in its own materials.
-- **Dwellings** (`assets/architecture/dwellings/*`, `tools/archgen/dwellings.py`, the "Dwellings" category, each with
+- **Dwellings** (`assets/architecture/dwellings/*`, `code/tools/archgen/dwellings.py`, the "Dwellings" category, each with
   its finish in `assets/finishes/<name>.json`): 31 tents and houses beyond the medieval town -- pavilion, bell tent,
   marquee, wedge tent, Roman papilio, ger, tipi, Bedouin black tent, wigwam; igloo, Iron Age roundhouse, crannog,
   rondavel, beehive hut, hogan; pit house, Norse and Iroquois longhouses, stilt house, minka; domus, Greek house,
@@ -1150,7 +1150,7 @@ railing"), so they meet the flights' railings end to end rather than welding int
   paving and the market cross as parts, eight `items/furniture/market-stall` items (counter, posts as tall as the awning
   over them, a tilted striped awning, wares by `wares`, the vendor's spot), shoppers' spots; the apiary's picket fence,
   `items/tools/skep` hives, bench, the beekeeper's spot. town.js finishes them (`marketFinish`, the yards' wood).
-- **Farmyards as assets** (`village/pig-yard`, `hen-yard`, `stable-yard`; `tools/archgen/village.py`): a `fence`
+- **Farmyards as assets** (`village/pig-yard`, `hen-yard`, `stable-yard`; `code/tools/archgen/village.py`): a `fence`
   component a side (styles rails, picket, wattle, zigzag, stone; `L`, `bay`, `h`), a `gate` leaf swung open
   toward the street, a `pigsty` / `hen-house` / `stable` component, and the markers the game's stock live by:
   `pen` (the range, `w` by `d`, of a `kind`), `block` rects they keep out of (a value a placement), `trough`
@@ -1173,7 +1173,7 @@ railing"), so they meet the flights' railings end to end rather than welding int
 - **Turned buildings**: `yaw` (degrees) among a building's params turns the whole assembly about its origin
   (`archAssembly` -> `turnAssembly`: every instance of every part) -- a house facing its street -- so its mesh,
   floors, walls, finish and markers all come out turned alike.
-- **A gable is a wall** (arch/finish.js): a roof's vertical triangles take the finish of the walls under them, not
+- **A gable is a wall** (code/js/arch/finish.js): a roof's vertical triangles take the finish of the walls under them, not
   the roof covering, and are mapped in the wall's own coordinates -- a timber-framed gable over framed storeys,
   a pediment in the temple's marble.
 - **The timber family** (`assets/patterns/timber.json`): `frame` (a storey of framing: sill, plate, a rail at the
@@ -1207,7 +1207,7 @@ cellar could never be reached.)
 Every building the game stands up is a definition now. What was left as code -- the fisherman's hut, the fountain, the
 fields, the currant rows and the orchard (village.js), the water mill and the landing, Caerphilly and Versailles
 (architecture.js englishCastle, baroquePalace) -- is `assets/architecture/village/*`, `caerphilly.json` and
-`versailles.json`, written by `tools/archgen/village.py`, `riverside.py`, `caerphilly.py` and `versailles.py`, each with
+`versailles.json`, written by `code/tools/archgen/village.py`, `riverside.py`, `caerphilly.py` and `versailles.py`, each with
 its finish. village.js keeps only MAX_PIER_DEPTH; the old box stairs (stairSteps, wellRail, stairY) went with them.
 
 - **`site`** on a definition: `origin: true` keeps the definition's own origin as the site's (the mill and the hut are set
@@ -1273,7 +1273,7 @@ ground floor runs under the walls, so a doorway has its floor.
 Two parts whose faces lie in one plane, facing the same way, and overlap -- a floor's edge in a wall's face, a cornice
 in its drum's, two roofs over a corner, two fences' posts at a corner, a pavement over a pavement -- drew the same place
 twice, and the depth buffer flipped between them. A scan of every definition (scratchpad harness ships.html
-`?coplanar=1&arch=...`) found them in most buildings, landmarks included. arch/finish.js `coverIndex` now settles it
+`?coplanar=1&arch=...`) found them in most buildings, landmarks included. code/js/arch/finish.js `coverIndex` now settles it
 for every finished building: of each such pair of triangles the LARGER keeps the place (the wall's face, not the
 floor's 5 cm edge; on a tie the part that comes first) and the other has it cut out (`minusCover`: convex pieces of it
 outside the cover). Undersides are left alone in the scan (two bottoms on the ground are never seen). Hidden by it,
@@ -1287,7 +1287,7 @@ INDICES, and with the neck and head dropped those indices fell on a leg, which w
 
 - **`spin` markers** (architecture.js lifeOf -> a building's `spins`): a piece of millwork -- an item: a gear, a shaft,
   a runner stone -- that the game turns about its own `axis` (x, y, z of the marker's frame) `ratio` times as fast as
-  the building's drive: its water wheel (the current) or its sails (the wind). Millwork items (tools/propgen.py):
+  the building's drive: its water wheel (the current) or its sails (the wind). Millwork items (code/tools/propgen.py):
   components/face-gear (pit wheel, brake wheel), lantern-pinion (wallower), millstone, tun, hopper-horse, mill-shaft.
 - **The water mill** (riverside.py) in two storeys: the pit wheel on the wheel's axle drives the wallower, its upright
   shaft goes up through the stone floor to the runner (underdrift); upstairs the bedstone and runner in the tun under the
@@ -1308,7 +1308,7 @@ A building's furniture stands where its definition's numbers put it, and the sam
 trade's workshop in the front room, put things where they cannot be: every town house's upstairs beds stood in the
 chimney, the eating table's bench in a small house's forge or oven, the tavern's tables in the shop's side wall and a
 bench in its doorway, Florence's pews in the nave arcade's piers, a cask in the watermill's meal bin. Now
-(`arch/room.js`), once a building is assembled -- the whole of it, not each component on its own -- every SET of
+(`code/js/arch/room.js`), once a building is assembled -- the whole of it, not each component on its own -- every SET of
 furniture (a solid `item` part's copies near one another in one group: a table and its benches, a row of casks, a bed)
 is tested where it stands: every point of its footprint on a floor, in no other part's solid (a point is in a part's
 solid when that part's surface crosses an odd number of times both above it and below it -- a roof open underneath is
@@ -1319,7 +1319,7 @@ and 10 cm; a stair's approach). A set that fails is moved, as one and turned as 
 assembled). The beds now stand beside the chimney, the tables and benches clear of the forge, the oven, the bar and
 the doorway; Florence's seating zone was narrowed to clear the piers itself, so its pews need no moving.
 
-**In archcheck (2026-11-25).** `build/archcheck.py` now runs `furnishing` over every building it assembles and prints
+**In archcheck (2026-11-25).** `test/archcheck.py` now runs `furnishing` over every building it assembles and prints
 `furniture <kind> <part>#<inst> @<at> by <what>` (`archcheck.html?furn=0` leaves it out). Over all 141 buildings
 (Village, Dwellings, Architecture) it finds nothing. The other columns there are the same as at the last commit: 840
 support and stair findings in 21 large buildings (the grand palace 300, Aurea 132, Moritzburg 97, ...). A palace's
@@ -1329,7 +1329,7 @@ too; the faults are in the order the floors are built, not in where the furnitur
 **Rerun (2026-11-25, later).** Dwellings found one fault: the minka's pot hook (`jizai-kagi`) floated 0.91 m under
 the roof. The frame's beams run front to back at x -2.0, 0.94 and 3.1, and the irori is at x -0.5. homes.py now
 spans a `tie beam` across the hiroma over the hearth, from the screens' beam to the floor's edge beam, and the hook
-hangs from it (`python3 tools/archgen/homes.py minka`). After that fix: Village 28 and Dwellings 36 buildings with
+hangs from it (`python3 code/tools/archgen/homes.py minka`). After that fix: Village 28 and Dwellings 36 buildings with
 nothing found. Architecture, each building on its own: no furniture findings, and only the support and stair
 findings already listed. The whole Architecture category in one page now takes longer than archcheck.py's 1800 s:
 the colosseum alone takes ~230 s, the alhambra ~210 s, the grand palace 644 s and Yunding 519 s. Check those with
@@ -1337,7 +1337,7 @@ the colosseum alone takes ~230 s, the alhambra ~210 s, the grand palace 644 s an
 
 ## Joists under the floors (2026-10-24)
 
-The town houses (tools/archgen/village.py) carry `joists 1` / `joists 2`: a 14 x 16 cm beam across the house every
+The town houses (code/tools/archgen/village.py) carry `joists 1` / `joists 2`: a 14 x 16 cm beam across the house every
 0.75 m under the upper floors' slabs, the ceiling's timbers seen from the room below -- only beside the stair's two
 columns (the flights' headroom, tuned to the walker, is untouched); they span the house's width within its walls (a
 jetty's joist ends, out through the front, are not drawn). town.js `houseSpec` builds them with their floor; they take the house's woodwork (`WOODWORK`).
@@ -1369,10 +1369,10 @@ the church's, the stone houses'), and their doorstep like any door; woodpiles st
 on the yards' posts, the longhouse's rustic woodwork and its frame, and the wall-walk's rails. The ITEMS' woods too
 (assets/items/materials.json `oak`, `pine`, `oak-grey`: furniture, stalls, carts, ships, tool handles) are planed wood
 now -- the market's counters were striped bark.
-**Windmill sails with their lattice** (tools/propgen.py `components/windmill-arm`): the cloth now has its bars across
+**Windmill sails with their lattice** (code/tools/propgen.py `components/windmill-arm`): the cloth now has its bars across
 every ~45 cm and the hemlath along its outer edge in front of it -- it was a plain board. (Regenerating propgen rewrote
 all 44 props; only the arm's content changed.)
-**The fisherman's hut** (tools/archgen/riverside.py finish): its reed roof's gable ends -- vertical faces, a wall to
+**The fisherman's hut** (code/tools/archgen/riverside.py finish): its reed roof's gable ends -- vertical faces, a wall to
 `surface` -- took the catch-all floorboards, a big plank triangle under the thatch. The roof is now thatch by its part
 alone (its underside boards), and the walls weatherboard (floorboards stood in for them). (The watermill's gable ends
 are stone, as its walls: right for a stone mill.)
@@ -1437,6 +1437,10 @@ bulges past the dome's corners and the face walls, and its marble courses are ei
 x. The wedge beside a tribune, between its end and the octagon's diagonal face, is built up to the tribune roof's line
 along the cut, so the half pyramid's cut -- wider than the octagon's face -- rests against masonry all along, not sky.
 The tribune roofs are half pyramids on the tribunes' five faces (`sides` 10, corner for corner with the polygonal ring).
+
+**A spiral stair's end is railed** (`part_spiralStair` gives its top's rim as `edges`, `railingsFor` rails them where nothing is there): one steps off a
+spiral's landing sideways, straight on is the drop to the turn below (Porta Nigra's). A wall, a door or a floor beyond the edge leaves it free. A landing given no length
+turns no further than leaves 1.9 m under it over the turn below (the Arch of Constantine's hung 1.65 m over its own treads).
 
 **A seated roof** (`dome.seat`: the name of a ring or of an enclosure on a `sides` plan; assemble.js `seatLift`): the dome
 is lifted until its soffit meets the wall's outer edge 2 cm under the wall head, where the soffit is lowest over it
@@ -1561,7 +1565,7 @@ walls step in at the aisles' wall plate (`eaveA`) and rise to the nave's (`east 
 
 ## The wimperg: a gable drawn from the arch under it (2026-10-27)
 
-`arch/wimperg.js`. Any opening may say `wimperg: true` (or `{ pitch, coping, depth, crockets, finial, field, shafts,
+`code/js/arch/wimperg.js`. Any opening may say `wimperg: true` (or `{ pitch, coping, depth, crockets, finial, field, shafts,
 side, top }`); a `basilica` says `wimpergs: true` for its aisle windows and transept portals, and the `gothic`
 generator's `portalGables` puts one over each west portal (Cologne: yes; Notre-Dame, whose portals stand under the
 gallery of kings: no). Nothing in it is placed by eye -- every line follows from the opening laid out by `wallFace`:
@@ -1585,7 +1589,7 @@ All of Stephansdom's aisle windows cost 2,775 vertices.
 
 ## Courses: plinth, string course, cornice as the wall's own (2026-10-27)
 
-`arch/courses.js`. A `wall` or an `enclosure` may say `courses: true` (or `{ plinth, strings, cornice, skip }`): the
+`code/js/arch/courses.js`. A `wall` or an `enclosure` may say `courses: true` (or `{ plinth, strings, cornice, skip }`): the
 mouldings run along its outer face, each a PROFILE (`PROFILES`: plinth -- a water table; string -- a band with a drip
 and a weathered top; cornice -- corbelled out to a corona with a cyma; band) carried along the face's line at a height
 the wall gives:
@@ -1628,7 +1632,7 @@ on the render, Schwerin's dressed sandstone.
 
 ## The applied order: pilasters and entablature from the storey's height (2026-10-27)
 
-`arch/order.js`. A `wall` or an `enclosure` may say `orders: [{ tier, kind, span, ends, proj }]`: an order of
+`code/js/arch/order.js`. A `wall` or an `enclosure` may say `orders: [{ tier, kind, span, ends, proj }]`: an order of
 pilasters standing in storey `tier` (and rising through `span` of them: a giant order), set out the way Vignola set
 out every order -- from the height it has to fill:
 
@@ -1656,7 +1660,7 @@ where the old port had cornice boxes overlapping each other at every corner and 
 
 ## The window surround: architrave, sill, cornice, pediment from the opening (2026-10-27)
 
-`arch/surround.js`, the classical counterpart of the wimperg. An opening (in a pattern or a list) may say
+`code/js/arch/surround.js`, the classical counterpart of the wimperg. An opening (in a pattern or a list) may say
 `surround: true | { band, depth, sill, keystone, head, pediment, pitch, side }`, and every size comes from the
 opening's own width:
 
@@ -1798,7 +1802,7 @@ storey by storey.
 
 ## The fortified ward: Caerphilly from the rules of defence (2026-10-27)
 
-A `ward` part (arch/castle.js `wardDefs`; assemble.js builds what it writes, as for `court`) is a curtain round a
+A `ward` part (code/js/arch/castle.js `wardDefs`; assemble.js builds what it writes, as for `court`) is a curtain round a
 convex `plan`, its outer face line, `height` to the wall walk and `thickness` thick. Everything else follows from the
 rules a thirteenth-century mason worked by:
 - FLANKING: a tower on every corner, centred on the corner of the outer face, projects its whole radius past both
@@ -1833,7 +1837,7 @@ parapets, and lifts onto the tower decks. 0 findings (the stairs walked foot to 
 ## The Egyptian temple: Dendera from the rules of the axis (2026-10-27)
 
 Dendera was fourteen parts, thirteen of them boxes: a temple modelled as blocks with nothing to say why any block was
-where it was. It is now set out by the rules the Egyptian temple is built by (tools/archgen/dendera.py), and the
+where it was. It is now set out by the rules the Egyptian temple is built by (code/tools/archgen/dendera.py), and the
 engine has learnt the pieces those rules need:
 - TWO NEW PROFILES (courses.js): the `torus`, a half round, and the `gorge`, the cavetto cornice, a hollow rising out of
   the face and sweeping forward under a fillet.
@@ -1866,7 +1870,7 @@ The temple itself:
 ## El Castillo counted by the calendar; the corbel vault (2026-10-27)
 
 Chichen Itza's pyramid was right in outline, but its serpent heads and roof crest were boxes and its temple was a hollow
-cube. Now (tools/archgen/chichen_itza.py):
+cube. Now (code/tools/archgen/chichen_itza.py):
 - THE CALENDAR decides the details. 91 steps × 4 + 1 = 365. The nine terraces, cut by the stairs, give the 18 Haab months
   on each face. Each face carries 52 recessed PANELS (the Calendar Round): 26 on each side of the stair, shared among the
   terraces in proportion to their length by largest remainder (5, 4, 4, 3, 3, 2, 2, 2, 1 from the foot), the same on
@@ -1948,7 +1952,7 @@ gables `g` high on an `n`-sided tower: twice the gable on a square tower, about 
 helm takes `sides` (4), `radius` or a square's `width`, `pitch` (60) and `turn`. `frieze` adds a rising arched
 frieze up every gable, as a moulding part of its own.
 
-**Maria Laach Abbey** (tools/archgen/maria_laach.py) is the building that tries all of this: six towers, every
+**Maria Laach Abbey** (code/tools/archgen/maria_laach.py) is the building that tries all of this: six towers, every
 one with a helm. Its parts:
 - the nave is the `basilica` component under groin vaults over oblong bays, with the Lombard band on its walls;
 - the transept fronts carry rising friezes, and the arms have apsidioles;
@@ -2137,7 +2141,7 @@ Over all 95 buildings, the full archcheck with the lintel check now reports 0 fi
 Two new composite parts. Like `ward`, each writes the engine's own parts and builds them under its name
 (`<part>/<sub>`), placed together.
 
-**The range** (`range`, arch/range.js) is a building one bay deep carried along a folding line. Examples are a
+**The range** (`range`, code/js/arch/range.js) is a building one bay deep carried along a folding line. Examples are a
 covered walk on a city wall, the arcaded corridors of a bastion, a palace's long gallery, and the watari-yagura
 of a Japanese castle.
 - `path` is its middle line. `width` is one number, or one per segment. `height` is the height of the walk, and
@@ -2170,7 +2174,7 @@ in a parapet), so lintelsOf no longer records one.
 - curvedRoof's `ring` closes a pent round its hole, with a soffit and an inner face against the wall above.
 - A pent is always curved (lo = hi = 1 by default), so `upturn` and `flare` lift its corners.
 
-**The tiered tower** (`tiered`, arch/tiered.js) stacks storeys `{ w, l, h }`, each set in from the one below. It
+**The tiered tower** (`tiered`, code/js/arch/tiered.js) stacks storeys `{ w, l, h }`, each set in from the one below. It
 is a Japanese keep, a yagura, a pagoda.
 - Each storey gets plastered walls with its windows, laid out by `every` and kept above the skirt below.
 - A pent skirt runs round the foot of every storey but the first. `roof: false` hides a storey's floor behind the
@@ -2273,13 +2277,14 @@ exactly one on the other, whatever their lengths: a torii's shimaki and the long
 - the shimaki and the kasagi, `beam`s on one curve.
 Its params are `span`, `height`, `r`, `over` and `sori`.
 
-**Fushimi Inari Taisha** (fushimi_inari.py, fushimi-inari.json):
-- the great torii on the approach;
-- the tower gate (rōmon), two `tiered` storeys under one roof with the passage through;
-- the worship hall and the main hall, one `tiered` storey each, the main hall under a long gable;
-- the senbon torii, two tunnels side by side. Each is one torii part placed a gate every 0.62 m along a path that
-  climbs in flights between level stretches, on every other tread on the flights: a few hundred gates in two parts.
-  They are 3 m tall, so that their nuki clear a climber's head on the steps.
+**Fushimi Inari Taisha** (fushimi_inari.py, fushimi-inari.json; built again on 2026-12-30 from its surveyed plan, OpenStreetMap, ODbL):
+- the frame is the shrine's own axis (+z west, the approach; +x south); `place(east, south)` brings a surveyed point into it;
+- the first and second torii, the tower gate (romon) between its corridors, the foxes (`components/inari-fox`, inari_fox.py);
+- the open stage (gehaiden), eleven steps, the worship hall with its cusped porch joined to the main hall, the halls and
+  small shrines beside them where they stand;
+- the path of large torii behind the halls, the SENBON TORII from the fork as two tunnels along their surveyed lines
+  (`climb`: whole steps shared out over the stretches; `gates`: a torii every so many metres, on the step it stands on), the okusha;
+- the levels are the stairs' counted steps and an estimate of the slope between (`land`): the terrain tiles see the tree tops.
 Its finish uses a new `shu-vermilion` palette: the torii and the halls' timber in shu, the kasagi capped in black.
 
 **The site lint and moats.** worldlint's check of a building's own ground (index.html lintPlaces) skips the ring of
@@ -2537,7 +2542,7 @@ The Parthenon, the Hephaestus and four new buildings are painted as the reconstr
 Koch-Brinkmann, the Acropolis Museum). The stone is left its own on the columns and walls. The colour is in the
 entablature, the pediments, the ceilings and the statues.
 
-**Temples** (tools/archgen/temples.py `temple`):
+**Temples** (code/tools/archgen/temples.py `temple`):
 - A gable roof's `rake` (assemble.js, lombard.js `rakeCorniceMesh`): the raking cornice up both slopes, the pediment's
   frame. It is a moulding of its own, "<roof> rake", so a finish paints it apart from the tympanum ("roof", surface wall).
 - The acroteria are `type: item` parts of items/ornaments/acroterion: a palmette over two volutes on a calyx,
@@ -2552,7 +2557,7 @@ entablature, the pediments, the ceilings and the statues.
 or `"chryselephantine"` (ivory flesh, gold hair and robe). See people/statuary.json `paint` and statues.js. The pediments'
 figures, the korai and the cult statues are painted. Athena Parthenos is gold and ivory.
 
-**The buildings** (tools/archgen/acropolis.py):
+**The buildings** (code/tools/archgen/acropolis.py):
 - **The Erechtheion.** An Ionic east porch of six columns and the cella with its doors and windows. The west wall has
   four engaged columns. The north porch is taller, with a coffered ceiling under its own gable. On the
   south are the six korai on their podium, painted, in contrapposto, the capitals on their heads carrying the flat roof.
@@ -2571,7 +2576,7 @@ figures, the korai and the cult statues are painted. Athena Parthenos is gold an
   Also on the rock: the old temple's foundations, the great altar, and the bronze Athena Promachos (scale 5) on her
   base, facing the gate. A ramp of steps climbs the west slope to the Propylaia.
 
-**A component's own finish** (arch/finish.js `withUses`, docs/patterns.md): the site's finish says `{use: "parthenon",
+**A component's own finish** (code/js/arch/finish.js `withUses`, docs/patterns.md): the site's finish says `{use: "parthenon",
 in: "parthenon"}`. That expands to the Parthenon's own rules, matched only inside that component ("parthenon/..."), with
 their heights and plan places moved by the placement and its stone last. So each building is painted once, and the
 site follows it. architecture.js expands the catalogue's finishes at load, and archMesh expands any finish passed to it
@@ -2592,7 +2597,7 @@ Left open:
 Every landmark was rendered and compared with the real building. The worst were the ones whose parts could only say one thing: one
 pinnacle for a whole skyline, one window for a whole tower, one front for every Gothic church. So the abstractions changed first.
 
-**`pinnacle` (arch/pinnacle.js).** One part per kind: `w` `h` `s`, `sides` (4 or 8), `gablets`, `crockets`, `figure`, `attendants`, and
+**`pinnacle` (code/js/arch/pinnacle.js).** One part per kind: `w` `h` `s`, `sides` (4 or 8), `gablets`, `crockets`, `figure`, `attendants`, and
 `pair` { d, axis, scale } for a mass carrying two. A `basilica` takes `pinnacleKinds` (sizes in shaft widths), given out by turns along the
 church; with none it keeps the old plain shaft and spire. Transept pinnacles are not converted yet.
 
@@ -2605,7 +2610,7 @@ inside both counts as inside neither, and support reports it floating.
 **`open-spire`.** A net of ribs, rings and tracery lozenges with the sky through it: `R` `rise`, `sides`, `rows`, `rib`, `bar`, `topR`, `crockets`,
 `finial`. It is a shell, so give it a core or a stair to stand round if something rides on top.
 
-**`gothic()` takes `front`** (tools/archgen/notre_dame.py): tier heights, portals, what stands in the middle tier of the wall and of the towers,
+**`gothic()` takes `front`** (code/tools/archgen/notre_dame.py): tier heights, portals, what stands in the middle tier of the wall and of the towers,
 open galleries, belfry lights, `towerOut` (towers standing out past the aisle walls), stepped buttresses, string courses, a gable. A church
 without it keeps the old front.
 
@@ -2639,7 +2644,7 @@ Left open:
 - Milan's transept aisles stand at the outer aisles' height (the real ones are higher), and its front has a fraction of the real ornament.
 - Notre-Dame's side portals have no door leaves. The Gallery of Kings was raised to 20.3 m, but no statues showed in the lab's renders, and why has not been looked into. (Both done: see "Closer looks" below.)
 - Schwerin is still a symmetrical pentagon, where the real castle is irregular with a crowd of turrets. It needs its own rebuild. (Rebuilt: see "Closer looks" below.)
-- Baked data under `dist/` and any pregenerated worlds may need regenerating to pick up the new sizes. Neither was checked, and neither was the game itself: all of this was seen in the lab.
+- Baked data under `local/dist/app/` and any pregenerated worlds may need regenerating to pick up the new sizes. Neither was checked, and neither was the game itself: all of this was seen in the lab.
 
 
 ## Four more landmarks: Forbidden City, St Mark's, Dome of the Rock, Eiffel Tower (2026-11-02)
@@ -2647,7 +2652,7 @@ Left open:
 Each has a generator in `tools/archgen/`, a JSON in `assets/architecture/`, a finish, an entry in its period's landmarks and one in `LANDMARKS`. Sizes are the
 published ones (Wikipedia's pages for each, and the figures their generators' headers name); no plan came from OSM this time, so positions are worked from sizes, not traced.
 
-New parts (arch/truss.js, arch/assemble.js, arch/build.js):
+New parts (code/js/arch/truss.js, code/js/arch/assemble.js, code/js/arch/build.js):
 
 **`bars`.** Square tubes between points: `lines` [[x0, y0, z0, x1, y1, z1], ...] or `paths` of points (`closed`), `w`, `h`, `caps`. A shell, kind "iron" unless the part says
 otherwise. At 12 triangles a bar (8 with `caps: false`) it is the cheap way to draw anything thin: rails, a cross, a balustrade's posts, dragon spouts, a horse.
@@ -2672,7 +2677,7 @@ Left open:
   crown. The mosaics are the library's own pictures, not the real scenes. The horses are bars, readable at a distance only. The Campanile's place is estimated, not surveyed.
 - Dome of the Rock: the tile is the library's pattern in a blue palette, not Suleiman's designs, and the platform is a clean plain tiled block, without the Haram's real shape.
 - Eiffel Tower: no stairs or lifts to walk; the floors cannot be reached on foot. Its first-floor buildings are simple boxes.
-- `pregen/` was not rerun: until it is, these four are built at startup rather than read from the cache.
+- `local/pregen/` was not rerun: until it is, these four are built at startup rather than read from the cache.
 
 ## Four landmarks for periods that had none: Pont du Gard, Abu Simbel, Tikal, Pisa (2026-11-02)
 
@@ -2681,7 +2686,7 @@ their period's `landmarks` (roman, egyptian, maya, medieval), with `?monument=po
 
 New parts, all generic:
 
-- **`lean` and `stretch` on any part** (`arch/assemble.js leaned`). `lean { deg, toward: [dx, dz], at: [x, y, z], shift: [x, y, z] }` tips the part's built
+- **`lean` and `stretch` on any part** (`code/js/arch/assemble.js leaned`). `lean { deg, toward: [dx, dz], at: [x, y, z], shift: [x, y, z] }` tips the part's built
   geometry about `at`, then moves it by `shift`; `stretch: [sx, sy, sz]` scales it. Either one bakes the part to a single instance at the origin, its
   triangles already in place, so walls, floors and the support check read the leaning surfaces. It drops `face`, `count`, `bayWidth`, `lintels` and
   `edges`, so the finish can't address a leaned part's bays. Pisa's tower is all `lean`, one angle a storey; the Duomo's oval dome is a `stretch`.
@@ -2706,7 +2711,7 @@ What each is built from:
   curve is real, the per-storey angles are chosen to reach that offset); ground storey of 15 blind arches, six galleries of 30, belfry of 12 (belfry
   sizes unsourced). Duomo: about 100m long, front 35.4 x 34.2m, transept about 72m, four loggia tiers, three doors. It reads as three aisles, not five.
 
-Triangles (`build/archcheck.py`, statues not included): Pont du Gard 5,936, Abu Simbel 2,326, Tikal 6,858, Pisa 88,637 (tower alone about 44k).
+Triangles (`test/archcheck.py`, statues not included): Pont du Gard 5,936, Abu Simbel 2,326, Tikal 6,858, Pisa 88,637 (tower alone about 44k).
 
 Left open:
 
@@ -2747,7 +2752,7 @@ New in the engine: `court` `depths` (per face), `roof: false`, `surroundCourt: f
 own ground, on grown maps: `moat.y`, read by `waterY` and `mapWater`). Without `surface` a moat fills only where its carved bed falls below the world's one level, so **any other moat on a site
 higher than about 2 m stays dry**; that was seen at Kinkaku-ji. Schwerin, Caerphilly, Moritzburg and the Zwinger were then shot in the game (seed 3, grown map) and all four have water in their rings.
 
-Triangles (`build/archcheck.py`, before and after): Schwerin 56,323 to 111,117; Versailles 152,976 to 267,376; Notre-Dame 81,780 to 84,336; Ulm about 78.8k to 84,775; St Basil 45,572 to 47,604; Imam Mosque 37,704 to 41,050; Kinkaku-ji 19,444 to 21,520. The check finds nothing on any of these; its only findings are the 46 on the Acropolis, Erechtheion and Propylaia, left alone.
+Triangles (`test/archcheck.py`, before and after): Schwerin 56,323 to 111,117; Versailles 152,976 to 267,376; Notre-Dame 81,780 to 84,336; Ulm about 78.8k to 84,775; St Basil 45,572 to 47,604; Imam Mosque 37,704 to 41,050; Kinkaku-ji 19,444 to 21,520. The check finds nothing on any of these; its only findings are the 46 on the Acropolis, Erechtheion and Propylaia, left alone.
 
 Left open:
 
@@ -2763,7 +2768,7 @@ Left open:
 
 Every key in `periods.json` `landmarks` (56) has had lab renders with finishes: six views at the least, from the front or back low down, three-quarter and near. That is what was seen, and no more: nearly all of it in the lab, compared with memory of the buildings and not with photographs (none were fetched in this pass); near views that land inside a building or against a blank wall show little; interiors were not walked. In the game, only Kinkaku-ji, Abu Simbel, Versailles before its trim, the moats above and an earlier Summer Palace hill, not the final one. Most held up. These were changed:
 
-- **Giza.** The Great Sphinx (a stack of the rock's own beds, drawn in as they rise; the small head and nemes, the forepaws) at the pyramids' quarter scale, the Sphinx Temple before it, Khafre's Valley Temple in granite, his causeway and mortuary temple. `tools/archgen/giza_sphinx.py` adds them to the otherwise hand-written `giza.json`.
+- **Giza.** The Great Sphinx (a stack of the rock's own beds, drawn in as they rise; the small head and nemes, the forepaws) at the pyramids' quarter scale, the Sphinx Temple before it, Khafre's Valley Temple in granite, his causeway and mortuary temple. `code/tools/archgen/giza_sphinx.py` adds them to the otherwise hand-written `giza.json`.
 - **Fushimi Inari.** The senbon torii stood on bare grey plinths in a flat yard. They now climb a green hillside, terraces either side of their level stretches, with the foot of Mount Inari behind.
 - **Summer Palace.** Longevity Hill had no hill: the tower's terrace and the summit were a grey cube on a lawn. (Reworked below: one smooth hill, and the lake as real water.)
 - **Karlskirche.** The giant columns' relief band stood out so far it read as a stair round a screw: it is a low relief now, half as many pieces. The dome gained its eight ribs, and the drum slim pilasters between its windows.
@@ -2774,13 +2779,13 @@ Every key in `periods.json` `landmarks` (56) has had lab renders with finishes: 
 - **St Mark's.** The decks and pier heads round the domes were bare default stone among the lead: leaded now. **Sacré-Coeur:** its flat roofs white, not sand. **Cologne:** the stone seen through the towers' lancets dark, not pale. **Pont du Gard:** scrub on the valley sides' beds of rock.
 - **Moss (archmat.js `BARE_OF_MOSS`).** It no longer grows on sheet metal, gold leaf, glazed tile, or the palettes lead and copper (a flag by the finish's pattern and palette, not a shader guess). Seen on the Pantheon's roof, clean, and on Schwerin's slate, still mossy.
 - **Rain streaks (archmat.js `finishShade`).** They covered every wall in fine parallel lines, so plain plaster read as planks (Moritzburg, Melk, Himeji and others). Wider and in patches now, as their comment always said.
-- **Versailles** drew 1.86M triangles in frame with it in view against 0.86M looking away (a frame's budget 116% against 56%, the rest of that being the town and the woods). About 105k of its own were roofline balustrades 18 m up: one baluster a metre instead of two, except on the corps, leaves them about 60k and the building at 219,496 from 267,376 (`build/archcheck.py`), 47,880 saved. The game's frame cost was not measured again.
+- **Versailles** drew 1.86M triangles in frame with it in view against 0.86M looking away (a frame's budget 116% against 56%, the rest of that being the town and the woods). About 105k of its own were roofline balustrades 18 m up: one baluster a metre instead of two, except on the corps, leaves them about 60k and the building at 219,496 from 267,376 (`test/archcheck.py`), 47,880 saved. The game's frame cost was not measured again.
 
-`build/archcheck.py --all` after all this: 121 buildings, 3,935,228 triangles, findings only on the Acropolis, Erechtheion and Propylaia (the same 46).
+`test/archcheck.py --all` after all this: 121 buildings, 3,935,228 triangles, findings only on the Acropolis, Erechtheion and Propylaia (the same 46).
 
 ## Closing the open list, and a check against sources (2026-11-02)
 
-**`loft`** (arch/assemble.js): a smooth carved mass skinned through `sections` along `axis`, each a superellipse `{s, u, v, a, a2, b, b2, n}`, on a Catmull-Rom curve, `smooth` rings to a span. `half` skins only the upper half, standing on the ground. `hill` with `half` makes that half a bell, flat at foot and crown, because a superellipse's foot stands up like a wall. It returns kind `prism`.
+**`loft`** (code/js/arch/assemble.js): a smooth carved mass skinned through `sections` along `axis`, each a superellipse `{s, u, v, a, a2, b, b2, n}`, on a Catmull-Rom curve, `smooth` rings to a span. `half` skins only the upper half, standing on the ground. `hill` with `half` makes that half a bell, flat at foot and crown, because a superellipse's foot stands up like a wall. It returns kind `prism`.
 
 **`drum-dome` attic.** `attic: "yes"` with `atticH`, built by name (`attic`, `attic piers`): a second windowed storey of the drum over the peristyle's deck, the dome on it. `entH` is the peristyle's entablature and deck. Used by St Isaac's, the Berliner Dom and St Paul's, whose old attic was a window row high up a single drum.
 
@@ -2801,7 +2806,7 @@ In the game, seen once each (a camera on the building, one seed, default weather
 - No clear difference at this level: **Milan, Florence, Cologne, Taj Mahal, Parthenon, Colosseum, Himeji, St Basil**. **Pisa**: only the tower was compared, the page's lead images have no view of the cathedral.
 - The Parthenon and Giza are shown restored and the photographs show them as they are now, so colour there was not compared.
 
-`build/archcheck.py --all` after all this: 121 buildings, 3,949,586 triangles, findings only on the Acropolis, Erechtheion and Propylaia (the same 46).
+`test/archcheck.py --all` after all this: 121 buildings, 3,949,586 triangles, findings only on the Acropolis, Erechtheion and Propylaia (the same 46).
 
 Left open then: Dendera's Hathor capitals without faces, Kunming Lake a rectangle. Both done below.
 
@@ -2813,7 +2818,7 @@ Left open then: Dendera's Hathor capitals without faces, Kunming Lake a rectangl
 - **Statues inside the rock.** The depth test spares pixels, not the vertex work. A statue marker may now carry `seen`: rectangles `[x0, x1, z0, z1]` about the statue where the eye must be for it to be drawn at all (statues.js `statuesSeen`, called each frame before the statue herd updates). Abu Simbel's Osiris pillars and sanctuary gods are seen from inside the rock or on the axis in front of the door only.
 Result from the same spot: 17.9 ms toward (from 28.5), 24 ms close up (from 80); the HUD there read 143% with GPU 15.9 (was 220%, GPU 24.4). The colossi still cost about 12 ms on this machine when they fill a third of the screen: what's left is the stone shading itself.
 
-**Hathor capitals** (arch/assemble.js, the `hathoric` order): each capital block now has her face on all four sides, one side built and instanced round. A low oval boss for the face with a nose on it and a cow's ears over the wig (`<colonnade> hathor faces`), the wig's lappets with curled ends and its band over the brow (`hathor wigs`), the eyes, brows and mouth as blocks (`hathor features`) for the finish to paint dark. Dendera's finish paints the wig blue. Sized in the column's radius, so the roof kiosk's small columns have them too.
+**Hathor capitals** (code/js/arch/assemble.js, the `hathoric` order): each capital block now has her face on all four sides, one side built and instanced round. A low oval boss for the face with a nose on it and a cow's ears over the wig (`<colonnade> hathor faces`), the wig's lappets with curled ends and its band over the brow (`hathor wigs`), the eyes, brows and mouth as blocks (`hathor features`) for the finish to paint dark. Dendera's finish paints the wig blue. Sized in the column's radius, so the roof kiosk's small columns have them too.
 
 **Pool shores** (ground.js `moatSD`): a `pool` moat may have `shore`, a closed polygon about its middle inside its rectangle. Every question of whether a point is in a moat's water now goes through `moatSD` (ground.js's carving and water level, the water sheet, the wanderers' ground and the site checks in index.html). It returns the rectangle's distance outside the rectangle and the polygon's signed distance inside it. Kunming Lake uses it.
 
@@ -2827,7 +2832,7 @@ Result from the same spot: 17.9 ms toward (from 28.5), 24 ms close up (from 80);
 ## Doors in the doorways (2026-11-02)
 
 A definition says where its walls are cut, not what hangs in the cuts, and a cathedral's west portal is an arch like its arcade's: so most landmarks had doorways and no doors. Now **`assets/doors/<definition>.json`** says which doorways have doors and what doors (architecture.js `doorsOf`, read after `lifeOf`; the Doors category in `assets/index.json`). An entry is one of:
-- `{ part, near?, below?, flip?, set?, style, ... }`: the doorways a part's walls cut (arch/build.js `extrude` now records every opening with no sill as `geometry.doorways`; `lifeOf` carries them into the site's frame as `L.doorways`), all of them or the one nearest each `near` point (the definition's frame), only those lower than `below` (a tower's door, not the belfry opening over it at the same spot). The door hangs at the inner face (the face nearer the building's middle; `flip` the other) and swings inward.
+- `{ part, near?, below?, flip?, set?, style, ... }`: the doorways a part's walls cut (code/js/arch/build.js `extrude` now records every opening with no sill as `geometry.doorways`; `lifeOf` carries them into the site's frame as `L.doorways`), all of them or the one nearest each `near` point (the definition's frame), only those lower than `below` (a tower's door, not the belfry opening over it at the same spot). The door hangs at the inner face (the face nearer the building's middle; `flip` the other) and swings inward.
 - `{ at: [x, y, z, yaw], w, h, ... }`: a doorway the walls do not cut (Notre-Dame's west portals stand between piers; its old fixed `door leaves` parts are gone from the generator).
 - `{ markers: true, near?, ... }`: restyles the definition's own door markers (Versailles, Caerphilly).
 
@@ -2839,7 +2844,7 @@ A definition says where its walls are cut, not what hangs in the cuts, and a cat
 
 **Where there are none, on purpose**: Giza, Tikal, Chichen Itza, Angkor, Borobudur, Kandariya, the Colosseum, the Pont du Gard, the Eiffel Tower, Abu Simbel; arcades, cloisters, porch arches, the Kronentor, the Long Corridor, the Rōmon and the haiden stand open. St Mark's west doors and the Taihe Dian's door bays had been glazed by their wall's `glass: true` (an opening with no sill takes it too, assemble.js `glazed`); they now say `glass: false` (and their generators).
 
-Checked: every entry of the 46 door files finds its doorway (no warnings); each building's doors photographed from outside; in the game, the Notre-Dame wicket, Kinkaku-ji's sliding doors and a Forbidden City four-leaf door each show their prompt, block shut and pass open, the great leaves beside the wicket still block. Building geometry changed (arch/build.js, architecture.js), so the pregen caches are stale until `build/pregen.py` runs again.
+Checked: every entry of the 46 door files finds its doorway (no warnings); each building's doors photographed from outside; in the game, the Notre-Dame wicket, Kinkaku-ji's sliding doors and a Forbidden City four-leaf door each show their prompt, block shut and pass open, the great leaves beside the wicket still block. Building geometry changed (code/js/arch/build.js, architecture.js), so the pregen caches are stale until `code/build/pregen.py` runs again.
 
 In the asset manager (assets.html) every building now shows its doors shut, built by `doorGroup` (doors.js) from the same records the game uses. `doorsOf` takes the doors file and styles as the editor has them, so an unsaved edit shows at once. A doors file (Buildings › Doors) opens on its building. `doors/styles` lays out one door of each style in rows of nine, seen square on.
 
@@ -2867,7 +2872,7 @@ and `spire=` (octagon, gables, pinnacles and open spire in one); `shapes.py` gai
 `domed-hall` was folded into it. All are in index.json's Architecture components.
 
 **L0, new or extended (additive; buildings that don't set the new keys build as before):**
-- `sweep` (arch/sweep.js): a profile swept along a curve (Park Guell's serpentine bench, its pavilions' lobed roofs).
+- `sweep` (code/js/arch/sweep.js): a profile swept along a curve (Park Guell's serpentine bench, its pavilions' lobed roofs).
   (`sharp: true`, 2026-12-22: the path kept as its polyline, every point a mitred corner -- the Pharos's battered square
   shell, plumb inside, and its ramp wound round the square core with level landings at the corners.)
 - `column.twist` (build.js `twistedShaft`): rope and Solomonic shafts, rings by detail level, capped at 240. `court.arcade` places its own buttresses and
@@ -2879,7 +2884,7 @@ and `spire=` (octagon, gables, pinnacles and open spire in one); `shapes.py` gai
   ornaments on the ridge's ends or a pyramid's apex (`top.ridgeEnds`, components).
 - A flight's `railing: false` is now passed through (only a literal false).
 - `site.moat.pool` with `islands` (ground.js): rings of land inside the shore (Byodo-in on its island in the Aji pond).
-- A `shards` layer kind for patterns (ornament/shards.js, docs/patterns.md): trencadis, crazy paving, field-stone rubble.
+- A `shards` layer kind for patterns (code/js/patterns/ornament/shards.js, docs/patterns.md): trencadis, crazy paving, field-stone rubble.
 
 **Surfaces:** patterns `stone/ashlar two stones` (limestone with scattered greensand), `stone/pebbles`, `stone/almasik`, `stone/manueline band`,
 `manueline relief`, `manueline candelabra`, `stone/field rubble`, `stone/candi reliefs`, `prambanan motif`, `candi niches`, `timber/renji` (slats),
@@ -2909,7 +2914,7 @@ Left open:
   stand on the real hill now.)
 - Prambanan: the gods are limestone (statue stones are shader ids). The upper tiers carry a simpler moulding. The perwara are coarse by design.
   `borobudur.py`'s `square_outline` cuts each corner on the diagonal; Prambanan doesn't share it, and it isn't fixed.
-- `pregen/` was not rerun.
+- `local/pregen/` was not rerun.
 
 ## Six more landmarks and the Parliament rebuilt: Drachenburg, US Capitol, Fulda, Frauenkirche Munich, St Peter's, Albrechtsburg (2026-11-03)
 
@@ -2962,7 +2967,7 @@ Left open:
 - Drachenburg: the hill is a flat-topped mound, not the wooded Drachenfels slope; the south towers rise from the terrace instead of corbelling out;
   `stepped_gable` is copied from schwerin.py (importing it would regenerate Schwerin: it lacks a `__main__` guard).
 - DRACHENBURG, its interior and its garden (2026-11-03, user report: untextured spots, no stair from the garden, no
-  inside, no stags, lawns askew). `tools/archgen/drachenburg.py`:
+  inside, no stags, lawns askew). `code/tools/archgen/drachenburg.py`:
   - THE WHITE SPOTS were the open porches' walls dressed as rooms: the loggia, the south porch, the portico and the
     gatehouse were blocks with an interior, so every wall facing into them -- the arches' reveals, the house's own
     wall behind -- took the interior's white plaster. historicism.py `block(..., interior=False)`: an open porch, no
@@ -2971,7 +2976,7 @@ Left open:
   - THE VENUSTERRASSE: the terrace's south end is a garden 1.5 m LOWER (GL 3.5, the hill's top 3.4 under it), the
     terrace polygon cut square to the garden's own walls (OSM's: turned ~10 degrees from the castle's axis; `gu`, `gv`).
     The FREITREPPE (9 steps, 3.4 m wide) climbs from it to the terrace on the garden's middle line; the two GILT STAGS
-    (components/standing-stag, tools/archgen/stag.py: lofts -- body, neck, head, ears, legs, antlers with brow, trez
+    (components/standing-stag, code/tools/archgen/stag.py: lofts -- body, neck, head, ears, legs, antlers with brow, trez
     and crown tines) stand on pedestals either side of it; the FOUNTAIN in the middle -- an octagonal basin (as on the
     1887 plan), a column in it carrying a white robed figure (Venus once; replaced in the 1930s); four lawns in gravel
     and a round tiered flower bed ("Tortenbeet") in each, all square to the garden's walls; a gap in its back wall to
@@ -3010,7 +3015,7 @@ Left open:
     strips beside it already were. A straight map is linear in x and comes back to the bit, so flat walls are untouched;
     the face's top and bottom edges keep the map's points, which the parts above and below share. What is left is the
     reveal's own warp (outer and inner chords differ in width: ~2 degrees in a soffit).
-- BURG HOHENZOLLERN (2026-11-04; new, tools/archgen/hohenzollern.py writes hohenzollern.json, its finish and doors;
+- BURG HOHENZOLLERN (2026-11-04; new, code/tools/archgen/hohenzollern.py writes hohenzollern.json, its finish and doors;
   key hohenzollern, period industrial). The plan is OpenStreetMap's (ways 93612350 the bastion ring, 296628895/-898/-900
   the main building, 282888746/-748/296628901/282888749/296628896 the Markgrafen-, Kaiser-, Bischofs-, Wart- and
   Michaelsturm, 282888752 the Christuskapelle, 282887645 St Michael's, 275154208/-209 Adler- and Torturm, 54228 the
@@ -3054,7 +3059,7 @@ Left open:
   the photographs' muted buff, not the "grey-white" of the descriptions. Not built: the cellars and casemates, the
   treasury's vault, the Wartturm's exact position (~4 m east of OSM's, clear of the court front), the rooms' real
   divisions on the upper floor.
-- BIBLIOTHECA AUREA (2026-11-04; NEW ORIGINAL design, tools/archgen/aurea.py writes aurea.json, its finish and doors;
+- BIBLIOTHECA AUREA (2026-11-04; NEW ORIGINAL design, code/tools/archgen/aurea.py writes aurea.json, its finish and doors;
   key aurea, period industrial; the docstring is the design document). The library and observatory of a learned academy,
   Palladian/neoclassical, on a terraced hill: a water parterre and canal, the cascade stair between twin flights, the
   Court of the Muses (Ionic colonnades with the nine Muses and nine philosophers, the fountain of Urania with a gilt
@@ -3068,7 +3073,7 @@ Left open:
   (Fibonacci, so ~phi), front 144 = 2 x 72, storeys 5.4, the rotunda's cylinder as high as wide, columns 10 D. Additive
   library bits: palettes aurea-honey / aurea-books / aurea-globe, timber.json pattern "books" (leather spines on
   walnut shelves, gilt bands).
-- CHATEAU DE CHENONCEAU (2026-11-04; new, tools/archgen/chenonceau.py writes chenonceau.json, its finish and doors;
+- CHATEAU DE CHENONCEAU (2026-11-04; new, code/tools/archgen/chenonceau.py writes chenonceau.json, its finish and doors;
   key chenonceau, period medieval). The plan from OSM (the logis 304289430 and its parts, the chapel/library 304292286,
   the corner turrets 304289418/421/432/434, the gallery on the bridge 222468703 / 304289408 and its pier cutwaters
   222468979 ..., the Tour des Marques 222468693, the forecourt island 119209245, the river 363823721, Diane's canal
@@ -3100,7 +3105,7 @@ Left open:
   hedges round every lawn (a `bars` part), yew cones at the lawns' sharp corners, box balls round the fountains,
   lawn strips and a double row of clipped limes (column trunks, loft crowns) on the forecourt. New palettes tuffeau,
   chenonceau-slate and loire-gravel (added, none changed). No engine change.
-- NOTRE-DAME DE LA GARDE (2026-11-04; new, tools/archgen/notre_dame_garde.py writes notre-dame-garde.json, its finish
+- NOTRE-DAME DE LA GARDE (2026-11-04; new, code/tools/archgen/notre_dame_garde.py writes notre-dame-garde.json, its finish
   and doors; key notredamegarde, period industrial). Espérandieu's Romanesque-Byzantine basilica (1853-64) on the fort
   of the Garde, from fr/en Wikipedia (fr.wikipedia.org/wiki/Basilique_Notre-Dame-de-la-Garde,
   en.wikipedia.org/wiki/Notre-Dame_de_la_Garde) and OSM (the church way 69137913, height 13; its building:parts 1324841042
@@ -3123,7 +3128,7 @@ Left open:
   turret to the belvedere. New stone patterns "striped courses" (white Calissanne / green Golfolina) and "striped
   marble" (Carrara / La Celle red) with palettes garde-stripes, garde-marble, garde-vine -- added, none changed. No
   engine change. About 67k triangles.
-- ALEXANDER NEVSKY CATHEDRAL, Sofia (NEW 2026-11-04; tools/archgen/alexander_nevsky.py writes alexander-nevsky.json, its
+- ALEXANDER NEVSKY CATHEDRAL, Sofia (NEW 2026-11-04; code/tools/archgen/alexander_nevsky.py writes alexander-nevsky.json, its
   finish and doors; key alexandernevsky). Pomerantsev's neo-Byzantine cathedral (1882 / 1904-12) on its real plan: OSM way
   155447771 (73.5 x 52.2 m, read in the building's own frame, turned 10 degrees), en/bg Wikipedia (dome 45 m, bell tower
   50.5 + 2.5 m cross, 1.4 m granite plinth, the five-aisled cross-domed plan, the three iconostases, the 2.5 t chandelier),
@@ -3150,7 +3155,7 @@ Left open:
   dotted walls above, muted ochre painted vaults, arches and pendentives, the Deesis in the arm semidomes and the Virgin
   in the apse (their own registers, not the piers' pattern), the Pantocrator in the dome. archAccess: the floor and all galleries and the choir reached (gallery level
   456 of 521 m2; the rest is cornice tops). No engine or shared-library change. About 49k triangles at detail 4.
-- THE BELVEDERE, Vienna (2026-11-04; new, tools/archgen/belvedere.py writes belvedere.json, its finish and doors; key
+- THE BELVEDERE, Vienna (2026-11-04; new, code/tools/archgen/belvedere.py writes belvedere.json, its finish and doors; key
   belvedere, period industrial). Hildebrandt's Upper Belvedere for Prince Eugene (1717-23) on OSM's plan (way 5887599 and
   its building:parts 807860296-311, the pool 5887597, the cascade 98116794), turned so the palace runs along x, the pool
   south (+z), the garden north. Every block is ONE `enclosure` on its OSM outline with its own storeys (a `block()` helper:
@@ -3175,14 +3180,14 @@ Left open:
   bel etage in enfilade (damask, parquet, furnished: audience room, bedchamber, cabinet, the wings' picture gallery); the
   CHAPEL in the south-east pavilion (rose marbling, retable with the altarpiece, painted cupola, pews); spiral stairs to
   the top storeys. The garden (compressed: the site is ~123 x 252 m): the terrace with its flights, the new
-  `components/sphinx` (tools/archgen/sphinx.py) on the stair cheeks and at the cascade, the upper parterre (lawn panels
+  `components/sphinx` (code/tools/archgen/sphinx.py) on the stair cheeks and at the cascade, the upper parterre (lawn panels
   with box broderie and yew cones, vases, side allees between tall hedges, two round fountains), the upper cascade falling
   in steps into the lower basin's SUNKEN COURT (3.6 m deep, `site.dig`), its balustraded rim the garden's end and lookout;
-  the Lower Belvedere is left out. archAccess: nothing unreached (bel etage 1702 m2 reached, top storeys 770 of 786).
+  the Lower Belvedere was left out (added 2026-12-31, below). archAccess: nothing unreached (bel etage 1702 m2 reached, top storeys 770 of 786).
   The bel etage's doors onto the links' terraces are French doors (doors/styles.json `french`, glazed, the windows' width
   and segmental pediment): a doors entry may now say `above` a height (architecture.js doorsOf, additive: the upper
   storey's door, not the one under it). About 190k triangles at detail 4.
-- YUNDING TEMPLE, "Cloud-summit Temple" (2026-11-04; NEW ORIGINAL design, tools/archgen/yunding.py writes yunding.json,
+- YUNDING TEMPLE, "Cloud-summit Temple" (2026-11-04; NEW ORIGINAL design, code/tools/archgen/yunding.py writes yunding.json,
   its finish and doors; key yunding, period chinese; the docstring is the design document). A Chan monastery climbing
   the cove of a hill in three granite terraces -- a mountain monastery, not a flat palace: one axis climbs 108 steps
   (4 flights of 27 with three landings and lanterns) from a forecourt with a three-bay pailou and a pair of guardian
@@ -3202,7 +3207,7 @@ Left open:
   (wardrobe, chinese) in the new garment clothes/kasaya (the himation's cut ending at the waist: the himation to the
   calves stood a pleated box off the hanging left arm of a seated figure); index: items/hair/ushnisha was missing
   (every Buddha statue threw in the game).
-- EL PILAR REWORKED (2026-11-03; tools/archgen/el_pilar.py rewritten, writes el-pilar.json, its finish and doors; new
+- EL PILAR REWORKED (2026-11-03; code/tools/archgen/el_pilar.py rewritten, writes el-pilar.json, its finish and doors; new
   palettes el-pilar-white, pilar-glaze-grey, pilar-tile, pilar-brick, alabaster, pilar-fresco, pilar-jasper -- added,
   none changed). The plan from OSM (relation 1352311, its building:part ways for the domes and towers) and the Commons
   plans of the church and the Santa Capilla: a 131 x 69 m brick HALL CHURCH on the Ebro, three naves of one height on
@@ -3224,7 +3229,7 @@ Left open:
   chapels are stuccoed by a `within`/`below` rule (no chapel interior reaches them). The `baroque-tower` component the
   old generator wrote is no longer used (left in place). Not modelled: the humilladero, the stone cladding of the plaza
   front (brick here with stone dressings), the real mirador's height.
-- MAINZ CATHEDRAL REWORKED (2026-11-03; tools/archgen/mainz.py rewritten, writes mainz.json, its finish and doors and,
+- MAINZ CATHEDRAL REWORKED (2026-11-03; code/tools/archgen/mainz.py rewritten, writes mainz.json, its finish and doors and,
   unchanged, components/round-stair-tower.json; new palettes mainz, mainz-paint, mainz-vault -- added, none changed).
   The plan is OpenStreetMap's (way 155551498 and its building:parts; the cloister, Gotthardkapelle, sacristy and the
   two Domhaeuser as their own ways), turned 12.7 degrees onto the nave's axis (+z west, +x south), checked against the
@@ -3251,7 +3256,7 @@ Left open:
   turret detail; the plan is symmetric about the axis (OSM's flanks differ by up to a metre).
   assets/index.json now lists components/equestrian: it was missing, so in game a definition using it (St Martin here,
   Sacre-Coeur's statues) failed with "component is not loaded" -- the lab's loadUses fetched it, hiding that.
-- ST PAUL'S CATHEDRAL REWORKED (2026-11-03; tools/archgen/st_pauls.py rewritten, writes st-pauls.json and its finish;
+- ST PAUL'S CATHEDRAL REWORKED (2026-11-03; code/tools/archgen/st_pauls.py rewritten, writes st-pauls.json and its finish;
   new palette thornhill-grisaille -- added, none changed; no engine change). The old model was a `drum-dome` and a
   `portico` on a box-ish cross with nothing walkable above the floor. The plan now is OpenStreetMap's (way 369161987,
   turned onto the church's axis: dome centre at the origin, west front +z, north -x) with the inside from Remi Parr's
@@ -3281,7 +3286,7 @@ Left open:
   palette), black-and-white marble floors with a compass under the dome. Not modelled: the Golden Gallery is not walked
   (no stair inside the brick cone), the Library and Trophy Room, the transepts' steps are straight flights (the real
   ones fan round the half rounds), the upper order is Corinthian (Composite in the real one).
-- GRAND PALACE, BANGKOK (2026-11-03, NEW: tools/archgen/grand_palace.py on the new Thai library tools/archgen/thai.py;
+- GRAND PALACE, BANGKOK (2026-11-03, NEW: code/tools/archgen/grand_palace.py on the new Thai library code/tools/archgen/thai.py;
   writes assets/architecture/grand-palace.json, assets/finishes/grand-palace.json, assets/doors/grand-palace.json and the
   eleven components thai-gable, thai-hall, thai-cross, thai-roof, thai-spire, chedi, prang, thai-wall, thai-gate,
   yaksha, seated-buddha). The plan comes from OpenStreetMap (way 23482754 the palace wall, relation 10124 the cloister,
@@ -3313,7 +3318,7 @@ Left open:
   - Every hall is walked inside (archAccess: 6 small regions unreached, 135 m^2, ledges of chedis, a platform course
     and a strip of the wall's plinth under a range's eaves). 3075 parts, ~432k triangles (382k before the outer
     court's buildings had windows and courts; merlons now 2.6 m apart, the bai raka's fins 4 a side) -- heavy.
-- STIFT MELK REBUILT (2026-11-03, tools/archgen/melk.py, which now writes its finish and assets/doors/melk.json too): the
+- STIFT MELK REBUILT (2026-11-03, code/tools/archgen/melk.py, which now writes its finish and assets/doors/melk.json too): the
   old model was one court block, a church and a curved terrace. Now on OpenStreetMap's plan (way 41656763 the abbey,
   303398928 the church, the building:parts 827142334..827142370, the courts' ways), turned so the axis (7.1 degrees off
   east) is x, z south, the dome's centre the origin; dimensions from de.wikipedia "Stift Melk" (320 m axis, Praelatenhof
@@ -3346,7 +3351,7 @@ Left open:
     (roman_baroque.fountain) in the Praelatenhof. archAccess: every court, storey, the halls, the Library gallery, the
     Emporen, the Altane walk and the bastions reached; unreached only the fountain's basin and the towers' ledges.
     Not built: the towers' and the outer ranges' upper floors, the rock and the town below (the site is a flat base).
-- ST ISAAC'S REBUILT (2026-11-03, tools/archgen/st_isaacs.py, which now writes its finish too): the old model was a
+- ST ISAAC'S REBUILT (2026-11-03, code/tools/archgen/st_isaacs.py, which now writes its finish too): the old model was a
   60 x 76 m box with four identical porticoes and round colonnaded drums for belfries. Now from the ground plan
   (Commons "File:Plan of St. Isaac's cathedral.png", scaled to Wikipedia's 111.3 x 97.6 m over the steps; OSM relation
   3229838 for proportions and orientation; the Commons cross-section and south-front photographs for heights). Frame: +z
@@ -3380,7 +3385,7 @@ Left open:
     body's face, not into it.
   - NOT BUILT: the portico ceilings' coffers, the inner galleries, the crypt; the iconostasis' icons are a repeated
     mosaic, the dome's Bryullov painting a caisson pattern; the drum's columns stand on the walk with no pedestals.
-- SACRE-COEUR REBUILT (2026-11-03, tools/archgen/sacre_coeur.py, which now writes its finish; new tools/archgen/horse.py ->
+- SACRE-COEUR REBUILT (2026-11-03, code/tools/archgen/sacre_coeur.py, which now writes its finish; new code/tools/archgen/horse.py ->
   components/equestrian.json). The old model was a 120-line Greek cross of guessed sizes. Now from OSM (way 23762981 and
   its building:parts: the arms' eaves 24 m and ridges 33 m, the corner drums 33 m, small domes 46 m, the porch's statue
   piers 13 m, the campanile), Wikipedia (en/fr: 85 x 35 m, the dome ~83 m, the campanile 84 m, the apse mosaic 475 m2) and
@@ -3411,7 +3416,7 @@ Left open:
   - NOT BUILT: the dome's double shell and the stair between them, the real climb's route (the turrets are a plausible
     one), the aisle roofs as walks, the mosaic's own figures, the organ, the Joan/Louis statues' real poses (both ride
     with a raised sword).
-- QASR AL-NUR, "Palace of Light" (2026-11-04, ORIGINAL; tools/archgen/qasr_al_nur.py -- its docstring is the design
+- QASR AL-NUR, "Palace of Light" (2026-11-04, ORIGINAL; code/tools/archgen/qasr_al_nur.py -- its docstring is the design
   document; writes architecture/, finishes/ and doors/qasr-al-nur.json; new palette `persian-buff` in
   patterns/palettes.json). A Persian/Moorish garden palace on one 245 m axis, organised by water and light, on a 1.2 m
   platform; module the bay B = 4.5 m (courts 7x12, 7x7 and 14x14 bays), storeys 5.6 + 4.6, iwans ~1:2, pishtaq frames
@@ -3457,10 +3462,10 @@ Left open:
 - Parliament: no hip/ridge finish selector for lead ridges; 8 courts, not 10. (The LIONS are there now: a pair of
   `components/couchant-lion` on plinths either side of the main stair's foot, facing Kossuth Square -- a stone lion lying
   with its head up and its forepaws out, carved in lofts as the Sphinx is: body, folded haunches, forelegs, the mane's ruff
-  down over the chest, head and short muzzle, the tail round the flank; `S` its length, `plinthH`; tools/archgen/lion.py.
+  down over the chest, head and short muzzle, the tail round the flank; `S` its length, `plinthH`; code/tools/archgen/lion.py.
   The statues are people only, so a lion is architecture, not statuary.)
-- `pregen/` was not rerun.
-- ZWINGER REBUILT (2026-11-03, tools/archgen/zwinger.py): the plan is OpenStreetMap's (ways 192745237 Langgalerie,
+- `local/pregen/` was not rerun.
+- ZWINGER REBUILT (2026-11-03, code/tools/archgen/zwinger.py): the plan is OpenStreetMap's (ways 192745237 Langgalerie,
   192745235 Kronentor, 23039959 Wallpavillon, 192745254 Glockenspielpavillon, 23039960 / 192745244 / 23039962 / 192745236
   the corner pavilions, 3278037 / 192749266 / 243012354 the Bogengalerien, 3278006 Sempergalerie, 148734764 Nymphenbad,
   242553936 Zwingergraben) turned into the model frame and made symmetric, checked against the 1755 plans on Commons
@@ -3491,7 +3496,7 @@ Left open:
   - NOT BUILT: the Polish crown's eagles are pinnacles, the crown a small gilt onion tower; Permoser's sculpture is
     statue markers only (no herms, no cartouches); the perrons are straight flights; the annexes behind the corner
     pavilions are plain blocks; the Nymphenbad's grotto niches and the Semper passage's coffering are plain.
-- SCHLOSS MORITZBURG REBUILT (2026-11-03, tools/archgen/moritzburg.py, which now writes its finish too; the old model
+- SCHLOSS MORITZBURG REBUILT (2026-11-03, code/tools/archgen/moritzburg.py, which now writes its finish too; the old model
   was a `court` with domed-tower components on a rectangle): the plan is OpenStreetMap's turned into the castle's own
   frame (+x east, +z south = the causeway, origin the middle of the four towers; relations 20405783 castle, 20408145
   terrace, 124276 lake/island; ways 246775517/521/529/533 towers, 246775488 chapel), heights from OSM and photographs
@@ -3529,7 +3534,7 @@ Left open:
     needs a tier of its own.
   - NOT BUILT: the light wells and the D-shaped sunken courts of the terrace; the curved stairs are straight flights;
     the causeway stops after 35 m; the upper storeys' room plans are inferred; the Federzimmer's place is assumed.
-- TOPKAPI PALACE REBUILT (2026-11-04, tools/archgen/topkapi.py, which now writes its finish and assets/doors/topkapi.json
+- TOPKAPI PALACE REBUILT (2026-11-04, code/tools/archgen/topkapi.py, which now writes its finish and assets/doors/topkapi.json
   too; the old model was the ceremonial core only, placed by eye): the plan is OpenStreetMap's (Overpass 2026-11-04)
   turned into the palace's own frame: +x along its axis, azimuth 27.3 deg (Imperial Gate -> Sarayburnu, measured off the
   kitchens', the Divan's and the gates' edges), +z azimuth 117.3 (the Marmara, the kitchens: the front the game turns to
@@ -3611,7 +3616,7 @@ Left open:
     not uniform (one slope); the dormitories' and the Holy Mantle's room plans; the Divan's marble and porphyry; all
     heights estimated. The hillside stops at the game's ground 20 m out: the real fall to the shore is 40 m. The
     Archaeology Museum, the Çinili Köşk and the Imperial Stables are not built.
-- PARK GUELL REBUILT (2026-11-04, tools/archgen/park_guell.py, which now writes its finish too; the old model was the
+- PARK GUELL REBUILT (2026-11-04, code/tools/archgen/park_guell.py, which now writes its finish too; the old model was the
   monumental core placed by eye on flat ground): the plan is OpenStreetMap's (api 0.6, 2026-11-04) turned into the
   park's frame: origin the main gate on Carrer d'Olot (node 402883145, 41.413488 N 2.1530954 E, 131.0 m above the
   sea), +z down the axis to the street (bearing 138.3, SE: the square's prow to the gate; 228.3 here until 2026-11-05 was
@@ -3661,7 +3666,7 @@ Left open:
     loop, the washerwoman's gallery (13.55) and deck (18.55), Baix (16.5), Mig gallery (24.4) and deck (29.45), Dalt
     gallery (30.4) and deck (36.6), the lodge's floors (0.2, 3.5), the administration's (0.2, 3.0), the hill (39.4).
     index.html?monument=parkguell boots without errors; assets/doors/park-guell.json's parts resolve.
-  - L0: `terrain` (arch/assemble.js): ground from a height map -- `heights` rows along +x (strings of numbers or
+  - L0: `terrain` (code/js/arch/assemble.js): ground from a height map -- `heights` rows along +x (strings of numbers or
     arrays), `cell`, `origin` [x, z], `scale`, `base`; "-" or null leaves a point out and every cell touching it is a
     hole; skinned as a closed solid (each cell split along its shorter diagonal, skirts on open edges, `bottom: false`
     leaves the underside off); kind prism. `loft` `shell: true`: a half open underneath (a roof of lobes) is a skin, so
@@ -3711,8 +3716,8 @@ Left open:
 
 ## The harbour's pieces (2026-11-03)
 
-`tools/archgen/harbour.py` writes eighteen components and nine finishes; `port.js` (docs/world.md, "The port's
-layout") places them, `tools/archgen/port_sample.mjs` writes one laid-out harbour per finish (`harbour/*.json`, the
+`code/tools/archgen/harbour.py` writes eighteen components and nine finishes; `port.js` (docs/world.md, "The port's
+layout") places them, `code/tools/archgen/port_sample.mjs` writes one laid-out harbour per finish (`harbour/*.json`, the
 "Harbour" category). **One frame for every piece**: y 0 its quay top, +z the sea, x along the shore, the water at y -F,
 the bed at -F-D -- so a piece's origin sits on the quay face and the layout only turns and moves it.
 
@@ -3759,7 +3764,7 @@ components, so the next building of the Islamic west starts from pieces, not fro
 - A new part `type: "arch"`: a FREE arch, the band of voussoirs alone on its two imposts (Cordoba's horseshoe braces
   between the columns, an arch across a court). `width` clear span, `head` the intrados (any profile), `depth` the
   voussoirs, `thickness` through the wall, `stilt`, optional `extrados`. An arch *in* a wall stays an opening.
-- A new arch profile `lobed` (arch/profiles.js): `lobes` whole lobes between two half lobes at the imposts, strung
+- A new arch profile `lobed` (code/js/arch/profiles.js): `lobes` whole lobes between two half lobes at the imposts, strung
   inside a horseshoe (`over`) or a semicircle; cusps point into the opening; lobes too small to meet are refused.
 - Column orders `caliphal` (re-used shaft, honeycomb bell capital) and `nasrid` (ring base, tall cubic capital).
 - Finish mapping `radial`, an arch part's default: u round the arch's centre along its middle line, v out from it, so
@@ -3811,7 +3816,7 @@ Alijares (beyond the frame), the path across the ravine to the Generalife.
 
 ## The curtain: a fortification along any line, and Carcassonne on its survey (2026-12-22)
 
-`ward` (arch/castle.js) sets a castle out round a CONVEX plan inside the engine. A town wall is not convex -- Carcassonne's
+`ward` (code/js/arch/castle.js) sets a castle out round a CONVEX plan inside the engine. A town wall is not convex -- Carcassonne's
 rings are shield-shaped, Malbork's follow a river bend, a caponniere runs down a hillside -- so the general case is a
 generator library, **tools/archgen/curtain.py**, that sets a fortification out along any polyline and writes the engine's
 own parts (sweep, wall, enclosure, prism, spiral-stair, flight, roof, column). No engine change: the walk is exactly the
@@ -3878,8 +3883,8 @@ geometry written, and the checks see it as they see any part. It keeps ward's ru
   curtain plan its runs and doors first, then emit). The build order is the Works' phases: ground, plinths, walls,
   towers, floors, stairs, parapets, roofs.
 
-**Carcassonne** (tools/archgen/carcassonne.py) is the first built on it, from its OpenStreetMap extract
-(tools/archgen/osm/carcassonne.json). The `citywalls` multipolygon's two rings are the OUTER FACES of the two walls with
+**Carcassonne** (code/tools/archgen/carcassonne.py) is the first built on it, from its OpenStreetMap extract
+(code/tools/archgen/osm/carcassonne.json). The `citywalls` multipolygon's two rings are the OUTER FACES of the two walls with
 every tower's bump traced into them; `strip` keeps, where the ring runs round a tower, only the two points where it meets
 it -- the curtain's face. Every named tower (45) is fitted from its own outline in the curtain's frame: its width along
 the wall the drum's diameter, its far point the drum's front. The inner ring: D towers (slate cones; the Gallo-Roman
@@ -3916,7 +3921,7 @@ stretch (the game's own walker climbs them) -- the Great Wall's treads rise .2 m
 ## Bridges: a library of types and 37 bridges (2026-12-22)
 
 **tools/archgen/bridges.py** is a generator library of bridge TYPES; **tools/archgen/bridge_assets.py** builds the bridges in
-`assets/architecture/bridges/` from it (`python3 tools/archgen/bridge_assets.py [word ...]` rebuilds those whose name
+`assets/architecture/bridges/` from it (`python3 code/tools/archgen/bridge_assets.py [word ...]` rebuilds those whose name
 holds a word, all without one; each writes its JSON, its finish `assets/finishes/<name>.json`, and registers both in the
 catalogue's **Bridges** category through `kit.index_add`). The library writes only the engine's own parts (box, prism,
 screen, sweep, loft, column, bars, wall, roof, terrain, marker, flight): no engine change. x runs along every bridge
@@ -3964,13 +3969,13 @@ warren, warren-v, x, k, lattice, n) + `truss_span` (through or deck, inclined en
 chord as a function); `lattice_pier` (four battered legs and X bracing: Garabit's pylons, Duluth's towers);
 `arch_ribs` (truss or box ribs, parabolic or circular, crescent depth, splay; returns the chords' heights); `cable`,
 `cable_path`, `suspension` (main cables from anchorage to saddle to saddle, hangers meeting cable and deck chord, Roebling's
-stays, side spans hung or not); `portal_tower`, `pylon` (H, A, inverted Y, diamond, single, bent) + `stays` (harp, fan, semi-fan);
+stays, side spans hung or not); `portal_tower`, `pylon` (H, A, inverted Y, diamond, single) + `stays` (harp, fan, semi-fan);
 `bascule_leaf` (hinged, an angle; cantilevered, or hung from balance beams); `masonry` (one screen body with an arch notch
 each, voussoir rings, cutwaters with hip caps, paving and parapets with coping); `curved_masonry` (straight runs of
 `masonry` on an arc, joint blocks where two meet); `masonry_tower`, `gate_tower`; `box_girder`, `i_girders`;
 `trestle_bents`; `covered_house` (boarded or open sides, a boarded ceiling on the ties -- without it the walk counts as a roof space and accesscheck skips it --, roof, gabled portals).
 
-**Engineering sense, held by the checks.** Every bridge passes build/supportcheck.mjs: a hanger's top is inside its
+**Engineering sense, held by the checks.** Every bridge passes test/supportcheck.mjs: a hanger's top is inside its
 cable and its foot in the deck's chord; a main cable's ends are inside the anchorage housings and its top inside the
 saddle; stays end inside the pylon and the deck box; arch ribs end in springing blocks or abutment towers (Sydney's
 bearing pins on the towers' faces); a cantilever arm's suspended span overlaps the arm's tip; Duluth's counterweights hang
@@ -3980,7 +3985,7 @@ parts do not move (the engine has no hinge for architecture): bascules are built
 span lowered, the swing span closed. The access walk sets out from the site's edge at the ground near 0 and climbs
 .5 m a cell: where the banks are quays or a gorge too steep for it, `banks(..., fall=True)` (or a profile's own end
 points) lets the land fall gently to .3 m at the margins so it comes in from there; a ballast bed stands only 10 cm
-proud of the deck. build/accesscheck.mjs takes **CELL** now (the walk's grid, .25 m by default): a long
+proud of the deck. test/accesscheck.mjs takes **CELL** now (the walk's grid, .25 m by default): a long
 bridge at CELL=1 or .5 so it fits in memory -- a step is still .5 m up, so a coarser cell climbs slopes up to .5/CELL.
 Checked (2026-12-22): every floor reached in all 37 -- at the default .25 the 13 small ones (the generic covered, timber
 arch, bascule, swing, lift, masonry, truss and trestle bridges, Stari Most, Kapellbrücke, Ponte Vecchio, Magere Brug,
@@ -4018,7 +4023,7 @@ Brooklyn's roadways run inside the arches' width; Stari Most's Tara tower has a 
 | generic-suspension | suspension | 400 m span, towers 110 m, sag 46 m |
 | millau-viaduct | multi-span cable-stayed | 204 + 6 x 342 + 204 m, masts 87 m over the deck, 3 % fall |
 | russky-bridge | cable-stayed, A pylons | 1,104 m span, pylons 320.9 m |
-| erasmusbrug | cable-stayed bent pylon + bascule | 139 m bent pylon, 52 m bascule |
+| erasmusbrug | cable-stayed, pylon of two legs astride the deck + bascule | 284 m span, 139 m pylon with a knee at 80 m, 60 m leaf |
 | generic-cable-stayed | cable-stayed, H pylons, harp | 300 m span, pylons 130 m |
 | magere-brug | timber double bascule | balance beams on gantries, timber arches |
 | aerial-lift-bridge | lift | 118 m span, towers 69 m |
@@ -4050,24 +4055,24 @@ attic); the Arch of Constantine is the first built on it (constantine.py: 25.9 x
 The first generation's landmarks were shells: right outside, one wallpaper or bare white inside. What was shared first, then
 building by building.
 
-- **Carved columns** (`arch/capital.js`): `colonnade` of the four orders draws a real Attic base, a shaft with entasis, the Ionic
+- **Carved columns** (`code/js/arch/capital.js`): `colonnade` of the four orders draws a real Attic base, a shaft with entasis, the Ionic
   scroll and the Corinthian bell with its two rows of leaves, from `detail` 4 and radius .15 up (`carving`). The parts' names are as
   before, so finishes hold. `"carved": false` keeps the plain drum -- for the buildings whose leaves are made by hand
   (khazneh, palais-garnier).
-- **A church's furnishing** (`tools/archgen/church.py`): six pieces in `assets/architecture/furniture/` (winged-altar, choir-stall,
+- **A church's furnishing** (`code/tools/archgen/church.py`): six pieces in `assets/architecture/furniture/` (winged-altar, choir-stall,
   pulpit, font, crown-light, triumph-cross), `furnish` to set them out on a z axis, `finish` to put their materials and the vaults'
   before a church's own rules. Used by cologne, notre-dame, regensburg (through `gothic`), stephansdom and ulm (whose choir had no
   vault: it has now). They are the KIND such a church has, not copies of its own pieces.
 - `church.dress(name, rules)` puts a building's inside rules before the finish it had; the finish counts them (`_inside`, `_church`),
   so a generator run again replaces its own and leaves the rest.
-- `tools/archgen/lettering.py`: inscriptions in raised letters, as `bars`. `tools/archgen/paintkit.py`: `add_patterns`, which writes
+- `code/tools/archgen/lettering.py`: inscriptions in raised letters, as `bars`. `code/tools/archgen/paintkit.py`: `add_patterns`, which writes
   a building's own patterns into a family's file and leaves every other line as it was.
 - **Pantheon**: round walls set out in 72 bays, the entablature in its members, niche pilasters, alternating pediments, Agrippa's
   inscription, dentils, its marbles (`pantheon_paint.py`), its forecourt. **Taj Mahal**: it was one hall 47 m across; now the octagon
   and its inner dome, eight rooms, the screen and the two cenotaphs. **Sheikh Zayed**: chandeliers, palm capitals, qibla wall,
   mihrab, minbar. **Berliner Dom**: altar, pulpit, organ, pews, columns before the piers, its walls. Interiors' measures are
   ESTIMATED where the generator says so.
-- **Pisa's cathedral, Sacre-Coeur, Karlskirche, Frauenkirche, Melk, St Paul's**: `tools/archgen/interiors.py`, called last by each
+- **Pisa's cathedral, Sacre-Coeur, Karlskirche, Frauenkirche, Melk, St Paul's**: `code/tools/archgen/interiors.py`, called last by each
   generator (`interiors.apply(name)`): `storey` designs a wall bay (dado, pilaster, panels, entablature) as one pattern from a
   palette, `coffers` and `sky` a ceiling, `retable` a columned altarpiece. Pisa's transept and choir arches were glazed shut: open now.
 - **St Peter's** was one white hall 44 m high: now the nave's arcades and coffered barrel vault, four piers and their pendentives
@@ -4107,7 +4112,7 @@ building by building.
 - `acropolis.py` rewrites `acropolis.json` without its hand-placed offerings: `git checkout` that file after running it.
 - `temples.py` rewrites `parthenon.json` without the `corner` triglyphs that file has: restore the file after running it.
 
-`DETAIL=2 node build/supportcheck.mjs <name>` checks a building with plain columns, many times faster (it can report floating finials that full detail does not, and it
+`DETAIL=2 node test/supportcheck.mjs <name>` checks a building with plain columns, many times faster (it can report floating finials that full detail does not, and it
 names a building whose shallow domes it cannot build).
 
 ## Loading a building faster, and landmarks added (2026-12-26)
@@ -4121,16 +4126,16 @@ tiles and built the meshes, and the page's start read every building's JSON to m
   its finish is there, not twice.
 - `creatures.js` `BUILDINGS_WHEN_ASKED`: `assets.html` reads a building's JSON when it is picked. The game still reads what it needs at its start.
 - `patterns.js` tests a point only against the shapes near it.
-- Checked: `build/archtextcheck.mjs` (557 buildings), `asmcheck`, `linkcheck`, `materialcheck`, and the game's page started in Firefox.
+- Checked: `test/archtextcheck.mjs` (557 buildings), `asmcheck`, `linkcheck`, `materialcheck`, and the game's page started in Firefox.
 
-**The generators** (`tools/archgen/monument.py` is what they share: `Site(key, name)` writes building, finish and index in one):
+**The generators** (`code/tools/archgen/monument.py` is what they share: `Site(key, name)` writes building, finish and index in one):
 `antiquity.py` (tomb-of-cyrus, pyramid-of-cestius, samanid-mausoleum), `arches.py` (arch-of-titus, arch-of-septimius-severus, arc-du-carrousel),
 `greek_west.py` (temple-of-concordia, -segesta, -hera-ii, -poseidon, as they stand), `washington.py` (lincoln-memorial, jefferson-memorial,
 washington-monument), `passage_tombs.py` (newgrange, treasury-of-atreus), `roman_works.py` (maison-carree, library-of-celsus, porta-nigra).
 `ravenna.py` (mausoleum-of-theodoric, san-vitale, basilica-cistern), `belem.py` (belem-tower), `cathedrals.py` (reims, amiens, chartres, strasbourg: `gothic()`
 of `notre_dame.py` with their measures), `bridge_assets.py` (anji-bridge, ponte-di-rialto, ponte-sant-angelo), `dahshur.py` (bent-pyramid, red-pyramid,
 full size, their passages 2 m high so that they can be walked), `pula.py` (pula-arena, on the Colosseum's four-centre oval), `lion_gate.py` (lion-gate), `towers.py` (flatiron-building, empire-state-building,
-transamerica-pyramid, the-gherkin, turning-torso: a hall, a lift, storeys high up to walk), `memorials.py` (walhalla, mazar-e-quaid, niteroi-museum),
+transamerica-pyramid, the-gherkin, turning-torso: a hall, a lift, storeys high up to walk), `memorials.py` (walhalla, mazar-e-quaid, niteroi-museum; walhalla's way up after an aerial photograph: one flight, a pair outward, a pair inward, one flight over the terraces),
 `obelisks.py` (the four of Rome's squares and the Pantheon's, Paris, London, New York, Istanbul; `shaft()` draws one with its signs).
 `greek_ruins.py` (temple-of-aphaia, olympian-zeus, temple-of-apollo-bassae, tholos-of-delphi, meroe-pyramids; `column`, `beams`, `rubble` for any ruin),
 `cathedrals_more.py` (burgos, leon, st-vitus), `amphitheatres.py` (verona-, nimes-, arles-arena: `arena()`, whole seats with ways through them and two ring galleries),
@@ -4148,7 +4153,7 @@ transamerica-pyramid, the-gherkin, turning-torso: a hall, a lift, storeys high u
 
 THE SLOW TILES KEPT (2026-12-26, `tilestore.js`): in the asset viewer a pattern that took over .25 s to draw (a mosaic laid stone by stone, a story window) stays in the browser's IndexedDB, compressed for the GPU, under a hash of its definition and of all the code that draws it: Aachen opens in 13 s the first time and in 4-5 s after. `?tilestore=0` skips it.
 
-THE SHORT FORM (2026-12-26, the user: a building short in its file, large only when drawn). The buildings and the bridges are kept a line to a part, their meshes as `solids` -- `round`, `loft`, `rings`, or carved points packed as text -- each with the places it stands at (`tools/archgen/solids.py` says the format and writes it, `arch/solids.js` draws it); long `lines` of bars and `heights` of ground are packed too. 153 MB became 38. `kit.write_json` does it for every generator that uses it; after one that writes its file itself: `python3 tools/archgen/solids.py NAME`. The old form (`verts`, `faces`, indented) still loads. Nothing moves by more than about a millimetre, a repeated solid by 4 at most.
+THE SHORT FORM (2026-12-26, the user: a building short in its file, large only when drawn). The buildings and the bridges are kept a line to a part, their meshes as `solids` -- `round`, `loft`, `rings`, or carved points packed as text -- each with the places it stands at (`code/tools/archgen/solids.py` says the format and writes it, `code/js/arch/solids.js` draws it); long `lines` of bars and `heights` of ground are packed too. 153 MB became 38, and 27 on 2026-12-27: carved solids are walked triangle by triangle (`code/tools/archgen/carved.py`, `code/js/arch/carved.js`), evenly spaced places are said as a run or a grid, and a value that comes twice in a definition stands once in its `shared` (`code/tools/archgen/folded.py`; `code/js/arch/folded.js` spells it all out again when the file is read, so nothing else needs to know; a Python tool reads a building with `folded.read(path)`). `kit.write_json` does it for every generator that uses it; after one that writes its file itself: `python3 code/tools/archgen/solids.py NAME`. The old form (`verts`, `faces`, indented) still loads. Nothing moves by more than about a millimetre, a repeated solid by 4 at most.
 A `dome` of `thickness` 0 has a flat disc across its foot: over an inner dome or a tall conch whose crown stands higher give it `cap: false`, or the disc cuts the crown off (seen from below as a hole). A `gallery-apse` whose spring + R - T passes floor + galH needs its roof made so (`Church.choir`).
 AACHEN's houses, shops and cafes and Saint Foillan's were taken away on 2026-12-26 at the user's wish; the cloister, the baptistery and the fountains stayed.
 Each has over it what is MEASURED (and by whom), ESTIMATED and NOT BUILT. Around a monument only what belongs to it stands, no ordinary buildings.
@@ -4166,3 +4171,103 @@ Each has over it what is MEASURED (and by whom), ESTIMATED and NOT BUILT. Around
 - A `wall`'s openings are measured from its left end, but from its middle when they stand in `tiers`.
 - `tiers` of an `enclosure` take no `faces`: a storey with a door on one side only is an enclosure of its own under them (`giralda`, "shaft foot").
 - The coarse access grid misses a door 2.4 m wide through a wall 4 m thick now and then: walk it in .1 m cells before calling the room shut (`bibi-khanym`).
+
+SHORTER STILL (2026-12-29; the buildings and bridges 27.5 -> 19 MB, nothing moved by more than 1.4 mm, building them as fast as before):
+- **Solids of one make said together** (`alike.py`; read by code/js/arch/solids.js `addRods`, `apart`): square struts as `{"rods": half thickness, "lines"}`, foot and head instead of eight corners -- the Gherkin 508 -> 78 KB; carved solids walked the same way share one `walk`, their points one after the other in `many`.
+- **Rhythm** (`solids.py packed`, `rowsOf`): a long list of bars or places says each row as its step from the last, less the step `back` rows ago. Hangers, trusses, balusters repeat every few rows, so what is left is noughts, and those are counted. The lists of bars went from 1.8 to .5 MB. A list in the older form (no `back`) is no longer read.
+- **`cased-pyramid`** (code/js/arch/casedpyramid.js; `dahshur.py shell`): a pyramid's core in courses and what is left of its casing, from a profile, a course height and a slow wave of damage; `layer` says which of the two a part is. The Bent Pyramid 357 -> 6 KB, the Red 270 -> 7.5. Blocks now close against each other and at the corners (they showed their backs).
+- **`inscription`** (code/js/arch/inscription.js; `obelisks.py shaft`): eleven signs, drawn down an obelisk's shaft from its widths, `columns` and a `seed`. The Lateran obelisk 123 -> 5 KB; any shaft can carry it.
+- **Built in the order they are written** (`folded.py in_order`): the parts stand in the file in the order they are built in, and `build` says how many of them are (`"build": 57`: the first 57). It named every part a second time: .85 MB of 21.5. `unfold` gives the names back.
+- **Any list of rows of numbers** (`folded.py rows`): outlines, paths, profiles, a loft's own numbers are packed like the places where that is shorter, 1.4 MB. `unfold` spells them out; code reads and writes plain lists. `shared`, even empty, says that a file has something to unfold.
+- **`soils`** (code/js/arch/soils.js; `great_zimbabwe.py soils`): the ground's kinds from one lattice of heights and the outlines of what lies in it, each kind a part by its `layer`. Great Zimbabwe 836 -> 394 KB.
+- **`uncut-stones`** (code/js/arch/uncutstones.js; `matsumoto_site.py battered`): a castle's rampart of uncut stones from its faces, a stone's `size`, `bulge` and a `seed`. Matsumoto 718 -> 450 KB.
+- **A turned outline** (`solids.py as_turned`, `"step": "turn"`): one outline, at each height moved, scaled and turned, found by itself in a mesh of rings; `solids.hoops` puts a rod round each level. Shanghai Tower 108 -> 29 KB.
+- **The shared pieces too** (2026-12-29): `components/`, `elements/` and `furniture/` are written in the short form like the buildings (`solids.py brief`), 2.3 -> .8 MB; a tool reads them with `folded.read`, never `json.load`. The village and the dwellings, edited by hand, stay spelled out.
+- Left as stored triangles: the Trevi's statues (.7 MB). They are carved from thousands of limbs and folds and thinned, which takes minutes (`TREVI_CACHE=folder` keeps the pieces between two runs of trevi.py).
+- **Never clean a building's file as text.** Eight generators took the ".0" off whole numbers with a regular expression, and it also took two characters out of a packed string that held "2.0,": one cornice of Aachen flew. `solids.write` says whole numbers without ".0" itself.
+
+`icons.py` (space-needle, lotus-temple, hallgrimskirkja): `petal` a leaf from its middle line, its half widths, `bow` and `cup`; `along` a smooth curve through points; Hallgrimskirkja's `sweep` runs one cross section down the nave and round the choir, so roof, vaults and arcade meet there by themselves.
+
+`icons2.py` (guggenheim-new-york, cn-tower, taipei-101; 2026-12-29): the Guggenheim's ramp, parapet, leaning shell and strip of light are four `sweep`s along one `path: { helix: { r, y, turns, from } }` (sweep.js `pathPoints`; `walked` on a sweep makes it a floor), six turns in a few dozen bytes; its first turn starts just past the doors, so one walks in under its end. The CN Tower's shaft is one section of twelve corners drawn in with the height; Taipei 101's eight pods are one mesh placed eight times. `node test/accesscheck.mjs` walks all three.
+
+A polygonal tiered tower's stairs (tiered.js) are 1.1-1.4 m wide by the storey's size: at .9 m their own railings left .5 m, and the Foxiang Ge's upper storeys could not be reached.
+
+**Two faults the support check let pass (2026-12-27, seen by the user).** `node test/supportcheck.mjs` and `archcheck.py` find them now; `QUICK=1` runs the two alone, `SHARD=0/8` an eighth of the buildings.
+- `footings` (check.js), "foot in air": Durham's west towers were 9.4 m wide on feet of 7 m. `overhang` weighs only a part's middle, and took the crown standing on the tower for something that holds it.
+  Each point of a high wall's foot must lie inside the outline of what reaches up to it from below, give or take a metre, unless it hangs inside the building or says `cantilever`. `tower_feet(..., W=)` makes the feet as wide as the tower; Lincoln's west towers had none.
+- `roofJoins` (check.js), "roof step" / "roof gap": the roof over a choir's end stopped .7 to 1.1 m under the choir's ridge (Naumburg, Bamberg, Ulm). `Church.polygon` takes the ridge's height itself now; give it a `rise` only for a lower roof against a gable.
+
+
+**Faces that were not there (2026-12-27).** `earClip` (code/js/arch/build.js) stopped, without a word, at an outline with a doubled point or a bridge to a hole: whole end faces and floors were missing (the Escorial's, El Pilar's and the Registan's pendentive blocks, Sultan Hasan's drum, Anji's spandrels, every cavetto cornice's end in the Egyptian temples). It takes them now. An outline that runs ACROSS ITSELF, or whose well reaches over its edge, still has no inside there: `node test/outlinecheck.mjs [names]` (`SHARD=0/8`) compares each outline's area with its triangles'. Found and put right: St Basil's gallery roof, the Spilled Blood's west deck, Topkapi's mint yard, Moritzburg's stair landings, the backing of Krak's east wall, Florence's lantern buttresses, the Chrysler's 43rd Street glass and others; `geom.uncross` takes the loops out of a surveyed outline, `geom.hull` goes round a landing's corners. (Albrechtsburg's rock is listed for its underside, which nobody sees.) A rectangular well takes a `chamfer`.
+
+**The feet in the air** the support check listed in fifteen landmarks are down on something: the Central Tower at Westminster goes up as the octagon it is, from the lobby's own walls; towers and halls at the edge of a rock have a foot below it (`hall(foot=)` in alhambra.py); gables stand on their walls.
+
+**`code/tools/archgen/revival.py`** is the kit Neuschwanstein, Mont-Saint-Michel, Christ the Redeemer and Hatshepsut are written with (`crag`, `newel_tower`, `corbel_turret` ..). It had been overwritten by the Romanesque cathedrals' module of the same name, so those four could not be written again.
+
+**Faces wound inside out (2026-12-29).** `node test/windcheck.mjs [words]` weighs every closed body of every part: one whose faces all look in, or whose neighbours disagree, is a hole one looks through. The suite asks it in `asmcheck.mjs`. It found a fault in 170 buildings, most of them in the engine: both ends of every bar (truss.js `barMesh`), the crockets and gablets of every pinnacle (pinnacle.js `hull`), the stalks of every Corinthian capital (capital.js), blocks let down by a negative height, as bridges' abutments are (assemble.js `letDown`), a handrail wound round a newel. `solids.py outward` turns a mesh's closed solids by itself.
+Open shells are not asked: a window's surround has no back, and two of them may touch.
+
+**The ambulatory's roof at Aachen** runs on over the three eastern bays up to the choir's wall (`aachen_core.py`, `before(P, m)` cuts a roof at a line); there was sky between the two.
+
+**A shallow dome at a low detail** lay flat, or did not build at all: an arc of one segment has no crown. `domeCurve` (assemble.js) gives it two.
+
+**Keys nothing reads (2026-12-29).** `node test/keycheck.mjs [words]` (in the suite: `key`) assembles every building with its definitions watched and names what is said of a part and never asked for. It found some forty kinds: Belem's terrace had its `well` beside its plan, not in it, and lay over the open cloister like a lid; Angkor's ruined towers said `crown: false` and wore crowns; panes said to be glass were stone. So now a part's own `kind` holds for a box, a prism, a loft, a wall and a column (`KINDLESS`, assemble.js: it says what the shape is -- "glass", "moulding", "water"), its own `railing` (`{ type, height }` or false) for every kind of stair and well, and a shikhara's `crown`. A dome's height is its `head`'s `rise`, never the dome's.
+
+**The reach check looks at decks too (2026-12-29).** A slab marked `flatRoof` AND `walked` -- a terrace, a tower's deck, a paved court -- used to be passed over by `accesscheck`; it is a floor now. What nobody could get to, and can: Belem's whole tower (its footbridge stood 1.9 m beside its own rails and gate, its posts came up through the deck), Krivoklat's castle (the gatehouse stands askew behind the gate tower and their arches did not meet), the church under the dome of the Invalides (the plinth ran on across the door). `FROM=x,z,y` starts the walk at a point as well: the landing of an island, where the edge is water (Burj Al Arab).
+
+**A thing across a door** is the usual cause: a plinth, a string course, a base moulding carried round a body in one piece. Break it at the opening.
+
+**Two more (2026-12-29).** `arches.py arc-de-triomphe`: one great vault and one across it, so no `triumphal_arch` -- four piers, the masonry over the vaults as `screen`s with the arch cut out of their outline, `newel()` a stair whose step and turn follow from where its foot and its landing must look. `stepwell.py` (chand-baori): the whole well is one stepped section swept round three sides and one pair of flights (a `screen`, its outline stepped up and down again) set 127 times, each storey half a pitch aside of the one above -- the pattern of diamonds comes of itself, and whoever comes down a flight stands at the head of the next.
+
+**The Eiffel Tower can be climbed (2026-12-29).** `eiffel_tower.py climb`: flights there and back up a leaning leg, those that climb inwards with deeper treads, so that every landing is met on its edge and all of a
+kind stand in one line -- a stair of 22 flights is two flights, two landings and their places. A lift from the second floor to the third, a stair to the deck. The second floor's pavilions had closed every way to its middle.
+
+**The way over a bridge (2026-12-29).** `test/waycheck.mjs` drives every bridge from end to end along each of its paths and gives the narrowest place, with a walker's headroom. `accesscheck` cannot see it: a deck with a truss across it is reached from both its banks.
+Found: the bracing between the arch's ribs where they pass the road (Bayonne, Tyne, the generic through arch: `arch_ribs(way=)` leaves those heights free), the low struts at a curved truss's ends (Kwai), lattice across the road in the lift bridge's towers (`lattice_pier(portal=)`),
+Gateshead's arch standing on its own footpath (its feet stand beside the way now, the stays go to the deck's inner edge).
+Two more questions it asks of every bridge: the RAILS (`deck rails`, `tram rails`, `metro rails`) are free for 4 m over them all their length (the Erasmusbrug's
+mast stood on its tram tracks with a way left on either side; Hohenzollern's tracks ran into its ribs: `deck(track_z=)` lays them between the arches; the Forth
+Bridge's suspended spans were braced 4 m over the rails), and no PLATFORM at the deck's level beside it is left shut (the Kapellbruecke's link to its tower: `covered_house(gaps=)` opens the parapet).
+
+**Villa Savoye (2026-12-29).** `savoye.py`: ramps as thin sloped slabs in one mesh (`Slopes`), curved walls as `sweep`s with a wall's profile (`screen`), one `enclosure` for the box with its strip window, unglazed along the garden.
+
+**A keep is climbed (2026-12-29).** `tiered`: the square towers' stairs were .9 m wide, their two railings left a hand's breadth between them, and the well went on 5 cm past the top step, a slit one fell a storey through. Now 1.2 to 1.4 m, and the floor meets the step. Himeji: every floor reached (some 1400 m2 were not), a door from the court to each corridor turret -- not where its stair stands.
+
+**Habitat 67 (2026-12-29).** `code/tools/archgen/habitat.py`: one box 354 times, piled by a rule (`pile`: a lattice of cells, each box on at least one below), and every window, garden and doorway read off which neighbours a box has; 41 kB. The homes on the ground and along the two streets in the air are entered; the storeys between are not.
+
+**The support check, three times as fast (2026-12-29).** `check.js floating`: a cell's triangles are kept highest first and the search stops at the first wholly below the point; each knows its part's key. The findings are the same.
+
+**Fallingwater (2026-12-29).** `fallingwater.py`: y 0 is the pool, the house 9.7 m up on beds of rock (`ledges`: slabs with a `ragged` edge each, so a bank is five numbers and a seed). A floor and its parapet are one tray, a `sweep` with round edges; `panes` fills a glass front between its doors. Live trees (`role: plant`) stand at y 0 only; those up on the banks are the kit's.
+
+**Rows at equal steps (2026-12-29).** A railing's posts, balusters and the panels of a truss are bars at equal steps, but rounded to a millimetre each, so their steps never quite came back and were stored one by one. `solids.py runs` says a row as its first, its last and how many (and how many such rows go side by side: a bar left, a bar right, ...); `code/js/arch/solids.js rowsOf` works out those between, a millimetre off at most. Bars whose ends met still meet (`meets`), else they are said exactly; a turn is always exact. `paths` of bars become lines. The writer does this by itself. Bars 1028 to about 600 kB.
+
+**Badshahi's minarets (2026-12-29)** are climbed: `climb` takes several towers, and a kiosk (`components/chhatri`, `hatch: yes`) that a stair comes up into.
+
+**Qutb Minar's stair (2026-12-29).** The tower was closed: a painted door, and the caps of its script bands as discs through it. `eastern_domes.py climb` puts a stair into any tapering tower: an octagonal core from floor to floor, a newel stair that comes to each floor behind a door toward +z, a passage through the wall to the skin. The skin is open rings, its faces before a door left out.
+
+**Borgund stave church (2026-12-29).** `borgund.py`: everything is laid off the walls' line (`outline(d)`, carried out by `d`): plinth, gallery, and the roofs between two such lines (`Shapes.skirt`); dragons and spires are `Shapes.tube`. Boards stand upright by the finish rule's `turn: 90`; a roof's underside is its `ceiling` surface, a gable's end its `wall`.
+
+**Steep stairs in the reach check (2026-12-29).** `archAccess` takes a stride that is barred again in paces of 10 cm, as the walker's feet do: at a coarse cell the pyramids' stairs (Tikal, Borobudur) had counted as walls.
+
+**Doorways and furniture that are as set out (2026-12-30).** A door marker's `data.panel: 0` is a doorway without a leaf (a stoa, a temple's
+opening). A definition with `"fit": false` keeps its furniture as it is set out: room.js leaves none out for touching another (the outskirts' yards).
+
+**The crossing of a gabled church (2026-12-30).** Bamberg's and Naumburg's roofs left the square where nave and transept meet open from above; it is roofed now.
+
+**Famous bridges as monuments (2026-12-30).** `architecture.js` registers `bridges/<name>` as a landmark too (all but the `generic-` ones), under its name
+without hyphens (`?monument=starimost`); a period lists those up to about 900 m long (`landmarks`). The longer ones would need a world wider than the river map grows.
+
+## The Belvedere's lower half; a palace as blocks; roofs over any outline (2026-12-31)
+
+- **The Lower Belvedere** (`archgen/belvedere_lower.py`): from the upper cascade's court down to the Rennweg gate: the middle garden, the
+  lower cascade, four hornbeam bosquets round the great basins, the twelve Months and eight Muses, the palace (Marble Hall, state rooms,
+  end pavilions, court wings) and its cour d'honneur. It adds and replaces its own parts only (`lower ...`), so it can be run again;
+  belvedere.py wrote the upper half, and later passes have worked on the JSON since: do not run that one over it. Compressed as the
+  upper garden is; heights, bays and rooms are estimated. Everything lies in the ground (`site.dig`), 3.6 and 4.8 m down.
+- **`archgen/blocks.py`**: a palace as outlined blocks with storeys, bays, doorways and party walls, shared by both Belvedere scripts.
+- **A flight's `base` counts on top of its `at`** height: a stair standing at y -3.6 has `base` 0. The Belvedere's court stairs had both
+  and lay a storey too deep.
+- **Doors: `from: [x, z]`** (assets/doors): the middle the doors look away from, for a landmark of several houses. Without it the site's middle.
+- **Walls below the ground** take a finish with `align: "part"`; otherwise the splash of dirt at a wall's foot is drawn at height 0, halfway up.
+- **Roof `outline`** (`arch/outlineroof.js`): a roof over any convex plan, one slope from every wall, `gables` naming the walls without one.
+  For wings that taper or stand skew (Melk).

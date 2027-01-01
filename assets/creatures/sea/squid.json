@@ -1,64 +1,124 @@
 {
-  "name": "squid",
-  "_about": "SCULPTED (2026-12-19, tools/creaturegen/rework/sea2/squid.py; base: the cuttlefish's arms): a European squid (Loligo vulgaris), the mantle 30 cm, 50 cm to its arms' tips -- a LONG slender TORPEDO MANTLE tapering to a point behind (a lofted body), its two FINS together a RHOMBUS over the rear two thirds (one membrane a side, on its own waving bone); a short head with BIG EYES in pale bulges, the siphon under it; EIGHT short ARMS held together in a bundle in front, each with SUCKERS (`suckers`) on its own waving bone, and two LONGER TENTACLES ending in broad suckered CLUBS; pale and freckled red-brown with chromatophores (`mottle`), deeper along the back. A SWIMMER (the fish's plumbing: `fly`), the arms waving out of step.",
-  "kind": "parts",
-  "facet": false,
-  "flags": {"fly": {"alt": [0.4, 2.0], "speed": [0.2, 0.8], "hz": 0.8}},
-  "colors": {"body": "#d8a890", "back": "#a85a42", "pale": "#ecdcd0", "fin": "#c08470", "dark": "#100806"},
-  "coats": [{"name": "European squid"}, {"name": "squid (flushed red-brown)", "body": "#a85838", "back": "#7a3420", "fin": "#b8684a", "pale": "#d8b0a0"}, {"name": "squid (pale, translucent)", "body": "#e8d8d0", "back": "#c8a090", "fin": "#ece0d8", "pale": "#f2ece6"}],
-  "parts": [
-    {"id": "body", "parent": null, "shape": "tube", "size": {"a": [0.1, 0, 0], "c": [0, 0, 0], "b": [-0.1, 0, 0], "r1": 0.03, "r2": 0.025}, "pos": [0, 0, 0], "color": "@body"},
-    {"id": "tailm", "parent": "body", "shape": "tube", "size": {"a": [0, 0, 0], "c": [-0.075, 0, 0], "b": [-0.15, 0, 0], "r1": 0.025, "r2": 0.0025}, "pos": [-0.1, 0, 0], "color": "@body", "anim": {"axis": "z", "deg": 2, "speed": 0.8, "phase": 0}},
-    {"id": "arm0", "parent": "body", "shape": "sphere", "size": {"r": 0.005}, "pos": [0.1075, 0.00574, 0.01663], "color": "@body", "anim": {"axis": "z", "deg": 5, "speed": 0.9, "phase": 0}},
-    {"id": "arm1", "parent": "body", "shape": "sphere", "size": {"r": 0.005}, "pos": [0.1075, 0.01386, 0.00689], "color": "@body", "anim": {"axis": "y", "deg": 5, "speed": 0.9, "phase": -0.7}},
-    {"id": "arm2", "parent": "body", "shape": "sphere", "size": {"r": 0.005}, "pos": [0.1075, 0.01386, -0.00689], "color": "@body", "anim": {"axis": "z", "deg": 5, "speed": 0.9, "phase": -1.4}},
-    {"id": "arm3", "parent": "body", "shape": "sphere", "size": {"r": 0.005}, "pos": [0.1075, 0.00574, -0.01663], "color": "@body", "anim": {"axis": "y", "deg": 5, "speed": 0.9, "phase": -2.1}},
-    {"id": "arm4", "parent": "body", "shape": "sphere", "size": {"r": 0.005}, "pos": [0.1075, -0.00574, -0.01663], "color": "@body", "anim": {"axis": "z", "deg": 5, "speed": 0.9, "phase": -2.8}},
-    {"id": "arm5", "parent": "body", "shape": "sphere", "size": {"r": 0.005}, "pos": [0.1075, -0.01386, -0.00689], "color": "@body", "anim": {"axis": "y", "deg": 5, "speed": 0.9, "phase": -3.5}},
-    {"id": "arm6", "parent": "body", "shape": "sphere", "size": {"r": 0.005}, "pos": [0.1075, -0.01386, 0.00689], "color": "@body", "anim": {"axis": "z", "deg": 5, "speed": 0.9, "phase": -4.2}},
-    {"id": "arm7", "parent": "body", "shape": "sphere", "size": {"r": 0.005}, "pos": [0.1075, -0.00574, 0.01663], "color": "@body", "anim": {"axis": "y", "deg": 5, "speed": 0.9, "phase": -4.9}},
-    {"id": "tentacleL", "parent": "body", "shape": "sphere", "size": {"r": 0.005}, "pos": [0.1075, -0.006, 0.006], "color": "@body", "anim": {"axis": "y", "deg": 4, "speed": 0.7, "phase": 1.0}},
-    {"id": "tentacleR", "parent": "body", "shape": "sphere", "size": {"r": 0.005}, "pos": [0.1075, -0.006, -0.006], "color": "@body", "anim": {"axis": "y", "deg": 4, "speed": 0.7, "phase": 2.4}}
-  ],
-  "sculpt": {
-    "keep": [],
-    "mesh": {"cell": 0.002, "tris": [5600, 1700]},
-    "shade": {"back": "@back", "belly": "@pale", "k": 0.015, "at": 0, "mode": "mix", "tol": 0.3},
-    "shape": [
-      {"id": "mantle0", "type": "ell", "c": [0.0625, 0.0005, 0], "r": [0.025, 0.0235, 0.025], "k": 0.00822, "color": "@body", "pat": "mottle", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.035}},
-      {"id": "mantle1", "type": "ell", "c": [0.03409, 0.0005, 0], "r": [0.05682, 0.02855, 0.02905], "k": 0.01, "color": "@body", "pat": "mottle", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.035}},
-      {"id": "mantle2", "type": "ell", "c": [0.00568, 0.00062, 0], "r": [0.05682, 0.03007, 0.03038], "k": 0.01052, "color": "@body", "pat": "mottle", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.035}},
-      {"id": "mantle3", "type": "ell", "c": [-0.02273, 0.00074, 0], "r": [0.05682, 0.03075, 0.031], "k": 0.01076, "color": "@body", "pat": "mottle", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.035}},
-      {"id": "mantle4", "type": "ell", "c": [-0.05114, 0.00078, 0], "r": [0.05682, 0.03022, 0.03046], "k": 0.01057, "color": "@body", "pat": "mottle", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.035}},
-      {"id": "mantle5", "type": "ell", "c": [-0.07955, 0.00077, 0], "r": [0.05682, 0.02886, 0.02912], "k": 0.0101, "color": "@body", "pat": "mottle", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.035}},
-      {"id": "mantle6", "type": "ell", "bone": "tailm", "c": [-0.10795, 0.00069, 0], "r": [0.05682, 0.02695, 0.02714], "k": 0.00944, "color": "@body", "pat": "mottle", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.035}},
-      {"id": "mantle7", "type": "ell", "bone": "tailm", "c": [-0.13636, 0.00054, 0], "r": [0.05682, 0.0244, 0.02445], "k": 0.00854, "color": "@body", "pat": "mottle", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.035}},
-      {"id": "mantle8", "type": "ell", "bone": "tailm", "c": [-0.16477, 0.00049, 0], "r": [0.05682, 0.02096, 0.02095], "k": 0.00733, "color": "@body", "pat": "mottle", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.035}},
-      {"id": "mantle9", "type": "ell", "bone": "tailm", "c": [-0.19318, 0.00051, 0], "r": [0.05682, 0.01655, 0.01656], "k": 0.00579, "color": "@body", "pat": "mottle", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.035}},
-      {"id": "mantle10", "type": "ell", "bone": "tailm", "c": [-0.22159, 0.00036, 0], "r": [0.03899, 0.01058, 0.01041], "k": 0.00364, "color": "@body", "pat": "mottle", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.035}},
-      {"id": "mantle11", "type": "ell", "bone": "tailm", "c": [-0.25, 0, 0], "r": [0.002, 0.002, 0.002], "k": 0.0007, "color": "@body", "pat": "mottle", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.035}},
-      {"id": "rimback", "type": "ell", "c": [0.065, 0.02, 0], "r": [0.01, 0.006, 0.009], "k": 0.005, "color": "@body"},
-      {"id": "neck", "type": "ell", "c": [0.0725, 0, 0], "r": [0.015, 0.019, 0.0225], "k": 0.006, "color": "@pale"},
-      {"id": "head", "type": "ell", "c": [0.0925, 0, 0], "r": [0.0225, 0.021, 0.024], "k": 0.007, "color": "@body", "pat": "mottle", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.035}},
-      {"id": "eyebulge", "type": "ell", "c": [0.0925, 0.003, 0.017], "r": [0.017, 0.0165, 0.012], "k": 0.005, "color": "@body", "mirror": true},
-      {"id": "siphon", "type": "tube", "pts": [[0.055, -0.0225, 0, 0.008], [0.08, -0.0235, 0, 0.0055], [0.0925, -0.0225, 0, 0.004]], "k": 0.004, "color": "@pale"},
-      {"id": "dorsum", "type": "ell", "c": [-0.05, 0.03, 0], "r": [0.15, 0.01, 0.0175], "k": 0.0005, "kc": 0.01, "color": "@back", "op": "paint"},
-      {"id": "belly", "type": "ell", "c": [-0.05, -0.029, 0], "r": [0.2, 0.01, 0.025], "k": 0.0005, "kc": 0.01, "color": "@pale", "op": "paint"},
-      {"id": "fin", "type": "membrane", "pts": [[-0.05004, -0.00096, 0.02921], [-0.06252, 0.00096, 0.03506], [-0.08749, 0.00477, 0.04676], [-0.11499, 0.00843, 0.05739], [-0.145, 0.01191, 0.06695], [-0.17, 0.01286, 0.06701], [-0.18999, 0.01129, 0.05758], [-0.20874, 0.00882, 0.04467], [-0.22625, 0.00544, 0.02826], [-0.23938, 0.00281, 0.01555], [-0.24813, 0.00091, 0.00652], [-0.24563, 5e-05, 0.00341], [-0.23186, 0.00022, 0.00622], [-0.20624, 0.00034, 0.01057], [-0.16873, 0.00038, 0.01649], [-0.13499, 0.00022, 0.02102], [-0.10501, -0.00013, 0.02415], [-0.09001, -0.00031, 0.02573]], "tris": [9, 10, 11, 9, 11, 12, 8, 9, 12, 8, 12, 13, 7, 8, 13, 7, 13, 14, 6, 7, 14, 6, 14, 15, 5, 6, 15, 4, 5, 15, 3, 4, 15, 3, 15, 16, 2, 3, 16, 1, 2, 16, 17, 0, 1, 1, 16, 17], "bones": ["tailm"], "skin": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "nrm": [[-0.03648, -0.97038, 0.23881], [-0.03648, -0.97038, 0.23881], [-0.03648, -0.97038, 0.23881], [-0.03648, -0.97038, 0.23881], [-0.03648, -0.97038, 0.23881], [-0.03648, -0.97038, 0.23881], [-0.03648, -0.97038, 0.23881], [-0.03648, -0.97038, 0.23881], [-0.03648, -0.97038, 0.23881], [-0.03648, -0.97038, 0.23881], [-0.03648, -0.97038, 0.23881], [-0.03648, -0.97038, 0.23881], [-0.03648, -0.97038, 0.23881], [-0.03648, -0.97038, 0.23881], [-0.03648, -0.97038, 0.23881], [-0.03648, -0.97038, 0.23881], [-0.03648, -0.97038, 0.23881], [-0.03648, -0.97038, 0.23881]], "r": 0.00175, "color": "@fin", "pat": "mottle", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.035}, "mirror": true},
-      {"id": "arm0", "type": "tube", "bone": "arm0", "pts": [[0.1025, 0.00459, 0.0133, 0.0075], [0.14075, 0.00574, 0.01663, 0.006], [0.174, 0.00603, 0.01746, 0.00375], [0.2025, 0.00345, 0.0158, 0.00125]], "k": 0.001, "color": "@body", "pat": "suckers", "frame": {"o": [0.1025, 0.00459, 0.0133], "u": [1, 0, 0], "v": [0, -1, 0], "r": 0.006}},
-      {"id": "arm1", "type": "tube", "bone": "arm1", "pts": [[0.1025, 0.01109, 0.00551, 0.0075], [0.14075, 0.01386, 0.00689, 0.006], [0.174, 0.01455, 0.00723, 0.00375], [0.2025, 0.01117, 0.00654, 0.00125]], "k": 0.001, "color": "@body", "pat": "suckers", "frame": {"o": [0.1025, 0.01109, 0.00551], "u": [1, 0, 0], "v": [0, -1, 0], "r": 0.006}},
-      {"id": "arm2", "type": "tube", "bone": "arm2", "pts": [[0.1025, 0.01109, -0.00551, 0.0075], [0.14075, 0.01386, -0.00689, 0.006], [0.174, 0.01455, -0.00723, 0.00375], [0.2025, 0.01117, -0.00654, 0.00125]], "k": 0.001, "color": "@body", "pat": "suckers", "frame": {"o": [0.1025, 0.01109, -0.00551], "u": [1, 0, 0], "v": [0, -1, 0], "r": 0.006}},
-      {"id": "arm3", "type": "tube", "bone": "arm3", "pts": [[0.1025, 0.00459, -0.0133, 0.0075], [0.14075, 0.00574, -0.01663, 0.006], [0.174, 0.00603, -0.01746, 0.00375], [0.2025, 0.00345, -0.0158, 0.00125]], "k": 0.001, "color": "@body", "pat": "suckers", "frame": {"o": [0.1025, 0.00459, -0.0133], "u": [1, 0, 0], "v": [0, -1, 0], "r": 0.006}},
-      {"id": "arm4", "type": "tube", "bone": "arm4", "pts": [[0.1025, -0.00459, -0.0133, 0.0075], [0.13375, -0.00574, -0.01663, 0.006], [0.16, -0.00603, -0.01746, 0.00375], [0.1825, -0.00745, -0.0158, 0.00125]], "k": 0.001, "color": "@body", "pat": "suckers", "frame": {"o": [0.1025, -0.00459, -0.0133], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.006}},
-      {"id": "arm5", "type": "tube", "bone": "arm5", "pts": [[0.1025, -0.01109, -0.00551, 0.0075], [0.13375, -0.01386, -0.00689, 0.006], [0.16, -0.01455, -0.00723, 0.00375], [0.1825, -0.01517, -0.00654, 0.00125]], "k": 0.001, "color": "@body", "pat": "suckers", "frame": {"o": [0.1025, -0.01109, -0.00551], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.006}},
-      {"id": "arm6", "type": "tube", "bone": "arm6", "pts": [[0.1025, -0.01109, 0.00551, 0.0075], [0.13375, -0.01386, 0.00689, 0.006], [0.16, -0.01455, 0.00723, 0.00375], [0.1825, -0.01517, 0.00654, 0.00125]], "k": 0.001, "color": "@body", "pat": "suckers", "frame": {"o": [0.1025, -0.01109, 0.00551], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.006}},
-      {"id": "arm7", "type": "tube", "bone": "arm7", "pts": [[0.1025, -0.00459, 0.0133, 0.0075], [0.13375, -0.00574, 0.01663, 0.006], [0.16, -0.00603, 0.01746, 0.00375], [0.1825, -0.00745, 0.0158, 0.00125]], "k": 0.001, "color": "@body", "pat": "suckers", "frame": {"o": [0.1025, -0.00459, 0.0133], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.006}},
-      {"id": "tentacleL", "type": "tube", "bone": "tentacleL", "pts": [[0.105, -0.006, 0.006, 0.003], [0.1675, -0.01, 0.007, 0.00225], [0.2175, -0.009, 0.008, 0.002]], "k": 0.0015, "color": "@pale"},
-      {"id": "clubL", "type": "ell", "bone": "tentacleL", "c": [0.235, -0.008, 0.0085], "r": [0.02, 0.00325, 0.0055], "k": 0.002, "color": "@body", "pat": "suckers", "frame": {"o": [0.2175, -0.008, 0.0085], "u": [1, 0, 0], "v": [0, -1, 0], "r": 0.004}},
-      {"id": "tentacleR", "type": "tube", "bone": "tentacleR", "pts": [[0.105, -0.006, -0.006, 0.003], [0.1675, -0.01, -0.007, 0.00225], [0.2175, -0.009, -0.008, 0.002]], "k": 0.0015, "color": "@pale"},
-      {"id": "clubR", "type": "ell", "bone": "tentacleR", "c": [0.235, -0.008, -0.0085], "r": [0.02, 0.00325, 0.0055], "k": 0.002, "color": "@body", "pat": "suckers", "frame": {"o": [0.2175, -0.008, -0.0085], "u": [1, 0, 0], "v": [0, -1, 0], "r": 0.004}},
-      {"id": "crown", "type": "ell", "c": [0.1075, 0, 0], "r": [0.015, 0.015, 0.017], "k": 0.005, "color": "@body"}
-    ],
-    "eyes": {"at": [0.095, 0.004, 0.026], "from": [0.0925, 0.003, 0.01], "r": 0.0115, "color": "#06080a", "iris": "#4a5058", "pupil": "round", "lid": "@body", "sink": 0.45, "bone": "body"}
-  }
+ "name":"squid",
+ "_about":"SCULPTED (2026-12-19, tools/creaturegen/rework/sea2/squid.py; base: the cuttlefish's arms): a European squid (Loligo vulgaris), the mantle 30 cm, 50 cm to its arms' tips -- a LONG slender TORPEDO MANTLE tapering to a point behind (a lofted body), its two FINS together a RHOMBUS over the rear two thirds (one membrane a side, on its own waving bone); a short head with BIG EYES in pale bulges, the siphon under it; EIGHT short ARMS held together in a bundle in front, each with SUCKERS (`suckers`) on its own waving bone, and two LONGER TENTACLES ending in broad suckered CLUBS; pale and freckled red-brown with chromatophores (`mottle`), deeper along the back. A SWIMMER (the fish's plumbing: `fly`), the arms waving out of step.",
+ "kind":"parts",
+ "facet":false,
+ "flags":{"fly":{"alt":[0.4,2.0],"speed":[0.2,0.8],"hz":0.8}},
+ "colors":{"body":"#d8a890","back":"#a85a42","pale":"#ecdcd0","fin":"#c08470","dark":"#100806"},
+ "coats":[
+{
+"each":"name body back fin pale",
+"rows":[
+["European squid"],
+["squid (flushed red-brown)","#a85838","#7a3420","#b8684a","#d8b0a0"],
+["squid (pale, translucent)","#e8d8d0","#c8a090","#ece0d8","#f2ece6"]
+]
+}
+],
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[0.1,0,0],"c":[0,0,0],"b":[-0.1,0,0],"r1":0.03,"r2":0.025},"pos":[0,0,0],"color":"@body"},
+{"id":"tailm","parent":"body","shape":"tube","size":{"a":[0,0,0],"c":[-0.075,0,0],"b":[-0.15,0,0],"r1":0.025,"r2":0.0025},"pos":[-0.1,0,0],"color":"@body","anim":{"axis":"z","deg":2,"speed":0.8,"phase":0}},
+{
+"parent":"body",
+"shape":"sphere",
+"size":{"r":0.005},
+"color":"@body",
+"each":"id anim",
+"columns":{"pos":{"packed":"um.i={n%##UH^O#&[b%##TH^O##QW%#&TH_O#&]b%##UH_O","row":3,"per":100000,"back":0}},
+"rows":[
+["arm0",{"axis":"z","deg":5,"speed":0.9,"phase":0}],
+["+",{"axis":"y","deg":5,"speed":0.9,"phase":-0.7}],
+["+",{"axis":"z","deg":5,"speed":0.9,"phase":-1.4}],
+["+",{"axis":"y","deg":5,"speed":0.9,"phase":-2.1}],
+["+",{"axis":"z","deg":5,"speed":0.9,"phase":-2.8}],
+["+",{"axis":"y","deg":5,"speed":0.9,"phase":-3.5}],
+["+",{"axis":"z","deg":5,"speed":0.9,"phase":-4.2}],
+["+",{"axis":"y","deg":5,"speed":0.9,"phase":-4.9}]
+]
+},
+{
+"both":[
+{"id":"tentacleL","parent":"body","shape":"sphere","size":{"r":0.005},"pos":[0.1075,-0.006,0.006],"color":"@body","anim":{"axis":"y","deg":4,"speed":0.7,"phase":1.0}}
+],
+"but":{"0":{"anim":{"axis":"y","deg":4,"speed":0.7,"phase":2.4}}}
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.002,"tris":[5600,1700]},
+"shade":{"back":"@back","belly":"@pale","k":0.015,"at":0,"mode":"mix","tol":0.3},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"pat":"mottle",
+"frame":{"o":[0,0,0],"u":[1,0,0],"v":[0,1,0],"r":0.035},
+"each":"id bone",
+"columns":{
+"c":{"packed":"uX*[&##R~,Z&#&<#,3#&-##&1##%1#&8#&2#&E#&M##","row":3,"per":100000,"back":1},
+"r":{"packed":"Vg&f`&Vg&eW'f:Q6##t*{)##R't&##a&c&##R*|)##g,u,##`/|/##^3j3##l7h7[t%i>`?co'VJbI","row":3,"per":100000,"back":0},
+"k":{"packed":"jH{+`&T%IT&{&~'b)w*j-S1","row":1,"per":100000,"back":0,"flat":1}
+},
+"rows":[["mantle0"],["+"],["+"],["+"],["+"],["+"],["+","tailm"],["+",""],["+",""],["+",""],["+",""],["+",""]]
+},
+{
+"each":"id type color r k c pat frame mirror pts|4|10000|0 kc op tris bones skin nrm",
+"rows":[
+["rimback","ell","@body",[0.01,0.006,0.009],0.005,[0.065,0.02,0]],
+["neck","","@pale",[0.015,0.019,0.0225],0.006,[0.0725,0,0]],
+["head","","@body",[0.0225,0.021,0.024],0.007,[0.0925,0,0],"mottle",{"o":[0,0,0],"u":[1,0,0],"v":[0,1,0],"r":0.035}],
+["eyebulge","","",[0.017,0.0165,0.012],0.005,[0.0925,0.003,0.017],null,null,true],
+["siphon","tube","@pale",null,0.004,null,null,null,null,"f<~-##k'V/7##U%k)8##A"],
+["dorsum","ell","@back",[0.15,0.01,0.0175],0.0005,[-0.05,0.03,0],null,null,null,null,0.01,"paint"],
+["belly","","@pale",[0.2,0.01,0.025],0.0005,[-0.05,-0.029,0],null,null,null,null,0.01,""],
+["fin","membrane","@fin",0.00175,null,null,"mottle",{"o":[0,0,0],"u":[1,0,0],"v":[0,1,0],"r":0.035},true,[[-0.05004,-0.00096,0.02921],[-0.06252,0.00096,0.03506],[-0.08749,0.00477,0.04676],[-0.11499,0.00843,0.05739],[-0.145,0.01191,0.06695],[-0.17,0.01286,0.06701],[-0.18999,0.01129,0.05758],[-0.20874,0.00882,0.04467],[-0.22625,0.00544,0.02826],[-0.23938,0.00281,0.01555],[-0.24813,0.00091,0.00652],[-0.24563,5e-05,0.00341],[-0.23186,0.00022,0.00622],[-0.20624,0.00034,0.01057],[-0.16873,0.00038,0.01649],[-0.13499,0.00022,0.02102],[-0.10501,-0.00013,0.02415],[-0.09001,-0.00031,0.02573]],null,null,[9,10,11,9,11,12,8,9,12,8,12,13,7,8,13,7,13,14,6,7,14,6,14,15,5,6,15,4,5,15,3,4,15,3,15,16,2,3,16,1,2,16,17,0,1,1,16,17],["tailm"],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"Vm'uwV&cl;#[&","row":3,"per":100000,"back":0}]
+]
+},
+{
+"type":"tube",
+"k":0.001,
+"color":"@body",
+"pat":"suckers",
+"each":"id bone pts|4|100000|1 frame",
+"rows":[
+["arm0","arm0","kV.d8V`%aEja*^3_P~KZ:v'U/`'U9s0S/U%",{"o":[0.1025,0.00459,0.0133],"u":[1,0,0],"v":[0,-1,0],"r":0.006}],
+["+","+","kV._U%h<aEja*}Ha6~KZ:[-m(`'U9T6k(U%",{"o":[0.1025,0.01109,0.00551],"u":[1,0,0],"v":[0,-1,0],"r":0.006}],
+["+","+","kV._U%g<aEja*}Hb6~KZ:[-n(`'U9T6l(U%",{"o":[0.1025,0.01109,-0.00551],"u":[1,0,0],"v":[0,-1,0],"r":0.006}],
+["+","+","kV.d8U`%aEja*^3`P~KZ:v'V/`'U9s0T/U%",{"o":[0.1025,0.00459,-0.0133],"u":[1,0,0],"v":[0,-1,0],"r":0.006}],
+["+","+","kV.c8U`%aEoR+_3`P~KZ:w'V/`'o4Q)T/U%",{"o":[0.1025,-0.00459,-0.0133],"u":[1,0,0],"v":[0,1,0],"r":0.006}],
+["+","+","kV.^U%g<aEoR+~Hb6~KZ:]-n(`'o42l(U%",{"o":[0.1025,-0.01109,-0.00551],"u":[1,0,0],"v":[0,1,0],"r":0.006}],
+["+","+","kV.^U%h<aEoR+~Ha6~KZ:]-m(`'o42k(U%",{"o":[0.1025,-0.01109,0.00551],"u":[1,0,0],"v":[0,1,0],"r":0.006}],
+["+","+","kV.c8V`%aEoR+_3_P~KZ:w'U/`'o4Q)S/U%",{"o":[0.1025,-0.00459,0.0133],"u":[1,0,0],"v":[0,1,0],"r":0.006}]
+]
+},
+{
+"both":[
+{
+"bone":"tentacleL",
+"each":"id type k color pts|4|100000|0 c r pat frame",
+"rows":[
+["tentacleL","tube",0.0015,"@pale","pb.o>p>a1uX*t5f(`'[|(f(f(U%"],
+["clubL","ell",0.002,"@body",null,[0.235,-0.008,0.0085],[0.02,0.00325,0.0055],"suckers",{"o":[0.2175,-0.008,0.0085],"u":[1,0,0],"v":[0,-1,0],"r":0.004}]
+]
+}
+],
+"but":{
+"0":{"bone":"tentacleR","pts":[[0.105,-0.006,-0.006,0.003],[0.1675,-0.01,-0.007,0.00225],[0.2175,-0.009,-0.008,0.002]]},
+"1":{"bone":"tentacleR","c":[0.235,-0.008,-0.0085],"frame":{"o":[0.2175,-0.008,-0.0085],"u":[1,0,0],"v":[0,-1,0],"r":0.004}}
+}
+},
+{"id":"crown","type":"ell","c":[0.1075,0,0],"r":[0.015,0.015,0.017],"k":0.005,"color":"@body"}
+],
+"eyes":{
+"at":[0.095,0.004,0.026],
+"from":[0.0925,0.003,0.01],
+"r":0.0115,
+"color":"#06080a",
+"iris":"#4a5058",
+"pupil":"round",
+"lid":"@body",
+"sink":0.45,
+"bone":"body"
+}
+}
 }

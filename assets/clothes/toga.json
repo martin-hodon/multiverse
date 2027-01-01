@@ -1,36 +1,36 @@
 {
-  "name": "Toga",
-  "kind": "garment",
-  "layer": 5,
-  "skirted": true,
-  "_about": "the toga: the citizen's great half-round of white wool wound round the body and over the left shoulder, closed round it, its top edge -- the sinus -- falling from that shoulder across the front to the right hip, the right arm free above it, to the ankles; a purple border for a magistrate (the praetexta)",
-  "fabrics": {
-    "main": {
-      "pattern": "fabrics/plain",
-      "palette": "wool-white"
-    },
-    "trim": {
-      "pattern": "fabrics/plain",
-      "palette": "tyrian"
-    }
+ "name": "Toga",
+ "kind": "garment",
+ "type": "cloak",
+ "period": "antiquity",
+ "layer": 5,
+ "skirted": true,
+ "_about": "the toga: the citizen's great half-round of white wool wound round the body and over the left shoulder, closed round it, its top edge -- the sinus -- falling from that shoulder across the front to the right hip, the right arm free above it, to the ankles; a purple border for a magistrate (the praetexta)",
+ "fabrics": {
+  "main": {
+   "pattern": "fabrics/plain",
+   "palette": "wool-white"
   },
-  "params": {
-    "hem": 0
-  },
-  "use": [
-    {
-      "use": "clothes/components/mantle",
-      "params": {
-        "to": "ankle",
-        "centre": 180,
-        "span": 360,
-        "flare": 0.14,
-        "hem": "hem",
-        "over": "left",
-        "drop": "hip - armtop",
-        "capeCentre": "left",
-        "capeSpan": 200
-      }
-    }
-  ]
+  "trim": {
+   "pattern": "fabrics/plain",
+   "palette": "tyrian"
+  }
+ },
+ "params": {
+  "hem": 0
+ },
+ "use": [
+  {
+   "use": "clothes/components/mantle",
+   "params": {
+    "to": "ankle",
+    "centre": 180,
+    "span": 360,
+    "flare": 0.14,
+    "hem": "hem",
+    "over": "left",
+    "drop": "hip - collar"
+   }
+  }
+ ]
 }

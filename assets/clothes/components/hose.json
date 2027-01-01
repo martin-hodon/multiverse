@@ -1,11 +1,14 @@
 {
   "name": "Hose",
   "kind": "component",
-  "_about": "HOSE: a sheet round each leg from the hip to the ankle (or the foot), fitted, and one over the seat from the waist down -- joined hose, or breeches when they stop at the knee.",
+  "_about": "HOSE: a sheet round each leg from the hip to the ankle (or the foot), fitted, and one over the seat from the waist down -- joined hose, or breeches when they stop at the knee. TROUSERS stand off the leg by `thighLoose`, `kneeLoose` and `hemLoose` (straight, wide, flared from the knee; none: hose).",
   "params": {
     "from": "waist",
     "to": "ankle",
-    "feet": true
+    "feet": true,
+    "thighLoose": 0,
+    "kneeLoose": 0,
+    "hemLoose": 0
   },
   "pieces": [
     {
@@ -20,7 +23,25 @@
       "on": "leg",
       "from": "hip",
       "to": "to",
-      "fabric": "main"
+      "fabric": "main",
+      "slack": [
+        [
+          "hip",
+          0
+        ],
+        [
+          "thigh",
+          "thighLoose"
+        ],
+        [
+          "knee",
+          "kneeLoose"
+        ],
+        [
+          "to",
+          "hemLoose"
+        ]
+      ]
     },
     {
       "name": "foot",

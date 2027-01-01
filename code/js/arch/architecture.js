@@ -1,0 +1,1525 @@
+// Architecture engine: buildings composed from real architectural layers.
+// Where the animals are round (and get the banner/SDF treatment), buildings
+// are overwhelmingly cubic -- so honest low-poly geometry IS the cheap path:
+// a box is 12 triangles, an 10-gon column 40. Parts are pure data
+// ({shape, size, pos, color}) in METERS, generated layer by layer the way
+// the real buildings are composed, so one generator covers a whole family
+// (every Greek peripteral temple is the same five layers with different
+// numbers plugged in: crepidoma -> peristyle -> entablature -> roof -> cella).
+//
+// NO OUTLINE HULLS. Buildings used to carry a backface-only hull copy of every part, inflated in the vertex
+// shader to draw a 1px rim (outline.js, Shift+O). It was off by default and it cost a second copy of the whole
+// village -- eighty-one meshes and a fifth of a million triangles, built, walked and never drawn -- so it is
+// gone. The SDF engines still draw their 1px border, because theirs is a line in the shader and costs no
+// geometry at all. Part definitions may still carry `outline: false`; nothing reads it now.
+import * as THREE from "three";
+import { ASSETS } from "../base/catalogue.js";   // the items rooms are furnished with (assets/items), for the assembler
+import { wgslFn, uniform, attribute, positionGeometry, vec3 } from "three/tsl";
+import { SNOW } from "../plants/foliage.js";
+import { registerPatterns, patternOf, sizeOf as patternSize } from "../patterns/patterns.js";
+import { PREGEN, pregenOn, pregenMiss, tileKey, groupsKey, wallsKey, recordFor, packGroups, packWalls } from "../pregen/pregen.js";   // what code/build/pregen.py made once (tiles, finished geometry, wall fields)
+import { piecesOf } from "./finishpool.js";   // (a building's finishing shared out over the processors: archReady)
+import { mergeItems } from "./furniture.js";   // (a building's chairs, tables, beds: one set of triangles a material)
+import { floorTris, floorField, wallCells, wallField, lowDoors, walkedAsm, WALL_CELL } from "./fields.js";   // (what one walks on and into)
+import { finishPieces, ruleParams, partNames, withUses } from "./finish.js";
+import PAT_PALETTES from "../../../assets/patterns/palettes.json" with { type: "json" };
+import PAT_SHAPES from "../../../assets/patterns/shapes.json" with { type: "json" };
+import PAT_STONE from "../../../assets/patterns/stone.json" with { type: "json" };
+import PAT_FLOORS from "../../../assets/patterns/floors.json" with { type: "json" };
+import PAT_CARPETS from "../../../assets/patterns/carpets.json" with { type: "json" };
+import PAT_TILES from "../../../assets/patterns/tiles.json" with { type: "json" };
+import PAT_PAINTED from "../../../assets/patterns/painted.json" with { type: "json" };
+import PAT_ROOFS from "../../../assets/patterns/roofs.json" with { type: "json" };
+import PAT_PANELS from "../../../assets/patterns/panels.json" with { type: "json" };
+import PAT_TIMBER from "../../../assets/patterns/timber.json" with { type: "json" };
+import PAT_MATERIALS from "../../../assets/patterns/materials.json" with { type: "json" };
+import PAT_HERALDRY from "../../../assets/patterns/heraldry.json" with { type: "json" };
+import PAT_HIEROGLYPHS from "../../../assets/patterns/hieroglyphs.json" with { type: "json" };
+import PAT_MURALS from "../../../assets/patterns/murals.json" with { type: "json" };
+import PAT_GREEK from "../../../assets/patterns/greek.json" with { type: "json" };
+import PAT_ORNAMENT from "../../../assets/patterns/ornament.json" with { type: "json" };
+import PAT_MOSAIC from "../../../assets/patterns/mosaic.json" with { type: "json" };
+import PAT_GLASS from "../../../assets/patterns/glass.json" with { type: "json" };
+import "../patterns/ornament.js";   // (the layer kinds of that family: star patterns, knots, vines)
+import "../patterns/mosaic.js";   // (tesserae over a drawing)
+import "../patterns/medieval.js";   // (a figure in a drawing)
+import "../patterns/glass.js";   // (windows cut into panes)
+import { registerGreek } from "../patterns/greek.js";   // (vase and wall paintings: a pattern layer greek.js draws)
+import { registerMurals } from "../patterns/murals.js";   // (tomb paintings on walls: a pattern layer murals.js draws)
+import { registerGlyphs } from "../patterns/glyphs.js";   // (a wall of hieroglyphs is a pattern layer glyphs.js draws: its library from the catalogue)
+import FIN_ARENA from "../../../assets/finishes/arena.json" with { type: "json" };
+import FIN_COLOSSEUM from "../../../assets/finishes/colosseum.json" with { type: "json" };
+import FIN_BERLINER_DOM from "../../../assets/finishes/berliner-dom.json" with { type: "json" };
+import FIN_BLUE_MOSQUE from "../../../assets/finishes/blue-mosque.json" with { type: "json" };
+import FIN_CHICHEN_ITZA from "../../../assets/finishes/chichen-itza.json" with { type: "json" };
+import FIN_COLOGNE from "../../../assets/finishes/cologne.json" with { type: "json" };
+import FIN_DENDERA from "../../../assets/finishes/dendera.json" with { type: "json" };
+import FIN_GIZA from "../../../assets/finishes/giza.json" with { type: "json" };
+import FIN_DIDYMA from "../../../assets/finishes/didyma.json" with { type: "json" };
+import FIN_WINDMILL from "../../../assets/finishes/windmill.json" with { type: "json" };
+import FIN_EL_PILAR from "../../../assets/finishes/el-pilar.json" with { type: "json" };
+import FIN_FISHERMANS_BASTION from "../../../assets/finishes/fishermans-bastion.json" with { type: "json" };
+import FIN_FLORENCE from "../../../assets/finishes/florence.json" with { type: "json" };
+import FIN_FRAUENKIRCHE from "../../../assets/finishes/frauenkirche.json" with { type: "json" };
+import FIN_HAGIA_SOPHIA from "../../../assets/finishes/hagia-sophia.json" with { type: "json" };
+import FIN_HEPHAESTUS from "../../../assets/finishes/hephaestus.json" with { type: "json" };
+import FIN_KARLSKIRCHE from "../../../assets/finishes/karlskirche.json" with { type: "json" };
+import FIN_MAINZ from "../../../assets/finishes/mainz.json" with { type: "json" };
+import FIN_MARIA_LAACH from "../../../assets/finishes/maria-laach.json" with { type: "json" };
+import FIN_KANDARIYA from "../../../assets/finishes/kandariya.json" with { type: "json" };
+import FIN_MELK from "../../../assets/finishes/melk.json" with { type: "json" };
+import FIN_MILAN from "../../../assets/finishes/milan.json" with { type: "json" };
+import FIN_MORITZBURG from "../../../assets/finishes/moritzburg.json" with { type: "json" };
+import FIN_NOTRE_DAME from "../../../assets/finishes/notre-dame.json" with { type: "json" };
+import FIN_PANTHEON from "../../../assets/finishes/pantheon.json" with { type: "json" };
+import FIN_PARLIAMENT from "../../../assets/finishes/parliament.json" with { type: "json" };
+import FIN_PARTHENON from "../../../assets/finishes/parthenon.json" with { type: "json" };
+import FIN_SACRE_COEUR from "../../../assets/finishes/sacre-coeur.json" with { type: "json" };
+import FIN_SCHWERIN from "../../../assets/finishes/schwerin.json" with { type: "json" };
+import FIN_ST_BASIL from "../../../assets/finishes/st-basil.json" with { type: "json" };
+import FIN_ST_ISAACS from "../../../assets/finishes/st-isaacs.json" with { type: "json" };
+import FIN_ST_PAULS from "../../../assets/finishes/st-pauls.json" with { type: "json" };
+import FIN_STEPHANSDOM from "../../../assets/finishes/stephansdom.json" with { type: "json" };
+import FIN_SULTAN_QABOOS from "../../../assets/finishes/sultan-qaboos.json" with { type: "json" };
+import FIN_TAJ_MAHAL from "../../../assets/finishes/taj-mahal.json" with { type: "json" };
+import FIN_TEMPLE_OF_HEAVEN from "../../../assets/finishes/temple-of-heaven.json" with { type: "json" };
+import FIN_SHEIKH_ZAYED from "../../../assets/finishes/sheikh-zayed.json" with { type: "json" };
+import FIN_PONT_DU_GARD from "../../../assets/finishes/pont-du-gard.json" with { type: "json" };
+import FIN_ABU_SIMBEL from "../../../assets/finishes/abu-simbel.json" with { type: "json" };
+import FIN_TIKAL from "../../../assets/finishes/tikal.json" with { type: "json" };
+import FIN_PISA from "../../../assets/finishes/pisa.json" with { type: "json" };
+import FIN_REGENSBURG from "../../../assets/finishes/regensburg.json" with { type: "json" };
+import FIN_BYODO_IN from "../../../assets/finishes/byodo-in.json" with { type: "json" };
+import FIN_TOPKAPI from "../../../assets/finishes/topkapi.json" with { type: "json" };
+import FIN_JERONIMOS from "../../../assets/finishes/jeronimos.json" with { type: "json" };
+import FIN_PARK_GUELL from "../../../assets/finishes/park-guell.json" with { type: "json" };
+import FIN_PRAMBANAN from "../../../assets/finishes/prambanan.json" with { type: "json" };
+import FIN_DRACHENBURG from "../../../assets/finishes/drachenburg.json" with { type: "json" };
+import FIN_GRAND_PALACE from "../../../assets/finishes/grand-palace.json" with { type: "json" };
+import FIN_YUNDING from "../../../assets/finishes/yunding.json" with { type: "json" };
+import FIN_QASR_AL_NUR from "../../../assets/finishes/qasr-al-nur.json" with { type: "json" };
+import FIN_AUREA from "../../../assets/finishes/aurea.json" with { type: "json" };
+import FIN_CHENONCEAU from "../../../assets/finishes/chenonceau.json" with { type: "json" };
+import FIN_NOTRE_DAME_GARDE from "../../../assets/finishes/notre-dame-garde.json" with { type: "json" };
+import FIN_ALEXANDER_NEVSKY from "../../../assets/finishes/alexander-nevsky.json" with { type: "json" };
+import FIN_HOHENZOLLERN from "../../../assets/finishes/hohenzollern.json" with { type: "json" };
+import FIN_BELVEDERE from "../../../assets/finishes/belvedere.json" with { type: "json" };
+import FIN_MONTJUIC from "../../../assets/finishes/montjuic.json" with { type: "json" };
+import FIN_US_CAPITOL from "../../../assets/finishes/us-capitol.json" with { type: "json" };
+import FIN_FULDA from "../../../assets/finishes/fulda.json" with { type: "json" };
+import FIN_FRAUENKIRCHE_MUNICH from "../../../assets/finishes/frauenkirche-munich.json" with { type: "json" };
+import FIN_ST_PETERS from "../../../assets/finishes/st-peters.json" with { type: "json" };
+import FIN_ALBRECHTSBURG from "../../../assets/finishes/albrechtsburg.json" with { type: "json" };
+import FIN_IMAM_MOSQUE from "../../../assets/finishes/imam-mosque.json" with { type: "json" };
+import FIN_FORBIDDEN_CITY from "../../../assets/finishes/forbidden-city.json" with { type: "json" };
+import FIN_ST_MARKS from "../../../assets/finishes/st-marks.json" with { type: "json" };
+import FIN_DOME_OF_THE_ROCK from "../../../assets/finishes/dome-of-the-rock.json" with { type: "json" };
+import FIN_EIFFEL_TOWER from "../../../assets/finishes/eiffel-tower.json" with { type: "json" };
+import FIN_SUMMER_PALACE from "../../../assets/finishes/summer-palace.json" with { type: "json" };
+import FIN_ANGKOR_WAT from "../../../assets/finishes/angkor-wat.json" with { type: "json" };
+import FIN_BOROBUDUR from "../../../assets/finishes/borobudur.json" with { type: "json" };
+import FIN_HIMEJI from "../../../assets/finishes/himeji.json" with { type: "json" };
+import FIN_HORYUJI from "../../../assets/finishes/horyuji.json" with { type: "json" };
+import FIN_KINKAKUJI from "../../../assets/finishes/kinkakuji.json" with { type: "json" };
+import FIN_FUSHIMI_INARI from "../../../assets/finishes/fushimi-inari.json" with { type: "json" };
+import FIN_ULM from "../../../assets/finishes/ulm.json" with { type: "json" };
+import FIN_ZWINGER from "../../../assets/finishes/zwinger.json" with { type: "json" };
+import FIN_CORDOBA from "../../../assets/finishes/cordoba.json" with { type: "json" };
+import FIN_ALHAMBRA from "../../../assets/finishes/alhambra.json" with { type: "json" };
+import { assemble, registerSource, docOf, itemOf, itemSplitOf, ovalOf } from "./assemble.js";   // the COMPONENT engine (arch/): buildings composed from real parts
+// the buildings' definitions, with every other asset in the world (assets/, docs/assets.md)
+// the Thai kit (code/tools/archgen/thai.py: the Grand Palace's halls, prasats, spires, chedis, prangs, walls, gates, yakshas)
+// the VILLAGE (code/tools/archgen/village.py): its buildings and the furniture that carries their life (beds, seats, work places)
+import { archCurve } from "./profiles.js";   // how far a given arch profile rises over its span; its outline
+import { LIGHT } from "../engine/light.js";
+import { drawTilesNow, glassMat, archMaterial, placedMaterial, finishTilesOf, finishMaterial, glassFinishMaterial, castLightMaterial, woodMaterial, plainStone } from "./archmat.js";   // how its surfaces are shaded (kept apart: the startup cache files geometry by this file's code)
+export { placedMaterial, finishTilesOf, woodMaterial, plainStone };
+
+
+
+// Shared weather uniform: 0..1 snow cover. Every archMaterial references
+// this same object, so the demo flips all buildings at once.
+export { SNOW };   // (snow lying -- one flag, kept in foliage.js, which the leaves read too)
+
+
+// ---- FINISHES: patterned surfaces (code/js/arch/finish.js says which surface is what; patterns.js draws the tiles) ------------
+// The pattern library: every family, and the palettes. A building's finish (assets/finishes/<building>.json) names
+// patterns from it; the asset viewer shows it.
+export const PATTERN_FAMILIES = { palettes: PAT_PALETTES, shapes: PAT_SHAPES, stone: PAT_STONE, floors: PAT_FLOORS, carpets: PAT_CARPETS,
+                   tiles: PAT_TILES, painted: PAT_PAINTED, roofs: PAT_ROOFS, panels: PAT_PANELS, timber: PAT_TIMBER,
+                   materials: PAT_MATERIALS, heraldry: PAT_HERALDRY, hieroglyphs: PAT_HIEROGLYPHS, murals: PAT_MURALS, greek: PAT_GREEK, ornament: PAT_ORNAMENT, mosaic: PAT_MOSAIC, glass: PAT_GLASS,
+                   fabrics: ASSETS.get("patterns/fabrics") };   // (the cloth a room's cushions, hangings and bedding are of: the tailor's own, clothes.js)
+registerPatterns(PATTERN_FAMILIES);
+// (the whole library, exported: archmat.js drawTilesAhead's workers register the same)
+export const PATTERN_LIBRARY = { families: PATTERN_FAMILIES, glyphs: Object.fromEntries(ASSETS.under("glyphs/")),
+                                 murals: Object.fromEntries(ASSETS.under("murals/")),
+                                 greek: Object.fromEntries(ASSETS.under("greek/")) };
+registerGlyphs(PATTERN_LIBRARY.glyphs);
+registerMurals(PATTERN_LIBRARY.murals);
+registerGreek(PATTERN_LIBRARY.greek);
+// every building's finish, by its document (archBuilding finds its own; Florence and the arena are built by code and ask)
+export const FINISHES = { "alhambra": FIN_ALHAMBRA, "cordoba": FIN_CORDOBA, "regensburg": FIN_REGENSBURG, "byodo-in": FIN_BYODO_IN, "topkapi": FIN_TOPKAPI, "jeronimos": FIN_JERONIMOS, "park-guell": FIN_PARK_GUELL, "prambanan": FIN_PRAMBANAN, "drachenburg": FIN_DRACHENBURG, "grand-palace": FIN_GRAND_PALACE, "yunding": FIN_YUNDING, "qasr-al-nur": FIN_QASR_AL_NUR, "aurea": FIN_AUREA, "chenonceau": FIN_CHENONCEAU, "notre-dame-garde": FIN_NOTRE_DAME_GARDE, "alexander-nevsky": FIN_ALEXANDER_NEVSKY, "hohenzollern": FIN_HOHENZOLLERN, "belvedere": FIN_BELVEDERE, "montjuic": FIN_MONTJUIC, "us-capitol": FIN_US_CAPITOL, "fulda": FIN_FULDA, "frauenkirche-munich": FIN_FRAUENKIRCHE_MUNICH, "st-peters": FIN_ST_PETERS, "albrechtsburg": FIN_ALBRECHTSBURG, "forbidden-city": FIN_FORBIDDEN_CITY, "st-marks": FIN_ST_MARKS, "dome-of-the-rock": FIN_DOME_OF_THE_ROCK, "eiffel-tower": FIN_EIFFEL_TOWER, "arena": FIN_ARENA, "colosseum": FIN_COLOSSEUM, "pont-du-gard": FIN_PONT_DU_GARD, "abu-simbel": FIN_ABU_SIMBEL, "tikal": FIN_TIKAL, "pisa": FIN_PISA, "berliner-dom": FIN_BERLINER_DOM, "blue-mosque": FIN_BLUE_MOSQUE, "chichen-itza": FIN_CHICHEN_ITZA, "cologne": FIN_COLOGNE, "dendera": FIN_DENDERA, "giza": FIN_GIZA, "didyma": FIN_DIDYMA, "windmill": FIN_WINDMILL, "el-pilar": FIN_EL_PILAR, "fishermans-bastion": FIN_FISHERMANS_BASTION, "florence": FIN_FLORENCE, "frauenkirche": FIN_FRAUENKIRCHE, "hagia-sophia": FIN_HAGIA_SOPHIA, "hephaestus": FIN_HEPHAESTUS, "kandariya": FIN_KANDARIYA, "karlskirche": FIN_KARLSKIRCHE, "mainz": FIN_MAINZ, "maria-laach": FIN_MARIA_LAACH, "melk": FIN_MELK, "milan": FIN_MILAN, "moritzburg": FIN_MORITZBURG, "notre-dame": FIN_NOTRE_DAME, "pantheon": FIN_PANTHEON, "parliament": FIN_PARLIAMENT, "parthenon": FIN_PARTHENON, "sacre-coeur": FIN_SACRE_COEUR, "schwerin": FIN_SCHWERIN, "st-basil": FIN_ST_BASIL, "st-isaacs": FIN_ST_ISAACS, "st-pauls": FIN_ST_PAULS, "stephansdom": FIN_STEPHANSDOM, "sultan-qaboos": FIN_SULTAN_QABOOS, "taj-mahal": FIN_TAJ_MAHAL, "temple-of-heaven": FIN_TEMPLE_OF_HEAVEN, "sheikh-zayed": FIN_SHEIKH_ZAYED, "imam-mosque": FIN_IMAM_MOSQUE, "summer-palace": FIN_SUMMER_PALACE, "angkor-wat": FIN_ANGKOR_WAT, "borobudur": FIN_BOROBUDUR, "himeji": FIN_HIMEJI, "horyuji": FIN_HORYUJI, "kinkakuji": FIN_KINKAKUJI, "fushimi-inari": FIN_FUSHIMI_INARI, "ulm": FIN_ULM, "zwinger": FIN_ZWINGER };
+// the finishes these landmarks (built already: index.html placed them by their footprints) and the village's land will
+// be built with -- every village/ finish (the fields, the riverside, the three mines) and the windmill's -- and, as a
+// finish of their own, the materials of the items a landmark is furnished with (index.html: their tiles drawn while the
+// map grows, archmat.js drawTilesAhead)
+export const finishesAhead = (keys) => [...keys.flatMap((k) => {
+  const a = BUILDINGS[k].arch;
+  if (!a) return [];
+  const asm = archAssembly(a.def, a.params), items = new Map();
+  for (const p of asm.parts) if (p.kind === "item") for (const g of itemOf(p.item).groups) items.set(g.material.key, g.material);
+  return [a.finish, { rules: [...items.values()].map((m) => ({ pattern: m.pattern, palette: m.palette, scale: m.scale, params: m.params })) }];
+}), FINISHES.windmill, ...[...ASSETS.under("finishes/")].filter(([, v]) => v.building?.startsWith("architecture/village/")).map(([, v]) => v)];
+export const finishRuleSize = (r) => patternSize(patternOf(r.pattern), ruleParams(r));
+// the finished building: its pieces (code/js/arch/finish.js), one mesh per rule -- a pattern's in the finish material, a plain
+// stone's (and whatever no rule took: the building's `stone`) in the building material, coloured in its vertices;
+// the glass no rule took in the glass
+// A MONUMENT (a named building of the Architecture shelf: architecture/<name>, not a village's or a dwelling's house) is
+// kept and cleaned: no moss on its roofs (the user, 2026-12-20); the windmill is any old mill, mossy as the houses
+const monument = (finish) => /^architecture\/[^/]+$/.test(finish.building ?? "") && finish.building !== "architecture/windmill";
+const hexOf = (c, d) => c === undefined ? d : typeof c === "number" ? c : parseInt(String(c).replace("#", ""), 16);
+function finishMeshes(asm, finish, { side, glassColor = 0x4d5f7a, pieces = null } = {}) {
+  // (the pieces pregenerated, if pregen/ has them for exactly this assembly and finish -- they are most of a
+  //  building's cost: every surface told inside from outside by rays)
+  const pk = !pieces && pregenOn() ? groupsKey(asm, finish, finishRuleSize, LIGHT.dir) : null;
+  const cached = pk && PREGEN.groups.get(pk);
+  const groups = cached ? cached.map((g) => ({ ...g, rule: g.rule >= 0 ? finish.rules[g.rule] : null }))
+                        : pieces ?? finishPieces(asm, finish, { sizeOf: finishRuleSize, sun: LIGHT.dir, mix: false }).groups;
+  if (pk && !cached && PREGEN.record) recordFor("groups", pk, packGroups(groups, finish));
+  // (the generator notes every tile this building's rules draw with -- a material shared with a building made
+  //  earlier never asks for its tile again, and the game fetches a building's tiles by this list)
+  if (PREGEN.record) for (const g of groups) if (g.rule?.pattern) recordFor("tiles", tileKey(g.rule.pattern, g.rule.palette, ruleParams(g.rule), g.rule.res), null);
+  if (pk && !cached) pregenMiss("geometry", finish.building ?? "", pk);
+  const stone = finish.stone ?? {};
+  const out = new THREE.Group();
+  for (const g of groups) {
+    if (!g.pos.length) continue;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(g.pos, 3));
+    geo.setAttribute("normal", new THREE.BufferAttribute(g.nor, 3));
+    let mat;
+    if (g.rule?.pattern) { geo.setAttribute("aUV", new THREE.BufferAttribute(g.uv, 2)); mat = g.cast ? castLightMaterial(g.rule, geo) : g.rule.map === "opening" ? glassFinishMaterial(g.rule, geo) : finishMaterial(monument(finish) ? { ...g.rule, moss: false } : g.rule, side, !!finish.open, geo); }
+    else if (g.glass && !g.rule) { paintGeometry(geo, glassColor, glassColor); mat = glassMat; }
+    else {
+      const r = g.rule ?? stone;
+      paintGeometry(geo, hexOf(r.color, hexOf(stone.color, 0xd9cdb4)), hexOf(r.accent, hexOf(stone.accent, 0xc2b598)));
+      mat = archMaterial(side, r.pat ?? (g.rule ? undefined : stone.pat));
+    }
+    geo.computeBoundingSphere();
+    out.add(new THREE.Mesh(geo, mat));
+  }
+  return out;
+}
+
+// AN ITEM, DRAWN (items.js builds it: its triangles one set per material): one mesh per material, each in the finish
+// material of its pattern -- shared with every building and item drawn in the same pattern and colours, so the world's
+// merge joins them. (A material's `side` "double": thin things seen from both sides.)
+export function itemGeometry(g) {
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(g.pos, 3));
+  geo.setAttribute("normal", new THREE.BufferAttribute(g.nor, 3));
+  geo.setAttribute("aUV", new THREE.BufferAttribute(g.uv, 2));
+  geo.setIndex(new THREE.BufferAttribute(g.idx, 1));
+  geo.computeBoundingSphere();
+  if (g.src) geo.userData.items = { [g.src]: g.idx.length / 3 };   // (which item's triangles these are: itemBudget)
+  return geo;
+}
+// THE IN-GAME BUDGET (2026-11-22, docs/items.md): the triangles the scene holds, by the item they came from -- every
+// geometry made of items carries `userData.items` { path: triangles of one copy } (itemGeometry, itemMeshes' merged
+// furniture, tools.js paintedGeometry), a batched pool its shapes' (batchpool.js `userData.geos`). Walks the scene:
+// { items: { path: { tris, copies } }, other: { name: tris }, total, inView } -- `view` (a camera) counts only what
+// stands in its frustum (a building by its bounding sphere; an instanced or batched copy as three culls it, or not at all).
+export function itemBudget(scene, view = null) {
+  const items = {}, other = {}, fr = new THREE.Frustum(), sph = new THREE.Sphere(), M = new THREE.Matrix4();
+  if (view) { view.updateMatrixWorld(); fr.setFromProjectionMatrix(M.multiplyMatrices(view.projectionMatrix, view.matrixWorldInverse)); }
+  let total = 0;
+  const seen = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+  const add = (map, k) => { for (const [p, t] of Object.entries(map)) { const e = items[p] ??= { tris: 0, copies: 0 }; e.tris += t * k; e.copies += k; } };
+  scene.traverse((o) => {
+    if (!(o.isMesh || o.isInstancedMesh || o.isBatchedMesh) || !seen(o)) return;
+    const geo = o.geometry, per = (geo?.index?.count ?? geo?.attributes?.position?.count ?? 0) / 3;
+    if (o.isBatchedMesh) {
+      const geos = o.userData.geos ?? [], info = o._instanceInfo ?? [];
+      for (let i = 0; i < info.length; i++) { const f = info[i]; if (!f?.active || !f.visible) continue;
+        const g = geos[f.geometryIndex]; if (!g) continue;
+        if (view) { o.getMatrixAt(i, M); if (!g.boundingSphere) g.computeBoundingSphere(); sph.copy(g.boundingSphere).applyMatrix4(M.premultiply(o.matrixWorld)); if (!fr.intersectsSphere(sph)) continue; }
+        const t = (g.index?.count ?? g.attributes.position.count) / 3; total += t;
+        if (g.userData.items) add(g.userData.items, 1); else other[o.name || "batched"] = (other[o.name || "batched"] ?? 0) + t; }
+      return;
+    }
+    let k = o.isInstancedMesh ? o.count : geo?.instanceCount ?? 1;
+    if (!isFinite(k)) k = 1;
+    if (view && o.frustumCulled && !o.isInstancedMesh) { if (!geo.boundingSphere) geo.computeBoundingSphere(); sph.copy(geo.boundingSphere).applyMatrix4(o.matrixWorld); if (!fr.intersectsSphere(sph)) return; }
+    total += per * k;
+    if (geo.userData.items) add(geo.userData.items, k);
+    else { let r = o, name = o.name || geo.type; while (r.parent && r.parent.parent) { r = r.parent; if (r.name) name = r.name; } other[name] = (other[name] ?? 0) + per * k; }
+  });
+  return { items, other, total };
+}
+// (geo: the geometry it is for -- the tile array gives it its slot: archmat.js finishMaterial)
+// (`item`: its pattern's v is no height over the ground -- no rain runs or splashed foot, a wall's)
+export const itemMaterial = (m, open = false, geo = null) => finishMaterial({ item: true, pattern: m.pattern, palette: m.palette, scale: m.scale, params: m.params, ...(m.opacity < 1 ? { opacity: m.opacity } : {}) }, m.side, open, geo);
+const itemMesh = (g, Mesh = THREE.Mesh, ...rest) => { const geo = itemGeometry(g), m = new Mesh(geo, itemMaterial(g.material, false, geo), ...rest); m.userData.roles = g.roles; m.userData.material = g.material.name; return m; };   // (roles: which parts drew into it -- driving.js finds a car's lamps by them)
+export function itemObject(built) {
+  const out = new THREE.Group();
+  out.name = built.name ?? "item";
+  for (const g of built.groups) out.add(itemMesh(g));
+  // ITS HINGED PIECES (built with split: items.js hinge -- a car's doors, its bonnet): each in a pivot of its own, turned
+  // by setOpen(share 0..1, which: an id's start or all) about its axis
+  // (a joint's kids -- hinges on a hinged piece, a jack-knife door's second leaf -- ride in its pivot: their pivots and
+  // axes are given as the item stands shut, so each sits at its pivot less its parent's)
+  const axisV = new THREE.Vector3(), joints = [];
+  const mount = (list, into, at) => { for (const j of list) {
+    const pv = new THREE.Group(); pv.name = j.id; const base = j.pivot.map((v, i) => v - at[i]); pv.position.set(...base);
+    for (const g of j.groups) { const m = itemMesh(g); m.position.set(-j.pivot[0], -j.pivot[1], -j.pivot[2]); pv.add(m); }
+    into.add(pv); joints.push({ ...j, base, group: pv });
+    mount(j.kids ?? [], pv, j.pivot);
+  } };
+  mount(built.joints ?? [], out, [0, 0, 0]);
+  out.userData.joints = joints;
+  // (a joint with a `by` -- a front wheel's steer -- is turned by setDrive(name, -1..1), not by setOpen)
+  const put = (j, t0) => { const r = j.range ?? [0, 1], t = j.by ? Math.max(-1, Math.min(1, t0)) : Math.max(0, Math.min(1, (t0 - r[0]) / ((r[1] - r[0]) || 1))); return j.move ? j.group.position.set(j.base[0] + j.move[0] * t, j.base[1] + j.move[1] * t, j.base[2] + j.move[2] * t)   // (a slide)
+                               : j.group.quaternion.setFromAxisAngle(axisV.set(...j.axis), j.max * t); };
+  out.userData.setOpen = (t, which = null) => { for (const j of joints) if (!j.by && (!which || j.id.startsWith(which))) put(j, t); };
+  out.userData.setDrive = (name, t) => { for (const j of joints) if (j.by === name) put(j, t); };
+  for (const j of joints) put(j, j.open ?? 0);
+  return out;
+}
+// AN ITEM OUT OF THE CATALOGUE (assets/items), by path: as one group (itemGroup: a barge, a water wheel, a cart's body)
+// or as `count` instanced copies (itemInstanced: the freight's casks and sacks, the fleet's wheels) -- the same API the
+// parts-list helpers have (buildBuilding, buildInstanced: root, set(i, matrix), commit()), so a prop moves from code to
+// an asset without its user changing. `built` is the item as items.js made it (its params, its markers).
+export function itemGroup(path, { seed = 1, params = {}, materials = null } = {}) {
+  const built = itemOf({ path, seed, params, materials }), g = itemObject(built);
+  g.userData.built = built;
+  return g;
+}
+// ...or WITH ITS JOINTS, each copy its own (a car you drive: its doors open, its front wheels steer -- userData.setOpen, setDrive)
+export function itemJointed(path, { seed = 1, params = {}, materials = null } = {}) {
+  const built = itemSplitOf({ path, seed, params, materials }), g = itemObject(built);
+  g.userData.built = built;
+  return g;
+}
+export function itemInstanced(path, count, { seed = 1, params = {}, materials = null } = {}) {
+  const built = itemOf({ path, seed, params, materials }), root = new THREE.Group(), meshes = [];
+  root.name = built.name ?? path;
+  for (const g of built.groups) {
+    const im = itemMesh(g, THREE.InstancedMesh, count);
+    im.frustumCulled = false;   // copies roam the whole world
+    root.add(im); meshes.push(im);
+  }
+  return { root, built, set(i, mat) { for (const im of meshes) im.setMatrixAt(i, mat); }, commit() { for (const im of meshes) im.instanceMatrix.needsUpdate = true; } };
+}
+
+
+// what a part is painted with: its colour and its accent, per vertex, exactly the values the uniforms carried
+// (THREE.Color does the same sRGB -> linear conversion either way, so the shader sees the same numbers).
+// A DOOR'S PANEL, shaped to its doorway: straight up to `spring` over the floor, then the opening's own head (code/js/arch/profiles.js
+// archCurve -- flat, segmental, semicircular, pointed...), 3cm clear of the jambs and 2cm under the head, with iron strap
+// hinges and a knob on both faces. In the hinge's frame: x across the doorway from the hinge, y up from the floor, z
+// through the panel. A door without a head (the older buildings' `{ w, h }`) is flat, 12cm short of `h` as it always was.
+// One geometry per shape: the game draws every door of a shape in one instanced draw.
+const doorPanels = new Map();
+// AN OPENING'S OUTLINE AS A SLAB, `T` thick about z = 0: from the sill (x 0..w) up the jambs to the springing `top`
+// and over the head (archCurve, the opening's own) -- a door's panel, a window's pane or shutter, exactly its opening
+function openingSlab(w, top, head, T) {
+  const curve = archCurve(w / 2, head ?? { profile: "flat" }), shape = new THREE.Shape();
+  shape.moveTo(0, 0); shape.lineTo(w, 0);
+  for (let i = curve.length - 1; i >= 0; i--) shape.lineTo(w / 2 + curve[i][0], top + curve[i][1]);   // up one side, over the head, down the other
+  shape.lineTo(0, 0);
+  const g = new THREE.ExtrudeGeometry(shape, { depth: T, bevelEnabled: false, curveSegments: 4 });
+  g.translate(0, 0, -T / 2);
+  return g;
+}
+// a WINDOW's pane (glass) or shutter (wood) shaped to its opening when it has a head (an arched window: the pane
+// fills the arch too); one geometry per shape, shared by every window of it
+const windowPanes = new Map();
+export function windowPane({ w, h, spring, head }, wood = false) {
+  const sp = spring ?? h, key = `${w.toFixed(3)}|${sp.toFixed(3)}|${JSON.stringify(head)}|${wood}`;
+  if (!windowPanes.has(key)) {
+    const g = openingSlab(w, sp, head, .06);
+    windowPanes.set(key, wood ? paintGeometry(g, 0x6e4c2e) : g);
+  }
+  return windowPanes.get(key);
+}
+export function doorPanel({ w, h, spring, head }) {
+  const hd = head ?? { profile: "flat" }, sp = head ? spring ?? h : h - .12;
+  const key = `${w.toFixed(3)}|${sp.toFixed(3)}|${JSON.stringify(hd)}`;
+  if (doorPanels.has(key)) return doorPanels.get(key);
+  const c = 0, top = sp, T = .07, iron = 0x2b2926;   // (the panel IS the opening: jambs, head and sill, no gap round it)
+  const panel = openingSlab(w, top, hd, T);
+  const parts = [paintGeometry(panel, 0x5a3c22)];
+  for (const y of [.3, Math.max(.6, top - .35)]) for (const zs of [-1, 1]) {   // the strap hinges, out from the hinge side
+    const g = new THREE.BoxGeometry(w * .72, .05, .012); g.translate(c + w * .36, y, zs * (T / 2 + .006)); parts.push(paintGeometry(g, iron, iron));
+  }
+  const kx = w - c - .12, ky = Math.min(1.0, top - .25);                        // the knob on the latch side, through the panel
+  const spindle = new THREE.CylinderGeometry(.012, .012, T + .1, 6); spindle.rotateX(Math.PI / 2); spindle.translate(kx, ky, 0);
+  parts.push(paintGeometry(spindle, iron, iron));
+  for (const zs of [-1, 1]) { const k = new THREE.SphereGeometry(.035, 8, 6); k.translate(kx, ky, zs * (T / 2 + .05)); parts.push(paintGeometry(k, iron, iron)); }
+  const flat = parts.map((g) => (g.index ? g.toNonIndexed() : g)), geo = new THREE.BufferGeometry();
+  for (const name of ["position", "normal", "uv", "aC", "aC2"]) {
+    const size = flat[0].attributes[name].itemSize, arr = new Float32Array(flat.reduce((n, g) => n + g.attributes[name].count * size, 0));
+    let o = 0; for (const g of flat) { arr.set(g.attributes[name].array, o); o += g.attributes[name].array.length; }
+    geo.setAttribute(name, new THREE.BufferAttribute(arr, size));
+  }
+  doorPanels.set(key, geo);
+  return geo;
+}
+export function paintGeometry(geo, color, accent) {
+  const n = geo.attributes.position.count;
+  const c = new THREE.Color(color), a = new THREE.Color(accent ?? 0xffffff);
+  const cs = new Float32Array(n * 3), as = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    cs[i * 3] = c.r; cs[i * 3 + 1] = c.g; cs[i * 3 + 2] = c.b;
+    as[i * 3] = a.r; as[i * 3 + 1] = a.g; as[i * 3 + 2] = a.b;
+  }
+  geo.setAttribute("aC", new THREE.BufferAttribute(cs, 3));
+  geo.setAttribute("aC2", new THREE.BufferAttribute(as, 3));
+  return geo;
+}
+
+// ---- primitives -----------------------------------------------------------
+
+// triangular prism, ridge along Z, origin at the base-rectangle center --
+// one of these is a whole gable roof: the sloped planes plus both pediment
+// triangles as its end caps
+function gablePrism(w, h, len) {
+  const hw = w / 2, hl = len / 2;
+  const A0 = [-hw, 0, -hl], B0 = [hw, 0, -hl], C0 = [0, h, -hl];
+  const A1 = [-hw, 0, hl], B1 = [hw, 0, hl], C1 = [0, h, hl];
+  const tris = [
+    A1, B1, C1,                      // front pediment (+z)
+    B0, A0, C0,                      // back pediment (-z)
+    A0, B0, B1, A0, B1, A1,          // underside
+    B0, C0, C1, B0, C1, B1,          // right slope
+    A0, A1, C1, A0, C1, C0,          // left slope
+  ];
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(tris.flat(), 3));
+  geo.computeVertexNormals();        // non-indexed -> flat faces
+  return geo;
+}
+
+const geoCache = new Map();
+function geoFor(shape, size, inflate = 0) {
+  const key = shape + inflate + JSON.stringify(size);
+  if (geoCache.has(key)) return geoCache.get(key);
+  let g;
+  if (shape === "box") g = new THREE.BoxGeometry(size[0] + 2 * inflate, size[1] + 2 * inflate, size[2] + 2 * inflate);
+  // `a0`/`span` (radians, a0 measured from +z the way a yaw is) make it an ARC of a cylinder rather than the
+  // whole round: the marble course round a cathedral's tribune, which is five bays of a ten-bay ring and not a
+  // ring at all -- drawn full, the other half of it hangs in the air beside the building.
+  else if (shape === "cyl") g = new THREE.CylinderGeometry(size.r1 + inflate, size.r2 + inflate, size.h + 2 * inflate, size.seg ?? 10, 1, !!size.open, size.a0 ?? 0, size.span ?? Math.PI * 2);
+  else if (shape === "sphere") g = new THREE.SphereGeometry(size.r + inflate, 10, 8);
+  else if (shape === "capsule") g = new THREE.CapsuleGeometry(size.r + inflate, size.len, 3, 8);   // { r, len }: len = the straight middle, as in the species rigs
+  else if (shape === "panel") g = new THREE.PlaneGeometry(size[0] + 2 * inflate, size[1] + 2 * inflate);   // [w, h]: a flat sheet facing +-z, no thickness (a cut-out crop row: no edge faces)
+  else if (shape === "arch") {
+    // half-cylinder, flat side down, thickness along z -- a Roman arch top
+    g = new THREE.CylinderGeometry(size.r + inflate, size.r + inflate, size.t + 2 * inflate, 10, 1, false, 0, Math.PI);
+    g.rotateX(Math.PI / 2);
+    g.rotateZ(Math.PI / 2);
+  } else if (shape === "hwall") {
+    // a wall with real rectangular openings (windows, doors) cut through it:
+    // one extruded mesh regardless of hole count. Origin at the wall's base
+    // center; size { w, h, t, holes: [[u, y, hw, hh], ...] }.
+    const w2 = size.w / 2 + inflate, top = size.h + inflate, y0 = -inflate;
+    const s = new THREE.Shape();
+    s.moveTo(-w2, y0); s.lineTo(w2, y0); s.lineTo(w2, top); s.lineTo(-w2, top);
+    for (const [u, y, hw, hh] of size.holes ?? []) {
+      const a = Math.max(.05, hw / 2 - inflate), c = Math.max(.05, hh - 2 * inflate);
+      const hp = new THREE.Path();
+      hp.moveTo(u - a, y + inflate); hp.lineTo(u - a, y + inflate + c);
+      hp.lineTo(u + a, y + inflate + c); hp.lineTo(u + a, y + inflate);
+      s.holes.push(hp);
+    }
+    const dep = size.t + 2 * inflate;
+    g = new THREE.ExtrudeGeometry(s, { depth: dep, bevelEnabled: false });
+    g.translate(0, 0, -dep / 2);
+  } else if (shape === "spandrel") {
+    // wall panel with a PERFECT semicircular arch bitten out of its underside
+    // (origin at the arch spring line), extruded to real wall depth -- the
+    // opening is a true arc you see and walk through, and the inflated
+    // outline copy's smaller bite draws the dark rim around the curve
+    const w2 = size.w / 2 + inflate, top = size.h + inflate, r = Math.max(.05, size.r - inflate), y0 = -inflate;
+    const s = new THREE.Shape();
+    s.moveTo(-w2, y0);
+    s.lineTo(-r, y0);
+    s.absarc(0, y0, r, Math.PI, 0, true);
+    s.lineTo(w2, y0);
+    s.lineTo(w2, top);
+    s.lineTo(-w2, top);
+    const d = size.t + 2 * inflate;
+    g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false, curveSegments: 24 });
+    g.translate(0, 0, -d / 2);
+  } else if (shape === "wedge") {
+    // flat right-triangle plate: legs along +x and +z from the origin
+    // corner, size = [legX, height, legZ]
+    const lx = size[0] + inflate, lz = size[2] + inflate, hh = size[1] + 2 * inflate;
+    const s = new THREE.Shape();
+    s.moveTo(-inflate, inflate); s.lineTo(lx, inflate); s.lineTo(-inflate, -lz);
+    g = new THREE.ExtrudeGeometry(s, { depth: hh, bevelEnabled: false });
+    g.rotateX(-Math.PI / 2);
+    g.translate(0, -hh / 2, 0);
+  } else g = gablePrism(size[0] + 3 * inflate, size[1] + 2 * inflate, size[2] + 2 * inflate);
+  geoCache.set(key, g);
+  return g;
+}
+
+// ---- the COMPONENT engine, in the village ------------------------------------------------------------------
+// arch/ builds a building the way it is actually composed -- an opening's profile, a wall face, a bay, a ring
+// of bays, a storey -- and its triangles are exact: welded, closed, no T-junctions, and a ring of bays that
+// meets itself when it comes round. The definitions are JSON (assets/architecture) and the lab that shows them is
+// arch_lab.html.
+//   Here the parts and their instances are baked into ONE flat-shaded mesh in the village's own stone, because
+// the village draws a static building as a single mesh and merges it with its neighbours. Flat normals come
+// from the triangles themselves (the engine welds its vertices, which is what makes the pieces MEET, so there
+// are no per-corner normals to average and none are wanted: architecture is flat faces and sharp arrises).
+// THE DEFINITIONS come straight from the catalogue, by their path under architecture/ ("melk", "components/chhatri",
+// "dwellings/yurt") -- and every item by its own (items/furniture/...) -- each read when something is first built from it
+// (creatures.js Bank): there is no list of them here to keep in step with the index.
+registerSource((k) => ASSETS.get(k.startsWith("items/") ? k : "architecture/" + k));
+for (const [, v] of ASSETS.under("finishes/")) if (v.building?.startsWith("architecture/")) FINISHES[v.building.slice(13)] ??= v;
+// (a site's finish may use its buildings' own -- the Acropolis's, the Parthenon's for the Parthenon: code/js/arch/finish.js withUses)
+for (const [k, f] of Object.entries(FINISHES)) if (f?.rules?.some((r) => r.use)) FINISHES[k] = withUses(f, docOf(k), { finishes: FINISHES, docOf });
+// (A WORLD'S OWN PICTURES. A planned window or mosaic takes its seed from the world and the building, so Notre-Dame's "medallion story" is not Cologne's, and another world's is another again; what it shows is still the plan's -- the Deesis stays the Deesis. One seed per pattern per building: rules sharing a pattern still share a tile. Called once, before any tile is drawn)
+export function seedFinishes(world) {
+  const hash = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return ((h ^ (h >>> 15)) >>> 0) % 99991 + 1; };
+  const planned = (n) => { const d = patternOf(n); return !d?.pinned && !!d?.layers?.some((L) => L.seed !== undefined && (L.plan || L.theme || L.follow !== undefined) && (L.kind === "mosaic" || L.kind === "glass")); };
+  const seed = (k, f) => { for (const r of f?.rules ?? []) if (r.pattern && /^(mosaic|glass)\//.test(r.pattern) && planned(r.pattern)) r.params = { ...r.params, seed: hash(`${world}|${k}|${r.pattern}`) }; };
+  for (const [k, f] of Object.entries(FINISHES)) seed(k, f);
+  // (BUILDINGS is left alone: its entries are lazy, reading one builds it, and a building takes its finish from FINISHES)
+}
+const archCacheAsm = new Map();
+// `yaw` (degrees, among the params): the whole building TURNED about its origin -- a house facing its street. The
+// assembly itself is turned (every instance of every part), so its mesh, its floors and walls, its finish and its
+// markers all come out turned alike, and nothing downstream has to know.
+export function archAssembly(name, params = {}, build = null) {
+  const { yaw = 0, ...own } = params;
+  if (typeof name !== "string") return turnAssembly(assemble(name, build ? { ...own, build } : own), yaw);   // a document itself (the asset viewer's, edited and not yet saved)
+  const key = name + "|" + JSON.stringify(params) + "|" + (build ?? []).join(",");
+  if (!archCacheAsm.has(key)) {
+    const doc = docOf(name);          // (a building, or a component the library holds)
+    if (!doc) throw new Error(`architecture: no component definition "${name}"`);
+    archCacheAsm.set(key, turnAssembly(assemble(doc, build ? { ...own, build } : own), yaw));
+  }
+  return archCacheAsm.get(key);
+}
+function turnAssembly(asm, deg) {
+  if (!deg) return asm;
+  const Y = deg * Math.PI / 180, c = Math.cos(Y), s = Math.sin(Y);
+  return { ...asm, yaw: deg, parts: asm.parts.map((p) => ({ ...p, instances: p.instances.map(([a, x, y, z]) => [a + Y, x * c + z * s, y, -x * s + z * c]) })) };
+}
+// A BUILDING'S LIFE, read from its MARKERS (code/js/arch/assemble.js `marker`): where its beds, doors, windows, seats, fires and
+// work places are, in the site's frame (offset by -cx, -cz), each turned with whatever placed it. The shapes are the
+// ones the village's hand-built houses always exported, so everything that reads them -- the villagers' day, the
+// door panels and shutters, the seats, the fires, the guards -- takes an arch building as it took those.
+//   a marker's `face` is a heading in the building's frame (radians, the figures' convention: 0 faces +x, pi/2 -z)
+export function lifeOf(asm, cx, cz) {   // (exported: the asset viewer reads a building's statues by it, as the game does)
+  const L = { beds: [], doors: [], windows: [], folkSpots: [], seats: [], fires: [], guards: [], up: [], pen: null, blocks: [], vessels: [], statues: [],
+              dishes: [], flows: [], screens: [], searchlights: [], lamps: [], cobwebs: [], plants: [], crops: [], quaySlots: [], way: [], boatDock: null, wheelAt: null, wheel: null, drop: null, bargeZ: null,
+              lifts: [], elevators: [], paintings: [], mirrors: [], spins: [], chimneys: [], ridges: [], peaks: [], edges: [], hips: [], doorways: [] };
+  for (const p of asm.parts) {
+    // a ROOF's RIDGE (a part of kind "roof"): its top line, end to end -- where the pigeons sit (pigeons.js); and the
+    // top of a part marked `perch` (a merlon: its own share of the birds, `share`)
+    if ((p.kind === "roof" || p.perch) && p.geometry?.position) {
+      const P = p.geometry.position;
+      let top = -1e9; for (let i = 1; i < P.length; i += 3) top = Math.max(top, P[i]);
+      const ridge = []; for (let i = 0; i < P.length; i += 3) if (P[i + 1] > top - .02) ridge.push([P[i], P[i + 2]]);
+      if (ridge.length >= 1) { if (ridge.length === 1) ridge.push(ridge[0]);
+        // its two ends: the pair of top points farthest apart
+        let a = ridge[0], b = ridge[1], best = -1;
+        for (const q of ridge) for (const w of ridge) { const d = (q[0] - w[0]) ** 2 + (q[1] - w[1]) ** 2; if (d > best) { best = d; a = q; b = w; } }
+        for (const [ang, X, Y, Z] of p.instances) {
+          const c = Math.cos(ang), s = Math.sin(ang), at = ([x, z]) => [X + x * c + z * s - cx, Z - x * s + z * c - cz];
+          if (best > 4 || p.perch) L.ridges.push({ a: at(a), b: at(b), y: Y + top, part: p.name, ...(p.perch ? { share: p.perch } : {}) });   // (part: its name -- the finish rule that covers it gives the ridge tiles their colour)
+          else { const m = at([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]); L.peaks.push({ x: m[0], y: Y + top, z: m[1] }); }   // (a point: a tower's spire -- where a flag flies, flags.js)
+        }
+      }
+    }
+    // a ROOF's EDGES (2026-10-24): the outline of its upper sheet but the ridge -- its eaves and, on a gable, its verges --
+    // each placement's, as [x0, y0, z0, x1, y1, z1] in the site's frame (index.html: the house's boards along them,
+    // windowframes.js)
+    if (p.kind === "roof" && !p.perch && p.geometry?.index?.length) {
+      const P = p.geometry.position, I = p.geometry.index, key = (i) => `${Math.round(P[i * 3] * 200)},${Math.round(P[i * 3 + 1] * 200)},${Math.round(P[i * 3 + 2] * 200)}`;
+      const wid = new Map(), id = (i) => { const k = key(i); if (!wid.has(k)) wid.set(k, i); return wid.get(k); };
+      const edges = new Map(), normals = new Map();   // (an edge: how many up-facing triangles share it; the normals they have)
+      // (of its UPPER sheet: a shell roof is a closed slab, so the outline of its triangles facing up -- the tiles' side)
+      for (let t = 0; t < I.length; t += 3) {
+        const A = I[t] * 3, B = I[t + 1] * 3, C = I[t + 2] * 3;
+        const ux = P[B] - P[A], uy = P[B + 1] - P[A + 1], uz = P[B + 2] - P[A + 2], vx = P[C] - P[A], vy = P[C + 1] - P[A + 1], vz = P[C + 2] - P[A + 2];
+        const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, nl = Math.hypot(nx, ny, nz) || 1;
+        if (ny / nl < .15) continue;
+        for (let e = 0; e < 3; e++) {
+          const a = id(I[t + e]), b = id(I[t + (e + 1) % 3]), k = a < b ? a + "|" + b : b + "|" + a;
+          edges.set(k, (edges.get(k) ?? 0) + 1);
+          (normals.get(k) ?? normals.set(k, []).get(k)).push([nx / nl, ny / nl, nz / nl]);
+        }
+      }
+      // ...and its HIPS: an edge two slopes share that meet at a crease (their normals well apart) and climbs -- a hipped
+      // roof's corners up to its ridge (a level crease is the ridge itself, which the ridges above have)
+      for (const [k, ns] of normals) {
+        if (ns.length !== 2 || ns[0][0] * ns[1][0] + ns[0][1] * ns[1][1] + ns[0][2] * ns[1][2] > .8) continue;
+        const [a, b] = k.split("|").map(Number), dy = Math.abs(P[a * 3 + 1] - P[b * 3 + 1]), len = Math.hypot(P[a * 3] - P[b * 3], P[a * 3 + 2] - P[b * 3 + 2]);
+        if (dy < .15 || len < .3) continue;
+        for (const [ang, X, Y, Z] of p.instances) {
+          const c = Math.cos(ang), sn = Math.sin(ang), at = (i) => [X + P[i * 3] * c + P[i * 3 + 2] * sn - cx, Y + P[i * 3 + 1], Z - P[i * 3] * sn + P[i * 3 + 2] * c - cz];
+          L.hips.push({ a: at(a), b: at(b), part: p.name });
+        }
+      }
+      let top = -1e9; for (let i = 1; i < P.length; i += 3) top = Math.max(top, P[i]);
+      for (const [k, n] of edges) {
+        if (n !== 1) continue;
+        const [a, b] = k.split("|").map(Number);
+        if (P[a * 3 + 1] > top - .05 && P[b * 3 + 1] > top - .05) continue;   // (the ridge's own line)
+        if (Math.hypot(P[a * 3] - P[b * 3], P[a * 3 + 1] - P[b * 3 + 1], P[a * 3 + 2] - P[b * 3 + 2]) < .05) continue;
+        for (const [ang, X, Y, Z] of p.instances) {
+          const c = Math.cos(ang), sn = Math.sin(ang), at = (i) => [X + P[i * 3] * c + P[i * 3 + 2] * sn - cx, Y + P[i * 3 + 1], Z - P[i * 3] * sn + P[i * 3 + 2] * c - cz];
+          L.edges.push([...at(a), ...at(b)]);
+        }
+      }
+    }
+    // a CHIMNEY (a part named so): where its smoke leaves -- the middle of its top, each placement turned and moved
+    if (/^chimney\b/.test(p.name ?? "") && p.geometry?.position && p.kind !== "glass") {
+      const P = p.geometry.position;
+      let top = -1e9; for (let i = 1; i < P.length; i += 3) top = Math.max(top, P[i]);
+      let sx = 0, sz = 0, n = 0; for (let i = 0; i < P.length; i += 3) if (P[i + 1] > top - .01) { sx += P[i]; sz += P[i + 2]; n++; }
+      for (const [a, X, Y, Z] of p.instances) {
+        const lx = sx / n, lz = sz / n, c = Math.cos(a), s = Math.sin(a);
+        L.chimneys.push({ x: X + lx * c + lz * s - cx, y: Y + top, z: Z - lx * s + lz * c - cz });
+      }
+      continue;
+    }
+    // its DOORWAYS (code/js/arch/build.js extrude: every opening from a face's foot), each placement's, in the site's frame:
+    // where the doors of assets/doors are hung (doorsOf)
+    if (p.geometry?.doorways) for (const dw of p.geometry.doorways) for (const [a, X, Y, Z] of p.instances) {
+      const c = Math.cos(a), s = Math.sin(a), at = ([x, y, z]) => [X + x * c + z * s - cx, Y + y, Z - x * s + z * c - cz];
+      L.doorways.push({ part: p.name, front: dw.front.map(at), back: dw.back.map(at), spring: dw.spring, crown: dw.crown, head: dw.head, ...(dw.glass ? { glass: true } : {}) });
+    }
+    if (p.kind !== "marker") continue;
+    const d0 = p.data ?? {};
+    for (const [i, [a, X, Y, Z]] of p.instances.entries()) {
+      const d = Object.fromEntries(Object.entries(d0).map(([k, v]) => [k, Array.isArray(v) && p.instances.length > 1 && !isVector(k, v) ? v[i] : v]));   // (a value a placement: a `block` marker's w and d per rect)
+      const x = X - cx, z = Z - cz, deg = a * 180 / Math.PI, fwd = [Math.sin(a), Math.cos(a)];   // (local +z, turned)
+      if (p.role === "bed") {   // its frame's centre; its foot `foot` metres along its own +z, the mattress `top` over it
+        const f = d.foot ?? 1.1;
+        L.beds.push({ x, y: Y + (d.top ?? .5), z, foot: [x + fwd[0] * f, z + fwd[1] * f], storey: d.storey ?? 0, yaw: a, ...(d.one ? { one: true } : {}) });   // (one: a bed for one -- a hammock)
+      } else if (p.role === "door" || p.role === "window") {   // the opening's middle; its width runs along the marker's +x
+        (p.role === "door" ? L.doors : L.windows).push({ x, y: Y + (p.role === "window" ? (d.h ?? 1) / 2 : 0), z, w: d.w ?? 1, h: d.h ?? 2, yaw: -deg,
+                                                         ...(d.panel === 0 ? { panel: false } : {}),   // (panel 0: a doorway without a door)
+                                                         ...(d.head ? { head: { per90: asm.params?.detail ?? 4, ...d.head }, spring: d.spring ?? d.h } : {}) });   // (its opening's shape, at the building's own detail -- the panel's arch has as many facets as the doorway's: doorPanel)
+      } else if (p.role === "spot") {
+        L.folkSpots.push({ x, y: Y, z, h: (d.face ?? 0) + a, pose: d.pose ?? "stand", ...(d.work ? { role: "work" } : {}),
+                           ...(d.gesture ? { gesture: d.gesture } : {}), ...(d.tool ? { tool: d.tool } : {}), ...(d.bard ? { bard: true } : {}), ...(d.crew ? { crew: d.crew } : {}), ...(d.show ? { show: true } : {}), ...(d.late ? { late: true } : {}), ...(d.wear ? { wear: d.wear } : {}), ...(d.stride ? { stride: d.stride } : {}) });   // (show, late, wear, stride: village-life.js; crew: a place the building's own people keep -- a mine's miners -- not the villagers')
+      } else if (p.role === "seat" || p.role === "lie") {   // a box to sit or lie on: `w` by `d`, its top `top` over the marker
+        const turned = Math.abs(Math.sin(a)) > .7, hw = (d.w ?? .5) / 2, hd = (d.d ?? .5) / 2;
+        L.seats.push({ x, z, hx: turned ? hd : hw, hz: turned ? hw : hd, top: Y + (d.top ?? .45), lie: p.role === "lie" });
+      } else if (p.role === "fire") L.fires.push({ x, y: Y, z, r: d.r ?? .25, h: d.h ?? .5, ...(d.candle ? { candle: true } : {}), ...(d.flicker !== undefined ? { flicker: d.flicker } : {}) });   // (a candle's flame: one small calm cone, no sound; `flicker` how wild)
+      else if (p.role === "guard") L.guards.push({ x, z, h: (d.face ?? 0) + a, arms: d.arms ?? [] });
+      // a STATUE (statues.js): a figure carved -- its pose, dress, what it holds, its stone, its size -- standing at
+      // the marker facing `face` (on whatever pedestal the definition built under it)
+      else if (p.role === "statue") L.statues.push({ x, y: Y, z, h: (d.face ?? 0) + a, kind: d.kind ?? "man", pose: d.pose ?? "stand", style: d.style ?? null,
+                                                    outfit: d.outfit ?? null, hold: d.hold ?? null, stone: d.stone ?? "marble", scale: d.scale ?? 1, seed: d.seed ?? 1, gesture: d.gesture ?? null,
+                                                    head: d.head ?? null, wings: d.wings ?? null, grip: d.grip ?? null, wear: d.wear ?? null, broken: d.broken ?? null, seen: d.seen ?? null });   // (seen: where from it can be seen at all, statues.js; head: the way a lying one's head lies; wings: an angel's; grip: how a hand holds, over its pose's; wear: put on over its dress -- a helmet)
+      else if (p.role === "way") L.up.push({ order: d.order ?? 0, storey: d.storey ?? 0, at: [x, z] });   // the route up the stairs
+      // a farmyard's stock: its `pen` (the range, w by d about the marker, of a `kind`), the `block` rects it keeps out of, its `trough`
+      else if (p.role === "pen") L.pen = { x0: x - (d.w ?? 10) / 2, x1: x + (d.w ?? 10) / 2, z0: z - (d.d ?? 10) / 2, z1: z + (d.d ?? 10) / 2, kind: d.kind ?? "pigs" };
+      else if (p.role === "block") L.blocks.push({ x0: x - (d.w ?? 1) / 2, x1: x + (d.w ?? 1) / 2, z0: z - (d.d ?? 1) / 2, z1: z + (d.d ?? 1) / 2 });
+      else if (p.role === "trough") L.vessels.push({ kind: "trough", x, y: Y, z, fill: d.fill ?? .6, drink: d.drink ?? "water" });
+      // the rest of a site's life (2026-10-02: what the fountain, the fisherman's hut, the mill, the landing, the fields
+      // and the orchards handed the game as code): a VESSEL to drink from (tableware.js), a DISH of food, running water
+      // (`flow`: a falling jet or a rippling pool), a COBWEB in a corner, a PLANT (a fruit tree, a bush: flora grows
+      // it), a CROP (its rows painted on the field: cropPanels), the quay's SLOTS and the hands' PATH (in `i` order),
+      // the boat's DOCK, the mill wheel's ROTOR (its axle; the wheel's numbers), the sacks' DROP, the barge's BERTH
+      else if (p.role === "vessel") L.vessels.push({ kind: d.kind ?? "mug", x, y: Y, z, fill: d.fill ?? .9, drink: d.drink ?? "ale", ...(a ? { yaw: deg } : {}) });
+      else if (p.role === "dish") L.dishes.push({ food: d.food ?? "bread", x, y: Y, z });
+      else if (p.role === "flow") L.flows.push({ ...flowOf(d), kind: d.kind ?? "pool", x, y: Y, z, r: d.r ?? .5, ...(a ? { yaw: a } : {}) });
+      else if (p.role === "searchlight") L.searchlights.push({ x, y: Y, z, yaw: a, tilt: d.tilt ?? 0, long: d.long ?? 300, tint: d.tint ?? null });   // (sky/searchlights.js: a beam into the night, `tilt` off the upright toward its +z)
+      else if (p.role === "screen") L.screens.push({ x, y: Y, z, w: d.w, h: d.h, yaw: a });   // (a cinema's: filmscreen.js; it faces its +z)
+      else if (p.role === "lamp") L.lamps.push({ x, y: Y, z });   // (an electric lamp's light: lit at night with the wall lamps, index.html)
+      else if (p.role === "cobweb") L.cobwebs.push({ x, y: Y, z, sx: d.sx ?? 1, sz: d.sz ?? 1, d: d.d ?? .5 });
+      else if (p.role === "plant") L.plants.push({ kind: d.kind ?? "tree", ...(d.species ? { species: d.species } : {}), ...(d.fruit ? { fruit: d.fruit } : {}),
+                                                    x, z, seed: d.seed ?? 1, height: d.height ?? 4, rotY: d.rotY ?? a });
+      else if (p.role === "crop") L.crops.push({ crop: d.crop ?? "rye", x, z, w: d.w ?? 10, d: d.d ?? 8, yaw: a });
+      else if (p.role === "slot") L.quaySlots.push([x, Y, z]);
+      else if (p.role === "path") L.way[d.i ?? L.way.length] = [x, Y, z];
+      else if (p.role === "dock") L.boatDock = [x, Y, z];
+      else if (p.role === "rotor") { L.wheelAt = [x, Y, z]; L.wheel = { r: d.r ?? 3, w: d.w ?? 1.2, axleBack: d.axleBack ?? 5, axleFwd: d.axleFwd ?? .95 }; }
+      else if (p.role === "drop") L.drop = { x, z };
+      else if (p.role === "berth") L.bargeZ = z;
+      // a LIFT (a stair's shortcut: the castle's walk onto a tower deck) from the marker to its top `dx`, `dy`, `dz` away
+      // (in the marker's frame); a PAINTING's canvas or a MIRROR's glass, `w` by `h`, facing the marker's +z -- a
+      // mirror reflects only within its `room` ([x0, x1, y0, y1, z0, z1] in the building's frame: mirrors.js)
+      // a SPIN: a piece of millwork (an item: a gear, a shaft, a runner stone) turned by the game about its own `axis`
+      // (x, y or z of the marker's frame) `ratio` times as fast as the building's drive -- its water wheel, its sails
+      else if (p.role === "spin") L.spins.push({ x, y: Y, z, yaw: a, item: d.item, params: d0.params ?? {}, axis: d.axis ?? "y", ratio: d.ratio ?? 1 });
+      // an ELEVATOR (2026-12-22, elevators.js): a passenger lift's shaft -- the marker its car's middle on the lowest floor,
+      // turned so the car's +x (its doors) looks out of the shaft; `ys` every floor's height (the building's frame), `door`
+      // how far ahead of the car's middle the landing doors' wall face is, `wall` how thick that wall is, `shaft` the
+      // shaft's inside [x0, x1, z0, z1] in the car's frame, `speed` (optional) its top speed in m/s (LIFT.speed when left out)
+      else if (p.role === "elevator") L.elevators.push({ x, z, yaw: a, ys: d0.ys ?? [Y], door: d.door ?? .9, wall: d.wall ?? .12, shaft: d0.shaft ?? [-.9, .9, -.8, .8], ...(d.speed ? { speed: d.speed } : {}) });
+      else if (p.role === "lift") {
+        const dx = d.dx ?? 0, dz = d.dz ?? 0, c = Math.cos(a), s = Math.sin(a);
+        L.lifts.push({ bx: x, bz: z, by: Y, tx: x + dx * c + dz * s, tz: z - dx * s + dz * c, ty: Y + (d.dy ?? 0) });
+      } else if (p.role === "painting" || p.role === "mirror") {
+        const n = [Math.sin(a), 0, Math.cos(a)].map((v) => (Math.abs(v) < 1e-6 ? 0 : v));
+        const rm = Array.isArray(d.room?.[0]) ? d.room[0] : d.room;   // (a room per placement: one placement's list is still a list)
+        (p.role === "mirror" ? L.mirrors : L.paintings).push({ x, y: Y, z, w: d.w ?? 1, h: d.h ?? 1, n,
+          ...(rm ? { room: [rm[0] - cx, rm[1] - cx, rm[2], rm[3], rm[4] - cz, rm[5] - cz] } : {}) });
+      }
+    }
+  }
+  L.up.sort((u, v) => u.order - v.order);
+  return L;
+}
+// `glass: true` makes the building's GLASS instead -- its windows' panes (the definition's "... glass" parts) in the
+// shared window material; the stone mesh leaves them out. null when it has none.
+// A BUILDING MADE READY for archMesh (`ready`), off the page's thread: its assembly (once), its tiles and its furniture's
+// drawn and its surfaces cut and matched, each over several processors at once (archmat.js drawTilesNow, finishpool.js).
+export async function archReady(name, { params = {}, build = null, finish = null } = {}) {
+  const t0 = performance.now(), took = { assembled: 0 }, timed = (k, p) => p.then((v) => { took[k] = performance.now() - t0; return v; });
+  const asm = archAssembly(name, params, build);
+  took.assembled = performance.now() - t0;
+  const fin = finish && withUses(finish, typeof name === "string" ? docOf(name) : name, { finishes: FINISHES, docOf });
+  const items = [...new Set(asm.parts.filter((p) => p.kind === "item").flatMap((p) => itemOf(p.item).groups.map((g) => g.material)))];
+  const [pieces] = await Promise.all([fin ? timed("surfaces", piecesOf(asm, fin, { sizeOf: finishRuleSize, sun: LIGHT.dir })) : null,
+                                      timed("tiles", drawTilesNow([...(fin?.rules ?? []), ...items.map(({ pattern, palette, params: P }) => ({ pattern, palette, params: P }))], PATTERN_LIBRARY))]);
+  console.info(`${typeof name === "string" ? name : name.name}: ready after ` + Object.entries(took).map(([k, v]) => `${k} ${(v / 1000).toFixed(2)} s`).join(", "));
+  return { asm, pieces };
+}
+export function archMesh(name, { params = {}, build = null, color = 0xd9cdb4, accent = 0xc2b598, pat = "ashlar", side,
+                          colors = null, glass = false, glassColor = 0x4d5f7a, floor = null, finish = null, ready = null } = {}) {
+  const asm0 = ready?.asm ?? archAssembly(name, params, build);
+  // A FINISHED building is every surface as its rules say, glass and all, in one call (the glass variant is empty) --
+  // its components' own finishes used where it says (code/js/arch/finish.js withUses: the viewer's finish comes as written)
+  if (finish) finish = withUses(finish, typeof name === "string" ? docOf(name) : name, { finishes: FINISHES, docOf });
+  if (finish) return glass ? null : withItems(finishMeshes(asm0, finish, { side, glassColor, pieces: ready?.pieces }), asm0, !!finish.open);   // (open: an open-air site -- finish.open: its surfaces and items snow at any height)
+  const asm = { ...asm0, parts: asm0.parts.filter((p) => (p.kind === "glass") === glass && p.kind !== "item") };
+  if (glass) {
+    if (!asm.parts.length) return null;
+    colors = { "kind:glass": { color: glassColor, accent: glassColor } };
+  }
+  // A PART MAY HAVE ITS OWN STONE (`colors`, by part name, a component's part by its own name, or by kind) -- and
+  // its own PATTERN (`pat` in its colour entry: St Basil's onions are striped, chequered, starred): the parts are
+  // grouped by pattern, one mesh each, and within a mesh the colours ride in the vertices.
+  // a part's colours: by its name, its name less a trailing number (the pieces of one floor: "aisle roof 3"), its
+  // own name inside a component ("cap"), the component's name ("minarets"), then its kind
+  const ownOf = (p) => colors ? partNames(p).map((k) => colors[k]).find((v) => v !== undefined) ?? null : null;
+  // THE FLOORS ARE FLOORS: with `floor` ({ pat, color, accent }) every flat, up-facing triangle of the stone -- a
+  // floor, a landing, a tread, a terrace, the platform -- is baked apart, in the floor's pattern and colours, so a
+  // building's floors are tiled or paved rather than the colour of its walls (roofs, domes and vaults keep theirs)
+  const isFloor = floor && !glass ? (n, p) => n.y > .9 && !FLOORLESS.has(p.kind) : () => false;
+  const groups = new Map();
+  for (const p of asm.parts) { const k = ownOf(p)?.pat ?? pat; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(p); }
+  const meshes = [...groups].map(([gpat, parts]) => bakeArch(parts, { color, accent, colors, ownOf, material: glass ? glassMat : archMaterial(side, gpat),
+                                                                      keep: (n, p) => !isFloor(n, p) }));
+  if (floor && !glass) meshes.push(bakeArch(asm.parts, { color: floor.color ?? 0xcfc6b4, accent: floor.accent ?? 0x9d937f, colors: null, ownOf,
+                                                         material: archMaterial(side, floor.pat ?? "checker"), keep: isFloor }));
+  if (!glass) meshes.push(...itemMeshes(asm0));
+  if (meshes.length === 1) return meshes[0];
+  const g = new THREE.Group();
+  for (const m of meshes) g.add(m);
+  return g;
+}
+const VECTORS = new Set(["play", "run", "tint", "arc", "pts"]), isVector = (k, v) => VECTORS.has(k) && !Array.isArray(v[0]);   // (a marker's value that is itself a few numbers: one for every placement)
+const flowOf = (d) => Object.fromEntries(["h", "seg", "w", "out", "n", "drop", "spread", "run", "play", "count", "rz", "gap", "wide", "arc", "pts"].filter((k) => d[k] !== undefined).map((k) => [k, d[k]]));   // (what a `flow` marker says of its water: water/fountains.js)
+const FLOORLESS = new Set(["roof", "dome", "vault", "ribs", "pendentives", "glass"]);   // (their tops are roofs, not floors)
+// THE ITEMS a building is furnished with (code/js/arch/assemble.js `item` parts: its chairs, tables, beds, chests), drawn in their
+// own materials -- every copy of every item merged into one mesh per material (a room's oak, its linen, its iron), in
+// the building's frame like the stone round them
+const itemMeshes = (asm, open = false) => meshesOfItems(mergeItems(asm), open);
+const meshesOfItems = (merged, open = false) => merged.map((o) => {
+  const geo = itemGeometry(o), m = new THREE.Mesh(geo, itemMaterial(o.material, open, geo));
+  m.name = "items"; if (o.src) geo.userData.items = o.src;   // (itemBudget: every copy's triangles, by item)
+  return m;
+});
+// A BUILDING MADE ELSEWHERE, drawn (country/build_worker.js): its finish's pieces and its furniture merged, both as plain arrays
+export function drawPieces({ groups, items }, finish, { side = "double" } = {}) {
+  const g = finishMeshes(null, finish, { side, pieces: groups });
+  for (const m of meshesOfItems(items, !!finish.open)) g.add(m);
+  return g;
+}
+// (its finish as the workers want it: whole, with the sizes of its patterns)
+export const finishFor = (name, finish = FINISHES[name]) => { const f = finish && withUses(finish, docOf(name), { finishes: FINISHES, docOf }); return f && { finish: f, sizes: f.rules.map((r) => (r.pattern ? finishRuleSize(r) : null)) }; };
+export const tilesFor = (finish, items = []) => drawTilesNow([...finish.rules, ...items.map(({ material: m }) => ({ pattern: m.pattern, palette: m.palette, params: m.params }))], PATTERN_LIBRARY);
+// a finished building's group, with its furniture in it
+function withItems(group, asm, open = false) {
+  for (const m of itemMeshes(asm, open)) group.add(m);
+  return group;
+}
+// the parts, instanced, flat-shaded, into one mesh -- the triangles `keep` (by world normal and part) keeps
+function bakeArch(parts, { color, accent, colors, ownOf, material, keep = () => true }) {
+  // (a first pass to count what is kept: the arrays are sized once)
+  const A0 = new THREE.Vector3(), B0 = new THREE.Vector3(), C0 = new THREE.Vector3(), U0 = new THREE.Vector3(), V0 = new THREE.Vector3(), N0 = new THREE.Vector3();
+  let tris = 0;
+  for (const p of parts) {
+    const P = p.geometry.position, I = p.geometry.index;
+    for (const inst of p.instances) {
+      const ca = Math.cos(inst[0]), sa = Math.sin(inst[0]);
+      const put = (j, out) => out.set(P[j * 3] * ca + P[j * 3 + 2] * sa, P[j * 3 + 1], -P[j * 3] * sa + P[j * 3 + 2] * ca);
+      for (let k = 0; k < I.length; k += 3) {
+        put(I[k], A0); put(I[k + 1], B0); put(I[k + 2], C0);
+        N0.copy(U0.subVectors(B0, A0)).cross(V0.subVectors(C0, A0));
+        if (N0.lengthSq() > 1e-18) N0.normalize(); else N0.set(0, 1, 0);
+        if (keep(N0, p)) tris++;
+      }
+    }
+  }
+  const pos = new Float32Array(tris * 9), nor = new Float32Array(tris * 9);
+  const col = colors ? new Float32Array(tris * 9) : null;
+  const acc = colors ? new Float32Array(tris * 9) : null;
+  const _c = new THREE.Color(color), _a = new THREE.Color(accent);
+  let o = 0;
+  const ax = new THREE.Vector3(), bx = new THREE.Vector3(), cx = new THREE.Vector3(), u = new THREE.Vector3(), v = new THREE.Vector3(), nn = new THREE.Vector3();
+  for (const p of parts) {
+    const P = p.geometry.position, I = p.geometry.index;
+    if (col) {
+      const own = ownOf(p);
+      _c.set(own?.color ?? own ?? color); _a.set(own?.accent ?? accent);
+    }
+    for (const inst of p.instances) {
+      const ca = Math.cos(inst[0]), sa = Math.sin(inst[0]);
+      const put = (j, out) => out.set(P[j * 3] * ca + P[j * 3 + 2] * sa + inst[1], P[j * 3 + 1] + inst[2],
+                                      -P[j * 3] * sa + P[j * 3 + 2] * ca + inst[3]);
+      for (let k = 0; k < I.length; k += 3) {
+        put(I[k], ax); put(I[k + 1], bx); put(I[k + 2], cx);
+        nn.copy(u.subVectors(bx, ax)).cross(v.subVectors(cx, ax));
+        if (nn.lengthSq() > 1e-18) nn.normalize(); else nn.set(0, 1, 0);
+        if (!keep(nn, p)) continue;
+        for (const q of [ax, bx, cx]) {
+          pos[o] = q.x; pos[o + 1] = q.y; pos[o + 2] = q.z;
+          nor[o] = nn.x; nor[o + 1] = nn.y; nor[o + 2] = nn.z;
+          if (col) { col[o] = _c.r; col[o + 1] = _c.g; col[o + 2] = _c.b; acc[o] = _a.r; acc[o + 1] = _a.g; acc[o + 2] = _a.b; }
+          o += 3;
+        }
+      }
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute("normal", new THREE.BufferAttribute(nor, 3));
+  if (col) {
+    geo.setAttribute("aC", new THREE.BufferAttribute(col, 3));
+    geo.setAttribute("aC2", new THREE.BufferAttribute(acc, 3));
+  } else paintGeometry(geo, color, accent);
+  geo.computeBoundingSphere();
+  return new THREE.Mesh(geo, material);
+}
+
+export function buildBuilding(def) {
+  const root = new THREE.Group();
+  root.name = def.name;
+
+  // stained glass: a diamond lattice in the building's own frame (as every
+  // pattern, see archMaterial), each cell hash-picking a color from the
+  // classic palette, with near-opaque lead lines between
+  const stainedGlass = wgslFn(`
+    fn stainedGlass(pL: vec3<f32>, nL: vec3<f32>) -> vec4<f32> {
+      let u = select(pL.x, pL.z, abs(nL.x) > abs(nL.z));
+      let q = vec2<f32>(u + pL.y, u - pL.y) / 0.62;
+      let h = fract(sin(dot(floor(q), vec2<f32>(127.1, 311.7))) * 43758.5);
+      var col = vec3<f32>(0.38, 0.2, 0.5);
+      if (h < 0.3) { col = vec3<f32>(0.14, 0.24, 0.55); }
+      else if (h < 0.5) { col = vec3<f32>(0.55, 0.12, 0.15); }
+      else if (h < 0.68) { col = vec3<f32>(0.72, 0.55, 0.16); }
+      else if (h < 0.86) { col = vec3<f32>(0.16, 0.4, 0.24); }
+      let f = abs(fract(q) - 0.5);
+      let lead = step(0.43, max(f.x, f.y));
+      return vec4<f32>(mix(col, vec3<f32>(0.07, 0.06, 0.05), lead), mix(0.55, 0.92, lead));
+    }
+  `);
+  const stained = stainedGlass({ pL: positionGeometry, nL: attribute("normal", "vec3") });
+  const stainedMat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide });
+  stainedMat.colorNode = stained.xyz;
+  stainedMat.opacityNode = stained.w;
+
+  // MERGED static geometry: a building never moves, so every part sharing a
+  // material collapses into ONE BufferGeometry/draw call (a cathedral goes
+  // from ~1000 draws to a handful). World-space patterns and orientation
+  // shading read baked positions and normals identically, so nothing changes
+  // visually.
+  const buckets = new Map();   // material -> [transformed geometries]
+  const fillMats = new Map();
+  const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e2 = new THREE.Euler(),
+        _vp = new THREE.Vector3(), _vs = new THREE.Vector3();
+  const addTo = (mat, geo, p) => {
+    const g2 = geo.index ? geo.toNonIndexed() : geo.clone();
+    paintGeometry(g2, p.color, p.accent);   // the colour travels with the vertices (see archMaterial)
+    const [rx, ry, rz] = (p.rot ?? [0, 0, 0]).map((d) => d * Math.PI / 180);
+    _m4.compose(_vp.set(...p.pos), _q.setFromEuler(_e2.set(rx, ry, rz)), _vs.set(...(p.scale ?? [1, 1, 1])));
+    g2.applyMatrix4(_m4);
+    if (!buckets.has(mat)) buckets.set(mat, []);
+    buckets.get(mat).push(g2);
+  };
+  def.parts.forEach((p, pi) => {
+    if (p.render === false) return;   // collider-only parts (a solid stand-in under a pitched handrail)
+    const mk = (p.side ?? "") + "|" + (p.pat ?? "");     // the colour is no longer part of it: it is in the vertices
+    if (!fillMats.has(mk)) fillMats.set(mk, archMaterial(p.side, p.pat));
+    // per-part inflation, 1.2-10.8mm cycling with the part index: two parts
+    // authored on the same plane end up a few mm apart instead of
+    // z-fighting, and flush neighbors overlap rather than gap
+    const eps = p.glass ? 0 : (pi % 9 + 1) * .0012;
+    addTo(p.glass === "stained" ? stainedMat : p.glass ? glassMat : fillMats.get(mk),
+          geoFor(p.shape, p.size, eps), p);
+  });
+  if (def.arch) {
+    // the stone, and the glass in its windows (a second mesh, in the one window material)
+    for (const am of [archMesh(def.arch.def, def.arch), archMesh(def.arch.def, { ...def.arch, glass: true })]) {
+      if (!am) continue;
+      if (def.arch.offset) am.position.set(def.arch.offset[0], 0, def.arch.offset[1]);   // (centred on its site: archBuilding)
+      root.add(am);
+    }
+  }   // a building (or a part of one) from the component engine
+  for (const [mat, geos] of buckets) {
+    let total = 0;
+    for (const g of geos) total += g.attributes.position.count;
+    const pos = new Float32Array(total * 3), nor = new Float32Array(total * 3);
+    const col = geos[0].attributes.aC ? new Float32Array(total * 3) : null;      // ...and the parts' colours
+    const acc = col ? new Float32Array(total * 3) : null;
+    let o = 0;
+    for (const g of geos) {
+      pos.set(g.attributes.position.array, o * 3);
+      nor.set(g.attributes.normal.array, o * 3);
+      if (col) { col.set(g.attributes.aC.array, o * 3); acc.set(g.attributes.aC2.array, o * 3); }
+      o += g.attributes.position.count;
+    }
+    const merged = new THREE.BufferGeometry();
+    merged.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    merged.setAttribute("normal", new THREE.BufferAttribute(nor, 3));
+    if (col) {
+      merged.setAttribute("aC", new THREE.BufferAttribute(col, 3));
+      merged.setAttribute("aC2", new THREE.BufferAttribute(acc, 3));
+    }
+    root.add(new THREE.Mesh(merged, mat));
+  }
+  return root;
+}
+
+// The same merged-material build, but as InstancedMesh copies: one draw
+// call per material for `count` identical, independently placed objects
+// (every cart wheel of one size across the whole fleet). set(i, matrix)
+// places copy i; commit() uploads after a batch of sets.
+export function buildInstanced(def, count) {
+  const built = buildBuilding(def);
+  const root = new THREE.Group();
+  root.name = def.name;
+  const meshes = [];
+  for (const m of built.children) {
+    const im = new THREE.InstancedMesh(m.geometry, m.material, count);
+    im.frustumCulled = false;   // copies roam the whole world
+    root.add(im);
+    meshes.push(im);
+  }
+  return {
+    root,
+    set(i, mat) { for (const im of meshes) im.setMatrixAt(i, mat); },
+    commit() { for (const im of meshes) im.instanceMatrix.needsUpdate = true; },
+  };
+}
+
+// ---- generic Greek peripteral temple --------------------------------------
+// All lengths in meters; y=0 is the ground. `width`/`length` describe the
+// stylobate (the top platform the columns stand on).
+
+
+// (the old box stairs -- stairSteps, wellRail, stairY -- went with the last code-built buildings that used them: every
+//  stair is an arch flight now, railed by the engine, walked as a slope)
+
+// Polychromy presets -- best-guess reconstructions of how the temples were
+// painted. Pick per building so not every temple looks alike.
+// (the Greek temples are assets: hephaestus.json, parthenon.json, didyma.json -- code/tools/archgen/temples.py)
+
+// THE FLOORS AND THE WALLS, read from the stone itself (fields.js), of a building by its name
+export const archFloorField = (name, params = {}, cell = 3) => floorField(floorTris(archAssembly(name, params)), cell);
+
+// CAN EVERY FLOOR BE REACHED? The building walked as the game walks it -- the same floor field and wall field, the
+// same rule (the next support is the highest floor at most .5m above the feet, else the fall to the one below; the
+// way is shut where stone stands between the knee and the head) -- from the open ground all round it, over a grid
+// of `cell`. Then every FLAT floor with a room's headroom (2m) is looked at: the ones the walk never reached, in
+// connected regions, are the floors nobody can get to -- a gallery without a stair, a room without a door. A floor
+// counts if something is over it with a room's height (not a pitched roof: that is a roof space), or if it is open to
+// the sky and its part says it is walked (`walked: true`: a terrace, a roof walk).
+// Returns { levels: [{ y, area, reached }], unreached: [{ y, area, at }] } -- areas in square metres.
+const WALKER_R = .18;   // (the game's walker: config.json player.collisionRadius -- squeezes through 60 cm)
+const RIM = [[0, 0], [WALKER_R, 0], [-WALKER_R, 0], [0, WALKER_R], [0, -WALKER_R]];
+export function archAccess(name, params = {}, { cell = .25, minArea = 8, probe = null, from = null } = {}) {
+  const asm = walkedAsm(archAssembly(name, params)), floors = archFloorField(name, params), walls = archWallField(name, params);
+  // the flat floors and what is over them, per grid cell: every triangle's heights, whether it faces up, its kind
+  let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
+  const tris = [];
+  for (const p of asm.parts) {
+    if (p.kind === "glass") continue;
+    const P = p.geometry.position, I = p.geometry.index;
+    for (const [yaw, X, Y, Z] of p.instances) {
+      const c = Math.cos(yaw), sn = Math.sin(yaw);
+      const at = (j) => [P[j * 3] * c + P[j * 3 + 2] * sn + X, P[j * 3 + 1] + Y, -P[j * 3] * sn + P[j * 3 + 2] * c + Z];
+      for (let k = 0; k < I.length; k += 3) {
+        const a = at(I[k]), b = at(I[k + 1]), d = at(I[k + 2]);
+        const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = d[0] - a[0], vy = d[1] - a[1], vz = d[2] - a[2];
+        const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, l = Math.hypot(nx, ny, nz);
+        if (l < 1e-9 || Math.abs(ny / l) < .35) continue;
+        tris.push({ a, b, d, up: ny / l, kind: p.kind, flatRoof: !!p.flatRoof, walked: !!p.walked || p.kind === "base", name: p.name });
+        for (const q of [a, b, d]) { if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[2] < z0) z0 = q[2]; if (q[2] > z1) z1 = q[2]; }
+      }
+    }
+  }
+  x0 -= 2; z0 -= 2; x1 += 2; z1 += 2;
+  const NX = Math.ceil((x1 - x0) / cell), NZ = Math.ceil((z1 - z0) / cell);
+  const cx = (i) => x0 + (i + .5) * cell, cz = (j) => z0 + (j + .5) * cell;
+  const surf = Array.from({ length: NX * NZ }, () => []);
+  for (const t of tris) {
+    const [a, b, d] = [t.a, t.b, t.d];
+    const i0 = Math.max(0, Math.floor((Math.min(a[0], b[0], d[0]) - x0) / cell)), i1 = Math.min(NX - 1, Math.floor((Math.max(a[0], b[0], d[0]) - x0) / cell));
+    const j0 = Math.max(0, Math.floor((Math.min(a[2], b[2], d[2]) - z0) / cell)), j1 = Math.min(NZ - 1, Math.floor((Math.max(a[2], b[2], d[2]) - z0) / cell));
+    const den = (b[2] - d[2]) * (a[0] - d[0]) + (d[0] - b[0]) * (a[2] - d[2]);
+    if (Math.abs(den) < 1e-12) continue;
+    for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) {
+      const x = cx(i), z = cz(j);
+      const u = ((b[2] - d[2]) * (x - d[0]) + (d[0] - b[0]) * (z - d[2])) / den, v = ((d[2] - a[2]) * (x - d[0]) + (a[0] - d[0]) * (z - d[2])) / den;
+      if (u < -1e-6 || v < -1e-6 || u + v > 1 + 1e-6) continue;
+      surf[i * NZ + j].push({ h: u * a[1] + v * b[1] + (1 - u - v) * d[1], up: t.up, kind: t.kind, flatRoof: t.flatRoof, walked: t.walked, name: t.name });
+    }
+  }
+  // the walk: from every cell on the edge, at the ground -- and `from` a point [x, z, y] too, the floor there at y or below: an
+  // island's landing, a bridge's end, where the edge is water
+  const key = (i, j, h) => `${i},${j},${Math.round(h * 20)}`;
+  const reached = new Map(), queue = [];
+  const footing = (x, z, maxY) => {                        // (as the game's: the highest floor at or below maxY, the ground -- 0 -- only where there is none, so a cellar is walked down into)
+    let best = -1e9; const f = floors(x, z);
+    for (const h of Array.isArray(f) ? f : []) if (h <= maxY && h > best) best = h;
+    return best === -1e9 ? 0 : best;
+  };
+  const supportAt = (i, j, maxY) => footing(cx(i), cz(j), maxY);
+  // (the walker's circle, as the game samples it: its middle and four points of its rim, WALKER_R out)
+  const barred = (x, z, h) => RIM.some(([ox, oz]) => walls(x + ox, z + oz, h + .5, h + 1.7));
+  // one stride from a cell to its neighbour: the height arrived at, null where the way is shut. A stride that is barred is
+  // tried again in the game's own small paces, the feet rising between them: up a steep stair the next riser but one
+  // stands against a walker whose feet are still at the stride's beginning.
+  const PACES = Math.ceil(cell / .1);
+  const stride = (i, j, i2, j2, h) => {
+    if (!barred(cx(i2), cz(j2), h)) return supportAt(i2, j2, h + .5);
+    for (let k = 1; k <= PACES; k++) {
+      const x = cx(i) + (cx(i2) - cx(i)) * k / PACES, z = cz(j) + (cz(j2) - cz(j)) * k / PACES;
+      if (barred(x, z, h)) return null;
+      h = footing(x, z, h + .5);
+    }
+    return h;
+  };
+  const visit = (i, j, h) => { const k = key(i, j, h); if (reached.has(k)) return; reached.set(k, true); queue.push([i, j, h]); };
+  for (let i = 0; i < NX; i++) { visit(i, 0, supportAt(i, 0, .5)); visit(i, NZ - 1, supportAt(i, NZ - 1, .5)); }
+  for (let j = 0; j < NZ; j++) { visit(0, j, supportAt(0, j, .5)); visit(NX - 1, j, supportAt(NX - 1, j, .5)); }
+  if (from) { const i = Math.floor((from[0] - x0) / cell), j = Math.floor((from[1] - z0) / cell); visit(i, j, supportAt(i, j, (from[2] ?? 1e9) + .5)); }
+  const walk = () => { while (queue.length) {
+    const [i, j, h] = queue.pop();
+    for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {   // (diagonals too: a door askew to the grid)
+      const i2 = i + di, j2 = j + dj;
+      if (i2 < 0 || j2 < 0 || i2 >= NX || j2 >= NZ) continue;
+      const to = stride(i, j, i2, j2, h);
+      if (to !== null) visit(i2, j2, to);
+    }
+  } };
+  walk();
+  // THE LIFTS (`elevator` markers, read as the game reads them: lifeOf): each a connection between its stops -- the floor
+  // cell just out of its landing door on every stop's level. Once the walk has reached one stop, every other stop is
+  // seeded too and the walk goes on from them; again, till no lift opens anything new.
+  const lifts = asm.parts.some((p) => p.kind === "marker" && p.role === "elevator") ? lifeOf(asm, 0, 0).elevators : [];
+  if (lifts.length) {
+    const stops = lifts.map((e) => {
+      const c = Math.cos(e.yaw), s = Math.sin(e.yaw), lx = e.door + .35;   // (out of the doorway, past the wall's face)
+      const i = Math.floor((e.x + c * lx - x0) / cell), j = Math.floor((e.z - s * lx - z0) / cell);
+      return e.ys.map((y) => [i, j, supportAt(i, j, y + .5)]);
+    });
+    const done = new Set();
+    for (let more = true; more;) {
+      more = false;
+      stops.forEach((st, k) => {
+        if (done.has(k) || !st.some(([i, j, h]) => [-1, 0, 1].some((d) => reached.has(`${i},${j},${Math.round(h * 20) + d}`)))) return;
+        done.add(k); more = true;
+        for (const [i, j, h] of st) visit(i, j, h);
+      });
+      if (more) walk();
+    }
+  }
+  // WHICH FLAT SURFACES ARE FLOORS: why one is not (null: it is one)
+  const notFloor = (list, k, x, z) => {
+    const f = list[k];
+    if (f.up < .95 || FLOORLESS.has(f.kind) || f.kind === "roof" || (f.flatRoof && !f.walked)) return "not flat, or a roof";
+    if (["wall", "enclosure", "ring"].includes(f.kind) && !f.walked) return "a wall's head or a sill";   // (unless walked: a gallery built as an enclosure)
+    if (f.kind === "item") return "the top of a piece of furniture";       // (an organ's case, a cupboard: nobody is meant up there)
+    // (what is next over it -- and where a solid's top meets the underside of the slab on it at one height, the solid's:
+    //  the floor is inside it, whichever of the two the sort put first)
+    const over0 = list.slice(k + 1).find((q) => q.h > f.h + .05);
+    const over = over0 && (list.find((q) => q.up > 0 && Math.abs(q.h - over0.h) < .02) ?? over0);
+    if (over && over.up > 0) return `inside a solid (${over.name} over it faces up)`;
+    if (over && over.h < f.h + 2.0) return `no headroom (${over.name} at ${over.h.toFixed(2)})`;
+    // (a roof space: the roof is the ceiling, with no floor slab of the storey's own just over it -- the attic; a top
+    //  storey's ceiling is its attic floor, which an eave may reach a little below)
+    if (over && over.kind === "roof" && !list.some((q) => q.up < 0 && q.kind !== "roof" && q.h > over.h - .01 && q.h < over.h + .5)) return "a roof space";
+    if (over && over.h > f.h + 20 && !f.walked) return "a ceiling 20m up";
+    if (!over && !f.walked) return "open to the sky, not walked";
+    // (where the walker's circle -- the walk's own test -- meets a wall: no one stands there, it is the wall's foot)
+    if (barred(x, z, f.h)) return "in a wall";
+    return null;
+  };
+  if (probe) {                                            // (what the check sees over one point: every surface, and the walk's heights there; a list of points: one such each)
+    const one = ([px, pz]) => {
+      const i = Math.floor((px - x0) / cell), j = Math.floor((pz - z0) / cell);
+      const list = surf[i * NZ + j].sort((p, q) => p.h - q.h);
+      const hs = [...reached.keys()].filter((k) => k.startsWith(`${i},${j},`)).map((k) => (+k.split(",")[2] / 20).toFixed(2));
+      return { reachedAt: hs, surfaces: list.map((q, k) => `${q.h.toFixed(2)} ${q.up > 0 ? "up" : "down"} ${q.kind} ${q.name}` +
+        (q.up > .95 ? ` [${notFloor(list, k, cx(i), cz(j)) ?? "FLOOR"}]` : "")) };
+    };
+    return Array.isArray(probe[0]) ? probe.map(one) : one(probe);
+  }
+  const isReached = (i, j, h) => { for (let d = -1; d <= 1; d++) if (reached.has(`${i},${j},${Math.round(h * 20) + d}`)) return true; return false; };
+  // the flat floors with a room's headroom, and which of them the walk reached
+  const flat = new Map();                                  // "i,j" -> [h...]
+  const levels = new Map();
+  const unreachedCells = [];
+  for (let i = 0; i < NX; i++) for (let j = 0; j < NZ; j++) {
+    const list = surf[i * NZ + j].sort((p, q) => p.h - q.h);
+    for (let k = 0; k < list.length; k++) {
+      const f = list[k];
+      if (notFloor(list, k, cx(i), cz(j))) continue;
+      const over = list.slice(k + 1).find((q) => q.h > f.h + .05);
+      const band = Math.round(f.h * 2) / 2, lv = levels.get(band) ?? { y: band, area: 0, reached: 0 };
+      lv.area += cell * cell;
+      if (isReached(i, j, f.h)) lv.reached += cell * cell; else unreachedCells.push([i, j, f.h, f.name, over ? `${over.name} at ${over.h.toFixed(1)}` : "sky"]);
+      levels.set(band, lv);
+    }
+  }
+  // the unreached floors in connected regions
+  const left = new Map(unreachedCells.map((c) => [`${c[0]},${c[1]},${Math.round(c[2] * 10)}`, c]));
+  const unreached = [];
+  for (const [k0, c0] of left) {
+    if (!left.has(k0)) continue;
+    left.delete(k0);
+    const stack = [c0]; let n = 0;
+    while (stack.length) {
+      const [i, j, h] = stack.pop(); n++;
+      for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) for (const dh of [-1, 0, 1]) {
+        const k = `${i + di},${j + dj},${Math.round(h * 10) + dh}`;
+        if (left.has(k)) { stack.push(left.get(k)); left.delete(k); }
+      }
+    }
+    if (n * cell * cell >= minArea) unreached.push({ y: +c0[2].toFixed(2), area: +(n * cell * cell).toFixed(1), at: [+cx(c0[0]).toFixed(1), +cz(c0[1]).toFixed(1)],
+                                                   floor: c0[3], under: c0[4] });
+  }
+  return { levels: [...levels.values()].sort((a, b) => a.y - b.y).map((l) => ({ y: l.y, area: +l.area.toFixed(1), reached: +l.reached.toFixed(1) })), unreached };
+}
+
+export function archWallField(name, params = {}, cell = WALL_CELL) {
+  const asm = walkedAsm(archAssembly(name, params));
+  // (pregenerated, if pregen/ has this assembly's -- else worked out here)
+  const pk = pregenOn() ? wallsKey(asm, cell) : null;
+  const cached = pk && PREGEN.walls.get(pk);
+  const cells = cached || wallCells(asm, cell);
+  if (pk && !cached && PREGEN.record) recordFor("walls", pk, packWalls(cells));
+  if (pk && !cached) pregenMiss("walls", typeof name === "string" ? name : name?.name ?? "", pk);
+  return wallField(cells, lowDoors(asm), cell);
+}
+
+// ANY BUILDING FROM ITS DEFINITION: assets/architecture/<doc>.json, assembled, as a site the village can place --
+// the mesh (archMesh, coloured by part name or kind), its FLOORS (archFloorField: every up-facing triangle, the
+// base platform, stairs and terraces included) and its WALLS (archWallField). Centred on its site: the footprint
+// is the rectangle round what it built, and everything is moved so that rectangle's middle is the site's.
+// `moat: { hw, hd, w, depth }` is a ring of water round an island hw x hd about the definition's own origin (which
+// is not the site's middle when a bridge reaches out over it): the game carves it (index.html `moats`).
+// `floor`: the floors' pattern and colours ({ pat, color, accent }) -- checkered marble unless the building says
+// `origin`: keep the DEFINITION's origin as the site's (no centring on the bounding box) and take `footprint` as given -- a
+// building placed by an edge it measures from its own middle (the mill, the landing and the fisherman's hut against the
+// bank: their footprint is the yard, not the jetty or the piles reaching out over the water)
+export function archBuilding(doc, { name, params = {}, color = 0xdcd4c2, accent = 0xc4b79f, pat = "ashlar", colors = {}, moat = null,
+                                    floor = { pat: "checker", color: 0xd6cfc0, accent: 0x8f877a }, origin = false, footprint = null,
+                                    finish = typeof doc === "string" ? FINISHES[doc] ?? null : null } = {}) {
+  const asm = archAssembly(doc, params);
+  // (a site that keeps its OWN ORIGIN says so -- `site.origin`, the yard it stands in `footW` x `footD`: the mill and the
+  // fisherman's hut are set against the bank by their yard, not by the middle of a jetty or a wheel out over the water)
+  const site = (typeof doc === "string" ? docOf(doc) : doc)?.site;
+  if (site?.origin) { origin = true; footprint ??= asm.params.footW !== undefined ? [asm.params.footW, asm.params.footD] : null; }
+  moat ??= site?.moat ?? null;   // (an island's water, the game carves it: Caerphilly's)
+  let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
+  for (const p of asm.parts) {
+    const P = p.geometry.position;
+    for (const [yaw, X, , Z] of p.instances) {
+      const c = Math.cos(yaw), s2 = Math.sin(yaw);
+      for (let i = 0; i < P.length; i += 3) {
+        const x = P[i] * c + P[i + 2] * s2 + X, z = -P[i] * s2 + P[i + 2] * c + Z;
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (z < z0) z0 = z; if (z > z1) z1 = z;
+      }
+    }
+  }
+  const cx = origin ? 0 : (x0 + x1) / 2, cz = origin ? 0 : (z0 + z1) / 2;
+  const floors = archFloorField(doc, params), walls = archWallField(doc, params);
+  const life = lifeOf(asm, cx, cz);
+  if (typeof doc === "string") life.doors.push(...doorsOf(doc, life, cx, cz));
+  // (an iron railing is iron; a stone or balustered one is the building's stone)
+  const iron = (typeof doc === "string" ? docOf(doc) : doc)?.railing?.type === "iron";
+  const palette = { "kind:dome": { color: 0xa9532e, accent: 0x8c4426 }, "kind:roof": { color: 0x9a5a3e, accent: 0x7e4631 },
+                    "kind:ribs": { color: 0xf1ece0 }, ...(iron ? { "kind:railing": { color: 0x2e2f31, accent: 0x1f2022 } } : {}), ...colors };
+  return {
+    name: name ?? asm.name, parts: life.crops.flatMap((c) => cropPanels(c)),   // (a field's crop: its painted rows -- the only parts it has of its own)
+    arch: { def: doc, params, color, accent, pat, side: "double", colors: palette, offset: [-cx, -cz], floor, finish },
+    footprint: footprint ?? [x1 - x0, z1 - z0],
+    // (how far it reaches from its site's middle -- past its footprint where it has one of its own: a mine's galleries
+    //  run far under the ground round its yard -- for what must know all of it: the walls the walker meets)
+    extent: x1 >= x0 ? [Math.max(Math.abs(x0 - cx), Math.abs(x1 - cx)), Math.max(Math.abs(z0 - cz), Math.abs(z1 - cz))] : [0, 0],   // (none: an orchard is only its items)
+    // (where the ground is OPEN over it: `site.dig`, rectangles [x0, z0, x1, z1] in its frame -- a shaft's mouth, which
+    //  has no floor near the surface to open it as a cellar's stair does)
+    ...(site?.dig ? { dig: site.dig.map(([a, b, c, d]) => [a - cx, b - cz, c - cx, d - cz]) } : {}),
+    ...(moat ? { moat: { ...moat, ox: -cx + (moat.x ?? 0), oz: -cz + (moat.z ?? 0) } } : {}),   // (`x` `z`: water set off from the definition's origin -- a pond in front)
+    floorY: (x, z) => floors(x + cx, z + cz),
+    wallField: (x, z, lo, hi) => walls(x + cx, z + cz, lo, hi),
+    spirals: spiralsOf(asm, cx, cz),
+    // (its life, where it has any: markers in its definition)
+    ...(life.beds.length ? { beds: life.beds, ways: { up: life.up.map((u) => u.at), upStorey: life.up.map((u) => u.storey) } } : {}),
+    ...(life.doors.length ? { doors: life.doors } : {}), ...(life.windows.length ? { windows: life.windows } : {}),
+    ...(life.folkSpots.length ? { folkSpots: life.folkSpots } : {}), ...(life.seats.length ? { seats: life.seats } : {}),
+    ...(life.fires.length ? { fires: life.fires } : {}), ...(life.chimneys.length ? { chimneys: life.chimneys } : {}), ...(life.ridges.length ? { ridges: life.ridges } : {}), ...(life.edges.length ? { roofEdges: life.edges } : {}), ...(life.hips.length ? { roofHips: life.hips } : {}), ...(life.peaks.length ? { peaks: life.peaks } : {}), ...(life.guards.length ? { guards: life.guards } : {}),
+    ...(life.pen ? { pen: { ...life.pen, blocks: life.blocks }, kind: life.pen.kind } : {}), ...(life.vessels.length ? { vessels: life.vessels } : {}),
+    ...(life.dishes.length ? { dishes: life.dishes } : {}), ...(life.flows.length ? { flows: life.flows } : {}), ...(life.cobwebs.length ? { cobwebs: life.cobwebs } : {}), ...(life.searchlights.length ? { searchlights: life.searchlights } : {}), ...(life.screens.length ? { screens: life.screens } : {}), ...(life.lamps.length ? { lamps: life.lamps } : {}),
+    ...(life.plants.length ? { plants: life.plants } : {}), ...(life.crops.length ? { crop: life.crops[0].crop } : {}),
+    ...(life.quaySlots.length ? { quaySlots: life.quaySlots } : {}), ...(life.way.length ? { way: life.way } : {}), ...(life.bargeZ !== null ? { bargeZ: life.bargeZ } : {}),
+    ...(life.boatDock ? { boatDock: life.boatDock } : {}), ...(life.wheelAt ? { wheelAt: life.wheelAt, wheel: life.wheel } : {}), ...(life.drop ? { drop: life.drop } : {}),
+    ...(life.spins.length ? { spins: life.spins } : {}), ...(life.statues.length ? { statues: life.statues } : {}),
+    ...(life.lifts.length ? { lifts: life.lifts } : {}), ...(life.elevators.length ? { elevators: life.elevators } : {}), ...(life.paintings.length ? { paintings: life.paintings } : {}), ...(life.mirrors.length ? { mirrors: life.mirrors } : {}),
+    ...(site?.glazed || asm.params?.glazed ? { glazed: true } : {}),   // (its windows' panes are glass, not shutters: a palace's, a merchant's stone house)
+    ...(asm.params?.plate ? { plate: true } : {}),   // (...plate glass, not leaded: a modern house's)
+  };
+}
+// A BUILDING'S DOORS (2026-11-02): assets/doors/<its definition>.json says which of its doorways have doors and what
+// doors -- a building's definition says where its walls are cut, not what hangs in the cuts, and a cathedral's
+// doorways are arches like its arcade's. Each entry is
+//   { part, near: [x, z] | [[x, z], ...], style, ...a door's own words (doors.js) }   the doorways a part's walls cut
+//        (code/js/arch/build.js extrude: lifeOf's `doorways`), every one of them or the one nearest each point (the
+//        definition's own frame); the door hangs at the wall's INNER face and swings inward -- the face nearer the
+//        building's middle, or the other with `flip` (a door between two rooms); `below` a height keeps only the
+//        doorways whose sill is lower (a tower's door, not the belfry opening over it), `above` one those whose sill
+//        is that high or higher (an upper storey's door onto a terrace, not the one under it); `set` metres deeper in
+//   { at: [x, y, z, yaw], w, h, spring, head, style, ... }                           a doorway the walls do not cut
+//        (a gap between two piers): the marker's own placement, its +z the outside
+//   { markers: true, near?, style, ... }                                              the definition's own door markers,
+//        restyled (the nearest one to `near`, or all)
+// `style` is one of assets/doors/styles.json: a look, its colours, its leaves -- what the entry says over it.
+const HEXC = (v) => (typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v) ? parseInt(v.slice(1), 16) : v);
+const DOOR_WORDS = ["look", "color", "accent", "leaves", "wicket", "slide", "post", "studs", "rows", "open", "leafH", "fill", "pane"];
+function doorStyle(e, styles = ASSETS.get("doors/styles")) {
+  const st = { ...(styles?.styles?.[e.style] ?? {}) };
+  for (const k of DOOR_WORDS) if (e[k] !== undefined) st[k] = e[k];
+  for (const k of ["color", "accent", "fill"]) if (st[k] !== undefined) st[k] = HEXC(st[k]);
+  return Object.fromEntries(DOOR_WORDS.filter((k) => st[k] !== undefined).map((k) => [k, st[k]]));
+}
+// (`spec` and `styles`: the doors file and the styles as an editor has them -- assets.html -- else the catalogue's)
+export function doorsOf(docName, life, cx = 0, cz = 0, { spec = ASSETS.get(`doors/${docName}`), styles } = {}) {
+  const out = [];
+  if (!spec) return out;
+  const nears = (e) => (e.near === undefined ? null : (typeof e.near[0] === "number" ? [e.near] : e.near).map(([x, z]) => [x - cx, z - cz]));
+  for (const e of spec.doors ?? []) {
+    const look = { ...doorStyle(e, styles), frame: false };
+    if (e.markers) {
+      const ds = life.doors, pick = nears(e)?.map(([x, z]) => ds.reduce((b, d) => (Math.hypot(d.x - x, d.z - z) < Math.hypot(b.x - x, b.z - z) ? d : b))) ?? ds;
+      for (const d of pick) Object.assign(d, look);
+      continue;
+    }
+    if (e.at) {
+      const [x, y, z, yaw = 0] = e.at;
+      out.push({ x: x - cx, y, z: z - cz, w: e.w, h: e.h, yaw: -yaw, ...(e.head ? { head: { per90: 4, ...e.head }, spring: e.spring ?? e.h } : {}), ...look });
+      continue;
+    }
+    const names = [].concat(e.part), ways = life.doorways.filter((q) => names.includes(q.part)   // (a part, or a list of them;
+      && (e.below === undefined || Math.min(q.front[0][1], q.front[1][1]) < e.below)              //  `below` a height: its doors that low)
+      && (e.above === undefined || Math.min(q.front[0][1], q.front[1][1]) >= e.above));
+    if (!ways.length) { console.warn(`doors/${docName}: no doorway in "${e.part}"`); continue; }
+    const mid = (q, s) => [(q[s][0][0] + q[s][1][0]) / 2, (q[s][0][2] + q[s][1][2]) / 2];
+    const centre = (q) => { const a = mid(q, "front"), b = mid(q, "back"); return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
+    const [fx, fz] = e.from ? [e.from[0] - cx, e.from[1] - cz] : [0, 0];
+    const chosen = nears(e)?.map(([x, z]) => ways.reduce((b, q) => (Math.hypot(centre(q)[0] - x, centre(q)[1] - z) < Math.hypot(centre(b)[0] - x, centre(b)[1] - z) ? q : b))) ?? ways;
+    for (const q of new Set(chosen)) {
+      // the outside: the face farther from the building's middle (its frame's origin, here; `from: [x, z]`, the
+      // definition's own frame: another one, where the doors belong to one house of several)
+      const F = mid(q, "front"), B = mid(q, "back"), away = ([x, z]) => Math.hypot(x - fx, z - fz), outer = (away(F) > away(B)) !== !!e.flip ? "front" : "back", inner = outer === "front" ? "back" : "front";
+      const I = mid(q, inner), O = mid(q, outer), dl = Math.hypot(O[0] - I[0], O[1] - I[1]) || 1, ox = (O[0] - I[0]) / dl, oz = (O[1] - I[1]) / dl;
+      const [J0, J1] = q[inner], w = Math.hypot(J1[0] - J0[0], J1[2] - J0[2]);
+      const a = Math.atan2(ox, oz), set = Math.min(dl / 2, .12 + (e.set ?? 0));   // (its inner face this far into the reveal)
+      out.push({ x: I[0] + ox * set, y: Math.min(J0[1], J1[1]), z: I[1] + oz * set, w, h: q.crown, yaw: -a * 180 / Math.PI,
+                 ...(q.head && q.head.profile !== "flat" ? { head: q.head, spring: q.spring } : {}), ...look });
+    }
+  }
+  return out;
+}
+// A FIELD'S CROP, painted: the plants are a shader pattern on thin see-through panels (archFrag PAT 13-16, swaying with
+// the wind), rows across the plot both ways so the field reads from every side -- a few dozen panels instead of thousands
+// of stalks. Flat panels, not thin boxes: a box's 2cm end and top faces took the pattern across the row, and as the wind
+// shifted the stalks a whole end face turned into one long yellow line; 8% taller than the plants, so no ear is cut.
+// (The field itself -- its soil, furrows, a cabbage's heads -- is its definition: assets/architecture/village/field-*.)
+const CROP_LOOK = { rye: { h: 1.15, gap: .5, c: [0xb2a05a, 0xa89050] }, barley: { h: .85, gap: .5, c: [0xc9b66c, 0xd6c27a] },
+                    beans: { h: 1.7, gap: 1.0, c: [0x6a5236, 0x3f8a3a] }, garlic: { h: .45, gap: .5, c: [0x7fb06a, 0x7fb06a] } };
+export function cropPanels({ crop, x = 0, z = 0, w, d }) {
+  const C = CROP_LOOK[crop]; if (!C) return [];
+  const slab = { color: C.c[0], accent: C.c[1], pat: crop, side: "double", collide: false, outline: false }, Hp = C.h * 1.08, out = [];
+  for (let zz = -d / 2 + .6; zz <= d / 2 - .6; zz += C.gap) out.push({ shape: "panel", size: [w - 1, Hp], pos: [x, .12 + Hp / 2, z + zz], ...slab });
+  for (let xx = -w / 2 + .6; xx <= w / 2 - .6; xx += C.gap) out.push({ shape: "panel", size: [d - 1, Hp], pos: [x + xx, .12 + Hp / 2, z], rot: [0, 90, 0], ...slab });
+  return out;
+}
+// THE SPIRAL STAIRS of an assembly, for the walk: each copy's axis (in the site's frame, offset by -cx, -cz), the
+// radius its treads reach and the heights it climbs between -- a walker on one turns with it (index.html)
+function spiralsOf(asm, cx = 0, cz = 0) {
+  const out = [];
+  for (const p of asm.parts) {
+    if (p.kind !== "spiral-stair" || !p.path) continue;
+    const r = Math.max(...p.path.map((q) => Math.hypot(q.p[0], q.p[2]) + q.w / 2));
+    const rw = p.path.reduce((a, q) => a + Math.hypot(q.p[0], q.p[2]), 0) / p.path.length;   // (the walking line's radius)
+    const y0 = Math.min(...p.path.map((q) => q.p[1])), y1 = Math.max(...p.path.map((q) => q.p[1]));
+    for (const [, X, Y, Z] of p.instances) out.push({ x: X - cx, z: Z - cz, r, rw, y0: Y + y0 - .3, y1: Y + y1 + .3 });
+  }
+  return out;
+}
+
+// THE COLOSSEUM (assets/architecture/colosseum.json, code/tools/archgen/colosseum.py): a building like any other -- its floors,
+// its walls and its stairs read from the stone (archBuilding) -- with what the village adds to an amphitheatre: the crowd
+// in its seats and the show on the sand. The seats are read from the three maeniana's own rows and set round the oval of
+// four centres the building is laid out on (assemble.js ovalOf), each facing in across its bay.
+export function colosseum({ name = "Colosseum" } = {}) {
+  const b = archBuilding("colosseum", { name }), doc = docOf("colosseum"), O = ovalOf(doc.parts["arcade I"].oval, {});
+  const folkSpots = [];
+  // (every spot is a PERSON, posed and drawn every frame: a few rows of a scattered crowd read as a crowd)
+  for (const [part, rows] of [["first maenianum", [2, 5, 11]], ["second maenianum", [5, 14]]]) {
+    const p = doc.parts[part], rise = (p.top - p.base - p.first) / (p.steps - 1);
+    for (const j of rows) {
+      const r = p.rInner + (j + .5) * p.run, y = p.base + p.first + j * rise;
+      for (let k = j % 2; k < O.N; k += 2) {
+        if ((j * 5 + k * 3) % 7 < 3) continue;          // a scattered crowd, not a sold-out house
+        const q = O.bay(k), R = r + (q.side ? O.K : 0), a = q.yaw + ((k * 7 + j) % 5 - 2) * q.a / 6;
+        const ux = Math.sin(a), uz = Math.cos(a);
+        folkSpots.push({ x: q.C[0] + R * ux + b.arch.offset[0], y, z: q.C[1] + R * uz + b.arch.offset[1], h: Math.atan2(uz, -ux), pose: "sit" });   // (in the site's frame)
+      }
+    }
+  }
+  const minor = doc.parts["podium wall"].rInner + O.K - O.d;    // (the arena's half-width across the short axis)
+  return { ...b, folkSpots, arena: { r: minor * .9, y: .5 } };   // the demo stages beasts and gladiators on the sand
+}
+
+
+// (the Egyptian temple is an asset: dendera.json -- code/tools/archgen/dendera.py)
+
+// (Caerphilly Castle is an asset: caerphilly.json -- code/tools/archgen/caerphilly.py; its moat and its lifts onto the tower
+//  decks the definition's)
+
+// ---- windmill ---------------------------------------------------------------
+// A tapered stone tower mill under a conical cap. The rotating sail cross is
+// NOT part of the static build: its hub position is exported as `sailAt` and
+// the demo hangs a live, world-clock-driven cross there.
+
+// (the windmill is an asset: windmill.json -- code/tools/archgen/windmill.py; its sail cross items/components/windmill-sails)
+
+// (the goods -- barrels, kegs, sacks -- are items now: items/furniture/barrel, barrel-on-side, items/tools/sack, sack-standing)
+
+// ---- water mill --------------------------------------------------------------
+// An undershot water wheel, axis along z, centered on its axle: two felloe
+// rims joined by radial paddle boards, spokes, hub, and the axle running
+// back into the mill (with the pit wheel on it) -- the whole thing turns
+// as one group, driven by the demo at flow speed / radius.
+// the mill's water wheel is an asset now (items/components/water-wheel): its numbers -> the item's params
+export const waterWheelParams = ({ r = 3.05, w = 1.2, axleBack = 5.2, axleFwd = .95 } = {}) => ({ r, w, axleBack, axleFwd, paddles: r > 2.6 ? 14 : 12 });
+
+// (the water mill and the river landing are assets now: assets/architecture/village/watermill.json and landing.json,
+//  code/tools/archgen/riverside.py -- the wheel's axle, the sacks' drop, the quay's slots, the hands' way and the barge's
+//  berth their markers; built below in BUILD_FACTORIES)
+
+// ---- the barge --------------------------------------------------------------
+// A river barge, 11 x 3.5m: raked bow and stern, plank deck .6m above the
+// water, gunwales, a stern cabin with the tiller, ten cargo places on
+// deck, and a gangplank off the north side that lands on the stage when
+// moored. Origin at the waterline amidships, forward = +x.
+export function barge({ name = "Barge" } = {}) {
+  // (the river barge is an asset now: items/ships/barge -- its hold's places and the plank's foot its markers)
+  const b = itemOf({ path: "items/ships/barge" }), at = (role) => b.markers.filter((m) => m.role === role);
+  return { name, item: "items/ships/barge", holdSlots: at("hold").sort((p, q) => p.data.i - q.data.i).map((m) => m.at.slice()),
+           deckY: b.params.deckY, halfL: b.params.halfL, halfW: b.params.halfW, plankEnd: at("plank")[0].at.slice() };
+}
+
+// (the baroque palace -- Versailles' plan of blocks, party walls, enfilades and the Hall of Mirrors -- is an asset:
+//  versailles.json, code/tools/archgen/versailles.py)
+
+// ---- the catalogue --------------------------------------------------------
+
+// THE CATALOGUE, as FACTORIES: a building is built the first time something asks for it, not when the module
+// loads -- the village places three of them, and the rest cost nothing.
+const BUILD_FACTORIES = {
+  // a village water mill (placed by the demo on the river bank, not in the facade row)
+  watermill: () => archBuilding("village/watermill", { name: "Water mill" }),
+  landing: () => archBuilding("village/landing", { name: "Landing" }),
+  // the village's land and its riverside, each its own definition (assets/architecture/village): the fisherman's hut
+  // with its jetty, the fountain on the square, the fields, the currant rows, the orchard -- town.js places them
+  fisherHut: () => archBuilding("village/fisher-hut", { name: "Fisherman's hut" }),
+  fountain: () => archBuilding("village/fountain", { name: "Fountain" }),
+  ...Object.fromEntries([["ryeField", "rye"], ["barleyField", "barley"], ["cabbageField", "cabbage"], ["beanField", "beans"], ["garlicField", "garlic"], ["soilField", "soil"]]
+    .map(([k, crop]) => [k, () => archBuilding("village/field-" + crop)])),
+  berries: () => archBuilding("village/berries", { name: "Currant bushes" }),
+  // the MINE, one of a world (index.html places it by the seed): silver, copper or salt -- one definition, the ore its word
+  // and its finish (assets/finishes/mine-<ore>)
+  ...Object.fromEntries(["silver", "copper", "salt"].map((ore) => ["mine" + ore[0].toUpperCase() + ore.slice(1),
+    () => archBuilding("village/mine", { name: { silver: "Silver mine", copper: "Copper mine", salt: "Salt mine" }[ore], params: { ore }, finish: ASSETS.get("finishes/mine-" + ore) })])),
+  orchard: () => archBuilding("village/orchard", { name: "Orchard" }),
+  // Palace of Versailles, garden front and court (simplified plan, real
+  // scale): 100m corps central flanked by 115m wings on a continuous ~330m
+  // garden facade, court arms embracing the Cour Royale, three storeys
+  // (ground, piano nobile, attic) to a balustraded flat roofline at ~18.5m.
+  // The court opens toward +z; enter there or from the garden side.
+  versailles: () => archBuilding("versailles", { name: "Palace of Versailles" }),   // (code/tools/archgen/versailles.py: the plan, its party walls, the Hall of Mirrors)
+  // Temple of Hathor, Dendera (Ptolemaic, ~54 BC). Pronaos of six Hathor
+  // columns behind screen walls, 24-column hypostyle in four rows, the lower
+  // inner temple with its naos. ~81m long, facade ~34m wide, ~17m tall.
+  dendera: () => archBuilding("dendera", { name: "Temple of Hathor, Dendera" }),
+  // Khufu's, Khafre's and Menkaure's pyramids at a quarter size (code/tools/pyramidgen.py): a passage from each north face
+  // to a burial chamber painted with tomb scenes (murals.js)
+  giza: () => archBuilding("giza", { name: "The Pyramids of Giza" }),
+  // Town houses in two sizes -- the village's own definitions (town.js builds the town of them), not landmarks.
+  house: () => archBuilding("village/gable-house", { name: "Town House" }),
+  bighouse: () => archBuilding("village/eaves-house", { name: "Merchant House", params: { W: 11, D: 10, n: 3, build: ["walls 0", "walls 1", "walls 2", "windows 0 front", "windows 0 back", "windows 1", "windows 2", "floor 0",
+    "floor 1 beside", "floor 1 front", "floor 1 back", "floor 2 beside", "floor 2 front", "floor 2 back", "floor 2 col A", "flight 0", "flight 1",
+    "way 1", "way 1 top", "way 2", "way 2 top", "roof", "chimney", "hearth", "table", "bed 1", "bed 2", "door"] } }),
+  windmill: () => {   // (its sail cross turns at the hub the definition says: sx, sy, sz, sailR -- in the site's frame)
+    const d = archBuilding("windmill", { name: "Windmill" }), P = archAssembly("windmill").params, [ox, oz] = d.arch.offset;
+    return Object.assign(d, { sailAt: [P.sx + ox, P.sy, P.sz + oz], sailR: P.sailR });
+  },
+  caerphilly: () => archBuilding("caerphilly", { name: "Caerphilly Castle" }),
+  didyma: () => archBuilding("didyma", { name: "Temple of Apollo, Didyma" }),
+  // The amphitheatre: Verona's arena at its real size (138m across, two 11m storeys of arcade, forty rows of
+  // seating from a 4m podium to 20m), built by the component engine from assets/architecture/arena.json -- every arch a
+  // real opening with its vault, the cavea cut through by vomitoria and stairs.
+  colosseum: () => colosseum(),
+  // Santa Maria del Fiore: the whole church from the component engine, dome and campanile and all
+  florence: () => archBuilding("florence", { name: "Santa Maria del Fiore", params: { base: false } }),   // (the game lays it at the ground: no platform)
+  // ---- FROM THE COMPONENT ENGINE: whole buildings defined in assets/architecture, walls, floors and all
+  pantheon: () => archBuilding("pantheon", { name: "Pantheon" }),
+  tajmahal: () => archBuilding("taj-mahal", { name: "Taj Mahal" }),
+  // St Basil's: red brick with white trim, and no two onions alike -- each chapel's cap its own colours and pattern
+  stbasil: () => archBuilding("st-basil", { name: "St Basil's Cathedral" }),
+  frauenkirche: () => archBuilding("frauenkirche", { name: "Frauenkirche" }),
+  // (the Zwingergraben is the definition's own: `site.moat`, a pool along the Kronentor's side, OSM's shore)
+  zwinger: () => archBuilding("zwinger", { name: "Zwinger" }),
+  // Hagia Sophia: rendered walls the colour of its ochre plaster, the domes in lead
+  hagiasophia: () => archBuilding("hagia-sophia", { name: "Hagia Sophia" }),
+  // Stift Melk: Melk yellow with white trim, red roofs, the church's caps and dome in green copper
+  melk: () => archBuilding("melk", { name: "Stift Melk" }),
+  // Schloss Schwerin on its island: sandstone and terracotta, slate roofs, the cupolas gilded; the lake round it
+  schwerin: () => archBuilding("schwerin", { name: "Schloss Schwerin", moat: { ...docOf("schwerin")._moat, depth: 4.4 } }),
+  // the Karlskirche: pale stone, the dome and the roofs in green copper
+  karlskirche: () => archBuilding("karlskirche", { name: "Karlskirche" }),
+  chichenitza: () => archBuilding("chichen-itza", { name: "Chichen Itza" }),
+  // Sacre-Coeur: white travertine throughout, domes and all
+  sacrecoeur: () => archBuilding("sacre-coeur", { name: "Sacre-Coeur" }),
+  // the Stephansdom: weathered sandstone, the great roof in its yellow-and-green tiles, the spires in stone
+  stephansdom: () => archBuilding("stephansdom", { name: "Stephansdom" }),
+  // St Paul's: Portland stone, the dome and the roofs in lead, the ball and cross gilt
+  stpauls: () => archBuilding("st-pauls", { name: "St Paul's Cathedral" }),
+  // the Hungarian Parliament: white limestone, red roofs, the dome red between white ribs
+  parliament: () => archBuilding("parliament", { name: "Hungarian Parliament" }),
+  // the Berliner Dom: sandstone, the domes green copper, the cross gilt
+  berlinerdom: () => archBuilding("berliner-dom", { name: "Berliner Dom" }),
+  // Moritzburg on its island: ochre and white, red roofs, the lake round it
+  // Mainz Cathedral: red sandstone, green copper roofs, the vaults limewashed
+  mainz: () => archBuilding("mainz", { name: "Mainz Cathedral" }),
+  // Maria Laach: buff tuff, dark basalt lesenes and friezes, slate helms
+  marialaach: () => archBuilding("maria-laach", { name: "Maria Laach Abbey" }),
+  kandariya: () => archBuilding("kandariya", { name: "Kandariya Mahadeva Temple" }),
+  // El Pilar, Zaragoza: brick, stone trim, the domes in coloured glazed tiles
+  elpilar: () => archBuilding("el-pilar", { name: "El Pilar, Zaragoza" }),
+  // the Sultan Qaboos Grand Mosque: pale sandstone and marble, the gilded dome
+  sultanqaboos: () => archBuilding("sultan-qaboos", { name: "Sultan Qaboos Grand Mosque" }),
+  // Ulm Minster: grey-white stone, slate roofs
+  ulm: () => archBuilding("ulm", { name: "Ulm Minster" }),
+  // the Blue Mosque: grey stone, lead domes, gilded finials
+  bluemosque: () => archBuilding("blue-mosque", { name: "Blue Mosque" }),
+  // the Temple of Heaven: white marble altar and balustrades, red lacquered columns and lattice, painted beams and brackets,
+  // blue glazed tiles, the finial gilt; the court's walls red under green copings
+  templeofheaven: () => archBuilding("temple-of-heaven", { name: "Temple of Heaven" }),
+  sheikhzayed: () => archBuilding("sheikh-zayed", { name: "Sheikh Zayed Grand Mosque" }),
+  // the Imam Mosque: haft-rangi tiles, cobalt and turquoise, on every face of the court and the domes; buff brick outside
+  imammosque: () => archBuilding("imam-mosque", { name: "Imam Mosque" }),
+  forbiddencity: () => archBuilding("forbidden-city", { name: "Hall of Supreme Harmony" }),
+  stmarks: () => archBuilding("st-marks", { name: "St Mark's Basilica" }),
+  domeoftherock: () => archBuilding("dome-of-the-rock", { name: "Dome of the Rock" }),
+  eiffeltower: () => archBuilding("eiffel-tower", { name: "Eiffel Tower" }),
+  pontdugard: () => archBuilding("pont-du-gard", { name: "Pont du Gard" }),
+  abusimbel: () => archBuilding("abu-simbel", { name: "Abu Simbel" }),
+  tikal: () => archBuilding("tikal", { name: "Tikal Temple I" }),
+  pisa: () => archBuilding("pisa", { name: "Pisa" }),
+  regensburg: () => archBuilding("regensburg", { name: "Regensburg Cathedral" }),
+  byodoin: () => archBuilding("byodo-in", { name: "Byodo-in" }),
+  topkapi: () => archBuilding("topkapi", { name: "Topkapi Palace" }),
+  jeronimos: () => archBuilding("jeronimos", { name: "Jeronimos Monastery" }),
+  parkguell: () => archBuilding("park-guell", { name: "Park Guell" }),
+  prambanan: () => archBuilding("prambanan", { name: "Prambanan" }),
+  drachenburg: () => archBuilding("drachenburg", { name: "Schloss Drachenburg" }),
+  grandpalace: () => archBuilding("grand-palace", { name: "Grand Palace" }),
+  yunding: () => archBuilding("yunding", { name: "Yunding Temple" }),
+  qasralnur: () => archBuilding("qasr-al-nur", { name: "Qasr al-Nur" }),
+  alhambra: () => archBuilding("alhambra", { name: "Alhambra" }),
+  cordoba: () => archBuilding("cordoba", { name: "Great Mosque of Cordoba" }),
+  aurea: () => archBuilding("aurea", { name: "Bibliotheca Aurea" }),
+  chenonceau: () => archBuilding("chenonceau", { name: "Chateau de Chenonceau" }),
+  notredamegarde: () => archBuilding("notre-dame-garde", { name: "Notre-Dame de la Garde" }),
+  alexandernevsky: () => archBuilding("alexander-nevsky", { name: "Alexander Nevsky Cathedral" }),
+  hohenzollern: () => archBuilding("hohenzollern", { name: "Burg Hohenzollern" }),
+  belvedere: () => archBuilding("belvedere", { name: "Belvedere" }),
+  montjuic: () => archBuilding("montjuic", { name: "Palau Nacional and the Magic Fountain" }),
+  uscapitol: () => archBuilding("us-capitol", { name: "United States Capitol" }),
+  fulda: () => archBuilding("fulda", { name: "Fulda Cathedral" }),
+  frauenkirchemunich: () => archBuilding("frauenkirche-munich", { name: "Frauenkirche (Munich)" }),
+  stpeters: () => archBuilding("st-peters", { name: "St. Peter's Basilica" }),
+  albrechtsburg: () => archBuilding("albrechtsburg", { name: "Albrechtsburg" }),
+  summerpalace: () => archBuilding("summer-palace", { name: "Summer Palace" }),
+  angkorwat: () => archBuilding("angkor-wat", { name: "Angkor Wat" }),
+  borobudur: () => archBuilding("borobudur", { name: "Borobudur" }),
+  himeji: () => archBuilding("himeji", { name: "Himeji Castle" }),
+  horyuji: () => archBuilding("horyuji", { name: "Horyu-ji" }),
+  kinkakuji: () => archBuilding("kinkakuji", { name: "Kinkaku-ji" }),
+  fushimiinari: () => archBuilding("fushimi-inari", { name: "Fushimi Inari Taisha" }),
+  // the Fisherman's Bastion: white limestone, dark tent caps
+  fishermansbastion: () => archBuilding("fishermans-bastion", { name: "Fisherman's Bastion" }),
+  moritzburg: () => archBuilding("moritzburg", { name: "Moritzburg Castle", moat: { depth: 4.4, ...docOf("moritzburg")._moat } }),   // (the doc's `_moat`: the Schlossteich as a pool round the island)
+  // St Isaac's: grey marble, the portico columns red granite, the domes gilded
+  stisaacs: () => archBuilding("st-isaacs", { name: "St Isaac's Cathedral" }),
+};
+// (the temples and two of the cathedrals were drawn in code; they are the component engine's definitions now)
+Object.assign(BUILD_FACTORIES, {
+  hephaestus: () => archBuilding("hephaestus", { name: "Temple of Hephaestus" }),
+  parthenon: () => archBuilding("parthenon", { name: "Parthenon" }),
+  acropolis: () => archBuilding("acropolis", { name: "Acropolis of Athens" }),
+  notredame: () => archBuilding("notre-dame", { name: "Notre-Dame de Paris" }),
+  cologne: () => archBuilding("cologne", { name: "Cologne Cathedral" }),
+  milan: () => archBuilding("milan", { name: "Milan Cathedral" }),
+});
+// EVERY OTHER MONUMENT OF THE CATALOGUE (assets/architecture/<name>.json), under its name without the hyphens
+// (?monument=goldengatebridge): a new one is its file and a line in its period (assets/world/periods.json `landmarks`)
+const NAMED = {}, siteKey = (name) => name.replaceAll("-", "");
+const MADE = new Set(Object.values(BUILD_FACTORIES).map((f) => String(f).match(/archBuilding\("([^"]+)"/)?.[1]));
+for (const [path, d] of ASSETS.under("architecture/")) {
+  const name = path.slice("architecture/".length), own = name.replace(/^bridges\/(?!generic-)/, "");   // (a famous bridge, its river and banks its own)
+  if (own.includes("/") || MADE.has(name) || !d?.parts) continue;
+  BUILD_FACTORIES[siteKey(own)] ??= () => archBuilding(name, { name: d.name });
+  NAMED[siteKey(own)] = d.name;
+}
+export const BUILDINGS = {};
+for (const [k, make] of Object.entries(BUILD_FACTORIES)) {
+  let built;
+  Object.defineProperty(BUILDINGS, k, { enumerable: true, configurable: true,
+    get: () => (built ??= make()), set: (v) => { built = v; } });
+}
+// the DRESS of a landmark's people (clothes: the wardrobe's `styles`): its congregation wears it, and so does a share of
+// the world's wanderers when the landmark stands (index.html)
+export const DRESS = { alhambra: "islamic", cordoba: "islamic", regensburg: "gothic", byodoin: "japanese", topkapi: "ottoman", jeronimos: "gothic", parkguell: "industrial", prambanan: "indian", frauenkirchemunich: "gothic", albrechtsburg: "gothic", forbiddencity: "chinese", domeoftherock: "islamic", pontdugard: "roman", abusimbel: "egyptian", tikal: "maya", pisa: "gothic", hephaestus: "greek", parthenon: "greek", acropolis: "greek", didyma: "greek", colosseum: "roman", pantheon: "roman", templeofheaven: "chinese", sheikhzayed: "islamic", imammosque: "islamic", summerpalace: "chinese", angkorwat: "indian", grandpalace: "indian", yunding: "chinese", qasralnur: "islamic", aurea: "industrial", chenonceau: "gothic", notredamegarde: "industrial", alexandernevsky: "russian", hohenzollern: "industrial", borobudur: "indian", himeji: "japanese", horyuji: "japanese", kinkakuji: "japanese", fushimiinari: "japanese",
+                       giza: "egyptian", notredame: "gothic", cologne: "gothic", milan: "gothic", ulm: "gothic", stephansdom: "gothic", florence: "gothic", mainz: "gothic", marialaach: "gothic", caerphilly: "gothic",
+                       kandariya: "indian", chichenitza: "maya", stbasil: "russian" };
+// THE VILLAGE'S LAND AND ITS RIVERSIDE: definitions in their own finishes, the same in every world -- pregen caches them
+// as it does the landmarks (pregen.html), and the game asks for them (index.html loadPregen)
+export const LAND = ["watermill", "windmill", "landing", "fisherHut", "fountain", "ryeField", "barleyField", "cabbageField", "beanField", "garlicField", "soilField", "berries", "orchard",
+                     "mineSilver", "mineCopper", "mineSalt"];
+// THE LANDMARKS: the monuments a period names (periods.json `landmarks`), one of which a world has
+export const LANDMARKS = [...new Set(Object.values(ASSETS.get("world/periods")?.periods ?? {}).flatMap((p) => p.landmarks ?? []))].filter((k) => k in BUILD_FACTORIES);
+// (a landmark that is a site holding another: the two never stand in one world -- index.html townKeys)
+export const LANDMARK_HOLDS = { acropolis: ["parthenon"] };
+// what each landmark is called, for the start menu (index.html chooseSetup) -- read from its factory's own `name`, so
+// the name is written once, without building it (but the amphitheatre, which calls itself the Arena)
+export const LANDMARK_NAMES = { ...Object.fromEntries(LANDMARKS.map((k) => [k, String(BUILD_FACTORIES[k]).match(/name:\s*"([^"]+)"/)?.[1] ?? NAMED[k] ?? k])), colosseum: "Colosseum" };

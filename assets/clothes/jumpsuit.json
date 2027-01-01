@@ -1,0 +1,38 @@
+{
+ "name": "Jumpsuit",
+ "kind": "garment",
+ "type": "dress",
+ "period": "modern",
+ "layer": 3,
+ "_about": "a jumpsuit: a sleeveless top and wide trousers in one, belted",
+ "wear": 0,
+ "fabrics": {
+  "main": {
+   "pattern": "fabrics/plain",
+   "palette": "teal"
+  }
+ },
+ "params": {
+  "neckline": "v",
+  "sleeves": "none",
+  "fit": "close"
+ },
+ "use": [
+  {
+   "use": "clothes/components/top",
+   "params": {
+    "neckline": "neckline",
+    "sleeves": "sleeves",
+    "fit": "fit",
+    "length": "waist"
+   }
+  },
+  {
+   "use": "clothes/components/trousers",
+   "params": {
+    "legs": "wide",
+    "length": "full"
+   }
+  }
+ ]
+}

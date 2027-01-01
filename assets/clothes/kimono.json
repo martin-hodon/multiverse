@@ -1,0 +1,49 @@
+{
+ "name": "Kimono",
+ "kind": "garment",
+ "type": "dress",
+ "period": "Japan",
+ "layer": 3,
+ "_about": "the Japanese robe: straight lengths lapped left over right, deep hanging sleeves, bound with a broad obi",
+ "thick": 0.003,
+ "wear": 0,
+ "fabrics": {
+  "main": {
+   "pattern": "fabrics/dots",
+   "palette": "silk-plum"
+  },
+  "trim": {
+   "pattern": "fabrics/brocade",
+   "palette": "silk-jade"
+  }
+ },
+ "params": {
+  "neckline": "v",
+  "neckFront": 0.13,
+  "neckWidth": 24,
+  "sleeves": "wrist",
+  "sleeve": "kimono",
+  "fit": "close",
+  "skirt": "straight",
+  "pleats": 0,
+  "length": "ankle",
+  "sash": 0.17,
+  "at": "waist"
+ },
+ "use": [
+  {
+   "use": "clothes/components/frock",
+   "pass": true
+  },
+  {
+   "use": "clothes/components/strip",
+   "params": {
+    "from": "collar",
+    "to": "waist - 0.05",
+    "centre": -16,
+    "span": 10
+   }
+  }
+ ],
+ "skirted": true
+}

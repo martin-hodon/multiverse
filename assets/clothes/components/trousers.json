@@ -1,0 +1,83 @@
+{
+ "name": "Trousers",
+ "kind": "component",
+ "_about": "TROUSERS' cut: hose standing off the leg, a waistband (`waistband` its height, 0 for none) -- `legs` how wide they are cut, `length` where they end.",
+ "params": {
+  "length": "ankle + 0.02",
+  "legs": "straight",
+  "waistband": 0.035,
+  "rise": "waist",
+  "bandThick": 0.007
+ },
+ "choices": {
+  "legs": {
+   "tight": {
+    "thighLoose": 0,
+    "kneeLoose": 0,
+    "hemLoose": 0
+   },
+   "slim": {
+    "thighLoose": 0.003,
+    "kneeLoose": 0.006,
+    "hemLoose": 0.008
+   },
+   "straight": {
+    "thighLoose": 0.007,
+    "kneeLoose": 0.016,
+    "hemLoose": 0.028
+   },
+   "wide": {
+    "thighLoose": 0.02,
+    "kneeLoose": 0.04,
+    "hemLoose": 0.055
+   },
+   "flared": {
+    "thighLoose": 0.002,
+    "kneeLoose": 0.006,
+    "hemLoose": 0.07
+   },
+   "baggy": {
+    "thighLoose": 0.035,
+    "kneeLoose": 0.045,
+    "hemLoose": 0.004
+   },
+   "tapered": {
+    "thighLoose": 0.016,
+    "kneeLoose": 0.016,
+    "hemLoose": 0.008
+   }
+  },
+  "length": {
+   "hot": "0.1",
+   "short": "knee - 0.07",
+   "knee": "knee + 0.03",
+   "cropped": "calf + 0.06",
+   "ankle": "ankle - 0.02",
+   "full": "ankle + 0.02"
+  },
+  "rise": {
+   "high": "waist - 0.04",
+   "waist": "waist",
+   "low": "waist + 0.05"
+  }
+ },
+ "use": [
+  {
+   "use": "clothes/components/hose",
+   "pass": true,
+   "params": {
+    "from": "rise",
+    "to": "length",
+    "feet": false
+   }
+  },
+  {
+   "use": "clothes/components/patch",
+   "params": {
+    "from": "rise - 0.005",
+    "to": "rise + waistband",
+    "thick": "bandThick"
+   }
+  }
+ ]
+}

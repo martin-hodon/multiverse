@@ -2,14 +2,16 @@
  "kind": "item",
  "name": "Outrigger",
  "category": "component",
- "_about": "a float l long lying `out` to starboard on `booms` booms from the hull (their inboard ends at the origin's height)",
+ "_about": "a float l long lying `out` to starboard on `booms` booms from the hull at the origin's height, `inboard` of the middle to the other side, going down `drop` to the float",
  "params": {
   "l": 5,
   "r": 0.22,
   "out": 2.5,
   "booms": 2,
   "boomR": 0.05,
-  "span": 2.4
+  "span": 2.4,
+  "inboard": 0,
+  "drop": 0.2
  },
  "materials": {
   "wood": "pine",
@@ -22,7 +24,7 @@
    "material": "wood",
    "at": [
     "-l / 2",
-    "-0.3",
+    "-drop - 0.1",
     "out",
     0,
     0,
@@ -58,11 +60,11 @@
    "from": [
     0,
     0,
-    0
+    "-inboard"
    ],
    "to": [
     0,
-    "-0.2",
+    "-drop",
     "out"
    ],
    "r": "boomR",
@@ -90,12 +92,12 @@
     "n": "booms",
     "from": [
      "-span / 2",
-     "-0.2",
+     "-drop",
      "out"
     ],
     "to": [
      "span / 2",
-     "-0.2",
+     "-drop",
      "out"
     ]
    },

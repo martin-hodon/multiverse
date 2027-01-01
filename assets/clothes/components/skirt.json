@@ -1,35 +1,130 @@
 {
-  "name": "Skirt",
-  "kind": "component",
-  "_about": "A SKIRT: a cone of cloth HANGING from a ring round the torso -- the waist or the hips -- to its hem, clear of the hips and the stride (it swings behind it; the legs it covers are not drawn). `flare`: how much wider it gets for every metre down -- at least what the hips ask, or (`fit` \"ring\": a gown that falls straight from the hips, the chiton, the peplos, the stola) its own flare kept and its ring at the top widened to clear them; `pleats` fold it in the light; `dags` scallop its hem; `wrap` opens it (a coat's front); a hem band may border it. Soft folds by default (pleats 9: cloth hangs in folds, shell.js foldPhase); a stiff one -- padded, mail, a flat panel -- says pleats 0. `cling`: how far it falls in onto the legs under it (shell.js CLING) -- a bent knee shows through it, the stride carries it; 0 a skirt that stands as its own cone (a hoop, a stiff panel).",
-  "params": {
-    "from": "waist",
-    "to": "ankle",
-    "flare": 0.3,
-    "fit": "flare",
-    "pleats": 9,
+ "name": "Skirt",
+ "kind": "component",
+ "_about": "A SKIRT: cloth HANGING from a ring round the torso to its hem, run over the hips and let fall (people/drape.js): `flare` how much wider it gets a metre below the hip, `hug` how far it follows the body back in above it, `puff` flaring from its very top (gathered, hooped), `taper` coming in below (a pencil skirt), `curve` its flare late (> 1, a trumpet) or early (< 1, a bell), `train` more of it behind. `pleats` its folds, `dags` scallop its hem, `cling` how far it falls in onto the legs under it (shell.js CLING; 0 a skirt that stands by itself); a hem band may border it. `sewn` (0..1): sewn to the top above it, no step where they meet. `skirt` names whole shapes.",
+ "params": {
+  "from": "waist",
+  "to": "ankle",
+  "flare": 0.25,
+  "pleats": 9,
+  "cling": 0.15,
+  "dags": 0,
+  "hem": 0,
+  "hug": 0.8,
+  "puff": 0,
+  "train": 0,
+  "curve": 1,
+  "taper": 0,
+  "ease": 0.006,
+  "sewn": 0
+ },
+ "pieces": [
+  {
+   "name": "skirt",
+   "kind": "hang",
+   "on": "torso",
+   "skirt": true,
+   "from": "from",
+   "to": "to",
+   "flare": "flare",
+   "pleats": "pleats",
+   "cling": "cling",
+   "dags": "dags",
+   "fabric": "skirt",
+   "hem": {
+    "width": "hem",
+    "fabric": "trim"
+   },
+   "hug": "hug",
+   "puff": "puff",
+   "train": "train",
+   "curve": "curve",
+   "taper": "taper",
+   "ease": "ease",
+   "sewn": "sewn"
+  }
+ ],
+ "choices": {
+  "skirt": {
+   "sheath": {
+    "flare": 0.02,
+    "taper": 0.05,
+    "pleats": 0,
+    "cling": 0.2
+   },
+   "pencil": {
+    "flare": 0,
+    "taper": 0.16,
+    "pleats": 0,
+    "cling": 0.3
+   },
+   "straight": {
+    "flare": 0.05,
+    "pleats": 4,
+    "cling": 0.2
+   },
+   "a-line": {
+    "flare": 0.22,
+    "pleats": 5
+   },
+   "flared": {
+    "flare": 0.36,
+    "pleats": 9
+   },
+   "circle": {
+    "flare": 0.62,
+    "pleats": 13,
+    "puff": 0.25
+   },
+   "gathered": {
+    "flare": 0.26,
+    "puff": 0.7,
+    "pleats": 17
+   },
+   "pleated": {
+    "flare": 0.2,
+    "pleats": 28
+   },
+   "column": {
+    "flare": 0.07,
+    "pleats": 22,
     "cling": 0.5,
-    "dags": 0,
-    "hem": 0
-  },
-  "pieces": [
-    {
-      "name": "skirt",
-      "kind": "hang",
-      "on": "torso",
-      "skirt": true,
-      "from": "from",
-      "to": "to",
-      "flare": "flare",
-      "fit": "fit",
-      "pleats": "pleats",
-      "cling": "cling",
-      "dags": "dags",
-      "fabric": "main",
-      "hem": {
-        "width": "hem",
-        "fabric": "trim"
-      }
-    }
-  ]
+    "hug": 0.3
+   },
+   "trumpet": {
+    "flare": 0.3,
+    "curve": 4,
+    "taper": 0.08,
+    "pleats": 6,
+    "cling": 0.2
+   },
+   "train": {
+    "flare": 0.24,
+    "train": 2.2,
+    "pleats": 9
+   },
+   "bell": {
+    "flare": 0.72,
+    "puff": 1,
+    "curve": 0.62,
+    "pleats": 11,
+    "cling": 0
+   },
+   "bustle": {
+    "flare": 0.2,
+    "puff": 0.5,
+    "train": 2.6,
+    "curve": 0.6,
+    "pleats": 8,
+    "cling": 0
+   },
+   "panniers": {
+    "flare": 0.55,
+    "puff": 1,
+    "curve": 0.45,
+    "pleats": 9,
+    "cling": 0
+   }
+  }
+ }
 }

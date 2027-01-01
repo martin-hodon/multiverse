@@ -4,11 +4,11 @@ Stained glass and mosaic tell the same stories; what differs is what happens to 
 
 | file | what it holds |
 |---|---|
-| `story/seed.js` | the seed's grammar, shared with Greek: `stream` (one per label), `pick`, `resolve` (`{ of }`, `{ p, v }` in data), `one`, `shuffled`, `scramble` |
-| `story/roles.js` | also shared with Greek: `rolesOf` (a scene's roles, `variants`, `beats`, `chain`), `planDeck`, `shuffledDeck` |
-| `story/compose.js` | `composeScene`, `personPieces`: a name and a seed to stacked polygons in a frame, colours in the caller's slots. No glass or stone in it |
-| `medieval/figure.js` | `buildFigure`: the frontal body; poses and attributes come from the canon |
-| `tools/storygen.py` | writes `assets/story/canon.json`: `poses`, `attrs`, `things`, `cast`, `standing`, `scenes`, `beats`, `cycles`, `tints` |
+| `code/js/patterns/story/seed.js` | the seed's grammar, shared with Greek: `stream` (one per label), `pick`, `resolve` (`{ of }`, `{ p, v }` in data), `one`, `shuffled`, `scramble` |
+| `code/js/patterns/story/roles.js` | also shared with Greek: `rolesOf` (a scene's roles, `variants`, `beats`, `chain`), `planDeck`, `shuffledDeck` |
+| `code/js/patterns/story/compose.js` | `composeScene`, `personPieces`: a name and a seed to stacked polygons in a frame, colours in the caller's slots. No glass or stone in it |
+| `code/js/patterns/medieval/figure.js` | `buildFigure`: the frontal body; poses and attributes come from the canon |
+| `code/tools/storygen.py` | writes `assets/story/canon.json`: `poses`, `attrs`, `things`, `cast`, `standing`, `scenes`, `beats`, `cycles`, `tints` |
 | `story_lab.html` | the scenes flat, before any styling: `?name=` or `?cycle=` or `?people=all`, `&seeds=1,2`, `&cell=`, `&w=` |
 
 Edit the generator, not the JSON.
@@ -28,9 +28,9 @@ Only what real pavements set frontally: Orpheus in the medallion at a wheel's hu
 
 ### The Roman rig
 
-The canon's `rig` section (`tools/storygen.py`) holds what's Roman in Greek's format, and `mosaic/floor.js` merges it over Greek's data at use, so Greek's canon and its hashes don't change:
+The canon's `rig` section (`code/tools/storygen.py`) holds what's Roman in Greek's format, and `code/js/patterns/mosaic/floor.js` merges it over Greek's data at use, so Greek's canon and its hashes don't change:
 
-- `beasts`: `boar`, `stag`, `hound`, `panther`, `hare`, `hippocamp`, `dolphin`. A beast with no `hind` is what ends in a fish's tail (`greek/beast.js`), and one with no `gaits` is a drawing.
+- `beasts`: `boar`, `stag`, `hound`, `panther`, `hare`, `hippocamp`, `dolphin`. A beast with no `hind` is what ends in a fish's tail (`code/js/patterns/greek/beast.js`), and one with no `gaits` is a drawing.
 - `cast`: `venator`, `venator-rider`, `murmillo`, `retiarius`, `auriga`, `fallen-murmillo`.
 - `scenes`: `rom-*`, as Greek's scenes.
 - `of`: the story scene each one stands for (`hunt-boar` to `rom-boar`). `near`: the same for square or round frames, only those the story can't do without, so they're drawn large rather than crowded. `emblems`: an emblem's other seeds, the same subject told differently, its own seed keeping the painting it has always had.
@@ -50,4 +50,4 @@ Colours are the 14 names in `tints`. An engine passes `dye`, its own map from na
 
 ## Adding
 
-A new scene or saint needs only `tools/storygen.py`; both engines have it at once. Check it flat in `story_lab.html`, then in each engine.
+A new scene or saint needs only `code/tools/storygen.py`; both engines have it at once. Check it flat in `story_lab.html`, then in each engine.

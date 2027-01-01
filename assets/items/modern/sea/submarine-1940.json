@@ -1,0 +1,1414 @@
+{
+ "kind": "item",
+ "name": "Submarine (1940s)",
+ "category": "ship",
+ "era": "1935-1955",
+ "region": "everywhere",
+ "_about": "an ocean-going diesel-electric submarine of the Second World War: 67 m long, 6.2 m over the saddle tanks, the round pressure hull under a slotted casing with a planked deck, the conning tower with its open bridge, two periscopes and the railed gun platform abaft it, the deck gun, jumping wires from bow to stern, four bow torpedo tubes, bow and stern planes, twin screws and rudders",
+ "params": {},
+ "materials": {
+  "skin": "#6e7577",
+  "low": "#3b4043",
+  "casing": "#666d6f",
+  "deck": "planks-tarred",
+  "dark": "#202325",
+  "steel": "#8b9194",
+  "bronze": "bronze",
+  "rope": "#4a4d4f",
+  "gun": "gunmetal"
+ },
+ "parts": [
+  {
+   "id": "pressureHull",
+   "type": "loft",
+   "material": "skin",
+   "stations": [
+    [
+     -33.4,
+     0.08,
+     2.9,
+     4.2
+    ],
+    [
+     -30,
+     0.55,
+     2.0,
+     5.0
+    ],
+    [
+     -24,
+     1.5,
+     1.15,
+     5.15
+    ],
+    [
+     -14,
+     2.25,
+     0.45,
+     5.1
+    ],
+    [
+     -6,
+     2.35,
+     0.4,
+     5.1
+    ],
+    [
+     8,
+     2.35,
+     0.4,
+     5.1
+    ],
+    [
+     18,
+     2.1,
+     0.5,
+     5.1
+    ],
+    [
+     26,
+     1.35,
+     0.75,
+     5.2
+    ],
+    [
+     31,
+     0.6,
+     1.2,
+     5.5
+    ],
+    [
+     33.4,
+     0.1,
+     2.2,
+     5.9
+    ]
+   ],
+   "round": 2.3,
+   "seg": 6
+  },
+  {
+   "id": "saddle",
+   "type": "loft",
+   "material": "low",
+   "stations": [
+    [
+     -17,
+     0.15,
+     1.9,
+     3.1
+    ],
+    [
+     -12,
+     2.75,
+     1.05,
+     4.2
+    ],
+    [
+     -6,
+     3.1,
+     0.85,
+     4.45
+    ],
+    [
+     8,
+     3.1,
+     0.85,
+     4.45
+    ],
+    [
+     15,
+     2.6,
+     1.05,
+     4.2
+    ],
+    [
+     20,
+     0.15,
+     1.9,
+     3.1
+    ]
+   ],
+   "round": 1.5,
+   "seg": 5
+  },
+  {
+   "id": "casing",
+   "type": "loft",
+   "material": "casing",
+   "stations": [
+    [
+     -33.2,
+     0.1,
+     4.1,
+     5.15
+    ],
+    [
+     -28,
+     0.55,
+     4.4,
+     5.45
+    ],
+    [
+     -16,
+     1.0,
+     4.4,
+     5.75
+    ],
+    [
+     -9.5,
+     1.3,
+     4.4,
+     5.85
+    ],
+    [
+     -5,
+     1.95,
+     4.4,
+     5.9
+    ],
+    [
+     3.5,
+     1.95,
+     4.4,
+     5.9
+    ],
+    [
+     7.5,
+     1.35,
+     4.4,
+     5.9
+    ],
+    [
+     12,
+     1.35,
+     4.4,
+     5.9
+    ],
+    [
+     24,
+     1.0,
+     4.6,
+     6.05
+    ],
+    [
+     31,
+     0.5,
+     5.0,
+     6.3
+    ],
+    [
+     33.5,
+     0.08,
+     5.4,
+     6.5
+    ]
+   ],
+   "round": 0.18,
+   "seg": 2
+  },
+  {
+   "id": "deckPlank",
+   "type": "sweep",
+   "material": "deck",
+   "path": [
+    [
+     -28,
+     5.462,
+     0
+    ],
+    [
+     -16,
+     5.762,
+     0
+    ],
+    [
+     -9.5,
+     5.862,
+     0
+    ],
+    [
+     -5,
+     5.912,
+     0
+    ],
+    [
+     3.5,
+     5.912,
+     0
+    ],
+    [
+     7.5,
+     5.912,
+     0
+    ],
+    [
+     12,
+     5.912,
+     0
+    ],
+    [
+     24,
+     6.062,
+     0
+    ],
+    [
+     31,
+     6.312,
+     0
+    ]
+   ],
+   "section": [
+    1.0,
+    0.03
+   ]
+  },
+  {
+   "id": "slot",
+   "each": 7,
+   "type": "box",
+   "material": "dark",
+   "size": [
+    0.55,
+    0.16,
+    0.05
+   ],
+   "at": [
+    "-3.6 + 1.1 * i",
+    5.35,
+    1.945,
+    0.0,
+    0,
+    0
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "slot 2",
+   "each": 3,
+   "type": "box",
+   "material": "dark",
+   "size": [
+    0.55,
+    0.16,
+    0.05
+   ],
+   "at": [
+    "4.1 + 1.1 * i",
+    5.35,
+    "1.855 - 0.165 * i",
+    8.5,
+    0,
+    0
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "slot",
+   "type": "box",
+   "material": "dark",
+   "size": [
+    0.55,
+    0.16,
+    0.05
+   ],
+   "at": [
+    7.4,
+    5.35,
+    1.36,
+    6.4,
+    0,
+    0
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "slot 3",
+   "each": 4,
+   "type": "box",
+   "material": "dark",
+   "size": [
+    0.55,
+    0.16,
+    0.05
+   ],
+   "at": [
+    "8.5 + 1.1 * i",
+    5.35,
+    1.345,
+    0.0,
+    0,
+    0
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "keel",
+   "type": "box",
+   "material": "low",
+   "size": [
+    40.0,
+    0.5,
+    0.9
+   ],
+   "at": [
+    0,
+    0.25,
+    0
+   ]
+  },
+  {
+   "id": "tower",
+   "type": "loft",
+   "material": "casing",
+   "stations": [
+    [
+     -3.0,
+     0.5,
+     5.7,
+     8.4
+    ],
+    [
+     -1.6,
+     1.0,
+     5.7,
+     8.4
+    ],
+    [
+     1.4,
+     1.1,
+     5.7,
+     8.4
+    ],
+    [
+     3.0,
+     0.35,
+     5.7,
+     8.4
+    ]
+   ],
+   "round": 0.45,
+   "seg": 4
+  },
+  {
+   "id": "screen",
+   "type": "loft",
+   "material": "casing",
+   "stations": [
+    [
+     -1.8,
+     0.95,
+     8.35,
+     8.52
+    ],
+    [
+     1.3,
+     1.15,
+     8.35,
+     8.52
+    ],
+    [
+     3.1,
+     0.4,
+     8.35,
+     8.52
+    ]
+   ],
+   "round": 0.05
+  },
+  {
+   "id": "bridgeWall",
+   "type": "sweep",
+   "material": "casing",
+   "path": [
+    [
+     -1.7,
+     8.95,
+     0.98
+    ],
+    [
+     1.3,
+     8.95,
+     1.12
+    ],
+    [
+     2.5,
+     8.95,
+     0.75
+    ],
+    [
+     3.1,
+     8.95,
+     0
+    ],
+    [
+     2.5,
+     8.95,
+     -0.75
+    ],
+    [
+     1.3,
+     8.95,
+     -1.12
+    ],
+    [
+     -1.7,
+     8.95,
+     -0.98
+    ]
+   ],
+   "section": [
+    0.07,
+    1.1
+   ]
+  },
+  {
+   "id": "platform",
+   "type": "box",
+   "material": "deck",
+   "size": [
+    3.6,
+    0.12,
+    2.6
+   ],
+   "at": [
+    -4.4,
+    8.34,
+    0
+   ]
+  },
+  {
+   "id": "platformLeg",
+   "type": "box",
+   "material": "casing",
+   "size": [
+    0.2,
+    2.6,
+    1.2
+   ],
+   "at": [
+    -5.4,
+    7.1,
+    0
+   ]
+  },
+  {
+   "id": "platformRail0",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.022,
+   "from": [
+    -1.9,
+    9.45,
+    1.22
+   ],
+   "to": [
+    -6.1,
+    9.45,
+    1.22
+   ],
+   "sides": 4,
+   "along": {
+    "n": 3,
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     0,
+     -0.7,
+     0
+    ]
+   }
+  },
+  {
+   "id": "platformRailPost0",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.022,
+   "from": [
+    0,
+    8.4,
+    0
+   ],
+   "to": [
+    0,
+    9.45,
+    0
+   ],
+   "sides": 4,
+   "along": {
+    "n": 5,
+    "from": [
+     -1.9,
+     0,
+     1.22
+    ],
+    "to": [
+     -6.1,
+     0,
+     1.22
+    ]
+   }
+  },
+  {
+   "id": "platformRail1",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.022,
+   "from": [
+    -1.9,
+    9.45,
+    -1.22
+   ],
+   "to": [
+    -6.1,
+    9.45,
+    -1.22
+   ],
+   "sides": 4,
+   "along": {
+    "n": 3,
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     0,
+     -0.7,
+     0
+    ]
+   }
+  },
+  {
+   "id": "platformRailPost1",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.022,
+   "from": [
+    0,
+    8.4,
+    0
+   ],
+   "to": [
+    0,
+    9.45,
+    0
+   ],
+   "sides": 4,
+   "along": {
+    "n": 5,
+    "from": [
+     -1.9,
+     0,
+     -1.22
+    ],
+    "to": [
+     -6.1,
+     0,
+     -1.22
+    ]
+   }
+  },
+  {
+   "id": "platformRail2",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.022,
+   "from": [
+    -6.1,
+    9.45,
+    -1.22
+   ],
+   "to": [
+    -6.1,
+    9.45,
+    -0.5
+   ],
+   "sides": 4,
+   "along": {
+    "n": 3,
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     0,
+     -0.7,
+     0
+    ]
+   }
+  },
+  {
+   "id": "platformRailPost2",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.022,
+   "from": [
+    0,
+    8.4,
+    0
+   ],
+   "to": [
+    0,
+    9.45,
+    0
+   ],
+   "sides": 4,
+   "along": {
+    "n": 2,
+    "from": [
+     -6.1,
+     0,
+     -1.22
+    ],
+    "to": [
+     -6.1,
+     0,
+     -0.5
+    ]
+   }
+  },
+  {
+   "id": "platformRail3",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.022,
+   "from": [
+    -6.1,
+    9.45,
+    0.5
+   ],
+   "to": [
+    -6.1,
+    9.45,
+    1.22
+   ],
+   "sides": 4,
+   "along": {
+    "n": 3,
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     0,
+     -0.7,
+     0
+    ]
+   }
+  },
+  {
+   "id": "platformRailPost3",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.022,
+   "from": [
+    0,
+    8.4,
+    0
+   ],
+   "to": [
+    0,
+    9.45,
+    0
+   ],
+   "sides": 4,
+   "along": {
+    "n": 2,
+    "from": [
+     -6.1,
+     0,
+     0.5
+    ],
+    "to": [
+     -6.1,
+     0,
+     1.22
+    ]
+   }
+  },
+  {
+   "id": "platformLadder",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    0.2945,
+    0.06,
+    0.8
+   ],
+   "at": [
+    0,
+    -0.03,
+    0
+   ],
+   "along": {
+    "n": 11,
+    "from": [
+     -8.8727,
+     6.0182,
+     0
+    ],
+    "to": [
+     -6.3273,
+     8.4,
+     0
+    ]
+   }
+  },
+  {
+   "id": "platformLadderRail0",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.035,
+   "from": [
+    -9.0,
+    6.78,
+    -0.4
+   ],
+   "to": [
+    -6.2,
+    9.4,
+    -0.4
+   ],
+   "sides": 4
+  },
+  {
+   "id": "platformLadderRail1",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.035,
+   "from": [
+    -9.0,
+    6.78,
+    0.4
+   ],
+   "to": [
+    -6.2,
+    9.4,
+    0.4
+   ],
+   "sides": 4
+  },
+  {
+   "id": "flakPost",
+   "type": "rod",
+   "material": "gun",
+   "r": 0.13,
+   "from": [
+    -4.4,
+    8.4,
+    0
+   ],
+   "to": [
+    -4.4,
+    9.5,
+    0
+   ],
+   "sides": 8
+  },
+  {
+   "id": "flak",
+   "type": "rod",
+   "material": "gun",
+   "r": 0.035,
+   "from": [
+    -4.8,
+    9.55,
+    0.1
+   ],
+   "to": [
+    -2.9,
+    9.95,
+    0.1
+   ],
+   "sides": 6,
+   "mirror": "z"
+  },
+  {
+   "id": "flakBody",
+   "type": "box",
+   "material": "gun",
+   "size": [
+    0.7,
+    0.22,
+    0.36
+   ],
+   "at": [
+    -4.5,
+    9.6,
+    0,
+    0,
+    0,
+    12
+   ]
+  },
+  {
+   "id": "scope0",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.1,
+   "from": [
+    -0.6,
+    8.1,
+    0
+   ],
+   "to": [
+    -0.6,
+    12.1,
+    0
+   ],
+   "sides": 8
+  },
+  {
+   "id": "scopeHead0",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.135,
+   "from": [
+    -0.6,
+    11.7,
+    0
+   ],
+   "to": [
+    -0.6,
+    12.1,
+    0
+   ],
+   "sides": 8
+  },
+  {
+   "id": "scope1",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.13,
+   "from": [
+    0.5,
+    8.1,
+    0
+   ],
+   "to": [
+    0.5,
+    11.5,
+    0
+   ],
+   "sides": 8
+  },
+  {
+   "id": "scopeHead1",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.1755,
+   "from": [
+    0.5,
+    10.98,
+    0
+   ],
+   "to": [
+    0.5,
+    11.5,
+    0
+   ],
+   "sides": 8
+  },
+  {
+   "id": "gunPedestal",
+   "type": "lathe",
+   "material": "gun",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.5,
+     0
+    ],
+    [
+     0.34,
+     0.3
+    ],
+    [
+     0.3,
+     0.85
+    ],
+    [
+     0,
+     0.85
+    ]
+   ],
+   "sides": 12,
+   "at": [
+    9.0,
+    5.9,
+    0
+   ]
+  },
+  {
+   "id": "gunCradle",
+   "type": "box",
+   "material": "gun",
+   "size": [
+    1.0,
+    0.34,
+    0.5
+   ],
+   "at": [
+    9.0,
+    6.9,
+    0
+   ]
+  },
+  {
+   "id": "gunBarrel",
+   "type": "rod",
+   "material": "gun",
+   "r": 0.075,
+   "from": [
+    9.2,
+    6.96,
+    0
+   ],
+   "to": [
+    12.4,
+    7.1,
+    0
+   ],
+   "sides": 10
+  },
+  {
+   "id": "gunBreech",
+   "type": "rod",
+   "material": "gun",
+   "r": 0.15,
+   "from": [
+    8.2,
+    6.9,
+    0
+   ],
+   "to": [
+    9.4,
+    6.97,
+    0
+   ],
+   "sides": 10
+  },
+  {
+   "id": "wireFore",
+   "type": "rod",
+   "material": "rope",
+   "r": 0.025,
+   "from": [
+    33.0,
+    6.5,
+    0
+   ],
+   "to": [
+    2.6,
+    9.4,
+    0
+   ],
+   "sides": 4
+  },
+  {
+   "id": "wireAft",
+   "type": "rod",
+   "material": "rope",
+   "r": 0.025,
+   "from": [
+    -32.6,
+    5.1,
+    0
+   ],
+   "to": [
+    -1.7,
+    9.4,
+    0.9
+   ],
+   "sides": 4,
+   "mirror": "z"
+  },
+  {
+   "id": "tube",
+   "type": "lathe",
+   "material": "dark",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.29,
+     0
+    ],
+    [
+     0.29,
+     0.5
+    ],
+    [
+     0,
+     0.5
+    ]
+   ],
+   "sides": 12,
+   "mirror": "z",
+   "at": [
+    [
+     31.2,
+     2.6,
+     0.46,
+     -14,
+     0,
+     -90
+    ],
+    [
+     31.2,
+     3.35,
+     0.46,
+     -14,
+     0,
+     -90
+    ]
+   ]
+  },
+  {
+   "id": "bowPlane",
+   "type": "plate",
+   "material": "low",
+   "outline": [
+    [
+     27.2,
+     0.8
+    ],
+    [
+     29.4,
+     0.5
+    ],
+    [
+     29.2,
+     2.2
+    ],
+    [
+     27.8,
+     2.4
+    ]
+   ],
+   "thick": 0.14,
+   "mirror": "z",
+   "at": [
+    0,
+    2.5,
+    0,
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "sternPlane",
+   "type": "plate",
+   "material": "low",
+   "outline": [
+    [
+     -31.6,
+     0.2
+    ],
+    [
+     -29.2,
+     0.3
+    ],
+    [
+     -28.8,
+     2.5
+    ],
+    [
+     -30.6,
+     2.6
+    ]
+   ],
+   "thick": 0.14,
+   "mirror": "z",
+   "at": [
+    0,
+    2.6,
+    0,
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "screw",
+   "use": "items/modern/components/rotor",
+   "at": [
+    -28.0,
+    2.2,
+    1.6,
+    0,
+    0,
+    90
+   ],
+   "mirror": "z",
+   "params": {
+    "n": 3,
+    "R": 0.78,
+    "c": 0.429,
+    "t": 0.0468,
+    "pitch": 32,
+    "hubR": 0.1872,
+    "hubH": 0.39
+   },
+   "materials": {
+    "blade": "bronze",
+    "hub": "bronze"
+   }
+  },
+  {
+   "id": "screwShaft",
+   "type": "rod",
+   "material": "bronze",
+   "r": 0.1,
+   "from": [
+    -28.0,
+    2.2,
+    1.6
+   ],
+   "to": [
+    -20.0,
+    2.2,
+    1.6
+   ],
+   "sides": 8,
+   "mirror": "z"
+  },
+  {
+   "id": "rudder",
+   "type": "box",
+   "material": "low",
+   "size": [
+    1.5,
+    2.1,
+    0.12
+   ],
+   "at": [
+    -30.0,
+    2.3,
+    1.55
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "rudderHead",
+   "type": "box",
+   "material": "low",
+   "size": [
+    0.24,
+    0.24,
+    1.7
+   ],
+   "at": [
+    -30.0,
+    3.3,
+    0.8
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "deckRail0",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.02,
+   "from": [
+    -4.6,
+    6.85,
+    1.85
+   ],
+   "to": [
+    -9.4,
+    6.85,
+    1.22
+   ],
+   "sides": 4,
+   "along": {
+    "n": 2,
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     0,
+     -0.525,
+     0
+    ]
+   },
+   "mirror": "z"
+  },
+  {
+   "id": "deckRailPost0",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.02,
+   "from": [
+    0,
+    5.8,
+    0
+   ],
+   "to": [
+    0,
+    6.85,
+    0
+   ],
+   "sides": 4,
+   "along": {
+    "n": 3,
+    "from": [
+     -4.6,
+     0,
+     1.85
+    ],
+    "to": [
+     -9.4,
+     0,
+     1.22
+    ]
+   },
+   "mirror": "z"
+  },
+  {
+   "id": "deckRail1",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.02,
+   "from": [
+    -9.4,
+    6.85,
+    1.22
+   ],
+   "to": [
+    -14.0,
+    6.85,
+    0.95
+   ],
+   "sides": 4,
+   "along": {
+    "n": 2,
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     0,
+     -0.525,
+     0
+    ]
+   },
+   "mirror": "z"
+  },
+  {
+   "id": "deckRailPost1",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.02,
+   "from": [
+    0,
+    5.8,
+    0
+   ],
+   "to": [
+    0,
+    6.85,
+    0
+   ],
+   "sides": 4,
+   "along": {
+    "n": 3,
+    "from": [
+     -9.4,
+     0,
+     1.22
+    ],
+    "to": [
+     -14.0,
+     0,
+     0.95
+    ]
+   },
+   "mirror": "z"
+  }
+ ],
+ "markers": [
+  {
+   "role": "waterline",
+   "at": [
+    0,
+    4.7,
+    0
+   ],
+   "data": {
+    "draught": 4.7
+   }
+  },
+  {
+   "role": "helm",
+   "at": [
+    1.2,
+    8.5,
+    0
+   ]
+  },
+  {
+   "role": "gangplank",
+   "at": [
+    6.0,
+    5.92,
+    1.3,
+    -90
+   ],
+   "data": {
+    "side": "starboard",
+    "deck": 5.9
+   }
+  },
+  {
+   "role": "gangplank",
+   "at": [
+    6.0,
+    5.92,
+    -1.3,
+    90
+   ],
+   "data": {
+    "side": "port",
+    "deck": 5.9
+   }
+  },
+  {
+   "role": "moor",
+   "at": [
+    22,
+    5.9,
+    0
+   ],
+   "data": {
+    "end": "bow"
+   }
+  },
+  {
+   "role": "moor",
+   "at": [
+    -20,
+    5.6,
+    0
+   ],
+   "data": {
+    "end": "stern"
+   }
+  }
+ ]
+}

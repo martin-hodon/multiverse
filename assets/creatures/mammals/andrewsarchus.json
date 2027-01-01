@@ -1,178 +1,163 @@
 {
-  "name": "andrewsarchus",
-  "_about": "ANDREWSARCHUS mongoliensis (2026-12-21, tools/creaturegen/rework/icemam/andrewsarchus.py, ilib.py): EXTINCT -- middle Eocene Inner Mongolia, ~45 to ~36 million years ago; known only from a HUGE SKULL 83 cm long (found by the 1923 Roy Chapman Andrews expedition), most likely kin of the entelodonts and hippos. Reconstructed (as usual) on a wolf/bear-like body. Built from the grey wolf at 2.0: the trunk deep and broad, the legs thick, a stout neck mass, the hindquarters raised (heavy, bear-like), the HEAD rebuilt as a long, low, flat-topped WEDGE (~0.95 m: the skull ~0.83) over a long straight mouth line, broad behind, big canines at the front, small ears; the toes blunt and dark like small hooves; a shorter tail; a dark grey-brown coat (unknown). Coats: dark grey-brown, sandy, black; young. Region: none (extinct; Mongolia).",
-  "waist": 0.24,
-  "headForm": "canid",
-  "shy": 13,
-  "graze": 0.45,
-  "kind": "mammal",
-  "headScale": 0.961,
-  "headTurn": 18,
-  "rear": [-0.4, 1.4015, 0.0, 0.6, 0.4, 0.28],
-  "front": [0.4, 1.4369, 0.0, 0.6, 0.46, 0.3],
-  "neck": [0.84, 1.58, 0.0, 1.24, 1.9, 0.0, 0.26, 0.2],
-  "head": [1.36, 1.96, 0.0, 0.3],
-  "muzzle": [1.7259, 1.86, 0.0, 0.32, 0.15, 0.14],
-  "nose": [2.16, 1.93, 0.0, 0.05],
-  "ears": [1.26, 2.16, 0.14, 1.22, 2.5, 0.2, 0.1, 0.02],
-  "eyes": [1.3846, 2.0295, 0.1967, 0.034],
-  "legs": {
-    "front": [0.56, 1.2, 0.23, 0.5467],
-    "hind": [-0.48, 1.2, 0.2, 0.587],
-    "radii": [0.136, 0.1, 0.072],
-    "foot": [0.116, 0.068, 0.1],
-    "shoulder": 1.15,
-    "thigh": 1.4
-  },
-  "tail": {
-    "c": [-1.3657, 2.2413],
-    "R": 0.8,
-    "a0": -0.89,
-    "a1": -1.72,
-    "r1": 0.12,
-    "r2": 0.05,
-    "n": 5,
-    "sway": 10,
-    "speed": 0.7,
-    "tuft": 0.0
-  },
-  "c": {
-    "body": "#4e463e",
-    "muzzle": "#6a6056",
-    "ear": "#3e3630",
-    "leg": "#3e3832",
-    "tail": "#423a32",
-    "eye": "#3a2a1a",
-    "saddle": "#3a342e",
-    "belly": "#6a6258",
-    "chestc": "#625a50",
-    "throat": "#665e54",
-    "mask": "#5a5248",
-    "head": "#4a423a",
-    "muzzleC": "#5e564c",
-    "lip": "#7a7066",
-    "nose": "#151210",
-    "earIn": "#a69c8c",
-    "foot": "#2e2a26",
-    "lid": "#1e1a16",
-    "tip": "#24201c",
-    "hoof": "#2a2420",
-    "tooth": "#e0d6c0",
-    "mouth": "#3a2422"
-  },
-  "print": "paw",
-  "sculpt": {
-    "keep": [],
-    "mesh": {
-      "tris": [8000, 2400],
-      "cell": 0.018
-    },
-    "shape": [
-      {"id": "chest", "type": "ell", "c": [0.4384, 1.4723, 0.0], "r": [0.5984, 0.5131, 0.4025], "k": 0.1534, "color": "@body", "pat": "agouti"},
-      {"id": "brisket", "type": "ell", "c": [0.5916, 1.3374, 0.0], "r": [0.299, 0.2682, 0.2282], "k": 0.115, "color": "@chestc", "pat": "agouti"},
-      {"id": "withers", "type": "ell", "c": [0.56, 1.716, 0.0], "r": [0.3763, 0.2234, 0.2989], "k": 0.115, "color": "@body", "pat": "agouti"},
-      {"id": "loin", "type": "ell", "c": [0.0, 1.5254, 0.0], "r": [0.5208, 0.3611, 0.3582], "k": 0.1534, "color": "@body", "pat": "agouti"},
-      {"id": "belly", "type": "ell", "c": [0.0766, 1.3783, 0.0], "r": [0.4861, 0.2361, 0.3103], "k": 0.115, "color": "@belly", "pat": "agouti"},
-      {"id": "rump", "type": "ell", "c": [-0.4766, 1.5089, 0.0], "r": [0.4536, 0.4431, 0.399], "rot": [0, 0, -8], "k": 0.1342, "color": "@body", "pat": "agouti"},
-      {"id": "scapula", "type": "ell", "c": [0.6176, 1.5066, 0.1428], "r": [0.161, 0.3161, 0.1245], "rot": [0, 0, 25], "k": 0.0958, "color": "@body", "mirror": true, "pat": "agouti"},
-      {"id": "upperArm", "type": "ell", "bone": "legFLu", "c": [0.6, 1.2, 0.2], "r": [0.2, 0.3, 0.13], "k": 0.1, "color": "@body", "mirror": true},
-      {"id": "arm", "type": "tube", "bone": "legFLu", "pts": [[0.627, 1.3342, 0.168, 0.2071], [0.5696, 1.0723, 0.168, 0.1815], [0.537, 0.6992, 0.168, 0.1479]], "k": 0.0766, "color": "@body", "mirror": true, "pat": "agouti"},
-      {"id": "thigh", "type": "ell", "bone": "legHLu", "c": [-0.4704, 1.1526, 0.1176], "r": [0.3174, 0.3984, 0.2244], "rot": [0, 0, 18], "k": 0.0958, "color": "@body", "mirror": true, "pat": "agouti"},
-      {"id": "neck", "type": "ell", "bone": "neck", "c": [1.039, 1.7112, 0.0], "r": [0.3584, 0.3474, 0.297], "rot": [0, 0, 37.0628], "k": 0.1342, "color": "@body", "pat": "agouti"},
-      {"id": "neckMass", "type": "ell", "c": [0.86, 1.74, 0], "r": [0.42, 0.3, 0.27], "k": 0.12, "color": "@body", "rot": [0, 0, 28]},
-      {"id": "throat", "type": "ell", "bone": "neck", "c": [1.1532, 1.6894, 0.0], "r": [0.1398, 0.108, 0.1016], "rot": [0, 0, 37.0628], "k": 0.0958, "kc": 0.067, "color": "@throat", "pat": "agouti"},
-      {"id": "ear", "type": "fin", "bone": "earL", "root": [[1.2607, 2.1405, 0.199], [1.2788, 2.1605, 0.1798]], "edge": [[1.2548, 2.1361, 0.2068], [1.2559, 2.1715, 0.2333], [1.2572, 2.1866, 0.2327], [1.2586, 2.2007, 0.2316], [1.2602, 2.214, 0.23], [1.2617, 2.2269, 0.2282], [1.2636, 2.2396, 0.2261], [1.2655, 2.2519, 0.2235], [1.2676, 2.2642, 0.2204], [1.2703, 2.2763, 0.2161], [1.273, 2.2659, 0.2085], [1.2751, 2.2551, 0.202], [1.2771, 2.244, 0.196], [1.2789, 2.2326, 0.1903], [1.2805, 2.2207, 0.1848], [1.282, 2.2083, 0.1795], [1.2834, 2.1952, 0.1745], [1.2847, 2.1809, 0.1695], [1.2858, 2.1702, 0.1728]], "corners": [9], "thick": 0.0054, "slope": 0.3, "face": [0.9135, -0.0591, 0.4024], "cup": 0.55, "color": "@ear", "inner": "@earIn", "rim": 0.0054, "rimColor": "@tip", "rimAt": 0.45, "innerRim": 0.0106, "mirror": true, "fair": {"r": 0.0113, "sink": 3}},
-      {"id": "forearm", "type": "cone", "bone": "legFLl", "a": [0.544, 0.6667, 0.168], "b": [0.592, 0.3147, 0.168], "ra": 0.1583, "rb": 0.0887, "k": 0.048, "color": "@leg", "kc": 0.08, "mirror": true, "pat": "agouti"},
-      {"id": "carpal", "type": "ell", "bone": "footFL", "c": [0.58, 0.288, 0.168], "r": [0.066, 0.0915, 0.0713], "k": 0.02, "color": "@leg", "mirror": true, "pat": "agouti"},
-      {"id": "carpalPad", "type": "ell", "bone": "footFL", "c": [0.552, 0.2773, 0.168], "r": [0.036, 0.0563, 0.0389], "k": 0.012, "color": "@foot", "mirror": true, "pat": "agouti"},
-      {"id": "pastern", "type": "cone", "bone": "footFL", "a": [0.596, 0.2667, 0.168], "b": [0.66, 0.1067, 0.168], "ra": 0.0792, "rb": 0.0967, "k": 0.024, "color": "@foot", "mirror": true, "pat": "agouti"},
-      {"id": "paw", "type": "ell", "bone": "footFL", "c": [0.676, 0.064, 0.168], "r": [0.12, 0.0704, 0.0972], "k": 0.024, "color": "@foot", "mirror": true, "pat": "agouti"},
-      {"id": "gaskin", "type": "cone", "bone": "legHLu", "a": [-0.43, 0.9, 0.112], "b": [-0.556, 0.6261, 0.112], "ra": 0.1885, "rb": 0.0967, "k": 0.048, "color": "@leg", "kc": 0.08, "mirror": true, "pat": "agouti"},
-      {"id": "calc", "type": "ell", "bone": "legHLl", "c": [-0.592, 0.6052, 0.112], "r": [0.06, 0.0895, 0.0583], "k": 0.018, "color": "@leg", "mirror": true, "pat": "agouti"},
-      {"id": "hock", "type": "cone", "bone": "legHLl", "a": [-0.566, 0.5948, 0.112], "b": [-0.42, 0.1304, 0.112], "ra": 0.0905, "rb": 0.0766, "k": 0.028, "color": "@foot", "mirror": true, "pat": "agouti"},
-      {"id": "hpaw", "type": "ell", "bone": "footHL", "c": [-0.366, 0.0574, 0.112], "r": [0.111, 0.0655, 0.0907], "k": 0.022, "color": "@foot", "mirror": true, "pat": "agouti"},
-      {"id": "toe0", "type": "ell", "bone": "footFL", "c": [0.728, 0.0453, 0.12], "r": [0.0368, 0.0499, 0.0276], "k": 0.01, "color": "@hoof", "mirror": true, "pat": "agouti"},
-      {"id": "toe1", "type": "ell", "bone": "footFL", "c": [0.744, 0.0453, 0.152], "r": [0.0368, 0.0499, 0.0276], "k": 0.01, "color": "@hoof", "mirror": true, "pat": "agouti"},
-      {"id": "toe2", "type": "ell", "bone": "footFL", "c": [0.744, 0.0453, 0.184], "r": [0.0368, 0.0499, 0.0276], "k": 0.01, "color": "@hoof", "mirror": true, "pat": "agouti"},
-      {"id": "toe3", "type": "ell", "bone": "footFL", "c": [0.728, 0.0453, 0.216], "r": [0.0368, 0.0499, 0.0276], "k": 0.01, "color": "@hoof", "mirror": true, "pat": "agouti"},
-      {"id": "htoe0", "type": "ell", "bone": "footHL", "c": [-0.3192, 0.0443, 0.0688], "r": [0.0331, 0.0439, 0.0248], "k": 0.01, "color": "@hoof", "mirror": true, "pat": "agouti"},
-      {"id": "htoe1", "type": "ell", "bone": "footHL", "c": [-0.3048, 0.0443, 0.0976], "r": [0.0331, 0.0439, 0.0248], "k": 0.01, "color": "@hoof", "mirror": true, "pat": "agouti"},
-      {"id": "htoe2", "type": "ell", "bone": "footHL", "c": [-0.3048, 0.0443, 0.1264], "r": [0.0331, 0.0439, 0.0248], "k": 0.01, "color": "@hoof", "mirror": true, "pat": "agouti"},
-      {"id": "htoe3", "type": "ell", "bone": "footHL", "c": [-0.3192, 0.0443, 0.1552], "r": [0.0331, 0.0439, 0.0248], "k": 0.01, "color": "@hoof", "mirror": true, "pat": "agouti"},
-      {"id": "skull0", "type": "ell", "bone": "head", "c": [1.12, 2.0, 0], "r": [0.12, 0.16, 0.25], "k": 0.06, "color": "@head"},
-      {"id": "mand0", "type": "ell", "bone": "head", "c": [1.12, 1.77, 0], "r": [0.12, 0.105, 0.22], "k": 0.05, "color": "@muzzleC"},
-      {"id": "skull1", "type": "ell", "bone": "head", "c": [1.2425, 1.9888, 0], "r": [0.12, 0.1525, 0.2338], "k": 0.06, "color": "@head"},
-      {"id": "mand1", "type": "ell", "bone": "head", "c": [1.2425, 1.7725, 0], "r": [0.12, 0.0988, 0.2057], "k": 0.05, "color": "@muzzleC"},
-      {"id": "skull2", "type": "ell", "bone": "head", "c": [1.365, 1.9775, 0], "r": [0.12, 0.145, 0.2152], "k": 0.06, "color": "@head"},
-      {"id": "mand2", "type": "ell", "bone": "head", "c": [1.365, 1.775, 0], "r": [0.12, 0.0925, 0.1894], "k": 0.05, "color": "@muzzleC"},
-      {"id": "skull3", "type": "ell", "bone": "head", "c": [1.4875, 1.9663, 0], "r": [0.12, 0.1375, 0.1956], "k": 0.06, "color": "@head"},
-      {"id": "mand3", "type": "ell", "bone": "head", "c": [1.4875, 1.7775, 0], "r": [0.12, 0.0863, 0.1721], "k": 0.05, "color": "@muzzleC"},
-      {"id": "skull4", "type": "ell", "bone": "head", "c": [1.61, 1.955, 0], "r": [0.12, 0.13, 0.1754], "k": 0.06, "color": "@head"},
-      {"id": "mand4", "type": "ell", "bone": "head", "c": [1.61, 1.78, 0], "r": [0.12, 0.08, 0.1543], "k": 0.05, "color": "@muzzleC"},
-      {"id": "skull5", "type": "ell", "bone": "head", "c": [1.7325, 1.9438, 0], "r": [0.12, 0.1225, 0.1546], "k": 0.06, "color": "@head"},
-      {"id": "mand5", "type": "ell", "bone": "head", "c": [1.7325, 1.7825, 0], "r": [0.12, 0.0738, 0.136], "k": 0.05, "color": "@muzzleC"},
-      {"id": "skull6", "type": "ell", "bone": "head", "c": [1.855, 1.9325, 0], "r": [0.12, 0.115, 0.1334], "k": 0.06, "color": "@head"},
-      {"id": "mand6", "type": "ell", "bone": "head", "c": [1.855, 1.785, 0], "r": [0.12, 0.0675, 0.1174], "k": 0.05, "color": "@muzzleC"},
-      {"id": "skull7", "type": "ell", "bone": "head", "c": [1.9775, 1.9213, 0], "r": [0.12, 0.1075, 0.1119], "k": 0.06, "color": "@head"},
-      {"id": "mand7", "type": "ell", "bone": "head", "c": [1.9775, 1.7875, 0], "r": [0.12, 0.0613, 0.0984], "k": 0.05, "color": "@muzzleC"},
-      {"id": "skull8", "type": "ell", "bone": "head", "c": [2.1, 1.91, 0], "r": [0.12, 0.1, 0.09], "k": 0.06, "color": "@head"},
-      {"id": "mand8", "type": "ell", "bone": "head", "c": [2.1, 1.79, 0], "r": [0.12, 0.055, 0.0792], "k": 0.05, "color": "@muzzleC"},
-      {"id": "mouth", "type": "tube", "bone": "head", "op": "sub", "color": "@mouth", "mirror": true, "k": 0.006, "pts": [[1.2964, 1.8546, 0.2032, 0.012], [1.512, 1.848, 0.1724, 0.012], [1.708, 1.842, 0.1429, 0.012], [1.904, 1.836, 0.1123, 0.012], [2.0706, 1.8309, 0.0857, 0.012]]},
-      {"id": "nose", "type": "ell", "bone": "head", "c": [2.16, 1.93, 0], "r": [0.035, 0.045, 0.06], "k": 0.015, "color": "@nose", "wet": 0.5},
-      {"id": "canU", "type": "horn", "bone": "head", "pts": [[1.9628, 1.8742, 0.0987, 0.034], [1.9578, 1.7742, 0.1137, 0.025], [1.9478, 1.6842, 0.1167, 0.0]], "color": "@tooth", "mirror": true, "up": [1, 0, 0], "aspect": 0.8},
-      {"id": "canL", "type": "horn", "bone": "head", "pts": [[1.8648, 1.7772, 0.1159, 0.03], [1.8698, 1.8672, 0.1259, 0.022], [1.8748, 1.9472, 0.1279, 0.0]], "color": "@tooth", "mirror": true, "up": [1, 0, 0], "aspect": 0.8},
-      {"id": "tail", "type": "sweep", "bones": ["tail"], "pts": [[-0.8622, 1.6196, 0, 0.12], [-0.9028, 1.5888, 0, 0.1133], [-0.9454, 1.5606, 0, 0.1066], [-0.9897, 1.5351, 0, 0.0999], [-1.0355, 1.5126, 0, 0.0934], [-1.0827, 1.493, 0, 0.0869], [-1.131, 1.4765, 0, 0.0805], [-1.1803, 1.4631, 0, 0.0742], [-1.2303, 1.4528, 0, 0.068], [-1.2809, 1.4458, 0, 0.0619], [-1.3318, 1.442, 0, 0.0559], [-1.3829, 1.4415, 0, 0.0502], [-1.4339, 1.4442, 0, 0.0448], [-1.4846, 1.4502, 0, 0.04]], "k": 0.04, "kc": 0.01, "color": "@tail", "pat": "agouti"}
-    ],
-    "eyes": {
-      "at": [1.3846, 2.0295, 0.1967],
-      "from": [1.3346, 2.0295, 0.0],
-      "r": 0.034,
-      "iris": "@eye",
-      "pupil": "round",
-      "lid": "@lid",
-      "sink": 0.5,
-      "socket": 1.1
-    },
-    "shade": {
-      "back": 0.72,
-      "belly": 1.25,
-      "k": 0.12,
-      "low": 1.25,
-      "on": "@body"
-    }
-  },
-  "mount": {
-    "h": 1.8,
-    "speed": 1.5
-  },
-  "coats": [
-    {
-      "name": "dark grey-brown"
-    },
-    {
-      "name": "dark grey-brown"
-    },
-    {
-      "name": "sandy",
-      "body": "#7a6a56",
-      "head": "#766652",
-      "leg": "#64584a",
-      "tail": "#6a5c4c"
-    },
-    {
-      "name": "black",
-      "body": "#2e2a26",
-      "head": "#2c2824",
-      "leg": "#24201c",
-      "tail": "#2a2622"
-    }
-  ],
-  "_coats": "COATS: dark grey-brown; sandy; black (unknown: guesses)",
-  "young": {
-    "s": 0.3,
-    "n": 2,
-    "side": 0.9,
-    "hop": 0.03,
-    "name": "andrewsarchus young"
-  }
+ "name":"andrewsarchus",
+ "_about":"ANDREWSARCHUS mongoliensis (2026-12-21, tools/creaturegen/rework/icemam/andrewsarchus.py, ilib.py): EXTINCT -- middle Eocene Inner Mongolia, ~45 to ~36 million years ago; known only from a HUGE SKULL 83 cm long (found by the 1923 Roy Chapman Andrews expedition), most likely kin of the entelodonts and hippos. Reconstructed (as usual) on a wolf/bear-like body. Built from the grey wolf at 2.0: the trunk deep and broad, the legs thick, a stout neck mass, the hindquarters raised (heavy, bear-like), the HEAD rebuilt as a long, low, flat-topped WEDGE (~0.95 m: the skull ~0.83) over a long straight mouth line, broad behind, big canines at the front, small ears; the toes blunt and dark like small hooves; a shorter tail; a dark grey-brown coat (unknown). Coats: dark grey-brown, sandy, black; young. Region: none (extinct; Mongolia).",
+ "waist":0.24,
+ "headForm":"canid",
+ "shy":13,
+ "graze":0.45,
+ "kind":"mammal",
+ "headScale":0.961,
+ "headTurn":18,
+ "rear":[-0.4,1.4015,0.0,0.6,0.4,0.28],
+ "front":[0.4,1.4369,0.0,0.6,0.46,0.3],
+ "neck":[0.84,1.58,0.0,1.24,1.9,0.0,0.26,0.2],
+ "head":[1.36,1.96,0.0,0.3],
+ "muzzle":[1.7259,1.86,0.0,0.32,0.15,0.14],
+ "nose":[2.16,1.93,0.0,0.05],
+ "ears":[1.26,2.16,0.14,1.22,2.5,0.2,0.1,0.02],
+ "eyes":[1.3846,2.0295,0.1967,0.034],
+ "legs":{"front":[0.56,1.2,0.23,0.5467],"hind":[-0.48,1.2,0.2,0.587],"radii":[0.136,0.1,0.072],"foot":[0.116,0.068,0.1],"shoulder":1.15,"thigh":1.4},
+ "tail":{"c":[-1.3657,2.2413],"R":0.8,"a0":-0.89,"a1":-1.72,"r1":0.12,"r2":0.05,"n":5,"sway":10,"speed":0.7,"tuft":0.0},
+ "c":{
+"body":"#4e463e",
+"muzzle":"#6a6056",
+"ear":"#3e3630",
+"leg":"#3e3832",
+"tail":"#423a32",
+"eye":"#3a2a1a",
+"saddle":"#3a342e",
+"belly":"#6a6258",
+"chestc":"#625a50",
+"throat":"#665e54",
+"mask":"#5a5248",
+"head":"#4a423a",
+"muzzleC":"#5e564c",
+"lip":"#7a7066",
+"nose":"#151210",
+"earIn":"#a69c8c",
+"foot":"#2e2a26",
+"lid":"#1e1a16",
+"tip":"#24201c",
+"hoof":"#2a2420",
+"tooth":"#e0d6c0",
+"mouth":"#3a2422"
+},
+ "print":"paw",
+ "sculpt":{
+"keep":[],
+"mesh":{"tris":[8000,2400],"cell":0.0297},
+"shape":[
+{
+"type":"ell",
+"pat":"agouti",
+"each":"id k color rot mirror",
+"columns":{
+"c":{"packed":"x`(bj2##Ui%|`%##R2^s'##yi)qy%##SFbf%##xf)S_%##`v.Q%gd%","row":3,"per":10000,"back":0},
+"r":{"packed":"}z)ST)z}'S}&wd&fr%bFz7eC[e%Zb%b>d3j[%^9e2QS&eKRz&e]%~q&","row":3,"per":10000,"back":0}
+},
+"rows":[
+["chest",0.1534,"@body"],
+["brisket",0.115,"@chestc"],
+["withers",0.115,"@body"],
+["loin",0.1534,""],
+["belly",0.115,"@belly"],
+["rump",0.1342,"@body",[0,0,-8]],
+["scapula",0.0958,"",[0,0,25],true]
+]
+},
+{
+"each":"id type color bone k c r= mirror pat rot pts|4|10000|0 kc root|3|10000|0 edge|3|10000|1 corners thick slope face cup inner rim rimColor rimAt innerRim fair",
+"columns":{"r":{"packed":"z}%a}&u^%YX%sO}M[6o:^Dc?S9~/it&`z%wo%","row":3,"per":10000,"back":0}},
+"rows":[
+["upperArm","ell","@body","legFLu",0.1,[0.6,1.2,0.2],0,true],
+["arm","tube","","",0.0766,null,null,true,"agouti",null,"pY*~X1po%SS&h=cl&##b/g2vp'##{2"],
+["thigh","ell","","legHLu",0.0958,[-0.4704,1.1526,0.1176],0,true,"",[0,0,18]],
+["neck","","","neck",0.1342,[1.039,1.7112,0.0],0,null,"",[0,0,37.0628]],
+["neckMass","","",null,0.12,[0.86,1.74,0],0,null,null,[0,0,28]],
+["throat","","@throat","neck",0.0958,[1.1532,1.6894,0.0],0,null,"agouti",[0,0,37.0628],null,0.067],
+["ear","fin","@ear","earL",null,null,null,true,null,null,null,null,"`f0aW9f}%S,z,i,","qc0cU9{R&Yc0ns8Vu%(Q-R0&7-(3-%+',')##+-(##-0';##~-f%/+:%).')*'-(%-(%1*%;##'m%q'",[9],0.0054,0.3,[0.9135,-0.0591,0.4024],0.55,"@earIn",0.0054,"@tip",0.45,0.0106,{"r":0.0113,"sink":3}]
+]
+},
+{
+"mirror":true,
+"pat":"agouti",
+"each":"id type bone k color c= r= a b ra rb kc",
+"columns":{
+"c":{"packed":"ur)Qx&po%e0s(##V[%uU&##ji0ja)y<f[&fd)##","row":3,"per":10000,"back":0},
+"r":{"packed":"aApLqC`1n3c2aI^*{=o>h,^5p:o.d2","row":3,"per":10000,"back":0}
+},
+"rows":[
+["forearm","cone","legFLl",0.048,"@leg",null,null,[0.544,0.6667,0.168],[0.592,0.3147,0.168],0.1583,0.0887,0.08],
+["carpal","ell","footFL",0.02,"",0,0],
+["carpalPad","","",0.012,"@foot",0,0],
+["pastern","cone","",0.024,"",null,null,[0.596,0.2667,0.168],[0.66,0.1067,0.168],0.0792,0.0967],
+["paw","ell","",0.024,"",0,0],
+["gaskin","cone","legHLu",0.048,"@leg",null,null,[-0.43,0.9,0.112],[-0.556,0.6261,0.112],0.1885,0.0967,0.08],
+["calc","ell","legHLl",0.018,"",0,0],
+["hock","cone","",0.028,"@foot",null,null,[-0.566,0.5948,0.112],[-0.42,0.1304,0.112],0.0905,0.0766],
+["hpaw","ell","footHL",0.022,"",0,0]
+]
+},
+{
+"type":"ell",
+"k":0.01,
+"color":"@hoof",
+"mirror":true,
+"pat":"agouti",
+"each":"bone id",
+"columns":{
+"r":{"packed":"b4Y:^0#4n%o&[%#4","row":3,"per":10000,"back":0},
+"c":{"packed":"kY+W8aY%eR+V8UKU+#&U+#&_Y.7nt%wg.8[s%c*#&c*#&","row":3,"per":10000,"back":1}
+},
+"rows":[["footFL","toe0"],["","+"],["","+"],["","+"],["footHL","htoe0"],["","+"],["","+"],["","+"]]
+},
+{
+"type":"ell",
+"bone":"head",
+"each":"id color k wet op kc",
+"columns":{
+"c":{"packed":"uS/zs7##fZ%}(##`x-zx7##eZ%Qz%#&SQ&#&U*#&V*#&W*#&T*#&U*#&V*#&W*#&T*#&U*#&V*#&W*#&[(##","row":3,"per":10000,"back":2},
+"r":{"packed":"aY%Vl%Vg&##`'Y+`Y%eo%bo&##~7](##a;R/##>R%##=^%##<T%##;`%##>V%##=^%##<X%##;^%##>V%##=^%##<Z%tIn9u(","row":3,"per":10000,"back":2}
+},
+"rows":[
+["skull0","@head",0.06],
+["+","",0.06],
+["+","",0.06],
+["mand2","@muzzleC",0.05],
+["skull3","@head",0.06],
+["mand3","@muzzleC",0.05],
+["skull4","@head",0.06],
+["mand4","@muzzleC",0.05],
+["skull5","@head",0.06],
+["mand5","@muzzleC",0.05],
+["skull6","@head",0.06],
+["mand6","@muzzleC",0.05],
+["skull7","@head",0.06],
+["mand7","@muzzleC",0.05],
+["skull8","@head",0.06],
+["mand8","@muzzleC",0.05],
+["nose","@nose",null,0.5,"paint",0.015]
+]
+},
+{
+"each":"id type pts|4|10000|1 color bone mirror up aspect bones k kc pat",
+"rows":[
+["canU","horn","bc7~h6yOV3ke7dh7YIU7Z&f(`)U+","@tooth","head",true,[1,0,0],0.8],
+["canL","","vd6yj5iW%a1kb6xo4SS%y4##e(j'Z*","","",true,[1,0,0],0.8],
+["tail","sweep","Yi,w~3##aY%XV,h_4##_]%KX%#&EZ%#&Aa%##(?_%#&9c%##&7c%##&1c%##&/g%##&)e%##&'g%##*&e%##**g%##0","@tail",null,null,null,null,["tail"],0.04,0.01,"agouti"]
+]
+}
+],
+"eyes":{"at":[1.3846,2.0295,0.1967],"from":[1.3346,2.0295,0.0],"r":0.034,"iris":"@eye","pupil":"round","lid":"@lid","sink":0.5,"socket":1.1},
+"shade":{"back":0.72,"belly":1.25,"k":0.12,"low":1.25,"on":"@body"}
+},
+ "mount":{"h":1.8,"speed":1.5},
+ "coats":[
+{
+"each":"name body head leg tail",
+"rows":[["dark grey-brown"],[""],["sandy","#7a6a56","#766652","#64584a","#6a5c4c"],["black","#2e2a26","#2c2824","#24201c","#2a2622"]]
+}
+],
+ "_coats":"COATS: dark grey-brown; sandy; black (unknown: guesses)",
+ "young":{"s":0.3,"n":2,"side":0.9,"hop":0.03,"name":"andrewsarchus young"}
 }

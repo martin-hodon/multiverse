@@ -1,0 +1,43 @@
+{
+ "name": "Cardigan",
+ "kind": "garment",
+ "type": "top",
+ "period": "modern",
+ "layer": 3,
+ "_about": "a knitted jacket buttoned down the front from a deep v",
+ "thick": 0.005,
+ "wear": 0,
+ "fabrics": {
+  "main": {
+   "pattern": "fabrics/plain",
+   "palette": "mustard"
+  },
+  "trim": {
+   "pattern": "fabrics/plain",
+   "palette": "trench"
+  }
+ },
+ "params": {
+  "neckline": "deep-v",
+  "neckWidth": 30,
+  "sleeves": "long",
+  "sleeve": "loose",
+  "fit": "easy",
+  "length": "hip"
+ },
+ "use": [
+  {
+   "use": "clothes/components/top",
+   "pass": true
+  },
+  {
+   "use": "clothes/components/strip",
+   "params": {
+    "from": "collar + 0.2",
+    "to": "length",
+    "centre": 0,
+    "span": 9
+   }
+  }
+ ]
+}

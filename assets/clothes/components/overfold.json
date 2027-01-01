@@ -1,52 +1,52 @@
 {
-  "name": "Overfold",
-  "kind": "component",
-  "_about": "AN OVERFOLD: the Doric peplos's apoptygma -- the top of the cloth folded down over the body from the shoulders' line (not the armpits: the bodice above it was a bare shelf) to the waist or below, hanging free in a front panel and a back one (the sides open, where the arms come out). A hem band may border it. Its folds fine and many (24 round: its front panel a third of that) -- ten round, the panel fell in three broad ones, a board.",
-  "params": {
-    "from": "shoulder - 0.02",
-    "to": "waist + 0.08",
-    "span": 125,
-    "flare": 0.2,
-    "hem": 0
+ "name": "Overfold",
+ "kind": "component",
+ "_about": "AN OVERFOLD: the Doric peplos's apoptygma -- the top of the cloth folded down over the body from the shoulders' line (not the armpits: the bodice above it was a bare shelf) to the waist or below, hanging free in a front panel and a back one (the sides open, where the arms come out). A hem band may border it. Its folds fine and many (24 round: its front panel a third of that) -- ten round, the panel fell in three broad ones, a board. It hangs by its RING (`fit`): by its flare, the chest widening just under the shoulders set the whole cone's slope, a lampshade.",
+ "params": {
+  "from": "shoulder - 0.02",
+  "to": "waist + 0.08",
+  "span": 125,
+  "flare": 0.05,
+  "hem": 0
+ },
+ "pieces": [
+  {
+   "name": "front",
+   "kind": "hang",
+   "on": "torso",
+   "from": "from",
+   "to": "to",
+   "flare": "flare",
+   "wrap": [
+    0,
+    "span"
+   ],
+   "fabric": "main",
+   "lid": false,
+   "hem": {
+    "width": "hem",
+    "fabric": "trim"
+   },
+   "pleats": 24
   },
-  "pieces": [
-    {
-      "name": "front",
-      "kind": "hang",
-      "on": "torso",
-      "from": "from",
-      "to": "to",
-      "flare": "flare",
-      "wrap": [
-        0,
-        "span"
-      ],
-      "fabric": "main",
-      "lid": false,
-      "hem": {
-        "width": "hem",
-        "fabric": "trim"
-      },
-      "pleats": 24
-    },
-    {
-      "name": "back",
-      "kind": "hang",
-      "on": "torso",
-      "from": "from",
-      "to": "to",
-      "flare": "flare",
-      "wrap": [
-        180,
-        "span"
-      ],
-      "fabric": "main",
-      "lid": false,
-      "hem": {
-        "width": "hem",
-        "fabric": "trim"
-      },
-      "pleats": 24
-    }
-  ]
+  {
+   "name": "back",
+   "kind": "hang",
+   "on": "torso",
+   "from": "from",
+   "to": "to",
+   "flare": "flare",
+   "wrap": [
+    180,
+    "span"
+   ],
+   "fabric": "main",
+   "lid": false,
+   "hem": {
+    "width": "hem",
+    "fabric": "trim"
+   },
+   "pleats": 24
+  }
+ ]
 }

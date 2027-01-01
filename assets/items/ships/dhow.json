@@ -109,22 +109,19 @@
     0.28,
     0.3
    ],
+   "houses": [
+    {
+     "from": 0,
+     "to": 0.2,
+     "y": "D * 0.85",
+     "h": 1.9,
+     "rail": 0.5,
+     "open": "to",
+     "windows": 2,
+     "side": 2
+    }
+   ],
    "lean": true
-  },
-  {
-   "id": "cabin",
-   "use": "items/components/cabin",
-   "params": {
-    "w": "B * 0.85",
-    "d": "L * 0.18",
-    "h": 1.8,
-    "windows": 2
-   },
-   "at": [
-    "L * 0.02",
-    "D * 0.85",
-    0
-   ]
   },
   {
    "id": "mast L * 0.58",
@@ -243,6 +240,32 @@
     "L * 0.25",
     "D * 0.85",
     0
+   ]
+  },
+  {
+   "id": "entry steps starboard",
+   "use": "items/components/ladder",
+   "params": {
+    "h": "(D + 0.06) - (D * 0.85)"
+   },
+   "at": [
+    "L * 0.5",
+    "D * 0.85",
+    "((B * 0.5) * 0.98) * 1",
+    -90
+   ]
+  },
+  {
+   "id": "entry steps port",
+   "use": "items/components/ladder",
+   "params": {
+    "h": "(D + 0.06) - (D * 0.85)"
+   },
+   "at": [
+    "L * 0.5",
+    "D * 0.85",
+    "((B * 0.5) * 0.98) * -1",
+    90
    ]
   },
   {

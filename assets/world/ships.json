@@ -1,7 +1,7 @@
 {
  "name": "Ships",
  "kind": "ships",
- "_about": "the world's ships (written by tools/shipgen.py; see docs/ships.md). `cultures` keyed like goods.json -- the world's period, else its dress's first style, else default -- each listing its merchant, war and small craft as [ship, weight]. `ships`: per ship its item, type (merchant|war|small), drive (sail|oar|paddle|pole|sail+oar|sail+paddle), crew [min, max], hull length [min, max] m, beam m, draught m (keel to the waterline marker, at the middle size; for the centre-framed boats the waterline is their origin), cargo {tons, holds: its hold markers}, `params` the state params it takes, `frame` stern (x = 0 the stern, +x the bow, y up from the keel, +z starboard) or centre (the origin at the waterline amidships). `states`: the params a pose passes to buildItem. `anchors`: the marker roles every shipgen ship carries.",
+ "_about": "the world's ships (written by tools/shipgen.py; see docs/ships.md). `cultures` keyed like goods.json -- the world's period, else its dress's first style, else default -- each listing its merchant, war and small craft as [ship, weight]. `ships`: per ship its item, type (merchant|war|small), drive (sail|oar|paddle|pole|sail+oar|sail+paddle), crew [min, max], hull length [min, max] m, beam m, draught m (keel to the waterline marker, at the middle size; for the centre-framed boats the waterline is their origin), cargo {tons, holds: its hold markers}, `params` the state params it takes, `frame` stern (x = 0 the stern, +x the bow, y up from the keel, +z starboard) or centre (the origin at the waterline amidships). `states`: the params a pose passes to buildItem. `anchors`: the marker roles every shipgen ship carries. `giants`: ships too big for a port's quays (length, beam, draught in metres), which a culture's `roads` lists by weight: one lies at anchor in the offing (code/js/land/roadstead.js).",
  "states": {
   "moored": {
    "set": "furled",
@@ -1110,6 +1110,78 @@
    "region": "everywhere",
    "frame": "centre",
    "params": []
+  },
+  "coastal-steamer": {
+   "item": "items/modern/sea/coastal-steamer",
+   "name": "Coastal steamer",
+   "type": "merchant",
+   "drive": "steam",
+   "crew": [
+    4,
+    8
+   ],
+   "length": [
+    30.0,
+    30.0
+   ],
+   "beam": 6.8,
+   "draught": 2.75,
+   "cargo": {
+    "tons": 180,
+    "holds": 1
+   },
+   "era": "1880-1955",
+   "region": "the coasts of Europe and North America",
+   "frame": "keel",
+   "params": []
+  },
+  "sternwheeler": {
+   "item": "items/modern/sea/sternwheeler",
+   "name": "Sternwheel steamboat",
+   "type": "merchant",
+   "drive": "steam",
+   "crew": [
+    40,
+    80
+   ],
+   "length": [
+    52.0,
+    52.0
+   ],
+   "beam": 10.6,
+   "draught": 1.1,
+   "cargo": {
+    "tons": 600,
+    "holds": 1
+   },
+   "era": "1850-1910",
+   "region": "the Mississippi, the Ohio and the Missouri",
+   "frame": "keel",
+   "params": []
+  },
+  "trawler": {
+   "item": "items/modern/sea/trawler",
+   "name": "Stern trawler",
+   "type": "merchant",
+   "drive": "steam",
+   "crew": [
+    5,
+    9
+   ],
+   "length": [
+    24.0,
+    24.0
+   ],
+   "beam": 7.4,
+   "draught": 2.9,
+   "cargo": {
+    "tons": 120,
+    "holds": 1
+   },
+   "era": "1965-2030",
+   "region": "everywhere",
+   "frame": "keel",
+   "params": []
   }
  },
  "cultures": {
@@ -1310,6 +1382,10 @@
     [
      "carrack",
      1
+    ],
+    [
+     "caravel",
+     1
     ]
    ],
    "war": [
@@ -1329,6 +1405,10 @@
     ],
     [
      "skiff",
+     1
+    ],
+    [
+     "gondola",
      1
     ]
    ]
@@ -1444,12 +1524,20 @@
   "industrial": {
    "merchant": [
     [
+     "coastal-steamer",
+     3
+    ],
+    [
      "east-indiaman",
      1
     ],
     [
      "fluyt",
-     2
+     1
+    ],
+    [
+     "sternwheeler",
+     1
     ]
    ],
    "war": [
@@ -1469,6 +1557,49 @@
     ],
     [
      "skiff",
+     1
+    ]
+   ],
+   "roads": [
+    [
+     "ocean-steamer",
+     1
+    ]
+   ]
+  },
+  "modern": {
+   "merchant": [
+    [
+     "trawler",
+     3
+    ],
+    [
+     "coastal-steamer",
+     1
+    ]
+   ],
+   "war": [],
+   "small": [
+    [
+     "fishing-boat",
+     1
+    ],
+    [
+     "skiff",
+     1
+    ]
+   ],
+   "roads": [
+    [
+     "container-ship",
+     2
+    ],
+    [
+     "submarine-nuclear",
+     1
+    ],
+    [
+     "ocean-steamer",
      1
     ]
    ]
@@ -1500,6 +1631,240 @@
      1
     ]
    ]
+  },
+  "persian": {
+   "merchant": [
+    [
+     "dhow",
+     1
+    ]
+   ],
+   "war": [
+    [
+     "galley",
+     1
+    ]
+   ],
+   "small": [
+    [
+     "reed-boat",
+     1
+    ],
+    [
+     "fishing-boat",
+     1
+    ]
+   ]
+  },
+  "celtic": {
+   "merchant": [
+    [
+     "hulk",
+     1
+    ]
+   ],
+   "war": [
+    [
+     "hulk",
+     1
+    ]
+   ],
+   "small": [
+    [
+     "coracle",
+     2
+    ],
+    [
+     "dugout",
+     1
+    ]
+   ]
+  },
+  "norse": {
+   "merchant": [
+    [
+     "knarr",
+     1
+    ]
+   ],
+   "war": [
+    [
+     "longship",
+     1
+    ]
+   ],
+   "small": [
+    [
+     "fishing-boat",
+     1
+    ],
+    [
+     "dugout",
+     1
+    ]
+   ]
+  },
+  "african": {
+   "merchant": [
+    [
+     "dhow",
+     1
+    ]
+   ],
+   "war": [
+    [
+     "dhow",
+     1
+    ]
+   ],
+   "small": [
+    [
+     "dugout",
+     2
+    ],
+    [
+     "fishing-boat",
+     1
+    ]
+   ]
+  },
+  "andean": {
+   "merchant": [
+    [
+     "reed-boat",
+     1
+    ]
+   ],
+   "war": [
+    [
+     "reed-boat",
+     1
+    ]
+   ],
+   "small": [
+    [
+     "reed-boat",
+     1
+    ],
+    [
+     "dugout",
+     1
+    ]
+   ]
+  },
+  "northamerican": {
+   "merchant": [
+    [
+     "umiak",
+     1
+    ]
+   ],
+   "war": [
+    [
+     "dugout",
+     1
+    ]
+   ],
+   "small": [
+    [
+     "birchbark-canoe",
+     2
+    ],
+    [
+     "kayak",
+     1
+    ],
+    [
+     "dugout",
+     1
+    ]
+   ]
+  },
+  "seasian": {
+   "merchant": [
+    [
+     "junk",
+     1
+    ],
+    [
+     "outrigger-canoe",
+     1
+    ]
+   ],
+   "war": [
+    [
+     "junk",
+     1
+    ]
+   ],
+   "small": [
+    [
+     "sampan",
+     2
+    ],
+    [
+     "outrigger-canoe",
+     1
+    ]
+   ]
+  },
+  "oceanian": {
+   "merchant": [
+    [
+     "voyaging-canoe",
+     1
+    ]
+   ],
+   "war": [
+    [
+     "voyaging-canoe",
+     1
+    ]
+   ],
+   "small": [
+    [
+     "outrigger-canoe",
+     1
+    ]
+   ]
+  }
+ },
+ "giants": {
+  "container-ship": {
+   "item": "items/modern/sea/container-ship",
+   "name": "Container ship",
+   "length": 225,
+   "beam": 32.5,
+   "draught": 12,
+   "era": "1995-2030",
+   "region": "everywhere"
+  },
+  "ocean-steamer": {
+   "item": "items/modern/sea/ocean-steamer",
+   "name": "Ocean steamer",
+   "length": 240,
+   "beam": 28.6,
+   "draught": 10.4,
+   "era": "1897-1935",
+   "region": "the Atlantic"
+  },
+  "submarine-nuclear": {
+   "item": "items/modern/sea/submarine-nuclear",
+   "name": "Nuclear submarine",
+   "length": 109,
+   "beam": 13.2,
+   "draught": 8.4,
+   "era": "1975-2030",
+   "region": "everywhere"
+  },
+  "submarine-1940": {
+   "item": "items/modern/sea/submarine-1940",
+   "name": "Submarine",
+   "length": 67,
+   "beam": 6.3,
+   "draught": 4.7,
+   "era": "1935-1955",
+   "region": "everywhere"
   }
  }
 }

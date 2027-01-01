@@ -68,26 +68,26 @@ HTTP (`python3 -m http.server 8471`) and open `market.html`.
 - Until a sheet exists, the person's front picture is drawn with a bob.
 
 ## Code
-- `market/data.js` -- the catalogue:
+- `code/js/viewer/market/data.js` -- the catalogue:
   - products: picture id, category, price and cost;
   - fixtures: picture, footprint width, kind, slots, capacity, cost, build work and running cost;
   - staff roles: pictures, wage and posts;
   - goals.
-- `market/world.js` -- the grid:
+- `code/js/viewer/market/world.js` -- the grid:
   - floor and outside, fixture occupancy, dirt and spills, building jobs;
   - walls with doors as the only crossings;
   - placement checks (the front tile free, no aisle cut off) and A* paths.
-- `market/sim.js` -- `Game`:
+- `code/js/viewer/market/sim.js` -- `Game`:
   - the clock and money;
   - the behaviour of shoppers, staff and drivers (state machines with walk / wait / after-callbacks);
   - building, ordering, the end of the day and save/load.
-- `market/draw.js` -- the canvas:
+- `code/js/viewer/market/draw.js` -- the canvas:
   - SVG pictures rasterised once per size bucket;
   - the floor, walls, windows and dirt;
   - fixtures and people sorted by their ground line;
   - goods drawn onto the fixture pictures at the fixture brief's coordinates (shelf boards at y 100/160/220 of the 256 box, freezer rim 176, crate lips 150/214);
   - the person behind a counter shows above its top, at y about 150.
-- `market/main.js` -- the page:
+- `code/js/viewer/market/main.js` -- the page:
   - the build palette, the panels (staff, stock, goals, report, help) and the inspector;
   - mouse and keys, the loop and saving;
   - `window.mintMarket` for tests.
@@ -96,5 +96,5 @@ HTTP (`python3 -m http.server 8471`) and open `market.html`.
 - `assets2d/things/food/*.txt`, `things/objects/{shop,household}.txt` -- goods, 35 shop fixtures and props, drawn to the game's geometry (kind `fixture`).
 - `assets2d/things/people/{staff,shoppers}.txt` -- 16 staff in the invented chain's teal/mint uniform and 12 shoppers, each said once;
   `things/people/walk.txt` -- their walk sheets, one line each (kind `walker` in `parts/folk.txt`).
-- After a change: `node tools/pic2d.mjs build people/` (or `shop`, or nothing for all).
+- After a change: `node code/tools/pic2d.mjs build people/` (or `shop`, or nothing for all).
 - The game also uses existing pictures: fruit, vegetables, the ATM, the vending machine, plants, cars and trees in the yard, tools for the palette, and others.

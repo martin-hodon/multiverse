@@ -1,6 +1,6 @@
 # The numeric cores in Rust / WebAssembly
 
-`wasm/` is a Rust crate (`mvcore`) built to `mvcore.wasm` by `wasm/build.sh`, the way the map app does it
+`wasm/` is a Rust crate (`mvcore`) built to `mvcore.wasm` by `code/rust/build.sh`, the way the map app does it
 (`../map/wasm`). There is no bindings generator: memory is handed over with `alloc`/`dealloc` and read as typed
 arrays. `wasmcore.js` loads the module and wraps it. Every thread loads its own copy: the main page, each body
 worker (`bodyworker.js`) and the far-heads worker (`faceworker.js`). Shared memory (`SharedArrayBuffer`) is not
@@ -14,8 +14,8 @@ cache and every check stay valid whichever path ran. The JS stays as the fallbac
 - a missing `mvcore.wasm`;
 - a browser without WebAssembly.
 
-    sh wasm/build.sh                      # cargo build --release --target wasm32-unknown-unknown -> mvcore.wasm (~90 KB)
-    python3 build/wasmcheck.py [every]    # wasmcheck.html: creature shapes and dresses, JS against wasm, to the bit; tiles
+    sh code/rust/build.sh                      # cargo build --release --target wasm32-unknown-unknown -> mvcore.wasm (~90 KB)
+    python3 test/wasmcheck.py [every]    # wasmcheck.html: creature shapes and dresses, JS against wasm, to the bit; tiles
 
 Toolchain (Fedora): `dnf install rust-std-static-wasm32-unknown-unknown lld`. `wasm-opt` is used if present.
 
@@ -48,7 +48,7 @@ Ranked by what Rust can take (pure numbers over arrays, hot, and self-contained)
 
 ## The modules
 
-**sdf** (`wasm/src/sdf.rs`). `sculpt.js` `prepare` still prepares each primitive in JS (rotations, curves,
+**sdf** (`code/rust/src/sdf.rs`). `sculpt.js` `prepare` still prepares each primitive in JS (rotations, curves,
 bounding spheres, sheets' face orders) and leaves its numbers in `q.w` (`q.wl` the lumps). `wasmcore.js` `fastField`
 encodes them as one flat f64 program. `sdf.rs` reads it and evaluates `dist` and `at`, and each primitive's own
 distance (`q.d`, which `patternsMesh` asks for).
@@ -59,10 +59,10 @@ distance (`q.d`, which `patternsMesh` asks for).
 - Measured on 89 looks (every 12th, `wasmcheck.html`): shape builds 94.3 → 60.5 s, dresses 15.6 → 10.4 s. Every
   array is bit-identical.
 
-**png** (`wasm/src/png.rs`). zlib inflate (fixed and dynamic Huffman, stored blocks) and the five scanline filters,
+**png** (`code/rust/src/png.rs`). zlib inflate (fixed and dynamic Huffman, stored blocks) and the five scanline filters,
 into the caller's buffer. 40 tiles: 276 → 163 ms, identical bytes.
 
-**cavity** (`wasm/src/cavity.rs`). `smoothArrays` and `cavityArrays`, with the same unique-point keys, the same
+**cavity** (`code/rust/src/cavity.rs`). `smoothArrays` and `cavityArrays`, with the same unique-point keys, the same
 cell lists in the same order and the same float32 results. 2–3× faster: 60 000 vertices, 1111 → 564 ms.
 
 ## In a load (2026-11-25)
@@ -82,11 +82,11 @@ The creatures are done ~4 s sooner: the dressing after ready goes from 16.1 to ~
   bit-identical;
 - every 12th look: 89 looks, shapes 92.3 → 55.4 s.
 
-The bodies' bake (`build/pregen.py --bodies`) took 172 s for 445 shapes.
+The bodies' bake (`code/build/pregen.py --bodies`) took 172 s for 445 shapes.
 
 **The mesher's hash.** `bodies.js` keys the baked shapes on the text of `bodymesh.js`, `sculpt.js` and `sharp.js`.
 `sculpt.js` gained the hook, so the shapes were re-baked. `wasm/` and `wasmcore.js` are not in that hash: they give
-the same bits, so they can change without a re-bake. Run `build/wasmcheck.py` after any change there.
+the same bits, so they can change without a re-bake. Run `test/wasmcheck.py` after any change there.
 
 **A port bug costs speed, never a creature.** `sculpt.js` hands the module its own closures too. If a module call
 traps, `wasmcore.js` puts that field back on the JS for good (a console warning says so). The first bake caught one

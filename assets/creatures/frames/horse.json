@@ -1,230 +1,32 @@
 {
-  "waist": 0.05,
-  "headForm": "horse",
-  "_about": "THE HORSE FRAME: one body plan at one metre-scale, which every horse-shaped animal stands on. `s` is the whole animal's size (1 = a 1.6m horse at the withers), so a zebra is this frame at .85 and a pony at .75. Everything below is written in terms of it, which is what makes the frame a frame.",
-  "kind": "mammal",
-  "params": {
-    "s": 1,
-    "mane": true,
-    "head": true
-  },
-  "pupil": "bar",
-  "headScale": 0.87,
-  "_headScale": "the head cluster -- skull, muzzle, nose, ears, eyes -- shrunk about the neck joint (mammals.js)",
-  "rear": [
-    "-0.42*s",
-    "1.24*s",
-    0,
-    "0.52*s",
-    "0.38*s",
-    "0.33*s"
-  ],
-  "front": [
-    "0.33*s",
-    "1.26*s",
-    0,
-    "0.54*s",
-    "0.4*s",
-    "0.34*s"
-  ],
-  "_lobes": "rump and chest: [x, y, z, half-length, half-height, half-width]. The torso is swept as one chain between them (mammals.js)",
-  "neck": {
-    "when": "head",
-    "v": [
-      "0.74*s",
-      "1.36*s",
-      0,
-      "1.36*s",
-      "1.94*s",
-      0,
-      "0.28*s",
-      "0.17*s"
-    ]
-  },
-  "head": {
-    "when": "head",
-    "v": [
-      "1.45*s",
-      "2.0*s",
-      0,
-      "0.17*s"
-    ]
-  },
-  "muzzle": {
-    "when": "head",
-    "v": [
-      "1.42*s",
-      "1.99*s",
-      0,
-      "1.76*s",
-      "1.6*s",
-      0,
-      "0.165*s",
-      "0.088*s"
-    ]
-  },
-  "ears": {
-    "when": "head",
-    "v": [
-      "1.4*s",
-      "2.16*s",
-      "0.08*s",
-      "1.36*s",
-      "2.36*s",
-      "0.14*s",
-      "0.045*s",
-      "0.015*s"
-    ]
-  },
-  "eyes": {
-    "when": "head",
-    "v": [
-      "1.58*s",
-      "2.08*s",
-      "0.14*s",
-      "0.035*s"
-    ]
-  },
-  "legs": {
-    "front": [
-      "0.62*s",
-      "1.05*s",
-      "0.22*s",
-      "0.5*s"
-    ],
-    "hind": [
-      "-0.62*s",
-      "1.08*s",
-      "0.24*s",
-      "0.55*s"
-    ],
-    "radii": [
-      "0.12*s",
-      "0.068*s",
-      "0.042*s"
-    ],
-    "foot": [
-      "0.07*s",
-      "0.065*s",
-      "0.07*s"
-    ],
-    "thigh": 1.5,
-    "shoulder": 1.25
-  },
-  "tail": {
-    "c": [
-      "-2.18*s",
-      "1.45*s"
-    ],
-    "R": "1.2*s",
-    "a0": 0,
-    "a1": -0.62,
-    "r1": "0.05*s",
-    "r2": "0.085*s",
-    "n": 4,
-    "sway": 10,
-    "speed": 0.5
-  },
-  "extras": [
-    {
-      "when": [
-        "mane",
-        "head"
-      ],
-      "id": "mane",
-      "nod": true,
-      "parent": "body",
-      "color": [
-        "@mane",
-        "@tail"
-      ],
-      "k": "0.3*s",
-      "ell": [
-        "1.05*s",
-        "1.78*s",
-        0,
-        "0.3*s",
-        "0.1*s",
-        "0.08*s"
-      ],
-      "thorns": {
-        "tufts": [
-          [
-            0.04,
-            2,
-            0.42,
-            -0.55,
-            0.3
-          ],
-          [
-            0.175,
-            2,
-            0.42,
-            -0.55,
-            0.3
-          ],
-          [
-            0.31,
-            2,
-            0.42,
-            -0.55,
-            0.3
-          ],
-          [
-            0.445,
-            2,
-            0.42,
-            -0.55,
-            0.3
-          ],
-          [
-            0.58,
-            2,
-            0.42,
-            -0.55,
-            0.3
-          ],
-          [
-            0.715,
-            2,
-            0.42,
-            -0.55,
-            0.3
-          ],
-          [
-            0.85,
-            2,
-            0.42,
-            -0.55,
-            0.3
-          ],
-          [
-            0.985,
-            2,
-            0.36,
-            -0.55,
-            0.3
-          ]
-        ],
-        "shape": [
-          1.5,
-          0.85,
-          0.5
-        ],
-        "comb": [
-          -0.6,
-          0.3,
-          0.3
-        ],
-        "blend": 0.6,
-        "vary": 0.35,
-        "tone": 0.14,
-        "sink": 0.45,
-        "inset": 1.0,
-        "_about": "the mane in LUMPS (manes.js tufts): a CREST of sixteen flat faceted locks in pairs along the top of the neck to the poll, falling back and to one side"
-      }
-    }
-  ],
-  "_proportions": "2026-10-24: the head a WEDGE (the muzzle a tapered pill from inside the skull to the nose, its colour near the body's), the neck deep where it leaves the chest, the hind thigh full (thigh 1.5), round hooves, a full tail (it widens as its hair falls); the trunk shorter and shallower (as long as the horse is tall at the withers, the belly ~.86 s up)",
-  "walkNod": 7
+ "waist":0.05,
+ "headForm":"horse",
+ "_about":"THE HORSE FRAME: one body plan at one metre-scale, which every horse-shaped animal stands on. `s` is the whole animal's size (1 = a 1.6m horse at the withers), so a zebra is this frame at .85 and a pony at .75. Everything below is written in terms of it, which is what makes the frame a frame.",
+ "kind":"mammal",
+ "params":{"s":1,"mane":true,"head":true},
+ "pupil":"bar",
+ "headScale":0.87,
+ "_headScale":"the head cluster -- skull, muzzle, nose, ears, eyes -- shrunk about the neck joint (mammals.js)",
+ "rear":["-0.42*s","1.24*s",0,"0.52*s","0.38*s","0.33*s"],
+ "front":["0.33*s","1.26*s",0,"0.54*s","0.4*s","0.34*s"],
+ "_lobes":"rump and chest: [x, y, z, half-length, half-height, half-width]. The torso is swept as one chain between them (mammals.js)",
+ "neck":{"when":"head","v":["0.74*s","1.36*s",0,"1.36*s","1.94*s",0,"0.28*s","0.17*s"]},
+ "head":{"when":"head","v":["1.45*s","2.0*s",0,"0.17*s"]},
+ "muzzle":{"when":"head","v":["1.42*s","1.99*s",0,"1.76*s","1.6*s",0,"0.165*s","0.088*s"]},
+ "ears":{"when":"head","v":["1.4*s","2.16*s","0.08*s","1.36*s","2.36*s","0.14*s","0.045*s","0.015*s"]},
+ "eyes":{"when":"head","v":["1.58*s","2.08*s","0.14*s","0.035*s"]},
+ "legs":{
+"front":["0.62*s","1.05*s","0.22*s","0.5*s"],
+"hind":["-0.62*s","1.08*s","0.24*s","0.55*s"],
+"radii":["0.12*s","0.068*s","0.042*s"],
+"foot":["0.07*s","0.065*s","0.07*s"],
+"thigh":1.5,
+"shoulder":1.25
+},
+ "tail":{"c":["-2.18*s","1.45*s"],"R":"1.2*s","a0":0,"a1":-0.62,"r1":"0.05*s","r2":"0.085*s","n":4,"sway":10,"speed":0.5},
+ "extras":[
+{"when":["mane","head"],"id":"mane","nod":true,"parent":"body","color":["@mane","@tail"],"k":"0.3*s","ell":["1.05*s","1.78*s",0,"0.3*s","0.1*s","0.08*s"],"thorns":{"tufts":{"packed":"u%z}%p6e<a1[(y}%o6f<`1#X%o&#&","row":5,"per":1000,"back":1},"shape":[1.5,0.85,0.5],"comb":[-0.6,0.3,0.3],"blend":0.6,"vary":0.35,"tone":0.14,"sink":0.45,"inset":1.0,"_about":"the mane in LUMPS (manes.js tufts): a CREST of sixteen flat faceted locks in pairs along the top of the neck to the poll, falling back and to one side"}}
+],
+ "_proportions":"2026-10-24: the head a WEDGE (the muzzle a tapered pill from inside the skull to the nose, its colour near the body's), the neck deep where it leaves the chest, the hind thigh full (thigh 1.5), round hooves, a full tail (it widens as its hair falls); the trunk shorter and shallower (as long as the horse is tall at the withers, the belly ~.86 s up)",
+ "walkNod":7
 }

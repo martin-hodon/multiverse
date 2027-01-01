@@ -1,4 +1,53 @@
 {
-  "_about": "FIREWORKS (fireworks.js): the show the town sees by night (F in the world), fired over the stand -- the whole show, or one kind (peony, ring, willow, palm, strobe, pistil, salute, crossette, change, heart) fired all show long. The period asked gives the colours: before the industrial age gold, silver and orange fire alone; a modern show its hearts too. The shells are code, not this file.",
-  "period": "modern"
+  "_about": "FIREWORKS (code/js/sky/pyro.js the score, fireworks.js the stage; F in the world, and by itself on a festive night: assets/world/festivities.json): the programmes, act by act -- pyro.js says what an act's words mean. Shells: peony, ring, willow, kamuro (a great willow), palm, strobe, pistil, crossette, change, heart, salute; from the ground: comet, mine, gerb (a fountain of sparks), wheel. The asset manager fires one over the stand: the whole show, or one kind all show long. `early`: before the chlorate stars of the 1830s there was no true colour -- gold, silver and orange fire alone.",
+  "period": "modern",
+  "programmes": {
+    "early": {
+      "early": true, "height": [45, 70], "spread": 32,
+      "acts": [
+        { "secs": 9, "every": 9, "n": 3, "kinds": { "gerb": 1 }, "aim": "row", "run": 0.5, "high": [0, 0] },
+        { "secs": 8, "every": 1.6, "n": 2, "kinds": { "comet": 1 }, "aim": "pair", "high": [0.5, 0.7] },
+        { "secs": 10, "every": 10, "n": 2, "kinds": { "wheel": 1 }, "aim": "pair", "high": [0, 0] },
+        { "secs": 14, "every": 2, "n": 1, "kinds": { "willow": 4, "peony": 3, "palm": 2 } },
+        { "secs": 3, "every": 0.5, "n": 1, "kinds": { "willow": 3, "palm": 1 }, "after": 1.5 },
+        { "secs": 1, "every": 0.5, "n": 1, "kinds": { "salute": 1 }, "after": 1 }
+      ]
+    },
+    "hanabi": {
+      "early": true, "height": [70, 105], "spread": 40,
+      "acts": [
+        { "secs": 12, "every": 3, "n": 1, "kinds": { "pistil": 2, "peony": 2 }, "size": 1.25 },
+        { "secs": 9, "every": 9, "n": 5, "kinds": { "gerb": 1 }, "aim": "row", "run": 0.4, "high": [0, 0] },
+        { "secs": 14, "every": 2, "n": 1, "kinds": { "willow": 3, "pistil": 2, "ring": 1 }, "size": 1.2 },
+        { "secs": 4, "every": 1, "n": 3, "kinds": { "comet": 1 }, "aim": "fan", "high": [0.6, 0.7] },
+        { "secs": 4, "every": 2, "n": 3, "kinds": { "kamuro": 1 }, "aim": "row", "run": 0.3, "size": 1.2, "after": 1.5 }
+      ]
+    },
+    "industrial": {
+      "height": [60, 95], "spread": 45,
+      "acts": [
+        { "secs": 7, "every": 7, "n": 5, "kinds": { "gerb": 1 }, "aim": "row", "run": 0.35, "high": [0, 0] },
+        { "secs": 8, "every": 2, "n": 3, "kinds": { "comet": 1 }, "aim": "fan", "colours": "one", "high": [0.5, 0.65] },
+        { "secs": 9, "every": 9, "n": 3, "kinds": { "wheel": 1 }, "aim": "row", "run": 0.8, "high": [0, 0] },
+        { "secs": 16, "every": 1.4, "n": 1, "kinds": { "peony": 4, "willow": 2, "ring": 2, "palm": 2, "crossette": 1 } },
+        { "secs": 6, "every": 3, "n": 3, "kinds": { "peony": 1 }, "aim": "row", "run": 0.25, "colours": "two" },
+        { "secs": 4, "every": 0.45, "n": 1, "kinds": { "willow": 2, "peony": 2, "palm": 1 }, "after": 1 },
+        { "secs": 1.2, "every": 0.4, "n": 1, "kinds": { "salute": 1 }, "after": 1 }
+      ]
+    },
+    "modern": {
+      "height": [75, 125], "spread": 65,
+      "acts": [
+        { "secs": 5, "every": 1.7, "n": 7, "kinds": { "mine": 1 }, "aim": "row", "run": 0.12, "colours": "one", "high": [0, 0] },
+        { "secs": 7, "every": 1.8, "n": 5, "kinds": { "comet": 1 }, "aim": "fan", "run": 0.1, "colours": "two", "high": [0.55, 0.65] },
+        { "secs": 12, "every": 1.1, "n": 1, "kinds": { "peony": 3, "pistil": 3, "change": 3, "crossette": 2, "palm": 2, "strobe": 2 }, "size": 1.25 },
+        { "secs": 8, "every": 2.6, "n": 3, "kinds": { "ring": 2, "heart": 2 }, "aim": "row", "colours": "two", "size": 1.1, "high": [0.55, 0.75] },
+        { "secs": 7, "every": 3.4, "n": 5, "kinds": { "kamuro": 1 }, "aim": "row", "run": 0.22, "size": 1.25, "high": [0.8, 1] },
+        { "secs": 6, "every": 1, "n": 7, "kinds": { "mine": 1, "comet": 1 }, "aim": "row", "run": 0.08, "colours": "two", "high": [0.3, 0.45], "after": 3 },
+        { "secs": 6, "every": 0.35, "n": 1, "kinds": { "change": 3, "pistil": 3, "strobe": 2, "crossette": 2, "palm": 2 }, "size": 1.4 },
+        { "secs": 1.5, "every": 1.5, "n": 7, "kinds": { "kamuro": 1 }, "aim": "row", "run": 0.05, "size": 1.5, "high": [0.85, 1], "after": 0.5 },
+        { "secs": 1.4, "every": 0.35, "n": 1, "kinds": { "salute": 1 }, "after": 1.5 }
+      ]
+    }
+  }
 }

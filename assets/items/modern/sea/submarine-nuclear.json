@@ -1,0 +1,623 @@
+{
+ "kind": "item",
+ "name": "Submarine (nuclear)",
+ "category": "ship",
+ "era": "1975-2030",
+ "region": "everywhere",
+ "_about": "a nuclear-powered attack submarine: 108 m long, 10 m in the beam, a smooth black body of revolution floating with only its back and sail above water -- the sail with its raised periscopes and masts and the bridge at its front, the flat walkway along the casing with its hatches, bow planes, the cross of rudders and stern planes, a seven-bladed skewed bronze screw",
+ "params": {},
+ "materials": {
+  "skin": "#25282b",
+  "dark": "#141618",
+  "steel": "#6f767a",
+  "walk": "#33373a",
+  "bronze": "bronze",
+  "white": "#d8d8d2",
+  "glass": "glass"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "type": "lathe",
+   "material": "skin",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.55,
+     3.0
+    ],
+    [
+     1.5,
+     9.0
+    ],
+    [
+     2.9,
+     17.0
+    ],
+    [
+     4.2,
+     24.0
+    ],
+    [
+     4.85,
+     29.0
+    ],
+    [
+     5.0,
+     35.0
+    ],
+    [
+     5.0,
+     95.0
+    ],
+    [
+     4.85,
+     99.8
+    ],
+    [
+     4.3,
+     103.0
+    ],
+    [
+     3.3,
+     105.6
+    ],
+    [
+     2.0,
+     107.2
+    ],
+    [
+     0.9,
+     107.85
+    ],
+    [
+     0,
+     108.0
+    ]
+   ],
+   "sides": 28,
+   "smooth": true,
+   "at": [
+    -54.0,
+    5.0,
+    0,
+    0,
+    0,
+    -90
+   ]
+  },
+  {
+   "id": "walk",
+   "type": "box",
+   "material": "walk",
+   "size": [
+    62.0,
+    0.3,
+    2.3
+   ],
+   "at": [
+    -3.0,
+    9.94,
+    0
+   ],
+   "round": 0.1
+  },
+  {
+   "id": "hatch",
+   "type": "lathe",
+   "material": "walk",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.55,
+     0
+    ],
+    [
+     0.55,
+     0.14
+    ],
+    [
+     0.45,
+     0.2
+    ],
+    [
+     0,
+     0.2
+    ]
+   ],
+   "sides": 14,
+   "at": [
+    [
+     -28,
+     10.08,
+     0
+    ],
+    [
+     -9,
+     10.08,
+     0
+    ],
+    [
+     6,
+     10.08,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cleat",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    0.5,
+    0.18,
+    0.14
+   ],
+   "at": [
+    0,
+    10.14,
+    0.85
+   ],
+   "along": {
+    "n": 5,
+    "from": [
+     -30,
+     0,
+     0
+    ],
+    "to": [
+     26,
+     0,
+     0
+    ]
+   },
+   "mirror": "z"
+  },
+  {
+   "id": "sail",
+   "type": "loft",
+   "material": "skin",
+   "stations": [
+    [
+     12.8,
+     0.06,
+     9.5,
+     15.1
+    ],
+    [
+     15.0,
+     0.62,
+     9.5,
+     15.6
+    ],
+    [
+     19.5,
+     0.95,
+     9.5,
+     15.6
+    ],
+    [
+     22.1,
+     0.75,
+     9.5,
+     15.6
+    ],
+    [
+     23.5,
+     0.1,
+     9.5,
+     15.25
+    ]
+   ],
+   "round": 0.3,
+   "seg": 4
+  },
+  {
+   "id": "bridgeWell",
+   "type": "box",
+   "material": "dark",
+   "size": [
+    1.3,
+    0.06,
+    0.9
+   ],
+   "at": [
+    21.1,
+    15.61,
+    0
+   ]
+  },
+  {
+   "id": "windscreen",
+   "type": "plate",
+   "material": "glass",
+   "outline": [
+    [
+     -0.55,
+     0
+    ],
+    [
+     0.55,
+     0
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     -0.5,
+     0.5
+    ]
+   ],
+   "thick": 0.03,
+   "at": [
+    21.8,
+    15.6,
+    0,
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "scope0",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.17,
+   "from": [
+    16.4,
+    15.2,
+    0
+   ],
+   "to": [
+    16.4,
+    19.0,
+    0
+   ],
+   "sides": 8
+  },
+  {
+   "id": "scopeHead0",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.2295,
+   "from": [
+    16.4,
+    18.32,
+    0
+   ],
+   "to": [
+    16.4,
+    19.0,
+    0
+   ],
+   "sides": 8
+  },
+  {
+   "id": "scope1",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.13,
+   "from": [
+    17.6,
+    15.2,
+    0
+   ],
+   "to": [
+    17.6,
+    20.0,
+    0
+   ],
+   "sides": 8
+  },
+  {
+   "id": "scopeHead1",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.1755,
+   "from": [
+    17.6,
+    19.48,
+    0
+   ],
+   "to": [
+    17.6,
+    20.0,
+    0
+   ],
+   "sides": 8
+  },
+  {
+   "id": "scope2",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.24,
+   "from": [
+    18.8,
+    15.2,
+    0
+   ],
+   "to": [
+    18.8,
+    17.8,
+    0
+   ],
+   "sides": 8
+  },
+  {
+   "id": "scopeHead2",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.324,
+   "from": [
+    18.8,
+    16.84,
+    0
+   ],
+   "to": [
+    18.8,
+    17.8,
+    0
+   ],
+   "sides": 8
+  },
+  {
+   "id": "scope3",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.1,
+   "from": [
+    20.0,
+    15.2,
+    0
+   ],
+   "to": [
+    20.0,
+    18.6,
+    0
+   ],
+   "sides": 8
+  },
+  {
+   "id": "scopeHead3",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.135,
+   "from": [
+    20.0,
+    18.2,
+    0
+   ],
+   "to": [
+    20.0,
+    18.6,
+    0
+   ],
+   "sides": 8
+  },
+  {
+   "id": "bowPlane",
+   "type": "plate",
+   "material": "skin",
+   "outline": [
+    [
+     34.5,
+     0
+    ],
+    [
+     38.0,
+     0
+    ],
+    [
+     37.0,
+     6.6
+    ],
+    [
+     35.4,
+     6.6
+    ]
+   ],
+   "thick": 0.32,
+   "mirror": "z",
+   "at": [
+    0,
+    5.9,
+    0,
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "rudderUp",
+   "type": "plate",
+   "material": "skin",
+   "outline": [
+    [
+     -51.0,
+     5.0
+    ],
+    [
+     -43.0,
+     5.0
+    ],
+    [
+     -46.6,
+     11.4
+    ],
+    [
+     -50.4,
+     11.4
+    ]
+   ],
+   "thick": 0.42,
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "rudderDown",
+   "type": "plate",
+   "material": "skin",
+   "outline": [
+    [
+     -51.0,
+     5.0
+    ],
+    [
+     -43.0,
+     5.0
+    ],
+    [
+     -46.6,
+     0.264
+    ],
+    [
+     -50.4,
+     0.264
+    ]
+   ],
+   "thick": 0.42,
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "sternPlane",
+   "type": "plate",
+   "material": "skin",
+   "outline": [
+    [
+     -51.0,
+     0
+    ],
+    [
+     -43.0,
+     0
+    ],
+    [
+     -46.6,
+     6.4
+    ],
+    [
+     -50.4,
+     6.4
+    ]
+   ],
+   "thick": 0.38,
+   "mirror": "z",
+   "at": [
+    0,
+    5.0,
+    0,
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "screw",
+   "use": "items/modern/components/rotor",
+   "at": [
+    -54.1,
+    5.0,
+    0,
+    0,
+    0,
+    90
+   ],
+   "params": {
+    "n": 7,
+    "R": 2.5,
+    "c": 1.0,
+    "t": 0.12,
+    "pitch": 34,
+    "hubR": 0.55,
+    "hubH": 1.4
+   },
+   "materials": {
+    "blade": "bronze",
+    "hub": "bronze"
+   }
+  }
+ ],
+ "markers": [
+  {
+   "role": "waterline",
+   "at": [
+    0,
+    8.9,
+    0
+   ],
+   "data": {
+    "draught": 8.9
+   }
+  },
+  {
+   "role": "helm",
+   "at": [
+    21.1,
+    15.6,
+    0
+   ]
+  },
+  {
+   "role": "gangplank",
+   "at": [
+    -5.0,
+    10.11,
+    1.15,
+    -90
+   ],
+   "data": {
+    "side": "starboard",
+    "deck": 10.09
+   }
+  },
+  {
+   "role": "gangplank",
+   "at": [
+    -5.0,
+    10.11,
+    -1.15,
+    90
+   ],
+   "data": {
+    "side": "port",
+    "deck": 10.09
+   }
+  },
+  {
+   "role": "moor",
+   "at": [
+    26,
+    10.0,
+    0
+   ],
+   "data": {
+    "end": "bow"
+   }
+  },
+  {
+   "role": "moor",
+   "at": [
+    -30,
+    10.0,
+    0
+   ],
+   "data": {
+    "end": "stern"
+   }
+  }
+ ]
+}

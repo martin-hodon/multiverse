@@ -27,7 +27,7 @@ shapes in a slowly turning view with a little perspective.
 
 ## The check
 
-`node build/shapecheck.mjs [--sheet OUT.svg] [ids]` (in build/checks.mjs as `shape`): every sample finite, each
+`node test/shapecheck.mjs [--sheet OUT.svg] [ids]` (in test/checks.mjs as `shape`): every sample finite, each
 law kept at every u (to 1e-6, or the shape's `tol` where it is measured on a polyline), a closed curve back where it
 began, and frames drawn on a recording context. `--sheet` writes the whole gallery as one SVG -- a look without a
 browser.

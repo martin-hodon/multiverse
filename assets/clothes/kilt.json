@@ -1,23 +1,25 @@
 {
-  "name": "Kilt",
-  "kind": "garment",
-  "layer": 2,
-  "_about": "a wrapped kilt of leather or hide from the waist to the knee (a beast-man's)",
-  "fabrics": {
-    "main": {
-      "pattern": "fabrics/leather",
-      "palette": "leather"
-    }
-  },
-  "use": [
-    {
-      "use": "clothes/components/skirt",
-      "params": {
-        "from": "waist",
-        "to": "knee - 0.02",
-        "flare": 0.3,
-        "pleats": 26
-      }
-    }
-  ]
+ "name": "Kilt",
+ "kind": "garment",
+ "type": "skirt",
+ "period": "Scotland",
+ "layer": 2,
+ "_about": "a wrapped kilt of leather or hide from the waist to the knee (a beast-man's)",
+ "fabrics": {
+  "main": {
+   "pattern": "fabrics/leather",
+   "palette": "leather"
+  }
+ },
+ "use": [
+  {
+   "use": "clothes/components/skirt-cut",
+   "pass": true
+  }
+ ],
+ "waistband": true,
+ "params": {
+  "skirt": "pleated",
+  "length": "knee - 0.02"
+ }
 }

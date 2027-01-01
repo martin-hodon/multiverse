@@ -1,151 +1,210 @@
 {
-  "name": "falcon",
-  "kind": "parts",
-  "flags": {"fly": {"alt": [25, 200], "speed": [6, 14], "hz": 0.9}, "active": "day", "print": "bird"},
-  "parts": [
-    {"id": "body", "parent": null, "shape": "capsule", "size": {"r": 0.047, "len": 0.1692}, "geomRot": [0, 0, 90], "pos": [0.0, 0.188, 0.0], "color": "@back"},
-    {"id": "head", "parent": "body", "shape": "sphere", "size": {"r": 0.0446}, "pos": [0.1363, 0.0329, 0.0], "color": "@head"},
-    {"id": "beak", "parent": "head", "shape": "cone", "size": {"r": 0.0141, "h": 0.0399}, "pos": [0.0423, -0.0047, 0.0], "rot": [0, 0, -105], "color": "@beak"},
-    {"id": "eyeL", "parent": "head", "shape": "capsule", "size": {"r": 0.0094, "r2": 0.0094, "len": 0.0174}, "pos": [0.0369, 0.016, 0.0194], "rot": [90, 0, 39.8056], "pivot": [0.0, 0.0087, 0.0], "color": "#4c3a0b", "edge": 0, "dot": {"iris": "#d9a520", "pupil": "round", "round": true, "role": "eye"}},
-    {"id": "eyeR", "parent": "head", "shape": "capsule", "size": {"r": 0.0094, "r2": 0.0094, "len": 0.0174}, "pos": [0.0258, 0.016, -0.0328], "rot": [90, 0, -39.8056], "pivot": [0.0, 0.0087, 0.0], "color": "#4c3a0b", "edge": 0, "dot": {"iris": "#d9a520", "pupil": "round", "round": true, "role": "eye"}},
-    {"id": "tail", "parent": "body", "shape": "tri", "size": {"a": [-0.0564, 0.0, 0.0658], "b": [-0.0564, 0.0, -0.0658], "c": [-0.2726, 0.0094, 0.0], "r": 0.0103}, "pos": [0.0, 0.0, 0.0], "color": "@tail"},
-    {"id": "wingL", "parent": "body", "shape": "tri", "size": {"a": [0.1128, 0.0235, 0.0282], "b": [-0.141, 0.0235, 0.0564], "c": [-0.0188, 0.0235, 0.3384], "r": 0.0118}, "color": "@back", "anim": {"axis": "x", "deg": 34, "speed": 0.9, "phase": 0, "wing": true}, "pos": [0.0141, 0.0188, 0.0329]},
-    {"id": "wristL", "parent": "wingL", "shape": "sphere", "size": {"r": 0.0047}, "color": "@back", "fold": [0, 0, 0], "pos": [0.0, 0.0049, 0.1645], "anim": {"axis": "y", "deg": -28, "speed": 0.9, "phase": -1.891, "flick": 1, "wing": true}},
-    {"id": "handL", "parent": "wristL", "shape": "sphere", "size": {"r": 0.0047}, "color": "@back", "fold": [0, 0, 0], "pos": [0.0, 0.0, 0.0], "anim": {"axis": "x", "deg": 22, "speed": 0.9, "phase": -0.8, "wing": true}},
-    {"id": "wingR", "parent": "body", "shape": "tri", "size": {"a": [0.1128, 0.0235, -0.0282], "b": [-0.141, 0.0235, -0.0564], "c": [-0.0188, 0.0235, -0.3384], "r": 0.0118}, "color": "@back", "anim": {"axis": "x", "deg": -34, "speed": 0.9, "phase": 0, "wing": true}, "pos": [0.0141, 0.0188, -0.0329]},
-    {"id": "wristR", "parent": "wingR", "shape": "sphere", "size": {"r": 0.0047}, "color": "@back", "fold": [0, 0, 0], "pos": [0.0, 0.0049, -0.1645], "anim": {"axis": "y", "deg": 28, "speed": 0.9, "phase": -1.891, "flick": 1, "wing": true}},
-    {"id": "handR", "parent": "wristR", "shape": "sphere", "size": {"r": 0.0047}, "color": "@back", "fold": [0, 0, 0], "pos": [0.0, 0.0, 0.0], "anim": {"axis": "x", "deg": -22, "speed": 0.9, "phase": -0.8, "wing": true}},
-    {"id": "legL", "parent": "body", "shape": "sphere", "size": {"r": 0.011}, "color": "@thigh", "pos": [-0.025, -0.02, 0.025], "tuck": -29.4},
-    {"id": "shinL", "parent": "legL", "shape": "sphere", "size": {"r": 0.0065}, "color": "@foot", "pos": [-0.0431, -0.0343, 0], "tuck": -12.9},
-    {"id": "footL", "parent": "shinL", "shape": "sphere", "size": {"r": 0.005}, "color": "@foot", "pos": [-0.0289, -0.0309, 0], "tuck": 42.3, "perchPitch": 50},
-    {"id": "legR", "parent": "body", "shape": "sphere", "size": {"r": 0.011}, "color": "@thigh", "pos": [-0.025, -0.02, -0.025], "tuck": -29.4},
-    {"id": "shinR", "parent": "legR", "shape": "sphere", "size": {"r": 0.0065}, "color": "@foot", "pos": [-0.0431, -0.0343, 0], "tuck": -12.9},
-    {"id": "footR", "parent": "shinR", "shape": "sphere", "size": {"r": 0.005}, "color": "@foot", "pos": [-0.0289, -0.0309, 0], "tuck": 42.3, "perchPitch": 50},
-    {"id": "toeL0", "parent": "footL", "shape": "sphere", "size": {"r": 0.004}, "color": "@foot", "pos": [0, 0, 0.0], "curl": {"len": 0.036, "r0": 0.04, "dir": 1}},
-    {"id": "toeR0", "parent": "footR", "shape": "sphere", "size": {"r": 0.004}, "color": "@foot", "pos": [0, 0, -0.0], "curl": {"len": 0.036, "r0": 0.04, "dir": 1}},
-    {"id": "toeL1", "parent": "footL", "shape": "sphere", "size": {"r": 0.004}, "color": "@foot", "pos": [0, 0, 0.0022], "curl": {"len": 0.03, "r0": 0.04, "dir": 1}},
-    {"id": "toeR1", "parent": "footR", "shape": "sphere", "size": {"r": 0.004}, "color": "@foot", "pos": [0, 0, -0.0022], "curl": {"len": 0.03, "r0": 0.04, "dir": 1}},
-    {"id": "toeL2", "parent": "footL", "shape": "sphere", "size": {"r": 0.004}, "color": "@foot", "pos": [0, 0, -0.0021], "curl": {"len": 0.028, "r0": 0.04, "dir": 1}},
-    {"id": "toeR2", "parent": "footR", "shape": "sphere", "size": {"r": 0.004}, "color": "@foot", "pos": [0, 0, 0.0021], "curl": {"len": 0.028, "r0": 0.04, "dir": 1}},
-    {"id": "toeL3", "parent": "footL", "shape": "sphere", "size": {"r": 0.0052}, "color": "@foot", "pos": [0, 0, 0.0004], "curl": {"len": 0.024, "r0": 0.04, "dir": -1}},
-    {"id": "toeR3", "parent": "footR", "shape": "sphere", "size": {"r": 0.0052}, "color": "@foot", "pos": [0, 0, -0.0004], "curl": {"len": 0.024, "r0": 0.04, "dir": -1}}
-  ],
-  "_about": "a peregrine falcon on the hunt: long, pointed, narrow wings swept back from the wrist, the stiff unslotted primaries, a longish narrow tail barred dark; slate-blue above, the black hood and the black moustache down the white cheek, below white barred dark; a short hooked bill on the yellow cere, the yellow eye-ring, yellow feet drawn up (2026-11-08, review.py: claws) The claws RE-ROOTED (review.py): each a sheath as wide as the claw where it leaves the toe, sunk in it, the join faired (horn `fair`: grown out of the skin in its paint), darker at the base fading to its own colour at the point -- no pale cut edge where it leaves the fur.",
-  "colors": {
-    "back": "#4e5c6c",
-    "chest": "#ece4d4",
-    "belly": "#d8ccb8",
-    "head": "#222830",
-    "nape": "#2a3038",
-    "crown": "#20262e",
-    "face": "#f0ebe2",
-    "beak": "#3a4048",
-    "cere": "#e8c030",
-    "thigh": "#d0c4b0",
-    "foot": "#e8c030",
-    "talon": "#151210",
-    "eye": "#1a120c",
-    "remex": "#5a6674",
-    "remTip": "#2a3038",
-    "pTip": "#20252c",
-    "cov": "#55657a",
-    "covTip": "#3e4a58",
-    "lining": "#cfc6b8",
-    "bar": "#4a4a50",
-    "tail": "#5a6878",
-    "tailTip": "#2a3038",
-    "edge": "#4a5868",
-    "mous": "#1e232a"
-  },
-  "sculpt": {
-    "_about": "x forward, y up, z left, metres; aloft (the wings' rest is the glide); authored at the eagle's size and scaled 0.47 SHARP PASS 2 (2026-11-08): the pointed parts -- lower, talon, upper (3 in all) -- are the engine's sharp `horn`s (sharp.js), made from the field shapes they replaced by tools/creaturegen/sharp/ (claws.py, teeth.py, spikes.py, antlers.py, bills.py): rooted in the body, tips pointed; RE-RUN those after this species' generator.",
-    "mesh": {"tris": [4000, 1000]},
-    "eyes": {"at": [0.1598, 0.2247, 0.0169], "from": [0.141, 0.2209, 0.0], "r": 0.0059, "iris": "@eye", "pupil": "round", "sink": 0.7, "socket": 1.08, "lid": "@cere"},
-    "shape": [
-      {"id": "chest", "type": "ell", "c": [0.047, 0.1824, 0.0], "r": [0.094, 0.0414, 0.047], "k": 0.0235, "color": "@chest"},
-      {"id": "belly", "type": "ell", "c": [-0.0282, 0.1739, 0.0], "r": [0.094, 0.0399, 0.0399], "k": 0.0235, "color": "@belly"},
-      {"id": "back", "type": "ell", "c": [-0.0094, 0.2044, 0.0], "r": [0.1034, 0.0235, 0.0399], "k": 0.0188, "color": "@back"},
-      {"id": "mantle", "type": "ell", "c": [0.0329, 0.2124, 0.0], "r": [0.1034, 0.0197, 0.0376], "k": 0.0141, "color": "@back"},
-      {"id": "rump", "type": "ell", "c": [-0.094, 0.1903, 0.0], "r": [0.047, 0.0258, 0.0306], "k": 0.0188, "color": "@back"},
-      {"id": "nape", "type": "ell", "bone": "head", "c": [0.1128, 0.2209, 0.0], "r": [0.0352, 0.0258, 0.0273], "k": 0.0141, "kc": 0.0164, "color": "@nape"},
-      {"id": "skull", "type": "ell", "bone": "head", "c": [0.141, 0.22, 0.0], "r": [0.0329, 0.0247, 0.0221], "k": 0.0118, "kc": 0.0047, "color": "@head"},
-      {"id": "crown", "type": "ell", "bone": "head", "c": [0.1316, 0.235, 0.0], "r": [0.0282, 0.0118, 0.0164], "k": 0.007, "kc": 0.0118, "color": "@crown"},
-      {"id": "face", "type": "ell", "bone": "head", "c": [0.1527, 0.2115, 0.0], "r": [0.0211, 0.0164, 0.0188], "k": 0.0094, "kc": 0.0038, "color": "@face"},
-      {"id": "brow", "type": "ell", "bone": "head", "c": [0.1551, 0.2303, 0.0132], "r": [0.0132, 0.0047, 0.0075], "rot": [0, 0, -8], "k": 0.0038, "kc": 0.0019, "color": "@head", "mirror": true},
-      {"id": "shelf", "type": "ell", "bone": "head", "c": [0.1584, 0.2308, 0.016], "r": [0.0103, 0.0031, 0.0056], "rot": [0, 0, -10], "k": 0.0019, "kc": 0.0009, "color": "@head", "mirror": true},
-      {"id": "cere", "type": "ell", "bone": "head", "c": [0.1706, 0.2237, 0.0], "r": [0.008, 0.008, 0.0099], "k": 0.0024, "kc": 0.0005, "color": "@cere"},
-      {"id": "gape", "type": "ell", "bone": "head", "c": [0.1636, 0.2143, 0.0066], "r": [0.0075, 0.0024, 0.0028], "k": 0.0019, "kc": 0.0007, "color": "@cere", "mirror": true},
-      {"id": "upper", "type": "horn", "bone": "head", "pts": [[0.1699, 0.216, 0.0, 0.0085, 1.741], [0.1774, 0.2142, 0.0, 0.007, 1.849], [0.1843, 0.2103, 0.0, 0.0047, 1.874], [0.1884, 0.2038, 0.0, 0.0028, 1.667], [0.1886, 0.198, 0.0, 0.0009, 1.333], [0.1887, 0.197, 0.0, 0.0, 1.333]], "color": "@beak", "up": [0.2336, 0.9723, 0.0], "flat": 1, "keel": 0.06, "sides": 14},
-      {"id": "lower", "type": "horn", "bone": "head", "pts": [[0.1701, 0.2154, 0.0, 0.0056, 1.62], [0.1777, 0.2134, 0.0, 0.0042, 1.75], [0.183, 0.2108, 0.0, 0.0024, 1.617], [0.1849, 0.2086, 0.0, 0.0, 1.617]], "color": "@beak", "up": [-0.2553, -0.9669, -0.0], "flat": 1, "sides": 14},
-      {"id": "mous", "type": "ell", "bone": "head", "c": [0.1551, 0.2068, 0.0169], "r": [0.0056, 0.0141, 0.0056], "rot": [0, 0, -8], "k": 0.0028, "kc": 0.0014, "color": "@mous", "mirror": true},
-      {"id": "hood", "type": "ell", "bone": "head", "c": [0.1339, 0.2279, 0.0], "r": [0.0352, 0.0211, 0.0235], "k": 0.0094, "kc": 0.0047, "color": "@head"},
-      {"id": "throat", "type": "ell", "bone": "head", "c": [0.1269, 0.1974, 0.0], "r": [0.0235, 0.0141, 0.0188], "k": 0.0094, "kc": 0.0047, "color": "@face"},
-      {"id": "bar0", "type": "ell", "c": [0.0564, 0.1621, 0.0211], "r": [0.0056, 0.0075, 0.0141], "k": 0.0038, "color": "@bar", "mirror": true},
-      {"id": "bar1", "type": "ell", "c": [0.0235, 0.164, 0.0211], "r": [0.0056, 0.0075, 0.0141], "k": 0.0038, "color": "@bar", "mirror": true},
-      {"id": "bar2", "type": "ell", "c": [-0.0094, 0.1659, 0.0211], "r": [0.0056, 0.0075, 0.0141], "k": 0.0038, "color": "@bar", "mirror": true},
-      {"id": "bar3", "type": "ell", "c": [-0.0423, 0.1678, 0.0211], "r": [0.0056, 0.0075, 0.0141], "k": 0.0038, "color": "@bar", "mirror": true},
-      {"id": "arm0", "type": "ell", "bone": "wingL", "c": [0.0327, 0.2074, 0.0542], "r": [0.0305, 0.005, 0.0306], "k": 0.0041, "color": "@back", "mirror": true},
-      {"id": "arm1", "type": "ell", "bone": "wingL", "c": [0.0412, 0.2087, 0.0967], "r": [0.0305, 0.0049, 0.0306], "k": 0.0041, "color": "@back", "mirror": true},
-      {"id": "arm2", "type": "ell", "bone": "wingL", "c": [0.0497, 0.21, 0.1392], "r": [0.0305, 0.0047, 0.0306], "k": 0.0041, "color": "@back", "mirror": true},
-      {"id": "arm3", "type": "ell", "bone": "wingL", "c": [0.0583, 0.2113, 0.1818], "r": [0.0305, 0.0046, 0.0306], "k": 0.0041, "color": "@back", "mirror": true},
-      {"id": "hand0", "type": "ell", "bone": "handL", "c": [0.0473, 0.2126, 0.2272], "r": [0.0279, 0.0035, 0.051], "k": 0.0041, "color": "@back", "mirror": true},
-      {"id": "hand1", "type": "ell", "bone": "handL", "c": [0.0139, 0.2148, 0.298], "r": [0.0219, 0.0033, 0.051], "k": 0.0041, "color": "@back", "mirror": true},
-      {"id": "hand2", "type": "ell", "bone": "handL", "c": [-0.0195, 0.2169, 0.3688], "r": [0.0158, 0.0031, 0.051], "k": 0.0041, "color": "@back", "mirror": true},
-      {"id": "under0_0", "type": "ell", "bone": "wingL", "c": [0.0406, 0.2051, 0.0682], "r": [0.0169, 0.0021, 0.0411], "k": 0.0015, "kc": 0.0013, "color": "@lining", "mirror": true},
-      {"id": "under0_1", "type": "ell", "bone": "wingL", "c": [0.0509, 0.2066, 0.1198], "r": [0.0169, 0.0021, 0.0411], "k": 0.0015, "kc": 0.0013, "color": "@lining", "mirror": true},
-      {"id": "under0_2", "type": "ell", "bone": "wingL", "c": [0.0613, 0.2082, 0.1715], "r": [0.0169, 0.0021, 0.0411], "k": 0.0015, "kc": 0.0013, "color": "@lining", "mirror": true},
-      {"id": "under1_0", "type": "ell", "bone": "wingL", "c": [0.0093, 0.2051, 0.0682], "r": [0.0085, 0.0021, 0.0411], "k": 0.0015, "kc": 0.0013, "color": "@bar", "mirror": true},
-      {"id": "under1_1", "type": "ell", "bone": "wingL", "c": [0.0196, 0.2066, 0.1198], "r": [0.0085, 0.0021, 0.0411], "k": 0.0015, "kc": 0.0013, "color": "@bar", "mirror": true},
-      {"id": "under1_2", "type": "ell", "bone": "wingL", "c": [0.03, 0.2082, 0.1715], "r": [0.0085, 0.0021, 0.0411], "k": 0.0015, "kc": 0.0013, "color": "@bar", "mirror": true},
-      {"id": "edge", "type": "tube", "bone": "wingL", "pts": [[0.0547, 0.2071, 0.0423, 0.0051], [0.0857, 0.2117, 0.1974, 0.0025]], "k": 0.003, "color": "@back", "mirror": true},
-      {"id": "edgeH", "type": "tube", "bone": "handL", "pts": [[0.0857, 0.2117, 0.1974, 0.0025], [-0.0271, 0.2179, 0.4042, 0.0015]], "k": 0.0025, "color": "@back", "mirror": true},
-      {"id": "sec", "type": "feathers", "rows": [{"at": [0.0083, 0.2069, 0.0376], "to": [-0.0857, 0.2069, 0.0414], "w": 0.0216, "bone": "wingL"}, {"at": [0.0165, 0.2082, 0.0787], "to": [-0.0867, 0.2082, 0.0849], "w": 0.0216, "bone": "wingL"}, {"at": [0.0247, 0.2094, 0.1198], "to": [-0.0783, 0.2094, 0.1281], "w": 0.0216, "bone": "wingL"}, {"at": [0.0329, 0.2106, 0.161], "to": [-0.0653, 0.2106, 0.1708], "w": 0.0216, "bone": "wingL"}, {"at": [0.0377, 0.2119, 0.2021], "to": [-0.051, 0.2119, 0.2127], "w": 0.0216, "bone": "wingL"}], "n": 9, "outline": "round", "up": [0, 1, 0], "camber": 0.1, "curve": -0.01, "stagger": 0.0007, "seed": 11, "bars": {"n": 7, "dark": 0.65}, "color": "@remex", "tip": "@remTip", "mirror": true},
-      {"id": "prim", "type": "feathers", "rows": [{"at": [0.0413, 0.212, 0.2068], "to": [-0.1083, 0.209, 0.2225], "w": 0.0273, "bone": "handL"}, {"at": [0.0213, 0.2135, 0.2561], "to": [-0.1639, 0.2097, 0.2888], "w": 0.0273, "bone": "handL"}, {"at": [0.0009, 0.215, 0.3055], "to": [-0.2088, 0.2107, 0.3578], "w": 0.0273, "bone": "handL"}, {"at": [-0.0198, 0.2165, 0.3548], "to": [-0.2433, 0.2118, 0.4275], "w": 0.0273, "bone": "handL"}, {"at": [-0.0279, 0.2175, 0.4012], "to": [-0.25, 0.2134, 0.4887], "w": 0.0273, "bone": "handL"}], "n": 10, "outline": "flight", "up": [0, 1, 0], "camber": 0.1, "curve": 0.03, "lift": -0.0009, "stagger": 0.0007, "seed": 12, "bars": {"n": 7, "dark": 0.65}, "color": "@remex", "tip": "@pTip", "mirror": true},
-      {"id": "lesser", "type": "feathers", "rows": [{"at": [0.0493, 0.211, 0.0399], "to": [0.0071, 0.2093, 0.0421], "w": 0.0169, "bone": "wingL"}, {"at": [0.0644, 0.2133, 0.1151], "to": [0.0222, 0.2116, 0.1173], "w": 0.0169, "bone": "wingL"}, {"at": [0.0804, 0.2157, 0.195], "to": [0.0382, 0.214, 0.1972], "w": 0.0169, "bone": "wingL"}], "n": 3, "outline": "round", "up": [0, 1, 0], "camber": 0.12, "curve": -0.02, "lift": 0.0014, "stagger": 0.0005, "seed": 13, "color": "@cov", "tip": "@covTip", "mirror": true},
-      {"id": "greater", "type": "feathers", "rows": [{"at": [0.0324, 0.212, 0.0399], "to": [-0.0285, 0.2096, 0.043], "w": 0.0179, "bone": "wingL"}, {"at": [0.0475, 0.2143, 0.1151], "to": [-0.0135, 0.2119, 0.1182], "w": 0.0179, "bone": "wingL"}, {"at": [0.0635, 0.2167, 0.195], "to": [0.0025, 0.2143, 0.1981], "w": 0.0179, "bone": "wingL"}], "n": 5, "outline": "round", "up": [0, 1, 0], "camber": 0.12, "curve": -0.02, "lift": 0.0007, "stagger": 0.0005, "seed": 14, "color": "@cov", "tip": "@covTip", "mirror": true},
-      {"id": "ulesser", "type": "feathers", "rows": [{"at": [0.0443, 0.2022, 0.0399], "to": [0.0067, 0.2019, 0.0418], "w": 0.016, "bone": "wingL"}, {"at": [0.0544, 0.2037, 0.0905], "to": [0.0168, 0.2034, 0.0924], "w": 0.016, "bone": "wingL"}, {"at": [0.0659, 0.2055, 0.148], "to": [0.0283, 0.2051, 0.1499], "w": 0.016, "bone": "wingL"}, {"at": [0.0753, 0.2069, 0.195], "to": [0.0377, 0.2065, 0.1969], "w": 0.016, "bone": "wingL"}], "n": 6, "outline": "round", "up": [0, -1, 0], "camber": 0.05, "curve": 0, "lift": 0.0011, "stagger": 0.0005, "seed": 17, "bars": {"n": 3, "dark": 0.75}, "color": "@lining", "tip": "@lining", "mirror": true},
-      {"id": "ugreater", "type": "feathers", "rows": [{"at": [0.029, 0.2022, 0.0399], "to": [-0.0273, 0.2017, 0.0428], "w": 0.0179, "bone": "wingL"}, {"at": [0.0392, 0.2037, 0.0905], "to": [-0.0172, 0.2032, 0.0933], "w": 0.0179, "bone": "wingL"}, {"at": [0.0507, 0.2055, 0.148], "to": [-0.0057, 0.2049, 0.1509], "w": 0.0179, "bone": "wingL"}, {"at": [0.0601, 0.2069, 0.195], "to": [0.0037, 0.2063, 0.1979], "w": 0.0179, "bone": "wingL"}], "n": 8, "outline": "round", "up": [0, -1, 0], "camber": 0.05, "curve": 0, "lift": 0.0006, "stagger": 0.0005, "seed": 18, "bars": {"n": 4, "dark": 0.75}, "color": "@lining", "tip": "@lining", "mirror": true},
-      {"id": "pcov", "type": "feathers", "rows": [{"at": [0.06, 0.2159, 0.2021], "to": [0.0039, 0.2142, 0.208], "w": 0.0169, "bone": "handL"}, {"at": [0.0132, 0.2189, 0.3008], "to": [-0.0419, 0.2172, 0.3129], "w": 0.0169, "bone": "handL"}, {"at": [-0.03, 0.2165, 0.3985], "to": [-0.087, 0.2201, 0.4177], "w": 0.0169, "bone": "handL"}], "n": 2, "outline": "round", "up": [0, 1, 0], "camber": 0.12, "lift": 0.0005, "seed": 14, "color": "@cov", "tip": "@covTip", "mirror": true},
-      {"id": "tail", "type": "feathers", "rows": [{"at": [-0.1222, 0.1927, 0.0237], "to": [-0.2652, 0.1927, 0.0515], "w": 0.0197}, {"at": [-0.1222, 0.1927, 0.0118], "to": [-0.2719, 0.1927, 0.0263], "w": 0.0197}, {"at": [-0.1222, 0.1927, 0.0], "to": [-0.2773, 0.1927, 0.0], "w": 0.0197}, {"at": [-0.1222, 0.1927, -0.0118], "to": [-0.2719, 0.1927, -0.0263], "w": 0.0197}, {"at": [-0.1222, 0.1927, -0.0237], "to": [-0.2652, 0.1927, -0.0515], "w": 0.0197}], "n": 7, "outline": "round", "up": [0, 1, 0], "camber": 0.1, "curve": 0.02, "stagger": 0.0007, "seed": 21, "bars": {"n": 7, "dark": 0.6}, "color": "@tail", "tip": "@tailTip"},
-      {"id": "trouser", "type": "ell", "bone": "legL", "c": [-0.0465, 0.1509, 0.025], "r": [0.0341, 0.022, 0.0187], "k": 0.0198, "color": "@thigh", "mirror": true, "tag": "perchleg", "rot": [0, 0, -141.49]},
-      {"id": "cuff", "type": "ell", "bone": "legL", "c": [-0.0574, 0.1374, 0.025], "r": [0.0165, 0.0198, 0.0176], "k": 0.0132, "color": "@thigh", "mirror": true, "tag": "perchleg"},
-      {"id": "tarsus", "type": "tube", "bone": "shinL", "pts": [[-0.0681, 0.1337, 0.025, 0.0065], [-0.0907, 0.1055, 0.025, 0.0052]], "k": 0.0052, "color": "@foot", "mirror": true, "tag": "perchleg"},
-      {"id": "toe0", "type": "tube", "bone": "toeL0", "pts": [[-0.0935, 0.1058, 0.025, 0.005], [-0.0885, 0.0983, 0.025, 0.0047], [-0.085, 0.0901, 0.025, 0.0044], [-0.0833, 0.0812, 0.025, 0.0041], [-0.0834, 0.0722, 0.025, 0.0037]], "k": 0.003, "color": "@foot", "mirror": true, "tag": "perchleg"},
-      {"id": "claw0", "type": "tube", "bone": "toeL0", "pts": [[-0.0834, 0.0722, 0.025, 0.0039], [-0.0845, 0.0681, 0.025, 0.0028], [-0.0869, 0.0645, 0.025, 0.0016], [-0.0902, 0.0617, 0.025, 0.0007]], "k": 0.001, "color": "@talon", "mirror": true, "tag": "perchleg", "kc": 0.0005},
-      {"id": "toe1", "type": "tube", "bone": "toeL1", "pts": [[-0.0935, 0.1058, 0.0272, 0.005], [-0.0896, 0.1001, 0.0301, 0.0047], [-0.0867, 0.0937, 0.0329, 0.0044], [-0.085, 0.0869, 0.0357, 0.0041], [-0.0844, 0.0798, 0.0385, 0.0037]], "k": 0.003, "color": "@foot", "mirror": true, "tag": "perchleg"},
-      {"id": "claw1", "type": "tube", "bone": "toeL1", "pts": [[-0.0844, 0.0798, 0.0385, 0.0039], [-0.0851, 0.0757, 0.0401, 0.0028], [-0.0871, 0.0719, 0.0417, 0.0016], [-0.09, 0.0687, 0.0434, 0.0007]], "k": 0.001, "color": "@talon", "mirror": true, "tag": "perchleg", "kc": 0.0005},
-      {"id": "toe2", "type": "tube", "bone": "toeL2", "pts": [[-0.0935, 0.1058, 0.0229, 0.005], [-0.0897, 0.1004, 0.0206, 0.0047], [-0.0869, 0.0945, 0.0182, 0.0044], [-0.085, 0.0881, 0.0158, 0.0041], [-0.0842, 0.0814, 0.0134, 0.0037]], "k": 0.003, "color": "@foot", "mirror": true, "tag": "perchleg"},
-      {"id": "claw2", "type": "tube", "bone": "toeL2", "pts": [[-0.0842, 0.0814, 0.0134, 0.0039], [-0.0847, 0.0773, 0.0119, 0.0028], [-0.0865, 0.0734, 0.0104, 0.0016], [-0.0893, 0.0701, 0.0089, 0.0007]], "k": 0.001, "color": "@talon", "mirror": true, "tag": "perchleg", "kc": 0.0005},
-      {"id": "toe3", "type": "tube", "bone": "toeL3", "pts": [[-0.0925, 0.1066, 0.0254, 0.0065], [-0.0966, 0.111, 0.025, 0.0061], [-0.1013, 0.1147, 0.0246, 0.0057], [-0.1064, 0.1178, 0.0242, 0.0053], [-0.1119, 0.1202, 0.0237, 0.0049]], "k": 0.0039, "color": "@foot", "mirror": true, "tag": "perchleg"},
-      {"id": "claw3", "type": "tube", "bone": "toeL3", "pts": [[-0.1119, 0.1202, 0.0237, 0.0051], [-0.1174, 0.1211, 0.0234, 0.0036], [-0.1229, 0.12, 0.023, 0.0021], [-0.1276, 0.1169, 0.0226, 0.0007]], "k": 0.0013, "color": "@talon", "mirror": true, "tag": "perchleg", "kc": 0.0007}
-    ]
-  },
-  "coats": [
-    {
-      "name": "peregrine falcon"
-    },
-    {
-      "name": "kestrel",
-      "scale": 0.74,
-      "back": "#b4643a",
-      "cov": "#b4643a",
-      "covTip": "#7e4226",
-      "edge": "#b4643a",
-      "head": "#7e8898",
-      "nape": "#7e8898",
-      "crown": "#7a8494",
-      "face": "#ece2d2",
-      "mous": "#4a4a50",
-      "chest": "#ecd4aa",
-      "belly": "#e2c69c",
-      "thigh": "#e2c69c",
-      "bar": "#6a3e26",
-      "tail": "#7e8898",
-      "tailTip": "#1e1e22",
-      "remex": "#3e302a",
-      "remTip": "#1e1a18",
-      "pTip": "#1a1614",
-      "lining": "#efe4d6"
-    }
-  ]
+ "name":"falcon",
+ "kind":"parts",
+ "flags":{"fly":{"alt":[25,200],"speed":[6,14],"hz":0.9},"active":"day","print":"bird"},
+ "parts":[
+{"id":"body","parent":null,"shape":"capsule","size":{"r":0.047,"len":0.1692},"geomRot":[0,0,90],"pos":[0.0,0.188,0.0],"color":"@back"},
+{
+"each":"id parent shape size pos color rot",
+"rows":[
+["head","body","sphere",{"r":0.0446},[0.1363,0.0329,0.0],"@head"],
+["beak","head","cone",{"r":0.0141,"h":0.0399},[0.0423,-0.0047,0.0],"@beak",[0,0,-105]]
+]
+},
+{
+"both":[
+{"id":"eyeL","parent":"head","shape":"capsule","size":{"r":0.0094,"r2":0.0094,"len":0.0174},"pos":[0.0369,0.016,0.0194],"rot":[90,0,39.8056],"pivot":[0.0,0.0087,0.0],"color":"#4c3a0b","edge":0,"dot":{"iris":"#d9a520","pupil":"round","round":true,"role":"eye"}}
+],
+"but":{"0":{"pos":[0.0258,0.016,-0.0328],"rot":[90,0,-39.8056]}}
+},
+{"id":"tail","parent":"body","shape":"tri","size":{"a":[-0.0564,0.0,0.0658],"b":[-0.0564,0.0,-0.0658],"c":[-0.2726,0.0094,0.0],"r":0.0103},"pos":[0.0,0.0,0.0],"color":"@tail"},
+{
+"both":[
+{
+"color":"@back",
+"each":"id parent shape size anim pos fold",
+"rows":[
+["wingL","body","tri",{"a":[0.1128,0.0235,0.0282],"b":[-0.141,0.0235,0.0564],"c":[-0.0188,0.0235,0.3384],"r":0.0118},{"axis":"x","deg":34,"speed":0.9,"phase":0,"wing":true},[0.0141,0.0188,0.0329]],
+["wristL","wingL","sphere",{"r":0.0047},{"axis":"y","deg":-28,"speed":0.9,"phase":-1.891,"flick":1,"wing":true},[0.0,0.0049,0.1645],[0,0,0]],
+["handL","wristL","",{"r":0.0047},{"axis":"x","deg":22,"speed":0.9,"phase":-0.8,"wing":true},[0.0,0.0,0.0],[0,0,0]]
+]
+}
+]
+},
+{
+"both":[
+{
+"shape":"sphere",
+"each":"id parent size color pos tuck perchPitch",
+"rows":[
+["legL","body",{"r":0.011},"@thigh",[-0.025,-0.02,0.025],-29.4],
+["shinL","legL",{"r":0.0065},"@foot",[-0.0431,-0.0343,0],-12.9],
+["footL","shinL",{"r":0.005},"",[-0.0289,-0.0309,0],42.3,50]
+]
+}
+]
+},
+{
+"shape":"sphere",
+"size":{"r":0.004},
+"color":"@foot",
+"each":"id parent curl",
+"columns":{"pos":{"packed":"#2P#&|%#&&#&L","row":3,"per":10000,"back":3}},
+"rows":[
+["toeL0","footL",{"len":0.036,"r0":0.04,"dir":1}],
+["toeR0","footR",{"len":0.036,"r0":0.04,"dir":1}],
+["toeL1","footL",{"len":0.03,"r0":0.04,"dir":1}],
+["toeR1","footR",{"len":0.03,"r0":0.04,"dir":1}],
+["toeL2","footL",{"len":0.028,"r0":0.04,"dir":1}],
+["toeR2","footR",{"len":0.028,"r0":0.04,"dir":1}]
+]
+},
+{
+"shape":"sphere",
+"size":{"r":0.0052},
+"color":"@foot",
+"curl":{"len":0.024,"r0":0.04,"dir":-1},
+"each":"id parent pos",
+"rows":[["toeL3","footL",[0,0,0.0004]],["toeR3","footR",[0,0,-0.0004]]]
+}
+],
+ "_about":"a peregrine falcon on the hunt: long, pointed, narrow wings swept back from the wrist, the stiff unslotted primaries, a longish narrow tail barred dark; slate-blue above, the black hood and the black moustache down the white cheek, below white barred dark; a short hooked bill on the yellow cere, the yellow eye-ring, yellow feet drawn up (2026-11-08, review.py: claws) The claws RE-ROOTED (review.py): each a sheath as wide as the claw where it leaves the toe, sunk in it, the join faired (horn `fair`: grown out of the skin in its paint), darker at the base fading to its own colour at the point -- no pale cut edge where it leaves the fur.",
+ "colors":{
+"back":"#4e5c6c",
+"chest":"#ece4d4",
+"belly":"#d8ccb8",
+"head":"#222830",
+"nape":"#2a3038",
+"crown":"#20262e",
+"face":"#f0ebe2",
+"beak":"#3a4048",
+"cere":"#e8c030",
+"thigh":"#d0c4b0",
+"foot":"#e8c030",
+"talon":"#151210",
+"eye":"#1a120c",
+"remex":"#5a6674",
+"remTip":"#2a3038",
+"pTip":"#20252c",
+"cov":"#55657a",
+"covTip":"#3e4a58",
+"lining":"#cfc6b8",
+"bar":"#4a4a50",
+"tail":"#5a6878",
+"tailTip":"#2a3038",
+"edge":"#4a5868",
+"mous":"#1e232a"
+},
+ "sculpt":{
+"_about":"x forward, y up, z left, metres; aloft (the wings' rest is the glide); authored at the eagle's size and scaled 0.47 SHARP PASS 2 (2026-11-08): the pointed parts -- lower, talon, upper (3 in all) -- are the engine's sharp `horn`s (sharp.js), made from the field shapes they replaced by tools/creaturegen/sharp/ (claws.py, teeth.py, spikes.py, antlers.py, bills.py): rooted in the body, tips pointed; RE-RUN those after this species' generator.",
+"mesh":{"tris":[4000,1000]},
+"eyes":{"at":[0.1598,0.2247,0.0169],"from":[0.141,0.2209,0.0],"r":0.0059,"iris":"@eye","pupil":"round","sink":0.7,"socket":1.08,"lid":"@cere"},
+"shape":[
+{
+"type":"ell",
+"each":"id k color",
+"columns":{
+"c":{"packed":"z8Tv%##dEt'##b,k1##v6k'##c]%v-##","row":3,"per":10000,"back":0},
+"r":{"packed":"uMd6z8##AW'Y(^+#&p%Q%S=r&U'","row":3,"per":10000,"back":0}
+},
+"rows":[["chest",0.0235,"@chest"],["belly",0.0235,"@belly"],["back",0.0188,"@back"],["mantle",0.0141,""],["rump",0.0188,""]]
+},
+{
+"bone":"head",
+"each":"id type color c= r= kc k rot mirror pts|5|10000|0 up flat sides op keel",
+"columns":{
+"c":{"packed":"WV%YY&##j05##>g1##n([5##j&l,V+e)W'U+y*h+i+d-c-h+U'j1##","row":3,"per":10000,"back":0},
+"r":{"packed":"o3g/W0Q%9_&r5Y5o2V&j&c'q&+`'W&*Js'n,}'Y2NS*V(v)+","row":3,"per":10000,"back":2}
+},
+"rows":[
+["nape","ell","@nape",0,0,0.0164,0.0141],
+["skull","","@head",0,0,0.0047,0.0118],
+["crown","","@crown",0,0,0.0059,null,null,null,null,null,null,null,"paint"],
+["face","","@face",0,0,0.0038,0.0094],
+["shelf","","@head",0,0,0.0009,0.0019,[0,0,-10],true],
+["cere","","@cere",0,0,0.0005,0.0024],
+["upper","horn","@beak",null,null,null,null,null,null,"ip%QW&##u'uY5a'G##AQT%T'r%##Q%V/w%y&##I~R&(k&##Ie_'&7##5##",[0.2336,0.9723,0.0],1,14,null,0.06],
+["lower","","",null,null,null,null,null,null,"mp%sV&##h&QQ4c'K##?u^%b&W%##GU`%JO##S%##",[-0.2553,-0.9669,-0.0],1,14],
+["mous","ell","@mous",0,0,0.0014,0.0028,[0,0,-8],true],
+["hood","","@head",0,0,0.0047,0.0094],
+["throat","","@face",0,0,0.0047,0.0094]
+]
+},
+{
+"type":"ell",
+"r":[0.0056,0.0075,0.0141],
+"color":"@bar",
+"mirror":true,
+"op":"paint",
+"kc":0.0028,
+"each":"id",
+"columns":{"c":{"packed":"s=wf%S0mL_e%c,=6t%Ge'.","row":3,"per":10000,"back":1}},
+"rows":[["bar0"],["+"],["+"],["+"]]
+},
+{
+"type":"ell",
+"k":0.0041,
+"color":"@back",
+"mirror":true,
+"each":"id bone",
+"columns":{
+"c":{"packed":"j2YS&U<s.lR&Y)#(&##&q,##]%|-6_/##%##","row":3,"per":10000,"back":1},
+"r":{"packed":"k1[&m1##%#&'#&%##W%9T-o&'##q&'##","row":3,"per":10000,"back":0}
+},
+"rows":[["arm0","wingL"],["+",""],["+",""],["+",""],["hand0","handL"],["+",""],["+",""]]
+},
+{
+"type":"ell",
+"bone":"wingL",
+"k":0.0015,
+"kc":0.0013,
+"mirror":true,
+"each":"color id",
+"columns":{"r":{"packed":"i+N^6#.r'#2","row":3,"per":10000,"back":0},"c":{"packed":"S6XR&`Bl(B|:n(D~:WMiS&Zq%#.","row":3,"per":10000,"back":3}},
+"rows":[["@lining","under0_0"],["","+"],["","+"],["@bar","under1_0"],["","+"],["","+"]]
+},
+{
+"type":"tube",
+"color":"@back",
+"mirror":true,
+"each":"id bone pts|4|10000|0 k",
+"rows":[["edge","wingL","`<SS&v6^&u1S&|i%W%",0.003],["edgeH","handL","UJUU&s|%V%VV%t&{R&7",0.0025]]
+},
+{"id":"sec","type":"feathers","rows":[{"w":0.0216,"bone":"wingL","each":"","columns":{"at":{"packed":"q'}R&r4%bR&k%##%#(&h%&%","row":3,"per":10000,"back":1},"to":{"packed":"TJ}R&d6oIbR&NY(%)S&##->&3","row":3,"per":10000,"back":1}},"rows":[[],[],[],[],[]]}],"n":9,"outline":"round","up":[0,1,0],"camber":0.1,"curve":-0.01,"stagger":0.0007,"seed":11,"bars":{"n":7,"dark":0.65},"color":"@remex","tip":"@remTip","mirror":true},
+{"id":"prim","type":"feathers","rows":[{"w":0.0273,"bone":"handL","each":"","columns":{"at":{"packed":"b6[U&{R&y,B{9S-B}9Y-B{9l'8n8","row":3,"per":10000,"back":0},"to":{"packed":"VT%zS&zY&q<2gA|78pB`3:~B}&DZ?","row":3,"per":10000,"back":0}},"rows":[[],[],[],[],[]]}],"n":10,"outline":"flight","up":[0,1,0],"camber":0.1,"curve":0.03,"lift":-0.0009,"stagger":0.0007,"seed":12,"bars":{"n":7,"dark":0.65},"color":"@remex","tip":"@pTip","mirror":true},
+{"id":"lesser","type":"feathers","rows":[{"w":0.0169,"bone":"wingL","each":"at","columns":{"to":{"packed":"X'RT&r6k'~R&r26&U&","row":3,"per":10000,"back":1}},"rows":[[[0.0493,0.211,0.0399]],[[0.0644,0.2133,0.1151]],[[0.0804,0.2157,0.195]]]}],"n":3,"outline":"round","up":[0,1,0],"camber":0.12,"curve":-0.02,"lift":0.0014,"stagger":0.0005,"seed":13,"color":"@cov","tip":"@covTip","mirror":true},
+{"id":"greater","type":"feathers","rows":[{"w":0.0179,"bone":"wingL","each":"at","columns":{"to":{"packed":"o0XT&V7a7VS&`28&U&","row":3,"per":10000,"back":1}},"rows":[[[0.0324,0.212,0.0399]],[[0.0475,0.2143,0.1151]],[[0.0635,0.2167,0.195]]]}],"n":5,"outline":"round","up":[0,1,0],"camber":0.12,"curve":-0.02,"lift":0.0007,"stagger":0.0005,"seed":14,"color":"@cov","tip":"@covTip","mirror":true},
+{"id":"ulesser","type":"feathers","rows":[{"w":0.016,"bone":"wingL","each":"","columns":{"at":{"packed":"q7y~%s5h(Bh:V)Hk=Y(@z8","row":3,"per":10000,"back":0},"to":{"packed":"~&s~%l6h(Bh:V)Fk=Y(@z8","row":3,"per":10000,"back":0}},"rows":[[],[],[],[]]}],"n":6,"outline":"round","up":[0,-1,0],"camber":0.05,"curve":0,"lift":0.0011,"stagger":0.0005,"seed":17,"bars":{"n":3,"dark":0.75},"color":"@lining","tip":"@lining","mirror":true},
+{"id":"ugreater","type":"feathers","rows":[{"w":0.0179,"bone":"wingL","each":"","columns":{"at":{"packed":"z0y~%s5j(Bh:V)Hk=Y(@z8","row":3,"per":10000,"back":0},"to":{"packed":"V0o~%R7h(Bf:V)Fm=Y(@z8","row":3,"per":10000,"back":0}},"rows":[[],[],[],[]]}],"n":8,"outline":"round","up":[0,-1,0],"camber":0.05,"curve":0,"lift":0.0006,"stagger":0.0005,"seed":18,"bars":{"n":4,"dark":0.75},"color":"@lining","tip":"@lining","mirror":true},
+{"id":"pcov","type":"feathers","rows":[{"w":0.0169,"bone":"handL","each":"at","columns":{"to":{"packed":"s%ZV&fS&T:xT&vQ%2%%","row":3,"per":10000,"back":1}},"rows":[[[0.06,0.2159,0.2021]],[[0.0132,0.2189,0.3008]],[[-0.03,0.2165,0.3985]]]}],"n":2,"outline":"round","up":[0,1,0],"camber":0.12,"lift":0.0005,"seed":14,"color":"@cov","tip":"@covTip","mirror":true},
+{"id":"tail","type":"feathers","rows":[{"w":0.0197,"each":"","columns":{"at":{"packed":"_Z%oz%j.`Z%nz%v3#&&#,%","row":3,"per":10000,"back":1},"to":{"packed":"xm&oz%z:zj&nz%TF>##9v(#&>##:","row":3,"per":10000,"back":1}},"rows":[[],[],[],[],[]]}],"n":7,"outline":"round","up":[0,1,0],"camber":0.1,"curve":0.02,"stagger":0.0007,"seed":21,"bars":{"n":7,"dark":0.6},"color":"@tail","tip":"@tailTip"},
+{
+"mirror":true,
+"tag":"perchleg",
+"each":"id type bone k color pts|4|10000|0 kc c r rot",
+"rows":[
+["trouser","ell","legL",0.0198,"@thigh",null,null,[-0.0465,0.1509,0.025],[0.0341,0.022,0.0187],[0,0,-141.49]],
+["cuff","","",0.0132,"",null,null,[-0.0574,0.1374,0.025],[0.0165,0.0198,0.0176]],
+["tarsus","tube","shinL",0.0052,"@foot","]Be`%V/z&R.i0##="],
+["toe0","","toeL0",0.003,"","jMRS%V/[&[&`'##)k%n'##)F|'##)%~'##+"],
+["claw0","","",0.001,"@talon","SIUDV/s%9v%##9S%l%##;f%[%##5",0.0005],
+["toe1","","+",0.003,"@foot","jMRS%U0[&s%i&_%)_%w&]%)FQ']%)0W']%+"],
+["claw1","","",0.001,"@talon","hIgGV5s%1v%D9Kp%D;^%d%F5",0.0005],
+["toe2","","+",0.003,"@foot","jMRS%Y.[&q%c&Q%)]%m&S%)Jw&S%)4}&S%+"],
+["claw2","","",0.001,"@talon","dIYH})s%-v%A9Gr%A;[%f%A5",0.0005],
+["toe3","","+",0.0039,"@foot","UMcS%_/z&v%}%++T&o%++]&c%++e&T%-+"],
+["claw3","","",0.0013,"@talon","rU%eY%j.^&e&6)Ae&9+AT&b%+?",0.0007]
+]
+}
+]
+},
+ "coats":[
+{
+"each":"name scale back cov covTip edge head nape crown face mous chest belly thigh bar tail tailTip remex remTip pTip lining",
+"rows":[
+["peregrine falcon"],
+["kestrel",0.74,"#b4643a","#b4643a","#7e4226","#b4643a","#7e8898","#7e8898","#7a8494","#ece2d2","#4a4a50","#ecd4aa","#e2c69c","#e2c69c","#6a3e26","#7e8898","#1e1e22","#3e302a","#1e1a18","#1a1614","#efe4d6"]
+]
+}
+]
 }

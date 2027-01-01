@@ -1,0 +1,45 @@
+{
+ "name": "Sherwani",
+ "kind": "garment",
+ "type": "coat",
+ "period": "India",
+ "layer": 4,
+ "_about": "the sherwani: a long close coat of brocade buttoned to a band collar, for weddings (South Asia)",
+ "wear": 0,
+ "fabrics": {
+  "main": {
+   "pattern": "fabrics/brocade",
+   "palette": "damask-red"
+  },
+  "collar": {
+   "pattern": "fabrics/brocade",
+   "palette": "damask-red"
+  },
+  "trim": {
+   "pattern": "fabrics/plain",
+   "palette": "gold-braid"
+  }
+ },
+ "params": {
+  "neckline": "high",
+  "collar": "band",
+  "lapels": "none",
+  "fit": "close",
+  "length": "knee"
+ },
+ "use": [
+  {
+   "use": "clothes/components/coat",
+   "pass": true
+  },
+  {
+   "use": "clothes/components/strip",
+   "params": {
+    "from": "collar",
+    "to": "waist + 0.05",
+    "centre": 0,
+    "span": 5
+   }
+  }
+ ]
+}

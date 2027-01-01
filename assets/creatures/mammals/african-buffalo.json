@@ -1,212 +1,210 @@
 {
-  "headForm": "cattle",
-  "name": "african-buffalo",
-  "graze": 1.0,
-  "rest": 0.8,
-  "beg": 8,
-  "kind": "mammal",
-  "headScale": 0.75,
-  "headTurn": 10,
-  "pupil": "bar",
-  "rear": [-0.4489, 1.0673, 0.0, 0.5985, 0.4987, 0.399],
-  "front": [0.4189, 1.0873, 0.0, 0.5985, 0.4987, 0.399],
-  "neck": [0.9277, 1.2369, 0.0, 1.1172, 1.2169, 0.0, 0.2992, 0.2394],
-  "head": [1.2568, 1.2469, 0.0, 0.2793],
-  "muzzle": [1.2768, 1.2269, 0.0, 1.6159, 1.0873, 0.0, 0.2195, 0.1547],
-  "ears": [1.2369, 1.3666, 0.2095, 1.2169, 1.3865, 0.4987, 0.0698, 0.0399],
-  "eyes": [1.3965, 1.3865, 0.2294, 0.0299],
-  "legs": {
-    "front": [0.6384, 1.0174, 0.3192, 0.3192],
-    "hind": [-0.7581, 0.7182, 0.3192, 0.3391],
-    "radii": [0.1396, 0.0948, 0.0718],
-    "foot": [0.0997, 0.0549, 0.0898],
-    "thigh": 1.5
-  },
-  "tail": {
-    "path": [
-      [-0.93, 1.5],
-      [-1.11, 1.46],
-      [-1.02, 1.0],
-      [-0.915, 0.5]
-    ],
-    "r1": 0.0459,
-    "r2": 0.025,
-    "tuft": 0.0,
-    "sway": 10,
-    "speed": 0.6
-  },
-  "c": {
-    "body": "#1e1c1b",
-    "muzzle": "#262322",
-    "ear": "#1e1c1b",
-    "leg": "#1c1a19",
-    "foot": "#121110",
-    "tail": "#1c1a19",
-    "eye": "#1e1612",
-    "head": "#1c1a19",
-    "nose": "#121110",
-    "earIn": "#3a3432",
-    "fore": "#201e1c",
-    "tuft": "#121110",
-    "belly": "#2a2726",
-    "chevron": "#d8d4cc",
-    "hornc": "#2e2a26",
-    "hornTip": "#141210"
-  },
-  "coats": [
-    {
-      "name": "black"
-    },
-    {
-      "name": "black"
-    },
-    {
-      "name": "grey (thin-coated old bull)",
-      "body": "#363433",
-      "fore": "#383634",
-      "head": "#2c2a29",
-      "belly": "#3e3c3a"
-    },
-    {
-      "name": "mud-caked",
-      "body": "#4a3e32",
-      "fore": "#4e4234",
-      "leg": "#3e342a",
-      "belly": "#54483a"
-    }
-  ],
-  "print": "cloven",
-  "sculpt": {
-    "_about": "THE OX (2026-11-05): a draught ox -- the cattle body plan heavier: a deep barrel on a straight back, a muscled hump of shoulder over the withers, the hip bones and pins under the hide, a deep dewlap swinging from the throat to the brisket; a broad flat forehead under the poll, a long face to a broad wet muzzle (pale), big jaws, ears straight out under the long horns; stout legs to the dewclaws and two broad toes; the horns and the tufted tail kept (2026-11-08) The HORNS are the engine's sharp `horn` (sharp.js; tools/creaturegen/sharp/horns.py merged the field part and its slender detail tip into one centreline): smooth, sunk in the skull, a true point. (2026-11-08, ears2.py) The EARS (ears2.py): broad LEAVES held out sideways (sharp.js `fin`), the hollow forward and down; the roots faired. (2026-11-08, tools/creaturegen/sweep/tails.py) The TAIL is one `sweep` (sculpt.js) along its bones, not a chain of cones blended one into the next: no beads, its thin end exact rings.",
-    "keep": [],
-    "mesh": {
-      "tris": [6500, 2000],
-      "focus": {
-        "head": 4,
-        "tail": 4
-      }
-    },
-    "shape": [
-      {"id": "barrel", "type": "ell", "c": [-0.085, 1.1473, 0.0], "r": [0.7011, 0.3717, 0.4536], "k": 0.1062, "color": "@body"},
-      {"id": "chest", "type": "ell", "c": [0.3825, 1.1579, 0.0], "r": [0.3901, 0.4131, 0.4059], "k": 0.1062, "color": "@fore"},
-      {"id": "brisket", "type": "ell", "c": [0.6374, 0.9136, 0.0], "r": [0.1753, 0.1636, 0.1996], "k": 0.085, "color": "@fore"},
-      {"id": "withers", "type": "ell", "c": [0.3825, 1.4554, 0.0], "r": [0.3187, 0.1062, 0.1555], "rot": [0, 0, -6], "k": 0.085, "color": "@fore"},
-      {"id": "hump", "type": "ell", "c": [0.4037, 1.5191, 0.0], "r": [0.342, 0.0969, 0.247], "rot": [0, 0, -8], "k": 0.1593, "color": "@fore"},
-      {"id": "back", "type": "ell", "c": [-0.1912, 1.4342, 0.0], "r": [0.5842, 0.1062, 0.337], "k": 0.1593, "color": "@body"},
-      {"id": "hook", "type": "ell", "c": [-0.5524, 1.4128, 0.298], "r": [0.0956, 0.0531, 0.0713], "k": 0.1275, "color": "@body", "mirror": true},
-      {"id": "rump", "type": "ell", "c": [-0.7648, 1.381, 0.0], "r": [0.2869, 0.1593, 0.324], "k": 0.1488, "color": "@body"},
-      {"id": "pin", "type": "ell", "c": [-0.988, 1.3491, 0.1166], "r": [0.0744, 0.0744, 0.0649], "k": 0.0531, "color": "@body", "mirror": true},
-      {"id": "tailhead", "type": "ell", "c": [-0.9774, 1.4766, 0.0], "r": [0.1062, 0.0637, 0.0907], "k": 0.0531, "color": "@body"},
-      {"id": "quarter", "type": "ell", "c": [-0.8074, 1.0836, 0.2074], "r": [0.2125, 0.3187, 0.1684], "rot": [0, 0, -12], "k": 0.1275, "color": "@body", "mirror": true},
-      {"id": "belly", "type": "ell", "c": [-0.1275, 0.9561, 0.0], "r": [0.5524, 0.1807, 0.4277], "k": 0.1062, "color": "@belly"},
-      {"id": "scapula", "type": "ell", "c": [0.51, 1.2748, 0.2851], "r": [0.1062, 0.255, 0.1036], "rot": [0, 0, 24], "k": 0.0744, "color": "@fore", "mirror": true},
-      {"id": "neckBase", "type": "ell", "c": [0.7011, 1.2216, 0.0], "r": [0.3505, 0.4569, 0.4098], "rot": [0, 0, -8], "k": 0.1275, "color": "@fore"},
-      {"id": "neck", "type": "ell", "bone": "neck", "c": [0.988, 1.2323, 0.0], "r": [0.3093, 0.3421, 0.3172], "rot": [0, 0, -14], "k": 0.1062, "color": "@fore"},
-      {"id": "crest", "type": "ell", "bone": "neck", "c": [0.8499, 1.4448, 0.0], "r": [0.3909, 0.1222, 0.2235], "rot": [0, 0, -20], "k": 0.1062, "color": "@fore"},
-      {"id": "dewlap", "type": "ell", "bone": "neck", "c": [0.9349, 1.064, 0.0], "r": [0.255, 0.0765, 0.0478], "rot": [0, 0, 24], "k": 0.0956, "color": "@fore"},
-      {"id": "dewlap2", "type": "ell", "c": [0.6799, 0.8711, 0.0], "r": [0.1446, 0.0765, 0.0622], "rot": [0, 0, 18], "k": 0.0956, "color": "@fore"},
-      {"id": "poll", "type": "ell", "bone": "head", "c": [1.232, 1.3724, 0.0], "r": [0.0755, 0.0755, 0.1783], "rot": [0, 0, -52.55], "k": 0.0425, "color": "@head"},
-      {"id": "forehead", "type": "ell", "bone": "head", "c": [1.3361, 1.2779, 0.0], "r": [0.1635, 0.0693, 0.1585], "rot": [0, 0, -52.55], "k": 0.0425, "color": "@head"},
-      {"id": "jaw", "type": "ell", "bone": "head", "c": [1.2721, 1.1337, 0.0693], "r": [0.176, 0.1258, 0.0565], "rot": [0, 0, -57.55], "k": 0.0478, "color": "@head", "mirror": true},
-      {"id": "face", "type": "cone", "bone": "head", "a": [1.3237, 1.2526, 0.0], "b": [1.5, 0.9914, 0.0], "ra": 0.1258, "rb": 0.107, "k": 0.0478, "color": "@head"},
-      {"id": "muzzle", "type": "ell", "bone": "head", "c": [1.5129, 0.9538, 0.0], "r": [0.0818, 0.107, 0.1258], "rot": [0, 0, -52.55], "k": 0.0372, "color": "@muzzle"},
-      {"id": "nose", "type": "ell", "bone": "head", "c": [1.5731, 0.9167, 0.0], "r": [0.0177, 0.0755, 0.1132], "rot": [0, 0, -52.55], "k": 0.0127, "kc": 0.004, "color": "@nose", "wet": 0.3},
-      {"id": "lip", "type": "ell", "bone": "head", "c": [1.4304, 0.9064, 0.0], "r": [0.063, 0.0377, 0.0755], "rot": [0, 0, -52.55], "k": 0.0318, "color": "@muzzle"},
-      {"id": "nostril", "type": "ell", "bone": "head", "c": [1.5837, 0.913, 0.063], "r": [0.0125, 0.0252, 0.0158], "rot": [0, 0, -82.55], "k": 0.0064, "op": "sub", "mirror": true, "color": "@nose"},
-      {"id": "ear", "type": "fin", "bone": "earL", "root": [[1.2346, 1.323, 0.1013], [1.2498, 1.3471, 0.1352]], "edge": [[1.2242, 1.3023, 0.0885], [1.2091, 1.2365, 0.1375], [1.1982, 1.2086, 0.1613], [1.1908, 1.1877, 0.1862], [1.1866, 1.173, 0.2135], [1.1848, 1.1632, 0.2425], [1.1852, 1.1579, 0.273], [1.1882, 1.1572, 0.3058], [1.1939, 1.1622, 0.3415], [1.2071, 1.1811, 0.3853], [1.2273, 1.2252, 0.3813], [1.2404, 1.2559, 0.3683], [1.2509, 1.2815, 0.3514], [1.259, 1.3031, 0.3311], [1.2651, 1.321, 0.3073], [1.2691, 1.3353, 0.28], [1.2704, 1.3447, 0.2475], [1.2689, 1.3494, 0.209], [1.2559, 1.3539, 0.1456]], "corners": [9], "thick": 0.0109, "slope": 0.3, "face": [0.8814, -0.4362, 0.1813], "cup": 0.55, "color": "@ear", "inner": "@earIn", "innerRim": 0.0132, "mirror": true, "fair": {"r": 0.0241, "sink": 3}},
-      {"id": "arm", "type": "ell", "bone": "legFLu", "c": [0.5853, 0.7437, 0.2476], "r": [0.1859, 0.1859, 0.162], "rot": [0, 0, -15], "k": 0.0744, "color": "@body", "mirror": true},
-      {"id": "forearm", "type": "cone", "bone": "legFLl", "a": [0.6171, 0.6799, 0.2913], "b": [0.6384, 0.4109, 0.2913], "ra": 0.113, "rb": 0.0691, "k": 0.0425, "color": "@body", "mirror": true},
-      {"id": "knee", "type": "ell", "bone": "legFLl", "c": [0.6416, 0.3684, 0.2913], "r": [0.0691, 0.0731, 0.081], "k": 0.0265, "color": "@leg", "mirror": true},
-      {"id": "cannon", "type": "cone", "bone": "legFLl", "a": [0.6384, 0.3471, 0.2913], "b": [0.6427, 0.1594, 0.2913], "ra": 0.0598, "rb": 0.0558, "k": 0.0213, "color": "@leg", "mirror": true},
-      {"id": "fetlock", "type": "ell", "bone": "legFLl", "c": [0.6341, 0.1434, 0.2913], "r": [0.0731, 0.0664, 0.081], "k": 0.0213, "color": "@leg", "mirror": true},
-      {"id": "dewclaw", "type": "sphere", "bone": "legFLl", "c": [0.5853, 0.1169, 0.2913], "r": 0.0181, "k": 0.0064, "kc": 0.002, "color": "@foot", "mirror": true},
-      {"id": "pastern", "type": "cone", "bone": "legFLl", "a": [0.6384, 0.1328, 0.2913], "b": [0.6618, 0.0744, 0.2913], "ra": 0.0598, "rb": 0.0611, "k": 0.016, "color": "@leg", "mirror": true},
-      {"id": "toeo", "type": "ell", "bone": "footFL", "c": [0.6809, 0.0361, 0.3245], "r": [0.0654, 0.0361, 0.0318], "rot": [0, 0, -15], "k": 0.0053, "kc": 0.002, "color": "@foot", "mirror": true},
-      {"id": "htoeo", "type": "ell", "bone": "footHL", "c": [-0.7156, 0.0361, 0.2547], "r": [0.0641, 0.0351, 0.0318], "rot": [0, 0, -15], "k": 0.0053, "kc": 0.002, "color": "@foot", "mirror": true},
-      {"id": "toei", "type": "ell", "bone": "footFL", "c": [0.6809, 0.0361, 0.258], "r": [0.0654, 0.0361, 0.0318], "rot": [0, 0, -15], "k": 0.0053, "kc": 0.002, "color": "@foot", "mirror": true},
-      {"id": "htoei", "type": "ell", "bone": "footHL", "c": [-0.7156, 0.0361, 0.1882], "r": [0.0641, 0.0351, 0.0318], "rot": [0, 0, -15], "k": 0.0053, "kc": 0.002, "color": "@foot", "mirror": true},
-      {"id": "stifle", "type": "ell", "bone": "legHLu", "c": [-0.6306, 0.7861, 0.2103], "r": [0.1328, 0.1727, 0.162], "rot": [0, 0, -15], "k": 0.0637, "color": "@body", "mirror": true},
-      {"id": "gaskin", "type": "cone", "bone": "legHLu", "a": [-0.7156, 0.7648, 0.2214], "b": [-0.8113, 0.4131, 0.2214], "ra": 0.1328, "rb": 0.0664, "k": 0.0425, "color": "@body", "mirror": true},
-      {"id": "ham", "type": "tube", "bone": "legHLu", "pts": [[-0.8141, 0.7877, 0.1772, 0.1594], [-0.8141, 0.6718, 0.1772, 0.1283], [-0.814, 0.556, 0.1772, 0.0974], [-0.8138, 0.4401, 0.1772, 0.0664]], "k": 0.0744, "color": "@body", "mirror": true},
-      {"id": "hock", "type": "ell", "bone": "legHLl", "c": [-0.7846, 0.3653, 0.2214], "r": [0.077, 0.077, 0.073], "k": 0.0265, "color": "@leg", "mirror": true},
-      {"id": "hockPt", "type": "sphere", "bone": "legHLl", "c": [-0.8431, 0.4024, 0.2214], "r": 0.0425, "k": 0.0265, "color": "@leg", "mirror": true},
-      {"id": "hcannon", "type": "cone", "bone": "legHLl", "a": [-0.7794, 0.3388, 0.2214], "b": [-0.7581, 0.1594, 0.2214], "ra": 0.0611, "rb": 0.0558, "k": 0.0213, "color": "@leg", "mirror": true},
-      {"id": "hfetlock", "type": "ell", "bone": "legHLl", "c": [-0.7624, 0.1434, 0.2214], "r": [0.0731, 0.0664, 0.081], "k": 0.0213, "color": "@leg", "mirror": true},
-      {"id": "hdewclaw", "type": "sphere", "bone": "legHLl", "c": [-0.8113, 0.1169, 0.2214], "r": 0.0181, "k": 0.0064, "kc": 0.002, "color": "@foot", "mirror": true},
-      {"id": "hpastern", "type": "cone", "bone": "legHLl", "a": [-0.7581, 0.1328, 0.2214], "b": [-0.7347, 0.0744, 0.2214], "ra": 0.0598, "rb": 0.0611, "k": 0.016, "color": "@leg", "mirror": true},
-      {"id": "tail", "type": "sweep", "bones": ["tail"], "pts": [[-0.9177, 1.4962, 0.0, 0.0459], [-1.0274, 1.5162, 0.0, 0.0419], [-1.1122, 1.4364, 0.0, 0.037], [-1.0823, 1.2967, 0.0, 0.033], [-1.0274, 1.0973, 0.0, 0.0299], [-0.9926, 0.8977, 0.0, 0.027], [-0.9426, 0.6982, 0.0, 0.025], [-0.9177, 0.5786, 0.0, 0.025]], "k": 0.0199, "color": "@tail"},
-      {"id": "tailBrush", "type": "tube", "bone": "tail", "pts": [[-0.9227, 0.6783, 0.0, 0.0389], [-0.9183, 0.5993, 0.0, 0.0519], [-0.9137, 0.5167, 0.0, 0.0457], [-0.9088, 0.4269, 0.0, 0.0291], [-0.9028, 0.3192, 0.0, 0.0104]], "k": 0.0199, "color": "@tuft", "hair": 1},
-      {"id": "tailLock0", "type": "tube", "bone": "tail", "pts": [[-0.9034, 0.6496, 0.0036, 0.0259], [-0.8775, 0.5419, 0.0076, 0.0259], [-0.8819, 0.4197, 0.0054, 0.0186], [-0.8826, 0.3049, 0.0039, 0.008]], "k": 0.013, "color": "@tuft", "hair": 1},
-      {"id": "tailLock1", "type": "tube", "bone": "tail", "pts": [[-0.9153, 0.6496, 0.0173, 0.0259], [-0.903, 0.5419, 0.0364, 0.0259], [-0.8997, 0.4197, 0.0256, 0.0186], [-0.8953, 0.2976, 0.0186, 0.008]], "k": 0.013, "color": "@tuft", "hair": 1},
-      {"id": "tailLock2", "type": "tube", "bone": "tail", "pts": [[-0.9331, 0.6496, 0.0136, 0.0259], [-0.9405, 0.5419, 0.0287, 0.0259], [-0.9262, 0.4197, 0.0202, 0.0186], [-0.9142, 0.2905, 0.0147, 0.008]], "k": 0.013, "color": "@tuft", "hair": 1},
-      {"id": "tailLock3", "type": "tube", "bone": "tail", "pts": [[-0.9389, 0.6496, -0.0036, 0.0259], [-0.9528, 0.5419, -0.0076, 0.0259], [-0.9348, 0.4197, -0.0054, 0.0186], [-0.9213, 0.3049, -0.0039, 0.008]], "k": 0.013, "color": "@tuft", "hair": 1},
-      {"id": "tailLock4", "type": "tube", "bone": "tail", "pts": [[-0.9269, 0.6496, -0.0173, 0.0259], [-0.9273, 0.5419, -0.0364, 0.0259], [-0.9169, 0.4197, -0.0256, 0.0186], [-0.9078, 0.2976, -0.0186, 0.008]], "k": 0.013, "color": "@tuft", "hair": 1},
-      {"id": "tailLock5", "type": "tube", "bone": "tail", "pts": [[-0.9091, 0.6496, -0.0136, 0.0259], [-0.8897, 0.5419, -0.0287, 0.0259], [-0.8904, 0.4197, -0.0202, 0.0186], [-0.8881, 0.2905, -0.0147, 0.008]], "k": 0.013, "color": "@tuft", "hair": 1},
-      {"id": "horn", "type": "horn", "bone": "head", "pts": [[1.2605, 1.4294, 0.0507, 0.095], [1.2478, 1.4294, 0.1773, 0.0902], [1.2351, 1.3977, 0.304, 0.0779], [1.1971, 1.2774, 0.383, 0.0627], [1.1845, 1.2267, 0.4894, 0.0494], [1.1971, 1.2672, 0.532, 0.0399], [1.2098, 1.3584, 0.532, 0.0304], [1.1971, 1.494, 0.5054, 0.0209], [1.1718, 1.5909, 0.4575, 0.0114], [1.1465, 1.6447, 0.415, 0.0]], "color": "@hornc", "mirror": true, "up": [0, 1, 0], "tip": "@hornTip", "tipAt": 0.7, "fair": 0.038, "pat": "ridges", "when": "boss", "sides": 12},
-      {"id": "horn_cow", "type": "horn", "bone": "head", "pts": [[1.2605, 1.4294, 0.1013, 0.0557], [1.2503, 1.4294, 0.2027, 0.0529], [1.2402, 1.404, 0.304, 0.0457], [1.2098, 1.3534, 0.2918, 0.0368], [1.1997, 1.328, 0.3729, 0.029], [1.2098, 1.3483, 0.4053, 0.0234], [1.2199, 1.3939, 0.4053, 0.0178], [1.2098, 1.475, 0.3851, 0.0123], [1.1895, 1.5434, 0.3486, 0.0067], [1.1693, 1.5814, 0.3162, 0.0]], "color": "@hornc", "mirror": true, "up": [0, 1, 0], "tip": "@hornTip", "tipAt": 0.7, "fair": 0.0304, "pat": "ridges", "when": "cow", "sides": 12},
-      {"id": "horn_forest", "type": "horn", "bone": "head", "pts": [[1.2605, 1.4094, 0.1013, 0.0633], [1.2098, 1.4347, 0.1773, 0.057], [1.1338, 1.46, 0.2407, 0.0443], [1.0451, 1.498, 0.266, 0.0279], [0.9565, 1.536, 0.2533, 0.0]], "color": "@hornc", "mirror": true, "up": [0, 1, 0], "tip": "@hornTip", "tipAt": 0.6, "fair": 0.02, "pat": "ridges", "when": "forest", "sides": 10},
-      {"id": "boss", "type": "ell", "bone": "head", "c": [1.2555, 1.4244, 0.1267], "r": [0.1267, 0.0633, 0.152], "rot": [0, 0, -18], "k": 0.0285, "color": "@hornc", "pat": "ridges", "mirror": true, "when": "boss"},
-      {"id": "bossMid", "type": "ell", "bone": "head", "c": [1.2505, 1.4094, 0], "r": [0.114, 0.057, 0.1013], "rot": [0, 0, -18], "k": 0.0285, "color": "@hornc", "when": "boss"},
-      {"id": "bossC", "type": "ell", "bone": "head", "c": [1.2505, 1.3994, 0.076], "r": [0.0665, 0.038, 0.0665], "rot": [0, 0, -18], "k": 0.0238, "color": "@hornc", "mirror": true, "when": "cow"}
-    ],
-    "shade": {
-      "on": "@body",
-      "back": 0.9,
-      "belly": 1.15,
-      "k": 0.22,
-      "at": 0.0,
-      "low": 0.92,
-      "lowAt": -0.4987
-    },
-    "eyes": {
-      "at": [1.3445, 1.3081, 0.1572],
-      "from": [1.3146, 1.2852, 0.0],
-      "r": 0.0256,
-      "iris": "@eye",
-      "pupil": "bar",
-      "lid": "#2a2018",
-      "sink": 0.4
-    }
-  },
-  "_about": "THE AFRICAN (CAPE) BUFFALO, Syncerus caffer (2026-12-21, tools/creaturegen/rework/living4/african_buffalo.py): reshaped from the water buffalo (its rig, sculpt, ears, tail) at .95 -- 1.5 m at the shoulder, heavy, a deep chest, a low hump, no big dewlap; BLACK all over (no stockings, no chevron); the bull's HORNS fused across the crown into the ridged BOSS, then sweeping OUT and DOWN past the cheeks and hooking UP and IN, the tips up (~1 m across); big DROOPING ears under the horns; a broad wet muzzle; a tufted tail. Variants: `cow` (.85, no boss, slighter horns), `forest` (the forest buffalo: .62, red-brown, short swept-back horns). Coats: black, grey, mud-caked. Region: none of the fauna regions (sub-Saharan Africa: the savanna and woodland from Ethiopia and Kenya to the Cape; the forest buffalo the Congo basin and West Africa).",
-  "params": {
-    "cape": true,
-    "boss": true,
-    "forest": false
-  },
-  "variants": {
-    "cow": {
-      "scale": 0.85,
-      "params": {
-        "boss": false,
-        "cow": true
-      },
-      "colors": {
-        "body": "#2a2420",
-        "fore": "#2c2622",
-        "head": "#28221e"
-      }
-    },
-    "forest": {
-      "scale": 0.62,
-      "params": {
-        "boss": false,
-        "cape": false,
-        "forest": true
-      },
-      "colors": {
-        "body": "#7a3a20",
-        "fore": "#7e3e22",
-        "head": "#6e341c",
-        "leg": "#4a2414",
-        "belly": "#8a4a2c",
-        "ear": "#7a3a20",
-        "earIn": "#e0d0b8",
-        "tail": "#6a321c",
-        "muzzle": "#3a2218",
-        "hornc": "#3a3028"
-      }
-    }
-  },
-  "_variants": "VARIANTS: `cow` -- .85, no fused boss (two horn bases), slighter horns, brown-black; `forest` -- the forest buffalo: .62, red-brown, short swept-back horns"
+ "headForm":"cattle",
+ "name":"african-buffalo",
+ "graze":1.0,
+ "rest":0.8,
+ "beg":8,
+ "kind":"mammal",
+ "headScale":0.75,
+ "headTurn":10,
+ "pupil":"bar",
+ "rear":[-0.4489,1.0673,0.0,0.5985,0.4987,0.399],
+ "front":[0.4189,1.0873,0.0,0.5985,0.4987,0.399],
+ "neck":[0.9277,1.2369,0.0,1.1172,1.2169,0.0,0.2992,0.2394],
+ "head":[1.2568,1.2469,0.0,0.2793],
+ "muzzle":[1.2768,1.2269,0.0,1.6159,1.0873,0.0,0.2195,0.1547],
+ "ears":[1.2369,1.3666,0.2095,1.2169,1.3865,0.4987,0.0698,0.0399],
+ "eyes":[1.3965,1.3865,0.2294,0.0299],
+ "legs":{"front":[0.6384,1.0174,0.3192,0.3192],"hind":[-0.7581,0.7182,0.3192,0.3391],"radii":[0.1396,0.0948,0.0718],"foot":[0.0997,0.0549,0.0898],"thigh":1.5},
+ "tail":{"path":[[-0.93,1.5],[-1.11,1.46],[-1.02,1.0],[-0.915,0.5]],"r1":0.0459,"r2":0.025,"tuft":0.0,"sway":10,"speed":0.6},
+ "c":{
+"body":"#1e1c1b",
+"muzzle":"#262322",
+"ear":"#1e1c1b",
+"leg":"#1c1a19",
+"foot":"#121110",
+"tail":"#1c1a19",
+"eye":"#1e1612",
+"head":"#1c1a19",
+"nose":"#121110",
+"earIn":"#3a3432",
+"fore":"#201e1c",
+"tuft":"#121110",
+"belly":"#2a2726",
+"chevron":"#d8d4cc",
+"hornc":"#2e2a26",
+"hornTip":"#141210"
+},
+ "coats":[
+{
+"each":"name body fore belly head leg",
+"rows":[["black"],[""],["grey (thin-coated old bull)","#363433","#383634","#3e3c3a","#2c2a29"],["mud-caked","#4a3e32","#4e4234","#54483a",null,"#3e342a"]]
+}
+],
+ "print":"cloven",
+ "sculpt":{
+"_about":"THE OX (2026-11-05): a draught ox -- the cattle body plan heavier: a deep barrel on a straight back, a muscled hump of shoulder over the withers, the hip bones and pins under the hide, a deep dewlap swinging from the throat to the brisket; a broad flat forehead under the poll, a long face to a broad wet muzzle (pale), big jaws, ears straight out under the long horns; stout legs to the dewclaws and two broad toes; the horns and the tufted tail kept (2026-11-08) The HORNS are the engine's sharp `horn` (sharp.js; tools/creaturegen/sharp/horns.py merged the field part and its slender detail tip into one centreline): smooth, sunk in the skull, a true point. (2026-11-08, ears2.py) The EARS (ears2.py): broad LEAVES held out sideways (sharp.js `fin`), the hollow forward and down; the roots faired. (2026-11-08, tools/creaturegen/sweep/tails.py) The TAIL is one `sweep` (sculpt.js) along its bones, not a chain of cones blended one into the next: no beads, its thin end exact rings.",
+"keep":[],
+"mesh":{"tris":[6500,2000],"focus":{"head":4,"tail":4}},
+"shape":[
+{
+"type":"ell",
+"each":"id color rot mirror bone",
+"columns":{
+"c":{
+"packed":"tI{`/##um(r(##_i&kd&##x_&V~)##cy)rI##ik'h-f|&cU&V2e|&YZ&X2wW%r(p]%vW%kp%oy'YS&Yr*o]%XS&a_*oW'rv&|y%n;qv&iw&t(##bb%fU&##wt'XD##^R%~M##e@Te%vB",
+"row":3,
+"per":10000,
+"back":0
+},
+"r":{
+"packed":"m{*Zp'mg(ZT'd6Y9fV&yf&pR&Uo%nAT9oc&W(QLWw(l;Tn&Rz%ZS%`h&eU&rIWk&W2s(g/]S%ai&jFTb'`b%]k&_d(RERZ'ld&s~%UR'_6QW%WM^HrX&nMXV's8T8VKs&u,k)V=`Q%",
+"row":3,
+"per":10000,
+"back":0
+},
+"k":{"packed":"ZS%##d-RE##V2g-iN##TEf-V2m;f-##_@##b&","row":1,"per":10000,"back":0,"flat":1}
+},
+"rows":[
+["barrel","@body"],
+["chest","@fore"],
+["brisket",""],
+["hump","",[0,0,-8]],
+["back","@body"],
+["hook","",null,true],
+["rump",""],
+["pin","",null,true],
+["tailhead",""],
+["quarter","",[0,0,-12],true],
+["belly","@belly"],
+["scapula","@fore",[0,0,24],true],
+["neckBase","",[0,0,-8]],
+["neck","",[0,0,-14],null,"neck"],
+["crest","",[0,0,-20],null,""],
+["poll","@head",[0,0,-52.55],null,"head"],
+["forehead","",[0,0,-52.55],null,""],
+["jaw","",[0,0,-57.55],true,""]
+]
+},
+{
+"bone":"head",
+"each":"id type k color c r rot a b ra rb kc wet",
+"rows":[
+["face","cone",0.0478,"@head",null,null,null,[1.3237,1.2526,0.0],[1.5,0.9914,0.0],0.1258,0.107],
+["muzzle","ell",0.0372,"@muzzle",[1.5129,0.9538,0.0],[0.0818,0.107,0.1258],[0,0,-52.55]],
+["nose","",0.0127,"@nose",[1.5731,0.9167,0.0],[0.0177,0.0755,0.1132],[0,0,-52.55],null,null,null,null,0.004,0.3],
+["lip","",0.0318,"@muzzle",[1.4304,0.9064,0.0],[0.063,0.0377,0.0755],[0,0,-52.55]]
+]
+},
+{
+"mirror":true,
+"each":"id type bone color k= c= r rot a= b= ra rb kc op root|3|10000|0 edge|3|10000|0 corners thick slope face cup inner innerRim fair pts|4|10000|0",
+"columns":{
+"k":{"packed":"x&[BX2U+_&##m*^(s(#(}=]0R4U+V+#*","row":1,"per":10000,"back":13,"flat":1},
+"c":{"packed":"yn3uQ-Q@rx-[p%Sw%R=uq'e7`'~Z&##p9t/##hNzGt2ou1##QCpu1##g%ou1##QCuIad+w-ei%QX(|(~=h4##yGUk&##r9t/##","row":3,"per":10000,"back":0},
+"a":{"packed":"^U*Yr*gy&g-z^'#&[V&##Rg7^9ik'vIdM##g-q'##","row":3,"per":10000,"back":3},
+"b":{"packed":"s_*nS(gy&{%tg&##h,tI##ex8TDik's9O##{%#&","row":3,"per":10000,"back":3}
+},
+"rows":[
+["nostril","ell","head","@nose",0,0,[0.0125,0.0252,0.0158],[0,0,-82.55],null,null,null,null,null,"sub"],
+["ear","fin","earL","@ear",null,null,null,null,null,null,null,null,null,null,"rY0QT1RQ%t*r.T3","UU0vx0aKq*[Au9w(c0l.^'^-T/x%i*W0Ga(z0,a&k1a%1l2j&[&y3y)d,g7~,m7t%w)o1t)p(c/h+m'm-Q-r&}+k.u%b*V0>Y(e2AU&U5t)Q&X@",[9],0.0109,0.3,[0.8814,-0.4362,0.1813],0.55,"@earIn",0.0132,{"r":0.0241,"sink":3}],
+["arm","ell","legFLu","@body",0,0,[0.1859,0.1859,0.162],[0,0,-15]],
+["forearm","cone","legFLl","",0,null,null,null,0,0,0.113,0.0691],
+["knee","ell","","@leg",0,0,[0.0691,0.0731,0.081]],
+["cannon","cone","","",0,null,null,null,0,0,0.0598,0.0558],
+["fetlock","ell","","",0,0,[0.0731,0.0664,0.081]],
+["dewclaw","sphere","","@foot",0,0,0.0181,null,null,null,null,null,0.002],
+["pastern","cone","","@leg",0,null,null,null,0,0,0.0598,0.0611],
+["toeo","ell","footFL","@foot",0,0,[0.0654,0.0361,0.0318],[0,0,-15],null,null,null,null,0.002],
+["htoeo","","footHL","",0,0,[0.0641,0.0351,0.0318],[0,0,-15],null,null,null,null,0.002],
+["toei","","footFL","",0,0,[0.0654,0.0361,0.0318],[0,0,-15],null,null,null,null,0.002],
+["htoei","","footHL","",0,0,[0.0641,0.0351,0.0318],[0,0,-15],null,null,null,null,0.002],
+["stifle","","legHLu","@body",0,0,[0.1328,0.1727,0.162],[0,0,-15]],
+["gaskin","cone","","",0,null,null,null,0,0,0.1328,0.0664],
+["ham","tube","","",0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"vR,Uu+ts%xk%##hW%##v1&fW%##r1(hW%##t1"],
+["hock","ell","legHLl","@leg",0,0,[0.077,0.077,0.073]],
+["hockPt","sphere","","",0,0,0.0425],
+["hcannon","cone","","",0,null,null,null,0,0,0.0611,0.0558],
+["hfetlock","ell","","",0,0,[0.0731,0.0664,0.081]],
+["hdewclaw","sphere","","@foot",0,0,0.0181,null,null,null,null,null,0.002],
+["hpastern","cone","","@leg",0,null,null,null,0,0,0.0598,0.0611]
+]
+},
+{
+"k":0.0199,
+"each":"id type pts|4|10000|1 color bones bone hair",
+"rows":[
+["tail","sweep","xS-~t2##d8V~+Tl2##X:T/aP##5~V%m>##6V/i>##6{,'##(t*&##6W/iG##L","@tail",["tail"]],
+["tailBrush","tube","TV-gq*##_5SX-kg+##h/(l%##i,*Y'##m(:|+##M","@tuft",null,"tail",1]
+]
+},
+{
+"type":"tube",
+"bone":"tail",
+"k":0.013,
+"color":"@tuft",
+"hair":1,
+"each":"id pts|4|10000|1",
+"rows":[
+["tailLock0","h{,rd*m%i/RY-kg+,h/f1e*s&['o%_'2f%"],
+["+","uR-rd*q+i/^X-kg+Hh/~'e*^1[':&q%f%"],
+["+","qZ-rd*S*i/eW-kg+Bh/o-e*g.['Q%U'a%f%"],
+["+","^^-rd*l%i/VW-kg++h/Y2e*t&['~%_'1f%"],
+["+","|W-rd*p+i/uW-kg+Gh/v(e*_1['=&p%f%"],
+["+","R~,rd*R*i/pX-kg+Ah/{,e*h.['a%U'`%f%"]
+]
+},
+{
+"type":"horn",
+"bone":"head",
+"color":"@hornc",
+"mirror":true,
+"up":[0,1,0],
+"tip":"@hornTip",
+"pat":"ridges",
+"each":"id pts|4|10000|1 tipAt fair when sides",
+"rows":[
+["horn","[f0_V2j:[Nxk0^V2sEaP##T2&`'[/bKY9^%_/|BY0JZ/jLa@q%&j:{6##^/s7v/##l)Y5f-#&W7d&I",0.7,0.038,"boss",12],
+["horn_cow","[f0_V2RQ%t<sj0^V2&~=&^/%|%Q-Y/eV%ER-Z/gM:~,`8n9P##]/c2##},u3},&i(n)[+%&h1w%9",0.7,0.0304,"cow",12],
+["horn_forest","[f0d{1RQ%W@s|0Wp1[/{B[/##l)w&n)o){4n%&##y4U)",0.6,0.02,"forest",10]
+]
+},
+{
+"type":"ell",
+"bone":"head",
+"rot":[0,0,-18],
+"color":"@hornc",
+"each":"id c r k when mirror pat",
+"rows":[
+["boss",[1.2555,1.4244,0.1267],[0.1267,0.0633,0.152],0.0285,"boss",true,"ridges"],
+["bossMid",[1.2505,1.4094,0],[0.114,0.057,0.1013],0.0285,""],
+["bossC",[1.2505,1.3994,0.076],[0.0665,0.038,0.0665],0.0238,"cow",true]
+]
+}
+],
+"shade":{"on":"@body","back":0.9,"belly":1.15,"k":0.22,"at":0.0,"low":0.92,"lowAt":-0.4987},
+"eyes":{"at":[1.3445,1.3081,0.1572],"from":[1.3146,1.2852,0.0],"r":0.0256,"iris":"@eye","pupil":"bar","lid":"#2a2018","sink":0.4}
+},
+ "_about":"THE AFRICAN (CAPE) BUFFALO, Syncerus caffer (2026-12-21, tools/creaturegen/rework/living4/african_buffalo.py): reshaped from the water buffalo (its rig, sculpt, ears, tail) at .95 -- 1.5 m at the shoulder, heavy, a deep chest, a low hump, no big dewlap; BLACK all over (no stockings, no chevron); the bull's HORNS fused across the crown into the ridged BOSS, then sweeping OUT and DOWN past the cheeks and hooking UP and IN, the tips up (~1 m across); big DROOPING ears under the horns; a broad wet muzzle; a tufted tail. Variants: `cow` (.85, no boss, slighter horns), `forest` (the forest buffalo: .62, red-brown, short swept-back horns). Coats: black, grey, mud-caked. Region: none of the fauna regions (sub-Saharan Africa: the savanna and woodland from Ethiopia and Kenya to the Cape; the forest buffalo the Congo basin and West Africa).",
+ "params":{"cape":true,"boss":true,"forest":false},
+ "variants":{
+"cow":{"scale":0.85,"params":{"boss":false,"cow":true},"colors":{"body":"#2a2420","fore":"#2c2622","head":"#28221e"}},
+"forest":{
+"scale":0.62,
+"params":{"boss":false,"cape":false,"forest":true},
+"colors":{
+"body":"#7a3a20",
+"fore":"#7e3e22",
+"head":"#6e341c",
+"leg":"#4a2414",
+"belly":"#8a4a2c",
+"ear":"#7a3a20",
+"earIn":"#e0d0b8",
+"tail":"#6a321c",
+"muzzle":"#3a2218",
+"hornc":"#3a3028"
+}
+}
+},
+ "_variants":"VARIANTS: `cow` -- .85, no fused boss (two horn bases), slighter horns, brown-black; `forest` -- the forest buffalo: .62, red-brown, short swept-back horns"
 }

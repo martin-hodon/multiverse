@@ -3,6 +3,14 @@
 Everything in the world that has a shape is written down as JSON, under `assets/`, and built by the same code
 the game runs. Nothing in `assets/` draws; nothing that draws holds numbers.
 
+**Creatures are kept folded (2026-12-29)**: what repeats in a file is said once -- like shapes as a table (`each` names the columns,
+`rows` a shape a line), a right side as the mirror of the left (`both`, `but`), a spread wing's bones as a row of numbers
+(`opens`), long point lists as text. `creaturefold.js` (its head has the format) spells it out as the file is read, so nothing else
+knows of it; a file spelled out is read just as well. A `columns` pack holds a column of numbers in one text; in a cell "" is the word above, "+" that with its number one up. 14.7 MB to 5.9.
+
+    python3 code/tools/creaturegen/creaturefold.py --open FILE    spelled out, a line to a shape: to edit by hand
+    python3 code/tools/creaturegen/creaturefold.py FILE           folded again (all of them without a name); nothing is rounded
+
     assets/index.json                 the catalogue: every asset, by category
     assets/creatures/frames/*.json    BODY PLANS -- the horse, the big cat, the sheep, the deer
     assets/creatures/mammals/*.json   a species: the frame it stands on, its size, its colours, what it carries
@@ -22,7 +30,7 @@ the game runs. Nothing in `assets/` draws; nothing that draws holds numbers.
                                       and tears as paints), crested porcupine (its own rig; banded quills: the coat's `bands`,
                                       `fan`, `sparse`; a crest of bristles)
                                       And (2026-11-08) three PREHISTORIC MAMMALS, sculpted on rigs of their own in the
-                                      rhinoceros' plan (generator tools/creaturegen/prehistoric/gen.py): UINTATHERIUM (3.9 m,
+                                      rhinoceros' plan (generator code/tools/creaturegen/prehistoric/gen.py): UINTATHERIUM (3.9 m,
                                       1.6 m at the shoulder; three pairs of blunt skull knobs, the bull's sabre canines past
                                       the jaw's bony flange, five-toed pads), BRONTOTHERIUM / Megacerops (5 m, 2.5 m at the
                                       withers hump; a saddle-shaped skull with the forked blunt nasal horn pair) and
@@ -30,7 +38,7 @@ the game runs. Nothing in `assets/` draws; nothing that draws holds numbers.
                                       1.1 m horn, a shaggy brown coat: `shag`, `coarse`). Each: three colour-only `coats`,
                                       a `cow` variant (smaller horns or tusks: shapes gated `when` bull / cow) and `young`.
                                       They live in the monster pen with the dinosaurs (docs/world.md)
-                                      WHISKERS (2026-11-08, tools/creaturegen/sharp/whiskers.py; engines.md "Whiskers"):
+                                      WHISKERS (2026-11-08, code/tools/creaturegen/sharp/whiskers.py; engines.md "Whiskers"):
                                       one `whiskers` shape per group, made into thin pointed strands on the head. The
                                       felids (cat, lion, tiger, leopard, lynx, smilodon, and the manticore's lion head)
                                       have four pale rows on the pad and a brow tuft. The dog, wolf, fox and hyena have
@@ -99,7 +107,7 @@ type. **+** and **-** change how many triangles it is made of -- for a building 
 (points per 90 degrees of arc, in powers of two), for a figure the sweep's own grid, rings up the chain and
 points round a cut (shell.js `setDetail`). **T** shows the triangles it is actually made of -- for a figure that is the engine's own geometry view
 (the shell builds its triangles in the vertex shader, so nothing on the CPU can draw them), for a building an
-ordinary wireframe. **F** frames it again; nothing turns on its own. `python3 tools/serve.py` serves the
+ordinary wireframe. **F** frames it again; nothing turns on its own. `python3 code/tools/serve.py` serves the
 project and takes the **save**; with any other static server the page offers **download** instead (the same
 JSON).
 
@@ -153,7 +161,7 @@ name to pick it (a filter over it). **layers** (a building) -- roofs, outer wall
 stairs, windows & glass, doors, ornament, furniture, each with an opacity: 0 hides it, under 1 it is see-through (no
 depth written); *no roofs* (roofs and ceilings off) and *x-ray walls* are presets. A face's layer is read from its part's
 kind (roof, dome, vault, glass, tracery, a stair's, a moulding's...), which way it faces, and which side of it is IN --
-arch/finish.js's interiors, told as `finishPieces` tells it (a roof's upper face is outside, a dome's face toward its own
+code/js/arch/finish.js's interiors, told as `finishPieces` tells it (a roof's upper face is outside, a dome's face toward its own
 axis inside, the rest by the air 30 cm before it). Picking, hiding and the layers need to know which part each drawn
 triangle came from, and the game's meshes do not say (one mesh per finish rule, every part merged): the first time
 parts or layers are asked for, the building is "exploded" -- each triangle looked up among the assembly's own (a
@@ -228,9 +236,9 @@ draw themselves: what a thing IS, against what it carries.
 | `body` | `people.js` `makePerson()` | the human canon: proportions, not parts |
 | `garment` | `clothes.js` `tailor()` | a garment (assets/clothes/*.json) or a garment component (assets/clothes/components): sheets of cloth on the body, in fabrics (docs/clothes.md) |
 | `wardrobe` | `clothes.js` `drawOutfit()` | who wears what: outfits by kind of person, the kits by name, the dyes each garment is drawn from |
-| (a document) | `arch/assemble.js` | a building |
+| (a document) | `code/js/arch/assemble.js` | a building |
 | (a family) | `patterns.js` | patterns: shapes on a tile, drawn into a texture (docs/patterns.md) -- and the palettes they are coloured from |
-| (a finish) | `arch/finish.js` | a building's surfaces: rules naming patterns for its floors, walls, ceilings and roofs, inside and out |
+| (a finish) | `code/js/arch/finish.js` | a building's surfaces: rules naming patterns for its floors, walls, ceilings and roofs, inside and out |
 | `item` | `items.js` `buildItem()` | a thing: a weapon, a shield, a tool, a piece of furniture, or a component of one -- parts in named materials, a `hold` (where the hand goes), `markers` (docs/items.md) |
 | `item-kit` | `items.js` `pickKit()` | what a kind of person carries: loadouts by weight, an item in each hand |
 | `item-materials` | `items.js` `materialOf()` | the materials items name (oak, iron, damask...): a pattern, its palette, its scale |
@@ -254,8 +262,8 @@ the people (and of a game's play). The dance turns on a floor the size of its wi
 field of its own size with its goals, ball, pieces and chalk lines, the archers holding their bows -- the code the
 world runs (index.html villageDanceTick, sportTick), so what is seen here is what the green shows, without loading a
 world. A dance has a few CLAPPING ALONG round the floor (`clappers`, 4: dances.js `createClappers`). A game has its ONLOOKERS too (`onlookers`, 6: sports.js `createWatchers`, as on the green):
-along the long sides, turned to the ball, cheering when the players do. FIREWORKS: a whole show, or one of the ten kinds
-fired all show long, in the period's colours (before the industrial age gold, silver and orange fire alone), over a
+along the long sides, turned to the ball, cheering when the players do. FIREWORKS: a whole show, or one kind of shell
+fired all show long, from the period's programme (assets/activities/fireworks.json), over a
 square 90 m across, begun again when it ends. While a list stands beside a 3D view the camera's centre moves into the part
 of the view left showing (setViewOffset).
 
@@ -301,7 +309,7 @@ under each eye -- a paint shape -- a reddish-buff back, white below, pale legs) 
 the fox's length against the head and .6 as broad as long, round-tipped (`outline` FENNEC), set wide and turned forward
 and out, deeply cupped (`cup` 1) with the far part rolled in (`curl`), buff behind (`@ear`) paling a little toward the
 rim, pinkish cream in the hollow inside a band of white hair (`rim` / `rimColor` "@earRim", `rimBack` .3: the band
-full in front, faint behind), written by tools/creaturegen/sharp/ears2.py (`fox#fennec` in
+full in front, faint behind), written by code/tools/creaturegen/sharp/ears2.py (`fox#fennec` in
 ear_shapes.py: the fox's own old ear measured again with `long`, `wide`, `tilt`, its outline). It is drawn on the fox's
 shape, scaled; only the ears and its paints are its own: the streak, the brush's black last eighth (`tailBlack`, an
 `ell` of "@tip") and the dark scent-gland spot on top of the tail near its root (`gland`). In the world (index.html): a
@@ -459,3 +467,5 @@ did not move, they changed address.
   creatures.js `KINDS` (a module building a kind from other engines imports creatures.js, never the reverse).
 - The **hybrids** (the centaur, the beast-men) are still composed in `species.js`: they are a person and an
   animal put together, and want a `kind` of their own that names both.
+
+**A grid no finer than it shows (2026-12-29).** `sculpt.mesh.cell` of 103 creatures made 1.2 to 2.3 times coarser, each the coarsest whose finished surface stays within half an old cell of the old one at 99 points of 100 (a sixth of a finished triangle's edge where the grid was far finer than the mesh): together they build in two thirds of the time, the gila monster in a third. A raw net of more than some five times the near mesh's triangles is time thrown away, unless something thin (a web, a toe) needs it. An expression (`expr.js`) is read once and kept as a function.

@@ -1,217 +1,231 @@
 {
-  "name": "giant-elk",
-  "shy": 10,
-  "graze": 0.8,
-  "rest": 0.7,
-  "use": "creatures/frames/deer",
-  "print": "cloven",
-  "params": {
-    "s": 1.7,
-    "bulk": 1.05,
-    "bull": true,
-    "cow": false
-  },
-  "headScale": 1,
-  "headTurn": 12,
-  "colors": {
-    "body": "#a68c6a",
-    "back": "#7a644c",
-    "belly": "#d0c0a4",
-    "front": "#9a8262",
-    "neck": "#5a4636",
-    "hump": "#4a3a2c",
-    "head": "#9a8264",
-    "face": "#8e7658",
-    "muzzle": "#6e5a48",
-    "lip": "#5a4a3c",
-    "chin": "#c8b89c",
-    "nose": "#1d1714",
-    "ear": "#8a7458",
-    "earIn": "#c0ac90",
-    "limb": "#9a8262",
-    "upleg": "#8a7254",
-    "leg": "#7a644e",
-    "foot": "#2a2420",
-    "tail": "#7a644c",
-    "tailc": "#7a644c",
-    "eye": "#1a120c",
-    "lid": "#2a1f18",
-    "antler": "#b49a72",
-    "antlerTip": "#ece2cc",
-    "antlerBase": "#6e5236",
-    "antlerEdge": "#e2d4b6",
-    "stripe": "#3e3024",
-    "rumpP": "#d8c8ae",
-    "mane": "#4a3a2c"
-  },
-  "legs": {
-    "front": [0.46, 1.24, 0.21, 0.2],
-    "hind": [-0.66, 1.26, 0.2, 0.6]
-  },
-  "rear": [-0.56, 1.42, 0, 0.62, 0.42, 0.36],
-  "front": [0.3, 1.5, 0, 0.72, 0.48, 0.38],
-  "neck": [0.64, 1.66, 0, 1.0, 1.98, 0, 0.3, 0.2],
-  "head": [1.08, 2.0, 0, 0.15],
-  "muzzle": [1.13, 1.95, 0, 1.5, 1.7, 0, 0.11, 0.075],
-  "nose": [1.52, 1.68, 0, 0.055],
-  "ears": [1.04, 2.08, 0.08, 0.95, 2.16, 0.3, 0.07, 0.022],
-  "eyes": [1.2, 1.96, 0.1, 0.022],
-  "tail": {
-    "c": [-1.02, 1.6],
-    "R": 0.12,
-    "a0": 0,
-    "a1": -1.0,
-    "r1": 0.045,
-    "r2": 0.03,
-    "n": 3,
-    "sway": 12,
-    "speed": 0.8
-  },
-  "sculpt": {
-    "keep": [],
-    "mesh": {
-      "tris": [9000, 2600],
-      "focus": {
-        "head": 4
-      },
-      "symmetric": true
-    },
-    "shade": {
-      "on": "@body",
-      "back": 0.85,
-      "belly": 1.1
-    },
-    "shape": [
-      {"id": "chest", "type": "ell", "c": [0.34, 1.46, 0], "r": [0.44, 0.4, 0.33], "pat": "coarse", "hair": 0.12, "k": 0.12, "color": "@body"},
-      {"id": "withers", "type": "ell", "c": [0.22, 1.78, 0], "r": [0.42, 0.2, 0.23], "rot": [0, 0, -8], "pat": "coarse", "hair": 0.12, "k": 0.12, "color": "@hump"},
-      {"id": "hump", "type": "ell", "c": [0.28, 1.92, 0], "r": [0.34, 0.15, 0.17], "rot": [0, 0, -10], "pat": "coarse", "hair": 0.12, "k": 0.14, "color": "@hump"},
-      {"id": "barrel", "type": "ell", "c": [-0.16, 1.48, 0], "r": [0.58, 0.34, 0.37], "rot": [0, 0, -4], "pat": "coarse", "hair": 0.12, "k": 0.12, "color": "@body"},
-      {"id": "loin", "type": "ell", "c": [-0.46, 1.58, 0], "r": [0.32, 0.16, 0.28], "rot": [0, 0, 4], "pat": "coarse", "hair": 0.12, "k": 0.12, "color": "@back"},
-      {"id": "rump", "type": "ell", "c": [-0.66, 1.52, 0], "r": [0.28, 0.24, 0.27], "rot": [0, 0, 12], "pat": "coarse", "hair": 0.12, "k": 0.1, "color": "@body"},
-      {"id": "haunch", "type": "ell", "c": [-0.68, 1.42, 0.13], "r": [0.22, 0.26, 0.14], "mirror": true, "pat": "coarse", "hair": 0.12, "k": 0.08, "color": "@body"},
-      {"id": "belly", "type": "ell", "c": [-0.1, 1.28, 0], "r": [0.5, 0.16, 0.3], "kc": 0.06, "pat": "coarse", "hair": 0.12, "k": 0.1, "color": "@belly"},
-      {"id": "girth", "type": "ell", "c": [0.38, 1.2, 0], "r": [0.26, 0.15, 0.24], "kc": 0.06, "pat": "coarse", "hair": 0.12, "k": 0.1, "color": "@belly"},
-      {"id": "scapula", "type": "ell", "c": [0.42, 1.56, 0.2], "r": [0.09, 0.27, 0.1], "rot": [0, 0, 25], "mirror": true, "pat": "coarse", "hair": 0.12, "k": 0.08, "color": "@body"},
-      {"id": "breast", "type": "ell", "c": [0.62, 1.38, 0.09], "r": [0.14, 0.19, 0.12], "rot": [0, 0, 12], "mirror": true, "pat": "coarse", "hair": 0.12, "k": 0.08, "color": "@front"},
-      {"id": "neckBase", "type": "ell", "c": [0.64, 1.68, 0], "r": [0.28, 0.3, 0.25], "rot": [0, 0, 45], "pat": "coarse", "hair": 0.12, "k": 0.12, "color": "@neck"},
-      {"id": "neck", "type": "ell", "bone": "neck", "c": [0.84, 1.84, 0], "r": [0.27, 0.19, 0.17], "rot": [0, 0, 42], "pat": "coarse", "hair": 0.12, "k": 0.1, "color": "@neck"},
-      {"id": "crest", "type": "ell", "bone": "neck", "c": [0.72, 2.0, 0], "r": [0.22, 0.07, 0.08], "rot": [0, 0, 30], "pat": "shag", "hair": 0.3, "k": 0.08, "color": "@mane"},
-      {"id": "throat", "type": "ell", "bone": "neck", "c": [0.96, 1.72, 0], "r": [0.13, 0.15, 0.12], "pat": "shag", "hair": 0.3, "k": 0.08, "color": "@neck"},
-      {"id": "arm", "type": "ell", "bone": "legFLu", "c": [0.46, 1.1467, 0.1708], "r": [0.1954, 0.182, 0.141], "rot": [0, 0, -22], "k": 0.084, "color": "@body", "mirror": true, "pat": "coarse", "hair": 0.12, "kc": 0.07},
-      {"id": "forearm", "type": "cone", "bone": "legFLl", "a": [0.4292, 1.0237, 0.21], "b": [0.46, 0.5669, 0.21], "ra": 0.1084, "rb": 0.0608, "k": 0.0504, "color": "@upleg", "mirror": true, "pat": "coarse", "hair": 0.12, "kc": 0.07},
-      {"id": "knee", "type": "ell", "bone": "legFLl", "c": [0.4646, 0.5229, 0.21], "r": [0.065, 0.0462, 0.0586], "k": 0.0252, "color": "@leg", "mirror": true, "pat": "coarse", "hair": 0.12, "kc": 0.07},
-      {"id": "cannon", "type": "cone", "bone": "legFLl", "a": [0.46, 0.4933, 0.21], "b": [0.4662, 0.196, 0.21], "ra": 0.0564, "rb": 0.0508, "k": 0.0202, "color": "@leg", "mirror": true, "pat": "coarse", "hair": 0.12, "kc": 0.07},
-      {"id": "tendon", "type": "cone", "bone": "legFLl", "a": [0.4354, 0.4637, 0.21], "b": [0.4415, 0.2133, 0.21], "ra": 0.026, "rb": 0.0282, "k": 0.0168, "color": "@leg", "mirror": true, "pat": "coarse", "hair": 0.12, "kc": 0.07},
-      {"id": "fetlock", "type": "ell", "bone": "legFLl", "c": [0.46, 0.182, 0.21], "r": [0.0762, 0.0492, 0.0678], "k": 0.0202, "color": "@leg", "mirror": true, "pat": "coarse", "hair": 0.12, "kc": 0.07},
-      {"id": "pastern", "type": "cone", "bone": "legFLl", "a": [0.46, 0.168, 0.21], "b": [0.4939, 0.077, 0.21], "ra": 0.0564, "rb": 0.0564, "k": 0.0168, "color": "@leg", "mirror": true, "pat": "coarse", "hair": 0.12, "kc": 0.07},
-      {"id": "toeo", "type": "ell", "bone": "footFL", "c": [0.5258, 0.0376, 0.2378], "r": [0.0602, 0.0376, 0.0278], "rot": [0, -10, -18], "k": 0.0068, "kc": 0.004, "color": "@foot", "mirror": true},
-      {"id": "toei", "type": "ell", "bone": "footFL", "c": [0.5258, 0.0376, 0.1822], "r": [0.0602, 0.0376, 0.0278], "rot": [0, 10, -18], "k": 0.0068, "kc": 0.004, "color": "@foot", "mirror": true},
-      {"id": "dewF", "type": "ell", "bone": "legFLl", "c": [0.4138, 0.098, 0.21], "r": [0.0224, 0.0182, 0.0364], "rot": [0, 0, 30], "k": 0.01, "kc": 0.004, "color": "@foot", "mirror": true},
-      {"id": "thigh", "type": "ell", "bone": "legHLu", "c": [-0.645, 1.2236, 0.1801], "r": [0.2886, 0.2527, 0.1752], "rot": [0, 0, -12], "k": 0.0798, "color": "@body", "mirror": true, "pat": "coarse", "hair": 0.12, "kc": 0.07},
-      {"id": "stifle", "type": "ell", "bone": "legHLu", "c": [-0.4794, 1.1689, 0.1801], "r": [0.1237, 0.0997, 0.1134], "rot": [0, 0, -15], "k": 0.0638, "color": "@body", "mirror": true, "pat": "coarse", "hair": 0.12, "kc": 0.07},
-      {"id": "gaskin", "type": "cone", "bone": "legHLu", "a": [-0.5847, 0.9942, 0.2], "b": [-0.7051, 0.6706, 0.2], "ra": 0.1547, "rb": 0.0701, "k": 0.0479, "color": "@upleg", "mirror": true, "pat": "coarse", "hair": 0.12, "kc": 0.07},
-      {"id": "ham", "type": "tube", "bone": "legHLu", "pts": [[-0.8455, 1.26, 0.17, 0.1752], [-0.7987, 1.0731, 0.17, 0.1374], [-0.752, 0.9153, 0.17, 0.0996], [-0.7051, 0.7677, 0.17, 0.0617]], "k": 0.0798, "color": "@body", "mirror": true, "pat": "coarse", "hair": 0.12, "kc": 0.07},
-      {"id": "hock", "type": "ell", "bone": "legHLl", "c": [-0.6901, 0.6131, 0.2], "r": [0.0722, 0.0479, 0.0536], "k": 0.0239, "color": "@leg", "mirror": true, "pat": "coarse", "hair": 0.12, "kc": 0.07},
-      {"id": "hockPt", "type": "sphere", "bone": "legHLl", "c": [-0.7428, 0.6563, 0.2], "r": 0.0454, "k": 0.0239, "color": "@leg", "mirror": true, "pat": "coarse", "hair": 0.12, "kc": 0.07},
-      {"id": "hcannon", "type": "cone", "bone": "legHLl", "a": [-0.6871, 0.5771, 0.2], "b": [-0.66, 0.1862, 0.2], "ra": 0.0589, "rb": 0.0509, "k": 0.0192, "color": "@leg", "mirror": true, "pat": "coarse", "hair": 0.12, "kc": 0.07},
-      {"id": "htendon", "type": "cone", "bone": "legHLl", "a": [-0.7202, 0.5482, 0.2], "b": [-0.6811, 0.203, 0.2], "ra": 0.0247, "rb": 0.0268, "k": 0.016, "color": "@leg", "mirror": true, "pat": "coarse", "hair": 0.12, "kc": 0.07},
-      {"id": "hfetlock", "type": "ell", "bone": "legHLl", "c": [-0.66, 0.1729, 0.2], "r": [0.0724, 0.0467, 0.0644], "k": 0.0192, "color": "@leg", "mirror": true, "pat": "coarse", "hair": 0.12, "kc": 0.07},
-      {"id": "hpastern", "type": "cone", "bone": "legHLl", "a": [-0.66, 0.1596, 0.2], "b": [-0.6269, 0.0731, 0.2], "ra": 0.0536, "rb": 0.0536, "k": 0.016, "color": "@leg", "mirror": true, "pat": "coarse", "hair": 0.12, "kc": 0.07},
-      {"id": "htoeo", "type": "ell", "bone": "footHL", "c": [-0.5957, 0.0357, 0.2264], "r": [0.0553, 0.034, 0.0264], "rot": [0, -10, -18], "k": 0.0065, "kc": 0.0038, "color": "@foot", "mirror": true},
-      {"id": "htoei", "type": "ell", "bone": "footHL", "c": [-0.5957, 0.0357, 0.1736], "r": [0.0553, 0.034, 0.0264], "rot": [0, 10, -18], "k": 0.0065, "kc": 0.0038, "color": "@foot", "mirror": true},
-      {"id": "dewH", "type": "ell", "bone": "legHLl", "c": [-0.7051, 0.0931, 0.2], "r": [0.0213, 0.0173, 0.0346], "rot": [0, 0, 30], "k": 0.0095, "kc": 0.0038, "color": "@foot", "mirror": true},
-      {"id": "cranium", "type": "ell", "bone": "head", "c": [1.08, 2.02, 0], "r": [0.13, 0.12, 0.11], "rot": [0, 0, -30], "k": 0.05, "color": "@head"},
-      {"id": "pedicle", "type": "ell", "bone": "head", "c": [1.07, 2.1, 0.075], "r": [0.05, 0.045, 0.05], "mirror": true, "when": "bull", "k": 0.03, "color": "@head"},
-      {"id": "face", "type": "ell", "bone": "head", "c": [1.27, 1.86, 0], "r": [0.24, 0.085, 0.075], "rot": [0, 0, -40], "k": 0.05, "color": "@face"},
-      {"id": "cheek", "type": "ell", "bone": "head", "c": [1.13, 1.9, 0.06], "r": [0.11, 0.09, 0.06], "mirror": true, "k": 0.05, "color": "@head"},
-      {"id": "muzzleB", "type": "ell", "bone": "head", "c": [1.45, 1.7, 0], "r": [0.085, 0.07, 0.065], "rot": [0, 0, -40], "k": 0.04, "color": "@muzzle"},
-      {"id": "noseP", "type": "ell", "bone": "head", "c": [1.51, 1.66, 0], "r": [0.04, 0.045, 0.05], "rot": [0, 0, -40], "kc": 0.01, "wet": 0.4, "k": 0.02, "color": "@nose"},
-      {"id": "jaw", "type": "ell", "bone": "head", "c": [1.25, 1.77, 0.04], "r": [0.2, 0.05, 0.04], "rot": [0, 0, -40], "mirror": true, "k": 0.04, "color": "@head"},
-      {"id": "chin", "type": "ell", "bone": "head", "c": [1.41, 1.63, 0], "r": [0.05, 0.028, 0.04], "rot": [0, 0, -40], "k": 0.03, "color": "@muzzle"},
-      {"id": "nostril", "type": "ell", "bone": "head", "c": [1.53, 1.68, 0.03], "r": [0.02, 0.008, 0.012], "rot": [0, 20, -50], "op": "sub", "mirror": true, "k": 0.006, "color": "@nose"},
-      {"id": "mouth", "type": "ell", "bone": "head", "c": [1.46, 1.6, 0], "r": [0.06, 0.005, 0.05], "rot": [0, 0, -40], "op": "sub", "k": 0.006, "color": "@nose"},
-      {"id": "tailDock", "type": "ell", "c": [-0.88, 1.62, 0], "r": [0.06, 0.05, 0.05], "rot": [0, 0, 30], "pat": "coarse", "hair": 0.12, "k": 0.04, "color": "@back"},
-      {"id": "tail", "type": "tube", "bone": "tail", "pts": [[-0.89, 1.64, 0, 0.045], [-0.95, 1.6, 0, 0.042], [-0.99, 1.52, 0, 0.034], [-1.0, 1.45, 0, 0.016]], "pat": "coarse", "hair": 0.12, "k": 0.02, "color": "@tailc"},
-      {"id": "shoulderStripe", "type": "ell", "op": "paint", "c": [0.38, 1.55, 0], "r": [0.05, 0.36, 0.5], "rot": [0, 0, -28], "kc": 0.03, "color": "@stripe"},
-      {"id": "backLine", "type": "ell", "op": "paint", "c": [-0.25, 1.78, 0], "r": [0.6, 0.06, 0.08], "rot": [0, 0, -4], "kc": 0.03, "color": "@stripe"},
-      {"id": "rumpPatch", "type": "ell", "op": "paint", "c": [-0.86, 1.52, 0], "r": [0.06, 0.16, 0.16], "kc": 0.04, "color": "@rumpP"},
-      {"id": "beam", "type": "horn", "bone": "head", "pts": [[1.0658, 2.1146, 0.0305, 0.05, 1.0], [1.07, 2.12, 0.08, 0.052, 1.0], [1.0767, 2.1286, 0.1593, 0.048, 1.0], [1.0835, 2.1372, 0.2385, 0.045, 0.95], [1.0902, 2.1458, 0.3178, 0.043, 0.85], [1.0969, 2.1544, 0.397, 0.04, 0.7], [1.1036, 2.1631, 0.4763, 0.036, 0.6], [1.1104, 2.1717, 0.5555, 0.03, 0.55], [1.1154, 2.1781, 0.6149, 0.02, 0.55], [1.1188, 2.1824, 0.6546, 0.0, 0.55]], "color": "@antlerBase", "mirror": true, "up": [0.6099, 0.7806, -0.1366], "tip": "@antler", "tipAt": 0.45, "when": "bull"},
-      {"id": "palm", "type": "fin", "bone": "head", "root": [[1.0952, 2.1523, 0.3772], [1.102, 2.1609, 0.4564], [1.1087, 2.1695, 0.5357], [1.1146, 2.1771, 0.605]], "edge": [[1.0454, 2.186, 0.3475, 1.0], [0.9849, 2.2385, 0.3772, 1.0], [0.9286, 2.2964, 0.4564, 1.0], [0.9059, 2.3252, 0.5199, 1.15], [0.893, 2.3374, 0.532, 1.3], [0.8884, 2.3454, 0.5572, 1.3], [0.9022, 2.3384, 0.579, 1.3], [0.9188, 2.3266, 0.5858, 1.15], [0.8841, 2.3693, 0.6744, 1.0], [0.8767, 2.3894, 0.7567, 1.15], [0.8646, 2.4012, 0.77, 1.3], [0.8615, 2.4082, 0.7957, 1.3], [0.8764, 2.4001, 0.8165, 1.3], [0.8932, 2.3879, 0.8219, 1.15], [0.857, 2.4321, 0.9121, 1.0], [0.8543, 2.4484, 0.9935, 1.15], [0.8435, 2.4594, 1.0084, 1.3], [0.8426, 2.4647, 1.0347, 1.3], [0.8591, 2.4552, 1.0536, 1.3], [0.8761, 2.4425, 1.0568, 1.15], [0.8614, 2.4702, 1.1499, 1.0], [0.8755, 2.4703, 1.2138, 1.15], [0.8679, 2.4791, 1.2297, 1.3], [0.8705, 2.4814, 1.2541, 1.3], [0.8874, 2.4705, 1.2682, 1.3], [0.9029, 2.4584, 1.2677, 1.15], [0.9176, 2.461, 1.348, 1.0], [0.9606, 2.4357, 1.3954, 1.15], [0.9581, 2.4407, 1.4133, 1.3], [0.9667, 2.4378, 1.435, 1.3], [0.9851, 2.4245, 1.4412, 1.3], [0.9983, 2.413, 1.4344, 1.15], [1.0318, 2.396, 1.4867, 1.0], [1.0806, 2.3623, 1.5118, 1.15], [1.0837, 2.363, 1.5294, 1.3], [1.0972, 2.3552, 1.5455, 1.3], [1.1145, 2.3413, 1.543, 1.3], [1.1237, 2.332, 1.5308, 1.15], [1.163, 2.3039, 1.5461, 1.0], [1.1912, 2.2732, 1.4962, 1.15], [1.2003, 2.2684, 1.5098, 1.3], [1.2168, 2.2565, 1.5158, 1.3], [1.2292, 2.2447, 1.5032, 1.3], [1.2317, 2.2399, 1.4871, 1.15], [1.2395, 2.2233, 1.4273, 1.0], [1.2418, 2.1938, 1.2688, 1.0], [1.225, 2.1722, 1.0706, 1.0], [1.202, 2.159, 0.8923, 1.0], [1.1728, 2.1541, 0.7338, 1.0], [1.1407, 2.1618, 0.6348, 1.0]], "thick": 0.048, "slope": 1.2, "swell": [0.07, 0.16, 1.2], "color": "@antlerBase", "n": 130, "across": 8, "mirror": true, "when": "bull", "face": [0.6099, 0.7806, -0.1366], "cup": 0.14, "tip": "@antler", "tipAt": 0.35, "rim": 0.05, "rimColor": "@antlerEdge"},
-      {"id": "browT", "type": "horn", "bone": "head", "pts": [[1.0559, 2.1175, 0.1493, 0.032, 0.7], [1.0759, 2.1275, 0.1493, 0.034, 0.7], [1.1759, 2.1175, 0.1893, 0.03, 0.62], [1.2859, 2.1275, 0.2193, 0.026, 0.6], [1.3859, 2.1575, 0.2293, 0.02, 0.62], [1.4659, 2.2075, 0.2243, 0.012, 0.7], [1.5059, 2.2575, 0.2193, 0.0, 0.8]], "color": "@antler", "mirror": true, "up": [0, 1, 0], "tip": "@antlerTip", "tipAt": 0.6, "when": "bull"},
-      {"id": "palmT0", "type": "horn", "bone": "head", "pts": [[0.9216, 2.3184, 0.5512, 0.0216, 0.604], [0.8976, 2.3379, 0.5555, 0.0259, 0.604], [0.8705, 2.362, 0.5609, 0.0222, 0.686], [0.8454, 2.3885, 0.567, 0.0184, 0.768], [0.8225, 2.4174, 0.5736, 0.0144, 0.85], [0.8017, 2.4486, 0.5809, 0.0102, 0.85], [0.7831, 2.4821, 0.5888, 0.0057, 0.85], [0.7667, 2.5179, 0.5973, 0.0, 0.85]], "color": "@antlerEdge", "mirror": true, "up": [0.6099, 0.7806, -0.1366], "tip": "@antlerTip", "tipAt": 0.4, "when": "bull"},
-      {"id": "palmT1", "type": "horn", "bone": "head", "pts": [[0.894, 2.3812, 0.7868, 0.0216, 0.604], [0.8705, 2.4007, 0.7933, 0.0259, 0.604], [0.8391, 2.4291, 0.8025, 0.0222, 0.686], [0.8102, 2.4604, 0.8122, 0.0184, 0.768], [0.7837, 2.4944, 0.8223, 0.0144, 0.85], [0.7598, 2.5311, 0.833, 0.0102, 0.85], [0.7384, 2.5706, 0.844, 0.0057, 0.85], [0.7195, 2.6128, 0.8556, 0.0, 0.85]], "color": "@antlerEdge", "mirror": true, "up": [0.6099, 0.7806, -0.1366], "tip": "@antlerTip", "tipAt": 0.4, "when": "bull"},
-      {"id": "palmT2", "type": "horn", "bone": "head", "pts": [[0.8739, 2.438, 1.0214, 0.0216, 0.604], [0.8513, 2.4573, 1.031, 0.0259, 0.604], [0.8189, 2.4876, 1.0454, 0.0222, 0.686], [0.7891, 2.521, 1.0601, 0.0184, 0.768], [0.762, 2.5572, 1.075, 0.0144, 0.85], [0.7375, 2.5964, 1.0901, 0.0102, 0.85], [0.7157, 2.6385, 1.1055, 0.0057, 0.85], [0.6966, 2.6836, 1.121, 0.0, 0.85]], "color": "@antlerEdge", "mirror": true, "up": [0.6099, 0.7806, -0.1366], "tip": "@antlerTip", "tipAt": 0.4, "when": "bull"},
-      {"id": "palmT3", "type": "horn", "bone": "head", "pts": [[0.8964, 2.4578, 1.2356, 0.0198, 0.62], [0.8777, 2.4748, 1.2489, 0.0238, 0.62], [0.8502, 2.5016, 1.2691, 0.0203, 0.697], [0.8248, 2.5306, 1.2894, 0.0168, 0.773], [0.8013, 2.5617, 1.3097, 0.0132, 0.85], [0.7799, 2.595, 1.33, 0.0093, 0.85], [0.7604, 2.6304, 1.3503, 0.0052, 0.85], [0.743, 2.668, 1.3707, 0.0, 0.85]], "color": "@antlerEdge", "mirror": true, "up": [0.6099, 0.7806, -0.1366], "tip": "@antlerTip", "tipAt": 0.4, "when": "bull"},
-      {"id": "palmT4", "type": "horn", "bone": "head", "pts": [[0.9843, 2.4192, 1.4072, 0.0189, 0.628], [0.9716, 2.4326, 1.4273, 0.0227, 0.628], [0.9551, 2.4514, 1.4541, 0.0194, 0.702], [0.9398, 2.4716, 1.4807, 0.0161, 0.776], [0.9255, 2.4932, 1.5071, 0.0126, 0.85], [0.9124, 2.5162, 1.5332, 0.0089, 0.85], [0.9004, 2.5407, 1.5591, 0.0049, 0.85], [0.8895, 2.5666, 1.5847, 0.0, 0.85]], "color": "@antlerEdge", "mirror": true, "up": [0.6099, 0.7806, -0.1366], "tip": "@antlerTip", "tipAt": 0.4, "when": "bull"},
-      {"id": "palmT5", "type": "horn", "bone": "head", "pts": [[1.104, 2.344, 1.512, 0.018, 0.635], [1.0991, 2.3521, 1.5362, 0.0216, 0.635], [1.0928, 2.3631, 1.5671, 0.0185, 0.707], [1.0868, 2.3753, 1.5975, 0.0153, 0.778], [1.081, 2.3886, 1.6277, 0.012, 0.85], [1.0754, 2.4032, 1.6574, 0.0085, 0.85], [1.0701, 2.4189, 1.6868, 0.0047, 0.85], [1.0651, 2.4357, 1.7157, 0.0, 0.85]], "color": "@antlerEdge", "mirror": true, "up": [0.6099, 0.7806, -0.1366], "tip": "@antlerTip", "tipAt": 0.4, "when": "bull"},
-      {"id": "palmT6", "type": "horn", "bone": "head", "pts": [[1.2093, 2.2566, 1.4824, 0.0171, 0.643], [1.2147, 2.2565, 1.5065, 0.0205, 0.643], [1.2206, 2.2571, 1.5325, 0.0176, 0.712], [1.2263, 2.2589, 1.5585, 0.0145, 0.781], [1.232, 2.2618, 1.5845, 0.0114, 0.85], [1.2376, 2.266, 1.6104, 0.0081, 0.85], [1.2432, 2.2713, 1.6363, 0.0045, 0.85], [1.2487, 2.2777, 1.662, 0.0, 0.85]], "color": "@antlerEdge", "mirror": true, "up": [0.6099, 0.7806, -0.1366], "tip": "@antlerTip", "tipAt": 0.4, "when": "bull"},
-      {"id": "ear", "type": "fin", "bone": "earL", "root": [[1.0385, 2.0864, 0.1076], [1.0415, 2.1055, 0.1008]], "edge": [[1.0374, 2.0805, 0.1158], [1.0242, 2.0859, 0.1841], [1.0119, 2.0915, 0.2196], [1.0003, 2.1005, 0.251], [0.9891, 2.1127, 0.2796], [0.9784, 2.1264, 0.3063], [0.9677, 2.1416, 0.3316], [0.9574, 2.1584, 0.3555], [0.947, 2.1769, 0.3782], [0.9369, 2.1991, 0.3989], [0.946, 2.2034, 0.3685], [0.9555, 2.2038, 0.3389], [0.9653, 2.202, 0.3096], [0.9754, 2.1983, 0.2802], [0.9859, 2.1924, 0.2506], [0.9969, 2.1841, 0.2206], [1.0086, 2.1719, 0.1904], [1.0214, 2.1543, 0.1593], [1.0413, 2.1147, 0.1034]], "corners": [9], "thick": 0.0129, "slope": 0.3, "face": [0.9488, 0.1415, 0.2825], "cup": 0.6, "color": "@ear", "inner": "@earIn", "rim": 0.0045, "innerRim": 0.0067, "mirror": true, "fair": {"r": 0.0134, "sink": 3}}
-    ],
-    "eyes": {
-      "at": [1.2, 1.96, 0.0924],
-      "from": [1.05, 1.96, 0],
-      "r": 0.021,
-      "iris": "@eye",
-      "pupil": "bar",
-      "lid": "@lid",
-      "sink": 0.45
-    },
-    "_about": "the GIANT ELK or Irish elk, Megaloceros giganteus (2026-12-20, tools/creaturegen/rework/icemam/giant_elk.py, on ungulates/ulib.py, the deer frame): EXTINCT -- a giant deer of Pleistocene Eurasia from Ireland to Siberia, ~400,000 to ~7,700 years ago. A stag ~2.1 m at the shoulder: a red deer's build made heavy -- a deep body, a strong neck carried up, a high SHOULDER HUMP falling to a lower rump, long legs (the chamois' mapped on); a small DEER head (straight narrow face, neat muzzle, dark nose pad, no moose nose); the ANTLERS ~3.3 m across (`when: bull`, mirrored): a short round beam (a flattened `horn`) straight out sideways, a forward BROW TINE off its base, and the great PALM (a dished `fin` sheet, ulib.palm_fin) held out to the side tilted up and back, a smooth front edge and seven tines (`horn`s) along its back edge and round its end; the coat as the cave painters saw it -- pale fawn-grey, a dark hump and collar, a dark stripe from the withers across the shoulder, a dark back line, a pale rump patch. Variants hind (no antlers) and fawn; coats painted, plainer, darker. Region: none (extinct; Europe and the north)."
-  },
-  "variants": {
-    "hind": {
-      "params": {
-        "bull": false,
-        "cow": true
-      },
-      "scale": 0.85,
-      "colors": {
-        "hump": "#7a644c",
-        "neck": "#8a7458",
-        "mane": "#7a644c",
-        "stripe": "#6a5644"
-      }
-    },
-    "fawn": {
-      "params": {
-        "bull": false,
-        "cow": false
-      },
-      "scale": 0.45,
-      "colors": {
-        "body": "#9a7a56",
-        "hump": "#8a6c4e",
-        "neck": "#8a6c4e",
-        "mane": "#8a6c4e",
-        "stripe": "#8a6c4e",
-        "back": "#8a6c4e"
-      }
-    }
-  },
-  "_variants": "VARIANTS (species.js variantDef): `hind`, the female -- .85 the stag's size, no antlers, the dark marks faint; `fawn`, .45, no antlers, a plain brown coat",
-  "coats": [
-    {
-      "name": "painted"
-    },
-    {
-      "name": "painted"
-    },
-    {
-      "name": "plainer",
-      "hump": "#6a5440",
-      "neck": "#76604a",
-      "stripe": "#6a5644",
-      "mane": "#6a5440"
-    },
-    {
-      "name": "darker",
-      "body": "#8a7254",
-      "front": "#806a4e",
-      "back": "#6a5440",
-      "hump": "#3a2c22",
-      "neck": "#45362a"
-    }
-  ],
-  "_coats": "COATS: painted (pale fawn-grey, dark hump, collar and shoulder stripe, as at Cougnac); plainer; darker",
-  "_about": "the GIANT ELK or Irish elk, Megaloceros giganteus (2026-12-20, tools/creaturegen/rework/icemam/giant_elk.py, on ungulates/ulib.py, the deer frame): EXTINCT -- a giant deer of Pleistocene Eurasia from Ireland to Siberia, ~400,000 to ~7,700 years ago. A stag ~2.1 m at the shoulder: a red deer's build made heavy -- a deep body, a strong neck carried up, a high SHOULDER HUMP falling to a lower rump, long legs (the chamois' mapped on); a small DEER head (straight narrow face, neat muzzle, dark nose pad, no moose nose); the ANTLERS ~3.3 m across (`when: bull`, mirrored): a short round beam (a flattened `horn`) straight out sideways, a forward BROW TINE off its base, and the great PALM (a dished `fin` sheet, ulib.palm_fin) held out to the side tilted up and back, a smooth front edge and seven tines (`horn`s) along its back edge and round its end; the coat as the cave painters saw it -- pale fawn-grey, a dark hump and collar, a dark stripe from the withers across the shoulder, a dark back line, a pale rump patch. Variants hind (no antlers) and fawn; coats painted, plainer, darker. Region: none (extinct; Europe and the north)."
+ "name":"giant-elk",
+ "shy":10,
+ "graze":0.8,
+ "rest":0.7,
+ "use":"creatures/frames/deer",
+ "print":"cloven",
+ "params":{"s":1.7,"bulk":1.05,"bull":true,"cow":false},
+ "headScale":1,
+ "headTurn":12,
+ "colors":{
+"body":"#a68c6a",
+"back":"#7a644c",
+"belly":"#d0c0a4",
+"front":"#9a8262",
+"neck":"#5a4636",
+"hump":"#4a3a2c",
+"head":"#9a8264",
+"face":"#8e7658",
+"muzzle":"#6e5a48",
+"lip":"#5a4a3c",
+"chin":"#c8b89c",
+"nose":"#1d1714",
+"ear":"#8a7458",
+"earIn":"#c0ac90",
+"limb":"#9a8262",
+"upleg":"#8a7254",
+"leg":"#7a644e",
+"foot":"#2a2420",
+"tail":"#7a644c",
+"tailc":"#7a644c",
+"eye":"#1a120c",
+"lid":"#2a1f18",
+"antler":"#b49a72",
+"antlerTip":"#ece2cc",
+"antlerBase":"#6e5236",
+"antlerEdge":"#e2d4b6",
+"stripe":"#3e3024",
+"rumpP":"#d8c8ae",
+"mane":"#4a3a2c"
+},
+ "legs":{"front":[0.46,1.24,0.21,0.2],"hind":[-0.66,1.26,0.2,0.6]},
+ "rear":[-0.56,1.42,0,0.62,0.42,0.36],
+ "front":[0.3,1.5,0,0.72,0.48,0.38],
+ "neck":[0.64,1.66,0,1.0,1.98,0,0.3,0.2],
+ "head":[1.08,2.0,0,0.15],
+ "muzzle":[1.13,1.95,0,1.5,1.7,0,0.11,0.075],
+ "nose":[1.52,1.68,0,0.055],
+ "ears":[1.04,2.08,0.08,0.95,2.16,0.3,0.07,0.022],
+ "eyes":[1.2,1.96,0.1,0.022],
+ "tail":{"c":[-1.02,1.6],"R":0.12,"a0":0,"a1":-1.0,"r1":0.045,"r2":0.03,"n":3,"sway":12,"speed":0.8},
+ "sculpt":{
+"keep":[],
+"mesh":{"tris":[9000,2600],"focus":{"head":4},"symmetric":true},
+"shade":{"on":"@body","back":0.85,"belly":1.1},
+"shape":[
+{
+"type":"ell",
+"pat":"coarse",
+"hair":0.12,
+"each":"id k color rot mirror kc bone",
+"columns":{
+"c":{"packed":"V3ze%##`)[2##p&[*##j7j7##`1f(##y,o&##Ke(u)u=Z*t)a9j'##u%Q4z,z,~+y(La1~'z,V+##","row":3,"per":1000,"back":0},
+"r":{"packed":"k7u5p2Ky,e(j'Z&o&p.f,z,j/~+~'t%k'7o&Lt)f0e(V+o.7o&j+a)Z*[&j'L`1y0y,8Q(L","row":3,"per":1000,"back":11}
+},
+"rows":[
+["chest",0.12,"@body"],
+["withers",0.12,"@hump",[0,0,-8]],
+["hump",0.14,"",[0,0,-10]],
+["barrel",0.12,"@body",[0,0,-4]],
+["loin",0.12,"@back",[0,0,4]],
+["rump",0.1,"@body",[0,0,12]],
+["haunch",0.08,"",null,true],
+["belly",0.1,"@belly",null,null,0.06],
+["girth",0.1,"",null,null,0.06],
+["scapula",0.08,"@body",[0,0,25],true],
+["breast",0.08,"@front",[0,0,12],true],
+["neckBase",0.12,"@neck",[0,0,45]],
+["neck",0.1,"",[0,0,42],null,null,"neck"]
+]
+},
+{
+"type":"ell",
+"each":"id bone c r pat hair k color rot mirror kc",
+"rows":[
+["crest","neck",[0.72,2.0,0],[0.22,0.07,0.08],"shag",0.3,0.08,"@mane",[0,0,30]],
+["throat","",[0.96,1.72,0],[0.13,0.15,0.12],"",0.3,0.08,"@neck"],
+["arm","legFLu",[0.46,1.1467,0.1708],[0.1954,0.182,0.141],"coarse",0.12,0.084,"@body",[0,0,-22],true,0.07]
+]
+},
+{
+"bone":"legFLl",
+"mirror":true,
+"pat":"coarse",
+"hair":0.12,
+"kc":0.07,
+"each":"id type k color a b ra rb c r",
+"rows":[
+["forearm","cone",0.0504,"@upleg",[0.4292,1.0237,0.21],[0.46,0.5669,0.21],0.1084,0.0608],
+["knee","ell",0.0252,"@leg",null,null,null,null,[0.4646,0.5229,0.21],[0.065,0.0462,0.0586]],
+["cannon","cone",0.0202,"",[0.46,0.4933,0.21],[0.4662,0.196,0.21],0.0564,0.0508],
+["tendon","",0.0168,"",[0.4354,0.4637,0.21],[0.4415,0.2133,0.21],0.026,0.0282],
+["fetlock","ell",0.0202,"",null,null,null,null,[0.46,0.182,0.21],[0.0762,0.0492,0.0678]],
+["pastern","cone",0.0168,"",[0.46,0.168,0.21],[0.4939,0.077,0.21],0.0564,0.0564]
+]
+},
+{
+"type":"ell",
+"kc":0.004,
+"color":"@foot",
+"mirror":true,
+"each":"id bone c rot k",
+"columns":{"r":{"packed":"t>r4b0#(u4m,w'","row":3,"per":10000,"back":0}},
+"rows":[
+["toeo","footFL",[0.5258,0.0376,0.2378],[0,-10,-18],0.0068],
+["toei","",[0.5258,0.0376,0.1822],[0,10,-18],0.0068],
+["dewF","legFLl",[0.4138,0.098,0.21],[0,0,30],0.01]
+]
+},
+{
+"mirror":true,
+"pat":"coarse",
+"hair":0.12,
+"kc":0.07,
+"each":"id type bone k color c= r a b ra rb rot pts|4|10000|0",
+"columns":{"c":{"packed":"ob*wT0Su%mn%_<##nT&Qh)x,d;Z7##vHwt(##","row":3,"per":10000,"back":0}},
+"rows":[
+["thigh","ell","legHLu",0.0798,"@body",0,[0.2886,0.2527,0.1752],null,null,null,null,[0,0,-12]],
+["stifle","","",0.0638,"",0,[0.1237,0.0997,0.1134],null,null,null,null,[0,0,-15]],
+["gaskin","cone","",0.0479,"@upleg",null,null,[-0.5847,0.9942,0.2],[-0.7051,0.6706,0.2],0.1547,0.0701],
+["ham","tube","",0.0798,"@body",null,null,null,null,null,null,null,"ta,Qf0kp%yr%v8Sx%##u4t8Vk%##u4x8lf%##w4"],
+["hock","ell","legHLl",0.0239,"@leg",0,[0.0722,0.0479,0.0536]],
+["hockPt","sphere","",0.0239,"",0,0.0454],
+["hcannon","cone","",0.0192,"",null,null,[-0.6871,0.5771,0.2],[-0.66,0.1862,0.2],0.0589,0.0509],
+["htendon","","",0.016,"",null,null,[-0.7202,0.5482,0.2],[-0.6811,0.203,0.2],0.0247,0.0268],
+["hfetlock","ell","",0.0192,"",0,[0.0724,0.0467,0.0644]],
+["hpastern","cone","",0.016,"",null,null,[-0.66,0.1596,0.2],[-0.6269,0.0731,0.2],0.0536,0.0536]
+]
+},
+{
+"type":"ell",
+"kc":0.0038,
+"color":"@foot",
+"mirror":true,
+"each":"id bone rot k",
+"columns":{"c":{"packed":"sy)y3n[&#&f;mT%i=s/","row":3,"per":10000,"back":0},"r":{"packed":"l<V3s/#(U3d+o'","row":3,"per":10000,"back":0}},
+"rows":[["htoeo","footHL",[0,-10,-18],0.0065],["htoei","",[0,10,-18],0.0065],["dewH","legHLl",[0,0,30],0.0095]]
+},
+{
+"type":"ell",
+"bone":"head",
+"each":"id k color rot mirror op when kc wet",
+"columns":{
+"c":{"packed":"QT%u~%##7k'a'UKe[&`'t)t%Aa)u%Bz,j'o&t=u1f(f(e(t%z4o&7Z.p&8","row":3,"per":1000,"back":2},
+"r":{"packed":"u)a)z(j'`'o&f,u%V%t).AU%K.~%U%AV+.7o*O##`%K[%u%)q%","row":3,"per":1000,"back":0}
+},
+"rows":[
+["cranium",0.05,"@head",[0,0,-30]],
+["pedicle",0.03,"",null,true,null,"bull"],
+["face",0.05,"@face",[0,0,-40]],
+["cheek",0.05,"@head",null,true],
+["muzzleB",0.04,"@muzzle",[0,0,-40]],
+["noseP",0.02,"@nose",[0,0,-40],null,null,null,0.01,0.4],
+["jaw",0.04,"@head",[0,0,-40],true],
+["chin",0.03,"@muzzle",[0,0,-40]],
+["nostril",0.006,"@nose",[0,20,-50],true,"sub"],
+["mouth",0.006,"",[0,0,-40],null,""]
+]
+},
+{
+"each":"id type color c r bone rot pts|5|10000|1 op kc mirror tip tipAt when pat hair k up root|3|10000|0 edge|4|10000|0 thick slope swell n across face cup rim rimColor",
+"rows":[
+["tailDock","ell","@back",[-0.88,1.62,0],[0.06,0.05,0.05],null,[0,0,30],null,null,null,null,null,null,null,"coarse",0.12,0.04],
+["tail","tube","@tailc",null,null,"tail",null,[[-0.89,1.64,0,0.045],[-0.95,1.6,0,0.042],[-0.99,1.52,0,0.034],[-1.0,1.45,0,0.016]],null,null,null,null,null,null,"",0.12,0.02],
+["shoulderStripe","ell","@stripe",[0.38,1.55,0],[0.05,0.36,0.5],null,[0,0,-28],null,"paint",0.03],
+["backLine","","",[-0.25,1.78,0],[0.6,0.06,0.08],null,[0,0,-4],null,"",0.03],
+["rumpPatch","","@rumpP",[-0.86,1.52,0],[0.06,0.16,0.16],null,null,null,"",0.04],
+["beam","horn","@antlerBase",null,null,"head",null,"qi.wy8k1[:fy-vg.dw8f,`9ey-V%e%]1o&##&##%8Z:%##&8Z:#&%7Z:##&&7[:&%%K[:GOu,t%[:CMs,e(##",null,null,true,"@antler",0.45,"bull",null,null,null,[0.6099,0.7806,-0.1366]],
+["palm","fin","",null,null,"",null,null,null,null,true,"",0.35,"",null,null,null,null,"tv.l]9or'R'w'ZG~&w']Gn&c'vB","n`.kl9fe'fy-y>a;Z1##Q=s=ZG##T.v0[@pg%r)e)c)pg%R&k'Z/##W*U'q-##c+[)R'og%d3~6cKog%^'|,lHpg%b)]){)pg%b%V'e/##n*l']-##g+d)d&og%T4o7ULog%Y%]+YHpg%u(z(n*pg%5b&q/##a+Z(d,##k+n)e%og%i*`0cMog%^*&d@pg%b'{'T+pg%X%R%x.##i+w(^*##z*b)-og%j*X%qGog%V7[/T9pg%U%[&}+pg%w'^%o-##Y,z)t&##y)U)Q'og%z2j+];og%q9}2X/pg%c%2w+pg%Q*f'X+##q+X*U%##U(V(d)og%g5g0v*og%j0n1X:pg%S(V&S*pg%a+^)p&##i)[)l)##V%V&W+og%g'b+k>og%R%U1ek%##f+l-T}%##Z.x)[t%##}0X&ek%##]2e'~O##",0.048,1.2,[0.07,0.16,1.2],130,8,[0.6099,0.7806,-0.1366],0.14,0.05,"@antlerEdge"],
+["browT","horn","@antler",null,null,"",null,"_e.V{8bg%[2V{*c[.ov8ag%`1U{*kGy,u5o&jGf(z,e(##p>e(z,y,Ku5y,z,o*Kp>t5#&t%z,",null,null,true,"@antlerTip",0.6,"",null,null,null,[0,1,0]]
+]
+},
+{
+"type":"horn",
+"bone":"head",
+"color":"@antlerEdge",
+"mirror":true,
+"up":[0.6099,0.7806,-0.1366],
+"tip":"@antlerTip",
+"tipAt":0.4,
+"when":"bull",
+"each":"id pts|5|10000|1",
+"rows":[
+["palmT0","mU-dz:~e)m-f})]a-rq:Sd)p+e})b%S&:j'fHLT%2%##PT%.'##NR%2'eHPR%0)##PR%0;##"],
+["+","aw,`i;qt+m-f})tS-n`;uq+p+e})h'}'Z%j'fHV%_%.%##T%Z%,'##X%Z%0'eHV%]%*)##V%Z%0;##"],
+["+","dn,kT<}T.m-f})ex,}y;p~-p+e})a(z(W&j'fHX%c%*%##Z%]%('##X%a%('eHZ%_%*)##Z%a%&;##"],
+["+","dx,b^<XZ0v,kV*qR-uU<[T0Q+jV*z'b(T'`'[FNP&##7JN##%8NP##)ZFJN##'##NP&9##"],
+["+","gr-Zz;ez1d,VZ*Ux-[t;gq1q*UZ*p%d&~&W'zD<@'#&8@''##<@)'yD:B')##:@)5##"],
+["+","pz.uW;Q|2Q,[^*w|.XT;[q2c*Z^*?_%~&}&QD*<-%7(:'%8(>-'~C*:))##*:-5##"]
+]
+},
+{
+"mirror":true,
+"each":"id type bone color pts|5|10000|1 up tip tipAt when root|3|10000|0 edge|3|10000|1 corners thick slope face cup inner rim innerRim fair",
+"rows":[
+["palmT6","horn","head","@antlerEdge","g|/|^:xn2m+ua*Sz/}^:Vd2T*ta*.2Ju&pB'<##'#&:#(%>%'oB##:##)##%:'5##",[0.6099,0.7806,-0.1366],"@antlerTip",0.4,"bull"],
+["ear","fin","earL","@ear",null,null,null,null,null,"k]._m8wS%a%h,Q'","T].pj8gW%{b.]h8U96(k22i%v%,e%[%.BI##B?,D?%F;*o%Kj,|+q:,r%4*O**I%,O'.S%+2r%':c&5X't-Q/",[9],0.0129,0.3,[0.9488,0.1415,0.2825],0.6,"@earIn",0.0045,0.0067,{"r":0.0134,"sink":3}]
+]
+}
+],
+"eyes":{"at":[1.2,1.96,0.0924],"from":[1.05,1.96,0],"r":0.021,"iris":"@eye","pupil":"bar","lid":"@lid","sink":0.45},
+"_about":"the GIANT ELK or Irish elk, Megaloceros giganteus (2026-12-20, tools/creaturegen/rework/icemam/giant_elk.py, on ungulates/ulib.py, the deer frame): EXTINCT -- a giant deer of Pleistocene Eurasia from Ireland to Siberia, ~400,000 to ~7,700 years ago. A stag ~2.1 m at the shoulder: a red deer's build made heavy -- a deep body, a strong neck carried up, a high SHOULDER HUMP falling to a lower rump, long legs (the chamois' mapped on); a small DEER head (straight narrow face, neat muzzle, dark nose pad, no moose nose); the ANTLERS ~3.3 m across (`when: bull`, mirrored): a short round beam (a flattened `horn`) straight out sideways, a forward BROW TINE off its base, and the great PALM (a dished `fin` sheet, ulib.palm_fin) held out to the side tilted up and back, a smooth front edge and seven tines (`horn`s) along its back edge and round its end; the coat as the cave painters saw it -- pale fawn-grey, a dark hump and collar, a dark stripe from the withers across the shoulder, a dark back line, a pale rump patch. Variants hind (no antlers) and fawn; coats painted, plainer, darker. Region: none (extinct; Europe and the north)."
+},
+ "variants":{
+"hind":{"params":{"bull":false,"cow":true},"scale":0.85,"colors":{"hump":"#7a644c","neck":"#8a7458","mane":"#7a644c","stripe":"#6a5644"}},
+"fawn":{
+"params":{"bull":false,"cow":false},
+"scale":0.45,
+"colors":{"body":"#9a7a56","hump":"#8a6c4e","neck":"#8a6c4e","mane":"#8a6c4e","stripe":"#8a6c4e","back":"#8a6c4e"}
+}
+},
+ "_variants":"VARIANTS (species.js variantDef): `hind`, the female -- .85 the stag's size, no antlers, the dark marks faint; `fawn`, .45, no antlers, a plain brown coat",
+ "coats":[
+{
+"each":"name hump neck stripe mane body front back",
+"rows":[["painted"],[""],["plainer","#6a5440","#76604a","#6a5644","#6a5440"],["darker","#3a2c22","#45362a",null,null,"#8a7254","#806a4e","#6a5440"]]
+}
+],
+ "_coats":"COATS: painted (pale fawn-grey, dark hump, collar and shoulder stripe, as at Cougnac); plainer; darker",
+ "_about":"the GIANT ELK or Irish elk, Megaloceros giganteus (2026-12-20, tools/creaturegen/rework/icemam/giant_elk.py, on ungulates/ulib.py, the deer frame): EXTINCT -- a giant deer of Pleistocene Eurasia from Ireland to Siberia, ~400,000 to ~7,700 years ago. A stag ~2.1 m at the shoulder: a red deer's build made heavy -- a deep body, a strong neck carried up, a high SHOULDER HUMP falling to a lower rump, long legs (the chamois' mapped on); a small DEER head (straight narrow face, neat muzzle, dark nose pad, no moose nose); the ANTLERS ~3.3 m across (`when: bull`, mirrored): a short round beam (a flattened `horn`) straight out sideways, a forward BROW TINE off its base, and the great PALM (a dished `fin` sheet, ulib.palm_fin) held out to the side tilted up and back, a smooth front edge and seven tines (`horn`s) along its back edge and round its end; the coat as the cave painters saw it -- pale fawn-grey, a dark hump and collar, a dark stripe from the withers across the shoulder, a dark back line, a pale rump patch. Variants hind (no antlers) and fawn; coats painted, plainer, darker. Region: none (extinct; Europe and the north)."
 }

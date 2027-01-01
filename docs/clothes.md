@@ -10,6 +10,8 @@ pattern of the same language the buildings' finishes use (docs/patterns.md), in 
     assets/clothes/*.json          garments: components, their parameters, the fabrics they are cut from
     assets/clothes/wardrobe.json   who wears what: the garments and dyes a villager is dressed from
     assets/patterns/fabrics.json   the cloths: weaves, stripes, checks, twill, mail, leather... (four colour slots)
+    assets/clothes/builder*.json   the clothing builder: its outfit, its menus (what things are called, what is offered)
+    drape.js                       how a hanging piece falls: the body's outline -> the oval sections of a loft (engine/loft.js)
     clothes.js                     the tailor: an outfit and a body -> the parts the figure engine draws
     people.js                      the body; asks clothes.js to dress it
 
@@ -47,11 +49,8 @@ walking, seated, lying and carrying copies of one villager agree). Before it eve
 
 What a wider body asks of the rest: the ARMS lean out further than the canon's 5.5 degrees where the waist, the hips or
 a woman's thighs below the shoulders would take them in (`abduction`, at most ARM_TOUCH of the arm's radius lying in the
-body: a hand rests against the thigh); what stands off the trunk clears the belly (`POT_CLEAR` added to the torso's
-clearing depth) and a hung piece's top ring clears the torso's depth as well as its width (clothes.js: before, a skirt
-from a fat man's waist had to make up his belly in its first centimetre and flared out flat as a millstone) -- its
-oval made ROUNDER first, up to a circle (a piece not over the arms: its squash at least the trunk's clearing depth;
-shell.js clamps a squash at 1), then wider: a fat man's doublet skirt at the canon's .85 was .34 m round, now .29. Fitted
+body: a hand rests against the thigh); what hangs clears the belly by the body's outline
+(`trunkReach`, its `pot`), before more than behind. Fitted
 cloth -- a bodice, a sleeve, hose -- is laid on the body's own parts and fits whatever it is.
 
 Known (2026-11-03, clipcheck): a SEATED short skirt's lap (people.js LAP_SHORT, LAP_SQUASH) lets the thighs through it
@@ -82,30 +81,29 @@ A PIECE is a sheet laid round a HOST -- a region of the body -- between two LAND
 A landmark may be moved by metres (`"waist + 0.05"`) or the piece may stop at a fraction between two (`"0.6 knee"`).
 Round the host it is CLOSED (it goes all the way round: a sleeve, a skirt) or OPEN (`wrap`: an arc about the figure's
 front, in degrees -- a cloak open at the front is `{ "centre": 180, "span": 320 }`, an apron `{ "centre": 0, "span": 110 }`).
-Along it, it may FOLLOW the body (`ease` 0: a bodice, hose, a fitted sleeve) or stand off it: `ease` metres, and
-`flare` -- how much wider it gets per metre down (a skirt's A-line, a bell sleeve's mouth) -- and how it clears what is under it (`fit`: "flare", its ring stays and its flare grows, a kirtle hugging the waist over the hips; "ring", its drape stays and its ring grows, a cloak over the arms; a param of the piece -- the skirt component's `fit` -- so a garment can choose: the long chiton, the peplos, the stola and a woman's tunica fall STRAIGHT from the hips, `fit` "ring" with a flare of .1, where the one cone that cleared the hips 20 cm under the waist went on at that slope to the floor, a 1.1 m bell; a man's knee-length chiton or tunica keeps its flare for the stride). A piece that hangs -- a skirt
-from the waist, a cloak from the shoulders -- is a `hang`: its own cone from a ring round the body, swinging behind the
-stride, not following the legs. One hung over the arms (`arms` true) clears them both; `arms` "left" or "right"
-(2026-10-29) clears that arm alone, its ring set off toward it and the other arm free outside it -- and its top may
-FALL ROUND IT (`edge` [drop, high]: at its own top at `high` -- degrees, or a side by name -- `drop` metres lower
-opposite). So the himation and the toga are worn: the `mantle`'s `over` "left" covers that shoulder with its cape
-(`capeCentre`, `capeSpan`) and its edge crosses the chest from it to under the right arm, the tunic showing above.
-The cape covers THAT SHOULDER ALONE (2026-10-30: the himation's 40..150 degrees, the palla's 35..165): wider, round the
-chest's front and the back where the falling edge has dropped away, it ended in a short capelet of its own, its pleated
-hem a row of beads across the bust and the shoulder blades.
+Along it, it may FOLLOW the body (a bodice, hose, a fitted sleeve; `loose` stands it off, most between the landmarks) or
+HANG from it (`kind` "hang"): a skirt from the waist, a cloak from the shoulders, swinging behind the stride. How it falls
+is drape.js: laid on the body's outline from its top edge down it never goes inside what is under it (`ease` clear), falls
+straight from the widest thing above it, or follows the body back in by `hug` (a gown's waist) and `taper` (a pencil
+skirt); `flare` is how much wider it gets a metre below the hip, `puff` from its very top (a gathered skirt), `train` more
+behind, `curve` late (a trumpet) or early (a bell). It is drawn as a LOFT, an oval at each of at most six knots down it
+(until 2026-12-30 one cone: whatever cleared the hips stood off the waist, the hump round every dress). `sewn` 1 starts
+it in the cloth above, no step where a bodice and its skirt meet. One hung over the arms (`arms` true) clears them both;
+`arms` "left" or "right" (2026-10-29) clears that arm alone, its axis set off toward it and the other arm free outside it --
+and its top may FALL ROUND IT (`edge` [drop, high]: at its own top at `high` -- degrees, or a side by name -- `drop` metres
+lower opposite). So the himation, the toga, the palla and a sari's end are worn: the `mantle`'s `over` "left" hangs it from the collar over
+that shoulder and its edge crosses the chest from there to under the right arm, one cloth (until 2026-12-30 a cape over the
+shoulder and a body under it, the shoulder bare where they did not meet).
 Down its OPENING the ends of the cloth hang in a CASCADE (2026-10-30, a piece's `cascade` [out, step]: the mantle's
 up to .11 m out, the first .09 m down and each further apart and deeper as they fall, each easing out and turning
 back in short (shell.js `CASCADE`) -- layerIn zigzags the opening's edges, so the silhouette of a himation's slit or a
 chlamys's open side is the classical zigzag of folded ends, not a ruled line). Under such an edge the folds are SWAGS (2026-10-30, shell.js `SWAG`): they run along it -- the himation's roll, the
 toga's sinus -- close at the edge and wider below, giving way to the hanging folds a hand's breadth or two further down
 (the edge used to cut straight across the hanging folds over a plain front: a board). The wrap's angle counts from the
-front toward the figure's LEFT (`left` is 90): the himation (centre 160, span 330: a slit at the right front), the
+front toward the figure's LEFT (`left` is 90): the
 chlamys and the paludamentum (centre 110: open down the right side, pinned at the right shoulder) were set as though it
-counted to the right, their openings on the wrong side; the toga is CLOSED round the body (span 360), its sinus falling
-to the right hip. Its ring clears what hangs under it with the rings' centres apart by both offsets (a himation set off
-toward the left shoulder clears a chiton's skirt under the free right arm too), and as far down as that goes -- by
-its flare where it fits by its ring (`fit` "ring": the ring for the body and the arms, the flare for a flared hem
-under it, so it stays close at the chest).
+counted to the right, their openings on the wrong side; the toga, the himation and the palla are CLOSED
+round the body (span 360), the toga's sinus falling to the right hip. It clears what hangs under it with the two axes apart by both offsets.
 Mantles (himation, toga, palla, chlamys, paludamentum, shawl) are layer 5, as a cloak is: worn over the girdle.
 
 OPENINGS are cut out of the sheet, in its own coordinates: a NECKLINE at its top edge (`round`, `scoop`, `v`, `square`,
@@ -147,6 +145,55 @@ keep a picture of each colouring: it bakes each fabric once into a layer of a te
 (red, green and blue are slots 1-3, slot 0 what is left), and the colours come from the garment -- so every fabric is
 every dye, a whole village is dressed from one small array, and a pattern is exact where it is sharp and mipmapped where
 it is far. The dyes are palettes (`assets/patterns/palettes.json`): madder, woad, weld, walnut, undyed linen and wool...
+
+## Cuts, choices and the builder (2026-12-30)
+
+A garment is mostly a CUT with its choices made. The cuts are components: `top` (bodice, sleeves, collar), `frock` (a top and
+a skirt joined at the `waistline`, a sash over the seam), `trousers`, `skirt-cut`, `coat`; under them `bodice`, `sleeve`,
+`skirt`, `collar`, `lapel`. Each names its CHOICES, a word standing for a set of its params:
+
+    "choices": { "neckline": { "scoop": { "cut": "scoop", "neckFront": 0.09 }, ... }, "length": { "knee": "knee + 0.03", ... } }
+
+and a garment is a few words (assets/clothes/sheath-dress.json): `"params": { "neckline": "scoop", "sleeves": "none", "skirt":
+"sheath", "length": "knee" }, "use": [ { "use": "clothes/components/frock", "pass": true } ]`. `pass` hands all it was given
+on to the component; what the `use` says itself in `params` is fixed. Levels are settled one over the other -- the component's
+defaults, the garment, the wearer (an outfit's `{ garment, params, fabrics }`) -- and at one level a number beats the word that
+stands for it. A landmark's name is always the landmark: no param may be called `waist` or `collar` and be used in an
+expression. `clothes.js choicesOf(def, params)` says what is left to choose. A `type` (dress, top, coat...) and a `period`
+file a garment in the builder's shelf.
+
+**The clothing builder** (assets.html, People & clothes; `assets.html?a=clothes/builder`; viewer/clothesbuilder.js): pick a
+garment by type and period, then its cloth and dye a slot, its choices and a few numbers, on a woman, a man or a child, over
+other pieces. It edits `clothes/builder.json`; a piece's `copy` is the garment as a file of its own for assets/clothes/. A
+new choice in a component shows by itself once builder-menu.json names it. Slots: `main`, `trim`, and `skirt`, `collar`
+where the cut has them (the main cloth as WORN unless given: a dyed tunic's skirt is dyed too).
+
+**A collar** (`kind` "collar") is a sheet stood up round the neck and folded over: `stand`, `fall`, `spread`, `tip` (its points),
+`gap` (open at the front); `setts` waves `sett` high round its edge make it a RUFF, modelled on the cloth grid near by (shell.js GOFFERED). **Lapels** are a worn layer with `lapel` "notch" or "shawl", drawn along the coat's v. **`over`** lays
+a worn piece on its own garment's skirt too (a sash); a garment's `waistband` true tucks a top of its layer in.
+
+**What there is** (170 garments): dresses and robes of every period in the menu, tops, skirts, trousers, coats, cloaks, headwear,
+footwear, armour. A new garment is its file, its line in wardrobe.json `garments` and in assets/index.json.
+
+## Hands on the skirt, not in it (2026-12-30)
+
+engine/yield.js, at the end of every pose (skeleton.js `writeAnimal`): where a forearm or a hand lies in the cloth hanging beside
+it, the whole arm swings out about its shoulder until it lies on it -- any skirt, gait, gesture. What it holds goes along upright.
+Left alone: an arm the cloth is draped over, and one held in a position (a statue's, a trade's).
+SEATED in a mantle over the arms, one or both, a sari's end too (people.js `seatPose`), the mantle ends gathered above the elbows, the forearms out from under
+it, its cloth worn on the back below: to the seat, the forearms carried its hem out before the belly, a tray.
+An APRON goes on over the lap and down the fall by what is left of its length; the fall itself hangs its whole length to the floor.
+A RAISED FOREARM lets go of a mantle (shell.js `CLING.slide`): the cloth slides back to the elbow and the arm comes out of its
+folds. The clip check counts neither that nor a drape.
+A WIDE SLEEVE HANGS FLAT (shell.js `CLING.flat`): its two sides fall together, across a level arm, across the body on one
+hanging or raised, never narrower than `flatMin` a side (room for the arm; no step at the elbow). The widest (skeleton.js
+`SLIDE.wide`: a houppelande's, a bliaut's) hangs from the elbow of a raised arm, the forearm out of its mouth; the sleeve
+round the arm under it ends at the wrist.
+A SKIRT OVER TROUSERS clears the thigh as it is dressed (clothes.js `onLegs`: the muscles' swell, the cloth on it), its folds
+cut no deeper than the room left over the limb under them (`roomD`), and a mantle clears the belly as well as the chest.
+A SHIRT OVER A WAISTBAND comes out to it over 6 cm (shell.js `OVER_EDGE`): the hidden waistband is kept on the belly for that.
+The trunk's painted folds run down the whole of it, not from each part's top (both were a ledge at the waist).
+HATS are cut in cranium radii times people.js `HAT_ROOM` (room for the hair; a child's head is rounder). A hat is never darned.
 
 ## Components and garments
 
@@ -193,6 +240,10 @@ In the world a landmark's people wear its dress (architecture.js `DRESS`: the Gr
 Pantheon Roman, the Temple of Heaven Chinese, the Gothic cathedrals and the castle Gothic), and two in five wanderers
 dress as the people of a landmark standing in that world (or of any style when none has one). The village keeps its own.
 
+**Who wears it (2026-12-30).** A period may also say how its people are drawn: `looks` in `assets/world/periods.json`,
+the weights of the skins (pale to dark) and of the hair colours (black to blond, grey, red; people.js `SKIN`, `HAIR`).
+Without it all are equally likely.
+
 ## The tailor
 
 `clothes.js tailor(form, outfit, { add, bone })`: people.js builds the body and hands it a FORM -- each host's parts
@@ -204,11 +255,9 @@ arms beside it. The tailor:
   landmarks);
 * lays a WORN piece on each part it reaches, in that part's own coordinates, its fabric's repeat carried across the
   joints (and a hem band as a layer of its own over the piece's last centimetres);
-* builds the STANDING pieces from the skin out, each clearing the torso (flattened: `squash`, its depth against its
-  width), the arms if it says (`arms`: a cloak, a cape) and whatever already hangs there -- a mail skirt over a
-  gambeson's, a tabard's over both. `fit` says how: "flare" keeps its ring and widens its flare (a kirtle hugging the
-  waist over the hips), "ring" keeps its drape and widens its ring (a hood's fall over the arms). Pieces hung end to
-  end (a cape and its fall) meet in one ring;
+* builds the STANDING pieces from the skin out, each over the body's outline (engine/trunk.js `trunkReach`, the same masses
+  the shader draws), the cloth worn there, the arms if it says (`arms`) and whatever already hangs -- a mail skirt over a
+  gambeson's, a tabard's over both;
 * lays whatever is worn OVER a standing piece on the torso onto it too, where it reaches (a belt round a skirt's
   top, an apron on it);
 * drops what cannot be seen: a layer an outer one covers everywhere on a part (the chemise under a kirtle's bodice);
@@ -216,14 +265,15 @@ arms beside it. The tailor:
 
 It returns the parts' layers, the standing parts (already added), the skirts and the height of the lowest hem --
 the legs a skirt covers are not drawn, and a skirted walk takes shorter strides. Seated, a short skirt becomes a lap
-riding up the thighs, cut open `LAP_SHORT` of the way to the knees, the thighs and the knees out of it (2026-10-30: it
+riding up the thighs from the hips' crease, drawn close over them, cut open `LAP_SHORT` of the way to the knees, the thighs and the knees out of it (2026-10-30: it
 rounded off closed past the knees, a lens of cloth lying on them like a tray); a long one (2026-10-29: it tilted
-forward whole, a bell half again as wide as the knees) is a LAP over the thighs -- flattened, its end short of the
-knees by `LAP_BACK` of its radius so it rounds just past them -- and a FALL, a part of its own hung straight down
+forward whole, a bell half again as wide as the knees) is a LAP over the thighs -- flattened, its end well short of
+the knees (`LAP_BACK` of its radius), the fall rolling over them -- and a FALL, a part of its own hung straight down
 before the shins to the floor, its hem band and folds going on from the lap's: hung forward of the lap's end by what
 its flatter depth lacks (`FALL_TUCK` of it, its open top kept inside), so the cloth rolls over the knees into it --
 hung at the end itself, the lap's round end stood out over it, a cushion on the knees (people.js `LAP`, `LAP_SQUASH`,
-`LAP_BACK`, `LAP_SHORT`, `FALL_SQUASH`, `FALL_FLARE`, `FALL_TUCK`). A seated build's skirts are no rig's to drape
+`LAP_BACK`, `LAP_SHORT`, `FALL_SQUASH`, `FALL_FLARE`, `FALL_TUCK`). Behind it the same cloth is WORN on the seat and the
+thighs' roots, where the lap does not reach (2026-12-30: bare). A seated build's skirts are no rig's to drape
 again (`motion.skirts` empty). A mantle wrapped round the legs (a piece's `lap`: the toga, the himation, the palla) is
 cut at the seat and its cloth from the waist down becomes a skirt of its own for the lap and the fall, closed and round
 the torso; the skirts under it are under it everywhere and are not drawn. So is a HIGH-WAISTED skirt (a stola's, from
@@ -248,7 +298,7 @@ The Greek town's watch is `soldier-greek` (a short madder chiton, clothes/pterug
 clothes/cuirass in bronze, sandals, the crested helmet) with items/kits/guard-greek (dory or xiphos, the aspis); the
 Roman's `soldier-roman` (the red tunica, pteruges, the cuirass in `plain:steel`, a belt, sandals, the helmet with a
 scarlet plume) with items/kits/guard-roman (pilum, gladius or spatha behind the scutum). The cuirass is a sleeveless
-bodice to the waist, the pteruges a skirt from it: two garments, so either is worn alone. build/periodcheck.mjs asks
+bodice to the waist, the pteruges a skirt from it: two garments, so either is worn alone. test/periodcheck.mjs asks
 the outfit, its garments and every kit item to be there.
 The Japanese town's watch is `soldier-japanese` (an indigo kosode, grey trousers, clothes/lamellar -- the do and its
 kusazuri in fabrics/lamellar, black lacquer laced red -- a black sash, the steel cap) with items/kits/guard-japanese
@@ -361,13 +411,7 @@ per-garment fixes:
   over the shoulders (mantle.json: `cling` with the body, `open` at its wrap) was a cone 4 cm deep and a quarter metre
   wide, a flat millstone's brim round the neck standing a hand off the back; it now slopes over the shoulder, its folds
   showing, and the mantle's top lies on the back below it.
-- **A cape lies on the shoulders; a mantle falls in under the arms** (2026-10-30, shell.js `CLING.tent`, `CLING.fall`;
-  mantle.json `capeTo`, `capeCling`, `edgeHigh`). Laid on, a piece lies WHOLLY on what it drapes over at its top, its
-  own cling coming back over the settle, and it reaches over what lies BELOW it too, less by `tent` metres a metre above
-  a part's end: the cape, from the neck to its `capeTo` halfway down the upper arm, spans as a tent onto the shoulders'
-  round and lies on the arm (to the arm's top, wholly above the chest's end and the shoulder joints, it had nothing to
-  fall from and stood a flat millstone, shown wherever the mantle's edge fell below it). Its `capeCling` is whole: only
-  cloth UNDER a piece holds back its cling (clothes.js `holds`: a gown's skirt is not under a cape). An arm a mantle
+- **A mantle falls in under the arms** (2026-10-30, shell.js `CLING.tent`, `CLING.fall`). An arm a mantle
   covers holds it out only so far below the arm's end -- it gives `fall` metres a metre past it (the torso and the legs
   do not): the cloth falls in from the elbows toward the hips, where it hung a box's walls straight down from both
   elbows to the hem. A mantle over both shoulders can still have a FALLING EDGE (`edgeHigh`: the side it falls from,
@@ -462,7 +506,11 @@ per-garment fixes:
 
 ## Checking for clipping (2026-10-23)
 
-`python3 build/clipcheck.py [QUERY]` (clipcheck.html, clipcheck.js; no GPU, a couple of seconds) dresses people of
+(2026-12-30: the check knows the DRAPE -- a limb in a piece's `cling.over`, with an arm its forearm and hand, has the cloth laid
+over it by the shader and is no clip --, a hand's flatness, the lofts. Counts from before are not comparable: the same clothes
+went from 9,949 kinds to 5,449 by the drape alone, then to 3468 by the arms' yielding, the seated mantles and flat hands. It reads 4,177 since the widest sleeves hang from a raised arm's elbow: the forearm coming out of them is counted, and meant.)
+
+`python3 test/clipcheck.py [QUERY]` (clipcheck.html, clipcheck.js; no GPU, a couple of seconds) dresses people of
 every style and kind, `n=` seeds each (4), standing, sitting, carrying, on guard and drawing a bow, and poses each
 through `CLIP_STATES` -- a walk's and a run's stride at eight points, every gesture at eight moments -- with the
 skeleton's own `writeAnimal`. Every HANGING piece (skirts, cloaks, capes, hoods' falls, bell sleeves: the cut cones of
@@ -475,8 +523,8 @@ sleeve always meets the upper arm at the elbow). It prints the worst of each gar
 person to see it on: `wardrobe.html?specs=[that person]&crowd=0` (`&gesture=` in the spec, `&t=` to freeze), and
 `clipcheck.html?specs=[...]` lists that person's every clip by the parts' own ids.
 
-Known and left (2026-10-23): with the forearm raised, a bell sleeve tips toward the plumb line and onto the upper
-arm (shenyi, ruqun, houppelande: ~6 cm) -- a real sleeve slides down the arm and folds, which a rigid cone cannot;
+Known and left (2026-10-23): with the forearm raised, a middling bell sleeve tips toward the plumb line and onto the
+upper arm (shenyi, ruqun: ~6 cm) -- a real sleeve slides down the arm and folds, which a rigid cone cannot;
 and a hood's fall that a raised arm goes through (the bow-drawing arm). The cloak now lifts with the arm (above).
 
 THE HAIR UNDER A HAT (clipcheck.js `hairClips`, in the same run): the mesh hair of everyone wearing something on the
@@ -487,7 +535,10 @@ covers the nape); a brim (a slab a few centimetres thick) covers nothing. The ch
 cut lies behind its centre -- meant for the brims, it skipped all the hoods, caps, headscarves and turbans, so these
 were never checked and never counted as cover. Found then: under a headscarf or a maphorion the flat hair's ends
 showed at the nape below it; a garment that covers the hair whole now says so (`"hair": "none"`: headscarf,
-maphorion) and people.js draws none under it. Left: a poke bonnet shows the hair at the nape (as it does), a hood's
+maphorion) and people.js draws none under it; under a coif or a bonnet it is tucked up (`"hair": "tucked"`,
+`items/hair/tucked`): it shows over the brow and ends inside the linen above the nape. A hairstyle worn under something says `"covered": true`,
+and the face then puts no flower in it (heads.js `hairFaceParams`). The scalp itself is drawn in the hair's colour
+wherever the haircut's cap covers it (face.js `hairy`), so thin hair shows no skin. Left: a poke bonnet shows the hair at the nape (as it does), a hood's
 ball by the check's reckoning (its fall hides it: seen from behind).
 
 ## A sleeve bends as one sheet (2026-10-24)
@@ -562,8 +613,37 @@ where the arm's shell meets the torso's, as before.
   hood's cape above its fall, a mantle's cape above its body): no wave, dags or border there -- once the hems waved for
   real, they cut slivers of holes along those seams. The hood's fall flares .25 in 9 broad folds (at .4 and 14, with
   the wave, it read as a frill).
-- **Sleeves fall off a raised arm** (skeleton.js `SLIDE.fall`, clothes.js `fall` on every hanging piece of a sleeve):
+- **Sleeves fall off a raised arm** (superseded, see A WIDE SLEEVE HANGS FLAT above; skeleton.js `SLIDE`, clothes.js `fall` on every hanging piece of a sleeve):
   once the arm rises past level, the sag's limit (keep the arm inside the cone) gives way over the first .35 of the
   rise, and the piece hangs plumb from its top ring, the arm going up out of it -- a dalmatica's upper sleeve from the
   shoulder, a bell from the elbow. (First it was shortened instead, to .35 of itself with its mouth drawn in -- still a
   funnel round the raised hand; that is gone.)
+
+## Creases, hands, and cloth that is stiff (2026-12-30)
+
+- **A loose edge is a MOUTH** (shell.js `MOUTH`, `dressMouth`): where a worn piece ends standing off the body by 4 mm or more (a
+  bell sleeve, a T-shirt's sleeve and hem, a shorts' leg) the body's ring nearest its edge is laid exactly on it, and the next one
+  is folded back up inside -- a hollow with the cloth's plain, darker back, the hand coming out of it. Which rings those are goes by
+  the mesh, never the pose. Before, each vertex was lifted if it happened to lie under the cloth: the step from sleeve to skin was a cone
+  between two rings, and jumped as the arm swung. Toward such an edge the cloth is lifted straight out from the limb (beside a
+  skirt the blended normal leaned, and pushed the ring above the edge out below it).
+- **A sleeve ends at the wrist** (clothes.js `ON_HAND`): one reaching less than 2.5 cm past it is not carried on onto the hand.
+- **Creases** (shell.js `CREASE`, `creaseH`): worn cloth has shallow folds where a body folds it -- at the elbow, the
+  armpit, the waist, behind the knee -- in the shading only, no vertex moves. A garment that does not crease says
+  `"stiff": true` (cuirass, lamellar, mail, gambeson, pteruges, puffer jacket, hi-vis vest).
+- **Bare skin** carries the statues' anatomy softly (`FLESH`), eased off at the joints.
+- **Hands** (`HAND`): a palm wider than it is thick, fingertips in an arc, and a thumb of its own (people.js `thumbL/R`,
+  `palm`: never swept into the sleeve's chain).
+- **The cloak** (components/cloak.json) lies on the shoulders and falls from them in one cloth from the collar (`cling` .22).
+  A **hood**'s capelet runs up the neck into its cowl.
+- A whole person is about 7% dearer than before (wardrobe row 1, 33 people: 153,349 triangles, then 164,473);
+  with the lofts, collars and the row's new garments the same row draws 205,229.
+- **A T-shirt's and a polo's sleeve** falls loose from the shoulder (the mouth's hang starts at `biceps - 0.12`): from
+  lower down it came out through the fitted sleeve in a ragged ring.
+- **The arm sits further into the shoulder** (body.json `arm`: gap -.011, drop .012, lean 7), its cap lower than a ball's
+  (shell.js `ARM_CAP` .58): the shoulder's line runs on into the arm. The price: hands and forearms brush wide skirts a
+  little more often (test/clipcheck.py: 10194 kinds of clip against 9623), hardly deeper than they did.
+- **A mantle stands 4.5 cm off the gown under it** (components/mantle.json `ease`): at the usual .6 cm the gown's folds
+  came out through it, a comb of slits at the hem of every painted statue.
+- **A peplum is no lap** (people.js `PEPLUM` .4): a seated man's doublet skirt, over the hips and no further, hangs down
+  onto his thighs. Laid along them from the waist, as a gown is, it stood out round the belly, a tray 12 cm through him.

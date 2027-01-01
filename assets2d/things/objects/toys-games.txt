@@ -159,8 +159,28 @@ rag-doll : child "Rag doll"
   stitch: line -17,-170 0,-161 17,-170 red 2.4
   arm-l raise 24
   arm-r raise 24
-teddy-bear : animals/mammals/teddy-bear "Teddy bear"
+teddy-bear : group "Teddy bear"
   @note plush bear, front view
+  @3d creatures/toys/teddy-bear
+  @stand
+  with coat fawn, pale cream, ribbon red
+  leg: limb 14,34,30 34,48,28 coat mirror
+  body: blob 0,-20 28,-6 34,26 18,52 0,54 coat both
+    mark belly: oval 18,24 pale at 0,22
+    mark seam: line 0,2 0,44 coat-20 1.6
+  sole: oval 14,16 coat at 42,48 mirror
+    mark pad: oval 9,11 pale
+  arm: limb 24,-6,20 44,14,18 48,28,16 coat mirror
+    mark pad: oval 9 pale at 49,32
+  ear: oval 14 coat at 28,-74 mirror
+    mark inside: oval 8 pale
+  head: oval 37,34 coat at 0,-48
+  muzzle: oval 17,14 pale at 0,-36
+  nose: oval 7,5 sable at 0,-43 shine
+  mouth: line -8,-31 0,-29 0,-38 0,-29 8,-31 sable 2
+  eye: eye 4 at 14,-54 mirror
+  bow: poly 3,-3 22,-14 22,10 3,3 ribbon mirror round 3 at 0,-14
+  knot: oval 5.5,6 ribbon-14 at 0,-14
 puppet : group "Hand puppet"
   @note glove puppet on a hand, front view
   @stand

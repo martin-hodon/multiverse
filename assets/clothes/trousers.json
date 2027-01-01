@@ -1,21 +1,26 @@
 {
-  "name": "Trousers",
-  "kind": "garment",
-  "layer": 1,
-  "_about": "long trousers of wool from the waist to the instep, over the shoes or boots -- the dress of the nineteenth century (pantaloons)",
-  "fabrics": {
-    "main": {
-      "pattern": "fabrics/plain",
-      "palette": "wool-grey"
-    }
-  },
-  "use": [
-    {
-      "use": "clothes/components/hose",
-      "params": {
-        "to": "ankle + 0.02",
-        "feet": false
-      }
-    }
-  ]
+ "name": "Trousers",
+ "kind": "garment",
+ "type": "trousers",
+ "period": "19th century",
+ "layer": 1,
+ "_about": "long trousers of wool from the waist to the instep, over the shoes or boots -- the dress of the nineteenth century (pantaloons)",
+ "fabrics": {
+  "main": {
+   "pattern": "fabrics/plain",
+   "palette": "wool-grey"
+  }
+ },
+ "use": [
+  {
+   "use": "clothes/components/trousers",
+   "pass": true
+  }
+ ],
+ "waistband": true,
+ "params": {
+  "legs": "straight",
+  "length": "full",
+  "waistband": 0.02
+ }
 }

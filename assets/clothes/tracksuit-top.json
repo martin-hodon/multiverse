@@ -1,0 +1,48 @@
+{
+ "name": "Tracksuit top",
+ "kind": "garment",
+ "type": "top",
+ "period": "modern",
+ "layer": 3,
+ "_about": "a zipped jersey track top with a stripe down the front and a band collar",
+ "wear": 0,
+ "fabrics": {
+  "main": {
+   "pattern": "fabrics/plain",
+   "palette": "navy"
+  },
+  "trim": {
+   "pattern": "fabrics/plain",
+   "palette": "cotton-white"
+  },
+  "collar": {
+   "pattern": "fabrics/plain",
+   "palette": "navy"
+  }
+ },
+ "params": {
+  "neckline": "high",
+  "collar": "band",
+  "sleeves": "long",
+  "sleeve": "loose",
+  "fit": "easy",
+  "length": "hip",
+  "hem": 0.03,
+  "cuff": 0.03
+ },
+ "use": [
+  {
+   "use": "clothes/components/top",
+   "pass": true
+  },
+  {
+   "use": "clothes/components/strip",
+   "params": {
+    "from": "collar",
+    "to": "length",
+    "centre": 0,
+    "span": 4
+   }
+  }
+ ]
+}

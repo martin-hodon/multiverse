@@ -6,18 +6,18 @@ buildings are architecture (docs/architecture.md).
 
 ## How it is written
 
-`tools/moderngen.py` runs the generators in `tools/modern/`. Each generator is a module with `GROUPS` (group → catalogue
+`code/tools/moderngen.py` runs the generators in `tools/modern/`. Each generator is a module with `GROUPS` (group → catalogue
 title) and `write_all()`. It writes `assets/items/modern/<group>/<name>.json` and lists the items under
 "Modern: <title>" in `assets/index.json`.
 
-- `python3 tools/moderngen.py` runs every module.
-- `python3 tools/moderngen.py rail air` runs only those modules. The catalogue is written under a lock, so modules can
+- `python3 code/tools/moderngen.py` runs every module.
+- `python3 code/tools/moderngen.py rail air` runs only those modules. The catalogue is written under a lock, so modules can
   run side by side.
-- `tools/modern/kit.py` holds the parts as small functions (`box rod sphere lathe sweep plate ring loft use hole across
+- `code/tools/modern/kit.py` holds the parts as small functions (`box rod sphere lathe sweep plate ring loft use hole across
   arc`), `item()`, `write()` and `catalogue()`.
-- `node tools/modern/itest.mjs [filter]` builds every modern item in node. It prints the triangles, the bounds, any
+- `node code/tools/modern/itest.mjs [filter]` builds every modern item in node. It prints the triangles, the bounds, any
   missing material and any NaN.
-- `python3 tools/modern/mshot.py OUTDIR name[,name...] [views]` renders review sheets of the items through assets.html.
+- `python3 code/tools/modern/mshot.py OUTDIR name[,name...] [views]` renders review sheets of the items through assets.html.
   - The views are `q side rear front top low in`, or `p:ex/ey/ez:tx/ty/tz` for an eye and a target in metres.
   - It takes one browser at a time, under the shared lock.
 
@@ -270,7 +270,7 @@ missing, so a static build is straight and unchanged. Without `by`, a hinge is a
   and `__assets.drive(name, t)` sets it from a script. The open toggle shows only when some joint has no `by`.
 - `mshot.py` takes a view step `steer:0.8`, which applies to the views after it.
 
-**The kit (tools/modern/kit.py).**
+**The kit (code/tools/modern/kit.py).**
 - `steer(id, pivot, parts, max_=35, by="steer")` returns two hinges about the vertical through `pivot`. The parts
   are written for the right side (+z). The left one is the same parts with `stretch [1,1,-1]` and `max -max_`, so
   both wheels turn the same way (+1 is full lock to the left).
@@ -396,6 +396,7 @@ joint's triangles against all the others) and in renders from low and from under
   - helicopter
 - **sea** (sea.py): a 220 m container ship stacked with containers; the 40 ft and 20 ft containers.
 - **carriages** (carriages.py): stagecoach, brougham, hansom cab, gig, horse omnibus.
+- **the Middle Ages' sleighs and carriages** (sleighs.py, 2026-12-29; `assets/items/carriages`, "Items: carriages and sleighs"): queen's waggon, hung waggon, horse litter, tumbrel; farm sledge, hand sledge, Viking, travelling and court sleigh. `runner` (bent timbers and their iron), `knees`, `tilt` (a cloth on hoops), `beast` (a carved head). An open hull is a `loft` with `bare: ["top"]` and `double`.
 - **machines** (machines.py): excavator, bulldozer, tractor, forklift, tower crane, mixer truck.
   - The forklift's mast moves (2026-12-22): two slides on `by: "lift"` (0..1) -- `innerMast` 1.5 m and `carriage`
     3.0 m, the inner channels rising half as far as the forks, as a duplex mast's chain doubles the ram's stroke (the
@@ -457,7 +458,7 @@ joint's triangles against all the others) and in renders from low and from under
   - recycling bins (paper, glass, packaging, rest; lids hinged), an electric car's charging post
   - wheelbarrow (an open tray on its frame), hose reel, picnic table with its benches, sandpit, sun lounger
   - rotary washing line, water butt, compost bin, letterbox, bird table
-- Every item passes `node tools/floatcheck.mjs` (2026-12-08): no part floats free of what carries it.
+- Every item passes `node code/tools/floatcheck.mjs` (2026-12-08): no part floats free of what carries it.
 
 ## Components (assets/items/modern/components)
 
@@ -553,7 +554,7 @@ copy has the same id (the tram's inner `leaf` slide). It refuses to fold a run w
 different ids, so no joint loses its name. Fingerprinted as above, with the joints compared by place rather than
 name (pivot, axis, max, move, range, open, kids and their own triangles):
 
-The carts' crates (load 10) stood on their sides with their lids against the side boards; they now stand lid up, long side across. The crate has a `lift` param (degrees its lid can rise, 105): a lower-course crate with another on it gets `lift` 0, the front one 88, so it stops upright against the course above (tools/propgen.py `loads`).
+The carts' crates (load 10) stood on their sides with their lids against the side boards; they now stand lid up, long side across. The crate has a `lift` param (degrees its lid can rise, 105): a lower-course crate with another on it gets `lift` 0, the front one 88, so it stops upright against the course above (code/tools/propgen.py `loads`).
 
 | item | parts | json |
 |---|---|---|
@@ -702,7 +703,7 @@ These are still in their own modules and are the next ones to promote:
 
 ## Clothes (assets/clothes, the garment system; docs/clothes.md)
 
-Written by `tools/modern/clothesgen.py`, which can be run again safely.
+Written by `code/tools/modern/clothesgen.py`, which can be run again safely.
 
 Garments:
 - legs: jeans, shorts, suit-trousers
@@ -733,22 +734,47 @@ AROUND FOR A PLAIN RING (2026-12-01): the control tower's eight chairs are one `
   start 11.25 } (each copy r out at its angle, turned to face out) -- not eight parts by ring_at; within 1 mm of before.
   ring_at stays for what `around` cannot do: a copy OFFSET from its ray (the screens in pairs either side of each desk's
   middle) -- `around` adds r along the angle and turns the part, it does not swing an offset `at` round. Regenerated
-  with `python3 tools/moderngen.py infra`, which first wrote all 31 infra items and assets/index.json back byte-identical.
+  with `python3 code/tools/moderngen.py infra`, which first wrote all 31 infra items and assets/index.json back byte-identical.
 
 infra.py silo (2026-12-01): the farm's tower silo -- the modern town's farm kin in the dovecote's plot (village/silo).
-infra.py petrol_station (2026-12-01): forecourt, canopy on four columns over two pump islands, shop, price pylon (12 x 9 m, road at +x); village/petrol-station (tools/itemsite.py, turned -90 to face its street) is the modern town's third civic building, finishes/petrol-station a catch-all (periodcheck wants every civic one).
+infra.py petrol_station (2026-12-01): forecourt, canopy on four columns over two pump islands, shop, price pylon (12 x 9 m, road at +x); village/petrol-station (code/tools/itemsite.py, turned -90 to face its street) is the modern town's third civic building, finishes/petrol-station a catch-all (periodcheck wants every civic one).
 energy.py (2026-12-01, new module, catalogue "Modern: energy"): utility-pole (creosoted, crossarm, pin insulators; `transformer` pick), power-pylon (35.5 m lattice: four leaning legs, crossing braces per panel, three crossarms, glass insulator strings), wind-turbine (hub 60 m, 40 m loft blades turned by `at` slot 4 -- slot 3 is yaw, 4 the turn about x, 5 about z), solar-array (12 panels tilted to face +z). Wires are not drawn. village/wind-turbine (foot 11.6 m, `site.out` the item: the blades) is the modern farm's in the windmill's plot (farms.json kin windTurbine; modern no longer `without` windmill). Pole and pylon not yet placed.
 
-Street additions (2026-12-01, tools/modern/street.py): `advertising-column` (the Litfaßsäule / colonne Morris: plinth, papered drum, two rows of eight posters turned yaw -angle, cornice, domed cap, finial; 1855-2030) and `bike-stand` (three Sheffield hoops, one sweep with three `at` copies, along x, 1 m apart along z). The village school's two bicycles stood 1 m apart along their own 1.77 m length (inside each other): now they lean on a bike-stand in front of the wall.
+Street additions (2026-12-01, code/tools/modern/street.py): `advertising-column` (the Litfaßsäule / colonne Morris: plinth, papered drum, two rows of eight posters turned yaw -angle, cornice, domed cap, finial; 1855-2030) and `bike-stand` (three Sheffield hoops, one sweep with three `at` copies, along x, 1 m apart along z). The village school's two bicycles stood 1 m apart along their own 1.77 m length (inside each other): now they lean on a bike-stand in front of the wall.
 
-Water supply (2026-12-01, tools/modern/water.py, catalogue "Modern: water supply"): `water/water-tower`, `style` 0 the European brick tower (octagonal faceted shaft, corbel, rendered tank house with eight windows, slate cone, lantern; 24.6 m), 1 the American steel tank on four braced legs (riser, ladder, catwalk and rail; 20.4 m). village/water-tower (style 0) is the industrial farm swap well -> `waterTower` (farms.json; the civic list had no gap left: towncheck named it); village/water-tank (style 1) is a modern civic building.
+Water supply (2026-12-01, code/tools/modern/water.py, catalogue "Modern: water supply"): `water/water-tower`, `style` 0 the European brick tower (octagonal faceted shaft, corbel, rendered tank house with eight windows, slate cone, lantern; 24.6 m), 1 the American steel tank on four braced legs (riser, ladder, catwalk and rail; 20.4 m). village/water-tower (style 0) is the industrial farm swap well -> `waterTower` (farms.json; the civic list had no gap left: towncheck named it); village/water-tank (style 1) is a modern civic building.
 
 Plaza fountain (2026-12-01, street.py `plaza-fountain`): a low round granite basin 4.4 m across (rim 0.45, to sit on), its water, a central plinth and nozzle, six ring nozzles at 1.2 m; village/plaza-fountain (8 x 8 paving, a round pool flow r 1.9, a 1.6 m central jet and six 0.8 m ring jets as `flow` markers, a bench with a sitter, a neighbour, a bard with a guitar) is the modern town's `fountain`. Every period now has its own square fountain except medieval (the village's own, which is medieval; byzantine: village/phiale, 2026-12-01).
 
-## Open: the railway in the world (2026-12-01)
+## The railway in the world
 
-The rail pieces exist as items (items/modern/rail: steam, diesel and electric locomotives, carriage, box and flat
-wagons; items/modern/carriages: track straight and curve, loco wheel; items/modern/infra: railway-station 120 x 60 m,
-train-shed) but nothing places them: no town, map or game code names one. A halt dropped into a town plot would be a
-stretch of track leading nowhere, so it waits for a line routed across the land (index.html, as the roads are) with
-the station at the industrial and modern towns' edge -- browser work, owed with the game load.
+The rail pieces (items/modern/rail, items/modern/carriages) run on a branch line in the industrial and modern worlds: docs/railway.md.
+
+## Steamers and submarines (2026-12-29)
+
+`code/tools/modern/steam.py` writes four ships into items/modern/sea, in the container ship's frame (the origin under the middle,
++x the bow, y up from the keel), each with its `waterline`, `helm` and `moor` markers:
+
+| item | what |
+|---|---|
+| sternwheeler | a Mississippi steamboat, 1850-1910: 52 m, drawing 1.1 m; its paddle wheel turns by `roll` |
+| ocean-steamer | a four-funnelled Atlantic liner of about 1910: 240 m, sixteen boats, derricks, three screws |
+| submarine-1940 | an ocean-going diesel-electric boat: 67 m, saddle tanks, slotted casing, deck gun |
+| submarine-nuclear | an attack boat, since about 1975: 108 m, one body of revolution, sail, tail cross, seven-bladed screw |
+
+The liner and the submarines are in the catalogue only (no quay is that long). The liner, the container ship and both submarines are walked all the same (`test/deckcheck.mjs`; `aboard`, or a `gangplank` marker with `over`: how high above the deck there is still something to walk). The liner: companionways (`ladder`) from the wells to the promenade, the boat deck and the bridge's wings, up the forecastle and the poop, and her houses are `room`s with doors; deckcheck.mjs asks it of every ship in items/modern/sea that has a gangplank marker.
+
+**The container ship (2026-12-29)**: the hatches are narrower than the stacks, the outer row of boxes stands on posts, and under it runs the passage from the after deck to the forecastle (a doorway under it, ladders onto it). Stairs
+up the house's sides to the bridge, a room with its console and doors onto the wings. Its forecastle deck began 3 m too far forward: the `hull` primitive lays a deck from station to station, so `from` must be one of them.
+**The 1940s boat**: its casing is broader beside the tower (the way past it), a ladder goes up to the gun platform and so to the bridge.
+
+**Berthed (same day).** `code/tools/modern/coast.py` writes two that fit the game's berths (20 to 40 m), `coastal-steamer` (a 30 m
+steam coaster, 1880-1955) and `trawler` (24 m, since 1965). The industrial fleet has the steamer and the sternwheeler, the
+modern one, which had cogs and fluyts, the trawler and the steamer (`MODERN_SHIPS`, `CULTURE_SHIPS` in code/tools/shipgen.py);
+a modern harbour is built as an industrial one (assets/world/ports.json). Every deck and room is walked into: a raised deck
+is a `house` of the hull (shiphouses.js), what stands on it a `room` (steam.py), and `berthing` gives the markers and the
+steps at the plank. `node test/deckcheck.mjs trawler`.
+
+**Painted steel keeps no moss (same day).** An item's finish went through the roofs' moss and the house walls' rain runs
+(archmat.js finishShade): lichen on a hull's shoulders, streaks down a funnel, on cars and aircraft too. Paint, metal and
+lacquer are `BARE_OF_MOSS` now, and an item's rule says `item`: its pattern's v is no height over the ground.

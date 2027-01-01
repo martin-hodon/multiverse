@@ -2,24 +2,24 @@
 
 Vase and wall painting in the Greek manner (2026-10-30): armed fights and processions drawn from parameters, in
 black-figure, red-figure, white-ground, polychrome and painted relief -- `greek.js`, `greek/*.js`, data in
-`assets/greek/canon.json` (`tools/greekgen.py`). Unlike the Egyptian murals (`docs/murals.md`), a figure is not a pose
+`assets/greek/canon.json` (`code/tools/greekgen.py`). Unlike the Egyptian murals (`docs/murals.md`), a figure is not a pose
 from a table: bodies are solved, overlap, and aim at each other. Bench: `greek_lab.html`.
 
-The seed's streams and the dealing of roles live in `story/seed.js` and `story/roles.js`, shared with stained glass and mosaic (`docs/story.md`); `greek/rig.js`, `scene.js` and `field.js` import them. Pictures didn't change with the move: `stream` must stay as it is.
+The seed's streams and the dealing of roles live in `code/js/patterns/story/seed.js` and `code/js/patterns/story/roles.js`, shared with stained glass and mosaic (`docs/story.md`); `code/js/patterns/greek/rig.js`, `scene.js` and `field.js` import them. Pictures didn't change with the move: `stream` must stay as it is.
 
 ## What makes it Greek, and where each thing lives
 
 | Layer | File | What it decides |
 |---|---|---|
-| Rig | `greek/rig.js` | joints from an ACTION (legs, lean, twist, hands, each a range) and a scene's targets, by two-bone IK |
-| Figure | `greek/figure.js` | PIECES from a pose: contours from asymmetric width profiles, head, helmet, shield, what the hands hold |
-| Clothes | `greek/drape.js` | cloth derived from the pose: folds run along the same steps as its outline, by the period's style; a dress's `span` caps how wide its hem opens, so a striding rear leg comes out of it |
-| Other bodies | `greek/beast.js` | a horse or ox by its gait, a car, furniture, near legs over the body and far under, a rider in its band of depth |
-| Scene | `greek/scene.js` | who and what, independently; variants of what happens; prop links and hand reaches between bodies |
-| Faults | `greek/faults.js` | what a painter wouldn't let stand in a solved group, pure reads, counted for the solver's redraws |
-| Measure | `greek/measure.js` | a solved group's outline: `silhouette`, `unlike` (either way round), `notch` (the dip between two bodies) |
-| Field | `greek/field.js` | a painting as a stack of zones: bands, solid, frieze, panels; a run of scenes picked for even gaps |
-| Technique | `greek/paint.js` | the same pieces in any technique, a table of colours and line weights at the head of the file (`TECHNIQUES`; everything else is in `canon.json`) |
+| Rig | `code/js/patterns/greek/rig.js` | joints from an ACTION (legs, lean, twist, hands, each a range) and a scene's targets, by two-bone IK |
+| Figure | `code/js/patterns/greek/figure.js` | PIECES from a pose: contours from asymmetric width profiles, head, helmet, shield, what the hands hold |
+| Clothes | `code/js/patterns/greek/drape.js` | cloth derived from the pose: folds run along the same steps as its outline, by the period's style; a dress's `span` caps how wide its hem opens, so a striding rear leg comes out of it |
+| Other bodies | `code/js/patterns/greek/beast.js` | a horse or ox by its gait, a car, furniture, near legs over the body and far under, a rider in its band of depth |
+| Scene | `code/js/patterns/greek/scene.js` | who and what, independently; variants of what happens; prop links and hand reaches between bodies |
+| Faults | `code/js/patterns/greek/faults.js` | what a painter wouldn't let stand in a solved group, pure reads, counted for the solver's redraws |
+| Measure | `code/js/patterns/greek/measure.js` | a solved group's outline: `silhouette`, `unlike` (either way round), `notch` (the dip between two bodies) |
+| Field | `code/js/patterns/greek/field.js` | a painting as a stack of zones: bands, solid, frieze, panels; a run of scenes picked for even gaps |
+| Technique | `code/js/patterns/greek/paint.js` | the same pieces in any technique, a table of colours and line weights at the head of the file (`TECHNIQUES`; everything else is in `canon.json`) |
 | Place | `greek.js` | pattern layer `{ kind: "greek", painting, seed }`, the sheet of a painting by a few seeds |
 
 **A body faces either way, and flipping is not mirroring.** It is solved facing forward and placed; flipped, the near arm
@@ -37,7 +37,7 @@ parallel or tension folds; fillers in gaps or none).
 
 ## Adding things
 
-Everything below is data in `tools/greekgen.py`; no scene or who plays in it is named in the engine (`grep -E "hoplite|athena|duel"
+Everything below is data in `code/tools/greekgen.py`; no scene or who plays in it is named in the engine (`grep -E "hoplite|athena|duel"
 greek/*.js` finds nothing; what can be worn is, so a cast member's `satyr` or `aegis` and a role's `seat`, its stool, are drawn by `figure.js` and `drape.js`), so these need no code:
 
 - an **action**: legs program or `{ "of": [...] }` of them (`_ATTACK`, `_HOLD`, `_DEFEND`: one set of arms on many legs, so an attacker doesn't always lunge; panel redraws compare the legs drawn), `lean`, `turn`, `front`, each hand `[forward, up]` from its shoulder in arm lengths; ranges pick by seed. `arms` may be `{ "of": [...] }`, several ways of holding them on one trunk and legs (`_FREE` throws the empty hand; a body with a shield keeps the first, since the others put the shield in faces). Ranges alone barely move a body: a different set does.
@@ -45,7 +45,7 @@ greek/*.js` finds nothing; what can be worn is, so a cast member's `satyr` or `a
 - a **cast** member: `{ "p": chance, "v": value }`, `{ "of": [...] }` anywhere in it. `one`: comes once to a zone's panels (a god), by the panel redraw. `hose` gives zigzag leggings in the colours of the clothes. `skin` names a role for the body (`skinD`, darker, where a technique has it: giants and centaurs, so they part from those they fight; a technique without it falls back to `skin`).
 - a **scene**: `roles` (cast, action, face, `at` from the first, `reach` a hand to another's anchor: `hair`, `head`, `throat`, `chest`, `belly`, `thigh`, `hand`, or a beast's; whoever is reached for is listed first), `links` (aim a prop at an
   anchor), `variants` (what happens, picked as a whole), or `chain` (a line of bodies, `actionFor` by who, `lead` what only the first one does). A role may be
-  `p` (a chance of being there), `extra` (left out where a zone says `sparse`, a metope's two bodies; such a zone may tighten groups by `tight`, those with beasts by `tightWide`; though not around someone lying down, who needs his length. The bodies decide the size: shafts are held within the panel at the size it draws them, `fitGroup` in `greek/field.js`), `on` another's anchor
+  `p` (a chance of being there), `extra` (left out where a zone says `sparse`, a metope's two bodies; such a zone may tighten groups by `tight`, those with beasts by `tightWide`; though not around someone lying down, who needs his length. The bodies decide the size: shafts are held within the panel at the size it draws them, `fitGroup` in `code/js/patterns/greek/field.js`), `on` another's anchor
   (`onAt`, `onDx`), `aim` (a shaft carried at an angle), `tags` (for a beast's parts: `noHead`, `yoked`, `fewLegs`), `seat` (sits on a stool), `props` (what it holds, over the cast's). A scene may say `wide` (bodies too wide to tangle closer outside a panel), `scale` (the whole group drawn smaller, beasts and all, where a figure's height is fixed; in a panel the fit undoes it) and `reins` (`[rider, beast]`, a strap from hand to mouth).
 - a **beat**: someone else who may be there, `{ cast, action, slots: [rooms it likes] }`; a scene gives `slots` (rooms: `at`, `face`) and `beats` (`n`, `of`). Left out where a zone says `sparse`.
 - a **beast**: `anchors` (`seat`, `front`, `mouth`) and `parts` `{ z, role, rings, lines, if, unless }` by tag; a tag `dark` paints its body in the plain colour and a part's `roleIf` recolours it by tag (a black-figure lion's added-red mane); with `gaits`, a body and four legs too, its `foot` (a hoof, a paw: points off the leg's end), `role` (its colour) and `size` (to a man; a role may override it, a yoked team keeping its car's) in the data. A sphinx is a lion with tags `noHead` and `wings`: its head, chest and wing are the lion's own parts, by tag. Furniture, monuments and the car are parts alone (`_still`, `_car` in the generator).
@@ -63,22 +63,22 @@ Seeds run in streams by label (`stream(seed, "actor", id)`): changing the gear l
 
 ## Where they are used
 
-- **Pots**: `items/tableware/{amphora,krater,lekythos,hydria,kylix}` (`tools/propgen.py`, shapes in `tools/potshapes.py`), a lathe with `wrap: [W, H]` (`items.js`):
+- **Pots**: `items/tableware/{amphora,krater,lekythos,hydria,kylix}` (`code/tools/propgen.py`, shapes in `code/tools/potshapes.py`), a lathe with `wrap: [W, H]` (`items.js`):
   one tile round the body and along its whole profile, lip to foot, four paintings by the item's seed. Set out at the Acropolis altar (`assets/architecture/acropolis.json`) and in the Greek house.
-- **Parthenon**: metopes (a tile of eight, each side its subject, `FIGHTS` in the generator, a pool longer than the tile: panels deal from it shuffled by seed, so no scene comes twice and tiles differ; `width` .57 of a bay stays clear of the triglyphs, .84 m on a bay of 2.1 m, spaced from corner to corner of the frieze (`triglyphs.corner` in `arch/assemble.js`, so no half metope ends a side; `W` in the finish is eight of those bays); its joints behind them: the tile starts on a triglyph's line because the
+- **Parthenon**: metopes (a tile of eight, each side its subject, `FIGHTS` in the generator, a pool longer than the tile: panels deal from it shuffled by seed, so no scene comes twice and tiles differ; `width` .57 of a bay stays clear of the triglyphs, .84 m on a bay of 2.1 m, spaced from corner to corner of the frieze (`triglyphs.corner` in `code/js/arch/assemble.js`, so no half metope ends a side; `W` in the finish is eight of those bays); its joints behind them: the tile starts on a triglyph's line because the
   temple stands at the origin of its site) and the cella frieze; **Athena Nike** and the **Erechtheion**: friezes in `relief`, white on
-  Eleusinian dark; **Pinakotheke**: a painted band in the gallery, a different picture on each wall (`GALLERY` in `tools/greekgen.py`), high enough to clear the door and window heads. Its rules name a wall by `facing` and fit a picture to it with `whole` (`arch/finish.js`), so none folds round a corner. Rules use `align: "above"`, the tile's foot on the
+  Eleusinian dark; **Pinakotheke**: a painted band in the gallery, a different picture on each wall (`GALLERY` in `code/tools/greekgen.py`), high enough to clear the door and window heads. Its rules name a wall by `facing` and fit a picture to it with `whole` (`code/js/arch/finish.js`), so none folds round a corner. Rules use `align: "above"`, the tile's foot on the
   band's own line, which a used finish moves with the building.
 
 ## Known limits
 
-- A group retries (further apart, then another draw) and keeps the try with the fewest faults: a shield over a head or someone down, a near forearm or held cup or own shaft across a face, a near fist on his own head, one's feet planted inside another's (`tangle`), a shaft from an arm lost behind its body, two shafts lying as one, a head, chest, belly or shield under a horse's near body or legs not his own, a spear running on to another's head (a shaft carried at an angle is at no one), a held cup in another's face, one fallen with his hips or chest inside another's stride, two points meeting in the air, a point run through a shield (a link aimed past a shield in the way lands on the shield instead): `faults(data, actors, why)` in `greek/scene.js` (`why`, an array, collects `what:action` to tally causes over seeds); bodies tangling otherwise are only kept apart by each scene's `at`, so someone fallen goes where a gap is (behind the fight, before the horses): in black silhouette he would merge with the legs over him.
+- A group retries (further apart, then another draw) and keeps the try with the fewest faults: a shield over a head or someone down, a near forearm or held cup or own shaft across a face, a near fist on his own head, one's feet planted inside another's (`tangle`), a shaft from an arm lost behind its body, two shafts lying as one, a head, chest, belly or shield under a horse's near body or legs not his own, a spear running on to another's head (a shaft carried at an angle is at no one), a held cup in another's face, one fallen with his hips or chest inside another's stride, two points meeting in the air, a point run through a shield (a link aimed past a shield in the way lands on the shield instead): `faults(data, actors, why)` in `code/js/patterns/greek/scene.js` (`why`, an array, collects `what:action` to tally causes over seeds); bodies tangling otherwise are only kept apart by each scene's `at`, so someone fallen goes where a gap is (behind the fight, before the horses): in black silhouette he would merge with the legs over him.
 - Long paintings stay on a square layer of the tile array by running over several (`across` on a pattern, `archmat.js finishTexel`): 2048 wide over 4 layers on a 9.16 m wall is 224 pixels a metre, against 56 on one. Each layer costs 1.33 MB; the Acropolis's painted finishes take 26 or so.
 - Tiles on the Parthenon are repeated: 8 metopes a side, not 92 different ones.
 
 Roman floors use this same rig with their own beasts and scenes, merged over this data at use (`docs/story.md`, "The Roman rig"). A beast with no `hind` ends in a fish's tail.
 
-A pot's painting is fitted to its shape: `tools/potshapes.py` says its zones in heights on the pot, and `fit` turns them into shares of the painting, so a picture sits where the body is near its full width and isn't pinched at the feet. Its `aspect` is the picture's round over the profile's length; `wrap: [-W, 1]` covers the tile exactly once, right way up, the seam under a handle. A band's `squeeze` (its radius over the picture's) gives a narrow neck fewer cells; a panel's `at` places it (.25 is a one-sided pot's front, +z). A band may be `{ of: [names] }`, picked by seed, so ornament differs from pot to pot. A zone's `deal` gives a pot's few paintings each their own scenes by seed, not by a draw that may repeat; a scene's `rigid` keeps its spacing however tight the panel (a team yoked to its car). The inside of a pot is a separate lathe of glaze, except a kylix's: `disc: R` maps a unit tile from above, and a painting's `round: { r, w, band }` bends its ornament into a ring round the tondo.
+A pot's painting is fitted to its shape: `code/tools/potshapes.py` says its zones in heights on the pot, and `fit` turns them into shares of the painting, so a picture sits where the body is near its full width and isn't pinched at the feet. Its `aspect` is the picture's round over the profile's length; `wrap: [-W, 1]` covers the tile exactly once, right way up, the seam under a handle. A band's `squeeze` (its radius over the picture's) gives a narrow neck fewer cells; a panel's `at` places it (.25 is a one-sided pot's front, +z). A band may be `{ of: [names] }`, picked by seed, so ornament differs from pot to pot. A zone's `deal` gives a pot's few paintings each their own scenes by seed, not by a draw that may repeat; a scene's `rigid` keeps its spacing however tight the panel (a team yoked to its car). The inside of a pot is a separate lathe of glaze, except a kylix's: `disc: R` maps a unit tile from above, and a painting's `round: { r, w, band }` bends its ornament into a ring round the tondo.
 
 A role's `on` may name a man as well as a beast (`onAt` an anchor on him, `onDx`, `onDy`; drawn over him: Anchises on Aeneas), and `size` draws a figure smaller than a man (an old man carried, a child). Cast `white` paints hair and beard in added white on every technique. A zone's `must` lists scenes that always come when its `scenes` list is longer than its panels, so a tile can draw from a wider pool and still keep its subject (north: `sack`, `priam`, `aeneas`).
 

@@ -1,0 +1,45 @@
+{
+ "name": "Grand boubou",
+ "kind": "garment",
+ "type": "dress",
+ "period": "Africa",
+ "layer": 4,
+ "_about": "the grand boubou or agbada: a wide robe of damask cotton, its sleeves as wide as its body, embroidered round the neck (West Africa)",
+ "skirted": true,
+ "wear": 0,
+ "fabrics": {
+  "main": {
+   "pattern": "fabrics/damask",
+   "palette": "damask-blue"
+  },
+  "trim": {
+   "pattern": "fabrics/braid",
+   "palette": "gold-braid"
+  }
+ },
+ "params": {
+  "neckline": "v",
+  "neckFront": 0.1,
+  "sleeves": "wrist",
+  "sleeve": "angel",
+  "fit": "boxy",
+  "skirt": "a-line",
+  "length": "ankle",
+  "hem": 0.03
+ },
+ "use": [
+  {
+   "use": "clothes/components/frock",
+   "pass": true
+  },
+  {
+   "use": "clothes/components/strip",
+   "params": {
+    "from": "collar + 0.06",
+    "to": "waist",
+    "centre": 0,
+    "span": 20
+   }
+  }
+ ]
+}

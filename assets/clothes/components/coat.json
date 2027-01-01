@@ -1,0 +1,125 @@
+{
+ "name": "Coat",
+ "kind": "component",
+ "_about": "A COAT's cut: a top open at a v with its lapels turned back, and skirts from the waist to `length` lapped over at the front or hanging `open` (degrees). `lapels` their shape, `neckline` how low it closes; `belt` round it.",
+ "params": {
+  "length": "knee + 0.05",
+  "open": 0,
+  "flare": 0.16,
+  "pleats": 5,
+  "width": 0.085,
+  "neckline": "coat",
+  "lapels": "notch",
+  "collar": "tailored",
+  "sleeves": "wrist + 0.005",
+  "sleeve": "straight",
+  "fit": "easy",
+  "belt": 0,
+  "thick": 0.006
+ },
+ "choices": {
+  "neckline": {
+   "coat": {
+    "cut": "v",
+    "neckFront": 0.17,
+    "neckBack": 0.004,
+    "neckWidth": 30
+   },
+   "high": {
+    "cut": "v",
+    "neckFront": 0.09,
+    "neckBack": 0.004,
+    "neckWidth": 24
+   },
+   "low": {
+    "cut": "v",
+    "neckFront": 0.27,
+    "neckBack": 0.004,
+    "neckWidth": 30
+   }
+  },
+  "length": {
+   "jacket": "hip + 0.04",
+   "thigh": "thigh",
+   "knee": "knee + 0.05",
+   "midi": "calf",
+   "ankle": "ankle - 0.04"
+  },
+  "lapels": {
+   "none": {
+    "width": 0
+   },
+   "notch": {
+    "width": 0.085,
+    "shape": "notch"
+   },
+   "wide": {
+    "width": 0.115,
+    "shape": "notch"
+   },
+   "shawl": {
+    "width": 0.085,
+    "shape": "shawl"
+   }
+  },
+  "front": {
+   "closed": {
+    "open": 0
+   },
+   "open": {
+    "open": 26
+   },
+   "cutaway": {
+    "open": 120
+   }
+  },
+  "belt": {
+   "none": 0,
+   "belt": 0.045
+  }
+ },
+ "use": [
+  {
+   "use": "clothes/components/top",
+   "pass": true,
+   "params": {
+    "length": "waist + 0.03"
+   }
+  },
+  {
+   "use": "clothes/components/lapel",
+   "pass": true
+  }
+ ],
+ "pieces": [
+  {
+   "name": "skirts",
+   "kind": "hang",
+   "on": "torso",
+   "from": "waist + 0.015",
+   "to": "length",
+   "flare": "flare",
+   "hug": 0.8,
+   "wrap": [
+    180,
+    "360 - open"
+   ],
+   "fabric": "main",
+   "pleats": "pleats",
+   "cling": 0.15,
+   "trail": 8,
+   "lid": false,
+   "sewn": 1
+  },
+  {
+   "name": "belt",
+   "if": "belt",
+   "over": true,
+   "on": "torso",
+   "from": "waist - belt / 2 + 0.01",
+   "to": "waist + belt / 2 + 0.01",
+   "fabric": "belt",
+   "thick": 0.008
+  }
+ ]
+}

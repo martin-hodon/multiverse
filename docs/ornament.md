@@ -2,17 +2,17 @@
 
 Geometric ornament as layers of the pattern language (docs/patterns.md): Islamic star patterns and girih, Celtic and
 Viking knots, Roman guilloche, Byzantine braids, and the arabesque vine. No figures and no data: a layer's numbers say
-everything. The family is `assets/patterns/ornament.json`, written by `tools/ornamentgen.py` (edit the generator, not the
+everything. The family is `assets/patterns/ornament.json`, written by `code/tools/ornamentgen.py` (edit the generator, not the
 JSON); finishes place it like any other pattern (`"pattern": "ornament/rosette 10"`).
 
 | file | what it does |
 |---|---|
 | `ornament.js` | registers the layer kinds `stars`, `knot`, `scroll`; paints them; `measures(L, tile)` for the checks |
-| `ornament/net.js` | a net on the torus: cuts segments, joins nodes, finds faces and strands |
-| `ornament/stars.js` | polygons in contact (Hankin, Kaplan) |
-| `ornament/knot.js` | a grid of crossings with walls (Bain) |
-| `ornament/weave.js` | over and under as a two-colouring, band drawing, curves |
-| `ornament/scroll.js` | the vine: curls in packed circles, leaves, palmettes, flowers |
+| `code/js/patterns/ornament/net.js` | a net on the torus: cuts segments, joins nodes, finds faces and strands |
+| `code/js/patterns/ornament/stars.js` | polygons in contact (Hankin, Kaplan) |
+| `code/js/patterns/ornament/knot.js` | a grid of crossings with walls (Bain) |
+| `code/js/patterns/ornament/weave.js` | over and under as a two-colouring, band drawing, curves |
+| `code/js/patterns/ornament/scroll.js` | the vine: curls in packed circles, leaves, palmettes, flowers |
 | `ornament_lab.html` | a sheet: `?name=a,b&cell=&res=&small=&w=&palette=`; `window.__metrics` holds the seam ratio and the net's measures |
 
 ## Stars: `kind: "stars"`

@@ -1,147 +1,163 @@
 {
-  "name": "elephant-bird",
-  "kind": "parts",
-  "_about": "an elephant bird (Aepyornis maximus) of Madagascar, EXTINCT about 1000 years ago (the last radiocarbon dates ~1000-1200 CE: hunted, their giant eggs taken, the forests changing): the heaviest bird that ever lived (its kin Vorombe titan the biggest of all), ~3 m tall with the head raised and 500-800 kg -- a vast rounded body on massive pillar-like legs, the thigh and drumstick long and thick, the tarsus short and stout, three short broad toes; a thick neck about as long as the body, carried in an S; the small head with a stout, straight, pointed bill; vestigial wings, tiny stubs hidden in the plumage; the hair-like coat of long loose feathers (as its kin the kiwi's and the moa's). Its egg, up to 10 litres, was the biggest of any animal. The plumage colour is unknown: drawn in a dull forest brown. Coats: brown, dark, Mullerornis (the slender small elephant bird, ~1.5 m: greyer). (rework/showbirds/showbirds.py)",
-  "flags": {"print": "bird", "shy": 3, "peck": 0.5},
-  "colors": {
-    "back": "#4e3e2e",
-    "under": "#5a4836",
-    "rump": "#4e3e2e",
-    "vent": "#5a4836",
-    "neck": "#4a3a2c",
-    "head": "#46382a",
-    "crown": "#3e3226",
-    "cheek": "#46382a",
-    "throat": "#54432f",
-    "bill": "#8a7a62",
-    "billLo": "#7a6a54",
-    "thigh": "#4e3e2e",
-    "leg": "#4a443c",
-    "tail": "#4e3e2e",
-    "tailTip": "#4e3e2e",
-    "cov": "#4e3e2e",
-    "covTip": "#3c3023",
-    "gcov": "#4e3e2e",
-    "gcovTip": "#3c3023",
-    "sec": "#4e3e2e",
-    "secTip": "#3c3023",
-    "prim": "#4e3e2e",
-    "primTip": "#3c3023",
-    "eye": "#2a1a10",
-    "wpad": "#463729",
-    "talon": "#3a342c",
-    "lid": "#3e3022",
-    "stub": "#4a3a2c",
-    "stubT": "#6a5440",
-    "tert": "#4e3e2e",
-    "tertTip": "#3c3023"
-  },
-  "parts": [
-    {"id": "body", "parent": null, "shape": "capsule", "size": {"r": 0.54, "len": 1.458}, "geomRot": [0, 0, 90], "pos": [0.0, 1.5739, 0.0], "color": "@back"},
-    {"id": "tail", "parent": "body", "shape": "cone", "size": {"r": 0.135, "h": 0.108}, "pos": [-0.729, 0.0, 0.0], "rot": [0, 0, 100], "color": "@tail"},
-    {"id": "wingL", "parent": "body", "shape": "sphere", "size": {"r": 0.135}, "pos": [0.2983, 0.2055, 0.405], "color": "@cov", "anim": {"axis": "x", "deg": 1.5, "speed": 0.45, "phase": 0, "amp": true}, "fold": [0, 0, 0]},
-    {"id": "wingR", "parent": "body", "shape": "sphere", "size": {"r": 0.135}, "pos": [0.2983, 0.2055, -0.405], "color": "@cov", "anim": {"axis": "x", "deg": -1.5, "speed": 0.45, "phase": 3.14, "amp": true}, "fold": [0, 0, 0]},
-    {"id": "neck", "parent": "body", "shape": "sphere", "size": {"r": 0.297}, "pos": [0.513, 0.27, 0.0], "color": "@neck", "anim": {"axis": "z", "deg": 6, "speed": 0.35, "phase": 0}},
-    {"id": "neck2", "parent": "neck", "shape": "sphere", "size": {"r": 0.1998}, "pos": [0.189, 0.432, 0.0], "color": "@neck", "anim": {"axis": "z", "deg": 6, "speed": 0.35, "phase": 1}},
-    {"id": "head", "parent": "neck2", "shape": "sphere", "size": {"r": 0.1188}, "pos": [0.2025, 0.3915, 0.0], "color": "@head", "anim": {"axis": "y", "deg": 22, "speed": 0.6, "phase": 0}},
-    {"id": "beak", "parent": "head", "shape": "cone", "size": {"r": 0.0648, "h": 0.162}, "pos": [0.1404, -0.027, 0.0], "rot": [0, 0, -100], "color": "@bill"},
-    {"id": "eyeL", "parent": "head", "shape": "sphere", "size": {"r": 0.0128}, "pos": [0.059, 0.0143, 0.0842], "color": "#141210", "edge": 0, "dot": {"iris": "#2a1a10", "pupil": "round", "round": true, "role": "eye"}},
-    {"id": "eyeR", "parent": "head", "shape": "sphere", "size": {"r": 0.0128}, "pos": [0.059, 0.0143, -0.0842], "color": "#141210", "edge": 0, "dot": {"iris": "#2a1a10", "pupil": "round", "round": true, "role": "eye"}},
-    {"id": "legL", "parent": "body", "shape": "capsule", "size": {"r": 0.1026, "len": 1.2669}, "pos": [0.027, -0.297, 0.27], "color": "@leg", "anim": {"axis": "z", "deg": 18, "speed": 0.45, "phase": 0}, "pivot": [0, -0.6334, 0]},
-    {"id": "legR", "parent": "body", "shape": "capsule", "size": {"r": 0.1026, "len": 1.2669}, "pos": [0.027, -0.297, -0.27], "color": "@leg", "anim": {"axis": "z", "deg": 18, "speed": 0.45, "phase": 3.14}, "pivot": [0, -0.6334, 0]},
-    {"id": "tarsL", "parent": "legL", "shape": "sphere", "size": {"r": 0.008}, "pos": [-0.027, -0.8719, 0], "color": "@leg", "anim": {"axis": "z", "deg": -18, "speed": 0.45, "phase": 1.571, "flick": 1}},
-    {"id": "footL", "parent": "tarsL", "shape": "sphere", "size": {"r": 0.008}, "pos": [0.027, -0.3726, 0], "color": "@leg", "anim": {"axis": "z", "deg": -18, "speed": 0.45, "phase": 0}},
-    {"id": "tarsR", "parent": "legR", "shape": "sphere", "size": {"r": 0.008}, "pos": [-0.027, -0.8719, 0], "color": "@leg", "anim": {"axis": "z", "deg": -18, "speed": 0.45, "phase": 4.711, "flick": 1}},
-    {"id": "footR", "parent": "tarsR", "shape": "sphere", "size": {"r": 0.008}, "pos": [0.027, -0.3726, 0], "color": "@leg", "anim": {"axis": "z", "deg": -18, "speed": 0.45, "phase": 3.14}}
-  ],
-  "sculpt": {
-    "_about": "x forward, y up, z left, metres; built by nb.py from the body plan",
-    "mesh": {"tris": [9000, 2400], "focus": {"head": 6, "tarsL": 3, "tarsR": 3}},
-    "shade": {
-      "back": 0.85,
-      "belly": 1.08,
-      "k": 0.135,
-      "on": "@back"
-    },
-    "eyes": {"at": [0.9635, 2.6817, 0.0842], "from": [0.9185, 2.6769, 0.0], "r": 0.0128, "iris": "@eye", "pupil": "round", "lid": "@lid", "sink": 0.6, "socket": 1.08},
-    "shape": [
-      {"id": "trunk", "type": "ell", "c": [0.0, 1.5739, 0.0], "r": [0.729, 0.54, 0.567], "rot": [0, 0, 8], "k": 0.162, "color": "@back", "coat": true},
-      {"id": "breast", "type": "ell", "c": [0.3284, 1.5655, 0.0], "r": [0.486, 0.486, 0.486], "rot": [0, 0, 8], "k": 0.162, "color": "@under", "coat": true},
-      {"id": "belly", "type": "ell", "c": [-0.0844, 1.3985, 0.0], "r": [0.5103, 0.324, 0.4536], "rot": [0, 0, 8], "k": 0.162, "color": "@under", "coat": true},
-      {"id": "back", "type": "ell", "c": [-0.1215, 1.8568, 0.0], "r": [0.6197, 0.243, 0.4536], "rot": [0, 0, 8], "k": 0.135, "color": "@back", "coat": true},
-      {"id": "rump", "type": "ell", "c": [-0.5888, 1.573, 0.0], "r": [0.405, 0.405, 0.432], "rot": [0, 0, -2], "k": 0.135, "color": "@rump", "coat": true},
-      {"id": "vent", "type": "ell", "c": [-0.479, 1.3157, 0.0], "r": [0.324, 0.324, 0.351], "rot": [0, 0, 8], "k": 0.108, "color": "@vent", "coat": true},
-      {"id": "neckA", "type": "tube", "bone": "neck", "pts": [[0.513, 1.8439, 0.0, 0.297], [0.675, 2.0329, 0.0, 0.2376], [0.702, 2.2759, 0.0, 0.1998]], "k": 0.189, "color": "@neck", "coat": 0.66},
-      {"id": "neckB", "type": "tube", "bone": "neck2", "pts": [[0.702, 2.2759, 0.0, 0.1998], [0.7695, 2.4919, 0.0, 0.1728], [0.837, 2.5999, 0.0, 0.1566]], "k": 0.135, "color": "@neck", "coat": 0.58},
-      {"id": "skull", "type": "ell", "bone": "head", "c": [0.9045, 2.6674, 0.0], "r": [0.1404, 0.1188, 0.108], "k": 0.0945, "color": "@head"},
-      {"id": "crown", "type": "ell", "bone": "head", "c": [0.8905, 2.7209, 0.0], "r": [0.1053, 0.0594, 0.081], "k": 0.081, "kc": 0.054, "color": "@crown"},
-      {"id": "cheek", "type": "ell", "bone": "head", "c": [0.9256, 2.6437, 0.0324], "r": [0.0842, 0.0653, 0.0594], "k": 0.054, "kc": 0.0405, "color": "@cheek", "mirror": true},
-      {"id": "throat", "type": "ell", "bone": "head", "c": [0.9326, 2.5843, 0.0], "r": [0.0842, 0.0535, 0.0648], "k": 0.054, "kc": 0.0405, "color": "@throat"},
-      {"id": "upperBill", "type": "horn", "bone": "head", "pts": [[0.9989, 2.658, 0.0, 0.0648, 0.777], [1.0309, 2.6535, 0.0, 0.0648, 0.777], [1.0502, 2.6508, 0.0, 0.0596, 0.777], [1.0791, 2.6466, 0.0, 0.0514, 0.777], [1.1111, 2.6415, 0.0, 0.0413, 0.777], [1.143, 2.6358, 0.0, 0.0296, 0.777], [1.1684, 2.6305, 0.0, 0.0181, 0.777], [1.1861, 2.6264, 0.0, 0.0181, 0.777], [1.1887, 2.6258, 0.0, 0.0135, 0.777], [1.1905, 2.6254, 0.0, 0.0, 0.777]], "color": "@bill", "up": [0.1397, 0.9902, 0.0], "flat": 1, "keel": 0.06, "sides": 14},
-      {"id": "lowerBill", "type": "horn", "bone": "head", "pts": [[0.9988, 2.6574, 0.0, 0.0648, 0.578], [1.0309, 2.6529, 0.0, 0.0648, 0.578], [1.049, 2.6503, 0.0, 0.0596, 0.578], [1.0761, 2.6464, 0.0, 0.0514, 0.578], [1.1062, 2.6417, 0.0, 0.0413, 0.578], [1.1362, 2.6365, 0.0, 0.0296, 0.578], [1.1601, 2.6317, 0.0, 0.0181, 0.578], [1.1765, 2.628, 0.0, 0.0181, 0.578], [1.1792, 2.6275, 0.0, 0.0135, 0.578], [1.1809, 2.6271, 0.0, 0.0, 0.578]], "color": "@billLo", "up": [-0.1396, -0.9902, -0.0], "flat": 1, "sides": 14},
-      {"id": "thigh", "type": "ell", "bone": "legL", "c": [0.027, 1.3309, 0.27], "r": [0.459, 0.54, 0.351], "k": 0.081, "color": "@thigh", "mirror": true, "coat": true},
-      {"id": "tibia", "type": "cone", "bone": "legL", "a": [0.027, 1.2769, 0.27], "b": [0.0, 0.405, 0.27], "ra": 0.236, "rb": 0.1026, "k": 0.0108, "color": "@thigh", "mirror": true, "coat": true},
-      {"id": "ankle", "type": "sphere", "bone": "tarsL", "c": [0.0, 0.405, 0.27], "r": 0.118, "k": 0.0108, "color": "@leg", "mirror": true},
-      {"id": "tarsus", "type": "cone", "bone": "tarsL", "a": [0.0, 0.405, 0.27], "b": [0.054, 0.0324, 0.27], "ra": 0.1026, "rb": 0.0872, "k": 0.0081, "pat": "scales", "frame": {"o": "$tarsL", "u": [0, -1, 0], "r": 0.02}, "color": "@leg", "mirror": true},
-      {"id": "toeM", "type": "cone", "bone": "footL", "a": [0.054, 0.0324, 0.27], "b": [0.3495, 0.0028, 0.27], "ra": 0.0821, "rb": 0.041, "k": 0.0081, "color": "@leg", "mirror": true},
-      {"id": "toeMPad0", "type": "sphere", "bone": "footL", "c": [0.119, 0.0128, 0.27], "r": 0.0716, "k": 0.0162, "color": "@leg", "mirror": true},
-      {"id": "toeMPad1", "type": "sphere", "bone": "footL", "c": [0.2018, 0.0045, 0.27], "r": 0.0603, "k": 0.0162, "color": "@leg", "mirror": true},
-      {"id": "toeMPad2", "type": "sphere", "bone": "footL", "c": [0.2786, -0.0032, 0.27], "r": 0.0499, "k": 0.0162, "color": "@leg", "mirror": true},
-      {"id": "toeMCl", "type": "cone", "bone": "footL", "a": [0.3388, 0.0039, 0.27], "b": [0.4086, -0.0357, 0.27], "ra": 0.0492, "rb": 0.0006, "k": 0.0041, "kc": 0.0014, "color": "@talon", "mirror": true},
-      {"id": "toeO", "type": "cone", "bone": "footL", "a": [0.054, 0.0324, 0.27], "b": [0.2744, 0.0104, 0.3912], "ra": 0.0821, "rb": 0.041, "k": 0.0081, "color": "@leg", "mirror": true},
-      {"id": "toeOPad0", "type": "sphere", "bone": "footL", "c": [0.1025, 0.0144, 0.2967], "r": 0.0716, "k": 0.0162, "color": "@leg", "mirror": true},
-      {"id": "toeOPad1", "type": "sphere", "bone": "footL", "c": [0.1642, 0.0082, 0.3306], "r": 0.0603, "k": 0.0162, "color": "@leg", "mirror": true},
-      {"id": "toeOPad2", "type": "sphere", "bone": "footL", "c": [0.2215, 0.0025, 0.3621], "r": 0.0499, "k": 0.0162, "color": "@leg", "mirror": true},
-      {"id": "toeOCl", "type": "cone", "bone": "footL", "a": [0.2649, 0.0113, 0.386], "b": [0.3262, -0.0275, 0.4197], "ra": 0.0492, "rb": 0.0006, "k": 0.0041, "kc": 0.0014, "color": "@talon", "mirror": true},
-      {"id": "toeI", "type": "cone", "bone": "footL", "a": [0.054, 0.0324, 0.27], "b": [0.2967, 0.0081, 0.1608], "ra": 0.0821, "rb": 0.041, "k": 0.0081, "color": "@leg", "mirror": true},
-      {"id": "toeIPad0", "type": "sphere", "bone": "footL", "c": [0.1074, 0.0139, 0.246], "r": 0.0716, "k": 0.0162, "color": "@leg", "mirror": true},
-      {"id": "toeIPad1", "type": "sphere", "bone": "footL", "c": [0.1754, 0.0071, 0.2154], "r": 0.0603, "k": 0.0162, "color": "@leg", "mirror": true},
-      {"id": "toeIPad2", "type": "sphere", "bone": "footL", "c": [0.2385, 0.0008, 0.187], "r": 0.0499, "k": 0.0162, "color": "@leg", "mirror": true},
-      {"id": "toeICl", "type": "cone", "bone": "footL", "a": [0.2869, 0.0091, 0.1652], "b": [0.3507, -0.0299, 0.1365], "ra": 0.0492, "rb": 0.0006, "k": 0.0041, "kc": 0.0014, "color": "@talon", "mirror": true},
-      {"id": "backD", "type": "ell", "c": [-0.152, 1.8797, 0.0], "r": [0.594, 0.216, 0.405], "rot": [0, 0, 8], "k": 0.081, "kc": 0.081, "op": "paint", "color": "@back"},
-      {"id": "stub", "type": "feathers", "rows": [{"at": [0.2064, 1.6575, 0.459], "to": [0.1311, 1.351, 0.5323], "w": 0.108}, {"at": [0.1567, 1.6232, 0.459], "to": [0.0751, 1.2912, 0.5384], "w": 0.108}, {"at": [0.1069, 1.589, 0.459], "to": [0.0316, 1.2825, 0.5323], "w": 0.108}, {"at": [0.0572, 1.5547, 0.459], "to": [-0.0055, 1.2993, 0.52], "w": 0.108}], "n": 6, "outline": "round", "camber": 0.06, "curve": -0.05, "seed": 45, "vary": 0.3, "jitter": 0.3, "color": "@stub", "tip": "@stubT", "mirror": true}
-    ],
-    "coat": {
-      "gap": 0.03,
-      "len": 0.22,
-      "r": 0.008,
-      "sides": 3,
-      "lean": 0.97,
-      "vary": 0.16,
-      "skirt": -0.7,
-      "drop": 0.6,
-      "face": 0.55,
-      "rise": 0.25,
-      "tip": "#6e563c",
-      "base": "#2e2218",
-      "dark": 0.45,
-      "darkTip": "#86684a",
-      "hold": 0.5
-    }
-  },
-  "coats": [
-    {
-      "name": "elephant bird"
-    },
-    {
-      "name": "elephant bird, dark",
-      "back": "#3a2e24",
-      "under": "#44362a",
-      "head": "#342a20",
-      "neck": "#3a2e24",
-      "thigh": "#3a2e24",
-      "stub": "#3a2e24"
-    },
-    {
-      "name": "Mullerornis",
-      "scale": 0.5,
-      "back": "#5e5850",
-      "under": "#6a6258",
-      "head": "#56504a",
-      "neck": "#5a544c",
-      "thigh": "#5e5850",
-      "stub": "#5a544c",
-      "stubT": "#7a7268"
-    }
-  ]
+ "name":"elephant-bird",
+ "kind":"parts",
+ "_about":"an elephant bird (Aepyornis maximus) of Madagascar, EXTINCT about 1000 years ago (the last radiocarbon dates ~1000-1200 CE: hunted, their giant eggs taken, the forests changing): the heaviest bird that ever lived (its kin Vorombe titan the biggest of all), ~3 m tall with the head raised and 500-800 kg -- a vast rounded body on massive pillar-like legs, the thigh and drumstick long and thick, the tarsus short and stout, three short broad toes; a thick neck about as long as the body, carried in an S; the small head with a stout, straight, pointed bill; vestigial wings, tiny stubs hidden in the plumage; the hair-like coat of long loose feathers (as its kin the kiwi's and the moa's). Its egg, up to 10 litres, was the biggest of any animal. The plumage colour is unknown: drawn in a dull forest brown. Coats: brown, dark, Mullerornis (the slender small elephant bird, ~1.5 m: greyer). (rework/showbirds/showbirds.py)",
+ "flags":{"print":"bird","shy":3,"peck":0.5},
+ "colors":{
+"back":"#4e3e2e",
+"under":"#5a4836",
+"rump":"#4e3e2e",
+"vent":"#5a4836",
+"neck":"#4a3a2c",
+"head":"#46382a",
+"crown":"#3e3226",
+"cheek":"#46382a",
+"throat":"#54432f",
+"bill":"#8a7a62",
+"billLo":"#7a6a54",
+"thigh":"#4e3e2e",
+"leg":"#4a443c",
+"tail":"#4e3e2e",
+"tailTip":"#4e3e2e",
+"cov":"#4e3e2e",
+"covTip":"#3c3023",
+"gcov":"#4e3e2e",
+"gcovTip":"#3c3023",
+"sec":"#4e3e2e",
+"secTip":"#3c3023",
+"prim":"#4e3e2e",
+"primTip":"#3c3023",
+"eye":"#2a1a10",
+"wpad":"#463729",
+"talon":"#3a342c",
+"lid":"#3e3022",
+"stub":"#4a3a2c",
+"stubT":"#6a5440",
+"tert":"#4e3e2e",
+"tertTip":"#3c3023"
+},
+ "parts":[
+{"id":"body","parent":null,"shape":"capsule","size":{"r":0.54,"len":1.458},"geomRot":[0,0,90],"pos":[0.0,1.5739,0.0],"color":"@back"},
+{"id":"tail","parent":"body","shape":"cone","size":{"r":0.135,"h":0.108},"pos":[-0.729,0.0,0.0],"rot":[0,0,100],"color":"@tail"},
+{
+"both":[
+{"id":"wingL","parent":"body","shape":"sphere","size":{"r":0.135},"pos":[0.2983,0.2055,0.405],"color":"@cov","anim":{"axis":"x","deg":1.5,"speed":0.45,"phase":0,"amp":true},"fold":[0,0,0]}
+],
+"but":{"0":{"anim":{"axis":"x","deg":-1.5,"speed":0.45,"phase":3.14,"amp":true}}}
+},
+{
+"each":"id parent shape size pos color anim rot",
+"rows":[
+["neck","body","sphere",{"r":0.297},[0.513,0.27,0.0],"@neck",{"axis":"z","deg":6,"speed":0.35,"phase":0}],
+["neck2","neck","",{"r":0.1998},[0.189,0.432,0.0],"",{"axis":"z","deg":6,"speed":0.35,"phase":1}],
+["head","neck2","",{"r":0.1188},[0.2025,0.3915,0.0],"@head",{"axis":"y","deg":22,"speed":0.6,"phase":0}],
+["beak","head","cone",{"r":0.0648,"h":0.162},[0.1404,-0.027,0.0],"@bill",null,[0,0,-100]]
+]
+},
+{
+"both":[
+{"id":"eyeL","parent":"head","shape":"sphere","size":{"r":0.0128},"pos":[0.059,0.0143,0.0842],"color":"#141210","edge":0,"dot":{"iris":"#2a1a10","pupil":"round","round":true,"role":"eye"}}
+]
+},
+{
+"both":[
+{"id":"legL","parent":"body","shape":"capsule","size":{"r":0.1026,"len":1.2669},"pos":[0.027,-0.297,0.27],"color":"@leg","anim":{"axis":"z","deg":18,"speed":0.45,"phase":0},"pivot":[0,-0.6334,0]}
+],
+"but":{"0":{"anim":{"axis":"z","deg":18,"speed":0.45,"phase":3.14}}}
+},
+{
+"both":[
+{
+"shape":"sphere",
+"size":{"r":0.008},
+"color":"@leg",
+"each":"id parent pos anim",
+"rows":[
+["tarsL","legL",[-0.027,-0.8719,0],{"axis":"z","deg":-18,"speed":0.45,"phase":1.571,"flick":1}],
+["footL","tarsL",[0.027,-0.3726,0],{"axis":"z","deg":-18,"speed":0.45,"phase":0}]
+]
+}
+],
+"but":{"0":{"anim":{"axis":"z","deg":-18,"speed":0.45,"phase":4.711,"flick":1}},"1":{"anim":{"axis":"z","deg":-18,"speed":0.45,"phase":3.14}}}
+}
+],
+ "sculpt":{
+"_about":"x forward, y up, z left, metres; built by nb.py from the body plan",
+"mesh":{"tris":[9000,2400],"focus":{"head":6,"tarsL":3,"tarsR":3}},
+"shade":{"back":0.85,"belly":1.08,"k":0.135,"on":"@back"},
+"eyes":{"at":[0.9635,2.6817,0.0842],"from":[0.9185,2.6769,0.0],"r":0.0128,"iris":"@eye","pupil":"round","lid":"@lid","sink":0.6,"socket":1.08},
+"shape":[
+{
+"type":"ell",
+"coat":true,
+"rot":[0,0,8],
+"each":"c id color k",
+"columns":{"r":{"packed":"QZ+Qa)Qm)~c&~;~Gv.~l%c2nT%~G##","row":3,"per":10000,"back":0}},
+"rows":[
+[[0,1.5739,0],"trunk","@back",0.162],
+[[0.3284,1.5655,0],"breast","@under",0.162],
+[[-0.0844,1.3985,0],"belly","",0.162],
+[[-0.1215,1.8568,0],"back","@back",0.135]
+]
+},
+{
+"each":"id type color k bone mirror c= r a= b= ra rb coat kc pts|4|10000|0 rot up flat sides keel pat frame op",
+"columns":{
+"c":{"packed":"pv)Vj3##vT%aj&##zo1ta1##Z*u;##ti,tr1Qp&~/hW-##sS%vx'o.^k&]e6`e&","row":3,"per":10000,"back":0},
+"a":{"packed":"Q0im0Qp&~/hm,##Q0U_4~o&lT'x`,##ka'^}'##wD_'kW%xD^'jW%u-OVY&","row":3,"per":10000,"back":2},
+"b":{"packed":"##QQ(Qp&Q<lp'##a{&W1##^>U5##n`%h8yY%R;w4p0U1w3Sk&Q<y4u.","row":3,"per":10000,"back":0}
+},
+"rows":[
+["rump","ell","@rump",0.135,null,null,0,[0.405,0.405,0.432],null,null,null,null,true,null,null,[0,0,-2]],
+["vent","","@vent",0.108,null,null,0,[0.324,0.324,0.351],null,null,null,null,true,null,null,[0,0,8]],
+["neckA","tube","@neck",0.189,"neck",null,null,null,null,null,null,null,0.66,null,"QT)iZ6##Q|&Qm%Qy%##c>Q0Qd&##u4"],
+["neckB","","",0.135,"neck2",null,null,null,null,null,null,null,0.58,null,"Q|*ig:##v}%QBQW&##~/QBQT%##Y+"],
+["skull","ell","@head",0.0945,"head",null,0,[0.1404,0.1188,0.108]],
+["crown","","@crown",0.081,"",null,0,[0.1053,0.0594,0.081],null,null,null,null,null,0.054],
+["upperBill","horn","@bill",null,"",null,null,null,null,null,null,null,null,null,[[0.9989,2.658,0.0,0.0648,0.777],[1.0309,2.6535,0.0,0.0648,0.777],[1.0502,2.6508,0.0,0.0596,0.777],[1.0791,2.6466,0.0,0.0514,0.777],[1.1111,2.6415,0.0,0.0413,0.777],[1.143,2.6358,0.0,0.0296,0.777],[1.1684,2.6305,0.0,0.0181,0.777],[1.1861,2.6264,0.0,0.0181,0.777],[1.1887,2.6258,0.0,0.0135,0.777],[1.1905,2.6254,0.0,0.0,0.777]],null,[0.1397,0.9902,0.0],1,14,0.06],
+["lowerBill","","@billLo",null,"",null,null,null,null,null,null,null,null,null,[[0.9988,2.6574,0.0,0.0648,0.578],[1.0309,2.6529,0.0,0.0648,0.578],[1.049,2.6503,0.0,0.0596,0.578],[1.0761,2.6464,0.0,0.0514,0.578],[1.1062,2.6417,0.0,0.0413,0.578],[1.1362,2.6365,0.0,0.0296,0.578],[1.1601,2.6317,0.0,0.0181,0.578],[1.1765,2.628,0.0,0.0181,0.578],[1.1792,2.6275,0.0,0.0135,0.578],[1.1809,2.6271,0.0,0.0,0.578]],null,[-0.1396,-0.9902,-0.0],1,14],
+["thigh","ell","@thigh",0.081,"legL",true,0,[0.459,0.54,0.351],null,null,null,null,true],
+["tibia","cone","",0.0108,"",true,null,null,0,0,0.236,0.1026,true],
+["ankle","sphere","@leg",0.0108,"tarsL",true,0,0.118],
+["tarsus","cone","",0.0081,"",true,null,null,0,0,0.1026,0.0872,null,null,null,null,null,null,null,null,"scales",{"o":"$tarsL","u":[0,-1,0],"r":0.02}],
+["toeM","","",0.0081,"footL",true,null,null,0,0,0.0821,0.041],
+["toeMCl","","@talon",0.0041,"",true,null,null,0,0,0.0492,0.0006,null,0.0014],
+["toeO","","@leg",0.0081,"",true,null,null,0,0,0.0821,0.041],
+["toeOCl","","@talon",0.0041,"",true,null,null,0,0,0.0492,0.0006,null,0.0014],
+["toeI","","@leg",0.0081,"",true,null,null,0,0,0.0821,0.041],
+["toeIPad0","sphere","",0.0162,"",true,0,0.0716],
+["toeICl","cone","@talon",0.0041,"",true,null,null,0,0,0.0492,0.0006,null,0.0014],
+["backD","ell","@back",0.081,null,null,0,[0.594,0.216,0.405],null,null,null,null,null,0.081,null,[0,0,8],null,null,null,null,null,null,"paint"]
+]
+},
+{"id":"stub","type":"feathers","rows":[{"w":0.108,"each":"","columns":{"at":{"packed":"sR&pb4Qj(vi&zq4~i(%&##&%##","row":3,"per":10000,"back":1},"to":{"packed":"^_%fa1l])y<k>r&`7x'q&g4g+f)","row":3,"per":10000,"back":0}},"rows":[[],[],[],[]]}],"n":6,"outline":"round","camber":0.06,"curve":-0.05,"seed":45,"vary":0.3,"jitter":0.3,"color":"@stub","tip":"@stubT","mirror":true}
+],
+"coat":{
+"gap":0.03,
+"len":0.22,
+"r":0.008,
+"sides":3,
+"lean":0.97,
+"vary":0.16,
+"skirt":-0.7,
+"drop":0.6,
+"face":0.55,
+"rise":0.25,
+"tip":"#6e563c",
+"base":"#2e2218",
+"dark":0.45,
+"darkTip":"#86684a",
+"hold":0.5
+}
+},
+ "coats":[
+{
+"each":"name back under head neck thigh stub scale stubT",
+"rows":[
+["elephant bird"],
+["elephant bird, dark","#3a2e24","#44362a","#342a20","#3a2e24","#3a2e24","#3a2e24"],
+["Mullerornis","#5e5850","#6a6258","#56504a","#5a544c","#5e5850","#5a544c",0.5,"#7a7268"]
+]
+}
+]
 }

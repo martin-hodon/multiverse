@@ -1,49 +1,161 @@
 {
-  "name": "Bodice",
-  "kind": "component",
-  "_about": "A SHEET ROUND THE TORSO from the collar down to the waist or the hips, following the body: the body of a shirt, a tunic, a kirtle, a doublet. Its NECKLINE is cut from its top (a ball round the collar point: round, scoop, v, square, boat, deeper at the front than the back by `neckFront` and `neckBack`); LACING runs down a narrow strip at its front; a HEM band may border its lower edge; `pleats` folds may run down it (a chiton gathered from its shoulder pins).",
-  "params": {
-    "from": "collar",
-    "to": "waist",
-    "neckline": "round",
-    "neckFront": 0.02,
-    "neckBack": 0.005,
-    "neckWidth": 60,
-    "lacing": false,
-    "hem": 0,
-    "pleats": 0
+ "name": "Bodice",
+ "kind": "component",
+ "_about": "A SHEET ROUND THE TORSO from the collar down to the waist or the hips, following the body: the body of a shirt, a tunic, a kirtle, a doublet. Its NECKLINE is cut from its top (a ball round the collar point: round, scoop, v, square, boat, deeper at the front than the back by `neckFront` and `neckBack`); LACING runs down a narrow strip at its front; a HEM band may border its lower edge; `pleats` folds may run down it (a chiton gathered from its shoulder pins). It stands off the body by `loose` at the waist and `hemLoose` at the hips (a shirt let fall; none: fitted). Sleeveless, `armhole` cuts it off that far from the middle over the shoulder (0.13 at the shoulder's end, 0.06 a strap).",
+ "params": {
+  "from": "collar",
+  "to": "waist",
+  "neckline": "round",
+  "neckFront": 0.02,
+  "neckBack": 0.005,
+  "neckWidth": 60,
+  "lacing": false,
+  "hem": 0,
+  "pleats": 0,
+  "loose": 0,
+  "hemLoose": 0,
+  "armhole": 0,
+  "cut": "round",
+  "waistLoose": "loose"
+ },
+ "pieces": [
+  {
+   "name": "body",
+   "on": "torso",
+   "from": "from",
+   "to": "to",
+   "fabric": "main",
+   "pleats": "pleats",
+   "opening": {
+    "neckline": "cut",
+    "front": "neckFront",
+    "back": "neckBack",
+    "width": "neckWidth"
+   },
+   "hem": {
+    "width": "hem",
+    "fabric": "trim"
+   },
+   "slack": [
+    [
+     "armpit",
+     0
+    ],
+    [
+     "(armpit + waist) / 2",
+     "loose"
+    ],
+    [
+     "waist",
+     "waistLoose"
+    ],
+    [
+     "hip",
+     "hemLoose"
+    ]
+   ],
+   "armhole": {
+    "if": "armhole",
+    "at": "armhole",
+    "to": "armpit + 0.02"
+   }
   },
-  "pieces": [
-    {
-      "name": "body",
-      "on": "torso",
-      "from": "from",
-      "to": "to",
-      "fabric": "main",
-      "pleats": "pleats",
-      "opening": {
-        "neckline": "neckline",
-        "front": "neckFront",
-        "back": "neckBack",
-        "width": "neckWidth"
-      },
-      "hem": {
-        "width": "hem",
-        "fabric": "trim"
-      }
-    },
-    {
-      "name": "lacing",
-      "if": "lacing",
-      "on": "torso",
-      "from": "armpit - 0.05",
-      "to": "waist - 0.01",
-      "wrap": [
-        0,
-        10
-      ],
-      "fabric": "lacing",
-      "thick": 0.001
-    }
-  ]
+  {
+   "name": "lacing",
+   "if": "lacing",
+   "on": "torso",
+   "from": "armpit - 0.05",
+   "to": "waist - 0.01",
+   "wrap": [
+    0,
+    10
+   ],
+   "fabric": "lacing",
+   "thick": 0.001
+  }
+ ],
+ "choices": {
+  "neckline": {
+   "none": {
+    "cut": "none"
+   },
+   "round": {
+    "cut": "round",
+    "neckFront": 0.02,
+    "neckBack": 0.005
+   },
+   "crew": {
+    "cut": "round",
+    "neckFront": 0.012,
+    "neckBack": 0.002
+   },
+   "high": {
+    "cut": "round",
+    "neckFront": -0.004,
+    "neckBack": -0.004
+   },
+   "scoop": {
+    "cut": "scoop",
+    "neckFront": 0.09,
+    "neckBack": 0.02
+   },
+   "deep-scoop": {
+    "cut": "scoop",
+    "neckFront": 0.14,
+    "neckBack": 0.07
+   },
+   "v": {
+    "cut": "v",
+    "neckFront": 0.1,
+    "neckBack": 0.01,
+    "neckWidth": 38
+   },
+   "deep-v": {
+    "cut": "v",
+    "neckFront": 0.19,
+    "neckBack": 0.02,
+    "neckWidth": 42
+   },
+   "square": {
+    "cut": "square",
+    "neckFront": 0.1,
+    "neckBack": 0.03,
+    "neckWidth": 62
+   },
+   "boat": {
+    "cut": "boat",
+    "neckFront": 0.035,
+    "neckBack": 0.01
+   },
+   "keyhole": {
+    "cut": "v",
+    "neckFront": 0.09,
+    "neckBack": 0.002,
+    "neckWidth": 8
+   },
+   "open-back": {
+    "cut": "scoop",
+    "neckFront": 0.04,
+    "neckBack": 0.2
+   }
+  },
+  "fit": {
+   "close": {
+    "loose": 0,
+    "hemLoose": 0
+   },
+   "easy": {
+    "loose": 0.014,
+    "hemLoose": 0.008
+   },
+   "loose": {
+    "loose": 0.032,
+    "hemLoose": 0.018
+   },
+   "boxy": {
+    "loose": 0.05,
+    "hemLoose": 0.03
+   }
+  }
+ }
 }

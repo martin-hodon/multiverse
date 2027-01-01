@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2D assets</title>
+<style>
+  /* THE 2D PICTURES (assets2d/): a grid by group and a filter; a click opens a picture beside the TEXT it is made from
+     (docs/pic2d.md). The text can be changed there and the picture -- every picture that uses the kind -- follows at once.
+     Pointing at a part shows its name. Pictures not yet written as text are the older files of code/tools/svg2d. */
+  :root { --bg: #f4f1ea; --ink: #2a2622; --dim: #857c6e; --card: #fffdf8; --line: #ddd5c5; --hot: #b5553a; }
+  body { margin: 0; font: 14px/1.4 system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+  header { position: sticky; top: 0; background: var(--ink); color: var(--bg); padding: 8px 14px; display: flex; gap: 12px; align-items: center; z-index: 2; flex-wrap: wrap; }
+  header input { flex: 0 1 260px; padding: 5px 8px; border-radius: 4px; border: 0; } header select { padding: 4px; max-width: 220px; }
+  h2 { margin: 18px 14px 6px; font-size: 15px; font-weight: 600; text-transform: capitalize; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; padding: 0 14px; content-visibility: auto; contain-intrinsic-size: auto 600px; }
+  .cell { background: var(--card); border: 1px solid transparent; border-radius: 6px; padding: 6px; text-align: center; cursor: pointer; font: inherit; color: inherit; }
+  .cell:hover, .cell:focus-visible { border-color: var(--hot); outline: 0; } .cell img { width: 100%; aspect-ratio: 1; display: block; } .cell span { font-size: 12px; }
+  .cell.old span { color: var(--dim); }
+  #one { position: fixed; inset: 0; background: var(--bg); z-index: 3; display: none; grid-template: auto 1fr / minmax(300px, 5fr) 6fr; }
+  #one.on { display: grid; } #one.plain { grid-template-columns: 1fr; } #one.plain #src { display: none; }
+  #bar { grid-column: 1 / -1; background: var(--ink); color: var(--bg); padding: 8px 14px; display: flex; gap: 14px; align-items: baseline; }
+  #bar b { font-size: 16px; } #bar button { margin-left: auto; } #bar a { color: #ffd38a; }
+  #pic { padding: 16px; display: flex; flex-direction: column; align-items: center; min-height: 0; overflow: auto; }
+  #pic > div { width: min(100%, 74vh); } #pic svg, #pic img { width: 100%; height: auto; display: block; }
+  #part { height: 26px; font-size: 17px; font-weight: 600; color: var(--hot); }
+  #pic g[data-part].hot > path, #pic g[data-part].hot > circle { filter: brightness(1.18) drop-shadow(0 0 1px var(--hot)); }
+  #parts { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: var(--dim); max-width: 640px; } #parts span { cursor: pointer; } #parts span:hover { color: var(--hot); }
+  #src { border-left: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; background: var(--card); }
+  #kinds { padding: 8px 12px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 4px 8px; } #kinds button { border: 1px solid var(--line); background: none; border-radius: 12px; padding: 2px 10px; cursor: pointer; font: 12px ui-monospace, monospace; color: inherit; }
+  #kinds button.on { background: var(--ink); color: var(--bg); }
+  #src textarea { flex: 1; border: 0; padding: 12px; resize: none; font: 13px/1.5 ui-monospace, "DejaVu Sans Mono", monospace; background: none; color: inherit; outline: 0; white-space: pre; tab-size: 2; }
+  #err { padding: 6px 12px; min-height: 20px; font: 12px ui-monospace, monospace; color: var(--hot); border-top: 1px solid var(--line); } #err.ok { color: var(--dim); }
+  @media (max-width: 760px) { #one { grid-template: auto auto 1fr / 1fr; } }
+</style>
+</head>
+<body>
+<header><b>2D assets</b> <input id="q" placeholder="filter…" aria-label="filter"> <select id="g" aria-label="group"><option value="">all groups</option></select> <span id="n"></span></header>
+<main id="main"></main>
+<div id="one"><div id="bar"><b></b><span></span><button>Close</button></div><div id="pic"><div></div><div id="part"></div><div id="parts"></div></div>
+<div id="src"><div id="kinds"></div><textarea spellcheck="false" aria-label="definition"></textarea><div id="err" class="ok"></div></div></div>
+<script type="module">
+import { Library } from "../js/patterns/pic2d.js";
+const $ = (s) => document.querySelector(s), get = async (f) => { const r = await fetch("../../assets2d/" + f, { cache: "no-cache" }); if (!r.ok) throw new Error(f); return r; };
+const index = await (await get("index.json")).json(), files = await (await get("texts.json")).json().catch(() => []);
+const lib = new Library(), source = new Map(); lib.addColors(await (await get("colours.txt")).text());
+for (const [f, group, text] of await Promise.all(files.map(async ([f, g]) => [f, g, await (await get(f)).text().catch(() => "")]))) { source.set(f, text); try { lib.add(text, group, f); } catch (e) { console.error(e.message); } }
+const main = $("#main"), q = $("#q"), g = $("#g"), one = $("#one"), area = $("#src textarea");
+for (const k of [...new Set(index.map((e) => e.group))].sort()) g.append(new Option(k, k));
+
+// ---- the grid
+function draw() {
+  const w = q.value.trim().toLowerCase(), only = g.value, by = new Map(); let n = 0; main.textContent = "";
+  for (const e of index) if ((!only || e.group === only) && (!w || e.title.toLowerCase().includes(w) || e.id.includes(w))) { if (!by.has(e.group)) by.set(e.group, []); by.get(e.group).push(e); n++; }
+  for (const [k, list] of [...by].sort((a, b) => a[0] < b[0] ? -1 : 1)) {
+    const h = document.createElement("h2"); h.textContent = `${k.replaceAll("/", " · ")} (${list.length})`; const grid = document.createElement("div"); grid.className = "grid"; main.append(h, grid);
+    for (const e of list) { const c = document.createElement("button"); c.className = "cell" + (e.text ? "" : " old"); const i = new Image(); i.loading = "lazy"; i.alt = ""; i.src = "../../assets2d/" + e.file; const s = document.createElement("span"); s.textContent = e.title; c.append(i, s); c.onclick = () => location.hash = e.id; grid.append(c); }
+  }
+  $("#n").textContent = n + " pictures";
+}
+// ---- one picture and its text
+let shown, block;                               // the entry; the definition in the editor { def, file, from, to }
+/** the lines of a definition in its file: from its head to the line before the next definition */
+function linesOf(d) { const l = source.get(d.file).split("\n"), a = l.findIndex((x) => x.startsWith(d.name + " :") || x.startsWith(d.name + ":")); let b = a + 1; while (b < l.length && (/^\s/.test(l[b]) || l[b] === "")) b++; while (b > a + 1 && l[b - 1] === "") b--; let c = a; while (c > 0 && l[c - 1].startsWith("#")) c--; return { a: c, b, text: l.slice(c, b).join("\n") }; }
+/** every definition a picture stands on, itself first */
+function uses(def) {      // the kinds a picture is really made of: itself, its line of kinds, then every part's
+  const out = new Set(), add = (kind, near) => { const d = lib.find(kind, near); if (d) for (const c of [...lib.chain(d)].reverse()) if (c.name) out.add(c); };
+  add(def.id, def.file); const go = (n) => { for (const c of n.parts) { try { add(c.kind, def.file); } catch { /* two of that name: left out */ } go(c); } };
+  try { go(lib.build(def.id).node); } catch { /* it does not draw just now: its own line at least */ }
+  return [...out];
+}
+function show(id) {
+  shown = index.find((e) => e.id === id); if (!shown) { one.className = ""; return; }
+  $("#bar b").textContent = shown.title; const s = $("#bar span"); s.textContent = [shown.id, shown.note].filter(Boolean).join(" — ") + " ";
+  if (shown.three_d) { const a = document.createElement("a"); a.href = "assets.html?a=" + encodeURIComponent(shown.three_d); a.textContent = "3-D asset"; s.append(a); }
+  const d = lib.defs.get(id); one.className = d ? "on" : "on plain"; $("#part").textContent = ""; $("#parts").textContent = "";
+  if (!d) { $("#pic > div").innerHTML = `<img src="../../assets2d/${shown.file}" alt="">`; return; }
+  picture(); edit(d);
+}
+function picture() {
+  const box = $("#pic > div"), err = $("#err");
+  try { box.innerHTML = lib.svg(shown.id, { names: true }); err.textContent = "every picture that uses this kind follows a change; nothing is saved"; err.className = "ok"; }
+  catch (e) { err.textContent = e.message; err.className = ""; return; }
+  const names = [...new Set([...box.querySelectorAll("[data-part]")].map((x) => x.dataset.part))].filter((n) => !/\b(oval|box|blob|poly|limb|leaf|line|arc|ring|text)\d*$/.test(n)), p = $("#parts"); p.textContent = "";
+  for (const n of names) { const s = document.createElement("span"); s.textContent = n.replaceAll("-", " ").replaceAll(".", " · "); s.onmouseenter = () => hot(n); s.onmouseleave = () => hot(""); p.append(s); }
+}
+function hot(n) { for (const x of document.querySelectorAll("#pic .hot")) x.classList.remove("hot"); if (n) for (const x of document.querySelectorAll(`#pic [data-part="${CSS.escape(n)}"], #pic [data-part^="${CSS.escape(n)}."]`)) x.classList.add("hot"); $("#part").textContent = n.split(".").reverse().map((x) => x.replaceAll("-", " ")).join(" of the "); }
+$("#pic > div").onmouseover = (e) => hot(e.target.closest("[data-part]")?.dataset.part ?? "");
+function edit(d) {
+  const k = $("#kinds"); k.textContent = ""; for (const u of uses(lib.defs.get(shown.id))) { const b = document.createElement("button"); b.textContent = u.name; b.className = u === d ? "on" : ""; b.onclick = () => edit(u); k.append(b); }
+  const { a, b, text } = linesOf(d); block = { name: d.id, file: d.file, group: files.find(([f]) => f === d.file)[1], a, b }; area.value = text;
+}
+area.oninput = () => {
+  const l = source.get(block.file).split("\n"), now = area.value.split("\n"); l.splice(block.a, block.b - block.a, ...now); const text = l.join("\n"), before = source.get(block.file);
+  try { lib.add(text, block.group, block.file); source.set(block.file, text); block.b = block.a + now.length; picture(); }
+  catch (e) { try { lib.add(before, block.group, block.file); } catch { /* it was read before */ } $("#err").textContent = e.message; $("#err").className = ""; }
+};
+$("#bar button").onclick = () => history.replaceState(null, "", location.pathname) ?? show("");
+addEventListener("keydown", (e) => { if (e.key === "Escape") $("#bar button").onclick(); });
+const go = () => show(decodeURIComponent(location.hash.slice(1))); addEventListener("hashchange", go); q.oninput = draw; g.onchange = draw; draw(); go();
+</script>
+</body>
+</html>

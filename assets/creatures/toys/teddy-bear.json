@@ -1,0 +1,86 @@
+{
+ "name":"teddy-bear",
+ "_about":"a TEDDY BEAR (2026-11-21, tools/creaturegen/rework/bigmam/teddy_bear.py: a plush toy built from scratch -- no longer a shrunk brown bear): 32 cm tall, SITTING, the round bottom on the ground and the stubby legs straight out in front with oval felt soles; a round pear of a body with a little tummy, stubby arms with felt paw pads; a big round head with round cupped ears, a pale muzzle with a seam down it, a stitched nose and mouth, two shiny black button eyes; golden mohair. Its legs are tiny hidden bones: it does not walk on them, only its head turns. Coats: golden, honey, cream, chocolate, grey",
+ "kind":"mammal",
+ "headForm":false,
+ "shy":0,
+ "graze":0.9,
+ "rest":0.9,
+ "print":"paw",
+ "headTurn":14,
+ "rear":[-0.02,0.07,0,0.06,0.05,0.06],
+ "front":[0.0,0.12,0,0.05,0.05,0.06],
+ "neck":[-0.005,0.17,0,-0.005,0.2,0,0.045,0.045],
+ "head":[0.0,0.245,0,0.07],
+ "muzzle":[0.04,0.232,0,0.09,0.228,0,0.03,0.022],
+ "nose":[0.1,0.236,0,0.008],
+ "ears":[-0.005,0.3,0.05,-0.005,0.32,0.06,0.02,0.02],
+ "eyes":[0.058,0.262,0.032,0.009],
+ "legs":{"front":[0.01,0.04,0.03,0.012],"hind":[-0.03,0.04,0.03,0.012],"radii":[0.01,0.008,0.006],"foot":[0.008,0.004,0.006],"ankle":0.004},
+ "tail":{"c":[-0.07,0.06],"R":0.01,"a0":3.0,"a1":3.3,"r1":0.008,"r2":0.006,"n":1,"sway":0,"speed":0.1},
+ "gaits":{"walk":{"stride":0.03,"lift":0.0,"bob":0.0},"run":{"stride":0.04,"lift":0.0}},
+ "coats":[
+{
+"each":"name body pale seam pad",
+"rows":[
+["golden"],
+["honey","#b07a3a","#dcb880","#7a5428"],
+["cream","#e8d8b8","#f4ead6","#b8a07a","#c8a878"],
+["chocolate","#6a4630","#c8a478","#4a3020","#d8b88a"],
+["grey","#9a9690","#d8d4cc","#706c66","#e0d8c8"]
+]
+}
+],
+ "c":{
+"body":"#c8964a",
+"pale":"#e8cc94",
+"pad":"#ead6a8",
+"nose":"#2a1a12",
+"seam":"#9a6e34",
+"eye":"#050404",
+"leg":"#c8964a",
+"foot":"#c8964a",
+"tail":"#c8964a",
+"muzzle":"#e8cc94",
+"ear":"#c8964a",
+"lid":"#9a6e34"
+},
+ "sculpt":{
+"keep":[],
+"mesh":{"tris":[4800,1500],"focus":{"head":4}},
+"shape":[
+{
+"each":"id type color c= r k hair pat kc bone mirror op rot a b ra rb",
+"columns":{"c":{"packed":"Kz(##-e&##{%u%##e%.##l&w&v&D&&*#&d'{%T%</.}&r(V(.V'##LG##W&)##e%:#&G##+54{&j&3t%L##,B`&8%(#(i(^/c&","row":3,"per":1000,"back":0}},
+"rows":[
+["torso","ell","@body",0,[0.07,0.085,0.08],0.03,0.85,"agouti",null,null,null,null,[0,0,8]],
+["seat","","",0,[0.075,0.05,0.085],0.03,0.85,""],
+["tummy","","",0,[0.05,0.06,0.065],0.03,0.85,""],
+["tummyPatch","","@pale",0,[0.03,0.045,0.045],null,null,null,0.01,null,null,"paint"],
+["leg","cone","@body",null,null,0.02,0.85,"agouti",null,null,true,null,null,[-0.005,0.045,0.045],[0.1,0.034,0.062],0.036,0.031],
+["foot","ell","",0,[0.018,0.034,0.03],0.012,0.85,"",null,null,true],
+["sole","","@pad",0,[0.006,0.027,0.022],0.006,0.1,null,0.003,null,true],
+["soleSeam","","@seam",0,[0.004,0.029,0.024],null,null,null,0.0012,null,true,"paint"],
+["arm","cone","@body",null,null,0.016,0.85,"agouti",null,null,true,null,null,[-0.01,0.15,0.062],[0.045,0.085,0.085],0.028,0.024],
+["paw","sphere","",0,0.025,0.01,0.85,"",null,null,true],
+["palm","ell","@pad",0,[0.012,0.016,0.014],0.004,0.1,null,0.002,null,true,null,[0,-30,40]],
+["neckFill","","@body",0,[0.045,0.03,0.05],0.025,0.85,"agouti",null,"neck"],
+["skull","","",0,[0.068,0.066,0.072],0.02,0.85,"",null,"head"],
+["cheeks","","",0,[0.05,0.045,0.068],0.02,0.85,"",null,""],
+["muzzle","","@pale",0,[0.034,0.027,0.034],0.012,0.7,"",0.005,""],
+["nose","","@nose",0,[0.006,0.01,0.015],0.003,0.0,null,0.001,"",null,null,[0,0,-20]],
+["mouthV","","",0,[0.004,0.009,0.0014],null,null,null,0.0008,"",null,"paint"],
+["mouthL","","",0,[0.004,0.0014,0.01],null,null,null,0.0008,"",true,"",[0,30,-15]],
+["seamM","","@seam",0,[0.052,0.055,0.0012],null,null,null,0.0008,"",null,""],
+["seamC","","",0,[0.06,0.03,0.0012],null,null,null,0.0008,"",null,""],
+["ear","","@body",0,[0.012,0.027,0.027],0.008,0.85,"agouti",null,"",true,null,[25,0,0]],
+["earIn","","@pad",0,[0.005,0.018,0.018],0.004,null,null,0.002,"",true,"sub",[25,0,0]],
+["earInC","","",0,[0.01,0.019,0.019],null,null,null,0.002,"",true,"paint",[25,0,0]],
+["tail","sphere","@body",0,0.016,0.01,0.85,"agouti"]
+]
+}
+],
+"eyes":{"at":[0.06,0.262,0.03],"from":[0.0,0.255,0.0],"r":0.0085,"iris":"#050404","color":"#050404","pupil":"round","lid":false,"sink":0.25,"socket":0.9},
+"shade":{"back":1.0,"belly":1.04,"on":"@body"}
+}
+}

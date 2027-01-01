@@ -5,7 +5,7 @@ glazed tube tiles -- is written as MATHEMATICS and drawn into a texture when it 
 
     patterns.js                 the pattern language: shapes, grids, symmetries, fields, drawn into a tile
     assets/patterns/*.json      the library: palettes, and families of patterns
-    arch/finish.js              which surface of a building is what: rules, inside and out, texture coordinates
+    code/js/arch/finish.js              which surface of a building is what: rules, inside and out, texture coordinates
     assets/finishes/*.json      one building's finish: its rules
     architecture.js             the finish material (the tile, lit and snowed on like every building material)
     tile_worker.js              tiles drawn in workers while the map grows (archmat.js drawTilesAhead)
@@ -51,7 +51,7 @@ A LAYER is one shape (or a group, a field, another pattern) and how many times i
 | `clip` | a shape (with its own `at`, `rot`) the layer is drawn only inside |
 | `layers` | a group: its children in this layer's frame (clip them together) |
 | `use`, `useScale`, `colors`, `palette`, `params` | another pattern, tiled inside this layer's shape, its slots mapped to this one's |
-| `kind` | a layer another module draws (`LAYER_KINDS`): `hieroglyphs` (glyphs.js: a wall of text, docs/glyphs.md); `stars`, `knot`, `scroll` (ornament.js: docs/ornament.md); `mosaic` (mosaic.js: docs/mosaic.md); `shards` (ornament/shards.js: the tile broken into irregular pieces, the ground the joint -- trencadis, crazy paving, field-stone rubble: `n` [nx, ny], `jitter` 0..1, `gap`, `round`, `fills` (a slot twice to weight it), `vary`, `seed`; `alt` { fills, grid } a chequer of pieces, `dots` { fills, share } a share of spots, `skip` a share left out so a layer under shows, `bed` { w, fill } a mortar joint round each piece) |
+| `kind` | a layer another module draws (`LAYER_KINDS`): `hieroglyphs` (glyphs.js: a wall of text, docs/glyphs.md); `stars`, `knot`, `scroll` (ornament.js: docs/ornament.md); `mosaic` (mosaic.js: docs/mosaic.md); `shards` (code/js/patterns/ornament/shards.js: the tile broken into irregular pieces, the ground the joint -- trencadis, crazy paving, field-stone rubble: `n` [nx, ny], `jitter` 0..1, `gap`, `round`, `fills` (a slot twice to weight it), `vary`, `seed`; `alt` { fills, grid } a chequer of pieces, `dots` { fills, share } a share of spots, `skip` a share left out so a layer under shows, `bed` { w, fill } a mortar joint round each piece) |
 | `field` | a function of the point, per texel: `veins` (marble: `freq`, `turns`, `sharp`), `speckle` (granite: `grain`), `cloud` (plaster), `grain` (wood) -- periodic with the tile, so it repeats without a seam |
 
 The tile is drawn with every layer at the tile and its eight neighbours, so whatever crosses an edge carries on into
@@ -107,7 +107,7 @@ to a rectangle (`fit`: its W and H); or a plain stone (`color`, `accent`, `pat`)
 building's finish, held to the component part `in` (each gets `in`), its heights (`above`, `below`) raised and its plan
 places (`within`, a panel's `at` and `fit`) moved by where that component stands, and that finish's `stone` last -- so a
 SITE of buildings is painted as each is alone. The Acropolis (assets/finishes/acropolis.json) uses the Parthenon's, the
-Erechtheion's, the Propylaia's and Athena Nike's, then gives its own rock, walls and stair. arch/finish.js `withUses`
+Erechtheion's, the Propylaia's and Athena Nike's, then gives its own rock, walls and stair. code/js/arch/finish.js `withUses`
 expands them (architecture.js at startup for every finish, and archMesh for one handed in as written -- the viewer's);
 the component must be placed once, and unturned if the used rules have plan places.
 
@@ -191,4 +191,4 @@ when it has one (the **finish** box), or in plain stone.
 
 A tall light's picture (`glass/saint ...`, `medallion stack`, `medallion story`, `window ...`: 3 by 1) lies on its side in its tile, so its rule wants
 `"map": "opening", "turn": 90`. Without the turn it hangs sideways: Sacre-Coeur, St Isaac's, one light of the Stephansdom and Pena did until
-2026-12-26. `build/finishcheck.mjs` fails such a rule now.
+2026-12-26. `test/finishcheck.mjs` fails such a rule now.

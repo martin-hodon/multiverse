@@ -8,16 +8,17 @@ textures everywhere else.
 
     assets/plants/      the species DATA: trees/*.json, bush.json (with its fruits), climbers/*.json, flowers/*.json -- shown and
                         edited live in the asset manager (assets.html, "Plants")
-    plants/species.js   the species' parameters documented, and the JSON turned into the engine's form (speciesDef)
-    plants/grow.js      a skeleton from a species and a seed: branches (polylines with radii), twig sprays, prickles
-    plants/mesh.js      a skeleton into triangles: wood tubes, spray cards; per level of detail
-    plants/bake.js      the textures: bark (albedo + normal), each species' spray atlas (sprays, flower, fruit, filled)
-    plants/render.js    the PLANT FIELD: kinds, variants, instancing, culling, LOD cross-fade, the WGSL shaders
-    plants/grow.js      (also the climbers: a support -- supportOf -- and stems crept over it, twined round its posts)
-    plants/flowers.js   the flowers: seventy-seven kinds grown and painted (houseplants in pots), one atlas, one material
+    code/js/plants/species.js   the species' parameters documented, and the JSON turned into the engine's form (speciesDef)
+    code/js/plants/grow.js      a skeleton from a species and a seed: branches (polylines with radii), twig sprays, prickles
+    code/js/plants/mesh.js      a skeleton into triangles: wood tubes, spray cards; per level of detail
+    code/js/plants/bake.js      the textures: bark (albedo + normal), each species' spray atlas (sprays, flower, fruit, filled)
+    code/js/plants/render.js    the PLANT FIELD: kinds, variants, instancing, culling, LOD cross-fade, the WGSL shaders
+    code/js/plants/portraits.js FAR TREES: every kind's variants photographed from 8 sides and 3 heights into one atlas; a card shows the views nearest the eye's, mixed
+    code/js/plants/grow.js      (also the climbers: a support -- supportOf -- and stems crept over it, twined round its posts)
+    code/js/plants/flowers.js   the flowers: seventy-seven kinds grown and painted (houseplants in pots), one atlas, one material
     grove.html          the lab: every species twice, the bushes, the flowers in a row and a meadow; ?forest=1000,
                         ?kinds=olive,yew (only those species), ?lod=0/1/2 (one level forced)
-    tools/pshot.py      headless screenshots, timings and a JS profile (see its docstring)
+    code/tools/pshot.py      headless screenshots, timings and a JS profile (see its docstring)
 
 ## The trees
 
@@ -355,7 +356,7 @@ The world's one sun (light.js `lightWGSL`), cloud shadows, and snow on what face
 
 ## The flowers
 
-`plants/flowers.js` grows seventy-seven kinds: daisy, poppy, sunflower, tulip, rose, cornflower, buttercup, bluebell,
+`code/js/plants/flowers.js` grows seventy-seven kinds: daisy, poppy, sunflower, tulip, rose, cornflower, buttercup, bluebell,
 foxglove, lavender, iris, lily, peony, marigold, nettle, heather (`erica`), aloe, agave, water lily (`waterlily`),
 lotus, petunia, acanthus, the spring and garden flowers of 2026-12-06 (dandelion with its clock, clover, daffodil,
 crocus, snowdrop, hyacinth, pansy, hosta, cyclamen, pelargonium) and the POTTED houseplants: amaryllis, tradescantia
@@ -370,7 +371,8 @@ in clumps on the lake's and the river's still margins, 0.25 to 1.2 m deep, at th
 has a `pot` in its JSON (`{ r, h, colour, glaze }`: terracotta mottled, or glazed): the plant grows from the soil in
 it (flowers.js `flowerPot(kind)`; the mesh's `lift`, the sway from the soil up). The game puts potted kinds of the
 period (pot r <= .11) on a third of the plain ground-floor windows' sills (index.html `SILL_POTS`, `?pots=0` none;
-no sill cat there). Each kind is a recipe of PARTS:
+no sill cat there).
+The pot's shape is code/js/plants/pot.js; a leaf that would go into its wall is raised until it lies on the rim, and `node test/potcheck.mjs`, 2026-12-29, grows twelve variants of each potted kind and fails on any leaf, stem or flower in the pot. Each kind is a recipe of PARTS:
 
 | part | what it is |
 |---|---|
@@ -391,7 +393,7 @@ pelargonium's dark ring), `holes` (monstera's slits and holes, cut out); the pet
 Shapes, veins, throats, crumple, spots, beards and seed spirals are all painted into one atlas (128 px cells; two
 colourings a kind). A plant is 140 to 550 triangles. The material is opaque, alpha-to-coverage and double-sided.
 In the game the flowers have their own batched pool (one draw), and the mushrooms a second (`litMaterial`, vertex
-colours). tools/flowergen.py still writes the bloom items worn in the hair; the plant items it writes are no longer
+colours). code/tools/flowergen.py still writes the bloom items worn in the hair; the plant items it writes are no longer
 used by the game.
 
 ## In the game (index.html)
@@ -423,7 +425,7 @@ season uniforms; `?season=` in the URL).
 - examples/webgpu_herd.html and webgl_herd_ref.html take the old capsule `makeTree` from the harness's frozen
   `/ref/flora.js` copy (docs/webgpu.md), not from the app.
 
-PERFORMANCE NOTE (2026-11-30): plants/mesh.js crownShape (the crown's ellipsoid -- two sorts over every spray) was
+PERFORMANCE NOTE (2026-11-30): code/js/plants/mesh.js crownShape (the crown's ellipsoid -- two sorts over every spray) was
 asked three or four times of each grown plant (the wood, its AO, the leaves, render.js's impostor radius); it is kept
 with the skeleton now (a WeakMap, redone if its sprays change in number). All 54 trees' wood and leaf meshes, two seeds
 each, came out the same bytes; meshing them 4.0 s -> 3.4 s in node.

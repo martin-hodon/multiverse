@@ -1,0 +1,256 @@
+{
+ "name": "Climbers' garden",
+ "_about": "The climbers' garden: a wisteria and a grapevine over their pergolas, a rose and a clematis on lattices, a row of vines on wires, hops up their poles, ivy on a piece of old wall",
+ "params": {
+  "lift": 0,
+  "_lift": "the height of the land it lies on"
+ },
+ "era": "1000-1800",
+ "region": "any",
+ "site": {
+  "origin": true
+ },
+ "fit": false,
+ "build": [
+  "fence back",
+  "fence west",
+  "fence east",
+  "fence front west",
+  "fence front east",
+  "path",
+  "wisteria",
+  "grapevine",
+  "climbing rose",
+  "clematis",
+  "vineyard",
+  "hop",
+  "ivy",
+  "bench 1"
+ ],
+ "parts": {
+  "fence back": {
+   "type": "component",
+   "use": "components/fence",
+   "params": {
+    "L": 16,
+    "style": "picket",
+    "h": 1.0
+   },
+   "at": [
+    [
+     -8,
+     "lift",
+     -6,
+     0.0
+    ]
+   ]
+  },
+  "fence west": {
+   "type": "component",
+   "use": "components/fence",
+   "params": {
+    "L": 12,
+    "style": "picket",
+    "h": 1.0
+   },
+   "at": [
+    [
+     -8,
+     "lift",
+     6,
+     1.5708
+    ]
+   ]
+  },
+  "fence east": {
+   "type": "component",
+   "use": "components/fence",
+   "params": {
+    "L": 12,
+    "style": "picket",
+    "h": 1.0
+   },
+   "at": [
+    [
+     8,
+     "lift",
+     6,
+     1.5708
+    ]
+   ]
+  },
+  "fence front west": {
+   "type": "component",
+   "use": "components/fence",
+   "params": {
+    "L": 6.8,
+    "style": "picket",
+    "h": 1.0
+   },
+   "at": [
+    [
+     -8,
+     "lift",
+     6,
+     0.0
+    ]
+   ]
+  },
+  "fence front east": {
+   "type": "component",
+   "use": "components/fence",
+   "params": {
+    "L": 6.8,
+    "style": "picket",
+    "h": 1.0
+   },
+   "at": [
+    [
+     1.2,
+     "lift",
+     6,
+     0.0
+    ]
+   ]
+  },
+  "path": {
+   "type": "box",
+   "width": 1.4,
+   "length": 11,
+   "height": 0.03,
+   "at": [
+    [
+     0.0,
+     "lift",
+     0.5,
+     0.0
+    ]
+   ]
+  },
+  "wisteria": {
+   "type": "marker",
+   "role": "plant",
+   "at": [
+    [
+     -4,
+     "lift",
+     -3.4,
+     0.0
+    ]
+   ],
+   "data": {
+    "kind": "tree",
+    "species": "wisteria"
+   }
+  },
+  "grapevine": {
+   "type": "marker",
+   "role": "plant",
+   "at": [
+    [
+     4,
+     "lift",
+     -3.4,
+     0.0
+    ]
+   ],
+   "data": {
+    "kind": "tree",
+    "species": "grapevine"
+   }
+  },
+  "climbing rose": {
+   "type": "marker",
+   "role": "plant",
+   "at": [
+    [
+     -5.5,
+     "lift",
+     2,
+     0.0
+    ]
+   ],
+   "data": {
+    "kind": "tree",
+    "species": "climbing-rose"
+   }
+  },
+  "clematis": {
+   "type": "marker",
+   "role": "plant",
+   "at": [
+    [
+     -2.8,
+     "lift",
+     2,
+     0.0
+    ]
+   ],
+   "data": {
+    "kind": "tree",
+    "species": "clematis"
+   }
+  },
+  "vineyard": {
+   "type": "marker",
+   "role": "plant",
+   "at": [
+    [
+     3,
+     "lift",
+     1,
+     0.0
+    ]
+   ],
+   "data": {
+    "kind": "tree",
+    "species": "vineyard"
+   }
+  },
+  "hop": {
+   "type": "marker",
+   "role": "plant",
+   "at": [
+    [
+     6,
+     "lift",
+     1.6,
+     0.0
+    ]
+   ],
+   "data": {
+    "kind": "tree",
+    "species": "hop"
+   }
+  },
+  "ivy": {
+   "type": "marker",
+   "role": "plant",
+   "at": [
+    [
+     0,
+     "lift",
+     -5.4,
+     0.0
+    ]
+   ],
+   "data": {
+    "kind": "tree",
+    "species": "ivy"
+   }
+  },
+  "bench 1": {
+   "type": "item",
+   "item": "items/furniture/bench",
+   "at": [
+    [
+     0,
+     "lift",
+     -4.4,
+     0.0
+    ]
+   ],
+   "seed": 1
+  }
+ }
+}

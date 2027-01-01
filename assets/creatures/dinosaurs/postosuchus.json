@@ -1,485 +1,236 @@
 {
-  "name": "postosuchus",
-  "mount": {
-    "h": 2.2,
-    "speed": 1
-  },
-  "_about": "POSTOSUCHUS KIRKPATRICKI (2026-12-21, tools/creaturegen/rework/mesozoic/postosuchus.py) -- EXTINCT: a rauisuchian (loricatan), a crocodile-line archosaur and top predator of the Late Triassic of Texas and Arizona (Dockum Group, Chinle Formation, Norian, ~228-206 million years ago). ~4.5 m. Built on the desmatosuchus (the aetosaur's crocodile-line rig): its armour, spikes and spade-snouted head dropped; the body lifted on longer legs held SEMI-ERECT (knees and feet drawn in under it); a deeper body; a big DEEP NARROW SKULL with a dark window (antorbital fenestra) before the eye and curved blade teeth (mlib.py cone_teeth); TWO ROWS OF SMALL BONY SCUTES down the back and tail (on mlib.py back_line). Rust-brown; olive dark-backed and grey banded coats. Written whole by its script; nothing patches it after.",
-  "kind": "parts",
-  "flags": {
-    "print": "paw",
-    "legLen": 0.75
-  },
-  "colors": {
-    "back": "#7a4e34",
-    "head": "#7e5438",
-    "limb": "#6a4630",
-    "jaw": "#b09070",
-    "belly": "#c4ac88",
-    "snout": "#5a4c3a",
-    "plate": "#4e3222",
-    "plateRim": "#3e3428",
-    "lateral": "#7a6a50",
-    "spike": "#c2ae8a",
-    "spikeTip": "#4e4232",
-    "claw": "#2a221a",
-    "tooth": "#ece2c8",
-    "mouth": "#3a2018",
-    "eye": "#b8862a",
-    "eyeDark": "#120c08",
-    "fenestra": "#4a2c1e"
-  },
-  "coats": [
-    {
-      "name": "rust-brown"
-    },
-    {
-      "name": "rust-brown"
-    },
-    {
-      "name": "olive, dark-backed",
-      "colors": {
-        "back": "#4e5236",
-        "head": "#565a3c",
-        "limb": "#464a30",
-        "jaw": "#a4a07a",
-        "belly": "#bcb894",
-        "plate": "#2c2e1e",
-        "fenestra": "#2e301e"
-      }
-    },
-    {
-      "name": "grey, banded",
-      "colors": {
-        "back": "#5a5650",
-        "head": "#605c56",
-        "limb": "#4e4a44",
-        "jaw": "#a8a49a",
-        "belly": "#c4c0b4",
-        "plate": "#2a2826",
-        "fenestra": "#302c28"
-      }
-    }
-  ],
-  "parts": [
-    {
-      "id": "body",
-      "parent": null,
-      "shape": "tube",
-      "size": {
-        "a": [-0.6, 0, 0],
-        "c": [0.0, 0.0, 0.0],
-        "b": [0.6, 0, 0],
-        "r1": 0.3,
-        "r2": 0.3
-      },
-      "pos": [0.0, 0.84, 0],
-      "color": "@back"
-    },
-    {
-      "id": "head",
-      "parent": "body",
-      "shape": "tube",
-      "size": {
-        "a": [0, 0, 0],
-        "c": [0.4, -0.05, 0.0],
-        "b": [0.8, -0.1, 0],
-        "r1": 0.18,
-        "r2": 0.04
-      },
-      "pos": [0.74, 0.02, 0],
-      "color": "@back",
-      "anim": {
-        "axis": "y",
-        "deg": 5,
-        "speed": 0.2,
-        "phase": 0
-      }
-    },
-    {
-      "id": "caud1",
-      "parent": "body",
-      "shape": "tube",
-      "size": {
-        "a": [0, 0, 0],
-        "c": [-0.265, -0.0425, 0.0],
-        "b": [-0.53, -0.085, 0],
-        "r1": 0.2635,
-        "r2": 0.1938
-      },
-      "pos": [-0.62, 0.025, 0],
-      "color": "@back",
-      "anim": {
-        "axis": "y",
-        "deg": 3,
-        "speed": 0.7,
-        "phase": 3.842,
-        "amp": true
-      }
-    },
-    {
-      "id": "caud2",
-      "parent": "caud1",
-      "shape": "tube",
-      "size": {
-        "a": [0, 0, 0],
-        "c": [-0.275, -0.065, 0.0],
-        "b": [-0.55, -0.13, 0],
-        "r1": 0.1938,
-        "r2": 0.13
-      },
-      "pos": [-0.53, -0.085, 0],
-      "color": "@back",
-      "anim": {
-        "axis": "y",
-        "deg": 4,
-        "speed": 0.7,
-        "phase": 4.542,
-        "amp": true
-      }
-    },
-    {
-      "id": "caud3",
-      "parent": "caud2",
-      "shape": "tube",
-      "size": {
-        "a": [0, 0, 0],
-        "c": [-0.275, -0.06, 0.0],
-        "b": [-0.55, -0.12, 0],
-        "r1": 0.13,
-        "r2": 0.0772
-      },
-      "pos": [-0.55, -0.13, 0],
-      "color": "@back",
-      "anim": {
-        "axis": "y",
-        "deg": 5,
-        "speed": 0.7,
-        "phase": 5.242,
-        "amp": true
-      }
-    },
-    {
-      "id": "caud4",
-      "parent": "caud3",
-      "shape": "tube",
-      "size": {
-        "a": [0, 0, 0],
-        "c": [-0.35, -0.065, 0.0],
-        "b": [-0.7, -0.13, 0],
-        "r1": 0.0772,
-        "r2": 0.008
-      },
-      "pos": [-0.55, -0.12, 0],
-      "color": "@back",
-      "anim": {
-        "axis": "y",
-        "deg": 6,
-        "speed": 0.7,
-        "phase": 5.942,
-        "amp": true
-      }
-    },
-    {
-      "id": "legFLu",
-      "parent": "body",
-      "shape": "tube",
-      "size": {
-        "a": [0, 0, 0],
-        "c": [-0.035, -0.13, 0.1],
-        "b": [-0.07, -0.26, 0.2],
-        "r1": 0.13,
-        "r2": 0.08
-      },
-      "pos": [0.52, -0.12, 0.22],
-      "color": "@back",
-      "anim": {
-        "axis": "y",
-        "deg": 20,
-        "speed": 0.7,
-        "phase": 0,
-        "amp": true
-      }
-    },
-    {
-      "id": "legFLl",
-      "parent": "legFLu",
-      "shape": "tube",
-      "size": {
-        "a": [0, 0, 0],
-        "c": [0.035, -0.095, -0.01],
-        "b": [0.07, -0.19, -0.02],
-        "r1": 0.08,
-        "r2": 0.055
-      },
-      "pos": [-0.07, -0.46, 0.07],
-      "color": "@back",
-      "anim": {
-        "axis": "x",
-        "deg": -10,
-        "speed": 0.7,
-        "phase": 1.5708,
-        "flick": 1,
-        "amp": true
-      }
-    },
-    {
-      "id": "legHLu",
-      "parent": "body",
-      "shape": "tube",
-      "size": {
-        "a": [0, 0, 0],
-        "c": [0.055, -0.145, 0.11],
-        "b": [0.11, -0.29, 0.22],
-        "r1": 0.16,
-        "r2": 0.09
-      },
-      "pos": [-0.42, -0.08, 0.22],
-      "color": "@back",
-      "anim": {
-        "axis": "y",
-        "deg": 20,
-        "speed": 0.7,
-        "phase": 3.1416,
-        "amp": true
-      }
-    },
-    {
-      "id": "legHLl",
-      "parent": "legHLu",
-      "shape": "tube",
-      "size": {
-        "a": [0, 0, 0],
-        "c": [-0.065, -0.095, -0.01],
-        "b": [-0.13, -0.19, -0.02],
-        "r1": 0.09,
-        "r2": 0.06
-      },
-      "pos": [0.11, -0.49, 0.09],
-      "color": "@back",
-      "anim": {
-        "axis": "x",
-        "deg": -10,
-        "speed": 0.7,
-        "phase": 4.7124,
-        "flick": 1,
-        "amp": true
-      }
-    },
-    {
-      "id": "legFRu",
-      "parent": "body",
-      "shape": "tube",
-      "size": {
-        "a": [0, 0, 0],
-        "c": [-0.035, -0.13, -0.1],
-        "b": [-0.07, -0.26, -0.2],
-        "r1": 0.13,
-        "r2": 0.08
-      },
-      "pos": [0.52, -0.12, -0.22],
-      "color": "@back",
-      "anim": {
-        "axis": "y",
-        "deg": 20,
-        "speed": 0.7,
-        "phase": 0,
-        "amp": true
-      }
-    },
-    {
-      "id": "legFRl",
-      "parent": "legFRu",
-      "shape": "tube",
-      "size": {
-        "a": [0, 0, 0],
-        "c": [0.035, -0.095, 0.01],
-        "b": [0.07, -0.19, 0.02],
-        "r1": 0.08,
-        "r2": 0.055
-      },
-      "pos": [-0.07, -0.46, -0.07],
-      "color": "@back",
-      "anim": {
-        "axis": "x",
-        "deg": 10,
-        "speed": 0.7,
-        "phase": -1.5708,
-        "flick": 1,
-        "amp": true
-      }
-    },
-    {
-      "id": "legHRu",
-      "parent": "body",
-      "shape": "tube",
-      "size": {
-        "a": [0, 0, 0],
-        "c": [0.055, -0.145, -0.11],
-        "b": [0.11, -0.29, -0.22],
-        "r1": 0.16,
-        "r2": 0.09
-      },
-      "pos": [-0.42, -0.08, -0.22],
-      "color": "@back",
-      "anim": {
-        "axis": "y",
-        "deg": 20,
-        "speed": 0.7,
-        "phase": 3.1416,
-        "amp": true
-      }
-    },
-    {
-      "id": "legHRl",
-      "parent": "legHRu",
-      "shape": "tube",
-      "size": {
-        "a": [0, 0, 0],
-        "c": [-0.065, -0.095, 0.01],
-        "b": [-0.13, -0.19, 0.02],
-        "r1": 0.09,
-        "r2": 0.06
-      },
-      "pos": [0.11, -0.49, -0.09],
-      "color": "@back",
-      "anim": {
-        "axis": "x",
-        "deg": 10,
-        "speed": 0.7,
-        "phase": 1.5708,
-        "flick": 1,
-        "amp": true
-      }
-    }
-  ],
-  "sculpt": {
-    "keep": [],
-    "mesh": {
-      "cell": 0.016,
-      "tris": [10000, 3000],
-      "focus": {
-        "head": 3,
-        "legFLl": 1.5,
-        "legHLl": 1.5
-      }
-    },
-    "shade": {
-      "back": 0.85,
-      "belly": 1.1,
-      "on": "@back"
-    },
-    "shape": [
-      {"id": "neck", "type": "tube", "bone": "head", "pts": [[0.6, 0.88, 0, 0.276], [0.8, 0.8861, 0, 0.2185], [1.0, 0.8771, 0, 0.1725], [1.17, 0.87, 0, 0.1437]], "k": 0.05, "color": "@back", "pat": "scales", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.16}},
-      {"id": "throat", "type": "ell", "bone": "head", "c": [0.98, 0.75, 0], "r": [0.24, 0.07, 0.11], "k": 0.04, "color": "@belly", "pat": "scales", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.16}},
-      {"id": "neckRoot", "type": "ell", "c": [0.62, 0.86, 0], "r": [0.2, 0.264, 0.234], "k": 0.06, "color": "@back", "pat": "scales", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.16}},
-      {"id": "trunk", "type": "ell", "c": [0.03, 0.83, 0], "r": [0.756, 0.324, 0.342], "k": 0.08, "color": "@back", "pat": "scales", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.16}},
-      {"id": "chest", "type": "ell", "c": [0.48, 0.81, 0], "r": [0.308, 0.297, 0.29], "k": 0.07, "color": "@back", "pat": "scales", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.16}},
-      {"id": "hips", "type": "ell", "c": [-0.45, 0.87, 0], "r": [0.315, 0.26, 0.28], "k": 0.07, "color": "@back", "pat": "scales", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.16}},
-      {"id": "belly", "type": "ell", "c": [0.05, 0.6, 0], "r": [0.6, 0.144, 0.2755], "k": 0.08, "color": "@belly", "pat": "scales", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.16}},
-      {"id": "shoulder", "type": "ell", "c": [0.5, 0.76, 0.2], "r": [0.16, 0.15, 0.11], "k": 0.06, "color": "@back", "mirror": true, "pat": "scales", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.16}},
-      {"id": "pelvis", "type": "ell", "c": [-0.42, 0.8, 0.2], "r": [0.17, 0.15, 0.11], "k": 0.06, "color": "@back", "mirror": true, "pat": "scales", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.16}},
-      {"id": "tail1", "type": "tube", "bone": "caud1", "pts": [[-0.45, 0.88, 0, 0.28], [-0.604, 0.867, 0, 0.2657], [-0.758, 0.8478, 0, 0.2445], [-0.912, 0.8276, 0, 0.2235], [-1.066, 0.7968, 0, 0.2042], [-1.22, 0.766, 0, 0.185]], "k": 0.02, "color": "@back", "pat": "scales", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.16}},
-      {"id": "tail2", "type": "tube", "bone": "caud2", "pts": [[-1.08, 0.794, 0, 0.2025], [-1.22, 0.766, 0, 0.185], [-1.36, 0.735, 0, 0.1682], [-1.5, 0.7, 0, 0.1525], [-1.64, 0.665, 0, 0.1367], [-1.78, 0.632, 0, 0.122]], "k": 0.02, "color": "@back", "pat": "scales", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.16}},
-      {"id": "tail3", "type": "tube", "bone": "caud3", "pts": [[-1.62, 0.67, 0, 0.139], [-1.762, 0.636, 0, 0.1238], [-1.904, 0.6041, 0, 0.1096], [-2.046, 0.5721, 0, 0.0954], [-2.188, 0.5424, 0, 0.0825], [-2.33, 0.514, 0, 0.0704]], "k": 0.02, "color": "@back", "pat": "scales", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.16}},
-      {"id": "tail4", "type": "tube", "bone": "caud4", "pts": [[-2.18, 0.544, 0, 0.0832], [-2.334, 0.5132, 0, 0.0701], [-2.488, 0.4824, 0, 0.057], [-2.642, 0.4548, 0, 0.0437], [-2.796, 0.4274, 0, 0.0303], [-2.95, 0.4, 0, 0.008]], "k": 0.02, "color": "@back", "pat": "scales", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.16}},
-      {"id": "tailBelly", "type": "tube", "bone": "caud1", "pts": [[-0.5, 0.754, 0, 0.168], [-0.75, 0.7382, 0, 0.1474], [-1.0, 0.7144, 0, 0.1275]], "k": 0.04, "color": "@belly", "pat": "scales", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.16}},
-      {"id": "legFLu", "type": "tube", "bone": "legFLu", "pts": [[0.53, 0.73, 0.13, 0.2], [0.49, 0.495, 0.21, 0.1685], [0.45, 0.26, 0.29, 0.1063]], "k": 0.06, "color": "@limb", "mirror": true, "pat": "scales", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.16}},
-      {"id": "legFLl", "type": "tube", "bone": "legFLl", "pts": [[0.45, 0.26, 0.29, 0.097], [0.485, 0.165, 0.28, 0.084], [0.52, 0.07, 0.27, 0.0672]], "k": 0.03, "color": "@limb", "mirror": true, "pat": "scales", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.16}},
-      {"id": "legHLu", "type": "tube", "bone": "legHLu", "pts": [[-0.42, 0.77, 0.13, 0.2375], [-0.365, 0.52, 0.22, 0.196], [-0.31, 0.27, 0.31, 0.1187]], "k": 0.06, "color": "@limb", "mirror": true, "pat": "scales", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.16}},
-      {"id": "legHLl", "type": "tube", "bone": "legHLl", "pts": [[-0.31, 0.27, 0.31, 0.1082], [-0.375, 0.175, 0.3, 0.0912], [-0.44, 0.08, 0.29, 0.0744]], "k": 0.03, "color": "@limb", "mirror": true, "pat": "scales", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.16}},
-      {"id": "elbow", "type": "ell", "bone": "legFLl", "c": [0.44, 0.26, 0.29], "r": [0.07, 0.07, 0.065], "k": 0.03, "color": "@limb", "mirror": true, "pat": "scales", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.16}},
-      {"id": "knee", "type": "ell", "bone": "legHLl", "c": [-0.3, 0.27, 0.31], "r": [0.08, 0.075, 0.075], "k": 0.03, "color": "@limb", "mirror": true, "pat": "scales", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.16}},
-      {"id": "palm", "type": "ell", "bone": "legFLl", "c": [0.5586, 0.03, 0.2804], "r": [0.085, 0.03, 0.085], "rot": [0, -15, 0], "k": 0.025, "color": "@limb", "mirror": true, "pat": "scales", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.16}},
-      {"id": "sole", "type": "ell", "bone": "legHLl", "c": [-0.3836, 0.03, 0.3105], "r": [0.11, 0.03, 0.09], "rot": [0, -20, 0], "k": 0.025, "color": "@limb", "mirror": true, "pat": "scales", "frame": {"o": [0, 0, 0], "u": [1, 0, 0], "v": [0, 1, 0], "r": 0.16}},
-      {"id": "heel", "type": "ell", "bone": "legHLl", "c": [-0.45, 0.05, 0.29], "r": [0.06, 0.05, 0.055], "k": 0.025, "color": "@limb", "mirror": true},
-      {"id": "finger1", "type": "tube", "bone": "legFLl", "pts": [[0.6011, 0.028, 0.2379, 0.02], [0.6157, 0.024, 0.2284, 0.0176], [0.6304, 0.02, 0.2189, 0.015]], "k": 0.01, "color": "@limb", "mirror": true},
-      {"id": "finger2", "type": "tube", "bone": "legFLl", "pts": [[0.6288, 0.028, 0.2642, 0.02], [0.6511, 0.024, 0.2614, 0.0176], [0.6735, 0.02, 0.2587, 0.015]], "k": 0.01, "color": "@limb", "mirror": true},
-      {"id": "finger3", "type": "tube", "bone": "legFLl", "pts": [[0.632, 0.028, 0.3, 0.02], [0.6562, 0.024, 0.3065, 0.0176], [0.6803, 0.02, 0.313, 0.015]], "k": 0.01, "color": "@limb", "mirror": true},
-      {"id": "finger4", "type": "tube", "bone": "legFLl", "pts": [[0.6113, 0.028, 0.3295, 0.02], [0.6293, 0.024, 0.343, 0.0176], [0.6472, 0.02, 0.3565, 0.015]], "k": 0.01, "color": "@limb", "mirror": true},
-      {"id": "finger5", "type": "tube", "bone": "legFLl", "pts": [[0.5742, 0.028, 0.3383, 0.02], [0.5827, 0.024, 0.3536, 0.0176], [0.5911, 0.02, 0.3689, 0.015]], "k": 0.01, "color": "@limb", "mirror": true},
-      {"id": "toe1", "type": "tube", "bone": "legHLl", "pts": [[-0.3304, 0.028, 0.2732, 0.022], [-0.3121, 0.024, 0.2651, 0.0194], [-0.2938, 0.02, 0.257, 0.0165]], "k": 0.01, "color": "@limb", "mirror": true},
-      {"id": "toe2", "type": "tube", "bone": "legHLl", "pts": [[-0.2988, 0.028, 0.3046, 0.022], [-0.2713, 0.024, 0.3046, 0.0194], [-0.2438, 0.02, 0.3046, 0.0165]], "k": 0.01, "color": "@limb", "mirror": true},
-      {"id": "toe3", "type": "tube", "bone": "legHLl", "pts": [[-0.2875, 0.028, 0.3381, 0.022], [-0.2566, 0.024, 0.3481, 0.0194], [-0.2257, 0.02, 0.3582, 0.0165]], "k": 0.01, "color": "@limb", "mirror": true},
-      {"id": "toe4", "type": "tube", "bone": "legHLl", "pts": [[-0.3127, 0.028, 0.3659, 0.022], [-0.2884, 0.024, 0.3836, 0.0194], [-0.2642, 0.02, 0.4012, 0.0165]], "k": 0.01, "color": "@limb", "mirror": true},
-      {"id": "toe5", "type": "tube", "bone": "legHLl", "pts": [[-0.3668, 0.028, 0.3733, 0.022], [-0.3555, 0.024, 0.3928, 0.0194], [-0.3443, 0.02, 0.4123, 0.0165]], "k": 0.01, "color": "@limb", "mirror": true},
-      {"id": "clawFinger1", "type": "horn", "bone": "legFLl", "pts": [[0.6204, 0.024, 0.2254, 0.0135], [0.6271, 0.0218, 0.221, 0.011], [0.6338, 0.0178, 0.2167, 0.0083], [0.6405, 0.0118, 0.2123, 0.0051], [0.6472, 0.004, 0.208, 0.0]], "up": [0, 1, 0], "aspect": 0.8, "flat": 0.4, "sides": 6, "color": "@claw", "fair": {"r": 0.007}, "mirror": true},
-      {"id": "clawFinger2", "type": "horn", "bone": "legFLl", "pts": [[0.6615, 0.024, 0.2601, 0.0135], [0.6695, 0.0218, 0.2592, 0.011], [0.6774, 0.0178, 0.2582, 0.0083], [0.6854, 0.0118, 0.2572, 0.0051], [0.6933, 0.004, 0.2562, 0.0]], "up": [0, 1, 0], "aspect": 0.8, "flat": 0.4, "sides": 6, "color": "@claw", "fair": {"r": 0.007}, "mirror": true},
-      {"id": "clawFinger3", "type": "horn", "bone": "legFLl", "pts": [[0.6688, 0.024, 0.3099, 0.0135], [0.6765, 0.0218, 0.3119, 0.011], [0.6842, 0.0178, 0.314, 0.0083], [0.6919, 0.0118, 0.3161, 0.0051], [0.6997, 0.004, 0.3181, 0.0]], "up": [0, 1, 0], "aspect": 0.8, "flat": 0.4, "sides": 6, "color": "@claw", "fair": {"r": 0.007}, "mirror": true},
-      {"id": "clawFinger4", "type": "horn", "bone": "legFLl", "pts": [[0.6376, 0.024, 0.3493, 0.0135], [0.644, 0.0218, 0.3541, 0.011], [0.6504, 0.0178, 0.3589, 0.0083], [0.6568, 0.0118, 0.3638, 0.0051], [0.6632, 0.004, 0.3686, 0.0]], "up": [0, 1, 0], "aspect": 0.8, "flat": 0.4, "sides": 6, "color": "@claw", "fair": {"r": 0.007}, "mirror": true},
-      {"id": "clawFinger5", "type": "horn", "bone": "legFLl", "pts": [[0.5853, 0.024, 0.3584, 0.0135], [0.5892, 0.0218, 0.3654, 0.011], [0.5931, 0.0178, 0.3724, 0.0083], [0.597, 0.0118, 0.3794, 0.0051], [0.6008, 0.004, 0.3864, 0.0]], "up": [0, 1, 0], "aspect": 0.8, "flat": 0.4, "sides": 6, "color": "@claw", "fair": {"r": 0.007}, "mirror": true},
-      {"id": "clawToe1", "type": "horn", "bone": "legHLl", "pts": [[-0.3048, 0.024, 0.2619, 0.0149], [-0.2975, 0.0218, 0.2586, 0.0121], [-0.2902, 0.0178, 0.2553, 0.0091], [-0.2829, 0.0118, 0.2521, 0.0056], [-0.2756, 0.004, 0.2488, 0.0]], "up": [0, 1, 0], "aspect": 0.8, "flat": 0.4, "sides": 6, "color": "@claw", "fair": {"r": 0.007}, "mirror": true},
-      {"id": "clawToe2", "type": "horn", "bone": "legHLl", "pts": [[-0.2558, 0.024, 0.3046, 0.0149], [-0.2478, 0.0218, 0.3046, 0.0121], [-0.2398, 0.0178, 0.3046, 0.0091], [-0.2318, 0.0118, 0.3046, 0.0056], [-0.2238, 0.004, 0.3046, 0.0]], "up": [0, 1, 0], "aspect": 0.8, "flat": 0.4, "sides": 6, "color": "@claw", "fair": {"r": 0.007}, "mirror": true},
-      {"id": "clawToe3", "type": "horn", "bone": "legHLl", "pts": [[-0.2371, 0.024, 0.3545, 0.0149], [-0.2295, 0.0218, 0.3569, 0.0121], [-0.2219, 0.0178, 0.3594, 0.0091], [-0.2143, 0.0118, 0.3619, 0.0056], [-0.2067, 0.004, 0.3644, 0.0]], "up": [0, 1, 0], "aspect": 0.8, "flat": 0.4, "sides": 6, "color": "@claw", "fair": {"r": 0.007}, "mirror": true},
-      {"id": "clawToe4", "type": "horn", "bone": "legHLl", "pts": [[-0.2739, 0.024, 0.3941, 0.0149], [-0.2674, 0.0218, 0.3988, 0.0121], [-0.2609, 0.0178, 0.4035, 0.0091], [-0.2544, 0.0118, 0.4083, 0.0056], [-0.248, 0.004, 0.413, 0.0]], "up": [0, 1, 0], "aspect": 0.8, "flat": 0.4, "sides": 6, "color": "@claw", "fair": {"r": 0.007}, "mirror": true},
-      {"id": "clawToe5", "type": "horn", "bone": "legHLl", "pts": [[-0.3503, 0.024, 0.4019, 0.0149], [-0.3463, 0.0218, 0.4088, 0.0121], [-0.3423, 0.0178, 0.4157, 0.0091], [-0.3383, 0.0118, 0.4227, 0.0056], [-0.3343, 0.004, 0.4296, 0.0]], "up": [0, 1, 0], "aspect": 0.8, "flat": 0.4, "sides": 6, "color": "@claw", "fair": {"r": 0.007}, "mirror": true},
-      {"id": "skull", "type": "ell", "c": [1.3, 0.92, 0], "r": [0.19, 0.135, 0.09], "k": 0.04, "color": "@head", "bone": "head"},
-      {"id": "snout", "type": "box", "c": [1.53, 0.88, 0], "r": [0.19, 0.1, 0.06], "rot": [0, 0, -9], "round": 0.04, "k": 0.04, "color": "@head", "bone": "head"},
-      {"id": "snoutTip", "type": "ell", "c": [1.7, 0.84, 0], "r": [0.06, 0.08, 0.052], "k": 0.03, "color": "@head", "bone": "head"},
-      {"id": "jaw", "type": "box", "c": [1.44, 0.76, 0], "r": [0.3, 0.045, 0.062], "rot": [0, 0, -3], "round": 0.03, "k": 0.03, "color": "@jaw", "bone": "head"},
-      {"id": "jawAngle", "type": "ell", "c": [1.19, 0.8, 0], "r": [0.09, 0.08, 0.08], "k": 0.03, "color": "@jaw", "bone": "head"},
-      {"id": "brow", "type": "ell", "c": [1.3, 1.03, 0.05], "r": [0.08, 0.025, 0.035], "k": 0.02, "color": "@head", "mirror": true, "bone": "head"},
-      {"id": "mouth", "type": "box", "c": [1.45, 0.808, 0.06], "r": [0.28, 0.006, 0.03], "rot": [0, 0, -4], "k": 0.004, "round": 0.004, "color": "@mouth", "op": "sub", "mirror": true, "bone": "head"},
-      {"id": "naris", "type": "sphere", "c": [1.72, 0.9, 0.03], "r": 0.012, "color": "@mouth", "op": "sub", "mirror": true, "bone": "head"},
-      {"id": "antorbital", "type": "ell", "op": "paint", "c": [1.5, 0.91, 0.06], "r": [0.075, 0.04, 0.05], "rot": [0, 0, -8], "k": 0.01, "kc": 0.015, "color": "@fenestra", "mirror": true, "bone": "head"},
-      {"id": "toothU0", "type": "horn", "bone": "head", "pts": [[1.2494, 0.8244, 0.0573, 0.0085], [1.2463, 0.8113, 0.0573, 0.0067], [1.2433, 0.7981, 0.0573, 0.0047], [1.2403, 0.785, 0.0573, 0.0026], [1.2373, 0.7719, 0.0573, 0.0]], "color": "@tooth", "mirror": true},
-      {"id": "toothU1", "type": "horn", "bone": "head", "pts": [[1.3049, 0.8222, 0.056, 0.0085], [1.3019, 0.809, 0.056, 0.0067], [1.2989, 0.7959, 0.056, 0.0047], [1.2959, 0.7828, 0.056, 0.0026], [1.2928, 0.7697, 0.056, 0.0]], "color": "@tooth", "mirror": true},
-      {"id": "toothU2", "type": "horn", "bone": "head", "pts": [[1.3605, 0.8199, 0.0547, 0.0085], [1.3574, 0.8068, 0.0547, 0.0067], [1.3544, 0.7937, 0.0547, 0.0047], [1.3514, 0.7806, 0.0547, 0.0026], [1.3484, 0.7674, 0.0547, 0.0]], "color": "@tooth", "mirror": true},
-      {"id": "toothU3", "type": "horn", "bone": "head", "pts": [[1.416, 0.8177, 0.0533, 0.0085], [1.413, 0.8046, 0.0533, 0.0067], [1.41, 0.7915, 0.0533, 0.0047], [1.407, 0.7783, 0.0533, 0.0026], [1.4039, 0.7652, 0.0533, 0.0]], "color": "@tooth", "mirror": true},
-      {"id": "toothU4", "type": "horn", "bone": "head", "pts": [[1.4716, 0.8155, 0.052, 0.0085], [1.4686, 0.8024, 0.052, 0.0067], [1.4655, 0.7893, 0.052, 0.0047], [1.4625, 0.7761, 0.052, 0.0026], [1.4595, 0.763, 0.052, 0.0]], "color": "@tooth", "mirror": true},
-      {"id": "toothU5", "type": "horn", "bone": "head", "pts": [[1.5279, 0.8185, 0.0507, 0.0115], [1.5234, 0.7988, 0.0507, 0.009], [1.5189, 0.7792, 0.0507, 0.0064], [1.5143, 0.7595, 0.0507, 0.0035], [1.5098, 0.7398, 0.0507, 0.0]], "color": "@tooth", "mirror": true},
-      {"id": "toothU6", "type": "horn", "bone": "head", "pts": [[1.5835, 0.8163, 0.0493, 0.0115], [1.5789, 0.7966, 0.0493, 0.009], [1.5744, 0.7769, 0.0493, 0.0064], [1.5699, 0.7572, 0.0493, 0.0035], [1.5654, 0.7376, 0.0493, 0.0]], "color": "@tooth", "mirror": true},
-      {"id": "toothU7", "type": "horn", "bone": "head", "pts": [[1.6382, 0.8088, 0.048, 0.0085], [1.6352, 0.7957, 0.048, 0.0067], [1.6322, 0.7826, 0.048, 0.0047], [1.6292, 0.7695, 0.048, 0.0026], [1.6262, 0.7563, 0.048, 0.0]], "color": "@tooth", "mirror": true},
-      {"id": "toothU8", "type": "horn", "bone": "head", "pts": [[1.6938, 0.8066, 0.0467, 0.0085], [1.6908, 0.7935, 0.0467, 0.0067], [1.6878, 0.7804, 0.0467, 0.0047], [1.6847, 0.7672, 0.0467, 0.0026], [1.6817, 0.7541, 0.0467, 0.0]], "color": "@tooth", "mirror": true},
-      {"id": "toothL0", "type": "horn", "bone": "head", "pts": [[1.2785, 0.7909, 0.0514, 0.0075], [1.2766, 0.8015, 0.0514, 0.0059], [1.2746, 0.8121, 0.0514, 0.0042], [1.2727, 0.8228, 0.0514, 0.0023], [1.2707, 0.8334, 0.0514, 0.0]], "color": "@tooth", "mirror": true},
-      {"id": "toothL1", "type": "horn", "bone": "head", "pts": [[1.3335, 0.7896, 0.0501, 0.0075], [1.3316, 0.8003, 0.0501, 0.0059], [1.3296, 0.8109, 0.0501, 0.0042], [1.3277, 0.8215, 0.0501, 0.0023], [1.3257, 0.8321, 0.0501, 0.0]], "color": "@tooth", "mirror": true},
-      {"id": "toothL2", "type": "horn", "bone": "head", "pts": [[1.3885, 0.7884, 0.0489, 0.0075], [1.3866, 0.799, 0.0489, 0.0059], [1.3846, 0.8096, 0.0489, 0.0042], [1.3827, 0.8203, 0.0489, 0.0023], [1.3807, 0.8309, 0.0489, 0.0]], "color": "@tooth", "mirror": true},
-      {"id": "toothL3", "type": "horn", "bone": "head", "pts": [[1.4435, 0.7871, 0.0476, 0.0075], [1.4416, 0.7978, 0.0476, 0.0059], [1.4396, 0.8084, 0.0476, 0.0042], [1.4377, 0.819, 0.0476, 0.0023], [1.4357, 0.8296, 0.0476, 0.0]], "color": "@tooth", "mirror": true},
-      {"id": "toothL4", "type": "horn", "bone": "head", "pts": [[1.4985, 0.7859, 0.0464, 0.0075], [1.4966, 0.7965, 0.0464, 0.0059], [1.4946, 0.8071, 0.0464, 0.0042], [1.4927, 0.8178, 0.0464, 0.0023], [1.4907, 0.8284, 0.0464, 0.0]], "color": "@tooth", "mirror": true},
-      {"id": "toothL5", "type": "horn", "bone": "head", "pts": [[1.5535, 0.7846, 0.0451, 0.0075], [1.5516, 0.7953, 0.0451, 0.0059], [1.5496, 0.8059, 0.0451, 0.0042], [1.5477, 0.8165, 0.0451, 0.0023], [1.5457, 0.8271, 0.0451, 0.0]], "color": "@tooth", "mirror": true},
-      {"id": "toothL6", "type": "horn", "bone": "head", "pts": [[1.6085, 0.7834, 0.0439, 0.0075], [1.6066, 0.794, 0.0439, 0.0059], [1.6046, 0.8046, 0.0439, 0.0042], [1.6027, 0.8153, 0.0439, 0.0023], [1.6007, 0.8259, 0.0439, 0.0]], "color": "@tooth", "mirror": true},
-      {"id": "toothL7", "type": "horn", "bone": "head", "pts": [[1.6635, 0.7821, 0.0426, 0.0075], [1.6616, 0.7928, 0.0426, 0.0059], [1.6596, 0.8034, 0.0426, 0.0042], [1.6577, 0.814, 0.0426, 0.0023], [1.6557, 0.8246, 0.0426, 0.0]], "color": "@tooth", "mirror": true},
-      {"id": "scute0", "type": "ell", "c": [0.55, 1.1622, 0.042], "r": [0.052, 0.022, 0.038], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true},
-      {"id": "scute1", "type": "ell", "c": [0.46, 1.1464, 0.0408], "r": [0.0505, 0.0214, 0.0369], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true},
-      {"id": "scute2", "type": "ell", "c": [0.37, 1.1348, 0.0395], "r": [0.0489, 0.0207, 0.0358], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true},
-      {"id": "scute3", "type": "ell", "c": [0.28, 1.1438, 0.0383], "r": [0.0474, 0.0201, 0.0346], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true},
-      {"id": "scute4", "type": "ell", "c": [0.19, 1.1547, 0.0371], "r": [0.0459, 0.0194, 0.0335], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true},
-      {"id": "scute5", "type": "ell", "c": [0.1, 1.1606, 0.0358], "r": [0.0444, 0.0188, 0.0324], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true},
-      {"id": "scute6", "type": "ell", "c": [0.01, 1.1619, 0.0346], "r": [0.0428, 0.0181, 0.0313], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true},
-      {"id": "scute7", "type": "ell", "c": [-0.08, 1.1585, 0.0334], "r": [0.0413, 0.0175, 0.0302], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true},
-      {"id": "scute8", "type": "ell", "c": [-0.17, 1.1505, 0.0321], "r": [0.0398, 0.0168, 0.0291], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true},
-      {"id": "scute9", "type": "ell", "c": [-0.26, 1.1395, 0.0309], "r": [0.0382, 0.0162, 0.0279], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true},
-      {"id": "scute10", "type": "ell", "c": [-0.35, 1.151, 0.0296], "r": [0.0367, 0.0155, 0.0268], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true},
-      {"id": "scute11", "type": "ell", "c": [-0.44, 1.1678, 0.0284], "r": [0.0352, 0.0149, 0.0257], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true},
-      {"id": "scute12", "type": "ell", "c": [-0.53, 1.1585, 0.0272], "r": [0.0336, 0.0142, 0.0246], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true},
-      {"id": "scute13", "type": "ell", "c": [-0.62, 1.1429, 0.0259], "r": [0.0321, 0.0136, 0.0235], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true, "bone": "caud1"},
-      {"id": "scute14", "type": "ell", "c": [-0.71, 1.1226, 0.0247], "r": [0.0306, 0.0129, 0.0224], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true, "bone": "caud1"},
-      {"id": "scute15", "type": "ell", "c": [-0.8, 1.0978, 0.0235], "r": [0.0291, 0.0123, 0.0212], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true, "bone": "caud1"},
-      {"id": "scute16", "type": "ell", "c": [-0.89, 1.0738, 0.0222], "r": [0.0275, 0.0116, 0.0201], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true, "bone": "caud1"},
-      {"id": "scute17", "type": "ell", "c": [-0.98, 1.0485, 0.021], "r": [0.026, 0.011, 0.019], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true, "bone": "caud1"},
-      {"id": "scute18", "type": "ell", "c": [-1.07, 1.0194, 0.0198], "r": [0.0245, 0.0104, 0.0179], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true, "bone": "caud1"},
-      {"id": "scute19", "type": "ell", "c": [-1.16, 0.9941, 0.0185], "r": [0.0229, 0.0097, 0.0168], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true, "bone": "caud2"},
-      {"id": "scute20", "type": "ell", "c": [-1.25, 0.9643, 0.0173], "r": [0.0214, 0.0091, 0.0156], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true, "bone": "caud2"},
-      {"id": "scute21", "type": "ell", "c": [-1.34, 0.9296, 0.0161], "r": [0.0199, 0.0084, 0.0145], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true, "bone": "caud2"},
-      {"id": "scute22", "type": "ell", "c": [-1.43, 0.8965, 0.0148], "r": [0.0184, 0.0078, 0.0134], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true, "bone": "caud2"},
-      {"id": "scute23", "type": "ell", "c": [-1.52, 0.8633, 0.0147], "r": [0.0182, 0.0077, 0.0133], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true, "bone": "caud2"},
-      {"id": "scute24", "type": "ell", "c": [-1.61, 0.8304, 0.0147], "r": [0.0182, 0.0077, 0.0133], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true, "bone": "caud2"},
-      {"id": "scute25", "type": "ell", "c": [-1.7, 0.8022, 0.0147], "r": [0.0182, 0.0077, 0.0133], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true, "bone": "caud3"},
-      {"id": "scute26", "type": "ell", "c": [-1.79, 0.7707, 0.0147], "r": [0.0182, 0.0077, 0.0133], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true, "bone": "caud3"},
-      {"id": "scute27", "type": "ell", "c": [-1.88, 0.7355, 0.0147], "r": [0.0182, 0.0077, 0.0133], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true, "bone": "caud3"},
-      {"id": "scute28", "type": "ell", "c": [-1.97, 0.7056, 0.0147], "r": [0.0182, 0.0077, 0.0133], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true, "bone": "caud3"},
-      {"id": "scute29", "type": "ell", "c": [-2.06, 0.6758, 0.0147], "r": [0.0182, 0.0077, 0.0133], "rot": [0, 0, -6], "k": 0.012, "color": "@plate", "mirror": true, "bone": "caud3"}
-    ],
-    "eyes": {
-      "at": [1.29, 0.96, 0.0806],
-      "from": [1.29, 0.96, 0],
-      "r": 0.022,
-      "color": "@eyeDark",
-      "iris": "@eye",
-      "pupil": "round",
-      "lid": "@head",
-      "sink": 0.55,
-      "bone": "head"
-    }
-  }
+ "name":"postosuchus",
+ "mount":{"h":2.2,"speed":1},
+ "_about":"POSTOSUCHUS KIRKPATRICKI (2026-12-21, tools/creaturegen/rework/mesozoic/postosuchus.py) -- EXTINCT: a rauisuchian (loricatan), a crocodile-line archosaur and top predator of the Late Triassic of Texas and Arizona (Dockum Group, Chinle Formation, Norian, ~228-206 million years ago). ~4.5 m. Built on the desmatosuchus (the aetosaur's crocodile-line rig): its armour, spikes and spade-snouted head dropped; the body lifted on longer legs held SEMI-ERECT (knees and feet drawn in under it); a deeper body; a big DEEP NARROW SKULL with a dark window (antorbital fenestra) before the eye and curved blade teeth (mlib.py cone_teeth); TWO ROWS OF SMALL BONY SCUTES down the back and tail (on mlib.py back_line). Rust-brown; olive dark-backed and grey banded coats. Written whole by its script; nothing patches it after.",
+ "kind":"parts",
+ "flags":{"print":"paw","legLen":0.75},
+ "colors":{
+"back":"#7a4e34",
+"head":"#7e5438",
+"limb":"#6a4630",
+"jaw":"#b09070",
+"belly":"#c4ac88",
+"snout":"#5a4c3a",
+"plate":"#4e3222",
+"plateRim":"#3e3428",
+"lateral":"#7a6a50",
+"spike":"#c2ae8a",
+"spikeTip":"#4e4232",
+"claw":"#2a221a",
+"tooth":"#ece2c8",
+"mouth":"#3a2018",
+"eye":"#b8862a",
+"eyeDark":"#120c08",
+"fenestra":"#4a2c1e"
+},
+ "coats":[
+{
+"each":"name colors",
+"rows":[
+["rust-brown"],
+[""],
+["olive, dark-backed",{"back":"#4e5236","head":"#565a3c","limb":"#464a30","jaw":"#a4a07a","belly":"#bcb894","plate":"#2c2e1e","fenestra":"#2e301e"}],
+["grey, banded",{"back":"#5a5650","head":"#605c56","limb":"#4e4a44","jaw":"#a8a49a","belly":"#c4c0b4","plate":"#2a2826","fenestra":"#302c28"}]
+]
+}
+],
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[-0.6,0,0],"c":[0.0,0.0,0.0],"b":[0.6,0,0],"r1":0.3,"r2":0.3},"pos":[0.0,0.84,0],"color":"@back"},
+{
+"shape":"tube",
+"color":"@back",
+"each":"id parent size anim",
+"columns":{"pos":{"packed":"zDL##ea%.##Q(y(##K~%##yD7##Qd&-u-ZBZ.o*o2z6p*k;o6t)`Af4j;#&a1#&`1#&k/","row":3,"per":1000,"back":4}},
+"rows":[
+["head","body",{"a":[0,0,0],"c":[0.4,-0.05,0.0],"b":[0.8,-0.1,0],"r1":0.18,"r2":0.04},{"axis":"y","deg":5,"speed":0.2,"phase":0}],
+["caud1","",{"a":[0,0,0],"c":[-0.265,-0.0425,0.0],"b":[-0.53,-0.085,0],"r1":0.2635,"r2":0.1938},{"axis":"y","deg":3,"speed":0.7,"phase":3.842,"amp":true}],
+["+","caud1",{"a":[0,0,0],"c":[-0.275,-0.065,0.0],"b":[-0.55,-0.13,0],"r1":0.1938,"r2":0.13},{"axis":"y","deg":4,"speed":0.7,"phase":4.542,"amp":true}],
+["+","+",{"a":[0,0,0],"c":[-0.275,-0.06,0.0],"b":[-0.55,-0.12,0],"r1":0.13,"r2":0.0772},{"axis":"y","deg":5,"speed":0.7,"phase":5.242,"amp":true}],
+["+","+",{"a":[0,0,0],"c":[-0.35,-0.065,0.0],"b":[-0.7,-0.13,0],"r1":0.0772,"r2":0.008},{"axis":"y","deg":6,"speed":0.7,"phase":5.942,"amp":true}],
+["legFLu","body",{"a":[0,0,0],"c":[-0.035,-0.13,0.1],"b":[-0.07,-0.26,0.2],"r1":0.13,"r2":0.08},{"axis":"y","deg":20,"speed":0.7,"phase":0,"amp":true}],
+["legFLl","legFLu",{"a":[0,0,0],"c":[0.035,-0.095,-0.01],"b":[0.07,-0.19,-0.02],"r1":0.08,"r2":0.055},{"axis":"x","deg":-10,"speed":0.7,"phase":1.5708,"flick":1,"amp":true}],
+["legHLu","body",{"a":[0,0,0],"c":[0.055,-0.145,0.11],"b":[0.11,-0.29,0.22],"r1":0.16,"r2":0.09},{"axis":"y","deg":20,"speed":0.7,"phase":3.1416,"amp":true}],
+["legHLl","legHLu",{"a":[0,0,0],"c":[-0.065,-0.095,-0.01],"b":[-0.13,-0.19,-0.02],"r1":0.09,"r2":0.06},{"axis":"x","deg":-10,"speed":0.7,"phase":4.7124,"flick":1,"amp":true}],
+["legFRu","body",{"a":[0,0,0],"c":[-0.035,-0.13,-0.1],"b":[-0.07,-0.26,-0.2],"r1":0.13,"r2":0.08},{"axis":"y","deg":20,"speed":0.7,"phase":0,"amp":true}],
+["legFRl","legFRu",{"a":[0,0,0],"c":[0.035,-0.095,0.01],"b":[0.07,-0.19,0.02],"r1":0.08,"r2":0.055},{"axis":"x","deg":10,"speed":0.7,"phase":-1.5708,"flick":1,"amp":true}],
+["legHRu","body",{"a":[0,0,0],"c":[0.055,-0.145,-0.11],"b":[0.11,-0.29,-0.22],"r1":0.16,"r2":0.09},{"axis":"y","deg":20,"speed":0.7,"phase":3.1416,"amp":true}],
+["legHRl","legHRu",{"a":[0,0,0],"c":[-0.065,-0.095,0.01],"b":[-0.13,-0.19,0.02],"r1":0.09,"r2":0.06},{"axis":"x","deg":10,"speed":0.7,"phase":1.5708,"flick":1,"amp":true}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.016,"tris":[10000,3000],"focus":{"head":3,"legFLl":1.5,"legHLl":1.5}},
+"shade":{"back":0.85,"belly":1.1,"on":"@back"},
+"shape":[
+{
+"pat":"scales",
+"frame":{"o":[0,0,0],"u":[1,0,0],"v":[0,1,0],"r":0.16},
+"each":"id type color bone c= r= pts|4|10000|1 mirror rot",
+"columns":{
+"k":{"packed":"[&7LL7##8KZ&`%KK8L87a%8#&-K","row":1,"per":1000,"back":8,"flat":1},
+"c":{"packed":"kp-ad+##~j'zT%##Zw)`1##Qf(y,##`Y-p>##[|(~o&##Qf(Vl%z}%yT-u5##[h,~`)QLy_+f(z,mg,ob&W1s_-##c1","row":3,"per":10000,"back":0},
+"r":{"packed":"pb&VCzT%t5[{%V[%Vh)p>QT%Ue(~/U;V'e4e(pv&jW%~%ja(p&jn%f(#&ePjG~7f([&f([&~7f(V/##[&","row":3,"per":10000,"back":0}
+},
+"rows":[
+["neck","tube","@back","head",null,null,"p{)Vq,##pr&t|'cn,##Z_'##q*##V)`1J##o+"],
+["throat","ell","@belly","",0,0],
+["neckRoot","","@back",null,0,0],
+["trunk","","",null,0,0],
+["chest","","",null,0,0],
+["hips","","",null,0,0],
+["belly","","@belly",null,0,0],
+["shoulder","","@back",null,0,0,null,true],
+["pelvis","","",null,0,0,null,true],
+["tail1","tube","","caud1",null,null,"~e(Vq,##ft&k{&yv,##uz&##s&##S'##7##(##q(##F#(&"],
+["+","","","+",null,null,"~o.zw+##QQ&u^-`V,##tX&##`%##2##t%##:#(%##L##:"],
+["+","","","+",null,null,"~~3um*##ub%zl2y|*##ii%##N##8##%#(R%##>##>##4"],
+["+","","","+",null,null,"yi9ub)##~HfQ8fp)##uN#,e%##'##(##%#(|'"],
+["tailBelly","","@belly","caud1",null,null,"Z|(Vf+##po%Vg&Vm+##vx%##j'##2"],
+["legFLu","","@limb","legFLu",null,null,"k[)fZ+u^%z}%`n)yi-Z:y^&#(n1",true],
+["legFLl","","","legFLl",null,null,"Qf(kk&zx&VOeU(th'`}&yT%#(p%",true],
+["legHLu","","","legHLu",null,null,"oW([m+u^%ka&Vq(`T.t5~s&#(z3",true],
+["legHLl","","","legHLl",null,null,"tS'Qp&uS'UT%zd&Zm'ZX'n[%#((",true],
+["elbow","ell","","legFLl",0,0,null,true],
+["knee","","","legHLl",0,0,null,true],
+["palm","","","legFLl",0,0,null,true,[0,-15,0]],
+["sole","","","legHLl",0,0,null,true,[0,-20,0]]
+]
+},
+{"id":"heel","type":"ell","bone":"legHLl","c":[-0.45,0.05,0.29],"r":[0.06,0.05,0.055],"k":0.025,"color":"@limb","mirror":true},
+{
+"type":"tube",
+"k":0.01,
+"color":"@limb",
+"mirror":true,
+"each":"id bone pts|4|10000|1",
+"rows":[
+["finger1","legFLl","X|)f0sa&z,ou)Z2|e&|-&#&'"],
+["+","","gZ*f0em&z,j~)Z2on&|-&##&'"],
+["+","","z[*f0a}&z,VQ*Z2ez&|-%#&'"],
+["+","","qR*f0f]'z,px)Z2eV'|-%#&'"],
+["+","","Zp)f0ba'z,dl)Z2jY'|-%#&'"],
+["toe1","legHLl","w]'f0eq&u-~e'Z2Qu&{.#()"],
+["+","","u|&f0cQ'u-R['Z2bQ'{.#()"],
+["+","","tw&f0^a'u-iW'Z2v['{.#&&)"],
+["+","","}T'f0nm'u-u`'Z2se'{.%##%)"],
+["+","","Qn'f0{p'u-Ss'Z2[h'{.%#&)"]
+]
+},
+{
+"type":"horn",
+"up":[0,1,0],
+"aspect":0.8,
+"flat":0.4,
+"sides":6,
+"color":"@claw",
+"fair":{"r":0.007},
+"mirror":true,
+"each":"id bone pts|4|10000|1",
+"rows":[
+["clawFinger1","legFLl","sV*p.Y[&Q*sS*n/V^&U+##G&'##K%-##G&I"],
+["+","","Qj*p.mk&Q*ef*n/~k&U+%G%'&K##-%G##I"],
+["+","","]m*p.sS'Q*vi*n/wR'U+##G&'##K##-&G%I"],
+["+","","c_*p.]f'Q*i[*n/Ud'U+##G##'##K&-##G%I"],
+["+","","Wu)p._j'Q*cs)n/Xg'U+##G##'##K##-%G##I"],
+["clawToe1","legHLl","fQ'p.dl&n*rT'n/xm&x+##G##'##K&-##G%M"],
+["+","","pi&p.cQ'n*]m&n/bQ'x+##G##'##K##-##G##M"],
+["+","","ba&p.kh'n*td&n/gg'x+##G&'##K##-##G##M"],
+["+","","rq&p.Xz'n*nt&n/Sx'x+##G##'##K&-%G%M"],
+["+","","pf'p.n}'n*gh'n/jz'x+##G##'##K&-##G%M"]
+]
+},
+{
+"bone":"head",
+"each":"id type r color k rot mirror round op kc",
+"columns":{"c":{"packed":"u^%zL##[.t%##k+t%##j/j'##Z*Q0[&p*x-8Q0U(`%t-8a%","row":3,"per":1000,"back":0}},
+"rows":[
+["skull","ell",[0.19,0.135,0.09],"@head",0.04],
+["snout","box",[0.19,0.1,0.06],"",0.04,[0,0,-9],null,0.04],
+["snoutTip","ell",[0.06,0.08,0.052],"",0.03],
+["jaw","box",[0.3,0.045,0.062],"@jaw",0.03,[0,0,-3],null,0.03],
+["brow","ell",[0.08,0.025,0.035],"@head",0.02,null,true],
+["mouth","box",[0.28,0.006,0.03],"@mouth",0.004,[0,0,-4],true,0.004,"sub"],
+["naris","sphere",0.012,"",null,null,true,null,""],
+["antorbital","ell",[0.075,0.04,0.05],"@fenestra",0.01,[0,0,-8],true,null,"paint",0.015]
+]
+},
+{
+"type":"horn",
+"bone":"head",
+"color":"@tooth",
+"mirror":true,
+"each":"id pts|4|10000|1",
+"rows":[
+["toothU0","_a0dW,g=u'ob0Z^,f=k(&%##'##&##%#(-"],
+["+","}y0eV,z<u'^{0^],y<k(##&##'#(%%#&-"],
+["+","pe1dU,`<u'Rg1Z[,_<k(&#&'#(%##%##-"],
+["+","a~1eT,q;u'oQ2[Z,p;k(#('##%##%%&##-"],
+["+","Sj2fS,V;u'bk2]Y,U;k(%#&'&%##%##&##-"],
+["+","TU3uT,j:V)SW3i^,i:Z*##&##%%%##)&#&/"],
+["+","un3vS,{9V)vp3j],z9Z*&#&%#()##&##/"],
+["+","UY4g~+a9u'dZ4^V,`9k(#('#(%##%##-"],
+["+","vr4h}+t8u'Vt4_U,s8k(#('%%##%&&##-"],
+["toothL0","[n0iv+x:a'So0uq+w:R(%#&%&&##'%%##+"],
+["+","pX1|u+^:a'hY1Xq+]:R(%%##%&#&'%#&+"],
+["+","Vr1du+s9a'|r1pp+r9R(%#&%&&##'%%##+"],
+["+","k]2wt+X9a'c^2Sp+W9R(%%##%&#&'%#&+"],
+["+","Qv2_t+n8a'wv2ko+m8R(%#&%&&##'%%##+"],
+["+","fa3rs+S8a'^b3|n+R8R(%%##%&#&'%#&+"],
+["+","zy3Ys+i7a'rz3fn+h7R(%#&%&&##'%%##+"],
+["+","ae4mr+|6a'Xf4wm+{6R(%%##%&#&'%#&+"]
+]
+},
+{
+"type":"ell",
+"rot":[0,0,-6],
+"k":0.012,
+"color":"@plate",
+"mirror":true,
+"each":"id bone",
+"columns":{
+"c":{
+"packed":"fe)jg/p6~KQ+;~KW)=e`*ic/Y7##y/#&u+#&d'#&a*#&X*#&f)#&n*%##R/&##F#&R0#&g4#&y*#&r'#&Z&#&z%#&=#&~%#&g&#&f'#&h%:##H<##Y&>##F&##Q%#&E#&F##",
+"row":3,
+"per":10000,
+"back":3
+},
+"r":{"packed":"V;u-z4A/9v;T.b5#&%&#*&%#,&#&%##%#(&##&%#,&#*%%#*&&&##%%#(%&#*&>08B0:(&&#:","row":3,"per":10000,"back":2}
+},
+"rows":[
+["scute0"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+","caud1"],
+["+",""],
+["+",""],
+["+",""],
+["+",""],
+["+",""],
+["+","+"],
+["+",""],
+["+",""],
+["+",""],
+["+",""],
+["+",""],
+["+","+"],
+["+",""],
+["+",""],
+["+",""],
+["+",""]
+]
+}
+],
+"eyes":{"at":[1.29,0.96,0.0806],"from":[1.29,0.96,0],"r":0.022,"color":"@eyeDark","iris":"@eye","pupil":"round","lid":"@head","sink":0.55,"bone":"head"}
+}
 }

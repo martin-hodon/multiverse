@@ -2,7 +2,7 @@
 
 A sword, a shield, a scythe, a lute, a chair, a four-poster are all **definitions** (`assets/items/**.json`), built
 into triangles by one module, `items.js`, wherever they are drawn: the asset viewer, the tools and arms in people's
-hands (`tools.js`), and the furniture in a building (`arch/assemble.js` `item` parts, drawn by `architecture.js`).
+hands (`tools.js`), and the furniture in a building (`code/js/arch/assemble.js` `item` parts, drawn by `architecture.js`).
 Nothing in `items.js` touches three. Out come plain arrays, one set per **material**, and the materials are named
 (oak, walnut, iron, leather, rush, damask...) and textured from the pattern library (docs/patterns.md).
 
@@ -17,18 +17,18 @@ electronics, stations and the airport; 146 items in assets/items/modern/) is des
 | `graves/` | graves (2026-12-01): `grave` -- lying west to east, the head at -x; `style` "stone" (a mound, a round-headed headstone), "cross" (a mound, a wooden cross), "kerb" (a kerbed slab, a taller headstone with its cross). In the world: the village church's churchyard, two rows along the nave's south side (village/church `graves <style>`, town.js churchBuild) |
 | `shields/` | heater, round, kite, scutum, aspis, buckler, targe, pavise, oval, rattan, dhal -- their faces heraldic |
 | `tools/` | the village's tools (scythe, spade, hoe, hammer, saw, cleaver, fishing rod, lute...) and things carried (lantern, torch, book, bucket, basket, pitcher, candlestick) |
-| `mushrooms/` | the woods' mushrooms (`tools/mushroomgen.py`, 2026-11-08): fly agaric (amanita), cep (boletus), chanterelle -- lathes at real size (6-20 cm), `s` their size and the agaric's `spin` its warts' turn, drawn by the seed; the game grows them in the trees' shade in the flowers' pool (docs/world.md) |
+| `mushrooms/` | the woods' mushrooms (`code/tools/mushroomgen.py`, 2026-11-08): fly agaric (amanita), cep (boletus), chanterelle -- lathes at real size (6-20 cm), `s` their size and the agaric's `spin` its warts' turn, drawn by the seed; the game grows them in the trees' shade in the flowers' pool (docs/world.md) |
 | `furniture/` | seats (stools, benches, settle, divan, chairs from the klismos and curule to the Windsor and the fauteuil, thrones), tables (and the brass tray on its stand), beds (pallet, bedstead, box bed, four-poster, Chinese bed, Roman couch, Egyptian bed, charpai, hammock, cradle), storage (chests, cassone, cask, cupboard, armoire, dresser, bureau, bookcase), and the rest (lectern, harpsichord, spinning wheel, longcase clock, screen, mirror) |
 | `furniture/` (2026-11-30) | the Japanese house's own: the TANSU (two stacked cases, small drawers over long, black iron corners and ring pulls) and the FUTON (shikibuton, kakebuton turned back, buckwheat pillow; a bed marker like the pallet's) -- the minka's sleeping room now has them in place of the plank chest and the straw pallets |
 | `tools/metate`, `tableware/samovar` (2026-11-30) | the Mesoamerican grinding stone (a basalt slab on three legs, tilted to the kneeling grinder, the mano across it) in place of the rotary quern in the Maya house; the samovar (brass urn, chimney, crown with the teapot, tap) on the izba's table |
 | `tools/oil-lamp`, `furniture/upright-loom`, low-table `board` (2026-11-30) | the ancient world's own: the clay OIL LAMP (lucerna, or the open diya; a `fire` marker) in place of the miner's frog lamp in the domus; the UPRIGHT LOOM leaning on its wall, its warp tensioned by clay loom weights (`weighted`: the Greek house, the roundhouse, the pit-house) or a lower beam (`beam`: the pueblo) in place of the medieval treadle loom; the tray table's second style, a square board on short legs, for the houses that sit on the floor outside the Islamic world (minka, siheyuan, Maya house, stilt house, yurt, Egyptian house) |
-| furnishings audit (2026-11-30) | `node build/furnishcheck.mjs`: every dwelling's items against the house's era (FAIL on a clash; `--region` lists the regional items to read by eye). Swapped by it: the Japanese rice bales out of the Viking longhouse and the blackhouse (sheaves), the Renaissance cassone out of the Greek, Islamic and steppe houses, the Georgian tilt-top table and the German strongbox out of the domus and the Egyptian house; eras widened where the item is older than its label (the six-board chest, the cupboard, the krater in Roman hands) |
-| laid tables (2026-11-30) | the tables carry their meal as item MARKERS (`vessel`, `dish`: architecture.js reads them into the site's tableware, tableware.js puts out the cup and the plate you drink from and eat): the kitchen table a mug of ale and bread; the low table's `board` style a TEA BOWL (`tableware/tea-bowl`, the new `tea` drink) and RICE (`food/rice`); the sini tray FLATBREAD (`food/flatbread`). Before, nothing but the well's and the fountain's buckets and the troughs were vessels: the eat and drink code had no table to serve. (A dish's `plate` style from a marker is not passed on -- architecture.js, hashed: always the trencher.) A table that holds something else sets the low table's `meal: 0` (the haveli's reading table, the Maya house's candle table); `node build/furnishcheck.mjs --tables` finds a cup or plate on top of another item. |
+| furnishings audit (2026-11-30) | `node test/furnishcheck.mjs`: every dwelling's items against the house's era (FAIL on a clash; `--region` lists the regional items to read by eye). Swapped by it: the Japanese rice bales out of the Viking longhouse and the blackhouse (sheaves), the Renaissance cassone out of the Greek, Islamic and steppe houses, the Georgian tilt-top table and the German strongbox out of the domus and the Egyptian house; eras widened where the item is older than its label (the six-board chest, the cupboard, the krater in Roman hands) |
+| laid tables (2026-11-30) | the tables carry their meal as item MARKERS (`vessel`, `dish`: architecture.js reads them into the site's tableware, tableware.js puts out the cup and the plate you drink from and eat): the kitchen table a mug of ale and bread; the low table's `board` style a TEA BOWL (`tableware/tea-bowl`, the new `tea` drink) and RICE (`food/rice`); the sini tray FLATBREAD (`food/flatbread`). Before, nothing but the well's and the fountain's buckets and the troughs were vessels: the eat and drink code had no table to serve. (A dish's `plate` style from a marker is not passed on -- architecture.js, hashed: always the trencher.) A table that holds something else sets the low table's `meal: 0` (the haveli's reading table, the Maya house's candle table); `node test/furnishcheck.mjs --tables` finds a cup or plate on top of another item. |
 | `components/` | the reusable pieces (68): the arms' grip, pommel, crossguard, boss, axe head, spearhead, polearm head, blunt head; the furniture's turned / square / cabriole leg, bun and bracket feet, finial, knob, ring pull, drawer (joinery or slab front, also the modern drawers'), panel door, spindle, cushion, strap, rocker; the ships' rigging and fittings (mast, yard, the sails, shrouds, bowsprit, rudder, steering oar, oar(s), hatch, bitts, cabin, castle, figurehead, anchor, cannon, gun and shield rows, awning, ram, outrigger, gangplank); the props the game places on their own (cart wheel and the three cart bodies, the water wheel, the windmill's sails and arm, the mill's gears, shaft, stones, hopper and tun, the fisherman's oar, line and hanging fish, the ice hole, the tipi's poles, the trade sign); the stork's wing. Those with no `use` in an item are the game's own (index.html, carts.js, harbour.js, architecture.js and the buildings' JSON place them) |
-| `ships/` | 40 vessels up to 1800 (`tools/shipgen.py` writes them; docs/ships.md): punt ship, gaulos, dromon, kadirga, hulk, treasure ship, bezaisen, atakebune, Maya canoe, koch, dugout, reed boat, Egyptian river boat, trireme, Roman merchantman, longship, knarr, cog, carrack, caravel, galleon, galley, dhow, junk, sampan, outrigger canoe, voyaging canoe, gondola, birchbark canoe, kayak, umiak, coracle, fishing boat, skiff, fluyt, xebec, felucca, ship of the line, frigate, East Indiaman |
-| `faces/` | the parametric head (`tools/facegen.py`): the canon `face`, and `man`, `woman`, `child`, `elder`, `beast-man` drawn from it |
-| `hair/` | 25 hairstyles grown from the head's vertices (`tools/hairgen.py`): none, crop, short, flat (under a hat), bowl, bob, Egyptian bob, long, long wavy, curly, ponytail, bun, braid, plaits, two locks, viking side plaits, topknot, tonsure, shoulder length; and as zig-zag sheets: long, bob and short in drawn locks; in thorns: spiky back, up, wild |
-| `jewelry/` | worn on top, on guides from the layers under it (`tools/jewelgen.py`, docs/jewelry.md): 13 necklaces (wesekh, pectoral, torc, gold chain with medallion, Hellenistic fringe, pearls, choker, livery collar, cross on a cord, Norse brooches and festoons, jade bi, bulla, lunula), 8 headpieces (uraeus diadem, seshed circlet, laurel wreath, circlet, coronet, flower chaplet, hairpins, woven headband), 4 earrings (hoops, pearl drops, disc studs, crescents), each in colourways; `wear.json` who wears what |
+| `ships/` | 40 vessels up to 1800 (`code/tools/shipgen.py` writes them; docs/ships.md): punt ship, gaulos, dromon, kadirga, hulk, treasure ship, bezaisen, atakebune, Maya canoe, koch, dugout, reed boat, Egyptian river boat, trireme, Roman merchantman, longship, knarr, cog, carrack, caravel, galleon, galley, dhow, junk, sampan, outrigger canoe, voyaging canoe, gondola, birchbark canoe, kayak, umiak, coracle, fishing boat, skiff, fluyt, xebec, felucca, ship of the line, frigate, East Indiaman |
+| `faces/` | the parametric head (`code/tools/facegen.py`): the canon `face`, and `man`, `woman`, `child`, `elder`, `beast-man` drawn from it |
+| `hair/` | 25 hairstyles grown from the head's vertices (`code/tools/hairgen.py`): none, crop, short, flat (under a hat), bowl, bob, Egyptian bob, long, long wavy, curly, ponytail, bun, braid, plaits, two locks, viking side plaits, topknot, tonsure, shoulder length; and as zig-zag sheets: long, bob and short in drawn locks; in thorns: spiky back, up, wild |
+| `jewelry/` | worn on top, on guides from the layers under it (`code/tools/jewelgen.py`, docs/jewelry.md): 13 necklaces (wesekh, pectoral, torc, gold chain with medallion, Hellenistic fringe, pearls, choker, livery collar, cross on a cord, Norse brooches and festoons, jade bi, bulla, lunula), 8 headpieces (uraeus diadem, seshed circlet, laurel wreath, circlet, coronet, flower chaplet, hairpins, woven headband), 4 earrings (hoops, pearl drops, disc studs, crescents), each in colourways; `wear.json` who wears what |
 | `kits/` | what a kind of person carries: `guard` (the town's watch) |
 | `materials.json` | the library: every material by name -- a pattern, its palette, its scale |
 
@@ -65,7 +65,7 @@ another (`use`, merged as every definition is: defs.js). A dagger is a sword wit
 | `rod` | from..to, radius `r` (or `r0`..`r1`) |
 | `sphere`, `box` | `r`; `size` [x, y, z] with `round` |
 | `sweep` | a tube along a path (`r` or a list of radii, or a rectangular `section` with its `up`); `closed` |
-| `ring` | a torus: `r`, `tube` (`sides` round the tube; by default a closed sweep smoothed to twice its stations -- `smooth: false` keeps the stations as they are, `stations` sets how many: a cord or hoop of 6 sides by 10-24 stations is 120-290 triangles, not 300-1500; opt-in, the default build unchanged) |
+| `ring` | a torus: `r`, `tube`, `arc` [a0, a1] degrees for a part of one: an awning's hoop (`sides` round the tube; by default a closed sweep smoothed to twice its stations -- `smooth: false` keeps the stations as they are, `stations` sets how many: a cord or hoop of 6 sides by 10-24 stations is 120-290 triangles, not 300-1500; opt-in, the default build unchanged) |
 | `blade` | `length`, `width` stations, `thick` [base, tip], one or two `edges`, `flat`, `curve` |
 | `plate` | an outline extruded `thick` (or tapered) |
 | `hull` | a ship's hull lofted along +x from its lines (see Ships) |
@@ -147,8 +147,8 @@ the hair grows on). ACTIONS move the lines (FACS: `browInnerUp`, `browOuterUp`, 
 TH); the lattice's topology never changes, so these are morph targets in waiting. Roles: `skin`, `lip`, `mouth` (the
 mouth's inside), `eye`, `iris`, `pupil`, `brow`, `hair`. The viewer draws the guide lines red over the skin (`guides`,
 G). Every attribute is read from the definition's params by name (a part maps only the skull's: `faceW`,
-`forehead`, `occiput`, `crown`, `earS`, `hairline`); `tools/facegen.py` writes the canon and the kinds (man, woman,
-child, elder, beast-man) as ranges over them, then `tools/hairgen.py` gives them their hairstyles.
+`forehead`, `occiput`, `crown`, `earS`, `hairline`); `code/tools/facegen.py` writes the canon and the kinds (man, woman,
+child, elder, beast-man) as ranges over them, then `code/tools/hairgen.py` gives them their hairstyles.
 
 ## Hair
 
@@ -259,6 +259,8 @@ crown shows. (Found on the way: items.js
 dropped the groups' `roles`, so the lips' flat shading had never applied either.) The asset viewer shows a hairstyle
 ON A HEAD (items/faces/woman wearing it; `head` off shows it alone, `fringe` toggles the face's fringe), through the
 same material.
+The white lobe is dimmer on dark hair (its strength times .28 + .72 of the root of the hair's own colour): at one strength
+for all, a black-haired crown seen from above in the sun was grey.
 
 A face definition names its `hairstyle` (a pick by kind: `facegen.py`) and passes the head's own parameters to it
 by their own names (hairgen.py `PASS`; the hair part maps them onto its fields, `scale` as its `headScale` -- until
@@ -295,7 +297,7 @@ the west end; a village church has none (its west door needs the nave end free).
 
 ## Food
 
-The produce of the orchard, the field and the market (`food/*.json`, generated by `tools/foodgen.py`; the
+The produce of the orchard, the field and the market (`food/*.json`, generated by `code/tools/foodgen.py`; the
 "Items: food" category): 30 fruits and vegetables built from the language's own primitives, nothing new in
 `items.js` -- a fruit or a root is a `lathe` (apple, pear, plum, peach, orange, lemon, fig, pomegranate, melon,
 pumpkin, marrow, carrot, parsnip, turnip, onion, garlic, beetroot, radish, tomato, potatoes, an ear of maize),
@@ -317,9 +319,15 @@ cloth in bolts, dates, maize), which the market places (docs/arch.md). A period 
 reads each stall's `wares` through a word param `sell_<ware>` (expr.js evalValue: a name standing for a word), which
 town.js sets. Not there yet: heaps of them in kitchens, cut halves.
 
+Round things are shaded round (2026-12-30): a `sphere` always; a `lathe` that says `"smooth": true`. `"curve": n` draws
+its profile through the points as a curve, n pieces a span (fewer in a far copy), `"ribs": [n, depth]` gives it n lobes
+with furrows `depth` of the radius deep -- a pumpkin, garlic, a tomato, a cabbage's leaves (foodgen.py `ROUND`). For a
+ring with a hole in it write the profile closed (its last point the first again) and `"caps": false`: with its caps it
+is a disc; a square `sweep` frame needs `"exact": true`, or the spline cuts its corners.
+
 ## Birds
 
-Birds (`birds/*.json`, `tools/birdgen.py`). Since 2026-11-05 only the stork is still an item (listed under "Items:
+Birds (`birds/*.json`, `code/tools/birdgen.py`). Since 2026-11-05 only the stork is still an item (listed under "Items:
 components"), for the chimney nest's folded and spread poses (index.html `storkSet`); the other 26 duplicated the
 creatures in `assets/creatures/birds` and were removed (birdgen.py keeps their numbers in `BIRDS`, writing only `KEEP`).
 The item birds were made with FEATHERED WINGS AND TAILS: the part type `feathers` (`feathers.js`) lays a fan of feathers in the part's
@@ -347,7 +355,7 @@ wings braked forward).
 
 ## Props (2026-10-02)
 
-What the world carries and moves, out of the code that built it (`tools/propgen.py`): `tools/sack`, `furniture/cask`
+What the world carries and moves, out of the code that built it (`code/tools/propgen.py`): `tools/sack`, `furniture/cask`
 for the freight's and the carts' barrels, `components/water-wheel` (turned about z by the current), `components/
 windmill-sails` (four `windmill-arm`s, turned by the wind), `ships/barge` (its ten cargo places `hold` markers, the
 gangplank's foot a `plank` marker; `deckY`, `halfL`, `halfW` its params) and `components/gangplank`, `components/
@@ -410,7 +418,7 @@ shield), each an item or a pick. `items.js pickKit(kit, seed)` draws one for a p
 item, so a watch of a dozen carries a dozen weapons from only a few distinct meshes. The town's guards are armed this
 way (index.html).
 
-**Attributes** (2026-10-30, `tools/attributegen.py`): what a figure of myth or allegory carries, as items of
+**Attributes** (2026-10-30, `code/tools/attributegen.py`): what a figure of myth or allegory carries, as items of
 `items/tools/`: the PALM FROND (a rachis, two `feathers` fans of leaflets swept toward its tip, long at the foot), the
 CORNUCOPIA (a `sweep` of growing radii curling to its point below the hand, a rim at the mouth, the food catalogue's
 grapes, apple, pear and pomegranate heaped in it by `use`), the SCROLL (a turned roll on its rod, knobs at either end)
@@ -424,7 +432,7 @@ Each is `upright`; a statue's marker hands them out (`hold: { R: "items/tools/vi
 
 ## In a building
 
-An arch part of `type: "item"` (arch/assemble.js) places an item: `item` (its path), `params` (expressions over the
+An arch part of `type: "item"` (code/js/arch/assemble.js) places an item: `item` (its path), `params` (expressions over the
 building's, as a component's are), `seed`, `materials`, and the usual `at` / `repeat`.
 
 - The building keeps only the item's **box**, so the walk and the wall field go round it as they went round the
@@ -439,7 +447,7 @@ A marker's `at` may carry a yaw (degrees) like any placement. Every bed lies alo
 marker is turned 90 degrees, so its local +z is the foot, which is where `lifeOf` looks for it. A place's `face` is a
 heading relative to the marker (0 faces +x, pi/2 faces -z).
 
-The village's furniture (`tools/archgen/village.py` -> `assets/architecture/furniture/`) is built this way. The bed is
+The village's furniture (`code/tools/archgen/village.py` -> `assets/architecture/furniture/`) is built this way. The bed is
 a bedstead with the pallet lying in it, and the table is a trestle table with two benches. There are a plank chest,
 casks, a settle with a pew's low back, candlesticks on the altar, and the trades' tables, stools, benches, spinning
 wheel and quench cask. Hearths, forges, ovens, counters and shelves stay masonry and joinery of the house's own. A
@@ -473,9 +481,9 @@ on each apex of a pediment (temples.py, acropolis.py `acroteria`).
 
 ## Crafts and trades (2026-11-21)
 
-Nineteen items for the musicians, the tables, the workshops and the mine, made by `tools/craftgen.py` (in the manner
-of `tools/propgen.py` and `tools/modern/kit.py`: a params block, materials as roles, most of them a seeded pick). Run
-it with `python3 tools/craftgen.py`: it writes the files and registers them in assets/index.json under its lock.
+Nineteen items for the musicians, the tables, the workshops and the mine, made by `code/tools/craftgen.py` (in the manner
+of `code/tools/propgen.py` and `code/tools/modern/kit.py`: a params block, materials as roles, most of them a seeded pick). Run
+it with `python3 code/tools/craftgen.py`: it writes the files and registers them in assets/index.json under its lock.
 
 - The world's instruments (2026-11-30), each a voice in instruments.js and a held item in tools.js `TOOL_ITEMS`, chosen
   per period by periods.json `music`: **`tools/oud`** (deep bowl, fretless, pegbox bent square), **`tools/pipa`** (flat
@@ -494,7 +502,7 @@ it with `python3 tools/craftgen.py`: it writes the files and registers them in a
 - **`tableware/cauldron`**: a pot-bellied iron pot with a bail and ears. `mount` is `legs`, `chain` (links from `top`
   down to the bail) or `tripod`, and `lift` is the height of the pot's foot. A house hearth (architecture/furniture/hearth)
   hangs one on its chain over the fire.
-- Workshops (tools/archgen/village.py, in place of their box clusters):
+- Workshops (code/tools/archgen/village.py, in place of their box clusters):
   - **`furniture/anvil`** on its banded stump, its horn at +x (smithy);
   - **`furniture/bellows`**, its nozzle at +x, its top board on a hinge (`open`, the `blow` hinge) and `pipe` bending the
     pipe toward -z (smithy, piped into the forge);
@@ -504,7 +512,7 @@ it with `python3 tools/craftgen.py`: it writes the files and registers them in a
   - **`furniture/chopping-block`** (butcher);
   - **`furniture/dress-form`** with a garment on it, and **`tools/shears`** lying open (tailor);
   - **`tools/oven-peel`**, which leans `lean` degrees toward -x (bakery).
-- The mine (mine.js, then `node tools/archgen/mine.mjs`):
+- The mine (mine.js, then `node code/tools/archgen/mine.mjs`):
   - **`tools/frog-lamp`**, a miner's open lamp. Its origin is the flame, which is also its `fire` marker, so it gives
     the light that the bare markers gave. Its spike points to -x and is driven into the rock.
   - **`furniture/windlass`**: its axle runs along z at 1.06, with posts at z ±1.25, a roped drum of radius 0.15, and two
@@ -516,9 +524,9 @@ which cost two to three times the triangles.
 
 ## Everyday things (2026-11-21)
 
-Twenty-nine household, yard, farm, bath, school and music items, made by `tools/craftgen2.py`. It is a sibling of
+Twenty-nine household, yard, farm, bath, school and music items, made by `code/tools/craftgen2.py`. It is a sibling of
 craftgen.py: it imports craftgen's helpers (`item`, `beam`, `band`, `ring`, `smooth`, `write`) and kit.py's parts, and
-it registers its items in assets/index.json under the same lock. Run it with `python3 tools/craftgen2.py`. Where one
+it registers its items in assets/index.json under the same lock. Run it with `python3 code/tools/craftgen2.py`. Where one
 item covers an old and a modern form, `style` picks it (the seed draws one when it isn't given).
 
 - Kitchen and table (catalogued under "Items: tools", as craftgen's tableware is):
@@ -592,12 +600,12 @@ middle bund. Browser check owed.
 (64 squares, eight men a side), `tavla` (backgammon and Rome's tabula: the open box, 24 points, the men stacked),
 `pachisi` (the cloth cross, pawns, cowries), `mancala` (two rows of six pits, seeds). Then `tafl` (the Norse hnefatafl: 11 x 11, the king and his eight, twelve attackers at the edges -- on the Viking longhouse's front platform) and `patolli` (the Maya X of squares on a mat, beans for dice -- on the Maya house's floor). Item formulas have no `<` or `%`: placements that need them are lists. Set out: senet on the Egyptian
 house's table, tavla in the Damascus house and on a domus tripod table, pachisi in the haveli's court, go on the
-minka's tatami and a siheyuan table, mancala on the rondavel's floor and in the beehive hut (tools/place.py). A table with a game on it has `meal: 0`
+minka's tatami and a siheyuan table, mancala on the rondavel's floor and in the beehive hut (code/tools/place.py). A table with a game on it has `meal: 0`
 (furnishcheck --tables: a laid place on another item fails). Chess stands on the second table of the tavern room
 (architecture/furniture/tavern-room: the inn of every town-house town; the 30 town plans unchanged). Item formulas have `floor` but no `%`: a chessboard's squares are
 `i - floor(i / 4) * 4`.
 
-The spots were found with `node build/spot.mjs <asset> x y z R [H]` -- whatever has surface (each triangle sampled
+The spots were found with `node test/spot.mjs <asset> x y z R [H]` -- whatever has surface (each triangle sampled
 every ~6 cm: a house's walls are one mesh) in the square of half-side R at x, z, from y + 3 cm to y + H, the placed
 items built at their own params and turn; `clear`, or what it meets. Without the spot, every item's box.
 
@@ -609,7 +617,7 @@ furnisher fills, are left as they are). New: `furniture/andon` (the Japanese pap
 and `furniture/floor-cushion` (style `flat`: the zabuton; style `tassel`: the Arab tent's, the gaddi). Placed: an oil
 lamp on a chest in the Egyptian and Greek houses, by the kettle in the Damascus house, on the floor of the Roman tent;
 the andon by the minka's futons and cushions round its irori and low table; cushions at the stilt house's low table
-and (tasselled) in the Bedouin tent's men's side. The scan is now `node build/furnishcheck.mjs --needs` (NEEDS: words in item and
+and (tasselled) in the Bedouin tent's men's side. The scan is now `node test/furnishcheck.mjs --needs` (NEEDS: words in item and
 part names; a fire counts as light; read by eye, never a failure). Then `furniture/rug` (style `hide`: a buffalo robe
 with its leg flaps, 288 triangles; `woven`: a flat-woven rug with a border; `mat`: reeds) and `tools/parfleche` (the
 Plains' painted rawhide case): hide rugs in the tipi, the wigwam and on the Iroquois longhouse's platform, a woven rug
@@ -650,7 +658,7 @@ where the ground is clear of sites (`?toys=0` leaves them out). Browser check ow
 
 The playground (2026-12-01): `toys/swing-set` (two A-frames, two swings on chains; from 1880), `toys/slide` (a ladder,
 a platform, the chute down to +x; from 1900), `toys/seesaw` (from 1850). GREEN_TOYS entries are now {name, out,
-clear}: each is set out only where its item's `era` meets the period's (era.js -- moved from build/era.mjs, which
+clear}: each is set out only where its item's `era` meets the period's (era.js -- moved from test/era.mjs, which
 re-exports it), so the swings and slide stand in the industrial and modern towns; the big pieces stand 3 m past the
 green's edge, clear of trees, props and claims (clearOfStands), claim their ground (the kites and the nature keep
 off) and are props you cannot walk through (propCols, r .9).
@@ -664,7 +672,7 @@ off) and are props you cannot walk through (propCols, r .9).
 
 ## Flowers
 
-`flowers/` (tools/flowergen.py, "Items: flowers"): BLOOMS (`flowers/blooms/<kind>`: the flower alone, its face up +y,
+`flowers/` (code/tools/flowergen.py, "Items: flowers"): BLOOMS (`flowers/blooms/<kind>`: the flower alone, its face up +y,
 at true size -- daisy, poppy, sunflower, tulip, rose, cornflower, buttercup, bluebell, foxglove bell, lavender spike,
 iris, lily, hibiscus, frangipani) and PLANTS (`flowers/<kind>`: stem, leaves and blooms on y = 0 -- the blooms drawn
 1.6 x life, the leaves fuller, or at a few metres they vanish). The petals, sepals and leaves are the `petals`
@@ -704,8 +712,8 @@ triangles; renders before/after compared at full size, bounds kept within ~1 mm)
 | jewelry/head/coronet | 1904 → 1240 | 4 | band `step` 10; gems `small` (6 sides, two-step dome) |
 | jewelry/head/circlet | 1584 → 864 | 7 | band `step` 10; gems `small` |
 
-Generators: tools/propgen.py (`_greek`, `_thin`, `_well`, `_handle`), tools/attributegen.py, tools/modern/electronics.py,
-tools/modern/arms.py, tools/jewelgen.py (`gem(..., small=True)`, the band's `step`).
+Generators: code/tools/propgen.py (`_greek`, `_thin`, `_well`, `_handle`), code/tools/attributegen.py, code/tools/modern/electronics.py,
+code/tools/modern/arms.py, code/tools/jewelgen.py (`gem(..., small=True)`, the band's `step`).
 
 ### In-game budget (2026-11-22)
 
@@ -762,8 +770,8 @@ What changed (one build's triangles; everything else builds identically, fold4/g
 Savings: the changed items drew 460k triangles a world on average (five loads), 291k after (-37 %); in view at a
 town's market, church, houses and landing 158k → 101k. Medieval: 494k → 327k scene, 183k → 129k in view; Japanese
 458k → 261k and 168k → 79k. Whole-scene totals swing by far more from load to load (how many people are about, which
-landmarks the world drew), so the item sums are the comparison. Generators: tools/mushroomgen.py (`wart`),
-tools/craftgen.py (`ring` `sec`), tools/propgen.py (`cord_ring`); ring-pull, roman-table and plank-chest by hand.
+landmarks the world drew), so the item sums are the comparison. Generators: code/tools/mushroomgen.py (`wart`),
+code/tools/craftgen.py (`ring` `sec`), code/tools/propgen.py (`cord_ring`); ring-pull, roman-table and plank-chest by hand.
 
 ### Far heads, cheaper rings, three field items (2026-11-22)
 
@@ -791,10 +799,10 @@ tools/craftgen.py (`ring` `sec`), tools/propgen.py (`cord_ring`); ring-pull, rom
 
   Frame times (medieval, headless, ~30 fps): the walk unchanged within the runs' spread; the first ~5 s after the
   world is ready a little rougher while the worker builds the 170 far shapes (it shares four cores with the game).
-  Re-running build/pregen.py records them (and the near faces, whose section is stale: 171 builds, ~4 s of main
+  Re-running code/build/pregen.py records them (and the near faces, whose section is stale: 171 builds, ~4 s of main
   thread at every load).
 
-Next: re-run build/pregen.py (done 2026-11-22, docs/pregen.md); the jewellery and hair at distance (they ride the face's detail already); the cart and
+Next: re-run code/build/pregen.py (done 2026-11-22, docs/pregen.md); the jewellery and hair at distance (they ride the face's detail already); the cart and
 ship hulls (done 2026-11-22, below); `ring` defaults could follow the opt-in once every user is seen.
 
 ### Hulls, the amphora, flat shields (2026-11-22)
@@ -849,7 +857,7 @@ drawn one counts here, but both are uploaded.
 - **furniture/divan** gained a round bolster at each end, and the cushion's cloth hanging over the platform's front
   with its fringe.
 
-- **crate** (tools/propgen.py): three side and end boards a face with gaps onto a dark inside box, three lid
+- **crate** (code/tools/propgen.py): three side and end boards a face with gaps onto a dark inside box, three lid
   boards, corner battens and end cleats instead of one box with bands; 288 tris; outer size kept (0.8 x 0.5 x 0.55).
 - **sack** (propgen): one turned profile (belly, gathered waist, tied-off ear) laid along +x and `stretch`ed flat
   under its weight, a cord ring round the neck, instead of two stretched spheres; same footprint, hold and
@@ -939,7 +947,7 @@ GRINDSTONE (items/tools/grindstone, 2026-12-01): a sandstone wheel (R 0.3, a `la
   era -100 to 1950. In the saw pit's yard (village/saw-pit), by the axe.
 LIMESTONE, SANDSTONE (items/materials, 2026-12-01): the library's stone/granite pattern in the palettes of those names
   -- the milestone and the sundial named them before they were there and were drawn in beige (materialOf's `missing`);
-  build/materialcheck.mjs (`material` in build/checks.mjs) now fails any such name. Fixed by it too: the fauteuil's
+  test/materialcheck.mjs (`material` in test/checks.mjs) now fails any such name. Fixed by it too: the fauteuil's
   "silk-azure" (velvet-blue), the steam fire engine's wheels (`gear`, never given: its red).
 
 KNUCKLEBONES (items/games/knucklebones, 2026-12-01): the astragaloi -- five sheep's ankle bones in a loose scatter on
@@ -948,8 +956,8 @@ KNUCKLEBONES (items/games/knucklebones, 2026-12-01): the astragaloi -- five shee
 
 DISTAFF AND SPINDLE (items/tools/distaff, 2026-12-01): hand spinning before the wheel -- the distaff (0.9 m, its head
   resting on the bundle of flax or wool) and the drop spindle beside it, lying on its clay whorl's rim with the cop of
-  spun thread on its shaft; era -5000 to 1900. Set down by tools/place.py in the Greek house (by the loom), the domus
-  and the Egyptian house. (The first item build/materialcheck.mjs stopped: "olive" is no wood of the library.)
+  spun thread on its shaft; era -5000 to 1900. Set down by code/tools/place.py in the Greek house (by the loom), the domus
+  and the Egyptian house. (The first item test/materialcheck.mjs stopped: "olive" is no wood of the library.)
 
 WAYSIDE SHRINES (2026-12-01): three roadside things a traveller passed -- items/furniture/herm (the squared pillar of
 Hermes narrowing to the ground, his bearded head, the stub arms wreaths hung on; Greece and Rome), items/furniture/
@@ -963,7 +971,7 @@ centred on its `at` along its thickness (the Bildstock's gable).
 WASHDAY (2026-12-01): items/furniture/clothesline (two forked posts 4 m apart, the cord, a prop, a sheet, two shirts
 and two cloths in picked colours; 1500-today) and items/furniture/washtub (a hooped stave tub of grey water on a low
 stool, the washboard leaning in). Set in the courts of dwellings/siheyuan (line across the court, tub east of it) and
-dwellings/haveli (line north of the tulsi altar, tub west) by tools/place.py, on the court paving (y 0.05).
+dwellings/haveli (line north of the tulsi altar, tub west) by code/tools/place.py, on the court paving (y 0.05).
 
 KENNEL (2026-12-01): items/furniture/kennel -- a plank dog house on skids, its door round-topped in the +z gable, a
 board roof over a `plate` gable fill, a water bowl before it. In village/stable-yard by the east fence near the street
@@ -1020,7 +1028,7 @@ THE OBELISK (2026-12-01): items/monuments/obelisk -- a tapering square shaft of 
 pyramidion in electrum, on a sandstone plinth and step; village/obelisk sets it on its spot, and it is the Egyptian
 town's `ancient` (periods.json): the old stones' place outside the south gate.
 
-THE SILO (2026-12-01): items/modern/infra/silo (tools/modern/infra.py silo) -- a tower silo 4.8 m across, 16 m to its
+THE SILO (2026-12-01): items/modern/infra/silo (code/tools/modern/infra.py silo) -- a tower silo 4.8 m across, 16 m to its
 dome's hatch: concrete staves in steel hoops, the enclosed ladder chute at +x, the blower pipe over into the dome.
 village/silo sets it on a farm plot; farms.json kin `silo`; the modern town's `farm` swaps the dovecote for it.
 
@@ -1044,30 +1052,37 @@ behind); village/stone-baba is the Russian town's `ancient`.
 THE KOFUN (2026-12-01): items/monuments/kofun -- a grassed round tomb mound (lathe, 9 m, 2.2 high) with a terrace and
 its ring of ten haniwa (`around`: each figure's parts round the same ring, the face at the copy's +x, out from the
 mound); village/kofun is the Japanese town's `ancient`.
-ONE ITEM ON ITS SPOT: tools/itemsite.py <village/key> <item> --after <sibling> --about "..." [--at x y z yaw]
+ONE ITEM ON ITS SPOT: code/tools/itemsite.py <village/key> <item> --after <sibling> --about "..." [--at x y z yaw]
 [--no-solid] writes such a wrapper from the item -- name, era, region, a footprint from its bounds turned by the yaw.
 THE ANTIQUE COLUMN (2026-12-01): items/monuments/antique-column -- a marble shaft on its Attic base, broken below the
 capital, the Corinthian capital fallen on its side (roll 90) and a drum by the plinth; village/antique-column is the
 Byzantine, Ottoman and Islamic towns' `ancient` (the city before). THE THOLOS TOMB (2026-12-01): items/monuments/tholos-tomb -- the Mycenaean beehive tomb's earth mound (lathe, 14 m),
 its ashlar facade, the dark doorway under the lintel and the relieving triangle, the dromos walls out to +x;
-village/tholos-tomb (set back 2.85 m: tools/itemsite.py --at) is the Greek town's `ancient`. Every period's town has
+village/tholos-tomb (set back 2.85 m: code/tools/itemsite.py --at) is the Greek town's `ancient`. Every period's town has
 its old stones now but the modern.
 
-build/floatcheck.mjs (2026-12-01): every item part built alone; one off the ground (foot > 5 cm) whose bounds come within 4 cm of no other part fails. Found 21, fixed the plainly adrift: gaulos horse ears (asset + tools/shipgen.py), omnibus step hangers, crossing-barrier counterweight arm, lorry battery bracket, bus-station desk sign onto its wall, stagecoach leaders' iron links, locomotive ploughs onto the headstocks (tools/modern/*.py, regenerated). The rest are joints of 1-3.5 cm.
-build/nodeenv.mjs partBounds(buildItem, bank, mats, item): each part built alone for its bounds (null: builds nothing) -- shared by hiddencheck and floatcheck.
+test/floatcheck.mjs (2026-12-01): every item part built alone; one off the ground (foot > 5 cm) whose bounds come within 4 cm of no other part fails. Found 21, fixed the plainly adrift: gaulos horse ears (asset + code/tools/shipgen.py), omnibus step hangers, crossing-barrier counterweight arm, lorry battery bracket, bus-station desk sign onto its wall, stagecoach leaders' iron links, locomotive ploughs onto the headstocks (tools/modern/*.py, regenerated). The rest are joints of 1-3.5 cm.
+test/joincheck.mjs (2026-12-29): every vehicle, machine, carriage, aircraft and ship in ONE piece: the surfaces, shared components included, laid into cells and what touches followed; what the largest body does not reach is named with its place (`node test/joincheck.mjs furniture/` for others: there a stool beside a loom is right).
+test/nodeenv.mjs partBounds(buildItem, bank, mats, item): each part built alone for its bounds (null: builds nothing) -- shared by hiddencheck and floatcheck.
 items/monuments/qubba (2026-12-01): the marabout's roadside tomb; lathe drum (8 sides) and a slightly pointed lathe dome.
 items/furniture/upright-piano (2026-12-01): case, cheeks, keybed, ivory keys and 36 sharps (`along`), music desk and sheet, sconces and candles, two pedals; player at +z.
 items/monuments/war-memorial (2026-12-01): steps, plinth with four bronze tablets, tapering loft shaft (roll 90), cross; a lathe wreath stood up (pitch 90) with its poppies placed by hand -- `around` copies do not take the part's turn. village/war-memorial is the modern town's `ancient`.
-tools/newasset.py (2026-12-01): refuses an item whose materials name nothing (materialcheck's rule at write time: no colour, no own role, not in assets/items/materials.json).
+code/tools/newasset.py (2026-12-01): refuses an item whose materials name nothing (materialcheck's rule at write time: no colour, no own role, not in assets/items/materials.json).
 items/tools/oar (2026-12-01): handle, loom, leather sleeve, blade with a painted tip; held along +y (`hold` as the fishing pole's); tools.js TOOL_ITEMS `oar` -- the boathouse's rower.
 items/monuments/kos-minar (2026-12-01): the Mughal road's milestone -- plinth, moulded band, 7.2 m lathe pillar, rounded head; village/kos-minar is the Indian town's `waymark`.
 items/monuments/mil-tasi (2026-12-01): the Ottoman road's marble milestone (slab, ogee plate head turned by yaw 90, sunk inscribed panel on +x); village/mil-tasi is the Ottoman and Islamic `waymark`, village/road-sign (items/modern/street/direction-sign) the modern one.
-items/monuments/road-stone (2026-12-01): one item, `style` 0 the Japanese michishirube (square post, loft pyramid cap, carved strip), 1 the Chinese road stele (tablet, round plate head, stepped base); village/road-stone-jp and -cn wrap it with `--param style=` and are the Japanese and Chinese `waymark`. tools/itemsite.py `--param K=V` (repeatable) passes item params to the part and to tools/archgen/bounds.mjs `--params '{...}'` for the footprint.
+items/monuments/road-stone (2026-12-01): one item, `style` 0 the Japanese michishirube (square post, loft pyramid cap, carved strip), 1 the Chinese road stele (tablet, round plate head, stepped base); village/road-stone-jp and -cn wrap it with `--param style=` and are the Japanese and Chinese `waymark`. code/tools/itemsite.py `--param K=V` (repeatable) passes item params to the part and to code/tools/archgen/bounds.mjs `--params '{...}'` for the footprint.
 items/games/dartboard (2026-12-01): the clock board, facing +z, origin the board's centre on the wall -- backboard, sisal lathe disc (turned by pitch 90), 20 sector plates black/cream from 81 degrees, double and treble ring plates red/green, outer bull and bull, one dart; hung in village/pub on the west wall's inner face (x -4.7, bull at 1.73 m, yaw pi/2).
-build/nodeenv.mjs itemVariants(d) (2026-12-01): floatcheck and hiddencheck build every item once per value of each param a part's `when` names (its `pick` values and the values the `when`s ask for; 0/1 for a name) -- 1166 builds over 697 items, ~4.5 s each. It found the meat stall's hams hanging from nothing (now a pole between the front posts, cords to each) and the season's produce laid on the market stall's counter: an item's top-level `on` (items/furniture/stall-season: on market-stall) makes floatcheck count that item's parts, built with the same params, as supports.
+test/nodeenv.mjs itemVariants(d) (2026-12-01): floatcheck and hiddencheck build every item once per value of each param a part's `when` names (its `pick` values and the values the `when`s ask for; 0/1 for a name) -- 1166 builds over 697 items, ~4.5 s each. It found the meat stall's hams hanging from nothing (now a pole between the front posts, cords to each) and the season's produce laid on the market stall's counter: an item's top-level `on` (items/furniture/stall-season: on market-stall) makes floatcheck count that item's parts, built with the same params, as supports.
 items/monuments/drinking-fountain (2026-12-01): the Victorian cast-iron drinking fountain -- octagonal granite step, round basin with its water, pedestal with a gilt lion-mask spout (+x), four columns, entablature ring, ribbed dome, gilt finial; village/drinking-fountain (8 x 8 paving, a round `flow` pool r 0.57 and a jet from the spout, a cup, fetching spots, a fiddling bard) is the industrial town's `fountain`.
 items/furniture/village-pump (2026-12-01): the cast-iron hand pump of the 19th-century square (parish pump, Schwengelpumpe) -- stone plinth, fluted iron column with domed cap and ball finial, spout on +x over a stone drain slab, the curved handle to -x on its pivot; village/market `pump` (optional, at [2.4, 5.0]) on the industrial square (periods.json town `square`).
 items/monuments/chabutra (2026-12-01): the pakshi chabutra, the bird-feeding tower of western Indian villages -- octagonal plinth, tapering shaft with a bracketed capital, the feeding platform and its parapet, eight pillars under a chhatri dome, gilt finial (8.65 m); village/market `chabutra` on the Indian square.
 items/games/skittles (2026-12-01): ninepins (Kegeln, the skittle alley) -- nine turned pins in a diamond, the king pin taller, on the pin deck, the ball beside; `alley` 1 the 6 m plank lane toward +z with its side boards; in village/kegelbahn.
 items/furniture/kosatsu (2026-12-01): the Edo edict board (kosatsu) -- stone plinth, two posts, the board with six plaques, a gabled roof (boards rotX +-30, their outer edges checked below the ridge); village/market `kosatsu` at the square's front (x 2.5, z 5.65) on the Japanese square.
 items/monuments/phiale (2026-12-01): the Byzantine fountain-house of a court or square -- octagonal marble step, round basin and its water, bronze kantharos, eight columns with impost capitals, cornice ring, lead dome, gilt cross; village/phiale (8 x 8 paving, round pool flow r 1.46, a jet rising from the kantharos, a cup, fetching spots, a bard with an oud) is the Byzantine `fountain` (the civic fountain-house stays). index.html's wall shade now leaves out the square's sites by their `square` mark, not by "fountain" in the key, which had left the Byzantine fountain-house unshaded.
+
+## An item in a building, to the walker (2026-12-31)
+
+A chair or a chest is its box. Whatever takes more ground than a bed (4 m2, `arch/fields.js` `walkedAsm`) is met by its own
+triangles, as the building's stone is: a station's hall, a hangar, a runway, a market stall. A door modelled as a solid
+panel therefore shuts: say an opening (`kit.py window_wall doors=`). `node test/opencheck.mjs` walks the great ones.

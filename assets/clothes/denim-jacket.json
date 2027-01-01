@@ -1,0 +1,39 @@
+{
+ "name": "Denim jacket",
+ "kind": "garment",
+ "type": "coat",
+ "period": "modern",
+ "layer": 3,
+ "_about": "a short jacket of blue denim, a turned-down collar",
+ "thick": 0.005,
+ "wear": 0,
+ "fabrics": {
+  "main": {
+   "pattern": "fabrics/twill",
+   "palette": "denim"
+  }
+ },
+ "params": {
+  "length": "waist + 0.08",
+  "neckline": "keyhole",
+  "neckFront": 0.05,
+  "collar": "shirt",
+  "sleeves": "long",
+  "sleeve": "straight",
+  "fit": "easy"
+ },
+ "use": [
+  {
+   "use": "clothes/components/top",
+   "pass": true
+  },
+  {
+   "use": "clothes/components/patch",
+   "params": {
+    "from": "length - 0.04",
+    "to": "length",
+    "thick": 0.007
+   }
+  }
+ ]
+}

@@ -1,13 +1,13 @@
 # Buildings as text
 
-A definition under `assets/architecture` (docs/arch.md says what its parts mean) can be written as text. `arch/text.js` reads the text
-into exactly the object the JSON holds; `tools/archtext.mjs` writes the text from JSON and proves that it reads back the same:
+A definition under `assets/architecture` (docs/arch.md says what its parts mean) can be written as text. `code/js/arch/text.js` reads the text
+into exactly the object the JSON holds; `code/tools/archtext.mjs` writes the text from JSON and proves that it reads back the same:
 
-    node tools/archtext.mjs sizes [words]        all of them there and back; the bytes before and after
-    node tools/archtext.mjs show melk 80         the first 80 lines of one
-    node tools/archtext.mjs write DIR [words]    the texts written under DIR
+    node code/tools/archtext.mjs sizes [words]        all of them there and back; the bytes before and after
+    node code/tools/archtext.mjs show melk 80         the first 80 lines of one
+    node code/tools/archtext.mjs write DIR [words]    the texts written under DIR
 
-State 2026-12-25: 543 buildings; from its text every one builds the very same geometry (`node build/archtextcheck.mjs`, which
+State 2026-12-25: 543 buildings; from its text every one builds the very same geometry (`node test/archtextcheck.mjs`, which
 builds both; comparing the definitions alone had let rows of heights pass that had lost their spaces). The game still loads the JSON.
 
 ## A building

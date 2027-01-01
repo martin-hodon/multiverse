@@ -9,8 +9,7 @@
   "r": 0.32,
   "w": 0.2,
   "rim": 0.62,
-  "spokes": 5,
-  "seal": 0
+  "spokes": 5
  },
  "materials": {
   "tyre": "rubber",
@@ -54,6 +53,10 @@
     [
      "r * rim * 1.02",
      "w / 2"
+    ],
+    [
+     "r * rim * 1.02",
+     "-w / 2"
     ]
    ],
    "caps": false,
@@ -154,33 +157,6 @@
     ]
    ],
    "sides": 12,
-   "at": [
-    0,
-    0,
-    0,
-    0,
-    90,
-    0
-   ]
-  },
-  {
-   "id": "bead",
-   "type": "lathe",
-   "material": "tyre",
-   "profile": [
-    [
-     "r * rim * 1.02",
-     "w / 2"
-    ],
-    [
-     "r * rim * 1.02",
-     "-w / 2"
-    ]
-   ],
-   "caps": false,
-   "double": true,
-   "sides": 28,
-   "when": "seal",
    "at": [
     0,
     0,

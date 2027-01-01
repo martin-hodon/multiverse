@@ -1,7 +1,7 @@
 # Jewelry: what is worn on top
 
 Necklaces, collars, torcs, pendants, diadems, wreaths and earrings (2026-10-06): items of the items language
-(`assets/items/jewelry/`, written by `tools/jewelgen.py`), laid on GUIDES taken from the layers under them -- the body,
+(`assets/items/jewelry/`, written by `code/tools/jewelgen.py`), laid on GUIDES taken from the layers under them -- the body,
 the clothes over it, the skull, the hair's cap -- so one necklace fits a child, a broad man, a woman in a kirtle and one
 in a cloak. `jewelry.js` (the fits and the part types), `jewels.js` (the necklaces on the people, every frame),
 `clothes.js outerSurface`, `face.js earFrame`, `hair.js capShape`.

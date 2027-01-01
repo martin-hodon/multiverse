@@ -1,0 +1,58 @@
+{
+ "kind": "item",
+ "name": "Ship's ladder",
+ "category": "component",
+ "_about": "steep steps up to a deck h over the one it stands on, w wide: the origin under the upper deck's edge, the foot of the steps toward -x",
+ "params": {
+  "h": 2,
+  "w": 0.8,
+  "n": "max(2, round(h / 0.27))",
+  "tread": 0.21
+ },
+ "materials": {
+  "wood": "pine"
+ },
+ "parts": [
+  {
+   "id": "tread",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    "tread + 0.03",
+    0.05,
+    "w"
+   ],
+   "along": {
+    "n": "n - 1",
+    "from": [
+     "-tread * (n - 1.5)",
+     "h / n - 0.025",
+     0
+    ],
+    "to": [
+     "-tread / 2",
+     "h - h / n - 0.025",
+     0
+    ]
+   }
+  },
+  {
+   "id": "string",
+   "type": "rod",
+   "material": "wood",
+   "from": [
+    "-tread * n",
+    0,
+    "w / 2"
+   ],
+   "to": [
+    0,
+    "h",
+    "w / 2"
+   ],
+   "r": 0.045,
+   "sides": 4,
+   "mirror": "z"
+  }
+ ]
+}

@@ -1,26 +1,26 @@
 {
-  "name": "Shawl",
-  "kind": "garment",
-  "layer": 5,
-  "_about": "a shawl of wool, cashmere or tartan round the shoulders, open at the front, its ends falling to the waist",
-  "fabrics": {
-    "main": {
-      "pattern": "fabrics/tartan",
-      "palette": "tartan-red"
-    }
-  },
-  "params": {
-    "length": "waist + 0.1"
-  },
-  "use": [
-    {
-      "use": "clothes/components/mantle",
-      "params": {
-        "to": "length",
-        "centre": 180,
-        "span": 300,
-        "flare": 0.35
-      }
-    }
-  ]
+ "name": "Shawl",
+ "kind": "garment",
+ "type": "cloak",
+ "period": "19th century",
+ "layer": 5,
+ "_about": "a shawl of wool, cashmere or tartan round the shoulders, open at the front, its ends falling to the waist",
+ "fabrics": {
+  "main": {
+   "pattern": "fabrics/tartan",
+   "palette": "tartan-red"
+  }
+ },
+ "params": {
+  "length": "waist",
+  "centre": 180,
+  "span": 300,
+  "flare": 0.35
+ },
+ "use": [
+  {
+   "use": "clothes/components/mantle",
+   "pass": true
+  }
+ ]
 }

@@ -1,21 +1,26 @@
 {
-  "name": "Breeches",
-  "kind": "garment",
-  "layer": 1,
-  "_about": "breeches to the knee over bare shins (or a beast's hide)",
-  "fabrics": {
-    "main": {
-      "pattern": "fabrics/leather",
-      "palette": "leather"
-    }
-  },
-  "use": [
-    {
-      "use": "clothes/components/hose",
-      "params": {
-        "to": "knee + 0.03",
-        "feet": false
-      }
-    }
-  ]
+ "name": "Breeches",
+ "kind": "garment",
+ "type": "trousers",
+ "period": "Middle Ages",
+ "layer": 1,
+ "_about": "breeches to the knee over bare shins (or a beast's hide)",
+ "fabrics": {
+  "main": {
+   "pattern": "fabrics/leather",
+   "palette": "leather"
+  }
+ },
+ "use": [
+  {
+   "use": "clothes/components/trousers",
+   "pass": true
+  }
+ ],
+ "waistband": true,
+ "params": {
+  "legs": "tapered",
+  "length": "knee",
+  "waistband": 0.02
+ }
 }

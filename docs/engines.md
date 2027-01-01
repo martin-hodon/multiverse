@@ -552,7 +552,7 @@ gothic joints are 8 to a 6.5m course and parquet tones repeat every 16 x 4
 boards. Crops (cut-outs), fruit dots (3D), wood grain (moving doors),
 marble veining (smooth), the snow cover and the orientation shading stay
 per pixel. `?textures=0` evaluates everything per pixel again, to compare.
-`textures.html` shows the tiles; `build/textures.py` saves them as PNG
+`textures.html` shows the tiles; `code/build/textures.py` saves them as PNG
 files into `texture/` for inspection -- the game never loads those files.
 
 **Parallax** (2026-09-14). Each tile's alpha holds the pattern's relief
@@ -642,6 +642,12 @@ Every SDF shader (banner, instanced, composite and its passes) writes its pixel 
 the plain-perspective shortcut -- a mirror's camera (three's Reflector) tilts its near plane onto the
 glass, and only the full matrix puts the figures at the same depths as the meshes around them; a point
 before the (tilted) near plane returns -1 and is discarded (behind the glass, or too close).
+
+## Depth reversed (depth.js, 2026-12-30)
+
+Every page's renderer runs a reversed 32-bit float depth buffer (`DEPTH`): the precision that a float has near 0 falls on the far
+distance, so two surfaces a centimetre apart no longer flicker across a square. `?depth=plain` goes back, to compare.
+Surfaces that truly share a plane still flicker at any precision: `test/coplanarcheck.mjs` finds those.
 
 ## What a frame walks (and why it used to walk it five times)
 
@@ -1709,7 +1715,7 @@ objects that differed only in a texture or a shape: 159 materials among 249 obje
   Now, with the renderer known (`setTileLayers(n, renderer)`), the texture is made with no data (`source.dataReady =
   false`; `renderer.initTexture` makes it on the GPU), each layer is written in as it is drawn (`queue.writeTexture`,
   through one scratch layer), a growth (32 layers) copies the layers GPU to GPU (`copyTextureToTexture`), and the
-  mipmaps are made once a batch, in a microtask after the job that drew the layers. While build/pregen.py records,
+  mipmaps are made once a batch, in a microtask after the job that drew the layers. While code/build/pregen.py records,
   or without a renderer, the CPU copy as before. The picture is the same to within resampling (narrow tiles stretched to the square
   layer and back: mean difference 1.4 of 765 in the market view). Pregen keys are untouched (they hash geometry and
   tiles, not materials).
@@ -2095,9 +2101,18 @@ turn: 25.4 s -> 11.9 s; the dog's eight 8.9 -> 4.7 s, the cat's 9.4 -> 3.7 s; th
 being built -- each a full build before. IndexedDB: a shape is about 0.2 MB (the horse's), a dressed body 2.6 MB.
 
 **The field in WebAssembly (2026-11-25).** `sculpt.js` `field`'s `dist` and `at`, and each primitive's own distance,
-run in Rust (`wasm/src/sdf.rs`), loaded by `wasmcore.js`, to the same bits as the JS. Shape builds take ~38 % less time,
+run in Rust (`code/rust/src/sdf.rs`), loaded by `wasmcore.js`, to the same bits as the JS. Shape builds take ~38 % less time,
 dresses ~33 % less; in a load the creatures are dressed ~4 s sooner. The PNG tiles and the faces' hollows run there
 too. See docs/wasm.md, which also has the CPU profile that ranked them.
+
+**Only the neighbours asked (2026-12-29).** A shape blends with those beside it alone -- about four of a cow's sixty matter at
+a point --, yet each sample tested every one. `sdf.rs` cuts space into blocks, sixteen to the body's longest side, and
+keeps for each a list of the shapes that can matter anywhere in it (`Field::listed`); the field takes a third to a half less
+time. So a cow's trunk made of many shapes costs little: taking seven of them out saved 3 %. The lists are exact, not a guess: `Prim::bounds` says the
+least and the most a shape's distance can be within the block (no fixed steepness would do: near the middle of a long ellipsoid
+its distance swings from the short radius to the long). Making a list may let the module's memory GROW in the middle of a call,
+and a view of it taken before the call is void after: `wasmcore.js held()` asks for it anew on either side -- until it did, a
+few looks in a thousand had a point without colour. `hyp3` is a plain square root now, in both the JS and the Rust.
 
 **Faster shapes, baked shapes -- and why the cat's mesh is not warped into the smilodon (2026-11-08).** Where a shape's
 time went (Node, the original code): the cat 1.4 s = surface nets 0.56 (the field sampled) + the first simplify 0.41 +
@@ -2121,8 +2136,8 @@ the lion 6.3 -> 2.9, the tiger 5.8 -> 2.6, the horse 2.0 -> 0.8, the zebra 1.4 -
 Still the biggest: the walrus and the crab (14-15 million grid points, asymmetric): 7 s, of it 2.5 s sampling and
 1.7 s the garbage collector freeing the 56 MB sample and index grids.
 
-*Baked shapes.* `python3 build/pregen.py --bodies` (pregen.html part "bodies") builds every look's shape once
-(species.js `allLooks`: the catalogue, coats, variants, young, the fish) and writes pregen/shapes/: one gzipped binary a
+*Baked shapes.* `python3 code/build/pregen.py --bodies` (pregen.html part "bodies") builds every look's shape once
+(species.js `allLooks`: the catalogue, coats, variants, young, the fish) and writes local/pregen/shapes/: one gzipped binary a
 shape (bodies.js `packShape`: the arrays to the bit; 199 shapes for 452 looks, 25 MB, 30-380 kB each; 108 s, the
 browser at 1.1 GB) and index.json with the mesher's hash. A shape not in
 IndexedDB is fetched from there before it is built; an index made by other mesher code is ignored whole, a key not in
@@ -2149,6 +2164,58 @@ Sharing samples per prim across species does not work either (the grids, cells a
 looks of one definition with the same field, already is (shapeSpec, above).
 
 
+### Faster shapes again, one shader for every skeleton, and the picture that stood still (2026-12-29)
+
+- **The mesher** takes ~60 % less time: 72 animals (every tenth species) 116 s of CPU -> 46 s, the cow 1.7 -> 0.75 s, the
+  snail 17.7 -> 4.7 s, at the same mean error against the field (0.088 -> 0.086 of a cell). `sculpt.js sampleLayers` samples
+  coarse to fine (16, 8, 4, 2, 1 cells; a block farther from the surface than `REACH` times its own size is not refined) and
+  `surfaceNets` walks only the stretches of rows that hold a sample inside; `simplify.js` (out of sculpt.js) keeps its edges in
+  a bucket queue and measures one again only when it comes up; `sharp.js crossing` finds a fin's or a horn's foot by false
+  position, not bisection.
+- **Fewer shapes** (tools/creaturegen/slim): what the others cover is gone, markings that lay under the skin are paint on it.
+- **The picture stood still** a second after an animal opened in the asset viewer: its quick look's geometries were disposed
+  while its mesh had already been given the whole body's -- three's dispose listener (r185, `Geometries.initGeometry`) then
+  destroys the buffers of the geometry the mesh has NOW, and WebGPU refuses every frame after. The whole body gets meshes of
+  its own (bodies.js `rec.geos`, `letGo`). Rule: dispose a mesh's geometry before it is given another, never after.
+- **17 s of a standing picture** the first time an animal was seen (a Radeon): three writes a skeleton's bone count into the
+  shader, and the species have some 60 counts -- 60 shaders to compile. Every near body's skeleton now has room for the same
+  256 bones (`skeletonFor`): one shader. (That one still compiles for as long, once a machine: the driver keeps it.)
+
+### A grid no finer than the mesh, a face that does not starve the body, the skin alone (2026-12-29)
+
+- **The grid** (`mesh.cell`; code/tools/creaturegen/slim/cells.mjs): many bodies were netted with 10-30 triangles for each one their
+  budget keeps. The tool nets every such animal on coarser grids, measures each finished near mesh against the field itself and
+  names the coarsest that lies as near (or within .05 % of the body's size on the mean, .16 % for one point in a hundred, .5 % in
+  a thousand); `--write` puts it into the asset -- no coarser than 1.65 times, than the finest painted mark or carved nostril
+  allows (1.5 cells to its half width), nor than any of its variants stands. 136 species; those take 30-40 % less time.
+- **The focus** (`mesh.focus`, a face kept finer) limited its edges' length whatever the budget, and could take nearly all of it:
+  the siamang's and the gibbon's legs were one skirt, the tarsier a handful of planes. bodymesh.js `focusEdges` lengthens that
+  limit where it alone would take more than half the triangles.
+- **The skin alone** (sculpt.js `skinOf`): closed pieces of the net nobody sees -- hollows inside (the giant tortoise's sealed
+  shell: 11 % of its net), specks beside a claw's tip -- are left out before the simplification.
+- **What hangs loose** (code/tools/creaturegen/slim/loose.mjs) names every closed piece apart from the body, and how far. It found the
+  raccoon's and the coati's hind legs ending short of the body, 14 birds' folded wing tips standing off the wing, the termite in
+  two halves, the chameleon's feet, the warthog's wart. What it still names hangs by a detail drawn as itself (a tassel on its
+  thin stem, a claw on a fin). Both tools read the field as the mesher does (`jobRoom`: the seated shapes seated) -- measured on
+  the bare shapes, a leopard's belly spots seemed to hang in the air.
+
+### Swept, then in order (2026-12-29)
+
+simplify.js took a quarter of a body's time: in its queue each collapse cost ten measurings, of edges whose neighbour had
+just moved. A net more than four times its budget is now first swept face by face (`sweep`): an edge among the cheapest 40 %
+is joined where it is met, each vertex once a sweep, and the net renumbered; only the last of the way goes through the queue.
+Twelve bodies' own calls: 2435 -> 1126 ms; all of a body's build: 8 % less, the finely netted most (the dung beetle 7.1 -> 5.0 s).
+The dense surface lies from the finished mesh as before, +.8 % on the mean, +1.8 % for one point in a thousand (thousandths of a cell).
+
+### What stands apart (2026-12-29)
+
+A dung beetle's ball was netted on the grid its feet need: 696,000 triangles for a sphere. A shape that touches the body and does
+not blend into it may say `apart: "ball"`, and the mesh how it is made: `mesh.apart: { ball: { coarser: 6, tris: [2600, 700] } }`,
+a grid so many times coarser than the body's and a budget of its own (bodymesh.js `piecesOf`). Each piece is netted, thinned and
+settled by itself; then they are one mesh, painted and skinned from the whole field. A body without it is the same to the bit.
+Dung beetle, snail and hermit crab, the three slowest: 5.0, 5.5 and 4.6 s -> .7, 1.5 and .8. A painted shell wants a budget
+that carries its bands (the snail's: 7600 of 12000), not only its shape.
+
 ### A herd at a distance: the very far mesh and the hidden speck (2026-11-22)
 
 After the pregen re-run a medieval world (seed 7) drew 211 sculpted bodies from 40 m outside the crowd -- 971,000 of
@@ -2159,8 +2226,8 @@ three's per-object state and bone upload) and 4.7 ms of GPU; their bone writes 1
 
 **The very far mesh** (bodyfar.js `withVeryFar`, `VFAR` `{ share: .35, min: 500, max: 1800, cells: 48, anchor: 400 }`):
 a third geometry made from the DRESSED far mesh where the dress is made (bodyworker.js, and bodies.js's no-worker
-fallback), so the baked shapes and their hash (bodymesh.js, sculpt.js, sharp.js) are untouched and nothing in pregen/
-changes. The body's own surface is simplified again (sculpt.js `simplify`, to 35 % of the far mesh's surface, 500..1800
+fallback), so the baked shapes and their hash (bodymesh.js, sculpt.js, simplify.js, sharp.js) are untouched and nothing in pregen/
+changes. The body's own surface is simplified again (simplify.js `simplify`, to 35 % of the far mesh's surface, 500..1800
 triangles) with its colour boundaries held (`paintAnchors`, as bodymesh.js holds them: a vertex whose paint steps from
 its neighbour's is anchored, `anchor` times the step times the mean squared edge) and its normals made again from the
 coarser surface (copying the far mesh's made it look faceted); each vertex kept takes the paint and skin of the one it
@@ -2599,7 +2666,7 @@ the rings and rim samples).
   The normals are the surface's own. Colour is `color` fading to `tip` from `tipAt`. `bone2` and `blend` pass the skin
   to a second bone along it (a talon riding the toe and the claw).
   Used for tusks (boar, walrus, elephant), the horns of the ox, cow, oryx, impala, chamois, rhinoceros and
-  carnotaurus (tools/creaturegen/sharp/horns.py: the field horn and its thin detail tip merged into one centreline), and the crane's and crowned crane's bills: the upper mandible `flat` 1 with a
+  carnotaurus (code/tools/creaturegen/sharp/horns.py: the field horn and its thin detail tip merged into one centreline), and the crane's and crowned crane's bills: the upper mandible `flat` 1 with a
   keel, the lower `flat` 1 the other way up, meeting along the commissure. The second pass (same folder: claws.py,
   teeth.py, spikes.py, antlers.py, bills.py) made every remaining pointed part one: the claws, talons and nails of
   mammals, birds, reptiles and dinosaurs (a theropod's hand a field finger plus a hooked claw; the hoof-nails of
@@ -2671,9 +2738,9 @@ the rings and rim samples).
   pass 2: the humpback's were 10 cm ahead of them, the rim ran back along the stock into a concave corner and the sheet
   folded there -- `fluke_sheet_blade(root_x="le")`), and the stock tube ends where it is down to the flukes' swollen
   depth (the orca's ran on past it and its flanks stood above the thin sheet as a rounded lip). The humpback's knobbed flipper edge and serrated fluke
-  edge are in the outline itself. The cetacean helpers are in tools/creaturegen/sc/sea3/gen/cetlib.py (`fin_sheet`,
+  edge are in the outline itself. The cetacean helpers are in code/tools/creaturegen/sc/sea3/gen/cetlib.py (`fin_sheet`,
   `dorsal_sheet`, `flipper_sheet`, `fluke_sheet2`, `fluke_sheet_blade`). Also (2026-11-08) for antler PALMS and for PLATES and CRESTS:
-  the reindeer's crown, bez palm and shovel (tools/creaturegen/sharp/caribou.py: each a sheet in its own plane, rooted
+  the reindeer's crown, bez palm and shovel (code/tools/creaturegen/sharp/caribou.py: each a sheet in its own plane, rooted
   along the beam or the tine it spreads from -- that horn flattened there by a per-point aspect with `up` the plane's
   normal, so the two are flush -- `swell` as thick as it at the root, `slope` ~1.2-1.6 so the middle is a flat slab and
   the thickness has no medial-axis crease; each tine a horn in the plane rooted inside the sheet behind its base on the
@@ -2690,7 +2757,7 @@ the rings and rim samples).
   2026-11-08 it passed vertex by vertex by the share itself, and the spokes that just caught the body and those that just
   missed it painted a ragged collar of blotches up the ox's horn. A gum round the boar's tusk, the elephant's lip round its tusks, a boss at
   the base of the ox's, cow's, oryx's, impala's, chamois's, rhinoceros's and carnotaurus's horns
-  (tools/creaturegen/sharp/fair_bases.py; it also re-placed the boar's tusk, its root deep in the jaw, out from under the
+  (code/tools/creaturegen/sharp/fair_bases.py; it also re-placed the boar's tusk, its root deep in the jaw, out from under the
   upper lip and standing clear of the snout).
 - Both take `pat`. A detail with a pattern and no frame of its own is painted in the frame of the nearest field shape
   with the same pattern, so a sheet's spots are the size of the body's. A `membrane`'s pattern name is now resolved
@@ -2717,7 +2784,7 @@ keep it): past a few metres a whisker is a tenth of a pixel across and would onl
 - Strands are details, so they never enter the field. bodies.js keys a shape on the field alone, so the coats and
   variants of a species still share one mesh (the fox's arctic and fennec looks, the cat's eight coats). A young or
   scaled look scales them (`bury` is among the overlay's lengths).
-- Authored per species by tools/creaturegen/sharp/whiskers.py, one table with the audit. It finds `at` by a ray from a
+- Authored per species by code/tools/creaturegen/sharp/whiskers.py, one table with the audit. It finds `at` by a ray from a
   seed inside the head along `dir` to the skin (wprobe.mjs), and `normal` from the field's gradient there. Its
   `--check` reports every strand's buried root and skin point against the field. Felids get white or ivory whiskers,
   four rows fanned out of the pad with the back ones longest, plus a brow tuft of three. Canids, rodents, mustelids,
@@ -2749,7 +2816,7 @@ keep it): past a few metres a whisker is a tenth of a pixel across and would onl
   the length where each bone takes over, put on the rest curve's bends) and `spread` (each hand-off widened to that
   share of the gap to its nearer neighbour, so the turn is shared out along the neck). `bones` may start with "body",
   so the root is handed from the body to the neck and not torn off it. Nothing moves at rest.
-  tools/creaturegen/sweep/flynecks.py sets these and the parts' `flyRot` together for the swan, goose, crane, stork,
+  code/tools/creaturegen/sweep/flynecks.py sets these and the parts' `flyRot` together for the swan, goose, crane, stork,
   flamingo (given a third neck bone, `neck3`), ibis and spoonbill. The values were searched with the flight centreline
   skinned through skeleton.js's flight pose: its stretches run from -6 degrees at the root to +2 at the head, a slight
   sag. The heron flies with its neck folded and was left alone.
@@ -2765,7 +2832,7 @@ keep it): past a few metres a whisker is a tenth of a pixel across and would onl
   length and "round" is measured from `v` carried along without twisting, so a curled tail keeps its rings square.
 - SHARING. Its shape lengths (`knots`, `cut`, `shrink`, `bandEdge`) are in bodymesh.js LEN and `bands` is in PAINT. So
   coats and variants still share one shape. `mirrorOf` compares sweeps too, so a body stays half-meshed.
-- AUTHORING. tools/creaturegen/sweep/necks.py merges a bird's neckA/neckB/neckC tubes into one sweep. It divides the
+- AUTHORING. code/tools/creaturegen/sweep/necks.py merges a bird's neckA/neckB/neckC tubes into one sweep. It divides the
   radii by the square root of the aspect (1.1) to keep the area. tails.py joins a mammal's tail cones or tube into one
   sweep: the commonest colour becomes its colour and the others become `bands`. Both append a note to `_about`.
 - COST, measured (node, one build): the swan built in 769 to 827 ms before and 790 after; the cat in 2.1 to 2.5 s
@@ -2886,7 +2953,7 @@ Then, the same day:
   Each is a redesign of its own; none is done. (The browser process itself read 100 MB more in every run this
   afternoon than this morning, both arms of the A/B alike: compare runs from one session only.)
 - **Baked textures let go once on the GPU, and two body workers (2026-11-25):** gpuonly.js -- a texture marked
-  `gpuOnly` (the plants' spray atlases and barks, plants/bake.js; the meadow flowers' atlas, plants/flowers.js) has its
+  `gpuOnly` (the plants' spray atlases and barks, code/js/plants/bake.js; the meadow flowers' atlas, code/js/plants/flowers.js) has its
   pixel array emptied once three has made it on the GPU (three's Textures.updateTexture returns early for a texture
   made and not changed since, and nothing else reads `image.data`; width and height are kept). With the bodies' paint
   (index.html runs both every 10 s) ~60 MB let go; the renderer settles ~70 MB lower (1229 -> ~1160 MB). And the body
@@ -2949,11 +3016,11 @@ and the GPU's GTT+VRAM growth sampled together, one load at a time under a 2.9 G
   CPU, each a 2 x 2 mean in linear light (a compressed texture cannot be drawn into). 40.4 dB on a layer, a street
   view 45 dB against RGBA; ~36 ms a layer in two module workers that close 3 s after their last layer. A layer's own
   pixels (a pregen tile decoded, a worker's) are handed to the worker, not copied.
-- **The load's garbage** (all output-identical, checked against the old code): arch/finish.js `groundBelow` and
-  `cutByInteriors` (no array per triangle or plane), arch/solid.js `heightOver`/`upFacing`, architecture.js floor and
+- **The load's garbage** (all output-identical, checked against the old code): code/js/arch/finish.js `groundBelow` and
+  `cutByInteriors` (no array per triangle or plane), code/js/arch/solid.js `heightOver`/`upFacing`, architecture.js floor and
   wall tests (index loops) -- every finish fingerprinted before and after (217 identical, finishPieces 189 -> 106 s
-  over them); plants/mesh.js `woodMesh` COUNTS a pass's triangles (its rings and sides fix them) and builds only the
-  pass that fits -- a big tree built up to nine (1980 cases identical, 6.5x faster); plants/bake.js `bakeBark` on three
+  over them); code/js/plants/mesh.js `woodMesh` COUNTS a pass's triangles (its rings and sides fix them) and builds only the
+  pass that fits -- a big tree built up to nine (1980 cases identical, 6.5x faster); code/js/plants/bake.js `bakeBark` on three
   numbers, not arrays (220 barks identical); batchpool.js gives three each shape's bounds before `addGeometry` (it
   walked the pool's arrays for them, a boxed number a coordinate: ~200 MB of garbage in the 15 s after ready). All
   allocation to ready+15 s: 15.7 -> 9.7 GB.
@@ -2973,7 +3040,7 @@ and the GPU's GTT+VRAM growth sampled together, one load at a time under a 2.9 G
   depth is 16 bits, not 32 (`UnsignedShortType`: the light's ~500 m range in 8 mm steps against a ~30 cm bias; a
   same-view shot against 32 bits differs only where the wind moved the leaves): 26 MB more.
 
-- **The plants' spray atlases as BC3** (plants/bake.js `SPRAY_BC`, bc1.js `bc3Levels`, `?spraybc=0` RGBA as before): a
+- **The plants' spray atlases as BC3** (code/js/plants/bake.js `SPRAY_BC`, bc1.js `bc3Levels`, `?spraybc=0` RGBA as before): a
   town's ~17 atlases (1280 x 512 RGBA with mipmaps) 50-57 -> 12-14 MB. BC3 keeps the leaves' alpha (eight steps
   between a block's two ends: 43 dB on a test atlas); the levels are made in a worker and the texture is blank --
   leaves not drawn -- for the ~0.1 s till they come back. bcpool.js is now the one pair of block-compression workers,
@@ -2985,10 +3052,10 @@ and the GPU's GTT+VRAM growth sampled together, one load at a time under a 2.9 G
   snorm8 x 4 (the shaders read `attribute("normal", "vec3")` either way; nothing on the CPU reads a merged normal):
   vertex buffers 140 -> 127 MB in the medieval town, a same-view shot alike.
 - **Freed at once** (gpuonly.js `drop`): merge.js's own concat arrays once uploaded, a `gpuOnly` texture's pixels --
-  not at the next full gc. The flower atlas lets its 8 MB canvas go once read (plants/flowers.js; nothing showed it).
+  not at the next full gc. The flower atlas lets its 8 MB canvas go once read (code/js/plants/flowers.js; nothing showed it).
 - **Less garbage in the build** (all output-identical, compared byte for byte over every finish, item, face and
-  plant): arch/finish.js grows its groups in Float32Arrays (they were JS arrays of doubles, copied as they grew) and
-  works out `mixed` -- the checks' report -- only when asked (`mix: false` from architecture.js); plants/mesh.js `Geo`
+  plant): code/js/arch/finish.js grows its groups in Float32Arrays (they were JS arrays of doubles, copied as they grew) and
+  works out `mixed` -- the checks' report -- only when asked (`mix: false` from architecture.js); code/js/plants/mesh.js `Geo`
   the same (positions and normals 64-bit: smoothNormals reads them); face.js fills its membrane's free nodes in place
   (two new arrays a node a sweep, 120 sweeps); items.js loft works out each station row once. finishPieces 9 % faster.
   What a load allocates in all (Chromium's sampling profiler, collected objects included): ~7.4 GB, the
@@ -3002,13 +3069,13 @@ and the GPU's GTT+VRAM growth sampled together, one load at a time under a 2.9 G
   the finish's and the plant meshes' outgrown and copied-out buffers, the spray bleed's ring values, a decoded PNG
   once on its canvas, a face's painted and indexed arrays once copied into the heads' pool (not the shape's kept
   smoothing) -- ~150 MB that waited on the full collection.
-- **A car built once per paint** (arch/assemble.js `itemSplitOf`): each car of the traffic was built afresh, ~170 ms
+- **A car built once per paint** (code/js/arch/assemble.js `itemSplitOf`): each car of the traffic was built afresh, ~170 ms
   and ~20 MB of garbage, and kept its own arrays all game -- but a car's seed changes only the paint it draws (car,
   saloon, taxi, van: one geometry over every seed). The item's own picks are drawn from the seed there and the build
   kept by path, params and paint; the copies share its arrays, each with its own pivots.
 - **What stays after the load, slimmer** (Chromium's sampling profile of the live heap after a gc): a plant variant
   kept its whole skeleton once meshed -- branches, cards, twigs, ~45 MB in a medieval town -- read after for its height
-  alone (plants/render.js: a stub of the height and the trunk's line, grove.html's); a person wearing a necklace kept
+  alone (code/js/plants/render.js: a stub of the height and the trunk's line, grove.html's); a person wearing a necklace kept
   the neck's fit, 48 meridians sampled down the neck, ~0.3 MB each, though jewels.js reads its key each frame and its
   surface once (people.js `keptFit`: the key, the surface made again when asked, into one slot -- the same numbers);
   the pregen wall fields' cells share their interval lists (index.html after loadPregen: the cells along a wall hold
@@ -3016,7 +3083,7 @@ and the GPU's GTT+VRAM growth sampled together, one load at a time under a 2.9 G
 - **While playing** (two minutes walked round the town after the load: the page's major-collection garbage sampled,
   Chromium's `includeObjectsCollectedByMajorGC`): 295 MB in medieval, then 145. The sim's tracks kept each tick's
   snapshot arrays as prev and cur, long enough to be promoted (index.html `tracksSnap`: copied into the track's own two
-  buffers now, 115 MB); the plant field's update ranges and stats were made anew each frame (plants/render.js: kept);
+  buffers now, 115 MB); the plant field's update ranges and stats were made anew each frame (code/js/plants/render.js: kept);
   every buffer three uploads when a building, a face, a body is first drawn left its staging ArrayBuffer to the next full
   collection (gpuonly.js uploadsByWrite: `transfer(0)` once written). What is left is three's own (its bind groups'
   update, ~46 MB). Live growth over the walk is ~28 MB: no leak.
@@ -3035,7 +3102,7 @@ and the GPU's GTT+VRAM growth sampled together, one load at a time under a 2.9 G
   big enough at once (they were built again eight and three times). The browser flag
   `--enable-dawn-features=disable_resource_suballocation` gave ~120 MB less GPU memory in a medieval walk -- a launcher's
   business, not the page's. Play peaks now: medieval 2.22, modern 2.26, roman 2.22, industrial 2.27 GB.
-- **Placed vertices shared** (arch/solid.js `index`, arch/finish.js `coverIndex`): each made three new arrays a
+- **Placed vertices shared** (code/js/arch/solid.js `index`, code/js/arch/finish.js `coverIndex`): each made three new arrays a
   triangle, a vertex placed again for every triangle round it, and the indexes live through a building's fit -- so
   their garbage reached the old generation. Now each copy's vertices are placed once and shared (read only). Garbage
   dying in major GCs over an industrial load 573 -> 422 MB; pregen re-run, buildings and wall fields byte-identical.
@@ -3060,23 +3127,23 @@ and the GPU's GTT+VRAM growth sampled together, one load at a time under a 2.9 G
   casts a ray at a merged mesh (wallOuter asks a building before it is merged; cursornav is the viewers'). Once both
   are on the GPU they go: the sweep frees 89 MB in a modern town (was 41), 55 in a medieval; live after gc ~500 ->
   ~455 MB. The geometry view skips them (`userData.gpuOnly`); `?keeppos` keeps them. Same picture, shot A/B.
-- **The plants' far draws' arrays let go too** (plants/render.js makeDraw `own`, gpuonly.js `gpuOnlyAttr`): a far
+- **The plants' far draws' arrays let go too** (code/js/plants/render.js makeDraw `own`, gpuonly.js `gpuOnlyAttr`): a far
   level's arrays are joined from its variants' meshes for that draw alone (and a near one's wind with its variant), so
   once three has them on the GPU they go; the variants' own meshes stay for a rebuild (`unmarkAttrs` on the old
   draws). ~6 MB at the start, more as the far levels come into view. `?keepplants` keeps them.
 - **2D canvases on the CPU** (`willReadFrequently: true`, 2026-12-02): Chromium draws a plain 2D canvas on the GPU,
   and that canvas's memory -- system RAM here, the GTT -- goes back only when V8 collects the canvas. A town's load
   makes ~320 canvases (sprays, flower atlas, barks); at its end ~110 MB of them were dead and uncollected. The live
-  WebGPU allocations of a modern town are ~295 MB against ~520 MB of GTT growth; plants/bake.js, plants/flowers.js
+  WebGPU allocations of a modern town are ~295 MB against ~520 MB of GTT growth; code/js/plants/bake.js, code/js/plants/flowers.js
   and driving.js now ask for CPU canvases: GTT settled ~520 -> ~475 MB, and the flora step 4.6 -> 3.5 s. Forcing
   every canvas (a getContext shim) gained nothing more. The hashed files' (patterns.js, fabric.js, greek*, glass/
   stain.js, butterflies.js) are left as they are: their canvases run on a cache miss, and an edit retires pregen/.
-- **Load garbage, more of it** (a profile of what dies only in a full GC, mem4 `MAJ=1`): arch/finish.js `coverIndex`
+- **Load garbage, more of it** (a profile of what dies only in a full GC, mem4 `MAJ=1`): code/js/arch/finish.js `coverIndex`
   keeps a copy's placed points in one Float64Array and a triangle's normal and corners as its own numbers (~45 MB
   of a modern load's arrays; 217 finishes compared byte for byte, 13% faster; pregen re-run); index.html `inSites`
   tests a site's rectangles without making them (~17 MB: the wanderers' routes ask it every 2 m); creatures.js
   `resolveDeep` makes one array, not a map's and a filter's.
-- **Every plant shape on the GPU alone** (plants/render.js `gpuOnly`, called by index.html after its one `build`): the
+- **Every plant shape on the GPU alone** (code/js/plants/render.js `gpuOnly`, called by index.html after its one `build`): the
   near draws' arrays, the far cards' pulled buffers and the variants' own meshes go once three has them up -- ~25 MB
   of a town's live heap (the gpu-only sweep 29 -> 53 MB in a medieval town). A later build that outgrows a kind's
   capacity meshes its variants again from the same seeds (`regeo`; tried: 400 more ash, 86 -> 886, no error). The

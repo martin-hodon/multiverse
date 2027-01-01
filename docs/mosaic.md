@@ -2,17 +2,17 @@
 
 Tesserae as a technique over any drawing: a pattern layer `{ kind: "mosaic", layers: [what's drawn], ... }`. The layers are any layers
 of the pattern language: shapes, an ornament's knot, a Greek painting. No data but the layer. The family is
-`assets/patterns/mosaic.json`, written by `tools/mosaicgen.py` (edit the generator, not the JSON); finishes place it like any
+`assets/patterns/mosaic.json`, written by `code/tools/mosaicgen.py` (edit the generator, not the JSON); finishes place it like any
 other pattern (`"pattern": "mosaic/bw meander"`).
 
 | file | what it does |
 |---|---|
 | `mosaic.js` | registers the layer kind; `renderMosaic` keeps the last 8 layings; `measures(L)` the last numbers for a layer |
-| `medieval.js` | the layer `{ kind: "figure", h, figure, at, seed }`: a medieval figure (`medieval/figure.js`) in flat colours, its faint strokes left out, for a drawing laid over; and `{ kind: "story", scene or person, seed, frame, dye, ground, ink, line, stone, wear, within, float }`: a scene of the canon the same way, an ink line round each piece |
-| `mosaic/floor.js` | what a seed makes of a `plan`: Roman floors, Byzantine walls, geometric fields, border strips; the layer `{ kind: "polys", items, within }` they draw with |
-| `mosaic/source.js` | the drawing at twice the tile's texels, read as a map: each texel's stone, regions of one stone, how far from a region's edge |
-| `mosaic/lay.js` | every texel to one stone, in the order a mosaicist sets them; then the joints |
-| `mosaic/paint.js` | each stone's colour, lifted for what the joints take away; the texels boxed down to the tile |
+| `medieval.js` | the layer `{ kind: "figure", h, figure, at, seed }`: a medieval figure (`code/js/patterns/medieval/figure.js`) in flat colours, its faint strokes left out, for a drawing laid over; and `{ kind: "story", scene or person, seed, frame, dye, ground, ink, line, stone, wear, within, float }`: a scene of the canon the same way, an ink line round each piece |
+| `code/js/patterns/mosaic/floor.js` | what a seed makes of a `plan`: Roman floors, Byzantine walls, geometric fields, border strips; the layer `{ kind: "polys", items, within }` they draw with |
+| `code/js/patterns/mosaic/source.js` | the drawing at twice the tile's texels, read as a map: each texel's stone, regions of one stone, how far from a region's edge |
+| `code/js/patterns/mosaic/lay.js` | every texel to one stone, in the order a mosaicist sets them; then the joints |
+| `code/js/patterns/mosaic/paint.js` | each stone's colour, lifted for what the joints take away; the texels boxed down to the tile |
 | `mosaic_lab.html` | a sheet: `?name=a,b&cell=&crop=&cx=&cy=&res=&palette=`; `window.__metrics` holds the numbers below |
 
 ## The laying
@@ -44,7 +44,7 @@ Its colour is never a mean of what's under it, which would turn lines to mud: a 
 | `dust`, `thin`, `thread`, `scrap` | a region smaller than (this × a stone) squared goes to its neighbour; a line is thinner than this many stones' radius (runs under two stones' area aren't lines); a line stone's half width; see above |
 | `seed` | the draw |
 
-The drawing's colours must be the palette's: a painting comes in through the Greek technique `mosaic` (`greek/paint.js`), whose
+The drawing's colours must be the palette's: a painting comes in through the Greek technique `mosaic` (`code/js/patterns/greek/paint.js`), whose
 flat colours are `opus-stone`'s and whose lines are a stone wide. It takes a `box` in metres, and stands where the layer says.
 
 ## Rules for anyone adding to it
@@ -56,14 +56,14 @@ flat colours are `opus-stone`'s and whose lines are a stone wide. It takes a `bo
 - A big tile (over half a million texels) draws them at 1.5 times, not twice: that's what holds it to a second. A mortar texel then weighs .75 of what it does at twice, in the paint and so in `grout`; the lab reduces the drawing to the tile's texels before it compares.
 - Gates in the lab, read off `__metrics`: `seam` under 1.3, `moire` under 1.5, `drift` under 8 (up to 12 where `mix` or `gleam` means it,
   gold), `pitchPx` at least 3 (its smallest, `fine` counted), `grout` under .3. Drawn twice it must give the same `hash`, and the worker's tile is the same code.
-- A tile costs 200 ms to 1 s (the whole laying is a few passes over the map, each kept to a flat loop) (24 kinds of mosaic at most in a world, and `build/pregen.py` keeps them). Don't add a
+- A tile costs 200 ms to 1 s (the whole laying is a few passes over the map, each kept to a flat loop) (24 kinds of mosaic at most in a world, and `code/build/pregen.py` keeps them). Don't add a
   big region's worth of `flow` lightly: that's what costs the most.
 - Domus has its `paving`, a part of its own, because a `court` has no floor to carry a rule. Its generator entry matches, but
-  don't re-run `tools/archgen/dwellings.py` to apply it: that overwrites hand-edited finishes.
+  don't re-run `code/tools/archgen/dwellings.py` to apply it: that overwrites hand-edited finishes.
 
 ## A floor from its seed
 
-A layer's `plan` becomes its drawing before any stone is laid (`planned` in `mosaic/floor.js`). Who's in the picture comes from the canon shared with glass (`docs/story.md`). The stones know nothing of it.
+A layer's `plan` becomes its drawing before any stone is laid (`planned` in `code/js/patterns/mosaic/floor.js`). Who's in the picture comes from the canon shared with glass (`docs/story.md`). The stones know nothing of it.
 
 | plan | subject | what the seed decides |
 |---|---|---|

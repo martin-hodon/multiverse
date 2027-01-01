@@ -84,7 +84,7 @@ of which ~210 ever went into the tile array. pregen_tiles.js now stands in for `
 before loadPregen; not while the generator records): while loadPregen runs it answers that it has every tile, so none
 is fetched there; then `fill(keys)` fetches the PNG files of the tiles the buildings name (~85 KB each) and keeps the
 bytes, and `get` decodes one synchronously (fflate's `unzlibSync` and the PNG filters; 8-bit RGBA, not interlaced, as
-build/pregen.py writes them -- checked byte for byte against PIL) the first time a finish asks for it. A tile of the
+code/build/pregen.py writes them -- checked byte for byte against PIL) the first time a finish asks for it. A tile of the
 array's own size (512 square, not `across`) is decoded straight into the layer's form, bottom row first, with no canvas
 (`pixels`; archmat.js finishTile), and the inflate goes into one reused buffer of the known size -- fflate's own,
 grown by doubling, and the canvas round trip were 1.2 GB of a load's churn. The tile array
@@ -95,7 +95,7 @@ untouched: its source is hashed into every section, and an edit to it would reti
 
 The manifest checks each SECTION against the code that makes it (`pregen.js SECTIONS`): `tiles` (tiles and fabrics:
 pregen.js, patterns.js, expr.js, fabric.js, glyphs.js, murals.js), `maps` (the grown lands: terrain_lab.js), `buildings` (finished geometry and wall fields:
-architecture.js, arch/finish.js, arch/solid.js and the patterns), `faces` (heads.js, items.js, face.js, hair.js, thorns.js,
+architecture.js, code/js/arch/finish.js, code/js/arch/solid.js and the patterns), `faces` (heads.js, items.js, face.js, hair.js, thorns.js,
 jewelry.js, petals.js, defs.js, expr.js), `wings` (butterflies.js). An edit retires its own section only -- before, one
 code hash covered everything, and a line changed in architecture.js sent every start back to drawing every tile.
 The buildings' SHADERS live apart, in archmat.js (glass, the pattern materials, the finish tiles' material, moss and
@@ -104,17 +104,17 @@ in architecture.js, and every tweak to a look (the roofs' moss, the grain's gust
 
 ## How
 
-    python3 build/pregen.py                          # every landmark, every fabric, the loose items, the wings, a random lot of faces, the worlds -> pregen/
-    python3 build/pregen.py --resume                 # carry on a run that stopped, from the parts it had finished
-    python3 build/pregen.py --worlds-only --worlds 4 # only record worlds, into the cache as it is
-    python3 build/pregen.py --worlds-only --period modern   # that period's town on every land the cache keeps
-    python3 build/pregen.py --bodies                 # only bake the creatures' shapes -> pregen/shapes/ (docs/engines.md "Faster shapes, baked shapes")
+    python3 code/build/pregen.py                          # every landmark, every fabric, the loose items, the wings, a random lot of faces, the worlds -> pregen/
+    python3 code/build/pregen.py --resume                 # carry on a run that stopped, from the parts it had finished
+    python3 code/build/pregen.py --worlds-only --worlds 4 # only record worlds, into the cache as it is
+    python3 code/build/pregen.py --worlds-only --period modern   # that period's town on every land the cache keeps
+    python3 code/build/pregen.py --bodies                 # only bake the creatures' shapes -> local/pregen/shapes/ (docs/engines.md "Faster shapes, baked shapes")
     # (2026-11-22: the very far body mesh, bodyfar.js, is made from the dressed far mesh at run time -- it is not baked, and the shapes' hash does not cover it)
 
-It opens `pregen.html` headless (build/headless.py, shared with build/textures.py) ONE PART AT A TIME -- six
+It opens `pregen.html` headless (code/build/headless.py, shared with code/build/textures.py) ONE PART AT A TIME -- six
 landmarks, the towns' tiles, the items, the wings, the faces, the fabrics (`pregen.html?part=list` names them) --
 each in a browser of its own, which builds them through the game's own code with `pregen.js` RECORDING what was made,
-and writes it at once: tiles and fabric layers as PNG, finished geometry (`arch/finish.js` groups) and wall fields as
+and writes it at once: tiles and fabric layers as PNG, finished geometry (`code/js/arch/finish.js` groups) and wall fields as
 gzipped binaries, and its part of the manifest (`parts/<part>.json`), merged into `manifest.json` (which files each
 landmark needs) when all are done. It writes beside the old folder (`pregen.new/`) and swaps it in, so a failed run
 leaves the old cache alone. (Until 2026-10-23 one browser built the whole cache and held all of it until the end: on
@@ -123,7 +123,7 @@ this PC, with the rest of the desktop open, it was killed for want of memory.)
 MEMORY. Before each browser it checks the memory free (/proc/meminfo MemAvailable) against what such a browser needs
 (`NEED`: the peaks measured, with a margin), and if there is not enough it stops, saying so -- the parts finished
 are kept, and `--resume` carries on from them (`--worlds-only` for the worlds). Each part's line ends with the most
-its browser held (`browser peak`, sampled each second: build/headless.py `stats`).
+its browser held (`browser peak`, sampled each second: code/build/headless.py `stats`).
 
 The game (`index.html`) chooses its town, then `await loadPregen(townKeys)` fetches those landmarks' files and every
 fabric (a few hundred milliseconds) before anything is built; the builders look there first
@@ -135,15 +135,15 @@ Every entry is filed under a HASH of what made it: a tile under its pattern and 
 params and resolution; a building's geometry under its assembly's actual triangles and instances (whatever
 definitions and components produced them), its finish and the sizes of the finish's patterns; a wall field under the
 assembly and the cell; a fabric under its pattern. And the manifest records a hash of the code that makes them
-(`PREGEN_SOURCES`: pregen.js, architecture.js, arch/finish.js, arch/solid.js, patterns.js, expr.js, fabric.js) --
+(`PREGEN_SOURCES`: pregen.js, architecture.js, code/js/arch/finish.js, code/js/arch/solid.js, patterns.js, expr.js, fabric.js) --
 when the game can read those sources (the dev setup) it checks them, and if they changed it ignores the cache.
 
-So after editing a building, a finish, a pattern or that code, run `build/pregen.py` again. Until then the game builds
+So after editing a building, a finish, a pattern or that code, run `code/build/pregen.py` again. Until then the game builds
 what changed from scratch, exactly as it did before pregen/ existed, and says so in the console
 (`pregen/: made from scratch after all -- ...`). Without a pregen/ folder nothing changes at all.
 
-The folder is generated, not source (`.gitignore`). A distribution build (dist/bannerfield.html, one file) looks for
-`pregen/` beside itself when served over HTTP.
+The folder is generated, not source (`.gitignore`). A distribution build (local/dist/app/bannerfield.html, one file) looks for
+`local/pregen/` beside itself when served over HTTP.
 
 ## The statues' smoothing (2026-11-03)
 
@@ -154,12 +154,12 @@ many points, some thirty-six times the pairs), and `stoneFaceGeometry` did it ag
 works over the surface's own points once each (same position, normal and kind), each weighted by how many copies it
 stands for -- the same sums, to 1e-16 -- and a carved shape's smoothed normals are kept like a living face's. Ready
 at 36 s. Most of what is left is the cache being stale (pattern tiles 8 s, wall fields 5 s, faces 4 s: the sources
-it hashes changed since the last `build/pregen.py`).
+it hashes changed since the last `code/build/pregen.py`).
 
 ## Re-run, 2026-11-22
 
 Before: the manifest of 2026-11-02, tiles, buildings, faces and wings stale (the game ignored them: "made by other
-code"), pregen/shapes/ baked by other mesher code -- only the two worlds' maps were taken. `python3 build/pregen.py`
+code"), local/pregen/shapes/ baked by other mesher code -- only the two worlds' maps were taken. `python3 code/build/pregen.py`
 (full: the parts, the bodies, four worlds) ran in 734 s for the parts plus about 4 x 70 s for the worlds, browser peak
 3.7 GB (a world), 0 errors.
 
@@ -188,3 +188,7 @@ cost: with the shapes baked every creature is there from the start -- 166 bodies
 by its end, 169 skinned meshes and 750k triangles drawn against 60 and 303k (the scene 3.31M → 3.96M at the walk's
 start). Near the crowd the frames are the same or better (34 → 31 ms at 20 m, 28 → 27 at the crowd). In a recorded
 world: load mean 36 ms, walk 49, spin 27, nothing built.
+
+**A land the cache has not** (`?seed=` of a world it never recorded) is grown once and then kept in the browser (`mapgen.js`, on a shelf
+of `base/keep.js`, the latest 12; filed under its numbers and the source of `terrain_lab.js`; `?landstore=0`: not): the next visit to it
+starts some 5 s sooner.

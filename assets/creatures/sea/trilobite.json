@@ -1,527 +1,228 @@
 {
-  "name": "trilobite",
-  "_about": "TRILOBITE, CHEIRURUS-LIKE (2026-12-21, tools/creaturegen/rework/mesozoic/trilobite.py) -- EXTINCT: a cheirurid trilobite, a marine arthropod of the sea floor (trilobites ~521-252 million years ago, Cambrian to the end of the Permian; Cheirurus in the Ordovician to Devonian of Europe and North America). ~20 cm. The three lobes lengthwise (a raised AXIS between flat PLEURAL fields) and the three parts crosswise: a half-moon head shield (CEPHALON) with a bulbous glabella, crescent compound eyes and LONG GENAL SPINES sweeping back from its corners; a THORAX of eleven segments whose pleurae end in free spines; a small spiny tail shield (PYGIDIUM); short antennae; the six legs (on the cockroach's rig) short and tucked under the shell. It crawls. Brown; grey dark-ringed and rust coats. Written whole by its script; nothing patches it after.",
-  "kind": "parts",
-  "flags": {
-    "print": "none",
-    "legLen": 0.0523
-  },
-  "colors": {
-    "shell": "#6a5a46",
-    "axis": "#7a6a52",
-    "rim": "#4a3e30",
-    "seam": "#2e261c",
-    "spineTip": "#8a7a62",
-    "eye": "#2a2a26",
-    "leg": "#6a5440",
-    "ant": "#5e4a38"
-  },
-  "coats": [
-    {
-      "name": "brown"
-    },
-    {
-      "name": "grey, dark-ringed",
-      "shell": "#6a6a64",
-      "axis": "#7a7a72",
-      "rim": "#3a3a36",
-      "seam": "#22221e",
-      "spineTip": "#8a8a80"
-    },
-    {
-      "name": "rust",
-      "shell": "#8a5236",
-      "axis": "#9a6244",
-      "rim": "#5a3220",
-      "seam": "#3a1e12",
-      "spineTip": "#b08060"
-    }
-  ],
-  "parts": [
-    {
-      "id": "body",
-      "parent": null,
-      "shape": "capsule",
-      "size": {
-        "r": 0.0152,
-        "len": 0.0152
-      },
-      "geomRot": [0, 0, 90],
-      "pos": [0.038, 0.0228, 0.0],
-      "color": "@body"
-    },
-    {
-      "id": "head",
-      "parent": "body",
-      "shape": "sphere",
-      "size": {
-        "r": 0.0122
-      },
-      "pos": [0.0247, -0.0038, 0.0],
-      "color": "@body",
-      "anim": {
-        "axis": "y",
-        "deg": 5,
-        "speed": 0.3,
-        "phase": 0
-      }
-    },
-    {
-      "id": "abdomen",
-      "parent": "body",
-      "shape": "sphere",
-      "size": {
-        "r": 0.0182
-      },
-      "pos": [-0.038, 0.0, 0.0],
-      "color": "@body",
-      "anim": {
-        "axis": "z",
-        "deg": 1.5,
-        "speed": 0.5,
-        "phase": 0
-      }
-    },
-    {
-      "id": "antL",
-      "parent": "head",
-      "shape": "sphere",
-      "size": {
-        "r": 0.0019
-      },
-      "bone": true,
-      "pos": [0.0171, 0.0019, 0.0066],
-      "color": "@body",
-      "anim": {
-        "axis": "z",
-        "deg": 10,
-        "speed": 0.8,
-        "phase": 0
-      }
-    },
-    {
-      "id": "antR",
-      "parent": "head",
-      "shape": "sphere",
-      "size": {
-        "r": 0.0019
-      },
-      "bone": true,
-      "pos": [0.0171, 0.0019, -0.0066],
-      "color": "@body",
-      "anim": {
-        "axis": "z",
-        "deg": 10,
-        "speed": 0.8,
-        "phase": 1.3
-      }
-    },
-    {
-      "id": "hip0L",
-      "parent": "body",
-      "shape": "sphere",
-      "size": {
-        "r": 0.0019
-      },
-      "bone": true,
-      "pos": [0.0095, -0.0095, 0.0114],
-      "color": "@body",
-      "anim": {
-        "axis": "y",
-        "deg": 16,
-        "speed": 1.6,
-        "phase": 0.0
-      }
-    },
-    {
-      "id": "hip0R",
-      "parent": "body",
-      "shape": "sphere",
-      "size": {
-        "r": 0.0019
-      },
-      "bone": true,
-      "pos": [0.0095, -0.0095, -0.0114],
-      "color": "@body",
-      "anim": {
-        "axis": "y",
-        "deg": -16,
-        "speed": 1.6,
-        "phase": 3.1416
-      }
-    },
-    {
-      "id": "femur0L",
-      "parent": "hip0L",
-      "shape": "tube",
-      "size": {
-        "a": [0.0, 0.0, 0.0],
-        "c": [0.0098, 0.0093, 0.0089],
-        "b": [0.0197, 0.0185, 0.0177],
-        "r1": 0.0057,
-        "r2": 0.0048
-      },
-      "pos": [0.0, 0.0, 0.0],
-      "color": "@leg",
-      "anim": {
-        "axis": "x",
-        "deg": -14,
-        "speed": 1.6,
-        "phase": 1.5708,
-        "flick": 1
-      }
-    },
-    {
-      "id": "femur0R",
-      "parent": "hip0R",
-      "shape": "tube",
-      "size": {
-        "a": [0.0, 0.0, 0.0],
-        "c": [0.0098, 0.0093, -0.0089],
-        "b": [0.0197, 0.0185, -0.0177],
-        "r1": 0.0057,
-        "r2": 0.0048
-      },
-      "pos": [0.0, 0.0, 0.0],
-      "color": "@leg",
-      "anim": {
-        "axis": "x",
-        "deg": 14,
-        "speed": 1.6,
-        "phase": 4.7124,
-        "flick": 1
-      }
-    },
-    {
-      "id": "tibia0L",
-      "parent": "femur0L",
-      "shape": "tube",
-      "size": {
-        "a": [0.0, 0.0, 0.0],
-        "c": [0.0111, -0.014, 0.0064],
-        "b": [0.0222, -0.028, 0.0128],
-        "r1": 0.0034,
-        "r2": 0.0029
-      },
-      "pos": [0.0108, 0.0102, 0.0097],
-      "color": "@leg"
-    },
-    {
-      "id": "tibia0R",
-      "parent": "femur0R",
-      "shape": "tube",
-      "size": {
-        "a": [0.0, 0.0, 0.0],
-        "c": [0.0111, -0.014, -0.0064],
-        "b": [0.0222, -0.028, -0.0128],
-        "r1": 0.0034,
-        "r2": 0.0029
-      },
-      "pos": [0.0108, 0.0102, -0.0097],
-      "color": "@leg"
-    },
-    {
-      "id": "hip1L",
-      "parent": "body",
-      "shape": "sphere",
-      "size": {
-        "r": 0.0019
-      },
-      "bone": true,
-      "pos": [-0.0152, -0.0095, 0.0152],
-      "color": "@body",
-      "anim": {
-        "axis": "y",
-        "deg": 16,
-        "speed": 1.6,
-        "phase": 3.1416
-      }
-    },
-    {
-      "id": "hip1R",
-      "parent": "body",
-      "shape": "sphere",
-      "size": {
-        "r": 0.0019
-      },
-      "bone": true,
-      "pos": [-0.0152, -0.0095, -0.0152],
-      "color": "@body",
-      "anim": {
-        "axis": "y",
-        "deg": -16,
-        "speed": 1.6,
-        "phase": 6.2832
-      }
-    },
-    {
-      "id": "femur1L",
-      "parent": "hip1L",
-      "shape": "tube",
-      "size": {
-        "a": [0.0, 0.0, 0.0],
-        "c": [-0.0033, 0.0123, 0.0154],
-        "b": [-0.0065, 0.0246, 0.0308],
-        "r1": 0.0061,
-        "r2": 0.0052
-      },
-      "pos": [0.0, 0.0, 0.0],
-      "color": "@leg",
-      "anim": {
-        "axis": "x",
-        "deg": -14,
-        "speed": 1.6,
-        "phase": 4.7124,
-        "flick": 1
-      }
-    },
-    {
-      "id": "femur1R",
-      "parent": "hip1R",
-      "shape": "tube",
-      "size": {
-        "a": [0.0, 0.0, 0.0],
-        "c": [-0.0033, 0.0123, -0.0154],
-        "b": [-0.0065, 0.0246, -0.0308],
-        "r1": 0.0061,
-        "r2": 0.0052
-      },
-      "pos": [0.0, 0.0, 0.0],
-      "color": "@leg",
-      "anim": {
-        "axis": "x",
-        "deg": 14,
-        "speed": 1.6,
-        "phase": 7.854,
-        "flick": 1
-      }
-    },
-    {
-      "id": "tibia1L",
-      "parent": "femur1L",
-      "shape": "tube",
-      "size": {
-        "a": [0.0, 0.0, 0.0],
-        "c": [-0.0037, -0.017, 0.0175],
-        "b": [-0.0074, -0.0341, 0.035],
-        "r1": 0.0036,
-        "r2": 0.0031
-      },
-      "pos": [-0.0036, 0.0135, 0.0169],
-      "color": "@leg"
-    },
-    {
-      "id": "tibia1R",
-      "parent": "femur1R",
-      "shape": "tube",
-      "size": {
-        "a": [0.0, 0.0, 0.0],
-        "c": [-0.0037, -0.017, -0.0175],
-        "b": [-0.0074, -0.0341, -0.035],
-        "r1": 0.0036,
-        "r2": 0.0031
-      },
-      "pos": [-0.0036, 0.0135, -0.0169],
-      "color": "@leg"
-    },
-    {
-      "id": "hip2L",
-      "parent": "body",
-      "shape": "sphere",
-      "size": {
-        "r": 0.0019
-      },
-      "bone": true,
-      "pos": [-0.038, -0.0095, 0.0152],
-      "color": "@body",
-      "anim": {
-        "axis": "y",
-        "deg": 16,
-        "speed": 1.6,
-        "phase": 0.0
-      }
-    },
-    {
-      "id": "hip2R",
-      "parent": "body",
-      "shape": "sphere",
-      "size": {
-        "r": 0.0019
-      },
-      "bone": true,
-      "pos": [-0.038, -0.0095, -0.0152],
-      "color": "@body",
-      "anim": {
-        "axis": "y",
-        "deg": -16,
-        "speed": 1.6,
-        "phase": 3.1416
-      }
-    },
-    {
-      "id": "femur2L",
-      "parent": "hip2L",
-      "shape": "tube",
-      "size": {
-        "a": [0.0, 0.0, 0.0],
-        "c": [-0.0143, 0.0158, 0.0143],
-        "b": [-0.0286, 0.0316, 0.0286],
-        "r1": 0.0066,
-        "r2": 0.0057
-      },
-      "pos": [0.0, 0.0, 0.0],
-      "color": "@leg",
-      "anim": {
-        "axis": "x",
-        "deg": -14,
-        "speed": 1.6,
-        "phase": 1.5708,
-        "flick": 1
-      }
-    },
-    {
-      "id": "femur2R",
-      "parent": "hip2R",
-      "shape": "tube",
-      "size": {
-        "a": [0.0, 0.0, 0.0],
-        "c": [-0.0143, 0.0158, -0.0143],
-        "b": [-0.0286, 0.0316, -0.0286],
-        "r1": 0.0066,
-        "r2": 0.0057
-      },
-      "pos": [0.0, 0.0, 0.0],
-      "color": "@leg",
-      "anim": {
-        "axis": "x",
-        "deg": 14,
-        "speed": 1.6,
-        "phase": 4.7124,
-        "flick": 1
-      }
-    },
-    {
-      "id": "tibia2L",
-      "parent": "femur2L",
-      "shape": "tube",
-      "size": {
-        "a": [0.0, 0.0, 0.0],
-        "c": [-0.022, -0.0204, 0.0165],
-        "b": [-0.0439, -0.0407, 0.0331],
-        "r1": 0.0038,
-        "r2": 0.0032
-      },
-      "pos": [-0.0157, 0.0174, 0.0157],
-      "color": "@leg"
-    },
-    {
-      "id": "tibia2R",
-      "parent": "femur2R",
-      "shape": "tube",
-      "size": {
-        "a": [0.0, 0.0, 0.0],
-        "c": [-0.022, -0.0204, -0.0165],
-        "b": [-0.0439, -0.0407, -0.0331],
-        "r1": 0.0038,
-        "r2": 0.0032
-      },
-      "pos": [-0.0157, 0.0174, -0.0157],
-      "color": "@leg"
-    }
-  ],
-  "sculpt": {
-    "keep": [],
-    "mesh": {
-      "cell": 0.0013,
-      "tris": [11000, 2600]
-    },
-    "shape": [
-      {"id": "cephalon", "type": "ell", "c": [0.059, 0.024, 0.0], "r": [0.031, 0.013, 0.059], "k": 0.003, "bone": "head", "color": "@shell"},
-      {"id": "genalAngle", "type": "ell", "c": [0.033, 0.0235, 0.041], "r": [0.008, 0.007, 0.017], "k": 0.003, "bone": "head", "color": "@shell", "mirror": true},
-      {"id": "occipital", "type": "ell", "c": [0.0315, 0.032, 0.0], "r": [0.0045, 0.008, 0.016], "k": 0.003, "bone": "head", "color": "@axis"},
-      {"id": "glabella", "type": "ell", "c": [0.057, 0.0345, 0.0], "r": [0.022, 0.012, 0.016], "k": 0.003, "bone": "head", "color": "@axis"},
-      {"id": "glabellaFurrow", "type": "ell", "op": "paint", "bone": "head", "color": "@seam", "c": [0.056, 0.042, 0.0], "r": [0.0009, 0.015, 0.017], "k": 0.001, "kc": 0.0015},
-      {"id": "cheek", "type": "ell", "c": [0.054, 0.03, 0.031], "r": [0.018, 0.008, 0.017], "k": 0.003, "bone": "head", "color": "@shell", "mirror": true},
-      {"id": "eyeLobe", "type": "ell", "c": [0.049, 0.0375, 0.0235], "r": [0.0065, 0.0055, 0.003], "k": 0.003, "bone": "head", "color": "@eye", "mirror": true, "rot": [0, 30, 0], "wet": 0.4},
-      {"id": "rim", "type": "ell", "c": [0.061, 0.022, 0.0], "r": [0.032, 0.0045, 0.0605], "k": 0.003, "bone": "head", "color": "@rim"},
-      {"id": "genalSpine", "type": "horn", "bone": "head", "mirror": true, "color": "@rim", "tip": "@spineTip", "tipAt": 0.5, "aspect": 1.6, "up": [0, 1, 0], "pts": [[0.034, 0.025, 0.0525, 0.006], [0.0175, 0.025, 0.059, 0.0045], [-0.0025, 0.0245, 0.062, 0.003], [-0.03, 0.024, 0.061, 0.0015], [-0.055, 0.0235, 0.058, 0.0]]},
-      {"id": "ring0", "type": "ell", "c": [0.029, 0.0335, 0.0], "r": [0.0046, 0.009, 0.013], "k": 0.003, "bone": "body", "color": "@axis"},
-      {"id": "pleura0", "type": "ell", "c": [0.029, 0.026, 0.0], "r": [0.0044, 0.006, 0.049], "k": 0.003, "bone": "body", "color": "@shell"},
-      {"id": "pspine0", "type": "horn", "bone": "body", "mirror": true, "color": "@rim", "tip": "@spineTip", "tipAt": 0.4, "aspect": 1.3, "up": [0, 1, 0], "pts": [[0.029, 0.0255, 0.045, 0.003], [0.026, 0.025, 0.053, 0.002], [0.022, 0.024, 0.0585, 0.0]]},
-      {"id": "ring1", "type": "ell", "c": [0.0205, 0.0335, 0.0], "r": [0.0046, 0.009, 0.0126], "k": 0.003, "bone": "body", "color": "@axis"},
-      {"id": "pleura1", "type": "ell", "c": [0.0205, 0.026, 0.0], "r": [0.0044, 0.006, 0.0485], "k": 0.003, "bone": "body", "color": "@shell"},
-      {"id": "pspine1", "type": "horn", "bone": "body", "mirror": true, "color": "@rim", "tip": "@spineTip", "tipAt": 0.4, "aspect": 1.3, "up": [0, 1, 0], "pts": [[0.0205, 0.0255, 0.0445, 0.003], [0.0175, 0.025, 0.0524, 0.002], [0.0135, 0.024, 0.058, 0.0]]},
-      {"id": "seam1", "type": "ell", "op": "paint", "bone": "body", "color": "@seam", "c": [0.0248, 0.03, 0.0], "r": [0.0006, 0.015, 0.0485], "k": 0.001, "kc": 0.0015},
-      {"id": "ring2", "type": "ell", "c": [0.012, 0.0335, 0.0], "r": [0.0046, 0.009, 0.0122], "k": 0.003, "bone": "body", "color": "@axis"},
-      {"id": "pleura2", "type": "ell", "c": [0.012, 0.026, 0.0], "r": [0.0044, 0.006, 0.0475], "k": 0.003, "bone": "body", "color": "@shell"},
-      {"id": "pspine2", "type": "horn", "bone": "body", "mirror": true, "color": "@rim", "tip": "@spineTip", "tipAt": 0.4, "aspect": 1.3, "up": [0, 1, 0], "pts": [[0.012, 0.0255, 0.0436, 0.003], [0.009, 0.025, 0.0515, 0.002], [0.005, 0.024, 0.0571, 0.0]]},
-      {"id": "seam2", "type": "ell", "op": "paint", "bone": "body", "color": "@seam", "c": [0.0163, 0.03, 0.0], "r": [0.0006, 0.015, 0.0475], "k": 0.001, "kc": 0.0015},
-      {"id": "ring3", "type": "ell", "c": [0.0035, 0.0335, 0.0], "r": [0.0046, 0.009, 0.0118], "k": 0.003, "bone": "body", "color": "@axis"},
-      {"id": "pleura3", "type": "ell", "c": [0.0035, 0.026, 0.0], "r": [0.0044, 0.006, 0.0464], "k": 0.003, "bone": "body", "color": "@shell"},
-      {"id": "pspine3", "type": "horn", "bone": "body", "mirror": true, "color": "@rim", "tip": "@spineTip", "tipAt": 0.4, "aspect": 1.3, "up": [0, 1, 0], "pts": [[0.0035, 0.0255, 0.0424, 0.003], [0.0005, 0.025, 0.0504, 0.002], [-0.0035, 0.024, 0.0559, 0.0]]},
-      {"id": "seam3", "type": "ell", "op": "paint", "bone": "body", "color": "@seam", "c": [0.0077, 0.03, 0.0], "r": [0.0006, 0.015, 0.0464], "k": 0.001, "kc": 0.0015},
-      {"id": "ring4", "type": "ell", "c": [-0.005, 0.0335, 0.0], "r": [0.0046, 0.009, 0.0114], "k": 0.003, "bone": "body", "color": "@axis"},
-      {"id": "pleura4", "type": "ell", "c": [-0.005, 0.026, 0.0], "r": [0.0044, 0.006, 0.0451], "k": 0.003, "bone": "body", "color": "@shell"},
-      {"id": "pspine4", "type": "horn", "bone": "body", "mirror": true, "color": "@rim", "tip": "@spineTip", "tipAt": 0.4, "aspect": 1.3, "up": [0, 1, 0], "pts": [[-0.005, 0.0255, 0.0411, 0.003], [-0.008, 0.025, 0.0491, 0.002], [-0.012, 0.024, 0.0546, 0.0]]},
-      {"id": "seam4", "type": "ell", "op": "paint", "bone": "body", "color": "@seam", "c": [-0.0007, 0.03, 0.0], "r": [0.0006, 0.015, 0.0451], "k": 0.001, "kc": 0.0015},
-      {"id": "ring5", "type": "ell", "c": [-0.0135, 0.0335, 0.0], "r": [0.0046, 0.009, 0.011], "k": 0.003, "bone": "abdomen", "color": "@axis"},
-      {"id": "pleura5", "type": "ell", "c": [-0.0135, 0.026, 0.0], "r": [0.0044, 0.006, 0.0437], "k": 0.003, "bone": "abdomen", "color": "@shell"},
-      {"id": "pspine5", "type": "horn", "bone": "abdomen", "mirror": true, "color": "@rim", "tip": "@spineTip", "tipAt": 0.4, "aspect": 1.3, "up": [0, 1, 0], "pts": [[-0.0135, 0.0255, 0.0397, 0.003], [-0.0165, 0.025, 0.0477, 0.002], [-0.0205, 0.024, 0.0532, 0.0]]},
-      {"id": "seam5", "type": "ell", "op": "paint", "bone": "abdomen", "color": "@seam", "c": [-0.0093, 0.03, 0.0], "r": [0.0006, 0.015, 0.0437], "k": 0.001, "kc": 0.0015},
-      {"id": "ring6", "type": "ell", "c": [-0.022, 0.0335, 0.0], "r": [0.0046, 0.009, 0.0106], "k": 0.003, "bone": "abdomen", "color": "@axis"},
-      {"id": "pleura6", "type": "ell", "c": [-0.022, 0.026, 0.0], "r": [0.0044, 0.006, 0.0421], "k": 0.003, "bone": "abdomen", "color": "@shell"},
-      {"id": "pspine6", "type": "horn", "bone": "abdomen", "mirror": true, "color": "@rim", "tip": "@spineTip", "tipAt": 0.4, "aspect": 1.3, "up": [0, 1, 0], "pts": [[-0.022, 0.0255, 0.0381, 0.003], [-0.025, 0.025, 0.0462, 0.002], [-0.029, 0.024, 0.0517, 0.0]]},
-      {"id": "seam6", "type": "ell", "op": "paint", "bone": "abdomen", "color": "@seam", "c": [-0.0178, 0.03, 0.0], "r": [0.0006, 0.015, 0.0421], "k": 0.001, "kc": 0.0015},
-      {"id": "ring7", "type": "ell", "c": [-0.0305, 0.0335, 0.0], "r": [0.0046, 0.009, 0.0102], "k": 0.003, "bone": "abdomen", "color": "@axis"},
-      {"id": "pleura7", "type": "ell", "c": [-0.0305, 0.026, 0.0], "r": [0.0044, 0.006, 0.0405], "k": 0.003, "bone": "abdomen", "color": "@shell"},
-      {"id": "pspine7", "type": "horn", "bone": "abdomen", "mirror": true, "color": "@rim", "tip": "@spineTip", "tipAt": 0.4, "aspect": 1.3, "up": [0, 1, 0], "pts": [[-0.0305, 0.0255, 0.0365, 0.003], [-0.0335, 0.025, 0.0445, 0.002], [-0.0375, 0.024, 0.05, 0.0]]},
-      {"id": "seam7", "type": "ell", "op": "paint", "bone": "abdomen", "color": "@seam", "c": [-0.0263, 0.03, 0.0], "r": [0.0006, 0.015, 0.0405], "k": 0.001, "kc": 0.0015},
-      {"id": "ring8", "type": "ell", "c": [-0.039, 0.0335, 0.0], "r": [0.0046, 0.009, 0.0098], "k": 0.003, "bone": "abdomen", "color": "@axis"},
-      {"id": "pleura8", "type": "ell", "c": [-0.039, 0.026, 0.0], "r": [0.0044, 0.006, 0.0387], "k": 0.003, "bone": "abdomen", "color": "@shell"},
-      {"id": "pspine8", "type": "horn", "bone": "abdomen", "mirror": true, "color": "@rim", "tip": "@spineTip", "tipAt": 0.4, "aspect": 1.3, "up": [0, 1, 0], "pts": [[-0.039, 0.0255, 0.0347, 0.003], [-0.042, 0.025, 0.0428, 0.002], [-0.046, 0.024, 0.0483, 0.0]]},
-      {"id": "seam8", "type": "ell", "op": "paint", "bone": "abdomen", "color": "@seam", "c": [-0.0347, 0.03, 0.0], "r": [0.0006, 0.015, 0.0387], "k": 0.001, "kc": 0.0015},
-      {"id": "ring9", "type": "ell", "c": [-0.0475, 0.0335, 0.0], "r": [0.0046, 0.009, 0.0094], "k": 0.003, "bone": "abdomen", "color": "@axis"},
-      {"id": "pleura9", "type": "ell", "c": [-0.0475, 0.026, 0.0], "r": [0.0044, 0.006, 0.0369], "k": 0.003, "bone": "abdomen", "color": "@shell"},
-      {"id": "pspine9", "type": "horn", "bone": "abdomen", "mirror": true, "color": "@rim", "tip": "@spineTip", "tipAt": 0.4, "aspect": 1.3, "up": [0, 1, 0], "pts": [[-0.0475, 0.0255, 0.0329, 0.003], [-0.0505, 0.025, 0.0409, 0.002], [-0.0545, 0.024, 0.0464, 0.0]]},
-      {"id": "seam9", "type": "ell", "op": "paint", "bone": "abdomen", "color": "@seam", "c": [-0.0432, 0.03, 0.0], "r": [0.0006, 0.015, 0.0369], "k": 0.001, "kc": 0.0015},
-      {"id": "ring10", "type": "ell", "c": [-0.056, 0.0335, 0.0], "r": [0.0046, 0.009, 0.009], "k": 0.003, "bone": "abdomen", "color": "@axis"},
-      {"id": "pleura10", "type": "ell", "c": [-0.056, 0.026, 0.0], "r": [0.0044, 0.006, 0.035], "k": 0.003, "bone": "abdomen", "color": "@shell"},
-      {"id": "pspine10", "type": "horn", "bone": "abdomen", "mirror": true, "color": "@rim", "tip": "@spineTip", "tipAt": 0.4, "aspect": 1.3, "up": [0, 1, 0], "pts": [[-0.056, 0.0255, 0.031, 0.003], [-0.059, 0.025, 0.039, 0.002], [-0.063, 0.024, 0.0445, 0.0]]},
-      {"id": "seam10", "type": "ell", "op": "paint", "bone": "abdomen", "color": "@seam", "c": [-0.0517, 0.03, 0.0], "r": [0.0006, 0.015, 0.035], "k": 0.001, "kc": 0.0015},
-      {"id": "pygidium", "type": "ell", "c": [-0.066, 0.027, 0.0], "r": [0.011, 0.006, 0.026], "k": 0.003, "bone": "abdomen", "color": "@shell"},
-      {"id": "pygAxis", "type": "ell", "c": [-0.064, 0.031, 0.0], "r": [0.0085, 0.006, 0.008], "k": 0.003, "bone": "abdomen", "color": "@axis"},
-      {"id": "pygSpine0", "type": "horn", "bone": "abdomen", "mirror": true, "color": "@rim", "tip": "@spineTip", "tipAt": 0.4, "aspect": 1.3, "up": [0, 1, 0], "pts": [[-0.069, 0.026, 0.014, 0.003], [-0.079, 0.025, 0.017, 0.002], [-0.089, 0.024, 0.018, 0.0]]},
-      {"id": "pygSpine1", "type": "horn", "bone": "abdomen", "mirror": true, "color": "@rim", "tip": "@spineTip", "tipAt": 0.4, "aspect": 1.3, "up": [0, 1, 0], "pts": [[-0.069, 0.026, 0.006, 0.003], [-0.0765, 0.025, 0.009, 0.002], [-0.084, 0.024, 0.01, 0.0]]},
-      {"id": "ant", "type": "horn", "pts": [[0.0798, 0.0209, 0.0066, 0.0015], [0.0831, 0.0217, 0.0083, 0.0015], [0.0864, 0.0224, 0.01, 0.0014], [0.0897, 0.0232, 0.0116, 0.0014], [0.0929, 0.0236, 0.0137, 0.0014], [0.0959, 0.0237, 0.0159, 0.0013], [0.0989, 0.0239, 0.0182, 0.0013], [0.1019, 0.024, 0.0205, 0.0013], [0.1049, 0.0242, 0.0227, 0.0012], [0.108, 0.0243, 0.025, 0.0012], [0.1108, 0.0239, 0.0274, 0.0012], [0.1137, 0.0235, 0.0298, 0.0011], [0.1165, 0.023, 0.0323, 0.0011], [0.1194, 0.0226, 0.0347, 0.0011], [0.1223, 0.0222, 0.0371, 0.001], [0.1251, 0.0218, 0.0396, 0.001], [0.1254, 0.0217, 0.0398, 0.0]], "color": "@ant", "sides": 6, "bone": "antL", "mirror": true},
-      {"id": "coxa0L", "type": "ell", "c": [0.0487, 0.0144, 0.0125], "r": [0.0078, 0.0064, 0.0071], "k": 0.0029, "color": "@leg", "bone": "body", "mirror": true},
-      {"id": "femurS0L", "type": "horn", "pts": [[0.0478, 0.0136, 0.0117, 0.0032], [0.0513, 0.0169, 0.0148, 0.0042], [0.0556, 0.0209, 0.0187, 0.0046], [0.0588, 0.024, 0.0216, 0.0036], [0.0615, 0.0265, 0.024, 0.0]], "color": "@leg", "sides": 6, "bone": "femur0L", "mirror": true},
-      {"id": "tibiaS0L", "type": "horn", "pts": [[0.0579, 0.0252, 0.021, 0.0019], [0.0588, 0.024, 0.0216, 0.0023], [0.065, 0.0163, 0.0251, 0.0026], [0.0711, 0.0086, 0.0287, 0.0028], [0.0728, 0.0064, 0.0297, 0.0]], "color": "@leg", "sides": 6, "bone": "tibia0L", "mirror": true},
-      {"id": "tarsus0L", "type": "horn", "pts": [[0.0703, 0.0087, 0.0284, 0.0014], [0.0711, 0.0086, 0.0287, 0.0016], [0.0799, 0.0077, 0.0319, 0.0014], [0.0869, 0.007, 0.0344, 0.0012], [0.0886, 0.0068, 0.0351, 0.0008], [0.0901, 0.0058, 0.0356, 0.0]], "color": "@leg", "sides": 5, "bone": "tibia0L", "mirror": true},
-      {"id": "spine0L_0", "type": "horn", "pts": [[0.0619, 0.0201, 0.0234, 0.001], [0.0639, 0.0166, 0.0225, 0.0]], "color": "@leg", "sides": 5, "bone": "tibia0L", "mirror": true},
-      {"id": "spine0L_1", "type": "horn", "pts": [[0.0648, 0.0165, 0.025, 0.001], [0.0667, 0.013, 0.0242, 0.0]], "color": "@leg", "sides": 5, "bone": "tibia0L", "mirror": true},
-      {"id": "spine0L_2", "type": "horn", "pts": [[0.0676, 0.0129, 0.0267, 0.001], [0.0696, 0.0094, 0.0258, 0.0]], "color": "@leg", "sides": 5, "bone": "tibia0L", "mirror": true},
-      {"id": "spine0L_3", "type": "horn", "pts": [[0.0705, 0.0093, 0.0283, 0.001], [0.0724, 0.0058, 0.0275, 0.0]], "color": "@leg", "sides": 5, "bone": "tibia0L", "mirror": true},
-      {"id": "coxa1L", "type": "ell", "c": [0.0224, 0.0148, 0.017], "r": [0.0084, 0.0068, 0.0076], "k": 0.003, "color": "@leg", "bone": "body", "mirror": true},
-      {"id": "femurS1L", "type": "horn", "pts": [[0.0227, 0.0137, 0.0157, 0.0034], [0.0215, 0.018, 0.0211, 0.0045], [0.0201, 0.0234, 0.0279, 0.0049], [0.019, 0.0275, 0.0329, 0.0039], [0.0183, 0.0304, 0.0366, 0.0]], "color": "@leg", "sides": 6, "bone": "femur1L", "mirror": true},
-      {"id": "tibiaS1L", "type": "horn", "pts": [[0.0193, 0.0287, 0.0317, 0.002], [0.019, 0.0275, 0.0329, 0.0025], [0.017, 0.0181, 0.0426, 0.0027], [0.0149, 0.0087, 0.0522, 0.0029], [0.0145, 0.0065, 0.0544, 0.0]], "color": "@leg", "sides": 6, "bone": "tibia1L", "mirror": true},
-      {"id": "tarsus1L", "type": "horn", "pts": [[0.0151, 0.0088, 0.0514, 0.0014], [0.0149, 0.0087, 0.0522, 0.0016], [0.0123, 0.0079, 0.0644, 0.0014], [0.0103, 0.0071, 0.0742, 0.0012], [0.0097, 0.007, 0.0766, 0.0008], [0.0094, 0.006, 0.0782, 0.0]], "color": "@leg", "sides": 5, "bone": "tibia1L", "mirror": true},
-      {"id": "spine1L_0", "type": "horn", "pts": [[0.018, 0.0228, 0.0378, 0.001], [0.0196, 0.0188, 0.0397, 0.0]], "color": "@leg", "sides": 5, "bone": "tibia1L", "mirror": true},
-      {"id": "spine1L_1", "type": "horn", "pts": [[0.0174, 0.0202, 0.0405, 0.001], [0.019, 0.0162, 0.0424, 0.0]], "color": "@leg", "sides": 5, "bone": "tibia1L", "mirror": true},
-      {"id": "spine1L_2", "type": "horn", "pts": [[0.0169, 0.0175, 0.0431, 0.001], [0.0184, 0.0136, 0.0451, 0.0]], "color": "@leg", "sides": 5, "bone": "tibia1L", "mirror": true},
-      {"id": "spine1L_3", "type": "horn", "pts": [[0.0163, 0.0149, 0.0458, 0.001], [0.0179, 0.011, 0.0478, 0.0]], "color": "@leg", "sides": 5, "bone": "tibia1L", "mirror": true},
-      {"id": "spine1L_4", "type": "horn", "pts": [[0.0157, 0.0123, 0.0485, 0.001], [0.0173, 0.0083, 0.0505, 0.0]], "color": "@leg", "sides": 5, "bone": "tibia1L", "mirror": true},
-      {"id": "spine1L_5", "type": "horn", "pts": [[0.0151, 0.0097, 0.0512, 0.001], [0.0167, 0.0057, 0.0532, 0.0]], "color": "@leg", "sides": 5, "bone": "tibia1L", "mirror": true},
-      {"id": "coxa2L", "type": "ell", "c": [-0.0017, 0.0152, 0.0169], "r": [0.0091, 0.0075, 0.0083], "k": 0.0033, "color": "@leg", "bone": "body", "mirror": true},
-      {"id": "femurS2L", "type": "horn", "pts": [[-0.0005, 0.0138, 0.0157, 0.0037], [-0.0055, 0.0194, 0.0207, 0.0049], [-0.0118, 0.0263, 0.027, 0.0053], [-0.0165, 0.0315, 0.0317, 0.0043], [-0.0193, 0.0347, 0.0345, 0.0]], "color": "@leg", "sides": 6, "bone": "femur2L", "mirror": true},
-      {"id": "tibiaS2L", "type": "horn", "pts": [[-0.0153, 0.0326, 0.0308, 0.0021], [-0.0165, 0.0315, 0.0317, 0.0026], [-0.0286, 0.0203, 0.0408, 0.0029], [-0.0406, 0.0091, 0.0499, 0.0031], [-0.0428, 0.0071, 0.0515, 0.0]], "color": "@leg", "sides": 6, "bone": "tibia2L", "mirror": true},
-      {"id": "tarsus2L", "type": "horn", "pts": [[-0.0398, 0.0092, 0.0495, 0.0015], [-0.0406, 0.0091, 0.0499, 0.0018], [-0.0558, 0.0082, 0.0569, 0.0015], [-0.0679, 0.0074, 0.0626, 0.0013], [-0.0709, 0.0072, 0.064, 0.0009], [-0.0725, 0.0062, 0.0647, 0.0]], "color": "@leg", "sides": 5, "bone": "tibia2L", "mirror": true},
-      {"id": "spine2L_0", "type": "horn", "pts": [[-0.0225, 0.0259, 0.0362, 0.0011], [-0.0228, 0.0217, 0.0392, 0.0]], "color": "@leg", "sides": 5, "bone": "tibia2L", "mirror": true},
-      {"id": "spine2L_1", "type": "horn", "pts": [[-0.0253, 0.0233, 0.0384, 0.0011], [-0.0256, 0.019, 0.0414, 0.0]], "color": "@leg", "sides": 5, "bone": "tibia2L", "mirror": true},
-      {"id": "spine2L_2", "type": "horn", "pts": [[-0.0282, 0.0207, 0.0405, 0.0011], [-0.0284, 0.0164, 0.0435, 0.0]], "color": "@leg", "sides": 5, "bone": "tibia2L", "mirror": true},
-      {"id": "spine2L_3", "type": "horn", "pts": [[-0.031, 0.0181, 0.0426, 0.0011], [-0.0312, 0.0138, 0.0456, 0.0]], "color": "@leg", "sides": 5, "bone": "tibia2L", "mirror": true},
-      {"id": "spine2L_4", "type": "horn", "pts": [[-0.0338, 0.0155, 0.0447, 0.0011], [-0.0341, 0.0112, 0.0477, 0.0]], "color": "@leg", "sides": 5, "bone": "tibia2L", "mirror": true},
-      {"id": "spine2L_5", "type": "horn", "pts": [[-0.0366, 0.0129, 0.0469, 0.0011], [-0.0369, 0.0086, 0.0498, 0.0]], "color": "@leg", "sides": 5, "bone": "tibia2L", "mirror": true},
-      {"id": "spine2L_6", "type": "horn", "pts": [[-0.0394, 0.0103, 0.049, 0.0011], [-0.0397, 0.006, 0.052, 0.0]], "color": "@leg", "sides": 5, "bone": "tibia2L", "mirror": true}
-    ]
-  }
+ "name":"trilobite",
+ "_about":"TRILOBITE, CHEIRURUS-LIKE (2026-12-21, tools/creaturegen/rework/mesozoic/trilobite.py) -- EXTINCT: a cheirurid trilobite, a marine arthropod of the sea floor (trilobites ~521-252 million years ago, Cambrian to the end of the Permian; Cheirurus in the Ordovician to Devonian of Europe and North America). ~20 cm. The three lobes lengthwise (a raised AXIS between flat PLEURAL fields) and the three parts crosswise: a half-moon head shield (CEPHALON) with a bulbous glabella, crescent compound eyes and LONG GENAL SPINES sweeping back from its corners; a THORAX of eleven segments whose pleurae end in free spines; a small spiny tail shield (PYGIDIUM); short antennae; the six legs (on the cockroach's rig) short and tucked under the shell. It crawls. Brown; grey dark-ringed and rust coats. Written whole by its script; nothing patches it after.",
+ "kind":"parts",
+ "flags":{"print":"none","legLen":0.0523},
+ "colors":{"shell":"#6a5a46","axis":"#7a6a52","rim":"#4a3e30","seam":"#2e261c","spineTip":"#8a7a62","eye":"#2a2a26","leg":"#6a5440","ant":"#5e4a38"},
+ "coats":[
+{
+"each":"name shell axis rim seam spineTip",
+"rows":[["brown"],["grey, dark-ringed","#6a6a64","#7a7a72","#3a3a36","#22221e","#8a8a80"],["rust","#8a5236","#9a6244","#5a3220","#3a1e12","#b08060"]]
+}
+],
+ "parts":[
+{"id":"body","parent":null,"shape":"capsule","size":{"r":0.0152,"len":0.0152},"geomRot":[0,0,90],"pos":[0.038,0.0228,0.0],"color":"@body"},
+{
+"parent":"body",
+"shape":"sphere",
+"color":"@body",
+"each":"id size pos anim",
+"rows":[
+["head",{"r":0.0122},[0.0247,-0.0038,0.0],{"axis":"y","deg":5,"speed":0.3,"phase":0}],
+["abdomen",{"r":0.0182},[-0.038,0.0,0.0],{"axis":"z","deg":1.5,"speed":0.5,"phase":0}]
+]
+},
+{
+"both":[
+{"id":"antL","parent":"head","shape":"sphere","size":{"r":0.0019},"bone":true,"pos":[0.0171,0.0019,0.0066],"color":"@body","anim":{"axis":"z","deg":10,"speed":0.8,"phase":0}}
+],
+"but":{"0":{"anim":{"axis":"z","deg":10,"speed":0.8,"phase":1.3}}}
+},
+{
+"both":[
+{"id":"hip0L","parent":"body","shape":"sphere","size":{"r":0.0019},"bone":true,"pos":[0.0095,-0.0095,0.0114],"color":"@body","anim":{"axis":"y","deg":16,"speed":1.6,"phase":0.0}}
+],
+"but":{"0":{"anim":{"axis":"y","deg":-16,"speed":1.6,"phase":3.1416}}}
+},
+{
+"both":[
+{"id":"femur0L","parent":"hip0L","shape":"tube","size":{"a":[0.0,0.0,0.0],"c":[0.0098,0.0093,0.0089],"b":[0.0197,0.0185,0.0177],"r1":0.0057,"r2":0.0048},"pos":[0.0,0.0,0.0],"color":"@leg","anim":{"axis":"x","deg":-14,"speed":1.6,"phase":1.5708,"flick":1}}
+],
+"but":{"0":{"anim":{"axis":"x","deg":14,"speed":1.6,"phase":4.7124,"flick":1}}}
+},
+{
+"both":[
+{"id":"tibia0L","parent":"femur0L","shape":"tube","size":{"a":[0.0,0.0,0.0],"c":[0.0111,-0.014,0.0064],"b":[0.0222,-0.028,0.0128],"r1":0.0034,"r2":0.0029},"pos":[0.0108,0.0102,0.0097],"color":"@leg"}
+]
+},
+{
+"both":[
+{"id":"hip1L","parent":"body","shape":"sphere","size":{"r":0.0019},"bone":true,"pos":[-0.0152,-0.0095,0.0152],"color":"@body","anim":{"axis":"y","deg":16,"speed":1.6,"phase":3.1416}}
+],
+"but":{"0":{"anim":{"axis":"y","deg":-16,"speed":1.6,"phase":6.2832}}}
+},
+{
+"both":[
+{"id":"femur1L","parent":"hip1L","shape":"tube","size":{"a":[0.0,0.0,0.0],"c":[-0.0033,0.0123,0.0154],"b":[-0.0065,0.0246,0.0308],"r1":0.0061,"r2":0.0052},"pos":[0.0,0.0,0.0],"color":"@leg","anim":{"axis":"x","deg":-14,"speed":1.6,"phase":4.7124,"flick":1}}
+],
+"but":{"0":{"anim":{"axis":"x","deg":14,"speed":1.6,"phase":7.854,"flick":1}}}
+},
+{
+"both":[
+{"id":"tibia1L","parent":"femur1L","shape":"tube","size":{"a":[0.0,0.0,0.0],"c":[-0.0037,-0.017,0.0175],"b":[-0.0074,-0.0341,0.035],"r1":0.0036,"r2":0.0031},"pos":[-0.0036,0.0135,0.0169],"color":"@leg"}
+]
+},
+{
+"both":[
+{"id":"hip2L","parent":"body","shape":"sphere","size":{"r":0.0019},"bone":true,"pos":[-0.038,-0.0095,0.0152],"color":"@body","anim":{"axis":"y","deg":16,"speed":1.6,"phase":0.0}}
+],
+"but":{"0":{"anim":{"axis":"y","deg":-16,"speed":1.6,"phase":3.1416}}}
+},
+{
+"both":[
+{"id":"femur2L","parent":"hip2L","shape":"tube","size":{"a":[0.0,0.0,0.0],"c":[-0.0143,0.0158,0.0143],"b":[-0.0286,0.0316,0.0286],"r1":0.0066,"r2":0.0057},"pos":[0.0,0.0,0.0],"color":"@leg","anim":{"axis":"x","deg":-14,"speed":1.6,"phase":1.5708,"flick":1}}
+],
+"but":{"0":{"anim":{"axis":"x","deg":14,"speed":1.6,"phase":4.7124,"flick":1}}}
+},
+{
+"both":[
+{"id":"tibia2L","parent":"femur2L","shape":"tube","size":{"a":[0.0,0.0,0.0],"c":[-0.022,-0.0204,0.0165],"b":[-0.0439,-0.0407,0.0331],"r1":0.0038,"r2":0.0032},"pos":[-0.0157,0.0174,0.0157],"color":"@leg"}
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.0013,"tris":[11000,2600]},
+"shape":[
+{
+"bone":"head",
+"each":"id type color c= r= k mirror op kc rot wet tip tipAt aspect up pts|4|10000|0",
+"columns":{
+"c":{"packed":"[>p.##j/-[6Au'Z6a/V%##7a'##K`)u1Z&a'`'a)y*e.","row":3,"per":10000,"back":0},
+"r":{"packed":"u1u)[>~;e,yPp,V'[6a-a%8W578~4e(7q0Q&Z*f4BuC","row":3,"per":10000,"back":1}
+},
+"rows":[
+["cephalon","ell","@shell",0,0,0.003],
+["genalAngle","","",0,0,0.003,true],
+["occipital","","@axis",0,0,0.003],
+["glabella","","",0,0,0.003],
+["glabellaFurrow","","@seam",0,0,0.001,null,"paint",0.0015],
+["cheek","","@shell",0,0,0.003,true],
+["eyeLobe","","@eye",0,0,0.003,true,null,null,[0,30,0],0.4],
+["rim","","@rim",0,0,0.003],
+["genalSpine","horn","",null,null,null,true,null,null,null,null,"@spineTip",0.5,1.6,[0,1,0],"V3V/a;p&`+##z&Ay,-a%AZ0-7AU/-`%A"]
+]
+},
+{
+"bone":"body",
+"each":"id type color c= r= k mirror tip tipAt aspect up pts|4|10000|0 op kc",
+"columns":{
+"c":{"packed":"z0z2#&`'##t'a'##y0Z6##{%V)##z%t%#<%#&&#,&#&","row":3,"per":10000,"back":3},
+"r":{"packed":"S&Q(u)'`%Q4(a%X4V&`)Y.l%a)~3q%~'&#&/#,0#&1#,2#&5#(","row":3,"per":10000,"back":3}
+},
+"rows":[
+["ring0","ell","@axis",0,0,0.003],
+["pleura0","","@shell",0,0,0.003],
+["pspine0","horn","@rim",null,null,null,true,"@spineTip",0.4,1.3,[0,1,0],"z0a/Q8a%`%-k'7t%7f&K"],
+["ring1","ell","@axis",0,0,0.003],
+["pleura1","","@shell",0,0,0.003],
+["pspine1","horn","@rim",null,null,null,true,"@spineTip",0.4,1.3,[0,1,0],"V-a/u7a%`%-i'7t%7h&K"],
+["seam1","ell","@seam",0,0,0.001,null,null,null,null,null,null,"paint",0.0015],
+["ring2","","@axis",0,0,0.003],
+["pleura2","","@shell",0,0,0.003],
+["pspine2","horn","@rim",null,null,null,true,"@spineTip",0.4,1.3,[0,1,0],"a)a/c7a%`%-i'7t%7h&K"],
+["seam2","ell","@seam",0,0,0.001,null,null,null,null,null,null,"paint",0.0015],
+["ring3","","@axis",0,0,0.003],
+["pleura3","","@shell",0,0,0.003],
+["pspine3","horn","@rim",null,null,null,true,"@spineTip",0.4,1.3,[0,1,0],"k%a/x6a%`%-k'7t%7f&K"],
+["seam3","ell","@seam",0,0,0.001,null,null,null,null,null,null,"paint",0.0015],
+["ring4","","@axis",0,0,0.003],
+["pleura4","","@shell",0,0,0.003],
+["pspine4","horn","@rim",null,null,null,true,"@spineTip",0.4,1.3,[0,1,0],"Z&a/^6a%`%-k'7t%7f&K"],
+["seam4","ell","@seam",0,0,0.001,null,null,null,null,null,null,"paint",0.0015]
+]
+},
+{
+"bone":"abdomen",
+"each":"id type color c= r= k= mirror tip tipAt aspect up pts|4|10000|0 op kc",
+"columns":{
+"c":{"packed":"~)z2#&`'##y%u%##4`1#N&#&%#DAy&##LV)##","row":3,"per":10000,"back":3},
+"r":{"packed":"S&Q(z('`%j2p%Q(##/o*l7#&;#,<#&;#,<#&?#,@#&?#,@#&A#(x&`%d,Q%a%j7","row":3,"per":10000,"back":3},
+"k":{"packed":"*##'%#B","row":1,"per":1000,"back":3,"flat":1}
+},
+"rows":[
+["ring5","ell","@axis",0,0,0],
+["pleura5","","@shell",0,0,0],
+["pspine5","horn","@rim",null,null,null,true,"@spineTip",0.4,1.3,[0,1,0],"~)a/o5a%`%-k'7t%7f&K"],
+["seam5","ell","@seam",0,0,0,null,null,null,null,null,null,"paint",0.0015],
+["ring6","","@axis",0,0,0],
+["pleura6","","@shell",0,0,0],
+["pspine6","horn","@rim",null,null,null,true,"@spineTip",0.4,1.3,[0,1,0],"t-a/|4a%`%-m'7t%7f&K"],
+["seam6","ell","@seam",0,0,0,null,null,null,null,null,null,"paint",0.0015],
+["ring7","","@axis",0,0,0],
+["pleura7","","@shell",0,0,0],
+["pspine7","horn","@rim",null,null,null,true,"@spineTip",0.4,1.3,[0,1,0],"j1a/[4a%`%-k'7t%7f&K"],
+["seam7","ell","@seam",0,0,0,null,null,null,null,null,null,"paint",0.0015],
+["ring8","","@axis",0,0,0],
+["pleura8","","@shell",0,0,0],
+["pspine8","horn","@rim",null,null,null,true,"@spineTip",0.4,1.3,[0,1,0],"`5a/e3a%`%-m'7t%7f&K"],
+["seam8","ell","@seam",0,0,0,null,null,null,null,null,null,"paint",0.0015],
+["ring9","","@axis",0,0,0],
+["pleura9","","@shell",0,0,0],
+["pspine9","horn","@rim",null,null,null,true,"@spineTip",0.4,1.3,[0,1,0],"U9a/n2a%`%-k'7t%7f&K"],
+["seam9","ell","@seam",0,0,0,null,null,null,null,null,null,"paint",0.0015],
+["ring10","","@axis",0,0,0],
+["pleura10","","@shell",0,0,0],
+["pspine10","horn","@rim",null,null,null,true,"@spineTip",0.4,1.3,[0,1,0],"y<a/u1a%`%-k'7t%7f&K"],
+["seam10","ell","@seam",0,0,0,null,null,null,null,null,null,"paint",0.0015],
+["pygidium","","@shell",0,0,0],
+["pygAxis","","@axis",0,0,0],
+["pygSpine0","horn","@rim",null,null,null,true,"@spineTip",0.4,1.3,[0,1,0],"oBk/[*a%e(7a%7e(78K"],
+["+","","",null,null,null,true,"",0.4,1.3,[0,1,0],"oBk/p&a%`'7a%7`'78K"]
+]
+},
+{
+"mirror":true,
+"each":"id type color bone pts|4|10000|1 sides c r k",
+"rows":[
+["ant","horn","@ant","antL","gG_-|&B~E{,X&A##%##%##&%&%+.##')&%##&&&##%#(&%%&%&&)-&##&#&%%%&&&&%#*%%##&&U%*Q%7",6],
+["coxa0L","ell","@leg","body",null,null,[0.0487,0.0144,0.0125],[0.0078,0.0064,0.0071],0.0029]
+]
+},
+{
+"color":"@leg",
+"mirror":true,
+"each":"id type bone pts|4|10000|0 sides c r k",
+"rows":[
+["femurS0L","horn","femur0L","]9S*Z)e%k%g%c%8{%u%s%,e%c%_%7Z%V%T%l%",6],
+["tibiaS0L","","tibia0L","s=Z/a-J6;0,t&d'k%*r&d'm%(FO8[%",6],
+["tarsus0L","","","]Cy'n0@4%*({'5e%'V'1V%'F'2+B7.3",5],
+["spine0L_0","","","i?|,d.8Lj%57",5],
+["+","","","v@a+V/8Jj%37",5],
+["+","","","SBs)y/8Lj%57",5],
+["+","","","aCW(l08Jj%37",5],
+["coxa1L","ell","body",null,null,[0.0224,0.0148,0.017],[0.0084,0.0068,0.0076],0.003],
+["femurS1L","horn","femur1L","U.U*~*i%;{%d&:?d&R',9w%[&71_%o%r%",6],
+["tibiaS1L","","tibia1L","l,t0U2L);<.KX(`((MX(^((+OP^%",6],
+["tarsus1L","","","r*{'x:@'%4(W%3e)'K3b('/%T%+)7D3",5],
+["spine1L_0","","","Q,W.v48Dt%J7",5],
+["+","","","s+~,Q68Dt%J7",5],
+["+","","","i+u+X78Br%L7",5],
+["+","","","]+n*b88Dr%L7",5],
+["+","","","~*g)k98Dt%L7",5],
+["+","","","r*`(t:8Dt%L7",5],
+["coxa2L","ell","body",null,null,[-0.0017,0.0152,0.0169],[0.0091,0.0075,0.0083],0.0033],
+["femurS2L","horn","femur2L","-W*~*o%Z&h&[&<u&T'v&,T&`&U&7[%e%]%z%",6]
+]
+},
+{
+"type":"horn",
+"color":"@leg",
+"bone":"tibia2L",
+"mirror":true,
+"each":"id pts|4|10000|0 sides",
+"rows":[
+["tibiaS2L","u*h2q1N;96.b)}(S(*`)}(S((OKDb%",6],
+["tarsus2L","p5U(Q:B3%,*s*5V')b)3j&'`%'@+C725",5],
+["spine2L_0","~-i/U4:)x%a%9",5],
+["+","[/b.T5:)z%a%9",5],
+["+","i0Z-Q6:'z%a%9",5],
+["+","t1S,|6:'z%a%9",5],
+["+","Q3z*y7:)z%a%9",5],
+["+","]4s)x8:)z%_%9",5],
+["+","h5l(u9:)z%a%9",5]
+]
+}
+]
+}
 }

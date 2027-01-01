@@ -2,7 +2,7 @@
  "kind": "item",
  "name": "Castle",
  "category": "component",
- "_about": "a fighting platform raised on posts: a forecastle or an aftcastle, d long (along x, from its origin forward) and w wide, its floor h up, with a parapet round it (crenellated when `crenels`)",
+ "_about": "a fighting platform raised on posts: a forecastle or an aftcastle, d long (along x, from its origin forward) and w wide, its floor h up, with a parapet round it (crenellated when `crenels`) but at the origin's end, where a ladder comes up",
  "params": {
   "w": 5,
   "d": 4,
@@ -16,6 +16,18 @@
   "deck": "deck"
  },
  "parts": [
+  {
+   "id": "steps",
+   "use": "items/components/ladder",
+   "params": {
+    "h": "h"
+   },
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
   {
    "id": "floor",
    "type": "box",

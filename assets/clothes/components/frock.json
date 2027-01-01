@@ -1,0 +1,86 @@
+{
+ "name": "Frock",
+ "kind": "component",
+ "_about": "A DRESS's cut: a top and a skirt joined at the `waistline`, a sash or a belt over the seam (`sash` its width) -- all it is asked for handed on to them (top, bodice, sleeve, collar, skirt), so a dress names a neckline, sleeves, a skirt and a length and is done.",
+ "params": {
+  "length": "knee + 0.03",
+  "at": "waist",
+  "sash": 0,
+  "sleeves": "biceps + 0.01",
+  "neckline": "round",
+  "collar": "none",
+  "skirt": "a-line",
+  "sleeve": "straight",
+  "waistLoose": 0,
+  "skirtDags": 0,
+  "bodicePleats": 0
+ },
+ "choices": {
+  "waistline": {
+   "natural": {
+    "at": "waist",
+    "waistLoose": 0,
+    "ease": 0.006
+   },
+   "empire": {
+    "at": "chest + 0.05",
+    "waistLoose": 0,
+    "ease": 0.014
+   },
+   "dropped": {
+    "at": "hip - 0.03",
+    "waistLoose": 0.02,
+    "hemLoose": 0,
+    "ease": 0.006
+   }
+  },
+  "length": {
+   "mini": "thigh",
+   "short": "knee - 0.1",
+   "knee": "knee + 0.03",
+   "midi": "calf",
+   "ankle": "ankle - 0.03",
+   "floor": "floor - 0.02",
+   "sweeping": "floor - 0.005"
+  },
+  "sash": {
+   "none": 0,
+   "belt": 0.03,
+   "sash": 0.075
+  }
+ },
+ "use": [
+  {
+   "use": "clothes/components/top",
+   "pass": true,
+   "params": {
+    "length": "at + 0.08",
+    "waistLoose": "waistLoose",
+    "hem": 0,
+    "pleats": "bodicePleats"
+   }
+  },
+  {
+   "use": "clothes/components/skirt",
+   "pass": true,
+   "params": {
+    "from": "at",
+    "to": "length",
+    "dags": "skirtDags",
+    "sewn": "1 - sash * 40"
+   }
+  }
+ ],
+ "pieces": [
+  {
+   "name": "sash",
+   "if": "sash",
+   "on": "torso",
+   "from": "at - sash / 2",
+   "to": "at + sash / 2 + 0.008",
+   "fabric": "trim",
+   "thick": "0.004 + sash * 0.15",
+   "over": true
+  }
+ ]
+}

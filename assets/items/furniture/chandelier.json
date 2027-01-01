@@ -4,10 +4,11 @@
  "category": "furniture/light",
  "era": "1600-1900",
  "region": "everywhere",
- "_about": "a gilt chandelier hanging 1.5 m below its origin (the ceiling): the rod, the bowl, its ring, the drop",
+ "_about": "a gilt chandelier hanging 1.5 m below its origin (the ceiling): the rod, the bowl, its ring with eight candles, the drop",
  "params": {},
  "materials": {
-  "gold": "gilt"
+  "gold": "gilt",
+  "wax": "#f2ead6"
  },
  "parts": [
   {
@@ -70,6 +71,71 @@
     -1.35,
     0
    ]
+  },
+  {
+   "id": "candles",
+   "type": "lathe",
+   "material": "wax",
+   "sides": 5,
+   "caps": "top",
+   "profile": [
+    [
+     0.016,
+     -0.93
+    ],
+    [
+     0.014,
+     -0.8
+    ]
+   ],
+   "around": {
+    "n": 8,
+    "r": 0.585,
+    "plane": "xz"
+   }
+  },
+  {
+   "id": "pans",
+   "type": "lathe",
+   "material": "gold",
+   "sides": 6,
+   "profile": [
+    [
+     0.015,
+     -0.945
+    ],
+    [
+     0.045,
+     -0.92
+    ]
+   ],
+   "around": {
+    "n": 8,
+    "r": 0.585,
+    "plane": "xz"
+   }
+  },
+  {
+   "id": "chains",
+   "type": "rod",
+   "material": "gold",
+   "r": 0.008,
+   "sides": 3,
+   "from": [
+    0.59,
+    -0.94,
+    0
+   ],
+   "to": [
+    0.03,
+    -0.35,
+    0
+   ],
+   "around": {
+    "n": 4,
+    "r": 0,
+    "plane": "xz"
+   }
   }
  ]
 }

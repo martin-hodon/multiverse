@@ -1,35 +1,35 @@
 {
-  "name": "Himation",
-  "kind": "garment",
-  "layer": 5,
-  "_about": "the himation: a great woollen mantle wrapped round the body from the left, over the shoulders, open at the right front, to the calves",
-  "fabrics": {
-    "main": {
-      "pattern": "fabrics/plain",
-      "palette": "undyed"
-    },
-    "trim": {
-      "pattern": "fabrics/meander",
-      "palette": "meander-red"
-    }
+ "name": "Himation",
+ "kind": "garment",
+ "type": "cloak",
+ "period": "antiquity",
+ "layer": 5,
+ "_about": "the himation: a great woollen mantle wrapped round the body from the left, over the shoulders, open at the right front, to the calves",
+ "fabrics": {
+  "main": {
+   "pattern": "fabrics/plain",
+   "palette": "undyed"
   },
-  "params": {
-    "hem": 0.03
-  },
-  "use": [
-    {
-      "use": "clothes/components/mantle",
-      "params": {
-        "to": "calf",
-        "centre": 160,
-        "span": 330,
-        "flare": 0.12,
-        "hem": "hem",
-        "over": "left",
-        "drop": "waist - armtop",
-        "capeCentre": 95,
-        "capeSpan": 110
-      }
-    }
-  ]
+  "trim": {
+   "pattern": "fabrics/meander",
+   "palette": "meander-red"
+  }
+ },
+ "params": {
+  "hem": 0.03
+ },
+ "use": [
+  {
+   "use": "clothes/components/mantle",
+   "params": {
+    "to": "calf",
+    "centre": 160,
+    "span": 360,
+    "flare": 0.12,
+    "hem": "hem",
+    "over": "left",
+    "drop": "waist - collar"
+   }
+  }
+ ]
 }

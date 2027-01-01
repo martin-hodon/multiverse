@@ -1,86 +1,96 @@
 {
-  "name": "Cloak",
-  "kind": "component",
-  "_about": "A CLOAK: a cape over the shoulders from the collar, and the cloak itself hanging from them clear of the arms down to `to`, both OPEN at the front (their `wrap` an arc about the back); the cloak in three, the back and a panel either side of the opening, each panel lifted by the arm under it as it swings forward (`follow`: its share of the arm's swing, skeleton.js LIFT) -- a raised hand lifts the cloth's edge instead of coming through it. The body has no lid of its own at its top: the cape covers its join (a second flat layer under the cape's was all it was).",
-  "params": {
-    "to": "knee",
-    "span": 290,
-    "flare": 0.25
+ "name": "Cloak",
+ "kind": "component",
+ "_about": "A CLOAK: a cape over the shoulders from the collar, and the cloak itself hanging from them clear of the arms down to `to`, both OPEN at the front (their `wrap` an arc about the back); the cloak in three, the back and a panel either side of the opening, each panel lifted by the arm under it as it swings forward (`follow`: its share of the arm's swing, skeleton.js LIFT) -- a raised hand lifts the cloth's edge instead of coming through it. The body has no lid of its own at its top: the cape covers its join (a second flat layer under the cape's was all it was). It is draped a little over the shoulders and the arms (`cling`): with none it was a cone, a lampshade's straight side from the cape to the hem.",
+ "params": {
+  "to": "knee",
+  "span": 290,
+  "flare": 0.25
+ },
+ "pieces": [
+  {
+   "name": "body",
+   "kind": "hang",
+   "on": "torso",
+   "from": "collar - 0.03",
+   "to": "to",
+   "flare": "flare",
+   "arms": true,
+   "wrap": [
+    180,
+    "span - 128"
+   ],
+   "fabric": "main",
+   "lid": false,
+   "trail": 14,
+   "pleats": 12,
+   "cling": 0.22,
+   "open": true,
+   "ease": 0.016
   },
-  "pieces": [
-    {
-      "name": "cape",
-      "kind": "hang",
-      "on": "torso",
-      "from": "collar - 0.03",
-      "to": "armtop",
-      "flare": 0.5,
-      "arms": true,
-      "swing": false,
-      "wrap": [
-        180,
-        330
-      ],
-      "fabric": "main",
-      "lid": false,
-      "open": true,
-      "pleats": 10
-    },
-    {
-      "name": "body",
-      "kind": "hang",
-      "on": "torso",
-      "from": "armtop",
-      "to": "to",
-      "flare": "flare",
-      "arms": true,
-      "wrap": [
-        180,
-        "span - 140"
-      ],
-      "fabric": "main",
-      "fit": "ring",
-      "lid": false,
-      "trail": 14,
-      "pleats": 12
-    },
-    {
-      "name": "front a",
-      "kind": "hang",
-      "on": "torso",
-      "from": "armtop",
-      "to": "to",
-      "flare": "flare",
-      "arms": true,
-      "wrap": [
-        "180 - span / 2 + 35",
-        70
-      ],
-      "fabric": "main",
-      "fit": "ring",
-      "lid": false,
-      "trail": 14,
-      "follow": 0.5,
-      "pleats": 12
-    },
-    {
-      "name": "front b",
-      "kind": "hang",
-      "on": "torso",
-      "from": "armtop",
-      "to": "to",
-      "flare": "flare",
-      "arms": true,
-      "wrap": [
-        "180 + span / 2 - 35",
-        70
-      ],
-      "fabric": "main",
-      "fit": "ring",
-      "lid": false,
-      "trail": 14,
-      "follow": 0.5,
-      "pleats": 12
-    }
-  ]
+  {
+   "name": "front a",
+   "kind": "hang",
+   "on": "torso",
+   "from": "collar - 0.03",
+   "to": "to",
+   "flare": "flare",
+   "arms": true,
+   "wrap": [
+    "180 - span / 2 + 35",
+    80
+   ],
+   "fabric": "main",
+   "lid": false,
+   "trail": 14,
+   "follow": 0.5,
+   "pleats": 12,
+   "cling": 0.22,
+   "open": true,
+   "ease": 0.016
+  },
+  {
+   "name": "front b",
+   "kind": "hang",
+   "on": "torso",
+   "from": "collar - 0.03",
+   "to": "to",
+   "flare": "flare",
+   "arms": true,
+   "wrap": [
+    "180 + span / 2 - 35",
+    80
+   ],
+   "fabric": "main",
+   "lid": false,
+   "trail": 14,
+   "follow": 0.5,
+   "pleats": 12,
+   "cling": 0.22,
+   "open": true,
+   "ease": 0.016
+  }
+ ],
+ "choices": {
+  "length": {
+   "shoulder": {
+    "to": "elbow - 0.06"
+   },
+   "waist": {
+    "to": "waist + 0.06"
+   },
+   "hip": {
+    "to": "hip + 0.12"
+   },
+   "knee": {
+    "to": "knee"
+   },
+   "calf": {
+    "to": "calf"
+   },
+   "ankle": {
+    "to": "ankle - 0.02"
+   }
+  }
+ }
 }

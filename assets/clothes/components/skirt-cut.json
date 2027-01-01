@@ -1,0 +1,45 @@
+{
+ "name": "Skirt with a waistband",
+ "kind": "component",
+ "_about": "A SKIRT worn on its own: the skirt and its waistband, from the `rise` to its `length`.",
+ "params": {
+  "length": "knee + 0.02",
+  "skirt": "a-line",
+  "waistband": 0.03,
+  "rise": "waist",
+  "bandThick": 0.006
+ },
+ "choices": {
+  "length": {
+   "mini": "thigh - 0.03",
+   "short": "knee - 0.12",
+   "knee": "knee + 0.02",
+   "midi": "calf",
+   "ankle": "ankle - 0.03",
+   "floor": "floor - 0.02"
+  },
+  "rise": {
+   "high": "waist - 0.04",
+   "waist": "waist",
+   "low": "waist + 0.05"
+  }
+ },
+ "use": [
+  {
+   "use": "clothes/components/skirt",
+   "pass": true,
+   "params": {
+    "from": "rise",
+    "to": "length"
+   }
+  },
+  {
+   "use": "clothes/components/patch",
+   "params": {
+    "from": "rise - waistband",
+    "to": "rise + 0.008",
+    "thick": "bandThick"
+   }
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "name": "Fushimi Inari Taisha",
  "building": "architecture/fushimi-inari",
- "_about": "Fushimi Inari's surfaces: every torii and every hall's timber in vermilion (shu, the colour said to ward off evil), the torii's pillars black at their feet on grey stone and their kasagi capped in black; white plaster between the halls' posts, cypress-bark roofs, the paths and the court gravel.",
+ "_about": "Fushimi Inari's surfaces: every torii and every hall's timber in vermilion (shu, the colour said to ward off evil), the torii's lintels capped in black; white plaster between the halls' posts, cypress-bark roofs, granite steps, raked gravel, the mountain's dark cedars.",
  "stone": {
   "color": "#a39e94",
   "accent": "#857f75",
@@ -10,15 +10,69 @@
  "rules": [
   {
    "parts": [
-    "mount inari",
-    "hillside lower",
-    "hillside middle",
-    "hillside upper"
+    "ground wood"
    ],
-   "color": "#4b6638",
-   "accent": "#3e5830",
+   "color": "#4a5a34",
+   "accent": "#3a4a2a",
    "pat": "marble",
-   "_about": "Mount Inari's wooded slope"
+   "_about": "the forest floor"
+  },
+  {
+   "parts": [
+    "ground moss"
+   ],
+   "color": "#6d8046",
+   "accent": "#5b6f3a",
+   "pat": "marble"
+  },
+  {
+   "parts": [
+    "ground gravel"
+   ],
+   "pattern": "stone/sand",
+   "palette": "gravel"
+  },
+  {
+   "parts": [
+    "cedar trunks",
+    "broadleaf trunks"
+   ],
+   "pattern": "timber/bark",
+   "palette": "chestnut"
+  },
+  {
+   "parts": "cedar crowns",
+   "color": "#2f4a2a",
+   "accent": "#243c22"
+  },
+  {
+   "parts": "broadleaf crowns",
+   "color": "#4c6a30",
+   "accent": "#3b5626"
+  },
+  {
+   "parts": [
+    "fox body",
+    "fox head",
+    "fox ear",
+    "fox foreleg",
+    "fox haunch",
+    "fox tail"
+   ],
+   "color": "#5d6b5c",
+   "accent": "#46534a",
+   "_about": "the foxes, green-grey bronze"
+  },
+  {
+   "parts": "fox bib",
+   "color": "#c8261c",
+   "accent": "#a01c14",
+   "_about": "their red bibs"
+  },
+  {
+   "parts": "fox base",
+   "pattern": "stone/ashlar fine",
+   "palette": "granite"
   },
   {
    "parts": [
@@ -70,43 +124,80 @@
     "tongue 2",
     "blocks 2",
     "arm 3",
-    "beams"
+    "beams",
+    "romon rail",
+    "tamagaki",
+    "porch posts"
    ],
    "color": "#d6431c",
    "accent": "#b53614",
-   "_about": "the bracket sets"
+   "_about": "the bracket sets, the railings, the fence"
+  },
+  {
+   "parts": "porch beam",
+   "color": "#c79a3a",
+   "accent": "#2f6a58",
+   "_about": "the porch's carved beam, gilt and green"
   },
   {
    "parts": "kind:flight",
    "pattern": "stone/ashlar fine",
-   "palette": "granite",
-   "_about": "the stone steps up the tunnels"
+   "palette": "granite"
   },
   {
-   "parts": "kind:railing",
-   "pattern": "stone/ashlar fine",
+   "parts": "court paving",
+   "pattern": "floors/flagstones",
    "palette": "granite"
   },
   {
    "parts": [
-    "senbon west path",
-    "senbon east path"
+    "lanterns",
+    "omokaru lanterns"
    ],
-   "surface": "wall",
-   "pattern": "stone/ashlar",
-   "palette": "granite",
-   "_about": "the paths' stone kerbs"
+   "pattern": "stone/granite",
+   "palette": "granite"
+  },
+  {
+   "parts": [
+    "romon",
+    "corridor north",
+    "corridor south"
+   ],
+   "surface": "floor",
+   "pattern": "floors/flagstones",
+   "palette": "granite"
+  },
+  {
+   "parts": [
+    "torii path",
+    "torii path bend",
+    "senbon north path",
+    "senbon north path bend",
+    "senbon south path",
+    "senbon south path bend"
+   ],
+   "pattern": "floors/flagstones",
+   "palette": "granite"
   },
   {
    "surface": "floor",
-   "side": "in",
    "pattern": "timber/planks",
    "palette": "oak"
   },
   {
-   "surface": "floor",
-   "pattern": "stone/sand",
-   "palette": "gravel"
+   "parts": "kind:glass",
+   "pattern": "timber/renji",
+   "palette": "shu-vermilion",
+   "_about": "the slat windows and lattices"
+  },
+  {
+   "parts": [
+    "gehaiden"
+   ],
+   "surface": "wall",
+   "color": "#d6431c",
+   "accent": "#b53614",
+   "_about": "the open stage: nothing but posts, beams and a low rail"
   },
   {
    "surface": "wall",
@@ -118,7 +209,7 @@
    "surface": "wall",
    "pattern": "timber/shinkabe",
    "palette": "shu-vermilion",
-   "_about": "vermilion posts and tie beams, white plaster between"
+   "_about": "vermilion posts and tie beams, white plaster between them"
   }
  ]
 }

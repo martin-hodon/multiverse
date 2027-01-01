@@ -2,7 +2,7 @@
 
 `assets2d/` holds pictures of things (animals, people, tools, places ...) written as TEXT: what a thing is made of, not
 lines of an outline. `pic2d.js` reads the text and draws the SVG, in the page (`assets2d.html`, with a live editor) and in
-node (`tools/pic2d.mjs`).
+node (`code/tools/pic2d.mjs`).
 
     assets2d/colours.txt          colours by name (skin2, oak, brass ...)
     assets2d/parts/*.txt          KINDS: what several pictures share (person, arm, eye, wheel ...)
@@ -116,8 +116,8 @@ telling parts big and clear, small detail left out. Front view or a slight 3/4 v
 4. Place parts on named places (`at head.top`), so that a change of one carries the others.
 5. A setting is there because pictures differ in it. No setting nobody sets, no kind used once by one picture for no reason.
 
-    node tools/pic2d.mjs sheet OUT.png words... [--big]    look at pictures
-    node tools/pic2d.mjs build words...                    write the SVG files and the index
-    node tools/pic2d.mjs parts id                          the names of a picture's parts
-    node tools/pic2d.mjs check                             everything draws; unused kinds; sizes
-    node tools/pic2d.mjs concepts                          which dictionary concepts have no picture yet
+    node code/tools/pic2d.mjs sheet OUT.png words... [--big]    look at pictures
+    node code/tools/pic2d.mjs build words...                    write the SVG files and the index
+    node code/tools/pic2d.mjs parts id                          the names of a picture's parts
+    node code/tools/pic2d.mjs check                             everything draws; unused kinds; sizes
+    node code/tools/pic2d.mjs concepts                          which dictionary concepts have no picture yet

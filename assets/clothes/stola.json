@@ -1,41 +1,40 @@
 {
-  "name": "Stola",
-  "kind": "garment",
-  "layer": 3,
-  "skirted": true,
-  "_about": "the stola: a Roman matron's long sleeveless dress over her tunica, girded high under the breast, falling in folds to the feet",
-  "fabrics": {
-    "main": {
-      "pattern": "fabrics/plain",
-      "palette": "saffron"
-    },
-    "trim": {
-      "pattern": "fabrics/braid",
-      "palette": "gold-braid"
-    }
+ "name": "Stola",
+ "kind": "garment",
+ "type": "dress",
+ "period": "antiquity",
+ "layer": 3,
+ "skirted": true,
+ "_about": "the stola: a Roman matron's long sleeveless dress over her tunica, girded high under the breast, falling in folds to the feet",
+ "fabrics": {
+  "main": {
+   "pattern": "fabrics/plain",
+   "palette": "saffron"
   },
-  "use": [
-    {
-      "use": "clothes/components/bodice",
-      "params": {
-        "to": "chest + 0.03",
-        "neckline": "square",
-        "neckFront": 0.08,
-        "neckBack": 0.05,
-        "neckWidth": 70
-      }
-    },
-    {
-      "use": "clothes/components/skirt",
-      "params": {
-        "from": "chest + 0.03",
-        "to": "floor - 0.03",
-        "flare": 0.1,
-        "fit": "ring",
-        "pleats": 20,
-        "hem": 0.02,
-        "cling": 0.7
-      }
-    }
-  ]
+  "trim": {
+   "pattern": "fabrics/braid",
+   "palette": "gold-braid"
+  }
+ },
+ "use": [
+  {
+   "use": "clothes/components/frock",
+   "pass": true
+  }
+ ],
+ "params": {
+  "neckline": "square",
+  "neckFront": 0.08,
+  "neckBack": 0.03,
+  "neckWidth": 56,
+  "sleeves": "straps",
+  "armhole": 0.128,
+  "waistline": "empire",
+  "skirt": "column",
+  "pleats": 20,
+  "cling": 0.6,
+  "hem": 0.02,
+  "length": "floor - 0.03",
+  "bodicePleats": 20
+ }
 }
