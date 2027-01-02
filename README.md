@@ -39,7 +39,7 @@ procedural — no textures, no model files.
     assets2d/       the 2D pictures (SVG and the text they are drawn from)
     docs/           architecture, engines, world, networking, items ...
     temp/           scratch, screenshots, browser profiles, backups -- not committed, may be emptied
-    local/          what is made or large and not committed: pregen/ (the cache), dist/ (the built page), texture/
+    local/          what is made or large and not committed: pregen/ (the cache), dist/ (the built page), texture/, pycache/ (Python's compiled files: PYTHONPYCACHEPREFIX)
 
 A page names files from its own folder (`../js/...`, `../../assets/...`), a module from its own (`import.meta.url`): serve
 the project's root, nothing else is needed. Scratch goes to `temp/`, never to `/tmp`: that is the machine's memory here.

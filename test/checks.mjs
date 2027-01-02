@@ -18,8 +18,10 @@ const CHECKS = [
   ["fauna", "faunacheck.mjs"],
   ["furnish", "furnishcheck.mjs", "--tables"], ["drive", "drivecheck.mjs"], ["lift", "elevatorcheck.mjs"], ["boat", "boatcheck.mjs"],
   ["town", "towncheck.mjs"],
+  ["row", "rowcheck.mjs"],   // (a world of several monuments: side by side on the grown land, never one on the other)
   ["economy", "economycheck.mjs"],   // (the town's trade: no unit lost, bread on the market)
   ["country", "countrycheck.mjs"],   // (the land past the home: no step at the border, places dry and level, roads dry, the river whole)
+  ["wgsl", "wgslcheck.mjs"],   // (every shader function before a WGSL validator, naga: local/cargo)
   ["roof", "roofcheck.mjs"],   // (every numeric gable / hip roof over the wall boxes under it: yaw 0 runs its length along z)
   ["deck", "deckcheck.mjs"],   // (every ship walked over from its gangplank: no castle, poop or cabin without a way to it)
   ["hull", "hullcheck.mjs"],   // (every ship has a plan at the water: what keeps the water out of it)
@@ -29,6 +31,7 @@ const CHECKS = [
   ["material", "materialcheck.mjs"],   // (every material an item names is a colour, a role of its own or in the library)
   ["hidden", "hiddencheck.mjs"],   // (no part of an item wholly inside one of its own square boxes: never seen)
   ["doorwalk", "doorwalk.mjs"],   // (the walker gets through every door of the village and the dwellings, along its own axis)
+  ["hung", "hungcheck.mjs"],   // (every door of assets/doors hangs at the doorway its file points to)
   ["archtext", "archtextcheck.mjs"],   // (every building said as text and read back builds the very same)
   ["assembly", "asmcheck.mjs"],   // (one assembly of every architecture asset read by five: no furniture set left out by
                                      //  room.js fitFurniture -- a hanging item wants `solid: false` --, no two copies of one item part
@@ -54,7 +57,7 @@ const want = argv.filter((a, i) => !(ji >= 0 && (i === ji || i === ji + 1)));
 const run = want.length ? CHECKS.filter(([n]) => want.some((w) => n.includes(w))) : CHECKS;
 const one = ([name, file, ...args]) => new Promise((done) => {
   const t0 = Date.now(), out = [];
-  const c = spawn(file.endsWith(".py") ? "python3" : process.execPath, [path.join(HERE, file), ...args]);
+  const c = spawn(file.endsWith(".py") ? "python3" : process.execPath, [path.join(HERE, file), ...args], { env: { PYTHONPYCACHEPREFIX: path.join(HERE, "../local/pycache"), ...process.env } });   // (Python's compiled files stay out of code/)
   c.stdout.on("data", (b) => out.push(b)); c.stderr.on("data", (b) => out.push(b));
   c.on("close", (status) => done({ name, ok: status === 0, secs: (Date.now() - t0) / 1000, text: Buffer.concat(out).toString("utf8") }));
 });

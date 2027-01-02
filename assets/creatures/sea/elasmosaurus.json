@@ -1,0 +1,170 @@
+{
+ "name":"elasmosaurus",
+ "kind":"parts",
+ "facet":false,
+ "flags":{"fly":{"alt":[1.0,3.0],"speed":[1.2,2.0],"hz":0.45}},
+ "colors":{"body":"#48545a","belly":"#ccc8b4","tooth":"#e4dcc4","mouth":"#5a3030"},
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[0.205,0.0,0.0],"c":[-0.82,0.0,0.0],"b":[-1.845,0.0,0.0],"r1":0.615,"r2":0.451},"pos":[0.0,0.0,0.0],"color":"@body","anim":{"axis":"z","deg":1.2,"speed":0.45,"phase":1.2}},
+{
+"shape":"sphere",
+"color":"@body",
+"each":"id parent size anim",
+"columns":{"pos":{"packed":"QfU,zj0##pqm@ly9#&nW4#&`]3#&Ws1##twqv%ikt%##u^hC#&","row":3,"per":1000000,"back":0}},
+"rows":[
+["neck1","body",{"r":0.246},{"axis":"y","deg":1.5,"speed":0.225,"phase":0}],
+["+","neck1",{"r":0.205},{"axis":"y","deg":2.0,"speed":0.225,"phase":-0.6}],
+["+","+",{"r":0.164},{"axis":"y","deg":2.5,"speed":0.225,"phase":-1.2}],
+["+","+",{"r":0.123},{"axis":"y","deg":3.0,"speed":0.225,"phase":-1.8}],
+["head","+",{"r":0.1435},{"axis":"y","deg":1.5,"speed":0.225,"phase":-2.6}],
+["tail1","body",{"r":0.205},{"axis":"y","deg":4,"speed":0.225,"phase":0}],
+["+","tail1",{"r":0.1025},{"axis":"y","deg":7,"speed":0.225,"phase":-0.8}]
+]
+},
+{
+"both":[
+{
+"shape":"sphere",
+"color":"@body",
+"each":"id parent size pos anim",
+"rows":[
+["foreL","body",{"r":0.1025},[0.0,-0.246,0.8405],{"axis":"x","deg":20,"speed":0.45,"phase":0}],
+["foreFL","foreL",{"r":0.082},[0.0,0.0,0.0],{"axis":"z","deg":12,"speed":0.45,"phase":1.57}],
+["foreTL","foreFL",{"r":0.0615},[-0.405285,-0.22796,1.266285],{"axis":"x","deg":6,"speed":0.45,"phase":-0.7}]
+]
+}
+]
+},
+{
+"both":[
+{
+"shape":"sphere",
+"color":"@body",
+"each":"id parent size pos anim",
+"rows":[
+["hindL","body",{"r":0.1025},[-1.64,-0.205,0.615],{"axis":"x","deg":20,"speed":0.45,"phase":-2.3}],
+["hindFL","hindL",{"r":0.082},[0.0,0.0,0.0],{"axis":"z","deg":12,"speed":0.45,"phase":-0.73}],
+["hindTL","hindFL",{"r":0.0615},[-0.51906,-0.186755,1.037915],{"axis":"x","deg":6,"speed":0.45,"phase":-3.0}]
+]
+}
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mottle":{"amount":0},
+"mesh":{"cell":0.0246,"tris":[10000,3000],"focus":{"head":3},"far":10},
+"shape":[
+{
+"color":"@body",
+"pat":"plesio",
+"each":"id type c= r= bone pts|4|1000000|1",
+"columns":{
+"k":{"packed":"V]8#&[S(ZS(jV.#*kV.tX2#*jQ%kQ%","row":1,"per":100000,"back":0,"flat":1},
+"c":{"packed":"~^+#&aT*Z6##ou3[6##ar-zm%##eH~n'##[a/VR&##yzh%^p&##zm%{.##eHuD##~v%g)##","row":3,"per":10000,"back":0},
+"r":{"packed":"Qu['[r_%fem&`sa%ZS(oW0yY4oW0tcDVq]%fU,zY4[S(ZS(pW0jue%##ZhLt}R%~eHUtQ%ud%ZS(jg*fU,~v%ae&oW0pR'[6","row":3,"per":100000,"back":0}
+},
+"rows":[
+["trunk","ell",0,0],
+["chest","",0,0],
+["hips","",0,0],
+["back","",0,0],
+["belly","",0,0],
+["neck0","tube",null,null,null,"[hLkV.##pbm/plT%`r-##ogv/##kw&##Zn6##Qw%##kQ%##kQ%##pZ%##pZ%##fH"],
+["+","",null,null,"neck1","a}c)[~2##f[n.pT;~e(##_zn.a_Y(Ug&##XnX%##W_%##^t(##cS%##{_(##tk%##Uj("],
+["+","",null,null,"+","pv{IydU%##v|q+`gw?xTJ##v~m,##_h%##sT(##WR%##Sj(##q`%##qT(##uY%##y_("],
+["+","",null,null,"+","a}no%V{W&##h{w(~mje%n{u%##ljd)##dR%##qT(##jT%##qT(##dV%##]n'##vN##_n'"],
+["+","",null,null,"+","QVbg&b[k'##w~Y'~eR]&^TV'##]kf'##|a%##Vd'##}O##]n'##}G##fr&##Ws3##ov%"],
+["neckroot","ell",0,0],
+["tail0","tube",null,null,null,"trlK#&pqs*kvYI#&oqs*U-#&oz<V-#&~n'"],
+["+","",null,null,"tail1","t|nO#&frd*u_UJ#&tUx+U-#&QV-V-#&[S("],
+["+","",null,null,"+","~Uq]%#&uwa'fTzW%#&tk`(V-#&zm%U-#&ud%"],
+["cranium","ell",0,0,"head"],
+["snout","",0,0,""],
+["jaw","",0,0,""],
+["throatH","",0,0,""]
+]
+},
+{
+"bone":"head",
+"mirror":true,
+"each":"id type k color c r pat pts|4|1000000|0 op",
+"rows":[
+["hinge","ell",0.0205,"@body",[7.093,0.1845,0.1312],[0.0615,0.0533,0.0451],"plesio"],
+["brow","",0.0246,"",[7.2652,0.3198,0.0738],[0.0738,0.02665,0.0369],""],
+["mouth","tube",0.0082,"@mouth",null,null,null,"Qzmp'Vgh(##kV.`dk&UR&V^l%##ogq&##a|?##~UR&UR&QV-oR'","sub"]
+]
+},
+{
+"type":"horn",
+"bone":"head",
+"color":"@tooth",
+"mirror":true,
+"aspect":1.0,
+"each":"id pts|4|1000000|1",
+"columns":{
+"up":{
+"packed":"dy(cy&[U,%dv)Q%C|y)E2^~)S%iy(h]'`V,o&[9V&Z%];40i:BW%z8Iq%e8T%.h8)j%q:v%s%U>,4_>Fv'm={&Q&x=a%:k9W&,b;{&j&p@q%f&l?y%](pB}(<WE@",
+"row":3,
+"per":10000,
+"back":4
+}
+},
+"rows":[
+["toothU0","pV}o'avs(kV.ff(tZto'ZTy(ff(ef(ef(fn&~^+oZ%kQ%`?ym%V-fHZ6~v%##pZ%eHtd%U-"],
+["toothL0","[Ruo'uUZ(VT:ff(Zkoo'~xV(U}0ef(oZ%`?UR&oZ%kQ%[6ym%V-kQ%fHtd%##fH[6~v%U-"],
+["toothU1","[^ho'kcr([{=ff(ouao'o[v(Z~2ef(Z[&ud%Ux'oZ%fHeHym%V-kQ%Z6ym%##kQ%`?ym%U-"],
+["toothL1","aj]o'uUZ(QvDff(`TWo'~xV(~p;ef(td%eHZ[&oZ%kQ%fHtd%V-fH[6ym%##kQ%a?ym%U-"],
+["toothU2","VZQo'a~q(poIff(Z|yn'Zeu(oj@ef(td%kQ%`e&oZ%kQ%`?td%V-fH`?td%##kQ%`?ym%U-"],
+["toothL2","zpun'f`[(QkQ%ff(Zorn'`_Y(~TLef(fH[6pZ%oZ%fHa?td%V-fH[6td%##kQ%fHym%U-"],
+["toothU3","f|in'kkp(avU%ff(tzfn'olr(`aPef(a?Z6kQ%oZ%fHZ6oZ%V-kQ%eHym%##fHZ6td%U-"],
+["toothL3","kZ_n'u{[(fg[%ff(eY]n'~hZ(ewW%ef(ud%kQ%kw&oZ%kQ%[6ym%V-fHa?oZ%##fHa?td%U-"],
+["toothU4","VgRn'[}o(fV`%ff(~e~m'~bq(eg[%ef(ud%eHfn&oZ%fH`?td%V-fH`?oZ%##fH`?td%U-"],
+["toothL4","a|um'[s](ace%ff(t{tm'yV](`kc%ef([[&zm%a](oZ%fHa?oZ%V-kQ%a?oZ%##a?[6td%U-"],
+["toothU5","zYjm'uWo(Vnh%ff(`Yim'Uto(Uvf%ef([[&ym%a](oZ%a?Z6td%V-kQ%eHoZ%##a?Z6oZ%U-"],
+["toothL5","ff^m'[s](uok%ff(ye]m'yV](twi%ef(VR&zm%[S(oZ%fH[6oZ%V-a?a?oZ%##kQ%a?oZ%U-"],
+["toothU6","V{Qm'uWo(fqn%ff(jz~l'Uto(eyl%ef(Qw%td%Vx'oZ%fH`?jQ%V-fH`?td%##a?`?jQ%U-"],
+["toothL6","pXtl'[s](z`q%ff(UXsl'yV](yho%ef(Qw%ud%Vx'oZ%a?a?oZ%V-fHa?oZ%##fH[6jQ%U-"],
+["toothU7","[ehl'uWo(a}s%ff(odgl'Uto(`Wr%ef(zm%td%Qo'oZ%fHZ6jQ%V-a?`?oZ%##fH`?jQ%U-"],
+["toothL7","zy[l'[s](ulv%ff(eT[l'yV](ttt%ef(zm%pZ%Qo'oZ%fHfHoZ%V-fHV-jQ%##a?fHoZ%U-"],
+["toothU8","fW~k'uWo(VRy%ff(~`}k'Uto(UZw%ef(zm%oZ%ze'oZ%fH`?oZ%V-a?`?eH##a?Z6oZ%U-"],
+["toothL8","Vmrk'[s]([S{%ff(ouqk'yV](URy%ef(ud%pZ%pR'oZ%fHa?jQ%V-a?[6eH##a?a?oZ%U-"],
+["toothU9","pxfk'uWo(aT}%ff(ZSfk'Uto(ZS{%ef(ud%oZ%pR'oZ%a?Z6jQ%V-a?`?jQ%##fH`?jQ%U-"],
+["toothL9","[VZk'[s](k_Q&ff(t_Yk'yV](e^}%ef(pZ%pZ%kw&oZ%fH[6jQ%V-[6a?jQ%##fH[6eHU-"],
+["toothU10","zk|j'uWo(kVS&ff(et{j'Uto(eUQ&ef(pZ%jQ%fn&oZ%[6`?eHV-fHZ6jQ%##a?`?eHU-"],
+["toothL10","fwpj'[s](k|T&ff(~Qpj'yV](e{R&ef(kQ%kQ%fn&oZ%a?[6jQ%V-a?a?eH##a?a?eHU-"]
+]
+},
+{
+"type":"sheet",
+"k":0.0205,
+"color":"@body",
+"pat":"plesio",
+"mirror":true,
+"each":"id pts|4|1000000|1 tris bones skin",
+"rows":[
+["fore0","Qwx%ocf)[QS4[^:ZY]'[Re(t]`.Z^:Qw%ar-oSZ%##ZS(u['~Z6##ef(VR&`j/##jo(Qw%tq,##Ux'kQ%ty*##ye'kQ%Up)##t['fHjo(##oR'kQ%ZS(##ym%[6ye'##jQ%[6jw&#&a?`e&##[6V-ym%##kQ%[6ym%##kQ%V-ym%##fHV-jQ%##a}s%Qq;`v{&##Qg)[s?o^e'##yY4ud%op*##UR&V-`e&##uS)V-U-##kV.Z6kQ%##Ql2U-ae&##Ve6eHu['##uf9Z6Qo'##u^;eH[S(##aw6Z6VR&##Vu2##V-##Vu2##oZ%##Ql2fHen&##Ql2fHUp)##Qd4[[&es/##[pJ[q+j{N##",{"packed":":(plD##fPey-fy-fy-ePplD##ey-ey-fy-.&yx.yx.fy-t|'t|'###o{)o{)p{)#ePeP#####z}%o{)#`}&Z|(z}%###fPfP","row":3,"per":1000,"back":0,"runs":1,"flat":1},["foreFL","foreTL"],{"packed":"#0fPfP#FePeP#,","row":2,"per":1000,"back":0,"flat":1}],
+["+","frNeXd)[]t3fjPtRn&kUk(tSS/ejPph,[q+U|O##[6fn&tX2##eHzm%tq,##Z6pZ%op*##`?fHjo(##Z6a?ZS(##V-a?ye'#&a?`e&##pZ%[6UR&##zm%V-~v%##Qw%V-oZ%##Qw%V-oZ%##Qw%V-jQ%##Qw%V-eH##pZ%V-jQ%##ogq&ukBe^u'##[vQ(kt1Usq%##ko(V-#&uy*Z6fH##ph,##kQ%##p`.U-ud%##[a/`?Qw%##ua0##zm%##pW0Z6pZ%##k_,V-U-##Vh+##`?##az+V-ym%##Vh+a?`e&##Q_+a?Ux'##[q+pZ%e^*##[i-VR&`j/##pr>pp*ySJ##",{"packed":"plD##fPePplD#&ZmCfPePumB##olD`nA#&t|'##ov2ku4uw0fP`nAfPpv2Vv3ov2##y}%#,z}%#,y}%#,z}%#,y}%##pv2U{*tw0ePVv3ePeo?V{*fo?##`nA##[w1Vv3Zw1##y}%#&z}%#&y}%#&z}%#&y}%#&z}%#&y}%#&z}%##tw0`}&[w1","row":3,"per":1000,"back":4,"flat":1},["foreFL","foreTL"],{"packed":"#2fPfP#BePeP#.","row":2,"per":1000,"back":0,"flat":1}],
+["+","Vm4jjb)zal3uwi%eqn%[]w(~ql0twi%uq,px(Uj?##zm%Qw%oh,##kQ%fHy])##a?a?ZS(##V-fHjw&##[6V-`e&##V-[6UR&##[6[6ym%##[6##td%##[6[6oZ%##a?V-oZ%##[6V-eH##fH##jQ%##a?[6`?##pZ%U-Z6##y{}(fW@Z_f'##kxo*td%uy*##Qo'##[6##fn&#([[&V-Z6##ae&U-`?##VR&[6U-##ae&##jQ%##VR&##`?##VR&[6td%##[[&V-oZ%##VR&[6~v%##[[&V-en&##ae&fHoR'##kw&fHox(##ff(ud%Zq+##fc3ff(~h=##",{"packed":"B(plD##fPZw1[w1[w1ePplD##Zw1Zw1[w1#Uv3Uv3ku4#ePeP##","row":3,"per":1000,"back":0,"runs":1,"flat":1},["foreFL","foreTL"],{"packed":"#>fPfP#*ePeP#:","row":2,"per":1000,"back":0,"flat":1}],
+["hind0","`R`Fthk(Q|X/[^:kWaDpRr't`e*Z^:k_,k_,jkR%##oZ%pR'~c4##oR'VR&yr.##en&ud%eU,##oR'pZ%op*##`e&fHy])##Z[&kQ%jo(##Z[&a?ZS(##td%a?ye'##eHa?en&##V-V-UR&##[6[6ym%##a?V-td%##fHV-oZ%##fHV-jQ%##Vh~%Q[6j[]&##pYDu^;yXy&##ZX1ud%`z+##ym%[6Z[&##Vx'##V-##ph,Z6[[&##fs/eHze'##aY3eHz])##fZ5jQ%Qg)##fR7jQ%kg*##kl3eHVx'##ua0Z6Qw%##pW0##fH##Qt0##eH##Qt0a?oR'##[~2zm%oh,##VgJVp)j~C##",{"packed":"4(plD##fPU{*V{*V{*ePplD##U{*U{*V{*#U{*Uq<kz+###fPfP#ePVv3##0&##ov2fP##[|([|(#jz+V{*V{*.&p{)p{)p{)t|'t|'###o{)Z|(##","row":3,"per":1000,"back":0,"runs":1,"flat":1},["hindFL","hindTL"],{"packed":"#0fPfP#FePeP#,","row":2,"per":1000,"back":0,"flat":1}],
+["+","oeSGZph(Vsv.fjP[q}D[qv'Zw}*ejPV}0kg*`SI##VR&[[&oW0##[6ud%`z+#&kQ%Up)#&fHef(#&a?~n'##V-a?jw&##[6[6Z[&##kQ%V-~v%##ud%[6td%##ud%##eH##zm%[6jQ%##zm%U-`?##ud%[6eH##pZ%##Z6##ear%us@Ukk'##uSt'Vh+ezL##Vx'##[6##Vp)Z6zm%##uy*U-Qw%##ph,`?[[&##QV-Z6pR'##p`.Z6kw&##ar-`?fn&##uy*U-a?##kg*V-V-##pp*U-Z6##f^*[6oZ%##pp*[6`e&##zT+fHjo(##[i-zm%yz,##Qa?z])ZkA##",{"packed":"plD##fPePplD#&ZmCfPePumB##olD`nA#&t|'##ov2ku4uw0fP`nAfPpv2Vv3ov2##y}%#,z}%#,y}%##fP[|(fPePjz+eP##[|(#&y}%##[w1`x/Zw1##kp=##eo?z}%fo?##`nA##[w1Vv3Zw1##y}%#&z}%#&y}%#&z}%#&y}%#&z}%#&y}%##Zw1Vv3[w1##`nA##","row":3,"per":1000,"back":4,"flat":1},["hindFL","hindTL"],{"packed":"#2fPfP#BePeP#.","row":2,"per":1000,"back":0,"flat":1}],
+["+","`qiGZxf(kml.uwi%a^RFkdR(~TY,twi%VW/Vx'`g:##fn&ud%Uh+##pZ%kQ%ef(##kQ%[6t['##a?[6`e&##[6[6Z[&##[6[6~v%##[6V-oZ%##a?V-td%##[6##eH##a?[6oZ%##[6V-`?##[6##`?##fH##`?##kQ%V-Z6##`]s'z|@`}k'##p`q)eU,ksP##u['##a?##[[&##V-##zm%U-U-##[[&V-V-##zm%U-Z6##VR&[6Z6##VR&U-Z6##zm%V-eH##VR&[6jQ%##VR&##td%##VR&[6ym%##[[&[6jw&##pR'fH~n'##px(kQ%e^*##Qd4Qo'~R8##",{"packed":"B(plD##fPZw1[w1[w1ePplD##Zw1Zw1[w1#Uv3Uv3ku4#ePeP##","row":3,"per":1000,"back":0,"runs":1,"flat":1},["hindFL","hindTL"],{"packed":"#>fPfP#*ePeP#:","row":2,"per":1000,"back":0,"flat":1}]
+]
+}
+],
+"eyes":{
+"at":[7.27545,0.3075,0.1025],
+"from":[7.27545,0.246,0.0],
+"r":0.0287,
+"color":"#100c06",
+"iris":"#6a5a26",
+"pupil":"round",
+"lid":false,
+"sink":0.35,
+"socket":1.05,
+"bone":"head"
+}
+},
+ "coats":[{"each":"name body belly","rows":[["blue-grey"],[""],["dark","#343a3e","#b4b2a4"],["sand","#7a7258","#d8cfb0"]]}],
+ "_about":"ELASMOSAURUS (2027-01-01, code/tools/creaturegen/rework/living5/deeptime.py) -- EXTINCT: the longest neck in the sea, 11 m in all and more than HALF OF IT NECK, seventy-two bones of it, with a small head of fangs like a trap at the far end; western inland sea of North America, 80 million years ago. From the plesiosaurus's rig, its four neck joints drawn out, at 2.05. It flew under water on four paddles and let the head come down out of the dark into the shoals. When Cope first put it together in 1868 he set the head on the tail, and never lived it down. Coats: blue-grey; dark; sand."
+}

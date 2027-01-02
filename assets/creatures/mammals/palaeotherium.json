@@ -1,0 +1,135 @@
+{
+ "headForm":"pig",
+ "name":"palaeotherium",
+ "graze":0.6,
+ "rest":0.8,
+ "kind":"mammal",
+ "headScale":0.741,
+ "rear":[-0.3125,0.815132,0.0,0.5,0.4125,0.375],
+ "front":[0.275,0.876974,0.0,0.475,0.4,0.3625],
+ "neck":[0.625,0.95,0.0,1.220875,1.053245,0.0,0.275,0.1875],
+ "head":[1.221311,1.040753,0.0,0.275],
+ "muzzle":[1.294029,1.035787,0.0,1.636614,0.967702,0.0,0.17,0.09],
+ "nose":[1.690073,0.869508,0.0,0.045],
+ "ears":[1.127844,1.210094,0.135,1.122958,1.350008,0.16,0.045,0.025],
+ "eyes":[1.405207,1.147235,0.1375,0.05],
+ "legs":{"front":[0.375,0.6375,0.225,0.291429],"hind":[-0.575,0.55,0.225,0.259722],"radii":[0.0875,0.0625,0.05],"foot":[0.0625,0.0375,0.0625]},
+ "tail":{"c":[-0.76,0.94],"R":0.06,"a0":0.3,"a1":-1.2,"r1":0.02,"r2":0.01,"n":3,"sway":12,"speed":1.0},
+ "c":{
+"body":"#8a6a4a",
+"muzzle":"#8a6a4a",
+"ear":"#6e543c",
+"leg":"#5a4432",
+"tail":"#5a4432",
+"eye":"#1e1612",
+"nose":"#2a211c",
+"nostril":"#1e1814",
+"foot":"#2a2420",
+"snout":"#4a3a2e",
+"joint":"#5a4432",
+"back":"#6e5238",
+"cheek":"#8a6a4a",
+"throat":"#a88a66",
+"earRim":"#e8e4de",
+"earIn":"#6a605a",
+"crest":"#2a2624",
+"pale":"#b89a74"
+},
+ "print":"cloven",
+ "sculpt":{
+"keep":["tail\\d*"],
+"mesh":{"tris":[6500,2100],"cell":0.0202,"focus":{"head":4}},
+"shape":[
+{
+"type":"ell",
+"pat":[{"when":"calf","v":"stripes"}],
+"each":"id k color rot hair mirror",
+"columns":{
+"c":{"packed":"Uq<zp{7##Vq<Sij)##~o{)sz1##kam1qg:##ovU6dSs*##etY&]Zc<[hk'[^x8g|2Zhk'oq_&fT_)##","row":3,"per":1000000,"back":5},
+"r":{"packed":"plX1sZ{)fjW*etY&mYd&ys7tww'zn,ydHetY&e~Hfj>kfs&uRw'chAetY&`rGqQ_'aTo%Qz:pW_'zic(obu'`nA","row":3,"per":1000000,"back":0}
+},
+"rows":[
+["barrel",0.125,"@body"],
+["back",0.125,"@back",[0,0,2],0.5],
+["loin",0.125,"",[0,0,2],0.5],
+["shoulderTop",0.125,"",[0,0,-6],0.5],
+["rump",0.125,"@body",[0,0,10]],
+["ham",0.0875,"",[0,0,18],null,true],
+["shoulder",0.125,""],
+["belly",0.1125,""]
+]
+},
+{
+"each":"type id color k bone mirror c= r a= b= ra rb kc rot pat pts|4|1000000|0 op",
+"columns":{
+"c":{
+"packed":"tcY4[^x8##xcXN]n^'##SuX%qWr'[SR'ZnR&jdR*t|Y%nXX7Rnr*uwb&pvBVZz+u^Eoqe8]u})t^Etrb%dzu*u^EpWT9npX(zs7#&thKZ^x8_}3uhK#&thKjXkT%cq~6Ugh(fjHpv2fo?",
+"row":3,
+"per":1000000,
+"back":0
+},
+"a":{
+"packed":"S[_?^`u;##bxS7epY.Q[|(##zvu*##Z^x8iV^(##Uq<Zeb)##zTj9iiq&a_4#&olDtXx8bt9plD#&olD[hq9mdp5o{k(kQt%URi'##o_~6aza*##tcx&~y}%##",
+"row":3,
+"per":1000000,
+"back":0
+},
+"b":{
+"packed":"tycBViR;##TiX:pqw3Q[|(ka0syc(##y_p9ltk'##pRIXTR(##fev9reu%ur9#&jfOtXx8qS(kfO#&jfOsRSHiWQ;Zhf(fy-~y}%##b{p-a|(##ys7o]`%##",
+"row":3,
+"per":1000000,
+"back":0
+}
+},
+"rows":[
+["ell","dock","@body",0.075,null,null,0,[0.075,0.0625,0.0625]],
+["","cranium","",0.07125,"head",null,0,[0.19,0.178125,0.16625],null,null,null,null,null,[0,0,2]],
+["","ear","@ear",0.0285,"",true,0,[0.04275,0.076,0.0266],null,null,null,null,null,[25,0,-8]],
+["","cheek","@cheek",0.059375,"",true,0,[0.1425,0.095,0.07125],null,null,null,null,null,[0,0,2]],
+["cone","face","@body",0.059375,"",null,null,null,0,0,0.11875,0.082],
+["ell","arm","",0.075,"legFLu",true,0,[0.125,0.236786,0.1],null,null,null,null,null,null,[{"when":"calf","v":"stripes"}]],
+["cone","forearm","@leg",0.0375,"",true,null,null,0,0,0.075,0.0475],
+["sphere","knee","@joint",0.0187,"legFLl",true,0,0.045,null,null,null,null,0.015],
+["cone","cannon","@leg",0.0187,"",true,null,null,0,0,0.0425,0.0375],
+["ell","thigh","@body",0.075,"legHLu",true,0,[0.1625,0.213889,0.1125],null,null,null,null,null,null,[{"when":"calf","v":"stripes"}]],
+["cone","gaskin","@leg",0.0375,"",true,null,null,0,0,0.075,0.0438],
+["tube","ham","@body",0.0625,"",true,null,null,null,null,null,null,null,null,null,"~ov2adu0[|Y(kfs&kp=rjl%##Uq<kp=m|s%##Uq<kp=k|s%##Uq<"],
+["sphere","hock","@joint",0.0187,"legHLl",true,0,0.04,null,null,null,null,0.015],
+["cone","hcannon","@leg",0.0187,"",true,null,null,0,0,0.0425,0.0375],
+["","toeo","@foot",0.0075,"footFL",true,null,null,0,0,0.033,0.0206,0.0037],
+["sphere","dewo","",0.01,"",true,0,0.0125,null,null,null,null,0.0025],
+["cone","toei","",0.0075,"",true,null,null,0,0,0.033,0.0206,0.0037],
+["sphere","dewi","",0.01,"",true,0,0.0125,null,null,null,null,0.0025],
+["cone","htoeo","",0.0075,"footHL",true,null,null,0,0,0.033,0.0206,0.0037],
+["sphere","hdewo","",0.01,"",true,0,0.0125,null,null,null,null,0.0025],
+["cone","htoei","",0.0075,"",true,null,null,0,0,0.033,0.0206,0.0037],
+["sphere","hdewi","",0.01,"",true,0,0.0125,null,null,null,null,0.0025],
+["cone","neckCol","@body",0.09,"neck",null,null,null,0,0,0.25,0.135],
+["","neckUnder","",0.08,"",null,null,null,0,0,0.17,0.09],
+["","muzzleP","",0.03,"head",null,null,null,0,0,0.084,0.056],
+["ell","lipP","@snout",0.025,"",null,0,[0.05,0.058,0.05],null,null,null,null,null,[0,0,-25]],
+["cone","jawP","@body",0.03,"",null,null,null,0,0,0.065,0.035],
+["ell","nostrilP","@nostril",0.004,"",true,0,[0.016,0.012,0.01],null,null,null,null,null,null,null,null,"sub"],
+["tube","mouthP","",null,"",true,null,null,null,null,null,null,0.003,null,null,"Z~jGp_x7zs7[|(oq_&anAkkF##etY&anAVq<eP","paint"]
+]
+},
+{
+"type":"ell",
+"op":"paint",
+"color":"@pale",
+"kc":0.012,
+"r":[0.022,0.2,0.5],
+"rot":[0,0,10],
+"each":"id c",
+"rows":[["bar0",[0.1,1.02,0]],["+",[-0.1,1.02,0]],["+",[-0.3,1.02,0]],["+",[-0.5,1.02,0]]]
+}
+],
+"shade":{"on":"@body","back":0.93,"belly":1.06,"k":0.15,"at":0.0,"low":0.8,"lowAt":-0.5},
+"eyes":{"at":[1.349557,1.111161,0.083125],"from":[1.266688,1.102374,0.0],"r":0.021375,"iris":"@eye","lid":"#c08878","sink":0.5}
+},
+ "shy":11,
+ "params":{},
+ "coats":[{"name":"brown, faintly barred","each":"","rows":[[],[]]},{"name":"grey","body":"#7c7064","back":"#5f554c","pale":"#a89c8c"}],
+ "_coats":"COATS: brown, grey, both with pale bars (guesses)",
+ "_about":"PALAEOTHERIUM (2027-01-01, code/tools/creaturegen/rework/living6/extinct.py) -- EXTINCT: a cousin of the horses that had the islands of Europe to itself 40 million years ago; this is the great one, P. magnum, 1.3 m at the shoulder. Cuvier pieced it together from bones of the gypsum quarries of Montmartre and drew it as a tapir; a whole skeleton showed another beast: LONG LEGS, a LONG NECK, a browser more like an okapi or a small horse, on three toes, without a trunk. From the tapir's sculpt on higher legs and a longer neck. Coats: brown, grey."
+}

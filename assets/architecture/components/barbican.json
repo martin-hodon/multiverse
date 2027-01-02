@@ -1,0 +1,11 @@
+{"name": "Barbican",
+"_about": "A BARBICAN: the walled lane a castle or a town set before its gate, so that whoever forced the first gate stood in a trap under the walls on both sides. Two curtain walls `len` long and `T` thick, `W` of clear way between them, `H` high to their walks; at the outer end a gate block `D` deep and `Hg` high with a passage through it, a round turret `R` in radius on each of its corners (`round-keep`). The outer gate looks to +z; the near end (z 0) is open and is set against the gatehouse it covers. Warwick, Alnwick and the Arundel gate have such lanes, Krakow and Carcassonne round ones.",
+"params": {"detail":4,"W":4.4,"_W":"the way's clear width","len":14,"T":1.8,"H":6,"D":3.6,"Hg":9,"R":2.1,"gateW":3.2,"gateS":2.8,"_gateS":"where the arch springs","merlon":"square","B":"W + 2 * T","_B":"over the walls"},
+"build": 6,
+"parts": {
+"lane": {"type":"box","width":"W","length":"len + D","height":0.1,"at":[[0,0,"(len + D) / 2",0]],"walked":true,"_about":"the paved lane between the walls and through the outer gate"},
+"side walls": {"type":"component","use":"components/curtain-wall","params":{"L":"len","T":"T","H":"H","pt":0.5,"ph":0.9,"step":1.8,"mw":1.0,"mh":0.8,"merlon":"merlon","ih":0.6,"it":0.3},"at":[["(W + T) / 2",0,"len / 2",1.5707963],["0 - (W + T) / 2",0,"len / 2",-1.5707963]],"_about":"the two walls of the trap, their battlements outward"},
+"gate block": {"type":"wall","width":"B","height":"Hg","thickness":"D","glass":false,"openings":[{"at":"B / 2","width":"gateW","sill":0,"springing":"gateS","head":{"profile":"pointed","spread":0.5}}],"at":[[0,0,"len + D",0]],"_about":"the outer gate, a passage through its whole depth"},
+"gate battlements": {"type":"component","use":"components/crenellation","params":{"L":"B - 2 * R * 0.6","t":0.5,"h":0.9,"step":1.8,"mw":1.0,"mh":0.8,"merlon":"merlon"},"at":[[0,"Hg","len + D - 0.25",0],[0,"Hg","len + 0.25",0]]},
+"turrets": {"type":"component","use":"components/round-keep","params":{"R":"R","H":"Hg","storeys":3,"crown":"platform","Hg":1.9,"corH":0.7,"gW":0.3},"at":[["B / 2",0,"len + D - R * 0.4",0],["0 - B / 2",0,"len + D - R * 0.4",0]],"_about":"the round turrets on the gate's corners"},
+"guards": {"type":"marker","role":"guard","at":[["0 - gateW / 2 - 0.6",0,"len + D + R + 1",0],["gateW / 2 + 0.6",0,"len + D + R + 1",0]],"data":{"face":"0 - 1.5707963"}}}}

@@ -90,7 +90,7 @@ class Church:
         s.add("choir roof", {"type": "roof", "form": "gable", "width": r4(s.SQ + .6), "length": L, "pitch": s.PITCH, "frieze": {"arch": s.LA, "ends": [0]}, "at": [at(0, s.ROOF, z)]})
         s.add("apse", comp("components/gallery-apse", {"R": r4(s.HB), "T": s.PT, "spring": spring, "galH": gal, "roofRise": rise, "winW": win[0], "winSill": win[1], "winSpring": win[2]}, [at(0, 0, s.AZ, PI)], build=["walls", "conch", "gallery", "gallery wall"]), about or "the apse: round-arched windows, the conch, the dwarf gallery under the eaves and the half cone")
         cr, rp = s.NW / 2 + .9, s.HB - .45 - .7; top = spring + math.sqrt(max(0, cr * cr - rp * rp)) + .1 + gal   # (gallery-apse's own sums; its roof has a flat underside, which a conch this tall would stand through)
-        for r in (0, 2, 4, 6, cr - .1):
+        for r in (*(q for q in (0, 2, 4, 6) if q < cr - .1), cr - .1):
             if spring + math.sqrt(cr * cr - r * r) > top + rise * (1 - r / (s.HB + .3)) - .1: raise ValueError(f"the conch stands through the apse's roof at {r}")
         s.add("apse roof", {"type": "dome", "sweep": .5, "sides": 16, "radius": r4(s.HB + .3), "thickness": 0, "cap": False, "head": {"profile": "trigonal", "rise": rise}, "at": [at(0, top, s.AZ, PI)], "standsOn": ["apse"]})
 
@@ -100,9 +100,9 @@ class Church:
         if cross:
             for k, yaw in ((1, 0), (2, Q)): add(f"{nm} roof over the square {k}", {"type": "roof", "form": "gable", "width": r4(s.SQ + .6), "length": r4(s.SQ), "pitch": s.PITCH, "at": [at(0, s.ROOF, z, yaw)]})
             if s.GAL: s.gallery(nm, s.SQ, s.SQ, 0, z)
-        add(f"{nm} floor", {"type": "box", "width": r4(s.SQ), "length": L, "height": SL, "at": [at(0, s.TOP, z)], "flatRoof": True}); y = s.TOP + SL
+        add(f"{nm} floor", {"type": "box", "width": r4(s.SQ), "length": L, "height": SL, "at": [at(0, s.TOP, z)], "flatRoof": True}); y = s.TOP + SL; k = min(1.0, (2 * R * math.sin(PI / 8) - .05) / 4.6)   # (a small tower: its windows fitted to its sides)
         add(f"{nm} tower", {"type": "enclosure", "plan": {"sides": 8, "radius": R}, "thickness": 1.1, "height": r4(H + h), "glass": False, "at": [at(0, y, z)], "standsOn": [f"{nm} floor"],
-                            "tiers": [{"h": H, "openings": []}, {"openings": {"pattern": "2", "width": 1.3, "gap": 1.1, "pier": .9, "sill": r4(h - 4.6), "springing": r4(h - 2.0), "head": SEMI, "surround": ROM1}, "lombard": {**s.LOM, "arch": .6}}]}, about); y += H + h
+                            "tiers": [{"h": H, "openings": []}, {"openings": {"pattern": "2", "width": r4(1.3 * k), "gap": r4(1.1 * k), "pier": r4(.9 * k), "sill": r4(h - 4.6), "springing": r4(h - 2.0), "head": SEMI, "surround": ROM1}, "lombard": {**s.LOM, "arch": .6}}]}, about); y += H + h
         add(f"{nm} dwarf gallery", {"type": "enclosure", "plan": {"sides": 8, "radius": R}, "thickness": .42, "height": gal, "glass": False, "openings": bays(2 * R * math.sin(PI / 8), .8, .55, .5, gal - .9), "at": [at(0, y, z)], "standsOn": [f"{nm} tower"]})
         add(f"{nm} dwarf gallery wall", {"type": "enclosure", "plan": {"sides": 8, "radius": r4(R - 1.15)}, "thickness": .5, "height": gal, "openings": [], "at": [at(0, y, z)], "standsOn": [f"{nm} tower"]}); y += gal
         add(f"{nm} roof", {"type": "dome", "sides": 8, "radius": r4(R + .35), "thickness": 0, "head": roof, "at": [at(0, y, z)], "standsOn": [f"{nm} dwarf gallery"]})

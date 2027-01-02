@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """pshot.py PAGE OUTDIR STEPS_JSON: screenshots of any page of the project (grove.html?forest=1000, ...) headless on the
-real GPU, ONE BROWSER AT A TIME (the same lock as creaturegen/dozen/cshot.py). STEPS is a JSON list of
+real GPU, TWO AT A TIME AT MOST, AND ONLY WITH ROOM IN THE MEMORY (code/tools/heavy.py; the same slots as creaturegen/dozen/cshot.py). STEPS is a JSON list of
 {until: js-expr, timeout: s} / {js: expr} / {wait: ms} / {shot: name} (written to OUTDIR/name.png) / {profile: ms, top: n, long: ms}
 (the JS's self time by function, sampled); the page is first
 waited for until `window.__ready` (or the env PSHOT_READY's expression: a page that sets none). Prints console warnings, errors and exceptions as they come."""
@@ -95,13 +95,13 @@ def main():
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     def bail(*_): raise SystemExit("wall clock exceeded")
     signal.signal(signal.SIGALRM, bail); signal.signal(signal.SIGTERM, bail)
-    lock = open(cshot.LOCK, "w"); fcntl.flock(lock, fcntl.LOCK_EX)
+    lock = cshot.slot()
     signal.alarm(int(os.environ.get("PSHOT_TIMEOUT", "600")))
     prof = cshot.temp_dir("pshot-")
     chrome = shutil.which("chromium") or shutil.which("chromium-browser") or shutil.which("google-chrome")
     url = f"http://127.0.0.1:{port}{cshot.SITE}{cshot.page_path(page)}"
     flags = [f for f in cshot.FLAGS if not f.startswith("--window-size")] + [f"--window-size={size[0]},{size[1]}"]
-    proc = subprocess.Popen([chrome, *flags, f"--remote-debugging-port={cdp}", f"--user-data-dir={prof}", url], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    proc = subprocess.Popen(cshot.scoped([chrome, *flags, f"--remote-debugging-port={cdp}", f"--user-data-dir={prof}", url], 10), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
     try: asyncio.run(drive(url, cdp, steps, out, size))
     finally:
         proc.terminate()

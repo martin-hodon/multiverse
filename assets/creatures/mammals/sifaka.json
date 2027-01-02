@@ -168,5 +168,86 @@
 "eyes":{"at":[0.0841,0.633,0.0232],"from":[0.05,0.63,0.008],"r":0.0105,"iris":"@eye","pupil":"round","lid":"@lid","sink":0.5,"socket":1.08},
 "shade":{"back":0.96,"belly":1.04,"on":"@body"},
 "patScale":0.2
+},
+ "variants":{
+"indri":{
+"own":true,
+"scale":1.22,
+"colors":{
+"body":"#1c1a19",
+"belly":"#8a8278",
+"head":"#1c1a19",
+"cap":"#1c1a19",
+"inner":"#1f1d1c",
+"face":"#2a2624",
+"muzzle":"#38322e",
+"ear":"#141211",
+"earIn":"#2a2624",
+"leg":"#1c1a19",
+"tail":"#e6e0d2",
+"eye":"#a8b040",
+"white":"#ece6d8"
+},
+"sculpt":{
+"shape":[
+{"each":"id hair c r pts|4|1000|0","rows":[["ear",1.0,[0.018,0.655,0.056],[0.016,0.026,0.013]],["tail",null,null,null,"t'o/##a%Q%E##/EE##;"]]},
+{
+"op":"paint",
+"color":"@white",
+"each":"id type kc c r bone mirror rot pts|4|1000|0",
+"rows":[
+["loinW","ell",0.03,[-0.09,0.33,0],[0.05,0.08,0.07],null,null,[0,0,12]],
+["napeW","",0.015,[-0.01,0.565,0],[0.03,0.035,0.04],"neck"],
+["armW","tube",0.012,null,null,"armL",true,null,"k%Q8z(a%Q&K##/"],
+["thighW","ell",0.025,[-0.06,0.2,0.1],[0.045,0.07,0.03],"legHLu",true]
+]
+},
+{"drop":true,"each":"id","rows":[["tail1"],["+"],["+"],["+"],["+"]]}
+]
 }
+},
+"woolly lemur":{
+"own":true,
+"scale":0.56,
+"colors":{
+"body":"#7e6a54",
+"belly":"#b8a88e",
+"head":"#77644e",
+"cap":"#77644e",
+"inner":"#84705a",
+"face":"#8c745a",
+"muzzle":"#5a4636",
+"ear":"#6a5844",
+"earIn":"#8a7660",
+"leg":"#7e6a54",
+"foot":"#4a3a2e",
+"hand":"#4a3a2e",
+"tail":"#9a5430",
+"eye":"#c8702a",
+"white":"#e8dfcc"
+},
+"sculpt":{
+"shape":[
+{
+"hair":1.0,
+"lumps":{"amp":0.004,"size":0.035},
+"each":"id r=",
+"columns":{"r":{"packed":"pW}%QpQ&[h}%`s8~U3tS/aY)##pl4oY6lb9U_F~Y7c~6yXA","row":3,"per":1000000,"back":0}},
+"rows":[["haunch",0],["waist",0],["chest",0],["back"],["shoulder"],["cranium",0],["cheek",0]]
+},
+{"id":"ear","r":[0.01,0.013,0.006]},
+{
+"type":"ell",
+"op":"paint",
+"color":"@white",
+"mirror":true,
+"each":"id kc bone c r rot",
+"rows":[["browW",0.005,"head",[0.076,0.657,0.018],[0.014,0.006,0.014],[20,0,20]],["thighW",0.02,"legHLu",[-0.09,0.17,0.05],[0.03,0.07,0.04]]]
+}
+],
+"eyes":{"at":[0.0841,0.633,0.0232],"from":[0.05,0.63,0.008],"r":0.014175,"iris":"@eye","pupil":"round","lid":"@lid","sink":0.5,"socket":1.08}
+}
+}
+},
+ "_variants":"VARIANTS: indri (the largest lemur living, 70 cm and hardly a STUMP OF A TAIL: black with white patches on loins and arms, round tufted ears, green eyes; pairs of it sing across the rain forest at dawn, a wailing song that carries two kilometres); woolly lemur (the avahi of Madagascar's eastern forest, 30 cm, the only one of its tall clinging kin that wakes by night: a ball of grey-brown WOOL with an owl's round face, a pale brow, a long rust-red tail and white at the back of the thighs; pairs sleep embraced)"
 }

@@ -7,17 +7,7 @@
 // and hands every change to `onChange(doc)`: the viewer writes the JSON and dresses the figure. What things are called and
 // what is offered: assets/clothes/builder-menu.json.
 import { WARDROBE, garmentDef, choicesOf } from "../people/clothes.js";
-import { PALETTES } from "../patterns/patterns.js";
-
-const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter((k) => k !== null && k !== undefined && k !== false)); return e; };
-const said = (word) => word.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase());
-const row = (label, ...fields) => el("div", { className: "frow" }, el("span", { className: "fkey", textContent: label }), ...fields);
-const css = (c) => typeof c === "number" ? "#" + c.toString(16).padStart(6, "0") : c;
-const select = (options, value, onPick) => {
-  const s = el("select", { className: "cbSel" }, ...options.map(([v, l]) => new Option(l, v)));
-  s.value = value; s.onchange = () => onPick(s.value);
-  return s;
-};
+import { el, said, row, select, chip, swatch } from "./panelkit.js";
 
 // the figure an outfit is worn by, as makePerson takes it
 export function builderFigure(doc) {
@@ -52,7 +42,6 @@ function figureOf(doc, menu, changed) {
     row("Start from", select([["", "an outfit…"], ...Object.keys(menu.outfits).map((n) => [n, n])], "", start)),
     row("Another one", el("button", { textContent: "next person", title: "the same clothes on somebody else", onclick: () => { doc.seed = (doc.seed ?? 12) + 1; changed(); } })));
 }
-const chip = (label, on, onclick) => el("button", { className: "cbChip" + (on ? " on" : ""), textContent: label, onclick });
 
 // one piece worn: its choices, its numbers, its cloth
 function cardOf(w, menu, changed, remove) {
@@ -86,16 +75,11 @@ function cardOf(w, menu, changed, remove) {
 function clothOf(menu, label, f, set) {
   const weave = (f.pattern ?? "fabrics/plain").split("/")[1], weaves = menu.patterns.includes(weave) ? menu.patterns : [weave, ...menu.patterns];
   const dyes = menu.palettes.includes(f.palette) || !f.palette ? menu.palettes : [f.palette, ...menu.palettes];
-  const swatch = (p) => {
-    const cs = (PALETTES[p] ?? ["#888888"]).slice(0, 3).map(css), n = cs.length;
-    const b = el("button", { className: "cbDye" + (p === f.palette ? " on" : ""), title: said(p), onclick: () => set({ pattern: "fabrics/" + weave, palette: p }) });
-    b.style.background = n > 1 ? `linear-gradient(135deg, ${cs[0]} 0 62%, ${cs[1]} 62% 84%, ${cs[2] ?? cs[1]} 84%)` : cs[0];
-    return b;
-  };
+  const dye = (p) => swatch(p, p === f.palette, () => set({ pattern: "fabrics/" + weave, palette: p }));
   return el("details", { className: "cbCloth" },
-    el("summary", {}, el("span", { className: "fkey", textContent: label }), swatch(f.palette ?? "undyed"), el("span", { className: "fdim", textContent: `${said(weave)}, ${said(f.palette ?? "undyed").toLowerCase()}` })),
+    el("summary", {}, el("span", { className: "fkey", textContent: label }), dye(f.palette ?? "undyed"), el("span", { className: "fdim", textContent: `${said(weave)}, ${said(f.palette ?? "undyed").toLowerCase()}` })),
     row("Weave", select(weaves.map((x) => [x, said(x)]), weave, (x) => set({ ...f, pattern: "fabrics/" + x }))),
-    el("div", { className: "cbDyes" }, ...dyes.map(swatch)));
+    el("div", { className: "cbDyes" }, ...dyes.map(dye)));
 }
 
 // what can be put on: the wardrobe's garments by type and period

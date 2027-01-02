@@ -47,6 +47,8 @@ export const PERCHERS = {
                    sink: 3, start: .5, look: [2.5, 7], lookMax: 1.5, lookV: 3, fold: [[90, 0, 8], [0, 0, 0], [0, -80, 0]], squeeze: [.7, 1, .25] },
   buzzard: { pitch: 40, flare: 26, foot: [-.1, .19], sites: { top: [6, 40], high: [8, 60], bough: [5, 20] }, sit: [30, 120], land: .35, near: 140, fin: 12, glide: .22,
              sink: 3, start: .3, look: [3, 9], lookMax: 1.3, lookV: 3, fold: [[93, -5, 8], [0, -10, 0], [15, -55, 5]], squeeze: [.8, 1, .25] },
+  goshawk: { pitch: 42, flare: 28, foot: [-.1, .2], sites: { bough: [4, 16], top: [8, 30] }, sit: [60, 200], land: .6, near: 110, fin: 9, glide: .26,   // (2027-01-01: the buzzard's plan; it waits low in the wood)
+             sink: 3.5, start: .5, look: [2, 6], lookMax: 1.4, lookV: 4, fold: [[93, -5, 8], [0, -10, 0], [15, -55, 5]], squeeze: [.8, 1, .25] },
   falcon: { pitch: 45, flare: 28, foot: [-.08, .15], sites: { high: [8, 80], top: [8, 40] }, sit: [30, 120], land: .3, near: 170, fin: 12, glide: .22,
             sink: 4, start: .3, look: [2, 6], lookMax: 1.4, lookV: 4, fold: [[86, -35, 15], [0, 0, 0], [0, -7, 0]], squeeze: [.5, 1, .3] },
 };

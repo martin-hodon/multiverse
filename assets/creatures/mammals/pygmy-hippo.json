@@ -33,7 +33,49 @@
 "nostril":"#2a2220",
 "lid":"#5a4a46"
 },
- "variants":{"calf":{"scale":0.35,"colors":{"skin":"#5a5450","back":"#4e4844","flank":"#6a625c"}}},
+ "variants":{
+"calf":{"scale":0.35,"colors":{"skin":"#5a5450","back":"#4e4844","flank":"#6a625c"}},
+"Coryphodon":{
+"own":true,
+"scale":1.18,
+"colors":{
+"body":"#6b5d50",
+"muzzle":"#75675a",
+"ear":"#5f5246",
+"leg":"#5b4f44",
+"tail":"#5b4f44",
+"skin":"#6b5d50",
+"back":"#584c41",
+"belly":"#82735f",
+"flank":"#6f6153",
+"pink":"#87776a",
+"front":"#7a6b5e",
+"dark":"#4a4038",
+"tusk":"#e4d8b8"
+},
+"sculpt":{
+"shape":[
+{"pat":"coarse","each":"id","rows":[["barrel"],["shoulder"],["rump"],["flank"],["neck"],["cranium"]]},
+{
+"each":"id r= type bone pts|4|1000|0 color mirror pat root|3|1000000|0 edge|3|1000000|1 thick fair k drop",
+"columns":{"r":{"packed":"Q`h&Quj%vY}%e_U%~_*zi4uh+o6tr;urT&pl,uTF","row":3,"per":1000000,"back":0}},
+"rows":[
+["muzzle",0],
+["snoutFront",0],
+["pad",0],
+["jaw",0],
+["jowl",null,null,null,null,null,null,"coarse"],
+["ear",null,null,null,null,null,null,null,"f[X1z{h5z`k%up/Q~(oT7","uWU1kai5kpr%j^U1`Q^5Zpi%a5oW(~`)pFZ*oo%k/##o>a5Z*`Ik/##o>z@[*`Iz@f0`j%Qg'V|%o{)jd%ys/ou'tl'`T&p{)oFy<Qe%U;y<p>`5e0QD`5y<p>`5y<Q4eLjOaY%eZ'je,aY%",0.00337332,{"r":0.01011996,"sink":3}],
+["tuskC",null,"horn","head","fLk=p&DBe&L'A~%0?","@tusk",true],
+["tuskD",null,"","","VMV;Q&>V%[&F'-u%09","",true],
+["tailC",null,"tube","tail","e<zD##[&~'`)##A`%Z*##78e(##A","@back",null,null,null,null,null,null,0.03],
+["orbit",null,null,null,null,null,null,null,null,null,null,null,null,true]
+]
+}
+]
+}
+}
+},
  "print":"pad",
  "_about":"THE PYGMY HIPPOPOTAMUS (Choeropsis liberiensis; 2026-12-21, tools/creaturegen/rework/living3/pygmy_hippo.py): from the hippo at .45, reshaped -- 0.8 m at the shoulder, 1.6 m head and body; the legs longer for the body, the back sloping a little forward; a rounder, narrower head with smaller jaws, the eyes on the sides of the head and the nostrils at the snout's front (not raised on top); glossy dark slate skin, paler grey-pink below and on the cheeks. Variant `calf`. Written whole by its script.",
  "sculpt":{
@@ -113,5 +155,6 @@
 ],
 "eyes":{"at":[0.7018,0.749,0.096],"from":[0.6718,0.739,0.0],"r":0.0161,"iris":"@eye","pupil":"round","lid":"@lid"},
 "shade":{"back":0.84,"belly":1.1,"low":0.96,"on":"@skin"}
-}
+},
+ "_variants":"VARIANTS: Coryphodon (EXTINCT: the largest beast of its day, 55 million years ago, from Wyoming to Mongolia and in the warm swamps of Ellesmere near the pole, 1 m at the shoulder and 2.3 m long: a hippopotamus's life in a heavy low body, a broad muzzle with CANINE TUSKS, in the dark of the polar winter too)"
 }

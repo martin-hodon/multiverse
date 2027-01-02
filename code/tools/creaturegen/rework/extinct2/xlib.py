@@ -19,7 +19,7 @@ def check(names):
     print(r.stdout[-3000:], r.stderr[-2000:])
 
 def tris(path):
-    r = subprocess.run(["node", "/home/martin/store/apps/multiverse/temp/shots/locks/tri.mjs", path], cwd=REPO, capture_output=True, text=True)
+    r = subprocess.run(["node", "--import", "../../reg.mjs", "check.mjs", path.removeprefix("creatures/")], cwd=os.path.join(HERE, "..", "insects"), capture_output=True, text=True)
     print(r.stdout.strip()[-400:], r.stderr[-500:])
 
 def head_scale(d, C, f, fx=None, bone="head", pat=None):

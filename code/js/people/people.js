@@ -143,6 +143,7 @@ export const GESTURES = {
   blow:    { arm: (s) => (s < 0 ? G("z", 62, 3, .4) : G("z", 4, 2, .3)), fore: (s) => (s < 0 ? G("z", 98, 4, .4) : G("z", 10, 2, .3)) },
   // on the swing (swing.js, SWING.rate swings a second): hands up on the ropes, leaning back as it goes forward; and the
   // one pushing behind -- arms thrust out each time the seat comes back (the world clock: in step with the seat)
+  slash:   { arm: (s) => (s < 0 ? G("z", 105, 0, 1) : G("z", -12, 0, 1)), fore: (s) => (s < 0 ? G("z", 12, 0, 1) : G("z", 25, 0, 1)), chest: G("y", 24, 0, 1) },   // (a sword's stroke: your own body's, as strong as the swing is far -- index.html updateSelf)
   swing:   { arm: () => G("z", 22, 4, .36), fore: () => G("z", 85, 4, .36), chest: G("z", 2, 12, .36, Math.PI / 2) },
   // an old walker with a staff (index.html OLD): the right hand forward and a little out, the staff clear of the body
   // skimming a stone (index.html SKIM): the right arm drawn back low and whipped round forward, the body turning with it

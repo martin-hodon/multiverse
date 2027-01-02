@@ -799,6 +799,32 @@
     "set"
    ]
   },
+  "clipper": {
+   "item": "items/ships/clipper",
+   "name": "Clipper",
+   "type": "merchant",
+   "drive": "sail",
+   "crew": [
+    28,
+    40
+   ],
+   "length": [
+    58,
+    66
+   ],
+   "beam": 10.54,
+   "draught": 5.43,
+   "cargo": {
+    "tons": 900,
+    "holds": 2
+   },
+   "era": "1845-1890",
+   "region": "Britain, North America; the China, Australia and California trades",
+   "frame": "stern",
+   "params": [
+    "set"
+   ]
+  },
   "punt-ship": {
    "item": "items/ships/punt-ship",
    "name": "Egyptian seagoing ship",
@@ -1011,6 +1037,33 @@
     "oars"
    ]
   },
+  "turtle-ship": {
+   "item": "items/ships/turtle-ship",
+   "name": "Turtle ship",
+   "type": "war",
+   "drive": "sail+oar",
+   "crew": [
+    120,
+    160
+   ],
+   "length": [
+    27,
+    30
+   ],
+   "beam": 8.83,
+   "draught": 1.33,
+   "cargo": {
+    "tons": 15,
+    "holds": 1
+   },
+   "era": "1592-1800",
+   "region": "Joseon Korea",
+   "frame": "stern",
+   "params": [
+    "set",
+    "oars"
+   ]
+  },
   "maya-canoe": {
    "item": "items/ships/maya-canoe",
    "name": "Maya trading canoe",
@@ -1182,6 +1235,59 @@
    "region": "everywhere",
    "frame": "keel",
    "params": []
+  },
+  "argo": {
+   "item": "items/ships/argo",
+   "name": "Argo",
+   "type": "war",
+   "drive": "sail+oar",
+   "crew": [
+    50,
+    54
+   ],
+   "length": [
+    28,
+    31
+   ],
+   "beam": 4.28,
+   "draught": 1.04,
+   "cargo": {
+    "tons": 5,
+    "holds": 1
+   },
+   "era": "-1300--300",
+   "region": "Greece, the Black Sea",
+   "frame": "stern",
+   "params": [
+    "set",
+    "oars"
+   ]
+  },
+  "manila-galleon": {
+   "item": "items/ships/manila-galleon",
+   "name": "Manila galleon",
+   "type": "merchant",
+   "drive": "sail",
+   "crew": [
+    150,
+    400
+   ],
+   "length": [
+    46,
+    54
+   ],
+   "beam": 14.5,
+   "draught": 5.75,
+   "cargo": {
+    "tons": 1000,
+    "holds": 2
+   },
+   "era": "1565-1815",
+   "region": "the Philippines, Mexico, Spain",
+   "frame": "stern",
+   "params": [
+    "set"
+   ]
   }
  },
  "cultures": {
@@ -1528,6 +1634,10 @@
      3
     ],
     [
+     "clipper",
+     1
+    ],
+    [
      "east-indiaman",
      1
     ],
@@ -1564,6 +1674,14 @@
     [
      "ocean-steamer",
      1
+    ],
+    [
+     "screw-steamer",
+     2
+    ],
+    [
+     "battleship",
+     1
     ]
    ]
   },
@@ -1595,11 +1713,31 @@
      2
     ],
     [
+     "oil-tanker",
+     1
+    ],
+    [
      "submarine-nuclear",
      1
     ],
     [
      "ocean-steamer",
+     1
+    ],
+    [
+     "bulk-carrier",
+     2
+    ],
+    [
+     "car-carrier",
+     1
+    ],
+    [
+     "aircraft-carrier",
+     1
+    ],
+    [
+     "destroyer",
      1
     ]
    ]
@@ -1789,6 +1927,10 @@
     [
      "outrigger-canoe",
      1
+    ],
+    [
+     "manila-galleon",
+     1
     ]
    ],
    "war": [
@@ -1864,6 +2006,69 @@
    "beam": 6.3,
    "draught": 4.7,
    "era": "1935-1955",
+   "region": "everywhere"
+  },
+  "oil-tanker": {
+   "item": "items/modern/sea/oil-tanker",
+   "name": "Oil tanker",
+   "length": 254,
+   "beam": 44.3,
+   "draught": 14.5,
+   "era": "1995-2030",
+   "region": "everywhere"
+  },
+  "bulk-carrier": {
+   "item": "items/modern/sea/bulk-carrier",
+   "name": "Bulk carrier",
+   "length": 190.0,
+   "beam": 32.26,
+   "draught": 12.8,
+   "era": "1985-2030",
+   "region": "everywhere"
+  },
+  "car-carrier": {
+   "item": "items/modern/sea/car-carrier",
+   "name": "Car carrier",
+   "length": 200.0,
+   "beam": 32.26,
+   "draught": 9.5,
+   "era": "1985-2030",
+   "region": "everywhere"
+  },
+  "screw-steamer": {
+   "item": "items/modern/sea/screw-steamer",
+   "name": "Early ocean steamer",
+   "length": 98.0,
+   "beam": 15.4,
+   "draught": 4.9,
+   "era": "1838-1875",
+   "region": "the Atlantic"
+  },
+  "battleship": {
+   "item": "items/modern/sea/battleship",
+   "name": "Battleship",
+   "length": 196.0,
+   "beam": 27.6,
+   "draught": 9.3,
+   "era": "1912-1948",
+   "region": "everywhere"
+  },
+  "aircraft-carrier": {
+   "item": "items/modern/sea/aircraft-carrier",
+   "name": "Aircraft carrier",
+   "length": 333,
+   "beam": 76.8,
+   "draught": 11.3,
+   "era": "1975-2030",
+   "region": "everywhere"
+  },
+  "destroyer": {
+   "item": "items/modern/sea/destroyer",
+   "name": "Destroyer",
+   "length": 155.0,
+   "beam": 20.0,
+   "draught": 6.6,
+   "era": "1990-2030",
    "region": "everywhere"
   }
  }

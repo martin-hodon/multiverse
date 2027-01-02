@@ -20,7 +20,7 @@
 // middle, each hinged at its own side -- or sliding, `slide`), `post` (metres of a pier the leaves close against: a
 // trumeau), `wicket` (a small door cut in the left leaf -- [w, h] or true -- and THEN the great leaves stand fixed: the
 // wicket is the way in, as at most cathedrals), `studs`, `rows`, `pane` (a lattice's squares, metres: wide ones are
-// a glazed door's glazing bars), `leafH` (the leaves this high, a fixed tympanum over them in `fill`).
+// a glazed door's glazing bars), `leafH` (the leaves this high, a fixed tympanum over them in `fill`, `carving`: what is cut in it, tympana.js).
 //
 // doorLeaves(d) -> [{ geo, hinge, sign, x0, x1, kind, open, plain }]: each leaf's geometry in its HINGE's frame (x across
 // the doorway away from the hinge -- negative for a leaf hinged on the right, `sign` -1 -- y up from the floor, z through
@@ -30,6 +30,7 @@
 import * as THREE from "three";
 import { archCurve } from "./profiles.js";
 import { paintGeometry, doorPanel } from "./architecture.js";
+import { carveTympanum } from "./tympana.js";
 
 // what each look is drawn in when the door says nothing (and whether it shows a grain: lacquer and bronze do not)
 export const DOOR_LOOKS = {
@@ -50,7 +51,7 @@ const shade = (c, k) => { const r = Math.min(255, Math.round(((c >> 16) & 255) *
 
 const cache = new Map();
 export function doorLeaves(d) {
-  const key = JSON.stringify([d.w, d.h, d.spring, d.head, d.look, d.color, d.accent, d.leaves, d.wicket, d.slide, d.post, d.studs, d.rows, d.open, d.leafH, d.fill, d.pane]);
+  const key = JSON.stringify([d.w, d.h, d.spring, d.head, d.look, d.color, d.accent, d.leaves, d.wicket, d.slide, d.post, d.studs, d.rows, d.open, d.leafH, d.fill, d.pane, d.carving]);
   if (!cache.has(key)) cache.set(key, makeLeaves(d));
   return cache.get(key);
 }
@@ -137,8 +138,7 @@ function makeLeaves(d) {
     const Tf = Math.max(.25, T * 2), g = new THREE.ExtrudeGeometry(shape, { depth: Tf, bevelEnabled: false, curveSegments: 2 }); g.translate(0, 0, -Tf / 2);
     const lin = new THREE.BoxGeometry(w + .02, .4, Tf + .12); lin.translate(w / 2, leafH + .2, 0);
     const carve = [paintGeometry(g, stone, stone), paintGeometry(lin, shade(stone, .9), shade(stone, .9))], relief = shade(stone, .86);
-    // its carving, in outline: a moulding following the arch a hand inside it, and in the middle a mandorla (where the
-    // real ones have Christ in majesty, or the Virgin)
+    // its carving: a moulding following the arch a hand inside it, and within it what `carving` names (tympana.js)
     const cx = w / 2, cy = leafH + .4, ring = top.map(([x, y]) => [cx + (x - cx) * .86, cy + (y - cy) * .84]);
     const rise = Math.max(...top.map(([, y]) => y)) - cy;
     if (rise > .8) {
@@ -146,8 +146,8 @@ function makeLeaves(d) {
         const [ax, ay] = ring[i - 1], [bx, by] = ring[i], b = new THREE.BoxGeometry(Math.hypot(bx - ax, by - ay) + .06, .12, Tf + .1);
         b.rotateZ(Math.atan2(by - ay, bx - ax)); b.translate((ax + bx) / 2, (ay + by) / 2, 0); carve.push(paintGeometry(b, relief, relief));
       }
-      const mh = rise * .62, mw = Math.min(w * .26, mh * .55), m = new THREE.CylinderGeometry(.5, .5, Tf + .16, 16);
-      m.rotateX(Math.PI / 2); m.scale(mw, mh, 1); m.translate(cx, cy + rise * .42, 0); carve.push(paintGeometry(m, relief, relief));
+      const pointed = Math.abs(topAt(cx + .2) - topAt(cx)) > .06, reach = (y) => { let x = w / 2; while (x > .05 && topAt(cx + x - .01) < y) x -= w / 80; return x * .86; };
+      for (const g of carveTympanum({ kind: d.carving ?? (pointed ? "tracery" : "fan"), w, y0: cy, z: Tf / 2, reach, rise: rise * .86 })) carve.push(paintGeometry(g, shade(stone, 1.03), stone));
     }
     out.push({ geo: merged(carve), hinge: 0, sign: 1, x0: 0, x1: w, kind: "fixed", plain: true, tympanum: true });
   }

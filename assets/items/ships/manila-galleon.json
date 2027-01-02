@@ -1,0 +1,1260 @@
+{
+ "kind": "item",
+ "name": "Manila galleon",
+ "category": "ship",
+ "era": "1565-1815",
+ "region": "the Philippines, Mexico, Spain",
+ "_about": "the MANILA GALLEON, the yearly ship between Manila and Acapulco that joined Asia to America for two hundred and fifty years: built at Cavite of Philippine hardwoods, broader and deeper than the Atlantic galleons and far more heavily laden -- bales of silk, chests of porcelain and jars lashed on deck above the full hold, silver coming back; the cross of Burgundy at the stern, the lower gun ports half empty to make room for cargo",
+ "params": {
+  "set": {
+   "pick": [
+    "full",
+    "full",
+    "furled"
+   ]
+  },
+  "L": [
+   46,
+   54
+  ],
+  "B": "L * 0.29",
+  "D": "B * 0.62",
+  "mastH": "L * 0.7",
+  "wl": "(D) * 0.64"
+ },
+ "materials": {
+  "planks": "planks",
+  "deck": "deck",
+  "wood": "pine",
+  "cloth": "canvas",
+  "rope": "hemp",
+  "metal": "iron",
+  "trim": "gilt",
+  "burgundy": "#a82a22",
+  "bale": "canvas",
+  "chest": "oak",
+  "lashing": "hemp",
+  "white": "paint-white"
+ },
+ "parts": [
+  {
+   "id": "hull",
+   "type": "hull",
+   "material": "planks",
+   "length": "L",
+   "beam": "B",
+   "depth": "D",
+   "fullness": 0.55,
+   "tumblehome": 0.28,
+   "plan": [
+    [
+     0,
+     0.25
+    ],
+    [
+     0.1,
+     0.65
+    ],
+    [
+     0.35,
+     1
+    ],
+    [
+     0.6,
+     0.97
+    ],
+    [
+     0.85,
+     0.6
+    ],
+    [
+     1,
+     0.05
+    ]
+   ],
+   "keel": [
+    [
+     0,
+     "D * 0.25"
+    ],
+    [
+     0.08,
+     0
+    ],
+    [
+     0.9,
+     0
+    ],
+    [
+     1,
+     "D * 0.3"
+    ]
+   ],
+   "sheer": [
+    [
+     0,
+     "D * 1.1"
+    ],
+    [
+     0.4,
+     "D"
+    ],
+    [
+     1,
+     "D * 1.1"
+    ]
+   ],
+   "deck": [
+    {
+     "y": "D * 0.85",
+     "from": 0.03,
+     "to": 0.97
+    }
+   ],
+   "rail": 0.1,
+   "keelBeam": [
+    0.4,
+    0.4
+   ],
+   "houses": [
+    {
+     "from": 0,
+     "to": 0.37,
+     "y": "D * 0.85",
+     "h": "D * 0.4",
+     "rail": 1.0,
+     "open": "to",
+     "least": [
+      [
+       0,
+       0.52
+      ],
+      [
+       0.3,
+       0.72
+      ]
+     ],
+     "windows": 4,
+     "side": 3
+    },
+    {
+     "from": 0,
+     "to": 0.19,
+     "y": "D * 1.25",
+     "h": "D * 0.38",
+     "rail": 0.9,
+     "open": "to",
+     "least": [
+      [
+       0,
+       0.52
+      ],
+      [
+       0.6,
+       0.72
+      ]
+     ],
+     "windows": 4,
+     "side": 2,
+     "trim": "trim"
+    },
+    {
+     "from": 0.78,
+     "to": 0.95,
+     "y": "D * 0.85",
+     "h": "D * 0.4",
+     "rail": 0.9,
+     "open": "from"
+    }
+   ],
+   "lean": true
+  },
+  {
+   "id": "guns lower 0",
+   "use": "items/components/gun-row",
+   "params": {
+    "n": 1,
+    "from": "L * 0.12",
+    "to": "L * 0.12",
+    "y": "D * 0.5",
+    "z": "B * 0.3174",
+    "bore": 0.12
+   }
+  },
+  {
+   "id": "guns lower 1",
+   "use": "items/components/gun-row",
+   "params": {
+    "n": 1,
+    "from": "L * 0.268",
+    "to": "L * 0.268",
+    "y": "D * 0.5",
+    "z": "B * 0.4152",
+    "bore": 0.12
+   }
+  },
+  {
+   "id": "guns lower 2",
+   "use": "items/components/gun-row",
+   "params": {
+    "n": 1,
+    "from": "L * 0.416",
+    "to": "L * 0.416",
+    "y": "D * 0.5",
+    "z": "B * 0.4659",
+    "bore": 0.12
+   }
+  },
+  {
+   "id": "guns lower 3",
+   "use": "items/components/gun-row",
+   "params": {
+    "n": 1,
+    "from": "L * 0.564",
+    "to": "L * 0.564",
+    "y": "D * 0.5",
+    "z": "B * 0.4572",
+    "bore": 0.12
+   }
+  },
+  {
+   "id": "guns lower 4",
+   "use": "items/components/gun-row",
+   "params": {
+    "n": 1,
+    "from": "L * 0.712",
+    "to": "L * 0.712",
+    "y": "D * 0.5",
+    "z": "B * 0.3769",
+    "bore": 0.12
+   }
+  },
+  {
+   "id": "guns lower 5",
+   "use": "items/components/gun-row",
+   "params": {
+    "n": 1,
+    "from": "L * 0.86",
+    "to": "L * 0.86",
+    "y": "D * 0.5",
+    "z": "B * 0.2634",
+    "bore": 0.12
+   }
+  },
+  {
+   "id": "guns upper 0",
+   "use": "items/components/gun-row",
+   "params": {
+    "n": 1,
+    "from": "L * 0.14",
+    "to": "L * 0.14",
+    "y": "D * 0.75",
+    "z": "B * 0.3137",
+    "bore": 0.1
+   }
+  },
+  {
+   "id": "guns upper 1",
+   "use": "items/components/gun-row",
+   "params": {
+    "n": 1,
+    "from": "L * 0.21",
+    "to": "L * 0.21",
+    "y": "D * 0.75",
+    "z": "B * 0.3547",
+    "bore": 0.1
+   }
+  },
+  {
+   "id": "guns upper 2",
+   "use": "items/components/gun-row",
+   "params": {
+    "n": 1,
+    "from": "L * 0.28",
+    "to": "L * 0.28",
+    "y": "D * 0.75",
+    "z": "B * 0.3949",
+    "bore": 0.1
+   }
+  },
+  {
+   "id": "guns upper 3",
+   "use": "items/components/gun-row",
+   "params": {
+    "n": 1,
+    "from": "L * 0.35",
+    "to": "L * 0.35",
+    "y": "D * 0.75",
+    "z": "B * 0.4305",
+    "bore": 0.1
+   }
+  },
+  {
+   "id": "guns upper 4",
+   "use": "items/components/gun-row",
+   "params": {
+    "n": 1,
+    "from": "L * 0.42",
+    "to": "L * 0.42",
+    "y": "D * 0.75",
+    "z": "B * 0.4288",
+    "bore": 0.1
+   }
+  },
+  {
+   "id": "guns upper 5",
+   "use": "items/components/gun-row",
+   "params": {
+    "n": 1,
+    "from": "L * 0.49",
+    "to": "L * 0.49",
+    "y": "D * 0.75",
+    "z": "B * 0.4275",
+    "bore": 0.1
+   }
+  },
+  {
+   "id": "guns upper 6",
+   "use": "items/components/gun-row",
+   "params": {
+    "n": 1,
+    "from": "L * 0.56",
+    "to": "L * 0.56",
+    "y": "D * 0.75",
+    "z": "B * 0.4262",
+    "bore": 0.1
+   }
+  },
+  {
+   "id": "guns upper 7",
+   "use": "items/components/gun-row",
+   "params": {
+    "n": 1,
+    "from": "L * 0.63",
+    "to": "L * 0.63",
+    "y": "D * 0.75",
+    "z": "B * 0.4068",
+    "bore": 0.1
+   }
+  },
+  {
+   "id": "guns upper 8",
+   "use": "items/components/gun-row",
+   "params": {
+    "n": 1,
+    "from": "L * 0.7",
+    "to": "L * 0.7",
+    "y": "D * 0.75",
+    "z": "B * 0.363",
+    "bore": 0.1
+   }
+  },
+  {
+   "id": "guns upper 9",
+   "use": "items/components/gun-row",
+   "params": {
+    "n": 1,
+    "from": "L * 0.77",
+    "to": "L * 0.77",
+    "y": "D * 0.75",
+    "z": "B * 0.3187",
+    "bore": 0.1
+   }
+  },
+  {
+   "id": "guns upper 10",
+   "use": "items/components/gun-row",
+   "params": {
+    "n": 1,
+    "from": "L * 0.84",
+    "to": "L * 0.84",
+    "y": "D * 0.75",
+    "z": "B * 0.2703",
+    "bore": 0.1
+   }
+  },
+  {
+   "id": "stern trim",
+   "type": "box",
+   "material": "trim",
+   "size": [
+    0.12,
+    0.2,
+    "B * 0.54"
+   ],
+   "along": {
+    "n": 2,
+    "from": [
+     0.0,
+     "D * 1.25",
+     0
+    ],
+    "to": [
+     0.0,
+     "D * 1.63",
+     0
+    ]
+   }
+  },
+  {
+   "id": "beakhead",
+   "type": "plate",
+   "material": "planks",
+   "thick": "B * 0.12",
+   "at": [
+    "L * 0.99",
+    "D * 0.75",
+    0
+   ],
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     "L * 0.1",
+     "D * 0.12"
+    ],
+    [
+     "L * 0.1",
+     "D * 0.2"
+    ],
+    [
+     0,
+     "D * 0.45"
+    ]
+   ]
+  },
+  {
+   "id": "beakhead rails",
+   "type": "rod",
+   "material": "trim",
+   "from": [
+    "L * 0.99",
+    "D * 1.15",
+    "B * 0.2"
+   ],
+   "to": [
+    "L * 1.09",
+    "D * 0.95",
+    0.1
+   ],
+   "r": 0.08,
+   "mirror": "z"
+  },
+  {
+   "id": "rudder",
+   "use": "items/components/rudder",
+   "params": {
+    "h": "D * 1.0",
+    "w": "B * 0.07",
+    "tiller": 0
+   },
+   "at": [
+    0,
+    "D * 0.85",
+    0
+   ]
+  },
+  {
+   "id": "mast L * 0.48",
+   "use": "items/components/mast",
+   "params": {
+    "h": "mastH",
+    "r": 0.34,
+    "top": "topmast",
+    "topH": 0.5
+   },
+   "at": [
+    "L * 0.48",
+    "D * 0.85",
+    0
+   ]
+  },
+  {
+   "id": "square sail L * 0.48 D * 0.85 + mastH * 0.85",
+   "use": "items/components/square-sail",
+   "params": {
+    "w": "L * 0.5",
+    "h": "mastH * 0.45",
+    "foot": 0.92,
+    "set": "set",
+    "belly": "L * 0.06"
+   },
+   "at": [
+    "L * 0.48",
+    "D * 0.85 + mastH * 0.85",
+    0,
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "square sail L * 0.48 D * 0.85 + mastH * 1.42",
+   "use": "items/components/square-sail",
+   "params": {
+    "w": "L * 0.28",
+    "h": "mastH * 0.32",
+    "foot": 0.92,
+    "set": "set",
+    "belly": "L * 0.03"
+   },
+   "at": [
+    "L * 0.48",
+    "D * 0.85 + mastH * 1.42",
+    0,
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "mast L * 0.78",
+   "use": "items/components/mast",
+   "params": {
+    "h": "mastH * 0.75",
+    "r": 0.26,
+    "top": "topmast",
+    "topH": 0.5
+   },
+   "at": [
+    "L * 0.78",
+    "D * 1.2",
+    0
+   ]
+  },
+  {
+   "id": "square sail L * 0.78 D * 1.2 + mastH * 0.64",
+   "use": "items/components/square-sail",
+   "params": {
+    "w": "L * 0.38",
+    "h": "mastH * 0.34",
+    "foot": 0.92,
+    "set": "set",
+    "belly": "L * 0.05"
+   },
+   "at": [
+    "L * 0.78",
+    "D * 1.2 + mastH * 0.64",
+    0,
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "square sail L * 0.78 D * 1.2 + mastH * 1.05",
+   "use": "items/components/square-sail",
+   "params": {
+    "w": "L * 0.2",
+    "h": "mastH * 0.24",
+    "foot": 0.92,
+    "set": "set",
+    "belly": "L * 0.02"
+   },
+   "at": [
+    "L * 0.78",
+    "D * 1.2 + mastH * 1.05",
+    0,
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "mast L * 0.22",
+   "use": "items/components/mast",
+   "params": {
+    "h": "(min((mastH * 0.5) * 0.92, (L * 0.38) * 0.32 + 1.2)) * 1.06",
+    "r": 0.2,
+    "top": "none",
+    "topH": 0.5
+   },
+   "at": [
+    "L * 0.22",
+    "D * 1.63",
+    0
+   ]
+  },
+  {
+   "id": "lateen L * 0.22",
+   "use": "items/components/lateen-sail",
+   "params": {
+    "l": "L * 0.38",
+    "tilt": "atan2(min(0.97, max(0.3, ((D * 1.63 + min((mastH * 0.5) * 0.92, (L * 0.38) * 0.32 + 1.2)) - (D * 1.63 + 1.2)) / ((L * 0.38) * 0.42))), sqrt(1 - min(0.97, max(0.3, ((D * 1.63 + min((mastH * 0.5) * 0.92, (L * 0.38) * 0.32 + 1.2)) - (D * 1.63 + 1.2)) / ((L * 0.38) * 0.42))) * min(0.97, max(0.3, ((D * 1.63 + min((mastH * 0.5) * 0.92, (L * 0.38) * 0.32 + 1.2)) - (D * 1.63 + 1.2)) / ((L * 0.38) * 0.42))))) / 0.017453",
+    "drop": 0.5,
+    "set": "set"
+   },
+   "at": [
+    "L * 0.22",
+    "D * 1.63 + min((mastH * 0.5) * 0.92, (L * 0.38) * 0.32 + 1.2)",
+    0
+   ]
+  },
+  {
+   "id": "mast L * 0.07",
+   "use": "items/components/mast",
+   "params": {
+    "h": "(min((mastH * 0.35) * 0.92, (L * 0.25) * 0.32 + 1.2)) * 1.06",
+    "r": 0.15,
+    "top": "none",
+    "topH": 0.5
+   },
+   "at": [
+    "L * 0.07",
+    "D * 1.63",
+    0
+   ]
+  },
+  {
+   "id": "lateen L * 0.07",
+   "use": "items/components/lateen-sail",
+   "params": {
+    "l": "L * 0.25",
+    "tilt": "atan2(min(0.97, max(0.3, ((D * 1.63 + min((mastH * 0.35) * 0.92, (L * 0.25) * 0.32 + 1.2)) - (D * 1.63 + 1.2)) / ((L * 0.25) * 0.42))), sqrt(1 - min(0.97, max(0.3, ((D * 1.63 + min((mastH * 0.35) * 0.92, (L * 0.25) * 0.32 + 1.2)) - (D * 1.63 + 1.2)) / ((L * 0.25) * 0.42))) * min(0.97, max(0.3, ((D * 1.63 + min((mastH * 0.35) * 0.92, (L * 0.25) * 0.32 + 1.2)) - (D * 1.63 + 1.2)) / ((L * 0.25) * 0.42))))) / 0.017453",
+    "drop": 0.5,
+    "set": "set"
+   },
+   "at": [
+    "L * 0.07",
+    "D * 1.63 + min((mastH * 0.35) * 0.92, (L * 0.25) * 0.32 + 1.2)",
+    0
+   ]
+  },
+  {
+   "id": "bowsprit",
+   "use": "items/components/bowsprit",
+   "params": {
+    "l": "L * 0.35",
+    "r": 0.22,
+    "steeve": 25
+   },
+   "at": [
+    "L * 0.98",
+    "D * 1.15",
+    0
+   ]
+  },
+  {
+   "id": "square sail L * 0.98 + L * 0.17 D * 1.15 + L * 0.075 - 0.5",
+   "use": "items/components/square-sail",
+   "params": {
+    "w": "L * 0.22",
+    "h": "mastH * 0.16",
+    "foot": 0.85,
+    "set": "set",
+    "belly": "L * 0.025"
+   },
+   "at": [
+    "L * 0.98 + L * 0.17",
+    "D * 1.15 + L * 0.075 - 0.5",
+    0,
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "spritsail slings",
+   "type": "rod",
+   "material": "rope",
+   "from": [
+    "L * 1.15",
+    "D * 1.15 + L * 0.075 - 0.5",
+    0
+   ],
+   "to": [
+    "L * 1.15",
+    "D * 1.15 + L * 0.079",
+    0
+   ],
+   "r": 0.04,
+   "sides": 4
+  },
+  {
+   "id": "spritsail sheets",
+   "type": "rod",
+   "material": "rope",
+   "when": {
+    "set": "full"
+   },
+   "from": [
+    "L * 1.15",
+    "D * 1.15 + L * 0.075 - 0.5 - mastH * 0.16",
+    "L * 0.093"
+   ],
+   "to": [
+    "L * 1.0",
+    "D * 1.1",
+    "B * 0.3"
+   ],
+   "r": 0.03,
+   "sides": 4,
+   "mirror": "z"
+  },
+  {
+   "id": "lantern",
+   "type": "lathe",
+   "material": "trim",
+   "at": [
+    "L * 0.01",
+    "D * 1.63 + 0.9",
+    0
+   ],
+   "profile": [
+    [
+     0.2,
+     0
+    ],
+    [
+     0.32,
+     0.2
+    ],
+    [
+     0.32,
+     0.7
+    ],
+    [
+     0.15,
+     0.95
+    ],
+    [
+     0,
+     1.05
+    ]
+   ]
+  },
+  {
+   "id": "lantern bracket",
+   "type": "sweep",
+   "material": "metal",
+   "path": [
+    [
+     "L * 0.025",
+     "D * 1.63",
+     0
+    ],
+    [
+     "L * 0.024",
+     "D * 1.63 + 0.5",
+     0
+    ],
+    [
+     "L * 0.01",
+     "D * 1.63 + 0.85",
+     0
+    ]
+   ],
+   "r": 0.06,
+   "sides": 6,
+   "seg": 3
+  },
+  {
+   "id": "stay L * 0.48-L * 0.98",
+   "type": "rod",
+   "material": "rope",
+   "from": [
+    "L * 0.48",
+    "D * 0.85 + mastH * 1.5",
+    0
+   ],
+   "to": [
+    "L * 0.98",
+    "D * 1.25",
+    0
+   ],
+   "r": 0.02,
+   "sides": 4
+  },
+  {
+   "id": "stay L * 0.78-L * 1.3",
+   "type": "rod",
+   "material": "rope",
+   "from": [
+    "L * 0.78",
+    "D * 1.2 + mastH * 1.12",
+    0
+   ],
+   "to": [
+    "L * 1.3",
+    "D * 1.15 + L * 0.1492",
+    0
+   ],
+   "r": 0.02,
+   "sides": 4
+  },
+  {
+   "id": "stay L * 0.48-L * 0.1",
+   "type": "rod",
+   "material": "rope",
+   "from": [
+    "L * 0.48",
+    "D * 0.85 + mastH",
+    0
+   ],
+   "to": [
+    "L * 0.1",
+    "D * 1.63",
+    0
+   ],
+   "r": 0.02,
+   "sides": 4
+  },
+  {
+   "id": "bales",
+   "use": "items/tools/bale",
+   "at": [
+    [
+     "L * 0.44",
+     "D * 0.85",
+     "B * 0.2",
+     5,
+     0,
+     0
+    ],
+    [
+     "L * 0.465",
+     "D * 0.85",
+     "B * 0.24",
+     90,
+     0,
+     0
+    ],
+    [
+     "L * 0.52",
+     "D * 0.85",
+     "B * -0.22",
+     0,
+     0,
+     0
+    ],
+    [
+     "L * 0.545",
+     "D * 0.85",
+     "B * -0.2",
+     84,
+     0,
+     0
+    ],
+    [
+     "L * 0.72",
+     "D * 0.85",
+     "B * 0.2",
+     10,
+     0,
+     0
+    ],
+    [
+     "L * 0.745",
+     "D * 0.85",
+     "B * 0.17",
+     90,
+     0,
+     0
+    ],
+    [
+     "L * 0.73",
+     "D * 0.85",
+     "B * -0.2",
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "jars",
+   "use": "items/tools/storage-jar",
+   "at": [
+    [
+     "L * 0.5",
+     "D * 0.85",
+     "B * 0.24"
+    ],
+    [
+     "L * 0.515",
+     "D * 0.85",
+     "B * 0.27"
+    ],
+    [
+     "L * 0.53",
+     "D * 0.85",
+     "B * 0.235"
+    ],
+    [
+     "L * 0.44",
+     "D * 0.85",
+     "B * -0.24"
+    ],
+    [
+     "L * 0.455",
+     "D * 0.85",
+     "B * -0.28"
+    ]
+   ]
+  },
+  {
+   "id": "china chest",
+   "type": "box",
+   "material": "chest",
+   "size": [
+    1.1,
+    0.7,
+    0.7
+   ],
+   "round": 0.02,
+   "at": [
+    [
+     "L * 0.7",
+     "D * 0.85 + 0.35",
+     "-B * 0.17"
+    ],
+    [
+     "L * 0.755",
+     "D * 0.85 + 0.35",
+     "-B * 0.16",
+     12,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "chest lashing",
+   "type": "box",
+   "material": "lashing",
+   "size": [
+    0.05,
+    0.73,
+    0.73
+   ],
+   "at": [
+    [
+     "L * 0.7 - 0.3",
+     "D * 0.85 + 0.36",
+     "-B * 0.17"
+    ],
+    [
+     "L * 0.7 + 0.3",
+     "D * 0.85 + 0.36",
+     "-B * 0.17"
+    ]
+   ]
+  },
+  {
+   "id": "ensign staff",
+   "type": "rod",
+   "material": "wood",
+   "from": [
+    "L * 0.004",
+    "D * 1.63",
+    "B * 0.1"
+   ],
+   "to": [
+    "-L * 0.015",
+    "D * 1.63 + 5.2",
+    "B * 0.1"
+   ],
+   "r": 0.06
+  },
+  {
+   "id": "ensign",
+   "type": "box",
+   "material": "white",
+   "size": [
+    2.9,
+    1.9,
+    0.02
+   ],
+   "at": [
+    "-L * 0.014 - 1.42",
+    "D * 1.63 + 4.1",
+    "B * 0.1"
+   ]
+  },
+  {
+   "id": "ensign saltire",
+   "type": "box",
+   "material": "burgundy",
+   "size": [
+    3.1,
+    0.2,
+    0.034
+   ],
+   "at": [
+    [
+     "-L * 0.014 - 1.42",
+     "D * 1.63 + 4.1",
+     "B * 0.1",
+     0,
+     0,
+     30
+    ],
+    [
+     "-L * 0.014 - 1.42",
+     "D * 1.63 + 4.1",
+     "B * 0.1",
+     0,
+     0,
+     -30
+    ]
+   ]
+  },
+  {
+   "id": "bitts bow",
+   "use": "items/components/bitts",
+   "params": {
+    "s": "max(0.45, min(1.0, B * 0.07))",
+    "gap": "max(0.35, B * 0.06)"
+   },
+   "at": [
+    "L * 0.86",
+    "D * 0.85",
+    0
+   ]
+  },
+  {
+   "id": "bitts stern",
+   "use": "items/components/bitts",
+   "params": {
+    "s": "max(0.45, min(1.0, B * 0.07))",
+    "gap": "max(0.35, B * 0.06)"
+   },
+   "at": [
+    "L * 0.05",
+    "D * 0.85",
+    0
+   ]
+  },
+  {
+   "id": "entry steps starboard",
+   "use": "items/components/ladder",
+   "params": {
+    "h": "(D * 1.02 + 0.06) - (D * 0.85)"
+   },
+   "at": [
+    "L * 0.52",
+    "D * 0.85",
+    "((B * 0.5) * 0.7053) * 1",
+    -90
+   ]
+  },
+  {
+   "id": "entry steps port",
+   "use": "items/components/ladder",
+   "params": {
+    "h": "(D * 1.02 + 0.06) - (D * 0.85)"
+   },
+   "at": [
+    "L * 0.52",
+    "D * 0.85",
+    "((B * 0.5) * 0.7053) * -1",
+    90
+   ]
+  },
+  {
+   "id": "hatch 0",
+   "use": "items/components/hatch",
+   "params": {
+    "w": "B * 0.3",
+    "d": "L * 0.06",
+    "h": "min(0.45, D * 0.08)"
+   },
+   "at": [
+    "L * 0.56",
+    "D * 0.85",
+    0
+   ]
+  },
+  {
+   "id": "hatch 1",
+   "use": "items/components/hatch",
+   "params": {
+    "w": "B * 0.3",
+    "d": "L * 0.06",
+    "h": "min(0.45, D * 0.08)"
+   },
+   "at": [
+    "L * 0.67",
+    "D * 0.85",
+    0
+   ]
+  },
+  {
+   "id": "shrouds L * 0.48",
+   "use": "items/components/shrouds",
+   "at": [
+    "L * 0.48",
+    0,
+    0
+   ],
+   "params": {
+    "top": "D * 0.85 + (mastH) * 0.97",
+    "foot": "D * 1.0133",
+    "z": "(B * 0.5) * 0.7088",
+    "n": 6,
+    "r": 0.041,
+    "rat": 1,
+    "topmast": 1,
+    "ttop": "D * 0.85 + (mastH) * 1.455",
+    "tfoot": "D * 0.85 + (mastH) * 0.9",
+    "mr": 0.34
+   }
+  },
+  {
+   "id": "shrouds L * 0.78",
+   "use": "items/components/shrouds",
+   "at": [
+    "L * 0.78",
+    0,
+    0
+   ],
+   "params": {
+    "top": "D * 1.2 + (mastH * 0.75) * 0.97",
+    "foot": "D * 1.0633",
+    "z": "(B * 0.5) * 0.5066",
+    "n": 6,
+    "r": 0.031,
+    "rat": 1,
+    "topmast": 1,
+    "ttop": "D * 1.2 + (mastH * 0.75) * 1.455",
+    "tfoot": "D * 1.2 + (mastH * 0.75) * 0.9",
+    "mr": 0.26
+   }
+  },
+  {
+   "id": "shrouds L * 0.22",
+   "use": "items/components/shrouds",
+   "at": [
+    "L * 0.22",
+    0,
+    0
+   ],
+   "params": {
+    "top": "D * 1.63 + ((min((mastH * 0.5) * 0.92, (L * 0.38) * 0.32 + 1.2)) * 1.06) * 0.97",
+    "foot": "D * 1.045",
+    "z": "(B * 0.5) * 0.589",
+    "n": 6,
+    "r": 0.024,
+    "rat": 1,
+    "topmast": 0
+   }
+  },
+  {
+   "id": "shrouds L * 0.07",
+   "use": "items/components/shrouds",
+   "at": [
+    "L * 0.07",
+    0,
+    0
+   ],
+   "params": {
+    "top": "D * 1.63 + ((min((mastH * 0.35) * 0.92, (L * 0.25) * 0.32 + 1.2)) * 1.06) * 0.97",
+    "foot": "D * 1.0825",
+    "z": "(B * 0.5) * 0.3816",
+    "n": 6,
+    "r": 0.018,
+    "rat": 1,
+    "topmast": 0
+   }
+  }
+ ],
+ "markers": [
+  {
+   "role": "waterline",
+   "at": [
+    "L * 0.5",
+    "(D) * 0.64",
+    0
+   ],
+   "data": {
+    "draught": "(D) * 0.64"
+   }
+  },
+  {
+   "role": "moor",
+   "at": [
+    "L * 0.86",
+    "D * 0.85 + max(0.45, min(1.0, B * 0.07))",
+    0
+   ],
+   "data": {
+    "end": "bow"
+   }
+  },
+  {
+   "role": "moor",
+   "at": [
+    "L * 0.05",
+    "D * 0.85 + max(0.45, min(1.0, B * 0.07))",
+    0
+   ],
+   "data": {
+    "end": "stern"
+   }
+  },
+  {
+   "role": "gangplank",
+   "at": [
+    "L * 0.52",
+    "D * 1.02 + 0.06",
+    "(B * 0.5) * 0.7053",
+    -90
+   ],
+   "data": {
+    "side": "starboard",
+    "deck": "D * 0.85"
+   }
+  },
+  {
+   "role": "gangplank",
+   "at": [
+    "L * 0.52",
+    "D * 1.02 + 0.06",
+    "((B * 0.5) * 0.7053) * -1",
+    90
+   ],
+   "data": {
+    "side": "port",
+    "deck": "D * 0.85"
+   }
+  },
+  {
+   "role": "hold",
+   "at": [
+    "L * 0.56",
+    "D * 0.85 + min(0.45, D * 0.08)",
+    0
+   ],
+   "data": {
+    "i": 0,
+    "w": "B * 0.3",
+    "l": "L * 0.06",
+    "floor": "(D) * 0.12"
+   }
+  },
+  {
+   "role": "hold",
+   "at": [
+    "L * 0.67",
+    "D * 0.85 + min(0.45, D * 0.08)",
+    0
+   ],
+   "data": {
+    "i": 1,
+    "w": "B * 0.3",
+    "l": "L * 0.06",
+    "floor": "(D) * 0.12"
+   }
+  },
+  {
+   "role": "helm",
+   "at": [
+    "L * 0.3",
+    "D * 0.85",
+    0
+   ]
+  }
+ ]
+}

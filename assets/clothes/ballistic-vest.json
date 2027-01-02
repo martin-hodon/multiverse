@@ -1,0 +1,83 @@
+{
+  "name": "Bulletproof vest",
+  "kind": "garment",
+  "layer": 5,
+  "_about": "the bulletproof vest: layers of woven aramid (Kevlar, since the 1970s) in a dark nylon carrier, open at the neck and the arms and reaching to the waist, a stiff plate pocket on the chest, broad straps closed at the sides, three magazine pouches across the belly",
+  "stiff": true,
+  "thick": 0.014,
+  "wear": 0,
+  "fabrics": {
+    "main": {
+      "pattern": "fabrics/plain",
+      "palette": "black"
+    },
+    "trim": {
+      "pattern": "fabrics/plain",
+      "palette": "charcoal"
+    }
+  },
+  "use": [
+    {
+      "use": "clothes/components/bodice",
+      "params": {
+        "to": "waist - 0.01",
+        "neckline": "round",
+        "neckFront": 0.07,
+        "neckBack": 0.03,
+        "neckWidth": 62
+      }
+    },
+    {
+      "use": "clothes/components/patch",
+      "params": {
+        "from": "collar + 0.11",
+        "to": "armpit + 0.17",
+        "thick": 0.022,
+        "open": true,
+        "centre": 0,
+        "span": 96
+      }
+    },
+    {
+      "use": "clothes/components/band",
+      "params": {
+        "from": "armpit + 0.12",
+        "to": "armpit + 0.17",
+        "thick": 0.012
+      }
+    },
+    {
+      "use": "clothes/components/band",
+      "params": {
+        "from": "waist - 0.13",
+        "to": "waist - 0.03",
+        "thick": 0.034,
+        "open": true,
+        "centre": -29,
+        "span": 22
+      }
+    },
+    {
+      "use": "clothes/components/band",
+      "params": {
+        "from": "waist - 0.13",
+        "to": "waist - 0.03",
+        "thick": 0.034,
+        "open": true,
+        "centre": 0,
+        "span": 22
+      }
+    },
+    {
+      "use": "clothes/components/band",
+      "params": {
+        "from": "waist - 0.13",
+        "to": "waist - 0.03",
+        "thick": 0.034,
+        "open": true,
+        "centre": 29,
+        "span": 22
+      }
+    }
+  ]
+}

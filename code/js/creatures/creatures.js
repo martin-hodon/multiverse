@@ -18,6 +18,7 @@ import { unfold } from "../arch/folded.js";   // (what a building's file says on
 import { merge, chain } from "../base/defs.js";
 import { mammal, COMPONENTS } from "./mammals.js";
 import { scaleDef } from "../base/geom.js";
+import { proportioned } from "./proportions.js";
 
 // ---- the bank: path -> definition, as loaded (the editor keeps its own, with unsaved text in it) -----------
 export const ASSET_BASE = new URL("../../../assets/", import.meta.url).href;   // (the game, the viewer and the harnesses all read the same files)
@@ -166,8 +167,13 @@ export function resolveDef(def, bank) {
   const colors = Object.fromEntries(Object.entries(flat.colors ?? flat.c ?? {})
     .map(([k, v]) => [k, typeof v === "string" && HEX.test(v) ? parseInt(v.slice(1), 16) : v]));
   // (its `coats` and `variants` are what it MAY be dressed in -- dressed() below, before it is built: not built with it)
-  const out = resolveDeep({ ...flat, params: undefined, use: undefined, colors: undefined, coats: undefined, variants: undefined }, params, colors);
+  let out = resolveDeep({ ...flat, params: undefined, use: undefined, colors: undefined, coats: undefined, variants: undefined, build: undefined }, params, colors);
   delete out.params; delete out.use;
+  if (flat.build) {
+    const { overlay, ...base } = out;
+    out = proportioned(base, flat.build);
+    if (overlay?.sculpt && out.sculpt) out.sculpt = sculptOver(out.sculpt, overlay.sculpt);
+  }
   out.c = colors;
   return out;
 }
@@ -178,7 +184,7 @@ export function resolveDef(def, bank) {
 //               the `params` it changes too (a black cat's { "tabby": false }, a pinto's { "pinto": true }). A coat
 //               written twice is picked twice as often.
 //   `variants`  NAMED ones the world asks for by name: { "rooster": { "params": {...}, "colors": {...} } } -- a variant
-//               may also carry a `sculpt` of its own: shapes over the base's by id (sculptOver, below)
+//               may also carry a `sculpt` of its own: shapes over the base's by id (sculptOver, below); and `flags`
 // ...and either may say its `scale`: the whole creature at that share of the definition's size, once built (geom.js
 // scaleDef, as a species' young: the lioness, .8 of the lion) -- what is written in metres stays as written
 // Both are taken off what comes back, so a dressed definition is built like any other. The asset viewer dresses with
@@ -198,9 +204,14 @@ export function dressed(def, { coat = null, variant = null } = {}) {
   const scale = typeof over?.scale === "number" && over.scale > 0 && over.scale !== 1 ? over.scale : undefined;
   const out = { ...def, params: { ...(def.params ?? {}), ...(over?.params ?? {}) }, [table]: { ...(def[table] ?? {}), ...colours },
                 coats: undefined, variants: undefined, scaleBy: scale };
-  if (variant != null && over?.sculpt && def.sculpt) out.sculpt = sculptOver(def.sculpt, over.sculpt);
+  if (variant != null && over?.flags) out.flags = { ...def.flags, ...over.flags };   // (its own way of moving: the giant squid deep under the squid)
+  if (variant != null && over?.build) Object.assign(out, { build: over.build, overlay: { sculpt: over.sculpt } });   // (`build`: its own proportions, proportions.js -- taken by resolveDef, its frame's numbers known)
+  else if (variant != null && over?.sculpt && def.sculpt) out.sculpt = sculptOver(def.sculpt, over.sculpt);
   return out;
 }
+// A VARIANT THAT IS AN ANIMAL OF ITS OWN says `"own": true` -- the llama's guanaco, the cobra's king cobra: a species by its own
+// name wherever one is asked for (species.js, a region's list in assets/world/fauna.json), cast beside its base, not with it
+export const ownKinds = (def) => Object.keys(def?.variants ?? {}).filter((v) => def.variants[v]?.own).map((v) => ({ ...dressed(def, { variant: v }), name: v, young: undefined }));
 // A VARIANT'S OWN SCULPT (2026-11-08): `"sculpt": { "shape": [...] }` in a variant -- each of its shapes over the
 // base's of the same `id` (its fields over the base's, a field `null` taken out: the fennec's ears, the fox's
 // grown), one with `"drop": true` taken out, one of a new id added at the end (a paint: the fennec's dark streak under

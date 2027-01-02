@@ -1,0 +1,158 @@
+{
+ "kind": "item",
+ "name": "Broccoli",
+ "category": "food/vegetable",
+ "era": "-500-2030",
+ "region": "Italy, since 1700 Europe, since 1900 everywhere",
+ "_about": "a head of broccoli: a thick pale stalk branching into a dome of tight blue-green buds; the Romans' flowering cabbage, Calabria's for two thousand years before the rest of the world ate it",
+ "params": {
+  "s": [
+   0.9,
+   1.1
+  ]
+ },
+ "materials": {
+  "bud": {
+   "pick": [
+    "broccoli",
+    "#486a3c"
+   ]
+  },
+  "bud2": "#557a44",
+  "stalk": "#9ab878"
+ },
+ "parts": [
+  {
+   "id": "stalk",
+   "type": "lathe",
+   "material": "stalk",
+   "profile": [
+    [
+     "s * 0.018",
+     0
+    ],
+    [
+     "s * 0.0175",
+     "s * 0.05"
+    ],
+    [
+     "s * 0.03",
+     "s * 0.085"
+    ],
+    [
+     "s * 0.05",
+     "s * 0.11"
+    ]
+   ],
+   "sides": 9,
+   "curve": 2,
+   "smooth": true
+  },
+  {
+   "id": "heart",
+   "type": "sphere",
+   "material": "bud",
+   "r": "s * 0.052",
+   "sides": 12,
+   "at": [
+    0,
+    "s * 0.118",
+    0
+   ],
+   "stretch": [
+    1,
+    0.72,
+    1
+   ]
+  },
+  {
+   "id": "buds 1",
+   "type": "sphere",
+   "material": "bud",
+   "r": "s * 0.0205",
+   "sides": 7,
+   "around": {
+    "n": 11,
+    "r": "s * 0.04951",
+    "plane": "xz",
+    "start": 0
+   },
+   "at": [
+    0,
+    "s * 0.11529",
+    0
+   ]
+  },
+  {
+   "id": "buds 2",
+   "type": "sphere",
+   "material": "bud2",
+   "r": "s * 0.01968",
+   "sides": 7,
+   "around": {
+    "n": 9,
+    "r": "s * 0.04177",
+    "plane": "xz",
+    "start": 17
+   },
+   "at": [
+    0,
+    "s * 0.13088",
+    0
+   ]
+  },
+  {
+   "id": "buds 3",
+   "type": "sphere",
+   "material": "bud",
+   "r": "s * 0.01886",
+   "sides": 7,
+   "around": {
+    "n": 6,
+    "r": "s * 0.026",
+    "plane": "xz",
+    "start": 34
+   },
+   "at": [
+    0,
+    "s * 0.14246",
+    0
+   ]
+  },
+  {
+   "id": "buds 4",
+   "type": "sphere",
+   "material": "bud2",
+   "r": "s * 0.01804",
+   "sides": 7,
+   "around": {
+    "n": 1,
+    "r": "s * 0.00523",
+    "plane": "xz",
+    "start": 51
+   },
+   "at": [
+    0,
+    "s * 0.14779",
+    0
+   ]
+  }
+ ],
+ "hold": {
+  "grip": [
+   0,
+   "s * 0.03",
+   0
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "face": [
+   1,
+   0,
+   0
+  ]
+ }
+}

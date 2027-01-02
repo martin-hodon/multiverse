@@ -27,18 +27,41 @@ function boxes(p) {
     return [lo, hi];
   });
 }
+// is the point within the part's own solid (a pier of a gate that stands askew: its box holds the passage, its stone does
+// not)? the faces met going straight up from it, in each copy: an odd number, it is inside
+function within(part, pt) {
+  const pos = part.geometry?.position, idx = part.geometry?.index; if (!pos?.length || !idx) return true;
+  return (part.instances ?? [[0, 0, 0, 0]]).some((q) => {
+    const [yaw, X, Y, Z] = q, c = Math.cos(yaw), s = Math.sin(yaw), dx = pt[0] - X, dz = pt[2] - Z, x = dx * c - dz * s + 1.3e-5, y = pt[1] - Y, z = dx * s + dz * c + 2.7e-5; let n = 0;
+    for (let k = 0; k < idx.length; k += 3) {
+      const [a, b, d] = [idx[k] * 3, idx[k + 1] * 3, idx[k + 2] * 3], den = (pos[b + 2] - pos[d + 2]) * (pos[a] - pos[d]) + (pos[d] - pos[b]) * (pos[a + 2] - pos[d + 2]); if (Math.abs(den) < 1e-12) continue;
+      const u = ((pos[b + 2] - pos[d + 2]) * (x - pos[d]) + (pos[d] - pos[b]) * (z - pos[d + 2])) / den, v = ((pos[d + 2] - pos[a + 2]) * (x - pos[d]) + (pos[a] - pos[d]) * (z - pos[d + 2])) / den;
+      if (u >= 0 && v >= 0 && u + v <= 1 && u * pos[a + 1] + v * pos[b + 1] + (1 - u - v) * pos[d + 1] > y) n++;
+    }
+    return n % 2 === 1;
+  });
+}
+// has the part a face within `r` of the point? (a string course round a whole house: its box holds every room)
+function nearby(part, pt, r = .35) {
+  const pos = part.geometry?.position, idx = part.geometry?.index; if (!pos?.length || !idx) return true;
+  return (part.instances ?? [[0, 0, 0, 0]]).some(([yaw, X, Y, Z]) => {
+    const c = Math.cos(yaw), s = Math.sin(yaw), dx = pt[0] - X, dz = pt[2] - Z, p = [dx * c - dz * s, pt[1] - Y, dx * s + dz * c];
+    for (let k = 0; k < idx.length; k += 3) if ([0, 1, 2].every((j) => { const v = [0, 1, 2].map((q) => pos[idx[k + q] * 3 + j]); return Math.min(...v) - r < p[j] && Math.max(...v) + r > p[j]; })) return true;
+    return false;
+  });
+}
 const inside = ([lo, hi], p, m = 0) => p.every((v, k) => v > lo[k] + m && v < hi[k] - m);
 
 // (one assembly's doors, and those blocked inside, as report lines -- exported: test/asmcheck.mjs runs it over the
 //  assemblies it makes once for every check)
 export function blockedDoorsOf(n, a) {
-  const parts = a.parts ?? a, solid = parts.filter((p) => !p.role).map((p) => [p.name, boxes(p)]), lines = [];
+  const parts = a.parts ?? a, solid = parts.filter((p) => !p.role).map((p) => [p.name, boxes(p), p]), lines = [];
   let doors = 0;
   for (const d of parts.filter((p) => p.role === "door")) for (const q of d.instances ?? []) {
     const [yaw, x, y, z] = q; doors++;
     const ax = Math.abs(Math.abs(yaw) - Math.PI / 2) < .02, at = [x, y + UP, z];   // (the axis it faces out along, as town.js doorNormal reads it)
     const inP = ax ? [x - Math.sign(x) * IN, y + UP, z] : [x, y + UP, z - Math.sign(z) * IN];
-    const hit = solid.filter(([, bs]) => bs.some((b) => inside(b, inP, .02) && !inside(b, at, -.15))).map(([nm]) => nm);
+    const hit = solid.filter(([, bs, part]) => bs.some((b) => inside(b, inP, .02) && !inside(b, at, -.15)) && (within(part, inP) || (part.kind !== "prism" && nearby(part, inP)))).map(([nm]) => nm);
     if (hit.length) lines.push(`${n}: door at [${x.toFixed(1)}, ${z.toFixed(1)}] blocked inside by ${hit.join(", ")}`);
   }
   return { doors, lines };

@@ -1,0 +1,339 @@
+{
+ "name":"eohippus",
+ "shy":12,
+ "graze":1.1,
+ "rest":0.7,
+ "use":"creatures/frames/deer",
+ "params":{"s":0.3416,"bulk":1,"antlers":false,"fallow":false},
+ "colors":{
+"body":"#8a6240",
+"muzzle":"#54402e",
+"ear":"#6e5038",
+"leg":"#6e4e34",
+"foot":"#2a211a",
+"tail":"#8a6240",
+"eye":"#241812",
+"belly":"#c8a67c",
+"throat":"#9a7450",
+"patch":"#f4e9d2",
+"head":"#7e5a3c",
+"nose":"#1c1512",
+"chin":"#f1ece0",
+"gland":"#241a12",
+"earIn":"#d8c8b0",
+"upleg":"#80593a",
+"back":"#6a482e",
+"tailc":"#5a3c24",
+"fspot":"#f2eee6",
+"antler":"#6a543c",
+"tine":"#d8c8a4",
+"mane":"#3a2a1c",
+"dapple":"#b08a5e"
+},
+ "extras":[],
+ "print":"paw",
+ "legs":{"front":[0.097629,0.188612,0.044408,0.023001],"hind":[-0.224021,0.21106,0.047824,0.119187]},
+ "sculpt":{
+"keep":[],
+"mesh":{"tris":[6400,2000],"focus":{"head":4}},
+"shape":[
+{
+"type":"ell",
+"pat":"agouti",
+"each":"id k color rot mirror",
+"columns":{
+"c":{"packed":"ynp%Rvh)##ey/mSW%##nsp&]SD##^mj&myN##mgh%Zw/##Z|)qdc%hp@xfi+wS=ke,]gV%xgLUy4","row":3,"per":1000000,"back":0},
+"r":{"packed":"Z|i&|Wq%dza%ir0^kZ%_SDZUR&b^V%TxO_Vx%Xk/Ug0f}Fvb'W`)ns*~6kx:pxOos*bv/gV.{[8ke,","row":3,"per":1000000,"back":0}
+},
+"rows":[
+["chest",0.027328,"@body"],
+["withers",0.023912,"@back",[0,0,-12]],
+["barrel",0.027328,"@body",[0,0,-4]],
+["loin",0.027328,"@back"],
+["rump",0.03416,"@body",[0,0,-10]],
+["haunch",0.023912,"",[0,0,-8],true],
+["scapula",0.01708,"",[0,0,30],true],
+["breast",0.01708,"",[0,0,12],true]
+]
+},
+{
+"each":"id type color c= r= rot bone pat kc mirror a b ra rb wet",
+"columns":{
+"k":{"packed":"tm;vb'os*vb'ns*_W*#&gu%jT*","row":1,"per":1000000,"back":0,"flat":1},
+"c":{"packed":"b[EnYx(##wR_'huc)##alL|sg&##aY'ajJ##[iJti>##~w;uq+##}tNunT%nQ.rr>fc+[R8UgHzl>nQ.","row":3,"per":1000000,"back":1},
+"r":{"packed":"g|l'tRCX~Y%X`S&~d+ns*vl(ygL##zQJTe9s|4cwr%Ym:|n/a|&Wj,`j,V_(}e/yl6[R8ce%X_(eg-[_*Wb%","row":3,"per":1000000,"back":0}
+},
+"rows":[
+["belly","ell","@belly",0,0,[0,0,-6],null,null,0.01708],
+["girth","","",0,0,null,null,null,0.01708],
+["neckBase","","@back",0,0,[0,0,50],null,"agouti"],
+["neck","","@body",0,0,[0,0,34.26],"neck",""],
+["throat","","@throat",0,0,[0,0,44.51],"",""],
+["cranium","","@head",0,0,[0,0,-34.12],"head",""],
+["jaw","","",0,0,[0,0,-40.12],"","",null,true],
+["face","cone","",null,null,null,"","",null,null,[0.351875,0.368674,0.0],[0.405453,0.316907,0.0],0.024333,0.013788],
+["muzzle","ell","@muzzle",0,0,[0,0,-34.12],""],
+["nose","","@nose",0,0,[0,0,-34.12],"",null,0.001086,null,null,null,null,null,0.4]
+]
+},
+{
+"pat":"agouti",
+"each":"id type color bone mirror k= c= r= a= b= ra rb rot pts|4|1000000|0 root|3|1000000|0 edge|3|1000000|1 corners thick slope face cup inner rim rimColor patFace innerRim fair",
+"columns":{
+"k":{"packed":"Vy4ns*rS)jQ%##aB_h1vb'{[8_h1ns*#(f]1","row":1,"per":1000000,"back":8,"flat":1},
+"c":{"packed":"TeW&m{y'|TGkQ%bWT&tt,jQ%[]X%##r_~*tQy'qa%SVISb+##h[S%Qne&jr(os*}pZ%##","row":3,"per":1000000,"back":0},
+"r":{"packed":"T|?qxOYs7Y[5r[Gz_.XT%ik%WS%uvEZS^%`e5dw<|uJzU-xV*tW3}m+gx&Zj&dC","row":3,"per":1000000,"back":0},
+"a":{"packed":"ep~%QRj'qxOos*Zuv%#&Q~U%##xgp,pm2xgLRqAUf-##_T*cR%##","row":3,"per":1000000,"back":3},
+"b":{"packed":"TeW&|l}%qxOta%ru]%##]T*{_7##~`n-Vr(xgLnf._])##ta%Uj%##","row":3,"per":1000000,"back":3}
+},
+"rows":[
+["ear","fin","@ear","earL",true,null,null,null,null,null,null,null,null,null,"Yhx*WU^,pz,n~&}V*XT%","bTw*dW[,yo.f`Q+zZY,Z{(km&f:|t+mGoU%}Jh>YR%e>q5S<Y5o/u9r1n2z:m0|.j>h/}9pZ%Y5vs+ev*ma/w0ma%z*T*dEX%q&^AW%z%TFd'a&SIk(v)lb%f'j%gw%f/gz%Ri+Sz)",[9],0.003945,0.3,[0.8515,0.0036,0.5243],0.6,"@earIn",0.001537,"@head","back",0.002289,{"r":0.004098,"sink":3}],
+["arm","ell","@body","legFLu",true,0,0,0,null,null,null,null,[0,0,-22]],
+["forearm","cone","@upleg","legFLl",true,0,null,null,0,0,0.015372,0.008608],
+["knee","ell","@leg","",true,0,0,0],
+["cannon","cone","","",true,0,null,null,0,0,0.007502,0.006751],
+["fetlock","ell","","",true,0,0,0],
+["pastern","cone","","",true,0,null,null,0,0,0.007502,0.007502],
+["thigh","ell","@body","legHLu",true,0,0,0,null,null,null,null,[0,0,-12]],
+["stifle","","","",true,0,0,0,null,null,null,null,[0,0,-15]],
+["gaskin","cone","@upleg","",true,0,null,null,0,0,0.019984,0.009223],
+["ham","tube","@body","",true,0,null,null,null,null,null,null,null,"fmY*ffn(pWLev=iz1dXB##Rk)}x1bXB##dl)iz1dXB##Rk)"],
+["hock","ell","@leg","legHLl",true,0,0,0],
+["hcannon","cone","","",true,0,null,null,0,0,0.008252,0.007126],
+["hfetlock","ell","","",true,0,0,0],
+["hpastern","cone","","",true,0,null,null,0,0,0.007502,0.007502],
+["spine","tube","@back",null,null,0,null,null,null,null,null,null,null,"ucW&qy`*##kVBjay%f]1##kQ'tcW&aT6##kQ'obQ&pm'#&e`s%Zz:##UR*"]
+]
+},
+{
+"bone":"footFL",
+"mirror":true,
+"each":"id type color c= r= a= b= ra rb kc rot",
+"columns":{
+"k":{"packed":"pm'`v%`i(Qr&#,","row":1,"per":1000000,"back":2,"flat":1},
+"c":{"packed":"uv]&z[.qxOkk2dj)yo1qd'##_u,#&Zt-pd'##_u,","row":3,"per":1000000,"back":0},
+"r":{"packed":"z[.pR-[S0U`'Ya(^T,#4","row":3,"per":1000000,"back":0},
+"a":{"packed":"Vn_&[S0jzH#&ag(#&o}(#&ag(","row":3,"per":1000000,"back":0},
+"b":{"packed":"hwi&kr)bZC~r&##QW,#&pR-}r&##QW,","row":3,"per":1000000,"back":0}
+},
+"rows":[
+["toePad","ell","@leg",0,0],
+["toe0","cone","",null,null,0,0,0.00549,0.004758],
+["toe0hoof","ell","@foot",0,0,null,null,null,null,0.00061,[0,0,-14]],
+["toe1","cone","@leg",null,null,0,0,0.00549,0.004758],
+["toe1hoof","ell","@foot",0,0,null,null,null,null,0.00061,[0,0,-14]],
+["toe2","cone","@leg",null,null,0,0,0.00549,0.004758],
+["toe2hoof","ell","@foot",0,0,null,null,null,null,0.00061,[0,0,-14]],
+["toe3","cone","@leg",null,null,0,0,0.00549,0.004758],
+["toe3hoof","ell","@foot",0,0,null,null,null,null,0.00061,[0,0,-14]]
+]
+},
+{
+"bone":"footHL",
+"mirror":true,
+"each":"id type color k c= r= a= b= ra rb kc rot",
+"columns":{
+"c":{"packed":"oTu(z[.i[S%hw3dj)gd.YS(##hd.XS(##hd.","row":3,"per":1000000,"back":0},
+"r":{"packed":"z[.pR-[S0U`'Ya(^T,#.","row":3,"per":1000000,"back":0},
+"a":{"packed":"`^s([S0|{M#&l_)#&l_)","row":3,"per":1000000,"back":0},
+"b":{"packed":"cSh(kr)slIW_k(jr)||?fg*#&","row":3,"per":1000000,"back":1}
+},
+"rows":[
+["htoePad","ell","@leg",0.00366,0,0],
+["htoe0","cone","",0.00183,null,null,0,0,0.00549,0.004758],
+["htoe0hoof","ell","@foot",0.000915,0,0,null,null,null,null,0.00061,[0,0,-14]],
+["htoe1","cone","@leg",0.00183,null,null,0,0,0.00549,0.004758],
+["htoe1hoof","ell","@foot",0.000915,0,0,null,null,null,null,0.00061,[0,0,-14]],
+["htoe2","cone","@leg",0.00183,null,null,0,0,0.00549,0.004758],
+["htoe2hoof","ell","@foot",0.000915,0,0,null,null,null,null,0.00061,[0,0,-14]]
+]
+},
+{
+"each":"id type pts|4|1000000|1 k color bones pat bone hair",
+"rows":[
+["tail","sweep","eZk*U[k)##Vf/~Xc*Xpk)##fz/oa'VB##&YBka'#&_p%yp(##%WBma'##&_p%aQ&##%eV&e[&#&]p%_Q&##&`a%%##%`u%]a%##&[a%&##%Q3VR*##&",0.00854,"@body",["tail","tail1","tail2"],"agouti"],
+["tailBrush","tube","wz{+ukw'##[n*zV|+ogW)##jQ'od'et;##Uf/",0.00366,"@mane",null,null,"tail2",1]
+]
+},
+{
+"type":"ell",
+"op":"paint",
+"kc":0.00366,
+"color":"@dapple",
+"mirror":true,
+"each":"id",
+"columns":{
+"c":{"packed":"V]a%]zc*V]a%`T6Z`@##tcW&Sco)U]a%#*[^%#,k[&#,Yo&#,kd&#,jl%#*","row":3,"per":1000000,"back":2},
+"r":{"packed":"|]%q9uZ(w.#&TR%p9tZ(#e%","row":3,"per":100000,"back":2}
+},
+"rows":[["dapple0_0"],["+"],["dapple1_0"],["+"],["dapple2_0"],["+"],["dapple3_0"],["+"],["dapple4_0"],["+"],["dapple5_0"],["+"],["dapple6_0"],["+"]]
+}
+],
+"eyes":{"at":[0.366348,0.374611,0.024623],"from":[0.371081,0.360928,0.0],"r":0.004345,"iris":"@eye","pupil":"bar","lid":"@nose","sink":0.45}
+},
+ "rear":[-0.19396,0.216752,0.0,0.13828,0.122976,0.099064],
+ "tail":{
+"path":[[-0.2989,0.253352],[-0.3294,0.247252],[-0.3538,0.210652],[-0.36295,0.155752],[-0.3599,0.100852]],
+"r1":0.01098,
+"r2":0.00549,
+"sway":12,
+"speed":0.8
+},
+ "neck":[0.187812,0.26718,0.0,0.309599,0.343132,0.0,0.05124,0.037576],
+ "head":[0.333224,0.363959,0.0,0.05124],
+ "muzzle":[0.332273,0.357194,0.0,0.453156,0.309158,0.0,0.040992,0.021179],
+ "nose":[0.445014,0.318852,0.0,0.011956],
+ "ears":[0.308987,0.400136,0.030744,0.260346,0.439398,0.11751,0.020496,0.006149],
+ "eyes":[0.376669,0.378551,0.044408,0.010248],
+ "front":[0.05855,0.214006,0.0,0.150304,0.129808,0.095648],
+ "headScale":0.742,
+ "coats":[
+{
+"each":"name body back head upleg leg tail dapple",
+"rows":[
+["dappled brown"],
+[""],
+["plain tawny","#a87e50","#8a623c","#9a7248","#a0764a","#866040","#a87e50","#a87e50"],
+["dark","#54402e","#3c2c20","#4c3a2a","#4e3a2a","#42321f","#54402e","#8a7454"]
+]
+}
+],
+ "_coats":"COATS: dappled brown, plain tawny, dark (guesses)",
+ "_about":"EOHIPPUS, the DAWN HORSE (2027-01-01, code/tools/creaturegen/rework/extinct3/beasts.py) -- EXTINCT: Early Eocene, 52 million years ago, in the warm forests of North America, its kin Hyracotherium in England. A horse the size of a FOX TERRIER, 35 cm at the shoulder: a BOWED back highest over the loins, a short neck, a short face with the eye in its middle, a long tail, and no hoof but FOUR SMALL HOOFLETS before and THREE behind over a pad like a dog's. It browsed soft leaves and fruit; grass and the single toe came tens of millions of years later. From the roe deer's sculpt at .6. Coats: dappled brown as forest young are, plain tawny, dark.",
+ "variants":{
+"Mesohippus":{
+"own":true,
+"scale":1.48,
+"colors":{
+"body":"#a07a4e",
+"back":"#84623c",
+"upleg":"#96724a",
+"head":"#96724c",
+"muzzle":"#4a3828",
+"ear":"#7a5c3e",
+"leg":"#6a5038",
+"belly":"#d8c098",
+"throat":"#bea074",
+"dapple":"#c8a878",
+"mane":"#3e2c20"
+},
+"sculpt":{
+"shape":[
+{
+"each":"id r ra rb c root edge thick fair pts",
+"rows":[
+["barrel",[0.194712,0.072765,0.06992095]],
+["loin",null,null,null,[-0.173734,0.303559,0]],
+["rump",null,null,null,[-0.242058,0.293584,0]],
+["jaw",[0.0416415,0.01998815,0.00869]],
+["ear",null,null,null,null,[[0.31257618,0.37705345,0.0089608],[0.31515082,0.38264155,0.0079852]],[[0.31135557,0.37527685,0.0105646],[0.30425808,0.37702825,0.0247612],[0.29940882,0.37923415,0.0318712],[0.29524042,0.38244535,0.0381919],[0.29157862,0.38659165,0.0439771],[0.28825513,0.39122485,0.049414],[0.28515432,0.39629905,0.0545728],[0.28233317,0.40183675,0.059476],[0.27972113,0.40791175,0.0641461],[0.27752898,0.41509375,0.0684679],[0.28200762,0.41607025,0.0624496],[0.28624063,0.41581915,0.0565708],[0.29035717,0.41489125,0.0507154],[0.29442187,0.41337025,0.0448366],[0.29845003,0.41115895,0.0388885],[0.30243313,0.40819705,0.0328477],[0.30630487,0.40398775,0.0267367],[0.31014687,0.39810805,0.0203935],[0.31562343,0.38538295,0.0086827]],0.00348349,{"r":0.00361859,"sink":3}],
+["arm",[0.028284,0.044408,0.01838528]],
+["forearm",null,0.01414224,0.00791936],
+["knee",[0.010842,0.008729,0.00878232]],
+["cannon",null,0.00690184,0.00621092],
+["fetlock",[0.009758,0.007142,0.0078062]],
+["pastern",null,0.00690184,0.00690184],
+["thigh",[0.043998,0.064904,0.02404144]],
+["stifle",[0.018856,0.02562,0.01555628]],
+["gaskin",null,0.01838528,0.00848516],
+["ham",null,null,null,null,null,null,null,null,[[-0.282093,0.21106,0.04065,0.02404144],[-0.268019,0.180518,0.04065,0.01886552],[-0.25398,0.149977,0.04065,0.01366108],[-0.239906,0.119435,0.04065,0.00848516]]],
+["hock",[0.012649,0.01028,0.00845664]],
+["hcannon",null,0.00759184,0.00655592],
+["hfetlock",[0.009758,0.00771,0.0078062]],
+["hpastern",null,0.00690184,0.00690184],
+["toePad",[0.01037,0.00915,0.011224]],
+["toe0",null,0.0050508,0.00437736],
+["toe0hoof",[0.007015,0.004758,0.00370392]],
+["toe1",null,0.0050508,0.00437736],
+["toe1hoof",[0.007015,0.004758,0.00370392]],
+["toe2",null,0.0050508,0.00437736],
+["toe2hoof",[0.007015,0.004758,0.00370392]],
+["toe3",null,0.0050508,0.00437736],
+["toe3hoof",[0.007015,0.004758,0.00370392]],
+["htoePad",[0.01037,0.00915,0.011224]],
+["htoe0",null,0.0050508,0.00437736],
+["htoe0hoof",[0.007015,0.004758,0.00370392]],
+["htoe1",null,0.0050508,0.00437736],
+["htoe1hoof",[0.007015,0.004758,0.00370392]],
+["htoe2",null,0.0050508,0.00437736],
+["htoe2hoof",[0.007015,0.004758,0.00370392]]
+]
+},
+{
+"type":"horn",
+"bone":"neck",
+"color":"@mane",
+"sides":5,
+"each":"id pts|4|1000000|0",
+"rows":[
+["maneS0","kzr'Qz_+##kz+o{)zs7##y}%jz+ax/##o{)"],
+["+","pRX(aii+##kz+o{)zs7##y}%jz+ax/##o{)"],
+["+","uXl(pWs+##kz+o{)zs7##y}%jz+ax/##o{)"],
+["+","z_Q)Qu|+##kz+o{)zs7##y}%jz+ax/##o{)"],
+["+","Qfe)adX,##kz+o{)zs7##y}%jz+ax/##o{)"],
+["+","Vlx)pRc,##kz+o{)zs7##y}%jz+ax/##o{)"],
+["+","[r^*Qpl,##kz+o{)zs7##y}%jz+ax/##o{)"],
+["+","axq*a_v,##kz+o{)zs7##y}%jz+ax/##o{)"],
+["+","f~V+p{Q-##kz+o{)zs7##y}%jz+ax/##o{)"]
+]
+},
+{"drop":true,"each":"id","rows":[["dapple0_1"],["dapple1_1"],["dapple2_1"],["dapple3_1"],["dapple4_1"],["dapple5_1"],["dapple6_1"]]}
+]
+}
+},
+"Indohyus":{
+"own":true,
+"scale":0.8,
+"colors":{
+"body":"#7a5a40",
+"back":"#5e4430",
+"head":"#6e5038",
+"upleg":"#72543c",
+"leg":"#5e4632",
+"belly":"#c0a482",
+"throat":"#a88a68",
+"muzzle":"#4a382a",
+"ear":"#5e4632",
+"dapple":"#7a5a40",
+"mane":"#5e4430",
+"tail":"#6a4e38"
+},
+"sculpt":{
+"shape":[
+{
+"each":"id r root edge thick fair type bones k color pat pts|4|1000|0",
+"rows":[
+["barrel",[0.194712,0.0785862,0.0809611]],
+["loin",[0.110555,0.06411405,0.0640248]],
+["ear",null,[[0.31257618,0.37767435,0.0089337],[0.31515082,0.38202065,0.0080123]],[[0.31135557,0.37629255,0.0104484],[0.30425808,0.37765475,0.0238563],[0.29940882,0.37937045,0.0305713],[0.29524042,0.38186805,0.03654085],[0.29157862,0.38509295,0.04200465],[0.28825513,0.38869655,0.0471395],[0.28515432,0.39264315,0.0520117],[0.28233317,0.39695025,0.0566425],[0.27972113,0.40167525,0.06105315],[0.27752898,0.40726125,0.06513485],[0.28200762,0.40802075,0.0594509],[0.28624063,0.40782545,0.0538987],[0.29035717,0.40710375,0.0483686],[0.29442187,0.40592075,0.0428164],[0.29845003,0.40420085,0.03719875],[0.30243313,0.40189715,0.03149355],[0.30630487,0.39862325,0.02572205],[0.31014687,0.39405015,0.01973125],[0.31562343,0.38415285,0.00867105]],0.00314311,{"r":0.00326501,"sink":3}],
+["tailI",null,null,null,null,null,"sweep",["tail","tail1","tail2"],0.03,"@body","agouti","e0a1##m%j'~%##3j'U'##/j'o&##/j'j%##7"]
+]
+},
+{
+"drop":true,
+"each":"id",
+"rows":[
+["tail"],
+["tailBrush"],
+["dapple0_0"],
+["+"],
+["dapple1_0"],
+["+"],
+["dapple2_0"],
+["+"],
+["dapple3_0"],
+["+"],
+["dapple4_0"],
+["+"],
+["dapple5_0"],
+["+"],
+["dapple6_0"],
+["+"]
+]
+}
+]
+}
+}
+},
+ "_variants":"VARIANTS: Mesohippus (EXTINCT: the middle horse of North America's first open woods, 35 million years ago, 60 cm at the shoulder: the dawn horse grown to a greyhound, the back straighter, the face longer, THREE TOES on every foot and the weight on the middle one); Indohyus (EXTINCT: the whales' nearest cousin on land, Kashmir 48 million years ago, no bigger than a cat: a little hoofed beast like a mouse deer with a LONG THICK TAIL and heavy bones, which weighed it down when it fled into the water, as the African mouse deer still does)"
+}

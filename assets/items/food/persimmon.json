@@ -1,0 +1,142 @@
+{
+ "kind": "item",
+ "name": "Persimmon",
+ "category": "food/fruit",
+ "era": "-500-2030",
+ "region": "China, Korea and Japan, since 1800 the warm lands",
+ "_about": "a persimmon: a squat, four-cornered orange fruit with its dry grey calyx of four leaves; kaki, left orange on the bare autumn tree and strung up to dry under every farmhouse eave in Japan",
+ "params": {
+  "s": [
+   0.9,
+   1.1
+  ]
+ },
+ "materials": {
+  "skin": {
+   "pick": [
+    "persimmon",
+    "#e08426"
+   ]
+  },
+  "calyx": "#8a8450",
+  "stem": "stem"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "type": "lathe",
+   "material": "skin",
+   "profile": [
+    [
+     0,
+     "s * 0.005"
+    ],
+    [
+     "s * 0.02",
+     "s * 0.001"
+    ],
+    [
+     "s * 0.037",
+     "s * 0.013"
+    ],
+    [
+     "s * 0.0385",
+     "s * 0.03"
+    ],
+    [
+     "s * 0.03",
+     "s * 0.046"
+    ],
+    [
+     "s * 0.012",
+     "s * 0.05"
+    ],
+    [
+     0,
+     "s * 0.0475"
+    ]
+   ],
+   "sides": 16,
+   "curve": 2,
+   "smooth": true,
+   "ribs": [
+    4,
+    0.06
+   ]
+  },
+  {
+   "id": "calyx",
+   "type": "feathers",
+   "material": "calyx",
+   "n": 4,
+   "shape": "rounded",
+   "lift": 0.0006,
+   "droop": 0.35,
+   "lead": 1,
+   "roots": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "dir": [
+    -135,
+    135
+   ],
+   "length": [
+    "s * 0.023",
+    "s * 0.023"
+   ],
+   "width": [
+    "s * 0.022",
+    "s * 0.022"
+   ],
+   "at": [
+    0,
+    "s * 0.0505",
+    0,
+    0,
+    -4,
+    0
+   ]
+  },
+  {
+   "id": "stem",
+   "type": "rod",
+   "material": "stem",
+   "from": [
+    0,
+    "s * 0.047",
+    0
+   ],
+   "to": [
+    0.0,
+    "s * 0.061",
+    0
+   ],
+   "r": 0.0028,
+   "sides": 4
+  }
+ ],
+ "hold": {
+  "grip": [
+   0,
+   "s * 0.03",
+   0
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "face": [
+   1,
+   0,
+   0
+  ]
+ }
+}

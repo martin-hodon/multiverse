@@ -277,28 +277,38 @@ function periodStyle(seed, style, period) {
   return S;
 }
 // A PERIOD'S OWN BUILDINGS (periods.json town `inn`, `fountain`, `bank`): "village/<name>" -- a village asset of the period's
-// own, dressed by finishes/<name> -- in the place of the village's; the name, or null (none, or an inn that is a dwelling)
+// own, dressed by finishes/<name> -- or a fountain of the builder's, "fountains/<name>" (arch/fountain: in the stone its recipe
+// says), in the place of the village's; a list: one of them by the town's seed (periodOf). The name -- a fountain's with its
+// folder -- or null (none, or an inn that is a dwelling)
 export const OWN_KEYS = ["inn", "fountain", "bank"];   // (bank: a building on the town's river bank -- the ghat)
 // a civic building's finish IN THIS PERIOD (2026-12-03): periods.json town `finishes` { asset: its variant } -- one roofed
 // well, but Japan's with a wooden kerb under cedar shingles and China's in grey brick and tiles; one well platform, but the
 // Maya's limestone and Egypt's mud brick (finishes/<variant>.json, the same parts)
 export const finishName = (period, n) => period?.finishes?.[n] ?? n;
-export const ownAsset = (period, k) => { const v = period?.[k]; return typeof v === "string" && v.startsWith("village/") ? v.slice(8) : null; };
+export const ownAsset = (period, k) => { const v = period?.[k]; return typeof v !== "string" ? null : v.startsWith("village/") ? v.slice(8) : v.startsWith("fountains/") ? v : null; };
+const civicPath = (name) => name.includes("/") ? name : `village/${name}`;
+const civicFinish = (period, name) => ASSETS.get(`finishes/${finishName(period, name)}`) ?? FINISHES[civicPath(name)];
 
 // A PERIOD OF SEVERAL PEOPLES (`houses` a list: the tipis of the plains, the pueblos of the Southwest): a town is one of
 // theirs, by its seed -- the period with that people's houses
-export const peopleOf = (period, seed) => Array.isArray(period?.houses) ? { ...period, houses: period.houses[Math.floor(rng(seed * 43 + 17)() * period.houses.length)] } : period;
+const oneOf = (list, seed, salt) => list[Math.floor(rng(seed * 43 + salt)() * list.length)];
+const peopleOf = (period, seed) => Array.isArray(period?.houses) ? { ...period, houses: oneOf(period.houses, seed, 17) } : period;
+// ...and the period as THIS town has it: that people's houses, and of every list of its own buildings one
+export function periodOf(period, seed) {
+  const lists = OWN_KEYS.filter((k) => Array.isArray(period?.[k]));
+  return lists.length ? { ...peopleOf(period, seed), ...Object.fromEntries(lists.map((k) => [k, oneOf(period[k], seed, 29)])) } : peopleOf(period, seed);
+}
 
 // EVERY finish THIS town may use -- the same arguments as planTown's, before it is planned (archmat.js drawTilesAhead
 // draws their tiles while the map grows; the town is planned after it): its wall, market, yards, church, longhouse,
 // and its houses in every look and roof its style can give them -- or the period's dwellings
 export function townFinishes(seed, style = null, period = null) {
-  period = peopleOf(period, seed);
+  period = periodOf(period, seed);
   const S = periodStyle(seed, style, period), out = [fortFinish(S), marketFinish(S), yardFinish(S), ...(period?.church === false ? [] : [churchFinish(S)])];
   // (the farm buildings' finishes are the yard's tiles over again; the shrine's -- carpets, caihua, a candi's niches -- its own)
   if (period?.shrine && SHRINES()[period.shrine]) out.push(SHRINES()[period.shrine].finish);
   for (const c of period?.civic ?? []) { const f = ASSETS.get(`finishes/${finishName(period, c)}`); if (f) out.push(f); }   // (its civic buildings')
-  for (const k of OWN_KEYS) { const n = ownAsset(period, k), f = n && ASSETS.get(`finishes/${finishName(period, n)}`); if (f) out.push(f); }   // (its own inn, fountain)
+  for (const k of OWN_KEYS) { const n = ownAsset(period, k), f = n && civicFinish(period, n); if (f) out.push(f); }   // (its own inn, fountain)
   if (period?.cemetery?.length && ASSETS.get("finishes/cemetery")) out.push(ASSETS.get("finishes/cemetery"));   // (its burial ground)
   if (period?.mill && period.mill !== "watermill" && ASSETS.get(`finishes/${period.mill}`)) out.push(ASSETS.get(`finishes/${period.mill}`));   // (its own mill: the noria)
   if (period?.houses && period.trades !== false && ASSETS.get(workshopFinish(period))) out.push(workshopDress(period, S));   // (a town of dwellings' workshops)
@@ -490,13 +500,13 @@ function streetBuilders(period, S) {
   const turned = new Map(), once = (k, make) => { if (!turned.has(k)) turned.set(k, make()); return turned.get(k); };
   return {
     dwelling: (name, yaw) => once(`dwellings/${name}|${yaw}`, () => archBuilding(`dwellings/${name}`, { params: { yaw } })),
-    civicDef: (name, yaw) => once(`village/${name}|${yaw}`, () => archBuilding(`village/${name}`, { finish: ASSETS.get(`finishes/${finishName(period, name)}`), params: { yaw } })),
+    civicDef: (name, yaw) => once(`${civicPath(name)}|${yaw}`, () => archBuilding(civicPath(name), { finish: civicFinish(period, name), params: { yaw } })),
     workshop: (t, yaw) => once(`workshop|${t}|${yaw}`, () => archBuilding("village/workshop", { name: SHOP_NAMES[t], finish: workshopDress(period, S),
       params: { yaw, build: ["hall", "floor", "door", `trade ${t}`, `sign ${t}`] } })),
   };
 }
 export function planTown({ seed, BUILDINGS, riverZ, riverHW, quayZ, BASIN, bridgeX, groundR, style = null, period = null, fits = null }) {
-  period = peopleOf(period, seed);
+  period = periodOf(period, seed);
   const S = periodStyle(seed, style, period), r = rng(seed * 13 + 5);
   const DW = period?.houses ?? null;
   const FURN = period?.furnish ? { furnish: period.furnish } : {};   // (the period's own furniture in the village's houses: furnishing.json `swaps`)
@@ -702,7 +712,7 @@ export function planTown({ seed, BUILDINGS, riverZ, riverHW, quayZ, BASIN, bridg
   const ownF = ownAsset(period, "fountain");   // (the period's: the lacus, the cesme, a roofed well -- the same 8 x 8 paving)
   // (under its own key: BUILDINGS.fountain, the village's, is shared -- a lazy entry kept for the next town planned;
   //  index.html finds a fountain by /fountain/ in the key)
-  place(ownF ? `fountain-${ownF}` : "fountain", ownF ? civicDef(ownF, 0) : BUILDINGS.fountain, SQ.x1 - 7, (SQ.z0 + SQ.z1) / 2 + 2, { square: true });
+  place(ownF ? `fountain-${ownF.split("/").pop()}` : "fountain", ownF ? civicDef(ownF, 0) : BUILDINGS.fountain, SQ.x1 - 7, (SQ.z0 + SQ.z1) / 2 + 2, { square: true });
   routes.push({ w: 2, pts: [[SQ.x1 - 7, zM], [SQ.x1 - 7, (SQ.z0 + SQ.z1) / 2 + 6.3]] });   // from the main street to the fountain's paving
   // the fisherman's hut on the bank, east of the square (its jetty over the water)
   // ...and the period's own on the bank west of the bridge (`bank`: the ghat, its steps down into the river -- its

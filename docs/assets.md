@@ -103,7 +103,8 @@ knows of it; a file spelled out is read just as well. A `columns` pack holds a c
     assets/architecture/*.json        the buildings themselves (the component engine, docs/arch.md)
 
 `assets.html` is the viewer and editor: pick an asset, see it built, edit its JSON, and watch it change as you
-type. **+** and **-** change how many triangles it is made of -- for a building the arch engine's `detail`
+type. Two kinds are put together by hand instead, in the tab "form": clothes (`clothes/builder`) and fountains
+(`architecture/fountains/builder`, docs/water.md). A creature's bar has **doing** (G): grazing, pecking, its mouth open (docs/beasts.md). **+** and **-** change how many triangles it is made of -- for a building the arch engine's `detail`
 (points per 90 degrees of arc, in powers of two), for a figure the sweep's own grid, rings up the chain and
 points round a cut (shell.js `setDetail`). **T** shows the triangles it is actually made of -- for a figure that is the engine's own geometry view
 (the shell builds its triangles in the vertex shader, so nothing on the CPU can draw them), for a building an
@@ -286,6 +287,8 @@ viewer shows for a coat is what the world builds:
 - **`variants`**: NAMED looks the world asks for BY NAME -- `{ "rooster": { "params": {...}, "colors": {...} } }`, the
   hen yard's cock; the peacock's `display`; the lion's `lioness`. Built by `species.js variantDef(species, name)`;
   renaming one the game asks for loses it there.
+  A variant that is an animal of its own says **`"own": true`** (creatures.js `ownKinds`): the llama's guanaco, the
+  cobra's king cobra, the carp's goldfish are species by their own names, in `assets/world/fauna.json` like any other.
 - **`scale`** (either may say it): the whole creature at that share of the definition's size -- built as it is, then
   scaled as a whole (`geom.js scaleDef`, as a species' young), since what an asset writes in metres stays as written. The
   lioness is `.8` of the lion.

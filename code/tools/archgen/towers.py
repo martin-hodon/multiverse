@@ -49,7 +49,7 @@ class Tower(Site):
     def write(self, about, rules, stone, **kw):
         """as Site's, but a part's name in a rule stands for its numbered fellows too ("parapet": "parapet 1", "parapet 2"...)"""
         for r in rules:
-            if "parts" in r: r["parts"] = [n for p in r["parts"] for n in self.D.parts if n == p or n.startswith(p + " ") and n[len(p) + 1:].isdigit()] + [p for p in r["parts"] if p.endswith(" glass") and p not in self.D.parts]
+            if "parts" in r: r["parts"] = [n for p in r["parts"] for n in self.D.parts if n == p or n.startswith(p + " ") and n[len(p) + 1:].isdigit()] + [p for p in r["parts"] if p not in self.D.parts and (p.endswith(" glass") or p.endswith((" shafts", " capitals", " bases", " abaci")) and p.rsplit(" ", 1)[0] in self.D.parts)]
         super().write(about, rules, stone, **kw)
     def order(self, first, last=()):
         P = self.D.parts; self.D.build.sort(key=lambda n: min(p[1] for p in P[n]["at"]) if P[n].get("at") else 0); self.D.first(first)

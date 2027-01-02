@@ -2,6 +2,7 @@
 // long lists of places packed, a value met twice in `shared` -- and here it is all spelled out again, in place, the moment
 // a file is read; a list of rows of numbers unpacked, `build` (how many of the parts, from the first) said by name. Written by code/tools/archgen/folded.py, whose head says the format. Doing it twice does nothing (`shared`, though it be empty, says that there is something to unfold).
 import { rowsOf } from "./solids.js";
+import { growFountain } from "./fountain/build.js";   // (a fountain is kept as its recipe)
 const on = (a, d, k) => Math.round((a + d * k) * 1e4) / 1e4;
 const spread = (q) => {
   if (Array.isArray(q) || typeof q !== "object" || q === null) return [q];
@@ -12,6 +13,7 @@ const spread = (q) => {
 const isRun = (q) => q !== null && typeof q === "object" && !Array.isArray(q);
 
 export function unfold(doc) {
+  if (doc?.fountain && !doc.parts) return growFountain(doc);
   const T = doc?.shared, parts = doc?.parts;
   if (!parts || Array.isArray(parts)) return doc;
   // (each use its own copy: a builder may write into what it is given)

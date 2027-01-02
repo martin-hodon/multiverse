@@ -10,7 +10,7 @@ import { buildTile, riverStretch, STRETCH } from "../code/js/country/tiles.js";
 import { makeCover } from "../code/js/country/cover.js";
 import { planTown, gardenTrees } from "../code/js/country/towns.js";
 import { openWay } from "../code/js/country/wayfarers.js";
-import { pastureAt } from "../code/js/country/herds.js";
+import { hauntAt, SIZES } from "../code/js/country/herds.js";
 import { cropRows } from "../code/js/country/fields.js";
 import { townName } from "../code/js/country/names.js";
 import { createFinds } from "../code/js/play/finds.js";
@@ -37,8 +37,15 @@ for (const river of [true, false]) for (const seed of [1, 7, 23, 5, 11, 42, 99, 
     for (const [a, b] of [[0, 0], [1, 1], [-1, 1], [1, -1], [-1, -1]]) { const x = p.x + a * p.hx, z = p.z + b * p.hz, h = L.groundH(x, z); if (Math.abs(h - p.y) > .3) bad(`${at}: ${p.kind} ${p.id} is not level (${(h - p.y).toFixed(2)} m)`); if (L.waterY(x, z) > h) bad(`${at}: ${p.kind} ${p.id} is wet`); }
   }
   for (const r of L.roadsIn(-1500, -1500, 1500, 1500)) for (const [x, z] of openWay(r)) if (L.waterSD(x, z) < 1) { bad(`${at}: who walks on ${r.id} gets wet at ${Math.round(x)}, ${Math.round(z)}`); break; }
-  { let kept = 0, wild = 0; for (let i = -9; i < 9; i++) for (let j = -9; j < 9; j++) { const p = pastureAt(L, i, j); if (p) p.wild ? wild++ : kept++; }   // (the herds' pastures)
-    if (kept < 5 || wild < 5) bad(`${at}: few pastures (${kept} kept, ${wild} wild)`); }
+  for (const [size, S] of Object.entries(SIZES)) {   // (its animals: of every stretch of land most hold something, and no ground goes without)
+    const N = Math.round(1500 / S.square), on = {}; let land = 0, held = 0;
+    for (let i = -N; i < N; i++) for (let j = -N; j < N; j++) {
+      const x = (i + .5) * S.square, z = (j + .5) * S.square; if (L.home(x, z) || L.waterSD(x, z) < 0) continue;
+      land++; const p = hauntAt(L, size, i, j); if (p) { held++; on[p.ground] = (on[p.ground] ?? 0) + 1; if (size !== "air" && L.waterSD(p.x, p.z) < 1) bad(`${at}: ${size} animals in the water`); }
+    }
+    if (held < land * .75) bad(`${at}: ${size} animals on ${held} of ${land} squares only`);
+    if (size !== "air" && ["kept", "open", "woods"].some((g) => !(on[g] > 3))) bad(`${at}: ${size} animals, ${JSON.stringify(on)}`);
+  }
   { const p = places.find((q) => q.kind === "town"), t = { x: p.x + 40, z: p.z + 40, S: 170 }, c = cropRows(L, t, [p]);   // (the crops: on their tile, on the ground, dry, off the roads and out of the town)
     for (let k = 0; k < (c?.pos.length ?? 0); k += 3) {
       if (c.plant[k + 2] <= .5) continue;   // (not drawn there)

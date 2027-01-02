@@ -1,0 +1,1027 @@
+{
+ "kind": "item",
+ "name": "Pumpjack",
+ "category": "machine",
+ "era": "1925-2030",
+ "region": "everywhere",
+ "_about": "a pumpjack, the nodding beam pump of the oilfields: the walking beam rocking on its samson post 6 m up, the horsehead at its front with the cable bridle running off the curved face, so that the polished rod hangs always straight over the wellhead (+x); behind, the electric motor and its belts in their guard, the gearbox, the two cranks with their counterweights and the pitman arms up to the beam's tail. About 11 m long and 8 m high; caught on its upstroke",
+ "params": {},
+ "materials": {
+  "frame": {
+   "pick": [
+    "#3f4a50",
+    "#2f5d4a",
+    "#4a4a4a"
+   ]
+  },
+  "beam": {
+   "pick": [
+    "#c8502c",
+    "#d09a26",
+    "#3f6f8f"
+   ]
+  },
+  "head": {
+   "pick": [
+    "#c8502c",
+    "#d09a26",
+    "#2b2f33"
+   ]
+  },
+  "crank": "#3a3d40",
+  "weight": {
+   "pick": [
+    "#d09a26",
+    "#8f2f24"
+   ]
+  },
+  "safety": "paint-yellow",
+  "motor": "#5f7f93",
+  "steel": "steel",
+  "chrome": "chrome",
+  "cable": "#2a2c2e",
+  "concrete": "concrete"
+ },
+ "parts": [
+  {
+   "id": "pad",
+   "type": "box",
+   "material": "concrete",
+   "size": [
+    10.2,
+    0.25,
+    3.2
+   ],
+   "at": [
+    -1.6,
+    0.125,
+    0
+   ]
+  },
+  {
+   "id": "skid",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    9.6,
+    0.3,
+    0.22
+   ],
+   "at": [
+    [
+     -1.6,
+     0.4,
+     -0.75
+    ],
+    [
+     -1.6,
+     0.4,
+     0.75
+    ]
+   ]
+  },
+  {
+   "id": "skidCross",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.2,
+    0.22,
+    1.7
+   ],
+   "at": [
+    [
+     -6.2,
+     0.4,
+     0
+    ],
+    [
+     -4.6,
+     0.4,
+     0
+    ],
+    [
+     -2.2,
+     0.4,
+     0
+    ],
+    [
+     0.2,
+     0.4,
+     0
+    ],
+    [
+     2.0,
+     0.4,
+     0
+    ],
+    [
+     3.1,
+     0.4,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "postFront",
+   "type": "rod",
+   "material": "frame",
+   "r": 0.11,
+   "from": [
+    1.25,
+    0.5,
+    0.72
+   ],
+   "to": [
+    0.1,
+    5.92,
+    0.28
+   ],
+   "sides": 8,
+   "mirror": "z"
+  },
+  {
+   "id": "postBack",
+   "type": "rod",
+   "material": "frame",
+   "r": 0.1,
+   "from": [
+    -1.35,
+    0.5,
+    0.72
+   ],
+   "to": [
+    -0.1,
+    5.92,
+    0.28
+   ],
+   "sides": 8,
+   "mirror": "z"
+  },
+  {
+   "id": "postTie0",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.1,
+    0.1,
+    1.22
+   ],
+   "at": [
+    0.9625,
+    1.855,
+    0
+   ]
+  },
+  {
+   "id": "postTie1",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.1,
+    0.1,
+    0.956
+   ],
+   "at": [
+    0.6175,
+    3.481,
+    0
+   ]
+  },
+  {
+   "id": "postTie2",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.1,
+    0.1,
+    0.736
+   ],
+   "at": [
+    0.33,
+    4.836,
+    0
+   ]
+  },
+  {
+   "id": "postBrace",
+   "type": "rod",
+   "material": "frame",
+   "r": 0.05,
+   "from": [
+    0.8,
+    2.6,
+    0.55
+   ],
+   "to": [
+    -0.85,
+    2.6,
+    0.55
+   ],
+   "sides": 6,
+   "mirror": "z"
+  },
+  {
+   "id": "ladder",
+   "type": "rod",
+   "material": "safety",
+   "r": 0.025,
+   "from": [
+    1.45,
+    0.5,
+    0.2
+   ],
+   "to": [
+    0.3,
+    5.9,
+    0.2
+   ],
+   "sides": 5,
+   "mirror": "z"
+  },
+  {
+   "id": "rungs",
+   "each": 17,
+   "type": "rod",
+   "material": "safety",
+   "r": 0.018,
+   "from": [
+    "round((1.416176471 - 0.067647059 * i) * 10000) / 10000",
+    "round((0.658823529 + 0.317647059 * i) * 10000) / 10000",
+    -0.2
+   ],
+   "to": [
+    "round((1.416176471 - 0.067647059 * i) * 10000) / 10000",
+    "round((0.658823529 + 0.317647059 * i) * 10000) / 10000",
+    0.2
+   ],
+   "sides": 4
+  },
+  {
+   "id": "saddle",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.6,
+    0.18,
+    0.8
+   ],
+   "at": [
+    0,
+    5.98,
+    0
+   ]
+  },
+  {
+   "id": "pivot",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.11,
+   "from": [
+    0,
+    6.2,
+    -0.42
+   ],
+   "to": [
+    0,
+    6.2,
+    0.42
+   ],
+   "sides": 12
+  },
+  {
+   "id": "pivotBlock",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.3,
+    0.3,
+    0.14
+   ],
+   "at": [
+    0,
+    6.18,
+    0.32
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "beamWeb",
+   "type": "box",
+   "material": "beam",
+   "size": [
+    5.8,
+    0.62,
+    0.05
+   ],
+   "at": [
+    -0.3464,
+    6.4691,
+    0,
+    0,
+    0,
+    9.0
+   ]
+  },
+  {
+   "id": "beamFlange",
+   "type": "box",
+   "material": "beam",
+   "size": [
+    5.8,
+    0.05,
+    0.34
+   ],
+   "at": [
+    [
+     -0.2994,
+     6.1728,
+     0,
+     0,
+     0,
+     9.0
+    ],
+    [
+     -0.3933,
+     6.7654,
+     0,
+     0,
+     0,
+     9.0
+    ]
+   ]
+  },
+  {
+   "id": "horsehead",
+   "type": "plate",
+   "material": "head",
+   "outline": [
+    [
+     2.25,
+     -0.25
+    ],
+    [
+     2.8,
+     -1.75
+    ],
+    [
+     2.9682,
+     -1.8547
+    ],
+    [
+     3.1458,
+     -1.5343
+    ],
+    [
+     3.2889,
+     -1.1971
+    ],
+    [
+     3.396,
+     -0.8467
+    ],
+    [
+     3.4659,
+     -0.4871
+    ],
+    [
+     3.4979,
+     -0.1221
+    ],
+    [
+     3.4915,
+     0.2441
+    ],
+    [
+     3.4468,
+     0.6078
+    ],
+    [
+     3.3644,
+     0.9647
+    ],
+    [
+     3.2451,
+     1.3111
+    ],
+    [
+     3.0903,
+     1.6432
+    ],
+    [
+     2.75,
+     1.45
+    ],
+    [
+     2.25,
+     0.85
+    ]
+   ],
+   "thick": 0.42,
+   "at": [
+    0,
+    6.2,
+    0,
+    0,
+    0,
+    9.0
+   ]
+  },
+  {
+   "id": "gearbox",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    1.25,
+    1.25,
+    0.8
+   ],
+   "at": [
+    -3.4,
+    2.15,
+    0
+   ]
+  },
+  {
+   "id": "gearStand",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    1.5,
+    1.0,
+    0.9
+   ],
+   "at": [
+    -3.4,
+    1.05,
+    0
+   ]
+  },
+  {
+   "id": "crankShaft",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.12,
+   "from": [
+    -3.4,
+    2.15,
+    -0.72
+   ],
+   "to": [
+    -3.4,
+    2.15,
+    0.72
+   ],
+   "sides": 12
+  },
+  {
+   "id": "crank",
+   "type": "box",
+   "material": "crank",
+   "size": [
+    2.7,
+    0.34,
+    0.14
+   ],
+   "at": [
+    -3.4376,
+    2.0794,
+    0.6,
+    0,
+    0,
+    62.0
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "counterweight",
+   "type": "plate",
+   "material": "weight",
+   "outline": [
+    [
+     -1.55,
+     -0.62
+    ],
+    [
+     -0.95,
+     -0.78
+    ],
+    [
+     -0.25,
+     -0.62
+    ],
+    [
+     -0.25,
+     0.62
+    ],
+    [
+     -0.95,
+     0.78
+    ],
+    [
+     -1.55,
+     0.62
+    ]
+   ],
+   "thick": 0.3,
+   "mirror": "z",
+   "at": [
+    -3.4,
+    2.15,
+    0.8,
+    0,
+    0,
+    62.0
+   ]
+  },
+  {
+   "id": "crankPin",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.07,
+   "from": [
+    -2.9071,
+    3.0771,
+    0.55
+   ],
+   "to": [
+    -2.9071,
+    3.0771,
+    1.05
+   ],
+   "sides": 10,
+   "mirror": "z"
+  },
+  {
+   "id": "pitman",
+   "type": "rod",
+   "material": "frame",
+   "r": 0.065,
+   "from": [
+    -2.9071,
+    3.0771,
+    1.0
+   ],
+   "to": [
+    -3.1059,
+    5.3537,
+    1.0
+   ],
+   "sides": 8,
+   "mirror": "z"
+  },
+  {
+   "id": "equaliser",
+   "type": "rod",
+   "material": "frame",
+   "r": 0.1,
+   "from": [
+    -3.1059,
+    5.3537,
+    -1.08
+   ],
+   "to": [
+    -3.1059,
+    5.3537,
+    1.08
+   ],
+   "sides": 10
+  },
+  {
+   "id": "tailBearing",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.4,
+    0.7,
+    0.4
+   ],
+   "at": [
+    -3.1324,
+    5.5216,
+    0,
+    0,
+    0,
+    9.0
+   ]
+  },
+  {
+   "id": "motor",
+   "type": "rod",
+   "material": "motor",
+   "r": 0.3,
+   "from": [
+    -5.5,
+    1.05,
+    -0.5
+   ],
+   "to": [
+    -5.5,
+    1.05,
+    0.25
+   ],
+   "sides": 14
+  },
+  {
+   "id": "motorFoot",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.9,
+    0.32,
+    0.9
+   ],
+   "at": [
+    -5.5,
+    0.68,
+    -0.1
+   ]
+  },
+  {
+   "id": "sheave",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.08,
+   "from": [
+    -5.5,
+    1.05,
+    0.2
+   ],
+   "to": [
+    -5.5,
+    1.05,
+    0.5
+   ],
+   "sides": 8
+  },
+  {
+   "id": "beltGuard",
+   "type": "plate",
+   "material": "safety",
+   "outline": [
+    [
+     -5.85,
+     0.95
+    ],
+    [
+     -5.75,
+     0.72
+    ],
+    [
+     -5.3,
+     0.7
+    ],
+    [
+     -3.1,
+     1.3
+    ],
+    [
+     -2.6,
+     2.1
+    ],
+    [
+     -3.1,
+     2.95
+    ],
+    [
+     -3.7,
+     2.95
+    ]
+   ],
+   "thick": 0.22,
+   "at": [
+    0,
+    0,
+    0.48
+   ]
+  },
+  {
+   "id": "bridle",
+   "type": "sweep",
+   "material": "cable",
+   "path": [
+    [
+     2.81,
+     8.3087,
+     0.13
+    ],
+    [
+     3.076,
+     7.8992,
+     0.13
+    ],
+    [
+     3.2823,
+     7.4566,
+     0.13
+    ],
+    [
+     3.4251,
+     6.9897,
+     0.13
+    ],
+    [
+     3.5015,
+     6.5074,
+     0.13
+    ],
+    [
+     3.5148,
+     6.2023,
+     0.13
+    ],
+    [
+     3.515,
+     2.5,
+     0.13
+    ]
+   ],
+   "sides": 5,
+   "seg": 2,
+   "mirror": "z",
+   "r": 0.02
+  },
+  {
+   "id": "bridlePin",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    0.1,
+    0.1,
+    0.5
+   ],
+   "at": [
+    2.7687,
+    8.2819,
+    0
+   ]
+  },
+  {
+   "id": "carrier",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    0.16,
+    0.1,
+    0.42
+   ],
+   "at": [
+    3.515,
+    2.5,
+    0
+   ]
+  },
+  {
+   "id": "polishedRod",
+   "type": "rod",
+   "material": "chrome",
+   "r": 0.022,
+   "from": [
+    3.515,
+    1.3,
+    0
+   ],
+   "to": [
+    3.515,
+    2.78,
+    0
+   ],
+   "sides": 8
+  },
+  {
+   "id": "rodClamp",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    0.12,
+    0.12,
+    0.12
+   ],
+   "at": [
+    3.515,
+    2.62,
+    0
+   ]
+  },
+  {
+   "id": "wellhead",
+   "type": "lathe",
+   "material": "steel",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.26,
+     0
+    ],
+    [
+     0.26,
+     0.5
+    ],
+    [
+     0.34,
+     0.5
+    ],
+    [
+     0.34,
+     0.62
+    ],
+    [
+     0.16,
+     0.62
+    ],
+    [
+     0.16,
+     0.85
+    ],
+    [
+     0.24,
+     0.85
+    ],
+    [
+     0.24,
+     0.95
+    ],
+    [
+     0.11,
+     0.95
+    ],
+    [
+     0.11,
+     1.25
+    ],
+    [
+     0.15,
+     1.25
+    ],
+    [
+     0.15,
+     1.42
+    ],
+    [
+     0,
+     1.42
+    ]
+   ],
+   "sides": 14,
+   "at": [
+    3.515,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "flowline",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.06,
+   "from": [
+    3.5,
+    1.05,
+    0
+   ],
+   "to": [
+    3.5,
+    1.05,
+    1.3
+   ],
+   "sides": 8
+  },
+  {
+   "id": "flowlineDown",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.06,
+   "from": [
+    3.5,
+    1.05,
+    1.3
+   ],
+   "to": [
+    3.5,
+    0,
+    1.3
+   ],
+   "sides": 8
+  },
+  {
+   "id": "valve",
+   "type": "rod",
+   "material": "safety",
+   "r": 0.15,
+   "from": [
+    3.5,
+    1.05,
+    0.7
+   ],
+   "to": [
+    3.5,
+    1.05,
+    0.76
+   ],
+   "sides": 12
+  },
+  {
+   "id": "valveStem",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.03,
+   "from": [
+    3.5,
+    1.05,
+    0.73
+   ],
+   "to": [
+    3.78,
+    1.05,
+    0.73
+   ],
+   "sides": 6
+  },
+  {
+   "id": "valveWheel",
+   "type": "ring",
+   "material": "safety",
+   "r": 0.11,
+   "tube": 0.015,
+   "at": [
+    3.78,
+    1.05,
+    0.73,
+    0,
+    0,
+    90
+   ],
+   "sides": 5
+  },
+  {
+   "id": "guard0.75",
+   "type": "rod",
+   "material": "safety",
+   "r": 0.03,
+   "from": [
+    -5.0,
+    0.75,
+    1.5
+   ],
+   "to": [
+    -1.7,
+    0.75,
+    1.5
+   ],
+   "sides": 6,
+   "mirror": "z"
+  },
+  {
+   "id": "guard1.3",
+   "type": "rod",
+   "material": "safety",
+   "r": 0.03,
+   "from": [
+    -5.0,
+    1.3,
+    1.5
+   ],
+   "to": [
+    -1.7,
+    1.3,
+    1.5
+   ],
+   "sides": 6,
+   "mirror": "z"
+  },
+  {
+   "id": "guardPost",
+   "type": "rod",
+   "material": "safety",
+   "r": 0.03,
+   "from": [
+    0,
+    0.2,
+    1.5
+   ],
+   "to": [
+    0,
+    1.3,
+    1.5
+   ],
+   "sides": 6,
+   "along": {
+    "n": 4,
+    "from": [
+     -5.0,
+     0,
+     0
+    ],
+    "to": [
+     -1.7,
+     0,
+     0
+    ]
+   },
+   "mirror": "z"
+  }
+ ]
+}

@@ -1,0 +1,254 @@
+{
+ "headForm":"reptile",
+ "name":"patagotitan",
+ "kind":"mammal",
+ "headTurn":6,
+ "rear":[-2.025,5.4,0.0,2.43,1.35,1.6875],
+ "front":[1.35,5.13,0.0,2.16,1.2825,1.6875],
+ "neck":null,
+ "head":null,
+ "legs":{"front":[2.295,4.3875,1.38,2.3052],"hind":[-2.565,4.86,1.3125,2.7246],"radii":[0.567,0.4455,0.3915],"foot":[0.54,0.2025,0.513],"kneeH":1,"kneeF":-1},
+ "tail":{"c":[-4.05,-83.295],"R":88.83,"a0":1.5708,"a1":1.7083,"r1":1.0125,"r2":0.0675,"n":8,"sway":6,"speed":0.25},
+ "extras":[
+{
+"each":"raw id parent color k pat arc",
+"rows":[
+[null,"neck","front","#6a6a55",0.12,"scales",{"c":[22.394187,-26.45447],"R":37.1628,"a0":2.1118,"a1":1.8292,"r1":0.945,"r2":0.297,"n":6,"tuft":0.22,"tuftColor":"#757560","sway":6,"speed":0.25,"axis":"y"}],
+[{"id":"snout","parent":"neckTuft","shape":"capsule","size":{"r":0.17,"len":0.34},"pos":[0.3,0.1,0],"rot":[0,0,90],"color":"#8a8a70","k":0.05}],
+[{"id":"eyeL","parent":"neckTuft","shape":"sphere","size":{"r":0.055},"pos":[0.02,0.14,0.2],"color":"#2a2014"}],
+[{"id":"eyeR","parent":"neckTuft","shape":"sphere","size":{"r":0.055},"pos":[0.02,0.14,-0.2],"color":"#2a2014"}]
+]
+}
+],
+ "dinosaur":true,
+ "c":{
+"body":"#77695a",
+"front":"#77695a",
+"neck":"#77695a",
+"head":"#7a6c5c",
+"leg":"#685c4e",
+"foot":"#3e3a30",
+"tail":"#77695a",
+"eye":"#2a2014",
+"back":"#564a3e",
+"belly":"#b4a48c",
+"claw":"#2e2c24",
+"spine":"#3a3428",
+"lid":"#3a3428",
+"mouth":"#3a2e26"
+},
+ "print":"pad",
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.1134,"tris":[9500,3000]},
+"shape":[
+{
+"pat":"scales",
+"frame":{"o":[0.0,0.0,0.0],"u":[1,0,0],"v":[0,1,0],"r":1.08},
+"each":"id type color c= r= bone rot kc pts|4|1000000|0 round mirror",
+"columns":{
+"k":{"packed":"Q|&~/#&~/~/~/##~S%~)#&~)Q*","row":1,"per":10000,"back":0,"flat":1},
+"c":{
+"packed":"~~y,QaTj&##~ogMQQz,##QpbQ&~ov2##~`xW%QQp>##Qax/~`dS%##Q{Xb*{Ygr&##Qum&aT`(##p{n)ovd(##Qpn*oW0##~od,~ZW(##`}~&Quj%Qp]'",
+"row":3,
+"per":1000000,
+"back":0
+},
+"r":{
+"packed":"dYtq%yZlHQarMcYeKxyw3~oV)~~S%QQ[.##QQxF~`T:~`T6~cq-dVn)Qpm3~lT]%cVn-~`zA~os%`na&ogY%QQg'aTFa_T%~oV)og)Qp2Qam*~ya%`iJ~`c(pl8`}^&",
+"row":3,
+"per":1000000,
+"back":0
+}
+},
+"rows":[
+["torso","ell","@body",0,0],
+["hips","","@back",0,0,null,null,0.2025],
+["chest","","@body",0,0],
+["spine","","@back",0,0,null,null,0.2025],
+["belly","","@belly",0,0,null,null,0.189],
+["neck","tube","@body",null,null,"neck",null,null,"Q_e]%VUr_&##QaiJs|rKyYUA##xpz-QQVMvc^9##Z|t*awkMQpn6##QkZ)QVRNj`U4##wlp(||XKTip0##_xb(dd]9^hp*##rqV'"],
+["neckBelly","","@belly",null,null,"",null,0.135,"yXn_%of[R&##QQp>^gSKpY|D##[vt+yVrLagi;##rUy(so_MgmY8##Srj'vkvMgq_5##WSb'Qn~JsUr1##uoT&"],
+["neckTop","","@back",null,null,"",null,0.135,"gcaY%iVZq&##Qa}6gQ{LT|c:##fQ[)dbmMjZg6##lqR'|^{MZYq4##ptc&sS_N|[l2##^tg&p]dKjYc/##|s}%"],
+["skull","ell","@head",0,0,"neckTuft",[0,0,10.0]],
+["nares","","",0,0,"",[0,0,10.0]],
+["snout","box","",0,0,"",[0,0,1.0],null,null,0.054],
+["muzzleTip","","",0,0,"",[0,0,10.0],null,null,0.04725],
+["jaw","","",0,0,"",[0,0,4.0],null,null,0.0405],
+["cheek","ell","",0,0,"",[0,0,2.0],null,null,null,true]
+]
+},
+{
+"bone":"neckTuft",
+"each":"id type k color rot mirror op round pat frame",
+"columns":{
+"c":{"packed":"ay[j*lzrl(aTe'an^-pq[%`Te'`ix4p{g(Qp]'p{q&pWs'o]V&","row":3,"per":1000000,"back":0},
+"r":{"packed":"QQLQ{%aW)~~G##p{1~oFQ>`a6QaCon&~W5","row":3,"per":100000,"back":2}
+},
+"rows":[
+["mouth","box",0.0108,"@mouth",[0,0,5.0],true,"sub",0.0081],
+["mouthFront","",0.0108,"",[0,0,10.0],null,"",0.0081],
+["brow","ell",0.027,"@head",[0,0,10.0],true,null,null,"scales",{"o":[0.0,0.0,0.0],"u":[1,0,0],"v":[0,1,0],"r":1.08}],
+["nostril","",0.0081,"@mouth",[0,0,10.0],true]
+]
+},
+{
+"type":"cone",
+"bone":"neckTuft",
+"ra":0.01635,
+"rb":0.00675,
+"k":0.0027,
+"color":"#d8d0b4",
+"mirror":true,
+"each":"id",
+"columns":{
+"a":{"packed":"atrq*]Xxn(pRM#&pRM#&aYM#&QVG","row":3,"per":1000000,"back":0},
+"b":{"packed":"p^Zs*{dpm(pRM#&pRM#&aYM#&QVG","row":3,"per":1000000,"back":0}
+},
+"rows":[["peg0"],["+"],["+"],["+"]]
+},
+{
+"type":"tube",
+"bone":"tail",
+"pat":"scales",
+"frame":{"o":[0.0,0.0,0.0],"u":[1,0,0],"v":[0,1,0],"r":1.08},
+"each":"id pts|4|1000000|1 k color kc",
+"rows":[
+["tail","oWkh%ad`q&##p]~?pWeE~oZq&##mu]D~~](`_P##xt(##o]S%##Zl)##`dS%##rt*~~](o]l%##oq,##oq`%##^j0##~ea%##~q?",0.216,"@body"],
+["tailBelly","oWkh%pRTj&##asb4pWeE`dah&##ogR8~~](~~S%##as,##ov_%##p{=##o][%##pg5",0.189,"@belly",0.135],
+["tailTop","oWkh%aigy&##Qpl0pWeE`xY{&##~`d3~~](`xK##Qp*##obF##QQ8##`}J##Qa1",0.189,"@back",0.135]
+]
+},
+{
+"type":"tri",
+"r":0.02025,
+"k":0.0135,
+"color":"@spine",
+"bone":"tail",
+"each":"id",
+"columns":{
+"c":{"packed":"oZ],plu1##pZV*`d~1#&`f%#&~f%#&`f%#&~f%#&og%##","row":3,"per":100000,"back":1},
+"a":{"packed":"oVt+pcb1##pVn)`Ti1#&`f%#&~f%#&`f%#&~f%#&~f%##","row":3,"per":100000,"back":1},
+"b":{"packed":"~T`,pcb1##QUY*`Ti1#&`f%#&~f%#&`f%#&~f%#&~f%##","row":3,"per":100000,"back":1}
+},
+"rows":[["tspine0"],["+"],["+"],["+"],["+"],["+"],["+"]]
+},
+{
+"pat":"scales",
+"frame":{"o":[0.0,0.0,0.0],"u":[1,0,0],"v":[0,1,0],"r":1.08},
+"mirror":true,
+"each":"id type bone k color a b ra rb c r rot",
+"rows":[
+["scapula","ell","legFLu",0.216,"@body",null,null,null,null,[2.16,4.995,1.272],[0.6075,1.0125,0.3375],[0,0,20]],
+["humerus","cone","",0.135,"@leg",[2.295,4.30155,1.38],[2.268,2.0991,1.407],0.621,0.459],
+["forearm","","legFLl",0.108,"",[2.268,2.0991,1.407],[2.322,0.3441,1.38],0.459,0.3915]
+]
+},
+{
+"mirror":true,
+"each":"id type bone color k c r pat frame a b ra rb rot",
+"rows":[
+["manus","cone","footFL","@foot",0.0675,null,null,null,null,[2.322,0.3375,1.38],[2.349,0.0,1.38],0.405,0.4455],
+["thigh","ell","legHLu","@body",0.243,[-2.4975,3.68685,1.272],[0.945,1.67595,0.648],"scales",{"o":[0.0,0.0,0.0],"u":[1,0,0],"v":[0,1,0],"r":1.08},null,null,null,null,[0,0,6]],
+["knee","","","@leg",0.135,[-2.4975,2.26245,1.3125],[0.567,0.56985,0.54],"",{"o":[0.0,0.0,0.0],"u":[1,0,0],"v":[0,1,0],"r":1.08}],
+["shank","cone","legHLl","",0.108,null,null,"",{"o":[0.0,0.0,0.0],"u":[1,0,0],"v":[0,1,0],"r":1.08},[-2.538,2.1786,1.3125],[-2.592,0.40215,1.3125],0.54,0.4455],
+["pes","ell","footHL","@foot",0.081,[-2.457,0.1755,1.3125],[0.648,0.2025,0.54]]
+]
+},
+{
+"type":"horn",
+"bone":"footHL",
+"color":"#191813",
+"mirror":true,
+"aspect":1.3,
+"tip":"@claw",
+"each":"id pts|4|100000|1 up fair tipAt",
+"rows":[
+["claw0","~_b(ps1ats&aa(abi(~Z2`Qu&`r'`R&Q*p4o8pB`b%o*om%oD`^%a+`)`=`^%a'~;",[0.3947,0.9162,-0.0696],{"r":0.01815,"skin":0.15},0.404],
+["+","o~b(Qs1QdT'p`(axi(oY2ojR'`r'~|%p(~;~7a=~`%p*`l%~=~^%o*o*`=`^%`+~;",[0.3871,0.9161,0.104],{"r":0.01815,"skin":0.15},0.405],
+["+","ovj(p}3Qvc'pU(Quo(o{5~m_'oi'oe%p<~Y%`7Ba%Ao_%a3~l%p0o6~7`^%~3~;",[0.3069,0.9162,0.2576],{"r":0.0171,"skin":0.15},0.407]
+]
+}
+],
+"eyes":{"at":[13.057335,9.618988,0.1857],"from":[12.982185,9.574288,0.0],"r":0.05205,"iris":"@eye","pupil":"round","lid":"@lid","bone":"neckTuft"},
+"shade":{"back":0.8,"belly":1.12,"low":0.96,"on":"@body"}
+},
+ "mount":{"h":7.2,"speed":0.9},
+ "coats":[
+{
+"each":"name body front neck head tail leg back belly",
+"rows":[
+["earth brown"],
+[""],
+["slate grey","#6a6c6c","#6a6c6c","#6a6c6c","#6a6c6c","#6a6c6c","#4a4c4e","#4a4c4e","#aeaca2"],
+["ochre","#96784e","#96784e","#96784e","#96784e","#96784e","#6a5234","#6a5234","#d0b88a"]
+]
+}
+],
+ "_about":"PATAGOTITAN (2027-01-01, code/tools/creaturegen/rework/living5/deep.py) -- EXTINCT: a titanosaur of Patagonia, 101 million years ago, with its kin Argentinosaurus the HEAVIEST ANIMAL EVER TO WALK: here 29 m long, some 6 m at the shoulder, 55 to 60 tonnes, ten elephants. From the mamenchisaurus at 1.5: a body BROAD as a barn on pillar legs set WIDE apart, a stout neck, a tail that tapers plainly without whip or club, and FORE FEET WITH NO TOES OR CLAWS at all -- it stood on the ends of its palm bones. Six of them died at one waterhole, and a shepherd of Chubut found the first thigh bone, 2.4 m long, in 2012. It laid eggs no larger than a football.",
+ "variants":{
+"dreadnoughtus":{
+"own":true,
+"_about":"Dreadnoughtus schrani, Late Cretaceous (77 Ma) of Patagonia: 26 m, near 50 tonnes, known from the most complete skeleton of any giant titan; a thick powerful neck, a tail drawn short and muscular -- and it was not yet full grown.",
+"scale":0.92,
+"build":[
+{
+"each":"on at by x y",
+"rows":[
+["^neck/",[2.57,4.73,0],[0.93,0.95,1.2]],
+["^neckTuft/",null,null,[[0,-0.7175]],[[0,-0.2375]]],
+["",[12.1025,9.2425,0],1.1],
+["^tail/",[-2.7,5.8,0],[0.78,1,1]],
+[null,[0,0,0],[1,1,1.1]]
+]
+}
+],
+"colors":{
+"body":"#8a7c68",
+"front":"#8a7c68",
+"neck":"#8a7c68",
+"head":"#8a7c68",
+"tail":"#8a7c68",
+"crest":"#8a7c68",
+"back":"#5c5244",
+"belly":"#cfc2a8",
+"leg":"#8a7c68",
+"spine":"#5c5244"
+}
+},
+"alamosaurus":{
+"own":true,
+"_about":"Alamosaurus sanjuanensis, Late Cretaceous (70-66 Ma) of New Mexico and Texas: 25 to 30 m, the last giant long-neck of North America, in the land of Tyrannosaurus; bony plates and knobs lay in the skin of its back.",
+"scale":0.97,
+"build":[{"on":"^neck/","at":[2.57,4.73,0],"by":[1.0,1.2,0.9]},{"on":"^neckTuft/","x":[[0,0.0]],"y":[[0,0.95]]},{"at":[0,0,0],"by":[1,1,0.96]}],
+"colors":{
+"body":"#a07c54",
+"front":"#a07c54",
+"neck":"#a07c54",
+"head":"#a07c54",
+"tail":"#a07c54",
+"crest":"#a07c54",
+"back":"#6c5036",
+"belly":"#dcc69c",
+"leg":"#a07c54",
+"spine":"#6c5036",
+"stud":"#c4a070"
+},
+"sculpt":{
+"shape":[
+{"drop":true,"each":"id","rows":[["tspine0"],["+"],["+"],["+"],["+"],["+"],["+"]]},
+{
+"type":"ell",
+"color":"@stud",
+"r":[0.26,0.156,0.26],
+"k":0.01,
+"mirror":true,
+"each":"id bone",
+"columns":{"c":{"packed":"pg%ug*k3##o6p>Z^&`x)ZN#*U+#,e(#,e(#*UCz,Z&~KQ0j?p>~?Q@#.","row":3,"per":1000,"back":2}},
+"rows":[["stud0","body"],["+",""],["+",""],["+",""],["+",""],["+",""],["+",""],["+",""],["+",""],["+",""],["+","tail"],["+",""],["+",""],["+",""],["+",""]]
+}
+]
+}
+}
+}
+}

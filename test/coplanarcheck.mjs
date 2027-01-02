@@ -75,7 +75,8 @@ if (isMain(import.meta.url)) {
   const { archAssembly, FINISHES } = await load("code/js/arch/architecture.js"), { withUses } = await load("code/js/arch/finish.js");
   const { docOf } = await load("code/js/arch/assemble.js");
   const words = argWords(), [si, sn] = (process.env.SHARD ?? "0/1").split("/").map(Number);
-  const jobs = assetKeys("finishes").map((k) => [k, readAsset(k)]).filter(([k, F]) => F?.building && (!words.length || words.some((w) => k.includes(w) || F.building.includes(w)))).filter((_, i) => i % sn === si);
+  const made = Object.entries(FINISHES).filter(([b]) => b.startsWith("fountains/")).map(([b, F]) => [`finishes/${b}`, { ...F, building: `architecture/${b}` }]);   // (a fountain's: in its recipe)
+  const jobs = [...assetKeys("finishes").map((k) => [k, readAsset(k)]), ...made].filter(([k, F]) => F?.building && (!words.length || words.some((w) => k.includes(w) || F.building.includes(w)))).filter((_, i) => i % sn === si);
   let bad = 0, n = 0, not = 0;
   for (const [key, F] of jobs) {
     const b = F.building.replace(/^architecture\//, "");

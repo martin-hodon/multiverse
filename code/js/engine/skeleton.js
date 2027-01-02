@@ -18,6 +18,7 @@ import { segmentFor } from "./banner.js";
 import { wrapPi } from "../base/num.js";
 import { yieldsOf, yieldArms } from "./yield.js";
 import { chew } from "../creatures/chewing.js";
+import { grazeReach, grazeTurn } from "./graze.js";   // (a grazer's head down to the grass)
 
 const PAT = { leaf: 1, bark: 2, stripes: 3, bands: 4, spots: 5, wingspots: 6, scutes: 7, diamond: 8, scales: 17, rosettes: 18, twist: 19, barkH: 20, patches: 21, piebald: 22,   // (17: after the cloth ids)
               // strands (people.js): two colours down a plait or a fall of hair (9-14 were cloth, now clothes.js's fabrics)
@@ -308,6 +309,7 @@ export function compileDef(def) {
     });
   }
   if (parts.upright) { const H = parts.hips?.filter((q) => q.leg >= 2) ?? []; parts.upright.x = H.length ? (H[0].x + H[1].x) / 2 : 0; parts.upright.y = H.length ? (H[0].y + H[1].y) / 2 : 0; }
+  parts.graze = grazeReach(def, parts);
   parts.trails = parts.some((p) => p.trail);   // (a cloak that trails: writeAnimal keeps its spring -- TRAIL)
   parts.follows = parts.some((p, i) => p.follow >= 0 && p.follow < i);   // (a panel lifted by its arm, posed after it -- LIFT)
   for (const [i, p] of parts.entries()) if (p.follow >= i) p.follow = -1;
@@ -510,7 +512,9 @@ export function writeAnimal(an, t, fA, fB, fC) {
   // the head's nod: lowered to graze (an.nod), and -- a pecking bird (an.peck: the dip's angle) -- quick sharp dips to the
   // ground every second or so, each bird on its own beat: the body tipping forward over its feet, the head with it
   const dip = an.peck ? an.peck * (an.dip = Math.pow(Math.max(0, Math.sin(t * 4.3 + (an.idx ?? 0) * 1.7)), 8)) : 0;   // (an.dip: how far down, 0..1 -- the bill opens by it: chewing.js)
-  let nodNow = (an.nod ?? 0) - dip * .5; const rest = (an.rest ?? 0) + (an.work && parts.crouch?.[an.gesture] ? parts.crouch[an.gesture] * an.work * parts.legLen : 0);
+  // (GRAZE, graze.js: a beast that reaches the ground has its whole reach by how far its nod is down; aloft, tipped up, lying: none of it)
+  const G = parts.graze, down = G && !an.down && !an.fly && !(an.upright > 1e-3) ? Math.min(1, Math.max(0, -(an.nod ?? 0) / G.from)) : 0;
+  let nodNow = (down ? G.a * down : an.nod ?? 0) - dip * .5; const rest = (an.rest ?? 0) + (an.work && parts.crouch?.[an.gesture] ? parts.crouch[an.gesture] * an.work * parts.legLen : 0);
   const phase = tg * CYCLES * Math.PI * 2;
   // A WALKER'S HEAD NODS with each step (parts.walkNod: a horse's, a cow's -- twice a stride, down as a forefoot lands),
   // fading with the stride as the walker stops and halving at a run
@@ -542,7 +546,8 @@ export function writeAnimal(an, t, fA, fB, fC) {
   // up on its hind legs -- the body tipped nose up about its hind hips by deg, the hind feet kept on the ground under them,
   // the forelegs drawn up to the chest by `fold`, the tail laid back along the ground. The root's frame is untouched (the
   // feet stay level): the tip is the body part's own
-  const U = parts.upright, up = U && an.upright > 1e-3 && !an.down && !fly ? U.a * an.upright : 0;
+  const up = parts.upright && an.upright > 1e-3 && !an.down && !fly ? parts.upright.a * an.upright : 0;
+  const U = down ? G.hind : parts.upright, tip = up || (down ? -G.s * down : 0);   // (tip: the body about its hind hips -- up, or its forequarters let down to graze)
   _root.setPosition(an.position.x, an.position.y - rest - (fit ? fit.drop : 0), an.position.z);   // (an.rest: lying down, the body this much lower)
   if (fly) _root.elements[13] -= fly * parts.flight.bob * Math.sin(tw * parts.flight.speed * Math.PI * 2 + .6);   // (rising on the downstroke: FLIGHT)
   if (parts.hop && !fly && !an.down) { const H = parts.hop, s = Math.max(0, Math.sin(tt / H.period * Math.PI * 2 + H.phase)); _root.elements[13] += H.h * amp * s * s; }   // (HOP: off the ground with the kick)
@@ -590,7 +595,7 @@ export function writeAnimal(an, t, fA, fB, fC) {
       // (a.bias, 2026-12-19: degrees added to the swing -- the beat's middle moved off the drawn pose. A SKY STEED's wings
       //  are drawn spread ~30 degrees up and have no FLIGHT pose to lower them: the beat went from level to near upright,
       //  never below the body; its bias centres the stroke. Faded with the swing: none when the wing is folded or still)
-      const d = an.down && a.wing ? 0 : (a.deg * (a.flick ? Math.pow(Math.max(0, Math.sin(ph)), a.flick) : Math.sin(ph)) + (a.bias || 0)) * Math.PI / 180 * (a.amp ? amp : 1) * (a.wing && perch ? 1 - perch : 1)
+      const d = an.down && a.wing ? 0 : (a.deg * (a.flick ? Math.pow(Math.max(0, Math.sin(ph)), a.flick) : Math.sin(ph)) + (a.bias || 0)) * Math.PI / 180 * (a.amp ? (a.wing ? Math.max(amp, aloft) : amp) : 1) * (a.wing && perch ? 1 - perch : 1)   // (a wing beats with the flight, whether or not the legs stride)
         * (fly && p.fl?.beat ? 1 + fly * (p.fl.beat - 1) : 1);
       // (2026-11-08) ALOFT THE HEAD HOLDS ITS LINE: the head's and neck's up-and-down swing (about z) fades out with an.fly --
       //  a pegasus or a griffin no longer nods as it flies; it still looks left and right (about y)
@@ -615,7 +620,7 @@ export function writeAnimal(an, t, fA, fB, fC) {
     if (p.ik && g) {
       if (p.ik.follow) rz += _lower[p.parentIdx] ?? 0;
       else {
-        const lp = legPose(p.ik, g, phase + g.offsets[p.ik.leg] + (p.ik.phase || 0), amp, bob, p.pos[1] - rest - (fit ? fit.dy[p.ik.leg] : 0), up, up && p.ik.leg < 2 ? U.fold * an.upright : 0);   // (resting: the feet aimed as much higher as the body lies lower -- the legs fold under it)
+        const lp = legPose(p.ik, g, phase + g.offsets[p.ik.leg] + (p.ik.phase || 0), amp, bob, p.pos[1] - rest - (fit ? fit.dy[p.ik.leg] : 0) - (down ? G.drop[p.ik.leg] * down : 0), tip, up && p.ik.leg < 2 ? U.fold * an.upright : 0);   // (resting: the feet aimed as much higher as the body lies lower -- the legs fold under it)
         const t1 = lp[0]; rz += t1; _lower[i] = lp[1]; thighs += t1; nThighs++;
       }
     }
@@ -680,14 +685,15 @@ export function writeAnimal(an, t, fA, fB, fC) {
         .multiply(_nodT.makeTranslation(-p.pos[0], -p.pos[1] - dy, -p.pos[2]));
       _local.premultiply(_nod);
     }
-    if (up && p.parentIdx < 0) {   // (UPRIGHT: the body tipped about the hind hips)
-      _nod.makeTranslation(U.x, U.y, 0).multiply(_nodT.makeRotationZ(up)).multiply(_nodT.makeTranslation(-U.x, -U.y, 0));
+    if (tip && p.parentIdx < 0) {   // (UPRIGHT: the body tipped about the hind hips)
+      _nod.makeTranslation(U.x, U.y, 0).multiply(_nodT.makeRotationZ(tip)).multiply(_nodT.makeTranslation(-U.x, -U.y, 0));
       _local.premultiply(_nod);
     }
     if (up && p.tailRoot) { const c = _v.setFromMatrixPosition(_local); _nod.makeTranslation(c.x, c.y, c.z).multiply(_nodT.makeRotationZ(-up * .9)).multiply(_nodT.makeTranslation(-c.x, -c.y, -c.z)); _local.premultiply(_nod); }   // (its tail laid back)
     const nodA = nodNow + (fly && p.fl?.neck ? p.fl.neck * fly : 0);
     if (nodA && p.nod && !held) {   // lowered with the neck: about the neck's root, in the parent's frame
-      _nod.makeTranslation(p.nod.x, p.nod.y, p.nod.z).multiply(_nodT.makeRotationZ(nodA)).multiply(_nodT.makeTranslation(-p.nod.x, -p.nod.y, -p.nod.z));
+      if (down) grazeTurn(_nod, G, i, down, nodA);
+      else _nod.makeTranslation(p.nod.x, p.nod.y, p.nod.z).multiply(_nodT.makeRotationZ(nodA)).multiply(_nodT.makeTranslation(-p.nod.x, -p.nod.y, -p.nod.z));
       _local.premultiply(_nod);
     }
     if (an.look && p.nod && !held && !(pk && pk.head)) {   // LOOK: the neck's share of the turn, about the vertical through the neck's root -- the neck, the head beside it, a mane along it

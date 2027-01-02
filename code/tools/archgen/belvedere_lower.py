@@ -175,10 +175,10 @@ def palace():
 HALL_AT, WING_Z = [0, ZF - 7], (ZN + 6 + ZF - 15) / 2
 OAK = {"style": "baroque", "below": 6.0}
 DOORS = [     # (`from`: the middle the doors look away from -- the site's own lies in the garden between the two palaces)
-    {"_about": "the Lower Belvedere: the Marble Hall's doors to the garden and to the court", "part": N + "marble hall", "near": [[-3.6, ZF + 2], [0, ZF + 2], [3.6, ZF + 2], [0, ZF - 15.5]], "from": HALL_AT, **OAK},
-    {"_about": "the ranges' garden doors", "part": [N + "east range", N + "west range"], "near": [[27.3, ZF], [-27.3, ZF]], "from": HALL_AT, **OAK},
-    {"_about": "the court wings' doors", "part": N + "east court wing", "near": [[44.0, WING_Z]], "from": [49, WING_Z], **OAK},
-    {"part": N + "west court wing", "near": [[-44.0, WING_Z]], "from": [-49, WING_Z], **OAK},
+    {"_about": "the Lower Belvedere: the Marble Hall's doors to the garden and to the court", "part": N + "marble hall", "near": [[-3.6, ZF + 2], [0, ZF + 2], [3.6, ZF + 2], [0, ZF - 15.5]], "from": HALL_AT, "sill": UP, **OAK},
+    {"_about": "the ranges' garden doors", "part": [N + "east range", N + "west range"], "near": [[27.3, ZF], [-27.3, ZF]], "from": HALL_AT, "sill": UP, **OAK},
+    {"_about": "the court wings' doors", "part": N + "east court wing", "near": [[44.0, WING_Z]], "from": [49, WING_Z], "sill": UP, **OAK},
+    {"part": N + "west court wing", "near": [[-44.0, WING_Z]], "from": [-49, WING_Z], "sill": UP, **OAK},
 ]
 UPPER = [0, 1.5]                                   # (...and the Upper Belvedere's; its hall's inner door looks to the stairs)
 named = lambda *ks: [N + k for k in ks]

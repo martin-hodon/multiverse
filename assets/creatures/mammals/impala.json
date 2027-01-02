@@ -34,8 +34,73 @@
 "limb":"#c2915e"
 },
  "extras":[],
- "_variants":"(audit 2026-11-07) the EWE: hornless and a little smaller (index.html kin(\"impala\",\"ewe\")) -- the horn shapes are when:horns",
- "variants":{"ewe":{"scale":0.9,"params":{"horns":false}}},
+ "_variants":"(audit 2026-11-07) the EWE: hornless and a little smaller (index.html kin(\"impala\",\"ewe\")) -- the horn shapes are when:horns; reedbuck (the bohor reedbuck of the wet grass from Senegal to the Nile's head, 80 cm at the shoulder: fawn, a bare dark patch under each ear, a bushy tail white beneath, and the buck's short ringed horns HOOKED FORWARD at the tips. It lies close in the reeds and springs up whistling)",
+ "variants":{
+"ewe":{"scale":0.9,"params":{"horns":false}},
+"reedbuck":{
+"own":true,
+"scale":0.9,
+"colors":{
+"body":"#bb9560",
+"back":"#b08852",
+"upleg":"#b28a56",
+"limb":"#b68f5a",
+"throat":"#c8a878",
+"chin":"#f0e8d6",
+"front":"#bb9560",
+"neck":"#b88e5a",
+"head":"#b48654",
+"muzzle":"#a88058",
+"ear":"#b8905e",
+"leg":"#ac8452",
+"tail":"#b48c58",
+"belly":"#f0e8d6",
+"patch":"#bb9560",
+"tailc":"#b48c58",
+"throatW":"#f0e8d6",
+"white":"#f4eee0",
+"bald":"#4a3c32",
+"hornc":"#2e2622",
+"black":"#4a3626"
+},
+"sculpt":{
+"shape":[
+{
+"each":"id c r hair type bone color rot k pts mirror when",
+"rows":[
+["tail",[-0.6562,0.6878,0],[0.04029,0.1147,0.04218],1.0],
+["tailU",[-0.6382,0.6658,0],[0.032232,0.1147,0.044289],1.0,"ell","tail","@white",[0,0,-20],0.008],
+["hornR",null,null,null,"horn","head","@hornc",null,null,[[0.795,1.1,0.02,0.022],[0.78725948,1.11247813,0.02286297,0.02187464],[0.77613703,1.13043732,0.02698542,0.02169096],[0.76478134,1.15037901,0.03166764,0.02130904],[0.75555394,1.16947522,0.0363965,0.02059475],[0.74648688,1.18930029,0.04164431,0.0195481],[0.73893586,1.20970845,0.04703207,0.01830321],[0.735,1.23,0.052,0.017],[0.73534985,1.25072886,0.05658309,0.0158484],[0.73902332,1.27174927,0.06090962,0.01468513],[0.74567055,1.29131195,0.06455977,0.01309038],[0.75574344,1.30813411,0.0671312,0.0105481],[0.7716035,1.3233965,0.06862391,0.0067172],[0.78833819,1.3361516,0.06944023,0.00275802],[0.8,1.345,0.07,0.0]],true,"horns"]
+]
+},
+{
+"type":"tube",
+"bone":"head",
+"mirror":true,
+"when":"horns",
+"color":"@hornc",
+"k":0.002,
+"each":"id pts",
+"rows":[
+["ringR0",[[0.78725948,1.11247813,0.02286297,0.02581207],[0.7828105,1.11966181,0.02451195,0.02581207]]],
+["+",[[0.77613703,1.13043732,0.02698542,0.02559534],[0.77159475,1.13841399,0.02885831,0.02559534]]],
+["+",[[0.76478134,1.15037901,0.03166764,0.02514466],[0.76109038,1.15801749,0.03355918,0.02514466]]],
+["+",[[0.75555394,1.16947522,0.0363965,0.02430181],[0.75192711,1.17740525,0.03849563,0.02430181]]],
+["+",[[0.74648688,1.18930029,0.04164431,0.02306676],[0.74346647,1.19746356,0.04379942,0.02306676]]],
+["+",[[0.73893586,1.20970845,0.04703207,0.02159778],[0.73736152,1.21782507,0.04901924,0.02159778]]]
+]
+},
+{
+"type":"ell",
+"op":"paint",
+"each":"id color kc c r bone mirror",
+"rows":[["baldP","@bald",0.004,[0.715,1.045,0.05],[0.016,0.014,0.02],"head",true],["under","@belly",0.02,[-0.05,0.645,0],[0.33,0.035,0.12]]]
+},
+{"drop":true,"each":"id","rows":[["tailStripe"],["tuft"],["rumpW"],["rumpB"],["horn0"]]}
+]
+}
+}
+},
  "print":"cloven",
  "legs":{"front":["0.350*s","0.820*s","0.13*s","0.100*s"],"hind":["-0.490*s","0.850*s","0.14*s","0.400*s"]},
  "tail":{"c":["-1.100*s","1.05*s"],"R":"0.25*s","a0":0,"a1":-0.7,"r1":"0.045*s","r2":"0.03*s","n":3,"sway":12,"speed":0.8},

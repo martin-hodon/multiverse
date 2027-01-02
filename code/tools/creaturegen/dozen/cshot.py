@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """cshot.py PATH NAME OUTDIR VIEWS [--dress JSON] [--extra JSON]: screenshots of one asset in assets.html, headless on the
-real GPU (the flags that work on this PC: see code/build/headless.py), ONE BROWSER AT A TIME (flock on a lock file: another
-run waits). Views: side (eye on +x: the figure faces +z in the viewer), front, q (front three-quarter), rear (rear
+real GPU (the flags that work on this PC: see code/build/headless.py), as many at once as the memory has room for (code/tools/heavy.py:
+another run waits). Views: side (eye on +x: the figure faces +z in the viewer), front, q (front three-quarter), rear (rear
 three-quarter, low), rearlow, head (the head close up, from the front-side), top. Writes OUTDIR/NAME_VIEW.png and prints
 the asset's box and any console errors."""
 import asyncio, base64, fcntl, http.server, json, os, shutil, socket, subprocess, sys, tempfile, threading, time, urllib.request
 import websockets
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "build")); from headless import page_path, temp_dir
 PROJECT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 4)); SERVE = os.path.dirname(PROJECT); SITE = "/" + os.path.basename(PROJECT) + "/"
+sys.path.append(os.path.join(PROJECT, "code", "tools")); from heavy import scoped, slot   # (it waits until the memory has room, its browser may hold so much and no more)
 os.makedirs(PROJECT + "/temp", exist_ok=True); LOCK = PROJECT + "/temp/cshot.lock"
 FLAGS = ["--headless=new", "--no-sandbox", "--ignore-gpu-blocklist", "--enable-features=Vulkan", "--use-angle=vulkan", "--enable-unsafe-webgpu",
          "--window-size=1100,900", "--hide-scrollbars"]
@@ -94,14 +95,14 @@ def main():
     import signal
     def bail(*_): raise SystemExit("wall clock exceeded -- the browser is killed, the lock freed")
     signal.signal(signal.SIGALRM, bail); signal.signal(signal.SIGTERM, bail)   # (killed from outside too: the browser goes with us, not on as an orphan)
-    lock = open(LOCK, "w"); fcntl.flock(lock, fcntl.LOCK_EX)
+    lock = slot()
     signal.alarm(int(os.environ.get("CSHOT_TIMEOUT", "900")))   # (a wedged browser never holds the lock for good: every run ends within this)
     prof = temp_dir("cshot-")
     chrome = shutil.which("chromium") or shutil.which("chromium-browser") or shutil.which("google-chrome")
     url = f"http://127.0.0.1:{port}{SITE}code/html/assets.html?a={path}&bodycache=0"
     # (two tries: under memory pressure the page's fetches fail or the browser dies before the asset is ready)
     for attempt in range(2):
-        proc = subprocess.Popen([chrome, *FLAGS, f"--remote-debugging-port={cdp}", f"--user-data-dir={prof}", url], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        proc = subprocess.Popen(scoped([chrome, *FLAGS, f"--remote-debugging-port={cdp}", f"--user-data-dir={prof}", url], 10), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
         ok = False
         try: ok = asyncio.run(drive(url, cdp, steps)) is not False
         except Exception as e: print("  the browser went away:", type(e).__name__, str(e)[:200])

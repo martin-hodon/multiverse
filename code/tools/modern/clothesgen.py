@@ -15,7 +15,7 @@ It writes
                                            `modern` style (by kind, outfits by weight, its hair) and three named
                                            outfits: office-worker, casual, construction-worker
   assets/index.json                        the garments under "Clothes", the components under "Garment components"
-                                           (under the fcntl lock on assets/index.json.lock: other generators write it too)
+                                           (under the fcntl lock on temp/index.lock: other generators write it too)
 
 THE LAYERS the modern dress is worn in (outermost wins where two cover a point, clothes.js tailor): a dress shirt or a
 blouse is TUCKED (0) under the trousers and the skirt (1-2); a t-shirt, a polo is worn OUT over the jeans (2); a sweater,
@@ -262,6 +262,14 @@ G = dict([
                   patch("collar + 0.03", "armpit + 0.10", 46, 13, 0.006, trim=True),
                   patch("collar + 0.03", "armpit + 0.10", -46, 13, 0.006, trim=True)],
             thick=0.004, wear=0),
+    garment("ballistic-vest", "Bulletproof vest", 5,
+            "the bulletproof vest: layers of woven aramid (Kevlar, since the 1970s) in a dark nylon carrier, open at the neck and the arms and reaching to "
+            "the waist, a stiff plate pocket on the chest, broad straps closed at the sides, three magazine pouches across the belly",
+            {"main": cloth("plain", "black"), "trim": cloth("plain", "charcoal")},
+            uses=[use("bodice", **{"to": "waist - 0.01", "neckline": "round", "neckFront": 0.07, "neckBack": 0.03, "neckWidth": 62}),
+                  patch("collar + 0.11", "armpit + 0.17", 0, 96, 0.022), patch("armpit + 0.12", "armpit + 0.17", thick=0.012, trim=True),
+                  *(patch("waist - 0.13", "waist - 0.03", c, 22, 0.034, trim=True) for c in (-29, 0, 29))],
+            stiff=True, thick=0.014, wear=0),
     garment("day-dress", "Day dress", 2,
             "a modern day dress (the shirtwaist and the sheath of the 1950s on): a fitted bodice, a V neck, short "
             "sleeves, and a skirt from the natural waist to the knee, a little flared and falling onto the legs",
@@ -432,7 +440,7 @@ def main():
     dump(wp, wd, indent=1 if open(wp).read(40).count("\n  ") == 0 else 2)
     # (the catalogue, under the lock every generator takes)
     p = os.path.join(ROOT, "assets", "index.json")
-    lock = open(p + ".lock", "w"); fcntl.flock(lock, fcntl.LOCK_EX)
+    lock = open("/home/martin/store/apps/multiverse/temp/index.lock", "w"); fcntl.flock(lock, fcntl.LOCK_EX)
     try:
         idx = json.load(open(p))
         cats = {c["name"]: c for c in idx["categories"]}

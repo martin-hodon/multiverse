@@ -56,8 +56,11 @@ for (const [k, P] of Object.entries(periods)) {
   const ofTime = (rel, what) => { if (!has(rel)) return; const e = json(rel).era; if (P.era && e && !overlaps(e, P.era)) no(k, `${what} (${e}) is out of the period's time (${P.era})`); };
   // (the period's own buildings, town.js OWN_KEYS -- an inn, a fountain: "village/<name>", of its time, with a finish;
   //  an inn may instead name a dwelling, as the houses do)
-  const own = OWN_KEYS.map((key) => [key, ownAsset(T, key)]).filter(([, n]) => n);
-  for (const [key, n] of own) if (!has(`assets/architecture/village/${n}.json`) || !has(`assets/finishes/${n}.json`)) no(k, `its ${key} village/${n}: no village asset and finish of that name`); else ofTime(`assets/architecture/village/${n}.json`, `${key} "${n}"`);
+  const own = OWN_KEYS.flatMap((key) => [T[key] ?? []].flat().map((v) => [key, ownAsset({ [key]: v }, key)])).filter(([, n]) => n);   // (a list: one of them a town)
+  for (const [key, n] of own) {   // (a fountain of the builder's -- "fountains/<name>" -- carries its finish in its recipe)
+    const made = n.includes("/"), rel = `assets/architecture/${made ? n : `village/${n}`}.json`;
+    if (!has(rel) || (!made && !has(`assets/finishes/${n}.json`))) no(k, `its ${key} ${n}: no asset and finish of that name`); else ofTime(rel, `${key} "${n}"`);
+  }
   // (a bank building stands at the water -- town.js: its own z -3.5 the bank line -- so it says the river's level,
   //  params `water`, as the fisherman's hut does; anything else would stand its steps or its jetty in the air)
   // (its `waymark`: a village asset at the farm track's corner -- its own item's look, no finish -- of its time)

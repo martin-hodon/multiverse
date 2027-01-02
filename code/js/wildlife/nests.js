@@ -6,6 +6,9 @@
 //     the tallest tree (the cliffs' ledges are bare stone in this world's terrain: a big tree, then);
 //   on the ground by the water: the DUCK's and the GOOSE's, a ring of dry grass and stems lined with grey down, and the
 //     SWAN's, a mound of reeds a metre across with a cup in its top;
+//   on the forest floor the BOWER BIRD's BOWER: two walls of upright sticks with a way between, blue things laid before it
+//     (no nest: the hen builds that elsewhere), only where its builder lives;
+//   the SWIFTLET's: a white half cup of dried spittle on a cave's wall (the viewer's: no cave stands in a world yet);
 //   some with EGGS in them (each kind's own size and colour), and here and there the bird itself on the nest or by it.
 // The storks' nests are on the town's chimneys (index.html storkNests), the swallows' under the eaves (icicles.js).
 //
@@ -14,7 +17,7 @@
 // bowl, a lining; a mound or a dome adds its own. One mesh for all the nests up in the trees, one a nest on the ground
 // (in its own frame, its base at the ground: the grass mask's occluder keeps the grass out of it); lit, snowed on
 // (windowframes.js snowyLit). What each kind is lives in its asset: assets/nature/nests/*.json -- its size, its sticks,
-// its eggs, which species build it (`species`) and where (`where`: crown, tall, water).
+// its eggs, which species build it (`species`) and where (`where`: crown, tall, water, court, wall).
 //
 //   const B = nestBlocks(spec, seed)        // one nest in its own frame (y 0 its foot) -> { blocks, top, cup }
 //   const m = nestMesh(list, material)      // [{ spec, at: [x, y, z], yaw, seed }] -> one mesh (world)
@@ -32,6 +35,7 @@ export function nestBlocks(spec, seed = 1) {
   const log = (at, len, th, yaw, tilt, colour) => B.push({ at, size: [len, th, th], yaw, tilt, shape: "log", colour, ends: colour.map((v) => Math.min(1, v * 1.35)) });
   const kind = spec.kind ?? "platform";
   let base = 0;
+  if (kind === "avenue" || kind === "halfcup") return (kind === "avenue" ? avenue : halfCup)(spec, r, B, log, twig);
   // a MOUND under it (the swan's): reeds in layers, each ring smaller, a stepped core of flat reed under them so
   // nothing shows through
   if (kind === "mound") {
@@ -91,6 +95,38 @@ export function nestBlocks(spec, seed = 1) {
     }
   }
   return { blocks: B, top, cup };
+}
+
+// THE BOWER: two walls of sticks stood on end and leaning in over a way r wide, on a mat of sticks; on the mat before the
+// way (+x) what its builder has gathered (`court`: the colours, blue above all)
+function avenue(spec, r, B, log, twig) {
+  const { r: R, stick: t, length: L, wall = .3, sticks = 90 } = spec;
+  for (let i = 0; i < 46; i++) log([(r() - .3) * wall * 3, t * (.5 + r()), (r() - .5) * R * 3.4], L[0] * (.7 + .5 * r()), t, r() * 6.28, (r() - .5) * .08, pickC(r, twig));
+  for (const s of [-1, 1]) for (let i = 0; i < sticks; i++) {
+    const h = L[0] + r() * (L[1] - L[0]), lean = .1 + .22 * r(), out = (i % 4) * t * 1.3;   // (its foot out, its head over the way)
+    log([(r() - .5) * wall, h * .48, s * (R * .5 + out - h * .5 * Math.sin(lean) + R * .25)], h, t * (.7 + .4 * r()), s * Math.PI / 2 + (r() - .5) * .5, Math.PI / 2 - lean, pickC(r, twig));
+  }
+  for (let i = 0; i < (spec.court?.n ?? 0); i++) {
+    const a = (r() - .5) * 2.2, d = wall * (.7 + .7 * r()), c = pickC(r, spec.court.colours), s = spec.court.size * (.6 + .8 * r());
+    B.push(i % 3 ? { at: [Math.cos(a) * d, t * 1.6 + s * .12, Math.sin(a) * d], size: [s * 1.8, s * .22, s * .7], yaw: r() * 6.28, colour: c } : { at: [Math.cos(a) * d, t * 1.4 + s * .4, Math.sin(a) * d], size: [s, 0, 0], shape: "ball", colour: c });
+  }
+  return { blocks: B, top: L[1], cup: t * 1.5 };
+}
+
+// A HALF CUP stuck to a wall (at x = 0, the cup toward +x): threads of spittle laid in half rings, each a little wider than
+// the one under it, two feet of it run out along the stone
+function halfCup(spec, r, B, log, twig) {
+  const { r: R, stick: t, h = R * .8, courses = 12 } = spec, n = 11;
+  for (let q = 0; q < courses; q++) {
+    const u = (q + .5) / courses, rho = R * Math.sqrt(1 - (1 - u) ** 2) * .96 + t;
+    for (let layer = 0; layer < 2; layer++) for (let i = 0; i < n; i++) {
+      const a = ((i + .5) / n - .5) * Math.PI, rr = rho - layer * t * .8;
+      log([Math.cos(a) * rr, u * h + t * .5 + (r() - .5) * t * .3, Math.sin(a) * rr], Math.PI * rho / n * 1.35, t * (1 + .3 * r()), -a + Math.PI / 2 + (r() - .5) * .14, (r() - .5) * .18, pickC(r, twig));
+    }
+  }
+  for (const s of [-1, 1]) for (let i = 0; i < 7; i++) log([t * .4, h * (1 - i * .09), s * (R + t * 2)], R * (.55 - .05 * i), t * 1.1, Math.PI / 2, s * .12, pickC(r, twig));
+  for (let i = 0; i < 2; i++) B.push({ at: [R * .38, h * .2 + spec.eggs.d * .5, (i - .5) * spec.eggs.d * 1.1], size: [spec.eggs.d, 0, 0], shape: "ball", colour: spec.eggs.colour });
+  return { blocks: B, top: h, cup: h * .2 };
 }
 
 // several nests, each placed, turned and in its own colours -> one mesh, world coordinates (in the frame given: `at`

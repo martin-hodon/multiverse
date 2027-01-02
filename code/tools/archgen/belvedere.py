@@ -48,8 +48,7 @@ import os, sys, json, math
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from blocks import *
-from neoclassical import Balusters
-from statuary import statue, pedestal, capped, FACE_PX, FACE_NX, FACE_PZ, FACE_NZ
+from statuary import statue, pedestal, capped, FACE_PZ, FACE_NZ
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 Q, PI = math.pi / 2, math.pi
 comp = lambda use, params, at, **kw: {"type": "component", "use": "components/" + use, "params": params, "at": at, **kw}
@@ -190,23 +189,6 @@ for side in ("east", "west"):
         slab_of(f"{ns}-{side} pavilion", 16.0, nm=f"{ns}-{side} pavilion ceiling")
 
 # ================================================================ INNER WALLS AND THE ROOMS
-def iwall(name, a, b, doors, levels, y0=0.0, t=0.35, dw=1.6, dh=3.6, about=None):
-    """an inner wall from a to b (x, z), centred on that line, through the storeys `levels` [(foot, height), ...] with a
-    doorway at each distance from a in doors[k]"""
-    L = math.dist(a, b); dx, dz = (b[0] - a[0]) / L, (b[1] - a[1]) / L
-    tiers = []
-    for k, (f, sh) in enumerate(levels):
-        dd = doors[k] if k < len(doors) else []
-        ops = [opening(d - L / 2, dw, f, min(dh, sh - 0.8), FLAT, glass=False) for d in dd]
-        tiers.append({"h": r3(sh + (f if k == 0 else 0)), "openings": ops} if k < len(levels) - 1 else {"openings": ops})
-    H = sum(sh for _, sh in levels) + levels[0][0]
-    mx, mz = (a[0] + b[0]) / 2 - t / 2 * dz, (a[1] + b[1]) / 2 + t / 2 * dx
-    d = {"type": "wall", "width": r3(L), "height": r3(H - y0), "thickness": t, "tiers": tiers, "glass": False,
-         "at": [[r3(mx), y0, r3(mz), r3(math.atan2(-dz, dx))]]}
-    if about: d["_about"] = about
-    return add(name, d)
-
-
 LV3 = [(0.0, 6.9), (0.0, 7.6), (0.0, 5.4)]      # (the first tier from the wall's foot: the platform's top is its floor)
 LV2W = [(0.0, 6.9), (0.0, 7.6)]
 for sx, side in ((1, "east"), (-1, "west")):
@@ -373,17 +355,6 @@ for sx, side in ((1, "east"), (-1, "west")):
                            **({"_about": "the spiral stairs from the bel etage's court rooms to the top storey"} if sx > 0 else {})}, last=True)
 
 # ================================================================ THE ROOFS: each block its own curved copper tent
-def mansard(name, x0, x1, z0, z1, y, along="x", pitch=22, lower=72, brk=3.0, chamfer=0.0, about=None):
-    """a mansard over x0..x1 by z0..z1 from the wall top y: the steep swept lower slope all round (its dormers), the low
-    hip over it with its ridge `along` x or z -- the Belvedere's copper roofs, each block its own"""
-    w, l = (z1 - z0, x1 - x0) if along == "x" else (x1 - x0, z1 - z0)
-    d = {"type": "roof", "form": "mansard", "width": r3(w), "length": r3(l), "pitch": pitch, "lowerPitch": lower, "breakH": brk, "overhang": 0,
-         "at": [[r3((x0 + x1) / 2), r3(y), r3((z0 + z1) / 2), Q if along == "x" else 0]]}
-    if chamfer: d["chamfer"] = chamfer
-    if about: d["_about"] = about
-    return add(name, d)
-
-
 RI = 0.9                                     # (the roofs stand in that far from the walls' outer faces, on their tops)
 mansard("centre roof", -11.15 + RI, 11.15 - RI, -15.45 + RI, 1.55 - RI, 22.5, pitch=36, lower=72, brk=3.2, chamfer=3.6,
         about="the centre's roof: the tallest, a chamfered mansard over the Marmorsaal's block rising to a short ridge, green copper")
@@ -448,45 +419,6 @@ add("garden pediment", {"type": "screen", "outline": [[r3(x), r3(garc(x))] for x
 add("garden pediment cornice", {"type": "bars", "w": 0.9, "h": 0.45, "kind": "moulding", "paths": [[[r3(x), r3(garc(x)), -15.55] for x in gx]]})
 
 # ================================================================ THE BALUSTRADES, THE ROOFLINE'S STATUES AND URNS
-BAL = Balusters(h=1.1, every=0.38, post=0.14, rail=(0.4, 0.16), plinth=(0.42, 0.2))
-PIERS, URNS, RSTAT = [], [], []
-
-
-def roofline(name, faces=None, y=None, statues_on=(), every=None):
-    """a balustrade along the block's top on the faces given (outward faces only), piers at its corners and over its
-    pilasters, urns on them -- and statues on the faces in `statues_on`"""
-    B = BLOCKS[name]; y = B["H"] if y is None else y
-    ip = inset(B["pts"], 0.4)
-    n = len(ip)
-    for i in faces if faces is not None else range(n):
-        a, b = ip[i], ip[(i + 1) % n]
-        p, q, L, e = edge(B, i)
-        nb = max(1, round(L / B["bay"]))
-        ts = [k / nb for k in range(nb + 1)]
-        pts = [(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) for t in ts]
-        for c, d in zip(pts, pts[1:]):
-            l = math.dist(c, d); ux, uz = (d[0] - c[0]) / l, (d[1] - c[1]) / l
-            BAL.run((c[0] + ux * 0.35, c[1] + uz * 0.35), (d[0] - ux * 0.35, d[1] - uz * 0.35), y)
-        nrm = (-e[1], e[0])
-        face = FACE_PZ if nrm[1] > 0.5 else FACE_NZ if nrm[1] < -0.5 else FACE_PX if nrm[0] > 0 else FACE_NX
-        for k, c in enumerate(pts):
-            PIERS.append((c[0], y, c[1]))
-            if i in statues_on and 0 < k < len(pts) - 1:
-                RSTAT.append(((c[0], y + 1.25, c[1]), face))
-            else:
-                URNS.append((c[0], y + 1.25, c[1]))
-
-
-def faces_out(name, skip_pts):
-    """the faces of a block not against another (their midpoints far from every point in skip_pts)"""
-    B = BLOCKS[name]; out = []
-    for i in range(len(B["pts"])):
-        p, q, L, e = edge(B, i)
-        m = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
-        if all(math.dist(m, s) > 0.6 for s in skip_pts): out.append(i)
-    return out
-
-
 for sx, side in ((1, "east"), (-1, "west")):
     X = lambda x: sx * x
     B = f"{side} block"
@@ -502,9 +434,6 @@ for sx, side in ((1, "east"), (-1, "west")):
 roofline("centre block", [face_of("centre block", 9.6, -12.7), face_of("centre block", -9.6, -12.7)], statues_on=[face_of("centre block", 9.6, -12.7), face_of("centre block", -9.6, -12.7)])
 add("roofline piers", {"type": "box", "width": 0.62, "length": 0.62, "height": 1.25, "kind": "moulding",
                        "at": [[r3(x), r3(y), r3(z), 0] for x, y, z in PIERS], "_about": "the balustrades' piers, the statues and urns standing on them"})
-URN = {"type": "loft", "axis": "y", "sides": 12, "smooth": 2,
-       "sections": [{"s": 0, "a": 0.2, "b": 0.2}, {"s": 0.1, "a": 0.1, "b": 0.1}, {"s": 0.24, "a": 0.24, "b": 0.24}, {"s": 0.48, "a": 0.25, "b": 0.25},
-                    {"s": 0.64, "a": 0.13, "b": 0.13}, {"s": 0.72, "a": 0.18, "b": 0.18}, {"s": 0.82, "a": 0.06, "b": 0.06}, {"s": 0.98, "a": 0.0, "b": 0.0}]}
 add("roofline urns", {**URN, "at": [[r3(x), r3(y), r3(z), 0] for x, y, z in URNS], "_about": "the urns and flaming vases on the piers"})
 for k, ((x, y, z), face) in enumerate(RSTAT):
     stat[f"roof statue {k + 1}"] = statue((x, y, z), kind="woman" if k % 3 == 1 else "man", style="roman", stone="limestone", scale=1.15, seed=40 + k, face=face,
@@ -830,15 +759,15 @@ open(os.path.join(ROOT, "assets/finishes/belvedere.json"), "w").write(json.dumps
 DOORS = {"name": "Belvedere: doors", "building": "belvedere",
          "_about": "The Belvedere: oak doors in raised baroque panels -- the carriage entrance's middle arch, the Sala Terrena's garden doors, the blocks', wings' and pavilions' doors outside, the Marmorsaal's door from the Prunkstiege",
          "doors": [
-             {"_about": "the carriage entrance's middle arch", "part": "south projection", "near": [[0.0, 18.44]], "style": "baroque", "leafH": 5.8},
-             {"_about": "the Sala Terrena's three doors to the garden", "part": "centre block", "near": [[-5.4, -15.45], [0.0, -15.45], [5.4, -15.45]], "style": "baroque", "below": 6.0},
+             {"_about": "the carriage entrance's middle arch", "part": "south projection", "near": [[0.0, 18.44]], "style": "baroque", "leafH": 5.8, "sill": FV},
+             {"_about": "the Sala Terrena's three doors to the garden", "part": "centre block", "near": [[-5.4, -15.45], [0.0, -15.45], [5.4, -15.45]], "style": "baroque", "below": 6.0, "sill": FG},
              {"_about": "the Marmorsaal's door from the Prunkstiege", "part": "centre block", "near": [[0.0, 1.55]], "style": "baroque", "below": 30.0},
              {"_about": "the blocks' doors to the garden and the court", "part": ["east block", "west block"],
-              "near": [[22.1, -9.9], [20.6, 12.53], [-22.1, -9.9], [-20.6, 12.53]], "style": "baroque", "below": 6.0},
-             {"_about": "the wings' garden doors", "part": ["east wing", "west wing"], "near": [[41.5, -8.56], [-41.5, -8.56]], "style": "baroque", "below": 6.0},
+              "near": [[22.1, -9.9], [20.6, 12.53], [-22.1, -9.9], [-20.6, 12.53]], "style": "baroque", "below": 6.0, "sill": FG},
+             {"_about": "the wings' garden doors", "part": ["east wing", "west wing"], "near": [[41.5, -8.56], [-41.5, -8.56]], "style": "baroque", "below": 6.0, "sill": FG},
              {"_about": "the pavilions' doors", "part": ["north-east pavilion", "south-east pavilion", "north-west pavilion", "south-west pavilion"],
-              "near": [[60.9, -9.2], [60.9, 13.2], [-60.9, -9.2], [-60.9, 13.2]], "style": "baroque", "below": 6.0},
-             {"_about": "the links' doors", "part": ["east link", "west link"], "near": [[58.2, 2.0], [-58.2, 2.0]], "style": "baroque"},
+              "near": [[60.9, -9.2], [60.9, 13.2], [-60.9, -9.2], [-60.9, 13.2]], "style": "baroque", "below": 6.0, "sill": FG},
+             {"_about": "the links' doors", "part": ["east link", "west link"], "near": [[58.2, 2.0], [-58.2, 2.0]], "style": "baroque", "sill": FG},
              {"_about": "the bel etage's French doors out onto the links' terraces, glazed like the windows beside them",
               "part": ["east wing", "west wing", "north-east pavilion", "south-east pavilion", "north-west pavilion", "south-west pavilion"],
               "near": [[49.85, 2.0], [-49.85, 2.0], [55.1, -4.4], [55.1, 8.4], [-55.1, -4.4], [-55.1, 8.4]], "style": "french", "above": 6.0},

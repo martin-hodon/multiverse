@@ -140,6 +140,9 @@ def build(Y):
         a = math.atan2(-c[1], -c[0]); phi = PI / 2 - a; R, top = STAIRS[k]; r0, r1 = .8, 2.25; L = math.radians(48); n = 41; turn = (360 - 48) / n; ra = (r0 + r1) / 2; st = phi - math.radians(n * turn) - L / 2
         Y.parts.append((f"stair to the gallery {'north' if k == 9 else 'south'}", {"type": "spiral-stair", "radius": r1, "newel": r0, "turn": r4(turn), "top": 8.1, "steps": n, "soffit": .22, "landing": r4(L * ra), "postAbove": 3.6, "at": [[r4(c[0]), F, r4(c[1]), r4(st)]]}, "THE STAIR IN THE NORTH TURRET, some forty steps round a thick newel" if k == 9 else None))
         b = Buf(); b.flat(R, F); Y.put("stair floor", "stairs' floors", b, walked=True); b = Buf(); b.flat(R, top, False); Y.put("stair wall", "stairs' ceilings", b); space("stair", R, F - .05, top)
+        if k != 9:   # (the south stair ends here: a barrier across the drop to its own last turn -- the north one goes on up)
+            e = phi + L / 2; rail = lambda r, y: [r4(c[0] + r * math.sin(e) - .05 * math.cos(e)), r4(y), r4(c[1] + r * math.cos(e) + .05 * math.sin(e))]
+            t = M3(); [t.beam(rail(r0 - .05, G2 + y), rail(r1, G2 + y), .04, .04) for y in (.5, 1.0)]; [t.beam(rail(r, G2), rail(r, G2 + 1.0), .04, .04) for r in (r0 + .1, ra, r1 - .05)]; Y.put("iron", "barrier at the stair's head", t)
         if k == 9:
             s0 = phi + L / 2; n = 92; e = 6 * PI - math.radians(24); turn = math.degrees(e - s0) / n; Y.parts.append(("stair to the bridge", {"type": "spiral-stair", "radius": r1, "newel": r0, "turn": r4(turn), "top": r4(TB - G2), "steps": n, "soffit": .22, "landing": r4(L * ra), "postAbove": 2.95, "at": [[r4(c[0]), r4(G2), r4(c[1]), r4(s0)]]}, "on up inside the same turret to the bridge, ninety-two steps"))
     m, i_ = M3(), M3()      # (the tower room's furniture: a long table with two benches, an iron-bound chest, a shelf of ledgers)

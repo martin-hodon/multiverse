@@ -84,27 +84,26 @@
 ]
 },
 {
-"each":"id type bone color c= r= mirror pat frame a= b= ra rb rot kc",
+"each":"id type bone color c= r= mirror pat frame a= b ra rb rot kc",
 "columns":{
 "k":{"packed":"|&{&z(v+P}%x*u,;h&K##8K","row":1,"per":10000,"back":1,"flat":1},
 "c":{"packed":"{S%|(Y2je&sb%}&[,Zc%+yq&cR&Q/}%v+##n4b>##a)[*##LU3a-f0K`-k'Gb(","row":3,"per":10000,"back":0},
 "r":{"packed":"x,_)]+u+X7i'~+j7z'w/q1y-r'^-j)d&^*x(t)o*j't%Le(~'j'8p%[%{&","row":3,"per":10000,"back":0},
-"a":{"packed":"TMe3Y2sS&lF}&b/y6##~i'v{%Y/","row":3,"per":10000,"back":0},
-"b":{"packed":"~Pn*Y2jc&c;}&v(U9##{r'{]&Y/","row":3,"per":10000,"back":0}
+"a":{"packed":"TMe3Y2sS&lF}&b/y6##~i'v{%Y/","row":3,"per":10000,"back":0}
 },
 "rows":[
-["pastern","cone","footFL","@foot",null,null,true,null,null,0,0,0.0121,0.0125],
+["pastern","cone","footFL","@foot",null,null,true,null,null,0,[0.1012,0.0149,0.0319],0.0121,0.0125],
 ["paw","ell","","",0,0,true],
 ["thigh","","legHLu","@body",0,0,true,{"when":"tabby","v":"tabby"},"body",null,null,null,null,[0,0,22]],
-["gaskin","cone","","@leg",null,null,true,{"when":"tabby","v":"tabby"},{"o":"$legHLu","u":[0,-1,0],"r":0.016},0,0,0.0187,0.011],
-["hock","","legHLl","",null,null,true,{"when":"tabby","v":"tabby"},{"o":"$legHLu","u":[0,-1,0],"r":0.016},0,0,0.011,0.0101],
+["gaskin","cone","","@leg",null,null,true,{"when":"tabby","v":"tabby"},{"o":"$legHLu","u":[0,-1,0],"r":0.016},0,[-0.1408,0.0675,0.0252],0.0187,0.011],
+["hock","","legHLl","",null,null,true,{"when":"tabby","v":"tabby"},{"o":"$legHLu","u":[0,-1,0],"r":0.016},0,[-0.13,0.02,0.0252],0.011,0.0101],
 ["hpaw","ell","footHL","@foot",0,0,true],
 ["neck","","neck","@head",0,0,null,{"when":"tabby","v":"tabby"},"body",null,null,null,null,[0,0,32]],
 ["throat","","","@belly",0,0],
 ["skull","","head","@head",0,0,null,{"when":"tabby","v":"tabby"},{"o":"$head","u":[0,0,1],"v":[0,1,0],"r":0.012}],
 ["crown","","","",0,0,null,{"when":"tabby","v":"tabby"},{"o":"$head","u":[0,0,1],"v":[0,1,0],"r":0.012},null,null,null,null,null,0.004],
 ["cheek","","","",0,0,true,{"when":"tabby","v":"tabby"},{"o":"$head","u":[0,1,0],"v":[1,0,0],"r":0.014}],
-["bridge","cone","","",null,null,null,null,null,0,0,0.016,0.0085],
+["bridge","cone","","",null,null,null,null,null,0,[0.2478,0.2493,0],0.016,0.0085],
 ["muzzle","ell","","",0,0],
 ["pad","","","@muzzle",0,0,true,null,null,null,null,null,null,null,0.002]
 ]
@@ -140,5 +139,42 @@
 "socket":1.07,
 "color":"#2e2a12"
 }
+},
+ "variants":{
+"wildcat":{
+"own":true,
+"scale":1.25,
+"colors":{
+"body":"#8a7a62",
+"head":"#877861",
+"front":"#8a7a62",
+"belly":"#c8b494",
+"muzzle":"#dccfb8",
+"ear":"#85765e",
+"leg":"#8e7c60",
+"foot":"#9a8868",
+"tail":"#857660",
+"ring":"#2c241c",
+"eye":"#a8a848",
+"nose":"#c08078",
+"dark":"#1c1814"
+},
+"sculpt":{
+"shape":[
+{"id":"chest","r":[0.0982,0.054075,0.054802]},
+{"id":"rump","r":[0.066,0.03948,0.046725]},
+{"id":"tail","pts":[[-0.2114,0.2059,0,0.02024],[-0.2045,0.2234,0,0.0155],[-0.1998,0.2406,0,0.0155],[-0.1975,0.2574,0,0.0155],[-0.1975,0.274,0,0.0155],[-0.1998,0.2902,0,0.0155],[-0.2044,0.306,0,0.0155],[-0.2112,0.3216,0,0.0155],[-0.2205,0.3368,0,0.0155],[-0.232,0.3517,0,0.0155],[-0.245,0.3653,0,0.0155],[-0.2586,0.3767,0,0.0155],[-0.273,0.3858,0,0.0155],[-0.288,0.3928,0,0.0155],[-0.3036,0.3975,0,0.0155],[-0.32,0.3999,0,0.0155],[-0.337,0.4001,0,0.0155],[-0.3547,0.3981,0,0.0155],[-0.373,0.3939,0,0.0155]],"hair":1.0,"thin":null},
+{
+"type":"tube",
+"op":"paint",
+"kc":0.002,
+"bone":"tail1",
+"each":"id color pts|4|10000|0",
+"rows":[["tailEnd","@dark","ZX's|'##a1j+(#&x+K#&V,x%#&"],["tailRing0","@ring","xT&|X'##k/V(t*#&"],["+","","{j&er'##k/c*S(#&"],["+","","~w&ly'##k/{*U&#&"]]
 }
+]
+}
+}
+},
+ "_variants":"VARIANTS: wildcat (the European wildcat of the old forests: a quarter larger than the house cat, heavy-headed, grey-brown with faded stripes and a THICK BLUNT tail, ringed, its end black)"
 }

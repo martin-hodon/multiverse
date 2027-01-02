@@ -1,0 +1,190 @@
+{
+ "name":"agouti",
+ "kind":"mammal",
+ "headForm":"rodent",
+ "shy":14,
+ "graze":0.5,
+ "rest":0.8,
+ "print":"paw",
+ "headTurn":14,
+ "rear":[-0.085404,0.243119,0.0,0.128656,0.0968,0.0968],
+ "front":[0.065956,0.222386,0.0,0.11352,0.088,0.088],
+ "neck":[0.141636,0.2376,0.0,0.194612,0.264,0.0,0.066,0.0572],
+ "head":[0.221012,0.2728,0.0,0.0528],
+ "muzzle":[0.246004,0.264,0.0,0.317812,0.242,0.0,0.044,0.0374],
+ "nose":[0.318868,0.2508,0.0,0.0132],
+ "ears":[0.207812,0.3168,0.0286,0.203412,0.33,0.0308,0.011,0.0088],
+ "eyes":[0.251812,0.3036,0.0352,0.00616],
+ "legs":{"front":[0.096228,0.1628,0.0528,0.078385],"hind":[-0.127028,0.198,0.0572,0.095806],"radii":[0.0308,0.022,0.01584],"foot":[0.022,0.0088,0.0176]},
+ "c":{
+"body":"#7a5230",
+"muzzle":"#6a4a30",
+"ear":"#c09080",
+"leg":"#3a2a1e",
+"eye":"#1a100a",
+"nose":"#2a1e18",
+"head":"#7a5634",
+"belly":"#c8a070",
+"foot":"#2e221a",
+"nostril":"#1c120c",
+"gland":"#2a1c14",
+"lid":"#3a2618",
+"lip":"#a88058",
+"earIn":"#d0a090",
+"web":"#4a3626",
+"nail":"#1a120c",
+"mouth":"#26180e",
+"rumpC":"#b8692a"
+},
+ "sculpt":{
+"keep":[],
+"mesh":{"tris":[6400,2200],"cell":0.005544},
+"shape":[
+{
+"type":"ell",
+"pat":"coarse",
+"hair":0.2,
+"each":"id k color rot bone kc mirror",
+"columns":{
+"c":{"packed":"]kV&naf)##^q~%`t3##U}z%]_1##eeT&_{E##`Vh&T{FkfO|Wv(tr9##[da%VvS%jfOr|2ydB##","row":3,"per":1000000,"back":0},
+"r":{"packed":"e|k&r_|%|gj%{z+hV4vT(`jU%`c0eZ3hhFdR<}%pnd%aT>`XH~V4Uq,lKef?`d/S^:oR1Uf7{x,","row":3,"per":1000000,"back":0}
+},
+"rows":[
+["rump",0.0308,"@body",[0,0,6]],
+["barrel",0.0308,"",[0,0,-2]],
+["chest",0.0264,"",[0,0,-10]],
+["belly",0.0264,"@belly",null,null,0.022],
+["haunch",0.022,"@body",[0,0,10],"legHLu",null,true],
+["shoulder",0.0198,"",[0,0,15],"legFLu",null,true],
+["neck",0.0264,"",[0,0,18],"neck"],
+["throat",0.0176,"@belly",[0,0,10],"",0.0132]
+]
+},
+{
+"type":"ell",
+"bone":"head",
+"each":"id k color rot pat hair mirror kc op",
+"columns":{
+"c":{"packed":"`zp(WkX*##ulQ%Q[,##ST<ze<zp6h|BQy-yp6X[Ay[&##TX)zk2##bqP#&iTi%]y:o},","row":3,"per":1000000,"back":0},
+"r":{"packed":"WxPubIitCjZ/dp9ul,yp6zf.~Z,Ys'oEa}(Se:`['oo%##r]2Ue(]X>~c+rr*YpMrw.lY5","row":3,"per":1000000,"back":0}
+},
+"rows":[
+["cranium",0.015136,"@head",[0,0,-6],"coarse",0.14],
+["bridge",0.013244,"",[0,0,-9],"",0.14],
+["cheek",0.013244,"",[0,0,-8],"",0.14,true],
+["face",0.013244,"",[0,0,-8],"",0.14],
+["snout",0.011352,"@muzzle",[0,0,-10],"",0.14],
+["lip",0.007568,"@lip",null,null,null,null,0.003784],
+["jaw",0.011352,"@head",[0,0,-4],"coarse",0.14],
+["nostril",0.001892,"@nostril",[0,0,32],null,null,true,null,"sub"]
+]
+},
+{"id":"whiskers","type":"whiskers","bone":"head","at":[0.297194,0.267087,0.023249],"dir":[-0.2,-0.05,1],"rows":3,"per":3,"gap":[0.005298,0.004541],"fan":[14,-16],"sweep":[-8,30],"len":[0.015136,0.022704],"rowLen":[1,0.75],"droop":0.1,"curl":0.04,"r":0.000303,"color":"#3a322c","seed":7,"normal":[0.203,-0.222,0.954]},
+{
+"mirror":true,
+"each":"id type bone color k c r root|3|1000000|0 edge|3|1000000|1 thick slope face cup inner innerRim fair a b ra rb hair pat rot kc",
+"rows":[
+["ear","fin","earL","@ear",null,null,null,"^[f(zzr*no7}e([V+}c+","iod(cyp*uk:chf(^dm*Qx3|a%i]%ZU(n2g1sDa+S,W3a+e)k0_+S,p5a+g1U3n2i9t?yf%bf&}f&R5pV(bb']i%_f&Rg&X0nAp:^+d1n0v-V4W.w(V4S.w(X4T)o2]Do5c<sT)r?",0.001204,0.3,[0.9122,-0.2174,0.3472],0.55,"@earIn",0.001584,{"r":0.004071,"sink":3}],
+["forearm","cone","legFLl","@body",0.0154,null,null,null,null,null,null,null,null,null,null,null,[0.091828,0.1804,0.0528],[0.102036,0.030148,0.0528],0.013165,0.008131,0.2,"coarse"],
+["hand","ell","footFL","@foot",0.0066,[0.112596,0.013265,0.0528],[0.012584,0.014471,0.008131]],
+["toe0","","","",0.00264,[0.131076,0.009647,0.03916],[0.005808,0.00704,0.00242],null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,[0,10.8,0],0.00132]
+]
+},
+{
+"type":"horn",
+"color":"@nail",
+"mirror":true,
+"up":[0,1,0],
+"aspect":0.75,
+"flat":0.5,
+"each":"id bone pts|4|1000000|0",
+"rows":[
+["nail0","footFL","VvQ'p~,ZzK_o&n_'{V%_o%i9kc&hIuX%r/vX%T4b?}Pk7R,t-Ty%"],
+["+","","VvQ'p~,m^U%_o&n_'{V%_o%i9kc&hIuX%r/vX%T4b?}Pk7R,t-Ty%"],
+["+","","VvQ'p~,sQ[%_o&n_'{V%`o%i9kc&hIvX%r/vX%T4c?}Pk7R,u-Ty%"],
+["+","","VvQ'p~,Wde%_o&n_'{V%`o%i9kc&hIvX%r/vX%T4c?}Pk7R,u-Ty%"],
+["hnail0","footHL","g{j%Xr-cjS%Vw&[q'ec%Vw%i9]q&kNma%r/p_%q:`A{R%i9i,r/|~%"],
+["+","","~ck%xw-[h]%Vw&uV(^f%##i9|~&UW%##r/je%q:##{R%e=g,##|~%"],
+["+","","g{j%Xr-Tff%Vw&[q'ec%Ww%i9]q&kNna%r/p_%q:aA{R%i9i,s/|~%"]
+]
+},
+{
+"type":"ell",
+"bone":"footFL",
+"r":[0.005808,0.00704,0.00242],
+"k":0.00264,
+"kc":0.00132,
+"color":"@foot",
+"mirror":true,
+"each":"id rot",
+"columns":{"c":{"packed":"mfy&ti-_nS%#&v~,#&v~,","row":3,"per":1000000,"back":0}},
+"rows":[["toe1",[0,3.6,0]],["+",[0,-3.6,0]],["+",[0,-10.8,0]]]
+},
+{
+"mirror":true,
+"type":"cone",
+"color":"@body",
+"hair":0.2,
+"pat":"coarse",
+"each":"id bone k a b ra rb",
+"rows":[
+["gaskin","legHLu",0.0176,[-0.118228,0.185226,0.0572],[-0.135828,0.102321,0.0572],0.021393,0.00968],
+["hock","legHLl",0.0088,[-0.136708,0.099128,0.0572],[-0.12034,0.019161,0.0572],0.008906,0.006582]
+]
+},
+{
+"mirror":true,
+"type":"ell",
+"bone":"footHL",
+"color":"@foot",
+"each":"id k kc rot",
+"columns":{
+"c":{"packed":"tva&sm0[h]%kv?ji&[i.#&]i.#&]i.","row":3,"per":1000000,"back":0},
+"r":{"packed":"Vj3sm0~]+|w,^[)up(##Wa'#&Va'##","row":3,"per":1000000,"back":0}
+},
+"rows":[["sole",0.0066],["htoe0",0.00264,0.00132,[0,6.6,0]],["+",0.00264,0.00132],["+",0.00264,0.00132,[0,-6.6,0]]]
+},
+{
+"type":"ell",
+"color":"@rumpC",
+"each":"id c r bone k op kc",
+"rows":[["tail",[-0.2398,0.2728,0.0],[0.0132,0.0088,0.0088],"body",0.0088],["rumpP",[-0.198,0.2728,0.0],[0.0836,0.0968,0.132],null,null,"paint",0.0396]]
+},
+{
+"type":"horn",
+"bone":"body",
+"color":"@rumpC",
+"sides":4,
+"each":"id pts|4|1000000|0",
+"rows":[
+["cape0","Zr~&k[S+##ka(ydBzx.##UK`T>~j7##eg'"],
+["+","y{U'YxR+jm5ka(ydBzx.]t%UK`T>~j7_t%eg'"],
+["+","jW['SqQ+w}=ka(ydBzx.yl&UK`T>~j7wl&eg'"],
+["+","Zba'Vt}*]q8ka(ydBzx.VT&UK`T>~j7VT&eg'"],
+["+","ykf'eS{*ij(ka(ydBzx.e8UK`T>~j7g8eg'"],
+["+","juk'~kw*l~1ka(ydBzx.{c%UK`T>~j7}c%eg'"],
+["+","ZQq'u`s*RY=ka(ydBzx.ai&UK`T>~j7_i&eg'"],
+["+","yZv'w_n*dW;ka(ydBzx.V`&UK`T>~j7V`&eg'"],
+["+","je{'Tih*x|,ka(ydBzx.^LUK`T>~j7^Leg'"],
+["+","ZoR(k|a*a|-ka(ydBzx.tPUK`T>~j7rPeg'"],
+["+","yxW(_mY*im;ka(ydBzx.]b&UK`T>~j7]b&eg'"],
+["+","jT^(^hQ*qy<ka(ydBzx.}g&UK`T>~j7Qh&eg'"],
+["+","Z_c(fmv)sT1ka(ydBzx.y_%UK`T>~j7y_%eg'"],
+["+","yhh(y|l)bl)ka(ydBzx.W=UK`T>~j7W=eg'"],
+["+","jrm(jib)i`9ka(ydBzx.}V&UK`T>~j7}V&eg'"],
+["+","Z|r(f`V)px=ka(ydBzx.al&UK`T>~j7cl&eg'"]
+]
+}
+],
+"eyes":{"at":[0.245696,0.30184,0.025731],"from":[0.224884,0.290488,0.0],"r":0.005676,"iris":"@eye","pupil":"round","lid":"@lid","sink":0.55,"socket":1.05},
+"shade":{"back":0.88,"belly":1.15,"k":0.14,"on":"@body"}
+},
+ "headScale":0.86,
+ "coats":[
+{
+"each":"name body head rumpC belly",
+"rows":[["orange-rumped"],[""],["Central American, chestnut","#8a4a22","#8a4e28","#8e4c20","#b88050"],["black","#3a302a","#3e342c","#241e1a","#5a4c40"]]
+}
+],
+ "_about":"THE AGOUTI, Dasyprocta (2027-01-01, code/tools/creaturegen/rework/living5/game.py): the forest floor's runner from Mexico to Argentina, 30 cm high and 55 long; from the capybara's sculpt at .44 made small and quick -- a glossy EGG-SHAPED body highest over the rump, where long coarse hair hangs like a cape, on LONG THIN LEGS, bare round ears. It sits up to eat from its hands, and is the one animal that can gnaw open a brazil nut; what it buries and forgets becomes the next trees. Game for every village, painted on Maya pots, called tzub. Coats: orange-rumped, chestnut, black."
+}

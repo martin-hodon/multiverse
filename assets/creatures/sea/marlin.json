@@ -1,0 +1,140 @@
+{
+ "name":"marlin",
+ "kind":"parts",
+ "facet":false,
+ "flags":{"fly":{"alt":[0.6,1.8],"speed":[1.6,3.4],"hz":0.8}},
+ "colors":{"body":"#3a5a7c","back":"#14304e","pale":"#c8ccc8","bill":"#3a4858","fin":"#1c3858","dark":"#0c141c","sailc":"#1e3e78","bar":"#7aa8c4"},
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[1.792,0.0,0.0],"c":[0.7,0.0,0.0],"b":[-0.392,0.0,0.0],"r1":0.2464,"r2":0.19712},"pos":[0.0,0.0,0.0],"color":"@body"},
+{
+"color":"@body",
+"each":"id parent shape size pos anim",
+"rows":[
+["mid","body","tube",{"a":[0.0,0.0,0.0],"c":[-0.308,0.0,0.0],"b":[-0.616,0.0,0.0],"r1":0.19712,"r2":0.1232},[-0.392,0.0,0.0],{"axis":"y","deg":2.5,"speed":0.8,"phase":0}],
+["stock","mid","",{"a":[0.0,0.0,0.0],"c":[-0.1456,0.0,0.0],"b":[-0.2912,0.0,0.0],"r1":0.1232,"r2":0.07392},[-0.616,0.0,0.0],{"axis":"y","deg":7,"speed":0.8,"phase":-0.9}],
+["tail","stock","tri",{"a":[0.0,0.0,0.0],"b":[-0.4032,0.2464,0.0],"c":[-0.4032,-0.2464,0.0],"r":0.02464},[-0.2912,0.0,0.0],{"axis":"y","deg":13,"speed":0.8,"phase":-1.8}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.012768,"tris":[5000,1600]},
+"shade":{"back":"#14304e","belly":"#d2d6d2","k":0.12,"at":-0.0336,"mode":"mix","tol":0.35},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"each":"id bone",
+"columns":{
+"c":{
+"packed":"z_W9et&##Y^j;~(#&}Y)##}(yA##~(~(#&z7#,y<##}(i`&##~(vK#&}(#&|-#&|2#&}(##}(~(##~(}-#&}-#&~(#&|-##}(#&~(~(#&|-##",
+"row":3,
+"per":1000000,
+"back":1
+},
+"r":{
+"packed":"[md%s|d%sUW%Yr}%i[2WX<c`c'`]*|T(##WY'eE##Sh)of(##ns2vT,##j|3j|)##ex.~U)##z(#&Y^%Um&##vX&bu&##sY&x|%##oV'g`&##uw'yh&##kPpI##y<tM##sZ%i_%##j`&gt%##wFW(##Q~(gv'Sd`%St(uQ)byX%rd*b[&",
+"row":3,
+"per":1000000,
+"back":1
+},
+"k":{"packed":"s[9~|-nt%|2my%``'gj&kU&##tU%tU%vKvKtU%{2{2xAxF~(qj%lU&wK","row":1,"per":1000000,"back":1,"flat":1}
+},
+"rows":[
+["trunk0"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+","mid"],
+["+",""],
+["+",""],
+["+",""],
+["+",""],
+["+",""],
+["+","stock"],
+["+",""],
+["+","tail"]
+]
+},
+{
+"each":"id type color k pts|4|100000|0 r mirror bone c op pat tris frame kc bones skin nrm ids sides",
+"rows":[
+["jaw","ell","@pale",0.0224,null,[0.1792,0.03584,0.056],null,null,[0.9408,-0.0672,0.0],null,null,null,null,0.0112],
+["mouth","tube","@dark",0.00672,"[dd&WZ(##vPZx,xATo(~(tS/pj%cU'##tS/pj%ie&}(",null,true,null,null,"sub"],
+["gill","","",0.00672,"k|b%a^1a^1vPZx,Zx,|_)~(tU%tS/#&Ve(Zx,WZ(}(zi)``'yi)}(",null,true,null,null,""],
+["keel","ell","@back",0.0168,null,[0.1456,0.03136,0.02912],true,"stock",[-1.232,0.0,0.03584]],
+["pectoral","membrane","@fin",null,[[0.491904,-0.153552,0.132496],[0.453264,-0.186256,0.160048],[0.375872,-0.251776,0.215264],[0.28952,-0.311808,0.260176],[0.193872,-0.36624,0.295008],[0.103376,-0.413616,0.32256],[0.018144,-0.453824,0.343056],[0.001232,-0.456512,0.340368],[0.052864,-0.421456,0.314608],[0.118048,-0.37688,0.281456],[0.196896,-0.322448,0.241024],[0.272496,-0.27048,0.202272],[0.344736,-0.220864,0.1652],[0.3808,-0.196,0.14672]],0.005018,true,null,null,null,"finrays",[13,0,1,13,1,2,12,13,2,11,12,2,11,2,3,10,11,3,10,3,4,9,10,4,9,4,5,8,9,5,8,5,6,6,7,8],{"o":[0.436352,-0.17472,0.139664],"u":[-0.7827,-0.5068,0.3612],"v":[-0.5841,0.3979,-0.7075],"r":0.555856},null,["body"],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"iV&zj+~~)#q%","row":3,"per":10000,"back":0}],
+["caudal","sheet","",null,"jhl'y`V%##{7`v)yR'#&Qd:QuU%#&jZ&fZ3#&jn7[ZM#&oo%[y'#&[c%f0#&Vd-Zx,#&pk9yzD#&pn*`u.#(`_,#&ok9oQF#&",null,null,"tail",null,null,"",[0,1,2,3,4,5,3,5,6,3,6,7,3,7,8,2,3,8,0,2,8,0,8,9,0,9,10,10,11,0],{"o":[-1.3104,0.0028,0.0],"u":[-0.5686,0.8226,0],"v":[-0.8226,-0.5686,0],"r":0.6944},null,null,null,null,["caudal",0]],
+["nape","ell","@body",0.0672,null,[0.2464,0.1344,0.1008],null,"body",[0.56,0.1344,0.0]],
+["bill","horn","@bill",null,"a{S&s`%##zi)fq5#&tU%kV:{7##oo%fq5{7##qe%[x,}-##r`%",null,null,"",null,null,null,null,null,null,null,null,null,null,10]
+]
+},
+{
+"type":"sheet",
+"bone":"body",
+"pat":"finrays",
+"tris":{"packed":"##fPVv3##pv2ePfPov2Zw1#_'","row":3,"per":1000,"back":2,"flat":1},
+"frame":{"o":[-0.1568,0.19096,0.0],"u":[-0.3,0.95,0],"v":[-0.95,-0.3,0],"r":0.56},
+"each":"id color pts|4|100000|1 ids when",
+"rows":[
+["dorsal","@fin","z_[%ze=##{7erq%Q^(##z7kX0ol4#(oj>#(kZ&#(h`(#(}^%#(ft&#(uU%#(|2#(}(#0~(#(vK#(jZ&#&kwa'is0#&oqb'|c,#@m(#(lM#g%",["dorsal",0],"marlin"],
+["sailfin","@sailc","V]Pze=##e5okY%u`3##d5##Zv6#(Uc2#(Ue(#(cZ%#(lM#(jZ&#(jZ&#(jZ&#(jZ&#(jZ&#(jZ&#(Ue(#(Zx,#&V{a'd[@#&oqb'Sy&#@m(#(lM#g%",["sailfin",0],"sail"]
+]
+},
+{
+"type":"sheet",
+"bone":"mid",
+"color":"@fin",
+"pat":"finrays",
+"tris":[0,1,5,0,5,4,1,2,6,1,6,5,2,3,7,2,7,6],
+"each":"id pts|4|100000|1 frame ids",
+"rows":[
+["dorsal2","U~_&uS/##|2VQZ&Ue(##{2jZ&~|-#&po%#(ze=``'#&ye=uT*#.uU%|2#&",{"o":[-1.1424,0.0336,0.0],"u":[-0.3,0.95,0],"v":[-0.95,-0.3,0],"r":0.56},["dorsal2",0]],
+["anal2","jt]&tS/##|2p[W&zi)##{2tU%[x,#&uU%#(ze=kZ&#&ye=~}(#.uU%{2#&",{"o":[-1.12,-0.0336,0.0],"u":[-0.3,0.95,0],"v":[-0.95,-0.3,0],"r":0.56},["anal2",0]]
+]
+},
+{
+"color":"@fin",
+"each":"id type bone pts|4|100000|0 pat tris frame ids mirror sides",
+"rows":[
+["anal","sheet","mid","ofR%jV:##e5Uc2eq5#&es+kZ&#&on*zg3#&on*pn*#&fmIuU%#&es+uU%#&Zx,uU%#&es+uU%#&Zx,uU%#&","finrays",[0,1,6,0,6,5,1,2,7,1,7,6,2,3,8,2,8,7,3,4,9,3,9,8],{"o":[-0.616,-0.1232,0.0],"u":[-0.3,0.95,0],"v":[-0.95,-0.3,0],"r":0.56},["anal",0]],
+["pelvic","horn","body","V]PtQ9a`'s`%jV:~|-kZ&z7Zt@yi)##vK",null,null,null,null,true,5]
+]
+},
+{
+"type":"ell",
+"op":"paint",
+"rot":[0,0,8],
+"kc":0.01344,
+"color":"@bar",
+"each":"id bone",
+"columns":{"c":{"packed":"To({7##ws)z7#g%","row":3,"per":10000,"back":1},"r":{"packed":"s`%pl4fo?r`%i]5eo?#e%","row":3,"per":100000,"back":1}},
+"rows":[["bar0","body"],["+",""],["+",""],["+",""],["+",""],["+",""],["+",""],["+",""],["+","mid"],["+",""],["+",""],["+",""],["+",""]]
+}
+],
+"eyes":{
+"at":[0.7392,0.0616,0.1176],
+"from":[0.6944,0.056,0.0],
+"r":0.04032,
+"color":"#06060a",
+"iris":"#2a3040",
+"pupil":"round",
+"lid":"@back",
+"sink":0.35,
+"bone":"body"
+}
+},
+ "params":{"marlin":true,"sail":false},
+ "variants":{"sailfish":{"scale":0.82,"params":{"marlin":false,"sail":true},"colors":{"body":"#46688a","bar":"#9ac4d4"}}},
+ "_variants":"VARIANTS: sailfish (Istiophorus: slimmer and smaller, the back fin a blue SAIL taller than the body is deep, raised to herd sardines; at 100 km an hour long called the fastest fish)",
+ "_about":"THE BLUE MARLIN, Makaira nigricans (2027-01-01, code/tools/creaturegen/rework/living5/waters.py): the great billfish of warm open seas, from the swordfish's sculpt at 3.2 m (the biggest females pass four and half a ton) -- cobalt above and silver below with pale BARS, a SHORT ROUND SPEAR for a bill where the swordfish has a long flat blade, a high pointed front to the back fin that runs on low to the tail, long thin feelers of belly fins, a tall sickle of a tail. It slashes through a shoal and turns to eat the stunned. The fish of Hemingway's old man, off Havana. Variant `sailfish`."
+}

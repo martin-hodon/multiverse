@@ -86,7 +86,7 @@ def portholes(id_, H, xs, y, r=0.2):
 
 def screw(id_, x, y, z, R, blades, r_shaft, length, both=True):
     m = {"mirror": "z"} if both else {}
-    return [use(id_, C + "rotor", [x, y, z, 0, 0, 90], {"n": blades, "R": R, "c": R * 0.55, "t": R * 0.06, "pitch": 32, "hubR": R * 0.24, "hubH": R * 0.5}, {"blade": "bronze", "hub": "bronze"}, **m),
+    return [use(id_, C + "rotor", [x, y, z, 0, 0, 90], {"shape": "screw", "n": blades, "R": R, "c": R * 0.55, "t": R * 0.06, "pitch": 32, "hubR": R * 0.24, "hubH": R * 0.5}, {"blade": "bronze", "hub": "bronze"}, **m),
             rod(id_ + "Shaft", "bronze", r_shaft, [x, y, z], [x + length, y, z], 8, **m)]
 
 
@@ -345,7 +345,7 @@ def nuclear_submarine():
             # (the tail's cross: rudder above and below, the planes either side)
             plate("rudderUp", "skin", [[x, y + R] for x, y in fin], .42, [0, 0, 0]), plate("rudderDown", "skin", [[x, R - y * .74] for x, y in fin], .42, [0, 0, 0]),
             plate("sternPlane", "skin", fin, .38, [0, R, 0, 0, 90, 0], mirror="z"),
-            use("screw", C + "rotor", [-L / 2 - .1, R, 0, 0, 0, 90], {"n": 7, "R": 2.5, "c": 1.0, "t": .12, "pitch": 34, "hubR": .55, "hubH": 1.4}, {"blade": "bronze", "hub": "bronze"}),
+            use("screw", C + "rotor", [-L / 2 - .1, R, 0, 0, 0, 90], {"shape": "screw", "n": 7, "R": 2.5, "c": 1.0, "t": .12, "pitch": 34, "hubR": .55, "hubH": 1.4}, {"blade": "bronze", "hub": "bronze"}),
         ], era="1975-2030", region="everywhere",
         markers=[{"role": "waterline", "at": [0, WL, 0], "data": {"draught": WL}}, {"role": "helm", "at": [sx1 - 2.4, y1, 0]}, *aboard(-5.0, 2 * R + .09, 1.15),
                  {"role": "moor", "at": [26, 2 * R, 0], "data": {"end": "bow"}}, {"role": "moor", "at": [-30, 2 * R, 0], "data": {"end": "stern"}}])

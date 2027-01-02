@@ -1,6 +1,6 @@
 # writes the humpback's colouring (coatpat.js 42) from humpback_wgsl.json
 import json
-W = json.load(open("code/js/creatures/humpback_wgsl.json"))
+W = json.load(open("temp/humpback_wgsl.json"))
 NA, NF = W["NA"], W["NF"]
 CHIN, NAV, XF, YF = W["CHIN"], W["NAV"], W["XF"], W["YF"]
 PX0, PX1 = W["PX"]
@@ -104,5 +104,5 @@ out.append(f'''const humpbackOf = wgslFn(`
     return o;
   }}
 `, [vn3, humpFluke]);''')
-open("code/js/creatures/humpback_wgsl.js", "w").write("\n".join(out) + "\n")
+open("temp/humpback_wgsl.js", "w").write("\n".join(out) + "\n")
 print("ok")

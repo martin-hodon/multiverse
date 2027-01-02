@@ -15,9 +15,9 @@ from ravenna import rails
 
 Q = math.pi / 2; O = [at(0, 0, 0)]; SANDY = ["#cdb48a", "#b99f75", "#dcc6a0", "#94794f"]; ST = {"pattern": "stone/ashlar", "palette": "sandstone", "moss": False}; RELIEF = {"pattern": "hieroglyphs/sunk relief", "palette": "sandstone", "moss": False}; GRANITE = {"pattern": "stone/granite", "palette": "granite", "moss": False}
 MAYA = {"pattern": "stone/ashlar", "palette": "maya"}
-def put(S, about, rules, era, region, **facts):
+def put(S, about, rules, era, region, by="maya_nile.py", **facts):
     P = S.D.parts; rules = [{**r, "parts": [q for p in r["parts"] for q in P if q == p or q.startswith(p + " ")]} if "parts" in r else r for r in rules]
-    S.write(about + " (code/tools/archgen/maya_nile.py)", [r for r in rules if r.get("parts", True)], {"color": SANDY[0], "accent": SANDY[3], "pat": "stone"}, era=era, region=region, facts={k: {"value": v, "src": "Wikipedia"} for k, v in facts.items()})
+    S.write(f"{about} (code/tools/archgen/{by})", [r for r in rules if r.get("parts", True)], {"color": SANDY[0], "accent": SANDY[3], "pat": "stone"}, era=era, region=region, facts={k: {"value": v, "src": "Wikipedia"} for k, v in facts.items()})
 def cols(A, nm, pts, y, r, h, cap="umbel", ch=None, flare=1.9, sides=20, about=None):
     """columns r thick, h high to the abacus's top: a base, a shaft, an open or a closed papyrus, the block over it"""
     ch = ch or r * 2.1; ab = r * .7; P = lambda e: [at(x, y + e, z) for x, z in pts]; A(nm + " bases", {"type": "column", "radius": r4(r * 1.35), "height": r4(r * .3), "sides": sides, "at": P(0)}); A(nm + " shafts", {"type": "column", "radius": r4(r), "height": r4(h - ab - ch - r * .28), "taper": .88, "sides": sides, "at": P(r * .28)}, about=about)

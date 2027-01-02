@@ -1,0 +1,122 @@
+{
+ "name":"marten",
+ "kind":"mammal",
+ "headForm":"rodent",
+ "shy":9,
+ "graze":0.25,
+ "print":"paw",
+ "headTurn":26,
+ "rear":[-0.115,0.150522,0.0,0.1265,0.0368,0.03795],
+ "front":[0.046,0.14249,0.0,0.0966,0.03565,0.03565],
+ "neck":[0.1035,0.1489,0.0,0.161,0.1581,0.0,0.0276,0.0253],
+ "head":[0.1863,0.1627,0.0,0.02645],
+ "muzzle":[0.2024,0.1581,0.0,0.2346,0.15005,0.0,0.01955,0.01035],
+ "nose":[0.241086,0.15005,0.0,0.00506],
+ "ears":[0.1725,0.18455,0.01955,0.16905,0.19375,0.02415,0.00966,0.00828],
+ "eyes":[0.21275,0.17075,0.01725,0.00414],
+ "legs":{
+"front":[0.069,0.1213,0.02185,0.044998],
+"hind":[-0.1656,0.1355,0.02415,0.052264],
+"radii":[0.01495,0.01035,0.00805],
+"foot":[0.01495,0.00575,0.00966],
+"ankle":0.00805,
+"kneeH":-1
+},
+ "tail":{"c":[-0.26155,-0.246254],"R":0.42,"a0":1.5,"a1":2.15,"r1":0.0144,"r2":0.015355,"n":5,"sway":16,"speed":0.7},
+ "hop":{"period":0.3,"h":0.02,"sync":true},
+ "flex":16,
+ "flexPh":2.5,
+ "upright":{"deg":72,"fold":0.9},
+ "gaits":{
+"walk":{"offsets":[-2.2,-2.0,-3.0,-2.8],"stride":0.0253,"lift":0.0207,"bob":0.0,"pitch":0.14,"pitchPh":0.8},
+"run":{"offsets":[-2.2,-2.0,-3.0,-2.8],"stride":0.0345,"lift":0.0276,"bob":0.0,"pitch":0.2,"pitchPh":0.8}
+},
+ "c":{
+"body":"#6b4429",
+"muzzle":"#5c3a24",
+"ear":"#5c3a24",
+"leg":"#35231a",
+"tail":"#4a2e1e",
+"eye":"#060404",
+"nose":"#1c1412",
+"belly":"#6b4a32",
+"paw":"#2c1d16",
+"lid":"#1a100a",
+"whisker":"#2a1e18",
+"whiskerW":"#d8d0c4",
+"earIn":"#d9c6a0",
+"rim":"#e6d6b4",
+"bib":"#ecd08c"
+},
+ "sculpt":{
+"keep":[],
+"mesh":{"tris":[8000,2600],"cell":0.00276,"focus":{"head":4}},
+"shape":[
+{
+"color":"@body",
+"hair":0.25,
+"pat":"agouti",
+"each":"id type k c= r= rot bone pts|4|1000000|0 mirror a b ra rb",
+"columns":{
+"c":{"packed":"~jn'uSj'##kua)sfg'##fj(i{5##yT-fb.##neI{Q=##lpV&z^?gi0","row":3,"per":1000000,"back":1},
+"r":{"packed":"Quv%QQR%ZXPfj(lp'vy&yT-|o(jm&`n1cQ%S&Zk=rX6ro.za.}g+p}4","row":3,"per":1000000,"back":0}
+},
+"rows":[
+["rump","ell",0.0276,0,0,[0,0,-4]],
+["loin","",0.0276,0,0,[0,0,2]],
+["waist","",0.0276,0,0,[0,0,4],"body2"],
+["chest","",0.0276,0,0,[0,0,2],"+"],
+["neck","tube",0.023,null,null,null,"neck","[h`&foY'##znFp]?V^+##ej(p]?[b*##Z^&"],
+["cranium","ell",0.017066,0,0,[0,0,-4],"head"],
+["cheek","",0.01219,0,0,[0,0,-6],"",null,true],
+["muzzle","cone",0.01219,null,null,null,"",null,null,[0.204884,0.161026,0.0],[0.241249,0.151758,0.0],0.016578,0.008777]
+]
+},
+{
+"type":"ell",
+"bone":"head",
+"each":"color id k c r hair pat rot kc wet",
+"rows":[
+["@body","jaw",0.009752,[0.215855,0.145422,0.0],[0.020723,0.006826,0.01024],0.25,"agouti",[0,0,-10]],
+["@nose","nose",0.003657,[0.247803,0.152116,0.0],[0.003901,0.004632,0.005607],null,null,null,0.00195,0.4]
+]
+},
+{"id":"whiskers","type":"whiskers","bone":"head","at":[0.229699,0.154073,0.011164],"dir":[-0.2,-0.05,1],"rows":3,"per":3,"gap":[0.005364,0.004388],"fan":[14,-16],"sweep":[-8,30],"len":[0.043884,0.068264],"rowLen":[1,0.75],"droop":0.1,"curl":0.04,"r":0.000731,"color":"@whisker","seed":7,"normal":[0.616,-0.053,0.786]},
+{
+"each":"id type color bone mirror k hair pat c= r= rot kc a b ra rb op root|3|1000000|0 edge|3|1000000|1 thick slope face cup fair inner rim rimColor bones pts|4|10000|1 fleece",
+"columns":{
+"c":{"packed":"aUv%c^-Vl9yUa)Twv&##zV/h{v&UW%ksT+x`z&~e8Ug_%`n1##jp-kp%##","row":3,"per":1000000,"back":0},
+"r":{"packed":"_l1^s-Q[.uf7js9pz.o[2Yx9oz.cq8}R4ad7o{)kz+u|'##t|'ey-","row":3,"per":1000000,"back":0}
+},
+"rows":[
+["ear","fin","@ear","earL",true,null,null,null,null,null,null,null,null,null,null,null,null,"|xm'}au'be9Qz&Ta(bx'","kYf'fm|'UeGslg'f|x'oxDa1}-m:c3|&a>r4_(QAg5Y/gBg5v5wBt4l;xAe3g@n?e1ZDe<|.mFT8y+nGU3p(^G`-Z%fE`'c&ZBz&t)x=|,},e8p2t/Z2w7X2^+U<|3-i?S5z*sA",0.001463,0.3,[0.8956,-0.1285,0.426],0.5,{"r":0.002438,"sink":3},"@earIn",0.0035,"@rim"],
+["arm","cone","@leg","legFLu",true,0.0115,0.25,"agouti",null,null,null,null,[0.0644,0.1351,0.02185],[0.069,0.07591,0.02185],0.017825,0.012075],
+["forearm","","","legFLl",true,0.0069,0.25,"",null,null,null,null,[0.069,0.07591,0.02185],[0.07337,0.020738,0.02185],0.012075,0.0092],
+["paw","ell","","footFL",true,0.0069,0.25,"",0,0],
+["thigh","","","legHLu",true,0.0138,0.25,"",0,0,[0,0,16]],
+["shank","cone","","legHLl",true,0.0069,0.25,"",null,null,null,null,[-0.1633,0.08943,0.0207],[-0.16123,0.017809,0.0207],0.01265,0.008912],
+["foot","ell","","footHL",true,0.0069,0.25,"",0,0],
+["tail","sweep","@tail",null,null,0.007,0.5,null,null,null,null,0.004,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,["tail"],"Q_&tq%##V+qT&_q%##d)##9##'##9##+&7##/(7##3&7##5*9##=*7##I*7##;,5##7,9##3.3##307##1",{"amp":0.004,"size":0.014}],
+["bib0","ell","@bib","neck",null,null,null,null,0,0,[0,0,25],0.004,null,null,null,null,"paint"],
+["+","","","",null,null,null,null,0,0,[0,0,40],0.004,null,null,null,null,""],
+["+","","","body3",null,null,null,null,0,0,[0,0,30],0.004,null,null,null,null,""]
+]
+}
+],
+"eyes":{"at":[0.215855,0.169315,0.018285],"from":[0.18538,0.165414,0.0],"r":0.004632,"iris":"@eye","pupil":"round","lid":"@lid","sink":0.5,"socket":0.9}
+},
+ "headScale":1.06,
+ "coats":[
+{
+"each":"name body muzzle ear leg tail bib belly nose rim",
+"rows":[
+["pine marten"],
+[""],
+["beech marten","#85705a","#7a6450","#7a6450","#4a3a2e","#5a4636","#f2eee4","#8a7864","#a8786c","#e8e0d2"],
+["sable","#3a271c","#6a5644","#6a5240","#1e1510","#21170f","#5a4028","#3a2a20"]
+]
+}
+],
+ "_coats":"COATS: the pine marten, chocolate with a bib of yolk yellow; the beech or stone marten of barns and lofts, greyer, its bib white, its nose pink; the sable of the Siberian taiga, near black, hardly a bib",
+ "_about":"THE MARTEN, Martes (2027-01-01, code/tools/creaturegen/rework/living5/mammals.py): the weasels' climber, a cat's size -- half a metre and a 25 cm BRUSH of a tail to balance with, long-legged and arch-backed beside a polecat, a fox's pointed face under BIG ROUND EARS rimmed with cream, and a pale BIB from the chin to between the forelegs. It hunts squirrels through the crowns of the forest by night. Its fur was money in the north: the Croatian kuna is the marten, and the sable opened Siberia."
+}

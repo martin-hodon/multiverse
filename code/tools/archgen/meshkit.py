@@ -148,6 +148,35 @@ class Mesh:
         return {"type": "mesh", "verts": [r3(c) for v in self.V for c in v], "faces": [i for t in self.F for i in t], **kw}
 
 
+def tube(out, holes=(), ri=1.2, n=72):
+    """a hollow drum round an upright axis, angles from +z toward +x: its outside a profile [(y, r) ...] up, its well `ri`; `holes` (first strip, how many, sill, head) cut through it"""
+    M = Mesh(); V, F = M.V, M.F; pt = lambda r, a, y: (r * math.sin(a), y, r * math.cos(a))
+    def quad(a, b, c, d): o = len(V); V.extend((a, b, c, d)); F.extend(((o, o + 1, o + 2), (o, o + 2, o + 3)))
+    def r_at(y):
+        for (y0, r0), (y1, r1) in zip(out, out[1:]):
+            if y0 <= y <= y1 and y1 > y0: return r0 + (r1 - r0) * (y - y0) / (y1 - y0)
+    y0, y1 = out[0][0], out[-1][0]
+    for i in range(n):
+        a, b = ((i + d) * 2 * math.pi / n for d in (-.5, .5)); mine = sorted((h[2], h[3], (i - h[0]) % n == 0, (i - h[0]) % n == h[1] - 1) for h in holes if (i - h[0]) % n < h[1])
+        for (ya, ra), (yb, rb) in zip(out, out[1:]):
+            cuts = [ya] + [y for h in mine for y in h[:2] if ya < y < yb] + [yb]
+            for u, v in zip(cuts, cuts[1:]):
+                if any(h[0] <= (u + v) / 2 <= h[1] for h in mine) and v > u: continue
+                f = lambda y: ra if yb == ya else ra + (rb - ra) * (y - ya) / (yb - ya)
+                ru, rv = (ra, rb) if yb == ya else (f(u), f(v)); quad(pt(ru, a, u), pt(ru, b, u), pt(rv, b, v), pt(rv, a, v))
+        ys = [y0] + [y for h in mine for y in h[:2]] + [y1]
+        for u, v in zip(ys[::2], ys[1::2]):
+            if v > u: quad(pt(ri, b, u), pt(ri, a, u), pt(ri, a, v), pt(ri, b, v))
+        quad(pt(ri, a, y0), pt(ri, b, y0), pt(out[0][1], b, y0), pt(out[0][1], a, y0)); quad(pt(out[-1][1], a, y1), pt(out[-1][1], b, y1), pt(ri, b, y1), pt(ri, a, y1))
+        for s, h, first, last in mine:
+            rs, rh = r_at(s), r_at(h)
+            if s > y0: quad(pt(rs, a, s), pt(rs, b, s), pt(ri, b, s), pt(ri, a, s))
+            if h < y1: quad(pt(ri, a, h), pt(ri, b, h), pt(rh, b, h), pt(rh, a, h))
+            if first: quad(pt(rs, a, s), pt(ri, a, s), pt(ri, a, h), pt(rh, a, h))
+            if last: quad(pt(ri, b, s), pt(rs, b, s), pt(rh, b, h), pt(ri, b, h))
+    return M
+
+
 def band(contour, profile):
     """a moulding round a closed contour: a closed skin over `profile`'s loop"""
     return Mesh().rings([[(x, y, z) for x, z in contour(e)] for e, y in profile], loop=True)
@@ -200,3 +229,18 @@ def thin(V, T, n):
         for k in ring(i): offer(min(i, k), max(i, k))
     used = sorted({c for t in F.values() for c in t}); ix = {c: k for k, c in enumerate(used)}
     return V[used], np.array([[ix[c] for c in t] for t in F.values()])
+
+
+def mitre(P):
+    """any closed plan's contour for band(): every side moved out by e and met again at the corners"""
+    N = len(P); sg = 1 if sum(P[i][0] * P[(i + 1) % N][1] - P[(i + 1) % N][0] * P[i][1] for i in range(N)) > 0 else -1
+    S = [((b[1] - a[1]) / math.dist(a, b) * sg, -(b[0] - a[0]) / math.dist(a, b) * sg) for a, b in zip(P, P[1:] + P[:1])]
+    K = [1 + a[0] * b[0] + a[1] * b[1] for a, b in zip(S[-1:] + S, S)]
+    return lambda e: [(p[0] + e * (a[0] + b[0]) / k, p[1] + e * (a[1] + b[1]) / k) for p, a, b, k in zip(P, S[-1:] + S, S, K)]
+
+
+def small(V, T, n, h, back=None):
+    """a carving thinned to n triangles, h high, its foot at 0 and its middle at x 0, without what lies behind `back`"""
+    V, T = thin(np.reshape(V, (-1, 3)), np.reshape(T, (-1, 3)), n); lo, hi = V.min(0), V.max(0); k = h / (hi[1] - lo[1]); V = (V - [(lo[0] + hi[0]) / 2, lo[1], 0]) * k
+    if back is not None: T = T[(V[T][:, :, 2] > back).any(1)]; use, T = np.unique(T, return_inverse=True); V = V[use]; T = T.reshape(-1, 3)
+    return Mesh().put(V, T)

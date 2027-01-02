@@ -312,6 +312,14 @@ const INST = {
   // a ney (the reed flute: breath first, then the note) and an aulos (a double reed pipe: buzzing, strong upper partials)
   ney:         { name: "Ney", engine: renderFlute, poly: false, range: [60, 91], p: { breath: .6, h2: .15, h3: .05, attack: 80, chiff: .2, vibRate: 5, vibDepth: 30, vibDelay: 300, release: 120 } },
   aulos:       { name: "Aulos", engine: renderFlute, poly: false, range: [57, 86], p: { breath: .2, h2: .5, h3: .4, attack: 35, chiff: .3, vibRate: 5.5, vibDepth: 12, vibDelay: 350, release: 60 } },
+  // THE BAND'S AND THE PARLOUR'S (2027-01-01): a balalaika (three strings, a small dry box), a banjo (a skin for a belly:
+  // all attack, no ring), an accordion (reeds: a steady buzz, chords, the bellows' slow shake), a clarinet (a stopped
+  // pipe: odd partials), a saxophone (a cone of brass: rich, breathy, a wide vibrato)
+  balalaika:   { name: "Balalaika", engine: renderPluck, poly: true, range: [57, 88], p: { sustain: 1.3, brightness: .7, pluckPos: .2, bodyMix: .7, bodyLow: 210, detune: 4, release: .12 } },
+  banjo:       { name: "Banjo", engine: renderPluck, poly: true, range: [50, 86], p: { sustain: 1.1, brightness: .95, pluckPos: .1, bodyMix: .6, bodyLow: 280, detune: 1, release: .08 } },
+  accordion:   { name: "Accordion", engine: renderViolin, poly: true, range: [41, 93], p: { attack: 35, harmonics: 20, rolloff: .8, bowNoise: .03, vibRate: 6.5, vibDepth: 9, vibDelay: 0, body: .2, release: 70 } },
+  clarinet:    { name: "Clarinet", engine: renderFlute, poly: false, range: [50, 91], p: { breath: .08, h2: .04, h3: .5, attack: 35, chiff: .12, vibRate: 5, vibDepth: 5, vibDelay: 400, release: 60 } },
+  saxophone:   { name: "Saxophone", engine: renderViolin, poly: false, range: [49, 80], p: { attack: 50, harmonics: 16, rolloff: 1.1, bowNoise: .2, vibRate: 5.2, vibDepth: 28, vibDelay: 250, body: .5, release: 80 } },
 };
 export const INSTRUMENTS = Object.keys(INST);
 export const INSTRUMENT_NAMES = Object.fromEntries(INSTRUMENTS.map((k) => [k, INST[k].name]));

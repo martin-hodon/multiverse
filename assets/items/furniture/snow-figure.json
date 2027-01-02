@@ -1,0 +1,674 @@
+{
+ "kind": "item",
+ "name": "Snow figure",
+ "category": "furniture/other",
+ "era": "1300-2030",
+ "region": "wherever it snows",
+ "_about": "a figure of SNOW (`style`): the snowman with his carrot, his coals, a broom and somebody's old hat, built in every garden on the first white day and drawn in a prayer book of 1380 already; or the walking polar bear as the carvers of Sapporo and Harbin cut it out of a block of trodden snow",
+ "params": {
+  "style": {
+   "pick": [
+    "snowman",
+    "bear"
+   ]
+  }
+ },
+ "materials": {
+  "snow": {
+   "pick": [
+    "#f2f5f8",
+    "#eaf0f5"
+   ]
+  },
+  "coal": "#1d1b1c",
+  "carrot": "#e07a2a",
+  "hat": "#26262a",
+  "scarf": {
+   "pick": [
+    "paint-red",
+    "paint-green",
+    "paint-blue"
+   ]
+  },
+  "twig": "#5a4230",
+  "straw": "straw"
+ },
+ "parts": [
+  {
+   "id": "ballA",
+   "type": "sphere",
+   "material": "snow",
+   "r": 0.48,
+   "at": [
+    0,
+    0.42,
+    0
+   ],
+   "sides": 18,
+   "stretch": [
+    1,
+    0.94,
+    1
+   ],
+   "when": {
+    "style": "snowman"
+   }
+  },
+  {
+   "id": "ballB",
+   "type": "sphere",
+   "material": "snow",
+   "r": 0.34,
+   "at": [
+    0,
+    1.06,
+    0
+   ],
+   "sides": 16,
+   "when": {
+    "style": "snowman"
+   }
+  },
+  {
+   "id": "ballC",
+   "type": "sphere",
+   "material": "snow",
+   "r": 0.235,
+   "at": [
+    0,
+    1.52,
+    0
+   ],
+   "sides": 14,
+   "when": {
+    "style": "snowman"
+   }
+  },
+  {
+   "id": "eyes",
+   "type": "sphere",
+   "material": "coal",
+   "r": 0.026,
+   "at": [
+    [
+     -0.075,
+     1.59,
+     0.21
+    ],
+    [
+     0.075,
+     1.59,
+     0.21
+    ]
+   ],
+   "sides": 6,
+   "when": {
+    "style": "snowman"
+   }
+  },
+  {
+   "id": "mouth",
+   "type": "sphere",
+   "material": "coal",
+   "r": 0.016,
+   "at": [
+    [
+     -0.0779,
+     1.46,
+     0.215
+    ],
+    [
+     -0.0529,
+     1.4415,
+     0.215
+    ],
+    [
+     -0.0187,
+     1.4313,
+     0.215
+    ],
+    [
+     0.0187,
+     1.4313,
+     0.215
+    ],
+    [
+     0.0529,
+     1.4415,
+     0.215
+    ],
+    [
+     0.0779,
+     1.46,
+     0.215
+    ]
+   ],
+   "sides": 6,
+   "when": {
+    "style": "snowman"
+   }
+  },
+  {
+   "id": "carrot",
+   "type": "lathe",
+   "material": "carrot",
+   "profile": [
+    [
+     0.032,
+     0
+    ],
+    [
+     0.02,
+     0.1
+    ],
+    [
+     0,
+     0.2
+    ]
+   ],
+   "sides": 8,
+   "when": {
+    "style": "snowman"
+   },
+   "at": [
+    0,
+    1.535,
+    0.215,
+    0,
+    85,
+    0
+   ]
+  },
+  {
+   "id": "buttons",
+   "type": "sphere",
+   "material": "coal",
+   "r": 0.024,
+   "at": [
+    [
+     0,
+     1.2,
+     0.305
+    ],
+    [
+     0,
+     1.06,
+     0.338
+    ],
+    [
+     0,
+     0.92,
+     0.305
+    ]
+   ],
+   "sides": 6,
+   "when": {
+    "style": "snowman"
+   }
+  },
+  {
+   "id": "hat",
+   "type": "lathe",
+   "material": "hat",
+   "profile": [
+    [
+     0.27,
+     1.68
+    ],
+    [
+     0.27,
+     1.7
+    ],
+    [
+     0.165,
+     1.705
+    ],
+    [
+     0.16,
+     1.95
+    ],
+    [
+     0,
+     1.955
+    ]
+   ],
+   "sides": 18,
+   "when": {
+    "style": "snowman"
+   },
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hatBand",
+   "type": "lathe",
+   "material": "scarf",
+   "profile": [
+    [
+     0.162,
+     -0.025
+    ],
+    [
+     0.17,
+     -0.025
+    ],
+    [
+     0.17,
+     0.025
+    ],
+    [
+     0.162,
+     0.025
+    ],
+    [
+     0.162,
+     -0.025
+    ]
+   ],
+   "sides": 18,
+   "caps": false,
+   "when": {
+    "style": "snowman"
+   },
+   "at": [
+    0,
+    1.735,
+    0
+   ]
+  },
+  {
+   "id": "scarf",
+   "type": "lathe",
+   "material": "scarf",
+   "profile": [
+    [
+     0.19,
+     1.29
+    ],
+    [
+     0.26,
+     1.3
+    ],
+    [
+     0.27,
+     1.36
+    ],
+    [
+     0.2,
+     1.39
+    ]
+   ],
+   "sides": 16,
+   "caps": false,
+   "double": true,
+   "when": {
+    "style": "snowman"
+   },
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "scarfEnd",
+   "type": "sweep",
+   "material": "scarf",
+   "path": [
+    [
+     0.12,
+     1.33,
+     0.22
+    ],
+    [
+     0.17,
+     1.18,
+     0.33
+    ],
+    [
+     0.18,
+     0.95,
+     0.36
+    ]
+   ],
+   "up": [
+    1,
+    0,
+    0
+   ],
+   "when": {
+    "style": "snowman"
+   },
+   "seg": 3,
+   "section": [
+    0.02,
+    0.11
+   ]
+  },
+  {
+   "id": "arm0",
+   "type": "sweep",
+   "material": "twig",
+   "path": [
+    [
+     -0.28,
+     1.12,
+     0.02
+    ],
+    [
+     -0.55,
+     1.22,
+     0.06
+    ],
+    [
+     -0.78,
+     1.42,
+     0.08
+    ]
+   ],
+   "sides": 5,
+   "when": {
+    "style": "snowman"
+   },
+   "seg": 3,
+   "r": 0.016
+  },
+  {
+   "id": "arm1",
+   "type": "sweep",
+   "material": "twig",
+   "path": [
+    [
+     0.28,
+     1.12,
+     0.02
+    ],
+    [
+     0.55,
+     1.22,
+     0.06
+    ],
+    [
+     0.78,
+     1.42,
+     0.08
+    ]
+   ],
+   "sides": 5,
+   "when": {
+    "style": "snowman"
+   },
+   "seg": 3,
+   "r": 0.016
+  },
+  {
+   "id": "fingers",
+   "type": "rod",
+   "material": "twig",
+   "r": 0.009,
+   "from": [
+    0.7,
+    1.35,
+    0.075
+   ],
+   "to": [
+    0.86,
+    1.36,
+    0.12
+   ],
+   "sides": 4,
+   "mirror": "x",
+   "when": {
+    "style": "snowman"
+   }
+  },
+  {
+   "id": "broom",
+   "type": "rod",
+   "material": "twig",
+   "r": 0.018,
+   "from": [
+    0.8,
+    0.0,
+    0.14
+   ],
+   "to": [
+    0.76,
+    1.6,
+    0.06
+   ],
+   "sides": 6,
+   "when": {
+    "style": "snowman"
+   }
+  },
+  {
+   "id": "broomHead",
+   "type": "lathe",
+   "material": "straw",
+   "profile": [
+    [
+     0.03,
+     1.55
+    ],
+    [
+     0.1,
+     1.9
+    ],
+    [
+     0,
+     1.95
+    ]
+   ],
+   "sides": 9,
+   "when": {
+    "style": "snowman"
+   },
+   "at": [
+    0.755,
+    0,
+    0.055
+   ]
+  },
+  {
+   "id": "plinth",
+   "type": "box",
+   "material": "snow",
+   "size": [
+    2.2,
+    0.35,
+    1.5
+   ],
+   "at": [
+    0,
+    0.175,
+    0
+   ],
+   "round": 0.05,
+   "when": {
+    "style": "bear"
+   }
+  },
+  {
+   "id": "bear",
+   "type": "loft",
+   "material": "snow",
+   "stations": [
+    [
+     -0.85,
+     0.28,
+     0.75,
+     1.15
+    ],
+    [
+     -0.5,
+     0.4,
+     0.62,
+     1.42
+    ],
+    [
+     0.1,
+     0.4,
+     0.68,
+     1.5
+    ],
+    [
+     0.5,
+     0.3,
+     0.85,
+     1.48
+    ],
+    [
+     0.85,
+     0.22,
+     1.05,
+     1.42
+    ]
+   ],
+   "round": 0.12,
+   "when": {
+    "style": "bear"
+   }
+  },
+  {
+   "id": "bearHead",
+   "type": "loft",
+   "material": "snow",
+   "stations": [
+    [
+     0.75,
+     0.2,
+     1.06,
+     1.45
+    ],
+    [
+     1.0,
+     0.19,
+     1.06,
+     1.42
+    ],
+    [
+     1.15,
+     0.1,
+     1.08,
+     1.27
+    ],
+    [
+     1.32,
+     0.08,
+     1.09,
+     1.22
+    ]
+   ],
+   "round": 0.07,
+   "when": {
+    "style": "bear"
+   }
+  },
+  {
+   "id": "bearLegs",
+   "type": "rod",
+   "material": "snow",
+   "r": 0.17,
+   "from": [
+    0,
+    0.33,
+    0
+   ],
+   "to": [
+    0,
+    0.95,
+    0
+   ],
+   "sides": 12,
+   "at": [
+    [
+     -0.55,
+     0,
+     0.24
+    ],
+    [
+     -0.62,
+     0,
+     -0.24
+    ],
+    [
+     0.5,
+     0,
+     0.22
+    ],
+    [
+     0.4,
+     0,
+     -0.22
+    ]
+   ],
+   "r1": 0.2,
+   "when": {
+    "style": "bear"
+   }
+  },
+  {
+   "id": "bearEars",
+   "type": "sphere",
+   "material": "snow",
+   "r": 0.07,
+   "at": [
+    [
+     0.84,
+     1.45,
+     -0.14
+    ],
+    [
+     0.84,
+     1.45,
+     0.14
+    ]
+   ],
+   "sides": 10,
+   "when": {
+    "style": "bear"
+   }
+  },
+  {
+   "id": "bearNose",
+   "type": "sphere",
+   "material": "coal",
+   "r": 0.04,
+   "at": [
+    1.32,
+    1.19,
+    0
+   ],
+   "sides": 8,
+   "when": {
+    "style": "bear"
+   }
+  },
+  {
+   "id": "bearEyes",
+   "type": "sphere",
+   "material": "coal",
+   "r": 0.022,
+   "at": [
+    [
+     1.1,
+     1.3,
+     -0.115
+    ],
+    [
+     1.1,
+     1.3,
+     0.115
+    ]
+   ],
+   "sides": 8,
+   "when": {
+    "style": "bear"
+   }
+  }
+ ]
+}

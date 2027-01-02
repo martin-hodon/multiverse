@@ -39,6 +39,20 @@ def door(at=0, w=1.6, h=2.6, head=POINTED, glass=False):
     return op(at, w, 0, h, head, glass=glass)
 
 
+def stacked(ops, y0=0.0):
+    """openings (`op`) of several storeys in one wall as its `tiers`: cut level wherever one would stand over another, each
+    tier's heights from its own foot; `y0` added to every height first (a wall that starts under its floor)"""
+    ops = sorted(({**o, "sill": o["sill"] + y0, "springing": o["springing"] + y0} for o in ops), key=lambda o: o["sill"])
+    over = lambda a, b: abs(a["at"] - b["at"]) < (a["width"] + b["width"]) / 2 + .05
+    tiers, foot = [], 0.0
+    while True:
+        cut = min((b["sill"] for b in ops for a in ops if a["sill"] < b["sill"] and over(a, b)), default=None)
+        here = [o for o in ops if cut is None or o["sill"] < cut]
+        t = {"openings": [{**o, "sill": r4(o["sill"] - foot), "springing": r4(o["springing"] - foot)} for o in here]}
+        if cut is None: return tiers + [t]
+        tiers.append({"h": r4(cut - .1 - foot), **t}); foot = cut - .1; ops = [o for o in ops if o["sill"] >= cut]
+
+
 def comp(use, params, at, **kw):
     """a `component` part: the definition `use` (a path under assets/architecture) placed at each of `at`"""
     return {"type": "component", "use": use, "params": params, "at": at, **kw}
@@ -112,9 +126,11 @@ def parts_build():
 def write_json(rel, obj, indent=1, ensure_ascii=True):
     """obj as JSON at `rel` (from the repo's root, or absolute), indented, a newline at its end"""
     if solids.brief(rel): solids.write(os.path.join(ROOT, rel), obj); return   # (a building: said briefly, a line to a part)
-    with open(os.path.join(ROOT, rel), "w") as f:
+    full = os.path.join(ROOT, rel); from grown import bare; obj = bare(full, obj)
+    with open(full + ".new", "w") as f:
         json.dump(obj, f, indent=indent, ensure_ascii=ensure_ascii)
         f.write("\n")
+    os.replace(full + ".new", full)   # (whoever reads meanwhile gets the old one whole)
 
 
 # ---- rectangles --------------------------------------------------------------------------------------------------
@@ -393,7 +409,8 @@ def index_add(*entries, lock_path="/home/martin/store/apps/multiverse/temp/index
             for cat, path in entries:
                 if path not in cats[cat]["paths"]: cats[cat]["paths"].append(path); changed = True
             if changed:
-                with open(p, "w") as f: json.dump(idx, f, indent=2, ensure_ascii=False); f.write("\n")
+                with open(p + ".new", "w") as f: json.dump(idx, f, indent=2, ensure_ascii=False); f.write("\n")
+                os.replace(p + ".new", p)   # (never half written: others read it meanwhile)
         finally:
             fcntl.flock(lock, fcntl.LOCK_UN)
     return changed

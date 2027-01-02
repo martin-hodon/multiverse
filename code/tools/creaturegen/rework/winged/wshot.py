@@ -16,7 +16,7 @@ class Aug(http.server.SimpleHTTPRequestHandler):
         if self.path.split("?")[0].endswith("/multiverse/assets/index.json"):
             d = json.load(open(REPO + "assets/index.json"))
             cat = next(c for c in d["categories"] if c["name"] == "Others")
-            for f in sorted(os.listdir(os.path.join(HERE, "views"))):
+            for f in sorted(os.listdir(os.path.join("/home/martin/store/apps/multiverse/temp/views", os.path.basename(HERE)))):
                 p = "creatures/others/" + f[:-5]
                 if f.endswith(".json") and p not in cat["paths"]: cat["paths"].append(p)
             body = json.dumps(d).encode(); print("  (index served with the winged ones)", flush=True)
@@ -31,7 +31,7 @@ pre = "creatures/others/"
 ready = "__assets.bodies.ready() && performance.now() > 4000"
 def W(p): return [-p[2], p[1], p[0]]
 def look(n, v):
-    f = os.path.join(HERE, "views", n + ".json")
+    f = os.path.join("/home/martin/store/apps/multiverse/temp/views", os.path.basename(HERE), n + ".json")
     if not os.path.exists(f): return cshot.LOOK % v
     V = read(f); lo, hi = V["box"]
     c = [(lo[i] + hi[i]) / 2 for i in range(3)]; S = [hi[i] - lo[i] for i in range(3)]; L = max(S[0], S[2])

@@ -659,7 +659,7 @@ def write(path, doc):
 def main():
     for k, v in CRAFTS.items(): write(k, v)
     ipath = os.path.join(ROOT, "assets", "index.json")
-    lock = open(ipath + ".lock", "w"); fcntl.flock(lock, fcntl.LOCK_EX)   # (other generators write the catalogue too)
+    lock = open("/home/martin/store/apps/multiverse/temp/index.lock", "w"); fcntl.flock(lock, fcntl.LOCK_EX)   # (other generators write the catalogue too)
     index = json.load(open(ipath))
     cats = {c["name"]: c for c in index["categories"]}
     where = {"tools": "Items: tools", "furniture": "Items: furniture", "tableware": "Items: tools"}

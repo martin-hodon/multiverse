@@ -7,10 +7,11 @@ lists). Refuses a path that is already registered or has no file under assets/.
     python3 code/tools/register.py items/games/board-game --category "Items: games"
     ... several paths at once, in order:  code/tools/register.py village-a village-b --after x   (b goes after a)
 """
-import argparse, json, os, re, sys
+import argparse, fcntl, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 INDEX = os.path.join(ROOT, "assets/index.json")
+LOCK = os.path.join(ROOT, "temp/index.lock")   # (the one every generator takes: one writer at a time)
 
 
 def main():
@@ -19,6 +20,13 @@ def main():
     g = a.add_mutually_exclusive_group(required=True)
     g.add_argument("--after"); g.add_argument("--category")
     o = a.parse_args()
+    os.makedirs(os.path.dirname(LOCK), exist_ok=True)
+    with open(LOCK, "w") as lock:   # (let go as it closes)
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        register(o)
+
+
+def register(o):
     raw = open(INDEX, encoding="utf-8").read()
     have = {p for c in json.loads(raw)["categories"] for p in c.get("paths", [])}
     for p in o.paths:
@@ -44,7 +52,9 @@ def main():
         add = "".join(f',\n{ind}"{p}"' for p in o.paths)
         raw = raw[:m.end(1)] + add + raw[m.end(1):]
     json.loads(raw)   # (still JSON, or nothing written)
-    open(INDEX, "w", encoding="utf-8").write(raw)
+    with open(INDEX + ".new", "w", encoding="utf-8") as f:
+        f.write(raw)
+    os.replace(INDEX + ".new", INDEX)   # (whole at once: a page reading it never sees half)
     print(f"registered {', '.join(o.paths)}")
 
 

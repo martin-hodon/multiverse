@@ -1,0 +1,145 @@
+{
+ "name":"shrimp",
+ "kind":"parts",
+ "facet":false,
+ "flags":{"print":"none","legLen":0.018},
+ "colors":{"body":"#c8b49a","back":"#9a7c5e","band":"#a0563e","leg":"#d8c4a6","legtip":"#c87a4e","feeler":"#b8643e","fan":"#b8886a","eye":"#0c0a08"},
+ "coats":[
+{
+"each":"name scale body back band leg legtip feeler fan",
+"rows":[
+["common prawn"],
+[""],
+["brown shrimp",0.7,"#9a8a6c","#6e6048","#7e6e52","#a89878","#8a7a5a","#8a7654","#857456"],
+["cleaner shrimp",0.7,"#e8b04a","#c81e1a","#e8c890","#e8a84a","#e8c070","#f4f0ea","#c81e1a"]
+]
+}
+],
+ "_coats":"COATS: the common prawn of rock pools; the brown shrimp of the mud flats, smaller, sand-coloured; the cleaner shrimp of warm reefs, a red back and white feelers",
+ "_about":"THE SHRIMP (2027-01-01, code/tools/creaturegen/rework/living5/crust.py), here the common prawn, Palaemon serratus, 9 cm from its beak to the tail fan: THIN FROM SIDE TO SIDE where the crab and the lobster are broad, half clear as glass with rust-red bands, a SAW-TOOTHED BEAK curving up between the stalked eyes, feelers half again as long as itself, and the HUMP of the tail's third ring from which it bends down to the fan -- clapped under, it shoots the animal backward. The first two of its five pairs of legs end in tiny pincers, paddles under the tail beat when it swims. Taken with push nets at low tide on all the coasts of Europe and boiled on board.",
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[0.0297,0.0,0.0],"c":[0.01485,0.0,0.0],"b":[0.0,0.0,0.0],"r1":0.0054,"r2":0.0045},"pos":[0.0,0.018,0.0],"color":"@body"},
+{
+"shape":"tube",
+"color":"@body",
+"each":"id parent size anim",
+"columns":{"pos":{"packed":"~'Z+##~W%Y/##Q0~7##Q2l%##","row":3,"per":100000,"back":0}},
+"rows":[
+["abd1","body",{"a":[0.0,0.0,0.0],"c":[-0.0063,-0.00045,0.0],"b":[-0.0126,-0.0009,0.0],"r1":0.0054,"r2":0.0045},{"axis":"z","deg":2,"speed":0.4,"phase":0}],
+["+","abd1",{"a":[0.0,0.0,0.0],"c":[-0.00495,-0.0027,0.0],"b":[-0.0099,-0.0054,0.0],"r1":0.0045,"r2":0.00315},{"axis":"z","deg":3,"speed":0.4,"phase":-0.5}],
+["+","+",{"a":[0.0,0.0,0.0],"c":[-0.00315,-0.00225,0.0],"b":[-0.0063,-0.0045,0.0],"r1":0.00315,"r2":0.0018},{"axis":"z","deg":3,"speed":0.4,"phase":-1}],
+["fan","+",{"a":[0.0,0.0,0.0],"c":[-0.0045,-0.00315,0.0],"b":[-0.009,-0.0063,0.0],"r1":0.00108,"r2":0.00054},{"axis":"z","deg":5,"speed":0.4,"phase":-1.5}]
+]
+},
+{
+"parent":"body",
+"shape":"sphere",
+"size":{"r":0.0009},
+"color":"@body",
+"each":"id anim",
+"columns":{"pos":{"packed":"QV'~%Q.~K~75~7#&~7#&~7#&~5#&~9Q:lA#&H#:","row":3,"per":100000,"back":6}},
+"rows":[
+["antL",{"axis":"y","deg":8,"speed":0.5,"phase":0}],
+["legL0",{"axis":"y","deg":10,"speed":1.2,"phase":0}],
+["+",{"axis":"y","deg":10,"speed":1.2,"phase":3.141593}],
+["+",{"axis":"y","deg":10,"speed":1.2,"phase":0}],
+["+",{"axis":"y","deg":10,"speed":1.2,"phase":3.141593}],
+["+",{"axis":"y","deg":10,"speed":1.2,"phase":0}],
+["antR",{"axis":"y","deg":8,"speed":0.5,"phase":1.9}],
+["legR0",{"axis":"y","deg":10,"speed":1.2,"phase":3.141593}],
+["+",{"axis":"y","deg":10,"speed":1.2,"phase":0}],
+["+",{"axis":"y","deg":10,"speed":1.2,"phase":3.141593}],
+["+",{"axis":"y","deg":10,"speed":1.2,"phase":0}],
+["+",{"axis":"y","deg":10,"speed":1.2,"phase":3.141593}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.000405,"tris":[7000,2000]},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"pat":"mottle",
+"frame":{"o":[0.0,0.018,0.0],"u":[1,0,0],"v":[0,1,0],"r":0.0081},
+"wet":0.55,
+"each":"id bone",
+"columns":{
+"c":{"packed":"Q|&Qu%##~j'cs%##~'#,Q(H##~%#&Q&l)##Q&l)##Q(u(##Q&l%##Q&m%##","row":3,"per":100000,"back":1},
+"r":{"packed":"lU,Qf(QR'mi+~b'~_&&~3~3pW%~7~/,~;~/aX%Q(##jm%~+~'o*~/~'m%~'~'X*#&k'#&","row":3,"per":1000000,"back":1},
+"rot":{"packed":"##~t|'a['#&n-#&g,#&`N#&[T%#&h^/#&S|)#&Qa0#&s_-#&wp&#&u'","row":3,"per":1000,"back":0},
+"k":{"packed":"Q,#*l)#,","row":1,"per":100000,"back":0,"flat":1}
+},
+"rows":[["cara0"],["+"],["+"],["+"],["+"],["ring0","abd1"],["+",""],["+","+"],["+",""],["+","+"],["+",""]]
+},
+{
+"each":"id type color bone pts|4|1000000|0 mirror k= r c= rot= kc op wet aspect tris bones skin nrm pat frame",
+"columns":{
+"k":{"packed":"6##m%~%#2~%Z'GGv&c&~%Q&#0","row":1,"per":100000,"back":2,"flat":1},
+"c":{
+"packed":"~3Q`6##~o*Q<##Qc'^r9Z_&~k&_X&Y_&##y/Y+Q8xh%Z+##r8l-QLqi%m-##q;~/Q8pKQ0##o;~/Q8n+Q0Q[JcZ8cc%QpBbW'd_)~ZJ~_:~C~nCQX%~U+",
+"row":3,
+"per":1000000,
+"back":2
+},
+"rot":{"packed":"#&]p(#&cf)ey-##^p(fy-##bW*#,_E#,]R'#,zm*#,mt&fy-jz+zoD","row":3,"per":1000,"back":2}
+},
+"rows":[
+["edge0","ell","@band",null,null,null,0,[0.000315,0.007875,0.005265],0,0,0.000225,"paint"],
+["+","","","abd1",null,null,0,[0.000315,0.00765,0.005031],0,0,0.000225,""],
+["flap1","","@body","",null,true,0,[0.00324,0.00257,0.00081],0,0,null,null,0.55],
+["swimmeret1","horn","@leg","","~~'Zg2Q]%Q@~CYV&Q4~%~d%~h%~+~=",true,null,null,null,null,null,null,null,0.5],
+["edge2","ell","@band","",null,null,0,[0.000315,0.0072,0.00468],0,0,0.000225,"paint"],
+["flap2","","@body","",null,true,0,[0.00324,0.002419,0.00081],0,0,null,null,0.55],
+["swimmeret2","horn","@leg","","~Z.mT2Q]%Q@~Cl~%Q4~%~d%~d%~+~=",true,null,null,null,null,null,null,null,0.5],
+["edge3","ell","@band","+",null,null,0,[0.000315,0.006413,0.004212],0,0,0.000225,"paint"],
+["flap3","","@body","",null,true,0,[0.00324,0.002155,0.00081],0,0,null,null,0.55],
+["swimmeret3","horn","@leg","","~~3vp0Q]%Q@~Ctt%Q4~%~d%Q^%~+~=",true,null,null,null,null,null,null,null,0.5],
+["edge4","ell","@band","",null,null,0,[0.000315,0.005513,0.003627],0,0,0.000225,"paint"],
+["flap4","","@body","",null,true,0,[0.00324,0.001852,0.00081],0,0,null,null,0.55],
+["swimmeret4","horn","@leg","","~y8m_.Q]%Q@~Cmi%Q4~%~d%}T%~+~=",true,null,null,null,null,null,null,null,0.5],
+["edge5","ell","@band","+",null,null,0,[0.000315,0.004613,0.003042],0,0,0.000225,"paint"],
+["flap5","","@body","",null,true,0,[0.00324,0.00155,0.00081],0,0,null,null,0.55],
+["swimmeret5","horn","@leg","","~`=dk+Q]%Q@~Cb^%Q4~%~d%QM~+~=",true,null,null,null,null,null,null,null,0.5],
+["edge6","ell","@band","",null,null,0,[0.000315,0.003713,0.002457],0,0,0.000225,"paint"],
+["saddle","","@back",null,null,null,0,[0.0135,0.0027,0.0054],0,null,0.0018,""],
+["rostrum","horn","",null,"Qp>Qa9##QT%QV+QL##~-QV+QT%##~1QV+Q}%##~;",null,null,null,null,null,null,null,null,0.45],
+["rtooth0","","",null,"Q[:Q[:##Q8QT%Q]%##~+QLQ4##~/"],
+["+","","",null,"Qu=Q[:##Q8QT%Q]%##~+QLQ4##~/"],
+["+","","",null,"QaAQ[:##Q8QT%Q]%##~+QLQ4##~/"],
+["+","","",null,"QzDQ[:##Q8QT%Q]%##~+QLQ4##~/"],
+["+","","",null,"QfHQh:##Q8QT%Q]%##~+QLQ4##~/"],
+["+","","",null,"QQLQx:##Q8QT%Q]%##~+QLQ4##~/"],
+["stalk","tube","@body",null,"QuAQU8Qm%QFQS&Q<Qm%Q&",true,0],
+["eye","ell","@eye",null,null,true,0,[0.001485,0.001395,0.001395],0,null,null,null,0.9],
+["antenna","horn","@feeler","antL","QVCQr4Q`&Q>Qz,Q@QR'~)Qa1Qz(Qa)Y'Qu%Q[*QV+l%~U3Q[*QV+l%~o>Qp&Qf(c&~UC~j'Qu%Y'~o>~U+~K~+",true],
+["scale","ell","@body",null,null,true,0,[0.00495,0.00045,0.00153],0,0],
+["antennule0","horn","@feeler","antL","QVCQh6Q]%Q8Qz,Q}%Qe%u(Qk/Qk'Qu%Y3",true],
+["+","","","","QVCQh6Q]%Q8Qz,Qn(Qh&u(Qk/Q[*Qx&Y3",true],
+["+","","","","QVCQh6Q]%Q8Qz,Q,Qo'u(Qk/Qu%QQ(Y3",true],
+["mouth","ell","@leg",null,null,null,0,[0.00405,0.00162,0.00198],0],
+["femur0","tube","","legL0","Q[:Qz0QW&QFQa)~o&Qe)u*",true,0],
+["tibia0","","","","Qk?Q[.Qk+Z?QR'u|*##V*",true,0],
+["claw0","horn","@legtip","","QlBZ^'Qk+T9dJ_}%##t)m=y_%##^3",true],
+["pinch0","","","","QlBZ^'Qk+r6Qp&~|%~S%U)Qa%~g&Q4l1",true],
+["femur1","tube","@leg","+","Qu5Qz0QW&QFQQ(~t%Qe)u*",true,0],
+["tibia1","","","","Qu9QV/Qk+Z?Qi%~j+##V*",true,0],
+["claw1","horn","@legtip","","Q_;Qk'Qk+T9Z7~V&##t)v0~d%##^3",true],
+["pinch1","","","","Q_;Qk'Qk+r6Qp&~|%~S%U)Qa%~g&Q4l1",true],
+["femur2","tube","@leg","+","Qa1Qz0QW&Z?Qp&~KQe)d)",true,0],
+["tibia2","","","","QQ4QQ0Qk+u9##YX,##{(",true,0],
+["claw2","horn","@legtip","","QQ4vw'Qk+x4##p_&##m(##Uj%##Z0",true],
+["femur3","tube","@leg","+","Qz,Qz0QW&Z?#&Qe)d)",true,0],
+["tibia3","","","","Qz,Qz0Qk+u9cZ%ct,##{(",true,0],
+["claw3","horn","@legtip","","mp+mV(Qk+x4b3bg&##m(Z.Zo%##Z0",true],
+["femur4","tube","@leg","+","Qz(Qz0QW&Z?~o&QLQe)d)",true,0],
+["tibia4","","","","Q[&Qu1Qk+u9ud&lb-##{(",true,0],
+["claw4","horn","@legtip","","u,dd(Qk+x4qBQo&##m(g8bt%##Z0",true],
+["telson","membrane","@body",null,[[-0.03015,0.00756,0.00108],[-0.032578,0.005952,0.000945],[-0.037433,0.002733,0.000675],[-0.040141,0.00094,0.000405],[-0.040702,0.000568,0.000135],[-0.040702,0.000568,-0.000135],[-0.040141,0.00094,-0.000405],[-0.037433,0.002734,-0.000675],[-0.032578,0.005952,-0.000945],[-0.03015,0.00756,-0.00108]],null,null,0.000315,null,null,null,null,null,null,[9,0,1,8,9,1,7,8,1,3,4,5,3,5,6,3,6,7,2,3,7,1,2,7],["fan"],[0,0,0,0,0,0,0,0,0,0],{"packed":"RkZ%w`w%#Z%","row":3,"per":100000,"back":0}],
+["uropod","","@fan",null,[[-0.029969,0.007286,0.001081],[-0.031432,0.006248,0.00216],[-0.034355,0.004171,0.00432],[-0.037101,0.002233,0.005895],[-0.03967,0.000431,0.006885],[-0.041238,-0.00065,0.006772],[-0.041806,-0.00101,0.005557],[-0.041269,-0.000604,0.004253],[-0.039626,0.000568,0.002857],[-0.036966,0.002434,0.0018],[-0.033287,0.004994,0.00108],[-0.031448,0.006274,0.00072]],true,null,0.00027,null,null,null,null,null,null,[11,0,1,10,11,1,10,1,2,9,10,2,9,2,3,8,9,3,8,3,4,7,8,4,7,4,5,5,6,7],["fan"],[0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"}V]%l[v%~V&#e%","row":3,"per":100000,"back":0},"finrays",{"o":[-0.030709,0.00678,0.0009],"u":[-0.774067,-0.543397,0.324868],"v":[-0.278942,-0.167919,-0.945513],"r":0.014336}]
+]
+}
+]
+}
+}

@@ -1,0 +1,139 @@
+{
+ "kind":"parts",
+ "facet":false,
+ "flags":{"fly":{"alt":[0.8,4],"speed":[0.02,0.15],"hz":0.7}},
+ "colors":{
+"body":"#2c2628",
+"back":"#1e1a1c",
+"pale":"#352e30",
+"fin":"#4a3e40",
+"tail":"#4a3e40",
+"rod":"#4e4446",
+"lure":"#a8f0f4",
+"lureT":"#dcfcff",
+"tooth":"#dce4e0",
+"gill":"#120e10",
+"dark":"#0c090a"
+},
+ "_about":"THE HUMPBACK ANGLERFISH, the black seadevil, Melanocetus johnsonii (2027-01-01, code/tools/creaturegen/rework/living5/fishes.py): the hen, a black ball of 18 cm that is mostly MOUTH, of the lightless water below 1000 m. From her brow grows a ROD with a LURE in which bacteria make a cold blue light; what comes to look passes the glass-clear fangs, which fold inward only. The cock is three centimetres long, finds her by scent, and holds on with his teeth; in some of her kin he grows fast to her, shares her blood and never leaves again.",
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[0.09,0,0],"c":[0.0396,0,0],"b":[-0.0108,0,0],"r1":0.03489,"r2":0.02791},"pos":[0,0,0],"color":"@body"},
+{
+"color":"@body",
+"each":"id parent shape size pos anim",
+"rows":[
+["mid","body","tube",{"a":[0,0,0],"c":[-0.0126,0,0],"b":[-0.0252,0,0],"r1":0.02791,"r2":0.01744},[-0.0108,0,0],{"axis":"y","deg":2,"speed":0.7,"phase":0}],
+["stock","mid","",{"a":[0,0,0],"c":[-0.0108,0,0],"b":[-0.0216,0,0],"r1":0.01744,"r2":0.01047},[-0.0252,0,0],{"axis":"y","deg":7,"speed":0.7,"phase":-0.9}],
+["tail","stock","tri",{"a":[0,0,0],"b":[-0.0324,0.03489,0],"c":[-0.0324,-0.03489,0],"r":0.00349},[-0.0216,0,0],{"axis":"y","deg":12,"speed":0.7,"phase":-1.8}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.00166,"tris":[6000,1800]},
+"shade":{"back":"@back","belly":"@pale","k":0.0144,"at":0.0018,"mode":"mix","tol":0.3},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"pat":"mottle",
+"frame":{"o":[0,0,0],"u":[1,0,0],"v":[0,1,0],"r":0.0108},
+"each":"id bone",
+"columns":{
+"c":{"packed":"QY,~?##~h-}I#&9#&}(#&~%#&g&#&5#&6#&%#&,#&H#&&##","row":3,"per":100000,"back":1},
+"r":{"packed":"Q]%QX%Q]%U0`<U0}PZR%}Pf3X6f3}*~+}*k*p+k*X*}*X*d)v1s0i5T,~)##o&W%r5h.s-ig%>N","row":3,"per":100000,"back":1},
+"k":{"packed":"Y6T+W5b)g&_&V&g(T&5e'2","row":1,"per":100000,"back":1,"flat":1}
+},
+"rows":[["trunk0"],["+"],["+"],["+"],["+"],["+"],["+"],["+","mid"],["+",""],["+","stock"],["+",""],["+","tail"]]
+},
+{
+"type":"ell",
+"each":"id c r k color rot op",
+"rows":[
+["jaw",[0.0756,-0.018,0],[0.0144,0.018,0.0216],0.0054,"@body",[0,0,30]],
+["maw",[0.0882,-0.0036,0],[0.018,0.00936,0.0234],0.0018,"@dark",[0,0,38],"sub"]
+]
+},
+{
+"type":"horn",
+"color":"@tooth",
+"mirror":true,
+"sides":6,
+"each":"id pts|4|100000|0",
+"rows":[
+["fangU0","kT,QP{1d(v4~K4Q%u(~K3b'"],
+["fangL0","}o,~d%^0d(X3QLBQ%l1QX%-b'"],
+["fangU1","k~+dFwOd(j4cBT%Q%i(Y?S%b'"],
+["fangL1","qk,uX%lJd(z2vHU&Q%d1dFAb'"],
+["fangU2","ov+v<gj%d(W4u8o%Q%V(~Kn%b'"],
+["fangL2","cc,lMVb%d(`2mEa'Q%W1QHU%b'"],
+["fangU3","pk+Z3`}%d(i3Y/U&Q%h'Y?T&b'"],
+["fangL3","uV,cBqr%d(i1dB^(Q%s0d6d%b'"]
+]
+},
+{
+"each":"id type color pts|4|100000|0 sides c r k",
+"rows":[
+["rod","horn","@rod","QS*QV'##m-QDQy%##Y'Qm%Q]%##l%Qu%~3##GQ<~K##G"],
+["lure","ell","@lure",null,null,[0.10854,0.04644,0],[0.00468,0.0054,0.00468],0.00072],
+["lureTip","","@lureT",null,null,[0.11016,0.04248,0],[0.00216,0.00288,0.00216],0.00072],
+["lash0","horn","","Qx.Q^(l-Z'Q,~?c2Y%~'~?~/~%",5],
+["+","","","Qx.Q^(##Z'Q,~?##Y%~'~?##~%",5],
+["+","","","Qx.Q^(m-Z'Q,~?d2Y%~'~?Q0~%",5]
+]
+},
+{
+"type":"membrane",
+"tris":[2,3,4,2,4,5,1,2,5,1,5,6,1,6,7,1,7,8,0,1,8,0,8,9],
+"bones":["mid","stock"],
+"r":0.0002,
+"color":"@fin",
+"pat":"finrays",
+"each":"id pts|3|100000|0 skin nrm frame",
+"rows":[
+["dorsal","~Q'Zv%##~)q1##~/e?##~3r0##~7z%##~5r1##~3l=##~)Q;##Q(g8##Q&].##",[0,0,0,1,1,1,1,1,1,1],{"packed":"#&fP#X%","row":3,"per":1000,"back":0},{"o":[-0.0405,0.01363,0],"u":[0.13313,0.9911,0],"v":[-0.9911,0.13313,0],"r":0.0169}],
+["anal","~Y'iu%##~)p/##~/b;##~1p/##~3#&~3V1##~3Y>##~)Z9##Q(^4##Q&W,##",[0,0,1,1,1,1,1,1,1,1],{"packed":"#&eP#X%","row":3,"per":1000,"back":0},{"o":[-0.0414,-0.01383,0],"u":[0.12067,-0.99269,0],"v":[-0.99269,-0.12067,0],"r":0.01492}]
+]
+},
+{
+"type":"membrane",
+"r":0.0002,
+"pat":"finrays",
+"each":"id pts|3|100000|1 tris bones skin nrm color frame mirror",
+"rows":[
+["pectoral","h.X4as&m2i7xg&T(a'g/X,{,r)Z,w,p)~2e%s4~2g%u4^(X)y'`(V)y'}*Q%X+",[4,5,6,3,4,6,3,6,7,2,3,7,1,2,7,9,0,1,9,1,7,7,8,9],["body"],[0,0,0,0,0,0,0,0,0,0],{"packed":"tSX%{sn%jSL#X%","row":3,"per":100000,"back":0},"@fin",{"o":[-0.00071,-0.00603,0.02732],"u":[-0.63684,-0.03114,0.77037],"v":[-0.56265,-0.66436,-0.49198],"r":0.01745},true],
+["caudal","~`)TG##Q~(v;##~3Z/##~'Y'##~'['##Q4~9##Q4~9##Q(#&Q(#2Q(#&Q(#&Q4Q:##Q4Q:##~']'##~'Z'##~3Y/##",[4,5,6,3,4,6,11,12,13,11,13,14,3,6,7,10,11,14,2,3,7,10,14,15,2,7,8,1,2,8,9,10,15,9,15,16,17,0,1,17,1,8,8,9,16,8,16,17],["tail"],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"#&fP#[&","row":3,"per":1000,"back":0},"@tail",{"o":[-0.054,0,0],"u":[-0.83378,0.5521,0],"v":[-0.5521,-0.83378,0],"r":0.03994}]
+]
+},
+{
+"type":"ell",
+"k":0.00108,
+"color":"@back",
+"mirror":true,
+"each":"id bone",
+"columns":{
+"c":{
+"packed":"q^)x]'sMcS,Qh%w(ad)gQ&ym&X>~U&V:^n%xf%|*rZ)Zs&UZ&uT)xp'Y[&nx'{Olv%p]'^r&o*Tp%T}'zU&zX&y<sD[[*^e'a(rOhJz;e)Z,`,~U)_;yg%Tu%ga%gCzt&T:Ym%t^(i2j.",
+"row":3,
+"per":100000,
+"back":0
+},
+"r":{"packed":"p*p*p*]']']'???u,u,u,;;;---111b%b%b%y%y%y%&&&PPPk&k&k&R)R)R)R&R&R&d&d&d&v'v'v'`%`%`%HHH","row":3,"per":100000,"back":3}
+},
+"rows":[["wart0"],["+","mid"],["+"],["+"],["+"],["+"],["+"],["+","mid"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+","mid"],["+"],["+"]]
+}
+],
+"eyes":{
+"at":[0.0666,0.0234,0.01358],
+"from":[0.0648,0.02304,0],
+"r":0.00153,
+"color":"#0a0a08",
+"iris":"#6a8a90",
+"pupil":"round",
+"lid":"@body",
+"sink":0.35,
+"bone":"body"
+}
+},
+ "name":"deep-sea-anglerfish"
+}

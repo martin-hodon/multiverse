@@ -54,7 +54,7 @@ export function statuePose(st) {
 
 // one statue's figure: the person, carved, built standing or seated as its pose is
 export function statueDef(st) {
-  const m = STONES[st.stone] ?? STONES.marble;
+  const m = STONES[st.stone] ?? (STATUARY.paint[st.stone]?.all ? STONES.painted : STONES.marble);   // (a stone of one colour: its `paint` alone)
   const height = 1.78 * (st.scale ?? 1);
   const pose = statuePose(st);
   // (its colours, where its stone has them -- statuary.json `paint`: a painted figure's flesh, a gold-and-ivory one's)

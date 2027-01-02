@@ -65,10 +65,10 @@ def arch_curve(kind, span, rise=None, n=16, **kw):
     elif kind == "pointed":
         # two arcs of radius R about centres on the springing line, (R - a) in from each springing, meeting at the crown
         R = (rise * rise + a * a) / (2 * a)
-        tmax = math.acos((R - a) / R)                 # the crown's angle seen from the left centre
+        tmax = math.acos((R - a) / R)                 # how far the arc turns from its springing to the crown
         h = max(2, n // 2)
         for k in range(h + 1):
-            t = PI - (PI - tmax) * k / h
+            t = PI - tmax * k / h
             out.append((-a + R + R * math.cos(t), R * math.sin(t)))
         out[-1] = (0.0, out[-1][1])
         for k in range(h - 1, -1, -1):
@@ -244,12 +244,13 @@ class Bridge:
 
     def view(self, **v): self.views.update(v)
 
-    def write(self, extra_rules=()):
+    def write(self, extra_rules=(), category="Bridges", by="bridge_assets.py", **more):
+        """the definition, its finish and both in the index; `more`: further members of the definition (a `site`)"""
         D = self.D
         if self.ground_first: D.first(self.ground_first)
         path = f"assets/architecture/{self.name}.json"
         params = {"detail": 4}
-        extra = {"era": self.era, "region": self.region}
+        extra = {"era": self.era, "region": self.region, **more}
         if self.facts: extra["facts"] = self.facts
         D.write(path, name=self.title, about=self.about, params=params, **extra)
         # the finish: one rule a material, the parts that are it
@@ -265,11 +266,11 @@ class Bridge:
         rules.append({"surface": "floor", **self.mats["paving"]})
         rules.append({**self.mats["stone"]})
         fin = {"name": self.title, "building": f"architecture/{self.name}",
-               "_about": f"{self.title} (code/tools/archgen/bridge_assets.py, on code/tools/archgen/bridges.py): each part's material as the generator named it.",
+               "_about": f"{self.title} (code/tools/archgen/{by}, on code/tools/archgen/bridges.py): each part's material as the generator named it.",
                "stone": {"color": self.stone_color, "accent": self.stone_color, "pat": "ashlar"}, "rules": rules}
         fname = self.name.split("/")[-1]                 # (the viewer and the game find a building's finish by its last name)
         write_json(f"assets/finishes/{fname}.json", fin)
-        added = index_add(("Bridges", f"architecture/{self.name}"), ("Finishes", f"finishes/{fname}"))
+        added = index_add((category, f"architecture/{self.name}"), ("Finishes", f"finishes/{fname}"))
         if VIEWS_FILE:                                   # (the views for a render script)
             allv = json.load(open(VIEWS_FILE)) if os.path.exists(VIEWS_FILE) else {}
             allv[self.name] = self.views
@@ -302,7 +303,8 @@ def ensure_setup():
                 add = "".join(f',\n  "{k}": [{", ".join(json.dumps(c) for c in v)}]' for k, v in new)
                 txt = body + add + "\n " + txt[end:]
                 json.loads(txt)
-                open(pp, "w").write(txt)
+                with open(pp + ".new", "w") as f: f.write(txt)
+                os.replace(pp + ".new", pp)                               # (never half written: others read it meanwhile)
         finally:
             fcntl.flock(lock, fcntl.LOCK_UN)
 
@@ -614,6 +616,8 @@ def masonry(B, name, x0, spans, piers, spring, kinds, rises, width, deck_y, foun
                 cop = [(x, dy(x) + parapet - .04) for x in xs] + [(x, dy(x) + parapet + .15) for x in xs[::-1]]
                 B.add(name + " coping", screen(cop, parapet_t + .02, [at1(0, 0, width / 2 + .01), at1(0, 0, -width / 2 + parapet_t + .01)]), mat)
         else:
+            kerb = [(x, dy(x) - deck_t) for x in xs] + [(x, dy(x) + .02) for x in xs[::-1]]
+            B.add(name + " kerbs", screen(kerb, parapet_t, [at1(0, 0, width / 2), at1(0, 0, -width / 2 + parapet_t)]), mat, "the kerbs the railings stand on")
             railing(B, name + " railing", x0, x1, 0, [width / 2 - parapet_t / 2, -width / 2 + parapet_t / 2], parapet_kind, parapet, yfn=dy)
     return sp, pm, x1, crowns
 
@@ -824,7 +828,7 @@ def i_girders(B, name, x0, x1, y_top, depth, zs, mat="steel", flange=.6, web=.04
 def abutment(B, name, x, side, y_top, width, g=None, depth=8.0, mat="stone", wings=True, about=None):
     """an abutment at the bridge's end x (side -1: the left end, its mass toward -x), its top at y_top (under the deck),
     founded 1.5 m into the bank"""
-    y0 = (foot(g, x + side * depth / 2, depth / 2) if g else -2.0)
+    y0 = min(foot(g, x + side * depth / 2, depth / 2) if g else -2.0, y_top - 2.5)      # (the bank may already be over the deck's underside)
     B.add(name, box(depth, width + 2.0, y_top - y0 + .05, [at1(x + side * depth / 2, y0, 0)]), mat, about)
 
 
@@ -966,24 +970,27 @@ def cable_path(spans):
 def suspension(B, name, towers, tower_top, sag, deck_y, cz, anchors, side_sag=None, hanger=15.0, cable_r=.45, deck_w=None, stays=None,
                mat="steel", cable_mat="cable", hanger_mat=None, chain=False, chains=1, chain_gap=1.6, hang_side=True, about=None, band=True,
                saddle=(6.0, 3.0, 2.5), anchor_y=None, deck_depth=1.0, hanger_w=.12, saddle_mat=None, side_hangers=None, hang_to=None, stays_to=None, min_hanger=.5):
-    """THE CABLES AND HANGERS of a suspension bridge: `towers` [x_left, x_right] (the saddles at `tower_top`), the main
-    span sagging `sag` below them; each cable over its saddle down the side span to its anchorage at `anchors`
+    """THE CABLES AND HANGERS of a suspension bridge: `towers` [x, x, ...] (the saddles at `tower_top`, one height or one a
+    tower), each main span sagging `sag` below the line between its saddles; each cable over its saddle down the side span to its anchorage at `anchors`
     [(x, y), (x, y)] (sagging `side_sag`); a cable in each plane of `cz` [z, ...] (`chains` of them stacked `chain_gap`
     apart: the Chain Bridge's two chains a side); hangers every `hanger` m from the cable down into the deck (top at
-    deck_y) where it hangs (side spans too if `hang_side`); `stays` (dict every, reach: Brooklyn's diagonal stays from the
+    deck_y) where it hangs (side spans too if `hang_side`, one answer or (left, right)); `stays` (dict every, reach: Brooklyn's diagonal stays from the
     saddles); saddle housings on the towers' tops (the cables' tops set in them). The cable's lowest point must be
     `min_hanger` over the deck (ValueError). Returns cable_y(x)."""
-    xl, xr = towers
+    xl, xr = towers[0], towers[-1]
+    tops = list(tower_top) if isinstance(tower_top, (list, tuple)) else [tower_top] * len(towers)
+    hung = hang_side if isinstance(hang_side, tuple) else (hang_side, hang_side)
     (axl, ayl), (axr, ayr) = anchors
-    low = tower_top - sag - (chains - 1) * chain_gap
+    if min(tops) <= deck_y: raise ValueError(f"{name}: the saddles ({min(tops)}) under the deck ({deck_y})")
+    ss = side_sag if side_sag is not None else (tops[0] - (ayl + ayr) / 2) * .08
+    at = list(zip(towers, tops))
+    spans = [(axl, ayl, *at[0], ss)] + [(*p, *q, sag) for p, q in zip(at, at[1:])] + [(*at[-1], axr, ayr, ss)]
+    low = min(cable_y(x0 + (x1 - x0) * k / 20, x0, y0, x1, y1, d) for x0, y0, x1, y1, d in spans[1:-1] for k in range(21)) - (chains - 1) * chain_gap
     if low - deck_y < min_hanger:
         raise ValueError(f"{name}: the cable's lowest point {low:.1f} is not {min_hanger} m over the deck at {deck_y} (sag {sag} from {tower_top})")
-    if tower_top <= deck_y: raise ValueError(f"{name}: the saddles ({tower_top}) under the deck ({deck_y})")
-    ss = side_sag if side_sag is not None else (tower_top - (ayl + ayr) / 2) * .08
-    nmain = max(24, int((xr - xl) / 12)); nside = max(10, int((xl - axl) / 12))
-    path = cable_path([(axl, ayl, xl, tower_top, ss, nside), (xl, tower_top, xr, tower_top, sag, nmain), (xr, tower_top, axr, ayr, ss, nside)])
-    cy = lambda x: (cable_y(x, xl, tower_top, xr, tower_top, sag) if xl <= x <= xr else
-                    cable_y(x, axl, ayl, xl, tower_top, ss) if x < xl else cable_y(x, xr, tower_top, axr, ayr, ss))
+    ends = (spans[0], spans[-1])
+    path = cable_path([(*c, max(10, int((xl - axl) / 12)) if c in ends else max(24, int((c[2] - c[0]) / 12))) for c in spans])
+    cy = lambda x: cable_y(x, *next((c for c in spans if x <= c[2]), spans[-1]))
     planes = [(z, k) for z in cz for k in range(chains)]
     for j, (z, k) in enumerate(planes):
         dyk = -k * chain_gap
@@ -991,17 +998,19 @@ def suspension(B, name, towers, tower_top, sag, deck_y, cz, anchors, side_sag=No
               ("the MAIN CABLES over the saddles, down the side spans into the anchorages" if not chain else "the CHAINS of wrought-iron eyebars") if j == 0 else None, chain=chain)
     # the saddles: housings on the towers' tops round the cables (their tops inside)
     sw, sd, sh = saddle
-    B.add(f"{name} saddles", box(sw, sd, sh, [at1(x, tower_top - sh / 2 - (chains - 1) * chain_gap - .2, z) for x in towers for z in cz]), saddle_mat or mat,
+    B.add(f"{name} saddles", box(sw, sd, sh, [at1(x, t - sh / 2 - (chains - 1) * chain_gap - .2, z) for x, t in at for z in cz]), saddle_mat or mat,
           "the cable saddles on the towers' tops")
     # hangers
     hl, bands = [], []
     lo = deck_y - .3 if hang_to is None else hang_to     # (the hangers' feet: in the deck, or in a stiffening truss's top chord)
     xs = []
-    x = xl + hanger
-    while x < xr - hanger * .5: xs.append(x); x += hanger
-    if hang_side:
+    for xa, xb in zip(towers, towers[1:]):
+        x = xa + hanger
+        while x < xb - hanger * .5: xs.append(x); x += hanger
+    if hung[0]:
         x = xl - hanger
         while x > axl + hanger * .8: xs.append(x); x -= hanger
+    if hung[1]:
         x = xr + hanger
         while x < axr - hanger * .8: xs.append(x); x += hanger
     if side_hangers is not None: xs = [x for x in xs if xl <= x <= xr or side_hangers(x)]
@@ -1016,11 +1025,11 @@ def suspension(B, name, towers, tower_top, sag, deck_y, cz, anchors, side_sag=No
         if band and not chain: B.add(f"{name} bands", box(cable_r * 2.4, cable_r * 2.3, cable_r * 1.9, bands), cable_mat)
     if stays:
         st = []
-        for x0 in towers:
+        for x0, top0 in at:
             for sgn in (-1, 1):
                 for i in range(1, stays["n"] + 1):
                     xd = x0 + sgn * i * stays["every"]
-                    for z in cz: st.append([x0, tower_top - 1.5, z, xd, stays_to if stays_to is not None else lo, z])
+                    for z in cz: st.append([x0, top0 - 1.5, z, xd, stays_to if stays_to is not None else lo, z])
         B.add(f"{name} stays", bars(st, stays.get("w", .1)), cable_mat, "the diagonal STAYS, from the towers' tops down to the deck, fanning out")
     return cy
 
@@ -1029,7 +1038,7 @@ def anchorage(B, name, x, side, y_top, width, length, g=None, mat="concrete", ab
     """an anchorage block whose front face is 4 m before x (the cables' ends), its mass reaching `length` back (toward
     `side`), its top at y_top (the deck may run over it); `housings` (zs, h, w, l): a housing on its top round each
     cable's end, h tall"""
-    yb = y0 if y0 is not None else (foot(g, x + side * length / 2, length / 2) if g else -2.0)
+    yb = y0 if y0 is not None else min(foot(g, x + side * length / 2, length / 2) if g else -2.0, y_top - 2.5)      # (as an abutment's)
     B.add(name, prism([(-length / 2, -width / 2), (length / 2, -width / 2), (length / 2, width / 2), (-length / 2, width / 2)], y_top - yb,
                       [at1(x + side * (length / 2 - 4.0), yb, 0)], batter={"out": r4(batter)}, flatRoof=True), mat, about)
     if housings:
@@ -1037,34 +1046,73 @@ def anchorage(B, name, x, side, y_top, width, length, g=None, mat="concrete", ab
         B.add(name + " housings", box(l, w, h + .05, [at1(x + side * (l / 2 - 3.0), y_top - .05, z) for z in zs]), mat)
 
 
-def portal_tower(B, name, x, y0, y1, zs, leg=(8.0, 6.0), top_leg=None, struts=(), mat="steel", about=None, xbrace=None, flutes=False, cap=None):
+def portal_tower(B, name, x, y0, y1, zs, leg=(8.0, 6.0), top_leg=None, struts=(), mat="steel", about=None, xbrace=None, flutes=False, cap=None, splay=0.0, fork=None):
     """a tower of two legs (at each z of `zs`) from y0 to y1, `leg` (along, across) at the foot tapering to `top_leg`,
-    portal struts between the legs [(y_from, y_to), ...] and X-bracing between them [(y_from, y_to), ...]"""
+    portal struts between the legs [(y_from, y_to), ...] and X-bracing between them [(y_from, y_to), ...]; `splay`: the feet so much further
+    out; `fork` (dx, y): each leg parted along the bridge into two, dx either side at the foot, one from y up (an
+    inverted Y seen from the river: the middle tower of three)"""
     tl = top_leg or leg
+    za, zb = min(zs), max(zs); mid = (za + zb) / 2
+    zat = lambda z, y: z + (splay * (y1 - y) / (y1 - y0) * (1 if z > mid else -1) if splay else 0)
     for j, z in enumerate(zs):
-        B.add(f"{name} leg {j + 1}", leg_loft([(y0, x, z, leg[0] / 2, leg[1] / 2), (y1, x, z, tl[0] / 2, tl[1] / 2)]), mat, about if j == 0 else None)
-    za, zb = min(zs), max(zs)
+        say = about if j == 0 else None
+        if fork:
+            dx, yj = fork; f = (yj - y0) / (y1 - y0); a, b = ((leg[i] + (tl[i] - leg[i]) * f) / 2 for i in (0, 1))
+            for s, nm in ((-1, "a"), (1, "b")):
+                B.add(f"{name} leg {j + 1} {nm}", leg_loft([(y0, x + s * dx, zat(z, y0), leg[0] / 2, leg[1] / 2), (yj, x + s * a * .5, zat(z, yj), a * .75, b)]), mat, say if s < 0 else None)
+            B.add(f"{name} leg {j + 1}", leg_loft([(yj - 4.0, x, zat(z, yj - 4.0), a * 1.25, b), (y1, x, z, tl[0] / 2, tl[1] / 2)]), mat)
+        else: B.add(f"{name} leg {j + 1}", leg_loft([(y0, x, zat(z, y0), leg[0] / 2, leg[1] / 2), (y1, x, z, tl[0] / 2, tl[1] / 2)]), mat, say)
     for k, (ya, yb) in enumerate(struts):
         f = (ya - y0) / (y1 - y0); w = leg[0] + (tl[0] - leg[0]) * f
-        B.add(f"{name} strut {k + 1}", box(w * .8, zb - za, yb - ya, [at1(x, ya, (za + zb) / 2)]), mat)
+        if fork and ya < fork[1]: w += 2.4 * fork[0] * (fork[1] - ya) / (fork[1] - y0)      # (between parted legs: as wide as they stand)
+        B.add(f"{name} strut {k + 1}", box(w * .8, zat(zb, yb) - zat(za, yb), yb - ya, [at1(x, ya, mid)]), mat)
     if xbrace:
         L = []
-        for ya, yb in xbrace: L += [[x, ya, za, x, yb, zb], [x, ya, zb, x, yb, za]]
+        for ya, yb in xbrace: L += [[x, ya, zat(za, ya), x, yb, zat(zb, yb)], [x, ya, zat(zb, ya), x, yb, zat(za, yb)]]
         B.add(f"{name} bracing", bars(L, 1.2), mat)
     if cap: B.add(f"{name} caps", box(cap[0], cap[1], cap[2], [at1(x, y1, z) for z in zs]), mat)
 
 
 # ================================================================ CABLE-STAYED
-def pylon(B, name, x, y0, y_deck, top, kind="H", zl=12.0, leg=(5.0, 4.0), top_leg=(3.0, 2.5), mat="concrete", about=None):
+PYLONS = {   # the legs' way across, [(height, z), ...]: height -1 at the foot, 0 at the deck, 1 at the top, z as a share of zl; `mast`: one shaft from there up; `beams` at these heights
+    "Y":  {"legs": [(-1, .72), (0, 1), (.5, 0)], "mast": .5},        # (an inverted Y drawn in again under the deck)
+    "A2": {"legs": [(-1, .78), (0, 1), (1, .1)], "beams": [.62]},    # (an A standing on a narrower foot, its legs tied high up)
+    "H2": {"legs": [(-1, .8), (0, 1), (.5, .62), (1, .6)], "beams": [.5]},   # (an H whose legs lean in up to the cross beam and stand upright over it)
+    "V":  {"legs": [(-1, .97), (0, 1), (1, 1.4)], "beams": []},      # (two masts leaning apart, nothing between them)
+}
+
+
+def shaped_pylon(B, name, x, y0, y_deck, top, shape, zl, leg, top_leg, mat, about, under=1.0, spread=.4):
+    """a pylon of the outline `shape` (PYLONS); `under`: how far under the road the deck's cross beam lies; the stays
+    spread over this share of its height"""
+    at_ = lambda h: y_deck + h * (top - y_deck if h > 0 else y_deck - y0)
+    mast = shape.get("mast"); last = mast or 1
+    size = lambda h, i: (leg[i] + (top_leg[i] - leg[i]) * (at_(h) - y0) / (top - y0)) / 2
+    L = [(at_(h), max(z * zl, size(h, 1) * .9)) for h, z in shape["legs"]]
+    for s in (-1, 1):
+        B.add(f"{name} leg {'a' if s < 0 else 'b'}", leg_loft([(y, x, s * z, size(h, 0), size(h, 1)) for (y, z), (h, _) in zip(L, shape["legs"])]), mat, about if s < 0 else None)
+    if mast: B.add(f"{name} mast", leg_loft([(at_(mast) - 8.0, x, 0, size(mast, 0) * 1.05, size(mast, 1) * 2.0), (top, x, 0, top_leg[0] / 2, top_leg[1] / 2)]), mat)
+    for k, y in enumerate([y_deck - under - 4.0] + [at_(h) for h in shape.get("beams", [])]):
+        B.add(f"{name} beam {k + 1}", box(leg[0] * .8, 2 * interp(L, y), 4.0, [at1(x, y, 0)]), mat)
+    def anchor(t, s):
+        y = top - 4.0 - (1 - t) * (top - y_deck) * spread
+        return (x, y, s * (interp(L, y) if y < at_(last) - 8.0 or not mast else .4))
+    return anchor
+
+
+def pylon(B, name, x, y0, y_deck, top, kind="H", zl=12.0, leg=(5.0, 4.0), top_leg=(3.0, 2.5), mat="concrete", about=None, under=1.0):
     """a cable-stayed bridge's pylon at x from y0 (its foot) to `top`, the deck passing at y_deck: kind H (two upright
     legs at +-zl, cross beams under the deck and at the top), A (legs meeting at the top), invY (an A to a little over
     the deck, one mast above), diamond (out below the deck, in above it and meeting at the top), single (one mast on
     the middle line). Returns the stays' anchorage line
-    f(t) -> (x, y, z) for z sign s (t 0 low, 1 high) as a function anchor(t, s)."""
+    f(t) -> (x, y, z) for z sign s (t 0 low, 1 high) as a function anchor(t, s). Or one of PYLONS, or an outline of its
+    own in that form."""
+    if isinstance(kind, dict) or kind in PYLONS:
+        return shaped_pylon(B, name, x, y0, y_deck, top, kind if isinstance(kind, dict) else PYLONS[kind], zl, leg, top_leg, mat, about, under)
     if kind == "H":
         for s in (-1, 1):
             B.add(f"{name} leg {'a' if s < 0 else 'b'}", leg_loft([(y0, x, s * zl, leg[0] / 2, leg[1] / 2), (top, x, s * zl, top_leg[0] / 2, top_leg[1] / 2)]), mat, about if s < 0 else None)
-        B.add(f"{name} deck beam", box(leg[0] * .9, 2 * zl, 4.0, [at1(x, y_deck - 5.0, 0)]), mat)
+        B.add(f"{name} deck beam", box(leg[0] * .9, 2 * zl, 4.0, [at1(x, y_deck - 4.0 - under, 0)]), mat)
         B.add(f"{name} top beam", box(top_leg[0] * .9, 2 * zl, 4.0, [at1(x, top - 12.0, 0)]), mat)
         return lambda t, s: (x, top - 10.0 - (1 - t) * (top - y_deck) * .35, s * zl)
     if kind in ("A", "invY"):
@@ -1072,7 +1120,7 @@ def pylon(B, name, x, y0, y_deck, top, kind="H", zl=12.0, leg=(5.0, 4.0), top_le
         for s in (-1, 1):
             B.add(f"{name} leg {'a' if s < 0 else 'b'}", leg_loft([(y0, x, s * zl, leg[0] / 2, leg[1] / 2), (y_deck, x, s * zl * .9, leg[0] / 2 * .9, leg[1] / 2 * .9),
                                                                     (apex, x, s * top_leg[1] / 2, top_leg[0] / 2, top_leg[1] / 2)]), mat, about if s < 0 else None)
-        B.add(f"{name} deck beam", box(leg[0] * .9, 2 * zl, 4.0, [at1(x, y_deck - 5.0, 0)]), mat)
+        B.add(f"{name} deck beam", box(leg[0] * .9, 2 * zl, 4.0, [at1(x, y_deck - 4.0 - under, 0)]), mat)
         if kind == "invY":
             B.add(f"{name} mast", leg_loft([(apex - 6.0, x, 0, top_leg[0] / 2 * 1.1, top_leg[1] * 1.1), (top, x, 0, top_leg[0] / 2, top_leg[1] / 2)]), mat)
             return lambda t, s: (x, top - 4.0 - (1 - t) * (top - apex) * .5, s * .4)
@@ -1223,17 +1271,17 @@ def _clear(name, under, clearance):
     if clearance is not None: _need(under >= clearance, f"{name}: the underside at {under:.1f} m leaves less than the {clearance} m clearance asked")
 
 
-def stayed_deck(B, name, x0, x1, yfn, top_w, depth, bottom_w=None, mat="steel", walls=0.0, about=None):
+def stayed_deck(B, name, x0, x1, yfn, top_w, depth, bottom_w=None, mat="steel", walls=0.0, about=None, zc=0.0):
     """a cable-stayed bridge's deck: a trapezoidal steel box (top `top_w`, bottom `bottom_w`, `depth` deep) swept along
-    x on the deck's line yfn(x) (its top), the road on it walked edge to edge; wind screens `walls` m tall along its edges"""
+    x on the deck's line yfn(x) (its top), the road on it walked edge to edge; wind screens `walls` m tall along its edges; `zc`: its middle line (one of two)"""
     bw = bottom_w or top_w * .45
     prof = [[-top_w / 2, -.25], [top_w / 2, -.25], [top_w / 2 - .6, -depth * .45], [bw / 2, -depth], [-bw / 2, -depth], [-top_w / 2 + .6, -depth * .45]]
     n = max(2, int((x1 - x0) / 60))
-    path = [[x0 + (x1 - x0) * i / n, yfn(x0 + (x1 - x0) * i / n), 0] for i in range(n + 1)]
+    path = [[x0 + (x1 - x0) * i / n, yfn(x0 + (x1 - x0) * i / n), zc] for i in range(n + 1)]
     B.add(name + " box", sweep(path, prof, step=60.0), mat, about)
     B.add(name, sweep(path, [[-top_w / 2, -.3], [top_w / 2, -.3], [top_w / 2, 0], [-top_w / 2, 0]], step=60.0, walked=True), "road")
     if walls:
-        B.add(name + " screens", {"type": "sweep", "paths": [[[p[0], p[1], s * (top_w / 2 - .25)] for p in path] for s in (-1, 1)],
+        B.add(name + " screens", {"type": "sweep", "paths": [[[p[0], p[1], zc + s * (top_w / 2 - .25)] for p in path] for s in (-1, 1)],
                                   "profile": [[-.04, 0], [.04, 0], [.04, walls], [-.04, walls]], "step": 60.0}, "glass", "the wind screens along the deck's edges")
 
 

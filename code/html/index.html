@@ -154,7 +154,7 @@ import { createStray } from "../js/country/stray.js";
 import { walker, bodyOf, ridden } from "../js/play/body.js";   // (the body you are in: yours, or a creature's)
 import { createGuests } from "../js/play/guests.js";   // (a beast called up beside you)
 import { createBeasts } from "../js/play/beasts.js";   // (the panel: 2)
-import { createChase } from "../js/play/chase.js";   // (seen from behind: C)
+import { createChase } from "../js/play/chase.js";   // (seen from behind: 3)
 import { createErrands } from "../js/play/errands.js";   // (what the towns' people ask of a traveller)
 import { createAtlas } from "../js/play/atlas.js";
 import { createWayfarers } from "../js/country/wayfarers.js";   // (who is on its roads)
@@ -174,6 +174,7 @@ import { seaWaterNodes } from "../js/land/seawater.js";
 import { GEOLOGY, CLIMATES } from "../js/land/landscape/presets.js";
 import { animateSpecies } from "../js/engine/anim.js";
 import { seedFinishes, BUILDINGS, LANDMARKS, LANDMARK_NAMES, LANDMARK_HOLDS, LAND, DRESS, PATTERN_LIBRARY, finishesAhead, buildBuilding,  placedMaterial, waterWheelParams, archBuilding, archAssembly, woodMaterial, paintGeometry, barge as bargeDef, SNOW, doorPanel, windowPane, itemGroup, itemInstanced, itemObject, itemJointed } from "../js/arch/architecture.js";
+import { monumentRow } from "../js/town/row.js";
 import { planTown, townStyle, townFinishes, doorNormal, farmKin } from "../js/town/town.js";
 import { makeCart, wheelParams, FLEET, LOAD_VARIANTS, CART_SIZES } from "../js/town/carts.js";
 import { MUSHROOMS } from "../js/plants/flora.js";
@@ -293,7 +294,7 @@ import { loadPregen, RECORD_WORLD, flushWorld, cachedSeeds, PREGEN } from "../js
 import { lazyPregenTiles } from "../js/pregen/pregen_tiles.js";
 import { loadCore, fastField } from "../js/engine/wasmcore.js";   // (mvcore.wasm: the tiles' PNGs and sculpt.js's field in WebAssembly; ?wasm=0 the JS)
 import { useFastField } from "../js/creatures/sculpt.js";
-import { faunaCast } from "../js/creatures/fauna.js";
+import { countryCompanies, faunaCast } from "../js/creatures/fauna.js";
 import CONFIG from "../js/base/config.json" with { type: "json" };
 import { LIGHT, litMaterial } from "../js/engine/light.js";   // the settings file: rendering and its costs (edit it, reload; dist: rebuild)
 
@@ -434,12 +435,7 @@ if (await loadCore()) useFastField(fastField);
 // may use -- are drawn meanwhile in workers; whatever pregen/ had is not drawn again (?tilesahead=0: all on the page, to compare)
 seedFinishes(townSeed);   // (every planned window and mosaic, the world's own)
 if (qp.get("tilesahead") !== "0") drawTilesAhead([...finishesAhead(townKeys), ...townFinishes(townSeed, TOWN_STYLE, PERIOD.town ?? null)], PATTERN_LIBRARY);   // (the period's own -- inn, bank, mill -- among them)
-let town = [];
-{
-  const widths = townKeys.map((k) => BUILDINGS[k].footprint[0]);
-  let x = -(widths.reduce((a, w) => a + w, 0) + SITE_GAP * Math.max(0, widths.length - 1)) / 2;
-  town = townKeys.map((key, i) => { const s = { key, x: x + widths[i] / 2 }; x += widths[i] + SITE_GAP; return s; });
-}
+const townRow = monumentRow(townKeys, (k) => BUILDINGS[k].footprint, SITE_GAP), town = townRow.sites;
 loading.world(PERIOD.name ?? "", town.map((q) => LANDMARK_NAMES[q.key] ?? q.key).join(" \u00b7 "));
 // THE WORLD'S ANIMALS (fauna.js, assets/world/fauna.json): its period's region's farm animals, a seeded share of its
 // wild ones, a few myth beasts and a few of deep time -- not every species everywhere, which was a third of the game's
@@ -579,7 +575,7 @@ const COUNTRY_ON = MAPGEN && qp.get("country") !== "0", SIGHT = { near: 900, far
 // the old one ran (extent + 120 south), the herd's meadow and the monument's stretch of the facade line settled flat
 let MAP = null;
 if (MAPGEN && groundR >= extent + 200) {
-  const lm = town[0] ? BUILDINGS[town[0].key].footprint : [40, 30];
+  const lm = town[0] ? [townRow.w, townRow.d] : [40, 30];   // (the whole row's ground, not only its first monument's)
   const t0 = performance.now();
   try {
     // (?mapyears=: a shorter history -- the headless checks, whose GPU is the CPU pretending)
@@ -589,7 +585,7 @@ if (MAPGEN && groundR >= extent + 200) {
     MAP = LANDSCAPE ? landscapeMap({ seed: townSeed, radius: groundR, riverZ: extent + 120, meadow, facade, ...LANDSCAPE, keep })
         : await growMap({ seed: townSeed, radius: groundR, device: renderer.backend.device, riverZ: extent + 120, years: num("mapyears", 150000), meadow, facade, keep });
     if (WPLAN) { addOpenWater(MAP, WPLAN); console.log(`map: open water -- ${MAP.sea.kind}, level ${MAP.sea.level.toFixed(2)} m, ${MAP.sea.shore.length.toFixed(0)} m of shore (${MAP.sea.rock}), ${MAP.sea.ms} ms`); }
-    if (town[0]) town[0].x = MAP.monumentX;   // the monument where the facade line is flattest
+    townRow.moveTo(MAP.monumentX);   // the monuments where the facade line is flattest
     console.log(`map: grown in ${((performance.now() - t0) / 1000).toFixed(1)}s -- bridge at x ${MAP.bridgeX}, monument at x ${MAP.monumentX}, ` +
                 `${MAP.streams} side streams, ${MAP.falls} falls in the region (highest ${MAP.fallMax.toFixed(0)} m)` +
                 (MAP.kind === "landscape" ? ` -- a landscape: ${MAP.geology}, ${MAP.climate}, the town ${MAP.variant === "upland" ? "on the upland" : "below the scarp"}, ` +
@@ -2775,9 +2771,11 @@ const bodyRadius = (def) => {   // one circle around the trunk stands in for the
 const stepsOf = (a, def) => { const legL = def.rest ? legLength(a) : 0; return (v, wt, mt, mv, run) => { a.animT = v; if (wt !== undefined) a.wingT = wt; if (mv !== undefined) {
   if (!mv && a._mv !== false && legL) a._lie = !a.w?.begging && Math.random() < (night ? REST.night : REST.day);   // (once a stop: lie down this time? -- not come to you)
   a._mv = mv;
-  const lie = !mv && a._lie;
+  const lie = !mv && a._lie && !a.w?.frozen;
   a.restT = lie ? legL * def.rest : 0;
-  a.ampT = mv ? 1 : 0; a.runT = run ? 1 : 0; a.nodT = !mv && !lie && def.graze ? -def.graze : 0; a.peck = !mv && def.peck ? def.peck : 0;
+  a.ampT = mv ? 1 : 0; a.runT = run ? 1 : 0;
+  if (a.w?.frozen) return;   // (ridden, or the body you are in: whether it grazes is not its own to say -- rideOn, bodyTurn)
+  a.nodT = !mv && !lie && def.graze ? -def.graze : 0; a.peck = !mv && def.peck ? def.peck : 0;
   if (def.upright) { a.uprightT = !mv && !lie && Math.random() < .5 ? 1 : 0; if (a.uprightT) a.nodT = -(def.upright.deg ?? 70) * Math.PI / 180 * .8; } } }; };   // (a weasel stopping: half the time it stands up on its hind legs to look about -- skeleton.js UPRIGHT)
 const faceCam = THREE.MathUtils.degToRad(-30);   // angle each animal 3/4 toward the camera so the face reads
 const placeX = (i) => (i % cols - (cols - 1) / 2) * gap;   // grid, small species in front rows
@@ -2948,7 +2946,7 @@ if (mode === "instanced" && n) {
 // DUCKLINGS (ducklings.js): a brood paddling in each duck's wake
 const ducklings = createDucklings(scene, (herd?.animals ?? []).filter((a) => a.name === "duck" && (a.hen || !herd.animals.some((b) => b.hen))), { seed: townSeed });   // (behind the HENS: the drakes swim alone)
 // WAKES (wakes.js): the V of ripples behind a duck or a swan under way
-const wakes = createWakes(scene, (herd?.animals ?? []).filter((a) => a.name === "duck" || a.name === "swan")
+const wakes = createWakes(scene, (herd?.animals ?? []).filter((a) => ["duck", "swan", "merganser"].includes(a.name))
   .map((a) => ({ position: a.position, get rotY() { return a.rotY; }, get hidden() { return a.hidden; }, size: a.name === "swan" ? 1.1 : .5 })));
 // trees: scattered on the lawn, clear of the herd and every building.
 // A static instanced herd draws the whole forest in one call in any mode.
@@ -3303,8 +3301,8 @@ const buildFlora = () => {
   scene.add(flowerRoot);
   for (const P of sitePlants) {   // the site plants: grown like the woods, in the same field (fruit: a BUSH_FRUITS name, null none)
     const kind = P.kind === "tree" ? P.species : P.fruit ? "bush:" + P.fruit : "bush";
-    const t = plants.add(kind, P.x, groundH(P.x, P.z) - .05, P.z, { yaw: P.rotY ?? 0, seed: P.seed ?? 1, height: P.height ?? 0 });
-    if (P.kind === "tree") treeCols.push(treeCol(P.x, P.z, t));   // the trunk blocks walking
+    const t = plants.add(kind, P.x, groundH(P.x, P.z) - .05 + (P.y ?? 0), P.z, { yaw: P.rotY ?? 0, seed: P.seed ?? 1, height: P.height ?? 0 });
+    if (t && P.kind === "tree") treeCols.push(treeCol(P.x, P.z, t));   // the trunk blocks walking
   }
   plants.drop((x, z, r) => claims.some((c) => (c.name === "start" || c.name === "start view") && claimD(c.pts, x, z) < c.r + r * .7));   // (none on your first sight)
   if (COUNTRY_ON && MAP) plants.reserve = 500;   // (room for the country's trees: country/woods.js)
@@ -3356,7 +3354,7 @@ const OLD = { every: 7, stoop: -.2, pace: .62 };
 const CARRY = { every: 5, kinds: ["tools/basket", "tools/bucket", "tools/sack", "tools/rake", "tools/pitchfork", "tools/basket"],
                 child: ["tools/basket", "toys/rag-doll"] };   // the walkers with something in hand (items/<kind>), a child's its own   // the country's old folk: one in `every`, the chest tipped (radians, - forward), how fast
 const COMPANY = { people: 16, hens: 5, dogs: 1, roads: 4 };   // (the company of the country's towns and monuments, one for all of them, and who is on its roads)
-const HERD = { size: 7, pace: .7 };                // (a herd of its open land: how many at most; m/s)
+const HERD = { pace: .7, wing: 7, coats: 3, large: .35 };   // (the country's animals: m/s on foot, on the wing; how many coats in one company; m of body from which one is seen from afar: herds.js SIZES)
 let awayCast = null;
 const folkHold = [];   // (their staffs: tools.place)   // the countryside crowd (the village has its own people)
 bootMark("speech: every person has a language and a");
@@ -5268,6 +5266,14 @@ let waterReflector = null;
     scene.add(waterReflector.target);
   }
 }
+// what the home's own open land is to a company of animals (herds.js): woods under its trees, the shore, or open -- null where anything stands
+function homeGround(x, z, { room, off, steep }) {
+  const B = room + off, rim = [[0, 0], [room, 0], [-room, 0], [0, room], [0, -room]].map(([a, b]) => [x + a, z + b]);
+  if (inSites(x, z, B) || rim.some(([a, b]) => claimedAt(a, b, off / 2))) return null;
+  const h = rim.map(([a, b]) => groundH(a, b)); if (Math.max(...h) - Math.min(...h) > steep) return null;
+  const sd = waterSD(x, z); if (sd < B) return sd > 1.5 && sd < 9 ? "shore" : null;
+  return treeCols.filter((t) => Math.abs(t.x - x) < 14 && Math.abs(t.z - z) < 14).length > 3 ? "woods" : "open";
+}
 // ---- THE COUNTRY (country/, docs/country.md): from the home's border on, made as the traveller goes
 const country = COUNTRY_ON && MAP ? (() => {
   const MONS = ASSETS.get("world/monuments")?.monuments ?? {}, here = new Set(town.flatMap((s) => [s.key, ...(LANDMARK_HOLDS[s.key] ?? [])]));
@@ -5285,13 +5291,20 @@ const country = COUNTRY_ON && MAP ? (() => {
   { const L = ASSETS.get("world/streetlights"), kind = L?.kinds[L.periods[PERIOD_NAME] ?? L.periods.other];   // (its streets by night)
     if (kind) c.lights = createStreetlights({ scene, land: c.land, groundH, kind, post: itemGroup(kind.item, { seed: townSeed }), posts: propCols }); }
   if (awayCast) { c.folk = createTownsfolk({ land: c.land, cast: awayCast, groundH }); c.wayfarers = createWayfarers({ land: c.land, cast: awayCast.roads, groundH }); }
-  if (FAUNA?.country && !qp.has("n")) {   // (its herds: two kinds of kept beasts, one of the wild, HERD.size of each, their coats mixed)
-    const { kept, wild } = FAUNA.country, kinds = [...kept.slice(0, 2).map((name) => ({ name, wild: false })), { name: wild[townSeed % wild.length], wild: true }];
-    const flocks = kinds.map((k) => ({ ...k, defs: Array.from({ length: HERD.size }, (_, i) => coatDef(k.name, i + townSeed)) }));
-    const beasts = c.beasts = createComposite([...flocks.flatMap((k) => k.defs), ...flocks.slice(0, 1).map((k) => k.defs[0])].reduce((s, d) => s + d.parts.length, 0)); beasts.ground = groundH; scene.add(beasts.mesh);
-    const beast = (d, i) => { const an = beasts.add(d); an.name = d.name; return { an, pace: HERD.pace * (.85 + .06 * (i % 6)), gait: gaitBase(d), graze: d.graze ?? 0, rest: d.rest ? d.rest * legLength(an) : 0, shy: d.shy ?? 0 }; };
-    c.herds = createHerds({ land: c.land, groundH, casts: flocks.map(({ wild, defs }) => ({ wild, flock: defs.map(beast) })) });
-    if (!flocks[0].wild) { c.stray = createStray({ beast: beast(flocks[0].defs[0], 0), groundH }); c.stray.beast.an.name = flocks[0].name; }   // (one that strays: errands.js)
+  if (FAUNA?.country && !qp.has("n")) {   // (its animals: companies of its region's kinds, a second one of those of the open land)
+    const kinds = countryCompanies(FAUNA.country, ASSETS.get("world/fauna").countryKinds, FAUNA.names, townSeed);
+    const flocks = [...kinds, ...kinds.filter((k) => k.ground === "open")].map((k, c) => ({ ...k, defs: Array.from({ length: k.n }, (_, i) => coatDef(k.name, i % HERD.coats + townSeed + c)) })), lost = kinds.find((k) => k.ground === "kept");
+    const stray = lost && coatDef(lost.name, townSeed), all = [...flocks.flatMap((k) => k.defs), ...(stray ? [stray] : [])];
+    const beasts = c.beasts = createComposite(all.reduce((s, d) => s + d.parts.length, 0)); beasts.ground = groundH; scene.add(beasts.mesh);
+    const beast = (d, name, i) => {
+      const an = beasts.add(d), w = d.parts.find((p) => p.anim?.wing), fl = d.fly; an.name = name;
+      return { an, pace: HERD.pace * (.85 + .06 * (i % 6)), gait: d.hop ? HERD.pace * d.hop.period * CYCLES : gaitBase(d), hop: d.hop ? { h: d.hop.h, each: CYCLES } : null, graze: d.graze ?? 0, peck: d.peck ?? 0, rest: d.rest ? d.rest * legLength(an) : 0, shy: d.shy ?? 0,
+               wings: an.parts.flight || w ? { beat: 1 / (an.parts.flight?.speed ?? w.anim.speed) } : null, alt: fl?.alt, speed: fl ? (fl.speed[0] + fl.speed[1]) / 2 : HERD.wing };
+    };
+    const companies = flocks.map(({ ground, name, defs }) => ({ ground, name, size: ground === "sky" || ground === "night" ? "air" : bodyProbe(defs[0]) > HERD.large ? "large" : "small", flock: defs.map((d, i) => beast(d, name, i)) }));
+    for (const { name, flock } of companies) if (CALLS[name]) callers.push({ name, p: flock[0].an.position, an: flock[0].an, pitch: 1 });
+    c.herds = createHerds({ land: c.land, companies, groundH, waterY, clear: clearOfStands, home: homeGround });
+    if (stray) c.stray = createStray({ beast: beast(stray, lost.name, 0), groundH });   // (one that strays: errands.js)
   }
   return c;
 })() : null;
@@ -6085,7 +6098,7 @@ const steedRide = (a, spec, aloft, dt) => {
 // stands, its own flights put off
 const rideOn = (m, on) => {
   if (!m.a) return;
-  m.a.ridden = on;
+  Object.assign(m.a, { ridden: on, nodT: 0, peck: 0, uprightT: 0 });   // (its head up from the grass)
   if (m.w.skysteed) m.w.skysteed.ground(simTick * TICK);
   if (!on) folded(m.a, m.def);
 };   // swimming: afloat in water deeper than you stand (E up, Q dive)   // resting = { x, z, y, lie } while seated or lying
@@ -6096,9 +6109,9 @@ const folded = (a, def) => { const S = SKYSTEEDS[def.name]; if (S) { a.perch = 1
 // over the ground), or, `self`, the creature you have become (guests.js), your eyes its own and its body yours (`me`: body.js)
 function getOn(m, self = false) {
   const body = self ? bodyOf(m.def, gaitBase(m.def), PERSON) : null;
-  mounted = { ...m, self, animT: m.w.animT, wingT: 0, flying: false, pace: body?.pace ?? ridden(m.def),
+  mounted = { ...m, self, animT: m.w.animT, wingT: 0, flying: false, before: chase.on, pace: body?.pace ?? ridden(m.def),
               seat: self ? { x: body.eye[0], y: body.eye[1] + .04 } : { x: saddle(m.def).rootX, y: riderEye(m.def, selfRider()) } };
-  m.w.frozen = true; m.a.nodT = 0; rideOn(m, true);
+  m.w.frozen = true; rideOn(m, true);
   if (self) inBody(body);
   rideY = standY; eyeH = mounted.seat.y;
   rouse(m.w.p);
@@ -6106,8 +6119,8 @@ function getOn(m, self = false) {
 function getOff() {
   const { w, a, self } = mounted;
   w.frozen = false; w.until = Math.max(w.until, simTick * TICK + STAYS / 3); w.moving = false; a.flyT = 0; a.look = 0; rideOn(mounted, false);   // (it waits a while where you leave it)
-  if (self) { guests.drop(guests.list.find((g) => g.a === a)); inBody(PERSON); }
-  mounted = null; rideY = null; eyeH = EYE; chase.on = false;
+  if (self) { guests.drop(guests.list.find((g) => g.a === a)); inBody(PERSON); chase.on = mounted.before; }   // (seen again as you were before)
+  mounted = null; rideY = null; eyeH = EYE;
 }
 function inBody(body) { me = body; shadeLift(body.near / 2); camera.near = body.near; camera.updateProjectionMatrix(); standY = supportNear(camera.position.x, camera.position.z, standY + body.step); }
 // what a click would do right now (at most ONE action): drives both the
@@ -6661,23 +6674,31 @@ function updateSelf() {
   const av = ensureAvatar("self", kind, SELF_PERSON);
   // (...and in the geometry view: your own body stands 10 cm behind the eye, so its card -- and the 8x8 grid of screen
   //  cells that card is cut into -- is far wider than the screen, and all you see of it is its cell lines across your view)
-  av.an.hidden = camMode !== "fps" || !!traffic?.driving || kind === "lie" || (crouching && !mounted) || mounted?.self || (swimming && !chase.on) || geomView;
-  if (av.an.hidden) { selfLast = null; return; }
-  const fx = -Math.sin(yaw), fz = -Math.cos(yaw), back = av.eyeAt[0] + SELF.eyeBehind;   // (the camera's forward on the ground)
+  // (...nor, with your own eyes, where they would sit in its head: lying, crouched, swimming)
+  const an = av.an, swims = swimming && !mounted, low = crouching && !mounted && !swims && !resting;
+  an.hidden = camMode !== "fps" || !!traffic?.driving || mounted?.self || geomView || (!chase.on && (kind === "lie" || low || swimming));
+  if (an.hidden) { selfLast = null; return; }
+  const fx = -Math.sin(yaw), fz = -Math.cos(yaw), tip = swims ? SWIM_TIP[walking ? "on" : "still"] : 0;
+  an.pitch = selfLast ? (an.pitch ?? 0) + (tip - (an.pitch ?? 0)) * .08 : tip;   // (prone as it swims, nearly upright treading water)
+  const [ahead, tall] = av.eyeAt, back = kind === "lie" ? 0 : ahead + SELF.eyeBehind - tall * Math.sin(an.pitch);   // (its root so far behind the camera, along the ground)
   const x = camera.position.x - fx * back, z = camera.position.z - fz * back;
   const moved = selfLast ? Math.hypot(x - selfLast[0], z - selfLast[1]) : 0; selfLast = [x, z];
-  const onFoot = kind === "walk" || kind === "draw";
-  av.an.position.set(x, onFoot ? standY : kind === "ride" ? rideY + riderOrigin(mounted.def, av) : camera.position.y - av.eyeAt[1], z);   // on its feet; riding: on the saddle (riderOrigin, as a clone or a peer -- at rideY, where the mount stands); seated: the eyes at the camera's height
-  av.an.bobExt = kind === "ride" ? (mounted.a?.bobNow ?? 0) : 0;   // (riding: hung on the mount's bob -- its hips whole, its trunk and head their bobK share, skeleton.js)
-  av.an.rotY = yaw + Math.PI / 2;   // camera yaw -> the walker's heading convention
-  if (onFoot) { av.an.animT = (av.an.animT ?? 0) + Math.min(moved, 1) / av.base; av.an.ampT = walking ? 1 : 0; }
+  const onFoot = (kind === "walk" || kind === "draw") && !swims;
+  an.position.set(x, onFoot ? standY : kind === "lie" ? standY + .04 : kind === "ride" ? rideY + riderOrigin(mounted.def, av) : camera.position.y - tall * Math.cos(an.pitch), z);   // on its feet; riding: on the saddle (riderOrigin, as a clone or a peer -- at rideY, where the mount stands); seated, swimming: the eyes at the camera's height
+  an.bobExt = kind === "ride" ? (mounted.a?.bobNow ?? 0) : 0;   // (riding: hung on the mount's bob -- its hips whole, its trunk and head their bobK share, skeleton.js)
+  an.rotY = yaw + Math.PI / 2;   // camera yaw -> the walker's heading convention
+  if (onFoot || swims) { an.animT = (an.animT ?? 0) + Math.min(moved, 1) / av.base; an.ampT = walking ? 1 : 0; an.runT = walking && onFoot && runs(moveSpeed2D, av.base) ? 1 : 0; an.restT = low ? legLength(an) * CROUCHED : 0; }
+  const cut = weapon === "sword" && sword.swinging && onFoot;   // (the slash, as the sword's own swing runs)
+  if (cut || an.gesture === "slash") { an.gesture = cut ? "slash" : undefined; an.work = cut ? sword.swung : 0; }
   av.herd.update(lastT);
 }
-// the bow in the player's left hand (tools.js; the rig's "R"); the sword is drawn flat over the view (sword.js)
+const SWIM_TIP = { on: -1.3, still: -.35 }, CROUCHED = .45;   // (rad it tips forward; the share of its legs it sinks by)
+// what is in the player's hands (tools.js): the bow in the left (the rig's "R"); the sword in the right, seen from behind -- to your
+// own eyes it is drawn flat over the view (sword.js)
 function selfHolders() {
   const av = avatars.get("self");
-  if (weapon !== "bow" || !av || av.an.hidden) return null;   // (the sword is drawn flat over the view instead: sword.js)
-  return [av.herd, [{ an: av.an, tool: "bow", hand: av.hands.R }]];
+  if (!av || av.an.hidden || (weapon !== "bow" && !(weapon === "sword" && chase.on))) return null;
+  return [av.herd, [{ an: av.an, tool: weapon, hand: weapon === "bow" ? av.hands.R : av.hands.L }]];
 }
 bootMark("the bow and arrows (archery.js): flight, h");
 // ---- the bow and arrows (archery.js): flight, hits on everything, arrows stuck where they struck -- moving with a
@@ -6988,7 +7009,7 @@ L / K / J / H    people's language (German by default; random, each language in 
                  / the word everyone says (random, then each of the 18) / mood (random normal excited angry)
 2                a mount called up beside you (a horse, a griffin, a dragon ...) -- or be a creature yourself: a mouse, a
                  lion, a raven, a griffin; its size, its eyes, its pace (2 again: yourself)
-C                riding, or as a creature: seen from behind / through your own eyes
+3                seen from behind / through your own eyes: on foot, swimming, seated, riding, as a creature (C too, while you ride or are one)
 1                the map: what you have found, and the way to what you have not (click a place found: travel there)
 E                take on the errand someone at a town's crossing has for you
 Tab              this list` : `CONTROLS (orbit camera)
@@ -7280,6 +7301,7 @@ addEventListener("keydown", (e) => {
   if (tour) { endTour(); return; }   // (the tour flight: any key ends it, and does nothing else)
   shiftAlone = e.key === "Shift" ? shiftAlone || !e.repeat : false;
   if (e.code === "KeyC" && !e.ctrlKey && !e.repeat) { if (mounted) chase.on = !chase.on; else crouching = !crouching; }   // crouch on / off; on a mount, or a creature yourself: seen from behind
+  if (e.code === "Digit3" && !e.repeat && camMode === "fps" && !traffic?.driving && !elevators?.inCar(camera.position.x, camera.position.z, standY)) chase.on = !chase.on;   // ...and so whatever you are, on your own feet too
   if (e.code === "KeyB" && !e.repeat && camMode === "fps") setWeapon(weapon === "bow" ? "none" : "bow");       // the bow out / away
   if (e.code === "KeyV" && !e.repeat && camMode === "fps") setWeapon(weapon === "sword" ? "none" : "sword");   // the sword
   if (e.code === "Tab") {   // the controls list (Tab: never a browser focus jump here)
@@ -7840,6 +7862,7 @@ function poseAll(ta) {
   placeHands();   // the loaded rig of the piece's carrying style stands in for the free one, the piece rides it (freight.js)
   for (const hh of handHerds) hh.update(ta);
 }
+const AFOOT_REACH = [4.6, .3];   // (m back, m up: a person whole, head to heel)
 const chaseReach = ({ def, seat }) => { const L = bodyProbe(def), H = Math.max(seat.y, .05); return [L * 2.6 + H * 1.7, Math.min(H * .35, L * .4)]; };   // (as long and as tall as the beast is)
 function tick() {
   try { frameBody(); }
@@ -8120,7 +8143,7 @@ function frameBody() {
   prints.update(t);
   mark("camera+collide");
   lastT = t;
-  chase.put(yaw, pitch, ...(mounted ? chaseReach(mounted) : [3, .4]));
+  chase.put(yaw, pitch, ...(mounted ? chaseReach(mounted) : AFOOT_REACH));
   chase.atEye(updateSelf);   // (your own body where the camera now is: its head, the bow in its hand and the mirrors all read it this frame)
   OUTLINE_PX.value = 2 / (camera.projectionMatrix.elements[5] * renderer.domElement.height);   // metres per pixel at unit depth, for the 1px hulls
   groundT.value = t;   // the grass's wind
@@ -8159,7 +8182,7 @@ function frameBody() {
     netTick(t);
     combat.update(dt);
     archery.update(dt);
-    sword.update(dt);
+    sword.update(dt, { flat: !chase.on });
     stones.update(dt, t);
   });
   mark("doors+net+combat");

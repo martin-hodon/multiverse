@@ -1,0 +1,277 @@
+{
+ "name":"gray-langur",
+ "kind":"mammal",
+ "headForm":false,
+ "headTurn":26,
+ "graze":0.35,
+ "shy":4,
+ "print":"paw",
+ "rear":[-0.1562,0.5751,0.0,0.1704,0.1065,0.0994],
+ "front":[0.1136,0.5893,0.0,0.1704,0.1136,0.0994],
+ "neck":[0.2414,0.6319,0.0,0.3266,0.6745,0.0,0.0639,0.0568],
+ "head":[0.3692,0.7029,0.0,0.0639],
+ "muzzle":[0.3976,0.6816,0.0,0.4615,0.6674,0.0,0.03692,0.0284],
+ "nose":[0.4686,0.67876,0.0,0.00852],
+ "eyes":[0.426,0.7171,0.01846,0.0071],
+ "legs":{
+"front":[0.1704,0.5609,0.08236,0.264869],
+"hind":[-0.213,0.5467,0.0781,0.25773],
+"radii":[0.03834,0.0284,0.0213],
+"foot":[0.0426,0.02414,0.02414],
+"kneeF":-1,
+"kneeH":1,
+"bend":[1.02,1.07],
+"toe":0.0284
+},
+ "tail":{
+"path":[[-0.2698,0.6035],[-0.358717,0.714763],[-0.371868,0.914083],[-0.221966,1.057559],[-0.002749,1.042453],[0.130752,0.902606],[0.1491,0.8094]],
+"r1":0.01775,
+"r2":0.01065,
+"sway":6,
+"speed":0.4
+},
+ "gaits":{"walk":{"offsets":[4.7124,1.5708,0,3.1416]}},
+ "c":{
+"body":"#857c6c",
+"belly":"#b8aa90",
+"white":"#d6cdbc",
+"brow":"#d6cdbc",
+"face":"#1a1717",
+"nostril":"#080606",
+"ear":"#1e1a1a",
+"earIn":"#2a2422",
+"hand":"#1c1918",
+"tail":"#7e7666",
+"tip":"#1e1c1a",
+"eye":"#6a3e1a",
+"lid":"#2a2624",
+"leg":"#787060",
+"foot":"#222020",
+"ruff":"#d6cdbc"
+},
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.009372,"tris":[7000,2300],"focus":{"head":5,"footFL":3,"footFR":3,"footHL":3,"footHR":3}},
+"shape":[
+{
+"type":"ell",
+"each":"bone id k color pat rot kc hair mirror",
+"columns":{
+"r":{"packed":"[^e'|qc&[s|%jVk%gmW%ke.fU]%[S@yZ/VR2o^R%gb>eU]%zTU%|}CZS@yw;yfHod,`Z(##em)yfHem)ooEQ]=ooE","row":3,"per":1000000,"back":0},
+"c":{"packed":"uv-pz_%##fm)aZ(##oR9`Z(##`Z(Uie%##yw;#&a`h%ai.##pU&Qn0##aw4{6##bzOfp-lt(","row":3,"per":100000,"back":3}
+},
+"rows":[
+["body","chest",0.0426,"@body","agouti",[0,0,6]],
+["","shoulder",0.0355,"",""],
+["","loin",0.0426,"",""],
+["","belly",0.0355,"@belly",null,null,0.0284],
+["","rump",0.0426,"@body","agouti",[0,0,-10]],
+["neck","neck",0.0355,"",""],
+["head","cranium",0.0284,"",""],
+["","crown",0.02272,"@ruff","",[0,0,-10],0.0142],
+["","whisk",0.01704,"",null,[0,-25,-10],0.01136,1.0,true]
+]
+},
+{
+"bone":"head",
+"color":"@face",
+"each":"id type k kc c= r a b ra rb rot",
+"columns":{"c":{"packed":"[pL|wj%##[v&W['##n0Sw%##Sw%rp%##n0Rw%##th'{6##","row":3,"per":100000,"back":0}},
+"rows":[
+["face","ell",0.01704,0.00852,0,[0.03408,0.0426,0.03834]],
+["brow","cone",0.00852,0.00568,null,null,[0.43026,0.73272,0.02272],[0.43026,0.73272,-0.02272],0.01065,0.01065],
+["muzzle","ell",0.01562,0.00852,0,[0.03692,0.0284,0.0284]],
+["snoutTop","",0.01136,0.0071,0,[0.02698,0.0142,0.01988],null,null,null,null,[0,0,-20]],
+["snout","sphere",0.00852,0.00426,0,0.01704],
+["lip","ell",0.0071,0.00426,0,[0.01704,0.00852,0.01846]],
+["jaw","",0.01136,0.0071,0,[0.0355,0.01846,0.02698]]
+]
+},
+{
+"each":"bone id type color k mirror c r= kc pat bones thin blend pts|4|1000000|0 op hair root|3|1000000|0 edge|3|1000000|1 thick slope face cup inner innerRim fair rot",
+"columns":{"r":{"packed":"VR2mi&aw4pd,_q,fm)hb>d}S%uV4lW3pRPpg0","row":3,"per":1000000,"back":0}},
+"rows":[
+["head","mouth","ell","@nostril",0.001136,null,[0.46576,0.66598,0.0],0,0.00142,null,null,null,null,null,"paint"],
+["","chinW","","@ruff",0.01136,null,[0.426,0.6461,0.0],0,0.00852,null,null,null,null,null,null,0.6],
+["","ear","fin","@ear",null,true,null,null,null,null,null,null,null,null,null,null,"~Rn+a~Z4QhV%|r*Uo>##","h{l+~``4QhV%l`n+p|]4knNkCrp%wT'n0XPXP|6xIxIn0xI[=`*{6jC`*jCjCn0_*jC##{6[=n0##jC#&jC##`*jC##n0[=##n0xI`*n0XP|6{6wT'",0.00142,0.3,[0.7135,0.0,0.7007],0.45,"@earIn",0.004118,{"r":0.004544,"sink":3}],
+["legFLu","arm","sweep","@body",0.02556,true,null,null,null,"agouti",["legFLu","legFLl","footFL"],0,1.15,"hZp'mip0y|d%kkJxT'c}`'aZ({r*##rd}&##Sz)Vd%qq[%##ej%~[&xX}%##xW+b}%gnq%##ss)yz(Z|c%##m0"],
+["legHLu","thigh","","",0.02982,true,null,null,null,"",["legHLu","legHLl","footHL"],0,1.15,"obp(UqW/}}Z%bwK##{Ym%##_q,##rZs%##no.##ltx%##z},`*}W]%##~[&n0qx}%##^q,n0UWr%##_f*wn/}wU%##m0"],
+["body","delt","ell","",0.02556,true,[0.1704,0.5609,0.077532],0,null,""],
+["footFL","palm","","@hand",0.00852,true,[0.186446,-0.000426,0.069012],0,0.005112,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,[0.0,0.0,0.0]]
+]
+},
+{
+"type":"cone",
+"bone":"footFL",
+"ra":0.006106,
+"rb":0.00568,
+"k":0.002556,
+"color":"@hand",
+"mirror":true,
+"kc":0.001704,
+"each":"id",
+"columns":{
+"a":{"packed":"[fd(uk+bWR%Zfd(vk+pdC#.r_2j|&Tfa%","row":3,"per":1000000,"back":1},
+"b":{"packed":"o[Q)i]-}aNYny(j]-pU=em)#&em)#&tV4|6Tct%","row":3,"per":1000000,"back":1}
+},
+"rows":[["fing0"],["+"],["+"],["+"],["thumb"]]
+},
+{
+"mirror":true,
+"type":"ell",
+"bone":"footHL",
+"rot":[0.0,0.0,0.0],
+"each":"id k color c r kc",
+"rows":[
+["sole",0.00852,"@hand",[-0.16614,-0.008094,0.059072],[0.05538,0.014484,0.02556],0.005112],
+["heel",0.010224,"@body",[-0.20448,0.00328,0.055664],[0.02556,0.02556,0.022152],0.00852]
+]
+},
+{
+"type":"cone",
+"bone":"footHL",
+"ra":0.006106,
+"rb":0.00568,
+"k":0.002556,
+"color":"@hand",
+"mirror":true,
+"kc":0.001704,
+"each":"id",
+"columns":{
+"a":{"packed":"lsx&r_2XdS%msx&s_2aiE#.cr:v]%oil%","row":3,"per":1000000,"back":1},
+"b":{"packed":"tXY&f~3zTU%ccU&g~3TZG`*#&_*#&]]5|6Vi|%","row":3,"per":1000000,"back":1}
+},
+"rows":[["toe0"],["+"],["+"],["+"],["hallux"]]
+},
+{
+"each":"id type color bone pts|4|1000000|1 sides k c r rot kc hair bones pat",
+"rows":[
+["fringe","ell","@ruff","head",null,null,0.01136,[0.39902,0.78313,0.0],[0.01988,0.01207,0.04402],[0,0,24],0.00568,1.0],
+["lash0","horn","@face","","k_x,psQ5a[DaZ(of`,tit4|{?pX*em)UR2dT%m0",4],
+["+","","","","k_x,psQ5Xu5aZ(of`,tit4id3pX*em)UR2p>m0",4],
+["+","","","","k_x,psQ5##aZ(of`,tit4##pX*em)UR2##m0",4],
+["+","","","","k_x,psQ5Yu5aZ(of`,tit4hd3pX*em)UR2o>m0",4],
+["+","","","","k_x,psQ5b[DaZ(of`,tit4{{?pX*em)UR2cT%m0",4],
+["tail","sweep","@tail",null,"Ug{)[S]1##zi5zop)fyR1##es5rs(Zh'#&Ts%]h'#&i^%Zh'##%]X&mV(##&i8rp(#&wh%hx&#&hq'UN#&sb)l1#&dw'ix%##%t{'s?##&eg(k_%#&iS)rS'#&tu)Te%#&{y(}o%#&^i'Q`'#&nW&Q}(##%~_'jQ)##&ls'QX(#&i^%be(#&dY%rq(#&V}%e_)#&`*ai)#&n`%UZ(##%j}&dw&##&Q](dT&#&eX'hT(#&wV'Tj&#&Sd'd3#&~r'{l%##%yr(~b%##&jt'^-#&lV&Vb'#&j9a{*#&",null,0.01136,null,null,null,null,null,["tail","tail1","tail2","tail3"],"agouti"]
+]
+}
+],
+"eyes":{"at":[0.43452,0.71852,0.01775],"from":[0.3834,0.71852,0.00994],"r":0.00852,"iris":"@eye","pupil":"round","lid":"@lid","sink":0.7,"socket":1.2}
+},
+ "upright":{"deg":52,"fold":0.3},
+ "coats":[
+{
+"each":"name body belly ruff leg tail scale",
+"rows":[
+["grey"],
+[""],
+["golden grey","#b0986e","#dcc8a0","#dccaa6","#a89068","#a88f66"],
+["Himalayan, pale-headed","#86807a","#e0d8ca","#ece8de","#7c766e","#8c867e",1.12]
+]
+}
+],
+ "_coats":"COATS: the grey langur of the northern plains, the golden grey, the Himalayan with its near-white head",
+ "_about":"THE GRAY LANGUR, Semnopithecus entellus (2027-01-01, code/tools/creaturegen/rework/living5/beasts.py): the HANUMAN MONKEY, sacred in India to the monkey god who burnt his face and hands black in Lanka's fire. From the guenon's sculpt, larger and slimmer, 65 cm in the body and a metre of TAIL carried in a high loop forward over the back; long thin limbs, silver-grey, FACE, HANDS AND FEET BLACK, the face in a fringe of pale hair with lashes standing out from the brow. It eats leaves, sits about temples and station roofs by the dozen unmolested, and barks at tigers for the deer's sake.",
+ "variants":{
+"douc":{
+"own":true,
+"scale":0.95,
+"colors":{
+"body":"#8c8e90",
+"belly":"#a8a8a6",
+"ruff":"#f2eee4",
+"white":"#f2eee4",
+"brow":"#1c1a1a",
+"face":"#d8a060",
+"nostril":"#4a2a18",
+"ear":"#d8a068",
+"earIn":"#d8a068",
+"hand":"#171515",
+"tail":"#f4f2ec",
+"leg":"#1c1a1a",
+"foot":"#171515",
+"eye":"#1a100a",
+"lid":"#9ab4c8",
+"maroon":"#7e2a1e",
+"black":"#191717",
+"orange":"#c06a30",
+"muzz":"#f0e4d4"
+},
+"sculpt":{
+"shape":[
+{
+"each":"id color r bands rot c hair",
+"rows":[
+["crown","@black"],
+["whisk",null,[0.016,0.05,0.014],null,[-25,0,20]],
+["snout","@muzz"],
+["lip",""],
+["jaw",""],
+["chinW",null,[0.029536,0.015904,0.03408],null,null,[0.414,0.6401,0.0],1.0],
+["arm",null,null,[[0,0.46,"@body"],[0.5,0.97,"@white"]]],
+["thigh",null,null,[[0,0.44,"@black"],[0.46,0.95,"@maroon"]]]
+]
+},
+{"id":"tail","hair":0.5,"pat":null},
+{
+"type":"ell",
+"op":"paint",
+"each":"id color kc c r bone mirror",
+"rows":[
+["rumpW","@white",0.012,[-0.27,0.6,0],[0.035,0.06,0.05]],
+["collar","@orange",0.014,[0.315,0.615,0],[0.03,0.03,0.05],"neck"],
+["thighRoot","@black",0.03,[-0.21,0.52,0.08],[0.06,0.045,0.05],null,true]
+]
+},
+{"drop":true,"each":"id","rows":[["fringe"],["lash0"],["+"],["+"],["+"],["+"]]}
+]
+}
+},
+"surili":{
+"own":true,
+"scale":0.78,
+"colors":{
+"body":"#5c5e62",
+"belly":"#f2efe8",
+"ruff":"#1c1a1b",
+"white":"#f2efe8",
+"brow":"#1c1a1b",
+"face":"#8c8a90",
+"nostril":"#3a3436",
+"ear":"#5a5658",
+"earIn":"#8a8284",
+"hand":"#2a2829",
+"tail":"#6a6c70",
+"leg":"#5c5e62",
+"foot":"#2a2829",
+"eye":"#8a5a2a"
+},
+"sculpt":{
+"shape":[
+{"id":"crown","r":[0.06248,0.029536,0.0521424]},
+{"id":"chinW","color":"@white"},
+{
+"type":"horn",
+"bone":"head",
+"color":"@ruff",
+"sides":6,
+"each":"id pts|4|1000|0",
+"rows":[["peak0","i5yE##P;V%##1OH##A"],["+","x4yE##P;g%##1OX%##A"],["+","Q4yE##P;k%##1O]%##A"],["+","T3yE##P;a%##1OR%##A"]]
+},
+{
+"op":"paint",
+"color":"@white",
+"each":"id type kc c r bone pts|4|1000|0 mirror",
+"rows":[
+["under","ell",0.012,[0.03,0.525,0],[0.22,0.045,0.1]],
+["breast","",0.012,[0.24,0.58,0],[0.04,0.06,0.06]],
+["armIn","tube",0.006,null,null,"legFLu","k+f<Q&a%##Z..7",true]
+]
+},
+{"drop":true,"each":"id","rows":[["whisk"],["lash0"],["+"],["+"],["+"],["+"]]}
+]
+}
+}
+},
+ "_variants":"VARIANTS: douc (the red-shanked douc of Laos and Vietnam, 60 cm, the costumed ape of the old travellers and the brightest of all monkeys: a grey coat, MAROON STOCKINGS from knee to ankle, white sleeves, black gloves, a white tail on a white triangle, a golden face in white whiskers with pale blue lids); surili (the Javan surili of the mountain woods of West Java, 50 cm: slate-grey above and snow white beneath in one sharp line, a bluish face, a black peaked cap like a helmet; few thousands are left)"
+}

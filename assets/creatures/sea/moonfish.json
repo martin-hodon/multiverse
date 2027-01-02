@@ -1,0 +1,141 @@
+{
+ "kind":"parts",
+ "facet":false,
+ "flags":{"fly":{"alt":[1,5],"speed":[0.5,1.6],"hz":0.9}},
+ "colors":{"body":"#a87a86","back":"#3e5480","pale":"#d89a92","dot":"#eef0f0","fin":"#d8301e","tail":"#d8301e","gill":"#6a4450","dark":"#2a141a"},
+ "_about":"THE OPAH or moonfish, Lampris guttatus (2027-01-01, code/tools/creaturegen/rework/living5/fishes.py): a great coin of the open ocean, 1.3 m across and weighing as much as a man: silvery blue passing to ROSE, strewn with white spots, every fin VERMILION, a gold-ringed eye. It flies through the water on its breast fins like a bird; and it is the one fish known that is WARM-BLOODED through and through, its gills returning the heat of the blood, so that in the cold at 300 m it sees and swims faster than what it hunts.",
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[0.65,0,0],"c":[0.286,0,0],"b":[-0.078,0,0],"r1":0.33394,"r2":0.26715},"pos":[0,0,0],"color":"@body"},
+{
+"color":"@body",
+"each":"id parent shape size pos anim",
+"rows":[
+["mid","body","tube",{"a":[0,0,0],"c":[-0.091,0,0],"b":[-0.182,0,0],"r1":0.26715,"r2":0.16697},[-0.078,0,0],{"axis":"y","deg":1,"speed":0.9,"phase":0}],
+["stock","mid","",{"a":[0,0,0],"c":[-0.078,0,0],"b":[-0.156,0,0],"r1":0.16697,"r2":0.10018},[-0.182,0,0],{"axis":"y","deg":4,"speed":0.9,"phase":-0.9}],
+["tail","stock","tri",{"a":[0,0,0],"b":[-0.234,0.33394,0],"c":[-0.234,-0.33394,0],"r":0.03339},[-0.156,0,0],{"axis":"y","deg":9,"speed":0.9,"phase":-1.8}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.00806,"tris":[5000,1500]},
+"shade":{"back":"@back","belly":"@pale","k":0.208,"at":0.104,"mode":"mix","tol":0.3},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"each":"id bone",
+"columns":{
+"c":{"packed":"zYe%t^%##WT,t]%##T^m%gn%#&ca%#&b=#&h+#&`'#&s'##&p0##%T-#&/#&b%#&_-#&f0#&X&##","row":3,"per":100000,"back":2},
+"r":{
+"packed":"fS&u^%fS&gR0_b-tm'zT2_j&Z`&##Z|&hp%##kBl7##Sr%S?##xQ%o6##sa%V8##Qf%p9##iV%m4##|V&fG##Wj%_:##nt%Z:c@^a%s/V}/hs%o'",
+"row":3,
+"per":100000,
+"back":1
+},
+"k":{"packed":"[8g]&vX%f>k7S.m'j'S/y4`AUI{PuLhK","row":1,"per":100000,"back":0,"flat":1}
+},
+"rows":[["trunk0"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+","mid"],["+",""],["+",""],["+","stock"],["+",""],["+","tail"]]
+},
+{
+"mirror":true,
+"each":"id type pts|4|100000|0 color k kc op",
+"rows":[
+["mouth","horn","Qre%`j%##^<`Q)t^%VU+R*eZ'j/UDZ6","@dark"],
+["gill","tube","aiJad3uT.a5oT'`u.ZU'z&U;~j/V0##aj%`g,Sw&y&","@gill",0.0013,0.0065,"paint"]
+]
+},
+{
+"type":"membrane",
+"r":0.00143,
+"pat":"finrays",
+"each":"id pts|3|100000|1 tris bones skin nrm color frame mirror",
+"rows":[
+["dorsal","kp=pVC##`}>~g>##t^%nn(#&|j%#&zj%##e2^y*##e2Sy*##t^%]n%##t^%Zn%##t^%c3##t^%c3##z@f;##z@b;##V]&bB##V]&bB##[m%b,##[m%b,##e2lg%##",[3,4,5,3,5,6,2,3,6,2,6,7,1,2,7,1,7,8,14,15,16,13,14,16,12,13,16,1,8,9,0,1,9,17,0,9,11,12,16,10,11,16,17,9,10,10,16,17],["body","mid","stock"],[0,0,0,0,0,0,0,0,0,0,1,1,2,2,2,2,2,2],{"packed":"#&fP#[&","row":3,"per":1000,"back":0},"@fin",{"o":[-0.0585,0.20307,0],"u":[0.50054,0.86572,0],"v":[-0.86572,0.50054,0],"r":0.45451}],
+["anal","oq+{oC##zd*s{B##t^%[E##o{%Wh&##o{%Wh&##aOu2##aOm2##u^%h,##u^%d,##u^%[+##u^%^+##e2df%##",[1,2,3,1,3,4,8,9,10,7,8,10,6,7,10,5,6,10,4,5,10,1,4,10,0,1,10,0,10,11],["body","mid","stock"],[0,1,1,1,1,2,2,2,2,2,2,2],{"packed":"#&eP#e%","row":3,"per":1000,"back":0},"",{"o":[-0.2275,-0.20905,0],"u":[-0.80147,0.59804,0],"v":[0.59804,0.80147,0],"r":0.18653}],
+["pectoral","hvBl^%k}0ZWDi{&sW0n`%yn%zHWX&b's?YX&j'}?aAim%h?aAom%h?kZ*ZR'Rn&oZ*aR'Tn&g@ou&RMc@ou&|Lns&v0yK",[5,6,7,5,7,8,4,5,8,4,8,9,3,4,9,3,9,10,2,3,10,1,2,10,11,0,1,1,10,11],["body"],[0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"{Y?|v;}zR&#e%","row":3,"per":100000,"back":0},"",{"o":[0.28117,-0.01706,0.13935],"u":[-0.82524,0.43721,0.35753],"v":[-0.49309,-0.86641,-0.07864],"r":0.30318},true],
+["pelvic","_u0ilDql)pR2lzBn^)e]%~p%}1co%Tg%{-go%Rg%y-_Agz%{6_Akz%}6hx(m~)RT%bx(m~)VT%m4ki'nJm4ki'lJ][&eZ%j(",[5,6,7,5,7,8,4,5,8,3,4,8,3,8,9,2,3,9,2,9,10,1,2,10,11,0,1,1,10,11],["body"],[0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"qu,VW<fbV&#e%","row":3,"per":100000,"back":0},"",{"o":[0.09714,-0.33312,0.05444],"u":[-0.65764,-0.7425,0.12728],"v":[-0.74805,0.62368,-0.22682],"r":0.31143},true],
+["caudal","~eLrh*##]rI}l(##wr&qz%##s9^P##o9`P##u^%ad&##u^%]d&##et%bx'##it%`x'##'[+##&Y+##Zm%#&Zm%#&&Z+##']+##it%ax'##et%cx'##u^%^d&##u^%bd&##o9_P##s9]P##wr&pz%##",[5,6,7,14,15,16,4,5,7,4,7,8,3,4,8,3,8,9,2,3,9,2,9,10,14,16,17,13,14,17,13,17,18,12,13,18,12,18,19,11,12,19,1,2,10,11,19,20,1,10,11,1,11,20,0,1,20,0,20,21],["tail"],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"#&fP#t&","row":3,"per":1000,"back":0},"@tail",{"o":[-0.4095,0,0],"u":[-0.6433,0.76562,0],"v":[-0.76562,-0.6433,0],"r":0.3587}]
+]
+},
+{
+"type":"ell",
+"r":[0.01235,0.01235,0.0208],
+"k":0.0013,
+"kc":0.0039,
+"color":"@dot",
+"op":"paint",
+"mirror":true,
+"each":"id bone",
+"columns":{
+"c":{
+"packed":"ks3Tg8Vg*}b,Ve1VOie'dk2_T%b^q%^~%Xa&pvAe^+ha)us3}|%w:vt9gv1]o)lk,Xm9|f%^v)pV'sw%}aD]m>^R)bc&~VNc;bT.mlOpz'`_4[z7a,qZ>}^)o]*l['[a%X@q^1qi%fo%fqEl}(Uj%`bd%bQ7}q)VUh%a[3mS)ytc%[t6Sy(^WD_m)[p*YZ=V{9Qn%ysOg{@Wp%qh6^e.pc&]V'_a'h7`fV%mv5{]&xu/sm;in'hzY%kp2]l(cn?qS3Yw)dXJrr.hb-ecHy&uc,l~;dc:pj'^b5fQ,|y(c^9v9nr*eY-na9xEd|Nt`Cl=t`Ms[(cU%d^:XjOcl&ohJeh2]/|Y,ZeGa]%isJ~^4hk)`lU%lg)Y~'ZW)qi%ze%~y5b9lz&~y/^[+k(}XMXX%{w+",
+"row":3,
+"per":100000,
+"back":0
+}
+},
+"rows":[
+["dot0","mid"],
+["+",""],
+["+","stock"],
+["+"],
+["+"],
+["+"],
+["+","mid"],
+["+","stock"],
+["+",""],
+["+"],
+["+"],
+["+","mid"],
+["+","stock"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+","mid"],
+["+"],
+["+","mid"],
+["+"],
+["+"],
+["+"],
+["+","mid"],
+["+","stock"],
+["+"],
+["+"],
+["+","mid"],
+["+"],
+["+","stock"],
+["+"],
+["+","mid"],
+["+","stock"],
+["+","mid"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+","mid"],
+["+",""],
+["+"],
+["+","mid"],
+["+",""],
+["+"],
+["+"],
+["+","stock"]
+]
+}
+],
+"eyes":{
+"at":[0.494,0.0455,0.09626],
+"from":[0.481,0.0429,0],
+"r":0.039,
+"color":"#0a0a08",
+"iris":"#e0b83a",
+"pupil":"round",
+"lid":"@body",
+"sink":0.35,
+"bone":"body"
+}
+},
+ "name":"moonfish"
+}

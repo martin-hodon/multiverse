@@ -29,3 +29,24 @@ The whole chain as one landmark: the Magic Fountain at the foot, the cascades an
 By night the fountain plays the show `magic`, and the town's fireworks go up over it.
 
 To look: `code/html/arch_lab.html?def=montjuic&finish=1`, or the world with `?monument=montjuic&night=1`.
+
+## The fountain builder
+A fountain is kept as its **recipe** (`assets/architecture/fountains/<name>.json`, member `fountain`), not as its parts:
+`code/js/arch/fountain/build.js` grows the parts, the `flow` markers, the statues and the life round it wherever the file is read
+(`arch/folded.js` `unfold`), so the game, the viewer, the checks and the cache all see an ordinary building. Its head lists every member.
+
+| file | what |
+|---|---|
+| `arch/fountain/shapes.js` | outlines of basins (13), turned, ringed and cut solids as closed meshes |
+| `arch/fountain/build.js` | the recipe -> parts: paving, steps, basin, centre, bowls, crown, beasts, statues, jets, wall, roof |
+| `arch/fountain/beasts.js` | the beasts that spout (dolphin, swan, frog, turtle, lion, mask, ...) and where their water leaves them |
+| `arch/fountain/finish.js` | the recipe's `stone`, `trim`, `paving`, `metal` -> a finish; no file under `assets/finishes` |
+| `viewer/fountainbuilder.js` | the panel |
+| `tools/archgen/fountain_beasts.py` | carves the beasts (`components/fountain-*`) |
+
+**In the viewer**: Buildings > Fountains > builder, tab "form" (`assets.html?a=architecture/fountains/builder`; any other fountain opens in the same panel): "start from" takes another
+fountain's recipe; shapes, sliders, bowls, beasts, jets, a wall behind or a roof over it, stone by its swatch. "copy" or "download" gives the file;
+saved under a new name in that folder and registered (`code/tools/register.py architecture/fountains/<name> --category Fountains`) it is a new fountain.
+
+**In towns**: `world/periods.json` town `fountain` names one, or a list of which each town takes one by its seed (`town.js` `periodOf`);
+the square has room for a paving of 8 m.

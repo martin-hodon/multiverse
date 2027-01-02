@@ -1,0 +1,150 @@
+{
+ "name":"krill",
+ "_about":"ANTARCTIC KRILL (2027-01-01, code/tools/creaturegen/rework/invertebrates/crustaceans.py), Euphausia superba, 6 cm: like a small shrimp of PINK GLASS, flecked red, with great BLACK EYES, a green meal of algae showing through its back, a BASKET OF FEATHERY LEGS under the breast and points of BLUE LIGHT along the belly. In swarms seen from space, a few hundred million tons of them, they feed the whales, seals and penguins of the southern ocean: no animal on earth weighs more in all. Written by code/tools/creaturegen/rework/invertebrates/crustaceans.py on insects/insectlib.py.",
+ "kind":"parts",
+ "flags":{"print":"none","fly":{"alt":[0.3,2.0],"speed":[0.05,0.25],"hz":0.8},"legLen":0.012},
+ "colors":{"body":"#e8c0b0","ring":"#d06a50","red":"#d8452e","eye":"#0c0a0c","leg":"#e89a84","gut":"#7a9a3a","light":"#5ac8f0","feeler":"#d8705a"},
+ "coats":[{"name":"glass pink"}],
+ "parts":[
+{"id":"body","parent":null,"shape":"capsule","size":{"r":0.0042,"len":0.0042},"geomRot":[0,0,90],"pos":[0.006,0.0108,0.0],"color":"@body"},
+{
+"parent":"body",
+"shape":"sphere",
+"color":"@body",
+"each":"id size pos anim",
+"rows":[
+["head",{"r":0.00336},[0.006,0.0,0.0],{"axis":"y","deg":2,"speed":0.3,"phase":0}],
+["abdomen",{"r":0.00504},[-0.0108,-0.0003,0.0],{"axis":"z","deg":3,"speed":0.5,"phase":0}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.0004,"tris":[12000,2800]},
+"shape":[
+{
+"type":"ell",
+"bone":"abdomen",
+"each":"id c r color wet kc op",
+"columns":{"k":{"packed":"W&V&#:","row":1,"per":100000,"back":2,"flat":1}},
+"rows":[
+["tergite0",[0.00385714,0.01122143,0.0],[0.00364286,0.00396095,0.00363667],"@body",0.6],
+["tergiteRing0",[0.00171429,0.01104286,0.0],[0.00042857,0.00461029,0.004264],"@ring",null,0.00021429,"paint"],
+["tergite1",[-0.00042857,0.01086429,0.0],[0.00364286,0.00372286,0.00347],"@body",0.6],
+["tergiteRing1",[-0.00257143,0.01068571,0.0],[0.00042857,0.00432457,0.004064],"@ring",null,0.00021429,"paint"],
+["tergite2",[-0.00471429,0.01050714,0.0],[0.00364286,0.00348476,0.00330333],"@body",0.6],
+["tergiteRing2",[-0.00685714,0.01007647,0.0],[0.00042857,0.00400175,0.00378575],"@ring",null,0.00021429,"paint"],
+["tergite3",[-0.009,0.00963529,0.0],[0.00364286,0.00318353,0.00300353],"@body",0.6],
+["tergiteRing3",[-0.01114286,0.00919412,0.0],[0.00042857,0.00363872,0.00342272],"@ring",null,0.00021429,"paint"],
+["tergite4",[-0.01328571,0.00875294,0.0],[0.00364286,0.00288101,0.00270101],"@body",0.6],
+["tergiteRing4",[-0.01542857,0.00824286,0.0],[0.00042857,0.00325714,0.00303771],"@ring",null,0.00021429,"paint"],
+["tergite5",[-0.01757143,0.00745714,0.0],[0.00364286,0.00248571,0.00228857],"@body",0.6],
+["tergiteRing5",[-0.01971429,0.00667143,0.0],[0.00042857,0.00270857,0.00245486],"@ring",null,0.00021429,"paint"],
+["tergite6",[-0.02185714,0.00588571,0.0],[0.00364286,0.00202857,0.00180286],"@body",0.6],
+["tergiteRing6",[-0.024,0.0051,0.0],[0.00042857,0.00216,0.001872],"@ring",null,0.00021429,"paint"]
+]
+},
+{
+"each":"id type color c r k pts|4|100000|0 sides bone mirror wet op kc",
+"rows":[
+["shield","ell","@body",[0.0144,0.012,0.0],[0.0102,0.0048,0.00408],0.00072,null,null,null,null,0.9],
+["gut","","@gut",[0.012,0.0141,0.0],[0.006,0.0021,0.0021],0.00036,null,null,null,null,null,"paint",0.00072],
+["rostrum","horn","@body",null,null,null,"a]&pc%##s'a1a%##x%Q,<##x%",8],
+["eye","ell","@eye",[0.0237,0.012,0.0027],[0.0018,0.00192,0.00168],0.00018,null,null,"head",true,1.0],
+["feeler0","horn","@feeler",null,null,null,"pY&pV%a)Z'a1p&p&S%p>a1Q,S%a9`)a)S%",5,"",true],
+["+","","",null,null,null,"pY&pV%a)Z'a1p&p&S%pg%##Q4S%QT%`)p.S%",5,"",true]
+]
+},
+{
+"type":"horn",
+"color":"@leg",
+"mirror":true,
+"strand":true,
+"n":3,
+"each":"id pts|4|1000000|0",
+"columns":{"sides":{"packed":"[|(y}%#(`}&#g%","row":1,"per":1000,"back":5,"flat":1}},
+"rows":[
+["rake0","pW8a_,Qu%Q<Qu%oW(Qu%`)pb&`}&~K`)Qu%`Y%og%`1"],
+["comb0_0","aY9ai*QQ&p*Qp&~3~S%o*"],
+["+","dU:||(vY&p*Qp&~3~S%o*"],
+["+","gQ;jc'mc&p*Qp&~3~S%o*"],
+["+","j{;Ww%dl&p*Qp&~3~S%o*"],
+["rake1","QW6a_,Qu%Q<Qu%oW(Qu%`)pb&`}&~K`)Qu%`Y%og%`1"],
+["comb1_0","pX7ai*QQ&p*Qp&~3~S%o*"],
+["+","sT8||(vY&p*Qp&~3~S%o*"],
+["+","v~8jc'mc&p*Qp&~3~S%o*"],
+["+","yz9Ww%dl&p*Qp&~3~S%o*"],
+["rake2","aV4a_,Qu%Q<Qu%oW(Qu%`)pb&`}&~K`)Qu%`Y%og%`1"],
+["comb2_0","QX5ai*QQ&p*Qp&~3~S%o*"],
+["+","TT6||(vY&p*Qp&~3~S%o*"],
+["+","W~6jc'mc&p*Qp&~3~S%o*"],
+["+","Zz7Ww%dl&p*Qp&~3~S%o*"],
+["rake3","pU2a_,Qu%Q<Qu%oW(Qu%`)pb&`}&~K`)Qu%`Y%og%`1"],
+["comb3_0","aW3ai*QQ&p*Qp&~3~S%o*"],
+["+","dS4||(vY&p*Qp&~3~S%o*"],
+["+","g}4jc'mc&p*Qp&~3~S%o*"],
+["+","jy5Ww%dl&p*Qp&~3~S%o*"],
+["rake4","QU0a_,Qu%Q<Qu%oW(Qu%`)pb&`}&~K`)Qu%`Y%og%`1"],
+["comb4_0","pV1ai*QQ&p*Qp&~3~S%o*"],
+["+","sR2||(vY&p*Qp&~3~S%o*"],
+["+","v|2jc'mc&p*Qp&~3~S%o*"],
+["+","yx3Ww%dl&p*Qp&~3~S%o*"],
+["rake5","aT.a_,Qu%Q<Qu%oW(Qu%`)pb&`}&~K`)Qu%`Y%og%`1"],
+["comb5_0","QV/ai*QQ&p*Qp&~3~S%o*"],
+["+","TR0||(vY&p*Qp&~3~S%o*"],
+["+","W|0jc'mc&p*Qp&~3~S%o*"],
+["+","Zx1Ww%dl&p*Qp&~3~S%o*"],
+["rake6","pS,a_,Qu%Q<Qu%oW(Qu%`)pb&`}&~K`)Qu%`Y%og%`1"],
+["comb6_0","aU-ai*QQ&p*Qp&~3~S%o*"],
+["+","dQ.||(vY&p*Qp&~3~S%o*"],
+["+","g{.jc'mc&p*Qp&~3~S%o*"],
+["+","jw/Ww%dl&p*Qp&~3~S%o*"],
+["rake7","QS*a_,Qu%Q<Qu%oW(Qu%`)pb&`}&~K`)Qu%`Y%og%`1"],
+["comb7_0","pT+ai*QQ&p*Qp&~3~S%o*"],
+["+","s~+||(vY&p*Qp&~3~S%o*"],
+["+","vz,jc'mc&p*Qp&~3~S%o*"],
+["+","yv-Ww%dl&p*Qp&~3~S%o*"]
+]
+},
+{
+"each":"id type color mirror bone pts|4|100000|0 sides aspect c= r k kc op",
+"columns":{"c":{"packed":"p.aE##oBiH#,~+#*","row":3,"per":100000,"back":1}},
+"rows":[
+["paddle0","horn","@leg",true,"body","a)aEy)g'~'`1g'/`-o.##S%`)o&;V&",6,0.5],
+["light0","sphere","@light",false,"",null,null,null,0,0.00084,0.0,0.000168,"paint"],
+["paddle1","horn","@leg",true,"","o2WBy)g'~'`1g'/`-o.##S%`)o&;V&",6,0.5],
+["light1","sphere","@light",false,"",null,null,null,0,0.00084,0.0,0.000168,"paint"],
+["paddle2","horn","@leg",true,"abdomen","oF|>y)g'~'`1g'/`-o.##S%`)o&;V&",6,0.5],
+["light2","sphere","@light",false,"",null,null,null,0,0.00084,0.0,0.000168,"paint"],
+["paddle3","horn","@leg",true,"","oZ%s3y)g'~'`1g'/`-o.##S%`)o&;V&",6,0.5],
+["light3","sphere","@light",false,"",null,null,null,0,0.00084,0.0,0.000168,"paint"],
+["paddle4","horn","@leg",true,"","oo%j(y)g'~'`1g'/`-o.##S%`)o&;V&",6,0.5],
+["light4","sphere","@light",false,"",null,null,null,0,0.00084,0.0,0.000168,"paint"]
+]
+},
+{
+"type":"sphere",
+"r":0.00063,
+"k":0.0,
+"kc":0.000126,
+"color":"@red",
+"op":"paint",
+"mirror":true,
+"each":"id bone",
+"columns":{"c":{"packed":"v,d*T%`%##0V.c*`%#<;#&;#B","row":3,"per":10000,"back":2}},
+"rows":[["fleck0","body"],["+",""],["+",""],["+",""],["+",""],["+",""],["+",""],["+",""],["+","abdomen"],["+",""],["+",""],["+",""],["+",""],["+",""]]
+},
+{
+"type":"ell",
+"bone":"abdomen",
+"each":"id c k color rot mirror kc op",
+"columns":{"r":{"packed":"p[(aY%|f&]<~;~W%SX&Q`&d.","row":3,"per":1000000,"back":0}},
+"rows":[
+["telson",[-0.02785895,0.00337642,0.0],0.00036,"@body",[0,0,-21.80140949]],
+["blade0",[-0.027908,0.00323158,0.00147282],0.00024,"",[0,-156.0,0],true],
+["bladeTip0",[-0.0308852,0.001928,0.00279835],0.0,"@red",null,true,0.00039,"paint"]
+]
+}
+]
+}
+}

@@ -1,0 +1,144 @@
+{
+ "name":"tanuki",
+ "kind":"mammal",
+ "headForm":"canid",
+ "shy":7,
+ "graze":0.35,
+ "rest":0.65,
+ "print":"paw",
+ "headTurn":22,
+ "rear":[-0.099,0.2718,0.0,0.132,0.11,0.11],
+ "front":[0.055,0.2196,0.0,0.132,0.099,0.099],
+ "neck":[0.11,0.235,0.0,0.1815,0.268,0.0,0.066,0.0605],
+ "head":[0.2321,0.2869,0.0,0.066],
+ "muzzle":[0.2763,0.268,0.0,0.3206,0.2541,0.0,0.0275,0.0121],
+ "nose":[0.3371,0.2567,0.0,0.0077],
+ "ears":[0.2181,0.3375,0.0506,0.2116,0.3811,0.0833,0.022,0.0066],
+ "eyes":[0.2878,0.2933,0.0417,0.0075],
+ "legs":{"front":[0.0605,0.169,0.055,0.0789],"hind":[-0.1232,0.216,0.0605,0.108],"radii":[0.0352,0.0275,0.0209],"foot":[0.0297,0.0121,0.022],"kneeH":-1},
+ "tail":{"path":{"packed":"j+V1k)Z2-K.-L8HL","row":2,"per":1000,"back":1},"r1":0.035,"r2":0.012,"sway":10,"speed":0.9},
+ "c":{
+"body":"#8e7a5e",
+"muzzle":"#d2c4aa",
+"ear":"#2a221c",
+"leg":"#241e1a",
+"tail":"#8a7658",
+"eye":"#0e0806",
+"nose":"#141010",
+"white":"#d2c4aa",
+"black":"#1a1512",
+"head":"#a4917a",
+"back":"#3e342a",
+"belly":"#5a4c3e",
+"earIn":"#a8967c",
+"paw":"#1c1714",
+"lid":"#100c0a",
+"tip":"#2a221c",
+"dark":"#3a3026",
+"ruff":"#b8a68a"
+},
+ "sculpt":{
+"keep":[],
+"mesh":{"tris":[7600,2600],"cell":0.00759,"focus":{"head":6}},
+"shape":[
+{
+"type":"ell",
+"hair":1.0,
+"pat":"agouti",
+"fleece":{"amp":0.0042,"size":0.016},
+"each":"c k id color rot kc",
+"columns":{"r":{"packed":"kaS&Ww~%QS{%zn8eS7dd@ja8Rc5w~2uwDXwKtYC","row":3,"per":1000000,"back":0}},
+"rows":[
+[[0.0495,0.2174,0],0.033,"chest","@body",[0,0,4]],
+[[-0.0275,0.2412,0],0.0385,"barrel",""],
+[[-0.11,0.263,0],0.0352,"rump","",[0,0,-6]],
+[[-0.054,0.3149,0],0.033,"saddle","@back",[0,0,-4],0.0275]
+]
+},
+{
+"type":"ell",
+"pat":"agouti",
+"each":"hair k id color bone kc rot fleece mirror",
+"columns":{
+"c":{"packed":"`+}p%##QP*##aAYH##z(l5##gAlF##l2t*##i,W9[8","row":3,"per":10000,"back":0},
+"r":{"packed":"znd&kfOkQd%ys`%Vq,oR1ax1fX5k~7`x1ybDyh>an1kQ;QQ<e~<jf?jQ3aT.pv*Ug.","row":3,"per":1000000,"back":0}
+},
+"rows":[
+[0.15,0.033,"belly","@belly",null,0.0088],
+[0.15,0.0275,"breast","",null,0.0088],
+[1.0,0.0275,"neck","@body","neck",null,[0,0,25],{"amp":0.0042,"size":0.016}],
+[0.15,0.022,"throat","@belly","",0.0088,[0,0,20]],
+[0.15,0.0253,"cranium","@head","head"],
+[0.15,0.0202,"forehead","",""],
+[0.15,0.0228,"cheek","","",null,[0,0,-10],{"amp":0.002,"size":0.009},true]
+]
+},
+{
+"each":"id type bone color k mirror hair c= r= a b ra rb kc pat wet root|3|1000000|0 edge|3|1000000|1 thick slope face cup inner rim rimColor innerRim fair rot fleece",
+"columns":{
+"c":{"packed":"Wz&ac&##~:k+##ml&be&f<{x(n5s'x1sW&^%","row":3,"per":10000,"back":3},
+"r":{"packed":"]/a)d,Q+^%o&b*g%Q(m'W>;s(pAY)","row":3,"per":10000,"back":3}
+},
+"rows":[
+["snout","cone","head","@head",0.0152,null,0.15,null,null,[0.2738,0.268,0.0],[0.3288,0.2541,0],0.0304,0.0139],
+["chin","ell","","",0.0127,null,0.15,0,0,null,null,null,null,0.0051],
+["nose","","","@nose",0.0051,null,null,0,0,null,null,null,null,0.0025,null,0.5],
+["ear","fin","earL","@ear",null,true,null,null,null,null,null,null,null,null,null,null,"zuq(TRZ+k^Q%~Oe}*~n/","zWr([RW+kuV%y|r(lTX+jtS%~3e`'Qq%Q(o'~7#&~/#&~+##|.~/##_+~'##|.~/~'`_%~?Qi%vx%~r+Q,|b%Q4Q(k2Q(##{.##Q(^+~+##^+~'Q(^+~+Q(k2~3Qq%vu0~{*",0.001832,0.3,[0.9772,0.15,0.1501],0.5,"@earIn",0.0095,"@white",0.0023,{"r":0.005235,"sink":3}],
+["arm","cone","legFLu","@leg",0.0198,true,0.15,null,null,[0.055,0.18,0.055],[0.0605,0.0895,0.055],0.0374,0.0275,0.0154,"agouti"],
+["forearm","","legFLl","",0.0132,true,0.15,null,null,[0.0605,0.0895,0.055],[0.0711,0.0225,0.055],0.0264,0.0209,null,""],
+["paw","ell","footFL","@paw",0.0088,true,null,0,0],
+["thigh","","legHLu","@body",0.022,true,0.15,0,0,null,null,null,null,0.0132,"agouti",null,null,null,null,null,null,null,null,null,null,null,null,[0,0,10],{"amp":0.0042,"size":0.016}],
+["shank","cone","legHLl","@leg",0.0132,true,0.15,null,null,[-0.1188,0.118,0.0605],[-0.1159,0.0243,0.0605],0.0275,0.0198,null,""],
+["foot","ell","footHL","@paw",0.0088,true,null,0,0]
+]
+},
+{
+"type":"ell",
+"bone":"head",
+"op":"paint",
+"each":"id color kc mirror rot",
+"columns":{
+"c":{"packed":"lp&bh&m;t:Y%l;Y5y1~:k'j'Le;k*x;","row":3,"per":10000,"back":0},
+"r":{"packed":"i1]/i1+f%+##L##U'k&##y(y&g*","row":3,"per":10000,"back":0}
+},
+"rows":[
+["pCheek","@white",0.0051,true,[0,0,-15]],
+["pMuzzle","",0.0037],
+["mask","@black",0.004,true,[0,0,24]],
+["maskLow","",0.004,true,[0,0,30]],
+["pNose","@nose",0.0012]
+]
+},
+{
+"type":"ell",
+"k":0.003,
+"color":"@paw",
+"mirror":true,
+"each":"id bone",
+"columns":{
+"c":{"packed":"nT%W(y5y%##e'0##X'/##X't%##X'wt&t'_@<#&(#&'#&;#&","row":3,"per":10000,"back":5},
+"r":{"packed":"Q(R'y%R%#2Q%#&w&s&x%2#21#&","row":3,"per":10000,"back":5},
+"rot":{"packed":"##uhK#&tr9#&~t5#&~t5#&ys7#&ziI#<","row":3,"per":1000,"back":5}
+},
+"rows":[["pawF0","footFL"],["+",""],["+",""],["+",""],["+",""],["footF0","footHL"],["+",""],["+",""],["+",""],["+",""]]
+},
+{
+"each":"id type color c r kc rot k hair mirror op bone bones pts|4|1000|0 pat bands",
+"rows":[
+["ruff","ell","@ruff",[0.2044,0.2544,0.0635],[0.026,0.05,0.026],0.012,[-14,0,12],0.02,1.0,true,null,"head"],
+["shoulderB","","@back",[0.07,0.24,0.07],[0.035,0.11,0.07],0.03,[0,0,18],null,null,true,"paint"],
+["breastB","","@leg",[0.11,0.17,0.0],[0.05,0.05,0.07],0.02,null,null,null,null,""],
+["tail","sweep","@tail",null,null,null,null,0.02,1.0,null,null,null,["tail","tail1","tail2"],"j+V1##a%~%U%##<Z&~%##.~%Z&##-U%t%##C1K##G","agouti",[[0.7,1,"@tip"]]]
+]
+}
+],
+"eyes":{"at":[0.2878,0.2933,0.0417],"from":[0.2258,0.2908,0.0],"r":0.0086,"iris":"@eye","pupil":"round","lid":"@lid","sink":0.45,"socket":1.35}
+},
+ "coats":[
+{
+"each":"name body head ruff tail scale",
+"rows":[["brown"],[""],["red-brown","#9a6e48","#ac8a68","#c09c78","#946a46"],["winter, grey","#9a9080","#b0a698","#c8beac","#988e7c",1.06]]
+}
+],
+ "_about":"THE TANUKI, Nyctereutes, the RACCOON DOG (2027-01-01, code/tools/creaturegen/rework/living5/game.py): a true dog in a raccoon's mask, 30 cm at the shoulder, from the raccoon's sculpt -- deep loose fur, a BLACK PATCH under each eye but no white brow and no rings, side whiskers standing out like a ruff, a dark cross over back and shoulders, short black legs, a short bushy tail. The one dog that sleeps through the winter. Of Japan, China and eastern Siberia, and now half of Europe. In Japanese tales it is the jolly shape-changer who drums on its belly in the moonlight, pays with leaves turned to coins, and stands in pottery with a straw hat and a flask of sake before every tavern."
+}

@@ -141,5 +141,69 @@
 ]
 }
 ],
- "young":{"s":0.3,"n":1,"side":2.0,"hop":0.05,"name":"iguanodon juvenile"}
+ "young":{"s":0.3,"n":1,"side":2.0,"hop":0.05,"name":"iguanodon juvenile"},
+ "variants":{
+"camptosaurus":{
+"own":true,
+"_about":"Camptosaurus dispar, Late Jurassic (156-146 Ma) of North America: 6 m, a sturdy plain browser among the giants, on two legs or four; a long low head with a toothless beak, short arms with hoof-like nails and only a small spur on the thumb.",
+"scale":0.53,
+"build":[
+{
+"each":"at by on",
+"rows":[
+[[0,0,0],[1,1,0.86]],
+[[0,0,0],[1,1,0.55],"^neck/"],
+[[2.0,3.6,0],[0.84,0.78,0.85],"^head/"],
+[[0,3.2,0],[1,0.86,1],"^(body|front)/(torso|belly|chest|hips|sacral)"]
+]
+}
+],
+"colors":{
+"body":"#6e7a4e",
+"front":"#6e7a4e",
+"neck":"#6e7a4e",
+"head":"#6e7a4e",
+"tail":"#6e7a4e",
+"back":"#465032",
+"belly":"#cbc596",
+"leg":"#6e7a4e",
+"bill":"#4a4636",
+"spike":"#8a8468"
+},
+"sculpt":{
+"shape":[
+{"id":"thumbSpike","type":"horn","bone":"footFL","color":"@spike","pts":[[1.22,0.24,0.55,0.07],[1.2461,0.2656,0.5564,0.0605],[1.2711,0.2889,0.5622,0.0506],[1.295,0.31,0.5675,0.0402],[1.3178,0.3289,0.5722,0.0291],[1.3394,0.3456,0.5764,0.0167],[1.36,0.36,0.58,0]],"mirror":true}
+]
+}
+},
+"tenontosaurus":{
+"own":true,
+"_about":"Tenontosaurus tilletti, Early Cretaceous (115-108 Ma) of the American west: 7 m, two thirds of it a deep heavy tail stiffened by bony tendons; teeth of Deinonychus were found among its bones again and again.",
+"scale":0.535,
+"build":[
+{
+"each":"at by on x|2|1000|0",
+"rows":[
+[[0,0,0],[1,1,0.85]],
+[[0,0,0],[1,1,0.55],"^neck/"],
+[[2.0,3.6,0],[0.74,0.8,0.9],"^head/"],
+[null,null,null,"jQ+og-fe)kz+"],
+[[0,3.2,0],[1,0.85,1],"^(body|front)/(torso|belly|chest|hips|sacral)"]
+]
+}
+],
+"colors":{
+"body":"#8a6e48",
+"front":"#8a6e48",
+"neck":"#8a6e48",
+"head":"#8a6e48",
+"tail":"#8a6e48",
+"back":"#58452e",
+"belly":"#d8c498",
+"leg":"#8a6e48",
+"bill":"#50402e"
+},
+"sculpt":{"shape":[{"id":"thumbSpike","drop":true}]}
+}
+}
 }

@@ -1,0 +1,310 @@
+{
+ "name":"gorgonopsid",
+ "waist":0.144,
+ "shy":9,
+ "graze":0.3,
+ "kind":"mammal",
+ "headScale":0.961,
+ "headTurn":18,
+ "rear":[-0.24,0.602746,0.0,0.36,0.24,0.168],
+ "front":[0.24,0.642448,0.0,0.36,0.276,0.18],
+ "neck":[0.504,0.732,0.0,0.801344,0.809784,0.0,0.156,0.12],
+ "head":[0.873344,0.845784,0.0,0.18],
+ "muzzle":[1.092884,0.785784,0.0,0.192,0.09,0.084],
+ "nose":[1.353344,0.827784,0.0,0.03],
+ "ears":[0.813344,0.965784,0.084,0.789344,1.169784,0.12,0.06,0.012],
+ "eyes":[0.921344,1.091784,0.12,0.0204],
+ "legs":{
+"front":[0.336,0.504,0.168,0.229614],
+"hind":[-0.288,0.48,0.15,0.2348],
+"radii":[0.0816,0.06,0.0432],
+"foot":[0.0696,0.0408,0.06],
+"shoulder":1.15,
+"thigh":1.4
+},
+ "tail":{"c":[-0.81942,1.10478],"R":0.48,"a0":-0.89,"a1":-1.72,"r1":0.072,"r2":0.03,"n":5,"sway":10,"speed":0.7,"tuft":0.0},
+ "c":{
+"body":"#6e6250",
+"muzzle":"#6a6056",
+"ear":"#635644",
+"leg":"#5c5142",
+"tail":"#665a48",
+"eye":"#c8902a",
+"saddle":"#3a342e",
+"belly":"#a8977a",
+"chestc":"#85765e",
+"throat":"#665e54",
+"mask":"#5a5248",
+"head":"#635644",
+"muzzleC":"#5e564c",
+"lip":"#7a7066",
+"nose":"#332a22",
+"earIn":"#a69c8c",
+"foot":"#463d32",
+"lid":"#2e261e",
+"tip":"#24201c",
+"hoof":"#2a2420",
+"tooth":"#e8dcc0",
+"mouth":"#3a1c18",
+"jaw":"#8c7c62",
+"claw":"#1e1a16"
+},
+ "print":"paw",
+ "sculpt":{
+"keep":[],
+"mesh":{"tris":[8000,2400],"cell":0.01782,"focus":{"head":2.5}},
+"shape":[
+{
+"type":"ell",
+"pat":"scales",
+"each":"c id k color rot",
+"columns":{"r":{"packed":"amy+edp)Qpt(om{&^sm'c][%sS]&smf&v[Nr~Gxbd%rt5o]7m^x%a{@","row":3,"per":1000000,"back":0}},
+"rows":[
+[[0.26304,0.664574,0],"chest",0.09204,"@body"],
+[[0.336,0.8136,0],"withers",0.069,""],
+[[0,0.686317,0],"loin",0.09204,""],
+[[0.04596,0.599825,0],"belly",0.069,"@belly"],
+[[-0.28596,0.665418,0],"rump",0.08052,"@body",[0,0,-8]]
+]
+},
+{
+"color":"@body",
+"each":"type id k pat c r= mirror bone rot pts|4|1000000|0",
+"columns":{"r":{"packed":"aj-|r6Qc+Q`&{^*p2]l&ik+]u%a)|]'|}'","row":3,"per":100000,"back":2}},
+"rows":[
+["ell","scapula",0.05748,"scales",[0.37056,0.68796,0.08568],0,true,null,[0,0,25]],
+["","upperArm",0.06,null,[0.36,0.504,0.141927],0,true,"legFLu"],
+["tube","arm",0.04596,"scales",null,null,true,"",null,"Qk],p_w0vWl&prr&oQFch|&ee,oX3``7ite'Zx-~z7"],
+["ell","thigh",0.05748,"",[-0.28224,0.46104,0.091604],0,true,"legHLu",[0,0,18]],
+["","neck",0.08052,"",[0.636386,0.786104,0.0],0,null,"neck",[0,0,25.9]]
+]
+},
+{
+"mirror":true,
+"pat":"scales",
+"each":"id type bone k color c= r= a b= ra rb kc",
+"columns":{
+"c":{"packed":"pqn+Qgo&{^['ol4re(r0pgn%lg}%an)`dq4fjr(pZZ%p{}&odv(pw-","row":3,"per":1000000,"back":0},
+"r":{"packed":"QVKQ}Ia]N~t5Sm2~Y7Qp.uUDoq+~t5St8`x'~j7x`3oa3","row":3,"per":1000000,"back":2},
+"b":{"packed":"pvu+djz&YlZ'a_Lo^{%Th)`dv;jjm%RSd(a_Ltje&id'","row":3,"per":1000000,"back":2}
+},
+"rows":[
+["forearm","cone","legFLl",0.0288,"@leg",null,null,[0.3264,0.280014,0.136981],0,0.09498,0.05322,0.048],
+["carpal","ell","footFL",0.012,"",0,0],
+["carpalPad","","",0.0072,"@foot",0,0],
+["pastern","cone","",0.0144,"",null,null,[0.3576,0.112014,0.147672],0,0.04752,0.05802],
+["paw","ell","",0.0144,"",0,0],
+["gaskin","cone","legHLu",0.0288,"@leg",null,null,[-0.258,0.36,0.092836],0,0.1131,0.05802,0.048],
+["calc","ell","legHLl",0.0108,"",0,0],
+["hock","cone","",0.0168,"@foot",null,null,[-0.3396,0.23792,0.098385],0,0.0543,0.04596],
+["hpaw","ell","footHL",0.0132,"",0,0]
+]
+},
+{
+"type":"ell",
+"k":0.006,
+"color":"@foot",
+"mirror":true,
+"pat":"scales",
+"r":[0.036,0.021,0.0156],
+"each":"bone id",
+"columns":{"c":{"packed":"adl-mu6Y]s&pg-##a}6#&a}6og-##a}6o}b;nT8u{{(oN##`z%#&`z%pN##`z%","row":3,"per":1000000,"back":4}},
+"rows":[["footFL","toe0"],["","+"],["","+"],["","+"],["footHL","htoe0"],["","+"],["","+"],["","+"]]
+},
+{
+"each":"id type pts|4|1000000|1 color bones k kc pat bone mirror",
+"rows":[
+["tail","sweep","~{a/prS4##Qpb&ayv.~}f4##`ej&`Y%aj%##m-`Q%Qm%##o-~KQu%##R5`Iar%##a-`Apw%##|0o>pw%##p0o6pw%##f0~3Q}%##`0~+az%##Q0`)Q}%##^6p&az%##m5Q,Q}%##W>","@tail",["tail"],0.024,0.006,"scales"],
+["toe0claw","horn","aY~-anAY]s&aT.~j`-olDX]s&~e0~y,ol4##~`)","@claw",null,null,null,null,"footFL",true]
+]
+},
+{
+"type":"horn",
+"mirror":true,
+"color":"@claw",
+"each":"id bone pts|4|1000000|0",
+"rows":[
+["toe1claw","footFL","QpY.anAiZX'aT.anA`}&##ob&as8~j7##oq+"],
+["toe2claw","","QpY.anAxXl'aT.anA`}&##ob&as8~j7##oq+"],
+["toe3claw","","aY~-anAYWQ(aT.anA`}&##ob&as8~j7##oq+"],
+["htoe0claw","footHL","~bv'anAkfv%aT.anA`}&##ob&as8~j7##oq+"],
+["htoe1claw","","~wm'anAkiY&aT.anA`}&##ob&as8~j7##oq+"],
+["htoe2claw","","~wm'anAklk&aT.anA`}&##ob&as8~j7##oq+"],
+["htoe3claw","","~bv'anAko|&aT.anA`}&##ob&as8~j7##oq+"]
+]
+},
+{
+"type":"ell",
+"bone":"head",
+"k":0.03,
+"color":"@head",
+"pat":"scales",
+"each":"id",
+"columns":{
+"c":{"packed":"}Rj4sYc:##|{|2rd~9#,`_4#,pg%#&o{)##o{)o{)##","row":3,"per":1000000,"back":1},
+"r":{"packed":"Q@aQ%pg%##p&a)##~+`-##`+`1##`'~+#&o&##`%#&o*`)","row":3,"per":10000,"back":0}
+},
+"rows":[["skull0"],["+"],["+"],["+"],["+"],["+"],["+"],["+"]]
+},
+{
+"type":"ell",
+"bone":"head",
+"k":0.024,
+"color":"@jaw",
+"each":"id",
+"columns":{
+"c":{"packed":"_fl5d[j8##|gs3S^g8##`x/a}&#&`}&#&o{)#&`}&##~t5pv2##","row":3,"per":1000000,"back":1},
+"r":{"packed":"p>Q<aY%##~'o*##`%~+#&`)##p&x%##Q(#&~'u(","row":3,"per":10000,"back":0}
+},
+"rows":[["mand0"],["+"],["+"],["+"],["+"],["+"],["+"]]
+},
+{
+"each":"id type bone color c r k op mirror kc pat pts|4|1000000|0 rot",
+"rows":[
+["nape","ell","neck","@body",[0.693344,0.989784,0.0],[0.156,0.15,0.141],0.072,null,null,null,"scales"],
+["mouth","tube","head","@mouth",null,null,0.0036,"sub",true,0.0024,null,"nT{@dpy9ax/ai*`nAo>adS%##~y}%`Y%pg=##`in&ob&pW(##`in&oq+as8o>~Ul%`T.pq;ob&"],
+["nostril","ell","","",[1.287344,1.073784,0.045],[0.0132,0.0084,0.0096],0.0048,"",true],
+["noseTip","","","@nose",[1.317344,1.055784,0.0],[0.054,0.054,0.084],null,"paint",null,0.018],
+["brow","","","@head",[0.927344,1.121784,0.084],[0.051,0.018,0.027],0.018,null,true,null,null,null,[0,0,-4]]
+]
+},
+{
+"type":"horn",
+"bone":"head",
+"mirror":true,
+"color":"@tooth",
+"up":[1,0,0],
+"aspect":1.5,
+"each":"id pts|4|1000000|0",
+"rows":[
+["sabre","_uy=dVi:p{j%Qu5Qz,o]`%aT.~t%`}&o]`%aY%`s(ov2~`Y%~t%o]/"],
+["canL","_VT?T|S9p]`%ax/a}&QaY%Qp.`}&o{)QkGpb&~y,"],
+["incisor0","}bc@dVi:pv2Qz,QV+~jG##~t%`s(`nA##~U+"],
+["+","}gY@dVi:asHQz,QV+~jG##~t%`s(`nA##~U+"],
+["+","}qu?dVi:a_]%Qz,QV+~jG##~t%`s(`nA##~U+"]
+]
+}
+],
+"eyes":{"at":[0.921344,1.091784,0.12],"from":[0.897344,1.085784,0.0],"r":0.0192,"iris":"@eye","pupil":"round","lid":"@lid","sink":0.5,"socket":1.1},
+"shade":{"back":0.72,"belly":1.25,"k":0.12,"low":1.25,"on":"@body"}
+},
+ "dinosaur":true,
+ "coats":[
+{
+"each":"name body head jaw leg tail",
+"rows":[["grey-brown"],[""],["rust","#8a5436","#764428","#a87a56","#6c4230","#8a5436"],["slate","#4c5054","#42464a","#7c7c76","#3c4042","#4c5054"]]
+}
+],
+ "_coats":"COATS: grey-brown, rust, slate (guesses: no skin is known)",
+ "_about":"A GORGONOPSID, Inostrancevia alexandri (2027-01-01, code/tools/creaturegen/rework/extinct3/beasts.py) -- EXTINCT: the great killer of the Late Permian, some 255 million years ago, before the first dinosaur; from the Northern Dvina in Russia, and lately South Africa. 3 m long and about 1 m at the shoulder. Neither reptile nor mammal but a therapsid, a cousin on our own line: a bear-long trunk on strong, HALF-SPRAWLED legs, flat clawed feet, a thick short tail, and a skull 60 cm long, broad behind and deep in the snout, with SABRE TEETH twelve centimetres long that hung bare past a deep square chin; no outer ears. From the Andrewsarchus's trunk at .6, its head made anew. Hide bare. Coats: grey-brown, rust, slate.",
+ "variants":{
+"Cynognathus":{
+"own":true,
+"scale":0.84,
+"colors":{
+"body":"#7a5e42",
+"head":"#745a40",
+"muzzle":"#6a523c",
+"muzzleC":"#6a523c",
+"jaw":"#a08a6a",
+"belly":"#b89e7a",
+"chestc":"#9a8060",
+"throat":"#a88e6c",
+"saddle":"#4e3a28",
+"leg":"#5e4834",
+"foot":"#46362a",
+"tail":"#664e38",
+"mask":"#5e4834",
+"ear":"#745a40",
+"hairC":"#5a4430"
+},
+"sculpt":{
+"shape":[
+{"pat":"agouti","each":"id","rows":[["chest"],["withers"],["loin"],["belly"],["rump"],["scapula"]]},
+{"id":"upperArm","r":[0.126,0.126,0.0858]},
+{
+"pat":"agouti",
+"each":"id r= ra rb pts|4|1000000|0",
+"columns":{
+"r":{
+"packed":"Zhc(QU])d^]'Yeg'~Vd({uZ&~o6Sm2cV9Q^X%Zx)WQJ~`I~W*Sb=QsCog-dV9~rCUW)xXN#LQz<QQu%Qyh'##p{)aY=##~t5~yD##`_4~qT%",
+"row":3,
+"per":1000000,
+"back":0
+}
+},
+"rows":[
+["arm",null,null,null,"Qk],p_w0vWl&|~~&oQFch|&ee,{p4``7ite'Zx-lz9"],
+["thigh",0],
+["neck"],
+["forearm",null,0.104478,0.058542],
+["carpal",0],
+["carpalPad",0],
+["pastern",null,0.052272,0.063822],
+["paw",0],
+["gaskin",null,0.12441,0.063822],
+["calc",0],
+["hock",null,0.05973,0.050556],
+["hpaw",0],
+["toe0",0],
+["+",0],
+["+",0],
+["+",0],
+["htoe0",0],
+["+",0],
+["+",0],
+["+",0],
+["tail",null,null,null,[[-0.51732,0.73176,0,0.108],[-0.54168,0.71328,0,0.10245092],[-0.56724,0.69636,0,0.09676505],[-0.59382,0.68106,0,0.09095839],[-0.6213,0.66756,0,0.08522731],[-0.64962,0.6558,0,0.07940535],[-0.6786,0.6459,0,0.07359926],[-0.70818,0.63786,0,0.06782223],[-0.73818,0.63168,0,0.06208806],[-0.76854,0.62748,0,0.05641252],[-0.79908,0.6252,0,0.05080615],[-0.82974,0.6249,0,0.04546446],[-0.86034,0.62652,0,0.04039674],[-0.89076,0.63012,0,0.03588]]],
+["skull0",0],
+["+",0],
+["+",0],
+["+",0],
+["+"],
+["+"],
+["+"],
+["+"]
+]
+},
+{
+"each":"id r pat type bone pts|4|1000|0 k color",
+"rows":[
+["mand0",[0.06,0.0675,0.15]],
+["+",[0.06,0.05625,0.13125]],
+["+",[0.06,0.0525,0.10875]],
+["nape",null,"agouti"],
+["sagittal",null,null,"tube","head","QDaU%##Hf(u%##,z(A##3",0.03,"@head"]
+]
+},
+{
+"type":"horn",
+"bone":"head",
+"color":"@tooth",
+"mirror":true,
+"each":"id pts|4|1000|0",
+"rows":[
+["canU","zX%aQ%V'D0U'8-7~%%9"],
+["post0","fPzP{'4##U%*)'K##-"],
+["+","}Q%zPw'4##U%*)'K##-"],
+["+","gS%zPs'4##U%*)'K##-"],
+["+","~T%zPo'4##U%*)'K##-"],
+["+","hV%zPk'4##U%*)'K##-"]
+]
+},
+{
+"type":"ell",
+"op":"paint",
+"color":"@saddle",
+"kc":0.03,
+"r":[0.024,0.12,0.26],
+"each":"id",
+"columns":{"c":{"packed":"a1[J##~7ZJ#<","row":3,"per":1000,"back":1}},
+"rows":[["barC0"],["+"],["+"],["+"],["+"],["+"]]
+},
+{"id":"brow","drop":true},
+{"id":"sabre","drop":true}
+]
+}
+}
+},
+ "_variants":"VARIANTS: Cynognathus (EXTINCT: the DOG-JAW of the early Triassic, 245 million years ago, 1.8 m long, on every southern land: a head like a wolf's made too big, 40 cm of it, wide at the cheeks where the jaw muscles lay, with dog's teeth of three kinds; near the line that became mammals, and maybe already FURRED)"
+}

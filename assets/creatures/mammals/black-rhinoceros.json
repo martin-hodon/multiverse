@@ -1,0 +1,245 @@
+{
+ "headForm":"bovid",
+ "name":"black-rhinoceros",
+ "graze":0.45,
+ "kind":"mammal",
+ "headScale":0.752,
+ "headTurn":8,
+ "fur":false,
+ "rear":[-0.68,1.02,0.0,0.765,0.527,0.51],
+ "front":[0.425,1.088,0.0,0.7225,0.51,0.51],
+ "neck":[0.8925,1.19,0.0,1.292301,1.095327,0.0,0.357,0.289],
+ "head":[1.438291,1.048763,0.0,0.272],
+ "muzzle":[1.584281,1.0022,0.0,2.022251,0.86251,0.0,0.17,0.136],
+ "ears":[1.290982,1.254115,0.119,1.219611,1.4105,0.17,0.0595,0.0255],
+ "eyes":[1.637932,1.061797,0.17,0.0187],
+ "legs":{"front":[0.68,0.8925,0.323,0.51],"hind":[-0.8755,0.952,0.306,0.578],"radii":[0.17,0.136,0.119],"foot":[0.136,0.0595,0.1275]},
+ "tail":{"path":[[-1.054,1.377],[-1.3005,1.292],[-1.34725,1.02],[-1.326,0.765]],"r1":0.0527,"r2":0.0289,"tuft":0.0,"sway":14,"speed":1.0},
+ "extras":[
+{
+"parent":"head",
+"r2":0.01275,
+"color":"#6a6258",
+"each":"id from to r1",
+"rows":[["horn",[1.9975,0.918,0.0],[2.125,1.428,0.0],0.102],["horn2",[1.7425,1.02,0.0],[1.785,1.2325,0.0],0.0765]]
+}
+],
+ "c":{
+"body":"#6a635c",
+"front":"#746c64",
+"muzzle":"#8a867e",
+"ear":"#77726a",
+"leg":"#5c554e",
+"foot":"#6c6358",
+"eye":"#2a2018",
+"skin":"#6a635c",
+"back":"#605a54",
+"belly":"#756b62",
+"dust":"#75695a",
+"fold":"#544e48",
+"horn":"#4a443c",
+"hornTip":"#564e44",
+"lip":"#625a52",
+"nail":"#857e72",
+"earIn":"#9a8a80",
+"lid":"#5a554e",
+"tuft":"#3a3530",
+"tail":"#7c776f"
+},
+ "print":"pad",
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.0289,"tris":[7500,2400],"focus":{"head":4,"tail":4}},
+"shape":[
+{
+"type":"ell",
+"each":"id k color rot kc",
+"columns":{
+"c":{"packed":"jp%Vd-##z6pt&##fy)#&a^'f>##eY2y~.##a_*Z[,##z{%zp&##z6fU&##ay4kM##","row":3,"per":10000,"back":4},
+"r":{"packed":"[|`&pbV%urY%y}MUlEUg6`Y=aj)`t%~l1Z[,~`/fg7pY>Qq=kzCWl3tl%y}Mhj.tn+jp%Ub'Zr*`}@Ub'`i&","row":3,"per":100000,"back":0}
+},
+"rows":[
+["barrel",0.136,"@skin"],
+["saddle",0.119,"@back"],
+["withers",0.102,""],
+["hump",0.119,""],
+["rump",0.119,"",[0,0,12]],
+["belly",0.136,"@belly"],
+["chest",0.102,"@skin"],
+["neck",0.102,"",[0,0,-25]],
+["neckFold2",0.0255,"@fold",[0,0,-15],0.01275]
+]
+},
+{
+"mirror":true,
+"each":"id type bone k color c= r a b ra rb pat rot kc",
+"columns":{"c":{"packed":"fy)aT.QR'k+`R(k+aQ%jf)##yi3av+j+u'`v+##","row":3,"per":10000,"back":0}},
+"rows":[
+["scapula","ell","legFLu",0.085,"@skin",0,[0.255,0.357,0.17],null,null,null,null,null,[0,0,15]],
+["arm","cone","",0.068,"@leg",null,null,[0.68,0.85,0.323],[0.68,0.3825,0.323],0.1955,0.1275,"bark"],
+["elbowFold","ell","",0.0255,"@fold",0,[0.153,0.051,0.17],null,null,null,null,null,[0,0,20],0.01275],
+["fore","cone","legFLl",0.0425,"@dust",null,null,[0.68,0.391,0.323],[0.697,0.102,0.323],0.12325,0.1105,"bark"],
+["foot","ell","footFL",0.034,"@foot",0,[0.136,0.0595,0.1275]],
+["thigh","","legHLu",0.085,"@skin",0,[0.306,0.391,0.2125],null,null,null,null,null,[0,0,-10]],
+["gaskin","cone","",0.051,"@leg",null,null,[-0.833,0.6375,0.306],[-0.918,0.374,0.306],0.1615,0.1105,"bark"],
+["cannon","","legHLl",0.034,"@dust",null,null,[-0.918,0.3825,0.306],[-0.8755,0.102,0.306],0.1105,0.10625,""],
+["hfoot","ell","footHL",0.034,"@foot",0,[0.136,0.0595,0.12325]]
+]
+},
+{
+"type":"horn",
+"color":"@nail",
+"mirror":true,
+"up":[0,1,0],
+"aspect":0.6,
+"flat":0.7,
+"each":"id bone pts|4|1000000|0",
+"rows":[
+["nail0","footFL","a|Y5khQ%p}|)ky@Q|<j}*jT:fV)k_6eV)`V4yp&pv,je&Uz+U{.Vb'jMZ|&~c8"],
+["hnail0","footHL","~oV5khQ%Qyn)ky@[x<j}*jT:fV)uZ6eV)UZ4yp&fz,je&`v+U{.a^'jMZ|&~c8"],
+["nail1","footFL","Vpn5[~NkQU+ky@zoEjq(##fV)ft<ye'##yp&f{/tl%##U{.Qj(ZB##~c8"],
+["hnail1","footHL","~Qq4[~NQ[r*ky@zoEjq(##fV)ft<ye'##yp&f{/tl%##U{.Qj(ZB##~c8"],
+["nail2","footFL","a|Y5khQ%fS[,ky@Q|<j}*kT:fV)k_6eV)aV4yp&pv,je&Vz+U{.Vb'jM[|&~c8"],
+["hnail2","footHL","~oV5khQ%Qlu+ky@[x<j}*kT:fV)uZ6eV)VZ4yp&fz,je&av+U{.a^'jM[|&~c8"]
+]
+},
+{
+"each":"id type color bone k c= r= rot pts|4|1000000|0 mirror fair up a b ra rb op _about tip tipAt root|3|1000000|0 edge|3|1000000|0 thick slope face cup inner innerRim hair",
+"columns":{
+"c":{"packed":"`lyCtjh<##x[`.Twv)##VuHg^o&fTh%RU})bUp%eTh%j|{(tve%pbn&UV|]%|gs,obn&","row":3,"per":1000000,"back":0},
+"r":{"packed":"pdu)fmx'pcZ(jSZ(eSY&yea&tpS%v{c%hQf%ekCStp%vc_%[bU&pwi&zdFelFhk(sSU%","row":3,"per":1000000,"back":3}
+},
+"rows":[
+["skull","ell","@skin","head",0.07191,0,0,[0,0,-14]],
+["face","cone","","",0.06392,null,null,null,null,null,null,null,[1.533782,1.064827,0.0],[1.880104,0.91155,0.0],0.16779,0.102831],
+["lip","ell","@lip","",0.05593,0,0,[0,0,16]],
+["nostril","","@lid","",0.009588,0,0,[0,25,-4],null,true,null,null,null,null,null,null,"sub","(2026-11-07 audit) the nostrils: the muzzle was a blank blob"],
+["jaw","","@skin","",0.05593,0,0,[0,0,-16]],
+["cheek","","","",0.05593,0,0,[0,0,16],null,true],
+["horn","horn","@horn","",null,null,null,null,"VkeKiiX7##VcU&i3jyR&#&{IR}z(##Tu9bm<__q'##Tu9pW[%mq[&##sW6xfn%igT%##dq4nkBqv7##s}3",null,0.051935,[0,1,0],null,null,null,null,null,null,"@hornTip",0.6],
+["horn2","","","",null,null,null,null,"cxXHvgr9##V{s%sz*yVm%#&pf5sio'##a]=`sJWY^&##d~AQ]8tgY%##`p;",null,0.03995,[0,1,0]],
+["ear","fin","@ear","earL",null,null,null,null,null,true,{"r":0.017378,"sink":3},null,null,null,null,null,null,null,null,null,"}qo?^qt?WSz&id3|S.kgI","p~m?Ubs?rw['[l([iG_cLtx'`o;ey6~]&t~:z}1^U%mw:ka.y0Xs:Zv+R={u:z])kj%yY;^f&g{&w~;dj%Q`,zl@Ua4Uv.ny.`VHng)zZ4|l9`W(]{5oS6{^'y]7gq3nf&mp8uy1jw%yY:`]0eCfi<{q-_>Ur?Zr*lh1wTU%|u.",0.01142,0.3,[0.8779,-0.3382,0.339],0.9,"@earIn",0.00714],
+["tailDock","ell","@back",null,0.051,0,0,[0,0,30]],
+["tail","tube","@tail","tail",0.0187,null,null,null,"e~V;QQ[B##[SX%UWe&ju4##oR)oW}%t|x%##Zr*twi%UWe&##oR)y_7o{u&##Ub'V{.ZrX'##Ub'"],
+["tailBrush","","@tuft","",0.0187,null,null,null,"th[ApR^9##a}@Vx%ZkY%##fo-z{%t~[%##tm(fU&yxa%##`a0ai&oRn%##U|1",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1]
+]
+},
+{
+"type":"tube",
+"bone":"tail",
+"color":"@tuft",
+"hair":1,
+"k":0.012155,
+"each":"id pts|4|1000000|0",
+"rows":[
+["tailLock1","yjVA[kw8Qx0ka<p_+oRn%[^2##k+ytw%oS,~u*zX%ytw%eV)`w."],
+["+","tvdA[kw8VX.ka<ec+oRn%[]/##kg,ytw%Uc*~u*pj*~n|%`R(`w."],
+["+","eUiA[kw8yp&ka<j]0oRn%~Q'##[]/ytw%kp%~u*z}+tzr%VU%`w."],
+["+","ZV`A[kw8~w0ka<~]&oRn%Z^2##aj)ytw%pS,~u*Qj(ytw%fV)`w."],
+["+","`xQA[kw8UX.ka<Ve0oRn%Z]/##ot&ytw%Vc*~u*o:~n|%aR(`w."]
+]
+},
+{
+"type":"ell",
+"bone":"head",
+"color":"@lip",
+"each":"id c r k rot",
+"rows":[["lipHook",[1.982061,0.808735,0.0],[0.03825,0.0765,0.0357],0.02975,[0,0,-16]],["lipLow",[1.892811,0.791735,0.0],[0.06375,0.02975,0.0595],0.02125]]
+}
+],
+"eyes":{"at":[1.634757,1.060533,0.15181],"from":[1.51955,1.027498,0.0],"r":0.017578,"iris":"#2a2018","pupil":"round","lid":"@lid"},
+"shade":{"back":0.84,"belly":1.1,"low":0.96,"on":"@skin"}
+},
+ "mount":{"h":1.9125,"speed":1.4},
+ "shy":5,
+ "coats":[{"each":"name skin back dust leg belly","rows":[["grey"],[""],["red with dust","#8a6248","#7c563e","#966a4a","#7a5640","#8c6a54"]]}],
+ "_about":"THE BLACK RHINOCEROS, Diceros bicornis (2027-01-01, code/tools/creaturegen/rework/living5/beasts.py), no blacker than the white one: the browser of Africa's thornbush, from the white rhino's sculpt at .85, 1.5 m at the shoulder -- a HOOKED, GRASPING UPPER LIP to pluck twigs where the white has a broad mower's mouth, a shorter head carried HIGH, no hump on the neck, a HOLLOW back, rounder ears, two slim horns, the front one often over half a metre. Short-sighted and quick to charge a noise. A hundred thousand in 1960, two and a half thousand in 1995, some six thousand now. Coats: grey, red with the dust it has rolled in.",
+ "variants":{
+"Toxodon":{
+"own":true,
+"scale":1.1,
+"colors":{
+"body":"#7a6450",
+"front":"#7a6450",
+"muzzle":"#8a7460",
+"ear":"#6a5644",
+"leg":"#66523f",
+"foot":"#5a4a3c",
+"skin":"#786250",
+"back":"#66523f",
+"belly":"#8a7460",
+"dust":"#6c5844",
+"fold":"#5a4838",
+"lip":"#8e7866",
+"tail":"#5e4c3c",
+"tooth":"#e0d2b0"
+},
+"sculpt":{
+"shape":[
+{
+"pat":"coarse",
+"each":"id r",
+"rows":[["barrel"],["saddle"],["withers",[0.3825,0.282625,0.3561075]],["hump",[0.31824,0.2142,0.26928]],["rump"],["chest"],["neck"],["scapula"],["skull"]]
+},
+{"id":"face","a":[1.53,1.06,0],"b":[1.86,0.9,0],"ra":0.175,"rb":0.14},
+{"id":"lip","c":[1.95,0.835,0],"r":[0.07,0.065,0.15]},
+{"id":"nostril","c":[1.994801,0.960003,0.087915]},
+{"id":"cheek","pat":"coarse"},
+{"id":"lipLow","c":[1.88,0.775,0],"r":[0.11,0.045,0.135]},
+{"id":"muzzleT","type":"ell","bone":"head","c":[1.9,0.88,0],"r":[0.13,0.1,0.175],"rot":[0,0,-24],"k":0.05,"color":"@muzzle"},
+{"id":"incis","type":"box","bone":"head","c":[1.985,0.785,0.034],"r":[0.014,0.03,0.028],"k":0.004,"color":"@tooth","mirror":true},
+{"id":"neckFold2","drop":true},
+{"id":"horn","drop":true},
+{"id":"horn2","drop":true},
+{"id":"lipHook","drop":true}
+]
+}
+},
+"Trigonias":{
+"own":true,
+"scale":0.8,
+"colors":{
+"body":"#85796a",
+"front":"#8a7e6f",
+"muzzle":"#8e8272",
+"ear":"#74695b",
+"leg":"#6c6154",
+"foot":"#665b4f",
+"skin":"#85796a",
+"back":"#6e6355",
+"belly":"#9c8f7e",
+"dust":"#71665a",
+"fold":"#5f5549",
+"lip":"#90846f",
+"tail":"#665b4f",
+"tusk":"#e2d6b8"
+},
+"sculpt":{
+"shape":[
+{
+"each":"id c drop r a b fair root edge thick type bone pts|4|10000000|0 color mirror",
+"rows":[
+["barrel",null,null,[1.08375,0.4794,0.4896]],
+["hump",null,null,[0.2448,0.08568,0.20196]],
+["belly",null,null,[0.765,0.225216,0.412148]],
+["skull",[1.42536598,1.116332,0.0]],
+["face",null,null,null,[1.50175508,1.064827,0.0],[1.82729776,0.91155,0.0]],
+["lip",[1.86720734,0.851235,0.0]],
+["nostril",[1.90221294,0.972003,0.067915]],
+["jaw",[1.6470584,0.895967,0.0]],
+["cheek",[1.4358216,0.961594,0.11985]],
+["ear",null,null,null,null,null,{"r":0.0191158,"sink":3},[[1.24391947,1.26480645,0.1335704],[1.26005401,1.27601655,0.0918276]],[[1.24212135,1.26331705,0.1511572],[1.24691911,1.30287305,0.1961351],[1.24287617,1.32921475,0.2171583],[1.24050314,1.35482495,0.2327233],[1.23935643,1.38025805,0.2442458],[1.23905657,1.40558115,0.252938],[1.23963871,1.43097245,0.258801],[1.24125692,1.45680815,0.2615301],[1.24431549,1.48353375,0.2598119],[1.2530166,1.51538425,0.2416179],[1.26432546,1.50326555,0.2013909],[1.27006313,1.48520025,0.177335],[1.27439766,1.46524515,0.1572215],[1.27783881,1.44378965,0.1397359],[1.28041243,1.42075675,0.1242721],[1.28233257,1.39603425,0.1106266],[1.28306361,1.36872345,0.0998125],[1.28245148,1.33785745,0.0923325],[1.26831567,1.28318855,0.0803051]],0.012562],
+["lipLow",[1.83924234,0.791735,0.0]],
+["tuskT",null,null,null,null,null,null,null,null,null,"horn","head","xjcQ-fq^R([w}.zic(Vbb3ftY&VRi'thKuSu,kpp+uhKURi'","@tusk",true],
+["neckFold2",null,true],
+["horn",null,true],
+["horn2",null,true],
+["lipHook",null,true]
+]
+}
+]
+}
+}
+},
+ "_variants":"VARIANTS: Toxodon (EXTINCT: the toxodon of South America, 1.5 m at the shoulder and over a tonne, until 10,000 years ago: a hornless rhinoceros's body, high at the withers, with a hippopotamus's BROAD MUZZLE and chisel teeth bowed like a drawn bow. Darwin bought a skull of it for eighteen pence; boys had set it up to throw stones at the teeth); Trigonias (EXTINCT: one of the first true rhinoceroses, Colorado 35 million years ago, 1.2 m at the shoulder: a rhinoceros BEFORE THE HORN, long in the body, the back straight, four toes still on the fore foot, its weapons a pair of chisel tusks below)"
+}

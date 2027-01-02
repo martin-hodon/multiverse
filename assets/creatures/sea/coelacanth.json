@@ -1,0 +1,129 @@
+{
+ "kind":"parts",
+ "facet":false,
+ "flags":{"fly":{"alt":[0.5,3],"speed":[0.15,0.6],"hz":0.6}},
+ "colors":{"body":"#46597a","back":"#34445f","pale":"#5e6e8a","fin":"#3a4a66","tail":"#3a4a66","fleck":"#d4d8dc","gill":"#1e2838","dark":"#10161f"},
+ "coats":[{"each":"name body back pale fin tail fleck","rows":[["blue"],[""],["Sulawesi, brown","#6e5a46","#544232","#857260","#5c4a3a","#5c4a3a","#d8c8a4"]]}],
+ "_about":"THE COELACANTH, Latimeria chalumnae (2027-01-01, code/tools/creaturegen/rework/living5/fishes.py): a fish known from stones 400 million years old and thought dead with the dinosaurs, until a trawler off South Africa brought one up three days before Christmas 1938. 1.7 m long, steel blue flecked with white, in hard rough scales; its paired fins stand on FLESHY STALKS and move crosswise like the legs of a walking beast, a THREE-LOBED TAIL with a little tuft in the middle, a hinge within the skull. By day it hangs in lava caves of the Comoros 200 m down, by night it drifts head down over the bottom; it bears living young after five years. Coats: the blue one; the brown one of Sulawesi; a fossil sea's.",
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[0.85,0,0],"c":[0.374,0,0],"b":[-0.102,0,0],"r1":0.16434,"r2":0.13147},"pos":[0,0,0],"color":"@body"},
+{
+"color":"@body",
+"each":"id parent shape size pos anim",
+"rows":[
+["mid","body","tube",{"a":[0,0,0],"c":[-0.119,0,0],"b":[-0.238,0,0],"r1":0.13147,"r2":0.08217},[-0.102,0,0],{"axis":"y","deg":3,"speed":0.6,"phase":0}],
+["stock","mid","",{"a":[0,0,0],"c":[-0.102,0,0],"b":[-0.204,0,0],"r1":0.08217,"r2":0.0493},[-0.238,0,0],{"axis":"y","deg":9,"speed":0.6,"phase":-0.9}],
+["tail","stock","tri",{"a":[0,0,0],"b":[-0.306,0.16434,0],"c":[-0.306,-0.16434,0],"r":0.01643},[-0.204,0,0],{"axis":"y","deg":15,"speed":0.6,"phase":-1.8}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.0102,"tris":[6000,1800]},
+"shade":{"back":"@back","belly":"@pale","k":0.085,"at":0.017,"mode":"mix","tol":0.3},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"pat":"scales",
+"frame":{"o":[0,0,0],"u":[1,0,0],"v":[0,1,0],"r":0.102},
+"each":"id bone",
+"columns":{
+"c":{"packed":"u|x%ZY&##^aU&bX'#&[5##&Z6##%l'#&k&##&4##%R'#&X%#&V(#&i*##&3##%k'#&L##&7##%#,","row":3,"per":100000,"back":1},
+"r":{
+"packed":"aR(fx&aR(s_0Q^(SFe{3_y'u|&m6Qf%bQ%##nCu<##}:c0##f3#&X8T6##}4[1##^/q*##a6t/##^)a&##o,r+##Y'k%##z?|/Xz*xl%j%`~)ra%t,",
+"row":3,
+"per":100000,
+"back":1
+},
+"k":{"packed":"~P{T&x@T1`(#&a*{.`1d5_6{8e8k<W=V:","row":1,"per":100000,"back":0,"flat":1}
+},
+"rows":[["trunk0"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+","mid"],["+",""],["+","stock"],["+",""],["+","tail"],["+",""],["+",""]]
+},
+{
+"each":"id type color pts|3|100000|1 r tris bones skin= nrm pat frame mirror k bone kc op c",
+"columns":{"skin":{"packed":"#BfPfPfPfPfPfPfPfP#BePePePePePePePeP","row":12,"per":1000,"back":0}},
+"rows":[
+["mouth","horn","@dark",[[0.8602,-0.0374,0,0.00833],[0.799,-0.0612,0.07791,0.00694],[0.731,-0.0748,0.08749,0.00555],[0.68,-0.0714,0.09474,0]],null,null,null,null,null,null,null,true],
+["gill","tube","@gill",[[0.4845,0.119,0.08925,0.0051],[0.4437,0.0357,0.11662,0.00595],[0.4369,-0.05355,0.11424,0.00595],[0.4573,-0.119,0.08925,0.0051]],null,null,null,null,null,null,null,true,0.0017,null,0.0085,"paint"],
+["jaw","ell","@body",null,[0.102,0.034,0.0646],null,null,null,null,null,null,null,0.0204,null,null,null,[0.7395,-0.0935,0]],
+["dorsal","membrane","@fin","aY=`y3##Zm=qR/##y6ow(##[S%ek'##YS%ck'#&xV&#&vV&##z6Xq%##z6~p%##r]%p+##n]%r+##f-dr&##",0.00187,[11,0,1,11,1,2,4,5,6,3,4,6,2,3,6,11,2,6,11,6,7,11,7,8,8,9,10,8,10,11],["body"],0,{"packed":"#&fP#e%","row":3,"per":1000,"back":0},"finrays",{"o":[0.17,0.16025,0],"u":[-0.02665,0.99964,0],"v":[-0.99964,-0.02665,0],"r":0.23918}],
+["dorsal2Lobe","tube","@body",[[-0.1598,0.1224,0,0.0476],[-0.21284,0.19312,0,0.0476],[-0.25568,0.25024,0,0.03094]],null,null,null,null,null,null,null,null,0.0204,"mid"],
+["dorsal2","membrane","@fin","w_5kc8##Zw4VY6##r9eZ&##]V%jS%##XV%nS%##n0tj%##t0vj%##`<^M##`<YM##in%j?##in%f?##oS%`N##kS%`N##X{%dP##",0.00187,[12,13,0,11,12,0,10,11,0,9,10,0,7,8,9,7,9,0,4,5,6,3,4,6,2,3,6,1,2,6,1,6,7,0,1,7],["mid"],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"#&fP#q%","row":3,"per":1000,"back":0},"finrays",{"o":[-0.20356,0.18074,0],"u":[-0.53947,0.842,0],"v":[-0.842,-0.53947,0],"r":0.17779}],
+["analLobe","tube","@body",[[-0.2278,-0.119,0,0.0476],[-0.28084,-0.18972,0,0.0476],[-0.32368,-0.24684,0,0.03094]],null,null,null,null,null,null,null,null,0.0204,"mid"],
+["anal","membrane","@fin","SR<eS8##ej;Rx5##r9dZ&##]V%kS%##XV%oS%##n0uj%##t0wj%##`<_M##`<ZM##in%k?##kn%g?##kS%_N##mS%_N##X{%cP##",0.00187,[12,13,0,11,12,0,10,11,0,9,10,0,7,8,9,7,9,0,4,5,6,3,4,6,2,3,6,1,2,6,1,6,7,0,1,7],["mid"],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"#&eP#q%","row":3,"per":1000,"back":0},"finrays",{"o":[-0.27156,-0.17734,0],"u":[-0.53947,-0.842,0],"v":[-0.842,0.53947,0],"r":0.17779}],
+["pectoralLobe","tube","@body",[[0.38337,-0.06033,0.08667,0.0612],[0.32338,-0.10941,0.16302,0.0612],[0.27277,-0.15083,0.22744,0.03978]],null,null,null,null,null,null,null,true,0.0204],
+["pectoral","membrane","@fin","}cHcj0xR3u|Hgs.bY1q<uu%mx%sa%tT%Y+oa%xT%W+b2X^%^^%d2]^%^^%p@RCyNr@~B}Nk|%V/n`%s|%Z/l`%e^%vOp(i^%zOz(q^&d;ps%",0.00187,[13,0,1,13,1,2,13,2,3,7,8,9,7,9,10,13,3,4,6,7,10,6,10,11,6,11,12,5,6,12,4,5,12,4,12,13],["body"],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"{_Kd}_%pui%#q%","row":3,"per":100000,"back":0},"finrays",{"o":[0.33435,-0.10044,0.14906],"u":[-0.60151,-0.40343,0.68951],"v":[-0.69265,0.69341,-0.19855],"r":0.23046},true],
+["pelvicLobe","tube","@body",[[0.00854,-0.12744,0.05946,0.051],[-0.03844,-0.19322,0.10644,0.051],[-0.07689,-0.24704,0.14489,0.03315]],null,null,null,null,null,null,null,true,0.0204],
+["pelvic","membrane","@fin","r&jZ8ly-_4VX6qt,h1cS&uU%qZ%vNZ(mZ%vN_(|*xe%VFR+xe%ZFV9rJn=T9rJl=wl%X?jG{l%Z?lGgW%~Ix&oW%~Iv&^x%WORS%",0.00187,[12,13,0,11,12,0,10,11,0,9,10,0,7,8,9,7,9,0,4,5,6,3,4,6,2,3,6,1,2,6,1,6,7,0,1,7],["body"],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"ba>mWNoaz%#q%","row":3,"per":100000,"back":0},"finrays",{"o":[-0.03011,-0.18156,0.09811],"u":[-0.56345,-0.65839,0.49904],"v":[-0.78191,0.62001,-0.06485],"r":0.19002},true],
+["caudU","","@tail","~`Q%fo-##[hP}d*##tIe['##eU&Yu&##eU&^u&#&wW&#&wW&##Rz%nM##~y%nM##kp%o`%##kp%s`%##a@l_%##",0.00187,[2,3,4,1,2,4,1,4,5,1,5,6,1,6,7,1,7,8,8,9,10,1,8,10,11,0,1,1,10,11],["stock","tail"],0,{"packed":"#&fP#e%","row":3,"per":1000,"back":0},"",{"o":[-0.6035,0.0582,0],"u":[0.41897,0.908,0],"v":[-0.908,0.41897,0],"r":0.19273}],
+["caudL","","","~`Q%uo-##[hPee*##tIb['##eU&Zu&##eU&Xu&#&xW&#&xW&##Rz%oM##~y%oM##kp%n`%##kp%r`%##a@k_%##",0.00187,[2,3,4,1,2,4,1,4,5,1,5,6,1,6,7,1,7,8,8,9,10,1,8,10,11,0,1,1,10,11],["stock","tail"],0,{"packed":"#&eP#e%","row":3,"per":1000,"back":0},"",{"o":[-0.6035,-0.05824,0],"u":[0.41904,-0.90797,0],"v":[-0.90797,-0.41904,0],"r":0.1927}],
+["caudal","","","~jp%pQ&##tho%UU%##YS%kM##&Ze%##%Ze%##ZS%ea%##]S%ea%##]S%fa%##ZS%fa%##%[e%##&[e%##YS%jM##",0.00187,[3,4,5,2,3,5,1,2,5,1,5,6,1,6,7,1,7,8,1,8,9,1,9,10,1,10,11,0,1,11],["tail"],0,{"packed":"#&fP#e%","row":3,"per":1000,"back":0},"",{"o":[-0.765,0,0],"u":[-0.97664,0.21486,0],"v":[-0.21486,-0.97664,0],"r":0.08703}]
+]
+},
+{
+"type":"ell",
+"k":0.0017,
+"kc":0.0051,
+"color":"@fleck",
+"op":"paint",
+"mirror":true,
+"each":"id bone",
+"columns":{
+"c":{
+"packed":"ci?][%iW+QYT%SV0^_%ciQ%Rp)im%pql%rR)c](YS=mX.na&dj(Rx8a0j~Q%RK[Q'nyW%zS8^V's[L}b&]<kVa%Yi4RK^t.ly+yU%R|]%sk%e-lk-|e1zV&mvEgOSn%q;_Bl<y[6sY6rT't^Y%[V&ob(_d<[Y2ck%^i=zV%}{&rwKco5VQ%aUEzr:xh%x}k%sb8W9t|1`m+]7a]7ST+{a'UWb&k}+`e+^dC|])Y0",
+"row":3,
+"per":100000,
+"back":0
+},
+"r":{
+"packed":"Ve&xy%ua&aDb0##T~%d7##_D{4##i.]C##a9|+##s-Z*##r1q;##e<F##~?~I##hPf(##}<R3##QBY6##OgL##Z9g9##o*0##S&Q:##ZLcP##{Ml)##|1X3##`7_G##l,WW%##Nn*##y>fN##_1Y;##~,_)##",
+"row":3,
+"per":100000,
+"back":0
+}
+},
+"rows":[
+["fleck0","mid"],
+["+"],
+["+","mid"],
+["+"],
+["+"],
+["+"],
+["+","mid"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+","mid"],
+["+","stock"],
+["+","mid"],
+["+"],
+["+"],
+["+","mid"],
+["+",""],
+["+","stock"],
+["+"],
+["+"]
+]
+}
+],
+"eyes":{
+"at":[0.731,0.034,0.07671],
+"from":[0.714,0.0306,0],
+"r":0.02295,
+"color":"#0a0a08",
+"iris":"#d8d8b0",
+"pupil":"round",
+"lid":"@body",
+"sink":0.35,
+"bone":"body"
+}
+},
+ "name":"coelacanth"
+}

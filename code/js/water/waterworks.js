@@ -171,7 +171,7 @@ export function createWaterworks({ sky, sunDir, sunCol }) {
   const playOf = (q, seed = 0) => [...(q.play ?? [0, 0, 0]), seed];   // (show, ring, angle; a seed)
 
   // strands: [{ p, v, r, secs, play? }]; falls: [{ a, b, out: [x, z] m/s, h, play?, lane?, joined? }] (the lip from a to b, falling h);
-  // pools: [{ pts: [[x, z]] round, y, flow?, play? }] (convex, the middle its mean); froth: [{ p, half: [along, across], yaw?, play? }]; spray: [{ p, size, drift: [x, z] }]
+  // pools: [{ pts: [[x, z]] round, y, flow?, play? }] (any outline: a lake with its bays too); froth: [{ p, half: [along, across], yaw?, play? }]; spray: [{ p, size, drift: [x, z] }]
   function add(scene, { strands = [], falls = [], pools = [], froth = [], spray = [] }) {
     const made = [], box = new THREE.Box3(), grow = (...p) => box.expandByPoint(new THREE.Vector3(...p));
     for (const s of strands) { const up = Math.max(0, s.v[1]) ** 2 / 2 / G; grow(...s.p); grow(s.p[0] + s.v[0] * s.secs, s.p[1] + up, s.p[2] + s.v[2] * s.secs); }
@@ -184,9 +184,9 @@ export function createWaterworks({ sky, sunDir, sunCol }) {
     if (pools.length) {
       const pos = [], flow = [], play = [], idx = [];
       for (const q of pools) {
-        const n = q.pts.length, o = pos.length / 3, m = q.pts.reduce((a, p) => [a[0] + p[0] / n, a[1] + p[1] / n], [0, 0]);
-        for (const [x, z] of [m, ...q.pts]) { pos.push(x, q.y, z); flow.push(...(q.flow ?? [0, 0])); play.push(...playOf(q)); }
-        for (let i = 0; i < n; i++) idx.push(o, o + 1 + i, o + 1 + (i + 1) % n);
+        const o = pos.length / 3;
+        for (const [x, z] of q.pts) { pos.push(x, q.y, z); flow.push(...(q.flow ?? [0, 0])); play.push(...playOf(q)); }
+        for (const t of THREE.ShapeUtils.triangulateShape(q.pts.map(([x, z]) => new THREE.Vector2(x, z)), [])) idx.push(...t.map((i) => o + i));
       }
       const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("flow", new THREE.Float32BufferAttribute(flow, 2)); g.setAttribute("play", new THREE.Float32BufferAttribute(play, 4)); g.setIndex(idx);
       made.push(named(g, poolMat, "water: pools", 1));

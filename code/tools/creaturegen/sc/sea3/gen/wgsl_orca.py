@@ -1,6 +1,6 @@
 # writes the orca's marking functions (coatpat.js) from orca_wgsl.json
 import json
-W = json.load(open("code/js/creatures/orca_wgsl.json"))
+W = json.load(open("temp/orca_wgsl.json"))
 def poly_fn(name, decl, n):
     return f'''const {name} = wgslFn(`
   fn {name}(q: vec2<f32>) -> f32 {{
@@ -77,5 +77,5 @@ out.append(f'''const orcaOf = wgslFn(`
     return mix(o, vec3<f32>(0.8, 0.81, 0.82) * skin, white);
   }}
 `, [vn3, orcaBelly, orcaSaddle, orcaFluke]);''')
-open("code/js/creatures/orca_wgsl.js", "w").write("\n".join(out) + "\n")
-print(open("code/js/creatures/orca_wgsl.js").read()[:400])
+open("temp/orca_wgsl.js", "w").write("\n".join(out) + "\n")
+print(open("temp/orca_wgsl.js").read()[:400])

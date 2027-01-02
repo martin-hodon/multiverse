@@ -24,53 +24,93 @@ def shore(B, xl, xr, dy, zh, margin, slope=.42, about=None, cell=None, **kw):
                 cell=cell or max(3.0, round((xr - xl) / 150.0)))
 
 
+def spaced(main):
+    """the towers' places for a main span, or for several ((a, b, ...)): the whole centred on 0"""
+    m = main if isinstance(main, tuple) else (main,); x = [-sum(m) / 2]
+    for v in m: x.append(x[-1] + v)
+    return x, m
+
+def sides_of(X): return [-1] + [0] * (len(X) - 2) + [1]
+def tower_names(X):
+    n = len(X) - 2
+    return ["left"] + (["middle"] if n == 1 else [f"middle {k + 1}" for k in range(n)]) + ["right"]
+
+def gorge(B, xl, xr, X, dy, feet, river=22.0, cell=12.0, zh=300.0, about="the gorge"):
+    """a canyon under the deck instead of a river's banks: the towers stand on its shoulders, at the heights `feet`, and the
+    rock falls from there to a river 2 x `river` wide"""
+    a, b = X[0], X[-1]; ha, hb = feet; w = lambda x, f: x + (-x - (river if x < 0 else -river)) * f
+    fall = [(.10, .88), (.30, .55), (.55, .24), (.86, .05), (1.0, 0.0)]
+    prof = [(xl - 160, dy - .3), (xl, dy - .3), (xl + 20, dy - max(4.0, (dy - ha) * .25)), (a - 25, ha + 2), (a + 25, ha - 4)] + [(w(a + 25, f), (ha - 4) * h - 1.5 * (h == 0)) for f, h in fall] + \
+           [(w(b - 25, f), (hb - 4) * h - 1.5 * (h == 0)) for f, h in fall[::-1]] + [(b - 25, hb - 4), (b + 25, hb + 2), (xr - 20, dy - max(4.0, (dy - hb) * .25)), (xr, dy - .3), (xr + 160, dy - .3)]
+    return site(B, xl - 160, xr + 160, prof, zh, cell=cell, wobble=18.0, rock=.75, about=about)
+
+def twin_deck(B, xl, xr, dy, width, dep, gap, every=36.0):
+    """two boxes side by side with the air between them, tied by cross beams: what steadies the longest spans in the wind"""
+    w = (width - gap) / 2; zc = (width + gap) / 4
+    for s, nm in ((-1, "left"), (1, "right")):
+        stayed_deck(B, f"{nm} deck", xl, xr, lambda x: dy, w, dep, bottom_w=w * .6, zc=s * zc, about=f"the DECK: two boxes {gap:g} m apart, {dep:g} m deep, the wind passing up between them" if s < 0 else None)
+        railing(B, f"{nm} deck railing", xl, xr, dy, [s * zc - w / 2 + .3, s * zc + w / 2 - .3], "mesh", 1.3)
+    n = int((xr - xl) / every)
+    B.add("deck cross beams", box(2.4, gap + 3.0, dep * .6, [at1(xl + (k + .5) * (xr - xl) / n, dy - dep * .85, 0) for k in range(n)]), "steel")
+
+def truss_deck(B, xs, dy, width, dep, walks=0.0, lamp=60.0, sizes=None, lower=False):
+    """a deck on two trusses `dep` deep (without their top slab), from each of `xs` [(x0, x1), ...]; `lower`: a second floor inside"""
+    T = Lines(); under = dy - 1.1 - dep; x0, x1 = xs[0][0] + 2, xs[-1][1] - 2
+    for xa, xb in xs: truss_span(T, xa, xb, max(4, int(round((xb - xa) / (dep * 1.25)))), under, dep, width / 2 - .6, "warren-v", inclined=False)
+    T.flush(B, "stiffening truss", sizes or {"chords": .9, "web": .5, "floor beams": .5, "bracing": .3}, "steel", f"the STIFFENING TRUSS, {dep:g} m deep, the road on its top")
+    if lower: B.add("lower deck", box(x1 - x0, width - 2.4, .7, [at1((x0 + x1) / 2, under + .2, 0)]), "road", "the LOWER DECK, inside the truss")
+    deck(B, "deck", x0 - 60, x1 + 60, dy, width, depth=1.2, walks=walks, rail="mesh", rail_h=1.3, lamp=lamp)
+
+
 # ================================================================ SUSPENSION, from a table
 def susp(key, title, era, region, about, *, main, sides, top, sag, dy, cz, width, stiff=("box", 3.0), leg=(10.0, 7.0), top_leg=(7.0, 5.0), struts=(.5,),
          x_low=(), x_high=(), mats=None, facts=None, hanger=20.0, r=.5, tower_mat="steel", hang_side=True, pier=(30.0, 20.0), zs=None, extra=None,
-         deck_strut=True, tops=None, zh=150.0, anchor=(50.0, 60.0), lamp=60.0, walks=0.0):
-    """one suspension bridge: `main` between the towers (x = 0 its middle), `sides` (left, right) out to the anchorages, the
-    towers `top` over the water (`tops` a pair if they differ), their struts at these shares of the height over the deck
-    and their X-bracing over (`x_high`) and under (`x_low`) it in shares likewise; the deck at `dy` on a steel box or
-    on trusses of `stiff`'s depth; `zs` more cables than one a side; side spans the cables do not hold stand on piers"""
+         deck_strut=True, tops=None, zh=150.0, anchor=(50.0, 60.0), lamp=60.0, walks=0.0, gap=0.0, feet=None, splay=0.0, fork=None, lower=False, side_mat="concrete", by="bridge_assets.py"):
+    """one suspension bridge: `main` between the towers (one span, or several of a bridge with more than two towers), `sides`
+    (left, right) out to the anchorages, the towers `top` over the water (`tops` one each if they differ), their struts at these
+    shares of the height over the deck and their X-bracing over (`x_high`) and under (`x_low`) it in shares likewise, their feet
+    `splay` further out; `fork` the middle tower's legs parted along the bridge (dx, share of its height); the deck at `dy` on a
+    steel box (two with a `gap`) or on trusses of `stiff`'s depth; `zs` more cables than one a side; side spans the cables do not
+    hold (`hang_side` False, or one answer each) stand on piers; `feet`: the towers' ground over a gorge"""
     B = Bridge("bridges/" + key, title, era, region, "", mats={"water": SEA, **(mats or {})}, facts=facts)
-    TX = main / 2; xl, xr = -TX - sides[0], TX + sides[1]; tp = tops or (top, top); cabs = zs or [-cz, cz]
-    g = shore(B, xl, xr, dy, zh, 160.0)
+    X, mains = spaced(main); xl, xr = X[0] - sides[0], X[-1] + sides[1]; tp = tops or (top,) * len(X); cabs = zs or [-cz, cz]
+    hung = hang_side if isinstance(hang_side, tuple) else (hang_side, hang_side)
+    g = gorge(B, xl, xr, X, dy, feet) if feet else shore(B, xl, xr, dy, zh, 160.0)
+    dig = 14.0 if feet else 0.0                            # (a canyon's ground wanders further off its profile than a bank's)
     kind, dep = stiff; under = dy - 1.1 - dep if kind == "truss" else dy - dep
-    for s, side, t in ((-1, sides[0], tp[0]), (1, sides[1], tp[1])):
-        nm = "right" if s > 0 else "left"; x = s * TX; ax = s * (TX + side); y0 = foot(g, x, 6.0)
-        B.add(f"{nm} pier", box(pier[0], 2 * cz + pier[1], 6.0 - y0 + max(0.0, g(x)), [at1(x, y0, 0)]), "concrete", "the TOWERS' foundations, standing out of the water" if s > 0 else None)
-        yb = 5.9 + max(0.0, g(x)); H = t - 3.0 - dy
+    for x, s, nm, t in zip(X, sides_of(X), tower_names(X), tp):
+        y0 = foot(g, x, 6.0); up = max(0.0, g(x)); last = x == X[-1]
+        B.add(f"{nm} pier", box(pier[0] + (2 * fork[0] if fork and not s else 0), 2 * (cz + splay) + pier[1], 6.0 - y0 + up, [at1(x, y0, 0)]), "concrete", "the TOWERS' foundations, standing out of the water" if last else None)
+        yb = 5.9 + up; H = t - 3.0 - dy
         st = ([(under - 5.0, under - 1.0)] if deck_strut else []) + [(dy + H * f, dy + H * f + 4.0) for f in struts] + [(t - 7.5, t - 3.0)]
         xb = [(yb + (under - 5 - yb) * a, yb + (under - 5 - yb) * b) for a, b in x_low] + [(dy + 6 + (H - 10) * a, dy + 6 + (H - 10) * b) for a, b in x_high]
-        portal_tower(B, f"{nm} tower", x, yb, t - 3.0, [-cz, cz], leg=leg, top_leg=top_leg, struts=st, mat=tower_mat, xbrace=xb or None,
-                     about="the TOWERS: two legs drawing in to the saddles, tied across" if s > 0 else None)
-        anchorage(B, f"{nm} anchorage", ax, s, under, 2 * cz + anchor[0] - 20.0, anchor[1], g=g, about="the ANCHORAGES that hold the cables' ends" if s > 0 else None,
+        portal_tower(B, f"{nm} tower", x, yb, t - 3.0, [-cz, cz], leg=leg, top_leg=top_leg, struts=st, mat=tower_mat, xbrace=xb or None, splay=splay,
+                     fork=(fork[0], yb + (t - 3.0 - yb) * fork[1]) if fork and not s else None, about="the TOWERS: two legs drawing in to the saddles, tied across" if last else None)
+        if not s: continue
+        side = sides[last]
+        anchorage(B, f"{nm} anchorage", x + s * side, s, under, 2 * cz + anchor[0] - 20.0, anchor[1], g=g, about="the ANCHORAGES that hold the cables' ends" if last else None,
                   housings=([cabs[0], cabs[-1]], dy + 8.0 - under, 6.0, 26.0))
-        if not hang_side:
+        if not hung[last]:
             n = max(1, int(side // 55)); d = side / (n + 1)
             for k in range(1, n + 1):
-                xp = x + s * d * k; f = foot(g, xp, 3.0)
-                if under - f > 4: pier_column(B, f"{nm} side pier {k}", xp, f, under + .05, "twin", w=3.0, d=3.0, gap=2 * cz * .7, cap=(2.5, 4.0, 2 * cz * .95))
-    # (towers of two heights: the cable's saddles are at the lower one's level, the higher stands over it)
-    sad = min(tp) - 1.6
-    suspension(B, "cable", (-TX, TX), sad, sag, dy, cabs, anchors=[(xl - 8, dy + 5.0), (xr + 8, dy + 5.0)], side_sag=max(sides) ** 2 / main ** 2 * sag, hanger=hanger,
+                xp = x + s * d * k; f = foot(g, xp, 3.0) - dig
+                if under - f > 4: pier_column(B, f"{nm} side pier {k}", xp, f, under + .05, "twin", w=3.0, d=3.0, gap=2 * cz * .7, cap=(2.5, 4.0, 2 * cz * .95), mat=side_mat)
+    suspension(B, "cable", X, [t - 1.6 for t in tp], sag, dy, cabs, anchors=[(xl - 8, dy + 5.0), (xr + 8, dy + 5.0)], side_sag=max(sides) ** 2 / mains[0] ** 2 * sag, hanger=hanger,
                cable_r=r, hanger_w=.24, hang_to=dy - 1.2 if kind == "truss" else dy - .6, saddle=(top_leg[0] + 1.5, 3.4, 4.0), hang_side=hang_side,
                about=f"the MAIN CABLES, {2 * r:.2f} m thick, sagging {sag:g} m between the saddles")
     B.last([k for k in list(B.D.build) if k.startswith("cable") and k[-1].isdigit()] + ["cable bands", "cable hangers"])
     if kind == "truss":
-        T = Lines()
-        for xa, xb in ((xl - 2, -TX - leg[0] / 2), (-TX + leg[0] / 2, TX - leg[0] / 2), (TX + leg[0] / 2, xr + 2)):
-            truss_span(T, xa, xb, max(4, int(round((xb - xa) / (dep * 1.25)))), under, dep, width / 2 - .6, "warren-v", inclined=False)
-        T.flush(B, "stiffening truss", {"chords": .9, "web": .5, "floor beams": .5, "bracing": .3}, "steel", f"the STIFFENING TRUSS, {dep:g} m deep, the road on its top")
-        deck(B, "deck", xl - 60, xr + 60, dy, width, depth=1.2, walks=walks, rail="mesh", rail_h=1.3, lamp=lamp)
+        ends = [xl - 2] + [x + d * leg[0] / 2 for x in X for d in (-1, 1)] + [xr + 2]
+        truss_deck(B, list(zip(ends[::2], ends[1::2])), dy, width, dep, walks, lamp, lower=lower)
+    elif gap: twin_deck(B, xl - 60, xr + 60, dy, width, dep, gap)
     else:
         stayed_deck(B, "deck", xl - 60, xr + 60, lambda x: dy, width, dep, bottom_w=width * .55, about=f"the DECK, one streamlined steel box {dep:g} m deep, like a wing")
         railing(B, "deck railing", xl - 60, xr + 60, dy, [width / 2 - .4, -width / 2 + .4], "mesh", 1.3)
         lamps(B, "deck lamps", xl - 40, xr + 40, dy, [0.0], every=lamp, h=9.0)
     if extra: extra(B, g)
     B.about = about
-    B.view(c=[0, top * .4, 0], L=main + sum(sides) + 200)
-    B.write()
+    B.view(c=[0, max(tp) * .4, 0], L=sum(mains) + sum(sides) + 200)
+    B.write(by=by)
 
 
 @bridge
@@ -168,7 +208,7 @@ def yangsigang_bridge():
     susp("yangsigang-bridge", "Yangsigang Yangtze River Bridge", "2019-today", "China",
          "YANGSIGANG YANGTZE RIVER BRIDGE, Wuhan, between Hanyang (-x) and Wuchang (+x), 2014-19: SOURCED -- one span of 1,700 m, the longest double-deck suspension span, towers 243.9 and "
          "231.9 m, 32.5 m wide. WELL KNOWN: the yellow truss with a road on each level, concrete towers on the banks. ESTIMATED: side spans 465 m on piers, the sag (165 m), the truss "
-         "10 m, the deck's level, both towers' saddles at the lower one's height. NOT BUILT: the lower roadway.",
+         "10 m, the deck's level. NOT BUILT: the lower roadway.",
          main=1700, sides=(465, 465), top=243.9, tops=(243.9, 231.9), sag=165, dy=58, cz=18.0, width=30.0, stiff=("truss", 10.0), leg=(12.0, 8.0), top_leg=(9.0, 6.5), struts=(.5,), hanger=18.0,
          r=.54, hang_side=False, tower_mat="concrete", mats={"steel": paint(YELLOW)}, facts={"main span": W_(1700), "towers": {"value": [243.9, 231.9], "src": "Wikipedia"}, "width": W_(32.5)})
 
@@ -184,28 +224,35 @@ def mackinac_bridge():
 
 # ================================================================ CABLE-STAYED, from a table
 def stayed(key, title, era, region, about, *, main, sides, top, dy, width, kind, zl, n, first, step, leg, top_leg, dep=3.5, arrangement="semi-fan", piers=(3, 3), mats=None, facts=None,
-           tops=None, side_step=None, planes=2, mat="concrete", hook=None, zh=130.0, walls=0.0):
-    """one cable-stayed bridge: `main` between two pylons `top` high (`kind` as pylon()), `n` stays a side of each every
-    `step` m from `first` out (`side_step` toward the shore), side spans on `piers` piers each"""
+           tops=None, side_step=None, planes=2, mat="concrete", hook=None, zh=130.0, walls=0.0, truss=0.0, lower=False, gap=0.0, feet=None, by="bridge_assets.py"):
+    """one cable-stayed bridge: `main` between two pylons `top` high (`kind` as pylon()), or several spans between more, `n` stays
+    a side of each every `step` m from `first` out (`side_step` toward the shore) in 1, 2 or 3 `planes`, side spans on `piers`
+    piers each; the deck a box `dep` deep (two with a `gap`), or on a `truss` so deep; `feet`: the pylons' ground over a gorge"""
     B = Bridge("bridges/" + key, title, era, region, "", mats={"water": SEA, **(mats or {})}, facts=facts)
-    PX = main / 2; xl, xr = -PX - sides[0], PX + sides[1]; tp = tops or (top, top)
-    g = shore(B, xl, xr, dy, zh, 120.0)
-    zd = [-width / 2 + .7, width / 2 - .7] if planes == 2 else [0.0]
-    for s, side, t, np_ in ((-1, sides[0], tp[0], piers[0]), (1, sides[1], tp[1], piers[1])):
-        nm = "right" if s > 0 else "left"; x = s * PX; y0 = foot(g, x, 8.0); up = max(0.0, g(x))
+    X, mains = spaced(main); xl, xr = X[0] - sides[0], X[-1] + sides[1]; tp = tops or (top,) * len(X)
+    g = gorge(B, xl, xr, X, dy, feet) if feet else shore(B, xl, xr, dy, zh, 120.0)
+    dep = truss + 1.1 if truss else dep
+    zd = {1: [0.0], 2: [-width / 2 + .7, width / 2 - .7], 3: [-width / 2 + .7, 0.0, width / 2 - .7]}[planes]
+    for x, s, nm, t in zip(X, sides_of(X), tower_names(X), tp):
+        y0 = foot(g, x, 8.0); up = max(0.0, g(x)); last = x == X[-1]
         B.add(f"{nm} pylon footing", box(leg[0] * 2.6, 2 * zl + leg[1] * 2.4, 6.0 + up - y0, [at1(x, y0, 0)]), "concrete")
-        anc = pylon(B, f"{nm} pylon", x, 5.9 + up, dy, t, kind, zl=zl, leg=leg, top_leg=top_leg, mat=mat, about="the PYLONS" if s > 0 else None)
+        anc = pylon(B, f"{nm} pylon", x, 5.9 + up, dy, t, kind, zl=zl, leg=leg, top_leg=top_leg, mat=mat, about="the PYLONS" if last else None, under=dep if truss else 1.0)
         if hook: anc = hook(B, nm, s, x, dy, t) or anc
-        ss = side_step or min(step, (side - first - 2) / (n - 1))
-        xs = [x - s * (first + step * i) for i in range(n)] + [x + s * (first + ss * i) for i in range(n)]
-        stays(B, f"{nm} stays", anc, x, xs, dy, zd, arrangement, w=.24, about=f"the STAYS, {n} a side of each pylon in {'two planes' if planes == 2 else 'one plane'}" if s > 0 else None, deck=(xl - 40, xr + 40))
+        side = sides[last]; ss = side_step or min(step, (side - first - 2) / (n - 1))
+        xs = [x - (s or 1) * (first + step * i) for i in range(n)] + [x + (s or 1) * (first + (ss if s else step) * i) for i in range(n)]
+        stays(B, f"{nm} stays", anc, x, xs, dy, zd, arrangement, w=.24, about=f"the STAYS, {n} a side of each pylon in {('one plane', 'two planes', 'three planes')[planes - 1]}" if last else None, deck=(xl - 40, xr + 40))
+        if not s: continue
+        np_ = piers[last]
         for k in range(1, np_ + 1):
-            xp = x + s * side * k / (np_ + 1); f = foot(g, xp, 3.0)
+            xp = x + s * side * k / (np_ + 1); f = foot(g, xp, 3.0) - (14.0 if feet else 0.0)
             if dy - dep - f > 3: pier_column(B, f"{nm} side pier {k}", xp, f, dy - dep + .05, "twin", w=3.5, d=3.5, gap=width * .45, cap=(2.4, 4.5, width * .62))
-        abutment(B, f"{nm} abutment", s * (PX + side), s, dy - dep, width, g=g, mat="concrete")
-    stayed_deck(B, "deck", xl - 40, xr + 40, lambda x: dy, width, dep, walls=walls, about=f"the DECK, a box {dep:g} m deep")
-    railing(B, "deck railing", xl - 40, xr + 40, dy, [width / 2 - .3, -width / 2 + .3], "mesh", 1.3)
-    B.about = about; B.view(c=[0, top * .4, 0], L=main + sum(sides) + 100); B.write()
+        abutment(B, f"{nm} abutment", x + s * side, s, dy - dep, width, g=g, mat="concrete")
+    if truss: truss_deck(B, [(xl - 2, xr + 2)], dy, width, truss, sizes={"chords": 1.2, "web": .7, "floor beams": .6, "bracing": .35}, lower=lower)
+    elif gap: twin_deck(B, xl - 40, xr + 40, dy, width, dep, gap)
+    else:
+        stayed_deck(B, "deck", xl - 40, xr + 40, lambda x: dy, width, dep, walls=walls, about=f"the DECK, a box {dep:g} m deep")
+        railing(B, "deck railing", xl - 40, xr + 40, dy, [width / 2 - .3, -width / 2 + .3], "mesh", 1.3)
+    B.about = about; B.view(c=[0, max(tp) * .4, 0], L=sum(mains) + sum(sides) + 100); B.write(by=by)
 
 
 @bridge
@@ -488,9 +535,10 @@ def samuel_beckett_bridge():
 
 
 # ================================================================ HALF-THROUGH ARCHES
-def half_through(B, g, *, span, foot_y, crown, dc, ds, zt, dy, width, n, rib="truss", sizes, deck_dep=1.4, about=None, z_spread=0.0, rail="iron", tracks=0, walks=0.0, x0, x1, under=None, shape="parabolic", lamp=40.0):
+def half_through(B, g, *, span, foot_y, crown, dc, ds, zt, dy, width, n, rib="truss", sizes, deck_dep=1.4, about=None, z_spread=0.0, rail="iron", tracks=0, walks=0.0, x0, x1, under=None, shape="parabolic", lamp=40.0, in_plane=False):
     """an arch springing under its deck and rising over it: ribs `zt` from the middle from (+-span/2, foot_y) to `crown`
-    (the rib's middle line), hangers down to the deck where it is over it and posts up where it is under"""
+    (the rib's middle line), hangers down to the deck where it is over it and posts up where it is under; `in_plane`: the
+    hangers of leaning ribs in the ribs' own plane, down to the deck's edges"""
     a = span / 2
     yb, yt = arch_ribs(B, "arch", -a, a, foot_y, crown - foot_y, dc, ds, zt, kind=rib, n=n, mat="steel", sizes=sizes, about=about, z_spread=z_spread, shape=shape, way=(dy - deck_dep, dy + HEADROOM["road"] + .5))
     H, P = [], []; ud = under or deck_dep
@@ -498,12 +546,12 @@ def half_through(B, g, *, span, foot_y, crown, dc, ds, zt, dy, width, n, rib="tr
     for i in range(1, n):
         x = -a + span * i / n
         for s in (-1, 1):
-            if yb(x) > dy + 2.0: H.append([x, dy - deck_dep - .8, s * min(zf(x), width / 2 if z_spread else zt), x, yb(x) + .3, s * zf(x)])
+            if yb(x) > dy + 2.0: H.append([x, dy - deck_dep - .8, s * (zt + z_spread * (crown - dy + deck_dep) / (crown - foot_y) if in_plane else min(zf(x), width / 2 if z_spread else zt)), x, yb(x) + .3, s * zf(x)])
             elif yt(x) < dy - ud - 1.5: P.append([x, yt(x) - 1.2, s * zf(x), x, dy - ud - .6, s * (zf(x) if not z_spread else zt)])
     B.add("hangers", bars(H, .42), "steel", "the hangers, from the arch down to the deck")
     if P: B.add("arch posts", bars(P, 1.0), "steel", "the posts, up from the arch to the deck near its ends")
     cross = [-a + span * i / n for i in range(1, n) if yb(-a + span * i / n) > dy + 2.0 or yt(-a + span * i / n) < dy - ud - 1.5]
-    B.add("cross girders", box(1.1, 2 * zt + 1.2, 1.4, [at1(x, dy - deck_dep - 1.35, 0) for x in cross]), "steel", "the cross girders the hangers hold")
+    B.add("cross girders", box(1.1, 2 * (zt + z_spread * (crown - dy + deck_dep) / (crown - foot_y) if in_plane else zt) + 1.2, 1.4, [at1(x, dy - deck_dep - 1.35, 0) for x in cross]), "steel", "the cross girders the hangers hold")
     deck(B, "deck", x0, x1, dy, width, depth=deck_dep, walks=walks, rail=rail, lamp=lamp, tracks=tracks)
     return yb, yt
 

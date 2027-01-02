@@ -14,7 +14,7 @@ const REACH = 1.6, FAN = [-.8, -.4, 0, .4, .8], HIT_AT = .15, SWING = .4, COOLDO
 const UP = new THREE.Vector3(0, 1, 0);
 
 export function createSword({ camera, combat, archery }) {
-  let out = false, swingT = -1, cool = 0, struck = false;
+  let out = false, flat = true, swingT = -1, cool = 0, struck = false;
   const hud = document.createElement("div");
   hud.style.cssText = "position:fixed;left:12px;bottom:112px;padding:4px 8px;border-radius:6px;background:rgba(20,16,10,.55);color:#f2e8d0;font:13px system-ui;display:none;pointer-events:none";
   hud.textContent = "sword";
@@ -43,7 +43,8 @@ export function createSword({ camera, combat, archery }) {
     return `translate(${-54 * e}vw, ${-9 * Math.sin(Math.PI * e)}vh) rotate(${-16 - 100 * e}deg)`;
   };
   function draw() {
-    if (!out) return;
+    view.style.display = out && flat ? "block" : "none";
+    if (!out || !flat) { trail.style.opacity = "0"; return; }
     if (swingT >= 0) {
       const u = Math.min(1, swingT / SWEEP);
       view.style.transform = pose(u);
@@ -70,14 +71,15 @@ export function createSword({ camera, combat, archery }) {
   return {
     get out() { return out; },
     get swinging() { return swingT >= 0; },
-    get phase() { return swingT; },   // seconds into the swing (-1: none) -- the body's slash follows it
-    setOut(on) { out = !!on; hud.style.display = view.style.display = out ? "block" : "none"; if (!out) trail.style.opacity = "0"; swingT = -1; back = 0; draw(); },
+    get swung() { return swingT < 0 ? 0 : Math.sin(Math.PI * Math.min(1, swingT / SWING)); },   // how far out it is, 0..1..0 -- the body's slash follows it
+    setOut(on) { out = !!on; hud.style.display = out ? "block" : "none"; swingT = -1; back = 0; draw(); },
     swing() {
       if (!out || cool > 0) return;
       swingT = 0; cool = COOLDOWN; struck = false;
       archery.sfx("whoosh", camera.position);
     },
-    update(dt) {
+    update(dt, { flat: seen = true } = {}) {   // flat: drawn over the view (not when you are seen from behind: it is in your hand)
+      flat = seen;
       cool = Math.max(0, cool - dt);
       if (swingT >= 0) {
         swingT += dt;

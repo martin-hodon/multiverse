@@ -130,6 +130,15 @@ export function placeNature(W) {
       const n = { spec: sp, x: best[0], z: best[1], yaw: r() * 6.28, seed: W.seed * 11 + groundNests.length + 1, nm };
       groundNests.push(n);
       if (def && r() < (spec.bird ?? 0)) birds.push({ def, n, by: true });
+    } else if (spec.where === "court" && who.length) {   // (the bower: on dry level ground near its builder, and only where one lives)
+      const spawn = around(p.x, p.z, 60, null);
+      for (let k = 0; k < 160; k++) {
+        const [x, z] = spawn();
+        if (!W.ok(x, z, 1) || !free(x, z, 2) || slope(x, z) > .15) continue;
+        avoid.push({ x, z, r: 2 });
+        groundNests.push({ spec, x, z, yaw: r() * 6.28, seed: W.seed * 11 + groundNests.length + 1, nm });
+        break;
+      }
     }
   }
   // ---- the drawn ground, once, round every one of them ----
@@ -263,11 +272,12 @@ export function natureSpecimen(path, def, { seed = 1 } = {}) {
     return { object: g, label: "anthill · wood ants", stats: `${ants.count} ants · ${ants.hills[0].trails.length} trails · ${(ants.hills[0].R * 2).toFixed(1)} m across` };
   }
   // a nest: as it sits -- on a fork of two boughs (a tree's), on the ground (by the water)
-  const onTree = def.where === "crown" || def.where === "tall";
-  const { cup, top } = nestBlocks(def, seed), y0 = onTree ? .9 : 0;
+  const onTree = def.where === "crown" || def.where === "tall", onWall = def.where === "wall";   // (the swiftlet's: on a cave's wall)
+  const { cup, top } = nestBlocks(def, seed), y0 = onTree ? .9 : onWall ? .25 : 0;
   const nest = nestMesh([{ spec: def, at: [0, y0, 0], seed }], lit());
   g.add(nest);
   if (onTree) g.add(blockBoughs(def.r ?? .3, y0, lit()));
+  else if (onWall) g.add(blockMesh([{ at: [-.06, .3, 0], size: [.12, .6, .6], colour: [.36, .34, .31] }], "rock", lit()));
   else g.add(patch(() => -.005, Math.max(2, (def.r ?? .2) * 5), false));
   return { object: g, label: `${leaf} nest · ${(def.species ?? []).join(", ")}`, stats: `${((def.r ?? .3) * 200).toFixed(0)} cm across · rim ${(top * 100).toFixed(0)} cm · cup ${(cup * 100).toFixed(0)} cm` };
 }

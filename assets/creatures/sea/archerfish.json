@@ -1,0 +1,87 @@
+{
+ "kind":"parts",
+ "facet":false,
+ "flags":{"fly":{"alt":[0.4,1.8],"speed":[0.2,0.7],"hz":2}},
+ "colors":{
+"body":"#d4d6cc",
+"back":"#9a9a76",
+"pale":"#f0f0ea",
+"bar":"#1e1e18",
+"fin":"#c8c070",
+"finD":"#3c3a2a",
+"tail":"#d0c058",
+"gill":"#6a6a58",
+"dark":"#16160f"
+},
+ "_about":"THE BANDED ARCHERFISH, Toxotes jaculatrix (2027-01-01, code/tools/creaturegen/rework/living5/fishes.py): the marksman of the mangroves from India to the Solomons, 20 cm: silver with five BLACK SADDLES, the back running STRAIGHT from the fin far behind to a pointed snout laid just under the surface. Its tongue and a groove in the palate make a gun barrel: it SHOOTS insects off the leaves with a jet of water over two metres, allowing for the light's bending and the drop, and is at the spot before its prey falls in.",
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[0.1,0,0],"c":[0.044,0,0],"b":[-0.012,0,0],"r1":0.02713,"r2":0.0217},"pos":[0,0,0],"color":"@body"},
+{
+"color":"@body",
+"each":"id parent shape size pos anim",
+"rows":[
+["mid","body","tube",{"a":[0,0,0],"c":[-0.014,0,0],"b":[-0.028,0,0],"r1":0.0217,"r2":0.01356},[-0.012,0,0],{"axis":"y","deg":3,"speed":2,"phase":0}],
+["stock","mid","",{"a":[0,0,0],"c":[-0.012,0,0],"b":[-0.024,0,0],"r1":0.01356,"r2":0.00814},[-0.028,0,0],{"axis":"y","deg":9,"speed":2,"phase":-0.9}],
+["tail","stock","tri",{"a":[0,0,0],"b":[-0.036,0.02713,0],"c":[-0.036,-0.02713,0],"r":0.00271},[-0.024,0,0],{"axis":"y","deg":15,"speed":2,"phase":-1.8}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.00136,"tris":[3600,1200]},
+"shade":{"back":"@back","belly":"@pale","k":0.008,"at":0.01,"mode":"mix","tol":0.3},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"each":"id bone",
+"columns":{
+"c":{"packed":"fy-K##~U/s&#&m(#&k'#&U&#&n&#&e%#&}%#&Y&#&S%#&Y%#&Q%#&n%#&;#&?##","row":3,"per":100000,"back":1},
+"r":{"packed":"p.f(p.qx%bFU>t4bBa5##U8Q,##V5T)##i/U&##v,8##b(n%##A|'##[+Z*##u2{,##t5f-##X>r/k.b7x-}u%d=l1","row":3,"per":100000,"back":0},
+"k":{"packed":"k%s-Y)^'Q%S%;EGGO)ID`%","row":1,"per":100000,"back":1,"flat":1}
+},
+"rows":[["trunk0"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+","mid"],["+",""],["+",""],["+","stock"],["+",""],["+","tail"]]
+},
+{
+"mirror":true,
+"each":"id type pts|4|100000|0 color k kc op",
+"rows":[["mouth","horn","Q}-t%##V'~S%t5zHGjGe0T+_&","@dark"],["gill","tube","ur)aY%gU%p&`9tU%X38j'`Y%^%##p.UKx17","@gill",0.0002,0.001,"paint"]]
+},
+{
+"type":"membrane",
+"r":0.00022,
+"pat":"finrays",
+"each":"id pts|3|100000|0 tris bones skin nrm color frame mirror",
+"rows":[
+["dorsal","##Wl&##e(^0##y,j<##U/~:##`1g9##j3a-##t5w&##Z:y*##o>Q/##y@b1##UCv3##`;m:##j3dA##o*R:##[&k2##V%^+##",[4,5,6,3,4,6,3,6,7,2,3,7,2,7,8,1,2,8,1,8,9,12,13,14,1,9,10,1,10,11,1,11,12,1,12,14,0,1,14,0,14,15],["body","mid","stock"],[0,0,0,0,0,0,1,1,1,1,2,2,2,2,2,2],{"packed":"#&fP#}%","row":3,"per":1000,"back":0},"@fin",{"o":[-0.025,0.0199,0],"u":[0.43906,0.89846,0],"v":[-0.89846,0.43906,0],"r":0.02961}],
+["anal","o>sz&##o*y0##`1v=##j3Q7##t5_0##Z:p'##o>~(##o>z2##o>|<##U9Z?##j3iA##o*S:##[&l2##V%_+##",[3,4,5,3,5,6,3,6,7,3,7,8,2,3,8,1,2,8,1,8,9,1,9,10,10,11,12,1,10,12,0,1,12,0,12,13],["body","mid","stock"],[0,0,0,1,1,1,1,1,2,2,2,2,2,2],{"packed":"#&eP#q%","row":3,"per":1000,"back":0},"@finD",{"o":[-0.028,-0.02135,0],"u":[0.387,-0.92208,0],"v":[-0.92208,-0.387,0],"r":0.02584}],
+["pectoral","rr(qJda%w,W&X/p5`(`:g@U'^6YKi.`2r1T,q&u/n)n7f:L[5VEa+u2l4o'd+",[4,5,6,3,4,6,3,6,7,3,7,8,2,3,8,1,2,8,9,0,1,1,8,9],["body"],[0,0,0,0,0,0,0,0,0,0],{"packed":"luIf[t%v]Q%#X%","row":3,"per":100000,"back":0},"@fin",{"o":[0.04516,-0.00973,0.01407],"u":[-0.83917,-0.09426,0.53563],"v":[-0.38651,-0.58953,-0.70927],"r":0.02572},true],
+["pelvic","Rb'b}&e9m*U/f&[1V:z(t5U/f(_:'Q(##[.W%`:j8a*X/[.W'",[7,0,1,7,1,2,6,7,2,6,2,3,5,6,3,3,4,5],["body"],[0,0,0,0,0,0,0,0],{"packed":"y]5TR/vmW&#L","row":3,"per":100000,"back":0},"@finD",{"o":[0.031,-0.0304,0.00539],"u":[-0.72252,-0.66042,0.20446],"v":[-0.66888,0.74255,0.0348],"r":0.01454},true],
+["caudal","jV*pL##Z:S0##ePW<##~Km5##jGV/##~7#&e(U/##a't?##V/eP#&eP##U/eP##`'t?##f(U/##Q8#&kGV/##QLm5##fPW<##[:S0##",[11,12,13,10,11,13,10,13,14,9,10,14,9,14,15,4,5,6,4,6,7,3,4,7,3,7,8,2,3,8,1,2,8,9,15,16,1,8,9,1,9,16,1,16,17,0,1,17],["tail"],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"#&fP#[&","row":3,"per":1000,"back":0},"@tail",{"o":[-0.062,0,0],"u":[-0.83818,0.54539,0],"v":[-0.54539,-0.83818,0],"r":0.04355}]
+]
+},
+{
+"type":"ell",
+"k":0.0002,
+"kc":0.0012,
+"color":"@bar",
+"op":"paint",
+"each":"id bone",
+"columns":{"c":{"packed":"_',##m(0##/+##(3##0/##","row":3,"per":1000,"back":1},"r":{"packed":"m%p*u5T%#&4#&+#&K#&","row":3,"per":10000,"back":0}},
+"rows":[["bar0"],["+"],["+"],["+","mid"],["+","stock"]]
+}
+],
+"eyes":{
+"at":[0.079,0.0024,0.00899],
+"from":[0.077,0.002,0],
+"r":0.0048,
+"color":"#0a0a08",
+"iris":"#d8c860",
+"pupil":"round",
+"lid":"@body",
+"sink":0.35,
+"bone":"body"
+}
+},
+ "name":"archerfish"
+}

@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "herps"))
 from hlib import *
 from dabs import Dabs
 MYDIR = os.path.dirname(os.path.abspath(__file__))          # (rept's vectors, dump, fd; rays_hits, normals)
+VIEWS = os.path.join("/home/martin/store/apps/multiverse/temp/views", os.path.basename(MYDIR)); os.makedirs(VIEWS, exist_ok=True)   # (each one's framing, for hshot.py)
 
 D2R = math.pi / 180
 
@@ -298,6 +299,6 @@ class Snake:
         lo = [min(p[i] for p in xs) - self.R for i in range(3)]; hi = [max(p[i] for p in xs) + self.R for i in range(3)]
         hi[0] += self.HL * .3; lo[1] = 0
         if sp.get("rear"): hi[1] = self.H[1] + self.HL * .3
-        json.dump({"box": [lo, hi], "head": self.hp([.45, 0, 0]), "headR": self.HL * .6}, open(os.path.join(MYDIR, "views", self.name + ".json"), "w"))
+        json.dump({"box": [lo, hi], "head": self.hp([.45, 0, 0]), "headR": self.HL * .6}, open(os.path.join(VIEWS, self.name + ".json"), "w"))
         print(self.name, len(self.SH), "shapes,", len(marks), "paints; length", round(self.Ltrue, 3), "m")
         return d

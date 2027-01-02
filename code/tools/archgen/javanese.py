@@ -263,7 +263,7 @@ def candi_component():
                           "when": {**when, "mould": "yes"}, "_about": f"the roof's {['first', 'second', 'third', 'fourth', 'fifth'][i - 1]} tier: the body again, smaller"})
         add(f"roof {i} plain", {"type": "box", "width": f"tw{i} * 0.9", "length": f"tw{i} * 0.9", "height": f"t{i}", "at": tat, "when": {**when, "mould": "no"},
                                 "_about": "the tier as a plain block: the cheap one"})
-        rp = {"r": f"tw{i} * 0.035", "h": f"rr * {r4(0.8 ** (i - 1))}", "n": 6, "form": "ratna", "detail": 2}
+        rp = {"r": f"tw{i} * rk", "h": f"rr * {r4(0.8 ** (i - 1))}", "n": 6, "form": "ratna", "detail": 2}
         for nm, (ts, words) in sets.items():
             spots = []
             for t in ts:
@@ -274,7 +274,7 @@ def candi_component():
             add(f"roof {i} ratnas {nm}", {"type": "component", "use": "components/ratna", "params": rp, "at": [[a[0], a[1], a[2], 0] for a in spots],
                                           "when": {**when, **({"ratnas": words} if words else {})}})
     for T, word in ((3, "three"), (4, "four"), (5, "five")):
-        add(f"crown {word}", {"type": "component", "use": "components/ratna", "params": {"r": f"tw{T} * 0.14", "h": "ch", "n": 6, "form": "crownform"},
+        add(f"crown {word}", {"type": "component", "use": "components/ratna", "params": {"r": f"tw{T} * ck", "h": "ch", "n": "cn", "form": "crownform"},
                               "at": [[0, f"y{T}", 0, 0]], "when": {"tiers": word}, "_about": "the crowning ratna: the vajra"})
 
     params = {"detail": 4,
@@ -286,6 +286,7 @@ def candi_component():
               "tw1": "tw", "tw2": "tw * k", "tw3": "tw2 * k", "tw4": "tw3 * k", "tw5": "tw4 * k",
               "t2": "t1 * k", "t3": "t2 * k", "t4": "t3 * k", "t5": "t4 * k",
               "y0": "bh + bH + cs", "y1": "y0 + t1", "y2": "y1 + t2", "y3": "y2 + t3", "y4": "y3 + t4", "y5": "y4 + t5",
+              "rk": 0.035, "ck": 0.14, "cn": 6,
               "stairs": "one", "gallery": "yes", "cella": "open", "tiers": "three", "ratnas": "five", "ratna": "vajra", "crownform": "vajra", "mould": "yes"}
     write("candi", {
         "name": "Candi",

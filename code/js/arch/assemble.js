@@ -655,7 +655,7 @@ function basilicaOf(def, P, params) {
               vaultT: .5, clerSpring: 1.5, pitch: 55, aislePitch: 22, overhang: .5, lights: 4, aisleSill: 2.5, aisleWin: 3,
               buttressW: 1.6, buttressD: 2.8, flyW: .8, ribW: .32, ribD: .34 };
   const d = Object.fromEntries(Object.entries(D).map(([k, v]) => [k, P(def[k], v)]));
-  for (const k of ["arcadeRise", "vaultRise", "arm", "transeptT", "aisles", "flyerStages", "aisleDrop", "chancelBays", "sideApse", "choirWin", "choirButtress", "sideApsePitch"]) if (def[k] !== undefined) d[k] = P(def[k]);
+  for (const k of ["arcadeRise", "vaultRise", "arm", "armAisles", "transeptT", "aisles", "flyerStages", "aisleDrop", "chancelBays", "sideApse", "choirWin", "choirButtress", "sideApsePitch", "lantern"]) if (def[k] !== undefined) d[k] = P(def[k]);
   // (a brick hall church: the wall raised over the vault, the windows' heads, wall piers INSIDE instead of
   //  buttresses, a pent roof ring round the wall, doors in the aisle wall -- gothic.js)
   for (const k of ["eaveRise", "aisleWinTop", "buttressIn", "buttressInTop"]) if (def[k] !== undefined) d[k] = P(def[k]);

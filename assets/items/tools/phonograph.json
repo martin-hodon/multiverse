@@ -1,0 +1,1251 @@
+{
+ "kind": "item",
+ "name": "Phonograph",
+ "category": "furniture/music",
+ "era": "1888-1935",
+ "region": "everywhere",
+ "_about": "THE PHONOGRAPH WITH ITS HORN, sound kept and given back by a clockwork motor wound with a crank (+x): the disc machine of about 1905 (style disc: a shellac record on the turntable, the needle in its sound box at the end of the tone arm, the ribbed flower horn opening forward over an oak case) or the cylinder machine before it (cylinder: a wax cylinder on its mandrel, the reproducer carried along by the feed screw, a black horn with a brass bell on a crane)",
+ "params": {
+  "style": {
+   "pick": [
+    "disc",
+    "disc",
+    "cylinder"
+   ]
+  }
+ },
+ "materials": {
+  "wood": {
+   "pick": [
+    "oak",
+    "mahogany",
+    "walnut"
+   ]
+  },
+  "trim": {
+   "pick": [
+    "walnut",
+    "mahogany"
+   ]
+  },
+  "metal": {
+   "pick": [
+    "steel",
+    "brass"
+   ]
+  },
+  "horn": {
+   "pick": [
+    "brass",
+    "paint-maroon",
+    "paint-navy",
+    "paint-green"
+   ]
+  },
+  "black": "lacquer-black",
+  "brass": "brass",
+  "record": "#17161a",
+  "label": {
+   "pick": [
+    "paint-red",
+    "gilt",
+    "paint-navy"
+   ]
+  },
+  "felt": "velvet-green",
+  "wax": {
+   "pick": [
+    "#5a3a22",
+    "#1d1c1f"
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "feetD",
+   "type": "rod",
+   "material": "wood",
+   "r": 0.016,
+   "from": [
+    0.16,
+    0,
+    0.16
+   ],
+   "to": [
+    0.16,
+    0.01,
+    0.16
+   ],
+   "sides": 8,
+   "mirror": "x",
+   "when": {
+    "style": "disc"
+   }
+  },
+  {
+   "id": "feetD2",
+   "type": "rod",
+   "material": "wood",
+   "r": 0.016,
+   "from": [
+    0.16,
+    0,
+    -0.16
+   ],
+   "to": [
+    0.16,
+    0.01,
+    -0.16
+   ],
+   "sides": 8,
+   "mirror": "x",
+   "when": {
+    "style": "disc"
+   }
+  },
+  {
+   "id": "plinthD",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.38,
+    0.03,
+    0.38
+   ],
+   "at": [
+    0,
+    0.021,
+    0
+   ],
+   "when": {
+    "style": "disc"
+   }
+  },
+  {
+   "id": "caseD",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.34,
+    0.14,
+    0.34
+   ],
+   "at": [
+    0,
+    0.106,
+    0
+   ],
+   "when": {
+    "style": "disc"
+   }
+  },
+  {
+   "id": "lidBoardD",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.37,
+    0.02,
+    0.37
+   ],
+   "at": [
+    0,
+    0.186,
+    0
+   ],
+   "when": {
+    "style": "disc"
+   }
+  },
+  {
+   "id": "panelD",
+   "type": "box",
+   "material": "trim",
+   "size": [
+    0.238,
+    0.07,
+    0.006
+   ],
+   "at": [
+    0,
+    0.106,
+    0.172
+   ],
+   "when": {
+    "style": "disc"
+   }
+  },
+  {
+   "id": "crankD",
+   "type": "sweep",
+   "material": "metal",
+   "path": [
+    [
+     0.165,
+     0.11,
+     0
+    ],
+    [
+     0.215,
+     0.11,
+     0
+    ],
+    [
+     0.23,
+     0.09,
+     0.01
+    ],
+    [
+     0.23,
+     0.04,
+     0.04
+    ]
+   ],
+   "sides": 6,
+   "when": {
+    "style": "disc"
+   },
+   "seg": 3,
+   "r": 0.005
+  },
+  {
+   "id": "crankKnobD",
+   "type": "rod",
+   "material": "wood",
+   "r": 0.011,
+   "from": [
+    0.225,
+    0.04,
+    0.04
+   ],
+   "to": [
+    0.28,
+    0.04,
+    0.04
+   ],
+   "sides": 8,
+   "when": {
+    "style": "disc"
+   }
+  },
+  {
+   "id": "turntable",
+   "type": "lathe",
+   "material": "felt",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.122,
+     0
+    ],
+    [
+     0.122,
+     0.01
+    ],
+    [
+     0,
+     0.01
+    ]
+   ],
+   "sides": 28,
+   "when": {
+    "style": "disc"
+   },
+   "at": [
+    0,
+    0.202,
+    0.02
+   ]
+  },
+  {
+   "id": "turnSpindle",
+   "type": "rod",
+   "material": "metal",
+   "r": 0.0035,
+   "from": [
+    0,
+    0.195,
+    0.02
+   ],
+   "to": [
+    0,
+    0.228,
+    0.02
+   ],
+   "sides": 6,
+   "when": {
+    "style": "disc"
+   }
+  },
+  {
+   "id": "record",
+   "type": "lathe",
+   "material": "record",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.126,
+     0
+    ],
+    [
+     0.126,
+     0.0022
+    ],
+    [
+     0,
+     0.0022
+    ]
+   ],
+   "sides": 32,
+   "when": {
+    "style": "disc"
+   },
+   "at": [
+    0,
+    0.2121,
+    0.02
+   ]
+  },
+  {
+   "id": "recordLabel",
+   "type": "lathe",
+   "material": "label",
+   "profile": [
+    [
+     0.04,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "sides": 18,
+   "when": {
+    "style": "disc"
+   },
+   "at": [
+    0,
+    0.2148,
+    0.02
+   ]
+  },
+  {
+   "id": "bracket",
+   "type": "sweep",
+   "material": "metal",
+   "path": [
+    [
+     0,
+     0.12,
+     -0.172
+    ],
+    [
+     0,
+     0.17,
+     -0.2
+    ],
+    [
+     0,
+     0.25,
+     -0.2
+    ],
+    [
+     0,
+     0.295,
+     -0.165
+    ],
+    [
+     0,
+     0.3,
+     -0.14
+    ]
+   ],
+   "radii": [
+    0.02,
+    0.016,
+    0.014,
+    0.014,
+    0.016
+   ],
+   "sides": 8,
+   "when": {
+    "style": "disc"
+   },
+   "seg": 3
+  },
+  {
+   "id": "bracketPad",
+   "type": "lathe",
+   "material": "metal",
+   "profile": [
+    [
+     0.03,
+     0
+    ],
+    [
+     0.03,
+     0.008
+    ],
+    [
+     0.018,
+     0.016
+    ]
+   ],
+   "sides": 12,
+   "when": {
+    "style": "disc"
+   },
+   "at": [
+    0,
+    0.12,
+    -0.171,
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "elbow",
+   "type": "lathe",
+   "material": "metal",
+   "profile": [
+    [
+     0,
+     -0.05
+    ],
+    [
+     0.014,
+     -0.045
+    ],
+    [
+     0.02,
+     -0.03
+    ],
+    [
+     0.021,
+     0.0
+    ],
+    [
+     0.02,
+     0.02
+    ]
+   ],
+   "sides": 12,
+   "when": {
+    "style": "disc"
+   },
+   "at": [
+    0,
+    0.315,
+    -0.135,
+    0.0,
+    59.9993,
+    0.0
+   ]
+  },
+  {
+   "id": "toneArm",
+   "type": "sweep",
+   "material": "metal",
+   "path": [
+    [
+     0,
+     0.3,
+     -0.145
+    ],
+    [
+     0.012,
+     0.272,
+     -0.132
+    ],
+    [
+     0.05,
+     0.257,
+     -0.1
+    ],
+    [
+     0.085,
+     0.254,
+     -0.04
+    ],
+    [
+     0.082,
+     0.252,
+     0.0
+    ]
+   ],
+   "radii": [
+    0.014,
+    0.012,
+    0.0105,
+    0.0095,
+    0.009
+   ],
+   "sides": 8,
+   "when": {
+    "style": "disc"
+   },
+   "seg": 3
+  },
+  {
+   "id": "soundBox",
+   "type": "lathe",
+   "material": "metal",
+   "profile": [
+    [
+     0,
+     -0.008
+    ],
+    [
+     0.022,
+     -0.008
+    ],
+    [
+     0.025,
+     -0.004
+    ],
+    [
+     0.025,
+     0.004
+    ],
+    [
+     0.02,
+     0.008
+    ],
+    [
+     0,
+     0.007
+    ]
+   ],
+   "sides": 18,
+   "when": {
+    "style": "disc"
+   },
+   "at": [
+    0.08,
+    0.24,
+    0.018,
+    20,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "needle",
+   "type": "rod",
+   "material": "metal",
+   "r": 0.0012,
+   "from": [
+    0.08,
+    0.224,
+    0.022
+   ],
+   "to": [
+    0.078,
+    0.2143,
+    0.03
+   ],
+   "sides": 4,
+   "when": {
+    "style": "disc"
+   }
+  },
+  {
+   "id": "horn",
+   "type": "lathe",
+   "material": "horn",
+   "profile": [
+    [
+     0.017,
+     0
+    ],
+    [
+     0.022,
+     0.1
+    ],
+    [
+     0.033,
+     0.2
+    ],
+    [
+     0.055,
+     0.3
+    ],
+    [
+     0.092,
+     0.39
+    ],
+    [
+     0.145,
+     0.46
+    ],
+    [
+     0.205,
+     0.5
+    ],
+    [
+     0.235,
+     0.505
+    ]
+   ],
+   "sides": 40,
+   "caps": false,
+   "double": true,
+   "smooth": true,
+   "ribs": [
+    10,
+    0.09
+   ],
+   "when": {
+    "style": "disc"
+   },
+   "at": [
+    0,
+    0.315,
+    -0.135,
+    0.0,
+    59.9993,
+    0.0
+   ]
+  },
+  {
+   "id": "feetC",
+   "type": "rod",
+   "material": "wood",
+   "r": 0.014,
+   "from": [
+    0.14,
+    0,
+    0.09
+   ],
+   "to": [
+    0.14,
+    0.01,
+    0.09
+   ],
+   "sides": 8,
+   "mirror": "x",
+   "when": {
+    "style": "cylinder"
+   }
+  },
+  {
+   "id": "feetC2",
+   "type": "rod",
+   "material": "wood",
+   "r": 0.014,
+   "from": [
+    0.14,
+    0,
+    -0.09
+   ],
+   "to": [
+    0.14,
+    0.01,
+    -0.09
+   ],
+   "sides": 8,
+   "mirror": "x",
+   "when": {
+    "style": "cylinder"
+   }
+  },
+  {
+   "id": "plinthC",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.36,
+    0.03,
+    0.26
+   ],
+   "at": [
+    0,
+    0.021,
+    0
+   ],
+   "when": {
+    "style": "cylinder"
+   }
+  },
+  {
+   "id": "caseC",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.32,
+    0.115,
+    0.22
+   ],
+   "at": [
+    0,
+    0.0935,
+    0
+   ],
+   "when": {
+    "style": "cylinder"
+   }
+  },
+  {
+   "id": "lidBoardC",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.35,
+    0.02,
+    0.25
+   ],
+   "at": [
+    0,
+    0.161,
+    0
+   ],
+   "when": {
+    "style": "cylinder"
+   }
+  },
+  {
+   "id": "panelC",
+   "type": "box",
+   "material": "trim",
+   "size": [
+    0.224,
+    0.0575,
+    0.006
+   ],
+   "at": [
+    0,
+    0.0935,
+    0.112
+   ],
+   "when": {
+    "style": "cylinder"
+   }
+  },
+  {
+   "id": "crankC",
+   "type": "sweep",
+   "material": "metal",
+   "path": [
+    [
+     0.155,
+     0.1,
+     0
+    ],
+    [
+     0.205,
+     0.1,
+     0
+    ],
+    [
+     0.22,
+     0.08,
+     0.01
+    ],
+    [
+     0.22,
+     0.03,
+     0.04
+    ]
+   ],
+   "sides": 6,
+   "when": {
+    "style": "cylinder"
+   },
+   "seg": 3,
+   "r": 0.005
+  },
+  {
+   "id": "crankKnobC",
+   "type": "rod",
+   "material": "wood",
+   "r": 0.011,
+   "from": [
+    0.215,
+    0.03,
+    0.04
+   ],
+   "to": [
+    0.27,
+    0.03,
+    0.04
+   ],
+   "sides": 8,
+   "when": {
+    "style": "cylinder"
+   }
+  },
+  {
+   "id": "bedplate",
+   "type": "box",
+   "material": "black",
+   "size": [
+    0.26,
+    0.012,
+    0.17
+   ],
+   "at": [
+    0,
+    0.176,
+    0
+   ],
+   "when": {
+    "style": "cylinder"
+   }
+  },
+  {
+   "id": "standards",
+   "type": "plate",
+   "material": "black",
+   "outline": [
+    [
+     -0.035,
+     0
+    ],
+    [
+     0.035,
+     0
+    ],
+    [
+     0.016,
+     0.062
+    ],
+    [
+     -0.016,
+     0.062
+    ]
+   ],
+   "thick": 0.014,
+   "when": {
+    "style": "cylinder"
+   },
+   "at": [
+    [
+     -0.11,
+     0.18,
+     0.02,
+     90,
+     0,
+     0
+    ],
+    [
+     0.11,
+     0.18,
+     0.02,
+     90,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mandrelShaft",
+   "type": "rod",
+   "material": "metal",
+   "r": 0.006,
+   "from": [
+    -0.14,
+    0.225,
+    0.02
+   ],
+   "to": [
+    0.13,
+    0.225,
+    0.02
+   ],
+   "sides": 8,
+   "when": {
+    "style": "cylinder"
+   }
+  },
+  {
+   "id": "cylinder",
+   "type": "rod",
+   "material": "wax",
+   "r": 0.028,
+   "from": [
+    -0.06,
+    0.225,
+    0.02
+   ],
+   "to": [
+    0.05,
+    0.225,
+    0.02
+   ],
+   "sides": 24,
+   "when": {
+    "style": "cylinder"
+   }
+  },
+  {
+   "id": "mandrel",
+   "type": "rod",
+   "material": "metal",
+   "r": 0.0235,
+   "from": [
+    -0.066,
+    0.225,
+    0.02
+   ],
+   "to": [
+    0.066,
+    0.225,
+    0.02
+   ],
+   "sides": 16,
+   "when": {
+    "style": "cylinder"
+   }
+  },
+  {
+   "id": "drivePulley",
+   "type": "lathe",
+   "material": "metal",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.026,
+     0
+    ],
+    [
+     0.023,
+     0.006
+    ],
+    [
+     0.026,
+     0.012
+    ],
+    [
+     0,
+     0.012
+    ]
+   ],
+   "sides": 14,
+   "when": {
+    "style": "cylinder"
+   },
+   "at": [
+    -0.137,
+    0.225,
+    0.02,
+    0,
+    0,
+    -90
+   ]
+  },
+  {
+   "id": "feedScrew",
+   "type": "rod",
+   "material": "metal",
+   "r": 0.005,
+   "from": [
+    -0.11,
+    0.225,
+    -0.035
+   ],
+   "to": [
+    0.11,
+    0.225,
+    -0.035
+   ],
+   "sides": 8,
+   "when": {
+    "style": "cylinder"
+   }
+  },
+  {
+   "id": "screwBlocks",
+   "type": "box",
+   "material": "black",
+   "size": [
+    0.014,
+    0.05,
+    0.02
+   ],
+   "at": [
+    0.11,
+    0.202,
+    -0.035
+   ],
+   "mirror": "x",
+   "when": {
+    "style": "cylinder"
+   }
+  },
+  {
+   "id": "carrier",
+   "type": "box",
+   "material": "metal",
+   "size": [
+    0.03,
+    0.012,
+    0.09
+   ],
+   "at": [
+    0.03,
+    0.262,
+    0.0
+   ],
+   "when": {
+    "style": "cylinder"
+   }
+  },
+  {
+   "id": "carrierNut",
+   "type": "rod",
+   "material": "metal",
+   "r": 0.01,
+   "from": [
+    0.016,
+    0.23,
+    -0.035
+   ],
+   "to": [
+    0.044,
+    0.23,
+    -0.035
+   ],
+   "sides": 8,
+   "when": {
+    "style": "cylinder"
+   }
+  },
+  {
+   "id": "carrierArm",
+   "type": "box",
+   "material": "metal",
+   "size": [
+    0.014,
+    0.036,
+    0.01
+   ],
+   "at": [
+    0.03,
+    0.247,
+    -0.035
+   ],
+   "when": {
+    "style": "cylinder"
+   }
+  },
+  {
+   "id": "reproducer",
+   "type": "lathe",
+   "material": "metal",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.018,
+     0
+    ],
+    [
+     0.018,
+     0.012
+    ],
+    [
+     0.008,
+     0.016
+    ],
+    [
+     0.008,
+     0.03
+    ]
+   ],
+   "sides": 14,
+   "when": {
+    "style": "cylinder"
+   },
+   "at": [
+    0.03,
+    0.2535,
+    0.02
+   ]
+  },
+  {
+   "id": "hornNeck",
+   "type": "sweep",
+   "material": "black",
+   "path": [
+    [
+     0.03,
+     0.28,
+     0.02
+    ],
+    [
+     0.03,
+     0.296,
+     0.022
+    ],
+    [
+     0.03,
+     0.303,
+     0.036
+    ],
+    [
+     0.03,
+     0.306,
+     0.055
+    ]
+   ],
+   "sides": 8,
+   "when": {
+    "style": "cylinder"
+   },
+   "seg": 3,
+   "r": 0.0095
+  },
+  {
+   "id": "hornC",
+   "type": "lathe",
+   "material": "black",
+   "profile": [
+    [
+     0.0095,
+     0
+    ],
+    [
+     0.016,
+     0.1
+    ],
+    [
+     0.032,
+     0.24
+    ],
+    [
+     0.056,
+     0.36
+    ]
+   ],
+   "sides": 20,
+   "caps": false,
+   "double": true,
+   "smooth": true,
+   "when": {
+    "style": "cylinder"
+   },
+   "at": [
+    0.03,
+    0.306,
+    0.05,
+    90.0,
+    0.0,
+    80.9097
+   ]
+  },
+  {
+   "id": "hornBell",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0.055,
+     0.355
+    ],
+    [
+     0.075,
+     0.4
+    ],
+    [
+     0.098,
+     0.425
+    ],
+    [
+     0.102,
+     0.424
+    ]
+   ],
+   "sides": 24,
+   "caps": false,
+   "double": true,
+   "smooth": true,
+   "when": {
+    "style": "cylinder"
+   },
+   "at": [
+    0.03,
+    0.306,
+    0.05,
+    90.0,
+    0.0,
+    80.9097
+   ]
+  },
+  {
+   "id": "crane",
+   "type": "sweep",
+   "material": "metal",
+   "path": [
+    [
+     0.03,
+     0.03,
+     0.118
+    ],
+    [
+     0.03,
+     0.035,
+     0.2
+    ],
+    [
+     0.03,
+     0.14,
+     0.29
+    ],
+    [
+     0.03,
+     0.34,
+     0.31
+    ],
+    [
+     0.03,
+     0.45,
+     0.3
+    ],
+    [
+     0.03,
+     0.455,
+     0.275
+    ]
+   ],
+   "sides": 6,
+   "when": {
+    "style": "cylinder"
+   },
+   "seg": 3,
+   "r": 0.004
+  },
+  {
+   "id": "craneChain",
+   "type": "rod",
+   "material": "metal",
+   "r": 0.0018,
+   "from": [
+    0.03,
+    0.455,
+    0.275
+   ],
+   "to": [
+    0.03,
+    0.365,
+    0.275
+   ],
+   "sides": 4,
+   "when": {
+    "style": "cylinder"
+   }
+  }
+ ]
+}

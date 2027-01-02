@@ -5,11 +5,11 @@
 import os, json, math
 from kit import parts_build, write_json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-def gothic(file, name, about, P, spire=None, fleche=True, frontTiers=None, kings=False, more=None):
+def gothic(file, name, about, P, spire=None, fleche=True, frontTiers=None, kings=False, more=None, ground=None):
   """`more(add, P, A)`: a church's own parts besides (Regensburg's porch and Eselsturm), added before the file is written;
   A: the anchors of the layout, as expressions (side, towerZ, towerTop, front, bodyW, zCross, crossW)"""
   parts, build, add = parts_build()
-  return _gothic(file, name, about, P, spire, fleche, parts, build, add, kings, more)
+  return _gothic(file, name, about, P, spire, fleche, parts, build, add, kings, more, ground)
 
 NOTRE_DAME = {"detail": 4, "vaultY": 31.4, "bays": 9, "bayLen": 6.6, "naveW": 12.5, "aisleW": 10.5, "pierT": 1.4, "aisleT": 1.4,
      "naveL": "bays * bayLen", "bodyW": "naveW + 2 * pierT + 2 * aisleW + 2 * aisleT",
@@ -33,7 +33,7 @@ NOTRE_DAME = {"detail": 4, "vaultY": 31.4, "bays": 9, "bayLen": 6.6, "naveW": 12
                "towerGallery": {"pattern": "6", "width": 1.15, "gap": 0.8, "pier": 0.8, "sill": 1.2, "springing": 4.4, "head": {"profile": "pointed", "spread": 1.0}},
                "belfry": {"width": 3.3, "gap": 1.4, "pier": 1.3},
                "courses": [20.0, 24.0, 36.0], "buttress": [[0, 20, 1.7], [20, 36, 1.0]], "kingsY": 20.3, "doors": {"below": 2.6}}}
-def _gothic(file, name, about, P, spire, fleche, parts, build, add, kings=False, more=None):
+def _gothic(file, name, about, P, spire, fleche, parts, build, add, kings=False, more=None, ground=None):
   # ---- THE CHURCH AS ITS STRUCTURE (code/js/arch/gothic.js `basilica`): the arcade and the aisle wall as two lines running down
   # the bays and on round the apse, a compound pier at every node, every bay rib-vaulted -- nave, crossing, transept,
   # aisles, ambulatory, the apse's fan -- a flying buttress at every node of the aisle wall, round the chevet as down
@@ -43,11 +43,12 @@ def _gothic(file, name, about, P, spire, fleche, parts, build, add, kings=False,
   nA = P.pop("aisles", 2); noT, WT = P.pop("noTransept", False), P.pop("westTowers", True)
   add("church", {"type": "basilica", "bays": "bays", "bayLen": "bayLen", "naveW": "naveW + pierT", "aisleW": f"(aisleW + (pierT + aisleT) / 2) / {nA}", "aisles": nA, "flyerStages": "flyerStages",
                  "t": "pierT", "aisleT": "aisleT", "apse": "apse", "spring": "spring", "pierR": "pierR", "shaft": "shaft",
-                 "clerSpring": "clerSpring", "pitch": "roofPitch", "aislePitch": 18, "aisleWin": P.pop("aisleWin", 3.0), "aisleSill": 4.0,
+                 "clerSpring": "clerSpring", "pitch": "roofPitch", "aislePitch": P.pop("aislePitch", 18), "aisleWin": P.pop("aisleWin", 3.0), "aisleSill": P.pop("aisleSill", 4.0),
                  "skipAisle": [[0, "towerBays - 1"]], "transept": None if noT else ["crossA", "crossA + 1"], "arm": "arm", "transeptT": 2.0,
                  "pinnacleKinds": P.pop("pinnacleKinds", []),
                  # (the staggered chevet, no ambulatory: `ambulatory` false, `chancelBays`, `sideApse` -- gothic.js; Regensburg's)
-                 **{k: P.pop(k) for k in ("ambulatory", "chancelBays", "sideApse", "transeptRose", "choirWin", "choirButtress", "sideApsePitch", "eastWindow", "chapels") if k in P},
+                 **{k: P.pop(k) for k in ("ambulatory", "chancelBays", "sideApse", "transeptRose", "choirWin", "choirButtress", "sideApsePitch", "eastWindow", "chapels", "armAisles", "skipOuter",
+                                             "hall", "aisleDrop", "eaveRise", "vaultRise", "arcadeRise", "lights", "flyers", "aisleDoors", "lantern") if k in P},
                  "at": [[0, 0, 0, 0]],
                  "_about": "nave, crossing, transept, apse and ambulatory as one vaulted skeleton: piers, arches, rib vaults, buttresses, flyers, roofs"})
   # ---- the west front, in three tiers, and its two towers
@@ -215,6 +216,7 @@ def _gothic(file, name, about, P, spire, fleche, parts, build, add, kings=False,
       return [(w / 2 - w * (1 - math.cos(t)), spring + w * math.sin(t)) for t in [math.radians(60) * k / n for k in range(n + 1)]]
     bodyW = P["naveW"] + 2 * P["pierT"] + 2 * P["aisleW"] + 2 * P["aisleT"]; sx_ = bodyW / 2 - P["towerW"] / 2 - 0.5 + OUT
     for nm, x, (w, sp), dep, shut in (("central", 0.0, (pw, ps), 1.5, False), ("north", -sx_, (sw, ss), 1.0, True), ("south", sx_, (sw, ss), 1.0, True)):
+      if not w: continue   # (a tower with no portal in its foot)
       top = arc(w, sp); inner_w = w - 0.1; lint = sp - L["below"]; tz = fz - dep
       half_outline = [(x_, y_) for x_, y_ in arc(inner_w, sp)]
       tym = [(inner_w / 2, lint)] + half_outline[0:] + [(-a, b) for a, b in reversed(half_outline[:-1])] + [(-inner_w / 2, lint)]
@@ -230,8 +232,8 @@ def _gothic(file, name, about, P, spire, fleche, parts, build, add, kings=False,
       # (the door under the lintel is not a part: its leaves hang in the doorway and open -- assets/doors/notre-dame.json)
   # (`more` gets the anchors of what gothic() laid out, as expressions: a tower's x is `sx * side`)
   if more: more(add, P, {"side": f"({side})", "towerZ": "naveL / 2 + 3 - towerD / 2", "towerTop": "frontH + towerH", "front": "naveL / 2 + 3",
-                         "bodyW": "bodyW", "zCross": "zCross", "crossW": "naveL / 2 - crossA * bayLen"})
-  doc = {"name": name, "_about": about, "params": P, "base": {"height": 0.9, "steps": 3, "stepOut": 0.6, "margin": 4}, "railing": {"type": "stone"}, "build": build, "parts": parts}
+                         "bodyW": "bodyW", "zCross": "zCross", "crossW": "naveL / 2 - crossA * bayLen", "parts": parts, "build": build})
+  doc = {"name": name, "_about": about, "params": P, "base": (ground() if ground else None) or {"height": 0.9, "steps": 3, "stepOut": 0.6, "margin": 4}, "railing": {"type": "stone"}, "build": build, "parts": parts}
   write_json(f"assets/architecture/{file}.json", doc, indent=2)
 
 if __name__ == "__main__": gothic("notre-dame", "Notre-Dame de Paris", "NOTRE-DAME DE PARIS, the Gothic cathedral as its structure: the `basilica` part lays out the arcade and the aisle wall as two lines down the nave and round the five-sided apse, stands a compound pier at every node, vaults every bay -- nave, crossing, transept arms, aisles, the trapezoids of the ambulatory and the apse's fan -- on ribs springing from vaulting shafts, and props the high vault with a flying buttress and pinnacle at every node of the aisle wall, round the chevet as down the flanks; the west front in three TIERS (three portals, the great rose between lancets, the gallery) under its two flat-topped towers; the transept's ends with their roses over portals; and on the crossing the flèche, the `domed-tower` component with a 28m tent; across the west front above the portals, the Gallery of Kings: twenty-eight limestone kings of Judah on their ledge under a canopy.", NOTRE_DAME, kings=True)

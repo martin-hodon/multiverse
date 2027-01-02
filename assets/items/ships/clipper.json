@@ -1,0 +1,1551 @@
+{
+ "kind": "item",
+ "name": "Clipper",
+ "category": "ship",
+ "era": "1845-1890",
+ "region": "Britain, North America; the China, Australia and California trades",
+ "_about": "the clipper of the tea and wool races -- the Cutty Sark of 1869: a hull six times as long as broad, hollow and sharp at the bow, 65 m of it, black with a gold line over its coppered bottom; three tall masts with five square sails each, three headsails and the spanker, 3000 m2 of canvas and 17 knots in a good wind; white deckhouses, the boats on top of them, the wheel aft",
+ "params": {
+  "set": {
+   "pick": [
+    "full",
+    "full",
+    "furled"
+   ]
+  },
+  "L": [
+   58,
+   66
+  ],
+  "B": "L * 0.17",
+  "D": "B * 0.66",
+  "mastH": "L * 0.315",
+  "wl": "(D) * 0.78"
+ },
+ "materials": {
+  "planks": "paint-black",
+  "deck": "deck",
+  "wood": "pine",
+  "cloth": "canvas",
+  "rope": "hemp",
+  "metal": "iron",
+  "trim": "gilt",
+  "copper": "#a9684a",
+  "white": "paint-white",
+  "house": "paint-white",
+  "brass": "brass",
+  "teak": "walnut"
+ },
+ "parts": [
+  {
+   "id": "hull",
+   "type": "hull",
+   "material": "planks",
+   "length": "L",
+   "beam": "B",
+   "depth": "D",
+   "fullness": 0.34,
+   "tumblehome": 0.05,
+   "plan": [
+    [
+     0,
+     0.42
+    ],
+    [
+     0.07,
+     0.72
+    ],
+    [
+     0.22,
+     0.95
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     0.62,
+     0.96
+    ],
+    [
+     0.8,
+     0.66
+    ],
+    [
+     0.92,
+     0.27
+    ],
+    [
+     1,
+     0.03
+    ]
+   ],
+   "keel": [
+    [
+     0,
+     "D * 0.5"
+    ],
+    [
+     0.05,
+     "D * 0.12"
+    ],
+    [
+     0.1,
+     0
+    ],
+    [
+     0.9,
+     0
+    ],
+    [
+     0.96,
+     "D * 0.12"
+    ],
+    [
+     1,
+     "D * 0.62"
+    ]
+   ],
+   "sheer": [
+    [
+     0,
+     "D * 1.07"
+    ],
+    [
+     0.25,
+     "D * 1.01"
+    ],
+    [
+     0.5,
+     "D"
+    ],
+    [
+     0.8,
+     "D * 1.05"
+    ],
+    [
+     1,
+     "D * 1.16"
+    ]
+   ],
+   "deck": [
+    {
+     "y": "D * 0.87",
+     "from": 0.02,
+     "to": 0.97
+    }
+   ],
+   "rail": 0.1,
+   "keelBeam": [
+    0.35,
+    0.3
+   ],
+   "houses": [
+    {
+     "from": 0,
+     "to": 0.14,
+     "y": "D * 0.87",
+     "h": "D * 0.2",
+     "rail": 0.9,
+     "open": "to",
+     "least": [
+      [
+       0,
+       0.46
+      ],
+      [
+       0.5,
+       0.74
+      ]
+     ],
+     "windows": 3,
+     "side": 3
+    },
+    {
+     "from": 0.86,
+     "to": 0.96,
+     "y": "D * 0.87",
+     "h": "D * 0.24",
+     "rail": 0.9,
+     "open": "from"
+    }
+   ],
+   "lean": true
+  },
+  {
+   "id": "copper",
+   "type": "hull",
+   "material": "copper",
+   "length": "L + 0.08",
+   "beam": "B * 1.005",
+   "depth": "D * 0.78",
+   "fullness": 0.34,
+   "tumblehome": 0.05,
+   "plan": [
+    [
+     0,
+     0.42
+    ],
+    [
+     0.07,
+     0.72
+    ],
+    [
+     0.22,
+     0.95
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     0.62,
+     0.96
+    ],
+    [
+     0.8,
+     0.66
+    ],
+    [
+     0.92,
+     0.27
+    ],
+    [
+     1,
+     0.03
+    ]
+   ],
+   "keel": [
+    [
+     0,
+     "D * 0.5"
+    ],
+    [
+     0.05,
+     "D * 0.12"
+    ],
+    [
+     0.1,
+     0
+    ],
+    [
+     0.9,
+     0
+    ],
+    [
+     0.96,
+     "D * 0.12"
+    ],
+    [
+     1,
+     "D * 0.62"
+    ]
+   ],
+   "sheer": [
+    [
+     0,
+     "D * 0.78"
+    ],
+    [
+     1,
+     "D * 0.78"
+    ]
+   ],
+   "at": [
+    -0.04,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "gold line",
+   "type": "sweep",
+   "material": "trim",
+   "path": [
+    [
+     "L * 0.03",
+     "D * 0.93",
+     "B * 0.2634"
+    ],
+    [
+     "L * 0.0692",
+     "D * 0.93",
+     "B * 0.3413"
+    ],
+    [
+     "L * 0.1083",
+     "D * 0.93",
+     "B * 0.3726"
+    ],
+    [
+     "L * 0.1475",
+     "D * 0.93",
+     "B * 0.4011"
+    ],
+    [
+     "L * 0.1867",
+     "D * 0.93",
+     "B * 0.4296"
+    ],
+    [
+     "L * 0.2258",
+     "D * 0.93",
+     "B * 0.452"
+    ],
+    [
+     "L * 0.265",
+     "D * 0.93",
+     "B * 0.4584"
+    ],
+    [
+     "L * 0.3042",
+     "D * 0.93",
+     "B * 0.4624"
+    ],
+    [
+     "L * 0.3433",
+     "D * 0.93",
+     "B * 0.4665"
+    ],
+    [
+     "L * 0.3825",
+     "D * 0.93",
+     "B * 0.4705"
+    ],
+    [
+     "L * 0.4217",
+     "D * 0.93",
+     "B * 0.4745"
+    ],
+    [
+     "L * 0.4608",
+     "D * 0.93",
+     "B * 0.4758"
+    ],
+    [
+     "L * 0.5",
+     "D * 0.93",
+     "B * 0.4718"
+    ],
+    [
+     "L * 0.5392",
+     "D * 0.93",
+     "B * 0.4675"
+    ],
+    [
+     "L * 0.5783",
+     "D * 0.93",
+     "B * 0.4632"
+    ],
+    [
+     "L * 0.6175",
+     "D * 0.93",
+     "B * 0.4544"
+    ],
+    [
+     "L * 0.6567",
+     "D * 0.93",
+     "B * 0.4296"
+    ],
+    [
+     "L * 0.6958",
+     "D * 0.93",
+     "B * 0.3986"
+    ],
+    [
+     "L * 0.735",
+     "D * 0.93",
+     "B * 0.3676"
+    ],
+    [
+     "L * 0.7742",
+     "D * 0.93",
+     "B * 0.3365"
+    ],
+    [
+     "L * 0.8133",
+     "D * 0.93",
+     "B * 0.293"
+    ],
+    [
+     "L * 0.8525",
+     "D * 0.93",
+     "B * 0.2348"
+    ],
+    [
+     "L * 0.8917",
+     "D * 0.93",
+     "B * 0.1741"
+    ],
+    [
+     "L * 0.9308",
+     "D * 0.93",
+     "B * 0.1147"
+    ],
+    [
+     "L * 0.97",
+     "D * 0.93",
+     "B * 0.0585"
+    ]
+   ],
+   "section": [
+    0.04,
+    0.1
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ],
+   "seg": 2,
+   "mirror": "z"
+  },
+  {
+   "id": "figurehead",
+   "use": "items/components/figurehead",
+   "params": {
+    "style": "scroll",
+    "s": "D * 0.2"
+   },
+   "at": [
+    "L * 0.995",
+    "D * 0.94",
+    0
+   ]
+  },
+  {
+   "id": "rudder",
+   "use": "items/components/rudder",
+   "params": {
+    "h": "D * 0.9",
+    "w": "B * 0.1",
+    "tiller": 0
+   },
+   "at": [
+    0,
+    "D * 0.9",
+    0
+   ]
+  },
+  {
+   "id": "fore house",
+   "use": "items/components/cabin",
+   "params": {
+    "w": "B * 0.42",
+    "d": "L * 0.12",
+    "h": 2.1,
+    "windows": 4
+   },
+   "materials": {
+    "wood": "house",
+    "roofm": "teak"
+   },
+   "at": [
+    "L * 0.625",
+    "D * 0.87",
+    0
+   ]
+  },
+  {
+   "id": "after house",
+   "use": "items/components/cabin",
+   "params": {
+    "w": "B * 0.36",
+    "d": "L * 0.07",
+    "h": 2.1,
+    "windows": 2
+   },
+   "materials": {
+    "wood": "house",
+    "roofm": "teak"
+   },
+   "at": [
+    "L * 0.385",
+    "D * 0.87",
+    0
+   ]
+  },
+  {
+   "id": "boat",
+   "type": "loft",
+   "material": "white",
+   "stations": [
+    [
+     -3.4,
+     0.06,
+     0.1,
+     0.5
+    ],
+    [
+     -2.2,
+     0.75,
+     0,
+     0.72,
+     0.3
+    ],
+    [
+     0,
+     0.95,
+     0,
+     0.8,
+     0.35
+    ],
+    [
+     2.2,
+     0.75,
+     0,
+     0.72,
+     0.3
+    ],
+    [
+     3.4,
+     0.06,
+     0.1,
+     0.5
+    ]
+   ],
+   "round": [
+    0.03,
+    0.3
+   ],
+   "seg": 3,
+   "at": [
+    "L * 0.685",
+    "D * 0.87 + 2.34",
+    "B * 0.105"
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "boat chocks",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.16,
+    0.2,
+    "B * 0.4"
+   ],
+   "at": [
+    [
+     "L * 0.685 - 1.8",
+     "D * 0.87 + 2.28",
+     0
+    ],
+    [
+     "L * 0.685 + 1.8",
+     "D * 0.87 + 2.28",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "galley pipe",
+   "type": "rod",
+   "material": "metal",
+   "from": [
+    "L * 0.64",
+    "D * 0.87 + 2.1",
+    "B * 0.1"
+   ],
+   "to": [
+    "L * 0.64",
+    "D * 0.87 + 3.3",
+    "B * 0.1"
+   ],
+   "r": 0.1
+  },
+  {
+   "id": "wheel box",
+   "type": "box",
+   "material": "teak",
+   "size": [
+    0.9,
+    0.9,
+    0.6
+   ],
+   "at": [
+    "L * 0.168",
+    "D * 0.87 + 0.45",
+    0
+   ]
+  },
+  {
+   "id": "wheel rim",
+   "type": "ring",
+   "material": "teak",
+   "r": 0.62,
+   "tube": 0.035,
+   "at": [
+    "L * 0.168 + 0.56",
+    "D * 0.87 + 0.95",
+    0,
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "wheel spoke",
+   "type": "rod",
+   "material": "teak",
+   "from": [
+    0,
+    -0.82,
+    0
+   ],
+   "to": [
+    0,
+    0.82,
+    0
+   ],
+   "r": 0.022,
+   "at": [
+    [
+     "L * 0.168 + 0.56",
+     "D * 0.87 + 0.95",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "L * 0.168 + 0.56",
+     "D * 0.87 + 0.95",
+     0,
+     0,
+     45,
+     0
+    ],
+    [
+     "L * 0.168 + 0.56",
+     "D * 0.87 + 0.95",
+     0,
+     0,
+     90,
+     0
+    ],
+    [
+     "L * 0.168 + 0.56",
+     "D * 0.87 + 0.95",
+     0,
+     0,
+     135,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "wheel shaft",
+   "type": "rod",
+   "material": "brass",
+   "from": [
+    "L * 0.168 + 0.3",
+    "D * 0.87 + 0.95",
+    0
+   ],
+   "to": [
+    "L * 0.168 + 0.64",
+    "D * 0.87 + 0.95",
+    0
+   ],
+   "r": 0.07
+  },
+  {
+   "id": "wheel post",
+   "type": "box",
+   "material": "teak",
+   "size": [
+    0.12,
+    1.0,
+    0.2
+   ],
+   "at": [
+    "L * 0.168 + 0.4",
+    "D * 0.87 + 0.5",
+    0
+   ]
+  },
+  {
+   "id": "capstan",
+   "type": "lathe",
+   "material": "metal",
+   "profile": [
+    [
+     0.42,
+     0
+    ],
+    [
+     0.3,
+     0.15
+    ],
+    [
+     0.24,
+     0.6
+    ],
+    [
+     0.4,
+     0.8
+    ],
+    [
+     0.4,
+     0.95
+    ],
+    [
+     0,
+     1.0
+    ]
+   ],
+   "at": [
+    "L * 0.8",
+    "D * 0.87",
+    0
+   ],
+   "sides": 14
+  },
+  {
+   "id": "mast L * 0.76",
+   "use": "items/components/mast",
+   "params": {
+    "h": "mastH * 0.96",
+    "r": 0.36,
+    "top": "topmast",
+    "topH": 0.55
+   },
+   "at": [
+    "L * 0.76",
+    "D * 0.87",
+    0
+   ]
+  },
+  {
+   "id": "pole L * 0.76",
+   "type": "rod",
+   "material": "wood",
+   "from": [
+    "L * 0.76",
+    "D * 0.87 + mastH * 1.4016",
+    0
+   ],
+   "to": [
+    "L * 0.76",
+    "D * 0.87 + mastH * 1.9392",
+    0
+   ],
+   "r0": 0.122,
+   "r1": 0.065
+  },
+  {
+   "id": "square sail L * 0.76 D * 0.87 + mastH * 0.768",
+   "use": "items/components/square-sail",
+   "params": {
+    "w": "L * 0.3456",
+    "h": "mastH * 0.576",
+    "foot": 0.9,
+    "set": "set",
+    "belly": "L * 0.0311"
+   },
+   "at": [
+    "L * 0.76",
+    "D * 0.87 + mastH * 0.768",
+    0,
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "square sail L * 0.76 D * 0.87 + mastH * 0.9984",
+   "use": "items/components/square-sail",
+   "params": {
+    "w": "L * 0.2976",
+    "h": "mastH * 0.2208",
+    "foot": 1.06,
+    "set": "set",
+    "belly": "L * 0.0268"
+   },
+   "at": [
+    "L * 0.76",
+    "D * 0.87 + mastH * 0.9984",
+    0,
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "square sail L * 0.76 D * 0.87 + mastH * 1.2864",
+   "use": "items/components/square-sail",
+   "params": {
+    "w": "L * 0.2784",
+    "h": "mastH * 0.2784",
+    "foot": 1.03,
+    "set": "set",
+    "belly": "L * 0.0251"
+   },
+   "at": [
+    "L * 0.76",
+    "D * 0.87 + mastH * 1.2864",
+    0,
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "square sail L * 0.76 D * 0.87 + mastH * 1.5552",
+   "use": "items/components/square-sail",
+   "params": {
+    "w": "L * 0.216",
+    "h": "mastH * 0.2496",
+    "foot": 1.2,
+    "set": "set",
+    "belly": "L * 0.0194"
+   },
+   "at": [
+    "L * 0.76",
+    "D * 0.87 + mastH * 1.5552",
+    0,
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "square sail L * 0.76 D * 0.87 + mastH * 1.776",
+   "use": "items/components/square-sail",
+   "params": {
+    "w": "L * 0.1632",
+    "h": "mastH * 0.2016",
+    "foot": 1.22,
+    "set": "set",
+    "belly": "L * 0.0147"
+   },
+   "at": [
+    "L * 0.76",
+    "D * 0.87 + mastH * 1.776",
+    0,
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "mast L * 0.5",
+   "use": "items/components/mast",
+   "params": {
+    "h": "mastH * 1",
+    "r": 0.38,
+    "top": "topmast",
+    "topH": 0.55
+   },
+   "at": [
+    "L * 0.5",
+    "D * 0.87",
+    0
+   ]
+  },
+  {
+   "id": "pole L * 0.5",
+   "type": "rod",
+   "material": "wood",
+   "from": [
+    "L * 0.5",
+    "D * 0.87 + mastH * 1.46",
+    0
+   ],
+   "to": [
+    "L * 0.5",
+    "D * 0.87 + mastH * 2.02",
+    0
+   ],
+   "r0": 0.129,
+   "r1": 0.068
+  },
+  {
+   "id": "square sail L * 0.5 D * 0.87 + mastH * 0.8",
+   "use": "items/components/square-sail",
+   "params": {
+    "w": "L * 0.36",
+    "h": "mastH * 0.6",
+    "foot": 0.9,
+    "set": "set",
+    "belly": "L * 0.0324"
+   },
+   "at": [
+    "L * 0.5",
+    "D * 0.87 + mastH * 0.8",
+    0,
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "square sail L * 0.5 D * 0.87 + mastH * 1.04",
+   "use": "items/components/square-sail",
+   "params": {
+    "w": "L * 0.31",
+    "h": "mastH * 0.23",
+    "foot": 1.06,
+    "set": "set",
+    "belly": "L * 0.0279"
+   },
+   "at": [
+    "L * 0.5",
+    "D * 0.87 + mastH * 1.04",
+    0,
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "square sail L * 0.5 D * 0.87 + mastH * 1.34",
+   "use": "items/components/square-sail",
+   "params": {
+    "w": "L * 0.29",
+    "h": "mastH * 0.29",
+    "foot": 1.03,
+    "set": "set",
+    "belly": "L * 0.0261"
+   },
+   "at": [
+    "L * 0.5",
+    "D * 0.87 + mastH * 1.34",
+    0,
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "square sail L * 0.5 D * 0.87 + mastH * 1.62",
+   "use": "items/components/square-sail",
+   "params": {
+    "w": "L * 0.225",
+    "h": "mastH * 0.26",
+    "foot": 1.2,
+    "set": "set",
+    "belly": "L * 0.0203"
+   },
+   "at": [
+    "L * 0.5",
+    "D * 0.87 + mastH * 1.62",
+    0,
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "square sail L * 0.5 D * 0.87 + mastH * 1.85",
+   "use": "items/components/square-sail",
+   "params": {
+    "w": "L * 0.17",
+    "h": "mastH * 0.21",
+    "foot": 1.22,
+    "set": "set",
+    "belly": "L * 0.0153"
+   },
+   "at": [
+    "L * 0.5",
+    "D * 0.87 + mastH * 1.85",
+    0,
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "mast L * 0.235",
+   "use": "items/components/mast",
+   "params": {
+    "h": "mastH * 0.84",
+    "r": 0.3,
+    "top": "topmast",
+    "topH": 0.55
+   },
+   "at": [
+    "L * 0.235",
+    "D * 0.87",
+    0
+   ]
+  },
+  {
+   "id": "pole L * 0.235",
+   "type": "rod",
+   "material": "wood",
+   "from": [
+    "L * 0.235",
+    "D * 0.87 + mastH * 1.2264",
+    0
+   ],
+   "to": [
+    "L * 0.235",
+    "D * 0.87 + mastH * 1.6968",
+    0
+   ],
+   "r0": 0.102,
+   "r1": 0.054
+  },
+  {
+   "id": "square sail L * 0.235 D * 0.87 + mastH * 0.672",
+   "use": "items/components/square-sail",
+   "params": {
+    "w": "L * 0.3024",
+    "h": "mastH * 0.504",
+    "foot": 0.9,
+    "set": "set",
+    "belly": "L * 0.0272"
+   },
+   "at": [
+    "L * 0.235",
+    "D * 0.87 + mastH * 0.672",
+    0,
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "square sail L * 0.235 D * 0.87 + mastH * 0.8736",
+   "use": "items/components/square-sail",
+   "params": {
+    "w": "L * 0.2604",
+    "h": "mastH * 0.1932",
+    "foot": 1.06,
+    "set": "set",
+    "belly": "L * 0.0234"
+   },
+   "at": [
+    "L * 0.235",
+    "D * 0.87 + mastH * 0.8736",
+    0,
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "square sail L * 0.235 D * 0.87 + mastH * 1.1256",
+   "use": "items/components/square-sail",
+   "params": {
+    "w": "L * 0.2436",
+    "h": "mastH * 0.2436",
+    "foot": 1.03,
+    "set": "set",
+    "belly": "L * 0.0219"
+   },
+   "at": [
+    "L * 0.235",
+    "D * 0.87 + mastH * 1.1256",
+    0,
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "square sail L * 0.235 D * 0.87 + mastH * 1.3608",
+   "use": "items/components/square-sail",
+   "params": {
+    "w": "L * 0.189",
+    "h": "mastH * 0.2184",
+    "foot": 1.2,
+    "set": "set",
+    "belly": "L * 0.017"
+   },
+   "at": [
+    "L * 0.235",
+    "D * 0.87 + mastH * 1.3608",
+    0,
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "square sail L * 0.235 D * 0.87 + mastH * 1.554",
+   "use": "items/components/square-sail",
+   "params": {
+    "w": "L * 0.1428",
+    "h": "mastH * 0.1764",
+    "foot": 1.22,
+    "set": "set",
+    "belly": "L * 0.0129"
+   },
+   "at": [
+    "L * 0.235",
+    "D * 0.87 + mastH * 1.554",
+    0,
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "spanker gaff",
+   "type": "rod",
+   "material": "wood",
+   "from": [
+    "L * 0.2335",
+    "D * 0.87 + mastH * 0.66",
+    0
+   ],
+   "to": [
+    "L * 0.075",
+    "D * 0.87 + mastH * 0.86",
+    0
+   ],
+   "r": 0.1
+  },
+  {
+   "id": "spanker boom",
+   "type": "rod",
+   "material": "wood",
+   "from": [
+    "L * 0.2335",
+    "D * 0.87 + mastH * 0.2",
+    0
+   ],
+   "to": [
+    "-L * 0.01",
+    "D * 0.87 + mastH * 0.25",
+    0
+   ],
+   "r": 0.12
+  },
+  {
+   "id": "spanker",
+   "type": "sail",
+   "material": "cloth",
+   "belly": "L * 0.015",
+   "at": [
+    "L * 0.23",
+    "D * 0.87 + mastH * 0.65",
+    0
+   ],
+   "corners": [
+    [
+     0,
+     0
+    ],
+    [
+     "-L * 0.15",
+     "mastH * 0.2"
+    ],
+    [
+     "-L * 0.225",
+     "-mastH * 0.39"
+    ],
+    [
+     0,
+     "-mastH * 0.44"
+    ]
+   ],
+   "when": {
+    "set": "full"
+   }
+  },
+  {
+   "id": "bowsprit",
+   "use": "items/components/bowsprit",
+   "params": {
+    "l": "L * 0.27",
+    "r": 0.3,
+    "steeve": 17
+   },
+   "at": [
+    "L * 0.96",
+    "D * 1.12",
+    0
+   ]
+  },
+  {
+   "id": "flying jib",
+   "use": "items/components/headsail",
+   "params": {
+    "x": "(L * 1.2) - (L * 0.76)",
+    "y": "(D * 1.12 + L * 0.0734) - (D * 0.87 + mastH * 1.55)",
+    "aft": "L * 0.13",
+    "lift": "abs((D * 1.12 + L * 0.0734) - (D * 0.87 + mastH * 1.55)) * 0.12",
+    "set": "set"
+   },
+   "at": [
+    "L * 0.76",
+    "D * 0.87 + mastH * 1.55",
+    0
+   ]
+  },
+  {
+   "id": "jib",
+   "use": "items/components/headsail",
+   "params": {
+    "x": "(L * 1.12) - (L * 0.76)",
+    "y": "(D * 1.12 + L * 0.0489) - (D * 0.87 + mastH * 1.3)",
+    "aft": "L * 0.12",
+    "lift": "abs((D * 1.12 + L * 0.0489) - (D * 0.87 + mastH * 1.3)) * 0.12",
+    "set": "set"
+   },
+   "at": [
+    "L * 0.76",
+    "D * 0.87 + mastH * 1.3",
+    0
+   ]
+  },
+  {
+   "id": "fore staysail",
+   "use": "items/components/headsail",
+   "params": {
+    "x": "(L * 1.03) - (L * 0.76)",
+    "y": "(D * 1.12 + L * 0.0214) - (D * 0.87 + mastH * 0.95)",
+    "aft": "L * 0.1",
+    "lift": "abs((D * 1.12 + L * 0.0214) - (D * 0.87 + mastH * 0.95)) * 0.12",
+    "set": "set"
+   },
+   "at": [
+    "L * 0.76",
+    "D * 0.87 + mastH * 0.95",
+    0
+   ]
+  },
+  {
+   "id": "stay L * 0.76-L * 1.215",
+   "type": "rod",
+   "material": "rope",
+   "from": [
+    "L * 0.76",
+    "D * 0.87 + mastH * 1.9",
+    0
+   ],
+   "to": [
+    "L * 1.215",
+    "D * 1.12 + L * 0.078",
+    0
+   ],
+   "r": 0.02,
+   "sides": 4
+  },
+  {
+   "id": "stay L * 0.5-L * 0.76",
+   "type": "rod",
+   "material": "rope",
+   "from": [
+    "L * 0.5",
+    "D * 0.87 + mastH * 1.5",
+    0
+   ],
+   "to": [
+    "L * 0.76",
+    "D * 0.87 + mastH * 0.9",
+    0
+   ],
+   "r": 0.02,
+   "sides": 4
+  },
+  {
+   "id": "stay L * 0.5-L * 0.755",
+   "type": "rod",
+   "material": "rope",
+   "from": [
+    "L * 0.5",
+    "D * 0.87 + mastH * 0.95",
+    0
+   ],
+   "to": [
+    "L * 0.755",
+    "D * 0.9",
+    0
+   ],
+   "r": 0.02,
+   "sides": 4
+  },
+  {
+   "id": "stay L * 0.235-L * 0.5",
+   "type": "rod",
+   "material": "rope",
+   "from": [
+    "L * 0.235",
+    "D * 0.87 + mastH * 1.25",
+    0
+   ],
+   "to": [
+    "L * 0.5",
+    "D * 0.87 + mastH * 0.9",
+    0
+   ],
+   "r": 0.02,
+   "sides": 4
+  },
+  {
+   "id": "stay L * 0.235-L * 0.495",
+   "type": "rod",
+   "material": "rope",
+   "from": [
+    "L * 0.235",
+    "D * 0.87 + mastH * 0.8",
+    0
+   ],
+   "to": [
+    "L * 0.495",
+    "D * 0.9",
+    0
+   ],
+   "r": 0.02,
+   "sides": 4
+  },
+  {
+   "id": "anchor",
+   "use": "items/components/anchor",
+   "params": {
+    "h": "D * 0.42"
+   },
+   "at": [
+    "L * 0.9",
+    "D * 1.02",
+    "B * 0.1718"
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "bitts bow",
+   "use": "items/components/bitts",
+   "params": {
+    "s": "max(0.45, min(1.0, B * 0.07))",
+    "gap": "max(0.35, B * 0.06)"
+   },
+   "at": [
+    "L * 0.89",
+    "D * 0.87",
+    0
+   ]
+  },
+  {
+   "id": "bitts stern",
+   "use": "items/components/bitts",
+   "params": {
+    "s": "max(0.45, min(1.0, B * 0.07))",
+    "gap": "max(0.35, B * 0.06)"
+   },
+   "at": [
+    "L * 0.05",
+    "D * 0.87",
+    0
+   ]
+  },
+  {
+   "id": "entry steps starboard",
+   "use": "items/components/ladder",
+   "params": {
+    "h": "(D * 1.0012 + 0.06) - (D * 0.87)"
+   },
+   "at": [
+    "L * 0.47",
+    "D * 0.87",
+    "((B * 0.5) * 0.9455) * 1",
+    -90
+   ]
+  },
+  {
+   "id": "entry steps port",
+   "use": "items/components/ladder",
+   "params": {
+    "h": "(D * 1.0012 + 0.06) - (D * 0.87)"
+   },
+   "at": [
+    "L * 0.47",
+    "D * 0.87",
+    "((B * 0.5) * 0.9455) * -1",
+    90
+   ]
+  },
+  {
+   "id": "hatch 0",
+   "use": "items/components/hatch",
+   "params": {
+    "w": "B * 0.26",
+    "d": "L * 0.05",
+    "h": "min(0.45, D * 0.08)"
+   },
+   "at": [
+    "L * 0.34",
+    "D * 0.87",
+    0
+   ]
+  },
+  {
+   "id": "hatch 1",
+   "use": "items/components/hatch",
+   "params": {
+    "w": "B * 0.26",
+    "d": "L * 0.05",
+    "h": "min(0.45, D * 0.08)"
+   },
+   "at": [
+    "L * 0.57",
+    "D * 0.87",
+    0
+   ]
+  },
+  {
+   "id": "shrouds L * 0.76",
+   "use": "items/components/shrouds",
+   "at": [
+    "L * 0.76",
+    0,
+    0
+   ],
+   "params": {
+    "top": "D * 0.87 + (mastH * 0.96) * 0.97",
+    "foot": "D * 1.0433",
+    "z": "(B * 0.5) * 0.6904",
+    "n": 6,
+    "r": 0.043,
+    "rat": 1,
+    "topmast": 1,
+    "ttop": "D * 0.87 + (mastH * 0.96) * 1.504",
+    "tfoot": "D * 0.87 + (mastH * 0.96) * 0.9",
+    "mr": 0.36
+   }
+  },
+  {
+   "id": "shrouds L * 0.5",
+   "use": "items/components/shrouds",
+   "at": [
+    "L * 0.5",
+    0,
+    0
+   ],
+   "params": {
+    "top": "D * 0.87 + (mastH * 1) * 0.97",
+    "foot": "D",
+    "z": "(B * 0.5) * 0.9388",
+    "n": 6,
+    "r": 0.046,
+    "rat": 1,
+    "topmast": 1,
+    "ttop": "D * 0.87 + (mastH * 1) * 1.504",
+    "tfoot": "D * 0.87 + (mastH * 1) * 0.9",
+    "mr": 0.38
+   }
+  },
+  {
+   "id": "shrouds L * 0.235",
+   "use": "items/components/shrouds",
+   "at": [
+    "L * 0.235",
+    0,
+    0
+   ],
+   "params": {
+    "top": "D * 0.87 + (mastH * 0.84) * 0.97",
+    "foot": "D * 1.0136",
+    "z": "(B * 0.5) * 0.9056",
+    "n": 6,
+    "r": 0.036,
+    "rat": 1,
+    "topmast": 1,
+    "ttop": "D * 0.87 + (mastH * 0.84) * 1.504",
+    "tfoot": "D * 0.87 + (mastH * 0.84) * 0.9",
+    "mr": 0.3
+   }
+  }
+ ],
+ "markers": [
+  {
+   "role": "waterline",
+   "at": [
+    "L * 0.5",
+    "(D) * 0.78",
+    0
+   ],
+   "data": {
+    "draught": "(D) * 0.78"
+   }
+  },
+  {
+   "role": "moor",
+   "at": [
+    "L * 0.89",
+    "D * 0.87 + max(0.45, min(1.0, B * 0.07))",
+    0
+   ],
+   "data": {
+    "end": "bow"
+   }
+  },
+  {
+   "role": "moor",
+   "at": [
+    "L * 0.05",
+    "D * 0.87 + max(0.45, min(1.0, B * 0.07))",
+    0
+   ],
+   "data": {
+    "end": "stern"
+   }
+  },
+  {
+   "role": "gangplank",
+   "at": [
+    "L * 0.47",
+    "D * 1.0012 + 0.06",
+    "(B * 0.5) * 0.9455",
+    -90
+   ],
+   "data": {
+    "side": "starboard",
+    "deck": "D * 0.87"
+   }
+  },
+  {
+   "role": "gangplank",
+   "at": [
+    "L * 0.47",
+    "D * 1.0012 + 0.06",
+    "((B * 0.5) * 0.9455) * -1",
+    90
+   ],
+   "data": {
+    "side": "port",
+    "deck": "D * 0.87"
+   }
+  },
+  {
+   "role": "hold",
+   "at": [
+    "L * 0.34",
+    "D * 0.87 + min(0.45, D * 0.08)",
+    0
+   ],
+   "data": {
+    "i": 0,
+    "w": "B * 0.26",
+    "l": "L * 0.05",
+    "floor": "(D) * 0.1"
+   }
+  },
+  {
+   "role": "hold",
+   "at": [
+    "L * 0.57",
+    "D * 0.87 + min(0.45, D * 0.08)",
+    0
+   ],
+   "data": {
+    "i": 1,
+    "w": "B * 0.26",
+    "l": "L * 0.05",
+    "floor": "(D) * 0.1"
+   }
+  },
+  {
+   "role": "helm",
+   "at": [
+    "L * 0.185",
+    "D * 0.87",
+    0
+   ]
+  }
+ ]
+}

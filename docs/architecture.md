@@ -407,6 +407,8 @@ one bound twice, a missing file: FAIL; 183 of 192 also run clean). The species b
   game): a town's buildings are built with the town's params, which archBuilding keeps no word of.
   test/scriptcheck.mjs (2026-12-01; checks.mjs `script`, 3 s): every root page's inline <script> parsed (node --check,
   a module as a module; an importmap as JSON) -- index.html's game is parsed by no other check. 18 checks in all.
+  test/wgslcheck.mjs (2027-01-01; checks.mjs `wgsl`): every wgslFn with what it includes put before naga, a WGSL validator
+  (`cargo install naga-cli --root local/cargo`; without it the check says so and passes). `--lazy`: the few it cannot reach.
   test/hiddencheck.mjs (2026-12-01; checks.mjs `hidden`, 2 s): no part of an item wholly inside one of its own square
   box parts (each part built alone for its bounds; a part not built under seed 1's params -- the go board in a chess
   set -- is no solid). It found six: the trough fountain's water in its solid trough (made hollow), the fitted kitchen's

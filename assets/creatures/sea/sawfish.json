@@ -1,0 +1,99 @@
+{
+ "kind":"parts",
+ "facet":false,
+ "flags":{"fly":{"alt":[0.15,0.8],"speed":[0.4,1.1],"hz":0.6}},
+ "colors":{"body":"#8a8062","back":"#6e664c","pale":"#e8e2cc","fin":"#7e7456","saw":"#9a8f70","tooth":"#e6dec4","gill":"#3a3424","dark":"#1c1810"},
+ "_about":"THE SAWFISH, Pristis (2027-01-01, code/tools/creaturegen/rework/living5/fishes.py): no shark but a RAY grown long, 4.5 m here and up to 7, of warm shallow seas and river mouths from Florida and West Africa to northern Australia. Flat in front, shark-like behind, with broad level fins, two equal tall dorsals, and a SAW as long as a man's arm, twenty teeth down either edge: it feels the faint current of buried fish with the blade and strikes sideways through a shoal. The teeth catch in every net, and it has vanished from most of its coasts; the saws hung in temples and fishermen's houses, and the Aztecs buried them under their great temple.",
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[2.25,0,0],"c":[1.0125,0,0],"b":[-0.225,0,0],"r1":0.2025,"r2":0.162},"pos":[0,0,0],"color":"@body"},
+{
+"color":"@body",
+"each":"id parent shape size pos anim",
+"rows":[
+["mid","body","tube",{"a":[0,0,0],"c":[-0.3375,0,0],"b":[-0.675,0,0],"r1":0.162,"r2":0.10125},[-0.225,0,0],{"axis":"y","deg":3,"speed":0.6,"phase":0}],
+["stock","mid","",{"a":[0,0,0],"c":[-0.2925,0,0],"b":[-0.585,0,0],"r1":0.10125,"r2":0.06075},[-0.675,0,0],{"axis":"y","deg":9,"speed":0.6,"phase":-0.9}],
+["tail","stock","tri",{"a":[0,0,0],"b":[-0.765,0.2025,0],"c":[-0.765,-0.2025,0],"r":0.02025},[-0.585,0,0],{"axis":"y","deg":15,"speed":0.6,"phase":-1.8}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.0234,"tris":[6000,1800]},
+"shade":{"back":"@back","belly":"@pale","k":0.09,"at":0,"mode":"mix","tol":0.3},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"each":"id bone",
+"columns":{
+"c":{"packed":"Qa}&~K##k_h'yu&#&[=#&k0##&R2##%RB#&~/#&R2#&c*#&h+#&t&##&d4##%R/#&k.#&J##","row":3,"per":100000,"back":1},
+"r":{
+"packed":"Qk3Qp&Qk3Xw4cv'^/WcDe_'u^.##nQ%i[(##aLbf%##}X%dT&##q4VT%##x=dG##R2U2##U1tH##X(u1##S%l+##s'Y6nc6X4r8xq,f^%uc%",
+"row":3,
+"per":100000,
+"back":1
+},
+"k":{"packed":"QNQa%~W%~3~1m6r)[-w(i(n%+]%p/h=","row":1,"per":100000,"back":1,"flat":1}
+},
+"rows":[["trunk0"],["+"],["+"],["+"],["+"],["+"],["+"],["+","mid"],["+",""],["+",""],["+","stock"],["+",""],["+","tail"],["+",""],["+",""]]
+},
+{"id":"saw","type":"box","c":[1.7775,-0.0135,0],"r":[0.486,0.02025,0.07425],"k":0.0135,"color":"@saw"},
+{
+"type":"horn",
+"color":"@tooth",
+"mirror":true,
+"sides":5,
+"each":"id pts|4|100000|0",
+"rows":[
+["tooth0","Qp~&~`%Q[*Qk%Q8##Qp(~5Q8##Q[(~W%"],
+["+","QVU'~`%Q[*Qk%Q8##Qp(~5Q8##Q[(~W%"],
+["+","QkY'~`%Q[*Qk%Q8##Qp(~5Q8##Q[(~W%"],
+["+","QQ_'~`%Q[*Qk%Q8##Qp(~5Q8##Q[(~W%"],
+["+","Qfc'~`%Q[*Qk%Q8##Qp(~5Q8##Q[(~W%"],
+["+","Qzg'~`%Q[*Qk%Q8##Qp(~5Q8##Q[(~W%"],
+["+","Qal'~`%Q[*Qk%Q8##Qp(~5Q8##Q[(~W%"],
+["+","Qup'~`%Q[*Qk%Q8##Qp(~5Q8##Q[(~W%"],
+["+","Q[u'~`%Q[*Qk%Q8##Qp(~5Q8##Q[(~W%"],
+["+","Qpy'~`%Q[*Qk%Q8##Qp(~5Q8##Q[(~W%"],
+["+","QV~'~`%Q[*Qk%Q8##Qp(~5Q8##Q[(~W%"],
+["+","QkT(~`%Q[*Qk%Q8##Qp(~5Q8##Q[(~W%"],
+["+","QQY(~`%Q[*Qk%Q8##Qp(~5Q8##Q[(~W%"],
+["+","Qf^(~`%Q[*Qk%Q8##Qp(~5Q8##Q[(~W%"],
+["+","Qzb(~`%Q[*Qk%Q8##Qp(~5Q8##Q[(~W%"],
+["+","Qag(~`%Q[*Qk%Q8##Qp(~5Q8##Q[(~W%"],
+["+","Quk(~`%Q[*Qk%Q8##Qp(~5Q8##Q[(~W%"],
+["+","Q[p(~`%Q[*Qk%Q8##Qp(~5Q8##Q[(~W%"],
+["+","Qpt(~`%Q[*Qk%Q8##Qp(~5Q8##Q[(~W%"],
+["+","QVy(~`%Q[*Qk%Q8##Qp(~5Q8##Q[(~W%"]
+]
+},
+{
+"type":"membrane",
+"r":0.00495,
+"color":"@fin",
+"pat":"finrays",
+"each":"id pts|3|100000|0 tris bones skin nrm frame mirror",
+"rows":[
+["pectoral","Qz}%~g&dVC~y,dEwU/~t5Yh%mZ:}y1sH~o/RQ.c*YV%|t+v0tj)Rk)uC~Z0}t&vD~Z0##uEc[0##R5YV*",[3,4,5,2,3,5,2,5,6,1,2,6,1,6,7,1,7,8,9,0,1,1,8,9],["body"],[0,0,0,0,0,0,0,0,0,0],{"packed":"hD~kY&RS*#X%","row":3,"per":100000,"back":0},{"o":[0.5625,-0.02695,0.30375],"u":[-0.34202,-0.06002,0.93777],"v":[-0.93966,0.01408,-0.34181],"r":0.50984},true],
+["pelvic","##m`(d[:~o*u:vU*~`1WQ%mZ0Qk.R8Qf(|t+])l`'Ra'Q8Q[+QV%vFcV/R=Z5Xk)",[2,3,4,2,4,5,2,5,6,1,2,6,7,0,1,1,6,7],["body"],[0,0,0,0,0,0,0,0],{"packed":"Wa%xiY&mp*#L","row":3,"per":100000,"back":0},{"o":[-0.2025,-0.045,0.2025],"u":[-0.64471,-0.06041,0.76204],"v":[-0.76431,0.0333,-0.64399],"r":0.28793},true],
+["dorsal","##Qu5##~j)mj+##~U/~T3##}e-]Y/##Ru+c^+##~o*d`&##|j)kn&##~U%ns*##}`'kx.##SV%Yg.##RV%vT.##}<uR)##",[5,6,7,4,5,7,4,7,8,3,4,8,2,3,8,2,8,9,1,2,9,1,9,10,11,0,1,1,10,11],["body","mid"],[0,0,0,1,1,1,1,1,1,1,1,1],{"packed":"#&fP#e%","row":3,"per":1000,"back":0},{"o":[-0.225,0.16773,0],"u":[-0.4945,0.86918,0],"v":[-0.86918,-0.4945,0],"r":0.48913}],
+["dorsal2","~ob&Yq-##~e(]_*##~y,vl0##}`,la-##Ru+nU*##}U*lu%##~e(Yi&##}Fcm)##Qz&bq,##QV%wv,##RB~{,##}2}f(##",[5,6,7,4,5,7,4,7,8,3,4,8,2,3,8,2,8,9,1,2,9,1,9,10,11,0,1,1,10,11],["stock","tail"],[0,0,0,0,0,0,0,1,0,0,0,0],{"packed":"#&fP#e%","row":3,"per":1000,"back":0},{"o":[-1.27125,0.0834,0],"u":[-0.40537,0.91415,0],"v":[-0.91415,-0.40537,0],"r":0.41629}],
+["caudal","~`x'Rv)##~j)vU(##~U/cZ,##~U/vo-##~U/QV/##~o*Qf(##~Z&~Z&##Q[&~y,##Qp*~j3##~~(~Z0##Qa'~y,##QV%~t+##~U%~o*##Rp%Qu&##Qf(QV%##Qu+S[(##QV/Qa+##Qk)~o'##",[12,13,14,11,12,14,11,14,15,10,11,15,10,15,16,4,5,6,4,6,7,3,4,7,3,7,8,2,3,8,2,8,9,1,2,9,1,9,10,1,10,16,0,1,16,0,16,17],["tail"],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"#&fP#[&","row":3,"per":1000,"back":0},{"o":[-1.755,0.00236,0],"u":[-0.75984,0.65011,0],"v":[-0.65011,-0.75984,0],"r":0.63665}]
+]
+},
+{"id":"spiracle","type":"ell","c":[0.9,0.135,0.2025],"r":[0.0405,0.018,0.027],"k":0.009,"color":"@dark","mirror":true,"op":"sub"}
+],
+"eyes":{
+"at":[1.0575,0.099,0.2115],
+"from":[1.0125,0.09,0],
+"r":0.03375,
+"color":"#0a0a08",
+"iris":"#c8b060",
+"pupil":"round",
+"lid":"@body",
+"sink":0.35,
+"bone":"body"
+}
+},
+ "name":"sawfish"
+}

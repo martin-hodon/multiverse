@@ -30,6 +30,7 @@ const cr = (a, b, c, d, t) => b + 0.5 * t * (c - a + t * (2 * a - 5 * b + 4 * c 
 const QS = 3.156e7;                                                     // m3/yr in a m3/s
 const widthOf = (Q) => clamp(4.5 * Math.sqrt(Q / QS), 1.2, 22);          // a channel's width by its discharge (hydraulic geometry)
 const depthOf = (Q) => clamp(0.55 * Math.pow(Q / QS, 0.35), 0.25, 2.6);
+const BROOK = 5e5, LED = 24;   // (a brook: 0.016 m3/s; how far off the built places one is led, m: its channel and its banks)
 const blur = (a, r) => a.map((_, k) => { let s = 0, c = 0; for (let q = Math.max(0, k - r); q <= Math.min(a.length - 1, k + r); q++) { s += a[q]; c++; } return s / c; });
 
 // the lab's grid, sampled anywhere (metres in the lab's frame; cell (i, j) at (i dx, j dx))
@@ -52,7 +53,8 @@ function sampler(A, N, dx) {
 // (down the water surface; in a hollow, filling it until it spills over its lowest rim) -- until `stop` says it is there.
 // (It followed the lab's discharge before -- to the neighbour carrying the most water -- and lost the big river where the
 //  lab's last fill had left a hollow in its bed: the river's water stops there in the lab, and the course stopped with it.)
-function course(c, N, W, stop) {
+// `closed` (a mask of cells): ground it may not cross -- c alone if that leaves it no way.
+function course(c, N, W, stop, closed = null) {
   const from = new Int32Array(N * N).fill(-2), heap = [c];   // (a binary heap of the cells reached, lowest first)
   const less = (a, b) => W[a] < W[b] || (W[a] === W[b] && a < b);
   const swap = (i, j) => { const t = heap[i]; heap[i] = heap[j]; heap[j] = t; };
@@ -78,7 +80,7 @@ function course(c, N, W, stop) {
     const i = k % N, j = (k / N) | 0;
     for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
       const ii = i + di, jj = j + dj, m = jj * N + ii;
-      if ((!di && !dj) || ii <= 0 || jj <= 0 || ii >= N - 1 || jj >= N - 1 || from[m] !== -2) continue;   // (the edge: walls copying what is inside)
+      if ((!di && !dj) || ii <= 0 || jj <= 0 || ii >= N - 1 || jj >= N - 1 || from[m] !== -2 || closed?.[m]) continue;   // (the edge: walls copying what is inside)
       from[m] = k; push(m);
     }
   }
@@ -237,6 +239,10 @@ export function shapeMap({ H, W, Q, N, dx, inlet, outlets, falls }, { seed = 1, 
     }
     const m = s / k; return { r: Math.sqrt(Math.max(0, s2 / k - m * m)) + 4 * st / k, mean: m };
   };
+  // (the brooks of the land as it lies: a place for the town with one through it costs more -- what still has one, has it led round: below)
+  const isMain = new Uint8Array(N * N); for (const c of main) isMain[c] = 1;
+  const brooks = []; for (let c = 0; c < N * N; c++) if (Q[c] > BROOK && !isMain[c]) brooks.push(toGame(WIN, (c % N) * dx, ((c / N) | 0) * dx));
+  const brooksIn = (xa, xb, za, zb) => brooks.reduce((m, [x, z]) => m + (x > xa && x < xb && z > za && z < zb), 0);
   const hw0 = widthOf(Qin) / 2, SWING = 6;   // (SWING: how far, m, the river may bend north or south of the bridge along the town)
   let bridgeX = 0, bestR = Infinity;
   // (all of it inside the world: the town's west wall 70 m up the river, the mill 95 m down it and its yard, the town
@@ -263,6 +269,7 @@ export function shapeMap({ H, W, Q, N, dx, inlet, outlets, falls }, { seed = 1, 
       // (and banks about as high over the water as a town's quay wants, 2.2 m: less to settle)
       const r = t.r + 0.7 * f.r + fallAcross
               + 0.6 * (Math.abs(t.mean - rAt(lvl, xb) - 2.2) + Math.abs(f.mean - rAt(lvl, xb) - 2.2))   // (a terrace over a gorge: all of it cut down to the water)
+              + 1.5 * (brooksIn(xb - 70, xb + 125, zc + hw0 + 16, zc + hw0 + 122) + brooksIn(xb - 65, xb + 105, zc - hw0 - 82, zc - hw0 - 16))
               + (siteCost ? siteCost(xb, rAt(lvl, xb) + 2.2, groundAt, (x, z) => { const [u, v] = toLab(WIN, x, z); return sD.lin(u, v) > 0.5; }, zc) : 0)
               + (keep?.cost ? keep.cost({ x0: xb - 70, x1: xb + 125, z0: zc + hw0 + 6, z1: zc + hw0 + 122 }, riverZf) : 0);   // (and near its shore)
       if (r < bestR) { bestR = r; bridgeX = xb; }
@@ -300,7 +307,13 @@ export function shapeMap({ H, W, Q, N, dx, inlet, outlets, falls }, { seed = 1, 
     let s = 0, c = 0; for (let x = a.x0; x <= a.x1; x += 8) for (let z = a.z0; z <= a.z1; z += 8) { s += groundAt(x, z) + warp(x, z); c++; }
     lift[k] -= s / c;
   });
-  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) base[j * n + i] += warp(x0 + i * res, z0 + j * res);
+  // (2027-01-01: eased TOWARDS 0, never past it: a town high over its river took the river's bed and the low ground beside
+  //  it down by as much as its own hill -- a trench 37 m deep under the bridge, dry pits on the bank below the water)
+  const eased = (h, w) => w < 0 ? Math.max(h + w, Math.min(h, 0)) : Math.min(h + w, Math.max(h, 0));
+  const sunk = new Float32Array(NN);   // (how far each sample went down: a channel's bed does not go with it)
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const k = j * n + i, h = base[k]; base[k] = eased(h, warp(x0 + i * res, z0 + j * res)); sunk[k] = Math.max(0, h - base[k]);
+  }
   const levelf = (x) => rAt(lvl, x);
 
   // ---- CARVE: a channel's say at a sample d from its centre line -- the bed below its level, a low bank raised above it
@@ -309,7 +322,7 @@ export function shapeMap({ H, W, Q, N, dx, inlet, outlets, falls }, { seed = 1, 
   const channel = (i, j, d, level, hw, depth, wl = level) => {
     const k = j * n + i, nat = base[k] - carve[k];
     let y;
-    if (d < hw) y = Math.min(nat, level - depth * (1 - (d / hw) ** 2));
+    if (d < hw) y = Math.min(nat + sunk[k], level - depth * (1 - (d / hw) ** 2));
     else {
       if (water[k] === water[k]) return;   // (a bank never fills another channel it crosses)
       const bank = level + Math.min(0.7, 0.35 * (d - hw));
@@ -339,7 +352,7 @@ export function shapeMap({ H, W, Q, N, dx, inlet, outlets, falls }, { seed = 1, 
   // its own level (the settled ground along it, never rising downstream: where the ground drops, the stream falls)
   const drawn = new Uint8Array(N * N); for (const c of main) drawn[c] = 1;
   const inWin = (c) => { const [x, z] = toGame(WIN, (c % N) * dx, ((c / N) | 0) * dx); return Math.abs(x) < R && Math.abs(z) < R; };
-  const heads = []; for (let c = 0; c < N * N; c++) if (Q[c] > 5e5 && !drawn[c] && inWin(c)) heads.push(c);   // (a brook: 0.016 m3/s)
+  const heads = []; for (let c = 0; c < N * N; c++) if (Q[c] > BROOK && !drawn[c] && inWin(c)) heads.push(c);
   heads.sort((a, b) => W[b] - W[a]);
   let nStreams = 0, drop = 0;
   // (2026-12-03: each sample takes its level from its NEAREST stretch of the stream: the stretches' reaches overlap, and
@@ -348,9 +361,16 @@ export function shapeMap({ H, W, Q, N, dx, inlet, outlets, falls }, { seed = 1, 
   //  out of the ground. sNear: this stream's nearest stretch so far, sOwn: the stream that reached the sample, wOwn: the
   //  stream that set its water)
   const sNear = new Float32Array(NN), sOwn = new Int32Array(NN).fill(-1), wOwn = new Int32Array(NN).fill(-1);
+  // LED ROUND (2027-01-01): a brook whose way lies through the town, its farms or the monument is led round them to the river,
+  // as people have always led one -- its channel was cut through the streets, a church in a ditch 16 m deep. What it
+  // leaves below them falls dry (`dry`), and its water only grows on the way (`flow`)
+  const places = areas.filter((a) => a !== meadow), dry = new Uint8Array(N * N), closed = new Uint8Array(N * N);
+  for (let c = 0; c < N * N; c++) { const [x, z] = toGame(WIN, (c % N) * dx, ((c / N) | 0) * dx); closed[c] = places.some((a) => x > a.x0 - LED && x < a.x1 + LED && z > a.z0 - LED && z < a.z1 + LED) && !drawn[c] ? 1 : 0; }
   for (const h of heads) {
-    if (drawn[h]) continue;
-    let path = course(h, N, W, (c) => drawn[c] === 1 || border(c));
+    if (drawn[h] || dry[h] || closed[h]) continue;
+    const met = (c) => drawn[c] === 1 || border(c), own = course(h, N, W, met), shut = own.findIndex((c) => closed[c] && !drawn[c]);
+    let path = shut < 0 ? own : course(h, N, W, met, closed);
+    if (shut >= 0) for (const c of own.slice(shut)) dry[c] = 1;
     let P = path.map((c) => toGame(WIN, (c % N) * dx, ((c / N) | 0) * dx));
     // (ended where it first comes into the big river's band: traced on to the river's centre line, a stream ran along
     //  the bank at its own level beside a river falling away from it -- a row of thin curtains of water between the two)
@@ -361,6 +381,7 @@ export function shapeMap({ H, W, Q, N, dx, inlet, outlets, falls }, { seed = 1, 
     for (const c of path) drawn[c] = 1;
     if (path.length < 3) continue;
     nStreams++;
+    const flow = []; for (const c of path) flow.push(Math.max(flow.at(-1) ?? 0, Q[c]));
     const xs = blur(P.map((p) => p[0]), 1), zs = blur(P.map((p) => p[1]), 1);
     const lv = path.map((_, k) => groundAt(xs[k], zs[k]) - 0.15);
     for (let k = 1; k < lv.length; k++) lv[k] = Math.min(lv[k], lv[k - 1]);
@@ -378,7 +399,7 @@ export function shapeMap({ H, W, Q, N, dx, inlet, outlets, falls }, { seed = 1, 
     for (let k = 0; k + 1 < xs.length; k++) {
       // (never narrower than the grid draws: a brook 1.2 m wide crossing the 2 m samples on a slant left only a sample here
       //  and there inside it -- the water a string of puddles with gaps between)
-      const ax = xs[k], az = zs[k], bx = xs[k + 1], bz = zs[k + 1], hw = Math.max(widthOf(Q[path[k]]) / 2, res * .75), reach = hw + 20;
+      const ax = xs[k], az = zs[k], bx = xs[k + 1], bz = zs[k + 1], hw = Math.max(widthOf(flow[k]) / 2, res * .75), reach = hw + 20;
       drop = Math.max(drop, (lv[k] - lv[k + 1]) / Math.max(1, Math.hypot(bx - ax, bz - az)));
       const len2 = Math.max(1e-6, (bx - ax) ** 2 + (bz - az) ** 2);
       for (let j = Math.max(0, Math.floor((Math.min(az, bz) - reach - z0) / res)); j <= Math.min(n - 1, Math.ceil((Math.max(az, bz) + reach - z0) / res)); j++)
@@ -391,7 +412,7 @@ export function shapeMap({ H, W, Q, N, dx, inlet, outlets, falls }, { seed = 1, 
           riverness[q] = Math.max(riverness[q], 0.6 * (1 - smooth(clamp((d - hw + 1) / 2, 0, 1))));
           if (sOwn[q] === nStreams) { if (d >= sNear[q]) continue; if (wOwn[q] === nStreams) { water[q] = NaN; bwOwn[q] = NaN; } }
           sOwn[q] = nStreams; sNear[q] = d; const had = water[q];
-          channel(i, j, d, lv[k] + (lv[k + 1] - lv[k]) * t, hw, depthOf(Q[path[k]]), wl[k] + (wl[k + 1] - wl[k]) * t);
+          channel(i, j, d, lv[k] + (lv[k + 1] - lv[k]) * t, hw, depthOf(flow[k]), wl[k] + (wl[k + 1] - wl[k]) * t);
           if (!Object.is(water[q], had)) wOwn[q] = nStreams;
           // (2026-12-03: and never cut the big river's bank below the river: a gorge's stream carved its own low bed and
           //  banks into the river's -- the river ran perched on a ledge 10 m over the hole, its water's edge a slab
@@ -438,7 +459,7 @@ export function shapeMap({ H, W, Q, N, dx, inlet, outlets, falls }, { seed = 1, 
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
     const x = x0 + i * res, z = z0 + j * res, [u, v] = toLab(WIN, x, z);
     if (sD.lin(u, v) < 0.5) continue;
-    const lw = lakeLevel(u, v) + shift + warp(x, z), k = j * n + i;
+    const lw = eased(lakeLevel(u, v) + shift, warp(x, z)), k = j * n + i;
     if (base[k] - carve[k] < lw && !(water[k] >= lw)) { water[k] = lw; lakeQ.push(k); }
   }
   // (and on over the land beside it lower than its surface, a few samples out: the lab's lake ended a little short of

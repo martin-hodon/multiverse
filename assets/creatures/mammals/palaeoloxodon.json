@@ -1,0 +1,189 @@
+{
+ "headForm":"plain",
+ "name":"palaeoloxodon",
+ "kind":"mammal",
+ "headScale":0.78,
+ "headTurn":8,
+ "fur":false,
+ "rear":[-0.96525,2.882265,0.0,1.287,1.00386,1.00386],
+ "front":[0.92664,3.044163,0.0,1.22265,1.05534,1.0296],
+ "neck":null,
+ "head":[2.574,3.4463,0.0,0.7722],
+ "muzzle":[3.02445,3.0602,0.0,0.3861,0.3861,0.3861],
+ "ears":null,
+ "eyes":[2.72844,3.51065,0.46332,0.045045],
+ "legs":{
+"front":[1.44144,2.8028,0.61776,2.03203],
+"hind":[-1.31274,2.65265,0.55341,1.292317],
+"radii":[0.3861,0.32175,0.28314],
+"foot":[0.3861,0.15444,0.36036],
+"kneeH":0.9
+},
+ "tail":{"path":[[-1.6731,3.17889],[-2.09781,3.03732],[-2.17503,2.50965],[-2.142855,1.73745]],"r1":0.11583,"r2":0.05148,"tuft":0.0,"sway":10,"speed":0.7},
+ "extras":[
+{
+"each":"raw _about id parent color k arc from to r1 r2 mirror",
+"rows":[
+[{"parent":"head","shape":"tri","pos":[0,0,0],"color":"#8a847e","k":0.1,"id":"earL","size":{"a":[0.0,0.324,0.306],"b":[-1.125,0.243,1.08],"c":[-0.36,-0.99,0.945],"r":0.045},"edge":0},"the ear's outer lobe: from its root on the head to its two outer corners (2026-11-08) The TUSKS are a sharp `horn` (sharp.js), pointed at the tip and buried in the sheath."],
+[{"parent":"head","shape":"tri","pos":[0,0,0],"color":"#8a847e","k":0.1,"id":"earL2","size":{"a":[0.0,0.324,0.306],"b":[-0.36,-0.99,0.945],"c":[-0.108,-0.108,0.378],"r":0.045},"edge":0},"the ear's inner lobe, sharing the lobe's edge root-to-lower-corner: the ear meets the head along an edge (r1-r2, inside it), not at one corner standing off it"],
+[{"parent":"head","shape":"tri","pos":[0,0,0],"color":"#8a847e","k":0.1,"id":"earR","size":{"a":[0.0,0.324,-0.306],"b":[-1.125,0.243,-1.08],"c":[-0.36,-0.99,-0.945],"r":0.045},"edge":0},"the ear's outer lobe: from its root on the head to its two outer corners"],
+[{"parent":"head","shape":"tri","pos":[0,0,0],"color":"#8a847e","k":0.1,"id":"earR2","size":{"a":[0.0,0.324,-0.306],"b":[-0.36,-0.99,-0.945],"c":[-0.108,-0.108,-0.378],"r":0.045},"edge":0},"the ear's inner lobe, sharing the lobe's edge root-to-lower-corner: the ear meets the head along an edge (r1-r2, inside it), not at one corner standing off it"],
+[null,null,"trunk","head","#9a938c",0.1,{"c":[5.17374,2.7027],"R":2.0592,"a0":3.1416,"a1":3.9916,"r1":0.21879,"r2":0.11583,"n":5,"sway":9,"speed":0.4,"axis":"z"}],
+[null,null,"tusk","","#e8e2d2",null,null,[3.03732,2.54826,0.28314],[3.9897,2.03346,0.43758],0.07722,0.02574,true]
+]
+}
+],
+ "c":{
+"body":"#6e655c",
+"muzzle":"#74706c",
+"leg":"#5e564e",
+"tail":"#625950",
+"eye":"#3a2616",
+"skin":"#6c635a",
+"back":"#5e554d",
+"dark":"#8a7068",
+"belly":"#7c7167",
+"dust":"#7c7062",
+"ear":"#7a6a63",
+"earIn":"#a3857b",
+"nail":"#8f887c",
+"tusk":"#ddd0b0",
+"trunk":"#665d54",
+"lid":"#3e3732",
+"tuft":"#2a241e"
+},
+ "print":"pad",
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.067925,"tris":[8500,2700],"focus":{"head":4,"earL":4,"earR":4,"tail":6}},
+"shape":[
+{
+"type":"ell",
+"each":"id color k rot bone mirror",
+"columns":{
+"c":{"packed":"QZa8Wlvg%##~_X;Y[t-##Qzl:khi4##~fR:UcQ%##~yl:jqe/##Q|aC]l}`%QkV2~a{CUlh'~p]&QZtQ%[QQ%~xx/QX_<T}W1##","row":3,"per":1000000,"back":5},
+"r":{"packed":"QX_<Qzl:Qnz8QoZ*vTW*mrn%~xx/yg~%~{{)QYm-ccY%dyX&~ga+Vzi&QhP~Xm-Q^q%~^e0QVw&##QxV%~wV%~]q%QTu*~]q%~ga+~ic'","row":3,"per":1000000,"back":0}
+},
+"rows":[
+["chest","@skin",0.23166],
+["belly","@belly",0.2574],
+["withers","@back",0.20592],
+["back","",0.33462],
+["rump","@skin",0.23166,[0,0,32]],
+["scapula","",0.15444,[0,0,15],"legFLu",true],
+["haunch","",0.18018,[0,0,-6],"legHLu",true],
+["neck","",0.20592],
+["dewlap","",0.18018]
+]
+},
+{
+"mirror":true,
+"each":"type id color k bone pat c r a b ra rb pts|4|1000000|0",
+"rows":[
+["tube","arm","@skin",0.1287,"legFLu","bark",null,null,null,null,null,null,"Q[TCzYib%QWk1Qg`-Qe=tn_0##~VJ~d=`[[-##~Y^%"],
+["ell","elbow","",0.10296,"",null,[1.22265,1.863862,0.60489],[0.20592,0.21021,0.21879]],
+["cone","forearm","@leg",0.09009,"","bark",null,null,[1.4157,1.82182,0.61776],[1.45431,0.84084,0.61776],0.32175,0.263835],
+["","wrist","@dust",0.07722,"legFLl","",null,null,[1.45431,0.868868,0.61776],[1.48005,0.28028,0.61776],0.263835,0.30888],
+["ell","foot","",0.06435,"footFL",null,[1.50579,0.182182,0.61776],[0.37323,0.182182,0.34749]]
+]
+},
+{
+"type":"ell",
+"color":"@nail",
+"k":0.019305,
+"bone":"footFL",
+"r":[0.06435,0.06435,0.070785],
+"mirror":true,
+"kc":0.005148,
+"each":"id rot",
+"columns":{"c":{"packed":"QUlHTSx%ncv+~bl&##Z`e&RiN##Ye`'QiN##w^`'}bl&##kfe&","row":3,"per":1000000,"back":0}},
+"rows":[["nail0",[0,60.0,0]],["+",[0,30.0,0]],["+",[0,-0.0,0]],["+",[0,-30.0,0]],["+",[0,-60.0,0]]]
+},
+{
+"mirror":true,
+"each":"type id color k bone c r pat a b ra rb",
+"rows":[
+["ell","knee","@skin",0.1287,"legHLu",[-1.1583,1.46916,0.56628],[0.34749,0.32648,0.32175]],
+["cone","thigh","",0.15444,"",null,null,"bark",[-1.287,2.584633,0.55341],[-1.18404,1.46916,0.55341],0.46332,0.33462],
+["","shank","@dust",0.09009,"legHLl",null,null,"",[-1.19691,1.42835,0.55341],[-1.287,0.272067,0.55341],0.315315,0.276705],
+["ell","hfoot","",0.06435,"footHL",[-1.24839,0.16324,0.55341],[0.36036,0.16324,0.29601]]
+]
+},
+{
+"type":"ell",
+"color":"@nail",
+"k":0.019305,
+"bone":"footHL",
+"r":[0.057915,0.057915,0.06435],
+"mirror":true,
+"kc":0.005148,
+"each":"id rot",
+"columns":{"c":{"packed":"jot:]zn%mQr+e]^&##`xt&#&Ye`'d]^&##`xt&","row":3,"per":1000000,"back":0}},
+"rows":[["hnail0",[0,50.0,0]],["+",[0,16.6667,0]],["+",[0,-16.6667,0]],["+",[0,-50.0,0]]]
+},
+{
+"color":"@skin",
+"bone":"head",
+"each":"type id k c= r= mirror rot a b ra rb",
+"columns":{
+"c":{"packed":"Qyh)U_f+##QuCZn+##~d=SzR%V]@~a*e^[&q0QxV%li4Y^%","row":3,"per":100000,"back":0},
+"r":{"packed":"Q]c4Qp|4QkV2~wg+~uT)cUg%apf%~ic'qbv(p[(Qe=yQT%YTV)}Yf(c_s&","row":3,"per":1000000,"back":0}
+},
+"rows":[
+["ell","skull",0.20592,0,0,null,[0,0,-12]],
+["","forehead",0.15444,0,0,null,[0,0,-10]],
+["","temple",0.1287,0,0,true],
+["","cheek",0.1287,0,0,true],
+["cone","trunkRoot",0.1287,null,null,null,null,[2.9601,3.38195,0.0],[3.12741,2.86715,0.0],0.432432,0.317117],
+["ell","sheath",0.09009,0,0,true]
+]
+},
+{
+"each":"type id color bone k pts|4|1000000|1 c r rot mirror fair up aspect tip tipAt kc root|3|1000000|0 edge thick slope face cup inner curl curlAt innerRim pat hair",
+"rows":[
+["ell","lip","@dark","head",0.09009,null,[2.72844,2.58401,0.0],[0.30888,0.15444,0.23166],[0,0,-15]],
+["horn","tusk","@tusk","",null,"kp^f%Vqtc%Vg^*pnn&ybyd%]r^e%iSu)}pn&bm?euAcv-h-ca8Un/Wb(k2]g2[w'd)u6~U8}S*{p'e:]~3ej&Z^%z=`r,[j*U^'[AVx+hj.{x(qD__0mr)va&VHnr&uX,oz(~Kp}*bv.Zk+VP~^)`W.ua+SU%U^'av-]j*W[%yT)[r.Zj*Sd%iD`j0Wa,eo%iT.~U2~f/QT&bX6Qb,ej&e|&n|U%{~%Vf+ew+",null,null,null,true,0.086944,[0,1,0],0.95,"#e4d9bc",0.7],
+["tube","trunk","@trunk","trunk",0.07722,"QUbi%zrze%##Q|{)~cUg%yXZq%##~d{*~jd%~wV%##~a*~wV%QxV%##Qr0Qkd%QxV%##mX.QVw&Q[o)##ve/"],
+["ell","trunkTip","@dark","",0.03861,null,[3.55212,0.7436,0.0],[0.070785,0.045045,0.03861],null,null,null,null,null,null,null,0.01287],
+["fin","ear","@skin","earL",null,null,null,null,null,true,{"r":0.05148,"sink":3},null,null,null,null,null,"VqSV%jm^j%vRe.SYFgza0[p'",[[2.279992,3.02588,0.490204],[2.288715,2.721433,0.549549,4],[2.298439,2.510508,0.543829,4],[2.235805,2.325752,0.580151,4],[2.166021,2.200627,0.65923,4],[2.083796,2.136706,0.802659,4],[1.922349,2.191189,0.90376,4],[1.798225,2.394535,0.975403,4],[1.673243,2.578862,1.047618,4],[1.555268,2.772055,1.115686,4],[1.492634,2.997852,1.151865,4],[1.470898,3.238664,1.164449,4],[1.475903,3.464604,1.161446,4],[1.518517,3.616041,1.13685,4],[1.600313,3.748745,1.08966,4],[1.706991,3.848559,1.02817,4],[1.845558,3.92249,0.94809,4],[1.994707,3.949088,0.862004,4],[2.140424,3.921918,0.77792,4],[2.235376,3.849417,0.642642,4],[2.309593,3.717714,0.479908]],0.045045,0.3,[-0.5,0.0,-0.866],0.3,"@earIn",-0.2,0.72,0.06435],
+["ell","tailDock","",null,0.10296,null,[-1.82754,3.24467,0.0],[0.16731,0.14157,0.14157],[0,0,35]],
+["tube","tail","@tail","tail",0.032175,"~x^Ikyzm%##d|l&Q{`EjrRo%##coy&##~}}%##cj&mrn%~p]&#&vVi&~q0##vT)Z^%Qe=##dj&Yn+QWJ##dj&",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"bark"],
+["","tailBrush","@tuft","",0.032175,"~cRS%k~_V%##dcY%QdRS%jvdY%##c`Fmv'#&c}?Z^%Qe=##Y~1Y^%Qe=##cj&",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1]
+]
+},
+{
+"type":"tube",
+"bone":"tail",
+"color":"@tuft",
+"hair":1,
+"k":0.018018,
+"each":"id pts|4|1000000|0",
+"rows":[
+["tailLock0","djgR%kxfU%vT)mlGjv@~||'yh)##pm,~[p'f}&lX.nZ*~cj&}}%c]3"],
+["tailLock2","ugWS%kxfU%lx<mlGo[(~||'aj?##g`-~[p'p}2lX.lu)Yzx%[R.c]3"],
+["tailLock4","k]lS%kxfU%uT)mlGV^>~||'xh)##q`9~[p'g}&lX.xw1lWZ&~}%c]3"],
+["+","jiaS%kxfU%`Y9mlGjV2~||'o_;##aw2~[p'Qr0lX.g`-Yzx%ag,c]3"],
+["+","Y`{R%kxfU%kx<mlGTu*~||'`j?##jc'~[p'q}2lX.nw%~cj&]R.c]3"]
+]
+},
+{
+"type":"ell",
+"bone":"head",
+"color":"@skin",
+"each":"id c r k rot",
+"rows":[["crest",[2.7599,4.0898,0.0],[0.3432,0.286,0.572],0.1573,[0,0,-18]],["brow",[3.0602,3.9039,0.0],[0.2288,0.3003,0.4862],0.143]]
+}
+],
+"eyes":{"at":[2.8314,3.34334,0.5148],"from":[2.574,3.34334,0.0],"r":0.043758,"iris":"@eye","pupil":"round","lid":"@lid"},
+"shade":{"back":0.85,"belly":1.08,"low":0.96,"on":"@skin"}
+},
+ "mount":{"h":6.7925,"speed":1.4},
+ "shy":0,
+ "coats":[
+{
+"each":"name skin back dust belly leg trunk",
+"rows":[["grey-brown"],[""],["red with earth","#80604a","#6e503c","#8c6a50","#8a6c56","#74563f","#785a46"]]
+}
+],
+ "_about":"PALAEOLOXODON ANTIQUUS, the STRAIGHT-TUSKED ELEPHANT (2027-01-01, code/tools/creaturegen/rework/extinct3/beasts.py) -- EXTINCT: the giant of Europe's warm ages between the ice, from some 800,000 to 30,000 years ago, in the woods of Germany, Italy, Spain and England. A bull stood 4 m and more at the shoulder and weighed 13 t, half as much again as any elephant now: from the Asian elephant's sculpt at 1.43 -- TUSKS of 3 m, nearly STRAIGHT; a broad head under a thick ROLL OF BONE across the crown; longer legs, the shoulder the highest point of the back. Neanderthals hunted it at Neumark-Nord, and a yew spear was found among the ribs of one at Lehringen; its dwarfed kin of Sicily were a metre high, and their skulls, with the trunk's one great hole in the brow, may have given the Greeks the Cyclops. Coats: grey-brown, red with earth."
+}

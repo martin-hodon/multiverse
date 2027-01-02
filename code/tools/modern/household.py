@@ -10,7 +10,8 @@ FRONT toward +z, its back toward -z (a radiator's and a basin's back against a w
 floor or is fixed to one that does (code/tools/floatcheck.mjs) -- a ceiling fan hangs from its ceiling plate at the top.
 """
 import math
-from kit import item, box as _box, rod, lathe as _lathe, sphere, ring, sweep, plate, use, write, hinge
+from kit import item, box as _box, rod, lathe as _lathe, loft, sphere, ring, sweep, plate, use, write, hinge, runs
+C = "modern/components/"
 
 
 def box(id_, mat, size, at, many=None, **k):   # (`many`: a list of places for the same box)
@@ -247,7 +248,7 @@ def high_chair():
         {"wood": "birch", "tray": "plastic-white", "seat": "#d86a4a"}, [
             *[rod(f"leg{i}", "wood", 0.018, [sx * 0.22, 0, sz * 0.22], [sx * 0.15, 0.55, sz * 0.15], 8) for i, (sx, sz) in enumerate([(-1, -1), (1, -1), (-1, 1), (1, 1)])],
             *[rod(f"rung{i}", "wood", 0.01, a, b, 6) for i, (a, b) in enumerate([([-0.2, 0.15, -0.2], [0.2, 0.15, -0.2]), ([-0.2, 0.15, 0.2], [0.2, 0.15, 0.2]), ([-0.2, 0.15, -0.2], [-0.2, 0.15, 0.2]), ([0.2, 0.15, -0.2], [0.2, 0.15, 0.2])])],
-            box("footrest", "wood", [0.3, 0.02, 0.08], [0, 0.3, 0.19]),
+            box("footrest", "wood", [0.38, 0.02, 0.08], [0, 0.3, 0.19]),
             box("seat", "wood", [0.34, 0.03, 0.32], [0, 0.565, 0]),
             box("cushion", "seat", [0.3, 0.025, 0.28], [0, 0.59, 0]),
             box("back", "wood", [0.34, 0.38, 0.025], [0, 0.77, -0.15, 0, -8, 0]),
@@ -281,8 +282,8 @@ def ceiling_fan():
             lathe("canopy", "brass", [[0.08, 0], [0.075, -0.06], [0.02, -0.08], [0, -0.08]], [0, 0, 0], sides=14),
             rod("downRod", "brass", 0.012, [0, -0.08, 0], [0, -0.32, 0], 8),
             lathe("motor", "brass", [[0, -0.3], [0.1, -0.31], [0.11, -0.38], [0.08, -0.42], [0, -0.42]], [0, 0, 0], sides=16),
-            *[box(f"iron{i}", "brass", [0.15, 0.012, 0.04], [0.15 * math.cos(a), -0.37, 0.15 * math.sin(a), -math.degrees(a), 0, 0]) for i, a in enumerate([k * 2 * math.pi / 5 for k in range(5)])],
-            *[box(f"blade{i}", "blade", [0.5, 0.01, 0.13], [0.45 * math.cos(a), -0.378, 0.45 * math.sin(a), -math.degrees(a), 0, 0]) for i, a in enumerate([k * 2 * math.pi / 5 for k in range(5)])],
+            plate("iron", "brass", [[0.08, -0.016], [0.15, -0.013], [0.2, -0.042], [0.245, -0.03], [0.245, 0.03], [0.2, 0.042], [0.15, 0.013], [0.08, 0.016]], 0.006, [0, -0.371, 0, 0, 90, 0], around={"n": 5, "r": 0, "plane": "xz"}),
+            use("blades", C + "rotor", [0, -0.375, 0], {"shape": "paddle", "n": 5, "R": 0.52, "c": 0.14, "t": 0.012, "pitch": 11, "hubR": 0.113, "hubH": 0.01, "root": 0.19}, {"hub": "brass"}),
             lathe("bowl", "bowl", [[0, -0.42], [0.09, -0.42], [0.07, -0.48], [0, -0.5]], [0, 0, 0], sides=14),
         ])
 
@@ -602,10 +603,11 @@ def standing_fan():
             rod("pole", "pole", 0.016, [0, 0.05, 0], [0, 1.12, 0], 8),
             sphere("motor", "motor", 0.075, [0, 1.17, -0.01], stretch=[1, 1, 1.2]),
             rod("spindle", "pole", 0.008, [0, 1.17, 0.07], [0, 1.17, 0.13], 6),
-            lathe("hub", "motor", [[0, 0], [0.035, 0], [0.03, 0.03], [0, 0.04]], [0, 1.17, 0.12, 0, 90, 0], sides=12),
-            box("blade", "blade", [0.17, 0.11, 0.008], [0, 1.17, 0.14], around={"n": 3, "r": 0.105, "plane": "xy"}),
-            ring("guard", "guard", 0.23, 0.006, [0, 1.17, 0.13, 0, 90, 0]),
-            *[rod(f"guardWire{i}", "guard", 0.004, [0, 1.17, 0.05], [0.23 * math.cos(a), 1.17 + 0.23 * math.sin(a), 0.13], 3) for i, a in enumerate([k * math.pi / 4 for k in range(8)])],
+            use("blades", C + "rotor", [0, 1.17, 0.13, 0, 90, 0], {"shape": "fan", "n": 3, "R": 0.175, "c": 0.19, "t": 0.006, "pitch": 24, "hubR": 0.036, "hubH": 0.05}, {"hub": "motor"}),
+            # (the cage: a hoop, and wires bulging from it to a boss before and behind)
+            ring("guard", "guard", 0.23, 0.005, [0, 1.17, 0.13, 0, 90, 0]),
+            lathe("boss", "motor", [[0.045, 0], [0.045, 0.008], [0, 0.012]], [0, 1.17, 0.205, 0, 90, 0], sides=18),
+            *[sweep(f"cage{s}", "guard", [[0, 0.03, z], [0, 0.13, 0.9 * z], [0, 0.205, 0.55 * z], [0, 0.23, 0]], r=0.0018, sides=3, seg=2, at=[0, 1.17, 0.13], around={"n": 30, "r": 0, "plane": "xy"}) for s, z in (("Front", 0.078), ("Back", -0.075))],
         ])
 
 
@@ -783,17 +785,107 @@ def bird_table():
         ])
 
 
+def greenhouse():
+    # A GLASS GREENHOUSE, 3.2 x 4.8 m, its ridge along z and its door in the front gable: white timber on a dwarf wall of brick,
+    # a pane to every bay between the bars; staging with pots down one side, tomatoes on canes in the bed on the other
+    X, Z, B, E, R, T = 1.6, 2.4, 0.6, 1.9, 2.95, 0.05      # (half the width, half the length, the wall, the eaves, the ridge, a bar)
+    bays, d, dw = 8, 2 * Z / 8, 0.45
+    slope, run = math.degrees(math.atan2(R - E, X)), math.hypot(X, R - E)
+    mid = lambda t, up=0.0: [X * (1 - t) + up * math.sin(math.radians(slope)), E + (R - E) * t + up * math.cos(math.radians(slope))]
+    zs = [-Z + d * i for i in range(bays + 1)]
+    gable = lambda x: E + (R - E) * (1 - abs(x) / X)
+    parts = [box("floor", "paving", [2 * X - .2, .05, 2 * Z - .2], [0, .025, 0]), box("wallSide", "brick", [.22, B, 2 * Z + .22], [X, B / 2, 0], mirror="x"), box("wallBack", "brick", [2 * X - .22, B, .22], [0, B / 2, -Z]),
+             box("wallFront", "brick", [X - .11 - dw - T, B, .22], [(X - .11 + dw + T) / 2, B / 2, Z], mirror="x"), box("step", "paving", [1.1, .08, .5], [0, .04, Z + .35]),
+             box("sillSide", "frame", [.28, .05, 2 * Z + .28], [X, B + .025, 0], mirror="x"), box("sillBack", "frame", [2 * X - .28, .05, .28], [0, B + .025, -Z]), box("sillFront", "frame", [X - .14 - dw - T, .05, .28], [(X - .14 + dw + T) / 2, B + .025, Z], mirror="x"),
+             # (the side walls and the roof: a bar at every bay, the eaves' plate, the ridge with its cresting)
+             box("post", "frame", [T, E - B - .05, T], [X, (E + B + .05) / 2, 0], along={"n": bays + 1, "from": [0, 0, -Z], "to": [0, 0, Z]}, mirror="x"), box("eaves", "frame", [.1, .1, 2 * Z + .1], [X, E, 0], mirror="x"),
+             box("rafter", "frame", [run, .06, T], [*mid(.5), 0, 0, 0, -slope], along={"n": bays + 1, "from": [0, 0, -Z], "to": [0, 0, Z]}, mirror="x"), box("ridge", "frame", [.07, .16, 2 * Z + .2], [0, R + .02, 0]),
+             box("cresting", "frame", [.02, .12, .1], [0, R + .15, 0], along={"n": 24, "from": [0, 0, -Z], "to": [0, 0, Z]}), lathe("finial", "frame", [[0, 0], [.03, 0], [.03, .08], [.055, .15], [.03, .22], [0, .36]], many=[[0, R + .08, z] for z in (-Z - .05, Z + .05)], sides=10),
+             box("glassSide", "pane", [.008, E - B - .1, 2 * Z - T], [X, (E + B) / 2, 0], mirror="x"), box("gutter", "frame", [.1, .07, 2 * Z + .3], [X + .1, E - .02, 0], mirror="x"), rod("downpipe", "frame", .03, [X + .16, 0, -Z + .1], [X + .16, E - .02, -Z + .1], 8),
+             # (the roof's glass; on either slope one light in the third bay and the sixth stands open on its stay)
+             *[box(f"glassRoof{i}", "pane", [run * (.62 if i in (2, 5) else 1), .008, d - T], [*mid(.31 if i in (2, 5) else .5), z + d / 2, 0, 0, -slope], mirror="x") for i, z in enumerate(zs[:-1])],
+             *[q for i in (2, 5) for q in (box(f"lightRail{i}", "frame", [.04, .05, d], [*mid(.62), zs[i] + d / 2, 0, 0, -slope], mirror="x"), box(f"lightGlass{i}", "pane", [run * .36, .008, d - .08], [*[a + b for a, b in zip(mid(1), (run * .2 * math.cos(math.radians(10)), -run * .2 * math.sin(math.radians(10)) + .05))], zs[i] + d / 2, 0, 0, -10], mirror="x"),
+                     box(f"lightFrame{i}", "frame", [run * .4, .035, .04], [[*[a + b for a, b in zip(mid(1), (run * .2 * math.cos(math.radians(10)), -run * .2 * math.sin(math.radians(10)) + .05))], zs[i] + d / 2 + e, 0, 0, -10] for e in (-d / 2 + .02, d / 2 - .02)], mirror="x"), rod(f"stay{i}", "iron", .008, [*mid(.64), zs[i] + d / 2], [mid(.64)[0], R - .11 - .05, zs[i] + d / 2], 5, mirror="x"),
+                     box(f"lightFoot{i}", "frame", [.04, .035, d], [run * .4 * math.cos(math.radians(10)), R - run * .4 * math.sin(math.radians(10)) + .05, zs[i] + d / 2, 0, 0, -10], mirror="x"))]]
+    for s, nm in ((-1, "Back"), (1, "Front")):   # the gables: bars up to the rafters, the front's round its door
+        xs = (.53, 1.06) if s < 0 else (dw + T / 2, 1.06)
+        parts += [box(f"bar{nm}{k}", "frame", [T, gable(x) - (B + .05 if s < 0 or k else 0), T], [x, (gable(x) + (B + .05 if s < 0 or k else 0)) / 2, s * Z], mirror="x") for k, x in enumerate(xs)]
+        parts += [box(f"tie{nm}", "frame", [2 * X, .06, T], [0, E + .12, s * Z])]
+        lo = B + .03
+        parts += [plate(f"glass{nm}", "pane", [[-X, lo], [X, lo], [X, E], [0, R], [-X, E]] if s < 0 else [[dw + T, lo], [X, lo], [X, E], [0, R], [-X, E], [-X, lo], [-dw - T, lo], [-dw - T, E + .12], [dw + T, E + .12]], .008, [0, 0, s * Z])]
+    parts += [box("barMid", "frame", [T, R - E - .1, T], [0, (R + E + .1) / 2, Z]), box("barMidBack", "frame", [T, R - B - .05, T], [0, (R + B + .05) / 2, -Z]),
+              hinge("door", [-dw, 0, Z], [box("doorStile", "frame", [.08, E, .04], [dw - .04, E / 2 + .07, Z], mirror="x"), box("doorRail", "frame", [2 * dw - .16, .1, .04], [0, 0, Z], many=[[0, y, Z] for y in (.12, .62, E + .02)]),
+                                          box("doorPanel", "frame", [2 * dw - .16, .42, .02], [0, .37, Z]), box("doorGlass", "pane", [2 * dw - .16, E - .68, .008], [0, (E + .65) / 2, Z]), rod("doorKnob", "iron", .018, [dw - .05, 1.0, Z - .06], [dw - .05, 1.0, Z + .06], 8)], max_=-100, open=.95),
+              # the staging at -x: slats on trestles, the pots on it, cans and empty pots beneath
+              box("slat", "wood", [.1, .025, 4.2], [0, .8, -.15], along={"n": 6, "from": [-1.4, 0, 0], "to": [-.78, 0, 0]}), box("trestle", "wood", [.72, .05, .05], [-1.09, .765, 0], along={"n": 4, "from": [0, 0, -2.15], "to": [0, 0, 1.85]}), box("trestleLeg", "wood", [.05, .74, .05], [0, .395, 0], many=[[x, .395, -2.15 + 4 / 3 * k] for x in (-1.42, -.76) for k in range(4)]),
+              *[use(f"pot{i}", "tools/flowerpot", [x, .812, z, 50 * i, 0, 0], {"plant": "items/flowers/" + f if f else "", "ph": h}, seed=i) for i, (x, z, f, h) in enumerate(((-1.25, -1.95, "tulip", .4), (-.95, -1.55, "daisy", .35), (-1.28, -1.15, "lavender", .45), (-.98, -.6, "", .4), (-1.26, -.25, "rose", .5), (-.95, .25, "cornflower", .45), (-1.27, .65, "iris", .5), (-.98, 1.15, "poppy", .45), (-1.24, 1.6, "", .4)))],
+              use("can", "tools/watering-can", [-1.05, .05, 1.3, 70, 0, 0]),
+              # the bed at +x behind its board, six tomato plants up their canes
+              box("bed", "soil", [.66, .2, 4.3], [1.14, .15, -.1]), box("bedBoard", "wood", [.03, .25, 4.36], [.8, .175, -.1]), box("bedEnd", "wood", [.68, .25, .03], [1.14, .175, 2.065])]
+    for k in range(6):
+        z, x = -1.95 + .75 * k, 1.14
+        parts += [rod(f"cane{k}", "cane", .009, [x, .2, z], [x, 2.0, z], 5), sweep(f"stem{k}", "stem", [[x + .03, .24, z], [x + .02, .8, z + .02], [x - .02, 1.3, z - .02], [x + .01, 1.8, z]], .009, sides=5, seg=2),
+                  *[{"id": f"leaves{k}", "each": 8, "type": "petals", "material": "leaf", "n": 3, "shape": "fringed", "length": .25, "width": .13, "cup": 20, "curl": -55, "rows": 2, "cols": 1, "at": [x, ".42 + .19 * i", z, f"{40 * k} + 77 * i", 0, 0]}],
+                  *runs(f"truss{k}", [sphere("", "fruit" if j < 2 else "green", .032, [x + .07 * math.cos(2.4 * m + j + k), .62 + .3 * j - .05 * m, z + .07 * math.sin(2.4 * m + j + k)], sides=5) for j in range(3) for m in range(3)])]
+    return item("Greenhouse", "garden",
+        "a garden greenhouse of glass and white-painted timber on a dwarf wall of brick, 3.2 m wide, 4.8 m long and 3.1 m to its crested ridge: a pane to every bay between the bars, two lights in either slope of the roof propped open for the air, gutters and a downpipe, the half-glazed door in the front gable (+z); inside a slatted staging with flowerpots along one side, six tomato plants on their canes in the bed along the other",
+        {"brick": {"pick": ["#9a5440", "#a5674c", "#86493a"]}, "frame": {"pick": ["paint-white", "paint-white", "#4f6b57"]}, "pane": {"pattern": "materials/paint", "palette": ["#a9c6c9", "#b5d0d1", "#9dbbbf"], "opacity": .24, "side": "double"},
+         "paving": "#a59d8e", "wood": "cedar", "iron": "iron", "soil": "#4a3728", "cane": "#c2a566", "stem": "#6d8f3c", "leaf": "#4f7f35", "fruit": "#d23a22", "green": "#9db04a"}, parts, era="1840-2030")
+
+
+# ---- ON THE HOUSE'S WALL (2027-01-01) -------------------------------------------------------------------------------
+def satellite_dish():
+    # A HOUSEHOLD SATELLITE DISH, 80 cm, offset fed, on its wall bracket (the wall at -z) or on a weighted stand
+    # (`mount`); it looks along +z and up, the converter on its arm before it
+    W, F, e, Y, Z = {"mount": "wall"}, {"mount": "stand"}, 8, 1.55, 0.3
+    c, s = math.cos(math.radians(e)), math.sin(math.radians(e))
+    on = lambda u, v, x=0.0: [x, Y + u * c + v * s, Z + v * c - u * s]   # (u up the dish's face, v out of it)
+    bowl = [[0, 0], [0.1, 0.0045], [0.2, 0.018], [0.3, 0.04], [0.385, 0.067], [0.4, 0.072], [0.405, 0.069], [0.395, 0.06], [0.3, 0.032], [0.2, 0.01], [0.1, -0.004], [0, -0.008]]
+    return item("Satellite dish", "household", "a household satellite dish, 80 cm of pressed steel: the shallow bowl, the arm from its lower edge with the converter at the focus (set low, so that it throws no shadow on the bowl), the clamp on its tube, the cable looped down; on a wall bracket (`mount` wall) or on a weighted stand for the flat roof and the balcony (stand). From the late 1980s on they grew on every block of flats, all turned the same way",
+        {"dish": {"pick": ["plastic-white", "#8f9496", "#7d4a3a"]}, "steel": "steel", "lnb": "plastic-grey", "black": "plastic-black", "wall": "#d9d2c4", "slab": "concrete"}, [
+            lathe("dish", "dish", bowl[::-1], [*on(0.06, 0.06), 0, 90 - e, 0], sides=28, smooth=True, stretch=[0.95, 1, 1], caps=False),
+            box("backBracket", "steel", [0.12, 0.18, 0.11], [*on(0.03, -0.005), 0, -e, 0]), rod("tube", "steel", 0.024, [0, Y - 0.25, Z - 0.06], [0, Y + 0.15, Z - 0.06], 12), box("clamps", "black", [0.09, 0.025, 0.07], [[0, Y + d, Z - 0.05] for d in (-0.02, 0.09)]),
+            sweep("arm", "steel", [on(-0.06, 0.0), on(-0.3, 0.02), on(-0.42, 0.1), on(-0.36, 0.5)], section=[0.022, 0.03], up=[1, 0, 0], seg=3), rod("lnbNeck", "lnb", 0.02, on(-0.33, 0.49), on(-0.25, 0.43), 12), rod("lnbHorn", "lnb", 0.03, on(-0.25, 0.43), on(-0.222, 0.408), 14), box("lnbBody", "lnb", [0.05, 0.07, 0.06], [*on(-0.335, 0.5), 0, -45, 0]),
+            sweep("cable", "black", [on(-0.36, 0.5), on(-0.47, 0.3), on(-0.47, 0.1), [0.03, Y - 0.5, Z - 0.08], [0.05, Y - 0.75, 0.005]], r=0.004, sides=5, seg=3, when=W), sweep("cableS", "black", [on(-0.36, 0.5), on(-0.47, 0.3), on(-0.47, 0.1), [0.03, 0.75, Z - 0.02], [0.05, 0.1, Z + 0.1], [0.3, 0.006, 0.55]], r=0.004, sides=5, seg=3, when=F),
+            # (on the wall: its plate and the tube out of it)
+            box("wallPiece", "wall", [1.0, 2.1, 0.03], [0, 1.05, -0.015], when=W), box("plate", "steel", [0.16, 0.2, 0.008], [0, Y - 0.25, 0.004], when=W), rod("elbow", "steel", 0.024, [0, Y - 0.25, 0.0], [0, Y - 0.25, Z - 0.04], 12, when=W), rod("strut", "steel", 0.01, [0, Y - 0.33, 0.005], [0, Y - 0.25, Z - 0.1], 8, when=W), lathe("bolts", "steel", [[0, 0], [0.012, 0], [0.012, 0.01], [0, 0.01]], [[x, Y - 0.25 + d, 0.008, 0, 90, 0] for x in (-0.055, 0.055) for d in (-0.075, 0.075)], sides=6, when=W),
+            # (on its stand: the mast, two cross bars, four paving slabs)
+            rod("mast", "steel", 0.024, [0, 0.05, Z - 0.06], [0, Y - 0.2, Z - 0.06], 12, when=F), box("feet", "steel", [1.0, 0.035, 0.05], [[0, 0.067, Z - 0.06, a, 0, 0] for a in (45, 135)], when=F), box("slabs", "slab", [0.3, 0.05, 0.3], [[x, 0.025, Z - 0.06 + z] for x in (-0.27, 0.27) for z in (-0.27, 0.27)], when=F), rod("stays", "steel", 0.01, [0.0, 0.6, 0], [0.28, 0.08, 0], 6, at=[[0, 0, Z - 0.06, a, 0, 0] for a in (45, 135, 225, 315)], when=F),
+        ], params={"mount": {"pick": ["wall", "stand"]}}, era="1985-2030")
+
+
+def air_conditioner():
+    # THE OUTDOOR UNIT of a split air conditioner, on its two wall brackets (the wall at -z) or on feet (`mount`)
+    W, F = {"mount": "wall"}, {"mount": "floor"}
+    w, h, z, cx = 0.8, 0.56, 0.24, -0.11
+    zf = z + 0.15   # (the front)
+    def unit(y, when, tag):
+        mid = y + h / 2; face = lambda off: [cx, mid, zf + off, 0, 90, 0]
+        return [{**q, "when": when, "id": q["id"] + tag} for q in [
+            loft("case", "case", [[-w / 2, 0.15, y, y + h], [w / 2, 0.15, y, y + h]], 0.02, seg=1, at=[0, 0, z]), box("lid", "case", [w + 0.02, 0.02, 0.32], [0, y + h, z]), lathe("well", "dark", [[0, 0], [0.225, 0], [0.225, 0.004], [0, 0.004]], face(-0.001), sides=28),
+            plate("blades", "blade", [[0.03, -0.03], [0.2, -0.07], [0.21, 0.03], [0.12, 0.07], [0.03, 0.035]], 0.003, [[cx, mid, zf + 0.006, 0, 0, a] for a in (10, 130, 250)]), lathe("fanHub", "blade", [[0, 0], [0.045, 0], [0.04, 0.012], [0, 0.014]], face(0.003), sides=14),
+            *[lathe(f"guard{i}", "guard", [[r, 0], [r + 0.0025, 0.003], [r, 0.006], [r - 0.0025, 0.003], [r, 0]], face(0.014), sides=24, caps=False) for i, r in enumerate((0.05, 0.085, 0.12, 0.155, 0.19, 0.225))], box("guardSpokes", "guard", [0.45, 0.005, 0.004], [[cx, mid, zf + 0.018, 0, 0, a] for a in (0, 45, 90, 135)]), box("guardFeet", "guard", [0.012, 0.012, 0.02], [[cx + sx * 0.157, mid + sy * 0.157, zf + 0.008] for sx in (-1, 1) for sy in (-1, 1)]),
+            box("panelSeam", "dark", [0.003, h - 0.05, 0.002], [0.19, mid, zf + 0.0005]), box("badge", "badge", [0.07, 0.016, 0.002], [0.29, y + h - 0.08, zf + 0.001]), box("sideGrille", "dark", [0.002, 0.012, 0.2], [-w / 2 - 0.0005, 0, z], along={"n": 10, "from": [0, y + 0.1, 0], "to": [0, y + h - 0.1, 0]}),
+            box("valveCover", "case", [0.03, 0.16, 0.16], [w / 2 + 0.014, y + 0.14, z + 0.02]), lathe("valves", "brass", [[0, 0], [0.012, 0], [0.012, 0.02], [0.008, 0.024], [0.008, 0.035], [0, 0.035]], [[w / 2 + 0.029, y + dy, z + 0.02, 0, 0, -90] for dy in (0.1, 0.17)], sides=6)]]
+    return item("Air conditioner (outdoor unit)", "household", "the outdoor unit of a split air conditioner: a painted steel box with the fan behind its round wire guard, the valves and the lagged copper pipes at its right, going up in their duct to the cool room within; on two brackets on the wall (`mount` wall) or on rubber feet on the balcony or the flat roof (floor). It drips and hums, and since the 1980s it has covered the fronts of every warm city",
+        {"case": {"pick": ["plastic-white", "#d9d6cb", "#c6c8c4"]}, "dark": "#26292b", "blade": "plastic-grey", "guard": {"pick": ["plastic-white", "plastic-black"]}, "badge": "paint-blue", "brass": "brass", "lagging": "#d8d4c6", "duct": "plastic-white", "steel": "steel", "rubber": "rubber", "wall": "#cfc6b4"}, [
+            *unit(1.0, W, ""), box("wallPiece", "wall", [1.5, 2.3, 0.03], [0.1, 1.15, -0.015], when=W), box("bracketArms", "steel", [0.035, 0.035, 0.42], [[x, 0.983, 0.21] for x in (-0.27, 0.27)], when=W), box("bracketBacks", "steel", [0.035, 0.36, 0.03], [[x, 0.82, 0.015] for x in (-0.27, 0.27)], when=W), rod("bracketStruts", "steel", 0.011, [0, 0.68, 0.02], [0, 0.97, 0.36], 6, at=[[x, 0, 0] for x in (-0.27, 0.27)], when=W),
+            sweep("pipes", "lagging", [[w / 2 + 0.05, 1.14, z + 0.02], [w / 2 + 0.1, 1.16, z - 0.01], [w / 2 + 0.1, 1.3, 0.05], [w / 2 + 0.1, 1.6, 0.03]], r=0.02, sides=8, seg=3, when=W), box("pipeDuct", "duct", [0.08, 0.5, 0.06], [w / 2 + 0.1, 1.82, 0.03], when=W), sweep("drip", "duct", [[0.1, 1.005, 0.2], [0.1, 0.95, 0.18], [0.12, 0.7, 0.05], [0.12, 0.3, 0.01]], r=0.007, sides=6, seg=3, when=W),
+            *unit(0.07, F, "F"), box("feet", "rubber", [0.05, 0.075, 0.34], [[x, 0.0375, 0.24] for x in (-0.27, 0.27)], when=F), sweep("pipesF", "lagging", [[w / 2 + 0.05, 0.21, z + 0.02], [w / 2 + 0.1, 0.19, z], [w / 2 + 0.11, 0.06, 0.12], [w / 2 + 0.1, 0.02, -0.1]], r=0.02, sides=8, seg=3, when=F),
+        ], params={"mount": {"pick": ["wall", "wall", "floor"]}}, era="1970-2030")
+
+
 def write_all():
     for name, f in [("shower", shower), ("pedestal-basin", basin), ("radiator", radiator), ("toaster", toaster), ("electric-kettle", kettle),
                     ("coffee-machine", coffee_machine), ("vacuum-cleaner", vacuum), ("ironing-board", ironing_board), ("clothes-airer", clothes_airer),
                     ("coat-stand", coat_stand), ("bunk-bed", bunk_bed), ("high-chair", high_chair), ("pedal-bin", pedal_bin), ("ceiling-fan", ceiling_fan),
                     ("bathtub", bathtub), ("dishwasher", dishwasher), ("chest-of-drawers", chest_of_drawers), ("cot", cot), ("stepladder", stepladder),
-                    ("laundry-basket", laundry_basket), ("cheval-mirror", cheval_mirror), ("sewing-machine", sewing_machine), ("standing-fan", standing_fan), ("shoe-rack", shoe_rack)]:
+                    ("laundry-basket", laundry_basket), ("cheval-mirror", cheval_mirror), ("sewing-machine", sewing_machine), ("standing-fan", standing_fan), ("shoe-rack", shoe_rack), ("satellite-dish", satellite_dish), ("air-conditioner", air_conditioner)]:
         write("modern/household/" + name, f(), HOUSE)
     for name, f in [("swing-set", swing_set), ("slide", slide), ("seesaw", seesaw), ("kettle-barbecue", barbecue), ("garden-table", parasol_table),
                     ("recycling-bins", recycling_bins), ("charging-post", ev_charger), ("kick-scooter", kick_scooter), ("lawnmower", lawnmower), ("trampoline", trampoline),
                     ("wheelbarrow", wheelbarrow), ("hose-reel", hose_reel), ("picnic-table", picnic_table), ("sandpit", sandpit), ("sun-lounger", sun_lounger),
-                    ("rotary-airer", rotary_airer), ("water-butt", water_butt), ("compost-bin", compost_bin), ("letterbox", letterbox), ("bird-table", bird_table)]:
+                    ("rotary-airer", rotary_airer), ("water-butt", water_butt), ("compost-bin", compost_bin), ("letterbox", letterbox), ("bird-table", bird_table), ("greenhouse", greenhouse)]:
         write("modern/garden/" + name, f(), OUT)
 
 

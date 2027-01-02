@@ -1,0 +1,183 @@
+{
+ "kind": "item",
+ "name": "Screw rotor",
+ "category": "components",
+ "era": "-250-1900",
+ "region": "everywhere",
+ "_about": "the turning part of an Archimedes screw, along +x from its foot at the origin: a round shaft, its helix built up of overlapping laths pegged into it, iron journals at the ends and the crank at the top (`crank`) -- turned about x",
+ "params": {
+  "crank": 1
+ },
+ "materials": {
+  "wood": {
+   "pick": [
+    "oak",
+    "oak-grey"
+   ]
+  },
+  "iron": "iron"
+ },
+ "parts": [
+  {
+   "id": "shaft",
+   "type": "rod",
+   "material": "wood",
+   "r": 0.065,
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    3.3,
+    0,
+    0
+   ],
+   "sides": 12
+  },
+  {
+   "id": "journals",
+   "type": "rod",
+   "material": "iron",
+   "r": 0.028,
+   "from": [
+    -0.14,
+    0,
+    0
+   ],
+   "to": [
+    3.5,
+    0,
+    0
+   ],
+   "sides": 8
+  },
+  {
+   "id": "laths",
+   "type": "plate",
+   "material": "wood",
+   "outline": [
+    [
+     -0.0089,
+     0.0492
+    ],
+    [
+     -0.0429,
+     0.2361
+    ],
+    [
+     0.0429,
+     0.2361
+    ],
+    [
+     0.0089,
+     0.0492
+    ]
+   ],
+   "thick": 0.029,
+   "each": 125,
+   "at": [
+    "0.1 + 0.025 * i",
+    0,
+    0,
+    90,
+    0,
+    "20 * i"
+   ]
+  },
+  {
+   "id": "shaftBands",
+   "type": "lathe",
+   "material": "iron",
+   "profile": [
+    [
+     0.066,
+     -0.025
+    ],
+    [
+     0.072,
+     -0.019
+    ],
+    [
+     0.072,
+     0.019
+    ],
+    [
+     0.066,
+     0.025
+    ]
+   ],
+   "sides": 12,
+   "caps": false,
+   "at": [
+    [
+     0.03,
+     0,
+     0,
+     0,
+     0,
+     -90
+    ],
+    [
+     3.27,
+     0,
+     0,
+     0,
+     0,
+     -90
+    ]
+   ]
+  },
+  {
+   "id": "crank",
+   "type": "sweep",
+   "material": "iron",
+   "path": [
+    [
+     3.47,
+     0,
+     0
+    ],
+    [
+     3.5,
+     0.16,
+     0
+    ],
+    [
+     3.52,
+     0.32,
+     0
+    ]
+   ],
+   "up": [
+    1,
+    0,
+    0
+   ],
+   "when": "crank",
+   "seg": 3,
+   "section": [
+    0.045,
+    0.022
+   ]
+  },
+  {
+   "id": "handle",
+   "type": "rod",
+   "material": "wood",
+   "r": 0.022,
+   "from": [
+    3.5,
+    0.31,
+    0
+   ],
+   "to": [
+    3.86,
+    0.31,
+    0
+   ],
+   "sides": 8,
+   "when": "crank"
+  }
+ ]
+}

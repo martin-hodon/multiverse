@@ -224,5 +224,51 @@
 ]
 }
 ]
+},
+ "variants":{
+"redlichia":{
+"own":true,
+"_about":"Redlichia, Early Cambrian (518-509 Ma) of China, Australia and the East: 10 to 30 cm, among the oldest and largest early trilobites -- great crescent eyes reaching back along a ringed brow, long spines at the cheeks, many narrow ribs each ending in a spine, one long spine on the back, and hardly any tail shield; it ate other trilobites, as its droppings show.",
+"scale":1.05,
+"build":[
+{
+"each":"on at by",
+"rows":[
+["^(head)/",[0.03,0.022,0],[1.05,1,0.92]],
+["^(abdomen|body)/(ring|pleura|pspine|seam)",[0.03,0.022,0],[1.08,1,0.9]],
+["^abdomen/pyg",[-0.06,0.026,0],[0.6,0.8,0.5]]
+]
+}
+],
+"colors":{"shell":"#7a4a5a","axis":"#8e5c68","rim":"#5a3040","seam":"#331a24","spineTip":"#c89a8a","eye":"#201c18","leg":"#7a5a50","ant":"#6a4a44"},
+"sculpt":{
+"shape":[
+{
+"each":"id drop type bone color pts|4|10000|0 k mirror",
+"rows":[["eyeLobe",true],["pygSpine0",true],["+",true],["eyeRidge",null,"tube","head","@eye","pFV3u)k%U'V%z(8o*8p&.Z*-7-~'KZ&A",0.002,true]]
+},
+{
+"type":"ell",
+"bone":"head",
+"color":"@seam",
+"k":0,
+"op":"paint",
+"kc":0.001,
+"each":"id",
+"columns":{"c":{"packed":"}%y%##l%x%#0","row":3,"per":1000,"back":1},"r":{"packed":"(8B'7C#.","row":3,"per":1000,"back":1}},
+"rows":[["browRing0"],["+"],["+"],["+"]]
+},
+{
+"type":"horn",
+"color":"@rim",
+"each":"id bone pts|4|10000|1 mirror",
+"rows":[
+["cheekSpine","head","k3V/z8f&j7Q/`7q&+##1&/%-%)%1##/##-%+%/##-%/%-##/'",true],
+["backSpine","abdomen","j3Q4##Q&m/a2##Z&)-##&+/##%'/#&+-#&'/##%+/#&)-##)"]
+]
+}
+]
+}
+}
 }
 }

@@ -132,7 +132,7 @@ export function stairClearance(asm, { head = 2.0 } = {}) {
 // building's 0 is air, and what stands at that level wants something under it. Judged by the PIECE, a part's corners that hang
 // together, not by the part: every balustrade of the Belvedere is one part, so the run left hanging over its sunken
 // garden was held up by those on its roof. Findings: { part, inst, kind: "over dig", at } -- one a part's copy.
-export function overDig(asm, dig, { tol = .06, band = .3, span = 3 } = {}) {
+export function overDig(asm, dig, { tol = .06, band = .15, span = 3 } = {}) {
   if (!dig?.length) return [];
   const { cells } = index(asm), out = [];
   const open = ([x, , z]) => dig.some(([x0, z0, x1, z1]) => x > x0 && x < x1 && z > z0 && z < z1);

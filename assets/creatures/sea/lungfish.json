@@ -1,0 +1,86 @@
+{
+ "kind":"parts",
+ "facet":false,
+ "flags":{"fly":{"alt":[0.1,0.8],"speed":[0.1,0.4],"hz":0.7}},
+ "colors":{"body":"#6e6450","back":"#4a4436","pale":"#c4b694","fin":"#5e5444","gill":"#2e281e","dark":"#1a1610"},
+ "_about":"THE AFRICAN LUNGFISH, Protopterus (2027-01-01, code/tools/creaturegen/rework/living5/fishes.py): 90 cm, of swamps that dry out. A long soft body whose one fin runs round the tail like an eel's, and four limp THREADS for limbs with which it walks on the bottom; it has true lungs, drowns if it is kept from the air, and when the water goes it burrows into the mud, wraps itself in a cocoon of its own slime and sleeps, for years if it must; people dig it up like a potato. Of all living fishes its line lies nearest to ours and every beast's that walks.",
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[0.45,0,0],"c":[0.234,0,0],"b":[0.018,0,0],"r1":0.05695,"r2":0.04556},"pos":[0,0,0],"color":"@body"},
+{
+"color":"@body",
+"each":"id parent shape size pos anim",
+"rows":[
+["mid","body","tube",{"a":[0,0,0],"c":[-0.0765,0,0],"b":[-0.153,0,0],"r1":0.04556,"r2":0.02847},[0.018,0,0],{"axis":"y","deg":5,"speed":0.7,"phase":0}],
+["stock","mid","",{"a":[0,0,0],"c":[-0.0675,0,0],"b":[-0.135,0,0],"r1":0.02847,"r2":0.01708},[-0.153,0,0],{"axis":"y","deg":12,"speed":0.7,"phase":-0.9}],
+["tail","stock","tri",{"a":[0,0,0],"b":[-0.18,0.05695,0],"c":[-0.18,-0.05695,0],"r":0.00569},[-0.135,0,0],{"axis":"y","deg":18,"speed":0.7,"phase":-1.8}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.00612,"tris":[3600,1200]},
+"shade":{"back":"@back","belly":"@pale","k":0.045,"at":0.009,"mode":"mix","tol":0.3},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"pat":"mottle",
+"frame":{"o":[0,0,0],"u":[1,0,0],"v":[0,1,0],"r":0.081},
+"each":"id bone",
+"columns":{
+"c":{"packed":"QfP~K##djU%R`%#&k.##&l)##%f%#&(#*&%##%,#&%#&=##&K##%3#&0#*&#&%#,","row":3,"per":100000,"back":1},
+"r":{
+"packed":"Qu%Q]%Qu%aW+j`&{R&i^%qS%f>##[>Y,##|6g%##q-7##~(a&##)b)##T*u,##Q/x/##Q3l3##y8e:##[=_<##gBz;##gFt;##dGd9c}'ZJR6eu)QCe:",
+"row":3,
+"per":100000,
+"back":0
+},
+"k":{"packed":"m7~4`;c._&C?U%W%S%`%c&?*&F_%l%","row":1,"per":100000,"back":1,"flat":1}
+},
+"rows":[
+["trunk0"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+","mid"],
+["+",""],
+["+",""],
+["+","stock"],
+["+",""],
+["+","tail"],
+["+",""],
+["+",""],
+["+",""]
+]
+},
+{
+"each":"id type color pts|4|100000|0 mirror r tris bones skin nrm pat frame c k kc op",
+"rows":[
+["dorsal","membrane","@fin",[[0.072,0.0547,0],[0.0585,0.05996,0],[0.0315,0.07046,0],[-0.0135,0.07813,0],[-0.0765,0.08297,0],[-0.1485,0.0824,0],[-0.2295,0.07643,0],[-0.297,0.06546,0],[-0.351,0.04948,0],[-0.3915,0.03562,0],[-0.4185,0.02388,0],[-0.42075,0.01483,0],[-0.39825,0.00851,0],[-0.387,0.00534,0]],null,0.00099,[10,11,12,9,10,12,9,12,13,8,9,13,7,8,13,6,7,13,6,13,0,1,2,3,1,3,4,1,4,5,5,6,0,0,1,5],["body","mid","stock","tail"],[0,0,0,1,1,2,2,3,3,3,3,3,3,3],{"packed":"#&fP#q%","row":3,"per":1000,"back":0},"finrays",{"o":[-0.1575,0.03002,0],"u":[-0.99834,-0.0576,0],"v":[0.0576,-0.99834,0],"r":0.26369}],
+["anal","","",[[-0.126,-0.04296,0],[-0.1395,-0.04752,0],[-0.1665,-0.05664,0],[-0.207,-0.06135,0],[-0.261,-0.06167,0],[-0.3105,-0.05584,0],[-0.3555,-0.04388,0],[-0.3915,-0.03247,0],[-0.4185,-0.02163,0],[-0.42075,-0.01348,0],[-0.39825,-0.00805,0],[-0.387,-0.00534,0]],null,0.00099,[8,9,10,7,8,10,7,10,11,6,7,11,5,6,11,5,11,0,1,2,3,1,3,4,4,5,0,0,1,4],["mid","stock","tail"],[0,1,1,1,1,2,2,2,2,2,2,2],{"packed":"#&eP#e%","row":3,"per":1000,"back":0},"",{"o":[-0.2565,-0.02415,0],"u":[-0.9979,0.0648,0],"v":[0.0648,0.9979,0],"r":0.1646}],
+["mouth","horn","@dark","QvP~d%##Q2~Q'~KV^'h'~j'~3}1g.",true],
+["gill","ell","",null,true,[0.0045,0.027,0.018],null,null,null,null,null,null,[0.243,-0.018,0.045],0.0009,0.0036,"paint"],
+["pectoral","horn","@fin","Q[:~~'Qk'QJ~`)~j'QV'~+~~+~o&Q[&~+~y,~t%##~-~e(~7~K~/",true],
+["pelvic","","","~Z*~e(Qp&QH~`)~U'Q[&~+~Z*~Z&Qa%~/~`)~K##~3",true]
+]
+}
+],
+"eyes":{
+"at":[0.396,0.0108,0.03381],
+"from":[0.387,0.009,0],
+"r":0.0054,
+"color":"#0a0a08",
+"iris":"#8a7a4a",
+"pupil":"round",
+"lid":"@body",
+"sink":0.35,
+"bone":"body"
+}
+},
+ "name":"lungfish"
+}

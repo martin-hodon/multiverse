@@ -1,0 +1,124 @@
+{
+ "name":"archelon",
+ "kind":"parts",
+ "flags":{"shy":2,"shore":true,"print":"paw","legLen":0.608,"swim":true},
+ "colors":{"shell":"#4a4a42","plastron":"#c4b89c","skin":"#454a48","chin":"#6a6e68","beak":"#22211c","eye":"#4a3a20","ridge":"#5c5a4e","horn":"#8a7c5c"},
+ "parts":[
+{"id":"body","parent":null,"shape":"sphere","size":{"r":1.132186},"scale":[1.4375,0.3,0.945],"pos":[0.0,0.75479,0.0],"color":"@shell"},
+{
+"color":"@skin",
+"each":"id parent shape size pos anim scale",
+"rows":[
+["neck","body","tube",{"a":[0.0,0.0,0.0],"c":[0.283046,0.056609,0.0],"b":[0.566093,0.113219,0.0],"r1":0.207567,"r2":0.165995},[0.860933,-0.188698,0.0],{"axis":"y","deg":8,"speed":0.3,"phase":1}],
+["head","neck","sphere",{"r":0.245307},[0.244717,0.113219,0.0],{"axis":"y","deg":14,"speed":0.3,"phase":0},[1.3,0.9,0.9]],
+["tail","body","tube",{"a":[0.0,0.0,0.0],"c":[-0.250024,-0.056609,0.0],"b":[-0.500049,-0.113219,0.0],"r1":0.132088,"r2":0.105553},[-1.085011,-0.377395,0.0],{"axis":"y","deg":10,"speed":0.4,"phase":0}]
+]
+},
+{
+"both":[
+{
+"parent":"body",
+"shape":"tube",
+"color":"@skin",
+"each":"id size pos anim",
+"rows":[
+["legFL",{"a":[0.0,0.0,0.0],"c":[0.141523,-0.160393,0.287764],"b":[0.283046,-0.320786,0.575528],"r1":0.188698,"r2":0.150958},[0.660442,-0.377395,0.641572],{"axis":"x","deg":22,"speed":0.6,"phase":0.0}],
+["legHL",{"a":[0.0,0.0,0.0],"c":[-0.141523,-0.150958,0.283046],"b":[-0.283046,-0.301916,0.566093],"r1":0.188698,"r2":0.150958},[-0.660442,-0.396265,0.641572],{"axis":"z","deg":10,"speed":0.6,"phase":3.1416}]
+]
+}
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.02801,"tris":[18000,3600],"focus":{"head":2}},
+"shape":[
+{
+"type":"ell",
+"color":"@shell",
+"k":0.1092,
+"each":"id",
+"columns":{
+"c":{"packed":"pc)iS'##U_*#&^o*#&ws)#&","row":3,"per":10000,"back":0},
+"r":{"packed":"~S.[h(Xe.}|'bDTX&l['aDqe%V`(qe%||'","row":3,"per":10000,"back":0}
+},
+"rows":[["shell0"],["+"],["+"],["+"]]
+},
+{
+"type":"fin",
+"color":"@skin",
+"mirror":true,
+"slope":0.55,
+"grid":"flow",
+"pat":"scales",
+"rim":0.035381,
+"rimColor":"@chin",
+"fair":{"r":0.103194},
+"each":"id bone root|3|1000000|0 edge|4|1000000|1 corners thick swell",
+"rows":[
+["hindFlipper","legHL","iV]0mye+Tk~0dwd.#&","}ab1~Vd+qjy6pbpX%nWt.X]j+Qk~0obpX%e[V%aKjxI##}gEif%^u]%##{gEx`&iki&ZrrBzf[&cq*c{_*[rrBter'#(|f[&^KixI##|gE`KixI##",[4],0.058968,[0.117936,0.353808,0.5]],
+["flipper","legFL","ygs9QQU,RgR5~l`/##taM","y^b;QQU,d{f;pbpX%y^a9YV[,]VV4obpX%|Ye&^K#&~um%##&##QQR&##%##QQR&_KsaM##}lZ%fX%WRc%##~Ye&sR&jqw%ZrrBQd|0Sw)`fe*[rrB~lZ%sR&jqw%##&fX%WRc%##QmZ%_KsaM##}lZ%##%##QmZ%##&##QQR&^K#&",[7],0.076658,[0.14742,0.471744,0.5]]
+]
+},
+{
+"each":"id type color k bone c r= pts|4|1000000|0 op round kc mirror",
+"columns":{"r":{"packed":"pR|S%sof*VR}CilXIRjAvwT=R|[*|h^'{xo'vai(d`CmmU&","row":3,"per":1000000,"back":0}},
+"rows":[
+["plastron","box","@plastron",0.028305,null,[0.0,-0.041496,0.0],0,null,"sub",0.047174],
+["neck","tube","@skin",0.056609,"neck",null,null,"ion6qUe0##umf*Vs^,_^I##yUHhW]+Q{[%##a[0"],
+["head","ell","",0.065101,"head",[1.754171,0.717051,0.0],0],
+["snout","","",0.065101,"",[2.189591,0.666256,0.0],0],
+["jaw","","",0.054251,"",[1.806505,0.543443,0.0],0],
+["mouth","tube","@beak",0.008816,"",null,null,"r]TX%Ry]1##ze;STd(YU'`wY'##poa)tZ+xsl%[Q%noa)p_9omDcQ&",null,null,0.006442,true]
+]
+},
+{
+"type":"ell",
+"color":"@ridge",
+"k":0.0546,
+"r":[0.1365,0.0546,0.0637],
+"each":"id",
+"columns":{"c":{"packed":"ai};tR[3##ZXtAZpS2#&ws9#&gR,#&Sk8#&Vd6#&ne6#&sp8#&kr3#&xv5#&[iL##","row":3,"per":1000000,"back":1}},
+"rows":[["boss0"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"]]
+},
+{
+"type":"tube",
+"color":"@ridge",
+"k":0.0546,
+"kc":0.0273,
+"mirror":true,
+"each":"id pts|4|1000000|1",
+"rows":[
+["rib0","RY{:Zln3jtm%^qAa|Y:bb|3vV7YwB##Rx(}l(%##hy(lY)&##pS)bx)%##Wh)Qm*#&je*lf+&##Zp,}f,%##r|3fp-&"],
+["+","|Vc4v}q4Quv%^qAuax3jcz4bl<YwB&h^)v^%%%vl)wg%&&]Y*Xq%%##{Z+vz%##%`W-pV&&&mZ1Rb&%%lY=sl&&"],
+["+","t`R-}ss5nWU&^qAmSr,km|5|h@YwB%zn)oT%%##hR*}V%&##ns*`Y%%##p~+r[%#&T^.Z_%&##wR3sa%%&Zz@[d%&"],
+["+","nip%Qtd6W}Z&^qAktk%y[l6eWCYwB##YR*S)%%ri*^)&&Xc+f)%##nw,p)##%Qf/x)&&xw4V*%##{`D_*&"],
+["+","h^p)Qtd6W}Z&^qAgik)y[l6eWCYwB##YR*S)%&ri*^)&%Xc+f)%##nw,p)##&Qf/x)&%xw4V*%##{`D_*&"],
+["+","nTR1}ss5nWU&^qAivq0km|5|h@YwB&zn)oT%%##hR*}V%&##ns*`Y%%##p~+r[%#&T^.Z_%&##wR3sa%%%Zz@[d%&"],
+["+","vyb8mnu4nW}%^qAqUx7Xg}4Wv>YwB%W`)^Q%%&wo)hY%&%W_*tb%%##ic+ak%##&Qd-Qt%&%xn1~|%%&dR>[X&&"],
+["+","{_`?wSz3ZTu%^qAhjl>nlX4Qw9YwB##j{(UT(%##rQ)vk(&##X_)sV)%##Ty)Ts)#&^S+md*&##us-WY+%##k[6oS,&"]
+]
+},
+{
+"each":"id type color k kc bone c r pts|5|1000000|0 wet mirror",
+"rows":[
+["rim","tube","@ridge",0.0546,0.0364,null,null,null,[[1.5288,0.3276,0.257751,0.04368],[1.35317,0.3276,0.622675,0.04368],[1.17754,0.3276,0.806683,0.04368],[1.00191,0.3276,0.92226,0.04368],[0.82628,0.3276,0.993061,0.04368],[0.65065,0.3276,1.064472,0.04368],[0.47502,0.3276,1.146512,0.04368],[0.29939,0.3276,1.20304,0.04368],[0.12376,0.3276,1.237497,0.04368],[-0.05187,0.3276,1.251676,0.04368],[-0.2275,0.3276,1.246257,0.04368],[-0.40313,0.3276,1.220984,0.04368],[-0.57876,0.3276,1.174599,0.04368],[-0.75439,0.3276,1.106513,0.04368],[-0.93002,0.3276,1.093506,0.04368],[-1.10565,0.3276,1.050047,0.04368],[-1.28128,0.3276,0.972149,0.04368],[-1.45691,0.3276,0.850635,0.04368],[-1.63254,0.3276,0.662658,0.04368],[-1.80817,0.3276,0.495065,0.04368]],null,true],
+["plastronRim","ell","@plastron",0.01456,0.0091,null,[-0.091,0.273,0.0],[1.5288,0.04004,1.1284]],
+["hook","horn","@horn",null,null,"head",null,null,"yk[V%zag2##fy~%Vv[=vxj&mSH#(ykq%fnd%##eX=##Sy5fnd%##UkB##mi=q[o%##yWF##"],
+["lowHook","","",null,null,"",null,null,"WewR%aRx.##Qre%Vbb3Vnw&gV&##`u.##Ya~%^qA##o{Y%Qfy-"],
+["bridge","ell","@skin",0.0546,0.0364,"",[2.08208,0.687414,0.0],[0.3094,0.1547,0.1547],null,0.2],
+["bill","","@horn",0.0546,0.0364,"",[2.314676,0.633724,0.0],[0.182,0.1092,0.11284],null,0.2],
+["lowBill","","",0.0546,0.0364,"",[2.14669,0.500573,0.0],[0.182,0.06188,0.10556],null,0.2]
+]
+}
+],
+"eyes":{"at":[1.945923,0.804029,0.206058],"from":[1.754171,0.76054,0.0],"r":0.063685,"iris":"@eye","pupil":"round","lid":"@skin","sink":0.3}
+},
+ "coats":[
+{
+"each":"name shell ridge skin chin",
+"rows":[["grey-olive"],[""],["slate blue","#36424c","#485662","#34404a","#5a666e"],["brown","#5a4634","#705842","#4e4032","#78654e"]]
+}
+],
+ "_about":"ARCHELON ISCHYROS (2027-01-01, code/tools/creaturegen/rework/extinct3/waters.py) -- EXTINCT: the largest turtle that ever lived, of the shallow sea that lay over the middle of North America in the Late Cretaceous, some 75 million years ago; found in South Dakota. 4.6 m from beak to tail, 4 m and more across the flippers, 2 to 3 t. Its shell was a RAFT OF OPEN RIBS under thick leather, here showing through it, with a low row of bosses down the middle; the head a metre long, narrow, ending in a great HOOKED BEAK like an eagle's, that broke squid and ammonites. It could not draw in head or limbs; the finest skeleton lacks a hind flipper, bitten off young. From the leatherback, its nearest living kin. Coats: grey-olive, slate blue, brown."
+}

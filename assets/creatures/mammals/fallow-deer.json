@@ -1,0 +1,274 @@
+{
+ "name":"fallow-deer",
+ "shy":12,
+ "graze":1.1,
+ "rest":0.7,
+ "use":"creatures/frames/deer",
+ "params":{"s":0.74,"bulk":1,"antlers":true,"fallow":true},
+ "colors":{
+"body":"#b06c36",
+"muzzle":"#7c5a40",
+"ear":"#8c6040",
+"leg":"#a8744a",
+"foot":"#2b211a",
+"tail":"#e0d6c6",
+"eye":"#241812",
+"belly":"#e6d2b0",
+"throat":"#a87044",
+"patch":"#f6f0e2",
+"head":"#9c6c44",
+"nose":"#1c1612",
+"chin":"#eadfca",
+"gland":"#241a12",
+"earIn":"#a88878",
+"upleg":"#a9693a",
+"back":"#99582a",
+"tailc":"#5a3c24",
+"fspot":"#f6efe0",
+"line":"#1d1612",
+"antler":"#8a7356",
+"palm":"#a8916c",
+"tine":"#ddcfae"
+},
+ "extras":[],
+ "print":"cloven",
+ "legs":{"front":[0.259,0.6068,0.0962,0.074],"hind":[-0.5328,0.629,0.1036,0.3552]},
+ "sculpt":{
+"keep":[],
+"mesh":{"tris":[15000,3000],"focus":{"head":4},"cell":0.00888},
+"shape":[
+{
+"type":"ell",
+"pat":"agouti",
+"each":"id k color rot mirror",
+"columns":{
+"c":{"packed":"znj(zx[4##j[Aane&##z[m*jQV&##cu{*axO##afR'y_+##UR[(`Yi6kVc%zdX7j[A[^6Rhb-z_+ejH","row":3,"per":1000000,"back":5},
+"r":{"packed":"dn&bm%hc%r7XHlApY&R;YHoY&e4W1_>o%{(k*i/r7sNl*h/y-r7[,","row":3,"per":10000,"back":0}
+},
+"rows":[
+["chest",0.0592,"@body"],
+["withers",0.0518,"@back",[0,0,-12]],
+["barrel",0.0592,"@body",[0,0,-4]],
+["loin",0.0592,"@back"],
+["rump",0.074,"@body",[0,0,-10]],
+["haunch",0.0518,"",[0,0,-8],true],
+["scapula",0.037,"",[0,0,30],true],
+["breast",0.037,"",[0,0,12],true]
+]
+},
+{
+"each":"id type color k c= r= bone rot= pat kc mirror a b ra rb wet root|3|1000000|0 edge|3|1000000|1 corners thick slope face cup inner rim rimColor patFace innerRim fair",
+"columns":{
+"c":{
+"packed":"fbd%Qum2##Wn^*`xO##nZz6yix/##ZpT6ane&##zhh<fwK##xYi:ng?##fSIfw^&##^}D[{g'zf8s`DkiV&yf8h{<zhg%yf8Zgx'SY2zf8vwQ&iqQ&QgK[hW1nRi/fjH",
+"row":3,
+"per":1000000,
+"back":2
+},
+"r":{
+"packed":"pvu+Vg_%[|l&UR[(y_+tm2Z|l&zTn%##[|l&um2##X^u&urP`~ERZV(_YBZZ;ejHog)pd.pt,ec;ZQJt{Lj{&pt,o{9tm2Ux)kT4Ux)j{&j{&de*Zq/kcNts~%poM",
+"row":3,
+"per":1000000,
+"back":0
+},
+"rot":{"packed":"#&o{)#&z_[%#&yh*#&pv2#&ygx%#&o{)#&p{)#2eo?#&krC","row":3,"per":1000,"back":0}
+},
+"rows":[
+["belly","ell","@belly",0.0518,0,0,null,0,null,0.037],
+["girth","","",0.0444,0,0,null,null,null,0.037],
+["rumpPatch","","@patch",0.0074,0,0,null,null,null,0.0185],
+["dock","cone","@body",0.0222,null,null,null,null,"agouti",null,null,[-0.74,0.814,0.0],[-0.7992,0.7918,0.0],0.0296,0.0259],
+["neckBase","ell","@back",0.0592,0,0,null,0,""],
+["neck","","@body",0.0518,0,0,"neck",0,""],
+["throat","","@throat",0.037,0,0,"",0,""],
+["cranium","","@head",0.0222,0,0,"head",0,""],
+["jaw","","",0.0222,0,0,"",0,"",null,true],
+["face","cone","",0.0222,null,null,"",null,"",null,null,[0.862692,1.136714,0.0],[1.003034,1.053242,0.0],0.0444,0.02516],
+["muzzle","ell","@muzzle",0.0185,0,0,"",0],
+["nose","","@nose",0.00592,0,0,"",0,null,0.00222,null,null,null,null,null,0.4],
+["chin","","@chin",0.0148,0,0,"",0,null,0.00592],
+["gland","","@gland",0.00444,0,0,"",0,null,0.00148,true],
+["ear","fin","@ear",null,null,null,"earL",null,"agouti",null,true,null,null,null,null,null,"ggV5deS=pn6bz(mv1VT'","TxS5hz|<mp;geh5V_{<{}8Vx)[w%U_:uf%Vk&vg&SR%]a&np%zD{[%`U%s7aU%fK`>nX%XHf4Z`%yDzDqq&`U%XR8oS0jiDx-j{&s7^'am%_'_'gc%^'l*am%x-l*{s%W1l*j{&x-R;_y'yDyu*b^3ry4",[9],0.009546,0.3,[0.8515,0.0036,0.5243],0.6,"@earIn",0.00333,"@head","back",0.004958,{"r":0.009916,"sink":3}],
+["arm","ell","@body",0.037,0,0,"legFLu",0,"",null,true],
+["forearm","cone","@upleg",0.0222,null,null,"legFLl",null,"",null,true,[0.2442,0.518,0.0962],[0.259,0.2886,0.0962],0.037,0.02072]
+]
+},
+{
+"bone":"legFLl",
+"color":"@leg",
+"mirror":true,
+"pat":"agouti",
+"each":"id type k a b ra rb c r",
+"rows":[
+["knee","ell",0.0111,null,null,null,null,[0.26122,0.2664,0.0962],[0.0222,0.02442,0.01998]],
+["cannon","cone",0.00888,[0.259,0.2516,0.0962],[0.26196,0.1036,0.0962],0.0148,0.01332],
+["tendon","",0.0074,[0.24716,0.2368,0.0962],[0.25012,0.111,0.0962],0.00888,0.00962],
+["fetlock","ell",0.00888,null,null,null,null,[0.259,0.0962,0.0962],[0.01998,0.01998,0.01776]],
+["pastern","cone",0.0074,[0.259,0.0888,0.0962],[0.27528,0.0407,0.0962],0.0148,0.0148]
+]
+},
+{
+"type":"ell",
+"rot":[0,0,-18],
+"k":0.00296,
+"kc":0.00148,
+"color":"@foot",
+"mirror":true,
+"each":"id bone",
+"columns":{"c":{"packed":"[W@bm%`f.UZs%##zDzSV%am%qT1#(","row":3,"per":100000,"back":2},"r":{"packed":"]a&bm%tN^'^'##|]&Sj%sN#(","row":3,"per":100000,"back":2}},
+"rows":[["toeo","footFL"],["htoeo","footHL"],["toei","footFL"],["htoei","footHL"]]
+},
+{
+"bone":"legHLu",
+"mirror":true,
+"pat":"agouti",
+"each":"id type k color c r rot a b ra rb pts|4|1000000|0",
+"rows":[
+["thigh","ell",0.037,"@body",[-0.5254,0.6142,0.09324],[0.1036,0.1406,0.0629],[0,0,-12]],
+["stifle","",0.0296,"",[-0.444,0.592,0.09324],[0.0444,0.0555,0.0407],[0,0,-15]],
+["gaskin","cone",0.0222,"@upleg",null,null,null,[-0.4958,0.518,0.1036],[-0.5587,0.29082,0.1036],0.0481,0.0222],
+["ham","tube",0.037,"@body",null,null,null,null,null,null,null,"Ugf2k[v1u}{%kVc%RVB`z~%##xb1sRB`z~%##Wf1RVB`z~%##xb1"]
+]
+},
+{
+"bone":"legHLl",
+"color":"@leg",
+"mirror":true,
+"pat":"agouti",
+"each":"id type k c r a b ra rb",
+"rows":[
+["hock","ell",0.0111,[-0.5476,0.26122,0.1036],[0.0259,0.02664,0.01924]],
+["hockPt","sphere",0.0111,[-0.5735,0.28342,0.1036],0.01628],
+["hcannon","cone",0.00888,null,null,[-0.54612,0.24272,0.1036],[-0.5328,0.1036,0.1036],0.01628,0.01406],
+["htendon","",0.0074,null,null,[-0.5624,0.22792,0.1036],[-0.54316,0.111,0.1036],0.00888,0.00962],
+["hfetlock","ell",0.00888,[-0.5328,0.0962,0.1036],[0.01998,0.01998,0.01776]],
+["hpastern","cone",0.0074,null,null,[-0.5328,0.0888,0.1036],[-0.51652,0.0407,0.1036],0.0148,0.0148]
+]
+},
+{
+"type":"sphere",
+"op":"paint",
+"kc":0.00296,
+"color":"@fspot",
+"mirror":true,
+"when":"fallow",
+"each":"id",
+"columns":{
+"c":{
+"packed":"hln(V]Z7S^b&]}z)U]Z7U]t&Zd,qq&er-mAag/Tw(f|*ac(Tw(Yg2wS-yDbY,w~&hc%y_+iz%og)gKde*qx3vw/^W*qT1tm2iq)qq&{[%Rc.mR/okZ5Vep%zaY%jcc5_~[%[iJSm+}d3y_+p^-Xl'[V)}t&ZV)##RU+[{,oY&{[%W|0tR,_'Xc+Ql*kQ.dQ1yDow2oV6zD}zX6voJQl*^yd6T^9tf%bq,W|0eo']Z0vV3pY&p~)m`2##]x&fX(Ux)YY/Yc+y_+vj,T{/zDbg/h]/kh-W[v4UY[%Ql*k`]5RQd%j{&xh'dr-j{&_y'g]/##jZ*R}4Ux)rb4_R5oa3^|-Qy-pt,w^*]n)VXD",
+"row":3,
+"per":1000000,
+"back":1
+},
+"r":{
+"packed":"r]3~s&V7ov'h}&qS%pS%j-TY's[(k}&{N`2VJWm'##bh'n@lQ&V7dEYo&fj&]^%pe&WJkl%jl%Wp1`2oe&fg,}V(k-Z^%Yo&h-l@cE",
+"row":1,
+"per":1000000,
+"back":28,
+"flat":1
+}
+},
+"rows":[
+["fspot0"],
+["fspot2"],
+["fspot4"],
+["fspot6"],
+["fspot8"],
+["fspot10"],
+["fspot12"],
+["fspot14"],
+["fspot16"],
+["fspot18"],
+["fspot20"],
+["fspot22"],
+["fspot24"],
+["fspot26"],
+["fspot28"],
+["fspot30"],
+["fspot32"],
+["fspot34"],
+["fspot36"],
+["fspot38"],
+["fspot40"],
+["fspot42"],
+["fspot44"],
+["fspot46"],
+["fspot48"],
+["fspot50"],
+["fspot52"],
+["fspot54"],
+["fspot56"],
+["fspot58"],
+["fspot60"],
+["fspot62"],
+["fspot64"],
+["fspot66"],
+["fspot68"],
+["fspot70"],
+["fspot72"],
+["fspot74"],
+["fspot76"]
+]
+},
+{
+"each":"id type color bone mirror c r k op kc when a b ra rb hair rot pts|4|100000|0 tip tipAt pat up root|3|1000000|0 edge|4|1000000|1 thick slope swell n across face cup rim rimColor",
+"rows":[
+["apple","ell","@throat","neck",null,[0.7622,1.0212,0.0],[0.0333,0.0259,0.0259],0.0222,null,null,null,null,null,null,null,null,null,null,null,null,"agouti"],
+["tail","cone","@line","tail",null,null,null,0.0148,null,null,null,[-0.7918,0.8066,0.0],[-0.851,0.6142,0.0],0.02664,0.01628,0.5],
+["tailW","","@patch","",null,null,null,0.0074,null,null,null,[-0.777,0.777,0.0],[-0.8325,0.6216,0.0],0.0222,0.0148,0.5],
+["backLine","ell","@line",null,null,[-0.296,0.925,0.0],[0.5328,0.0518,0.0222],null,"paint",0.00888,null,null,null,null,null,null,[0,0,-3]],
+["flankLine","","@fspot",null,true,[-0.148,0.6882,0.148],[0.2516,0.00888,0.0592],null,"",0.00444,"fallow",null,null,null,null,null,[0,0,-5]],
+["rumpLine","tube","@line",null,true,null,null,null,"",0.00592,null,null,null,null,null,null,null,"o}h%Qiz%Ql*nX%tf%ot,Q_'##zD`}.e4k*"],
+["beam","horn","@antler","head",true,null,null,null,null,null,"antlers",null,null,null,null,null,null,[[0.8473,1.1544,0.0148,0.02664,0.9],[0.8362,1.1914,0.037,0.02664,0.9],[0.7844,1.2432,0.0888,0.0222,0.9],[0.7289,1.3172,0.1406,0.01998,0.9],[0.7067,1.406,0.185,0.01998,0.9],[0.7067,1.503176,0.220913,0.0185,0.9],[0.717618,1.601047,0.254947,0.0148,0.9],[0.743092,1.699844,0.286474,0.00888,0.9],[0.768567,1.756994,0.302611,0.0,0.9]],"@tine",0.85,null,[0,1,0]],
+["palm","fin","","",true,null,null,null,null,null,"",null,null,null,null,null,null,null,"@palm",0.5,null,null,"sce3rpjBm]}'##__w%YdB##~ji%]b=##~ji%}^=[k9XZ]%ll4","pdR3wvsBtVV(fo|9bcS4t{hB`Vw'~ys7~oGg]/zU/##X1z_+dn&etY&s_.Ua)^'##^W*fX(pq&etY&~t&Wv:Zz+##gkIVk&o],zic(dT7ZeCoa3##cV&lr*cV&etY&zl.wg&z[%##S`(Ta)pq&etY&zDl_1hp(##~_>jq)z_+zic(xk-fm8jh-##Rv'~S*uf%etY&tv.k*bV&##dn&w^*]x&etY&sNY]5rh*##Rg5`y'o}(zic(Rv'|q6ms+##Ua)ac(`>etY&wS-xh'VT'##X1de*id&etY&^x&vd6kZ*##Vb*v}%v}%zic(si+rl1xh'##^W*[w%Q;etY&q~)qh*eo'##vg&[n)Sj%etY&Xf1Tj%TS&##]e-y|7VW-zic(WX.ag/oY&##jq)yDgc%etY&pY&zv+~^'##R`(l|'lAetY&tc5rr'Sw(##sNs};Tn,ftY&",0.01628,1.2,[0.0222,0.0518,1.2],100,6,[0.180506,-0.340956,0.922587],0.12,0.00888,"@tine"]
+]
+},
+{
+"type":"horn",
+"bone":"head",
+"mirror":true,
+"tip":"@tine",
+"tipAt":0.5,
+"when":"antlers",
+"each":"id pts|5|1000000|1 color",
+"columns":{"up":{"packed":"h^}'lsg+yY]8#@g^}'SdeAxY]8#(","row":3,"per":1000000,"back":0}},
+"rows":[
+["palmT0","mw}1rxaCRej(mi.zxz.Rb^2WvhCe^j(Zd,yxz.qq&Z`%k*l|'fjl&y-e4k*^'ePl*x-k*##fPy-e4^'k*ejl&_'x-k*k*##X1x-x-_>##","@palm"],
+["+","|`a1T^bE_fd)Qy-kp[/iWo1gdeEZ{b)Yz+jp[/]n)aU%lAeo'[mg&##k*k*^'eP##k*##^'fP_'x-^'^'Zmg&_'x-^'x-#&^'^'r7##",""],
+["+","SsU1si|FpyR*Qy-kp[/Zqd1k[|FpU~)Yz+jp[/]n)x-`U%eo'[mg&^'^'^'^'eP##x-##^'fP_'k*^'^'Zmg&^'^'^'x-#&k*^'r7##",""],
+["+","^xZ1xWjHZ`m*dZ-[hk/atg1{meH__i*Xc+Zhk/Tw(hz%np%ke'Qpb&##^'#&eP^'^'##^'fP##^'^'k*~ob&^'^'##^'#&k*##Q;##",""],
+["+","[r{1m_yIg`}*vj,z_z/VjU2bzpI]rx*Wy*y_z/rZ'xh'Zw%dW'ur]&##_'^'^'eP^'#(fP_'##_'k*tr]&#&^'^'#(_'Q;##",""],
+["+","[aU3fmiJhw}*Zz+kV[0t]X3^f_Jeiy*w^*jV[0hc%ts(u}%w~&VvV&^'##^'##fP_'##_'^'#*^'juW&##_'^'k*#&^'_'e4##",""],
+["brow","kkY6QQ`>axOaj5Qzs7Ww}5Vt^>ejLgu5~ys7iQ)y^%pa%l/##uZ(ud'n-YC##oT*WT'l0wB##^R%{l'qFr?##_a'ii*Sa&YO##oc%ag*pz%SQ%##uj*mp*q,ZY%##","@antler"],
+["trez","zx[4f`l@kzw&kT4Qzs7RvQ4i~f@jxu&jm4~ys7sy(jZ'cOe2##x~&ff(_;W7##sy(xa)cW%n5#&qk&U;u8##ry(ch%Si&xI##w~&mm&w{%TJ##ry(~S+q,qQ%##",""]
+]
+}
+],
+"eyes":{"at":[0.890294,1.152846,0.05032],"from":[0.903762,1.126502,0.0],"r":0.00888,"iris":"@eye","pupil":"bar","lid":"@nose","sink":0.45}
+},
+ "rear":[-0.4588,0.6438,0.0,0.3404,0.2664,0.2146],
+ "tail":{"c":[-0.9694,0.777],"R":0.185,"a0":0,"a1":-0.7,"r1":0.0333,"r2":0.0222,"n":3,"sway":12,"speed":0.8},
+ "neck":[0.481,0.777,0.0,0.7844,1.073,0.0,0.111,0.0814],
+ "head":[0.8288,1.1248,0.0,0.111],
+ "muzzle":[0.8288,1.11,0.0,1.1026,1.0434,0.0,0.0888,0.04588],
+ "nose":[1.119656,1.0656,0.0,0.0259],
+ "ears":[0.7659,1.1951,0.0666,0.64972,1.26466,0.25456,0.0444,0.01332],
+ "eyes":[0.9176,1.1692,0.0962,0.0222],
+ "front":[0.1628,0.6586,0.0,0.37,0.2812,0.2072],
+ "coats":[
+{
+"each":"name body back upleg head throat params ear leg belly line muzzle patch chin earIn",
+"rows":[
+["common, summer"],
+[""],
+["menil","#c48a52","#b87c46","#c08a58","#b88c60","#c69866",null,null,null,null,"#6a4a30"],
+["common, winter","#75655a","#75655a","#75655a","#75655a","#75655a",{"fallow":false},"#75655a","#75655a","#a8988a"],
+["black","#332a25","#332a25","#332a25","#332a25","#332a25",{"fallow":false},"#332a25","#332a25","#41362f",null,"#2a221e","#4a3e36","#54483e"],
+["white","#e9e0cf","#e9e0cf","#e9e0cf","#e9e0cf","#e9e0cf",{"fallow":false},"#e9e0cf","#e9e0cf","#f0e9da","#d8ccb6","#c8a890",null,null,"#d8b8a4"]
+]
+}
+],
+ "_coats":"COATS: the common spotted summer coat; menil, paler with the spots all year; the plain grey-brown winter coat; the black and the white that parks have kept for centuries",
+ "variants":{"doe":{"params":{"antlers":false},"scale":0.86}},
+ "_about":"THE FALLOW DEER, Dama dama (2027-01-01, code/tools/creaturegen/rework/living5/deer.py): the deer of the park; this is the buck in his prime, 92 cm at the shoulder, from the red deer's sculpt at .74 -- a thick neck with an ADAM'S APPLE, a rusty summer coat with rows of WHITE SPOTS and a white line along the flank, a black stripe down the back and a LONG BLACK TAIL swinging over a white patch edged in black; and the PALMATE ANTLERS, a brow and a trez tine under a tall flat blade cut into points along its hind edge. Native to Anatolia, carried by the Romans and the Normans into every chase of Europe. Variant `doe`: smaller, no antlers."
+}

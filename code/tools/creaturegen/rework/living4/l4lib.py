@@ -10,7 +10,6 @@ sys.path.insert(0, L3)
 import l3lib                       # noqa: E402
 from l3lib import check, index, REPO, CG   # noqa: E402,F401
 OUT = "/home/martin/store/apps/multiverse/temp/shots/living4/"
-TRI = "/home/martin/store/apps/multiverse/temp/shots/locks/tri.mjs"
 
 def shot(path, name, views="side,q,head", dress=None):
     l3lib.shot(path, name, views, dress=dress, out=OUT)
@@ -19,8 +18,7 @@ def face(path, name, hx, hy, h, views="", **kw):
     l3lib.face(path, name, hx, hy, h, views=views, out=OUT, **kw)
 
 def tris(path):
-    if not os.path.exists(TRI): return
-    r = subprocess.run(["node", TRI, path], capture_output=True, text=True, cwd=REPO)
+    r = subprocess.run(["node", "--import", "../../reg.mjs", "check.mjs", path.removeprefix("creatures/")], capture_output=True, text=True, cwd=os.path.join(HERE, "..", "insects"))   # (its check counts them)
     print((r.stdout + r.stderr).strip()[-600:])
 
 def finish(path, dirn, views=None, head=None):

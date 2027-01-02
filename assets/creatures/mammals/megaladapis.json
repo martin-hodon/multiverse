@@ -1,0 +1,132 @@
+{
+ "name":"megaladapis",
+ "headForm":"bear",
+ "graze":0.3,
+ "rest":0.8,
+ "kind":"mammal",
+ "headScale":0.62,
+ "headTurn":18,
+ "print":"paw",
+ "rear":[-0.24612,0.492443,0.0,0.33978,0.19341,0.23436],
+ "front":[0.20517,0.588542,0.0,0.33978,0.20517,0.24612],
+ "neck":[0.46872,0.66129,0.0,0.610849,0.698357,0.0,0.17577,0.12894],
+ "head":[0.673654,0.717136,0.0,0.14658],
+ "muzzle":[0.787697,0.655232,0.0,0.09366,0.05859,0.07035],
+ "nose":[0.870395,0.652592,0.0,0.02352],
+ "ears":[0.653674,0.839647,0.07623,0.653974,0.875205,0.09954,0.04683,0.03507],
+ "eyes":[0.769254,0.753803,0.06447,0.0147],
+ "legs":{
+"front":[0.29295,0.41538,0.16401,0.188748],
+"hind":[-0.29295,0.33831,0.16401,0.158446],
+"radii":[0.08778,0.07035,0.05859],
+"foot":[0.07035,0.03507,0.06447]
+},
+ "tail":{"c":[-0.5859,0.5355],"R":0.042,"a0":-0.6,"a1":-1.4,"r1":0.0252,"r2":0.0168,"n":2,"sway":0,"speed":0.5},
+ "c":{
+"body":"#6e5640",
+"muzzle":"#644e3a",
+"ear":"#4a3a2c",
+"leg":"#5c4836",
+"tail":"#6e5640",
+"eye":"#8a5a24",
+"black":"#5c4836",
+"head":"#644e3a",
+"nose":"#3a2e28",
+"foot":"#3a2e26",
+"claw":"#2e2a28",
+"lid":"#2a2622",
+"earRim":"#e8e2d2",
+"earIn":"#d8d0c0",
+"cream":"#a08a6c"
+},
+ "params":{"koala":true},
+ "sculpt":{
+"keep":["tail\\d*"],
+"mesh":{"tris":[9600,2900],"cell":0.011781,"anchor":260,"focus":{"head":4}},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"each":"id k rot mirror",
+"columns":{
+"c":{"packed":"QgW)aj^1##ohu)sQN##pRAz]x&##~`e*pVq&##pqh1as`&a}T'","row":3,"per":1000000,"back":0},
+"r":{"packed":"Ymg*Qjh(Whv(ekT%yO{s.{So%idr&bRNonF`Yf&g^CotZ'}{d%uvc'","row":3,"per":1000000,"back":0}
+},
+"rows":[["chest",0.08211],["barrel",0.08211],["belly",0.05859],["rump",0.08211],["scapula",0.05859,[0,0,15],true]]
+},
+{
+"color":"@black",
+"mirror":true,
+"each":"id type bone k c r pts|4|1000000|0 a b ra rb",
+"rows":[
+["arm","tube","legFLu",0.05859,null,null,"pbT+ax}0ptZ'~[[&~d5~ka'ad/gl4om/Us^(av)n[/"],
+["forearm","cone","legFLl",0.04095,null,null,null,[0.29295,0.234074,0.16401],[0.32172,0.141392,0.16401],0.070615,0.050749],
+["paw","ell","footFL",0.03507,[0.36267,0.061225,0.16401],[0.09366,0.064269,0.07329]],
+["toe0","sphere","",0.01764,[0.4389,0.04262,0.12012],0.02352]
+]
+},
+{
+"type":"horn",
+"bone":"footFL",
+"color":"#1f1c1a",
+"mirror":true,
+"aspect":1.3,
+"fair":{"r":0.00147,"skin":0.15},
+"tip":"@claw",
+"each":"id pts|4|1000000|0 tipAt",
+"columns":{"up":{"packed":"gn)bU,h;k%7_3#&f4j%8_3","row":3,"per":10000,"back":0}},
+"rows":[
+["claw0","ppy-ZtMpnn&Qs'aY)da(~?p6a|'aa'`-a-p]+kQ*~?~[%Q[*zQ-~?~[%pt(]b0o6~x%",0.291],
+["+","QW{-UtLQg^'pi'aY)da(##p6Qs'aa'`-a-pQ*fQ)`-oR%Q[*zQ-`-~[%pt(]b0`-~x%",0.293],
+["+","QW{-UtLph{'pi'aY)da(a-Q@Qs'aa'#&pQ*fQ)p6oR%Q[*zQ-a-~[%pt(]b0##~x%",0.293],
+["+","Qzy-ZtMajk(Qs'aY)ep(p6p6a|'`Q'a-a-aS+kQ*aI~[%Q[*zQ-p6~[%pt(]b0Q@~x%",0.291]
+]
+},
+{
+"color":"@black",
+"mirror":true,
+"each":"id type bone c= r a b ra rb rot kc",
+"columns":{
+"k":{"packed":"ds%#&QS(]X%V>V>fr%#&","row":1,"per":100000,"back":0,"flat":1},
+"c":{"packed":"pgn-[UNQg^'#&pRA#&aw@~mY4f|d,`ka%Qpo%`gd,om/phS&fs0~wF#&QxF#&pnF","row":3,"per":1000000,"back":0}
+},
+"rows":[
+["toe1","sphere","footFL",0,0.02352],
+["+","","",0,0.02352],
+["+","","",0,0.02352],
+["thigh","ell","legHLu",0,[0.121002,0.146105,0.085604],null,null,null,null,[0,0,10],0.03507],
+["gaskin","cone","",null,null,[-0.29295,0.331084,0.13482],[-0.29883,0.182187,0.13482],0.09849,0.07875],
+["shin","","legHLl",null,null,[-0.29883,0.174961,0.13482],[-0.27006,0.086448,0.13482],0.066641,0.050749],
+["hpaw","ell","footHL",0,[0.1113,0.043095,0.06741]],
+["htoe0","sphere","",0,0.021],
+["+","","",0,0.021],
+["+","","",0,0.021]
+]
+},
+{
+"each":"type id color bone k c= r rot mirror op kc a b ra rb pts|4|1000000|0",
+"columns":{"c":{"packed":"{yX/]fl3##Ryd(xr*##c`^%c^=##ipN}vo%pgj%tri.Y^S'ogj%}kx*Shx1##aXm(XSO##b~7ReAQz<fZ`,oT|(QV'","row":3,"per":1000000,"back":5}},
+"rows":[
+["ell","neck","@body","neck",0.07035,0,[0.202135,0.147609,0.144406],[0,0,15.95]],
+["","cranium","","head",0.04683,0,[0.123039,0.10017,0.100909],[0,0,-10]],
+["","forehead","","",0.04095,0,[0.084893,0.069552,0.096088],[0,0,-10]],
+["","cheek","","",0.04683,0,[0.106061,0.084861,0.068708],[0,0,-10],true],
+["","chestP","@cream",null,null,0,[0.189,0.17955,0.189],null,null,"paint",0.021],
+["cone","snoutL","@head","head",0.0525,null,null,null,null,null,null,[0.748107,0.703413,0.0],[1.021107,0.634113,0.0],0.0924,0.063],
+["","jawL","","",0.0378,null,null,null,null,null,null,[0.706107,0.623613,0.0],[0.995907,0.571113,0.0],0.0714,0.042],
+["ell","lipU","@nose","",0.0294,0,[0.0525,0.0504,0.0567],[0,0,-40]],
+["","noseP","","",0.0168,0,[0.042,0.0252,0.042]],
+["sphere","nostril","@lid","",0.0042,0,0.00945,null,true,"sub"],
+["tube","mouth","","",null,null,null,null,true,"paint",0.0042,null,null,null,null,"yak;g~g0as8Q[*~`T&pl4pgM##oq_&QaIQz<`T&"],
+["ell","earB","@ear","",0.0126,0,[0.0231,0.0357,0.0147],[0,-25,15],true]
+]
+}
+],
+"eyes":{"at":[0.785907,0.762213,0.0987],"from":[0.712568,0.728613,0.0],"r":0.01575,"iris":"@eye","pupil":"round","color":"#3a2c22","lid":"@lid","sink":0.35},
+"shade":{"back":1.0,"belly":0.96,"low":0.94,"on":"@body"}
+},
+ "shy":3,
+ "coats":[{"each":"name body head black cream","rows":[["brown"],[""],["grey","#76726a","#6a665e","#5c5850","#a8a294"]]}],
+ "_coats":"COATS: brown, grey (guesses: no hair is known)",
+ "_about":"MEGALADAPIS EDWARDSI, the KOALA LEMUR (2027-01-01, code/tools/creaturegen/rework/living6/primates.py) -- EXTINCT: the giant of Madagascar's lost lemurs, as heavy as a man, 1.4 m long, alive until some five or six hundred years ago, when people had cleared and hunted its forest. From the koala's sculpt at 2.1, for it lived as one: a squat body on LONG ARMS with hands and feet like tongs round a trunk, no tail -- and a LONG HEAVY HEAD like a calf's, the eyes at its sides, with a limber upper lip to pull in leaves. The tretretretre of which a French governor was told in 1658, a beast as big as a calf with a man's face, may be it. Coats: brown, grey."
+}

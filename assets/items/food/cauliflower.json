@@ -1,0 +1,550 @@
+{
+ "kind": "item",
+ "name": "Cauliflower",
+ "category": "food/vegetable",
+ "era": "1200-2030",
+ "region": "the Near East and Italy, since 1600 Europe",
+ "_about": "a cauliflower: the white curd of buds that never open, in its ring of ribbed blue-green leaves; the Arabs' Syrian cabbage, by way of Cyprus and Genoa to the table of Louis XIV",
+ "params": {
+  "s": [
+   0.9,
+   1.1
+  ]
+ },
+ "materials": {
+  "curd": "cauliflower",
+  "curd2": "#e4dcc2",
+  "leaf": "#6a8f5a",
+  "rib": "#c6d4a8"
+ },
+ "parts": [
+  {
+   "id": "foot",
+   "type": "lathe",
+   "material": "rib",
+   "profile": [
+    [
+     "s * 0.03",
+     0
+    ],
+    [
+     "s * 0.05",
+     "s * 0.02"
+    ],
+    [
+     "s * 0.06",
+     "s * 0.05"
+    ]
+   ],
+   "sides": 10,
+   "curve": 2,
+   "smooth": true
+  },
+  {
+   "id": "heart",
+   "type": "sphere",
+   "material": "curd",
+   "r": "s * 0.072",
+   "sides": 14,
+   "at": [
+    0,
+    "s * 0.075",
+    0
+   ],
+   "stretch": [
+    1,
+    0.74,
+    1
+   ]
+  },
+  {
+   "id": "buds 1",
+   "type": "sphere",
+   "material": "curd",
+   "r": "s * 0.0235",
+   "sides": 7,
+   "around": {
+    "n": 12,
+    "r": "s * 0.06536",
+    "plane": "xz",
+    "start": 0
+   },
+   "at": [
+    0,
+    "s * 0.0804",
+    0
+   ]
+  },
+  {
+   "id": "buds 2",
+   "type": "sphere",
+   "material": "curd2",
+   "r": "s * 0.02256",
+   "sides": 7,
+   "around": {
+    "n": 11,
+    "r": "s * 0.05514",
+    "plane": "xz",
+    "start": 17
+   },
+   "at": [
+    0,
+    "s * 0.09928",
+    0
+   ]
+  },
+  {
+   "id": "buds 3",
+   "type": "sphere",
+   "material": "curd",
+   "r": "s * 0.02162",
+   "sides": 7,
+   "around": {
+    "n": 7,
+    "r": "s * 0.03432",
+    "plane": "xz",
+    "start": 34
+   },
+   "at": [
+    0,
+    "s * 0.11329",
+    0
+   ]
+  },
+  {
+   "id": "buds 4",
+   "type": "sphere",
+   "material": "curd2",
+   "r": "s * 0.02068",
+   "sides": 7,
+   "around": {
+    "n": 1,
+    "r": "s * 0.0069",
+    "plane": "xz",
+    "start": 51
+   },
+   "at": [
+    0,
+    "s * 0.11975",
+    0
+   ]
+  },
+  {
+   "id": "leaves 1",
+   "type": "feathers",
+   "material": "leaf",
+   "n": 1,
+   "shape": "rounded",
+   "lift": 0.0004,
+   "droop": -0.5,
+   "lead": 1,
+   "roots": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "dir": [
+    0.0,
+    0.0
+   ],
+   "length": [
+    "s * 0.15",
+    "s * 0.1275"
+   ],
+   "width": [
+    "s * 0.085",
+    "s * 0.07225000000000001"
+   ],
+   "at": [
+    0,
+    "s * 0.012",
+    0,
+    20,
+    -40,
+    0
+   ]
+  },
+  {
+   "id": "leaves 2",
+   "type": "feathers",
+   "material": "leaf",
+   "n": 1,
+   "shape": "rounded",
+   "lift": 0.0004,
+   "droop": -0.5,
+   "lead": 1,
+   "roots": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "dir": [
+    0.0,
+    0.0
+   ],
+   "length": [
+    "s * 0.15",
+    "s * 0.1275"
+   ],
+   "width": [
+    "s * 0.085",
+    "s * 0.07225000000000001"
+   ],
+   "at": [
+    0,
+    "s * 0.012",
+    0,
+    92,
+    -40,
+    0
+   ]
+  },
+  {
+   "id": "leaves 3",
+   "type": "feathers",
+   "material": "leaf",
+   "n": 1,
+   "shape": "rounded",
+   "lift": 0.0004,
+   "droop": -0.5,
+   "lead": 1,
+   "roots": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "dir": [
+    0.0,
+    0.0
+   ],
+   "length": [
+    "s * 0.15",
+    "s * 0.1275"
+   ],
+   "width": [
+    "s * 0.085",
+    "s * 0.07225000000000001"
+   ],
+   "at": [
+    0,
+    "s * 0.012",
+    0,
+    164,
+    -40,
+    0
+   ]
+  },
+  {
+   "id": "leaves 4",
+   "type": "feathers",
+   "material": "leaf",
+   "n": 1,
+   "shape": "rounded",
+   "lift": 0.0004,
+   "droop": -0.5,
+   "lead": 1,
+   "roots": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "dir": [
+    0.0,
+    0.0
+   ],
+   "length": [
+    "s * 0.15",
+    "s * 0.1275"
+   ],
+   "width": [
+    "s * 0.085",
+    "s * 0.07225000000000001"
+   ],
+   "at": [
+    0,
+    "s * 0.012",
+    0,
+    236,
+    -40,
+    0
+   ]
+  },
+  {
+   "id": "leaves 5",
+   "type": "feathers",
+   "material": "leaf",
+   "n": 1,
+   "shape": "rounded",
+   "lift": 0.0004,
+   "droop": -0.5,
+   "lead": 1,
+   "roots": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "dir": [
+    0.0,
+    0.0
+   ],
+   "length": [
+    "s * 0.15",
+    "s * 0.1275"
+   ],
+   "width": [
+    "s * 0.085",
+    "s * 0.07225000000000001"
+   ],
+   "at": [
+    0,
+    "s * 0.012",
+    0,
+    308,
+    -40,
+    0
+   ]
+  },
+  {
+   "id": "outer 1",
+   "type": "feathers",
+   "material": "leaf",
+   "n": 1,
+   "shape": "rounded",
+   "lift": 0.0004,
+   "droop": -0.4,
+   "lead": 1,
+   "roots": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "dir": [
+    0.0,
+    0.0
+   ],
+   "length": [
+    "s * 0.165",
+    "s * 0.14025"
+   ],
+   "width": [
+    "s * 0.09",
+    "s * 0.0765"
+   ],
+   "at": [
+    0,
+    "s * 0.006",
+    0,
+    56,
+    -24,
+    0
+   ]
+  },
+  {
+   "id": "outer 2",
+   "type": "feathers",
+   "material": "leaf",
+   "n": 1,
+   "shape": "rounded",
+   "lift": 0.0004,
+   "droop": -0.4,
+   "lead": 1,
+   "roots": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "dir": [
+    0.0,
+    0.0
+   ],
+   "length": [
+    "s * 0.165",
+    "s * 0.14025"
+   ],
+   "width": [
+    "s * 0.09",
+    "s * 0.0765"
+   ],
+   "at": [
+    0,
+    "s * 0.006",
+    0,
+    128,
+    -24,
+    0
+   ]
+  },
+  {
+   "id": "outer 3",
+   "type": "feathers",
+   "material": "leaf",
+   "n": 1,
+   "shape": "rounded",
+   "lift": 0.0004,
+   "droop": -0.4,
+   "lead": 1,
+   "roots": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "dir": [
+    0.0,
+    0.0
+   ],
+   "length": [
+    "s * 0.165",
+    "s * 0.14025"
+   ],
+   "width": [
+    "s * 0.09",
+    "s * 0.0765"
+   ],
+   "at": [
+    0,
+    "s * 0.006",
+    0,
+    200,
+    -24,
+    0
+   ]
+  },
+  {
+   "id": "outer 4",
+   "type": "feathers",
+   "material": "leaf",
+   "n": 1,
+   "shape": "rounded",
+   "lift": 0.0004,
+   "droop": -0.4,
+   "lead": 1,
+   "roots": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "dir": [
+    0.0,
+    0.0
+   ],
+   "length": [
+    "s * 0.165",
+    "s * 0.14025"
+   ],
+   "width": [
+    "s * 0.09",
+    "s * 0.0765"
+   ],
+   "at": [
+    0,
+    "s * 0.006",
+    0,
+    272,
+    -24,
+    0
+   ]
+  },
+  {
+   "id": "outer 5",
+   "type": "feathers",
+   "material": "leaf",
+   "n": 1,
+   "shape": "rounded",
+   "lift": 0.0004,
+   "droop": -0.4,
+   "lead": 1,
+   "roots": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "dir": [
+    0.0,
+    0.0
+   ],
+   "length": [
+    "s * 0.165",
+    "s * 0.14025"
+   ],
+   "width": [
+    "s * 0.09",
+    "s * 0.0765"
+   ],
+   "at": [
+    0,
+    "s * 0.006",
+    0,
+    344,
+    -24,
+    0
+   ]
+  }
+ ],
+ "hold": {
+  "grip": [
+   0,
+   "s * 0.06",
+   0
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "face": [
+   1,
+   0,
+   0
+  ]
+ }
+}

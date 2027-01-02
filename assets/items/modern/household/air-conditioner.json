@@ -1,0 +1,1553 @@
+{
+ "kind": "item",
+ "name": "Air conditioner (outdoor unit)",
+ "category": "household",
+ "era": "1970-2030",
+ "region": "everywhere",
+ "_about": "the outdoor unit of a split air conditioner: a painted steel box with the fan behind its round wire guard, the valves and the lagged copper pipes at its right, going up in their duct to the cool room within; on two brackets on the wall (`mount` wall) or on rubber feet on the balcony or the flat roof (floor). It drips and hums, and since the 1980s it has covered the fronts of every warm city",
+ "params": {
+  "mount": {
+   "pick": [
+    "wall",
+    "wall",
+    "floor"
+   ]
+  }
+ },
+ "materials": {
+  "case": {
+   "pick": [
+    "plastic-white",
+    "#d9d6cb",
+    "#c6c8c4"
+   ]
+  },
+  "dark": "#26292b",
+  "blade": "plastic-grey",
+  "guard": {
+   "pick": [
+    "plastic-white",
+    "plastic-black"
+   ]
+  },
+  "badge": "paint-blue",
+  "brass": "brass",
+  "lagging": "#d8d4c6",
+  "duct": "plastic-white",
+  "steel": "steel",
+  "rubber": "rubber",
+  "wall": "#cfc6b4"
+ },
+ "parts": [
+  {
+   "id": "case",
+   "type": "loft",
+   "material": "case",
+   "stations": [
+    [
+     -0.4,
+     0.15,
+     1.0,
+     1.56
+    ],
+    [
+     0.4,
+     0.15,
+     1.0,
+     1.56
+    ]
+   ],
+   "round": 0.02,
+   "seg": 1,
+   "at": [
+    0,
+    0,
+    0.24
+   ],
+   "when": {
+    "mount": "wall"
+   }
+  },
+  {
+   "id": "lid",
+   "type": "box",
+   "material": "case",
+   "size": [
+    0.82,
+    0.02,
+    0.32
+   ],
+   "at": [
+    0,
+    1.56,
+    0.24
+   ],
+   "when": {
+    "mount": "wall"
+   }
+  },
+  {
+   "id": "well",
+   "type": "lathe",
+   "material": "dark",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.225,
+     0
+    ],
+    [
+     0.225,
+     0.004
+    ],
+    [
+     0,
+     0.004
+    ]
+   ],
+   "sides": 28,
+   "at": [
+    -0.11,
+    1.28,
+    0.389,
+    0,
+    90,
+    0
+   ],
+   "when": {
+    "mount": "wall"
+   }
+  },
+  {
+   "id": "blades",
+   "type": "plate",
+   "material": "blade",
+   "outline": [
+    [
+     0.03,
+     -0.03
+    ],
+    [
+     0.2,
+     -0.07
+    ],
+    [
+     0.21,
+     0.03
+    ],
+    [
+     0.12,
+     0.07
+    ],
+    [
+     0.03,
+     0.035
+    ]
+   ],
+   "thick": 0.003,
+   "at": [
+    [
+     -0.11,
+     1.28,
+     0.396,
+     0,
+     0,
+     10
+    ],
+    [
+     -0.11,
+     1.28,
+     0.396,
+     0,
+     0,
+     130
+    ],
+    [
+     -0.11,
+     1.28,
+     0.396,
+     0,
+     0,
+     250
+    ]
+   ],
+   "when": {
+    "mount": "wall"
+   }
+  },
+  {
+   "id": "fanHub",
+   "type": "lathe",
+   "material": "blade",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.045,
+     0
+    ],
+    [
+     0.04,
+     0.012
+    ],
+    [
+     0,
+     0.014
+    ]
+   ],
+   "sides": 14,
+   "at": [
+    -0.11,
+    1.28,
+    0.393,
+    0,
+    90,
+    0
+   ],
+   "when": {
+    "mount": "wall"
+   }
+  },
+  {
+   "id": "guard0",
+   "type": "lathe",
+   "material": "guard",
+   "profile": [
+    [
+     0.05,
+     0
+    ],
+    [
+     0.0525,
+     0.003
+    ],
+    [
+     0.05,
+     0.006
+    ],
+    [
+     0.0475,
+     0.003
+    ],
+    [
+     0.05,
+     0
+    ]
+   ],
+   "sides": 24,
+   "caps": false,
+   "at": [
+    -0.11,
+    1.28,
+    0.404,
+    0,
+    90,
+    0
+   ],
+   "when": {
+    "mount": "wall"
+   }
+  },
+  {
+   "id": "guard1",
+   "type": "lathe",
+   "material": "guard",
+   "profile": [
+    [
+     0.085,
+     0
+    ],
+    [
+     0.0875,
+     0.003
+    ],
+    [
+     0.085,
+     0.006
+    ],
+    [
+     0.0825,
+     0.003
+    ],
+    [
+     0.085,
+     0
+    ]
+   ],
+   "sides": 24,
+   "caps": false,
+   "at": [
+    -0.11,
+    1.28,
+    0.404,
+    0,
+    90,
+    0
+   ],
+   "when": {
+    "mount": "wall"
+   }
+  },
+  {
+   "id": "guard2",
+   "type": "lathe",
+   "material": "guard",
+   "profile": [
+    [
+     0.12,
+     0
+    ],
+    [
+     0.1225,
+     0.003
+    ],
+    [
+     0.12,
+     0.006
+    ],
+    [
+     0.1175,
+     0.003
+    ],
+    [
+     0.12,
+     0
+    ]
+   ],
+   "sides": 24,
+   "caps": false,
+   "at": [
+    -0.11,
+    1.28,
+    0.404,
+    0,
+    90,
+    0
+   ],
+   "when": {
+    "mount": "wall"
+   }
+  },
+  {
+   "id": "guard3",
+   "type": "lathe",
+   "material": "guard",
+   "profile": [
+    [
+     0.155,
+     0
+    ],
+    [
+     0.1575,
+     0.003
+    ],
+    [
+     0.155,
+     0.006
+    ],
+    [
+     0.1525,
+     0.003
+    ],
+    [
+     0.155,
+     0
+    ]
+   ],
+   "sides": 24,
+   "caps": false,
+   "at": [
+    -0.11,
+    1.28,
+    0.404,
+    0,
+    90,
+    0
+   ],
+   "when": {
+    "mount": "wall"
+   }
+  },
+  {
+   "id": "guard4",
+   "type": "lathe",
+   "material": "guard",
+   "profile": [
+    [
+     0.19,
+     0
+    ],
+    [
+     0.1925,
+     0.003
+    ],
+    [
+     0.19,
+     0.006
+    ],
+    [
+     0.1875,
+     0.003
+    ],
+    [
+     0.19,
+     0
+    ]
+   ],
+   "sides": 24,
+   "caps": false,
+   "at": [
+    -0.11,
+    1.28,
+    0.404,
+    0,
+    90,
+    0
+   ],
+   "when": {
+    "mount": "wall"
+   }
+  },
+  {
+   "id": "guard5",
+   "type": "lathe",
+   "material": "guard",
+   "profile": [
+    [
+     0.225,
+     0
+    ],
+    [
+     0.2275,
+     0.003
+    ],
+    [
+     0.225,
+     0.006
+    ],
+    [
+     0.2225,
+     0.003
+    ],
+    [
+     0.225,
+     0
+    ]
+   ],
+   "sides": 24,
+   "caps": false,
+   "at": [
+    -0.11,
+    1.28,
+    0.404,
+    0,
+    90,
+    0
+   ],
+   "when": {
+    "mount": "wall"
+   }
+  },
+  {
+   "id": "guardSpokes",
+   "type": "box",
+   "material": "guard",
+   "size": [
+    0.45,
+    0.005,
+    0.004
+   ],
+   "at": [
+    [
+     -0.11,
+     1.28,
+     0.408,
+     0,
+     0,
+     0
+    ],
+    [
+     -0.11,
+     1.28,
+     0.408,
+     0,
+     0,
+     45
+    ],
+    [
+     -0.11,
+     1.28,
+     0.408,
+     0,
+     0,
+     90
+    ],
+    [
+     -0.11,
+     1.28,
+     0.408,
+     0,
+     0,
+     135
+    ]
+   ],
+   "when": {
+    "mount": "wall"
+   }
+  },
+  {
+   "id": "guardFeet",
+   "type": "box",
+   "material": "guard",
+   "size": [
+    0.012,
+    0.012,
+    0.02
+   ],
+   "at": [
+    [
+     -0.267,
+     1.123,
+     0.398
+    ],
+    [
+     -0.267,
+     1.437,
+     0.398
+    ],
+    [
+     0.047,
+     1.123,
+     0.398
+    ],
+    [
+     0.047,
+     1.437,
+     0.398
+    ]
+   ],
+   "when": {
+    "mount": "wall"
+   }
+  },
+  {
+   "id": "panelSeam",
+   "type": "box",
+   "material": "dark",
+   "size": [
+    0.003,
+    0.51,
+    0.002
+   ],
+   "at": [
+    0.19,
+    1.28,
+    0.3905
+   ],
+   "when": {
+    "mount": "wall"
+   }
+  },
+  {
+   "id": "badge",
+   "type": "box",
+   "material": "badge",
+   "size": [
+    0.07,
+    0.016,
+    0.002
+   ],
+   "at": [
+    0.29,
+    1.48,
+    0.391
+   ],
+   "when": {
+    "mount": "wall"
+   }
+  },
+  {
+   "id": "sideGrille",
+   "type": "box",
+   "material": "dark",
+   "size": [
+    0.002,
+    0.012,
+    0.2
+   ],
+   "at": [
+    -0.4005,
+    0,
+    0.24
+   ],
+   "along": {
+    "n": 10,
+    "from": [
+     0,
+     1.1,
+     0
+    ],
+    "to": [
+     0,
+     1.46,
+     0
+    ]
+   },
+   "when": {
+    "mount": "wall"
+   }
+  },
+  {
+   "id": "valveCover",
+   "type": "box",
+   "material": "case",
+   "size": [
+    0.03,
+    0.16,
+    0.16
+   ],
+   "at": [
+    0.414,
+    1.14,
+    0.26
+   ],
+   "when": {
+    "mount": "wall"
+   }
+  },
+  {
+   "id": "valves",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.012,
+     0
+    ],
+    [
+     0.012,
+     0.02
+    ],
+    [
+     0.008,
+     0.024
+    ],
+    [
+     0.008,
+     0.035
+    ],
+    [
+     0,
+     0.035
+    ]
+   ],
+   "sides": 6,
+   "at": [
+    [
+     0.429,
+     1.1,
+     0.26,
+     0,
+     0,
+     -90
+    ],
+    [
+     0.429,
+     1.17,
+     0.26,
+     0,
+     0,
+     -90
+    ]
+   ],
+   "when": {
+    "mount": "wall"
+   }
+  },
+  {
+   "id": "wallPiece",
+   "type": "box",
+   "material": "wall",
+   "size": [
+    1.5,
+    2.3,
+    0.03
+   ],
+   "at": [
+    0.1,
+    1.15,
+    -0.015
+   ],
+   "when": {
+    "mount": "wall"
+   }
+  },
+  {
+   "id": "bracketArms",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    0.035,
+    0.035,
+    0.42
+   ],
+   "at": [
+    [
+     -0.27,
+     0.983,
+     0.21
+    ],
+    [
+     0.27,
+     0.983,
+     0.21
+    ]
+   ],
+   "when": {
+    "mount": "wall"
+   }
+  },
+  {
+   "id": "bracketBacks",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    0.035,
+    0.36,
+    0.03
+   ],
+   "at": [
+    [
+     -0.27,
+     0.82,
+     0.015
+    ],
+    [
+     0.27,
+     0.82,
+     0.015
+    ]
+   ],
+   "when": {
+    "mount": "wall"
+   }
+  },
+  {
+   "id": "bracketStruts",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.011,
+   "from": [
+    0,
+    0.68,
+    0.02
+   ],
+   "to": [
+    0,
+    0.97,
+    0.36
+   ],
+   "sides": 6,
+   "at": [
+    [
+     -0.27,
+     0,
+     0
+    ],
+    [
+     0.27,
+     0,
+     0
+    ]
+   ],
+   "when": {
+    "mount": "wall"
+   }
+  },
+  {
+   "id": "pipes",
+   "type": "sweep",
+   "material": "lagging",
+   "path": [
+    [
+     0.45,
+     1.14,
+     0.26
+    ],
+    [
+     0.5,
+     1.16,
+     0.23
+    ],
+    [
+     0.5,
+     1.3,
+     0.05
+    ],
+    [
+     0.5,
+     1.6,
+     0.03
+    ]
+   ],
+   "sides": 8,
+   "seg": 3,
+   "when": {
+    "mount": "wall"
+   },
+   "r": 0.02
+  },
+  {
+   "id": "pipeDuct",
+   "type": "box",
+   "material": "duct",
+   "size": [
+    0.08,
+    0.5,
+    0.06
+   ],
+   "at": [
+    0.5,
+    1.82,
+    0.03
+   ],
+   "when": {
+    "mount": "wall"
+   }
+  },
+  {
+   "id": "drip",
+   "type": "sweep",
+   "material": "duct",
+   "path": [
+    [
+     0.1,
+     1.005,
+     0.2
+    ],
+    [
+     0.1,
+     0.95,
+     0.18
+    ],
+    [
+     0.12,
+     0.7,
+     0.05
+    ],
+    [
+     0.12,
+     0.3,
+     0.01
+    ]
+   ],
+   "sides": 6,
+   "seg": 3,
+   "when": {
+    "mount": "wall"
+   },
+   "r": 0.007
+  },
+  {
+   "id": "caseF",
+   "type": "loft",
+   "material": "case",
+   "stations": [
+    [
+     -0.4,
+     0.15,
+     0.07,
+     0.63
+    ],
+    [
+     0.4,
+     0.15,
+     0.07,
+     0.63
+    ]
+   ],
+   "round": 0.02,
+   "seg": 1,
+   "at": [
+    0,
+    0,
+    0.24
+   ],
+   "when": {
+    "mount": "floor"
+   }
+  },
+  {
+   "id": "lidF",
+   "type": "box",
+   "material": "case",
+   "size": [
+    0.82,
+    0.02,
+    0.32
+   ],
+   "at": [
+    0,
+    0.63,
+    0.24
+   ],
+   "when": {
+    "mount": "floor"
+   }
+  },
+  {
+   "id": "wellF",
+   "type": "lathe",
+   "material": "dark",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.225,
+     0
+    ],
+    [
+     0.225,
+     0.004
+    ],
+    [
+     0,
+     0.004
+    ]
+   ],
+   "sides": 28,
+   "at": [
+    -0.11,
+    0.35,
+    0.389,
+    0,
+    90,
+    0
+   ],
+   "when": {
+    "mount": "floor"
+   }
+  },
+  {
+   "id": "bladesF",
+   "type": "plate",
+   "material": "blade",
+   "outline": [
+    [
+     0.03,
+     -0.03
+    ],
+    [
+     0.2,
+     -0.07
+    ],
+    [
+     0.21,
+     0.03
+    ],
+    [
+     0.12,
+     0.07
+    ],
+    [
+     0.03,
+     0.035
+    ]
+   ],
+   "thick": 0.003,
+   "at": [
+    [
+     -0.11,
+     0.35,
+     0.396,
+     0,
+     0,
+     10
+    ],
+    [
+     -0.11,
+     0.35,
+     0.396,
+     0,
+     0,
+     130
+    ],
+    [
+     -0.11,
+     0.35,
+     0.396,
+     0,
+     0,
+     250
+    ]
+   ],
+   "when": {
+    "mount": "floor"
+   }
+  },
+  {
+   "id": "fanHubF",
+   "type": "lathe",
+   "material": "blade",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.045,
+     0
+    ],
+    [
+     0.04,
+     0.012
+    ],
+    [
+     0,
+     0.014
+    ]
+   ],
+   "sides": 14,
+   "at": [
+    -0.11,
+    0.35,
+    0.393,
+    0,
+    90,
+    0
+   ],
+   "when": {
+    "mount": "floor"
+   }
+  },
+  {
+   "id": "guard0F",
+   "type": "lathe",
+   "material": "guard",
+   "profile": [
+    [
+     0.05,
+     0
+    ],
+    [
+     0.0525,
+     0.003
+    ],
+    [
+     0.05,
+     0.006
+    ],
+    [
+     0.0475,
+     0.003
+    ],
+    [
+     0.05,
+     0
+    ]
+   ],
+   "sides": 24,
+   "caps": false,
+   "at": [
+    -0.11,
+    0.35,
+    0.404,
+    0,
+    90,
+    0
+   ],
+   "when": {
+    "mount": "floor"
+   }
+  },
+  {
+   "id": "guard1F",
+   "type": "lathe",
+   "material": "guard",
+   "profile": [
+    [
+     0.085,
+     0
+    ],
+    [
+     0.0875,
+     0.003
+    ],
+    [
+     0.085,
+     0.006
+    ],
+    [
+     0.0825,
+     0.003
+    ],
+    [
+     0.085,
+     0
+    ]
+   ],
+   "sides": 24,
+   "caps": false,
+   "at": [
+    -0.11,
+    0.35,
+    0.404,
+    0,
+    90,
+    0
+   ],
+   "when": {
+    "mount": "floor"
+   }
+  },
+  {
+   "id": "guard2F",
+   "type": "lathe",
+   "material": "guard",
+   "profile": [
+    [
+     0.12,
+     0
+    ],
+    [
+     0.1225,
+     0.003
+    ],
+    [
+     0.12,
+     0.006
+    ],
+    [
+     0.1175,
+     0.003
+    ],
+    [
+     0.12,
+     0
+    ]
+   ],
+   "sides": 24,
+   "caps": false,
+   "at": [
+    -0.11,
+    0.35,
+    0.404,
+    0,
+    90,
+    0
+   ],
+   "when": {
+    "mount": "floor"
+   }
+  },
+  {
+   "id": "guard3F",
+   "type": "lathe",
+   "material": "guard",
+   "profile": [
+    [
+     0.155,
+     0
+    ],
+    [
+     0.1575,
+     0.003
+    ],
+    [
+     0.155,
+     0.006
+    ],
+    [
+     0.1525,
+     0.003
+    ],
+    [
+     0.155,
+     0
+    ]
+   ],
+   "sides": 24,
+   "caps": false,
+   "at": [
+    -0.11,
+    0.35,
+    0.404,
+    0,
+    90,
+    0
+   ],
+   "when": {
+    "mount": "floor"
+   }
+  },
+  {
+   "id": "guard4F",
+   "type": "lathe",
+   "material": "guard",
+   "profile": [
+    [
+     0.19,
+     0
+    ],
+    [
+     0.1925,
+     0.003
+    ],
+    [
+     0.19,
+     0.006
+    ],
+    [
+     0.1875,
+     0.003
+    ],
+    [
+     0.19,
+     0
+    ]
+   ],
+   "sides": 24,
+   "caps": false,
+   "at": [
+    -0.11,
+    0.35,
+    0.404,
+    0,
+    90,
+    0
+   ],
+   "when": {
+    "mount": "floor"
+   }
+  },
+  {
+   "id": "guard5F",
+   "type": "lathe",
+   "material": "guard",
+   "profile": [
+    [
+     0.225,
+     0
+    ],
+    [
+     0.2275,
+     0.003
+    ],
+    [
+     0.225,
+     0.006
+    ],
+    [
+     0.2225,
+     0.003
+    ],
+    [
+     0.225,
+     0
+    ]
+   ],
+   "sides": 24,
+   "caps": false,
+   "at": [
+    -0.11,
+    0.35,
+    0.404,
+    0,
+    90,
+    0
+   ],
+   "when": {
+    "mount": "floor"
+   }
+  },
+  {
+   "id": "guardSpokesF",
+   "type": "box",
+   "material": "guard",
+   "size": [
+    0.45,
+    0.005,
+    0.004
+   ],
+   "at": [
+    [
+     -0.11,
+     0.35,
+     0.408,
+     0,
+     0,
+     0
+    ],
+    [
+     -0.11,
+     0.35,
+     0.408,
+     0,
+     0,
+     45
+    ],
+    [
+     -0.11,
+     0.35,
+     0.408,
+     0,
+     0,
+     90
+    ],
+    [
+     -0.11,
+     0.35,
+     0.408,
+     0,
+     0,
+     135
+    ]
+   ],
+   "when": {
+    "mount": "floor"
+   }
+  },
+  {
+   "id": "guardFeetF",
+   "type": "box",
+   "material": "guard",
+   "size": [
+    0.012,
+    0.012,
+    0.02
+   ],
+   "at": [
+    [
+     -0.267,
+     0.193,
+     0.398
+    ],
+    [
+     -0.267,
+     0.507,
+     0.398
+    ],
+    [
+     0.047,
+     0.193,
+     0.398
+    ],
+    [
+     0.047,
+     0.507,
+     0.398
+    ]
+   ],
+   "when": {
+    "mount": "floor"
+   }
+  },
+  {
+   "id": "panelSeamF",
+   "type": "box",
+   "material": "dark",
+   "size": [
+    0.003,
+    0.51,
+    0.002
+   ],
+   "at": [
+    0.19,
+    0.35,
+    0.3905
+   ],
+   "when": {
+    "mount": "floor"
+   }
+  },
+  {
+   "id": "badgeF",
+   "type": "box",
+   "material": "badge",
+   "size": [
+    0.07,
+    0.016,
+    0.002
+   ],
+   "at": [
+    0.29,
+    0.55,
+    0.391
+   ],
+   "when": {
+    "mount": "floor"
+   }
+  },
+  {
+   "id": "sideGrilleF",
+   "type": "box",
+   "material": "dark",
+   "size": [
+    0.002,
+    0.012,
+    0.2
+   ],
+   "at": [
+    -0.4005,
+    0,
+    0.24
+   ],
+   "along": {
+    "n": 10,
+    "from": [
+     0,
+     0.17,
+     0
+    ],
+    "to": [
+     0,
+     0.53,
+     0
+    ]
+   },
+   "when": {
+    "mount": "floor"
+   }
+  },
+  {
+   "id": "valveCoverF",
+   "type": "box",
+   "material": "case",
+   "size": [
+    0.03,
+    0.16,
+    0.16
+   ],
+   "at": [
+    0.414,
+    0.21,
+    0.26
+   ],
+   "when": {
+    "mount": "floor"
+   }
+  },
+  {
+   "id": "valvesF",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.012,
+     0
+    ],
+    [
+     0.012,
+     0.02
+    ],
+    [
+     0.008,
+     0.024
+    ],
+    [
+     0.008,
+     0.035
+    ],
+    [
+     0,
+     0.035
+    ]
+   ],
+   "sides": 6,
+   "at": [
+    [
+     0.429,
+     0.17,
+     0.26,
+     0,
+     0,
+     -90
+    ],
+    [
+     0.429,
+     0.24,
+     0.26,
+     0,
+     0,
+     -90
+    ]
+   ],
+   "when": {
+    "mount": "floor"
+   }
+  },
+  {
+   "id": "feet",
+   "type": "box",
+   "material": "rubber",
+   "size": [
+    0.05,
+    0.075,
+    0.34
+   ],
+   "at": [
+    [
+     -0.27,
+     0.0375,
+     0.24
+    ],
+    [
+     0.27,
+     0.0375,
+     0.24
+    ]
+   ],
+   "when": {
+    "mount": "floor"
+   }
+  },
+  {
+   "id": "pipesF",
+   "type": "sweep",
+   "material": "lagging",
+   "path": [
+    [
+     0.45,
+     0.21,
+     0.26
+    ],
+    [
+     0.5,
+     0.19,
+     0.24
+    ],
+    [
+     0.51,
+     0.06,
+     0.12
+    ],
+    [
+     0.5,
+     0.02,
+     -0.1
+    ]
+   ],
+   "sides": 8,
+   "seg": 3,
+   "when": {
+    "mount": "floor"
+   },
+   "r": 0.02
+  }
+ ]
+}

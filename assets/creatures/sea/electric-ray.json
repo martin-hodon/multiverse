@@ -1,0 +1,86 @@
+{
+ "kind":"parts",
+ "facet":false,
+ "flags":{"fly":{"alt":[0.05,0.4],"speed":[0.1,0.4],"hz":0.8}},
+ "colors":{
+"body":"#a87a4e",
+"back":"#946a42",
+"pale":"#efe4d0",
+"fin":"#9c7048",
+"tail":"#9a6e46",
+"ring":"#2c2018",
+"spot":"#4a78c8",
+"dark":"#1a120c",
+"gill":"#3a2a1c"
+},
+ "coats":[{"each":"name body back fin tail ring spot","rows":[["eyed"],[""],["marbled, dark","#6a5240","#584434","#62503e","#62503e","#584434","#4a3a2c"]]}],
+ "_about":"THE ELECTRIC RAY, Torpedo torpedo (2027-01-01, code/tools/creaturegen/rework/living5/fishes.py): a soft round pancake half a metre across with a stout short tail that swims, lying in the sand of the Mediterranean and the warm Atlantic with only the small eyes out. Two KIDNEY-SHAPED BATTERIES in the disc give a blow of up to two hundred volts that stuns its prey and the hand that treads on it. Brown with blue EYE-SPOTS ringed in black. The Romans laid it living on gout and headache; Plato has Socrates compared to it, for he numbs whoever speaks with him, and torpor gave the torpedo its name.",
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[0.25,0,0],"c":[0.11,0,0],"b":[-0.03,0,0],"r1":0.02229,"r2":0.01784},"pos":[0,0,0],"color":"@body"},
+{
+"color":"@body",
+"each":"id parent shape size pos anim",
+"rows":[
+["mid","body","tube",{"a":[0,0,0],"c":[-0.03,0,0],"b":[-0.06,0,0],"r1":0.01784,"r2":0.01115},[-0.03,0,0],{"axis":"y","deg":3,"speed":0.8,"phase":0}],
+["stock","mid","",{"a":[0,0,0],"c":[-0.03,0,0],"b":[-0.06,0,0],"r1":0.01115,"r2":0.00669},[-0.06,0,0],{"axis":"y","deg":9,"speed":0.8,"phase":-0.9}],
+["tail","stock","tri",{"a":[0,0,0],"b":[-0.1,0.02229,0],"c":[-0.1,-0.02229,0],"r":0.00223},[-0.06,0,0],{"axis":"y","deg":15,"speed":0.8,"phase":-1.8}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.0033,"tris":[3600,1200]},
+"shade":{"back":"@back","belly":"@pale","k":0.01,"at":0,"mode":"mix","tol":0.3},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"each":"id bone",
+"columns":{
+"c":{"packed":"Vq<Z&##a{?y5#&Z*#&a(##&j'##%['#&*#&2#&v%#&)#&,##&I##%%#&%#&m%##","row":3,"per":100000,"back":1},
+"r":{"packed":"hf*k3V{*gf*X=TZ%##c:go'##a,dU%##^+qD##c(t=##OtS%##l%s_%##LZm%##O^e%##V&Zl%##n%t>##?p,jR&9R%qQ&x/V6","row":3,"per":100000,"back":1},
+"k":{"packed":"e)x,x+y&k&j%39./E=/)`)","row":1,"per":100000,"back":1,"flat":1}
+},
+"rows":[["trunk0"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+","mid"],["+",""],["+","stock"],["+",""],["+","tail"],["+",""]]
+},
+{
+"type":"membrane",
+"r":0.00055,
+"pat":"finrays",
+"each":"id pts|3|100000|1 tris bones skin nrm color frame mirror",
+"rows":[
+["pelvic","pg%i,mz+Zr&W*dd+j[%c&^:[:l&~U%[:l&~U%u?y%t?u?y%t?k)R&i[%",[2,3,4,1,2,4,1,4,5,1,5,6,0,1,6,0,6,7],["body"],[0,0,0,0,0,0,0,0],{"packed":"}q&`oY&^z'#L","row":3,"per":100000,"back":0},"@fin",{"o":[-0.0275,-0.002,0.0525],"u":[0.83953,0.00161,0.54332],"v":[-0.54262,-0.04802,0.8386],"r":0.05062},true],
+["dorsal","`d+zi%##pR+uH##o4UD#&Y=#&[=##v&e4##r&g4##T=s:##~<m:##U/^D##",[5,6,7,4,5,7,4,7,8,3,4,8,2,3,8,1,2,8,9,0,1,1,8,9],["mid","stock"],[0,0,0,1,1,1,1,1,1,1],{"packed":"#&fP#X%","row":3,"per":1000,"back":0},"",{"o":[-0.09125,0.01417,0],"u":[-0.44209,0.89697,0],"v":[-0.89697,-0.44209,0],"r":0.03817}],
+["dorsal2","tw0ST%##{i0Z<##z1w;##%r7##&r7##v&s.##t&w.##[:U5##[:Y5##U/y;##",[5,6,7,5,7,8,4,5,8,3,4,8,2,3,8,1,2,8,9,0,1,1,8,9],["stock","tail"],[0,0,0,0,1,1,1,1,1,1],{"packed":"#&fP#X%","row":3,"per":1000,"back":0},"",{"o":[-0.1425,0.00963,0],"u":[-0.67623,0.73669,0],"v":[-0.73669,-0.67623,0],"r":0.02958}],
+["caudal","t^5}G##zd4^&##yJ^J#&|A#&vA##aEXH##aETH##`,#&b,#&j)#&j)#&b,#&`,#&aEUH##aEYH#&wA#&}A##yJ]J##",[4,5,6,3,4,6,11,12,13,11,13,14,11,14,15,2,3,6,17,0,1,16,17,1,15,16,1,11,15,1,11,1,2,2,6,7,2,7,8,2,8,9,11,2,9,9,10,11],["tail"],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"#&fP#[&","row":3,"per":1000,"back":0},"@tail",{"o":[-0.175,0,0],"u":[-0.85217,0.52326,0],"v":[-0.52326,-0.85217,0],"r":0.08361}]
+]
+},
+{
+"type":"ell",
+"each":"id k color op kc mirror",
+"columns":{"c":{"packed":"Qu%V/#*~7##aE#(tI##o*#(o4Z2e2","row":3,"per":10000,"back":6},"r":{"packed":"Q,z,Q,U'##U'y(y,y(#4j)Z*Z*","row":3,"per":10000,"back":2}},
+"rows":[
+["ringP0",0.0005,"@ring","paint",0.002],
+["spotP0",0.0005,"@spot","",0.0015],
+["ringP1",0.0005,"@ring","",0.002,true],
+["spotP1",0.0005,"@spot","",0.0015,true],
+["ringP2",0.0005,"@ring","",0.002,true],
+["spotP2",0.0005,"@spot","",0.0015,true],
+["spiracle",0.001,"@dark","sub",null,true]
+]
+}
+],
+"eyes":{
+"at":[0.2075,0.021,0.0225],
+"from":[0.2025,0.02,0],
+"r":0.00425,
+"color":"#0a0a08",
+"iris":"#b0a070",
+"pupil":"round",
+"lid":"@body",
+"sink":0.35,
+"bone":"body"
+}
+},
+ "name":"electric-ray"
+}

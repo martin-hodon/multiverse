@@ -634,10 +634,10 @@ class Bug:
         d = self.build()
         path = REPO + f"assets/creatures/{self.dir}/{self.name}.json"
         dump(path, d)
-        os.makedirs(os.path.join(HERE, "views"), exist_ok=True)
+        os.makedirs(os.path.join("/home/martin/store/apps/multiverse/temp/views", os.path.basename(HERE)), exist_ok=True)
         hc = self.head_at or self.at.get("head", [0, 0, 0])
         json.dump({"box": rnd(self.box()), "head": rnd([x * self.L for x in hc]), "headR": (self.head_r or .15) * self.L},
-                  open(os.path.join(HERE, "views", self.name + ".json"), "w"))
+                  open(os.path.join("/home/martin/store/apps/multiverse/temp/views", os.path.basename(HERE), self.name + ".json"), "w"))
         if index: index_add(f"creatures/{self.dir}/{self.name}", "Others")
         print("wrote", path, len(self.shapes), "shapes,", len(self.parts), "bones")
         return path

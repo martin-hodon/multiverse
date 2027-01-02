@@ -1,0 +1,552 @@
+{
+ "kind": "item",
+ "name": "Lance",
+ "category": "weapon/polearm",
+ "era": "1300-1600",
+ "region": "Europe",
+ "_about": "THE KNIGHT'S LANCE of the fourteenth to sixteenth centuries, 3.7 m of ash couched under the right arm at the gallop: heavy swellings before and behind the narrow grip, the round steel vamplate that guards the hand, tapering away to a small steel point and its pennon (style war), or painted in bands for the lists and tipped with the coronel, whose three blunt prongs catch the shield without piercing it (joust)",
+ "params": {
+  "style": {
+   "pick": [
+    "war",
+    "war",
+    "joust"
+   ]
+  }
+ },
+ "materials": {
+  "wood": {
+   "pick": [
+    "ash",
+    "oak"
+   ]
+  },
+  "steel": "steel",
+  "paint": {
+   "pick": [
+    "paint-red",
+    "paint-blue",
+    "paint-green",
+    "paint-yellow"
+   ]
+  },
+  "paint2": "paint-white",
+  "pennon": {
+   "pick": [
+    "velvet-red",
+    "velvet-blue",
+    "velvet-green"
+   ]
+  },
+  "leather": "leather-dark"
+ },
+ "parts": [
+  {
+   "id": "shaft",
+   "type": "lathe",
+   "material": "wood",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.018,
+     0
+    ],
+    [
+     0.024,
+     0.03
+    ],
+    [
+     0.034,
+     0.3
+    ],
+    [
+     0.033,
+     0.36
+    ],
+    [
+     0.019,
+     0.4
+    ],
+    [
+     0.0185,
+     0.54
+    ],
+    [
+     0.034,
+     0.58
+    ],
+    [
+     0.037,
+     0.64
+    ],
+    [
+     0.03,
+     1.5
+    ],
+    [
+     0.022,
+     2.7
+    ],
+    [
+     0.0145,
+     3.5
+    ],
+    [
+     0,
+     3.5
+    ]
+   ],
+   "sides": 12
+  },
+  {
+   "id": "vamplate",
+   "type": "lathe",
+   "material": "steel",
+   "profile": [
+    [
+     0.036,
+     0.6
+    ],
+    [
+     0.06,
+     0.6
+    ],
+    [
+     0.095,
+     0.585
+    ],
+    [
+     0.118,
+     0.555
+    ],
+    [
+     0.122,
+     0.548
+    ],
+    [
+     0.118,
+     0.56
+    ],
+    [
+     0.095,
+     0.591
+    ],
+    [
+     0.06,
+     0.607
+    ],
+    [
+     0.036,
+     0.61
+    ]
+   ],
+   "sides": 22,
+   "caps": false,
+   "smooth": true
+  },
+  {
+   "id": "grip",
+   "type": "lathe",
+   "material": "leather",
+   "profile": [
+    [
+     0.0195,
+     0.405
+    ],
+    [
+     0.0205,
+     0.41
+    ],
+    [
+     0.0205,
+     0.53
+    ],
+    [
+     0.0195,
+     0.535
+    ]
+   ],
+   "sides": 10,
+   "caps": false
+  },
+  {
+   "id": "graper",
+   "type": "lathe",
+   "material": "steel",
+   "profile": [
+    [
+     0.03,
+     0.372
+    ],
+    [
+     0.045,
+     0.376
+    ],
+    [
+     0.045,
+     0.388
+    ],
+    [
+     0.022,
+     0.392
+    ]
+   ],
+   "sides": 14,
+   "caps": false
+  },
+  {
+   "id": "band0",
+   "type": "lathe",
+   "material": "paint2",
+   "profile": [
+    [
+     0.0371,
+     0.72
+    ],
+    [
+     0.0344,
+     1.06
+    ]
+   ],
+   "sides": 12,
+   "caps": false,
+   "when": {
+    "style": "joust"
+   }
+  },
+  {
+   "id": "band1",
+   "type": "lathe",
+   "material": "paint",
+   "profile": [
+    [
+     0.0344,
+     1.06
+    ],
+    [
+     0.0316,
+     1.4
+    ]
+   ],
+   "sides": 12,
+   "caps": false,
+   "when": {
+    "style": "joust"
+   }
+  },
+  {
+   "id": "band2",
+   "type": "lathe",
+   "material": "paint2",
+   "profile": [
+    [
+     0.0316,
+     1.4
+    ],
+    [
+     0.0292,
+     1.74
+    ]
+   ],
+   "sides": 12,
+   "caps": false,
+   "when": {
+    "style": "joust"
+   }
+  },
+  {
+   "id": "band3",
+   "type": "lathe",
+   "material": "paint",
+   "profile": [
+    [
+     0.0292,
+     1.74
+    ],
+    [
+     0.0269,
+     2.08
+    ]
+   ],
+   "sides": 12,
+   "caps": false,
+   "when": {
+    "style": "joust"
+   }
+  },
+  {
+   "id": "band4",
+   "type": "lathe",
+   "material": "paint2",
+   "profile": [
+    [
+     0.0269,
+     2.08
+    ],
+    [
+     0.0247,
+     2.42
+    ]
+   ],
+   "sides": 12,
+   "caps": false,
+   "when": {
+    "style": "joust"
+   }
+  },
+  {
+   "id": "band5",
+   "type": "lathe",
+   "material": "paint",
+   "profile": [
+    [
+     0.0247,
+     2.42
+    ],
+    [
+     0.0222,
+     2.76
+    ]
+   ],
+   "sides": 12,
+   "caps": false,
+   "when": {
+    "style": "joust"
+   }
+  },
+  {
+   "id": "band6",
+   "type": "lathe",
+   "material": "paint2",
+   "profile": [
+    [
+     0.0222,
+     2.76
+    ],
+    [
+     0.0191,
+     3.1
+    ]
+   ],
+   "sides": 12,
+   "caps": false,
+   "when": {
+    "style": "joust"
+   }
+  },
+  {
+   "id": "band7",
+   "type": "lathe",
+   "material": "paint",
+   "profile": [
+    [
+     0.019,
+     3.1
+    ],
+    [
+     0.0159,
+     3.44
+    ]
+   ],
+   "sides": 12,
+   "caps": false,
+   "when": {
+    "style": "joust"
+   }
+  },
+  {
+   "id": "socketW",
+   "type": "lathe",
+   "material": "steel",
+   "profile": [
+    [
+     0.0165,
+     3.42
+    ],
+    [
+     0.0165,
+     3.5
+    ],
+    [
+     0.01,
+     3.56
+    ],
+    [
+     0,
+     3.56
+    ]
+   ],
+   "sides": 8,
+   "caps": false,
+   "when": {
+    "style": "war"
+   }
+  },
+  {
+   "id": "point",
+   "type": "lathe",
+   "material": "steel",
+   "profile": [
+    [
+     0.009,
+     3.54
+    ],
+    [
+     0.016,
+     3.58
+    ],
+    [
+     0,
+     3.72
+    ]
+   ],
+   "sides": 4,
+   "faceted": true,
+   "caps": false,
+   "when": {
+    "style": "war"
+   }
+  },
+  {
+   "id": "pennon",
+   "type": "plate",
+   "material": "pennon",
+   "outline": [
+    [
+     0.0,
+     3.36
+    ],
+    [
+     0.5,
+     3.28
+    ],
+    [
+     0.36,
+     3.22
+    ],
+    [
+     0.5,
+     3.14
+    ],
+    [
+     0.0,
+     3.1
+    ]
+   ],
+   "thick": 0.004,
+   "when": {
+    "style": "war"
+   },
+   "at": [
+    0.013,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "socketJ",
+   "type": "lathe",
+   "material": "steel",
+   "profile": [
+    [
+     0.017,
+     3.42
+    ],
+    [
+     0.018,
+     3.5
+    ],
+    [
+     0.03,
+     3.53
+    ],
+    [
+     0.03,
+     3.55
+    ],
+    [
+     0,
+     3.555
+    ]
+   ],
+   "sides": 10,
+   "caps": false,
+   "when": {
+    "style": "joust"
+   }
+  },
+  {
+   "id": "prongs",
+   "type": "lathe",
+   "material": "steel",
+   "profile": [
+    [
+     0.0095,
+     0
+    ],
+    [
+     0.007,
+     0.045
+    ],
+    [
+     0.0085,
+     0.05
+    ],
+    [
+     0,
+     0.056
+    ]
+   ],
+   "sides": 6,
+   "around": {
+    "n": 3,
+    "r": 0.02
+   },
+   "when": {
+    "style": "joust"
+   },
+   "at": [
+    0,
+    3.548,
+    0,
+    0,
+    0,
+    -12
+   ]
+  }
+ ],
+ "hold": {
+  "grip": [
+   0,
+   0.47,
+   0
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "face": [
+   1,
+   0,
+   0
+  ],
+  "carry": {
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "face": [
+    1,
+    0,
+    0
+   ]
+  },
+  "follow": 0,
+  "rest": "ground"
+ }
+}

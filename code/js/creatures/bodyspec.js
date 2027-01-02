@@ -578,20 +578,23 @@ export const PAT_GIRTH = .28;
 
 // ---- the overlay's pieces ----------------------------------------------------------------------------------------
 // its numbers at the definition's size (a young one's: geom.js scaleDef) -- every length, none of the directions
-const GEO = new Set(["c", "a", "b", "pts", "r", "ra", "rb", "k", "kc", "round", "at", "lowAt", "from", "to", "len", "w", "lift", "stagger", "gap", "cell", "o", "thick",
-                     "root", "edge", "innerRim", "rim", "bury"]);   // (a fin's root line and rim, its bands of rim colour; `thick` above)
+const GEO = new Set(["c", "a", "b", "r", "ra", "rb", "k", "kc", "round", "at", "lowAt", "from", "to", "len", "w", "lift", "stagger", "gap", "cell", "o", "thick",
+                     "root", "innerRim", "rim", "bury"]);   // (a fin's root line and rim, its bands of rim colour; `thick` above)
 const sclNum = (v, f) => (typeof v === "number" ? v * f : Array.isArray(v) ? v.map((x) => sclNum(x, f)) : v);
+// (a line's points: place and radius are lengths, what follows them a share -- a section's aspect, a fin rim's bluntness)
+const LENGTHS = { pts: 4, edge: 3 };
+const sclLine = (line, f, n) => line?.map((p) => (Array.isArray(p) ? p.map((x, i) => (i < n + (typeof p[0] === "string") ? sclNum(x, f) : x)) : p));
 function scaleOverlay(o, f) {
   if (f === 1) return o;
   const walk = (v) => {
     if (Array.isArray(v)) return v.map(walk);
     if (!v || typeof v !== "object") return v;
     if (v.type === "dabs") return scaleDabs(v, f);   // (a coat's marks: s, sizes and points, never an angle)
-    if (v.type === "brush" && (v.strands || v.items)) { const { strands, type, ...o } = v; return { ...walk(o), type, ...(strands ? { strands: sclNum(strands, f) } : {}) }; }   // (a bundle: its points, and the rest as each strand's)
+    if (v.type === "brush" && (v.strands || v.items)) { const { strands, type, ...o } = v; return { ...walk(o), type, ...(strands ? { strands: strands.map((l) => sclLine(l, f, LENGTHS.pts)) } : {}) }; }   // (a bundle: its points, and the rest as each strand's)
     if (v.type === "brush") return { ...v, roots: sclNum(v.roots, f), tips: sclNum(v.tips, f), r: sclNum(v.r, f), bury: sclNum(v.bury, f), lift: sclNum(v.lift, f), k: sclNum(v.k, f),
                                      ...(v.kc != null ? { kc: v.kc * f } : {}), ...(v.rows ? { rows: v.rows.map(([a, z, l]) => [a, z * f, l]) } : {}) };   // (a brush mane: its lines, radii and rows' offsets)
     const out = {};
-    for (const [k, x] of Object.entries(v)) out[k] = GEO.has(k) || (k === "fair" && typeof x === "number") ? sclNum(x, f)
+    for (const [k, x] of Object.entries(v)) out[k] = LENGTHS[k] ? sclLine(x, f, LENGTHS[k]) : GEO.has(k) || (k === "fair" && typeof x === "number") ? sclNum(x, f)
       : k === "swell" && Array.isArray(x) ? x.map((y, i) => (i < 2 ? y * f : y)) : walk(x);   // (a fin's `fair`: its radius, or { r, ... })
     return out;
   };

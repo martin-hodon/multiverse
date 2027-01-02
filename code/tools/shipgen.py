@@ -6,11 +6,12 @@ two primitives items.js gives them: `hull` (a lofted hull: sheer, keel, plan and
 cloth between corners). Edit this script for the arithmetic, then run it:
 
     python3 code/tools/shipgen.py        # writes the JSON files and the catalogue's "Items: ships" category
+    python3 code/tools/shipgen.py only argo ...      # the named ships alone
 
 A ship's frame: the stern at x = 0, the bow at +x, y up from the keel's lowest point, z across (starboard +z).
 Every vessel says its `era` and `region`. Materials are roles: planks (the hull), deck, wood (spars, rails), cloth
 (the sails), rope, metal."""
-import json, os, sys, collections
+import copy, json, math, os, sys, collections
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 ITEMS = os.path.join(ROOT, "assets", "items")
@@ -19,9 +20,10 @@ ITEMS = os.path.join(ROOT, "assets", "items")
 def write(path, doc):
     full = os.path.join(ITEMS, path + ".json")
     os.makedirs(os.path.dirname(full), exist_ok=True)
-    with open(full, "w") as f:
+    with open(full + ".new", "w") as f:
         json.dump(doc, f, indent=1, ensure_ascii=False)
         f.write("\n")
+    os.replace(full + ".new", full)   # (whoever reads meanwhile gets the old one whole)
 
 
 def comp(name, about, params, materials, parts, **extra):
@@ -1289,6 +1291,68 @@ SHIPS["atakebune"] = ship("Atakebune", "1550-1640", "Sengoku and early Edo Japan
     {"id": "banner", "type": "box", "material": "white", "size": [0.6, 2.6, 0.03], "at": [["L * 0.5 - 0.32", "D + wallH + 4.0", "B * 0.5"], ["L * 0.7 - 0.32", "D + wallH + 4.0", "B * 0.5"], ["L * 0.85 - 0.32", "D + wallH + 4.0", "B * 0.5"], ["L * 0.5 - 0.32", "D + wallH + 4.0", "-B * 0.5"], ["L * 0.7 - 0.32", "D + wallH + 4.0", "-B * 0.5"], ["L * 0.85 - 0.32", "D + wallH + 4.0", "-B * 0.5"]]},
 ])
 
+# the turtle's shell: half an arch in five planks a side, [out, up, breadth, pitch] in shares of the beam (half-breadth 0.53, rise 0.2)
+SHELL = [(0.53 * math.cos(a), 0.2 * math.sin(a)) for a in (math.pi / 2 * k / 5 for k in range(6))]
+SLATS = [(round((z0 + z1) / 2, 4), round((y0 + y1) / 2, 4), round(math.hypot(z1 - z0, y1 - y0), 4), round(math.degrees(math.atan2(y1 - y0, z0 - z1)), 2)) for (z0, y0), (z1, y1) in zip(SHELL, SHELL[1:])]
+def turtle_head(x=0, y=0, z=0, *turn):
+    """a place in the frame of the turtle ship's dragon's head, at the end of its neck"""
+    return [f"L * 0.94 + 2.0 + {x}", f"D + wallH * 1.3 + {y}", z, *turn]
+
+
+SHIPS["turtle-ship"] = ship("Turtle ship", "1592-1800", "Joseon Korea", "the geobukseon, the ram of Admiral Yi Sun-sin's fleet against the invasion of 1592: a flat-bottomed oared warship of pine, its whole deck shut in by heavy plank walls and roofed over like a turtle's back with a shell of planks set with iron spikes, so that nobody could board it; eleven guns a side, more in the bow and stern, a dragon's head at the prow that fired a gun or breathed sulphur smoke, the turtle's tail behind, ten great sculls a side, two masts that let down into the slot along the ridge. Row it into the enemy's line and fire all round. (Length and beam after the measures in Yi's collected works of 1795: about 35 m over all, 10 m broad; whether the shell was plated with iron is disputed: here it is of planks, or dark plates, by the seed)",
+    {"L": [27, 30], "B": "L * 0.31", "D": "B * 0.3", "mastH": "L * 0.42", "wallH": 2.5}, {"planks": "planks", "deck": "deck", "wood": "planks", "wall": "planks", "cloth": "matting", "shell": {"pick": ["planks-tarred", "gunmetal"]}, "dark": "#141210", "beam": "planks-tarred", "iron": "iron", "bronze": "bronze", "green": "#2f6a55", "red": "#a8382c", "white": "ivory", "gold": "gilt"}, [
+    hull("L", "B", "D", fullness=0.92, plan=[[0, 0.62], [0.1, 0.84], [0.35, 1], [0.7, 0.97], [0.9, 0.76], [1, 0.58]],
+         keel=[[0, "D * 0.62"], [0.14, 0], [0.82, 0], [1, "D * 0.66"]], sheer=[[0, "D * 1.15"], [0.25, "D"], [0.8, "D"], [1, "D * 1.15"]],
+         deck=[{"y": "D * 0.9", "from": 0.055, "to": 0.93}], rail=0.08),
+    # THE WALLS: heavy planks the length of the ship, a little outboard of the hull; a gate in each side
+    {"id": "wall side", "type": "box", "material": "wall", "size": ["L * 0.44 - 0.7", "wallH", 0.16], "at": [["L * 0.28 - 0.35", "D + wallH / 2", "B * 0.5 + 0.08"], ["L * 0.72 + 0.35", "D + wallH / 2", "B * 0.5 + 0.08"]], "mirror": "z"},
+    {"id": "over the gate", "type": "box", "material": "wall", "size": [1.4, "wallH - 1.95", 0.16], "at": ["L * 0.5", "D + wallH / 2 + 0.975", "B * 0.5 + 0.08"], "mirror": "z"},
+    {"id": "gate posts", "type": "box", "material": "beam", "size": [0.18, "wallH", 0.1], "at": [["L * 0.5 - 0.8", "D + wallH / 2", "B * 0.5 + 0.2"], ["L * 0.5 + 0.8", "D + wallH / 2", "B * 0.5 + 0.2"]], "mirror": "z"},
+    {"id": "wall end", "type": "box", "material": "wall", "size": [0.16, "wallH", "B + 0.32"], "at": [["L * 0.06", "D + wallH / 2", 0], ["L * 0.94", "D + wallH / 2", 0]]},
+    {"id": "sill", "type": "box", "material": "beam", "size": ["L * 0.44 - 0.55", 0.28, 0.2], "at": [["L * 0.28 - 0.425", "D + 0.1", "B * 0.5 + 0.14"], ["L * 0.72 + 0.425", "D + 0.1", "B * 0.5 + 0.14"]], "mirror": "z"},
+    {"id": "sill ends", "type": "box", "material": "beam", "size": [0.3, 0.28, "B + 0.5"], "at": [["L * 0.06", "D + 0.1", 0], ["L * 0.94", "D + 0.1", 0]]},
+    {"id": "posts", "type": "box", "material": "beam", "size": [0.16, "wallH", 0.06], "along": {"n": 12, "from": ["L * 0.07", "D + wallH / 2", "B * 0.5 + 0.185"], "to": ["L * 0.93", "D + wallH / 2", "B * 0.5 + 0.185"]}, "mirror": "z"},
+    {"id": "eave", "type": "box", "material": "beam", "size": ["L * 0.9", 0.22, 0.26], "at": ["L * 0.5", "D + wallH", "B * 0.5 + 0.12"], "mirror": "z"},
+    # the guns, between the posts: a dark port and the bronze muzzle run out; two in the bow, one in the stern
+    *[q for end, x0 in (("aft", 0.11), ("fore", 0.578)) for q in (
+        {"id": f"gun ports {end}", "type": "box", "material": "dark", "size": [0.42, 0.42, 0.05], "along": {"n": 5, "from": [f"L * {x0}", "D + wallH * 0.6", "B * 0.5 + 0.15"], "to": [f"L * {round(x0 + 0.313, 4)}", "D + wallH * 0.6", "B * 0.5 + 0.15"]}, "mirror": "z"},
+        {"id": f"guns {end}", "type": "lathe", "material": "bronze", "profile": [[0.1, 0], [0.1, 0.5], [0.13, 0.52], [0.13, 0.62], [0.06, 0.62], [0.05, 0.4]], "sides": 10, "along": {"n": 5, "from": [f"L * {x0}", "D + wallH * 0.6", "B * 0.5 - 0.1"], "to": [f"L * {round(x0 + 0.313, 4)}", "D + wallH * 0.6", "B * 0.5 - 0.1"]}, "at": [0, 0, 0, 0, 90, 0], "mirror": "z"})],
+    {"id": "bow ports", "type": "box", "material": "dark", "size": [0.05, 0.42, 0.42], "at": ["L * 0.94 + 0.08", "D + wallH * 0.55", "B * 0.3"], "mirror": "z"},
+    {"id": "bow guns", "type": "lathe", "material": "bronze", "profile": [[0.1, 0], [0.1, 0.5], [0.13, 0.52], [0.13, 0.62], [0.06, 0.62], [0.05, 0.4]], "sides": 10, "at": ["L * 0.94 - 0.2", "D + wallH * 0.55", "B * 0.3", 0, 0, -90], "mirror": "z"},
+    # THE SHELL: its planks along the ship, the ridge with the slot the masts let down into, the spikes; the gables
+    *[{"id": f"shell {k}", "type": "box", "material": "shell", "size": ["L * 0.9", 0.1, f"B * {w} + 0.03"], "at": ["L * 0.5", f"D + wallH + B * {y}", f"B * {z}", 0, a, 0], "mirror": "z"} for k, (z, y, w, a) in enumerate(SLATS)],
+    {"id": "ridge", "type": "box", "material": "beam", "size": ["L * 0.9 + 0.1", 0.12, 0.3], "at": ["L * 0.5", "D + wallH + B * 0.2 + 0.07", 0]},
+    *[{"id": f"spikes {k}", "type": "lathe", "material": "iron", "profile": [[0.03, 0], [0, 0.34]], "sides": 4, "along": {"n": 17 - k % 2, "from": [f"L * {0.08 + 0.02 * (k % 2)}", f"D + wallH + B * {y} + 0.04", f"B * {z}"], "to": [f"L * {0.92 - 0.02 * (k % 2)}", f"D + wallH + B * {y} + 0.04", f"B * {z}"]}, "at": [0, 0, 0, 0, a, 0], "mirror": "z"} for k, (z, y, w, a) in enumerate(SLATS)],
+    {"id": "gable", "type": "plate", "material": "wall", "thick": 0.12, "at": [["L * 0.06", "D + wallH", 0, 90, 0, 0], ["L * 0.94", "D + wallH", 0, 90, 0, 0]], "outline": [[f"B * {round(s * z, 4)}", f"B * {round(y, 4)}"] for s, pts in ((1, SHELL), (-1, SHELL[-2::-1])) for z, y in pts]},
+    # THE DRAGON'S HEAD at the prow on its thick neck, the smoke's mouth open; the demon's mask under it on the stem; the tail
+    {"id": "neck", "type": "sweep", "material": "green", "path": [["L * 0.94", "D + wallH * 0.64", 0], ["L * 0.94 + 0.9", "D + wallH * 0.72", 0], ["L * 0.94 + 1.5", "D + wallH * 1.05", 0], ["L * 0.94 + 2.0", "D + wallH * 1.3", 0]], "radii": [0.5, 0.46, 0.4, 0.38], "sides": 10},
+    {"id": "dragon skull", "type": "loft", "material": "green", "round": 0.14, "seg": 2, "stations": [[-0.5, 0.3, -0.25, 0.42], [0, 0.4, -0.12, 0.55], [0.35, 0.36, 0, 0.46], [0.75, 0.27, 0.06, 0.34], [1.15, 0.26, 0.08, 0.36], [1.25, 0.16, 0.12, 0.3]], "at": turtle_head()},
+    {"id": "dragon jaw", "type": "loft", "material": "green", "round": 0.06, "seg": 2, "stations": [[-0.2, 0.28, -0.3, -0.06], [0.4, 0.26, -0.2, -0.08], [1.0, 0.2, -0.14, -0.04], [1.1, 0.1, -0.1, -0.05]], "at": turtle_head(0, -0.02, 0, 0, 0, -10)},
+    {"id": "dragon mouth", "type": "box", "material": "red", "size": [1.15, 0.2, 0.34], "at": turtle_head(0.4, -0.04)},
+    {"id": "dragon teeth", "type": "lathe", "material": "white", "profile": [[0.045, 0], [0, -0.15]], "sides": 5, "at": [turtle_head(x, 0.09, s * 0.21) for x in (0.5, 0.7, 0.9, 1.1) for s in (-1, 1)]},
+    {"id": "dragon eyes", "type": "sphere", "material": "white", "r": 0.13, "at": [turtle_head(0.22, 0.42, s * 0.31) for s in (-1, 1)]},
+    {"id": "dragon pupils", "type": "sphere", "material": "dark", "r": 0.07, "at": [turtle_head(0.28, 0.43, s * 0.4) for s in (-1, 1)]},
+    {"id": "dragon brows", "type": "box", "material": "gold", "size": [0.42, 0.08, 0.14], "at": [turtle_head(0.2, 0.56, s * 0.33, 0, 0, 14) for s in (-1, 1)]},
+    {"id": "dragon nostrils", "type": "sphere", "material": "gold", "r": 0.1, "at": [turtle_head(1.15, 0.36, s * 0.13) for s in (-1, 1)]},
+    {"id": "dragon horns", "type": "lathe", "material": "gold", "profile": [[0.08, 0], [0.065, 0.4], [0, 0.95]], "sides": 7, "at": [turtle_head(-0.05, 0.48, s * 0.2, 0, s * 14, 52) for s in (-1, 1)]},
+    {"id": "dragon ears", "type": "lathe", "material": "green", "profile": [[0.1, 0], [0.13, 0.15], [0, 0.42]], "sides": 6, "at": [turtle_head(-0.25, 0.25, s * 0.34, 0, s * 62, 30) for s in (-1, 1)]},
+    {"id": "dragon mane", "type": "plate", "material": "red", "thick": 0.07, "outline": [[0.05, 0.5], [-0.35, 0.75], [-0.4, 0.45], [-0.85, 0.5], [-0.75, 0.15], [-1.1, 0], [-0.8, -0.2], [-0.95, -0.5], [-0.45, -0.3]], "at": turtle_head()},
+    {"id": "dragon beard", "type": "lathe", "material": "red", "profile": [[0.1, 0], [0.07, -0.25], [0, -0.55]], "sides": 7, "at": turtle_head(0.75, -0.3)},
+    {"id": "tail", "type": "sweep", "material": "green", "path": [["L * 0.06", "D + wallH * 0.7", 0], ["L * 0.06 - 0.9", "D + wallH * 0.66", 0], ["L * 0.06 - 1.7", "D + wallH * 0.85", 0], ["L * 0.06 - 2.1", "D + wallH * 1.15", 0]], "radii": [0.34, 0.26, 0.16, 0.05], "sides": 8},
+    {"id": "stem board", "type": "box", "material": "wall", "size": [0.16, "D * 0.75", "B * 0.5"], "at": ["L * 1.0 - 0.02", "D * 0.95", 0, 0, 0, -14]},
+    {"id": "mask", "type": "sphere", "material": "red", "r": 0.42, "stretch": [0.35, 1, 1], "at": ["L * 1.0 + 0.1", "D * 1.0", 0]},
+    {"id": "mask eyes", "type": "sphere", "material": "white", "r": 0.1, "at": ["L * 1.0 + 0.23", "D * 1.0 + 0.13", 0.17], "mirror": "z"},
+    {"id": "mask teeth", "type": "box", "material": "white", "size": [0.06, 0.1, 0.4], "at": ["L * 1.0 + 0.23", "D * 1.0 - 0.17", 0]},
+    # THE SCULLS through the gap under the sill, and the rig
+    {"id": "oars aft", "use": "items/components/oars", "params": {"n": 5, "from": "L * 0.14", "to": "L * 0.43", "y": "D + 0.42", "z": "B * 0.5 + 0.18", "l": "L * 0.26", "dip": 28, "reach": 0.28, "lay": 0.955}},
+    {"id": "oars fore", "use": "items/components/oars", "params": {"n": 5, "from": "L * 0.57", "to": "L * 0.86", "y": "D + 0.42", "z": "B * 0.5 + 0.18", "l": "L * 0.26", "dip": 28, "reach": 0.28, "lay": 0.955}},
+    *[{"id": f"oar ports {end}", "type": "box", "material": "dark", "size": [0.34, 0.3, 0.12], "along": {"n": 5, "from": [f"L * {a}", "D + 0.42", "B * 0.5 + 0.18"], "to": [f"L * {b}", "D + 0.42", "B * 0.5 + 0.18"]}, "mirror": "z"} for end, a, b in (("aft", 0.14, 0.43), ("fore", 0.57, 0.86))],
+    mast("L * 0.36", "D * 0.9", "mastH + wallH", r=0.24), mast("L * 0.68", "D * 0.9", "mastH * 0.9 + wallH", r=0.22),
+    {"id": "sail main", "use": "items/components/junk-sail", "params": {"w": "L * 0.27", "h": "mastH * 0.58", "battens": 7, "set": "set"}, "at": ["L * 0.36", "D * 0.9 + wallH + mastH * 0.95", 0]},
+    {"id": "sail fore", "use": "items/components/junk-sail", "params": {"w": "L * 0.23", "h": "mastH * 0.5", "battens": 6, "set": "set"}, "at": ["L * 0.68", "D * 0.9 + wallH + mastH * 0.86", 0]},
+    {"id": "rudder", "use": "items/components/rudder", "params": {"h": "D * 1.7", "w": "B * 0.17", "tiller": 0, "thick": 0.14}, "at": ["L * 0.0", "D * 1.05", 0]},
+])
+
 SHIPS["maya-canoe"] = ship("Maya trading canoe", "-500-1550", "the Maya coasts: Yucatán, Belize, Honduras", "the great dugout of the Maya sea trade that Columbus's men met off Honduras in 1502 -- 'as long as a galley and eight feet wide', two dozen paddlers, a palm-thatched shelter amidships over the cargo of cotton cloth, cacao, copper and pottery, the women and children under it; its ends rising square and flat as the Tikal graffiti and the Altun Ha bones draw them. (Its breadth sourced from Ferdinand Columbus's account, about 2.4 m; the length estimated, 14-18 m)",
     {"L": [14, 18], "B": [2.2, 2.5], "D": "B * 0.4"}, {"planks": "planks", "wood": "oak", "cloth": "thatch", "paint": "#2e5f6e", "red": "#8e3a26"}, [
     hull("L", "B", "D", fullness=0.55, stations=24, sides=6, plan=[[0, 0.35], [0.1, 0.75], [0.35, 1], [0.65, 1], [0.9, 0.75], [1, 0.35]],
@@ -1328,8 +1392,158 @@ FIT.update({
     "bezaisen":      dict(wl=0.55, hold=[0.4, 0.6], hatch=[0.45, 0.08], floor=0.15, plank=0.48, helm=0.08, bow=0.9, stern=0.16, shrouds=0),
     "atakebune":     dict(wl=0.55, hold=[0.7], hatch=None, floor=0.2, plank=0.5, helm=0.08, bow=0.96, stern=0.03, shrouds=0, deck="D + wallH + 0.21",
                           plankY="D", plankZ="B * 0.5 + 0.24", plankDeck="D * 0.92"),   # (at the gates in the shield box)
+    "turtle-ship":   dict(wl=0.5, hold=[0.3], hatch=None, floor=0.2, plank=0.5, helm=0.09, bow=0.96, stern=0.03, shrouds=0,
+                          plankY="D", plankZ="B * 0.5 + 0.2", plankDeck="D * 0.9"),   # (at the gates in the walls, as the atakebune's)
     "maya-canoe":    dict(wl=0.45, hold=[0.45, 0.55], hatch=None, floor=0.2, plank=0.5, helm=0.07, bow=0.96, stern=0.04, shrouds=0),
     "koch":          dict(wl=0.58, hold=[0.38, 0.66], hatch=[0.35, 0.08], floor=0.15, plank=0.5, helm=0.12, bow=0.9, stern=0.06, shrouds=3),
+})
+
+
+# ---- THE LAST OF SAIL, AND A RACING BOAT (2027-01-01) ----------------------------------------------------------------
+def tier(x, base, yards):
+    """a mast's square sails from the course up, each [yard's height over `base`, its breadth in L, its depth], in mastH"""
+    return [square(x, f"{base} + mastH * {y}", f"L * {w}", f"mastH * {h}", belly=f"L * {round(w * 0.09, 4)}", foot=foot) for y, w, h, foot in yards]
+
+
+def clipper_mast(x, base, k, r):
+    """a clipper's mast: lower mast and topmast, the topgallant and royal mast in one pole above; five sails on it, `k` its size"""
+    at = [[0.8, 0.36, 0.6, 0.9], [1.04, 0.31, 0.23, 1.06], [1.34, 0.29, 0.29, 1.03], [1.62, 0.225, 0.26, 1.2], [1.85, 0.17, 0.21, 1.22]]
+    return [mast(x, base, f"mastH * {k}", r=r, top="topmast", topH=0.55),
+            {"id": f"pole {x}", "type": "rod", "material": "wood", "from": [x, f"{base} + mastH * {round(1.46 * k, 4)}", 0], "to": [x, f"{base} + mastH * {round(2.02 * k, 4)}", 0], "r0": round(r * 0.34, 3), "r1": round(r * 0.18, 3)},
+            *tier(x, base, [[round(y * k, 4), round(w * k, 4), round(h * k, 4), f] for y, w, h, f in at])]
+
+
+CLIPPER_LINES = dict(fullness=0.34, tumblehome=0.05, plan=[[0, 0.42], [0.07, 0.72], [0.22, 0.95], [0.45, 1], [0.62, 0.96], [0.8, 0.66], [0.92, 0.27], [1, 0.03]], keel=[[0, "D * 0.5"], [0.05, "D * 0.12"], [0.1, 0], [0.9, 0], [0.96, "D * 0.12"], [1, "D * 0.62"]])
+SHIPS["clipper"] = ship("Clipper", "1845-1890", "Britain, North America; the China, Australia and California trades", "the clipper of the tea and wool races -- the Cutty Sark of 1869: a hull six times as long as broad, hollow and sharp at the bow, 65 m of it, black with a gold line over its coppered bottom; three tall masts with five square sails each, three headsails and the spanker, 3000 m2 of canvas and 17 knots in a good wind; white deckhouses, the boats on top of them, the wheel aft",
+    {"L": [58, 66], "B": "L * 0.17", "D": "B * 0.66", "mastH": "L * 0.315"}, {"planks": "paint-black", "wood": "pine", "trim": "gilt", "copper": "#a9684a", "white": "paint-white", "house": "paint-white", "metal": "iron", "brass": "brass", "teak": "walnut"}, [
+    hull("L", "B", "D", **CLIPPER_LINES, sheer=[[0, "D * 1.07"], [0.25, "D * 1.01"], [0.5, "D"], [0.8, "D * 1.05"], [1, "D * 1.16"]],
+         deck=[{"y": "D * 0.87", "from": 0.02, "to": 0.97}], rail=0.1, keelBeam=[0.35, 0.3],
+         houses=[house(0, 0.14, "D * 0.87", "D * 0.2", 0.9, least=[[0, 0.46], [0.5, 0.74]], windows=3, side=3), house(0.86, 0.96, "D * 0.87", "D * 0.24", 0.9)]),
+    # (the copper: a second hull of the same lines, a hair wider, up to the waterline)
+    {"id": "copper", "type": "hull", "material": "copper", "length": "L + 0.08", "beam": "B * 1.005", "depth": "D * 0.78", **CLIPPER_LINES, "sheer": [[0, "D * 0.78"], [1, "D * 0.78"]], "at": [-0.04, 0, 0]},
+    {"id": "gold line", "type": "box", "material": "trim", "size": ["L * 0.94", 0.1, 0.04], "at": ["L * 0.5", "D * 0.93", "B * 0.49"], "mirror": "z"},
+    {"id": "figurehead", "use": "items/components/figurehead", "params": {"style": "scroll", "s": "D * 0.2"}, "at": ["L * 0.995", "D * 0.94", 0]},
+    {"id": "rudder", "use": "items/components/rudder", "params": {"h": "D * 0.9", "w": "B * 0.1", "tiller": 0}, "at": [0, "D * 0.9", 0]},
+    # (on deck: the crew's house and the after house, white, two boats on the first, the galley's pipe; the wheel in its stand)
+    {"id": "fore house", "use": "items/components/cabin", "params": {"w": "B * 0.42", "d": "L * 0.12", "h": 2.1, "windows": 4}, "materials": {"wood": "house", "roofm": "teak"}, "at": ["L * 0.625", "D * 0.87", 0]},
+    {"id": "after house", "use": "items/components/cabin", "params": {"w": "B * 0.36", "d": "L * 0.07", "h": 2.1, "windows": 2}, "materials": {"wood": "house", "roofm": "teak"}, "at": ["L * 0.385", "D * 0.87", 0]},
+    {"id": "boat", "type": "loft", "material": "white", "stations": [[-3.4, 0.06, 0.1, 0.5], [-2.2, 0.75, 0, 0.72, 0.3], [0, 0.95, 0, 0.8, 0.35], [2.2, 0.75, 0, 0.72, 0.3], [3.4, 0.06, 0.1, 0.5]], "round": [0.03, 0.3], "seg": 3, "at": ["L * 0.685", "D * 0.87 + 2.34", "B * 0.105"], "mirror": "z"},
+    {"id": "boat chocks", "type": "box", "material": "wood", "size": [0.16, 0.2, "B * 0.4"], "at": [["L * 0.685 - 1.8", "D * 0.87 + 2.28", 0], ["L * 0.685 + 1.8", "D * 0.87 + 2.28", 0]]},
+    {"id": "galley pipe", "type": "rod", "material": "metal", "from": ["L * 0.64", "D * 0.87 + 2.1", "B * 0.1"], "to": ["L * 0.64", "D * 0.87 + 3.3", "B * 0.1"], "r": 0.1},
+    {"id": "wheel box", "type": "box", "material": "teak", "size": [0.9, 0.9, 0.6], "at": ["L * 0.168", "D * 0.87 + 0.45", 0]},
+    {"id": "wheel rim", "type": "ring", "material": "teak", "r": 0.62, "tube": 0.035, "at": ["L * 0.168 + 0.56", "D * 0.87 + 0.95", 0, 90, 0, 0]},
+    {"id": "wheel spoke", "type": "rod", "material": "teak", "from": [0, -0.82, 0], "to": [0, 0.82, 0], "r": 0.022, "at": [["L * 0.168 + 0.56", "D * 0.87 + 0.95", 0, 0, a, 0] for a in (0, 45, 90, 135)]},
+    {"id": "wheel shaft", "type": "rod", "material": "brass", "from": ["L * 0.168 + 0.3", "D * 0.87 + 0.95", 0], "to": ["L * 0.168 + 0.64", "D * 0.87 + 0.95", 0], "r": 0.07},
+    {"id": "wheel post", "type": "box", "material": "teak", "size": [0.12, 1.0, 0.2], "at": ["L * 0.168 + 0.4", "D * 0.87 + 0.5", 0]},
+    {"id": "capstan", "type": "lathe", "material": "metal", "profile": [[0.42, 0], [0.3, 0.15], [0.24, 0.6], [0.4, 0.8], [0.4, 0.95], [0, 1.0]], "at": ["L * 0.8", "D * 0.87", 0], "sides": 14},
+    # (the rig: fore, main and mizzen)
+    *clipper_mast("L * 0.76", "D * 0.87", 0.96, 0.36), *clipper_mast("L * 0.5", "D * 0.87", 1, 0.38), *clipper_mast("L * 0.235", "D * 0.87", 0.84, 0.3),
+    {"id": "spanker gaff", "type": "rod", "material": "wood", "from": ["L * 0.2335", "D * 0.87 + mastH * 0.66", 0], "to": ["L * 0.075", "D * 0.87 + mastH * 0.86", 0], "r": 0.1},
+    {"id": "spanker boom", "type": "rod", "material": "wood", "from": ["L * 0.2335", "D * 0.87 + mastH * 0.2", 0], "to": ["-L * 0.01", "D * 0.87 + mastH * 0.25", 0], "r": 0.12},
+    {"id": "spanker", "type": "sail", "material": "cloth", "belly": "L * 0.015", "at": ["L * 0.23", "D * 0.87 + mastH * 0.65", 0], "corners": [[0, 0], ["-L * 0.15", "mastH * 0.2"], ["-L * 0.225", "-mastH * 0.39"], [0, "-mastH * 0.44"]]},
+    {"id": "bowsprit", "use": "items/components/bowsprit", "params": {"l": "L * 0.27", "r": 0.3, "steeve": 17}, "at": ["L * 0.96", "D * 1.12", 0]},
+    headsail(["L * 0.76", "D * 0.87 + mastH * 1.55"], on_bowsprit(1.2, 0.96, "D * 1.12", 17)[:2], "L * 0.13", sid="flying jib"),
+    headsail(["L * 0.76", "D * 0.87 + mastH * 1.3"], on_bowsprit(1.12, 0.96, "D * 1.12", 17)[:2], "L * 0.12", sid="jib"),
+    headsail(["L * 0.76", "D * 0.87 + mastH * 0.95"], on_bowsprit(1.03, 0.96, "D * 1.12", 17)[:2], "L * 0.1", sid="fore staysail"),
+    stay(["L * 0.76", "D * 0.87 + mastH * 1.9", 0], on_bowsprit(1.215, 0.96, "D * 1.12", 17)), stay(["L * 0.5", "D * 0.87 + mastH * 1.5", 0], ["L * 0.76", "D * 0.87 + mastH * 0.9", 0]), stay(["L * 0.5", "D * 0.87 + mastH * 0.95", 0], ["L * 0.755", "D * 0.9", 0]),
+    stay(["L * 0.235", "D * 0.87 + mastH * 1.25", 0], ["L * 0.5", "D * 0.87 + mastH * 0.9", 0]), stay(["L * 0.235", "D * 0.87 + mastH * 0.8", 0], ["L * 0.495", "D * 0.9", 0]),
+    {"id": "anchor", "use": "items/components/anchor", "params": {"h": "D * 0.42"}, "at": ["L * 0.9", "D * 1.02", "B * 0.4"], "mirror": "z"},
+])
+
+SHIPS["dragon-boat"] = ship("Dragon boat", "600-2030", "South China, South-East Asia", "the boat of the fifth month's races: 12.5 m long and hardly more than a metre wide, ten thwarts for twenty paddlers side by side, the drum and its beater's seat at the bow, the steerer standing at the stern with a long oar; a carved and painted dragon's head with horns and beard set on the stem, its tail on the stern, its scales along the sides",
+    {"L": [11.8, 12.8], "B": "L * 0.093", "D": "B * 0.46"}, {"planks": {"pick": ["paint-red", "paint-green", "paint-yellow", "paint-blue"]}, "wood": "pine", "head": {"pick": ["paint-red", "paint-green", "paint-yellow"]}, "horn": "gilt", "white": "paint-white", "black": "paint-black", "scale": "gilt", "beard": "paint-red", "skin": "leather", "drum": "paint-red"}, [
+    hull("L", "B", "D", fullness=0.6, stations=30, sides=6, plan=[[0, 0.2], [0.08, 0.6], [0.25, 0.94], [0.5, 1], [0.75, 0.94], [0.92, 0.6], [1, 0.2]],
+         keel=[[0, "D * 0.75"], [0.08, "D * 0.25"], [0.2, 0], [0.8, 0], [0.92, "D * 0.25"], [1, "D * 0.75"]], sheer=[[0, "D * 1.45"], [0.1, "D * 1.12"], [0.5, "D"], [0.9, "D * 1.12"], [1, "D * 1.45"]],
+         rail=0.03, thwarts={"n": 10, "y": "D * 0.72", "w": 0.2, "from": 0.17, "to": 0.79}),
+    {"id": "scales", "type": "box", "material": "scale", "size": ["L * 0.84", 0.05, 0.012], "at": ["L * 0.5", "D * 0.86", "B * 0.49"], "mirror": "z"},
+    {"id": "scales low", "type": "box", "material": "white", "size": ["L * 0.8", 0.03, 0.012], "at": ["L * 0.5", "D * 0.74", "B * 0.48"], "mirror": "z"},
+    # (the head: neck, skull and snout, the jaw open, horns, eyes, teeth, beard, a mane down the neck)
+    {"id": "neck", "type": "sweep", "material": "head", "path": [["L - 0.35", "D * 1.1", 0], ["L", "D * 1.5", 0], ["L + 0.2", "D * 1.5 + 0.32", 0], ["L + 0.3", "D * 1.5 + 0.55", 0]], "radii": [0.09, 0.13, 0.13, 0.15], "sides": 12},
+    {"id": "skull", "type": "loft", "material": "head", "stations": [[-0.16, 0.1, -0.08, 0.14], [0.05, 0.17, -0.1, 0.2], [0.26, 0.13, 0.0, 0.16], [0.5, 0.12, 0.04, 0.17], [0.6, 0.09, 0.07, 0.19]], "round": 0.06, "seg": 3, "at": ["L + 0.3", "D * 1.5 + 0.62", 0]},
+    {"id": "jaw", "type": "loft", "material": "head", "stations": [[0, 0.11, -0.07, 0.0], [0.3, 0.09, -0.06, 0.0], [0.44, 0.05, -0.04, 0.0]], "round": 0.02, "seg": 2, "at": ["L + 0.34", "D * 1.5 + 0.58", 0, 0, 0, -14]},
+    {"id": "tongue", "type": "box", "material": "beard", "size": [0.3, 0.015, 0.08], "at": ["L + 0.55", "D * 1.5 + 0.57", 0, 0, 0, -6]},
+    {"id": "fang", "type": "rod", "material": "white", "from": ["L + 0.84", "D * 1.5 + 0.69", 0.07], "to": ["L + 0.86", "D * 1.5 + 0.6", 0.07], "r0": 0.016, "r1": 0.003, "mirror": "z"},
+    {"id": "teeth", "type": "box", "material": "white", "size": [0.03, 0.045, 0.015], "along": {"n": 5, "from": ["L + 0.57", "D * 1.5 + 0.645", 0.1], "to": ["L + 0.78", "D * 1.5 + 0.66", 0.09]}, "mirror": "z"},
+    {"id": "eye", "type": "sphere", "material": "white", "r": 0.05, "at": ["L + 0.44", "D * 1.5 + 0.79", 0.12], "mirror": "z"}, {"id": "pupil", "type": "sphere", "material": "black", "r": 0.024, "at": ["L + 0.47", "D * 1.5 + 0.795", 0.155], "mirror": "z"},
+    {"id": "nostril", "type": "sphere", "material": "horn", "r": 0.035, "at": ["L + 0.87", "D * 1.5 + 0.81", 0.05], "mirror": "z"},
+    {"id": "horn", "type": "sweep", "material": "horn", "path": [["L + 0.27", "D * 1.5 + 0.78", 0.09], ["L + 0.14", "D * 1.5 + 0.95", 0.15], ["L - 0.04", "D * 1.5 + 1.02", 0.17], ["L - 0.13", "D * 1.5 + 1.1", 0.14]], "radii": [0.035, 0.028, 0.018, 0.006], "sides": 8, "mirror": "z"},
+    {"id": "beard", "type": "sweep", "material": "beard", "path": [["L + 0.62", "D * 1.5 + 0.49", 0.03], ["L + 0.64", "D * 1.5 + 0.34", 0.04], ["L + 0.56", "D * 1.5 + 0.2", 0.03]], "radii": [0.035, 0.025, 0.005], "sides": 7, "mirror": "z"},
+    {"id": "whisker", "type": "sweep", "material": "horn", "path": [["L + 0.84", "D * 1.5 + 0.74", 0.08], ["L + 0.98", "D * 1.5 + 0.7", 0.2], ["L + 0.94", "D * 1.5 + 0.56", 0.3]], "r": 0.008, "sides": 5, "mirror": "z"},
+    {"id": "mane", "type": "plate", "material": "beard", "thick": 0.03, "outline": [["L - 0.3", "D * 1.1 + 0.07"], ["L - 0.32", "D * 1.1 + 0.3"], ["L - 0.14", "D * 1.5 + 0.18"], ["L - 0.16", "D * 1.5 + 0.42"], ["L + 0.03", "D * 1.5 + 0.38"], ["L - 0.0", "D * 1.5 + 0.66"], ["L + 0.16", "D * 1.5 + 0.62"], ["L + 0.2", "D * 1.5 + 0.4"], ["L + 0.05", "D * 1.5 + 0.1"], ["L - 0.1", "D * 1.35"]]},
+    {"id": "tail", "type": "sweep", "material": "head", "path": [[0.25, "D * 1.12", 0], [-0.05, "D * 1.5", 0], [-0.25, "D * 1.5 + 0.4", 0], [-0.1, "D * 1.5 + 0.75", 0], [-0.25, "D * 1.5 + 1.0", 0]], "radii": [0.08, 0.09, 0.065, 0.045, 0.012], "sides": 10},
+    {"id": "tail fin", "type": "plate", "material": "beard", "thick": 0.025, "outline": [[-0.16, "D * 1.5 + 0.55"], [-0.42, "D * 1.5 + 0.72"], [-0.3, "D * 1.5 + 0.8"], [-0.46, "D * 1.5 + 1.02"], [-0.27, "D * 1.5 + 0.98"], [-0.24, "D * 1.5 + 1.16"], [-0.12, "D * 1.5 + 0.92"], [-0.08, "D * 1.5 + 0.72"]]},
+    # (the drum on its stand and the beater's seat; the paddles laid by the thwarts; the steering oar on its pin)
+    {"id": "drum stand", "type": "box", "material": "wood", "size": [0.3, 0.06, "B * 0.72"], "at": ["L * 0.86", "D * 0.72", 0]},
+    {"id": "drum", "type": "lathe", "material": "drum", "profile": [[0.19, 0], [0.235, 0.12], [0.235, 0.26], [0.19, 0.38]], "at": ["L * 0.86", "D * 0.72 + 0.03", 0], "sides": 20, "caps": False},
+    {"id": "drum skin", "type": "lathe", "material": "skin", "profile": [[0.195, -0.03], [0.195, 0.005], [0, 0.01]], "at": ["L * 0.86", "D * 0.72 + 0.41", 0], "sides": 20},
+    {"id": "drummer's seat", "type": "box", "material": "wood", "size": [0.26, 0.04, 0.4], "at": ["L * 0.91", "D * 1.12 + 0.12", 0]}, {"id": "seat leg", "type": "box", "material": "wood", "size": [0.2, "D * 0.9 + 0.1", 0.04], "at": ["L * 0.91", "D * 0.67 + 0.05", 0.12], "mirror": "z"},
+    {"id": "paddle", "use": "items/components/oar", "params": {"l": 1.15, "r": 0.015, "bladeL": 0.45, "bladeW": 0.18, "bladeT": 0.015}, "along": {"n": 10, "from": ["L * 0.15", "D * 0.72 + 0.03", "B * 0.24"], "to": ["L * 0.7", "D * 0.72 + 0.03", "B * 0.24"]}, "mirror": "z"},
+    {"id": "oar pin", "type": "box", "material": "wood", "size": [0.08, 0.14, 0.05], "at": ["L * 0.06", "D * 1.22 + 0.05", "B * 0.21"]},
+    {"id": "steering oar", "use": "items/components/oar", "params": {"l": 3.0, "r": 0.025, "bladeL": 0.8, "bladeW": 0.2}, "at": ["L * 0.06 + 1.3", "D * 1.22 + 0.68", "B * 0.21 + 0.06", 180, 0, -25]},
+])
+
+FIT.update({
+    "clipper":       dict(wl=0.78, hold=[0.34, 0.57], hatch=[0.26, 0.05], floor=0.1, plank=0.47, helm=0.185, bow=0.89, stern=0.05, shrouds=6),
+    "dragon-boat":   dict(wl=0.5, hold=[0.5], hatch=None, floor=0.12, plank=0.5, helm=0.08, bow=0.94, stern=0.06, shrouds=0),
+})
+
+# ---- SHIPS OF THE STORIES, AND THE MANILA GALLEON (2027-01-01) --------------------------------------------------------
+SHIPS["argo"] = ship("Argo", "-1300--300", "Greece, the Black Sea", "the ARGO, the ship of Jason and the fifty heroes who rowed for the Golden Fleece: a penteconter, one bank of twenty-five oars a side, long, narrow and open, pine black with pitch below a red wale; the stern curling up and over, Athena's speaking beam of Dodona's oak carved as a woman's head at the stem, painted eyes, shields along the rail, one broad sail",
+    {"L": [28, 31], "B": "L * 0.145", "D": "B * 0.44", "mastH": "L * 0.32"}, {"planks": "planks-tarred", "wood": "pine", "wale": "#8e2f24", "face": "oak", "white": "paint-white"}, [
+    hull("L", "B", "D", fullness=0.32, plan=[[0, 0.02], [0.12, 0.55], [0.4, 1], [0.7, 0.95], [0.92, 0.4], [1, 0.02]],
+         keel=[[0, "D * 0.5"], [0.1, 0], [0.92, 0], [1, "D * 0.35"]], sheer=[[0, "D * 2.2"], [0.06, "D * 1.4"], [0.15, "D * 1.08"], [0.5, "D"], [0.88, "D * 1.1"], [1, "D * 1.75"]],
+         deck=[{"y": "D * 0.62", "from": 0.08, "to": 0.92}], rail=0.07, keelBeam=[0.2, 0.26], thwarts={"n": 13, "y": "D * 0.82", "w": 0.22, "from": 0.2, "to": 0.8}),
+    {"id": "oars", "use": "items/components/oars", "params": {"n": 25, "from": "L * 0.17", "to": "L * 0.83", "y": "D * 1.0", "z": "B * 0.5", "l": "L * 0.13", "dip": 17, "reach": 0.28}},
+    {"id": "shields", "use": "items/components/shield-row", "params": {"n": 14, "from": "L * 0.24", "to": "L * 0.78", "y": "D * 1.12", "z": "B * 0.5"}},
+    {"id": "stern curl", "type": "sweep", "material": "wale", "path": [["L * 0.004", "D * 2.1", 0], ["-L * 0.018", "D * 2.9", 0], ["L * 0.01", "D * 3.6", 0], ["L * 0.055", "D * 3.7", 0], ["L * 0.07", "D * 3.3", 0]], "radii": [0.13, 0.12, 0.1, 0.08, 0.04], "seg": 4},
+    # (the speaking beam: a woman's head and shoulders on the stem's top, looking ahead)
+    {"id": "beam", "type": "sweep", "material": "face", "path": [["L * 0.985", "D * 1.45", 0], ["L * 1.002", "D * 1.8", 0], ["L * 1.006", "D * 1.75 + 0.45", 0]], "radii": [0.16, 0.19, 0.1], "seg": 3},
+    {"id": "beam head", "type": "sphere", "material": "face", "r": 0.17, "stretch": [0.95, 1.25, 0.85], "at": ["L * 1.01", "D * 1.75 + 0.6", 0]}, {"id": "beam nose", "type": "box", "material": "face", "size": [0.07, 0.1, 0.045], "at": ["L * 1.01 + 0.17", "D * 1.75 + 0.59", 0]},
+    {"id": "beam hair", "type": "sphere", "material": "wood", "r": 0.19, "stretch": [0.9, 1.25, 1.0], "at": ["L * 1.01 - 0.06", "D * 1.75 + 0.63", 0]}, {"id": "beam eye", "type": "sphere", "material": "white", "r": 0.026, "at": ["L * 1.01 + 0.135", "D * 1.75 + 0.64", 0.06], "mirror": "z"},
+    mast("L * 0.5", "D * 0.62", "mastH", r=0.14),
+    square("L * 0.5", "D * 0.62 + mastH * 0.93", "L * 0.3", "mastH * 0.6", belly="L * 0.035"),
+    {"id": "steering", "use": "items/components/steering-oar", "params": {"l": "D * 2.4", "bladeW": 0.4}, "at": ["L * 0.09", "D * 1.3", "B * 0.42", 0, 0, -35], "mirror": "z"},
+    {"id": "eye white", "type": "lathe", "material": "white", "at": ["L * 0.9", "D * 0.95", "B * 0.44"], "profile": [[0, 0], [0.26, 0], [0.26, 0.04]], "sides": 14, "mirror": "z", "double": True},
+    stay(["L * 0.5", "D * 0.62 + mastH", 0], ["L * 0.97", "D * 1.55", 0]), stay(["L * 0.5", "D * 0.62 + mastH", 0], ["L * 0.05", "D * 1.45", 0]),
+])
+
+SHIPS["noahs-ark"] = ship("Noah's Ark", "-3000-2030", "the story of the Flood: Mesopotamia, Ararat; rebuilt in America and the Netherlands", "NOAH'S ARK after Genesis 6: three hundred cubits long, fifty wide and thirty high (about 137 by 23 by 14 m), built of gopher wood and pitched within and without, three decks high, the door set in the side with its ramp let down for the pairs, a window running below the roof; no mast, no oar and no rudder, for it only had to float. The pitched house on the deck is the painters'",
+    {"L": 137, "B": "L * 0.168", "D": "B * 0.6"}, {"planks": "planks-tarred", "house": "planks-pine", "roof": "planks-grey", "dark": "#1b1713"}, [
+    hull("L", "B", "D", fullness=0.8, plan=[[0, 0.3], [0.06, 0.72], [0.2, 1], [0.8, 1], [0.94, 0.68], [1, 0.1]], keel=[[0, "D * 0.35"], [0.08, 0], [0.9, 0], [1, "D * 0.5"]], sheer=[[0, "D * 1.16"], [0.15, "D * 1.02"], [0.5, "D"], [0.85, "D * 1.04"], [1, "D * 1.3"]],
+         deck=[{"y": "D * 0.9", "from": 0.02, "to": 0.98}], rail=0.2, keelBeam=[0.8, 0.7]),
+    {"id": "wale", "type": "box", "material": "house", "size": ["L * 0.56", 0.5, 0.3], "along": {"n": 3, "from": ["L * 0.5", "D * 0.52", "B * 0.5"], "to": ["L * 0.5", "D * 0.9", "B * 0.5"]}, "mirror": "z"},
+    # (the house: its long wall, the window under the eaves all round, the roof)
+    {"id": "house", "type": "box", "material": "house", "size": ["L * 0.62", 4.2, "B * 0.62"], "at": ["L * 0.49", "D * 0.9 + 2.1", 0]},
+    {"id": "window", "type": "box", "material": "dark", "size": [1.3, 0.9, "B * 0.62 + 0.06"], "along": {"n": 22, "from": ["L * 0.2", "D * 0.9 + 3.3", 0], "to": ["L * 0.78", "D * 0.9 + 3.3", 0]}},
+    {"id": "roof", "type": "loft", "material": "roof", "round": 0.02, "seg": 1, "stations": [["L * 0.165", "B * 0.36", "D * 0.9 + 4.0", "D * 0.9 + 7.4", 0.3], ["L * 0.815", "B * 0.36", "D * 0.9 + 4.0", "D * 0.9 + 7.4", 0.3]]},
+    {"id": "ridge", "type": "box", "material": "house", "size": ["L * 0.66", 0.5, 0.7], "at": ["L * 0.49", "D * 0.9 + 7.45", 0]},
+    {"id": "gable door", "type": "box", "material": "dark", "size": [0.1, 2.6, 2.0], "at": [["L * 0.18 - 0.02", "D * 0.9 + 1.3", 0], ["L * 0.8 + 0.02", "D * 0.9 + 1.3", 0]]},
+    # (the door in the side and the ramp down from it to the ground, cleated for the hooves)
+    {"id": "door", "type": "box", "material": "dark", "size": [6, 5.4, 0.5], "at": ["L * 0.56", "D * 0.28 + 2.7", "B * 0.5 - 0.1"]}, {"id": "door frame", "type": "box", "material": "house", "size": [0.5, 5.9, 0.7], "at": [["L * 0.56 - 3.2", "D * 0.28 + 2.75", "B * 0.5"], ["L * 0.56 + 3.2", "D * 0.28 + 2.75", "B * 0.5"]]},
+    {"id": "door lintel", "type": "box", "material": "house", "size": [6.9, 0.5, 0.7], "at": ["L * 0.56", "D * 0.28 + 5.7", "B * 0.5"]},
+    {"id": "ramp", "type": "sweep", "material": "house", "path": [["L * 0.56", "D * 0.28", "B * 0.5 - 0.3"], ["L * 0.56", 0.15, "B * 0.5 + 13"]], "section": [5.6, 0.3], "up": [0, 1, 0], "seg": 1}, {"id": "ramp cleat", "type": "box", "material": "roof", "size": [5.4, 0.12, 0.2], "along": {"n": 14, "from": ["L * 0.56", "D * 0.28 * 0.93 + 0.17", "B * 0.5 + 0.6"], "to": ["L * 0.56", "D * 0.28 * 0.04 + 0.3", "B * 0.5 + 12.2"]}},
+    # (the cradle of logs that holds it upright until the water comes)
+    {"id": "shore", "type": "rod", "material": "house", "from": [0, 0, "B * 0.5 + 3"], "to": [0, "D * 0.6", "B * 0.46"], "r": 0.3, "at": [["L * 0.25", 0, 0], ["L * 0.38", 0, 0], ["L * 0.68", 0, 0], ["L * 0.78", 0, 0]], "mirror": "z"},
+    {"id": "block", "type": "box", "material": "house", "size": [0.9, 0.5, "B * 0.9"], "along": {"n": 8, "from": ["L * 0.18", 0.02, 0], "to": ["L * 0.82", 0.02, 0]}},
+], markers=[{"role": "waterline", "at": ["L * 0.5", "D * 0.5", 0], "data": {"draught": "D * 0.5"}}])
+
+SHIPS["manila-galleon"] = copy.deepcopy(SHIPS["galleon"])
+SHIPS["manila-galleon"].update(name="Manila galleon", era="1565-1815", region="the Philippines, Mexico, Spain", _about="the MANILA GALLEON, the yearly ship between Manila and Acapulco that joined Asia to America for two hundred and fifty years: built at Cavite of Philippine hardwoods, broader and deeper than the Atlantic galleons and far more heavily laden -- bales of silk, chests of porcelain and jars lashed on deck above the full hold, silver coming back; the cross of Burgundy at the stern, the lower gun ports half empty to make room for cargo")
+SHIPS["manila-galleon"]["params"].update(L=[46, 54], B="L * 0.29")
+SHIPS["manila-galleon"]["materials"].update(burgundy="#a82a22", bale="canvas", chest="oak", lashing="hemp", white="paint-white")
+next(p for p in SHIPS["manila-galleon"]["parts"] if p["id"] == "guns lower")["params"]["n"] = 6
+SHIPS["manila-galleon"]["parts"] += [
+    {"id": "bales", "use": "items/tools/bale", "at": [[f"L * {x}", "D * 0.85", f"B * {z}", a, 0, 0] for x, z, a in ((0.44, 0.2, 5), (0.465, 0.24, 90), (0.52, -0.22, 0), (0.545, -0.2, 84), (0.72, 0.2, 10), (0.745, 0.17, 90), (0.73, -0.2, 0))]},
+    {"id": "jars", "use": "items/tools/storage-jar", "at": [[f"L * {x}", "D * 0.85", f"B * {z}"] for x, z in ((0.5, 0.24), (0.515, 0.27), (0.53, 0.235), (0.44, -0.24), (0.455, -0.28))]},
+    {"id": "china chest", "type": "box", "material": "chest", "size": [1.1, 0.7, 0.7], "round": 0.02, "at": [["L * 0.7", "D * 0.85 + 0.35", "-B * 0.17"], ["L * 0.755", "D * 0.85 + 0.35", "-B * 0.16", 12, 0, 0]]}, {"id": "chest lashing", "type": "box", "material": "lashing", "size": [0.05, 0.73, 0.73], "at": [["L * 0.7 - 0.3", "D * 0.85 + 0.36", "-B * 0.17"], ["L * 0.7 + 0.3", "D * 0.85 + 0.36", "-B * 0.17"]]},
+    {"id": "ensign staff", "type": "rod", "material": "wood", "from": ["L * 0.004", "D * 1.63", "B * 0.1"], "to": ["-L * 0.015", "D * 1.63 + 5.2", "B * 0.1"], "r": 0.06},
+    {"id": "ensign", "type": "box", "material": "white", "size": [2.9, 1.9, 0.02], "at": ["-L * 0.014 - 1.42", "D * 1.63 + 4.1", "B * 0.1"]},
+    {"id": "ensign saltire", "type": "box", "material": "burgundy", "size": [3.1, 0.2, 0.034], "at": [["-L * 0.014 - 1.42", "D * 1.63 + 4.1", "B * 0.1", 0, 0, 30], ["-L * 0.014 - 1.42", "D * 1.63 + 4.1", "B * 0.1", 0, 0, -30]]},
+]
+
+FIT.update({
+    "argo":           dict(wl=0.55, hold=[0.34], hatch=None, floor=0.62, plank=0.5, helm=0.12, bow=0.92, stern=0.07, shrouds=2),
+    "manila-galleon": dict(FIT["galleon"], wl=0.64),
 })
 
 # ---- MATERIALS the ships add to the library -----------------------------------------------------------------------
@@ -1391,6 +1605,7 @@ WORLD_SHIPS = {
     "ship-of-the-line": ("war",      "sail",        [550, 750],   300),
     "frigate":          ("war",      "sail",        [220, 300],   150),
     "east-indiaman":    ("merchant", "sail",        [100, 150],   800),
+    "clipper":          ("merchant", "sail",        [28, 40],     900),
     "punt-ship":        ("merchant", "sail+oar",    [30, 40],     40),
     "gaulos":           ("merchant", "sail",        [6, 15],      150),
     "dromon":           ("war",      "sail+oar",    [150, 230],   15),
@@ -1399,8 +1614,11 @@ WORLD_SHIPS = {
     "treasure-ship":    ("merchant", "sail",        [300, 600],   1500),
     "bezaisen":         ("merchant", "sail",        [12, 18],     150),
     "atakebune":        ("war",      "sail+oar",    [100, 200],   20),
+    "turtle-ship":      ("war",      "sail+oar",    [120, 160],   15),
     "maya-canoe":       ("merchant", "paddle",      [20, 30],     3),
     "koch":             ("merchant", "sail",        [10, 15],     30),
+    "argo":             ("war",      "sail+oar",    [50, 54],     5),
+    "manila-galleon":   ("merchant", "sail",        [150, 400],   1000),
     # (propgen.py's two, not fitted here: their origin is the waterline's centre, their markers `hold` and `plank`)
     "barge":            ("merchant", "pole",        [2, 4],       30),
     "fisher-boat":      ("small",    "oar",         [1, 3],       0.5),
@@ -1426,7 +1644,7 @@ CULTURE_SHIPS = {   # merchant / war / small, [ship, weight]
     "ottoman":    ([["galleon", 1], ["xebec", 1], ["dhow", 1]], [["kadirga", 2], ["galley", 1]], [["felucca", 1], ["skiff", 1]]),
     "islamic":    ([["dhow", 1]], [["galley", 1], ["dhow", 1]], [["felucca", 1], ["fishing-boat", 1]]),
     "russian":    ([["koch", 1]], [["longship", 1]], [["dugout", 1], ["skiff", 1]]),
-    "industrial": ([["coastal-steamer", 3], ["east-indiaman", 1], ["fluyt", 1], ["sternwheeler", 1]], [["ship-of-the-line", 1], ["frigate", 2]], [["fishing-boat", 2], ["skiff", 1]]),
+    "industrial": ([["coastal-steamer", 3], ["clipper", 1], ["east-indiaman", 1], ["fluyt", 1], ["sternwheeler", 1]], [["ship-of-the-line", 1], ["frigate", 2]], [["fishing-boat", 2], ["skiff", 1]]),
     "modern":     ([["trawler", 3], ["coastal-steamer", 1]], [], [["fishing-boat", 1], ["skiff", 1]]),
     "default":    ([["cog", 1], ["fluyt", 1]], [["frigate", 1]], [["fishing-boat", 2], ["skiff", 1]]),
 }
@@ -1525,7 +1743,6 @@ def world_ships():
 #   * a long box along the side (a wale, a band, a rubbing strake): a sweep through the side at its height, bow to stern
 #   * a gun row, a shield row: split into runs, each at the side's breadth there (a run where it changes < 3 cm)
 #   * an eye, a lantern bracket, an anchor (by its ring, a hand off the side), a steering oar (pivot at the gunwale)
-import math
 
 FNS = {"min": min, "max": max, "abs": abs, "round": round, "sqrt": math.sqrt, "atan2": math.atan2, "sin": math.sin, "cos": math.cos, "floor": math.floor, "ceil": math.ceil}
 
@@ -1724,6 +1941,21 @@ def hug(name, sh):
     sh["parts"] = out
 
 
+def only(names):
+    """the named ships alone, and their lines in world/ships.json"""
+    wpath = os.path.join(ROOT, "assets", "world", "ships.json")
+    for k in names:
+        hug(k, SHIPS[k])
+        fit_out(k, SHIPS[k])
+        write("ships/" + k, SHIPS[k])
+    lines = {k: v for k, v in world_ships()["ships"].items() if k in names}
+    world = json.load(open(wpath))
+    world["ships"].update(lines)
+    with open(wpath + ".new", "w") as f:
+        json.dump(world, f, indent=1, ensure_ascii=False)
+    os.replace(wpath + ".new", wpath)
+
+
 def main():
     for k, v in COMPONENTS.items():
         write("components/" + k, v)
@@ -1732,7 +1964,12 @@ def main():
         fit_out(k, v)
         write("ships/" + k, v)
     wpath = os.path.join(ROOT, "assets", "world", "ships.json")
-    json.dump(world_ships(), open(wpath, "w"), indent=1, ensure_ascii=False)
+    # (2027-01-01: the list is added to by hand too -- giants, roads, whole cultures: what the file holds stays, this script's ships brought up to date in it)
+    new, old = world_ships(), json.load(open(wpath)) if os.path.exists(wpath) else {}
+    kept = {**new, **old, "ships": {**old.get("ships", {}), **new["ships"]}, "cultures": {**new["cultures"], **old.get("cultures", {})}}
+    with open(wpath + ".new", "w") as f:
+        json.dump(kept, f, indent=1, ensure_ascii=False)
+    os.replace(wpath + ".new", wpath)
     # the materials, added to the library where the library has none of that name
     mpath = os.path.join(ITEMS, "materials.json")
     lib = json.load(open(mpath))
@@ -1763,4 +2000,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    only(sys.argv[2:]) if sys.argv[1:2] == ["only"] else main()

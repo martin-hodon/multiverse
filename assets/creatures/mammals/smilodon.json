@@ -152,5 +152,101 @@
 "color":"#6a4a16"
 },
 "shade":{"back":0.86,"belly":1.14,"on":"@body"}
+},
+ "variants":{
+"homotherium":{
+"own":true,
+"_about":"Homotherium latidens and serum, Pliocene to Ice Age (4 Ma-12 000 years ago) of Europe, Asia, Africa and the Americas: 1.9 m, 1.1 m at the shoulder, the scimitar cat -- long forelegs and a back sloping down to short hind ones, a runner in the open that took young mammoths; flat saw-edged sabres barely longer than the lip. A cub came whole out of the Siberian ice, its coat dark and plain.",
+"scale":0.97,
+"build":[
+{
+"each":"on x y at by",
+"rows":[
+["^(legF|footF)",null,null,[0.46,0,0],[1,1.18,0.88]],
+["^(head|ear.|neck)/",[[0,0.03]],[[0,0.1]]],
+["^body/(chest|withers|scapula|keel|spine0)",[[0,0]],[[0,0.08]]],
+["^body/(loin|spine1)",[[0,0]],[[0,0.03]]],
+["^(body|leg|neck)",null,null,[0,0.7,0],[1,1,0.84]]
+]
+}
+],
+"colors":{"body":"#8a7460","head":"#8a7460","tail":"#8a7460","leg":"#8a7460","back":"#665444","cream":"#cbbba4","muzzle":"#cbbba4","pale":"#cbbba4"},
+"sculpt":{
+"shape":[
+{
+"each":"id drop type bone color pts|4|10000|0 mirror",
+"rows":[["sabre",true],["flange",true],["fang",null,"horn","head","@ivory","um.Qu-V;z,_%t+6K<t+0M/t+,OQ%t+&Or%t+%S%i&t++U%`'t+/[%R(t+5p%",true]]
+}
+]
+}
+},
+"barbourofelis":{
+"own":true,
+"_about":"Barbourofelis fricki, Late Miocene (10-7 Ma) of North America: 1.9 m, lion-sized and built like a bear, no true cat but near them -- sabres as long as Smilodon's, and the lower jaw drawn down in a deep flange on each side to sheathe them; short thick legs, a low crouching gait.",
+"scale":0.98,
+"build":[
+{"y":[[0,0],[0.5,0.36]]},
+{"on":"^(body|leg|neck|foot)","at":[0,0.6,0],"by":[1,1,1.2]},
+{"on":"^(head|ear.)/","at":[0.82,0.84,0],"by":[0.98,1.02,1.08]}
+],
+"colors":{"body":"#8e5c34","head":"#8e5c34","tail":"#8e5c34","leg":"#8e5c34","back":"#5c3a22","cream":"#d4b088","muzzle":"#d4b088","pale":"#d4b088"},
+"sculpt":{
+"shape":[
+{"id":"flange","drop":true},
+{
+"type":"ell",
+"bone":"head",
+"color":"@muzzle",
+"mirror":true,
+"each":"id c r k rot",
+"rows":[["sheath",[0.985,0.625,0.05],[0.05,0.12,0.03],0.04,[0,0,8]],["sheathFoot",[0.97,0.54,0.052],[0.045,0.045,0.03],0.03]]
+}
+]
+}
+},
+"metailurus":{
+"own":true,
+"_about":"Metailurus major, Late Miocene (11-5 Ma) of Greece, China and Kenya: 1.5 m, leopard-sized, one of the cats between the sabre-toothed and today's -- flattened canines only a little longer than a leopard's, long hind legs for leaping and climbing, a long tail.",
+"scale":0.74,
+"build":[
+{
+"each":"on at by",
+"rows":[
+["^(body|leg|neck|foot)",[0,0.7,0],[1,1,0.8]],
+["^body/(chest|keel|loin|belly|rump|withers)",[0,0.72,0],[1,0.85,1]],
+["^(head|ear.)/",[0.8,0.95,0],[0.82,0.84,0.78]],
+["^tail/",[-0.72,0.73,0],[0.01,0.01,0.01]]
+]
+}
+],
+"colors":{
+"body":"#b8935a",
+"head":"#b8935a",
+"tail":"#b8935a",
+"leg":"#b8935a",
+"back":"#8e6a3a",
+"cream":"#eadcc0",
+"muzzle":"#eadcc0",
+"pale":"#eadcc0",
+"spot":"#4a3420"
+},
+"sculpt":{
+"shape":[
+{
+"each":"id drop type bone color pts|4|1000|0 k",
+"rows":[["sabre",true],["flange",true],["longTail",null,"tube","tail","@tail","`AuE##V'e,e(##At)~+##-e(~+##'Z*e(##'~+#&+Z*V'##E",0.05]]
+},
+{
+"pat":"rosettes",
+"each":"id",
+"rows":[["chest"],["loin"],["rump"],["withers"],["scapula"],["thigh"],["neck"],["nape"],["arm"],["gaskin"],["spine0"],["+"]]
+},
+{
+"each":"id pat type bone color pts|4|10000|0 mirror",
+"rows":[["spine2","rosettes"],["fang",null,"horn","head","@ivory","fy-zn,Q8a)8q*0C+y**EI}*&Gb%S+%IR&[+)Mo&`+/^%",true]]
+}
+]
+}
+}
 }
 }

@@ -1,0 +1,186 @@
+{
+ "name":"civet",
+ "waist":0.12,
+ "headForm":"canid",
+ "shy":9,
+ "graze":0.45,
+ "kind":"mammal",
+ "headScale":0.55,
+ "headTurn":20,
+ "pupil":"slit",
+ "rear":[-0.156,0.3588,0.0,0.204,0.102,0.096],
+ "front":[0.12,0.3432,0.0,0.192,0.108,0.102],
+ "neck":[0.264,0.396,0.0,0.408,0.516,0.0,0.09,0.0792],
+ "head":[0.48,0.516,0.0,0.108],
+ "muzzle":[0.6,0.468,0.0,0.132,0.054,0.054],
+ "nose":[0.72,0.462,0.0,0.0192],
+ "ears":[0.444,0.6,0.054,0.432,0.744,0.072,0.042,0.0096],
+ "eyes":[0.552,0.552,0.06,0.0192],
+ "legs":{"front":[0.192,0.282,0.072,0.132706],"hind":[-0.192,0.3204,0.078,0.163341],"radii":[0.048,0.0336,0.024],"foot":[0.0456,0.0264,0.036]},
+ "tail":{"path":{"packed":"o.m5|*c6;`%##G<##<T%y%a%","row":2,"per":1000,"back":1},"r1":0.0408,"r2":0.0144,"sway":8,"speed":0.7},
+ "c":{
+"body":"#a09684",
+"muzzle":"#e0dacc",
+"ear":"#4a423a",
+"leg":"#1e1a17",
+"eye":"#a8742a",
+"saddle":"#8a8070",
+"belly":"#6a6258",
+"chestc":"#8a8070",
+"throat":"#c8c0b0",
+"mask":"#b0a898",
+"head":"#a8a092",
+"muzzleC":"#e0dacc",
+"lip":"#e8e2d6",
+"nose":"#141010",
+"earIn":"#c8c0b2",
+"foot":"#181412",
+"tail":"#a8a08e",
+"lid":"#1a1210",
+"tip":"#16120f",
+"back":"#8e8474",
+"black":"#1a1613"
+},
+ "print":"paw",
+ "sculpt":{
+"keep":[],
+"mesh":{"tris":[6000,1900]},
+"shape":[
+{
+"type":"ell",
+"pat":"agouti",
+"each":"id k color rot kc mirror",
+"columns":{
+"c":{"packed":"as0mbE##`Y-xmJ##~K^r4##`d;Yc2##ai:~T(##`}6vm1##pRIf7##rZ&fp1s[)","row":3,"per":100000,"back":1},
+"r":{"packed":"Qyu&Qg_&m}Q&`Ri%~Q`%]XY%Qu5~y,pn*pcT&^^HjTMomp%ljU%xfQ%`in&Xr@osEQW`(ga/p2`fs(awT%~u@","row":3,"per":1000000,"back":5}
+},
+"rows":[
+["chest",0.036,"@body"],
+["brisket",0.027,"@chestc"],
+["withers",0.027,"@body"],
+["loin",0.036,""],
+["belly",0.027,"@belly"],
+["rump",0.03156,"@body",[0,0,-8]],
+["saddle",0.01344,"@saddle",null,0.02256],
+["scapula",0.02256,"@body",[0,0,25],null,true]
+]
+},
+{
+"each":"id type color bone pat mirror a= b= ra rb c= r= kc rot pts|4|1000000|0 wet",
+"columns":{
+"k":{"packed":"Qu%]8xA##dk%iLr7r/Qh&~K#&iL^H~3lMm=##l=v0~C","row":1,"per":100000,"back":0,"flat":1},
+"a":{"packed":"aTW(ie_'anb%as8bzV&##`Si,|Sn(oq;~dERff&##pli1``S,o{I`q|(rmR'##pc~)siS&##pk9Qqj%##au.~^C##~zG~^C##","row":3,"per":1000000,"back":0},
+"b":{"packed":"pvl(WjX%anb%Qp.|t=##`Wh-|su&oq;ahOznm&##Qdm+d~k+o{IoQ`(]X-##Q{q(~hb%##pjS,paT(##`}&~Z2##~c*~z7##","row":3,"per":1000000,"back":0},
+"c":{"packed":"ajQ)Q^.anb%`{X-f{e*`v9QrDXie*`z%pm{.dwf-o{Ia[Kp_%##QV[%QS{%##au.~xAQWFQbDQoS%~b/atS%`qs%oY.a~Q%QT5`k0","row":3,"per":1000000,"back":0},
+"r":{"packed":"p^:Q^.QQ4aSCaUd%p_5~U[%S}m%`mFpS<]Y6p}?`IsfKo.`RHS{@~mHat3ae.~z'ofR%~lM`X:axOQb4Q{7~w&Qt:an1","row":3,"per":1000000,"back":2}
+},
+"rows":[
+["arm","tube","@body","legFLu","agouti",true,null,null,null,null,null,null,null,null,"QXk(pky*anb%QvP`^1egW%##ok)`l+fj_&##ot,"],
+["forearm","cone","@leg","legFLl","",true,0,0,0.02868,0.0156,null,null,0.02256],
+["pastern","","@foot","footFL",null,true,0,0,0.0156,0.01728],
+["paw","ell","","",null,true,null,null,null,null,0,0],
+["thigh","","@body","legHLu","agouti",true,null,null,null,null,0,0,null,[0,0,18]],
+["gaskin","cone","@leg","","",true,0,0,0.02352,0.01872,null,null,0.02256],
+["hock","","@foot","legHLl",null,true,0,0,0.01692,0.01512],
+["hpaw","ell","","footHL",null,true,null,null,null,null,0,0],
+["neck","","@body","neck","agouti",null,null,null,null,null,0,0,null,[0,0,33.1684]],
+["crest","cone","","","",null,0,0,0.04176,0.054],
+["back","","",null,"",null,0,0,0.054,0.0612],
+["throat","ell","@throat","neck","",null,null,null,null,null,0,0,0.01572,[0,0,33.1684]],
+["bib","cone","","","",null,0,0,0.02592,0.03372,null,null,0.00444],
+["cranium","ell","@head","head","",null,null,null,null,null,0,0],
+["cheek","","@mask","","",true,null,null,null,null,0,0],
+["brow","","","","",true,null,null,null,null,0,0,0.00432],
+["bridge","cone","@head","","",null,0,0,0.02376,0.01092],
+["muzzle","","@muzzleC","",null,null,0,0,0.03384,0.0144],
+["lip","ell","@lip","",null,true,null,null,null,null,0,0,0.00432],
+["jaw","cone","","",null,null,0,0,0.0216,0.00984],
+["nose","ell","@nose","",null,null,null,null,null,null,0,0,0.00144,null,null,0.55]
+]
+},
+{"id":"whiskers","type":"whiskers","bone":"head","at":[0.530028,0.487404,0.019836],"dir":[-0.2,-0.05,1],"rows":3,"per":4,"gap":[0.0066,0.00504],"fan":[14,-16],"sweep":[-8,30],"len":[0.0504,0.0816],"rowLen":[1,0.75],"droop":0.1,"curl":0.04,"r":0.00054,"color":"#1a1614","seed":7,"normal":[0.115,-0.252,0.961]},
+{
+"each":"id type color pts|4|10000|0 k hair bone root|3|1000000|0 edge|3|1000000|1 thick slope face cup inner innerRim mirror pat fair kc bones bands",
+"rows":[
+["ear","fin","@ear",null,null,null,"earL","am_-pXz/|XMQ_3ab-YT0","VfW-bb[0fl_%YyX-fmW0Rg[%c=x.}Bx>q'fGe?t'cJt>}.vKR=t5pKb:x;zIr6}@kFb2{DzAe-jG~;U(sHW5f%eHl-u*oFn%|/lCb*q4S?U2q8l9a9t;Y3m?T>Z,vDY?KtH[?j*VK",0.003291,0.3,[0.9066,0.0593,0.4178],0.55,"@earIn",0.00408,true,"agouti",{"r":0.008325,"sink":3}],
+["crest","tube","@black","QZ'QX)##j,o_%l5##W&`z%u0##T%`j%l%#&`I~3##Y'",0.0144,1.0,null,null,null,null,null,null,null,null,null,null,null,null,0.0096],
+["tail","sweep","@tail","ob&Q{'##Q4`I~+##s'oN`9##T%oN`A##V&`I`A##r'~Co6##`)`1`)##c*",0.024,0.9,null,null,null,null,null,null,null,null,null,null,null,null,null,["tail","tail1","tail2"],[[0.16,0.24,"@black"],[0.34,0.42,"@black"],[0.52,0.6,"@black"],[0.68,1,"@black"]]]
+]
+},
+{
+"type":"ell",
+"op":"paint",
+"kc":0.0048,
+"color":"@black",
+"mirror":true,
+"each":"id bone",
+"columns":{
+"c":{
+"packed":"ojd'|TS-a}w%x^O}f+##{dV%_c+##ksa(YUU-`}w%wl)]+##U`&`})##RQ&{l(##_o&_V4##sQ,}R)##[dv,lwX%##sa-b_<##[Y<dt(##yzz,b{[%##b,jr*##gm)xY)##^Abd&##hp&`p,##cz.`c/##bVQ-]kb%##eT-f]6##c3|a)##Vfv,vSc%##g{,xt%##fPvW'##hW'oT&##^t'V{,##vtt.xio&oq;k[R&{_4##",
+"row":3,
+"per":1000000,
+"back":3
+},
+"r":{
+"packed":"g`1]`9QVl%j5kv&##_Z(fM##VQ(Q:##zw%ZX&##Q`&f{&##WQ'Zh'##ui%ky'##zs)Vd&##^LZn%##y[*eV%##wq&b])##eh%bR'##S^'cj*##}|']g*##md&Tn&##~)Rv%##fj(js&##na*px)##aY%RL##dT%~X'##R`&kW&##`n&YV%##fn'nk&##uc(qg(##em'u%##t5k|f%`x/#(",
+"row":3,
+"per":1000000,
+"back":0
+},
+"rot":{
+"packed":"#&Y_}e2#&Qzkx5#&imtX'#&fnsv)#&lmpS<#&uTc6#&kfY^'#&S]wj,#&VXfT'#&jlU[5#&kh^_2#&]pVv/#&]mpW%#&yvui?#&V``Y:#&jjga.#&zmS,#&k_Sk4#&|kif0#&gWx|-#&{s_Y&#&|~_f+#&rgjp,#&[]^Q-#&keoY@#&ieR|?#&UfU}%#(",
+"row":3,
+"per":1000000,
+"back":0
+}
+},
+"rows":[
+["blot0_0"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["blot1_0"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["blot2_0"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["neckBar0","neck"],
+["+",""]
+]
+},
+{
+"type":"ell",
+"op":"paint",
+"color":"@black",
+"each":"id c r kc bone rot mirror",
+"rows":[["mask",[0.49464,0.516,0.036],[0.0312,0.0288,0.036],0.006,"head",[0,0,-20],true],["throatB",[0.42,0.462,0.0],[0.042,0.036,0.072],0.0096,"neck"]]
+}
+],
+"eyes":{"at":[0.48984,0.5304,0.0288],"from":[0.44028,0.52032,0.0],"r":0.009,"iris":"@eye","pupil":"slit","lid":"@lid","sink":0.5,"socket":1.1}
+},
+ "coats":[
+{
+"each":"name scale body saddle head tail belly",
+"rows":[["African civet"],[""],["Indian civet, tawny grey",0.9,"#a8906a","#8e7852","#a8926e","#c8b894","#8a7656"]]
+}
+],
+ "_coats":"COATS: the African civet, the large Indian civet (tawny, its tail ringed black and cream)",
+ "_about":"THE CIVET, Civettictis civetta of Africa (2027-01-01, code/tools/creaturegen/rework/living5/game.py), with its Indian cousin as a coat: no cat and no dog, a beast of the night 45 cm at the shoulder, from the fox's sculpt at 1.2 -- the hindquarters HIGHER than the shoulders, head down, grey with BLACK BLOTCHES in rows that join to bars on the neck, a standing black CREST from nape to tail, black legs, a robber's MASK over a white muzzle, a ringed tail. A gland gives CIVET, the heavy musk once in every perfume: Ethiopian farmers keep it caged for that, and sent the stuff to Solomon's court in zebra horns, they say. Walks its own paths, eats millipedes, fruit and frogs."
+}

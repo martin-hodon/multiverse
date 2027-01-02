@@ -37,5 +37,15 @@ export function faunaCast(species, table, period, seed, inCatalogue = () => fals
   const water = Object.fromEntries(WATERS.map((k) => [k, pick([...(reg.water?.[k] ?? []), ...(table.deepWater?.[k] ?? [])], cap[k] ?? 0, r)]));
   return { names, small, water, trees, region, country: reg.country ?? null, missing, lazy: [...new Set(lazy)] };
 }
+// the companies that live out on a region's land (the table's `country`, `countryKinds`): of each ground so many kinds, half from the
+// head of its list -- the herds that make a country -- and half from the rest, those the world casts anyway first
+export function countryCompanies(country, kinds, cast, seed) {
+  const r = rng1((seed ^ 0x3c0a11) >>> 0);
+  return Object.entries(country).flatMap(([ground, list]) => {
+    const names = Object.keys(list), want = Math.min(kinds[ground], names.length), half = Math.ceil(names.length / 2), known = (a) => [...a.filter((n) => cast.has(n)), ...pick(a.filter((n) => !cast.has(n)), a.length, r)];
+    const head = known(names.slice(0, half)).slice(0, Math.ceil(want / 2)), rest = known(names.filter((n) => !head.includes(n) && names.indexOf(n) >= half)).slice(0, want - head.length);
+    return [...head, ...rest].map((name) => ({ ground, name, n: list[name] }));
+  });
+}
 // what a world's water holds: the river's and the lake's fish, the open sea's, what sits or crawls on its floor, the giants
 export const WATERS = ["fresh", "sea", "bed", "giants"];

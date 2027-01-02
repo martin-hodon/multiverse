@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """A PALACE AS ITS BLOCKS (out of belvedere.py, 2026-12-31): each block ONE enclosure on its outline, its storeys' windows laid
 out by the bay, its doorways; two blocks face to face share a `party` line -- no windows there, the doorways cut through both
-walls, the strip between them the rooms'. write_blocks() adds them all to `parts` (and `build`, `late` last).
+walls, the strip between them the rooms'. write_blocks() adds them all to `parts` (and `build`, `late` last). Beside them their
+inner walls (`iwall`), mansards, and the rooflines' balustrades (`BAL`), piers, urns and statues' places.
 
-    from blocks import *          (belvedere.py the Upper Belvedere, belvedere_lower.py the Lower)
+    from blocks import *          (belvedere.py the Upper Belvedere, belvedere_lower.py the Lower, schoenbrunn.py)
 """
 import math
+from neoclassical import Balusters
+from statuary import FACE_PX, FACE_NX, FACE_PZ, FACE_NZ
 parts, build, late = {}, [], []
 r3 = lambda v: round(v, 3)
 SEMI, FLAT = {"profile": "semicircular"}, {"profile": "flat"}
@@ -169,3 +172,78 @@ def write_blocks(PREFIX=""):
         if area(pts) > 0: pts = pts[::-1]
         add(f"{PREFIX}party interior {k + 1}", {"type": "interior", "plan": {"points": pts}, "height": r3(ha), "at": [[0, BLOCKS[a]["y"], 0, 0]],
                                         **({"_about": "where two blocks stand face to face: the strip between their walls is the rooms' (the doorways' reveals inside)"} if k == 0 else {})})
+
+
+Q = math.pi / 2
+
+
+def iwall(name, a, b, doors, levels, y0=0.0, t=0.35, dw=1.6, dh=3.6, about=None):
+    """an inner wall from a to b (x, z), centred on that line, through the storeys `levels` [(foot, height), ...] with a
+    doorway at each distance from a in doors[k]"""
+    L = math.dist(a, b); dx, dz = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+    tiers = []
+    for k, (f, sh) in enumerate(levels):
+        dd = doors[k] if k < len(doors) else []
+        ops = [opening(d - L / 2, dw, f, min(dh, sh - 0.8), FLAT, glass=False) for d in dd]
+        tiers.append({"h": r3(sh + (f if k == 0 else 0)), "openings": ops} if k < len(levels) - 1 else {"openings": ops})
+    H = sum(sh for _, sh in levels) + levels[0][0]
+    mx, mz = (a[0] + b[0]) / 2 - t / 2 * dz, (a[1] + b[1]) / 2 + t / 2 * dx
+    d = {"type": "wall", "width": r3(L), "height": r3(H - y0), "thickness": t, "tiers": tiers, "glass": False,
+         "at": [[r3(mx), y0, r3(mz), r3(math.atan2(-dz, dx))]]}
+    if about: d["_about"] = about
+    return add(name, d)
+
+
+def mansard(name, x0, x1, z0, z1, y, along="x", pitch=22, lower=72, brk=3.0, chamfer=0.0, about=None):
+    """a mansard over x0..x1 by z0..z1 from the wall top y: the steep swept lower slope all round (its dormers), the low
+    hip over it with its ridge `along` x or z -- each block its own roof"""
+    w, l = (z1 - z0, x1 - x0) if along == "x" else (x1 - x0, z1 - z0)
+    d = {"type": "roof", "form": "mansard", "width": r3(w), "length": r3(l), "pitch": pitch, "lowerPitch": lower, "breakH": brk, "overhang": 0,
+         "at": [[r3((x0 + x1) / 2), r3(y), r3((z0 + z1) / 2), Q if along == "x" else 0]]}
+    if chamfer: d["chamfer"] = chamfer
+    if about: d["_about"] = about
+    return add(name, d)
+
+
+BAL = Balusters(h=1.1, every=0.38, post=0.14, rail=(0.4, 0.16), plinth=(0.42, 0.2))
+PIERS, URNS, RSTAT = [], [], []
+
+
+def roofline(name, faces=None, y=None, statues_on=()):
+    """a balustrade along the block's top on the faces given (outward faces only), piers at its corners and over its
+    pilasters, urns on them -- and statues on the faces in `statues_on`"""
+    B = BLOCKS[name]; y = B["H"] if y is None else y
+    ip = inset(B["pts"], 0.4)
+    n = len(ip)
+    for i in faces if faces is not None else range(n):
+        a, b = ip[i], ip[(i + 1) % n]
+        p, q, L, e = edge(B, i)
+        nb = max(1, round(L / B["bay"]))
+        ts = [k / nb for k in range(nb + 1)]
+        pts = [(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) for t in ts]
+        for c, d in zip(pts, pts[1:]):
+            l = math.dist(c, d); ux, uz = (d[0] - c[0]) / l, (d[1] - c[1]) / l
+            BAL.run((c[0] + ux * 0.35, c[1] + uz * 0.35), (d[0] - ux * 0.35, d[1] - uz * 0.35), y)
+        nrm = (-e[1], e[0])
+        face = FACE_PZ if nrm[1] > 0.5 else FACE_NZ if nrm[1] < -0.5 else FACE_PX if nrm[0] > 0 else FACE_NX
+        for k, c in enumerate(pts):
+            PIERS.append((c[0], y, c[1]))
+            if i in statues_on and 0 < k < len(pts) - 1:
+                RSTAT.append(((c[0], y + 1.25, c[1]), face))
+            else:
+                URNS.append((c[0], y + 1.25, c[1]))
+
+
+def faces_out(name, skip_pts):
+    """the faces of a block not against another (their midpoints far from every point in skip_pts)"""
+    B = BLOCKS[name]; out = []
+    for i in range(len(B["pts"])):
+        p, q, L, e = edge(B, i)
+        m = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
+        if all(math.dist(m, s) > 0.6 for s in skip_pts): out.append(i)
+    return out
+
+
+URN = {"type": "loft", "axis": "y", "sides": 12, "smooth": 2,
+       "sections": [{"s": 0, "a": 0.2, "b": 0.2}, {"s": 0.1, "a": 0.1, "b": 0.1}, {"s": 0.24, "a": 0.24, "b": 0.24}, {"s": 0.48, "a": 0.25, "b": 0.25},
+                    {"s": 0.64, "a": 0.13, "b": 0.13}, {"s": 0.72, "a": 0.18, "b": 0.18}, {"s": 0.82, "a": 0.06, "b": 0.06}, {"s": 0.98, "a": 0.0, "b": 0.0}]}

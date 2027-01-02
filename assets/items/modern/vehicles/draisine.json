@@ -1,0 +1,693 @@
+{
+ "kind": "item",
+ "name": "Draisine",
+ "category": "vehicle",
+ "era": "1817-1830",
+ "region": "Germany, France, England",
+ "_about": "the running machine shown at Mannheim in 1817, the bicycle's forefather, called draisine, velocipede or dandy horse: two wooden wheels in line with iron tyres (27 inches) under a beam of ash, a padded saddle, a rest for the forearms, a tiller that steers the front wheel -- and no pedals: the rider sat astride and struck the ground with the feet, 15 km in an hour; standing here on its props",
+ "params": {
+  "steer": 0
+ },
+ "materials": {
+  "wood": {
+   "pick": [
+    "ash",
+    "cherry",
+    "walnut"
+   ]
+  },
+  "iron": "#2f2d2b",
+  "leather": "leather-dark"
+ },
+ "parts": [
+  {
+   "id": "rearTyre",
+   "type": "lathe",
+   "material": "iron",
+   "profile": [
+    [
+     0.339,
+     -0.016
+    ],
+    [
+     0.345,
+     -0.016
+    ],
+    [
+     0.345,
+     0.016
+    ],
+    [
+     0.339,
+     0.016
+    ],
+    [
+     0.339,
+     -0.016
+    ]
+   ],
+   "caps": false,
+   "sides": 36,
+   "at": [
+    -0.55,
+    0.345,
+    0,
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "rearFelloe",
+   "type": "lathe",
+   "material": "wood",
+   "profile": [
+    [
+     0.295,
+     -0.015
+    ],
+    [
+     0.34,
+     -0.015
+    ],
+    [
+     0.34,
+     0.015
+    ],
+    [
+     0.295,
+     0.015
+    ],
+    [
+     0.295,
+     -0.015
+    ]
+   ],
+   "caps": false,
+   "sides": 36,
+   "at": [
+    -0.55,
+    0.345,
+    0,
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "rearSpoke",
+   "type": "rod",
+   "material": "wood",
+   "r": 0.011,
+   "from": [
+    0.02,
+    0,
+    0
+   ],
+   "to": [
+    0.3,
+    0,
+    0
+   ],
+   "sides": 6,
+   "at": [
+    -0.55,
+    0.345,
+    0
+   ],
+   "around": {
+    "n": 8,
+    "r": 0,
+    "plane": "xy"
+   },
+   "r0": 0.013,
+   "r1": 0.009
+  },
+  {
+   "id": "rearNave",
+   "type": "lathe",
+   "material": "wood",
+   "profile": [
+    [
+     0,
+     -0.055
+    ],
+    [
+     0.026,
+     -0.055
+    ],
+    [
+     0.036,
+     0
+    ],
+    [
+     0.026,
+     0.055
+    ],
+    [
+     0,
+     0.055
+    ]
+   ],
+   "sides": 12,
+   "at": [
+    -0.55,
+    0.345,
+    0,
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "rearAxle",
+   "type": "rod",
+   "material": "iron",
+   "r": 0.008,
+   "from": [
+    -0.55,
+    0.345,
+    -0.085
+   ],
+   "to": [
+    -0.55,
+    0.345,
+    0.085
+   ],
+   "sides": 6
+  },
+  {
+   "id": "beam",
+   "type": "sweep",
+   "material": "wood",
+   "path": [
+    [
+     -0.72,
+     0.755,
+     0
+    ],
+    [
+     -0.4,
+     0.75,
+     0
+    ],
+    [
+     0.1,
+     0.735,
+     0
+    ],
+    [
+     0.5,
+     0.76,
+     0
+    ],
+    [
+     0.66,
+     0.79,
+     0
+    ]
+   ],
+   "up": [
+    0,
+    0,
+    1
+   ],
+   "seg": 3,
+   "section": [
+    0.05,
+    0.075
+   ]
+  },
+  {
+   "id": "fork",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.045,
+    0.44,
+    0.022
+   ],
+   "at": [
+    -0.55,
+    0.54,
+    0.072
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "forkHead",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.07,
+    0.04,
+    0.166
+   ],
+   "at": [
+    -0.55,
+    0.735,
+    0
+   ]
+  },
+  {
+   "id": "stay",
+   "type": "rod",
+   "material": "iron",
+   "r": 0.007,
+   "from": [
+    -0.55,
+    0.36,
+    0.084
+   ],
+   "to": [
+    -0.28,
+    0.745,
+    0.03
+   ],
+   "sides": 6,
+   "mirror": "z"
+  },
+  {
+   "id": "saddle",
+   "type": "sphere",
+   "material": "leather",
+   "r": 0.13,
+   "at": [
+    -0.2,
+    0.845,
+    0
+   ],
+   "stretch": [
+    1.5,
+    0.36,
+    0.75
+   ],
+   "sides": 14
+  },
+  {
+   "id": "saddleProp",
+   "type": "rod",
+   "material": "iron",
+   "r": 0.008,
+   "from": [
+    0,
+    0.755,
+    0
+   ],
+   "to": [
+    0,
+    0.835,
+    0
+   ],
+   "sides": 6,
+   "at": [
+    [
+     -0.33,
+     0,
+     0
+    ],
+    [
+     -0.08,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "restPost",
+   "type": "rod",
+   "material": "wood",
+   "r": 0.013,
+   "from": [
+    0.2,
+    0.75,
+    0
+   ],
+   "to": [
+    0.2,
+    0.985,
+    0
+   ],
+   "sides": 8
+  },
+  {
+   "id": "rest",
+   "type": "sweep",
+   "material": "leather",
+   "path": [
+    [
+     0.12,
+     1.0,
+     -0.27
+    ],
+    [
+     0.2,
+     1.01,
+     -0.14
+    ],
+    [
+     0.22,
+     1.01,
+     0
+    ],
+    [
+     0.2,
+     1.01,
+     0.14
+    ],
+    [
+     0.12,
+     1.0,
+     0.27
+    ]
+   ],
+   "sides": 8,
+   "r": 0.026
+  },
+  {
+   "id": "steering",
+   "type": "hinge",
+   "pivot": [
+    0.56,
+    0.4,
+    0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "max": 30,
+   "parts": [
+    {
+     "id": "frontTyre",
+     "type": "lathe",
+     "material": "iron",
+     "profile": [
+      [
+       0.339,
+       -0.016
+      ],
+      [
+       0.345,
+       -0.016
+      ],
+      [
+       0.345,
+       0.016
+      ],
+      [
+       0.339,
+       0.016
+      ],
+      [
+       0.339,
+       -0.016
+      ]
+     ],
+     "caps": false,
+     "sides": 36,
+     "at": [
+      0.56,
+      0.345,
+      0,
+      0,
+      90,
+      0
+     ]
+    },
+    {
+     "id": "frontFelloe",
+     "type": "lathe",
+     "material": "wood",
+     "profile": [
+      [
+       0.295,
+       -0.015
+      ],
+      [
+       0.34,
+       -0.015
+      ],
+      [
+       0.34,
+       0.015
+      ],
+      [
+       0.295,
+       0.015
+      ],
+      [
+       0.295,
+       -0.015
+      ]
+     ],
+     "caps": false,
+     "sides": 36,
+     "at": [
+      0.56,
+      0.345,
+      0,
+      0,
+      90,
+      0
+     ]
+    },
+    {
+     "id": "frontSpoke",
+     "type": "rod",
+     "material": "wood",
+     "r": 0.011,
+     "from": [
+      0.02,
+      0,
+      0
+     ],
+     "to": [
+      0.3,
+      0,
+      0
+     ],
+     "sides": 6,
+     "at": [
+      0.56,
+      0.345,
+      0
+     ],
+     "around": {
+      "n": 8,
+      "r": 0,
+      "plane": "xy"
+     },
+     "r0": 0.013,
+     "r1": 0.009
+    },
+    {
+     "id": "frontNave",
+     "type": "lathe",
+     "material": "wood",
+     "profile": [
+      [
+       0,
+       -0.055
+      ],
+      [
+       0.026,
+       -0.055
+      ],
+      [
+       0.036,
+       0
+      ],
+      [
+       0.026,
+       0.055
+      ],
+      [
+       0,
+       0.055
+      ]
+     ],
+     "sides": 12,
+     "at": [
+      0.56,
+      0.345,
+      0,
+      0,
+      90,
+      0
+     ]
+    },
+    {
+     "id": "frontAxle",
+     "type": "rod",
+     "material": "iron",
+     "r": 0.008,
+     "from": [
+      0.56,
+      0.345,
+      -0.085
+     ],
+     "to": [
+      0.56,
+      0.345,
+      0.085
+     ],
+     "sides": 6
+    },
+    {
+     "id": "forkF",
+     "type": "box",
+     "material": "wood",
+     "size": [
+      0.045,
+      0.5,
+      0.022
+     ],
+     "at": [
+      0.56,
+      0.57,
+      0.072
+     ],
+     "mirror": "z"
+    },
+    {
+     "id": "forkFHead",
+     "type": "box",
+     "material": "wood",
+     "size": [
+      0.16,
+      0.04,
+      0.17
+     ],
+     "at": [
+      0.56,
+      0.83,
+      0
+     ]
+    },
+    {
+     "id": "kingpin",
+     "type": "rod",
+     "material": "iron",
+     "r": 0.012,
+     "from": [
+      0.56,
+      0.7,
+      0
+     ],
+     "to": [
+      0.56,
+      0.89,
+      0
+     ],
+     "sides": 8
+    },
+    {
+     "id": "tiller",
+     "type": "sweep",
+     "material": "wood",
+     "path": [
+      [
+       0.56,
+       0.87,
+       0
+      ],
+      [
+       0.47,
+       0.97,
+       0
+      ],
+      [
+       0.36,
+       1.07,
+       0
+      ]
+     ],
+     "sides": 8,
+     "r": 0.012
+    },
+    {
+     "id": "tillerGrip",
+     "type": "rod",
+     "material": "wood",
+     "r": 0.013,
+     "from": [
+      0.36,
+      1.07,
+      -0.17
+     ],
+     "to": [
+      0.36,
+      1.07,
+      0.17
+     ],
+     "sides": 8
+    }
+   ],
+   "by": "steer"
+  },
+  {
+   "id": "kickstand",
+   "type": "rod",
+   "material": "iron",
+   "r": 0.008,
+   "from": [
+    -0.44,
+    0.74,
+    0.02
+   ],
+   "to": [
+    -0.3,
+    0.0,
+    0.3
+   ],
+   "sides": 6
+  },
+  {
+   "id": "kickstand2",
+   "type": "rod",
+   "material": "iron",
+   "r": 0.008,
+   "from": [
+    -0.44,
+    0.74,
+    -0.02
+   ],
+   "to": [
+    -0.3,
+    0.0,
+    -0.3
+   ],
+   "sides": 6
+  },
+  {
+   "id": "valise",
+   "type": "box",
+   "material": "leather",
+   "size": [
+    0.22,
+    0.1,
+    0.16
+   ],
+   "at": [
+    -0.62,
+    0.842,
+    0
+   ]
+  }
+ ],
+ "markers": [
+  {
+   "role": "seat",
+   "at": [
+    -0.2,
+    0.89,
+    0
+   ],
+   "data": {
+    "face": 0
+   }
+  }
+ ]
+}

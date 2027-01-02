@@ -1,0 +1,1680 @@
+{
+ "kind": "item",
+ "name": "Propeller fighter",
+ "category": "vehicle",
+ "era": "1938-1950",
+ "region": "everywhere",
+ "_about": "a single-seat fighter of the Spitfire type, 1938-1948: 9.1 m long, 11.2 m span, sitting on its tail wheel -- the thin elliptical wings, the long cowling of an in-line engine with six exhaust stubs a side, three broad blades on a pointed spinner, two cannon, radiators under the wings, the narrow undercarriage, the armoured windscreen and the blown hood (open: slid back) over the seat; cockades on wings and sides",
+ "params": {
+  "open": 0,
+  "sit": 0
+ },
+ "materials": {
+  "paint": {
+   "pick": [
+    "#4b5a40",
+    "#5a6470",
+    "#6a6348"
+   ]
+  },
+  "pane": "window-glass",
+  "dark": "#1d1e1e",
+  "prop": "#1d1e1e",
+  "spinner": {
+   "pick": [
+    "#b9c4b4",
+    "#1d1e1e",
+    "paint-red"
+   ]
+  },
+  "gear": "aluminium",
+  "seam": "#33382d",
+  "yellow": "paint-yellow",
+  "blue": "#22335f",
+  "white": "paint-white",
+  "red": "#a02c26",
+  "cover": "leather-dark",
+  "frame": "#4a5a48"
+ },
+ "parts": [
+  {
+   "id": "plane",
+   "type": "hinge",
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "max": 0,
+   "parts": [
+    {
+     "id": "rear",
+     "type": "loft",
+     "material": "paint",
+     "stations": [
+      [
+       -6.35,
+       0.05,
+       1.74,
+       2.02
+      ],
+      [
+       -5.3,
+       0.17,
+       1.6,
+       2.12,
+       0.12
+      ],
+      [
+       -3.6,
+       0.34,
+       1.38,
+       2.3,
+       0.22
+      ],
+      [
+       -2.4,
+       0.42,
+       1.24,
+       2.46,
+       0.26
+      ],
+      [
+       -1.85,
+       0.44,
+       1.19,
+       2.54,
+       0.27
+      ]
+     ],
+     "round": [
+      0.4,
+      0.26
+     ],
+     "seg": 3,
+     "corner": 5
+    },
+    {
+     "id": "tub",
+     "type": "loft",
+     "material": "paint",
+     "stations": [
+      [
+       -1.87,
+       0.44,
+       1.19,
+       2.16,
+       0.43
+      ],
+      [
+       -0.62,
+       0.46,
+       1.14,
+       2.16,
+       0.44
+      ]
+     ],
+     "round": [
+      0.4,
+      0.02
+     ],
+     "seg": 1,
+     "corner": 5,
+     "double": true,
+     "bare": [
+      "top"
+     ]
+    },
+    {
+     "id": "nose",
+     "type": "loft",
+     "material": "paint",
+     "stations": [
+      [
+       -0.64,
+       0.46,
+       1.14,
+       2.3,
+       0.36
+      ],
+      [
+       0.4,
+       0.45,
+       1.14,
+       2.25,
+       0.36
+      ],
+      [
+       1.3,
+       0.42,
+       1.2,
+       2.15,
+       0.34
+      ],
+      [
+       2.06,
+       0.35,
+       1.34,
+       2.07,
+       0.33
+      ]
+     ],
+     "round": [
+      0.4,
+      0.26
+     ],
+     "seg": 3,
+     "corner": 5
+    },
+    {
+     "id": "spinner",
+     "type": "lathe",
+     "material": "spinner",
+     "profile": [
+      [
+       0.35,
+       0
+      ],
+      [
+       0.345,
+       0.12
+      ],
+      [
+       0.28,
+       0.36
+      ],
+      [
+       0.14,
+       0.57
+      ],
+      [
+       0,
+       0.63
+      ]
+     ],
+     "sides": 22,
+     "at": [
+      2.06,
+      1.71,
+      0,
+      0,
+      0,
+      -90
+     ]
+    },
+    {
+     "id": "prop",
+     "use": "items/modern/components/rotor",
+     "at": [
+      2.2,
+      1.71,
+      0,
+      0,
+      0,
+      -90
+     ],
+     "params": {
+      "n": 3,
+      "R": 1.58,
+      "c": 0.24,
+      "t": 0.05,
+      "pitch": 32,
+      "hubR": 0.16,
+      "hubH": 0.2
+     },
+     "materials": {
+      "blade": "prop",
+      "hub": "prop"
+     }
+    },
+    {
+     "id": "exhaust0",
+     "type": "rod",
+     "material": "dark",
+     "r": 0.045,
+     "from": [
+      0.62,
+      1.97,
+      0.3163
+     ],
+     "to": [
+      0.5,
+      1.95,
+      0.4463
+     ],
+     "sides": 8,
+     "mirror": "z"
+    },
+    {
+     "id": "exhaust1",
+     "type": "rod",
+     "material": "dark",
+     "r": 0.045,
+     "from": [
+      0.82,
+      1.97,
+      0.3103
+     ],
+     "to": [
+      0.7,
+      1.95,
+      0.4403
+     ],
+     "sides": 8,
+     "mirror": "z"
+    },
+    {
+     "id": "exhaust2",
+     "type": "rod",
+     "material": "dark",
+     "r": 0.045,
+     "from": [
+      1.02,
+      1.97,
+      0.3015
+     ],
+     "to": [
+      0.9,
+      1.95,
+      0.4315
+     ],
+     "sides": 8,
+     "mirror": "z"
+    },
+    {
+     "id": "exhaust3",
+     "type": "rod",
+     "material": "dark",
+     "r": 0.045,
+     "from": [
+      1.22,
+      1.97,
+      0.2914
+     ],
+     "to": [
+      1.1,
+      1.95,
+      0.4214
+     ],
+     "sides": 8,
+     "mirror": "z"
+    },
+    {
+     "id": "exhaust4",
+     "type": "rod",
+     "material": "dark",
+     "r": 0.045,
+     "from": [
+      1.42,
+      1.97,
+      0.2799
+     ],
+     "to": [
+      1.3,
+      1.95,
+      0.4099
+     ],
+     "sides": 8,
+     "mirror": "z"
+    },
+    {
+     "id": "exhaust5",
+     "type": "rod",
+     "material": "dark",
+     "r": 0.045,
+     "from": [
+      1.62,
+      1.97,
+      0.2656
+     ],
+     "to": [
+      1.5,
+      1.95,
+      0.3956
+     ],
+     "sides": 8,
+     "mirror": "z"
+    },
+    {
+     "id": "intake",
+     "type": "loft",
+     "material": "paint",
+     "stations": [
+      [
+       -0.1,
+       0.1,
+       1.06,
+       1.2
+      ],
+      [
+       0.75,
+       0.12,
+       1.0,
+       1.24
+      ]
+     ],
+     "round": 0.05,
+     "seg": 1
+    },
+    {
+     "id": "intakeMouth",
+     "type": "box",
+     "material": "dark",
+     "size": [
+      0.012,
+      0.14,
+      0.17
+     ],
+     "at": [
+      0.752,
+      1.09,
+      0
+     ]
+    },
+    {
+     "id": "seat",
+     "use": "items/modern/components/seat",
+     "at": [
+      -1.42,
+      1.3,
+      0
+     ],
+     "params": {
+      "w": 0.44,
+      "h": 0.3,
+      "back": 0.66,
+      "d": 0.4
+     }
+    },
+    {
+     "id": "cockpitFloor",
+     "type": "box",
+     "material": "dark",
+     "size": [
+      1.2,
+      0.03,
+      0.6
+     ],
+     "at": [
+      -1.25,
+      1.3,
+      0
+     ]
+    },
+    {
+     "id": "panel",
+     "type": "box",
+     "material": "dark",
+     "size": [
+      0.05,
+      0.42,
+      0.74
+     ],
+     "at": [
+      -0.67,
+      2.02,
+      0
+     ]
+    },
+    {
+     "id": "dial",
+     "type": "lathe",
+     "material": "plastic-white",
+     "profile": [
+      [
+       0.045,
+       0
+      ],
+      [
+       0.045,
+       0.006
+      ],
+      [
+       0,
+       0.007
+      ]
+     ],
+     "sides": 12,
+     "at": [
+      [
+       -0.697,
+       2.04,
+       -0.22,
+       0,
+       0,
+       90
+      ],
+      [
+       -0.697,
+       2.04,
+       -0.11,
+       0,
+       0,
+       90
+      ],
+      [
+       -0.697,
+       2.04,
+       0,
+       0,
+       0,
+       90
+      ],
+      [
+       -0.697,
+       2.04,
+       0.11,
+       0,
+       0,
+       90
+      ],
+      [
+       -0.697,
+       2.04,
+       0.22,
+       0,
+       0,
+       90
+      ],
+      [
+       -0.697,
+       2.16,
+       -0.22,
+       0,
+       0,
+       90
+      ],
+      [
+       -0.697,
+       2.16,
+       -0.11,
+       0,
+       0,
+       90
+      ],
+      [
+       -0.697,
+       2.16,
+       0,
+       0,
+       0,
+       90
+      ],
+      [
+       -0.697,
+       2.16,
+       0.11,
+       0,
+       0,
+       90
+      ],
+      [
+       -0.697,
+       2.16,
+       0.22,
+       0,
+       0,
+       90
+      ]
+     ]
+    },
+    {
+     "id": "stick",
+     "type": "rod",
+     "material": "dark",
+     "r": 0.016,
+     "from": [
+      -0.95,
+      1.3,
+      0
+     ],
+     "to": [
+      -1.0,
+      1.8,
+      0
+     ],
+     "sides": 8
+    },
+    {
+     "id": "stickRing",
+     "type": "lathe",
+     "material": "dark",
+     "profile": [
+      [
+       0.06,
+       -0.012
+      ],
+      [
+       0.08,
+       -0.012
+      ],
+      [
+       0.08,
+       0.012
+      ],
+      [
+       0.06,
+       0.012
+      ],
+      [
+       0.06,
+       -0.012
+      ]
+     ],
+     "caps": false,
+     "sides": 14,
+     "at": [
+      -1.0,
+      1.87,
+      0,
+      0,
+      0,
+      90
+     ]
+    },
+    {
+     "id": "sight",
+     "type": "box",
+     "material": "dark",
+     "size": [
+      0.1,
+      0.1,
+      0.08
+     ],
+     "at": [
+      -0.72,
+      2.34,
+      0
+     ]
+    },
+    {
+     "id": "windscreen",
+     "type": "loft",
+     "material": "pane",
+     "stations": [
+      [
+       -0.92,
+       0.33,
+       2.14,
+       2.72,
+       0.19
+      ],
+      [
+       -0.68,
+       0.34,
+       2.14,
+       2.6,
+       0.18
+      ],
+      [
+       -0.34,
+       0.32,
+       2.14,
+       2.29,
+       0.2
+      ]
+     ],
+     "round": [
+      0.02,
+      0.14
+     ],
+     "seg": 1,
+     "double": true,
+     "caps": false
+    },
+    {
+     "id": "screenArch",
+     "type": "loft",
+     "material": "paint",
+     "stations": [
+      [
+       -0.95,
+       0.345,
+       2.12,
+       2.735,
+       0.205
+      ],
+      [
+       -0.9,
+       0.345,
+       2.12,
+       2.735,
+       0.205
+      ]
+     ],
+     "round": [
+      0.02,
+      0.14
+     ],
+     "seg": 1,
+     "double": true,
+     "caps": false
+    },
+    {
+     "id": "screenBar",
+     "type": "rod",
+     "material": "paint",
+     "r": 0.014,
+     "from": [
+      -0.92,
+      2.7,
+      0.15
+     ],
+     "to": [
+      -0.42,
+      2.29,
+      0.17
+     ],
+     "sides": 6,
+     "mirror": "z"
+    },
+    {
+     "id": "hood",
+     "type": "slide",
+     "move": [
+      -0.72,
+      0.03,
+      0
+     ],
+     "parts": [
+      {
+       "id": "hoodGlass",
+       "type": "loft",
+       "material": "pane",
+       "stations": [
+        [
+         -1.9,
+         0.3,
+         2.14,
+         2.6,
+         0.2
+        ],
+        [
+         -1.45,
+         0.35,
+         2.14,
+         2.76,
+         0.21
+        ],
+        [
+         -0.95,
+         0.335,
+         2.14,
+         2.725,
+         0.195
+        ]
+       ],
+       "round": [
+        0.02,
+        0.15
+       ],
+       "seg": 3,
+       "double": true,
+       "caps": false
+      },
+      {
+       "id": "hoodFrame0",
+       "type": "loft",
+       "material": "paint",
+       "stations": [
+        [
+         -1.92,
+         0.312,
+         2.12,
+         2.605,
+         0.212
+        ],
+        [
+         -1.885,
+         0.312,
+         2.12,
+         2.615,
+         0.212
+        ]
+       ],
+       "round": [
+        0.02,
+        0.15
+       ],
+       "seg": 1,
+       "double": true,
+       "caps": false
+      },
+      {
+       "id": "hoodFrame1",
+       "type": "loft",
+       "material": "paint",
+       "stations": [
+        [
+         -0.99,
+         0.345,
+         2.12,
+         2.74,
+         0.205
+        ],
+        [
+         -0.955,
+         0.345,
+         2.12,
+         2.736,
+         0.205
+        ]
+       ],
+       "round": [
+        0.02,
+        0.15
+       ],
+       "seg": 1,
+       "double": true,
+       "caps": false
+      },
+      {
+       "id": "hoodRail",
+       "type": "box",
+       "material": "paint",
+       "size": [
+        0.96,
+        0.03,
+        0.02
+       ],
+       "at": [
+        -1.43,
+        2.15,
+        0.345
+       ],
+       "mirror": "z"
+      }
+     ]
+    },
+    {
+     "id": "mirror",
+     "type": "sweep",
+     "material": "dark",
+     "path": [
+      [
+       -0.9,
+       2.72,
+       0
+      ],
+      [
+       -0.88,
+       2.84,
+       0
+      ]
+     ],
+     "sides": 6,
+     "r": 0.012
+    },
+    {
+     "id": "mirrorHead",
+     "type": "sphere",
+     "material": "dark",
+     "r": 0.06,
+     "at": [
+      -0.88,
+      2.86,
+      0
+     ],
+     "stretch": [
+      0.5,
+      0.8,
+      1.3
+     ],
+     "sides": 10
+    },
+    {
+     "id": "wing",
+     "type": "loft",
+     "material": "paint",
+     "stations": [
+      [
+       0,
+       0.168,
+       -0.482,
+       2.058,
+       0.015
+      ],
+      [
+       0.5,
+       0.167,
+       -0.479,
+       2.051,
+       0.015
+      ],
+      [
+       1.5,
+       0.162,
+       -0.454,
+       1.993,
+       0.015
+      ],
+      [
+       2.5,
+       0.15,
+       -0.402,
+       1.872,
+       0.015
+      ],
+      [
+       3.3,
+       0.136,
+       -0.337,
+       1.719,
+       0.015
+      ],
+      [
+       4.0,
+       0.118,
+       -0.255,
+       1.529,
+       0.015
+      ],
+      [
+       4.6,
+       0.096,
+       -0.158,
+       1.301,
+       0.015
+      ],
+      [
+       5.0,
+       0.077,
+       -0.068,
+       1.092,
+       0.015
+      ],
+      [
+       5.3,
+       0.056,
+       0.027,
+       0.871,
+       0.015
+      ],
+      [
+       5.5,
+       0.034,
+       0.123,
+       0.645,
+       0.015
+      ],
+      [
+       5.58,
+       0.02,
+       0.189,
+       0.492,
+       0.015
+      ]
+     ],
+     "round": [
+      0.168,
+      0.01
+     ],
+     "at": [
+      0.0,
+      1.27,
+      0.0,
+      0,
+      84.0,
+      90
+     ],
+     "corner": 4,
+     "mirror": "z"
+    },
+    {
+     "id": "fillet",
+     "type": "loft",
+     "material": "paint",
+     "stations": [
+      [
+       -2.6,
+       0.36,
+       1.25,
+       1.5
+      ],
+      [
+       -1.9,
+       0.56,
+       1.16,
+       1.46
+      ],
+      [
+       -0.4,
+       0.56,
+       1.14,
+       1.46
+      ],
+      [
+       0.5,
+       0.42,
+       1.18,
+       1.4
+      ]
+     ],
+     "round": [
+      0.08,
+      0.14
+     ],
+     "seg": 3
+    },
+    {
+     "id": "cannon",
+     "type": "rod",
+     "material": "dark",
+     "r": 0.035,
+     "from": [
+      0.2,
+      1.47,
+      2.02
+     ],
+     "to": [
+      0.95,
+      1.47,
+      2.02
+     ],
+     "sides": 10,
+     "mirror": "z"
+    },
+    {
+     "id": "cannonSleeve",
+     "type": "rod",
+     "material": "paint",
+     "r": 0.06,
+     "from": [
+      0.2,
+      1.47,
+      2.02
+     ],
+     "to": [
+      0.56,
+      1.47,
+      2.02
+     ],
+     "sides": 10,
+     "mirror": "z"
+    },
+    {
+     "id": "gunPort",
+     "type": "box",
+     "material": "red",
+     "size": [
+      0.02,
+      0.07,
+      0.07
+     ],
+     "at": [
+      [
+       0.386,
+       1.557,
+       2.75
+      ],
+      [
+       0.361,
+       1.589,
+       3.05
+      ]
+     ],
+     "mirror": "z"
+    },
+    {
+     "id": "radiator",
+     "type": "box",
+     "material": "paint",
+     "size": [
+      0.95,
+      0.24,
+      0.6
+     ],
+     "at": [
+      -1.35,
+      1.25,
+      1.45,
+      0,
+      -6,
+      0
+     ],
+     "mirror": "z"
+    },
+    {
+     "id": "radiatorMouth",
+     "type": "box",
+     "material": "dark",
+     "size": [
+      0.012,
+      0.18,
+      0.54
+     ],
+     "at": [
+      -0.873,
+      1.24,
+      1.45,
+      0,
+      -6,
+      0
+     ],
+     "mirror": "z"
+    },
+    {
+     "id": "aileron",
+     "type": "box",
+     "material": "seam",
+     "size": [
+      0.016,
+      0.03,
+      1.1
+     ],
+     "at": [
+      -1.42,
+      1.7261,
+      4.3,
+      0,
+      -6.0,
+      0
+     ],
+     "mirror": "z"
+    },
+    {
+     "id": "roundR0",
+     "type": "rod",
+     "material": "blue",
+     "r": 0.56,
+     "from": [
+      -0.5465,
+      1.6779,
+      3.7278
+     ],
+     "to": [
+      -0.5503,
+      1.7434,
+      3.7209
+     ],
+     "sides": 24
+    },
+    {
+     "id": "roundR1",
+     "type": "rod",
+     "material": "red",
+     "r": 0.24,
+     "from": [
+      -0.5465,
+      1.6779,
+      3.7278
+     ],
+     "to": [
+      -0.5506,
+      1.7474,
+      3.7205
+     ],
+     "sides": 24
+    },
+    {
+     "id": "roundL0",
+     "type": "rod",
+     "material": "blue",
+     "r": 0.56,
+     "from": [
+      -0.5465,
+      1.6779,
+      -3.7278
+     ],
+     "to": [
+      -0.5503,
+      1.7434,
+      -3.7209
+     ],
+     "sides": 24
+    },
+    {
+     "id": "roundL1",
+     "type": "rod",
+     "material": "red",
+     "r": 0.24,
+     "from": [
+      -0.5465,
+      1.6779,
+      -3.7278
+     ],
+     "to": [
+      -0.5506,
+      1.7474,
+      -3.7205
+     ],
+     "sides": 24
+    },
+    {
+     "id": "sideR0",
+     "type": "rod",
+     "material": "yellow",
+     "r": 0.33,
+     "from": [
+      -3.2946,
+      1.84,
+      0.2625
+     ],
+     "to": [
+      -3.3005,
+      1.84,
+      0.3282
+     ],
+     "sides": 24
+    },
+    {
+     "id": "sideR1",
+     "type": "rod",
+     "material": "blue",
+     "r": 0.29,
+     "from": [
+      -3.2946,
+      1.84,
+      0.2625
+     ],
+     "to": [
+      -3.3009,
+      1.84,
+      0.3322
+     ],
+     "sides": 24
+    },
+    {
+     "id": "sideR2",
+     "type": "rod",
+     "material": "white",
+     "r": 0.21,
+     "from": [
+      -3.2946,
+      1.84,
+      0.2625
+     ],
+     "to": [
+      -3.3013,
+      1.84,
+      0.3362
+     ],
+     "sides": 24
+    },
+    {
+     "id": "sideR3",
+     "type": "rod",
+     "material": "red",
+     "r": 0.1,
+     "from": [
+      -3.2946,
+      1.84,
+      0.2625
+     ],
+     "to": [
+      -3.3016,
+      1.84,
+      0.3401
+     ],
+     "sides": 24
+    },
+    {
+     "id": "sideL0",
+     "type": "rod",
+     "material": "yellow",
+     "r": 0.33,
+     "from": [
+      -3.2946,
+      1.84,
+      -0.2625
+     ],
+     "to": [
+      -3.3005,
+      1.84,
+      -0.3282
+     ],
+     "sides": 24
+    },
+    {
+     "id": "sideL1",
+     "type": "rod",
+     "material": "blue",
+     "r": 0.29,
+     "from": [
+      -3.2946,
+      1.84,
+      -0.2625
+     ],
+     "to": [
+      -3.3009,
+      1.84,
+      -0.3322
+     ],
+     "sides": 24
+    },
+    {
+     "id": "sideL2",
+     "type": "rod",
+     "material": "white",
+     "r": 0.21,
+     "from": [
+      -3.2946,
+      1.84,
+      -0.2625
+     ],
+     "to": [
+      -3.3013,
+      1.84,
+      -0.3362
+     ],
+     "sides": 24
+    },
+    {
+     "id": "sideL3",
+     "type": "rod",
+     "material": "red",
+     "r": 0.1,
+     "from": [
+      -3.2946,
+      1.84,
+      -0.2625
+     ],
+     "to": [
+      -3.3016,
+      1.84,
+      -0.3401
+     ],
+     "sides": 24
+    },
+    {
+     "id": "fin",
+     "type": "loft",
+     "material": "paint",
+     "stations": [
+      [
+       0,
+       0.07,
+       5.0,
+       6.3,
+       0.015
+      ],
+      [
+       0.35,
+       0.06,
+       5.45,
+       6.75,
+       0.015
+      ],
+      [
+       0.9,
+       0.05,
+       5.72,
+       6.8,
+       0.015
+      ],
+      [
+       1.15,
+       0.035,
+       5.95,
+       6.72,
+       0.015
+      ],
+      [
+       1.25,
+       0.02,
+       6.15,
+       6.58,
+       0.015
+      ]
+     ],
+     "round": [
+      0.07,
+      0.01
+     ],
+     "at": [
+      0.0,
+      2.02,
+      0.0,
+      0,
+      0,
+      90
+     ],
+     "corner": 4
+    },
+    {
+     "id": "rudder",
+     "type": "box",
+     "material": "seam",
+     "size": [
+      0.014,
+      1.0,
+      0.085
+     ],
+     "at": [
+      -6.22,
+      2.55,
+      0,
+      0,
+      0,
+      3
+     ]
+    },
+    {
+     "id": "stab",
+     "type": "loft",
+     "material": "paint",
+     "stations": [
+      [
+       0,
+       0.045,
+       5.16,
+       6.414,
+       0.015
+      ],
+      [
+       0.6,
+       0.045,
+       5.2,
+       6.365,
+       0.015
+      ],
+      [
+       1.1,
+       0.045,
+       5.309,
+       6.23,
+       0.015
+      ],
+      [
+       1.4,
+       0.045,
+       5.438,
+       6.069,
+       0.015
+      ],
+      [
+       1.56,
+       0.045,
+       5.569,
+       5.907,
+       0.015
+      ],
+      [
+       1.6,
+       0.045,
+       5.632,
+       5.829,
+       0.015
+      ]
+     ],
+     "round": [
+      0.045,
+      0.01
+     ],
+     "at": [
+      0.0,
+      2.0,
+      0.0,
+      0,
+      90.0,
+      90
+     ],
+     "corner": 4,
+     "mirror": "z"
+    },
+    {
+     "id": "leg",
+     "type": "rod",
+     "material": "gear",
+     "r": 0.045,
+     "from": [
+      -0.22,
+      1.32,
+      0.72
+     ],
+     "to": [
+      0,
+      0.32,
+      0.86
+     ],
+     "sides": 10,
+     "mirror": "z"
+    },
+    {
+     "id": "axle",
+     "type": "rod",
+     "material": "gear",
+     "r": 0.03,
+     "from": [
+      0,
+      0.3,
+      0.8
+     ],
+     "to": [
+      0,
+      0.3,
+      1.0
+     ],
+     "sides": 8,
+     "mirror": "z"
+    },
+    {
+     "id": "mainWheel",
+     "use": "items/modern/components/wheel",
+     "at": [
+      0,
+      0.3,
+      0.96
+     ],
+     "mirror": "z",
+     "params": {
+      "r": 0.3,
+      "w": 0.15,
+      "spokes": 0,
+      "rim": 0.5
+     }
+    },
+    {
+     "id": "legCover",
+     "type": "plate",
+     "material": "paint",
+     "outline": [
+      [
+       -0.36,
+       1.25
+      ],
+      [
+       -0.02,
+       1.25
+      ],
+      [
+       0.14,
+       0.5
+      ],
+      [
+       0.2,
+       0.3
+      ],
+      [
+       -0.2,
+       0.3
+      ],
+      [
+       -0.2,
+       0.5
+      ]
+     ],
+     "thick": 0.02,
+     "mirror": "z",
+     "at": [
+      0,
+      0,
+      1.055
+     ]
+    },
+    {
+     "id": "coverArm",
+     "type": "box",
+     "material": "gear",
+     "size": [
+      0.04,
+      0.03,
+      0.26
+     ],
+     "at": [
+      [
+       -0.14,
+       0.95,
+       0.93
+      ],
+      [
+       -0.04,
+       0.5,
+       0.95
+      ]
+     ],
+     "mirror": "z"
+    },
+    {
+     "id": "tailLeg",
+     "type": "rod",
+     "material": "gear",
+     "r": 0.03,
+     "from": [
+      -5.45,
+      1.75,
+      0
+     ],
+     "to": [
+      -5.7,
+      1.46,
+      0.0
+     ],
+     "sides": 8
+    },
+    {
+     "id": "tailFork",
+     "type": "rod",
+     "material": "gear",
+     "r": 0.014,
+     "from": [
+      -5.7,
+      1.455,
+      -0.08
+     ],
+     "to": [
+      -5.7,
+      1.455,
+      0.08
+     ],
+     "sides": 6
+    },
+    {
+     "id": "tailWheel",
+     "use": "items/modern/components/wheel",
+     "at": [
+      -5.7,
+      1.452,
+      0
+     ],
+     "params": {
+      "r": 0.13,
+      "w": 0.08,
+      "spokes": 0,
+      "rim": 0.5
+     }
+    },
+    {
+     "id": "aerial",
+     "type": "rod",
+     "material": "dark",
+     "r": 0.018,
+     "from": [
+      -2.3,
+      2.42,
+      0
+     ],
+     "to": [
+      -2.36,
+      3.05,
+      0
+     ],
+     "sides": 6
+    },
+    {
+     "id": "aerialWire",
+     "type": "rod",
+     "material": "dark",
+     "r": 0.005,
+     "from": [
+      -2.36,
+      3.04,
+      0
+     ],
+     "to": [
+      -6.3,
+      3.23,
+      0
+     ],
+     "sides": 4
+    },
+    {
+     "id": "nav",
+     "use": "items/modern/components/lamp",
+     "at": [
+      -0.25,
+      1.8533,
+      5.54,
+      -90,
+      0,
+      0
+     ],
+     "params": {
+      "shape": "round",
+      "r": 0.03
+     },
+     "materials": {
+      "lens": "lamp-green"
+     }
+    },
+    {
+     "id": "navL",
+     "use": "items/modern/components/lamp",
+     "at": [
+      -0.25,
+      1.8533,
+      -5.54,
+      90,
+      0,
+      0
+     ],
+     "params": {
+      "shape": "round",
+      "r": 0.03
+     },
+     "materials": {
+      "lens": "lamp-red"
+     }
+    }
+   ],
+   "by": "sit",
+   "at": [
+    2.0,
+    0.008,
+    0,
+    0,
+    0,
+    13.0
+   ]
+  }
+ ],
+ "markers": [
+  {
+   "role": "seat",
+   "at": [
+    0.252,
+    1.259,
+    0
+   ],
+   "data": {
+    "face": 0,
+    "driver": 1
+   }
+  }
+ ]
+}

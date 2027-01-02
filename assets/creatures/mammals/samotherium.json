@@ -1,0 +1,282 @@
+{
+ "headForm":"bovid",
+ "name":"samotherium",
+ "kind":"mammal",
+ "headTurn":12,
+ "pupil":"bar",
+ "rear":[-0.55352,1.133,0.0,0.6138,0.33,0.2376],
+ "front":[0.41833,1.16237,0.0,0.63426,0.363,0.2508],
+ "neck":[0.87868,1.386,0.0,1.599766,2.051669,0.0,0.1452,0.0858],
+ "head":[1.663422,2.119932,0.0,0.132],
+ "muzzle":[1.849073,2.073583,0.0,0.453941,0.286475,0.066],
+ "ears":[1.614256,2.204068,0.066,1.557572,2.314357,0.198,0.0396,0.0132],
+ "eyes":[1.760749,2.169559,0.099,0.0231],
+ "legs":{"front":[0.52063,0.858,0.1716,0.45155],"hind":[-0.55352,0.902,0.1848,0.48752],"radii":[0.066,0.0462,0.033],"foot":[0.066,0.0396,0.0594]},
+ "tail":{"c":[-0.58652,1.07547],"R":0.33,"a0":2.35,"a1":3.25,"r1":0.0275,"r2":0.0198,"n":4,"sway":12,"speed":0.7},
+ "gaits":{"walk":{"offsets":[0,3.1416,0.4,3.5416]}},
+ "c":{
+"body":"#b8905c",
+"face":"#a07a50",
+"brow":"#94703f",
+"nose":"#2a1a16",
+"ear":"#a8855a",
+"earIn":"#c8b8a2",
+"earRim":"#4a3628",
+"leg":"#d4b888",
+"sock":"#d4b888",
+"ring":"#2a1a16",
+"foot":"#1e1612",
+"white":"#e8d6b0",
+"tuft":"#1a100c",
+"ossi":"#33271e",
+"eye":"#1e1410",
+"muzzle":"#e6dccb",
+"tail":"#a87e50",
+"mane":"#3a221c",
+"maneTip":"#1a100c",
+"spotP":"#8c6338"
+},
+ "print":"cloven",
+ "sculpt":{
+"keep":[],
+"mesh":{"tris":[8200,2300],"focus":{"head":4,"earL":2,"earR":2,"legHLu":1.8,"legHRu":1.8}},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"each":"id k rot mirror",
+"columns":{
+"c":{"packed":"YaO{zm&##uS*kV2##chT%jV2##viV%ov%##eR&~r/Qu-ZkZ%x`1~t-gnb%~};aa2yY7oV-`a2","row":3,"per":100000,"back":0},
+"r":{"packed":"klo,_`h+mae)jdQ%|rg({l{%jug+^ja(]qf'exn&ngU'c^Io~^&`Ui&Ui^(p^z*ozc%z_r'~l_(pfv&jnG~di&azEts8","row":3,"per":1000000,"back":2}
+},
+"rows":[
+["chest",0.066],
+["withers",0.1056,[0,0,-16]],
+["barrel",0.066,[0,0,9]],
+["rump",0.0594,[0,0,16]],
+["haunch",0.0396,[0,0,8],true],
+["belly",0.0528,[0,0,6]],
+["scapula",0.0396,[0,0,24],true],
+["breast",0.0792,[0,0,15]]
+]
+},
+{
+"type":"tube",
+"color":"@body",
+"bone":"neck",
+"k":0.066,
+"each":"id pts|4|1000000|1",
+"rows":[
+["neck","acj2UqR@##Qka(YbT.`fq<##~]n(oqi&`zz%##y(y{%[n&##u-`V&xp&##f<da&Un&##VK{S&_m&##uY%[_&^j&##Vx%bi&hf&##zS&Y]&nf&##Q|&{7S9##Q{'"],
+["neckV","j_n3iUs>##Q[q'[ni.rQq:##Zt{'ktx&^WT&##UKnl'up'##t-tb'ut'##f<{w'}v'##p_%yk'tc'##kc&"]
+]
+},
+{
+"bone":"head",
+"each":"id type color k c= r= rot a b ra rb mirror kc",
+"columns":{
+"c":{"packed":"jonIpyoR%##YaIl|X&kbS%yvi,lY[%jbS%hsg%i~X%##vic&YSW&udG","row":3,"per":1000000,"back":0},
+"r":{"packed":"cx/}Z2^f0qF^Q-R]-`k(Tz%[r&##]W(pt%}|&_W&qr&","row":3,"per":100000,"back":0}
+},
+"rows":[
+["cranium","ell","@body",0.03696,0,0,[0,0,-21.85]],
+["face","cone","@face",0.03696,null,null,null,[1.768272,2.130638,0.0],[2.096431,2.000001,0.0],0.10197,0.05995],
+["faceUp","","@brow",0.03696,null,null,null,[1.761677,2.146147,0.0],[1.952093,2.064193,0.0],0.10318,0.06721],
+["jaw","ell","@face",0.02772,0,0,[0,0,-27.85],null,null,null,null,true],
+["muzzle","","",0.02772,0,0,[0,0,-21.85]],
+["lipL","","",0.01848,0,0,[0,0,-27.85]],
+["nostril","","@nose",0.00374,0,0,[0,0,18.15],null,null,null,null,true,0.00187]
+]
+},
+{
+"mirror":true,
+"each":"id type color bone k c= r a= b= ra rb frame rot root|3|1000000|0 edge|3|1000000|0 corners thick slope face cup inner innerRim rim rimColor rimAt fair pts|4|100000|0",
+"columns":{
+"c":{"packed":"lrX%QQ}%Qr0~OxRT%p[(o2ybD##zhh'PYe4`n%gw+jMvl'e_F##hQf&tds&Zr'","row":3,"per":100000,"back":3},
+"a":{"packed":"{dW%YSs%p|4##]`L##p2qlB##zig'l`'sa5`m&X[(##p_%iN##","row":3,"per":100000,"back":3},
+"b":{"packed":"{dW%znNp|4##jXF##am&}z(##krm'_n&sa5am&]Y&#&d(##","row":3,"per":100000,"back":3}
+},
+"rows":[
+["ear","fin","@ear","earL",null,null,null,null,null,null,null,null,null,"kQwH~[{S%uzt%ak8^ob%Ve8","vyoHihpS%xp{%bi(`s&[k-_|2dh3^Z;Sd3Yd/yfA_m1cx*^RCYT0oq%htDrQ-ou(|`Dsy)tT-WZAbj'Vf/[Z=aw%}r/Ve8U3yp1rx6Yl.UR5Ym,z|.ab3e_/tr0xU4fX4Z|1tT3cV9cm2qp/e|>h]1}t)zbCer/t<ZRE{T.YT(mlF|v*`S-rjCt_'a:[i.",[10],0.019341,0.4,[0.8594,-0.3873,0.3339],0.75,"@earIn",0.00396,0.00396,"@earRim",0.55,0.017065],
+["arm","ell","@body","legFLu",0.0462,0,[0.099,0.198,0.0792],null,null,null,null,null,[0,0,-12]],
+["forearm","cone","","",0.0264,null,null,0,0,0.066,0.0363,{"u":[0,1,0],"r":0.0462}],
+["knee","ell","@sock","legFLl",0.0132,0,[0.0429,0.03388,0.0396],null,null,null,null,{"u":[0,1,0],"r":0.0462}],
+["cannon","cone","","",0.0099,null,null,0,0,0.033,0.02772],
+["fetlock","ell","@ring","",0.0099,0,[0.0363,0.02255,0.033]],
+["pastern","cone","@sock","",0.00792,null,null,0,0,0.0297,0.033],
+["thigh","ell","@body","legHLu",0.0462,0,[0.1452,0.2112,0.0792],null,null,null,null,null,[0,0,-8]],
+["gaskin","cone","","",0.0264,null,null,0,0,0.066,0.0363,{"u":[0,1,0],"r":0.0462}],
+["ham","tube","","",0.033,null,null,null,null,null,null,{"u":[0,1,0],"r":0.0462},null,null,null,null,null,null,null,null,null,null,null,null,null,null,"Wtj%ktV&nS2Qw+nu'zr3##`n%Vv'Y~1##`n%nu'Y~1##`n%"],
+["hock","ell","@sock","legHLl",0.0132,0,[0.0396,0.0341,0.033],null,null,null,null,{"u":[0,1,0],"r":0.0462}],
+["hockPt","sphere","","",0.0132,0,0.0231],
+["hcannon","cone","","",0.0099,null,null,0,0,0.033,0.02772],
+["hfetlock","ell","@ring","",0.0099,0,[0.0363,0.02442,0.033]],
+["hpastern","cone","@sock","",0.00792,null,null,0,0,0.0297,0.033]
+]
+},
+{
+"type":"cone",
+"color":"@foot",
+"k":0.00528,
+"mirror":true,
+"ra":0.02772,
+"rb":0.0198,
+"kc":0.00198,
+"each":"id bone",
+"columns":{
+"a":{"packed":"lrX%nu'vt6#&]o'kvi'|d)mi3#(","row":3,"per":100000,"back":2},
+"b":{"packed":"ll_%[]%^_7#&Yq(kpo'n^'WQ3#(","row":3,"per":100000,"back":2}
+},
+"rows":[["toeo","footFL"],["toei",""],["htoeo","footHL"],["htoei",""]]
+},
+{
+"each":"id type color bone k kc c r op rot mirror when pts|4|100000|1 bones bands a b ra rb",
+"rows":[
+["tail","sweep","@body",null,0.0132,0.0066,null,null,null,null,null,null,"`wu%Xdy&##kc&qQt%oa{&##|g&a+w*#&w+b)#&`,b)#&v,c(#&_-d'##9_-{&##:_-e&##n4^.O##h:_-9##{R%^.#&TL",["tail"],[[0.72,1.0,"@tuft"]]],
+["muzzleD","ell","@nose","head",null,0.011,[2.141248,1.971078,0.0],[0.0858,0.0792,0.07194],"paint",[0,0,2]],
+["bridge","","@brow","",null,0.022,[1.855348,2.149198,0.0],[0.132,0.0385,0.055],"",[0,0,-24]],
+["ossicone","cone","@body","",0.0154,null,null,null,null,null,true,"bull",null,null,null,[1.769827,2.22513,0.066],[1.681827,2.44513,0.1375],0.0374,0.0143],
+["ossiTip","sphere","@ossi","",0.0044,null,[1.678527,2.45283,0.1397],0.01595,null,null,true,""]
+]
+},
+{
+"type":"ell",
+"op":"paint",
+"color":"@spotP",
+"kc":0.0088,
+"mirror":true,
+"each":"id",
+"columns":{
+"c":{
+"packed":"k[n&x^u=u^w(vR^%qoq)##Scr2Tyn)##rrq'X|i%##fav1bWw)##lWj-dyT%##hSGlQS)##Vos7n_^+##wgh?]^|(##UYV'g^p%##uUZ%gR7##q{p>kh_%##~Yy.VRq&##igGYUr(##SXV2QW^)##xs`0q^J##TgZ)mb9##[p_.gZe'##UXU/R{G##dqV3r^m&##~[j-{]i+##jmU+_T9##lzx(Z^}'##mm`+p{U)##ge&egV%##tck'XtQ,##`Tb-S[E##zxd*khR*##hln*rQd'##[v.oUd)##Q_s+cmp+##{et-{bs%##jy^)v[s%##XSn5Tjk%##hW`1qii)##}s>rtk&##kpQ)rzo%##TjT'i_K##joR(jVs&##Zvq'k|=##",
+"row":3,
+"per":1000000,
+"back":0
+},
+"r":{
+"packed":"ZdY%x^c%k[W'oy%`u*##]_8~Z&##S`7TY%##Qz,hZ)##oW/US+##|g2Ve,##Rc+Ub-##Tt?wu)##_4~}%##hm@lk&##`d0mR0##Vy*h|*##R~2o~2##qV6ew2##|S/mQ*##f?qV(##~v8W_*##_Q6Qx+##cc*xc&##Vv)gk,##Sg0eu)##yX2aQ'##fl7t{*##nq;qT0##~f7z(##wn)p_.##|X4Vw*##~t>RW*##Rv0_i%##dd(m2##nu2WU,##V~-zn.##mo4X]%##mr&Uz5##sQ*j[2##]o+Rw%##wo0ov,##Z(s[(##V_3[D##",
+"row":3,
+"per":1000000,
+"back":0
+},
+"rot":{
+"packed":"#&lrm]7#&_iev;#&rWb[(#&}w~s+#&uvkTD#&Suh<#&e^]b(#&roUd/#&eylU(#&bVg}:#&UpqS7#&akXs3#&avzi%#&ZtrqH#&yTUlA#&prnu1#&Yhs.#&TTdT:#&nebm4#&nxV^1#&^aT{&#&}oT|-#&}nrk/#&|`bQ0#&T]jlI#&}zR]I#&xmx`F#&pvuT<#&v`d8#&|tWR>#&dhrj@#&hVym,#&brvM#&gUp3#&f_yw'#&WUfS9#&b`]}%#&nZ_SB#&qmUw,#&fqW{3",
+"row":3,
+"per":1000000,
+"back":0
+}
+},
+"rows":[
+["patchP0"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"]
+]
+},
+{
+"type":"ell",
+"op":"paint",
+"color":"@spotP",
+"kc":0.0088,
+"bone":"neck",
+"r":[0.0495,0.0385,0.077],
+"rot":[0,0,40],
+"mirror":true,
+"each":"id",
+"columns":{
+"c":{
+"packed":"bcX6_]lDRWS'[Sq%ynd&##UV{5}]s@ps]'#(y{%[n&_+#(`V&xp&d6#(da&Un&aA#({S&_m&`L#([_&^j&`c%#(bi&hf&qj%#(Y]&nf&RZ&#(",
+"row":3,
+"per":1000000,
+"back":2
+}
+},
+"rows":[
+["patchN10"],
+["patchN12"],
+["patchN20"],
+["patchN22"],
+["patchN30"],
+["patchN32"],
+["patchN40"],
+["patchN42"],
+["patchN50"],
+["patchN52"],
+["patchN60"],
+["patchN62"],
+["patchN70"],
+["patchN72"],
+["patchN80"],
+["patchN82"],
+["patchN90"],
+["patchN92"]
+]
+}
+],
+"eyes":{"at":[1.792798,2.159562,0.11407],"from":[1.786118,2.142818,0.0],"r":0.03047,"iris":"@eye","pupil":"bar","lid":"#2a1c12","sink":0.62}
+},
+ "shy":13,
+ "graze":1.0,
+ "params":{"bull":true},
+ "headScale":1.4,
+ "coats":[{"name":"tawny, brown patches","each":"","rows":[[],[]]},{"name":"dark","body":"#8a6644","spotP":"#5f4229","face":"#7a5a3e"}],
+ "_coats":"COATS: tawny and dark, both with brown patches (guesses)",
+ "variants":{
+"cow":{"params":{"bull":false},"scale":0.9},
+"Shansitherium":{
+"own":true,
+"scale":0.98,
+"colors":{"body":"#7a5638","spotP":"#68472d","face":"#6a4a32","brow":"#5c4029","leg":"#a88a62","sock":"#a88a62","ossi":"#9a8260"},
+"sculpt":{
+"shape":[
+{
+"each":"id drop type bone mirror when thick color root|3|1000000|0 edge|3|1000000|0",
+"rows":[
+["ossicone",true],
+["ossiTip",true],
+["palmS",null,"fin","head",true,"bull",0.045,"@ossi","UVcLaRYT%[cU%`in&zs7fy-","esRMQYgW%ftY&fy-Qu|'kQt%ZcU%ain&p]`%etY&uhKanAjQt%jQt%ys7ey-~t|'~y}%"]
+]
+}
+]
+}
+}
+},
+ "_variants":"VARIANTS: cow (smaller, hornless); Shansitherium (EXTINCT: a heavier cousin from Shanxi in China, 9 million years ago, its two horn cones FLAT AND BROAD like a moose's palms, rising from above the eyes outward)",
+ "_about":"SAMOTHERIUM, the beast of Samos (2027-01-01, code/tools/creaturegen/rework/living6/extinct.py) -- EXTINCT: the giraffe on its way, from the Aegean to China 7 million years ago, 1.7 m at the shoulder; its neck is longer than the okapi's and shorter than the giraffe's, a good metre, held forward and up. From the okapi's sculpt with the neck drawn out; the bull's horn cones lean back over the eyes. Its skulls washed from the cliffs of Samos were known to the Greeks: a monster on a Corinthian vase, at which Heracles shoots, is taken for one. Coats: tawny, dark. Variants: cow; the palm-horned Shansitherium."
+}

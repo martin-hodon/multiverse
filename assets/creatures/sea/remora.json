@@ -1,0 +1,138 @@
+{
+ "kind":"parts",
+ "facet":false,
+ "flags":{"fly":{"alt":[0.4,1.8],"speed":[0.5,1.5],"hz":1.3}},
+ "colors":{
+"body":"#6e757a",
+"back":"#50575c",
+"pale":"#8a9094",
+"disc":"#8e9496",
+"lath":"#3a4044",
+"white":"#e4e6e4",
+"fin":"#2e3438",
+"tail":"#2e3438",
+"gill":"#33393d",
+"dark":"#1c2124"
+},
+ "_about":"THE SHARKSUCKER, Echeneis naucrates (2027-01-01, code/tools/creaturegen/rework/living5/fishes.py): 60 cm, the passenger of the warm seas: its first back fin has become an oval SUCKING DISC of slats on top of the flat head, with which it hangs beneath sharks, turtles, rays and ships, and is carried to dinner. Grey with a dark band from jaw to tail between two white ones. The ancients believed that one could hold back a warship, and blamed it for Actium; fishermen from Cuba to Zanzibar let it out on a line to catch turtles.",
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[0.3,0,0],"c":[0.132,0,0],"b":[-0.036,0,0],"r1":0.02303,"r2":0.01842},"pos":[0,0,0],"color":"@body"},
+{
+"color":"@body",
+"each":"id parent shape size pos anim",
+"rows":[
+["mid","body","tube",{"a":[0,0,0],"c":[-0.042,0,0],"b":[-0.084,0,0],"r1":0.01842,"r2":0.01151},[-0.036,0,0],{"axis":"y","deg":3,"speed":1.3,"phase":0}],
+["stock","mid","",{"a":[0,0,0],"c":[-0.036,0,0],"b":[-0.072,0,0],"r1":0.01151,"r2":0.00691},[-0.084,0,0],{"axis":"y","deg":9,"speed":1.3,"phase":-0.9}],
+["tail","stock","tri",{"a":[0,0,0],"b":[-0.108,0.02303,0],"c":[-0.108,-0.02303,0],"r":0.0023},[-0.072,0,0],{"axis":"y","deg":15,"speed":1.3,"phase":-1.8}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.00336,"tris":[4500,1400]},
+"shade":{"back":"@back","belly":"@pale","k":0.018,"at":0.006,"mode":"mix","tol":0.3},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"each":"id bone",
+"columns":{
+"c":{"packed":"anAo>##ny&s-##ly&g'##}hDZ?#&R.#&j'#&A#&0#&,#&>#&@#&D#&>#&V%#&X%#&P#&H#&*#&n%##","row":3,"per":100000,"back":3},
+"r":{
+"packed":"Qu%p>Qu%]Z&~4w.[~'p9[Y%##[/X6##_&_*##h'H##_&H##Y%=##b%%##j%:##f%*##Y%+##Q%?##{&y&##j%=##IC##o&w&_s%(Jms%V2z-",
+"row":3,
+"per":100000,
+"back":1
+},
+"k":{"packed":"a-})l+|'GY%I59S%b%%-Q%--Q%2f'","row":1,"per":100000,"back":1,"flat":1}
+},
+"rows":[
+["trunk0"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+","mid"],
+["+",""],
+["+",""],
+["+","stock"],
+["+",""],
+["+","tail"],
+["+",""]
+]
+},
+{"id":"disc","type":"ell","c":[0.216,0.0204,0],"r":[0.069,0.0054,0.0276],"k":0.0018,"color":"@disc"},
+{
+"type":"box",
+"rot":[0,14,0],
+"k":0.0006,
+"color":"@lath",
+"mirror":true,
+"each":"id",
+"columns":{
+"c":{"packed":"a}>ai&{?~v?`i&Y7#&s&#&r%#&^%#&S%#&K#&M#&K#&O#&O#&^%#&n%#&k&","row":3,"per":100000,"back":1},
+"r":{"packed":"|*Q,r<{*~+Q5#&e&#&h%#&U%#&O#&G#&G#&G#&G#&O#&S%#&f%#&_&","row":3,"per":100000,"back":1}
+},
+"rows":[["lath0"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"]]
+},
+{
+"mirror":true,
+"each":"id type pts|4|100000|0 color k kc op",
+"rows":[["mouth","horn","aaB`9##Z/`z%~3}S'u&~t%o.a+c,","@dark"],["gill","tube","QQ4pb&Ve&Q,~d%oo%gEa%o.~t%y&##QDo_%kB`%","@gill",0.0006,0.003,"paint"]]
+},
+{
+"type":"membrane",
+"tris":[1,2,3,1,3,4,1,4,5,6,7,8,1,5,6,1,6,8,0,1,8,0,8,9],
+"bones":["body","mid","stock"],
+"skin":[0,0,1,1,1,1,2,2,2,2],
+"r":0.00066,
+"color":"@fin",
+"pat":"finrays",
+"each":"id pts|3|100000|0 nrm frame",
+"rows":[
+["dorsal","`}&]z%##~7rD##~Kaf%##~`%a?##~t%q.##`}&Q?##oW([O##ob&ZJ##o>UE##`1i4##",{"packed":"#&fP#X%","row":3,"per":1000,"back":0},{"o":[-0.105,0.01429,0],"u":[-0.99788,-0.06507,0],"v":[0.06507,-0.99788,0],"r":0.07516}],
+["anal","`}&vc&##~7cD##~Kse%##~`%|=##~t%x0##`}&XC##oW(iU%##ob&uM##o>UF##`1R5##",{"packed":"#&eP#X%","row":3,"per":1000,"back":0},{"o":[-0.105,-0.01714,0],"u":[0.99552,-0.09452,0],"v":[-0.09452,-0.99552,0],"r":0.07534}]
+]
+},
+{
+"type":"membrane",
+"r":0.00066,
+"pat":"finrays",
+"each":"id pts|3|100000|0 tris bones skin nrm color frame mirror",
+"rows":[
+["pectoral","nm1}%`x&V8q1o7]La?_Kkm%c/eGQa&m(mCU?m6T,nV%qDxS%kY%k4rEd]%5p7[@+x-",[4,5,6,3,4,6,3,6,7,2,3,7,2,7,8,1,2,8,9,0,1,1,8,9],["body"],[0,0,0,0,0,0,0,0,0,0],{"packed":"U};pbf%bSk%#X%","row":3,"per":100000,"back":0},"@fin",{"o":[0.12925,-0.00189,0.02963],"u":[-0.88226,0.15354,0.44501],"v":[-0.40345,-0.73371,-0.54671],"r":0.05788},true],
+["pelvic","ix/_r&_[%s>X0Y2hY%a<b@`Y%`1a1WY%_&p%a1p.`1wt%o;Q={Kw/g0",[3,4,5,3,5,6,2,3,6,2,6,7,1,2,7,0,1,7],["body"],[0,0,0,0,0,0,0,0],{"packed":"q`)okt%z]_%#L","row":3,"per":100000,"back":0},"",{"o":[0.114,-0.0282,0.01282],"u":[-0.91199,-0.28034,0.29947],"v":[-0.40665,0.52186,-0.74986],"r":0.03945},true],
+["caudal","ob6oS%##~`%c9##~o&zN##`i&tF##ob&p>##og%#&o>o>#&oR%##p>og%#&og%##o>og%#&oR%##p>o>##pg%#&pb&p>##ai&tF##Qp&zN##Qa%c9##",[17,0,1,16,17,1,16,1,2,15,16,2,14,15,2,14,2,3,14,3,4,13,14,4,5,6,7,4,5,7,4,7,8,10,11,12,10,12,13,9,10,13,13,4,8,8,9,13],["tail"],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"#&fP#[&","row":3,"per":1000,"back":0},"@tail",{"o":[-0.186,0,0],"u":[-0.95854,0.28497,0],"v":[-0.28497,-0.95854,0],"r":0.1158}]
+]
+},
+{
+"type":"tube",
+"k":0.0006,
+"kc":0.0024,
+"op":"paint",
+"mirror":true,
+"each":"id pts|4|10000|0 color",
+"rows":[["bandW","Qh&Y'p6m%o_%^(V&##`Y%m%](##~t%##~+##","@white"],["bandD","pz&l%a1|&~;T%v(##`Y%Y'l%##`Y%m%](##~|%W&i,##","@dark"]]
+}
+],
+"eyes":{
+"at":[0.252,-0.0012,0.03457],
+"from":[0.246,-0.0024,0],
+"r":0.0054,
+"color":"#0a0a08",
+"iris":"#b0a070",
+"pupil":"round",
+"lid":"@body",
+"sink":0.35,
+"bone":"body"
+}
+},
+ "name":"remora"
+}

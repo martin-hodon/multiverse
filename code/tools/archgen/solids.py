@@ -386,7 +386,9 @@ def whole(v):
 
 
 def write(path, doc):
-    with open(path, "w", encoding="utf-8") as f: f.write(lines(slim(whole(doc))))
+    from grown import grown; doc = grown(path, doc)   # (trees drawn as shapes: grown ones, where TREES there says so)
+    with open(path + ".new", "w", encoding="utf-8") as f: f.write(lines(slim(whole(doc))))
+    os.replace(path + ".new", path)   # (whoever reads meanwhile gets the old one whole)
 
 
 def shorten(path):

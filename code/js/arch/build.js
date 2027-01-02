@@ -339,9 +339,10 @@ export function extrude(face, map, m = mesh(), emit = null) {
   // high it reaches, and its head, in the part's own frame. Nothing is drawn: what hangs in it, if anything, is
   // the building's to say (architecture.js doorsOf: assets/doors)
   for (const o of face.openings ?? []) {
-    if (o.sill > .05 || o.foot) continue;
+    const up = o.sill > .05;   // (a floor laid over the wall's foot: the opening ends up there, and says so -- a low unglazed one only)
+    if (o.foot || up && (o.glass || o.sill > 2)) continue;
     const ends = (s) => [map(o.j0, o.sill, s), map(o.j1, o.sill, s)];
-    (m.doorways ??= []).push({ front: ends(0), back: ends(1), spring: o.springing - o.sill, crown: o.crown - o.sill, head: o.head ?? null, ...(o.glass ? { glass: true } : {}) });
+    (m.doorways ??= []).push({ front: ends(0), back: ends(1), spring: o.springing - o.sill, crown: o.crown - o.sill, head: o.head ?? null, ...(o.glass ? { glass: true } : {}), ...(up ? { sill: o.sill } : {}) });
   }
   return m;
 }

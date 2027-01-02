@@ -34,7 +34,52 @@
 "nostril":"#2a2220",
 "lid":"#8c6458"
 },
- "variants":{"calf":{"scale":0.32,"colors":{"flank":"#8c6e64","pink":"#b48274","belly":"#b4887a","front":"#9a7468"}}},
+ "variants":{
+"calf":{"scale":0.32,"colors":{"flank":"#8c6e64","pink":"#b48274","belly":"#b4887a","front":"#9a7468"}},
+"Metamynodon":{
+"own":true,
+"scale":0.88,
+"colors":{
+"body":"#77695c",
+"muzzle":"#7e7062",
+"ear":"#6a5d51",
+"leg":"#685b4f",
+"skin":"#77695c",
+"back":"#64574b",
+"belly":"#8c7c6c",
+"flank":"#7c6e60",
+"pink":"#948072",
+"front":"#84766a",
+"dark":"#5a4e44",
+"tail":"#685b4f",
+"tusk":"#e2d6b8"
+},
+"sculpt":{
+"shape":[
+{
+"each":"id r= c drop root|3|1000000|0 edge|3|1000000|0 thick fair type bone pts|4|1000|0 color mirror",
+"columns":{"r":{"packed":"Vb/as(Qd*Ug&`T&~o&Z:`Ap_%j[)j+oQ&o>j+ZJt^%y,`1a1e(~KyL`It5ap'uf%pq%","row":3,"per":10000,"back":0}},
+"rows":[
+["barrel",0],
+["flank",0],
+["belly",0],
+["throat",0],
+["muzzle",0,[1.8,0.95,0]],
+["snoutFront",0,[1.93,0.9,0]],
+["pad",0,[1.87,0.85,0.13]],
+["nares",0,[1.94,1.13,0.09]],
+["jaw",0],
+["ear",null,null,null,"[rs=p{[Akjr'pvBpl0~hQ%","fhk=a}]Ak}U(`5Qz@af9pFpb6ao,aq&Q[6Q~(Qg'Qu5QZ'fb(an5aj%z])Qu5##pj*aT6~V&ag,Qp6`f)Vx5Qk;ou7[s1ob*~u@[h(oq/~k2ue&`Y1`h/[R%ob2`r-t)o]3~X,ZR%~e4o~*eS&o{5o{)eb(~e8`}&~q0o{Mo.",0.00690359,{"r":0.02084355,"sink":3}],
+["tuskM",null,null,null,null,null,null,null,"horn","head","f}%pFu)m%V'k'Q&-##Q(Bb%","@tusk",true],
+["fold1",null,null,true],
+["+",null,null,true],
+["orbitPink",null,null,true]
+]
+}
+]
+}
+}
+},
  "print":"pad",
  "_about":"HIPPOPOTAMUS (sculpt overlay, 2026-11-05): a 1.5 m bull, 3.7 m head and body -- a broad barrel slung low between very short pillar legs, the belly a hand off the knees; a huge boxy head, the face pinched behind a muzzle WIDER than the brow with swollen lip pads, the eyes, ears and nostrils raised on top in a line; folds round the thick neck; four-toed feet; a short flat tail. Grey-brown above, pink below and round eyes, ears and lips. (2026-11-08, ears2.py) The EARS (ears2.py): small round cupped sheets (sharp.js `fin`) high on the head, pink in the hollow; the roots faired.",
  "sculpt":{
@@ -124,5 +169,6 @@
 ],
 "eyes":{"at":[1.47,1.3,0.2],"from":[1.36,1.22,0],"r":0.028,"iris":"@eye","pupil":"round","lid":"@lid"},
 "shade":{"back":0.84,"belly":1.1,"low":0.96,"on":"@skin"}
-}
+},
+ "_variants":"VARIANTS: Metamynodon (EXTINCT: the RHINOCEROS THAT LIVED AS A HIPPO in the rivers of Dakota 33 million years ago, 1.3 m at the shoulder and 3 m long: a barrel on short thick legs, no horn, the eyes high up, canine tusks; its bones fill old channels called after it)"
 }

@@ -285,7 +285,7 @@ def index_add(path, category):
 def render(path, name, views=("side", "front", "q", "rear", "head"), out=None, dress=None, extra=None):
     """screenshots of the species in assets.html (cshot.py: real GPU headless, one at a time): <out>/<name>_<view>.png.
     dress: {"coat": i} or {"variant": "nanny"}; extra: a list of {"js", "wait", "shot"} steps of your own after the views"""
-    out = out or os.environ.get("DOZEN_SHOTS", os.path.join(HERE, "_shots"))
+    out = out or os.environ.get("DOZEN_SHOTS", "/home/martin/store/apps/multiverse/temp/shots")
     os.makedirs(out, exist_ok=True)
     args = [sys.executable, os.path.join(HERE, "cshot.py"), path, name, out, ",".join(views)]
     if dress: args += ["--dress", json.dumps(dress)]

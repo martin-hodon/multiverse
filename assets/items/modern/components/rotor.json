@@ -4,15 +4,17 @@
  "category": "components",
  "era": "1880-2030",
  "region": "everywhere",
- "_about": "blades round a hub, turning about y: a helicopter's rotor (long, thin), a propeller (short, twisted) turned by its parent",
+ "_about": "blades round a hub, turning about y, by `shape`: a helicopter's rotor (wing), a propeller (airscrew), a ship's screw, a table fan (fan), a ceiling fan (paddle); turned by its parent",
  "params": {
+  "shape": "airscrew",
   "n": 4,
   "R": 5.0,
   "c": 0.3,
   "t": 0.04,
   "pitch": 6,
   "hubR": 0.18,
-  "hubH": 0.3
+  "hubH": 0.3,
+  "root": "hubR * 0.8"
  },
  "materials": {
   "blade": "paint-black",
@@ -21,24 +23,17 @@
  "parts": [
   {
    "id": "blade",
-   "type": "box",
+   "type": "vane",
    "material": "blade",
-   "size": [
-    "R",
-    "t",
-    "c"
-   ],
-   "at": [
-    0,
-    0,
-    0,
-    0,
-    "pitch",
-    0
-   ],
+   "length": "R",
+   "chord": "c",
+   "thick": "t",
+   "shape": "shape",
+   "pitch": "pitch",
+   "root": "root",
    "around": {
     "n": "n",
-    "r": "R / 2 + hubR * 0.8",
+    "r": "root",
     "plane": "xz"
    }
   },

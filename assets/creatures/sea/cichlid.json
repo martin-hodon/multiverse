@@ -1,0 +1,111 @@
+{
+ "kind":"parts",
+ "facet":false,
+ "flags":{"fly":{"alt":[0.2,1],"speed":[0.15,0.5],"hz":2.2}},
+ "colors":{
+"body":"#f0c41e",
+"back":"#e8b81a",
+"pale":"#f6dc6a",
+"fin":"#f0c83a",
+"fin2":"#f2dc90",
+"edge":"#16161a",
+"tail":"#f0c83a",
+"bar":"#24304a",
+"gill":"#a07a10",
+"dark":"#1a160a"
+},
+ "coats":[
+{
+"each":"name body back pale fin fin2 tail gill edge params",
+"rows":[
+["yellow lab"],
+[""],
+["zebra mbuna","#8ab4e0","#6a98d0","#b8d0e8","#a8c8ec","#c8d8e8","#a0c0e4","#3a5478","#9abce4",{"bars":true}],
+["red zebra","#e87a30","#dc6a24","#f0a468","#ec8a44","#f0b088","#ec8a44","#a04a18","#f0a060"],
+["dark cock","#3a3a4a","#2c2c3a","#4c4c60","#8aa0d0","#6a7090","#6a80b8","#1c1c28","#14141c"]
+]
+}
+],
+ "params":{"bars":false},
+ "_about":"A CICHLID of Lake Malawi, a mbuna (2027-01-01, code/tools/creaturegen/rework/living5/fishes.py): 11 cm, blunt and deep, grazing the weed from the sunlit rocks. From one or two ancestors the great lakes of Africa have bred MORE THAN A THOUSAND KINDS within a few hundred thousand years, each with its own teeth, table and colours, the quickest making of species known; most mothers carry the eggs and then the young in their MOUTH. Coats: the yellow lab, lemon with a black edge to the fins; the zebra mbuna, sky blue with dark bars (`bars`); the red zebra hen, orange; the auratus cock, dark.",
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[0.055,0,0],"c":[0.0242,0,0],"b":[-0.0066,0,0],"r1":0.0133,"r2":0.01064},"pos":[0,0,0],"color":"@body"},
+{
+"color":"@body",
+"each":"id parent shape size pos anim",
+"rows":[
+["mid","body","tube",{"a":[0,0,0],"c":[-0.0077,0,0],"b":[-0.0154,0,0],"r1":0.01064,"r2":0.00665},[-0.0066,0,0],{"axis":"y","deg":3,"speed":2.2,"phase":0}],
+["stock","mid","",{"a":[0,0,0],"c":[-0.0066,0,0],"b":[-0.0132,0,0],"r1":0.00665,"r2":0.00399},[-0.0154,0,0],{"axis":"y","deg":9,"speed":2.2,"phase":-0.9}],
+["tail","stock","tri",{"a":[0,0,0],"b":[-0.0198,0.0133,0],"c":[-0.0198,-0.0133,0],"r":0.00133},[-0.0132,0,0],{"axis":"y","deg":15,"speed":2.2,"phase":-1.8}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.00086,"tris":[3200,1100]},
+"shade":{"back":"@back","belly":"@pale","k":0.0055,"at":0.0055,"mode":"mix","tol":0.3},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"each":"id bone",
+"columns":{
+"c":{"packed":"fe)y(##}W*V-#&_&#&f%#&?#&9#&.##&,##%*#&(#&(#&%#0","row":3,"per":100000,"back":1},
+"r":{"packed":"u-z(u-iQ%x:[,^[%s0b/##`)d'##y(c&##u&Y%##X&K##c&G##p%I##s&t%##S%C##5Ig(i'X%yNv-k&","row":3,"per":100000,"back":1},
+"k":{"packed":"s%^*p)Y%I51/3;1/4I","row":1,"per":100000,"back":1,"flat":1}
+},
+"rows":[["trunk0"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+","mid"],["+",""],["+","stock"],["+",""],["+","tail"]]
+},
+{
+"mirror":true,
+"each":"id type pts|4|100000|0 color k kc op",
+"rows":[["mouth","horn","dg)w*##d&X2w*R9?Z0{&S&t%","@dark"],["gill","tube","zR'VKv@g%r/b?v,0|%`AE##y)h9R,/","@gill",0.00011,0.00055,"paint"]]
+},
+{
+"type":"membrane",
+"r":0.00012,
+"pat":"finrays",
+"each":"id pts|3|100000|0 tris bones skin nrm color frame mirror",
+"rows":[
+["dorsal","am&xa%##y([,##t-h4##Y;i-##qHh&##mH^%##qHS)##}Dm&##`A+##e<W'##j7T*##`+V.##z(R2##o'_0##f&i.##]%[)##",[10,11,12,9,10,12,8,9,12,1,2,3,1,3,4,8,12,13,7,8,13,6,7,13,1,4,5,1,5,6,1,6,13,1,13,14,15,0,1,1,14,15],["body","mid","stock"],[0,0,0,0,0,0,1,1,1,2,2,2,2,2,2,2],{"packed":"#&fP#}%","row":3,"per":1000,"back":0},"@fin",{"o":[-0.00165,0.00987,0],"u":[-0.9835,0.18092,0],"v":[-0.18092,-0.9835,0],"r":0.03132}],
+["anal","e<yX%##n'U+##`+_2##f1_,##j7a&##e<R%##`Ah(##f1j.##f&n4##q'W0##z(q+##f&w'##",[6,7,8,5,6,8,5,8,9,4,5,9,1,2,3,1,3,4,1,4,9,1,9,10,11,0,1,1,10,11],["body","mid","stock"],[0,0,1,1,1,1,2,2,2,2,2,2],{"packed":"#&eP#e%","row":3,"per":1000,"back":0},"",{"o":[-0.0165,-0.00917,0],"u":[-0.91127,-0.4118,0],"v":[-0.4118,0.91127,0],"r":0.01539}],
+["pectoral","xl&t1aEu(`&[*n-n(f0l39Y.n9l){+_*p)u&|,t)d1b0Gj-w3[(l){+W&u&",[9,0,1,9,1,2,4,5,6,3,4,6,3,6,7,2,3,7,9,2,7,7,8,9],["body"],[0,0,0,0,0,0,0,0,0,0],{"packed":"}QKv}k%gi]%#X%","row":3,"per":100000,"back":0},"@fin2",{"o":[0.02483,-0.00367,0.00779],"u":[-0.84402,-0.03802,0.53496],"v":[-0.36267,-0.69437,-0.62155],"r":0.01374},true],
+["pelvic","Tx%c_%i1w(]*Q&r-i0}'a6d1s'{>]2i'y(f&Y%X5X7z)p2z0t'[0l*n%U*]'G",[9,0,1,9,1,2,8,9,2,7,8,2,7,2,3,6,7,3,6,3,4,4,5,6],["body"],[0,0,0,0,0,0,0,0,0,0],{"packed":"T|)g{EhkS&#X%","row":3,"per":100000,"back":0},"@edge",{"o":[0.01704,-0.01338,0.00302],"u":[-0.78954,-0.59085,0.1659],"v":[-0.61075,0.73002,-0.30668],"r":0.01637},true],
+["caudal","o]'h<##}.^(##R:j,##|9U*##R:q'##d1_(##y(X0##v%Z0##Z%Z0#&]0##Y%Z0##w%Z0##z(X0##e1_(##S:q'##}9U*##S:j,##~.^(##",[4,5,6,3,4,6,11,12,13,11,13,14,3,6,7,2,3,7,10,11,14,10,14,15,17,0,1,17,1,2,17,2,7,9,10,15,9,15,16,8,9,16,7,8,16,7,16,17],["tail"],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"#&fP#[&","row":3,"per":1000,"back":0},"@tail",{"o":[-0.033,0,0],"u":[-0.95228,0.30522,0],"v":[-0.30522,-0.95228,0],"r":0.02252}]
+]
+},
+{
+"type":"ell",
+"k":0.00011,
+"kc":0.00066,
+"color":"@bar",
+"op":"paint",
+"when":"bars",
+"each":"id",
+"columns":{"c":{"packed":"n4:##}:9##P#&:#,:#&","row":3,"per":10000,"back":1},"r":{"packed":"`,xV%uX&##r0#,Y'#&h-#&q0##","row":3,"per":100000,"back":0}},
+"rows":[["bar0"],["+"],["+"],["+"],["+"],["+"]]
+},
+{
+"k":0.00011,
+"op":"paint",
+"each":"id type kc color c r when pts|4|100000|0",
+"rows":[
+["bar6","ell",0.00066,"@bar",[-0.0308,0.0011,0],[0.00187,0.00715,0.022],"bars"],
+["edgeD","tube",0.00033,"@edge",null,null,null,"uX&cR&##y)`n%~(#&`n%V.#&yT%Q)#&"]
+]
+}
+],
+"eyes":{
+"at":[0.0451,0.00242,0.00595],
+"from":[0.044,0.0022,0],
+"r":0.00264,
+"color":"#0a0a08",
+"iris":"#c89a30",
+"pupil":"round",
+"lid":"@body",
+"sink":0.35,
+"bone":"body"
+}
+},
+ "name":"cichlid"
+}

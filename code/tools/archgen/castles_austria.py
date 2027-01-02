@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""CASTLES OF AUSTRIA on their surveyed plans (osm/<name>.json), on stronghold.py; Hohensalzburg and Hochosterwitz are castles_danube.py's.
+
+MEASURED: the outlines of houses, towers and walls, the hills. ESTIMATED unless said: storeys, windows, the wards' levels. NOT BUILT: the rooms.
+    python3 code/tools/archgen/castles_austria.py [name ...]"""
+import sys
+from castlekit import ptd
+from kit import ROUND
+from massing import row
+from stronghold import Hold, SUR
+
+
+def hohenwerfen():
+    K = Hold("hohenwerfen", (5, 10), 585); PL = dict(role="plaster")
+    U = [(-57, -12), (-52, -17), (-25, -25), (-3, -29), (-1, -16), (1, 20), (0, 39), (-8, 47), (-16, 46), (-57, 66), (-64, 61), (-66, 48), (-59, 5)]; L = [(-60, -12), (-52, -18), (-25, -26), (0, -31), (24, -35), (100, -33), (104, -28), (84, 4), (41, 58), (26, 74), (17, 62), (20, 50), (2, 42), (-20, 51), (-45, 67), (-60, 93), (-69, 92), (-78, 48), (-80, 15), (-72, 0)]
+    K.ward("upper castle", U, 90, drop=3, walls=[U[3:10]], guns=2.4, t=1, about="the inner castle's wall"); K.ward("lower castle", L, [(-30, -22, 89), (15, -25, 85), (20, 0, 83), (50, -20, 76), (98, -30, 64), (76, 0, 67), (40, 30, 66), (28, 62, 58), (-64, 86, 84), (-74, 30, 86)], drop=7, walls=[L + L[:1]], guns=2.4, t=1, about="the outer wall round the three courts down the rock")
+    K.road("way up", [(-10, 200, .3), (-34, 160, 16), (-14, 122, 32), (14, 98, 46), (24, 76, 56), (32, 58, 59.5), (52, 30, 65), (72, 4, 67.6), (74, -14, 70), (54, -24, 76), (31, -16, 82.4), (20, -14, 83.4), (0, -12.4, 88.4), (-8, -14.5, 90), (-30, -8, 90), (-41, 8, 90), (-43, 24, 90)], 3, "the way up through the gates from court to court"); K.country(margin=60, reach=52, trees=90, tree="pine", rock=1.15, near=4, ledge=3.4, road_side=6, abouts={"rock": "the rock in the gap of the Salzach"})
+    w = [row(1, 1, 1.3, every=4.2, end=2, **SUR), row(.9, 1.1, 1.5, every=4, end=2, **SUR)]; W3 = [w[0], w[1], w[1]]
+    for n, P in (("palas north west", [(-57, 5), (-46, 4.3), (-45, 14.6), (-53, 15)]), ("palas north", [(-37, 3.8), (-15.7, 1.4), (-13.8, 13), (-32, 14), (-36, 14.1)]), ("palas east", [(-32, 14), (-13.8, 13), (-11.6, 30.5), (-1.3, 30), (-1.2, 37.8), (-8, 45.7), (-16.2, 45.4), (-28.4, 32.7)]), ("palas south", [(-28.4, 32.7), (-16.2, 45.4), (-57.4, 64.4), (-62.3, 60.4), (-57.2, 49.4), (-48.3, 50.9), (-35.5, 44.6), (-32, 39.5)]), ("palas west", [(-57, 5), (-53.2, 14.8), (-57.2, 49.4), (-62.3, 60.4), (-63.5, 48.5)])): K.block(n, P, 12, roof=48, n=3, win=W3, foot=5, t=1, about="THE PALAS round its court, a prison for three archbishops' worth of troublesome nobles" if n == "palas north" else None, **PL)
+    K.gate("palas gate", [(-46, 4.3), (-37, 3.8), (-36, 14.1), (-45, 14.6)], 90, 3, 3.8, [4.4, 3.8, 3.8], W3, roof=("hip", 48), foot=4, t=1, **PL)
+    K.block("bell tower", [(-20, -6), (-8.5, -6), (-8.5, 5), (-20, 5)], 24, "tower", ("hip", 60), n=5, win=[None, None, w[0], None, w[1]], foot=4, t=1.4, about="THE BELL TOWER, the keep of the inner castle, with a bell of 1568 that weighs four and a half tons"); K.block("chapel", [(-54, -8.9), (-57, 4.4), (-44, 4), (-43, -8.6)], 9, "gothic", 52, n=1, foot=5, win=[row(2, 1.1, 3, ROUND, every=4, end=2, **SUR)], about="the chapel, its apse a tower of the wall", **PL); K.drum("apse tower", (-51, -15), 3.5, 11, "turret", 58, foot=6, n=10)
+    K.block("armoury", 89923640, 8, roof=50, n=2, win=w, foot=6, about="the armoury of the middle court")
+    for n, c, r, h, y in (("falcon tower", (77, 3), 7.6, 12, 66), ("salzach tower", (101, -31), 5.4, 13, 64), ("north tower", (24, -33), 5, 11, 83), ("wind tower", (-65, 91), 6.6, 13, 83), ("west tower", (-77, 46), 3.4, 9, 86)): K.drum(n, c, r, h, "tower", 50, y=y, foot=14, about={"falcon tower": "the round towers of 1525-1565, built after the peasants had burnt the castle"}.get(n))
+    for n, c, s in (("first gate", (28, 67), (4.6, 4)), ("second gate", (66, 12), (4.4, 3.6)), ("third gate", (24, -14.8), (4.4, 3.6))): K.gate_on(n, c, 9, 7, s, [w[1]] * 2, 2.8, 3.8, ("hip", 48), about="the lowest of the gates" if n == "first gate" else None)
+    K.well(-46, 30, 90, 1.1, about="the well in the palas court"); K.trees("court limes", "linden", 12, [(60, -24), (70, -22), (40, 20)], "limes in the middle court"); K.seats("falconry benches", [(44 + 4 * i, 42 - 5 * i, (.8, .6)) for i in range(4)], ); K.flag("flag", 98, -22, None, 12, ("#c8102e", "#ffffff"), "Salzburg's red and white")
+    K.done("Hohenwerfen Castle", "HOHENWERFEN on its rock 155 m over the Salzach, built by archbishop Gebhard in 1075-1078 to hold the pass for the pope against the emperor, and made what it is from 1525 to 1565. Archbishop Wolf Dietrich was locked up here by his own successor; falcons fly from it now. "
+           "One walks up through three gates and courts into the palas court; the houses are shut, half of the hill's height is left out, levels are estimated.", era="1075-1565", region="Austria, Salzburg", stone=["#aba290", "#969080", "#beb5a3", "#7f7667"], plaster=["#ded3bd", "#cfc3ac", "#e9dfcb", "#b9ad96"], roof="shingle", signature=["bell tower", "palas north", "falcon tower", "wind tower"])
+
+
+def kreuzenstein():
+    K = Hold("kreuzenstein", (2, -5), 236)
+    O = [(-26.9, -38.4), (-34.2, -34.6), (-40, -20.7), (-45, 1.7), (-44.4, 15), (-41.7, 21.9), (-32.2, 18.3), (-.3, 27.6), (19, 28.6), (37.5, 23.8), (49.6, 8.6), (47.1, -8.8), (36.4, -21), (25.9, -27.5), (2, -36.6)]; C = [(-25, -32.5), (-16.3, -32.5), (3.2, -31.5), (17, -27), (26, -20), (33, -16), (40, -9), (43, 4), (38.5, 12), (24, 18.2), (13.5, 19.6), (2.4, 19), (-22.6, 9.6), (-30.5, 1), (-34.2, -5.5), (-30.5, -25)]
+    K.ward("core", C, 37, drop=1, walls=[], bare=True); K.ward("outer ward", O, [(-42, 8, 29), (-15, 18, 32), (18, 24, 36.4), (40, 18, 35), (44, -8, 34), (0, -34, 32), (-36, -20, 30)], drop=4, walls=[O + O[:1]], guns=2.2, t=.9, about="the outer wall")
+    K.road("way in", [(-104, 52, .3), (-90, 20, 12), (-72, 6, 23), (-56, 6, 27.6), (-44, 8, 29), (-36, 9.5, 29.8), (-14, 18.5, 32.2), (8, 23.6, 35.4), (17.5, 22.5, 36.6), (18, 14, 37), (23, 2, 37), (14, -.5, 37), (-2, -6, 37)], 2.8, "the way in, over the bridge and round below the walls into the two courts"); K.country(margin=50, reach=38, trees=60, tree="broadleaf", rock=1.2, near=2, ledge=2.6, road_side=6, abouts={"grass": "the hill north of the Danube"})
+    w = [row(1, 1.1, 1.5, every=4, end=2, **SUR), row(.9, 1.3, 1.9, ptd(.5), every=3.6, end=1.8, tracery=2, **SUR)]; W3 = [w[0], w[1], w[1]]
+    K.block("palas", [(-30.5, -25), (-25, -32.5), (-16.3, -32.5), (3.2, -31.5), (17, -27), (10.5, -14.5), (.7, -17.7), (-20.2, -20.9)], 11, "gothic", 52, n=3, win=W3, foot=6, t=1, about="THE PALAS, its walls set with real windows, doors and carvings bought all over Europe"); K.block("west range", [(-30.5, -25), (-20.2, -20.9), (-23.1, -5.8), (-15.3, 1.1), (-22.6, 9.6), (-30.5, 1), (-34.2, -5.5)], 9, "gothic", 52, n=2, win=w, foot=8)
+    K.block("chapel", [(-15.3, 1.1), (3.7, 7.9), (2.4, 19), (-22.6, 9.6)], 11, "gothic", 58, n=1, foot=7, win=[row(3, 1.4, 5.4, ptd(.5), every=3.8, end=1.8, tracery=2, **SUR)], about="THE CHAPEL, the counts Wilczek's vault below it"); K.block("chapel tower", [(-19, .5), (-13, 2.8), (-15.2, 8.8), (-21.2, 6.5)], 20, "turret", 72, n=4, foot=2)
+    K.block("middle range north", [(10.5, -14.5), (16.9, -7.7), (15.6, -3.7), (7.3, -3.7)], 9, "gothic", 52, n=2, win=w, foot=2); K.gate("middle gate", [(15.6, -3.7), (14, 2.7), (5.4, 2.7), (7.3, -3.7)], 37, 2.8, 3.6, [4.6, 4.4], [w[1]] * 2, roof=("hip", 50), foot=2, t=.9); K.block("middle range south", [(14, 2.7), (13.6, 18.6), (2.4, 19), (3.7, 7.9), (5.4, 2.7)], 9, "gothic", 52, n=2, win=w, foot=6)
+    K.block("north east range", [(17, -27), (26, -20), (33, -16), (40, -9), (42, -3), (36.9, -3.6), (27.2, -13.7), (20.4, -11.3), (10.5, -14.5)], 9, "gothic", 52, n=2, win=w, foot=6); K.block("keep", [(32, -4), (42, -4), (42.5, 5), (33, 5)], 25, "tower", 62, n=5, win=[None, w[0], None, w[1], w[1]], t=1.4, foot=6, about="THE KEEP, with a roof and oriels after Kaschau and the Rhine"); K.block("kitchen range", [(33, 5.2), (42.5, 5.2), (38.5, 12), (24, 18.2), (23.1, 13.3), (35, 9)], 7, "gothic", 52, n=2, win=w, foot=6)
+    K.gate_on("gate tower", (-42, 8.5), 9, 7, (4.6, 4), [w[1]] * 2, 2.8, 3.6, ("hip", 58), about="the gate tower behind the bridge"); K.drum("powder tower", (-38, 19), 4, 10, "tower", 60, y=29, foot=8); K.drum("north tower", (-32, -33), 3.6, 11, "tower", 60, y=31, foot=8)
+    K.well(30, -6, 37, 1.1, about="the well in the inner court"); K.trees("court linden", "linden", 11, [(20, -4)], "the linden of the inner court"); K.seats("benches", [(-28, 12, (0, 1)), (26, 1, (0, -1))]); K.flag("flag", 37.3, .5, 63, 8, ("#c8102e", "#ffffff", "#c8102e"), "the flag on the keep"); K.guns("yard guns", [(-36, -12, (-1, .2))], about="an old gun behind the wall")
+    K.done("Kreuzenstein Castle", "KREUZENSTEIN north of Vienna: the Swedes blew up the medieval castle in 1645. Count Hans Wilczek, who had paid for the expedition that found Franz Josef Land, had it built anew from 1874 to 1906 by the architect Carl Gangolf Kayser as the castle that should have been, with true medieval pieces from all Europe; many films were made in it. "
+           "One walks in by the gate tower, round under the walls and into both courts; the houses are shut, heights and levels are estimated.", era="1874-1906", region="Austria, Lower Austria", stone=["#b0a48e", "#9b8f79", "#c3b8a2", "#857a65"], roof="tile", signature=["keep", "palas", "chapel", "chapel tower"])
+
+
+ALL = {"hohenwerfen": hohenwerfen, "kreuzenstein": kreuzenstein}
+if __name__ == "__main__":
+    for n in sys.argv[1:] or ALL: ALL[n]()

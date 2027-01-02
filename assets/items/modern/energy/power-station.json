@@ -1,0 +1,1538 @@
+{
+ "kind": "item",
+ "name": "Power station",
+ "category": "infrastructure",
+ "era": "1955-2030",
+ "region": "everywhere",
+ "_about": "a coal-fired power station of the later 20th century with its two natural-draught cooling towers (items/modern/energy/cooling-tower), laid out the way the heat goes: the coal heaps (+z), the belt beside them and the long gallery up to the head of the bunker bay; two boiler houses 72 m high; the ducts through the electrostatic precipitators on their legs and hoppers to the chimney, 173 m high with its red bands; on the other side the long glazed turbine hall, the generators' transformers and the cooling-water pipes to the towers; the control block at the hall's end. About 310 x 300 m",
+ "params": {},
+ "materials": {
+  "clad": {
+   "pick": [
+    "#a9b0b2",
+    "#b5b2a6",
+    "#98a5ab"
+   ]
+  },
+  "clad2": "#7f8a8f",
+  "band": {
+   "pick": [
+    "#4f7896",
+    "#6b8f78",
+    "#a5623f"
+   ]
+  },
+  "roof": "#50565a",
+  "glass": "glass",
+  "brick": "#9a5a42",
+  "concrete": "concrete",
+  "shell": "#b9b7af",
+  "steel": "#8b9296",
+  "dark": "#3a3f43",
+  "red": "#b0392c",
+  "coal": "#1d1d1f",
+  "asphalt": "asphalt"
+ },
+ "parts": [
+  {
+   "id": "tower",
+   "use": "items/modern/energy/cooling-tower",
+   "at": [
+    [
+     -120,
+     0,
+     -62
+    ],
+    [
+     -120,
+     0,
+     62,
+     180,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "yard",
+   "type": "box",
+   "material": "asphalt",
+   "size": [
+    202,
+    0.05,
+    150
+   ],
+   "at": [
+    39.0,
+    0.025,
+    0.0
+   ]
+  },
+  {
+   "id": "turbineHall",
+   "type": "box",
+   "material": "clad",
+   "size": [
+    32,
+    27,
+    124
+   ],
+   "at": [
+    -24.0,
+    13.5,
+    0.0
+   ]
+  },
+  {
+   "id": "turbinePlinth",
+   "type": "box",
+   "material": "concrete",
+   "size": [
+    32.5,
+    4,
+    124.8
+   ],
+   "at": [
+    -24.15,
+    2.0,
+    0.0
+   ]
+  },
+  {
+   "id": "turbineRoof",
+   "type": "box",
+   "material": "roof",
+   "size": [
+    33.2,
+    1,
+    126
+   ],
+   "at": [
+    -24.4,
+    27.5,
+    0.0
+   ]
+  },
+  {
+   "id": "turbineVent",
+   "type": "box",
+   "material": "roof",
+   "size": [
+    6,
+    2.5,
+    104
+   ],
+   "at": [
+    -24.0,
+    29.25,
+    0.0
+   ]
+  },
+  {
+   "id": "hallGlass",
+   "type": "box",
+   "material": "glass",
+   "size": [
+    0.4,
+    13,
+    116
+   ],
+   "at": [
+    -40.1,
+    14.5,
+    0.0
+   ]
+  },
+  {
+   "id": "hallMullion",
+   "type": "box",
+   "material": "roof",
+   "size": [
+    0.3,
+    13,
+    0.5
+   ],
+   "at": [
+    -40.35,
+    14.5,
+    0
+   ],
+   "along": {
+    "n": 30,
+    "from": [
+     0,
+     0,
+     -57.9
+    ],
+    "to": [
+     0,
+     0,
+     57.9
+    ]
+   }
+  },
+  {
+   "id": "bunkerBay",
+   "type": "box",
+   "material": "clad2",
+   "size": [
+    12,
+    48,
+    100
+   ],
+   "at": [
+    -2.0,
+    24.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bunkerRoof",
+   "type": "box",
+   "material": "roof",
+   "size": [
+    12.5,
+    1,
+    100.8
+   ],
+   "at": [
+    -2.15,
+    48.5,
+    0.0
+   ]
+  },
+  {
+   "id": "bunkerHead",
+   "type": "box",
+   "material": "clad2",
+   "size": [
+    10,
+    9,
+    104
+   ],
+   "at": [
+    -2.0,
+    53.5,
+    4.0
+   ]
+  },
+  {
+   "id": "bunkerHeadRoof",
+   "type": "box",
+   "material": "roof",
+   "size": [
+    10.6,
+    0.6,
+    104.6
+   ],
+   "at": [
+    -2.0,
+    58.3,
+    4.0
+   ]
+  },
+  {
+   "id": "boilerHouse",
+   "type": "box",
+   "material": "clad",
+   "size": [
+    42,
+    72,
+    42
+   ],
+   "at": [
+    [
+     25,
+     36,
+     -26
+    ],
+    [
+     25,
+     36,
+     26
+    ]
+   ]
+  },
+  {
+   "id": "boilerLink",
+   "type": "box",
+   "material": "clad2",
+   "size": [
+    35.5,
+    56,
+    10
+   ],
+   "at": [
+    22.25,
+    28.0,
+    0.0
+   ]
+  },
+  {
+   "id": "boilerRoof",
+   "type": "box",
+   "material": "roof",
+   "size": [
+    43.2,
+    1.2,
+    43.2
+   ],
+   "at": [
+    [
+     25,
+     72.6,
+     -26
+    ],
+    [
+     25,
+     72.6,
+     26
+    ]
+   ]
+  },
+  {
+   "id": "boilerBand",
+   "type": "box",
+   "material": "band",
+   "size": [
+    42.4,
+    6,
+    42.4
+   ],
+   "at": [
+    [
+     25,
+     65,
+     -26
+    ],
+    [
+     25,
+     65,
+     26
+    ]
+   ]
+  },
+  {
+   "id": "boilerStair",
+   "type": "box",
+   "material": "clad2",
+   "size": [
+    6,
+    76,
+    5.2
+   ],
+   "at": [
+    [
+     31,
+     38,
+     -49.5
+    ],
+    [
+     31,
+     38,
+     49.5
+    ]
+   ]
+  },
+  {
+   "id": "boilerVent",
+   "type": "box",
+   "material": "roof",
+   "size": [
+    20,
+    3,
+    5
+   ],
+   "at": [
+    [
+     25,
+     74.6,
+     -26
+    ],
+    [
+     25,
+     74.6,
+     26
+    ]
+   ]
+  },
+  {
+   "id": "ductIn",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    14,
+    7,
+    9
+   ],
+   "at": [
+    [
+     52.5,
+     22,
+     -37
+    ],
+    [
+     52.5,
+     22,
+     -17
+    ],
+    [
+     52.5,
+     22,
+     17
+    ],
+    [
+     52.5,
+     22,
+     37
+    ]
+   ]
+  },
+  {
+   "id": "precipitator",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    26,
+    16,
+    15
+   ],
+   "at": [
+    [
+     72,
+     20,
+     -37
+    ],
+    [
+     72,
+     20,
+     -17
+    ],
+    [
+     72,
+     20,
+     17
+    ],
+    [
+     72,
+     20,
+     37
+    ]
+   ]
+  },
+  {
+   "id": "hopper",
+   "type": "plate",
+   "material": "steel",
+   "outline": [
+    [
+     -6,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     1.0,
+     -7
+    ],
+    [
+     -1.0,
+     -7
+    ]
+   ],
+   "thick": 13,
+   "at": [
+    [
+     65.5,
+     12,
+     -37
+    ],
+    [
+     65.5,
+     12,
+     -17
+    ],
+    [
+     65.5,
+     12,
+     17
+    ],
+    [
+     65.5,
+     12,
+     37
+    ],
+    [
+     78.5,
+     12,
+     -37
+    ],
+    [
+     78.5,
+     12,
+     -17
+    ],
+    [
+     78.5,
+     12,
+     17
+    ],
+    [
+     78.5,
+     12,
+     37
+    ]
+   ]
+  },
+  {
+   "id": "precipitatorLeg",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.45,
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    12.2,
+    0
+   ],
+   "sides": 8,
+   "at": [
+    [
+     59.5,
+     0,
+     -44
+    ],
+    [
+     59.5,
+     0,
+     -30
+    ],
+    [
+     59.5,
+     0,
+     -24
+    ],
+    [
+     59.5,
+     0,
+     -10
+    ],
+    [
+     59.5,
+     0,
+     10
+    ],
+    [
+     59.5,
+     0,
+     24
+    ],
+    [
+     59.5,
+     0,
+     30
+    ],
+    [
+     59.5,
+     0,
+     44
+    ],
+    [
+     72,
+     0,
+     -44
+    ],
+    [
+     72,
+     0,
+     -30
+    ],
+    [
+     72,
+     0,
+     -24
+    ],
+    [
+     72,
+     0,
+     -10
+    ],
+    [
+     72,
+     0,
+     10
+    ],
+    [
+     72,
+     0,
+     24
+    ],
+    [
+     72,
+     0,
+     30
+    ],
+    [
+     72,
+     0,
+     44
+    ],
+    [
+     84.5,
+     0,
+     -44
+    ],
+    [
+     84.5,
+     0,
+     -30
+    ],
+    [
+     84.5,
+     0,
+     -24
+    ],
+    [
+     84.5,
+     0,
+     -10
+    ],
+    [
+     84.5,
+     0,
+     10
+    ],
+    [
+     84.5,
+     0,
+     24
+    ],
+    [
+     84.5,
+     0,
+     30
+    ],
+    [
+     84.5,
+     0,
+     44
+    ]
+   ]
+  },
+  {
+   "id": "rectifier",
+   "type": "box",
+   "material": "dark",
+   "size": [
+    3,
+    2,
+    3
+   ],
+   "at": [
+    [
+     66,
+     29,
+     -37
+    ],
+    [
+     66,
+     29,
+     -17
+    ],
+    [
+     66,
+     29,
+     17
+    ],
+    [
+     66,
+     29,
+     37
+    ],
+    [
+     78,
+     29,
+     -37
+    ],
+    [
+     78,
+     29,
+     -17
+    ],
+    [
+     78,
+     29,
+     17
+    ],
+    [
+     78,
+     29,
+     37
+    ]
+   ]
+  },
+  {
+   "id": "ductOut",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    10,
+    7,
+    9
+   ],
+   "at": [
+    [
+     89.5,
+     22,
+     -37
+    ],
+    [
+     89.5,
+     22,
+     -17
+    ],
+    [
+     89.5,
+     22,
+     17
+    ],
+    [
+     89.5,
+     22,
+     37
+    ]
+   ]
+  },
+  {
+   "id": "flueMain",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    8,
+    8,
+    92
+   ],
+   "at": [
+    98,
+    22,
+    0
+   ]
+  },
+  {
+   "id": "flueToStack",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    20,
+    8,
+    9
+   ],
+   "at": [
+    110,
+    22,
+    0
+   ]
+  },
+  {
+   "id": "flueLeg",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.5,
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    18.2,
+    0
+   ],
+   "sides": 8,
+   "at": [
+    [
+     98,
+     0,
+     -42
+    ],
+    [
+     98,
+     0,
+     -26
+    ],
+    [
+     98,
+     0,
+     -8
+    ],
+    [
+     98,
+     0,
+     8
+    ],
+    [
+     98,
+     0,
+     26
+    ],
+    [
+     98,
+     0,
+     42
+    ]
+   ]
+  },
+  {
+   "id": "chimney",
+   "type": "lathe",
+   "material": "shell",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     9.5,
+     0
+    ],
+    [
+     6.0,
+     90
+    ],
+    [
+     4.6,
+     170
+    ],
+    [
+     0,
+     170
+    ]
+   ],
+   "sides": 32,
+   "at": [
+    124,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "chimneyBand0",
+   "type": "lathe",
+   "material": "red",
+   "profile": [
+    [
+     5.9925,
+     95
+    ],
+    [
+     5.73,
+     110
+    ]
+   ],
+   "sides": 32,
+   "caps": false,
+   "at": [
+    124,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "chimneyBand1",
+   "type": "lathe",
+   "material": "red",
+   "profile": [
+    [
+     5.4675,
+     125
+    ],
+    [
+     5.205,
+     140
+    ]
+   ],
+   "sides": 32,
+   "caps": false,
+   "at": [
+    124,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "chimneyBand2",
+   "type": "lathe",
+   "material": "red",
+   "profile": [
+    [
+     4.9443,
+     154.9
+    ],
+    [
+     4.6818,
+     169.9
+    ]
+   ],
+   "sides": 32,
+   "caps": false,
+   "at": [
+    124,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "chimneyFlue",
+   "type": "lathe",
+   "material": "dark",
+   "profile": [
+    [
+     0,
+     170
+    ],
+    [
+     3.6,
+     170
+    ],
+    [
+     3.6,
+     173
+    ],
+    [
+     0,
+     173
+    ]
+   ],
+   "sides": 24,
+   "at": [
+    124,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "chimneyGallery",
+   "type": "lathe",
+   "material": "steel",
+   "profile": [
+    [
+     4.5,
+     0
+    ],
+    [
+     7.2,
+     0
+    ],
+    [
+     7.2,
+     1.2
+    ],
+    [
+     7.1,
+     1.2
+    ],
+    [
+     7.1,
+     0.2
+    ],
+    [
+     4.5,
+     0.2
+    ],
+    [
+     4.5,
+     0
+    ]
+   ],
+   "sides": 32,
+   "caps": false,
+   "at": [
+    [
+     124,
+     88.8,
+     0
+    ],
+    [
+     124,
+     148,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "coalYard",
+   "type": "box",
+   "material": "concrete",
+   "size": [
+    116,
+    0.12,
+    84
+   ],
+   "at": [
+    72.0,
+    0.06,
+    130.0
+   ]
+  },
+  {
+   "id": "coal",
+   "type": "loft",
+   "material": "coal",
+   "stations": [
+    [
+     18,
+     1.0,
+     0.1,
+     0.6,
+     0.3
+    ],
+    [
+     30,
+     15,
+     0.1,
+     11,
+     0.8
+    ],
+    [
+     114,
+     15,
+     0.1,
+     11,
+     0.8
+    ],
+    [
+     126,
+     1.0,
+     0.1,
+     0.6,
+     0.3
+    ]
+   ],
+   "round": 0.05,
+   "seg": 1,
+   "at": [
+    [
+     0,
+     0,
+     108
+    ],
+    [
+     0,
+     0,
+     150
+    ]
+   ]
+  },
+  {
+   "id": "transferTower",
+   "type": "box",
+   "material": "clad2",
+   "size": [
+    10,
+    18,
+    10
+   ],
+   "at": [
+    -2.0,
+    9.0,
+    180.0
+   ]
+  },
+  {
+   "id": "transferRoof",
+   "type": "box",
+   "material": "roof",
+   "size": [
+    10.8,
+    0.6,
+    10.8
+   ],
+   "at": [
+    -2.0,
+    18.3,
+    180.0
+   ]
+  },
+  {
+   "id": "conveyorLow",
+   "type": "box",
+   "material": "clad2",
+   "size": [
+    120.2532,
+    3.2,
+    3.6
+   ],
+   "at": [
+    62.0,
+    6.1,
+    180.0,
+    180.0,
+    0,
+    3.719
+   ]
+  },
+  {
+   "id": "conveyorLowLeg0-1",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.3,
+   "from": [
+    92.0,
+    0,
+    182.6
+   ],
+   "to": [
+    92.0,
+    2.65,
+    181.2
+   ],
+   "sides": 8
+  },
+  {
+   "id": "conveyorLowLeg01",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.3,
+   "from": [
+    92.0,
+    0,
+    177.4
+   ],
+   "to": [
+    92.0,
+    2.65,
+    178.8
+   ],
+   "sides": 8
+  },
+  {
+   "id": "conveyorLowLeg1-1",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.3,
+   "from": [
+    62.0,
+    0,
+    182.6
+   ],
+   "to": [
+    62.0,
+    4.6,
+    181.2
+   ],
+   "sides": 8
+  },
+  {
+   "id": "conveyorLowLeg11",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.3,
+   "from": [
+    62.0,
+    0,
+    177.4
+   ],
+   "to": [
+    62.0,
+    4.6,
+    178.8
+   ],
+   "sides": 8
+  },
+  {
+   "id": "conveyorLowLeg2-1",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.3,
+   "from": [
+    32.0,
+    0,
+    182.6
+   ],
+   "to": [
+    32.0,
+    6.55,
+    181.2
+   ],
+   "sides": 8
+  },
+  {
+   "id": "conveyorLowLeg21",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.3,
+   "from": [
+    32.0,
+    0,
+    177.4
+   ],
+   "to": [
+    32.0,
+    6.55,
+    178.8
+   ],
+   "sides": 8
+  },
+  {
+   "id": "conveyor",
+   "type": "box",
+   "material": "clad2",
+   "size": [
+    128.39,
+    3.2,
+    3.6
+   ],
+   "at": [
+    -2.0,
+    33.0,
+    115.0,
+    90.0,
+    0,
+    18.1527
+   ]
+  },
+  {
+   "id": "conveyorLeg0-1",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.3,
+   "from": [
+    -4.6,
+    0,
+    161.36
+   ],
+   "to": [
+    -3.2,
+    16.3,
+    161.36
+   ],
+   "sides": 8
+  },
+  {
+   "id": "conveyorLeg01",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.3,
+   "from": [
+    0.6,
+    0,
+    161.36
+   ],
+   "to": [
+    -0.8,
+    16.3,
+    161.36
+   ],
+   "sides": 8
+  },
+  {
+   "id": "conveyorLeg1-1",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.3,
+   "from": [
+    -4.6,
+    0,
+    139.4
+   ],
+   "to": [
+    -3.2,
+    23.5,
+    139.4
+   ],
+   "sides": 8
+  },
+  {
+   "id": "conveyorLeg11",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.3,
+   "from": [
+    0.6,
+    0,
+    139.4
+   ],
+   "to": [
+    -0.8,
+    23.5,
+    139.4
+   ],
+   "sides": 8
+  },
+  {
+   "id": "conveyorLeg2-1",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.3,
+   "from": [
+    -4.6,
+    0,
+    117.44
+   ],
+   "to": [
+    -3.2,
+    30.7,
+    117.44
+   ],
+   "sides": 8
+  },
+  {
+   "id": "conveyorLeg21",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.3,
+   "from": [
+    0.6,
+    0,
+    117.44
+   ],
+   "to": [
+    -0.8,
+    30.7,
+    117.44
+   ],
+   "sides": 8
+  },
+  {
+   "id": "conveyorLeg3-1",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.3,
+   "from": [
+    -4.6,
+    0,
+    95.48
+   ],
+   "to": [
+    -3.2,
+    37.9,
+    95.48
+   ],
+   "sides": 8
+  },
+  {
+   "id": "conveyorLeg31",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.3,
+   "from": [
+    0.6,
+    0,
+    95.48
+   ],
+   "to": [
+    -0.8,
+    37.9,
+    95.48
+   ],
+   "sides": 8
+  },
+  {
+   "id": "conveyorLeg4-1",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.3,
+   "from": [
+    -4.6,
+    0,
+    73.52
+   ],
+   "to": [
+    -3.2,
+    45.1,
+    73.52
+   ],
+   "sides": 8
+  },
+  {
+   "id": "conveyorLeg41",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.3,
+   "from": [
+    0.6,
+    0,
+    73.52
+   ],
+   "to": [
+    -0.8,
+    45.1,
+    73.52
+   ],
+   "sides": 8
+  },
+  {
+   "id": "controlBlock",
+   "type": "box",
+   "material": "brick",
+   "size": [
+    24,
+    14,
+    16
+   ],
+   "at": [
+    -26.0,
+    7.0,
+    74.0
+   ]
+  },
+  {
+   "id": "controlRoof",
+   "type": "box",
+   "material": "roof",
+   "size": [
+    24.8,
+    0.6,
+    16.8
+   ],
+   "at": [
+    -26.0,
+    14.3,
+    74.0
+   ]
+  },
+  {
+   "id": "controlGlass",
+   "type": "box",
+   "material": "glass",
+   "size": [
+    24.2,
+    2,
+    13
+   ],
+   "at": [
+    [
+     -26,
+     3,
+     74
+    ],
+    [
+     -26,
+     7,
+     74
+    ],
+    [
+     -26,
+     11,
+     74
+    ]
+   ]
+  },
+  {
+   "id": "unitTransformer",
+   "type": "box",
+   "material": "dark",
+   "size": [
+    5,
+    5,
+    7
+   ],
+   "at": [
+    [
+     -48,
+     2.5,
+     -36
+    ],
+    [
+     -48,
+     2.5,
+     36
+    ]
+   ]
+  },
+  {
+   "id": "busDuct",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.6,
+   "from": [
+    -46,
+    4.6,
+    0
+   ],
+   "to": [
+    -39,
+    6.5,
+    0
+   ],
+   "sides": 10,
+   "at": [
+    [
+     0,
+     0,
+     -38
+    ],
+    [
+     0,
+     0,
+     -36
+    ],
+    [
+     0,
+     0,
+     -34
+    ],
+    [
+     0,
+     0,
+     34
+    ],
+    [
+     0,
+     0,
+     36
+    ],
+    [
+     0,
+     0,
+     38
+    ]
+   ]
+  },
+  {
+   "id": "coolingPipe",
+   "type": "rod",
+   "material": "steel",
+   "r": 1.3,
+   "from": [
+    -76,
+    1.3,
+    0
+   ],
+   "to": [
+    -40,
+    1.3,
+    0
+   ],
+   "sides": 14,
+   "at": [
+    [
+     0,
+     0,
+     -50
+    ],
+    [
+     0,
+     0,
+     -46
+    ],
+    [
+     0,
+     0,
+     46
+    ],
+    [
+     0,
+     0,
+     50
+    ]
+   ]
+  }
+ ]
+}

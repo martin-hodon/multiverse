@@ -1,0 +1,983 @@
+{
+ "kind": "item",
+ "name": "Mass spectrometer",
+ "category": "modern/lab",
+ "era": "1919-2030",
+ "region": "everywhere",
+ "_about": "a MASS SPECTROMETER of the sector kind on its bench: in the steel can at the left a few molecules are struck by electrons and shot down the vacuum tube; between the poles of the great magnet the heavy ones swing wide and the light ones close, and the detector at the far end counts each sort apart. So isotopes were found (Aston, 1919), rocks are dated and the athletes' samples judged; turbo pumps hum below",
+ "params": {},
+ "materials": {
+  "bench": "#8a949a",
+  "top": "plastic-white",
+  "steel": "chrome",
+  "magnet": {
+   "pick": [
+    "#2f5f8a",
+    "#8a2f2a",
+    "#3a6a4a"
+   ]
+  },
+  "coil": "#a8622e",
+  "black": "plastic-black",
+  "panel": "#cfd6d4",
+  "led": "#45e07a",
+  "screen": "screen",
+  "key": "plastic-grey",
+  "blue": "#2f5fc0"
+ },
+ "parts": [
+  {
+   "id": "benchTop",
+   "type": "box",
+   "material": "top",
+   "size": [
+    1.9,
+    0.05,
+    0.8
+   ],
+   "at": [
+    0,
+    0.775,
+    0
+   ]
+  },
+  {
+   "id": "benchFrame",
+   "type": "box",
+   "material": "bench",
+   "size": [
+    1.8,
+    0.07,
+    0.7
+   ],
+   "at": [
+    0,
+    0.716,
+    0
+   ]
+  },
+  {
+   "id": "benchLegs",
+   "type": "box",
+   "material": "bench",
+   "size": [
+    0.07,
+    0.69,
+    0.07
+   ],
+   "at": [
+    [
+     -0.86,
+     0.345,
+     -0.31
+    ],
+    [
+     -0.86,
+     0.345,
+     0.31
+    ],
+    [
+     0.86,
+     0.345,
+     -0.31
+    ],
+    [
+     0.86,
+     0.345,
+     0.31
+    ]
+   ]
+  },
+  {
+   "id": "benchShelf",
+   "type": "box",
+   "material": "bench",
+   "size": [
+    1.72,
+    0.03,
+    0.62
+   ],
+   "at": [
+    0,
+    0.16,
+    0
+   ]
+  },
+  {
+   "id": "electronics",
+   "type": "box",
+   "material": "black",
+   "size": [
+    0.5,
+    0.5,
+    0.55
+   ],
+   "at": [
+    [
+     0.55,
+     0.425,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "units",
+   "type": "box",
+   "material": "panel",
+   "size": [
+    0.46,
+    0.12,
+    0.01
+   ],
+   "at": [
+    0.55,
+    0,
+    0.279
+   ],
+   "along": {
+    "n": 3,
+    "from": [
+     0,
+     0.26,
+     0
+    ],
+    "to": [
+     0,
+     0.58,
+     0
+    ]
+   }
+  },
+  {
+   "id": "lamps",
+   "type": "rod",
+   "material": "led",
+   "r": 0.007,
+   "from": [
+    0,
+    0,
+    0.283
+   ],
+   "to": [
+    0,
+    0,
+    0.29
+   ],
+   "sides": 8,
+   "at": [
+    [
+     0.38,
+     0.26,
+     0
+    ],
+    [
+     0.42,
+     0.26,
+     0
+    ],
+    [
+     0.46,
+     0.26,
+     0
+    ],
+    [
+     0.38,
+     0.42,
+     0
+    ],
+    [
+     0.42,
+     0.42,
+     0
+    ],
+    [
+     0.46,
+     0.42,
+     0
+    ],
+    [
+     0.38,
+     0.58,
+     0
+    ],
+    [
+     0.42,
+     0.58,
+     0
+    ],
+    [
+     0.46,
+     0.58,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "flightTube",
+   "type": "sweep",
+   "material": "steel",
+   "path": [
+    [
+     -0.32,
+     1.08,
+     0
+    ],
+    [
+     -0.05,
+     1.08,
+     0
+    ],
+    [
+     0.16,
+     1.1,
+     0
+    ],
+    [
+     0.36,
+     1.21,
+     0
+    ],
+    [
+     0.5,
+     1.38,
+     0
+    ],
+    [
+     0.56,
+     1.58,
+     0
+    ],
+    [
+     0.57,
+     1.78,
+     0
+    ]
+   ],
+   "sides": 14,
+   "seg": 4,
+   "r": 0.032
+  },
+  {
+   "id": "pole0",
+   "type": "box",
+   "material": "magnet",
+   "size": [
+    0.34,
+    0.34,
+    0.1
+   ],
+   "at": [
+    0.34,
+    1.24,
+    -0.086
+   ]
+  },
+  {
+   "id": "pole1",
+   "type": "box",
+   "material": "magnet",
+   "size": [
+    0.34,
+    0.34,
+    0.1
+   ],
+   "at": [
+    0.34,
+    1.24,
+    0.086
+   ]
+  },
+  {
+   "id": "yoke",
+   "type": "box",
+   "material": "magnet",
+   "size": [
+    0.44,
+    0.1,
+    0.46
+   ],
+   "at": [
+    0.38,
+    1.02,
+    0
+   ]
+  },
+  {
+   "id": "yokeSides",
+   "type": "box",
+   "material": "magnet",
+   "size": [
+    0.44,
+    0.44,
+    0.09
+   ],
+   "at": [
+    [
+     0.38,
+     1.24,
+     -0.185
+    ],
+    [
+     0.38,
+     1.24,
+     0.185
+    ]
+   ]
+  },
+  {
+   "id": "coils",
+   "type": "lathe",
+   "material": "coil",
+   "profile": [
+    [
+     0.1,
+     0
+    ],
+    [
+     0.15,
+     0
+    ],
+    [
+     0.15,
+     0.035
+    ],
+    [
+     0.1,
+     0.035
+    ],
+    [
+     0.1,
+     0
+    ]
+   ],
+   "sides": 22,
+   "caps": false,
+   "at": [
+    [
+     0.34,
+     1.25,
+     0.229,
+     0,
+     90,
+     0
+    ],
+    [
+     0.34,
+     1.25,
+     -0.264,
+     0,
+     90,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "coilCores",
+   "type": "lathe",
+   "material": "magnet",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     0
+    ],
+    [
+     0.1,
+     0.03
+    ],
+    [
+     0,
+     0.03
+    ]
+   ],
+   "sides": 20,
+   "at": [
+    [
+     0.34,
+     1.25,
+     0.229,
+     0,
+     90,
+     0
+    ],
+    [
+     0.34,
+     1.25,
+     -0.259,
+     0,
+     90,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "magnetFeet",
+   "type": "box",
+   "material": "bench",
+   "size": [
+    0.4,
+    0.17,
+    0.3
+   ],
+   "at": [
+    0.38,
+    0.885,
+    0
+   ]
+  },
+  {
+   "id": "source",
+   "type": "lathe",
+   "material": "steel",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.11,
+     0
+    ],
+    [
+     0.11,
+     0.02
+    ],
+    [
+     0.095,
+     0.022
+    ],
+    [
+     0.095,
+     0.2
+    ],
+    [
+     0.11,
+     0.202
+    ],
+    [
+     0.11,
+     0.222
+    ],
+    [
+     0.05,
+     0.23
+    ],
+    [
+     0.05,
+     0.3
+    ]
+   ],
+   "sides": 24,
+   "at": [
+    -0.6,
+    1.08,
+    0,
+    0,
+    0,
+    -90
+   ]
+  },
+  {
+   "id": "flanges",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.055,
+   "from": [
+    0,
+    1.08,
+    0
+   ],
+   "to": [
+    0.03,
+    1.08,
+    0
+   ],
+   "sides": 18,
+   "at": [
+    [
+     -0.3,
+     0,
+     0
+    ],
+    [
+     -0.05,
+     0,
+     0
+    ],
+    [
+     0.05,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "inlet",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.012,
+   "from": [
+    -0.72,
+    1.08,
+    0
+   ],
+   "to": [
+    -0.6,
+    1.08,
+    0
+   ],
+   "sides": 8
+  },
+  {
+   "id": "sample",
+   "type": "sphere",
+   "material": "blue",
+   "r": 0.035,
+   "at": [
+    -0.74,
+    1.08,
+    0
+   ],
+   "sides": 12
+  },
+  {
+   "id": "sampleStand",
+   "type": "rod",
+   "material": "bench",
+   "r": 0.01,
+   "from": [
+    -0.74,
+    0.8,
+    0
+   ],
+   "to": [
+    -0.74,
+    1.05,
+    0
+   ],
+   "sides": 8
+  },
+  {
+   "id": "sourceCables",
+   "type": "sweep",
+   "material": "black",
+   "path": [
+    [
+     -0.52,
+     1.17,
+     0.03
+    ],
+    [
+     -0.5,
+     1.3,
+     0.1
+    ],
+    [
+     -0.55,
+     1.35,
+     -0.1
+    ],
+    [
+     -0.6,
+     1.1,
+     -0.28
+    ],
+    [
+     -0.58,
+     0.8,
+     -0.34
+    ]
+   ],
+   "sides": 6,
+   "seg": 3,
+   "r": 0.01
+  },
+  {
+   "id": "pumpNeck0",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.035,
+   "from": [
+    -0.5,
+    1.0,
+    0
+   ],
+   "to": [
+    -0.5,
+    1.06,
+    0
+   ],
+   "sides": 14
+  },
+  {
+   "id": "turbo0",
+   "type": "lathe",
+   "material": "steel",
+   "profile": [
+    [
+     0,
+     0.8
+    ],
+    [
+     0.07,
+     0.8
+    ],
+    [
+     0.07,
+     0.84
+    ],
+    [
+     0.055,
+     0.85
+    ],
+    [
+     0.055,
+     0.96
+    ],
+    [
+     0.075,
+     0.965
+    ],
+    [
+     0.075,
+     1.0
+    ],
+    [
+     0,
+     1.0
+    ]
+   ],
+   "sides": 20,
+   "at": [
+    -0.5,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "pumpNeck1",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.035,
+   "from": [
+    -0.12,
+    1.0,
+    0
+   ],
+   "to": [
+    -0.12,
+    1.06,
+    0
+   ],
+   "sides": 14
+  },
+  {
+   "id": "turbo1",
+   "type": "lathe",
+   "material": "steel",
+   "profile": [
+    [
+     0,
+     0.8
+    ],
+    [
+     0.07,
+     0.8
+    ],
+    [
+     0.07,
+     0.84
+    ],
+    [
+     0.055,
+     0.85
+    ],
+    [
+     0.055,
+     0.96
+    ],
+    [
+     0.075,
+     0.965
+    ],
+    [
+     0.075,
+     1.0
+    ],
+    [
+     0,
+     1.0
+    ]
+   ],
+   "sides": 20,
+   "at": [
+    -0.12,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "detector",
+   "type": "lathe",
+   "material": "steel",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.075,
+     0
+    ],
+    [
+     0.075,
+     0.025
+    ],
+    [
+     0.05,
+     0.027
+    ],
+    [
+     0.05,
+     0.14
+    ],
+    [
+     0,
+     0.145
+    ]
+   ],
+   "sides": 20,
+   "at": [
+    0.57,
+    1.77,
+    0
+   ]
+  },
+  {
+   "id": "detectorStay",
+   "type": "box",
+   "material": "bench",
+   "size": [
+    0.04,
+    0.99,
+    0.04
+   ],
+   "at": [
+    0.57,
+    1.295,
+    -0.26,
+    0.0,
+    -0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "detectorArm",
+   "type": "box",
+   "material": "bench",
+   "size": [
+    0.04,
+    0.04,
+    0.24
+   ],
+   "at": [
+    0.57,
+    1.775,
+    -0.15
+   ]
+  },
+  {
+   "id": "preamp",
+   "type": "box",
+   "material": "black",
+   "size": [
+    0.09,
+    0.05,
+    0.07
+   ],
+   "at": [
+    0.57,
+    1.93,
+    0
+   ]
+  },
+  {
+   "id": "monitorPost",
+   "type": "box",
+   "material": "black",
+   "size": [
+    0.05,
+    0.2,
+    0.03
+   ],
+   "at": [
+    0.82,
+    0.88,
+    0.1
+   ]
+  },
+  {
+   "id": "monitor",
+   "type": "box",
+   "material": "black",
+   "size": [
+    0.34,
+    0.24,
+    0.03
+   ],
+   "at": [
+    0.8,
+    1.06,
+    0.14,
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "spectrum",
+   "type": "box",
+   "material": "screen",
+   "size": [
+    0.31,
+    0.21,
+    0.006
+   ],
+   "at": [
+    0.7965,
+    1.06,
+    0.1575,
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "peak0",
+   "type": "box",
+   "material": "led",
+   "size": [
+    0.007,
+    0.03,
+    0.002
+   ],
+   "at": [
+    0.6783,
+    0.985,
+    0.1363,
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "peak1",
+   "type": "box",
+   "material": "led",
+   "size": [
+    0.007,
+    0.06,
+    0.002
+   ],
+   "at": [
+    0.7174,
+    1.0,
+    0.1446,
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "peak2",
+   "type": "box",
+   "material": "led",
+   "size": [
+    0.007,
+    0.15,
+    0.002
+   ],
+   "at": [
+    0.7664,
+    1.045,
+    0.155,
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "peak3",
+   "type": "box",
+   "material": "led",
+   "size": [
+    0.007,
+    0.05,
+    0.002
+   ],
+   "at": [
+    0.7957,
+    0.995,
+    0.1612,
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "peak4",
+   "type": "box",
+   "material": "led",
+   "size": [
+    0.007,
+    0.1,
+    0.002
+   ],
+   "at": [
+    0.8446,
+    1.02,
+    0.1716,
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "peak5",
+   "type": "box",
+   "material": "led",
+   "size": [
+    0.007,
+    0.025,
+    0.002
+   ],
+   "at": [
+    0.8935,
+    0.9825,
+    0.182,
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "keyboard",
+   "type": "box",
+   "material": "key",
+   "size": [
+    0.3,
+    0.018,
+    0.12
+   ],
+   "at": [
+    0.72,
+    0.809,
+    0.31
+   ],
+   "round": 0.004
+  }
+ ]
+}

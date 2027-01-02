@@ -159,5 +159,62 @@
 ],
 "eyes":{"at":[1.01,1.575,0.0646],"from":[1.0272,1.5411,0.0],"r":0.0114,"iris":"@eye","pupil":"bar","lid":"@nose","sink":0.45}
 },
- "tail":{"c":["-1.090*s","1.05*s"],"R":"0.25*s","a0":0,"a1":-0.7,"r1":"0.045*s","r2":"0.03*s","n":3,"sway":12,"speed":0.8}
+ "tail":{"c":["-1.090*s","1.05*s"],"R":"0.25*s","a0":0,"a1":-0.7,"r1":"0.045*s","r2":"0.03*s","n":3,"sway":12,"speed":0.8},
+ "variants":{
+"saola":{
+"own":true,
+"scale":0.72,
+"colors":{
+"body":"#5a3c2a",
+"front":"#5a3c2a",
+"neck":"#54382a",
+"head":"#4e3528",
+"muzzle":"#f0eade",
+"ear":"#54382a",
+"leg":"#2a201b",
+"back":"#4a3022",
+"belly":"#7a5840",
+"throat":"#6a4a36",
+"black":"#241a16",
+"white":"#f2ece0",
+"chin":"#f2ece0",
+"upleg":"#3a2a20",
+"hornc":"#2a211c"
+},
+"sculpt":{
+"shape":[
+{
+"each":"id r pts|4|100000|1 root|3|10000000|0 edge|3|10000000|1 thick fair type bone c k color hair",
+"rows":[
+["neck",[0.3654,0.16148,0.115345]],
+["ear",null,null,"aiwi(Vrwu+zs`-uhR&Qxm'tcn(","zdRi(V~Zu+fyy.~eVk(U_jq+U]V'z}M~qe%Zhf(pl0Qx&ZmCV{.Qq)tr9[r*QW&ov2Qk+Q~(ov2Qk+Q~(ju4V{.Qc/Zr:z}MQ[R%e~u%urY%~lV(~t|'jfK~tU%VRs%`T.~{2zs7Zr*~|-ax/oR)~b/kz+oR)~|-kz+Zr*~a4ax/~j+~R:[w1`Y=~jh%ogM",0.00645254,{"r":0.01112214,"sink":3}],
+["dorsal",null,"QkGV]l&##Qf&ogMZwm&##~e&##Qu%#(u5#(y,#(t5#(o>#(`Y%#0uX&#(y,#(z,#(y,#(z,#(t5#(o>#(t5#(jG#&"],
+["dorsalN",[0.3322,0.0171,0.0171]],
+["horn",null,[[0.9,1.6,0.03,0.029],[0.8777551,1.62524781,0.03313411,0.02863265],[0.84571429,1.66157434,0.03764431,0.02810204],[0.80877551,1.7012828,0.04262099,0.02740816],[0.77093294,1.73813411,0.04731487,0.02655977],[0.73008746,1.77553936,0.05209329,0.02558309],[0.68620991,1.81329446,0.05701166,0.02441983],[0.64,1.85,0.062,0.023],[0.59075802,1.88588921,0.06715743,0.02148105],[0.5387172,1.92119534,0.07244315,0.01978717],[0.48597668,1.95451895,0.07757726,0.01749854],[0.43271137,1.98521866,0.08243149,0.01404665],[0.37341108,2.01539359,0.08742566,0.00893294],[0.31830904,2.04172012,0.09189504,0.00366764],[0.28,2.06,0.095,0.0]]],
+["tailS",[0.026,0.075,0.024],null,null,null,null,null,"ell","tail",[-0.865,0.8,0],0.015,"@black",0.9]
+]
+},
+{
+"op":"paint",
+"color":"@white",
+"each":"id type kc bone mirror c r pts|4|1000|0 rot",
+"rows":[
+["tailCream","ell",0.006,"tail",null,[-0.85,0.88,0],[0.05,0.022,0.05]],
+["rumpStripe","",0.008,null,true,[-0.77,0.99,0.1],[0.03,0.09,0.05],null,[0,0,-20]],
+["faceS0","tube",0.004,"head",true,null,null,"pNil%[&2p&38(u%l%7)"],
+["+","",0.004,"",true,null,null,"zLzg%V'6Q(-.&k'AK'"],
+["hoofW0","ell",0.005,"legFLl",true,[0.395,0.12,0.14],[0.05,0.018,0.05]],
+["+","",0.005,"legHLl",true,[-0.53,0.11,0.14],[0.05,0.018,0.05]]
+]
+},
+{
+"drop":true,
+"each":"id",
+"rows":[["gland"],["tailHair"],["flankBand"],["thighF0"],["throatStripe"],["throatLow"],["garterF"],["garterH"],["blaze"],["eyeStripe"],["strap"]]
+}
+]
+}
+}
+},
+ "_variants":"VARIANTS: saola (the saola of the Annamite mountains between Laos and Vietnam, 85 cm at the shoulder, unknown to science until hunters' horns were seen on a wall in 1992, and hardly ever met alive: chestnut brown, a face painted with WHITE STRIPES, and two long smooth horns nearly PARALLEL, swept back in line with the nose)"
 }

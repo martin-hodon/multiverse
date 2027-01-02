@@ -12,7 +12,8 @@
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import r4, at
-from monument import Site, box
+from monument import box
+from precinct import Grounds
 from ravenna import rails
 
 Q = math.pi / 2; PT = {"profile": "pointed", "spread": .4}; RD = {"profile": "semicircular"}
@@ -22,7 +23,7 @@ lead = {"parts": ["kind:dome", "kind:vault"], "surface": "roof", "pattern": "roo
 
 
 class Mosque:
-    def __init__(m, key, name): m.S = Site(key, name); m.A = m.S.D.add; m.gold = ["alem", "minarets/finial"]; m.D = m.S.D
+    def __init__(m, key, name): m.S = Grounds(key, name); m.A = m.S.D.add; m.gold = ["alem", "minarets/finial"]; m.D = m.S.D
 
     def interior(m, name, plan, h, pl, **k): m.A(name, {"type": "interior", "plan": plan, "height": r4(h), "at": pl, **k})
 
@@ -149,7 +150,7 @@ class Mosque:
         A("mihrab frame", box(1.0, .8, 6.2, [at(d * 1.75, 0, z - .4) for d in (-1, 1)]), about="THE MIHRAB, marble, toward Mecca"); A("mihrab head", box(4.5, .8, 2.0, [at(0, 6.2, z - .4)])); A("mihrab crest", {"type": "screen", "outline": [[-2.25, 0], [2.25, 0], [1.2, 1.0], [0, 2.2], [-1.2, 1.0]], "t": .3, "at": [at(0, 8.18, z - .4)]})
         A("mihrab niche", box(2.5, .1, 6.25, [at(0, 0, z - .05)])); A("mihrab hood", {"type": "loft", "axis": "y", "sides": 10, "smooth": 0, "sections": [{"s": q, "u": 0, "v": 0, "a": a, "b": b, "n": 1.2} for q, a, b in ((0, .05, .05), (.5, .5, .25), (1.0, .9, .45), (1.5, 1.24, .68))], "at": [at(0, 4.72, z - .1)]}, about="its hood of stalactites"); A("candlesticks", {"type": "column", "radius": .22, "height": 2.3, "sides": 10, "taper": .7, "at": [at(d * 2.9, 0, z - 1.3) for d in (-1, 1)]}, about="brass candlesticks as tall as a man")
         n = round(minbar / .27); x = 4.6; ln = n * .3; z1 = z - 1.7; A("minbar", {"type": "flight", "width": 1.1, "run": .3, "rise": r4(minbar / n), "steep": True, "base": 0, "top": minbar, "landing": 1.3, "railing": False, "at": [at(x, 0, z1 - ln, -Q)]}, about="THE MINBAR, a marble stair up to the preacher's place")
-        A("minbar sides", {"type": "screen", "outline": [[0, 0], [ln, 0], [ln, minbar + .8], [0, .8]], "t": .1, "at": [at(x + q, 0, z1 - ln, -Q) for q in (-.05, 1.15)]}); A("minbar gate", box(.18, .22, 3.0, [at(x + q, 0, z1 - ln - .15) for q in (.0, 1.1)])); A("minbar gate head", box(1.5, .3, .6, [at(x + .55, 3.0, z1 - ln - .15)])); A("minbar posts", box(.12, .12, 2.3, [at(x + q, minbar, z1 + w) for q in (.08, 1.02) for w in (.1, 1.2)])); A("minbar hood", {"type": "dome", "radius": .95, "thickness": 0, "sides": 8, "turn": .5, "head": {"profile": "trigonal", "rise": 3.0}, "at": [at(x + .55, minbar + 2.28, z1 + .65)]})
+        A("minbar sides", {"type": "screen", "outline": [[0, 0], [ln + 1.3, 0], [ln + 1.3, minbar + .8], [ln, minbar + .8], [0, .8]], "t": .1, "at": [at(x + q, 0, z1 - ln, -Q) for q in (-.05, 1.15)]}); A("minbar gate", box(.18, .22, 3.0, [at(x + q, 0, z1 - ln - .15) for q in (.0, 1.1)])); A("minbar gate head", box(1.5, .3, .6, [at(x + .55, 3.0, z1 - ln - .15)])); A("minbar posts", box(.12, .12, 2.3, [at(x + q, minbar, z1 + w) for q in (.08, 1.02) for w in (.1, 1.2)])); A("minbar hood", {"type": "dome", "radius": .95, "thickness": 0, "sides": 8, "turn": .5, "head": {"profile": "trigonal", "rise": 3.0}, "at": [at(x + .55, minbar + 2.28, z1 + .65)]})
         y = 4.6; L = []; k = 40; C = lambda r, i, yy: [r4(r * math.cos(2 * math.pi * i / k)), yy, r4(r * math.sin(2 * math.pi * i / k))]
         for r in (lampR, lampR * .62): L += [C(r, i, y) + C(r, i + 1, y) for i in range(k)]
         L += [C(lampR, i, y) + C(lampR * .62, i, y) for i in range(0, k, 5)]; A("lamp chains", rails([C(lampR, i, y) + C(lampR, i, r4(yc(lampR) + .1)) for i in range(0, k, 10)], .035)); A("lamp rings", rails(L, .07), about="THE LAMPS, great iron rings hung low over the carpet")

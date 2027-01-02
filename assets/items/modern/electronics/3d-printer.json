@@ -1,0 +1,647 @@
+{
+ "kind": "item",
+ "name": "3D printer",
+ "category": "electronics",
+ "era": "1984-2030",
+ "region": "everywhere",
+ "_about": "a 3D PRINTER building a vase: a frame of aluminium bars, the heated bed that slides to and fro, the gantry climbing two screws, and on it the hot nozzle that lays a thread of melted plastic layer on layer, drawn from the spool on top. Hull's stereolithograph of 1984 hardened resin with light; the thread printer stands in schools and garages since 2009",
+ "params": {},
+ "materials": {
+  "bar": {
+   "pick": [
+    "gunmetal",
+    "aluminium"
+   ]
+  },
+  "black": "plastic-black",
+  "steel": "steel",
+  "bed": "#2c3034",
+  "thread": {
+   "pick": [
+    "#e06a2a",
+    "#2f8ac0",
+    "#4ab04a",
+    "#d83a5a"
+   ]
+  },
+  "screen": "screen",
+  "brass": "brass",
+  "knob": "plastic-grey"
+ },
+ "parts": [
+  {
+   "id": "railsX",
+   "type": "box",
+   "material": "bar",
+   "size": [
+    0.42,
+    0.04,
+    0.03
+   ],
+   "at": [
+    [
+     0,
+     0.035,
+     -0.17
+    ],
+    [
+     0,
+     0.035,
+     0.17
+    ]
+   ]
+  },
+  {
+   "id": "railsZ",
+   "type": "box",
+   "material": "bar",
+   "size": [
+    0.06,
+    0.04,
+    0.42
+   ],
+   "at": [
+    0,
+    0.036,
+    0
+   ]
+  },
+  {
+   "id": "feet",
+   "type": "box",
+   "material": "black",
+   "size": [
+    0.03,
+    0.015,
+    0.03
+   ],
+   "at": [
+    [
+     -0.19,
+     0.0075,
+     -0.17
+    ],
+    [
+     -0.19,
+     0.0075,
+     0.17
+    ],
+    [
+     0.19,
+     0.0075,
+     -0.17
+    ],
+    [
+     0.19,
+     0.0075,
+     0.17
+    ]
+   ]
+  },
+  {
+   "id": "uprights",
+   "type": "box",
+   "material": "bar",
+   "size": [
+    0.03,
+    0.46,
+    0.03
+   ],
+   "at": [
+    0.195,
+    0.285,
+    -0.04
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "topBar",
+   "type": "box",
+   "material": "bar",
+   "size": [
+    0.42,
+    0.03,
+    0.03
+   ],
+   "at": [
+    0,
+    0.53,
+    -0.04
+   ]
+  },
+  {
+   "id": "sideBars",
+   "type": "box",
+   "material": "bar",
+   "size": [
+    0.03,
+    0.03,
+    0.34
+   ],
+   "at": [
+    0.195,
+    0.04,
+    0
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "carriage",
+   "type": "box",
+   "material": "black",
+   "size": [
+    0.14,
+    0.012,
+    0.16
+   ],
+   "at": [
+    0,
+    0.064,
+    0.02
+   ]
+  },
+  {
+   "id": "springs",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    0.012,
+    0.022,
+    0.012
+   ],
+   "at": [
+    [
+     -0.06,
+     0.08,
+     -0.05
+    ],
+    [
+     -0.06,
+     0.08,
+     0.09
+    ],
+    [
+     0.06,
+     0.08,
+     -0.05
+    ],
+    [
+     0.06,
+     0.08,
+     0.09
+    ]
+   ]
+  },
+  {
+   "id": "bed",
+   "type": "box",
+   "material": "bed",
+   "size": [
+    0.235,
+    0.006,
+    0.235
+   ],
+   "at": [
+    0,
+    0.0935,
+    0.02
+   ]
+  },
+  {
+   "id": "vase",
+   "type": "lathe",
+   "material": "thread",
+   "profile": [
+    [
+     0,
+     0.0965
+    ],
+    [
+     0.018,
+     0.1
+    ],
+    [
+     0.0242,
+     0.106
+    ],
+    [
+     0.0283,
+     0.112
+    ],
+    [
+     0.0287,
+     0.118
+    ],
+    [
+     0.0254,
+     0.124
+    ],
+    [
+     0.0196,
+     0.13
+    ],
+    [
+     0.0131,
+     0.136
+    ],
+    [
+     0.0084,
+     0.142
+    ],
+    [
+     0.007,
+     0.148
+    ],
+    [
+     0.005,
+     0.148
+    ],
+    [
+     0,
+     0.147
+    ]
+   ],
+   "sides": 22,
+   "at": [
+    0,
+    0,
+    0.03
+   ]
+  },
+  {
+   "id": "screws",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.005,
+   "from": [
+    0.165,
+    0.045,
+    -0.04
+   ],
+   "to": [
+    0.165,
+    0.51,
+    -0.04
+   ],
+   "sides": 8,
+   "mirror": "x"
+  },
+  {
+   "id": "motors",
+   "type": "box",
+   "material": "black",
+   "size": [
+    0.042,
+    0.042,
+    0.042
+   ],
+   "at": [
+    0.165,
+    0.045,
+    -0.04
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "gantry",
+   "type": "box",
+   "material": "bar",
+   "size": [
+    0.39,
+    0.026,
+    0.02
+   ],
+   "at": [
+    0,
+    0.2,
+    -0.015
+   ]
+  },
+  {
+   "id": "gantryEnds",
+   "type": "box",
+   "material": "black",
+   "size": [
+    0.05,
+    0.05,
+    0.012
+   ],
+   "at": [
+    0.18,
+    0.2,
+    -0.021
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "xMotor",
+   "type": "box",
+   "material": "black",
+   "size": [
+    0.042,
+    0.042,
+    0.04
+   ],
+   "at": [
+    -0.228,
+    0.205,
+    -0.035
+   ]
+  },
+  {
+   "id": "head",
+   "type": "box",
+   "material": "black",
+   "size": [
+    0.055,
+    0.07,
+    0.035
+   ],
+   "at": [
+    0,
+    0.198,
+    0.0155
+   ],
+   "round": 0.004
+  },
+  {
+   "id": "fan",
+   "type": "lathe",
+   "material": "knob",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.018,
+     0
+    ],
+    [
+     0.018,
+     0.006
+    ],
+    [
+     0,
+     0.006
+    ]
+   ],
+   "sides": 16,
+   "at": [
+    0,
+    0.208,
+    0.032,
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "nozzle",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0.001,
+     0.1475
+    ],
+    [
+     0.003,
+     0.152
+    ],
+    [
+     0.0075,
+     0.155
+    ],
+    [
+     0.0075,
+     0.164
+    ],
+    [
+     0,
+     0.164
+    ]
+   ],
+   "sides": 10,
+   "at": [
+    0.0,
+    0,
+    0.018
+   ]
+  },
+  {
+   "id": "spoolAxle",
+   "type": "rod",
+   "material": "black",
+   "r": 0.012,
+   "from": [
+    0,
+    0.6,
+    -0.11
+   ],
+   "to": [
+    0,
+    0.6,
+    0.03
+   ],
+   "sides": 12
+  },
+  {
+   "id": "spoolStand",
+   "type": "box",
+   "material": "black",
+   "size": [
+    0.02,
+    0.075,
+    0.02
+   ],
+   "at": [
+    [
+     0,
+     0.575,
+     -0.04
+    ]
+   ]
+  },
+  {
+   "id": "spool",
+   "type": "lathe",
+   "material": "black",
+   "profile": [
+    [
+     0.026,
+     -0.033
+    ],
+    [
+     0.095,
+     -0.033
+    ],
+    [
+     0.095,
+     -0.029
+    ],
+    [
+     0.026,
+     -0.029
+    ]
+   ],
+   "sides": 26,
+   "caps": false,
+   "double": true,
+   "at": [
+    [
+     0,
+     0.6,
+     0.0,
+     0,
+     90,
+     0
+    ],
+    [
+     0,
+     0.6,
+     0.062,
+     0,
+     90,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "filament",
+   "type": "lathe",
+   "material": "thread",
+   "profile": [
+    [
+     0.03,
+     -0.029
+    ],
+    [
+     0.08,
+     -0.029
+    ],
+    [
+     0.08,
+     0.029
+    ],
+    [
+     0.03,
+     0.029
+    ]
+   ],
+   "sides": 26,
+   "caps": false,
+   "at": [
+    0,
+    0.6,
+    0.0,
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "feed",
+   "type": "sweep",
+   "material": "thread",
+   "path": [
+    [
+     0.078,
+     0.6,
+     0.0
+    ],
+    [
+     0.1,
+     0.5,
+     0.01
+    ],
+    [
+     0.06,
+     0.34,
+     0.02
+    ],
+    [
+     0.005,
+     0.28,
+     0.02
+    ],
+    [
+     0,
+     0.23,
+     0.018
+    ]
+   ],
+   "sides": 5,
+   "seg": 3,
+   "r": 0.0015
+  },
+  {
+   "id": "console",
+   "type": "box",
+   "material": "black",
+   "size": [
+    0.11,
+    0.065,
+    0.02
+   ],
+   "at": [
+    0.14,
+    0.072,
+    0.205,
+    0,
+    -30,
+    0
+   ]
+  },
+  {
+   "id": "consoleScreen",
+   "type": "box",
+   "material": "screen",
+   "size": [
+    0.065,
+    0.04,
+    0.003
+   ],
+   "at": [
+    0.127,
+    0.0775,
+    0.2145,
+    0,
+    -30,
+    0
+   ]
+  },
+  {
+   "id": "consoleKnob",
+   "type": "lathe",
+   "material": "knob",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.01,
+     0
+    ],
+    [
+     0.01,
+     0.012
+    ],
+    [
+     0,
+     0.012
+    ]
+   ],
+   "sides": 14,
+   "at": [
+    0.178,
+    0.077,
+    0.2145,
+    0.0,
+    59.9993,
+    0.0
+   ]
+  }
+ ]
+}

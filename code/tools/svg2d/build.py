@@ -48,7 +48,7 @@ def main(argv):
     os.makedirs(OUT, exist_ok=True)
     # (several agents build their own groups at once: the index's read-merge-write is done under a lock file, and the
     #  index is written to a temporary file and renamed, so a reader never sees it half written)
-    lock = open(os.path.join(OUT, ".index.lock"), "w")
+    lock = open(os.path.join(OUT, "../temp/index2d.lock"), "w")
     fcntl.flock(lock, fcntl.LOCK_EX)
     index = {e["id"]: e for e in json.load(open(idx_path))} if os.path.exists(idx_path) and words else {}
     for k in ids:

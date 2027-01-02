@@ -1,0 +1,168 @@
+{
+ "kind": "item",
+ "name": "Artillery wheel",
+ "category": "components",
+ "era": "1900-1930",
+ "region": "everywhere",
+ "_about": "the wheel of the first motor cars: twelve wooden spokes from a bolted steel hub to a wooden felloe, a narrow high-pressure tyre on its clincher rim, a brass hub cap -- the axle along z, the outside face at +z",
+ "params": {
+  "r": 0.38,
+  "t": 0.045,
+  "n": 12,
+  "hr": 0.075
+ },
+ "materials": {
+  "tyre": "rubber",
+  "awood": "#1b1b1c",
+  "arim": "#1b1b1c",
+  "ahub": "steel",
+  "acap": "brass"
+ },
+ "parts": [
+  {
+   "id": "tyre",
+   "type": "ring",
+   "material": "tyre",
+   "r": "r - t",
+   "tube": "t",
+   "at": [
+    0,
+    0,
+    0,
+    0,
+    90,
+    0
+   ],
+   "sides": 8
+  },
+  {
+   "id": "felloe",
+   "type": "lathe",
+   "material": "arim",
+   "profile": [
+    [
+     "r - t * 2.9",
+     "-t * 0.7"
+    ],
+    [
+     "r - t * 1.6",
+     "-t * 0.85"
+    ],
+    [
+     "r - t * 1.6",
+     "t * 0.85"
+    ],
+    [
+     "r - t * 2.9",
+     "t * 0.7"
+    ],
+    [
+     "r - t * 2.9",
+     "-t * 0.7"
+    ]
+   ],
+   "caps": false,
+   "sides": 28,
+   "at": [
+    0,
+    0,
+    0,
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "spoke",
+   "type": "rod",
+   "material": "awood",
+   "r": 0.018,
+   "from": [
+    "hr * 0.7",
+    0,
+    0
+   ],
+   "to": [
+    "r - t * 2.5",
+    0,
+    0
+   ],
+   "sides": 6,
+   "r0": 0.02,
+   "r1": 0.014,
+   "around": {
+    "n": "n",
+    "r": 0,
+    "plane": "xy"
+   }
+  },
+  {
+   "id": "hub",
+   "type": "lathe",
+   "material": "ahub",
+   "profile": [
+    [
+     0,
+     -0.08
+    ],
+    [
+     "hr",
+     -0.05
+    ],
+    [
+     "hr",
+     0.035
+    ],
+    [
+     "hr * 0.5",
+     0.04
+    ],
+    [
+     "hr * 0.5",
+     0.07
+    ],
+    [
+     0,
+     0.07
+    ]
+   ],
+   "sides": 14,
+   "at": [
+    0,
+    0,
+    0,
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "cap",
+   "type": "lathe",
+   "material": "acap",
+   "profile": [
+    [
+     "hr * 0.48",
+     0.06
+    ],
+    [
+     "hr * 0.44",
+     0.1
+    ],
+    [
+     0,
+     0.11
+    ]
+   ],
+   "sides": 12,
+   "at": [
+    0,
+    0,
+    0,
+    0,
+    90,
+    0
+   ]
+  }
+ ]
+}

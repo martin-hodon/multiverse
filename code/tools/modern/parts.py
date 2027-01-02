@@ -4,7 +4,7 @@ a spoked wheel (a bicycle's, a wheelchair's), a seat (a car's, a bus's, a train'
 signal), a bogie (a railway vehicle's two-axle truck), a rotor and a propeller, a screen (a monitor's, a television's,
 a phone's). Each is in its own frame and says which way it faces. (The other modules write their own: vehicles.py the
 door leaf and the car's pieces, machines.py the track, the lug wheel and the cab, furniture.py the slab door...)"""
-from kit import item, box, rod, lathe, loft, sphere, ring, use, write, across, sweep
+from kit import item, box, rod, lathe, loft, sphere, ring, use, write, across, sweep, vane
 
 
 def wheel():
@@ -84,12 +84,12 @@ def screen():
 
 
 def rotor():
-    # A ROTOR (a helicopter's) or a PROPELLER (an aircraft's, a boat's): `n` blades round the y axis from a hub
-    return item("Rotor", "components", "blades round a hub, turning about y: a helicopter's rotor (long, thin), a propeller (short, twisted) turned by its parent",
+    # A ROTOR (a helicopter's), a PROPELLER (an aircraft's), a ship's SCREW, a FAN's wheel: `n` blades of a `shape` (code/js/items/vane.js) round the y axis from a hub
+    return item("Rotor", "components", "blades round a hub, turning about y, by `shape`: a helicopter's rotor (wing), a propeller (airscrew), a ship's screw, a table fan (fan), a ceiling fan (paddle); turned by its parent",
         {"blade": "paint-black", "hub": "steel"}, [
-            box("blade", "blade", ["R", "t", "c"], [0, 0, 0, 0, "pitch", 0], around={"n": "n", "r": "R / 2 + hubR * 0.8", "plane": "xz"}),
+            vane("blade", "blade", "R", "c", "t", shape="shape", pitch="pitch", root="root", around={"n": "n", "r": "root", "plane": "xz"}),
             lathe("hub", "hub", [[0, "-hubH / 2"], ["hubR", "-hubH / 2"], ["hubR", "hubH / 2"], ["hubR * 0.5", "hubH * 0.8"], [0, "hubH * 0.9"]], [0, 0, 0], sides=12),
-        ], params={"n": 4, "R": 5.0, "c": 0.3, "t": 0.04, "pitch": 6, "hubR": 0.18, "hubH": 0.3})
+        ], params={"shape": "airscrew", "n": 4, "R": 5.0, "c": 0.3, "t": 0.04, "pitch": 6, "hubR": 0.18, "hubH": 0.3, "root": "hubR * 0.8"})
 
 
 def write_all():

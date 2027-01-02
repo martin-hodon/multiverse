@@ -101,6 +101,7 @@ export const TOOL_ITEMS = {
   harp: "items/tools/harp", lyre: "items/tools/lyre", guitar: "items/tools/guitar", oar: "items/tools/oar",
   oud: "items/tools/oud", pipa: "items/tools/pipa", shamisen: "items/tools/shamisen", sitar: "items/tools/sitar",   // (the world's: periods.json `music`)
   koto: "items/tools/koto", erhu: "items/tools/erhu", ney: "items/tools/ney", aulos: "items/tools/aulos",
+  balalaika: "items/tools/balalaika", banjo: "items/tools/banjo", accordion: "items/tools/accordion", clarinet: "items/tools/clarinet", saxophone: "items/tools/saxophone",
 };
 export function toolItem(tool) {
   const [name, s] = String(tool).split("#");

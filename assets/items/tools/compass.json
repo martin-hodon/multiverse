@@ -1,0 +1,1077 @@
+{
+ "kind": "item",
+ "name": "Compass",
+ "category": "tools/science",
+ "era": "1190-2030",
+ "region": "everywhere",
+ "_about": "THE MAGNETIC COMPASS: the mariner's (style mariner: the card with its rose of winds and a lily for the north, the needle fixed beneath it, turning in a brass bowl that hangs level in two gimbal rings in its box however the ship rolls) or the pocket compass of surveyors, soldiers and walkers (pocket: a blued needle on a pin over the dial, in a brass case whose lid `open` lifts). China's geomancers had the needle by the eleventh century, its sailors soon after, Europe's by 1190",
+ "params": {
+  "style": {
+   "pick": [
+    "mariner",
+    "pocket"
+   ]
+  },
+  "open": {
+   "pick": [
+    1
+   ]
+  }
+ },
+ "materials": {
+  "wood": {
+   "pick": [
+    "mahogany",
+    "walnut",
+    "oak"
+   ]
+  },
+  "brass": "brass",
+  "card": "paint-cream",
+  "ink": "#1d2230",
+  "red": "#a8322a",
+  "needle": "steel-blue",
+  "steel": "steel",
+  "glass": "window-glass",
+  "dark": "mouth-dark"
+ },
+ "parts": [
+  {
+   "id": "floor",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.21,
+    0.01,
+    0.21
+   ],
+   "at": [
+    0,
+    0.005,
+    0
+   ],
+   "when": {
+    "style": "mariner"
+   }
+  },
+  {
+   "id": "wallsX",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.01,
+    0.1,
+    0.21
+   ],
+   "at": [
+    0.1,
+    0.06,
+    0
+   ],
+   "mirror": "x",
+   "when": {
+    "style": "mariner"
+   }
+  },
+  {
+   "id": "wallsZ",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.19,
+    0.1,
+    0.01
+   ],
+   "at": [
+    0,
+    0.06,
+    0.1
+   ],
+   "mirror": "z",
+   "when": {
+    "style": "mariner"
+   }
+  },
+  {
+   "id": "gimbal",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0.0825,
+     -0.005
+    ],
+    [
+     0.0855,
+     -0.005
+    ],
+    [
+     0.0855,
+     0.005
+    ],
+    [
+     0.0825,
+     0.005
+    ],
+    [
+     0.0825,
+     -0.005
+    ]
+   ],
+   "sides": 28,
+   "caps": false,
+   "when": {
+    "style": "mariner"
+   },
+   "at": [
+    0,
+    0.088,
+    0
+   ]
+  },
+  {
+   "id": "gimbalPinsX",
+   "type": "rod",
+   "material": "brass",
+   "r": 0.003,
+   "from": [
+    0.084,
+    0.088,
+    0
+   ],
+   "to": [
+    0.097,
+    0.088,
+    0
+   ],
+   "sides": 6,
+   "mirror": "x",
+   "when": {
+    "style": "mariner"
+   }
+  },
+  {
+   "id": "gimbalPinsZ",
+   "type": "rod",
+   "material": "brass",
+   "r": 0.003,
+   "from": [
+    0,
+    0.088,
+    0.073
+   ],
+   "to": [
+    0,
+    0.088,
+    0.085
+   ],
+   "sides": 6,
+   "mirror": "z",
+   "when": {
+    "style": "mariner"
+   }
+  },
+  {
+   "id": "bowl",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0,
+     0.03
+    ],
+    [
+     0.03,
+     0.03
+    ],
+    [
+     0.058,
+     0.046
+    ],
+    [
+     0.07,
+     0.072
+    ],
+    [
+     0.071,
+     0.1
+    ],
+    [
+     0.0755,
+     0.1
+    ],
+    [
+     0.0755,
+     0.104
+    ],
+    [
+     0.068,
+     0.104
+    ],
+    [
+     0.068,
+     0.084
+    ]
+   ],
+   "sides": 28,
+   "caps": false,
+   "when": {
+    "style": "mariner"
+   }
+  },
+  {
+   "id": "card",
+   "type": "lathe",
+   "material": "card",
+   "profile": [
+    [
+     0.066,
+     0.0855
+    ],
+    [
+     0,
+     0.0855
+    ]
+   ],
+   "sides": 28,
+   "double": true,
+   "when": {
+    "style": "mariner"
+   }
+  },
+  {
+   "id": "cardWell",
+   "type": "lathe",
+   "material": "dark",
+   "profile": [
+    [
+     0.069,
+     0.0845
+    ],
+    [
+     0.0655,
+     0.0845
+    ]
+   ],
+   "sides": 28,
+   "caps": false,
+   "double": true,
+   "when": {
+    "style": "mariner"
+   }
+  },
+  {
+   "id": "winds",
+   "type": "plate",
+   "material": "red",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     0.0061,
+     0.0148
+    ],
+    [
+     0,
+     0.046
+    ],
+    [
+     -0.0061,
+     0.0148
+    ]
+   ],
+   "thick": 0.0006,
+   "when": {
+    "style": "mariner"
+   },
+   "at": [
+    [
+     0,
+     0.0861,
+     0,
+     45.0,
+     -90,
+     0
+    ],
+    [
+     0,
+     0.0861,
+     0,
+     135.0,
+     -90,
+     0
+    ],
+    [
+     0,
+     0.0861,
+     0,
+     225.0,
+     -90,
+     0
+    ],
+    [
+     0,
+     0.0861,
+     0,
+     315.0,
+     -90,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "quarters",
+   "type": "plate",
+   "material": "ink",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     0.0073,
+     0.0176
+    ],
+    [
+     0,
+     0.056
+    ],
+    [
+     -0.0073,
+     0.0176
+    ]
+   ],
+   "thick": 0.0006,
+   "when": {
+    "style": "mariner"
+   },
+   "at": [
+    [
+     0,
+     0.0867,
+     0,
+     0.0,
+     -90,
+     0
+    ],
+    [
+     0,
+     0.0867,
+     0,
+     90.0,
+     -90,
+     0
+    ],
+    [
+     0,
+     0.0867,
+     0,
+     180.0,
+     -90,
+     0
+    ],
+    [
+     0,
+     0.0867,
+     0,
+     270.0,
+     -90,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "halfWinds",
+   "type": "plate",
+   "material": "ink",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     0.0046,
+     0.0111
+    ],
+    [
+     0,
+     0.034
+    ],
+    [
+     -0.0046,
+     0.0111
+    ]
+   ],
+   "thick": 0.0006,
+   "when": {
+    "style": "mariner"
+   },
+   "at": [
+    [
+     0,
+     0.0858,
+     0,
+     22.5,
+     -90,
+     0
+    ],
+    [
+     0,
+     0.0858,
+     0,
+     67.5,
+     -90,
+     0
+    ],
+    [
+     0,
+     0.0858,
+     0,
+     112.5,
+     -90,
+     0
+    ],
+    [
+     0,
+     0.0858,
+     0,
+     157.5,
+     -90,
+     0
+    ],
+    [
+     0,
+     0.0858,
+     0,
+     202.5,
+     -90,
+     0
+    ],
+    [
+     0,
+     0.0858,
+     0,
+     247.5,
+     -90,
+     0
+    ],
+    [
+     0,
+     0.0858,
+     0,
+     292.5,
+     -90,
+     0
+    ],
+    [
+     0,
+     0.0858,
+     0,
+     337.5,
+     -90,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cardRim",
+   "type": "lathe",
+   "material": "ink",
+   "profile": [
+    [
+     0.0625,
+     0.0859
+    ],
+    [
+     0.061,
+     0.0859
+    ]
+   ],
+   "sides": 28,
+   "caps": false,
+   "double": true,
+   "when": {
+    "style": "mariner"
+   }
+  },
+  {
+   "id": "lily",
+   "type": "plate",
+   "material": "red",
+   "outline": [
+    [
+     0,
+     0.0635
+    ],
+    [
+     0.005,
+     0.0575
+    ],
+    [
+     0.0085,
+     0.0585
+    ],
+    [
+     0.0055,
+     0.053
+    ],
+    [
+     0.002,
+     0.0535
+    ],
+    [
+     0.0015,
+     0.05
+    ],
+    [
+     -0.0015,
+     0.05
+    ],
+    [
+     -0.002,
+     0.0535
+    ],
+    [
+     -0.0055,
+     0.053
+    ],
+    [
+     -0.0085,
+     0.0585
+    ],
+    [
+     -0.005,
+     0.0575
+    ]
+   ],
+   "thick": 0.0006,
+   "when": {
+    "style": "mariner"
+   },
+   "at": [
+    0,
+    0.0874,
+    0,
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "cap",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0.005,
+     0.087
+    ],
+    [
+     0.003,
+     0.0915
+    ],
+    [
+     0,
+     0.093
+    ]
+   ],
+   "sides": 10,
+   "when": {
+    "style": "mariner"
+   }
+  },
+  {
+   "id": "pane",
+   "type": "lathe",
+   "material": "glass",
+   "profile": [
+    [
+     0.0685,
+     0.1
+    ],
+    [
+     0,
+     0.1
+    ]
+   ],
+   "sides": 24,
+   "when": {
+    "style": "mariner"
+   }
+  },
+  {
+   "id": "case",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.033,
+     0
+    ],
+    [
+     0.0355,
+     0.003
+    ],
+    [
+     0.0355,
+     0.013
+    ],
+    [
+     0.032,
+     0.0135
+    ],
+    [
+     0.032,
+     0.006
+    ]
+   ],
+   "sides": 28,
+   "caps": false,
+   "when": {
+    "style": "pocket"
+   }
+  },
+  {
+   "id": "dial",
+   "type": "lathe",
+   "material": "card",
+   "profile": [
+    [
+     0.0325,
+     0.006
+    ],
+    [
+     0,
+     0.006
+    ]
+   ],
+   "sides": 28,
+   "when": {
+    "style": "pocket"
+   }
+  },
+  {
+   "id": "dialRing",
+   "type": "lathe",
+   "material": "ink",
+   "profile": [
+    [
+     0.0285,
+     0.0062
+    ],
+    [
+     0.0272,
+     0.0062
+    ]
+   ],
+   "sides": 28,
+   "caps": false,
+   "double": true,
+   "when": {
+    "style": "pocket"
+   }
+  },
+  {
+   "id": "dialRose",
+   "type": "plate",
+   "material": "ink",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     0.0027,
+     0.0065
+    ],
+    [
+     0,
+     0.022
+    ],
+    [
+     -0.0027,
+     0.0065
+    ]
+   ],
+   "thick": 0.0006,
+   "when": {
+    "style": "pocket"
+   },
+   "at": [
+    [
+     0,
+     0.0064,
+     0,
+     0.0,
+     -90,
+     0
+    ],
+    [
+     0,
+     0.0064,
+     0,
+     90.0,
+     -90,
+     0
+    ],
+    [
+     0,
+     0.0064,
+     0,
+     180.0,
+     -90,
+     0
+    ],
+    [
+     0,
+     0.0064,
+     0,
+     270.0,
+     -90,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "dialHalf",
+   "type": "plate",
+   "material": "red",
+   "outline": [
+    [
+     0,
+     0
+    ],
+    [
+     0.0019,
+     0.0046
+    ],
+    [
+     0,
+     0.015
+    ],
+    [
+     -0.0019,
+     0.0046
+    ]
+   ],
+   "thick": 0.0006,
+   "when": {
+    "style": "pocket"
+   },
+   "at": [
+    [
+     0,
+     0.0061,
+     0,
+     45.0,
+     -90,
+     0
+    ],
+    [
+     0,
+     0.0061,
+     0,
+     135.0,
+     -90,
+     0
+    ],
+    [
+     0,
+     0.0061,
+     0,
+     225.0,
+     -90,
+     0
+    ],
+    [
+     0,
+     0.0061,
+     0,
+     315.0,
+     -90,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "pin",
+   "type": "rod",
+   "material": "brass",
+   "r": 0.0012,
+   "from": [
+    0,
+    0.006,
+    0
+   ],
+   "to": [
+    0,
+    0.0105,
+    0
+   ],
+   "sides": 6,
+   "when": {
+    "style": "pocket"
+   }
+  },
+  {
+   "id": "needleN",
+   "type": "plate",
+   "material": "needle",
+   "outline": [
+    [
+     -0.0026,
+     0
+    ],
+    [
+     0.0026,
+     0
+    ],
+    [
+     0,
+     0.0265
+    ]
+   ],
+   "thick": 0.0007,
+   "when": {
+    "style": "pocket"
+   },
+   "at": [
+    0,
+    0.0098,
+    0,
+    -12,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "needleS",
+   "type": "plate",
+   "material": "steel",
+   "outline": [
+    [
+     -0.0026,
+     0
+    ],
+    [
+     0.0026,
+     0
+    ],
+    [
+     0,
+     0.0265
+    ]
+   ],
+   "thick": 0.0007,
+   "when": {
+    "style": "pocket"
+   },
+   "at": [
+    0,
+    0.0098,
+    0,
+    168,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "jewel",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0.0032,
+     0
+    ],
+    [
+     0.002,
+     0.0018
+    ],
+    [
+     0,
+     0.0022
+    ]
+   ],
+   "sides": 8,
+   "when": {
+    "style": "pocket"
+   },
+   "at": [
+    0,
+    0.0098,
+    0
+   ]
+  },
+  {
+   "id": "crystal",
+   "type": "lathe",
+   "material": "glass",
+   "profile": [
+    [
+     0.032,
+     0.0125
+    ],
+    [
+     0,
+     0.0128
+    ]
+   ],
+   "sides": 20,
+   "when": {
+    "style": "pocket"
+   }
+  },
+  {
+   "id": "stem",
+   "type": "rod",
+   "material": "brass",
+   "r": 0.003,
+   "from": [
+    0,
+    0.0075,
+    0.034
+   ],
+   "to": [
+    0,
+    0.0075,
+    0.041
+   ],
+   "sides": 8,
+   "when": {
+    "style": "pocket"
+   }
+  },
+  {
+   "id": "loop",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0.0054,
+     -0.0008
+    ],
+    [
+     0.007,
+     -0.0008
+    ],
+    [
+     0.007,
+     0.0008
+    ],
+    [
+     0.0054,
+     0.0008
+    ],
+    [
+     0.0054,
+     -0.0008
+    ]
+   ],
+   "sides": 14,
+   "caps": false,
+   "when": {
+    "style": "pocket"
+   },
+   "at": [
+    0,
+    0.0075,
+    0.0465
+   ]
+  },
+  {
+   "id": "hingePin",
+   "type": "rod",
+   "material": "brass",
+   "r": 0.0018,
+   "from": [
+    -0.007,
+    0.0135,
+    -0.036
+   ],
+   "to": [
+    0.007,
+    0.0135,
+    -0.036
+   ],
+   "sides": 6,
+   "when": {
+    "style": "pocket"
+   }
+  },
+  {
+   "id": "lid",
+   "type": "hinge",
+   "pivot": [
+    0,
+    0.0135,
+    -0.036
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "max": -112,
+   "parts": [
+    {
+     "id": "lidShell",
+     "type": "lathe",
+     "material": "brass",
+     "profile": [
+      [
+       0.0355,
+       0.0137
+      ],
+      [
+       0.0355,
+       0.0165
+      ],
+      [
+       0.031,
+       0.0195
+      ],
+      [
+       0,
+       0.0205
+      ]
+     ],
+     "sides": 28,
+     "when": {
+      "style": "pocket"
+     }
+    },
+    {
+     "id": "lidInside",
+     "type": "lathe",
+     "material": "brass",
+     "profile": [
+      [
+       0.0325,
+       0.0141
+      ],
+      [
+       0,
+       0.0165
+      ]
+     ],
+     "sides": 24,
+     "double": true,
+     "caps": false,
+     "when": {
+      "style": "pocket"
+     }
+    }
+   ],
+   "when": {
+    "style": "pocket"
+   }
+  }
+ ]
+}

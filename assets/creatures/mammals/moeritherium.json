@@ -1,0 +1,120 @@
+{
+ "headForm":"pig",
+ "name":"moeritherium",
+ "graze":0.6,
+ "rest":0.8,
+ "kind":"mammal",
+ "headScale":0.78,
+ "rear":[-0.35775,0.479724,0.0,0.63,0.37125,0.3375],
+ "front":[0.3825,0.490855,0.0,0.5985,0.36,0.32625],
+ "neck":[0.8235,0.549,0.0,1.40625,0.504,0.0,0.2475,0.16875],
+ "head":[1.40625,0.49275,0.0,0.2475],
+ "muzzle":[1.4715,0.486,0.0,1.7775,0.414,0.0,0.153,0.081],
+ "nose":[1.8225,0.324,0.0,0.0405],
+ "ears":[1.3275,0.648,0.1215,1.3275,0.774,0.144,0.0405,0.0225],
+ "eyes":[1.575,0.58275,0.12375,0.045],
+ "legs":{"front":[0.5085,0.26775,0.2025,0.1224],"hind":[-0.6885,0.261,0.2025,0.12325],"radii":[0.07875,0.05625,0.045],"foot":[0.05625,0.03375,0.05625]},
+ "tail":{"c":[-0.9216,0.612],"R":0.054,"a0":0.3,"a1":-1.2,"r1":0.018,"r2":0.009,"n":3,"sway":12,"speed":1.0},
+ "c":{
+"body":"#6a5e54",
+"muzzle":"#6e6258",
+"ear":"#584d45",
+"leg":"#584d45",
+"tail":"#584d45",
+"eye":"#1e1612",
+"nose":"#2a2522",
+"nostril":"#1e1814",
+"foot":"#2a2420",
+"snout":"#75685e",
+"joint":"#584d45",
+"back":"#584d45",
+"cheek":"#6e6258",
+"throat":"#82756a",
+"earRim":"#e8e4de",
+"earIn":"#6a605a",
+"crest":"#2a2624",
+"pale":"#c8bca8",
+"tusk":"#e8dcc0"
+},
+ "print":"cloven",
+ "sculpt":{
+"keep":["tail\\d*"],
+"mesh":{"tris":[6500,2100],"cell":0.01818,"focus":{"head":4}},
+"shape":[
+{
+"type":"ell",
+"pat":[{"when":"calf","v":"stripes"}],
+"each":"id k color rot hair mirror bone",
+"columns":{
+"c":{"packed":"Qf(Xsy/##QVCTq|(##~~f+nrD##QkW5zX>##~ov:q~p(##~jf'Z~w'QfZ'Qa}>QQV'~eZ'~Ug.{ds3##QQp6^u>##","row":3,"per":1000000,"back":7},
+"r":{"packed":"Y{{6qqT)Qav)X{l)p[e&~Yh%~~o(Qj8Qy%~~Z(~^;Q[>Q[X'wnb'rpJ~~o&vjMqzz&Tyu'Qe?Qa{&Vaw+~ZX'~~?UlU/Qzq%~eP","row":3,"per":1000000,"back":0}
+},
+"rows":[
+["barrel",0.1125,"@body"],
+["back",0.1125,"@back",[0,0,2],0.5],
+["loin",0.1125,"",[0,0,2],0.5],
+["shoulderTop",0.1125,"",[0,0,-6],0.5],
+["rump",0.1125,"@body",[0,0,10]],
+["ham",0.07875,"",[0,0,18],null,true],
+["shoulder",0.1125,""],
+["belly",0.10125,""],
+["neck",0.1125,"",null,null,null,"neck"]
+]
+},
+{
+"each":"type id color bone k= mirror c= r a= b= ra rb kc pts|4|1000000|0 rot op pat",
+"columns":{
+"k":{"packed":"Qz,~Z&~y,~t%Qz&QQ(~T,Qy%Qo-~Y)YV*Qa'dp*~`'Yu&Y=~Z&dz&Q.vF#,Q[,~j)~y,QR'","row":1,"per":100000,"back":2,"flat":1},
+"c":{
+"packed":"Qa_<QzT-##~jzOQfj(##QurU%~Ul%##~ePQQk'Qzx&Qur%~~t)~UW%QQa-~y_'~Z_%~UW)Q[c%~j7~tc<~oR%QSu'Qs?~yw'Q}A~hz=Q[q'~|A~j[%tXq'Q}AQVg>wfU&Qu5#&~jG~Z^>xX&QkG#&~jGQumV%hRz-~ZS(Qu^%~jG##QfPQ[:Qp>",
+"row":3,
+"per":1000000,
+"back":0
+},
+"a":{"packed":"QVbCQip/##~yY8~m})QQf(##~ex&##~Z^>axc&##~Z:jkj&##Q}y>cRf%Qp2#&~`A~V^>d}&QaA#&~`A~{Y*|fM~`V(","row":3,"per":1000000,"back":9},
+"b":{"packed":"Q[e'QzT%##~~_&~^GQQ8QV%~_,##~jq&[`,##Qa'ol,##vUr&||'Q}%#&~z'lZn&g&Q{'#&~z'voMze'~R6","row":3,"per":100000,"back":9}
+},
+"rows":[
+["ell","jowl","@throat","neck",0,null,0,[0.199668,0.1125,0.16875]],
+["","dock","@body",null,0,null,0,[0.079867,0.05625,0.05625]],
+["","cranium","","head",0,null,0,[0.18,0.16875,0.1575]],
+["","ear","@ear","",0,true,0,[0.0324,0.0432,0.0252],null,null,null,null,null,null,[25,0,-10]],
+["","cheek","@cheek","",0,true,0,[0.135,0.09,0.0675]],
+["cone","face","@muzzle","",0,null,null,null,0,0,0.1125,0.08442],
+["sphere","nostril","@nostril","",0,true,0,0.0108,null,null,null,null,null,null,null,"sub"],
+["ell","lip","@muzzle","",0,null,0,[0.072,0.0315,0.054],null,null,null,null,null,null,[0,0,-5]],
+["","arm","@body","legFLu",0,true,0,[0.118125,0.09945,0.1035],null,null,null,null,null,null,null,null,[{"when":"calf","v":"stripes"}]],
+["cone","forearm","@leg","",0,true,null,null,0,0,0.077625,0.049162],
+["sphere","knee","@joint","legFLl",0,true,0,0.0405,null,null,null,null,0.0135],
+["cone","cannon","@leg","",0,true,null,null,0,0,0.043988,0.038812],
+["ell","thigh","@body","legHLu",0,true,0,[0.153563,0.1015,0.116437],null,null,null,null,null,null,null,null,[{"when":"calf","v":"stripes"}]],
+["cone","gaskin","@leg","",0,true,null,null,0,0,0.077625,0.045333],
+["tube","ham","@body","",0,true,null,null,null,null,null,null,null,"~yT5Qtb*QSu'Quw&QV;aoS%##~j=QV;xfI##~j=QV;xfI##~j="],
+["sphere","hock","@joint","legHLl",0,true,0,0.036,null,null,null,null,0.0135],
+["cone","hcannon","@leg","",0,true,null,null,0,0,0.043988,0.038812],
+["","toeo","@foot","footFL",0,true,null,null,0,0,0.034155,0.021321,0.00333],
+["sphere","dewo","","",0,true,0,0.01125,null,null,null,null,0.00225],
+["cone","toei","","",0,true,null,null,0,0,0.034155,0.021321,0.00333],
+["sphere","dewi","","",0,true,0,0.01125,null,null,null,null,0.00225],
+["cone","htoeo","","footHL",0,true,null,null,0,0,0.034155,0.021321,0.00333],
+["sphere","hdewo","","",0,true,0,0.01125,null,null,null,null,0.00225],
+["cone","htoei","","",0,true,null,null,0,0,0.034155,0.021321,0.00333],
+["sphere","hdewi","","",0,true,0,0.01125,null,null,null,null,0.00225],
+["cone","neckCol","@body","neck",0,null,null,null,0,0,0.234,0.153],
+["ell","snoutM","@snout","head",0,null,0,[0.09,0.0765,0.09]],
+["","upLip","","",0,null,0,[0.0495,0.054,0.0765]],
+["sphere","nostrilM","@nostril","",0,true,0,0.0108,null,null,null,null,null,null,null,"sub"],
+["horn","tuskU","@tusk","",null,true,null,null,null,null,null,null,null,"QkfGQu^-QfPQQ4Qa1~yT%Qa)~j'~e(~UCQL~e0"],
+["","tuskL","","",null,true,null,null,null,null,null,null,null,"QfoGQ[h,Qu5Qa1QaY%Qu%Qu%~j'Q[:Qk/##~t-"]
+]
+}
+],
+"shade":{"on":"@body","back":0.93,"belly":1.06,"k":0.15,"at":0.0,"low":0.8,"lowAt":-0.45},
+"eyes":{"at":[1.5615,0.58158,0.07875],"from":[1.45125,0.549,0.0],"r":0.017212,"iris":"@eye","lid":"#c08878","sink":0.5}
+},
+ "shy":5,
+ "params":{},
+ "coats":[{"name":"grey-brown"},{"name":"grey-brown"},{"name":"dark","body":"#4a423c","back":"#3c3530","snout":"#584e47"}],
+ "_coats":"COATS: grey-brown, dark (guesses)",
+ "_about":"MOERITHERIUM, the beast of Lake Moeris (2027-01-01, code/tools/creaturegen/rework/living6/extinct.py) -- EXTINCT: a cousin near the root of the elephants, from the swamps of the Fayum in Egypt 37 million years ago: 70 cm at the shoulder and over two metres long, a LOW LONG BARREL on short legs that lived like a small hippopotamus, eyes and ears high on the head, NO TRUNK but a thick mobile lip, and second incisors just beginning to be tusks. From the tapir's sculpt, lower and a third longer. Coats: grey-brown, dark."
+}

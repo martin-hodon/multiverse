@@ -260,13 +260,13 @@ def helicopter():
         box("intake", "trim", [0.03, 0.18, 0.3], [0.62, 2.72, 0.2], mirror="z"),
         rod("exhaust", "trim", 0.1, [-2.0, 2.75, 0.32], [-2.5, 2.8, 0.4], 8, mirror="z"),
         rod("mast", "steel", 0.08, [-0.4, 2.95, 0], [-0.4, 3.35, 0], 10),
-        use("rotor", W + "rotor", [-0.4, 3.38, 0], {"n": 4, "R": 4.85, "c": 0.3, "t": 0.05, "pitch": 4, "hubR": 0.22, "hubH": 0.26}),
+        use("rotor", W + "rotor", [-0.4, 3.38, 0], {"shape": "wing", "n": 4, "R": 4.85, "c": 0.3, "t": 0.05, "pitch": 4, "hubR": 0.22, "hubH": 0.26}),
         # (the tail: the boom ends in the fin with its tail rotor, the stabiliser and its endplates)
         plate("fin", "paint", [[-7.0, 1.82], [-7.7, 1.72], [-8.15, 2.95], [-7.8, 3.0], [-7.3, 2.05]], 0.08, [0, 0, 0]),
         plate("ventral", "paint", [[-7.2, 1.75], [-7.75, 1.75], [-7.95, 1.3], [-7.6, 1.3]], 0.06, [0, 0, 0]),
         rod("tailSkid", "steel", 0.015, [-7.6, 1.3, 0], [-7.95, 1.25, 0], 6),
         lathe("trHub", "steel", [[0.06, -0.08], [0.06, 0.12], [0, 0.14]], [-7.85, 2.4, 0.04, 0, 90, 0], sides=8),
-        use("tailRotor", W + "rotor", [-7.85, 2.4, 0.18, 0, 90, 0], {"n": 2, "R": 0.75, "c": 0.14, "t": 0.025, "pitch": 8, "hubR": 0.06, "hubH": 0.1}),
+        use("tailRotor", W + "rotor", [-7.85, 2.4, 0.18, 0, 90, 0], {"shape": "wing", "n": 2, "R": 0.75, "c": 0.14, "t": 0.025, "pitch": 8, "hubR": 0.06, "hubH": 0.1}),
         box("stab", "paint", [0.5, 0.05, 2.0], [-6.1, 1.85, 0]),
         box("endplate", "paint", [0.45, 0.4, 0.04], [-6.15, 1.9, 1.0], mirror="z"),
         # (the skids on their cross tubes)

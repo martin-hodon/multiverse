@@ -1,0 +1,1221 @@
+{
+ "kind": "item",
+ "name": "Tandem-rotor helicopter",
+ "category": "vehicle",
+ "era": "1962-2030",
+ "region": "everywhere",
+ "_about": "a heavy transport helicopter of the Chinook type (since 1962): two rotors of 18.3 m in line, turning against each other so that it needs no tail rotor, 30 m from tip to tip, the fuselage 15.5 m and 5.7 m high at the aft rotor -- the long square hold with seats along its walls and round windows, the ramp under the tail (open: let down to the ground), fuel in pods along its flanks, the tall aft pylon with an engine on either side, four legs, a hook for loads under the belly",
+ "params": {
+  "open": 0
+ },
+ "materials": {
+  "paint": {
+   "pick": [
+    "#4a5140",
+    "#5d6467",
+    "#8d8468"
+   ]
+  },
+  "glass": "glass",
+  "trim": "plastic-black",
+  "dark": "#1d1e1e",
+  "seam": "#2b2e28",
+  "metal": "aluminium",
+  "gear": "aluminium",
+  "floor": "#55585a",
+  "blade": "#2a2a2c",
+  "canvasm": "#8a3a2c",
+  "cover": "upholstery-grey",
+  "frame": "plastic-grey"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "type": "loft",
+   "material": "paint",
+   "stations": [
+    [
+     -4.9,
+     1.2,
+     0.62,
+     3.08
+    ],
+    [
+     5.2,
+     1.2,
+     0.62,
+     3.08
+    ]
+   ],
+   "round": [
+    0.3,
+    0.62
+   ],
+   "seg": 2,
+   "corner": 5,
+   "double": true,
+   "caps": false
+  },
+  {
+   "id": "nose",
+   "type": "loft",
+   "material": "paint",
+   "stations": [
+    [
+     5.16,
+     1.2,
+     0.62,
+     3.08
+    ],
+    [
+     6.3,
+     1.12,
+     0.68,
+     2.9
+    ],
+    [
+     7.1,
+     0.92,
+     0.82,
+     2.3
+    ],
+    [
+     7.6,
+     0.5,
+     1.05,
+     1.75
+    ],
+    [
+     7.75,
+     0.12,
+     1.25,
+     1.5
+    ]
+   ],
+   "round": [
+    0.3,
+    0.62
+   ],
+   "seg": 3,
+   "corner": 5,
+   "double": true,
+   "caps": [
+    false,
+    true
+   ]
+  },
+  {
+   "id": "tail",
+   "type": "loft",
+   "material": "paint",
+   "stations": [
+    [
+     -7.7,
+     1.0,
+     2.35,
+     3.0
+    ],
+    [
+     -6.9,
+     1.16,
+     2.02,
+     3.1
+    ],
+    [
+     -4.86,
+     1.2,
+     1.98,
+     3.08
+    ]
+   ],
+   "round": [
+    0.05,
+    0.5
+   ],
+   "seg": 2,
+   "corner": 5
+  },
+  {
+   "id": "tailCheek",
+   "type": "plate",
+   "material": "paint",
+   "outline": [
+    [
+     -4.9,
+     0.66
+    ],
+    [
+     -4.9,
+     2.1
+    ],
+    [
+     -7.2,
+     2.1
+    ]
+   ],
+   "thick": 0.07,
+   "mirror": "z",
+   "at": [
+    0,
+    0,
+    1.15
+   ]
+  },
+  {
+   "id": "floor",
+   "type": "box",
+   "material": "floor",
+   "size": [
+    12.0,
+    0.06,
+    2.1
+   ],
+   "at": [
+    1.1,
+    0.86,
+    0
+   ]
+  },
+  {
+   "id": "cabinBack",
+   "type": "box",
+   "material": "trim",
+   "size": [
+    0.05,
+    1.9,
+    0.55
+   ],
+   "at": [
+    4.9,
+    1.81,
+    0.8
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "lining",
+   "type": "box",
+   "material": "trim",
+   "size": [
+    9.6,
+    0.05,
+    1.5
+   ],
+   "at": [
+    -0.1,
+    2.98,
+    0
+   ]
+  },
+  {
+   "id": "ramp",
+   "type": "hinge",
+   "pivot": [
+    -4.9,
+    0.74,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "max": 44,
+   "parts": [
+    {
+     "id": "rampPlate",
+     "type": "plate",
+     "material": "paint",
+     "outline": [
+      [
+       -4.9,
+       0.66
+      ],
+      [
+       -7.22,
+       1.97
+      ],
+      [
+       -7.16,
+       2.07
+      ],
+      [
+       -4.9,
+       0.82
+      ]
+     ],
+     "thick": 2.2,
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "rampTread",
+     "type": "box",
+     "material": "floor",
+     "size": [
+      0.06,
+      0.04,
+      1.9
+     ],
+     "at": [
+      -4.95,
+      0.83,
+      0
+     ],
+     "along": {
+      "n": 7,
+      "from": [
+       -0.25,
+       0.15,
+       0
+      ],
+      "to": [
+       -2.0,
+       1.14,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "screen",
+   "type": "box",
+   "material": "glass",
+   "size": [
+    0.03,
+    0.74,
+    0.82
+   ],
+   "at": [
+    6.83,
+    2.34,
+    0.45,
+    0,
+    0,
+    37
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "screenBar",
+   "type": "box",
+   "material": "paint",
+   "size": [
+    0.05,
+    0.8,
+    0.07
+   ],
+   "at": [
+    6.84,
+    2.35,
+    0,
+    0,
+    0,
+    37
+   ]
+  },
+  {
+   "id": "cockpitSide",
+   "type": "box",
+   "material": "glass",
+   "size": [
+    0.02,
+    0.7,
+    0.8
+   ],
+   "at": [
+    5.9507,
+    2.12,
+    1.164,
+    -85.1598,
+    -0.0,
+    -0.0
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "chinGlass",
+   "type": "box",
+   "material": "glass",
+   "size": [
+    0.03,
+    0.42,
+    0.5
+   ],
+   "at": [
+    7.2564,
+    1.2,
+    0.8166,
+    -50.0472,
+    -0.0,
+    -0.0
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "porthole",
+   "type": "rod",
+   "material": "glass",
+   "r": 0.22,
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0,
+    0.03
+   ],
+   "sides": 16,
+   "at": [
+    [
+     3.9,
+     2.05,
+     1.19
+    ],
+    [
+     2.35,
+     2.05,
+     1.19
+    ],
+    [
+     0.8,
+     2.05,
+     1.19
+    ],
+    [
+     -0.75,
+     2.05,
+     1.19
+    ],
+    [
+     -2.3,
+     2.05,
+     1.19
+    ]
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "portholeRim",
+   "type": "ring",
+   "material": "trim",
+   "r": 0.23,
+   "tube": 0.025,
+   "at": [
+    [
+     3.9,
+     2.05,
+     1.215,
+     0,
+     90,
+     0
+    ],
+    [
+     2.35,
+     2.05,
+     1.215,
+     0,
+     90,
+     0
+    ],
+    [
+     0.8,
+     2.05,
+     1.215,
+     0,
+     90,
+     0
+    ],
+    [
+     -0.75,
+     2.05,
+     1.215,
+     0,
+     90,
+     0
+    ],
+    [
+     -2.3,
+     2.05,
+     1.215,
+     0,
+     90,
+     0
+    ]
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "crewDoor",
+   "type": "box",
+   "material": "seam",
+   "size": [
+    0.02,
+    1.55,
+    0.02
+   ],
+   "at": [
+    [
+     4.45,
+     1.65,
+     1.205
+    ],
+    [
+     5.2,
+     1.65,
+     1.205
+    ]
+   ]
+  },
+  {
+   "id": "crewDoorTop",
+   "type": "box",
+   "material": "seam",
+   "size": [
+    0.76,
+    0.02,
+    0.02
+   ],
+   "at": [
+    [
+     4.82,
+     2.43,
+     1.2
+    ],
+    [
+     4.82,
+     0.88,
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "pod",
+   "type": "loft",
+   "material": "paint",
+   "stations": [
+    [
+     -5.3,
+     0.12,
+     0.9,
+     1.3
+    ],
+    [
+     -4.7,
+     0.34,
+     0.62,
+     1.6
+    ],
+    [
+     3.6,
+     0.36,
+     0.58,
+     1.66
+    ],
+    [
+     4.3,
+     0.3,
+     0.66,
+     1.5
+    ],
+    [
+     4.6,
+     0.1,
+     0.9,
+     1.25
+    ]
+   ],
+   "round": 0.2,
+   "seg": 3,
+   "corner": 4,
+   "at": [
+    0,
+    0,
+    1.5
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "tunnel",
+   "type": "loft",
+   "material": "paint",
+   "stations": [
+    [
+     -4.6,
+     0.34,
+     2.95,
+     3.42
+    ],
+    [
+     3.9,
+     0.34,
+     2.95,
+     3.42
+    ]
+   ],
+   "round": 0.14,
+   "seg": 1
+  },
+  {
+   "id": "frontPylon",
+   "type": "loft",
+   "material": "paint",
+   "stations": [
+    [
+     3.4,
+     0.3,
+     2.95,
+     3.4,
+     0.2
+    ],
+    [
+     4.4,
+     0.62,
+     2.95,
+     4.0,
+     0.42
+    ],
+    [
+     6.0,
+     0.66,
+     2.8,
+     4.02,
+     0.42
+    ],
+    [
+     6.45,
+     0.46,
+     2.6,
+     3.4,
+     0.28
+    ],
+    [
+     6.7,
+     0.16,
+     2.5,
+     2.8,
+     0.08
+    ]
+   ],
+   "round": 0.18,
+   "seg": 3
+  },
+  {
+   "id": "frontMast",
+   "type": "lathe",
+   "material": "metal",
+   "profile": [
+    [
+     0.4,
+     0
+    ],
+    [
+     0.24,
+     0.12
+    ],
+    [
+     0.17,
+     0.2
+    ],
+    [
+     0.17,
+     0.5
+    ],
+    [
+     0,
+     0.5
+    ]
+   ],
+   "sides": 14,
+   "at": [
+    5.6,
+    3.98,
+    0
+   ]
+  },
+  {
+   "id": "frontRotor",
+   "use": "items/modern/components/rotor",
+   "at": [
+    5.6,
+    4.46,
+    0,
+    0,
+    0,
+    0
+   ],
+   "params": {
+    "shape": "wing",
+    "n": 3,
+    "R": 9.14,
+    "c": 0.81,
+    "t": 0.07,
+    "pitch": 5,
+    "hubR": 0.34,
+    "hubH": 0.34
+   }
+  },
+  {
+   "id": "aftPylon",
+   "type": "loft",
+   "material": "paint",
+   "stations": [
+    [
+     -7.95,
+     0.1,
+     3.6,
+     5.2,
+     0.1
+    ],
+    [
+     -7.5,
+     0.42,
+     2.7,
+     5.3,
+     0.32
+    ],
+    [
+     -6.0,
+     0.72,
+     2.9,
+     5.32,
+     0.46
+    ],
+    [
+     -4.9,
+     0.6,
+     2.9,
+     5.1,
+     0.36
+    ],
+    [
+     -3.9,
+     0.34,
+     2.9,
+     3.9,
+     0.2
+    ],
+    [
+     -3.3,
+     0.2,
+     2.9,
+     3.3,
+     0.12
+    ]
+   ],
+   "round": 0.16,
+   "seg": 3
+  },
+  {
+   "id": "aftMast",
+   "type": "lathe",
+   "material": "metal",
+   "profile": [
+    [
+     0.44,
+     0
+    ],
+    [
+     0.26,
+     0.1
+    ],
+    [
+     0.17,
+     0.16
+    ],
+    [
+     0.17,
+     0.5
+    ],
+    [
+     0,
+     0.5
+    ]
+   ],
+   "sides": 14,
+   "at": [
+    -6.26,
+    5.28,
+    0
+   ]
+  },
+  {
+   "id": "aftRotor",
+   "use": "items/modern/components/rotor",
+   "at": [
+    -6.26,
+    5.76,
+    0,
+    60,
+    0,
+    0
+   ],
+   "params": {
+    "shape": "wing",
+    "n": 3,
+    "R": 9.14,
+    "c": 0.81,
+    "t": 0.07,
+    "pitch": 5,
+    "hubR": 0.34,
+    "hubH": 0.34
+   }
+  },
+  {
+   "id": "pylonIntake",
+   "type": "box",
+   "material": "dark",
+   "size": [
+    0.04,
+    0.5,
+    0.5
+   ],
+   "at": [
+    -4.45,
+    4.62,
+    0,
+    0,
+    0,
+    40
+   ]
+  },
+  {
+   "id": "engine",
+   "type": "lathe",
+   "material": "paint",
+   "profile": [
+    [
+     0.3,
+     -1.25
+    ],
+    [
+     0.36,
+     -0.9
+    ],
+    [
+     0.38,
+     0.5
+    ],
+    [
+     0.33,
+     0.8
+    ]
+   ],
+   "sides": 18,
+   "mirror": "z",
+   "at": [
+    -5.6,
+    3.72,
+    1.12,
+    0,
+    0,
+    -90
+   ]
+  },
+  {
+   "id": "engineScreen",
+   "type": "lathe",
+   "material": "trim",
+   "profile": [
+    [
+     0.35,
+     0.78
+    ],
+    [
+     0.35,
+     1.15
+    ],
+    [
+     0.2,
+     1.36
+    ],
+    [
+     0,
+     1.4
+    ]
+   ],
+   "sides": 18,
+   "mirror": "z",
+   "at": [
+    -5.6,
+    3.72,
+    1.12,
+    0,
+    0,
+    -90
+   ]
+  },
+  {
+   "id": "exhaust",
+   "type": "lathe",
+   "material": "dark",
+   "profile": [
+    [
+     0.25,
+     -1.6
+    ],
+    [
+     0.3,
+     -1.2
+    ],
+    [
+     0,
+     -1.2
+    ]
+   ],
+   "sides": 16,
+   "mirror": "z",
+   "at": [
+    -5.6,
+    3.72,
+    1.12,
+    0,
+    0,
+    -90
+   ]
+  },
+  {
+   "id": "enginePylon",
+   "type": "box",
+   "material": "paint",
+   "size": [
+    1.5,
+    0.26,
+    0.7
+   ],
+   "at": [
+    -5.6,
+    3.6,
+    0.8
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "foreLeg",
+   "type": "rod",
+   "material": "metal",
+   "r": 0.08,
+   "from": [
+    3.4,
+    1.0,
+    1.62
+   ],
+   "to": [
+    3.4,
+    0.36,
+    1.72
+   ],
+   "sides": 10,
+   "mirror": "z"
+  },
+  {
+   "id": "foreAxle",
+   "type": "rod",
+   "material": "metal",
+   "r": 0.05,
+   "from": [
+    3.4,
+    0.33,
+    1.4
+   ],
+   "to": [
+    3.4,
+    0.33,
+    2.0
+   ],
+   "sides": 8,
+   "mirror": "z"
+  },
+  {
+   "id": "foreWheel",
+   "use": "items/modern/components/wheel",
+   "at": [
+    3.4,
+    0.33,
+    1.9
+   ],
+   "mirror": "z",
+   "params": {
+    "r": 0.33,
+    "w": 0.22,
+    "spokes": 0,
+    "rim": 0.55
+   }
+  },
+  {
+   "id": "foreWheelIn",
+   "use": "items/modern/components/wheel",
+   "at": [
+    3.4,
+    0.33,
+    1.54,
+    180,
+    0,
+    0
+   ],
+   "mirror": "z",
+   "params": {
+    "r": 0.33,
+    "w": 0.22,
+    "spokes": 0,
+    "rim": 0.55
+   }
+  },
+  {
+   "id": "aftLeg",
+   "type": "rod",
+   "material": "metal",
+   "r": 0.08,
+   "from": [
+    -4.1,
+    1.0,
+    1.66
+   ],
+   "to": [
+    -4.5,
+    0.36,
+    1.74
+   ],
+   "sides": 10,
+   "mirror": "z"
+  },
+  {
+   "id": "aftAxle",
+   "type": "rod",
+   "material": "metal",
+   "r": 0.05,
+   "from": [
+    -4.5,
+    0.33,
+    1.6
+   ],
+   "to": [
+    -4.5,
+    0.33,
+    1.9
+   ],
+   "sides": 8,
+   "mirror": "z"
+  },
+  {
+   "id": "aftWheel",
+   "use": "items/modern/components/wheel",
+   "at": [
+    -4.5,
+    0.33,
+    1.86
+   ],
+   "mirror": "z",
+   "params": {
+    "r": 0.33,
+    "w": 0.22,
+    "spokes": 0,
+    "rim": 0.55
+   }
+  },
+  {
+   "id": "hookBeam",
+   "type": "box",
+   "material": "metal",
+   "size": [
+    0.3,
+    0.12,
+    0.3
+   ],
+   "at": [
+    0,
+    0.58,
+    0
+   ]
+  },
+  {
+   "id": "hook",
+   "type": "ring",
+   "material": "metal",
+   "r": 0.1,
+   "tube": 0.025,
+   "at": [
+    0,
+    0.44,
+    0,
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "bench",
+   "type": "box",
+   "material": "canvasm",
+   "size": [
+    8.4,
+    0.05,
+    0.42
+   ],
+   "at": [
+    -0.2,
+    1.28,
+    0.88
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "benchBack",
+   "type": "box",
+   "material": "canvasm",
+   "size": [
+    8.4,
+    0.6,
+    0.03
+   ],
+   "at": [
+    -0.2,
+    1.71,
+    1.08
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "benchLeg",
+   "type": "rod",
+   "material": "metal",
+   "r": 0.014,
+   "from": [
+    0,
+    0.86,
+    0.7
+   ],
+   "to": [
+    0,
+    1.28,
+    0.7
+   ],
+   "sides": 6,
+   "along": {
+    "n": 8,
+    "from": [
+     -4.3,
+     0,
+     0
+    ],
+    "to": [
+     3.9,
+     0,
+     0
+    ]
+   },
+   "mirror": "z"
+  },
+  {
+   "id": "pilot",
+   "use": "items/modern/components/seat",
+   "at": [
+    5.75,
+    0.86,
+    0.5
+   ],
+   "mirror": "z",
+   "params": {
+    "w": 0.5,
+    "h": 0.4,
+    "back": 0.75,
+    "d": 0.46,
+    "pedestal": 1
+   }
+  },
+  {
+   "id": "panel",
+   "type": "box",
+   "material": "trim",
+   "size": [
+    0.2,
+    0.5,
+    1.5
+   ],
+   "at": [
+    6.75,
+    1.55,
+    0,
+    0,
+    0,
+    15
+   ]
+  },
+  {
+   "id": "pedestal",
+   "type": "box",
+   "material": "trim",
+   "size": [
+    0.5,
+    0.55,
+    0.3
+   ],
+   "at": [
+    6.5,
+    1.13,
+    0
+   ]
+  },
+  {
+   "id": "cyclic",
+   "type": "rod",
+   "material": "trim",
+   "r": 0.016,
+   "from": [
+    6.25,
+    0.86,
+    0.5
+   ],
+   "to": [
+    6.2,
+    1.46,
+    0.5
+   ],
+   "sides": 6,
+   "mirror": "z"
+  },
+  {
+   "id": "probe",
+   "type": "rod",
+   "material": "metal",
+   "r": 0.025,
+   "from": [
+    7.6,
+    1.6,
+    0.2
+   ],
+   "to": [
+    8.2,
+    1.6,
+    0.2
+   ],
+   "sides": 6,
+   "mirror": "z"
+  },
+  {
+   "id": "strobe",
+   "use": "items/modern/components/lamp",
+   "at": [
+    -7.94,
+    4.9,
+    0,
+    180,
+    0,
+    0
+   ],
+   "params": {
+    "shape": "round",
+    "r": 0.05
+   },
+   "materials": {
+    "lens": "lamp-red"
+   }
+  }
+ ]
+}

@@ -6,7 +6,8 @@
  "region": "everywhere",
  "_about": "a town bicycle, the diamond frame: its tubes, the fork, two wire-spoked wheels, the saddle on its post, a swept handlebar, the chainset, chain and pedals, mudguard and rack",
  "params": {
-  "fenders": 1
+  "fenders": 1,
+  "bars": "swept"
  },
  "materials": {
   "frame": {
@@ -277,6 +278,9 @@
      0.28
     ]
    ],
+   "when": {
+    "bars": "swept"
+   },
    "r": 0.011
   },
   {
@@ -295,7 +299,109 @@
     0.3
    ],
    "sides": 8,
-   "mirror": "z"
+   "mirror": "z",
+   "when": {
+    "bars": "swept"
+   }
+  },
+  {
+   "id": "dropTop",
+   "type": "rod",
+   "material": "grip",
+   "r": 0.013,
+   "from": [
+    0.38,
+    0.99,
+    -0.2
+   ],
+   "to": [
+    0.38,
+    0.99,
+    0.2
+   ],
+   "sides": 8,
+   "when": {
+    "bars": "drop"
+   }
+  },
+  {
+   "id": "dropStem",
+   "type": "rod",
+   "material": "chrome",
+   "r": 0.012,
+   "from": [
+    0.36,
+    0.99,
+    0
+   ],
+   "to": [
+    0.385,
+    0.99,
+    0
+   ],
+   "sides": 8,
+   "when": {
+    "bars": "drop"
+   }
+  },
+  {
+   "id": "drop",
+   "type": "sweep",
+   "material": "grip",
+   "path": [
+    [
+     0.38,
+     0.99,
+     0.19
+    ],
+    [
+     0.45,
+     0.985,
+     0.205
+    ],
+    [
+     0.475,
+     0.935,
+     0.21
+    ],
+    [
+     0.44,
+     0.88,
+     0.215
+    ],
+    [
+     0.35,
+     0.865,
+     0.215
+    ]
+   ],
+   "seg": 4,
+   "mirror": "z",
+   "when": {
+    "bars": "drop"
+   },
+   "r": 0.014
+  },
+  {
+   "id": "dropLever",
+   "type": "rod",
+   "material": "trim",
+   "r": 0.007,
+   "from": [
+    0.465,
+    0.99,
+    0.205
+   ],
+   "to": [
+    0.5,
+    0.9,
+    0.205
+   ],
+   "sides": 6,
+   "mirror": "z",
+   "when": {
+    "bars": "drop"
+   }
   },
   {
    "id": "chainring",

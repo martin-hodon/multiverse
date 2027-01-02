@@ -1,0 +1,148 @@
+{
+ "kind":"parts",
+ "facet":false,
+ "flags":{"fly":{"alt":[0.4,1.8],"speed":[0.3,1.0],"hz":1}},
+ "colors":{"body":"#8c8858","back":"#585a3a","pale":"#eae4c8","fin":"#a08048","spot":"#2c2c1c","tooth":"#ece6d2","gill":"#3e3c26","dark":"#1a1a10"},
+ "coats":[{"name":"longnose gar"},{"name":"longnose gar"},{"name":"dark river","body":"#6a6a48","back":"#3e4230","fin":"#7a6a42"}],
+ "_about":"THE LONGNOSE GAR, Lepisosteus osseus (2027-01-01, code/tools/creaturegen/rework/living5/fishes.py): a living spear of the rivers of eastern North America, 1 m long, in armour of hard shining DIAMOND SCALES that turned arrows and that were themselves made into arrowheads and ploughshare plates. A thin BEAK twice as long as the head, full of needles, the single back fin far behind over the anal, a round tail. It hangs still at the surface like a log and gulps air; its eggs are poison. Its kind has hardly changed in a hundred and fifty million years. Coats: the longnose; the alligator gar, a broad-beaked giant of the lower Mississippi, darker.",
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[0.5,0,0],"c":[0.22,0,0],"b":[-0.06,0,0],"r1":0.046,"r2":0.0368},"pos":[0,0,0],"color":"@body"},
+{
+"color":"@body",
+"each":"id parent shape size pos anim",
+"rows":[
+["mid","body","tube",{"a":[0,0,0],"c":[-0.07,0,0],"b":[-0.14,0,0],"r1":0.0368,"r2":0.023},[-0.06,0,0],{"axis":"y","deg":3,"speed":1,"phase":0}],
+["stock","mid","",{"a":[0,0,0],"c":[-0.06,0,0],"b":[-0.12,0,0],"r1":0.023,"r2":0.0138},[-0.14,0,0],{"axis":"y","deg":9,"speed":1,"phase":-0.9}],
+["tail","stock","tri",{"a":[0,0,0],"b":[-0.18,0.046,0],"c":[-0.18,-0.046,0],"r":0.0046},[-0.12,0,0],{"axis":"y","deg":15,"speed":1,"phase":-1.8}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.0056,"tris":[4800,1500]},
+"shade":{"back":"@back","belly":"@pale","k":0.03,"at":0.01,"mode":"mix","tol":0.3},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"pat":"scales",
+"frame":{"o":[0,0,0],"u":[1,0,0],"v":[0,1,0],"r":0.03},
+"each":"id bone",
+"columns":{
+"c":{"packed":"[cU%e(##u{'#&w{'#&u{'#&Q`Y%f(#Y&'#&&#&^&##","row":3,"per":100000,"back":4},
+"r":{
+"packed":"QL[:QLeW'a,bGYU%](e%Z|&Y&Z)##]9R;##g+<##Hg*##j?W7##m&V&##o&R&##U)c&##`']&#&C#&v%##Aj%##V(Z&##x%x%##x%x%##T(Z(##z+V,##,(##{'r&Vm%z&e']i'RL{>",
+"row":3,
+"per":100000,
+"back":1
+},
+"k":{"packed":"u+{&f%Di+j&Z(q*CEIE/A;EA?h%y&*LX%b-","row":1,"per":100000,"back":1,"flat":1}
+},
+"rows":[
+["trunk0"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+","mid"],
+["+",""],
+["+",""],
+["+","stock"],
+["+",""],
+["+",""],
+["+","tail"],
+["+",""],
+["+",""]
+]
+},
+{
+"type":"horn",
+"mirror":true,
+"each":"id pts|4|100000|0 color sides",
+"rows":[["mouth","[^V%e(##z.Zw)e(kT&v%U{*y,0v%Z|(o>S:[+","@dark"],["tooth0","ucT%z,[Na)##ePf(`)","@tooth",4]]
+},
+{
+"type":"horn",
+"color":"@tooth",
+"mirror":true,
+"sides":4,
+"each":"id pts|4|10000|0",
+"rows":[
+["tooth1","fr(L`(<##e(8;"],
+["+","Vm(Ld(<##e(8;"],
+["+","ug(Lh(<##e(8;"],
+["+","fb(Ll(<##e(8;"],
+["+","V](Lp(<##e(8;"],
+["+","uV(Lt(<##e(8;"],
+["+","fQ(Lx(<##e(8;"],
+["+","Vz'L|(<##e(8;"],
+["+","ut'LR)<##e(8;"]
+]
+},
+{
+"mirror":true,
+"each":"id type pts|4|100000|0 color sides k kc op",
+"rows":[["tooth10","horn","fjHz,VW%a)##ePf(`)","@tooth",4],["gill","tube","fo?Vb'Qp&a1ob&ta&vH[&t5`i&Y'##aY%Ux%lEZ&","@gill",null,0.001,0.005,"paint"]]
+},
+{
+"type":"membrane",
+"r":0.0011,
+"color":"@fin",
+"pat":"finrays",
+"each":"id pts|3|100000|1 tris bones skin nrm frame mirror",
+"rows":[
+["dorsal","tr9V^'##f~8x~%##`E]^%#&|S%#&zS%##k)pS%##k)tS%##[:M##[:M##k)aK##",[3,4,5,2,3,5,2,5,6,1,2,6,1,6,7,1,7,8,9,0,1,1,8,9],["stock"],[0,0,0,0,0,0,0,0,0,0],{"packed":"#&fP#X%","row":3,"per":1000,"back":0},{"o":[-0.265,0.02805,0],"u":[-0.11848,0.99296,0],"v":[-0.99296,-0.11848,0],"r":0.0633}],
+["anal","ys7eo'##kQ7[h&##`EZX%#&uM#&wM##k)bV%##k)bV%##[:|)##[:R*##k)|E##",[3,4,5,3,5,6,2,3,6,1,2,6,1,6,7,1,7,8,9,0,1,1,8,9],["mid","stock"],[0,1,1,1,1,1,1,1,1,1],{"packed":"#&eP#X%","row":3,"per":1000,"back":0},{"o":[-0.245,-0.03195,0],"u":[-0.12591,-0.99204,0],"v":[-0.99204,0.12591,0],"r":0.05956}],
+["pectoral","to;tV&dt&dc<bk%{Y&oD`=e=Cq7g2Au7e2cU%w?mBeU%{?sBq%|1Q.q%z1{-r5],u-",[4,5,6,3,4,6,2,3,6,2,6,7,1,2,7,9,0,1,1,7,8,1,8,9],["body"],[0,0,0,0,0,0,0,0,0,0],{"packed":"v~3}{^%wbs%#X%","row":3,"per":100000,"back":0},{"o":[0.22506,-0.0218,0.03113],"u":[-0.77276,-0.4247,0.47166],"v":[-0.61368,0.68961,-0.3845],"r":0.05345},true],
+["pelvic","c}&z~'bQ&Yl'Zd'Wp%r?q>X3##o=u2##o=u2Vb%g=Z2Vb%g=V2bEc<u1",[3,4,5,3,5,6,2,3,6,1,2,6,7,0,1,1,6,7],["body"],[0,0,0,0,0,0,0,0],{"packed":"lF|dU%xhz%#L","row":3,"per":100000,"back":0},{"o":[0.02,-0.042,0.02112],"u":[-0.7843,-0.54015,0.30514],"v":[-0.62033,0.67665,-0.39665],"r":0.04303},true],
+["caudal","jkFaV&##plDld%##y}%qC##aEpC##aErC##aE`E##aE`E##u?j)##u?j)##aEV/##aEV/##u?zJ##u?zJ##og%U/##",[13,0,1,13,1,2,13,2,3,13,3,4,4,5,6,13,4,6,9,10,11,9,11,12,8,9,12,7,8,12,6,7,12,6,12,13],["tail"],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"#&fP#q%","row":3,"per":1000,"back":0},{"o":[-0.375,-0.00427,0],"u":[-0.99222,0.12447,0],"v":[-0.12447,-0.99222,0],"r":0.12472}]
+]
+},
+{
+"type":"ell",
+"r":[0.014,0.011,0.03],
+"k":0.001,
+"kc":0.004,
+"color":"@spot",
+"op":"paint",
+"mirror":true,
+"each":"id bone",
+"columns":{"c":{"packed":"p.8u%y(?##j3##t%8(##L#&L,##8+##","row":3,"per":1000,"back":2}},
+"rows":[["spot0"],["+"],["+"],["+","mid"],["+",""],["+","stock"],["+","tail"]]
+},
+{
+"type":"ell",
+"r":[0.008,0.007,0.02],
+"k":0.001,
+"kc":0.002,
+"color":"@spot",
+"op":"paint",
+"each":"id bone",
+"columns":{"c":{"packed":"j/[&##U%8##Q&j)##p&u%##-t%##-~(##","row":3,"per":1000,"back":3}},
+"rows":[["fspot0","stock"],["+",""],["+",""],["+","tail"],["+",""],["+",""]]
+}
+],
+"eyes":{
+"at":[0.325,0.006,0.0211],
+"from":[0.315,0.004,0],
+"r":0.0095,
+"color":"#0a0a08",
+"iris":"#b0a070",
+"pupil":"round",
+"lid":"@body",
+"sink":0.35,
+"bone":"body"
+}
+},
+ "name":"gar"
+}

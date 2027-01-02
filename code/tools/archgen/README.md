@@ -156,6 +156,16 @@ scripts write those JSON files under `assets/architecture/`:
     civic.py      village/bakehouse, han, kalancha, kegelbahn   small civic buildings as functions of their numbers (han(W, D)
                                             -- resized to 11 x 10 to find an Ottoman plot); --check compares, writes nothing
     caerphilly.py caerphilly.json           the concentric water castle, its moat (`site.moat`) and tower lifts
+    bodiam.py     bodiam.json             the castle in its moat, on its survey (curtain.py, castlekit.py)
+    dover.py      dover-castle.json       the Great Tower, its walls cut from layers of masonry, in the inner bailey
+    motte_bailey.py motte-and-bailey.json   a castle of earth and timber, on one height function
+    sant_angelo.py castel-sant-angelo.json Hadrian's tomb with its ramp, the popes' fortress over it
+    trajan.py     trajans-column.json     the column, hollow, its frieze of instanced reliefs
+    gobekli.py    gobekli-tepe.json       Gobekli Tepe's enclosure D
+    carnac.py     carnac-kerlescan.json   the stone rows of Kerlescan
+    skara_brae.py skara-brae.json         the village cut from a grid along its surveyed outlines
+    castlekit.py  (a library)             walls, floors, flights, battlements, bridges on a survey's own frame
+    relief.py     (a library)             carved figures as flat plates, a few dozen triangles each
                                             (was architecture.js englishCastle)
     versailles.py versailles.json           the palace: blocks, party walls, enfilades, stairs, the Hall of Mirrors; the corps forward, wings set back,
                                             brick Marble Court, stone arms, Ministers' wings under slate, the chapel, grille, water parterres
@@ -783,6 +793,12 @@ scripts write those JSON files under `assets/architecture/`:
     amphitheatres.py, roman_temples.py, ottoman_mosques.py, eastern_domes.py, towers_east.py, maya_nile.py, bridges_more.py, cathedrals_gothic.py, romanesque.py, romanesque_late.py, tuscan.py, early_mosques.py, paris_domes.py
                                             landmarks added from 2026-12-26 on, two to four a file (docs/arch.md); each runs all of its
                                             own, or the names given
+    skyline.py    (also a library)          `High`: a tower is a plan that changes with the height; 10 skyscrapers; skyline_more.py 12 more (towers with pods, SOHOs, estates)
+    towers_mapped.py                        towers and halls of Asia sliced from OpenStreetMap, with their gardens (Nanjing, The Hive, Interlace, Keppel Bay, Jewel, Daxing ...)
+    modern_forms.py, freeform.py            concrete and glass from 1958 on: Brasilia's palaces, shells poured through sections (`skin`, `bubble`, `net`)
+    setting.py                              what lies round a house: `mapped` lays OpenStreetMap's lawns, woods, water, ways (plan, outline, reach read it), pools and jets, beds, trees, lamps, porches with real doors; `T.looks` carries their colours
+    masonry.py    (a library)               `Hall`: houses in storeys, domes of nine outlines, belfries, turrets, kiosks, arcades, roofs; used by domed_churches.py and temples_west.py (each a table),
+                                            palaces_east.py, palaces_west.py, romantic_castles.py, quinta.py (Regaleira: a hill, its wells and tunnels), halls_1950.py, cairo.py (with mamluk.py)
 
 To look at a building's statues in the lab, `arch_lab.html?statues=1` draws its `statue` markers (without them it leaves them out).
 

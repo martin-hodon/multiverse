@@ -13,7 +13,7 @@ pre = os.environ.get("MSHOT_DIR", "creatures/others/")
 ready = "__assets.bodies.ready() && performance.now() > 4000"
 def W(p): return [-p[2], p[1], p[0]]   # creature (x fwd, y up, z left) -> the viewer's world (rotY -pi/2)
 def look(n, v):
-    f = os.path.join(HERE, "views", n + ".json")
+    f = os.path.join("/home/martin/store/apps/multiverse/temp/views", os.path.basename(HERE), n + ".json")
     if not os.path.exists(f): return cshot.LOOK % v
     V = read(f); lo, hi = V["box"]
     c = [(lo[i] + hi[i]) / 2 for i in range(3)]; S = [hi[i] - lo[i] for i in range(3)]; L = max(S[0], S[2])

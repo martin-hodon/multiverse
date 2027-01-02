@@ -12,7 +12,7 @@ const big = flag("--big"), old = flag("--old"), lib = loadLibrary(cmd === "check
 const pick = (w) => lib.pictures().filter((d) => !w.length || w.some((x) => x.startsWith("=") ? d.id === x.slice(1) || d.name === x.slice(1) : d.id.includes(x) || d.file.includes(x)));
 const tryIt = (d) => { try { return lib.svg(d.id); } catch (e) { if (!e.message.includes(":")) e.message = d.where + ": " + e.message; console.error(e.name === "Error" || e.constructor.name === "PicError" ? e.message + "   [" + d.id + "]" : e.stack); process.exitCode = 1; return null; } };
 if (cmd === "build") {
-  const idx = path.join(OUT, "index.json"), lock = path.join(OUT, ".index.lock"), index = new Map(JSON.parse(fs.readFileSync(idx, "utf8")).map((e) => [e.id, e])); let n = 0;
+  const idx = path.join(OUT, "index.json"), lock = path.join(OUT, "../temp/index2d.lock"), index = new Map(JSON.parse(fs.readFileSync(idx, "utf8")).map((e) => [e.id, e])); let n = 0;
   for (const d of pick(rest)) { const s = tryIt(d); if (!s) continue; const f = path.join(OUT, d.id + ".svg"); fs.mkdirSync(path.dirname(f), { recursive: true });
     if (!fs.existsSync(f) || fs.readFileSync(f, "utf8") !== s) fs.writeFileSync(f, s); n++;
     const m = lib.meta(d), was = index.get(d.id) ?? {}; index.set(d.id, { id: d.id, title: d.title, group: d.group, file: d.id + ".svg", text: d.file, ...(m.word ? { word: m.word } : was.word ? { word: was.word } : {}), ...(m.note ? { note: m.note } : {}), ...(m["3d"] ? { three_d: m["3d"] } : was.three_d ? { three_d: was.three_d } : {}) }); }

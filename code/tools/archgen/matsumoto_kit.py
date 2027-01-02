@@ -369,3 +369,17 @@ def _ribs(w, under, foot, lattice):
         while a > .1 and under(a) - .1 < y: a -= .05
         m.box(0, .015, 2 * a, .035, y, y + .05); y += .3
     return m
+
+
+def shachi(k=1.0, mouth=.12):
+    """head down on the ridge, the body arching up to a spread tail; looks along -z (into the ridge's middle)"""
+    m = M3(); P = [(0, .12, .3, .18), (.16, .34, .28, .24), (.42, .46, .25, .24), (.72, .44, .2, .2), (1.0, .32, .14, .15), (1.22, .2, .08, .09)]
+    m.rings([[(math.cos(a * PI / 4) * w * k, (y + math.sin(a * PI / 4) * d * .55) * k, (-z + .3 - math.sin(a * PI / 4) * d) * k) for a in range(8)] for y, z, w, d in P])
+    m.box(0, .02 * k, .42 * k, .34 * k, 0, mouth * k); m.box(0, -.14 * k, .34 * k, .4 * k, (.14 + mouth) * k, (.34 + mouth) * k, .8)
+    for s in (-1, 1):
+        m.rings([[(s * (.18 + .3 * u) * k, (y + v) * k, (z + w) * k) for v, w in ((-.02, -.08), (.04, .1), (-.06, .16))] for u, y, z in ((-.2, .3, -.05), (.75, .6, .0))])
+        m.rings([[(s * x * k + d, y * k, z * k) for x, y, z in ((0, 1.12, .08), (.34, 1.62, .22), (.12, 1.5, .1), (0, 1.75, .04))] for d in (-.03, .03)])
+        m.box(s * .13 * k, -.3 * k, .07 * k, .07 * k, (.3 + mouth) * k, (.4 + mouth) * k)
+    for (y, z, w, d), (y1, z1, w1, d1) in zip(P[1:], P[2:]):      # (the spines down its back)
+        for q in (.1, .6): b, c = y + (y1 - y) * q, -(z + (z1 - z) * q) + .3 - (d + (d1 - d) * q) * .85; m.rings([[(t, (b + u) * k, (c + v) * k) for u, v in ((0, .06), (.16, -.13), (.17, .06))] for t in (-.02, .02)])
+    return m

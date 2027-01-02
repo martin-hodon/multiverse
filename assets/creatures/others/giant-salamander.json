@@ -1,0 +1,248 @@
+{
+ "name":"giant-salamander",
+ "kind":"parts",
+ "flags":{"print":"none","legLen":0.011,"shy":2},
+ "colors":{
+"back":"#4c4134",
+"head":"#514536",
+"limb":"#483d30",
+"belly":"#8a7a66",
+"mark":"#5a4a3a",
+"mouth":"#2a1e18",
+"jaw":"#6a5a48",
+"eye":"#14100c",
+"eyeDark":"#080605",
+"blotch":"#2c241c"
+},
+ "params":{"spotted":false,"striped":false},
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[-0.198,0.0,0.0],"c":[0.027,0.0,0.0],"b":[0.252,0.0,0.0],"r1":0.0765,"r2":0.0765},"pos":[-0.162,0.1125,0.0],"color":"@back"},
+{
+"shape":"tube",
+"color":"@back",
+"each":"id parent size anim",
+"columns":{
+"pos":{
+"packed":"Qzi)#&Qz,#&~ej(Qf(##~yi)~t1##~yi)uq;##~y,Qn,##Qfj(Zs,##QVR2mk8Qpg%~yn(v{)Qz,~tS'Qc+~y,QV](Yi6Q[:~oR)d2~Z|(#&~t5#&Qu5#&~eP",
+"row":3,
+"per":1000000,
+"back":4
+}
+},
+"rows":[
+["chest","body",{"a":[0.0,0.0,0.0],"c":[0.1305,0.0,0.0],"b":[0.261,0.0,0.0],"r1":0.0765,"r2":0.06885},{"axis":"y","deg":12,"speed":0.7,"phase":0,"amp":true}],
+["nape","chest",{"a":[0.0,0.0,0.0],"c":[0.027,0.00225,0.0],"b":[0.054,0.0045,0.0],"r1":0.05355,"r2":0.05355},{"axis":"y","deg":9.6,"speed":0.7,"phase":3.141593,"amp":true}],
+["head","nape",{"a":[0.0,0.0,0.0],"c":[0.0945,-0.0045,0.0],"b":[0.189,-0.009,0.0],"r1":0.0459,"r2":0.0153}],
+["caud1","body",{"a":[0.0,0.0,0.0],"c":[-0.099,-0.016722,0.0],"b":[-0.198,-0.033453,0.0],"r1":0.0648,"r2":0.05364},{"axis":"y","deg":12,"speed":0.7,"phase":3.892,"amp":true}],
+["+","caud1",{"a":[0.0,0.0,0.0],"c":[-0.099,-0.012357,0.0],"b":[-0.198,-0.024723,0.0],"r1":0.05364,"r2":0.043083},{"axis":"y","deg":14,"speed":0.7,"phase":4.642,"amp":true}],
+["+","+",{"a":[0.0,0.0,0.0],"c":[-0.099,-0.005688,0.0],"b":[-0.198,-0.011376,0.0],"r1":0.043083,"r2":0.031707},{"axis":"y","deg":16,"speed":0.7,"phase":5.392,"amp":true}],
+["+","+",{"a":[0.0,0.0,0.0],"c":[-0.12825,-0.015633,0.0],"b":[-0.2565,-0.031257,0.0],"r1":0.031707,"r2":0.00045},{"axis":"y","deg":18,"speed":0.7,"phase":6.142,"amp":true}],
+["legFLu","chest",{"a":[0.0,0.0,0.0],"c":[-0.01125,-0.01125,0.03825],"b":[-0.0225,-0.0225,0.0765],"r1":0.027,"r2":0.0207},{"axis":"y","deg":30,"speed":0.7,"phase":0,"amp":true}],
+["legFLl","legFLu",{"a":[0.0,0.0,0.0],"c":[0.02475,-0.03195,0.01125],"b":[0.0495,-0.0639,0.0225],"r1":0.0207,"r2":0.0162},{"axis":"x","deg":-12,"speed":0.7,"phase":1.570796,"flick":1,"amp":true}],
+["legHLu","body",{"a":[0.0,0.0,0.0],"c":[0.01575,-0.00585,0.045],"b":[0.0315,-0.0117,0.09],"r1":0.0324,"r2":0.0234},{"axis":"y","deg":30,"speed":0.7,"phase":3.141593,"amp":true}],
+["legHLl","legHLu",{"a":[0.0,0.0,0.0],"c":[-0.02925,-0.03645,0.01125],"b":[-0.0585,-0.0729,0.0225],"r1":0.0234,"r2":0.0171},{"axis":"x","deg":-12,"speed":0.7,"phase":4.712389,"flick":1,"amp":true}],
+["legFRu","chest",{"a":[0.0,0.0,0.0],"c":[-0.01125,-0.01125,-0.03825],"b":[-0.0225,-0.0225,-0.0765],"r1":0.027,"r2":0.0207},{"axis":"y","deg":30,"speed":0.7,"phase":0,"amp":true}],
+["legFRl","legFRu",{"a":[0.0,0.0,0.0],"c":[0.02475,-0.03195,-0.01125],"b":[0.0495,-0.0639,-0.0225],"r1":0.0207,"r2":0.0162},{"axis":"x","deg":12,"speed":0.7,"phase":-1.570796,"flick":1,"amp":true}],
+["legHRu","body",{"a":[0.0,0.0,0.0],"c":[0.01575,-0.00585,-0.045],"b":[0.0315,-0.0117,-0.09],"r1":0.0324,"r2":0.0234},{"axis":"y","deg":30,"speed":0.7,"phase":3.141593,"amp":true}],
+["legHRl","legHRu",{"a":[0.0,0.0,0.0],"c":[-0.02925,-0.03645,-0.01125],"b":[-0.0585,-0.0729,-0.0225],"r1":0.0234,"r2":0.0171},{"axis":"x","deg":12,"speed":0.7,"phase":1.570796,"flick":1,"amp":true}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"paint":0.3,
+"mesh":{"cell":0.00432,"tris":[13000,3000],"anchor":0,"symmetric":true,"focus":{"head":3,"legFLl":1.6,"legHLl":1.6}},
+"shape":[
+{
+"bone":"head",
+"each":"id type r k color wet mirror op rot",
+"columns":{"c":{"packed":"QQv.QSU&##Qkl%cx(##~jm&lj)Qzi%~oe-Ys]'~yi%QzLmdl%QTEQf8Z}<~_B","row":3,"per":1000000,"back":3}},
+"rows":[
+["headM","ell",[0.1404,0.038628,0.12834],0.0108,"@head",0.45],
+["snout","",[0.07344,0.030636,0.09765],0.0135,"",0.45],
+["cheek","",[0.0756,0.0333,0.062775],0.0135,"",0.45,true],
+["cutChin","box",[0.144,0.036,0.126],0.0072,"",0.45,null,"sub",[0,0,4]],
+["naris","sphere",0.00315,0.0009,"@mouth",null,true,""],
+["lidUp","ell",[0.0324,0.010656,0.03348],0.0072,"@head",0.45,true]
+]
+},
+{
+"type":"ell",
+"wet":0.45,
+"each":"id k color bone",
+"columns":{
+"c":{"packed":"QaT,vy~%##QVW%un4##~jp5uQq%##QQQ(v[6##~yJ~S5##Qz,~c:##","row":3,"per":1000000,"back":2},
+"r":{"packed":"Qa]&ZbS%Q]q&~o.Yt5~z5Qu_(Q~DQg)~`}&YG~](~y,la&~](Qu|'~n3QW&","row":3,"per":1000000,"back":0}
+},
+"rows":[
+["neck",0.0162,"@back","nape"],
+["throat",0.0144,"@belly",""],
+["trunkM",0.0198,"@back"],
+["trunkF",0.0198,"","chest"],
+["trunkR",0.0198,""],
+["belly",0.018,"@belly"]
+]
+},
+{
+"k":0.0162,
+"color":"@back",
+"wet":0.45,
+"each":"id type c r mirror bone bones pts|5|1000000|1 end",
+"rows":[
+["shoulders","ell",[0.279,0.0882,0.05175],[0.054,0.04752,0.0486],true,"chest"],
+["pelvis","",[-0.324,0.08496,0.04968],[0.0585,0.045936,0.0486],true],
+["tailRoot","",[-0.369,0.07848,0.0],[0.081,0.053856,0.08208]],
+["tail","sweep",null,null,null,null,["caud1","caud2","caud3","caud4"],"~~U+Qaj%##Qp_%fo|9QW{)Zol%##Qoa%yYZ7`]%V8##T&##l_%x'##_&##va%=##i&##ad%zJ##u&##^g%f+##S'##sj%]d%##f'jfs&~m%X%##z'##ur%7##g(##jw%f%##W)##p}%Z%##T*##`W&Q+##b+##]a&`&##Y-##Wn&l)##z/##~~&p%##_4##al'y&##w<##om(i&##tQ%##bw+d1##`2##","point"]
+]
+},
+{
+"color":"@limb",
+"mirror":true,
+"wet":0.45,
+"each":"id type bone pts|4|1000000|0 k c r rot",
+"rows":[
+["legFLu","tube","legFLu","Qp{)QX~%QdZ%QfF~o(pT*QsC~s&~o(rT*QsCQW%~~'kZ)QZ?}y'",0.01575],
+["legFLl","","legFLl","Qan)Qul%QT['Qa=Qf<}v>Qa/~U'Qf<Qw>Qa/~`'",0.00945],
+["legHLu","","legHLu","~U{*Qo|%QdZ%Q[NQu+yz&[hH~b'Qu+{z&YhHQs&Qp*Xh&m^C}U*",0.018],
+["legHLl","","legHLl","~yd*Qat%Qpi'hh@~y@QmBQa/gX)~y@}lBQa/~`'",0.0108],
+["palm","ell","legFLl",null,0.01125,[0.316152,0.00918,0.173594],[0.0315,0.01125,0.027],[0,-20,0]],
+["sole","","legHLl",null,0.01125,[-0.337734,0.00918,0.193074],[0.03825,0.012375,0.0315],[0,-35,0]],
+["finger1","tube","legFLl","ms]+QT-Zko'~j.m[-lS%ue)|;QU,vMZt(R2vW(d9Vf&fEvm%X,wNQl%"],
+["+","","","Zhd+QT-~ax'~j.ZZ2lS%yE|;Ze0vMYBR2mc*d9V3fEQh&X,U*Ql%"],
+["+","","","v{`+QT-vmT(~j.vu/lS%XV,|;Q`.vMgU+R2v_)d9fo'fEvS&X,od%Ql%"],
+["+","","","ZQU+QT-X]W(~j.vY(lS%Sm-|;Zp'vMnd,R2vy%d9n`(fEZEX,gp%Ql%"],
+["toe1","","legHLl","uh~*QT-iZW(QV/di-uLv}&Q=v`,pGql&}2v^(a6aa%QGZp%W+^;}o%"],
+["+","","","u_y*QT-Udb(QV/Q}1uLxt&Q=Q[0pG|d&}2d^*a6{[%QGQf&W+S:}o%"],
+["+","","","~]|*QT-{Sm(QV/QT1uLoR.Q=de/pGcu,}2dy)a6Xi(QGv^&W+Xt%}o%"],
+["+","","","l]X+QT-R`s(QV/vt*uLtk1Q=Z|)pGhy/}2ZS'a6~U*QGZY%W+hb&}o%"]
+]
+},
+{
+"type":"tube",
+"mirror":true,
+"each":"id bone pts|4|1000000|1 color wet op k",
+"rows":[
+["toe5","legHLl","cle+QT-emp(QV/mRe+u}-Zse(Qp/v&V)lb%S.d.a5^m(R8Z+Z/QQ'|K","@limb",0.45],
+["jaw","head","eim1Ykl%gd9Qs'kYq1gkl%cs+~r'bv%2dO##vl%##~b%##{i%##eo%##p[%@Qx%##WEM[v%##52qs%##b62]V%##eM2UA##|R%?~(##nJ##%##u1?v7##}A1]7##[2?r4##a1@y%##v%?~(##9##e0##q&y%U/##m(x%]2##S/k%|-##]&[%Z2##p-]%}:##","@mouth",null,"sub",0.00189]
+]
+},
+{
+"type":"ell",
+"op":"sub",
+"r":[0.00288,0.0342,0.00405],
+"rot":[0,0,0],
+"k":0.0027,
+"color":"@back",
+"mirror":true,
+"each":"id bone",
+"columns":{"c":{"packed":"QVW)QVt%v}Z&~`X*~Ut%Qs^&#&W[%#&}X,#&eM#&Xt&#&no&#&jo&#&wx&#&f6#&Yz,#&dqa&","row":3,"per":1000000,"back":1}},
+"rows":[["costal0","chest"],["+",""],["+",""],["+",""],["+","body"],["+",""],["+",""],["+",""],["+",""],["+",""],["+",""],["+",""]]
+},
+{
+"each":"type color id soft depth axis|3|1000000|0 along reach marks bone pts|4|100000|1 k mirror",
+"rows":[
+["dabs","@mark","pz0",0.15,[0.6,0.0005],"pvZ%Qa1##Zb2#&~z'eP##jzl%#&et&TJ##et&U5##et&d5##yi)_N##``+x^%##t['s>##`|+{_%##`y&X4##e~,SW%##jz/i@##e|&^+##jx-^?##eg+{<##~d%U)##",[1,0,0],0.05,[[0.0555,37.38,0.002687,0.001976,0,null,{"bone":"head"}],[0.05456,31.67,0.001105,0.00124,0,null,{"bone":"head"}],[0.05545,44.5,0.002083,0.001906,0,null,{"bone":"head"}],[0.043,41.76,0.006334,0.003241,0,null,{"bone":"head"}],[0.04096,29.16,0.004322,0.002677,0,null,{"bone":"head"}],[0.04567,47.96,0.003741,0.002066,0,null,{"bone":"head"}],[0.04461,31.85,0.004945,0.002965,0,null,{"bone":"head"}],{"o":[0.0385,0.0135,0],"d":[0.0,0.66913,0.74314],"la":0.003949,"lr":0.002361},{"o":[0.038922,0.0135,0.0],"d":[0.0,0.76633,0.64245],"la":0.003039,"lr":0.001601},{"o":[0.061,0.013,0],"d":[0.0,0.86603,0.5],"la":0.001153,"lr":0.001477,"bone":"head"},{"o":[0.060465,0.013,0.0],"d":[0.0,0.84244,0.5388],"la":0.00077,"lr":0.000694,"bone":"head"},[-0.05721,35.47,0.002935,0.00183],{"o":[-0.056842,0.008611,0.0],"d":[0.0,0.88662,0.46249],"la":0.001575,"lr":0.001211},[-0.06853,36.41,0.002525,0.001674],{"o":[-0.069692,0.006684,0.0],"d":[0.0,0.82597,0.56372],"la":0.001298,"lr":0.000947},[-0.08054,46.73,0.002437,0.001724],{"o":[-0.080609,0.005171,0.0],"d":[0.0,0.58478,0.81119],"la":0.00127,"lr":0.000881},[-0.09259,43.85,0.002377,0.001631],{"o":[-0.091837,0.004528,0.0],"d":[0.0,0.64702,0.76247],"la":0.000935,"lr":0.000889},[-0.10127,29.84,0.001827,0.001002],{"o":[-0.100477,0.004014,0.0],"d":[0.0,0.85536,0.51803],"la":0.000968,"lr":0.000667},[-0.11312,47.05,0.001885,0.00099],{"o":[-0.113039,0.003191,0.0],"d":[0.0,0.80074,0.59901],"la":0.001014,"lr":0.000971},{"o":[0.029175,0.010535,0.0115],"d":[0.0,0.97014,0.24254],"la":0.00264,"lr":0.0022},{"o":[-0.033625,0.010995,0.012325],"d":[0.0,0.97014,0.24254],"la":0.00312,"lr":0.0026},[0.0555,-37.27,0.003128,0.001761,0,null,{"bone":"head"}],[0.05528,-43.29,0.001819,0.001053,0,null,{"bone":"head"}],[0.05483,-43.83,0.001676,0.001157,0,null,{"bone":"head"}],[0.043,-45.31,0.005015,0.003375,0,null,{"bone":"head"}],[0.04507,-43.88,0.004334,0.002244,0,null,{"bone":"head"}],[0.04457,-37.88,0.003949,0.003184,0,null,{"bone":"head"}],[0.04104,-34.88,0.003885,0.002283,0,null,{"bone":"head"}],{"o":[0.0385,0.0135,0],"d":[0.0,0.66913,-0.74314],"la":0.003582,"lr":0.002887},{"o":[0.037575,0.0135,0.0],"d":[0.0,0.62556,-0.78017],"la":0.002068,"lr":0.001277},{"o":[0.061,0.013,0],"d":[0.0,0.86603,-0.5],"la":0.001532,"lr":0.001276,"bone":"head"},{"o":[0.060911,0.013,0.0],"d":[0.0,0.79188,-0.61067],"la":0.000718,"lr":0.000838,"bone":"head"},[-0.06049,-46.62,0.001976,0.001491],{"o":[-0.059988,0.00801,0.0],"d":[0.0,0.76523,-0.64376],"la":0.00127,"lr":0.000833},[-0.07144,-36.3,0.002836,0.002345],{"o":[-0.070313,0.006319,0.0],"d":[0.0,0.75332,-0.65766],"la":0.002177,"lr":0.001508},[-0.08332,-38.56,0.002152,0.001452],{"o":[-0.082616,0.005023,0.0],"d":[0.0,0.8491,-0.52822],"la":0.001551,"lr":0.000967},[-0.09557,-33.78,0.001784,0.001435],{"o":[-0.095205,0.004365,0.0],"d":[0.0,0.75094,-0.66037],"la":0.000908,"lr":0.000558},[-0.10555,-46.89,0.001833,0.001304],{"o":[-0.105064,0.003751,0.0],"d":[0.0,0.77463,-0.63242],"la":0.000777,"lr":0.000672},[-0.11456,-47.29,0.001627,0.001351],{"o":[-0.113902,0.003075,0.0],"d":[0.0,0.77597,-0.63077],"la":0.000824,"lr":0.000616},{"o":[0.029175,0.010535,-0.0115],"d":[0.0,0.97014,-0.24254],"la":0.00264,"lr":0.0022},{"o":[-0.033625,0.010995,-0.012325],"d":[0.0,0.97014,-0.24254],"la":0.00312,"lr":0.0026},{"o":[-0.036075,0.006045,-0.018875],"d":[0.0,0.97014,-0.24254],"la":0.00168,"lr":0.0014}]],
+["tube","@back","flankFold",null,null,null,null,null,null,"body","Qp>Qt*Q}-QX%~oB~_*cR-~W%##~K~|%#&QLQ}%#&~K~|%#&QLQ}%#&~K~|%#&QLQ}%#&~K~|%#&QLQ}%#&~K~|%#&QLQ}%#&~K~|%#&QLQ}%#&~K~|%##",0.0144,true]
+]
+},
+{
+"type":"ell",
+"op":"paint",
+"kc":0.0072,
+"color":"@blotch",
+"each":"id bone",
+"columns":{
+"c":{
+"packed":"oTX+QuS'kjl%~d}&##QXs%hux,##nqn%^f_-##^`Q'dQt&##Rhe&tW'##|f>sRt'##~Vj&`|8##}b3]T/##aQp%}ge*##nb9`[u/##w~4`Sj3##Y[-QXd/##Xr`&wup(##eSQ'ryo5##Wby%t|W*##SZ(xhY*##m`8RRo.~tS'bko'WbY,##{kDR}l+##x`a&Ut8##`Q~*ZZL##lTq)at])##jT6Qi[5##Sal)mWg1##sSh&vro,##tlx%puw,##XYv%ZZ{0##zxZ&WTzC##SZ^'qv|8##bxOwWb%##tn['`hw;##lwEoVq<##`s%cVY&##eWItyx1##pvHplp-##Q]Jd~m9##aTHYh`9##wn+r^T%##}oa%Yn~+##Q_T&]lx*##gnk+pfs3##WaZ(cdN##cf3jmv-##m^Q&",
+"row":3,
+"per":1000000,
+"back":17
+},
+"r":{
+"packed":"w}<QaY%bx2pl*##`u%]D##eA_[(##m]*{}*##Ti+}k-##Ty'nW0##^{+T8##TW)dS'##WT%^R0##uY*gh(##~X%~:##R]+Xb3##wT'p`/##gt)gS*##tDvl(##lz,Sx(##kb&XZ*##|s*f[)##}~){e&##it*dR,##oGi^)##|T%f{+##pg&}^.##ag(vQ.##Ya)[p5##oh2_`+##Qj2[S2##~Y)X|.##T`&nZ'##XZ&tg0##S@m_2##`_,xR)##Uh0py&##w`0v1##Z}(e;##`h,hc%##sX/]w7##vU'L##Vd%Tl5##Ve0aH##tb1ws3##w@Vv%##m`'ns%##^O",
+"row":3,
+"per":1000000,
+"back":0
+},
+"rot":{
+"packed":"##s_u%#&|eskh%#&yRza8#&`}o|;#&pgRW3#&mt}V-#&[}o2#&rjmj?#&fszpN#&ynRc)#&mVcj7#&`TrkT%#&U^ZtR%#&Yn[|(#&my|aC#&qlkv0#&[uye,#&pTmac%#&w|ik+#&xSlc+#&Z_XqZ%#&skRre%#&TfqcQ%#&WvttA#&zQxk&#&~U_cN#&}trQ+#&ZuZyI#&or{]@#&Uu_y'#&WRR}?#&^zigD#&fzi`)#&g||c(#&RxRk_%#&x}XJ#&VjQr`%#&jv~W1#&nTiWK#&ktg~@#&koog1#&pyUb&#&{VwdD#&uTw]H##",
+"row":3,
+"per":1000000,
+"back":0
+}
+},
+"rows":[
+["blotch0","chest"],
+["+",""],
+["+","body"],
+["+","chest"],
+["+",""],
+["+",""],
+["+",""],
+["+",""],
+["+",""],
+["+","body"],
+["+","head"],
+["+","body"],
+["+","chest"],
+["+","head"],
+["+","body"],
+["+",""],
+["+","chest"],
+["+","body"],
+["+","chest"],
+["+","body"],
+["+",""],
+["+","chest"],
+["+","body"],
+["+","head"],
+["+","body"],
+["+",""],
+["+",""],
+["+",""],
+["+","chest"],
+["+","body"],
+["+","chest"],
+["+","head"],
+["+","body"],
+["+",""],
+["+","head"],
+["+","chest"],
+["+","head"],
+["+","body"],
+["+","chest"],
+["+","body"],
+["+",""],
+["+",""],
+["+",""],
+["+",""]
+]
+}
+],
+"eyes":{
+"at":[0.4905,0.1161,0.0882],
+"from":[0.468,0.099,0.054],
+"r":0.009072,
+"color":"@eyeDark",
+"iris":"@eye",
+"pupil":"round",
+"lid":"@head",
+"sink":0.42,
+"socket":1.04
+}
+},
+ "shore":true,
+ "coats":[
+{
+"each":"name scale back head limb blotch",
+"rows":[
+["Japanese, brown"],
+[""],
+["Chinese, grey-brown",1.15,"#4e4a44","#524e46","#4a463e","#302c28"],
+["hellbender (Ohio)",0.5,"#6a5434","#6e5838","#624c30"]
+]
+}
+],
+ "_coats":"COATS: Japanese (Andrias japonicus), Chinese (A. davidianus, to 1.8 m, the largest amphibian alive), the American hellbender (half the size)",
+ "_about":"THE GIANT SALAMANDER, Andrias japonicus (2027-01-01, code/tools/creaturegen/rework/living5/waters.py): the largest amphibian there is, 1.2 m in Japan's and up to 1.8 in China's cold mountain streams; from the fire salamander's sculpt at 9 -- a great FLAT SPADE of a head with a mouth from side to side and eyes like pinheads, a wrinkled FOLD of skin along each flank to breathe with, short thick legs, a deep oar of a tail; mottled brown like the stones. It lies under a bank all day and sucks in crabs and trout at night. The hanzaki of Japanese legend dragged horses into the river; China calls it the baby fish, for its cry. In 1726 a fossil one was shown as a man drowned in Noah's flood."
+}

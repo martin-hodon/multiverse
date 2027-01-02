@@ -1,0 +1,157 @@
+{
+ "kind":"parts",
+ "facet":false,
+ "flags":{"fly":{"alt":[0.4,1.8],"speed":[0.1,0.5],"hz":0.9}},
+ "colors":{
+"body":"#a89a5c",
+"back":"#7c7040",
+"pale":"#d8d0a8",
+"spine":"#8a7e4c",
+"web":"#7a7044",
+"fin":"#b0a470",
+"tail":"#9a8e58",
+"wave":"#877a44",
+"halo":"#dcd49a",
+"thumb":"#1c1c18",
+"gill":"#5a5230",
+"dark":"#201c10"
+},
+ "_about":"THE JOHN DORY, Zeus faber (2027-01-01, code/tools/creaturegen/rework/living5/fishes.py): a plate set on edge, 45 cm, so thin from the front that its prey does not see it come: olive-gold with wavy lines, a comb of LONG SPINES trailing threads, thorns along back and belly, a sad face whose mouth shoots out like a drawer, and on either flank a BLACK THUMB-MARK with a pale rim -- Saint Peter's, they say, who held it while he took the coin from its mouth; so it is saint-pierre, San Pietro and Petersfisch on every menu from Cornwall to Naples.",
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[0.225,0,0],"c":[0.099,0,0],"b":[-0.027,0,0],"r1":0.08803,"r2":0.07043},"pos":[0,0,0],"color":"@body"},
+{
+"color":"@body",
+"each":"id parent shape size pos anim",
+"rows":[
+["mid","body","tube",{"a":[0,0,0],"c":[-0.0315,0,0],"b":[-0.063,0,0],"r1":0.07043,"r2":0.04402},[-0.027,0,0],{"axis":"y","deg":1,"speed":0.9,"phase":0}],
+["stock","mid","",{"a":[0,0,0],"c":[-0.027,0,0],"b":[-0.054,0,0],"r1":0.04402,"r2":0.02641},[-0.063,0,0],{"axis":"y","deg":4,"speed":0.9,"phase":-0.9}],
+["tail","stock","tri",{"a":[0,0,0],"b":[-0.081,0.08803,0],"c":[-0.081,-0.08803,0],"r":0.0088},[-0.054,0,0],{"axis":"y","deg":9,"speed":0.9,"phase":-1.8}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.00297,"tris":[5000,1500]},
+"shade":{"back":"@back","belly":"@pale","k":0.045,"at":0.027,"mode":"mix","tol":0.3},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"each":"id bone",
+"columns":{
+"c":{"packed":"Q[:Q)##ov<z'#&x%#&t.#&k'#&P#&a%#&=#&X&#&b%#&A#&E#&=#&2#0","row":3,"per":100000,"back":1},
+"r":{"packed":"Q<~2Q<aV(bb&a5`o(v5j7##|Oj1##R.X(##e8Q'##o.V&##~-h%##e0l%##X0n%##m.^%##^?V(##b-I##`IZ*}HcM~(bu&u1y(","row":3,"per":100000,"back":1},
+"k":{"packed":"])b0|-s(f%S%E;;=7f%1V&q%p%","row":1,"per":100000,"back":1,"flat":1}
+},
+"rows":[["trunk0"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+","mid"],["+",""],["+",""],["+","stock"],["+",""],["+","tail"]]
+},
+{
+"each":"id type color pts|4|100000|0 mirror k c r rot kc op",
+"rows":[
+["mouth","horn","@dark","Qd:#&Z/~h%~`%Qa%u&~`%~`%S-c,",true],
+["jaw","ell","@body",null,null,0.0054,[0.20475,-0.027,0],[0.02025,0.0117,0.0099],[0,0,40]],
+["gill","tube","@gill","Qk/Qa)Xp%Q*~S%~r'R;R%~+~~'~%##Q<~{&Q9Q%",true,0.00045,null,null,null,0.00225,"paint"]
+]
+},
+{
+"type":"horn",
+"color":"@spine",
+"each":"id pts|4|100000|0",
+"rows":[
+["spine0","Qz,Vp+##Q.~`%Qp(##~%~U'Q[(##~+"],
+["+","Qc+m~+##Q.~`%QQ*##~%~e(Qk)##~+"],
+["+","Qy)~[,##Q.~`%Qf*##~%~U'QQ*##~+"],
+["+","Qb(Yd,##Q.~`%Q[*##~%~e(Qu)##~+"],
+["+","Qx&df,##Q.~`%Qk)##~%~U'QV)##~+"],
+["+","Qa%kc,##Q.~`%Qz(##~%~e(Qf(##~+"],
+["+","~+Y[,##Q.~`%QQ(##~%~U'Qk'##~+"],
+["+","~p%t}+##Q.~`%QV'##~%~e(Qp&##~+"],
+["+","~Y'{n+##Q.~`%Q[&##~%~U'Qu%##~+"]
+]
+},
+{
+"type":"membrane",
+"r":0.00049,
+"pat":"finrays",
+"each":"id pts|3|100000|1 tris bones skin= nrm color frame mirror",
+"columns":{"skin":{"packed":"#4fPfPfP#.fPfPfP#@","row":12,"per":1000,"back":0}},
+"rows":[
+["dorsal","Qu-gp+##~~-kf*##~-|Z%##}<^;##Q=`;##Q3UQ%##}2QQ%##~(k6##R)i6##R=n/##~<p/##Q8qO##",[3,4,5,3,5,6,2,3,6,1,2,6,1,6,7,1,7,8,1,8,9,1,9,10,0,1,10,0,10,11],["body","mid"],0,{"packed":"#&fP#e%","row":3,"per":1000,"back":0},"@web",{"o":[0.027,0.07652,0],"u":[0.48004,0.87725,0],"v":[-0.87725,0.48004,0],"r":0.08202}],
+["dorsal2","~e(te+##Q[(x{*##~-x:##~7~;##~7V<##Q)}B##}(QC##i5)##i5-##}7l4##S8j4##i&w3##",[1,2,3,1,3,4,1,4,5,1,5,6,1,6,7,8,9,10,1,7,8,1,8,10,0,1,10,0,10,11],["mid","stock"],0,{"packed":"#&fP#e%","row":3,"per":1000,"back":0},"@fin",{"o":[-0.0855,0.04891,0],"u":[0.62768,0.77847,0],"v":[-0.77847,0.62768,0],"r":0.05377}],
+["anal","~j'~t+##Qa'f]+##~-h;##}<~@##S=~@##{(iA##Q)cA##h:Q)##j:Q)##}7R2##S8R2##i&v3##",[1,2,3,1,3,4,1,4,5,1,5,6,8,9,10,1,6,7,7,8,10,1,7,10,0,1,10,0,10,11],["mid","stock"],0,{"packed":"#&eP#e%","row":3,"per":1000,"back":0},"",{"o":[-0.081,-0.05062,0],"u":[0.65594,-0.75481,0],"v":[-0.75481,-0.65594,0],"r":0.05831}],
+["pectoral","Sq-d[%{z%TQ.be%hj%R2x,f4Y3t7`)Y3t7Y)SNj%fAQNf%fAi)k9X1i)k9Z1]6W-V)",[4,5,6,3,4,6,3,6,7,2,3,7,1,2,7,9,0,1,9,1,7,7,8,9],["body"],[0,0,0,0,0,0,0,0,0,0],{"packed":"[[R%ouY%zri%#X%","row":3,"per":100000,"back":0},"",{"o":[0.09262,-0.01483,0.02117],"u":[-0.84995,-0.0619,0.52321],"v":[-0.24189,-0.83637,-0.4919],"r":0.03599},true],
+["pelvic","Qz,rj+|V%}e-jj*UQ%S=YQ%w)|Ah.I|Aj.M}~%`U&o0}~%dU&m0|-dMX)|-dMX)S=]6l&",[9,0,1,9,1,2,9,2,3,3,4,5,3,5,6,3,6,7,9,3,7,7,8,9],["body"],[0,0,0,0,0,0,0,0,0,0],{"packed":"Q^%d|/fRY&#X%","row":3,"per":100000,"back":0},"@web",{"o":[0.08101,-0.07734,0.01168],"u":[-0.62183,-0.7764,0.10262],"v":[-0.78305,0.61853,-0.06523],"r":0.08141},true]
+]
+},
+{
+"type":"horn",
+"color":"@spine",
+"mirror":true,
+"sides":5,
+"each":"id pts|4|100000|0",
+"rows":[
+["thornU0","Qz,Vx+Q<Q0~GQPQ4~/"],
+["thornL0","Qz,Uk,Q<Q0~G~OQ4~/"],
+["thornU1","QZ+XZ,Q<Q0~GQPQ4~/"],
+["thornL1","QZ+hs,Q<Q0~G~OQ4~/"],
+["thornU2","Qi)Tg,Q<Q0~GQPQ4~/"],
+["thornL2","Qi)zw,Q<Q0~G~OQ4~/"],
+["thornU3","Qw'km,Q<Q0~GQPQ4~/"],
+["thornL3","Qw'_x,Q<Q0~G~OQ4~/"],
+["thornU4","QW&qm,Q<Q0~GQPQ4~/"],
+["thornL4","QW&Zt,Q<Q0~G~OQ4~/"],
+["thornU5","Q8sg,Q<Q0~GQPQ4~/"],
+["thornL5","Q8dk,Q<Q0~G~OQ4~/"],
+["thornU6","~[%h[,Q<Q0~GQPQ4~/"],
+["thornL6","~[%]^,Q<Q0~G~OQ4~/"],
+["thornU7","~{&ty+Q<Q0~GQPQ4~/"],
+["thornL7","~{&Yz+Q<Q0~G~OQ4~/"],
+["thornU8","~m(_`+Q<Q0~GQPQ4~/"],
+["thornL8","~m(m_+Q<Q0~G~OQ4~/"],
+["thornU9","~_*gg*Q<Q0~GQPQ4~/"],
+["thornL9","~_*yf*Q<Q0~G~OQ4~/"],
+["thornU10","~~+ij)Q<Q0~GQPQ4~/"],
+["thornL10","~~+bj)Q<Q0~G~OQ4~/"],
+["thornU11","~p-qc(Q<Q0~GQPQ4~/"],
+["thornL11","~p-pc(Q<Q0~G~OQ4~/"]
+]
+},
+{
+"each":"id type r color c k kc op mirror pts|3|100000|1 tris bones skin nrm pat frame",
+"rows":[
+["caudal","membrane",0.00049,"@tail",null,null,null,null,null,"~t1vm%##~t0Qb%##{Py/##|(x%##R)t%##QB}<##QBQ=##Q.~-##Q.~-#&%#&&##Q.Q.##Q.Q.##QBR=##QB~<##R)u%##|(y%##{Px/##",[4,5,6,11,12,13,17,0,1,17,1,2,4,6,7,3,4,7,10,11,13,10,13,14,3,7,8,9,10,14,2,3,8,17,2,8,9,14,15,8,9,15,17,8,15,15,16,17],["tail"],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"#&fP#[&","row":3,"per":1000,"back":0},"finrays",{"o":[-0.1395,0,0],"u":[-0.95494,0.29681,0],"v":[-0.29681,-0.95494,0],"r":0.08718}],
+["halo","ell",[0.0279,0.0279,0.0135],"@halo",[0.036,0.0045,0.02025],0.00045,0.00225,"paint",true],
+["thumb","",[0.0207,0.0207,0.0135],"@thumb",[0.036,0.0045,0.02025],0.00045,0.00225,"",true]
+]
+},
+{
+"type":"tube",
+"k":0.00045,
+"kc":0.0027,
+"color":"@wave",
+"op":"paint",
+"mirror":true,
+"each":"id pts|4|100000|0",
+"rows":[
+["wave0","Qa1Qf(Q[&Q.~~+~7Q8##~j+Q8~3##~j+~Z&~O##"],
+["+","Qf0Q[&Q[&Q.~U+~7Q8##~j+Q8~3##~j+~U%~O##"],
+["+","Qk/##Q[&Q.~Z*~7Q8##~j+Q8~3##~j+##~O##"],
+["+","Qp.~Z&Q[&Q.~`)~7Q8##~j+Q8~3##~j+QV%~O##"],
+["+","Qu-~e(Q[&Q.~e(~7Q8##~j+Q8~3##~j+Q[&~O##"]
+]
+}
+],
+"eyes":{
+"at":[0.162,0.02475,0.01411],
+"from":[0.1575,0.02385,0],
+"r":0.0117,
+"color":"#0a0a08",
+"iris":"#d8c050",
+"pupil":"round",
+"lid":"@body",
+"sink":0.35,
+"bone":"body"
+}
+},
+ "name":"john-dory"
+}

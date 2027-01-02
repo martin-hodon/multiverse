@@ -404,3 +404,16 @@ def zaungdan(add, name, a, b, ya, yb, w, mat=None, seg=12.0, rise=.16, run=.36, 
         if t >= lo + n * run: return y1
         return y0 + math.ceil((t - lo) / run - 1e-9) * r_
     return stair_y, segs, d, (nx, nz), yaw_s, L
+
+
+def flames(w, h, t, teeth=9):
+    """(2027-01-01, htilominlo.py, angkor_gate.py) the FLAMING GABLE as a meshkit.Mesh: the gable over an arch w wide, its feet at the origin's height, its tip h up: an arched band, tongues of fire along its back, its back at z 0"""
+    from meshkit import Mesh
+    M = Mesh(); n = 2 * teeth; IN = lambda a: (w / 2 * math.cos(a), w * .55 * math.sin(a) ** .9)
+    R = []
+    for i in range(n + 1):
+        a = math.pi * i / n; x, y = IN(a); f = math.sin(a); o = .28 + (.55 if i % 2 else .18) * (.5 + .5 * f) + (h - w * .55 - .9) * max(0, 1 - abs(a - math.pi / 2) / .18)
+        R.append([(x, y, -.1), (x + o * math.cos(a) * .8, y + o * (.35 + .65 * f), -.1), (x + o * math.cos(a) * .8, y + o * (.35 + .65 * f), t), (x, y, t)])
+    M.rings(R)
+    band_ = [[(x * k, y * k, z) for k, z in ((.9, -.1), (1.06, -.1), (1.06, t + .12), (.9, t + .12))] for x, y in (IN(math.pi * i / n) for i in range(n + 1))]
+    return M.rings(band_)

@@ -196,9 +196,9 @@ function farMaterial() {
   const m = new THREE.MeshBasicNodeMaterial(), snow = GROUND_SNOW.mul(smoothstep(.06, .45, normalWorld.y));
   m.colorNode = mix(attribute("color", "vec3"), vec3(.86, .88, .93), snow).mul(lit()); return m;
 }
-// which way a building's front looks (rad, 0: +z): to the side its first door is nearest to
+// which way a building's front looks (rad, 0: +z): as its first door says (`front`), else to the side that door is nearest to
 function frontOf({ box, full }) {
-  const d = full.doors[0]; if (!d) return 0;
+  const d = full.doors[0]; if (!d) return 0; if (d.front !== undefined) return d.front * Math.PI / 180;
   const x = d.x - box.cx, z = d.z - box.cz, sides = [[box.d / 2 - z, 0], [box.w / 2 - x, Math.PI / 2], [box.d / 2 + z, Math.PI], [box.w / 2 + x, -Math.PI / 2]];
   return sides.sort((a, b) => a[0] - b[0])[0][1];
 }

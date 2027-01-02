@@ -25,9 +25,10 @@ def write(path, doc, group=None):
     """path under assets/items (no extension): "modern/vehicles/car" -- listed under its group in the catalogue."""
     full = os.path.join(ITEMS, path + ".json")
     os.makedirs(os.path.dirname(full), exist_ok=True)
-    with open(full, "w") as f:
+    with open(full + ".new", "w") as f:
         json.dump(r3(doc), f, indent=1, ensure_ascii=False)
         f.write("\n")
+    os.replace(full + ".new", full)   # (whoever reads meanwhile gets the old one whole)
     WRITTEN.setdefault(group or path.split("/")[1], []).append("items/" + path)
 
 
@@ -69,6 +70,11 @@ def plate(id_, mat, outline, thick, at=None, **k):
     d = {"id": id_, "type": "plate", "material": mat, "outline": [list(q) for q in outline], "thick": thick, **k}
     if at is not None: d["at"] = at
     return d
+
+
+def vane(id_, mat, length, chord, thick, **k):
+    """a fan's or a propeller's blade along +x (code/js/items/vane.js): shape, pitch, helix, root, camber"""
+    return {"id": id_, "type": "vane", "material": mat, "length": length, "chord": chord, "thick": thick, **k}
 
 
 def ring(id_, mat, r, tube, at, **k):
@@ -263,11 +269,12 @@ def each(id_, copies, as_="i", like=None):
 
 
 def ladder(id_, mat, foot, head, z, wide=1.3, rise=.21, rail="white"):
-    """a companionway along the ship from `foot` to `head`, (x, y) each: its treads, and a handrail on either side"""
+    """a companionway along the ship from `foot` to `head`, (x, y) each: its treads, and a handrail on its posts on either side"""
     (x0, y0), (x1, y1) = foot, head
     n = math.ceil((y1 - y0) / rise); go = (x1 - x0) / n
     return [box(id_, mat, [abs(go) + .04, .06, wide], [0, -.03, 0], along={"n": n, "from": [x0 + go / 2, y0 + (y1 - y0) / n, z], "to": [x1 - go / 2, y1, z]}, mirror="z"),
-            *[rod(f"{id_}Rail{k}", rail, .035, [x0, y0 + 1.0, z + s * wide / 2], [x1, y1 + 1.0, z + s * wide / 2], 4, mirror="z") for k, s in enumerate((-1, 1))]]
+            *[rod(f"{id_}Rail{k}", rail, .035, [x0, y0 + 1.0, z + s * wide / 2], [x1, y1 + 1.0, z + s * wide / 2], 4, mirror="z") for k, s in enumerate((-1, 1))],
+            rod(f"{id_}Post", rail, .035, [0, 0, 0], [0, 1.0, 0], 4, at=[[x, y, z + s * wide / 2] for x, y in (foot, head) for s in (-1, 1)], mirror="z")]
 
 
 def runs(id_, copies, key=None, as_="i", grid=True, least=3):
@@ -516,7 +523,7 @@ def handrail(id_, mat, x0, x1, y, z, posts=4, post_h=1.0, r=0.02, **k):
 def catalogue(groups_named, prefix="Modern: "):
     """the catalogue's "Modern: ..." categories (or those of another `prefix`), rewritten from what was written this run (others left as they are)"""
     p = os.path.join(ROOT, "assets", "index.json")
-    lock = open(p + ".lock", "w"); fcntl.flock(lock, fcntl.LOCK_EX)   # (generators run side by side: one writer at a time)
+    lock = open("/home/martin/store/apps/multiverse/temp/index.lock", "w"); fcntl.flock(lock, fcntl.LOCK_EX)   # (generators run side by side: one writer at a time)
     idx = json.load(open(p))
     cats = idx["categories"]
     for group, title in groups_named.items():
@@ -530,9 +537,10 @@ def catalogue(groups_named, prefix="Modern: "):
         else:
             at = max(i for i, c in enumerate(cats) if c["name"].startswith(("Items:", "Modern:"))) + 1
             cats.insert(at, {"name": name, "kind": "item", "paths": paths})
-    with open(p, "w") as f:
+    with open(p + ".new", "w") as f:
         json.dump(idx, f, indent=2, ensure_ascii=False)
         f.write("\n")
+    os.replace(p + ".new", p)
     fcntl.flock(lock, fcntl.LOCK_UN)
 
 

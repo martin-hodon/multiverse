@@ -29,5 +29,5 @@ const plesioOf = wgslFn(`
   }
 `, [vn3]);
 '''
-open("code/js/creatures/plesio_wgsl.js", "w").write(out)
+open("temp/plesio_wgsl.js", "w").write(out)
 print("ok")

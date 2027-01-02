@@ -1,0 +1,206 @@
+{
+ "name":"elephant-seal",
+ "kind":"parts",
+ "facet":false,
+ "colors":{"back":"#6a5a4c","nose":"#161413","nosepad":"#4a3e38","claw":"#2b2520","whisker":"#3a322c","shield":"#8a6a5c","scar":"#b08a7c"},
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[0.765,0.0,0.0],"c":[0.06375,0.0,0.0],"b":[-0.6375,0.0,0.0],"r1":0.4845,"r2":0.459},"pos":[0.0,0.0,0.0],"color":"@back"},
+{
+"shape":"sphere",
+"color":"@back",
+"each":"id parent size pos anim",
+"rows":[
+["neck","body",{"r":0.306},[1.02,0.0,0.0]],
+["head","neck",{"r":0.2295},[0.459,0.051,0.0]],
+["hips","body",{"r":0.357},[-0.714,0.0,0.0],{"axis":"y","deg":9,"speed":0.9,"phase":0}],
+["tail","hips",{"r":0.153},[-0.765,0.0,0.0],{"axis":"y","deg":18,"speed":0.9,"phase":-0.9}]
+]
+},
+{
+"both":[
+{
+"shape":"sphere",
+"size":{"r":0.0765},
+"color":"@back",
+"each":"id parent pos",
+"rows":[["hflipL","tail",[-0.1785,0.0255,0.04335]],["fflipL","body",[0.765,-0.3825,0.4845]]]
+}
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mottle":{"amount":0.2},
+"mesh":{"cell":0.026775,"tris":[10000,3000],"focus":{"head":4},"far":14},
+"shape":[
+{
+"color":"@back",
+"wet":0.07,
+"type":"tube",
+"k":0.1275,
+"each":"id pts|4|1000000|1 bone",
+"rows":[
+["trunk0","a}XKaY=##W`u)olwM~|?##_[R)##`i&##Xh/##`t%##q`'##p]%##~X+","head"],
+["+","a_WFpy5##bgf+~`^IoY>##{`Y*##pQ&##pZ-##ai&##[g,##p]%##qT'##QF##]x*","neck"],
+["+","a}S<`Q%##Rjt/~]]?~h%##|el.##aQ%##cf(`/a/##Sj+a/aQ%##[u4##a/##X]-##a/##Sj+`/`/##ak1a/`/##a{9##p:##pi,##p]%##Tw1`/a/##vv)a/o:##cd)##`/##{|'"],
+["+","~ys/ot&##v_t/pTk,aR(##Vbx0`/`/##U{%a/#&vR,`/a/##i|.a/`/##Sq-`/o]%##tQ)a/a/##pT/","hips"],
+["+","~ej@pt&##Qi`)Q[m=~Q'##odj*##a/##aT.#(pT/#(Q^&","tail"]
+]
+},
+{
+"color":"@back",
+"wet":0.07,
+"type":"ell",
+"each":"c id k bone mirror",
+"columns":{"r":{"packed":"Qpp<pqo*QQV3~~k.ovf&~Zr*YigCfyf(oWT5Zd~-xn)pv}'yoZ'iul'pl0","row":3,"per":1000000,"back":2}},
+"rows":[
+[[0.051,-0.2805,0],"belly",0.1785],
+[[-0.8415,-0.1785,0],"belly2",0.153,"hips"],
+[[1.67025,0.08925,0],"cranium",0.102,"head"],
+[[2.0145,0,0],"muzzleG",0.11475,""],
+[[2.04,-0.0765,0.0816],"pad",0.051,"",true]
+]
+},
+{"id":"whiskers","type":"whiskers","bone":"head","at":[2.048593,-0.08081,0.167637],"dir":[0.1,-0.05,1],"rows":4,"per":[3,4,4,3],"gap":[0.0357,0.03315],"fan":[10,-18],"sweep":[-20,25],"len":[0.1785,0.255],"rowLen":[1,0.85],"droop":0.06,"curl":0.12,"r":0.00408,"sides":4,"color":"@whisker","seed":11,"normal":[0.091,-0.09,0.992]},
+{
+"bone":"head",
+"each":"type color id k c r mirror wet op pts|4|1000000|0",
+"rows":[
+["ell","@back","chin",0.0561,[1.93035,-0.1785,0.0],[0.1683,0.0714,0.1071],null,0.07],
+["","","cheek",0.08925,[1.7595,-0.0765,0.153],[0.2244,0.1836,0.131962],true,0.07],
+["tube","@nose","lip",0.0102,null,null,true,null,"sub","pW_S%o]v'##aT.~tIol0Qfa%##~jp%`i&QzX%o]%oW}%pW8asDo]%"],
+["sphere","","ear",0.00765,[1.53,0.11475,0.23919],0.016575,true,null,""]
+]
+},
+{"id":"brows","type":"whiskers","bone":"head","at":[1.822102,0.235569,0.178219],"dir":[-0.3,0.7,0.6],"along":[1,0.3,-0.5],"rows":1,"per":2,"gap":[0.0357,0.0],"fan":[0,0],"bury":0.0306,"sweep":[-5,15],"len":[0.11475,0.14025],"droop":0.12,"r":0.003315,"sides":4,"color":"@whisker","seed":13,"normal":[0.356,0.618,0.701]},
+{
+"type":"ell",
+"bone":"fflipL",
+"color":"@back",
+"mirror":true,
+"wet":0.07,
+"each":"id rot=",
+"columns":{
+"c":{"packed":"asa5obp,asu-ovT7avg,oey,aZ@~_,`Y=aQ%~h%p:at%oQ&p:ai&`^'p]%ai&`^'aQ%QR'~t'p]%aw.~l1Qj(Qk+ok-pt&","row":3,"per":1000000,"back":1},
+"r":{"packed":"aTt(QVb'p{u&~~j+`xl)`S|'QRU'a}W&pVW%`t%#&ot&#&o^(#&~i(#&~i(#&~V6#&ol0##~w0","row":3,"per":1000000,"back":1},
+"k":{"packed":"Qai&~oQ&`t%`Uk&QX~%#,","row":1,"per":1000000,"back":3,"flat":1},
+"rot":{"packed":"mQm?kka/VtU'#R%","row":3,"per":10000,"back":0}
+},
+"rows":[["arm"],["ffl0",0],["+",0],["+",0],["+",0],["+",0],["+",0],["+",0],["+",0],["+",0]]
+},
+{
+"type":"horn",
+"bone":"fflipL",
+"mirror":true,
+"aspect":1.2,
+"each":"id pts|4|1000000|1 color fair tip tipAt",
+"columns":{"up":{"packed":"{r&SZ-x`&.*+.(+-',-),","row":3,"per":10000,"back":0}},
+"rows":[
+["fclaw0","adj-`id2Q[^2aS+~gu-p]c2ozS2`k,aQ%~]&o:##p:~Q'~E`/aQ%~]&~Eo:","@claw"],
+["+","QuW-oU{1a{U2aS+omd-Qxy1~wy1`k,p:ot&o:##p]%ot&~E`/p:~Q'~Eo:",""],
+["+","azs,~pd1pm|1aS+`sR-aec1~iq1`k,QF`^'~E##aQ%ot&`Q%`/QF`^'o:o:",""],
+["+","Qmx+~_R1afZ2pt&~m{+a_~0opW2`i&aQ%QF`Q%##oi'`i&QR'o]%`R(~R*a^'o]%","#171411",{"r":0.00102,"skin":0.15},"@claw",0.243],
+["+","ptm+`Vf0am{1a^'ojq+axc0`lx1ot&aQ%p:~Eo:ou)`R(pR)~h%##~Q'##~E","",{"r":0.001275,"skin":0.15},"",0.256]
+]
+},
+{
+"type":"horn",
+"bone":"hflipL",
+"color":"@claw",
+"mirror":true,
+"aspect":1.2,
+"each":"id pts|4|1000000|0",
+"columns":{"up":{"packed":"[6Uy-A#('#&(##(T&&##","row":3,"per":10000,"back":0}},
+"rows":[
+["hclaw0","ol{Y%~Xk'p]Gaj)~l1au(p:`Q%`x1at%p:o]%`x1~Ep:~h%`x1oi'p:`t%"],
+["+","`]WX%`d[%pmU%aj)~l1au(p:`Q%`x1at%p:o]%`x1~Ep:~h%`x1oi'p:`t%"],
+["+","oeYW%ayV%a[f%aj)~l1au(p:`Q%`x1pQ&p:o]%`x1`Q%p:~h%oU2oi'p:`t%"],
+["+","`e{W%QYk'pmx%aj)~l1au(p:`Q%`x1at%a/o]%`x1~Ep:~h%`x1oi'p:`t%"],
+["+","o|gY%p~Q*aQ_&aj)~l1au(p:`Q%`x1at%p:o]%`x1~Ep:~h%oU2~t'p:`t%"]
+]
+},
+{
+"color":"@back",
+"wet":0.07,
+"each":"id type bone k mirror pts|4|1000000|0 tris= c r",
+"columns":{
+"tris":{
+"packed":"##fPz}%a}&##z}%u|'a}&z}%u|'z}%[|(u|'[|(p{)V{*u|'p{)V{*p{)kz+Qz,V{*kz+fy-Qz,kz+fy-kz+zx.ax/uw0[w1pv2ax/[w1Vv3ku4Qu5[w1Vv3Qu5ft6zs7pv2as8ft6pv2ur9[r:as8pq;ur9as8zx.pq;as8zx.as8pv2fy-zx.pv2fy-pv2[w1fy-[w1Qu5Vq<fy-Qu5kp=Vq<Qu5Qu5Qp>kp=#(`}&z}%fP##`}&fP##fP##z}%ePePePfPfPePfP#&eP##ePePz}%fPfPeP#R%eP#&eP#&fPeP##fP#&fP#(fP#0",
+"row":78,
+"per":1000,
+"back":0
+}
+},
+"rows":[
+["hfl0","sheet","hflipL",0.0204,true,"~pwHQpt&ae_%Qp:~S-`}d(`[C##~wj&o_+pQ&##aT.pn|(aQG##`li&Q{9Qv*##`l/ocr)`_L##oak&om3QF##Qm1a|m*QxR%##o|x&~vQ+`aR%##pm3QRn+azY%##~`i&Qr@av+##`n5~bq,oqb%##~rf%Qrd(ahE##oW8QFQF##QzX%pd]%p_+##~^)~Um&`c6##`|`%ak}'p}A##~c8ot&a/##aWY%pYa%av+##``O~ng*`wP##oW8p^(p]%##QmS%~Ze%`l/##`_d&~cZ%`j)##`z7pS,pQ&##a|T&at%`i&##pW8aQx-Qij%##oeT&pk-p^(##ao8a_*p:##",0],
+["+","","",0.0204,true,"o|VKpdQ&Q{[%pbV%Q]]&~k.~i(##oR)o_e&oV5##os]&`i&ai&##`fV&QQR'QY<##oj*`jW'`X:##~eU&pzg'af?##~j+~|n'~p=##~~]&~_,at%##ak,pnY(QgA##`kf&~|c(`Z@##Qw-Qau(QQF##`^l%~Qa&`m2##oy5QFp:##aaR%agBpi'##~Q'`ge%`T.##~z[%Q~Y&Qc5##oy5o]%a/##QUR%QhDQu'##~~Eo{j'`e<##oy5ai&aQ%##QTOoQH`S+##~YV&of@`t%##`n5au(p]%##QVx%`/~]&##pT/ajd)p^J##oxw%pj*a^'##QW6a^'#&",0],
+["hroot","ell","",0.0765,true,null,null,[-1.7595,0.02856,0.0459],[0.153,0.102,0.0765]],
+["stub","","tail",0.051,null,null,null,[-1.836,0.0306,0.0],[0.14025,0.0561,0.0663]],
+["trunkNose","tube","head",0.0765,null,"Qa_LpWg'##pWg'pgg(aT.##aT.QzY(o]G##oR)aiT'`s[&##`n5ad[%~jY'##`n5`n5o{u&##`n5"]
+]
+},
+{
+"type":"ell",
+"bone":"head",
+"op":"sub",
+"r":[0.0153,0.0408,0.153],
+"k":0.0357,
+"color":"@back",
+"each":"c id rot",
+"rows":[
+[[2.123269,0.312285,0],"crease0",[0,0,-8]],
+[[2.322593,0.251333,0],"+",[0,0,-28]],
+[[2.487119,0.111847,0],"+",[0,0,-52]],
+[[2.560619,-0.077646,0],"+",[0,0,-80]]
+]
+},
+{
+"each":"id type op c r color bone k mirror kc",
+"rows":[
+["nostril","sphere","sub",[2.4276,-0.34425,0.04845],0.031875,"@nose","head",0.0102,true],
+["shield","ell","paint",[1.428,-0.3315,0.0],[0.51,0.3315,0.663],"@shield",null,null,null,0.1785]
+]
+},
+{
+"type":"ell",
+"op":"paint",
+"r":[0.08925,0.0153,0.1275],
+"kc":0.0153,
+"color":"@scar",
+"bone":"neck",
+"each":"id mirror",
+"columns":{
+"c":{
+"packed":"{xT>}ft0krn)uX^%Ux3msGQS}/azx1j]y*[wz.kWQ*ig<`sFVhg+YUk*r^w/TxT2^ry)Ql~%`Ua0xyl(w`r&p}].a]e)zf}'`a_/d`j+l{]'bg_*Yuk*uqU'ib~*_|Y*YbW*Z`~+X^X*tlBmc<eY'ZzNSfb%~s2",
+"row":3,
+"per":1000000,
+"back":0
+},
+"rot":{"packed":"#&ta]zH#&Tv{.#&bgX}3#&veze9#&wYRs&#&omy~=#&jZav9#&miW{;#&x[f{.#&w{ju6#&~cap'#&jv|T@#&oZml-#&RfrK","row":3,"per":1000000,"back":10}
+},
+"rows":[["scar0",true],["+"],["+"],["+",true],["+"],["+"],["+",true],["+"],["+"],["+",true],["+"],["+"],["+",true],["+"]]
+}
+],
+"eyes":{
+"at":[1.8411,0.1275,0.2295],
+"from":[1.734,0.1275,0.0],
+"r":0.05355,
+"color":"#050505",
+"iris":"#140d08",
+"pupil":"round",
+"lid":false,
+"sink":0.42,
+"socket":1.05,
+"bone":"head"
+},
+"shade":{"on":"@back","back":0.92,"belly":1.1}
+},
+ "flags":{"fly":{"alt":[0.5,3],"speed":[0.8,2],"hz":0.7}},
+ "coats":[
+{
+"each":"name back shield scar",
+"rows":[["bull, brown"],[""],["bull, slate","#5a5854","#7c6a62"],["bull in moult, tan","#96805f","#a08068","#c4a08c"]]
+}
+],
+ "_about":"THE SOUTHERN ELEPHANT SEAL, Mirounga leonina (2027-01-01, code/tools/creaturegen/rework/living5/marine.py), a BULL of 4.7 m and some three tonnes, the largest seal there is: the grey seal's sculpt at 2.55, the fore body a hill of blubber, and on the face the TRUNK -- an inflatable, creased snout that overhangs the mouth and makes the roar with which it holds a beach. Chest and neck are a shield of scarred hide, for bulls rear up and hack at each other's necks for the harem. The cow, a fifth of its weight, has no trunk. It dives over a mile deep for squid, two hours on one breath. Hauls out on South Georgia, Kerguelen and the coast of Patagonia; its northern cousin on California's beaches."
+}

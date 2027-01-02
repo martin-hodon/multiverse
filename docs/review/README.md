@@ -99,9 +99,9 @@ Every step can be shipped alone. **First the ground, then the small repairs, the
 
 - Committing the trees (step 0).
 - In welle, whether the untracked `data/notes-new/` replaces `data/notes/`; the notes should not be rebuilt before that (LANG-04).
-- Which WGSL validator to add (`naga` is proposed, ENG-13).
+- ~~Which WGSL validator to add~~: `naga`, 2027-01-01 (`test/wgslcheck.mjs`, ENG-13 step 1).
 - When to take the one rebuild of all caches that step 8 costs.
-- Whether a first visit to welle may download its 65 MB, or asks first (LANG-02).
+- ~~Whether a first visit to welle may download its 65 MB, or asks first~~: it may, 2027-01-01 (LANG-02 steps 1 and 4 still save traffic).
 
 ## Added after the review, the same day
 

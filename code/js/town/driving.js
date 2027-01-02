@@ -55,6 +55,12 @@ export const FLEET = [
   { path: "items/modern/vehicles/saloon", mass: 1500, wheelbase: 2.85 },
   { path: "items/modern/vehicles/taxi", mass: 1500, wheelbase: 2.85 },
   { path: "items/modern/vehicles/van", mass: 2000, wheelbase: 3.25 },
+  { path: "items/modern/vehicles/estate-car", mass: 1600, wheelbase: 2.85 },
+  { path: "items/modern/vehicles/suv", mass: 1900, wheelbase: 2.72 },
+  { path: "items/modern/vehicles/pickup", mass: 2000, wheelbase: 3.22 },
+  { path: "items/modern/vehicles/coupe", mass: 1500, wheelbase: 2.78 },
+  { path: "items/modern/vehicles/cabriolet", mass: 1600, wheelbase: 2.78 },
+  { path: "items/modern/vehicles/police-car", mass: 1700, wheelbase: 2.85 },
 ];
 
 // THE FORKLIFT (items/modern/machines/forklift): its spec over the car's DRIVE numbers -- `accel` m/s^2, `top` m/s

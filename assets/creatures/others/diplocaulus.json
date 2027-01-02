@@ -1,0 +1,155 @@
+{
+ "name":"diplocaulus",
+ "kind":"parts",
+ "flags":{"print":"none","legLen":0.011,"shy":2},
+ "colors":{
+"back":"#5e5440",
+"head":"#645a44",
+"limb":"#5a503e",
+"belly":"#b4a684",
+"mark":"#8a7a54",
+"mouth":"#2a1e18",
+"jaw":"#6a5a48",
+"eye":"#a8842e",
+"eyeDark":"#080605",
+"blotch":"#2c241c"
+},
+ "params":{},
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[-0.15444,0.0,0.0],"c":[0.02106,0.0,0.0],"b":[0.19656,0.0,0.0],"r1":0.05967,"r2":0.05967},"pos":[-0.12636,0.08775,0.0],"color":"@back"},
+{
+"shape":"tube",
+"color":"@back",
+"each":"id parent size anim",
+"columns":{
+"pos":{
+"packed":"QW`(#&Q|*#&~fj'Qg'##~V`(ls.##~V`(Th6##~{*nr*##Qgj'rv*##Q^|.}R4QQX%~{m'Un(Q|*~fc&~s)~{*QT`'ze2Qa5~u{']/~`x'#&~x1#&Qy1#&~oF",
+"row":3,
+"per":1000000,
+"back":4
+}
+},
+"rows":[
+["chest","body",{"a":[0.0,0.0,0.0],"c":[0.10179,0.0,0.0],"b":[0.20358,0.0,0.0],"r1":0.05967,"r2":0.053703},{"axis":"y","deg":12,"speed":0.7,"phase":0,"amp":true}],
+["nape","chest",{"a":[0.0,0.0,0.0],"c":[0.02106,0.001755,0.0],"b":[0.04212,0.00351,0.0],"r1":0.041769,"r2":0.041769},{"axis":"y","deg":9.6,"speed":0.7,"phase":3.141593,"amp":true}],
+["head","nape",{"a":[0.0,0.0,0.0],"c":[0.07371,-0.00351,0.0],"b":[0.14742,-0.00702,0.0],"r1":0.035802,"r2":0.011934}],
+["caud1","body",{"a":[0.0,0.0,0.0],"c":[-0.07722,-0.013043,0.0],"b":[-0.15444,-0.026093,0.0],"r1":0.050544,"r2":0.041839},{"axis":"y","deg":12,"speed":0.7,"phase":3.892,"amp":true}],
+["+","caud1",{"a":[0.0,0.0,0.0],"c":[-0.07722,-0.009638,0.0],"b":[-0.15444,-0.019284,0.0],"r1":0.041839,"r2":0.033605},{"axis":"y","deg":14,"speed":0.7,"phase":4.642,"amp":true}],
+["+","+",{"a":[0.0,0.0,0.0],"c":[-0.07722,-0.004437,0.0],"b":[-0.15444,-0.008873,0.0],"r1":0.033605,"r2":0.024731},{"axis":"y","deg":16,"speed":0.7,"phase":5.392,"amp":true}],
+["+","+",{"a":[0.0,0.0,0.0],"c":[-0.100035,-0.012194,0.0],"b":[-0.20007,-0.02438,0.0],"r1":0.024731,"r2":0.000351},{"axis":"y","deg":18,"speed":0.7,"phase":6.142,"amp":true}],
+["legFLu","chest",{"a":[0.0,0.0,0.0],"c":[-0.008775,-0.008775,0.029835],"b":[-0.01755,-0.01755,0.05967],"r1":0.02106,"r2":0.016146},{"axis":"y","deg":30,"speed":0.7,"phase":0,"amp":true}],
+["legFLl","legFLu",{"a":[0.0,0.0,0.0],"c":[0.019305,-0.024921,0.008775],"b":[0.03861,-0.049842,0.01755],"r1":0.016146,"r2":0.012636},{"axis":"x","deg":-12,"speed":0.7,"phase":1.570796,"flick":1,"amp":true}],
+["legHLu","body",{"a":[0.0,0.0,0.0],"c":[0.012285,-0.004563,0.0351],"b":[0.02457,-0.009126,0.0702],"r1":0.025272,"r2":0.018252},{"axis":"y","deg":30,"speed":0.7,"phase":3.141593,"amp":true}],
+["legHLl","legHLu",{"a":[0.0,0.0,0.0],"c":[-0.022815,-0.028431,0.008775],"b":[-0.04563,-0.056862,0.01755],"r1":0.018252,"r2":0.013338},{"axis":"x","deg":-12,"speed":0.7,"phase":4.712389,"flick":1,"amp":true}],
+["legFRu","chest",{"a":[0.0,0.0,0.0],"c":[-0.008775,-0.008775,-0.029835],"b":[-0.01755,-0.01755,-0.05967],"r1":0.02106,"r2":0.016146},{"axis":"y","deg":30,"speed":0.7,"phase":0,"amp":true}],
+["legFRl","legFRu",{"a":[0.0,0.0,0.0],"c":[0.019305,-0.024921,-0.008775],"b":[0.03861,-0.049842,-0.01755],"r1":0.016146,"r2":0.012636},{"axis":"x","deg":12,"speed":0.7,"phase":-1.570796,"flick":1,"amp":true}],
+["legHRu","body",{"a":[0.0,0.0,0.0],"c":[0.012285,-0.004563,-0.0351],"b":[0.02457,-0.009126,-0.0702],"r1":0.025272,"r2":0.018252},{"axis":"y","deg":30,"speed":0.7,"phase":3.141593,"amp":true}],
+["legHRl","legHRu",{"a":[0.0,0.0,0.0],"c":[-0.022815,-0.028431,-0.008775],"b":[-0.04563,-0.056862,-0.01755],"r1":0.018252,"r2":0.013338},{"axis":"x","deg":12,"speed":0.7,"phase":1.570796,"flick":1,"amp":true}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"paint":0.3,
+"mesh":{"cell":0.00337,"tris":[13000,3000],"anchor":0,"symmetric":true,"focus":{"head":3,"legFLl":1.6,"legHLl":1.6}},
+"shape":[
+{
+"type":"ell",
+"wet":0.45,
+"each":"id k color bone mirror",
+"columns":{
+"c":{"packed":"aTS,pXd%##Qu^%oT'##`oq%{W)QsY%Qv`%Ry(~rY%SyKR~0##QWh+rv.##Q^Q(Y]%##~fX,ah&##QZX(R[4##","row":3,"per":1000000,"back":0},
+"r":{"packed":"Qzu%pY>pW[&~oF`X*~oFvQ0Tn)eV5Qv8}^/gZR%c`,bx1q}1mWb'Sd6eS/~~_&`;rl'~{*Rk%tl'QpT'T])ol(","row":3,"per":1000000,"back":0}
+},
+"rows":[
+["headM",0.008424,"@head","head"],
+["snout",0.01053,"",""],
+["cheek",0.01053,"","",true],
+["neck",0.012636,"@back","nape"],
+["throat",0.011232,"@belly",""],
+["trunkM",0.015444,"@back"],
+["trunkF",0.015444,"","chest"],
+["trunkR",0.015444,""],
+["belly",0.01404,"@belly"]
+]
+},
+{
+"k":0.012636,
+"color":"@back",
+"wet":0.45,
+"each":"id type c r mirror bone bones pts|5|1000000|1 end",
+"rows":[
+["shoulders","ell",[0.21762,0.068796,0.040365],[0.04212,0.037066,0.037908],true,"chest"],
+["pelvis","",[-0.25272,0.066269,0.03875],[0.04563,0.03583,0.037908],true],
+["tailRoot","",[-0.28782,0.061214,0.0],[0.06318,0.042008,0.064022]],
+["tail","sweep",null,null,null,null,["caud1","caud2","caud3","caud4"],"~lj)mTZ%##ZtQ%fo|9_lm(yy[%##m_S%yYZ7{Or3##n%##qQ%}&##v%##eS%7##|%##eU%`B##X&##oW%v)##c&##fZ%aU%##q&jfs&z]%L##Q'##pa%3##j'##de%U%##|'##Xj%N##u(##Vp%h)##r)##Uw%w%##W+##WS&a(##`-##_a&`%##q0##yu&Z&##b7##{l'~%##pG##zU*g.##X/##","point"]
+]
+},
+{
+"color":"@limb",
+"mirror":true,
+"wet":0.45,
+"each":"id type bone pts|4|1000000|0 k c r rot",
+"rows":[
+["legFLu","tube","legFLu","QQn(cjj%eeNha7tn'hs(ys<nj%vn'hs(ws<o@cV'{S(rZ9]Y&",0.012285],
+["legFLl","","legFLl","Qmc(e~[%wWi&[[2QT7f{8ww,ms%QT7f{8uw,Zy%",0.007371],
+["legHLu","","legHLu","~oc)`bi%eeNRr;~S*T^&|f@`z%RT*V^&|f@Uj%QZ)f|%{c<ce'",0.01404],
+["legHLl","","legHLl","~`Q)nyb%Zts&^Q4~i:Ty;ww,kz&~i:Ry;uw,]y%",0.008424],
+["palm","ell","legFLl",null,0.008775,[0.246599,0.00716,0.135403],[0.02457,0.008775,0.02106],[0,-20,0]],
+["sole","","legHLl",null,0.008775,[-0.263433,0.00716,0.150598],[0.029835,0.009653,0.02457],[0,-35,0]],
+["finger1","tube","legFLl","vxo)[T+Sbx&h[,YZ+UI{[(q6{_*mDUr'{.s['q4xz%T>t]%a*dEd[%"],
+["+","","","mVu)[T+tZQ'h[,lT/UIf>q6Yq-mDi;{.b~(q4u/T>a|%a*t(d[%"],
+["+","","","har)[T+~ZY'h[,SZ-UIx`*q6{R,mDXj){.^W(q4^x&T>dm%a*oU%d[%"],
+["+","","","Twi)[T+_^['h[,]^'UIRh+q6xx&mD_k*{.Yg%q4wb'T>y=a*z_%d[%"],
+["toe1","","legHLl","Y`f)[T+Q]['Qp,Ye+vCa`&h7bh*v?QR&p/ba'_2US%`?p_%l)V6e_%"],
+["+","","","o]b)[T+qYd'Qp,wy.vCcX&h7Rj-v?~y%p/^z(_2oO`?wz%l)X5e_%"],
+["+","","","kkd)[T+}hl'Qp,pY.vC`w+h7]{,v?dx*p/[l(_2fi'`?Yu%l)sb%e_%"],
+["+","","","[bl)[T+]cq'Qp,s^)vCdl.h7fn(v?z]-p/~b&_2ht(`?iMl)Tx%e_%"],
+["+","","","~}u)[T+d^o'Qp,`7vCkg,h7W5v?kd+p/S-_2wv'`?d'l)jg%e_%"]
+]
+},
+{
+"type":"ell",
+"op":"sub",
+"r":[0.002246,0.026676,0.003159],
+"rot":[0,0,0],
+"k":0.002106,
+"color":"@back",
+"mirror":true,
+"each":"id bone",
+"columns":{"c":{"packed":"Q^Q(vqb%T~r%c`v(uqb%|Vu%#&QO#&~b*#&bD#&yW&#&`T&#&YT&#&i[&#&b2#&Y|*#&Qfw%","row":3,"per":1000000,"back":1}},
+"rows":[["costal0","chest"],["+",""],["+",""],["+",""],["+","body"],["+",""],["+",""],["+",""],["+",""],["+",""],["+",""],["+",""]]
+},
+{
+"type":"tube",
+"mirror":true,
+"each":"color id bone pts|4|1000000|1 k op kc",
+"rows":[
+["@back","flankFold","body","QQn(ZqX%dor%mQ-~Y`)Y[U%zek%lQ-##~{*c]3#&Q|*b]3#&~{*a]3#&Q|*d]3#&~{*c]3#&Q|*d]3#&~{*e]3#&Q|*f]3#&~{*c]3#&Q|*d]3#&~{*c]3#&Q|*b]3#&~{*a]3##",0.011232],
+["@head","boom","head","pgc,Qre%pvBpvBoWX-~qe%pvBoh@`d3oFoq+`X*#&~j/`x'Q]-##~U;`x'",0.0234],
+["@mark","rim","","QaX*asy%pRr%Q]-~ep*`sy%oq+~[-~U;`x'~j/`j%",null,"paint",0.00468],
+["@mouth","jawline","","Qj`.p{Y%pT'pT'`]r.o{Y%QbDoT'~u8`j%`X*##",null,"",0.00156]
+]
+}
+],
+"eyes":{
+"at":[0.4251,0.078,0.02808],
+"from":[0.4212,0.0624,0.0234],
+"r":0.00858,
+"color":"@eyeDark",
+"iris":"@eye",
+"pupil":"round",
+"lid":"@head",
+"sink":0.42,
+"socket":1.04
+}
+},
+ "shore":true,
+ "coats":[
+{
+"each":"name back head limb mark belly",
+"rows":[["mud"],[""],["dark","#3e3a32","#423e36","#3c3830","#6a6248","#8e8468"],["rust","#7a5234","#80583a","#704c32","#a8824e","#c4a47c"]]
+}
+],
+ "_about":"DIPLOCAULUS (2027-01-01, code/tools/creaturegen/rework/living5/deeptime.py) -- EXTINCT: the BOOMERANG HEAD, 1 m, a salamander-like amphibian of the ponds and rivers of Texas, 290 to 270 million years ago: the back corners of the skull grow out into two flat HORNS, in all as wide as the body is long, perhaps to lift it in the current like a wing, perhaps so that nothing could swallow it. Weak legs, a flat body, eyes looking up: it lay on the bottom and waited; in dry years it dug itself into the mud, and there some were eaten, head first, by Dimetrodon. Coats: mud; dark; rust."
+}

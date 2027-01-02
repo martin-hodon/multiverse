@@ -1,0 +1,670 @@
+{
+ "kind": "item",
+ "name": "Jackhammer",
+ "category": "tools/trade",
+ "era": "1890-2030",
+ "region": "everywhere",
+ "_about": "THE JACKHAMMER, the road-mender's and the quarryman's pneumatic breaker: compressed air throws a piston up and down in the cylinder twenty times a second against the head of the steel below; the T handle with its throttle lever, the inlet and the hose to the compressor, the spring latch that keeps the steel in. 25 kg of iron that does its own falling. First made for the mines and tunnels of the 1870s, on every street from 1900 on. It stands on its chisel, the hose running off behind",
+ "params": {
+  "steel": {
+   "pick": [
+    "point",
+    "chisel"
+   ]
+  }
+ },
+ "materials": {
+  "body": {
+   "pick": [
+    "paint-yellow",
+    "paint-orange",
+    "gunmetal",
+    "#5b6a72"
+   ]
+  },
+  "metal": "steel",
+  "dark": "gunmetal",
+  "rubber": "rubber",
+  "hose": {
+   "pick": [
+    "#b5502c",
+    "plastic-black",
+    "#a88b2f"
+   ]
+  },
+  "brass": "brass"
+ },
+ "parts": [
+  {
+   "id": "shank",
+   "type": "rod",
+   "material": "metal",
+   "r": 0.014,
+   "from": [
+    0,
+    0.1,
+    0
+   ],
+   "to": [
+    0,
+    0.42,
+    0
+   ],
+   "sides": 6
+  },
+  {
+   "id": "collar",
+   "type": "lathe",
+   "material": "metal",
+   "profile": [
+    [
+     0.014,
+     -0.012
+    ],
+    [
+     0.024,
+     -0.012
+    ],
+    [
+     0.024,
+     0.012
+    ],
+    [
+     0.014,
+     0.012
+    ]
+   ],
+   "sides": 12,
+   "at": [
+    0,
+    0.33,
+    0
+   ]
+  },
+  {
+   "id": "point",
+   "type": "lathe",
+   "material": "metal",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.004,
+     0.008
+    ],
+    [
+     0.014,
+     0.12
+    ]
+   ],
+   "sides": 6,
+   "when": {
+    "steel": "point"
+   },
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "chisel",
+   "type": "plate",
+   "material": "metal",
+   "outline": [
+    [
+     -0.025,
+     0
+    ],
+    [
+     0.025,
+     0
+    ],
+    [
+     0.025,
+     0.03
+    ],
+    [
+     0.013,
+     0.12
+    ],
+    [
+     -0.013,
+     0.12
+    ],
+    [
+     -0.025,
+     0.03
+    ]
+   ],
+   "thick": 0.014,
+   "when": {
+    "steel": "chisel"
+   },
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "front",
+   "type": "lathe",
+   "material": "dark",
+   "profile": [
+    [
+     0.02,
+     0.36
+    ],
+    [
+     0.034,
+     0.37
+    ],
+    [
+     0.036,
+     0.46
+    ],
+    [
+     0.045,
+     0.48
+    ],
+    [
+     0.045,
+     0.5
+    ],
+    [
+     0,
+     0.5
+    ]
+   ],
+   "sides": 18,
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "latch",
+   "type": "sweep",
+   "material": "metal",
+   "path": [
+    [
+     0.04,
+     0.47,
+     0.03
+    ],
+    [
+     0.055,
+     0.4,
+     0.026
+    ],
+    [
+     0.05,
+     0.35,
+     0.0
+    ],
+    [
+     0.055,
+     0.4,
+     -0.026
+    ],
+    [
+     0.04,
+     0.47,
+     -0.03
+    ]
+   ],
+   "sides": 6,
+   "seg": 3,
+   "r": 0.005
+  },
+  {
+   "id": "cylinder",
+   "type": "lathe",
+   "material": "body",
+   "profile": [
+    [
+     0.045,
+     0.5
+    ],
+    [
+     0.056,
+     0.505
+    ],
+    [
+     0.056,
+     0.54
+    ],
+    [
+     0.048,
+     0.55
+    ],
+    [
+     0.048,
+     0.8
+    ],
+    [
+     0.056,
+     0.815
+    ],
+    [
+     0.056,
+     0.85
+    ],
+    [
+     0.05,
+     0.9
+    ],
+    [
+     0,
+     0.9
+    ]
+   ],
+   "sides": 20,
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "muffler",
+   "type": "lathe",
+   "material": "rubber",
+   "profile": [
+    [
+     0.048,
+     0.57
+    ],
+    [
+     0.068,
+     0.58
+    ],
+    [
+     0.07,
+     0.67
+    ],
+    [
+     0.066,
+     0.76
+    ],
+    [
+     0.048,
+     0.77
+    ]
+   ],
+   "sides": 18,
+   "caps": false,
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "ports",
+   "type": "box",
+   "material": "dark",
+   "size": [
+    0.03,
+    0.03,
+    0.006
+   ],
+   "at": [
+    [
+     0.0,
+     0.63,
+     0.07
+    ],
+    [
+     0.0,
+     0.7,
+     0.07
+    ]
+   ]
+  },
+  {
+   "id": "sideRods",
+   "type": "rod",
+   "material": "metal",
+   "r": 0.008,
+   "from": [
+    0.062,
+    0.49,
+    0
+   ],
+   "to": [
+    0.062,
+    0.87,
+    0
+   ],
+   "sides": 8,
+   "mirror": "x"
+  },
+  {
+   "id": "rodNuts",
+   "type": "lathe",
+   "material": "metal",
+   "profile": [
+    [
+     0,
+     -0.01
+    ],
+    [
+     0.014,
+     -0.01
+    ],
+    [
+     0.014,
+     0.01
+    ],
+    [
+     0,
+     0.01
+    ]
+   ],
+   "sides": 6,
+   "faceted": true,
+   "at": [
+    [
+     -0.062,
+     0.5,
+     0
+    ],
+    [
+     -0.062,
+     0.84,
+     0
+    ],
+    [
+     0.062,
+     0.5,
+     0
+    ],
+    [
+     0.062,
+     0.84,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "backhead",
+   "type": "loft",
+   "material": "body",
+   "stations": [
+    [
+     -0.07,
+     0.03,
+     0.885,
+     0.96
+    ],
+    [
+     0,
+     0.045,
+     0.875,
+     0.98
+    ],
+    [
+     0.07,
+     0.03,
+     0.885,
+     0.96
+    ]
+   ],
+   "round": 0.02,
+   "seg": 2
+  },
+  {
+   "id": "handles",
+   "type": "rod",
+   "material": "body",
+   "r": 0.014,
+   "from": [
+    0.05,
+    0.93,
+    0
+   ],
+   "to": [
+    0.14,
+    0.945,
+    0
+   ],
+   "sides": 10,
+   "mirror": "x"
+  },
+  {
+   "id": "grips",
+   "type": "rod",
+   "material": "rubber",
+   "r": 0.019,
+   "from": [
+    0.115,
+    0.942,
+    0
+   ],
+   "to": [
+    0.245,
+    0.958,
+    0
+   ],
+   "sides": 12,
+   "mirror": "x"
+  },
+  {
+   "id": "throttle",
+   "type": "box",
+   "material": "metal",
+   "size": [
+    0.006,
+    0.16,
+    0.022
+   ],
+   "at": [
+    0.11,
+    0.9865,
+    0.0,
+    -0.0,
+    -0.0,
+    -88.9258
+   ]
+  },
+  {
+   "id": "inlet",
+   "type": "rod",
+   "material": "brass",
+   "r": 0.014,
+   "from": [
+    0,
+    0.92,
+    -0.035
+   ],
+   "to": [
+    0,
+    0.915,
+    -0.09
+   ],
+   "sides": 10
+  },
+  {
+   "id": "inletNut",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.02,
+     0
+    ],
+    [
+     0.02,
+     0.02
+    ],
+    [
+     0,
+     0.02
+    ]
+   ],
+   "sides": 6,
+   "faceted": true,
+   "at": [
+    0,
+    0.917,
+    -0.075,
+    90.0,
+    -0.0,
+    -90.0
+   ]
+  },
+  {
+   "id": "hose",
+   "type": "sweep",
+   "material": "hose",
+   "path": [
+    [
+     0,
+     0.915,
+     -0.09
+    ],
+    [
+     0.0,
+     0.88,
+     -0.2
+    ],
+    [
+     0.02,
+     0.6,
+     -0.3
+    ],
+    [
+     0.03,
+     0.2,
+     -0.33
+    ],
+    [
+     0.06,
+     0.03,
+     -0.45
+    ],
+    [
+     0.2,
+     0.017,
+     -0.75
+    ],
+    [
+     0.5,
+     0.017,
+     -0.8
+    ],
+    [
+     0.62,
+     0.017,
+     -0.55
+    ],
+    [
+     0.45,
+     0.02,
+     -0.4
+    ],
+    [
+     0.2,
+     0.045,
+     -0.5
+    ],
+    [
+     0.05,
+     0.02,
+     -0.85
+    ],
+    [
+     -0.3,
+     0.017,
+     -1.2
+    ]
+   ],
+   "sides": 8,
+   "seg": 3,
+   "r": 0.016
+  },
+  {
+   "id": "coupling",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.018,
+     0
+    ],
+    [
+     0.02,
+     0.02
+    ],
+    [
+     0.016,
+     0.05
+    ],
+    [
+     0.02,
+     0.06
+    ],
+    [
+     0,
+     0.06
+    ]
+   ],
+   "sides": 10,
+   "at": [
+    -0.3,
+    0.02,
+    -1.2,
+    -45.0,
+    -0.0,
+    90.0
+   ]
+  }
+ ],
+ "hold": {
+  "grip": [
+   0.18,
+   0.95,
+   0
+  ],
+  "axis": [
+   1,
+   0,
+   0
+  ],
+  "face": [
+   0,
+   1,
+   0
+  ],
+  "grip2": [
+   -0.18,
+   0.95,
+   0
+  ],
+  "carry": {
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "face": [
+    0,
+    1,
+    0
+   ]
+  }
+ }
+}

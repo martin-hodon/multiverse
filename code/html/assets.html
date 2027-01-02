@@ -125,6 +125,7 @@
       <label id="steerOpt" style="display:none" title="its front wheels steered (items.js hinge `by`: steer, -1 full right .. 1 full left; [ and ] step it)">steer <input type="range" id="steerJ" min="-1" max="1" step="0.05" value="0" style="width:70px"></label>
       <label><input type="checkbox" id="walk"> walk</label>
       <label title="a beast that flies (a dragon, the manticore, the pegasus, the griffin): aloft, its wings beating"><input type="checkbox" id="fly"> fly</label>
+      <span id="doingOpt" style="display:none; gap:6px; align-items:center" title="what it does with its head and its mouth, as in the world: grazing, pecking, calling, yawning -- or its mouth held open by the slider (G: the next one)">doing <select id="doing"></select><input type="range" id="mouthHeld" min="0" max="1" step="0.02" value="1" style="width:70px"></span>
       <label id="seasonOpt" style="display:none" title="a tree or the bush in leaf only, in flower (spring blossom, or its flowers), in fruit, or both (render.js SEASON; each species flowers or fruits on its own share of sprays, species.js season)">shown <select id="plantSeason"><option value="both">flowers + fruit</option><option value="flower">in flower</option><option value="fruit">in fruit</option><option value="leaf">leaf only</option></select></label>
       <span id="motionOpts" style="display:none; gap:8px; align-items:center" title="THE BODY IN MOTION (docs/motion.md): a position held, a movement or an exercise played, every joint's range swept, reaching for points round the body">
         <select id="motionPick" title="what is shown: a position (all: every one at once), a movement, an exercise; for the joints, their ranges or reaching"></select>
@@ -209,6 +210,10 @@ import { createComposite, figureDetail, figureGrids } from "../js/engine/composi
 import { CATALOGUE as index, ASSETS as bank } from "../js/base/catalogue.js";   // (the one catalogue every module reads: loading it here again was the whole of it fetched twice)
 import { buildCreature, fetchAsset, ASSET_BASE, dressed } from "../js/creatures/creatures.js";
 import { variantList, variantPanel, pickKey, pickOf, pickValid, dressArgs } from "../js/viewer/assetvariants.js";   // a creature's COATS and VARIANTS: one picked, shown, edited
+import { createDoing } from "../js/viewer/doing.js";   // grazing, pecking, calling: a creature's head and mouth
+import { fountainPanel } from "../js/viewer/fountainbuilder.js";   // THE FOUNTAIN BUILDER: a fountain put together from its recipe
+import { fountainFinish } from "../js/arch/fountain/finish.js";
+import { unfold } from "../js/arch/folded.js";
 import { builderPanel, builderFigure } from "../js/viewer/clothesbuilder.js";   // THE CLOTHING BUILDER: an outfit put together from the wardrobe
 import { chain, merge } from "../js/base/defs.js";
 import { makePerson, setPeriodDress, setPeriodLooks } from "../js/people/people.js";
@@ -303,8 +308,9 @@ new ResizeObserver(resize).observe($("view"));
 // ---- the catalogue ------------------------------------------------------------------------------------------
 // path -> the text in the editor (what is not saved yet) -- written out when first asked for: all of the catalogue read
 // and written out again at the start was 100 MB of text nobody had opened
+const written = (path) => { const d = bank.get(path); if (!d?.fountain) return d; const { parts, build, site, params, ...recipe } = d; return recipe; };   // (a fountain is written as its recipe)
 const source = new (class extends Map {
-  get(path) { if (!super.has(path) && bank.has(path)) super.set(path, JSON.stringify(bank.get(path), null, 2)); return super.get(path); }
+  get(path) { if (!super.has(path) && bank.has(path)) super.set(path, JSON.stringify(written(path), null, 2)); return super.get(path); }
   has(path) { return super.has(path) || bank.has(path); }
 })();
 const kindOf = new Map();
@@ -322,7 +328,7 @@ const glyphModes = () => ["", ...Object.keys(JSON.parse(source.get("glyphs/color
 // open is remembered (localStorage; the page works without it).
 const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem("assets." + k)) ?? d; } catch { return d; } },
                 set: (k, v) => { try { localStorage.setItem("assets." + k, JSON.stringify(v)); } catch {} } };
-const GROUPS = [["Recent", []], ["Creatures", ["creature"]], ["Buildings", ["building", "doors"]], ["People & clothes", ["clothes-builder", "body", "motion", "garment", "wardrobe", "clothes-menu"]],
+const GROUPS = [["Recent", []], ["Creatures", ["creature"]], ["Buildings", ["building", "fountain", "doors"]], ["People & clothes", ["clothes-builder", "body", "motion", "garment", "wardrobe", "clothes-menu"]],
                 ["Items", ["item", "item-kit", "item-materials"]], ["Surfaces", ["pattern", "finish"]], ["Hieroglyphs", glyphKinds], ["Butterflies", ["butterfly", "butterfly-shapes"]], ["Murals", ["mural"]], ["Greek paintings", ["greek"]], ["Nature", ["nature"]], ["Plants", ["plant"]], ["Sky", ["cloud", "skies"]], ["Activities", ["activity"]]];
 const openSet = new Set(store.get("open", ["Recent"]));
 const remember = (d, key) => { d.open = openSet.has(key); d.addEventListener("toggle", () => { if ($("q").value) return; d.open ? openSet.add(key) : openSet.delete(key); store.set("open", [...openSet]); }); };
@@ -467,14 +473,14 @@ shade.hair = { ...HAIR_SHEEN, ...(CONFIG.people?.faceShade?.hair ?? {}) };   // 
 // cut, both multiplied (shell.js setDetail).
 let archDetail = 4, figDetail = 1, itemDetail = 1;
 function detail(step) {
-  if (["building", "finish", "doors"].includes(kindOf.get(current))) archDetail = Math.max(1, Math.min(32, step > 0 ? archDetail * 2 : archDetail / 2));
+  if (ARCH_KINDS.includes(kindOf.get(current))) archDetail = Math.max(1, Math.min(32, step > 0 ? archDetail * 2 : archDetail / 2));
   else if (kindOf.get(current) === "item") itemDetail = Math.max(.25, Math.min(4, step > 0 ? itemDetail * 1.5 : itemDetail / 1.5));
   else { figDetail = Math.max(.25, Math.min(4, step > 0 ? figDetail * 1.5 : figDetail / 1.5)); figureDetail(figDetail); }
   showDetail();
   apply(current, $("json").value);
 }
 function showDetail() {
-  $("det").textContent = ["building", "finish", "doors"].includes(kindOf.get(current))
+  $("det").textContent = ARCH_KINDS.includes(kindOf.get(current))
     ? `detail ${archDetail} (+/-)`
     : kindOf.get(current) === "item" ? `detail x${itemDetail.toFixed(2)} (+/-)  seed ${itemSeed} (S: another)`
     : kindOf.get(current) === "item-kit" ? `seed ${itemSeed} (S: another watch)`
@@ -484,6 +490,7 @@ function showDetail() {
 function clearStand() {
   water.show(stand);
   if (herd) { herd.dispose(); stand.remove(herd.mesh); herd = null; }
+  doing.show(null);
   motions = null; motionBox = null; reachMark.visible = false;
   if (mesh) { stand.remove(mesh); mesh.traverse((o) => o.geometry?.dispose?.()); mesh = null; }   // (a finished building is a group)
   if (doorsOn) { stand.remove(doorsOn); doorsOn = null; }   // (its doors: their leaves are doors.js's, cached and shared -- not disposed)
@@ -681,10 +688,10 @@ function library(part, key, def) { if (PATTERN_LIBRARY[part][key] !== def) { PAT
 //    a FINISH is shown on its building; a building in its finish if it has one (and the box is ticked), else in the
 //    lab's plain stone -- the shape alone. Its DOORS always (assets/doors/<its name>, shut as the game hangs them); a
 //    DOORS file is shown on its building, the doors as the editor has them
-const ARCH_KINDS = ["building", "finish", "doors"];
+const ARCH_KINDS = ["building", "fountain", "finish", "doors"], isBuilding = (kind) => kind === "building" || kind === "fountain";   // (a fountain: a building kept as its recipe)
 function buildingIn(path, def) {
-  const kind = kindOf.get(path), bpath = kind === "building" ? path : kind === "finish" ? def.building : "architecture/" + def.building;
-  const fin = kind === "finish" ? def : $("finish").checked ? finishOf(bpath) : null, bdef = kind === "building" ? def : bank.get(bpath);
+  const kind = kindOf.get(path), bpath = isBuilding(kind) ? path : kind === "finish" ? def.building : "architecture/" + def.building;
+  const fin = kind === "finish" ? def : !$("finish").checked ? null : kind === "fountain" ? fountainFinish(unfold(def)) : finishOf(bpath), bdef = isBuilding(kind) ? def : bank.get(bpath);
   if (!bdef) throw new Error(`the ${kind} names no building in the catalogue ("building": "${def.building}")`);
   return { bpath, fin, bdef };
 }
@@ -799,6 +806,11 @@ function build(path, text, ready = null) {
     doorsOn = doorGroup(life.doors, doorMats()); stand.add(doorsOn);
     const leaves = doorsOn.children.length;
     water.show(stand, life.flows);
+    if (life.plants.length) {   // (its living trees and bushes -- the `plant` markers -- as the world grows them)
+      plantField = createPlantField(stand);
+      for (const P of life.plants) plantField.add(P.kind === "bush" ? "bush" + (P.fruit ? ":" + P.fruit : "") : P.species ?? "oak", P.x, P.y ?? 0, P.z, { yaw: P.rotY ?? 0, seed: P.seed, height: P.height });
+      plantField.build();
+    }
     // its STATUES (the `statue` markers, read as the game reads them: architecture.js lifeOf): carved figures, their heads,
     // what they hold -- the building is drawn in its own frame, so they stand where the definition put them
     const sts = life.statues;
@@ -1004,6 +1016,7 @@ function build(path, text, ready = null) {
   }
   herd.update(0);
   person = [{ an, base: gaitBase(made), steed, perched }];
+  doing.show(an, { ...def.flags, ...def });
   const vl = dress && variantList(def).find((v) => pickKey(v.pick) === pickKey(dress));
   return { label: (made.name ?? path) + (vl ? ` · ${vl.label}` : ""), stats: `${made.parts.length} parts` + (an.sculpted || made.sculpted ? " (sculpted: one skinned surface)" : "") };
 }
@@ -1031,6 +1044,7 @@ function editedDoc(p) {
   try { return JSON.parse(source.get(p)); } catch { return bank.get(p); }
 }
 // what doors are drawn in: the wood's grain, or a colour alone (lacquer, bronze) -- the game's two (index.html)
+const doing = createDoing({ host: $("doingOpt"), pick: $("doing"), held: $("mouthHeld") });
 let doorMatsMade = null;
 const doorMats = () => (doorMatsMade ??= { wood: woodMaterial(), plain: archMaterial(undefined, undefined) });
 // a building's finish, if the catalogue has one for it (finishes/<its name>), as the editor has it
@@ -1221,7 +1235,7 @@ async function apply(path, text, { refit = false } = {}) {
   const turn = ++applying;
   document.body.dataset.busy = path;
   try {
-    if (kindOf.get(path) === "building") await loadUses(JSON.parse(text), (p) => fetchAsset("architecture/" + p));
+    if (isBuilding(kindOf.get(path))) await loadUses(JSON.parse(text), (p) => fetchAsset("architecture/" + p));
     if (kindOf.get(path) === "finish") { const b = bank.get(JSON.parse(text).building); if (b) await loadUses(b, (p) => fetchAsset("architecture/" + p)); }
     if (kindOf.get(path) === "doors") { const b = bank.get("architecture/" + JSON.parse(text).building); if (b) await loadUses(b, (p) => fetchAsset("architecture/" + p)); }
     let ready = null;
@@ -1252,9 +1266,9 @@ async function apply(path, text, { refit = false } = {}) {
 // a building's own files -- the building, its finish, its doors: one click each, the one open in bold
 function kin(path) {
   const k = kindOf.get(path), el = $("kin"); el.replaceChildren();
-  if (!["building", "finish", "doors"].includes(k) || path === "doors/styles") return;
+  if (!ARCH_KINDS.includes(k) || k === "fountain" || path === "doors/styles") return;   // (a fountain is one file: its recipe says its stone)
   let b = path;
-  if (k !== "building") { const d = editedDoc(path); b = d?.building ? (k === "finish" ? d.building : "architecture/" + d.building) : null; }
+  if (!isBuilding(k)) { const d = editedDoc(path); b = d?.building ? (k === "finish" ? d.building : "architecture/" + d.building) : null; }
   if (!b) return;
   const n = b.split("/").pop();
   for (const [lab, p] of [["building", b], ["finish", "finishes/" + n], ["doors", "doors/" + n]]) {
@@ -1267,7 +1281,7 @@ function kin(path) {
 function show(path) {
   if (current && path !== current) dress = null;   // (another asset: shown as it is -- its own coats are picked in the bar)
   current = path; fitBody = kindOf.get(path) === "creature";
-  $("finishL").style.display = ["building", "finish", "doors"].includes(kindOf.get(path)) ? "" : "none";   // (the finish box is a building's)
+  $("finishL").style.display = ARCH_KINDS.includes(kindOf.get(path)) ? "" : "none";   // (the finish box is a building's)
   mark(path); addRecent(path);
   $("json").value = source.get(path) ?? "";
   if (tab === "form") makeForm();
@@ -1367,6 +1381,7 @@ function makeForm() {
     dirty = setTimeout(() => apply(current, $("json").value), 120);
   };
   if (kindOf.get(current) === "clothes-builder") return builderPanel($("form"), doc, bank.get("clothes/builder-menu"), changed);
+  if (kindOf.get(current) === "fountain") return fountainPanel($("form"), doc, changed);
   buildForm($("form"), doc, changed, { suggest });
   // (a creature: its coats and variants first -- the one picked in the bar, to edit; assetvariants.js)
   if (kindOf.get(current) === "creature" && doc && typeof doc === "object")
@@ -1385,7 +1400,7 @@ $("fit").onclick = () => frame(true);
 $("revert").onclick = async () => {
   const fresh = await fetchAsset(current);
   bank.set(current, fresh);
-  source.set(current, JSON.stringify(fresh, null, 2));
+  source.set(current, JSON.stringify(written(current), null, 2));
   show(current);
 };
 $("download").onclick = () => {
@@ -1397,7 +1412,7 @@ $("save").onclick = async () => {
   try {
     const r = await fetch(ASSET_BASE + current + ".json", { method: "PUT", body: $("json").value });
     if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
-    bank.set(current, JSON.parse($("json").value));
+    bank.set(current, unfold(JSON.parse($("json").value)));
     $("err").textContent = "saved " + current + ".json";
     setTimeout(() => { if ($("err").textContent.startsWith("saved")) $("err").textContent = ""; }, 2500);
   } catch (e) {
@@ -1432,6 +1447,7 @@ addEventListener("keydown", (e) => {
   if (e.code === "KeyT") { $("edges").checked = !$("edges").checked; $("edges").onchange(); }
   if (e.code === "KeyO" && $("openOpt").style.display !== "none") $("openJ").checked = !$("openJ").checked;
   if ((e.key === "[" || e.key === "]") && $("steerOpt").style.display !== "none") { $("steerJ").value = Math.max(-1, Math.min(1, +$("steerJ").value + (e.key === "[" ? .25 : -.25))); $("steerJ").oninput(); }
+  if (e.code === "KeyG" && $("doingOpt").style.display !== "none") { const o = [...$("doing").options].map((q) => q.value); doing.doing = o[(o.indexOf(doing.doing) + 1) % o.length]; }
   if (e.code === "KeyF") frame(true);
   if (e.code === "KeyV" && kindOf.get(current) === "creature") {   // (the next coat or variant; Shift: the one before)
     const keys = [...$("varPick").options].map((o) => o.value), i = keys.indexOf($("varPick").value);
@@ -1490,6 +1506,7 @@ renderer.setAnimationLoop(() => {
         if (up) { a.wingT += dt * S.beatHz[1] / S.wingSpeed; a.ampT = 1; a.animT = (a.animT ?? 0) + dt * (S.speed[0] + S.speed[1]) / 2 * S.legs / p.base; }
         else a.wingT = Math.min(Math.ceil(a.wingT / lv - 1e-6) * lv, a.wingT + dt * S.beatHz[0] / S.wingSpeed);
       } }
+    doing.update(dt);
     activity?.tick(dt);   // (a dance's or a game's people where it has them this frame: buildActivity)
     herd?.update(tPose);
     manes.place(herd ? [herd] : []);
@@ -1519,7 +1536,7 @@ if (qp.get("season")) $("plantSeason").value = qp.get("season");   // (?season=l
 $("plantSeason").onchange = plantSeason;
 if (qp.get("fly")) $("fly").checked = true;   // (?fly=1: shown aloft)
 show(qp.get("a") ?? index.categories.find((c) => c.kind === "creature").paths[0]);
-window.__assets = { show, build, bank, source, index, renderer, scene, camera, controls, nav, frame, standOn, view, get person() { return person; },
+window.__assets = { doing, show, build, bank, source, index, renderer, scene, camera, controls, nav, frame, standOn, view, get person() { return person; },
                     get bodies() { return bodies; }, assetBox,   // (a headless check: wait for bodies.ready(), frame by the asset's box)
                     get dress() { return dress; }, pickDress, setTab,
                     get tPose() { return tPose; }, set tPose(v) { tPose = v; },

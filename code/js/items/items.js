@@ -15,6 +15,7 @@ import { faceGeometry } from "../people/face.js";
 import { hairGeometry } from "../people/hair.js";
 import { feathersGeometry } from "../creatures/feathers.js";
 import { petalsGeometry } from "./petals.js";
+import { vane } from "./vane.js";   // a blade that turns in air or water: a fan's, a propeller's, a screw's
 import { strandGeometry, collarGeometry, bandGeometry, onFrames } from "../people/jewelry.js";   // what is worn on the body, on guides from it   // a whorl of petals (a flower, its sepals, a leaf pair)
 import { rng1 as rng } from "../base/rng.js";
 
@@ -918,6 +919,7 @@ export function buildItem(def0, bank, lib, { seed = 1, params = {}, materials = 
         }
         case "blade": blade(e, p); break;
         case "plate": plate(e, p); break;
+        case "vane": vane(e, p, P); break;
         case "loft": loft(e, p, P); break;
         default: throw new Error(`items: no part type "${p.type}"`);
       }

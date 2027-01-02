@@ -1,0 +1,975 @@
+{
+ "kind": "item",
+ "name": "Kerosene lamp",
+ "category": "tools/household",
+ "era": "1853-1950",
+ "region": "everywhere",
+ "_about": "THE KEROSENE LAMP, the light of the later nineteenth century wherever the gas main did not reach, from 1853 on: a table lamp (style table: the oil in a glass font on its foot, a flat wick raised by the little wheel, the tall chimney that draws the flame up bright, an opal glass shade) or the hurricane lantern of barns, railways and ships (hurricane: two tubes feeding the burner warmed air so that no gust puts it out, the globe in its wire guard, a bail to carry it by)",
+ "params": {
+  "style": {
+   "pick": [
+    "table",
+    "table",
+    "hurricane"
+   ]
+  }
+ },
+ "materials": {
+  "brass": "brass",
+  "font": {
+   "pick": [
+    "glass-green",
+    "glass-blue",
+    "glass-red",
+    "glass-light"
+   ]
+  },
+  "foot": {
+   "pick": [
+    "brass",
+    "bronze",
+    "marble"
+   ]
+  },
+  "glass": "window-glass",
+  "shade": {
+   "pick": [
+    "#f1ead8",
+    "#3f6b4c",
+    "#f1ead8"
+   ]
+  },
+  "tin": {
+   "pick": [
+    "paint-red",
+    "paint-blue",
+    "paint-black",
+    "pewter"
+   ]
+  },
+  "wire": "steel",
+  "wick": "linen",
+  "flame": "#ffcf70",
+  "grip": "pine"
+ },
+ "parts": [
+  {
+   "id": "foot",
+   "type": "lathe",
+   "material": "foot",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.068,
+     0
+    ],
+    [
+     0.068,
+     0.012
+    ],
+    [
+     0.05,
+     0.022
+    ],
+    [
+     0.024,
+     0.04
+    ],
+    [
+     0.015,
+     0.07
+    ],
+    [
+     0.02,
+     0.085
+    ],
+    [
+     0.015,
+     0.1
+    ],
+    [
+     0.024,
+     0.116
+    ],
+    [
+     0,
+     0.116
+    ]
+   ],
+   "sides": 20,
+   "when": {
+    "style": "table"
+   }
+  },
+  {
+   "id": "font",
+   "type": "lathe",
+   "material": "font",
+   "profile": [
+    [
+     0.02,
+     0.114
+    ],
+    [
+     0.05,
+     0.126
+    ],
+    [
+     0.066,
+     0.15
+    ],
+    [
+     0.064,
+     0.172
+    ],
+    [
+     0.045,
+     0.19
+    ],
+    [
+     0.02,
+     0.196
+    ],
+    [
+     0,
+     0.196
+    ]
+   ],
+   "sides": 20,
+   "smooth": true,
+   "when": {
+    "style": "table"
+   }
+  },
+  {
+   "id": "collar",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0.021,
+     0.193
+    ],
+    [
+     0.023,
+     0.2
+    ],
+    [
+     0.02,
+     0.208
+    ],
+    [
+     0.03,
+     0.214
+    ],
+    [
+     0.032,
+     0.232
+    ],
+    [
+     0.027,
+     0.236
+    ],
+    [
+     0.016,
+     0.25
+    ],
+    [
+     0.011,
+     0.252
+    ],
+    [
+     0,
+     0.252
+    ]
+   ],
+   "sides": 16,
+   "when": {
+    "style": "table"
+   }
+  },
+  {
+   "id": "prongs",
+   "type": "rod",
+   "material": "brass",
+   "r": 0.0016,
+   "from": [
+    0.0305,
+    0.23,
+    0
+   ],
+   "to": [
+    0.0305,
+    0.252,
+    0
+   ],
+   "sides": 4,
+   "around": {
+    "n": 4,
+    "r": 0
+   },
+   "when": {
+    "style": "table"
+   }
+  },
+  {
+   "id": "wickStem",
+   "type": "rod",
+   "material": "brass",
+   "r": 0.0018,
+   "from": [
+    0.02,
+    0.222,
+    0
+   ],
+   "to": [
+    0.062,
+    0.222,
+    0
+   ],
+   "sides": 5,
+   "when": {
+    "style": "table"
+   }
+  },
+  {
+   "id": "wickWheel",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.011,
+     0
+    ],
+    [
+     0.011,
+     0.004
+    ],
+    [
+     0,
+     0.004
+    ]
+   ],
+   "sides": 12,
+   "when": {
+    "style": "table"
+   },
+   "at": [
+    0.06,
+    0.222,
+    0,
+    0,
+    0,
+    -90
+   ]
+  },
+  {
+   "id": "wick",
+   "type": "box",
+   "material": "wick",
+   "size": [
+    0.016,
+    0.01,
+    0.003
+   ],
+   "at": [
+    0,
+    0.2555,
+    0
+   ],
+   "when": {
+    "style": "table"
+   }
+  },
+  {
+   "id": "flameT",
+   "type": "lathe",
+   "material": "flame",
+   "profile": [
+    [
+     0.0048,
+     0
+    ],
+    [
+     0.008,
+     0.0088
+    ],
+    [
+     0.0056,
+     0.0208
+    ],
+    [
+     0,
+     0.0352
+    ]
+   ],
+   "sides": 8,
+   "smooth": true,
+   "when": {
+    "style": "table"
+   },
+   "at": [
+    0,
+    0.259,
+    0
+   ]
+  },
+  {
+   "id": "chimney",
+   "type": "lathe",
+   "material": "glass",
+   "profile": [
+    [
+     0.028,
+     0.236
+    ],
+    [
+     0.028,
+     0.25
+    ],
+    [
+     0.037,
+     0.275
+    ],
+    [
+     0.036,
+     0.295
+    ],
+    [
+     0.022,
+     0.335
+    ],
+    [
+     0.018,
+     0.4
+    ],
+    [
+     0.02,
+     0.475
+    ]
+   ],
+   "sides": 18,
+   "caps": false,
+   "smooth": true,
+   "when": {
+    "style": "table"
+   }
+  },
+  {
+   "id": "shade",
+   "type": "lathe",
+   "material": "shade",
+   "profile": [
+    [
+     0.108,
+     0.285
+    ],
+    [
+     0.106,
+     0.292
+    ],
+    [
+     0.08,
+     0.345
+    ],
+    [
+     0.044,
+     0.39
+    ],
+    [
+     0.032,
+     0.4
+    ],
+    [
+     0.033,
+     0.41
+    ]
+   ],
+   "sides": 24,
+   "caps": false,
+   "double": true,
+   "smooth": true,
+   "when": {
+    "style": "table"
+   }
+  },
+  {
+   "id": "shadeRing",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0.103,
+     0.286
+    ],
+    [
+     0.109,
+     0.283
+    ],
+    [
+     0.109,
+     0.288
+    ]
+   ],
+   "sides": 24,
+   "caps": false,
+   "double": true,
+   "when": {
+    "style": "table"
+   }
+  },
+  {
+   "id": "shadeArms",
+   "type": "rod",
+   "material": "brass",
+   "r": 0.0016,
+   "from": [
+    0.03,
+    0.232,
+    0
+   ],
+   "to": [
+    0.104,
+    0.287,
+    0
+   ],
+   "sides": 4,
+   "around": {
+    "n": 3,
+    "r": 0,
+    "start": 60
+   },
+   "when": {
+    "style": "table"
+   }
+  },
+  {
+   "id": "tank",
+   "type": "lathe",
+   "material": "tin",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.072,
+     0
+    ],
+    [
+     0.076,
+     0.004
+    ],
+    [
+     0.076,
+     0.03
+    ],
+    [
+     0.066,
+     0.044
+    ],
+    [
+     0.04,
+     0.052
+    ],
+    [
+     0,
+     0.052
+    ]
+   ],
+   "sides": 20,
+   "when": {
+    "style": "hurricane"
+   }
+  },
+  {
+   "id": "fillerCap",
+   "type": "lathe",
+   "material": "wire",
+   "profile": [
+    [
+     0.012,
+     0
+    ],
+    [
+     0.012,
+     0.008
+    ],
+    [
+     0,
+     0.01
+    ]
+   ],
+   "sides": 10,
+   "when": {
+    "style": "hurricane"
+   },
+   "at": [
+    0.045,
+    0.048,
+    0.02
+   ]
+  },
+  {
+   "id": "burner",
+   "type": "lathe",
+   "material": "tin",
+   "profile": [
+    [
+     0.04,
+     0.05
+    ],
+    [
+     0.04,
+     0.068
+    ],
+    [
+     0.05,
+     0.072
+    ],
+    [
+     0.05,
+     0.08
+    ],
+    [
+     0.03,
+     0.084
+    ],
+    [
+     0.016,
+     0.098
+    ],
+    [
+     0,
+     0.098
+    ]
+   ],
+   "sides": 16,
+   "when": {
+    "style": "hurricane"
+   }
+  },
+  {
+   "id": "wickH",
+   "type": "box",
+   "material": "wick",
+   "size": [
+    0.016,
+    0.01,
+    0.003
+   ],
+   "at": [
+    0,
+    0.102,
+    0
+   ],
+   "when": {
+    "style": "hurricane"
+   }
+  },
+  {
+   "id": "flameH",
+   "type": "lathe",
+   "material": "flame",
+   "profile": [
+    [
+     0.0048,
+     0
+    ],
+    [
+     0.008,
+     0.0088
+    ],
+    [
+     0.0056,
+     0.0208
+    ],
+    [
+     0,
+     0.0352
+    ]
+   ],
+   "sides": 8,
+   "smooth": true,
+   "when": {
+    "style": "hurricane"
+   },
+   "at": [
+    0,
+    0.106,
+    0
+   ]
+  },
+  {
+   "id": "globe",
+   "type": "lathe",
+   "material": "glass",
+   "profile": [
+    [
+     0.04,
+     0.082
+    ],
+    [
+     0.05,
+     0.1
+    ],
+    [
+     0.054,
+     0.13
+    ],
+    [
+     0.048,
+     0.165
+    ],
+    [
+     0.036,
+     0.192
+    ]
+   ],
+   "sides": 18,
+   "caps": false,
+   "smooth": true,
+   "when": {
+    "style": "hurricane"
+   }
+  },
+  {
+   "id": "cap",
+   "type": "lathe",
+   "material": "tin",
+   "profile": [
+    [
+     0.038,
+     0.188
+    ],
+    [
+     0.044,
+     0.192
+    ],
+    [
+     0.044,
+     0.2
+    ],
+    [
+     0.03,
+     0.212
+    ],
+    [
+     0.03,
+     0.238
+    ],
+    [
+     0.042,
+     0.244
+    ],
+    [
+     0.036,
+     0.256
+    ],
+    [
+     0,
+     0.264
+    ]
+   ],
+   "sides": 16,
+   "when": {
+    "style": "hurricane"
+   }
+  },
+  {
+   "id": "airTubes",
+   "type": "sweep",
+   "material": "tin",
+   "path": [
+    [
+     0.066,
+     0.022,
+     0
+    ],
+    [
+     0.084,
+     0.05,
+     0
+    ],
+    [
+     0.088,
+     0.12,
+     0
+    ],
+    [
+     0.084,
+     0.2,
+     0
+    ],
+    [
+     0.066,
+     0.236,
+     0
+    ],
+    [
+     0.028,
+     0.24,
+     0
+    ]
+   ],
+   "radii": [
+    0.011,
+    0.011,
+    0.01,
+    0.01,
+    0.01,
+    0.009
+   ],
+   "sides": 8,
+   "mirror": "x",
+   "when": {
+    "style": "hurricane"
+   },
+   "seg": 3
+  },
+  {
+   "id": "guardTop",
+   "type": "lathe",
+   "material": "wire",
+   "profile": [
+    [
+     0.0536,
+     -0.0014
+    ],
+    [
+     0.0564,
+     -0.0014
+    ],
+    [
+     0.0564,
+     0.0014
+    ],
+    [
+     0.0536,
+     0.0014
+    ],
+    [
+     0.0536,
+     -0.0014
+    ]
+   ],
+   "sides": 16,
+   "caps": false,
+   "when": {
+    "style": "hurricane"
+   },
+   "at": [
+    0,
+    0.155,
+    0
+   ]
+  },
+  {
+   "id": "guardFoot",
+   "type": "lathe",
+   "material": "wire",
+   "profile": [
+    [
+     0.0566,
+     -0.0014
+    ],
+    [
+     0.0594,
+     -0.0014
+    ],
+    [
+     0.0594,
+     0.0014
+    ],
+    [
+     0.0566,
+     0.0014
+    ],
+    [
+     0.0566,
+     -0.0014
+    ]
+   ],
+   "sides": 16,
+   "caps": false,
+   "when": {
+    "style": "hurricane"
+   },
+   "at": [
+    0,
+    0.118,
+    0
+   ]
+  },
+  {
+   "id": "guardTies",
+   "type": "rod",
+   "material": "wire",
+   "r": 0.0016,
+   "from": [
+    0.056,
+    0.118,
+    0
+   ],
+   "to": [
+    0.08,
+    0.118,
+    0
+   ],
+   "sides": 4,
+   "at": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0.037,
+     0
+    ]
+   ],
+   "mirror": "x",
+   "when": {
+    "style": "hurricane"
+   }
+  },
+  {
+   "id": "lifter",
+   "type": "sweep",
+   "material": "wire",
+   "path": [
+    [
+     0.088,
+     0.09,
+     0.006
+    ],
+    [
+     0.07,
+     0.085,
+     0.03
+    ],
+    [
+     0.05,
+     0.078,
+     0.02
+    ]
+   ],
+   "sides": 5,
+   "when": {
+    "style": "hurricane"
+   },
+   "seg": 3,
+   "r": 0.0018
+  },
+  {
+   "id": "bail",
+   "type": "sweep",
+   "material": "wire",
+   "path": [
+    [
+     -0.094,
+     0.17,
+     0
+    ],
+    [
+     -0.1,
+     0.22,
+     0
+    ],
+    [
+     -0.085,
+     0.31,
+     0
+    ],
+    [
+     0,
+     0.35,
+     0
+    ],
+    [
+     0.085,
+     0.31,
+     0
+    ],
+    [
+     0.1,
+     0.22,
+     0
+    ],
+    [
+     0.094,
+     0.17,
+     0
+    ]
+   ],
+   "sides": 6,
+   "when": {
+    "style": "hurricane"
+   },
+   "seg": 3,
+   "r": 0.0022
+  },
+  {
+   "id": "bailGrip",
+   "type": "rod",
+   "material": "grip",
+   "r": 0.0075,
+   "from": [
+    -0.035,
+    0.35,
+    0
+   ],
+   "to": [
+    0.035,
+    0.35,
+    0
+   ],
+   "sides": 8,
+   "when": {
+    "style": "hurricane"
+   }
+  }
+ ],
+ "markers": [
+  {
+   "role": "fire",
+   "at": [
+    0,
+    0.275,
+    0
+   ],
+   "when": {
+    "style": "table"
+   },
+   "data": {
+    "r": 0.02,
+    "h": 0.05,
+    "candle": 1
+   }
+  },
+  {
+   "role": "fire",
+   "at": [
+    0,
+    0.12,
+    0
+   ],
+   "when": {
+    "style": "hurricane"
+   },
+   "data": {
+    "r": 0.02,
+    "h": 0.05,
+    "candle": 1
+   }
+  }
+ ]
+}

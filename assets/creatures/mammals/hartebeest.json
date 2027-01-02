@@ -1,0 +1,223 @@
+{
+ "name":"hartebeest",
+ "shy":11,
+ "graze":1.05,
+ "use":"creatures/frames/deer",
+ "params":{"s":0.95,"bulk":1.15,"adult":true},
+ "colors":{
+"body":"#a87c4a",
+"front":"#a87c4a",
+"neck":"#a47846",
+"head":"#98693c",
+"muzzle":"#7c5636",
+"ear":"#a87f52",
+"leg":"#a07444",
+"foot":"#2a2420",
+"tail":"#a07444",
+"eye":"#241812",
+"belly":"#d0b084",
+"throat":"#a87c4a",
+"patch":"#c8b8a0",
+"nose":"#2a1e18",
+"chin":"#c0a078",
+"gland":"#2a1e18",
+"earIn":"#e8e0d4",
+"upleg":"#a47848",
+"black":"#1e1916",
+"white":"#f2eee6",
+"back":"#a07442",
+"hornc":"#2a2420",
+"tuft":"#1e1610",
+"horn":"#3a322a",
+"hornTip":"#1a1612"
+},
+ "extras":[],
+ "print":"cloven",
+ "legs":{"front":[0.3781,1.0154,0.133,0.230971],"hind":[-0.53865,0.8777,0.1425,0.436124]},
+ "sculpt":{
+"keep":[],
+"mesh":{"tris":[7400,2300],"cell":0.009,"focus":{"head":4}},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"each":"id k rot mirror",
+"columns":{
+"c":{"packed":"[rw)Qpq;##zxQ&vSl&##`d|-ftf'##U]p*niB##Ub{&VtV%##et6tSp%Qa]&asQ8VlY)ai:uhj'olh&`_]%","row":3,"per":1000000,"back":0},
+"r":{"packed":"Quh+zdl(p{s(oW@Ub{&`TQ&asV'[ZX&gpT&~ys'U_V%fV>et6ziIai:U{R%ft6`TQ&jVa'##`_]%pW@`_]%Ql6","row":3,"per":1000000,"back":0}
+},
+"rows":[
+["chest",0.0912],
+["withers",0.0798,[0,0,-12]],
+["barrel",0.0912,[0,0,-4]],
+["loin",0.0912],
+["rump",0.0912],
+["haunch",0.0684,null,true],
+["scapula",0.057,[0,0,30],true],
+["breast",0.057,[0,0,12],true]
+]
+},
+{
+"each":"id type color k= bone mirror c= r rot= kc a= b= ra rb pts|4|1000000|1 wet root|3|1000000|0 edge|3|1000000|0 thick slope face cup inner innerRim fair hair tip tipAt when",
+"columns":{
+"k":{"packed":"gG]8a=S)V.V.#&i&m,U*U+`:V.SOt6a>U*V-V+#&j&{CW/S&X0l+m+#*U,T)v<o>","row":1,"per":10000,"back":14,"flat":1},
+"c":{
+"packed":"yiIz[y7##Vl_0a]{)##Qz{'Vlr)##Qaz%Qau&##uma'kzo&##uwd&jkY&Z{6[nu'Zi9Y{6pwQ%[g'##e}X&~g<##~Qo&evi&mgHtts2Xg|5_mi%ft&loV+[^>et&XQY,##kuDhZl&V]0ZcV8y{'u^-[cV8z{'jpEZcV8y{'u^-th;jTV4~t%z__&d{>##Ub{&]~l*VR2~yDe{>##foW%QYb+##tri*W}s4`sV'Zc-U}q=##",
+"row":3,
+"per":1000000,
+"back":23
+},
+"rot":{"packed":"#&o{)#&z_[%#&Q_+#&pv2#&t^X&#&o{)#&p{)#2eo?#&krC#&u|'#8p{)#&`}&#&ov2#&zs7","row":3,"per":1000,"back":0},
+"a":{"packed":"`x]4plS:##f`oIV{z2##Uvh1q^[8Vb{&ft6ix{)##jQ3ci9##kQ3jrf+##UgT7rRU/[c-Uvd%rrU)##yn8n|5##ziITvS*##","row":3,"per":1000000,"back":0},
+"b":{"packed":"U{{5Qfe9##fdlP[w^1##ySb6mUr:Vb{&zs'kio,##jQ3[t.##kzCm^^&##U{_9ypw,[c-QzDQYb+##UW1w},##QuEc_z%##","row":3,"per":1000000,"back":0}
+},
+"rows":[
+["belly","ell","@belly",0,null,null,0,[0.418,0.0522,0.228],0,0.0171],
+["dock","cone","@body",0,null,null,null,null,null,null,0,0,0.038,0.0333],
+["neckBase","ell","",0,null,null,0,[0.19855,0.20577,0.17556],0],
+["neck","","",0,"neck",null,0,[0.3654,0.16882,0.119416],0],
+["throat","","",0,"",null,0,[0.114,0.1117,0.1037],0],
+["cranium","","@head",0,"head",null,0,[0.0836,0.076,0.05776],0],
+["jaw","","",0,"",true,0,[0.13775,0.0456,0.01824],0],
+["face","cone","",0,"",null,null,null,null,null,0,0,0.04902,0.027778],
+["muzzle","ell","@muzzle",0,"",null,0,[0.0418,0.0418,0.02736],0],
+["nose","","@nose",0,"",null,0,[0.0133,0.0228,0.02128],0,0.003,null,null,null,null,null,0.4],
+["chin","","@chin",0,"",null,0,[0.0342,0.0152,0.01824],0,0.0091],
+["gland","","@gland",0,"",true,0,[0.0304,0.0068,0.00608],0,0.002],
+["ear","fin","@ear",null,"earL",true,null,null,null,null,null,null,null,null,null,null,"Qfb8o_wIuQOft.hQ>j{:","zY^8`yrIzrV%tS/zf>pfJjV*wV4[d4yn(Yl4u{0Ub'Xh5[j.jk&fw5zz,jp%[n6k^+jG}d7fe)[:u[9Q|&fe)Sn@y})zs/~Q%yi=QV+t},o|4p{)Wb/yt2VW)o|0Zg1fj(ct2Um0u|'Rb4~r/[X'j}6`e.[^&|g:yz,UCl^EZg1",0.008219,0.3,[0.8858,-0.0914,0.455],0.55,"@earIn",0.0065,{"r":0.014168,"sink":3}],
+["arm","ell","@body",0,"legFLu",true,0,[0.0983,0.1235,0.071],0,0.0137],
+["forearm","cone","@upleg",0,"legFLl",true,null,null,null,null,0,0,0.0546,0.0306],
+["knee","ell","@leg",0,"",true,0,[0.0328,0.03601,0.0295],null,0.0075],
+["cannon","cone","",0,"",true,null,null,null,null,0,0,0.0218,0.0197],
+["tendon","","",0,"",true,null,null,null,null,0,0,0.0131,0.0142],
+["fetlock","ell","",0,"",true,0,[0.0295,0.029359,0.0262]],
+["pastern","cone","",0,"",true,null,null,null,null,0,0,0.0218,0.0218],
+["toeo","ell","@foot",0,"footFL",true,0,[0.0304,0.0209,0.0123],0,0.002],
+["htoeo","","",0,"footHL",true,0,[0.0294,0.0199,0.0123],0,0.002],
+["toei","","",0,"footFL",true,0,[0.0304,0.0209,0.0123],0,0.002],
+["htoei","","",0,"footHL",true,0,[0.0294,0.0199,0.0123],0,0.002],
+["thigh","","@body",0,"legHLu",true,0,[0.153,0.1805,0.0929],0],
+["stifle","","",0,"",true,0,[0.0655,0.0712,0.0601],0],
+["gaskin","cone","@upleg",0,"",true,null,null,null,null,0,0,0.071,0.0328],
+["ham","tube","@body",0,"",true,null,null,null,null,null,null,null,null,"yYw3zx]7[mo&zsR&axu4~^r9Zmo&Zmg&##^(##f(#*"],
+["hock","ell","@leg",0,"legHLl",true,0,[0.0382,0.032709,0.0284]],
+["hockPt","sphere","",0,"",true,0,0.024],
+["hcannon","cone","",0,"",true,null,null,null,null,0,0,0.024,0.0208],
+["htendon","","",0,"",true,null,null,null,null,0,0,0.0131,0.0142],
+["hfetlock","ell","",0,"",true,0,[0.0295,0.024484,0.0262]],
+["hpastern","cone","",0,"",true,null,null,null,null,0,0,0.0218,0.0218],
+["tailDock","ell","@body",0,"tail",null,0,[0.0333,0.095,0.0333],0],
+["tailHair","","@tuft",0,"",null,0,[0.026125,0.2223,0.01998],0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.9],
+["spine","tube","@body",0,null,null,null,null,null,null,null,null,null,null,"pvZ-kke?##f`Z%Ubb3UWZ@##ZcU%##jkF##Z|(##fy-##Z|(ftY&Vq<##Z|("],
+["pedicel","","@head",0,"head",null,null,null,null,null,null,null,null,null,"cpS9kdUI##VWj%w{T:~}aG##t|x%ik.w|*##V{*"],
+["horn","horn","@horn",null,"",true,null,null,null,null,null,null,null,null,"pwb7fjQLpv2[mCv^h7SzpKkW,zuBRR%gZ*Qs't*Qe)AnY(SInT)gAxi)~G|Z'TS%[/~5o_(mQ%es'R0os&~Li`&Y1lh)_%hw(y%}v(aIko)v(Tn*jb%^b'd'Qi.pb'}y%r+_V-sn&de&V*{x(`q(d%Y1{Y*oY*X1X,Sg&rp'Z/V8nR'|MsOXZ%_?gs%WHQb%Sm-i<oEob%",null,null,null,null,null,null,null,null,null,null,null,"@hornTip",0.7,"adult"]
+]
+},
+{
+"type":"tube",
+"bone":"head",
+"when":"adult",
+"mirror":true,
+"k":0.003,
+"color":"@horn",
+"each":"id pts|4|1000000|0",
+"rows":[
+["ring0","U~T7o]xLnrD{xIp%Yb*Rq(##"],
+["+","ssV7lUkMWp_%taITl%qn)t_)##"],
+["+","_ua7Rr_Nsm}%pkGQX'jQ*yR(##"],
+["+","^Tv7sjUO{vg&}QE[X'vl*j~&##"],
+["+","foV8|yzOq]v&]aB{S%`u+aI##"],
+["+","~XZ8qfsPiQy&fu?hQ'd_+Y3##"],
+["+","~Zv7nwfQ%gcv&]y<X[*yq(S[%##"],
+["+","{c~6QrQR%jeo&pg9jh+f^&]P##"],
+["+","`Vz5tb^R%`]i&dg5Zw+pB^I##"]
+]
+},
+{"id":"rumpPale","type":"ell","op":"paint","c":[-0.66,0.95,0.0],"r":[0.14,0.2,0.2],"kc":0.06,"color":"@belly"}
+],
+"eyes":{"at":[1.01,1.705,0.05168],"from":[1.0272,1.6711,0.0],"r":0.0114,"iris":"@eye","pupil":"bar","lid":"@nose","sink":0.45},
+"shade":{"on":"@body","back":0.95,"belly":1.12}
+},
+ "tail":{"c":[-1.0355,0.9575],"R":0.2375,"a0":0,"a1":-0.7,"r1":0.04275,"r2":0.0285,"n":3,"sway":12,"speed":0.8},
+ "front":[0.209,0.966207,0.0,0.475,0.41515,0.3059],
+ "coats":[
+{
+"each":"name body back neck head leg throat muzzle upleg belly ear",
+"rows":[
+["Coke's (kongoni)"],
+[""],
+["red hartebeest","#8a4c2a","#703a20","#7c4226","#4a2a1c","#3c261a","#8a4c2a","#3a2218","#5a3420","#d0a878","#a06844"],
+["lelwel","#9c6636","#8e5a2e","#945e32","#8a582e","#6e4628","#9c6636"]
+]
+}
+],
+ "variants":{
+"calf":{"scale":0.5,"params":{"adult":false}},
+"hirola":{
+"own":true,
+"scale":0.9,
+"colors":{
+"body":"#b08a5c",
+"front":"#b08a5c",
+"neck":"#ac8658",
+"head":"#a67e52",
+"muzzle":"#8a6a4c",
+"ear":"#e4dac6",
+"leg":"#a88258",
+"belly":"#c8a87c",
+"tuft":"#f0e8d8",
+"white":"#f4eee2",
+"horn":"#3a3028",
+"earIn":"#f0e8da"
+},
+"sculpt":{
+"shape":[
+{
+"each":"id c r b pts",
+"rows":[
+["withers",null,[0.3135,0.0608,0.11913]],
+["jaw",[1.04563,1.57996,0.019152]],
+["face",null,null,[1.193041,1.577335,0.0]],
+["muzzle",[1.201114,1.55708575,0.0]],
+["nose",[1.242883,1.5607765,0.0]],
+["chin",[1.153612,1.53474175,0.0]],
+["gland",[1.045153,1.65573535,0.036936]],
+["horn",null,null,null,[[0.9605,1.7461,0.03,0.03],[0.9557332,1.76607599,0.03327075,0.03011145],[0.94890878,1.79479684,0.0379561,0.03027435],[0.93874074,1.82711852,0.04469907,0.03023148],[0.92375103,1.85861029,0.05434842,0.02973114],[0.90255761,1.89177644,0.06819016,0.02873491],[0.87827778,1.9261,0.0837037,0.02748148],[0.85476955,1.95965195,0.09767404,0.02622805],[0.83331207,1.99102455,0.10868313,0.02514952],[0.81175,2.0211,0.1184375,0.024125],[0.79250274,2.05117545,0.12606996,0.02302332],[0.77807716,2.08253347,0.130604,0.0217308],[0.76827778,2.11572963,0.1312963,0.02051852],[0.76233642,2.14969739,0.12928798,0.01915192],[0.76025309,2.18315075,0.12618656,0.0171166],[0.7629537,2.21628519,0.12290509,0.01372685],[0.77205007,2.25171043,0.11819616,0.00869684],[0.78294684,2.28379204,0.11335862,0.00356396],[0.7905,2.3061,0.11,0.0]]]
+]
+},
+{
+"type":"tube",
+"bone":"head",
+"mirror":true,
+"when":"adult",
+"color":"@horn",
+"k":0.002,
+"each":"id pts",
+"rows":[
+["ringH0",[[0.94890878,1.79479684,0.0379561,0.03511824],[0.94433316,1.8093416,0.04099044,0.03511824]]],
+["+",[[0.93874074,1.82711852,0.04469907,0.03506852],[0.93199537,1.84128981,0.04904128,0.03506852]]],
+["+",[[0.92375103,1.85861029,0.05434842,0.03448812],[0.91421399,1.87353506,0.0605772,0.03448812]]],
+["+",[[0.90255761,1.89177644,0.06819016,0.0333325],[0.89163169,1.90722204,0.07517125,0.0333325]]],
+["+",[[0.87827778,1.9261,0.0837037,0.03187852],[0.86769907,1.94119838,0.08999035,0.03187852]]],
+["+",[[0.85476955,1.95965195,0.09767404,0.03042454],[0.84511368,1.97376962,0.10262813,0.03042454]]],
+["+",[[0.83331207,1.99102455,0.10868313,0.02917344],[0.82360914,2.0045585,0.1130726,0.02917344]]],
+["+",[[0.81175,2.0211,0.1184375,0.027985],[0.80308873,2.03463395,0.12187211,0.027985]]],
+["+",[[0.79250274,2.05117545,0.12606996,0.02670705],[0.78601123,2.06528656,0.12811028,0.02670705]]]
+]
+},
+{
+"op":"paint",
+"color":"@white",
+"bone":"head",
+"mirror":true,
+"each":"id type kc c r rot pts|4|1000|0",
+"rows":[["specs","ell",0.006,[1.01,1.697,0.05568],[0.034,0.028,0.026],[0,0,-35]],["specsB","tube",0.005,null,null,null,"bPpq%`&6a%'Y%&8/U%&"]]
+},
+{"drop":true,"each":"id","rows":[["pedicel"],["ring0"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["rumpPale"]]}
+]
+}
+}
+},
+ "_about":"THE HARTEBEEST, Alcelaphus buselaphus (2027-01-01, code/tools/creaturegen/rework/living5/beasts.py), 1.25 m at the shoulder: the wildebeest's near cousin, on the oryx's sculpt -- SHOULDERS HIGH and the back sloping down, thin legs, and a very LONG NARROW FACE ending above in a bony PEDESTAL on which the ringed horns stand close together, bending out, forward and sharply back. Sandy fawn, the rump pale. Herds of it stand about the savannas, one always on a termite hill as sentry, and it outruns most things for longest. The northern kind, once kept in Egypt and drawn in its tombs, died out in the 1920s. Coats: Coke's, red hartebeest of the south, lelwel; variant calf.",
+ "_variants":"VARIANTS: hirola (the hirola of the dry plains between Kenya and Somalia, 1.1 m at the shoulder, the last of its line, a few hundreds: sandy, a long plain face with WHITE SPECTACLES joined by a line over the brow, ringed lyre horns with no pedicel beneath, and a white tail)"
+}

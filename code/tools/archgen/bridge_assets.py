@@ -967,6 +967,35 @@ def aerial_lift_bridge():
 
 
 @bridge
+def generic_pontoon():
+    """a generic pontoon bridge: a plank road on a row of anchored boats"""
+    B = Bridge("bridges/generic-pontoon", "Pontoon bridge (generic)", "-500-today", "Anywhere", "", mats={"timber": "oak-grey"})
+    DY, end, W, n, gap = 1.2, 40.0, 3.6, 13, 6.0
+    g = site(B, -80, 80, banks(-end, end, DY - .06, slope=.45, margin=40, fall=True), 40.0, cell=2.0, wobble=0.0)
+    xs = [gap * (k - (n - 1) / 2) for k in range(n)]; half, t = .95, .07                     # (the boats, half a beam, a plank)
+    keel = [(-4.9, .72), (-3.5, -.4), (3.5, -.4), (4.9, .72)]; inner = [(-4.75, .72), (-3.45, -.4 + t), (3.45, -.4 + t), (4.75, .72)]
+    span = lambda prof, a, b: screen([(-z, y) for z, y in prof], b - a, [at1(x + b, 0, 0, PI / 2) for x in xs])
+    B.add("boat bottoms", span(keel + inner[::-1], -half, half), "timber2", "THE BOATS, flat-bottomed, open, six metres apart and lying with the stream")
+    for s, nm in ((-1, "left"), (1, "right")): B.add(f"boat sides {nm}", span(keel, *sorted((s * half, s * (half - t)))), "timber2")
+    B.add("boat floors", box(2 * half - .1, 7.2, .05, [at1(x, .04, 0) for x in xs]), "boards"); B.add("boat frames", box(2 * half - .1, .1, .62, [at1(x, .09, z) for x in xs for z in (-3.2, -1.1, 1.1, 3.2)]), "timber")
+    B.add("gunwales", box(.14, 9.7, .09, [at1(x + s * half, .69, 0) for x in xs for s in (-1, 1)]), "timber")
+    B.add("saddles", box(.22, W + .5, .2, [at1(x + d, .76, 0) for x in xs for d in (-half, half)]), "timber", "the beams across each boat that the road lies on")
+    B.add("sills", box(.5, W + .8, .5, [at1(s * (end - .6), .45, 0) for s in (-1, 1)]), "timber")
+    trestle = [s * (end - 2.0) for s in (-1, 1)]; B.add("landing trestles", box(.24, W + .5, .24, [at1(x, .72, 0) for x in trestle]), "timber", "the trestles of the landing bays"); B.add("trestle legs", box(.2, .2, 2.3, [at1(x, -1.55, z) for x in trestle for z in (-1.5, 1.5)]), "timber")
+    zs = [-1.5, -.75, 0, .75, 1.5]
+    B.add("balks", box(2 * end, .16, .18, [at1(0, .95, z) for z in zs]), "timber", "the BALKS from boat to boat")
+    B.add("road", box(2 * end + 1, W, .07, [at1(0, DY - .07, 0)], walked=True), "boards", "the CHESSES, loose planks laid across them"); B.add("ribands", box(2 * end, .12, .12, [at1(0, DY, s * (W / 2 - .1)) for s in (-1, 1)]), "timber", "the beams lashed down along both edges, which hold the planks")
+    railing(B, "rail", -end, end, DY, [-W / 2 + .1, W / 2 - .1], kind="iron", h=1.0, post=3.0)
+    B.add("anchor cables", bars([[x, .72, s * 4.8, x, -.6, s * (4.8 + 7)] for k, x in enumerate(xs) for s in ((-1, 1) if k % 2 == 0 else (-1,))], .06), "cable", "every boat rides to an anchor upstream (-z), every second one to another downstream")
+    B.add("bollards", {"type": "column", "radius": .07, "height": .3, "sides": 8, "at": [at1(x, .68, s * 4.72) for x in xs for s in (-1, 1)]}, "timber")
+    B.add("shore posts", box(.24, .24, 1.9, [at1(s * (end + 1.5), DY - .8, z) for s in (-1, 1) for z in (-2.6, 2.6)]), "timber"); B.add("shore cables", bars([[s * (end + 1.5), DY + .7, z, s * (xs[-1] + half), .74, z * 1.3] for s in (-1, 1) for z in (-2.6, 2.6)], .05), "cable")
+    B.about = ("A PONTOON BRIDGE, generic (code/tools/archgen/bridge_assets.py): a road of planks 3.6 m wide laid on beams over thirteen open boats, 80 m from bank to bank, each boat anchored with its stem to the stream, a trestle bay at either shore. Armies have crossed "
+               "rivers this way since the Persians at the Hellespont, and until the railways many a town on the Rhine had no other bridge; to let a ship through, a few boats were floated out of the row.")
+    B.view(c=[0, 1, 0], L=100, deck=[-44, DY + 1.7, 0], deck_to=[0, DY + 1, 0])
+    B.write()
+
+
+@bridge
 def generic_bascule():
     """a generic single-leaf trunnion bascule, built raised"""
     B = Bridge("bridges/generic-bascule", "Bascule bridge (generic)", "1890-today", "Anywhere", "", mats={"steel": "bridge-green"})

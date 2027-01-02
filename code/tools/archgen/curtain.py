@@ -43,7 +43,7 @@ lists them by finish (stone, slate, tile, timber, floor) for the generator's fin
 """
 import math
 import sys
-from kit import r4
+from kit import r4, stacked
 
 
 def warn(msg):
@@ -322,17 +322,19 @@ class Curtain:
 
     # ---- towers
     def tower(self, name, at, R=4.0, kind="D", e=None, w=None, sides=None, over=4.5, roof="cone", roof_h=None, stair=False,
-              size=None, base=None, low=None, spur=0.0, storeyH=None, upper=0, loops=True, about=None, back=None, build=None):
+              size=None, base=None, low=None, spur=0.0, storeyH=None, upper=0, loops=True, about=None, back=None, build=None, newel=None, way=None):
         """a tower on the line at `at` (its centre; `e` its offset outward from the curtain's middle line -- read from
         `at` unless given), radius R (a square tower: `size` (along the line, how far it stands out past the outer face)). `back`: how far a square tower stands out past
         the inner face (default its wall's thickness); `build`: a function (curtain, tower) that draws the tower instead of
-        the curtain's own -- the runs, their ends and the walk's doorways (`_doors`) are still the curtain's)"""
+        the curtain's own -- the runs, their ends and the walk's doorways (`_doors`) are still the curtain's);
+        `newel`: its stair's radius, where the rule's (.42 of the room's half-width) is too narrow to walk;
+        `way` (width, its arch's springing): a gate's passage through a square tower's ground storey"""
         s, dist = self.line.project(at)
         T = self.T
         w = w if w is not None else max(1.0, min(2.0, R * .27))
         tw = dict(name=name, s=s, R=R, kind=kind, w=w, sides=sides or (16 if R >= 4.2 else 12), over=over, roof=roof,
                   roof_h=roof_h, stair=stair, size=size, base=base, low=low, spur=spur, storeyH=storeyH or self.storeyH,
-                  upper=upper, loops=loops, about=about, doors=[], cur=self, build=build)
+                  upper=upper, loops=loops, about=about, doors=[], cur=self, build=build, newel=newel, way=way)
         if kind == "square":
             a, b = size; tw["vb"], tw["vf"] = -T / 2 - (w if back is None else back), T / 2 + b; tw["e"] = (tw["vb"] + tw["vf"]) / 2
         else:
@@ -380,10 +382,11 @@ class Curtain:
         self.towers.append(tw)
         return tw
 
-    def gate(self, name, at, width=3.4, height=4.6, length=None, about=None):
-        """a passage through the curtain: a straight stretch `length` long, the walk going on over it"""
+    def gate(self, name, at, width=3.4, height=4.6, length=None, about=None, openings=None):
+        """a passage through the curtain: a straight stretch `length` long, the walk going on over it -- or, given `openings`
+        (kit.op, `at` from its middle to the right seen from the field, heights over its ground), the windows of the rooms behind (bodiam)"""
         s = self.s_of(at); L = length or width + 3.0
-        self.stations.append(dict(kind="gate", s=s, ends=(L / 2, L / 2), name=name, width=width, height=height, about=about, Yw=self.Y(self.line.at(s))))
+        self.stations.append(dict(kind="gate", s=s, ends=(L / 2, L / 2), name=name, width=width, height=height, about=about, openings=openings, Yw=self.Y(self.line.at(s))))
 
     def gatehouse(self, name, ta, tb, back=8.0, front=None, top=None, roof_pitch=45, width=3.6, height=5.0, about=None):
         """a gatehouse between the towers `ta` and `tb` (placed already, neighbours on the line): the curtain between
@@ -558,7 +561,8 @@ class Curtain:
         if n < 1: return
         first = s0 + (s1 - s0 - (n - 1) * self.step) / 2
         for j in range(n):
-            s = first + j * self.step; p, t, o = self.frame(s)
+            s = first + j * self.step; p, t, o = self.frame(s); t0, t1 = self.frame(s - ml)[1], self.frame(s + ml)[1]
+            if t0[0] * t1[0] + t0[1] * t1[1] < .8: continue     # (on a sharp corner a merlon would stand beside the parapet)
             q = (p[0] + o[0] * (self.T / 2 - self.tp / 2), p[1] + o[1] * (self.T / 2 - self.tp / 2))
             yo = y_of or self.ys
             y = yo(s) + self.breast
@@ -588,14 +592,14 @@ class Curtain:
         T, s = self.T, g["s"]; L = g["ends"][0] * 2
         a, b = self.line.at(s - L / 2), self.line.at(s + L / 2)
         p, t, o = self.frame(s)
-        self._clear_way(g["name"], [(p[0] + o[0] * k, p[1] + o[1] * k) for k in (-T / 2 - 4, -T / 2 - 2, 0, T / 2 + 2, T / 2 + 4)])
+        if g["openings"] is None: self._clear_way(g["name"], [(p[0] + o[0] * k, p[1] + o[1] * k) for k in (-T / 2 - 4, -T / 2 - 2, 0, T / 2 + 2, T / 2 + 4)])
         Yg = g["Yw"]; base = min(Yg - self.H, self.g(a[0], a[1]), self.g(b[0], b[1])) - self.sink; gy = self.g(p[0], p[1])
         # (a wall's front face is its line, its back runs -z: placed on the outer face, its yaw from the inward normal)
         mx, mz = (a[0] + b[0]) / 2 + o[0] * T / 2, (a[1] + b[1]) / 2 + o[1] * T / 2
         yaw = math.atan2(o[0], o[1])
         L = math.dist(a, b); W_ = g["width"]
         self.W.add("wall", g["name"], {"type": "wall", "width": r4(L), "height": r4(Yg - base), "thickness": T, "glass": False, "walked": True,
-                                       "openings": [opening(W_, gy - base, gy - base + g["height"] - W_ / 2, at=L / 2)],
+                                       **({"openings": [opening(W_, gy - base, gy - base + g["height"] - W_ / 2, at=L / 2)]} if g["openings"] is None else {"tiers": stacked(g["openings"], gy - base)}),
                                        "at": [[r4(mx), r4(base), r4(mz), r4(yaw)]]}, about=g["about"])
         tp, br = self.tp, self.breast
         path = [[r4(a[0]), r4(Yg), r4(a[1])], [r4(b[0]), r4(Yg), r4(b[1])]]
@@ -621,7 +625,7 @@ class Curtain:
         _, s_land, s0, s1, yf = best
         face = lambda s: (lambda p, t, o: (p[0] - o[0] * T / 2, p[1] - o[1] * T / 2))(*self.frame(s))
         n = max(1, round(self.H / .185))
-        for _ in range(4):
+        for turn in range(12):     # (on a slope its foot's height moves with its length: after four turns only longer, its treads the deeper)
             Lf = n * run + landing
             lo, hi = (s0 + Lf, s1) if way > 0 else (s0, s1 - Lf)      # (s_land is the landing's far end)
             if lo > hi: warn(f"{nm}: its run is {s1 - s0:.1f} m, the flight needs {Lf:.1f} -- left out"); return
@@ -638,7 +642,7 @@ class Curtain:
             A, B = face(s_foot), face(s_top)
             Yt = yf(s_land); gf = self.g(A[0], A[1])
             n2 = max(1, round((Yt - gf) / .185))
-            if n2 == n: break
+            if n2 == n or turn > 3 and n2 < n: n = n2; break
             n = n2
         d = (B[0] - A[0], B[1] - A[1]); dl = math.hypot(*d) or 1; d = (d[0] / dl, d[1] / dl)
         p, t, o = self.frame(s_land); inn = (-o[0], -o[1])
@@ -717,7 +721,7 @@ class Curtain:
         """the newel's radius and how far out its outer edge may reach (v, the curtain's frame): against the field wall"""
         w, R, e = tw["w"], tw["R"], tw["e"]
         inR = min(tw["size"][0] / 2 - w, (tw["vf"] - tw["vb"]) / 2 - w) if tw["kind"] == "square" else R - w
-        sr = min(1.3, inR * .42)
+        sr = tw["newel"] or min(1.3, inR * .42)
         return sr, (tw["vf"] if tw["kind"] == "square" else e + R) - w - .15
 
     def _doors(self, tw, F):
@@ -816,7 +820,8 @@ class Curtain:
             for sI in range(len(bounds) - 1):
                 y0, y1 = bounds[sI], bounds[sI + 1]; h = y1 - y0; ops = []
                 top = sI == len(bounds) - 2
-                if sI == 0 and i == door:
+                if sI == 0 and tw["way"] and abs(f["n"][1]) > .7: ops.append(opening(tw["way"][0], 0, tw["way"][1]))
+                elif sI == 0 and i == door:
                     ops.append(opening(min(1.3, f["L"] - .4), 0, min(2.2, h - .6)))
                 elif abs(y0 - Yw) < 1e-3 and i in walk:
                     along, wd = walk[i]; ops.append(opening(wd, 0, min(2.1, h - .7), at=along))

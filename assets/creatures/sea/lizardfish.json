@@ -1,0 +1,128 @@
+{
+ "kind":"parts",
+ "facet":false,
+ "flags":{"fly":{"alt":[0.06,0.3],"speed":[0.1,0.7],"hz":1}},
+ "colors":{
+"body":"#b09a7c",
+"back":"#8a7256",
+"pale":"#ece4d4",
+"bar":"#7c4a34",
+"fin":"#c8b498",
+"tail":"#b49c7c",
+"tooth":"#f0ece2",
+"gill":"#54422e",
+"dark":"#2a1e14"
+},
+ "_about":"THE LIZARDFISH, Synodus (2027-01-01, code/tools/creaturegen/rework/living5/fishes.py): 30 cm of patience on sand and rubble in every warm sea: a round body like a cigar, a LIZARD'S HEAD with a wide grin full of needles, even on the tongue, propped up on its spread belly fins with the head raised. Blotched in sand and rust, it digs itself in to the eyes and shoots up at whatever passes.",
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[0.15,0,0],"c":[0.066,0,0],"b":[-0.018,0,0],"r1":0.01261,"r2":0.01008},"pos":[0,0,0],"color":"@body"},
+{
+"color":"@body",
+"each":"id parent shape size pos anim",
+"rows":[
+["mid","body","tube",{"a":[0,0,0],"c":[-0.021,0,0],"b":[-0.042,0,0],"r1":0.01008,"r2":0.0063},[-0.018,0,0],{"axis":"y","deg":3,"speed":1,"phase":0}],
+["stock","mid","",{"a":[0,0,0],"c":[-0.018,0,0],"b":[-0.036,0,0],"r1":0.0063,"r2":0.00378},[-0.042,0,0],{"axis":"y","deg":9,"speed":1,"phase":-0.9}],
+["tail","stock","tri",{"a":[0,0,0],"b":[-0.054,0.01261,0],"c":[-0.054,-0.01261,0],"r":0.00126},[-0.036,0,0],{"axis":"y","deg":15,"speed":1,"phase":-1.8}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.00186,"tris":[3600,1200]},
+"shade":{"back":"@back","belly":"@pale","k":0.009,"at":0.003,"mode":"mix","tol":0.3},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"pat":"mottle",
+"frame":{"o":[0,0,0],"u":[1,0,0],"v":[0,1,0],"r":0.015},
+"each":"id bone",
+"columns":{
+"c":{"packed":"pv2`)##Xk%g%##yb4c-#&9#&T(#&v%##&3##%N#&4#&%#&(#&%#&%##&#&%#8","row":3,"per":100000,"back":2},
+"r":{"packed":"p6p.p6yp%^2o)`h%r/`1Y?|)v)##S'u&##`'c&##7U%##CE##Y%9##E?##93##GE##W%S%##-)##t%R&##13WS%d&x&dGt+~)","row":3,"per":100000,"back":1},
+"k":{"packed":"s'R)X(R&S%W%=5+-)-5%C)PT&","row":1,"per":100000,"back":1,"flat":1}
+},
+"rows":[["trunk0"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+","mid"],["+",""],["+",""],["+","stock"],["+",""],["+","tail"],["+",""]]
+},
+{
+"mirror":true,
+"each":"id type pts|4|100000|0 color k kc op",
+"rows":[["mouth","horn","pX3o&##j*`j%o*dZ%S%og%o*r(U%og%`)`%a(","@dark"],["gill","tube","Qz,QT%YR%Q(~ClEY2B`)~G[%##Q4c>{0A","@gill",0.0003,0.0015,"paint"]]
+},
+{
+"type":"horn",
+"color":"@tooth",
+"mirror":true,
+"sides":4,
+"each":"id pts|4|100000|0",
+"rows":[
+["tooth0","ai2a%Q<^&##~3a%]&"],
+["+","pU2##g?^&##~3g%]&"],
+["+","Qq1`%|B^&##~3m%]&"],
+["+","a^1o&dF^&##~3s%]&"],
+["+","px0~'yI^&##~3y%]&"],
+["+","Qf0`)aM^&##~3Q&]&"],
+["+","aR0o*vP^&##~3W&]&"],
+["+","pm/~+^T%^&##~3^&]&"],
+["+","QZ/`-sW%^&##~3d&]&"]
+]
+},
+{
+"type":"membrane",
+"r":0.00033,
+"pat":"finrays",
+"each":"id pts|3|100000|1 tris bones skin nrm color frame mirror",
+"rows":[
+["dorsal","a}&mY%##~U'T:##o*gC##`'e@##`'g@##`'f;##`'h;##Q.c)##Q._)##a'X3##",[3,4,5,2,3,5,2,5,6,1,2,6,1,6,7,1,7,8,0,1,8,0,8,9],["body"],[0,0,0,0,0,0,0,0,0,0],{"packed":"#&fP#X%","row":3,"per":1000,"back":0},"@fin",{"o":[0.015,0.01158,0],"u":[0.07269,0.99735,0],"v":[-0.99735,0.07269,0],"r":0.03095}],
+["adipose","`i*jB##`d*T:##}(h,##&p-##%p-##~(U+##R)U+#&b,##",[2,3,4,2,4,5,2,5,6,1,2,6,7,0,1,1,6,7],["stock"],[0,0,0,0,0,0,0,0],{"packed":"#&fP#L","row":3,"per":1000,"back":0},"",{"o":[-0.0705,0.00638,0],"u":[-0.42056,0.90727,0],"v":[-0.90727,-0.42056,0],"r":0.00803}],
+["anal","`s(QI##pl(h:##o*i2##o*a5##o*c5##~(f(##T)d(##n*%##p*'##o%Y+##",[2,3,4,1,2,4,1,4,5,1,5,6,1,6,7,9,0,1,1,7,8,1,8,9],["mid","stock"],[0,0,0,0,1,1,1,1,1,1],{"packed":"#&eP#X%","row":3,"per":1000,"back":0},"",{"o":[-0.0615,-0.00711,0],"u":[0.31278,-0.94983,0],"v":[-0.94983,-0.31278,0],"r":0.01439}],
+["pectoral","`o+n(rZ%Vu+}&~Or)m%t.^/l+c(Y/j+_(e;x(m4c;x(m4c%l&f(g%n&f(v+f%w)",[4,5,6,3,4,6,3,6,7,2,3,7,1,2,7,9,0,1,1,7,8,1,8,9],["body"],[0,0,0,0,0,0,0,0,0,0],{"packed":"_|Ma[w%rVG#X%","row":3,"per":100000,"back":0},"",{"o":[0.07357,-0.00074,0.01278],"u":[-0.76439,-0.11919,0.63364],"v":[-0.48517,-0.54093,-0.68703],"r":0.01989},true],
+["pelvic","d{)l[%[>_W*zPy,x-s._5h1z(k(l1t(m(m1x,Y3k1v,W3qA~*d3mA~*d3g(t)_-k(x)]-[3T(p,",[11,0,1,5,6,7,4,5,7,4,7,8,3,4,8,3,8,9,2,3,9,1,2,9,10,11,1,1,9,10],["body"],[0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"^x-{|u%Ur[%#e%","row":3,"per":100000,"back":0},"",{"o":[0.05627,-0.01239,0.00638],"u":[-0.76094,-0.30246,0.57402],"v":[-0.64112,0.4865,-0.59354],"r":0.04334},true],
+["caudal","~t-x8##aY-q&##o>U6#&T,#&V,##a;Q3##a;}2##Q8`;##Q8^;##`E'##`E(##Q8_;##Q8a;##a;~2##a;R3#&W,#&U,##o>T6##",[16,17,0,16,0,1,16,1,2,15,16,2,4,5,6,4,6,7,3,4,7,3,7,8,2,3,8,15,2,8,14,15,8,11,12,13,10,11,13,10,13,14,9,10,14,8,9,14],["tail"],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"#&fP#[&","row":3,"per":1000,"back":0},"@tail",{"o":[-0.099,0,0],"u":[-0.88363,0.46819,0],"v":[-0.46819,-0.88363,0],"r":0.05687}]
+]
+},
+{
+"type":"ell",
+"k":0.0003,
+"color":"@bar",
+"op":"paint",
+"each":"id mirror bone",
+"columns":{
+"c":{"packed":"a_,ab%##QL`b%kb%`h/##jb%#&G##3H##4q&##s&r&##t&z'##z'{'##{'{(##z)|(##{)u*##`+v*##a+x+##e.y+##f.j/","row":3,"per":100000,"back":2},
+"r":{"packed":"d&Q(Q,/u&`)V&Y%o&#q%","row":3,"per":10000,"back":2},
+"kc":{"packed":"a%;G#<","row":1,"per":10000,"back":2,"flat":1}
+},
+"rows":[
+["saddle0"],
+["blot0",true],
+["saddle1"],
+["blot1",true],
+["saddle2"],
+["blot2",true],
+["saddle3"],
+["blot3",true],
+["saddle4"],
+["blot4",true],
+["saddle5",null,"mid"],
+["blot5",true,""],
+["saddle6",null,""],
+["blot6",true,""],
+["saddle7",null,"stock"],
+["blot7",true,""]
+]
+}
+],
+"eyes":{
+"at":[0.1275,0.009,-0.00112],
+"from":[0.1245,0.0084,0],
+"r":0.00375,
+"color":"#0a0a08",
+"iris":"#c8a050",
+"pupil":"round",
+"lid":"@body",
+"sink":0.35,
+"bone":"body"
+}
+},
+ "name":"lizardfish"
+}

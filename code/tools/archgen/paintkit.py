@@ -16,7 +16,7 @@ def add_patterns(family, pats):
     text = body + "".join(f",\n    {json.dumps(k)}: {json.dumps(d)}" for k, d in pats.items()) + text[end.start():]
     got = json.loads(text)["patterns"]
     if set(got) != set(have) | set(pats) or any(got[k] != have[k] for k in have if k not in pats): raise ValueError("the library would change beyond the patterns given")
-    open(path, "w").write(text)
+    open(path + ".new", "w").write(text); os.replace(path + ".new", path)   # (several scripts write here)
 
 
 R = lambda w, h, x, y, fill, **kw: {"shape": "rect", "w": w, "h": h, "at": [x, y], "fill": fill, **kw}

@@ -140,7 +140,42 @@
 "scale":0.45,
 "colors":{"body":"#5a4a3c","back":"#4e4036","cheek":"#8a7a68","throat":"#7a6a58","leg":"#4a3e34","muzzle":"#4a3e34","snout":"#4a3e34"},
 "sculpt":{"shape":[{"drop":true,"each":"id","rows":[["crest0"],["+"],["+"],["+"],["+"],["+"]]}]}
+},
+"Astrapotherium":{
+"own":true,
+"scale":1.35,
+"colors":{
+"body":"#75675a",
+"muzzle":"#6e6054",
+"ear":"#64574b",
+"leg":"#5c5046",
+"tail":"#5c5046",
+"back":"#61544a",
+"throat":"#8a7b6c",
+"cheek":"#75675a",
+"snout":"#6a5c50",
+"crest":"#4a4038",
+"tusk":"#e4d6b4",
+"joint":"#5c5046"
+},
+"sculpt":{
+"shape":[
+{"each":"id r","rows":[["barrel",[0.648,0.3063,0.35]],["shoulderTop",[0.225,0.164125,0.25]],["rump",[0.3325,0.301896,0.279866]]]},
+{"id":"ham","type":"ell","pat":[{"when":"calf","v":"stripes"}],"c":[-0.6,0.5875,0.1625],"r":[0.2375,0.240975,0.13325],"k":0.0875,"rot":[0,0,18],"bone":null,"pts":null},
+{
+"each":"id type bone color r k pts|4|1000|0 mirror c a b ra rb",
+"rows":[
+["shoulder",null,null,null,[0.325,0.3445,0.35]],
+["dome","ell","head","@body",[0.13,0.08,0.11],0.04,null,null,[1.15,0.87,0]],
+["tuskU","horn","","@tusk",null,null,"u^%p>R'T%V%~'T%)U%~'4M",true],
+["tuskL","","","",null,null,"V`%k;`&Pp&k%H)LV'0I",true],
+["jawA","cone","","@muzzle",null,0.03,null,null,null,[1.08,0.6,0],[1.36,0.53,0],0.09,0.055]
+]
+},
+{"drop":true,"each":"id","rows":[["earEdge"],["crest0"],["+"],["+"],["+"],["+"],["+"]]}
+]
+}
 }
 },
- "_variants":"VARIANTS: `calf` -- .45, no crest, pale stripes along the body (the `stripes` pattern gated on `calf`)"
+ "_variants":"VARIANTS: `calf` -- .45, no crest, pale stripes along the body (the `stripes` pattern gated on `calf`); Astrapotherium (EXTINCT: the lightning beast of Patagonia, 20 million years ago, 1.35 m at the shoulder and nearly 3 m long: like a tapir the size of a rhinoceros, long-bodied, strong before and WEAK BEHIND, a short trunk, a domed brow, and FOUR TUSKS, the canines, that whet each other like a boar's and never stop growing)"
 }

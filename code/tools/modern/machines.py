@@ -1,5 +1,5 @@
 """THE MACHINES (2026-11-20; docs/modern.md): the building site's and the farm's -- an excavator, a bulldozer, a farm
-tractor, a forklift, a tower crane, a concrete mixer truck -- in the vehicle frame (kit.py: the ground under the
+tractor, a forklift, a tower crane, a concrete mixer truck, a combine harvester -- in the vehicle frame (kit.py: the ground under the
 machine's middle, +x its front, +z its right). They share the road wheel and the lamp (parts.py) and two components
 written here (group "components"): `track` (a crawler track: its links' belt round the sprocket and the idler, the
 grousers, the rollers, the frame), `lug-wheel` (a tractor's wheel: the deep tyre with its chevron lugs) and `cab` (a
@@ -513,11 +513,51 @@ def mixer_truck():
         markers=[{"role": "seat", "at": [2.72, 1.6, -0.58], "data": {"face": 0, "driver": 1}}], era="1960-2030")
 
 
+# ---- THE COMBINE HARVESTER ------------------------------------------------------------------------------------------
+def combine_harvester():
+    # A COMBINE HARVESTER (a 400 hp machine of ~1995-2030): 7.6 m cut, the big wheels in front under the weight, the small ones
+    # behind steered; the header with its reel, knife and auger, the feeder up into the body, the cab over it, the grain tank
+    # with its unloading pipe laid along the left side (`open`: swung out), the straw spread behind.
+    P, rf, rr, W2 = "paint", .95, .62, 3.8
+    xf, xr, hx = 1.55, -2.55, 3.95                           # (the axles; the header's auger)
+    rx, ry, R = 4.45, 1.12, .56                              # (the reel: its axle and its bats' circle)
+    turn = lambda k, n=6: (rx + R * math.cos(2 * math.pi * k / n + .3), ry + R * math.sin(2 * math.pi * k / n + .3))
+    trough = [[3.35, 1.25], [3.35, .3], [3.55, .16], [4.0, .1], [4.95, .1], [4.95, .15], [4.05, .17], [3.68, .26], [3.43, .5], [3.43, 1.25]]
+    flight = lambda s: [[hx + .27 * math.cos(a), .5 + .27 * math.sin(a), s * (3.7 - a * .105)] for a in [k * math.pi / 5 for k in range(50)]]
+    auger_y, ax, az = 3.3, .15, -1.62
+    parts = [
+        use("front", C + "lug-wheel", [xf, rf, 1.5], {"r": rf, "w": .75, "rim": .55, "n": 20}, {"lrim": "rim", "ltyre": "tyre", "lhub": "steel"}, mirror="z"),
+        *steer("steer", [xr, rr, 1.25], [use("rear", C + "lug-wheel", [xr, rr, 1.25], {"r": rr, "w": .45, "rim": .58, "n": 16}, {"lrim": "rim", "ltyre": "tyre", "lhub": "steel"}), rod("knuckle", "dark", .07, [xr, rr, .85], [xr, rr, 1.2], 8)]),
+        rod("frontAxle", "dark", .15, [xf, rf, -1.45], [xf, rf, 1.45], 10), box("rearAxle", "dark", [.24, .24, 1.8], [xr, rr, 0]), box("axlePost", "dark", [.4, .8, .5], [xr, rr + .4, 0]),
+        # (the body: the threshing works low between the wheels, the sides over them, the engine's deck, the hood the straw falls from)
+        box("works", "dark", [4.6, 1.0, 1.7], [-.75, 1.35, 0]), loft("body", P, [[-4.5, 1.15, 1.75, 2.5, 1.05], [-3.9, 1.35, 1.3, 3.0, 1.25], [-2.9, 1.5, 1.5, 3.15, 1.4], [-.2, 1.5, 1.75, 3.15, 1.4], [1.0, 1.5, 2.0, 3.15, 1.4]], [.06, .12], seg=2),
+        box("panelLine", "dark", [.03, 1.1, .02], [[x, 2.35, 1.5] for x in (-2.7, -1.45, -.2)], mirror="z"), box("stripe", "stripe", [3.7, .16, .02], [-.95, 2.86, 1.462], mirror="z"), box("screen", "dark", [1.1, .8, .03], [-3.25, 2.45, 1.44], mirror="z"),
+        loft("tank", P, [[-2.2, 1.15, 3.1, 3.3, 1.3], [-2.15, 1.15, 3.1, 3.75, 1.48], [.75, 1.15, 3.1, 3.75, 1.48], [.8, 1.15, 3.1, 3.3, 1.3]], .03, seg=1, double=True, bare=["top"]), box("grain", "grain", [2.8, .08, 2.4], [-.7, 3.52, 0], inside=True), box("engineHood", "dark", [1.25, .35, 1.9], [-2.95, 3.28, 0]), rod("exhaust", "steel", .07, [-2.6, 3.4, .75], [-2.6, 4.0, .75], 10), box("airIntake", "dark", [.35, .5, .35], [-2.55, 3.65, -.6]),
+        loft("chopper", "dark", [[-5.0, .95, 1.15, 1.45], [-4.75, .98, 1.1, 1.8], [-3.9, 1.0, 1.15, 2.0]], .05, seg=1), rod("spreader", "steel", .3, [-4.95, 1.02, .5], [-4.95, 1.08, .5], 14, mirror="z"), box("spreaderArm", "dark", [.5, .1, .1], [-4.75, 1.13, .5], mirror="z"),
+        # (the cab before the tank with glass all round, its seat and column, the ladder and the platform on the left, mirrors, lamps)
+        *cab("cab", .95, 2.55, 2.0, 3.72, -.85, .85, frame="dark", roof="roof", door="left"), box("cabFloor", "dark", [1.7, .14, 1.8], [1.75, 1.95, 0]), box("cabPillar", P, [.9, .55, 1.6], [1.2, 1.7, 0]), use("seat", C + "seat", [1.45, 2.08, 0], {"w": .55, "h": .42, "back": .7}, {"cover": "plastic-black", "frame": "dark"}), rod("column", "dark", .04, [2.25, 2.08, 0], [2.08, 2.72, 0], 8), ring("steering", "dark", .2, .018, [2.07, 2.74, 0, 0, 0, 20]), rod("steeringSpoke", "dark", .013, [2.07, 2.74, -.2], [2.07, 2.74, .2], 6), use("workLamp", C + "lamp", [2.63, 3.82, 0], {"shape": "square", "r": .07, "h": .1}, {"lens": "lamp", "bezel": "dark"}, along={"n": 4, "from": [0, 0, -.6], "to": [0, 0, .6]}),
+        box("platform", "dark", [1.5, .06, .75], [1.75, 2.02, -1.22]), *[rod(f"platformRail{k}", "steel", .02, a, b, 6) for k, (a, b) in enumerate((([2.5, 2.05, -1.57], [2.5, 2.95, -1.57]), ([1.05, 2.05, -1.57], [1.05, 2.95, -1.57]), ([2.5, 2.95, -1.57], [1.05, 2.95, -1.57]), ([2.5, 2.5, -1.57], [1.05, 2.5, -1.57])))], box("ladderSide", "dark", [.05, 1.75, .1], [[2.72, 1.2, z] for z in (-1.0, -1.45)]), box("ladderTread", "dark", [.2, .04, .44], [2.74, 0, -1.225], along={"n": 5, "from": [0, .5, 0], "to": [0, 1.9, 0]}), box("ladderHead", "dark", [.3, .06, .5], [2.6, 2.02, -1.225]),
+        sweep("mirrorArm", "dark", [[2.5, 3.5, .85], [2.75, 3.45, 1.35]], .018, sides=6, mirror="z"), box("mirrorGlass", "glass", [.04, .42, .24], [2.76, 3.28, 1.38], mirror="z"), box("mirrorBack", "dark", [.05, .46, .28], [2.79, 3.28, 1.38], mirror="z"), sphere("beacon", "amber", .09, [1.3, 3.9, -.6], sides=8), use("tail", C + "lamp", [-4.52, 2.2, .95, 180, 0, 0], {"shape": "square", "r": .07, "h": .1}, {"lens": "lamp-red", "bezel": "dark"}, mirror="z"),
+        # (the unloading pipe on its turret at the tank's front corner; `open` swings it out over the trailer)
+        rod("turret", P, .2, [ax, 2.4, az + .1], [ax, auger_y - .12, az + .1], 14), box("pipeRest", "dark", [.12, .5, .3], [-3.7, 3.08, az + .2]),
+        hinge("pipe", [ax, auger_y, az + .1], [sphere("elbow", P, .24, [ax, auger_y, az + .1], sides=14), rod("auger", P, .17, [ax, auger_y, az + .1], [-5.3, auger_y + .22, az + .1], 14), sweep("spoutTip", "dark", [[-5.25, auger_y + .22, az + .1], [-5.5, auger_y + .2, az + .1], [-5.68, auger_y + .02, az + .1]], .18, sides=12, seg=3)], max_=-92),
+        # (the feeder house up into the body, its two rams; the header: trough and back wall, ends with their dividers, knife, auger, reel)
+        loft("feeder", P, [[1.3, .55, 1.25, 2.0], [2.2, .55, .95, 1.72], [3.4, .6, .3, 1.05]], .04, seg=1), rod("lift", "steel", .04, [1.8, .95, .62], [2.9, .62, .62], 8, mirror="z"), rod("liftBody", "dark", .065, [1.7, .98, .62], [2.4, .77, .62], 10, mirror="z"), rod("liftPin", "dark", .035, [2.9, .62, .5], [2.9, .62, .7], 8, mirror="z"), rod("liftPinB", "dark", .035, [1.72, .97, .5], [1.72, .97, .7], 8, mirror="z"),
+        plate("trough", P, trough, 2 * W2, [0, 0, 0]), box("backTube", "dark", [.16, .16, 2 * W2], [3.4, 1.3, 0]), plate("end", P, [[3.3, .1], [4.6, .08], [5.75, .1], [5.7, .2], [4.9, .62], [4.2, 1.1], [3.3, 1.36]], .08, [0, 0, W2 + .02], mirror="z"), lathe("divider", "stripe", [[.09, 0], [.07, .4], [.015, .9], [0, .92]], [5.5, .15, W2 + .02, 0, 0, -94], sides=10, mirror="z"),
+        box("knifeBar", "steel", [.08, .03, 2 * W2 - .1], [4.98, .135, 0]), plate("finger", "steel", [[0, -.02], [.14, -.004], [.14, .004], [0, .02]], .02, [[5.0, .135, round(-W2 + .1 + .1 * k, 2), 0, 90, 0] for k in range(75)]),
+        rod("augerTube", "dark", .17, [hx, .5, -W2 + .02], [hx, .5, W2 - .02], 16), *[sweep(f"augerFlight{k}", "steel", flight(s), .022, sides=5, seg=1) for k, s in enumerate((1, -1))],
+        rod("reelTube", "reel", .07, [rx, ry, -W2 + .14], [rx, ry, W2 - .14], 12), *[rod(f"bat{k}", "reel", .025, [x, y, -W2 + .16], [x, y, W2 - .16], 6) for k in range(6) for x, y in [turn(k)]], *[rod(f"reelArm{k}", "reel", .018, [rx, ry, 0], [x, y, 0], 5, at=[[0, 0, z] for z in (-W2 + .18, -1.85, 0, 1.85, W2 - .18)]) for k in range(6) for x, y in [turn(k)]], *[rod(f"tine{k}", "steel", .008, [x, y, 0], [x - .05, y - .26, 0], 4, along={"n": 38, "from": [0, 0, -W2 + .25], "to": [0, 0, W2 - .25]}) for k in range(6) for x, y in [turn(k)]],
+        box("reelHolder", "dark", [1.3, .09, .08], [3.95, 1.24, W2 - .06, 0, 0, -11], mirror="z"), rod("reelRam", "steel", .025, [3.45, .95, W2 - .06], [4.05, 1.22, W2 - .06], 6, mirror="z"),
+    ]
+    return item("Combine harvester", "machine", "a combine harvester of ~1995-2030: it cuts, threshes and cleans the grain in one drive over the field, some 40 tonnes of wheat in an hour -- the header with a 7.6 m cut, its turning reel, knife and auger; the feeder up into the body between the two great front wheels, the cab over it, the grain tank on top and its unloading pipe laid back along the left side (open: swung out over the trailer), the engine behind, the chopped straw spread at the tail; the small rear wheels steer",
+        {"paint": {"pick": ["#3f7a33", "#b3282a", "#d9a51f", "#8a9a2c"]}, "stripe": {"pick": ["paint-yellow", "paint-white"]}, "rim": {"pick": ["paint-yellow", "#d8d4c8"]}, "roof": "paint-white", "reel": {"pick": ["paint-yellow", "#b3282a"]}, "glass": "glass", "dark": "#26282a", "steel": "steel", "tyre": "rubber", "grain": "#c9a04a", "amber": "lamp-amber"}, [p for p in parts if p], params={"open": 0, "steer": 0}, era="1985-2030")
+
+
 def write_all():
     write("modern/components/track", track(), "components")
     write("modern/components/lug-wheel", lug_wheel(), "components")
     write("modern/components/cab", cab_component(), "components")
-    for name, f in [("excavator", excavator), ("bulldozer", bulldozer), ("tractor", tractor), ("forklift", forklift), ("tower-crane", tower_crane), ("mixer-truck", mixer_truck)]:
+    for name, f in [("excavator", excavator), ("bulldozer", bulldozer), ("tractor", tractor), ("forklift", forklift), ("tower-crane", tower_crane), ("mixer-truck", mixer_truck), ("combine-harvester", combine_harvester)]:
         write("modern/machines/" + name, f(), "machines")
 
 GROUPS = {"machines": "machines", "components": "components"}

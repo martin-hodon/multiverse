@@ -1,0 +1,572 @@
+{
+ "kind": "item",
+ "name": "Drill press",
+ "category": "modern/machines",
+ "era": "1889-2030",
+ "region": "everywhere",
+ "_about": "a pillar DRILL, the upright drilling machine of the workshop: a round column on a slotted foot, the work table clamped to it, the belt head with its cone pulleys under a cover and the motor behind, and the spindle brought down by the three-armed lever with the twist drill in its chuck. First with a motor in 1889, by Arnot and Spencer of Melbourne",
+ "params": {},
+ "materials": {
+  "cast": {
+   "pick": [
+    "paint-green",
+    "#5f7f8f",
+    "paint-grey"
+   ]
+  },
+  "steel": "steel",
+  "dark": "gunmetal",
+  "knob": "plastic-black",
+  "red": "paint-red",
+  "wood": "pine"
+ },
+ "parts": [
+  {
+   "id": "foot",
+   "type": "box",
+   "material": "cast",
+   "size": [
+    0.36,
+    0.06,
+    0.55
+   ],
+   "at": [
+    0,
+    0.03,
+    0.04
+   ],
+   "round": 0.01
+  },
+  {
+   "id": "footSlots",
+   "type": "box",
+   "material": "dark",
+   "size": [
+    0.02,
+    0.004,
+    0.3
+   ],
+   "at": [
+    [
+     -0.09,
+     0.061,
+     0.14
+    ],
+    [
+     0.09,
+     0.061,
+     0.14
+    ]
+   ]
+  },
+  {
+   "id": "socket",
+   "type": "lathe",
+   "material": "cast",
+   "profile": [
+    [
+     0,
+     0.05
+    ],
+    [
+     0.1,
+     0.05
+    ],
+    [
+     0.075,
+     0.1
+    ],
+    [
+     0.07,
+     0.18
+    ],
+    [
+     0,
+     0.18
+    ]
+   ],
+   "sides": 20,
+   "at": [
+    0,
+    0,
+    -0.14
+   ]
+  },
+  {
+   "id": "column",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.046,
+   "from": [
+    0,
+    0.1,
+    -0.14
+   ],
+   "to": [
+    0,
+    1.62,
+    -0.14
+   ],
+   "sides": 20
+  },
+  {
+   "id": "tableClamp",
+   "type": "lathe",
+   "material": "cast",
+   "profile": [
+    [
+     0,
+     0.86
+    ],
+    [
+     0.08,
+     0.86
+    ],
+    [
+     0.08,
+     0.99
+    ],
+    [
+     0,
+     0.99
+    ]
+   ],
+   "sides": 18,
+   "at": [
+    0,
+    0,
+    -0.14
+   ]
+  },
+  {
+   "id": "tableArm",
+   "type": "box",
+   "material": "cast",
+   "size": [
+    0.08,
+    0.07,
+    0.2
+   ],
+   "at": [
+    0,
+    0.93,
+    0.0
+   ]
+  },
+  {
+   "id": "table",
+   "type": "box",
+   "material": "cast",
+   "size": [
+    0.34,
+    0.035,
+    0.32
+   ],
+   "at": [
+    0,
+    0.9825,
+    0.12
+   ],
+   "round": 0.006
+  },
+  {
+   "id": "tableSlots",
+   "type": "box",
+   "material": "dark",
+   "size": [
+    0.014,
+    0.003,
+    0.2
+   ],
+   "at": [
+    [
+     -0.09,
+     1.0007,
+     0.12,
+     30,
+     0,
+     0
+    ],
+    [
+     0.09,
+     1.0007,
+     0.12,
+     -30,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "tableCrank",
+   "type": "sweep",
+   "material": "steel",
+   "path": [
+    [
+     0.07,
+     0.91,
+     -0.14
+    ],
+    [
+     0.13,
+     0.91,
+     -0.14
+    ],
+    [
+     0.14,
+     0.86,
+     -0.14
+    ],
+    [
+     0.17,
+     0.85,
+     -0.14
+    ]
+   ],
+   "sides": 8,
+   "seg": 3,
+   "r": 0.008
+  },
+  {
+   "id": "plank",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.24,
+    0.03,
+    0.12
+   ],
+   "at": [
+    0,
+    1.015,
+    0.12
+   ]
+  },
+  {
+   "id": "head",
+   "type": "loft",
+   "material": "cast",
+   "stations": [
+    [
+     -0.24,
+     0.09,
+     1.38,
+     1.62
+    ],
+    [
+     0.02,
+     0.1,
+     1.36,
+     1.64
+    ],
+    [
+     0.2,
+     0.085,
+     1.37,
+     1.62
+    ]
+   ],
+   "round": 0.03,
+   "at": [
+    0,
+    0,
+    0,
+    -90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "beltCover",
+   "type": "loft",
+   "material": "cast",
+   "stations": [
+    [
+     -0.36,
+     0.11,
+     1.625,
+     1.72
+    ],
+    [
+     -0.2,
+     0.13,
+     1.625,
+     1.75
+    ],
+    [
+     0.18,
+     0.13,
+     1.625,
+     1.75
+    ],
+    [
+     0.25,
+     0.09,
+     1.625,
+     1.72
+    ]
+   ],
+   "round": 0.03,
+   "at": [
+    0,
+    0,
+    0,
+    -90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "motor",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.085,
+   "from": [
+    0,
+    1.36,
+    -0.3
+   ],
+   "to": [
+    0,
+    1.62,
+    -0.3
+   ],
+   "sides": 18
+  },
+  {
+   "id": "motorPlate",
+   "type": "box",
+   "material": "cast",
+   "size": [
+    0.06,
+    0.16,
+    0.05
+   ],
+   "at": [
+    0,
+    1.5,
+    -0.205
+   ]
+  },
+  {
+   "id": "quill",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.032,
+   "from": [
+    0,
+    1.24,
+    0.12
+   ],
+   "to": [
+    0,
+    1.39,
+    0.12
+   ],
+   "sides": 18
+  },
+  {
+   "id": "chuck",
+   "type": "lathe",
+   "material": "steel",
+   "profile": [
+    [
+     0,
+     1.13
+    ],
+    [
+     0.012,
+     1.13
+    ],
+    [
+     0.026,
+     1.16
+    ],
+    [
+     0.028,
+     1.21
+    ],
+    [
+     0.02,
+     1.245
+    ],
+    [
+     0,
+     1.245
+    ]
+   ],
+   "sides": 16,
+   "at": [
+    0,
+    0,
+    0.12
+   ]
+  },
+  {
+   "id": "drillBit",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.006,
+   "from": [
+    0,
+    1.032,
+    0.12
+   ],
+   "to": [
+    0,
+    1.14,
+    0.12
+   ],
+   "sides": 8
+  },
+  {
+   "id": "feedHub",
+   "type": "lathe",
+   "material": "steel",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.035,
+     0
+    ],
+    [
+     0.035,
+     0.05
+    ],
+    [
+     0,
+     0.05
+    ]
+   ],
+   "sides": 16,
+   "at": [
+    0.09,
+    1.46,
+    0.08,
+    0,
+    0,
+    -90
+   ]
+  },
+  {
+   "id": "arm0",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.008,
+   "from": [
+    0.125,
+    1.46,
+    0.08
+   ],
+   "to": [
+    0.14,
+    1.65,
+    0.08
+   ],
+   "sides": 8
+  },
+  {
+   "id": "armKnob0",
+   "type": "sphere",
+   "material": "knob",
+   "r": 0.019,
+   "at": [
+    0.14,
+    1.655,
+    0.08
+   ],
+   "sides": 10
+  },
+  {
+   "id": "arm1",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.008,
+   "from": [
+    0.125,
+    1.46,
+    0.08
+   ],
+   "to": [
+    0.14,
+    1.365,
+    -0.0845
+   ],
+   "sides": 8
+  },
+  {
+   "id": "armKnob1",
+   "type": "sphere",
+   "material": "knob",
+   "r": 0.019,
+   "at": [
+    0.14,
+    1.3625,
+    -0.0889
+   ],
+   "sides": 10
+  },
+  {
+   "id": "arm2",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.008,
+   "from": [
+    0.125,
+    1.46,
+    0.08
+   ],
+   "to": [
+    0.14,
+    1.365,
+    0.2445
+   ],
+   "sides": 8
+  },
+  {
+   "id": "armKnob2",
+   "type": "sphere",
+   "material": "knob",
+   "r": 0.019,
+   "at": [
+    0.14,
+    1.3625,
+    0.2489
+   ],
+   "sides": 10
+  },
+  {
+   "id": "switch",
+   "type": "box",
+   "material": "red",
+   "size": [
+    0.03,
+    0.045,
+    0.015
+   ],
+   "at": [
+    -0.03,
+    1.55,
+    0.205
+   ]
+  },
+  {
+   "id": "plate",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    0.05,
+    0.03,
+    0.004
+   ],
+   "at": [
+    0.04,
+    1.55,
+    0.2
+   ]
+  }
+ ]
+}

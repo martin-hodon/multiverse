@@ -1,0 +1,74 @@
+{
+ "kind":"parts",
+ "facet":false,
+ "flags":{"fly":{"alt":[0.4,1.8],"speed":[0.3,0.9],"hz":1}},
+ "colors":{"body":"#6c7478","back":"#454d52","pale":"#dcdcd4","paddle":"#7a8082","fin":"#525a5e","tail":"#4c5458","gill":"#33393c","dark":"#14181a"},
+ "_about":"THE AMERICAN PADDLEFISH, Polyodon spathula (2027-01-01, code/tools/creaturegen/rework/living5/fishes.py): a sturgeon's cousin of the Mississippi, 1.5 m here and up to 2, smooth and scaleless as a shark, with a flat PADDLE OF A SNOUT a third as long as itself, set with tens of thousands of pores that feel the electricity of water fleas; it swims with its great mouth hung open and strains them. Tiny eyes, gill covers drawn out behind into long points, an uneven shark's tail. Its kin swam beside the dinosaurs; the Chinese one, seven metres long, was lost in our own day.",
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[0.75,0,0],"c":[0.33,0,0],"b":[-0.09,0,0],"r1":0.093,"r2":0.0744},"pos":[0,0,0],"color":"@body"},
+{
+"color":"@body",
+"each":"id parent shape size pos anim",
+"rows":[
+["mid","body","tube",{"a":[0,0,0],"c":[-0.105,0,0],"b":[-0.21,0,0],"r1":0.0744,"r2":0.0465},[-0.09,0,0],{"axis":"y","deg":3,"speed":1,"phase":0}],
+["stock","mid","",{"a":[0,0,0],"c":[-0.09,0,0],"b":[-0.18,0,0],"r1":0.0465,"r2":0.0279},[-0.21,0,0],{"axis":"y","deg":9,"speed":1,"phase":-0.9}],
+["tail","stock","tri",{"a":[0,0,0],"b":[-0.27,0.093,0],"c":[-0.27,-0.093,0],"r":0.0093},[-0.18,0,0],{"axis":"y","deg":15,"speed":1,"phase":-1.8}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.0102,"tris":[3600,1200]},
+"shade":{"back":"@back","belly":"@pale","k":0.06,"at":0.015,"mode":"mix","tol":0.3},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"pat":"mottle",
+"frame":{"o":[0,0,0],"u":[1,0,0],"v":[0,1,0],"r":0.135},
+"each":"id bone",
+"columns":{
+"c":{"packed":"QfPo>##[VX%y+#&Z/#&y7##&d&##%f)#&V)#&r-#&R*#&J#&0##&a%##%w'#&S+#&E##","row":3,"per":100000,"back":1},
+"r":{"packed":"Qf(pb&Qf(fo)yV&T[&c_-~q&`f%RH{Pg:##f9y0##`;T0##U)s,##S/R,##U/y*##i,?##c.x%##V)n&##p*+pY)g(j(e{'s4f3","row":3,"per":100000,"back":1},
+"k":{"packed":"aI^Bf[%z+i(V(W'u&c&-?J##m%f)","row":1,"per":100000,"back":1,"flat":1}
+},
+"rows":[["trunk0"],["+"],["+"],["+"],["+"],["+"],["+"],["+","mid"],["+",""],["+",""],["+","stock"],["+",""],["+","tail"],["+",""],["+",""]]
+},
+{
+"each":"id type color c r k mirror pts|4|100000|0 rot",
+"rows":[
+["paddle","ell","@paddle",[0.5925,0,0],[0.1725,0.012,0.051],0.018],
+["paddleRoot","","@body",[0.45,0,0],[0.075,0.024,0.039],0.03],
+["jaw","","@pale",[0.36,-0.075,0],[0.09,0.027,0.054],0.015],
+["mouth","horn","@dark",null,null,null,true,"QkOoW(##a;`i*~Kh|*z'`d+`1tBx'~e(QLV%j3"],
+["flap","ell","@body",[0.165,-0.018,0.075],[0.1275,0.039,0.018],0.009,true,null,[0,0,-4]]
+]
+},
+{
+"type":"membrane",
+"r":0.00165,
+"pat":"finrays",
+"each":"id pts|3|100000|1 tris bones skin nrm color frame mirror",
+"rows":[
+["dorsal","~t5lR+##Qp4YW)##~U%Zz%#&f`%#&j`%##b,^Z&##^,YZ&##eEs1##_Eu1##`,u`%##",[3,4,5,3,5,6,2,3,6,1,2,6,1,6,7,1,7,8,9,0,1,1,8,9],["mid","stock"],[0,0,0,0,0,0,0,1,1,1],{"packed":"#&fP#X%","row":3,"per":1000,"back":0},"@fin",{"o":[-0.2475,0.06129,0],"u":[-0.10741,0.99421,0],"v":[-0.99421,-0.10741,0],"r":0.10474}],
+["anal","oq;x]*##pl:Qd(##~U%~x%##a,di%##],[i%##|<oV&##R=iV&##~<UI##T=UI##^,yN##",[3,4,5,3,5,6,2,3,6,1,2,6,1,6,7,9,0,1,9,1,7,7,8,9],["mid","stock"],[0,0,0,0,1,1,1,1,1,1],{"packed":"#&eP#X%","row":3,"per":1000,"back":0},"",{"o":[-0.3075,-0.05294,0],"u":[-0.1722,-0.98506,0],"v":[-0.98506,0.1722,0],"r":0.098}],
+["pectoral","b]7Ri+U~(_b8V]*eY(vU%Q^%qGU=lD~5}<hDR6sZ&Um%uR%sZ&Qm%kR%k=f5T-_=b5X-XV%]BQ8",[4,5,6,3,4,6,3,6,7,2,3,7,2,7,8,1,2,8,9,0,1,1,8,9],["body"],[0,0,0,0,0,0,0,0,0,0],{"packed":"gq'fRV%aTz%#X%","row":3,"per":100000,"back":0},"",{"o":[0.17252,-0.0777,0.05236],"u":[-0.75811,-0.54717,0.35477],"v":[-0.65104,0.66631,-0.36355],"r":0.11131},true],
+["pelvic","yc+Xr*vu'r^*~e)~Q'aV%b^%pF<}S%VH<uS%VHgZ&jk%cHgZ&fk%aHpU%Qb%wI",[3,4,5,3,5,6,2,3,6,1,2,6,1,6,7,0,1,7],["body"],[0,0,0,0,0,0,0,0],{"packed":"he1wV`%Z}r%#L","row":3,"per":100000,"back":0},"",{"o":[-0.0975,-0.0705,0.03644],"u":[-0.65917,-0.64949,0.37903],"v":[-0.73959,0.46877,-0.48297],"r":0.08525},true],
+["caudal","~`Y%Qn&##QVW%uB##~Z&V|%##o4x0##o4x0##Q[&ol&##Q[&ol&##oR&`}&##sR&`}&##TV%ax%##zU%ax%##Sp%pM##}o%lM##pg%mR&##pg%qR&##ax%oR&##ax%sR&##~Z&Sp%##",[13,14,15,12,13,15,12,15,16,11,12,16,11,16,17,10,11,17,10,17,0,4,5,6,4,6,7,3,4,7,3,7,8,2,3,8,2,8,9,1,2,9,1,9,10,0,1,10],["tail"],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"#&fP#[&","row":3,"per":1000,"back":0},"@tail",{"o":[-0.57,-0.01672,0],"u":[-0.63008,0.77653,0],"v":[-0.77653,-0.63008,0],"r":0.26782}]
+]
+}
+],
+"eyes":{
+"at":[0.4275,0.006,0.04779],
+"from":[0.4125,0.003,0],
+"r":0.00825,
+"color":"#0a0a08",
+"iris":"#b0a070",
+"pupil":"round",
+"lid":"@body",
+"sink":0.35,
+"bone":"body"
+}
+},
+ "name":"paddlefish"
+}

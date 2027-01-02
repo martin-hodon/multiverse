@@ -4,7 +4,7 @@
  "category": "furniture/other",
  "era": "1100-1900",
  "region": "Europe",
- "_about": "a market stall: a counter toward the square (+x), four posts and a striped awning pitched down toward the buyers, the posts each as tall as the awning where it passes over them; its WARES by `wares` (pottery, vegetables, fish, meat, eggs, bread, fruit, cheese), out of items/food and items/tools -- the greengrocer's and the fruiterer's by the season, not here: items/furniture/stall-season (index.html); the vendor's place behind the counter -- and the world's wares (2026-11-30): spices (three heaps in bowls), rice (open sacks), cloth (bolts), dates, maize (village/market's `sell_<ware>` params, periods.json town `market`) -- and oil (2026-12-01: amphorae of oil and wine, a bowl of olives, oil jugs; the Greek and Roman markets')",
+ "_about": "a market stall: a counter toward the square (+x), four posts and a striped awning pitched down toward the buyers, the posts each as tall as the awning where it passes over them; its WARES by `wares` (pottery, vegetables, fish, meat, eggs, bread, fruit, cheese), out of items/food and items/tools -- the greengrocer's and the fruiterer's by the season, not here: items/furniture/stall-season (index.html); the vendor's place behind the counter -- and the world's wares (2026-11-30): spices (three heaps in bowls), rice (open sacks), cloth (bolts), dates, maize (village/market's `sell_<ware>` params, periods.json town `market`) -- and oil (2026-12-01: amphorae of oil and wine, a bowl of olives, oil jugs; the Greek and Roman markets'); and the fruits of the other lands (2027-01-01): tropical (hands of bananas, coconuts, mangoes, lychees), americas (pumpkins, avocados, tomatoes, peppers, peanuts), eastern (persimmons, oranges, peaches, walnuts), nuts (almonds, hazelnuts, walnuts)",
  "params": {
   "wares": "vegetables"
  },
@@ -52,7 +52,11 @@
    ]
   },
   "olive": "#4a5a26",
-  "oil": "#b89a2a"
+  "oil": "#b89a2a",
+  "almond": "almond",
+  "hazelnut": "hazelnut",
+  "walnut": "walnut-shell",
+  "pistachio": "#a8b06a"
  },
  "parts": [
   {
@@ -1415,6 +1419,970 @@
    ],
    "when": {
     "wares": "oil"
+   }
+  },
+  {
+   "id": "banana hands",
+   "use": "items/food/banana",
+   "at": [
+    [
+     0.42,
+     0.95,
+     -0.98,
+     0,
+     0,
+     0
+    ],
+    [
+     0.42,
+     0.95,
+     -0.78,
+     25,
+     0,
+     0
+    ],
+    [
+     0.42,
+     0.95,
+     -0.58,
+     -10,
+     0,
+     0
+    ],
+    [
+     0.66,
+     0.95,
+     -0.9,
+     15,
+     0,
+     0
+    ],
+    [
+     0.66,
+     0.95,
+     -0.66,
+     -20,
+     0,
+     0
+    ]
+   ],
+   "when": {
+    "wares": "tropical"
+   }
+  },
+  {
+   "id": "coconuts",
+   "use": "items/food/coconut",
+   "at": [
+    [
+     0.334,
+     0.95,
+     -0.306,
+     0
+    ],
+    [
+     0.34,
+     0.95,
+     -0.159,
+     140
+    ],
+    [
+     0.346,
+     0.95,
+     -0.03,
+     60
+    ],
+    [
+     0.474,
+     0.95,
+     -0.306,
+     220
+    ],
+    [
+     0.48,
+     0.95,
+     -0.159,
+     300
+    ],
+    [
+     0.486,
+     0.95,
+     -0.03,
+     0
+    ],
+    [
+     0.614,
+     0.95,
+     -0.306,
+     140
+    ],
+    [
+     0.62,
+     0.95,
+     -0.159,
+     60
+    ],
+    [
+     0.626,
+     0.95,
+     -0.03,
+     220
+    ]
+   ],
+   "when": {
+    "wares": "tropical"
+   },
+   "params": {
+    "half": 0
+   }
+  },
+  {
+   "id": "mango basket",
+   "use": "items/tools/basket",
+   "at": [
+    0.5,
+    0.95,
+    0.38
+   ],
+   "when": {
+    "wares": "tropical"
+   }
+  },
+  {
+   "id": "mangoes",
+   "use": "items/food/mango",
+   "at": [
+    [
+     0.45,
+     1.02,
+     0.34,
+     0,
+     90,
+     0
+    ],
+    [
+     0.55,
+     1.02,
+     0.34,
+     40,
+     90,
+     0
+    ],
+    [
+     0.5,
+     1.02,
+     0.43,
+     80,
+     90,
+     0
+    ],
+    [
+     0.48,
+     1.07,
+     0.37,
+     20,
+     90,
+     0
+    ]
+   ],
+   "when": {
+    "wares": "tropical"
+   }
+  },
+  {
+   "id": "limes",
+   "use": "items/food/lychee",
+   "at": [
+    [
+     0.42,
+     0.95,
+     0.72
+    ],
+    [
+     0.58,
+     0.95,
+     0.78,
+     80
+    ],
+    [
+     0.44,
+     0.95,
+     0.92,
+     160
+    ],
+    [
+     0.6,
+     0.95,
+     1.0,
+     240
+    ]
+   ],
+   "when": {
+    "wares": "tropical"
+   }
+  },
+  {
+   "id": "pumpkins",
+   "use": "items/food/pumpkin",
+   "at": [
+    [
+     0.42,
+     0.95,
+     -0.92
+    ],
+    [
+     0.66,
+     0.95,
+     -0.66,
+     60
+    ]
+   ],
+   "when": {
+    "wares": "americas"
+   }
+  },
+  {
+   "id": "avocados",
+   "use": "items/food/avocado",
+   "at": [
+    [
+     0.45,
+     0.95,
+     -0.34
+    ],
+    [
+     0.62,
+     0.95,
+     -0.2,
+     120
+    ]
+   ],
+   "when": {
+    "wares": "americas"
+   }
+  },
+  {
+   "id": "tomatoes",
+   "use": "items/food/tomato",
+   "at": [
+    [
+     0.354,
+     0.95,
+     0.014,
+     0
+    ],
+    [
+     0.36,
+     0.95,
+     0.111,
+     140
+    ],
+    [
+     0.366,
+     0.95,
+     0.19,
+     60
+    ],
+    [
+     0.354,
+     0.95,
+     0.269,
+     220
+    ],
+    [
+     0.445,
+     0.95,
+     0.026,
+     300
+    ],
+    [
+     0.451,
+     0.95,
+     0.105,
+     0
+    ],
+    [
+     0.439,
+     0.95,
+     0.184,
+     140
+    ],
+    [
+     0.445,
+     0.95,
+     0.281,
+     60
+    ],
+    [
+     0.536,
+     0.95,
+     0.02,
+     220
+    ],
+    [
+     0.524,
+     0.95,
+     0.099,
+     300
+    ],
+    [
+     0.53,
+     0.95,
+     0.196,
+     0
+    ],
+    [
+     0.536,
+     0.95,
+     0.275,
+     140
+    ]
+   ],
+   "when": {
+    "wares": "americas"
+   }
+  },
+  {
+   "id": "chilli basket",
+   "use": "items/tools/basket",
+   "at": [
+    0.5,
+    0.95,
+    0.56
+   ],
+   "when": {
+    "wares": "americas"
+   }
+  },
+  {
+   "id": "chillies",
+   "use": "items/food/pepper",
+   "at": [
+    [
+     0.45,
+     1.0,
+     0.5,
+     0,
+     70,
+     0
+    ],
+    [
+     0.56,
+     1.0,
+     0.52,
+     100,
+     70,
+     0
+    ],
+    [
+     0.5,
+     1.0,
+     0.62,
+     200,
+     70,
+     0
+    ],
+    [
+     0.5,
+     1.05,
+     0.55,
+     40,
+     70,
+     0
+    ]
+   ],
+   "when": {
+    "wares": "americas"
+   }
+  },
+  {
+   "id": "peanuts",
+   "use": "items/food/peanut",
+   "at": [
+    [
+     0.44,
+     0.95,
+     0.86
+    ],
+    [
+     0.62,
+     0.95,
+     0.9,
+     120
+    ],
+    [
+     0.5,
+     0.95,
+     1.02,
+     200
+    ]
+   ],
+   "when": {
+    "wares": "americas"
+   }
+  },
+  {
+   "id": "persimmons",
+   "use": "items/food/persimmon",
+   "at": [
+    [
+     0.374,
+     0.95,
+     -1.006,
+     0
+    ],
+    [
+     0.38,
+     0.95,
+     -0.884,
+     140
+    ],
+    [
+     0.386,
+     0.95,
+     -0.78,
+     60
+    ],
+    [
+     0.374,
+     0.95,
+     -0.676,
+     220
+    ],
+    [
+     0.38,
+     0.95,
+     -0.554,
+     300
+    ],
+    [
+     0.496,
+     0.95,
+     -1.0,
+     0
+    ],
+    [
+     0.484,
+     0.95,
+     -0.896,
+     140
+    ],
+    [
+     0.49,
+     0.95,
+     -0.774,
+     60
+    ],
+    [
+     0.496,
+     0.95,
+     -0.67,
+     220
+    ],
+    [
+     0.484,
+     0.95,
+     -0.566,
+     300
+    ],
+    [
+     0.6,
+     0.95,
+     -0.994,
+     0
+    ],
+    [
+     0.606,
+     0.95,
+     -0.89,
+     140
+    ],
+    [
+     0.594,
+     0.95,
+     -0.786,
+     60
+    ],
+    [
+     0.6,
+     0.95,
+     -0.664,
+     220
+    ],
+    [
+     0.606,
+     0.95,
+     -0.56,
+     300
+    ]
+   ],
+   "when": {
+    "wares": "eastern"
+   }
+  },
+  {
+   "id": "orange basket",
+   "use": "items/tools/basket",
+   "at": [
+    0.5,
+    0.95,
+    -0.25
+   ],
+   "when": {
+    "wares": "eastern"
+   }
+  },
+  {
+   "id": "oranges",
+   "use": "items/food/orange",
+   "at": [
+    [
+     0.44,
+     1.02,
+     -0.3
+    ],
+    [
+     0.55,
+     1.02,
+     -0.28,
+     50
+    ],
+    [
+     0.5,
+     1.02,
+     -0.19,
+     90
+    ],
+    [
+     0.5,
+     1.08,
+     -0.25,
+     140
+    ]
+   ],
+   "when": {
+    "wares": "eastern"
+   }
+  },
+  {
+   "id": "peaches",
+   "use": "items/food/peach",
+   "at": [
+    [
+     0.374,
+     0.95,
+     0.094,
+     0
+    ],
+    [
+     0.38,
+     0.95,
+     0.216,
+     140
+    ],
+    [
+     0.386,
+     0.95,
+     0.32,
+     60
+    ],
+    [
+     0.374,
+     0.95,
+     0.424,
+     220
+    ],
+    [
+     0.49,
+     0.95,
+     0.106,
+     300
+    ],
+    [
+     0.496,
+     0.95,
+     0.21,
+     0
+    ],
+    [
+     0.484,
+     0.95,
+     0.314,
+     140
+    ],
+    [
+     0.49,
+     0.95,
+     0.436,
+     60
+    ],
+    [
+     0.606,
+     0.95,
+     0.1,
+     220
+    ],
+    [
+     0.594,
+     0.95,
+     0.204,
+     300
+    ],
+    [
+     0.6,
+     0.95,
+     0.326,
+     0
+    ],
+    [
+     0.606,
+     0.95,
+     0.43,
+     140
+    ]
+   ],
+   "when": {
+    "wares": "eastern"
+   }
+  },
+  {
+   "id": "chestnut bowl",
+   "use": "items/food/walnut",
+   "at": [
+    [
+     0.45,
+     0.95,
+     0.72
+    ],
+    [
+     0.6,
+     0.95,
+     0.84,
+     90
+    ],
+    [
+     0.45,
+     0.95,
+     0.98,
+     180
+    ]
+   ],
+   "when": {
+    "wares": "eastern"
+   }
+  },
+  {
+   "id": "nut bowls",
+   "type": "lathe",
+   "material": "pot",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     0.005
+    ],
+    [
+     0.16,
+     0.07
+    ],
+    [
+     0.15,
+     0.07
+    ],
+    [
+     0,
+     0.015
+    ]
+   ],
+   "sides": 12,
+   "at": [
+    [
+     0.35,
+     0.95,
+     -0.9
+    ],
+    [
+     0.68,
+     0.95,
+     -0.9
+    ],
+    [
+     0.35,
+     0.95,
+     -0.45
+    ],
+    [
+     0.68,
+     0.95,
+     -0.45
+    ],
+    [
+     0.35,
+     0.95,
+     0
+    ],
+    [
+     0.68,
+     0.95,
+     0
+    ],
+    [
+     0.35,
+     0.95,
+     0.45
+    ],
+    [
+     0.68,
+     0.95,
+     0.45
+    ]
+   ],
+   "when": {
+    "wares": "nuts"
+   }
+  },
+  {
+   "id": "almond heap",
+   "type": "lathe",
+   "material": "almond",
+   "profile": [
+    [
+     0.152,
+     0
+    ],
+    [
+     0.1,
+     0.05
+    ],
+    [
+     0.04,
+     0.078
+    ],
+    [
+     0,
+     0.082
+    ]
+   ],
+   "sides": 12,
+   "caps": false,
+   "smooth": true,
+   "at": [
+    [
+     0.35,
+     1.01,
+     -0.9
+    ],
+    [
+     0.68,
+     1.01,
+     0
+    ]
+   ],
+   "when": {
+    "wares": "nuts"
+   }
+  },
+  {
+   "id": "hazelnut heap",
+   "type": "lathe",
+   "material": "hazelnut",
+   "profile": [
+    [
+     0.152,
+     0
+    ],
+    [
+     0.1,
+     0.05
+    ],
+    [
+     0.04,
+     0.078
+    ],
+    [
+     0,
+     0.082
+    ]
+   ],
+   "sides": 12,
+   "caps": false,
+   "smooth": true,
+   "at": [
+    [
+     0.68,
+     1.01,
+     -0.9
+    ],
+    [
+     0.35,
+     1.01,
+     0
+    ]
+   ],
+   "when": {
+    "wares": "nuts"
+   }
+  },
+  {
+   "id": "walnut heap",
+   "type": "lathe",
+   "material": "walnut",
+   "profile": [
+    [
+     0.152,
+     0
+    ],
+    [
+     0.1,
+     0.05
+    ],
+    [
+     0.04,
+     0.078
+    ],
+    [
+     0,
+     0.082
+    ]
+   ],
+   "sides": 12,
+   "caps": false,
+   "smooth": true,
+   "at": [
+    [
+     0.35,
+     1.01,
+     -0.45
+    ],
+    [
+     0.68,
+     1.01,
+     0.45
+    ]
+   ],
+   "when": {
+    "wares": "nuts"
+   }
+  },
+  {
+   "id": "pistachio heap",
+   "type": "lathe",
+   "material": "pistachio",
+   "profile": [
+    [
+     0.152,
+     0
+    ],
+    [
+     0.1,
+     0.05
+    ],
+    [
+     0.04,
+     0.078
+    ],
+    [
+     0,
+     0.082
+    ]
+   ],
+   "sides": 12,
+   "caps": false,
+   "smooth": true,
+   "at": [
+    [
+     0.68,
+     1.01,
+     -0.45
+    ],
+    [
+     0.35,
+     1.01,
+     0.45
+    ]
+   ],
+   "when": {
+    "wares": "nuts"
+   }
+  },
+  {
+   "id": "almonds",
+   "use": "items/food/almond",
+   "at": [
+    [
+     0.35,
+     1.088,
+     -0.9
+    ],
+    [
+     0.68,
+     1.088,
+     0,
+     60
+    ]
+   ],
+   "when": {
+    "wares": "nuts"
+   }
+  },
+  {
+   "id": "hazelnuts",
+   "use": "items/food/hazelnut",
+   "at": [
+    [
+     0.68,
+     1.088,
+     -0.9
+    ],
+    [
+     0.35,
+     1.088,
+     0,
+     60
+    ]
+   ],
+   "when": {
+    "wares": "nuts"
+   }
+  },
+  {
+   "id": "walnuts",
+   "use": "items/food/walnut",
+   "at": [
+    [
+     0.35,
+     1.088,
+     -0.45
+    ],
+    [
+     0.68,
+     1.088,
+     0.45,
+     80
+    ],
+    [
+     0.42,
+     0.95,
+     0.8
+    ],
+    [
+     0.62,
+     0.95,
+     0.86,
+     140
+    ],
+    [
+     0.45,
+     0.95,
+     1.02,
+     300
+    ]
+   ],
+   "when": {
+    "wares": "nuts"
    }
   }
  ],

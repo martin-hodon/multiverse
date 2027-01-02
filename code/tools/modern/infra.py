@@ -1188,6 +1188,77 @@ def petrol_station():
 
 
 # ==================================================================================================================
+# ---- THE AIR'S MASTS (2027-01-01) -----------------------------------------------------------------------------------
+def turn(r, a, y=0.0):
+    """the point at r and a degrees round the y axis, at height y"""
+    return [r * math.cos(math.radians(a)), y, r * math.sin(math.radians(a))]
+
+
+def cell_tower():
+    # A MOBILE TELEPHONE MAST, 32 m: a three-legged lattice, the triangular head with its three sectors of panel antennas
+    # and their radio units, two microwave drums lower down, the ladder and the cable run up the face at -z, the
+    # cabinets on their slab in a fenced yard
+    H = 32.0
+    half = lambda y: 1.9 - 1.4 * min(1, y / 27.0)   # (a leg's distance from the axis)
+    levels = [0.3, 3.6, 6.8, 9.8, 12.6, 15.2, 17.6, 19.8, 21.8, 23.6, 25.4, 27.0, 28.8, 30.6, H]
+    leg = lambda i, y: turn(half(y), 90 + 120 * i, y)
+    parts = [box("slab", "concrete", [7.0, 0.14, 7.0], [0, 0.07, 0]), rod("footings", "concrete", 0.45, [0, 0, 0], [0, 0.34, 0], 12, at=[[x, 0, z] for x, _, z in (leg(i, 0.0) for i in range(3))])]
+    for k, (a, b) in enumerate(zip(levels, levels[1:])):   # (the legs, a girth at each level, a diagonal a face, turned panel by panel)
+        for i in range(3):
+            parts += [rod(f"leg{k}{i}", "steel", 0.06, leg(i, a), leg(i, b), 6), rod(f"girth{k}{i}", "steel", 0.026, leg(i, b), leg(i + 1, b), 4), rod(f"brace{k}{i}", "steel", 0.026, leg(i + k % 2, a), leg(i + 1 - k % 2, b), 4)]
+    for i in range(3):   # (the three sectors: two booms out at two heights, the cross tube, three panels on their pipes, a radio unit behind each)
+        a = 30 + 120 * i; c, s = turn(1, a)[0], turn(1, a)[2]; yaw = 90 - a
+        P = lambda out, y, along=0.0: [c * out - s * along, y, s * out + c * along]
+        for j, y in enumerate((28.9, 30.5)):
+            parts += [rod(f"boom{i}{j}{k}", "steel", 0.035, P(0.2, y, 0.3 * k), P(1.5, y, 0.9 * k), 6) for k in (-1, 1)] + [rod(f"cross{i}{j}", "steel", 0.04, P(1.5, y, -1.6), P(1.5, y, 1.6), 8)]
+        for j, (al, w, h, y) in enumerate(((-1.45, 0.32, 2.3, 29.85), (0.0, 0.5, 0.95, 30.3), (1.45, 0.32, 2.3, 29.85))):
+            parts += [rod(f"pipe{i}{j}", "steel", 0.032, P(1.57, 28.3, al), P(1.57, 31.2, al), 8), box(f"panel{i}{j}", "panel", [w, h, 0.13], [*P(1.7, y, al), yaw, 3, 0]), box(f"radio{i}{j}", "grey", [0.3, 0.42, 0.16], [*P(1.45, 29.5, al), yaw, 0, 0])]
+    for i, (y, a) in enumerate(((23.0, 20), (20.4, 200))):   # (the microwave links to the next masts)
+        r = half(y) + 0.3
+        parts += [rod(f"drumPipe{i}", "steel", 0.04, turn(r, a, y - 0.5), turn(r, a, y + 0.5), 8), rod(f"drumArm{i}", "steel", 0.035, turn(0.25, a, y), turn(r, a, y), 6), rod(f"drum{i}", "panel", 0.45, turn(r + 0.03, a, y), turn(r + 0.38, a, y), 24), rod(f"drumFace{i}", "grey", 0.41, turn(r + 0.37, a, y), turn(r + 0.4, a, y), 24)]
+        parts += [rod(f"drumTie{i}{k}", "steel", 0.03, leg(k, y), [0, y, 0], 5) for k in range(3)]
+    r = lambda y: half(y) * 0.5 + 0.06
+    parts += [*[rod(f"ladder{k}", "steel", 0.02, [x, 0.14, -r(0.14)], [x, 27.0, -r(27.0)], 4) for k, x in enumerate((-0.2, 0.2))], rod("rungs", "steel", 0.012, [-0.2, 0, 0], [0.2, 0, 0], 4, along={"n": 88, "from": [0, 0.5, -r(0.5)], "to": [0, 26.8, -r(26.8)]}), rod("cables", "black", 0.07, [0.34, 1.25, -r(1.25)], [0.3, 28.0, -r(28.0)], 4), box("cableTray", "steel", [0.25, 0.06, 1.9], [0.34, 1.25, -1.9]),
+              rod("spike", "steel", 0.02, [0, H, 0], [0, H + 1.6, 0], 6), box("headPlate", "steel", [0.9, 0.05, 0.75], [0, H + 0.02, 0.05]), rod("beacon", "red", 0.09, [0.28, H, -0.12], [0.28, H + 0.3, -0.12], 10),
+              box("cabinets", "cabinet", [0.8, 1.7, 0.75], [[x, 0.99, -2.6] for x in (-0.75, 0.15, 1.05)]), box("cabinetDoors", "grey", [0.68, 1.45, 0.02], [[x, 1.0, -2.98] for x in (-0.75, 0.15, 1.05)]), box("cabinetTops", "grey", [0.86, 0.07, 0.82], [[x, 1.87, -2.6] for x in (-0.75, 0.15, 1.05)]),
+              rod("fencePosts", "steel", 0.035, [0, 0.1, 0], [0, 2.1, 0], 6, at=[[x, 0, z] for x in (-3.4, -1.7, 0, 1.7, 3.4) for z in (-3.4, 3.4)] + [[x, 0, z] for x in (-3.4, 3.4) for z in (-1.7, 0, 1.7)]), box("fenceX", "mesh", [6.8, 1.85, 0.01], [[0, 1.1, 3.4], [0, 1.1, -3.4]]), box("fenceZ", "mesh", [0.01, 1.85, 6.8], [[3.4, 1.1, 0], [-3.4, 1.1, 0]]), rod("fenceRailX", "steel", 0.02, [-3.4, 2.05, 3.4], [3.4, 2.05, 3.4], 6, mirror="z"), rod("fenceRailZ", "steel", 0.02, [3.4, 2.05, -3.4], [3.4, 2.05, 3.4], 6, mirror="x"), box("warning", "warn", [0.35, 0.35, 0.015], [0.5, 1.5, 3.42])]
+    return item("Cell tower", "infrastructure",
+        "a mobile telephone mast, 32 m: a three-legged steel lattice narrowing upward, at its head three sectors, a third of a turn each, with their panel antennas and the radio units behind them, two microwave drums looking to the next masts, the ladder and the cables up one face, a red lamp on top; the equipment cabinets on the slab in their fenced yard. They rose with the networks of the 1980s and 90s and now stand on every horizon",
+        {"steel": "steel-blue", "concrete": "concrete", "panel": "plastic-white", "grey": "plastic-grey", "black": "plastic-black", "cabinet": {"pick": ["#b9beb8", "#9fa79a"]}, "red": "lamp-red", "warn": "paint-yellow",
+         "mesh": {"pattern": "materials/paint", "palette": ["#8b9296", "#7c8387"], "opacity": 0.25, "side": "double"}}, parts, era="1983-2030")
+
+
+def radio_mast():
+    # A GUYED BROADCASTING MAST, 90 m: one slender three-sided lattice standing on a porcelain insulator, painted in seven
+    # bands of red and white, held by three levels of three stays to concrete anchors; the aerials on top, the hut beside it
+    H, w, y0, n = 90.0, 0.62, 1.6, 35
+    d = (H - y0) / n
+    bays = {"red": [k for k in range(n) if (k // 5) % 2 == 0], "white": [k for k in range(n) if (k // 5) % 2]}
+    parts = [lathe("foundation", "concrete", [[0, 0], [1.3, 0], [1.3, 0.5], [0.5, 0.8], [0, 0.8]], [0, 0, 0], sides=8), lathe("insulator", "porcelain", [[0, 0.8], [0.2, 0.8], [0.24, 0.9], [0.17, 0.95], [0.24, 1.03], [0.17, 1.08], [0.24, 1.16], [0.2, 1.25], [0, 1.25]], [0, 0, 0], sides=16),
+             *[rod(f"toe{i}", "red", 0.05, [0, 1.24, 0], turn(w, 90 + 120 * i, y0), 6) for i in range(3)], *[rod(f"girthFoot{i}", "red", 0.02, turn(w, 90 + 120 * i, y0), turn(w, 210 + 120 * i, y0), 4) for i in range(3)]]
+    for mat, ks in bays.items():
+        for i in range(3):
+            A, B = 90 + 120 * i, 210 + 120 * i
+            at = lambda q: [[0, y0 + d * k, 0] for k in q]
+            parts += [rod(f"{mat}Leg{i}", mat, 0.045, turn(w, A), turn(w, A, d), 6, at=at(ks)), rod(f"{mat}Girth{i}", mat, 0.02, turn(w, A, d), turn(w, B, d), 4, at=at(ks)), rod(f"{mat}BraceA{i}", mat, 0.02, turn(w, A), turn(w, B, d), 4, at=at(ks[::2])), rod(f"{mat}BraceB{i}", mat, 0.02, turn(w, B), turn(w, A, d), 4, at=at(ks[1::2]))]
+    ups = [[0, H + 1.4 + 1.5 * k, 0, 30 + 120 * i, 0, 0] for k in range(4) for i in range(3)]
+    parts += [lathe("headPlate", "red", [[0, 0], [w + 0.08, 0], [w + 0.08, 0.06], [0, 0.06]], [0, H - 0.02, 0], sides=18), rod("aerial", "white", 0.09, [0, H, 0], [0, H + 7.5, 0], 10), rod("dipoleArms", "steel", 0.025, [0, 0, 0], [0.75, 0, 0], 5, at=ups), rod("dipoles", "steel", 0.025, [0.75, -0.5, 0], [0.75, 0.5, 0], 5, at=ups), rod("lampTop", "lamp", 0.11, [0, H + 7.5, 0], [0, H + 7.8, 0], 10)]
+    for i in range(3):   # (the stays, each broken by egg insulators; two anchor blocks a side)
+        a = 90 + 120 * i
+        for j, (y, far) in enumerate(((32.0, 24.0), (60.0, 24.0), (86.0, 44.0))):
+            P, Q = turn(w, a, y), turn(far, a, 0.78)
+            on = lambda t: [P[q] + (Q[q] - P[q]) * t for q in range(3)]
+            parts += [rod(f"stay{i}{j}", "cable", 0.016, P, Q, 4), *[rod(f"egg{i}{j}{k}", "porcelain", 0.09, on(t), on(t + 0.006), 8) for k, t in enumerate((0.05, 0.5, 0.9))]]
+        for j, far in enumerate((24.0, 44.0)):
+            parts += [box(f"anchor{i}{j}", "concrete", [1.5, 0.6, 1.1], [*turn(far + 0.5, a, 0.3), -a, 0, 0]), rod(f"anchorRod{i}{j}", "steel", 0.05, turn(far + 0.4, a, 0.5), turn(far - 0.05, a, 0.8), 8)]
+    lamps = [[*turn(w, 90 + 120 * i, y), -90 - 120 * i, 0, 0] for y in (31.0, 60.9) for i in range(3)]
+    parts += [box("lampArms", "steel", [0.22, 0.03, 0.05], lamps), rod("lamps", "lamp", 0.07, [0.09, 0, 0], [0.09, 0.22, 0], 8, at=lamps),
+              box("hut", "render", [4.2, 2.6, 3.0], [5.2, 1.3, 0]), box("hutRoof", "roof", [4.6, 0.16, 3.4], [5.2, 2.68, 0]), box("hutDoor", "green", [0.95, 2.05, 0.05], [4.4, 1.03, 1.51]), box("hutVent", "grey", [0.7, 0.45, 0.05], [6.2, 2.0, 1.51]), box("feeder", "grey", [2.7, 0.12, 0.12], [1.95, 1.45, 0]), box("feederPosts", "concrete", [0.14, 1.4, 0.14], [[1.9, 0.7, 0], [0.9, 0.9, 0]]), box("feederBox", "grey", [0.4, 0.5, 0.35], [0.6, 1.45, 0])]
+    return item("Radio mast", "infrastructure",
+        "a broadcasting mast for medium wave and FM, 90 m and the aerials over that: one slender three-sided lattice, standing on a porcelain insulator because the whole mast is the aerial, painted red and white in seven bands for the airmen, held upright by three sets of steel stays running out 44 m to their anchor blocks, red lamps by night, the transmitter's hut beside it. Masts like it carried the first public broadcasts of the 1920s; the tallest ever, near Warsaw, was 646 m",
+        {"red": "paint-red", "white": "paint-white", "steel": "steel-blue", "cable": "gunmetal", "porcelain": "#8a4a2e", "concrete": "concrete", "render": {"pick": ["#d9d2c0", "#b4553d"]}, "roof": "#50565a", "green": "paint-green", "grey": "plastic-grey", "lamp": "lamp-red"}, parts, era="1922-2030")
+
+
 def write_all():
     for name, f in [("road-straight", road_straight), ("road-curve", road_curve),
                     ("road-t-junction", lambda: junction(("+x", "-x", "+z"), "t", "Road, T-junction")),
@@ -1199,7 +1270,7 @@ def write_all():
                     ("platform", platform), ("train-shed", train_shed), ("footbridge", footbridge), ("station-hall", station_hall), ("railway-station", railway_station),
                     ("bus-shelter", bus_shelter), ("bus-station", bus_station),
                     ("runway", runway), ("runway-end", runway_end), ("taxiway", taxiway), ("control-tower", control_tower), ("jet-bridge", jet_bridge),
-                    ("terminal", terminal), ("hangar", hangar), ("silo", silo), ("petrol-station", petrol_station)]:
+                    ("terminal", terminal), ("hangar", hangar), ("silo", silo), ("petrol-station", petrol_station), ("cell-tower", cell_tower), ("radio-mast", radio_mast)]:
         write(I + name, f(), "infra")
 
 

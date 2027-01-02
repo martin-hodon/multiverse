@@ -1,0 +1,104 @@
+{
+ "kind":"parts",
+ "facet":false,
+ "flags":{"fly":{"alt":[0.4,1.8],"speed":[0.6,1.9],"hz":1.8}},
+ "colors":{
+"body":"#c0c8c8",
+"back":"#53646e",
+"pale":"#eef0ec",
+"comb":"#d8dcd8",
+"combD":"#26303e",
+"fin":"#5c6668",
+"tail":"#4a545a",
+"gill":"#5a6468",
+"dark":"#14181c"
+},
+ "_about":"THE ROOSTERFISH, Nematistius pectoralis (2027-01-01, code/tools/creaturegen/rework/living5/fishes.py): the pez gallo of the Pacific shore from Mexico to Peru, 1.1 m: a silver racer with two dark bands curving down the flank, whose first back fin is SEVEN LONG PLUMES, banded blue-black and white, raised like a cock's comb when it charges a shoal of sardines through the surf.",
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[0.55,0,0],"c":[0.242,0,0],"b":[-0.066,0,0],"r1":0.11815,"r2":0.09452},"pos":[0,0,0],"color":"@body"},
+{
+"color":"@body",
+"each":"id parent shape size pos anim",
+"rows":[
+["mid","body","tube",{"a":[0,0,0],"c":[-0.077,0,0],"b":[-0.154,0,0],"r1":0.09452,"r2":0.05907},[-0.066,0,0],{"axis":"y","deg":3,"speed":1.8,"phase":0}],
+["stock","mid","",{"a":[0,0,0],"c":[-0.066,0,0],"b":[-0.132,0,0],"r1":0.05907,"r2":0.03544},[-0.154,0,0],{"axis":"y","deg":9,"speed":1.8,"phase":-0.9}],
+["tail","stock","tri",{"a":[0,0,0],"b":[-0.198,0.11815,0],"c":[-0.198,-0.11815,0],"r":0.01181},[-0.132,0,0],{"axis":"y","deg":15,"speed":1.8,"phase":-1.8}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.00748,"tris":[3600,1200]},
+"shade":{"back":"@back","belly":"@pale","k":0.055,"at":0.044,"mode":"mix","tol":0.3},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"each":"id bone",
+"columns":{
+"c":{"packed":"f`Z%~O##noa%dk%##&w6##%g*#&x%##&@##%#(D##&c%##%2#&^%##&W%##%#,&o'##%n%##","row":3,"per":100000,"back":1},
+"r":{"packed":"fi%QPfi%^z,}n'[_%hp-vf%Z]%YEkc%_D##g8h/##vA^3##Z2_,##k4o*##h9X.##~3c,##b3Q/##o6m0##z+w(##e2S-ae'R5b0xm(e%c(","row":3,"per":100000,"back":1},
+"k":{"packed":"e3zX%n<T&hOo8]0q.u,w,].Y/~-^-=3","row":1,"per":100000,"back":3,"flat":1}
+},
+"rows":[["trunk0"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+","mid"],["+",""],["+",""],["+","stock"],["+",""],["+","tail"]]
+},
+{
+"mirror":true,
+"each":"id type pts|4|100000|0 color k kc op",
+"rows":[["mouth","horn","u}Z%UK##j8y~(~|%h`(U)ja(UKp6d3","@dark"],["gill","tube","uhCVq,xg)p2`m&tT*sp%f&j7`i*k*##p_%Uu(Wj%e&","@gill",0.0011,0.0055,"paint"]]
+},
+{
+"type":"horn",
+"each":"id pts|4|100000|0 color",
+"rows":[
+["comb0","ur9U]/##z>yT%ze+##y(~e&f|(##`+o]'Vw&##o2","@comb"],
+["+","ut7mb/##z>~|%z_1##y(~c(uh-##`+~x)fe)##o2","@combD"],
+["+","uv5sf/##z>Uw&z[4##y(~a*fu/##`+`g,Vs*##o2","@comb"],
+["+","ux3di/##z>o]'z]3##y(~`+[R/##`+~t-k_*##o2","@combD"],
+["+","uz1mj/##z>o]'zv0##y(~`+pV-##`+~t-pZ)##o2","@comb"],
+["+","u|/Zj/##z>`m&zc-##y(~x)zf*##`+~v+[q'##o2","@combD"],
+["+","u~-~g/##z>ei%zg)##y(~d'Qe'##`+`k(Q}%##o2","@comb"]
+]
+},
+{
+"type":"membrane",
+"r":0.00121,
+"pat":"finrays",
+"each":"id pts|3|100000|1 tris bones skin nrm color frame mirror",
+"rows":[
+["dorsal","[m+uz/##oW,ZY.##e<kr%##e<`c&##e<[c&##jz%k4##jz%e4##yT%q.##yT%o.##Vv'r:##Vv'p:##[0[F##",[2,3,4,1,2,4,1,4,5,8,9,10,1,5,6,0,1,6,11,0,6,7,8,10,11,6,7,7,10,11],["body","mid","stock"],[0,0,0,0,0,0,1,1,2,2,2,2],{"packed":"#&fP#e%","row":3,"per":1000,"back":0},"@fin",{"o":[-0.1045,0.08021,0],"u":[0.87187,0.48973,0],"v":[-0.48973,0.87187,0],"r":0.18925}],
+["anal","tX&ZT/##Vb%ve-##oHhn%##Z0rd&##Z0pd&##Ub%k5##Ub%k5##f<h9##f<h9##an%>##an%<##[0vC##",[2,3,4,1,2,4,1,4,5,8,9,10,1,5,6,7,8,10,0,1,6,11,0,6,11,6,7,7,10,11],["body","mid","stock"],[0,0,0,0,1,1,1,1,2,2,2,2],{"packed":"#&eP#e%","row":3,"per":1000,"back":0},"",{"o":[-0.154,-0.07716,0],"u":[0.78543,-0.61895,0],"v":[-0.61895,-0.78543,0],"r":0.13655}],
+["pectoral","eR>zU'eq*]c?nj&}y){a%Y=jH{y%o>u/{y%k>q/}U)i|%V^&yU)i|%R^&a'V(V;Z'X(T;`|%fCtB",[9,0,1,9,1,2,8,9,2,7,8,2,7,2,3,6,7,3,6,3,4,4,5,6],["body"],[0,0,0,0,0,0,0,0,0,0],{"packed":"Y`>v}S&|e8#X%","row":3,"per":100000,"back":0},"",{"o":[0.24772,-0.03598,0.06784],"u":[-0.87003,-0.32731,0.36867],"v":[-0.4148,0.08186,-0.90622],"r":0.17385},true],
+["pelvic","Qk7d|/`r&yn8Wl.i`&yT%^b%q5Z0RIQ/Z0RIQ/f~&t`&~Af~&t`&xA`n%gu%X;",[7,0,1,7,1,2,6,7,2,6,2,3,5,6,3,3,4,5],["body"],[0,0,0,0,0,0,0,0],{"packed":"yEWR@lqU&#L","row":3,"per":100000,"back":0},"",{"o":[0.1815,-0.1232,0.02806],"u":[-0.69021,-0.69533,0.20029],"v":[-0.72356,0.66029,-0.20116],"r":0.09961},true],
+["caudal","jpEvn&##uhC}c%##tX&}[%#&}S%#&ST%##Vb%jz%##Vb%jz%##an%ax&##an%_x&##[0[0##[0[0##tX&#&tX&#&[0Z0##[0Z0##an%`x&##an%bx&##Vb%kz%##Vb%kz%#&RT%#&|S%##tX&|[%##",[5,6,7,14,15,16,4,5,7,4,7,8,3,4,8,3,8,9,3,9,10,2,3,10,14,16,17,13,14,17,13,17,18,12,13,18,11,12,18,11,18,19,1,2,10,1,10,11,1,11,19,1,19,20,0,1,20,0,20,21],["tail"],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"#&fP#t&","row":3,"per":1000,"back":0},"@tail",{"o":[-0.341,0,0],"u":[-0.73925,0.67343,0],"v":[-0.67343,-0.73925,0],"r":0.27156}]
+]
+},
+{
+"type":"tube",
+"k":0.0011,
+"kc":0.0066,
+"color":"@combD",
+"op":"paint",
+"mirror":true,
+"each":"id pts|4|10000|0",
+"rows":[
+["stripe0","p]'zT%p2c)yT%e<j8##yT%ZF|&##`n%t-a*##`n%u-Z0##jd%u-q0##"],
+["+","p_%uY%p2c)ZFj7p2##yT%o2P##`n%y(s.##jd%`+p1##"],
+["+","ka([Fp2c)j7t-u-##j7t-y)##"]
+]
+}
+],
+"eyes":{
+"at":[0.451,0.0198,0.04551],
+"from":[0.44,0.0176,0],
+"r":0.0165,
+"color":"#0a0a08",
+"iris":"#c8b860",
+"pupil":"round",
+"lid":"@body",
+"sink":0.35,
+"bone":"body"
+}
+},
+ "name":"roosterfish"
+}

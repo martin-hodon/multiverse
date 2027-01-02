@@ -1,0 +1,163 @@
+{
+ "kind": "item",
+ "name": "Yogurt",
+ "category": "food/dairy",
+ "era": "-5000-2030",
+ "region": "the steppes, the Balkans, the Near East, India",
+ "_about": "a shallow earthen bowl of set yogurt, its skin dented by a wooden spoon: the milk of ewes, goats and buffaloes that keeps, the Turks' yoghurt and India's dahi",
+ "params": {
+  "s": [
+   0.9,
+   1.1
+  ]
+ },
+ "materials": {
+  "clay": {
+   "pick": [
+    "terracotta",
+    "stoneware",
+    "#7a4a32"
+   ]
+  },
+  "milk": "#f4efe2",
+  "wood": "oak"
+ },
+ "parts": [
+  {
+   "id": "bowl",
+   "type": "lathe",
+   "material": "clay",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     "s * 0.045",
+     0
+    ],
+    [
+     "s * 0.05",
+     "s * 0.005"
+    ],
+    [
+     "s * 0.085",
+     "s * 0.045"
+    ],
+    [
+     "s * 0.092",
+     "s * 0.07"
+    ],
+    [
+     "s * 0.0865",
+     "s * 0.07"
+    ],
+    [
+     "s * 0.079",
+     "s * 0.045"
+    ],
+    [
+     "s * 0.046",
+     "s * 0.01"
+    ],
+    [
+     0,
+     "s * 0.008"
+    ]
+   ],
+   "sides": 20,
+   "curve": 1,
+   "smooth": true
+  },
+  {
+   "id": "milk",
+   "type": "lathe",
+   "material": "milk",
+   "profile": [
+    [
+     "s * 0.0845",
+     "s * 0.06"
+    ],
+    [
+     "s * 0.05",
+     "s * 0.0615"
+    ],
+    [
+     "s * 0.02",
+     "s * 0.059"
+    ],
+    [
+     0,
+     "s * 0.0575"
+    ]
+   ],
+   "sides": 18,
+   "curve": 2,
+   "smooth": true,
+   "caps": false
+  },
+  {
+   "id": "spoonHandle",
+   "type": "sweep",
+   "material": "wood",
+   "path": [
+    [
+     "s * 0.02",
+     "s * 0.066",
+     "s * 0.01"
+    ],
+    [
+     "s * 0.07",
+     "s * 0.078",
+     "s * 0.02"
+    ],
+    [
+     "s * 0.15",
+     "s * 0.095",
+     "s * 0.035"
+    ]
+   ],
+   "radii": [
+    "s * 0.005",
+    "s * 0.0045",
+    "s * 0.0055"
+   ],
+   "sides": 6,
+   "seg": 2
+  },
+  {
+   "id": "spoonBowl",
+   "type": "sphere",
+   "material": "wood",
+   "r": "s * 0.02",
+   "sides": 10,
+   "at": [
+    "s * 0.008",
+    "s * 0.0625",
+    "s * 0.008"
+   ],
+   "stretch": [
+    1.25,
+    0.4,
+    1
+   ]
+  }
+ ],
+ "hold": {
+  "grip": [
+   0,
+   "s * 0.05",
+   0
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "face": [
+   1,
+   0,
+   0
+  ]
+ }
+}

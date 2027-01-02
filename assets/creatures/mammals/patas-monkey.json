@@ -1,0 +1,158 @@
+{
+ "name":"patas-monkey",
+ "kind":"mammal",
+ "headForm":false,
+ "headTurn":26,
+ "graze":0.35,
+ "shy":12,
+ "print":"paw",
+ "rear":[-0.1375,0.603704,0.0,0.15,0.09375,0.0875],
+ "front":[0.1,0.633796,0.0,0.15,0.1,0.0875],
+ "neck":[0.2125,0.675,0.0,0.2875,0.7125,0.0,0.05625,0.05],
+ "head":[0.325,0.7375,0.0,0.05625],
+ "muzzle":[0.35,0.71875,0.0,0.40625,0.70625,0.0,0.0325,0.025],
+ "nose":[0.4125,0.71625,0.0,0.0075],
+ "eyes":[0.375,0.75,0.01625,0.00625],
+ "legs":{
+"front":[0.15,0.6125,0.0725,0.289236],
+"hind":[-0.1875,0.575,0.06875,0.271071],
+"radii":[0.03375,0.025,0.01875],
+"foot":[0.0375,0.02125,0.02125],
+"kneeF":-1,
+"kneeH":1,
+"bend":[1.02,1.07],
+"toe":0.025
+},
+ "tail":{"path":{"packed":"ej>[ha%Zh.QV/ov2uX*ZS4tX*~U/ov2Z|(`i6","row":2,"per":100000,"back":0},"r1":0.01625,"r2":0.01,"sway":8,"speed":0.5},
+ "gaits":{"walk":{"offsets":[4.7124,1.5708,0,3.1416]}},
+ "c":{
+"body":"#b2592c",
+"belly":"#f2ead8",
+"white":"#f2ead8",
+"brow":"#1a1614",
+"face":"#8a7a70",
+"nostril":"#080606",
+"ear":"#4a3a34",
+"earIn":"#6a5850",
+"hand":"#e0d6c4",
+"tail":"#b06236",
+"tip":"#dcc8a4",
+"eye":"#6a4424",
+"lid":"#2a2624",
+"leg":"#f0e8d8",
+"foot":"#e0d6c4",
+"black":"#1a1614"
+},
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.00825,"tris":[7000,2300],"focus":{"head":5,"footFL":3,"footFR":3,"footHL":3,"footHR":3}},
+"shape":[
+{
+"type":"ell",
+"each":"bone id k color pat rot kc hair mirror op",
+"columns":{
+"r":{"packed":"ax1Qp.kr+~e*tr)aMQk)fU&ys%u?`T(`x%ey-[:jk&[|(zY(kp)Ug&eU&eZ'`Eo4##ePoq'j[%y}%k[%ol&yJyJU/","row":3,"per":100000,"back":0},
+"c":{"packed":"zd{%a[R2##[cU%_qL##ZmR*^~W3#&yd{%##zs`-u^m&##~ey-ga(##uww'~y/##a}^.{U_&##ys`-uTQ%##oRIt^m&pRIZ|(oRIuX*","row":3,"per":1000000,"back":2}
+},
+"rows":[
+["body","chest",0.0375,"@body","agouti",[0,0,6]],
+["","shoulder",0.03125,"",""],
+["","loin",0.0375,"",""],
+["","belly",0.03125,"@belly",null,null,0.025],
+["","throatW",0.01125,"",null,null,0.025,null,null,"paint"],
+["","rump",0.0375,"@body","agouti",[0,0,-10]],
+["neck","neck",0.03125,"",""],
+["head","cranium",0.025,"",""],
+["","crown",0.02,"","",[0,0,-10],0.0125],
+["","whisk",0.015,"@white",null,[0,-25,-10],0.01,0.8,true],
+["","whiskTip",0.01,"",null,[0,-35,0],0.0075,0.8,true]
+]
+},
+{
+"bone":"head",
+"color":"@face",
+"each":"id type k kc c= r a b ra rb rot",
+"columns":{"c":{"packed":"VvGfZn%##Vg&tw&##V/[m%##[m%og%##V/Zm%##yT'o4##","row":3,"per":100000,"back":0}},
+"rows":[
+["face","ell",0.015,0.0075,0,[0.03,0.0375,0.03375]],
+["brow","cone",0.0075,0.005,null,null,[0.37875,0.76375,0.02],[0.37875,0.76375,-0.02],0.009375,0.009375],
+["muzzle","ell",0.01375,0.0075,0,[0.0325,0.025,0.025]],
+["snoutTop","",0.01,0.00625,0,[0.02375,0.0125,0.0175],null,null,null,null,[0,0,-20]],
+["snout","sphere",0.0075,0.00375,0,0.015],
+["lip","ell",0.00625,0.00375,0,[0.015,0.0075,0.01625]],
+["jaw","",0.01,0.00625,0,[0.03125,0.01625,0.02375]]
+]
+},
+{
+"each":"bone id type color k mirror c r kc pat bones thin blend pts|4|1000000|0 bands op hair root|3|1000000|0 edge|3|1000000|1 thick slope face cup inner innerRim fair rot",
+"rows":[
+["head","mouth","ell","@nostril",0.001,null,[0.41,0.705,0.0],[0.0125,0.00225,0.015],0.00125,null,null,null,null,null,null,"paint"],
+["","chinW","","@white",0.01,null,[0.375,0.6875,0.0],[0.02,0.01,0.02],0.0075,null,null,null,null,null,null,null,0.6],
+["","ear","fin","@ear",null,true,null,null,null,null,null,null,null,null,null,null,null,"z}q*fyy4QfPp{)jf;##","f~p*pq}4QfP~Zr*Zm{4yiIu?og%Zr&V/yJyJp4`E`EV/`EZ:k)o4t?k)t?t?V/j)t?##o4Z:V/##t?#&t?##k)t?##V/Z:##V/`Ek)V/yJp4o4Zr&",0.00125,0.3,[0.7135,0.0,0.7007],0.45,"@earIn",0.003625,{"r":0.004,"sink":3}],
+["legFLu","arm","sweep","@body",0.0225,true,null,null,null,"agouti",["legFLu","legFLl","footFL"],0,1.15,"fe['uht1a_]%u|E[r&j]k'pq'o{)##Rq['##`Y)k[%`wa%##Vb%z}%y^W&##`_*ur%rpx%##tS)e`(sri%##U/",[[0.3,1,"@white"]]],
+["legHLu","thigh","","",0.02625,true,null,null,null,"",["legHLu","legHLl","footHL"],0,1.15,"`YV(tor/ucT%uSG##W|p%##fo+##x]w%##Zc-##uU}%##jz+k)tS`%##z}%V/pfT&##eo+V/uVv%##jp)V].eoW%##U/",[[0.42,1,"@white"]]],
+["body","delt","ell","",0.0225,true,[0.15,0.6125,0.06825],[0.0435,0.060662,0.029219],null,""],
+["footFL","palm","","@hand",0.0075,true,[0.164125,-0.000375,0.06075],[0.03,0.0135,0.02325],0.0045,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,[0.0,0.0,0.0]]
+]
+},
+{
+"type":"cone",
+"bone":"footFL",
+"ra":0.005375,
+"rb":0.005,
+"k":0.00225,
+"color":"@hand",
+"mirror":true,
+"kc":0.0015,
+"each":"id",
+"columns":{
+"a":{"packed":"Vqy'~o*umLUqy'Qp*eo?#.ol0pl&eZY%","row":3,"per":1000000,"back":1},
+"b":{"packed":"[^d(oW,u^I~`_(pW,eU:Z|(#&Z|(#&yY2p4eyj%","row":3,"per":1000000,"back":1}
+},
+"rows":[["fing0"],["+"],["+"],["+"],["thumb"]]
+},
+{
+"mirror":true,
+"type":"ell",
+"bone":"footHL",
+"rot":[0.0,0.0,0.0],
+"each":"id k color c r kc",
+"rows":[
+["sole",0.0075,"@hand",[-0.14625,-0.007125,0.052],[0.04875,0.01275,0.0225],0.0045],
+["heel",0.009,"@body",[-0.18,0.00345,0.049],[0.0225,0.0225,0.0195],0.0075]
+]
+},
+{
+"type":"cone",
+"bone":"footHL",
+"ra":0.005375,
+"rb":0.005,
+"k":0.00225,
+"color":"@hand",
+"mirror":true,
+"kc":0.0015,
+"each":"id",
+"columns":{
+"a":{"packed":"~`i&ol0urMQai&pl0thA#.~~7QV%`}c%","row":3,"per":1000000,"back":1},
+"b":{"packed":"yd{%`T2fZOzTx%aT2e~Bk)#&j)#&`Y3p4oRr%","row":3,"per":1000000,"back":1}
+},
+"rows":[["toe0"],["+"],["+"],["+"],["hallux"]]
+},
+{
+"each":"id type color k kc bone c r pat op hair mirror a b ra rb bones pts|4|1000000|1 thin bands rot",
+"rows":[
+["tailRoot","cone","@body",0.01,0.00625,"tail",null,null,"agouti",null,null,null,[-0.2375,0.6,0.0],[-0.2625,0.61625,0.0],0.025,0.0175],
+["tail","sweep","@tail",0.00625,0.0015,null,null,null,"",null,null,null,null,null,null,null,["tail","tail1","tail2","tail3"],"eez)[|e1##fe3Vgc)j[{0##jp3zJy}%#&u?y}%##k)zJy}%##j)aEeU&#&aE`x%#&aEy}%#&aEeU&##k)zJ`x%##j)V/`x%#&j)og%#&U/og%#(Zm%##k)U/og%##j)j)og%#&U/Zm%#(og%#&U/og%##k)V/Ub%##j)u?eP#&u?j[%#&u?yJ#&u?j[%#&[:eP##k)aE~U%##j)[:eP#&aE~U%#&p4`x%#(tw&##k)p4Zr&##j)##Zr&#&k)Zr&#&V/tw&#&k)Zr&##k)V/Zr&##j)##Zr&#&",3,[[0.82,1.0,"@tip"]]],
+["browB","ell","@black",null,0.005,"head",[0.375,0.77875,0.0],[0.02,0.00875,0.0425],null,"paint"],
+["moustache","","@white",0.005,null,"",[0.4025,0.711875,0.015],[0.01375,0.0075,0.015],null,null,1.0,true,null,null,null,null,null,null,null,null,[0,-35,0]],
+["whisk2","","",0.0125,null,"",[0.34,0.73125,0.0375],[0.025,0.0375,0.015],null,null,1.0,true],
+["underW","","",null,0.025,null,[0.0,0.575,0.0],[0.2,0.04375,0.0875],null,"paint"]
+]
+}
+],
+"eyes":{"at":[0.3825,0.75125,0.015625],"from":[0.3375,0.75125,0.00875],"r":0.0075,"iris":"@eye","pupil":"round","lid":"@lid","sink":0.7,"socket":1.2}
+},
+ "upright":{"deg":52,"fold":0.3},
+ "coats":[{"name":"male"},{"name":"female, paler","scale":0.76,"body":"#b87a4e","tail":"#b88660"}],
+ "_about":"THE PATAS MONKEY, Erythrocebus patas (2027-01-01, code/tools/creaturegen/rework/living6/primates.py): the HUSSAR, the fastest of all monkeys, 55 km an hour over the dry savanna from Senegal to Ethiopia; 75 cm in the body, from the guenon's sculpt on LONG GREYHOUND'S LIMBS -- brick red above, white below and on legs and arms, a white moustache under a dark brow. The one male of a band plays the decoy and runs the wrong way while the females lie flat in the grass. In the paintings of Egypt and of Akrotiri on Thera: trade brought it north. Coats: male, female."
+}

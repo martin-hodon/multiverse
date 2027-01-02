@@ -20,8 +20,11 @@ export const filesUnder = (dir, ext) => fs.readdirSync(path.join(ROOT, dir), { r
 export const TEMP = path.join(ROOT, "temp");   // (scratch: on the disk, not in /tmp, which is the machine's memory)
 fs.mkdirSync(TEMP, { recursive: true });
 const V = (f) => pathToFileURL(path.join(ROOT, "code/vendor", f)).href;
+// (three's wgslFn, listened to where a check asks: wgslcheck.mjs sets globalThis.__onWgsl before it loads the modules)
+const TSL = "data:text/javascript," + encodeURIComponent(`export * from "${V("vendor_tsl.js")}"; import { wgslFn as made } from "${V("vendor_tsl.js")}";
+export const wgslFn = (code, includes) => { const f = made(code, includes); globalThis.__onWgsl?.(code, includes, f); return f; };`);
 const MAP = {
-  "three": V("vendor_three.js"), "three/webgpu": V("vendor_three.js"), "three/tsl": V("vendor_tsl.js"),
+  "three": V("vendor_three.js"), "three/webgpu": V("vendor_three.js"), "three/tsl": TSL,
   "three/addons/utils/BufferGeometryUtils.js": "data:text/javascript,export const mergeGeometries = () => null, mergeVertices = (g) => g;",
   "three/addons/controls/OrbitControls.js": "data:text/javascript,export class OrbitControls {}",
   "https://unpkg.com/fflate@0.8.2/esm/browser.js": "data:text/javascript,export const unzlibSync = () => null, unzipSync = () => ({}), strFromU8 = () => '';",

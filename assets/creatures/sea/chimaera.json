@@ -1,0 +1,90 @@
+{
+ "kind":"parts",
+ "facet":false,
+ "flags":{"fly":{"alt":[0.4,1.8],"speed":[0.2,0.6],"hz":0.8}},
+ "colors":{
+"body":"#a89a88",
+"back":"#6e5a48",
+"pale":"#e2dcd0",
+"fin":"#5c4c40",
+"tail":"#4e4238",
+"spine":"#d8ccb4",
+"line":"#54463a",
+"gill":"#3a3028",
+"dark":"#2a221c"
+},
+ "_about":"THE CHIMAERA, rabbit fish or ghost shark, Chimaera monstrosa (2027-01-01, code/tools/creaturegen/rework/living5/fishes.py): cousin of the sharks, 1 m long, of the dark water from 300 m down off Europe. A blunt rabbit's HEAD with plates for teeth, huge GREEN EYES that shine in the lamp, a skin without scales, silver-brown with seams like stitches; broad WINGS of fins on which it rows itself along, a tall venomous SPINE before the back fin, and the body running out to a THREAD like a rat's tail. Its line parted from the sharks' nearly four hundred million years ago.",
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[0.5,0,0],"c":[0.24,0,0],"b":[-0.02,0,0],"r1":0.054,"r2":0.0432},"pos":[0,0,0],"color":"@body"},
+{
+"color":"@body",
+"each":"id parent shape size pos anim",
+"rows":[
+["mid","body","tube",{"a":[0,0,0],"c":[-0.08,0,0],"b":[-0.16,0,0],"r1":0.0432,"r2":0.027},[-0.02,0,0],{"axis":"y","deg":3,"speed":0.8,"phase":0}],
+["stock","mid","",{"a":[0,0,0],"c":[-0.07,0,0],"b":[-0.14,0,0],"r1":0.027,"r2":0.0162},[-0.16,0,0],{"axis":"y","deg":9,"speed":0.8,"phase":-0.9}],
+["tail","stock","tri",{"a":[0,0,0],"b":[-0.18,0.054,0],"c":[-0.18,-0.054,0],"r":0.0054},[-0.14,0,0],{"axis":"y","deg":15,"speed":0.8,"phase":-1.8}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.0062,"tris":[3600,1200]},
+"shade":{"back":"@back","belly":"@pale","k":0.04,"at":0.03,"mode":"mix","tol":0.3},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"each":"id bone",
+"columns":{
+"c":{"packed":"[cU%og%##zwZ%`T'#&YY%##&^3##%S-#&^'#&c&##&])##%l(#&Z%#&.#&>##&+##%1#&:#&{%##&8##%O#&%##","row":3,"per":100000,"back":1},
+"r":{
+"packed":"a}&pg%a}&r~(}h'~(R}+hh'an&##iB^9##p9{2##r=}(##k6c(##V*6##V*2##%,##r(P##[&L##t&^&##^&y%##Y(~&##<e%##y)S(_v(i%JiR%:s&",
+"row":3,
+"per":100000,
+"back":1
+},
+"k":{"packed":"a;dT%se%d+[)t%h%,&(42H@T%:c%4Q%","row":1,"per":100000,"back":1,"flat":1}
+},
+"rows":[
+["trunk0"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+","mid"],
+["+",""],
+["+",""],
+["+","stock"],
+["+",""],
+["+","tail"],
+["+",""],
+["+",""],
+["+",""]
+]
+},
+{
+"each":"id type color pts|3|100000|1 r tris bones skin nrm pat frame mirror k kc op c",
+"rows":[
+["dorsal","membrane","@fin","fZ;nt,##eZ;me)#&Qa'##Z:no&##Z:lo&##j)vs&##j)ts&##j)r8##j)r8##[:|N##[:zN##V/uA##",0.0011,[3,4,5,2,3,5,2,5,6,1,2,6,1,6,7,1,7,8,0,1,8,11,0,8,11,8,9,9,10,11],["body"],[0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"#&fP#e%","row":3,"per":1000,"back":0},"finrays",{"o":[0.1925,0.08178,0],"u":[0.16685,0.98598,0],"v":[-0.98598,0.16685,0],"r":0.16482}],
+["spine","horn","@spine",[[0.245,0.09,0,0.006],[0.25,0.17,0,0.0045],[0.235,0.265,0,0]]],
+["dorsal2","membrane","@fin","uw0mS+##~`1[g*##Z:b>##~Z&YO##~Z&[O##U/}%##U/S&#&X,#&X,##Q[&g0##Q[&i0##aEmG##",0.0011,[1,2,3,1,3,4,8,9,10,7,8,10,1,4,5,6,7,10,5,6,10,1,5,10,10,11,0,0,1,10],["body","mid","stock"],[0,0,0,0,0,1,1,1,2,2,2,2],{"packed":"#&fP#e%","row":3,"per":1000,"back":0},"finrays",{"o":[-0.07,0.04267,0],"u":[0.9898,0.14247,0],"v":[-0.14247,0.9898,0],"r":0.20206}],
+["tailTop","","@tail","eo?u^%##V{>YC##`El>##og%RH##og%|G##fPt9##fPr9##k[%ZC##",0.0011,[1,2,3,1,3,4,1,4,5,1,5,6,0,1,6,0,6,7],["stock","tail"],[0,0,0,1,1,1,1,1],{"packed":"#&fP#L","row":3,"per":1000,"back":0},"",{"o":[-0.365,0.00668,0],"u":[-0.99725,-0.07412,0],"v":[0.07412,-0.99725,0],"r":0.08523}],
+["tailLow","","","oq;dT&##[r:Wk%##eP`;##y}%~L##y}%RM##ur%q-##ur%q-##k[%b?##",0.0011,[1,2,3,1,3,4,4,5,6,1,4,6,0,1,6,0,6,7],["stock","tail"],[0,0,0,0,1,1,1,1],{"packed":"#&eP#L","row":3,"per":1000,"back":0},"",{"o":[-0.345,-0.01123,0],"u":[-0.99568,0.09284,0],"v":[0.09284,0.99568,0],"r":0.10546}],
+["pectoral","","@fin","~q;Rx(db(ef<_](el&dEu>yt%ig%i6ZY%ig%g6TY%hPYX%mg'hPWX%qg'jg%h6UY%lg%j6WY%i[%H2m[%H.V:a0hHV:]0fHePz1QL",0.0011,[4,5,6,4,6,7,4,7,8,3,4,8,3,8,9,3,9,10,2,3,10,2,10,11,1,2,11,13,0,1,1,11,12,1,12,13],["body"],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"oh%XwT&XvB#q%","row":3,"per":100000,"back":0},"",{"o":[0.21003,-0.04897,0.04245],"u":[-0.5624,-0.26604,0.7829],"v":[-0.82673,0.16349,-0.53833],"r":0.22671},true],
+["pelvic","","","q}&_X)~y%Wr'|h(kT%fEdAdH{.e/[3{.e/W3fPjPd[%dPnPh[%bPp)]-^Pj)X-aP}8V=",0.0011,[9,0,1,9,1,2,4,5,6,3,4,6,3,6,7,2,3,7,2,7,8,2,8,9],["body"],[0,0,0,0,0,0,0,0,0,0],{"packed":"Xq&|~r%pia%#X%","row":3,"per":100000,"back":0},"",{"o":[0.01501,-0.05219,0.01835],"u":[-0.68802,-0.45956,0.56163],"v":[-0.72518,0.40633,-0.55589],"r":0.07994},true],
+["mouth","horn","@dark",[[0.504,-0.034,0,0.0042],[0.475,-0.05,0.03061,0.00315],[0.455,-0.056,0.02752,0]],null,null,null,null,null,null,null,true],
+["sense","tube","@line",[[0.45,0.04,0.06,0.003],[0.38,0.01,0.07,0.003],[0.3,0.03,0.068,0.003],[0.1,0.02,0.05,0.003],[-0.1,0.006,0.03,0.003],[-0.3,0,0.012,0.003]],null,null,null,null,null,null,null,true,0.001,0.003,"paint"],
+["sense2","","",[[0.47,-0.01,0.05,0.003],[0.42,-0.035,0.064,0.003],[0.36,-0.03,0.069,0.003],[0.31,0,0.068,0.003]],null,null,null,null,null,null,null,true,0.001,0.003,""],
+["gill","ell","@dark",null,[0.006,0.04,0.03],null,null,null,null,null,null,true,0.001,0.004,"",[0.275,-0.03,0.06]]
+]
+}
+],
+"eyes":{"at":[0.4,0.035,0.05289],"from":[0.39,0.033,0],"r":0.024,"color":"#0a0a08","iris":"#3ad0a0","pupil":"round","lid":"@body","sink":0.35,"bone":"body"}
+},
+ "name":"chimaera"
+}

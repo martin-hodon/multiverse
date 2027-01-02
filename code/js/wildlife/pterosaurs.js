@@ -40,7 +40,8 @@ export const PTERO = {
   glide: 6,             // m/s: the centre's pace moving to the next anchor (the transition's length by the distance)
   anchors: 3,           // centres each one keeps
   spread: 260,          // m: its anchors within this of its first
-  kinds: ["pteranodon", "quetzalcoatlus", "rhamphorhynchus"],   // (one kind a world, by its seed)
+  kinds: ["pteranodon", "quetzalcoatlus", "rhamphorhynchus",   // (one kind a world, by its seed; below the rows of the three models and the pterodactylus)
+          "nyctosaurus", "tapejara", "tupuxuara", "anhanguera", "dsungaripterus", "pterodaustro", "dimorphodon", "scaphognathus", "jeholopterus", "sordes"],
   apart: 70,            // m: between different pteranodons' first centres
   clear: 26,            // m over the ground (trees and roofs are not in groundH)
   skim: 1.4,            // m over the water: the floor where there is water

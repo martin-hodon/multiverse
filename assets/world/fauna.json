@@ -1,5 +1,5 @@
 {
- "_about": "THE ANIMALS OF A WORLD (fauna.js faunaCast; index.html CAST), by its period's REGION. Until 2026-11-25 every world had every species -- 130 of them, a sculpted body each, ~840 MB of skinned geometry and a third of the game's memory; a Maya town had kangaroos, giant pandas and penguins. Now a world has its region's FARM animals, all of them; a share of its WILD ones (`cap.wild`, picked by the town's seed, so two towns of a period differ); a few of its MYTH beasts (`cap.myth`); and a few of DEEP time (`cap.deep`: dinosaurs and the other prehistoric beasts, which every multiverse keeps a corner for -- the monster fence). A period names its region and may change the caps or add species of its own (`periods`). An animal only the catalogue has (assets/creatures, not species.js SPECIES) is built when a world casts it (2026-11-30: the otter, the jackal, the macaque, the puma...). `country`: whose herds graze its open land past the home square -- kept ones near the towns, wild ones farther off (country/herds.js; the first two of the kept, one of the wild by the seed). The climate's own extras (the fennec, the herps) and a sea world's puffins stay as index.html places them. ?fauna=all: every species, as before; ?species=a,b: just those. (2026-11-30: the goat, the donkey and the water buffalo, long in the catalogue, now farm animals where they were kept -- the buffalo in India, China and the Islamic near east; the llama waits for an Andean period.) `deepTrees`: the trees of the deep-time beasts, one of them among a world's wild trees.",
+ "_about": "THE ANIMALS OF A WORLD (fauna.js faunaCast; index.html CAST), by its period's REGION. Until 2026-11-25 every world had every species -- 130 of them, a sculpted body each, ~840 MB of skinned geometry and a third of the game's memory; a Maya town had kangaroos, giant pandas and penguins. Now a world has its region's FARM animals, all of them; a share of its WILD ones (`cap.wild`, picked by the town's seed, so two towns of a period differ); a few of its MYTH beasts (`cap.myth`); and a few of DEEP time (`cap.deep`: dinosaurs and the other prehistoric beasts, which every multiverse keeps a corner for -- the monster fence). A period names its region and may change the caps or add species of its own (`periods`). An animal only the catalogue has (assets/creatures, not species.js SPECIES) is built when a world casts it (2026-11-30: the otter, the jackal, the macaque, the puma...). `country`: what lives out on its land past the home square, and how many of it go together (country/herds.js) -- `kept` near the towns, `open` on the open land, in the `woods`, by the water (`shore`), in the `sky` by day and by `night`; of each, as many kinds as `countryKinds` says, those of this world's own cast first. The climate's own extras (the fennec, the herps) and a sea world's puffins stay as index.html places them. ?fauna=all: every species, as before; ?species=a,b: just those. (2026-11-30: the goat, the donkey and the water buffalo, long in the catalogue, now farm animals where they were kept -- the buffalo in India, China and the Islamic near east; the llama waits for an Andean period.) `deepTrees`: the trees of the deep-time beasts, one of them among a world's wild trees.",
  "cap": {
   "wild": 16,
   "myth": 2,
@@ -82,12 +82,231 @@
   "ambulocetus",
   "velociraptor",
   "archaeopteryx",
-  "deinosuchus"
+  "deinosuchus", "edmontosaurus", "lystrosaurus", "patagotitan",
+  "gorgonopsid", "compsognathus", "microraptor", "titanoboa", "tiktaalik", "arthropleura", "eohippus", "palaeoloxodon",
+  "Castoroides",
+  "Palaeocastor",
+  "Palaeopropithecus",
+  "megaladapis",
+  "torosaurus",
+  "pentaceratops",
+  "kosmoceratops",
+  "utahceratops",
+  "zuniceratops",
+  "pachyrhinosaurus",
+  "einiosaurus",
+  "achelousaurus",
+  "nasutoceratops",
+  "albertaceratops",
+  "medusaceratops",
+  "leptoceratops",
+  "ceratosaurus",
+  "megalosaurus",
+  "torvosaurus",
+  "yangchuanosaurus",
+  "acrocanthosaurus",
+  "concavenator",
+  "carcharodontosaurus",
+  "abelisaurus",
+  "majungasaurus",
+  "tarbosaurus",
+  "daspletosaurus",
+  "albertosaurus",
+  "gorgosaurus",
+  "alioramus",
+  "yutyrannus",
+  "cryolophosaurus",
+  "monolophosaurus",
+  "guanlong",
+  "herrerasaurus",
+  "staurikosaurus",
+  "eoraptor",
+  "marasuchus",
+  "suchomimus",
+  "irritator",
+  "utahraptor",
+  "dromaeosaurus",
+  "troodon",
+  "sinornithosaurus",
+  "borealopelta",
+  "nodosaurus",
+  "edmontonia",
+  "sauropelta",
+  "gastonia",
+  "polacanthus",
+  "euoplocephalus",
+  "zuul",
+  "pinacosaurus",
+  "saichania",
+  "tarchia",
+  "minmi",
+  "scelidosaurus",
+  "huayangosaurus",
+  "tuojiangosaurus",
+  "miragaia",
+  "dacentrurus",
+  "hesperosaurus",
+  "wuerhosaurus",
+  "maiasaura",
+  "saurolophus",
+  "gryposaurus",
+  "shantungosaurus",
+  "lambeosaurus",
+  "hypacrosaurus",
+  "olorotitan",
+  "tsintaosaurus",
+  "camptosaurus",
+  "tenontosaurus",
+  "stegoceras",
+  "hypsilophodon",
+  "dryosaurus",
+  "thescelosaurus",
+  "lesothosaurus",
+  "pisanosaurus",
+  "scutellosaurus",
+  "giraffatitan",
+  "camarasaurus",
+  "barosaurus",
+  "supersaurus",
+  "dreadnoughtus",
+  "alamosaurus",
+  "omeisaurus",
+  "dicraeosaurus",
+  "brachytrachelopan",
+  "saltasaurus",
+  "shunosaurus",
+  "massospondylus",
+  "lufengosaurus",
+  "thecodontosaurus",
+  "anchisaurus",
+  "oviraptor",
+  "gigantoraptor",
+  "anzu",
+  "caudipteryx",
+  "mononykus",
+  "deinocheirus",
+  "sarcosuchus",
+  "saurosuchus",
+  "prestosuchus",
+  "ornithosuchus",
+  "baurusuchus",
+  "notosuchus",
+  "simosuchus",
+  "lotosaurus",
+  "poposaurus",
+  "shuvosaurus",
+  "hylonomus",
+  "captorhinus",
+  "araeoscelis",
+  "kuehneosaurus",
+  "weigeltisaurus",
+  "mesosaurus",
+  "embolotherium",
+  "amphicyon",
+  "epicyon",
+  "borophagus",
+  "dinocrocuta",
+  "mesonyx",
+  "sinonyx",
+  "homotherium",
+  "barbourofelis",
+  "metailurus",
+  "megalonyx",
+  "scelidotherium",
+  "pampatherium",
+  "gastornis",
+  "dromornis",
+  "genyornis",
+  "bathornis",
+  "adzebill",
+  "cnemiornis",
+  "Mesohippus",
+  "Merychippus",
+  "Hipparion",
+  "Hippidion",
+  "Gomphotherium",
+  "Stegodon",
+  "Anancus",
+  "Phiomia",
+  "Barytherium",
+  "Toxodon",
+  "Pyrotherium",
+  "Astrapotherium",
+  "Homalodotherium",
+  "Hegetotherium",
+  "Thoatherium",
+  "Anisodon",
+  "Metamynodon",
+  "Hyracodon",
+  "Stephanorhinus",
+  "Menoceras",
+  "Trigonias",
+  "Pelorovis",
+  "Eucladoceros",
+  "Palaeotragus",
+  "Sivatherium",
+  "Barylambda",
+  "Coryphodon",
+  "Pantolambda",
+  "Periptychus",
+  "palaeotherium",
+  "moeritherium",
+  "moropus",
+  "samotherium",
+  "Argentavis",
+  "Ichthyornis",
+  "Longipteryx",
+  "hesperornis",
+  "Odontochelys",
+  "Proganochelys",
+  "Henodus",
+  "phytosaur",
+  "rhynchosaur",
+  "Placodus",
+  "scutosaurus",
+  "nothosaurus",
+  "tanystropheus",
+  "ichthyostega",
+  "acanthostega",
+  "pederpes",
+  "diplocaulus",
+  "Pakicetus",
+  "Indohyus",
+  "Deinogalerix",
+  "Purgatorius",
+  "Plesiadapis",
+  "Morganucodon",
+  "Megazostrodon",
+  "Castorocauda",
+  "Ptilodus",
+  "Borhyaena",
+  "Lycopsis",
+  "Didelphodon",
+  "Moschops",
+  "Anteosaurus",
+  "Titanophoneus",
+  "Placerias",
+  "Kannemeyeria",
+  "Diictodon",
+  "Dicynodon",
+  "Cynognathus",
+  "Thrinaxodon",
+  "Diadectes",
+  "Ophiacodon",
+  "Sphenacodon",
+  "Eryops"
  ],
+ "countryKinds": {"kept": 3, "open": 6, "woods": 6, "shore": 4, "sky": 3, "night": 1},
  "regions": {
   "europe": {
    "_about": "temperate Europe: the medieval, industrial and modern towns",
-   "country": {"kept": ["sheep", "cow", "horse"], "wild": ["deer"]},
+   "country": {
+    "kept": {"sheep": 7, "cow": 6, "horse": 4},
+    "open": {"deer": 6, "fallow-deer": 6, "roe-deer": 3, "bison": 5, "hare": 3, "rabbit": 5, "fox": 1, "pheasant": 3, "partridge": 5, "crow": 5, "hedgehog": 2},
+    "woods": {"deer": 4, "boar": 5, "roe-deer": 2, "wolf": 4, "bear": 1, "fox": 2, "badger": 2, "squirrel": 2, "marten": 1, "capercaillie": 2, "jay": 3},
+    "shore": {"heron": 2, "otter": 2, "beaver": 2, "duck": 5, "goose": 5, "stork": 2, "swan": 2, "toad": 3},
+    "sky": {"buzzard": 2, "eagle": 1, "stork": 4, "crow": 7, "jackdaw": 7, "starling": 9},
+    "night": {"owl": 1, "bat": 6}},
    "farm": [
     "chicken",
     "rooster",
@@ -168,7 +387,7 @@
     "little-owl",
     "long-eared-owl",
     "mole",
-    "squirrel"
+    "squirrel", "stoat", "marten", "roe-deer", "fallow-deer", "goshawk", "toad", "newt", "curlew", "sandpiper", "nightjar", "wildcat", "merganser", "lemming", "green lizard", "olm"
    ],
    "myth": [
     "dragon",
@@ -184,7 +403,7 @@
     "wolfman",
     "catman",
     "boarman",
-    "ramman"
+    "ramman", "kelpie", "selkie", "vodnik", "leshy", "domovoi", "kobold", "goblin", "gnome", "leprechaun", "pixie", "cert", "krampus", "cockatrice", "basilisk", "tarasque", "carcolh", "balaur", "salamander", "sylph", "undine", "golem", "green-knight"
    ],
    "song": [
     "blackbird",
@@ -223,7 +442,9 @@
     "wagtail",
     "wallcreeper",
     "woodcock",
-    "wren"
+    "wren",
+    "shearwater",
+    "pied flycatcher"
    ],
    "small": [
     "ladybird",
@@ -261,7 +482,10 @@
     "white-admiral",
     "fritillary",
     "swallowtail",
-    "apollo"
+    "apollo", "woodlouse", "millipede",
+    "weevil",
+    "water-strider",
+    "katydid", "emperor-moth", "cinnabar-moth", "nine-spotted-moth", "sycamore-moth", "spurge-hawkmoth", "rove-beetle", "soldier-beetle", "checkered-beetle", "bombardier-beetle", "bee beetle", "sawfly", "ichneumon", "cuckoo-wasp", "thread-waisted-wasp", "mason bee", "stonefly", "alderfly", "snakefly", "caddisfly", "scorpionfly", "leafhopper", "silverfish", "bristletail", "groundhopper", "jumping-spider", "crab-spider", "cellar-spider", "processionary-caterpillars"
    ],
    "water": {
     "fresh": [
@@ -275,7 +499,7 @@
      "eel",
      "catfish",
      "huchen",
-     "sturgeon"
+     "sturgeon", "salmon", "triops", "sea lamprey"
     ],
     "sea": [
      "cod",
@@ -289,24 +513,34 @@
      "jellyfish",
      "sturgeon",
      "dolphin",
-     "shark"
+     "shark", "salmon", "tuna", "comb-jelly", "mako", "haddock", "hake", "pollock", "john-dory", "pipefish", "chimaera", "deep-sea-anglerfish", "tripod-fish", "sabertooth-fish"
     ],
     "bed": [
      "lobster",
      "starfish",
      "sea-urchin",
      "sea-anemone",
-     "hermit-crab"
+     "hermit-crab", "mussel", "oyster", "scallop", "shrimp",
+     "limpet",
+     "barnacles",
+     "sea-cucumber", "stalked-jellyfish", "chiton", "brittle-star", "sole", "halibut", "hagfish", "lancelet", "sea-squirt"
     ],
     "giants": [
      "sperm-whale",
-     "blue-whale"
+     "blue-whale",
+     "right-whale", "giant squid"
     ]
    }
   },
   "north": {
    "_about": "the northern forest and steppe: Old Russia",
-   "country": {"kept": ["cow", "sheep", "horse"], "wild": ["deer", "reindeer"]},
+   "country": {
+    "kept": {"cow": 6, "sheep": 7, "horse": 4},
+    "open": {"reindeer": 7, "muskox": 5, "bison": 5, "deer": 5, "hare": 3, "fox": 1, "lemming": 4, "raven": 3, "black-grouse": 4},
+    "woods": {"moose": 2, "deer": 4, "wolf": 5, "bear": 1, "boar": 4, "wolverine": 1, "lynx": 1, "squirrel": 2, "capercaillie": 2},
+    "shore": {"beaver": 2, "otter": 2, "crane": 4, "goose": 6, "merganser": 4, "curlew": 4},
+    "sky": {"eagle": 1, "goshawk": 1, "raven": 4, "crane": 6, "goose": 7},
+    "night": {"owl": 1, "bat": 5}},
    "farm": [
     "chicken",
     "rooster",
@@ -367,7 +601,8 @@
     "great-auk",
     "hamster",
     "long-eared-owl",
-    "squirrel"
+    "squirrel", "stoat", "marten", "roe-deer", "goshawk", "toad", "curlew", "sandpiper", "lemming", "merganser",
+    "musk deer"
    ],
    "myth": [
     "frost dragon",
@@ -377,7 +612,8 @@
     "bearman",
     "wolfman",
     "demon",
-    "smilodonman"
+    "smilodonman", "troll",
+    "sleipnir", "fenrir", "garmr", "grendel", "leshy", "domovoi", "kobold", "gnome"
    ],
    "song": [
     "bullfinch",
@@ -401,7 +637,10 @@
     "thrush",
     "tit",
     "wagtail",
-    "woodcock"
+    "woodcock",
+    "shearwater",
+    "great skua",
+    "pine grosbeak"
    ],
    "small": [
     "ladybird",
@@ -439,7 +678,9 @@
     "white-admiral",
     "fritillary",
     "swallowtail",
-    "apollo"
+    "apollo", "woodlouse",
+    "weevil",
+    "water-strider", "emperor-moth", "cinnabar-moth", "rove-beetle", "soldier-beetle", "bee beetle", "sawfly", "ichneumon", "mason bee", "stonefly", "alderfly", "caddisfly", "scorpionfly", "bristletail", "groundhopper", "crab-spider"
    ],
    "water": {
     "fresh": [
@@ -451,7 +692,7 @@
      "sturgeon",
      "beluga-sturgeon",
      "huchen",
-     "loach"
+     "loach", "salmon"
     ],
     "sea": [
      "cod",
@@ -465,23 +706,32 @@
      "jellyfish",
      "sturgeon",
      "beluga",
-     "steller-sea-cow"
+     "steller-sea-cow", "salmon", "comb-jelly", "krill", "Greenland shark", "haddock", "pollock", "chimaera"
     ],
     "bed": [
      "lobster",
      "starfish",
      "sea-urchin",
      "sea-anemone",
-     "hermit-crab"
+     "hermit-crab", "mussel", "shrimp",
+     "limpet",
+     "barnacles", "sea-spider", "stalked-jellyfish", "brittle-star", "king-crab", "halibut", "hagfish", "sea-squirt"
     ],
     "giants": [
-     "sperm-whale"
+     "sperm-whale",
+     "right-whale", "giant squid", "jormungandr"
     ]
    }
   },
   "mediterranean": {
    "_about": "the Mediterranean: Greece, Rome, Byzantium",
-   "country": {"kept": ["sheep", "goat", "cow"], "wild": ["deer"]},
+   "country": {
+    "kept": {"sheep": 7, "goat": 6, "cow": 5},
+    "open": {"fallow-deer": 6, "mouflon": 6, "deer": 5, "ibex": 5, "hare": 3, "rabbit": 5, "fox": 1, "jackal": 2, "partridge": 5, "hoopoe": 2, "turtle": 2},
+    "woods": {"boar": 5, "roe-deer": 2, "deer": 3, "wolf": 4, "bear": 1, "badger": 2, "marten": 1, "wildcat": 1, "jay": 3},
+    "shore": {"flamingo": 9, "heron": 2, "pelican": 4, "stork": 3, "otter": 2, "turtle": 3},
+    "sky": {"eagle": 1, "vulture": 3, "falcon": 1, "stork": 5, "swallow": 7},
+    "night": {"owl": 1, "bat": 6}},
    "farm": [
     "chicken",
     "rooster",
@@ -547,7 +797,7 @@
     "bearded-vulture",
     "fire salamander",
     "falcon",
-    "skink"
+    "skink", "marten", "roe-deer", "fallow-deer", "toad", "nightjar", "mouflon", "wildcat", "green lizard", "pin-tailed sandgrouse"
    ],
    "myth": [
     "pegasus",
@@ -558,7 +808,9 @@
     "hydra",
     "sphinx",
     "manticore",
-    "drider"
+    "drider", "phoenix", "harpy", "cyclops",
+    "chimera",
+    "satyr", "orthrus", "golden-hind", "stymphalian-bird", "medusa", "siren", "typhon", "echidna", "geryon", "hecatoncheir", "graeae", "basilisk"
    ],
    "song": [
     "blackbird",
@@ -581,7 +833,9 @@
     "swift",
     "tern",
     "wallcreeper",
-    "wren"
+    "wren",
+    "shearwater",
+    "pied flycatcher"
    ],
    "small": [
     "mantis",
@@ -600,7 +854,10 @@
     "stag-beetle",
     "hornet",
     "butterfly",
-    "cabbage-white"
+    "cabbage-white", "woodlouse", "millipede",
+    "weevil",
+    "water-strider",
+    "katydid", "emperor-moth", "nine-spotted-moth", "spurge-hawkmoth", "oleander-hawkmoth", "rove-beetle", "blister-beetle", "checkered-beetle", "darkling-beetle", "bombardier-beetle", "cuckoo-wasp", "mammoth-wasp", "thread-waisted-wasp", "carpenter bee", "mason bee", "harvester ant", "snakefly", "antlion", "assassin-bug", "silverfish", "bristletail", "black-widow", "jumping-spider", "cellar-spider", "processionary-caterpillars"
    ],
    "water": {
     "fresh": [
@@ -631,23 +888,36 @@
      "jellyfish",
      "shark",
      "dolphin",
-     "man-o-war"
+     "man-o-war", "tuna",
+     "marlin",
+     "sardine",
+     "beaked whale", "comb-jelly", "mako", "john-dory", "pipefish", "electric-ray", "lizardfish", "lancetfish", "deep-sea-anglerfish", "tripod-fish", "sabertooth-fish"
     ],
     "bed": [
      "lobster",
      "starfish",
      "sea-urchin",
      "sea-anemone",
-     "hermit-crab"
+     "hermit-crab", "mussel", "oyster", "scallop", "shrimp",
+     "spiny-lobster",
+     "limpet",
+     "abalone",
+     "sea-cucumber", "sponge", "sea-fan", "sea-slug", "bristle-worm", "brittle-star", "tube anemone", "sole", "sea-squirt", "lancelet"
     ],
     "giants": [
-     "sperm-whale"
+     "sperm-whale", "cetus", "leviathan"
     ]
    }
   },
   "nile": {
    "_about": "the Nile: Egypt (no hens yet -- they came late; the geese of the paintings are ducks here)",
-   "country": {"kept": ["goat", "ox", "donkey"], "wild": ["oryx"]},
+   "country": {
+    "kept": {"goat": 6, "ox": 4, "donkey": 3},
+    "open": {"oryx": 7, "addax": 6, "giraffe": 3, "ostrich": 4, "elephant": 4, "lion": 4, "warthog": 3, "roan antelope": 5, "hyena": 3, "jackal": 2, "hare": 2, "fennec": 2, "guineafowl": 6, "Egyptian goose": 5},
+    "woods": {"baboon": 7, "leopard": 1, "warthog": 3, "reedbuck": 3, "patas-monkey": 5, "civet": 1, "hoopoe": 2},
+    "shore": {"hippo": 4, "crocodile": 3, "flamingo": 10, "ibis": 6, "pelican": 5, "heron": 2, "crowned crane": 4, "spoonbill": 4, "monitor": 1},
+    "sky": {"vulture": 4, "eagle": 1, "falcon": 1, "ibis": 6, "stork": 5},
+    "night": {"owl": 1, "bat": 6}},
    "farm": [
     "dog",
     "cat",
@@ -717,12 +987,22 @@
     "warthog",
     "agama",
     "falcon",
-    "skink"
+    "skink",
+    "darter",
+    "civet",
+    "Egyptian goose",
+    "puff adder",
+    "spiny mouse",
+    "patas-monkey",
+    "reedbuck",
+    "roan antelope",
+    "pin-tailed sandgrouse",
+    "black heron"
    ],
    "myth": [
     "sphinx",
     "griffin",
-    "catman"
+    "catman", "phoenix", "bennu", "ammit", "taweret", "apophis"
    ],
    "song": [
     "dove",
@@ -736,7 +1016,8 @@
     "harrier",
     "osprey",
     "oriole",
-    "coot"
+    "coot",
+    "pied kingfisher"
    ],
    "small": [
     "mantis",
@@ -752,14 +1033,17 @@
     "hawkmoth",
     "oil-beetle",
     "nireus",
-    "blue-tiger"
+    "blue-tiger",
+    "weevil", "oleander-hawkmoth", "darkling-beetle", "harvester ant", "antlion", "camel-spider"
    ],
    "water": {
     "fresh": [
      "carp",
      "catfish",
      "eel",
-     "perch"
+     "perch",
+     "tilapia",
+     "cichlid"
     ],
     "sea": [
      "anchovy",
@@ -775,14 +1059,16 @@
      "jellyfish",
      "shark",
      "dolphin",
-     "man-o-war"
+     "man-o-war", "dugong"
     ],
     "bed": [
      "lobster",
      "starfish",
      "sea-urchin",
      "sea-anemone",
-     "hermit-crab"
+     "hermit-crab",
+     "sea-cucumber",
+     "cowrie"
     ],
     "giants": [
      "sperm-whale",
@@ -792,7 +1078,13 @@
   },
   "neareast": {
    "_about": "the Near East: the Islamic Golden Age, the Ottomans (no pigs in the yards)",
-   "country": {"kept": ["goat", "camel", "sheep"], "wild": ["oryx"]},
+   "country": {
+    "kept": {"goat": 6, "camel": 4, "sheep": 7},
+    "open": {"oryx": 7, "saiga": 9, "ibex": 5, "ostrich": 4, "lion": 4, "hyena": 2, "cheetah": 2, "fox": 1, "hare": 2, "jackal": 2, "bustard": 3, "partridge": 5, "hyrax": 4},
+    "woods": {"boar": 5, "fallow-deer": 5, "leopard": 1, "wolf": 4, "bear": 1, "porcupine": 1, "hoopoe": 2, "peacock": 3},
+    "shore": {"flamingo": 9, "pelican": 4, "heron": 2, "stork": 4, "turtle": 3, "monitor": 1},
+    "sky": {"vulture": 4, "eagle": 1, "falcon": 1, "raven": 4, "stork": 5},
+    "night": {"owl": 1, "bat": 6}},
    "farm": [
     "chicken",
     "rooster",
@@ -864,7 +1156,11 @@
     "falcon",
     "agama",
     "bearded-vulture",
-    "skink"
+    "skink", "fallow-deer",
+    "darter",
+    "mouflon",
+    "spiny mouse",
+    "pin-tailed sandgrouse"
    ],
    "myth": [
     "manticore",
@@ -872,7 +1168,7 @@
     "demon",
     "angel",
     "dragon",
-    "sphinx"
+    "sphinx", "phoenix", "roc", "almiraj", "tiamat"
    ],
    "song": [
     "swallow",
@@ -891,7 +1187,8 @@
     "tern",
     "starling",
     "goldfinch",
-    "nightingale"
+    "nightingale",
+    "pied kingfisher"
    ],
    "small": [
     "mantis",
@@ -905,7 +1202,8 @@
     "fritillary",
     "damselfly",
     "hawkmoth",
-    "oil-beetle"
+    "oil-beetle",
+    "weevil", "oleander-hawkmoth", "blister-beetle", "darkling-beetle", "cuckoo-wasp", "mammoth-wasp", "carpenter bee", "harvester ant", "antlion", "silverfish", "black-widow", "cellar-spider", "camel-spider", "processionary-caterpillars"
    ],
    "water": {
     "fresh": [
@@ -913,7 +1211,7 @@
      "catfish",
      "trout",
      "barbel",
-     "beluga-sturgeon"
+     "beluga-sturgeon", "triops"
     ],
     "sea": [
      "anchovy",
@@ -933,7 +1231,8 @@
      "clownfish",
      "lionfish",
      "pufferfish",
-     "nautilus"
+     "nautilus", "dugong",
+     "marlin"
     ],
     "bed": [
      "lobster",
@@ -941,17 +1240,26 @@
      "sea-urchin",
      "sea-anemone",
      "hermit-crab",
-     "coral"
+     "coral",
+     "spiny-lobster",
+     "cowrie",
+     "sea-cucumber", "sponge", "sea-fan"
     ],
     "giants": [
      "sperm-whale",
-     "blue-whale"
+     "blue-whale", "leviathan", "zaratan"
     ]
    }
   },
   "india": {
-   "_about": "India (the manticore is Ctesias' beast of India; the hydra stands in for the many-headed naga)",
-   "country": {"kept": ["water buffalo", "cow", "goat"], "wild": ["cervicapra"]},
+   "_about": "India (the manticore is Ctesias' beast of India)",
+   "country": {
+    "kept": {"water buffalo": 5, "cow": 6, "goat": 6},
+    "open": {"cervicapra": 9, "nilgai": 5, "chital": 8, "indian-rhinoceros": 2, "asian-elephant": 5, "jackal": 2, "fox": 1, "hare": 2, "peacock": 4, "monitor": 1},
+    "woods": {"chital": 6, "tiger": 1, "sloth-bear": 1, "barasingha": 5, "asian-elephant": 4, "boar": 5, "gray-langur": 7, "macaque": 6, "muntjac": 2, "leopard": 1, "peacock": 3},
+    "shore": {"gharial": 3, "crocodile": 2, "crane": 4, "flamingo": 8, "pelican": 4, "openbill": 5, "otter": 3, "turtle": 3},
+    "sky": {"vulture": 4, "eagle": 1, "parrot": 8, "falcon": 1, "crane": 5},
+    "night": {"flying-fox": 8, "owl": 1}},
    "farm": [
     "chicken",
     "rooster",
@@ -1029,13 +1337,34 @@
     "slow-loris",
     "gibbon",
     "agama",
-    "falcon"
+    "falcon", "gray-langur", "flying-fox",
+    "chital",
+    "nilgai",
+    "muntjac",
+    "civet",
+    "darter",
+    "dhole",
+    "king cobra",
+    "myna",
+    "giant squirrel",
+    "hoolock",
+    "hog badger",
+    "marbled cat",
+    "Javan rhinoceros",
+    "mouse deer",
+    "musk deer",
+    "barasingha",
+    "Tibetan antelope",
+    "tahr",
+    "takin",
+    "openbill",
+    "green-billed malkoha"
    ],
    "myth": [
-    "hydra",
     "manticore",
     "griffin",
-    "demon"
+    "demon", "garuda",
+    "naga", "airavata", "hamsa"
    ],
    "song": [
     "swallow",
@@ -1053,7 +1382,9 @@
     "gull",
     "tern",
     "starling",
-    "oriole"
+    "oriole",
+    "pied kingfisher",
+    "dollarbird"
    ],
    "small": [
     "mantis",
@@ -1070,14 +1401,17 @@
     "oil-beetle",
     "atlas-moth",
     "blue-tiger",
-    "birdwing"
+    "birdwing",
+    "weevil",
+    "katydid", "crimson-rose", "archduke", "leopard-lacewing", "jezebel", "oleander-hawkmoth", "carpenter bee", "antlion", "leaf-insect", "assassin-bug", "jewel bug", "jumping-spider", "huntsman-spider", "camel-spider", "coconut-crab", "blind snake", "caecilian"
    ],
    "water": {
     "fresh": [
      "carp",
      "catfish",
      "river-dolphin",
-     "loach"
+     "loach",
+     "zebrafish"
     ],
     "sea": [
      "clownfish",
@@ -1095,7 +1429,12 @@
      "dolphin",
      "man-o-war",
      "sunfish",
-     "swordfish"
+     "swordfish", "dugong", "tuna",
+     "marlin",
+     "Irrawaddy dolphin",
+     "tiger shark",
+     "bull shark",
+     "sawfish"
     ],
     "bed": [
      "lobster",
@@ -1103,7 +1442,10 @@
      "sea-urchin",
      "sea-anemone",
      "hermit-crab",
-     "coral"
+     "coral",
+     "spiny-lobster",
+     "cowrie",
+     "sea-cucumber", "giant-clam", "cone-snail", "sea-slug", "mantis-shrimp", "giant isopod", "stonefish", "lancelet"
     ],
     "giants": [
      "sperm-whale",
@@ -1113,7 +1455,13 @@
   },
   "china": {
    "_about": "China",
-   "country": {"kept": ["water buffalo", "horse", "goat"], "wild": ["deer"]},
+   "country": {
+    "kept": {"water buffalo": 5, "horse": 5, "goat": 6},
+    "open": {"Tibetan antelope": 7, "yak": 5, "saiga": 8, "takin": 4, "deer": 5, "hare": 3, "fox": 1, "pheasant": 3, "pika": 4, "crane": 4},
+    "woods": {"deer": 4, "boar": 5, "giantpanda": 2, "redpanda": 2, "tiger": 1, "macaque": 6, "muntjac": 2, "tufted deer": 2, "bear": 1, "golden-pheasant": 3, "tanuki": 2},
+    "shore": {"crane": 4, "heron": 2, "crested ibis": 4, "otter": 2, "duck": 5, "softshell turtle": 2},
+    "sky": {"eagle": 1, "falcon": 1, "crane": 6, "magpie": 4, "swallow": 7},
+    "night": {"owl": 1, "bat": 6}},
    "farm": [
     "chicken",
     "rooster",
@@ -1184,13 +1532,28 @@
     "sun-bear",
     "slow-loris",
     "gibbon",
-    "falcon"
+    "falcon", "goshawk",
+    "muntjac",
+    "civet",
+    "giant-salamander",
+    "tanuki",
+    "dhole",
+    "crested ibis",
+    "crested gibbon",
+    "hog badger",
+    "musk deer",
+    "tufted deer",
+    "Tibetan antelope",
+    "tahr",
+    "takin",
+    "softshell turtle"
    ],
    "myth": [
     "chinese dragon",
     "azure dragon",
     "imperial dragon",
-    "foxman"
+    "foxman",
+    "qilin", "jade-rabbit", "xiangliu"
    ],
    "song": [
     "swallow",
@@ -1209,7 +1572,8 @@
     "tern",
     "starling",
     "oriole",
-    "bunting"
+    "bunting",
+    "dollarbird"
    ],
    "small": [
     "mantis",
@@ -1226,7 +1590,10 @@
     "oil-beetle",
     "atlas-moth",
     "luna-moth",
-    "ladybird"
+    "ladybird", "silk-moth",
+    "weevil",
+    "water-strider",
+    "katydid", "leopard-lacewing", "rhinoceros-beetle", "jewel bug", "huntsman-spider", "cellar-spider"
    ],
    "water": {
     "fresh": [
@@ -1234,7 +1601,8 @@
      "catfish",
      "sturgeon",
      "loach",
-     "river-dolphin"
+     "river-dolphin",
+     "goldfish"
     ],
     "sea": [
      "anchovy",
@@ -1251,7 +1619,9 @@
      "shark",
      "dolphin",
      "man-o-war",
-     "pufferfish"
+     "pufferfish",
+     "moonfish",
+     "lizardfish"
     ],
     "bed": [
      "lobster",
@@ -1259,7 +1629,13 @@
      "sea-urchin",
      "sea-anemone",
      "hermit-crab",
-     "horseshoe-crab"
+     "horseshoe-crab", "oyster", "shrimp",
+     "spiny-lobster",
+     "cowrie",
+     "abalone",
+     "sea-cucumber",
+     "lancelet",
+     "sea-squirt"
     ],
     "giants": [
      "sperm-whale",
@@ -1268,8 +1644,14 @@
    }
   },
   "japan": {
-   "_about": "Japan (few pigs or sheep in Edo; the fox and the cat beasts for the kitsune and the bakeneko)",
-   "country": {"kept": ["ox", "horse"], "wild": ["deer"]},
+   "_about": "Japan (few pigs or sheep in Edo; the cat beast for the bakeneko)",
+   "country": {
+    "kept": {"ox": 4, "horse": 4},
+    "open": {"deer": 7, "hare": 3, "fox": 2, "pheasant": 3, "crow": 5, "tanuki": 2, "crane": 4},
+    "woods": {"deer": 5, "boar": 5, "bear": 1, "macaque": 8, "wolf": 4, "tanuki": 2, "badger": 2, "marten": 1, "jay": 3, "fox": 1},
+    "shore": {"crane": 5, "heron": 2, "crested ibis": 4, "otter": 2, "duck": 5, "swan": 2},
+    "sky": {"eagle": 1, "falcon": 1, "crane": 6, "crow": 7},
+    "night": {"owl": 1, "bat": 6}},
    "farm": [
     "chicken",
     "rooster",
@@ -1314,13 +1696,18 @@
     "flying-squirrel",
     "crossbill",
     "house-mouse",
-    "falcon"
+    "falcon", "marten", "goshawk", "stoat",
+    "tanuki",
+    "giant-salamander",
+    "crested ibis",
+    "softshell turtle"
    ],
    "myth": [
     "ryu",
     "chinese dragon",
-    "foxman",
-    "catman"
+    "catman",
+    "kitsune",
+    "oni", "kappa", "tengu", "nure-onna", "raiju", "yamata-no-orochi"
    ],
    "song": [
     "swallow",
@@ -1339,7 +1726,8 @@
     "tern",
     "starling",
     "woodcock",
-    "thrush"
+    "thrush",
+    "shearwater"
    ],
    "small": [
     "mantis",
@@ -1357,7 +1745,10 @@
     "stag-beetle",
     "firefly",
     "ladybird",
-    "luna-moth"
+    "luna-moth", "silk-moth",
+    "weevil",
+    "water-strider",
+    "katydid", "rhinoceros-beetle", "Japanese beetle", "ichneumon", "caddisfly", "scorpionfly", "jumping-spider", "crab-spider", "cellar-spider"
    ],
    "water": {
     "fresh": [
@@ -1365,7 +1756,8 @@
      "catfish",
      "trout",
      "eel",
-     "loach"
+     "loach",
+     "goldfish", "triops"
     ],
     "sea": [
      "anchovy",
@@ -1383,7 +1775,9 @@
      "dolphin",
      "man-o-war",
      "pufferfish",
-     "cod"
+     "cod", "tuna",
+     "marlin",
+     "beaked whale", "comb-jelly", "blue-ringed octopus", "john-dory", "lizardfish", "pipefish", "deep-sea-anglerfish", "tripod-fish", "sabertooth-fish"
     ],
     "bed": [
      "lobster",
@@ -1391,17 +1785,28 @@
      "sea-urchin",
      "sea-anemone",
      "hermit-crab",
-     "horseshoe-crab"
+     "horseshoe-crab", "oyster", "scallop", "shrimp",
+     "spiny-lobster",
+     "abalone",
+     "sea-cucumber",
+     "limpet", "stalked-jellyfish", "chiton", "sea-slug", "brittle-star", "tube anemone", "king-crab", "mantis-shrimp", "giant isopod", "sea-squirt", "lancelet"
     ],
     "giants": [
      "sperm-whale",
-     "blue-whale"
+     "blue-whale",
+     "gray-whale", "giant squid"
     ]
    }
   },
   "mesoamerica": {
    "_about": "Mesoamerica: the Maya (no horses, cattle, sheep, pigs or hens before 1500 -- the dog, the turkey, the duck; the leopard in its black coat stands in for the jaguar)",
-   "country": {"kept": [], "wild": ["deer", "tapir"]},
+   "country": {
+    "kept": {"turkey": 5, "mutt": 2},
+    "open": {"white-tailed-deer": 6, "coyote": 2, "hare": 3, "peccary": 6, "armadillo": 2, "roadrunner": 2, "turkey": 4},
+    "woods": {"tapir": 2, "brocket": 2, "jaguar": 1, "puma": 1, "peccary": 6, "coati": 5, "anteater": 1, "agouti": 3, "howler-monkey": 4, "great curassow": 3, "spider-monkey": 5, "skunk": 1},
+    "shore": {"capybara": 5, "caiman": 3, "crocodile": 2, "flamingo": 8, "spoonbill": 5, "heron": 2, "snapping-turtle": 2},
+    "sky": {"harpy-eagle": 1, "king-vulture": 3, "macaw": 4, "parrot": 7, "toucan": 4},
+    "night": {"bat": 7, "owl": 1}},
    "farm": [
     "dog",
     "turkey",
@@ -1464,11 +1869,32 @@
     "gila monster",
     "anole",
     "condor",
-    "passenger-pigeon"
+    "passenger-pigeon", "howler-monkey", "peccary",
+    "white-tailed-deer",
+    "agouti",
+    "caiman",
+    "darter",
+    "snapping-turtle",
+    "squirrel monkey",
+    "solenodon",
+    "gopher",
+    "paca",
+    "American badger",
+    "olingo",
+    "jaguarundi",
+    "brocket",
+    "tinamou",
+    "great curassow",
+    "limpkin",
+    "collared trogon",
+    "amazon parrot",
+    "plumed basilisk",
+    "milk snake",
+    "cane toad"
    ],
    "myth": [
     "feathered serpent",
-    "catman"
+    "catman", "alebrije"
    ],
    "song": [
     "blue-jay",
@@ -1480,7 +1906,9 @@
     "tern",
     "frigatebird",
     "osprey",
-    "coot"
+    "coot",
+    "great kiskadee",
+    "red-capped manakin"
    ],
    "small": [
     "mantis",
@@ -1492,13 +1920,19 @@
     "stick-insect",
     "firefly",
     "locust",
-    "luna-moth"
+    "luna-moth",
+    "katydid",
+    "weevil",
+    "leafcutter",
+    "leafcutter with a leaf", "red-postman", "io-moth", "imperial-moth", "ornate-moth", "click-beetle", "bess-beetle", "fungus-beetle", "spider-wasp", "orchid bee", "stingless bee", "army ant", "assassin-bug", "leafhopper", "botfly", "black-widow", "caecilian"
    ],
    "water": {
     "fresh": [
      "catfish",
      "tetra",
-     "manatee"
+     "manatee",
+     "cichlid",
+     "gar"
     ],
     "sea": [
      "clownfish",
@@ -1517,7 +1951,13 @@
      "man-o-war",
      "sunfish",
      "swordfish",
-     "manatee"
+     "manatee", "leatherback-turtle",
+     "marlin",
+     "tiger shark",
+     "bull shark",
+     "roosterfish",
+     "sawfish",
+     "remora"
     ],
     "bed": [
      "lobster",
@@ -1525,17 +1965,26 @@
      "sea-urchin",
      "sea-anemone",
      "hermit-crab",
-     "coral"
+     "coral",
+     "spiny-lobster",
+     "sea-cucumber", "sponge", "sea-fan", "bristle-worm", "tube anemone", "giant isopod"
     ],
     "giants": [
      "sperm-whale",
-     "blue-whale"
+     "blue-whale",
+     "gray-whale"
     ]
    }
   },
   "africa": {
    "_about": "Africa south of the Sahara, with Madagascar (the lemurs, the fossa, the elephant bird)",
-   "country": {"kept": ["cow", "goat"], "wild": ["zebra", "impala"]},
+   "country": {
+    "kept": {"cow": 6, "goat": 6},
+    "open": {"zebra": 8, "impala": 9, "wildebeest": 9, "giraffe": 4, "elephant": 5, "african-buffalo": 7, "lion": 5, "ostrich": 4, "hartebeest": 6, "springbok": 8, "rhinoceros": 2, "cheetah": 2, "warthog": 4, "hyena": 3, "meerkat": 6, "guineafowl": 7, "secretary-bird": 1, "banded-mongoose": 6},
+    "woods": {"okapi": 2, "nyala": 4, "greater-kudu": 4, "elephant": 4, "gorilla": 4, "chimpanzee": 5, "leopard": 1, "mandrill": 6, "duiker": 2, "guenon": 5, "vulturine-guineafowl": 6, "porcupine": 1},
+    "shore": {"hippo": 5, "crocodile": 3, "flamingo": 12, "pelican": 5, "crowned crane": 4, "marabou": 3, "shoebill": 1, "saddle-billed-stork": 2},
+    "sky": {"vulture": 5, "eagle": 1, "bateleur": 1, "lovebird": 8, "marabou": 4},
+    "night": {"bat": 7, "owl": 1}},
    "farm": [
     "chicken",
     "rooster",
@@ -1616,13 +2065,47 @@
     "monitor",
     "scorpion",
     "bat",
-    "frog"
+    "frog", "serval", "hartebeest", "black-rhinoceros",
+    "dik-dik",
+    "duiker",
+    "civet",
+    "darter",
+    "bateleur",
+    "black mamba",
+    "green mamba",
+    "puff adder",
+    "Gaboon viper",
+    "Egyptian goose",
+    "golden mole",
+    "springhare",
+    "cane rat",
+    "tenrec",
+    "indri",
+    "woolly lemur",
+    "sportive lemur",
+    "mouse lemur",
+    "bonobo",
+    "Allen's swamp monkey",
+    "patas-monkey",
+    "hirola",
+    "reedbuck",
+    "nyala",
+    "roan antelope",
+    "crested coua",
+    "white-breasted mesite",
+    "cuckoo-roller",
+    "black heron",
+    "boomslang",
+    "goliath frog",
+    "clawed frog",
+    "pin-tailed sandgrouse",
+    "openbill"
    ],
    "myth": [
     "sphinx",
     "griffin",
     "catman",
-    "manticore"
+    "manticore", "roc"
    ],
    "song": [
     "lovebird",
@@ -1635,7 +2118,7 @@
     "tern",
     "oriole",
     "quail",
-    "wagtail"
+    "wagtail", "weaver", "speckled mousebird", "greater honeyguide", "common waxbill", "pied kingfisher"
    ],
    "small": [
     "mantis",
@@ -1651,14 +2134,17 @@
     "hawkmoth",
     "oil-beetle",
     "nireus",
-    "blue-tiger"
+    "blue-tiger", "millipede",
+    "weevil",
+    "katydid", "gaudy-commodore", "comet-moth", "oleander-hawkmoth", "darkling-beetle", "flower chafer", "thread-waisted-wasp", "carpenter bee", "harvester ant", "antlion", "assassin-bug", "tsetse-fly", "jumping-spider", "huntsman-spider", "camel-spider", "caecilian", "worm lizard"
    ],
    "water": {
     "fresh": [
      "catfish",
      "eel",
      "barbel",
-     "manatee"
+     "manatee",
+     "tilapia", "triops", "lungfish", "cichlid"
     ],
     "sea": [
      "clownfish",
@@ -1676,7 +2162,16 @@
      "dolphin",
      "man-o-war",
      "sunfish",
-     "swordfish"
+     "swordfish", "dugong", "leatherback-turtle",
+     "marlin",
+     "fur seal",
+     "tiger shark",
+     "bull shark",
+     "mako",
+     "coelacanth",
+     "moonfish",
+     "sawfish",
+     "remora"
     ],
     "bed": [
      "lobster",
@@ -1684,17 +2179,27 @@
      "sea-urchin",
      "sea-anemone",
      "hermit-crab",
-     "coral"
+     "coral",
+     "spiny-lobster",
+     "cowrie",
+     "abalone", "cone-snail", "bristle-worm", "mantis-shrimp"
     ],
     "giants": [
      "sperm-whale",
-     "blue-whale"
+     "blue-whale",
+     "right-whale"
     ]
    }
   },
   "seasia": {
    "_about": "South-east Asia: Burma, Siam, Cambodia, Java, the Malay islands and New Guinea",
-   "country": {"kept": ["water buffalo", "goat"], "wild": ["deer"]},
+   "country": {
+    "kept": {"water buffalo": 5, "goat": 6},
+    "open": {"deer": 6, "macaque": 6, "monitor": 1, "peacock": 3, "muntjac": 2, "myna": 5},
+    "woods": {"tapir": 2, "Sumatran rhinoceros": 1, "tiger": 1, "sun-bear": 1, "orangutan": 3, "babirusa": 4, "cassowary": 1, "proboscis-monkey": 6, "mouse deer": 3, "clouded-leopard": 1, "macaque": 6, "binturong": 1, "crowned-pigeon": 3},
+    "shore": {"crocodile": 3, "monitor": 1, "pelican": 4, "heron": 2, "openbill": 5, "turtle": 3},
+    "sky": {"hornbill": 4, "parrot": 7, "eagle": 1, "swallow": 7},
+    "night": {"flying-fox": 9, "owl": 1}},
    "farm": [
     "chicken",
     "rooster",
@@ -1744,12 +2249,42 @@
     "pelican",
     "green iguana",
     "spider",
-    "scorpion"
+    "scorpion",
+    "muntjac",
+    "civet",
+    "darter",
+    "king cobra",
+    "dhole",
+    "myna",
+    "cuscus",
+    "treeshrew",
+    "colugo",
+    "douc",
+    "surili",
+    "hoolock",
+    "crested gibbon",
+    "hog badger",
+    "stink badger",
+    "marbled cat",
+    "linsang",
+    "Sumatran rhinoceros",
+    "Javan rhinoceros",
+    "mouse deer",
+    "saola",
+    "maleo",
+    "green-billed malkoha",
+    "openbill",
+    "tawny frogmouth",
+    "Dracula parrot",
+    "Draco",
+    "softshell turtle",
+    "sea krait"
    ],
    "myth": [
     "hydra",
     "drake",
-    "demon"
+    "demon", "garuda",
+    "naga", "tikbalang", "manananggal", "airavata", "hamsa"
    ],
    "song": [
     "dove",
@@ -1760,7 +2295,10 @@
     "oriole",
     "kingfisher",
     "quail",
-    "starling"
+    "starling",
+    "edible-nest swiftlet",
+    "green broadbill",
+    "dollarbird"
    ],
    "small": [
     "atlas-moth",
@@ -1769,7 +2307,9 @@
     "mantis",
     "cicada",
     "blue-tiger",
-    "firefly"
+    "firefly",
+    "weevil",
+    "katydid", "archduke", "leopard-lacewing", "jezebel", "rhinoceros-beetle", "carpenter bee", "leaf-insect", "leafhopper", "jewel bug", "groundhopper", "jumping-spider", "huntsman-spider", "coconut-crab", "blind snake"
    ],
    "water": {
     "fresh": [
@@ -1777,7 +2317,10 @@
      "catfish",
      "loach",
      "carp",
-     "river-dolphin"
+     "river-dolphin",
+     "Irrawaddy dolphin",
+     "archerfish",
+     "zebrafish"
     ],
     "sea": [
      "clownfish",
@@ -1795,7 +2338,9 @@
      "dolphin",
      "man-o-war",
      "sunfish",
-     "swordfish"
+     "swordfish", "dugong", "leatherback-turtle",
+     "marlin",
+     "Irrawaddy dolphin", "box-jellyfish", "blue-ringed octopus", "tiger shark", "bull shark", "coelacanth", "moonfish", "remora", "pipefish", "sawfish"
     ],
     "bed": [
      "lobster",
@@ -1804,7 +2349,10 @@
      "sea-anemone",
      "hermit-crab",
      "coral",
-     "horseshoe-crab"
+     "horseshoe-crab",
+     "spiny-lobster",
+     "cowrie",
+     "sea-cucumber", "sponge", "sea-fan", "giant-clam", "cone-snail", "sea-slug", "brittle-star", "tube anemone", "mantis-shrimp", "stonefish", "sea-squirt"
     ],
     "giants": [
      "sperm-whale",
@@ -1814,7 +2362,13 @@
   },
   "australia": {
    "_about": "Australia and Tasmania",
-   "country": {"kept": ["sheep", "cow"], "wild": ["kangaroo"]},
+   "country": {
+    "kept": {"sheep": 7, "cow": 6},
+    "open": {"kangaroo": 7, "emu": 4, "camel": 3, "wombat": 2, "rabbit": 5, "bilby": 2, "quokka": 4, "thylacine": 1, "echidna": 1, "cockatoo": 7, "magpie goose": 6},
+    "woods": {"cassowary": 1, "kangaroo": 4, "wombat": 2, "thylacine": 1, "tasmanian-devil": 2, "lyrebird": 2, "quoll": 2, "Australian brush turkey": 3, "echidna": 1},
+    "shore": {"crocodile": 3, "pelican": 5, "magpie goose": 7, "platypus": 2, "snake-necked turtle": 3},
+    "sky": {"eagle": 1, "cockatoo": 8, "budgie": 12, "falcon": 1},
+    "night": {"flying-fox": 9, "owl": 1}},
    "farm": [
     "chicken",
     "rooster",
@@ -1855,7 +2409,21 @@
     "spider",
     "scorpion",
     "camel",
-    "rabbit"
+    "rabbit",
+    "darter",
+    "bearded dragon",
+    "frilled lizard",
+    "bandicoot",
+    "cuscus",
+    "magpie goose",
+    "Australian brush turkey",
+    "tawny frogmouth",
+    "owlet-nightjar",
+    "satin bowerbird",
+    "taipan",
+    "snake-necked turtle",
+    "cane toad",
+    "sea krait"
    ],
    "myth": [
     "drake",
@@ -1872,7 +2440,9 @@
     "gull",
     "tern",
     "osprey",
-    "quail"
+    "quail",
+    "shearwater",
+    "dollarbird"
    ],
    "small": [
     "ulysses",
@@ -1880,13 +2450,13 @@
     "cicada",
     "mantis",
     "stick-insect",
-    "jewel-scarab"
+    "jewel-scarab", "jewel bug", "black-widow", "jumping-spider", "huntsman-spider", "blind snake"
    ],
    "water": {
     "fresh": [
      "eel",
      "catfish",
-     "perch"
+     "perch", "triops", "lungfish", "archerfish"
     ],
     "sea": [
      "clownfish",
@@ -1904,7 +2474,9 @@
      "dolphin",
      "man-o-war",
      "sunfish",
-     "swordfish"
+     "swordfish", "dugong",
+     "marlin",
+     "fur seal", "box-jellyfish", "blue-ringed octopus", "krill", "tiger shark", "bull shark", "mako", "sawfish", "remora", "moonfish", "pipefish"
     ],
     "bed": [
      "lobster",
@@ -1912,17 +2484,28 @@
      "sea-urchin",
      "sea-anemone",
      "hermit-crab",
-     "coral"
+     "coral",
+     "spiny-lobster",
+     "cowrie",
+     "abalone",
+     "sea-cucumber", "sea-spider", "sponge", "sea-fan", "giant-clam", "chiton", "cone-snail", "sea-slug", "brittle-star", "mantis-shrimp", "stonefish", "sea-squirt"
     ],
     "giants": [
      "sperm-whale",
-     "blue-whale"
+     "blue-whale",
+     "right-whale"
     ]
    }
   },
   "northamerica": {
    "_about": "North America",
-   "country": {"kept": ["horse"], "wild": ["bison", "pronghorn"]},
+   "country": {
+    "kept": {"horse": 6, "cow": 6},
+    "open": {"bison": 9, "pronghorn": 8, "coyote": 2, "white-tailed-deer": 5, "horse": 6, "prairie-dog": 7, "hare": 3, "sage-grouse": 5, "turkey": 5, "American badger": 1},
+    "woods": {"white-tailed-deer": 4, "moose": 1, "bear": 1, "wolf": 5, "puma": 1, "raccoon": 3, "skunk": 1, "porcupine": 1, "turkey": 5, "chipmunk": 3, "peccary": 5},
+    "shore": {"beaver": 3, "muskrat": 3, "mink": 1, "crane": 4, "goose": 6, "snapping-turtle": 2, "moose": 1},
+    "sky": {"bald-eagle": 1, "condor": 1, "passenger-pigeon": 12, "goose": 7, "crane": 6},
+    "night": {"owl": 1, "bat": 6}},
    "farm": [
     "dog",
     "horse",
@@ -1971,12 +2554,26 @@
     "frog",
     "bat",
     "owl",
-    "spider"
+    "spider", "stoat", "goshawk", "peccary",
+    "white-tailed-deer",
+    "snapping-turtle",
+    "darter",
+    "merganser",
+    "gopher",
+    "kangaroo rat",
+    "jumping mouse",
+    "mountain beaver",
+    "American badger",
+    "king snake",
+    "milk snake",
+    "horned lizard",
+    "whiptail",
+    "limpkin"
    ],
    "myth": [
     "wolfman",
     "bearman",
-    "dragon"
+    "dragon", "thunderbird", "jackalope"
    ],
    "song": [
     "blue-jay",
@@ -1990,7 +2587,9 @@
     "crow",
     "coot",
     "nuthatch",
-    "wren"
+    "wren",
+    "red-winged blackbird",
+    "pine grosbeak"
    ],
    "small": [
     "monarch",
@@ -2005,7 +2604,10 @@
     "mayfly",
     "swallowtail",
     "hornet",
-    "mantis"
+    "mantis",
+    "katydid",
+    "weevil",
+    "water-strider", "io-moth", "cecropia-moth", "polyphemus-moth", "imperial-moth", "regal-moth", "ornate-moth", "arge-moth", "harnessed-tiger-moth", "click-beetle", "soldier-beetle", "bess-beetle", "darkling-beetle", "bombardier-beetle", "Japanese beetle", "sawfly", "ichneumon", "cuckoo-wasp", "spider-wasp", "thread-waisted-wasp", "carpenter bee", "harvester ant", "stonefly", "alderfly", "snakefly", "caddisfly", "scorpionfly", "antlion", "assassin-bug", "leafhopper", "silverfish", "groundhopper", "black-widow", "jumping-spider", "crab-spider", "cellar-spider", "camel-spider", "worm lizard"
    ],
    "water": {
     "fresh": [
@@ -2014,7 +2616,7 @@
      "perch",
      "catfish",
      "sturgeon",
-     "grayling"
+     "grayling", "salmon", "triops", "paddlefish", "gar", "bowfin", "sea lamprey"
     ],
     "sea": [
      "cod",
@@ -2030,7 +2632,9 @@
      "beluga",
      "swordfish",
      "dolphin",
-     "shark"
+     "shark", "salmon", "tuna", "elephant-seal", "leatherback-turtle",
+     "marlin",
+     "beaked whale", "comb-jelly", "mako", "bull shark", "tiger shark", "pollock", "haddock", "lancetfish", "remora", "deep-sea-anglerfish", "tripod-fish", "sabertooth-fish"
     ],
     "bed": [
      "lobster",
@@ -2038,22 +2642,34 @@
      "sea-urchin",
      "sea-anemone",
      "hermit-crab",
-     "horseshoe-crab"
+     "horseshoe-crab", "mussel", "oyster", "scallop", "shrimp",
+     "abalone",
+     "barnacles",
+     "spiny-lobster",
+     "sea-cucumber", "sponge", "sea-fan", "tube-worms", "stalked-jellyfish", "chiton", "bristle-worm", "brittle-star", "tube anemone", "king-crab", "halibut", "hagfish", "lancelet", "sea-squirt"
     ],
     "giants": [
      "sperm-whale",
-     "blue-whale"
+     "blue-whale",
+     "right-whale",
+     "gray-whale", "giant squid"
     ]
    }
   },
   "southamerica": {
    "_about": "South America: the Andes, the Amazon, the pampas (the llama kept, the guinea pig in the house)",
-   "country": {"kept": ["llama"], "wild": ["capybara", "tapir"]},
+   "country": {
+    "kept": {"llama": 6, "alpaca": 6},
+    "open": {"guanaco": 7, "vicuna": 7, "rhea": 5, "maned-wolf": 1, "mara": 4, "marsh deer": 4, "armadillo": 2, "red-legged seriema": 2, "puma": 1},
+    "woods": {"tapir": 2, "jaguar": 1, "spectacled-bear": 1, "brocket": 2, "pudu": 2, "peccary": 6, "coati": 5, "anteater": 1, "howler-monkey": 4, "capuchin": 5, "agouti": 3, "great curassow": 3},
+    "shore": {"capybara": 7, "caiman": 4, "flamingo": 10, "anaconda": 1, "horned screamer": 2, "heron": 2},
+    "sky": {"condor": 2, "macaw": 5, "parrot": 8, "king-vulture": 3},
+    "night": {"bat": 7, "owl": 1}},
    "farm": [
     "llama",
     "guinea-pig",
     "dog",
-    "duck"
+    "duck", "alpaca"
    ],
    "wild": [
     "condor",
@@ -2093,11 +2709,41 @@
     "deer",
     "bat",
     "spider",
-    "turtle"
+    "turtle", "howler-monkey", "peccary",
+    "caiman",
+    "agouti",
+    "darter",
+    "guanaco",
+    "vicuna",
+    "squirrel monkey",
+    "marmoset",
+    "marine iguana",
+    "paca",
+    "chinchilla",
+    "degu",
+    "mara",
+    "saki",
+    "woolly monkey",
+    "olingo",
+    "jaguarundi",
+    "pudu",
+    "marsh deer",
+    "brocket",
+    "tinamou",
+    "great curassow",
+    "limpkin",
+    "oilbird",
+    "red-legged seriema",
+    "amazon parrot",
+    "sun conure",
+    "horned screamer",
+    "tegu",
+    "cane toad",
+    "collared trogon"
    ],
    "myth": [
     "feathered serpent",
-    "catman"
+    "catman", "alicanto"
    ],
    "song": [
     "swallow",
@@ -2107,7 +2753,12 @@
     "gull",
     "tern",
     "coot",
-    "wren"
+    "wren",
+    "shearwater",
+    "paradise tanager",
+    "masked flowerpiercer",
+    "great kiskadee",
+    "red-capped manakin"
    ],
    "small": [
     "hercules-beetle",
@@ -2116,7 +2767,11 @@
     "mantis",
     "cicada",
     "firefly",
-    "longhorn-beetle"
+    "longhorn-beetle",
+    "weevil",
+    "katydid",
+    "leafcutter",
+    "leafcutter with a leaf", "red-postman", "ornate-moth", "bess-beetle", "fungus-beetle", "spider-wasp", "orchid bee", "stingless bee", "army ant", "assassin-bug", "botfly", "caecilian", "worm lizard"
    ],
    "water": {
     "fresh": [
@@ -2124,7 +2779,9 @@
      "tetra",
      "catfish",
      "river-dolphin",
-     "manatee"
+     "manatee",
+     "electric eel",
+     "cichlid"
     ],
     "sea": [
      "anchovy",
@@ -2140,24 +2797,36 @@
      "jellyfish",
      "shark",
      "dolphin",
-     "man-o-war"
+     "man-o-war", "elephant-seal", "leatherback-turtle", "tuna",
+     "marlin",
+     "leopard seal",
+     "fur seal", "krill", "roosterfish", "mako", "lancetfish"
     ],
     "bed": [
      "lobster",
      "starfish",
      "sea-urchin",
      "sea-anemone",
-     "hermit-crab"
+     "hermit-crab",
+     "spiny-lobster",
+     "sea-cucumber", "sea-spider", "chiton"
     ],
     "giants": [
      "sperm-whale",
-     "blue-whale"
+     "blue-whale",
+     "right-whale"
     ]
    }
   },
   "oceania": {
    "_about": "The islands: Polynesia and New Zealand, with the lost and the odd of other islands (the dodo of Mauritius, the giant tortoise)",
-   "country": {"kept": ["pig"], "wild": ["moa"]},
+   "country": {
+    "kept": {"pig": 6, "chicken": 6},
+    "open": {"moa": 5, "giant-tortoise": 3, "dodo": 4, "kea": 3, "kagu": 2},
+    "woods": {"moa": 4, "kakapo": 2, "kiwi": 2, "kagu": 2, "crowned-pigeon": 3, "dodo": 3, "pig": 4},
+    "shore": {"penguin": 7, "rockhopper-penguin": 6, "blue-footed-booby": 5, "sea turtle": 2},
+    "sky": {"frigatebird": 4, "albatross": 3, "tropicbird": 3, "gull": 6, "tern": 7},
+    "night": {"bat": 6}},
    "farm": [
     "chicken",
     "rooster",
@@ -2184,7 +2853,8 @@
     "gecko",
     "skink",
     "bat",
-    "rat"
+    "rat",
+    "sea krait"
    ],
    "myth": [
     "drake",
@@ -2197,14 +2867,15 @@
     "swift",
     "rail",
     "pigeon",
-    "frigatebird"
+    "frigatebird",
+    "shearwater"
    ],
    "small": [
     "stick-insect",
     "cicada",
     "moth",
     "ulysses",
-    "birdwing"
+    "birdwing", "leaf-insect", "jewel bug", "huntsman-spider", "coconut-crab"
    ],
    "water": {
     "fresh": [
@@ -2227,7 +2898,11 @@
      "dolphin",
      "man-o-war",
      "sunfish",
-     "swordfish"
+     "swordfish", "tuna", "leatherback-turtle",
+     "marlin",
+     "leopard seal",
+     "fur seal",
+     "beaked whale", "box-jellyfish", "blue-ringed octopus", "krill", "tiger shark", "mako", "coelacanth", "remora", "moonfish", "pipefish", "deep-sea-anglerfish", "tripod-fish", "sabertooth-fish", "lancetfish"
     ],
     "bed": [
      "lobster",
@@ -2235,11 +2910,17 @@
      "sea-urchin",
      "sea-anemone",
      "hermit-crab",
-     "coral"
+     "coral", "mussel",
+     "spiny-lobster",
+     "cowrie",
+     "abalone",
+     "sea-cucumber",
+     "limpet", "giant-clam", "chiton", "cone-snail", "sea-slug", "mantis-shrimp", "stonefish", "sea-squirt"
     ],
     "giants": [
      "sperm-whale",
-     "blue-whale"
+     "blue-whale",
+     "right-whale", "giant squid"
     ]
    }
   }
@@ -2264,7 +2945,7 @@
     "griffin",
     "dragon",
     "unicorn",
-    "pegasus"
+    "pegasus", "basilisk"
    ]
   },
   "egyptian": {
@@ -2326,7 +3007,7 @@
     "wolfman",
     "catman",
     "boarman",
-    "ramman"
+    "ramman", "gnome", "goblin", "pixie", "krampus", "cert", "golem", "jackalope", "alebrije"
    ]
   },
   "persian": {
@@ -2392,16 +3073,27 @@
    "pliosaur",
    "ichthyosaur",
    "basilosaurus",
-   "dunkleosteus"
+   "dunkleosteus",
+   "elasmosaurus"
   ],
   "sea": [
    "anomalocaris",
    "ammonite",
-   "orthoceras"
+   "orthoceras", "archelon", "graptolite", "belemnite",
+   "coccosteus",
+   "climatius",
+   "thelodus",
+   "hurdia",
+   "opabinia",
+   "endoceras",
+   "coelacanth",
+   "dorudon"
   ],
   "bed": [
    "trilobite",
-   "sea scorpion"
+   "sea scorpion", "lamp-shells", "sea-lily",
+   "redlichia",
+   "dickinsonia"
   ]
  },
  "landmarks": {
@@ -2452,6 +3144,9 @@
   "riverkwaibridge": "seasia",
   "puentedelalamillo": "mediterranean",
   "gatesheadmillenniumbridge": "europe",
+  "puentedelamujer": "southamerica",
+  "ruyibridge": "china",
+  "zhivopisnybridge": "europe",
   "samuelbeckettbridge": "europe",
   "tynebridge": "europe",
   "magerebrug": "europe",

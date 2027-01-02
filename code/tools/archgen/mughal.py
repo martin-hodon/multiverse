@@ -13,7 +13,7 @@ def garden(A, G, lanes, w=5.0, cy=(), inner=0):
     """a Mughal garden's lawn, its paths with a channel down the middle, and cypresses"""
     A("ground", {**box(*G, .4, [at(0, -.4, 0)]), "walked": True}, about="the garden in four parts")
     for i, (x, z, l, yaw) in enumerate(lanes): A(f"path {i + 1}", {**box(l, w, .12, [at(x, 0, z, yaw)]), "walked": True}); A(f"water {i + 1}", box(l - .4, 1.3, .14, [at(x, 0, z, yaw)]))
-    A("cypresses", {"type": "loft", "axis": "y", "sides": 9, "smooth": 2, "sections": [{"s": q, "u": 0, "v": 0, "a": a, "b": a, "n": 2} for q, a in ((0, .12), (.6, .14), (.7, .6), (2.2, .85), (4.4, .55), (6.2, .05))], "at": [at(x, 0, z) for x, z in cy]}, about="cypresses")
+    if cy: A("cypresses", {"type": "marker", "role": "plant", "at": [at(x, 0, z, k * 2.4 % 6.28) for k, (x, z) in enumerate(cy)], "data": {"kind": "tree", "species": "cypress", "height": 7, "seed": [1 + k % 5 for k in range(len(cy))] if len(cy) > 1 else 3}}, about="cypresses")
 def walled(A, GX, GZ, gates, h=4.2, t=.9, about="THE GARDEN'S WALL", c=(0, 0), sides=(0, Q, math.pi, -Q)):
     """the wall round a garden of GX by GZ and its gatehouses: `gates` [(yaw of the side, across, deep, high, about)], each standing out past the wall, an arch through it, a kiosk on every corner; `c` the garden's middle, `sides` those that have a wall"""
     turn = lambda a, b, y=0, yaw=0: at(c[0] + a * math.cos(yaw) + b * math.sin(yaw), y, c[1] - a * math.sin(yaw) + b * math.cos(yaw), yaw); wide = {g[0]: g[1] for g in gates}; W = {}

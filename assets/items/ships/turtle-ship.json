@@ -1,0 +1,1652 @@
+{
+ "kind": "item",
+ "name": "Turtle ship",
+ "category": "ship",
+ "era": "1592-1800",
+ "region": "Joseon Korea",
+ "_about": "the geobukseon, the ram of Admiral Yi Sun-sin's fleet against the invasion of 1592: a flat-bottomed oared warship of pine, its whole deck shut in by heavy plank walls and roofed over like a turtle's back with a shell of planks set with iron spikes, so that nobody could board it; eleven guns a side, more in the bow and stern, a dragon's head at the prow that fired a gun or breathed sulphur smoke, the turtle's tail behind, ten great sculls a side, two masts that let down into the slot along the ridge. Row it into the enemy's line and fire all round. (Length and beam after the measures in Yi's collected works of 1795: about 35 m over all, 10 m broad; whether the shell was plated with iron is disputed: here it is of planks, or dark plates, by the seed)",
+ "params": {
+  "set": {
+   "pick": [
+    "full",
+    "full",
+    "furled"
+   ]
+  },
+  "oars": {
+   "pick": [
+    "out",
+    "shipped"
+   ]
+  },
+  "L": [
+   27,
+   30
+  ],
+  "B": "L * 0.31",
+  "D": "B * 0.3",
+  "mastH": "L * 0.42",
+  "wallH": 2.5,
+  "wl": "(D) * 0.5"
+ },
+ "materials": {
+  "planks": "planks",
+  "deck": "deck",
+  "wood": "planks",
+  "cloth": "matting",
+  "rope": "hemp",
+  "metal": "iron",
+  "wall": "planks",
+  "shell": {
+   "pick": [
+    "planks-tarred",
+    "gunmetal"
+   ]
+  },
+  "dark": "#141210",
+  "beam": "planks-tarred",
+  "iron": "iron",
+  "bronze": "bronze",
+  "green": "#2f6a55",
+  "red": "#a8382c",
+  "white": "ivory",
+  "gold": "gilt"
+ },
+ "parts": [
+  {
+   "id": "hull",
+   "type": "hull",
+   "material": "planks",
+   "length": "L",
+   "beam": "B",
+   "depth": "D",
+   "fullness": 0.92,
+   "plan": [
+    [
+     0,
+     0.62
+    ],
+    [
+     0.1,
+     0.84
+    ],
+    [
+     0.35,
+     1
+    ],
+    [
+     0.7,
+     0.97
+    ],
+    [
+     0.9,
+     0.76
+    ],
+    [
+     1,
+     0.58
+    ]
+   ],
+   "keel": [
+    [
+     0,
+     "D * 0.62"
+    ],
+    [
+     0.14,
+     0
+    ],
+    [
+     0.82,
+     0
+    ],
+    [
+     1,
+     "D * 0.66"
+    ]
+   ],
+   "sheer": [
+    [
+     0,
+     "D * 1.15"
+    ],
+    [
+     0.25,
+     "D"
+    ],
+    [
+     0.8,
+     "D"
+    ],
+    [
+     1,
+     "D * 1.15"
+    ]
+   ],
+   "deck": [
+    {
+     "y": "D * 0.9",
+     "from": 0.055,
+     "to": 0.93
+    }
+   ],
+   "rail": 0.08,
+   "lean": true
+  },
+  {
+   "id": "wall side",
+   "type": "box",
+   "material": "wall",
+   "size": [
+    "L * 0.44 - 0.7",
+    "wallH",
+    0.16
+   ],
+   "at": [
+    [
+     "L * 0.28 - 0.35",
+     "D + wallH / 2",
+     "B * 0.5 + 0.08"
+    ],
+    [
+     "L * 0.72 + 0.35",
+     "D + wallH / 2",
+     "B * 0.5 + 0.08"
+    ]
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "over the gate",
+   "type": "box",
+   "material": "wall",
+   "size": [
+    1.4,
+    "wallH - 1.95",
+    0.16
+   ],
+   "at": [
+    "L * 0.5",
+    "D + wallH / 2 + 0.975",
+    "B * 0.5 + 0.08"
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "gate posts",
+   "type": "box",
+   "material": "beam",
+   "size": [
+    0.18,
+    "wallH",
+    0.1
+   ],
+   "at": [
+    [
+     "L * 0.5 - 0.8",
+     "D + wallH / 2",
+     "B * 0.5 + 0.2"
+    ],
+    [
+     "L * 0.5 + 0.8",
+     "D + wallH / 2",
+     "B * 0.5 + 0.2"
+    ]
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "wall end",
+   "type": "box",
+   "material": "wall",
+   "size": [
+    0.16,
+    "wallH",
+    "B + 0.32"
+   ],
+   "at": [
+    [
+     "L * 0.06",
+     "D + wallH / 2",
+     0
+    ],
+    [
+     "L * 0.94",
+     "D + wallH / 2",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sill",
+   "type": "box",
+   "material": "beam",
+   "size": [
+    "L * 0.44 - 0.55",
+    0.28,
+    0.2
+   ],
+   "at": [
+    [
+     "L * 0.28 - 0.425",
+     "D + 0.1",
+     "B * 0.5 + 0.14"
+    ],
+    [
+     "L * 0.72 + 0.425",
+     "D + 0.1",
+     "B * 0.5 + 0.14"
+    ]
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "sill ends",
+   "type": "box",
+   "material": "beam",
+   "size": [
+    0.3,
+    0.28,
+    "B + 0.5"
+   ],
+   "at": [
+    [
+     "L * 0.06",
+     "D + 0.1",
+     0
+    ],
+    [
+     "L * 0.94",
+     "D + 0.1",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "posts",
+   "type": "box",
+   "material": "beam",
+   "size": [
+    0.16,
+    "wallH",
+    0.06
+   ],
+   "along": {
+    "n": 12,
+    "from": [
+     "L * 0.07",
+     "D + wallH / 2",
+     "B * 0.5 + 0.185"
+    ],
+    "to": [
+     "L * 0.93",
+     "D + wallH / 2",
+     "B * 0.5 + 0.185"
+    ]
+   },
+   "mirror": "z"
+  },
+  {
+   "id": "eave",
+   "type": "box",
+   "material": "beam",
+   "size": [
+    "L * 0.9",
+    0.22,
+    0.26
+   ],
+   "at": [
+    "L * 0.5",
+    "D + wallH",
+    "B * 0.5 + 0.12"
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "gun ports aft",
+   "type": "box",
+   "material": "dark",
+   "size": [
+    0.42,
+    0.42,
+    0.05
+   ],
+   "along": {
+    "n": 5,
+    "from": [
+     "L * 0.11",
+     "D + wallH * 0.6",
+     "B * 0.5 + 0.15"
+    ],
+    "to": [
+     "L * 0.423",
+     "D + wallH * 0.6",
+     "B * 0.5 + 0.15"
+    ]
+   },
+   "mirror": "z"
+  },
+  {
+   "id": "guns aft",
+   "type": "lathe",
+   "material": "bronze",
+   "profile": [
+    [
+     0.1,
+     0
+    ],
+    [
+     0.1,
+     0.5
+    ],
+    [
+     0.13,
+     0.52
+    ],
+    [
+     0.13,
+     0.62
+    ],
+    [
+     0.06,
+     0.62
+    ],
+    [
+     0.05,
+     0.4
+    ]
+   ],
+   "sides": 10,
+   "along": {
+    "n": 5,
+    "from": [
+     "L * 0.11",
+     "D + wallH * 0.6",
+     "B * 0.5 - 0.1"
+    ],
+    "to": [
+     "L * 0.423",
+     "D + wallH * 0.6",
+     "B * 0.5 - 0.1"
+    ]
+   },
+   "at": [
+    0,
+    0,
+    0,
+    0,
+    90,
+    0
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "gun ports fore",
+   "type": "box",
+   "material": "dark",
+   "size": [
+    0.42,
+    0.42,
+    0.05
+   ],
+   "along": {
+    "n": 5,
+    "from": [
+     "L * 0.578",
+     "D + wallH * 0.6",
+     "B * 0.5 + 0.15"
+    ],
+    "to": [
+     "L * 0.891",
+     "D + wallH * 0.6",
+     "B * 0.5 + 0.15"
+    ]
+   },
+   "mirror": "z"
+  },
+  {
+   "id": "guns fore",
+   "type": "lathe",
+   "material": "bronze",
+   "profile": [
+    [
+     0.1,
+     0
+    ],
+    [
+     0.1,
+     0.5
+    ],
+    [
+     0.13,
+     0.52
+    ],
+    [
+     0.13,
+     0.62
+    ],
+    [
+     0.06,
+     0.62
+    ],
+    [
+     0.05,
+     0.4
+    ]
+   ],
+   "sides": 10,
+   "along": {
+    "n": 5,
+    "from": [
+     "L * 0.578",
+     "D + wallH * 0.6",
+     "B * 0.5 - 0.1"
+    ],
+    "to": [
+     "L * 0.891",
+     "D + wallH * 0.6",
+     "B * 0.5 - 0.1"
+    ]
+   },
+   "at": [
+    0,
+    0,
+    0,
+    0,
+    90,
+    0
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "bow ports",
+   "type": "box",
+   "material": "dark",
+   "size": [
+    0.05,
+    0.42,
+    0.42
+   ],
+   "at": [
+    "L * 0.94 + 0.08",
+    "D + wallH * 0.55",
+    "B * 0.3557"
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "bow guns",
+   "type": "lathe",
+   "material": "bronze",
+   "profile": [
+    [
+     0.1,
+     0
+    ],
+    [
+     0.1,
+     0.5
+    ],
+    [
+     0.13,
+     0.52
+    ],
+    [
+     0.13,
+     0.62
+    ],
+    [
+     0.06,
+     0.62
+    ],
+    [
+     0.05,
+     0.4
+    ]
+   ],
+   "sides": 10,
+   "at": [
+    "L * 0.94 - 0.2",
+    "D + wallH * 0.55",
+    "B * 0.3543",
+    0,
+    0,
+    -90
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "shell 0",
+   "type": "box",
+   "material": "shell",
+   "size": [
+    "L * 0.9",
+    0.1,
+    "B * 0.067 + 0.03"
+   ],
+   "at": [
+    "L * 0.5",
+    "D + wallH + B * 0.0309",
+    "B * 0.517",
+    0,
+    67.23,
+    0
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "shell 1",
+   "type": "box",
+   "material": "shell",
+   "size": [
+    "L * 0.9",
+    0.1,
+    "B * 0.0937 + 0.03"
+   ],
+   "at": [
+    "L * 0.5",
+    "D + wallH + B * 0.0897",
+    "B * 0.4664",
+    0,
+    36.52,
+    0
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "shell 2",
+   "type": "box",
+   "material": "shell",
+   "size": [
+    "L * 0.9",
+    0.1,
+    "B * 0.1253 + 0.03"
+   ],
+   "at": [
+    "L * 0.5",
+    "D + wallH + B * 0.1397",
+    "B * 0.3702",
+    0,
+    20.67,
+    0
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "shell 3",
+   "type": "box",
+   "material": "shell",
+   "size": [
+    "L * 0.9",
+    0.1,
+    "B * 0.1505 + 0.03"
+   ],
+   "at": [
+    "L * 0.5",
+    "D + wallH + B * 0.176",
+    "B * 0.2377",
+    0,
+    10.88,
+    0
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "shell 4",
+   "type": "box",
+   "material": "shell",
+   "size": [
+    "L * 0.9",
+    0.1,
+    "B * 0.1641 + 0.03"
+   ],
+   "at": [
+    "L * 0.5",
+    "D + wallH + B * 0.1951",
+    "B * 0.0819",
+    0,
+    3.42,
+    0
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "ridge",
+   "type": "box",
+   "material": "beam",
+   "size": [
+    "L * 0.9 + 0.1",
+    0.12,
+    0.3
+   ],
+   "at": [
+    "L * 0.5",
+    "D + wallH + B * 0.2 + 0.07",
+    0
+   ]
+  },
+  {
+   "id": "spikes 0",
+   "type": "lathe",
+   "material": "iron",
+   "profile": [
+    [
+     0.03,
+     0
+    ],
+    [
+     0,
+     0.34
+    ]
+   ],
+   "sides": 4,
+   "along": {
+    "n": 17,
+    "from": [
+     "L * 0.08",
+     "D + wallH + B * 0.0309 + 0.04",
+     "B * 0.517"
+    ],
+    "to": [
+     "L * 0.92",
+     "D + wallH + B * 0.0309 + 0.04",
+     "B * 0.517"
+    ]
+   },
+   "at": [
+    0,
+    0,
+    0,
+    0,
+    67.23,
+    0
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "spikes 1",
+   "type": "lathe",
+   "material": "iron",
+   "profile": [
+    [
+     0.03,
+     0
+    ],
+    [
+     0,
+     0.34
+    ]
+   ],
+   "sides": 4,
+   "along": {
+    "n": 16,
+    "from": [
+     "L * 0.1",
+     "D + wallH + B * 0.0897 + 0.04",
+     "B * 0.4664"
+    ],
+    "to": [
+     "L * 0.9",
+     "D + wallH + B * 0.0897 + 0.04",
+     "B * 0.4664"
+    ]
+   },
+   "at": [
+    0,
+    0,
+    0,
+    0,
+    36.52,
+    0
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "spikes 2",
+   "type": "lathe",
+   "material": "iron",
+   "profile": [
+    [
+     0.03,
+     0
+    ],
+    [
+     0,
+     0.34
+    ]
+   ],
+   "sides": 4,
+   "along": {
+    "n": 17,
+    "from": [
+     "L * 0.08",
+     "D + wallH + B * 0.1397 + 0.04",
+     "B * 0.3702"
+    ],
+    "to": [
+     "L * 0.92",
+     "D + wallH + B * 0.1397 + 0.04",
+     "B * 0.3702"
+    ]
+   },
+   "at": [
+    0,
+    0,
+    0,
+    0,
+    20.67,
+    0
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "spikes 3",
+   "type": "lathe",
+   "material": "iron",
+   "profile": [
+    [
+     0.03,
+     0
+    ],
+    [
+     0,
+     0.34
+    ]
+   ],
+   "sides": 4,
+   "along": {
+    "n": 16,
+    "from": [
+     "L * 0.1",
+     "D + wallH + B * 0.176 + 0.04",
+     "B * 0.2377"
+    ],
+    "to": [
+     "L * 0.9",
+     "D + wallH + B * 0.176 + 0.04",
+     "B * 0.2377"
+    ]
+   },
+   "at": [
+    0,
+    0,
+    0,
+    0,
+    10.88,
+    0
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "spikes 4",
+   "type": "lathe",
+   "material": "iron",
+   "profile": [
+    [
+     0.03,
+     0
+    ],
+    [
+     0,
+     0.34
+    ]
+   ],
+   "sides": 4,
+   "along": {
+    "n": 17,
+    "from": [
+     "L * 0.08",
+     "D + wallH + B * 0.1951 + 0.04",
+     "B * 0.0819"
+    ],
+    "to": [
+     "L * 0.92",
+     "D + wallH + B * 0.1951 + 0.04",
+     "B * 0.0819"
+    ]
+   },
+   "at": [
+    0,
+    0,
+    0,
+    0,
+    3.42,
+    0
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "gable",
+   "type": "plate",
+   "material": "wall",
+   "thick": 0.12,
+   "at": [
+    [
+     "L * 0.06",
+     "D + wallH",
+     0,
+     90,
+     0,
+     0
+    ],
+    [
+     "L * 0.94",
+     "D + wallH",
+     0,
+     90,
+     0,
+     0
+    ]
+   ],
+   "outline": [
+    [
+     "B * 0.53",
+     "B * 0.0"
+    ],
+    [
+     "B * 0.5041",
+     "B * 0.0618"
+    ],
+    [
+     "B * 0.4288",
+     "B * 0.1176"
+    ],
+    [
+     "B * 0.3115",
+     "B * 0.1618"
+    ],
+    [
+     "B * 0.1638",
+     "B * 0.1902"
+    ],
+    [
+     "B * 0.0",
+     "B * 0.2"
+    ],
+    [
+     "B * -0.1638",
+     "B * 0.1902"
+    ],
+    [
+     "B * -0.3115",
+     "B * 0.1618"
+    ],
+    [
+     "B * -0.4288",
+     "B * 0.1176"
+    ],
+    [
+     "B * -0.5041",
+     "B * 0.0618"
+    ],
+    [
+     "B * -0.53",
+     "B * 0.0"
+    ]
+   ]
+  },
+  {
+   "id": "neck",
+   "type": "sweep",
+   "material": "green",
+   "path": [
+    [
+     "L * 0.94",
+     "D + wallH * 0.64",
+     0
+    ],
+    [
+     "L * 0.94 + 0.9",
+     "D + wallH * 0.72",
+     0
+    ],
+    [
+     "L * 0.94 + 1.5",
+     "D + wallH * 1.05",
+     0
+    ],
+    [
+     "L * 0.94 + 2.0",
+     "D + wallH * 1.3",
+     0
+    ]
+   ],
+   "radii": [
+    0.5,
+    0.46,
+    0.4,
+    0.38
+   ],
+   "sides": 10
+  },
+  {
+   "id": "dragon skull",
+   "type": "loft",
+   "material": "green",
+   "round": 0.14,
+   "seg": 2,
+   "stations": [
+    [
+     -0.5,
+     0.3,
+     -0.25,
+     0.42
+    ],
+    [
+     0,
+     0.4,
+     -0.12,
+     0.55
+    ],
+    [
+     0.35,
+     0.36,
+     0,
+     0.46
+    ],
+    [
+     0.75,
+     0.27,
+     0.06,
+     0.34
+    ],
+    [
+     1.15,
+     0.26,
+     0.08,
+     0.36
+    ],
+    [
+     1.25,
+     0.16,
+     0.12,
+     0.3
+    ]
+   ],
+   "at": [
+    "L * 0.94 + 2.0 + 0",
+    "D + wallH * 1.3 + 0",
+    0
+   ]
+  },
+  {
+   "id": "dragon jaw",
+   "type": "loft",
+   "material": "green",
+   "round": 0.06,
+   "seg": 2,
+   "stations": [
+    [
+     -0.2,
+     0.28,
+     -0.3,
+     -0.06
+    ],
+    [
+     0.4,
+     0.26,
+     -0.2,
+     -0.08
+    ],
+    [
+     1.0,
+     0.2,
+     -0.14,
+     -0.04
+    ],
+    [
+     1.1,
+     0.1,
+     -0.1,
+     -0.05
+    ]
+   ],
+   "at": [
+    "L * 0.94 + 2.0 + 0",
+    "D + wallH * 1.3 + -0.02",
+    0,
+    0,
+    0,
+    -10
+   ]
+  },
+  {
+   "id": "dragon mouth",
+   "type": "box",
+   "material": "red",
+   "size": [
+    1.15,
+    0.2,
+    0.34
+   ],
+   "at": [
+    "L * 0.94 + 2.0 + 0.4",
+    "D + wallH * 1.3 + -0.04",
+    0
+   ]
+  },
+  {
+   "id": "dragon teeth",
+   "type": "lathe",
+   "material": "white",
+   "profile": [
+    [
+     0.045,
+     0
+    ],
+    [
+     0,
+     -0.15
+    ]
+   ],
+   "sides": 5,
+   "at": [
+    [
+     "L * 0.94 + 2.0 + 0.5",
+     "D + wallH * 1.3 + 0.09",
+     -0.21
+    ],
+    [
+     "L * 0.94 + 2.0 + 0.5",
+     "D + wallH * 1.3 + 0.09",
+     0.21
+    ],
+    [
+     "L * 0.94 + 2.0 + 0.7",
+     "D + wallH * 1.3 + 0.09",
+     -0.21
+    ],
+    [
+     "L * 0.94 + 2.0 + 0.7",
+     "D + wallH * 1.3 + 0.09",
+     0.21
+    ],
+    [
+     "L * 0.94 + 2.0 + 0.9",
+     "D + wallH * 1.3 + 0.09",
+     -0.21
+    ],
+    [
+     "L * 0.94 + 2.0 + 0.9",
+     "D + wallH * 1.3 + 0.09",
+     0.21
+    ],
+    [
+     "L * 0.94 + 2.0 + 1.1",
+     "D + wallH * 1.3 + 0.09",
+     -0.21
+    ],
+    [
+     "L * 0.94 + 2.0 + 1.1",
+     "D + wallH * 1.3 + 0.09",
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "dragon eyes",
+   "type": "sphere",
+   "material": "white",
+   "r": 0.13,
+   "at": [
+    [
+     "L * 0.94 + 2.0 + 0.22",
+     "D + wallH * 1.3 + 0.42",
+     -0.31
+    ],
+    [
+     "L * 0.94 + 2.0 + 0.22",
+     "D + wallH * 1.3 + 0.42",
+     0.31
+    ]
+   ]
+  },
+  {
+   "id": "dragon pupils",
+   "type": "sphere",
+   "material": "dark",
+   "r": 0.07,
+   "at": [
+    [
+     "L * 0.94 + 2.0 + 0.28",
+     "D + wallH * 1.3 + 0.43",
+     -0.4
+    ],
+    [
+     "L * 0.94 + 2.0 + 0.28",
+     "D + wallH * 1.3 + 0.43",
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "dragon brows",
+   "type": "box",
+   "material": "gold",
+   "size": [
+    0.42,
+    0.08,
+    0.14
+   ],
+   "at": [
+    [
+     "L * 0.94 + 2.0 + 0.2",
+     "D + wallH * 1.3 + 0.56",
+     -0.33,
+     0,
+     0,
+     14
+    ],
+    [
+     "L * 0.94 + 2.0 + 0.2",
+     "D + wallH * 1.3 + 0.56",
+     0.33,
+     0,
+     0,
+     14
+    ]
+   ]
+  },
+  {
+   "id": "dragon nostrils",
+   "type": "sphere",
+   "material": "gold",
+   "r": 0.1,
+   "at": [
+    [
+     "L * 0.94 + 2.0 + 1.15",
+     "D + wallH * 1.3 + 0.36",
+     -0.13
+    ],
+    [
+     "L * 0.94 + 2.0 + 1.15",
+     "D + wallH * 1.3 + 0.36",
+     0.13
+    ]
+   ]
+  },
+  {
+   "id": "dragon horns",
+   "type": "lathe",
+   "material": "gold",
+   "profile": [
+    [
+     0.08,
+     0
+    ],
+    [
+     0.065,
+     0.4
+    ],
+    [
+     0,
+     0.95
+    ]
+   ],
+   "sides": 7,
+   "at": [
+    [
+     "L * 0.94 + 2.0 + -0.05",
+     "D + wallH * 1.3 + 0.48",
+     -0.2,
+     0,
+     -14,
+     52
+    ],
+    [
+     "L * 0.94 + 2.0 + -0.05",
+     "D + wallH * 1.3 + 0.48",
+     0.2,
+     0,
+     14,
+     52
+    ]
+   ]
+  },
+  {
+   "id": "dragon ears",
+   "type": "lathe",
+   "material": "green",
+   "profile": [
+    [
+     0.1,
+     0
+    ],
+    [
+     0.13,
+     0.15
+    ],
+    [
+     0,
+     0.42
+    ]
+   ],
+   "sides": 6,
+   "at": [
+    [
+     "L * 0.94 + 2.0 + -0.25",
+     "D + wallH * 1.3 + 0.25",
+     -0.34,
+     0,
+     -62,
+     30
+    ],
+    [
+     "L * 0.94 + 2.0 + -0.25",
+     "D + wallH * 1.3 + 0.25",
+     0.34,
+     0,
+     62,
+     30
+    ]
+   ]
+  },
+  {
+   "id": "dragon mane",
+   "type": "plate",
+   "material": "red",
+   "thick": 0.07,
+   "outline": [
+    [
+     0.05,
+     0.5
+    ],
+    [
+     -0.35,
+     0.75
+    ],
+    [
+     -0.4,
+     0.45
+    ],
+    [
+     -0.85,
+     0.5
+    ],
+    [
+     -0.75,
+     0.15
+    ],
+    [
+     -1.1,
+     0
+    ],
+    [
+     -0.8,
+     -0.2
+    ],
+    [
+     -0.95,
+     -0.5
+    ],
+    [
+     -0.45,
+     -0.3
+    ]
+   ],
+   "at": [
+    "L * 0.94 + 2.0 + 0",
+    "D + wallH * 1.3 + 0",
+    0
+   ]
+  },
+  {
+   "id": "dragon beard",
+   "type": "lathe",
+   "material": "red",
+   "profile": [
+    [
+     0.1,
+     0
+    ],
+    [
+     0.07,
+     -0.25
+    ],
+    [
+     0,
+     -0.55
+    ]
+   ],
+   "sides": 7,
+   "at": [
+    "L * 0.94 + 2.0 + 0.75",
+    "D + wallH * 1.3 + -0.3",
+    0
+   ]
+  },
+  {
+   "id": "tail",
+   "type": "sweep",
+   "material": "green",
+   "path": [
+    [
+     "L * 0.06",
+     "D + wallH * 0.7",
+     0
+    ],
+    [
+     "L * 0.06 - 0.9",
+     "D + wallH * 0.66",
+     0
+    ],
+    [
+     "L * 0.06 - 1.7",
+     "D + wallH * 0.85",
+     0
+    ],
+    [
+     "L * 0.06 - 2.1",
+     "D + wallH * 1.15",
+     0
+    ]
+   ],
+   "radii": [
+    0.34,
+    0.26,
+    0.16,
+    0.05
+   ],
+   "sides": 8
+  },
+  {
+   "id": "stem board",
+   "type": "box",
+   "material": "wall",
+   "size": [
+    0.16,
+    "D * 0.75",
+    "B * 0.5"
+   ],
+   "at": [
+    "L * 1.0 - 0.02",
+    "D * 0.95",
+    0,
+    0,
+    0,
+    -14
+   ]
+  },
+  {
+   "id": "mask",
+   "type": "sphere",
+   "material": "red",
+   "r": 0.42,
+   "stretch": [
+    0.35,
+    1,
+    1
+   ],
+   "at": [
+    "L * 1.0 + 0.1",
+    "D * 1.0",
+    0
+   ]
+  },
+  {
+   "id": "mask eyes",
+   "type": "sphere",
+   "material": "white",
+   "r": 0.1,
+   "at": [
+    "L * 1.0 + 0.23",
+    "D * 1.0 + 0.13",
+    0.17
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "mask teeth",
+   "type": "box",
+   "material": "white",
+   "size": [
+    0.06,
+    0.1,
+    0.4
+   ],
+   "at": [
+    "L * 1.0 + 0.23",
+    "D * 1.0 - 0.17",
+    0
+   ]
+  },
+  {
+   "id": "oars aft",
+   "use": "items/components/oars",
+   "params": {
+    "n": 5,
+    "from": "L * 0.14",
+    "to": "L * 0.43",
+    "y": "D + 0.42",
+    "z": "B * 0.5 + 0.18",
+    "l": "L * 0.26",
+    "dip": 28,
+    "reach": 0.28,
+    "lay": 0.955,
+    "state": "oars"
+   }
+  },
+  {
+   "id": "oars fore",
+   "use": "items/components/oars",
+   "params": {
+    "n": 5,
+    "from": "L * 0.57",
+    "to": "L * 0.86",
+    "y": "D + 0.42",
+    "z": "B * 0.5 + 0.18",
+    "l": "L * 0.26",
+    "dip": 28,
+    "reach": 0.28,
+    "lay": 0.955,
+    "state": "oars"
+   }
+  },
+  {
+   "id": "oar ports aft",
+   "type": "box",
+   "material": "dark",
+   "size": [
+    0.34,
+    0.3,
+    0.12
+   ],
+   "along": {
+    "n": 5,
+    "from": [
+     "L * 0.14",
+     "D + 0.42",
+     "B * 0.5 + 0.18"
+    ],
+    "to": [
+     "L * 0.43",
+     "D + 0.42",
+     "B * 0.5 + 0.18"
+    ]
+   },
+   "mirror": "z"
+  },
+  {
+   "id": "oar ports fore",
+   "type": "box",
+   "material": "dark",
+   "size": [
+    0.34,
+    0.3,
+    0.12
+   ],
+   "along": {
+    "n": 5,
+    "from": [
+     "L * 0.57",
+     "D + 0.42",
+     "B * 0.5 + 0.18"
+    ],
+    "to": [
+     "L * 0.86",
+     "D + 0.42",
+     "B * 0.5 + 0.18"
+    ]
+   },
+   "mirror": "z"
+  },
+  {
+   "id": "mast L * 0.36",
+   "use": "items/components/mast",
+   "params": {
+    "h": "mastH + wallH",
+    "r": 0.24,
+    "top": "none",
+    "topH": 0.5
+   },
+   "at": [
+    "L * 0.36",
+    "D * 0.9",
+    0
+   ]
+  },
+  {
+   "id": "mast L * 0.68",
+   "use": "items/components/mast",
+   "params": {
+    "h": "mastH * 0.9 + wallH",
+    "r": 0.22,
+    "top": "none",
+    "topH": 0.5
+   },
+   "at": [
+    "L * 0.68",
+    "D * 0.9",
+    0
+   ]
+  },
+  {
+   "id": "sail main",
+   "use": "items/components/junk-sail",
+   "params": {
+    "w": "L * 0.27",
+    "h": "mastH * 0.58",
+    "battens": 7,
+    "set": "set"
+   },
+   "at": [
+    "L * 0.36",
+    "D * 0.9 + wallH + mastH * 0.95",
+    0
+   ]
+  },
+  {
+   "id": "sail fore",
+   "use": "items/components/junk-sail",
+   "params": {
+    "w": "L * 0.23",
+    "h": "mastH * 0.5",
+    "battens": 6,
+    "set": "set"
+   },
+   "at": [
+    "L * 0.68",
+    "D * 0.9 + wallH + mastH * 0.86",
+    0
+   ]
+  },
+  {
+   "id": "rudder",
+   "use": "items/components/rudder",
+   "params": {
+    "h": "D * 1.7",
+    "w": "B * 0.17",
+    "tiller": 0,
+    "thick": 0.14
+   },
+   "at": [
+    "L * 0.0",
+    "D * 1.05",
+    0
+   ]
+  }
+ ],
+ "markers": [
+  {
+   "role": "waterline",
+   "at": [
+    "L * 0.5",
+    "(D) * 0.5",
+    0
+   ],
+   "data": {
+    "draught": "(D) * 0.5"
+   }
+  },
+  {
+   "role": "moor",
+   "at": [
+    "L * 0.96",
+    "D * 1.12",
+    0
+   ],
+   "data": {
+    "end": "bow"
+   }
+  },
+  {
+   "role": "moor",
+   "at": [
+    "L * 0.03",
+    "D * 1.132",
+    0
+   ],
+   "data": {
+    "end": "stern"
+   }
+  },
+  {
+   "role": "gangplank",
+   "at": [
+    "L * 0.5",
+    "D",
+    "B * 0.5 + 0.2",
+    -90
+   ],
+   "data": {
+    "side": "starboard",
+    "deck": "D * 0.9"
+   }
+  },
+  {
+   "role": "gangplank",
+   "at": [
+    "L * 0.5",
+    "D",
+    "(B * 0.5 + 0.2) * -1",
+    90
+   ],
+   "data": {
+    "side": "port",
+    "deck": "D * 0.9"
+   }
+  },
+  {
+   "role": "hold",
+   "at": [
+    "L * 0.3",
+    "(D) * 0.2",
+    0
+   ],
+   "data": {
+    "i": 0,
+    "w": "B * 0.5",
+    "l": "L * 0.5",
+    "floor": "(D) * 0.2"
+   }
+  },
+  {
+   "role": "helm",
+   "at": [
+    "L * 0.09",
+    "D * 0.9",
+    0
+   ]
+  }
+ ]
+}

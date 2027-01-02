@@ -26,7 +26,42 @@
 "rows":[["green"],["brown","#8a6a40","#8a7050","#7a5a34","#8a6a3e","#8a6a3e","#8a6a40","#7a5a34"],["purple","#8a4a5a","#7a6a5a"]]
 }
 ],
- "variants":{"flying":{"params":{"fly":true}}},
+ "variants":{
+"flying":{"params":{"fly":true}},
+"groundhopper":{
+"own":true,
+"scale":0.42,
+"colors":{
+"body":"#6a5a44",
+"pron":"#7a684e",
+"head":"#6e5e48",
+"abdomen":"#4e4232",
+"leg":"#6a5a44",
+"femur":"#75644a",
+"knee":"#2e261c",
+"tegmen":"#5a4c3a",
+"vein":"#3e3426",
+"keel":"#a8946e",
+"eye":"#2a2018",
+"ant":"#4a3e2e"
+},
+"sculpt":{
+"shape":[
+{
+"each":"id drop type pts|5|1000000|0 k color bone",
+"rows":[
+["roof",null,"sweep","as(zb(##]j%kVk5th+u-##k2yic(th+ZR%##TLzic(o>~'##{.zic(",0.0004,"@pron","body"],
+["tegmen",true],
+["tegmenV0",true],
+["+",true],
+["+",true],
+["fanWing",true]
+]
+}
+]
+}
+}
+},
  "parts":[
 {"id":"body","parent":null,"shape":"capsule","size":{"r":0.0016,"len":0.0016},"geomRot":[0,0,90],"pos":[0.0036,0.0028,0.0],"color":"@body"},
 {
@@ -185,5 +220,6 @@
 ]
 }
 ]
-}
+},
+ "_variants":"VARIANTS: groundhopper (Tetrix, the pygmy grasshopper, 10 mm, of bare damp ground: the SHIELD DRAWN BACK IN A LONG POINT over the whole abdomen like a roof, the wings mere scales, mottled grey and earth, each one different; it eats moss and swims)"
 }

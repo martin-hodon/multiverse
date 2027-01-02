@@ -1,0 +1,1064 @@
+{
+ "kind": "item",
+ "name": "Nutcracker",
+ "category": "tool",
+ "era": "1550-2030",
+ "region": "Europe, later everywhere",
+ "_about": "a NUTCRACKER (`style`): the LEVER one, two turned steel arms hinged at the end with a toothed cup for the nut between them, as on every table since the sixteenth century; or the SOLDIER of the Ore Mountains and the Christmas table, a painted wooden guard with a great moustache whose jaw is a lever down his back, made in Seiffen since 1870 and made famous by Hoffmann's tale and Tchaikovsky's ballet",
+ "params": {
+  "style": {
+   "pick": [
+    "lever",
+    "soldier"
+   ]
+  },
+  "open": 0
+ },
+ "materials": {
+  "steel": {
+   "pick": [
+    "chrome",
+    "brass"
+   ]
+  },
+  "red": "paint-red",
+  "black": "paint-black",
+  "white": "paint-white",
+  "gold": "gilt",
+  "skin": "#e8b890",
+  "blue": "paint-navy",
+  "hair": "#f2eee2",
+  "wood": "birch"
+ },
+ "parts": [
+  {
+   "id": "arm0",
+   "type": "sweep",
+   "material": "steel",
+   "path": [
+    [
+     -0.075,
+     0.008,
+     -0.012
+    ],
+    [
+     -0.05,
+     0.008,
+     -0.018
+    ],
+    [
+     -0.028,
+     0.008,
+     -0.011
+    ],
+    [
+     0.02,
+     0.008,
+     -0.017
+    ],
+    [
+     0.075,
+     0.008,
+     -0.024
+    ]
+   ],
+   "sides": 8,
+   "when": {
+    "style": "lever"
+   },
+   "seg": 3,
+   "r": 0.0045
+  },
+  {
+   "id": "arm1",
+   "type": "sweep",
+   "material": "steel",
+   "path": [
+    [
+     -0.075,
+     0.008,
+     0.012
+    ],
+    [
+     -0.05,
+     0.008,
+     0.018
+    ],
+    [
+     -0.028,
+     0.008,
+     0.011
+    ],
+    [
+     0.02,
+     0.008,
+     0.017
+    ],
+    [
+     0.075,
+     0.008,
+     0.024
+    ]
+   ],
+   "sides": 8,
+   "when": {
+    "style": "lever"
+   },
+   "seg": 3,
+   "r": 0.0045
+  },
+  {
+   "id": "pin",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.005,
+   "from": [
+    -0.075,
+    0,
+    0
+   ],
+   "to": [
+    -0.075,
+    0.016,
+    0
+   ],
+   "sides": 10,
+   "when": {
+    "style": "lever"
+   }
+  },
+  {
+   "id": "yoke",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    0.012,
+    0.005,
+    0.034
+   ],
+   "at": [
+    [
+     -0.075,
+     0.0035,
+     0
+    ],
+    [
+     -0.075,
+     0.0125,
+     0
+    ]
+   ],
+   "when": {
+    "style": "lever"
+   }
+  },
+  {
+   "id": "knobs",
+   "type": "sphere",
+   "material": "steel",
+   "r": 0.0065,
+   "at": [
+    [
+     0.077,
+     0.008,
+     -0.0243
+    ],
+    [
+     0.077,
+     0.008,
+     0.0243
+    ]
+   ],
+   "sides": 10,
+   "when": {
+    "style": "lever"
+   }
+  },
+  {
+   "id": "teeth",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    0.0014,
+    0.007,
+    0.003
+   ],
+   "at": [
+    [
+     -0.058,
+     0.008,
+     -0.0125
+    ],
+    [
+     -0.058,
+     0.008,
+     0.0125
+    ],
+    [
+     -0.054,
+     0.008,
+     -0.0122
+    ],
+    [
+     -0.054,
+     0.008,
+     0.0122
+    ],
+    [
+     -0.05,
+     0.008,
+     -0.0119
+    ],
+    [
+     -0.05,
+     0.008,
+     0.0119
+    ],
+    [
+     -0.046,
+     0.008,
+     -0.0116
+    ],
+    [
+     -0.046,
+     0.008,
+     0.0116
+    ],
+    [
+     -0.042,
+     0.008,
+     -0.0113
+    ],
+    [
+     -0.042,
+     0.008,
+     0.0113
+    ]
+   ],
+   "when": {
+    "style": "lever"
+   }
+  },
+  {
+   "id": "base",
+   "type": "lathe",
+   "material": "black",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.052,
+     0
+    ],
+    [
+     0.055,
+     0.003
+    ],
+    [
+     0.055,
+     0.017
+    ],
+    [
+     0.052,
+     0.02
+    ],
+    [
+     0,
+     0.02
+    ]
+   ],
+   "sides": 20,
+   "when": {
+    "style": "soldier"
+   },
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "boots",
+   "type": "lathe",
+   "material": "black",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.017,
+     0
+    ],
+    [
+     0.017,
+     0.075
+    ],
+    [
+     0,
+     0.075
+    ]
+   ],
+   "sides": 12,
+   "when": {
+    "style": "soldier"
+   },
+   "at": [
+    [
+     -0.021,
+     0.02,
+     0
+    ],
+    [
+     0.021,
+     0.02,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "toes",
+   "type": "box",
+   "material": "black",
+   "size": [
+    0.03,
+    0.014,
+    0.03
+   ],
+   "at": [
+    [
+     -0.021,
+     0.027,
+     0.018
+    ],
+    [
+     0.021,
+     0.027,
+     0.018
+    ]
+   ],
+   "when": {
+    "style": "soldier"
+   }
+  },
+  {
+   "id": "legs",
+   "type": "lathe",
+   "material": "white",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.0155,
+     0
+    ],
+    [
+     0.0155,
+     0.035
+    ],
+    [
+     0,
+     0.035
+    ]
+   ],
+   "sides": 12,
+   "when": {
+    "style": "soldier"
+   },
+   "at": [
+    [
+     -0.021,
+     0.095,
+     0
+    ],
+    [
+     0.021,
+     0.095,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "coat",
+   "type": "lathe",
+   "material": "red",
+   "profile": [
+    [
+     0,
+     0.128
+    ],
+    [
+     0.045,
+     0.128
+    ],
+    [
+     0.04,
+     0.16
+    ],
+    [
+     0.042,
+     0.215
+    ],
+    [
+     0.03,
+     0.228
+    ],
+    [
+     0,
+     0.23
+    ]
+   ],
+   "sides": 16,
+   "when": {
+    "style": "soldier"
+   },
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "belt",
+   "type": "lathe",
+   "material": "black",
+   "profile": [
+    [
+     0.0395,
+     -0.0055
+    ],
+    [
+     0.0435,
+     -0.0055
+    ],
+    [
+     0.0435,
+     0.0055
+    ],
+    [
+     0.0395,
+     0.0055
+    ],
+    [
+     0.0395,
+     -0.0055
+    ]
+   ],
+   "sides": 16,
+   "caps": false,
+   "when": {
+    "style": "soldier"
+   },
+   "at": [
+    0,
+    0.16,
+    0
+   ]
+  },
+  {
+   "id": "buckle",
+   "type": "box",
+   "material": "gold",
+   "size": [
+    0.015,
+    0.014,
+    0.003
+   ],
+   "at": [
+    0,
+    0.16,
+    0.044
+   ],
+   "when": {
+    "style": "soldier"
+   }
+  },
+  {
+   "id": "buttons",
+   "type": "sphere",
+   "material": "gold",
+   "r": 0.0035,
+   "at": [
+    [
+     -0.013,
+     0.178,
+     0.0415
+    ],
+    [
+     -0.013,
+     0.192,
+     0.0415
+    ],
+    [
+     -0.013,
+     0.206,
+     0.0415
+    ],
+    [
+     0.013,
+     0.178,
+     0.0415
+    ],
+    [
+     0.013,
+     0.192,
+     0.0415
+    ],
+    [
+     0.013,
+     0.206,
+     0.0415
+    ]
+   ],
+   "sides": 8,
+   "when": {
+    "style": "soldier"
+   }
+  },
+  {
+   "id": "sleeves",
+   "type": "rod",
+   "material": "red",
+   "r": 0.0125,
+   "from": [
+    0.047,
+    0.214,
+    0
+   ],
+   "to": [
+    0.055,
+    0.15,
+    0.004
+   ],
+   "sides": 10,
+   "mirror": "x",
+   "when": {
+    "style": "soldier"
+   }
+  },
+  {
+   "id": "shoulders",
+   "type": "sphere",
+   "material": "gold",
+   "r": 0.0155,
+   "at": [
+    0.045,
+    0.216,
+    0
+   ],
+   "sides": 10,
+   "stretch": [
+    1.1,
+    0.5,
+    1.1
+   ],
+   "mirror": "x",
+   "when": {
+    "style": "soldier"
+   }
+  },
+  {
+   "id": "cuffs",
+   "type": "lathe",
+   "material": "gold",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.0135,
+     0
+    ],
+    [
+     0.0135,
+     0.008
+    ],
+    [
+     0,
+     0.008
+    ]
+   ],
+   "sides": 10,
+   "mirror": "x",
+   "when": {
+    "style": "soldier"
+   },
+   "at": [
+    0.0555,
+    0.142,
+    0.004
+   ]
+  },
+  {
+   "id": "fists",
+   "type": "sphere",
+   "material": "skin",
+   "r": 0.0115,
+   "at": [
+    0.056,
+    0.135,
+    0.005
+   ],
+   "sides": 10,
+   "mirror": "x",
+   "when": {
+    "style": "soldier"
+   }
+  },
+  {
+   "id": "head",
+   "type": "lathe",
+   "material": "skin",
+   "profile": [
+    [
+     0,
+     0.226
+    ],
+    [
+     0.028,
+     0.23
+    ],
+    [
+     0.033,
+     0.25
+    ],
+    [
+     0.033,
+     0.285
+    ],
+    [
+     0,
+     0.29
+    ]
+   ],
+   "sides": 16,
+   "when": {
+    "style": "soldier"
+   },
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hat",
+   "type": "lathe",
+   "material": "blue",
+   "profile": [
+    [
+     0,
+     0.284
+    ],
+    [
+     0.0365,
+     0.284
+    ],
+    [
+     0.0375,
+     0.33
+    ],
+    [
+     0.033,
+     0.338
+    ],
+    [
+     0,
+     0.34
+    ]
+   ],
+   "sides": 16,
+   "when": {
+    "style": "soldier"
+   },
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hatBand",
+   "type": "lathe",
+   "material": "gold",
+   "profile": [
+    [
+     0.036,
+     -0.004
+    ],
+    [
+     0.039,
+     -0.004
+    ],
+    [
+     0.039,
+     0.004
+    ],
+    [
+     0.036,
+     0.004
+    ],
+    [
+     0.036,
+     -0.004
+    ]
+   ],
+   "sides": 16,
+   "caps": false,
+   "when": {
+    "style": "soldier"
+   },
+   "at": [
+    0,
+    0.29,
+    0
+   ]
+  },
+  {
+   "id": "peak",
+   "type": "plate",
+   "material": "black",
+   "outline": [
+    [
+     -0.03,
+     0
+    ],
+    [
+     -0.02,
+     0.018
+    ],
+    [
+     0,
+     0.024
+    ],
+    [
+     0.02,
+     0.018
+    ],
+    [
+     0.03,
+     0
+    ]
+   ],
+   "thick": 0.003,
+   "when": {
+    "style": "soldier"
+   },
+   "at": [
+    0,
+    0.286,
+    0.03,
+    0,
+    78,
+    0
+   ]
+  },
+  {
+   "id": "plume",
+   "type": "sphere",
+   "material": "gold",
+   "r": 0.008,
+   "at": [
+    0,
+    0.346,
+    0
+   ],
+   "sides": 8,
+   "when": {
+    "style": "soldier"
+   }
+  },
+  {
+   "id": "eyes",
+   "type": "sphere",
+   "material": "white",
+   "r": 0.0058,
+   "at": [
+    0.012,
+    0.272,
+    0.0308
+   ],
+   "sides": 8,
+   "mirror": "x",
+   "stretch": [
+    1,
+    1,
+    0.5
+   ],
+   "when": {
+    "style": "soldier"
+   }
+  },
+  {
+   "id": "pupils",
+   "type": "sphere",
+   "material": "black",
+   "r": 0.0028,
+   "at": [
+    0.012,
+    0.272,
+    0.0336
+   ],
+   "sides": 6,
+   "mirror": "x",
+   "when": {
+    "style": "soldier"
+   }
+  },
+  {
+   "id": "brows",
+   "type": "box",
+   "material": "hair",
+   "size": [
+    0.014,
+    0.004,
+    0.004
+   ],
+   "at": [
+    0.0125,
+    0.281,
+    0.031,
+    0,
+    0,
+    14
+   ],
+   "mirror": "x",
+   "when": {
+    "style": "soldier"
+   }
+  },
+  {
+   "id": "nose",
+   "type": "sphere",
+   "material": "skin",
+   "r": 0.0055,
+   "at": [
+    0,
+    0.264,
+    0.034
+   ],
+   "sides": 8,
+   "when": {
+    "style": "soldier"
+   }
+  },
+  {
+   "id": "moustache",
+   "type": "sweep",
+   "material": "black",
+   "path": [
+    [
+     -0.027,
+     0.262,
+     0.026
+    ],
+    [
+     -0.014,
+     0.254,
+     0.034
+    ],
+    [
+     0,
+     0.258,
+     0.036
+    ],
+    [
+     0.014,
+     0.254,
+     0.034
+    ],
+    [
+     0.027,
+     0.262,
+     0.026
+    ]
+   ],
+   "sides": 5,
+   "when": {
+    "style": "soldier"
+   },
+   "seg": 3,
+   "r": 0.0028
+  },
+  {
+   "id": "hairBack",
+   "type": "sweep",
+   "material": "hair",
+   "path": [
+    [
+     -0.03,
+     0.262,
+     0.016
+    ],
+    [
+     -0.036,
+     0.25,
+     -0.005
+    ],
+    [
+     -0.02,
+     0.246,
+     -0.032
+    ],
+    [
+     0.02,
+     0.246,
+     -0.032
+    ],
+    [
+     0.036,
+     0.25,
+     -0.005
+    ],
+    [
+     0.03,
+     0.262,
+     0.016
+    ]
+   ],
+   "sides": 6,
+   "when": {
+    "style": "soldier"
+   },
+   "seg": 3,
+   "r": 0.009
+  },
+  {
+   "id": "jaw",
+   "type": "hinge",
+   "pivot": [
+    0,
+    0.246,
+    -0.02
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "max": 16,
+   "parts": [
+    {
+     "id": "chin",
+     "type": "box",
+     "material": "skin",
+     "size": [
+      0.026,
+      0.019,
+      0.012
+     ],
+     "at": [
+      0,
+      0.2405,
+      0.0295
+     ],
+     "when": {
+      "style": "soldier"
+     }
+    },
+    {
+     "id": "teeth",
+     "type": "box",
+     "material": "white",
+     "size": [
+      0.02,
+      0.006,
+      0.004
+     ],
+     "at": [
+      0,
+      0.247,
+      0.034
+     ],
+     "when": {
+      "style": "soldier"
+     }
+    },
+    {
+     "id": "beard",
+     "type": "loft",
+     "material": "hair",
+     "stations": [
+      [
+       -0.014,
+       0.003,
+       -0.003,
+       0.003
+      ],
+      [
+       0,
+       0.011,
+       -0.006,
+       0.006
+      ],
+      [
+       0.008,
+       0.012,
+       -0.006,
+       0.006
+      ]
+     ],
+     "round": 0.002,
+     "at": [
+      0,
+      0.228,
+      0.036,
+      0,
+      0,
+      90
+     ],
+     "when": {
+      "style": "soldier"
+     }
+    },
+    {
+     "id": "lever",
+     "type": "box",
+     "material": "red",
+     "size": [
+      0.016,
+      0.0886,
+      0.007
+     ],
+     "at": [
+      0.0,
+      0.205,
+      -0.041,
+      0.0,
+      25.4077,
+      -180.0
+     ],
+     "when": {
+      "style": "soldier"
+     }
+    },
+    {
+     "id": "jawArm",
+     "type": "box",
+     "material": "red",
+     "size": [
+      0.02,
+      0.012,
+      0.055
+     ],
+     "at": [
+      0,
+      0.238,
+      0.0
+     ],
+     "when": {
+      "style": "soldier"
+     }
+    }
+   ],
+   "when": {
+    "style": "soldier"
+   }
+  }
+ ]
+}

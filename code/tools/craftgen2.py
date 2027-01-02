@@ -328,13 +328,26 @@ def wooden_spoon():
 # with three rivets) or an OLD one (a narrow iron blade, wooden scales, brass rivets) -- the handle up +y, its edge +x
 def kitchen_knife():
     C, O = {"style": "chef"}, {"style": "old"}
-    return item("Kitchen knife", "tool", "a kitchen knife, the handle up +y and its edge toward +x: a chef's knife with a broad blade curving to the tip, a bolster and a riveted black handle (style chef), or an old one with a narrow iron blade, wooden scales and brass rivets (old)",
-        {"style": {"pick": ["chef", "old"]}},
-        {"steel": "steel", "iron": "iron", "handle": {"pick": ["plastic-black", "walnut", "ebony"]}, "scales": {"pick": ["walnut", "oak", "bone", "horn"]}, "rivet": "brass"}, [
+    # the others by their blade's outline (edge toward +x), its thickness, the handle: Japanese ones round and of pale wood
+    more = {
+        "santoku": ([[0, 0.115], [0.046, 0.115], [0.047, 0.2], [0.043, 0.25], [0.03, 0.276], [0.012, 0.292], [0, 0.285]], 0.002, "west"),
+        "gyuto": ([[0, 0.125], [0.046, 0.125], [0.045, 0.22], [0.034, 0.3], [0.016, 0.35], [0, 0.368]], 0.002, "japan"),
+        "nakiri": ([[0, 0.125], [0.05, 0.125], [0.051, 0.283], [0.046, 0.292], [0.006, 0.292], [0, 0.284]], 0.0018, "japan"),
+        "deba": ([[0, 0.125], [0.053, 0.125], [0.054, 0.18], [0.045, 0.235], [0.024, 0.275], [0, 0.297]], 0.005, "japan"),
+        "bread": ([[0, 0.115]] + [[0.03 + (0.0025 if i % 2 else 0), 0.118 + 0.0055 * i] for i in range(38)] + [[0.02, 0.334], [0, 0.334]], 0.0018, "west"),
+        "fillet": ([[0, 0.115], [0.02, 0.115], [0.0165, 0.14], [0.0155, 0.22], [0.011, 0.28], [0, 0.318], [-0.001, 0.25]], 0.0014, "west"),
+    }
+    west, japan = [{"style": [k for k, v in more.items() if v[2] == h]} for h in ("west", "japan")]
+    return item("Kitchen knife", "tool", "a kitchen knife, the handle up +y and its edge toward +x: a chef's knife with a broad blade curving to the tip, a bolster and a riveted black handle (style chef), or an old one with a narrow iron blade, wooden scales and brass rivets (old); the household knives of Japan, the santoku for all three things with its dropped back, the long gyuto for meat, the square nakiri for greens, the thick-backed deba that splits a fish; the long saw-toothed bread knife and the thin limber fillet knife",
+        {"style": {"pick": ["chef", "old", "santoku", "gyuto", "nakiri", "deba", "bread", "fillet"]}},
+        {"steel": "steel", "iron": "iron", "handle": {"pick": ["plastic-black", "walnut", "ebony"]}, "scales": {"pick": ["walnut", "oak", "bone", "horn"]}, "pale": {"pick": ["birch", "pine"]}, "ferrule": "horn", "rivet": "brass"}, [
             plate("blade", "steel", [[-0.004, 0.115], [0.042, 0.115], [0.043, 0.16], [0.036, 0.23], [0.02, 0.28], [-0.004, 0.32], [-0.004, 0.2]], 0.0022, when=C),
+            *[plate(k, "steel", outline, t, when={"style": k}) for k, (outline, t, _) in more.items()],
             box("bolster", "steel", [0.046, 0.012, 0.01], [0.018, 0.112, 0], when=C),
-            box("handleC", "handle", [0.026, 0.11, 0.017], [0.01, 0.052, 0], when=C),
-            rod("rivetsC", "steel", 0.0028, [0, 0, -0.009], [0, 0, 0.009], 6, at=[[0.01, 0.025, 0], [0.01, 0.055, 0], [0.01, 0.085, 0]], when=C),
+            box("neck", "steel", [0.02, 0.012, 0.01], [0.01, 0.112, 0], when=west),
+            box("handleC", "handle", [0.026, 0.11, 0.017], [0.01, 0.052, 0], when={"style": ["chef", *west["style"]]}),
+            rod("rivetsC", "steel", 0.0028, [0, 0, -0.009], [0, 0, 0.009], 6, at=[[0.01, 0.025, 0], [0.01, 0.055, 0], [0.01, 0.085, 0]], when={"style": ["chef", *west["style"]]}),
+            rod("handleJ", "pale", 0.0125, [0.012, 0, 0], [0.012, 0.096, 0], 8, when=japan), rod("ferruleJ", "ferrule", 0.0131, [0.012, 0.094, 0], [0.012, 0.115, 0], 8, when=japan), box("tangJ", "steel", [0.013, 0.014, 0.003], [0.012, 0.12, 0], when=japan),
             plate("bladeO", "iron", [[-0.003, 0.105], [0.022, 0.105], [0.021, 0.2], [0.014, 0.25], [-0.003, 0.275], [-0.003, 0.2]], 0.0025, when=O),
             box("scales", "scales", [0.022, 0.105, 0.016], [0.008, 0.052, 0], when=O),
             rod("rivetsO", "rivet", 0.0028, [0, 0, -0.0085], [0, 0, 0.0085], 6, at=[[0.008, 0.02, 0], [0.008, 0.075, 0]], when=O),
@@ -988,7 +1001,7 @@ ITEMS2.update({
 def main():
     for k, v in ITEMS2.items(): write(k, v)
     ipath = os.path.join(ROOT, "assets", "index.json")
-    lock = open(ipath + ".lock", "w"); fcntl.flock(lock, fcntl.LOCK_EX)   # (other generators write the catalogue too)
+    lock = open("/home/martin/store/apps/multiverse/temp/index.lock", "w"); fcntl.flock(lock, fcntl.LOCK_EX)   # (other generators write the catalogue too)
     index = json.load(open(ipath))
     cats = {c["name"]: c for c in index["categories"]}
     where = {"tools": "Items: tools", "furniture": "Items: furniture", "tableware": "Items: tools", "modern": "Modern: furniture"}

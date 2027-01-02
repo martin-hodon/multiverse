@@ -1,0 +1,244 @@
+{
+ "name":"goshawk",
+ "kind":"parts",
+ "flags":{"fly":{"alt":[8,60],"speed":[5,9],"hz":0.6},"active":"day","print":"bird"},
+ "parts":[
+{"id":"body","parent":null,"shape":"capsule","size":{"r":0.066,"len":0.2376},"geomRot":[0,0,90],"pos":[0.0,0.264,0.0],"color":"@back"},
+{
+"each":"id parent shape size pos color rot",
+"rows":[
+["head","body","sphere",{"r":0.0627},[0.1914,0.0462,0.0],"@head"],
+["beak","head","cone",{"r":0.0198,"h":0.0561},[0.0594,-0.0066,0.0],"@beak",[0,0,-105]]
+]
+},
+{
+"both":[
+{"id":"eyeL","parent":"head","shape":"capsule","size":{"r":0.0132,"r2":0.0132,"len":0.0245},"pos":[0.0518,0.0225,0.0273],"rot":[90,0,39.8056],"pivot":[0.0,0.0122,0.0],"color":"#4c3a0b","edge":0,"dot":{"iris":"#d9a520","pupil":"round","round":true,"role":"eye"}}
+],
+"but":{"0":{"pos":[0.0362,0.0225,-0.0461],"rot":[90,0,-39.8056]}}
+},
+{"id":"tail","parent":"body","shape":"tri","size":{"a":[-0.0792,0.0,0.0924],"b":[-0.0792,0.0,-0.0924],"c":[-0.3828,0.0132,0.0],"r":0.0145},"pos":[0.0,0.0,0.0],"color":"@tail"},
+{
+"both":[
+{
+"color":"@back",
+"each":"id parent shape size anim pos fold",
+"rows":[
+["wingL","body","tri",{"a":[0.1584,0.033,0.0396],"b":[-0.198,0.033,0.0792],"c":[-0.0264,0.033,0.4752],"r":0.0165},{"axis":"x","deg":30,"speed":0.7,"phase":0,"wing":true},[0.0198,0.0264,0.0462]],
+["wristL","wingL","sphere",{"r":0.0066},{"axis":"y","deg":-28,"speed":0.7,"phase":-1.891,"flick":1,"wing":true},[0.0,0.0103,0.2574],[0,0,0]],
+["handL","wristL","",{"r":0.0066},{"axis":"x","deg":16,"speed":0.7,"phase":-0.8,"wing":true},[0.0,0.0,0.0],[0,0,0]]
+]
+}
+]
+},
+{
+"both":[
+{
+"shape":"sphere",
+"each":"id parent size color pos tuck perchPitch",
+"rows":[
+["legL","body",{"r":0.0165},"@thigh",[-0.033,-0.0275,0.0352],-27.7],
+["shinL","legL",{"r":0.0125},"@foot",[-0.0541,-0.0405,0],-19.6],
+["footL","shinL",{"r":0.0072},"",[-0.0411,-0.0523,0],47.3,45]
+]
+}
+]
+},
+{
+"shape":"sphere",
+"size":{"r":0.0057},
+"color":"@foot",
+"each":"id parent curl",
+"columns":{"pos":{"packed":"#2P#&|%#&&#&L","row":3,"per":10000,"back":3}},
+"rows":[
+["toeL0","footL",{"len":0.044,"r0":0.055,"dir":1}],
+["toeR0","footR",{"len":0.044,"r0":0.055,"dir":1}],
+["toeL1","footL",{"len":0.0396,"r0":0.055,"dir":1}],
+["toeR1","footR",{"len":0.0396,"r0":0.055,"dir":1}],
+["toeL2","footL",{"len":0.0374,"r0":0.055,"dir":1}],
+["toeR2","footR",{"len":0.0374,"r0":0.055,"dir":1}]
+]
+},
+{
+"shape":"sphere",
+"size":{"r":0.0074},
+"color":"@foot",
+"curl":{"len":0.033,"r0":0.055,"dir":-1},
+"each":"id parent pos",
+"rows":[["toeL3","footL",[0,0,0.0004]],["toeR3","footR",[0,0,-0.0004]]]
+}
+],
+ "_about":"a goshawk, the hawk of the deep forest and the falconer's provider of meat: a buzzard's size and built to chase between the trees -- SHORT BROAD ROUNDED wings and a LONG TAIL crossed by four dark bands; slate grey above, white below with fine grey BARS over breast, belly and thighs, a dark cap and cheek with the WHITE BROW between, the eye a burning orange; stout yellow legs. Coat: young (brown, buff below, a yellow eye). Variants: `tiercel`, the male, a sixth smaller; `sparrowhawk` (Accipiter nisus), the same hawk at half the size, blue-grey and barred rusty below, the terror of the garden's small birds, and `sparrowhawk hen`, brown-grey and larger (code/tools/creaturegen/rework/living5/birds.py)",
+ "colors":{
+"back":"#56616c",
+"chest":"#e9ebea",
+"belly":"#eef0ee",
+"head":"#3c464f",
+"nape":"#4a555f",
+"crown":"#2f383f",
+"face":"#8c969c",
+"beak":"#2a2c30",
+"cere":"#dfc24a",
+"thigh":"#eceeec",
+"foot":"#ecc43a",
+"talon":"#131110",
+"eye":"#e0661e",
+"remex":"#87919a",
+"remTip":"#48525b",
+"pTip":"#3a434b",
+"cov":"#56616c",
+"covTip":"#65717c",
+"lining":"#e6e8e7",
+"tail":"#77828c",
+"tailTip":"#dfe3e4",
+"edge":"#56616c",
+"streak":"#98a1a6",
+"brow":"#f2f4f2",
+"bar":"#a6adb1"
+},
+ "sculpt":{
+"_about":"x forward, y up, z left, metres; aloft (the wings' rest is the glide); authored at the eagle's size and scaled 0.66",
+"mesh":{"tris":[3600,1000]},
+"eyes":{"at":[0.2244,0.3155,0.0238],"from":[0.198,0.3102,0.0],"r":0.0076,"iris":"@eye","pupil":"round","sink":0.7,"socket":1.08},
+"shape":[
+{
+"type":"ell",
+"k":0.033,
+"pat":"stripes",
+"frame":{"o":"$body","u":[1,0.35,0],"v":[0,-1,0],"r":0.016},
+"each":"id c r color",
+"rows":[["chest",[0.066,0.2561,0.0],[0.132,0.0581,0.066],"@chest"],["belly",[-0.0396,0.2442,0.0],[0.132,0.0561,0.0561],"@belly"]]
+},
+{
+"type":"ell",
+"color":"@back",
+"each":"id c r k",
+"rows":[
+["back",[-0.0132,0.2871,0.0],[0.1452,0.033,0.0561],0.0264],
+["mantle",[0.0462,0.2983,0.0],[0.1452,0.0277,0.0528],0.0198],
+["rump",[-0.132,0.2673,0.0],[0.066,0.0363,0.0429],0.0264]
+]
+},
+{
+"bone":"head",
+"each":"id type color c= r= k kc mirror rot pts|5|10000|0 up flat sides keel",
+"columns":{
+"c":{"packed":"dk%yS'##m5=##x)c-##Z1o2##g%s/[,S&2s%o+c(|-c(x)U(k.j.T+h'|-Y%","row":3,"per":10000,"back":0},
+"r":{"packed":"Q:W4R5f;l5]8f%x)/f%^.~(=].g,Z'Y*w)2b(y'Z%q*S+[.p(W*y0y';","row":3,"per":10000,"back":1}
+},
+"rows":[
+["nape","ell","@nape",0,0,0.0198,0.0231],
+["skull","","@head",0,0,0.0165,0.0066],
+["crown","","@crown",0,0,0.0099,0.0165],
+["face","","@face",0,0,0.0132,0.0053],
+["brow","","@head",0,0,0.0053,0.0026,true,[0,0,-8]],
+["shelf","","",0,0,0.0026,0.0013,true,[0,0,-10]],
+["cere","","@cere",0,0,0.0033,0.0007],
+["gape","","",0,0,0.0026,0.001,true],
+["upper","horn","@beak",null,null,null,null,null,null,"Yb&t~&##_)pZ5m)^%##KzX%n(c&##f%Q@x&z'##W%oj&&l'##Y%e_'&?##=##",[0.2227,0.9749,0.0],1,14,0.06],
+["lower","","",null,null,null,null,null,null,"Wb&j~&##i'u|3e)[%##K[g%u'n%##W%ea%_%^%##f%##",[-0.2263,-0.9741,-0.0],1,14],
+["browW","ell","@brow",0,0,0.0026,0.0013,true,[0,0,-6]],
+["cheek","","@head",0,0,0.0053,0.004,true]
+]
+},
+{
+"type":"ell",
+"kc":0.0066,
+"each":"id c r k color bone pat frame",
+"rows":[
+["throat",[0.1782,0.2805,0.0],[0.0396,0.0198,0.0297],0.0132,"@chest","head","stripes",{"o":"$body","u":[1,0.35,0],"v":[0,-1,0],"r":0.016}],
+["vent",[-0.132,0.2475,0.0],[0.0528,0.0264,0.0363],0.0198,"@brow"]
+]
+},
+{
+"type":"ell",
+"k":0.0079,
+"color":"@back",
+"mirror":true,
+"each":"id bone",
+"columns":{
+"c":{"packed":"{;oy&_Gm6ex&v)##%#&&&s(1j+c(.l*%&&","row":3,"per":10000,"back":1},
+"r":{"packed":"d>`(]9##+#&)#&+##OIAk&)##i&)##","row":3,"per":10000,"back":0}
+},
+"rows":[["arm0","wingL"],["+",""],["+",""],["+",""],["hand0","handL"],["+",""],["+",""]]
+},
+{
+"type":"ell",
+"bone":"wingL",
+"r":[0.0248,0.0042,0.0644],
+"k":0.003,
+"kc":0.0025,
+"color":"@lining",
+"mirror":true,
+"each":"id",
+"columns":{"c":{"packed":"oEmw&hPh*g%YHh*e%YH","row":3,"per":10000,"back":0}},
+"rows":[["under0_0"],["+"],["+"]]
+},
+{
+"type":"tube",
+"color":"@back",
+"mirror":true,
+"each":"id bone pts|4|10000|0 k",
+"rows":[["edge","wingL","yO_y&d>d(i7b(jd&X&",0.0059],["edgeH","handL","cd%o}&|~&[&l5_'Ww%K",0.005]]
+},
+{"id":"sec","type":"feathers","rows":[{"w":0.0317,"bone":"wingL","each":"","columns":{"at":{"packed":"g'Zy&g;o%Tx&X)&&%%##&U%##%","row":3,"per":10000,"back":1},"to":{"packed":"vj%Zy&d>^g%Tx&Y(|&&*x,##Ap(##I","row":3,"per":10000,"back":1}},"rows":[[],[],[],[],[]]}],"n":10,"outline":"round","up":[0,1,0],"camber":0.1,"curve":-0.01,"stagger":0.001,"seed":11,"bars":{"n":5,"dark":0.65},"color":"@remex","tip":"@remTip","mirror":true},
+{"id":"prim","type":"feathers","rows":[{"w":0.033,"bone":"handL","each":"","columns":{"at":{"packed":"a?y}&vV'AFT7IHT7OFT7W%FT7","row":3,"per":10000,"back":0},"to":{"packed":"SW%`|&wb's08VEX&B~De+HZA|0NW<","row":3,"per":10000,"back":0}},"rows":[[],[],[],[],[]]}],"n":6,"outline":"flight","up":[0,1,0],"camber":0.1,"curve":0.04,"lift":-0.0013,"stagger":0.001,"seed":12,"bars":{"n":5,"dark":0.62},"color":"@remex","tip":"@pTip","mirror":true},
+{"id":"lesser","type":"feathers","rows":[{"w":0.0271,"bone":"wingL","each":"","columns":{"at":{"packed":"|Jn|&|<fAiz&y?<,|&","row":3,"per":10000,"back":1},"to":{"packed":"o-g{&d>+by&d><*|&","row":3,"per":10000,"back":1}},"rows":[[],[],[]]}],"n":3,"outline":"round","up":[0,1,0],"camber":0.12,"curve":-0.02,"lift":0.002,"stagger":0.0007,"seed":13,"color":"@cov","tip":"@covTip","mirror":true},
+{"id":"greater","type":"feathers","rows":[{"w":0.0284,"bone":"wingL","each":"","columns":{"at":{"packed":"v:i}&|<`1x}&Q@<n&v&","row":3,"per":10000,"back":1},"to":{"packed":"U9s{&V?lBly&q=<(|&","row":3,"per":10000,"back":1}},"rows":[[],[],[]]}],"n":5,"outline":"round","up":[0,1,0],"camber":0.12,"curve":-0.02,"lift":0.001,"stagger":0.0007,"seed":14,"color":"@cov","tip":"@covTip","mirror":true},
+{"id":"ulesser","type":"feathers","rows":[{"w":0.0238,"bone":"wingL","each":"","columns":{"at":{"packed":"jFZu&|<V@ts&r.F,d([%/Y+","row":3,"per":10000,"back":1},"to":{"packed":"Y,|t&^>v%hs&c-J,b(^%/U+","row":3,"per":10000,"back":1}},"rows":[[],[],[],[]]}],"n":6,"outline":"round","up":[0,-1,0],"camber":0.05,"curve":0,"lift":0.0016,"stagger":0.0007,"seed":17,"bars":{"n":3,"dark":0.8},"color":"@lining","tip":"@lining","mirror":true},
+{"id":"ugreater","type":"feathers","rows":[{"w":0.0264,"bone":"wingL","each":"","columns":{"at":{"packed":"a9Zu&|<{2ts&r.F,d([%/Y+","row":3,"per":10000,"back":1},"to":{"packed":"s4xt&x>X;ds&v,H,d(`%1Y+","row":3,"per":10000,"back":1}},"rows":[[],[],[],[]]}],"n":8,"outline":"round","up":[0,-1,0],"camber":0.05,"curve":0,"lift":0.0008,"stagger":0.0007,"seed":18,"bars":{"n":4,"dark":0.8},"color":"@lining","tip":"@lining","mirror":true},
+{"id":"pcov","type":"feathers","rows":[{"w":0.0277,"bone":"handL","each":"at to","rows":[[[0.0915,0.3086,0.3102],[0.0065,0.306,0.3221]],[[0.08,0.312,0.396],[-0.0006,0.3094,0.4253]],[[0.0686,0.3091,0.4814],[-0.0043,0.3128,0.5273]]]}],"n":2,"outline":"round","up":[0,1,0],"camber":0.12,"lift":0.0007,"seed":14,"color":"@cov","tip":"@covTip","mirror":true},
+{"id":"tail","type":"feathers","rows":[{"w":0.033,"each":"","columns":{"at":{"packed":"Qp%wo&Z3[%8c*#&u,#&u,]%7c*","row":3,"per":10000,"back":0},"to":{"packed":"q}'^p&XOX,##s8t'##c:u'##c:Y,##s8","row":3,"per":10000,"back":0}},"rows":[[],[],[],[],[]]}],"n":7,"outline":"round","up":[0,1,0],"camber":0.1,"curve":0.02,"stagger":0.001,"seed":21,"bars":{"n":4,"dark":0.5},"color":"@tail","tip":"@tailTip"},
+{
+"mirror":true,
+"tag":"perchleg",
+"each":"id type bone color pts|4|10000|0 kc c r rot",
+"columns":{"k":{"packed":"Z1c(j5y%T'w'#(>3","row":1,"per":10000,"back":2,"flat":1}},
+"rows":[
+["trouser","ell","legL","@thigh",null,null,[-0.0601,0.2163,0.0352],[0.0419,0.033,0.0281],[0,0,-143.2]],
+["cuff","","","",null,null,[-0.0726,0.2049,0.0352],[0.0248,0.0297,0.0264]],
+["tarsus","tube","shinL","@foot","qJV|%o3k)q2{8##U%"],
+["toe0","","toeL0","","{Z%{f%o3Z'V'r'##-d&](##+o%m(##-Fu(##+"],
+["claw0","","","@talon","QS%hT%o3h&7v'##Et%b'##Cy&g&##C",0.0007],
+["toe1","","+","@foot","{Z%{f%n4Z'n&U'q%-S&j'o%+e%x'o%-HT(o%+"],
+["claw1","","","@talon","RT%_W%];h&1p'e%En%f'g%Cq&q&e%C",0.0007],
+["toe2","","+","@foot","{Z%{f%r2Z'j&}&d%-Q&`'b%+g%p'd%-Lx'd%+"],
+["claw2","","","@talon","RT%SX%T-h&)p'`%Eh%h'`%Ck&u&^%C",0.0007],
+["toe3","","+","@foot","aZ%jg%w3W(q&d&//S'S&-/^'m%/-d'Z%//"],
+["claw3","","","@talon","wg%un%v2]'}(43Os(d%3M|'S'1M",0.0009]
+]
+}
+]
+},
+ "coats":[
+{
+"each":"name back head nape crown face chest belly thigh bar cov covTip remex remTip pTip tail eye lining brow",
+"rows":[
+["goshawk"],
+[""],
+["goshawk, young","#6b5138","#7a5c3e","#7a5c3e","#654a32","#c4a47c","#dcc09a","#e2caa6","#dcc09a","#5c4128","#6b5138","#9a7a56","#9a8468","#5a442e","#463420","#94795a","#e6c83a","#dcc8a8","#e8d6b8"]
+]
+}
+],
+ "variants":{
+"tiercel":{"scale":0.86},
+"sparrowhawk":{
+"scale":0.5,
+"colors":{
+"back":"#5e7186",
+"head":"#56697e",
+"nape":"#56697e",
+"crown":"#4c5e72",
+"cov":"#5e7186",
+"chest":"#f0e2d2",
+"belly":"#f4ebe0",
+"thigh":"#f0dcc8",
+"face":"#d08a58",
+"eye":"#f0a02a",
+"brow":"#e8d8c8"
+}
+},
+"sparrowhawk hen":{"scale":0.6,"colors":{"back":"#6e6a64","head":"#67635d","nape":"#67635d","crown":"#5a5650","cov":"#6e6a64","face":"#a8a094","eye":"#f0c83a"}}
+},
+ "_variants":"VARIANTS: tiercel (the male goshawk); sparrowhawk (the small blue-grey cock, rusty below) and sparrowhawk hen"
+}

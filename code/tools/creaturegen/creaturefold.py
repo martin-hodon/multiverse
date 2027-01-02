@@ -272,14 +272,18 @@ def folded_text(doc):
 
 
 def write(path, doc):
-    t = folded_text(doc)
-    with open(path, "w", encoding="utf-8") as f: f.write(t)
+    _put(path, folded_text(doc))
+
+
+def _put(path, t):   # (a file beside it, then in its place: whoever reads meanwhile gets the old one whole)
+    with open(path + ".new", "w", encoding="utf-8") as f: f.write(t)
+    os.replace(path + ".new", path)
 
 
 def _one(job):
     path, dry, opened = job; before = os.path.getsize(path); t = lines(read(path)) + "\n" if opened else folded_text(read(path))
     if not dry:
-        with open(path, "w", encoding="utf-8") as f: f.write(t)
+        _put(path, t)
     return path, before, len(t.encode())
 
 

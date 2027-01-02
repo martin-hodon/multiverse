@@ -1,0 +1,541 @@
+{
+ "kind": "item",
+ "name": "Cut stones",
+ "category": "jewelry",
+ "era": "-3000-2030",
+ "region": "everywhere",
+ "_about": "PRECIOUS STONES on the jeweller's cushion (`cut`): three BRILLIANTS, whose fifty-eight facets throw back all the light that falls in, the cut of Venice and Antwerp since 1650; or CABOCHONS, ground to a smooth dome without a facet, as all stones were set from Sumer to the crown of Charlemagne, and as star sapphires and opals still are. Made as large as plums, as the great ones are",
+ "params": {
+  "cut": {
+   "pick": [
+    "brilliant",
+    "cabochon"
+   ]
+  }
+ },
+ "materials": {
+  "cushion": {
+   "pick": [
+    "velvet-blue",
+    "velvet-red",
+    "velvet-green"
+   ]
+  },
+  "gold": "gold",
+  "stone0": {
+   "pick": [
+    "ruby",
+    "sapphire",
+    "emerald",
+    "garnet",
+    "glass-light"
+   ]
+  },
+  "stone1": {
+   "pick": [
+    "sapphire",
+    "emerald",
+    "ruby"
+   ]
+  },
+  "stone2": {
+   "pick": [
+    "glass-light",
+    "garnet",
+    "glass-yellow"
+   ]
+  },
+  "stone3": {
+   "pick": [
+    "turquoise",
+    "garnet",
+    "jade"
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "cushion",
+   "type": "box",
+   "material": "cushion",
+   "size": [
+    0.2,
+    0.024,
+    0.14
+   ],
+   "at": [
+    0,
+    0.0125,
+    0
+   ],
+   "round": 0.011
+  },
+  {
+   "id": "tassels",
+   "type": "sphere",
+   "material": "gold",
+   "r": 0.007,
+   "at": [
+    [
+     -0.1,
+     0.0125,
+     -0.07
+    ],
+    [
+     -0.1,
+     0.0125,
+     0.07
+    ],
+    [
+     0.1,
+     0.0125,
+     -0.07
+    ],
+    [
+     0.1,
+     0.0125,
+     0.07
+    ]
+   ],
+   "sides": 8
+  },
+  {
+   "id": "rings",
+   "type": "lathe",
+   "material": "gold",
+   "profile": [
+    [
+     0.0125,
+     0
+    ],
+    [
+     0.0145,
+     0
+    ],
+    [
+     0.0145,
+     0.0085
+    ],
+    [
+     0.0125,
+     0.0085
+    ],
+    [
+     0.0125,
+     0
+    ]
+   ],
+   "sides": 16,
+   "caps": false,
+   "when": {
+    "cut": "brilliant"
+   },
+   "at": [
+    [
+     -0.055,
+     0.0235,
+     0
+    ],
+    [
+     0.0,
+     0.0235,
+     0.012
+    ],
+    [
+     0.055,
+     0.0235,
+     -0.004
+    ]
+   ]
+  },
+  {
+   "id": "crown0",
+   "type": "lathe",
+   "material": "stone0",
+   "profile": [
+    [
+     0.019,
+     0.0
+    ],
+    [
+     0.019,
+     0.0008
+    ],
+    [
+     0.0156,
+     0.0042
+    ],
+    [
+     0.0106,
+     0.0065
+    ],
+    [
+     0,
+     0.0065
+    ]
+   ],
+   "sides": 8,
+   "faceted": true,
+   "when": {
+    "cut": "brilliant"
+   },
+   "at": [
+    -0.055,
+    0.0418,
+    0
+   ]
+  },
+  {
+   "id": "pavilion0",
+   "type": "lathe",
+   "material": "stone0",
+   "profile": [
+    [
+     0,
+     -0.0163
+    ],
+    [
+     0.0095,
+     -0.0082
+    ],
+    [
+     0.019,
+     0.0
+    ]
+   ],
+   "sides": 8,
+   "faceted": true,
+   "caps": false,
+   "when": {
+    "cut": "brilliant"
+   },
+   "at": [
+    -0.055,
+    0.0418,
+    0
+   ]
+  },
+  {
+   "id": "crown1",
+   "type": "lathe",
+   "material": "stone1",
+   "profile": [
+    [
+     0.022,
+     0.0
+    ],
+    [
+     0.022,
+     0.0009
+    ],
+    [
+     0.018,
+     0.0048
+    ],
+    [
+     0.0123,
+     0.0075
+    ],
+    [
+     0,
+     0.0075
+    ]
+   ],
+   "sides": 8,
+   "faceted": true,
+   "when": {
+    "cut": "brilliant"
+   },
+   "at": [
+    0,
+    0.0444,
+    0.012
+   ]
+  },
+  {
+   "id": "pavilion1",
+   "type": "lathe",
+   "material": "stone1",
+   "profile": [
+    [
+     0,
+     -0.0189
+    ],
+    [
+     0.011,
+     -0.0095
+    ],
+    [
+     0.022,
+     0.0
+    ]
+   ],
+   "sides": 8,
+   "faceted": true,
+   "caps": false,
+   "when": {
+    "cut": "brilliant"
+   },
+   "at": [
+    0,
+    0.0444,
+    0.012
+   ]
+  },
+  {
+   "id": "crown2",
+   "type": "lathe",
+   "material": "stone2",
+   "profile": [
+    [
+     0.0185,
+     0.0
+    ],
+    [
+     0.0185,
+     0.0007
+    ],
+    [
+     0.0152,
+     0.0041
+    ],
+    [
+     0.0104,
+     0.0063
+    ],
+    [
+     0,
+     0.0063
+    ]
+   ],
+   "sides": 8,
+   "faceted": true,
+   "when": {
+    "cut": "brilliant"
+   },
+   "at": [
+    0.055,
+    0.0414,
+    -0.004
+   ]
+  },
+  {
+   "id": "pavilion2",
+   "type": "lathe",
+   "material": "stone2",
+   "profile": [
+    [
+     0,
+     -0.0159
+    ],
+    [
+     0.0092,
+     -0.008
+    ],
+    [
+     0.0185,
+     0.0
+    ]
+   ],
+   "sides": 8,
+   "faceted": true,
+   "caps": false,
+   "when": {
+    "cut": "brilliant"
+   },
+   "at": [
+    0.055,
+    0.0414,
+    -0.004
+   ]
+  },
+  {
+   "id": "dome0",
+   "type": "lathe",
+   "material": "stone0",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.017,
+     0
+    ],
+    [
+     0.017,
+     0.0026
+    ],
+    [
+     0.0136,
+     0.0094
+    ],
+    [
+     0.0071,
+     0.0133
+    ],
+    [
+     0,
+     0.0143
+    ]
+   ],
+   "sides": 18,
+   "smooth": true,
+   "curve": 2,
+   "stretch": [
+    1.25,
+    1,
+    1
+   ],
+   "when": {
+    "cut": "cabochon"
+   },
+   "at": [
+    -0.06,
+    0.0235,
+    0.0
+   ]
+  },
+  {
+   "id": "dome1",
+   "type": "lathe",
+   "material": "stone1",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.019,
+     0
+    ],
+    [
+     0.019,
+     0.0028
+    ],
+    [
+     0.0152,
+     0.0105
+    ],
+    [
+     0.008,
+     0.0148
+    ],
+    [
+     0,
+     0.016
+    ]
+   ],
+   "sides": 18,
+   "smooth": true,
+   "curve": 2,
+   "stretch": [
+    1.25,
+    1,
+    1
+   ],
+   "when": {
+    "cut": "cabochon"
+   },
+   "at": [
+    -0.008,
+    0.0235,
+    0.02
+   ]
+  },
+  {
+   "id": "dome2",
+   "type": "lathe",
+   "material": "stone3",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.021,
+     0
+    ],
+    [
+     0.021,
+     0.0032
+    ],
+    [
+     0.0168,
+     0.0116
+    ],
+    [
+     0.0088,
+     0.0164
+    ],
+    [
+     0,
+     0.0176
+    ]
+   ],
+   "sides": 18,
+   "smooth": true,
+   "curve": 2,
+   "stretch": [
+    1.25,
+    1,
+    1
+   ],
+   "when": {
+    "cut": "cabochon"
+   },
+   "at": [
+    0.05,
+    0.0235,
+    0.0
+   ]
+  },
+  {
+   "id": "dome3",
+   "type": "lathe",
+   "material": "stone2",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.014,
+     0
+    ],
+    [
+     0.014,
+     0.0021
+    ],
+    [
+     0.0112,
+     0.0077
+    ],
+    [
+     0.0059,
+     0.0109
+    ],
+    [
+     0,
+     0.0118
+    ]
+   ],
+   "sides": 18,
+   "smooth": true,
+   "curve": 2,
+   "stretch": [
+    1.25,
+    1,
+    1
+   ],
+   "when": {
+    "cut": "cabochon"
+   },
+   "at": [
+    0.0,
+    0.0235,
+    -0.032
+   ]
+  }
+ ]
+}

@@ -234,6 +234,7 @@ function speciesOf(kind, own = {}) {
   }
   throw new Error(`plants: no kind "${kind}"`);
 }
+function knownKind(kind, own) { try { speciesOf(kind, own); return true; } catch (e) { console.warn(e.message + " -- left out"); return false; } }
 // an instance's tint (-1..1) and its fruit slot in one float, and the shader's way back
 const packTint = (tint, slot) => tint + 4 * slot;
 const unpackTint = (y) => { const slot = y.div(4).round(); return { slot, tint: y.sub(slot.mul(4)) }; };
@@ -478,7 +479,9 @@ export function createPlantField(scene, { species = {} } = {}) {
   const field = {
     group, SEASON,
     // a plant: its kind, where it stands (y: the ground), turned by yaw; as grown, or scaled (scale), or to a height in metres
+    // (null for a kind nobody knows -- a marker's misspelt species: it is named on the console, and the rest still grows)
     add(kind, x, y, z, { yaw = 0, scale = 1, height = 0, seed = all.length } = {}) {
+      if (!knownKind(kind, species)) return null;
       const { key, S, slot } = speciesOf(kind, species), K = kindOf(key, S), it = instance(K, slot, kind, x, y, z, yaw, scale, seed, height);
       K.instances.push(it); all.push(it);
       return { kind, variant: it.v, info: scaledInfo(K.variants[it.v].info, it.scale), position: { x, y, z }, rotY: yaw };

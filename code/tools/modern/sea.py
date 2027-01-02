@@ -122,6 +122,12 @@ def hull_half(lines, B, t, y):
     return hb * math.cos((lo + hi) / 2) ** (2 / n)
 
 
+def free_fall(x, D):
+    """the free-fall lifeboat, orange, its bow at x on its ramp over the stern's deck at D: launched aft"""
+    return [loft("lifeboat", "orange", [[-6.4, 0.2, 0.3, 1.1], [-5.5, 1.3, 0, 2.6, 1.0], [-1.0, 1.55, 0, 3.0, 1.2], [0, 1.0, 0.4, 2.4, 0.6]], [0.6, 0.8], seg=3, at=[x, D + 8.5, 0, 0, 0, 32]),
+            box("ramp", "white", [8.0, 0.4, 3.6], [x - 3.5, D + 6.4, 0, 0, 0, 32]), box("rampLeg", "white", [0.4, 7.0, 0.4], [[x - 2.5, D + 3.5, 1.6], [x - 2.5, D + 3.5, -1.6]])]
+
+
 def container_ship():
     # A PANAMAX-SIZED CONTAINER SHIP (~4,000 TEU, built ~1995-2010): 220 m over all, 32.2 m beam (the old Panama locks'
     # limit), 19 m moulded depth, ~12 m draught. The house aft with the bridge on top, its wings spanning the beam; the
@@ -252,10 +258,8 @@ def container_ship():
         box("funnelBand", "band", [6.4, 2.4, 7.0], [-97.6, hy + 3.4, 0]),
         box("funnelTop", "dark", [7.6, 0.8, 7.1], [-97.8, hy + 6.65, 0]),
         rod("exhaust", "dark", 0.7, [-98.5, hy + 6.5, 0], [-98.5, hy + 8.4, 0], 10, at=[[0, 0, 1.1], [0, 0, -1.1]]),
-        # (the free-fall lifeboat on its ramp over the stern, orange, launched aft; the life-raft canisters)
-        loft("lifeboat", "orange", [[-6.4, 0.2, 0.3, 1.1], [-5.5, 1.3, 0, 2.6, 1.0], [-1.0, 1.55, 0, 3.0, 1.2], [0, 1.0, 0.4, 2.4, 0.6]], [0.6, 0.8], seg=3, at=[-100.5, D + 8.5, 0, 0, 0, 32]),
-        box("ramp", "white", [8.0, 0.4, 3.6], [-104.0, D + 6.4, 0, 0, 0, 32]),
-        box("rampLeg", "white", [0.4, 7.0, 0.4], [[-103.0, D + 3.5, 1.6], [-103.0, D + 3.5, -1.6]]),
+        # (the free-fall lifeboat on its ramp over the stern; the life-raft canisters)
+        *free_fall(-100.5, D),
         rod("raft", "white2", 0.35, [-98.6, D + 2.95, 12.4], [-97.0, D + 2.95, 12.4], 10, along={"n": 2, "from": [0, 0, 0], "to": [2.2, 0, 0]}, mirror="z"),
     ]
     # the rail along both sides, the after deck to the forecastle, and round the stern
@@ -271,7 +275,7 @@ def container_ship():
     yaw = math.degrees(math.atan2(za - za2, 1.5))
     parts += [
         use("anchor", C + "stockless-anchor", [xa, ya, za, yaw, 0, 0], {"h": 3.8}, {"metal": "dark"}, mirror="z"),
-        ring("hawse", "dark", 0.55, 0.14, [xa, ya + 0.1, za - 0.2, yaw, 0, 0], mirror="z"),
+        ring("hawse", "dark", 0.55, 0.14, [xa, ya + 0.1, za - 0.2, yaw, 90, 0], mirror="z"),
         lathe("windlass", "machine", [[0, -0.9], [0.9, -0.9], [0.9, 0.9], [0, 0.9]], [L * .43, D + 3.5, 2.8, 0, 90, 0], mirror="z", sides=14),
         box("windlassBed", "machine", [3.0, 0.8, 7.0], [L * .43, D + 2.95, 0]),
         rod("chain", "dark", 0.18, [L * .43 + 0.5, D + 2.6, 2.8], [xa - 0.5, D + 2.6, za - 1.4], 6, mirror="z"),
@@ -282,7 +286,7 @@ def container_ship():
         rod("foreMast", "white", 0.3, [L * .455, D + 2.5, 0], [L * .455, D + 13.0, 0], 8),
         sphere("foreLight", "lamp", 0.3, [L * .455, D + 13.2, 0], sides=8),
         box("rudder", "bottom", [6.5, 10.0, 0.9], [X0 + 2.2, 7.0, 0]),
-        use("screw", C + "rotor", [X0 + 7.4, 4.6, 0, 0, 0, 90], {"n": 5, "R": 3.4, "c": 1.6, "t": 0.25, "pitch": 28, "hubR": 0.9, "hubH": 1.8}, {"blade": "bronze", "hub": "bronze"}),
+        use("screw", C + "rotor", [X0 + 7.4, 4.6, 0, 0, 0, 90], {"shape": "screw", "n": 5, "R": 3.4, "c": 1.6, "t": 0.25, "pitch": 28, "hubR": 0.9, "hubH": 1.8}, {"blade": "bronze", "hub": "bronze"}),
         rod("shaft", "bronze", 0.5, [X0 + 7.4, 4.6, 0], [X0 + 11, 4.6, 0], 8),
     ]
     return item("Container ship", "ship",

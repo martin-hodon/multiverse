@@ -140,7 +140,41 @@
 ]
 }
 ],
- "variants":{"cow":{"params":{"bull":false,"cow":true},"scale":0.86,"colors":{}}},
+ "variants":{
+"cow":{"params":{"bull":false,"cow":true},"scale":0.86,"colors":{}},
+"embolotherium":{
+"own":true,
+"_about":"Embolotherium andrewsi, Late Eocene (37-34 Ma) of Mongolia: 5 m long, 2.5 m at the shoulder, the battering-ram beast -- where its American kin bore a pair of horns, its nose bones rose in one huge upright shovel, hollow, perhaps to make its voice boom.",
+"scale":1.05,
+"colors":{
+"body":"#7a6a58",
+"skin":"#7a6a58",
+"front":"#7a6a58",
+"ear":"#7a6a58",
+"tail":"#7a6a58",
+"back":"#685846",
+"belly":"#8e7e6a",
+"ram":"#64523f",
+"ramTip":"#3e3228"
+},
+"sculpt":{
+"shape":[
+{"drop":true,"each":"id","rows":[["boss"],["stem"],["stemCow"],["horn"],["hornCow"]]},
+{
+"type":"ell",
+"bone":"head",
+"each":"id color c r k rot op kc",
+"rows":[
+["ramFoot","@skin",[2.5,1.96,0],[0.24,0.2,0.2],0.12,[0,0,-20]],
+["ram","@ram",[2.68,2.32,0],[0.25,0.46,0.26],0.1,[0,0,-16]],
+["ramHead","",[2.8,2.72,0],[0.2,0.2,0.31],0.1,[0,0,-16]],
+["ramTop","@ramTip",[2.84,2.86,0],[0.16,0.12,0.3],0,[0,0,-16],"paint",0.05]
+]
+}
+]
+}
+}
+},
  "young":{"s":0.3,"n":1,"side":2.0,"hop":0.02,"name":"brontotherium calf"},
  "_about":"BRONTOTHERIUM / MEGACEROPS (Eocene-Oligocene North America, 2026-11-08; generator tools/creaturegen/prehistoric/gen.py): a brontothere bull about 5 m long and 2.5 m at the withers -- rhino- and elephant-like, a high HUMP over the shoulders (the thoracic spines) and the back sloping down to a lower rump, a deep barrel on thick pillar legs, four hoof-nails on the fore feet and three on the hind; a long head with a concave, SADDLE-SHAPED profile (the back of the skull high, the face dipping, the nose rising again), wide cheekbones, small eyes, and at the end of the nose the forked BONY HORN -- a Y: one broad shared stem, two skin-covered prongs flattened fore-and-aft diverging up, out and a little forward to blunt squarish ends; a short tail with a dark brush; grey-brown hide. Horns and nails sharp `horn`s faired into the skin, the ears the rhinoceros' cupped `fin` scaled. Coats grey-brown, brown, grey; variant `cow` (smaller, short horns)."
 }

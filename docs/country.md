@@ -16,7 +16,7 @@ goes on without an end: it is worked out as the traveller goes, from the world's
 | `wayfarers.js` | a few people on the roads, 110 to 260 m off when they are dealt out | page |
 | `fields.js` | the ploughland round a town: which field lies where, what grows on it, its rows of plants and the canopy that closes them, in the nearest tiles; a field ends in a clean edge along the town, a road or water | worker |
 | `cropmat.js` | how the standing crops look: grain and leafy plants cut out of upright ribbons, in the wind; stubble after the harvest, nothing under snow | page |
-| `herds.js` | pastures in squares of 340 m; the same few animals graze on whichever are near | page |
+| `herds.js` | the animals: a haunt in nearly every square of the land (large beasts 120 m, small ones 52 m, birds on the wing 240 m); the same companies live in whichever are near | page |
 | `stray.js` | the one animal an errand is about: out where it was lost, then at the traveller's heels | page |
 | `country/streetlights.js` | the street lights of its towns: posts along the streets, of the period's kind (`assets/world/streetlights.json`: torch, lantern, stone lantern, gas, electric), handed to the night's glow |
 | `names.js` | what a place is called: its landmark's name, or one made of `assets/world/placenames.json` | page |
@@ -61,8 +61,10 @@ dovecote ...: `index.html`, "THE COUNTRY"). The garden trees are decided first, 
 them; whatever is built keeps off them. A far shape of an open plot includes its furnishings (`open`).
 
 ## Life between the places
-Which animals: `assets/world/fauna.json`, `country` of the period's region -- `kept` ones within 620 m of a town, `wild` ones beyond, which
-run when the traveller comes close. Which people: the period's own (`COMPANY.roads`). Neither is on the clock two players share: each sees
+Which animals: `assets/world/fauna.json`, `country` of the period's region and how many go together: `kept` ones within
+620 m of a town, and on the `open` land, in the `woods`, at the `shore` and in the `sky` by day and by `night` the wild ones; `countryKinds` says
+how many kinds of each a world has (`fauna.js countryCompanies`). The shy ones run when the traveller comes close, birds fly up. They live on
+the home square's open land too (`index.html homeGround`). `test/countrycheck.mjs` holds most squares to having something. Which people: the period's own (`COMPANY.roads`). Neither is on the clock two players share: each sees
 his own.
 
 ## By night

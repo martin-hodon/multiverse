@@ -212,4 +212,4 @@ fl_arr = "var V = array<vec2<f32>, %d>(" % len(FL) + ", ".join(f"vec2<f32>({f(x)
 NAV = X(0.52)
 lp = "var LP = array<vec2<f32>, %d>(" % len(LIP) + ", ".join(f"vec2<f32>({f(X(s))}, {f(y)})" for s, y in LIP) + ");"
 W = dict(LIP=lp, NL=len(LIP), AX=ax, NA=len(AX), FL=fl_arr, NF=len(FL), XF=FX0 + 0.05, YF=YF, NAV=NAV, CHIN=X(0.0), PX=(X(0.24), X(0.62)))
-json.dump(W, open("code/js/creatures/humpback_wgsl.json", "w"), indent=1)
+json.dump(W, open("temp/humpback_wgsl.json", "w"), indent=1)

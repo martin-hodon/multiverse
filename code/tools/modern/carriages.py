@@ -1,6 +1,6 @@
 """THE HORSE-DRAWN CARRIAGES (2026-11-20; docs/modern.md): the road between the farm wagon (components/cart-*, the
-carts of carts.js) and the motor car, ~1750-1910 -- a Concord stagecoach, a brougham, a hansom cab, a gig and a
-knifeboard omnibus. Each is in the vehicle frame (kit.py: the ground under its middle, +x its front, +z its right);
+carts of carts.js) and the motor car, ~1750-1910 -- a Concord stagecoach, a brougham, a hansom cab, a gig, a
+knifeboard omnibus, and the rickshaw a man pulls. Each is in the vehicle frame (kit.py: the ground under its middle, +x its front, +z its right);
 the horse is NOT part of it, but its shafts (one horse) or its pole (a pair, a team) are, pointing +x and ending
 where the horse's collar would be.
 
@@ -433,10 +433,41 @@ def steam_fire_engine():
             ]}
 
 
+# ---- THE RICKSHAW ---------------------------------------------------------------------------------------------------
+def rickshaw():
+    # A HAND-PULLED RICKSHAW (Tokyo 1869; by 1880 a hundred thousand of them in Japan, then all over Asia until ~1950): a man between
+    # the shafts, one or two riders under a folding hood, two light wheels a metre high, leaf springs, a lantern.
+    r, tr, sy = .52, .86, .74                                # (the wheels, their track, the seat's height over the ground)
+    hz, pv = .36, [-.2, 1.02]                                # (the body's half breadth; the hood's joint)
+    bow = lambda a, R=.88: [pv[0] + R * math.cos(math.radians(a)), pv[1] + R * math.sin(math.radians(a))]
+    bows = (62, 88, 114, 140, 164)
+    skin = [[*bow(a, .875 if k % 2 == 0 else .855), 0] for k, a in enumerate((62, 75, 88, 101, 114, 127, 140, 152, 164))]
+    side = [[0, 0]] + [[x - pv[0], y - pv[1]] for x, y, _ in skin]
+    parts = [
+        use("wheel", C + "carriage-wheel", [0, r, tr / 2], {"r": r, "n": 16, "w": .028, "f": .035, "hr": .05, "hl": .17, "sr": .009, "dish": .02}, {"cwood": "gear", "ciron": "tyre", "ccap": "brass"}, mirror="z"), rod("axle", "iron", .016, [0, r, -tr / 2], [0, r, tr / 2], 8),
+        *elliptic("spring", 0.0, r + .01, .3, .56, .13), box("springBar", "gear", [.05, .035, .72], [[-.2, r + .15, 0], [.2, r + .15, 0]]),
+        # (the body: the seat's box with its curved back, the arms, the footboard low in front between the shafts)
+        plate("bodySide", "paint", [[-.38, r + .16], [.24, r + .16], [.26, sy - .02], [.16, sy + .24], [-.22, sy + .3], [-.42, 1.3], [-.5, 1.3]], .025, [0, 0, hz], mirror="z"), box("seatBox", "paint", [.5, .05, 2 * hz - .02], [-.06, r + .175, 0]), box("seatFront", "paint", [.025, sy - r - .18, 2 * hz - .02], [.23, (sy + r + .16) / 2, 0]), box("back", "paint", [.025, .62, 2 * hz - .02], [-.41, 1.0, 0, 0, 0, 11.5]),
+        box("cushion", "cushion", [.5, .1, 2 * hz - .05], [-.02, sy + .02, 0], round=.04), box("backPad", "cushion", [.07, .46, 2 * hz - .06], [-.345, 1.06, 0, 0, 0, 11.5], round=.03), sweep("armRail", "brass", [[.16, sy + .23, hz + .005], [0, sy + .31, hz + .005], [-.22, sy + .31, hz + .005]], .013, sides=7, seg=3, mirror="z"), sweep("trim", "gold", [[-.36, r + .2, hz + .014], [.2, r + .2, hz + .014], [.22, sy - .05, hz + .014], [-.38, sy - .05, hz + .014]], .005, sides=4, seg=1, closed=True, mirror="z"),
+        plate("footSide", "paint", [[.2, r + .16], [.3, r - .04], [.78, r - .1], [.84, r + .16], [.8, r + .16], [.76, r - .04], [.33, r + .02], [.26, r + .22]], .025, [0, 0, .3], mirror="z"), box("footBoard", "gear", [.5, .025, .6], [.54, r - .055, 0, 0, 0, -7]), box("footFront", "paint", [.025, .28, .6], [.805, r + .03, 0, 0, 0, -13]), box("footMat", "cushion", [.36, .012, .5], [.54, r - .037, 0, 0, 0, -7]), sweep("footStay", "iron", [[.24, r + .1, .29], [.3, r - .03, .29], [.52, r - .07, .29]], .008, sides=5, seg=2, mirror="z"),
+        # (the shafts from behind the axle forward, curving up to the crossbar in the man's hands; the prop behind that keeps it from tipping back)
+        sweep("shaft", "gear", [[-.56, r + .12, .31], [.3, r + .12, .31], [.95, r + .17, .31], [1.6, r + .36, .29], [2.15, r + .5, .27]], None, radii=[.018, .021, .021, .018, .016], seg=4, sides=8, mirror="z"), sweep("crossbar", "gear", [[2.13, r + .496, .27], [2.24, r + .52, .2], [2.27, r + .525, 0], [2.24, r + .52, -.2], [2.13, r + .496, -.27]], .016, sides=8, seg=4), box("shaftTie", "gear", [.03, .03, .62], [[-.54, r + .12, 0], [1.02, r + .18, 0]]), lathe("ferrule", "brass", [[.021, 0], [.021, .05]], [2.1, r + .487, .272, 0, 0, -76], sides=10, mirror="z", caps=False),
+        sweep("tipStay", "iron", [[-.54, r + .12, .2], [-.78, r - .08, .17], [-.86, r - .2, 0], [-.78, r - .08, -.17], [-.54, r + .12, -.2]], .011, sides=6, seg=3), sweep("mudguard", "black", [[(r + .045) * math.cos(math.radians(a)), r + (r + .045) * math.sin(math.radians(a)), tr / 2 - .005] for a in range(150, 29, -20)], None, section=[.008, .08], up=[0, 0, 1], seg=2, mirror="z"), rod("guardStay", "iron", .006, [0, r + .15, .36], [0, 2 * r + .045, tr / 2 - .03], 5, mirror="z"),
+        # (the folding hood on its bows, drawn up; down, it lies folded behind the back)
+        *[q for k, a in enumerate(bows) for q in (rod(f"bow{k}", "iron", .009, [pv[0], pv[1], hz + .006], [*bow(a, .883), hz + .006], 6, mirror="z", when={"hood": "up"}), rod(f"bowTop{k}", "iron", .009, [*bow(a, .883), -hz - .012], [*bow(a, .883), hz + .012], 6, when={"hood": "up"}))], *[box(f"hood{k}", "hood", [round(math.dist(p, q) + .004, 4), .01, 2 * hz], [round((p[0] + q[0]) / 2, 4), round((p[1] + q[1]) / 2, 4), 0, 0, 0, round(math.degrees(math.atan2(p[1] - q[1], p[0] - q[0])), 2)], when={"hood": "up"}) for k, (p, q) in enumerate(zip(skin, skin[1:]))], plate("hoodSide", "hood", side, .008, [pv[0], pv[1], hz - .005], mirror="z", when={"hood": "up"}),
+        *[sweep(f"fold{k}", m, [[pv[0], pv[1], hz + .012], [-.52 - .02 * k, 1.14 + .03 * k, hz], [-.66 - .03 * k, 1.2 + .035 * k, hz - .1], [-.66 - .03 * k, 1.2 + .035 * k, -hz + .1], [-.52 - .02 * k, 1.14 + .03 * k, -hz], [pv[0], pv[1], -hz - .012]], q, sides=6, seg=2, when={"hood": "down"}) for k, (m, q) in enumerate((("iron", .009), ("hood", .03), ("iron", .009), ("hood", .03)))], lathe("joint", "brass", [[.025, 0], [.025, .012], [0, .018]], [pv[0], pv[1], hz + .012, 0, 90, 0], sides=12, mirror="z"),
+        # (the paper lantern on the shaft, the lamp behind)
+        sweep("lanternHook", "iron", [[.98, r + .18, .31], [1.0, r + .34, .36], [1.06, r + .36, .4]], .006, sides=5, seg=2), lathe("lantern", "paper", [[.03, 0], [.062, .03], [.07, .1], [.062, .17], [.03, .2]], [1.06, r + .14, .4], sides=14), lathe("lanternCap", "black", [[0, 0], [.034, 0], [.034, .016], [0, .016]], [[1.06, r + .125, .4], [1.06, r + .34, .4]], sides=12),
+    ]
+    return item("Rickshaw", "carriage", "a hand-pulled rickshaw, first built in Tokyo in 1869 and within ten years the cab of Japan's towns, then of China, India, Singapore and South Africa until about 1950: a man runs between the two shafts, one or two ride on the cushioned seat under a hood that folds (`hood` up or down); lacquered body on leaf springs, two light wheels a metre high, the footboard, a paper lantern at the shaft, the iron stay behind that keeps it from tipping over backwards",
+        {"paint": {"pick": ["#17171a", "#5a1612", "#1c2c22"]}, "gear": {"pick": ["#17171a", "#6e2a1c"]}, "gold": "gilt", "cushion": {"pick": ["upholstery-red", "#e6e0d0", "#2f4468"]}, "hood": {"pick": ["#1f1f22", "#3c3a30", "#7a5a34"]}, "tyre": "rubber", "paper": "#efe2bf", "iron": "#2b2a28", "brass": "brass", "black": "#19191a"}, [p for p in parts if p], params={"hood": {"pick": ["up", "up", "down"]}},
+        markers=[{"role": "seat", "at": [-.06, sy + .07, 0], "data": {"face": 0}}], era="1869-1950", region="Japan, China, India, South-East Asia")
+
+
 def write_all():
     write("modern/components/carriage-wheel", carriage_wheel(), "components")
     write("modern/components/carriage-lamp", carriage_lamp(), "components")
-    for name, f in [("stagecoach", stagecoach), ("brougham", brougham), ("hansom", hansom), ("gig", gig), ("omnibus", omnibus), ("steam-fire-engine", steam_fire_engine)]:
+    for name, f in [("stagecoach", stagecoach), ("brougham", brougham), ("hansom", hansom), ("gig", gig), ("omnibus", omnibus), ("steam-fire-engine", steam_fire_engine), ("rickshaw", rickshaw)]:
         write("modern/carriages/" + name, f(), "carriages")
 
 GROUPS = {"carriages": "carriages", "components": "components"}

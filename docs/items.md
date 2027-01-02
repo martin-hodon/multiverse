@@ -69,6 +69,7 @@ another (`use`, merged as every definition is: defs.js). A dagger is a sword wit
 | `blade` | `length`, `width` stations, `thick` [base, tip], one or two `edges`, `flat`, `curve` |
 | `plate` | an outline extruded `thick` (or tapered) |
 | `hull` | a ship's hull lofted along +x from its lines (see Ships) |
+| `vane` | one blade of something that turns in air or water, along +x (vane.js, 2027-01-01): `shape` (`wing`, `airscrew`, `screw`, `fan`, `paddle`), `length`, `chord`, `thick`, `camber`, `pitch`, `helix` (its twist toward the hub), `root`; `modern/components/rotor` sets `n` of them round a hub |
 | `loft` | rounded-rectangle sections along +x (`stations [x, hw, y0, y1, tw?]`, `round`, `holes`, `arches`, `caps`): car bodies, buses, carriages, fuselages, cabinets (docs/modern.md) |
 | `sail` | a cloth between four `corners`, bellied, with `battens` |
 | `face` | a low-poly head on the anatomy (see Faces) |

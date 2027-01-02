@@ -7,6 +7,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from hlib import *
 from dabs import Dabs
 MYDIR = os.path.dirname(os.path.abspath(__file__))
+VIEWS = os.path.join("/home/martin/store/apps/multiverse/temp/views", os.path.basename(MYDIR)); os.makedirs(VIEWS, exist_ok=True)   # (each one's framing, for hshot.py)
 
 class Marks:
     def __init__(self, sp, SH, axis=None):
@@ -61,4 +62,4 @@ class Marks:
         return out
 
 def views(name, lo, hi, head, headR):
-    json.dump({"box": [lo, hi], "head": head, "headR": headR}, open(os.path.join(MYDIR, "views", name + ".json"), "w"))
+    json.dump({"box": [lo, hi], "head": head, "headR": headR}, open(os.path.join(VIEWS, name + ".json"), "w"))

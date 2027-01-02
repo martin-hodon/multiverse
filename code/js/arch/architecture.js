@@ -12,6 +12,7 @@
 // village -- eighty-one meshes and a fifth of a million triangles, built, walked and never drawn -- so it is
 // gone. The SDF engines still draw their 1px border, because theirs is a line in the shader and costs no
 // geometry at all. Part definitions may still carry `outline: false`; nothing reads it now.
+import { fountainFinish } from "./fountain/finish.js";
 import * as THREE from "three";
 import { ASSETS } from "../base/catalogue.js";   // the items rooms are furnished with (assets/items), for the assembler
 import { wgslFn, uniform, attribute, positionGeometry, vec3 } from "three/tsl";
@@ -148,6 +149,7 @@ export { SNOW };   // (snow lying -- one flag, kept in foliage.js, which the lea
 export const PATTERN_FAMILIES = { palettes: PAT_PALETTES, shapes: PAT_SHAPES, stone: PAT_STONE, floors: PAT_FLOORS, carpets: PAT_CARPETS,
                    tiles: PAT_TILES, painted: PAT_PAINTED, roofs: PAT_ROOFS, panels: PAT_PANELS, timber: PAT_TIMBER,
                    materials: PAT_MATERIALS, heraldry: PAT_HERALDRY, hieroglyphs: PAT_HIEROGLYPHS, murals: PAT_MURALS, greek: PAT_GREEK, ornament: PAT_ORNAMENT, mosaic: PAT_MOSAIC, glass: PAT_GLASS,
+                   signs: ASSETS.get("patterns/signs"),   // (flags, writing: code/tools/relicgen.py)
                    fabrics: ASSETS.get("patterns/fabrics") };   // (the cloth a room's cushions, hangings and bedding are of: the tailor's own, clothes.js)
 registerPatterns(PATTERN_FAMILIES);
 // (the whole library, exported: archmat.js drawTilesAhead's workers register the same)
@@ -479,6 +481,7 @@ function geoFor(shape, size, inflate = 0) {
 // (creatures.js Bank): there is no list of them here to keep in step with the index.
 registerSource((k) => ASSETS.get(k.startsWith("items/") ? k : "architecture/" + k));
 for (const [, v] of ASSETS.under("finishes/")) if (v.building?.startsWith("architecture/")) FINISHES[v.building.slice(13)] ??= v;
+for (const [k, v] of ASSETS.under("architecture/fountains/")) FINISHES[k.slice(13)] = fountainFinish(v);   // (a fountain's is in its recipe)
 // (a site's finish may use its buildings' own -- the Acropolis's, the Parthenon's for the Parthenon: code/js/arch/finish.js withUses)
 for (const [k, f] of Object.entries(FINISHES)) if (f?.rules?.some((r) => r.use)) FINISHES[k] = withUses(f, docOf(k), { finishes: FINISHES, docOf });
 // (A WORLD'S OWN PICTURES. A planned window or mosaic takes its seed from the world and the building, so Notre-Dame's "medallion story" is not Cologne's, and another world's is another again; what it shows is still the plan's -- the Deesis stays the Deesis. One seed per pattern per building: rules sharing a pattern still share a tile. Called once, before any tile is drawn)
@@ -593,7 +596,7 @@ export function lifeOf(asm, cx, cz) {   // (exported: the asset viewer reads a b
     // where the doors of assets/doors are hung (doorsOf)
     if (p.geometry?.doorways) for (const dw of p.geometry.doorways) for (const [a, X, Y, Z] of p.instances) {
       const c = Math.cos(a), s = Math.sin(a), at = ([x, y, z]) => [X + x * c + z * s - cx, Y + y, Z - x * s + z * c - cz];
-      L.doorways.push({ part: p.name, front: dw.front.map(at), back: dw.back.map(at), spring: dw.spring, crown: dw.crown, head: dw.head, ...(dw.glass ? { glass: true } : {}) });
+      L.doorways.push({ part: p.name, front: dw.front.map(at), back: dw.back.map(at), spring: dw.spring, crown: dw.crown, head: dw.head, ...(dw.glass ? { glass: true } : {}), ...(dw.sill ? { sill: dw.sill } : {}) });
     }
     if (p.kind !== "marker") continue;
     const d0 = p.data ?? {};
@@ -638,7 +641,7 @@ export function lifeOf(asm, cx, cz) {   // (exported: the asset viewer reads a b
       else if (p.role === "lamp") L.lamps.push({ x, y: Y, z });   // (an electric lamp's light: lit at night with the wall lamps, index.html)
       else if (p.role === "cobweb") L.cobwebs.push({ x, y: Y, z, sx: d.sx ?? 1, sz: d.sz ?? 1, d: d.d ?? .5 });
       else if (p.role === "plant") L.plants.push({ kind: d.kind ?? "tree", ...(d.species ? { species: d.species } : {}), ...(d.fruit ? { fruit: d.fruit } : {}),
-                                                    x, z, seed: d.seed ?? 1, height: d.height ?? 4, rotY: d.rotY ?? a });
+                                                    x, z, ...(Math.abs(Y) > .5 ? { y: Y } : {}), seed: d.seed ?? 1, height: d.height ?? 4, rotY: d.rotY ?? a });   // (y: one on a terrace, a roof, or down a slope)
       else if (p.role === "crop") L.crops.push({ crop: d.crop ?? "rye", x, z, w: d.w ?? 10, d: d.d ?? 8, yaw: a });
       else if (p.role === "slot") L.quaySlots.push([x, Y, z]);
       else if (p.role === "path") L.way[d.i ?? L.way.length] = [x, Y, z];
@@ -1194,14 +1197,16 @@ export function archBuilding(doc, { name, params = {}, color = 0xdcd4c2, accent 
 //        definition's own frame); the door hangs at the wall's INNER face and swings inward -- the face nearer the
 //        building's middle, or the other with `flip` (a door between two rooms); `below` a height keeps only the
 //        doorways whose sill is lower (a tower's door, not the belfry opening over it), `above` one those whose sill
-//        is that high or higher (an upper storey's door onto a terrace, not the one under it); `set` metres deeper in
+//        is that high or higher (an upper storey's door onto a terrace, not the one under it); `sill` how high over the
+//        wall's foot its floor lies (a palace on a plinth: 0.9), else only openings from the foot; `set` metres deeper in
 //   { at: [x, y, z, yaw], w, h, spring, head, style, ... }                           a doorway the walls do not cut
 //        (a gap between two piers): the marker's own placement, its +z the outside
 //   { markers: true, near?, style, ... }                                              the definition's own door markers,
 //        restyled (the nearest one to `near`, or all)
+// `front` on the first entry: which way the whole building looks (degrees, 0: +z), where its first door is nearer to another side.
 // `style` is one of assets/doors/styles.json: a look, its colours, its leaves -- what the entry says over it.
 const HEXC = (v) => (typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v) ? parseInt(v.slice(1), 16) : v);
-const DOOR_WORDS = ["look", "color", "accent", "leaves", "wicket", "slide", "post", "studs", "rows", "open", "leafH", "fill", "pane"];
+const DOOR_WORDS = ["look", "color", "accent", "leaves", "wicket", "slide", "post", "studs", "rows", "open", "leafH", "fill", "pane", "carving"];
 function doorStyle(e, styles = ASSETS.get("doors/styles")) {
   const st = { ...(styles?.styles?.[e.style] ?? {}) };
   for (const k of DOOR_WORDS) if (e[k] !== undefined) st[k] = e[k];
@@ -1214,7 +1219,7 @@ export function doorsOf(docName, life, cx = 0, cz = 0, { spec = ASSETS.get(`door
   if (!spec) return out;
   const nears = (e) => (e.near === undefined ? null : (typeof e.near[0] === "number" ? [e.near] : e.near).map(([x, z]) => [x - cx, z - cz]));
   for (const e of spec.doors ?? []) {
-    const look = { ...doorStyle(e, styles), frame: false };
+    const look = { ...doorStyle(e, styles), frame: false, ...(e.front !== undefined ? { front: e.front } : {}) };
     if (e.markers) {
       const ds = life.doors, pick = nears(e)?.map(([x, z]) => ds.reduce((b, d) => (Math.hypot(d.x - x, d.z - z) < Math.hypot(b.x - x, b.z - z) ? d : b))) ?? ds;
       for (const d of pick) Object.assign(d, look);
@@ -1226,6 +1231,7 @@ export function doorsOf(docName, life, cx = 0, cz = 0, { spec = ASSETS.get(`door
       continue;
     }
     const names = [].concat(e.part), ways = life.doorways.filter((q) => names.includes(q.part)   // (a part, or a list of them;
+      && (q.sill ?? 0) <= (e.sill ?? 0) + .01
       && (e.below === undefined || Math.min(q.front[0][1], q.front[1][1]) < e.below)              //  `below` a height: its doors that low)
       && (e.above === undefined || Math.min(q.front[0][1], q.front[1][1]) >= e.above));
     if (!ways.length) { console.warn(`doors/${docName}: no doorway in "${e.part}"`); continue; }

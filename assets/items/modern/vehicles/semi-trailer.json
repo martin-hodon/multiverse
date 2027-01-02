@@ -1,0 +1,1167 @@
+{
+ "kind": "item",
+ "name": "Semi-trailer",
+ "category": "vehicle",
+ "era": "1985-2030",
+ "region": "North America",
+ "_about": "a 53-foot van trailer, 16.15 x 2.6 x 4.1 m: the ribbed aluminium box, its two rear doors swinging right round against the sides (open), a tandem bogie of eight wheels on its slide far back, the coupler plate and kingpin under the nose, reflective tape along the rails, the under-run bar; `legs` 1: unhitched, down on its landing gear, 0: wound up behind a tractor",
+ "params": {
+  "open": 0,
+  "legs": 1
+ },
+ "materials": {
+  "skin": "plastic-white",
+  "alu": "aluminium",
+  "frame": "paint-black",
+  "steel": "steel",
+  "planks": "planks",
+  "rubber": "rubber",
+  "stripes": "paint-red"
+ },
+ "parts": [
+  {
+   "id": "box",
+   "type": "loft",
+   "material": "skin",
+   "stations": [
+    [
+     -8.075,
+     1.3,
+     1.24,
+     4.1
+    ],
+    [
+     8.075,
+     1.3,
+     1.24,
+     4.1
+    ]
+   ],
+   "round": 0.03,
+   "seg": 1,
+   "double": true,
+   "caps": [
+    false,
+    true
+   ]
+  },
+  {
+   "id": "floor",
+   "type": "box",
+   "material": "planks",
+   "size": [
+    16.05,
+    0.04,
+    2.54
+   ],
+   "at": [
+    0,
+    1.28,
+    0
+   ],
+   "inside": true
+  },
+  {
+   "id": "rib",
+   "type": "box",
+   "material": "skin",
+   "size": [
+    0.035,
+    2.5,
+    0.012
+   ],
+   "at": [
+    0,
+    2.68,
+    1.304
+   ],
+   "along": {
+    "n": 25,
+    "from": [
+     -7.575,
+     0,
+     0
+    ],
+    "to": [
+     7.575,
+     0,
+     0
+    ]
+   },
+   "mirror": "z"
+  },
+  {
+   "id": "railLo",
+   "type": "box",
+   "material": "alu",
+   "size": [
+    16.15,
+    0.16,
+    0.03
+   ],
+   "at": [
+    0,
+    1.31,
+    1.306
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "railHi",
+   "type": "box",
+   "material": "alu",
+   "size": [
+    16.15,
+    0.1,
+    0.03
+   ],
+   "at": [
+    0,
+    4.04,
+    1.306
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "cornerPost",
+   "type": "rod",
+   "material": "alu",
+   "r": 0.05,
+   "from": [
+    8.055,
+    1.24,
+    1.26
+   ],
+   "to": [
+    8.055,
+    4.08,
+    1.26
+   ],
+   "sides": 8,
+   "mirror": "z"
+  },
+  {
+   "id": "noseBand",
+   "type": "box",
+   "material": "alu",
+   "size": [
+    0.03,
+    0.12,
+    2.5
+   ],
+   "at": [
+    [
+     8.081,
+     1.31,
+     0
+    ],
+    [
+     8.081,
+     4.0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "gladhand",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.06,
+    0.16,
+    0.5
+   ],
+   "at": [
+    8.095,
+    1.9,
+    0
+   ]
+  },
+  {
+   "id": "rearDoor",
+   "type": "hinge",
+   "pivot": [
+    -8.075,
+    1.5,
+    1.3
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "max": 265,
+   "parts": [
+    {
+     "id": "panel",
+     "type": "box",
+     "material": "skin",
+     "size": [
+      0.05,
+      2.62,
+      1.23
+     ],
+     "at": [
+      -8.085,
+      2.68,
+      0.62
+     ]
+    },
+    {
+     "id": "hinge",
+     "type": "box",
+     "material": "alu",
+     "size": [
+      0.06,
+      0.1,
+      0.12
+     ],
+     "at": [
+      -8.09,
+      0,
+      1.24
+     ],
+     "along": {
+      "n": 4,
+      "from": [
+       0,
+       1.6,
+       0
+      ],
+      "to": [
+       0,
+       3.8,
+       0
+      ]
+     }
+    },
+    {
+     "id": "lockBar",
+     "type": "rod",
+     "material": "alu",
+     "r": 0.018,
+     "from": [
+      -8.13,
+      1.42,
+      0
+     ],
+     "to": [
+      -8.13,
+      3.95,
+      0
+     ],
+     "sides": 6,
+     "at": [
+      [
+       0,
+       0,
+       0.25
+      ],
+      [
+       0,
+       0,
+       0.8
+      ]
+     ]
+    },
+    {
+     "id": "lockGuide",
+     "type": "box",
+     "material": "alu",
+     "size": [
+      0.04,
+      0.06,
+      0.06
+     ],
+     "at": [
+      [
+       -8.115,
+       1.5,
+       0.25
+      ],
+      [
+       -8.115,
+       2.7,
+       0.25
+      ],
+      [
+       -8.115,
+       3.9,
+       0.25
+      ],
+      [
+       -8.115,
+       1.5,
+       0.8
+      ],
+      [
+       -8.115,
+       2.7,
+       0.8
+      ],
+      [
+       -8.115,
+       3.9,
+       0.8
+      ]
+     ]
+    },
+    {
+     "id": "lockHandle",
+     "type": "box",
+     "material": "alu",
+     "size": [
+      0.03,
+      0.03,
+      0.22
+     ],
+     "at": [
+      [
+       -8.135,
+       2.0,
+       0.35
+      ],
+      [
+       -8.135,
+       2.0,
+       0.7
+      ]
+     ]
+    }
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "sill",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.12,
+    0.16,
+    2.6
+   ],
+   "at": [
+    -8.025,
+    1.26,
+    0
+   ]
+  },
+  {
+   "id": "lintel",
+   "type": "box",
+   "material": "alu",
+   "size": [
+    0.08,
+    0.1,
+    2.6
+   ],
+   "at": [
+    -8.045,
+    4.04,
+    0
+   ]
+  },
+  {
+   "id": "tail",
+   "type": "box",
+   "material": "lamp-red",
+   "size": [
+    0.03,
+    0.09,
+    0.16
+   ],
+   "at": [
+    [
+     -8.095,
+     1.26,
+     0.75
+    ],
+    [
+     -8.095,
+     1.26,
+     0.98
+    ],
+    [
+     -8.095,
+     1.26,
+     -0.75
+    ],
+    [
+     -8.095,
+     1.26,
+     -0.98
+    ]
+   ]
+  },
+  {
+   "id": "tailHi",
+   "type": "box",
+   "material": "lamp-red",
+   "size": [
+    0.03,
+    0.04,
+    0.1
+   ],
+   "at": [
+    [
+     -8.095,
+     4.04,
+     -0.3
+    ],
+    [
+     -8.095,
+     4.04,
+     0
+    ],
+    [
+     -8.095,
+     4.04,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "underrun",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.1,
+    0.12,
+    2.3
+   ],
+   "at": [
+    -7.995,
+    0.56,
+    0
+   ]
+  },
+  {
+   "id": "underrunArm",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.08,
+    0.64,
+    0.08
+   ],
+   "at": [
+    -7.985,
+    0.9,
+    0.55
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "reflector",
+   "type": "box",
+   "material": "stripes",
+   "size": [
+    0.006,
+    0.05,
+    0.28
+   ],
+   "at": [
+    -8.049,
+    0.56,
+    0
+   ],
+   "along": {
+    "n": 4,
+    "from": [
+     0,
+     0,
+     -0.9
+    ],
+    "to": [
+     0,
+     0,
+     0.9
+    ]
+   }
+  },
+  {
+   "id": "sideStripe",
+   "type": "box",
+   "material": "stripes",
+   "size": [
+    0.3,
+    0.05,
+    0.008
+   ],
+   "at": [
+    0,
+    1.31,
+    1.322
+   ],
+   "along": {
+    "n": 14,
+    "from": [
+     -7.575,
+     0,
+     0
+    ],
+    "to": [
+     7.575,
+     0,
+     0
+    ]
+   },
+   "mirror": "z"
+  },
+  {
+   "id": "marker",
+   "type": "box",
+   "material": "lamp-amber",
+   "size": [
+    0.1,
+    0.05,
+    0.03
+   ],
+   "at": [
+    [
+     7.875,
+     1.31,
+     1.33
+    ],
+    [
+     0,
+     1.31,
+     1.33
+    ],
+    [
+     7.875,
+     4.04,
+     1.33
+    ]
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "crossmember",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.07,
+    0.11,
+    2.5
+   ],
+   "at": [
+    0,
+    1.19,
+    0
+   ],
+   "along": {
+    "n": 30,
+    "from": [
+     -7.775,
+     0,
+     0
+    ],
+    "to": [
+     6.175,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "coupler",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    1.7,
+    0.05,
+    1.3
+   ],
+   "at": [
+    7.125,
+    1.22,
+    0
+   ]
+  },
+  {
+   "id": "kingpin",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.045,
+   "from": [
+    7.165,
+    1.11,
+    0
+   ],
+   "to": [
+    7.165,
+    1.24,
+    0
+   ],
+   "sides": 10
+  },
+  {
+   "id": "slide",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    3.6,
+    0.14,
+    0.1
+   ],
+   "at": [
+    -5.45,
+    1.07,
+    0.5
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "axle0",
+   "type": "rod",
+   "material": "frame",
+   "r": 0.065,
+   "from": [
+    -6.175,
+    0.51,
+    -1.1
+   ],
+   "to": [
+    -6.175,
+    0.51,
+    1.1
+   ],
+   "sides": 8
+  },
+  {
+   "id": "axle1",
+   "type": "rod",
+   "material": "frame",
+   "r": 0.065,
+   "from": [
+    -4.925,
+    0.51,
+    -1.1
+   ],
+   "to": [
+    -4.925,
+    0.51,
+    1.1
+   ],
+   "sides": 8
+  },
+  {
+   "id": "hanger0",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.12,
+    0.55,
+    0.09
+   ],
+   "at": [
+    -6.725,
+    0.78,
+    0.5
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "hanger1",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.12,
+    0.55,
+    0.09
+   ],
+   "at": [
+    -5.55,
+    0.78,
+    0.5
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "hanger2",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.12,
+    0.55,
+    0.09
+   ],
+   "at": [
+    -4.375,
+    0.78,
+    0.5
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "spring0",
+   "type": "sweep",
+   "material": "frame",
+   "path": [
+    [
+     -6.725,
+     0.81,
+     0.5
+    ],
+    [
+     -6.175,
+     0.61,
+     0.5
+    ],
+    [
+     -5.625,
+     0.81,
+     0.5
+    ]
+   ],
+   "up": [
+    0,
+    0,
+    1
+   ],
+   "seg": 3,
+   "mirror": "z",
+   "section": [
+    0.06,
+    0.08
+   ]
+  },
+  {
+   "id": "spring1",
+   "type": "sweep",
+   "material": "frame",
+   "path": [
+    [
+     -5.475,
+     0.81,
+     0.5
+    ],
+    [
+     -4.925,
+     0.61,
+     0.5
+    ],
+    [
+     -4.375,
+     0.81,
+     0.5
+    ]
+   ],
+   "up": [
+    0,
+    0,
+    1
+   ],
+   "seg": 3,
+   "mirror": "z",
+   "section": [
+    0.06,
+    0.08
+   ]
+  },
+  {
+   "id": "mudflap",
+   "type": "box",
+   "material": "rubber",
+   "size": [
+    0.015,
+    0.7,
+    0.62
+   ],
+   "at": [
+    -6.795,
+    0.68,
+    0.95
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "flapArm",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.04,
+    0.2,
+    0.04
+   ],
+   "at": [
+    -6.795,
+    1.11,
+    0.95
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "rollouter0",
+   "type": "hinge",
+   "pivot": [
+    -6.175,
+    0.51,
+    1.11
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "max": 180,
+   "parts": [
+    {
+     "id": "outer0",
+     "use": "items/modern/components/wheel",
+     "at": [
+      -6.175,
+      0.51,
+      1.11
+     ],
+     "params": {
+      "r": 0.51,
+      "w": 0.27,
+      "spokes": 0,
+      "rim": 0.56
+     }
+    }
+   ],
+   "by": "roll"
+  },
+  {
+   "id": "rollouter0L",
+   "type": "hinge",
+   "pivot": [
+    -6.175,
+    0.51,
+    1.11
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "max": 180,
+   "parts": [
+    {
+     "id": "outer0",
+     "use": "items/modern/components/wheel",
+     "at": [
+      -6.175,
+      0.51,
+      1.11
+     ],
+     "params": {
+      "r": 0.51,
+      "w": 0.27,
+      "spokes": 0,
+      "rim": 0.56
+     }
+    }
+   ],
+   "by": "roll",
+   "stretch": [
+    1,
+    1,
+    -1
+   ]
+  },
+  {
+   "id": "rollouter1",
+   "type": "hinge",
+   "pivot": [
+    -4.925,
+    0.51,
+    1.11
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "max": 180,
+   "parts": [
+    {
+     "id": "outer1",
+     "use": "items/modern/components/wheel",
+     "at": [
+      -4.925,
+      0.51,
+      1.11
+     ],
+     "params": {
+      "r": 0.51,
+      "w": 0.27,
+      "spokes": 0,
+      "rim": 0.56
+     }
+    }
+   ],
+   "by": "roll"
+  },
+  {
+   "id": "rollouter1L",
+   "type": "hinge",
+   "pivot": [
+    -4.925,
+    0.51,
+    1.11
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "max": 180,
+   "parts": [
+    {
+     "id": "outer1",
+     "use": "items/modern/components/wheel",
+     "at": [
+      -4.925,
+      0.51,
+      1.11
+     ],
+     "params": {
+      "r": 0.51,
+      "w": 0.27,
+      "spokes": 0,
+      "rim": 0.56
+     }
+    }
+   ],
+   "by": "roll",
+   "stretch": [
+    1,
+    1,
+    -1
+   ]
+  },
+  {
+   "id": "rollinner0",
+   "type": "hinge",
+   "pivot": [
+    -6.175,
+    0.51,
+    0.8
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "max": 180,
+   "parts": [
+    {
+     "id": "inner0",
+     "use": "items/modern/components/wheel",
+     "at": [
+      -6.175,
+      0.51,
+      0.8
+     ],
+     "params": {
+      "r": 0.51,
+      "w": 0.27,
+      "spokes": 0,
+      "rim": 0.56
+     }
+    }
+   ],
+   "by": "roll"
+  },
+  {
+   "id": "rollinner0L",
+   "type": "hinge",
+   "pivot": [
+    -6.175,
+    0.51,
+    0.8
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "max": 180,
+   "parts": [
+    {
+     "id": "inner0",
+     "use": "items/modern/components/wheel",
+     "at": [
+      -6.175,
+      0.51,
+      0.8
+     ],
+     "params": {
+      "r": 0.51,
+      "w": 0.27,
+      "spokes": 0,
+      "rim": 0.56
+     }
+    }
+   ],
+   "by": "roll",
+   "stretch": [
+    1,
+    1,
+    -1
+   ]
+  },
+  {
+   "id": "rollinner1",
+   "type": "hinge",
+   "pivot": [
+    -4.925,
+    0.51,
+    0.8
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "max": 180,
+   "parts": [
+    {
+     "id": "inner1",
+     "use": "items/modern/components/wheel",
+     "at": [
+      -4.925,
+      0.51,
+      0.8
+     ],
+     "params": {
+      "r": 0.51,
+      "w": 0.27,
+      "spokes": 0,
+      "rim": 0.56
+     }
+    }
+   ],
+   "by": "roll"
+  },
+  {
+   "id": "rollinner1L",
+   "type": "hinge",
+   "pivot": [
+    -4.925,
+    0.51,
+    0.8
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "max": 180,
+   "parts": [
+    {
+     "id": "inner1",
+     "use": "items/modern/components/wheel",
+     "at": [
+      -4.925,
+      0.51,
+      0.8
+     ],
+     "params": {
+      "r": 0.51,
+      "w": 0.27,
+      "spokes": 0,
+      "rim": 0.56
+     }
+    }
+   ],
+   "by": "roll",
+   "stretch": [
+    1,
+    1,
+    -1
+   ]
+  },
+  {
+   "id": "leg",
+   "type": "rod",
+   "material": "frame",
+   "r": 0.07,
+   "from": [
+    5.075,
+    0.75,
+    0.85
+   ],
+   "to": [
+    5.075,
+    1.24,
+    0.85
+   ],
+   "sides": 8,
+   "mirror": "z"
+  },
+  {
+   "id": "legBrace",
+   "type": "rod",
+   "material": "frame",
+   "r": 0.03,
+   "from": [
+    5.075,
+    0.85,
+    0.85
+   ],
+   "to": [
+    4.175,
+    1.2,
+    0.5
+   ],
+   "sides": 6,
+   "mirror": "z"
+  },
+  {
+   "id": "legBar",
+   "type": "rod",
+   "material": "frame",
+   "r": 0.03,
+   "from": [
+    5.075,
+    0.95,
+    -0.85
+   ],
+   "to": [
+    5.075,
+    0.95,
+    0.85
+   ],
+   "sides": 6
+  },
+  {
+   "id": "foot",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.05,
+   "from": [
+    5.075,
+    "0.52 - 0.48 * legs",
+    0.85
+   ],
+   "to": [
+    5.075,
+    0.8,
+    0.85
+   ],
+   "sides": 8,
+   "mirror": "z"
+  },
+  {
+   "id": "shoe",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    0.28,
+    0.04,
+    0.28
+   ],
+   "at": [
+    5.075,
+    "0.52 - 0.5 * legs",
+    0.85
+   ],
+   "mirror": "z"
+  }
+ ]
+}

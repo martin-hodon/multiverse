@@ -24,6 +24,21 @@
 "emperor scorpion":{
 "scale":1.8,
 "colors":{"body":"#141618","body2":"#101214","under":"#2a2c2e","leg":"#1a1c1e","claw":"#121416","sting":"#3a2a1a","tip":"#0a0808","pale":"#5a5040"}
+},
+"pseudoscorpion":{
+"own":true,
+"scale":0.085,
+"colors":{"body":"#6a3a22","body2":"#8a5a3a","under":"#a87a54","claw":"#7a3a20","leg":"#b08058","pale":"#a87a54","sting":"#6a3a22","tip":"#3a1c10"},
+"sculpt":{
+"shape":[
+{
+"each":"id",
+"columns":{"r":{"packed":"as8Vv'kv/`Y5~OpF#&z@#&a5#,`5#&y@#&oFk[1zT%u^%`_*Qo%t_*","row":3,"per":1000000,"back":0}},
+"rows":[["belly"],["tergite0"],["+"],["+"],["+"],["+"],["+"],["+"],["mesosoma"],["hand"]]
+},
+{"drop":true,"each":"id","rows":[["tubercle"],["pectines"],["meta0"],["+"],["+"],["+"],["+"],["vesicle"],["aculeus"]]}
+]
+}
 }
 },
  "parts":[
@@ -98,25 +113,21 @@
 "rows":[["tergite0","@body2"],["+","@body"],["+","@body2"],["+","@body"],["+","@body2"],["+","@body"],["+","@body2"]]
 },
 {
-"each":"id type color wet bone pts|4|10000|0 mirror kc c= r= rot",
-"columns":{
-"k":{"packed":"<I.(#(.52)*50","row":1,"per":10000,"back":1,"flat":1},
-"c":{"packed":"~%`*##z*T&k%v/i7j%dFp5k+","row":3,"per":10000,"back":0},
-"r":{"packed":"k+m%j(~)[%d'R%o%FZ%##>","row":3,"per":10000,"back":0}
-},
+"each":"id type color wet bone pts|4|10000|0 mirror kc c r= rot",
+"columns":{"k":{"packed":"<I.(#(.52)*50","row":1,"per":10000,"back":1,"flat":1},"r":{"packed":"k+m%j(~)[%d'R%o%FZ%##>","row":3,"per":10000,"back":0}},
 "rows":[
-["mesosoma","ell","@body2",0.15,null,null,null,null,0,0],
-["pectines","","@pale",null,null,null,true,null,0,0,[0,-30,0]],
+["mesosoma","ell","@body2",0.15,null,null,null,null,[-0.0045,0.0142,0],0],
+["pectines","","@pale",null,null,null,true,null,[0.011,0.0095,0.0035],0,[0,-30,0]],
 ["meta0","tube","@body2",0.15,"tail1","_.c+##q%C0##:n%B##*b%>##7",null,0.0005],
 ["+","","@body",0.15,"+","X2~,##o%9@##8W%g%##(O_%##5",null,0.0005],
 ["+","","@body2",0.15,"+","y4j0##k%##J##8'U&##(%s%##5",null,0.0005],
 ["+","","@body",0.15,"+","}4c5##g%:J##6Z%y%##(R%o%##3",null,0.0005],
 ["+","","@body2",0.15,"+","V2y9##c%P<##6[&X%##({%R%##3",null,0.0005],
-["vesicle","ell","@sting",0.15,"sting",null,null,null,0,0,[0,0,-25]],
+["vesicle","ell","@sting",0.15,"sting",null,null,null,[-0.0156,0.0534,0],0,[0,0,-25]],
 ["aculeus","tube","@tip",null,"","W)z:##T%a%Y%##97j%##/U%K##)",null,0.0004],
 ["palpFemur","","@body",0.15,"armL","p2k)z&X%[&H]'&[&FZ'%",true],
 ["patella","","",0.15,"foreL","V7V+a-X%p&31.p&13&",true],
-["hand","ell","@claw",0.15,"clawL",null,true,null,0,0,[0,22,0]],
+["hand","ell","@claw",0.15,"clawL",null,true,null,[0.0618,0.0136,0.017],0,[0,22,0]],
 ["fixed","tube","",0.15,"","[Bk)])NV')K/a'+K3",true],
 ["movable","","",0.15,"pinchL","zBq)Z+Nz&+?/z&+`%3",true]
 ]
@@ -139,5 +150,6 @@
 }
 ],
 "eyes":{"at":[0.027,0.0215,0.0016],"from":[0.024,0.0185,0],"r":0.0011,"color":"#060404","iris":"#141010","pupil":"round","lid":"@body","sink":0.2}
-}
+},
+ "_variants":"VARIANTS: pseudoscorpion (the book scorpion, Chelifer cancroides, 4 mm, drawn here as all the small ones are in the glass: a scorpion's long PINCERS before a flat round body with NO TAIL at all; it hunts mites and lice behind old books and travels by holding on to a fly's leg)"
 }

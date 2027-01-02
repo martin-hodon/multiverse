@@ -182,7 +182,7 @@ SALOON = dict(L=4.7, xf=1.42, xr=-1.43, r=0.32, track=1.56,
            [0.35, .775, .9, 1.31, .67], [0.95, .8, .9, .97, .745]],
     ws=-0.05, wins=[(-0.55, 0.0), (-1.12, -0.66), (-1.42, -1.2)], rs=(-1.08, -1.85),
     doors=[dict(body=[(-0.55, 0.98)], glass=(-0.55, 0.95), handle=0.5), dict(body=[(-1.02, -0.66), (-1.2, -1.02, 0.76)], glass=(-1.12, -0.66), handle=-0.95)],
-    seats=dict(front=-0.25, rear=-1.12, dash=0.52, boot=-1.45), gate=dict(x=-1.9, y=0.72, hinge=-1.9, roof=False))
+    seats=dict(front=-0.25, rear=-1.12, dash=0.52, boot=-1.45, back=0.4), gate=dict(x=-1.9, y=0.72, hinge=-1.9, roof=False))
 
 
 CAR_FLOOR, CAR_SEAT_H = 0.31, 0.3                      # (the floor's top; the front seats' height over it -- car_seat()'s default h)
@@ -193,97 +193,100 @@ def car_parts(S):
     glasshouse (window glass, seen through); the roof, pillars and rear quarters over it, the side windows holes in it --
     the rear screen laid on it; THE DOORS, each cut out of those same lofts (`only`) and hinged at its front edge, with
     its handle, waist trim and door card (a front one its mirror); INSIDE the floor pan and the wheel tubs, the
-    dashboard and its wheel, the seats, the console, the headliner; under it the undertray; lamps, bumpers, wheels"""
+    dashboard and its wheel, the seats, the console, the headliner; under it the undertray; lamps, bumpers, wheels. A taller one (an SUV, a pickup) says `up`: how much higher than a car's
+    everything between its wheels and its roof sits; `w` its tyres' width; `gate` None: its tail is its own (a pickup's bed)"""
     L, xf, xr, r, tr, B, g = S["L"], S["xf"], S["xr"], S["r"], S["track"], S["body"], S["glass"]
+    u, w = S.get("up", 0), S.get("w", 0.205)
     nose, tail = L / 2, -L / 2
-    belt, xa, xt = 1.0, g[-1][0] - 0.01, g[0][0]
+    belt, xa, xt = 1.0 + u, g[-1][0] - 0.01, g[0][0]
     roof = shell_over(g, [xt + (S["ws"] - xt) * k / 10 for k in range(11)])
     zb = lambda x, y: loft_z(B, BODY_R, x, y)
-    hz = loft_z(B, BODY_R, nose - 0.1, .7)
+    hz = loft_z(B, BODY_R, nose - 0.1, .7 + u)
     zn = min(cr_at(B, nose)[0] - 0.13, 0.62)
-    x0, x1 = S["rs"]
+    x0, x1 = S.get("rs", (xt, xt))
     sw = 2 * (cr_at(g, (x0 + x1) / 2)[3] - 0.13)
     D, ST = S["doors"], S["seats"]
-    sill, top, gap = 0.3, 1.43, 0.006
+    sill, top = 0.3 + u, 1.43 + u
     arch = body_arches([xf, xr], r)
-    zin = tr / 2 - 0.205 / 2 - 0.07                     # (the wheel tubs' inner walls; the front's further in,
-    zinF = steer_in(tr, r, 0.205)                        #  clear of the steered tyre at full lock)
+    zin = tr / 2 - w / 2 - 0.07                     # (the wheel tubs' inner walls; the front's further in,
+    zinF = steer_in(tr, r, w)                        #  clear of the steered tyre at full lock)
     under = lambda x: cr_at(B, x)[1] + 0.004             # (the floor pan's underside: kit.pan's lift)
-    BODY = loft("body", "paint", B, BODY_R, seg=6, arches=arch, bare=["bottom"], double=True)   # (the three lofts, once: the
+    BODY = loft("body", "paint", B, BODY_R, seg=6, arches=arch, bare=["bottom"], double=True, caps=S.get("caps", True))   # (the three lofts, once: the
     GLASS = loft("glass", "glazing", g, GLASS_R, seg=5, bare=["bottom"])                       #  body, the doors and the
     ROOF = loft("roof", "paint", roof, GLASS_R, seg=1, double=True, caps=[True, False], bare=["bottom"])   # gate cut from them)
     def door(i, d):
         """a door: the body's and the glass's stretch it closes, cut from their lofts, hinged at its front edge"""
         (ga, gb), skin = d["glass"], d["body"]       # (the skin: stretches (x0, x1[, y0 over the arch]) -- a rear door's
         a, b = min(q[0] for q in skin), max(q[1] for q in skin)   #  reaches back over its wheel above the arch, L-shaped)
-        hx, hy = b, 0.62
-        cx, cy = (a + b) / 2, 0.76 if i else 0.68
+        hx, hy = b, 0.62 + u
+        cx, cy = (a + b) / 2, (0.76 if i else 0.68) + u
         cw = (b - a - 0.16) if not i else (b - a - 0.14)
         return hinge(f"door{i}", [hx, hy, zb(hx, hy) - 0.01], [
             piece(BODY, [region(q[0], q[1], q[2] if len(q) > 2 else sill) for q in skin], "skin"),
             piece(GLASS, [region(ga, gb, 0.0, top)], "pane"),
             sweep("waist", "trim", [[gb - 0.03, belt - 0.005, cr_at(g, gb - .03)[0] - 0.003], [ga + 0.01, belt + 0.004, cr_at(g, ga)[0] + 0.006]], 0.009),
-            box("handle", "chrome", [0.16, 0.025, 0.02], [d["handle"], .86, zb(d["handle"], .86) + 0.006]),
+            box("handle", "chrome", [0.16, 0.025, 0.02], [d["handle"], .86 + u, zb(d["handle"], .86 + u) + 0.006]),
             use("card", W + "door-card", [cx - (0.02 if i else 0.05), cy, zb(cx, cy) - 0.05], {"w": cw, "h": 0.5 if not i else 0.36}),
-            use("mirror", W + "wing-mirror", [xa - 0.1, 1.0, cr_at(g, xa - .1)[0] - .02], {"az": 0.07, "w": 0.19, "h": 0.11, "d": 0.09}, {"shell": "paint"}) if not i else None,
+            use("mirror", W + "wing-mirror", [xa - 0.1, belt, cr_at(g, xa - .1)[0] - .02], {"az": 0.07, "w": 0.19, "h": 0.11, "d": 0.09}, {"shell": "paint"}) if not i else None,
         ], max_=62 if not i else 66, mirror="z")
-    G = S["gate"]                                        # (THE TAILGATE -- a hatch's: the rear face above the bumper and the roof's tail
+    G = S.get("gate")                                     # (THE TAILGATE -- a hatch's: the rear face above the bumper and the roof's tail
     gR = lambda grow=0.0: region(tail - 1, G["x"] - grow, G["y"] + grow, 9, "both", all=True)   #  with the screen; a saloon's boot lid: the deck)
-    gx = G["hinge"]
-    gy = cr_at(roof, gx)[2] + 0.012 if G["roof"] else cr_at(B, gx)[2] + 0.01
+    hatch = bool(G and G["roof"])
     def gate():
+        gx = G["hinge"]
+        gy = cr_at(roof, gx)[2] + 0.012 if hatch else cr_at(B, gx)[2] + 0.01
         return hinge("gate", [gx, gy, 0], [
             piece(BODY, [gR()], "skin"),
-            *([piece(GLASS, [gR()], "glassG"), piece(ROOF, [gR()], "roofG")] if G["roof"] else []),
+            *([piece(GLASS, [gR()], "glassG"), piece(ROOF, [gR()], "roofG")] if hatch else []),
             *([screen_slab("rearScreen", "glass", roof, x0, x1, sw),
-               sweep("screenSeal", "trim", [[x0 + .02, cr_at(roof, x0)[2] + 0.004, z] for z in (-sw / 2, sw / 2)], 0.012)] if G["roof"] else []),
-                use("tail", W + "lamp", [tail - 0.006, .86, cr_at(B, tail)[0] - 0.2, 180, 0, 0], {"shape": "square", "r": 0.17, "h": 0.09}, {"lens": "lamp-red"}, mirror="z"),
-            box("plateR", "plate", [0.01, 0.11, 0.52], [tail - 0.012, .6 if G["y"] < 0.6 else .8, 0]),
+               sweep("screenSeal", "trim", [[x0 + .02, cr_at(roof, x0)[2] + 0.004, z] for z in (-sw / 2, sw / 2)], 0.012)] if hatch else []),
+                use("tail", W + "lamp", [tail - 0.006, .86 + u, cr_at(B, tail)[0] - 0.2, 180, 0, 0], {"shape": "square", "r": 0.17, "h": 0.09}, {"lens": "lamp-red"}, mirror="z"),
+            box("plateR", "plate", [0.01, 0.11, 0.52], [tail - 0.012, (.6 if G["y"] - u < 0.6 else .8) + u, 0]),
             box("spoiler", "paint", [0.2, 0.025, 1.08], [x0 + .0, cr_at(roof, x0)[2] + .01, 0, 0, 0, -6], when="hatch"),
             box("wiperR", "trim", [0.02, 0.012, 0.4], [x1 + 0.08, cr_at(roof, x1 + .08)[2] + 0.03, 0.1, 0, 0, 0], when="hatch"),
-            box("gateHandle", "chrome", [0.012, 0.025, 0.18], [tail - 0.012, .72 if G["y"] < 0.6 else .9, 0]),
-                ], axis=(0, 0, 1), max_=-72 if G["roof"] else -58)
-    fl = CAR_FLOOR
-    zc = zb(0, 0.7) - 0.06                               # (the cabin's inside at the waist)
+            box("gateHandle", "chrome", [0.012, 0.025, 0.18], [tail - 0.012, (.72 if G["y"] - u < 0.6 else .9) + u, 0]),
+                ], axis=(0, 0, 1), max_=-72 if hatch else -58)
+    fl = CAR_FLOOR + u
+    zc = zb(0, 0.7 + u) - 0.06                               # (the cabin's inside at the waist)
     parts = [
-        cut(BODY, [region(q[0], q[1], q[2] if len(q) > 2 else sill, 9, "both") for d in D for q in d["body"]] + [region(xt + 0.03, xa, belt - 0.1, 9, "both", all=True, z=[0, cr_at(g, 0)[0] - 0.02]), gR()]),
-        cut(GLASS, [region(*d["glass"], 0.0, top, "both") for d in D] + ([gR()] if G["roof"] else [])),
-        cut(ROOF, [hole(a, b, belt, top) for a, b in S["wins"]] + ([gR()] if G["roof"] else [])),
+        cut(BODY, [region(q[0], q[1], q[2] if len(q) > 2 else sill, 9, "both") for d in D for q in d["body"]] + [region(xt + 0.03, xa, belt - 0.1, 9, "both", all=True, z=[0, cr_at(g, 0)[0] - 0.02]), *([gR()] if G else S["bed"])]),
+        cut(GLASS, [region(*d["glass"], 0.0, top, "both") for d in D] + ([gR()] if hatch else [])),
+        cut(ROOF, [hole(a, b, belt, top) for a, b in S["wins"]] + ([gR()] if hatch else [])),
         loft("headliner", "headliner", shell_over(g, [xt + 0.02 + (S["ws"] - 0.04 - xt) * k / 10 for k in range(11)], -0.02), GLASS_R, seg=1,
-             holes=[hole(a, b, belt - 0.05, top + 0.02) for a, b in S["wins"]] + ([gR(0.03)] if G["roof"] else []), bare=["bottom"], caps=False, double=True),
-        gate(),
-        *([] if G["roof"] else [screen_slab("rearScreen", "glass", roof, x0, x1, sw),
+             holes=[hole(a, b, belt - 0.05, top + 0.02) for a, b in S["wins"]] + ([gR(0.03)] if hatch else []), bare=["bottom"], caps=False, double=True),
+        gate() if G else None,
+        *([] if hatch or not G else [screen_slab("rearScreen", "glass", roof, x0, x1, sw),
               sweep("screenSeal", "trim", [[x0 + .02, cr_at(roof, x0)[2] + 0.004, z] for z in (-sw / 2, sw / 2)], 0.012)]),
         a_pillar("aPillar", "paint", g, S["ws"] + 0.03, xa),
         *[door(i, d) for i, d in enumerate(D)],
-        sweep("sill", "trim", [[xr + r + .1, .27, zb(0, .27) - 0.01], [xf - r - .1, .27, zb(0, .27) - 0.01]], 0.03, mirror="z"),
+        sweep("sill", "trim", [[xr + r + .1, .27 + u, zb(0, .27 + u) - 0.01], [xf - r - .1, .27 + u, zb(0, .27 + u) - 0.01]], 0.03, mirror="z"),
         # (INSIDE: the floor pan and its carpet, the firewall, the tubs' cups, the dash and its wheel, the console and
         #  the gear lever, two bucket seats and the rear bench, the boot's floor)
         box("floor", "carpet", [ST["dash"] + 0.45 - ST["rear"] + 0.35, 0.04, 2 * zc], [(ST["dash"] + 0.45 + ST["rear"] - 0.35) / 2, fl - 0.02, 0]),
-        box("bootFloor", "carpet", [ST["boot"] - tail - 0.1, 0.04, 2 * zin - 0.02], [(ST["boot"] + tail + 0.1) / 2, 0.42, 0]),
+        box("bootFloor", "carpet", [ST["boot"] - tail - 0.1, 0.04, 2 * zin - 0.02], [(ST["boot"] + tail + 0.1) / 2, 0.42 + u, 0]) if G else None,
         box("firewall", "under", [0.03, 0.5, 2 * zc], [ST["dash"] + 0.46, fl + 0.25, 0]),
-        use("dash", W + "car-dash", [ST["dash"], 0.99, 0], {"w": 2 * zc + 0.04}),
+        use("dash", W + "car-dash", [ST["dash"], 0.99 + u, 0], {"w": 2 * zc + 0.04}),
         box("console", "trim", [0.62, 0.2, 0.2], [ST["dash"] - 0.25, fl + 0.12, 0]),
         rod("gear", "chrome", 0.008, [ST["dash"] - 0.1, fl + 0.22, 0], [ST["dash"] - 0.14, fl + 0.38, 0], 6),
         sphere("gearKnob", "trim", 0.025, [ST["dash"] - 0.14, fl + 0.39, 0]),
         use("seatF", W + "car-seat", [ST["front"], fl, 0.37], mirror="z"),
-        use("bench", W + "car-seat", [ST["rear"], fl, 0], {"w": 2 * zin - 0.04, "bolster": 0, "h": 0.33, "back": 0.56, "heads": 0.74, "hw": 0.24}),
+        use("bench", W + "car-seat", [ST["rear"], fl, 0], {"w": 2 * zin - 0.04, "bolster": 0, "h": 0.33, "back": ST.get("back", 0.56), "heads": 0.74, "hw": 0.24}),
         # (UNDER IT: the floor pan, nose to tail and side to side under the open body, round the wheels' tubs)
         *pan("pan", "under", B, BODY_R, tail, nose, [arch_gap(x, r, under(x)) for x in (xf, xr)], [zinF, zin]),
         # (the nose: slim lamps joined by the upper grille, the wide intake below, its plate, the lip)
-        use("head", W + "lamp", [nose + 0.006, .7, zn - 0.17], {"shape": "square", "r": 0.17, "h": 0.06}, mirror="z"),
-        box("headSide", "lamp", [0.12, 0.05, 0.02], [nose - 0.1, .7, hz - 0.012, 40, 0, 0], mirror="z"),
-        box("grille", "trim", [0.02, 0.07, (zn - 0.34) * 2], [nose + 0.004, .7, 0]),
-        plate("intake", "trim", [[-.55, 0], [.55, 0], [.47, .2], [-.47, .2]], 0.02, [nose + 0.006, .36, 0, 90, 0, 0]),
-        box("lip", "trim", [0.1, 0.035, 1.3], [nose - 0.04, .36, 0]),
-        box("drl", "lamp", [0.02, 0.025, 0.16], [nose + 0.008, .42, 0.6], mirror="z"),
-        box("plateF", "plate", [0.01, 0.11, 0.52], [nose + 0.018, .47, 0]),
+        use("head", W + "lamp", [nose + 0.006, .7 + u, zn - 0.17], {"shape": "square", "r": 0.17, "h": 0.06}, mirror="z"),
+        box("headSide", "lamp", [0.12, 0.05, 0.02], [nose - 0.1, .7 + u, hz - 0.012, 40, 0, 0], mirror="z"),
+        box("grille", "trim", [0.02, 0.07, (zn - 0.34) * 2], [nose + 0.004, .7 + u, 0]),
+        plate("intake", "trim", [[-.55, 0], [.55, 0], [.47, .2], [-.47, .2]], 0.02, [nose + 0.006, .36 + u, 0, 90, 0, 0]),
+        box("lip", "trim", [0.1, 0.035, 1.3], [nose - 0.04, .36 + u, 0]),
+        box("drl", "lamp", [0.02, 0.025, 0.16], [nose + 0.008, .42 + u, 0.6], mirror="z"),
+        box("plateF", "plate", [0.01, 0.11, 0.52], [nose + 0.018, .47 + u, 0]),
         # (the tail: lamps wrapping round onto the sides, the plate, the diffuser; a hatch's spoiler and wiper)
-        box("tailSide", "lamp-red", [0.14, 0.09, 0.02], [tail + 0.08, .86, zb(tail + 0.08, .86) + 0.004, -12, 0, 0], mirror="z"),
-        box("diffuser", "trim", [0.1, 0.1, 1.3], [tail + 0.02, .36, 0]),
-        box("wiper", "trim", [0.42, 0.012, 0.02], [[xa - 0.12, .985, -0.2, 8, 0, 8], [xa - 0.12, .985, 0.35, 8, 0, 8]]),
+        box("tailSide", "lamp-red", [0.14, 0.09, 0.02], [tail + 0.08, .86 + u, zb(tail + 0.08, .86 + u) + 0.004, -12, 0, 0], mirror="z") if G else None,
+        box("diffuser", "trim", [0.1, 0.1, 1.3], [tail + 0.02, .36 + u, 0]),
+        box("wiper", "trim", [0.42, 0.012, 0.02], [[xa - 0.12, .985 + u, -0.2, 8, 0, 8], [xa - 0.12, .985 + u, 0.35, 8, 0, 8]]),
         *arches([xf, xr], r, zb(xf, r + .2) - 0.01, tr, inner=[zinF, zin], cup=True, skin=zb, low=lambda x: cr_at(B, x)[1], floor=under),
-        *wheels([xf, xr], tr, r, 0.205, lock=35),
+        *wheels([xf, xr], tr, r, w, lock=35),
     ]
     return parts
 
@@ -292,7 +295,7 @@ CAR_MATS = {"glass": "glass", "glazing": "window-glass", "trim": "plastic-black"
             "carpet": "carpet-grey", "headliner": "#c9c6bd", "under": "#232426"}
 def car_seats(S):
     """the front seats' markers, on their cushions' tops (the car-seat's default h over the floor): the driver sits ON it"""
-    return [{"role": "seat", "at": [S["seats"]["front"], round(CAR_FLOOR + CAR_SEAT_H, 3), z], "data": {"face": 0}} for z in (-0.37, 0.37)]
+    return [{"role": "seat", "at": [S["seats"]["front"], round(CAR_FLOOR + S.get("up", 0) + CAR_SEAT_H, 3), z], "data": {"face": 0}} for z in (-0.37, 0.37)]
 
 
 def car():
@@ -340,8 +343,11 @@ def bicycle():
         sphere("saddle", "saddle", 0.1, [-0.19, .985, 0], stretch=[1.4, 0.32, 0.85], sides=12),
         sphere("saddleNose", "saddle", 0.05, [-0.08, .98, 0], stretch=[1.6, 0.6, 0.9], sides=10),
         rod("stem", "chrome", .013, [0.39, .87, 0], [0.36, 1.0, 0]),
-        sweep("bar", "chrome", [[0.25, 1.02, -.28], [0.33, 1.0, -.2], [0.36, 1.0, 0], [0.33, 1.0, .2], [0.25, 1.02, .28]], .011),
-        rod("grip", "grip", .017, [0.27, 1.02, .2], [0.24, 1.02, .3], 8, mirror="z"),
+        sweep("bar", "chrome", [[0.25, 1.02, -.28], [0.33, 1.0, -.2], [0.36, 1.0, 0], [0.33, 1.0, .2], [0.25, 1.02, .28]], .011, when={"bars": "swept"}),
+        rod("grip", "grip", .017, [0.27, 1.02, .2], [0.24, 1.02, .3], 8, mirror="z", when={"bars": "swept"}),
+        # (`bars` drop: the racer's, its ends hooked down and back, taped)
+        rod("dropTop", "grip", .013, [0.38, .99, -.2], [0.38, .99, .2], 8, when={"bars": "drop"}), rod("dropStem", "chrome", .012, [0.36, .99, 0], [0.385, .99, 0], 8, when={"bars": "drop"}),
+        sweep("drop", "grip", [[0.38, .99, .19], [0.45, .985, .205], [0.475, .935, .21], [0.44, .88, .215], [0.35, .865, .215]], .014, seg=4, mirror="z", when={"bars": "drop"}), rod("dropLever", "trim", .007, [0.465, .99, .205], [0.5, .9, .205], 6, mirror="z", when={"bars": "drop"}),
         ring("chainring", "chrome", .095, .006, [0, .3, .07, 0, 90, 0]),
         ring("sprocket", "chrome", .04, .005, [RA[0], r, .07, 0, 90, 0]),
         sweep("chain", "chain", [[0, .395, .07], [RA[0], r + .04, .07], [RA[0] - .04, r, .07], [RA[0], r - .04, .07], [0, .205, .07], [0.095, .3, .07]], .004, closed=True),
@@ -356,7 +362,7 @@ def bicycle():
     ]
     return item("Bicycle", "vehicle", "a town bicycle, the diamond frame: its tubes, the fork, two wire-spoked wheels, the saddle on its post, a swept handlebar, the chainset, chain and pedals, mudguard and rack",
         {"frame": {"pick": ["paint-green", "paint-navy", "paint-red", "paint-black", "paint-cream"]}, "paint": "paint-black", "chrome": "chrome", "saddle": "leather-dark", "grip": "leather-dark",
-         "chain": "steel", "trim": "plastic-black"}, parts, params={"fenders": 1},
+         "chain": "steel", "trim": "plastic-black"}, parts, params={"fenders": 1, "bars": "swept"},
         markers=[{"role": "seat", "at": [-0.17, 1.0, 0], "data": {"face": 0}}])
 
 
@@ -588,27 +594,15 @@ def motorcycle():
         parts, params={"steer": 0}, markers=[{"role": "seat", "at": [-0.25, 0.93, 0], "data": {"face": 0}}])
 
 
-def lorry():
-    # A BOX LORRY (a two-axle rigid, 12-18 t: 8.6 x 2.55 x 3.95 m, wheelbase 4.75 m): the forward-control cab over the
-    # front axle (its windscreen, grille, bumper, steps, doors with their windows, sun visor, roof deflector, big
-    # mirrors), the ladder frame, the insulated box with its rear doors, hinges and locking bars, the fuel tank, the
-    # battery box, side guards and the rear under-run bar; six wheels -- single at the front, twin at the back
-    xf, xr, r = 3.25, -1.5, 0.5
+def lorry_cab(xf=3.25, r=0.5):
+    """THE FORWARD-CONTROL CAB (a lorry's, a fire engine's) over its front axle at xf, x 2.15 .. 4.3: its parts, and what
+    lies under it (the floor pan, the front wheels' arches)"""
     cab = [[2.15, 1.2, 0.72, 3.0, 1.1], [4.1, 1.22, 0.72, 3.0, 1.12], [4.3, 1.17, 0.76, 2.92, 1.06]]
     CR = [0.06, 0.16]
     zc = lambda x, y: loft_z(cab, CR, x, y)
     CAB = loft("cab", "paint", cab, CR, seg=3, arches=body_arches([xf], r, 0.08), double=True, caps=[True, False], bare=["bottom"])   # (its front: panels;
     uC = lambda x: cr_at(cab, x)[1] + 0.004                                                                                              #  under it, the pan)
     dX, dY, wX, wY = (2.62, 3.7), (1.12, 2.82), (2.72, 3.6), (2.02, 2.74)   # (the doors' stretch; their windows')
-    def leaf(s):
-        """a rear door of the box: hinged at its corner, swinging round flat against the side (270 degrees)"""
-        z0 = 1.285
-        return hinge("rearDoor", [-4.3, 1.2, z0], [
-            box("panel", "boxPaint", [0.04, 2.72, 1.27], [-4.32, 2.56, z0 / 2 + 0.005]),
-            box("hinge", "alu", [0.04, 0.08, 0.1], [-4.34, 0, 1.2], along={"n": 4, "from": [0, 1.45, 0], "to": [0, 3.65, 0]}),
-            rod("lockBar", "chrome", 0.018, [-4.35, 1.22, 0], [-4.35, 3.88, 0], 6, at=[[0, 0, 0.3], [0, 0, 0.9]]),
-            box("lockHandle", "chrome", [0.03, 0.03, 0.2], [[-4.37, 1.7, 0.2], [-4.37, 1.7, 0.8]]),
-        ], max_=265, mirror="z")
     parts = [
         cut(CAB, [region(*dX, *dY, "both"), region(3.73, 4.07, 2.2, 2.7, "both")]),
         # (its front, the loft's cap left off: panels round the windscreen -- a loft's holes cut its sides, not its caps)
@@ -645,6 +639,32 @@ def lorry():
         box("bunk", "moquette", [0.62, 0.14, 2.2], [2.5, 1.56, 0]),
         box("bunkBase", "under", [0.62, 0.4, 2.2], [2.5, 1.3, 0]),
         box("curtain", "moquette", [0.02, 1.23, 2.0], [2.86, 2.365, 0]),   # (hung from the cab's roof)
+    ]
+    under = [
+        *pan("pan", "under", cab, CR, 2.15, 4.3, [arch_gap(xf, r, uC(xf))], 0.55),
+        *arches([xf], r, zc(xf, 1.0) + 0.005, 2.1, inner=0.55, lip=0.12, gap=0.05, skin=zc, low=lambda x: cr_at(cab, x)[1], floor=uC, notch=r + 0.08),
+    ]
+    return parts, under
+
+
+def lorry():
+    # A BOX LORRY (a two-axle rigid, 12-18 t: 8.6 x 2.55 x 3.95 m, wheelbase 4.75 m): the forward-control cab over the
+    # front axle (its windscreen, grille, bumper, steps, doors with their windows, sun visor, roof deflector, big
+    # mirrors), the ladder frame, the insulated box with its rear doors, hinges and locking bars, the fuel tank, the
+    # battery box, side guards and the rear under-run bar; six wheels -- single at the front, twin at the back
+    xf, xr, r = 3.25, -1.5, 0.5
+    cab, under = lorry_cab(xf, r)
+    def leaf(s):
+        """a rear door of the box: hinged at its corner, swinging round flat against the side (270 degrees)"""
+        z0 = 1.285
+        return hinge("rearDoor", [-4.3, 1.2, z0], [
+            box("panel", "boxPaint", [0.04, 2.72, 1.27], [-4.32, 2.56, z0 / 2 + 0.005]),
+            box("hinge", "alu", [0.04, 0.08, 0.1], [-4.34, 0, 1.2], along={"n": 4, "from": [0, 1.45, 0], "to": [0, 3.65, 0]}),
+            rod("lockBar", "chrome", 0.018, [-4.35, 1.22, 0], [-4.35, 3.88, 0], 6, at=[[0, 0, 0.3], [0, 0, 0.9]]),
+            box("lockHandle", "chrome", [0.03, 0.03, 0.2], [[-4.37, 1.7, 0.2], [-4.37, 1.7, 0.8]]),
+        ], max_=265, mirror="z")
+    parts = [
+        *cab,
         # (the frame and the box)
         box("rail", "frame", [8.3, 0.26, 0.08], [-0.1, 0.92, 0.42], mirror="z"),
         box("cross", "frame", [0.1, 0.2, 0.84], [0, 0.92, 0], along={"n": 6, "from": [-4.1, 0, 0], "to": [2.0, 0, 0]}),
@@ -672,8 +692,7 @@ def lorry():
         box("guardStay", "frame", [0.05, 0.37, 0.03], [[x, 0.64, 1.24] for x in (-0.7, 0.3)], mirror="z"),   #  to the lower bar)
         box("mudguard", "trim", [1.35, 0.02, 0.62], [xr, 2 * r + 0.14, 0.95], mirror="z"),   # (under the box's floor)
         box("mudflap", "trim", [0.01, 0.84, 0.6], [xr - 0.68, 0.72, 0.95], mirror="z"),   # (hung from the mudguard's back edge)
-        *pan("pan", "under", cab, CR, 2.15, 4.3, [arch_gap(xf, r, uC(xf))], 0.55),
-        *arches([xf], r, zc(xf, 1.0) + 0.005, 2.1, inner=0.55, lip=0.12, gap=0.05, skin=zc, low=lambda x: cr_at(cab, x)[1], floor=uC, notch=r + 0.08),
+        *under,
         box("subframe", "frame", [6.3, 0.1, 0.1], [-1.125, 1.1, 0.42], mirror="z"),   # (the box's runners on the rails)
         *wheels([xf], 2.1, r, 0.3, spokes=0, rim=0.58, lock=35),
         *wheels([xr], 2.22, r, 0.3, spokes=0, rim=0.58, name="rearO"),

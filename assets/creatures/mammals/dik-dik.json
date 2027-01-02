@@ -1,0 +1,196 @@
+{
+ "name":"dik-dik",
+ "shy":16,
+ "graze":1.05,
+ "use":"creatures/frames/deer",
+ "params":{"s":0.3256,"bulk":0.88,"horns":true},
+ "colors":{
+"body":"#8e7c66",
+"front":"#c99a68",
+"neck":"#98846c",
+"head":"#a8784c",
+"muzzle":"#a8784c",
+"ear":"#a08a70",
+"leg":"#b08858",
+"foot":"#1e1a18",
+"tail":"#f2ede4",
+"eye":"#241812",
+"belly":"#efe6d6",
+"throat":"#b8a48a",
+"patch":"#efe6d6",
+"nose":"#1e1614",
+"chin":"#f0e8da",
+"gland":"#1a1412",
+"earIn":"#ece2d4",
+"upleg":"#aa845a",
+"ring":"#f4efe6",
+"back":"#7c6a56",
+"tailc":"#8e7c66",
+"earTip":"#141010",
+"black":"#141110",
+"hornc":"#1e1a18",
+"brow":"#efe6d8",
+"throatW":"#f2ede4",
+"limb":"#a8845c",
+"snoutC":"#9a6e48",
+"crest":"#8a5a34"
+},
+ "extras":[],
+ "print":"cloven",
+ "legs":{"front":[0.09208,0.266992,0.042328,0.03256],"hind":[-0.137664,0.27676,0.045584,0.13024]},
+ "tail":{"c":[-0.304501,0.34188],"R":0.0814,"a0":0,"a1":-0.7,"r1":0.014652,"r2":0.009768,"n":3,"sway":12,"speed":0.8},
+ "sculpt":{
+"keep":[],
+"mesh":{"tris":[9000,2400],"cell":0.00374},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"each":"id rot mirror kc",
+"columns":{
+"c":{"packed":"_[b%u{V+##{q-mdO##opw%fvC##gur%xl<##R`<Uq,##fQ5}YH}f=ov[)]_8[o)g`MetFjV2g^_']_8m~4gh|%[_8##","row":3,"per":1000000,"back":0},
+"r":{"packed":"{hV&oga%ifU%qp,r`Ir~;rUX%v|@e~Eya`%Yg2ca/Ws2kg4Xa,Tw'rJt`=uhJ##jV2Wo-]a5tT+V|y&##dtH|UT&Q{&}r0","row":3,"per":1000000,"back":0},
+"k":{"packed":"xn:Uw&Vw&#&Zo)Uw&##m~4##","row":1,"per":1000000,"back":8,"flat":1}
+},
+"rows":[
+["chest"],
+["withers",[0,0,-12]],
+["barrel",[0,0,-4]],
+["loin"],
+["rump"],
+["haunch",null,true],
+["scapula",[0,0,30],true],
+["breast",[0,0,12],true],
+["belly",[0,0,-6],null,0.004312],
+["girth",null,null,0.004312]
+]
+},
+{
+"each":"id type color k bone c= r= rot= mirror a b ra rb kc wet fair root|3|1000000|0 edge|3|1000000|1 corners thick slope face cup inner tip tipAt innerRim",
+"columns":{
+"c":{"packed":"k}Z'Yyt+##ZfQ%YlH##Zy6^a9##mcT%TdE##gq@YcH[q/mci%Vm7Zq/jm7g(##lRHcu-##miIghY%bj:gyo(XZR(e{.","row":3,"per":1000000,"back":0},
+"r":{"packed":"e`n%_pd%`_Ogh?tl;mo1~Tg%t^7sT/US&]o0uY1^R)gc1Xq9Qf;]q%q}(vg0p_,~`'wW-ic'pn%rn%[p'ir*`{/hvJ~|2","row":3,"per":1000000,"back":0},
+"rot":{"packed":"#&QfP#&e0#&pv2#&Uuy%#&o{)#&p{)#2eo?#&krC","row":3,"per":1000,"back":0}
+},
+"rows":[
+["dock","cone","@body",0.00858,null,null,null,null,null,[-0.201383,0.354244,0.0],[-0.221082,0.345444,0.0],0.013024,0.011396],
+["neckBase","ell","",0.022924,null,0,0,0],
+["neck","","",0.020064,"neck",0,0,0],
+["throat","","@throat",0.014344,"",0,0,0],
+["cranium","","@head",0.011154,"head",0,0,0],
+["jaw","","",0.011154,"",0,0,0,true],
+["face","cone","",0.011154,"",null,null,null,null,[0.276058,0.446823,0.0],[0.356363,0.399061,0.0],0.025397,0.014357],
+["muzzle","ell","@muzzle",0.009324,"",0,0,0],
+["nose","","@nose",0.002974,"",0,0,0,null,null,null,null,null,0.001716,0.4],
+["chin","","@chin",0.007436,"",0,0,0,null,null,null,null,null,0.002974],
+["gland","","@gland",0.002231,"",0,0,0,true,null,null,null,null,0.001144],
+["ear","fin","@ear",null,"earL",null,null,null,true,null,null,null,null,null,null,{"r":0.004975,"sink":3},"liU)hiR.UY2~g'zS*_u'","wVT)xQQ.c[5SeX)ZRz-jc']f%uc%Xm-~@yQ%mi%a7pJaT%h2j>}Do-|4{:q-s9d=o-j>w:s9tV%VJWc'lg,}_3y4uc%e=w(tEo+Y+dCo+^+dC##w(mJh&l-Yf%[.i2Tw%k&XY%am-lZ*",[9],0.004201,0.3,[0.9435,-0.1362,0.302],0.6,"@earIn","@earTip",0.82,0.001584],
+["arm","ell","@limb",0.014344,"legFLu",0,0,0,true],
+["forearm","cone","@upleg",0.00858,"legFLl",null,null,null,true,[0.085568,0.22792,0.042328],[0.09208,0.126984,0.042328],0.014212,0.007984]
+]
+},
+{
+"color":"@leg",
+"bone":"legFLl",
+"mirror":true,
+"each":"id type k a b ra rb c r",
+"rows":[
+["knee","ell",0.004312,null,null,null,null,[0.093048,0.117216,0.042328],[0.008527,0.010736,0.007691]],
+["cannon","cone",0.003432,[0.09208,0.110704,0.042328],[0.0934,0.045584,0.042328],0.005685,0.005141],
+["tendon","",0.00286,[0.086888,0.104192,0.042328],[0.088164,0.04884,0.042328],0.003428,0.00372],
+["fetlock","ell",0.003432,null,null,null,null,[0.09208,0.042328,0.042328],[0.007691,0.0088,0.006813]],
+["pastern","cone",0.00286,[0.09208,0.039072,0.042328],[0.099252,0.017908,0.042328],0.005685,0.005685]
+]
+},
+{
+"type":"ell",
+"color":"@foot",
+"k":0.001144,
+"mirror":true,
+"rot":[0,0,-18],
+"kc":0.00088,
+"each":"id bone",
+"columns":{
+"c":{"packed":"|Y^&tT+~}Q%wzR)##rZ'{qt&sT+Wj^%#(","row":3,"per":1000000,"back":2},
+"r":{"packed":"`u-tT+b}'y2n3##df-Us*a}'#(","row":3,"per":1000000,"back":2}
+},
+"rows":[["toeo","footFL"],["htoeo","footHL"],["toei","footFL"],["htoei","footHL"]]
+},
+{
+"bone":"legHLu",
+"mirror":true,
+"each":"id type color k c r rot a b ra rb pts|4|1000000|0",
+"rows":[
+["thigh","ell","@limb",0.014344,[-0.134408,0.270248,0.041008],[0.039835,0.061864,0.024202],[0,0,-12]],
+["stifle","","",0.01144,[-0.098592,0.26048,0.041008],[0.017054,0.02442,0.015633],[0,0,-15]],
+["gaskin","cone","@upleg",0.00858,null,null,null,[-0.121384,0.22792,0.045584],[-0.147432,0.15466,0.045584],0.02136,0.009656],
+["ham","tube","@limb",0.014344,null,null,null,null,null,null,null,"]v^(faT*x^Joz;Qq1_|D##ZX)}r1]~D##ZX)Qq1_|D##ZX)"]
+]
+},
+{
+"color":"@leg",
+"bone":"legHLl",
+"mirror":true,
+"each":"id type k c= r a= b= ra rb",
+"columns":{
+"c":{"packed":"vcX'|yU'}QQ%g]/Wo-##{p5vrc&##","row":3,"per":1000000,"back":0},
+"a":{"packed":"gsW'Xx{&}QQ%sT+de*##xx0Yw{%##","row":3,"per":1000000,"back":0},
+"b":{"packed":"c}Q'}QQ%}QQ%bi(rZ'##Wm/sjB##","row":3,"per":1000000,"back":0}
+},
+"rows":[
+["hock","ell",0.004312,0,[0.009948,0.011704,0.007399]],
+["hockPt","sphere",0.004312,0,0.0066],
+["hcannon","cone",0.003432,null,null,0,0,0.00627,0.005392],
+["htendon","",0.00286,null,null,0,0,0.003428,0.00372],
+["hfetlock","ell",0.003432,0,[0.007691,0.0088,0.006813]],
+["hpastern","cone",0.00286,null,null,0,0,0.005685,0.005685]
+]
+},
+{
+"each":"id type color bone c= r= k rot kc mirror op hair pts|4|1000000|0 when pat",
+"columns":{
+"c":{"packed":"y{}(o}Z+##ysx0XuX%##UcDUY(##yYEb[.##uch%x[_%td@f_/Uq,##","row":3,"per":1000000,"back":0},
+"r":{"packed":"fZ+^_7{s*Si-r[-Ye+QQ.]q%xg&{r*dp(u%oZ)##p_%~r/`e.ja(","row":3,"per":1000000,"back":0}
+},
+"rows":[
+["tail","ell","@tailc","tail",0,0,0.00572,[0,0,-20],null,null,null,0.6],
+["lip","","@chin","head",0,0,0.005606,[0,0,-26.12],0.002231],
+["chinW","","","",0,0,0.005606,[0,0,-26.12],0.002231],
+["trunk","","@snoutC","",0,0,0.00792,[0,0,-34]],
+["eyeRing","","@chin","",0,0,null,null,0.00264,true,"paint"],
+["tear","","@black","",0,0,null,null,0.00088,true,""],
+["horn","horn","@hornc","",null,null,null,null,null,true,null,null,"[zw)g{^.f_/pZ)yx.kz;[s%pf%yx.Qk7[s%}s'","horns","ridges"]
+]
+},
+{
+"type":"horn",
+"bone":"head",
+"color":"@crest",
+"sides":4,
+"each":"id pts|4|1000000|0",
+"rows":[
+["knot0","zYy)vqX.`i*Q{'tX&Qk7o_%UKyx.ai*p_%yR'"],
+["+","i{y)vqX.ja(Q{'tX&Qk7UKUKyx.k],VKyR'"],
+["+","Uoz)vqX.tX&Q{'tX&Qk7j7UKyx.u~-k7yR'"],
+["+","pb{)vqX.##Q{'tX&Qk7##UKyx.Qs/##yR'"],
+["+","Uoz)vqX.uX&Q{'tX&Qk7k7UKyx.u~-j7yR'"],
+["+","i{y)vqX.ka(Q{'tX&Qk7VKUKyx.k],UKyR'"],
+["+","zYy)vqX.ai*Q{'tX&Qk7p_%UKyx.ai*o_%yR'"]
+]
+}
+],
+"shade":{"on":"@body","back":"@back","belly":"@body","low":"@belly","mode":"mix","tol":0.05,"k":0.008,"at":0.04224,"lowAt":0.00484},
+"eyes":{"at":[0.291846,0.456032,0.028772],"from":[0.299568,0.440988,0.0],"r":0.0084,"iris":"@eye","pupil":"bar","lid":"@nose","sink":0.5}
+},
+ "neck":[0.168661,0.335368,0.0,0.231282,0.410386,0.0,0.04871,0.034383],
+ "head":[0.250818,0.433178,0.0,0.04884],
+ "muzzle":[0.250818,0.426666,0.0,0.37129,0.397362,0.0,0.039072,0.020187],
+ "nose":[0.379912,0.40713,0.0,0.011396],
+ "ears":[0.231282,0.475506,0.029304,0.215002,0.550394,0.078144,0.019536,0.005861],
+ "eyes":[0.28989,0.452714,0.042328,0.009768],
+ "rear":[-0.118518,0.283272,0.0,0.125812,0.10315,0.083093],
+ "front":[0.056524,0.289784,0.0,0.136752,0.108881,0.080228],
+ "headScale":0.91,
+ "variants":{"ewe":{"params":{"horns":false},"scale":1.05}},
+ "_about":"THE DIK-DIK, Madoqua kirkii (2027-01-01, code/tools/creaturegen/rework/living5/game.py): an antelope the size of a HARE, 38 cm at the shoulder and 5 kg, of the thorn scrub of East Africa and Namibia; from the impala's sculpt at .42 -- a rounded grizzled body on legs like pencils, a huge dark eye in a white ring with a black spot of scent before it, a tuft of hair that hides two SPIKE HORNS, and a long soft SNOUT it can turn about: blood cools in it, so it hardly needs to drink. Pairs stay together for life and mark their borders with tears. It whistles its own name through the nose. Variant `ewe`: hornless, a little larger."
+}

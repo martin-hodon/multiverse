@@ -1,0 +1,469 @@
+{
+ "kind": "item",
+ "name": "Deck jet",
+ "category": "components",
+ "era": "1980-2030",
+ "region": "everywhere",
+ "_about": "a carrier's strike fighter in few triangles, for the ranks on a flight deck: 17 m long, twin canted fins, its outer wings folded up (`fold` 0 spread)",
+ "params": {
+  "fold": 1
+ },
+ "materials": {
+  "jskin": "#8d949a",
+  "jdark": "#33373b",
+  "jglass": "glass",
+  "jgear": "plastic-white"
+ },
+ "parts": [
+  {
+   "id": "body",
+   "type": "loft",
+   "material": "jskin",
+   "stations": [
+    [
+     -6.6,
+     0.95,
+     1.5,
+     2.5,
+     0.8
+    ],
+    [
+     -3,
+     1.25,
+     1.35,
+     2.6,
+     0.9
+    ],
+    [
+     1.5,
+     1.15,
+     1.35,
+     2.7,
+     0.6
+    ],
+    [
+     4.2,
+     0.55,
+     1.45,
+     2.6,
+     0.4
+    ],
+    [
+     7.0,
+     0.34,
+     1.55,
+     2.25,
+     0.25
+    ],
+    [
+     9.0,
+     0.03,
+     1.75,
+     1.85,
+     0.03
+    ]
+   ],
+   "round": 0.25,
+   "seg": 2,
+   "corner": 2
+  },
+  {
+   "id": "canopy",
+   "type": "loft",
+   "material": "jglass",
+   "stations": [
+    [
+     2.0,
+     0.3,
+     2.5,
+     2.7
+    ],
+    [
+     3.2,
+     0.42,
+     2.4,
+     3.25,
+     0.2
+    ],
+    [
+     5.0,
+     0.3,
+     2.3,
+     2.5,
+     0.2
+    ]
+   ],
+   "round": 0.1,
+   "seg": 2,
+   "corner": 2
+  },
+  {
+   "id": "wing",
+   "type": "loft",
+   "material": "jskin",
+   "stations": [
+    [
+     0,
+     0.12,
+     -1.6,
+     3.0,
+     0.015
+    ],
+    [
+     1.2,
+     0.1,
+     -1.6,
+     3.0,
+     0.015
+    ],
+    [
+     4.1,
+     0.07,
+     0.4,
+     3.1,
+     0.015
+    ]
+   ],
+   "round": [
+    0.12,
+    0.01
+   ],
+   "at": [
+    0.0,
+    2.35,
+    0.0,
+    0,
+    90,
+    90
+   ],
+   "corner": 4,
+   "mirror": "z"
+  },
+  {
+   "id": "strake",
+   "type": "loft",
+   "material": "jskin",
+   "stations": [
+    [
+     0,
+     0.05,
+     -4.6,
+     0,
+     0.015
+    ],
+    [
+     1.3,
+     0.05,
+     -1.4,
+     0,
+     0.015
+    ]
+   ],
+   "round": [
+    0.05,
+    0.01
+   ],
+   "at": [
+    0.0,
+    2.35,
+    0.0,
+    0,
+    90,
+    90
+   ],
+   "corner": 4,
+   "mirror": "z"
+  },
+  {
+   "id": "wingUp",
+   "type": "loft",
+   "material": "jskin",
+   "stations": [
+    [
+     0,
+     0.07,
+     0.4,
+     3.1,
+     0.015
+    ],
+    [
+     2.0,
+     0.04,
+     1.5,
+     3.2,
+     0.015
+    ]
+   ],
+   "round": [
+    0.07,
+    0.01
+   ],
+   "at": [
+    0.0,
+    2.35,
+    4.05,
+    0,
+    -10,
+    90
+   ],
+   "corner": 4,
+   "mirror": "z",
+   "when": "fold"
+  },
+  {
+   "id": "wingOut",
+   "type": "loft",
+   "material": "jskin",
+   "stations": [
+    [
+     0,
+     0.07,
+     0.4,
+     3.1,
+     0.015
+    ],
+    [
+     2.0,
+     0.04,
+     1.5,
+     3.2,
+     0.015
+    ]
+   ],
+   "round": [
+    0.07,
+    0.01
+   ],
+   "at": [
+    0.0,
+    2.35,
+    4.05,
+    0,
+    90,
+    90
+   ],
+   "corner": 4,
+   "mirror": "z",
+   "when": {
+    "fold": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "fin",
+   "type": "loft",
+   "material": "jskin",
+   "stations": [
+    [
+     0,
+     0.07,
+     2.6,
+     5.4,
+     0.015
+    ],
+    [
+     2.6,
+     0.03,
+     4.9,
+     6.3,
+     0.015
+    ]
+   ],
+   "round": [
+    0.07,
+    0.01
+   ],
+   "at": [
+    0.0,
+    2.45,
+    0.85,
+    0,
+    20,
+    90
+   ],
+   "corner": 4,
+   "mirror": "z"
+  },
+  {
+   "id": "stab",
+   "type": "loft",
+   "material": "jskin",
+   "stations": [
+    [
+     0,
+     0.06,
+     5.4,
+     7.6,
+     0.015
+    ],
+    [
+     2.4,
+     0.03,
+     7.0,
+     8.3,
+     0.015
+    ]
+   ],
+   "round": [
+    0.06,
+    0.01
+   ],
+   "at": [
+    0.0,
+    1.9,
+    0.9,
+    0,
+    90,
+    90
+   ],
+   "corner": 4,
+   "mirror": "z"
+  },
+  {
+   "id": "nozzle",
+   "type": "lathe",
+   "material": "jdark",
+   "profile": [
+    [
+     0.5,
+     0
+    ],
+    [
+     0.42,
+     -0.9
+    ],
+    [
+     0,
+     -0.5
+    ]
+   ],
+   "sides": 10,
+   "mirror": "z",
+   "at": [
+    -6.5,
+    2.0,
+    0.5,
+    0,
+    0,
+    -90
+   ]
+  },
+  {
+   "id": "intake",
+   "type": "box",
+   "material": "jdark",
+   "size": [
+    0.1,
+    0.7,
+    0.6
+   ],
+   "at": [
+    1.3,
+    1.9,
+    1.08
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "noseLeg",
+   "type": "rod",
+   "material": "jgear",
+   "r": 0.07,
+   "from": [
+    5.0,
+    0.2,
+    0
+   ],
+   "to": [
+    4.8,
+    1.6,
+    0
+   ],
+   "sides": 6
+  },
+  {
+   "id": "mainLeg",
+   "type": "rod",
+   "material": "jgear",
+   "r": 0.08,
+   "from": [
+    -1.7,
+    0.35,
+    1.5
+   ],
+   "to": [
+    -1.2,
+    1.6,
+    0.9
+   ],
+   "sides": 6,
+   "mirror": "z"
+  },
+  {
+   "id": "noseWheel",
+   "type": "lathe",
+   "material": "jdark",
+   "profile": [
+    [
+     0,
+     -0.2
+    ],
+    [
+     0.27,
+     -0.2
+    ],
+    [
+     0.27,
+     0.2
+    ],
+    [
+     0,
+     0.2
+    ]
+   ],
+   "sides": 10,
+   "at": [
+    5.0,
+    0.27,
+    0,
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "mainWheel",
+   "type": "lathe",
+   "material": "jdark",
+   "profile": [
+    [
+     0,
+     -0.14
+    ],
+    [
+     0.38,
+     -0.14
+    ],
+    [
+     0.38,
+     0.14
+    ],
+    [
+     0,
+     0.14
+    ]
+   ],
+   "sides": 10,
+   "mirror": "z",
+   "at": [
+    -1.7,
+    0.38,
+    1.55,
+    0,
+    90,
+    0
+   ]
+  }
+ ]
+}

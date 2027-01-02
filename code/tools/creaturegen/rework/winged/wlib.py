@@ -33,10 +33,10 @@ class WBug(Bug):
         d = self.build()
         path = REPO + f"assets/creatures/{self.dir}/{self.name}.json"
         insectlib.dump(path, d)
-        os.makedirs(os.path.join(WHERE, "views"), exist_ok=True)
+        os.makedirs(os.path.join("/home/martin/store/apps/multiverse/temp/views", os.path.basename(WHERE)), exist_ok=True)
         hc = self.head_at or self.at.get("head", [0, 0, 0])
         json.dump({"box": insectlib.rnd(self.box()), "head": insectlib.rnd([x * self.L for x in hc]), "headR": (self.head_r or .15) * self.L},
-                  open(os.path.join(WHERE, "views", self.name + ".json"), "w"))
+                  open(os.path.join("/home/martin/store/apps/multiverse/temp/views", os.path.basename(WHERE), self.name + ".json"), "w"))
         print("wrote", path, len(self.shapes), "shapes,", len(self.parts), "bones")
         return path
 

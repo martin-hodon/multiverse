@@ -1,0 +1,130 @@
+{
+ "name":"abalone",
+ "kind":"parts",
+ "facet":false,
+ "flags":{"print":"none"},
+ "colors":{
+"shell":"#8a4e3c",
+"shellB":"#a87460",
+"weed":"#6a7a5a",
+"dark":"#1a1210",
+"foot":"#2a2420",
+"nacre":"#cfd8d4",
+"green":"#8cc8b0",
+"rose":"#dcaec0",
+"blue":"#8ab0d8"
+},
+ "coats":[
+{
+"each":"name shell shellB weed nacre green rose blue",
+"rows":[
+["red abalone"],
+[""],
+["green ormer","#5e6a52","#8a9478","#a07a5a"],
+["paua, blue inside","#6a6458","#8e8878",null,"#6aa8b8","#3a9a80","#a878b8","#2a68b0"]
+]
+}
+],
+ "parts":[{"id":"body","parent":null,"shape":"sphere","size":{"r":0.045},"pos":[0.0,0.0,0.0],"color":"@body"}],
+ "_about":"THE ABALONE, Haliotis (2027-01-01, code/tools/creaturegen/rework/living5/waters.py), the sea-ear or ormer, 15 cm: a flat rough EAR of a shell with a row of HOLES along its edge, clamped to the rock by one huge muscle of a foot; weed and lime without, and within a bowl of MOTHER-OF-PEARL in green, rose and blue. Divers pry it off in one breath, the ama of Japan for two thousand years, and dried it was worth silver in China; the Chumash cut fish-hooks and money from it, the Maori set paua in the eyes of their carvings. Coats: red, green ormer, paua. Variant `empty, turned over`.",
+ "params":{"shut":true,"open":false},
+ "variants":{"empty, turned over":{"params":{"shut":false,"open":true}}},
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.0009,"tris":[12000,2600]},
+"shape":[
+{
+"when":"shut",
+"each":"id type r k color",
+"columns":{"c":{"packed":"a1Q8##`x'aEQu%~KpHQ8o4a;Q.","row":3,"per":100000,"back":0}},
+"rows":[
+["ear","ell",[0.0705,0.0195,0.0525],0.003,"@shell"],
+["whorl","",[0.03,0.0135,0.0255],0.0045,""],
+["spire","",[0.015,0.00825,0.0135],0.003,"@shellB"],
+["apex","sphere",0.00525,0.0018,""]
+]
+},
+{
+"type":"tube",
+"k":0.0012,
+"when":"shut",
+"each":"id pts|4|1000000|1 color",
+"rows":[
+["growth0","~Q7f`:Qa5pq%To6d]:_|2oq%{DX'b)##iB[&i.##c>PW3##W93{6##m2f%z9##j+Y:n;#&lT%]<##k+QEn;##n2o8z9##X9d3{6##d>c0W3##jBe.i.##|Dd-b)##yEp-#&|D_0c)##jBw8j.##d>Sa%X3##X9z*|6##n2p%{9##k+X&o;#&X&^<##j+z%o;##m2O{9##W9&|6##c>e%X3##iBh&j.##{Dc'c)##","@shell"],
+["+","~h/ds9~y3p]%UR/uY:du0o]%qN|)Q+##hKZ5p1##]FoKj7##`?v%k<##}6T(a@##t-j)mB#&bHfC##u-^HmB##~6tS%a@##a?V@k<##^FY9j7##iKX6p1##rNX6Q+##wOV<&##rNV4~*##iKnq%q1##^FQ%k7##a?_&l<##~6^'b@##u-|'nB#&R-gC##t-S@nB##}6u*b@##`?S+l<##]FU+k7##hKW+q1##qNu*~*##","@shellB"],
+["+","~~'X]:Qf2p]%Vd'[s:on.o]%iX%e*k,##eT%p)s4##TNw(T<##jE_S%XB##`;[T%sF##~/]2pI#&U1kJ##Q0x}%pI##a;nQ%sF##kE|S%XB##UNqDT<##fT%s@s4##jX%TFk,##uY%bW%#&jX%[b&l,##fT%~%t4##UNl'U<##kEt)YB##a;eItF##Q0`>qI#&_*lJ##~/}*qI##`;d+tF##jEr+YB##TNp+U<##eT%n+t4##iX%`+l,##","@shell"],
+["+","Qi'`h:~~0pq%zZ(jQ;tg,oq%Zc%o*Z.##f^%|)x7##zU%W)k@##vKR(rG##n?YV%^M##Z2hs%mP#&jAtQ%##[2dHmP##o?d>^M##wKlv%rG##{U%^S%k@##g^%WOx7##[c%dj%X.##wd%tN%##[c%WT%[.##g^%Y+y7##{U%T(l@##wKVT&sG##o?_(_M##[2v)nP#&s*uQ%##Z2j+nP##n?x+_M##vKV,sG##zU%T,l@##f^%|+y7##Zc%l+Y.##","@weed"],
+["+","QR/[h:Qk/p]%yw/RR;Qa*o]%~l%q*t/##gg%T*}:##p^%[)QE##RR%](bM##~C{&rS%##e4vb&lW%#&xH}X%##f4SMlW%##QDus&rS%##SR%Xx&bM##q^%nf%QE##hg%Yd%}:##Qm%UV&t/##un%pv&#&Qm%i2u/##hg%1~:##q^%Ql&RE##SR%u&cM##QDw(sS%##f4X*mW%#&Y+~X%##e4x+mW%##~C],sS%##RR%_,cM##p^%_,RE##gg%~+~:##~l%t+u/##","@shell"],
+["+","Qj6~[:~U.p]%zf7wt:VY(o]%pv%m*d1##hp%|)T>##jf%[)hI##ZX%a(}R%##aHY'VZ%##o6d%o_%#&cm(Ta%##p6Qn%o_%##bHSW&VZ%##[X%Wi&}R%##kf%g}%hI##ip%QT&T>##qv%hW%b1##wx%S}%%##qv%dQ%e1##ip%p}'U>##kf%9iI##[X%Y'~R%##bHU)WZ%##p6i*p_%#&h+Ua%##o6T,p_%##aHc,WZ%##ZX%e,~R%##jf%],iI##hp%~+U>##pv%j+c1##","@shellB"],
+["+","QS>Ss9Qp,pq%yT?f]:bR&oq%fR&Z*}2##iy%p)YA##^n%U)|M##i_%_(kX%##oL^'oa%##y8v%lf%#&iY'^h%##z8dHlf%##pLmW%oa%##j_%gS&kX%##_n%nm&|M##jy%h['YA##gR&`D}2##uT&[,#&gR&hU&~2##jy%`U&ZA##_n%C}M##j_%d'lX%##pLd)pa%##z8q*mf%#&t+_h%##y8V,mf%##oLg,pa%##i_%],lX%##^n%V,}M##iy%p+ZA##fR&^+~2##","@shell"],
+["+","QkEf|8~Z+p]%zqFwe9g)o]%W]&n)i4##jT&Y)aD##Wv%s(eR%##qe%V(X_%##QQ%`'Uh%##U;V&km%#&fDgo%##V;V[)km%##RQ%]JUh%##re%Tc%X_%##Xv%Rg'eR%##kT&jq(aD##X]&q}&g4##w_&yk%%##X]&~])j4##kT&z&bD##Xv%IfR%##re%n'Y_%##RQ%j)Vh%##V;{*lm%#&t+ho%##U;],lm%##QQ%Z,Vh%##qe%V,Y_%##Wv%p+fR%##jT&Y+bD##W]&o*h4##","@weed"],
+["+","QTM^w7Qu)p]%y`NQ_8^^&o]%}f&u(X6##g^&c(dG##}}%V(yV%##{k%x'vd%##bU%`'hn%##`=e&nt%#&Klv%##a=VR*nt%##cU%fW%hn%##|k%z-vd%##~}%^q(yV%##h^&wt(dG##~f&a|%X6##ui&uW%#&~f&uv'Y6##h^&|&eG##~}%OzV%##|k%r'wd%##cU%p)in%##a=S+ot%#&t+mv%##`=R,ot%##bU%R,in%##{k%p+wd%##}}%Q+zV%##g^&g*eG##}f&t)Y6##","@shell"],
+["+","QlT%W`6Ra(pq%z|U%er6Re(oq%op&h'p7##hg&^'kJ##uW&`'`[%##Yr%b'fj%##pY%['~t%##j?u&k{%#&p%u}%##k?qU)k{%##qY%xG~t%##Zr%Sy%fj%##vW&ql*`[%##ig&~w(kJ##pp&tY%p7##ws&hY,%##pp&W,s7##ig&~&lJ##vW&Ka[%##Zr%x'gj%##qY%t)Qu%##k?Q+l{%#&r+v}%##j?x+l{%##pY%j+Qu%##Yr%Q+gj%##uW&X*a[%##hg&`)lJ##op&i(q7##","@shellB"],
+["+","QU]%g]4Qz&p]%yk^%Vl4{k*o]%ez&n%b9##ip&p%lM##k`&T&x`%##dx%q&Sp%##R_%Y'e{%##tAb'jT&#&u&~V&##uA~k'jT&##S_%xW&e{%##nS&c?Zu%##Vi&_|*Y`%##__&{Z)sD##qc&sNo8##za'kV,w(##mQ'h0X9##jp&_'mM##l`&Ky`%##ex%v'Tp%##S_%x)f{%##uAS+kT&#&j+QW&##tAj+kT&##R_%}*f{%##dx%R*Tp%##k`&y(y`%##ip&r'mM##ez&q&c9##","@shell"],
+["rib0","|v3lZ9rj7Qa%Zn9R~8nf6~`%_+n%aC##4x%yC##e*~%iC##Y1~%`B##j7V&b@##b=T&s=##mB~%d:##UG|%h6##kJx%Y2##WMp%c-##qNh%f(##QO^%?##cNS%r)##oLGk.##tI9^3##","@shellB"],
+["+","Wg4rU8sX=Qa%X[;Vy7kz;~`%f,r%jH##8z%TI##h+~%pH##`3R&]G##s:V&RE##jAR&}A##nGR&S>##uL|%k9##{Pt%d4##zS%p%~.##nU%d%Z)##TV%[%E##bU%S%o*##[S%Ea0##~O;r5##","@shell"],
+["+","cV5km6vuBQa%Xw<fc6naA~`%m-p%oM##>z%[N##m,z%yM##f5R&YL##|=~%sI##rE~%UF##oLz%sA##iR%t%l<##[W%p%t6##mZ%h%h0##m]%^%{)##Y^%W%K##Z]%Kh+##|Y%AV2##XV%7]8##","@shellB"],
+["+","nt5Rm4wdHQa%Xe>Td4kuF~`%v.j%xR%##@t%gS%##p-v%|R%##n7v%ZQ%##UAx%`N##zIr%bJ##nQ%p%cE##]X%j%m?##l^%`%T9##bb%[%S2##jd%Q%n*##]e%IM##Yd%Ai,##ia%9t3##c]%/u:##","@shell"],
+["+","wd6hs1zRNQa%TR@ll1n[L~`%S0d%{W%##Bj%rX%##s.j%SX%##t9j%[V%##_Dh%|R%##TN`%lN##oV%[%RI##~^%Q%nB##xd%Ie;##Vi%Ak3##mk%7a+##Yl%3Q%##Xk%+f-##[h%'j5##gc%##[=##","@shellB"],
+["+","[a6br.zTR%Qa%[j@ar.^WP~`%a1##}[%##B##x]%##v/##W]%##R<##wY%##fG##}U%##nQ%##zP##eZ%##nJ##pb%##oC##^h%##y;##[l%##y3##hn%##e+##Vo%##U%##Un%##h-##ck%##x5##Rg%##x=##","@shell"],
+["+","kv4br.wfR%Qa%cy>ar.prP~`%o-##}Y%##x%##YZ%##Y1##RY%##~;##jV%##RF##zR%##QO##^N##}V%##xH##j^%##lB##Qd%##};##Yh%##v4##~j%##]-##hl%##g%##rl%##i*##]k%##k2##`h%##u:##","@shellB"]
+]
+},
+{
+"type":"tube",
+"k":0.0018,
+"color":"@shell",
+"when":"shut",
+"each":"id pts|4|1000000|0",
+"rows":[["chimney0","oVW%zR=a}4Qk'##pW(##`Y%"],["+","ggObU>zR?i|'##pW(##W`%"],["+","UoDby7T^G~`(##pW(##}e%"],["+","|b7Z}0jTMhr(##pW(##uk%"]]
+},
+{
+"when":"shut",
+"each":"id type color c= r op pts|4|1000000|0 wet",
+"columns":{
+"k":{"packed":"Q&Q*~+#2o&a'","row":1,"per":100000,"back":2,"flat":1},
+"c":{"packed":"|b7ZY7jTMQv2S'v~&]`3&S%_u2V'yR's[1_)^x)cu.S*r],pjU%|SU%az>","row":3,"per":1000000,"back":0}
+},
+"rows":[
+["hole3","sphere","@dark",0,0.002391,"sub"],
+["chimney4","tube","@shell",null,null,null,"|k(Wz0aTPQV)##pW(##oq%"],
+["hole4","sphere","@dark",0,0.002587,"sub"],
+["chimney5","tube","@shell",null,null,null,"_s.Yz0^SPih)##pW(##gw%"],
+["hole5","sphere","@dark",0,0.002784,"sub"],
+["chimney6","tube","@shell",null,null,null,"li=_}0cQMRz)##pW(##a}%"],
+["hole6","sphere","@dark",0,0.002981,"sub"],
+["chimney7","tube","@shell",null,null,null,"`tJlT1UXGh^*##pW(##XU&"],
+["hole7","sphere","@dark",0,0.003178,"sub"],
+["chimney8","tube","@shell",null,null,null,"qjU%nZ1bz>Qp*##pW(##~Z&"],
+["hole8","sphere","@dark",0,0.003375,"sub"],
+["frill","tube","@foot",null,null,null,"p{j%aT&##a}&RE##q{,##st(##YS,##qc'##vr,##i[,##zY*##~U+##lg+##pq.##Qm'##o}-##q`)##sy/##m=##[n/##{i&##[n/##zi&##sy/##l=##o}-##p`)##pq.##~l'##~U+##kg+##i[,##yY*##qc'##ur,##st(##XS,##RE##p{,##QE##p{,##tt(##XS,##rc'##ur,##j[,##yY*##QV+##kg+##qq.##~l'##p}-##p`)##ty/##l=##]n/##zi&##]n/##{i&##ty/##m=##p}-##q`)##qq.##Qm'##QV+##lg+##j[,##zY*##rc'##vr,##tt(##YS,##QE##q{,##",0.6],
+["sole","box","",0,[0.12,0.03,0.12],"sub"]
+]
+},
+{
+"when":"open",
+"each":"id type k color c r op pts|4|100000|0",
+"rows":[
+["bowl","ell",0.0015,"@shell",[0.0,0.018,0.0],[0.0705,0.0195,0.0525]],
+["hollow","",0.0015,"@nacre",[0.003,0.02475,0.0015],[0.06525,0.02025,0.04725],"sub"],
+["level","box",0.0015,"",[0.0,0.054,0.0],[0.105,0.03,0.09],""],
+["lipIn","tube",0.0045,"",null,null,null,"o{)Q[&og%p4p>##a}&p*pb&##Q[&`'"]
+]
+},
+{
+"type":"ell",
+"op":"paint",
+"kc":0.0105,
+"wet":1.0,
+"when":"open",
+"each":"id color",
+"columns":{
+"c":{"packed":"p*a'a'o4##o,a7`'o(~)##Q>A##`%o2##~;`'##~/","row":3,"per":10000,"back":2},
+"r":{"packed":"anAax/a_4o{)##o]'`}&##`n%og%##oH~e(##~e&#.","row":3,"per":1000000,"back":0},
+"rot":{"packed":"#*Vq<#B","row":3,"per":1000,"back":1}
+},
+"rows":[["sheen0","@green"],["+","@rose"],["+","@blue"],["+",""],["+","@rose"],["+","@green"],["+",""]]
+}
+]
+}
+}

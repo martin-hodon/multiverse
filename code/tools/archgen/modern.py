@@ -669,7 +669,7 @@ def main():
         written.append(key)
     # (the catalogue, under the lock every generator takes; paths added, never removed)
     p = os.path.join(ROOT, "assets", "index.json")
-    lock = open(p + ".lock", "w"); fcntl.flock(lock, fcntl.LOCK_EX)
+    lock = open("/home/martin/store/apps/multiverse/temp/index.lock", "w"); fcntl.flock(lock, fcntl.LOCK_EX)
     try:
         idx = json.load(open(p))
         cats = {c["name"]: c for c in idx["categories"]}

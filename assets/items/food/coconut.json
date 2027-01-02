@@ -1,0 +1,200 @@
+{
+ "kind": "item",
+ "name": "Coconut",
+ "category": "food/fruit",
+ "era": "-1000-2030",
+ "region": "the coasts of the Indian Ocean and the Pacific, later all the tropics",
+ "_about": "a coconut out of its husk: a hairy brown ball 12 cm across, three ridges and the three dark eyes, one of them soft; the sailors' water, oil, cup and rope from Madagascar to Polynesia. `half`: split, the white flesh inside",
+ "params": {
+  "s": [
+   0.9,
+   1.1
+  ],
+  "half": {
+   "pick": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "materials": {
+  "shell": {
+   "pick": [
+    "coconut",
+    "#6a4a2c"
+   ]
+  },
+  "flesh": "egg-white",
+  "eye": "mouth-dark"
+ },
+ "parts": [
+  {
+   "id": "nut",
+   "type": "lathe",
+   "material": "shell",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     "s * 0.04",
+     "s * 0.008"
+    ],
+    [
+     "s * 0.06",
+     "s * 0.045"
+    ],
+    [
+     "s * 0.056",
+     "s * 0.085"
+    ],
+    [
+     "s * 0.03",
+     "s * 0.112"
+    ],
+    [
+     0,
+     "s * 0.118"
+    ]
+   ],
+   "sides": 15,
+   "curve": 2,
+   "smooth": true,
+   "ribs": [
+    3,
+    0.05
+   ],
+   "when": {
+    "half": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "eyes",
+   "type": "sphere",
+   "material": "eye",
+   "r": "s * 0.006",
+   "sides": 6,
+   "at": [
+    [
+     "s * 0.011",
+     "s * 0.1135",
+     0
+    ],
+    [
+     "s * -0.007",
+     "s * 0.1135",
+     "s * 0.011"
+    ],
+    [
+     "s * -0.007",
+     "s * 0.1135",
+     "s * -0.011"
+    ]
+   ],
+   "stretch": [
+    1,
+    0.6,
+    1
+   ],
+   "when": {
+    "half": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "halfShell",
+   "type": "lathe",
+   "material": "shell",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     "s * 0.04",
+     "s * 0.008"
+    ],
+    [
+     "s * 0.06",
+     "s * 0.045"
+    ],
+    [
+     "s * 0.0595",
+     "s * 0.058"
+    ],
+    [
+     "s * 0.0565",
+     "s * 0.058"
+    ]
+   ],
+   "sides": 15,
+   "curve": 1,
+   "smooth": true,
+   "caps": false,
+   "when": {
+    "half": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "meat",
+   "type": "lathe",
+   "material": "flesh",
+   "profile": [
+    [
+     "s * 0.0568",
+     "s * 0.058"
+    ],
+    [
+     "s * 0.0455",
+     "s * 0.058"
+    ],
+    [
+     "s * 0.044",
+     "s * 0.04"
+    ],
+    [
+     "s * 0.028",
+     "s * 0.02"
+    ],
+    [
+     0,
+     "s * 0.0165"
+    ]
+   ],
+   "sides": 15,
+   "curve": 1,
+   "smooth": true,
+   "caps": false,
+   "double": true,
+   "when": {
+    "half": [
+     1
+    ]
+   }
+  }
+ ],
+ "hold": {
+  "grip": [
+   0,
+   "s * 0.03",
+   0
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "face": [
+   1,
+   0,
+   0
+  ]
+ }
+}

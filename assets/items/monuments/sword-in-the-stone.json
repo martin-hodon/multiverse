@@ -1,0 +1,288 @@
+{
+ "kind": "item",
+ "name": "Sword in the stone",
+ "category": "monuments",
+ "era": "1200-1500",
+ "region": "Britain",
+ "_about": "THE SWORD IN THE STONE of Arthur's story: before a church in London one Christmas stood a great block of stone with an anvil of steel on it, and a naked sword thrust through both by the point; gold letters said that whoso pulled it out was rightwise born king of all England. Robert de Boron told it first about 1200; at San Galgano in Tuscany a real one of the 1180s is still in its rock. `open` draws it",
+ "params": {
+  "open": 0,
+  "anvil": {
+   "pick": [
+    0,
+    1
+   ]
+  }
+ },
+ "materials": {
+  "rock": {
+   "pick": [
+    "#7f7d77",
+    "#8a8375",
+    "#6f7470"
+   ]
+  },
+  "moss": {
+   "pick": [
+    "#5d6b3c",
+    "#67733f"
+   ]
+  },
+  "iron": "gunmetal",
+  "gold": "gilt"
+ },
+ "parts": [
+  {
+   "id": "rock",
+   "type": "lathe",
+   "material": "rock",
+   "profile": [
+    [
+     0.72,
+     0
+    ],
+    [
+     0.76,
+     0.1
+    ],
+    [
+     0.66,
+     0.3
+    ],
+    [
+     0.56,
+     0.46
+    ],
+    [
+     0.42,
+     0.56
+    ],
+    [
+     0.2,
+     0.61
+    ],
+    [
+     0,
+     0.62
+    ]
+   ],
+   "sides": 9,
+   "faceted": true,
+   "stretch": [
+    1.15,
+    1,
+    0.9
+   ],
+   "at": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "rockB",
+   "type": "lathe",
+   "material": "rock",
+   "profile": [
+    [
+     0.5,
+     0
+    ],
+    [
+     0.56,
+     0.12
+    ],
+    [
+     0.44,
+     0.34
+    ],
+    [
+     0.2,
+     0.44
+    ],
+    [
+     0,
+     0.45
+    ]
+   ],
+   "sides": 7,
+   "faceted": true,
+   "at": [
+    [
+     0.36,
+     0,
+     0.22,
+     40,
+     0,
+     0
+    ],
+    [
+     -0.42,
+     -0.06,
+     -0.14,
+     100,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "moss",
+   "type": "sphere",
+   "material": "moss",
+   "r": 0.2,
+   "at": [
+    [
+     -0.42,
+     0.34,
+     0.24
+    ],
+    [
+     0.52,
+     0.36,
+     0.14
+    ],
+    [
+     0.0,
+     0.5,
+     -0.32
+    ]
+   ],
+   "sides": 8,
+   "stretch": [
+    1.2,
+    0.3,
+    0.9
+   ]
+  },
+  {
+   "id": "anvilFoot",
+   "type": "box",
+   "material": "iron",
+   "size": [
+    0.3,
+    0.07,
+    0.22
+   ],
+   "at": [
+    0,
+    0.64,
+    0
+   ],
+   "when": {
+    "anvil": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "anvilWaist",
+   "type": "box",
+   "material": "iron",
+   "size": [
+    0.17,
+    0.09,
+    0.14
+   ],
+   "at": [
+    0,
+    0.72,
+    0
+   ],
+   "when": {
+    "anvil": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "anvilFace",
+   "type": "box",
+   "material": "iron",
+   "size": [
+    0.36,
+    0.09,
+    0.14
+   ],
+   "at": [
+    -0.02,
+    0.805,
+    0
+   ],
+   "when": {
+    "anvil": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "anvilHorn",
+   "type": "lathe",
+   "material": "iron",
+   "profile": [
+    [
+     0.055,
+     0
+    ],
+    [
+     0.045,
+     0.08
+    ],
+    [
+     0.022,
+     0.15
+    ],
+    [
+     0,
+     0.17
+    ]
+   ],
+   "sides": 10,
+   "when": {
+    "anvil": [
+     1
+    ]
+   },
+   "at": [
+    0.16,
+    0.802,
+    0,
+    0,
+    0,
+    -84
+   ]
+  },
+  {
+   "id": "drawn",
+   "type": "slide",
+   "move": [
+    0,
+    0.95,
+    0
+   ],
+   "parts": [
+    {
+     "id": "sword",
+     "use": "items/weapons/longsword",
+     "at": [
+      0,
+      "1.28 + anvil * 0.23",
+      0,
+      0,
+      0,
+      180
+     ],
+     "params": {
+      "bladeL": 0.95,
+      "guardW": 0.24,
+      "gripL": 0.22,
+      "pommelStyle": "wheel"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "name":"weevil",
+ "kind":"parts",
+ "flags":{"print":"none","legLen":0.006,"mouth":false},
+ "colors":{
+"elytra":"#4a2c1a",
+"pronotum":"#4e3020",
+"head":"#452a1a",
+"suture":"#24140c",
+"stria":"#2a180e",
+"mand":"#0c0c0c",
+"leg":"#4a2e1e",
+"ant":"#5a3a24",
+"eye":"#0c0a08",
+"snoutc":"#3e2416",
+"mandc":"#1a0e08"
+},
+ "parts":[
+{"id":"body","parent":null,"shape":"capsule","size":{"r":0.000432,"len":0.000432},"geomRot":[0,0,90],"pos":[0.000864,0.000734,0.0],"color":"@body"},
+{"id":"head","parent":"body","shape":"sphere","size":{"r":0.000346},"pos":[0.00038,0.0,0.0],"color":"@body","anim":{"axis":"y","deg":5,"speed":0.3,"phase":0}},
+{
+"both":[
+{"id":"antL","parent":"head","shape":"sphere","size":{"r":4.3e-05},"bone":true,"pos":[0.000484,2.2e-05,0.000298],"color":"@body","anim":{"axis":"z","deg":9,"speed":0.6,"phase":0}}
+],
+"but":{"0":{"anim":{"axis":"z","deg":9,"speed":0.6,"phase":1.3}}}
+},
+{
+"both":[
+{"id":"hip0L","parent":"body","shape":"sphere","size":{"r":4.3e-05},"bone":true,"pos":[0.0,-0.000281,0.000216],"color":"@body","anim":{"axis":"y","deg":16,"speed":2.2,"phase":0.0}}
+],
+"but":{"0":{"anim":{"axis":"y","deg":-16,"speed":2.2,"phase":3.1416}}}
+},
+{
+"both":[
+{"id":"femur0L","parent":"hip0L","shape":"tube","size":{"a":[0.0,0.0,0.0],"c":[0.000221,0.000183,0.000263],"b":[0.000441,0.000365,0.000526],"r1":0.00013,"r2":0.00011},"pos":[0.0,0.0,0.0],"color":"@leg","anim":{"axis":"x","deg":-14,"speed":2.2,"phase":1.5708,"flick":1}}
+],
+"but":{"0":{"anim":{"axis":"x","deg":14,"speed":2.2,"phase":4.7124,"flick":1}}}
+},
+{
+"both":[
+{"id":"tibia0L","parent":"femur0L","shape":"tube","size":{"a":[0.0,0.0,0.0],"c":[0.000155,-0.000357,0.000121],"b":[0.000311,-0.000715,0.000243],"r1":8.6e-05,"r2":7.3e-05},"pos":[0.000441,0.000365,0.000526],"color":"@leg"}
+]
+},
+{
+"both":[
+{"id":"hip1L","parent":"body","shape":"sphere","size":{"r":4.3e-05},"bone":true,"pos":[-0.000562,-0.000281,0.000281],"color":"@body","anim":{"axis":"y","deg":16,"speed":2.2,"phase":3.1416}}
+],
+"but":{"0":{"anim":{"axis":"y","deg":-16,"speed":2.2,"phase":6.2832}}}
+},
+{
+"both":[
+{"id":"femur1L","parent":"hip1L","shape":"tube","size":{"a":[0.0,0.0,0.0],"c":[-5.2e-05,0.000214,0.000367],"b":[-0.000103,0.000428,0.000734],"r1":0.00013,"r2":0.00011},"pos":[0.0,0.0,0.0],"color":"@leg","anim":{"axis":"x","deg":-14,"speed":2.2,"phase":4.7124,"flick":1}}
+],
+"but":{"0":{"anim":{"axis":"x","deg":14,"speed":2.2,"phase":7.854,"flick":1}}}
+},
+{
+"both":[
+{"id":"tibia1L","parent":"femur1L","shape":"tube","size":{"a":[0.0,0.0,0.0],"c":[-3.6e-05,-0.000389,0.000255],"b":[-7.2e-05,-0.000778,0.000511],"r1":8.6e-05,"r2":7.3e-05},"pos":[-0.000103,0.000428,0.000734],"color":"@leg"}
+]
+},
+{
+"both":[
+{"id":"hip2L","parent":"body","shape":"sphere","size":{"r":4.3e-05},"bone":true,"pos":[-0.00095,-0.000281,0.000302],"color":"@body","anim":{"axis":"y","deg":16,"speed":2.2,"phase":0.0}}
+],
+"but":{"0":{"anim":{"axis":"y","deg":-16,"speed":2.2,"phase":3.1416}}}
+},
+{
+"both":[
+{"id":"femur2L","parent":"hip2L","shape":"tube","size":{"a":[0.0,0.0,0.0],"c":[-0.000315,0.000272,0.00035],"b":[-0.000631,0.000544,0.000701],"r1":0.000138,"r2":0.000118},"pos":[0.0,0.0,0.0],"color":"@leg","anim":{"axis":"x","deg":-14,"speed":2.2,"phase":1.5708,"flick":1}}
+],
+"but":{"0":{"anim":{"axis":"x","deg":14,"speed":2.2,"phase":4.7124,"flick":1}}}
+},
+{
+"both":[
+{"id":"tibia2L","parent":"femur2L","shape":"tube","size":{"a":[0.0,0.0,0.0],"c":[-0.000331,-0.000447,0.000278],"b":[-0.000663,-0.000894,0.000556],"r1":9.1e-05,"r2":7.7e-05},"pos":[-0.000631,0.000544,0.000701],"color":"@leg"}
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":2.9e-05,"tris":[12000,2800]},
+"shape":[
+{
+"type":"ell",
+"k":0.000238,
+"color":"@elytra",
+"wet":0.5,
+"bone":"body",
+"each":"id",
+"columns":{
+"c":{"packed":"d2eE##Q;dE##k.#8j.#&","row":3,"per":1000000,"back":1},
+"r":{"packed":"i/r8_?h0m%z&h/T6V:g0?3##U)p+##[+S1g0`%e(","row":3,"per":1000000,"back":2}
+},
+"rows":[["elytra0"],["+"],["+"],["+"],["+"],["+"],["+"]]
+},
+{
+"type":"tube",
+"k":0.0,
+"kc":1e-05,
+"op":"paint",
+"each":"id pts|4|1000000|1 color mirror",
+"rows":[
+["elytraSuture","d2QZ%##X%v;_X%##W%&3#&%)#(C#&&#(%r%#.&n%#&%-#(Q%#&","@suture"],
+["elytraStria0","n.hZ%])X%y6WY%s(W%##+'##%)#&&?-#(&#&U%3##%3%##&A1#&K3#&+%##","@stria",true],
+["+","n.aY%j.X%y6RX%l-W%##-)##%'%##&=3#&%#(Q%=##%3-##&?=#&GC#&-'##","",true],
+["+","n._W%u3X%y6VV%c2W%##-)##%%'##&;;#(%#&Q%K##%-1##&=I#&EQ%#&)+##","",true],
+["+","n.{S%R9X%y6}R%W7W%##)-##%''##&7E#.E[%##%/3##&5W%#&Ab%#&'-##","",true]
+]
+},
+{
+"type":"ell",
+"each":"id color k wet bone mirror kc",
+"columns":{
+"c":{"packed":"eInF##o.z'##eMP##j/O##u1y'p.","row":3,"per":1000000,"back":0},
+"r":{"packed":"x:V5i;gH{8x?W6V%S'g.:t,n&Oi.","row":3,"per":1000000,"back":1}
+},
+"rows":[
+["pronotum","@pronotum",4.3e-05,0.5],
+["waist","",6.5e-05],
+["head","@head",5.2e-05,0.45,"head"],
+["neck","",5.2e-05,null,""],
+["eye","@eye",9e-06,0.55,"",true,3e-06]
+]
+},
+{
+"color":"@leg",
+"mirror":true,
+"each":"id type bone pts|4|1000000|0 sides c= r= k",
+"columns":{"c":{"packed":"kKV9R/c>,e'o62J","row":3,"per":1000000,"back":0},"r":{"packed":"{+h*Z+#(<8:","row":3,"per":1000000,"back":0}},
+"rows":[
+["coxa0L","ell","body",null,null,0,0,6.5e-05],
+["femurS0L","horn","femur0L","QJw7V-S(^*Z)i+]%y+h*a-:y)z(R+W%l(u'g)m(",6],
+["tibiaS0L","","tibia0L","r]%eK}Cp&_%Q'R%>|*z3c)6z*x3e)0b&b)w%z'",6],
+["tarsus0L","","","[k%x(zNU&m%-L2b2|%m+1g/l%W*/z&3i%;V'Z&o%^%",5],
+["spine0L_0","","","gb%f@qGa%i'h+j%`%",5],
+["+","","","Vl%Y*]Oa%k'h+j%`%",5],
+["coxa1L","ell","body",null,null,0,0,6.5e-05],
+["femurS1L","horn","femur1L","i1u7w/S(f%U*f.]%v%m+R1:b%q)u-W%OS(|*m(",6],
+["tibiaS1L","","tibia1L","V-SNZOp&/y&y%>l%^5c/6j%[5a/09W)c'z'",6],
+["tarsus1L","","","{)v(}f%U&-+w%2i&|%w51~%l%^2/93k';9X&i'^%",5],
+["spine1L_0","","","S,jBtV%a%V'd+l&`%",5],
+["+","","","|*f6r_%a%V'f+j&`%",5],
+["+","","","w)b*pg%a%T'f+j&`%",5],
+["coxa2L","ell","body",null,null,0,0,6.9e-05],
+["femurS2L","horn","femur2L","^'q7v0`(},s+Q.a%Y/q-f0:c,]+a-Y%}(`(k){(",6],
+["tibiaS2L","","tibia2L","|A~R%~Nx&z%m&m%>s2x7b06q2x7b02d'o(z&V(",6],
+["tarsus2L","","","p`%t(fi%U&n%)J2g8|%z.1c4l%r,/T(3Y&;U'T&q%^%",5],
+["spine2L_0","","","[KdFtV%e%,j+p(d%",5],
+["+","","","jU%h8e`%e%,j+n(d%",5],
+["+","","","x`%l*Si%e%,h+p(d%",5]
+]
+},
+{
+"each":"id type bone pts|4|1000000|0 color mirror sides k",
+"rows":[
+["snout","tube","head","Qm%QD##Q,r(%##Ol*/##^%S*[%##C})T&##/i)s&##)T)t'##(d(V(##*T'S'##+q%]&##7Pf%##5","@snoutc",null,null,5.4e-05],
+["jaws","horn","","Zk&i/m%{%Z'h'2?2z%d%^%","@mandc",true,5],
+["antScape","","antL","ZZ&l>Z'e%u(w'v,)l)Z'Z+2G2@l%","@ant",true,5],
+["antFlag","","","v}%mEZ7_%v,c&v(+m-~'Z',Q(z%_%e%v(k&_%1d&U%@c&","",true,6]
+]
+}
+]
+},
+ "coats":[
+{
+"each":"name scale elytra pronotum head stria snoutc leg",
+"rows":[
+["granary weevil"],
+[""],
+["acorn weevil",2.1,"#8a6a42","#84643e","#7a5a38","#5a4228","#6a3a20","#7a5834"],
+["red palm weevil",8.5,"#a83a1c","#b8481f","#8a2c16","#5a1c0e","#7a2412","#5a2416"],
+["green leaf weevil",1.6,"#5a9a5a","#62a060","#5a945a","#3a6e40","#4a7e4c","#6a8a4a"]
+]
+}
+],
+ "_coats":"COATS: granary weevil (4 mm), acorn weevil, red palm weevil (3.5 cm), green leaf weevil",
+ "_about":"THE WEEVIL, Sitophilus granarius (2027-01-01, code/tools/creaturegen/rework/living5/meadow.py): the granary's thief, 4 mm; from the ground beetle's sculpt -- a pear-shaped body on stout legs, and a long SNOUT bent down like an elephant's trunk with the jaws at its very tip, its ELBOWED FEELERS springing from the middle of it. The female bores a hole in a grain, lays one egg and seals it; the whole beetle grows inside. It has forgotten how to fly and lives only where men store corn: it was in the pyramids' barley, in Pompeii's bread and the ship's biscuit tapped on every mess table. Sixty thousand kinds make it the largest family of animals. Coats: granary, acorn, red palm, green leaf weevil."
+}

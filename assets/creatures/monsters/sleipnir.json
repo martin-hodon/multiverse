@@ -1,0 +1,324 @@
+{
+ "name":"sleipnir",
+ "graze":1.25,
+ "beg":12,
+ "use":"creatures/frames/horse",
+ "params":{"s":1.0,"mane":false,"blaze":false,"pinto":false,"spotted":false,"dapple":true},
+ "colors":{
+"body":"#8c9096",
+"muzzle":"#54565a",
+"ear":"#7c8086",
+"leg":"#4a4c50",
+"foot":"#26241f",
+"tail":"#dcdcd8",
+"mane":"#dcdcd8",
+"eye":"#3a5a7a",
+"nose":"#2a2a2c",
+"earIn":"#4a4a4c",
+"sock":"#3a3c40",
+"back":"#74787e",
+"flank":"#a4a6aa"
+},
+ "print":"hoof",
+ "sculpt":{
+"keep":[],
+"mesh":{"tris":[10500,3000],"cell":0.026},
+"shape":[
+{
+"pat":[{"each":"when v","rows":[["pinto","pinto"],["spotted","dots"],["dapple","dapple"]]}],
+"each":"id type color c= r= rot bone mirror a b ra rb pts|4|1000|0",
+"columns":{
+"k":{"packed":"f(##7K##a%#&K777[&##K`%LK#&8","row":1,"per":1000,"back":0,"flat":1},
+"c":{
+"packed":"o>[S0##fj(`1##t5uS'##fy%~t%Vl%kp%y}%o>~o.a}&ePQk'ys'##yi)[X'##t5`Y%pg%ey%UCZ:fo'zx&fPuS/o>y}%Qp&ft&##yT%aY%##uS'#&dT'pz-##~l'C##mJbT(Y<",
+"row":3,
+"per":10000,
+"back":15
+},
+"r":{
+"packed":"ur)p]'uS'Z^&a1Z:Z:Z^&og%jV&[c%j3k3ePV/z}%e(pg%aY%e(a1jGfP##o>[:`Y%og%t5t5Z:~t%t5z}%uX&u^%u^%y@`E`1Ul%o>jk&f(f(U'l.y+c)ZDo&T,^Lw:",
+"row":3,
+"per":10000,
+"back":0
+}
+},
+"rows":[
+["barrel","ell","@body",0,0],
+["chest","","",0,0],
+["withers","","@back",0,0,[0,0,-14]],
+["scapula","","@body",0,0,[0,0,36],null,true],
+["breast","","",0,0,[0,0,15],null,true],
+["loin","","@back",0,0],
+["belly","","@flank",0,0,[0,0,-6]],
+["croup","","@body",0,0,[0,0,-9]],
+["haunch","","",0,0,null,null,true],
+["buttock","","",0,0,[0,0,-22],null,true],
+["hip","","",0,0,null,null,true],
+["dock","cone","",null,null,null,null,null,[-0.8,1.49,0.0],[-0.93,1.42,0.0],0.075,0.06],
+["neckBase","ell","",0,0,[0,0,45]],
+["neck","","",0,0,[0,0,47],"neck"],
+["crest","","@back",0,0,[0,0,36],""],
+["poll","tube","",null,null,null,"",null,null,null,null,null,"zT%f}%##a'a)L##%Q(L##+"],
+["throat","ell","@body",0,0,[0,0,62],""],
+["cranium","","",0,0,[0,0,-51.04],"head"],
+["forehead","","",0,0,[0,0,-51.04],""],
+["jowl","","",0,0,[0,0,-51.04],"",true],
+["face","cone","",null,null,null,"",null,[1.4887,1.9628,0.0],[1.6722,1.707,0.0],0.0907,0.0665]
+]
+},
+{
+"each":"id type bone color k c r= rot kc mirror when a b ra rb pat root|3|10000|0 edge|3|10000|1 corners thick slope face cup inner rim rimColor rimAt innerRim fair pts|4|10000|0 hair",
+"columns":{"r":{"packed":"Vl%[*a1hEUFz2X<lEh9U,r*t.","row":3,"per":10000,"back":0}},
+"rows":[
+["blaze","ell","head",["@blaze","@body"],0.008,[1.6347,1.9043,0.0],0,[0,0,-58.75],0.01,null,"blaze"],
+["muzzle","","","@muzzle",0.05,[1.6724,1.6683,0.0],0,[0,0,-51.04]],
+["nostril","","","@nose",0.012,[1.7337,1.679,0.0393],0,[0,0,-26.04],0.006,true],
+["underjaw","cone","","@body",0.05,null,null,null,null,null,null,[1.4497,1.838,0.0],[1.6035,1.667,0.0],0.0453,0.0363,[{"each":"when v","rows":[["pinto","pinto"],["spotted","dots"],["dapple","dapple"]]}]],
+["chin","ell","","@muzzle",0.05,[1.5847,1.6518,0.0],0,[0,0,-51.04]],
+["ear","fin","earL","@ear",null,null,null,null,null,true,null,null,null,null,null,null,"rU2xn8a?|&~&g&","}T2]o8kA_U2ZW8i2V%p/o28^%t%6Mb%.;I,7C.7C,5G<=n%c&a4g'9.s%1(L-%F1'J/'R%=)m%A1S&M/V)",[9],0.009,0.3,[0.9501,-0.072,0.3034],0.6,"@earIn",0.0053,"@mane",0.5,0.0097,{"r":0.0132,"sink":3}],
+["maneRidge","tube","neck","@mane",0.02,null,null,null,0.006,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"ka(_z3o*[2Qu%bL##k'Qu%Rh%#&pg%cU%##Ku^%cK##t%fPb,##t%zT%~,##j'",0.45]
+]
+},
+{
+"type":"tube",
+"bone":"neck",
+"color":"@mane",
+"k":0.0,
+"each":"id pts|4|10000|1",
+"rows":[
+["lkA0","SY(cv3a)g)q[(wg3e0g(##u2o*W%z%_6i8+m%V/m=9'5|%'##1y&'%+t,)"],
+["+","|f(|{3a)g)li(oo3e0g(##R0o*W%]&W7d7+m%T-T59);].'##3y5''/v()"],
+["+","Sp(VR4a)g)qr(ss3e0g(##X0o*W%e&a8}4+i%z,_19'?t+'%5Z1'%1]+)"],
+["+","y}(WY4a)g)iR)jz3e0g(##e0o*W%g&w8Y1+g%R-Q.9%A]&''3%'%5w-)"],
+["+","r])_a4a)g)b`)QR4e0g(##g2o*W%['i>V6+c%o-[.9)KM''Ah(''7V-)"],
+["+","bk)zh4a)g)Qn)lX4e0g(##r3o*W%a&^9e.+m%a/y/9)=6'##3,''/[%)"],
+["+","qr)Tm4a)g)au)v_4e0g(##Y1o*W%g&Y9V0+i%m-f09'?:'%5'''39)"],
+["+","o~)|t4a)g)_S*ef4e0g(##s2o*W%o&s:S1+k%f.c19)AJ'%9H''34)"],
+["+","c_*_Q5a)g)Rb*}r4e0g(##T0o*W%k&}8j/+k%v,m19'A3''7a%''1J)"],
+["+","wk*a[5a)g)gn*R|4e0g(##^1o*W%U'{<Y1+g%T-w/9)I,''=Z%''7o%)"],
+["+","dv*de5a)g)Sy*`U5e0g(##f3o*W%}&W=h/+g%j.h09)Gj%'';)''5y%)"],
+["+","RS+mn5a)g)pU+j`5e0g(##Z2o*W%w&r;u.+i%y-b29)Ct%'';_&''5,)"],
+["+","cb+h{5a)g)Re+sk5e0g(##Z4o*W%Q'R>R.+e%V/^29'IC')=~%'%5O)"],
+["+","il+XV6a)g)Xo+iw5e0g(##e0o*W%t'o@i0+e%S,S29-S%/''G`)'';y%)"],
+["+","]v+x^6a)g)zx+z|5e0g(##^3o*W%n'YAa0+c%y-v29)Q%X%'+Ey('%9Z&)"],
+["+","gX,ok6a)g)V[,}[6e0g(##}2o*W%m&q:k.+i%n.i59'A&'%7P''37)"],
+["+","oc,Zs6a)g)_f,|c6e0g(##n3o*W%`'h?b1+e%d.^49)Mm'')?A'%;g()"],
+["+","xn,X{6a)g)hq,wn6e0g(##T0o*W%l'n?l3+a%y+b69)S%W(')C:'%;T*)"],
+["+","k{,UV7a)g)Z~,{t6e0g(##j3o*W%T(RDR6+a%q-~89+Y%~(')I6')?s*)"],
+["+","{W-T^7a)g)kZ-y~6e0g(##|/o*W%}&f;[1+g%b,|49'GR'')=b&'%5F)"],
+["+","jc-ne7a)g)Yf-_X7e0g(##T0o*W%s&Z:a0+i%p,l49)Cw%'%9}%''5F)"],
+["+","Uo-rm7a)g)sq-W`7e0g(##l1o*W%y&t;c0+g%i-w39'ES&'';q%''5V%)"],
+["+","mz-tu7a)g)]}-mg7e0g(##_2o*W%U'd=z/+g%u-u19)KR'');b&'##9))"],
+["+","_].nS8a)g)|_.ft7e0g(##W1o*W%}&|;|-+g%R-{19'EV%')=p&'%5B)"],
+["+","lf.tY8a)g)[i.Sx7e0g(##Z4o*W%f'q@Z0+a%l.Y49'Q%]%'+?R''%=.)"],
+["+","cq.q_8a)g)Rt.qQ8e0g(##{0o*W%k&j9x/+g%]-^89%A0''5Q%''50)"],
+["+","aQ/Tc8a)g)~S/}U8e0g(##v/o*W%i&u8a0+i%n,w79'?{%''5N'%5r%)"],
+["+","}[/rd8a)g)m_/ST8e0g(##V4o*W%a&j9b/+k%m/|69%;R%''5{%'%11)"],
+["+","hi/we8a)g)Wl/YV8e0g(##y2o*W%q&^;i0+i%f.Q89)Al&'%7]%''53)"],
+["+","`w/ig8a)g)}y/VW8e0g(##v3o*W%a&f9h/+k%c/e79'=e%''5P'##/D)"],
+["+","cR0fh8a)g)RU0|Z8e0g(##_0o*W%n%^3c,+o%s-_79##/*'%-3'%)@)"],
+["+","c]0yi8a)g)R`0Q]8e0g(##s0o*W%W%g0k*+s%h.u79##'0'%'&'##%+)"],
+["+","nj0]k8a)g)^m0W_8e0g(##v/o*W%^%y0w*+q%s-Q89##)##'##'-'##)%)"],
+["+","Vu0em8a)g)tw0Ya8e0g(##~/o*W%f%x1y*+s%s-x69%-0'##)-'%)&)"],
+["lkB0","sc(ez3a)|(cf(|n3e0R(##S/o*S%r%S3X.)s%x,]35'/S%'%-e('##){%'"],
+["+","|n(lQ4a)|(lq(Ut3e0R(##S/o*S%z%e4f+)o%r,n.5'5|%'%/l+'##+w-'"],
+["+","i}(}X4a)|(XR)g{3e0R(##S/o*S%x%X4t')o%x,e-5%7y&''-3'##+b''"],
+["+","ta)kc4a)|(dd)TW4e0R(##S/o*S%i&_8q*)k%Y,y)5'?2''77''1/'"],
+["+","wl)qi4a)|(go)Z^4e0R(##S/o*S%]&m6y()m%b,e+5)9*'##5B''/C'"],
+["+","|w)jp4a)|(lz)Se4e0R(##S/o*S%R&`5s()m%l,l.5'7U%'%1B'##+%'"],
+["+","jY*o{4a)|(Y]*Xp4e0R(##S/o*S%Z&e6S))k%d,i-5%9/''56'%-F'"],
+["+","uk*a[5a)|(en*x}4e0R(##S/o*S%X&_6T()k%h,V/5'9o&'%3B'%/)'"],
+["+","ys*[c5a)|(iv*sV5e0R(##S/o*S%y&k:R*)g%w+U,5'EM');4'##5U&'"],
+["+","]W+mr5a)|(zY+Vg5e0R(##S/o*S%]&q6l')k%d,j05%9i&''5)'%/G'"],
+["+","Xf+q~5a)|(vh+Zs5e0R(##S/o*S%Z&Z6w&)m%d,|05%7c&''3*'%/I'"],
+["+","xs+x[6a)|(hv+b~5e0R(##S/o*S%S'h;y()i%s+U.5+G]%'%?U%''5n''"],
+["+","RV,ui6a)|(pX,_^6e0R(##S/o*S%w&V:n))k%}+[05+CZ%'%;N'%5[%'"],
+["+","j`,~p6a)|(Yc,he6e0R(##S/o*S%k&c8U))m%[,f05)AD'%5s%''3:'"],
+["+","om,[z6a)|(_p,sn6e0R(##S/o*S%y&k:W+)g%y+b05'Er&''=n&''3''"],
+["+","S~,yW7a)|(qR-cz6e0R(##S/o*S%y&i:l+)g%w+[05'Ea'''9W&''7e%'"],
+["+","d]-Qa7a)|(S`-iT7e0R(##S/o*S%c&f7b))k%b,}/5'?P'%3y%'%1e%'"],
+["+","mn-bm7a)|(]q-ya7e0R(##S/o*S%Q'`;h+)g%s+i/5'I~&');`&'%5q%'"],
+["+","q|-bw7a)|(aQ.yk7e0R(##S/o*S%w&X:S))k%}+T-5+Ef&'%;z&''3X%'"],
+["+","]].lS8a)|(z_.Uv7e0R(##S/o*S%q&h9R()g%Q,S.5%C/')7~&'%5a%'"],
+["+","xf.xY8a)|(hi.b|7e0R(##S/o*S%i&R8o()m%[,W25'Ag&''5X%'%1i%'"],
+["+","iu.Va8a)|(Xx.nT8e0R(##S/o*S%R&`5`))m%l,q35%5*''3D'%+5'"],
+["+","~R/ac8a)|(nU/xV8e0R(##S/o*S%X&X6z))m%h,Z35'94''3q%'##-8'"],
+["+","fc/ge8a)|(Uf/~X8e0R(##S/o*S%e&j7T*)m%[,q15';`&''7m%'%/6'"],
+["+","Zv/ag8a)|(xx/xZ8e0R(##S/o*S%|%m4s()o%r,v25'7*'##/m%''+6'"],
+["+","xU0xh8a)|(hX0b]8e0R(##S/o*S%t%j3n')o%x,h25%3,'##+6''+P'"],
+["+","td0vj8a)|(dg0`_8e0R(##S/o*S%b%Y1R&)q%]-p25%-+'##),'##'''"],
+["+","am0qk8a)|(~o0Z`8e0R(##S/o*S%^%g0r%)s%_-|25##)##'%'##'%)-'"],
+["lkC0","|X)X_4`)p(l[)SR4f0x'##v/p*Mp%`3a(+q%e-X%1'1v%'##+E)%+3%"],
+["+","_s*sb5`)p(|u*nU5f0x'##v/p*MT&|5q&+k%R-=1##7V&''3')%+=%"],
+["+","jW,|j6`)p(YZ,w^6f0x'##v/p*Mv%c4z'+m%a-Q'1%5j%'##/b%)'+C%"],
+["+","^]-{`7`)p({_-vS7f0x'##v/p*MR&l5P+m%V-{*1%7_&'%/b%)%/G%"],
+["+","XT.h{7`)p(vV.co7f0x'##v/p*M|%S5g(+o%X-51'3~%'%1Z&)%-G%"],
+["+","z{/[h8`)p(j~/V[8f0x'##v/p*MR&j5y%+o%X-b-1'7a&'%1r%)%-^%%"]
+]
+},
+{
+"type":"tube",
+"bone":"head",
+"k":0.0,
+"color":"@mane",
+"each":"id pts|4|10000|1",
+"rows":[
+["fl0","Su1au8~3v(gq1o`8Q4l'k'q8[%^%a%d%%'u%t'&%Q'D##%Hr%##';@%%*W%&%F9##%0x%%'X%h'&+a&.::"],
+["+","Su1aw8o.v(gq1ob8p.l'k'q8O`%a%d%&%Pi&%'X&.&%q%}&%)b%]%&##.7%%(*&'V%x%%%"],
+["+","Su1Qx8`)v(vr1ub8a)l'[*U97`%##h%##)##b%%%'`%&)&[%##%C,##',.##%a%[%&%"],
+["+","Su1px8##v(gq1~c8##l'z(w8(^%'h%##'-b%##%'^%%##E'&'Ft%##%9B##%(;##%JY%##%9F##%i%x'%)"],
+["+","Su1Qx8a)v(vr1ub8`)l'[*U9@`%##h%##'Pk&##'^%1##%C(##%,W%##)R%U%#&=H##'V%[%/%"],
+["+","Su1aw8p.v(gq1ob8o.l'k'q8L^%a%d%&'Nm&%%X&0#&Nv%##)%Y%&##;@%%(,##%Nz%&'Bc&%''[')##"],
+["+","Su1au8V3v(gq1o`8U3l'k'q8T%^%a%E##%N|'##'X&L#&Le&##'%?##%=B#&FW%##%(Y%##'Pf'##)91##)h%I3B"]
+]
+},
+{
+"bone":"legFLu",
+"color":"@body",
+"pat":[{"each":"when v","rows":[["pinto","pinto"],["spotted","dots"],["dapple","dapple"]]}],
+"mirror":true,
+"each":"id type k c r rot a b ra rb",
+"rows":[
+["arm","ell",0.08,[0.6,1.0,0.1846],[0.13,0.17,0.09],[0,0,-25]],
+["elbow","",0.04,[0.5,0.93,0.2063],[0.07,0.07,0.065]],
+["forearm","cone",0.04,null,null,null,[0.58,0.92,0.2172],[0.625,0.578,0.2172],0.105,0.05]
+]
+},
+{
+"mirror":true,
+"each":"id type bone k color a b ra rb c r kc",
+"rows":[
+["knee","ell","legFLl",0.03,["@sock","@leg"],null,null,null,null,[0.625,0.538,0.2172],[0.052,0.06,0.05]],
+["cannon","cone","",0.025,["@sock","@leg"],[0.625,0.518,0.2172],[0.625,0.215,0.2172],0.04,0.038],
+["tendon","","",0.02,["@sock","@leg"],[0.59,0.488,0.2172],[0.59,0.24,0.2172],0.024,0.027],
+["fetlock","ell","",0.025,["@pastern","@sock","@leg"],null,null,null,null,[0.615,0.2,0.2172],[0.058,0.055,0.048]],
+["pastern","cone","",0.02,["@pastern","@sock","@leg"],[0.62,0.19,0.2172],[0.65,0.1,0.2172],0.043,0.045],
+["hoof","","footFL",0.008,"@foot",[0.65,0.1,0.2172],[0.665,0.012,0.2172],0.05,0.066,null,null,0.004]
+]
+},
+{
+"bone":"legHLu",
+"color":"@body",
+"pat":[{"each":"when v","rows":[["pinto","pinto"],["spotted","dots"],["dapple","dapple"]]}],
+"mirror":true,
+"each":"id type k c r rot a b ra rb pts|4|10000|0",
+"rows":[
+["thigh","ell",0.08,[-0.6,0.98,0.1764],[0.2,0.25,0.12],[0,0,-12]],
+["stifle","",0.06,[-0.43,0.93,0.1676],[0.09,0.12,0.085],[0,0,-15]],
+["gaskin","cone",0.05,null,null,null,[-0.54,0.86,0.1764],[-0.66,0.5663,0.1764],0.1,0.055],
+["hamstring","ell",0.05,[-0.69,0.8,0.1764],[0.06,0.19,0.06],[0,0,-12]],
+["ham","tube",0.05,null,null,null,null,null,null,null,"|Z,gc.lk%QLp8e_%##V,n8g_%##X,p8e_%##V,"]
+]
+},
+{
+"bone":"legHLl",
+"color":["@sock","@leg"],
+"mirror":true,
+"each":"id type k c r a b ra rb",
+"rows":[
+["hock","ell",0.03,[-0.645,0.5063,0.1764],[0.07,0.065,0.048]],
+["hockPt","sphere",0.03,[-0.705,0.5513,0.1764],0.036],
+["hcannon","cone",0.025,null,null,[-0.64,0.4863,0.1764],[-0.62,0.215,0.1764],0.043,0.039],
+["htendon","",0.02,null,null,[-0.675,0.4663,0.1764],[-0.65,0.24,0.1764],0.024,0.027]
+]
+},
+{
+"each":"id type bone k color c r mirror a b ra rb kc hair rot",
+"rows":[
+["hfetlock","ell","legHLl",0.025,["@pastern","@sock","@leg"],[-0.63,0.2,0.1764],[0.057,0.054,0.047],true],
+["hpastern","cone","",0.02,["@pastern","@sock","@leg"],null,null,true,[-0.625,0.19,0.1764],[-0.595,0.1,0.1764],0.042,0.044],
+["hhoof","","footHL",0.008,"@foot",null,null,true,[-0.595,0.1,0.1764],[-0.58,0.012,0.1764],0.048,0.063,0.004],
+["tailDock","","tail",0.03,"@mane",null,null,null,[-0.98,1.45,0.0],[-1.08,1.25,0.0],0.06,0.045,null,0.6],
+["tailFall","ell","",0.03,"@mane",[-1.12,1.07,0.0],[0.06,0.26,0.04],null,null,null,null,null,0.01,0.9,[0,0,-8]],
+["tailFall2","","",0.03,"@mane",[-1.14,0.83,0.0],[0.085,0.24,0.035],null,null,null,null,null,0.01,0.9,[0,0,-4]]
+]
+},
+{
+"bone":"legFLu2",
+"color":"@body",
+"pat":[{"each":"when v","rows":[["pinto","pinto"],["spotted","dots"],["dapple","dapple"]]}],
+"mirror":true,
+"each":"id type k c r rot a b ra rb",
+"rows":[
+["arm2","ell",0.08,[0.3,1.0,0.179062],[0.13,0.17,0.09],[0,0,-25]],
+["elbow2","",0.04,[0.2,0.93,0.200111],[0.07,0.07,0.065]],
+["forearm2","cone",0.04,null,null,null,[0.28,0.92,0.210684],[0.325,0.578,0.210684],0.105,0.05]
+]
+},
+{
+"mirror":true,
+"each":"id type bone k color a b ra rb c r kc",
+"rows":[
+["knee2","ell","legFLl2",0.03,["@sock","@leg"],null,null,null,null,[0.325,0.538,0.210684],[0.052,0.06,0.05]],
+["cannon2","cone","",0.025,["@sock","@leg"],[0.325,0.518,0.210684],[0.325,0.215,0.210684],0.04,0.038],
+["tendon2","","",0.02,["@sock","@leg"],[0.29,0.488,0.210684],[0.29,0.24,0.210684],0.024,0.027],
+["fetlock2","ell","",0.025,["@pastern","@sock","@leg"],null,null,null,null,[0.315,0.2,0.210684],[0.058,0.055,0.048]],
+["pastern2","cone","",0.02,["@pastern","@sock","@leg"],[0.32,0.19,0.210684],[0.35,0.1,0.210684],0.043,0.045],
+["hoof2","","footFL2",0.008,"@foot",[0.35,0.1,0.210684],[0.365,0.012,0.210684],0.05,0.066,null,null,0.004]
+]
+},
+{
+"bone":"legHLu2",
+"color":"@body",
+"pat":[{"each":"when v","rows":[["pinto","pinto"],["spotted","dots"],["dapple","dapple"]]}],
+"mirror":true,
+"each":"id type k c r rot a b ra rb pts|4|1000000|0",
+"rows":[
+["thigh2","ell",0.08,[-0.27,0.98,0.171108],[0.2,0.25,0.12],[0,0,-12]],
+["stifle2","",0.06,[-0.1,0.93,0.162572],[0.09,0.12,0.085],[0,0,-15]],
+["gaskin2","cone",0.05,null,null,null,[-0.21,0.86,0.171108],[-0.33,0.5663,0.171108],0.1,0.055],
+["hamstring2","ell",0.05,[-0.36,0.8,0.171108],[0.06,0.19,0.06],[0,0,-12]],
+["ham2","tube",0.05,null,null,null,null,null,null,null,"yYR/pvT;SWc'Qz}%p{Q%eyy&##`T6[wQ%y}y&##tX6p{Q%eyy&##`T6"]
+]
+},
+{
+"bone":"legHLl2",
+"color":["@sock","@leg"],
+"mirror":true,
+"each":"id type k c r a b ra rb",
+"rows":[
+["hock2","ell",0.03,[-0.315,0.5063,0.171108],[0.07,0.065,0.048]],
+["hockPt2","sphere",0.03,[-0.375,0.5513,0.171108],0.036],
+["hcannon2","cone",0.025,null,null,[-0.31,0.4863,0.171108],[-0.29,0.215,0.171108],0.043,0.039],
+["htendon2","",0.02,null,null,[-0.345,0.4663,0.171108],[-0.32,0.24,0.171108],0.024,0.027]
+]
+},
+{
+"mirror":true,
+"each":"id type k color bone c r a b ra rb pat kc",
+"rows":[
+["hfetlock2","ell",0.025,["@pastern","@sock","@leg"],"legHLl2",[-0.3,0.2,0.171108],[0.057,0.054,0.047]],
+["hpastern2","cone",0.02,["@pastern","@sock","@leg"],"",null,null,[-0.295,0.19,0.171108],[-0.265,0.1,0.171108],0.042,0.044],
+["hhoof2","",0.008,"@foot","footHL2",null,null,[-0.265,0.1,0.171108],[-0.25,0.012,0.171108],0.048,0.063,null,0.004],
+["scapula2","ell",0.09,"@body",null,[0.25,1.14,0.17],[0.14,0.22,0.1],null,null,null,null,"agouti"],
+["haunch2","",0.09,"@body",null,[-0.27,1.14,0.17],[0.14,0.22,0.1],null,null,null,null,""]
+]
+}
+],
+"eyes":{"at":[1.5207,1.9809,0.0967],"from":[1.4878,1.9543,0.0],"r":0.023,"iris":"@eye","pupil":"bar","lid":"@nose","sink":0.45},
+"shade":{"on":"@body","back":0.6,"belly":1.3,"k":0.15,"at":0.02,"low":1.0,"lowAt":-0.36}
+},
+ "monster":true,
+ "call":"horse",
+ "mount":{"h":2.45,"speed":3},
+ "extras":[
+{
+"each":"raw",
+"rows":[
+[{"id":"legFLu2","parent":"body","shape":"capsule","size":{"r":0.15,"r2":0.068,"len":0.502},"pos":[0.74,-0.19,0.2172],"pivot":[0,-0.251,0],"color":"@leg","ik":{"leg":0,"upper":0.502,"lower":0.46686,"side":1,"foot":-1.155,"phase":1.570796}}],
+[{"id":"legFLl2","parent":"legFLu2","shape":"capsule","size":{"r":0.068,"r2":0.042,"len":0.46686},"pos":[0,-0.502,0],"pivot":[0,-0.23343,0],"color":"@leg","ik":{"leg":0,"follow":true}}],
+[{"id":"footFL2","parent":"legFLl2","shape":"capsule","size":{"r":0.044,"r2":0.08,"len":0.114},"pos":[0,-0.42486,0],"pivot":[0,-0.057,0],"level":true,"color":"@foot"}],
+[{"id":"legHLu2","parent":"body","shape":"capsule","size":{"r":0.18,"r2":0.068,"len":0.56375},"pos":[0.13,-0.16,0.1764],"pivot":[0,-0.281875,0],"color":"@leg","ik":{"leg":2,"upper":0.56375,"lower":0.456125,"side":-1,"foot":-1.155,"phase":1.570796}}],
+[{"id":"legHLl2","parent":"legHLu2","shape":"capsule","size":{"r":0.068,"r2":0.042,"len":0.456125},"pos":[0,-0.56375,0],"pivot":[0,-0.228063,0],"color":"@leg","ik":{"leg":2,"follow":true}}],
+[{"id":"footHL2","parent":"legHLl2","shape":"capsule","size":{"r":0.044,"r2":0.08,"len":0.114},"pos":[0,-0.414125,0],"pivot":[0,-0.057,0],"level":true,"color":"@foot"}],
+[{"id":"legFRu2","parent":"body","shape":"capsule","size":{"r":0.15,"r2":0.068,"len":0.502},"pos":[0.74,-0.19,-0.2172],"pivot":[0,-0.251,0],"color":"@leg","ik":{"leg":1,"upper":0.502,"lower":0.46686,"side":1,"foot":-1.155,"phase":1.570796}}],
+[{"id":"legFRl2","parent":"legFRu2","shape":"capsule","size":{"r":0.068,"r2":0.042,"len":0.46686},"pos":[0,-0.502,0],"pivot":[0,-0.23343,0],"color":"@leg","ik":{"leg":1,"follow":true}}],
+[{"id":"footFR2","parent":"legFRl2","shape":"capsule","size":{"r":0.044,"r2":0.08,"len":0.114},"pos":[0,-0.42486,0],"pivot":[0,-0.057,0],"level":true,"color":"@foot"}],
+[{"id":"legHRu2","parent":"body","shape":"capsule","size":{"r":0.18,"r2":0.068,"len":0.56375},"pos":[0.13,-0.16,-0.1764],"pivot":[0,-0.281875,0],"color":"@leg","ik":{"leg":3,"upper":0.56375,"lower":0.456125,"side":-1,"foot":-1.155,"phase":1.570796}}],
+[{"id":"legHRl2","parent":"legHRu2","shape":"capsule","size":{"r":0.068,"r2":0.042,"len":0.456125},"pos":[0,-0.56375,0],"pivot":[0,-0.228063,0],"color":"@leg","ik":{"leg":3,"follow":true}}],
+[{"id":"footHR2","parent":"legHRl2","shape":"capsule","size":{"r":0.044,"r2":0.08,"len":0.114},"pos":[0,-0.414125,0],"pivot":[0,-0.057,0],"level":true,"color":"@foot"}]
+]
+}
+],
+ "_about":"SLEIPNIR, 'the SLIPPER' (2027-01-01, code/tools/creaturegen/rework/living5/myth.py): Odin's horse, the best of all horses, grey and EIGHT-LEGGED, who runs over sea and air and down the road to Hel and back; from the horse's sculpt at his own size, a second pair of fore and hind legs inside the first, each walked half a step after its neighbour. Loki bore him, as a mare, to the giant builder's stallion Svadilfari. The picture stones of Gotland (Tjangvide, Ardre, 8th century) show him arriving at Valhall with a rider, eight legs in a row; the canyon of Asbyrgi in Iceland is the print of one hoof. Mane and tail pale, runes on his teeth."
+}

@@ -1,0 +1,1378 @@
+{
+ "kind": "item",
+ "name": "Microscope",
+ "category": "tools/science",
+ "era": "1660-2030",
+ "region": "everywhere",
+ "_about": "THE COMPOUND MICROSCOPE: the BRASS stand of the naturalist and the physician of 1850-1910 (style brass) on its horseshoe foot, leaning back on its joint, the draw tube with its eyepiece over the turning nosepiece, rack and fine screw, the square stage with its two clips and the round mirror that throws the daylight up through the slide; and the LABORATORY one of today (style laboratory), two eyepieces, four objectives, a lamp in its foot. Hooke drew his flea with one in 1665, Leeuwenhoek saw the first bacteria in 1676",
+ "params": {
+  "style": {
+   "pick": [
+    "brass",
+    "laboratory"
+   ]
+  }
+ },
+ "materials": {
+  "brass": "brass",
+  "foot": {
+   "pick": [
+    "lacquer-black",
+    "brass"
+   ]
+  },
+  "black": "plastic-black",
+  "white": "plastic-white",
+  "steel": "steel",
+  "glass": "glass-light",
+  "mirror": "silver",
+  "slide": "glass",
+  "grey": "plastic-grey",
+  "stain": "#a04a7a"
+ },
+ "parts": [
+  {
+   "id": "foot",
+   "type": "plate",
+   "material": "foot",
+   "outline": [
+    [
+     -0.06,
+     0.07
+    ],
+    [
+     -0.065,
+     -0.02
+    ],
+    [
+     -0.045,
+     -0.06
+    ],
+    [
+     0,
+     -0.072
+    ],
+    [
+     0.045,
+     -0.06
+    ],
+    [
+     0.065,
+     -0.02
+    ],
+    [
+     0.06,
+     0.07
+    ],
+    [
+     0.034,
+     0.07
+    ],
+    [
+     0.036,
+     -0.005
+    ],
+    [
+     0.022,
+     -0.03
+    ],
+    [
+     -0.022,
+     -0.03
+    ],
+    [
+     -0.036,
+     -0.005
+    ],
+    [
+     -0.034,
+     0.07
+    ]
+   ],
+   "thick": 0.018,
+   "when": {
+    "style": "brass"
+   },
+   "at": [
+    0,
+    0.009,
+    0,
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "pillar",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0.016,
+     0
+    ],
+    [
+     0.016,
+     0.01
+    ],
+    [
+     0.009,
+     0.02
+    ],
+    [
+     0.009,
+     0.1
+    ],
+    [
+     0.014,
+     0.115
+    ],
+    [
+     0.014,
+     0.125
+    ]
+   ],
+   "sides": 14,
+   "when": {
+    "style": "brass"
+   },
+   "at": [
+    0,
+    0.018,
+    -0.05
+   ]
+  },
+  {
+   "id": "joint",
+   "type": "box",
+   "material": "brass",
+   "size": [
+    0.034,
+    0.034,
+    0.03
+   ],
+   "at": [
+    0,
+    0.155,
+    -0.045
+   ],
+   "when": {
+    "style": "brass"
+   }
+  },
+  {
+   "id": "jointScrew",
+   "type": "rod",
+   "material": "brass",
+   "r": 0.009,
+   "from": [
+    -0.03,
+    0.155,
+    -0.045
+   ],
+   "to": [
+    0.03,
+    0.155,
+    -0.045
+   ],
+   "sides": 10,
+   "when": {
+    "style": "brass"
+   }
+  },
+  {
+   "id": "limb",
+   "type": "box",
+   "material": "brass",
+   "size": [
+    0.02,
+    0.245,
+    0.014
+   ],
+   "at": [
+    0.0,
+    0.2204,
+    -0.0218,
+    0.0,
+    28.0,
+    0.0
+   ],
+   "when": {
+    "style": "brass"
+   }
+  },
+  {
+   "id": "limbArm",
+   "type": "box",
+   "material": "brass",
+   "size": [
+    0.026,
+    0.043,
+    0.03
+   ],
+   "at": [
+    0.0,
+    0.3032,
+    0.0408,
+    0.0,
+    -62.0,
+    180.0
+   ],
+   "when": {
+    "style": "brass"
+   }
+  },
+  {
+   "id": "tube",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0.0095,
+     0.055
+    ],
+    [
+     0.016,
+     0.06
+    ],
+    [
+     0.016,
+     0.2
+    ],
+    [
+     0.0185,
+     0.2
+    ],
+    [
+     0.0185,
+     0.206
+    ],
+    [
+     0.0135,
+     0.206
+    ],
+    [
+     0.0135,
+     0.245
+    ],
+    [
+     0.017,
+     0.246
+    ],
+    [
+     0.017,
+     0.256
+    ],
+    [
+     0.011,
+     0.26
+    ],
+    [
+     0.005,
+     0.26
+    ]
+   ],
+   "sides": 18,
+   "when": {
+    "style": "brass"
+   },
+   "at": [
+    0.0,
+    0.155,
+    0.0,
+    0.0,
+    28.0,
+    0.0
+   ]
+  },
+  {
+   "id": "eyeLens",
+   "type": "sphere",
+   "material": "glass",
+   "r": 0.005,
+   "at": [
+    0.0,
+    0.3819,
+    0.1207
+   ],
+   "sides": 8,
+   "when": {
+    "style": "brass"
+   }
+  },
+  {
+   "id": "nosepiece",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0,
+     0.047
+    ],
+    [
+     0.02,
+     0.05
+    ],
+    [
+     0.02,
+     0.056
+    ],
+    [
+     0,
+     0.056
+    ]
+   ],
+   "sides": 14,
+   "when": {
+    "style": "brass"
+   },
+   "at": [
+    0.0,
+    0.155,
+    0.0,
+    0.0,
+    28.0,
+    0.0
+   ]
+  },
+  {
+   "id": "objective",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0.003,
+     0.012
+    ],
+    [
+     0.0055,
+     0.016
+    ],
+    [
+     0.0085,
+     0.022
+    ],
+    [
+     0.0085,
+     0.05
+    ],
+    [
+     0,
+     0.05
+    ]
+   ],
+   "sides": 12,
+   "when": {
+    "style": "brass"
+   },
+   "at": [
+    0.0,
+    0.155,
+    0.0,
+    0.0,
+    28.0,
+    0.0
+   ]
+  },
+  {
+   "id": "objectiveB",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0.004,
+     0.0
+    ],
+    [
+     0.008,
+     0.006
+    ],
+    [
+     0.008,
+     0.028
+    ],
+    [
+     0,
+     0.028
+    ]
+   ],
+   "sides": 12,
+   "when": {
+    "style": "brass"
+   },
+   "at": [
+    0.0,
+    0.166,
+    0.0432,
+    0.0,
+    -13.9872,
+    -0.0
+   ]
+  },
+  {
+   "id": "focusAxle",
+   "type": "rod",
+   "material": "brass",
+   "r": 0.004,
+   "from": [
+    -0.04,
+    0.2818,
+    0.0278
+   ],
+   "to": [
+    0.04,
+    0.2818,
+    0.0278
+   ],
+   "sides": 8,
+   "when": {
+    "style": "brass"
+   }
+  },
+  {
+   "id": "focusKnobs",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0,
+     -0.005
+    ],
+    [
+     0.015,
+     -0.005
+    ],
+    [
+     0.015,
+     0.005
+    ],
+    [
+     0,
+     0.005
+    ]
+   ],
+   "sides": 18,
+   "faceted": true,
+   "when": {
+    "style": "brass"
+   },
+   "at": [
+    [
+     -0.038,
+     0.2818,
+     0.0278,
+     0,
+     0,
+     90
+    ],
+    [
+     0.038,
+     0.2818,
+     0.0278,
+     0,
+     0,
+     90
+    ]
+   ]
+  },
+  {
+   "id": "fineScrew",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.01,
+     0
+    ],
+    [
+     0.01,
+     0.014
+    ],
+    [
+     0,
+     0.014
+    ]
+   ],
+   "sides": 14,
+   "faceted": true,
+   "when": {
+    "style": "brass"
+   },
+   "at": [
+    0.0,
+    0.3286,
+    0.0357,
+    0.0,
+    28.0,
+    0.0
+   ]
+  },
+  {
+   "id": "stage",
+   "type": "box",
+   "material": "foot",
+   "size": [
+    0.09,
+    0.008,
+    0.085
+   ],
+   "at": [
+    0.0,
+    0.1569,
+    -0.0035,
+    0.0,
+    28.0,
+    0.0
+   ],
+   "when": {
+    "style": "brass"
+   }
+  },
+  {
+   "id": "slide",
+   "type": "box",
+   "material": "slide",
+   "size": [
+    0.076,
+    0.0014,
+    0.025
+   ],
+   "at": [
+    0.0,
+    0.1592,
+    0.0023,
+    0.0,
+    28.0,
+    0.0
+   ],
+   "when": {
+    "style": "brass"
+   }
+  },
+  {
+   "id": "specimen",
+   "type": "box",
+   "material": "stain",
+   "size": [
+    0.008,
+    0.001,
+    0.007
+   ],
+   "at": [
+    0.0,
+    0.1602,
+    0.0028,
+    0.0,
+    28.0,
+    0.0
+   ],
+   "when": {
+    "style": "brass"
+   }
+  },
+  {
+   "id": "clips",
+   "type": "box",
+   "material": "brass",
+   "size": [
+    0.006,
+    0.0472,
+    0.0015
+   ],
+   "at": [
+    0.024,
+    0.1668,
+    -0.0068,
+    17.5295,
+    -59.4567,
+    159.8593
+   ],
+   "mirror": "x",
+   "when": {
+    "style": "brass"
+   }
+  },
+  {
+   "id": "mirrorRim",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0.019,
+     -0.003
+    ],
+    [
+     0.024,
+     -0.003
+    ],
+    [
+     0.024,
+     0.003
+    ],
+    [
+     0.019,
+     0.003
+    ],
+    [
+     0.019,
+     -0.003
+    ]
+   ],
+   "sides": 18,
+   "caps": false,
+   "when": {
+    "style": "brass"
+   },
+   "at": [
+    0.0,
+    0.0799,
+    -0.0399,
+    0.0,
+    52.0,
+    0.0
+   ]
+  },
+  {
+   "id": "mirror",
+   "type": "lathe",
+   "material": "mirror",
+   "profile": [
+    [
+     0,
+     -0.001
+    ],
+    [
+     0.02,
+     -0.001
+    ],
+    [
+     0.02,
+     0.001
+    ],
+    [
+     0,
+     0.001
+    ]
+   ],
+   "sides": 18,
+   "when": {
+    "style": "brass"
+   },
+   "at": [
+    0.0,
+    0.0799,
+    -0.0399,
+    0.0,
+    52.0,
+    0.0
+   ]
+  },
+  {
+   "id": "mirrorArm",
+   "type": "box",
+   "material": "brass",
+   "size": [
+    0.008,
+    0.0367,
+    0.005
+   ],
+   "at": [
+    0.0,
+    0.1012,
+    -0.0671,
+    0.0,
+    -32.6422,
+    180.0
+   ],
+   "when": {
+    "style": "brass"
+   }
+  },
+  {
+   "id": "base",
+   "type": "loft",
+   "material": "white",
+   "stations": [
+    [
+     -0.13,
+     0.07,
+     0.0,
+     0.035
+    ],
+    [
+     -0.1,
+     0.09,
+     0,
+     0.05
+    ],
+    [
+     0.05,
+     0.085,
+     0,
+     0.045
+    ],
+    [
+     0.1,
+     0.07,
+     0,
+     0.035
+    ]
+   ],
+   "round": 0.014,
+   "seg": 2,
+   "at": [
+    0,
+    0,
+    0,
+    -90,
+    0,
+    0
+   ],
+   "when": {
+    "style": "laboratory"
+   }
+  },
+  {
+   "id": "lamp",
+   "type": "lathe",
+   "material": "black",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.03,
+     0
+    ],
+    [
+     0.027,
+     0.025
+    ],
+    [
+     0.022,
+     0.028
+    ],
+    [
+     0,
+     0.026
+    ]
+   ],
+   "sides": 18,
+   "when": {
+    "style": "laboratory"
+   },
+   "at": [
+    0,
+    0.04,
+    0.03
+   ]
+  },
+  {
+   "id": "lampGlass",
+   "type": "sphere",
+   "material": "glass",
+   "r": 0.018,
+   "at": [
+    0,
+    0.055,
+    0.03
+   ],
+   "sides": 12,
+   "stretch": [
+    1,
+    0.7,
+    1
+   ],
+   "when": {
+    "style": "laboratory"
+   }
+  },
+  {
+   "id": "arm",
+   "type": "sweep",
+   "material": "white",
+   "path": [
+    [
+     0,
+     0.03,
+     -0.095
+    ],
+    [
+     0,
+     0.13,
+     -0.105
+    ],
+    [
+     0,
+     0.23,
+     -0.09
+    ],
+    [
+     0,
+     0.29,
+     -0.04
+    ],
+    [
+     0,
+     0.305,
+     0.02
+    ]
+   ],
+   "up": [
+    1,
+    0,
+    0
+   ],
+   "seg": 3,
+   "when": {
+    "style": "laboratory"
+   },
+   "section": [
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "id": "focusM",
+   "type": "lathe",
+   "material": "black",
+   "profile": [
+    [
+     0,
+     -0.1
+    ],
+    [
+     0.012,
+     -0.1
+    ],
+    [
+     0.013,
+     -0.082
+    ],
+    [
+     0.025,
+     -0.08
+    ],
+    [
+     0.025,
+     -0.055
+    ],
+    [
+     0.015,
+     -0.05
+    ],
+    [
+     0.015,
+     0.05
+    ],
+    [
+     0.025,
+     0.055
+    ],
+    [
+     0.025,
+     0.08
+    ],
+    [
+     0.013,
+     0.082
+    ],
+    [
+     0.012,
+     0.1
+    ],
+    [
+     0,
+     0.1
+    ]
+   ],
+   "sides": 18,
+   "when": {
+    "style": "laboratory"
+   },
+   "at": [
+    0,
+    0.085,
+    -0.095,
+    0,
+    0,
+    -90
+   ]
+  },
+  {
+   "id": "stageM",
+   "type": "box",
+   "material": "black",
+   "size": [
+    0.16,
+    0.012,
+    0.13
+   ],
+   "at": [
+    0,
+    0.165,
+    0.03
+   ],
+   "when": {
+    "style": "laboratory"
+   }
+  },
+  {
+   "id": "stageBracket",
+   "type": "box",
+   "material": "black",
+   "size": [
+    0.05,
+    0.05,
+    0.06
+   ],
+   "at": [
+    0,
+    0.145,
+    -0.055
+   ],
+   "when": {
+    "style": "laboratory"
+   }
+  },
+  {
+   "id": "slideM",
+   "type": "box",
+   "material": "slide",
+   "size": [
+    0.076,
+    0.0014,
+    0.025
+   ],
+   "at": [
+    0,
+    0.1716,
+    0.03
+   ],
+   "when": {
+    "style": "laboratory"
+   }
+  },
+  {
+   "id": "specimenM",
+   "type": "box",
+   "material": "stain",
+   "size": [
+    0.01,
+    0.001,
+    0.008
+   ],
+   "at": [
+    0,
+    0.1726,
+    0.03
+   ],
+   "when": {
+    "style": "laboratory"
+   }
+  },
+  {
+   "id": "holder",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    0.1,
+    0.004,
+    0.012
+   ],
+   "at": [
+    0,
+    0.173,
+    0.0
+   ],
+   "when": {
+    "style": "laboratory"
+   }
+  },
+  {
+   "id": "stageKnob",
+   "type": "rod",
+   "material": "black",
+   "r": 0.009,
+   "from": [
+    0.065,
+    0.1,
+    0.01
+   ],
+   "to": [
+    0.065,
+    0.16,
+    0.01
+   ],
+   "sides": 10,
+   "when": {
+    "style": "laboratory"
+   }
+  },
+  {
+   "id": "condenser",
+   "type": "lathe",
+   "material": "black",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.02,
+     0
+    ],
+    [
+     0.024,
+     0.01
+    ],
+    [
+     0.024,
+     0.035
+    ],
+    [
+     0.012,
+     0.045
+    ],
+    [
+     0,
+     0.045
+    ]
+   ],
+   "sides": 16,
+   "when": {
+    "style": "laboratory"
+   },
+   "at": [
+    0,
+    0.115,
+    0.03
+   ]
+  },
+  {
+   "id": "condenserArm",
+   "type": "box",
+   "material": "black",
+   "size": [
+    0.03,
+    0.014,
+    0.1
+   ],
+   "at": [
+    0,
+    0.125,
+    -0.03
+   ],
+   "when": {
+    "style": "laboratory"
+   }
+  },
+  {
+   "id": "turret",
+   "type": "lathe",
+   "material": "steel",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.034,
+     0.008
+    ],
+    [
+     0.036,
+     0.016
+    ],
+    [
+     0.03,
+     0.03
+    ],
+    [
+     0,
+     0.03
+    ]
+   ],
+   "sides": 18,
+   "when": {
+    "style": "laboratory"
+   },
+   "at": [
+    0,
+    0.25,
+    0.02,
+    0,
+    12,
+    0
+   ]
+  },
+  {
+   "id": "objectives",
+   "type": "lathe",
+   "material": "steel",
+   "profile": [
+    [
+     0.003,
+     0
+    ],
+    [
+     0.006,
+     0.006
+    ],
+    [
+     0.0095,
+     0.012
+    ],
+    [
+     0.0095,
+     0.05
+    ],
+    [
+     0,
+     0.05
+    ]
+   ],
+   "sides": 12,
+   "when": {
+    "style": "laboratory"
+   },
+   "at": [
+    [
+     0,
+     0.2,
+     0.03,
+     0.0,
+     -0.0,
+     0.0
+    ],
+    [
+     0.055,
+     0.222,
+     -0.005,
+     0.0,
+     0.0,
+     38.6598
+    ],
+    [
+     0.0082,
+     0.222,
+     -0.0495,
+     3.3349,
+     25.9473,
+     7.5859
+    ],
+    [
+     -0.055,
+     0.222,
+     -0.005,
+     -0.0,
+     0.0,
+     -38.6598
+    ]
+   ]
+  },
+  {
+   "id": "headBlock",
+   "type": "box",
+   "material": "white",
+   "size": [
+    0.055,
+    0.05,
+    0.07
+   ],
+   "at": [
+    0,
+    0.325,
+    0.02
+   ],
+   "when": {
+    "style": "laboratory"
+   }
+  },
+  {
+   "id": "headRing",
+   "type": "lathe",
+   "material": "black",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.032,
+     0
+    ],
+    [
+     0.032,
+     0.012
+    ],
+    [
+     0,
+     0.012
+    ]
+   ],
+   "sides": 18,
+   "when": {
+    "style": "laboratory"
+   },
+   "at": [
+    0,
+    0.348,
+    0.02
+   ]
+  },
+  {
+   "id": "headM",
+   "type": "box",
+   "material": "white",
+   "size": [
+    0.095,
+    0.045,
+    0.07
+   ],
+   "at": [
+    0,
+    0.385,
+    0.025,
+    0,
+    -28,
+    0
+   ],
+   "when": {
+    "style": "laboratory"
+   }
+  },
+  {
+   "id": "ocular0",
+   "type": "lathe",
+   "material": "black",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.0155,
+     0
+    ],
+    [
+     0.0155,
+     0.05
+    ],
+    [
+     0.0125,
+     0.052
+    ],
+    [
+     0.0125,
+     0.07
+    ],
+    [
+     0.018,
+     0.074
+    ],
+    [
+     0.018,
+     0.088
+    ],
+    [
+     0.008,
+     0.088
+    ],
+    [
+     0,
+     0.084
+    ]
+   ],
+   "sides": 16,
+   "when": {
+    "style": "laboratory"
+   },
+   "at": [
+    -0.031,
+    0.392,
+    0.045,
+    0.0,
+    61.1892,
+    0.0
+   ]
+  },
+  {
+   "id": "ocular1",
+   "type": "lathe",
+   "material": "black",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.0155,
+     0
+    ],
+    [
+     0.0155,
+     0.05
+    ],
+    [
+     0.0125,
+     0.052
+    ],
+    [
+     0.0125,
+     0.07
+    ],
+    [
+     0.018,
+     0.074
+    ],
+    [
+     0.018,
+     0.088
+    ],
+    [
+     0.008,
+     0.088
+    ],
+    [
+     0,
+     0.084
+    ]
+   ],
+   "sides": 16,
+   "when": {
+    "style": "laboratory"
+   },
+   "at": [
+    0.031,
+    0.392,
+    0.045,
+    0.0,
+    61.1892,
+    0.0
+   ]
+  }
+ ],
+ "hold": {
+  "grip": [
+   0,
+   0.17,
+   -0.06
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "face": [
+   0,
+   0,
+   1
+  ]
+ }
+}

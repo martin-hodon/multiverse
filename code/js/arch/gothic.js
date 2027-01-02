@@ -293,7 +293,7 @@ const wallRise = (L, crownY, springY) => Math.min(crownY - springY, L / 2 * 2.4)
 // skipOuter: [[from, to]] (no outer wall, buttress or aisle roof, the vault kept: a transept), pitch, aislePitch,
 // flyers (true), pinnacles (true), wimpergs (false: gables over the aisle windows and transept portals), lights (triforium openings a bay), hall (a HALL CHURCH: aisles vaulted to the nave's
 // height -- `aisleDrop` under it -- no clerestory, no flyers, one roof over all; see hallLevels), skipButtress: [[from, to]]
-// (straight nodes from the west with no buttress: a tower against the wall there) ... } -- numbers already evaluated (P).
+// (straight nodes from the west with no buttress: a tower against the wall there), armAisles (bays of aisles along each transept arm) ... } -- numbers already evaluated (P).
 // Returns { parts: [{ name, geometry (mesh), kind, glass? }], plan } in the system's own frame: the nave's axis along z,
 // its west end at +z (node 0), the apse's centre at z = -bays * bayLen / 2.
 export function basilica(d, per90) {
@@ -331,6 +331,9 @@ export function basilica(d, per90) {
   const hasAisle = (i) => inCross(i) || chancel(i) ? false : sides > 0 || bayKind(i) === "nave" ? !inSkip(d.skipAisle, i) : false;
   const hasOuter = (i) => hasAisle(i) && !inSkip(d.skipOuter, i) && (sides > 0 || bayKind(i) === "nave");
   // (a flat east end: the bay across the east end is the east wall's, not an arcade's)
+  // THE TRANSEPT'S OWN AISLES (`armAisles`: that many bays of them out from the nave's aisles to the end walls, each a nave bay deep --
+  // Westminster's, a transept of three vessels): the nave's aisle opens on them through its outer wall
+  const armN = X ? Math.max(0, Math.round(d.armAisles ?? 0)) : 0, opensOnArm = (i) => armN > 0 && [X[0] - 1, X[1] + 1].includes(westIndex(i));
   const arcadeBay = (i) => sides > 0 || bayKind(i) === "nave";
   // the node's outward direction: from the axis (round the apse, from its centre) out across the aisle
   const normal = (k) => { const [x, z] = arc[k]; return z < zE - 1e-9 ? norm([x, z - zE]) : [Math.sign(x), 0]; };
@@ -429,13 +432,17 @@ export function basilica(d, per90) {
       }));
       continue;
     }
+    arcadeFaces.push(arcadeTiers(Lc));
+  }
+  // (a bay of it `Lc` long, its last tier's height still open)
+  function arcadeTiers(Lc) {
     const ow = Lc - 2 * ha, tiers = [];
     const arcH = arcadeCrown - spring + .4;
     tiers.push({ h: arcH, openings: [{ at: Lc / 2, width: ow, sill: 0, springing: 0, head: crownHead(ow / 2, arcadeCrown - spring, per90), glass: false }] });
     // the triforium: a row of small arches in the strip the aisle roof stands against outside (open to the roof space
     // behind it: unglazed), when it is tall enough to hold one
     // (a hall's arcade wall is only the strip from the arch up to the vaults')
-    if (d.hall) { tiers.push({ openings: [] }); arcadeFaces.push(tiers); continue; }
+    if (d.hall) { tiers.push({ openings: [] }); return tiers; }
     const triH = clerSill - spring - arcH;
     const lights = Math.max(0, Math.round(d.lights * Lc / Lb));
     if (triH > 1.6 && lights > 0) {
@@ -449,10 +456,11 @@ export function basilica(d, per90) {
     const winCrown = vSpring + formRise - .45 - clerSill, winSpring = Math.max(.3, winCrown - winW / 2 * Math.sqrt(3) * .9);
     tiers.push({ openings: winCrown - winSpring > .2 ? [{ at: Lc / 2, width: winW, sill: .25, springing: winSpring, head: crownHead(winW / 2, winCrown - winSpring, per90), glass: true, ...tr, ...dress }] : [],
                  ...(d.lombard ? { lombard: d.lombard } : {}) });
-    arcadeFaces.push(tiers);
+    return tiers;
   }
   const arcadeTop = (d.hall ? vTop : wallTop) - spring;
-  const fix = arcadeFaces.map((tiers) => { if (!tiers) return null; const used = tiers.slice(0, -1).reduce((s, q) => s + q.h, 0); return tiers.map((q, j) => (j === tiers.length - 1 ? { ...q, h: arcadeTop - used } : q)); });
+  const closed = (tiers) => { if (!tiers) return null; const used = tiers.slice(0, -1).reduce((s, q) => s + q.h, 0); return tiers.map((q, j) => (j === tiers.length - 1 ? { ...q, h: arcadeTop - used } : q)); };
+  const fix = arcadeFaces.map(closed);
   const awall = mesh();
   wallNodes.push(NN - 1);
   // (in runs: a staggered choir's bays break the arcade wall, their own wall standing from the ground)
@@ -481,7 +489,7 @@ export function basilica(d, per90) {
 
   // ---- THE RING OF CHAPELS (`chapels`: { sides, deep, skip, long }): a chapel outside each bay of the ambulatory, open to it by
   // an arch where the window was -- its side walls along the buttresses that divide it from the next, `deep` metres out, then a half
-  // polygon of `sides`; `skip` the apse bays that have none (0 the northernmost), `long` { bay: metres more } (the Lady chapel's)
+  // polygon of `sides`; `skip` the apse bays that have none (0 the northernmost), `open` those of them left an open arch (something else is built on there), `long` { bay: metres more } (the Lady chapel's)
   const chapels = !d.chapels || sides < 1 || staggered ? [] : Array.from({ length: sides }, (_, q) => q).filter((q) => !(d.chapels.skip ?? []).includes(q)).map((q) => {
     const i = B + q, tC = .9, set = d.buttressW / 2 - tC / 2 + .1, deep = (d.chapels.deep ?? bd) + (d.chapels.long?.[q] ?? 0), m = d.chapels.sides ?? 5;
     const M = lerp2(out[i], out[i + 1], .5);
@@ -513,7 +521,7 @@ export function basilica(d, per90) {
       const spr = Math.max(winA.sill + .5, winA.top - ww / 2 * Math.sqrt(3));
       // (`aisleDoors` [{ bay (straight, from the west), x (the side: -1 left, 1 right), w, h, head }]: a portal in that
       //  bay's outer wall, its window in a tier over it -- a hall church's side doors)
-      if (chapelAt.has(i)) { const cw = Lc - d.buttressW - .3; return [{ h: aisleEave, openings: [{ at: Lc / 2, width: cw, sill: 0, springing: spring, head: crownHead(cw / 2, aisleCrown - .25 - spring, per90), glass: false }] }]; }
+      if (chapelAt.has(i) || opensOnArm(i) || d.chapels?.open?.includes(i - B)) { const cw = Lc - d.buttressW - .3; return [{ h: aisleEave, openings: [{ at: Lc / 2, width: cw, sill: 0, springing: spring, head: crownHead(cw / 2, aisleCrown - .25 - spring, per90), glass: false }] }]; }
       const mx = (out[i][0] + out[i + 1][0]) / 2, q = (d.aisleDoors ?? []).find((q) => westIndex(i) === q.bay && Math.sign(q.x) === Math.sign(mx));
       if (q) {
         const h1 = q.h + 1, sw = Math.min(q.w, Lc - 1.2), wSill = Math.max(.6, winA.sill - h1), wSpr = Math.max(wSill + .5, spr - h1);
@@ -544,7 +552,7 @@ export function basilica(d, per90) {
   const outerFace = offsetLine(arc, -t / 2);          // ...and its right the aisle side
   const outInner = offsetLine(out, tA / 2);           // the outer wall's inside face
   const left = (i) => i, right = (i) => NN - 1 - i;   // straight node i from the west, on each side
-  const hv = mesh(), hr = mesh(), av = mesh(), ar = mesh();
+  const hv = mesh(), hr = mesh(), av = mesh(), ar = mesh(), hw = mesh();
   const RIB = { w: d.ribW, depth: d.ribD }, TR = { w: d.ribW * 1.35, depth: d.ribD * 1.2 };
   // the nave's cells from the west: one a bay, the crossing one cell over all its bays
   const cells = [];
@@ -562,8 +570,8 @@ export function basilica(d, per90) {
     const rise = (s) => (s === 1 || s === 3 || crossing ? crown - vSpring : wallRise(dist2(c[s], c[(s + 1) % 4]), crown, vSpring));
     const prev = cells[q - 1], next = cells[q + 1];
     const shared = [...(prev && !prev.crossing && !crossing ? [3] : []), ...((next ? !next.crossing && !crossing : sides > 0) ? [1] : [])];
-    const v = ribVault(hv, { corners: c, K, spring: vSpring, crown, rise, webs: [0, 1, 2, 3], top: vTop, n, shared });
-    for (const k of [0, 1, 2, 3]) ribUnder(hr, v.ribs[k], RIB);
+    if (crossing && d.lantern) pendentives(hw, c, K, d.lantern, vSpring, crown - vSpring, wallTop, n);      // (`lantern`: open to the tower over it)
+    else { const v = ribVault(hv, { corners: c, K, spring: vSpring, crown, rise, webs: [0, 1, 2, 3], top: vTop, n, shared }); for (const k of [0, 1, 2, 3]) ribUnder(hr, v.ribs[k], RIB); }
     // the transverse arch on its west side (the next bay's is its east side; the last bay's is the apse's chord)
     if (!crossing && !(prev && prev.crossing)) ribUnder(hr, archPts(c[3], c[0], vSpring, crown - vSpring, n), TR);
     for (const s of [0, 2]) ribUnder(hr, archPts(c[s], c[(s + 1) % 4], vSpring, rise(s), n), { w: d.ribW * .8, depth: d.ribD * .8, toward: [K[0] - c[s][0], K[1] - c[s][1]] });
@@ -576,6 +584,11 @@ export function basilica(d, per90) {
     }
   });
   add("crossing arches", bands, "wall");
+  // A LANTERN OVER THE CROSSING (`lantern`: the distance from its middle to its eight inner walls, metres): no vault there; the corners
+  // filled up to the eight sides, and the roofs cut out where the tower stands
+  const lanternAt = d.lantern && X !== null ? [0, (zs[X[0]] + zs[X[1] + 1]) / 2] : null;
+  if (lanternAt) add("lantern pendentives", hw, "wall", { side: "in" });
+  const open = (m) => lanternAt ? outside(m, Array.from({ length: 8 }, (_, k) => { const q = Math.PI / 8 + k * Math.PI / 4, r = (d.lantern + .3) / Math.cos(Math.PI / 8); return [r * Math.cos(q), lanternAt[1] + r * Math.sin(q)]; })) : m, cutShell = lanternAt ? { shell: true } : {};
   if (sides > 0) {
     // the apse: the inner face's nodes round the hemicycle, the keystone on the chord between the first and the last
     const ids = Array.from({ length: sides + 1 }, (_, k) => B + k);
@@ -664,7 +677,7 @@ export function basilica(d, per90) {
       // its own -- otherwise one cell from the crossing to the end wall
       // (one more over each line of piers between double aisles)
       const x0 = a + t / 2, rM = mids.map((_, j) => a + (j + 1) * w);
-      const xs = xIn - (outerR + tA / 2) > .4 * W ? [x0, ...rM, outerR, xIn] : [x0, ...rM, xIn];
+      const xs = armN ? [x0, ...rM, ...Array.from({ length: armN }, (_, k) => outerR + k * (xIn - outerR) / armN), xIn] : xIn - (outerR + tA / 2) > .4 * W ? [x0, ...rM, outerR, xIn] : [x0, ...rM, xIn];
       for (let q = 0; q + 1 < xs.length; q++) {
         const c = [[sx * xs[q], zA - t / 2], [sx * xs[q + 1], zA - t / 2], [sx * xs[q + 1], zB + t / 2], [sx * xs[q], zB + t / 2]];
         const K = [sx * (xs[q] + xs[q + 1]) / 2, (zA + zB) / 2];
@@ -681,7 +694,7 @@ export function basilica(d, per90) {
         // (an arch over each aisle it crosses -- from the arcade wall, or a free-standing pier's abacus, to the next)
         const rs2 = [a, ...rM, outerR];
         const faces = rs2.slice(0, -1).map((r0, j) => {
-          const e0 = j === 0 ? t / 2 : ha, e1 = j + 2 === rs2.length ? tA / 2 : ha, L1 = rs2[j + 1] - r0, op = L1 - e0 - e1, mid = e0 + op / 2;
+          const e0 = j === 0 ? t / 2 : ha, e1 = j + 2 === rs2.length && !armN ? tA / 2 : ha, L1 = rs2[j + 1] - r0, op = L1 - e0 - e1, mid = e0 + op / 2;
           const winW = Math.min(op - 1.5, 3.2), wTop = crown - .6 - clerSill;
           const ws = Math.max(.5, wTop - winW / 2 * Math.sqrt(3) * .9);
           const upper = { h: wallTop - clerSill, openings: winW > .6 && wTop - ws > .3 ? [{ at: mid, width: winW, sill: .3, springing: ws, head: crownHead(winW / 2, wTop - ws, per90), glass: true, ...tr }] : [] };
@@ -689,7 +702,7 @@ export function basilica(d, per90) {
           return [lower, upper];
         });
         wallAlong(tw, rs2.map((r) => [sx * r, zc]), t, faces, glass, spring);
-        if (xIn - outerR > .3) {
+        if (!armN && xIn - outerR > .3) {
           const L2 = xIn - outerR, ww = Math.min(L2 - 1.6, d.aisleWin), spr = Math.max(d.aisleSill + .5, aisleCrown - .5 - ww / 2 * Math.sqrt(3));
           const ops = ww > .6 ? [{ at: L2 / 2, width: ww, sill: d.aisleSill, springing: spr, head: crownHead(ww / 2, aisleCrown - .5 - spr, per90), glass: true, ...tr }] : [];
           wallAlong(te, [[sx * outerR, zc], [sx * xIn, zc]], t, [[{ h: wallTop, openings: ops }]], glass, 0);
@@ -729,7 +742,7 @@ export function basilica(d, per90) {
     }
   }
   add("transept arcade", tw, "wall"); add("transept walls", te, "wall"); add("transept ends", tb, "wall");
-  add("transept buttresses", tbut, "buttress"); add("transept pinnacles", tpin, "pinnacle"); add("transept roof", troof, "roof");
+  add("transept buttresses", tbut, "buttress"); add("transept pinnacles", tpin, "pinnacle"); add("transept roof", open(troof), "roof", cutShell);
 
   // ---- BUTTRESSES at the outer nodes, flyers to the clerestory, pinnacles on them
   const bw = d.buttressW, flyW = d.flyW;
@@ -739,7 +752,10 @@ export function basilica(d, per90) {
   // its top a ramp up to 1.5m over where it lands. Returns its measures and the height its pier must reach.
   const roofAt = (x) => aisleRidge + (aisleEave - aisleRidge) * (x - (a + t / 2)) / (outerR + tA / 2 + d.overhang - (a + t / 2));
   const flight = (x0, x1, high) => {
-    const span = x0 - x1, low = Math.max(roofAt(x0) + 1, high - span * .8), top1 = high + 1.5, top0 = Math.max(low + 1.2, top1 - span * .45);
+    const span = x0 - x1, low = Math.max(roofAt(x0) + 1, high - span * .8), top1 = high + 1.5;
+    // (its top clears the arch under it by a third of a metre all the way: a long flat flight's would else run down through it)
+    const over = (v) => (low + (high - low) * Math.sin(v) + .3 - top1 * (1 - Math.cos(v))) / Math.cos(v);
+    const top0 = Math.max(low + 1.2, top1 - span * .45, ...[.2, .4, .6, .8, 1, 1.2, 1.4].map(over));
     return { span, low, high, top0, top1, pierTop: top0 + .4 };
   };
   // the flyer lands where the high vault's thrust comes out: a quarter of the way up from its springing to its keystone.
@@ -759,8 +775,12 @@ export function basilica(d, per90) {
   for (const k of outerNodes) {
     // (a node between a bay with an outer wall and one without -- the tower's, the transept's -- is theirs)
     const bays = [k - 1, k].filter((i) => i >= 0 && i + 1 < NN);
-    if (!bays.every((i) => hasOuter(i)) || noButtress(k)) continue;
-    const [x, z] = out[k], o = normal(k), tg = [o[1], -o[0]];
+    if (!bays.every((i) => hasOuter(i)) || noButtress(k) || bays.some(opensOnArm)) continue;
+    buttressAt(...out[k], normal(k), k);
+  }
+  // one of them, at (x, z) on the outer wall's line, facing `o`; `reach` the flyer's span where the aisle is not the nave's
+  function buttressAt(x, z, o, k, reach = null) {
+    const tg = [o[1], -o[0]];
     const x0 = tA / 2, x1 = tA / 2 + bd;             // along o from the outer line: the wall's outside to the buttress's face
     // (`buttressIn`: the buttresses drawn INSIDE -- wall piers `buttressIn` deep standing in from the wall's inner face to
     //  `buttressInTop` (the springing), chapels between them, the outside left plain: the Frauenkirche's, a brick hall's;
@@ -768,7 +788,7 @@ export function basilica(d, per90) {
     if (d.buttressIn > 0) {
       const wTop = d.buttressInTop ?? spring, wFall = d.buttressIn * Math.tan(40 * Math.PI / 180);
       prismAcross(wpm, x, z, o, tg, [[-(x0 + d.buttressIn), 0], [-x0 + .05, 0], [-x0 + .05, wTop], [-(x0 + d.buttressIn), wTop - wFall]], bw / 2);
-      continue;
+      return;
     }
     // in three stages, each set back, up to the aisle eave; then the pier over the wall to the flyer's head
     // (its profile across the wall: from the wall's face out, up its set-offs, back over the wall to it)
@@ -782,7 +802,7 @@ export function basilica(d, per90) {
     // the flyer: from the pier's inner face in, in the node's own plane (its +x toward the wall, along -o) -- across the
     // aisles to the clerestory, or to the intermediate pier and on from it
     const fly = (f, px, pz) => { const q = mesh(); flyerMesh(q, { ...f, width: flyW, per90 }); appendTurned(fm, q, px, pz, [-o[0], -o[1]]); };
-    if (d.flyers && !d.hall) fly(fOut, x + o[0] * x0, z + o[1] * x0);
+    if (d.flyers && !d.hall) fly(reach ? { ...fOut, span: reach } : fOut, x + o[0] * x0, z + o[1] * x0);
     // the pinnacle over the pier: a shaft, a spire, a finial -- the weight that turns the thrust down into the pier
     if (d.pinnacles) pinnacle(x + o[0] * pc, z + o[1] * pc, tg, o, pw, pierTop, k);
     if (fUp && !d.hall) {
@@ -828,7 +848,18 @@ export function basilica(d, per90) {
   // (a hall's roof covers all three vessels: its eave round the outer wall)
   const ov = d.overhang, eaveL = d.hall ? offsetLine(out, -(tA / 2 + ov)) : offsetLine(arc, -(t / 2 + ov));
   const roof = mesh();
-  {
+  if (d.hall && chancelN) {
+    // (a hall before a narrower choir: two roofs of one pitch, the choir's the lower, running into the hall's own, which ends in a gable)
+    const tan = Math.tan(d.pitch * Math.PI / 180), half = a + t / 2 + ov, hallX = Math.abs(eaveL[0][0]), zK = arc[B - chancelN][1] - ov, zW = Lz / 2, Y = wallTop;
+    const ends = [zK, zW].map((z) => [[-hallX, Y, z], [hallX, Y, z], [0, Y + hallX * tan, z]]), mid = [0, Y + .1, (zK + zW) / 2];
+    for (const s of ends) faceAway(roof, s, mid);
+    for (let i = 0; i < 3; i++) { const j = (i + 1) % 3; faceAway(roof, [ends[0][i], ends[0][j], ends[1][j], ends[1][i]], mid); }
+    const zG = zK + half * .5, eave = offsetLine(arc, -(t / 2 + ov)).slice(B, NN - B).map(([x, z]) => [x, Y, z]), q = Math.sign(eave[0][0]), P = [[q * half, Y, zG], ...eave, [-q * half, Y, zG]];
+    const apex = [0, Y + half * tan, zE], back = [0, Y + half * tan, zG], ref = [0, Y + .1, zE + .5], n = P.length - 1;
+    for (let i = 1; i < n - 1; i++) faceAway(roof, [P[i], P[i + 1], apex], ref);
+    faceAway(roof, [P[0], P[1], apex, back], ref); faceAway(roof, [P[n], P[n - 1], apex, back], ref); faceAway(roof, [P[0], P[n], back], ref);
+    for (const f of earClip(P.map((v) => [v[0], v[2]]), P.map((_, i) => i))) faceAway(roof, f.map((i) => P[i]), ref);
+  } else {
     const zW = Lz / 2, apex = [0, ridgeY, zE], west = [0, ridgeY, zW];
     const E = eaveL.map(([x, z]) => [x, wallTop, z]);
     // (wound away from the axis just over the eaves, kept a metre short of the west gable)
@@ -842,7 +873,7 @@ export function basilica(d, per90) {
     tri(E[NN - 1], west, E[0]);                      // the west gable
     for (const [p, q, r] of earClip(eaveL, eaveL.map((_, i) => i))) tri(E[p], E[q], E[r]);   // the soffit, at the eave
   }
-  add("high roof", roof, "roof");
+  add("high roof", open(roof), "roof", cutShell);
   // (`pent` { y, out, pitch (degrees), t }: a pent roof round the outer wall, `out` deep from its face down at `pitch`,
   //  its head on the wall at `y` -- the ring of tiles under a brick hall's wall-head)
   if (d.pent) {
@@ -881,6 +912,41 @@ export function basilica(d, per90) {
     for (let k = 0; k < c.m; k++) faceAway(lean, [P3(E[k]), P3(E[k + 1]), A], ref);
     faceAway(lean, [P3(foot[1]), P3(foot[0]), A2], ref); faceAway(lean, [P3(foot[0]), ...E.map((q) => P3(q)), P3(foot[1])], P3(c.C, aisleEave + 1));
   }
+  // THE TRANSEPT'S AISLES (`armAisles`), either side of each arm: the nave's own bay -- arcade, triforium, clerestory on piers -- down
+  // both its sides, an outer wall a bay out from it, a vault, a flyer and the lean-to over each, a door in each one's end
+  if (armN) {
+    const zA = zs[X[0]], zB = zs[X[1] + 1], tE = d.transeptT ?? t * 1.4, xIn = outerR + tA / 2 + (d.arm ?? 0) - tE, L = (xIn - outerR) / armN;
+    const xk = Array.from({ length: armN + 1 }, (_, k) => outerR + k * L), xc = xIn + tE / 2, foot = Math.min(6.5, aisleEave * .5), dw = Math.min(2.6, Lb / 2);
+    for (const sx of [-1, 1]) for (const [z0, s] of [[zA, 1], [zB, -1]]) {
+      const zO = z0 + s * Lb, o = [0, s], P2 = (x, z) => [sx * x, z];
+      for (const [k, x] of xk.entries()) {
+        pierAt(sx * x, z0, o, [[1, 0], [-1, 0], [0, 1], [0, -1]]);
+        const vz = z0 - s * (t / 2 + rs * .5);
+        lathe(shafts, sx * x, vz, [[rs, spring], [rs, vSpring - .5], [rs + .2, vSpring - .15]], 6); blockAt(caps, sx * x, vz, [1, 0], o, rs + .25, rs + .25, vSpring - .15, vSpring);
+        if (k) { const pz = zO - s * tA / 2; lathe(responds, sx * x, pz, [[.32, 0], [.32, spring - capH], [.55, spring - abH]], 8); blockAt(responds, sx * x, pz - s * .2, [1, 0], o, .55, .45, spring - abH, spring); }
+        if (k && k < armN) buttressAt(sx * x, zO, o, k, Lb - (t + tA) / 2);
+      }
+      wallAlong(awall, xk.map((x) => P2(x, z0)), t, xk.slice(1).map(() => closed(arcadeTiers(L))), glass, spring);
+      const ww = Math.min(d.aisleWin, L - d.buttressW - 1.2), spr = winA.top - ww / 2 * Math.sqrt(3);
+      wallAlong(owallM, xk.map((x) => P2(x, zO)), tA, xk.slice(1).map(() => [{ h: aisleEave, openings: [{ at: L / 2, width: ww, sill: winA.sill, springing: spr, head: crownHead(ww / 2, winA.top - spr, per90), glass: true, ...tr }] }]), glass, 0);
+      for (let k = 0; k < armN; k++) {
+        const [x0, x1] = [xk[k] + (k ? 0 : tA / 2), xk[k + 1]], c = [P2(x0, z0 + s * t / 2), P2(x0, zO - s * tA / 2), P2(x1, zO - s * tA / 2), P2(x1, z0 + s * t / 2)];
+        const rise = (q) => wallRise(dist2(c[q], c[(q + 1) % 4]), aisleCrown, spring);
+        const v = ribVault(av, { corners: c, K: cross(c[0], c[2], c[1], c[3]), spring, crown: aisleCrown, rise, webs: [0, 1, 2, 3], top: aisleTop, n, shared: [...(k ? [0] : []), ...(k + 1 < armN ? [2] : [])] });
+        for (const q of v.ribs) ribUnder(ar, q, RIB);
+        ribUnder(ar, archPts(c[0], c[1], spring, rise(0), n), TR);
+      }
+      // its end: a door, a window over it, the wall raked up under the lean-to, a buttress at the corner
+      const W = Lb - t / 2 + tA / 2, e = [z0 + s * t / 2, zO + s * tA / 2], at = (W - tA) / 2, flip = sx * s > 0 ? 1 : -1;
+      const ends = flip > 0 ? [[sx * xc, e[1]], [sx * xc, e[0]]] : [[sx * xc, e[0]], [sx * xc, e[1]]], mid = flip > 0 ? W - at : at;
+      wallAlong(tb, ends, tE, [[{ h: foot, openings: [{ at: mid, width: dw, sill: 0, springing: foot - 1 - dw * .866, head: crownHead(dw / 2, dw * .866, per90), glass: false, ...wi(0) }] },
+                                { h: aisleEave - foot, openings: [{ at: mid, width: ww, sill: .8, springing: winA.top - foot - ww * .866, head: crownHead(ww / 2, ww * .866, per90), glass: true, ...tr }] }]], glass, 0);
+      prismAcross(tb, sx * xc, z0, o, [1, 0], [[t / 2, aisleEave], [Lb + tA / 2, aisleEave], [Lb + tA / 2, aisleEave + .6], [t / 2, aisleRidge + .6]], tE / 2);
+      const u0 = xIn + tE, H = aisleEave - .5; prismAcross(tbut, 0, zO, [sx, 0], [0, 1], [[u0, 0], [u0 + bdT * .8, 0], [u0 + bdT * .8, H * .5], [u0 + bdT * .5, H * .5], [u0 + bdT * .5, H], [u0, H]], d.buttressW / 2);
+      // (the lean-to runs in through the nave's to its clerestory: the two meet in a valley)
+      leanTo(lean, [P2(a + t / 2, z0 + s * t / 2), P2(xIn, z0 + s * t / 2)], [P2(a + t / 2, zO + s * (tA / 2 + ov)), P2(xIn, zO + s * (tA / 2 + ov))], aisleRidge, aisleEave, roofT);
+    }
+  }
   add("aisle roof", lean, "roof");
   if (glass.counts.tris) parts.push({ name: "glass", geometry: glass, kind: "glass", shell: true });
   if (glass.tracery?.counts.tris) parts.push({ name: "tracery", geometry: glass.tracery, kind: "tracery", shell: true });
@@ -900,9 +966,41 @@ export function basilica(d, per90) {
   chapels.forEach((c, k) => interiors.push({ name: `chapel ${k + 1} interior`, pts: c.pts, y1: aisleEave }));
   if (X !== null) {
     const zA = zs[X[0]], zB = zs[X[1] + 1], xE = outerR + tA / 2 + (d.arm ?? 0) - (d.transeptT ?? t * 1.4) / 2;
+    if (armN) interiors.push({ name: "transept aisles interior", pts: [[-xE, zA + Lb], [xE, zA + Lb], [xE, zB - Lb], [-xE, zB - Lb]], y1: aisleEave });
     interiors.push({ name: "transept interior", pts: [[-xE, zA], [xE, zA], [xE, zB], [-xE, zB]], y1: ridgeY });
   }
   return { parts, interiors, plan: { arc, out, mids, inner, wallTop, ridgeY, crown, vSpring, clerSill, aisleRidge, aisleEave, arcadeCrown, aisleCrown, spring } };
+}
+
+// the corners `c` of a crossing filled out to the eight sides `r` from its middle K: under them the arches' own curves (springing at y0, `rise` high), up to `top`
+function pendentives(m, c, K, r, y0, rise, top, n) {
+  const h = (L, e) => { const H = halfArch(L / 2, rise, n); for (let i = 1; i < H.length; i++) if (e <= H[i][0] + 1e-9) return y0 + H[i - 1][1] + (H[i][1] - H[i - 1][1]) * (e - H[i - 1][0]) / (H[i][0] - H[i - 1][0]); return y0 + rise; };
+  c.forEach((p, k) => {
+    const g = Math.abs(p[0] - K[0]) + Math.abs(p[1] - K[1]) - r * Math.SQRT2; if (g < .1) return;
+    const N = 8, [A, Q] = [c[(k + 1) % 4], c[(k + 3) % 4]].map((q) => { const L = dist2(p, q); return Array.from({ length: N + 1 }, (_, i) => { const w = lerp2(p, q, g * i / N / L); return [w[0], h(L, g * i / N), w[1]]; }); });
+    const up = (v) => [v[0], top, v[2]], inn = [p[0] + (K[0] - p[0]) * .02, (y0 + top) / 2 + 3, p[1] + (K[1] - p[1]) * .02], cen = [(p[0] + A[N][0] + Q[N][0]) / 3, top - .2, (p[1] + A[N][2] + Q[N][2]) / 3];
+    for (let i = 0; i < N; i++) {
+      const a = A[i], b = A[i + 1], u = Q[i], v = Q[i + 1], over = [(a[0] + v[0]) / 2, top, (a[2] + v[2]) / 2];
+      if (!i) faceAway(m, [a, b, v], over); else { faceAway(m, [a, b, v], over); faceAway(m, [a, v, u], over); }
+      faceAway(m, [a, b, up(b), up(a)], cen); faceAway(m, [u, v, up(v), up(u)], cen);
+    }
+    faceAway(m, [A[N], Q[N], up(Q[N]), up(A[N])], cen); faceAway(m, [up(A[0]), up(A[N]), up(Q[N])], [cen[0], top - 1, cen[2]]);
+  });
+}
+// what of a mesh lies outside a convex outline [x, z] (seen from above)
+function outside(m, poly) {
+  const P = m.arrays(), o = mesh(), v = (i) => [P.position[3 * i], P.position[3 * i + 1], P.position[3 * i + 2]], n = poly.length, put = (F) => { if (F.length < 3) return; const ids = F.map((q) => o.vert(...q)); for (let i = 1; i + 1 < ids.length; i++) o.tri(ids[0], ids[i], ids[i + 1]); };
+  const mid = poly.reduce((s, p) => [s[0] + p[0] / n, s[1] + p[1] / n], [0, 0]);
+  for (let t = 0; t < P.index.length; t += 3) {
+    const T = [0, 1, 2].map((k) => v(P.index[t + k])); let F = T; const bits = [];
+    for (let k = 0; k < n && F.length > 2; k++) {
+      const [ax, az] = poly[k], [bx, bz] = poly[(k + 1) % n], s = (q) => (bx - ax) * (q[2] - az) - (bz - az) * (q[0] - ax), w = Math.sign(s([mid[0], 0, mid[1]])), I = [], O = [];
+      F.forEach((p, i) => { const q = F[(i + 1) % F.length], a = s(p) * w, b = s(q) * w; (a >= 0 ? I : O).push(p); if (a * b < 0) { const f = a / (a - b), x = p.map((c, j) => c + (q[j] - c) * f); I.push(x); O.push(x); } });
+      bits.push(O); F = I;
+    }
+    if (F.length > 2) bits.forEach(put); else put(T);
+  }
+  return o;
 }
 
 // where two segments' lines cross (a bay's diagonals: its keystone)

@@ -2,11 +2,17 @@
 // (assets/creatures/monsters/angel.json) is of kind "winged": { person: makePerson's options (seed, kind, height, skin,
 // outfit), wing: { kind: "bird" | "bat", k, ...the wing's own numbers }, horns, hair }; creatures.js builds it with
 // what this registers (KINDS), so the game and the asset viewer build it the same way.
+// (2027-01-01: also those with no wings, or a head of their own -- a cyclops, a troll, a garuda: `person.beast` is makePerson's
+//  (people.js), its `head.parts` written in HEAD RADII, a part with `mirror` once for both sides, `smooth`: bare skin, no fur;
+//  `talons`: { shin, toe, claw } a bird's legs in place of the feet -- the harpy's, the garuda's;
+//  `goat`: { hide, hoof, ear } a goat's legs, ears and tail -- the satyr's; `fishtail`: { color, fin, k } a fish from the hips down -- the
+//  mermaid's; with `snake` a serpent's long body instead -- Echidna's; `parts`: what it has or carries besides -- Medusa's snakes, a
+//  gnome's beard, a kappa's shell -- raw parts in HEAD RADII on the bone `parent` names (head if none), `mirror` once for both sides)
 import { makePerson } from "../people/people.js";
 import { batWing, birdWing } from "./mammals.js";   // (the beasts' plain wings: kept for whoever asks for "bird" / "bat" by name)
 import { KINDS } from "./creatures.js";
 import { DEG as D2R } from "../base/num.js";
-import { vLerp as lerp } from "../base/geom.js";
+import { vLerp as lerp, hangRot, scalePart } from "../base/geom.js";
 
 const num = (c) => typeof c === "string" && /^#[0-9a-fA-F]{6}$/.test(c) ? parseInt(c.slice(1), 16) : c;   // ("#rrggbb" as the rig takes a colour)
 const hex = (c) => typeof c === "number" ? "#" + c.toString(16).padStart(6, "0") : c;                   // (...and as the mesh head does)
@@ -50,11 +56,12 @@ const shadeC = (c, f) => { const v = typeof c === "number" ? c : parseInt(String
 // body) along the forearm, broad with rounded ends. A flight feather is a blade -- two plates on its shaft, the leading
 // vane narrow, the trailing one broad and dipped under the next feather -- widest past its middle and closing to a soft
 // point; the white warmer toward the body. Every feather is a part (composite.js draws 160 of a figure's: a person is
-// about 22, each wing here 65).
+// about 22, each wing here 65; `rows`: how many secondaries, greater, median and primary coverts and alula feathers, each broader
+// if fewer -- for a figure with many parts of its own).
 const mixC = (a, b, t) => { const ch = (v, k) => (v >> k) & 255, f = (k) => Math.round(ch(a, k) + (ch(b, k) - ch(a, k)) * t);
   return (f(16) << 16) | (f(8) << 8) | f(0); };
-export function featherWing(s, { k = 1, x = -.2, y = .5, z = .4, color = 0xf2efe6, tip = null, bone = null, warm = 0xf6e2bf, deg = 14, speed = .45, parent = "body", lift = 0, spread = 62, bend = 0 } = {}) {
-  const S = s > 0 ? "L" : "R", E = 1.08 * k, HL = .55 * k, R = .012 * k, zl = .012 * k, col = typeof color === "number" ? color : parseInt(String(color).slice(1), 16);
+export function featherWing(s, { k = 1, x = -.2, y = .5, z = .4, color = 0xf2efe6, tip = null, bone = null, warm = 0xf6e2bf, deg = 14, speed = .45, parent = "body", lift = 0, spread = 62, bend = 0, rows = [10, 9, 7, 5, 2] } = {}) {
+  const S = s > 0 ? "L" : "R", [nS, nG, nM, nP, nA] = rows, E = 1.08 * k, HL = .55 * k, R = .012 * k, zl = .012 * k, col = typeof color === "number" ? color : parseInt(String(color).slice(1), 16);
   const tipC = tip ?? shadeC(col, .8), SPAN = E + HL;
   // (t: how far out along the wing, 0 at the body .. 1 at the tip -- the white is warmer toward the body)
   const tint = (t, f = 1) => shadeC(mixC(col, warm, .4 * (1 - Math.min(1, Math.max(0, t)))), f);
@@ -91,14 +98,14 @@ export function featherWing(s, { k = 1, x = -.2, y = .5, z = .4, color = 0xf2efe
   lay(10, (i, f) => out.push(...feather(`wPrim${i}`, hand, HL * (1 - f) * .96, PA[i], (.9 - .3 * f) * k, (.08 + .06 * f) * k, -zl * .3 * (i % 2),
                                          i < 4 ? tipC : tint(.7 + .3 * (1 - f), .97), { at: .55, lead: .22, round: .1 })));
   // SECONDARIES and the tertials: along the forearm back to the body, broad, their ends rounded
-  lay(10, (i, f) => out.push(...feather(`wSec${i}`, arm, E * (1 - .86 * f), 76 + 18 * f, (.6 - .12 * f) * k, .19 * k, -zl * .3 * (i % 2),
+  lay(nS, (i, f) => out.push(...feather(`wSec${i}`, arm, E * (1 - .86 * f), 76 + 18 * f, (.6 - .12 * f) * k, 1.71 / (nS - 1) * k, -zl * .3 * (i % 2),
                                         tint((E * (1 - .86 * f)) / SPAN, .97), { at: .7, lead: .3, round: .45 })));
   // the GREATER coverts over the secondaries' roots, the MEDIAN over theirs, the marginal mass over those
-  lay(9, (i, f) => { const yc = E * (1 - .86 * f), sp = E * .86 / 8; out.push(covert(`wCovG${i}`, arm, yc, sp * .8, -.04 * k, 84 + 8 * f, .3 * k, zl, tint(yc / SPAN, 1.01))); });
-  lay(7, (i, f) => { const yc = E * (1 - .9 * f), sp = E * .9 / 6; out.push(covert(`wCovM${i}`, arm, yc, sp * .78, .01 * k, 86 + 6 * f, .2 * k, zl * 2, tint(yc / SPAN, 1.03))); });
+  lay(nG, (i, f) => { const yc = E * (1 - .86 * f), sp = E * .86 / (nG - 1); out.push(covert(`wCovG${i}`, arm, yc, sp * .8, -.04 * k, 84 + 8 * f, .3 * k, zl, tint(yc / SPAN, 1.01))); });
+  lay(nM, (i, f) => { const yc = E * (1 - .9 * f), sp = E * .9 / (nM - 1); out.push(covert(`wCovM${i}`, arm, yc, sp * .78, .01 * k, 86 + 6 * f, .2 * k, zl * 2, tint(yc / SPAN, 1.03))); });
   // the primary coverts on the hand, pointing as the primaries under them do; the alula at the wrist, on along the edge
-  lay(5, (i, f) => { const yc = HL * (1 - f) * .82, sp = HL * .82 / 4; out.push(covert(`wCovP${i}`, hand, yc, sp * .8, -.01 * k, 18 + 52 * f, .3 * k, zl, tint((E + yc) / SPAN, 1.01))); });
-  lay(2, (i, f) => out.push(covert(`wAlula${i}`, hand, .05 * k, .025 * k, .02 * k, -10 + 14 * f, (.16 - .03 * f) * k, zl * 1.6, tint(E / SPAN, 1.03))));
+  lay(nP, (i, f) => { const yc = HL * (1 - f) * .82, sp = HL * .82 / (nP - 1); out.push(covert(`wCovP${i}`, hand, yc, sp * .8, -.01 * k, 18 + 52 * f, .3 * k, zl, tint((E + yc) / SPAN, 1.01))); });
+  lay(nA, (i, f) => out.push(covert(`wAlula${i}`, hand, .05 * k, .025 * k, .02 * k, -10 + 14 * f, (.16 - .03 * f) * k, zl * 1.6, tint(E / SPAN, 1.03))));
   return out;
 }
 // A LEATHER WING (a demon's): a bat's, or a dragon's -- the arm in two bones bent at the elbow, the hand at the wrist
@@ -165,7 +172,59 @@ export function leatherWing(s, { k = 1, x = -.2, y = .5, z = .4, bone = 0x2a1418
 // piece (skeleton.js PAT: "scales"), `tone` the bare pieces shaded from the chest out -- the shoulders and chest
 // brightest, forearms, shins and then hands and feet darker -- so the body reads in planes, not one flat colour
 const TONE = { chest: 1.12, neck: .96, belly: 1.0, hips: .9, pelvis: .9, arm: 1.04, fore: .84, hand: .66, leg: .94, shin: .8, foot: .62 };
-export function winged(name, { wing = {}, horns = null, hair = null, call, skinLook = null, ...person }) {
+// A BIRD'S LEGS for a person's: the shin thin and scaled, and from the ankle -- the foot itself gone to a knuckle of it --
+// three toes forward and one behind, flat on the ground, each ending in a hooked claw
+function talonLegs(man, { shin, toe = shin, claw }) {
+  return ["L", "R"].flatMap((tag) => {
+    const sh = man.parts.find((p) => p.id === "shin" + tag), foot = man.parts.find((p) => p.id === "foot" + tag), r = sh.size.r2, h = (foot.size.r + foot.size.r2) / 2 - foot.pivot[1];
+    Object.assign(sh, { color: shin, pat: "scales", size: { ...sh.size, r: sh.size.r * .66, r2: r * .8 } }); delete sh.limb; delete sh.fur;
+    Object.assign(foot, { shape: "sphere", size: { r }, pivot: [0, 0, 0], color: toe }); delete foot.geomRot; delete foot.limb; delete foot.fur;
+    return [[0, 1], [34, .88], [-34, .88], [180, .62]].flatMap(([a, k], i) => {
+      const L = 4.6 * r * k, rt = r * .4, c = Math.cos(a * D2R), s = Math.sin(a * D2R), dy = rt * 1.1 - h, D = Math.hypot(L, dy), t = [c * L / D, dy / D, s * L / D], n = 1.9 * r, w = [c * .8, -.6, s * .8];
+      return [{ id: `toe${i}${tag}`, parent: foot.id, shape: "capsule", size: { r: r * .62, r2: rt, len: D }, pos: [0, 0, 0], rot: hangRot(t), pivot: [0, -D / 2, 0], color: toe, pat: "scales", edge: 0 },
+              { id: `talon${i}${tag}`, parent: foot.id, shape: "cone", size: { r: rt * .95, h: n }, pos: [c * L + w[0] * n * .42, dy + rt * .9 + w[1] * n * .42, s * L + w[2] * n * .42], rot: hangRot(w.map((v) => -v)), color: claw, edge: 0 }];
+    });
+  });
+}
+// A GOAT'S LEGS for a person's: the thigh shaggy, the knee forward, then the long hind foot of a goat -- back to the HOCK and
+// down to a cloven hoof -- drawn on the shin, which is left a bone; a goat's ears over the person's own, a short tail turned up
+function goatLegs(man, { hide, hoof, ear = hide }) {
+  const at = (id) => man.parts.find((p) => p.id === id), hr = man.face?.hr ?? at("head").size.r;
+  const limb = (id, parent, A, B, r, r2, color = hide, more = {}) => { const d = B.map((v, i) => v - A[i]), len = Math.hypot(...d);
+    return { id, parent, shape: "capsule", size: { r, r2, len }, pos: A, rot: hangRot(d.map((v) => v / len)), pivot: [0, -len / 2, 0], color, edge: 0, k: .02, fur: true, ...more }; };
+  const legs = ["L", "R"].flatMap((tag) => {
+    const th = at("leg" + tag), sh = at("shin" + tag), foot = at("foot" + tag), r = sh.size.r, L = sh.size.len, h = (foot.size.r + foot.size.r2) / 2 - foot.pivot[1], H = [-.3 * L, -.5 * L, 0];
+    Object.assign(th, { color: hide, fur: true, size: { ...th.size, r2: r * 1.15 } }); delete th.limb;
+    for (const p of [sh, foot]) { p.bone = true; delete p.limb; }
+    return [limb(`gaskin${tag}`, sh.id, [0, 0, 0], H, r * 1.12, r * .62), limb(`cannon${tag}`, sh.id, H, [0, -L + .02, 0], r * .62, r * .46), limb(`feather${tag}`, sh.id, [-.015, -L + .07, 0], [-.005, -L + .005, 0], r * .5, r * .66),
+            ...[1, -1].map((z) => ({ id: `hoof${z > 0 ? "a" : "b"}${tag}`, parent: foot.id, shape: "capsule", size: { r: r * .34, r2: r * .42, len: h * .55 }, pos: [.006, -h * .05, z * r * .3], rot: [0, 0, 24], pivot: [0, -h * .275, 0], color: hoof, edge: 0 }))];
+  });
+  return [...legs, limb("tail", "pelvis", [-at("hips").size.r * .8, .03, 0], [-at("hips").size.r * .8 - .1, .1, 0], .035, .018),
+          ...[1, -1].map((z) => limb(`goatEar${z > 0 ? "L" : "R"}`, "head", [-.1 * hr, .12 * hr, z * .88 * hr], [-.3 * hr, .2 * hr, z * 1.75 * hr], .2 * hr, .05 * hr, ear, { flat: .5, k: 0 }))];
+}
+// A FISH'S TAIL for a person's legs: from the hips down in scales, reared on its own bend -- down, back along the ground, and up to
+// the flukes -- each link swaying on the one before; a fin at each hip. The figure stands as high as the bend lets it
+function fishTail(man, { color, fin, k = 1, snake = false }) {
+  const at = (id) => man.parts.find((p) => p.id === id), th = at("legL"), R = (Math.abs(th.pos[2]) + th.size.r) * .96, U = th.size.len * k, root = at("pelvis"), hips = at("hips");
+  // (each link: its length, where it points -- degrees from straight down, + forward -- and its girth at the root)
+  const LINKS = snake ? [[.55, 10, 1], [.55, -8, .98], [.55, -42, .95], [.6, -76, .9], [.7, -88.5, .82], [.7, -88.5, .72], [.7, -88.5, .6], [.7, -88.5, .47], [.7, -88.5, .33], [.7, -89, .2]]
+                      : [[.55, 10, 1], [.55, -8, .96], [.55, -42, .84], [.6, -76, .68], [.55, -94, .5], [.5, -112, .33]], out = [], low = [];
+  let y = 0;
+  LINKS.forEach(([l, a, g], i) => { const len = l * U, r2 = R * (LINKS[i + 1]?.[2] ?? (snake ? .05 : .2));
+    y -= Math.cos(a * D2R) * len; low.push(-y + r2);
+    out.push({ id: `fish${i}`, parent: i ? `fish${i - 1}` : root.id, shape: "capsule", size: { r: R * g, r2, len }, pos: i ? [0, -LINKS[i - 1][0] * U, 0] : [0, th.pos[1], 0], rot: [0, 0, a - (i ? LINKS[i - 1][1] : 0)], pivot: [0, -len / 2, 0],
+               color, pat: "scales", edge: 0, k: R * .25, ...(i > 1 ? { anim: { axis: "x", deg: snake ? 9 : 3 + 2 * i, speed: .3, phase: -i * .7 } } : {}) }); });
+  const tip = -LINKS[5][0] * U, tri = (id, parent, a, b, c) => ({ id, parent, shape: "tri", size: { a, b, c, r: .006 }, pos: [0, 0, 0], color: fin, edge: 0 });
+  if (!snake) for (const z of [1, -1]) { const S = z > 0 ? "L" : "R", P = (x, d, w) => [x, tip - d * U, z * w * U];
+    out.push(tri(`fluke0${S}`, "fish5", P(0, -.12, .02), P(0, .5, .86), P(.02, .66, .46)), tri(`fluke1${S}`, "fish5", P(0, -.12, .02), P(.02, .66, .46), P(0, .3, .03)),
+             tri(`hipFin${S}`, "fish0", [0, -.05 * U, z * R * .8], [-.1 * U, -.5 * U, z * R * 1.55], [.06 * U, -.42 * U, z * R * .9])); }
+  Object.assign(hips, { color, pat: "scales" }); delete hips.limb;
+  root.pos = [root.pos[0], Math.max(...low) - th.pos[1], root.pos[2]];
+  man.parts = [...man.parts.filter((p) => !/^(leg|shin|foot)[LR]$/.test(p.id)), ...out]; delete man.gaits;
+  const no = (id) => man.parts.findIndex((p) => p.id === id);
+  if (man.face) man.face = { ...man.face, head: no("head"), gaze: no("nose") };
+}
+export function winged(name, { wing = {}, horns = null, hair = null, call, skinLook = null, talons = null, goat = null, fishtail = null, parts = [], ...person }) {
   const man = makePerson(person), byId = (id) => man.parts.find((p) => p.id === id);
   if (skinLook && person.skin != null) for (const p of man.parts) {
     if (p.color !== person.skin) continue;
@@ -173,7 +232,9 @@ export function winged(name, { wing = {}, horns = null, hair = null, call, skinL
     if (skinLook.tone && t) p.color = shadeC(p.color, t);
     if (skinLook.pat) p.pat = skinLook.pat;
   }
-  const wings = wingsFor(man, wing, person.height ?? 1.78, true);
+  if (person.beast?.smooth) for (const p of man.parts) delete p.fur;
+  if (fishtail) fishTail(man, fishtail);
+  const wings = wing ? wingsFor(man, wing, person.height ?? 1.78, true) : [], claws = [...(talons ? talonLegs(man, talons) : []), ...(goat ? goatLegs(man, goat) : [])];
   const head = byId("head"), extra = [];
   if (horns) for (const s of [1, -1]) {   // (a demon's: two short cones from the brow, curving back)
     // (a cone is centred on its pos: its base on the skull -- a little out, the mesh head is the fuller -- and its
@@ -186,14 +247,18 @@ export function winged(name, { wing = {}, horns = null, hair = null, call, skinL
                  pos: base.map((v, i) => v + d[i] * h / 2), rot: [s * rx, 0, rz], color: horns.color ?? 0x2a1a14, edge: 0 });
   }
   if (hair && man.face) man.face = { ...man.face, hair };   // (an angel's gold)
+  const unit = man.face?.hr ?? head.size.r;
+  extra.push(...parts.map((p) => { const q = scalePart({ parent: "head", edge: 0, ...p }, unit); if (q.k) q.k *= unit; return q; }));
   // (the wings and horns go AFTER the person's parts: its face's part indices stay as they are)
-  return { ...man, name, monster: true, call, parts: [...man.parts, ...wings, ...extra] };
+  return { ...man, name, monster: true, call, parts: [...man.parts, ...wings, ...claws, ...extra] };
 }
 
 // the definition's kind: its person and its wing are its own words (creatures.js keeps them as written)
+const nums = (o) => Array.isArray(o) ? o.map(nums) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, nums(v)])) : num(o);
+const bothSides = ({ mirror, ...p }) => !mirror ? [p] : [{ ...p, id: p.id + "L" }, { ...p, id: p.id + "R", pos: [p.pos[0], p.pos[1], -p.pos[2]], ...(p.rot ? { rot: [-p.rot[0], -p.rot[1], p.rot[2]] } : {}) }];
+const ownHead = (b) => { const q = nums(b); return { tail: [], ...q, head: { r: 1, ...q.head, parts: q.head.parts.flatMap(bothSides).map((p) => ({ parent: "head", ...p })) } }; };
 KINDS.winged = (d) => {
-  const { person = {}, wing = {}, horns = null, hair = null, skinLook = null, call } = d;
-  const w = Object.fromEntries(Object.entries(wing).map(([k, v]) => [k, num(v)]));
-  return winged(d.name, { ...person, ...(person.skin ? { skin: num(person.skin) } : {}), wing: w,
-                          horns: horns && { ...horns, color: num(horns.color) }, hair: hex(hair), skinLook, call });
+  const { person = {}, wing = {}, horns = null, hair = null, skinLook = null, talons = null, goat = null, fishtail = null, parts = [], call } = d;
+  return winged(d.name, { ...person, ...(person.skin ? { skin: num(person.skin) } : {}), ...(person.beast ? { beast: ownHead(person.beast) } : {}), wing: wing && nums(wing),
+                          horns: horns && { ...horns, color: num(horns.color) }, hair: hex(hair), skinLook, talons: talons && nums(talons), goat: goat && nums(goat), fishtail: fishtail && nums(fishtail), parts: nums(parts).flatMap(bothSides), call });
 };

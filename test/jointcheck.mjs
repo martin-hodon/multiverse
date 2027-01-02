@@ -9,7 +9,7 @@ import { load, argWords } from "./nodeenv.mjs";
 const [{ allLooks }, { sculptOf }, { field }] = await Promise.all(["code/js/creatures/species.js", "code/js/creatures/bodyspec.js", "code/js/creatures/sculpt.js"].map(load));
 
 const LEAST = .03;   // (of the animal's length: nearer than that it is a joint at the skin)
-const OPEN = /^(jellyfish|nautilus|orthoceras|swallow)$/;   // (turned about a middle that is hollow by nature, or perched about the ground under the feet)
+const OPEN = /^(jellyfish|nautilus|orthoceras|endoceras|swallow)$/;   // (turned about a middle that is hollow by nature, or perched about the ground under the feet)
 const words = argWords(), seen = new Set();
 let n = 0, bad = 0;
 for (const def of allLooks()) {

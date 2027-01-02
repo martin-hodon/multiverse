@@ -1,0 +1,78 @@
+{
+ "kind":"parts",
+ "facet":false,
+ "flags":{"fly":{"alt":[0.6,3],"speed":[0.1,0.5],"hz":1}},
+ "colors":{"body":"#4a3e3c","back":"#2e2628","pale":"#5c4e4c","fin":"#6e5e5a","tail":"#54464a","tooth":"#f0ece0","gill":"#1a1416","dark":"#120d0e"},
+ "_about":"THE SABERTOOTH FISH, Evermannella (2027-01-01, code/tools/creaturegen/rework/living5/fishes.py): a hand-long hunter of the twilight water between 400 and 1000 m: brown-black and scaleless, the FANGS of the palate curved and so long that they stand out of the closed mouth, and eyes that are TUBES looking straight up, to find the shadow of its prey against the last light. Its stomach stretches over a meal larger than itself.",
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[0.08,0,0],"c":[0.0352,0,0],"b":[-0.0096,0,0],"r1":0.01155,"r2":0.00924},"pos":[0,0,0],"color":"@body"},
+{
+"color":"@body",
+"each":"id parent shape size pos anim",
+"rows":[
+["mid","body","tube",{"a":[0,0,0],"c":[-0.0112,0,0],"b":[-0.0224,0,0],"r1":0.00924,"r2":0.00578},[-0.0096,0,0],{"axis":"y","deg":3,"speed":1,"phase":0}],
+["stock","mid","",{"a":[0,0,0],"c":[-0.0096,0,0],"b":[-0.0192,0,0],"r1":0.00578,"r2":0.00347},[-0.0224,0,0],{"axis":"y","deg":9,"speed":1,"phase":-0.9}],
+["tail","stock","tri",{"a":[0,0,0],"b":[-0.0288,0.01155,0],"c":[-0.0288,-0.01155,0],"r":0.00116},[-0.0192,0,0],{"axis":"y","deg":15,"speed":1,"phase":-1.8}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.00122,"tris":[3600,1200]},
+"shade":{"back":"@back","belly":"@pale","k":0.008,"at":0.0016,"mode":"mix","tol":0.3},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"pat":"mottle",
+"frame":{"o":[0,0,0],"u":[1,0,0],"v":[0,1,0],"r":0.0144},
+"each":"id bone",
+"columns":{
+"c":{"packed":"kz+p)##Q{,X1#&v)#&V&##&/##%'#&&#&:#&*#&(#&(##&&##%%#0","row":3,"per":100000,"back":1},
+"r":{"packed":"[2V+[2Q_%v>h(rh%Y9^1g(U+|'##_(v%##z%K##[%G##f%G##Q%9##M9##^%?##2.##Q%Gz=w%T%ZBY)e&","row":3,"per":100000,"back":1},
+"k":{"packed":"h&l*Y+b%=3/1)+-(/2G","row":1,"per":100000,"back":1,"flat":1}
+},
+"rows":[["trunk0"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+","mid"],["+",""],["+","stock"],["+",""],["+","tail"],["+",""]]
+},
+{
+"mirror":true,
+"each":"id type color pts|4|100000|0 sides k kc op c r",
+"rows":[
+["mouth","horn","@dark","w~+i,##Q(qDp)jFAoNU+g'AjG](n%o&"],
+["gill","tube","@gill","[l(pNuAW&S5xAX-4w&~CG##j,f;a,3",null,0.00016,0.0008,"paint"],
+["fang0","horn","@tooth","[e+i,a9~&w&`98Ip)Z27V&",6],
+["+","","","z|*u0yA~&w&b3>Ip)Z.=V&",6],
+["+","","","kg*n3kG~&w&b-DIp)]*CV&",6],
+["+","","","uT*g6dJ~&w&|)FIp)~'EV&",6],
+["tubeEye","ell","@back",null,null,0.0016,null,null,[0.0664,0.01056,0.00448],[0.00544,0.0048,0.0032]]
+]
+},
+{
+"type":"membrane",
+"r":0.00018,
+"pat":"finrays",
+"each":"id pts|3|100000|0 tris bones skin nrm color frame mirror",
+"rows":[
+["dorsal","az%_[%##j'z2##U+sA##y,}5##o.^*##e0Z,##Z2o:##y,h7##j'_4##t%X,##",[3,4,5,2,3,5,2,5,6,1,2,6,1,6,7,1,7,8,0,1,8,0,8,9],["body"],[0,0,0,0,0,0,0,0,0,0],{"packed":"#&fP#X%","row":3,"per":1000,"back":0},"@fin",{"o":[0.0112,0.01176,0],"u":[0.07403,0.99726,0],"v":[-0.99726,0.07403,0],"r":0.01621}],
+["adipose","yp&yC##o&y)##`)u/##Z*p(##U+c&##o&i*##u%s.##L`)##",[2,3,4,2,4,5,1,2,5,1,5,6,7,0,1,1,6,7],["mid","stock"],[0,0,0,0,0,1,1,0],{"packed":"#&fP#L","row":3,"per":1000,"back":0},"",{"o":[-0.0296,0.00687,0],"u":[-0.14868,0.98889,0],"v":[-0.98889,-0.14868,0],"r":0.00538}],
+["anal","Z2ZR%##`)n1##o.`?##Z2t-##t5s+##o>v.##jG{1##ZBm/##y<a-##Z2a-##j'c-##t%p(##",[2,3,4,1,2,4,1,4,5,8,9,10,1,5,6,7,8,10,0,1,6,11,0,6,11,6,7,7,10,11],["body","mid","stock"],[0,0,0,1,1,1,1,2,2,2,2,2],{"packed":"#&eP#e%","row":3,"per":1000,"back":0},"",{"o":[-0.024,-0.00747,0],"u":[0.81682,-0.57689,0],"v":[-0.57689,-0.81682,0],"r":0.02106}],
+["pectoral","nu'}@rB`)b)a)o.o.n.h7e,c-a@Z*W,{,]'V&j.p0c0[2`,u,}5Q(Y)~,Q&m&",[4,5,6,3,4,6,3,6,7,2,3,7,2,7,8,1,2,8,9,0,1,1,8,9],["body"],[0,0,0,0,0,0,0,0,0,0],{"packed":"zg*RWg%RTn%#X%","row":3,"per":100000,"back":0},"",{"o":[0.03601,-0.00658,0.00717],"u":[-0.83738,-0.36621,0.40581],"v":[-0.54266,0.64615,-0.53666],"r":0.01672},true],
+["pelvic","nNvY%f*h'w*Z'U+t1d*o.U+k'Z27D##d*w&[2]1e*X+p*['",[7,0,1,7,1,2,6,7,2,5,6,2,3,4,5,2,3,5],["body"],[0,0,0,0,0,0,0,0],{"packed":"iX'r_LQVQ&#L","row":3,"per":100000,"back":0},"",{"o":[0.008,-0.01232,0.0016],"u":[-0.68485,-0.6559,0.31744],"v":[-0.72798,0.63502,-0.25844],"r":0.00935},true],
+["caudal","oZ)]5##Z2]+##e@h2##e@g1##e@f0##~3k'##j'`)##V+t5##u5ZB#&ZB##t5ZB##U+t5##k'`)##Q4k'##f@f0##f@g1##f@h2##[2]+##",[17,0,1,16,17,1,16,1,2,15,16,2,4,5,6,4,6,7,3,4,7,3,7,8,2,3,8,15,2,8,14,15,8,11,12,13,10,11,13,10,13,14,9,10,14,8,9,14],["tail"],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"#&fP#[&","row":3,"per":1000,"back":0},"@tail",{"o":[-0.0528,0,0],"u":[-0.88363,0.46819,0],"v":[-0.46819,-0.88363,0],"r":0.03033}]
+]
+}
+],
+"eyes":{
+"at":[0.0672,0.01088,0.00352],
+"from":[0.0656,0.01056,0],
+"r":0.0048,
+"color":"#0a0a08",
+"iris":"#5a9a8a",
+"pupil":"round",
+"lid":"@body",
+"sink":0.35,
+"bone":"body"
+}
+},
+ "name":"sabertooth-fish"
+}

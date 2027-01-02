@@ -1,0 +1,102 @@
+{
+ "kind":"parts",
+ "facet":false,
+ "flags":{"fly":{"alt":[0.4,1.8],"speed":[0.6,1.8],"hz":1.6}},
+ "params":{"kype":false},
+ "colors":{
+"body":"#bcc6ca",
+"flank":"#d2dadb",
+"back":"#36505c",
+"pale":"#f2f4f2",
+"fin":"#56646a",
+"fin2":"#c6ccca",
+"tail":"#4a5a62",
+"gill":"#5a686c",
+"dark":"#0c1012",
+"lip":"#c6ccca"
+},
+ "coats":[
+{
+"each":"name body flank back pale fin fin2 tail params lip",
+"rows":[
+["fresh from the sea"],
+[""],
+["spawning cock","#9a6a4c","#b8492e","#4a4634","#b89a7c","#6a4a3a","#9a6a50","#5a4434",{"kype":true},"#a8704c"],
+["spawning hen","#7c786e","#8a7c6c","#3c403e","#b4aa9a","#565650","#8a8478","#4a4a46"]
+]
+}
+],
+ "_coats":"COATS: a fish fresh from the sea, silver under a steel-blue back; the cock in his spawning dress, copper and red with the hooked jaw (`kype`); the dark hen",
+ "_about":"THE ATLANTIC SALMON, Salmo salar (2027-01-01, code/tools/creaturegen/rework/living5/fish.py): born in the gravel of a river's upper reaches, fattened in the sea off Greenland, and come home after years to the same stream, LEAPING the weirs -- a fish of 90 cm, deep in the middle and slender at the tail's wrist, a small head with the jaw reaching just behind the eye, silver with few black X-shaped spots above the middle line, the salmonids' little adipose fin, a shallow-forked tail. So many once ran the Rhine and the Thames that they were poor men's food; smoked, salted and potted it went everywhere.",
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[0.45,0,0],"c":[0.198,0,0],"b":[-0.054,0,0],"r1":0.081,"r2":0.0648},"pos":[0,0,0],"color":"@body"},
+{
+"color":"@body",
+"each":"id parent shape size pos anim",
+"rows":[
+["mid","body","tube",{"a":[0,0,0],"c":[-0.0675,0,0],"b":[-0.135,0,0],"r1":0.0648,"r2":0.0405},[-0.054,0,0],{"axis":"y","deg":3,"speed":1.6,"phase":0}],
+["stock","mid","",{"a":[0,0,0],"c":[-0.04725,0,0],"b":[-0.0945,0,0],"r1":0.0405,"r2":0.0243},[-0.135,0,0],{"axis":"y","deg":9,"speed":1.6,"phase":-0.9}],
+["tail","stock","tri",{"a":[0,0,0],"b":[-0.1665,0.081,0],"c":[-0.1665,-0.081,0],"r":0.0081},[-0.0945,0,0],{"axis":"y","deg":15,"speed":1.6,"phase":-1.8}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.00504,"tris":[4200,1300]},
+"shade":{"back":"@back","belly":"@pale","k":0.0315,"at":0.0108,"mode":"mix","tol":0.3},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"pat":"trout",
+"frame":{"o":[0,-0.144,0],"u":[1,0,0],"v":[0,1,0],"r":0.09},
+"each":"id bone",
+"columns":{
+"c":{"packed":"QfP~C##`jU%WL#&G#&t%#&7#&u&#&o&#&0#&q%#&2#&U%#&S%#&.#&&#0","row":3,"per":100000,"back":1},
+"r":{"packed":"QHQDQH_o*}r%hLzh)VBmBb|%n3V4##S9Y3##f1Z*##`-n'##`/_(##R4f)##p/i(##V2s*##R4n+##],i,##(l'Rd&b0W&k`(i@z'","row":3,"per":100000,"back":1},
+"k":{"packed":"Z/Y@x(t5{.h+h's&`'j'~'}(p)](9=","row":1,"per":100000,"back":2,"flat":1}
+},
+"rows":[["trunk0"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+","mid"],["+",""],["+",""],["+","stock"],["+",""],["+","tail"]]
+},
+{
+"each":"id type color k c r= pts|4|100000|0 kc mirror op when bone rot",
+"columns":{"r":{"packed":"QV+Qn(Qw'~K~Q'~h%~K~?~+Qk7~W%Qw/~hA~7u{3","row":3,"per":100000,"back":3}},
+"rows":[
+["cheek","ell","@body",0.009,[0.3285,-0.0126,0],0],
+["crown","","@back",0.009,[0.387,0.0126,0],0],
+["jaw","","@lip",0.0072,[0.396,-0.0306,0],0,null,0.0036],
+["mouth","horn","@dark",null,null,null,"Q]Q%~K##Q2~k&~7o_&a&~j'~;UD_&~j'~;s1`-",null,true],
+["gill","tube","@gill",0.0027,null,null,"Qz@Qi)T^'Q2~k&lx'VQ%Q&~;~V(#&QT%cR'^G~%",null,true,"sub"],
+["kype","horn","@lip",null,null,null,"QuM~Y'##QT%Q[&Q<##~+QX%Qm%##~3~'Qm%##~;",null,null,null,"kype"],
+["flank","ell","@flank",0.0009,[0.018,-0.0108,0],0,null,0.027,null,"paint"],
+["adipose","","@back",0.0027,[-0.18,0.05267,0],0,null,null,null,null,null,"mid",[0,0,-20]]
+]
+},
+{
+"type":"membrane",
+"r":0.00099,
+"pat":"finrays",
+"each":"id pts|3|100000|1 tris bones skin nrm color frame mirror",
+"rows":[
+["dorsal","QV+qX,##~j+Xj*##~7in%##}(om%##Q)mm%##~AUS%##RBWS%##TG^.##~FY.##Q8SH##",[2,3,4,2,4,5,1,2,5,1,5,6,1,6,7,0,1,7,9,0,7,7,8,9],["body"],[0,0,0,0,0,0,0,0,0,0],{"packed":"#&fP#X%","row":3,"per":1000,"back":0},"@fin",{"o":[0.018,0.07917,0],"u":[0.39846,0.91719,0],"v":[-0.91719,0.39846,0],"r":0.07623}],
+["anal","~j/yy)##~Z/Sl(##{2s_%##R.Vl%##R.Rl%##{2nF##Q3lF##QBb=##QBb=##Q.f9##",[2,3,4,1,2,4,1,4,5,1,5,6,0,1,6,9,0,6,6,7,8,6,8,9],["mid","stock"],[0,0,0,0,0,0,0,1,1,1],{"packed":"#&eP#X%","row":3,"per":1000,"back":0},"@fin2",{"o":[-0.1575,-0.04978,0],"u":[0.33565,-0.94199,0],"v":[-0.94199,-0.33565,0],"r":0.06368}],
+["pelvic","=|x+rs%U7dy+Up%t78o'hGjAu1lGdAu1lu%x2s6lu%|2s6^=Y2c%",[4,5,6,3,4,6,3,6,7,3,7,0,1,2,3,0,1,3],["body"],[0,0,0,0,0,0,0,0],{"packed":"Rv5^r:ffU&#L","row":3,"per":100000,"back":0},"",{"o":[-0.0225,-0.0989,0.02656],"u":[-0.94425,-0.23187,0.23372],"v":[0.2755,-0.94516,0.17539],"r":0.04177},true],
+["pectoral","jx<`y(h{'S}<Uj(d|'e(Y3ImQ&q2QBiQ&u2UBpU&YR%c>vU&UR%_>VMg+h1XMg+h1wLl;r.",[4,5,6,4,6,7,4,7,8,3,4,8,3,8,9,3,9,0,1,2,3,0,1,3],["body"],[0,0,0,0,0,0,0,0,0,0],{"packed":"s|DuY3nxR&#X%","row":3,"per":100000,"back":0},"@fin",{"o":[0.22505,-0.05177,0.04885],"u":[-0.8535,-0.46823,0.2287],"v":[-0.4003,0.87011,0.28752],"r":0.07392},true],
+["caudal","~j?Q`&##QQ>~`%##~j%QP##Q=R/##}<~.##Qk%~`%##Qk%Ra%##Rd%{e%##~c%Qf%##}8Q8##Q9Q8##~E#&~E#&Q9~7##}8~7##~c%Rf%##Rd%|e%##Qk%Sa%##Qk%Qa%##}<}.##Q=Q/##~j%~O##",[14,15,16,14,16,17,13,14,17,13,17,18,5,6,7,4,5,7,4,7,8,3,4,8,3,8,9,12,13,18,12,18,19,2,3,9,2,9,10,1,2,10,11,12,19,11,19,20,20,21,0,11,20,0,1,10,11,0,1,11],["tail"],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"#&fP#t&","row":3,"per":1000,"back":0},"@tail",{"o":[-0.279,0,0],"u":[-0.83466,0.55076,0],"v":[-0.55076,-0.83466,0],"r":0.19813}]
+]
+}
+],
+"eyes":{
+"at":[0.3762,0.0126,0.02872],
+"from":[0.36,0.0108,0],
+"r":0.01035,
+"color":"#0a0806",
+"iris":"#c0b078",
+"pupil":"round",
+"lid":"@body",
+"sink":0.35,
+"bone":"body"
+}
+},
+ "name":"salmon"
+}

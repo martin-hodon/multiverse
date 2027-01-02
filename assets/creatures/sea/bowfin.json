@@ -1,0 +1,101 @@
+{
+ "kind":"parts",
+ "facet":false,
+ "flags":{"fly":{"alt":[0.4,1.8],"speed":[0.2,0.8],"hz":1}},
+ "colors":{
+"body":"#6e6e40",
+"back":"#44482c",
+"pale":"#d8d0a4",
+"fin":"#56603a",
+"fin2":"#6a9a5a",
+"tail":"#5a5e38",
+"rim":"#e08a2a",
+"gill":"#33341e",
+"dark":"#14140c"
+},
+ "_about":"THE BOWFIN, Amia calva (2027-01-01, code/tools/creaturegen/rework/living5/fishes.py): the last of a family that lived with the dinosaurs, 60 cm, of the weedy backwaters of eastern North America: a thick olive cylinder with a bony head, two little tubes for nostrils, and ONE LONG BACK FIN running half its length, which it ripples to glide forward or back without moving its body. The male has an orange-ringed BLACK EYE-SPOT at the root of the tail, and guards his ball of young; in foul water it breathes air.",
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[0.3,0,0],"c":[0.132,0,0],"b":[-0.036,0,0],"r1":0.0472,"r2":0.03776},"pos":[0,0,0],"color":"@body"},
+{
+"color":"@body",
+"each":"id parent shape size pos anim",
+"rows":[
+["mid","body","tube",{"a":[0,0,0],"c":[-0.042,0,0],"b":[-0.084,0,0],"r1":0.03776,"r2":0.0236},[-0.036,0,0],{"axis":"y","deg":3,"speed":1,"phase":0}],
+["stock","mid","",{"a":[0,0,0],"c":[-0.036,0,0],"b":[-0.072,0,0],"r1":0.0236,"r2":0.01416},[-0.084,0,0],{"axis":"y","deg":9,"speed":1,"phase":-0.9}],
+["tail","stock","tri",{"a":[0,0,0],"b":[-0.108,0.0472,0],"c":[-0.108,-0.0472,0],"r":0.00472},[-0.072,0,0],{"axis":"y","deg":15,"speed":1,"phase":-1.8}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.00408,"tris":[3600,1200]},
+"shade":{"back":"@back","belly":"@pale","k":0.03,"at":0.006,"mode":"mix","tol":0.3},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"pat":"mottle",
+"frame":{"o":[0,0,0],"u":[1,0,0],"v":[0,1,0],"r":0.054},
+"each":"id bone",
+"columns":{
+"c":{"packed":"anA`A##vQETK##%r'##&|%#&r%#&`%##%+##&*#&%#*%&##&&#,:##%5##&K#&p%##","row":3,"per":100000,"back":1},
+"r":{
+"packed":"aY%aAaY%wb)`U&a~%y-tPS>##v:b*##S2X%##b,`%##v(n'##<[)##m&}*##S)u,##|+l/##q.t1##[1}2##z9}8##r9v7kJr9b9et(|b%pG",
+"row":3,
+"per":100000,
+"back":0
+},
+"k":{"packed":"^.t:b5^1|%II==?Q%C7T&6;S)","row":1,"per":100000,"back":1,"flat":1}
+},
+"rows":[["trunk0"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+"],["+","mid"],["+",""],["+",""],["+","stock"],["+",""],["+","tail"],["+",""]]
+},
+{
+"each":"id type pts|4|100000|0 color mirror k kc op",
+"rows":[
+["mouth","horn","QyA~S%##T1`m&o>XY'X&`}&~3v6X&ob&##W&q,","@dark",true],
+["gill","tube","aY5Qk'Y|&Q,~d%~g&jLa%o.~o&j'##QD~|%}H`%","@gill",true,0.0006,0.003,"paint"],
+["nostril-1","horn","QXAQD`Ip.pNa9o.o&p6a9`)~+","@fin"],
+["nostril1","","QXAQDaIp.pNa9p.o&p6a9a)~+",""]
+]
+},
+{
+"type":"membrane",
+"r":0.00066,
+"pat":"finrays",
+"each":"id pts|3|100000|1 tris bones skin nrm color frame mirror",
+"rows":[
+["dorsal","aT.pd(##`i.jl'##~7TI##~K[A##~K[A##~Kz/##~Kt/#&f+#&f+##pR%Y1##pR%Y1##pR%U'##pR%W'##p*w?##",[10,11,12,1,2,3,1,3,4,9,10,12,8,9,12,1,4,5,7,8,12,1,5,6,6,7,12,1,6,12,13,0,1,1,12,13],["body","mid","stock","tail"],[0,0,0,0,0,0,1,1,2,2,2,3,3,3],{"packed":"#&fP#q%","row":3,"per":1000,"back":0},"@fin",{"o":[-0.051,0.03435,0],"u":[0.99772,0.0675,0],"v":[-0.0675,0.99772,0],"r":0.15335}],
+["anal","~U+TS(##Qp*V^'##~7{F##o*~B##o*~B##Q.f>##Q.d>##a1e%##a1e%##a'x;##",[3,4,5,2,3,5,2,5,6,1,2,6,1,6,7,1,7,8,9,0,1,1,8,9],["mid","stock"],[0,0,0,0,0,0,1,1,1,1],{"packed":"#&eP#X%","row":3,"per":1000,"back":0},"",{"o":[-0.102,-0.03765,0],"u":[-0.15812,-0.98742,0],"v":[-0.98742,0.15812,0],"r":0.03794}],
+["pectoral","iX2uv&nx&sl2zd&]b&Y7v5b:~1v2q,~1x2o,mQ%d8^EkQ%d8^E_-Z0{+]-]0}+l9U)o/",[9,0,1,9,1,2,9,2,3,4,5,6,3,4,6,9,3,6,6,7,8,6,8,9],["body"],[0,0,0,0,0,0,0,0,0,0],{"packed":"Sj;l~d%hfl%#X%","row":3,"per":100000,"back":0},"@fin2",{"o":[0.13514,-0.02783,0.03105],"u":[-0.76675,-0.3317,0.5496],"v":[-0.59607,0.6857,-0.41774],"r":0.04711},true],
+["pelvic","}t%rZ(`m%|Z&]v'U^%z7c6]3'z4t1'z4t1tR%f8S5tR%f8S5s>{6o3",[3,4,5,3,5,6,2,3,6,1,2,6,7,0,1,1,6,7],["body"],[0,0,0,0,0,0,0,0],{"packed":"sD_bc%Zlq%#L","row":3,"per":100000,"back":0},"",{"o":[0.012,-0.0432,0.01674],"u":[-0.75331,-0.50645,0.41957],"v":[-0.65763,0.58721,-0.47192],"r":0.03386},true],
+["caudal","`s8^`&##Qk7_u%##`Y%{;##Q8^?##Q8[?##Q8`;##Q8`;##a1p*##a1p*#0a1o*##a1o*##Q8a;##Q8a;##Q8]?##Q8_?##`Y%z;##",[17,0,1,17,1,2,4,5,6,3,4,6,2,3,6,17,2,6,11,12,13,11,13,14,11,14,15,11,15,16,10,11,16,16,17,6,10,16,6,6,7,8,6,8,9,6,9,10],["tail"],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],{"packed":"#&fP#[&","row":3,"per":1000,"back":0},"@tail",{"o":[-0.21,0,0],"u":[-0.98894,0.14834,0],"v":[-0.14834,-0.98894,0],"r":0.09101}]
+]
+},
+{
+"k":0.0006,
+"kc":0.0018,
+"op":"paint",
+"mirror":true,
+"each":"id type color bone c r pts|4|10000|0",
+"rows":[
+["ocellusRim","ell","@rim","tail",[-0.231,0.018,0.0048],[0.018,0.0144,0.018]],
+["ocellus","","@dark","",[-0.231,0.018,0.0048],[0.0108,0.0096,0.018]],
+["cheek","tube","",null,null,null,"au&##a1T%o6S%v(##~;l%T%##"],
+["cheek2","","",null,null,null,"pr&o.a1H~3`%Z'##~;##T%##"]
+]
+}
+],
+"eyes":{
+"at":[0.252,0.0096,0.03034],
+"from":[0.246,0.0084,0],
+"r":0.0057,
+"color":"#0a0a08",
+"iris":"#c88a30",
+"pupil":"round",
+"lid":"@body",
+"sink":0.35,
+"bone":"body"
+}
+},
+ "name":"bowfin"
+}

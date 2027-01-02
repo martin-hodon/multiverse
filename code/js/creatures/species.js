@@ -26,7 +26,7 @@ import "./winged.js";   // (registers the winged people's kind with creatures.js
 import "./dragons.js";  // (...and the dragons', one rule for many: assets/creatures/dragons/*.json)
 import { markSculpt, lookFamily, sculptPart, trimOverlay } from "./bodyspec.js"; // (...and the sculpted creatures': one surface skinned to its bones -- bodies.js draws them;
                                             //  every creature built here is marked for it -- a person or a hybrid is not)
-import { buildCreature, dressed, bareCoat } from "./creatures.js";
+import { buildCreature, dressed, ownKinds, bareCoat } from "./creatures.js";
 import { CATALOGUE, ASSETS } from "../base/catalogue.js";
 import { makePerson } from "../people/people.js";
 import { scalePart, scaleDef } from "../base/geom.js";
@@ -94,6 +94,7 @@ export { batWing, birdWing } from "./mammals.js";   // (the wing lives with the 
 const built = new Map();
 // (by the NAME the definition gives itself, not by its file: a frame is called horse too, and is not a horse)
 const byName = new Map([...ASSETS.besides("architecture/")].filter(([, d]) => d?.name).map(([, d]) => [d.name, d]));
+for (const d of [...byName.values()]) for (const kind of ownKinds(d)) if (!byName.has(kind.name)) byName.set(kind.name, kind);
 // (a creature, not a person: drawn sculpted -- composite.js converts it when it joins a herd. The winged people are people.)
 export const beast = (d, def) => (d?.kind === "winged" ? def : markSculpt(def));   // (assets.html marks what it builds the same way)
 // THE LOOKS OF A SPECIES (bodyspec.js lookFamily): its base, each coat, each variant and its young, made as the world

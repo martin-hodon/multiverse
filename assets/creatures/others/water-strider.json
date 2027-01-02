@@ -1,0 +1,57 @@
+{
+ "name":"water-strider",
+ "_about":"THE WATER STRIDER (2027-01-01, code/tools/creaturegen/rework/living5/meadow.py), Gerris lacustris, the pond skater, 13 mm: it STANDS ON WATER. A body like a dark splinter, silver beneath with hairs that no drop can wet, two big eyes; short fore legs held out to seize a fallen fly, and two pairs of legs longer than itself spread wide -- the middle pair ROW, the hind pair steer -- each foot dimpling the surface it never breaks. On every pond and quiet stream of Europe and Asia from March on, in flocks that scatter when a shadow falls. Coats: dark, brown.",
+ "kind":"parts",
+ "flags":{"print":"none","legLen":0.0039,"mouth":false},
+ "colors":{"body":"#3a3026","silver":"#b8b4a4","head":"#2e261e","wing":"#4a3c2c","leg":"#241e18","eye":"#0c0a0a","stripe":"#a87a48"},
+ "coats":[{"name":"dark"},{"name":"dark"},{"name":"brown","body":"#5a4630","wing":"#6a5438","head":"#4a3a28"}],
+ "parts":[
+{"id":"body","parent":null,"shape":"capsule","size":{"r":0.00078,"len":0.00078},"geomRot":[0,0,90],"pos":[0.00104,0.0026,0.0],"color":"@body"},
+{"id":"head","parent":"body","shape":"sphere","size":{"r":0.000624},"pos":[0.00338,0.000195,0.0],"color":"@body","anim":{"axis":"y","deg":5,"speed":0.3,"phase":0}},
+{
+"both":[
+{"id":"antL","parent":"head","shape":"sphere","size":{"r":0.00013},"bone":true,"pos":[0.00104,0.00013,0.00026],"color":"@body","anim":{"axis":"z","deg":7,"speed":0.8,"phase":0}}
+],
+"but":{"0":{"anim":{"axis":"z","deg":7,"speed":0.8,"phase":1.3}}}
+},
+{
+"both":[
+{"id":"hip0L","parent":"body","shape":"sphere","size":{"r":0.00013},"bone":true,"pos":[0.00247,-0.00026,0.000585],"color":"@body","anim":{"axis":"y","deg":5,"speed":0.9,"phase":0}}
+]
+},
+{
+"both":[
+{"id":"hip1L","parent":"body","shape":"sphere","size":{"r":0.00013},"bone":true,"pos":[-0.00026,-0.00013,0.00078],"color":"@body","anim":{"axis":"y","deg":16,"speed":1.5,"phase":0.4}}
+]
+},
+{
+"both":[
+{"id":"hip2L","parent":"body","shape":"sphere","size":{"r":0.00013},"bone":true,"pos":[-0.0013,-0.00013,0.00078],"color":"@body","anim":{"axis":"y","deg":5,"speed":1.5,"phase":1.2}}
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":6.8e-05,"tris":[8000,2000]},
+"shape":[
+{
+"each":"id type color pts|4|1000000|0 bone k mirror sides c r= kc op bones wet",
+"columns":{"r":{"packed":"zd*z@[R%Zo)y&`5X4v-x1xe't)y1","row":3,"per":1000000,"back":0}},
+"rows":[
+["trunk","sweep","@body",[[0.00429,0.002665,0.0,0.000585,0.95],[0.00286,0.002665,0.0,0.000806,1],[0.00104,0.0026,0.0,0.00091,0.95],[-0.0013,0.002548,0.0,0.000858,0.85],[-0.0039,0.002496,0.0,0.00065,0.75],[-0.00572,0.00247,0.0,0.000364,0.7],[-0.0065,0.00247,0.0,7.8e-05,0.7]],null,0.00013,null,null,null,null,null,null,["body"]],
+["under","ell","@silver",null,null,null,null,null,[0,0.001755,0],0,0.000195,"paint"],
+["head","","@head",null,"head",7.8e-05,null,null,[0.00481,0.00273,0],0],
+["eye","","@eye",null,"",2.6e-05,true,null,[0.004875,0.002925,0.000598],0,8e-06,null,null,0.55],
+["beak","horn","@head","pc)kk&##U,a5`5##_&y@e2##t)","",null,null,8],
+["wings","ell","@wing",null,null,0.000104,null,null,[-0.00104,0.003276,0],0],
+["vein1","tube","@stripe","fS&cb'n(z&Za'n(r0##oT'j/x1##",null,0.0,null,null,null,null,2.6e-05,"paint"],
+["vein-1","","","fS&cb'm(z&Za'n(q0##oT'j/y1##",null,0.0,null,null,null,null,2.6e-05,""],
+["ant","horn","@leg","pc)Qz&k/`(}Er>e79iK4l:9jBm0VE;g%?m%u&","antL",null,true,6],
+["leg0L","","","Qg'Q`&Q>w-kd%`5kI:fLU;t)|%V;eLo,f%a5g6y&|%a5W%W%{(","hip0L",null,true,6],
+["leg1L","","","pFue&pFu+pFfL[a'6V;oF[a'j%V;yu%Vw&W%k/mBu^%j%z@=p{%z'","hip1L",null,true,6],
+["leg2L","","","j/ue&pFZ+tl'pFpT'6jk&ZR%fS&f%Uw&`j%fS&S%t^%w<pFf%yu%=[R%l'","hip2L",null,true,6]
+]
+}
+]
+}
+}

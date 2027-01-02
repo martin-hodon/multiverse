@@ -1,0 +1,194 @@
+{
+ "name":"howler-monkey",
+ "kind":"mammal",
+ "headForm":false,
+ "headTurn":40,
+ "graze":0.3,
+ "shy":4,
+ "print":"paw",
+ "rear":[-0.1242,0.37152,0.0,0.1242,0.093096,0.084456],
+ "front":[0.08694,0.514296,0.0,0.1242,0.105624,0.089424],
+ "neck":[0.16146,0.551556,0.0,0.217296,0.588816,0.0,0.044712,0.042228],
+ "head":[0.2484,0.601344,0.0,0.04968],
+ "muzzle":[0.280692,0.57888,0.0,0.314172,0.567756,0.0,0.023544,0.018576],
+ "nose":[0.321732,0.575208,0.0,0.009936],
+ "eyes":[0.296784,0.612468,0.014904,0.007128],
+ "legs":{
+"front":[0.1242,0.4833,0.068364,0.24702],
+"hind":[-0.14904,0.33426,0.068364,0.167174],
+"radii":[0.02484,0.018576,0.014904],
+"foot":[0.03726,0.014904,0.014904],
+"kneeF":-1,
+"kneeH":1,
+"bend":[1.09,1.16],
+"toe":0.02484
+},
+ "tail":{
+"path":{"packed":"cx8mWKYb+Zb+uz(Q^0mp'vR/mv-QW*vR/##QW*uz(Y[%uz(uz(##","row":2,"per":100000,"back":0},
+"r1":0.013608,
+"r2":0.007452,
+"sway":7,
+"speed":0.4
+},
+ "gaits":{"walk":{"offsets":[4.7124,1.5708,0,3.1416]}},
+ "c":{
+"body":"#70401f",
+"belly":"#7a4a2c",
+"crown":"#5a2e18",
+"limb":"#4a2616",
+"tail":"#64381c",
+"face":"#2e2422",
+"skin":"#3a2c28",
+"nostril":"#140e0c",
+"hand":"#2a1a16",
+"eye":"#5a3418",
+"lid":"#3a2a22",
+"leg":"#3a2c22",
+"foot":"#241c18",
+"beard":"#4a2212"
+},
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.005908,"tris":[8000,2400],"focus":{"head":6,"footFL":3,"footFR":3,"footHL":3,"footHR":3}},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"each":"bone id k pat hair rot kc",
+"columns":{
+"r":{"packed":"Un~&pnz&qhm&Y}X%]~X%bZ,{qg%Y},hV8lWS%vn4cf&d~>dY:n~8c{U%cY:dt;QS7~~;ls:","row":3,"per":1000000,"back":0},
+"c":{"packed":"mdx%Qmy.##QjLmyN##lg_'~`b%##uUZ'lQc0##ZeL~SU%##Zw*drB##QTs,Z[v)##","row":3,"per":1000000,"back":3}
+},
+"rows":[
+["body","chest",0.032292,"agouti",0.6,[0,0,28]],
+["","shoulder",0.027324,"",0.6],
+["","back",0.032292,"",0.6,[0,0,30],0.019872],
+["","loin",0.032292,"",0.6,[0,0,26]],
+["","belly",0.03726,null,null,[0,0,26],0.02484],
+["","rump",0.029808,"agouti",0.6,[0,0,-10]],
+["neck","neck",0.022356,"",0.6]
+]
+},
+{
+"type":"ell",
+"bone":"head",
+"each":"k id color kc hair pat rot mirror op",
+"columns":{
+"c":{"packed":"Qpk)waq1##R`1_rI##be-__p%eRDVm:Vm:dRD_{4`e-Vm:`e-UdOUm:ma>qb/#&bs:##kwER_-##","row":3,"per":1000000,"back":0},
+"r":{"packed":"_~b%Rc_%qe]%]d<`QS%Um:d[/dr6^{4_hZ%`QS%kwE##xf:##lzFqk+rmCfUEaQBi_I~^@Qa5so8n7[g-[h(","row":3,"per":1000000,"back":3}
+},
+"rows":[
+[0.026676,"cranium","@crown",null,0.6,"agouti"],
+[0.015163,"crownTuft","",0.009547,0.6,"",[0,0,18]],
+[0.015163,"cheek","",0.009547,0.6,"",[0,-25,0],true],
+[0.015163,"face","@face",0.007582],
+[0.004352,"eyeRingL","",0.003931,null,null,null,true,"paint"],
+[0.013338,"muzzle","",0.007582],
+[0.003931,"noseP","",0.002948],
+[0.000983,"mouth","@nostril",0.001966,null,null,null,null,"paint"],
+[0.011513,"jaw","@beard",0.007582,0.9]
+]
+},
+{
+"mirror":true,
+"each":"id type bone color k bones thin blend pts|4|1000000|0 pat hair bands bandEdge root|3|1000000|0 edge|3|1000000|1 thick slope face cup inner innerRim fair kc c r rot",
+"rows":[
+["ear","fin","head","@face",null,null,null,null,null,null,null,null,null,"_{X)_SR2~jX%wp)zz9##","U[X)Q|U2~jX%]gY)vpT2{rR%]C|U%]h&p6YC}<j0WC}<%i0WCh0WCs6^*s6g0[*&WC##i0i0[*X*WC&f0g0Y*##s6&f0WCg0t6}<h0h0}<[*g0]h&",0.001544,0.3,[0.7082,0.0,0.706],0.45,"@skin",0.002268,{"r":0.003229,"sink":3}],
+["arm","sweep","legFLu","@body",0.01566,["legFLu","legFLl","footFL"],0,1.15,"Q|n&Q|v.dxe%w_LQs'`mX'Qp&lW+##Y{|&##VQ*QT%TgW%##tk%mv%Ufv%##yk+Zh%lsk%##rx)~S-Sj[%##w0","agouti",0.7,[[0.52,1,"@limb"]],0.019],
+["thigh","","legHLu","",0.019872,["legHLu","legHLl","footHL"],0,1.15,"~oz&vkf+Z}]%xX`%~i4}hm%##vx-##{fq%##rW1##}{S%##kW*l-s{G##ae&l-Zv]%##nW-c2{YV%##xk*Zk6~lE##w0","",0.7,[[0.532,1,"@limb"]],0.021],
+["palm","ell","footFL","@hand",0.005184,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.003132,[0.128844,-0.05076,0.068364],[0.020844,0.009396,0.016092],[0.0,0.0,0.0]]
+]
+},
+{
+"mirror":true,
+"type":"cone",
+"bone":"footFL",
+"color":"@hand",
+"k":0.00162,
+"kc":0.000972,
+"ra":0.003672,
+"rb":0.003456,
+"each":"id",
+"columns":{
+"a":{"packed":"QQR'lmZ%v}Y%#&Z},#&QT-#&Z},","row":3,"per":1000000,"back":0},
+"b":{"packed":"QQk'uk[%ZnW%vz(##Zk.#&Zk.uz(##Zk.","row":3,"per":1000000,"back":0}
+},
+"rows":[["fing0"],["+"],["+"],["+"]]
+},
+{
+"mirror":true,
+"type":"ell",
+"bone":"footHL",
+"rot":[0.0,0.0,0.0],
+"each":"id color k kc c r",
+"rows":[
+["sole","@hand",0.005184,0.003132,[-0.109944,-0.040608,0.059724],[0.033912,0.008856,0.01566]],
+["heel","@limb",0.006156,0.005184,[-0.13338,-0.033912,0.057672],[0.01566,0.01566,0.0135]]
+]
+},
+{
+"type":"cone",
+"bone":"footHL",
+"ra":0.003672,
+"rb":0.003456,
+"k":0.00162,
+"color":"@hand",
+"mirror":true,
+"kc":0.000972,
+"each":"id",
+"columns":{
+"a":{"packed":"Yw{%cSPvbX%#&Ze,#&Qj,#&Qj,u}1mEu_G","row":3,"per":1000000,"back":0},
+"b":{"packed":"Yn`%lQQ%QaY%d`]%mQQ%~uP#,u(lW3m-ljY%","row":3,"per":1000000,"back":1}
+},
+"rows":[["toe0"],["+"],["+"],["+"],["hallux"]]
+},
+{
+"pat":"agouti",
+"each":"id type k color kc bone hair a b ra rb pts|4|1000000|1 bones bands bandEdge end",
+"rows":[
+["tailRoot","cone",0.007452,"@body",0.004968,"tail",0.6,[-0.167616,0.377676,0.0],[-0.206172,0.39636,0.0],0.017388,0.013608],
+["tail","sweep",0.005184,"@tail",0.00108,null,null,null,null,null,null,"~in(Qgq,##Ru4ZXY(u[[,##[{4ZR&u@##]*QW&c2#&d{%u@##^*ma&~;#&mv%~;##%ma&Y7##&vq%Y7##g0d{%l-##f0d{%c2##&vq%l-##%d{%c2##&vq%l-##g0mv%c2##f0Zh%lE##&dc%uX%#&vX%~S%##]*m^%YO#&Zh%YO##^*QT%uX%##%dc%~S%##&d2l^%##]*Z7uX%##^*##cc%##]*Q<l^%##[*v(cc%##&m-uX%##]*m-l^%##^*~S%l^%##]*~S%lE##^*YOuX%##%~S%~S%##Z*~S%~S%##^*YO~S%#&uX%u@##]*uq%u(##[*cc%#&X*~l%u(##Y*~l%m-##&~l%u(##%Yh%u(##e0uq%Q<##h0lv%ZO##%lv%QT%##&c{%QT%#&~l%QT%##i0~V&ZO##j0~l%QT%#&",["tail","tail1","tail2","tail3","tail4","tail5","tail6"],[[0.0,0.8,"@tail"],[0.86,1.0,"@limb"]],0.03,"round"]
+]
+},
+{
+"type":"ell",
+"bone":"head",
+"color":"@beard",
+"pat":"agouti",
+"hair":1.0,
+"each":"id k",
+"columns":{
+"c":{"packed":"VQa*cWl/##QpN~o.##~l=~Y7##~xAQW&##","row":3,"per":1000000,"back":0},
+"r":{"packed":"QTU%QjLQjL~f;co1~i,QZ'Zb'QQ(~Y'Yb'~~'","row":3,"per":1000000,"back":0}
+},
+"rows":[["throatSac",0.01944],["beard0",0.01512],["+",0.01512],["+",0.01512]]
+}
+],
+"eyes":{
+"at":[0.324562,0.620827,0.021341],
+"from":[0.267419,0.619564,0.011232],
+"r":0.009266,
+"iris":"@eye",
+"pupil":"round",
+"lid":"@lid",
+"sink":0.66,
+"socket":1.2
+}
+},
+ "upright":{"deg":52,"fold":0.3},
+ "headScale":1.3,
+ "coats":[
+{
+"each":"name body crown tail limb beard belly scale",
+"rows":[
+["red howler"],
+[""],
+["black howler, male","#1e1a18","#1a1614","#1e1a18","#181412","#141110","#2a2422"],
+["black howler, female","#c8a468","#b89258","#b89258","#a8844e","#c0985c","#d8bc88",0.85],
+["mantled howler","#2a221e","#241c18","#241c18","#201916","#2a211c","#a8743c"]
+]
+}
+],
+ "_coats":"COATS: the red howler of the Amazon and Orinoco, the black howler (the male black, the female straw-coloured), the mantled howler of Central America with its golden flanks",
+ "_about":"THE HOWLER MONKEY, Alouatta (2027-01-01, code/tools/creaturegen/rework/living5/beasts.py), here the red howler, 60 cm and as much again of tail: the loudest beast on land. From the spider monkey's sculpt, THICKSET and heavy-shouldered, a broad black bare face over a deep jaw and a BEARDED, SWOLLEN THROAT in which a hollow bone makes the dawn roar that carries five kilometres through the forest -- heard first it is taken for a jaguar or a storm. The tail is a fifth hand, bare-skinned under its tip. It eats leaves and dozes most of the day. Two howler gods were the scribes of the Maya."
+}

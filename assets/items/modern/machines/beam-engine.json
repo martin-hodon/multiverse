@@ -1,0 +1,1952 @@
+{
+ "kind": "item",
+ "name": "Beam engine",
+ "category": "machine",
+ "era": "1780-1900",
+ "region": "Europe, North America",
+ "_about": "THE STATIONARY BEAM ENGINE, a rotative steam engine of Watt's pattern (the 1780s on), some ten horsepower, 4.3 m high: the lagged cylinder at -x with its steam chests, the piston rod kept upright by the parallel motion's jointed links, the iron beam rocking on its A-frame, the connecting rod down to the sun-and-planet gear that turns the shaft and the heavy flywheel, the centrifugal governor spun off the shaft by a belt and working the throttle, the separate condenser and its air pump in the cold-water cistern. It drove mills, mints, breweries and blast furnaces",
+ "params": {},
+ "materials": {
+  "iron": {
+   "pick": [
+    "paint-green",
+    "gunmetal",
+    "paint-black"
+   ]
+  },
+  "frame": {
+   "pick": [
+    "oak",
+    "paint-green"
+   ]
+  },
+  "steel": "steel",
+  "brass": "brass",
+  "lag": "mahogany",
+  "stone": "sandstone",
+  "wood": "oak",
+  "belt": "leather",
+  "water": "#3c5560"
+ },
+ "parts": [
+  {
+   "id": "bed",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    5.9,
+    0.4,
+    2.1
+   ],
+   "at": [
+    0.25,
+    0.2,
+    -0.25
+   ]
+  },
+  {
+   "id": "bedStep",
+   "type": "box",
+   "material": "stone",
+   "size": [
+    6.1,
+    0.14,
+    2.3
+   ],
+   "at": [
+    0.25,
+    0.07,
+    -0.25
+   ]
+  },
+  {
+   "id": "cylinderFoot",
+   "type": "lathe",
+   "material": "iron",
+   "profile": [
+    [
+     0,
+     0.4
+    ],
+    [
+     0.48,
+     0.4
+    ],
+    [
+     0.48,
+     0.47
+    ],
+    [
+     0.37,
+     0.5
+    ],
+    [
+     0,
+     0.5
+    ]
+   ],
+   "sides": 24,
+   "at": [
+    -1.9,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "cylinder",
+   "type": "lathe",
+   "material": "lag",
+   "profile": [
+    [
+     0.35,
+     0.5
+    ],
+    [
+     0.35,
+     1.98
+    ]
+   ],
+   "sides": 24,
+   "caps": false,
+   "faceted": true,
+   "at": [
+    -1.9,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "lagBands",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0.352,
+     -0.0225
+    ],
+    [
+     0.36,
+     -0.0145
+    ],
+    [
+     0.36,
+     0.0145
+    ],
+    [
+     0.352,
+     0.0225
+    ]
+   ],
+   "sides": 24,
+   "caps": false,
+   "at": [
+    [
+     -1.9,
+     0.72,
+     0
+    ],
+    [
+     -1.9,
+     1.24,
+     0
+    ],
+    [
+     -1.9,
+     1.76,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cylinderCap",
+   "type": "lathe",
+   "material": "iron",
+   "profile": [
+    [
+     0.35,
+     1.96
+    ],
+    [
+     0.43,
+     1.97
+    ],
+    [
+     0.43,
+     2.04
+    ],
+    [
+     0.12,
+     2.07
+    ],
+    [
+     0.11,
+     2.19
+    ],
+    [
+     0.07,
+     2.21
+    ],
+    [
+     0,
+     2.21
+    ]
+   ],
+   "sides": 24,
+   "at": [
+    -1.9,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "capBolts",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.016,
+   "from": [
+    0.39,
+    2.03,
+    0
+   ],
+   "to": [
+    0.39,
+    2.07,
+    0
+   ],
+   "sides": 6,
+   "at": [
+    -1.9,
+    0,
+    0
+   ],
+   "around": {
+    "n": 10,
+    "r": 0
+   }
+  },
+  {
+   "id": "chests",
+   "type": "box",
+   "material": "iron",
+   "size": [
+    0.24,
+    0.3,
+    0.34
+   ],
+   "at": [
+    [
+     -1.47,
+     1.86,
+     0
+    ],
+    [
+     -1.47,
+     0.66,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "steamPipe",
+   "type": "rod",
+   "material": "iron",
+   "r": 0.07,
+   "from": [
+    -1.47,
+    0.8,
+    0
+   ],
+   "to": [
+    -1.47,
+    1.72,
+    0
+   ],
+   "sides": 8
+  },
+  {
+   "id": "steamMain",
+   "type": "sweep",
+   "material": "iron",
+   "path": [
+    [
+     -1.47,
+     1.9,
+     -0.16
+    ],
+    [
+     -1.47,
+     1.9,
+     -0.45
+    ],
+    [
+     -1.5,
+     1.9,
+     -0.75
+    ],
+    [
+     -1.7,
+     1.9,
+     -0.95
+    ],
+    [
+     -2.3,
+     1.9,
+     -1.0
+    ],
+    [
+     -2.66,
+     1.9,
+     -1.0
+    ]
+   ],
+   "sides": 12,
+   "seg": 3,
+   "r": 0.075
+  },
+  {
+   "id": "mainPost",
+   "type": "rod",
+   "material": "iron",
+   "r": 0.05,
+   "from": [
+    -2.5,
+    0.4,
+    -1.0
+   ],
+   "to": [
+    -2.5,
+    1.84,
+    -1.0
+   ],
+   "sides": 10
+  },
+  {
+   "id": "mainFlange",
+   "type": "lathe",
+   "material": "iron",
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.12,
+     0
+    ],
+    [
+     0.12,
+     0.03
+    ],
+    [
+     0,
+     0.03
+    ]
+   ],
+   "sides": 16,
+   "at": [
+    -2.67,
+    1.9,
+    -1.0,
+    0,
+    0,
+    -90
+   ]
+  },
+  {
+   "id": "pistonRod",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.032,
+   "from": [
+    -1.9,
+    2.15,
+    0
+   ],
+   "to": [
+    -1.9,
+    3.47,
+    0
+   ],
+   "sides": 8
+  },
+  {
+   "id": "crosshead",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    0.11,
+    0.1,
+    0.36
+   ],
+   "at": [
+    -1.9,
+    3.47,
+    0
+   ]
+  },
+  {
+   "id": "link0",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.02,
+   "from": [
+    -1.9,
+    3.95,
+    0
+   ],
+   "to": [
+    -1.9,
+    3.47,
+    0
+   ],
+   "sides": 8,
+   "at": [
+    [
+     0,
+     0,
+     0.14
+    ],
+    [
+     0,
+     0,
+     -0.14
+    ]
+   ]
+  },
+  {
+   "id": "link1",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.02,
+   "from": [
+    -0.95,
+    3.95,
+    0
+   ],
+   "to": [
+    -0.95,
+    3.47,
+    0
+   ],
+   "sides": 8,
+   "at": [
+    [
+     0,
+     0,
+     0.14
+    ],
+    [
+     0,
+     0,
+     -0.14
+    ]
+   ]
+  },
+  {
+   "id": "linkBar",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.018,
+   "from": [
+    -1.9,
+    3.47,
+    0
+   ],
+   "to": [
+    -0.95,
+    3.47,
+    0
+   ],
+   "sides": 8,
+   "at": [
+    [
+     0,
+     0,
+     0.14
+    ],
+    [
+     0,
+     0,
+     -0.14
+    ]
+   ]
+  },
+  {
+   "id": "radiusRods",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.016,
+   "from": [
+    -0.95,
+    3.47,
+    0
+   ],
+   "to": [
+    -0.15,
+    3.59,
+    0
+   ],
+   "sides": 8,
+   "at": [
+    [
+     0,
+     0,
+     0.17
+    ],
+    [
+     0,
+     0,
+     -0.17
+    ]
+   ]
+  },
+  {
+   "id": "linkPins",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.028,
+   "from": [
+    0,
+    0,
+    -0.18
+   ],
+   "to": [
+    0,
+    0,
+    0.18
+   ],
+   "sides": 8,
+   "at": [
+    [
+     -1.9,
+     3.95,
+     0
+    ],
+    [
+     -0.95,
+     3.95,
+     0
+    ],
+    [
+     -0.95,
+     3.47,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "beamWeb",
+   "type": "plate",
+   "material": "iron",
+   "outline": [
+    [
+     -2.0,
+     0.125
+    ],
+    [
+     -1.2,
+     0.23
+    ],
+    [
+     0,
+     0.3
+    ],
+    [
+     1.2,
+     0.23
+    ],
+    [
+     2.0,
+     0.125
+    ],
+    [
+     2.09,
+     0.06
+    ],
+    [
+     2.09,
+     -0.06
+    ],
+    [
+     2.0,
+     -0.125
+    ],
+    [
+     1.2,
+     -0.23
+    ],
+    [
+     0,
+     -0.3
+    ],
+    [
+     -1.2,
+     -0.23
+    ],
+    [
+     -2.0,
+     -0.125
+    ],
+    [
+     -2.09,
+     -0.06
+    ],
+    [
+     -2.09,
+     0.06
+    ]
+   ],
+   "thick": 0.07,
+   "at": [
+    0,
+    3.95,
+    0
+   ]
+  },
+  {
+   "id": "beamFlange",
+   "type": "sweep",
+   "material": "iron",
+   "path": [
+    [
+     -2.0,
+     4.075,
+     0
+    ],
+    [
+     -1.2,
+     4.18,
+     0
+    ],
+    [
+     0,
+     4.25,
+     0
+    ],
+    [
+     1.2,
+     4.18,
+     0
+    ],
+    [
+     2.0,
+     4.075,
+     0
+    ],
+    [
+     2.09,
+     4.01,
+     0
+    ],
+    [
+     2.09,
+     3.89,
+     0
+    ],
+    [
+     2.0,
+     3.825,
+     0
+    ],
+    [
+     1.2,
+     3.72,
+     0
+    ],
+    [
+     0,
+     3.65,
+     0
+    ],
+    [
+     -1.2,
+     3.72,
+     0
+    ],
+    [
+     -2.0,
+     3.825,
+     0
+    ],
+    [
+     -2.09,
+     3.89,
+     0
+    ],
+    [
+     -2.09,
+     4.01,
+     0
+    ]
+   ],
+   "up": [
+    0,
+    0,
+    1
+   ],
+   "closed": true,
+   "seg": 2,
+   "section": [
+    0.04,
+    0.17
+   ]
+  },
+  {
+   "id": "beamBoss",
+   "type": "lathe",
+   "material": "iron",
+   "profile": [
+    [
+     0,
+     -0.13
+    ],
+    [
+     0.15,
+     -0.13
+    ],
+    [
+     0.15,
+     0.13
+    ],
+    [
+     0,
+     0.13
+    ]
+   ],
+   "sides": 18,
+   "at": [
+    0,
+    3.95,
+    0,
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "trunnion",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.055,
+   "from": [
+    0,
+    3.95,
+    -0.42
+   ],
+   "to": [
+    0,
+    3.95,
+    0.42
+   ],
+   "sides": 10
+  },
+  {
+   "id": "trunnionBlocks",
+   "type": "box",
+   "material": "brass",
+   "size": [
+    0.24,
+    0.16,
+    0.12
+   ],
+   "at": [
+    0,
+    3.93,
+    0.31
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "leg0",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.17,
+    3.4739,
+    0.15
+   ],
+   "at": [
+    -0.46,
+    2.095,
+    -0.38,
+    -0.8243,
+    3.8749,
+    -12.0187
+   ]
+  },
+  {
+   "id": "leg1",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.17,
+    3.4739,
+    0.15
+   ],
+   "at": [
+    -0.46,
+    2.095,
+    0.38,
+    0.8243,
+    -3.8749,
+    -12.0187
+   ]
+  },
+  {
+   "id": "leg2",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.17,
+    3.4739,
+    0.15
+   ],
+   "at": [
+    0.46,
+    2.095,
+    -0.38,
+    0.8243,
+    3.8749,
+    12.0187
+   ]
+  },
+  {
+   "id": "leg3",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.17,
+    3.4739,
+    0.15
+   ],
+   "at": [
+    0.46,
+    2.095,
+    0.38,
+    -0.8243,
+    -3.8749,
+    12.0187
+   ]
+  },
+  {
+   "id": "frameHead",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.46,
+    0.14,
+    0.24
+   ],
+   "at": [
+    0,
+    3.8,
+    0.28
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "frameTie",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    0.14,
+    0.13,
+    0.36
+   ],
+   "at": [
+    [
+     -0.13,
+     3.53,
+     0
+    ],
+    [
+     0.13,
+     3.53,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "frameRails",
+   "type": "box",
+   "material": "frame",
+   "size": [
+    1.12,
+    0.14,
+    0.09
+   ],
+   "at": [
+    0,
+    1.65,
+    0.406
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "rodPin",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.035,
+   "from": [
+    1.9,
+    3.95,
+    -0.17
+   ],
+   "to": [
+    1.9,
+    3.95,
+    0.17
+   ],
+   "sides": 8
+  },
+  {
+   "id": "connectingRod",
+   "type": "sweep",
+   "material": "iron",
+   "path": [
+    [
+     1.9,
+     3.95,
+     0
+    ],
+    [
+     2.11,
+     2.925,
+     0
+    ],
+    [
+     2.32,
+     2.02,
+     0
+    ]
+   ],
+   "radii": [
+    0.045,
+    0.07,
+    0.05
+   ],
+   "sides": 8,
+   "seg": 3
+  },
+  {
+   "id": "rodFork",
+   "type": "box",
+   "material": "iron",
+   "size": [
+    0.05,
+    0.3,
+    0.03
+   ],
+   "at": [
+    1.92,
+    3.85,
+    0.115,
+    0,
+    0,
+    11
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "rodBridge",
+   "type": "box",
+   "material": "iron",
+   "size": [
+    0.1,
+    0.06,
+    0.26
+   ],
+   "at": [
+    1.945,
+    3.7,
+    0,
+    0,
+    0,
+    11
+   ]
+  },
+  {
+   "id": "sun",
+   "type": "lathe",
+   "material": "iron",
+   "profile": [
+    [
+     0,
+     -0.05
+    ],
+    [
+     0.185,
+     -0.05
+    ],
+    [
+     0.185,
+     0.05
+    ],
+    [
+     0,
+     0.05
+    ]
+   ],
+   "sides": 24,
+   "at": [
+    1.9,
+    1.9,
+    0.0,
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "sunTeeth",
+   "type": "box",
+   "material": "iron",
+   "size": [
+    0.026,
+    0.05,
+    0.098
+   ],
+   "at": [
+    1.9,
+    1.9,
+    0.0
+   ],
+   "around": {
+    "n": 24,
+    "r": 0.197,
+    "plane": "xy",
+    "start": 0
+   }
+  },
+  {
+   "id": "planet",
+   "type": "lathe",
+   "material": "iron",
+   "profile": [
+    [
+     0,
+     -0.05
+    ],
+    [
+     0.185,
+     -0.05
+    ],
+    [
+     0.185,
+     0.05
+    ],
+    [
+     0,
+     0.05
+    ]
+   ],
+   "sides": 24,
+   "at": [
+    2.32,
+    1.9,
+    0.0,
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "planetTeeth",
+   "type": "box",
+   "material": "iron",
+   "size": [
+    0.026,
+    0.05,
+    0.098
+   ],
+   "at": [
+    2.32,
+    1.9,
+    0.0
+   ],
+   "around": {
+    "n": 24,
+    "r": 0.197,
+    "plane": "xy",
+    "start": 7.5
+   }
+  },
+  {
+   "id": "meshLink",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    0.54,
+    0.09,
+    0.03
+   ],
+   "at": [
+    2.11,
+    1.9,
+    0.085
+   ]
+  },
+  {
+   "id": "meshPins",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.04,
+   "from": [
+    0,
+    1.9,
+    -0.06
+   ],
+   "to": [
+    0,
+    1.9,
+    0.13
+   ],
+   "sides": 10,
+   "at": [
+    [
+     1.9,
+     0,
+     0
+    ],
+    [
+     2.32,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "shaft",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.07,
+   "from": [
+    1.9,
+    1.9,
+    -1.25
+   ],
+   "to": [
+    1.9,
+    1.9,
+    0.03
+   ],
+   "sides": 12
+  },
+  {
+   "id": "pedestal0",
+   "type": "plate",
+   "material": "iron",
+   "outline": [
+    [
+     -0.4,
+     0.4
+    ],
+    [
+     0.4,
+     0.4
+    ],
+    [
+     0.14,
+     1.8
+    ],
+    [
+     -0.14,
+     1.8
+    ]
+   ],
+   "thick": 0.16,
+   "at": [
+    1.9,
+    0,
+    -0.25
+   ]
+  },
+  {
+   "id": "bearing0",
+   "type": "box",
+   "material": "brass",
+   "size": [
+    0.24,
+    0.2,
+    0.15
+   ],
+   "at": [
+    1.9,
+    1.9,
+    -0.25
+   ]
+  },
+  {
+   "id": "pedestal1",
+   "type": "plate",
+   "material": "iron",
+   "outline": [
+    [
+     -0.4,
+     0.4
+    ],
+    [
+     0.4,
+     0.4
+    ],
+    [
+     0.14,
+     1.8
+    ],
+    [
+     -0.14,
+     1.8
+    ]
+   ],
+   "thick": 0.16,
+   "at": [
+    1.9,
+    0,
+    -1.12
+   ]
+  },
+  {
+   "id": "bearing1",
+   "type": "box",
+   "material": "brass",
+   "size": [
+    0.24,
+    0.2,
+    0.15
+   ],
+   "at": [
+    1.9,
+    1.9,
+    -1.12
+   ]
+  },
+  {
+   "id": "flyRim",
+   "type": "lathe",
+   "material": "iron",
+   "profile": [
+    [
+     1.27,
+     -0.07
+    ],
+    [
+     1.43,
+     -0.07
+    ],
+    [
+     1.43,
+     0.07
+    ],
+    [
+     1.27,
+     0.07
+    ],
+    [
+     1.27,
+     -0.07
+    ]
+   ],
+   "sides": 48,
+   "caps": false,
+   "at": [
+    1.9,
+    1.9,
+    -0.62,
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "flyHub",
+   "type": "lathe",
+   "material": "iron",
+   "profile": [
+    [
+     0,
+     -0.13
+    ],
+    [
+     0.17,
+     -0.13
+    ],
+    [
+     0.17,
+     0.13
+    ],
+    [
+     0,
+     0.13
+    ]
+   ],
+   "sides": 18,
+   "at": [
+    1.9,
+    1.9,
+    -0.62,
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "flyArms",
+   "type": "box",
+   "material": "iron",
+   "size": [
+    0.1,
+    1.14,
+    0.07
+   ],
+   "at": [
+    1.9,
+    1.9,
+    -0.62
+   ],
+   "around": {
+    "n": 6,
+    "r": 0.72,
+    "plane": "xy",
+    "start": 20
+   }
+  },
+  {
+   "id": "governorDrive",
+   "type": "lathe",
+   "material": "iron",
+   "profile": [
+    [
+     0,
+     -0.04
+    ],
+    [
+     0.16,
+     -0.04
+    ],
+    [
+     0.15,
+     0
+    ],
+    [
+     0.16,
+     0.04
+    ],
+    [
+     0,
+     0.04
+    ]
+   ],
+   "sides": 18,
+   "at": [
+    1.9,
+    1.9,
+    -0.87,
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "governorPulley",
+   "type": "lathe",
+   "material": "iron",
+   "profile": [
+    [
+     0,
+     -0.04
+    ],
+    [
+     0.11,
+     -0.04
+    ],
+    [
+     0.1,
+     0
+    ],
+    [
+     0.11,
+     0.04
+    ],
+    [
+     0,
+     0.04
+    ]
+   ],
+   "sides": 16,
+   "at": [
+    0.3,
+    1.45,
+    -0.87,
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "beltA",
+   "type": "rod",
+   "material": "belt",
+   "r": 0.012,
+   "from": [
+    0.27,
+    1.555,
+    -0.87
+   ],
+   "to": [
+    1.855,
+    2.052,
+    -0.87
+   ],
+   "sides": 8
+  },
+  {
+   "id": "beltB",
+   "type": "rod",
+   "material": "belt",
+   "r": 0.012,
+   "from": [
+    0.33,
+    1.345,
+    -0.87
+   ],
+   "to": [
+    1.945,
+    1.748,
+    -0.87
+   ],
+   "sides": 8
+  },
+  {
+   "id": "governorPost",
+   "type": "lathe",
+   "material": "iron",
+   "profile": [
+    [
+     0,
+     0.4
+    ],
+    [
+     0.13,
+     0.4
+    ],
+    [
+     0.13,
+     0.45
+    ],
+    [
+     0.06,
+     0.5
+    ],
+    [
+     0.045,
+     1.3
+    ],
+    [
+     0.07,
+     1.34
+    ],
+    [
+     0.07,
+     1.5
+    ],
+    [
+     0.03,
+     1.56
+    ],
+    [
+     0,
+     1.56
+    ]
+   ],
+   "sides": 14,
+   "at": [
+    0.3,
+    0,
+    -0.99
+   ]
+  },
+  {
+   "id": "governorAxle",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.02,
+   "from": [
+    0.3,
+    1.45,
+    -0.99
+   ],
+   "to": [
+    0.3,
+    1.45,
+    -0.86
+   ],
+   "sides": 8
+  },
+  {
+   "id": "spindle",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.016,
+   "from": [
+    0.3,
+    1.5,
+    -0.99
+   ],
+   "to": [
+    0.3,
+    2.42,
+    -0.99
+   ],
+   "sides": 8
+  },
+  {
+   "id": "spindleTop",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0.02,
+     0
+    ],
+    [
+     0.04,
+     0.02
+    ],
+    [
+     0.03,
+     0.05
+    ],
+    [
+     0,
+     0.07
+    ]
+   ],
+   "sides": 10,
+   "at": [
+    0.3,
+    2.38,
+    -0.99
+   ]
+  },
+  {
+   "id": "ballArm0",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.011,
+   "from": [
+    0.3,
+    2.38,
+    -0.99
+   ],
+   "to": [
+    0.01,
+    2.05,
+    -0.99
+   ],
+   "sides": 8
+  },
+  {
+   "id": "ball0",
+   "type": "sphere",
+   "material": "brass",
+   "r": 0.075,
+   "at": [
+    0.01,
+    2.05,
+    -0.99
+   ],
+   "sides": 14
+  },
+  {
+   "id": "ballLink0",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.009,
+   "from": [
+    0.13,
+    2.187,
+    -0.99
+   ],
+   "to": [
+    0.28,
+    1.96,
+    -0.99
+   ],
+   "sides": 8
+  },
+  {
+   "id": "ballArm1",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.011,
+   "from": [
+    0.3,
+    2.38,
+    -0.99
+   ],
+   "to": [
+    0.59,
+    2.05,
+    -0.99
+   ],
+   "sides": 8
+  },
+  {
+   "id": "ball1",
+   "type": "sphere",
+   "material": "brass",
+   "r": 0.075,
+   "at": [
+    0.59,
+    2.05,
+    -0.99
+   ],
+   "sides": 14
+  },
+  {
+   "id": "ballLink1",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.009,
+   "from": [
+    0.47,
+    2.187,
+    -0.99
+   ],
+   "to": [
+    0.32,
+    1.96,
+    -0.99
+   ],
+   "sides": 8
+  },
+  {
+   "id": "sleeve",
+   "type": "lathe",
+   "material": "brass",
+   "profile": [
+    [
+     0.018,
+     0
+    ],
+    [
+     0.04,
+     0
+    ],
+    [
+     0.028,
+     0.03
+    ],
+    [
+     0.04,
+     0.06
+    ],
+    [
+     0.018,
+     0.06
+    ]
+   ],
+   "sides": 12,
+   "caps": false,
+   "at": [
+    0.3,
+    1.92,
+    -0.99
+   ]
+  },
+  {
+   "id": "throttleRod",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.01,
+   "from": [
+    0.28,
+    1.95,
+    -0.96
+   ],
+   "to": [
+    -1.52,
+    2.0,
+    -0.72
+   ],
+   "sides": 8
+  },
+  {
+   "id": "throttle",
+   "type": "box",
+   "material": "brass",
+   "size": [
+    0.06,
+    0.14,
+    0.06
+   ],
+   "at": [
+    -1.515,
+    1.965,
+    -0.72
+   ]
+  },
+  {
+   "id": "cisternSides",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.86,
+    0.72,
+    0.05
+   ],
+   "at": [
+    -0.82,
+    0.76,
+    0.33
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "cisternEnds",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.05,
+    0.72,
+    0.61
+   ],
+   "at": [
+    [
+     -1.225,
+     0.76,
+     0
+    ],
+    [
+     -0.415,
+     0.76,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cisternWater",
+   "type": "box",
+   "material": "water",
+   "size": [
+    0.76,
+    0.02,
+    0.61
+   ],
+   "at": [
+    -0.82,
+    1.02,
+    0
+   ]
+  },
+  {
+   "id": "airPump",
+   "type": "lathe",
+   "material": "iron",
+   "profile": [
+    [
+     0.13,
+     0.4
+    ],
+    [
+     0.13,
+     1.22
+    ],
+    [
+     0.17,
+     1.23
+    ],
+    [
+     0.17,
+     1.27
+    ],
+    [
+     0.05,
+     1.3
+    ],
+    [
+     0.045,
+     1.36
+    ],
+    [
+     0,
+     1.36
+    ]
+   ],
+   "sides": 16,
+   "at": [
+    -0.95,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "pumpRod",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.02,
+   "from": [
+    -0.95,
+    1.34,
+    0
+   ],
+   "to": [
+    -0.95,
+    3.47,
+    0
+   ],
+   "sides": 8
+  },
+  {
+   "id": "condenser",
+   "type": "lathe",
+   "material": "iron",
+   "profile": [
+    [
+     0.1,
+     0.4
+    ],
+    [
+     0.1,
+     1.16
+    ],
+    [
+     0.06,
+     1.2
+    ],
+    [
+     0,
+     1.2
+    ]
+   ],
+   "sides": 14,
+   "at": [
+    -0.62,
+    0,
+    0.1
+   ]
+  },
+  {
+   "id": "eduction",
+   "type": "rod",
+   "material": "iron",
+   "r": 0.06,
+   "from": [
+    -1.38,
+    0.66,
+    0.1
+   ],
+   "to": [
+    -0.62,
+    0.66,
+    0.1
+   ],
+   "sides": 8
+  },
+  {
+   "id": "plugRod",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.06,
+    2.66,
+    0.04
+   ],
+   "at": [
+    -1.3,
+    2.58,
+    0.13
+   ]
+  },
+  {
+   "id": "tappets",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    0.09,
+    0.05,
+    0.07
+   ],
+   "at": [
+    [
+     -1.33,
+     1.7,
+     0.13
+    ],
+    [
+     -1.33,
+     1.34,
+     0.13
+    ]
+   ]
+  },
+  {
+   "id": "plugPin",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.02,
+   "from": [
+    -1.3,
+    3.88,
+    0.0
+   ],
+   "to": [
+    -1.3,
+    3.88,
+    0.16
+   ],
+   "sides": 8
+  },
+  {
+   "id": "valveHandle0",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.012,
+   "from": [
+    -1.4,
+    1.76,
+    0.13
+   ],
+   "to": [
+    -1.18,
+    1.81,
+    0.13
+   ],
+   "sides": 8
+  },
+  {
+   "id": "valveHandle1",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.012,
+   "from": [
+    -1.4,
+    1.28,
+    0.13
+   ],
+   "to": [
+    -1.18,
+    1.33,
+    0.13
+   ],
+   "sides": 8
+  },
+  {
+   "id": "handleArbor",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.014,
+   "from": [
+    -1.38,
+    0.78,
+    0.13
+   ],
+   "to": [
+    -1.38,
+    1.75,
+    0.13
+   ],
+   "sides": 8
+  }
+ ]
+}

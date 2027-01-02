@@ -1,0 +1,30 @@
+{
+ "kind": "item",
+ "name": "Weaver bird's nest",
+ "category": "birds",
+ "era": "everywhere",
+ "region": "Africa, South Asia",
+ "_about": "the hanging nest of a weaver bird, as the baya of India and the spectacled weaver of Africa build it (creatures/birds/weaver, the village weaver, makes its entrance shorter): a ball of grass and palm strips 15 cm across, KNOTTED and woven by the cock with his bill alone in a day or so, tied to the tip of a twig he has stripped of its leaves, out of a snake's reach, often over water; the way in from BELOW by a tube beside the chamber, so eggs do not roll out. Green when new, straw-coloured when dry; a tree may hold a hundred. It hangs from the twig at the top (y 0.43), the tube's foot at 0",
+ "params": { "ragged": [0, 1], "tubeY": [0.05, 0.08] },
+ "materials": {
+  "weave": { "pick": [{ "pattern": "fabrics/straw", "palette": "straw", "scale": 0.5 }, { "pattern": "fabrics/straw", "palette": ["#8a9a4a", "#6e7e38", "#a4ae60", "#566428"], "scale": 0.5 }] },
+  "strand": { "pick": ["#c4a866", "#b09858", "#9aa252"] },
+  "twig": "#5e4c3a",
+  "dark": "#1c160e"
+ },
+ "parts": [
+  {"id":"chamber","type":"sphere","material":"weave","r":0.076,"sides":14,"at":[0,0.205,0],"stretch":[1.05,0.95,1]},
+  {"id":"porch","type":"sphere","material":"weave","r":0.05,"sides":12,"at":[0.058,0.19,0],"stretch":[1,1.1,1]},
+  {"id":"tube","type":"lathe","material":"weave","double":true,"caps":false,"smooth":true,"sides":12,"at":[0.066,0,0],"profile":[["0.031 + 0.004 * ragged",0.002],[0.032,"tubeY * 0.5"],[0.037,0.13],[0.042,0.18]]},
+  {"id":"dark","type":"lathe","material":"dark","sides":12,"at":[0.066,0.1,0],"profile":[[0.033,0],[0.033,0.01]]},
+  {"id":"wrap","type":"ring","material":"strand","each":{"n":24},"r":"0.0765 + 0.0012 * rnd(i, 1)","tube":"0.0011 + 0.0006 * rnd(i, 2)","sides":4,"stations":14,"smooth":false,"at":[0,0.205,0,"360 * rnd(i, 3)","10 + 75 * rnd(i, 4)",0],"stretch":[1.05,0.95,1]},
+  {"id":"wrapPorch","type":"ring","material":"strand","each":{"n":16},"r":"0.0505 + 0.001 * rnd(i, 5)","tube":0.0012,"sides":4,"stations":10,"smooth":false,"at":[0.058,0.19,0,"360 * rnd(i, 6)","10 + 50 * rnd(i, 7)",0],"stretch":[1,1.1,1]},
+  {"id":"wrapTube","type":"ring","material":"strand","each":{"n":17},"r":"0.0325 + 0.0085 * i_t * i_t","tube":0.0012,"sides":4,"stations":10,"smooth":false,"at":[0.066,"0.006 + 0.165 * i_t",0,"360 * rnd(i, 8)","-9 + 18 * rnd(i, 9)",0]},
+  {"id":"fringe","type":"rod","material":"strand","each":{"n":9},"from":["0.066 + 0.033 * cos(0.698 * i)",0.014,"0.033 * sin(0.698 * i)"],"to":["0.066 + 0.037 * cos(0.698 * i + 0.3)","-0.002 - 0.016 * rnd(i, 10)","0.037 * sin(0.698 * i + 0.3)"],"r0":0.0012,"r1":0.0004,"sides":4},
+  {"id":"end","type":"rod","material":"strand","each":{"n":14},"from":["0.07 * cos(0.449 * i)","0.18 + 0.06 * rnd(i, 11)","0.066 * sin(0.449 * i)"],"to":["0.088 * cos(0.449 * i + 0.25)","0.165 + 0.07 * rnd(i, 12)","0.088 * sin(0.449 * i + 0.25)"],"r0":0.0011,"r1":0.0004,"sides":4},
+  {"id":"neck","type":"lathe","material":"weave","sides":10,"smooth":true,"profile":[[0.045,0.262],[0.022,0.283],[0.009,0.305],[0.006,0.33]]},
+  {"id":"knot","type":"ring","material":"strand","each":{"n":9},"r":"0.0075 + 0.001 * rnd(i, 13) + 0.012 * (1 - i_t) * (1 - i_t)","tube":0.0014,"sides":4,"stations":8,"smooth":false,"at":[0,"0.285 + 0.05 * i_t",0,"360 * rnd(i, 14)","-14 + 28 * rnd(i, 15)",0]},
+  {"id":"twig","type":"sweep","material":"twig","sides":6,"radii":[0.0062,0.0055,0.0048,0.0036,0.003],"path":[[-0.2,0.43,0.02],[-0.09,0.432,0.005],[-0.02,0.405,0],[0,0.35,0],[0,0.29,0]]},
+  {"id":"stub","type":"rod","material":"twig","each":{"n":3},"from":["-0.17 + 0.055 * i","0.43 - 0.001 * i",0.012],"to":["-0.16 + 0.055 * i","0.446 + 0.004 * i","0.012 + 0.016 * (1 - 2 * (i - 2 * floor(i / 2)))"],"r0":0.0022,"r1":0.0014,"sides":5}
+ ]
+}

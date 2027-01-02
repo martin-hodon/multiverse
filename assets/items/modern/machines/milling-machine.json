@@ -1,0 +1,795 @@
+{
+ "kind": "item",
+ "name": "Milling machine",
+ "category": "modern/machines",
+ "era": "1818-2030",
+ "region": "everywhere",
+ "_about": "a MILLING MACHINE of the turret kind that stands in every toolroom: the heavy column, the knee that climbs its front on a screw, on it saddle and long table, each with its hand wheel; over it the ram and the head whose toothed cutter turns and cuts the work flat, true and to the hundredth. Eli Whitney milled gun parts about 1818; this shape is Bridgeport's of 1938",
+ "params": {},
+ "materials": {
+  "cast": {
+   "pick": [
+    "#7f9a8a",
+    "#8a979e",
+    "#5f7f9a"
+   ]
+  },
+  "steel": "steel",
+  "dark": "gunmetal",
+  "knob": "plastic-black",
+  "work": "aluminium",
+  "brass": "brass",
+  "red": "paint-red"
+ },
+ "parts": [
+  {
+   "id": "foot",
+   "type": "box",
+   "material": "cast",
+   "size": [
+    0.66,
+    0.1,
+    1.1
+   ],
+   "at": [
+    0,
+    0.05,
+    0.05
+   ],
+   "round": 0.02
+  },
+  {
+   "id": "column",
+   "type": "loft",
+   "material": "cast",
+   "stations": [
+    [
+     0.08,
+     0.24,
+     -0.26,
+     0.26
+    ],
+    [
+     0.5,
+     0.2,
+     -0.22,
+     0.22
+    ],
+    [
+     1.3,
+     0.19,
+     -0.2,
+     0.2
+    ]
+   ],
+   "round": 0.03,
+   "at": [
+    0,
+    0,
+    -0.22,
+    -90,
+    0,
+    90
+   ]
+  },
+  {
+   "id": "ways",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    0.24,
+    0.95,
+    0.03
+   ],
+   "at": [
+    0,
+    0.72,
+    0.01
+   ]
+  },
+  {
+   "id": "knee",
+   "type": "box",
+   "material": "cast",
+   "size": [
+    0.3,
+    0.36,
+    0.42
+   ],
+   "at": [
+    0,
+    0.72,
+    0.23
+   ],
+   "round": 0.02
+  },
+  {
+   "id": "kneeScrew",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.03,
+   "from": [
+    0,
+    0.08,
+    0.3
+   ],
+   "to": [
+    0,
+    0.56,
+    0.3
+   ],
+   "sides": 12
+  },
+  {
+   "id": "screwCap",
+   "type": "lathe",
+   "material": "cast",
+   "profile": [
+    [
+     0,
+     0.09
+    ],
+    [
+     0.07,
+     0.09
+    ],
+    [
+     0.06,
+     0.16
+    ],
+    [
+     0,
+     0.17
+    ]
+   ],
+   "sides": 16,
+   "at": [
+    0,
+    0,
+    0.3
+   ]
+  },
+  {
+   "id": "saddle",
+   "type": "box",
+   "material": "cast",
+   "size": [
+    0.36,
+    0.1,
+    0.3
+   ],
+   "at": [
+    0,
+    0.95,
+    0.24
+   ]
+  },
+  {
+   "id": "table",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    1.15,
+    0.09,
+    0.24
+   ],
+   "at": [
+    0,
+    1.045,
+    0.24
+   ]
+  },
+  {
+   "id": "tSlots",
+   "type": "box",
+   "material": "dark",
+   "size": [
+    1.14,
+    0.004,
+    0.014
+   ],
+   "at": [
+    [
+     0,
+     1.0905,
+     0.175
+    ],
+    [
+     0,
+     1.0905,
+     0.24
+    ],
+    [
+     0,
+     1.0905,
+     0.305
+    ]
+   ]
+  },
+  {
+   "id": "vise",
+   "type": "box",
+   "material": "dark",
+   "size": [
+    0.18,
+    0.05,
+    0.16
+   ],
+   "at": [
+    0,
+    1.115,
+    0.24
+   ]
+  },
+  {
+   "id": "viseJaws",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    0.16,
+    0.045,
+    0.03
+   ],
+   "at": [
+    [
+     0,
+     1.16,
+     0.19
+    ],
+    [
+     0,
+     1.16,
+     0.29
+    ]
+   ]
+  },
+  {
+   "id": "work",
+   "type": "box",
+   "material": "work",
+   "size": [
+    0.13,
+    0.055,
+    0.07
+   ],
+   "at": [
+    0,
+    1.168,
+    0.24
+   ]
+  },
+  {
+   "id": "wheel0",
+   "type": "lathe",
+   "material": "steel",
+   "profile": [
+    [
+     0.075,
+     -0.01
+    ],
+    [
+     0.092,
+     -0.01
+    ],
+    [
+     0.092,
+     0.01
+    ],
+    [
+     0.075,
+     0.01
+    ],
+    [
+     0.075,
+     -0.01
+    ]
+   ],
+   "sides": 20,
+   "caps": false,
+   "at": [
+    0.6,
+    1.04,
+    0.24,
+    0,
+    0,
+    -90
+   ]
+  },
+  {
+   "id": "wheelShaft0",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.014,
+   "from": [
+    0.564,
+    1.04,
+    0.24
+   ],
+   "to": [
+    0.612,
+    1.04,
+    0.24
+   ],
+   "sides": 10
+  },
+  {
+   "id": "spokes0",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    0.008,
+    0.17,
+    0.016
+   ],
+   "at": [
+    [
+     0.6,
+     1.04,
+     0.24,
+     0,
+     0,
+     0
+    ],
+    [
+     0.6,
+     1.04,
+     0.24,
+     0,
+     90,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "wheelGrip0",
+   "type": "rod",
+   "material": "knob",
+   "r": 0.011,
+   "from": [
+    0.6,
+    1.12,
+    0.24
+   ],
+   "to": [
+    0.67,
+    1.12,
+    0.24
+   ],
+   "sides": 10
+  },
+  {
+   "id": "wheel1",
+   "type": "lathe",
+   "material": "steel",
+   "profile": [
+    [
+     0.075,
+     -0.01
+    ],
+    [
+     0.092,
+     -0.01
+    ],
+    [
+     0.092,
+     0.01
+    ],
+    [
+     0.075,
+     0.01
+    ],
+    [
+     0.075,
+     -0.01
+    ]
+   ],
+   "sides": 20,
+   "caps": false,
+   "at": [
+    -0.6,
+    1.04,
+    0.24,
+    0,
+    0,
+    -90
+   ]
+  },
+  {
+   "id": "wheelShaft1",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.014,
+   "from": [
+    -0.564,
+    1.04,
+    0.24
+   ],
+   "to": [
+    -0.612,
+    1.04,
+    0.24
+   ],
+   "sides": 10
+  },
+  {
+   "id": "spokes1",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    0.008,
+    0.17,
+    0.016
+   ],
+   "at": [
+    [
+     -0.6,
+     1.04,
+     0.24,
+     0,
+     0,
+     0
+    ],
+    [
+     -0.6,
+     1.04,
+     0.24,
+     0,
+     90,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "wheelGrip1",
+   "type": "rod",
+   "material": "knob",
+   "r": 0.011,
+   "from": [
+    -0.6,
+    1.12,
+    0.24
+   ],
+   "to": [
+    -0.67,
+    1.12,
+    0.24
+   ],
+   "sides": 10
+  },
+  {
+   "id": "wheel2",
+   "type": "lathe",
+   "material": "steel",
+   "profile": [
+    [
+     0.075,
+     -0.01
+    ],
+    [
+     0.092,
+     -0.01
+    ],
+    [
+     0.092,
+     0.01
+    ],
+    [
+     0.075,
+     0.01
+    ],
+    [
+     0.075,
+     -0.01
+    ]
+   ],
+   "sides": 20,
+   "caps": false,
+   "at": [
+    0,
+    0.9,
+    0.48,
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "wheelShaft2",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.014,
+   "from": [
+    0.0,
+    0.9,
+    0.42
+   ],
+   "to": [
+    0.0,
+    0.9,
+    0.495
+   ],
+   "sides": 10
+  },
+  {
+   "id": "spokes2",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    0.016,
+    0.17,
+    0.008
+   ],
+   "at": [
+    [
+     0,
+     0.9,
+     0.48,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0.9,
+     0.48,
+     0,
+     0,
+     90
+    ]
+   ]
+  },
+  {
+   "id": "wheelGrip2",
+   "type": "rod",
+   "material": "knob",
+   "r": 0.011,
+   "from": [
+    0,
+    0.98,
+    0.48
+   ],
+   "to": [
+    0,
+    0.98,
+    0.55
+   ],
+   "sides": 10
+  },
+  {
+   "id": "turret",
+   "type": "lathe",
+   "material": "cast",
+   "profile": [
+    [
+     0,
+     1.28
+    ],
+    [
+     0.2,
+     1.28
+    ],
+    [
+     0.2,
+     1.36
+    ],
+    [
+     0,
+     1.36
+    ]
+   ],
+   "sides": 24,
+   "at": [
+    0,
+    0,
+    -0.22
+   ]
+  },
+  {
+   "id": "ram",
+   "type": "box",
+   "material": "cast",
+   "size": [
+    0.2,
+    0.17,
+    0.95
+   ],
+   "at": [
+    0,
+    1.44,
+    -0.08
+   ],
+   "round": 0.015
+  },
+  {
+   "id": "headMount",
+   "type": "box",
+   "material": "cast",
+   "size": [
+    0.18,
+    0.24,
+    0.1
+   ],
+   "at": [
+    0,
+    1.46,
+    0.42
+   ]
+  },
+  {
+   "id": "head",
+   "type": "lathe",
+   "material": "cast",
+   "profile": [
+    [
+     0,
+     1.34
+    ],
+    [
+     0.06,
+     1.34
+    ],
+    [
+     0.095,
+     1.37
+    ],
+    [
+     0.095,
+     1.68
+    ],
+    [
+     0.12,
+     1.7
+    ],
+    [
+     0.12,
+     1.84
+    ],
+    [
+     0.1,
+     1.86
+    ],
+    [
+     0,
+     1.86
+    ]
+   ],
+   "sides": 24,
+   "at": [
+    0,
+    0,
+    0.55
+   ]
+  },
+  {
+   "id": "motor",
+   "type": "rod",
+   "material": "dark",
+   "r": 0.085,
+   "from": [
+    0,
+    1.86,
+    0.55
+   ],
+   "to": [
+    0,
+    2.1,
+    0.55
+   ],
+   "sides": 18
+  },
+  {
+   "id": "quill",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.04,
+   "from": [
+    0,
+    1.27,
+    0.55
+   ],
+   "to": [
+    0,
+    1.35,
+    0.55
+   ],
+   "sides": 18
+  },
+  {
+   "id": "quillLever",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.008,
+   "from": [
+    0.09,
+    1.45,
+    0.55
+   ],
+   "to": [
+    0.22,
+    1.5,
+    0.62
+   ],
+   "sides": 8
+  },
+  {
+   "id": "quillKnob",
+   "type": "sphere",
+   "material": "knob",
+   "r": 0.018,
+   "at": [
+    0.225,
+    1.502,
+    0.623
+   ],
+   "sides": 10
+  },
+  {
+   "id": "switch",
+   "type": "box",
+   "material": "red",
+   "size": [
+    0.035,
+    0.05,
+    0.02
+   ],
+   "at": [
+    -0.03,
+    1.77,
+    0.668
+   ]
+  },
+  {
+   "id": "dialPlate",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    0.07,
+    0.05,
+    0.006
+   ],
+   "at": [
+    0.0,
+    1.58,
+    0.643
+   ]
+  },
+  {
+   "id": "cutter",
+   "type": "lathe",
+   "material": "dark",
+   "profile": [
+    [
+     0,
+     1.198
+    ],
+    [
+     0.03,
+     1.198
+    ],
+    [
+     0.03,
+     1.225
+    ],
+    [
+     0.012,
+     1.24
+    ],
+    [
+     0.012,
+     1.275
+    ],
+    [
+     0,
+     1.275
+    ]
+   ],
+   "sides": 12,
+   "faceted": true,
+   "at": [
+    0,
+    0,
+    0.55
+   ]
+  }
+ ]
+}

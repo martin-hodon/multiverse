@@ -1,0 +1,863 @@
+{
+ "kind": "item",
+ "name": "Tennis court",
+ "category": "infrastructure",
+ "era": "1880-2030",
+ "region": "everywhere",
+ "_about": "a tennis court, 23.77 x 10.97 m (the singles court 8.23 between its inner lines) in its run-off of 36.57 x 18.29: baselines, service lines 6.40 m from the net, the centre line and marks; the net 1.07 m high at its posts and held down to 0.914 in the middle by the white strap; the umpire's high chair at the net (+z) between the players' benches; `fence` 1 the wire netting behind both baselines. The colours are a hard court's, a clay court's or grass, by the seed",
+ "params": {
+  "fence": 1
+ },
+ "materials": {
+  "line": "#f4f4ee",
+  "post": "#22382c",
+  "fencePost": "#22382c",
+  "steel": "steel",
+  "net": "#1d1f1f",
+  "wood": "ash",
+  "mesh": {
+   "pattern": "materials/paint",
+   "palette": [
+    "#2c4636",
+    "#263d2f"
+   ],
+   "opacity": 0.28,
+   "side": "double"
+  }
+ },
+ "parts": [
+  {
+   "id": "court",
+   "type": "box",
+   "material": "court",
+   "size": [
+    23.77,
+    0.04,
+    10.97
+   ],
+   "at": [
+    0.0,
+    0.02,
+    0.0
+   ]
+  },
+  {
+   "id": "runback",
+   "type": "box",
+   "material": "outer",
+   "size": [
+    6.4,
+    0.04,
+    18.29
+   ],
+   "at": [
+    15.085,
+    0.02,
+    0.0
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "sideRun",
+   "type": "box",
+   "material": "outer",
+   "size": [
+    23.77,
+    0.04,
+    3.66
+   ],
+   "at": [
+    0.0,
+    0.02,
+    7.315
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "baseline",
+   "type": "box",
+   "material": "line",
+   "size": [
+    0.1,
+    0.008,
+    10.97
+   ],
+   "at": [
+    11.835,
+    0.044,
+    0.0
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "sideline",
+   "type": "box",
+   "material": "line",
+   "size": [
+    23.57,
+    0.008,
+    0.05
+   ],
+   "at": [
+    0.0,
+    0.044,
+    5.46
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "singles",
+   "type": "box",
+   "material": "line",
+   "size": [
+    23.57,
+    0.008,
+    0.05
+   ],
+   "at": [
+    0.0,
+    0.044,
+    4.09
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "serviceLine",
+   "type": "box",
+   "material": "line",
+   "size": [
+    0.05,
+    0.008,
+    8.13
+   ],
+   "at": [
+    6.375,
+    0.044,
+    0.0
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "centreLine",
+   "type": "box",
+   "material": "line",
+   "size": [
+    12.7,
+    0.008,
+    0.05
+   ],
+   "at": [
+    0.0,
+    0.044,
+    0.0
+   ]
+  },
+  {
+   "id": "centreMark",
+   "type": "box",
+   "material": "line",
+   "size": [
+    0.1,
+    0.008,
+    0.05
+   ],
+   "at": [
+    11.735,
+    0.044,
+    0.0
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "netPost",
+   "type": "rod",
+   "material": "post",
+   "r": 0.04,
+   "from": [
+    0,
+    0,
+    6.399
+   ],
+   "to": [
+    0,
+    1.09,
+    6.399
+   ],
+   "sides": 12,
+   "mirror": "z"
+  },
+  {
+   "id": "postCap",
+   "type": "sphere",
+   "material": "post",
+   "r": 0.045,
+   "at": [
+    0,
+    1.09,
+    6.399
+   ],
+   "sides": 8,
+   "mirror": "z"
+  },
+  {
+   "id": "winder",
+   "type": "rod",
+   "material": "steel",
+   "r": 0.03,
+   "from": [
+    0.03,
+    0.8,
+    6.399
+   ],
+   "to": [
+    0.12,
+    0.8,
+    6.399
+   ],
+   "sides": 8
+  },
+  {
+   "id": "net1Up",
+   "each": 47,
+   "type": "rod",
+   "material": "net",
+   "r": 0.003,
+   "from": [
+    0.0,
+    0.06,
+    "round((0 + 0.139108696 * i) * 10000) / 10000"
+   ],
+   "to": [
+    0.0,
+    "round((0.864 + 0.003391304 * i) * 10000) / 10000",
+    "round((0 + 0.139108696 * i) * 10000) / 10000"
+   ],
+   "sides": 3
+  },
+  {
+   "id": "net1Across",
+   "each": 7,
+   "type": "rod",
+   "material": "net",
+   "r": 0.003,
+   "from": [
+    0.0,
+    "0.06 + 0.134 * i",
+    0.0
+   ],
+   "to": [
+    0.0,
+    "0.06 + 0.16 * i",
+    6.399
+   ],
+   "sides": 3
+  },
+  {
+   "id": "tape1",
+   "type": "box",
+   "material": "line",
+   "size": [
+    0.03,
+    0.06,
+    6.4009
+   ],
+   "at": [
+    0,
+    0.962,
+    3.1995,
+    0,
+    -1.3965,
+    0
+   ]
+  },
+  {
+   "id": "net-1Up",
+   "each": 47,
+   "type": "rod",
+   "material": "net",
+   "r": 0.003,
+   "from": [
+    0.0,
+    0.06,
+    "round((0 - 0.139108696 * i) * 10000) / 10000"
+   ],
+   "to": [
+    0.0,
+    "round((0.864 + 0.003391304 * i) * 10000) / 10000",
+    "round((0 - 0.139108696 * i) * 10000) / 10000"
+   ],
+   "sides": 3
+  },
+  {
+   "id": "net-1Across",
+   "each": 7,
+   "type": "rod",
+   "material": "net",
+   "r": 0.003,
+   "from": [
+    0.0,
+    "0.06 + 0.134 * i",
+    0.0
+   ],
+   "to": [
+    0.0,
+    "0.06 + 0.16 * i",
+    -6.399
+   ],
+   "sides": 3
+  },
+  {
+   "id": "tape-1",
+   "type": "box",
+   "material": "line",
+   "size": [
+    0.03,
+    0.06,
+    6.4009
+   ],
+   "at": [
+    0,
+    0.962,
+    -3.1995,
+    0,
+    1.3965,
+    0
+   ]
+  },
+  {
+   "id": "strap",
+   "type": "box",
+   "material": "line",
+   "size": [
+    0.035,
+    0.814,
+    0.05
+   ],
+   "at": [
+    0,
+    0.447,
+    0
+   ]
+  },
+  {
+   "id": "chairLeg0",
+   "type": "rod",
+   "material": "post",
+   "r": 0.025,
+   "from": [
+    0.42,
+    0,
+    8.149
+   ],
+   "to": [
+    0.24,
+    1.8,
+    7.919
+   ],
+   "sides": 8
+  },
+  {
+   "id": "chairLeg1",
+   "type": "rod",
+   "material": "post",
+   "r": 0.025,
+   "from": [
+    0.42,
+    0,
+    7.249
+   ],
+   "to": [
+    0.24,
+    1.8,
+    7.479
+   ],
+   "sides": 8
+  },
+  {
+   "id": "chairLeg2",
+   "type": "rod",
+   "material": "post",
+   "r": 0.025,
+   "from": [
+    -0.42,
+    0,
+    8.149
+   ],
+   "to": [
+    -0.24,
+    1.8,
+    7.919
+   ],
+   "sides": 8
+  },
+  {
+   "id": "chairLeg3",
+   "type": "rod",
+   "material": "post",
+   "r": 0.025,
+   "from": [
+    -0.42,
+    0,
+    7.249
+   ],
+   "to": [
+    -0.24,
+    1.8,
+    7.479
+   ],
+   "sides": 8
+  },
+  {
+   "id": "chairSeat",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.55,
+    0.05,
+    0.5
+   ],
+   "at": [
+    0,
+    1.82,
+    7.699
+   ]
+  },
+  {
+   "id": "chairBack",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.5,
+    0.4,
+    0.04
+   ],
+   "at": [
+    0,
+    2.15,
+    7.949
+   ]
+  },
+  {
+   "id": "chairBackPost",
+   "type": "rod",
+   "material": "post",
+   "r": 0.02,
+   "from": [
+    0.2,
+    1.82,
+    7.929
+   ],
+   "to": [
+    0.2,
+    2.35,
+    7.929
+   ],
+   "sides": 6,
+   "mirror": "x"
+  },
+  {
+   "id": "chairTable",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.5,
+    0.03,
+    0.2
+   ],
+   "at": [
+    0,
+    2.12,
+    7.399
+   ]
+  },
+  {
+   "id": "chairTablePost",
+   "type": "rod",
+   "material": "post",
+   "r": 0.02,
+   "from": [
+    0.22,
+    1.82,
+    7.479
+   ],
+   "to": [
+    0.22,
+    2.12,
+    7.399
+   ],
+   "sides": 6,
+   "mirror": "x"
+  },
+  {
+   "id": "chairStep0",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.62,
+    0.03,
+    0.12
+   ],
+   "at": [
+    0,
+    0.45,
+    8.0915
+   ]
+  },
+  {
+   "id": "chairStep1",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.53,
+    0.03,
+    0.12
+   ],
+   "at": [
+    0,
+    0.9,
+    8.034
+   ]
+  },
+  {
+   "id": "chairStep2",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    0.44,
+    0.03,
+    0.12
+   ],
+   "at": [
+    0,
+    1.35,
+    7.9765
+   ]
+  },
+  {
+   "id": "bench1",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    1.5,
+    0.05,
+    0.38
+   ],
+   "at": [
+    2.6,
+    0.45,
+    7.899
+   ]
+  },
+  {
+   "id": "benchLeg1",
+   "type": "box",
+   "material": "post",
+   "size": [
+    0.05,
+    0.43,
+    0.34
+   ],
+   "at": [
+    [
+     2.0,
+     0.215,
+     7.899
+    ],
+    [
+     3.2,
+     0.215,
+     7.899
+    ]
+   ]
+  },
+  {
+   "id": "bench-1",
+   "type": "box",
+   "material": "wood",
+   "size": [
+    1.5,
+    0.05,
+    0.38
+   ],
+   "at": [
+    -2.6,
+    0.45,
+    7.899
+   ]
+  },
+  {
+   "id": "benchLeg-1",
+   "type": "box",
+   "material": "post",
+   "size": [
+    0.05,
+    0.43,
+    0.34
+   ],
+   "at": [
+    [
+     -3.2,
+     0.215,
+     7.899
+    ],
+    [
+     -2.0,
+     0.215,
+     7.899
+    ]
+   ]
+  },
+  {
+   "id": "fence",
+   "type": "box",
+   "material": "mesh",
+   "size": [
+    0.01,
+    2.9,
+    18.29
+   ],
+   "at": [
+    18.285,
+    1.55,
+    0
+   ],
+   "mirror": "x",
+   "when": "fence"
+  },
+  {
+   "id": "fencePost",
+   "type": "rod",
+   "material": "fencePost",
+   "r": 0.03,
+   "from": [
+    18.285,
+    0,
+    0
+   ],
+   "to": [
+    18.285,
+    3.05,
+    0
+   ],
+   "sides": 8,
+   "along": {
+    "n": 7,
+    "from": [
+     0,
+     0,
+     -9.145
+    ],
+    "to": [
+     0,
+     0,
+     9.145
+    ]
+   },
+   "mirror": "x",
+   "when": "fence"
+  },
+  {
+   "id": "fenceRail",
+   "type": "rod",
+   "material": "fencePost",
+   "r": 0.022,
+   "from": [
+    18.285,
+    0,
+    -9.145
+   ],
+   "to": [
+    18.285,
+    0,
+    9.145
+   ],
+   "sides": 6,
+   "at": [
+    [
+     0,
+     3.0,
+     0
+    ],
+    [
+     0,
+     0.1,
+     0
+    ]
+   ],
+   "mirror": "x",
+   "when": "fence"
+  },
+  {
+   "id": "fenceEnd1",
+   "type": "box",
+   "material": "mesh",
+   "size": [
+    5.0,
+    2.9,
+    0.01
+   ],
+   "at": [
+    15.785,
+    1.55,
+    9.145
+   ],
+   "mirror": "x",
+   "when": "fence"
+  },
+  {
+   "id": "fenceEnd-1",
+   "type": "box",
+   "material": "mesh",
+   "size": [
+    5.0,
+    2.9,
+    0.01
+   ],
+   "at": [
+    15.785,
+    1.55,
+    -9.145
+   ],
+   "mirror": "x",
+   "when": "fence"
+  },
+  {
+   "id": "fenceEndRail1",
+   "type": "rod",
+   "material": "fencePost",
+   "r": 0.022,
+   "from": [
+    13.285,
+    0,
+    9.145
+   ],
+   "to": [
+    18.285,
+    0,
+    9.145
+   ],
+   "sides": 6,
+   "at": [
+    [
+     0,
+     3.0,
+     0
+    ],
+    [
+     0,
+     0.1,
+     0
+    ]
+   ],
+   "mirror": "x",
+   "when": "fence"
+  },
+  {
+   "id": "fenceEndRail-1",
+   "type": "rod",
+   "material": "fencePost",
+   "r": 0.022,
+   "from": [
+    13.285,
+    0,
+    -9.145
+   ],
+   "to": [
+    18.285,
+    0,
+    -9.145
+   ],
+   "sides": 6,
+   "at": [
+    [
+     0,
+     3.0,
+     0
+    ],
+    [
+     0,
+     0.1,
+     0
+    ]
+   ],
+   "mirror": "x",
+   "when": "fence"
+  },
+  {
+   "id": "fenceEndPost1",
+   "type": "rod",
+   "material": "fencePost",
+   "r": 0.03,
+   "from": [
+    0,
+    0,
+    9.145
+   ],
+   "to": [
+    0,
+    3.05,
+    9.145
+   ],
+   "sides": 8,
+   "at": [
+    [
+     15.785,
+     0,
+     0
+    ],
+    [
+     13.285,
+     0,
+     0
+    ]
+   ],
+   "mirror": "x",
+   "when": "fence"
+  },
+  {
+   "id": "fenceEndPost-1",
+   "type": "rod",
+   "material": "fencePost",
+   "r": 0.03,
+   "from": [
+    0,
+    0,
+    -9.145
+   ],
+   "to": [
+    0,
+    3.05,
+    -9.145
+   ],
+   "sides": 8,
+   "at": [
+    [
+     15.785,
+     0,
+     0
+    ],
+    [
+     13.285,
+     0,
+     0
+    ]
+   ],
+   "mirror": "x",
+   "when": "fence"
+  }
+ ],
+ "colourways": {
+  "hard": {
+   "court": "#2f5f96",
+   "outer": "#4a7d58"
+  },
+  "clay": {
+   "court": "#b5623a",
+   "outer": "#a95733"
+  },
+  "grass": {
+   "court": "#5c8f45",
+   "outer": "#45793c"
+  }
+ }
+}

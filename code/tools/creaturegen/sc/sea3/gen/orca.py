@@ -152,4 +152,4 @@ lip = "var LP = array<vec2<f32>, %d>(" % len(LIP) + ", ".join(f"vec2<f32>({f(x)}
 EYE = (X(0.118) - 0.36, -0.095 + 0.185, 0.32, 0.092, math.radians(10))
 W = {"AX": ax, "LIP": lip, "BELLY": arr("BP", BELLY, RM), "SADDLE": arr("SP", SADDLE, RM), "FLUKE": arr("FP", FL),
      "N": [len(AX), len(LIP), len(BELLY), len(SADDLE), len(FL)], "EYE": EYE, "XF": X(0.952) - 0.04, "YF": YF, "RM": RM}
-json.dump(W, open("code/js/creatures/orca_wgsl.json", "w"), indent=1)
+json.dump(W, open("temp/orca_wgsl.json", "w"), indent=1)

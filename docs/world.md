@@ -109,6 +109,11 @@ grows a shorter history (the headless checks: a software GPU takes minutes).
   preset's outlet (a stream: to one already drawn, or the edge). (2026-10-23: it followed the lab's discharge
   before, and three of the four cached lands lost their river in a hollow the lab's last fill had left in its bed --
   the lab's water stops there too -- so their worlds fell back to the old ground.)
+- **Settling** eases land TOWARDS the town's height, never past it (2027-01-01, mapgen.js `eased`), and a channel's bed
+  does not go down with it (`sunk`): a town 37 m over its river had a trench that deep under its bridge, and dry pits.
+- **Brooks and the town** (2027-01-01): a town's place costs more where a brook crosses it; a brook that still would
+  cross the town, its farms or the monument is led round them to the river (`LED` m off; `course`'s `closed` cells).
+  Its channel used to be cut through the streets (modern, seed 5: the church in a ditch 16 m deep).
 - **The ground**: the lab's, bicubic onto a 2 m grid with a little detail, then SETTLED -- the land shifted so the
   river stands at the old -2.2 m at the bridge, and eased (a smooth warp ~110 m wide) so the town, its farms, the
   meadow and the monument's stretch stand at 0. Everything built is laid out on 0 and stays there; the land round it

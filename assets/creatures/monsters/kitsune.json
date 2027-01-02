@@ -1,0 +1,159 @@
+{
+ "name":"kitsune",
+ "waist":0.135,
+ "headForm":"canid",
+ "shy":4,
+ "graze":0.45,
+ "kind":"mammal",
+ "headScale":0.55,
+ "headTurn":20,
+ "pupil":"slit",
+ "rear":[-0.1755,0.3915,0.0,0.2295,0.11475,0.108],
+ "front":[0.135,0.405,0.0,0.216,0.1215,0.11475],
+ "neck":[0.297,0.4725,0.0,0.459,0.6075,0.0,0.10125,0.0891],
+ "head":[0.54,0.6075,0.0,0.1215],
+ "muzzle":[0.675,0.5535,0.0,0.1485,0.06075,0.06075],
+ "nose":[0.81,0.54675,0.0,0.0216],
+ "ears":[0.4995,0.702,0.06075,0.486,0.864,0.081,0.04725,0.0108],
+ "eyes":[0.621,0.648,0.0675,0.0216],
+ "legs":{"front":[0.216,0.34425,0.081,0.162],"hind":[-0.216,0.34425,0.08775,0.1755],"radii":[0.054,0.0378,0.027],"foot":[0.0513,0.0297,0.0405]},
+ "tail":{"path":{"packed":"~o>QQNQa1~~GQp&Qa+Qa)Qp&QQ(##","row":2,"per":100000,"back":1},"r1":0.054,"r2":0.0405,"sway":12,"speed":0.5},
+ "c":{
+"body":"#eeeae0",
+"muzzle":"#f2eee6",
+"ear":"#e8e0d0",
+"leg":"#e8e2d6",
+"eye":"#d89a20",
+"saddle":"#e6e0d2",
+"belly":"#f6f3ec",
+"chestc":"#f8f5ee",
+"throat":"#f8f5ee",
+"mask":"#f2eee6",
+"head":"#f2eee6",
+"muzzleC":"#ece6da",
+"lip":"#f8f5ee",
+"nose":"#2a1a18",
+"earIn":"#e8b8a0",
+"foot":"#dcd4c6",
+"tail":"#eeeae0",
+"lid":"#8a1e18",
+"tip":"#d8a040",
+"rouge":"#c0281e"
+},
+ "print":"paw",
+ "sculpt":{
+"keep":[],
+"mesh":{"tris":[13000,3400],"focus":{"head":2.5}},
+"shape":[
+{
+"type":"ell",
+"pat":"agouti",
+"each":"id k color rot kc mirror",
+"columns":{
+"c":{"packed":"QaY'QTu,##QQL~S[%##QQBQQ|&##~ob,~YR.##~~7~r9##~`}(~{q%##QpW.QQ_'##Qd}'Qv.Q|_%","row":3,"per":1000000,"back":3},
+"r":{"packed":"QmW'Qdl&QgX&~iq%~cg%~{Z%QQ8~~-Qg+QTa&Q^BQgI~Sz%~YQ%~cN~`}&~~O~YMQdx(~S%Qm'~Va)Q|Z%~cD","row":3,"per":1000000,"back":5}
+},
+"rows":[
+["chest",0.0405,"@body"],
+["brisket",0.030375,"@chestc"],
+["withers",0.030375,"@body"],
+["loin",0.0405,""],
+["belly",0.030375,"@belly"],
+["rump",0.035505,"@body",[0,0,-8]],
+["saddle",0.01512,"@saddle",null,0.02538],
+["scapula",0.02538,"@body",[0,0,25],null,true]
+]
+},
+{
+"each":"id type color bone pat mirror c= r= a= b= ra rb kc rot pts|4|1000000|0 wet",
+"columns":{
+"k":{"packed":"QQ8~S)~f+##Qm5~V.~{(~{&QQ@~~-#&~V.QT-~~'QQ,~c6Qd*##~c>Q^,~;","row":1,"per":1000000,"back":19,"flat":1},
+"c":{
+"packed":"Qsn)Qj0Qaj%~i`.QQz*~i<QvH~S{*~V&QT_0Q^]/~oNQWPQg%##QQc%QvW&##QW0~lEQdJ~cL~c.QQ(Qvq%QQe%~u4QsY%~i}%~f/QsW%QZ7~V2",
+"row":3,
+"per":1000000,
+"back":0
+},
+"r":{"packed":"QT=Qj0Zk4Q|FQQk%{z5~~b%~lx%vvGQT?~{6maF~MQ|Pb|%~iL~SEhiNQs5Qs/~c(~cF~l'~r1Q^&~u@Qd2QWN~c.QH~V4QQLQa/","row":3,"per":1000000,"back":2},
+"a":{"packed":"Qao(QZR(Qaj%Qa;~Sm&##~{k-Qyu(~o>~lI~on&##QpZ3Qyv-~oN~ik)~Yf'##QTs*Qma&##Q^<Qds%##QW0~YG##~cL~YG##","row":3,"per":1000000,"back":0},
+"b":{"packed":"QpX)QWe%Qaj%QQ0~fC##~ip.QZ{&~o>Q|T%~cv&##QZk,QjV-~oN~]x(~VD##Qd_)~xQ%##QyS-Q^l(##~`'~~3##~Y+~c:##","row":3,"per":1000000,"back":0}
+},
+"rows":[
+["arm","tube","@body","legFLu","agouti",true,null,null,null,null,null,null,null,null,"QvV)Q|`,Qaj%lbR%~{2~x`%##ft)~i,~cv&##gT-"],
+["forearm","cone","@leg","legFLl","",true,null,null,0,0,0.029684,0.016146,0.02538],
+["pastern","","@foot","footFL",null,true,null,null,0,0,0.016146,0.017885],
+["paw","ell","","",null,true,0,0],
+["thigh","","@body","legHLu","agouti",true,0,0,null,null,null,null,null,[0,0,18]],
+["gaskin","cone","@leg","","",true,null,null,0,0,0.024343,0.019375,0.02538],
+["hock","","@foot","legHLl",null,true,null,null,0,0,0.017512,0.015649],
+["hpaw","ell","","footHL",null,true,0,0],
+["neck","","@body","neck","agouti",null,0,0,null,null,null,null,null,[0,0,33.1684]],
+["crest","cone","","","",null,null,null,0,0,0.04698,0.06075],
+["back","","",null,"",null,null,null,0,0,0.06075,0.06885],
+["throat","ell","@throat","neck","",null,0,0,null,null,null,null,0.017685,[0,0,33.1684]],
+["bib","cone","","","",null,null,null,0,0,0.02916,0.037935,0.004995],
+["cranium","ell","@head","head","",null,0,0],
+["cheek","","@mask","","",true,0,0],
+["ruffC","","","","",true,0,0,null,null,null,null,0.0243,[-12,0,12]],
+["brow","","","","",true,0,0,null,null,null,null,0.00486],
+["bridge","cone","@head","","",null,null,null,0,0,0.02673,0.012285],
+["muzzle","","@muzzleC","",null,null,null,null,0,0,0.03807,0.0162],
+["lip","ell","@lip","",null,true,0,0,null,null,null,null,0.00486],
+["jaw","cone","","",null,null,null,null,0,0,0.0243,0.01107],
+["nose","ell","@nose","",null,null,0,0,null,null,null,null,0.00162,null,null,0.55]
+]
+},
+{"id":"whiskers","type":"whiskers","bone":"head","at":[0.596282,0.57533,0.022316],"dir":[-0.2,-0.05,1],"rows":3,"per":4,"gap":[0.007425,0.00567],"fan":[14,-16],"sweep":[-8,30],"len":[0.0567,0.0918],"rowLen":[1,0.75],"droop":0.1,"curl":0.04,"r":0.000608,"color":"#1a1614","seed":7,"normal":[0.115,-0.252,0.961]},
+{
+"each":"id type color bone root|3|1000000|0 edge|3|1000000|1 corners thick slope face cup inner innerRim mirror pat fair bones pts|4|1000000|1 k hair bands",
+"rows":[
+["ear","fin","@ear","earL","Q|f.VZw1QQR%QZ5ul;~{0","Qdb.irr1Q^X%~re.Rw}0~V8QZ'Sr7~lEQ*SS%~5Q6V8~5##V8~/Q0f1~5Q*s*~/Q0o*~;Q<##~`%Q^&jS9~V&~;V8Qa%~/f1Q6~)d1Q6##V8Q*~)Z8Q6~)jE#&QS%Q6Q<}f+Qa-",[9],0.004767,0.3,[0.9066,0.0593,0.4178],0.55,"@earIn",0.00459,true,"agouti",{"r":0.012057,"sink":3}],
+["tail0","sweep","@tail",null,null,null,null,null,null,null,null,null,null,null,null,null,["tail","tail1","tail2"],"~`T*QQa-~~3Qa9xxq)odi-z}2Su2fU+ln%wa1hl&R_%|g)We&i'Qm&ry'Rz(a=gNVT*~t%Vb&a]%u_*|a&q^&g3`q)XAiT'mEvx*Xd%f~'qj%o_(T{&wZ'h}'u'of+_r&mb'dPZa*wt&_k&uX%tv(ke%ev%RMXd's|&uy(c^,aY-_p'",0.0162,0.8,[[0.72,1,"@tip"]]]
+]
+},
+{
+"type":"sweep",
+"bones":["tail","tail1","tail2"],
+"k":0.0162,
+"color":"@tail",
+"hair":0.8,
+"bands":[[0.72,1,"@tip"]],
+"each":"id pts|4|1000000|1",
+"rows":[
+["tail1","~`T*QQa-~~/Qa9UUi)YT_-Qm2Su2tg.|t&US/hl&|ErW*tGi'o|&lc)vU'a=g*rh*w*Vb&V<o{*d=q^&Xn%na)Tr%iT'ie&p[*ek&f~'^T'S]'s['wZ'Wq)Xb&w~)_r&wQ)~U%S_)wt&de'kr&rm'ke%rt&R.a{&s|&ba)uT/cn)_p'"],
+["+","~`T*QQa-~~+Qa9hsb)VwY-V~.Su2j{0Zk(dt+hl&d3ga*^-i'SY'e|)|z%a=r8Tm*h0Vb&4VU+,q^&{k&~V)mj%iT'kp'ez)kZ&f~'hY(lt&Zi&wZ'}{*Za'gX(_r&cZ*c}%yr'wt&`S(p`'ke&ke%}f'SCqT&s|&en)gU0^c'_p'"],
+["+","~`T*QQa-~~'Qa9rda)x`},uV)Su2mz0Yv,Ql'hl&nc%o_*c5i'ew%Ry*y:a=ga&t^*_AVb&Z~%V{*r<q^&c](^W(TY%iT'gp)Ti(xk%f~'ab)}^%~g%wZ'[p*nl)Zx%_r&u]*cQ(Ys%wt&Yi'fm(yOke%bm'ww%~Ps|&`v&gq1TG_p'"],
+["+","~`T*QQa-##Qa9Xsa)U[y,##Su2Wi0se.##hl&[Y&RZ*##i'uV%WX+##a=TY'VT*##Vb&ey&qs*##q^&U|(ap'##iT']g*py'##f~'st)sA##wZ'wa*Vf*##_r&nU*|u(##wt&UX'gT)##ke%nk'U_&##s|&gb%~X2##_p'"],
+["+","~`T*QQa-QQ(Qa9rda)x`},vV)Su2mz0Yv,Rl'hl&nc%o_*b5i'ew%Ry*z:a=ga&t^*^AVb&Z~%V{*q<q^&c](^W(SY%iT'gp)Ti(wk%f~'ab)}^%}g%wZ'[p*nl)Yx%_r&u]*cQ(Xs%wt&Yi'fm(xOke%bm'ww%}Ps|&`v&gq1SG_p'"],
+["+","~`T*QQa-QQ,Qa9hsb)VwY-W~.Su2j{0Zk(et+hl&d3ga*_-i'SY'e|)}z%a=r8Tm*g0Vb&4VU++q^&{k&~V)lj%iT'kp'ez)jZ&f~'hY(lt&Yi&wZ'}{*Za'fX(_r&cZ*c}%xr'wt&`S(p`'je&ke%}f'SCpT&s|&en)gU0]c'_p'"],
+["+","~`T*QQa-QQ0Qa9UUi)YT_-Rm2Su2tg.|t&VS/hl&|ErW*uGi'o|&lc)wU'a=g*rh*x*Vb&V<o{*e=q^&Xn%na)Sr%iT'ie&p[*dk&f~'^T'S]'r['wZ'Wq)Xb&v~)_r&wQ)~U%R_)wt&de'kr&qm'ke%rt&R.`{&s|&ba)uT/bn)_p'"],
+["+","~`T*QQa-QQ4Qa9xxq)odi-{}2Su2fU+ln%xa1hl&R_%|g)Xe&i'Qm&ry'Sz(a=gNVT*Qu%Vb&a]%u_*}a&q^&g3`q)WAiT'mEvx*Wd%f~'qj%o_(S{&wZ'h}'u'nf+_r&mb'dPYa*wt&_k&uX%sv(ke%ev%RMWd's|&uy(c^,`Y-_p'"]
+]
+},
+{
+"op":"paint",
+"bone":"head",
+"kc":0.0027,
+"color":"@rouge",
+"mirror":true,
+"each":"id type pts|4|100000|0 c r rot",
+"rows":[["browMark","tube","Z[[%QZd%QQ(Q<~{&Qa%Q0~)"],["eyeMark","ell",null,[0.56187,0.621,0.0324],[0.0243,0.0081,0.0162],[0,0,-28]]]
+}
+],
+"eyes":{"at":[0.55107,0.6237,0.0324],"from":[0.495315,0.61236,0.0],"r":0.010125,"iris":"@eye","pupil":"slit","lid":"@lid","sink":0.5,"socket":1.1}
+},
+ "monster":true,
+ "coats":[
+{
+"each":"name body saddle head mask muzzleC ear leg foot tail tip belly chestc throat lip",
+"rows":[
+["white (of Inari)"],
+[""],
+["golden red","#c8642a","#b05222","#cc6c30","#d07a40","#d08048","#3a2018","#3a2218","#2a1812","#c8642a","#f4eee2"],
+["black","#2a2628","#1e1b1e","#302b2e","#383236","#3a3438","#1a1718","#1e1b1e","#141214","#2a2628","#d8d0c8","#4a4246","#4a4246","#4a4246","#5a5054"]
+]
+}
+],
+ "_coats":"COATS: white, the messengers of Inari; golden red; black",
+ "_about":"THE KITSUNE, the fox of Japanese tales with its NINE TAILS (2027-01-01, code/tools/creaturegen/rework/living5/myth.py): a fox grows a new tail for every hundred years of wisdom, and with the ninth turns white or gold and hears and sees all that happens in the world; from the red fox's sculpt at 1.35 -- slender, big-eared, rouge about the eyes as the stone ones at the shrines of INARI wear it, its tails a fan of plumes. It takes the shape of a beautiful woman, marries, and runs when a dog barks; Tamamo-no-Mae bewitched an emperor so. China had the nine-tailed fox first (huli jing, in Han tombs beside the Queen Mother of the West), Korea has the gumiho."
+}

@@ -4,12 +4,18 @@
  "category": "tool",
  "era": "any",
  "region": "everywhere",
- "_about": "a kitchen knife, the handle up +y and its edge toward +x: a chef's knife with a broad blade curving to the tip, a bolster and a riveted black handle (style chef), or an old one with a narrow iron blade, wooden scales and brass rivets (old)",
+ "_about": "a kitchen knife, the handle up +y and its edge toward +x: a chef's knife with a broad blade curving to the tip, a bolster and a riveted black handle (style chef), or an old one with a narrow iron blade, wooden scales and brass rivets (old); the household knives of Japan, the santoku for all three things with its dropped back, the long gyuto for meat, the square nakiri for greens, the thick-backed deba that splits a fish; the long saw-toothed bread knife and the thin limber fillet knife",
  "params": {
   "style": {
    "pick": [
     "chef",
-    "old"
+    "old",
+    "santoku",
+    "gyuto",
+    "nakiri",
+    "deba",
+    "bread",
+    "fillet"
    ]
   }
  },
@@ -31,6 +37,13 @@
     "horn"
    ]
   },
+  "pale": {
+   "pick": [
+    "birch",
+    "pine"
+   ]
+  },
+  "ferrule": "horn",
   "rivet": "brass"
  },
  "parts": [
@@ -74,6 +87,364 @@
    }
   },
   {
+   "id": "santoku",
+   "type": "plate",
+   "material": "steel",
+   "outline": [
+    [
+     0,
+     0.115
+    ],
+    [
+     0.046,
+     0.115
+    ],
+    [
+     0.047,
+     0.2
+    ],
+    [
+     0.043,
+     0.25
+    ],
+    [
+     0.03,
+     0.276
+    ],
+    [
+     0.012,
+     0.292
+    ],
+    [
+     0,
+     0.285
+    ]
+   ],
+   "thick": 0.002,
+   "when": {
+    "style": "santoku"
+   }
+  },
+  {
+   "id": "gyuto",
+   "type": "plate",
+   "material": "steel",
+   "outline": [
+    [
+     0,
+     0.125
+    ],
+    [
+     0.046,
+     0.125
+    ],
+    [
+     0.045,
+     0.22
+    ],
+    [
+     0.034,
+     0.3
+    ],
+    [
+     0.016,
+     0.35
+    ],
+    [
+     0,
+     0.368
+    ]
+   ],
+   "thick": 0.002,
+   "when": {
+    "style": "gyuto"
+   }
+  },
+  {
+   "id": "nakiri",
+   "type": "plate",
+   "material": "steel",
+   "outline": [
+    [
+     0,
+     0.125
+    ],
+    [
+     0.05,
+     0.125
+    ],
+    [
+     0.051,
+     0.283
+    ],
+    [
+     0.046,
+     0.292
+    ],
+    [
+     0.006,
+     0.292
+    ],
+    [
+     0,
+     0.284
+    ]
+   ],
+   "thick": 0.0018,
+   "when": {
+    "style": "nakiri"
+   }
+  },
+  {
+   "id": "deba",
+   "type": "plate",
+   "material": "steel",
+   "outline": [
+    [
+     0,
+     0.125
+    ],
+    [
+     0.053,
+     0.125
+    ],
+    [
+     0.054,
+     0.18
+    ],
+    [
+     0.045,
+     0.235
+    ],
+    [
+     0.024,
+     0.275
+    ],
+    [
+     0,
+     0.297
+    ]
+   ],
+   "thick": 0.005,
+   "when": {
+    "style": "deba"
+   }
+  },
+  {
+   "id": "bread",
+   "type": "plate",
+   "material": "steel",
+   "outline": [
+    [
+     0,
+     0.115
+    ],
+    [
+     0.03,
+     0.118
+    ],
+    [
+     0.0325,
+     0.1235
+    ],
+    [
+     0.03,
+     0.129
+    ],
+    [
+     0.0325,
+     0.1345
+    ],
+    [
+     0.03,
+     0.14
+    ],
+    [
+     0.0325,
+     0.1455
+    ],
+    [
+     0.03,
+     0.151
+    ],
+    [
+     0.0325,
+     0.1565
+    ],
+    [
+     0.03,
+     0.162
+    ],
+    [
+     0.0325,
+     0.1675
+    ],
+    [
+     0.03,
+     0.173
+    ],
+    [
+     0.0325,
+     0.1785
+    ],
+    [
+     0.03,
+     0.184
+    ],
+    [
+     0.0325,
+     0.1895
+    ],
+    [
+     0.03,
+     0.195
+    ],
+    [
+     0.0325,
+     0.2005
+    ],
+    [
+     0.03,
+     0.206
+    ],
+    [
+     0.0325,
+     0.2115
+    ],
+    [
+     0.03,
+     0.217
+    ],
+    [
+     0.0325,
+     0.2225
+    ],
+    [
+     0.03,
+     0.228
+    ],
+    [
+     0.0325,
+     0.2335
+    ],
+    [
+     0.03,
+     0.239
+    ],
+    [
+     0.0325,
+     0.2445
+    ],
+    [
+     0.03,
+     0.25
+    ],
+    [
+     0.0325,
+     0.2555
+    ],
+    [
+     0.03,
+     0.261
+    ],
+    [
+     0.0325,
+     0.2665
+    ],
+    [
+     0.03,
+     0.272
+    ],
+    [
+     0.0325,
+     0.2775
+    ],
+    [
+     0.03,
+     0.283
+    ],
+    [
+     0.0325,
+     0.2885
+    ],
+    [
+     0.03,
+     0.294
+    ],
+    [
+     0.0325,
+     0.2995
+    ],
+    [
+     0.03,
+     0.305
+    ],
+    [
+     0.0325,
+     0.3105
+    ],
+    [
+     0.03,
+     0.316
+    ],
+    [
+     0.0325,
+     0.3215
+    ],
+    [
+     0.02,
+     0.334
+    ],
+    [
+     0,
+     0.334
+    ]
+   ],
+   "thick": 0.0018,
+   "when": {
+    "style": "bread"
+   }
+  },
+  {
+   "id": "fillet",
+   "type": "plate",
+   "material": "steel",
+   "outline": [
+    [
+     0,
+     0.115
+    ],
+    [
+     0.02,
+     0.115
+    ],
+    [
+     0.0165,
+     0.14
+    ],
+    [
+     0.0155,
+     0.22
+    ],
+    [
+     0.011,
+     0.28
+    ],
+    [
+     0,
+     0.318
+    ],
+    [
+     -0.001,
+     0.25
+    ]
+   ],
+   "thick": 0.0014,
+   "when": {
+    "style": "fillet"
+   }
+  },
+  {
    "id": "bolster",
    "type": "box",
    "material": "steel",
@@ -92,6 +463,28 @@
    }
   },
   {
+   "id": "neck",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    0.02,
+    0.012,
+    0.01
+   ],
+   "at": [
+    0.01,
+    0.112,
+    0
+   ],
+   "when": {
+    "style": [
+     "santoku",
+     "bread",
+     "fillet"
+    ]
+   }
+  },
+  {
    "id": "handleC",
    "type": "box",
    "material": "handle",
@@ -106,7 +499,12 @@
     0
    ],
    "when": {
-    "style": "chef"
+    "style": [
+     "chef",
+     "santoku",
+     "bread",
+     "fillet"
+    ]
    }
   },
   {
@@ -143,7 +541,82 @@
     ]
    ],
    "when": {
-    "style": "chef"
+    "style": [
+     "chef",
+     "santoku",
+     "bread",
+     "fillet"
+    ]
+   }
+  },
+  {
+   "id": "handleJ",
+   "type": "rod",
+   "material": "pale",
+   "r": 0.0125,
+   "from": [
+    0.012,
+    0,
+    0
+   ],
+   "to": [
+    0.012,
+    0.096,
+    0
+   ],
+   "sides": 8,
+   "when": {
+    "style": [
+     "gyuto",
+     "nakiri",
+     "deba"
+    ]
+   }
+  },
+  {
+   "id": "ferruleJ",
+   "type": "rod",
+   "material": "ferrule",
+   "r": 0.0131,
+   "from": [
+    0.012,
+    0.094,
+    0
+   ],
+   "to": [
+    0.012,
+    0.115,
+    0
+   ],
+   "sides": 8,
+   "when": {
+    "style": [
+     "gyuto",
+     "nakiri",
+     "deba"
+    ]
+   }
+  },
+  {
+   "id": "tangJ",
+   "type": "box",
+   "material": "steel",
+   "size": [
+    0.013,
+    0.014,
+    0.003
+   ],
+   "at": [
+    0.012,
+    0.12,
+    0
+   ],
+   "when": {
+    "style": [
+     "gyuto",
+     "nakiri",
+     "deba"
+    ]
    }
   },
   {

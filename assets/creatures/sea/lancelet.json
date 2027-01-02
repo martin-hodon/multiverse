@@ -1,0 +1,148 @@
+{
+ "kind":"parts",
+ "facet":false,
+ "flags":{"fly":{"alt":[0.02,0.2],"speed":[0.05,0.25],"hz":3}},
+ "colors":{"body":"#dcc8b4","back":"#d0b8a2","pale":"#ead8c6","line":"#b8967e","gonad":"#e8c88a","fin":"#e6dace","tail":"#e6dace","dark":"#4a3a30"},
+ "_about":"THE LANCELET, Branchiostoma lanceolatum (2027-01-01, code/tools/creaturegen/rework/living5/fishes.py): a glassy sliver of 5 cm, pointed at either end, that lives upright in clean coarse sand with only the FRINGE OF ITS MOUTH showing. It has no head, no brain to speak of, no eyes, no heart, but a STIFF ROD down the back, a nerve above it, gill slits, and its muscles in chevrons: the plan on which every fish, bird and man is built, before there were bones. In China's Xiamen it was fished by the ton and eaten with eggs.",
+ "parts":[
+{"id":"body","parent":null,"shape":"tube","size":{"a":[0.025,0,0],"c":[0.015,0,0],"b":[0.005,0,0],"r1":0.00275,"r2":0.0022},"pos":[0,0,0],"color":"@body"},
+{
+"color":"@body",
+"each":"id parent shape size pos anim",
+"rows":[
+["mid","body","tube",{"a":[0,0,0],"c":[-0.0055,0,0],"b":[-0.011,0,0],"r1":0.0022,"r2":0.00138},[0.005,0,0],{"axis":"y","deg":6,"speed":3,"phase":0}],
+["stock","mid","",{"a":[0,0,0],"c":[-0.0045,0,0],"b":[-0.009,0,0],"r1":0.00138,"r2":0.00083},[-0.011,0,0],{"axis":"y","deg":12,"speed":3,"phase":-0.9}],
+["tail","stock","tri",{"a":[0,0,0],"b":[-0.01,0.00275,0],"c":[-0.01,-0.00275,0],"r":0.00028},[-0.009,0,0],{"axis":"y","deg":18,"speed":3,"phase":-1.8}]
+]
+}
+],
+ "sculpt":{
+"keep":[],
+"mesh":{"cell":0.00026,"tris":[3600,1200]},
+"shade":{"back":"@back","belly":"@pale","k":0.0015,"at":0.0005,"mode":"mix","tol":0.3},
+"shape":[
+{
+"type":"ell",
+"color":"@body",
+"each":"id bone",
+"columns":{
+"c":{"packed":"Vg&-##l-#&n-,##qp&6#&*#&)#&'#&'##&&##%%#&%#&'#&%#&&#&&#,%#&'##&)##%+#&%#,(#&(##","row":3,"per":100000,"back":3},
+"r":{"packed":"k%k%Bs/W&Jy,T&Ec(#(9/##5+##%%##+'##/'##+'##%#(%##)'##+'##)#&'%##%%##1'##-%##%%##%&##=/n+.*S'8&","row":3,"per":100000,"back":1},
+"k":{"packed":".<00,*(&&#&%%%')')+)+--+","row":1,"per":100000,"back":0,"flat":1}
+},
+"rows":[
+["trunk0"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+"],
+["+","mid"],
+["+",""],
+["+",""],
+["+",""],
+["+",""],
+["+","stock"],
+["+",""],
+["+",""],
+["+",""],
+["+","tail"],
+["+",""],
+["+",""],
+["+",""],
+["+",""]
+]
+},
+{
+"type":"tube",
+"k":5e-05,
+"kc":0.0001,
+"color":"@line",
+"op":"paint",
+"mirror":true,
+"each":"id pts|4|100000|1",
+"rows":[
+["muscle0","zq%Z+d&>em%S1I=y,9m&##"],
+["+","uj%w+l&>`f%_2K=y,1u&##"],
+["+","pc%`,t&>Z_%^3Q%=y,+y&##"],
+["+","k[%t,z&>UW%X4S%=y,%S'##"],
+["+","fT%X-~&>~O}4S%=y,(Y'##"],
+["+","aMg-T'>yHl5U%=y,,^'##"],
+["+","[Fq-V'>tAR6U%=y,0`'##"],
+["+","V?w-V'>o:_6U%=y,0`'##"],
+["+","Q8w-V'>j3_6U%=y,0`'##"],
+["+","z0w-V'>e,_6U%=y,0`'##"],
+["+","u)w-V'>`%_6U%=y,0b'##"],
+["+","`%w-T'>u)_6U%=y,2^'##"],
+["+","e,q-~&>z0R6S%=y,0Y'##"],
+["+","j3i-z&>Q8p5Q%=y,,U'##"],
+["+","o:_-v&>V?[5Q%=y,(}&##"],
+["+","tAR-p&>[Fq4M=y,&y&##"],
+["+","yHt,j&>aMX4K=y,%s&##"],
+["+","~Ob,d&>fT%b3I=y,+k&##"],
+["+","UW%{+^&>k[%g2I=y,/c&##"],
+["+","Z_%]+S&>pc%W1C=y,9Z&##"],
+["+","`f%h*w%>uj%n/?=y,C~%##"],
+["+","em%s)m%>zq%V.;=y,Mt%##"],
+["+","jt%~(e%>Qy%m,;=y,W%h%##"],
+["+","o{%S(X%>VR&s*5=y,f%^%##"]
+]
+},
+{
+"type":"horn",
+"color":"@body",
+"mirror":true,
+"sides":4,
+"each":"id pts|4|100000|0",
+"rows":[
+["cirrus0","Q[&y(V%>f(U)k%)V%t'A7"],
+["+","pY&y(V%>k'U)k%)-t'A7"],
+["+","aX&y(V%>p&U)k%)j%t'A7"],
+["+","QW&y(V%>u%U)k%)y&t'A7"],
+["+","pU&y(V%>LU)k%)Z(t'A7"],
+["+","aT&y(V%>##U)k%)j)t'A7"],
+["+","QS&y(V%>KU)k%)y*t'A7"]
+]
+},
+{
+"type":"ell",
+"r":[0.00065,0.0006,0.0007],
+"k":5e-05,
+"kc":0.00015,
+"color":"@gonad",
+"op":"paint",
+"mirror":true,
+"each":"id bone",
+"columns":{"c":{"packed":"aY%o*t(ya%p*k(#&'#&'#2%#&%#&%#,%#&%","row":3,"per":100000,"back":1}},
+"rows":[["gonad0"],["+"],["+"],["+"],["+"],["+","mid"],["+",""],["+",""],["+",""],["+",""],["+",""],["+","stock"]]
+},
+{
+"type":"membrane",
+"r":6e-05,
+"pat":"finrays",
+"each":"id pts|3|100000|0 tris bones skin nrm color frame",
+"rows":[
+["dorsal","[^&u'##`'g%##o*z&##~7v&##`Ep&##yJ,##ePc&##o>I##y,B##j)v%##Z&a(##U%X&##",[8,9,10,7,8,10,6,7,10,1,2,3,6,10,11,6,11,0,1,3,4,1,4,5,5,6,0,0,1,5],["body","mid","stock","tail"],[0,0,0,0,0,1,2,3,3,3,3,3],{"packed":"#&fP#e%","row":3,"per":1000,"back":0},"@fin",{"o":[0.0015,0.00074,0],"u":[0.99999,0.00489,0],"v":[-0.00489,0.99999,0],"r":0.0215}],
+["anal","UCm,##`'?##o*[%##y,+##U/J##~-%##y,K##j)q%##Z&^(##U%Y&##",[6,7,8,5,6,8,4,5,8,4,8,9,4,9,0,3,4,0,1,2,3,0,1,3],["stock","tail"],[0,0,0,0,0,1,1,1,1,1],{"packed":"#&eP#X%","row":3,"per":1000,"back":0},"",{"o":[-0.0135,-0.00126,0],"u":[0.99468,-0.103,0],"v":[-0.103,-0.99468,0],"r":0.00653}],
+["caudal","y}%k'##`'H##o*k%##j)M##e(^'#&b'##f(^'##k)M##p*k%##a'H##",[9,0,1,8,9,1,8,1,2,7,8,2,7,2,3,7,3,4,4,5,6,4,6,7],["tail"],[0,0,0,0,0,0,0,0,0,0],{"packed":"#&fP#X%","row":3,"per":1000,"back":0},"@tail",{"o":[-0.02,0,0],"u":[-0.99655,0.08305,0],"v":[-0.08305,-0.99655,0],"r":0.00452}]
+]
+}
+],
+"eyes":{
+"at":[0.02425,0.0001,0.0001],
+"from":[0.02375,0,0],
+"r":0.00011,
+"color":"#0a0a08",
+"iris":"#b0a070",
+"pupil":"round",
+"lid":"@body",
+"sink":0.35,
+"bone":"body"
+}
+},
+ "name":"lancelet"
+}
